@@ -78,3 +78,61 @@ export const typoraPerformance = {
     "Only Typora and Zettlr were timed, on a Mac. MarkText wasn't in this test, so it has no speed grade here. This covers one long plain-text Markdown book on one Mac, in the two named versions, and Zettlr's Simple PDF profile rather than a LaTeX build. Picture-heavy books or LaTeX PDFs may give different results.",
   evidence: "How we timed it, and every run",
 };
+
+export const typoraFollowUp: Trial = {
+  platform: "mac",
+  graded: true,
+  apart: true,
+  fullGroup: true,
+  metric: "Typora and Zettlr with the same Markdown book",
+  scope: "Three rounds on one Mac · December 27, 2026",
+  summary:
+    "In a separate three-round test, Zettlr cut and saved the book faster. Typora finished the HTML export sooner. When we pasted at the very end, Typora dropped a line break and the “# ” that marked a heading. We replaced that job in both apps with pasting over a selection. The main grades still use the six-round test.",
+  method:
+    "We used Typora 1.14.18 and Zettlr 4.11.1 on a Mac with the same 1,828,228-byte book. Zettlr’s copy also had a marker line. Typora went first in rounds one and three. We kept the cut results and replaced the short opening task with HTML export. Both apps had the same pause before Save, 250 ms after cutting and 300 ms after pasting. For HTML we timed from the final confirmation and checked the end of the file. Each measurement included a fixed one-second wait to make sure the app had finished. We subtracted it from both apps. File checks were about 12 ms apart.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/typora-zettlr-mac/december-27.md",
+  images: [],
+  runs: [
+    {
+      app: "Typora",
+      tasks: [
+        {
+          task: "Cut the whole book and save",
+          ms: [2051.4, 2037.1, 1614.5],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Paste over a selection and save",
+          ms: [921.6, 937.7, 919.2],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export the book as HTML",
+          ms: [808.9, 817.8, 808.8],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Zettlr",
+      tasks: [
+        {
+          task: "Cut the whole book and save",
+          ms: [695.1, 719.1, 728.9],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Paste over a selection and save",
+          ms: [1188.9, 1161.7, 1163.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Export the book as HTML",
+          ms: [3261, 3317, 3234.6],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};

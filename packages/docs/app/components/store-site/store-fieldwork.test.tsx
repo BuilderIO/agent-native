@@ -466,7 +466,15 @@ it("grades Typora and Zettlr on the Typora guide, leaving MarkText ungraded", ()
   expect(byApp.Typora).toBeGreaterThan(1);
   expect(byApp.MarkText).toBeNull();
   expect(byApp.Zettlr).toBeGreaterThan(1);
-  expect(data.additionalTrials ?? []).toEqual([]);
+  // oracle-change: The December 27 follow-up has different jobs and keeps its own grades.
+  expect(data.additionalTrials).toHaveLength(1);
+  const extra = data.additionalTrials?.at(0);
+  assert(extra?.apart);
+  const [typora, zettlr] = speedRatios(["Typora", "Zettlr"], extra);
+  assert(typora && zettlr);
+  expect(100 / typora).toBeCloseTo(73.8088, 3);
+  expect(100 / zettlr).toBeCloseTo(62.5481, 3);
+  expect(speedRatios(data.grid.apps, data.trial, [extra])).toEqual(ratios);
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 
