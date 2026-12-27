@@ -1,3 +1,4 @@
+import { afterEffectsPerformance } from "../after-effects-performance";
 import { clipSlide, effectcraftTilt3d, effectcraftTitle } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -12,6 +13,7 @@ export const effectcraft: AppGuide = {
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
   edition:
     "December 2026 · We tested project files and exports in the 0.26.0 web edition Get installs, and more exports with the 0.27.0 Mac command-line tool",
+  performance: afterEffectsPerformance.summary,
   choice: "A free, open-source alternative to After Effects",
   reason:
     "EffectCraft gives you layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
