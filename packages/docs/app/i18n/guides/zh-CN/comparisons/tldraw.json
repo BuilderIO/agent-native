@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "2a096fd63156",
-      "t": "**tldraw 和 Excalidraw 都可以让你免费在浏览器中开始绘图。**该怎么选，取决于你如何整理图画，以及之后想修改什么。"
+      "h": "025064249516",
+      "t": "一张简单的草图也能发展成包含多页绘图和笔记的项目。如果您从 tldraw 切换，**还能把图画放在一起并继续编辑吗？**"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
       "t": "在一个 tldraw 画图中保留多个页面，或在 Excalidraw 中把输入的流程图变成可移动的方框。AFFiNE 能让图画和文字笔记保存在同一份文档中。"
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "t": "tldraw 是免费白板，让你在同一张图里保留多页。"
+      "h": "50f6878bda0a",
+      "t": "tldraw 是一款免费的白板工具，让您可以**在一张图中保存多个页面**。"
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "t": "**登录前就能开始画。**"
+      "h": "835201cfcd0e",
+      "t": "您可以**无需登录就开始绘图**。"
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -117,8 +117,8 @@
       "t": "tldraw 关于其桌面应用"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "t": "Excalidraw 是一款免费的白板工具，无需账号就能一起绘图。已有画板请继续用 tldraw，因为 Excalidraw 无法打开它的文件。"
+      "h": "2046a2ea3447",
+      "t": "Excalidraw 是一款免费的白板工具，方便您**无需账号就能一起画草图**。请将已有白板留在 tldraw 中，因为 Excalidraw 无法打开它的文件。"
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "Excalidraw 项目页"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "t": "AFFiNE 可以让你免费把笔记和草图放在一起。同一份文档可以在页面和白板之间切换。"
+      "h": "e153fab74eff",
+      "t": "AFFiNE 可让您免费**将笔记和草图保存在一起**。同一份文档可以在页面和白板视图之间切换。"
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -349,8 +349,8 @@
       "t": "图形丢失"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "e4096ea31480",
-      "t": "我们从 tldraw 粘贴的 20 张白板全只到纯文本。你得在 Excalidraw 里重画方框和箭头。"
+      "h": "6cd521271077",
+      "t": "我们从 tldraw 粘贴的 20 个白板都**只以纯文本形式导入**。您需要在 Excalidraw 中重新绘制方框和箭头。"
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
@@ -359,6 +359,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "t": "AFFiNE 的导入列表包括 Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx 和 Snapshot，没有 tldraw。在本地工作区中，我们尝试用 Markdown 导入一个 .tldr 画板文件，但失败并显示“No file selected”，也没有创建新文档。"
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw 将其网页版和桌面版白板列为**免费**。免费账号还提供评论功能和已保存白板列表。在正式产品中使用该工具包的开发者需要许可证。信息核实于 2026 年 12 月。"
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "比较 tldraw 的替代品"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "t": "**速度不太可能决定您更喜欢哪款编辑器。**Excalidraw 打开大型座位图稍快一些，而 tldraw 移动座位和撤销操作更快。两者都获得了 A 级。"
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "八张图表、三轮测试的中位总耗时 · 2026 年 12 月 26 日"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "t": "我们将 tldraw 5.7.0 和 Excalidraw 0.18.1 分别构建到本地测试页面中。两者均在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上，通过无头 Chrome 159.0.8154.113 离线运行。每轮测试包含八张不同的座位图，每张有 3,240 个座位。最大的差距出现在移动座位时，平均每张图约 72 毫秒。测试前，我们约定每次操作相差不超过 100 毫秒视为相同，也就是八次操作累计相差 800 毫秒以内。每项任务都将八次等待时间相加，并取三轮测试总耗时的中位数。"
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "t": "我们从打开图表、开始拖动所选座位或按下 Undo 时开始计时。等到整张图就位且页面再次响应时停止计时。我们还计入了开始后两秒内发生的任何超过一秒的卡顿。另一位 AI 评审在不知道应用名称和耗时的情况下检查了全部 144 张最终截图，没有发现错误。这些结果无法说明网站加载速度，也不能反映手绘或协作的使用体验。"
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方式和每次测试记录"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "打开图表"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "移动座位"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "撤销移动"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",

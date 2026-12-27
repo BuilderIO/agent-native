@@ -353,8 +353,8 @@
       "t": "無法讀取 CSV 檔案"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "t": "它的指南指出，未完成的任務、標籤和到期日會一起過來。區段、提醒和附加檔案會被留下。"
+      "h": "1af57c583b50",
+      "t": "它的指南指出，開啟的任務、標籤和到期日都會轉移。**區段、提醒和附件不會轉移**。"
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,20 @@
       "t": "結果由欄位決定"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "t": "在自有伺服器上，Todoist 選項預設是關閉的。用 Vikunja 自己的 CSV 欄位選擇，任務會在沒有標題、沒有日期的情況下抵達。"
+      "h": "81b7699cbc76",
+      "t": "在自己的伺服器上，Todoist 選項預設為關閉。使用 Vikunja 自有的 CSV 欄位選項時，**任務轉入後會沒有標題和日期**。"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist 免費方案可使用五個個人專案和五個團隊專案。Pro 年繳每月 $5，月繳每月 $7。Business 年繳每人每月 $8，月繳每人每月 $10。稅金另計。每個方案在單一專案中最多可有 300 個未完成任務。資料查核於 2026 年 12 月。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "查看 Todoist 替代方案"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "前往 Todoist 網站查看"
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
@@ -569,12 +581,12 @@
       "t": "Vikunja 與 Todoist 的比較"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我們沒有為這些應用程式計時。"
+      "h": "1c18172652ba",
+      "t": "清單中有 300 個任務時，三款應用程式通常都能在不到一秒內完成我們的每項工作。速度太快，無法透過這次測試公平比較，因此不評定速度。"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -585,12 +597,12 @@
       "t": "尚未測試"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我們沒有為這些應用程式計時。"
+      "h": "1c18172652ba",
+      "t": "清單中有 300 個任務時，三款應用程式通常都能在不到一秒內完成我們的每項工作。速度太快，無法透過這次測試公平比較，因此不評定速度。"
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -601,12 +613,12 @@
       "t": "尚未測試"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我們沒有為這些應用程式計時。"
+      "h": "1c18172652ba",
+      "t": "清單中有 300 個任務時，三款應用程式通常都能在不到一秒內完成我們的每項工作。速度太快，無法透過這次測試公平比較，因此不評定速度。"
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft 和 LibreOffice Calc 适合在自己的电脑上保存和使用的电子表格。**如果你需要共享预算表、从其他文件实时更新数据，或团队需要撤销更改，可以继续使用 Google Sheets。"
+      "h": "bf543fae3f5d",
+      "t": "团队共用一份预算表，价格数据来自另一份电子表格。如果把它从 Google Sheets 迁出，**所有人的数据还能继续更新吗**？"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -173,12 +173,12 @@
       "t": "**没有版本历史可供恢复。**进行重大更改前先保存副本，以便需要时恢复。"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "我用了 gridcraft，完全满足我的需求，用起来特别好。"
+      "h": "783e323325be",
+      "t": "应用运行很快，比 LibreOffice 好用得多"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评论，2026 年"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -225,8 +225,8 @@
       "t": "GridCraft 能运行我的 Google Sheets 宏吗？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "不能。Google Sheets 宏使用 Apps Script 编写，运行在 Google 的服务器上。根据 GridCraft 的文档，它可以录制并重放自己的宏，因此你需要重新录制。"
+      "h": "342781ff02dd",
+      "t": "**您需要重新录制宏。**Google Sheets 使用 Apps Script，它运行在 Google 的服务器上。GridCraft 可以录制和重放自己的宏。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "不支持实时编辑"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "需要更新的公式请重新编写。数值变化后，QUERY、ARRAYFORMULA 和 SPLIT 仍显示旧结果。带两个条件的 FILTER 会给出错误总数，且没有提示。按从高到低排序时，SORT 会返回错误。"
+      "h": "f6b2ad3fe9ac",
+      "t": "改写需要自动更新的公式。数值变更后，QUERY、ARRAYFORMULA 和 SPLIT 仍显示旧结果。FILTER 使用两个条件时，**没有提示就算出了错误的总计**。SORT 按从高到低排序时返回错误。"
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "共享文件，保存更改"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "在 Google Sheets 中，将电子表格下载为 Microsoft Excel 文件，然后在 Calc 中打开 .xlsx 文件。共享、版本历史记录和 Apps Script 仍保留在 Google 原文件中，因此请检查总计，并保存一份副本。"
+      "h": "843c443beda2",
+      "t": "在 Google Sheets 中，将电子表格下载为 Microsoft Excel 文件，然后在 Calc 中打开 .xlsx 文件。**共享、版本历史记录和 Apps Script 仍保留在 Google 原文件中**，因此请检查总计并保存一份副本。"
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Excel 模板：Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "您**在家使用 Google Sheets 无需付费**。"
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "比较 Google Sheets 的替代产品"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "价格查找结果可靠吗？"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**在一份较短的列表中，GridCraft 和 Excel 使用 XLOOKUP 查到的价格相同。**我们比较的是 Mac 应用，因此在用于下单前，请先用您自己的下载文件核对几项价格。"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "GridCraft 中的 XLOOKUP 公式，从短列表中查找显示器支架的价格"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "Microsoft Excel 中相同的 XLOOKUP 公式，结果也相同"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft 的函数列表"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "这四款应用都支持公式、排序和筛选。如果您要与他人协作，**Google Sheets 会在您输入时显示更改。** LibreOffice Calc 会在您保存共享文件时合并编辑内容。"
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "如果文件由您独自管理，可以试试 GridCraft 或 Calc。**如果您需要共享链接、权限和版本历史记录，请继续使用 Sheets。**"
+      "h": "0d5c5f7fccd2",
+      "t": "如果电子表格由您在自己的电脑上管理，可以试试 GridCraft 或 LibreOffice Calc。**如果需要共享链接、权限设置和版本历史记录，请继续使用 Google Sheets。**\n\n如果共享预算表依赖 IMPORTRANGE 从其他文件更新价格或总计，请继续放在 Sheets 中。"
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**还不支持一些 Excel 功能**，而且字体列表中找不到某些字体。有人说大文件会卡顿或让窗口冻结。有人丢失了工作内容。"
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "我用过 gridcraft，感觉它非常适合我的需求。"
+      "h": "783e323325be",
+      "t": "应用运行很快，比 LibreOffice 好用得多"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评论，2026 年"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

@@ -35,7 +35,8 @@ export const ghosttyHighlights: ReviewQuote[] = [
   {
     kind: "bad",
     text: "I really liked ghostty but had to switch back to iTerm because (to my surprise) ghostty didn’t have persistent scrollback, or tmux support, or (I think) the background daemon that keeps iTerm’s UI app independent of its shell sessions and makes restart nondisruptive.",
-    emphasis: "had to switch back to iTerm because (to my surprise) ghostty didn’t have persistent scrollback",
+    emphasis:
+      "had to switch back to iTerm because (to my surprise) ghostty didn’t have persistent scrollback",
     source: "Lobsters, 2026",
     url: "https://lobste.rs/c/j5fqjx",
   },

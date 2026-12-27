@@ -225,8 +225,8 @@
       "t": "GridCraft で Google Sheets のマクロを実行できますか？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "いいえ。Google Sheets のマクロは Apps Script で記述され、Google のサーバー上で実行されます。GridCraft のドキュメントによると、独自のマクロを記録して再生できるため、マクロを改めて記録する必要があります。"
+      "h": "342781ff02dd",
+      "t": "**マクロはもう一度記録する必要があります。** Google Sheets では、Google のサーバー上で実行される Apps Script を使用します。GridCraft では、独自のマクロを記録して再生できます。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

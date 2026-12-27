@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "e76cac21cd15",
-      "t": "Kdenlive、FilmCraft 和 Shotcut 都是免費剪輯軟體，也能處理新專案，但**沒有一款能完整開啟 Final Cut Pro 的剪輯專案**。如果您仰賴 Final Cut Pro 的時間軸來維持片段、標題和音樂的連結，建議繼續使用 Final Cut Pro。"
+      "h": "59f3bfd2973d",
+      "t": "Final Cut Pro 會讓鏡頭、標題和音樂在你重新編排影片時保持在一起。Kdenlive、FilmCraft 和 Shotcut 都是免費的，但**如果你離開，這樣建立的專案會怎麼處理？**"
     },
     "alt:final-cut-pro:overview": {
       "h": "6f74fb370da8",
@@ -53,12 +53,12 @@
       "t": "Apple 的磁性時間軸會在您重新排列鏡頭時自動填補空隙。**移動訪談片段時，您可以一次連同相連的補充畫面和音訊一起移動。**"
     },
     "alt:final-cut-pro:orig.rev.good[0]": {
-      "h": "11d6f93e4ef3",
-      "t": "**用描述來找鏡頭。**Apple 表示，在搭載 Apple 晶片的 Mac 上，您可以搜尋畫面中的動作或對白中的詞句，但 Visual Search 目前僅列出美式英文。"
+      "h": "149420565aad",
+      "t": "**用描述來尋找鏡頭。**在配備 Apple 晶片的 Mac 上，你可以搜尋畫面中的動作或對白中的詞句。Visual Search 僅支援美式英文。"
     },
     "alt:final-cut-pro:orig.rev.good[1]": {
-      "h": "51ea8319a5e4",
-      "t": "**原地試用其他鏡頭。**Apple 的指南說明如何使用 Auditions，在時間軸的同一位置比較多個鏡頭。"
+      "h": "badddd8393e0",
+      "t": "**直接在原處試試其他鏡頭。**試鏡功能可讓你在時間軸的同一位置比較多個鏡頭。"
     },
     "alt:final-cut-pro:orig.rev.good[2]": {
       "h": "2b4ddabe68b0",
@@ -77,12 +77,12 @@
       "t": "**部分額外內容需要訂閱。**即使您已購買 Final Cut Pro，Apple 仍將 MotionVFX 素材庫保留給 Creator Studio 訂閱者使用。"
     },
     "alt:final-cut-pro:orig.rev.q[0].text": {
-      "h": "4db40f9ec3c1",
-      "t": "FCP 剪輯速度就是比較快，從頭到尾的工作流程也更順暢"
+      "h": "e2863c338989",
+      "t": "FCP 編輯起來更快、更容易。它的效能更好，因為 Apple 設計它時就是為了搭配自家硬體。"
     },
     "alt:final-cut-pro:orig.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser，2025"
     },
     "alt:final-cut-pro:orig.rev.q[1].text": {
       "h": "26aa2e9d6e23",
@@ -109,8 +109,8 @@
       "t": "移動鏡頭時，可以不移動音樂嗎？"
     },
     "alt:final-cut-pro:orig.rev.qa[0].a": {
-      "h": "26a4415dd2d7",
-      "t": "可以。Apple 的版本說明指出，在移動主要故事線中的鏡頭時按下 grave accent 鍵，相連的片段就會留在原位。"
+      "h": "da1eedec86ba",
+      "t": "**可以。**移動主要故事線中的鏡頭時，按住重音符號鍵，連接的片段就會留在原位。"
     },
     "alt:final-cut-pro:orig.rev.qa[0].sources[0]": {
       "h": "8e7a5bba96c3",
@@ -121,8 +121,8 @@
       "t": "Final Cut Pro 能製作英文以外語言的字幕嗎？"
     },
     "alt:final-cut-pro:orig.rev.qa[1].a": {
-      "h": "e6c71f7fd7c7",
-      "t": "可以。Apple 的版本說明指出，Final Cut Pro 13 新增了 23 種字幕和逐字稿搜尋語言。\n\n開始前，請先確認訪談使用的語言。"
+      "h": "6db076e58180",
+      "t": "**可以。**Final Cut Pro 13 新增了 23 種字幕與逐字稿搜尋語言。\n\n開始前，請先確認訪談錄音使用的語言。"
     },
     "alt:final-cut-pro:orig.rev.qa[1].sources[0]": {
       "h": "8e7a5bba96c3",
@@ -165,12 +165,12 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "e0a2b471a2b5",
-      "t": "Kdenlive 的使用手冊說明如何**在訪談播放時切換角度**，並將整個場景合併成一個片段，方便進行較長的剪輯。這是手冊中的說明，並非我們剪輯測試的結果。"
+      "h": "febb12b7a08b",
+      "t": "你可以**在訪談播放時切換角度**，並將整個場景合成一個片段，供較長的剪輯使用。我們自己還沒試過。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
-      "h": "061817796763",
-      "t": "**重複使用場景，不必複製。**Kdenlive 的使用手冊指出，修改巢狀序列後，所有使用該序列的位置都會更新。"
+      "h": "513946876440",
+      "t": "**重複使用場景，不必複製。**變更巢狀序列後，所有使用到它的位置都會更新。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
       "h": "accbd4d571d7",
@@ -181,8 +181,8 @@
       "t": "**移動場景前先群組片段。**Kdenlive 的使用手冊說明，將鏡頭與標題和音樂群組在一起，移動時就能讓它們保持對齊。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "31877ce70e45",
-      "t": "**預留設定時間。**Kdenlive 的使用手冊指出，若要將語音轉成字幕或移除人物，需要 Python 和額外下載項目。"
+      "h": "5de220e935b1",
+      "t": "**請預留設定時間。**Kdenlive 需要 Python 和額外下載項目，才能將語音轉成字幕或移除人物。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -193,12 +193,12 @@
       "t": "Hacker News，2026"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[1].text": {
-      "h": "5817a276a493",
-      "t": "經常當機實在太惱人，還不適合日常使用。"
+      "h": "c94c2a300795",
+      "t": "Kdenlive 在 Linux 上大致還可以，但即使只加上最基本的效果，在預覽視窗中拖曳或正常播放時也會變成幻燈片般卡頓。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[1].source": {
-      "h": "656119471872",
-      "t": "Hacker News，2026，談較早期版本"
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[2].text": {
       "h": "a036a74f00c1",
@@ -213,8 +213,8 @@
       "t": "如何在 Kdenlive 對齊兩台攝影機的畫面？"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "73a6dd2dc7d6",
-      "t": "Kdenlive 的使用手冊建議用錄下的音訊來對齊兩台攝影機，或依時間碼放置片段。切換攝影機畫面前，請將每個角度放在自己的軌道上。"
+      "h": "e3d485879b45",
+      "t": "**依錄製的聲音配對，或按時間碼排列片段。**切換攝影機前，請將每個角度放在自己的軌道上。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "14e080ff588a",
@@ -225,8 +225,8 @@
       "t": "可以把粗剪合併成單一片段，之後還能繼續編輯嗎？"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "9046930c185b",
-      "t": "可以。Kdenlive 的使用手冊指出，選取片段後，請選擇 Create Sequence from Selection。\n\n連按兩下新序列即可編輯其中的鏡頭。"
+      "h": "26720c07bde2",
+      "t": "**可以。**選取片段，然後選擇 Create Sequence from Selection。\n\n連按兩下新序列，就能編輯裡面的鏡頭。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "7ec2992639f2",
@@ -241,8 +241,8 @@
       "t": "可以在 Mac 上設定自動字幕嗎？"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "e75d256b0b4e",
-      "t": "Kdenlive 的設定指南提供 Windows 和 Linux 的 Python 安裝步驟。我們無法確認 Mac 的設定方式。\n\n如果您已經有字幕，Kdenlive 的字幕編輯器可以匯入 SRT 檔案。"
+      "h": "62b92a2c1be3",
+      "t": "**我們無法確認 Mac 上的設定方式。**Kdenlive 只提供 Windows 和 Linux 的 Python 安裝步驟。\n\n如果你已有字幕，它的字幕編輯器可以讀取 SRT 檔案。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -297,8 +297,8 @@
       "t": "**在同一場景中切換不同角度。**FilmCraft 說明了多機剪輯功能。您可以用巢狀序列將整個場景作為單一片段重複使用。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "b7d34faafe32",
-      "t": "**邊看邊錄製混音。**FilmCraft 的使用手冊指出，混音器可以在播放時錄下您調整推桿的操作。之後也能在時間軸上調整這些音量變化。"
+      "h": "0a462e9669c3",
+      "t": "**邊看邊錄製混音。**播放時，混音器可以錄下推桿移動，之後也能在時間軸上調整。我們還沒錄製過混音。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
       "h": "a210fd4aa89f",
@@ -309,8 +309,8 @@
       "t": "**確認漸進式慢動作。**我們將片段設為逐漸減速時，FilmCraft 在預覽和匯出檔案中都以正常速度播放。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
-      "h": "28ee02aabb1a",
-      "t": "**匯入現有字幕。**FilmCraft 的說明文件指出，語音辨識功能已關閉。您可以改為匯入 SRT 檔案，再將字幕儲存到新檔案。"
+      "h": "8a086efa49c8",
+      "t": "**帶入你的字幕。**FilmCraft 已關閉語音辨識功能。你可以改為匯入 SRT 檔案，再將字幕儲存成新檔案。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.q[0].text": {
       "h": "21b0c0b6b232",
@@ -341,8 +341,8 @@
       "t": "我在 Final Cut Pro 製作的標題，FilmCraft 會保留嗎？"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].a": {
-      "h": "b2df86dd8153",
-      "t": "請預留時間重新製作。FilmCraft 的 FCPXML 匯入程式會略過標題。\n\nFilmCraft 將剪輯匯出為 FCPXML 再重新開啟後，標題就不見了。請保留完成的影片以供參考。"
+      "h": "b34f79992c05",
+      "t": "**請做好重新製作的準備。**FilmCraft 的 FCPXML 匯入工具會略過標題。\n\nFilmCraft 將剪輯匯出為 FCPXML 並重新開啟後，標題就不見了。請保留完成的影片作為參考。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].sources[0]": {
       "h": "e086ada2f134",
@@ -353,8 +353,8 @@
       "t": "我可以在 FilmCraft 使用相機原始檔嗎？"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].a": {
-      "h": "8db5d75f32a8",
-      "t": "請先確認錄製格式。FilmCraft 列出支援 ProRes，但 ProRes RAW、BRAW 和其他相機 RAW 格式都列在尚未支援的項目中。\n\n請保留原始檔，並在移轉整場拍攝素材前，先試著轉換一小段片段。"
+      "h": "f9f5fc6659f3",
+      "t": "**請先確認錄影格式。**FilmCraft 支援 ProRes，但不支援 ProRes RAW、BRAW 或其他相機 RAW 格式。\n\n請保留原始檔，並在移轉拍攝素材前先試著轉換一小段片段。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "8027ecd92ae7",
@@ -369,8 +369,8 @@
       "t": "我可以在 FilmCraft 使用 Audio Units 嗎？"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[2].a": {
-      "h": "6354bcdb47b7",
-      "t": "FilmCraft 列出 Audio Units 和 VST3 為不支援的格式。如果您需要保留相同音效，請先匯出已套用這些效果的混音。"
+      "h": "f2827c9ab48c",
+      "t": "**不支援，也不支援 VST3。**如果需要保留相同音效，請先套用效果再儲存混音。"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[2].sources[0]": {
       "h": "899463c9453b",
@@ -413,12 +413,12 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:shotcut.rev.intro": {
-      "h": "1197060f5f3f",
-      "t": "如果您的影片素材格式不盡相同，可以試試 Shotcut。它的功能列表指出，您可以在同一條時間軸上**混用不同解析度和影格率**，不必另外匯入。"
+      "h": "04ef5438317d",
+      "t": "如果你的素材格式不完全一致，可以試試 Shotcut。你可以在同一條時間軸上**混用不同解析度和影格率**，不必另外匯入。"
     },
     "alt:final-cut-pro:app:shotcut.rev.good[0]": {
-      "h": "2196dfc89153",
-      "t": "**從語音製作字幕。**Shotcut 的版本更新說明提到，您可以直接在「Speech to Text」視窗下載語音模型。"
+      "h": "81de2c04fb71",
+      "t": "**將語音轉成字幕。**你可以直接在 Speech to Text 視窗下載語音模型。我們還沒試過。"
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
       "h": "0be70dad7040",
@@ -465,8 +465,8 @@
       "t": "我可以在新的 Shotcut 專案中開啟舊專案嗎？"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
-      "h": "f537a7c7bfe4",
-      "t": "Shotcut 列出將已儲存的專案載入為片段的功能，可用來重複使用片頭序列。\n\n我們找不到直接將選取內容轉成單一片段的方法。"
+      "h": "e141fb8512f6",
+      "t": "**可以，會變成一個片段。**這是重複使用片頭序列的方法。我們還沒試過。\n\n我們找不到將選取內容直接轉成單一片段的方法。"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "d10c37850622",
@@ -477,8 +477,8 @@
       "t": "Shotcut 可以把寬幅訪談畫面裁切成直式短片嗎？"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].a": {
-      "h": "790a14887c60",
-      "t": "Shotcut 表示，「Reframe」濾鏡會裁切整個輸出畫面。您可以用關鍵影格或追蹤移動裁切位置，但裁切尺寸固定。\n\n每次剪接後都請檢查畫面構圖。「Linear 10-bit GPU/CPU」處理模式不支援 Reframe。"
+      "h": "cac8afa78d9c",
+      "t": "**可以，使用 Reframe 濾鏡即可**，它會裁切整個輸出畫面。你可以用關鍵影格或追蹤來移動裁切位置，但裁切尺寸固定不變。\n\n每次剪接後都請檢查畫面構圖。Linear 10-bit GPU/CPU processing mode 不提供 Reframe。"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].sources[0]": {
       "h": "a955f76c37cf",
@@ -489,8 +489,8 @@
       "t": "Shotcut 能在我的舊款 Mac 上執行嗎？"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[2].a": {
-      "h": "59a4e8507b04",
-      "t": "Shotcut 目前提供的下載版本標示需要 macOS 12 或更新版本，也提供較舊版本供較早期的系統使用。下載前請先確認您的 macOS 版本。"
+      "h": "a144cf8d17cd",
+      "t": "**可以，但需要 macOS 12 或更新版本。**較舊的系統也有舊版可用，請先確認 macOS 版本，再選擇下載項目。"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[2].sources[0]": {
       "h": "1b5091353396",
@@ -557,8 +557,8 @@
       "t": "列出 1.9 至 1.11 版"
     },
     "alt:final-cut-pro:compat.table.row[1].c[2]": {
-      "h": "fc32f22ba383",
-      "t": "Apple 匯出的是 1.13 至 1.15 版，因此文件記載的版本沒有重疊。匯入時會略過標題、獨立音訊、多機位和同步片段。"
+      "h": "b68f8b4461cc",
+      "t": "Apple 匯出版本為 1.13 到 1.15，因此文件記載的版本沒有重疊。匯入時會略過**標題、個別音訊、多機位和同步片段**。"
     },
     "alt:final-cut-pro:compat.table.row[2].c[0]": {
       "h": "c6ff6f6bf1ca",
@@ -588,29 +588,105 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
+    "orig:final-cut-pro:plans": {
+      "h": "821919c7aba9",
+      "t": "Apple 在美國將 Mac 版 Final Cut Pro 定價為 $299.99。Apple Creator Studio 包含 Final Cut Pro，30 天免費試用後每月 $12.99，或每年 $129。查詢日期：2026 年 12 月。"
+    },
+    "orig:final-cut-pro:guideLink": {
+      "h": "5d5d8363562e",
+      "t": "2027 年最佳免費 Final Cut Pro 替代軟體"
+    },
+    "orig:final-cut-pro:slides[0].alt": {
+      "h": "52875132da71",
+      "t": "開啟中的 Final Cut Pro，畫面是 Arctic Norway 旅遊影片"
+    },
+    "orig:final-cut-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:final-cut-pro:slides[1].alt": {
+      "h": "216ca9af8bf0",
+      "t": "Final Cut Pro 的色彩工具，旁邊是結冰的瀑布"
+    },
+    "orig:final-cut-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:final-cut-pro:slides[2].alt": {
+      "h": "a943024579b1",
+      "t": "Final Cut Pro 為 Tears of Steel 場景加上字幕"
+    },
+    "orig:final-cut-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:final-cut-pro:slides[3].alt": {
+      "h": "7fce85c02a68",
+      "t": "Final Cut Pro 選取音樂軌道並開啟音量控制項"
+    },
+    "orig:final-cut-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:final-cut-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:final-cut-pro:ch[0].fit": {
+      "h": "2b8471cbe88a",
+      "t": "據 Concat 開發者表示，可開啟磁性時間軸"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "fb2893e3e94f",
+      "t": "適用於 Linux 的完整剪輯軟體"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
+      "h": "b1698dd99176",
+      "t": "不重新編碼影片即可修剪錄影"
+    },
+    "orig:final-cut-pro:perf.summary": {
+      "h": "de61a5dd8863",
+      "t": "**如果你常常要等匯出完成，請選 Final Cut Pro。**它匯出一分鐘影片約花九秒，Kdenlive 則花 14 秒；五分鐘影片的差距更大。\n\n在時間軸上移動時，兩者都不會拖慢你的工作。Kdenlive 在這方面稍快，而兩款軟體開啟十分鐘專案都約花五秒。"
+    },
+    "orig:final-cut-pro:perf.scope": {
+      "h": "ec32621fadc7",
+      "t": "三項工作的中位時間；Final Cut Pro 測試五輪，Kdenlive 測試三輪 · 2026 年 12 月 25 日和 26 日"
+    },
+    "orig:final-cut-pro:perf.method": {
+      "h": "5e75d331c676",
+      "t": "我們在 2026 年 12 月 25 日測試 Final Cut Pro 13.0.1，並在 12 月 26 日測試 Kdenlive 26.12.0，兩者使用相同型號的 MacBook Pro（M5 Pro、18 核心、48 GB 記憶體、macOS 27.2）。Final Cut Pro 測試五輪，Kdenlive 測試三輪，採用中間值。每款應用程式每項工作先得 0.1 秒，不扣分；跳轉工作則每次跳轉得 0.1 秒；只有至少一款應用程式耗時一秒以上的工作才列入計算。開啟時間從下達第一個指令開始計算，直到已開啟的應用程式中，完成的十分鐘剪輯在畫面上不再變動為止。跳轉測試時，我們在兩款應用程式的時間軸上點選相同的八個位置，將每次等待到最後一個畫面出現的時間加總。匯出測試使用另一個一分鐘剪輯，以 1080p、每秒 25 格和 H.264 匯出。檔案最後一次變動時即停止計時。剪輯使用 4K 片段、標題和音樂。"
+    },
+    "orig:final-cut-pro:perf.limits": {
+      "h": "54331e3e62fd",
+      "t": "兩款應用程式在不同日期執行測試。Kdenlive 使用市電供電；我們沒有記錄 Final Cut Pro 的電源來源。Final Cut Pro 的專案開啟時間變化最大，介於 4.5 到 6.8 秒。跳轉測試時，Final Cut Pro 的畫面較大，為 597 x 336 點；Kdenlive 則為 420 x 236 點。Final Cut Pro 使用較快的單次 H.264 編碼設定匯出，資料速率由軟體自行決定。Kdenlive 使用 Apple 硬體編碼器匯出，平均速率為 20 Mb/s。我們檢查了每個匯出的檔案，但沒有比較畫質。"
+    },
+    "orig:final-cut-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每輪測試結果"
+    },
     "cmp:final-cut-pro:gridIntro": {
       "h": "9a05aabf265e",
       "t": "Apple 的 Magnetic Timeline 預設會讓連結片段跟著鏡頭移動。在這三款以軌道為基礎的剪輯軟體中，**重新安排場景前，請確認哪些內容會跟著鏡頭移動**。四款軟體都有記載支援 SRT 字幕，因此即使更換剪輯方式，您仍可匯入字幕檔。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "4f21c94f6ea2",
-      "t": "**如果您需要修改現有資料庫**，或仰賴連結片段隨場景移動的方式，建議繼續使用 Final Cut Pro。請保留 Mac 的使用權限，直到您在新剪輯軟體中檢查完一整個專案。\n\n如果您在 Windows 或 Linux 上使用多台攝影機拍攝，請自行試用 Kdenlive 的多機位工具。其使用手冊說明可在播放時切換角度，但我們尚未測試。\n\n如果您想試試 XML，可以用一份短片剪輯的副本測試 FilmCraft。開發者稱它仍是 alpha 版，我們也尚未驗證能否交接回 Final Cut Pro。\n\n如果您要剪輯單機位影片並加入字幕，可以選 Shotcut。如果您已有字幕，Shotcut 列出支援匯入 SRT。\n\n若要自動產生字幕，其版本說明提到可下載語音模型，但我們尚未測試。"
+      "h": "5dfd93993d22",
+      "t": "**如果你需要修改現有的資料庫**，或依賴連接片段隨場景移動的方式，請繼續使用 Final Cut Pro。沒有任何一款免費剪輯軟體能完整開啟 Final Cut Pro 剪輯。\n\n請先保留 Mac 的使用權，直到你在新剪輯軟體中檢查完整個專案。\n\n如果你在 Windows 或 Linux 上使用多部攝影機拍攝，請親自試用 Kdenlive 的多機位工具。它可以在播放時切換角度，但我們還沒試過。\n\n如果你想試試 XML，請先用短片段的副本測試 FilmCraft。開發者稱它仍是 alpha 版，而我們尚未確認它能否交接給 Final Cut Pro。\n\n單機位剪輯並需要字幕時，請選 Shotcut。如果你已有字幕，Shotcut 可以匯入 SRT 檔案。\n\n若要自動產生字幕，你可以在應用程式中下載語音模型。我們還沒試過。"
     },
     "cmp:final-cut-pro:method": {
-      "h": "803d26a869a6",
-      "t": "在 FilmCraft 0.21.1 網頁版中，一個片段設定為在八秒內從 100% 逐漸降到 25%，但預覽和匯出的 MOV 都以正常速度播放。同一版本匯入了兩段字幕，並將兩段都儲存到新的 SRT 檔案中。它也能讀取那 11 個 FCPXML 檔案。\n\nFilmCraft 的片段和圖片展示的是 Mac app。\n\n我們在 Mac 上，分別用 Kdenlive、獨立版 FilmCraft Mac app 和 Shotcut 開啟以腳本建立的相同專案。字幕取自影片。\n\n我們看到 Kdenlive 的色輪和示波器同時顯示。在 FilmCraft 和 Shotcut 中，我們看到了示波器，並查閱文件確認色輪功能。\n\n我們也檢視了三款剪輯軟體的選單和工具，確認是否缺少功能。選擇 Get 會安裝 FilmCraft 0.21.1 網頁版。\n\n我們在桌面 app 之外，透過 macOS 26.6.2 上的 Chrome 159.0.8154.113 執行。FilmCraft 可匯入 SRT 字幕，並將字幕另存為 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。其他功能的檢查結果來自開發者文件和公開原始碼。\n\n我們使用 FilmCraft 的命令列工具，將一個 FilmCraft 剪輯匯出為 FCPXML，再重新匯入 FilmCraft。我們只在速度測試和相同剪輯的圖片中使用 Final Cut Pro 13.0.1，尚未在 FilmCraft 中開啟 Final Cut Pro 專案。\n\n我們也尚未測試 Shotcut 或 Kdenlive 的轉錄功能，也未測試在 Kdenlive 中移除人物。Final Cut Pro 是其自有格式的參考標準，因此我們沒有另外測試它。\n\n這項測試在整體項目中獲得滿分。我們在 Linux 上用 Shotcut 26.11.15 測試了一個公開的 FCPXML 範例檔案，但無法開啟。\n\n我們在 Kdenlive 26.12.0 中，透過 Open、OpenTimelineIO 匯入、Add Clip 和拖放方式測試自己的 FCPXML 1.13 專案，這些方式都無法開啟檔案。Kdenlive 使用手冊列出 Open 可用於 .kdenlive 專案，並將 OpenTimelineIO 匯入列為另一個選項。\n\nFinal Cut Pro 的功能細節來自 Apple，使用者留言則來自連結的報告。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 上閱讀的公開副本是鏡像。\n\n2026 年 12 月 24 日，我們無法完成 Final Cut Pro 和 Kdenlive 的公平速度測試。在查看計時結果前，我們已丟棄三輪測試。\n\n接著，Kdenlive 在我們準備下一輪測試時於設定過程中第二次退出。按照我們的規則，在計時測試開始前退出兩次，就不評定速度分數。\n\nKdenlive 在 2026 年 12 月 24 日退出了三次，沒有一次是在計時工作期間。第一次是在我們清理已丟棄的測試輪次時，當時匯出預設仍開著。\n\n那次不算入次數上限，因為測試輪次已經結束。第二次是在設定新一輪測試並開啟第一個測試專案時。\n\n第三次是在 Open 視窗中，我們正準備輸入測試專案的資料夾路徑，當時沒有開啟任何專案。Shotcut 當天在設定期間退出了兩次，兩次都是在第一個專案仍開啟時，開啟第二個測試專案所致。\n\n我們不知道這兩款 app 為何退出。我們的測試工具會從外部讀取 app 視窗，因此無法排除這可能造成影響。\n\nFilmCraft 不評定速度分數。準備測試時，它的網頁版使用 4K 檔案曾兩度停止運作。\n\n上方 2026 年 12 月 22 日的匯出和開啟時間來自另一項已完成的獨立測試，仍然有效。2026 年 12 月。"
+      "h": "75add6519a11",
+      "t": "在 FilmCraft 0.21.1 網頁版中，一段設定為在八秒內從 100% 減速至 25% 的片段，在預覽和匯出的 MOV 中都以正常速度播放。同一版本匯入兩條字幕，並將兩條都儲存到新的 SRT 檔案。它也能讀取 11 個 FCPXML 檔案。\n\nFilmCraft 的片段和圖片展示的是 Mac 應用程式。\n\n我們在 Mac 上以同一份程式產生的專案，分別開啟 Kdenlive、獨立版 FilmCraft Mac 應用程式和 Shotcut。字幕取自影片。\n\n我們同時看到了 Kdenlive 的色輪和示波器。在 FilmCraft 和 Shotcut 中，我們看到了示波器，並依照文件確認色輪功能。\n\n我們也檢視了三款剪輯軟體的選單和工具，確認缺少的功能。Get 會安裝 FilmCraft 0.21.1 網頁版。\n\n我們在 macOS 26.6.2 的 Chrome 159.0.8154.113 中，於桌面應用程式外執行它。FilmCraft 可以匯入 SRT 字幕，並另存為獨立的 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。其他功能檢查依據開發者文件和公開原始碼。\n\n我們使用 FilmCraft 命令列工具，將一份 FilmCraft 剪輯匯出為 FCPXML，再用 FilmCraft 重新開啟。我們只在速度測試和拍攝相同剪輯的圖片時使用 Final Cut Pro 13.0.1，沒有在 FilmCraft 中開啟 Final Cut Pro 的專案。\n\n我們也沒有試過 Shotcut 或 Kdenlive 的轉錄功能，也沒有試過 Kdenlive 的人物移除功能。Final Cut Pro 是其自有格式的參考標準，因此我們沒有另外測試。\n\n整體評分因此獲得滿分。我們在 Linux 上的 Shotcut 26.11.15 中試開一個公開的 FCPXML 範例檔案，但無法開啟。\n\n我們在 Kdenlive 26.12.0 中透過 Open、OpenTimelineIO 匯入、Add Clip 和拖放方式，試著開啟自己的 FCPXML 1.13 測試專案，但都無法開啟。Kdenlive 手冊列出 Open 可開啟 .kdenlive 專案，而 OpenTimelineIO 匯入則是另一個選項。\n\nFinal Cut Pro 的功能資訊來自 Apple，使用者評論來自連結的報告。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 看到的公開版本是鏡像。\n\n2026 年 12 月 24 日，我們無法完成公平的 Final Cut Pro 與 Kdenlive 速度測試。在任何人查看測試時間之前，我們就丟棄了三組測試結果。\n\n之後，我們準備下一組測試時，Kdenlive 在設定期間第二次閃退。\n\n按照我們的規則，計時測試前閃退兩次就不評速度分數。\n\nKdenlive 在 12 月 24 日閃退三次，但都不是在計時工作期間。第一次是在清理一組已丟棄的測試時，當時它的匯出預設仍開著。\n\n那次不算入次數限制，因為測試組已經結束。第二次是在設定新測試組並開啟第一個測試專案時。\n\n第三次是在它的 Open 視窗中，準備輸入測試專案資料夾時，當時沒有開啟任何專案。Shotcut 當天在設定期間閃退兩次，兩次都是在第一個專案仍開啟時開啟第二個測試專案。\n\n我們不知道這兩款應用程式為何閃退。我們的測試工具會從外部讀取應用程式視窗，因此無法排除這造成影響的可能。\n\n上述 2026 年 12 月 22 日的匯出和開啟時間，來自另一項已完成的測試，結果仍然有效。2026 年 12 月。"
     },
     "cmp:final-cut-pro:row:magnetic.note": {
-      "h": "730779d89114",
-      "t": "Apple 表示，空隙預設會關閉，連結片段會跟著鏡頭移動。我們在這三款以軌道為基礎的剪輯軟體中，找不到具備這兩種功能的相同組合。"
+      "h": "ec1e9e337b08",
+      "t": "在 Final Cut Pro 中，空隙預設會自動閉合，連接的片段會隨鏡頭移動。我們在這三款軌道式剪輯軟體中，都找不到具備這兩項功能的同等方式。"
     },
     "cmp:final-cut-pro:row:multicam.note": {
       "h": "ff6c5511aa27",
       "t": "我們在 Shotcut 中找不到多機位工具。"
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "caa1ac39ec60",
-      "t": "Kdenlive 使用手冊要求安裝 Python 和語音模型，但沒有提供 Python 的 Mac 安裝步驟。Shotcut 的版本說明提到可在 app 內下載模型。FilmCraft 表示語音辨識功能已關閉。"
+      "h": "d474f6e54bd8",
+      "t": "Kdenlive 需要 Python 和語音模型，但沒有 Mac 版 Python 安裝步驟。Shotcut 在應用程式內提供模型下載器。FilmCraft 則關閉了語音辨識功能。"
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
@@ -621,8 +697,8 @@
       "t": "FilmCraft 的控制項列有遮罩追蹤功能。我們無法確認能否將標題或圖片附加到移動中的物件。"
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "d1e87a1c9760",
-      "t": "Kdenlive 使用手冊要求安裝 Python 和獨立模型。我們在 Shotcut 的濾鏡或功能列表中找不到自動去除主體背景的功能。FilmCraft 列出物件遮罩功能尚未提供。"
+      "h": "b7ab811ca92d",
+      "t": "Kdenlive 需要 Python 和獨立模型。我們在 Shotcut 中找不到自動移除主體的功能，FilmCraft 也沒有物件遮罩功能。"
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -653,12 +729,12 @@
       "t": "一位開發者回報，**匯入 XML 時發生當機**，原因是他們產生的檔案與 Final Cut Pro 預期的格式不符。"
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
-      "h": "4db40f9ec3c1",
-      "t": "FCP 剪輯速度就是比較快，從頭到尾的工作流程也更順暢"
+      "h": "e2863c338989",
+      "t": "FCP 編輯起來更快、更容易。它的效能更好，因為 Apple 設計它時就是為了搭配自家硬體。"
     },
     "cmp:final-cut-pro:fb[0].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser，2025"
     },
     "cmp:final-cut-pro:fb[0].q[1].text": {
       "h": "26aa2e9d6e23",
@@ -817,8 +893,8 @@
       "t": "有免費剪輯軟體具備磁性時間軸嗎？"
     },
     "cmp:final-cut-pro:qa[0][1]": {
-      "h": "1803a73606e2",
-      "t": "Concat 的開發者表示，程式提供可選用的磁性時間軸。我們在 Kdenlive、FilmCraft 或 Shotcut 中，都找不到相當於 Final Cut Pro 自動關閉空隙並連結片段的組合功能。"
+      "h": "088271c41d08",
+      "t": "**Concat 有一個可選功能**，但我們還沒試過。我們在 Kdenlive、FilmCraft 或 Shotcut 中，都找不到 Final Cut Pro 那種自動閉合空隙並連接片段的組合功能。"
     },
     "cmp:final-cut-pro:qa[0][2]": {
       "h": "4d27b8b2be5c",
@@ -853,8 +929,8 @@
       "t": "我可以在 Windows 上開啟 Final Cut Pro 資料庫嗎？"
     },
     "cmp:final-cut-pro:qa[3][1]": {
-      "h": "487dd4d62031",
-      "t": "我們找不到這三款剪輯軟體的 Windows 版本能直接開啟該資料庫的文件說明。趁您還能使用 Mac 時，請先備份資料庫和原始素材，再匯出完成的影片、字幕和 XML。"
+      "h": "2ec470f2cf90",
+      "t": "**無法直接移轉。**我們找不到這三款剪輯軟體的 Windows 版本有任何文件說明如何移轉。\n\n趁你還能使用 Mac 時，請先備份資料庫和原始素材，再匯出完成的影片、字幕和 XML。"
     },
     "cmp:final-cut-pro:qa[3][2]": {
       "h": "5dbe03b88d55",
@@ -865,8 +941,8 @@
       "t": "Final Cut Pro 現在改採訂閱制了嗎？"
     },
     "cmp:final-cut-pro:qa[4][1]": {
-      "h": "12440a8d156c",
-      "t": "Apple 仍以 $299.99 美元在美國販售 Mac 應用程式。您也可以訂閱 Apple Creator Studio，月費 $12.99，或年費 $129。Apple 將 MotionVFX 列為僅供訂閱者使用的額外內容之一。"
+      "h": "3f1cb3ee3cf0",
+      "t": "**不一定要訂閱。**Apple 仍在美國販售 Mac 應用程式，價格為 $299.99。Apple Creator Studio 也包含這款應用程式，每月 $12.99 或每年 $129。Apple 列出 MotionVFX 為僅限訂閱者使用的額外內容。"
     },
     "cmp:final-cut-pro:qa[4][2]": {
       "h": "7d473e807dcb",
@@ -877,8 +953,8 @@
       "t": "YouTube 訪談影片該用哪款剪輯軟體？"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "1fc1affdb911",
-      "t": "Kdenlive 的使用手冊介紹了播放時切換攝影機角度的功能；Shotcut 的版本說明則提到內建語音辨識下載工具。我們還沒試過這兩項功能，建議先用一小段訪談素材測試，再決定要用哪款程式。"
+      "h": "b84c03f8e22e",
+      "t": "**多機位拍攝選 Kdenlive，想快速加字幕選 Shotcut。**Kdenlive 可以在播放時切換角度，Shotcut 則能在應用程式內下載語音辨識模型。\n\n我們都還沒試過，請先用短片段測試自己的訪談，再決定使用哪一款。"
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",
@@ -889,20 +965,12 @@
       "t": "我可以把可編輯的剪輯版本交回給使用 Final Cut Pro 的剪輯師嗎？"
     },
     "cmp:final-cut-pro:qa[6][1]": {
-      "h": "aae1a69ed74e",
-      "t": "建議先一起試剪一小段場景。FilmCraft 的文件提到可匯出 FCPXML，但我們還沒在 Final Cut Pro 中開啟過它匯出的檔案。決定用於完整專案之前，請對方修改一處剪輯，並對照完成的影片檢查標題、音效和時間是否一致。"
+      "h": "80a968abff41",
+      "t": "**先一起試剪一小段場景。**FilmCraft 可以匯出 FCPXML，但我們還沒在 Final Cut Pro 中開啟它的檔案。決定處理整個專案前，請對方修改一個剪接，並對照完成的影片檢查標題、聲音和時間。"
     },
     "cmp:final-cut-pro:qa[6][2]": {
       "h": "acde47d10de8",
       "t": "FilmCraft 的交換格式"
-    },
-    "gr:alternatives/final-cut-pro:FilmCraft:Performance.s": {
-      "h": "a5b983c60f1a",
-      "t": "FilmCraft 沒有速度評分。我們準備測試時，它的網頁版使用 4K 檔案曾兩度停止運作。"
-    },
-    "gr:alternatives/final-cut-pro:FilmCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
     }
   }
 }

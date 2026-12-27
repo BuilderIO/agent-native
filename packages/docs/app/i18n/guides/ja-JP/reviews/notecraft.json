@@ -5,8 +5,8 @@
       "t": "NoteCraft レビュー：OneNote の代わりになる？"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "2026年12月にテスト · Mac で NoteCraft 0.0.42 を使用（Windows と Linux でも動作し、Android のテスト版もあります）"
+      "h": "7636bba034b8",
+      "t": "2026年12月レビュー · Mac（Windows と Linux でも利用可能。Android 版はテスト中）"
     },
     "rev:notecraft:intro": {
       "h": "da72f21762ab",
@@ -33,8 +33,8 @@
       "t": "Mac では、色付きのセクションでページを分けられます。検索結果は開いているページの横に表示されるため、ノートブックをまたいでトピックを追えます。"
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "t": "Agent-Native で NoteCraft を使う場合は、別の場所にもコピーを保存してください。File メニューがフリーズし、ノートブックのエクスポートに失敗しました。また、ページやセクションを削除すると、ごみ箱のエラーが表示されました。"
+      "h": "cfc2d13a45fa",
+      "t": "Agent-Native の外にもバックアップを保存してください。ノートをエクスポートできず、「File」メニューがフリーズし、ページやセクションを削除しようとするとゴミ箱のエラーが表示されました。新しい Web 版では「File」メニューを使えました。"
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -153,8 +153,8 @@
       "t": "取り込むもの"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "取り込んだノートブックを使う前に、大切なページ、特に画像や手書き文字を確認してください。"
+      "h": "084477145b95",
+      "t": "元の資料を片付ける前に、よく使うページの**画像と手書き文字を確認してください**。"
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "プランにスケッチやラベルを付けられますか？"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "t": "**プランの変更に合わせて、ラベルや画像を個別に移動できます。**Agent-Native で NoteCraft を再起動しても、入力したメモはそのまま残りました。"
+      "h": "0f50fe9e2f0f",
+      "t": "**画像の下にあるラベルを動かさずに、ラベルだけを移動できます。** Agent-Native では、再起動しても入力したメモは置いた場所に残っていました。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft でメモを見つけられますか？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "t": "**検索すると、探している単語を含むページがすべて見つかりました。**結果は開いているページの横に表示されるので、最初からやり直さずに複数の候補を確認できます。\n\nNoteCraft によると、設定後は画像内のラテン文字の印刷された文字も読み取れるそうです。この機能はまだ試していません。"
+      "h": "c032821f64e9",
+      "t": "**検索結果は開いているページの横に表示されます。** 最初からやり直さずに、複数のページを確認できます。検索語が含まれるページはすべて検索結果に表示されました。\n\nセットアップ後、NoteCraft では画像内のラテン文字で印刷された単語も検索できます。この機能はまだ試していません。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
