@@ -92,10 +92,10 @@
     },
     "notes": {
       "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
-      "EffectCraft": "EffectCraft 0.26.0 opened all 16 in Chrome 159 on macOS 26.6.2. We checked names, dimensions, frame rates, durations, layer counts, backgrounds, work areas and nested composition settings. Three files differed from the published data. One lost two settings for nested compositions, one used automatic resolution and one opened at 1920 × 1080 instead of 100 × 100. Every import warned about frame numbering. That warning alone didn’t count as a failure."
+      "EffectCraft": "All 16 opened, with frame-numbering warnings on every import. Three differed: one lost nested composition settings, one switched to automatic resolution and one opened at 1920 × 1080 instead of 100 × 100."
     },
     "openingOnly": true,
-    "note": "Graded on 16 small After Effects projects published by Fortiche in py-aep, with 40 compositions and no external footage. We compared the imported compositions with the accompanying data. We didn’t test rendered frames or saving back to After Effects."
+    "note": "The grade covers opening 16 small After Effects projects with no external footage. It doesn’t cover rendered frames or saving changes back to After Effects."
   },
   "dbdiagram-io": {
     "label": "Published designs that came back complete",
