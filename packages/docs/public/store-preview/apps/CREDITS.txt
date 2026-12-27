@@ -3259,3 +3259,7 @@ guides/photocraft/photocraft-owl-bg-remove.webp
 
 guides/shotcut/export-shotcut.webp
   Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed export of an invented title card in the Jobs panel.
+
+guides/designcraft/pdf-before-page.webp
+guides/designcraft/designcraft-import-loss.webp
+  Captured by us on Dec 27, 2026. Connected Interaction Kit, id-studiolab (TU Delft IDE), 2024 kit booklet, unmodified: page 3 (Contents) of 2024_Kit_Booklet(RGB_Digital_Publishing).pdf and 2024_Kit_Booklet(Digital).idml opened in DesignCraft web edition without the booklet's fonts installed. Source: https://github.com/id-studiolab/Connected-Interaction-Kit/tree/eda4ce2ccef51cf8a8af51dd42bef8ac5e501739/production_files/2026_edition/booklet . License: CERN-OHL-S 2.0 (https://github.com/id-studiolab/Connected-Interaction-Kit/blob/eda4ce2ccef51cf8a8af51dd42bef8ac5e501739/LICENSE).
