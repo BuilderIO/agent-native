@@ -1049,3 +1049,12 @@ export const librecadIsland: StudyClip = {
   height: 800,
   alt: "LibreCAD floor plan of a made-up studio. Window Zoom boxes the kitchen island, showing its 2410 dimension, then Auto Zoom returns to the full plan.",
 };
+
+export const texturecraftPaint: StudyClip = {
+  src: "/store-preview/guides/texturecraft-review/texturecraft-paint-clip.mp4?v=ac7ff8bf1a",
+  poster:
+    "/store-preview/guides/texturecraft-review/texturecraft-paint-clip.webp?v=68869ef912",
+  width: 1280,
+  height: 768,
+  alt: "TextureCraft with a plain white ball on the left and its blank flat texture on the right. The pointer paints one wide dark-red stroke across the ball, which also appears on the flat texture, then the stroke is undone.",
+};
