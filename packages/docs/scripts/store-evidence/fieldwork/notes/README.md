@@ -62,3 +62,11 @@ A warmup with a different capture method failed. All 24 preliminary rounds excee
 December 20, 2026 · Shared M5 Pro · Playwright 1.63.0 · Headless Chromium 153.0.8010.12 at 1,300 × 840. After two warmup cycles per app, we checked that the target region matched its reference screenshot and confirmed the match 220 ms later. Each app went first three times in the six retained rounds.
 
 After all initial notebook rounds failed the whole-disk check (a difference of at least 0.50 MB in total disk transfers between apps on either action), we changed the disk check for the new notebook and video runs. We measured browser disk transfers and file page-ins alongside system swap activity. All three stayed flat in accepted rounds. Other processes still used the disk. The shared host had 33 other headless processes. We did not retain the public editor’s script build identifiers.
+
+## Copying a long note in NoteCraft desktop 0.0.42
+
+On December 26, 2026, we pasted a synthetic 176,271-word guide into a new local note. The saved page contained every word in order, including all 1,332 words in 32 tables.
+
+We repeated the copy in a fresh notebook with the same guide. We clicked inside the note, pressed Command+A twice and checked that NoteCraft said “The whole page is selected.” We clicked Copy on the Home tab and checked the plain text. After excluding the date and time NoteCraft added, the remaining 174,939 words matched the guide exactly with the table rows removed. We didn’t test pasting into another app.
+
+That left two comparable jobs, opening the note and finding a word. A speed grade needs three.
