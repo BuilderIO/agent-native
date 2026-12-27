@@ -277,8 +277,8 @@
       "t": "**Tus presentaciones antiguas se quedan atrás.** No encontramos ningún importador de PowerPoint en Open Slide, así que tendrás que rehacer una presentación existente o conservarla en PowerPoint."
     },
     "alt:powerpoint:app:openslide.rev.bad[1]": {
-      "h": "be19959fbe34",
-      "t": "**Las copias para PowerPoint necesitan retoques.** Dos personas informan de animaciones perdidas en sus exportaciones, y otra dice que las tablas son difíciles de editar."
+      "h": "3d2820c14f43",
+      "t": "**Pierdes algunas herramientas de edición en PowerPoint.** El texto y las formas siguieron siendo editables en un Mac, pero la tabla se dividió en cuadros y el gráfico se convirtió en una imagen. Dos usuarios también informaron de que perdían las animaciones."
     },
     "alt:powerpoint:app:openslide.rev.bad[2]": {
       "h": "e6a5f7398813",
