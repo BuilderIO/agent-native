@@ -305,7 +305,12 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "google-sheets",
       note: "We timed pasting, filling and recalculating 25,000 rows against GridCraft in Chrome on Linux. We didn’t use Excel files. The timer could stop up to 0.35 seconds late, enough to change the grade.",
     };
-  if (slug === "typora" && name === "MarkText" && reviewId !== "marktext")
+  if (
+    slug === "typora" &&
+    name === "MarkText" &&
+    reviewId !== "marktext" &&
+    reviews.some(({ id }) => id === "marktext")
+  )
     return {
       source: "marktext",
       href: "/apps/reviews/marktext/#performance",
