@@ -43,7 +43,7 @@ export const conductor: GuideData = {
         id: "agent-finished",
         name: "See when an agent finishes",
         values: ["unknown", "verified", "verified"],
-        note: "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor’s docs describe workspaces reaching review on their own schedule, but don’t say how you see an agent finish. Emdash shows each agent’s state next to its task in the sidebar.",
+        note: "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor’s docs describe workspaces reaching review on their own schedule, but the pages we read don’t say how you see an agent finish. Emdash shows each agent’s state next to its task in the sidebar.",
         sources: [
           "https://www.conductor.build/docs/concepts/workflow",
           "https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md",

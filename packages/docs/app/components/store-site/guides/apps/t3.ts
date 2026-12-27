@@ -51,7 +51,7 @@ export const t3: AppGuide = {
       "Conductor includes the agents. T3 Code can install Claude Code and Codex for you. You add OpenCode yourself.",
     "comment-lines": "Comments go back to the agent as instructions.",
     "agent-finished":
-      "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor\u2019s docs describe workspaces reaching review on their own schedule, but don\u2019t say how you see an agent finish.",
+      "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor\u2019s docs describe workspaces reaching review on their own schedule, but the pages we read don\u2019t say how you see an agent finish.",
     "pull-requests":
       "Conductor adds a Checks page that shows what still blocks a merge. In T3 Code, you can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.",
     "setup-scripts":
