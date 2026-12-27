@@ -4,6 +4,8 @@ const summary =
   "Google Slides made the PDF in 19 seconds. DeckCraft took over three minutes, but saved a PowerPoint file in 0.18 seconds against Google’s 6.11 seconds.";
 export const googleSlidesTrial: Trial = {
   summary,
+  graded: true,
+  metric: "Opening and exporting a 465-slide presentation",
   fullGroup: true,
   platform: "mac",
   scope:
@@ -55,9 +57,76 @@ export const googleSlidesTrial: Trial = {
       ],
     },
   ],
+  apart: true,
+};
+
+export const powerpointTrial: Trial = {
+  fullGroup: true,
+  platform: "mac",
+  scope:
+    "Three rounds for saving and five for opening and duplicating · Mac · December 27, 2026",
   gradeNotes: {
+    "Microsoft PowerPoint":
+      "We timed PowerPoint for Mac against DeckCraft for Mac on opening, duplicating and saving a 31-slide presentation.",
+    DeckCraft:
+      "We timed DeckCraft’s Mac app against PowerPoint for Mac. Agent-Native installs the web edition.",
     "Google Slides":
       "We timed opening and exporting a 465-slide deck against DeckCraft on one Mac. Google Slides ran online and DeckCraft ran locally. PowerPoint was outside this test.",
   },
-  apart: true,
+  separateGradeSources: {
+    shared: "DeckCraft",
+    other: "Microsoft PowerPoint",
+    extra: "Google Slides",
+    sentence:
+      "PowerPoint’s grade comes from timing it against DeckCraft’s Mac app. We graded Google Slides separately, against DeckCraft’s web edition on a 465-slide deck. The two grades can’t be compared directly.",
+  },
+  summary:
+    "**DeckCraft duplicated 31 slides in 0.57 seconds and PowerPoint took 1.74.** PowerPoint saved the file in 0.65 seconds against DeckCraft’s 1.31. Opening took about three seconds in both.",
+  method:
+    "December 27, 2026 · We used PowerPoint for Mac 16.118 and DeckCraft’s Mac app 0.20.0 on one Mac with an M4 Max. Both opened fresh copies of the same 66 MB presentation with 31 slides, and we alternated which app went first. We used the middle time for each job.\n\nOpening ended when the first slide and the slide list were fully drawn. We read that from the saved screen recordings, because DeckCraft’s update notice and a PowerPoint welcome tip sometimes changed the screen later. In round 11 the notice arrived with the finished slide, so DeckCraft’s time includes it. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, and ended when the slide list stopped changing. For saving, we changed a word throughout the deck, pressed Command-S and waited for the finished file.\n\nOther work was running on this Mac. We planned to count a round only if the processor was at least half idle before each job. We dropped rounds 8 and 9 for that reason, and round 6 was incomplete. We ran five rounds for opening and duplicating because their times varied by more than 15%. We kept round 13 for duplicating even though the Mac was busier than our limit before DeckCraft’s turn. Without it, both grades stay the same. We also tried replacing a word throughout the deck, but both apps finished in under 0.4 seconds, too quick to grade.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/powerpoint-deckcraft/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Microsoft PowerPoint",
+      tasks: [
+        {
+          task: "Open a 31-slide presentation",
+          ms: [3133, 2990, 2795, 3551, 3885],
+          rounds: [2, 3, 4, 10, 11],
+        },
+        {
+          task: "Duplicate all 31 slides",
+          ms: [3127.3, 3135.1, 1536, 1604.5, 1735.6],
+          rounds: [5, 7, 10, 13, 14],
+        },
+        {
+          task: "Save the changed presentation",
+          ms: [604.3, 682.6, 653.3],
+          rounds: [2, 3, 4],
+        },
+      ],
+    },
+    {
+      app: "DeckCraft",
+      tasks: [
+        {
+          task: "Open a 31-slide presentation",
+          ms: [2786, 2848, 962, 2730, 3058],
+          rounds: [2, 3, 4, 10, 11],
+        },
+        {
+          task: "Duplicate all 31 slides",
+          ms: [579.5, 598.8, 574.3, 550.7, 572],
+          rounds: [5, 7, 10, 13, 14],
+        },
+        {
+          task: "Save the changed presentation",
+          ms: [1465.2, 1313.3, 1292.1],
+          rounds: [2, 3, 4],
+        },
+      ],
+    },
+  ],
 };

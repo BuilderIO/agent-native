@@ -734,13 +734,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
     "Open Slide": {},
   },
   "alternatives/premiere-pro": {},
@@ -1173,13 +1167,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
   },
   "reviews/designcraft": {
     DesignCraft: {

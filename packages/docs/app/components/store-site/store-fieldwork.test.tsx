@@ -1131,14 +1131,22 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
   expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
 });
 
-// oracle-change: Google Slides and DeckCraft completed the 465-slide test. PowerPoint remains ungraded.
-it("keeps the Slides export grades separate from PowerPoint and Pitch", () => {
+// oracle-change: PowerPoint and DeckCraft for Mac completed the 31-slide test. Google Slides keeps its separate 465-slide grade.
+it("grades PowerPoint and Google Slides in separate tests", () => {
   const guide = alternatives.find((page) => page.slug === "powerpoint");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
-  expect(fieldwork?.additionalTrials).toBeUndefined();
-  const scores = speedScores(["Google Slides", "DeckCraft"], fieldwork?.trial);
+  const main = speedScores(
+    ["Microsoft PowerPoint", "DeckCraft"],
+    fieldwork?.trial,
+  );
+  expect(main[0]?.score).toBeCloseTo(71, 2);
+  expect(main[1]?.score).toBeCloseTo(83.09, 2);
+  expect(originalScores.performance).toBe(main[0]?.score);
+  const scores = speedScores(
+    ["Google Slides", "DeckCraft"],
+    fieldwork?.additionalTrials?.[0],
+  );
   expect(scores[0]?.score).toBeCloseTo(35.843, 3);
   expect(scores[1]?.score).toBeCloseTo(45.503, 3);
   expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(

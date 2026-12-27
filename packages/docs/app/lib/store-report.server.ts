@@ -425,7 +425,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "powerpoint" && name === "DeckCraft")
     return {
       source: "pitch",
-      note: "This speed letter covers DeckCraft’s web edition against Pitch and Open Slide (not PowerPoint, and not DeckCraft for Mac).",
+      note: "This speed letter covers DeckCraft’s web edition, the one Agent-Native installs, against Pitch and Open Slide. In our separate test against PowerPoint, DeckCraft’s Mac app earned a B.",
     };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
