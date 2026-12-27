@@ -6,9 +6,13 @@ import { storeFieldwork } from "../../lib/store-fieldwork.server";
 import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
+import { excel } from "./guides/comparisons/excel";
+import { univerCalcLinuxTrial } from "./guides/google-sheets-performance";
 import { alternatives } from "./store-alternatives-data";
 import {
+  ApartGrades,
   matchedTasks,
+  speedScores,
   speedRatios,
   type Trial,
   WorkflowTrial,
@@ -239,4 +243,29 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
     comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
   ).toBeCloseTo(12.86843, 4);
   expect(reviewReport(review).score.performance).toBeCloseTo(40.4141, 4);
+});
+
+it("shows each separate spreadsheet pair with its own scores", () => {
+  for (const [trial, expected] of [
+    [
+      excel.additionalTrials?.find((t) => t.platform === "mac"),
+      [21.477, 84.328],
+    ],
+    [univerCalcLinuxTrial, [65.761, 100]],
+  ] as const) {
+    assert(trial);
+    const scores = speedScores(
+      trial.runs.map((run) => run.app),
+      trial,
+    );
+    const view = render(<ApartGrades trial={trial} />);
+    const rows = view.getAllByRole("listitem");
+    expected.forEach((score, index) => {
+      expect(scores[index]?.score).toBeCloseTo(score, 3);
+      expect(rows[index]?.textContent).toContain(
+        score === 100 ? "100" : score.toFixed(1),
+      );
+    });
+    view.unmount();
+  }
 });
