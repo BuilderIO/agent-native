@@ -18,10 +18,10 @@ export const openpencil: AppGuide = {
   description:
     "OpenPencil lets you edit local Figma files for free. See how it handles design changes and where you’ll miss prototypes, plugins and team libraries.",
   intro:
-    "OpenPencil lets you edit a local Figma file without an account. If you change a heading, **what else changes when the file goes back to Figma?**",
+    "You only need to change a heading. **What else changes** when the file goes back to Figma?",
   verdict: {
     intro:
-      "OpenPencil lets you edit a local Figma file without an account. If you change a heading, **what else changes when the file goes back to Figma?**",
+      "You only need to change a heading. **What else changes** when the file goes back to Figma?",
     good: [
       "**No conversion is needed.** Use Save As to keep your edits in a separate Figma file.",
       "**You can work offline.** Local designs can be edited without signing in.",
