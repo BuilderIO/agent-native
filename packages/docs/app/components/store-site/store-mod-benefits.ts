@@ -1054,11 +1054,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Scroll two versions of a document together in split view**, so the matching places stay lined up as you read.",
     points: [
-      "Both sides move together instead of you scrolling each one back to the same spot.",
       "Scrolling is proportional, so halfway down a long page moves the other side halfway down its page too.",
     ],
     howTo:
-      "Open the two versions in split view with Link scrolling on, then scroll either side.",
+      "Open two pages in split view, choose Link scrolling to pair them, then scroll either side.",
   },
   "zen-smart-history": {
     intro: "**Find a past visit again without opening the full history list**.",
