@@ -31,10 +31,10 @@ export const superhuman: GuideData = {
         id: "keyboard",
         name: "Clear mail from the keyboard",
         values: ["verified", "verified", "partial"],
-        note: "Agent-Native Mail’s listing says you can work through your inbox from the keyboard. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
+        note: "Agent-Native Mail’s code binds J and K or arrow keys to move through conversations, E to archive, R to reply and Enter to open. Thunderbird has shortcuts, including a button for its filter bar, but it is not built around clearing mail from the keyboard alone.",
         sources: [
           "https://help.superhuman.com/hc/en-us/articles/46005701270541-Keyboard-Shortcuts-in-Superhuman-Mail",
-          "https://www.agent-native.com/apps/store/mail/",
+          "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailList.tsx",
           "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/about3Pane.ftl",
         ],
       },
@@ -216,6 +216,8 @@ export const superhuman: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "Superhuman still owns the **fastest keyboard routine, follow-up reminders and built-in offline support** across Gmail, Microsoft 365 and mobile.\n\nAgent-Native Mail covers keyboard triage, split tabs, snooze, send later and AI summaries for Gmail in a browser, while Thunderbird adds free desktop offline mail and Microsoft 365 setup without a monthly fee.",
   feedback: [
     {
       name: "Superhuman",
@@ -268,9 +270,15 @@ export const superhuman: GuideData = {
       "How Superhuman’s read statuses work",
       "https://help.superhuman.com/hc/en-us/articles/46005603745293-Read-Statuses-and-Recent-Opens-Feed",
     ],
+    [
+      "Which one brings several accounts into one inbox?",
+      "**Thunderbird and Agent-Native Mail both do.** Thunderbird’s Unified Folders groups accounts in one list, and Agent-Native Mail combines multiple Gmail accounts. Superhuman connects to several accounts, but its head of community wrote it has no plans for a unified inbox.",
+      "Superhuman community thread",
+      "https://connect.superhuman.com/t/introducing-superhuman/57946/57",
+    ],
   ],
   takeaway:
-    "**Try Thunderbird first if you want a free desktop inbox.** Keep Superhuman if you rely on its keyboard routine or read receipts.\n\n**Try Agent-Native Mail alongside Thunderbird or Superhuman if you use Gmail and want a free web inbox.**",
+    "**Try Thunderbird first** if you want a free desktop app that works offline, brings several accounts into one inbox, or needs to connect to Microsoft 365.\n\n**Try Agent-Native Mail beside your current app** if you use Gmail and want keyboard triage, split tabs, snooze and AI summaries in a browser without paying monthly.\n\n**Keep Superhuman** if you depend on its speed, follow-up reminders, read receipts, or iPhone and offline support all in one place.",
   method:
-    "Superhuman’s answers come from its plans and help pages and its community forum, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We used its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 10 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Superhuman.",
+    "Superhuman’s answers come from its plans and help pages and its community forum, and we haven’t used it. This page covers the newer Agent-Native Mail web app. We checked its public code in templates/mail, its listing in Apps & Mods and published mod pictures. Anything we couldn’t confirm is marked unknown. We don’t grade an app’s features while the unknown ones could change its grade. We make Agent-Native Mail. Thunderbird’s answers come from its public code and release dates. For the pictures, we opened Thunderbird 153.9, its long-term release, on Linux with made-up mail and events. We didn’t connect an account or test its features. Each app’s user feedback sources are listed with its reports. A user feedback grade needs 10 reports. Compatibility doesn’t apply here. All three apps open the same mailbox, and none has a file format of its own for another app to open. We left searching mail and attaching files out of the feature table, because we couldn’t check them in Superhuman.",
 };
