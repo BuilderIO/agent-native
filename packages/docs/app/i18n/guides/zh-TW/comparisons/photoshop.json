@@ -637,12 +637,12 @@
       "t": "CC0 1.0"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "我們尚未完成 Photoshop 在這項比較中的計時。"
+      "h": "f071ee1fb335",
+      "t": "我們目前還沒有 Photoshop 開啟大型 PSD、匯出 PNG 與儲存分層 PSD 的可用耗時數據。其儲存視窗未向我們的計時器提供檔案儲存位置，因此我們修改了計時器並仍在測試中。"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "t": "未測試"
     },
     "gr:alternatives/photoshop:Compositor:User feedback.s": {
       "h": "6d03d5571f93",

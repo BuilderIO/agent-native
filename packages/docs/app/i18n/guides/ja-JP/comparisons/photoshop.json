@@ -637,8 +637,8 @@
       "t": "CC0 1.0"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "この比較に向けた Photoshop の計測は、まだ終わっていません。"
+      "h": "f071ee1fb335",
+      "t": "大きなPSDを開く、PNGを書き出す、レイヤー付きPSDを保存する処理について、Photoshopの有効な計測時間はまだありません。保存ウィンドウからタイマーにファイルの保存先が伝わらなかったため、タイマーを変更して現在テストを続けています。"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

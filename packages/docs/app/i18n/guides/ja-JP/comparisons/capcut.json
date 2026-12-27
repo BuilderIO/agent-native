@@ -1009,12 +1009,12 @@
       "t": "評価なし"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concatでは、10分のテスト編集を開き、確認対象の8か所すべてに移動できます。読み込みと書き出しのテストは完了していないため、速度評価はまだありません。"
+      "h": "01720f4893db",
+      "t": "最初の3回の計測では、プロジェクトを開いてクリップを読み込むまでのConcatの時間にばらつきが大きすぎました。速度を評価する前に、さらに2回計測を行っています。"
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "比較対象外"
+      "h": "f83d298e6751",
+      "t": "未評価"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",
