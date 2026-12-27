@@ -122,7 +122,7 @@ export const pdfcraft: AppGuide = {
       "Our 23 PDFs included three originals and 20 made from published presentations. Separately, we split a book into ten files and filled in three forms from the command line on Mac. We checked the answers in MuPDF, not Acrobat.",
     ],
     [
-      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t verify certificate signing in Pro. Counting that row as zero leaves its Features letter unchanged.",
+      "On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We stopped at the password step when creating a digital ID in Pro, so we relied on Adobe’s documentation for signing.",
     ],
     [
       "On December 26, 2026, we signed a test PDF in free Acrobat Reader 26.003.22210 for Mac without signing in. We used a certificate we created and saved to a file.",
