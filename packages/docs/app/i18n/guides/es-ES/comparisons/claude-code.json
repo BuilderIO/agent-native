@@ -745,8 +745,8 @@
       "t": "Sin probar"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "Aplicación de escritorio de OpenCode con un proyecto inventado de un ferry abierto. Escribir @src en el cuadro de mensaje abre un selector que muestra la carpeta src y dos archivos de TypeScript inventados."
+      "h": "424dd7fdf5a2",
+      "t": "Edición web de OpenCode con un proyecto ficticio de Summit Studio abierto. Al escribir @src/ en el cuadro de mensajes se abre el selector de mención de archivos y se desplaza por archivos TypeScript y CSS; luego se cierra y vacía el campo de redacción."
     }
   }
 }
