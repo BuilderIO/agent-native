@@ -677,12 +677,12 @@
       "t": "Mischen von 16 Audiospuren auf einem Mac"
     },
     "cmp:ableton-live:add[0].summary": {
-      "h": "1b802525fb7f",
-      "t": "Ableton Live war bereit, alle 16 Spuren in 2.05 Sekunden abzuspielen. openDAW brauchte 5.51 Sekunden. Live war auch mit dem WAV-Export und dem Wiederöffnen der gespeicherten Session schneller fertig."
+      "h": "ef1f0898ccad",
+      "t": "Alle 16 Spuren erschienen in etwa einer fünftel Sekunde in Ableton Live und in fünfeinhalb Sekunden in openDAW. Live kann die Spuren abspielen, während es ihre Wellenformen zeichnet. Live hat auch den WAV-Export schneller abgeschlossen und die gespeicherte Session früher wieder geöffnet."
     },
     "cmp:ableton-live:add[0].method": {
-      "h": "32a6d101bc00",
-      "t": "Auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 haben wir 16 synthetische Stereo-WAV-Dateien mit jeweils 90 Sekunden in die Desktop-Testversion von Ableton Live 12 Suite und in openDAW in Chrome 159 importiert. openDAW erhielt dieselben Dateien in einem unkomprimierten ZIP. Wir stoppten, als alle Spuren an Ort und Stelle und abspielbereit waren. Das Drücken der Leertaste unmittelbar danach startete in jeder Runde die Wiedergabe. Live analysierte danach noch etwa 11 Sekunden weiter. Wir haben nicht gemessen, wann seine Wellenformen erschienen. Wir haben jeden Stereo-Mix bis zur letzten Änderung an der vollständigen WAV-Datei auf der Festplatte gemessen, ohne die Zeit für die Eingabe des Pfads einzurechnen. Wir haben die Dateien mit 44.1 kHz und 16-bit nach der Messung geprüft. Wir haben Import und Export für beide Apps wiederholt, weil die ersten Messungen an unterschiedlichen Punkten stoppten. Für diese Aufgaben haben wir die drei neuen Runden verwendet und die fünf ursprünglichen Runden für das Wiederöffnen der jeweils eigenen gespeicherten Session jeder App behalten. Die Zeiten zum Wiederöffnen von Live lagen zwischen 0.82 und 1.01 Sekunden. Wir wechselten ab, welche App zuerst an der Reihe war."
+      "h": "087903c98230",
+      "t": "Auf einem M4 Mac mit 16 GB Speicher und macOS 26.6.2 haben wir 16 synthetische Stereo-WAV-Dateien mit jeweils 90 Sekunden in die Desktop-Testversion von Ableton Live 12 Suite und in openDAW in Chrome 159 importiert. openDAW nahm dieselben Dateien in einem unkomprimierten ZIP entgegen. Wir haben die Importe anhand von Bildschirmaufzeichnungen wiederholt, weil die früheren Software-Prüfungen hinter dem Bildschirm zurückbleiben konnten. Wir haben beim ersten Frame gestoppt, der alle 16 Spuren an ihrem Platz und ohne Importdialog zeigte. Der Median betrug 192.8 ms in Live und 5594.9 ms in openDAW. In einer separaten Prüfung starteten beide Apps die Wiedergabe beim ersten Druck der Leertaste. Live zeichnete dabei noch seine Wellenformen. Wir haben jeden Stereo-Mix vom letzten Schritt bis zur vollständigen WAV-Datei auf der Festplatte getaktet, ohne die Zeit für die Eingabe des Pfads zu berücksichtigen. Wir haben die 44.1 kHz, 16-Bit-Dateien nach der Zeitmessung geprüft. Wir haben die Exporte wiederholt, weil die ursprünglichen Uhren an unterschiedlichen Punkten stoppten. Wir haben alle fünf Runden für das erneute Öffnen der jeweils eigenen gespeicherten Session jeder App behalten. Die Zeiten für das erneute Öffnen in Live lagen zwischen 0.82 und 1.01 Sekunden. Wir haben abgewechselt, welche App zuerst kam."
     }
   }
 }

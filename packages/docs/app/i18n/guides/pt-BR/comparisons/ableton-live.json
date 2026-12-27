@@ -677,12 +677,12 @@
       "t": "Mixagem de 16 faixas de áudio em um Mac"
     },
     "cmp:ableton-live:add[0].summary": {
-      "h": "1b802525fb7f",
-      "t": "O Ableton Live estava pronto para tocar todas as 16 faixas em 2.05 segundos. O openDAW levou 5.51 segundos. O Live também terminou a exportação em WAV e reabriu a sessão salva mais rápido."
+      "h": "ef1f0898ccad",
+      "t": "Todas as 16 faixas apareceram em cerca de um quinto de segundo no Ableton Live e cinco segundos e meio no openDAW. O Live pode reproduzir as faixas enquanto desenha suas formas de onda. O Live também terminou a exportação em WAV e reabriu a sessão salva mais cedo."
     },
     "cmp:ableton-live:add[0].method": {
-      "h": "32a6d101bc00",
-      "t": "Em um Mac M4 com 16 GB de memória e macOS 26.6.2, importamos 16 arquivos WAV sintéticos estéreo de 90 segundos cada para o teste para desktop do Ableton Live 12 Suite e para o openDAW no Chrome 159. O openDAW recebeu os mesmos arquivos em um ZIP sem compressão. Paramos quando todas as faixas estavam no lugar e prontas para tocar. Pressionar a barra de espaço logo depois iniciou a reprodução em todas as rodadas. O Live continuou analisando por cerca de 11 segundos depois disso. Não medimos quando suas formas de onda apareceram. Cronometramos cada mixagem estéreo até a última alteração no WAV completo em disco, sem contar o tempo gasto inserindo o caminho. Verificamos os arquivos de 44.1 kHz e 16 bits depois da cronometragem. Repetimos a importação e a exportação dos dois apps porque os primeiros cronômetros pararam em pontos diferentes. Usamos as três rodadas novas para essas tarefas e mantivemos as cinco rodadas originais para reabrir a sessão salva de cada app. Os tempos de reabertura do Live variaram de 0.82 a 1.01 segundos. Alternamos qual app começava primeiro."
+      "h": "087903c98230",
+      "t": "Em um Mac M4 com 16 GB de memória e macOS 26.6.2, importamos 16 arquivos WAV estéreo sintéticos de 90 segundos cada no teste desktop do Ableton Live 12 Suite e no openDAW no Chrome 159. O openDAW aceitou os mesmos arquivos em um ZIP não compactado. Repetimos as importações usando gravações de tela porque as verificações anteriores do software podiam ficar atrás da tela. Paramos no primeiro quadro mostrando todas as 16 faixas posicionadas com a caixa de diálogo de importação fechada. A mediana foi de 192.8 ms no Live e 5594.9 ms no openDAW. Em uma verificação separada, ambos os apps iniciaram a reprodução no primeiro toque da barra de espaço. O Live ainda estava desenhando suas formas de onda. Cronometramos cada mix estéreo até a última alteração no arquivo WAV completo em disco, excluindo o tempo gasto para inserir o caminho. Verificamos os arquivos de 44.1 kHz, 16-bit após a cronometragem. Repetimos as exportações porque os relógios originais pararam em pontos diferentes. Mantivemos todas as cinco rodadas para reabrir a sessão salva de cada app. Os tempos de reabertura do Live variaram de 0.82 a 1.01 segundos. Alternamos qual app começava primeiro."
     }
   }
 }
