@@ -491,11 +491,11 @@ export const braveScroll: StudyClip = {
 };
 
 export const zenScroll: StudyClip = {
-  src: "/store-preview/apps/zen-clip.mp4?v=a9c024b466",
-  poster: "/store-preview/apps/zen-clip.webp?v=6c82e1849a",
+  src: "/store-preview/apps/zen-clip.mp4?v=24b2cffec2",
+  poster: "/store-preview/apps/zen-clip.webp?v=1539a176db",
   width: 1280,
   height: 800,
-  alt: "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top.",
+  alt: "Zen scrolls down an article about street trees to a temperature chart, then back toward the top.",
 };
 
 export const notecraftDrag: StudyClip = {
