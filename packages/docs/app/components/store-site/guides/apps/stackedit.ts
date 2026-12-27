@@ -136,7 +136,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit (Apache-2.0). Editor example with our fictional notes."],
+      credit: [
+        "StackEdit (Apache-2.0). Editor example with our fictional notes.",
+      ],
     },
     {
       kind: "story",
@@ -389,4 +391,3 @@ export const stackedit: AppGuide = {
     },
   },
 };
-
