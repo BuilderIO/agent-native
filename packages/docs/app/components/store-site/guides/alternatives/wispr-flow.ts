@@ -114,6 +114,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Cloud mode sends your audio to a provider.** That only happens with a cloud provider you connect. The local mode stays on your machine.",
+          "**Cloud features are paid.** OpenWhispr's maker lists the personal cloud API and MCP features as paid. On-device use has no account or word limit.",
           "**There is no phone app.** OpenWhispr is for Mac, Windows and Linux.",
         ],
         questions: [
