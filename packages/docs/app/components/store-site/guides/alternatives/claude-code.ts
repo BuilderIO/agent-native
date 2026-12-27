@@ -13,7 +13,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud.",
   original: {
     intro:
-      "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
+      "**Claude Code is Anthropic’s coding agent for Claude models.** You can use it with a paid Claude plan starting with Pro, or pay for API usage.",
     slides: [
       {
         src: "/store-preview/guides/claude-code/claude-code-editor.webp",
@@ -32,7 +32,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions together.",
+        "**When several jobs are running, the questions that need an answer are grouped together.** Claude Code’s terminal view puts them in one place.",
       good: [
         "**It can remember the little things.** One developer says Claude Code remembers the terms they use and tracks details they’d otherwise overlook.",
         "**You can close your laptop.** Anthropic says its cloud service runs scheduled jobs for you. Local desktop schedules still need your computer on.",
@@ -78,7 +78,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can Claude Code ask before it edits a file?",
-          a: "Yes. Anthropic says to press Shift+Tab until you see Manual. Claude Code will ask before most edits, commands and web requests.",
+          a: "**Yes.** Anthropic says press Shift+Tab until you see Manual. Claude Code will ask before most edits, commands and web requests.",
           sources: [
             [
               "Claude Code’s permission modes",
@@ -88,7 +88,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           q: "Why are you being charged when you already pay for a plan?",
-          a: "The sign-in decides the bill: Anthropic says a saved API key can put usage on a separate bill, and paid usage credits add work beyond your plan’s limit.",
+          a: "**The sign-in decides the bill.** Anthropic says a saved API key can put usage on a separate bill, and paid usage credits add work beyond your plan’s limit.",
           sources: [
             [
               "Claude Code with a paid plan",
@@ -102,7 +102,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
         {
           q: "Do you have to stop when you reach a limit?",
-          a: "You can wait for your allowance to reset. Anthropic also lets you buy extra usage or move to a larger plan.",
+          a: "**You can wait for your allowance to reset.** Anthropic also lets you buy extra usage or move to a larger plan.",
           sources: [
             [
               "Claude’s usage limits",
@@ -115,7 +115,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   },
   apps: {
     opencode: {
-      intro: "OpenCode lets you switch models without leaving the project.",
+      intro: "**OpenCode lets you switch models without leaving the project.**",
       slides: [
         {
           src: "/store-preview/guides/claude-code/opencode-session.webp",
@@ -134,16 +134,16 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan.",
+          "**You can keep working in the same project when you change models.** One developer switches models depending on the task and the limits of each plan.",
         good: [
           "**You can start for free.** OpenCode offers free models, and its maker lists more than 200 model providers. One developer says they’ve built working products with those and an occasional paid subscription.",
           "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
-          "**You can keep project instructions.** OpenCode’s guide says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
+          "**You can keep project instructions.** OpenCode says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions.",
         ],
         bad: [
           "**A local model can struggle.** One developer says their model stopped in the middle of jobs, so check the changes and run your tests before you move on.",
           "**Free models have different terms.** OpenCode lists how each provider can use what you send. Check before you open a client’s project.",
-          "**Overnight jobs need a computer that stays on.** OpenCode’s documentation and code show how to run its server on another machine. You have to look after that machine yourself.",
+          "**Overnight jobs need a computer that stays on.** OpenCode shows how to run its server on another machine. You have to look after that machine yourself.",
         ],
         quotes: [
           {
@@ -178,14 +178,14 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you use your ChatGPT plan in OpenCode?",
-            a: "OpenCode lists ChatGPT Plus and Pro as sign-in options. You can use the models your plan includes without setting up separate API billing.",
+            a: "**OpenCode lists ChatGPT Plus and Pro as sign-in options.** You can use the models your plan includes without setting up separate API billing.",
             sources: [
               ["OpenCode’s providers", "https://opencode.ai/docs/providers/"],
             ],
           },
           {
             q: "Can you make OpenCode ask before it edits files?",
-            a: "Yes. OpenCode’s guide says you can require approval for edits and commands separately. Check the order of your rules because the last match wins.",
+            a: "**Yes.** OpenCode says you can require approval for edits and commands separately. Check the order of your rules because the last match wins.",
             sources: [
               [
                 "OpenCode’s permissions",
@@ -195,7 +195,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can OpenCode run a scheduled job while my laptop is closed?",
-            a: "Yes. OpenCode’s documentation and code show how to run its server on another computer with access to your project. Ask the agent there to schedule the job and use /automation to manage it.",
+            a: "**Yes.** OpenCode shows how to run its server on another computer with access to your project. Ask the agent there to schedule the job and use /automation to manage it.",
             sources: [
               [
                 "OpenCode’s standalone server",
@@ -217,7 +217,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/claude-code/codex-session.webp",
           alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
-          caption: "Earlier tries failed, and one broke the code.",
+          caption: "Codex CLI ran eight passing tests on a currency function.",
           width: 1920,
           height: 948,
         },
@@ -231,14 +231,14 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Its makers say Codex CLI runs locally on your computer. You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
+          "**Its makers say Codex CLI runs locally on your computer.** You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer.",
         good: [
           "**You can use a model on your own computer, with no account.** Its makers say a local option uses a model server on your own computer, such as Ollama or LM Studio. Codex then downloads the default local model if it is missing, so a downloaded copy can work offline.",
           "**You can open a session on Codex Cloud.** Its makers say a cloud option opens the session on Codex Cloud with a saved cloud environment, so that session does not need your computer to stay on.",
           "**Familiar controls carry over in part.** It reads AGENTS.md project instructions, lets you choose approval and sandbox settings, and lists skills, helper agents, connected tools, hooks and plugins in its terminal.",
         ],
         bad: [
-          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put the files back. Git is the way back for file edits.",
+          "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. With a small local model in our test, earlier tries failed and one broke the code before the tests passed, so keep your work in Git and read each change before you accept it.",
           "**Providers you add must connect in OpenAI’s own format.** Codex builds in OpenAI, Amazon Bedrock, Google Cloud Vertex AI and local Ollama or LM Studio. A provider you add yourself has to connect that way; the older chat format no longer works.",
           "**CLAUDE.md is not read by default.** Codex reads AGENTS.md. You can add CLAUDE.md as a fallback filename in its settings, but its makers do not do that for you.",
         ],
@@ -255,7 +255,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Codex CLI run a job while my computer is off?",
-            a: "A cloud session can. Its makers say a cloud option opens the session on Codex Cloud. A session on your own computer still needs that computer on.",
+            a: "**A cloud session can.** Its makers say a cloud option opens the session on Codex Cloud. A session on your own computer still needs that computer on.",
             sources: [
               [
                 "Codex CLI’s cloud option",
@@ -271,7 +271,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
     heading: "Can you bring your project instructions and settings?",
     table: {
       takeaway:
-        "Carry instructions as AGENTS.md where you can, and let Git be the undo.",
+        "**Carry instructions as AGENTS.md where you can,** and let Git be the undo.",
       columns: [
         "Project instructions (CLAUDE.md)",
         "Git project and undo",

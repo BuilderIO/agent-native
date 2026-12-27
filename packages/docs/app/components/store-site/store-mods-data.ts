@@ -417,13 +417,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "openpencil-merge-shades": {
-    src: "/store-preview/mods/openpencil-merge-shades.mp4?v=2cd0ac4160",
+    src: "/store-preview/mods/openpencil-merge-shades.mp4?v=2c00b2dea5",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/openpencil-merge-shades-result.webp?v=f3c56f41af",
-      alt: "Three blue Harbor sample swatches in OpenPencil with an amber accent below them. Selecting all three and choosing Edit and Merge shades unifies their mixed fills to 2563EB at 100%, then Undo restores the original shades.",
+        "/store-preview/mods/openpencil-merge-shades-result.webp?v=82ef3f0ba1",
+      alt: "A Harbor Ferries departures board on warm cream with four white cards selected in OpenPencil, showing six nearly identical grays in Selection colors. A smooth wipe reveals Merge shades unifying all six grays into one 646B73 fill while preserving the cream canvas, white cards, coral button, and dark ink.",
     },
   },
   "excalidraw-export-grid": {
@@ -437,13 +437,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-focus-peaking": {
-    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=a398734287",
+    src: "/store-preview/mods/lightcraft-focus-peaking.mp4?v=9ff8b21391",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=904a30fa6c",
-      alt: "A sample photo of evergreen trees reflected in a lake, open in LightCraft’s Loupe. Choosing View, Loupe Overlay and Focus Peaking marks tree edges and water reflections in amber, then the marks are turned off.",
+        "/store-preview/mods/lightcraft-focus-peaking-result.webp?v=2854ca91ca",
+      alt: "A Heceta Head Lighthouse coastal cliffs photo open in LightCraft’s Loupe view. A smooth wipe reveals Focus Peaking marking sharp cliff, tree, and water edges in amber while keeping the smooth sky clean.",
     },
   },
   "graphviz-shortest-route": {
@@ -577,13 +577,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "svgedit-merge-shades": {
-    src: "/store-preview/mods/svgedit-merge-shades.mp4?v=b11a34e8a4",
+    src: "/store-preview/mods/svgedit-merge-shades.mp4?v=692bd52812",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/svgedit-merge-shades-result.webp?v=37ecbcf912",
-      alt: "A made-up drawing in SVG-Edit with five shapes in three close blues and a red circle. Choosing Merge shades from the menu previews one blue for all five, and Merge applies it. Then undo brings back the original shades.",
+        "/store-preview/mods/svgedit-merge-shades-result.webp?v=0711457a1a",
+      alt: "A harbor lighthouse illustration in SVG-Edit with five close blue water shapes, cream sky, and red-and-white lighthouse. A smooth wipe shows Merge shades unifying the five blue shapes into one #2563EB fill with a Merged 5 shapes toast while keeping the sky, lighthouse, and sailboat untouched.",
     },
   },
   "hyperframes-zoom-clicks": {

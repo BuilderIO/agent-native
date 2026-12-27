@@ -46,7 +46,7 @@ export const marktext: AppGuide = {
       height: 1800,
     },
   ],
-  originalLead: "/store-preview/guides/typora/plan-typora.webp",
+  originalLead: "/store-preview/guides/typora/official-typora.webp",
   headline: "Is MarkText really like Typora?",
   body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
@@ -104,9 +104,9 @@ export const marktext: AppGuide = {
       body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
-          label: "Typora, a table of prints",
-          src: "/store-preview/guides/typora/table-typora.webp",
-          alt: "Typora with a table of prints and no symbols showing",
+          label: "MarkText, two tables in a passage report",
+          src: "/store-preview/guides/marktext/ctable-marktext.webp",
+          alt: "MarkText showing two tables in a passage report, with no Markdown symbols",
         },
       ],
       credit: [
@@ -120,7 +120,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
-      body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window.\n\nLike Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
+      body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
       images: [],
       credit: [
         {
@@ -137,7 +137,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish.",
+      body: "**MarkText lists PDF export. Word files need an extra program.** For a PDF or web page, you get three styles and settings for paper size, margins, headers and footers.\n\nBoth MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export. **Choose Typora if you need page numbers.**\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish.",
       images: [],
       credit: [
         {

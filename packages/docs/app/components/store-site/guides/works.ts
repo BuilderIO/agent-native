@@ -22,6 +22,10 @@ const bySa40 = {
   name: "CC BY-SA 4.0",
   href: "https://creativecommons.org/licenses/by-sa/4.0/",
 };
+const cc0 = {
+  name: "CC0 1.0",
+  href: "https://creativecommons.org/publicdomain/zero/1.0/",
+};
 const pexels = { name: "Pexels", href: "https://www.pexels.com/license/" };
 const mit = (href: string) => ({ name: "MIT", href });
 
@@ -56,6 +60,11 @@ export const works = {
     text: "Chikorita",
     href: "https://commons.wikimedia.org/wiki/File:Midjourney_-_Old_Castle_Panorama.png",
     license: bySa40,
+  },
+  desertBus: {
+    text: "Pablo Garcia Saldaña",
+    href: "https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg",
+    license: cc0,
   },
   earth: {
     text: "European Space Agency",

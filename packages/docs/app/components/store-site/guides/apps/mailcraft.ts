@@ -43,7 +43,6 @@ export const mailcraft: AppGuide = {
     },
     clipSlide(mailcraftInbox),
   ],
-  originalLead: "/store-preview/interfaces/notesui-outlook.webp",
   headline: "Does MailCraft feel like Outlook?",
   body: "**MailCraft’s makers show a familiar view for anyone who used classic Outlook.** The Agent-Native version opens a sample mailbox in that layout, so you can try the arrangement.\n\nMail saved as .eml or .mbox files opens in it too.",
   result:
@@ -205,7 +204,7 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "old-mail",
       heading: "Can I bring years of old mail?",
-      body: "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it.",
+      body: "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives, and note it can’t open an .ost file.\n\nIf it’s still on the server, connect the account there. If the only copy is an Outlook .pst file, import it in the desktop app and see what came across.\n\n**Keep the original archive.** The imported mail is a separate copy, changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import, so check the result before you rely on it.",
       images: [
         {
           label: "MailCraft",
@@ -231,13 +230,19 @@ export const mailcraft: AppGuide = {
           ],
         },
         {
-          text: [
-            "For a personal Outlook.com account, keep using Outlook. Invitations, replies and cancellations may never arrive.",
+          images: [
+            {
+              label: "MailCraft",
+              src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
+              alt: "A week of invented meetings in MailCraft’s calendar",
+              width: 2880,
+              height: 1800,
+            },
           ],
         },
         {
           text: [
-            "MailCraft can’t email invitations from a Gmail account or a calendar kept only on your computer.",
+            "For a personal Outlook.com account, keep using Outlook. Invitations, replies and cancellations may never arrive, and MailCraft can’t email invitations from a Gmail account or a calendar kept only on your computer.",
           ],
         },
       ],
@@ -246,8 +251,14 @@ export const mailcraft: AppGuide = {
       kind: "images",
       id: "newsletters",
       heading: "Can it keep newsletters away from real people?",
-      body: "**Gmail users have a head start.** The desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, you start a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app.",
-      images: [],
+      body: "**Gmail users have a head start.** The desktop app shows Gmail’s own groups, including Promotions and Social, and for other accounts you start a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in MailCraft. Our Split inbox mod shows Direct and Lists mail in separate tabs.",
+      images: [
+        {
+          label: "MailCraft with our Split inbox mod",
+          src: "/store-preview/mods/mailcraft-split-inbox-result.webp",
+          alt: "MailCraft’s inbox split into Direct and Lists tabs by our Split inbox mod",
+        },
+      ],
     },
   ],
 };

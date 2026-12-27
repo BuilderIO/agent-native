@@ -563,7 +563,7 @@ pireel-import-captions-result-800.webp
 openpencil-merge-shades.mp4
 openpencil-merge-shades-result.webp
 openpencil-merge-shades-result-800.webp
-  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod (the Export sets mod button is also visible in the Export panel). We made the sample swatches and added the pointer.
+  Recorded in a local OpenPencil web build (MIT) with our Merge shades mod on a made-up Harbor Ferries departures board (the Export sets mod button is also visible in the Export panel). A smooth wipe compares the six near-identical grays in Selection colors before merging against the single unified 646B73 gray result while preserving the cream background and white cards.
 
 openpencil-export-sets.mp4
 openpencil-export-sets-result.webp
@@ -578,7 +578,9 @@ excalidraw-export-grid-result-800.webp
 lightcraft-focus-peaking.mp4
 lightcraft-focus-peaking-result.webp
 lightcraft-focus-peaking-result-800.webp
-  Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod (and our Darkroom theme mod active in this build), using LightCraft's built-in synthetic sample photo. We trimmed pauses and added the pointer.
+  Recorded in LightCraft 0.23.0 (MIT or Apache-2.0), Agent-Native web edition, with our Focus peaking mod. Smooth wipe between matched before and after captures.
+  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division.
+  https://www.loc.gov/item/2011630340/
 
 univer-unpivot-columns.mp4
 univer-unpivot-columns-result.webp
@@ -633,7 +635,7 @@ effectcraft-find-busy-frames-result-800.webp
 svgedit-merge-shades.mp4
 svgedit-merge-shades-result.webp
 svgedit-merge-shades-result-800.webp
-  Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Merge shades mod, using a made-up sample drawing. We trimmed pauses and added the pointer.
+  Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Merge shades mod, using our original harbor lighthouse vector illustration. Smooth wipe between matched before and after captures.
 
 hyperframes-zoom-clicks.mp4
 hyperframes-zoom-clicks-result.webp

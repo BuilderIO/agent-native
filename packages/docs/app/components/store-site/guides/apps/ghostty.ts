@@ -53,6 +53,28 @@ export const ghostty: AppGuide = {
   comparison: "Features: can Ghostty replace Warp?",
   tradeoff:
     "**What you give up is help with the command itself.** You can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share.",
+  notes: {
+    "edit-commands":
+      "In Ghostty, a plain click moves the cursor by itself in Fish 4.1 or later and Nushell 0.111 or later. In other shells it depends on Ghostty’s shell integration.",
+    suggestions:
+      "Warp suggests commands and completes them as you type. Ghostty itself does not; a shell such as Fish can suggest commands in either terminal.",
+    "command-blocks":
+      "Warp treats each command and its output as one block you can filter or share. Ghostty can select one command’s output. It has no blocks to filter or share.",
+    "search-output":
+      "Warp can also search inside one block. Ghostty has built-in output search.",
+    "split-panes": "Warp and Ghostty split a window in either direction.",
+    "plain-english":
+      "Warp’s agent can turn a plain-English request into a command. Ghostty gets this from the Suggest commands mod, on Mac only.",
+    "command-palette": "Warp and Ghostty have a command palette.",
+    "finish-alerts": "In Ghostty, you turn this on in the settings file.",
+    "any-shell":
+      "Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else. Ghostty opens straight to your shell.",
+    "share-output": "Ghostty can save output to a file instead.",
+    "hotkey-window":
+      "Ghostty calls this the quick terminal. You choose the shortcut, and it doesn’t work on Linux with GNOME or X11. Warp’s has limits on some Linux desktops.",
+    windows: "Ghostty’s makers have dropped their plans for a Windows version.",
+    "mac-linux": "Warp and Ghostty have Mac and Linux versions.",
+  },
   stories: [
     {
       kind: "story",

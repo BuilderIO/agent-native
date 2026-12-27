@@ -9,7 +9,7 @@ export const svgedit: AppGuide = {
   path: "/apps/reviews/svgedit/",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
   intro:
-    "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
+    "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
   description:
     "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print.",
   edition: "Reviewed December 2026",
@@ -33,10 +33,11 @@ export const svgedit: AppGuide = {
   ],
   verdict: {
     intro:
-      "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
+      "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
     good: [
       "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest.",
       "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result.",
+      "**Nothing to install and quick to save.** Even on a detailed 19,533-shape map, SVG-Edit recolored shapes and saved the SVG in a couple of seconds.",
     ],
     bad: [
       "**New artwork is harder.** You can’t cut shapes from one another, trace a photo automatically or keep several artboards in one file.",
@@ -62,8 +63,12 @@ export const svgedit: AppGuide = {
       "SVG-Edit has no automatic tracing tool. Draw the outline with the Path tool instead.",
     "text-styles-you-can-reuse":
       "Format each piece of text separately in SVG-Edit.",
+    "several-artboards-in-one-file":
+      "Illustrator supports multiple artboards in one file. SVG-Edit works on one canvas at a time.",
+    "export-artwork":
+      "SVG-Edit saves SVG and exports PNG or a flat PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
     "see-each-ink-before-printing":
-      "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink.",
+      "Illustrator previews individual inks for print, such as spot colors. SVG-Edit has no ink-separation preview.",
     "pdf-x-files-for-printers":
       "SVG-Edit puts a flat picture in a PDF and has no PDF/X option.",
     "3d-shapes": "SVG-Edit has no tool for making 3D shapes.",
@@ -124,7 +129,7 @@ export const svgedit: AppGuide = {
     },
   },
   takeaway:
-    "**Use SVG-Edit for occasional repairs.** The maintainer is looking for a successor, so avoid depending on it long term.\n\nChoose VectorCraft for new artwork or Illustrator for client files and print.",
+    "**Use SVG-Edit for occasional web SVG repairs** when you want to recolor a shape, fix a label or edit the markup directly in a browser.\n\n**Choose VectorCraft or Inkscape for new logos and multipage artwork**, because SVG-Edit can’t cut shapes out of one another, trace photos or export vector PDFs. Keep Illustrator for native .ai client files and print work.\n\nSVG-Edit’s maintainer announced in December 2026 that they’re looking for a successor, so avoid building a long-term workflow around it.",
   feedback:
     "Most comments cover older versions, which people found handy for occasional drawings. Some found the controls awkward, and one missed tools for combining shapes.",
   method: [
@@ -142,7 +147,7 @@ export const svgedit: AppGuide = {
       kind: "images",
       id: "recolor-icon",
       heading: "Can SVG-Edit recolor an icon?",
-      body: "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it, then select the shape and pick a color from the strip.",
+      body: "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it so individual pieces stay selectable, then click a shape and pick a color from the strip.\n\nIf you need to update the same solid color across a whole icon in Agent-Native, the optional Select matching paint mod selects every unlocked shape using that exact fill or stroke.",
       images: [
         {
           label: "SVG-Edit",
@@ -150,6 +155,28 @@ export const svgedit: AppGuide = {
           alt: "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom",
           width: 2048,
           height: 1280,
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "ungroup-and-curves",
+      heading: "Can you ungroup an imported drawing and adjust curves?",
+      blocks: [
+        {
+          text: [
+            "**Yes, you can ungroup shapes to edit a label or curve, but check the file afterward.** In SVG-Edit, the pen is called the Path tool, and right-clicking a group lets you ungroup elements to edit one piece.",
+          ],
+        },
+        {
+          text: [
+            "In our return test, 13 of 20 Illustrator SVGs looked right after editing and reopening in Illustrator, though two came back with text split into extra pieces. Most failures involved colors or shading.",
+          ],
+        },
+        {
+          text: [
+            "On SVG-Edit’s bug tracker, users also report imported artwork breaking or control points drifting after ungrouping, and curve handles shifting while zooming on Linux. Keep a backup of the original SVG before ungrouping complex art.",
+          ],
         },
       ],
     },
@@ -165,6 +192,23 @@ export const svgedit: AppGuide = {
           alt: "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel",
           width: 2388,
           height: 1648,
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "limits-and-print",
+      heading: "Where does SVG-Edit stop for logos and print?",
+      blocks: [
+        {
+          text: [
+            "**Use SVG-Edit for single-canvas web fixes, not full brand or print jobs.** It can’t combine or cut shapes from one another, trace photos into vectors, reuse text styles or hold several artboards in one file.",
+          ],
+        },
+        {
+          text: [
+            "Its PDF export wraps a flat pixel image instead of editable vectors, with no PDF/X or ink-separation preview for printers. On Linux, our test browser also blocked SVG-Edit’s Save As window.",
+          ],
         },
       ],
     },
@@ -193,6 +237,12 @@ export const svgedit: AppGuide = {
       "**Start in VectorCraft for logos that need one shape cut from another.** It’s free too, and SVG-Edit lacks that tool.",
       "SVG-Edit’s list of tools",
       "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/src/editor/locale/lang.en.js",
+    ],
+    [
+      "Can I recolor every shape with the same color at once?",
+      "**Yes, with the optional Select matching paint mod in Agent-Native.** Pick one shape to select every other visible, unlocked shape that shares its exact solid fill or stroke color.",
+      "Select matching paint mod",
+      "/apps/mods/svgedit-select-matching-paint/",
     ],
   ],
 };

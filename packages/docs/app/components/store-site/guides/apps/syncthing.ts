@@ -136,6 +136,17 @@ export const syncthing: AppGuide = {
       "Pictures: These show two copies of Syncthing on one Mac, called Studio (listed as Studio Mac) and Laptop. We set ignore rules for one folder on Studio Mac; the Archive subfolder and a .tmp file stayed on that copy.\n\nThe three entries for Captions.txt cover the first sync and two later edits. We didn’t restore either file.\n\nWe added a draft to the receive-only folder on Laptop; eleven seconds after the draft was added, it was absent from Studio.",
     ],
   ],
+  notes: {
+    "earlier-versions-and-deleted-files":
+      "Dropbox: 30 days on Basic. Syncthing: You turn it on, and it saves only changes that come from other devices.",
+    "share-without-letting-others-make-changes":
+      "Dropbox: a folder link can be read only, for viewing and downloading. Syncthing: Set your folder to Send Only to keep changes from paired devices out of your copy.",
+    "choose-what-each-computer-keeps": "Syncthing: with a list of rules.",
+    "iphone-and-ipad-app": "Syncthing: Made by other developers.",
+    "android-app": "Syncthing: Made by other developers.",
+    "straight-across-your-home-or-office-network":
+      "Dropbox: Not in the Mac version Dropbox recommends. Syncthing: computers sync directly with each other.",
+  },
   stories: [
     {
       kind: "story",
