@@ -1,5 +1,10 @@
 import { TimingChart, TimingSection } from "./store-editor-timing";
-import { letterCutoffs, letterGrade, type ScoreRange } from "./store-grade";
+import {
+  Grade,
+  letterCutoffs,
+  letterGrade,
+  type ScoreRange,
+} from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   geometricMean,
@@ -587,6 +592,28 @@ export function MeasurementsDownload({
   );
 }
 
+export function ApartGrades({ trial }: { trial: Trial }) {
+  const apps = trial.runs.map((r) => r.app);
+  const scores = speedScores(apps, trial);
+  return (
+    <>
+      <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
+        {apps.map((app, i) => (
+          <li key={app} className="flex items-baseline gap-2">
+            {app}
+            <Grade value={scores[i]?.score ?? null} />
+          </li>
+        ))}
+      </ul>
+      {[...new Set(Object.values(trial.gradeNotes ?? {}))].map((note) => (
+        <p key={note} className="m-0 text-sm">
+          {note}
+        </p>
+      ))}
+    </>
+  );
+}
+
 export function WorkflowTrial({
   id = "performance",
   score,
@@ -719,6 +746,7 @@ export function WorkflowTrial({
         </div>
       }
     >
+      {trial.apart && <ApartGrades trial={trial} />}
       {rows.length > 0 && <TimingChart names={[...names]} rows={rows} />}
       {rows.length > 0 && separate.length > 0 && (
         <p className="text-sm text-[var(--b-text-secondary)]">{copy.extra}</p>

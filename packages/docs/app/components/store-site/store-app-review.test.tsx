@@ -680,3 +680,18 @@ it("starts past a repeated opening clip without moving its thumbnail or losing i
   fireEvent.click(screen.getByRole("button", { name: "Opening clip" }));
   expect(view.container.querySelector("video")).not.toBeNull();
 });
+
+it.each(["lucidchart", "omnigraffle"])(
+  "shows the separate Linux grades together on %s",
+  async (slug) => {
+    const root = await servedPage(slug);
+    const pair = [...root.querySelectorAll("ul")].find((list) =>
+      list.textContent.includes("Graphviz OnlineD16.4"),
+    );
+    assert(pair);
+    expect(pair.textContent).toContain("Mermaid Live EditorA100");
+    expect(pair.nextElementSibling?.textContent).toContain(
+      "separate Linux test",
+    );
+  },
+);
