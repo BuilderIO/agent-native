@@ -794,7 +794,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "The sidebar shows the formula, its result and intermediate calculations, and Precedents and Dependents highlight the cells feeding or using the formula.",
       "Choose any address to follow the calculation across sheets, and edit a value to watch the result update.",
-      "Auditing leaves values and formatting untouched. Highlights cover up to 64 references per group on the current sheet, with up to 24 intermediate steps; some expressions have no separate step.",
+      "On a very large formula, highlights stop at 64 references per group and 24 intermediate steps, and some expressions have no separate step. Auditing leaves your values and formatting untouched.",
     ],
     howTo:
       "Select a cell and choose Formulas → Audit formulas, or right-click the cell and choose Audit formulas. Press Esc to clear the highlights.",
@@ -830,7 +830,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The new sheet has a frozen header row and keeps your number formats, the source sheet stays untouched, and one Undo removes the result.",
     ],
     howTo:
-      "Select the table and choose Unpivot columns from the context menu. Keep Item as the identifier, check the preview and click Create sheet.",
+      "Select the table and choose Unpivot columns from the context menu. Check the live preview and click Create sheet.",
   },
   "zed-test-screenshot": {
     intro:
@@ -838,7 +838,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Drag across the picture to compare expected and actual, or show only the changed pixels so a missing button stands out.",
       "Fix the page and run the test again, and the picture goes away when it passes.",
-      "You need a Playwright project with saved reference screenshots, on an Apple silicon Mac.",
+      "You need a Playwright project with saved reference screenshots, on an Apple silicon Mac. No picture appears if the test also fails in another project or a different file.",
     ],
     howTo:
       "In a project with Playwright and saved reference screenshots, click the triangle next to a test. If the page has changed, the picture appears under the failing line.",
@@ -848,7 +848,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Read a code diff with the formatting noise taken out**, so the one changed calculation is what you actually look at.",
     points: [
       "You can ignore indentation, line wraps, quote style, optional semicolons, trailing commas and comment reflows.",
-      "You can let it use Difftastic if you have it installed, or its built-in structural comparison for TypeScript, JavaScript, JSON, CSS, HTML and plain text otherwise.",
+      "It works with Difftastic if you have it installed, and with a built-in comparison for common code files and plain text if you do not.",
       "Turning the mod off in the Store removes its task, shortcut and helper while keeping your own Zed settings untouched.",
     ],
     howTo:
@@ -919,18 +919,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
-    intro:
-      "**Open each design file in its own tab**, so moving between files does not mean reopening them.",
+    intro: "**Open each design file in its own tab**.",
     points: [
-      "You can switch between files without reopening the one you just left.",
+      "Files you were just working in stay open while you move between them, ready to return to.",
     ],
     howTo: "Open a design file; it gets a tab of its own.",
   },
   "figcraft-agent-mentions": {
     intro:
-      "Tag Claude or Codex in a design comment and **get the answer back in the same thread, where the context already is**.",
+      "Tag Claude or Codex in a design comment and **get an answer without leaving the page**.",
     points: [
-      "Only posting the comment sends anything, and the reply lands in the same thread rather than a separate chat.",
+      "Only posting the comment sends anything.",
+      "The reply lands in the same thread, where the context already is, rather than a separate chat.",
     ],
     howTo:
       "Write @ followed by the agent’s name in a design comment, then post it.",
@@ -992,7 +992,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zed-agent-tasks": {
     intro:
-      "**Keep the exact code you want to ask about, with its file name and line number attached**, ready to hand to an assistant.",
+      "**Keep the exact code you want to ask about ready to hand to an assistant**.",
     points: [
       "The saved copy carries where it came from, so a question later still points at the right lines.",
     ],
@@ -1038,7 +1038,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You need macOS window control for it.",
     ],
     howTo:
-      "Turn on Agent Split View, then open it to place Zen beside your Agent-Native chat.",
+      "Choose Agent Split View; Agent-Native opens beside this page.",
   },
   "zen-ask-my-tabs": {
     intro:
@@ -1048,36 +1048,38 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Edit what goes to the assistant before you send it.",
     ],
     howTo:
-      "Choose the pages to ask about, review exactly what will be shared, then send.",
+      "Choose Ask across tabs, pick the pages to ask about, review exactly what will be shared, then send.",
   },
   "zen-link-scrolling": {
     intro:
       "**Scroll two versions of a document together in split view**, so the matching places stay lined up as you read.",
     points: [
       "Both sides move together instead of you scrolling each one back to the same spot.",
+      "Scrolling is proportional, so halfway down a long page moves the other side halfway down its page too.",
     ],
     howTo:
       "Open the two versions in split view with Link scrolling on, then scroll either side.",
   },
   "zen-smart-history": {
     intro:
-      "**Find a past visit again by searching your history for one site within a date range**, without opening the full history list.",
+      "**Find a past visit again without opening the full history list**.",
     points: [
-      "Search runs from the keyboard against your browser history for that one site.",
-      "Narrowing by date range cuts a long history down to the visit you remember.",
+      "Type a site such as site:example.com, set the From and To dates, and search from the keyboard to cut a long history down to the visit you remember.",
+      "Arrow keys move between matches, and choosing a result opens that page.",
     ],
     howTo:
-      "Search your history for one site within a date range from the keyboard.",
+      "Choose Find a past visit, choose Allow access if asked, then run the search.",
   },
   "zen-tab-cleanup": {
     intro:
       "Close duplicate and idle tabs in one pass, and **bring them back later when you actually need them**.",
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
-      "Closed tabs can be restored later rather than lost.",
+      "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
+      "Tabs you are using, pinned, playing sound, or holding unsaved work are left alone.",
     ],
     howTo:
-      "Run Archive idle tabs to close duplicate and idle tabs in one pass.",
+      "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
   },
   "zen-website-redesign": {
     intro:
@@ -1086,7 +1088,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
     ],
     howTo:
-      "Open the site, save its type size and contrast setting, and the style is kept for that site.",
+      "Choose Site reading styles and save a type size and contrast setting for that site.",
   },
   "appflowy-assistant": {
     intro:
@@ -1140,7 +1142,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "mail-compose-dock": {
     intro:
       "Write a draft while **keeping your inbox in view**, instead of a compose window covering the mail you are answering.",
-    points: ["The messages behind your draft stay visible while you write."],
+    points: ["You can check the original message while you write your reply."],
     howTo:
       "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
   },
@@ -1181,6 +1183,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Play a selected chord as a pattern **instead of writing the notes out one by one**.",
     points: [
       "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones.",
+      "If you already have custom arpeggiators in Helio, turn this mod off to keep using them.",
     ],
     howTo: "Select a chord, then apply one of the five arpeggio patterns.",
   },
@@ -1188,7 +1191,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Add a scale of your own to Helio’s scale picker**, starting from an editable blues scale.",
     points: [
-      "Use this if you haven’t added custom scales yet; the starting blues scale can be edited to your own notes.",
+      "You can tune the starting blues scale into the scale you actually need.",
+      "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
       "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
@@ -1205,16 +1209,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**See which ignore rule matches a path before you save it**, instead of finding out from the next sync gone wrong.",
     points: [
-      "Paste relative paths into Ignore Patterns and the first matching rule is shown.",
+      "Each path gets its own result, with the first matching rule beside it.",
+      "Rules the tester cannot read, such as #include and #escape lines, come back Unknown instead of a guess.",
     ],
     howTo:
-      "Paste a relative path in Ignore Patterns to see the first matching rule before saving.",
+      "Open a folder’s Ignores tab and paste relative paths, one per line, into Test ignores under Ignore Patterns.",
   },
   "memos-carry-unfinished": {
     intro:
       "**Start the next memo with only the tasks you didn’t finish**, linked back to the memo they came from.",
     points: [
-      "You start from only the unchecked tasks; checked ones stay behind.",
+      "You can edit the carried tasks in a private draft before creating it, and checked-off tasks stay behind.",
+      "Unchecked subtasks of a finished task are carried too, so they are not lost with it.",
     ],
     howTo:
       "Run Carry unfinished on a memo to copy its unchecked tasks into a new linked memo.",
@@ -1223,9 +1229,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Turn one long memo into a linked memo per Markdown heading**, after reviewing what will be created.",
     points: [
-      "You can open each heading as its own linked memo instead of scrolling one long memo.",
+      "Text before the first heading is left out, and headings inside code blocks do not split the memo.",
+      "Each new memo is private and links back to the original, so you can open one heading at a time instead of scrolling.",
     ],
-    howTo: "Review the headings, then create a linked memo for each one.",
+    howTo:
+      "Review the heading memos in the dialog, then choose Create memo or Create memos.",
   },
   "design-check-tap-zones": {
     intro:
@@ -1249,9 +1257,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Rename a flowchart node ID **only after seeing every line that will change**.",
     points: [
-      "The preview lists each affected line before anything is renamed.",
+      "Nothing changes until you confirm the rename.",
     ],
-    howTo: "Start the rename and review every affected line before confirming.",
+    howTo:
+      "Place the cursor on a flowchart node ID in Code, choose Preview rename, and review every affected line before confirming.",
   },
   "mermaid-number-edges": {
     intro:
@@ -1260,21 +1269,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You no longer have to search the source for the arrow you clicked.",
     ],
     howTo:
-      "Click the number beside a flowchart arrow to jump to its line of code.",
+      "Open a valid flowchart in Code, start Number edges, then click the number beside an arrow to jump to its line.",
   },
   "graphviz-trace-branch": {
     intro:
       "**See which rendered nodes a chosen node can never reach**, without rewriting your DOT source.",
-    points: ["Unreachable nodes dim in place, and Escape clears the trace."],
+    points: [
+      "A banner counts the nodes and edges the branch can reach while the rest dims.",
+    ],
     howTo:
-      "Right-click any rendered node to dim unreachable nodes. Press Escape to clear.",
+      "Right-click any rendered node, choose Trace branch, and the nodes it can never reach dim. Press Escape to clear.",
   },
   "graphviz-shortest-route": {
     intro:
       "**See the route with the fewest edges between two nodes, highlighted on the rendered graph**.",
-    points: ["You pick the start node and destination right on the diagram."],
+    points: [
+      "A banner lists the route and how many edges it uses.",
+    ],
     howTo:
-      "Right-click a start node, click a destination, and the shortest route is highlighted.",
+      "Right-click a start node, choose Shortest route, then click a destination node.",
   },
   "deckcraft-estimate-pacing": {
     intro:
@@ -1291,7 +1304,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Jump to the text boxes that still spill past their edges** after auto-fit has shrunk everything it can.",
     points: [
-      "The check uses the laid-out lines and the actual text frame after auto-fit, and selecting a result opens that text box on its slide.",
+      "Selecting a result jumps you to that text box on its slide, so you can fix it there.",
       "It makes no edits; run it again after changing text or box sizes.",
     ],
     howTo:
@@ -1302,7 +1315,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Add up path lengths by layer and copy the totals for a cutting estimate**, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
-      "You count lines, arcs, circles and lightweight polylines in drawing units; blocks and unsupported geometry are skipped, and overlaps count separately.",
+      "Lines, arcs, circles and polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
       "The calculation makes no edits to your drawing.",
     ],
     howTo: "Choose Tools → Total paths, then copy the totals by layer.",
@@ -1311,7 +1324,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Compare circle diameters and copy center coordinates by layer, **ready to check which circles are holes before machining**.",
     points: [
-      "Expand a diameter to see its layers, handles and centers in drawing units, and copy the full schedule for a spreadsheet.",
+      "Expand a diameter to see its layers and center coordinates in drawing units, and copy the full schedule for a spreadsheet.",
       "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
     ],
     howTo:
@@ -1373,7 +1386,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Step through a deck to **find the slides whose text still clips**, instead of discovering them in the export.",
     points: [
-      "After the slide fonts load, stepping covers HTML and standard slides with clipped text.",
+      "Stepping moves you from one clipped slide to the next, so you can fix each one as you find it.",
       "Check images, charts and older layouts by eye; standard slides use the export layout, which can differ slightly from the canvas.",
       "The command leaves your deck unchanged and works independently of Deck feedback.",
     ],
@@ -1384,21 +1397,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
-      "It compares energy in the 20–70 Hz band with the voice above 150 Hz and labels likely pops on a new label track.",
+      "Each likely pop gets its own label on a new label track, so you can jump to it and fix it there.",
       "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
     ],
     howTo:
-      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
+      "Choose Analyze → Nyquist → Agent Native → Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
       "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
-      "The voice splits at a crossover (5500 Hz by default) and only the upper band is turned down when it passes the threshold.",
-      "Set the reduction to zero to bypass processing. Undo in Audacity restores the original audio.",
+      "Only the harsh top-end sound is turned down, so the voice itself keeps its level.",
+      "The split sits at 5500 Hz unless you change it. Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
+      "Choose Effect → Nyquist → Agent Native → Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
@@ -1419,7 +1432,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "One Undo brings back every original shade if a subtle difference was intentional.",
       "Locked layers, gradients, shared styles and variable colors stay untouched, and only shades at matching opacity are grouped.",
     ],
-    howTo: "Select layers or a frame and choose Edit → Merge shades.",
+    howTo:
+      "Select layers or a frame and choose Edit → Merge shades. Check the edges of cards and panels after merging. A pale background can turn the same color as the cards on top of it.",
   },
   "openpencil-remap-fonts": {
     intro:

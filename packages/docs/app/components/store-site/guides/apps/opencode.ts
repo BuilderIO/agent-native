@@ -55,6 +55,11 @@ export const opencode: AppGuide = {
   comparison: "Features: can OpenCode replace Claude Code?",
   tradeoff:
     "Both makers document project instructions, permissions, skills and helper agents. **The biggest difference for overnight work is who keeps a computer running.** Anthropic hosts Claude Code’s cloud schedules.\n\nIts desktop schedules and /loop need your computer on. OpenCode’s server can run elsewhere if you give it access to the project. With OpenCode, your project instructions, permissions and the computer it runs on are yours to look after.",
+  notes: {
+    mcp: "Both connect to MCP servers, extra tools the agent can call.",
+    "desktop-app":
+      "Both have desktop apps, so you can work outside the terminal too.",
+  },
   stories: [
     {
       kind: "story",

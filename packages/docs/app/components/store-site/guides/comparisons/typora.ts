@@ -128,7 +128,7 @@ export const typora: GuideData = {
           "https://github.com/marktext/marktext/issues/1644",
           "https://docs.zettlr.com/en/editor/citations.html",
         ],
-        note: "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText 0.24.0, and a request for citations is still open. For Zettlr, you first save your Zotero library to a file.",
+        note: "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText’s code, and a request for citations is still open. For Zettlr, you first save your Zotero library to a file.",
       },
       {
         id: "one-document",
@@ -161,7 +161,7 @@ export const typora: GuideData = {
           "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/renderer/src/components/titleBar/documentStatistics.vue",
           "https://docs.zettlr.com/en/scientific-technical/writing-statistics.html",
         ],
-        note: "Typora and MarkText count the words in a document. We found no daily total in MarkText 0.24.0’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
+        note: "Typora and MarkText count the words in a document. We found no daily total in MarkText’s code. Typora’s guide doesn’t mention one, and its code isn’t public, so we can’t rule it out.",
         tested: [2],
       },
       {
@@ -242,10 +242,13 @@ export const typora: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "All three format Markdown as you type, paste pictures straight in and keep ordinary files in your own folders. **Zettlr pulls ahead for long or cited work**, adding multi-chapter export, built-in Word export and Zotero citations.\n\nMarkText matches Typora’s clean single page for free, though it lacks Apple’s Mac check and needs extra setup for Word files.",
   feedback: [
     {
       name: "Typora",
       love: "**Typora shows the finished page while you type**, and people love how little gets in the way. Its math, and how it handles pasted pictures, earn praise too.",
+      miss: "**Speed and flexibility.** One user found Typora “too limited and sluggish” compared with code-style Markdown editors.",
       quotes: [
         {
           text: "Typora is the best markdown authoring experience out there, even surpassing obsidian imho. I wish I could use it every time I interact with markdown.",
@@ -259,20 +262,44 @@ export const typora: GuideData = {
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40871213",
         },
+        {
+          text: "I tried Typora, Coda, etc but they felt too limited and sluggish.",
+          emphasis: "they felt too limited and sluggish",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=39766241",
+        },
       ],
     },
-    { name: "Zettlr" },
+    {
+      name: "Zettlr",
+      love: "**Long and academic writing.** Users praise Zettlr for scientific note-taking and writing books with Pandoc.",
+      miss: "**Stability when files change outside the app.** One user says Zettlr crashes when an open Markdown file changes behind the scenes.",
+      quotes: [
+        {
+          text: "All in all I think it is a really good tool for scientific note taking or as a Zettelkasten, although I'm using it less these days since I quit my PhD.",
+          emphasis: "really good tool for scientific note taking",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=41326879",
+        },
+        {
+          text: "I really like Zettlr, but I find it is always crashing when markdown changes behind the scenes and it has the document open.",
+          emphasis: "always crashing when markdown changes behind the scenes",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47883809",
+        },
+      ],
+    },
   ],
   questions: [
     [
       "Is Typora free?",
-      "No. You can try it free for 15 days. After that it costs $14.99 once, before tax.",
+      "**No.** You can try it free for 15 days. After that it costs $14.99 once, before tax.",
       "Typora’s price",
       "https://store.typora.io/",
     ],
     [
       "Is Typora open source?",
-      "No. MarkText and Zettlr are.",
+      "**No.** MarkText and Zettlr are.",
       "Typora on GitHub",
       "https://github.com/typora/typora-issues",
     ],
@@ -284,13 +311,13 @@ export const typora: GuideData = {
     ],
     [
       "Can I open Typora files in another app?",
-      "Yes. They’re ordinary Markdown files, so nearly any Markdown editor can open them.",
+      "**Yes.** They’re ordinary Markdown files, so nearly any Markdown editor can open them.",
       "Typora quick start",
       "https://support.typora.io/Quick-Start/",
     ],
     [
       "Does Typora work on iPhone or Android?",
-      "No. It’s for Mac, Windows and Linux.",
+      "**No.** It’s for Mac, Windows and Linux.",
       "Where Typora runs",
       "https://store.typora.io/",
     ],
@@ -298,5 +325,5 @@ export const typora: GuideData = {
   takeaway:
     "**Switch to MarkText** if you like how Typora works and want open source. Try it on copies first if your files have tables.\n\n**Switch to Zettlr** if you’re writing a thesis, a book or anything with sources.\n\n**Who should stay with Typora?** Stay if you’ve bought it and enjoy it. It’s polished, it’s still being updated, and your files are never locked in. You can change your mind any day.",
   method:
-    "We opened an exhibition plan in Typora 1.14.18 and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a web page from MarkText. On Linux, we changed a heading in each of the same 20 public files in MarkText and Zettlr, saved the files and compared them with the originals using a command-line tool. MarkText lost text from tables. Zettlr kept the text intact. We edited 20 files but count 18. Two are Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 is only a short footnote sample. A file passed if it looked right in the editor we tested and the saved copy opened in Typora with our edit in place and no new problems. We also opened each original in Typora, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. In Zettlr, that file failed because HTML showed as text, so we didn’t judge it again. For the copy saved by the other editor and opened again in Typora, we counted only what had changed. On Linux, MarkText’s Focus and Typewriter modes worked together as described. We haven’t used MarkText on a Mac, tested its fixes for large documents or saved a Word file from it. Apart from that one web page, what we say about saving to other formats comes from the makers’ guides. We took both the opening picture of MarkText and the one showing its outline. MarkText’s own picture shows a table and code. Typora’s shows a folder search. Where the table doesn’t say we tested something, the answer comes from the maker’s guides, the app’s code, open requests on GitHub or, for Typora’s Zotero add-on, the add-on’s own page. For the row about Apple, we ran a Mac’s own command-line check on all three downloads without opening MarkText. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
+    "We opened an exhibition plan in Typora 1.14.18 (free trial on a Mac) and a four-chapter guide in Zettlr 4.11.1, both on a Mac. On Linux, we tried many of the features in the table in MarkText 0.24.0 and Zettlr 4.11.1, and saved a web page from MarkText. On Linux, we changed a heading in each of the same 20 public files in MarkText and Zettlr, saved the files and compared them with the originals using a command-line tool. MarkText lost text from tables. Zettlr kept the text intact. We edited 20 files but count 18. Two are Chinese and Arabic translations of another one, an introduction to Vue. One of the 18 is only a short footnote sample. A file passed if it looked right in the editor we tested and the saved copy opened in Typora with our edit in place and no new problems. We also opened each original in Typora, changed its first heading, saved it and opened it again. We counted visible faults such as missing or wrong text, tables, links and code, even when Typora shows the same ones. We didn’t count things like differences in fonts, colors or spacing, pictures that weren’t supplied with the file or couldn’t load online, picture settings such as {width=200px}, or website-specific marks such as ::: boxes, which GitHub also shows as plain text. AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. In Zettlr, that file failed because HTML showed as text, so we didn’t judge it again. For the copy saved by the other editor and opened again in Typora, we counted only what had changed. On Linux, MarkText’s Focus and Typewriter modes worked together as described. We haven’t used MarkText on a Mac, tested its fixes for large documents or saved a Word file from it. Apart from that one web page, what we say about saving to other formats comes from the makers’ guides. We took both the opening picture of MarkText and the one showing its outline. MarkText’s own picture shows a table and code. Typora’s shows a folder search. Where the table doesn’t say we tested something, the answer comes from the maker’s guides, the app’s code, open requests on GitHub or, for Typora’s Zotero add-on, the add-on’s own page. For the row about Apple, we ran a Mac’s own command-line check on all three downloads without opening MarkText. Prices come from each maker’s own pages.\n\nEach report is one person describing their own use. Each app’s sources are listed with its reports. The reports show patterns, not what everyone thinks. Lists of bug reports are never scored, because people go there when something breaks. Most of the Typora reports come from Hacker News, which attracts programmers.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };
