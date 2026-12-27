@@ -1019,16 +1019,6 @@ export const gradeReasons: Partial<
       },
     },
     Midjourney: {
-      Features: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
@@ -1796,16 +1786,6 @@ export const gradeReasons: Partial<
       },
     },
     Midjourney: {
-      Features: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
-      Overall: {
-        sentence:
-          "We couldn’t confirm five of the 14 Midjourney features we compare, so it has no features grade.",
-        status: "Not graded",
-      },
       Compatibility: {
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
