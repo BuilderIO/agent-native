@@ -173,8 +173,8 @@
       "t": "**Guarda un archivo por tablero.** Excalidraw gratuito guarda un dibujo en el navegador, y borrar sus datos puede borrarlo. Excalidraw enumera las carpetas en línea bajo Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**Las tablas necesitan un mod.** El propio Excalidraw las enumera en su hoja de ruta. En la versión de Agent-Native, el mod Paste table convierte las celdas copiadas de una hoja de cálculo en una tabla editable. Sin él, guarda tu lista de responsables y plazos en otro sitio."
+      "h": "abc72bf47e67",
+      "t": "**Usa el mod Paste table** para convertir celdas de una hoja de cálculo en una tabla editable en Agent-Native. Excalidraw sigue incluyendo las tablas en su hoja de ruta, así que sin el mod necesitarás otro sitio para llevar el control de responsables y plazos."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

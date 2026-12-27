@@ -316,6 +316,10 @@
       "h": "1eda23bbf34b",
       "t": "Mods para HyperFrames"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Ambos permiten crear fotogramas clave para la posición, la escala, la rotación y la opacidad."
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "t": "HyperFrames no puede abrir un .aep. Primero renderiza los planos que necesites en After Effects o vuelve a crear la animación como una página web."

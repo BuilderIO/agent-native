@@ -644,6 +644,10 @@
       "h": "66b741d391db",
       "t": "Ambos editores pueden usar un modelo que se ejecute en tu ordenador mediante una herramienta como Ollama."
     },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "Zed es completamente de código abierto. El núcleo de VS Code es de código abierto, pero la app que descargas de Microsoft añade componentes propietarios."
+    },
     "rev:zed:note:ai-off": {
       "h": "a76b6c3cf849",
       "t": "En cualquiera de los dos editores, un ajuste oculta las herramientas de IA integradas."

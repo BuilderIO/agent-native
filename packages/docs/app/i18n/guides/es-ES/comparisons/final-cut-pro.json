@@ -5,8 +5,8 @@
       "t": "Final Cut Pro mantiene unidos un plano, su título y su música mientras reorganiza una película. Kdenlive, FilmCraft y Shotcut son gratis, pero **¿qué pasa con los proyectos que ha creado de esa manera si se cambia?**"
     },
     "alt:final-cut-pro:overview": {
-      "h": "6f74fb370da8",
-      "t": "Kdenlive es adecuado para proyectos largos en cualquier ordenador, y su manual explica cómo editar con varias cámaras. Shotcut va bien para ediciones sencillas con una sola cámara, y FilmCraft es para quienes prefieren la disposición de Premiere Pro. Los tres usan pistas separadas, así que **comprueba que la música y los títulos se muevan con la escena antes de decidirte**."
+      "h": "dfed82d3d9bc",
+      "t": "Kdenlive es adecuado para proyectos largos y tiene una herramienta multicámara. Shotcut va bien para ediciones sencillas con una sola cámara, y FilmCraft es para quienes prefieren la disposición de Premiere Pro. Los tres usan pistas separadas, así que **comprueba que la música y los títulos se muevan con la escena antes de decidirte**."
     },
     "alt:final-cut-pro:orig.intro": {
       "h": "91840665ea41",
@@ -173,12 +173,12 @@
       "t": "**Reutilice una escena sin copiarla.** Cuando cambia una secuencia anidada, se actualizan todos los lugares donde la ha usado."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
-      "h": "accbd4d571d7",
-      "t": "**Compruebe juntos el color y el brillo.** En nuestro proyecto, las ruedas de color de Kdenlive estaban junto a los monitores de forma de onda, para que pueda comprobar los niveles sin cambiar de panel."
+      "h": "3c7aa88c2d5b",
+      "t": "**Comprueba el color y el brillo a la vez.** Las ruedas de color están junto a los monitores de forma de onda, así que puedes revisar los niveles sin cambiar de panel."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[0]": {
-      "h": "77ace3bef2af",
-      "t": "**Agrupe los clips antes de mover una escena.** El manual de Kdenlive explica cómo agrupar un plano con sus títulos y música para que sigan alineados al moverlo."
+      "h": "087d2ec679fc",
+      "t": "**Agrupa los clips antes de mover una escena.** Coloca una toma en un grupo con sus títulos y su música, y todo seguirá alineado cuando la muevas. Si te olvidas, se quedarán atrás."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
       "h": "5de220e935b1",
@@ -289,20 +289,24 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:filmcraft.rev.intro": {
-      "h": "004d1725bb19",
-      "t": "De estos tres, solo FilmCraft documenta **la lectura y escritura de Final Cut Pro XML (FCPXML)**. Las versiones que indica son más antiguas que las que Apple ofrece para exportar."
+      "h": "aa24dce05c2d",
+      "t": "De estos tres, solo FilmCraft incluye **una forma de intercambiar XML de Final Cut Pro (FCPXML)**. Las versiones que indica son anteriores a las que Apple ofrece para exportar."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "5bad2f8ad8de",
-      "t": "**Cambia de ángulo dentro de una escena.** FilmCraft documenta la edición multicámara. Sus secuencias anidadas permiten reutilizar la escena completa como un solo clip."
+      "h": "6e56ea59436b",
+      "t": "**Arrastra por la línea de tiempo y la imagen te sigue.** En la app para Mac, saltar a otro momento tardó menos de una décima de segundo. No hemos medido cuánto tardan en instalarse las versiones web de Get."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
+      "h": "93e3a0f72e73",
+      "t": "**Cambia de ángulo dentro de una escena.** FilmCraft tiene controles multicámara, y una secuencia anidada te permite reutilizar toda la escena como un solo clip. No hemos hecho cortes entre cámaras en ella."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
-      "t": "**Grabe una mezcla mientras la escucha.** El mezclador puede grabar los movimientos de los faders durante la reproducción y luego puede ajustarlos en la línea de tiempo. No hemos grabado una mezcla."
+      "t": "**Graba una mezcla mientras la ves.** El mezclador puede grabar los movimientos de los deslizadores durante la reproducción, y después puedes ajustarlos en la línea de tiempo. No hemos grabado una mezcla."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
-      "h": "a210fd4aa89f",
-      "t": "**Cuenta con tener que reconstruir parte de la edición.** El código de importación de FilmCraft omite títulos, clips de audio independientes, clips multicámara y clips sincronizados en FCPXML."
+      "h": "1049bb84c8e4",
+      "t": "**Cuenta con rehacer parte de la edición.** FilmCraft omite títulos, clips de audio separados, clips multicámara y clips sincronizados al leer FCPXML."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
       "h": "993aa9369e42",
@@ -421,20 +425,20 @@
       "t": "**Cree subtítulos a partir del habla.** Puede descargar el modelo de voz directamente en la ventana Speech to Text. No lo hemos probado."
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
-      "h": "0be70dad7040",
-      "t": "**Edita con copias más pequeñas.** Shotcut ofrece copias de baja resolución llamadas proxies, que puedes usar si avanzar por el metraje original va lento."
+      "h": "b1b00b43d1a2",
+      "t": "**Edita con copias más pequeñas.** Si recorrer el metraje original va lento, Shotcut puede sustituirlo por copias de baja resolución llamadas proxies. No lo hemos probado."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
-      "h": "e84f58ec98d2",
-      "t": "**Reserva tiempo para títulos y efectos.** Shotcut incluye controles de texto y tamaño en Filters. A un antiguo usuario de Final Cut Pro le faltaron los efectos prediseñados."
+      "h": "2e2b5bbc21a0",
+      "t": "**Reserva tiempo para los títulos y los efectos.** Los controles de texto y tamaño están en Filtros. Un antiguo usuario de Final Cut Pro echó de menos los efectos prediseñados."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
       "h": "af5f102efcd5",
       "t": "**Reserva tiempo para las exportaciones.** Shotcut tardó 186 segundos en exportar nuestra película de cinco minutos, casi el doble que Kdenlive."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
-      "h": "9cc331590752",
-      "t": "**Planifica a mano los cortes entre cámaras.** Shotcut indica que permite alinear el audio, pero no encontramos un selector multicámara en la aplicación ni en su lista de funciones."
+      "h": "23c079159660",
+      "t": "**Planifica a mano los cortes de cámara.** Shotcut puede alinear clips por el sonido, pero no encontramos un conmutador multicámara en la app ni en su lista de funciones."
     },
     "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
       "h": "934da52ea031",
@@ -669,8 +673,8 @@
       "t": "La línea de tiempo magnética de Apple mantiene conectados los clips vinculados a un plano de forma predeterminada. En los tres editores con pistas, **comprueba qué se mueve junto con el plano** antes de reorganizar una escena. Los cuatro admiten subtítulos SRT, así que puedes importar un archivo de subtítulos aunque cambies tu forma de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "5dfd93993d22",
-      "t": "**Siga con Final Cut Pro si necesita revisar bibliotecas existentes** o depende de cómo se mueven los clips conectados con una escena. Ninguno de los editores gratuitos abrió intacta una edición de Final Cut Pro.\n\nMantenga el acceso a un Mac hasta que haya comprobado todo el proyecto en el nuevo editor.\n\nPruebe usted mismo la herramienta multicámara de Kdenlive si graba con varias cámaras en Windows o Linux. Puede cambiar de ángulo durante la reproducción, pero no la hemos probado.\n\nPruebe FilmCraft con una copia de una edición corta si quiere experimentar con XML. Sus creadores la describen como una versión alfa y no hemos verificado la transferencia a Final Cut Pro.\n\nElija Shotcut para una edición con una sola cámara y subtítulos. Si ya tiene subtítulos, Shotcut puede importar un archivo SRT.\n\nPara crear subtítulos automáticamente, descargue un modelo de voz desde la aplicación. No lo hemos probado."
+      "h": "6fc5c09868be",
+      "t": "**Quédate con Final Cut Pro si necesitas revisar bibliotecas existentes** o dependes de cómo los clips conectados se mueven con una escena. Ninguno de los editores gratuitos abrió intacta una edición de Final Cut Pro, así que conserva el acceso a un Mac hasta que hayas comprobado todo el proyecto en el nuevo editor.\n\n**Mira Kdenlive si grabas con varias cámaras en Windows o Linux.** Puede cambiar de ángulo durante la reproducción, pero no lo hemos probado.\n\n**Elige Shotcut para editar con una sola cámara y añadir subtítulos.** Puedes importar un archivo SRT o descargar un modelo de voz desde la app, opciones que no hemos probado.\n\n**Prueba FilmCraft con una copia de una edición corta** si conoces la disposición de Premiere Pro. Sus creadores lo llaman una versión alfa, y no hemos abierto sus archivos en Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",
@@ -789,8 +793,8 @@
       "t": "A un editor que venía de Premiere le gustaron **los controles familiares**. Otro usó la línea de comandos de FilmCraft para crear vídeos de productos a partir de grabaciones del móvil."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "9fa5c439c20c",
-      "t": "Un reseñador de ProVideo Coalition no pudo volver a vincular el material que faltaba."
+      "h": "c75410aff5b7",
+      "t": "Un reseñador de ProVideo Coalition **no pudo volver a conectar los archivos multimedia que faltaban**."
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",

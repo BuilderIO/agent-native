@@ -25,8 +25,8 @@
       "t": "¿Qué tal se compara StackEdit con Typora?"
     },
     "rev:stackedit:body": {
-      "h": "637e0323bc72",
-      "t": "La guía de Typora muestra cómo el formato sustituye los símbolos de Markdown a medida que escribes en una sola página. **StackEdit te ofrece dos paneles.**\n\n**Con StackEdit es más fácil detectar los errores, porque lo que escribes permanece visible junto a la página final.** Ambos paneles se desplazan a la vez.\n\nSi los símbolos te distraen, Typora resulta más despejado."
+      "h": "7b8474c22613",
+      "t": "Typora sustituye los símbolos de Markdown por formato mientras escribe en una sola página. **StackEdit ofrece dos paneles.**\n\n**Con StackEdit es más fácil detectar errores, porque el texto que escribe permanece visible junto a la página terminada.** Ambos paneles se desplazan a la vez.\n\nSi los símbolos le distraen, Typora resulta más despejado."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:stackedit:tradeoff": {
-      "h": "823d0751c268",
-      "t": "**Para una tabla que vayas a editar a menudo, Typora es más sencillo.** Su guía muestra cómo editar las celdas directamente.\n\nStackEdit puede insertar una tabla vacía, pero tienes que escribir entre las barras verticales para rellenarla."
+      "h": "0e4a560b871e",
+      "t": "**Si va a editar una tabla a menudo, Typora es más sencillo.** En Typora puede editar las celdas directamente.\n\nStackEdit puede insertar una tabla vacía, pero para rellenarla tiene que escribir entre las barras verticales."
     },
     "rev:stackedit:takeaway": {
       "h": "e3b920b06e9e",
@@ -181,12 +181,8 @@
       "t": "**No, si son importantes para la página final.** StackEdit importa un archivo Markdown cada vez, sin las imágenes guardadas junto a él."
     },
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "c22901bdf550",
-      "t": "Los diagramas de Mermaid pueden aparecer como código, como ocurrió con los cuatro de uno de nuestros archivos. Comprueba la vista de lectura antes de compartir la página."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Si guardas imágenes junto a tus textos, Typora te conviene más."
+      "h": "6928161beaeb",
+      "t": "Los diagramas Mermaid pueden aparecer como código, como ocurrió con los cuatro de uno de nuestros archivos. Compruebe la vista de lectura antes de compartir una página. Si suele tener imágenes junto al texto, Typora le conviene más."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -209,28 +205,20 @@
       "t": "**StackEdit indica que admite ambos servicios, pero comprueba la primera copia antes de confiar en la sincronización.** Su página de bienvenida dice que hay que elegir “Save on” para cada documento."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "61763e565067",
-      "t": "El menú incluye Google Drive, Dropbox, GitHub y GitLab. Algunos usuarios informaron de que Google bloqueó el acceso a Drive."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Abre una nota breve desde el destino antes de trasladar más trabajo."
+      "h": "92f41cce9358",
+      "t": "El menú incluye Google Drive, Dropbox, GitHub y GitLab. Algunos usuarios informaron de que Google bloqueó el acceso a Drive, así que abra una nota breve desde el destino antes de trasladar más trabajo."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "¿Están seguras mis notas en StackEdit?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "e5aea2d5f32a",
-      "t": "**Una copia de seguridad solo sirve si contiene el documento completo.** El código público de StackEdit establece un límite de 250,000 caracteres."
+      "h": "6810bdf2f94e",
+      "t": "**Una copia de seguridad solo sirve si contiene el documento completo.** El código público de StackEdit establece un límite de 250,000 caracteres, así que compare el último párrafo con el original antes de sustituirlo."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "ba70b65a82f2",
-      "t": "Compara el último párrafo con el original antes de sustituirlo."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
-      "t": "StackEdit guarda las notas en el navegador donde las escribiste. Guarda una copia en Markdown en otro lugar antes de borrar los datos del navegador o cambiar de ordenador."
+      "t": "StackEdit guarda las notas en el navegador donde las escribió. Guarde una copia en Markdown en otro lugar antes de borrar los datos del navegador o cambiar de ordenador."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",

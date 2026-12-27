@@ -460,6 +460,46 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder busca archivos por nombre y por las palabras que contienen. RustyFiles busca nombres de archivo, pero no las palabras que contienen."
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder: crea y abre archivos ZIP. RustyFiles: deja fuera de los ZIP que crea los archivos enlazados."
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles: usa los mismos."
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles: le avisa si hay conflictos."
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles: la versión de Agent-Native tiene desactivado el uso compartido con dispositivos cercanos. La descarga para Mac del propio fabricante incluye AirDrop."
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles: abre las carpetas inteligentes que cree en Finder."
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles: solo puede hacerlo su versión para Windows."
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder: puede mostrar el tamaño de las carpetas y ordenarlas por tamaño si activa Calculate all sizes. RustyFiles suma el espacio que ocupan todos los archivos y carpetas."
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles necesita el mod Compare folders para esto."
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "Ambas apps copian, mueven, cambian de nombre y eliminan archivos. Los archivos eliminados van a la Papelera. En RustyFiles, estas acciones se realizan entre sus dos paneles."
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "t": "Finder viene incluido con todos los Mac. No hay que comprarlo."

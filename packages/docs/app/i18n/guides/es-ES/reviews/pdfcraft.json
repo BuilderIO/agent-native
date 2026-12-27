@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "La herramienta de línea de comandos de PdfCraft mantuvo las respuestas en tres formularios comunes. Solo es parcialmente compatible con un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla y la selección de la lista de un formulario seguían siendo editables después de guardar y volver a abrir el archivo."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "La herramienta de línea de comandos de PdfCraft sustituyó una palabra, pero las viñetas y las sangrías se desplazaron en una página. Se negó a editar un archivo firmado. Sus creadores advierten que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra mantuvo los mismos saltos de línea al volver a abrir el archivo. No probamos columnas, tablas ni documentos escaneados."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Una nota y un resaltado añadidos con la herramienta de línea de comandos de PdfCraft aparecieron en otro lector de PDF."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft aplica los cambios en las páginas al guardar. El editor web descarga una copia. La herramienta de línea de comandos sobrescribe el archivo original, a menos que le indiques un nombre nuevo."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "La herramienta de línea de comandos de PdfCraft creó un marcador para cada archivo y conservó debajo los marcadores originales."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft puede leer un PDF o varios PDF seleccionados en tu ordenador."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Después de exportar desde PdfCraft, cuenta con tener que corregir el diseño en Word. En una exportación sencilla de dos páginas desde Acrobat Pro, el texto siguió siendo editable y se conservaron los saltos de línea y la lista numerada. El título en negrita pasó al encabezado de página junto con los números de página automáticos. El documento no tenía columnas, tablas, imágenes ni páginas escaneadas."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Primero escanea en otra aplicación y luego abre el PDF en PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat marca las palabras sobre las que tiene dudas. PdfCraft solo las resalta si instala Tesseract, un lector de texto gratuito."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft muestra las dos versiones una junto a la otra, pero agrupa los cambios en imágenes, comentarios y formato."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "El lector integrado de PdfCraft no reconoce bien los acentos, así que compruebe nombres como José. Si instala Tesseract, un lector de texto gratuito, tendrá más idiomas disponibles."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "No use PdfCraft con documentos escaneados, fotos ni información confidencial. La palabra visible desapareció, pero la app para Mac también borró la foto que había detrás. La herramienta de línea de comandos dejó la palabra en las descripciones ocultas de las imágenes. Acrobat conservó la foto. Con la limpieza activada, eliminó la palabra oculta, pero convirtió casi todas las páginas en imágenes sin texto seleccionable. Con la limpieza desactivada, la palabra oculta permaneció."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft no puede pedir a un servidor de marcas de tiempo que verifique cuándo firmó."
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "PdfCraft admite firmas escritas y con certificado desde la línea de comandos en Mac. Sus creadores también mencionan las firmas dibujadas."

@@ -376,6 +376,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraft convierte los archivos de InDesign al abrirlos y elimina las notas finales sin avisar. Los cuatro archivos que abrimos perdieron texto y a tres les faltaban fuentes."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "Al cambiar un estilo en DesignCraft, se actualiza el texto que lo usa. Ambas apps indican que permiten dar formato al texto que coincide con un patrón, como todos los precios."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "Coloca los números de página y los elementos gráficos repetidos en una página principal para actualizar todas las páginas que la usan."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft gestiona encabezados, celdas combinadas y tablas que ocupan varias páginas. Le faltan algunas opciones de tablas de InDesign."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign y DesignCraft muestran las fuentes y las imágenes que faltan, así como el texto que no cabe, y permiten reunirlo todo en una carpeta."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft tiene un diccionario ortográfico en inglés. Para otros idiomas necesitas instalar un diccionario, y la separación silábica está disponible en unos dos docenas de idiomas."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft no puede guardar archivos .indd. Exporta a IDML para enviar el diseño de vuelta a InDesign."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign permite recopilar comentarios mediante un enlace web. Con DesignCraft, envía un PDF."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "En ambas apps puedes previsualizar una tinta cada vez, incluidos los colores directos."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "Ambas apps exportan a EPUB. En DesignCraft, los dos capítulos aparecieron en el índice cuando marcamos los encabezados como h1, activamos Split Document y los dividimos por etiquetas de exportación. En DesignCraft, las páginas fijas se convierten en imágenes, así que comprueba el orden de lectura por separado."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft puede unir capítulos en un libro y crear un único índice. No puede crear un solo índice alfabético para todo el libro."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "Ambas apps llaman a esta función Data Merge. Aquí no puedes elegir una hoja de cálculo, así que usa InDesign o la app de escritorio independiente de DesignCraft para preparar un envío postal."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft es compatible con sus propios scripts y asistentes de IA. Los complementos y scripts de InDesign no funcionan allí."
+    },
     "rev:designcraft:note:open-and-save-idml": {
       "h": "03837a09836c",
       "t": "Ambas aplicaciones intercambian maquetaciones mediante IDML. Guarda una copia aparte de las notas finales, porque DesignCraft las elimina al importar."

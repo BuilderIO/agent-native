@@ -5,8 +5,8 @@
       "t": "Un compañero le pide que revise una cláusula en la página 12 de un contrato. Si lo abre con una alternativa gratuita a Word, **¿la página 12 seguirá significando lo mismo para los dos**?"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "t": "LibreOffice Writer le permite gestionar un informe largo desde la barra lateral, mientras que WordCraft pone a su alcance las pestañas y los estilos habituales. ONLYOFFICE permite que un equipo trabaje en una misma copia compartida en línea. Según sus creadores, GenOffice Docs puede mostrar las ediciones de un asistente de IA como cambios controlados. Los cuatro son gratuitos en Mac, Windows y Linux. **Compruebe los cambios controlados, las notas al pie y los saltos de página en el editor que utilicen sus lectores.**"
+      "h": "c47e34e68b6f",
+      "t": "**Comprueba los cambios controlados, las notas al pie y los saltos de página en el editor que usan tus lectores.** Las cuatro alternativas son gratuitas en Mac, Windows y Linux.\n\nWordCraft tiene pestañas familiares, mientras que LibreOffice Writer te permite gestionar un informe largo desde su barra lateral. ONLYOFFICE permite que un equipo edite una misma copia en línea. GenOffice dice que su asistente puede mostrar los cambios como modificaciones controladas."
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**El diseño suele mantenerse bastante fiel.** De los cuatro editores, WordCraft fue el que más veces conservó las palabras cerca de su posición original al exportar a PDF."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "t": "**Las marcas de revisión siguen visibles.** WordCraft muestra en un color distinto los cambios de cada revisor, con los comentarios junto al texto. También encontramos cambios registrados en los archivos guardados con su herramienta de línea de comandos."
+      "h": "7808abed8b18",
+      "t": "**Los cambios de cada revisor tienen su propio color.** Los comentarios aparecen junto al texto. Los archivos guardados con la herramienta de línea de comandos de WordCraft seguían teniendo los cambios controlados, aunque no abrimos esas copias en Word."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -293,8 +293,8 @@
       "t": "**Resiste el paso de cientos de páginas.** Una persona escribió toda su tesis doctoral en él, y otra dice que escribir una novela allí es un placer. Cambie el estilo de un título y se actualizarán todos los capítulos."
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "t": "**Se pueden ejecutar algunas macros de Word.** La ayuda de LibreOffice indica que quizá tenga que editarlas primero. WordCraft y ONLYOFFICE no pueden ejecutar macros de Word."
+      "h": "fddd1d611ad8",
+      "t": "**Algunas macros de Word pueden ejecutarse en Writer.** Puede que tengas que editarlas primero. WordCraft y ONLYOFFICE no pueden ejecutar macros de Word."
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**Revise los pies de foto y los comentarios.** En algunos documentos guardados desde ONLYOFFICE, las palabras aparecían juntas en los pies de foto y algunos comentarios ocultos perdieron sus enlaces a la página."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "t": "**La combinación de correspondencia requiere un documento en línea.** La ayuda de ONLYOFFICE indica que no se puede combinar una lista de nombres con una carta guardada en el ordenador. También hay que reescribir las macros creadas para Word."
+      "h": "e8311d8bd952",
+      "t": "**Para combinar correspondencia necesitas un documento en línea.** No puedes combinar una lista de nombres con una carta guardada en el ordenador. También hay que reescribir las macros creadas para Word."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "GenOffice Docs es un procesador de textos con un asistente junto a la página. Sus creadores dicen que puede pedirle que reescriba una sección, o cerrar el panel y escribir como lo haría en Word."
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "t": "**Usted mantiene el control de la IA.** Sus creadores dicen que, con Control de cambios activado, las ediciones de la IA aparecen como cambios controlados, así que puede aceptar las que le gusten y descartar las demás."
+      "h": "380b75689162",
+      "t": "**Puedes revisar una reescritura de IA antes de aceptarla.** GenOffice dice que, con Control de cambios activado, el asistente marca sus modificaciones para que puedas aceptar o rechazar cada una."
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",

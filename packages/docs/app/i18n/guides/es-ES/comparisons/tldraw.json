@@ -12,6 +12,10 @@
       "h": "50f6878bda0a",
       "t": "tldraw es una pizarra gratuita que permite **tener varias páginas en un mismo dibujo**."
     },
+    "alt:tldraw:orig.slides[0].alt": {
+      "h": "5a64374f2537",
+      "t": "Una pizarra de tldraw titulada Cuando un vuelo se retrasa, con carriles de Operaciones, Tripulación y Pasajeros, cuadros de diagrama de flujo conectados, una paleta de estilos a la derecha y herramientas de dibujo en la parte inferior"
+    },
     "alt:tldraw:orig.rev.intro": {
       "h": "835201cfcd0e",
       "t": "Puede **empezar a dibujar antes de iniciar sesión**."
@@ -141,62 +145,70 @@
       "t": "**Puedes reorganizar un diagrama de flujo sin volver a conectar las flechas.** Cuando movimos el cuadro central de un diagrama de flujo, ambas flechas permanecieron conectadas."
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
-      "h": "24d4a1c54982",
-      "t": "**Sus creadores dicen que no pueden leer una sesión en directo.** Excalidraw afirma que el dibujo está cifrado de extremo a extremo."
+      "h": "0dba0d971e21",
+      "t": "**Excalidraw indica que no puede leer una sesión en directo.** Los dibujos en directo están cifrados de extremo a extremo."
     },
     "alt:tldraw:app:excalidraw.rev.good[2]": {
-      "h": "01d75d816cd8",
-      "t": "**Puedes poner el editor en tu propio producto.** Excalidraw usa la licencia MIT. La guía de licencias de tldraw exige una clave para productos en directo, incluidos los proyectos personales."
+      "h": "04f7560f0f6c",
+      "t": "**Puedes integrar el editor en tu propio producto.** Excalidraw usa la licencia MIT, mientras que tldraw requiere una clave de licencia para productos en directo, incluidos los proyectos personales."
     },
     "alt:tldraw:app:excalidraw.rev.bad[0]": {
-      "h": "4a4fc495eb2b",
-      "t": "**Excalidraw gratis guarda un dibujo a la vez.** Plus añade una lista guardada de tableros. No hay páginas. Guardar los archivos es tu responsabilidad."
+      "h": "d125917e234c",
+      "t": "**La versión gratuita de Excalidraw conserva un dibujo cada vez y no tiene páginas.** Plus añade una lista de pizarras guardadas, así que, de lo contrario, tendrás que encargarte de guardar los archivos."
     },
     "alt:tldraw:app:excalidraw.rev.bad[1]": {
-      "h": "100d6445e76b",
-      "t": "**Las etiquetas tienen menos opciones de formato.** tldraw documenta texto en negrita, listas y enlaces dentro de una etiqueta. En Excalidraw no puedes poner en negrita solo una palabra."
+      "h": "e859a667a420",
+      "t": "**Las etiquetas tienen menos opciones de formato.** tldraw permite usar texto en negrita, listas y enlaces dentro de una etiqueta, mientras que Excalidraw no permite poner en negrita una sola palabra."
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
       "h": "81a02870916b",
       "t": "**Sigue editando los tableros existentes en tldraw.** Perdimos los cuadros y las flechas cuando pegamos los tableros en Excalidraw."
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
+      "h": "17507e468d6e",
+      "t": "Suelo alternar entre distintas pizarras digitales, y a menudo Excalidraw es la opción rápida que elijo."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].text": {
       "h": "08e95faf9251",
       "t": "El estilo de borrador de Excalidraw me ayuda a expresar la idea de informalidad…"
     },
-    "alt:tldraw:app:excalidraw.rev.q[0].source": {
+    "alt:tldraw:app:excalidraw.rev.q[1].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
-    "alt:tldraw:app:excalidraw.rev.q[1].text": {
-      "h": "e085521c5322",
-      "t": "…el aspecto de boceto deja claro que los diseños son preliminares y no planos, es privado y carga al instante."
-    },
-    "alt:tldraw:app:excalidraw.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "alt:tldraw:app:excalidraw.rev.q[2].text": {
-      "h": "027e19b8d80d",
-      "t": "Cerré una pestaña y la volví a abrir y mi dibujo seguía ahí, presumiblemente desde localStorage."
+      "h": "e085521c5322",
+      "t": "…el aspecto de boceto deja claro que los diseños son provisionales, no planos definitivos; es privado y carga al instante."
     },
     "alt:tldraw:app:excalidraw.rev.q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
     "alt:tldraw:app:excalidraw.rev.q[3].text": {
-      "h": "9eb09db14953",
-      "t": "Habría sido genial que Excalidraw facilitara gestionar varias escenas."
+      "h": "027e19b8d80d",
+      "t": "Cerré una pestaña y la volví a abrir, y mi dibujo seguía allí, seguramente gracias a localStorage."
     },
     "alt:tldraw:app:excalidraw.rev.q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
     "alt:tldraw:app:excalidraw.rev.q[4].text": {
-      "h": "9e1a29021a2f",
-      "t": "Sí, usé Excalidraw durante un tiempo, pero una vez que pasa la novedad del aspecto de boceto, en realidad es un programa de dibujo muy básico."
+      "h": "9eb09db14953",
+      "t": "Habría estado genial que Excalidraw facilitara la gestión de varias escenas."
     },
     "alt:tldraw:app:excalidraw.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[5].text": {
+      "h": "9e1a29021a2f",
+      "t": "Sí, usé Excalidraw durante un tiempo, pero cuando se pasa la novedad del aspecto de boceto, resulta ser un programa de dibujo muy básico."
+    },
+    "alt:tldraw:app:excalidraw.rev.q[5].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
@@ -249,8 +261,8 @@
       "t": "Un tablero llamado Spring launch plan en AFFiNE, con tres notas de colores, una lista de tareas, una foto de un autobús antiguo y tres cuadros unidos por flechas"
     },
     "alt:tldraw:app:affine.rev.intro": {
-      "h": "766f42d74f05",
-      "t": "AFFiNE pone el tablero dentro de tu espacio de trabajo, en el modo de pizarra Edgeless, con marcos, flechas y notas. Solo hicimos el tablero de la imagen; el resto procede de la documentación y el código de sus creadores."
+      "h": "e6566cca1a7b",
+      "t": "AFFiNE integra una pizarra Edgeless en tu espacio de trabajo, con marcos, flechas y notas junto a tus páginas."
     },
     "alt:tldraw:app:affine.rev.good[0]": {
       "h": "f7c63bf087c6",
@@ -261,8 +273,8 @@
       "t": "**Tus tableros viven en una lista del espacio de trabajo.** Pueden quedarse en tu ordenador, o hasta tres personas pueden dibujar juntas en directo en un espacio de trabajo en la nube gratuito."
     },
     "alt:tldraw:app:affine.rev.good[2]": {
-      "h": "7d6a14ece1ea",
-      "t": "**Puedes ejecutarlo en tu propio servidor.** Es gratis para hasta diez personas. La mayor parte de AFFiNE es código abierto bajo la licencia MIT, incluida la pizarra. El servidor y algunas partes de escritorio tienen la licencia propia de AFFiNE, y los equipos más grandes necesitan una de pago."
+      "h": "273dbbcc39c7",
+      "t": "**Puede ejecutarlo en su propio servidor**, gratis para hasta diez personas. El editor de pizarra tiene licencia MIT, mientras que el servidor y algunas partes de escritorio usan la licencia propia de AFFiNE."
     },
     "alt:tldraw:app:affine.rev.bad[0]": {
       "h": "765cebefc06c",
@@ -281,8 +293,8 @@
       "t": "¿Puede la gente dibujar en mi tablero de AFFiNE desde un enlace?"
     },
     "alt:tldraw:app:affine.rev.qa[0].a": {
-      "h": "19eea8ade771",
-      "t": "No sin unirse. Invita a las personas por correo electrónico al espacio de trabajo y aceptan para convertirse en miembros. Cualquiera con el enlace puede ver una página compartida sin iniciar sesión."
+      "h": "17913bd9faa9",
+      "t": "No, si no se une al espacio de trabajo mediante una invitación por correo electrónico. Cualquiera que tenga el enlace puede ver una página compartida sin iniciar sesión."
     },
     "alt:tldraw:app:affine.rev.qa[0].sources[0]": {
       "h": "2a68f7d87267",
@@ -333,8 +345,8 @@
       "t": "Cómo puntuamos los traslados de pizarras"
     },
     "alt:tldraw:compat.table.takeaway": {
-      "h": "30c614524516",
-      "t": "Sigue editando el tablero original en tldraw."
+      "h": "69caedb89591",
+      "t": "**Siga editando la pizarra original en tldraw**, porque ninguna de las alternativas abre archivos de tldraw."
     },
     "alt:tldraw:compat.table.col[0]": {
       "h": "3fe4b3f5d587",
@@ -357,8 +369,8 @@
       "t": "No se pueden abrir archivos de tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "75d4ca238237",
-      "t": "La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, pero no tldraw. Probamos a importar un archivo de tablero .tldr con la opción Markdown en un espacio de trabajo local y falló con “No file selected”, sin crear ningún documento nuevo."
+      "h": "dd38f26627b9",
+      "t": "El menú Import de AFFiNE **no incluye tldraw**, y al intentar importar un archivo .tldr mediante la importación de Markdown, el proceso falló sin crear un documento."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -401,16 +413,16 @@
       "t": "Deshacer movimientos"
     },
     "cmp:tldraw:gridIntro": {
-      "h": "06d71da8d8c9",
-      "t": "**Usa tldraw para tener varias páginas en un mismo dibujo.** Excalidraw puede convertir un diagrama de flujo escrito en cuadros que puedes mover. AFFiNE mantiene las notas con formato junto a la pizarra."
+      "h": "b4678ce52176",
+      "t": "**Use tldraw para mantener varias páginas en un mismo dibujo.** Excalidraw convierte un diagrama de flujo escrito en cuadros que puede mover, mientras que AFFiNE guarda notas con formato junto a la pizarra."
     },
     "cmp:tldraw:takeaway": {
-      "h": "802f4d39df11",
-      "t": "Cámbiate a Excalidraw si quieres dibujar con otras personas ahora mismo sin crear cuentas, si vas a añadir una pizarra a tu propio producto o si te gusta el aspecto de un lápiz de verdad.\n\nElige AFFiNE si quieres que la pizarra esté junto a tus notas, tener varios documentos en un mismo espacio de trabajo o alojar todo el espacio de trabajo en tu propio servidor (gratis para hasta diez personas). Su IA es un complemento de pago y los invitados necesitan una cuenta para dibujar contigo.\n\nQuédate con tldraw si organizas tus pizarras en páginas o sueles enviar enlaces para que otras personas solo puedan verlas. Es gratis, así que no hay ninguna factura de la que escapar.\n\n**Sigue editando tus pizarras actuales de tldraw en tldraw.** Dibujar es la única función de Excalidraw y nadie necesita una cuenta. AFFiNE destaca un poco más en funciones porque también incluye texto con formato, vídeo y exportación gratuita a PDF."
+      "h": "614fd8031d97",
+      "t": "**Cambie a Excalidraw para dibujar ahora mismo con otras personas sin cuentas**, añadir una pizarra a su propio producto o conseguir un aspecto de lápiz y boceto.\n\n**Elija AFFiNE si quiere tener las pizarras junto con sus notas** o ejecutar un espacio de trabajo en su propio servidor (gratis para hasta diez personas). Su IA es un complemento de pago, y los invitados necesitan una cuenta para dibujar.\n\n**Quédese con tldraw si divide las pizarras en páginas**, necesita enlaces de solo lectura en directo o debe seguir editando sus pizarras de tldraw actuales. Es gratis, así que no hay ninguna factura de la que librarse."
     },
     "cmp:tldraw:method": {
-      "h": "1e448d23be6c",
-      "t": "Probamos Excalidraw con tableros de tldraw. No hemos puntuado la compatibilidad propia de tldraw, así que su nota general procede de sus demás notas.\n\nEl 23 de diciembre de 2026 usamos tldraw en un navegador sin iniciar sesión. Guardamos tres cuadros etiquetados como SVG. El menú también ofrecía PNG.\n\nUsamos Excalidraw 0.18.1, la versión sobre la que se construye Get. Su comando Abrir rechazó el tablero original de tldraw que probamos, así que copiamos 20 tableros de tldraw y los pegamos en Excalidraw. Reconstruimos los 20 tableros nosotros mismos en tldraw a partir de diagramas publicados. Para el tablero 18 usamos el de reserva que habíamos elegido de antemano porque no pudimos crear el original en tldraw. Guardamos y reabrimos los 20 en Excalidraw. Pegamos 19 de vuelta en tldraw y los comprobamos allí. Un menú bloqueó ese paso para el tablero 11, que ya había perdido sus formas en Excalidraw. Excalidraw no puede abrir archivos de tldraw. La nota de Funciones de Excalidraw pasó de una C a una B porque ahora damos medio punto cada uno por comentarios, una lista guardada de tableros y exportación a PDF, que su creador vende en Plus. El dibujo con IA bajó de un punto completo a medio, porque la versión gratuita lo limita a diez solicitudes al día. La versión gratuita no cambió.\n\nLas citas enlazan a las publicaciones originales. Los precios proceden de la página propia de cada creador.\n\nUsamos AFFiNE 0.27.4 en un Mac para crear un tablero y movimos un cuadro para ver si su flecha lo seguía. Sus demás respuestas proceden de la documentación, el código, la página de precios y el rastreador de incidencias de sus creadores, comprobados el 24 de diciembre de 2026."
+      "h": "88bf178b25e2",
+      "t": "Probamos Excalidraw con pizarras de tldraw. No hemos puntuado la compatibilidad propia de tldraw, así que su nota General se basa en las demás notas. La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, pero no tldraw. Al pasar un archivo de pizarra .tldr por su importación de Markdown en un espacio de trabajo local, el proceso falló con “No file selected” y no se creó ningún documento nuevo.\n\nEl 23 de diciembre de 2026 usamos tldraw en un navegador sin iniciar sesión. Guardamos tres cuadros etiquetados como SVG. El menú también ofrecía PNG.\n\nUsamos Excalidraw 0.18.1, la versión que instala Get. Su comando Open rechazó la pizarra original de tldraw que probamos, así que copiamos 20 pizarras de tldraw y las pegamos en Excalidraw. Reconstruimos por nuestra cuenta las 20 pizarras en tldraw a partir de diagramas publicados. Para la pizarra 18 usamos la alternativa que habíamos elegido de antemano porque no pudimos crear la original en tldraw. Guardamos y volvimos a abrir las 20 en Excalidraw. Pegamos 19 de nuevo en tldraw y las revisamos allí. Un menú bloqueó ese paso para la pizarra 11, que ya había perdido sus formas en Excalidraw. Excalidraw no puede abrir archivos de tldraw. La nota de Funciones de Excalidraw pasó de C a B porque ahora damos medio punto a cada una de estas funciones: comentarios, una lista de pizarras guardada y exportación a PDF, que su creador ofrece en Plus. La puntuación de dibujo con IA bajó de un punto entero a medio punto porque la versión gratuita lo limita a diez solicitudes al día. La versión gratuita no cambió.\n\nLos enlaces de las citas llevan a las publicaciones originales. Los precios, las condiciones de licencia y las funciones que no probamos (incluidas las etiquetas de texto enriquecido y las reglas de licencia de tldraw) proceden de las páginas y la documentación de cada creador.\n\nSolo creamos la pizarra de la imagen de AFFiNE (en AFFiNE 0.27.4 en un Mac) y movimos un cuadro para comprobar si la flecha lo seguía. Todo lo demás sobre AFFiNE procede de la documentación, el código, la página de precios y el registro de incidencias de sus creadores, consultados el 24 de diciembre de 2026."
     },
     "cmp:tldraw:row:arrows.note": {
       "h": "5461f54aa2b5",
@@ -565,26 +577,34 @@
       "t": "**Algunos se quedan grandes para ella.** Otros tienen problemas para seguir la pista de los dibujos. Una persona se cambió a draw.io porque el aspecto le parecía demasiado informal para los clientes."
     },
     "cmp:tldraw:fb[1].q[0].text": {
-      "h": "60cde23deafd",
-      "t": "su pequeño conjunto de herramientas y colores por defecto son perfectos para mí cuando necesito esbozar un diagrama"
+      "h": "17507e468d6e",
+      "t": "Suelo alternar entre distintas pizarras digitales y a menudo recurro a Excalidraw para hacer algo rápido."
     },
     "cmp:tldraw:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "cmp:tldraw:fb[1].q[1].text": {
+      "h": "60cde23deafd",
+      "t": "su conjunto reducido de herramientas y sus colores predeterminados me van perfectos cuando necesito esbozar un diagrama"
+    },
+    "cmp:tldraw:fb[1].q[1].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
-    "cmp:tldraw:fb[1].q[1].text": {
+    "cmp:tldraw:fb[1].q[2].text": {
       "h": "0cf117bb5964",
-      "t": "Uso mucho excalidraw y es difícil gestionar dibujos diferentes."
+      "t": "Uso mucho excalidraw y es difícil gestionar distintos dibujos."
     },
-    "cmp:tldraw:fb[1].q[1].source": {
+    "cmp:tldraw:fb[1].q[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "cmp:tldraw:fb[1].q[2].text": {
+    "cmp:tldraw:fb[1].q[3].text": {
       "h": "80c2dff53313",
-      "t": "También parece muy poco profesional, así que si alguna vez tienes que escribir diagramas orientados al cliente, tienes fragmentación de herramientas."
+      "t": "Además, tiene un aspecto muy poco profesional, así que si alguna vez tiene que crear diagramas para clientes, acaba teniendo que usar varias herramientas."
     },
-    "cmp:tldraw:fb[1].q[2].source": {
+    "cmp:tldraw:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
@@ -661,8 +681,8 @@
       "t": "¿Quién debería seguir usando tldraw?"
     },
     "cmp:tldraw:qa[4][1]": {
-      "h": "e7fd171772b0",
-      "t": "**Sigue usándolo si necesitas continuar editando tus tableros actuales, usar páginas separadas o enviar a menudo enlaces para que otras personas solo los vean.** tldraw es gratis, así que no hay ninguna factura de la que librarse. Cámbiate a Excalidraw si quieres dibujar con otras personas al momento y sin cuentas, necesitas usar cualquier color o vas a añadir una pizarra a tu propio producto. Elige AFFiNE si quieres tener los tableros junto a tus notas en un espacio de trabajo que puedas gestionar por tu cuenta, gratis para hasta diez personas en tu propio servidor."
+      "h": "abf4ca940480",
+      "t": "**Quédese si necesita seguir editando sus pizarras actuales, usar páginas separadas o enviar enlaces de solo lectura en directo.** tldraw es gratis, así que no hay ninguna factura de la que librarse.\n\nCambie a Excalidraw para dibujar sin cuentas, elegir cualquier color o integrar una pizarra en su propio producto. Elija AFFiNE para tener las pizarras junto a sus notas en un espacio de trabajo que puede ejecutar por su cuenta, gratis para hasta diez personas."
     },
     "cmp:tldraw:qa[4][2]": {
       "h": "bcd0c7cc2a19",

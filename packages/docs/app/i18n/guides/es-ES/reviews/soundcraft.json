@@ -340,6 +340,22 @@
       "h": "375e5c73ef13",
       "t": "Mods para SoundCraft"
     },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "En ambos puede cortar, recortar y mover partes de una grabación."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "Ambas apps permiten aplicar fundidos de entrada y salida a un clip, y fundidos cruzados entre dos clips contiguos. SoundCraft dibuja fundidos desde las esquinas del clip y ofrece cinco formas."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition iguala el volumen de varios clips a la vez. En SoundCraft, una aplicación de Normalize dejó dos clips con el mismo pico visible."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "La edición de SoundCraft que se instala con Get no puede usar un micrófono. La versión de escritorio de su propio sitio web sí permite grabar."
+    },
     "rev:soundcraft:note:noise-reduction": {
       "h": "6fee373af16a",
       "t": "La puerta de ruido de SoundCraft puede silenciar los intervalos entre palabras. No puede detectar el zumbido de un ventilador y eliminarlo de la voz."
