@@ -457,13 +457,13 @@ export const excel: GuideData = {
   questions: [
     [
       "What’s the best free alternative to Excel?",
-      "**LibreOffice Calc covers the most Excel features**, while GridCraft looks and works the most like Excel. If you send workbooks back and forth, check a saved copy in Excel first.",
+      "**LibreOffice Calc covers the most Excel features**, while GridCraft looks and works the most like Excel. For each of the three editors we tried, fewer than half the workbooks kept our edit and looked right in both apps.",
       "Get LibreOffice Calc",
       "https://www.libreoffice.org/download/download-libreoffice/",
     ],
     [
       "Can I keep my Excel macros?",
-      "**Keep the original workbook if you rely on macros.** LibreOffice Calc runs some Excel macros, while GenOffice Sheets and GridCraft can’t run them (though saved copies kept the macro code in our check).",
+      "**Calc can run some Excel macros.** GenOffice Sheets and GridCraft can’t run them.\n\nBoth command-line tools preserved the macro code in the .xlsm files they saved. GridCraft’s web editor saved our calculator as .xlsx and stripped out its macros.",
       "What GridCraft keeps in Excel files",
       "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/file-format-parity.md",
     ],
@@ -481,7 +481,7 @@ export const excel: GuideData = {
     ],
     [
       "Can I send a file back to someone on Excel?",
-      "**Check the copy in Excel before you send it.** The table shows how many copies kept our edit and looked right in both apps. The copies came from GridCraft’s web version, a script in Calc and GenOffice Sheets’ command-line tool. We used GenOffice Sheets’ window to save a different workbook in the Linux speed test. Univer lists Excel export as a paid feature.",
+      "**A saved file can open in Excel with a different layout.** The table counts copies that kept our edit and looked right in both apps.\n\nThe copies came from GridCraft’s web version, a script in Calc and GenOffice Sheets’ command-line tool. We used GenOffice Sheets’ window to save a different workbook in the Linux speed test.\n\nUniver lists Excel export as a paid feature.",
       "How we tested the files",
       "#scoring",
     ],

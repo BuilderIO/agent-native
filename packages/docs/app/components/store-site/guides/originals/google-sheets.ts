@@ -14,7 +14,7 @@ export const googleSheets: OriginalGuide = {
       kind: "images",
       id: "gridcraft-formulas",
       heading: "Can I trust a price lookup?",
-      body: "**GridCraft and Excel returned the same price with XLOOKUP on a small list.** We compared the Mac apps, so check a few prices in your own download before using it for orders.",
+      body: "**GridCraft and Excel returned the same price with XLOOKUP** on a small list in their Mac apps.",
       images: [
         {
           label: "GridCraft, Mac app",

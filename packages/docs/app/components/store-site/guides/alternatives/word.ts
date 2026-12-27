@@ -14,7 +14,7 @@ export const wordAlternatives: AlternativesGuide = {
   slug: "word",
   lead: "A colleague asks you to check a clause on page 12 of a contract. If you open it in a free alternative to Word, **will page 12 still mean the same thing to both of you**?",
   overview:
-    "**Check tracked changes, footnotes and page breaks in the editor your readers use.** All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar. ONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes.",
+    "**Page breaks, footnotes and tracked changes can shift** between editors. All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar.\n\nONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes.",
   original: {
     intro:
       "Microsoft Word combines **page layout, tracked changes and live editing in one document**.",
@@ -77,7 +77,7 @@ export const wordAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I still open my Word files if I cancel Microsoft 365?",
-          a: "Yes. Word for the web is free with a Microsoft account, and all four free editors here can open Word files. Keep a copy of your documents on your computer before you cancel.",
+          a: "Yes. Word for the web is free with a Microsoft account, and all four free editors here can open Word files.",
           sources: [
             [
               "Microsoft’s comparison of desktop Word and Word for the web",
@@ -136,9 +136,9 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can build a bibliography.** WordCraft lists citation styles including APA and MLA, plus Zotero library support.",
         ],
         bad: [
-          "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
-          "**Check page breaks before printing.** Long tables stretched a United Nations budget by nine pages in WordCraft’s PDF.",
-          "**You can’t write in it together.** One person edits at a time, and there’s no version history to go back to. Save dated copies.",
+          "**WordCraft is still in alpha**, according to its makers.",
+          "**Long tables can change page breaks.** They added nine pages to a United Nations budget in WordCraft’s PDF.",
+          "**You can’t write in it together.** One person edits at a time, and there’s no version history to go back to.",
         ],
         quotes: [
           {
@@ -166,7 +166,7 @@ export const wordAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What happens if WordCraft crashes while I’m writing?",
-            a: "**Keep a separate backup of important drafts.** WordCraft’s desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the web edition.",
+            a: "WordCraft says its desktop app **saves recovery copies except for password-protected files**. We haven’t checked recovery in the web edition.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -190,7 +190,7 @@ export const wordAlternatives: AlternativesGuide = {
           },
           {
             q: "How can I share a document when the layout has to be exact?",
-            a: "**Send a PDF and check it in the reader your recipient uses.** WordCraft’s Mac app exported our short document, while the web editor saved a .docx but produced no PDF.",
+            a: "**WordCraft’s Mac app exported our short document as a PDF.** The web editor saved a .docx but produced no PDF.",
             sources: [
               [
                 "WordCraft’s documentation",
@@ -235,9 +235,9 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can write without signing in.** Open a file on your computer and start editing. You don’t need a cloud account.",
         ],
         bad: [
-          "**Check footnotes and page references.** Page breaks moved in some exported PDFs, and in one document back in Word the footnotes started at 8 instead of 1.",
+          "**Footnotes can change numbers.** In one document back in Word they started at 8 instead of 1, and page breaks moved in some exported PDFs.",
           "**The buttons are small and there are many.** If you only know Word’s tabs, expect to hunt at first.",
-          "**You’ll need to check the proofreading settings.** Writer caught spelling errors but missed two grammar mistakes in our documents. Its help explains how to turn on LanguageTool for grammar checks.",
+          "Writer caught spelling errors but **missed two grammar mistakes** in our documents. Its help explains how to turn on LanguageTool for grammar checks.",
         ],
         quotes: [
           {
@@ -335,9 +335,9 @@ export const wordAlternatives: AlternativesGuide = {
           "**It feels familiar after Word.** You’ll find Home, Insert and Layout along the top, with a sample of each style on the Home tab.",
         ],
         bad: [
-          "**Check captions and comments.** In some documents saved from ONLYOFFICE, words ran together in picture captions and some hidden comments lost their links to the page.",
+          "**Saved files can lose spaces in picture captions.** In some files, hidden comments also lost their links to the text.",
           "**Mail merge needs an online document.** You can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting.",
-          "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
+          "**One team lost days of work.** They switched editors after problems with tracked changes and file versions.",
         ],
         quotes: [
           {
@@ -423,8 +423,8 @@ export const wordAlternatives: AlternativesGuide = {
           "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account; only an online assistant sends text out.",
         ],
         bad: [
-          "**Check the first page.** Several United Nations documents lost their letterhead or special first page in GenOffice’s PDFs.",
-          "**Check scripted edits before you share.** When a script made the edit, GenOffice Docs saved it as ordinary text even with tracking on. We haven’t checked typing in the window.",
+          "**Automated PDF exports can lose the first-page layout.** Several United Nations documents lost their letterhead or custom first page.",
+          "**Tracking missed a scripted edit.** GenOffice Docs saved it as ordinary text even with tracking on, and we haven’t checked typing in the window.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -465,7 +465,7 @@ export const wordAlternatives: AlternativesGuide = {
     heading: "Can I bring my Word documents?",
     table: {
       takeaway:
-        "**Open one edited copy in Word** and check breaks, footnotes and first pages before you rely on it.",
+        "**Page breaks, footnotes and first pages can change** when you switch editors.",
       columns: [
         "Came back right in Word",
         "Kept the page count in a PDF",
@@ -508,7 +508,7 @@ export const wordAlternatives: AlternativesGuide = {
       caption:
         "12 GOV.UK documents edited and reopened in Word, plus a separate 22-file PDF check (GenOffice finished 21). See How we grade for the edition or tool used per app.",
     },
-    body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
+    body: "**All four editors can open Word files** without a Microsoft 365 subscription. Word for the web is also free with an account.",
     evidence: {
       label: "How we checked the Word files and PDFs",
       href: "#scoring",

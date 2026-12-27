@@ -137,7 +137,7 @@ export const univer: AppGuide = {
         },
         {
           text: [
-            "You can look up a price with XLOOKUP or narrow a list with FILTER. Check Univer’s list before relying on a particular Excel function.",
+            "You can look up a price with XLOOKUP or narrow a list with FILTER. Univer lists the Excel functions it supports.",
           ],
         },
       ],
@@ -214,7 +214,7 @@ export const univer: AppGuide = {
           app: "Small list, cells copied by hand",
           cells: [
             { status: "unknown", text: "Pasting cells unchecked" },
-            "**Check pasted cells against the original.** We haven’t tried moving a list this way.",
+            "We haven’t tried moving a list this way.",
           ],
         },
         {
@@ -226,7 +226,7 @@ export const univer: AppGuide = {
         },
       ],
     },
-    body: "**To work on a whole workbook without paying, consider LibreOffice Calc**, and check the copy in Excel before you send it.",
+    body: "**LibreOffice Calc opens whole Excel workbooks for free.**",
     evidence: {
       label: "See what’s in each version",
       href: "https://univer.ai/pricing/",
@@ -295,8 +295,7 @@ export const univer: AppGuide = {
       "Univer lists Excel import and export as paid features.",
     "sorting-and-filtering":
       "Both apps include sorting and filters. In Univer Sheets, sorting a list of 24 sales kept each row together, and deleting filtered rows left the hidden ones alone.",
-    "cell-formulas":
-      "Nine formulas tried in Univer Sheets gave the right answers. Check its list of supported functions before moving a workbook.",
+    "cell-formulas": "Nine formulas gave the right answers in Univer Sheets.",
   },
   questions: [
     [
@@ -319,7 +318,7 @@ export const univer: AppGuide = {
     ],
     [
       "Does Univer Sheets work on a phone?",
-      "**Try the phone controls before relying on them.** We haven’t tested them, and one user reported a missing Copy, Cut and Paste menu in a phone-sized browser.",
+      "**The editing menu can disappear on a small screen.** One user reported a missing Copy, Cut and Paste menu in a phone-sized browser, which we haven’t tested ourselves.",
       "The report about phones",
       "https://github.com/dream-num/univer/issues/8623",
     ],
