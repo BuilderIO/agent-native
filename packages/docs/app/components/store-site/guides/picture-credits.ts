@@ -25,6 +25,26 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  [
+    {
+      text: "Open-o-Meter · REMODEL, Danish Design Centre",
+      href: "https://raw.githubusercontent.com/RE-MODEL/Phase-3-Visualising-user-journeys/28d46105aa85227b9598ced6d08ef26e20ea5108/3.2%20Open-o-Meter.indd",
+      license: {
+        name: "CC BY-SA 4.0",
+        href: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
+    },
+    {
+      text: "Original Open-o-meter · Jérémy Bonvoisin et al.",
+      license: {
+        name: "CC BY 4.0",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+  ],
+  "/store-preview/guides/indesign/open-o-meter.png",
+);
+credit(
   {
     text: "Hannes Röst",
     href: "https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg",
