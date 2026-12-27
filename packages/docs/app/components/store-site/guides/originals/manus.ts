@@ -1,7 +1,9 @@
+import { manusPerformance } from "../manus-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manus: OriginalGuide = {
+  performance: manusPerformance,
   slug: "manus",
   name: "Manus",
   icon: "/store-preview/brands/manus.png",

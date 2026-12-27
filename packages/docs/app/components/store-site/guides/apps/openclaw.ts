@@ -1,7 +1,9 @@
+import { manusPerformance } from "../manus-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openclaw: AppGuide = {
+  performance: manusPerformance.summary,
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",

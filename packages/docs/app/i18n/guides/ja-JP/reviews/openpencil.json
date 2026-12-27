@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "計測方法と全実行結果"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "インターネット接続なしでFigCraft、OpenPencil、Agent-Native Designを測りました。Figmaはファイルをオンラインで保存するため、その時間にはサーバーとあなたの接続が含まれます。"
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未検証"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet (Designers Italia)"

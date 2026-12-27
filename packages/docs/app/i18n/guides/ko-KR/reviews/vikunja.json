@@ -85,16 +85,12 @@
       "t": "**반복 날짜에는 한계가 있으며 CSV 가져오기 과정에서 사라질 수 있습니다.** Vikunja는 매월 첫 번째 화요일 같은 규칙으로는 반복할 수 없고, 저희 CSV 가져오기에서는 날짜도, 반복도, 경고도 없이 “every Friday”가 사라졌습니다."
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "To-Do, Doing, Done 열이 있는 보드에서 전시회 작업 10개를 보여주는 Vikunja"
+      "h": "afd151bd0c89",
+      "t": "라벨, 사람, 마감일 열이 있는 표에서 전시회 작업을 보여주는 Vikunja. 작업을 배정받은 사람은 없습니다"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "색상 라벨과 마감일이 표시된 목록으로 전시회 작업을 보여주는 Vikunja"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "라벨, 사람, 마감일 열이 있는 표에서 전시회 작업을 보여주는 Vikunja. 작업을 배정받은 사람은 없습니다"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",

@@ -540,14 +540,6 @@
       "h": "807d499e54d6",
       "t": "So haben wir die Zeiten gemessen und alle Durchläufe"
     },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Wir haben FigCraft, OpenPencil und Agent-Native Design ohne Internetverbindung gestoppt. Figma speichert seine Dateien online, daher würden seine Zeit seine Server und Ihre Verbindung umfassen."
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",
       "t": "Die Reiseseite Weekends outside in FigCraft, nebeneinander dargestellt in einer breiten vierspaltigen Ansicht und einer schmalen zweispaltigen umgebrochenen Ansicht"

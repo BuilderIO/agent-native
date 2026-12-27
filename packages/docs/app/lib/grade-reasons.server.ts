@@ -124,13 +124,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Concat: {
-      Compatibility: {
-        sentence:
-          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
-        status: "Not graded",
-      },
-    },
   },
   "alternatives/chatgpt": {
     ChatGPT: {
@@ -301,13 +294,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
-      },
-    },
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
       },
     },
   },
@@ -631,24 +617,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
+          "Manus required sign-in, so we couldn’t include it in the local command test.",
         status: "Can't test yet",
       },
     },
-    OpenClaw: {
-      Performance: {
-        sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    "Hermes Agent": {
-      Performance: {
-        sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
-        status: "Not tested",
-      },
-    },
+    OpenClaw: {},
+    "Hermes Agent": {},
   },
   "alternatives/midjourney": {
     ComfyUI: {
@@ -1238,11 +1212,6 @@ export const gradeReasons: Partial<
       },
     },
     Concat: {
-      Compatibility: {
-        sentence:
-          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
@@ -1317,15 +1286,7 @@ export const gradeReasons: Partial<
     },
     "Mermaid Live Editor": {},
   },
-  "reviews/figcraft": {
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/figcraft": {},
   "reviews/filmcraft": {
     FilmCraft: {
       Performance: {
@@ -1606,24 +1567,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
+          "Manus required sign-in, so we couldn’t include it in the local command test.",
         status: "Can't test yet",
       },
     },
-    OpenClaw: {
-      Performance: {
-        sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    "Hermes Agent": {
-      Performance: {
-        sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
-        status: "Not tested",
-      },
-    },
+    OpenClaw: {},
+    "Hermes Agent": {},
   },
   "reviews/opencode": {
     "Claude Code": {
@@ -1651,15 +1600,7 @@ export const gradeReasons: Partial<
     },
     openDAW: {},
   },
-  "reviews/openpencil": {
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/openpencil": {},
   "reviews/openslide": {
     "Microsoft PowerPoint": {
       Performance: {

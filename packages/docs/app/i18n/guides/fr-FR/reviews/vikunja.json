@@ -85,16 +85,12 @@
       "t": "**Les dates répétitives ont des limites et peuvent disparaître à l’importation CSV.** Vikunja ne peut pas répéter selon une règle comme le premier mardi du mois, et notre importation CSV a supprimé “every Friday” sans date, sans répétition et sans avertissement."
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja avec dix tâches d’exposition sur un tableau, dans les colonnes To-Do, Doing et Done"
+      "h": "afd151bd0c89",
+      "t": "Vikunja avec les tâches d’exposition dans une table, avec des colonnes pour les étiquettes, les personnes et les dates d’échéance. Aucune tâche n’a été attribuée"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "Vikunja avec des tâches d’exposition dans une liste, chacune accompagnée d’une étiquette colorée et d’une date d’échéance"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja avec les tâches d’exposition dans une table, avec des colonnes pour les étiquettes, les personnes et les dates d’échéance. Aucune tâche n’a été attribuée"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",

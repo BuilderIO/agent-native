@@ -540,14 +540,6 @@
       "h": "807d499e54d6",
       "t": "計時方式和每次測試結果"
     },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "我們在沒有網際網路連線的情況下計時測量了 FigCraft、OpenPencil 和 Agent-Native Design。Figma 將檔案儲存在線上，因此其時間會包含其伺服器和你的連線時間。"
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",
       "t": "在 FigCraft 中並排顯示的 Weekends outside 旅遊頁面，左側為寬版四欄寬度，右側為窄版兩欄換行寬度"

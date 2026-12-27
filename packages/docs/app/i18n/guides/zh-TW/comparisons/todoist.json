@@ -213,16 +213,16 @@
       "t": "Vikunja 中十項展覽任務，12 月 21 日到 30 日以時間軸列呈現"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja 以展覽任務作為看板上的卡片"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Vikunja 的連結分享表單，Permission 功能表開啟並設為 Read only，另外還提供 Read & write 和 Admin，密碼欄位則是空白且非必填"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja 以清單呈現展覽任務"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja 以表格呈現展覽任務"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Super Productivity「Today」視圖中的三項虛構任務。開啟「Draft field report」的詳細資料面板，將優先級設為 High，再設回 None 並關閉面板。"
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja 以表格呈現展覽任務"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity 估計，開設麵包店的六項任務需要 3 小時 45 分鐘，包括烘焙荳蔻麵包和設置咖啡站"
     }
   }
 }

@@ -445,28 +445,12 @@
       "t": "Não testado"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "O Manus funciona na nuvem, enquanto o OpenClaw roda no computador que você escolher com um modelo fornecido por você. Por isso, uma medição de tempo avaliaria o computador e o modelo, não o aplicativo."
+      "h": "d278293de18f",
+      "t": "O Manus exigiu login, então não pudemos incluí-lo no teste de comandos locais."
     },
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "O Manus funciona na nuvem, enquanto o OpenClaw funciona no computador que você escolher, com um modelo fornecido por você. Por isso, uma medição de tempo avaliaria o computador e o modelo, não o aplicativo."
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "O Manus e o Hermes Agent podem seguir etapas diferentes cada vez que realizam uma tarefa, e o tempo que levam também depende do modelo de IA usado."
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -695,6 +679,10 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "Menu de permissões do OpenClaw com as opções Agent default, Read only, Ask me, Auto-review e Full access"
+    },
+    "rev:openclaw:perf": {
+      "h": "9183e173fa67",
+      "t": "O Hermes Agent listou skills e abriu a ajuda mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
     }
   }
 }

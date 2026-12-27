@@ -541,8 +541,8 @@
       "t": "2026년 12월 26일에 FigCraft 0.20.0과 Agent-Native Design(a1d352b14d74)을 Chrome 159에서 로컬로 실행했고, OpenPencil 0.18.0은 Mac 앱으로 실행했습니다. 세 앱 모두 같은 Mac mini(M4, 코어 10개, 메모리 16 GB, macOS 26.6.2)에서 오프라인으로 실행했습니다. Design이 PNG 내보내기에 필요로 하는 브라우저 구성 요소는 별도로 추가했습니다. 시간에는 웹 앱 로딩이 포함되지 않습니다.\n\n디자인 하나에 레이어 9,704개와 사진 36개가 있었습니다. 작은 파일은 차이가 훨씬 작게 느껴질 수 있습니다. 각 작업마다 세 시간 중 중간값을 사용했고 작업당 0.1초를 허용했습니다. Figma는 이 테스트에 없었습니다.\n\n열기는 파일을 넘긴 시점부터 보이는 객체 70개 모두를 볼 수 있을 때까지 측정했습니다. Design에서 Fit 상태가 될 때까지의 대기, FigCraft에서 가져오기 보고서를 닫는 것, OpenPencil에서 패널을 숨기는 것을 포함했습니다. FigCraft 사진은 여는 동안 최대 0.84초 간격으로 나타났습니다. 가장 이른 완료 시점으로 세어도 세 등급 모두 바뀌지 않았습니다.\n\n복제에서는 먼저 숨겨진 객체 다섯 개를 제거하고 나머지의 잠금을 풀었습니다. 사본이 그려져 사용 가능해질 때까지 Cmd+D 시간을 측정했습니다. 그 뒤 저장 파일을 확인했습니다. Design은 보기 위치를 옮겨 일부 사본이 화면 밖에 남았습니다. 2% 배율로 보드를 다시 열었을 때 일부 객체는 140개를 모두 선택하기 전까지 비어 보였습니다. 이전 로컬 테스트 두 번에서는 Design 빌드 7b3da0bac267이 사본 70개 중 58개와 57개만 저장했습니다. 새 빌드는 매번 70개 모두를 저장했습니다. Design은 그리기를 마칠 때 이미 사본 70개를 모두 저장했습니다. 이후 수동으로 저장하는 데는 FigCraft가 7.5초, OpenPencil이 14.2초 더 걸렸으며 저장 창의 선택도 포함했습니다.\n\n내보내기에서는 내보내기 창 대기 시간과 완성된 PNG 대기 시간을 더했습니다. OpenPencil은 누락되거나 대체된 글꼴 페이스가 다섯 개라고 보고했습니다. FigCraft는 일부 선 스타일과 필터를 근사했고 내보낸 프레임 밖에 있는 작은 빛 두 개를 그리지 않았습니다."
     },
     "orig:figma:perf.limits": {
-      "h": "eef2ac39e4b0",
-      "t": "Mac에서 디자인 하나를 테스트했습니다. FigCraft와 Agent-Native Design은 Chrome에서 로컬로 실행했고 OpenPencil은 Mac 앱으로 실행했습니다. Figma는 시간을 측정하지 않았습니다."
+      "h": "15537813d92d",
+      "t": "Mac에서 디자인 하나를 테스트했습니다. FigCraft와 Agent-Native Design은 Chrome에서 로컬로 실행했고, OpenPencil은 Mac 앱으로 실행했습니다. Figma에 대한 별도 테스트는 보기만 다룹니다."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -784,14 +784,6 @@
       "h": "a1854e1350e4",
       "t": "사용자 피드백이 너무 적습니다"
     },
-    "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "FigCraft, OpenPencil, Agent-Native Design은 인터넷 연결 없이 시간을 측정했습니다. Figma는 파일을 온라인에 저장하므로 측정 시간에 서버와 사용자의 연결 상태가 포함됩니다."
-    },
-    "gr:alternatives/figma:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "OpenPencil에서 IT-Wallet 디자인 제목 아래에서 선택한 텍스트이며, 폰트 페이스 다섯 개를 사용할 수 없거나 대체되었다고 경고합니다"
@@ -827,6 +819,26 @@
     "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
+    },
+    "cmp:figma:add[0].scope": {
+      "h": "df4e1ff1bc75",
+      "t": "보기만 · Mac 한 대에서 세 차례 · 2026년 12월 27일"
+    },
+    "cmp:figma:add[0].summary": {
+      "h": "108ae2d22962",
+      "t": "FigCraft는 동일한 59페이지 디자인을 1.92초 만에 열었고, Figma는 4.80초가 걸렸습니다. Figma는 로그아웃 상태로 온라인 Community 미리보기에서 실행되었으므로 열기 시간에 네트워크 대기가 포함되었습니다. FigCraft는 테스트 Mac 자체에서 실행되었습니다. 보기만 측정했습니다."
+    },
+    "cmp:figma:add[0].method": {
+      "h": "e0b79434f549",
+      "t": "메모리 16 GB의 M4 Mac에서 Chrome 159를 사용했습니다. 브라우저 캐시를 끄고 USWDS Design Kit Beta를 열었습니다. FigCraft 0.20.0에서는 로컬 파일을 넣고 가져오기 보고서를 닫았습니다. 일치하는 페이지 4개 사이를 20번 전환했고, 같은 색상 견본에서 확대와 축소를 5번 반복했습니다. 캔버스가 업데이트될 때까지의 각 대기 시간을 측정했습니다. 앱마다 페이지를 맞추는 방식이 달랐습니다. FigCraft의 페이지 전환 시간은 라운드마다 36%까지 차이가 났습니다. 세 라운드 모두 유지했습니다."
+    },
+    "cmp:figma:add[0].gn[Figma]": {
+      "h": "c3d079113b73",
+      "t": "로그아웃 상태의 Figma 온라인 미리보기와 테스트 Mac의 FigCraft에서 동일한 59페이지 파일을 여는 시간을 측정했습니다. Figma의 열기 시간에는 네트워크 시간이 포함됩니다. Figma에서의 편집 시간은 측정하지 않았습니다."
+    },
+    "cmp:figma:add[0].gn[FigCraft]": {
+      "h": "9d04688ddc8a",
+      "t": "FigCraft는 별도 편집 테스트에서 받은 등급을 유지합니다."
     }
   }
 }

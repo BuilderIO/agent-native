@@ -213,16 +213,16 @@
       "t": "Vikunja con diez tareas de la exposición como barras en una línea de tiempo del 21 al 30 de diciembre"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja con las tareas de la exposición como tarjetas en un tablero"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "El formulario para compartir por enlace de Vikunja, con el menú Permission abierto en Read only, con Read & write y Admin también disponibles, y un campo de contraseña opcional vacío"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja con las tareas de la exposición como lista"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja con las tareas de la exposición en una tabla"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Tres tareas inventadas en la vista Hoy de Super Productivity. Al abrir el panel de detalles de Draft field report, su prioridad se pone en Alta y luego vuelve a Ninguna y el panel se cierra."
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja con las tareas de la exposición en una tabla"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity estima 3 horas y 45 minutos para seis tareas para abrir una panadería, incluida la preparación de bollos de cardamomo y la instalación de la estación de café"
     }
   }
 }

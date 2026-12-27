@@ -799,6 +799,14 @@
     "cmp:arc:fb[2].q[2].source": {
       "h": "da41a55ad764",
       "t": "Mastodon, 2026"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
     }
   }
 }

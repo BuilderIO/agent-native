@@ -445,28 +445,12 @@
       "t": "لم يُختبر"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "يعمل Manus في السحابة، بينما يعمل OpenClaw على كمبيوتر تختاره وباستخدام نموذج توفّره أنت، لذا فالمدة تقيس أداء الكمبيوتر والنموذج، لا التطبيق."
+      "h": "d278293de18f",
+      "t": "طلب Manus تسجيل الدخول، لذا لم نتمكن من تضمينه في اختبار الأوامر المحلية."
     },
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "لا يمكن الاختبار بعد"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "يعمل Manus في السحابة، بينما يعمل OpenClaw على كمبيوتر تختاره وباستخدام نموذج توفّره أنت، لذا فالمدة تقيس أداء الكمبيوتر والنموذج، لا التطبيق."
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن الاختبار بعد"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "قد يتبع Manus وHermes Agent خطوات مختلفة في كل مرة ينفّذان فيها مهمة، كما تعتمد المدة التي يستغرقانها على نموذج الذكاء الاصطناعي المستخدم."
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -695,6 +679,10 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "قائمة أذونات OpenClaw مع خيارات «Agent default» و«Read only» و«Ask me» و«Auto-review» و«Full access»"
+    },
+    "rev:openclaw:perf": {
+      "h": "9183e173fa67",
+      "t": "سرد Hermes Agent المهارات وفتح /help أسرع. وعاد OpenClaw إلى الرسالة الأخيرة في محادثة طويلة أسرع. قسنا الأوامر المحلية دون أن نطلب من نموذج ذكاء اصطناعي إجابة."
     }
   }
 }

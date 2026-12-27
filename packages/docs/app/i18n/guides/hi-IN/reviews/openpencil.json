@@ -516,14 +516,6 @@
       "h": "807d499e54d6",
       "t": "समय कैसे मापा और हर राउंड का विवरण"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "हमने बिना इंटरनेट कनेक्शन के FigCraft, OpenPencil और Agent-Native Design का समय नापा। Figma अपनी फ़ाइलें ऑनलाइन सहेजता है, इसलिए उसके समय में उसके सर्वर और आपका कनेक्शन शामिल होगा।"
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँचा नहीं गया"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "Designers Italia द्वारा IT-Wallet"

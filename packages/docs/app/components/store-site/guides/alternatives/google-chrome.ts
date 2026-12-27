@@ -1,4 +1,4 @@
-import { braveScroll, clipSlide } from "../clips";
+import { braveScroll, clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -230,7 +230,6 @@ export const googleChromeAlternatives: AlternativesGuide = {
       },
     },
     zen: {
-      keepsWindow: true,
       intro:
         "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
@@ -243,6 +242,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           height: 1360,
           credit: [works.blueMarble, works.earthrise],
         },
+        clipSlide(zenScroll),
       ],
       review: {
         intro:

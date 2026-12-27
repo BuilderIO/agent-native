@@ -1,4 +1,4 @@
-import { figmaTrial } from "../figma-performance";
+import { figmaTrial, figmaViewingTrial } from "../figma-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -13,6 +13,7 @@ const compat = openpencil + "reference/figma-compatibility";
 export const figma: GuideData = {
   slug: "figma",
   trial: figmaTrial,
+  additionalTrials: [figmaViewingTrial],
   grid: {
     apps: ["Figma", "FigCraft", "OpenPencil", "Agent-Native Design"],
     rows: [
