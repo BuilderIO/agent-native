@@ -50,7 +50,7 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
-  // oracle-change: Granola, Skydive and Wispr Flow have no Store listings.
+  // oracle-change: Granola, Skydive and Wispr Flow compare standalone editions.
   expect(alternatives).toHaveLength(59);
   expect(
     alternatives
@@ -1566,7 +1566,7 @@ for (const { slug, names, sources } of [
   },
 ]) {
   it.each(["en-US", "de-DE"] as const)(
-    "shows an ungraded " + slug + " grid without Store listings in %s",
+    "shows an ungraded " + slug + " grid with Get only for released apps in %s",
     async (locale) => {
       const path = "/apps/alternatives/" + slug + "/";
       const page = await loader({
@@ -1592,7 +1592,13 @@ for (const { slug, names, sources } of [
         expect(html).toContain('id="' + match[1] + '"');
       for (const name of names) {
         expect(html).toContain('id="option-' + name.toLowerCase() + '"');
-        expect(html).not.toContain("/apps/store/" + name.toLowerCase() + "/");
+        const id = name.toLowerCase();
+        expect(html.includes("/apps/store/" + id + "/")).toBe(id === "hex");
+        expect(html.includes("/download/#store=app/" + id + '"')).toBe(
+          id === "hex",
+        );
+        if (id === "hex")
+          expect(html).toContain("https://github.com/anomalyco/hex");
         expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
       }
     },

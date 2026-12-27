@@ -2,6 +2,11 @@ import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  hex: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.hex.overview,
+    features: Object.values(enUS.store.listing.hex.features),
+  },
   opendesign: {
     overview: enUS.store.listing.opendesign.overview,
     features: Object.values(enUS.store.listing.opendesign.features),
