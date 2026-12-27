@@ -133,8 +133,8 @@
       "t": "使用時的預期情況"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "有上架資訊，尚未測試"
+      "h": "0f283902011f",
+      "t": "使用 Google 登入"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",

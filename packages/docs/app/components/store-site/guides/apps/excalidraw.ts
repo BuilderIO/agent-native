@@ -49,7 +49,12 @@ export const excalidraw: AppGuide = {
         {
           app: "Drawing sent to a teammate (PNG/SVG export)",
           cells: [
-            { status: "unknown", text: "Reopening not checked" },
+            {
+              status: "verified",
+              text: "Reopens if the scene is embedded",
+              source:
+                "https://github.com/excalidraw/excalidraw/blob/master/packages/excalidraw/data/blob.ts",
+            },
             "Export offers PNG and SVG, with an option to include drawing data in the PNG.",
           ],
         },
