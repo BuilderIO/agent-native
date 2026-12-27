@@ -191,7 +191,7 @@ export const indesignAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. Get installs the web app, where we tried IDML but haven’t tested .indd files.",
+          "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. In the version available here, we tried IDML but haven’t opened an .indd file.",
         good: [
           "**You may be able to recover an old .indd layout without renewing InDesign.** DesignCraft’s separate command-line tool opened ours, but every layout lost text.",
           "**Text flows between frames.** When we added a line in one frame, the last line moved into the next.",
@@ -214,14 +214,14 @@ export const indesignAlternatives: AlternativesGuide = {
             kind: "bad",
             text: "When inserting images and text the app starts to freeze and moving boxes are literally impossible.",
             emphasis: "the app starts to freeze",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/designcraft/issues/2855",
           },
           {
             kind: "bad",
             text: "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo.",
             emphasis: "I can't see any installed fonts",
-            source: "GitHub, 2026 (not included in the count)",
+            source: "GitHub, 2026",
             url: "https://github.com/storytold/designcraft/issues/3294",
           },
         ],
@@ -306,7 +306,7 @@ export const indesignAlternatives: AlternativesGuide = {
             { status: "missing", text: "Cannot open .indd" },
             { status: "partial", text: "1 of 20 opened without mistakes" },
             { status: "missing", text: "Only its own .sla format" },
-            "Of 20 IDML layouts, 15 used the wrong fonts despite having them installed, four turned shapes red and one opened empty. In all, 19 needed repairs or were empty.",
+            "Of 20 IDML layouts, **19 needed repairs or opened empty**. Fifteen used the wrong fonts despite having them installed, four turned shapes red and one opened empty.",
           ],
         },
       ],
