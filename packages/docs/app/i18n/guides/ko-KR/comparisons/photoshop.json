@@ -747,6 +747,22 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "Saturn 포스터 위에 Hue-Saturation 대화상자를 분할 미리보기로 열어 둔 GIMP 화면으로, 왼쪽에는 보라색으로 바뀐 색조가, 오른쪽에는 원본 색상이 보이고 Layers 패널에서는 Saturn 레이어가 선택되어 있습니다"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "a8dadd3218e3",
+      "t": "Mac에서 GIMP와 PhotoCraft"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "b640c10268fa",
+      "t": "별도의 Mac 테스트에서는 GIMP가 PNG를 더 빨리 저장했고 PhotoCraft가 이미지를 더 빨리 리사이즈했습니다. 열기 측정은 마지막 확인부터 그림이 표시될 때까지의 대기 시간만 포함합니다. PhotoCraft는 그때 이미 파일을 가지고 있었습니다. 주요 등급은 여전히 GIMP의 Linux 테스트와 Compositor를 상대로 한 PhotoCraft 테스트를 사용합니다."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "4139f1865946",
+      "t": "메모리 16 GB와 macOS 26.6.2를 갖춘 M4 Mac mini에서 GIMP 3.2.8과 PhotoCraft 0.24.6 웹 버전을 사용했습니다. 1라운드와 3라운드에서는 GIMP가 먼저 갔습니다. 레이어 두 개짜리 7,680 × 5,760 PSD를 동일하게 사용했습니다. 열기 측정에서는 PhotoCraft의 파일 전달과 메모리 경고를 제외했습니다. PNG 시간 측정은 마지막 파일 변경 시점까지 측정했습니다. 여섯 번의 내보내기는 모두 원본과 픽셀 단위로 정확히 일치했습니다. 리사이즈한 여섯 개 파일은 모두 두 레이어를 유지했고 크기는 3,840 × 2,880이었습니다. 타이머가 PhotoCraft의 두 번째 리사이즈를 놓쳤으므로, 그 작업만 새 세션에서 다시 실행했습니다."
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "da91f3222bcc",
+      "t": "한 대의 Mac에서 세 차례 테스트 · 2026년 12월 27일"
     }
   }
 }

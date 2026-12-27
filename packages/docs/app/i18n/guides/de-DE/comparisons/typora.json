@@ -667,6 +667,22 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr durchsucht erfundene Mountain-Lakes-Notizen nach mountain. Die Ergebnisliste zeigt Treffer in allen Kapiteln, und wenn Sie einen auswählen, öffnet sich das betreffende Kapitel an der Trefferstelle."
+    },
+    "cmp:typora:add[0].metric": {
+      "h": "48b62f6a425a",
+      "t": "Typora und Zettlr mit demselben Markdown-Buch"
+    },
+    "cmp:typora:add[0].summary": {
+      "h": "4dafdb78355a",
+      "t": "In einem separaten Test mit drei Runden schnitt Zettlr das Buch schneller aus und speicherte es schneller. Typora beendete den HTML-Export früher. Als wir ganz am Ende einfügten, ließ Typora einen Zeilenumbruch und das „# “ wegfallen, das eine Überschrift markierte. Wir haben diese Aufgabe in beiden Apps durch Einfügen über eine Auswahl ersetzt. Die Hauptnoten basieren weiterhin auf dem Test mit sechs Runden."
+    },
+    "cmp:typora:add[0].method": {
+      "h": "78c428afbf61",
+      "t": "Wir haben Typora 1.14.18 und Zettlr 4.11.1 auf einem Mac mit demselben 1,828,228 Byte großen Buch verwendet. Zettlrs Kopie hatte außerdem eine Markierungszeile. Typora lief in Runde eins und drei zuerst. Wir haben die Ergebnisse für das Ausschneiden behalten und die kurze Aufgabe zum Öffnen durch den HTML-Export ersetzt. Beide Apps hatten dieselbe Pause vor dem Speichern, 250 ms nach dem Ausschneiden und 300 ms nach dem Einfügen. Für HTML haben wir ab der endgültigen Bestätigung gestoppt und das Dateiende geprüft. Jede Messung enthielt eine feste Wartezeit von einer Sekunde, um sicherzustellen, dass die App fertig war. Wir haben sie von beiden Apps abgezogen. Die Dateiprüfungen lagen etwa 12 ms auseinander."
+    },
+    "cmp:typora:add[0].scope": {
+      "h": "da91f3222bcc",
+      "t": "Drei Durchgänge auf einem Mac · 27. Dezember 2026"
     }
   }
 }

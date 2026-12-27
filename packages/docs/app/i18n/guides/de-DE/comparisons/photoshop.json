@@ -747,6 +747,22 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "a8dadd3218e3",
+      "t": "GIMP und PhotoCraft auf einem Mac"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "b640c10268fa",
+      "t": "In einem separaten Test auf einem Mac speicherte GIMP ein PNG schneller, und PhotoCraft verkleinerte das Bild schneller. Das Öffnen umfasst nur die Wartezeit von der endgültigen Bestätigung, bis das Bild erschien. PhotoCraft hatte die Datei zu diesem Zeitpunkt bereits. Die Hauptnoten basieren weiterhin auf GIMPs Linux-Test und PhotoCrafts Test gegen Compositor."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "4139f1865946",
+      "t": "Wir haben GIMP 3.2.8 und die Webversion von PhotoCraft 0.24.6 auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 verwendet. GIMP lief in Runde eins und drei zuerst. Wir haben dieselbe PSD mit zwei Ebenen und 7,680 × 5,760 verwendet. Das Öffnen schloss die Dateiübergabe und die Speicherwarnung von PhotoCraft aus. Das PNG-Timing endete mit der letzten Dateiänderung. Alle sechs Exporte stimmten Pixel für Pixel mit dem Original überein. Alle sechs verkleinerten Dateien behielten beide Ebenen bei 3,840 × 2,880. Der Timer verpasste PhotoCrafts zweite Verkleinerung, sodass wir nur diese Aufgabe in einer neuen Sitzung wiederholt haben."
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "da91f3222bcc",
+      "t": "Drei Durchgänge auf einem Mac · 27. Dezember 2026"
     }
   }
 }

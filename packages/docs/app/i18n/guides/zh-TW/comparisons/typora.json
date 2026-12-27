@@ -667,6 +667,22 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr 正在虛構的 Mountain Lakes 筆記中搜尋「mountain」。結果清單列出各章節的符合項目，選取一項即可在符合處開啟該章節。"
+    },
+    "cmp:typora:add[0].metric": {
+      "h": "48b62f6a425a",
+      "t": "Typora 與 Zettlr 使用同一本 Markdown 書籍"
+    },
+    "cmp:typora:add[0].summary": {
+      "h": "4dafdb78355a",
+      "t": "在另一項三輪測試中，Zettlr 剪下並儲存書籍的速度較快。Typora 較早完成 HTML 匯出。我們在最末端貼上時，Typora 遺失了換行符號，以及標記標題的 “# ”。我們在兩個應用程式中都以取代選取範圍的方式貼上，取代那項工作。主要評分仍採用六輪測試。"
+    },
+    "cmp:typora:add[0].method": {
+      "h": "78c428afbf61",
+      "t": "我們在 Mac 上使用 Typora 1.14.18 與 Zettlr 4.11.1，兩者處理同一本 1,828,228 位元組的書籍。Zettlr 的副本還多了一行標記。第一輪和第三輪由 Typora 先執行。我們保留剪下結果，並以 HTML 匯出取代較短的開啟工作。兩個應用程式在儲存前都有相同的暫停：剪下後 250 ms、貼上後 300 ms。HTML 匯出方面，我們從最後一次確認開始計時，並檢查檔案結尾。每項測量都包含固定的一秒等待，以確保應用程式已完成。我們將該等待時間從兩個應用程式的結果中扣除。檔案檢查之間相差約 12 ms。"
+    },
+    "cmp:typora:add[0].scope": {
+      "h": "da91f3222bcc",
+      "t": "在一部 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
     }
   }
 }

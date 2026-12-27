@@ -747,6 +747,22 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "GIMP 開啟 Hue-Saturation 對話框，並以分割預覽覆蓋於 Saturn 海報上方，左側顯示紫色色調偏移，右側為原始色彩，圖層面板中選取了 Saturn 圖層"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "a8dadd3218e3",
+      "t": "Mac 上的 GIMP 與 PhotoCraft"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "b640c10268fa",
+      "t": "在另一項 Mac 測試中，GIMP 儲存 PNG 較快，PhotoCraft 調整圖片大小較快。開啟計時僅涵蓋從最後一次確認到圖片出現的等待時間。此時 PhotoCraft 已取得檔案。主要評分仍採用 GIMP 的 Linux 測試與 PhotoCraft 對 Compositor 的測試結果。"
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "4139f1865946",
+      "t": "我們在配備 16 GB 記憶體並執行 macOS 26.6.2 的 M4 Mac mini 上，使用 GIMP 3.2.8 與網頁版 PhotoCraft 0.24.6。第一輪和第三輪由 GIMP 先執行。我們使用相同的雙圖層 7,680 × 5,760 PSD。開啟計時不包含 PhotoCraft 交接檔案與記憶體警告的時間。PNG 計時在檔案最後一次變更時結束。六次匯出都與原圖逐像素相符。六個調整大小後的檔案都保留兩個圖層，尺寸為 3,840 × 2,880。計時器漏掉了 PhotoCraft 第二次調整大小，因此我們在全新工作階段中只重跑那項工作。"
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "da91f3222bcc",
+      "t": "在一部 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
     }
   }
 }
