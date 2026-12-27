@@ -7,7 +7,7 @@ import {
 
 import { sitePathForLocale } from "../components/docs-locale";
 import { searchTitles } from "../components/store-site/search-titles";
-import { AppDetail } from "../components/store-site/store-apps";
+import { AppDetail } from "../components/store-site/store-app-detail";
 import { apps, appScreenshots } from "../components/store-site/store-content";
 import {
   pageMeta,
