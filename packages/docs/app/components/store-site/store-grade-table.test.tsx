@@ -2009,6 +2009,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     chatgpt:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with ChatGPT.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
+    // oracle-change: Google Calendar and Thunderbird now share a direct calendar test.
+    "google-calendar":
+      "Google Calendar and Thunderbird are graded against each other. Agent-Native Calendar’s grade compares its local edition with Google Calendar.",
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
     // oracle-change: Cap and Loom now have a separate recording comparison.
@@ -2029,9 +2032,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Sibelius First now has a separate Mac test.
     sibelius:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
-    // oracle-change: Google Calendar was timed against Agent-Native Calendar, apart from the Thunderbird test.
-    "google-calendar":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Google Calendar.",
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
@@ -2109,6 +2109,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Google Calendar now takes its grade from the Thunderbird comparison.
+    calendar:
+      "Agent-Native Calendar and Google Calendar were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: The new Mac Outlook trial is separate from MailCraft’s Linux trial.
     mailcraft:
       "MailCraft and Microsoft Outlook were timed in separate tests, so their speed grades can’t be compared directly.",

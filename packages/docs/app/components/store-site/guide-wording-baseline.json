@@ -82,8 +82,6 @@
   "/apps/alternatives/gmail/ Gmail took 1.04 seconds.",
   "/apps/alternatives/gmail/ Mail opened the 44-message conversation in 2.00 seconds and Gmail in 2.15.",
   "/apps/alternatives/google-calendar/ Agent-Native Calendar imported 5,000 events in 1.2 seconds.",
-  "/apps/alternatives/google-calendar/ Five searches took 2.5 seconds in Agent-Native Calendar and 7.7 seconds in Google Calendar.",
-  "/apps/alternatives/google-calendar/ We timed Thunderbird’s calendar against Agent-Native Calendar.",
   "/apps/alternatives/google-calendar/ We timed Thunderbird’s calendar against Agent-Native Calendar.",
   "/apps/alternatives/google-chrome/ Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac.",
   "/apps/alternatives/google-chrome/ Firefox’s grade comes from a separate Linux test with Brave, Zen and Chromium.",
