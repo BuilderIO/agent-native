@@ -209,7 +209,7 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**Files that look different inside OpenPencil often look right again back in Figma.** Figma opened all 20 of our saved copies with their headings still editable, and 19 matched the original apart from the edit.",
+            "Figma reopened all 20 copies with editable headings. **In 19 copies, the design matched the original apart from our edit.**",
           ],
         },
         {
@@ -243,16 +243,16 @@ export const openpencil: AppGuide = {
     {
       kind: "story",
       id: "design-system",
-      heading: "Can you run a design system in OpenPencil?",
+      heading: "Can I reuse Figma components across a team?",
       blocks: [
         {
           text: [
-            "**Reusing a component is easier than running a team library.** The IT-Wallet header has options for Color, Navigation and User Status, but the same five font warnings still apply.",
+            "**You can reuse an imported component, but OpenPencil can’t connect to Figma’s team libraries.** The IT-Wallet header still offers Color, Navigation and User Status options, alongside warnings about five fonts.",
           ],
         },
         {
           text: [
-            "You can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries.",
+            "You can apply existing styles but can’t create new text or color styles. To share components across files, publish an OpenPencil library or keep the team’s existing library in Figma.",
           ],
         },
         {

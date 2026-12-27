@@ -129,7 +129,7 @@ export const zen: AppGuide = {
     {
       kind: "story",
       id: "can-it-keep-work-and-home-apart",
-      heading: "Can it keep work and home apart?",
+      heading: "Can I stay signed in to two accounts on the same site?",
       blocks: [
         {
           text: [
@@ -201,11 +201,13 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.** Zen says a later release fixes protected video, and we haven’t tested that fix.",
+            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.**",
           ],
         },
         {
-          text: ["The fix hasn’t been tested, so protected video may still fail."],
+          text: [
+            "Zen says a later release fixes protected video. We haven’t tested that fix.",
+          ],
         },
       ],
     },
@@ -216,7 +218,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Work links can open with your work tabs.** Zen describes sending a chosen web address to a chosen space, much like Air Traffic Control in Arc.",
+            "**Zen can send matching links to a chosen space.** For example, a link to your company’s site could open alongside your work tabs, much like Air Traffic Control in Arc.",
           ],
         },
         {

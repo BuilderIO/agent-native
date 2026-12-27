@@ -185,16 +185,16 @@ export const immich: AppGuide = {
     {
       kind: "story",
       id: "share-an-album",
-      heading: "How easy is album sharing?",
+      heading: "Can I share an album with family who don’t use Immich?",
       blocks: [
         {
           text: [
-            "**Easy with people on your server, harder with everyone else.** People with an account can add their own photos to an album. ",
+            "**Guests can use a link if they can reach your server.** People with an account on the server can add their own photos to an album. ",
           ],
         },
         {
           text: [
-            "For everyone else, you can make a link with a password, an end date and optional uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
+            "For guests, you can set a password and an expiry date on the link and decide whether to allow uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
           ],
         },
         {

@@ -132,13 +132,13 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Yes. Multi-account search is the main workflow Gmail’s web app doesn’t give you.** Connect more than one Gmail account and one inbox shows their conversations together instead of making you switch tabs.\n\nA single search covers every connected account with the search terms you know from Gmail, such as from: and is:unread. The Mail project documents this, and we tested search with only one account.",
+      body: "According to the Mail project, **one search covers all your connected Gmail accounts.** Conversations from those accounts appear in the same inbox.\n\nYou can use familiar Gmail filters such as from: and is:unread. We tested search with only one account.",
       images: [],
     },
     {
       kind: "images",
       id: "keyboard-triage",
-      heading: "How does reading, replying and clearing threads work?",
+      heading: "Can I clear my inbox without using the mouse?",
       body: "**You can read, reply, snooze and archive without reaching for the mouse.** Your reply sits right below the message history, E marks a thread done and H sets a reminder.\n\nThe checklist flagging a missed question in this made-up thread comes from the optional Unanswered questions mod. We haven’t tested it on real mail.",
       images: [
         {
@@ -153,8 +153,7 @@ export const mail: AppGuide = {
     {
       kind: "images",
       id: "splits-and-rules",
-      heading:
-        "Can I split my inbox, automate sorting or read beside the list?",
+      heading: "How can I sort incoming mail into tabs?",
       body: "**You can build your own inbox tabs and describe sorting rules in plain words.** Add Split creates a tab for a topic or person, and rules can label, archive, star or trash incoming mail.\n\nGmail already has a reading pane in its Inbox settings. Agent-Native Mail adds one through the optional Split Reading Pane mod shown here, which we haven’t tried.",
       images: [
         {

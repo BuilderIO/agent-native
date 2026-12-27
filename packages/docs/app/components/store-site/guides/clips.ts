@@ -666,7 +666,7 @@ export const shotcutTracking: StudyClip = {
     "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=5676b53345",
   width: 1280,
   height: 800,
-  alt: "Shotcut tracking a point on an invented ferry-survey clip across the preview.",
+  alt: "Shotcut tracks a moving red shape against an illustrated mountain landscape.",
 };
 
 export const shotcutVertical: StudyClip = {
@@ -675,7 +675,7 @@ export const shotcutVertical: StudyClip = {
     "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=dff60f8d02",
   width: 1280,
   height: 800,
-  alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
+  alt: "Shotcut plays a vertical video of the northern lights with a title over the sky.",
 };
 
 export const qcadMove: StudyClip = {
@@ -708,7 +708,7 @@ export const ghosttySearchClip: StudyClip = {
   poster: "/store-preview/guides/ghostty/ghostty-search-clip.webp?v=4f4f17eea5",
   width: 1280,
   height: 800,
-  alt: "Ghostty terminal running an invented ferry log search.",
+  alt: "Ghostty steps through search results in terminal output.",
 };
 
 export const kdenliveCaptions: StudyClip = {

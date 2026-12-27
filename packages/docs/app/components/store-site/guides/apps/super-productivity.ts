@@ -89,11 +89,11 @@ export const superProductivity: AppGuide = {
     {
       kind: "story",
       id: "plan-a-day",
-      heading: "Will it stop you planning too much?",
+      heading: "Can I tell when I’ve planned too much for one day?",
       blocks: [
         {
           text: [
-            "**It can, provided you estimate the work.** Nine hours of tasks in an eight-hour day is a good reason to move something to tomorrow.",
+            "**Only tasks with time estimates count toward your day’s total.** If the list adds up to nine hours and you have eight, you can see how much to move to tomorrow.",
           ],
         },
         {
@@ -116,7 +116,7 @@ export const superProductivity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, that’s where it has the edge over Todoist.** The timer is built in, so the task and the hours stay in one place. On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
+            "**The built-in timer shows how much time you spent on each task.** On the web app, our test task showed 1m spent against a 30m estimate while Working today also read 1m.",
           ],
         },
         {
@@ -165,12 +165,11 @@ export const superProductivity: AppGuide = {
     {
       kind: "story",
       id: "integrations-and-focus",
-      heading:
-        "How well does it handle focus sessions, shortcuts and issue trackers?",
+      heading: "Can I plan a day around issues from Jira or GitHub?",
       blocks: [
         {
           text: [
-            "**Super Productivity adds built-in focus sessions and issue tracker links, though quick-typing dates is pickier than Todoist.** Turn on ",
+            "**You can bring issues into your task list and work through them in timed sessions.** Turn on ",
             {
               text: "Focus mode",
               href: "https://super-productivity.com/docs/explanation/timers-and-focus-mode/",
@@ -195,7 +194,7 @@ export const superProductivity: AppGuide = {
         },
         {
           text: [
-            "**The catch:** Syncing across devices takes manual setup through Dropbox, WebDAV or a local server, and one user lost the ability to edit tasks after syncing a file through Nextcloud. Another reported crashes when minimizing the app during focus mode.",
+            "Syncing across devices takes manual setup through Dropbox, WebDAV or a local server. One user lost the ability to edit tasks after syncing a file through Nextcloud. Another reported crashes when minimizing the app during focus mode.",
           ],
         },
       ],

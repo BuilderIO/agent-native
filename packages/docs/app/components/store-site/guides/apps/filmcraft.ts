@@ -186,7 +186,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "color",
       heading: "Can FilmCraft grade a shot without plug-ins?",
-      body: "**For basic correction, yes.** The scopes sit beside the shot, as they do in Premiere, so you can watch the highlights while you adjust the picture.\n\nThere are separate wheels for shadows, midtones and highlights, though we’ve only looked at the scopes.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
+      body: "As in Premiere, the scopes sit beside the shot so you can watch the highlights as you adjust the picture.\n\nThere are separate wheels for shadows, midtones and highlights, though we’ve only looked at the scopes.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
       images: [
         {
           label: "FilmCraft",
@@ -218,8 +218,8 @@ export const filmcraft: AppGuide = {
     {
       kind: "images",
       id: "audio",
-      heading: "Does FilmCraft have a proper sound mixer?",
-      body: "**Yes, and it will look familiar from Premiere.** You can lower the music under a voice as it plays, then fix the fader moves on the timeline. We haven’t recorded a mix ourselves.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
+      heading: "Can I lower the music as someone starts speaking?",
+      body: "As in Premiere, **you can lower the music during playback and edit the fader moves on the timeline.** We haven’t recorded a mix ourselves.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
       images: [
         {
           label: "FilmCraft",

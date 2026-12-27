@@ -116,7 +116,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. In the clip, Morning Tune goes from C Ionian to C Phrygian when C Phrygian is chosen and Apply is pressed, so a different set of rows lights up. Undo then brings C Ionian back. That built-in change is separate from the Studio Blues still beside it.\n\nListen through the passage again after changing its scale, because some notes can move.",
+      body: "**Helio lights up the rows in your scale.** A note on a darker row stands out immediately.\n\nThe highlighted rows follow scale changes within a tune. Switching Morning Tune from C Ionian to C Phrygian lights up a different set of rows, and Undo switches back.\n\nHelio handles those scales on its own. The Custom scale mod adds Studio Blues, the editable scale shown here.\n\nChanging the scale can also move notes, so the same passage may sound different.",
       images: [
         {
           label: "Helio, its example tune",
@@ -134,7 +134,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "arpeggios",
       heading: "Can Helio turn chords into arpeggios?",
-      body: "**Yes, but Ableton Live is easier to start with.** Live’s arpeggiator comes with the app.\n\nHelio needs a pattern first, which you make from your own notes or get from our Arpeggio patterns mod, shown here with five to choose from. Your chord needs at least three notes, and undo brings it back.",
+      body: "**Helio needs a pattern before it can break a chord into individual notes.** Ableton Live comes with an arpeggiator ready to use.\n\nMake a pattern from your own notes or choose one of the five in the Arpeggio patterns mod. Your chord needs at least three notes, and undo brings it back.",
       images: [
         {
           label: "Helio with the Arpeggio patterns mod",

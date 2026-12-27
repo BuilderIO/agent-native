@@ -44,7 +44,7 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "in-your-own-page",
-      heading: "Can I build a quoting tool?",
+      heading: "Can customers price an order on my website?",
       blocks: [
         {
           text: [
@@ -153,7 +153,7 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "filters",
-      heading: "Is Univer useful for sales reports?",
+      heading: "Can I see which orders make up a region’s sales?",
       blocks: [
         {
           text: [

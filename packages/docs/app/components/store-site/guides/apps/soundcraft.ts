@@ -127,7 +127,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "music-under-voice",
       heading: "Can SoundCraft fade music under a voice?",
-      body: "**Yes, and you can see every fade in the show at once.** The music’s volume is drawn as a line, and moving a dot on it moves the fade.\n\n**Clear your selection before you export the whole show.** If one clip is still selected, SoundCraft exports only that clip.",
+      body: "**You draw the fade on the music track.** Lower the volume line where the voice comes in and bring it back up after the last word. Moving a dot shifts the fade.\n\n**Clear your selection before you export the whole show.** If one clip is still selected, SoundCraft exports only that clip.",
       images: [
         {
           label: "SoundCraft",
@@ -141,7 +141,7 @@ export const soundcraft: AppGuide = {
       kind: "images",
       id: "podcast-loudness",
       heading: "Can SoundCraft get a podcast to the right loudness?",
-      body: "**Yes, though loudness appears only after export.** Put the maximizer on the master track and lower its threshold to raise the level.\n\nBecause there is no live loudness readout while mixing, hitting a target takes exporting once and adjusting if needed.",
+      body: "**We raised our podcast mix from −21.5 to −16 LUFS.** Lowering the threshold on the master track’s maximizer brings up the level.\n\nSoundCraft only shows the loudness reading after export, so each adjustment takes another export to check.",
       images: [
         {
           label: "SoundCraft",
@@ -153,8 +153,8 @@ export const soundcraft: AppGuide = {
     {
       kind: "images",
       id: "long-recording",
-      heading: "Can SoundCraft handle a long recording?",
-      body: "**Yes, if the session matches the recording’s sample rate.** When the rates don’t match, the ending can vanish without warning: our nearly two-hour recording lost its last 22 minutes in the 48 kHz session below.\n\nSetting the session to the recording’s 44.1 kHz rate before importing brought the full recording in.",
+      heading: "Why did the end of a long recording disappear?",
+      body: "**A sample rate mismatch cost us the last 22 minutes.** SoundCraft gave no warning when we imported a nearly two-hour recording at 44.1 kHz into a 48 kHz session.\n\nSetting the session to the recording’s 44.1 kHz rate before importing brought the full recording in.",
       images: [
         {
           label: "48 kHz session",
