@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "802b02c7ca9b",
-      "t": "**注册量下降时，哪款工具能帮您查明是否是 bug 造成的？** PostHog 和 Umami 都会统计访客，并采用各自的方式收费。"
+      "h": "dce77cf374c8",
+      "t": "Amplitude 中的注册量下降时，你可以追踪用户在哪一步离开，但保存的图表和价格很快就会带来压力。**PostHog 或 Umami 能否帮你以更低成本发现流失点和背后的漏洞？**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
       "t": "Amplitude 和 PostHog 都能展示如何从注册图表走到一次录制访问。**Amplitude 能告诉你哪一步流失人最多，** PostHog 则把错误归类成工程师可以直接认领的问题。Umami 也有漏斗、留存图表和录制，而且全都能留在你自己的服务器上。"
     },
     "alt:amplitude:orig.intro": {
-      "h": "00317225f1c3",
-      "t": "Amplitude 是为想了解人们在注册前、留存期和离开前都做了什么的团队准备的产品分析服务。"
+      "h": "334c105cf495",
+      "t": "Amplitude 是一款产品分析服务，可**追踪用户在注册、留下或离开之前的行为**。"
     },
     "alt:amplitude:orig.rev.intro": {
       "h": "8836905e2cf1",

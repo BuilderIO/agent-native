@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "8741affdf2f6",
-      "t": "同时运行多个编程智能体，就意味着要跟踪项目的多个副本。**免费应用能为每项任务各自创建一个副本吗？还是顺畅的 Mac 设置值得付费？**"
+      "h": "863aa4df413e",
+      "t": "Conductor 会在 Mac 上为每个编程代理提供一份项目副本。如果改用免费的开源替代品，**你能保留按任务分开的工作方式，同时不牺牲精致体验吗？**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "t": "**T3 Code 会列出对话，Conductor 和 Emdash 则会把任务列为工作区。**Conductor 会把拉取请求放在聊天旁边，让您在合并前看到还有哪些事项未完成。T3 Code 会在智能体需要回复时，将对应对话移回列表顶部。Emdash 为每项任务提供一份独立的项目副本，并在同一个窗口中显示更改和拉取请求。"
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "t": "Conductor 是一款 Mac 应用，可让您从提出请求到合并拉取请求，全程使用一组编码智能体。"
+      "h": "7f14c450eae9",
+      "t": "Conductor 是一款 Mac 应用，可管理一组编程代理，**从提出第一个需求到合并拉取请求**。"
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",
