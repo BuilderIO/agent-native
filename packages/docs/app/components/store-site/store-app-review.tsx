@@ -175,7 +175,6 @@ type QuoteProps = {
   open: boolean;
 };
 
-/** The lead quotes, with a button for the others. */
 export function LeadQuote({
   quotes,
   panel,
