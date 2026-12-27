@@ -1062,24 +1062,24 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-smart-history": {
     intro:
-      "**Find a past visit again by searching your history for one site within a date range**, without opening the full history list.",
+      "**Find a past visit again without opening the full history list**.",
     points: [
-      "Search runs from the keyboard against your browser history for that one site.",
-      "Narrowing by date range cuts a long history down to the visit you remember.",
+      "Type a site such as site:example.com, set the From and To dates, and search from the keyboard to cut a long history down to the visit you remember.",
+      "Arrow keys move between matches, and choosing a result opens that page.",
     ],
     howTo:
-      "Choose Find a past visit, then search your history for one site within a date range from the keyboard.",
+      "Choose Find a past visit, choose Allow access if asked, then run the search.",
   },
   "zen-tab-cleanup": {
     intro:
       "Close duplicate and idle tabs in one pass, and **bring them back later when you actually need them**.",
     points: [
       "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
-      "Closed tabs can be restored later rather than lost.",
+      "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
       "Tabs you are using, pinned, playing sound, or holding unsaved work are left alone.",
     ],
     howTo:
-      "Run Archive idle tabs to close duplicate and idle tabs in one pass.",
+      "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
   },
   "zen-website-redesign": {
     intro:
