@@ -2,14 +2,17 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import {
+  closeSync,
   copyFileSync,
   existsSync,
   lstatSync,
   mkdirSync,
-  readFileSync,
+  openSync,
+  readSync,
   readdirSync,
   renameSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
@@ -156,16 +159,25 @@ function hasTextLikeName(relativePath) {
 }
 
 function hasTextLikeContents(absPath) {
-  const buffer = readFileSync(absPath).subarray(0, textSampleBytes);
-  if (buffer.length === 0) return true;
-  let controlBytes = 0;
-  for (const byte of buffer) {
-    if (byte === 0) return false;
-    if (byte < 32 && byte !== 9 && byte !== 10 && byte !== 12 && byte !== 13) {
-      controlBytes += 1;
+  // Read only the sample window: reading the whole file (up to the 1MB cap)
+  // and slicing it made the filter pass dominate corpus materialization.
+  const fd = openSync(absPath, "r");
+  try {
+    const buffer = Buffer.alloc(textSampleBytes);
+    const bytesRead = readSync(fd, buffer, 0, textSampleBytes, 0);
+    if (bytesRead === 0) return true;
+    const sample = buffer.subarray(0, bytesRead);
+    let controlBytes = 0;
+    for (const byte of sample) {
+      if (byte === 0) return false;
+      if (byte < 32 && byte !== 9 && byte !== 10 && byte !== 12 && byte !== 13) {
+        controlBytes += 1;
+      }
     }
+    return controlBytes / sample.length < 0.01;
+  } finally {
+    closeSync(fd);
   }
-  return controlBytes / buffer.length < 0.01;
 }
 
 function shouldIncludeSourceFile(relativePath) {
@@ -187,7 +199,14 @@ function listTrackedFiles(rootRel) {
     const output = execFileSync(
       "git",
       ["-C", repoRoot, "ls-files", "-z", "--", rootRel],
-      { encoding: "buffer", stdio: ["ignore", "pipe", "ignore"] },
+      {
+        encoding: "buffer",
+        stdio: ["ignore", "pipe", "ignore"],
+        // Template listings run well past Node's 1MB default buffer; without
+        // this the git path always fails with ENOBUFS and silently falls
+        // back to walking the whole templates tree.
+        maxBuffer: 64 * 1024 * 1024,
+      },
     );
     return output
       .toString("utf-8")
@@ -222,8 +241,18 @@ function listFilesystemFiles(absRoot, relRoot) {
 
 function sourceFilesFor(rootRel) {
   const tracked = listTrackedFiles(rootRel);
-  const files =
-    tracked ?? listFilesystemFiles(join(repoRoot, rootRel), rootRel);
+  // Union both listings: in a Labs checkout the public overlay's template
+  // files are present on disk but untracked, so the git listing alone would
+  // miss them; the filesystem walk alone misses tracked files under pruned
+  // directory names. Filtering below drops anything absent on disk.
+  const files = tracked
+    ? [
+        ...new Set([
+          ...tracked,
+          ...listFilesystemFiles(join(repoRoot, rootRel), rootRel),
+        ]),
+      ]
+    : listFilesystemFiles(join(repoRoot, rootRel), rootRel);
   return files
     .filter(
       (file) =>
@@ -238,14 +267,24 @@ function copySourceFiles(rootRel, targetName, baseDir) {
   const files = sourceFilesFor(rootRel);
   const prefix = `${rootRel}/`;
   let copied = 0;
+  const madeDirs = new Set();
   for (const file of files) {
     if (!file.startsWith(prefix)) continue;
     const relToRoot = file.slice(prefix.length);
     const sourcePath = join(repoRoot, file);
-    if (!existsSync(sourcePath)) continue;
-    if (!lstatSync(sourcePath).isFile()) continue;
+    let stat;
+    try {
+      stat = lstatSync(sourcePath);
+    } catch {
+      continue;
+    }
+    if (!stat.isFile()) continue;
     const targetPath = join(baseDir, targetName, relToRoot);
-    mkdirSync(dirname(targetPath), { recursive: true });
+    const targetDir = dirname(targetPath);
+    if (!madeDirs.has(targetDir)) {
+      mkdirSync(targetDir, { recursive: true });
+      madeDirs.add(targetDir);
+    }
     copyFileSync(sourcePath, targetPath);
     copied += 1;
   }
@@ -348,25 +387,94 @@ export function parseOutputDirectory(args, cwd = process.cwd()) {
   return resolve(cwd, output);
 }
 
+const corpusLockWaitMs = 30000;
+const corpusLockStaleMs = 30000;
+
+// Vitest workers run the corpus specs in parallel and each worker used to
+// materialize its own full copy of the corpus at once, which pushed the
+// slower workers past their beforeAll timeout under runner contention.
+// Claim an atomic lock directory instead: the winner builds the corpus and
+// losers wait for its README, then reuse it.
+function claimCorpusLock(outputDir) {
+  const lockDir = `${outputDir}.materialize-lock`;
+  for (let claimAttempt = 0; claimAttempt < 3; claimAttempt += 1) {
+    try {
+      mkdirSync(lockDir);
+      return { lockDir, ownsLock: true };
+    } catch (error) {
+      if (!error || error.code !== "EEXIST") {
+        return { lockDir, ownsLock: false };
+      }
+    }
+    let waitedMs = 0;
+    while (waitedMs < corpusLockWaitMs) {
+      if (looksLikeMaterializedCorpus(outputDir)) {
+        return { lockDir, ownsLock: false, ready: true };
+      }
+      let lockStat;
+      try {
+        lockStat = statSync(lockDir);
+      } catch {
+        break;
+      }
+      if (Date.now() - lockStat.mtimeMs > corpusLockStaleMs) {
+        try {
+          rmSync(lockDir, { recursive: true, force: true });
+        } catch {}
+        break;
+      }
+      sleepSync(Math.min(100, corpusLockWaitMs - waitedMs));
+      waitedMs += 100;
+    }
+    if (looksLikeMaterializedCorpus(outputDir)) {
+      return { lockDir, ownsLock: false, ready: true };
+    }
+  }
+  return { lockDir, ownsLock: false };
+}
+
 export function materializeSourceCorpus(targetDir = corpusDir) {
   const outputDir = resolve(targetDir);
-  const tempDir = `${outputDir}.tmp-${process.pid}-${randomBytes(4).toString("hex")}`;
-  rmSync(tempDir, { recursive: true, force: true });
-  mkdirSync(tempDir, { recursive: true });
+  if (looksLikeMaterializedCorpus(outputDir)) {
+    return;
+  }
 
-  const templateStats = copySourceFiles("templates", "templates", tempDir);
+  const { lockDir, ownsLock, ready } = claimCorpusLock(outputDir);
+  if (ready) {
+    console.log(
+      `[agent-native] Materialized source corpus at ${relative(repoRoot, outputDir)} (accepted a concurrent run's equivalent corpus).`,
+    );
+    return;
+  }
 
-  writeCorpusReadme({ templateFiles: templateStats.files }, tempDir);
+  try {
+    if (looksLikeMaterializedCorpus(outputDir)) {
+      return;
+    }
+    const tempDir = `${outputDir}.tmp-${process.pid}-${randomBytes(4).toString("hex")}`;
+    rmSync(tempDir, { recursive: true, force: true });
+    mkdirSync(tempDir, { recursive: true });
 
-  const applied = swapCorpusDirIntoPlace(tempDir, outputDir);
+    const templateStats = copySourceFiles("templates", "templates", tempDir);
 
-  const size = relative(repoRoot, outputDir);
-  const note = applied
-    ? ""
-    : " (accepted a concurrent run's equivalent corpus)";
-  console.log(
-    `[agent-native] Materialized source corpus at ${size} (${templateStats.files} template files).${note}`,
-  );
+    writeCorpusReadme({ templateFiles: templateStats.files }, tempDir);
+
+    const applied = swapCorpusDirIntoPlace(tempDir, outputDir);
+
+    const size = relative(repoRoot, outputDir);
+    const note = applied
+      ? ""
+      : " (accepted a concurrent run's equivalent corpus)";
+    console.log(
+      `[agent-native] Materialized source corpus at ${size} (${templateStats.files} template files).${note}`,
+    );
+  } finally {
+    if (ownsLock) {
+      try {
+        rmSync(lockDir, { recursive: true, force: true });
+      } catch {}
+    }
+  }
 }
 
 if (fileURLToPath(import.meta.url) === resolve(process.argv[1] ?? "")) {

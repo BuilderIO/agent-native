@@ -15,6 +15,7 @@ import { describe, it, afterEach } from "vitest";
 
 import {
   looksLikeMaterializedCorpus,
+  materializeSourceCorpus,
   parseOutputDirectory,
   shouldIncludeCorpusSourceFile,
   swapCorpusDirIntoPlace,
@@ -75,6 +76,26 @@ describe("shouldIncludeCorpusSourceFile", () => {
       ),
       true,
     );
+  });
+});
+
+describe("materializeSourceCorpus", () => {
+  it("reuses an already-materialized corpus instead of rebuilding it", () => {
+    const root = makeScratchDir();
+    const targetDir = join(root, "corpus");
+    mkdirSync(targetDir, { recursive: true });
+    writeFileSync(join(targetDir, "README.md"), "concurrent winner");
+    const lockDir = `${targetDir}.materialize-lock`;
+    mkdirSync(lockDir);
+
+    materializeSourceCorpus(targetDir);
+
+    assert.equal(
+      readFileSync(join(targetDir, "README.md"), "utf8"),
+      "concurrent winner",
+    );
+    assert.equal(existsSync(join(targetDir, "templates")), false);
+    assert.equal(existsSync(lockDir), true);
   });
 });
 
