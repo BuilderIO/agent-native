@@ -191,6 +191,12 @@ export const manus: GuideData = {
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47606364",
         },
+        {
+          text: "Sometimes the fight against the model is exhausting in openclaw. The main model you choose is a balance of intelligence and cost. Which is a good balance most of the time, till it is not.",
+          emphasis: "the fight against the model is exhausting",
+          source: "Bluesky, March 2026",
+          href: "https://bsky.app/profile/sandipb.net/post/3mgoizo6nrm2z",
+        },
       ],
     },
   ],

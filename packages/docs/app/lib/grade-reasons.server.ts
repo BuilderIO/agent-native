@@ -34,8 +34,8 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
-          "We haven’t timed ONLYOFFICE against Acrobat, because we didn’t finish checking whether merging and organizing pages could be timed the same way.",
-        status: "Not tested",
+          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade.",
+        status: "Not graded",
       },
     },
   },

@@ -48,7 +48,7 @@ export const cadcraft: AppGuide = {
   compatibility: {
     heading: "Can a colleague carry on in AutoCAD?",
     table: {
-      rowLabel: "AutoCAD round trip (18 DXFs, 2 DWGs)",
+      rowLabel: "What you bring",
       takeaway:
         "Keep the original DWG and ask colleagues to check a sample DXF, one edit and every layout tab in AutoCAD before relying on it.",
       columns: ["Result", "What to expect"],
@@ -61,7 +61,7 @@ export const cadcraft: AppGuide = {
           ],
         },
         {
-          app: "Drawings saved as DXF",
+          app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "missing", text: "0 of 20 passed" },
             "CADCraft opened all 18 DXFs and neither DWG. Fourteen drawings looked right in both apps. Even so, 17 copies gained an empty layer. Two lines under the drill notes were cut short in one drawing. **AutoCAD couldn’t open one saved copy**.",
