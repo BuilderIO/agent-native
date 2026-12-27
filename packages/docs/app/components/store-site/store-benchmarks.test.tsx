@@ -91,9 +91,10 @@ it.each([390, 1440])(
       event.preventDefault();
     });
     for (const [bar, row, href] of [
-      // oracle-change: Brave has no bar or row now; PostHog is in the top twelve with a review.
+      // oracle-change: PostHog now falls below the chart. Check its row and both links for Zen.
+      [/^Zen · /, /^Zen Compared with Arc$/, "/apps/reviews/zen/"],
       [
-        /^PostHog · /,
+        undefined,
         /^PostHog Compared with Amplitude$/,
         "/apps/reviews/posthog/",
       ],
