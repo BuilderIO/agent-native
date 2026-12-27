@@ -224,6 +224,7 @@ it("shows each app’s feedback bar once, from its first report on", async () =>
     const button = [...(section?.querySelectorAll("button") ?? [])].find((el) =>
       /^\d+ reports$/.test(el.textContent),
     );
+    expect(button?.closest('[id^="reports-"]')?.id).toBe("reports-" + id);
     const panel = root.querySelector(
       `[id="${button?.getAttribute("aria-controls")}"]`,
     );

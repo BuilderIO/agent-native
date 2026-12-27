@@ -90,7 +90,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Reopen a formula to change a single term without typing the whole expression again.",
     ],
     howTo:
-      "Choose More tools → Equation, replace the example with the sample below and press Enter. To revise it, right-click the result and choose Edit equation.",
+      "Choose More tools → Equation, type your LaTeX without dollar signs and press Enter. To revise it, right-click the result and choose Edit equation.",
   },
   "excalidraw-paste-table": {
     intro:
@@ -186,11 +186,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Round off the corners** that can appear when you draw a quick curve with a small brush.",
     points: [
-      "Compare a fast loop with a slow one to see where the stroke changes.",
-      "The Pencil keeps its own stroke behavior.",
+      "Straight segments stay straight, and a sharp corner may come out slightly rounder.",
+      "The Pencil is not curved, and very slow strokes can look like the regular brush.",
     ],
     howTo:
-      "If you already have the mod, try a small hard brush with smoothing set to 10%.",
+      "Use a brush with Spacing on and Build-up off. Pausing or holding the pointer still ends the curve there.",
   },
   "photocraft-agent-mentions": {
     intro:
@@ -1220,16 +1220,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Start the next memo with only the tasks you didn’t finish**, linked back to the memo they came from.",
     points: [
       "You can edit the carried tasks in a private draft before creating it, and checked-off tasks stay behind.",
-      "Unchecked subtasks of a finished task are carried too, so they are not lost with it.",
+      "Unchecked subtasks of a finished task are carried too and move up, so they are not lost with it.",
     ],
     howTo:
-      "Run Carry unfinished on a memo to copy its unchecked tasks into a new linked memo.",
+      "In the memo menu, choose Carry unfinished, edit the draft if you like and save the new linked memo.",
   },
   "memos-split-headings": {
     intro:
       "**Turn one long memo into a linked memo per Markdown heading**, after reviewing what will be created.",
     points: [
-      "Text before the first heading is left out, and headings inside code blocks do not split the memo.",
+      "It recognizes one to six # headings, leaves out text before the first heading, and headings inside code blocks do not split the memo.",
       "Each new memo is private and links back to the original, so you can open one heading at a time instead of scrolling.",
     ],
     howTo:
@@ -1587,8 +1587,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Start from a named compression recipe** instead of setting format and quality by hand.",
     points: [
-      "You start from a named recipe instead of setting format and quality by hand.",
-      "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
+      "Web hero, Avatar, Social JPG, Tiny PNG and Retina WebP cover the usual jobs, from a small avatar to a large retina image.",
       "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
     ],
     howTo:
@@ -1782,6 +1781,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Add speaker notes to your slides, then choose Present → Speaker teleprompter from the arrow beside Present.",
+  },
+  "hyperframes-copy-chapters": {
+    intro:
+      "Copy a chapter list with **timestamps that match your edited video**, ready to paste into the description.",
+    points: [
+      "You can check the list before copying it, without calculating new times after cuts.",
+      "The list keeps the first chapter in each whole second.",
+    ],
+    howTo:
+      "Right-click the timeline ruler or the scrubber below the video and choose Copy chapters. Review the list, then choose Copy.",
   },
   "hyperframes-zoom-clicks": {
     intro:
