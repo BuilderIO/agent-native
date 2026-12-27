@@ -244,7 +244,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "12 of 12 opened" },
             { status: "partial", text: "7 of 12 kept our change" },
-            "All 12 projects opened in MaterialCraft’s web edition, and seven reopened in Designer with our change intact (four looked right on inspection). The other five, all metals built from the same blocks, **lost our change and the connections between blocks**.",
+            "All 12 projects opened in MaterialCraft’s web edition, and seven reopened in Designer with our change intact (four looked right in our check). The other five, all metals built from the same blocks, **lost our change and the connections between blocks**.",
           ],
         },
         {
