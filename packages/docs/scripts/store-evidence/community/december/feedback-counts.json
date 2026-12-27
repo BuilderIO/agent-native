@@ -3411,6 +3411,21 @@
         "label": "Computer King",
         "counts": [0, 1, 0],
         "href": "https://en.kocpc.com.tw/archives/29656"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/item?id=45697982"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [3, 2, 1],
+        "href": "https://lemmy.world/post/27452084"
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0],
+        "href": "https://www.xda-developers.com/self-hosted-tool-optimizing-images/"
       }
     ]
   },

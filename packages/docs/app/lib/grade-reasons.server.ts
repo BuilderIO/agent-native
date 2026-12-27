@@ -614,7 +614,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -636,7 +636,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
@@ -1433,10 +1433,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      "User feedback": {
-        sentence: enUS.feedback.fiveRecent,
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/tldraw": {
@@ -1654,7 +1650,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1676,7 +1672,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
