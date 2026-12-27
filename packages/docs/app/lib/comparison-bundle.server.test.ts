@@ -40,7 +40,7 @@ it("requires a current local explanation for a grade borrowed from another compa
   assert(source);
   const key = "cmp:miro:speed[Excalidraw]";
   const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
-  assert(note);
+  assert(typeof note === "string" && note.length > 0);
   const translated = "Der Test verglich Excalidraw mit tldraw.";
   async function read(h: string) {
     const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce({
@@ -86,7 +86,7 @@ it("shares one translated explanation between the apps it covers", async () => {
     "performanceNote" in row ? row.performanceNote : undefined,
   );
   const note = notes[0];
-  assert(note);
+  assert(typeof note === "string" && note.length > 0);
   expect(notes[1]).toBe(note);
   const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
   expect(lines).toHaveLength(1);
