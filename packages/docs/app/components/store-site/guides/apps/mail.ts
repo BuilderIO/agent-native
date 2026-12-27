@@ -35,6 +35,12 @@ export const mail: AppGuide = {
   },
   slides: [
     {
+      src: "/store-preview/guides/mail/workshop-draft.webp",
+      width: 762,
+      height: 404,
+      alt: "An unsent workshop agenda in Agent-Native Mail with the To field empty and Send, Send later and Remind me below the draft",
+    },
+    {
       src: "/store-preview/mods/mail-compose-dock-2.webp",
       width: 1440,
       height: 900,
@@ -44,7 +50,7 @@ export const mail: AppGuide = {
   ],
   hideOriginalGallery: true,
   headline: "What does Agent-Native Mail look like?",
-  body: "**It feels like a quieter Gmail: one line per conversation, your existing Gmail labels, and custom tabs you create with Add Split.**\n\nThe High, Medium and Low groups in the opening picture come from the optional Priority Inbox mod, and the floating reply box comes from Docked Compose.",
+  body: "**It feels like a quieter Gmail: one line per conversation, your existing Gmail labels, and custom tabs you create with Add Split.**\n\nWe wrote the workshop agenda in the web app and left it unsent. The High, Medium and Low groups in the opening picture come from the Priority Inbox mod. The reply box in the second gallery picture comes from Docked Compose.",
   result:
     "**Everyday triage stays on the keyboard.** Move with j and k, press E to mark done or H to set a reminder, and open Mail Commands with ⌘K without turning on Gmail’s hidden shortcut settings.",
   snag: "**Agent-Native Mail is still in alpha and needs a live connection.** Phone alerts and offline mail still come from Gmail, and an employer or school can block outside apps.",
@@ -77,7 +83,7 @@ export const mail: AppGuide = {
           app: "Several accounts in one list",
           cells: [
             { status: "verified", text: "Documented" },
-            "**See and search messages from several Gmail accounts together.** Documented in the Mail project and template code; we haven’t tested it with live accounts.",
+            "**See and search messages from several Gmail accounts together.** Documented in the Mail project and template code; we tested search with only one account.",
           ],
         },
       ],
@@ -91,7 +97,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want one search across all of them, keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. We haven’t tested live Gmail accounts or the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. We tested one Gmail account. We haven’t tried searching across accounts or using the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",
   notes: {
     accounts:
@@ -126,7 +132,7 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Yes. Multi-account search is the main workflow Gmail’s web app doesn’t give you.** Connect more than one Gmail account and one inbox shows their conversations together instead of making you switch tabs.\n\nA single search covers every connected account with the search terms you know from Gmail, such as from: and is:unread. The Mail project documents this, and we haven’t tested it on live accounts.",
+      body: "**Yes. Multi-account search is the main workflow Gmail’s web app doesn’t give you.** Connect more than one Gmail account and one inbox shows their conversations together instead of making you switch tabs.\n\nA single search covers every connected account with the search terms you know from Gmail, such as from: and is:unread. The Mail project documents this, and we tested search with only one account.",
       images: [],
     },
     {
@@ -204,7 +210,7 @@ export const mail: AppGuide = {
       "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
-      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. We haven’t tested live Gmail accounts or the pictured mods.",
+      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. We tested one Gmail account. We haven’t tried searching across accounts or using the pictured mods.",
     ],
     [
       "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",
