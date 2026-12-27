@@ -71,7 +71,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",
-    "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
+    "Start with an interview, cut the pauses and cover the joins with supporting footage and music. Then import an SRT file for the captions.",
     "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
@@ -95,7 +95,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
   ],
   pireel: [
-    "Pireel is an open-source video editor for trimming clips and adding captions on your Mac. The transcript, preview and timeline sit together, so you can see where each caption lands.",
+    "Pireel is an open-source video editor for **trimming clips and adding captions on your Mac**. The transcript, preview and timeline sit together, so you can see where each caption lands.",
     "Say you’ve filmed a short product tip. Drop in the clips, cut the fumbled start, type the captions and export an MP4 to post.",
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
@@ -240,7 +240,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   brave: [
     "Brave is a free browser built on the same engine as Chrome. **Its Shields block third-party ads and trackers from the first page**, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
     "If your Chrome extensions and bookmarks matter most, import your bookmarks, keep Chrome installed for now, and check that your passwords and everyday sites work in Brave before you make it your default.",
-    "Brave does not sync through your Google Account. To keep bookmarks, passwords and open tabs matching on your phone, install Brave there too and link the devices with a private code. Brave also sells optional extras such as a VPN and Brave Origin.",
+    "Brave does not sync through your Google Account, so link your phone and computer with Brave’s own private code instead. Optional extras such as a VPN and Brave Origin cost extra.",
   ],
   "code-server": [
     "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and **share one setup across devices**.",
@@ -311,16 +311,16 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Your tasks stay in this browser on one computer, with no account or phone sync. Use the full version from the maker if you add tasks from several devices.",
   ],
   plannotator: [
-    "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
+    "Plannotator helps you **review a plan before the work begins**. Open a proposal, revise the wording in a Markdown editor and attach questions to the exact passages that need a decision.",
     "It works on one local plan at a time. Mark the passages that need a decision as you read, then revise the wording with every question still attached to its place in the text.",
   ],
   "chrome-devtools": [
-    "Chrome DevTools in Agent-Native opens Chromium’s inspection tools in their own session, beside your everyday browsing. Inspect elements and their computed styles, read console messages and network requests, and check how a page lays out at preset widths.",
-    "Your personal browser profile stays separate, so inspecting a local page never touches your signed-in browsing.",
+    "Chrome DevTools opens **Chromium’s inspection tools in their own session**, separate from your everyday browser. Inspect elements and computed styles, read console messages and watch network requests.",
+    "Open a local page at phone width to check a layout issue without touching your signed-in browser profile.",
   ],
   "actual-budget": [
-    "Actual Budget is a monthly budget that stays on your computer. Plan the month with envelopes, import an existing YNAB budget or start fresh, schedule bills and regular payments, and see where the money went in reports.",
-    "You can use it here without an account. Bank connections and sync are off.",
+    "Actual Budget is a **monthly budget that stays on your computer**. Plan each month with envelopes, import an existing YNAB budget or start fresh, and see where the money went in reports.",
+    "Set up envelopes for rent, groceries and scheduled bills, then check your spending at the end of the month. You can use it here without an account, with bank connections and sync turned off.",
   ],
   marimo: [
     "marimo is a free, open-source alternative to Hex for writing Python in a browser notebook.",
