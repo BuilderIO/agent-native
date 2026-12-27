@@ -9,7 +9,7 @@ export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
   lead: "Halfway through a call, Jon moves his deadline and Maya hands a job to Sam. **Which free app still gets everyone’s to-do list right?**",
   overview:
-    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said. Stay with Granola if you take notes on your phone.",
+    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said.\n\nYogurt has the highest grade because it offers more features. The grades don’t count how well each app followed our call, so read each app’s section too. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -191,7 +191,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It doesn’t tell you who spoke**, and we found no way to fix a misheard word. Speaker names are part of Meetily Pro, which costs $10 per user a month, billed yearly.",
           "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
           "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
-          "**It can fill in details that aren’t true.** Two of its four summaries said the website was being handed to another team, when it was Maya who was changing teams.",
+          "**It can fill in details that aren’t true.** Two of its first four summaries said the website was being handed to another team, when it was Maya who was changing teams.",
         ],
         questions: [
           {

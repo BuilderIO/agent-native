@@ -19,6 +19,7 @@ export const granola: GuideData = {
         id: "no-bot",
         name: "Hears both sides without a bot",
         values: ["verified", "verified", "verified", "verified"],
+        tested: [1, 2, 3],
         note: "All four listen to your microphone and the computer’s sound, so nobody extra appears in the call. Tell people before you record them.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
@@ -31,6 +32,7 @@ export const granola: GuideData = {
         id: "typed-notes",
         name: "Uses the notes you type",
         values: ["verified", "partial", "partial", "partial"],
+        tested: [1, 2, 3],
         note: "Granola says it builds the summary around your notes. Anarlog and Yogurt give you a place to type, and both kept our reminder word for word. None of Yogurt’s three first summaries on Linux mentioned it, and Anarlog’s did so once in three with Llama 3.2. Meetily takes extra context after the call, and left it out all three times.",
         sources: [
           `${granolaDocs}/taking-notes/ai-enhanced-notes`,
@@ -43,6 +45,7 @@ export const granola: GuideData = {
         id: "speakers",
         name: "Shows who said what",
         values: ["partial", "missing", "partial", "partial"],
+        tested: [1, 2, 3],
         note: "Granola and Yogurt can take names from Zoom, Teams and Google Meet. Otherwise Granola shows Me and Them, and Yogurt marks the other side as Them. On Linux, Anarlog marked our two speakers You and Speaker 1, and you can put names to them. In Meetily this is part of paid Pro.",
         sources: [
           `${granolaDocs}/taking-notes/speaker-attribution`,
@@ -55,6 +58,7 @@ export const granola: GuideData = {
         id: "local-summary",
         name: "Writes the summary on your computer",
         values: ["missing", "verified", "partial", "verified"],
+        tested: [1, 2, 3],
         note: "Meetily and Yogurt download a model that writes it for you. For Anarlog you set up a separate program such as Ollama or LM Studio, or use Apple Intelligence on a supported Mac. Granola’s summaries are written online.",
         sources: [
           `${granolaDocs}/taking-notes/ai-enhanced-notes`,
@@ -67,6 +71,7 @@ export const granola: GuideData = {
         id: "fix-transcript",
         name: "Fix a wrong word in the transcript",
         values: ["unknown", "missing", "verified", "missing"],
+        tested: [1, 2, 3],
         note: "In Anarlog, stop recording and choose the pencil above the transcript. Our correction and Jon’s name were still there after a restart. We found no way to do this in Yogurt or Meetily, whose users have asked for it since March 2026.",
         sources: [
           "",
@@ -79,6 +84,7 @@ export const granola: GuideData = {
         id: "edit-summary",
         name: "Edit the summary or write it again",
         values: ["verified", "verified", "verified", "verified"],
+        tested: [1, 2, 3],
         note: "Copy anything you changed by hand before you ask for a new summary. In all three free apps, the new one replaced our edit. Yogurt warns you first.",
         sources: [
           `${granolaDocs}/taking-notes/ai-enhanced-notes`,
@@ -91,6 +97,7 @@ export const granola: GuideData = {
         id: "search",
         name: "Search old meetings",
         values: ["partial", "verified", "partial", "verified"],
+        tested: [1, 2, 3],
         note: "Granola’s free plan shows only the last 30 days. Meetily and Yogurt both found all three meetings by a phrase from the call, and Yogurt also found the notes we typed. On Linux, Anarlog found meetings by title but not by those words.",
         sources: [
           "https://www.granola.ai/pricing",
@@ -103,6 +110,7 @@ export const granola: GuideData = {
         id: "export",
         name: "Save a meeting as a file",
         values: ["partial", "partial", "verified", "verified"],
+        tested: [1, 2, 3],
         note: "Anarlog saves PDF, text, Markdown and Org files. Yogurt saves Markdown. We saved one Markdown file from each, with the notes, summary and transcript. Granola emails you one CSV with your whole history. In free Meetily you copy the text; its file exports are part of Pro.",
         sources: [
           `${granolaDocs}/sharing/exporting-notes`,
@@ -115,6 +123,7 @@ export const granola: GuideData = {
         id: "keep-audio",
         name: "Listen to the meeting again",
         values: ["missing", "verified", "verified", "verified"],
+        tested: [1, 2, 3],
         note: "Granola never saves the sound. All three free apps keep it on your computer to begin with. You can turn that off in Yogurt, or choose how long Anarlog keeps it.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
@@ -127,6 +136,7 @@ export const granola: GuideData = {
         id: "import-audio",
         name: "Turn an old recording into notes",
         values: ["missing", "partial", "verified", "verified"],
+        tested: [1, 3],
         note: "Yogurt takes MP3, M4A and WAV files. Anarlog also takes a few others and ready-made transcripts. Meetily’s import is in beta. On a Mac, Meetily and Yogurt each turned a short WAV into a transcript without microphone access. We haven’t managed to test Anarlog’s import.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
@@ -151,6 +161,7 @@ export const granola: GuideData = {
         id: "offline",
         name: "Works without the internet",
         values: ["missing", "verified", "partial", "verified"],
+        tested: [1, 2, 3],
         note: "Download the models first. In Anarlog you choose a model on your own computer for both the transcript and the summary, since setting up only one still sends the other online.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
@@ -199,6 +210,7 @@ export const granola: GuideData = {
         id: "linux",
         name: "Linux app",
         values: ["missing", "verified", "partial", "verified"],
+        tested: [1, 2, 3],
         note: "Granola’s desktop app is for Mac and Windows. Anarlog’s Linux and Windows versions are in beta.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
