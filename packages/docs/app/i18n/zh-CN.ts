@@ -1437,7 +1437,7 @@ const zhCN = {
       "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
     newerOnComputer:
       "关于 iPhone 和 iPad 的反馈是较早收集的。新增反馈大多是在电脑或网页上使用的体验。",
-    macLaunch: "有两条负面反馈来自在 Mac 上打不开它的用户（macOS Sequoia）。",
+    macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     designSearch:

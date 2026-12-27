@@ -151,7 +151,7 @@ export const reportNotes = {
   newerOnComputer:
     "The iPhone and iPad reports are the earlier ones. The newer ones are mostly about using it on a computer or the web.",
   macLaunch:
-    "Two of the negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
+    "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
   alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
 };
 export const reportNote = (note: string | undefined) =>

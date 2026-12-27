@@ -1574,7 +1574,7 @@ const jaJP = {
     newerOnComputer:
       "iPhoneとiPadについての報告は以前のものです。新しい報告の多くは、パソコンやウェブでの利用についてです。",
     macLaunch:
-      "否定的な報告のうち2件は、Mac（macOS Sequoia）で起動できなかった人によるものです。",
+      "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
     designSearch:

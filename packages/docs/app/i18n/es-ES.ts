@@ -1609,7 +1609,7 @@ const esES = {
     newerOnComputer:
       "Los informes sobre iPhone y iPad son los más antiguos. Los más recientes tratan sobre todo del uso en un ordenador o en la web.",
     macLaunch:
-      "Dos de los informes negativos son de personas cuyo Mac no pudo abrirla (macOS Sequoia).",
+      "Los dos informes negativos son de personas cuyo Mac no pudo abrirla (macOS Sequoia).",
     alternativeToSince2023:
       "Sus informes de AlternativeTo son de 2023 en adelante.",
     noneFound: "No encontramos testimonios de primera mano para dar una nota.",

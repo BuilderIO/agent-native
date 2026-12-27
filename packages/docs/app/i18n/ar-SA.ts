@@ -1554,7 +1554,7 @@ const arSA = {
     newerOnComputer:
       "تقارير iPhone وiPad هي الأقدم. أما الأحدث فمعظمها عن استخدامه على الحاسوب أو الويب.",
     macLaunch:
-      "اثنان من التقارير السلبية لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
+      "التقريران السلبيان كلاهما لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
     alternativeToSince2023: "تقاريره على AlternativeTo من عام 2023 فصاعدًا.",
     noneFound: "لم نجد تجارب مباشرة يمكن الاستناد إليها في التقييم.",
     designSearch:

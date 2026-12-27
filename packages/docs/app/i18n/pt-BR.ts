@@ -1602,7 +1602,7 @@ const ptBR = {
     newerOnComputer:
       "Os relatos sobre iPhone e iPad são os mais antigos. Os mais novos são em sua maioria sobre o uso no computador ou na web.",
     macLaunch:
-      "Dois dos relatos negativos são de pessoas cujo Mac não conseguiu abrir o app (macOS Sequoia).",
+      "Os dois relatos negativos são de pessoas cujo Mac não conseguiu abrir o app (macOS Sequoia).",
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",

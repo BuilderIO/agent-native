@@ -1618,7 +1618,7 @@ const deDE = {
     newerOnComputer:
       "Die Berichte zu iPhone und iPad sind die älteren. Die neueren betreffen meist die Nutzung am Computer oder im Web.",
     macLaunch:
-      "Zwei der negativen Berichte stammen von Leuten, deren Mac die App nicht öffnen konnte (macOS Sequoia).",
+      "Beide negativen Berichte stammen von Leuten, deren Mac die App nicht öffnen konnte (macOS Sequoia).",
     alternativeToSince2023:
       "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
     noneFound:

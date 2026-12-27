@@ -1630,7 +1630,7 @@ const frFR = {
     newerOnComputer:
       "Les avis sur iPhone et iPad sont les plus anciens. Les plus récents portent surtout sur l’utilisation sur ordinateur ou sur le Web.",
     macLaunch:
-      "Deux des avis négatifs viennent de personnes dont le Mac n’a pas pu l’ouvrir (macOS Sequoia).",
+      "Les deux avis négatifs viennent de personnes dont le Mac n’a pas pu l’ouvrir (macOS Sequoia).",
     alternativeToSince2023:
       "Ses avis sur AlternativeTo datent de 2023 ou après.",
     noneFound:

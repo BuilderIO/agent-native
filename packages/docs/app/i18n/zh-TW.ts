@@ -1451,7 +1451,7 @@ const messages = {
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
     newerOnComputer:
       "關於 iPhone 和 iPad 的回饋是較早收集的。新增的回饋大多是在電腦或網頁上使用的心得。",
-    macLaunch: "有兩則負面回饋來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
+    macLaunch: "兩則負面回饋都來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的回饋來自 2023 年及之後。",
     noneFound: "我們沒有找到可供評分的親身使用心得。",
     designSearch:

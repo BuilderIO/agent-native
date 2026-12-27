@@ -1562,7 +1562,7 @@ const koKR = {
     newerOnComputer:
       "iPhone과 iPad에 관한 후기는 이전에 수집한 것입니다. 새로 추가한 후기는 대부분 컴퓨터나 웹에서 사용한 경험입니다.",
     macLaunch:
-      "부정적인 후기 중 2건은 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
+      "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
     alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     designSearch:
