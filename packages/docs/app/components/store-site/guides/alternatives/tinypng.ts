@@ -15,7 +15,7 @@ export const tinypngAlternatives: AlternativesGuide = {
       text: "Squoosh butterfly clip: we set the right side to eight colors on purpose.",
     },
   ],
-  lead: "A shop needs hundreds of small product photos and one sharp cover image. The challenge is **keeping the detail that sells the product** without slowing down the page.",
+  lead: "Can you replace TinyPNG and still **shrink a whole batch of product photos** or do you need to adjust the quality one picture at a time?",
   overview:
     "Keep TinyPNG for automatic WordPress uploads. If you choose your own formats, Squoosh previews AVIF and JPEG XL before you save.",
   original: {

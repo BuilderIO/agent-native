@@ -10,7 +10,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     { text: "Midjourney pictures: made with an older version." },
     { text: "ComfyUI picture: no AI model used." },
   ],
-  lead: "Midjourney can turn a few words into a new illustration. Making a whole series on your own computer means figuring out **how to repeat the look** across every picture.",
+  lead: "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?",
   original: {
     intro:
       "Describe the scene in a sentence and **let Midjourney fill in the details**.",
