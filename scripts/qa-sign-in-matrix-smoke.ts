@@ -338,10 +338,9 @@ function isNavigationInterruption(error: unknown): boolean {
 async function navigateAndSettle(
   page: Page,
   url: string,
-  settleMs = 6_000,
-  viteReload?: ViteReloadTracker,
-  logs?: string[],
+  app: RunningApp,
 ): Promise<string[]> {
+  const { viteReload, logs } = app;
   const seen: string[] = [];
   const listener = (frame: Frame) => {
     if (frame === page.mainFrame()) seen.push(frame.url());
@@ -349,7 +348,7 @@ async function navigateAndSettle(
   page.on("framenavigated", listener);
   try {
     for (let attempt = 0; attempt < 4; attempt += 1) {
-      const reloadAtStart = viteReload?.lastReloadAt ?? 0;
+      const reloadAtStart = viteReload.lastReloadAt;
       let interrupted = false;
       try {
         await page.goto(url, { waitUntil: "commit", timeout: 60_000 });
@@ -358,11 +357,7 @@ async function navigateAndSettle(
           throw error;
         }
         interrupted = true;
-        if (viteReload && logs) {
-          await waitForViteDepsQuiet(viteReload, logs);
-        } else {
-          await page.waitForTimeout(500);
-        }
+        await waitForViteDepsQuiet(viteReload, logs);
         try {
           await page.waitForLoadState("domcontentloaded", { timeout: 10_000 });
         } catch {
@@ -370,20 +365,23 @@ async function navigateAndSettle(
           // will preserve the original navigation error if it never settles.
         }
       }
-      if (viteReload && logs) await waitForViteDepsQuiet(viteReload, logs);
-      if (
-        viteReload &&
-        viteReload.lastReloadAt > reloadAtStart &&
-        attempt < 3
-      ) {
+      await waitForViteDepsQuiet(viteReload, logs);
+      if (viteReload.lastReloadAt > reloadAtStart && attempt < 3) {
         seen.length = 0;
         continue;
       }
       if (interrupted && page.url() !== url) continue;
       break;
     }
-    if (viteReload && logs) await waitForViteDepsQuiet(viteReload, logs);
-    await page.waitForTimeout(settleMs);
+    // The initial commit can still be the sign-in document while Vite loads the destination.
+    await page.waitForURL(
+      (next) =>
+        next.origin === app.origin &&
+        !isAuthEntryPath(next.pathname, app.basePath),
+      { waitUntil: "commit", timeout: 30_000 },
+    );
+    // fixed-sleep-ok: watch for a delayed bounce back to the sign-in page after the redirect.
+    await page.waitForTimeout(6_000);
   } finally {
     page.off("framenavigated", listener);
   }
@@ -521,9 +519,7 @@ async function runDeploySuite(
       const visited = await navigateAndSettle(
         page,
         `${app.origin}${entryPath}`,
-        6_000,
-        app.viteReload,
-        app.logs,
+        app,
       );
       const landed = pathnameOf(page.url());
       assert.equal(
@@ -557,13 +553,7 @@ async function runDeploySuite(
   await checkCases(forged, async (page, [name, badToken]) => {
     if (name === "sibling app" && !app.basePath) return;
     const target = `${app.origin}${app.basePath}${SIGN_IN_ENTRY_PATH}?c=${encodeURIComponent(badToken)}`;
-    const visited = await navigateAndSettle(
-      page,
-      target,
-      6_000,
-      app.viteReload,
-      app.logs,
-    );
+    const visited = await navigateAndSettle(page, target, app);
     const landed = pathnameOf(page.url());
     const trail = visited.map((url) => fullPathOf(url)).join(" -> ");
     assert.equal(
