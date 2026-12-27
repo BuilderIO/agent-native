@@ -147,7 +147,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         bad: [
           "**You may still see ads in the browser itself.** One person left Brave over ads on the start page.",
           "**Some sites ask for extra checks.** One person says sites they used to visit without trouble started asking them to prove they were human.",
-          "**Check your saved passwords before you switch.** Keep Chrome available until you can sign in to the sites you need from Brave.",
+          "**Saved passwords don’t move from Chrome to Brave.** Keep Chrome available until you can sign in to the sites you need from Brave.",
         ],
         quotes: [
           {
@@ -221,7 +221,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       intro:
         "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming had trouble in the release we reviewed. Zen says version 1.28b fixes protected video.",
+      bad: "**Zen needs Firefox add-ons instead of Chrome extensions, and has no phone app.** Streaming had trouble in the release we reviewed. Zen says a later release fixes protected video.",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -241,7 +241,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Check your streaming sites after updating.** Zen says version 1.28b fixed protected video and music that wouldn’t play. We reviewed 1.27.1b and haven’t tested the fix.",
+          "**Protected video and music wouldn’t play in the release we reviewed.** Zen says a later release fixes it, though we haven’t tested the fix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Try your everyday sites first.** One person says interactive sites looked wrong in Zen. Another says it sometimes uses up their memory.",
         ],
@@ -334,7 +334,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     heading: "Can you take your bookmarks and passwords with you?",
     table: {
       takeaway:
-        "**Brave, Zen and Firefox import Chrome bookmarks,** so check your extensions and passwords first.",
+        "**Brave, Zen and Firefox import Chrome bookmarks.** Extensions and passwords don’t move with them.",
       columns: [
         "Bookmarks from Chrome",
         "Tabs and passwords sync",
