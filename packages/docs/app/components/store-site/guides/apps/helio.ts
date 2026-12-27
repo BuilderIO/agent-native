@@ -151,10 +151,10 @@ export const helio: AppGuide = {
       images: [
         {
           label: "Helio Versions page",
-          src: "/store-preview/guides/ableton-live/helio-versions.webp",
+          src: "/store-preview/guides/ableton-live/helio-versions.webp?v=f8442c49af",
           alt: "Helio’s Versions page with a Project changes list on the left and a Revision tree showing Project start on the right",
-          width: 3200,
-          height: 2000,
+          width: 1280,
+          height: 800,
         },
       ],
     },

@@ -359,6 +359,8 @@ credit(
   "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
   "/store-preview/apps/notecraft-clip.mp4",
   "/store-preview/apps/notecraft-clip.webp",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
 );
 credit(
   {
