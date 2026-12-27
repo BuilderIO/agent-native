@@ -27,6 +27,8 @@ const zhCN = {
       download: "下载 {{file}}",
     },
     trials: {
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
       tldraw:
         "想和同事一起快速画出想法，可以用 Excalidraw，它支持端到端加密的实时协作。如果想在同一个文件里分页整理多张图，选 tldraw 更方便。",
       "google-docs":

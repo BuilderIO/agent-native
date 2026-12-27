@@ -217,3 +217,19 @@ https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f701
 firefox.svg
 Mozilla's Firefox logo, unaltered, from firefox.com. Identifies Firefox in our comparison.
 https://www.firefox.com/media/img/logos/firefox/firefox-logo.svg
+
+freefall.svg
+MIT. Identifies Freefall in our comparison.
+https://github.com/walidboulanouar/freefall/blob/23c2f77a6c980ef8a0a006e224c8325723bce5bb/clients/linux/packaging/freefall.svg
+
+opensky.png
+MIT. Identifies Opensky in our comparison.
+https://github.com/saadkamal/opensky/blob/84b73fba3e4b82ebfff777848c0716fd1aa8a20d/assets/icon.png
+
+deskdive.png
+MIT/Apache-2.0, maker site favicon (128px). Identifies DeskDive in our comparison.
+https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/site/assets/favicon.png
+
+localdive.png
+Apache-2.0. Identifies LocalDive in our comparison.
+https://github.com/EschatiaLabs/localdive/blob/cbc2d696a7ad99f3d3e57b7aecab61d6def90f85/docs/brand/png/localdive-appicon-1024.png

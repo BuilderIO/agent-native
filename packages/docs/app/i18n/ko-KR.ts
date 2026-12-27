@@ -27,6 +27,8 @@ const koKR = {
       download: "{{file}} 다운로드",
     },
     trials: {
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive, LocalDive는 선택한 모델로 로컬에서 실행됩니다. Linux 테스트에서는 어느 것도 테스트 셀을 변경하지 못했습니다. 맡기기 전에 작은 작업을 직접 실행해 보세요.",
       tldraw:
         "팀원과 함께 아이디어를 빠르게 스케치하려면 종단 간 암호화를 지원하는 Excalidraw의 실시간 공동 편집을 사용해 보세요. 한 파일에서 여러 다이어그램을 페이지별로 정리하려면 tldraw가 편리합니다.",
       "google-docs":

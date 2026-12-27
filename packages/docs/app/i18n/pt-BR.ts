@@ -27,6 +27,8 @@ const ptBR = {
       download: "Baixar {{file}}",
     },
     trials: {
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive e LocalDive rodam localmente com os modelos que você escolher. Nos testes no Linux, nenhum alterou nossa célula de teste, então execute uma tarefa pequena por conta própria antes de confiar neles.",
       tldraw:
         "Para esboçar uma ideia em equipe, o Excalidraw oferece colaboração em tempo real com criptografia de ponta a ponta. Se quiser organizar vários diagramas em páginas separadas no mesmo arquivo, escolha o tldraw.",
       "google-docs":

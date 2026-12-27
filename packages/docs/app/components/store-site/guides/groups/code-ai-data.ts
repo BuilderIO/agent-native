@@ -8,6 +8,7 @@ import { lucidchartAlternatives } from "../alternatives/lucidchart";
 import { manusAlternatives } from "../alternatives/manus";
 import { miroAlternatives } from "../alternatives/miro";
 import { omnigraffleAlternatives } from "../alternatives/omnigraffle";
+import { openaiSkydiveAlternatives } from "../alternatives/openai-skydive";
 import { sibeliusAlternatives } from "../alternatives/sibelius";
 import { tableplusAlternatives } from "../alternatives/tableplus";
 import { tldrawAlternatives } from "../alternatives/tldraw";
@@ -35,6 +36,7 @@ import { lucidchart as lucidchartData } from "../comparisons/lucidchart";
 import { manus as manusData } from "../comparisons/manus";
 import { miro as miroData } from "../comparisons/miro";
 import { omnigraffle as omnigraffleData } from "../comparisons/omnigraffle";
+import { openaiSkydive as openaiSkydiveData } from "../comparisons/openai-skydive";
 import { sibelius as sibeliusData } from "../comparisons/sibelius";
 import { tableplus as tableplusData } from "../comparisons/tableplus";
 import { tldraw as tldrawData } from "../comparisons/tldraw";
@@ -50,6 +52,7 @@ import { lucidchart } from "../originals/lucidchart";
 import { manus } from "../originals/manus";
 import { miro } from "../originals/miro";
 import { omnigraffle } from "../originals/omnigraffle";
+import { openaiSkydive } from "../originals/openai-skydive";
 import { sibelius } from "../originals/sibelius";
 import { tableplus } from "../originals/tableplus";
 import { tldraw } from "../originals/tldraw";
@@ -69,6 +72,7 @@ export const codeAiData: GuideGroup = {
     manus,
     miro,
     omnigraffle,
+    openaiSkydive,
     sibelius,
     tableplus,
     tldraw,
@@ -100,6 +104,7 @@ export const codeAiData: GuideGroup = {
     manusAlternatives,
     miroAlternatives,
     omnigraffleAlternatives,
+    openaiSkydiveAlternatives,
     sibeliusAlternatives,
     tableplusAlternatives,
     tldrawAlternatives,
@@ -117,6 +122,7 @@ export const codeAiData: GuideGroup = {
     manusData,
     miroData,
     omnigraffleData,
+    openaiSkydiveData,
     sibeliusData,
     tableplusData,
     tldrawData,

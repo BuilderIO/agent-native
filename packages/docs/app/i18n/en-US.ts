@@ -24,6 +24,8 @@ const enUS = {
       download: "Download {{file}}",
     },
     trials: {
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive and LocalDive run locally with models you choose. In our Linux tests none changed our test cell, so run one small task yourself before relying on it.",
       tldraw:
         "Use Excalidraw for an encrypted sketching session or tldraw to organize a workshop across several pages.",
       "google-docs":

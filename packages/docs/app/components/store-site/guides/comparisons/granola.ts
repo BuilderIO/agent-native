@@ -1,0 +1,282 @@
+import type { GuideData } from "./types";
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+const meetily =
+  "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md";
+const anarlog = "https://docs.anarlog.so";
+const yogurt = "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md";
+const yogurtHelp =
+  "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/docs/README.md";
+const granolaDocs = "https://docs.granola.ai/help-center";
+
+export const granola: GuideData = {
+  slug: "granola",
+  gridIntro:
+    "**All three free apps can write the summary on your own computer**, which Granola can’t do. Granola is still ahead if you take notes on a phone or want the summary built around what you typed.",
+  grid: {
+    apps: ["Granola", "Meetily", "Anarlog", "Yogurt"],
+    rows: [
+      {
+        id: "no-bot",
+        name: "Hears both sides without a bot",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "All four listen to your microphone and the computer’s sound, so nobody extra appears in the call. Tell people before you record them.",
+        sources: [
+          `${granolaDocs}/taking-notes/transcription`,
+          meetily,
+          `${anarlog}/meetings`,
+          yogurt,
+        ],
+      },
+      {
+        id: "typed-notes",
+        name: "Uses the notes you type",
+        values: ["verified", "partial", "partial", "partial"],
+        note: "Granola says it builds the summary around your notes. Anarlog and Yogurt give you a place to type, and both kept our reminder word for word. It reached one of Anarlog’s three summaries and wasn’t in the one we checked in Yogurt. Meetily takes extra context after the call, and left it out all three times.",
+        sources: [
+          `${granolaDocs}/taking-notes/ai-enhanced-notes`,
+          "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/frontend/src/components/MeetingDetails/TranscriptPanel.tsx",
+          `${anarlog}/meetings`,
+          yogurt,
+        ],
+      },
+      {
+        id: "speakers",
+        name: "Shows who said what",
+        values: ["partial", "missing", "partial", "partial"],
+        note: "Granola and Yogurt can take names from Zoom, Teams and Google Meet. Otherwise Granola shows Me and Them, and Yogurt marks the other side as Them. On Linux, Anarlog marked our two speakers You and Speaker 1, and you can put names to them. In Meetily this is part of paid Pro.",
+        sources: [
+          `${granolaDocs}/taking-notes/speaker-attribution`,
+          meetily,
+          `${anarlog}/notes`,
+          yogurt,
+        ],
+      },
+      {
+        id: "local-summary",
+        name: "Writes the summary on your computer",
+        values: ["missing", "verified", "partial", "verified"],
+        note: "Meetily and Yogurt download a model that writes it for you. For Anarlog you set up a separate program such as Ollama or LM Studio, or use Apple Intelligence on a supported Mac. Granola’s summaries are written online.",
+        sources: [
+          `${granolaDocs}/taking-notes/ai-enhanced-notes`,
+          meetily,
+          `${anarlog}/offline`,
+          yogurt,
+        ],
+      },
+      {
+        id: "fix-transcript",
+        name: "Fix a wrong word in the transcript",
+        values: ["unknown", "missing", "verified", "unknown"],
+        note: "In Anarlog, stop recording and choose Write above the transcript. Meetily’s users have asked for this since March 2026.",
+        sources: [
+          "",
+          "https://github.com/Zackriya-Solutions/meetily/issues/377",
+          `${anarlog}/notes`,
+          "",
+        ],
+      },
+      {
+        id: "edit-summary",
+        name: "Edit the summary or write it again",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "Copy anything you changed by hand before you ask for a new summary, because a new one can replace your edits.",
+        sources: [
+          `${granolaDocs}/taking-notes/ai-enhanced-notes`,
+          meetily,
+          `${anarlog}/notes`,
+          yogurt,
+        ],
+      },
+      {
+        id: "search",
+        name: "Search old meetings",
+        values: ["partial", "verified", "verified", "verified"],
+        note: "Granola’s free plan shows only the last 30 days. Meetily searches the words in your transcripts. Yogurt also searches titles and your own notes.",
+        sources: [
+          "https://www.granola.ai/pricing",
+          "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/frontend/src-tauri/src/database/repositories/transcript.rs",
+          `${anarlog}/models-and-providers`,
+          yogurt,
+        ],
+      },
+      {
+        id: "export",
+        name: "Save a meeting as a file",
+        values: ["partial", "partial", "verified", "verified"],
+        note: "Anarlog saves PDF, text, Markdown and Org files. Yogurt saves Markdown. Granola emails you one CSV with your whole history. In free Meetily you copy the text; its file exports are part of Pro.",
+        sources: [
+          `${granolaDocs}/sharing/exporting-notes`,
+          meetily,
+          `${anarlog}/notes`,
+          yogurt,
+        ],
+      },
+      {
+        id: "keep-audio",
+        name: "Listen to the meeting again",
+        values: ["missing", "verified", "verified", "verified"],
+        note: "Granola never saves the sound. Yogurt does unless you turn it off, and Anarlog lets you choose how long to keep it.",
+        sources: [
+          `${granolaDocs}/taking-notes/transcription`,
+          meetily,
+          `${anarlog}/data-and-privacy`,
+          yogurt,
+        ],
+      },
+      {
+        id: "import-audio",
+        name: "Turn an old recording into notes",
+        values: ["missing", "partial", "verified", "verified"],
+        note: "Yogurt takes MP3, M4A and WAV files. Anarlog also takes a few others and ready-made transcripts. Meetily’s import is in beta. On a Mac, Meetily and Yogurt each turned a short WAV into a transcript without microphone access. We haven’t managed to test Anarlog’s import.",
+        sources: [
+          `${granolaDocs}/taking-notes/transcription`,
+          meetily,
+          `${anarlog}/import-recordings`,
+          yogurt,
+        ],
+      },
+      {
+        id: "import-granola",
+        name: "Bring your Granola notes",
+        values: ["verified", "missing", "verified", "verified"],
+        note: "Yogurt reads the CSV that Granola emails you, on any plan. Anarlog lists Granola among the apps it can import from. We found no Granola import in Meetily, and we haven’t tried the other two.",
+        sources: [
+          `${granolaDocs}/sharing/exporting-notes`,
+          meetily,
+          `${anarlog}/imports`,
+          "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/app/src/renderer/src/components/GranolaImport.tsx",
+        ],
+      },
+      {
+        id: "offline",
+        name: "Works without the internet",
+        values: ["missing", "verified", "partial", "verified"],
+        note: "Download the models first. In Anarlog you choose a model on your own computer for both the transcript and the summary, since setting up only one still sends the other online.",
+        sources: [
+          `${granolaDocs}/taking-notes/transcription`,
+          meetily,
+          `${anarlog}/offline`,
+          yogurt,
+        ],
+      },
+      {
+        id: "calendar",
+        name: "Shows meetings from your calendar",
+        values: ["verified", "missing", "partial", "verified"],
+        note: "Yogurt reads the calendars on your Mac, or a private calendar link on Windows and Linux. Anarlog reads Apple Calendar for free on a Mac; Google and Outlook need Pro. Meetily lists this as coming soon to Pro.",
+        sources: [
+          `${granolaDocs}/getting-started/syncing-your-calendars`,
+          meetily,
+          `${anarlog}/calendar`,
+          yogurtHelp,
+        ],
+      },
+      {
+        id: "share",
+        name: "Share notes with a link",
+        values: ["verified", "missing", "partial", "verified"],
+        note: "Yogurt encrypts the note before it uploads it, and links last up to 30 days. Anyone who has the link can read it. Anarlog needs Pro. We found no share links in free Meetily.",
+        sources: [
+          `${granolaDocs}/sharing/sharing-notes`,
+          meetily,
+          `${anarlog}/sharing`,
+          "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/share/README.md",
+        ],
+      },
+      {
+        id: "phone",
+        name: "Phone app",
+        values: ["verified", "missing", "unknown", "partial"],
+        note: "Granola has iPhone and Android apps. Yogurt’s iPhone app isn’t in the App Store, so you install it from a Mac with Xcode. Anarlog’s code includes a phone app, but its download guide covers only computers.",
+        sources: [
+          "https://www.granola.ai/pricing",
+          meetily,
+          `${anarlog}/desktop-installation`,
+          "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/ios/README.md",
+        ],
+      },
+      {
+        id: "linux",
+        name: "Linux app",
+        values: ["missing", "verified", "partial", "verified"],
+        note: "Granola’s desktop app is for Mac and Windows. Anarlog’s Linux and Windows versions are in beta.",
+        sources: [
+          `${granolaDocs}/taking-notes/transcription`,
+          meetily,
+          `${anarlog}/desktop-installation`,
+          yogurt,
+        ],
+      },
+    ],
+  },
+  feedback: [
+    {
+      name: "Meetily",
+      miss: "**Fixing the transcript inside the app.** One person asked for it so that a misheard name wouldn’t end up in the summary.",
+      quotes: [
+        {
+          text: "Easily fix misheard technical terms or names directly in the app.",
+          emphasis: "fix misheard technical terms or names",
+          source: "Feature request on GitHub, March 2026",
+          href: "https://github.com/Zackriya-Solutions/meetily/issues/377",
+        },
+      ],
+    },
+    {
+      name: "Yogurt",
+      love: "**Private notes that don’t go to a cloud service.** One person chose it for that reason, though they also asked for much better Mandarin.",
+      miss: "**Names on group calls.** With several people on the other side, one user said the transcript loses context.",
+      quotes: [
+        {
+          text: "I love Yogurt — local-first privacy is the main reason I chose it over cloud note-takers",
+          emphasis: "the main reason I chose it",
+          source: "GitHub, December 2026",
+          href: "https://github.com/FrigadeHQ/yogurt/issues/448",
+        },
+        {
+          text: 'a lot of the context gets missed since Yogurt categorizes "you vs them"',
+          emphasis: "a lot of the context gets missed",
+          source: "GitHub, December 2026",
+          href: "https://github.com/FrigadeHQ/yogurt/issues/444",
+        },
+      ],
+    },
+    {
+      name: "Anarlog",
+      love: "**Your own notes shape the summary.** One person said that helps with AI summaries that miss what matters. They used an earlier version, when it was called Hyprnote.",
+      quotes: [
+        {
+          text: "Love the use of both a manual memos and an AI transcript to generate one summary",
+          emphasis: "both a manual memos and an AI transcript",
+          source: "GitHub, November 2025, about an earlier version",
+          href: "https://github.com/fastrepl/anarlog/discussions/1720",
+        },
+      ],
+    },
+  ],
+  questions: [
+    [
+      "Will I lose my notes if I stop paying for Granola?",
+      "**No, but you won’t see the older ones in the app.** The free plan shows the last 30 days and keeps the rest out of sight.\n\nYou can still export everything. Granola emails you a CSV with your full history, usually within a few hours.",
+      "Exporting notes from Granola",
+      `${granolaDocs}/sharing/exporting-notes`,
+    ],
+    [
+      "Does Granola train AI on my meetings?",
+      "**It may use anonymized data to improve its own service** on the free and Business plans, unless you opt out in Settings. Granola says other companies’ models are never trained on your data.",
+      "Models and training at Granola",
+      `${granolaDocs}/consent-security-privacy/model-training`,
+    ],
+    [
+      "Do I have to tell people I’m recording?",
+      "**Tell them every time.** None of these apps shows up in the call, so nobody will know unless you say so. In some places the law requires everyone’s consent.",
+      "Yogurt’s advice on recording",
+      yogurt,
+    ],
+  ],
+  takeaway:
+    "**Start with Meetily if you mostly need to know who does what by when.** It got every job and date right in our made-up call, and it’s the simplest to set up. Read the summary through before you send it.\n\n**Pick Yogurt if you want to see who said what**, upload old recordings or bring your Granola history. Check its next steps against the transcript.\n\n**Pick Anarlog if you already run your own AI** and want to correct the transcript yourself.\n\n**Stay with Granola if you take notes on your phone** or share them with a team. None of these three has a phone app that’s as easy to install.",
+
+  method:
+    "We made up a short project call between two people, Maya and Jon, and played it with computer voices. Jon moves a deadline and Maya hands a job to Sam, so an app has to follow two changes.\n\nOn Linux, Meetily 0.5.1 and Anarlog 2.0.22 each recorded the call live three times with the internet switched off. Meetily wrote its summaries with Qwen 3.5 4B. For Anarlog we used Whisper Small for the transcript and tried two models in Ollama for the summary.\n\nOn a Mac, Meetily and Yogurt 0.3.126 each turned an uploaded recording of the same call into notes, with different voices. Yogurt summarized its file three times with Gemma 4 E4B. That was one file and not a live call, so don’t read those results as a ranking.\n\nYogurt’s live test on Linux used its maker’s official AppImage.\n\nMeetily’s Linux package clashed with another program on our machine, so we unpacked it by hand.\n\nWe read the makers’ documentation, public code and prices on December 26, 2026. We haven’t used a Granola account or played this call to it, so everything about Granola comes from its own pages.\n\nThe quotes are from support requests on GitHub, where people mostly write about problems. We don’t count them as reviews.",
+};
