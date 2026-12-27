@@ -45,8 +45,8 @@
       "t": "**Puede dibujar una colección completa de logotipos en un solo archivo** con varias mesas de trabajo, malla de degradado y vectorización de imágenes. VectorCraft no tiene enlaces para que los clientes revisen el trabajo y no puede dibujar a partir de una descripción escrita."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "t": "**Elige VectorCraft para crear tus propias ilustraciones si puedes entregar un PDF o SVG.** Conserva Illustrator para los archivos .ai editables o para el trabajo diario con tableta."
+      "h": "7dc56ad27839",
+      "t": "**Elija VectorCraft para crear sus propios logotipos, iconos y carteles si puede entregar un PDF o SVG.** Sus herramientas y atajos son similares a los de Illustrator, y alcanzó la misma velocidad de apertura que Illustrator con un mapa grande, además de guardar los SVG más rápido.\n\n**Siga usando Illustrator para trabajar con archivos .ai editables, controles de fuentes variables o el uso diario de una tableta.** VectorCraft aún está en fase alfa, así que guarde copias de seguridad y revise cada PDF o SVG exportado antes de entregarlo.\n\nSi busca un editor SVG gratuito y consolidado que admita varias páginas, Inkscape es otra opción."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -80,17 +80,21 @@
       "h": "12e23b8a62e5",
       "t": "**Haz una copia de seguridad de tu trabajo y prueba primero la tableta.** Hay usuarios que mencionan cierres inesperados, clics que no se registran y trazos que no responden a la presión del lápiz."
     },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "t": "**Tenga en cuenta que la fase alfa puede presentar problemas con el texto y las exportaciones.** Los usuarios comentan que faltan los controles deslizantes de fuentes variables, que el texto de Illustrator pegado se divide en líneas, que los trazos quedan irregulares en los PDF y que aparecen recuadros rosas detrás de las fuentes que faltan en los SVG."
+    },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
       "t": "Un dibujo de un velero en VectorCraft, con puntos de ancla en la vela verde y paneles a la derecha"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "t": "Dibujo de un logotipo en VectorCraft con sus trazados conservados durante la edición."
+      "h": "43334330dc47",
+      "t": "Summit.svg en VectorCraft muestra crestas montañosas superpuestas y un sol alineado con el punto medio de destino, con cada trazado vectorial conservado en el panel Layers."
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "t": "Dibujo de un logotipo en VectorCraft con sus trazados conservados durante la edición."
+      "h": "43334330dc47",
+      "t": "Summit.svg en VectorCraft muestra crestas montañosas superpuestas y un sol alineado con el punto medio de destino, con cada trazado vectorial conservado en el panel Layers."
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -188,6 +192,10 @@
       "h": "d41b98caee40",
       "t": "Envía un PDF si el cliente solo necesita ver o imprimir el logotipo. Si espera un archivo .ai editable, haz el trabajo en Illustrator."
     },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "t": "En Agent-Native, dos mods de solo lectura ayudan a pulir los iconos antes de exportarlos: Compare gaps marca el espacio irregular en una fila o columna de formas, y Flag fractional edges perfila las formas cuyos bordes quedan entre píxeles enteros a la escala de exportación."
+    },
     "rev:vectorcraft:story:pen-tablet.heading": {
       "h": "16240e9f2126",
       "t": "¿Funcionará tu tableta gráfica?"
@@ -197,8 +205,8 @@
       "t": "**Prueba la tableta antes de trasladar un trabajo de rotulación o ilustración.** En el registro de errores de VectorCraft, hay usuarios que mencionan clics que no se registran y líneas que no responden a la presión, aunque un usuario de Linux dice que una actualización lo solucionó."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "t": "No hemos probado una tableta. Para logotipos hechos con ratón, esto importa mucho menos."
+      "h": "f1192d094d41",
+      "t": "No hemos probado una tableta. Los usuarios también comentan que han tenido que reasignar los atajos para apilar capas en Mac y que los puntos de control se bloquean después de una distorsión de envolvente, así que pruebe primero sus atajos habituales con un dibujo sencillo."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -211,6 +219,30 @@
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 muestra la mariposa trazada con una zona marrón en la parte superior del ala"
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "t": "¿Cómo funciona con la tipografía, los archivos de impresión y la automatización?"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "t": "**VectorCraft incluye las funciones básicas de impresión en papel, pero pruebe la tipografía y los PDF antes de comprometerse con un trabajo.** Admite la exportación PDF/X, estilos de texto reutilizables y Separations Preview, donde vimos la tinta cian por separado sin imprimir."
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "t": "Los usuarios comentan que faltan los controles deslizantes de fuentes variables, que al pegar texto con estilo de Illustrator se divide en líneas separadas y que los trazos quedan irregulares en los PDF exportados. En nuestra prueba de ida y vuelta con SVG, las fuentes que faltaban también generaron recuadros rosas detrás del texto."
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "t": "Para flujos de trabajo de desarrollo o con IA, la aplicación de línea de comandos independiente de VectorCraft incluye un "
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "t": "servidor MCP"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "t": " para dibujar e inspeccionar diseños. Revisamos ese código sin ejecutar el servidor."
     },
     "rev:vectorcraft:qa[0][0]": {
       "h": "610848c4fe20",
@@ -308,9 +340,21 @@
       "h": "6fc509635dc8",
       "t": "Cambie un estilo de texto una vez para actualizar todos los encabezados que lo usan."
     },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "t": "VectorCraft exporta SVG, PNG y PDF. Illustrator exporta SVG y PDF; no hemos confirmado que Illustrator permita exportar PNG."
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "t": "Ambos permiten previsualizar tintas individuales antes de imprimir. En Separations Preview de VectorCraft, el cian aparece en tonos de gris; no hemos imprimido desde la aplicación."
+    },
     "rev:vectorcraft:note:pdf-x-files-for-printers": {
       "h": "3bcdf40e51bf",
       "t": "VectorCraft admite PDF/X. Pregunte a su imprenta qué versión debe usar."
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "t": "Ambos admiten mallas de degradado para mezclar colores suavemente sobre una superficie. No hemos probado personalmente la malla de degradado en VectorCraft."
     },
     "rev:vectorcraft:note:3d-shapes": {
       "h": "c3d561a849fd",
