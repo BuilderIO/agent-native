@@ -53,8 +53,8 @@
       "t": "QCAD Community ist eine kostenlose 2D-Zeichen-App für DXF-Zeichnungen und maßstabsgetreue PDFs. Behalten Sie AutoCAD, wenn Kunden DWG-Dateien oder bearbeitbare Blattlayouts benötigen."
     },
     "rev:qcad:v.intro": {
-      "h": "f30699e7b9fd",
-      "t": "Mit QCAD können Sie präzise 2D-Pläne zeichnen und maßstabsgetreu drucken. **Welche Werkzeuge können Sie nach Ablauf der Professional-Testversion kostenlos weiterverwenden**?"
+      "h": "5ec6a65c1e88",
+      "t": "Die Testversion von QCAD Professional ist abgelaufen, aber Ihre Zeichnung ist erst zur Hälfte fertig. **Welche Werkzeuge können Sie kostenlos weiterverwenden?**"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -193,8 +193,8 @@
       "t": "Community enthält diese Funktionen nicht. Die Bewertung misst nicht, wie gut QCAD Community mit einer einfachen 2D-Zeichnung zurechtkommt."
     },
     "rev:qcad:method[13][0]": {
-      "h": "af16ae99cc80",
-      "t": "Die beiden Personen, die über QCAD zitiert wurden, sagten nicht, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
+      "h": "87882379c172",
+      "t": "Die Personen, die zu QCAD zitiert wurden, haben nicht angegeben, welche Edition sie verwendet haben. Zuletzt aktualisiert im Dezember 2026."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -417,8 +417,8 @@
       "t": "Ein QCAD-Nutzer schätzt, **wie viel sich durch Eingaben erledigen lässt**. Ein anderer fand die Bedienung unkompliziert. Keiner nannte die Edition."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "8101270f7255",
-      "t": "Derselbe Nutzer, dem der Preis gefiel, vermisste **3D-Modellierung**."
+      "h": "9bfedababb00",
+      "t": "Demselben Nutzer, dem der Preis gefiel, fehlte **3D-Modellierung**. Ein Architekt, der von einer anderen CAD-Software kam, fand **den Arbeitsablauf ungewohnt**."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -435,6 +435,14 @@
     "rev:qcad:rep:fb[1].q[1].source": {
       "h": "c4779eb3fce1",
       "t": "Hacker News, 2026, Edition nicht angegeben"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "Allerdings ist mir aufgefallen, dass sich der Arbeitsablauf deutlich von dem gängiger kommerzieller CAD-Zeichenprogramme wie AutoCAD unterscheidet. Zum Beispiel muss ich in die Befehlszeile klicken, um etwas einzugeben"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "QCAD-Forum, 2026, Edition nicht angegeben"
     },
     "rev:qcad:note:dwg-files": {
       "h": "df6c81e4c093",

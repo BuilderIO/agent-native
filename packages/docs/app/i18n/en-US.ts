@@ -1520,9 +1520,6 @@ const enUS = {
     noneFound: "We found no firsthand reports to grade.",
     threeRecent:
       "We found three recent firsthand reports, too few for a grade.",
-    fiveRecent: "We found five recent firsthand reports, too few for a grade.",
-    graphvizSearch:
-      "We found reports about Graphviz, but none from recent users describing their experience with this web editor.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
     noReports: "No reports counted in this sample.",

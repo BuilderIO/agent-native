@@ -30,6 +30,7 @@ export const openWebui: AppGuide = {
     "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider.",
   slides: [],
   originalLead: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
+  hideOriginalGallery: true,
   headline: "Does Open WebUI feel familiar if you use ChatGPT?",
   body: "**Yes. Its chat window will feel familiar, and its answers offer the same kind of second try.** Open an answer’s menu to try again, add detail or make it more concise, and step between versions with the arrows beside the count.",
   result:

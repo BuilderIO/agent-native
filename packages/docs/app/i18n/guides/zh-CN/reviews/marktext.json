@@ -57,8 +57,8 @@
       "t": "MarkText 是一款免费的开源 Markdown 编辑器，能像 Typora 一样直接排版文字。它适合记简单的笔记，但保存前请检查表格；Mac 检查会拒绝它的下载。"
     },
     "rev:marktext:v.intro": {
-      "h": "37d23c5e6805",
-      "t": "MarkText 免费使用，写作时会像 Typora 一样将 Markdown 实时显示为排版完成的页面。在用它打开自己的笔记之前，**先了解它会如何处理宽表格**。"
+      "h": "b908acb0375a",
+      "t": "**在打开自己的笔记之前，先看看它处理宽表格的效果。**MarkText 会在您写作时将 Markdown 显示为排版完成的页面。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -185,8 +185,8 @@
       "t": "**自己创建的表格可以，粘贴进来的表格则不太行。** 您可以选择表格尺寸并直接在单元格中输入，无需显示 Markdown 符号，还可以拖动行和列调整顺序。\n\n粘贴的制表符分隔文本可能会落在一个单元格里，因此请先检查粘贴的表格再使用。Typora 也支持选择表格尺寸并在单元格中输入，所以表格并不是切换应用的理由。"
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "541b4f938d6c",
-      "t": "Typora 显示一个印刷品表格，没有显示符号"
+      "h": "4370243a0f26",
+      "t": "MarkText 显示一份段落报告中的两个表格，没有 Markdown 符号"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +197,8 @@
       "t": "我可以在 MarkText 中管理整个笔记文件夹吗？"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "700edd34dc99",
-      "t": "**打开一个文件夹，文件就会显示在页面旁边，您可以一次搜索整个文件夹。** 点击匹配结果即可打开对应文件。\n\n文件会在标签页中打开，最新版还支持在同一个窗口中添加多个文件夹。\n\n和 Typora 一样，它不支持用 [[note name]] 格式编写笔记之间的链接。多年来，用户一直在两款应用中提出这个需求。如果您需要互相链接的笔记，可以看看 Zettlr。"
+      "h": "0ac8b7533115",
+      "t": "**打开一个文件夹，里面的文件就会显示在页面旁边，可以一次性搜索。**点击匹配项即可打开对应文件。\n\n文件会在标签页中打开，最新版还支持在一个窗口中添加多个文件夹。和 Typora 一样，它不支持用 [[note name]] 形式编写的笔记间链接。多年来，用户一直在这两款应用中请求添加此功能。如果您需要笔记之间互相链接，可以看看 Zettlr。"
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +213,8 @@
       "t": "MarkText 能保存为 PDF 或 Word 文档吗？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "326663d8acc3",
-      "t": "**MarkText 的指南列出了 PDF 导出功能。导出 Word 文件需要额外的程序。**\n\n要导出 PDF 或网页，指南介绍了三种样式，以及纸张大小、页边距、页眉和页脚的设置。MarkText 和 Typora 都使用名为 Pandoc 的免费辅助程序来导出 Word 文件，我们没有测试这两种导出功能。\n\n**如果需要页码，请选择 Typora。** 它的导出指南介绍了如何添加页码。\n\nMarkText 添加页码的功能请求仍未解决。在 Linux 上保存网页时，有一张图片的链接仍指向我们自己的电脑，因此发布前请检查链接。"
+      "h": "81e7c264f9e2",
+      "t": "**MarkText 列出了 PDF 导出功能。导出 Word 文件需要额外安装一个程序。**导出 PDF 或网页时，您可以选择三种样式，还能设置纸张大小、页边距、页眉和页脚。\n\nMarkText 和 Typora 都使用名为 Pandoc 的免费辅助程序导出 Word 文件，我们还没有测试这两款应用的导出效果。**如果您需要页码，请选择 Typora。**\n\nMarkText 的页码功能请求仍未解决。我们在 Linux 上保存网页时，有一张图片的链接仍指向自己的电脑，因此发布前请检查链接。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +313,20 @@
       "t": "GitHub 上的 MarkText"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "55b82afb0ae3",
-      "t": "**在 MarkText 中写作。**一位在 VS Code 和 MarkText 之间切换使用的人说，它完全满足需求。"
+      "h": "12cba7792bb2",
+      "t": "**在 MarkText 中写作。**有位用户每天都用它在与 Git 同步的文件夹中记笔记。"
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "2021 年，有人称 MarkText“问题不少”，并表示自己的数据丢失了。过去关于没人维护它的抱怨，现在已经不再成立。"
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "375ee4c74466",
-      "t": "我在 VS Code 和 MarkText 之间切换使用。它完全满足需求。"
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1 进步很大，谢谢！我每天都用它在与 Git 同步的 Markdown 文件夹中记笔记。"
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025 年"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",

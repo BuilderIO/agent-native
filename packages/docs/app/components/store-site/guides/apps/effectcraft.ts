@@ -14,7 +14,7 @@ export const effectcraft: AppGuide = {
   edition:
     "December 2026 · We tested project files and exports in the 0.26.0 web edition Get installs, and more exports with the 0.27.0 Mac command-line tool",
   performance: afterEffectsPerformance.summary,
-  choice: "A free, open-source alternative to After Effects",
+  choice: "A free, open-source alternative to Adobe After Effects",
   reason:
     "EffectCraft gives you layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,

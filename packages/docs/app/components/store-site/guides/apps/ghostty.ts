@@ -45,6 +45,7 @@ export const ghostty: AppGuide = {
       height: 1600,
     },
   ],
+  hideOriginalGallery: true,
   headline: "How does Ghostty feel next to Warp?",
   body: "**Ghostty feels familiar if you use Terminal on a Mac.** Warp groups each command with its output and puts an AI agent beside the box where you type.",
   result:

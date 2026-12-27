@@ -42,10 +42,11 @@ export const openclaw: AppGuide = {
       height: 980,
     },
   ],
+  hideOriginalGallery: true,
   headline: "What does the finished work look like?",
   body: "**OpenClaw can keep the result beside the conversation.** In its invoice example, you can check the customer list and chart against what you asked for.",
   result:
-    "Manus shows a finished video alongside the files it made. For slides and websites, it also gives you an editor to make changes yourself.",
+    "Manus also keeps finished files alongside the task, and gives you an editor to change slides and websites yourself.",
   snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
@@ -90,7 +91,7 @@ export const openclaw: AppGuide = {
   takeaway:
     "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
-    "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog.",
+    "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
     "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
   method: [

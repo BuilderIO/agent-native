@@ -353,8 +353,8 @@
       "t": "Impossible à tester pour le moment"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "t": "Nous avons collé une note de 90,000 mots dans NoteCraft et AFFiNE sous Linux, mais nous n’avons pas trouvé trois tâches que nous puissions chronométrer équitablement dans les deux applications."
+      "h": "d0d1e73f7f79",
+      "t": "Nous avons collé dans NoteCraft, sur un Mac, un guide d’environ 176,000 mots. Tout le texte est arrivé, mais la page est restée en haut. Notre chronomètre ne pouvait donc pas indiquer la fin du collage."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

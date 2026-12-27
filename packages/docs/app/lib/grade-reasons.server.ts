@@ -458,7 +458,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
+          "We found 9 firsthand reports about GenOffice Sheets. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -492,13 +492,6 @@ export const gradeReasons: Partial<
         sentence:
           "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    OpenPencil: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -568,7 +561,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -621,12 +614,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -643,7 +636,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
@@ -712,7 +705,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We didn’t verify the original layout in ONLYOFFICE’s window on the same 12 documents.",
+          "ONLYOFFICE asked for Keychain access before showing the first of the 12 Word documents. We stopped without granting access, so we couldn’t check how the layouts looked in the editor.",
         status: "Not graded",
       },
     },
@@ -1069,7 +1062,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence: enUS.feedback.graphvizSearch,
+        sentence:
+          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1102,7 +1096,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1196,7 +1190,8 @@ export const gradeReasons: Partial<
     },
     PhotoCraft: {
       Performance: {
-        sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
+        sentence:
+          "We timed PhotoCraft’s web edition against Compositor on one Mac. The Pixelmator Pro test used two separate Macs and didn’t include PhotoCraft, so we can’t compare those times directly.",
         status: "Not tested",
       },
     },
@@ -1364,7 +1359,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1438,10 +1433,6 @@ export const gradeReasons: Partial<
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
-      },
-      "User feedback": {
-        sentence: enUS.feedback.fiveRecent,
-        status: "Too few reports",
       },
     },
   },
@@ -1660,12 +1651,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1682,7 +1673,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
@@ -2022,7 +2013,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence: enUS.feedback.graphvizSearch,
+        sentence:
+          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2180,7 +2172,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2351,7 +2343,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2470,13 +2462,6 @@ export const gradeReasons: Partial<
         sentence:
           "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    OpenPencil: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
     "Agent-Native Design": {

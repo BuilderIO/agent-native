@@ -53,8 +53,8 @@
       "t": "Excalidraw 是一款免费的白板工具，采用手绘风格，可以把简短的流程图变成可移动的方框。Miro 的付费套餐提供投票和计时器，适合举办工作坊。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "d0e152876e35",
-      "t": "Excalidraw 为访客提供共享白板，方便大家一起绘图。会议结束后，**怎样才能让图画在下周仍可编辑**？"
+      "h": "511fe3ff1409",
+      "t": "今天的白板会议结束后，**如何保留可编辑的草图**，让团队下周可以接着上次的进度继续？"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -423,6 +423,10 @@
     "rev:excalidraw:rep:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Miro 和 Excalidraw 都能将 Mermaid 文本转换成包含可移动图形的图表。"
     },
     "rev:excalidraw:note:guests": {
       "h": "216894a7cf31",

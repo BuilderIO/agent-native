@@ -14,7 +14,7 @@ export const vectorcraft: AppGuide = {
   description:
     "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
   edition: "Reviewed December 2026 · Alpha",
-  choice: "A free, open-source alternative to Illustrator",
+  choice: "A free, open-source alternative to Adobe Illustrator",
   reason:
     "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and it opens many .ai files.",
   window: {
@@ -66,8 +66,7 @@ export const vectorcraft: AppGuide = {
       "Use Image Trace, then choose Expand to edit individual shapes.",
     "text-styles-you-can-reuse":
       "Change a text style once to update every heading that uses it.",
-    "export-artwork":
-      "VectorCraft exports SVG, PNG and PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
+    "export-artwork": "Both apps can save SVG, PNG and PDF files.",
     "see-each-ink-before-printing":
       "Both preview individual inks before printing. In VectorCraft’s Separations Preview, cyan appears in shades of gray; we haven’t printed from it.",
     "pdf-x-files-for-printers":
@@ -160,11 +159,20 @@ export const vectorcraft: AppGuide = {
         {
           images: [
             {
-              label: "VectorCraft",
-              src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
-              alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
-              width: 1440,
-              height: 900,
+              label: "Separate shapes",
+              detail: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo-before.webp?v=5d62a8b59f",
+              alt: "VectorCraft 0.25.3 zoomed to 200% on a geometric mountain logo with the yellow sun and green ridge selected as two separate objects and the Pathfinder tools shown on the right",
+              width: 1280,
+              height: 800,
+            },
+            {
+              label: "After Pathfinder",
+              detail: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo-after.webp?v=69a5cdc145",
+              alt: "The same mountain logo in VectorCraft 0.25.3 after Pathfinder Minus Front cuts the sun out of the green ridge into a single notched path",
+              width: 1280,
+              height: 800,
             },
           ],
         },

@@ -13,7 +13,7 @@ export const designcraft: AppGuide = {
   intro:
     "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
   edition: "Reviewed December 2026 · Pre-alpha",
-  choice: "A free, open-source alternative to InDesign",
+  choice: "A free, open-source alternative to Adobe InDesign",
   reason:
     "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
   window: {
@@ -36,6 +36,7 @@ export const designcraft: AppGuide = {
       "**Check gradients before printing.** One user saw gray or brown bands in blue gradients in a PDF/X-1a file.",
     ],
   },
+  hideOriginalGallery: true,
   slides: [clipSlide(designcraftMagazine)],
   headline: "How does DesignCraft feel next to InDesign?",
   body: "If you use InDesign, **the text frames and paragraph styles will feel familiar**. Draw a frame for each column and apply a style to keep the type consistent across the spread.",

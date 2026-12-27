@@ -2239,7 +2239,7 @@
       },
       {
         "label": "note",
-        "counts": [1, 1, 0],
+        "counts": [1, 2, 0],
         "href": "https://note.com/"
       }
     ],
@@ -2695,7 +2695,18 @@
   },
   "Graphviz Online": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "Bluesky",
+        "counts": [2, 0, 0],
+        "href": "https://bsky.app/profile/zyntaks.ca/post/3mbft7vpvu22w"
+      },
+      {
+        "label": "Tim Plante",
+        "counts": [1, 0, 0],
+        "href": "https://blog.uvm.edu/tbplante/2024/12/10/using-stata-and-graphwiz-to-make-social-network-graphs-and-hierarchical-graphs/"
+      }
+    ],
     "bugReports": {
       "GitHub": 20
     }
@@ -3411,6 +3422,21 @@
         "label": "Computer King",
         "counts": [0, 1, 0],
         "href": "https://en.kocpc.com.tw/archives/29656"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/item?id=45697982"
+      },
+      {
+        "label": "Lemmy",
+        "counts": [3, 2, 1],
+        "href": "https://lemmy.world/post/27452084"
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [1, 0, 0],
+        "href": "https://www.xda-developers.com/self-hosted-tool-optimizing-images/"
       }
     ]
   },
@@ -4320,6 +4346,21 @@
         "label": "Samwize",
         "counts": [0, 1, 0],
         "href": "https://samwize.com/2026/12/19/trying-openpencil-as-a-free-design-mcp-tool/"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/item?id=49926018"
+      },
+      {
+        "label": "XDA Developers",
+        "counts": [0, 1, 0],
+        "href": "https://www.xda-developers.com/after-years-on-figma-finally-found-free-alternative-id-actually-switch-to/"
+      },
+      {
+        "label": "Bluesky",
+        "counts": [0, 0, 1],
+        "href": "https://bsky.app/profile/t3m8ch.ru/post/3mtlqiikor22s"
       }
     ],
     "bugReports": {

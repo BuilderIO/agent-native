@@ -66,7 +66,7 @@ export const svgedit: AppGuide = {
     "several-artboards-in-one-file":
       "Illustrator supports multiple artboards in one file. SVG-Edit works on one canvas at a time.",
     "export-artwork":
-      "SVG-Edit saves SVG and exports PNG or a flat PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
+      "Both apps can save SVG, PNG and PDF files. SVG-Edit’s PDF is a flat picture.",
     "see-each-ink-before-printing":
       "Illustrator previews individual inks for print, such as spot colors. SVG-Edit has no ink-separation preview.",
     "pdf-x-files-for-printers":

@@ -53,8 +53,8 @@
       "t": "O ONLYOFFICE permite editar arquivos do Word offline e de graça. Conferimos o que aconteceu com as quebras de página, os comentários e as alterações controladas ao salvar uma cópia para alguém que usa o Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "t": "O ONLYOFFICE é um pacote de escritório gratuito que abre arquivos do Word offline. Quando duas pessoas revisam um rascunho, **cada comentário precisa continuar associado ao trecho certo**."
+      "h": "c662472a7cbf",
+      "t": "Quando dois revisores fazem anotações em um rascunho, **cada comentário precisa ficar junto do trecho certo**. O que acontece quando você envia o documento de volta para o Word?"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -417,8 +417,8 @@
       "t": "**As pessoas gostam de como ele lida com arquivos do Word.** Uma pessoa edita um currículo nos dois aplicativos sem notar diferença na formatação."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "t": "**É importante que o controle de alterações seja confiável.** Uma pessoa diz que sua equipe saiu depois de perder vários dias de trabalho alguns anos atrás."
+      "h": "46d084d6680a",
+      "t": "**É importante acompanhar as alterações com confiabilidade.** Uma pessoa conta que a equipe saiu do serviço depois de perder vários dias de trabalho, há alguns anos. Outra percebeu um atraso ao digitar."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -435,6 +435,22 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "ao digitar, há um atraso. Não é muito grande, mas, para quem está acostumado a usar o MS Word, é bem perceptível e me desanima de usar apenas o ONLYOFFICE."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "Fórum do ONLYOFFICE, 2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Os dois conseguem abrir, editar e salvar arquivos .docx."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "Nas janelas de impressão dos dois aplicativos, é possível escolher um intervalo de páginas. Não imprimimos em nenhum dos dois aplicativos."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",

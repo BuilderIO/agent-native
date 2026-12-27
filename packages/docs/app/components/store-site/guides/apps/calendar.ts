@@ -9,7 +9,7 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar is a free app that works with your Google Calendar. See who it suits, what it can see and keep, and when Google Calendar already does the job.",
   edition:
     "Reviewed December 2026. Covers the newer edition that opens on the web or in Agent-Native Desktop, separate from the open-source template.",
-  choice: "A free calendar app that works with the Google Calendar you have",
+  choice: "A free scheduling app for Google Calendar",
   reason:
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
@@ -34,6 +34,7 @@ export const calendar: AppGuide = {
   slides: [],
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
+  hideOriginalGallery: true,
   headline: "What does Agent-Native Calendar look like?",
   body: "The weekly grid uses colored blocks much like Google Calendar. **The overlap panel below comes from Conflict Preview, and the suggested times at the top come from Focus Blocks**, both optional mods.",
   result:

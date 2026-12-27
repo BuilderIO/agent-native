@@ -12,7 +12,7 @@ export const univer: AppGuide = {
   edition: "Reviewed December 2026 · Compared with Microsoft Excel",
   intro:
     "Your customers can adjust quantities in a quote on your website. What will it cost to let them **download the quote as an Excel file**?",
-  choice: "A free, open-source spreadsheet for developers",
+  choice: "A free, open-source spreadsheet for web apps",
   reason:
     "**Put a spreadsheet inside your own app** for free, even if you sell it. Budget for a paid plan if customers need Excel files, charts, PivotTables or live editing.",
   verdict: {
@@ -30,6 +30,7 @@ export const univer: AppGuide = {
     ],
   },
   opensWithClip: true,
+  hideOriginalGallery: true,
   slides: [],
   headline: "Will Univer Sheets feel familiar after Excel?",
   body: "**Excel users will recognize the formula bar, filters and cell formatting.** You can also sort a list, add comments and use color rules to highlight cells.",

@@ -49,8 +49,8 @@
       "t": "MuseScore Studio에서는 인쇄하거나 무료로 내보낼 수 있는 전체 악보와 연결된 파트를 오케스트라 편성까지 작성할 수 있습니다. Sibelius 악보를 옮기는 방법과 인쇄 전에 확인할 사항을 알아보세요."
     },
     "rev:musescore:v.intro": {
-      "h": "8199425e703f",
-      "t": "MuseScore Studio에서는 곡을 입력하고 들어 본 다음, 연주자별 파트를 무료로 인쇄할 수 있습니다. Sibelius에서 옮기기 전에 **기존 악보와 연주자들이 참고하는 페이지 넘김이 어떻게 될지** 알아보세요."
+      "h": "7246e88e8739",
+      "t": "MuseScore Studio에서는 곡을 입력하고, 들어 보고, 연주자마다 파트를 출력할 수 있습니다. Sibelius를 떠나기 전에 **기존 악보와 연주자들이 익숙하게 의지하는 페이지 넘김이 어떻게 될지** 알아보세요."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -289,8 +289,8 @@
       "t": "Hacker News, 2022년 2월 26일"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "d11d161fd04f",
-      "t": "**입력하는 음을 바로 들어볼 수 있습니다.** 한 음악가는 즉시 재생되는 점과 음표가 악보에 빠르게 표시되는 점을 좋게 평가했습니다."
+      "h": "23dfe22cfbf0",
+      "t": "**유료 프로그램 대신 사용하기에 충분할 수 있습니다.** 한 사용자는 상용 프로그램을 써 본 뒤 MuseScore로 돌아왔습니다."
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,6 +303,30 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio에서는 음을 하나씩 입력하거나 연주하면서 입력할 수 있습니다. Sibelius에서는 연주하며 입력하는 기능을 Flexi-time이라고 합니다."
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "두 프로그램 모두 선택한 음표에 코드 기호와 가사를 붙이며, 해당 음표에 그대로 유지됩니다."
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "두 프로그램 모두 음표에 셈여림표, 이음줄, 아티큘레이션을 추가할 수 있습니다. Sibelius에서는 음표를 선택하고 텍스트 스타일, 단축키 또는 키패드를 사용할 수 있습니다."
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "쉼표 뒤에 페이지 나누기를 넣어 어려운 부분에서 페이지를 넘기지 않도록 하세요."
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "두 프로그램 모두 반복 마디선, 1·2번 끝맺음, 리허설 마크를 추가할 수 있습니다."
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius에서는 선택 영역이나 악보 전체를 조성 또는 음정 기준으로 이조할 수 있습니다. MuseScore Studio에서는 선택 영역을 이조할 수 있으며, 선택한 부분이 없으면 악보 전체를 이조합니다."
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

@@ -614,10 +614,14 @@ export function localizedSpeed<
     performanceHref?: string;
   },
 >(row: T, paired = false, translatedNote?: string) {
-  if (paired) return withoutSpeed(row);
+  const hidden = () => ({
+    ...withoutSpeed(row),
+    overallPerformance: row.performance,
+  });
+  if (paired) return hidden();
   if (!row.performanceNote) return row;
   if (!translatedNote || translatedNote === row.performanceNote)
-    return withoutSpeed(row);
+    return hidden();
   return { ...row, performanceNote: translatedNote };
 }
 
