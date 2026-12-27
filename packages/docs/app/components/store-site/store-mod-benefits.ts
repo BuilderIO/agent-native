@@ -1469,11 +1469,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-stress-test-text": {
     intro:
-      "**See whether your layout survives longer translated labels**, using a temporary copy stretched by about 35% with accented text.",
+      "**Spot labels that might get cut off** before you send a design for translation.",
     points: [
-      "You put accented, longer text (about 35% longer) onto a temporary copy of your frame, so clipped buttons, extra wrapped lines and spacing shifts show up before real translations arrive.",
-      "Only the copy changes, so the comparison stays out of saved files, exports and undo history.",
-      "Press Escape or use the same command to dismiss it, and editing the document or switching pages clears it too.",
+      "OpenPencil places a temporary copy beside your frame. It accents and repeats letters to make the text about 35% longer.",
+      "Compare the two frames for clipped button labels, extra lines and shifts in spacing.",
+      "The copy stays out of saved files, exports and undo history.",
+      "Press Escape or run the command again to dismiss the copy. Editing the design or switching pages also clears it.",
     ],
     howTo:
       "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",

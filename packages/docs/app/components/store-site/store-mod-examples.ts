@@ -293,7 +293,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
     heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
+      "In a checkout row, “Annual membership” gets longer while “$120” stays the same. If the two overlap, give the price its own column and leave room for the label to wrap.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",
