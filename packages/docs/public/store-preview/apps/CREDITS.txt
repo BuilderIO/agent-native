@@ -2933,7 +2933,7 @@ audacity-clip.mp4
 audacity-clip.webp
 audacity-clip-640.webp
 audacity-clip-960.webp
-  Recorded in Audacity 4.0.2 (GPL-3.0-only) on macOS, playing made-up tones.
+  Captured in Audacity 4.0.2 (GPL-3.0-only) on macOS with a synthetic spoken sentence generated via macOS say. One word (1.18 to 1.74 s) is selected and replaced with a 1,000 Hz sine tone via Generate > Tone (amplitude 0.8), shown as a smooth wipe between the two real states and cropped to 1280x800.
 
 brave-clip.mp4
 brave-clip.webp
@@ -3208,3 +3208,7 @@ Clips on the Hex and OpenWhispr reviews, recorded by us on Dec 26, 2026, on Linu
   /store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4, openwhispr-dictation-clip.webp
   Recorded in OpenWhispr 1.12.8 (MIT), official Linux .deb SHA-256 15081a1da090843ca56159dc143aa75cbed7282ff1438db4fbcdc0703abedef1, on-device route with no account and cleanup off, dictating our invented passage into a blank document. Trimmed to the dictation, with a hold at the end.
   https://github.com/OpenWhispr/openwhispr
+
+Stills of Audacity word bleep, captured by us on Dec 26, 2026.
+  /store-preview/guides/audacity/audacity-bleep-before.webp, audacity-bleep-after.webp
+  Captured in Audacity 4.0.2 (GPL-3.0-only) on macOS with a synthetic spoken sentence generated via macOS say; one word selected (1.18 to 1.74 s) and replaced via Generate > Tone (1,000 Hz sine, amplitude 0.8), cropped to 1280x800.
