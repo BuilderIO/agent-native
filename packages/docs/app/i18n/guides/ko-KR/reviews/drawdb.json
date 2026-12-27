@@ -109,8 +109,8 @@
       "t": "가상의 항구 스키마를 보여 주는 drawDB 내보내기 대화상자."
     },
     "rev:drawdb:perf": {
-      "h": "1a57a9a85278",
-      "t": "자주 다시 여는 큰 다이어그램에서는 **drawDB가 다시 열거나 표를 재배열한 뒤 더 빨리 일로 복귀하게 했습니다.** ChartDB가 더 빨랐던 경우는 SQL 파일을 가져온 뒤에만 있었습니다.\n\ndrawDB에서는 다이어그램이 빨리 나타나고, 그다음 페이지가 한동안 멈춥니다. 저희 시간에는 그 대기가 포함됩니다.\n\n더 작은 다이어그램은 다르게 동작할 수 있습니다. dbdiagram.io는 시간을 재지 않았습니다."
+      "h": "f659e7eab512",
+      "t": "자주 다시 여는 큰 다이어그램이라면 **drawDB가 다시 열거나 테이블 순서를 바꿀 때 더 빨리 작업을 재개하게 해 줬습니다.** ChartDB가 더 빨랐던 경우는 SQL 파일을 가져올 때뿐이었습니다.\n\ndrawDB에서는 다이어그램이 빠르게 나타나지만 이후 페이지가 잠시 멈춥니다. 저희 측정 시간에는 그 대기 시간도 포함됩니다.\n\n더 작은 다이어그램에서는 결과가 다를 수 있습니다. dbdiagram.io는 1,600개 테이블로 drawDB와 별도로 테스트했습니다."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -467,14 +467,6 @@
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
       "t": "drawDB 버전의 Get 설치에서 사용한 가상 books 테이블입니다. note 열 설정을 열어 두었고 Default 필드는 비어 있습니다"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io는 제작사의 웹사이트에서 실행되지만, drawDB와 ChartDB는 인터넷 연결이 끊긴 Mac 한 대에서 사본을 실행해 시간을 측정했습니다. dbdiagram.io의 측정 시간에는 서버와 네트워크 연결이 포함됩니다."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",

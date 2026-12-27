@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro speichert seine Boards online. Daher würde eine Messung auch Miros Server und Ihre Verbindung einbeziehen."
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "Die Bewertung betrifft nur das Öffnen von Mermaid-Flussdiagrammen. Sie können ein Flussdiagramm aus Miro übernehmen, aber kein ganzes Board importieren."

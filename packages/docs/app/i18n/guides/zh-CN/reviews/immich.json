@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "7965026c5cf9",
-      "t": "Google Photos 会将你的图库保存在 Google 的服务器上，因此我们的计时结果在一定程度上衡量的是那些服务器和你的网络连接。我们在其中也没有可匹配的照片图库。"
-    },
-    "gr:reviews/immich:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "两款应用都可以在 iPhone 和 Android 手机上自动备份照片，Immich 还允许您选择相册。您需要使用完整版 Immich，因为您的手机无法连接到这里提供的副本。"
@@ -513,8 +505,8 @@
       "t": "Hacker News，2025"
     },
     "rev:immich:perf": {
-      "h": "0cbd18b2c1ab",
-      "t": "图库中已有 3,900 张照片的情况下，**Immich 新增 300 张并显示全部预览用了 25 秒**。Ente Photos 用了 1 分 53 秒。下载同一相册时，Immich 用了 0.95 秒，Ente 用了 13.75 秒。\n\n在新浏览器中首次登录时，Immich 用了 0.55 秒，Ente 用了 5.73 秒。实际操作中，两款应用重新加载已打开的图库都不到一秒，因此我们用首次登录替代了这项日常任务。"
+      "h": "d5e337c6c39b",
+      "t": "Google Photos 上传 24 张照片的速度大约快 1.5 秒。Immich 下载相册用了 1.5 秒，而 Google Photos 用了 8.8 秒。两者创建相册都大约用了三秒。"
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

@@ -109,8 +109,8 @@
       "t": "架空の港湾スキーマを使った drawDB のエクスポートダイアログ。"
     },
     "rev:drawdb:perf": {
-      "h": "1a57a9a85278",
-      "t": "よく再訪する大きな図面については、**drawDB は開き直したり表を並べ替えたりした後に、より早く作業に戻れました。** ChartDB が速かったのは SQL ファイルをインポートした後のみでした。\n\ndrawDB では図面が速く現れますが、その後ページがしばらくフリーズします。当社の時間にはその待ちが含まれます。\n\n小さな図面では挙動が異なる場合があります。dbdiagram.io は計測していません。"
+      "h": "f659e7eab512",
+      "t": "よく再訪する大きなダイアグラムでは、**再び開くときもテーブルを並べ替えるときも、drawDBの方が早く作業に戻れました。** ChartDBが速かったのはSQLファイルをインポートした後だけでした。\n\ndrawDBではダイアグラムは素早く表示されますが、その後しばらくページがフリーズします。計測時間にはこの待ち時間が含まれています。\n\n小さなダイアグラムでは結果が異なる場合があります。dbdiagram.ioについては、1,600テーブルのダイアグラムでdrawDBと別にテストしました。"
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -467,14 +467,6 @@
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
       "h": "df51fd741ffd",
       "t": "Get からインストールされる drawDB 版で作成した、小さな架空の books テーブル。note 列の設定を開き、Default フィールドが空になっている状態"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.s": {
-      "h": "069845512edb",
-      "t": "dbdiagram.io は開発元のサイト上で動作します。一方、drawDB と ChartDB は、インターネットに接続していない1台の Mac 上のコピーで計測しました。dbdiagram.io の計測時間には、サーバーと接続にかかる時間も含まれます。"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
       "h": "e9d0108681fc",

@@ -500,14 +500,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "يُبقي Miro لوحاته على الإنترنت، لذا فإن قياس الوقت عليه سيشمل خوادم Miro واتصالك بالإنترنت."
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "rev:excalidraw:note:from-text": {
       "h": "c5aec573d83a",
       "t": "يحوّل كل من Miro وExcalidraw نص Mermaid إلى مخطط بأشكال يمكنك تحريكها."

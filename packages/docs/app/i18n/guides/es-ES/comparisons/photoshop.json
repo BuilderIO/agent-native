@@ -751,6 +751,10 @@
     "alt:photoshop:app:gimp.slides[0].alt": {
       "h": "b370fe21389b",
       "t": "GIMP con un póster sintético de Saturno en el lienzo, Saturno y sus anillos sobre unas montañas moradas, y diez capas con nombre, entre ellas Saturn, Ice rings y Twilight sky, en el panel Capas de la derecha"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP con el diálogo Hue-Saturation abierto en vista previa dividida sobre el póster de Saturno, que muestra un cambio de tono morado a la izquierda frente a los colores originales a la derecha, con la capa de Saturno seleccionada en el panel Capas"
     }
   }
 }

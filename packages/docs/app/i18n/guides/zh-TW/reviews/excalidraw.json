@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro 會將白板保存在網路上，因此與它比較時，測得的時間會包含 Miro 伺服器和您的網路連線。"
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "評級僅涵蓋開啟 Mermaid 流程圖。你可以從 Miro 帶入一張流程圖，但無法匯入整個看板。"

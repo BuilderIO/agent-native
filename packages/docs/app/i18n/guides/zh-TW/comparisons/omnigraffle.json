@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的所有內容"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 會根據文字排版圖表，視覺化編輯器則是擺放圖形，因此修改標籤時需要的操作不同。"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前還無法測試"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "我們找到 3 份關於 Graphviz Online 的第一手回報。評級需要 10 份。"
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "此評分來自一項只針對另一款編輯器的獨立 Linux 測試。此評分不與 draw.io、Excalidraw 或 tldraw 合併計算。"
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "我們在 Linux 上測時比較 Graphviz Online 與 Mermaid Live Editor。OmniGraffle 未參與此測試。"
     }
   }
 }

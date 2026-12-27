@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré pour Miro inclurait donc ses serveurs et votre connexion."
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "La note ne couvre que l’ouverture des organigrammes Mermaid. Vous pouvez importer un organigramme depuis Miro, mais vous ne pouvez pas importer un tableau entier."
