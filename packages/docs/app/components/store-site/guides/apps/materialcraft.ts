@@ -1,3 +1,4 @@
+import { materialcraftFinish } from "../clips";
 import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
@@ -118,6 +119,7 @@ export const materialcraft: AppGuide = {
           ],
         },
       ],
+      clip: materialcraftFinish,
     },
     {
       kind: "story",

@@ -740,6 +740,8 @@ note(
   "/store-preview/mods/super-productivity-quick-capture-result.webp",
   "/store-preview/apps/materialcraft-clip.mp4",
   "/store-preview/apps/materialcraft-clip.webp",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.mp4",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.webp",
   "/store-preview/mods/super-productivity-freshstart.mp4",
   "/store-preview/mods/super-productivity-freshstart-result.webp",
   "/store-preview/apps/storybook-clip.mp4",

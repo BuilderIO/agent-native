@@ -554,6 +554,15 @@ export const materialcraftAtomic: StudyClip = {
   alt: "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle.",
 };
 
+export const materialcraftFinish: StudyClip = {
+  src: "/store-preview/guides/materialcraft/materialcraft-textured-3d.mp4?v=b63f3acc77",
+  poster:
+    "/store-preview/guides/materialcraft/materialcraft-textured-3d.webp?v=692526f1a9",
+  width: 1280,
+  height: 800,
+  alt: "The Atomic sample graph and Rounded cube 3D preview in MaterialCraft. Setting Base Color to copper and raising Metalness to 1 turns the white cube into glossy metallic copper with dotted relief, the 3D view tilts to catch highlights along the corners, and then the settings return to the white finish.",
+};
+
 export const mermaidTickets: StudyClip = {
   src: "/store-preview/apps/mermaid-clip.mp4?v=f4e1a1daea",
   poster: "/store-preview/apps/mermaid-clip.webp?v=c97f747913",
