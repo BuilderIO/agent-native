@@ -141,18 +141,26 @@
       "t": "**알파 소프트웨어라 발표를 리허설하세요.** 공유 화면에 개인정보가 보인다는 보고가 있어요."
     },
     "alt:pitch:app:deckcraft.rev.q[0].text": {
-      "h": "c7f7d2c68726",
-      "t": "그리고 pptx 파일을 여는 데는 훨씬 낫아요…"
+      "h": "a4e787752aaf",
+      "t": "DeckCraft 덕분에 프레젠테이션 자료를 정말 쉽게 만들었고, 작동 방식을 설명할 때 사용합니다. Google Slides보다 훨씬 낫고 실제로 더 마음에 들어요."
     },
     "alt:pitch:app:deckcraft.rev.q[0].source": {
-      "h": "e3a25ff8673c",
-      "t": "Hacker News, 2026, DeckCraft와 LibreOffice, OnlyOffice 비교"
+      "h": "37daae627b58",
+      "t": "How-To Geek, 2026"
     },
     "alt:pitch:app:deckcraft.rev.q[1].text": {
-      "h": "3bcb447be743",
-      "t": "전환이 끊겨 보이고 지연되며 기대보다 덜 유동적이에요."
+      "h": "c7f7d2c68726",
+      "t": "그리고 pptx 파일도 훨씬 잘 열려요…"
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, DeckCraft와 LibreOffice 및 OnlyOffice 비교"
+    },
+    "alt:pitch:app:deckcraft.rev.q[2].text": {
+      "h": "3bcb447be743",
+      "t": "전환 효과가 끊기고 느리며 기대보다 부드럽지 않습니다."
+    },
+    "alt:pitch:app:deckcraft.rev.q[2].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
@@ -193,8 +201,8 @@
       "t": "Claude나 ChatGPT가 DeckCraft에서 덱을 만들 수 있나요?"
     },
     "alt:pitch:app:deckcraft.rev.qa[2].a": {
-      "h": "65cade9da015",
-      "t": "**외부 코딩 에이전트를 연결할 수 있습니다.** DeckCraft에는 기본 제공 어시스턴트가 없지만, 제작사에 따르면 MCP 연결을 통해 에이전트가 모든 버튼을 사용할 수 있습니다."
+      "h": "6fe6cacc8709",
+      "t": "**외부 코딩 에이전트를 연결할 수 있습니다.** DeckCraft에는 기본 제공 어시스턴트가 없지만, DeckCraft에 따르면 에이전트가 MCP 연결을 통해 모든 버튼을 사용할 수 있습니다."
     },
     "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
       "h": "68ffa80d5725",
@@ -269,8 +277,8 @@
       "t": "**팀 검토가 서툴러요.** 자체 호스팅 버전 사용자는 누가 각 댓글을 남겼는지 알기 어렵다고 봤어요."
     },
     "alt:pitch:app:openslide.rev.bad[3]": {
-      "h": "0609b53a0e17",
-      "t": "**레이아웃을 봐 주는 것은 없어요.** 터미널 버전에서는 에이전트가 브라우저 도구로 자기 슬라이드를 봐야 해요. 없으면 텍스트가 눈치채지 못하게 가장자리를 넘을 수 있는데, Pitch 템플릿은 그걸 더 어렵게 만들어요."
+      "h": "bf794bb21524",
+      "t": "**레이아웃을 자동으로 확인해 주는 기능은 없습니다.** 브라우저 도구가 없으면 터미널 버전의 코딩 에이전트가 슬라이드 가장자리를 넘어가는 텍스트를 알아채지 못할 수 있습니다. Pitch의 템플릿에서는 이런 일이 생기기 어렵습니다."
     },
     "alt:pitch:app:openslide.rev.q[0].text": {
       "h": "0a7b1ee5b419",
@@ -345,8 +353,8 @@
       "t": "PowerPoint 내보내기에 관한 Pitch 문서"
     },
     "alt:pitch:compat.table.takeaway": {
-      "h": "5f3a86b3f4dc",
-      "t": "오래된 Pitch 덱을 DeckCraft용으로 PowerPoint에 내보내고 확인하기 전에 Pitch 원본을 보관하세요."
+      "h": "b3b93130db1f",
+      "t": "이전 Pitch 프레젠테이션을 PowerPoint로 내보내 DeckCraft에서 사용하고, **확인할 때까지 Pitch에 원본을 보관하세요.**"
     },
     "alt:pitch:compat.table.caption": {
       "h": "f2a4a83ff6e4",
@@ -373,8 +381,8 @@
       "t": "시도하지 않음"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "840291c4f8a0",
-      "t": "PowerPoint 파일 19개 중 12개가 DeckCraft 웹 에디션과 PowerPoint로 돌아가서 모두 확인한 슬라이드에서 올바르게 보였고 저희 편집은 온전했어요. Pitch에서 내보낸 덱은 시도하지 않았어요."
+      "h": "f935cc9fcaf5",
+      "t": "PowerPoint 파일 19개 중 **12개는 DeckCraft에서 열었을 때와 PowerPoint로 다시 열었을 때 모두 정상적으로 보였고 편집 내용도 유지됐습니다.** Pitch에서 내보낸 프레젠테이션은 시험하지 않았습니다."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -391,10 +399,6 @@
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
       "t": "은하 사진: NASA 및 STScI"
-    },
-    "alt:pitch:cred[1].text": {
-      "h": "d2cff8144ba1",
-      "t": "Open Slide 사진: Agent-Native 버전."
     },
     "orig:pitch:plans": {
       "h": "63b1b6346615",
@@ -465,12 +469,12 @@
       "t": "**Pitch에서는 여러 사람이 동시에 프레젠테이션을 편집할 수 있습니다.** DeckCraft에서는 기존 PowerPoint 파일을 열 수 있고, Open Slide에서는 새 프레젠테이션을 직접 만든 사이트에 게시할 수 있습니다."
     },
     "cmp:pitch:takeaway": {
-      "h": "4fefabfe0963",
-      "t": "**실시간 편집이나 고객이 어떤 슬라이드를 봤는지 확인하려면 Pitch를 계속 사용하세요.** 상세 추적은 Team 이상에서 필요합니다.\n\nDeckCraft는 방문을 추적하지 않으며, Open Slide도 추적하는지는 확인할 수 없었습니다.\n\nPowerPoint 파일을 무료로 편집하고 보내야 한다면 DeckCraft를 선택하세요. 코딩 에이전트로 새 자료를 작성해 직접 사이트에 게시하려면 Open Slide가 적합합니다.\n\n비용이 가장 중요하다면 먼저 Pitch 무료 요금제를 사용해 보세요."
+      "h": "5be68370a52e",
+      "t": "**실시간 공동 편집이 필요하거나 고객이 어떤 슬라이드를 봤는지 확인하려면 Pitch를 계속 사용하세요.** 자세한 추적 기능은 Team 이상 요금제에서 제공되며, DeckCraft에는 방문 추적 기능이 없습니다. Open Slide에 해당 기능이 있는지도 확인하지 못했습니다.\n\n**PowerPoint 파일을 무료로 편집하고 보내려면 DeckCraft를 선택하세요.** 코딩 에이전트와 새 프레젠테이션을 작성해 직접 운영하는 사이트에 게시하려면 **Open Slide를 선택하세요.**\n\n비용이 가장 중요하다면 먼저 Pitch 무료 요금제를 사용해 보세요."
     },
     "cmp:pitch:method": {
-      "h": "45f27e0a6ae7",
-      "t": "DeckCraft 사진은 Mac 앱을 보여 줍니다. Get으로 설치하면 웹 편집기가 열립니다.\n\nOpen Slide로 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성 점수를 0점으로 매겼습니다.\n\nPitch는 연간 요약을 평가에서 제외하고 7월과 9월에 출시된 버전이 없음을 확인한 뒤 개발 등급을 A에서 B로 낮췄습니다.\n\n공개된 NASA PowerPoint 파일을 Pitch for Mac 2.158.0으로 가져와 표지와 사진 슬라이드 한 장을 살펴봤습니다. Pitch에서 내보낸 파일은 테스트하지 않았습니다. Pitch에서는 PowerPoint 파일을 내보낼 수 있습니다. Open Slide 2.6.0 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했습니다. Open Slide의 다른 기능은 문서와 2.6.0 소스 코드를 바탕으로 확인했습니다. Pitch의 기능, 제한 사항, 가격은 도움말 센터와 가격 페이지를 참고했습니다. 어느 앱에서든 AI 에이전트가 만든 슬라이드는 평가하지 않았습니다. DeckCraft 기능은 문서와 0.20.0 버전 코드, 그리고 실시간 편집 기능을 추가할 미완성 변경 사항을 바탕으로 확인했습니다. PowerPoint 가이드 작성 과정에서 웹 버전에 공개된 PowerPoint 파일 19개를 넣어 테스트했고, 12개가 정상적으로 열렸습니다. Pitch에서 내보낸 프레젠테이션은 테스트하지 않았습니다.\n\nHacker News, GitHub, Figma Forum의 댓글을 인용했습니다. 버그 신고와 지원 요청은 등급 산정에 포함하지 않았습니다.\n\n속도 테스트에 사용한 슬라이드 1~31은 NASA의 로만 우주망원경 공개 프레젠테이션입니다. 사진을 바꿔 두 번 더 반복해 총 93장으로 만들었습니다. 추가한 사진 파일은 중복되지 않습니다. 추가된 슬라이드 12장에서는 왼쪽 메뉴의 글자가 좌우 반전되어 보입니다. 사진을 바꾼 방식 때문에 나타난 현상입니다. 세 앱 모두에서 동일하게 나타났으며 어느 앱의 결함도 아닙니다. 각 반복에 사용한 새 사진은 서로 다른 파일이었습니다. 시간을 재기 전에 각 앱에서 세 작업을 한 번씩 시간 측정 없이 실행하고, 연습으로 한 번 더 실행했습니다. 슬라이드 31장만 사용한 이전 테스트에서는 등급을 매길 수 없어 더 큰 프레젠테이션을 사용했습니다."
+      "h": "4d78a96e0455",
+      "t": "DeckCraft 그림은 Mac 앱을 보여 주며, Get을 선택하면 웹 편집기가 설치됩니다. Open Slide 그림은 Agent-Native 버전을 보여 줍니다.\n\nOpen Slide에서 PowerPoint 파일을 가져오는 방법을 찾지 못해 호환성 점수를 0점으로 매겼습니다.\n\n연간 요약을 제외하고 7월과 9월에 출시가 없었던 것을 확인한 뒤 Pitch의 개발 등급은 A에서 B로 내려갔습니다.\n\n공개 NASA PowerPoint 프레젠테이션을 Pitch for Mac 2.158.0으로 가져와 표지와 사진 슬라이드 하나를 살펴봤습니다. Pitch에서 내보낸 파일은 시험하지 않았습니다. Pitch에서는 PowerPoint 파일을 내보낼 수 있습니다. Open Slide 2.6.0 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했습니다. Open Slide의 다른 기능은 설명서와 2.6.0 소스 코드를 참고했습니다. Pitch의 기능, 제한 사항과 가격은 도움말 센터와 가격 페이지를 참고했습니다. 이 앱들에서 AI 에이전트가 만든 슬라이드는 평가하지 않았습니다. DeckCraft의 기능은 설명서와 버전 0.20.0 코드, 실시간 편집 기능을 추가할 예정인 미완성 변경 사항을 참고했습니다. PowerPoint 안내서에 공개된 PowerPoint 파일 19개를 웹 버전에서 시험했습니다. DeckCraft 웹 버전과 PowerPoint에서 표본 슬라이드를 확인한 결과 12개가 통과했습니다. Pitch에서 내보낸 프레젠테이션은 시험하지 않았습니다.\n\nHacker News, GitHub, Figma Forum, How-To Geek의 댓글을 인용했습니다. 버그 보고와 지원 요청은 등급에 포함하지 않습니다.\n\n속도 시험에서는 1~31번 슬라이드가 NASA의 Roman 망원경 공개 프레젠테이션입니다. 사진을 바꿔 두 번 반복해 총 93장으로 구성했습니다. 추가한 사진 파일은 중복되지 않습니다. 추가한 슬라이드 중 12장에서는 왼쪽 메뉴의 단어가 거울처럼 뒤집혀 보입니다. 사진을 변경한 방식 때문에 생긴 현상입니다. 세 앱에서 모두 똑같이 나타나며 어느 앱의 결함도 아닙니다. 각 반복 회차에서는 새 사진 파일을 사용했습니다. 시간을 재기 전에 각 앱에서 세 가지 작업을 시간 제한 없이 한 번 실행하고, 연습으로 한 번 더 실행했습니다. 슬라이드가 31장뿐이었던 이전 시험에서는 등급을 매기지 못해 더 큰 프레젠테이션을 사용했습니다."
     },
     "cmp:pitch:row:live-editing.note": {
       "h": "6b847f021a11",
@@ -493,8 +497,8 @@
       "t": "Open Slide는 발표자 노트가 있는 발표자 뷰를 보여 줘요. DeckCraft는 발표자 뷰를 별도 창으로 열어요. 시작 전에 오른쪽 화면으로 끌어다 놓으세요."
     },
     "cmp:pitch:row:powerpoint-import.note": {
-      "h": "fa1e403d42e0",
-      "t": "Pitch는 와이드스크린 PPTX 파일만 가져오고 부품을 잃을 수 있어요. 저희 NASA 표지는 로고와 제목을 유지했지만 큰 망원경 그림을 잃었어요. 검은 배경은 크림색이 됐어요. Open Slide 2.6.0 소스 코드에서 PowerPoint 가져오기를 찾지 못했어요. DeckCraft는 PPTX 파일을 열고 저장해요."
+      "h": "1240ed3ff7ba",
+      "t": "Pitch는 와이드스크린 PPTX 파일만 가져올 수 있고, 일부 내용이 누락될 수 있습니다. NASA 표지에서는 로고와 제목은 남았지만 큰 망원경 사진이 사라졌습니다. 검은색 배경은 크림색으로 바뀌었습니다. Open Slide의 소스 코드에서는 PowerPoint 가져오기 기능을 찾지 못했습니다. DeckCraft는 PPTX 파일을 열고 저장할 수 있습니다."
     },
     "cmp:pitch:row:tables-and-charts.note": {
       "h": "5e8b4b09b3b2",
@@ -609,26 +613,34 @@
       "t": "사람들은 끊기는 전환부터 공유 화면에 나타나는 노트까지 **발표 시간 문제**를 보고해요. 대부분은 DeckCraft 공개 이슈 목록에서 오는데 무언가 깨지면 사람들이 가는 곳이에요."
     },
     "cmp:pitch:fb[2].q[0].text": {
-      "h": "dd504ca20d23",
-      "t": "약한 노트북에서 맨날 PowerPoint 프레젠테이션을 해야 하는데 Deckcraft가 LibreOffice보다 훨씬 잘 돌아간다고 말할 수 있어요."
+      "h": "a4e787752aaf",
+      "t": "DeckCraft로 프레젠테이션 자료를 정말 쉽게 만들 수 있어서, 작동 방식을 설명할 때 사용합니다. Google Slides보다 훨씬 좋고, 저는 오히려 DeckCraft가 더 마음에 듭니다."
     },
     "cmp:pitch:fb[2].q[0].source": {
+      "h": "37daae627b58",
+      "t": "How-To Geek, 2026"
+    },
+    "cmp:pitch:fb[2].q[1].text": {
+      "h": "dd504ca20d23",
+      "t": "성능이 약한 노트북으로 파워포인트 발표를 자주 해야 하는데, Deckcraft가 LibreOffice보다 훨씬 잘 돌아갑니다."
+    },
+    "cmp:pitch:fb[2].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "cmp:pitch:fb[2].q[1].text": {
+    "cmp:pitch:fb[2].q[2].text": {
       "h": "a754251aa254",
-      "t": "DeckCraft와 CLI 스크립팅을 쉽게 만들어 준 것에 감사해요."
+      "t": "DeckCraft를 만들어 주셔서, 그리고 CLI를 쉽게 스크립트로 작성할 수 있게 해 주셔서 감사합니다."
     },
-    "cmp:pitch:fb[2].q[1].source": {
+    "cmp:pitch:fb[2].q[2].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "cmp:pitch:fb[2].q[2].text": {
+    "cmp:pitch:fb[2].q[3].text": {
       "h": "e1524ecf4c3e",
-      "t": "발표자 모드로 발표하며 슬라이드 전용 화면만 공유하면 공유 화면에 발표자 노트 창도 보여요…"
+      "t": "발표자 모드에서 슬라이드 전용 화면만 공유해도 발표자 노트 창이 공유 화면에 함께 표시됩니다…"
     },
-    "cmp:pitch:fb[2].q[2].source": {
+    "cmp:pitch:fb[2].q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },

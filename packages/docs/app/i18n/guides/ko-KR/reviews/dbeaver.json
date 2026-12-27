@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "두 앱 모두 SQL을 작성하지 않고 정렬과 필터링을 할 수 있습니다. DataGrip에서는 헤더의 화살표로 정렬하고, 셀의 Filter by 메뉴로 전체 테이블을 검색하세요. 헤더 필터는 불러온 행만 검색하며, 예시에서는 500개였습니다."
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGrip과 DBeaver는 모두 테이블, 열, 키워드를 추천합니다."
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "두 앱 모두 저장하기 전에 셀 편집에 사용될 SQL을 확인할 수 있습니다."
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGrip과 DBeaver는 모두 수동 모드를 지원합니다. 변경 사항은 커밋하거나 롤백할 때까지 열린 상태로 유지됩니다."
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGrip과 DBeaver는 모두 연결을 읽기 전용으로 설정할 수 있습니다. DBeaver는 변경할 때마다 확인을 요청하도록 설정할 수도 있습니다."
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGrip과 DBeaver는 모두 여섯 가지에 연결할 수 있습니다. DBeaver에서는 무료로 사용할 수 있습니다."
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGrip과 DBeaver는 모두 CSV를 테이블로 불러올 수 있습니다."
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGrip과 DBeaver는 모두 테이블이나 쿼리 결과를 내보낼 수 있습니다."
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGrip은 이름을 바꾸기 전에 이전 이름이 사용된 위치를 보여 줍니다. 저장된 스크립트 전체에서 별칭을 바꾸는 기능은 DBeaver에서 아직 요청 단계입니다."
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGrip과 DBeaver는 모두 테이블 간 연결을 바탕으로 조인에 해당하는 열을 작성할 수 있습니다."
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGrip과 DBeaver는 모두 테이블과 테이블 간 연결을 그림으로 보여 주며, 그 그림을 내보낼 수도 있습니다."
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGrip과 DBeaver는 모두 비용이 표시된 트리를 보여 주며, DataGrip은 다이어그램도 그릴 수 있습니다. 무료 DBeaver에서는 SQL Server와 ClickHouse를 포함한 일부 데이터베이스의 실행 계획을 볼 수 없습니다."
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "전체 테이블을 비교하려면 DBeaver Enterprise 또는 Ultimate가 필요합니다. 무료 DBeaver에서는 Compare results 모드로 열린 결과 두 개를 비교할 수 있으며, 이미 불러온 행만 사용합니다."
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGrip과 DBeaver는 모두 차이점을 보여 줍니다. DataGrip은 두 항목을 일치시키는 스크립트도 작성하지만, DBeaver에서는 Enterprise 및 Ultimate에서만 사용할 수 있습니다."
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "DBeaver에서 쿼리 결과를 차트로 보려면 유료 Lite 에디션부터 이용할 수 있습니다."
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGrip과 DBeaver는 모두 테이블이나 쿼리 결과를 Excel 파일로 저장할 수 있으며, DBeaver에서는 무료로 사용할 수 있습니다."
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGrip과 DBeaver는 모두 두 연결 간에 데이터를 복사할 수 있습니다."
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGrip과 DBeaver는 모두 SSH 터널을 통해 비공개 데이터베이스에 연결할 수 있습니다."
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGrip은 PostgreSQL과 MySQL을 지원하며, 각 데이터베이스의 자체 백업 도구를 사용합니다. DBeaver에는 지원하는 데이터베이스 목록이 따로 있습니다."
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "무료 DBeaver에서 Git을 사용하려면 확장 프로그램이 필요합니다. DataGrip에는 기본으로 포함되어 있습니다."
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "DataGrip에서 오랫동안 요청되어 온 기능입니다. DBeaver에서는 Lite 이상 에디션에 포함되어 있습니다."
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGrip과 DBeaver는 모두 플러그인을 지원합니다. DBeaver 플러그인은 Eclipse 생태계에서 가져옵니다."
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGrip에는 쿼리 예약 기능이 기본으로 없습니다. DBeaver에서는 Enterprise 및 Ultimate에서 예약 기능을 사용할 수 있습니다."
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "DataGrip의 어시스턴트는 JetBrains AI 요금제, 직접 준비한 AI 키 또는 컴퓨터에 설치된 모델이 필요한 플러그인입니다. 무료 DBeaver의 채팅은 OpenAI, GitHub Copilot 또는 Ollama를 통해 컴퓨터에 설치된 모델을 사용할 수 있습니다."
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGrip에서는 Claude Code 같은 에이전트가 작업하도록 할 수 있습니다. 무료 DBeaver에서는 로그인해야 하는 온라인 서비스인 DataDam을 통해 사용할 수 있습니다. 컴퓨터에서 직접 실행하는 기능은 유료입니다."
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaver는 Lite 이상 에디션에서 MongoDB에 연결할 수 있습니다."
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGrip은 기본 지원으로 두 가지 모두에 연결할 수 있습니다. 무료 DBeaver도 두 가지를 지원합니다."
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGrip에는 PostgreSQL 디버거가 없습니다. 무료 DBeaver에서는 확장 프로그램이 필요하며 서버에도 별도 확장 프로그램이 필요합니다."
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "DBeaver로 일상적인 쿼리를 처리할 수 있나요?"

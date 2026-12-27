@@ -312,6 +312,10 @@
       "h": "816df8a68d4a",
       "t": "GitHub, 2025"
     },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Ableton Live에서는 타임라인에서 오디오를 나누고, 자르고, 옮길 수 있습니다. Helio에서는 녹음된 오디오가 아니라 음표를 다룹니다."
+    },
     "rev:helio:note:loops": {
       "h": "39098eb5be96",
       "t": "Helio에서는 작업하는 동안 곡의 한 부분을 반복 재생할 수 있습니다."

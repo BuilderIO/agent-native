@@ -17,12 +17,12 @@
       "t": "Notations 도구 아래에 노트와 태블러처가 보이는 기타 두 대 악보가 열린 Sibelius Ultimate"
     },
     "alt:sibelius:orig.slides[0].caption": {
-      "h": "7d42e899bc6f",
-      "t": "유료 Ultimate 버전. Sibelius는 이 가이드와 무관한 Avid의 상표입니다."
+      "h": "3a0dd86b3da5",
+      "t": "표준 기보법과 타블러처로 기타 두 대의 악보를 보여 주는 유료 Ultimate 버전."
     },
     "alt:sibelius:orig.rev.intro": {
-      "h": "eb94e297bcf9",
-      "t": "콘서트 날 아침 지휘자가 변경을 원하면 악보에서 바꾸고 영향받는 파트를 확인할 수 있습니다. Sibelius Ultimate는 그 파트를 가장 잘 제어합니다."
+      "h": "3c3908fe3260",
+      "t": "**악보에서 음표를 바꾸면 연결된 모든 파트가 업데이트됩니다.** Sibelius Ultimate에서는 각 파트의 모양을 가장 세밀하게 조정할 수 있습니다."
     },
     "alt:sibelius:orig.rev.good[0]": {
       "h": "30e85dfebe65",
@@ -101,16 +101,16 @@
       "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "390057f5b54a",
-      "t": "MuseScore Studio는 교사, 편곡자, 지역 단체에 잘 맞습니다. 누구나 비용을 내지 않고 악보를 열 수 있기 때문입니다. 악보를 한 번 작성하면 각 연주자가 연결된 파트를 사용할 수 있습니다."
+      "h": "dd5fd3f30c9e",
+      "t": "**MuseScore Studio는 교사, 편곡자, 지역 단체에 잘 맞습니다.** 누구나 비용을 내지 않고 악보를 열 수 있기 때문입니다. 한 번 작성하면 연주자마다 연결된 파트를 받을 수 있습니다."
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
       "h": "6c8198835648",
       "t": "**악보를 바꾸면 파트에도 반영됩니다.** 연주자별 파트는 전체 악보와 연결된 별도 탭에서 열립니다. 현악 사중주라면 첼로 파트로 바로 전환해 해당 연주자가 보게 될 내용을 확인할 수 있습니다."
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
-      "h": "a82f60b7ffb4",
-      "t": "**파트를 한 번에 나눠 줄 수 있습니다.** MuseScore 핸드북은 구독 없이 각 파트를 별도 PDF로 내보내는 법을 설명합니다."
+      "h": "8bcb18d9850c",
+      "t": "**파트를 한 번에 배포할 수 있습니다.** MuseScore Studio 문서에 따르면 구독 없이 각 파트를 별도의 PDF로 내보낼 수 있습니다."
     },
     "alt:sibelius:app:musescore.rev.good[2]": {
       "h": "d80dfbc5b62c",
@@ -181,8 +181,8 @@
       "t": "왼쪽에 Frescobaldi에서 LilyPond 텍스트로 쓴 Chopin의 C minor Prelude가 있고 오른쪽에 완성된 한 페이지 피아노 악보가 있습니다"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "13d7e9e125bd",
-      "t": "LilyPond는 텍스트로 작업하는 것을 좋아하고 같은 곡을 여러 번 수정할 사람에게 잘 맞습니다. 음표를 글자와 단어로 입력하면 LilyPond가 인쇄용 악보로 만듭니다."
+      "h": "08becc960840",
+      "t": "**LilyPond는 텍스트로 작업하는 것을 좋아하고 같은 곡을 여러 번 수정할 사람에게 적합합니다.** 음표를 글자와 단어로 작성하면 LilyPond가 인쇄용 악보로 바꿔 줍니다."
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
       "h": "3db2b2645f14",
@@ -253,8 +253,8 @@
       "t": "MuseScore Studio MusicXML 가이드"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "cdb946a8e75c",
-      "t": "유료 Sibelius 버전이 끝나기 전에 MusicXML과 PDF 참고본을 내보내고 실제 악보 하나로 먼저 테스트하세요."
+      "h": "92ee93fa58a1",
+      "t": "유료 Sibelius 버전이 끝나기 전에 **MusicXML과 참고용 PDF를 내보내고**, 실제 악보 하나로 먼저 시험해 보세요."
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -277,8 +277,8 @@
       "t": "Ultimate에서 완전한 파트 제어"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "763b526cf7c1",
-      "t": "First는 MusicXML을 내보내지 못하고 Artist와 Ultimate는 가능합니다. Avid 자체 페이지들은 무료 버전이 파트를 편집할 수 있는지에 대해 서로 다릅니다."
+      "h": "da601b1f4784",
+      "t": "**First는 MusicXML을 내보낼 수 없습니다.** Artist와 Ultimate에서는 가능합니다. Avid 공식 페이지끼리도 무료 버전에서 파트를 편집할 수 있는지 설명이 서로 다릅니다."
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -364,9 +364,13 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio에서 겹쳐 표시된 sempre와 pp 표기"
     },
+    "cmp:sibelius:gridIntro": {
+      "h": "1a41b1d10985",
+      "t": "**세 가지 앱 모두 기본 악보 표기, 연결된 파트, PDF 내보내기를 지원합니다.** 다만 Sibelius는 유료 에디션에서만 PDF, 오디오, MIDI, MusicXML 내보내기를 지원합니다.\n\nMuseScore Studio와 LilyPond는 무료로 오선보 수 제한을 없애며, 두 앱 모두 Sibelius 파일을 바로 열 수 없습니다."
+    },
     "cmp:sibelius:takeaway": {
-      "h": "12f9aa221094",
-      "t": "**가르치거나 학교 또는 지역 단체를 위해 편곡하거나, 오선이 8개 넘는 곡을 쓰면서** 비용을 내고 싶지 않다면 MuseScore Studio를 선택하세요. 새 곡을 시작하는 것이 가장 쉽습니다.\n\n음악을 텍스트로 입력하고, 한 파일을 여러 번 수정하며, 인쇄 악보와 파트의 모양을 가장 중요하게 생각한다면 Frescobaldi와 LilyPond를 선택하세요. Sibelius에서 음표를 클릭해 입력하는 방식과는 완전히 다르며, 비슷한 프로그램은 아닙니다.\n\n옮긴 악보 대부분을 손봐야 했으므로 기존 악보보다 새 악보에 더 잘 맞습니다.\n\n출판사나 사보 담당자, 연주 단체에서 Sibelius 파일을 요구하거나 파트가 이미 승인되어 연습 중이라면 Sibelius를 계속 사용하세요. 두 무료 앱 모두 Sibelius 파일을 열 수 없습니다.\n\n오래된 악보가 많이 있다면 한동안 Sibelius를 유지하세요. 유료 에디션을 사용할 수 있을 때 각 악보를 MusicXML로 내보내고, 사용 중인 에디션에서 가능하다면 PDF로도 내보내세요."
+      "h": "172d21387b20",
+      "t": "**비용을 들이지 않고 오선보를 8개 넘게 사용하거나, 가르치거나, 학교 또는 지역 단체를 위해 편곡하거나, 작곡하려면 MuseScore Studio를 선택하세요.** 새 곡을 시작하기에 가장 쉬운 방법입니다.\n\n**음악을 텍스트로 입력하는 방식이 괜찮고 인쇄된 악보를 가장 중요하게 생각한다면 Frescobaldi와 함께 LilyPond를 선택하세요.** 기존 악보보다는 새 악보에 더 잘 맞습니다. 옮겨 본 악보 대부분은 손질이 필요했습니다.\n\n**출판사, 사보 담당자 또는 연주 단체가 Sibelius 파일을 기대하거나, 이미 리허설 중인 파트가 있다면 Sibelius를 계속 사용하세요.** 두 무료 앱 모두 Sibelius 파일을 열 수 없습니다.\n\n유료 에디션을 사용할 수 있을 때 기존 악보를 MusicXML로 내보낼 수 있도록 Sibelius를 충분히 오래 유지하고, 에디션에서 지원한다면 PDF도 저장하세요."
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -433,20 +437,20 @@
       "t": "Sibelius First에서는 오선보가 최대 여덟 단인 악보를 편집할 수 있습니다. MuseScore Studio와 LilyPond에는 이런 제한이 없습니다."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**Finale에서 수년 일한 뒤 한 음악가는 Sibelius가 더 쓰기 쉽다고 했습니다.**"
+      "h": "ac21dc75a8df",
+      "t": "**작곡가들은 대대적인 수정 작업을 잘 처리하는 점을 높이 평가합니다.** 한 작곡가는 리허설 중인 뮤지컬 네 편에 사용했고, 다른 작곡가는 Finale보다 사용하기 쉽다고 했습니다."
     },
     "cmp:sibelius:fb[0].miss": {
       "h": "e0fcea4e6131",
       "t": "**악보 옮기기는 어려울 수 있습니다.** 한 음악가는 Sibelius와 MuseScore 사이 양방향 MusicXML 교환에 어려움이 있었다고 보고했습니다."
     },
     "cmp:sibelius:fb[0].q[0].text": {
-      "h": "c9cdbcfa8b2c",
-      "t": "Sibelius가 훨씬 더 쓰기 쉽다고 느꼈습니다"
+      "h": "3a1c2e3948c8",
+      "t": "그 빡빡한 리허설 일정 동안 Sibelius를 정말 편하게 사용했습니다."
     },
     "cmp:sibelius:fb[0].q[0].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News, 2024, Finale를 수년 쓴 뒤"
+      "h": "dc94b2db56bc",
+      "t": "네 편의 뮤지컬에 관해 Conrad Askland, 2021년"
     },
     "cmp:sibelius:fb[0].q[1].text": {
       "h": "cd3bb0203a23",

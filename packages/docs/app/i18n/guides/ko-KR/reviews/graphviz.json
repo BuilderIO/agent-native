@@ -480,6 +480,14 @@
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
     },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "OmniGraffle에서는 도형을 옮겨도 선이 도형에 붙어 있습니다. Graphviz Online에서는 연결 관계를 입력해야 하며 도형을 드래그할 수 없습니다."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "두 앱은 같은 레이아웃 엔진을 사용합니다. OmniGraffle에서는 결과를 직접 조정할 수도 있습니다."
+    },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
       "t": "Graphviz Online은 DOT를 읽습니다. OmniGraffle은 DOT 파일을 열 수 있지만 언어의 일부만 이해합니다."

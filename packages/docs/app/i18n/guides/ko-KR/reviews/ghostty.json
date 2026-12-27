@@ -436,6 +436,58 @@
       "h": "f0c017bbe9f0",
       "t": "Ghostty 1.4의 새로운 기능"
     },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "Ghostty에서 Fish 4.1 이상 또는 Nushell 0.111 이상을 사용하면 클릭만으로 커서가 이동합니다. 다른 셸에서는 Ghostty의 셸 통합 기능에 따라 달라집니다."
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp는 입력하는 동안 명령어를 제안하고 자동 완성합니다. Ghostty 자체에는 이 기능이 없지만, Fish 같은 셸은 두 터미널 모두에서 명령어를 제안할 수 있습니다."
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp는 각 명령어와 출력을 하나의 블록으로 묶어 필터링하거나 공유할 수 있습니다. Ghostty에서는 명령어 하나의 출력만 선택할 수 있습니다. 필터링하거나 공유할 블록은 없습니다."
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp에서는 블록 안의 내용도 검색할 수 있습니다. Ghostty에는 내장 출력 검색 기능이 있습니다."
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp와 Ghostty에서는 창을 가로나 세로로 분할할 수 있습니다."
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Warp의 에이전트는 영어로 요청을 입력하면 명령어로 바꿔 줍니다. Ghostty에서는 Mac에서만 Suggest commands 모드로 이 기능을 사용할 수 있습니다."
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp와 Ghostty에는 명령 팔레트가 있습니다."
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "Ghostty에서는 설정 파일에서 이 기능을 켭니다."
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp는 bash, zsh, fish, PowerShell을 실행하며 다른 셸을 사용하면 이 중 하나로 전환합니다. Ghostty는 바로 사용 중인 셸을 엽니다."
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "대신 Ghostty에서는 출력을 파일로 저장할 수 있습니다."
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty에서는 이 기능을 quick terminal이라고 합니다. 단축키는 직접 정할 수 있으며, GNOME 또는 X11을 사용하는 Linux에서는 작동하지 않습니다. Warp의 기능도 일부 Linux 데스크톱에서는 제한됩니다."
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Ghostty 개발팀이 Windows 버전 개발 계획을 취소했습니다."
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp와 Ghostty는 Mac 및 Linux 버전을 제공합니다."
+    },
     "orig:warp:plans": {
       "h": "3780f1b84c94",
       "t": "Warp 터미널은 무료예요. AI 사용이 포함된 Build 요금제는 월 $20이며, 연간 결제하면 월 $18이에요. 2026년 12월 확인."

@@ -177,16 +177,16 @@
       "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. Get을 선택하면 웹 편집기가 설치됩니다. 여기서는 Word 파일을 저장할 수 있었지만 PDF로 내보낼 수는 없었습니다."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "cd1e2a6a2817",
-      "t": "**돈 내지 않고 Word 페이지 도구를 받아요.** 문서에는 번호 붙은 캡션, 그림 목록, 어느 숫자부터든 다시 시작할 수 있는 조항이 꼽혀 있어요. 사람들이 Docs를 떠나는 마무리 작업 종류가 그거예요."
+      "h": "1658fbc91e03",
+      "t": "**그림과 조항에 번호를 자동으로 매길 수 있습니다.** WordCraft는 번호가 매겨진 캡션을 바탕으로 그림 목록을 만들고, 원하는 번호부터 조항 번호를 다시 매길 수 있습니다."
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "t": "**혼자 초안을 검토할 수 있어요.** WordCraft는 추적 편집을 다른 색으로 보여 주고 댓글을 여백에 둬요. 편집 라운드마다 별도 사본을 저장하세요."
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "ee40d36bf1ba",
-      "t": "**참고 문헌 목록을 만들 수 있어요.** WordCraft 문서에는 APA와 MLA를 포함한 인용 스타일이 꼽혀 있어요. Zotero 라이브러리 쓰는 법도 설명해요."
+      "h": "f583e7567ff5",
+      "t": "**Zotero 라이브러리에서 참고 문헌 목록을 만들 수 있습니다.** WordCraft에는 APA와 MLA를 비롯한 인용 스타일이 있습니다."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -601,8 +601,8 @@
       "t": "각각 수락 또는 거부"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "c702ae7f19ae",
-      "t": "웹 버전에서는 짧은 문서를 .docx로 저장할 수 있었지만, 같은 문서를 PDF로 내보내려 하자 **아무런 반응이 없었습니다**."
+      "h": "d24b92a753da",
+      "t": "웹 편집기에서 짧은 문서를 .docx로 저장했지만, **PDF 내보내기에서 파일이 생성되지 않았습니다**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

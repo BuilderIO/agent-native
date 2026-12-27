@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "PdfCraft 명령줄 도구는 일반적인 세 가지 양식에서 답변을 유지했습니다. 일부 정부 기관에서 사용하는 오래된 양식 유형은 제한적으로 지원합니다. Acrobat Pro에서는 양식의 텍스트, 체크박스, 목록 선택 항목을 저장하고 다시 열어도 편집할 수 있었습니다."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "PdfCraft 명령줄 도구로 단어를 바꾸자 한 페이지에서 글머리 기호와 들여쓰기가 밀렸습니다. 서명된 파일은 편집할 수 없었습니다. 개발팀은 텍스트 편집에 제한이 있다고 안내합니다. Acrobat Pro에서는 한 단어를 바꾼 뒤 다시 열어도 줄바꿈이 그대로였습니다. 열, 표, 스캔 문서는 테스트하지 않았습니다."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "PdfCraft 명령줄 도구로 추가한 메모와 강조 표시가 다른 PDF 리더에서도 나타났습니다."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft는 저장할 때 페이지 변경 사항을 적용합니다. 웹 편집기에서는 사본을 다운로드합니다. 파일 이름을 새로 지정하지 않으면 명령줄 도구가 원본 파일을 덮어씁니다."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "PdfCraft 명령줄 도구는 각 파일에 자체 책갈피를 추가하고 원래 책갈피를 아래에 유지했습니다."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft에서는 컴퓨터에 있는 PDF 한 개 또는 선택한 여러 PDF를 읽을 수 있습니다."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "PdfCraft에서 내보낸 뒤에는 Word에서 레이아웃을 다듬어야 할 수 있습니다. Acrobat Pro에서 단순한 2페이지 문서 하나를 내보냈을 때 텍스트는 편집할 수 있었고 줄바꿈과 번호 목록도 유지됐습니다. 굵은 제목은 자동 페이지 번호와 함께 페이지 머리글로 이동했습니다. 문서에는 열, 표, 그림, 스캔본이 없었습니다."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "먼저 별도 앱에서 스캔한 다음 PDF를 PdfCraft에서 여세요."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat은 확신이 없는 단어를 표시합니다. PdfCraft는 무료 텍스트 판독기인 Tesseract를 설치한 경우에만 해당 단어를 강조 표시합니다."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft는 두 버전을 나란히 보여 주지만 이미지, 댓글, 서식 변경 사항을 한데 묶어 표시합니다."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "PdfCraft에 내장된 판독기는 악센트 문자를 놓치므로 José 같은 이름은 확인해 보세요. 무료 텍스트 판독기인 Tesseract를 설치하면 더 많은 언어를 사용할 수 있습니다."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "스캔 문서, 사진, 민감한 정보에는 PdfCraft를 사용하지 마세요. 화면에 보이던 단어는 사라졌지만, Mac 앱이 그 뒤에 있던 사진도 삭제했습니다. 명령줄 도구에서는 숨겨진 그림 설명에 단어가 남았습니다. Acrobat은 사진을 보존했습니다. 정리 기능을 켜면 숨겨진 단어는 삭제되지만 대부분의 페이지가 선택 가능한 텍스트가 없는 이미지로 바뀌었습니다. 정리 기능을 끄면 숨겨진 단어가 남았습니다."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft는 서명한 시점을 확인하기 위해 타임스탬프 서버에 요청할 수 없습니다."
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "PdfCraft는 Mac에서 명령줄을 통해 입력식 서명과 인증서 서명을 지원합니다. 제작사는 직접 그린 서명도 지원한다고 안내합니다."

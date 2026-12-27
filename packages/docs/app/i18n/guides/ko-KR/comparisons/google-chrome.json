@@ -5,8 +5,8 @@
       "t": "Chrome은 익숙하고 Google 계정과 연동됩니다. **중요한 데이터를 잃지 않고 Brave나 Zen으로 일상적인 웹 탐색을 할 수 있을까요?**"
     },
     "alt:google-chrome:overview": {
-      "h": "cd0984bc7464",
-      "t": "Brave는 Chrome과 같은 확장 프로그램 스토어를 사용하며, 처음부터 서드파티 광고를 차단합니다. **Zen은 프로젝트마다 별도의 공간을 제공하지만 Firefox 부가 기능이 필요합니다**."
+      "h": "4840743324a1",
+      "t": "Brave는 Chrome과 같은 확장 프로그램 스토어를 사용하고, 처음부터 타사 광고를 차단한다고 합니다. **Zen은 프로젝트마다 별도의 공간을 제공하지만 Firefox 추가 기능이 필요합니다.**"
     },
     "alt:google-chrome:orig.intro": {
       "h": "95a404547daa",
@@ -25,8 +25,8 @@
       "t": "위쪽에 탭 다섯 개가 있고 그중 셋이 파란 Winter trip 탭 그룹에 있으며 해안 등대 사진과 함께 가상 Larkhollow Journal 기사를 보여 주는 Google Chrome 화면"
     },
     "alt:google-chrome:orig.rev.intro": {
-      "h": "736ec854e8dd",
-      "t": "새 컴퓨터에 로그인하면 Google에 저장한 북마크와 비밀번호를 되찾을 수 있습니다. 수년 동안 Chrome을 썼다면 떠나는 것은 브라우저보다 그게 당신을 위해 기억하는 모든 것에 관한 일입니다."
+      "h": "8faca5ee22f0",
+      "t": "새 컴퓨터에서 로그인하면 Google에 저장한 북마크와 비밀번호를 다시 가져올 수 있습니다. Chrome을 오랫동안 사용했다면, **브라우저를 떠나는 일은 브라우저 자체보다 나를 위해 기억해 둔 모든 것을 떠나는 일에 가깝습니다**."
     },
     "alt:google-chrome:orig.rev.good[0]": {
       "h": "99f2bb2120f5",
@@ -93,8 +93,8 @@
       "t": "uBlock Origin Lite가 원본만큼 좋나요?"
     },
     "alt:google-chrome:orig.rev.qa[0].a": {
-      "h": "12c40170988b",
-      "t": "Lite도 광고를 차단합니다. Brave 비교는 Chrome이 Lite 같은 확장이 쓸 수 있는 차단 규칙 수를 제한한다고 가리킵니다. Lite로도 광고가 들어온다면 원본을 실행하는 브라우저를 시험해 보세요."
+      "h": "27b184bac739",
+      "t": "**Lite도 광고를 차단하지만 Chrome은 사용할 수 있는 차단 규칙 수를 제한합니다.** 광고가 계속 표시되면 원래 차단 규칙을 그대로 실행하는 브라우저를 사용해 보세요."
     },
     "alt:google-chrome:orig.rev.qa[0].sources[0]": {
       "h": "84c2c546dfb6",
@@ -109,8 +109,8 @@
       "t": "Google 계정 없이 Chrome을 쓸 수 있나요?"
     },
     "alt:google-chrome:orig.rev.qa[1].a": {
-      "h": "f8d5af44817f",
-      "t": "네. 그러면 북마크와 비밀번호는 그 컴퓨터 하나에 머물러 휴대폰이나 다음 노트북에 나타나지 않습니다."
+      "h": "57b34f91a09e",
+      "t": "**네, 하지만 북마크와 비밀번호는 해당 컴퓨터에만 저장됩니다.** 휴대폰이나 다음 노트북에는 표시되지 않습니다."
     },
     "alt:google-chrome:orig.rev.qa[1].sources[0]": {
       "h": "b9bdeebef2fb",
@@ -121,16 +121,16 @@
       "t": "Chrome이 동기화하는 것을 Google이 읽지 못하게 막을 수 있나요?"
     },
     "alt:google-chrome:orig.rev.qa[2].a": {
-      "h": "6ebe5897fcdd",
-      "t": "네, 대부분에 대해서는 가능합니다. Chrome 동기화 설정에 암호문구를 더하면 Google은 읽을 수 없이 데이터를 저장합니다. Google Wallet의 결제 방법과 주소는 다루지 않습니다. 기기마다 암호문구가 필요하고, Google 웹사이트에서 비밀번호를 더는 찾아볼 수 없습니다."
+      "h": "e9c5d3d53a44",
+      "t": "**네, 대부분의 데이터에 적용됩니다.** Chrome 동기화 설정에서 암호를 추가하면 Google도 데이터를 읽을 수 없는 상태로 저장합니다. Google Wallet의 결제 수단과 주소는 포함되지 않습니다. 각 기기에서 암호를 입력해야 하며, 더 이상 Google 웹사이트에서 비밀번호를 조회할 수 없습니다."
     },
     "alt:google-chrome:orig.rev.qa[2].sources[0]": {
       "h": "c16a62a15a1a",
       "t": "동기화 암호문구에 대한 Google 안내"
     },
     "alt:google-chrome:app:brave.intro": {
-      "h": "4f3008f7a11a",
-      "t": "Brave는 가이드에 따르면 기본으로 타사 광고를 차단하고 Chrome 웹 스토어에서 확장을 설치하게 합니다."
+      "h": "d1e5ef2d2bad",
+      "t": "Brave에 따르면 Shields는 타사 광고를 기본적으로 차단하며 Chrome 웹 스토어의 확장 프로그램을 설치할 수 있습니다."
     },
     "alt:google-chrome:app:brave.good": {
       "h": "3640c60a4ecd",
@@ -161,8 +161,8 @@
       "t": "로컬 Larkhollow Journal 페이지 위에 Shields 고급 옵션이 열려 있고 트래커와 광고, HTTPS 업그레이드, 스크립트, 핑거프린팅, 타사 쿠키 컨트롤을 보여 주는 Brave 화면"
     },
     "alt:google-chrome:app:brave.rev.intro": {
-      "h": "2101f5da11cc",
-      "t": "하루 일을 Chrome 확장 중심으로 만들었다면 Brave로 같은 스토어를 계속 쓸 수 있습니다. 더 큰 변화는 휴대폰에 손이 갈 때 옵니다. Google 계정은 Brave에서 연 탭을 가져오지 않습니다."
+      "h": "8cfad36d2982",
+      "t": "**Chrome 확장 프로그램을 중심으로 업무 환경을 꾸려 왔다면 Brave에서도 같은 스토어를 계속 사용할 수 있습니다.** 휴대폰을 사용할 때는 달라지는 점이 큽니다. Google 계정으로는 Brave에서 연 탭을 가져올 수 없습니다."
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
       "h": "b9dd59ad6b1a",
@@ -225,8 +225,8 @@
       "t": "Brave가 YouTube 광고를 차단하나요?"
     },
     "alt:google-chrome:app:brave.rev.qa[0].a": {
-      "h": "fcd018b887a2",
-      "t": "사람들은 결과가 엇갈린다고 보고합니다. 사람 한 사람은 수년 동안 YouTube 광고를 보지 못했습니다. 다른 한 사람은 하루 이틀 광고가 들어오는 것을 봤고, 셋째는 영상 시작까지 몇 초를 기다려야 했습니다."
+      "h": "404454b41965",
+      "t": "**사용자들의 경험은 엇갈립니다.** 한 사용자는 몇 년 동안 YouTube 광고를 한 번도 보지 않았다고 합니다. 다른 사용자는 하루 이틀 동안 광고가 차단되지 않았고, 또 다른 사용자는 동영상이 재생되기까지 몇 초를 기다려야 했습니다."
     },
     "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
       "h": "d03373aeabcc",
@@ -249,8 +249,8 @@
       "t": "암호화폐를 무시하고 Brave를 쓸 수 있나요?"
     },
     "alt:google-chrome:app:brave.rev.qa[1].a": {
-      "h": "f4dbd756d14b",
-      "t": "네. 지갑과 보상 프로그램은 켜기 전에는 아무것도 하지 않습니다. 수년간 Brave를 쓴 한 사람은 암호화폐 거래를 한 번도 하지 않았고 기능이 방해되지 않는다고 말합니다."
+      "h": "399c248e6a0e",
+      "t": "**네. 지갑과 리워드 프로그램은 직접 켜기 전까지 작동하지 않습니다.** Brave를 몇 년간 사용한 한 사용자는 암호화폐 거래를 한 적이 없고, 이 기능들이 사용에 방해가 되지 않는다고 합니다."
     },
     "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
       "h": "199eda0d8bcc",
@@ -265,16 +265,16 @@
       "t": "오랜 사용자"
     },
     "alt:google-chrome:app:zen.intro": {
-      "h": "128625f8df2f",
-      "t": "Zen은 사이드바에서 프로젝트별로 탭을 정리하지만 Chrome 확장 Firefox 버전이 필요합니다."
+      "h": "602aa5e9df87",
+      "t": "**Zen은 사이드바에서 탭을 프로젝트별로 정리합니다.** 하지만 Chrome 확장 프로그램의 Firefox 버전을 사용해야 합니다."
     },
     "alt:google-chrome:app:zen.good": {
       "h": "757960e1b2a1",
       "t": "**프로젝트마다 자체 탭 집합이 있습니다.** 창 하나에 페이지 최대 네 개를 두거나 자리를 잃지 않고 링크를 엿볼 수 있습니다."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "28e498a0c887",
-      "t": "**확장과 스트리밍 사이트를 먼저 확인하세요.** Zen은 Firefox 애드온이 필요하고 휴대폰 앱이 없습니다. 스트리밍 사이트는 저희가 검토한 버전 1.27.1b에서 문제를 겪었습니다. Zen은 1.28b에서 고쳤다고 말합니다."
+      "h": "098ab001d359",
+      "t": "**먼저 확장 프로그램과 스트리밍 사이트를 확인하세요.** Zen에는 Firefox 추가 기능이 필요하고 휴대폰 앱이 없습니다. 검토한 릴리스에서는 스트리밍에 문제가 있었습니다. Zen은 버전 1.28b에서 보호된 동영상 문제가 해결된다고 합니다."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -297,8 +297,8 @@
       "t": "왼쪽 사이드바에 탭이 있는 Zen의 가상 Harbor Home 페이지. 페이지가 번호 붙은 노트를 지나 아래로 스크롤하고 멈춘 뒤 위로 돌아갑니다."
     },
     "alt:google-chrome:app:zen.rev.intro": {
-      "h": "8975e4f1aa53",
-      "t": "Zen은 탭을 사이드바에 두고 프로젝트마다 자체 작업공간을 줍니다. 작은 탭 행을 뒤지지 않고 일에서 집으로 전환할 수 있지만 의존하는 확장 Firefox 버전이 필요합니다."
+      "h": "6180040cb71b",
+      "t": "**Zen은 탭을 사이드바에 표시하고 프로젝트마다 별도의 작업 공간을 제공합니다.** 작은 탭들이 늘어선 곳을 뒤지지 않고 업무와 개인 작업 사이를 전환할 수 있지만, 자주 쓰는 확장 프로그램의 Firefox 버전이 필요합니다."
     },
     "alt:google-chrome:app:zen.rev.good[0]": {
       "h": "5ea761eeff76",
@@ -345,8 +345,8 @@
       "t": "Zen에서 Google 계정 둘에 로그인한 채 있을 수 있나요?"
     },
     "alt:google-chrome:app:zen.rev.qa[0].a": {
-      "h": "e6c07ba1dbac",
-      "t": "네. Zen 가이드에서는 각 계정을 자체 컨테이너에 넣고 각 작업공간에 컨테이너를 지정하라고 말합니다. 공간은 여전히 기록과 확장을 공유합니다."
+      "h": "85ff4d62ffb9",
+      "t": "**네.** Zen에서는 계정마다 별도의 컨테이너를 만들고 각 작업 공간에 컨테이너를 지정할 수 있다고 합니다. 다만 공간끼리 방문 기록과 확장 프로그램을 공유합니다."
     },
     "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
       "h": "e3894d4d4404",
@@ -357,8 +357,8 @@
       "t": "Zen이 휴대폰과 북마크와 비밀번호를 공유할 수 있나요?"
     },
     "alt:google-chrome:app:zen.rev.qa[1].a": {
-      "h": "b638835f6bd0",
-      "t": "네, Firefox를 통해서입니다. Zen과 휴대폰 Firefox에서 같은 Mozilla 계정에 로그인해 북마크, 비밀번호, 기록을 공유하세요."
+      "h": "76b92be3d53d",
+      "t": "**Firefox를 통해 가능합니다.** Zen과 휴대폰의 Firefox에서 같은 Mozilla 계정으로 로그인하면 북마크, 비밀번호, 방문 기록을 공유할 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
       "h": "ae0810ba8b9b",
@@ -369,8 +369,8 @@
       "t": "Zen 보안 업데이트는 어디서 오나요?"
     },
     "alt:google-chrome:app:zen.rev.qa[2].a": {
-      "h": "c9b01d65ffc7",
-      "t": "Zen 릴리스 노트는 Firefox에서 가져오는 보안 수정을 나열합니다. Zen을 최신 상태로 유지해 그 수정을 받으세요."
+      "h": "83e3fdf74b22",
+      "t": "**Zen은 Firefox의 보안 수정 사항을 적용합니다.** 해당 수정 사항을 받으려면 Zen을 최신 상태로 유지하세요."
     },
     "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
       "h": "57fe51d8efe8",
@@ -381,12 +381,12 @@
       "t": "Zen 릴리스 노트"
     },
     "alt:google-chrome:app:firefox.intro": {
-      "h": "ce7aec175141",
-      "t": "Firefox는 Chrome 엔진을 기반으로 하지 않는 무료 오픈 소스 브라우저입니다. Chrome 웹 스토어가 아닌 자체 부가 기능을 사용합니다."
+      "h": "caaedaa06592",
+      "t": "**Firefox는 Chrome 엔진을 기반으로 하지 않는 무료 오픈 소스 브라우저입니다.** Chrome 웹 스토어가 아닌 자체 추가 기능을 사용합니다."
     },
     "alt:google-chrome:app:firefox.rev.intro": {
-      "h": "0ab55c331ac0",
-      "t": "Firefox는 Chrome 엔진을 공유하지 않는 주요 대안입니다. 확장은 Mozilla 자체 애드온 모음에서 오니 이동은 쓰는 것의 Firefox 버전을 찾는 일입니다."
+      "h": "a5ff5e24741f",
+      "t": "**Firefox는 Chrome 엔진을 공유하지 않는 주요 대안입니다.** 확장 프로그램은 Mozilla의 자체 추가 기능 모음에서 제공되므로, 사용 중인 확장 프로그램의 Firefox 버전을 찾아야 합니다."
     },
     "alt:google-chrome:app:firefox.rev.good[0]": {
       "h": "4aa1a7b218d4",
@@ -449,12 +449,12 @@
       "t": "비밀번호 내보내기 Google 단계"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b23301611823",
-      "t": "Brave, Zen, Firefox는 Chrome 북마크를 가져오니 확장와 비밀번호를 먼저 확인하세요."
+      "h": "b0e74f03dda3",
+      "t": "**Brave, Zen, Firefox는 Chrome 북마크를 가져옵니다.** 먼저 확장 프로그램과 비밀번호를 확인하세요."
     },
     "alt:google-chrome:compat.table.caption": {
-      "h": "4e09510c0641",
-      "t": "이 답변은 만든 쪽 웹사이트와 릴리스 노트에서 왔습니다."
+      "h": "08c088797943",
+      "t": "Zen에서 열린 탭은 확인하지 못했습니다."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",

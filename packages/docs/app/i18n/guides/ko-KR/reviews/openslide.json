@@ -328,6 +328,22 @@
       "h": "059b5760536b",
       "t": "GitHub, 2026, 전환 효과와 애니메이션 관련"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "PowerPoint for Mac에서 그림과 숫자가 바뀌면 업데이트되는 차트를 추가했습니다. Open Slide의 터미널 버전은 그림을 추가할 수 있지만, Agent-Native 버전에서는 그림 삽입 기능이 꺼져 있습니다. 차트를 추가하려면 코드를 사용해야 합니다."
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint의 테마와 슬라이드 마스터는 색상, 글꼴, 레이아웃을 설정합니다. Open Slide의 터미널 버전에서는 에이전트가 이름이 지정된 테마의 글꼴과 색상을 프레젠테이션 전체에 적용할 수 있습니다."
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint에서는 도형 안에 입력하고 정렬과 순서를 조정할 수 있습니다. Open Slide에서는 사각형, 둥근 사각형, 타원, 선을 정렬하고 겹쳐 놓을 수 있습니다. 도형 안에 입력할 수 있는지는 확인하지 못했습니다."
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint에서는 편집 가능한 표를 삽입할 수 있습니다. Open Slide에는 표 추가 버튼이 없지만, 직접 또는 코딩 에이전트를 사용해 슬라이드 코드에 표를 작성할 수 있습니다."
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "t": "Open Slide 코드에서 PowerPoint 가져오기 기능은 찾지 못했지만, 릴리스 노트에는 편집 가능한 PowerPoint 내보내기 기능이 소개되어 있습니다."
