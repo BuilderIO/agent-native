@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "O Zen cobre espaços, pastas, exibição dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** O vídeo protegido não reproduzia na versão que analisamos, embora o Zen diga que uma versão posterior corrige isso. Não testamos a correção."
+      "h": "eec65e588259",
+      "t": "O Zen cobre espaços, pastas, visualização dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Experimente o Zen se quiser de volta a barra lateral do Arc.**\n\nO vídeo protegido não reproduziu no Mac nem no Windows na versão que analisamos; o Zen afirma que uma versão posterior corrige isso, mas não testamos a correção. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe quiser o mesmo navegador no celular e no computador, experimente o Brave."
+      "h": "413395308031",
+      "t": "**Teste o Zen se você quer sua barra lateral do Arc de volta.**\n\nDois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix. Mantenha um segundo navegador se você precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, teste o Brave em vez disso."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**O vídeo protegido não reproduziu na versão que analisamos.** Netflix, Disney+, Prime Video e o player web do Spotify falharam no Mac e no Windows. O Zen afirma que uma versão posterior corrige o vídeo protegido, mas não testamos a correção."
+      "h": "63c1955feac2",
+      "t": "**O vídeo protegido não foi reproduzido na versão que revisamos.** A Netflix, o Disney+, o Prime Video e o player web do Spotify falharam no Mac e no Windows. Dois vídeos públicos do Widevine foram reproduzidos no 1.28b em um Mac. Não testamos esses serviços nessa versão."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "Última atualização em dezembro de 2026. Esta análise aborda o Zen 1.27.1b para Mac."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "Consultamos a documentação e as notas de versão do Zen sobre acessos e streaming. Lemos o código para verificar o que ele importa do Arc e como oferece o uBlock Origin durante a configuração."
+      "h": "51b512f47b70",
+      "t": "Usamos a documentação do Zen para logins e streaming no 1.27.1b. Em 27 de dezembro, reproduzimos vídeos públicos do Widevine do Shaka Player e da Bitmovin no Zen 1.28b em um Mac. Não fizemos login em nenhum serviço de streaming. Lemos o código dele para verificar o que ele importa do Arc e como oferece o uBlock Origin durante a configuração."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -253,12 +253,12 @@
       "t": "Ele reproduz Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "f0df19cfb462",
-      "t": "**O Netflix não tocou no Mac nem no Windows na versão que revisamos.**"
+      "h": "5a3ace4cf4dd",
+      "t": "**A Netflix ainda não foi confirmada no Zen 1.28b.** O Zen informou que o vídeo protegido não funcionava no Mac nem no Windows no 1.27.1b, a versão que revisamos."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "f7b2de51033c",
-      "t": "O Zen diz que uma versão posterior corrige o vídeo protegido. Não testamos essa correção."
+      "h": "44026247257c",
+      "t": "Dois vídeos públicos usando o Widevine, a proteção contra cópia que a Netflix usa, foram reproduzidos no 1.28b em um Mac. Conseguimos avançar cinco minutos em um deles, e o outro foi reproduzido em 1080p."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -473,8 +473,8 @@
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "O vídeo protegido não reproduzia na versão que analisamos. O Zen diz que uma versão posterior corrige isso; não testamos. Se o Arc reproduzia vídeo protegido não consta nas páginas que pudemos ler, e o Arc não está mais disponível para teste."
+      "h": "46cb7d7bccc5",
+      "t": "O vídeo protegido não foi reproduzido na versão que revisamos. Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix. Se o Arc reproduzia vídeo protegido não está dito nas páginas que conseguimos ler, e o Arc não está mais disponível para teste."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
