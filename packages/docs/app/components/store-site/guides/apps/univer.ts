@@ -9,13 +9,12 @@ export const univer: AppGuide = {
   title: "Univer Sheets review: a free spreadsheet for your own app",
   description:
     "Univer Sheets embeds a free spreadsheet in your own web app, with formulas, sorting, filtering, comments and color rules. Excel files, charts and live editing are paid features, from $99 a month.",
-  edition:
-    "Reviewed December 2026 · Univer Sheets 1.6.3 · Compared with Microsoft Excel",
+  edition: "Reviewed December 2026 · Compared with Microsoft Excel",
   intro:
     "Univer Sheets lets you build a spreadsheet into your app. For a quote form, **the difference between free and paid** may come down to what customers want to download.",
   choice: "A free, open-source spreadsheet for developers",
   reason:
-    "Univer Sheets puts a working spreadsheet inside your own web app, free for commercial use. Excel files, charts, PivotTables and live editing are commercial features.",
+    "**Put a spreadsheet inside your own app** for free, even if you sell it. Budget for a paid plan if customers need Excel files, charts, PivotTables or live editing.",
   verdict: {
     intro:
       "Univer Sheets lets you build a spreadsheet into your app. For a quote form, **the difference between free and paid** may come down to what customers want to download.",
@@ -24,10 +23,10 @@ export const univer: AppGuide = {
       "**The core is free, even in a product you sell.** That covers formulas, sorting, filtering, comments and color rules.",
     ],
     bad: [
-      "**Univer lists Excel import and export as paid features** in a finished product. Its commercial plans start at $99 a month.",
+      "**You’ll need a paid plan to open and save Excel files** in a finished product. Plans start at $99 a month.",
       "**Charts and PivotTables cost extra too.** Univer also lists printing, version history and live editing as paid features.",
       "**You need to write code to get the most from it.** One developer who uses it calls it very powerful but hard to use, with too little documentation.",
-      "**Saving is your job.** Univer Sheets doesn’t store anything until a developer adds that. The Agent-Native version does save your sheet, but only on that computer.",
+      "**Decide where to save changes.** When you embed Univer, your developer has to add storage. In Agent-Native, your sheet saves only on that computer.",
     ],
   },
   opensWithClip: true,
@@ -39,7 +38,7 @@ export const univer: AppGuide = {
   snag: "Charts, live editing and Excel files are part of Univer’s paid version.",
   comparison: "Features",
   tradeoff:
-    "The free version of Univer Sheets covers **formulas, sorting, filtering, comments and color rules**. Excel files, charts and live editing are in the commercial version.\n\nDevelopers can write plugins for Univer, but it can’t run Excel macros. If you just need to open Excel files for free, try LibreOffice Calc, GenOffice Sheets or GridCraft.",
+    "**You can build a working price list for free.** Sort items, filter rows, add comments and use formulas or color rules. You’ll pay for charts, live editing and Excel files.\n\nDevelopers can write plugins, but Univer can’t run Excel macros. To open Excel files for free, try LibreOffice Calc, GenOffice Sheets or GridCraft.",
   stories: [
     {
       kind: "story",
@@ -200,7 +199,7 @@ export const univer: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Budget for the commercial version if people will bring Excel files.",
+        "**Budget for Excel support** if customers need to bring in their own workbooks.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -213,8 +212,8 @@ export const univer: AppGuide = {
         {
           app: "Small list, cells copied by hand",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "You can copy the cells, but check the result yourself.",
+            { status: "unknown", text: "Pasting cells unchecked" },
+            "**Check pasted cells against the original.** We haven’t tried moving a list this way.",
           ],
         },
         {
@@ -233,7 +232,7 @@ export const univer: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Univer Sheets if you’re building an app and people need to work with rows and numbers in it.** A quote form, a price list or an order sheet are good fits.\n\nBudget for a commercial plan if they need charts or want to open and save Excel files. Paid plans start at $99 a month.\n\n**Stay with Excel if you just need a spreadsheet.**\n\nIf you want to stop paying for Excel, start with our guide to Excel alternatives instead.",
+    "**Choose Univer Sheets if you’re building an app** with a quote form, a price list or an order sheet. Budget for a paid plan from $99 a month if customers need charts or want to open and save Excel files.\n\n**Stay with Excel if you just need a spreadsheet.** If you want to stop paying for Excel, start with our guide to Excel alternatives.",
   feedback: "We don’t count bug reports here.",
   method: [
     [

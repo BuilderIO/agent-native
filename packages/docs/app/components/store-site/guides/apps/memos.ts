@@ -11,7 +11,7 @@ export const memos: AppGuide = {
   description:
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
   edition:
-    "December 2026 · Memos 26.11.3 · Any browser, from a computer or server you run",
+    "Reviewed December 2026 · Runs in a browser on a computer or server you manage",
   choice: "A free, open-source stream of quick notes",
   reason:
     "Write short notes with checklists, pictures and several tags, and keep them on a machine you run.",
@@ -39,21 +39,21 @@ export const memos: AppGuide = {
   snag: "If you use folders to separate work from home, think about how you’d find those notes by tag instead.",
   comparison: "Features",
   tradeoff:
-    "**You can keep a photo of a page in Memos.** We found no scanner in its guide.\n\nThe guide describes drawing in a separate sketch or on a picture, which we haven’t tried.\n\nApple Notes lets you scan paper and write directly in a note.",
+    "**Apple Notes is better for paper and handwriting.** It lets you scan a page and write directly in a note. We found no built-in scanner in Memos’ documentation.\n\nMemos lets you attach a photo and draw on it or make a separate sketch. We haven’t tried the drawing tools.",
   performance: appleNotesPerformance.summary,
   compatibility: {
     heading: "Can I bring my Apple Notes into Memos?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Start with new short notes, and keep your Apple Notes archive where it is.",
+        "**Start with new notes.** Keep your Apple Notes archive where it is.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Notes from Apple Notes",
           cells: [
             { status: "missing", text: "Doesn’t open them" },
-            "Memos’ import page takes only a ZIP file exported by Memos. We tried 10 published Markdown notes from Apple Notes on Linux and it refused every one as not a ZIP file. You can paste one note at a time into its editor instead, and the text saves.",
+            "**Paste the text one note at a time.** The importer expects a Memos ZIP file, so it rejected all ten Apple Notes Markdown files on Linux.",
           ],
         },
         {
@@ -224,7 +224,7 @@ export const memos: AppGuide = {
     ],
     [
       "Can Memos scan paper or take handwriting?",
-      "You can draw a sketch, mark up a picture or attach a photo of a page. We haven’t tried the drawing tools, and we found no scanner in Memos’s guide. Apple Notes does both.",
+      "You can attach a photo, mark it up or draw a separate sketch. We haven’t tried drawing in Memos. For scanning and handwriting directly in a note, use Apple Notes.",
       "Drawings and attachments in Memos",
       "https://usememos.com/docs/usage/attachments",
     ],
@@ -239,9 +239,9 @@ export const memos: AppGuide = {
     handwriting:
       "In Memos, you draw in a separate sketch or on a picture, not in the note itself. We haven’t tried it.",
     "import-folder":
-      "Apple’s guide says Notes can import a whole folder of Markdown files. Memos documents how to restore its own backups.",
+      "Apple Notes can import a folder of Markdown files. Memos’ importer expects its own backup format.",
     "save-all":
-      "Apple’s guide describes exporting one note at a time. The Memos export format uses Markdown files for notes and separate files for attachments.",
+      "Apple documents how to export one note at a time. A Memos export stores notes as Markdown files with attachments in separate files.",
     "open-source": "",
     "record-audio":
       "Apple Notes also writes out what was said. Memos can too, if its admin connects an AI service.",
@@ -254,7 +254,7 @@ export const memos: AppGuide = {
       "We removed the Development grade for Apple Notes because Apple’s security updates date macOS releases without saying when Notes changed.",
     ],
     [
-      "For Memos we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
+      "For Memos 26.11.3 we used its documentation, published code and user reports. We tried importing files into Apple Notes and made a sample checklist on a Mac. We also used ",
       {
         text: "Apple’s App Store description of Notes",
         href: "https://apps.apple.com/us/app/notes/id1110145109",

@@ -11,7 +11,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "A team sketch can turn into a diagram a client wants to edit in Visio. **How far can a free editor take you** without making you redraw it?",
+  lead: "Your client wants to keep editing a diagram you made in Lucidchart. **Can you move it to a free editor** without redrawing the whole thing?",
   overview:
     "Excalidraw suits group sketches, while Mermaid Live Editor turns text you can track in code into diagrams. Choose drawDB for database tables or draw.io for formal diagrams you send to clients.",
   original: {

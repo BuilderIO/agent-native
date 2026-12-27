@@ -174,16 +174,19 @@ export const midjourney: GuideData = {
       quotes: [
         {
           text: "I still use Midjourney, because all of these major players are so bad at stylistic and creative work.",
+          emphasis: "I still use Midjourney",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46292074",
         },
         {
           text: "In my experience, MidJourney creates the best overall-looking images, but it's the worst at sticking to your prompt.",
+          emphasis: "the worst at sticking to your prompt",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46302611",
         },
         {
           text: "I've only been using Midjourney but the other models you showcase really do adhere much better to the details of the prompt.",
+          emphasis: "other models you showcase really do adhere much better",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46807122",
         },
@@ -196,16 +199,19 @@ export const midjourney: GuideData = {
       quotes: [
         {
           text: "you can build workflows that work for you and save them",
+          emphasis: "build workflows that work for you",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=38503495",
         },
         {
           text: "comfyui will definitely support it and I've found it a nice interface once you get used to it.",
+          emphasis: "a nice interface once you get used to it",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48668446",
         },
         {
           text: "generating a single image just took me 399 seconds, during which the computer froze and my airpods lost audio.",
+          emphasis: "the computer froze and my airpods lost audio",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46176998",
         },

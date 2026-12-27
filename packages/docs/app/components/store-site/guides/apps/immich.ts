@@ -250,10 +250,10 @@ export const immich: AppGuide = {
           href: "https://news.ycombinator.com/item?id=38931775",
         },
         {
-          text: "on google photos I can scroll back all the way to 2007 when my digital photo collection started",
-          emphasis: "scroll back all the way to 2007",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47224765",
+          text: "I’ve been syncing my photos to both Apple Photos and Google Photos for years. Google has better search but each has its strengths.",
+          emphasis: "Google has better search",
+          source: "Mac Power Users, 2023",
+          href: "https://talk.macpowerusers.com/t/macos-photo-library-software/34963/2",
         },
         {
           text: "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them.",

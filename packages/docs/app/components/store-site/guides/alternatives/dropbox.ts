@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "Save a photo to Dropbox and you can open it anywhere or send a client a link. Free apps can sync your files too, **but someone has to keep the online copy running.**",
+  lead: "**Can a free app replace Dropbox without losing your share links and your online copy?** With Syncthing, your computers pass files directly between them, and both need to be online together.",
   overview:
     "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down.",
   original: {

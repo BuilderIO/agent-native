@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
-  lead: "You’ve built a material in Designer and a teammate wants to change the finish in Painter. A replacement needs to **pass along the sliders** as well as the texture.",
+  lead: "If you replace Substance 3D Designer, **can a teammate still adjust your material in Painter** with the sliders you made?",
   overview:
     "Material Maker has published versions since 2018. MaterialCraft looks more like Designer, but it first shipped in November 2026 and some detailed materials stop with an error.",
   original: {

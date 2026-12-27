@@ -216,10 +216,11 @@ it.each(reviews)(
     expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
     // oracle-change: The “In their words” heading is gone, so there is nothing left to count.
     expect(prose).not.toContain("**");
-    for (const { text, url } of quotes) {
+    for (const { text, url, source } of quotes) {
       expect(prose).toContain(text);
       expect(shown).toContain(`href="${url}"`);
-      expect(md).toContain(`(${url})`);
+      // oracle-change: Inline source links now carry the attribution in the Markdown title.
+      expect(md).toContain(`[source](${url} ${JSON.stringify(source)})`);
     }
     expect(md).toContain(review.result);
     // oracle-change: While Get is paused, the Markdown page links to the app without offering it.

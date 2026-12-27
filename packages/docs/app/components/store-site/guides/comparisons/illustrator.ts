@@ -226,6 +226,7 @@ export const illustrator: GuideData = {
       quotes: [
         {
           text: "the shortcuts, the workflows are all burned into my brain. I truly enjoy it.",
+          emphasis: "I truly enjoy it",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50011300",
         },
@@ -238,6 +239,7 @@ export const illustrator: GuideData = {
       quotes: [
         {
           text: "I spent over a decade looking for an Illustrator alternative. Muscle memory and specific workflows won out. VectorCraft is extremely close.",
+          emphasis: "VectorCraft is extremely close",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50570957",
         },
@@ -250,21 +252,25 @@ export const illustrator: GuideData = {
       quotes: [
         {
           text: "It is an older project but it works quite well for me when I need to draw some SVG (not very often).",
+          emphasis: "it works quite well for me",
           source: "Hacker News, 2015",
           href: "https://news.ycombinator.com/item?id=10456913",
         },
         {
           text: "Very handy online tool for vector drawing.",
+          emphasis: "Very handy online tool",
           source: "Hacker News, 2013",
           href: "https://news.ycombinator.com/item?id=5177659",
         },
         {
           text: "it's missing important features to subtract, add, intersect, etc. shapes",
+          emphasis: "missing important features to subtract, add, intersect",
           source: "Hacker News, 2010",
           href: "https://news.ycombinator.com/item?id=1635710",
         },
         {
           text: "the SVG Edit interface isn’t real user friendly.",
+          emphasis: "isn’t real user friendly",
           source: "LightBurn Software Forum, 2023",
           href: "https://forum.lightburnsoftware.com/t/universal-laser-systems-support/112229/16",
         },

@@ -7,6 +7,7 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
 import {
@@ -1179,16 +1180,25 @@ function AppSections({
           english && id === "original"
             ? pageOriginal(page, guide.slug)?.interfaceLink
             : undefined;
-        // Reading on is on the left, getting the app on the right.
+        const get = app && !(english && englishTextExplainsPause(app.id)) && (
+          <StoreActions type="app" id={app.id} link />
+        );
         const actions = (
           <>
             <div className={actionLinks}>
               {found && (
-                <Link to={found.path} className={link}>
+                <Link
+                  to={found.path}
+                  className={buttonClassName({
+                    variant: "secondary",
+                    className: "max-w-full whitespace-normal! text-start",
+                  })}
+                >
                   {reviewLinkLabel(name)}
                   <IconArrowRight size={16} aria-hidden />
                 </Link>
               )}
+              {found && get}
               {item && !found && !text?.review && (
                 <Link className={link} to={path(item.path)}>
                   {t("store.modDetail.about", { app: name })}
@@ -1215,9 +1225,7 @@ function AppSections({
               )}
             </div>
             <div className={actionLinks + " ms-auto"}>
-              {app && !(english && englishTextExplainsPause(app.id)) && (
-                <StoreActions type="app" id={app.id} link />
-              )}
+              {!found && get}
               {outside && (
                 <a href={outside.href} className={link}>
                   {outside.action}

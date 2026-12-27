@@ -7,24 +7,28 @@ export const posthogHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events, doing analysis, building dashboards, etc.",
+    emphasis: "it does a really good job",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=48848707",
   },
   {
     kind: "bad",
     text: "I love PostHog (and using in almost all of our web assets/products) but it is overkill for most usage, especially small and personal projects/websites/apps.",
+    emphasis: "but it is overkill for most usage",
     source: "Hacker News, 2024",
     url: "https://news.ycombinator.com/item?id=40437019",
   },
   {
     kind: "bad",
     text: "Like the simplest queries can take a dozen seconds or so. Also, I seem to be losing a lot of screen recording for non-bot like traffic.",
+    emphasis: "the simplest queries can take a dozen seconds",
     source: "Hacker News, 2025",
     url: "https://news.ycombinator.com/item?id=45217788",
   },
   {
     kind: "bad",
     text: "I recently had to turn off posthog on my app, it was collecting so much information that wasn't needed that it was making my app unusably slow.",
+    emphasis: "it was making my app unusably slow",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=48848400",
   },

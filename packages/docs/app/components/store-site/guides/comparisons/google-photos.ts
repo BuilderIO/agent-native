@@ -194,16 +194,19 @@ export const googlePhotos: GuideData = {
       quotes: [
         {
           text: "I have a Google Photos album (shared with a few close family members) that automatically adds photos of my daughter and syncs them with the Aura frames her grandparents have.",
+          emphasis: "automatically adds photos of my daughter",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=38931775",
         },
         {
-          text: "on google photos I can scroll back all the way to 2007 when my digital photo collection started",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=47224765",
+          text: "I’ve been syncing my photos to both Apple Photos and Google Photos for years. Google has better search but each has its strengths.",
+          emphasis: "Google has better search",
+          source: "Mac Power Users, 2023",
+          href: "https://talk.macpowerusers.com/t/macos-photo-library-software/34963/2",
         },
         {
           text: "I've been trying to get my photos off Google Photos to backup elsewhere, but takeout misses something like 20%-30% of them.",
+          emphasis: "takeout misses something like 20%-30% of them",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46860470",
         },
@@ -216,16 +219,19 @@ export const googlePhotos: GuideData = {
       quotes: [
         {
           text: "I still keep the Google Photos app around for it's editing features but other than that, the Immich app does everything I need.",
+          emphasis: "the Immich app does everything I need",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50959244",
         },
         {
-          text: "When I first switched to Immich the mobile apps were kind of janky, but they recently improved them and now they're great.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=50958468",
+          text: "Immich native app is syncing my pictures without a hitch.",
+          emphasis: "syncing my pictures without a hitch",
+          source: "Level1Techs, 2025",
+          href: "https://forum.level1techs.com/t/biting-more-than-a-regular-eel-can-chew-a-blog/223379/77",
         },
         {
           text: "sharing is one of the big problems with Immich.",
+          emphasis: "sharing is one of the big problems",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=49538919",
         },

@@ -6,7 +6,7 @@ export const outlookAlternatives: AlternativesGuide = {
   credits: [
     { text: "MailCraft picture: importing .pst files needs the desktop app." },
   ],
-  lead: "Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook.\n\n**Can Thunderbird or MailCraft handle your work mail and your old Outlook archives?**",
+  lead: "**Thinking of leaving Outlook: can Thunderbird or MailCraft handle your work mail and your old Outlook archives?** Thunderbird is a free mail and calendar app for several accounts at once. MailCraft brings back the folders, reading pane and ribbon of classic Outlook.",
   overview:
     "Thunderbird and MailCraft both keep mail and calendar together without a monthly bill, but they start from opposite ends. Thunderbird can show mail from Gmail, Outlook.com and Microsoft 365 work accounts in one list, and it can show Google calendars too.\n\nMailCraft recreates the classic Outlook layout, and its makers say the desktop app imports old .pst archives.",
   original: {

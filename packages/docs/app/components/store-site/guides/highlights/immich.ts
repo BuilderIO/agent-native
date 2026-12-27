@@ -20,10 +20,10 @@ export const immichHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "When I first switched to Immich the mobile apps were kind of janky, but they recently improved them and now they're great.",
-    emphasis: "they recently improved them and now they're great",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50958468",
+    text: "Immich native app is syncing my pictures without a hitch.",
+    emphasis: "syncing my pictures without a hitch",
+    source: "Level1Techs, 2025",
+    url: "https://forum.level1techs.com/t/biting-more-than-a-regular-eel-can-chew-a-blog/223379/77",
   },
   {
     kind: "bad",
