@@ -16,14 +16,14 @@ StackEdit always keeps a line break at the end of a document. We allowed one ext
 
 ## Time in seconds
 
-| Editor | Job | Round 1 | Round 2 | Round 3 | Median |
-| --- | --- | ---: | ---: | ---: | ---: |
-| StackEdit | Paste | 1.526368 | 1.547486 | 1.474578 | 1.526368 |
+| Editor    | Job         |  Round 1 |  Round 2 |  Round 3 |   Median |
+| --------- | ----------- | -------: | -------: | -------: | -------: |
+| StackEdit | Paste       | 1.526368 | 1.547486 | 1.474578 | 1.526368 |
 | StackEdit | Replace all | 3.036920 | 2.947113 | 2.916783 | 2.947113 |
-| StackEdit | Undo | 2.039104 | 2.066733 | 2.065417 | 2.065417 |
-| Zettlr | Paste | 0.238865 | 0.227907 | 0.214166 | 0.227907 |
-| Zettlr | Replace all | 0.418334 | 0.409143 | 0.388814 | 0.409143 |
-| Zettlr | Undo | 0.361553 | 0.378744 | 0.360627 | 0.361553 |
+| StackEdit | Undo        | 2.039104 | 2.066733 | 2.065417 | 2.065417 |
+| Zettlr    | Paste       | 0.238865 | 0.227907 | 0.214166 | 0.227907 |
+| Zettlr    | Replace all | 0.418334 | 0.409143 | 0.388814 | 0.409143 |
+| Zettlr    | Undo        | 0.361553 | 0.378744 | 0.360627 | 0.361553 |
 
 We gave full credit up to a tenth of a second beyond the fastest median for each job. We divided each median by that allowance, using a minimum ratio of one, and divided 100 by the geometric mean of the three ratios. StackEdit scored 20.2 out of 100, a D. This test grades only StackEdit. Typora and Zettlr have separate published tests.
 
