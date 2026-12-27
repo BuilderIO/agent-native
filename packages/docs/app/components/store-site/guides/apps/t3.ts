@@ -88,10 +88,10 @@ export const t3: AppGuide = {
           images: [
             {
               label: "T3 Code",
-              src: "/store-preview/guides/t3-review/t3-task-setup.webp",
-              alt: "T3 Code’s message box, with Current checkout on the left below it, and the branch and Full access on the right",
-              width: 1600,
-              height: 640,
+              src: "/store-preview/guides/t3-review/t3-checkout-selector-crop.webp",
+              alt: "T3 Code’s checkout selector open below the message box, showing Current checkout and New worktree",
+              width: 720,
+              height: 340,
             },
           ],
         },
