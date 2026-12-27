@@ -101,12 +101,12 @@ export const pitchAlternatives: AlternativesGuide = {
         "DeckCraft is a free editor for existing PowerPoint decks. The version Get installs **can’t use your computer’s fonts**, so check company templates carefully.",
       slides: [
         {
-          src: "/store-preview/apps/deckcraft-clip.webp",
-          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
-        },
-        {
           src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
           alt: "A text box selected on a NASA slide in DeckCraft.",
+        },
+        {
+          src: "/store-preview/apps/deckcraft-clip.webp",
+          alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
       ],
       review: {
