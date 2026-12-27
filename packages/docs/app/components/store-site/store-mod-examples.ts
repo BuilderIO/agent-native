@@ -77,7 +77,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
     heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. The pulse takes both arrows, but each shape passes it on only once, so the run ends instead of circling. An arrow whose tip isn’t attached to a shape ends in a spark.",
+      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. An arrow whose tip isn’t attached to a shape ends in a spark.",
   },
   "excalidraw-select-branch": {
     intro:
