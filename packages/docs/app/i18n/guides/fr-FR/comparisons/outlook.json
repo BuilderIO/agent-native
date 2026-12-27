@@ -353,16 +353,16 @@
       "t": "pour transférer la messagerie d’une petite entreprise depuis Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "37bb48823a12",
-      "t": "**L’application de bureau MailCraft a été plus rapide pour les trois tâches dans un dossier de 100,000 messages.** Le tri par expéditeur a pris une demi-seconde, contre environ 2.6 secondes dans Thunderbird. Trouver les courriels d’un expéditeur a pris 0.3 seconde, contre environ 2.7.\n\nThunderbird a affiché ses premiers résultats après un peu plus d’une seconde, mais la liste a continué à changer. Nous mesurons le temps jusqu’à ce qu’elle se stabilise.\n\nL’écart est peut-être moins important dans une boîte de réception classique. Nous n’avons pas chronométré Outlook."
+      "h": "14c460a61ef6",
+      "t": "**L'application bureau de MailCraft a été plus rapide aux trois tâches dans un dossier de 100,000 messages.** Le tri et la recherche de courriels y ont pris moins d'une seconde, contre plusieurs secondes dans Thunderbird.\n\nLa liste de Thunderbird peut continuer à changer pendant plus d'une seconde après l'apparition des premiers résultats. L'écart peut être moindre dans une boîte aux lettres ordinaire. Nous n'avons pas chronométré Outlook."
     },
     "orig:outlook:perf.scope": {
       "h": "6c442352092a",
       "t": "Temps médian jusqu’à stabilisation de la liste des messages, trois essais chacun · 26 décembre 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "6e45700557e9",
-      "t": "Le 26 décembre 2026, nous avons lancé MailCraft 0.19.0 et Thunderbird 162.0 sur le même ordinateur virtuel Linux (8 cœurs de processeur, Ubuntu 24.04, sans écran physique). Les deux contenaient les mêmes 100,000 messages fictifs, sans compte ni serveur de messagerie. Nous avons chronométré l’application de bureau MailCraft, et non l’édition web installée par Get. Chaque application a effectué chaque tâche trois fois, à tour de rôle, et nous avons retenu le temps médian. Chaque application bénéficie d’un dixième de seconde par tâche sans perdre de points."
+      "h": "da0690034455",
+      "t": "Le 26 décembre 2026, nous avons exécuté MailCraft 0.19.0 et Thunderbird 162.0 sur le même ordinateur virtuel Linux (8 cœurs de processeur, Ubuntu 24.04, aucun écran physique). Les deux comptaient les mêmes 100,000 messages fictifs, sans compte ni serveur de messagerie. Nous avons chronométré l'application bureau de MailCraft, pas l'édition navigateur ni Mac. Chaque application a exécuté chaque tâche trois fois, à tour de rôle, et le temps médian compte. Chaque application dispose d'un dixième de seconde par tâche sans perdre de points."
     },
     "orig:outlook:perf.limits": {
       "h": "05f6cf6861a4",
@@ -505,20 +505,20 @@
       "t": "Temps médian jusqu’à stabilisation de la liste des messages, trois essais chacun · 26 décembre 2026"
     },
     "cmp:outlook:trial.summary": {
-      "h": "37bb48823a12",
-      "t": "**L’application de bureau MailCraft a été plus rapide pour les trois tâches dans un dossier de 100,000 messages.** Le tri par expéditeur a pris une demi-seconde, contre environ 2.6 secondes dans Thunderbird. Trouver les courriels d’un expéditeur a pris 0.3 seconde, contre environ 2.7.\n\nThunderbird a affiché ses premiers résultats après un peu plus d’une seconde, mais la liste a continué à changer. Nous mesurons le temps jusqu’à ce qu’elle se stabilise.\n\nL’écart est peut-être moins important dans une boîte de réception classique. Nous n’avons pas chronométré Outlook."
+      "h": "14c460a61ef6",
+      "t": "**L'application bureau de MailCraft a été plus rapide aux trois tâches dans un dossier de 100,000 messages.** Le tri et la recherche de courriels y ont pris moins d'une seconde, contre plusieurs secondes dans Thunderbird.\n\nLa liste de Thunderbird peut continuer à changer pendant plus d'une seconde après l'apparition des premiers résultats. L'écart peut être moindre dans une boîte aux lettres ordinaire. Nous n'avons pas chronométré Outlook."
     },
     "cmp:outlook:trial.method": {
-      "h": "2e9e989acb0e",
-      "t": "Le 26 décembre 2026, nous avons lancé MailCraft 0.19.0 et Thunderbird 162.0 sur le même ordinateur virtuel Linux (8 cœurs de processeur, Ubuntu 24.04, sans écran physique). Les deux contenaient les mêmes 100,000 messages fictifs, sans compte ni serveur de messagerie. Nous avons chronométré l’application de bureau MailCraft, et non l’édition web installée par Get. Chaque application a effectué chaque tâche trois fois, à tour de rôle, et nous avons retenu le temps médian. Chaque application bénéficie d’un dixième de seconde par tâche sans perdre de points. MailCraft a importé les messages lui-même. Pour Thunderbird, nous avons placé le fichier de messagerie dans un dossier local associé à une entrée de flux vide. Sa recherche complète ne couvre pas ce type de dossier ; nous avons donc utilisé Quick Filter, qui recherche dans le dossier ouvert. Chaque mesure commence au dernier clic ou au dernier collage et s’arrête quand la liste des messages cesse de changer. Nous avons ajouté cette règle après avoir relevé un temps pour Thunderbird. Si l’on mesure seulement jusqu’à l’apparition du premier résultat, les notes restent les mêmes. Nous avons mesuré à partir d’images prises à 0.05 seconde d’intervalle ; les 0.05 secondes relevées pour l’ouverture du dossier dans MailCraft signifient donc simplement que l’application était prête à l’image suivante. Nous n’avons testé aucune des deux applications sur Mac ou Windows, avec un compte actif ni pendant le téléchargement des messages."
+      "h": "ff59d8ab70d2",
+      "t": "Le 26 décembre 2026, nous avons exécuté MailCraft 0.19.0 et Thunderbird 162.0 sur le même ordinateur virtuel Linux (8 cœurs de processeur, Ubuntu 24.04, aucun écran physique). Les deux comptaient les mêmes 100,000 messages fictifs, sans compte ni serveur de messagerie. Nous avons chronométré l'application bureau de MailCraft, pas l'édition navigateur ni Mac. Chaque application a exécuté chaque tâche trois fois, à tour de rôle, et le temps médian compte. Chaque application dispose d'un dixième de seconde par tâche sans perdre de points. MailCraft a importé les messages lui-même. Pour Thunderbird, nous avons placé le fichier de messagerie dans un dossier local appartenant à une entrée de flux vide. Sa recherche complète ne couvre pas ce type de dossier, nous avons donc utilisé Quick Filter, qui recherche dans le dossier ouvert. Chaque temps va du dernier clic ou coller jusqu'à l'arrêt des changements de la liste de messages. Nous avons ajouté cette règle après avoir observé un temps de Thunderbird. Compter seulement jusqu'à la première apparition du résultat donne les mêmes notes. Nous avons mesuré à partir d'images prises à 0.05 secondes d'intervalle, si bien que les 0.05 secondes de MailCraft pour ouvrir le dossier signifient seulement qu'il était prêt à l'image suivante. Nous n'avons testé aucune des deux applications sous Mac ni Windows, avec un compte actif, ni pendant un téléchargement de courriels."
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "cac83bd421fe",
-      "t": "Nous avons chronométré MailCraft et Thunderbird sous Linux, seulement l’un contre l’autre, avec 100,000 messages inventés dans un dossier local. Nous avons chronométré l’application de bureau de MailCraft, pas l’édition web que Get installe. La recherche de Thunderbird était son Quick Filter. En ne comptant que jusqu’à la première apparition des résultats, Thunderbird obtiendrait toujours un D."
+      "h": "d0ecb862b883",
+      "t": "Chronométré sous Linux dans un dossier local de 100,000 messages fictifs ; Outlook n'a pas été chronométré. L'application bureau de MailCraft a été chronométrée, pas l'édition navigateur ni Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D compté jusqu'aux premiers résultats."
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "cac83bd421fe",
-      "t": "Nous avons chronométré MailCraft et Thunderbird sous Linux, seulement l’un contre l’autre, avec 100,000 messages inventés dans un dossier local. Nous avons chronométré l’application de bureau de MailCraft, pas l’édition web que Get installe. La recherche de Thunderbird était son Quick Filter. En ne comptant que jusqu’à la première apparition des résultats, Thunderbird obtiendrait toujours un D."
+      "h": "d0ecb862b883",
+      "t": "Chronométré sous Linux dans un dossier local de 100,000 messages fictifs ; Outlook n'a pas été chronométré. L'application bureau de MailCraft a été chronométrée, pas l'édition navigateur ni Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D compté jusqu'aux premiers résultats."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",

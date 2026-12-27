@@ -405,8 +405,8 @@
       "t": "**Le partage n’est plus en un clic.** Tout le monde a besoin d’accéder au même service cloud, ou quelqu’un doit s’occuper d’un serveur. Dans Docs, vous enverriez un lien."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "578eaf105d21",
-      "t": "**Vérifiez les légendes et les commentaires.** Dans certains fichiers enregistrés, des mots étaient collés dans les légendes d’images, ou des commentaires masqués ne pointaient plus vers le bon passage."
+      "h": "6ed51443b03d",
+      "t": "**Vérifiez les légendes et les commentaires après l’enregistrement.** Les mots peuvent se coller dans les légendes, et les commentaires cachés peuvent perdre leur lien avec le passage."
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,12 +505,12 @@
       "t": "**Vous pouvez travailler hors ligne.** GenOffice dit que vous pouvez fermer l’assistant et modifier des fichiers sur votre ordinateur sans compte ; seul un assistant en ligne envoie du texte à l’extérieur."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "d7ec15f3b64b",
-      "t": "**Vérifiez l’en-tête avant d’envoyer un PDF.** Plusieurs documents des Nations Unies ont perdu leur en-tête ou leur première page spéciale lors de l’exportation en PDF."
+      "h": "55803461004b",
+      "t": "**Vérifiez la première page avant d’envoyer un PDF.** Les exports automatisés peuvent perdre l’en-tête ou une première page personnalisée."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "e96f47712aed",
-      "t": "**Un réviseur pourrait manquer des modifications scriptées.** Lorsqu’un script a fait la modification, GenOffice Docs l’a enregistrée comme texte ordinaire même avec le suivi activé. Nous n’avons pas vérifié la frappe dans la fenêtre."
+      "h": "fa9d508984c6",
+      "t": "**Un relecteur pourrait manquer une modification scriptée** parce qu’elle peut ressembler à du texte ordinaire même avec le suivi activé. Nous n’avons pas vérifié les changements saisis directement dans le document."
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -601,8 +601,8 @@
       "t": "Acceptez ou rejetez chacun"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "d24b92a753da",
-      "t": "Un court document enregistré au format .docx dans l’éditeur web, mais **l’exportation en PDF n’a créé aucun fichier**."
+      "h": "a376be2a8f25",
+      "t": "**Gardez une copie Word.** L’éditeur web a enregistré notre brouillon en .docx mais n’a produit aucun PDF."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,8 +637,8 @@
       "t": "Peut manquer de nouvelles modifications"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "eaa34b6ab422",
-      "t": "Vous pouvez accepter ou rejeter les changements suivis, mais **lorsqu’un script a fait une nouvelle modification, elle a été enregistrée comme texte ordinaire même avec le suivi activé**. Nous n’avons pas vérifié la frappe dans la fenêtre."
+      "h": "19b9c843e4f5",
+      "t": "**Le suivi peut manquer des modifications scriptées.** L’une est apparue comme du texte ordinaire, et nous n’avons pas vérifié les changements saisis directement dans le document."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -721,8 +721,8 @@
       "t": "**Restez avec Google Docs pour la collaboration quotidienne.** Essayez ONLYOFFICE si votre équipe peut le connecter à un service partagé.\n\n**Pour plus de contrôle sur la page imprimée**, essayez LibreOffice Writer pour les longs rapports ou WordCraft pour des outils Word familiers. GenOffice Docs ajoute un assistant d’IA, mais vérifiez que les réviseurs peuvent voir vos modifications."
     },
     "cmp:google-docs:method": {
-      "h": "d0c169b0dc33",
-      "t": "Nous avons utilisé l’outil en ligne de commande de WordCraft sur un Mac pour créer des PDF. Le budget des Nations unies est passé de 44 à 53 pages.\n\nSous Linux, Writer a rempli les noms et les adresses et a laissé passer deux fautes de grammaire. Nous avons vérifié les commentaires masqués et les légendes des images dans les fichiers enregistrés dans la fenêtre de bureau d’ONLYOFFICE.\n\nLes PDF produits par l’outil en ligne de commande d’ONLYOFFICE correspondaient au nombre de pages des auteurs dans 18 documents sur 22. Le fabricant d’un outil concurrent a comparé l’édition serveur dans un test distinct portant sur 1,000 fichiers.\n\nPour la compatibilité, nous avons vérifié uniquement l’ouverture. Nous avons utilisé 12 fichiers DOCX publiés sur GOV.UK et comparé leur mise en page à celle de Word. Google Docs peut télécharger un document dans ce format, mais nous n’avons pas fait passer ces fichiers par Google Docs. Sur Mac, nous avons vérifié les mises en page dans l’édition web de WordCraft 0.21.0, GenOffice Docs 0.15.259 et ONLYOFFICE 10.0.0 build 564. Pour LibreOffice Writer 26.8.4.1, nous avons vérifié les PDF qu’il a produits sous Linux sans ouvrir de fenêtre. Ses polices de substitution peuvent expliquer certains changements dans les retours à la ligne et les sauts de page.\n\nLes notes de version de Google n’indiquent pas toujours quand une mise à jour a atteint tout le monde, donc nous n’avons pas pu confirmer une année complète de dates de publication pour Google Docs.\n\nPour comparer les retours à la ligne et les sauts de page, nous avons essayé 22 fichiers Word publiés avec les outils en ligne de commande des quatre alternatives. GenOffice Docs en a terminé 21, et les autres en ont terminé 22. Pour WordCraft, nous avons utilisé l’outil en ligne de commande de la version 0.21.0 sur un Mac. Agent-Native installe l’édition web de WordCraft, que nous n’avons pas soumise à ces vérifications sur 22 fichiers. Nous avons testé son menu Export séparément. Nous avons aussi exporté un court document en PDF dans l’application Mac de WordCraft, version 0.21.0. Pour l’édition et l’enregistrement, nous avons utilisé la fenêtre propre d’ONLYOFFICE, un script qui exécutait LibreOffice Writer sans ouvrir de fenêtre, et les outils en ligne de commande de WordCraft et de GenOffice Docs. Dans cette vérification en ligne de commande, GenOffice Docs a enregistré une nouvelle modification comme du texte ordinaire même avec le suivi activé, et plusieurs PDF des Nations unies produits par son outil en ligne de commande ont perdu leur en-tête ou leur première page spéciale. Nous n’avons pas essayé l’écriture collaborative dans ONLYOFFICE ni l’assistant IA dans GenOffice Docs. Pour Google Docs, nous nous sommes appuyés sur la documentation de Google et sur ce que rapportent les utilisateurs.\n\nNous ne comptons un rapport pour un éditeur que lorsqu’il traite spécifiquement de cet éditeur ou évalue une fonction qui lui est propre. Les commentaires généraux sur la suite bureautique ne comptent pas. Nous avons trouvé 17 rapports de première main sur GenOffice Docs.\n\nUn modèle Gemini a aidé à trier les avis des utilisateurs sur cette page. Son fabricant, Google, produit aussi Google Docs.\n\nGoogle Docs est une marque déposée de Google LLC. Ce guide n’est ni approuvé ni affilié à Google d’aucune manière."
+      "h": "535df65ed5b9",
+      "t": "Nous avons utilisé l’outil en ligne de commande de WordCraft sur un Mac pour produire des PDF. Le budget des Nations Unies est passé de 44 à 53 pages.\n\nPlusieurs documents des Nations Unies ont perdu leur en-tête ou leur première page spéciale dans les PDF produits avec l’outil en ligne de commande de GenOffice Docs.\n\nSous Linux, Writer a rempli les noms et les adresses et manqué deux fautes de grammaire. Nous avons vérifié les commentaires cachés et les légendes d’images dans les fichiers enregistrés dans la fenêtre de bureau d’ONLYOFFICE.\n\nLes PDF de l’outil en ligne de commande d’ONLYOFFICE correspondaient au nombre de pages des auteurs dans 18 documents sur 22. Le créateur d’un outil concurrent a comparé l’édition serveur dans un test séparé de 1 000 fichiers.\n\nPour la compatibilité, nous n’avons vérifié que l’ouverture. Nous avons utilisé 12 fichiers DOCX publiés de GOV.UK et comparé leur mise en page à celle de Word. Google Docs peut télécharger un document dans ce format, mais nous n’avons pas fait passer ces fichiers par Google Docs. Sur Mac, nous avons vérifié les mises en page dans l’édition web de WordCraft 0.21.0, GenOffice Docs 0.15.259 et ONLYOFFICE 10.0.0 build 564. Nous avons chargé les polices du Mac depuis la barre d’outils de WordCraft.\n\nPour LibreOffice Writer 26.8.4.1, nous avons vérifié les PDF qu’il a produits sous Linux sans ouvrir de fenêtre. Ses polices de substitution peuvent expliquer certains changements de fins de ligne et de page.\n\nLes notes de version de Google ne disent pas toujours quand une mise à jour a atteint tout le monde, donc nous n’avons pas pu confirmer une année complète de dates de version pour Google Docs.\n\nPour comparer les fins de ligne et de page, nous avons essayé 22 fichiers Word publiés avec les outils en ligne de commande de chacune des quatre alternatives. GenOffice Docs en a terminé 21, et les autres les 22. Pour WordCraft, nous avons utilisé l’outil en ligne de commande de la version 0.21.0 sur un Mac. Agent-Native installe l’édition web de WordCraft, que nous n’avons pas soumise à ces vérifications de 22 fichiers. Nous avons testé son menu Export séparément. Nous avons aussi exporté un court document en PDF dans l’application Mac de WordCraft, version 0.21.0. Pour la modification et l’enregistrement, nous avons utilisé la propre fenêtre d’ONLYOFFICE, un script qui lançait LibreOffice Writer sans ouvrir de fenêtre, et les outils en ligne de commande de WordCraft et GenOffice Docs. Dans cette vérification en ligne de commande, GenOffice Docs a enregistré une nouvelle modification comme du texte ordinaire même avec le suivi activé, et plusieurs PDF des Nations Unies issus de son outil en ligne de commande ont perdu leur en-tête ou leur première page spéciale. Nous n’avons pas essayé l’écriture à plusieurs dans ONLYOFFICE ni l’assistant IA dans GenOffice Docs. Pour Google Docs, nous nous en sommes remis à la documentation de Google et à ce que les gens rapportent.\n\nNous ne comptons un rapport pour un éditeur que lorsqu’il traite spécifiquement de cet éditeur ou évalue une fonction qui lui est propre. Les commentaires généraux sur la suite bureautique ne comptent pas. Nous avons trouvé 17 rapports de première main sur GenOffice Docs.\n\nUn modèle Gemini a aidé à trier les avis des utilisateurs sur cette page. Son créateur, Google, fabrique aussi Google Docs.\n\nGoogle Docs est une marque de Google LLC. Ce guide n’est en aucune façon approuvé par Google ni affilié à Google."
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",

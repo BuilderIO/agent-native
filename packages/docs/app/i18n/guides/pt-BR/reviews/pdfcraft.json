@@ -145,8 +145,8 @@
       "t": "NASA"
     },
     "rev:pdfcraft:perf": {
-      "h": "de6b6e9e35f9",
-      "t": "**O PdfCraft salvou extrações separadas e combinou arquivos mais rápido que o Acrobat.** Adicionar um documento levou cerca de três segundos no PdfCraft e sete no Acrobat, uma diferença perceptível ao montar vários conjuntos de documentos."
+      "h": "8680d21d4302",
+      "t": "**O PdfCraft salvou trechos separados e arquivos combinados mais rápido que o Acrobat.** Você percebe a diferença ao montar vários pacotes."
     },
     "rev:pdfcraft:method[0][0]": {
       "h": "2bad4d2650f1",
@@ -209,16 +209,16 @@
       "t": "10 de 23 pareciam corretos"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "5b43e510ab1e",
-      "t": "Todos os 23 PDFs mantiveram a primeira página girada e a segunda página removida. Verificamos 91 de 886 páginas. Seis arquivos mostraram diferenças e sete ficaram perto demais para decidir."
+      "h": "1d9043e04954",
+      "t": "Todos os 23 PDFs mantiveram a primeira página girada e a segunda removida. Seis arquivos apresentaram diferenças e sete foram difíceis demais para julgar."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
       "t": "Certificação invalidada"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "da786e7b1512",
-      "t": "Faça as alterações antes que alguém assine. Depois de uma edição de página pela linha de comando em um PDF certificado, **o Acrobat marcou a certificação como inválida**."
+      "h": "326753c2f593",
+      "t": "**Editar um PDF assinado quebra sua certificação.** O Acrobat marcou um documento certificado como inválido depois que suas páginas foram alteradas, então faça as mudanças antes que alguém assine e guarde o original assinado."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
@@ -233,8 +233,8 @@
       "t": "O PdfCraft consegue combinar, dividir e reorganizar páginas?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "1d65ccb02601",
-      "t": "**A visualização em miniaturas facilita identificar uma página fora de ordem.** Todas as cópias da web mantiveram a rotação e a exclusão de páginas, embora algumas páginas tenham ficado diferentes.\n\nQuando você combina arquivos pela linha de comando, cada um recebe um marcador com seus marcadores originais abaixo dele. Quando dividimos um livro, as páginas pareciam iguais, mas um título desapareceu do texto pesquisável e um hífen mudou.\n\nPesquise um título e copie um trecho antes de distribuir os capítulos."
+      "h": "a8a62fe986f3",
+      "t": "**A exibição em miniaturas facilita encontrar uma página fora de ordem.** Girar e excluir páginas manteve as duas mudanças em todos os arquivos, embora algumas páginas tenham ficado diferentes.\n\nCombinar arquivos dá a cada um seu próprio marcador, com seus marcadores originais abaixo dele. **Dividir pode alterar discretamente o texto por baixo.** As páginas parecem iguais, mas um título pode sumir do texto pesquisável e um hífen pode mudar. Pesquise um título e copie uma passagem antes de distribuir os capítulos."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,8 +261,8 @@
       "t": "O PdfCraft pode preencher e assinar um formulário?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "f6c3603b2521",
-      "t": "**Verifique o formulário salvo no leitor que o destinatário usa.** Nossas respostas ficaram visíveis no MuPDF, mas não as verificamos no Acrobat. O PdfCraft alerta que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
+      "h": "da50ebd37254",
+      "t": "**Confira o formulário salvo no leitor que o destinatário usa.** As respostas continuaram visíveis em outro leitor, mas não as verificamos no Acrobat, então reabra um formulário preenchido nele antes de enviar. O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e a data, como mostrado aqui. Não é possível adicionar um carimbo de data e hora confiável para provar quando você assinou."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -281,8 +281,8 @@
       "t": "O PdfCraft pode editar o texto de um PDF?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "f1282021b785",
-      "t": "**Se você tiver o documento original, edite-o lá e gere um novo PDF.** Alterar uma única palavra deslocou marcadores e recuos em uma página, mesmo com a fonte permanecendo a mesma.\n\nNo Mac, caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes de licença aberta instaladas no seu computador, portanto a substituição pode parecer diferente."
+      "h": "d59245e556ee",
+      "t": "**Se você tiver o documento original, edite nele e crie um PDF novo.** Uma pequena edição de texto pode bagunçar a página ao redor: substituir uma palavra deslocou marcadores e recuos em uma página, mesmo com a mesma fonte.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -317,8 +317,8 @@
       "t": "O PdfCraft pode ocultar informações privadas?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "86783eccb615",
-      "t": "**Use outra ferramenta para ocultar informações confidenciais.** No Mac, cobrir uma palavra com uma tarja preta em um livro da NASA apagou a foto inteira atrás dela. O Acrobat Pro manteve a foto, mas removeu palavras próximas em outras páginas.\n\nA palavra também continuou em outros locais além da página. O PdfCraft avisou que ela ainda estava nos marcadores, e até a limpeza pela linha de comando a deixou nas descrições ocultas das imagens.\n\nA limpeza padrão do Acrobat Pro apagou a palavra em todos os locais que conferimos, mas a maioria das páginas perdeu o texto selecionável."
+      "h": "10c6291332a8",
+      "t": "**Use outra ferramenta para tarjas sensíveis. Tarjar uma palavra pode apagar toda a foto atrás dela.** O Acrobat manteve a foto, mas removeu palavras próximas em outras páginas.\n\n**A palavra pode sobreviver fora da página.** Ela permaneceu nos marcadores, sobre o que o app avisa, e nas descrições ocultas das imagens, mesmo depois da limpeza.\n\nA limpeza padrão do Acrobat removeu a palavra em todos os lugares que verificamos, mas a maioria das páginas perdeu o texto selecionável e virou imagem."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -541,20 +541,20 @@
       "t": "A issue aberta do PdfCraft sobre imagens"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "cefc18710e6f",
-      "t": "A ferramenta de linha de comando do PdfCraft manteve as respostas em três formulários comuns. Ela oferece suporte apenas parcial a um tipo de formulário mais antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário permaneceram editáveis após salvar e reabrir."
+      "h": "5d397a759ec2",
+      "t": "As respostas ficaram nas cópias salvas pelo PdfCraft de três formulários comuns. Ele oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário continuaram editáveis depois de salvar e reabrir."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "820f24996fe9",
-      "t": "A ferramenta de linha de comando do PdfCraft substituiu uma palavra, mas marcadores e recuos se deslocaram em uma página. Ela se recusou a editar um arquivo assinado. Seus criadores alertam que a edição de texto é limitada. No Acrobat Pro, uma alteração de uma palavra manteve as mesmas quebras de linha após reabrir. Não testamos colunas, tabelas ou digitalizações."
+      "h": "0cd757ca5e24",
+      "t": "Substituir uma palavra deslocou marcadores e recuos em uma página, e um arquivo assinado não pôde ser editado de forma alguma. Os criadores avisam que a edição de texto é limitada. No Acrobat Pro, uma alteração de uma palavra manteve as mesmas quebras de linha depois de reabrir. Colunas, tabelas e digitalizações não foram testadas."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
       "t": "Uma anotação e um destaque adicionados com a ferramenta de linha de comando do PdfCraft apareceram em outro leitor de PDF."
     },
     "rev:pdfcraft:note:organize-pages": {
-      "h": "8ad6486fb29b",
-      "t": "O PdfCraft aplica as alterações de página quando você salva. O editor web baixa uma cópia. A ferramenta de linha de comando sobrescreve o original, a menos que você informe um novo nome de arquivo."
+      "h": "72b7252bc4f2",
+      "t": "Salvar aplica as mudanças de página na hora. O editor da web baixa uma cópia, mas a ferramenta de linha de comando sobrescreve o original se você não der um novo nome de arquivo a ele, então guarde uma cópia de segurança."
     },
     "rev:pdfcraft:note:combine-pdfs": {
       "h": "97c840dbaa9b",
@@ -585,8 +585,8 @@
       "t": "O leitor integrado do PdfCraft perde acentos, então confira nomes como José. Instalar o Tesseract, um leitor de texto gratuito, adiciona mais idiomas."
     },
     "rev:pdfcraft:note:permanent-redaction": {
-      "h": "b3387ae161b3",
-      "t": "Evite o PdfCraft para digitalizações, fotos e detalhes sensíveis. A palavra visível desapareceu, mas o aplicativo para Mac também excluiu a foto atrás dela. A ferramenta de linha de comando deixou a palavra em descrições ocultas da imagem. O Acrobat manteve a foto. Com a limpeza ativada, ele removeu a palavra oculta, mas transformou a maioria das páginas em imagens sem texto selecionável. Com a limpeza desativada, a palavra oculta permaneceu."
+      "h": "8dc2834e3a61",
+      "t": "Evite o PdfCraft para digitalizações, fotos e detalhes sensíveis. Tarjar uma palavra apagou toda a foto atrás dela, e a palavra permaneceu nas descrições ocultas das imagens. O Acrobat manteve a foto: com a limpeza ativada, ele removeu a palavra oculta, mas transformou a maioria das páginas em imagens sem texto selecionável; com a limpeza desativada, a palavra oculta permaneceu."
     },
     "rev:pdfcraft:note:trusted-timestamps": {
       "h": "a7d10919ffe7",

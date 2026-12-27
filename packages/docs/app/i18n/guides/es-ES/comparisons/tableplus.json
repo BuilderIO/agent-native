@@ -477,8 +477,8 @@
       "t": "para editar tablas de MySQL en Windows, donde pasar a la siguiente fila guarda el cambio"
     },
     "orig:tableplus:perf.summary": {
-      "h": "5cda56d6802d",
-      "t": "**TablePlus hizo mucho más rápida la consulta de un resultado grande de MySQL.** Las filas aparecieron en menos de un segundo, mientras que DBeaver tardó unos 21 segundos.\n\nCon exportaciones grandes a CSV, la ventaja pasó a DBeaver, que terminó unos 22 segundos antes."
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus hizo que explorar un resultado grande de MySQL fuera mucho más rápido.** Las filas aparecieron en menos de un segundo, mientras que DBeaver tardó mucho más.\n\nPara las exportaciones grandes a CSV la ventaja pasó a DBeaver, que terminó antes."
     },
     "orig:tableplus:perf.scope": {
       "h": "088c1656440c",
@@ -845,16 +845,16 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "5cda56d6802d",
-      "t": "**TablePlus hizo mucho más rápida la consulta de un resultado grande de MySQL.** Las filas aparecieron en menos de un segundo, mientras que DBeaver tardó unos 21 segundos.\n\nCon las exportaciones CSV grandes, la ventaja pasó a DBeaver, que terminó unos 22 segundos antes."
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus hizo que explorar un resultado grande de MySQL fuera mucho más rápido.** Las filas aparecieron en menos de un segundo, mientras que DBeaver tardó mucho más.\n\nPara las exportaciones grandes a CSV la ventaja pasó a DBeaver, que terminó antes."
     },
     "cmp:tableplus:trial.method": {
       "h": "2497bb486b07",
       "t": "24 de diciembre de 2026 · Medimos cuatro trabajos en la misma base de datos MySQL 8.4.9: ejecutar una unión, cargar 50,000 filas, exportar 2,000,000 filas a CSV y enumerar 5,000 tablas. No medimos iniciar las apps, escribir consultas, editar datos ni otras bases de datos. TablePlus 27.6.0, en su versión gratuita, y DBeaver 26.3.1 funcionaron en un MacBook Pro con M2 Pro, 16 GB, macOS 26.5.2. Tres rondas, turnándose para empezar primero. Cada tiempo va desde nuestro clic o pulsación hasta que el resultado está en pantalla, y para la exportación hasta que el archivo está completo. TablePlus funcionó en su versión gratuita, que permite dos pestañas. Desactivamos sus actualizaciones automáticas antes de la prueba. TablePlus no tenía límite de filas y DBeaver estaba configurado para cargar hasta 50,000 filas. Ambas apps ya estaban conectadas a la base de datos antes del trabajo que enumera 5,000 tablas. Elegir las opciones de exportación y escribir el nombre del archivo no están en los tiempos. Eso dejó fuera unos 9 segundos por exportación en TablePlus y unos 14 en DBeaver, incluidas nuestras propias comprobaciones. La exportación termina cuando el archivo está completo, no cuando la app muestra su mensaje. Los dos archivos difieren en tamaño en torno a un 2%, porque DBeaver pone comillas alrededor de las fechas y los nombres de columna. Ambos tenían las 2,000,000 filas correctas. En las rondas 2 y 3, una cubierta en nuestras imágenes de comprobación ocultó una pequeña parte de los resultados de DBeaver, y el primer lector de imágenes no pudo decidirse por dos imágenes. Un segundo lector las aceptó, como permiten nuestras reglas. En la práctica, las imágenes alrededor del final de un trabajo de TablePlus quedaban demasiado separadas. Repetimos la práctica para ese trabajo, no las rondas contadas. Comprobamos solo una vez durante un paso."
     },
     "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "aee596e9ecf0",
-      "t": "La nota de velocidad de DBeaver viene de nuestra prueba de PostgreSQL contra DataGrip. Los tiempos junto a TablePlus son de MySQL."
+      "h": "154d9fde0a87",
+      "t": "La nota de velocidad de DBeaver procede de PostgreSQL, no de estos tiempos de MySQL."
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
@@ -953,8 +953,8 @@
       "t": "Un plan de consulta mostrado como árbol con costes en DBeaver."
     },
     "cmp:tableplus:speed[DbGate]": {
-      "h": "32da4ce4c3ab",
-      "t": "DbGate obtuvo su calificación de velocidad en nuestra prueba con DataGrip. TablePlus no participó en esa prueba."
+      "h": "7a35ec20d099",
+      "t": "La letra de velocidad de DbGate procede de su prueba frente a DataGrip, no de TablePlus."
     }
   }
 }

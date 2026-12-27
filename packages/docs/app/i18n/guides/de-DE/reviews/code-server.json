@@ -101,8 +101,8 @@
       "t": "Eine TypeScript-Datei in VS Code (OSS). Die Funktion plan in Zeile 6 wird ausgewählt und eingeklappt. Dadurch wird der Funktionsrumpf in Zeile 7 ausgeblendet. Beim Ausklappen wird Zeile 7 wieder angezeigt. Anschließend springt der Cursor zurück zu Zeile 1."
     },
     "rev:code-server:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code war bei „Replace All“ in großen Dateien zuerst fertig.** Zed sparte beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+      "h": "9a4eb835f530",
+      "t": "**Bei großen Dateien war VS Code am schnellsten, um Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim Bearbeiten vieler Stellen gleichzeitig.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -133,8 +133,8 @@
       "t": "**Ihre Projektdateien funktionieren wie gewohnt,** aber einige Erweiterungen fehlen möglicherweise."
     },
     "rev:code-server:compat.table.caption": {
-      "h": "97d6ebf2e1ad",
-      "t": "Wir haben die Einträge in Open VSX gezählt. Ob die Erweiterungen in der Agent-Native-Version funktionieren, haben wir nicht getestet."
+      "h": "9445172249ec",
+      "t": "Die Auflistung in Open VSX bedeutet nicht, dass eine Erweiterung hier funktioniert; wir testeten sie nicht."
     },
     "rev:code-server:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "36 von 50 aufgeführt"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "569826c28793",
-      "t": "Open VSX führte 36 der 50 meistinstallierten VS-Code-Erweiterungen auf, die wir geprüft haben (darunter GitLens, Prettier und ESLint). **Pylance, Live Share, Remote SSH, Dev Containers und Microsofts C#- und C++-Tools fehlten.**"
+      "h": "a8aaef35b207",
+      "t": "**Nur 36 der 50 am häufigsten installierten VS-Code-Erweiterungen sind in Open VSX aufgeführt.** Pylance, Live Share, Remote SSH, Dev Containers und Microsoft C#/C++ fehlen, prüfen Sie also Ihre eigenen Erweiterungen dort, bevor Sie wechseln."
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

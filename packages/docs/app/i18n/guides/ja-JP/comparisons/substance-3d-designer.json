@@ -253,8 +253,8 @@
       "t": "Designer プロジェクトは持ってこられますか？"
     },
     "alt:substance-3d-designer:compat.body": {
-      "h": "c03df5c5e4bd",
-      "t": "**コピーで作業し、元の SBS ファイルをそのリソースフォルダと一緒に保ってください。** プロジェクトを開くときは細部のレベルを確認してください。コピー2件はより細かい細部を示し、MaterialCraft は元の指定なしの場所に1024ピクセルのサイズを保存しました。"
+      "h": "786ef481f616",
+      "t": "**コピーで作業し、元の SBS ファイルとそのリソースフォルダを保持してください。** Designer でプロジェクトを開き直す際はテクスチャ解像度を確認してください。MaterialCraft は元のデフォルトサイズより大きなサイズで保存することがあるためです。"
     },
     "alt:substance-3d-designer:compat.evidence": {
       "h": "681317bd2c7b",
@@ -293,12 +293,12 @@
       "t": "12件のうち12件が開いた"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[1]": {
-      "h": "17d7d9b0a688",
-      "t": "私たちの変更を保ったのは12件のうち7件"
+      "h": "39470a286dad",
+      "t": "12 件中 7 件が編集を保持"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "a61e2f7c586b",
-      "t": "12個のプロジェクトはすべて MaterialCraft のウェブ版で開き、うち7個は変更が反映された状態で Designer でも開き直せました（確認では4個が正しく見えました）。残りの5個はすべて同じブロックで作られた金属で、**変更内容とブロック間の接続が失われました**。"
+      "h": "52e9fd401e28",
+      "t": "12 プロジェクトすべてが開き、7 件が編集保持のまま Designer に戻りました（4 件は元の見た目と一致）。残り 5 件は **編集とブロック間の接続を失いました**。"
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -325,8 +325,8 @@
       "t": "Substance 3D Designerで作成した石のマテリアル。つながったブロック、円柱に適用した状態、平面画像を表示"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Makerでは、テクスチャを少しずつ調整しやすくなっています**。Levelsの調整にかかった時間は、Material Makerでは1秒未満、MaterialCraftでは約9秒でした。\n\nMaterial Makerはプロジェクトを開くのも、テクスチャを書き出すのも早く済みました。1つのマテリアルで計測しました。DesignerはAdobeへのサインインが必要だったため、比較には含めていません。"
+      "h": "8efadeb4a751",
+      "t": "**Material Maker はマテリアルを 1 回の変更ずつ微調整するときはるかに俊敏に感じられます。** レベルの調整はここではほぼ即時ですが、MaterialCraft ではほぼ 9 秒間止まることがあります。\n\nMaterial Maker はプロジェクトを開くことと完成テクスチャのエクスポートも速いです。Substance 3D Designer はここには含まれておらず、結果は他のグラフで異なる場合があります。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "f30e6dc7a6d3",
@@ -349,12 +349,12 @@
       "t": "MaterialCraft には日常的に使うツールのほとんどと、大規模なライブラリがそろっています。**Designer の SBSAR ファイルなら、スライダーをほかのアプリに引き継げます。** Material Maker にも制作ツールの多くがそろっていますが、対応するプロジェクト形式に SBS は含まれていません。"
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "ec4f7eb0a757",
-      "t": "**ほかの人が SBSAR ファイルを使って Painter でマテリアルを調整する場合や、Designer のライブラリを使っている場合は、Substance 3D Designer を使い続けましょう。**\n\n**ゲーム用のマテリアルを作る方には、Material Maker がおすすめです**（Unity、Unreal、Godot）。Designer のプロジェクトを移す必要もありません。まず小さなプロジェクトで試してください。Linux では一度クラッシュしましたが、再試行すると動きました。\n\n**Designer に似たレイアウトでマテリアルを作りたい方は、MaterialCraft を試してみましょう。** 完成画像だけが必要な場合に向いています。"
+      "h": "12b67fef1e2c",
+      "t": "**他の人が Painter で SBSAR ファイル経由でマテリアルを調整する場合は、Substance 3D Designer のままでいてください。** または Designer のライブラリに頼っている場合もです。\n\n**ゲーム用マテリアル（Unity、Unreal、Godot）を作成し、持ち込む Designer プロジェクトがない場合は Material Maker を検討してください。** 最初はよく保存してください。当社が作業中に一度クラッシュしましたが、プロジェクトを開き直すと正常に動作しました。\n\n**Designer のようなレイアウトでマテリアルを構築したい場合は MaterialCraft を試してください。** 必要なのが完成画像のみの場合に限ります。"
     },
     "cmp:substance-3d-designer:method": {
-      "h": "329cbb6756b7",
-      "t": "Substance 3D Designer の機能は、Adobe のドキュメントをもとに確認しました。SBS は Designer 独自の形式なので、互換性は 100 としています。互換性を個別にテストしたわけではありません。\n\nGet を使うと、MaterialCraft の Web 版がインストールされます。タイル、画像の書き出し、FX-Map の確認には、Mac アプリとコマンドラインツールを使いました。開発元のドキュメントとソースコードも確認しました。\n\nMac で MaterialCraft の Web 版 (0.5.0) と Designer 16.1.2 を使い、Designer のプロジェクト 12 個を試しました。12 個とも、ほかの人が作成して公開したものです。そのうち 5 個は、同じ 6 個のブロックを使い、値だけを変えた金属です。\n\n各プロジェクトを MaterialCraft で 15 分以内に開き、値を 1 つ変更して SBS 形式で保存しました。次に、コピーを Designer で開き、同じ変更を加えた元のプロジェクトと並べて確認しました。途中から、変更後の再計算には 30 分の上限を設けました。\n\n最初の試行で結果が出なかったプロジェクト 2 個は、もう一度試し、2 回目の結果だけを集計しました。12 個すべてを MaterialCraft で開けました。保存したコピーのうち 12 個中 7 個は、修復なしで Designer でも開き、変更も反映されていました。その 7 個のうち 4 個は、2 つの AI モデルが保存したコピーを評価し、どちらも問題ないと判断しました。人による評価ではありません。7 個のうち石とさびの 2 個は、元のプロジェクトより細かいディテールが表示されました。MaterialCraft は画像サイズ 1024 px をコピーに保存します。元のプロジェクトでは画像サイズが指定されていなかったため、Designer は 256 px で描画します。最後の 1 個である木の板のセットについては、評価が一致しませんでした。残りの 5 個は金属です。Designer ではブロック間の接続が失われた状態で開き、変更も反映されていませんでした。MaterialCraft では、元のプロジェクトを Designer で見ると色が表示されるのに、スペキュラーとグロスの画像が黒くなっていました。MaterialCraft 内でのほかの 7 個の表示は評価していません。2 つのアプリで画像サイズと 3D ライトの条件をそろえていなかったためです。これは私たちのミスです。評価結果を確認したあと、この比較は除外することにしました。\n\nMac で MaterialCraft のコマンドラインツールを使い、パターン、ノイズ、マテリアルを 1024 ピクセルでレンダリングしました。180 個中 163 個をレンダリングでき、残りの 17 個は失敗しました。Dirt 4 もその中に含まれます。\n\nMaterial Maker 1.8 を Linux と Mac で確認しました。Blender から書き出した画像 6 個はすべて開けました。Linux では、接続されたブロック、ライブラリ、3D プレビュー、SVG アートワーク、書き出し、SBSAR の公開、調整可能なマテリアルを確認しました。\n\nMac では、グラフのブックマークを確認しました。また、MaterialCraft で自分たちが作成した SBS ファイルを 1 つ開こうとしましたが、何も開きませんでした。Material Maker のコードでは、独自の 2 種類のプロジェクトファイルしか読み込めません。そのため、互換性の評価は 0 です。各項目には試した内容を記載し、それ以外はドキュメントとソースコードをもとにしています。\n\n機能の評価は 2 通りで算出します。1 つは不明な項目を除外し、もう 1 つは不明な項目を未対応として数えます。評価の文字が一致した場合は、低いほうのスコアを採用します。評価の文字が異なる場合、または機能の 5 分の 1 を超える項目が不明な場合は、評価を付けません。\n\nMaterialCraft と Material Maker を、Linux の NVIDIA L4 GPU で、同じ 4096 ピクセルのマテリアルグラフを使って計測しました。Substance 3D Designer は Adobe へのサインインが必要なため、この Linux でのテストには含めていません。"
+      "h": "55ccc6622471",
+      "t": "Substance 3D Designer の機能は Adobe のドキュメントから得ました。SBS は Designer 自身の形式であるため、当社は互換性を 100 と数えます。互換性は別途テストしていません。\n\nGet は MaterialCraft の Web 版をインストールします。タイル、画像エクスポート、FX-Map のチェックには Mac アプリとコマンドラインツールを使用しました。また提供元のドキュメントとソースコードも確認しました。\n\nMaterialCraft の Web 版（0.5.0）と Designer 16.1.2 の両方で、Mac 上で Designer プロジェクト 12 件を試しました。12 件すべてを他の人が作成して公開しました。5 件は同じ 6 ブロックから異なる値で構築されたメタルです。\n\n各プロジェクトを MaterialCraft で 15 分以内に開き、値を 1 つ変更し、SBS として保存し、そのコピーを Designer で元の変更適用済み版と並べて開きました。途中で、変更後の再計算に 30 分の制限を設定しました。\n\n2 プロジェクトは 1 回目に結果なく終わったため 2 回目を試し、2 回目のみを数えます。12 件すべてが MaterialCraft で開き、保存したコピーのうち 7 件が Designer で当社の変更が適用された状態で修復なしに開き、その 7 件中 4 件が両方の AI リーダーに正しく見えました（AI モデル 2 つが人間ではなく保存コピーを判定）。7 件中 2 件（石と錆）は元より細部が細かく見えました。MaterialCraft はコピーに 1024 px の画像サイズを保存します。これらの元ファイルはサイズを指定していないため、Designer では 256 px で描画します。最後の 1 件（木板一式）についてはリーダーの意見が割れました。残り 5 件のコピーはメタルです。これらは Designer でブロック間の接続なしに開き、当社の変更はそこにはありませんでした。MaterialCraft では、それらの specular と gloss の画像は黒でしたが、元ファイルは Designer で色を示します。他の 7 件が MaterialCraft 内部でどう見えたかはスコアしませんでした。2 つのアプリを同じ画像サイズや同じ 3D ライトに設定していなかったためです。これは当社のミスであり、リーダーの回答を見た後、その比較は除外することにしました。\n\nMac では、MaterialCraft のコマンドラインツールがパターン、ノイズ、マテリアル 180 件中 163 件を 1024 ピクセルでレンダリングしました。残り 17 件は失敗し、Dirt 4 も含みます。\n\nMaterial Maker 1.8 を Linux と Mac で確認しました。Blender エクスポートからの画像 6 件すべてが開きました。Linux では接続済みブロック、ライブラリ、3D プレビュー、SVG アートワーク、エクスポート、SBSAR 公開、調整可能なマテリアルを確認しました。Material Maker は Linux で色制御の再接続中に一度クラッシュしましたが、再試行では動作しました。\n\nMac ではグラフのブックマークを探しました。また、MaterialCraft で自作した SBS ファイル 1 件をそこでも開こうとしましたが、何も開きませんでした。Material Maker のコードは自社方式のプロジェクトファイル 2 種のみを読み込むため、互換性スコアは 0 です。各行には当社が試した内容を示し、残りはドキュメントとソースコードから得ています。\n\n機能スコアは 2 回計算します。最初は未知を除外し、次に不足として数えます。グレード文字が一致すれば低いスコアを使用します。文字が異なる場合、または機能の 5 件に 1 件超が未知の場合にはグレードを与えません。\n\nMaterialCraft と Material Maker は、NVIDIA L4 GPU 搭載 Linux 上で同じ 4096 ピクセルのマテリアルグラフで計測しました。Substance 3D Designer には Adobe サインインが必要なため、この Linux テストには含まれていません。"
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -365,8 +365,8 @@
       "t": "3つすべてが作業しながらモデル上でマテリアルを表示します。Linux で Material Maker プロジェクト1つを開き直すと、平坦画像は正しいままモデルがピンクに変わりました。理由は分かりません。"
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "3a424f117192",
-      "t": "MaterialCraft のウェブ版で試した Designer プロジェクトは、12個すべて開きました。保存したコピーのうち7個は、変更が反映された状態で修復なしに Designer で開き、そのうち4個は確認時に正しく見えました。MaterialCraft の開発元は、すべての変更を元に戻せるとは保証していません。元のファイルを残し、コピーで作業してください。SBS は Material Maker が対応形式として挙げているプロジェクト形式ではありません。"
+      "h": "5c04a88dd4c3",
+      "t": "コピーで作業し、元は保持してください。Designer プロジェクト 12 件すべてが MaterialCraft で開き、7 件が編集保持のまま Designer に戻り、4 件が元の見た目と一致しました。MaterialCraft の提供元はすべての変更が戻ることを約束していません。SBS は Material Maker が挙げるプロジェクト種別ではありません。"
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
       "h": "eea2da0ace02",
@@ -453,8 +453,8 @@
       "t": "GitHub、2026年"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "7fcaee5a7976",
-      "t": "Material Maker では**テクスチャを少しずつ調整しやすく**なっています。Material Maker で Levels を調整する処理は1秒未満でしたが、MaterialCraft では約9秒かかりました。\n\nMaterial Maker はプロジェクトを開く処理とテクスチャの書き出しも速く完了しました。マテリアル1件の処理時間を測りましたが、Adobe サインインが必要な Designer は比較に含められませんでした。"
+      "h": "8efadeb4a751",
+      "t": "**Material Maker はマテリアルを 1 回の変更ずつ微調整するときはるかに俊敏に感じられます。** レベルの調整はここではほぼ即時ですが、MaterialCraft ではほぼ 9 秒間止まることがあります。\n\nMaterial Maker はプロジェクトを開くことと完成テクスチャのエクスポートも速いです。Substance 3D Designer はここには含まれておらず、結果は他のグラフで異なる場合があります。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "134dbf864f9e",
@@ -463,14 +463,6 @@
     "cmp:substance-3d-designer:trial.gn[Substance 3D Designer]": {
       "h": "e4a540ddbd6b",
       "t": "Substance 3D Designer の時間は測っていません。Adobe サインインが必要なため、Linux テストには含めていません。"
-    },
-    "cmp:substance-3d-designer:trial.gn[MaterialCraft]": {
-      "h": "7e1cc76330b6",
-      "t": "MaterialCraftのウェブアプリを、NVIDIA L4搭載のLinuxで計測しました。マテリアルはCPU 1スレッドでチャンネルあたり16-bitで計算し、ZIPファイル1つに書き出します。"
-    },
-    "cmp:substance-3d-designer:trial.gn[Material Maker]": {
-      "h": "69ded5c75ecc",
-      "t": "Material MakerをNVIDIA L4でVulkanを使ってLinux上でネイティブ実行し、計測しました。既定ではGPU上に16-bit浮動小数点（rgba16f）でグラフを描画し、PNGファイル3つを個別に書き出します。"
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",

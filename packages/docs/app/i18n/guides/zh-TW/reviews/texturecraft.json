@@ -25,8 +25,8 @@
       "t": "**Painter 使用者會認得圖層堆疊，以及模型旁邊的平面貼圖。**將材質拖到模型上即可建立填色圖層，再加上遮罩，讓材質只套用到相機機身的皮革部分。"
     },
     "rev:texturecraft:result": {
-      "h": "1dff230559a0",
-      "t": "您可以匯入 OBJ、FBX、glTF 和 USD 檔案。在我們的 Mac 上，建立新專案後，就能使用無法直接開啟的 OBJ 檔案。"
+      "h": "f1908e291071",
+      "t": "你可以匯入 OBJ、FBX、glTF 和 USD 檔案。如果 OBJ 無法直接開啟，請先建立新專案，再在其中匯入網格。"
     },
     "rev:texturecraft:snag": {
       "h": "227a9bbe7693",
@@ -61,8 +61,8 @@
       "t": "**繪製時可以隨時檢查效果。** 在 Mac 上，您在平面貼圖上畫的筆觸會顯示在 3D 模型上，能提早發現畫錯位置的筆跡。"
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "5aa058b3ad79",
-      "t": "**不用畫筆也能做出表面質感。**我們用圖層和遮罩，為相機加上皮革背帶、玻璃鏡頭和磨損的金屬邊框。這些質感是透過命令列製作的。"
+      "h": "37232721d4f2",
+      "t": "**不用畫筆也能建立表面效果。** 疊加填充圖層、遮罩和邊緣磨損，就能在同一個模型上結合皮革、金屬和玻璃。"
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -105,8 +105,8 @@
       "t": "TextureCraft 烘焙模式中的灰色相機，左側列出要烘焙的貼圖"
     },
     "rev:texturecraft:perf": {
-      "h": "be6f7b96f4ea",
-      "t": "ArmorPaint **整體完成速度最快**，開啟雕刻模型只花 1.7 秒，烘焙 4K 著色貼圖則花 2.6 秒。TextureCraft 匯出三張 4K 遊戲貼圖的速度最快（2.1 秒；ArmorPaint 為 2.6 秒，Material Maker 為 6.4 秒），而烘焙在 TextureCraft 花 5.7 秒，在 Material Maker 花 25 秒。\n\nArmorPaint 加入比較前，TextureCraft 的評分是 A，因為評分方式是將每款應用程式與各項工作中速度最快的應用程式比較。我們沒有測 Substance 3D Painter 的時間，因為它需要登入 Adobe。"
+      "h": "dcc713ed1754",
+      "t": "**整體而言 ArmorPaint 感覺最快**，尤其是在開啟細節豐富的模型和烘焙 4K 貼圖時。TextureCraft 匯出已完成的 4K 遊戲紋理稍快一些，而 Material Maker 在烘焙方面落後許多。\n\nSubstance 3D Painter 在這裡沒有計時，較重的多磚（multi-tile）專案速度可能不同。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -217,8 +217,8 @@
       "t": "無法讀取 SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "db9215a095dd",
-      "t": "TextureCraft 的命令列工具**拒絕了全部 12 個 Painter 專案**。其開發藍圖指出，目前沒有 SPP 讀取器。"
+      "h": "76cd9c25ff23",
+      "t": "**12 個 Painter 專案全數被拒**，而且 TextureCraft 的路線圖表示它沒有 SPP 讀取器。"
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -233,16 +233,16 @@
       "t": "透過 New Project 開啟"
     },
     "rev:texturecraft:compat.table.row[2].c[1]": {
-      "h": "a43c300a578f",
-      "t": "有個 OBJ 無法直接開啟時，我們仍可透過 File > New Project 載入它。"
+      "h": "f6287c18273d",
+      "t": "改從 File > New Project 開始，它能開啟直接開啟時被拒的 OBJ。"
     },
     "rev:texturecraft:story:wear-and-scratches.heading": {
       "h": "448612f0d0e3",
       "t": "我可以讓邊緣看起來有磨損嗎？"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "abb65a3aa221",
-      "t": "**邊緣磨損產生器可露出漆面下的金屬，不必逐一描繪邊緣。**在我們的相機模型上，遮罩讓鏡頭邊框露出鎳金屬。\n\n請先烘焙模型；若模型有變更，也要重新檢查烘焙結果。需要更新的貼圖旁會顯示時鐘圖示。\n\nAdobe 的 Metal Edge Wear 工具也會使用烘焙貼圖來定位邊緣。"
+      "h": "b626e4e18214",
+      "t": "**邊緣磨損產生器不用你逐邊描繪，就能露出油漆下方的金屬。** 這裡在表面貼圖烘焙完成後，它會在鏡頭邊框沿線露出明亮的鎳金屬。\n\n請先烘焙模型，模型有變更時再檢查一次烘焙結果。留意需要更新的貼圖旁是否有時鐘圖示。\n\nAdobe 的 Metal Edge Wear 工具同樣使用烘焙貼圖來定位邊緣。"
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "可以直接在模型上手繪嗎？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "17ddcbb93752",
-      "t": "**適合放置標記，但依賴前請先試試自己的觸控筆。**您可以在平面貼圖上繪製，並查看筆畫落在模型上的位置。\n\n在 Mac 上，我們在平面貼圖繪製的勾號，同時出現在匯出的顏色和粗糙度貼圖中。TextureCraft 也說明，您可以直接在模型上跨接縫繪製，不會標記到背面。\n\n**觸控筆支援比 Painter 新。**TextureCraft 的版本資訊提到 Mac 和 Linux 支援感壓，但使用指南指出桌面瀏覽器不支援。\n\n有位使用者表示，用觸控筆調整筆刷大小時，很難避免同時改變硬度。Adobe 文件說明 Painter 支援以感壓調整大小和流量。\n\n我們尚未在這兩款應用程式中測試繪圖板。"
+      "h": "803b01c35bfa",
+      "t": "**放標記很好用，但依賴它之前先試試你自己的筆。** 你可以在平面紋理上繪畫，並看到筆觸落在模型上的位置。\n\n在平面紋理上畫的標記會帶到匯出的顏色貼圖和粗糙度貼圖。TextureCraft 也支援直接在模型上跨接縫繪畫，不會在背面留下痕跡。\n\n**筆支援比 Painter 新。** TextureCraft 的發行說明提到 Mac 和 Linux 支援壓感，但其指南排除了桌面瀏覽器中的支援。\n\n有一名使用者說，用筆很難只改筆刷大小而不改硬度。Adobe 的文件記載，Painter 以壓感控制大小和流量。\n\n我們尚未在任一應用程式中測試過繪圖板。"
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",

@@ -101,8 +101,8 @@
       "t": "DBeaver 中的虚构渡轮表。一个查询只保留 bikes_left 列中数值为 3 或更大的行。另一个查询则返回所有渡轮。"
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**浏览数据时 DataGrip 更快，导出时 DBeaver 更快。**DataGrip 显示大型 PostgreSQL 查询结果的速度快了约 19 秒。DBeaver 完成大型 CSV 导出的速度快了约 16 秒。"
+      "h": "ae0bf58c1424",
+      "t": "**浏览方面 DataGrip 更快，导出方面 DBeaver 更快。** DataGrip 更早显示了大型 PostgreSQL 结果。DBeaver 更早完成了大型 CSV 导出。"
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10 个文件全部打开"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaver 在编辑器标签页中打开了全部 10 个文件。我们没有连接数据库，也没有运行其中的 SQL。"
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver 打开了全部十个文件。我们没有连接数据库，也没有运行 SQL。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

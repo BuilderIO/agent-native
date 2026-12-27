@@ -519,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "बहुत कम रिपोर्टें"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "Agent-Native Calendar का चित्र हमारे वैकल्पिक Focus Blocks मॉड के साथ दिखाया गया है, किसी अंतर्निहित सुविधा के रूप में नहीं।"
     }
   }
 }

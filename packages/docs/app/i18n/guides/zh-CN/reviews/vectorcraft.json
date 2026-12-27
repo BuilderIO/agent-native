@@ -101,16 +101,16 @@
       "t": "VectorCraft 贡献者"
     },
     "rev:vectorcraft:perf": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 打开我们的详细地图约需 3.5 秒，比 SVG-Edit 快约 1 秒。处理简单徽标时，差异可能不那么明显。\n\n**三款应用保存 SVG 都很快。**VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator 和 VectorCraft 打开精细地图的速度大致相同**，SVG-Edit 慢了大约一秒。在简单标志上你几乎感觉不到差距。\n\n**保存为 SVG 在三款里都感觉很快**，VectorCraft 稍微领先一点。"
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
       "t": "Illustrator 是其自有格式的参照标准，因此我们没有单独测试。总体评分按满分计算。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "59db946fb315",
-      "t": "我们在 VectorCraft 0.25.3 网页版中，对一张宽 2,000 像素的蝴蝶图片使用了 16 色图像描摹和 Expand。在 SVG 中，我们用 Direct Selection 移动了一个点，相邻曲线也随之移动。在 Separations Preview 中，我们可以只查看青色油墨的灰度效果。我们没有打印这幅图。关于 .ai 支持的信息来自开发者文档。我们尚未测试渐变网格或在一个文件中使用多个画板。"
+      "h": "662ae0ae1f37",
+      "t": "我们用网页版 VectorCraft 0.25.3 在一张2,000像素宽的蝴蝶图片上试了16色“图像描摹”（Image Trace）和“扩展”（Expand）。在 SVG 里，我们用“直接选择”（Direct Selection）移动了一个点，相邻曲线随之移动。在“分色预览”（Separations Preview）里，我们能只用灰阶查看青色油墨。我们没有打印这幅图。关于 .ai 支持的信息来自厂商文档，我们读了 MCP 服务器的源代码但没有运行它。我们还没有测试渐变网格或一个文件里的多个画板。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -165,12 +165,12 @@
       "t": "**保存为 .ai 时，图层和实时效果可能会发生变化**。"
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
-      "h": "1a2ddaaf5ce7",
-      "t": "我们的测试中，20 张有 11 张通过"
+      "h": "ce9f1a9cf898",
+      "t": "20 个文件中有 11 个通过"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "8f6fb113e737",
-      "t": "请检查文字后面是否有**粉色方框**，以及地图纯色区域上是否有细线。这是八幅未通过的图中最常见的问题。我们无法评估其中一幅，共 20 幅。"
+      "h": "c323d4dc3797",
+      "t": "请留心**文字后面的粉色方框**和地图纯色区域上的细线，这两个是最常见的问题。"
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -205,8 +205,8 @@
       "t": "图像描摹效果够好吗？"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "91c02a39009e",
-      "t": "**图像描摹更适合风格化作品，不太适合忠实还原。**我们蝴蝶图中的橙色变成了棕色，细节看起来也有斑点。\n\nExpand 可以让您单独更改各个形状的颜色，但处理细节繁多的照片时会比较慢。VectorCraft 建议使用宽度不超过 1,500 像素的图片。"
+      "h": "2bd6de1c8f2e",
+      "t": "**描摹对风格化作品比真实还原的效果更好。** 颜色可能偏移，细部可能看起来斑驳，正如这只蝴蝶中橙色变成了棕色。\n\n“扩展”（Expand）让你给单个形状重新上色，但在一张繁忙照片上很慢。VectorCraft 建议从宽度不超过1,500像素的图片开始。"
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -217,8 +217,8 @@
       "t": "开发者能自动化绘图吗？"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "3b65bf9bf555",
-      "t": "**AI 助手可以通过 VectorCraft 独立命令行应用中的 MCP 服务器绘制和检查图稿**。我们检查了代码，但没有运行服务器。"
+      "h": "a7056cef50f5",
+      "t": "**AI 助手可以通过 VectorCraft 单独命令行应用里的 MCP 服务器绘制和检查作品。** 我们还没有亲自运行这个服务器。"
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -393,8 +393,8 @@
       "t": "**VectorCraft 具备纸面印刷的基本功能，但在承诺交付前，请先测试字体和 PDF。** 它支持 PDF/X 导出、可重复使用的文本样式和分色预览；我们在分色预览中单独查看了青色油墨，没有实际打印。"
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
-      "h": "92b77b71e483",
-      "t": "用户反映缺少可变字体滑块，粘贴时带样式的 Illustrator 文字会拆成多行，而且导出的 PDF 中会出现不均匀的描边过渡。在我们的 SVG 往返测试中，缺失的字体还会导致文字后面出现粉色方框。"
+      "h": "a7c02290009b",
+      "t": "用户报告缺少可变字体滑杆、Illustrator 的样式化文字粘贴后拆成单独的行、参差不齐的描边过渡带入导出的 PDF。导入的 SVG 里缺少字体也可能在文字后面留下方框。"
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
       "h": "43f542e7f991",
@@ -405,8 +405,8 @@
       "t": "MCP 服务器"
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
-      "h": "4e98c30f9400",
-      "t": "，可用于绘制和检查图稿。我们检查了相关代码，但没有运行服务器。"
+      "h": "d33fa3bfc242",
+      "t": " 用于绘图和检查作品。我们还没有亲自运行这个服务器。"
     },
     "rev:vectorcraft:note:export-artwork": {
       "h": "b36c0211a3fc",

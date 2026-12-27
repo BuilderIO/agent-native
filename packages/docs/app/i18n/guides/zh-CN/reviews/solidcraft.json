@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "ab6b518fecb6",
-      "t": "**切换前请先导出一份 STEP 副本。** SolidCraft 无法打开我们测试的任何 SOLIDWORKS 零件文件。使用 STEP 文件可以编辑形状，但原始草图和配合关系会丢失。"
+      "h": "6a9e84a5a616",
+      "t": "**切换前请索要一份 STEP 副本。**SolidCraft 无法打开原生 SOLIDWORKS 零件文件。有了 STEP 你可以编辑形状，但会丢失原始草图和配合关系。"
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -69,8 +69,8 @@
       "t": "**用户表示，他们会借助 AI 制作零件。** 桌面聊天支持 Claude Code 和 Codex。"
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "de24b302cd43",
-      "t": "**您需要一份 STEP 副本。**我们测试的 SOLIDWORKS 原生零件都无法打开，SolidCraft 也没有文档说明如何打开装配体。"
+      "h": "ef66e06c6763",
+      "t": "**你需要一份 STEP 副本。**SolidCraft 无法打开原生 SOLIDWORKS 零件，也没有记录对原生装配体的支持。"
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -81,8 +81,8 @@
       "t": "**铣削需要使用其他工具。**SOLIDWORKS 订阅版包含基础铣削功能，而 SolidCraft 将加工功能列在开发路线图中。"
     },
     "rev:solidcraft:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "与 FreeCAD 相比，**SolidCraft 用起来很快**，尤其是在打开大型模型时。SolidCraft 大约一秒就能显示整个模型，而 FreeCAD 需要八秒。\n\nSolidCraft 导出模型所用的时间也大约只有一半。FreeCAD 调整模型尺寸快了半秒，不过在这项操作中崩溃过一次。\n\n我们在 Mac 上测试了一个大型模型。我们没有测量 SOLIDWORKS 的速度，它运行于 Windows。"
+      "h": "c5a1f6fb5075",
+      "t": "**打开和导出重型的 STEP 装配体时，SolidCraft 的感觉比 FreeCAD 灵敏得多。**FreeCAD 缩放整个模型时可能稍快，但请先保存，因为我们的程序在调整大小时崩溃过一次。\n\nSOLIDWORKS 只在 Windows 上运行，所以此处不为其计时，其他模型的速度也可能不同。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -137,12 +137,12 @@
       "t": "使用预期"
     },
     "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "d65401ccdf4c",
-      "t": "尝试的 10 个文件全部被拒，仅能打开"
+      "h": "603a7f9eceab",
+      "t": "10 个零件中 0 个能打开"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "104f54ce51ae",
-      "t": "SolidCraft 无法打开我们的 10 个零件文件（.sldprt）。如果是零件和装配体（.sldasm），请趁您还能使用 SOLIDWORKS 时**另存一份 STEP 格式的副本**。"
+      "h": "d5e0b546d6ec",
+      "t": "原生零件（.sldprt）打不开（10 个中 0 个），原生装配体（.sldasm）不受支持。**趁还用着 SOLIDWORKS 时保存一份 STEP 副本**。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -165,8 +165,8 @@
       "t": "重新打开后仍为实体"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "55e8b55d3d1b",
-      "t": "在 Agent-Native 中，⌘S 会在 SolidCraft 内保存，因此请使用 Download design 将 .sc 文件保存到 Mac。重新打开文件时，实体仍然存在。"
+      "h": "46c631519583",
+      "t": "在 Agent-Native 中，⌘S 在 SolidCraft 内部保存，所以请用“下载设计”保留本地的 .sc 副本。重新打开下载的 .sc 文件后，实体保持完好。"
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",

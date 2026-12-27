@@ -64,7 +64,7 @@ export const deckcraft: AppGuide = {
           app: "PowerPoint file (.pptx)",
           cells: [
             { status: "partial", text: "12 of 19 looked right in both apps" },
-            "All 19 kept the edit and 18 looked right back in PowerPoint. The grade also counts how the same five slides per deck looked in DeckCraft’s web editor.",
+            "Every file kept your edit, and 18 of 19 looked right back in PowerPoint. Some slides can look different in DeckCraft itself, so check both before sending.",
           ],
         },
         {

@@ -519,6 +519,10 @@
     "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "alt:google-calendar:heroNote": {
+      "h": "a5817ea35b99",
+      "t": "A imagem do Agent-Native Calendar é exibida com nosso mod opcional Focus Blocks, e não como um recurso integrado."
     }
   }
 }

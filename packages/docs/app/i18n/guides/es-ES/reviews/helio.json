@@ -25,8 +25,8 @@
       "t": "**Prepárese para una forma de trabajar diferente.** Todas las partes comparten una gran cuadrícula de notas, cada una de su propio color, para que pueda ver cómo se mueve la melodía respecto al bajo.\n\nUse otra app para grabar audio, mezclar pistas o lanzar clips en el escenario."
     },
     "rev:helio:result": {
-      "h": "4f0e27f93edc",
-      "t": "**Puedes escribir la melodía aquí y terminarla en otra app.** Una melodía corta que exportamos como MIDI conservó las notas y el ritmo, aunque cada nota sonó apenas un poco más suave.\n\nNo hemos abierto el archivo en otra app."
+      "h": "ad59943d0e91",
+      "t": "**Puedes escribir la melodía aquí y terminarla en otra app.** Las notas MIDI exportadas pueden conservar sus alturas y su sincronización, aunque las nuestras salieron ligeramente más suaves.\n\nTodavía no hemos abierto un archivo MIDI de Helio en otra app."
     },
     "rev:helio:snag": {
       "h": "19984d24c4f7",
@@ -153,8 +153,8 @@
       "t": "Se conservan los tonos; cambia la velocidad"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "0cb5602974f2",
-      "t": "En una melodía corta, las notas y el ritmo se conservaron al exportarla. Cada nota sonó apenas un poco más suave."
+      "h": "5e66f199e583",
+      "t": "Las alturas y la sincronización se conservaron en una exportación MIDI corta, aunque cada nota salió ligeramente más suave."
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
@@ -189,8 +189,8 @@
       "t": "¿Se puede volver a una versión anterior?"
     },
     "rev:helio:story:saving.body": {
-      "h": "36948f3968ab",
-      "t": "**Sí. Puedes guardar versiones dentro de un proyecto**, así que probar una idea nueva no significa perder la anterior ni tener que guardar una carpeta llena de copias. La página Versions enumera los Project changes a la izquierda, pista por pista, con un Revision tree a la derecha que comienza en Project start.\n\nTu trabajo actual también se conserva. Cuando cambiamos una melodía y salimos de Helio, la edición seguía ahí al volver.\n\nGuarda también una copia de seguridad del proyecto en otro lugar."
+      "h": "a1b62ab8ed5e",
+      "t": "**Sí. Puedes guardar versiones dentro de un proyecto**, para que probar una idea nueva no signifique perder la anterior ni guardar una carpeta llena de copias. La página de versiones enumera los cambios del proyecto a la izquierda, pista por pista, con un árbol de revisiones a la derecha que empieza en Project start.\n\nTu trabajo actual permaneció guardado cuando salimos y volvimos a abrir Helio, aunque aun así deberías guardar una copia de seguridad separada del proyecto."
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "c291c2dbc26a",

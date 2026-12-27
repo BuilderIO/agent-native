@@ -206,7 +206,7 @@ export const comfyui: AppGuide = {
         },
         {
           text: [
-            "Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag. On a 16 GB Mac, generating four images in a row took over six and a half minutes in our timing test, so plan around your hardware speed.",
+            "Check the results before posting them because a square crop that suits shoes might cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes, so plan around your hardware speed.",
           ],
         },
       ],

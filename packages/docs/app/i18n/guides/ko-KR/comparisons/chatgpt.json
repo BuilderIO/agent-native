@@ -125,12 +125,12 @@
       "t": "Open WebUI는 직접 실행하는 채팅 앱으로, 컴퓨터 모델이나 제공업체에 돈을 내 실행하는 모델이 있어요."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Python 질문과 코드 블록 2개 답, 왼쪽 오래된 채팅 목록이 있는 Open WebUI 채팅"
+      "h": "12c057196ac9",
+      "t": "오프라인 테스트 중 Open WebUI 채팅. 프롬프트 위에 첨부된 James Webb 망원경 사진과 아래에 표시된 모델의 갤러리 레이블 답변이 보입니다."
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "저희가 쓴 예시 답이에요."
+      "h": "cb33b7966cd3",
+      "t": "저희 테스트(Open WebUI 0.14.3, 오프라인): 프롬프트 위에 첨부된 망원경 사진에 갤러리 레이블로 답변했습니다."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**프로젝트가 파일을 함께 모아 줘요.** Jan은 프로젝트에 문서를 한 번 올리게 해 안에 있는 모든 채팅이 같은 파일에 물을 수 있어요."
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**웹 검색이 시작 모델의 공간을 뛰게 할 수 있어요.** 검색을 켜면 Jan 자체 모델이 16 GB Mac에서 두 번 다 공간이 부족해 답하지 못했고, 검색을 끄면 같은 질문이 작동했어요."
+      "h": "ddbd94ddcb09",
+      "t": "**웹 검색이 스타터 모델의 여유 공간을 소진할 수 있습니다.** 16 GB Mac에서 웹 검색을 켜면 Jan의 스타터 모델이 전혀 답변하지 않으므로, 답변이 실패하면 검색을 끄세요."
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**시작 모델이 사실을 틀려요.** 검색을 끄면 Lisbon 3일 계획에 Porto에 있는 São Bento 역이 포함됐어요."
+      "h": "2c9fdba6da22",
+      "t": "**스타터 모델은 사실을 잘못 말합니다.** 웹 검색 없이 Porto의 São Bento역을 Lisbon 일정 안에 넣었습니다."
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "ChatGPT 대화를 Gemini로 가져오려면 개인 Google 계정이 있어야 하고 만 18세 이상이어야 합니다. **현재 EEA, 스위스 또는 영국에서는 가져오기를 사용할 수 없습니다**. 새 채팅에는 파일을 따로 첨부하세요."
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Open WebUI 그림: 저희가 쓴 예시 답."
+      "h": "108b1ede46fb",
+      "t": "Open WebUI 사진: 버전 0.14.3 오프라인 테스트. 첨부된 사진은 NASA의 Cosmic Cliffs입니다(NASA, ESA, CSA, STScI)."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",

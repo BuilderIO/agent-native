@@ -33,8 +33,8 @@
       "t": "Vous pouvez fermer un projet, le rouvrir et continuer à peindre sur le même masque."
     },
     "rev:photocraft:snag": {
-      "h": "b2a5e8c5de52",
-      "t": "Sur Mac, un masque que nous avions désactivé semblait toujours actif jusqu’à ce que nous rouvrions le projet. L’image exportée était correcte."
+      "h": "2ed5f5300508",
+      "t": "**Rouvrez le projet si un masque désactivé semble toujours actif.** Cela a réglé le problème sur le Mac, et l'export était correct."
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -49,8 +49,8 @@
       "t": "**Vérifiez vos retouches avant de changer d’outil.** Les courbes, les masques et les modes de fusion couvrent les retouches couleur courantes, mais les plug-ins Photoshop ne se chargent pas et une commande non prise en charge peut interrompre une action."
     },
     "rev:photocraft:takeaway": {
-      "h": "786c1d2d26c5",
-      "t": "**Essayez PhotoCraft pour vos projets personnels ou comme second éditeur de PSD.** L’application est encore en alpha, alors enregistrez souvent, gardez vos originaux et vérifiez le résultat avant de le partager.\n\n**Gardez Photoshop pour les plug-ins, les détourages précis, Generative Fill ou les objets dynamiques déformés.** Quand nous avons remplacé une image dans un objet dynamique déformé, la nouvelle image est apparue à plat."
+      "h": "1a6b71f8d763",
+      "t": "**Essayez PhotoCraft pour des projets personnels ou comme second éditeur PSD.** Il est en alpha précoce, enregistrez donc souvent, gardez vos originaux et vérifiez les résultats avant de partager.\n\n**Gardez Photoshop pour les plug-ins, les détourtages propres, Generative Fill ou les Smart Objects déformés.** Notre image de remplacement a perdu la déformation et est sortie plate."
     },
     "rev:photocraft:activity": {
       "h": "fe7af1f4f9a4",
@@ -129,8 +129,8 @@
       "t": "Des boucles lisses au-dessus d’une vague douce dans Photoshop"
     },
     "rev:photocraft:perf": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor a fait gagner le plus de temps sur les exports PNG pleine taille** sur Mac. Un PNG prenait environ 1.6 seconde dans Compositor et 3.3 dans PhotoCraft.\n\nOuvrir le PSD en couches et l’enregistrer à nouveau était plus serré. Compositor terminait chaque tâche avec moins d’une demi-seconde d’avance sur PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor a exporté un PNG plein format en environ la moitié du temps** de PhotoCraft sur le même Mac. Pour ouvrir et enregistrer un PSD en calques, la différence était de moins d'une demi-seconde dans chaque sens."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",

@@ -37,8 +37,8 @@
       "t": "機能"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "ab6b518fecb6",
-      "t": "**乗り換える前に、STEP形式でコピーしてもらいましょう。** SolidCraftでは、テストしたSOLIDWORKSのパーツファイルをどれも開けませんでした。STEP形式なら形状を編集できますが、元のスケッチと合致は失われます。"
+      "h": "6a9e84a5a616",
+      "t": "**移行する前にSTEPコピーを依頼してください。** SolidCraftはSOLIDWORKSのネイティブ部品ファイルを開けませんでした。STEPなら形状は編集できますが、元のスケッチとメイトは失われます。"
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -69,8 +69,8 @@
       "t": "**ユーザーから、AIで部品を作成できるとの報告があります。** デスクトップチャットではClaude CodeとCodexを利用できます。"
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "de24b302cd43",
-      "t": "**STEP形式のコピーが必要です。** SOLIDWORKS形式の部品はどれも開けず、SolidCraftでアセンブリを開く方法もドキュメントに記載されていません。"
+      "h": "ef66e06c6763",
+      "t": "**STEPコピーが必要になります。** SolidCraftはSOLIDWORKSのネイティブ部品を開けず、ネイティブアセンブリのサポートも文書化されていません。"
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -81,8 +81,8 @@
       "t": "**フライス加工には別のツールが必要です。** SOLIDWORKS はサブスクリプションで基本的なフライス加工に対応していますが、SolidCraft では加工機能は開発ロードマップに記載されています。"
     },
     "rev:solidcraft:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "大きなモデルを開いたとき、**SolidCraftはFreeCADよりも素早く感じられました**。SolidCraftではモデル全体が約1秒で表示されたのに対し、FreeCADでは8秒かかりました。\n\nSolidCraftではモデルの書き出しも約半分の時間でできました。FreeCADはサイズ変更が0.5秒速かったものの、その作業中に一度クラッシュしました。\n\nMacで大きなモデルを1つテストしました。Windowsで動作するSOLIDWORKSの所要時間は計測していません。"
+      "h": "c5a1f6fb5075",
+      "t": "**重いSTEPアセンブリを開くときと書き出すとき、SolidCraftのほうがFreeCADよりはるかに軽快に感じられます。** モデル全体を拡大縮小するときはFreeCADのほうがわずかに速く感じられることがありますが、私たちがリサイズ中にクラッシュしたことがあるため、まず保存してください。\n\nSOLIDWORKSはWindowsでのみ動作するためここでは測定しておらず、速度は他のモデルで異なる場合があります。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -137,12 +137,12 @@
       "t": "想定される動作"
     },
     "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "d65401ccdf4c",
-      "t": "試した10個はすべて拒否。開いたのは対象の形式のみ"
+      "h": "603a7f9eceab",
+      "t": "10件中0件の部品が開けました"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "104f54ce51ae",
-      "t": "テストした10個の部品（.sldprt）は、SolidCraftでは1つも開けませんでした。部品やアセンブリ（.sldasm）を使う場合は、SOLIDWORKSが使えるうちに**STEP形式のコピーを保存**してください。"
+      "h": "d5e0b546d6ec",
+      "t": "ネイティブ部品（.sldprt）は開けず（10件中0件）、ネイティブアセンブリ（.sldasm）もサポートされていません。SOLIDWORKSを使えるうちに**STEPコピーを保存してください**。"
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -165,8 +165,8 @@
       "t": "ソリッドボディとして再度開けます"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "55e8b55d3d1b",
-      "t": "Agent-Native では、⌘S で SolidCraft 内に保存されます。Mac に .sc ファイルを保存するには、Download design を使ってください。ファイルを開き直しても、ソリッドボディは残っていました。"
+      "h": "46c631519583",
+      "t": "Agent-Nativeでは、⌘SはSolidCraft内に保存します。ローカルに .sc コピーを残すにはDownload designを使ってください。ダウンロードした .sc ファイルを再オープンしてもソリッド本体はそのままでした。"
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",

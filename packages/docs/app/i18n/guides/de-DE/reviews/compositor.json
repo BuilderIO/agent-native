@@ -33,8 +33,8 @@
       "t": "Grafiken auf einem Poster zu verschieben fühlt sich ähnlich an wie in Photoshop, und die Ebenen sind im Bedienfeld leicht zu erkennen. Verwenden Sie „Import“ statt „Open Project“, um eine PSD-Datei zu öffnen."
     },
     "rev:compositor:snag": {
-      "h": "d3905bd668a3",
-      "t": "Compositor warnt Sie, wenn Smart Objects in normale Bildebenen umgewandelt werden. Dadurch müssen Sie ein Logo in mehreren Mockups manuell ersetzen. PhotoCraft behielt Smart Objects in beiden kleinen Beispielen, die wir ausprobiert haben."
+      "h": "53d43ce69290",
+      "t": "Compositor warnt Sie, wenn es Smart Objects in normale Bildebenen umwandelt, sodass das Ersetzen eines Logos über Mockups hinweg zu einer manuellen Aufgabe wird."
     },
     "rev:compositor:proof": {
       "h": "2c87233075bb",
@@ -73,8 +73,8 @@
       "t": "**Der Hintergrund wurde stärker entfernt als bei PhotoCraft.** Photoshop ließ mehr von den feinen Federchen der Eule stehen."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "6f7e5d17ddc3",
-      "t": "**Prüfen Sie Farben und Schriftzüge nach dem Import.** Wir sahen, wie grüne Schatten gelb wurden und bei einem Stadtnamen der letzte Buchstabe fehlte, sowohl auf dem Bildschirm als auch im exportierten Bild."
+      "h": "a8958bdf870b",
+      "t": "**Prüfen Sie neben der Zeichenfläche auch das exportierte Bild.** Grüne Schatten wurden gelb, und ein Stadtname verlor an beiden Stellen seinen letzten Buchstaben."
     },
     "rev:compositor:v.bad[1]": {
       "h": "7bfa3e358531",
@@ -101,36 +101,32 @@
       "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
     },
     "rev:compositor:perf": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor sparte bei PNG-Exporten in voller Größe am meisten Zeit** auf dem Mac. Eine PNG dauerte in Compositor etwa 1.6 Sekunden und in PhotoCraft 3.3 Sekunden.\n\nDas Öffnen der mehrlagigen PSD und das erneute Speichern lagen näher beieinander. Compositor beendete jeden Vorgang weniger als eine halbe Sekunde vor PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Beim Öffnen und Speichern einer mehrlagigen PSD betrug der Unterschied in beide Richtungen weniger als eine halbe Sekunde."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop ist der Maßstab für das eigene Format. Deshalb haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
     },
     "rev:compositor:method[1][0]": {
-      "h": "946026c6b0b6",
-      "t": "Für die Beispieldateien im PSD-Format und deren gespeicherte Kopien, Freisteller, das Entfernen von Objekten, das Weltraumfoto und den Namen der Stadt verwendeten wir Compositor 2.1.1. Unsere Kopie lief offline. Die Update-Prüfung und der Zugriff auf die Einstellungen von ChatGPT und Claude waren ausgeschaltet. Außerdem versuchten wir, 10 veröffentlichte Pixelmator Pro-Dateien (.pxd) in Compositor 2.1.1 auf einem Mac mit Apple-Chip zu öffnen. Keine davon ließ sich öffnen. Um die Sonne zu verschieben, das Poster an Photoshop zurückzusenden und ein gespeichertes Projekt erneut zu öffnen, verwendeten wir Version 1.9.5 ohne diese Einschränkungen."
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft behielt Smart Objects in beiden kleinen Beispielen, die wir versuchten."
     },
     "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "Wir verwendeten Compositor 2.1.1 für die Beispiel-PSDs und ihre gespeicherten Kopien, Freistellungen, das Entfernen von Objekten, das Weltraumfoto und den Stadtnamen. Unsere Kopie lief offline, mit ausgeschalteten Prüfungen auf Updates und ohne Zugriff auf die Einstellungen von ChatGPT und Claude."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "Wir versuchten außerdem, 10 veröffentlichte Pixelmator-Pro-Dateien (.pxd) in Compositor 2.1.1 auf einem Mac mit Apple Silicon zu öffnen; keine öffnete sich. Wir verwendeten Version 1.9.5 ohne diese Einschränkungen, um die Sonne zu verschieben, das Poster zurück nach Photoshop zu schicken und ein gespeichertes Projekt erneut zu öffnen."
+    },
+    "rev:compositor:method[4][0]": {
       "h": "50bcea770e22",
       "t": "Wir verwendeten kostenlose Photoshop-Vorlagen von zwei Design-Websites mit der Webversion von PhotoCraft, Version 0.24.6, und Compositor 1.9.5. Wir verglichen, wie jede Vorlage in der App und in Photoshop aussah. Dann bearbeiteten wir die Vorlage in der App, speicherten eine PSD und verglichen sie in Photoshop mit derselben dort vorgenommenen Änderung. Ein Skript prüfte, ob die jeweilige Änderung enthalten war. Zwei KI-Prüfer verglichen die Bilder, ohne zu wissen, mit welcher App sie erstellt wurden. Bei unterschiedlicher Einschätzung entschied ein dritter Prüfer. Wir wollten 20 Vorlagen verwenden, aber nur 19 eigneten sich für den Test. Eine Datei war größer als unser übliches Limit von 100 MB. Nachdem andere Dateien ausgeschieden waren, erhöhten wir das Limit auf 250 MB, um sie einzubeziehen. Häufigste Probleme bei Vorlagen, die in Compositor nicht richtig dargestellt wurden: fehlende oder flachere Texturen, Lichteffekte oder Schattierungen (7) und deutlich veränderte Farben (2)."
     },
-    "rev:compositor:method[3][0]": {
+    "rev:compositor:method[5][0]": {
       "h": "13bf3a279762",
       "t": "Die kleinen Beispieldateien fließen nicht in die Bewertung ein. Compositor öffnete 23 von 26 Beispiel-PSDs. Die drei abgelehnten 32-Bit-Dateien und eine Zeichenfläche schlossen wir aus. Von den 22 verglichenen Dateien sahen zehn in Compositor richtig aus. Wir fügten diesen zehn eine leere Ebene hinzu und exportierten sie als PSD. Ein Skript öffnete sie erneut in Photoshop. Neun sahen mit der Änderung weiterhin richtig aus, fünf davon ließen sich allerdings schlechter bearbeiten. Wir ließen eine Abweichung von bis zu acht Stufen pro Farbkanal auf einer Skala von 0 bis 255 zu."
-    },
-    "rev:compositor:method[4][0]": {
-      "h": "cc1f058044a1",
-      "t": "Für das Freistellen und Entfernen von Objekten behielten wir die Standardeinstellungen bei. Beim Freistellen probierten wir außerdem „Advanced“ aus. Diese Ergebnisse fließen nicht in die Bewertung der Funktionen ein. "
-    },
-    "rev:compositor:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "Vorgehen und Ergebnisse"
-    },
-    "rev:compositor:method[5][0]": {
-      "h": "959e3228a011",
-      "t": "Photoshop-Bild: Der Titel liegt in dieser Datei als Bild vor. Für eine andere Formulierung müssen Sie die Schrift ersetzen."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -169,8 +165,8 @@
       "t": "10 von 19 bestanden"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "ff3413f9a6fd",
-      "t": "Zehn von 19 Vorlagen sahen sowohl in Compositor als auch nach der Rückkehr zu Photoshop mit unseren Änderungen korrekt aus. **Bei sieben gingen Textur oder Schattierung verloren**, bei zwei änderte sich die Farbe."
+      "h": "1bc9faf5a370",
+      "t": "**Prüfen Sie Textur und Schattierung**, bevor Sie ein Design zurück nach Photoshop schicken. Sieben Vorlagen verloren Textur oder Schattierung und zwei änderten die Farbe."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -185,8 +181,8 @@
       "t": "9 von 10 sahen richtig aus"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "db41207192a8",
-      "t": "Neun von zehn Kopien sahen in Photoshop nach dem Hinzufügen einer leeren Ebene weiterhin korrekt aus, aber fünf dieser neun waren schwieriger zu bearbeiten. Bei einem separaten Poster **wandelte Compositor Text in Pixel um**."
+      "h": "ddaeb00b6d86",
+      "t": "Fünf der neun Kopien, die in Photoshop richtig aussahen, waren schwerer zu bearbeiten, obwohl wir nur eine leere Ebene hinzugefügt hatten. Auf einem separaten Poster **verwandelte Compositor Text in Pixel**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -201,8 +197,8 @@
       "t": "Alle 10 getesteten Dateien abgelehnt"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "e272a76f2fd2",
-      "t": "Compositor führt PXD nicht unter den unterstützten Formaten auf und konnte keine der 10 getesteten Dateien lesen. **Exportieren Sie zuerst eine PNG- oder PSD-Datei** aus Pixelmator Pro."
+      "h": "99037ace405a",
+      "t": "**Exportieren Sie zuerst ein PNG oder PSD** aus Pixelmator Pro. Compositor unterstützt keine PXD-Dateien."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -265,8 +261,8 @@
       "t": "Sollten Sie ChatGPT oder Claude verbinden?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "bd3a795dd68a",
-      "t": "**Sie benötigen die Verbindung nur, wenn ein Assistent das geöffnete Projekt bearbeiten soll.** Wir haben den MCP-Server-Code von Compositor auf Funktionen zum Prüfen und Bearbeiten von Ebenen untersucht, ohne ChatGPT oder Claude zu verbinden."
+      "h": "a933b2de6d28",
+      "t": "**Verbinden Sie einen Assistenten nur, wenn er am geöffneten Projekt arbeiten soll.** Der Code von Compositor unterstützt das Untersuchen und Bearbeiten von Layern, aber wir haben beides weder mit ChatGPT noch mit Claude versucht."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -297,8 +293,8 @@
       "t": "Kann das Programm ein Objekt aus einem Foto entfernen?"
     },
     "rev:compositor:story:removing-objects.b[0].t[0]": {
-      "h": "bd5d211fecda",
-      "t": "**Kleine Ablenkungen lassen sich leicht entfernen.** Zwei helle Sterne verschwanden sauber vor einem weichen Nebel."
+      "h": "8feb682a9c1f",
+      "t": "**Kleine Objekte auf einem weichen Hintergrund sind leichter zu entfernen.** Beide hellen Sterne verschwanden sauber aus unserem Nebelfoto."
     },
     "rev:compositor:story:removing-objects.b[1].t[0]": {
       "h": "7012530331dc",
@@ -453,8 +449,8 @@
       "t": "**Prüfen Sie vor der Veröffentlichung den letzten Buchstaben jeder Zeile.** Compositor zeigte NICE als NIC und LYON als LYO an, sowohl auf dem Bildschirm als auch im Export, obwohl die Schrift installiert war.\n\nPhotoshop und PhotoCraft zeigten beide Wörter vollständig an. Probieren Sie bei Postern mit viel Text zuerst PhotoCraft aus."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "6e1fa292a121",
-      "t": "Als wir das Textfeld verbreiterten, erschien der fehlende Buchstabe wieder. Das Wort mussten wir anschließend erneut zentrieren. Bei einem Poster ist das schnell erledigt, bei mehreren dauert es länger."
+      "h": "17d840f49763",
+      "t": "Lassen Sie extra Platz für die Beschriftung. Das Erweitern unseres Textfelds stellte den letzten Buchstaben wieder her, aber wir mussten das Wort erneut zentrieren."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
@@ -699,6 +695,18 @@
     "hl:compositor[1].source": {
       "h": "91939820d0f7",
       "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "cc1f058044a1",
+      "t": "Für das Freistellen und Entfernen von Objekten behielten wir die Standardeinstellungen bei. Beim Freistellen probierten wir außerdem „Advanced“ aus. Diese Ergebnisse fließen nicht in die Bewertung der Funktionen ein. "
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Schritte und Ergebnisse"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop-Bild: Der Titel ist in dieser Datei ein Bild. Um den Wortlaut zu ändern, müssen Sie also die Schrift ersetzen."
     }
   }
 }

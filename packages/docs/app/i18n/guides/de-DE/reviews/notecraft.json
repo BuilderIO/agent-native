@@ -33,8 +33,8 @@
       "t": "Auf einem Mac trennen farbige Abschnitte die Seiten. Suchergebnisse bleiben neben der geöffneten Seite, damit Sie einem Thema über mehrere Notizbücher hinweg folgen können."
     },
     "rev:notecraft:snag": {
-      "h": "cfc2d13a45fa",
-      "t": "Bewahren Sie eine Sicherungskopie außerhalb von Agent-Native auf. Wir konnten ein Notizbuch nicht exportieren, das Menü File fror ein und beim Löschen einer Seite oder eines Abschnitts erschien ein Fehler mit dem Papierkorb. Im neueren Webversion funktionierte das Menü File."
+      "h": "a6e530515303",
+      "t": "Behalten Sie ein Backup außerhalb von Agent-Native. Der Export eines Notizbuchs schlug fehl, das Dateimenü fror ein, und das Löschen einer Seite oder Sektion brachte einen Papierkorbfehler. Das Dateimenü funktioniert in der neueren Webversion."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -77,8 +77,8 @@
       "t": "**Sie können Ihre Notizen auch ohne NoteCraft lesen.** Die eigene Desktop-App von NoteCraft speichert jede Seite samt Text und Bildern in einem Ordner. Um einen zweiten Computer zu nutzen, legen Sie das Notizbuch in einem Ordner ab, den Sie über Dropbox oder iCloud synchronisieren."
     },
     "rev:notecraft:v.bad[0]": {
-      "h": "80121b24abb2",
-      "t": "**Eine Unterstreichung kann auf den falschen Satz zeigen.** Auf den importierten Seiten, die wir geprüft haben, lagen Unterstreichungen und Hervorhebungen etwa zwei Zeilen über den markierten Wörtern."
+      "h": "4a635c475a00",
+      "t": "**Eine Unterstreichung kann auf den falschen Satz zeigen.** Unterstreichungen und Markierungen können etwa zwei Zeilen über den Wörtern sitzen, die sie markierten."
     },
     "rev:notecraft:v.bad[1]": {
       "h": "46d22e78f163",
@@ -113,8 +113,8 @@
       "t": "In einem separaten Mac-Test enthielten zwei der fünf Kursnotizbücher jeweils mehr als 1.000 Bilder. Wir haben die Stiftplatzierung auf zwei Seiten in einem Notizbuch geprüft."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "55dcd0265d3a",
-      "t": "Das Datei-Menü funktionierte in Webversion 0.0.42. In Agent-Native Desktop 0.2.2099 fror NoteCraft 0.0.34 ein, als wir Datei öffneten, und Seite senden gab einen Exportfehler aus."
+      "h": "6424c51b4531",
+      "t": "Das Dateimenü fror in NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 ein, und Seite senden gab einen Exportfehler; in der Webversion 0.0.42 funktionierte es."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -141,8 +141,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "295e3cc969c0",
-      "t": "**Das A deckt importierten Text ab.** Alle zehn Dateien haben diesen Test unter Linux bestanden. Prüfe Bilder und Handschrift separat, bevor du die Originale wegräumst."
+      "h": "527bed10e932",
+      "t": "**Das A umfasst importierten Text.** Alle zehn Dateien bestanden diese Prüfung. Prüfen Sie Bilder und Handschrift separat, bevor Sie die Originale weglegen."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,8 +157,8 @@
       "t": "5 von 5 konvertiert"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "c6b01fd8ac3c",
-      "t": "In einem separaten Test meldete der Mac-Importer **fehlende Bilder oder Dateien** in zwei von fünf Notizbüchern. Auf beiden Seiten, die wir in einem Notizbuch geprüft haben, saßen Stiftstriche etwa zwei Zeilen zu hoch."
+      "h": "22cc498983e2",
+      "t": "Der Mac-Importer von NoteCraft markierte **fehlende Bilder oder Dateien** in zwei von fünf Notizbüchern, und Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -181,8 +181,8 @@
       "t": "Kann ich Notizen neben Bilder setzen?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "b720e56801ca",
-      "t": "**Du kannst eine Beschriftung verschieben, ohne das Bild zu bewegen.** Das lässt Platz für eine Bildunterschrift unter einem Druck und einen Kommentar neben einem anderen.\n\nIn Agent-Native blieben unsere getippten Notizen auch nach einem Neustart dort, wo wir sie abgelegt hatten."
+      "h": "0a380ec20a6b",
+      "t": "**Sie können eine Beschriftung verschieben, ohne das Bild zu verschieben.** Das lässt Platz für eine Unterschrift unter einem Druck und einen Kommentar neben einem anderen.\n\nGetippte Notizen blieben dort, wo wir sie platzierten, selbst nach einem Neustart."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -285,8 +285,8 @@
       "t": "NoteCraft unter „Apps & Mods“"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "056f9bf40b5d",
-      "t": "Das Mac-Importwerkzeug von NoteCraft konvertierte alle fünf Notizbücher, meldete aber in zwei davon fehlende Bilder oder Dateien. In der Mac-App lagen die Stiftmarkierungen auf beiden von uns geprüften Seiten etwa zwei Zeilen zu weit oben."
+      "h": "7043c60032f3",
+      "t": "Das Mac-Importwerkzeug von NoteCraft wandelte alle fünf Notizbücher um, markierte aber in zweien fehlende Bilder oder Dateien. Stiftstriche können etwa zwei Zeilen zu hoch sitzen."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
@@ -365,8 +365,8 @@
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von OneNote für Mac auf."
     },
     "rev:notecraft:perf": {
-      "h": "12d35024d955",
-      "t": "**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17.5 Sekunden.** Beide Apps fanden das Wort in der letzten Zeile und exportierten jedes Wort, einschließlich der Tabellen. Wir verglichen nur NoteCraft und AFFiNE an einer erfundenen Notiz mit etwa 176,000 Wörtern. Kürzere Notizen können viel näher beieinander liegen. NoteCraft speicherte die gesamte Notiz, aber seine Klartext-Kopie ließ alle 1,332 Wörter in den Tabellen aus. Wir haben stattdessen den HTML-Export getimt."
+      "h": "a165076dc42c",
+      "t": "**NoteCraft öffnete die Notiz in etwa einer Viertelsekunde. AFFiNE brauchte 17.5 Sekunden.** Eine erfundene Notiz mit etwa 176,000 Wörtern; kürzere Notizen können sich deutlich näher anfühlen. NoteCraft speicherte die ganze Notiz, aber seine Klartextkopie ließ alle 1,332 Wörter in den Tabellen aus, daher maßen wir stattdessen den HTML-Export."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

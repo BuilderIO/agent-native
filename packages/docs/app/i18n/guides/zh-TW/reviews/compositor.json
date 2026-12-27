@@ -33,8 +33,8 @@
       "t": "在海報上移動圖像的感覺和 Photoshop 很像，而且在面板中很容易找到圖層。開啟 PSD 檔案時，請使用 Import，而不是 Open Project。"
     },
     "rev:compositor:snag": {
-      "h": "d3905bd668a3",
-      "t": "Compositor 會在將智慧型物件轉成一般影像圖層時提醒您，因此要在多個樣稿中替換標誌，就得手動處理。我們測試的兩個小樣本中，PhotoCraft 都保留了智慧型物件。"
+      "h": "53d43ce69290",
+      "t": "Compositor 將智慧型物件轉成一般圖像圖層時會提醒你，因此跨多張模型圖更換標誌就變成了手動工作。"
     },
     "rev:compositor:proof": {
       "h": "2c87233075bb",
@@ -73,8 +73,8 @@
       "t": "**它移除的背景比 PhotoCraft 多。**Photoshop 仍保留了貓頭鷹更多細緻蓬鬆的羽毛。"
     },
     "rev:compositor:v.bad[0]": {
-      "h": "6f7e5d17ddc3",
-      "t": "**匯入後請檢查色彩和字樣。**我們看到綠色陰影變成黃色，城市名稱也少了最後一個字母，畫面和匯出的圖片都一樣。"
+      "h": "a8958bdf870b",
+      "t": "**請同時查核匯出的圖片和畫布。** 綠色陰影變黃了，一個城市名稱在兩個地方都遺失了最後一個字母。"
     },
     "rev:compositor:v.bad[1]": {
       "h": "7bfa3e358531",
@@ -101,36 +101,32 @@
       "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
     },
     "rev:compositor:perf": {
-      "h": "ab4735a165b3",
-      "t": "**在 Mac 上匯出全尺寸 PNG 時，Compositor 省下的時間最多**。一張 PNG 在 Compositor 中約需 1.6 秒，在 PhotoCraft 中則需 3.3 秒。\n\n開啟圖層 PSD 並再次儲存時，兩者差距較小。每項工作的完成時間，Compositor 只比 PhotoCraft 快不到半秒。"
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor 匯出一張全尺寸 PNG 的時間約為 PhotoCraft 在同一台 Mac 上的一半。** 開啟和儲存圖層 PSD 時，兩者差距每邊都不到半秒。"
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop 是自家格式的參考標準，因此我們沒有另外測試。整體評分以滿分計。"
     },
     "rev:compositor:method[1][0]": {
-      "h": "946026c6b0b6",
-      "t": "我們使用 Compositor 2.1.1 處理範例 PSD 及其儲存副本、去背圖、物件移除、空間照片和城市名稱。我們使用的版本離線執行，並關閉更新檢查以及 ChatGPT 和 Claude 設定的存取權。我們也在配備 Apple 晶片的 Mac 上，嘗試用 Compositor 2.1.1 開啟 10 個公開的 Pixelmator Pro (.pxd) 檔案；沒有任何檔案能開啟。要移動太陽、將海報送回 Photoshop 並重新開啟已儲存的專案時，我們使用了不受上述限制的 1.9.5 版本。"
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft 在我們嘗試的兩個小範例中都保留了智慧型物件。"
     },
     "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "我們用 Compositor 2.1.1 處理範例 PSD 及其儲存副本、去背、移除物件、太空照片和城市名稱。我們的副本離線執行，關閉了更新查核以及對 ChatGPT 和 Claude 設定的存取。"
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "我們也嘗試在一台 Apple 晶片 Mac 上以 Compositor 2.1.1 開啟 10 個公開的 Pixelmator Pro（.pxd）檔案；沒有一個能開啟。我們用未設這些限制的 1.9.5 版移動太陽，將海報傳回 Photoshop，並重新開啟一個儲存的專案。"
+    },
+    "rev:compositor:method[4][0]": {
       "h": "50bcea770e22",
       "t": "我們使用兩個設計網站的免費 Photoshop 範本，在 PhotoCraft 網頁版 0.24.6 和 Compositor 1.9.5 中測試。我們比較每個範本在應用程式和 Photoshop 中的呈現，再於應用程式中修改一次、儲存 PSD，並在 Photoshop 中與直接於 Photoshop 做出相同修改的版本比較。我們用程式確認每項修改都已套用。兩位 AI 評審在不知道圖片由哪個應用程式製作的情況下進行比較。如果意見不同，就由第三位評審決定。我們原本打算使用 20 個範本，但只有 19 個符合測試條件。有一個下載檔案超過我們平常的 100 MB 限制。其他範本排除後，我們把上限提高到 250 MB，將它納入測試。Compositor 無法正確處理的範本主要問題：缺少或變平的紋理、光線或陰影（7 個），以及顏色明顯不同（2 個）。"
     },
-    "rev:compositor:method[3][0]": {
+    "rev:compositor:method[5][0]": {
       "h": "13bf3a279762",
       "t": "小型範例檔案不列入評分。Compositor 成功開啟 26 個範例 PSD 中的 23 個。我們排除它無法開啟的三個 32 位元檔案，以及一個畫板。在比較的 22 個檔案中，有十個在 Compositor 中看起來正確。我們在這十個檔案中加入空白圖層並匯出 PSD，再用程式於 Photoshop 中重新開啟。九個檔案在保留修改的情況下看起來仍然正確，但其中五個的編輯難度增加。我們允許每個色彩通道相差最多八個色階，範圍為 0 到 255。"
-    },
-    "rev:compositor:method[4][0]": {
-      "h": "cc1f058044a1",
-      "t": "去背和物件移除都使用預設設定，去背也另外試了 Advanced。這些項目不列入功能評分。 "
-    },
-    "rev:compositor:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "步驟與結果"
-    },
-    "rev:compositor:method[5][0]": {
-      "h": "959e3228a011",
-      "t": "Photoshop 圖片：這個檔案中的標題是圖片，因此要修改文字就得替換字樣。"
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -169,8 +165,8 @@
       "t": "19 個中有 10 個通過"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "ff3413f9a6fd",
-      "t": "19 個範本中有 10 個在 Compositor 和 Photoshop 中看起來都正常，編輯內容也完整保留。**有 7 個範本失去紋理或陰影**，另有 2 個範本的色彩改變。"
+      "h": "1bc9faf5a370",
+      "t": "**送回 Photoshop 之前，請查核材質和陰影。** 七個範本遺失了材質或陰影，兩個改變了顏色。"
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -185,8 +181,8 @@
       "t": "10 個中有 9 個看起來正確"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "db41207192a8",
-      "t": "加入空白圖層後，10 個副本中有 9 個在 Photoshop 中看起來仍正常，但其中 5 個更難編輯。在另一張海報上，Compositor **將文字轉成像素**。"
+      "h": "ddaeb00b6d86",
+      "t": "看起來正確傳回 Photoshop 的九份副本中有五份更難編輯，儘管我們只新增了一個空白圖層。在另一張海報上，Compositor **將文字轉成了像素**。"
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -201,8 +197,8 @@
       "t": "嘗試的 10 個檔案全都無法開啟"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "e272a76f2fd2",
-      "t": "Compositor 不支援 PXD 格式，也無法讀取我們嘗試的 10 個檔案。請先從 Pixelmator Pro **匯出 PNG 或 PSD**。"
+      "h": "99037ace405a",
+      "t": "**先從 Pixelmator Pro 匯出 PNG 或 PSD。** Compositor 不支援 PXD 檔案。"
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -265,8 +261,8 @@
       "t": "要連接 ChatGPT 或 Claude 嗎？"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "bd3a795dd68a",
-      "t": "**只有在您想讓助理編輯目前開啟的專案時，才需要連線。**我們檢查了 Compositor 的 MCP 伺服器程式碼，確認可以檢視和編輯圖層，不必連線到 ChatGPT 或 Claude。"
+      "h": "a933b2de6d28",
+      "t": "**僅在你希望助理處理開啟的專案時，才連接助理。** Compositor 的程式碼支援檢視和編輯圖層，但我們還沒有用 ChatGPT 或 Claude 嘗試這兩者。"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -297,8 +293,8 @@
       "t": "可以移除照片中的物件嗎？"
     },
     "rev:compositor:story:removing-objects.b[0].t[0]": {
-      "h": "bd5d211fecda",
-      "t": "**小型干擾物很容易移除。**兩顆明亮的星星在柔和的星雲背景上都被乾淨地移除了。"
+      "h": "8feb682a9c1f",
+      "t": "**柔焦背景上的小物件比較容易移除。** 兩顆明亮的星星都從我們的星雲照片中乾淨地消失了。"
     },
     "rev:compositor:story:removing-objects.b[1].t[0]": {
       "h": "7012530331dc",
@@ -453,8 +449,8 @@
       "t": "**發佈前請檢查每一行的最後一個字母。**即使已安裝字型，Compositor 在畫面和匯出檔中都把 NICE 顯示成 NIC、把 LYON 顯示成 LYO。\n\nPhotoshop 和 PhotoCraft 都能完整顯示這兩個字。若海報有很多文字，請先試試 PhotoCraft。"
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "6e1fa292a121",
-      "t": "加寬文字方塊後，缺少的字母就回來了，但我們得重新置中文字詞。只處理一張海報很快，但要處理一整組就很花時間。"
+      "h": "17d840f49763",
+      "t": "請為字體多留一點空間。加寬我們的文字方塊後，最後一個字母恢復了，但我們必須再次將單字置中。"
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
@@ -699,6 +695,18 @@
     "hl:compositor[1].source": {
       "h": "91939820d0f7",
       "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "cc1f058044a1",
+      "t": "去背和物件移除都使用預設設定，去背也另外試了 Advanced。這些項目不列入功能評分。 "
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "步驟與結果"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Photoshop 圖片：這個檔案中的標題是圖片，因此若要修改文字，就得換掉整個字樣圖片。"
     }
   }
 }

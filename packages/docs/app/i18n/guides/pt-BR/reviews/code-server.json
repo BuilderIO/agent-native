@@ -101,8 +101,8 @@
       "t": "Um arquivo TypeScript aberto no VS Code (OSS). Ao ir até a função plan na linha 6 e recolhê-la, o corpo da função na linha 7 é ocultado. Ao expandi-la, a linha 7 volta a aparecer; depois, o cursor retorna à linha 1."
     },
     "rev:code-server:perf": {
-      "h": "32cbd392755e",
-      "t": "**O VS Code terminou primeiro o Replace All em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi o mais rápido nas edições simultâneas. O VS Code (OSS) no Agent-Native levou mais tempo nas três tarefas."
+      "h": "9a4eb835f530",
+      "t": "**Em arquivos grandes, o VS Code foi o mais rápido para substituir texto em todo lugar. O Zed foi o mais rápido para ordenar e editar vários lugares de uma vez.** O VS Code (OSS) dentro do Agent-Native foi o mais lento nas três tarefas."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -133,8 +133,8 @@
       "t": "**Seus arquivos de projeto funcionam como estão,** mas algumas extensões podem estar faltando."
     },
     "rev:code-server:compat.table.caption": {
-      "h": "97d6ebf2e1ad",
-      "t": "Contamos as extensões listadas no Open VSX. Não testamos se elas funcionam na versão do Agent-Native."
+      "h": "9445172249ec",
+      "t": "Estar listado no Open VSX não significa que uma extensão funcione aqui; não as testamos."
     },
     "rev:code-server:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "36 de 50 listadas"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "569826c28793",
-      "t": "O Open VSX listava 36 das 50 extensões do VS Code mais instaladas que verificamos (incluindo GitLens, Prettier e ESLint). **Pylance, Live Share, Remote SSH, Dev Containers e as ferramentas de C#/C++ da Microsoft estavam faltando.**"
+      "h": "a8aaef35b207",
+      "t": "**Só 36 das 50 extensões mais instaladas do VS Code são listadas no Open VSX.** Pylance, Live Share, Remote SSH, Dev Containers e Microsoft C#/C++ estão faltando, então confira suas próprias extensões ali antes de migrar."
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

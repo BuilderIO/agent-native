@@ -861,12 +861,12 @@
       "t": "暂时无法测试"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) 和 Zed 的速度评级来自我们与 VS Code 的测试。Cursor 没有参与该测试。"
+      "h": "97b21173b8e6",
+      "t": "VS Code (OSS) 和 Zed 的速度等级来自我们拿 VS Code 做大文件测试的结果。Cursor 没有在那里计时。"
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) 和 Zed 的速度评级来自我们与 VS Code 的测试。Cursor 没有参与该测试。"
+      "h": "97b21173b8e6",
+      "t": "VS Code (OSS) 和 Zed 的速度等级来自我们拿 VS Code 做大文件测试的结果。Cursor 没有在那里计时。"
     }
   }
 }

@@ -101,8 +101,8 @@
       "t": "Ghostty 的指令面板開在 Git 記錄上方，列出輸入的文字和符合的動作"
     },
     "rev:ghostty:perf": {
-      "h": "828dcdaa0b0b",
-      "t": "**Ghostty 大約花一分鐘就處理完大型伺服器記錄。**Warp 則花了六分多鐘。Ghostty 處理彩色輸出和日文文字也更快，全程都在全螢幕模式下進行，且未保留捲動記錄。"
+      "h": "cb0b177082e4",
+      "t": "**Ghostty 處理巨量輸出的速度遠快於 Warp。** 一份巨大的伺服器記錄，Ghostty 約花一分鐘，Warp 花了六分鐘以上。有顏色的輸出和日文文字在 Ghostty 中也更快。"
     },
     "rev:ghostty:method[0][0]": {
       "h": "ffa316e2a66c",

@@ -338,7 +338,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Sharing isn’t one click any more.** Everyone needs access to the same cloud service, or somebody has to look after a server. In Docs, you’d send a link.",
-          "**Check captions and comments.** Some saved files had words running together in picture captions or hidden comments that no longer pointed to the right passage.",
+          "**Check captions and comments after saving.** Words can run together in captions, and hidden comments can lose their link to the passage.",
           "**One team lost days of work.** They moved off it after bugs in how it tracked changes to a file. Keep a backup before you combine several drafts.",
         ],
         quotes: [
@@ -425,8 +425,8 @@ export const googleDocsAlternatives: AlternativesGuide = {
           "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account; only an online assistant sends text out.",
         ],
         bad: [
-          "**Check the letterhead before sending a PDF.** Several United Nations documents lost their letterhead or special first page when exported to PDF.",
-          "**A reviewer could miss scripted edits.** When a script made the edit, GenOffice Docs saved it as ordinary text even with tracking on. We haven’t checked typing in the window.",
+          "**Check the first page before sending a PDF.** Automated exports can lose the letterhead or a custom first page.",
+          "**A reviewer could miss a scripted edit** because it can look like ordinary text even with tracking on. We haven’t checked changes typed directly into the document.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -475,7 +475,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "verified", text: "Accept or reject each one" },
-            "A short document saved as .docx in the web editor, but **PDF export produced no file**.",
+            "**Keep a Word copy.** The web editor saved our draft as .docx but produced no PDF.",
           ],
         },
         {
@@ -499,7 +499,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "partial", text: "Can miss new edits" },
-            "You can accept or reject tracked changes, but **when a script made a new edit it was saved as ordinary text even with tracking on**. We haven’t checked typing in the window.",
+            "**Tracking can miss scripted edits.** One appeared as ordinary text, and we haven’t checked changes typed directly into the document.",
           ],
         },
       ],

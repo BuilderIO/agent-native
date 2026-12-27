@@ -85,8 +85,8 @@
       "t": "**暂时保留 Apple Notes。**我们在 Memos 的导入页面上没找到导入 Apple Notes 的方法。迁移存档前，先用新笔记试试。"
     },
     "rev:memos:perf": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+      "h": "7fbe86993c7d",
+      "t": "**Apple Notes 打开一篇约176,000词的笔记用了0.14秒。** Memos 用了0.79秒，AFFiNE 用了18.3秒。粘贴在 Memos 里最快，在 AFFiNE 里最慢，相差数分钟。查找一个词在 Apple Notes 和 Memos 里很快，在 AFFiNE 里较慢。较短的笔记感觉可能接近得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",

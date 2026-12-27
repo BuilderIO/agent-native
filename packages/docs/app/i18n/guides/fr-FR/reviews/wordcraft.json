@@ -209,8 +209,8 @@
       "t": "9 sur 12 s’affichaient correctement"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "2cd7bf08ac98",
-      "t": "**Seuls 4 sur 12 semblaient corrects dans les deux applications.** C’est ce que mesure la note. Dans l’un des trois revenus incorrects dans Word, un tableau a perdu son ombrage noir et ses titres blancs sont devenus noirs sur blanc."
+      "h": "6d679344670b",
+      "t": "**Seuls 4 sur 12 semblaient corrects dans les deux applications.** Un tableau est revenu dans Word avec des titres noirs sur blanc au lieu de blancs sur noir."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -225,8 +225,8 @@
       "t": "44 pages sont devenues 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "29a72bba7883",
-      "t": "Un budget des Nations Unies de 44 pages **est devenu 53 pages** dans le PDF de WordCraft. Vérifiez les références de pages partout où un long tableau s’étend sur plusieurs pages."
+      "h": "91c563ba4ebd",
+      "t": "**Les longs tableaux peuvent repousser le texte sur des pages ultérieures.** Vérifiez les renvois de pages dans le PDF avant de le partager."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",

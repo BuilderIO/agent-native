@@ -329,8 +329,8 @@
       "t": "팀원이 제 SOLIDWORKS 부품을 계속 편집할 수 있나요?"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**형상은 STEP으로 보내고 색상이 중요하다면 도면도 함께 보내세요.** FreeCAD에서 두 부품의 모서리를 둥글게 처리했을 때 색상이 사라졌습니다.\n\nSOLIDWORKS에서 내보낸 뒤에도 부품 이름이 유지되는지는 확인하지 않았습니다."
+      "h": "e110a2c4bf1d",
+      "t": "**모양에는 STEP을 사용하고 색상이 중요하면 도면을 보내세요.** FreeCAD에서 가져온 STEP 부품의 모서리를 둥글게 하면 면 색상이 떨어질 수 있습니다(두 부품이 색상을 잃었습니다).\n\n부품 이름이 SOLIDWORKS 내보내기에서 유지되는지는 확인하지 않았습니다."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -385,8 +385,8 @@
       "t": "STEP 도형, 스케치 없음"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "424e8d28abc8",
-      "t": "형식 여섯 가지 별도 검사에서 **파일 20개 중 17개가 도형을 유지했습니다.** 스크립트가 Linux의 FreeCAD에서 저장해 다시 열었습니다. IGES 파일 둘 모두 표면으로 열려 솔리드 부품으로 편집할 수 없었습니다."
+      "h": "c221dd9e02a7",
+      "t": "CAD와 메쉬 형식 여섯 가지에 걸쳐, **파일 20개 중 17개가 FreeCAD에서 저장하고 다시 연 뒤에도 모양을 유지했습니다**. IGES 파일은 편집 가능한 솔리드가 아닌 서피스로 가져와질 수 있습니다."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -421,8 +421,8 @@
       "t": "Premium 요금제가 필요합니다."
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft는 FreeCAD보다 빠르게 느껴졌습니다**. 특히 큰 모델을 열 때 차이가 컸습니다. SolidCraft에서는 전체 모델을 약 1초 만에 볼 수 있었고, FreeCAD에서는 8초가 걸렸습니다.\n\nSolidCraft는 모델도 FreeCAD보다 약 절반 시간 만에 내보냈습니다. FreeCAD는 크기 조정에서 0.5초 더 빨랐지만, 작업 도중 한 번 충돌했습니다.\n\nMac에서 큰 모델 하나를 테스트했습니다. Windows에서 실행되는 SOLIDWORKS는 시간을 측정하지 않았습니다."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft는 무거운 STEP 어셈블리를 열고 내보낼 때 FreeCAD보다 훨씬 경쾌하게 느껴집니다.** 전체 모델 크기를 조정할 때는 FreeCAD가 조금 더 빠르다고 느낄 수 있지만, 저희 것도 크기 조정 중 한 번 충돌했으므로 먼저 저장하세요.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 재지 않았으며, 속도는 다른 모델에서 다를 수 있습니다."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -681,8 +681,8 @@
       "t": "Hacker News, 2025, 버전 1.0에 대한 의견"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft는 FreeCAD보다 빠르게 느껴졌습니다**. 특히 큰 모델을 열 때 차이가 컸습니다. SolidCraft에서는 전체 모델을 약 1초 만에 볼 수 있었고, FreeCAD에서는 8초가 걸렸습니다.\n\nSolidCraft는 모델도 FreeCAD보다 약 절반 시간 만에 내보냈습니다. FreeCAD는 크기 조정에서 0.5초 더 빨랐지만, 작업 도중 한 번 충돌했습니다.\n\nMac에서 큰 모델 하나를 테스트했습니다. Windows에서 실행되는 SOLIDWORKS는 시간을 측정하지 않았습니다."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft는 무거운 STEP 어셈블리를 열고 내보낼 때 FreeCAD보다 훨씬 경쾌하게 느껴집니다.** 전체 모델 크기를 조정할 때는 FreeCAD가 조금 더 빠르다고 느낄 수 있지만, 저희 것도 크기 조정 중 한 번 충돌했으므로 먼저 저장하세요.\n\nSOLIDWORKS는 Windows에서만 실행되므로 여기서는 시간을 재지 않았으며, 속도는 다른 모델에서 다를 수 있습니다."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",

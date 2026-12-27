@@ -97,8 +97,8 @@
       "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "37bb48823a12",
-      "t": "**O aplicativo para desktop do MailCraft foi mais rápido nas três tarefas em uma pasta com 100,000 mensagens.** Ordenar por remetente levou meio segundo, contra cerca de 2.6 segundos no Thunderbird. Encontrar as mensagens de um remetente levou 0.3 segundos, contra cerca de 2.7.\n\nO Thunderbird mostrou os primeiros resultados depois de pouco mais de um segundo, mas a lista continuou mudando. Medimos o tempo até ela parar de mudar.\n\nA diferença pode ser menor em uma caixa de correio comum. Não medimos o Outlook."
+      "h": "14c460a61ef6",
+      "t": "**O app para desktop do MailCraft foi mais rápido nas três tarefas em uma pasta de 100.000 mensagens.** Ordenar e encontrar e-mails levou menos de um segundo nele, contra vários segundos no Thunderbird.\n\nA lista do Thunderbird pode continuar mudando por mais de um segundo depois que os resultados aparecem primeiro. A diferença pode ser menor em uma caixa de correio comum. Não cronometramos o Outlook."
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",

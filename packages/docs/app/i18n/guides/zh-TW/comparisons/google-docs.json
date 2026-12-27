@@ -405,8 +405,8 @@
       "t": "**分享不再是一下點擊。**每個人需要同一個雲端服務，或有人要照顧伺服器。在 Docs 你傳一個連結就行。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[1]": {
-      "h": "578eaf105d21",
-      "t": "**請檢查圖片說明和留言。** 有些儲存的檔案中，圖片說明的文字黏在一起，或隱藏留言不再指向正確段落。"
+      "h": "6ed51443b03d",
+      "t": "**儲存後請檢查圖說與註解。** 圖說中的詞可能連在一起，隱藏註解可能失去與段落的連結。"
     },
     "alt:google-docs:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,12 +505,12 @@
       "t": "**你可以離線工作。** GenOffice 說，你可以關閉助理，不用帳號就編輯電腦上的檔案；只有線上助理會把文字送出去。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[0]": {
-      "h": "d7ec15f3b64b",
-      "t": "**寄出 PDF 前檢查信頭。** 幾份聯合國文件在匯出成 PDF 時遺失了信頭或特殊的首頁。"
+      "h": "55803461004b",
+      "t": "**寄出 PDF 前請檢查第一頁。** 自動匯出可能遺失信頭或自訂首頁。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[1]": {
-      "h": "e96f47712aed",
-      "t": "**審查者可能會漏掉指令碼做的編輯。** 用指令碼做編輯時，即使追蹤開啟，GenOffice Docs 也把它存成普通文字。我們還沒有檢查在視窗中打字。"
+      "h": "fa9d508984c6",
+      "t": "**審查者可能漏看指令碼編輯**，因為即使開啟追蹤，看起來也可能像普通文字。我們尚未檢查直接在文件中輸入的變更。"
     },
     "alt:google-docs:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -601,8 +601,8 @@
       "t": "逐一接受或拒絕"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "d24b92a753da",
-      "t": "在網頁編輯器中儲存了簡短文件為 .docx，但**匯出 PDF 時沒有產生檔案**。"
+      "h": "a376be2a8f25",
+      "t": "**請保留一份 Word 副本。** 網頁編輯器將我們的草稿儲存為 .docx，但沒有產生 PDF。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,8 +637,8 @@
       "t": "可能漏掉新編輯"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "eaa34b6ab422",
-      "t": "你可以接受或拒絕追蹤變更，但**用指令碼做的編輯即使追蹤開啟，也被存成了普通文字**。我們還沒有檢查在視窗中打字。"
+      "h": "19b9c843e4f5",
+      "t": "**追蹤可能漏掉指令碼編輯。** 其中一項看起來像普通文字，我們尚未檢查直接在文件中輸入的變更。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
@@ -721,8 +721,8 @@
       "t": "**日常協作繼續用 Google Docs。** 若你的團隊能把它連到共用服務，就試試 ONLYOFFICE。\n\n**想要更控制列印的頁面**，長篇報告可試 LibreOffice Writer，熟悉的 Word 工具可試 WordCraft。GenOffice Docs 加了 AI 助理，但要檢查審查者能不能看到你的編輯。"
     },
     "cmp:google-docs:method": {
-      "h": "d0c169b0dc33",
-      "t": "我們使用 WordCraft 的命令列工具在 Mac 上製作 PDF。聯合國預算從 44 頁增加到 53 頁。\n\n在 Linux 上，Writer 填入了姓名與地址，但漏掉了兩處文法錯誤。我們檢查了在 ONLYOFFICE 桌面視窗中儲存的檔案裡，隱藏的註解與圖片說明。\n\n來自 ONLYOFFICE 命令列工具的 PDF，在 22 份文件中有 18 份頁數與作者的頁數一致。一款競品工具的開發商在另一項包含 1,000 份檔案的測試中，比較了伺服器版。\n\n關於相容性，我們只檢查開啟的情況。我們使用 GOV.UK 公開的 12 份 DOCX 檔案，並將其版面與 Word 比較。Google Docs 可以下載此格式的文件，但我們沒有讓這些檔案經過 Google Docs 處理。在 Mac 上，我們檢查了 WordCraft 0.21.0 網頁版、GenOffice Docs 0.15.259 以及 ONLYOFFICE 10.0.0 build 564 中的版面。對於 LibreOffice Writer 26.8.4.1，我們檢查的是它在 Linux 上未開啟視窗就製作的 PDF。它的替代字型或許可以解釋某些行與分頁變化的原因。\n\nGoogle 的發布說明並不總是會說明更新何時推播給所有人，因此我們無法確認 Google Docs 一整年的發布日期。\n\n為比較換行與分頁，我們用四款替代產品各自的命令列工具，試用了 22 份公開的 Word 檔案。GenOffice Docs 完成了 21 份，其餘產品則完成了全部 22 份。對於 WordCraft，我們使用的是 Mac 上 0.21.0 版的命令列工具。Agent-Native 安裝的是 WordCraft 的網頁版，我們尚未讓它通過那 22 份檔案的檢查。我們另行測試了它的匯出選單。我們也在 WordCraft 的 Mac 應用程式 0.21.0 版中，將一份簡短文件匯出為 PDF。關於編輯與儲存，我們使用了 ONLYOFFICE 自己的視窗、一個在不開啟視窗的情況下執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。在該命令列檢查中，即使開啟了追蹤修訂，GenOffice Docs 仍將新的編輯儲存為一般文字，而其命令列工具產生的幾份聯合國 PDF 也遺失了信函抬頭或特殊的首頁。我們尚未嘗試在 ONLYOFFICE 中共同編寫，或使用 GenOffice Docs 中的 AI 助理。至於 Google Docs，我們依據的是 Google 自己的文件說明與使用者回報。\n\n只有當報告明確討論該編輯器，或評估其獨有功能時，我們才將該報告計入該編輯器。關於辦公室套裝軟體的一般評論不計入。我們找到了 17 份關於 GenOffice Docs 的第一手報告。\n\n一個 Gemini 模型協助分類本頁的使用者評論。它的開發商 Google 同時也開發了 Google Docs。\n\nGoogle Docs 是 Google LLC 的商標。本指南與 Google 並無任何背書或隸屬關係。"
+      "h": "535df65ed5b9",
+      "t": "我們在 Mac 上使用 WordCraft 的命令列工具製作 PDF。聯合國預算從 44 頁增加到 53 頁。\n\n幾份聯合國文件以 GenOffice Docs 命令列工具製作的 PDF 遺失了信頭或特殊首頁。\n\n在 Linux 上，Writer 填入姓名與地址，漏掉了兩個文法錯誤。我們檢查了在 ONLYOFFICE 桌面視窗儲存的檔案中的隱藏註解與圖片圖說。\n\nONLYOFFICE 命令列工具製作的 PDF 在 22 份文件中，有 18 份頁數與作者一致。競爭工具的製作團隊在另一次 1,000 份檔案測試中比較了伺服器版。\n\n相容性方面，我們只檢查開啟。我們使用 GOV.UK 的 12 份已發布 DOCX 檔案，並與 Word 的版面比較。Google Docs 可以下載此格式的文件，但我們沒有讓這些檔案經過 Google Docs。在 Mac 上，我們檢查了 WordCraft 0.21.0 網頁版、GenOffice Docs 0.15.259 與 ONLYOFFICE 10.0.0 build 564 的版面。我們從 WordCraft 工具列載入 Mac 字型。\n\nLibreOffice Writer 26.8.4.1 方面，我們檢查它在 Linux 上不開啟視窗製作的 PDF。其替代字型可能解釋部分換行與換頁變化。\n\nGoogle 的發行說明不總是說明更新何時送達所有人，所以我們無法確認 Google Docs 完整一年的發行日期。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。編輯與儲存方面，我們用了 ONLYOFFICE 自己的視窗、一個不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。在該命令列檢查中，GenOffice Docs 即使開啟追蹤，也將新編輯儲存為普通文字，它命令列工具製作的幾份聯合國 PDF 也遺失了信頭或特殊首頁。我們尚未在 ONLYOFFICE 中試共同寫作，也沒有試 GenOffice Docs 的 AI 助理。Google Docs 方面，我們仰賴 Google 自己的文件與使用者回報。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。\n\nGemini 模型協助整理本頁的使用者評論。它的製作團隊 Google 也製作 Google Docs。\n\nGoogle Docs 是 Google LLC 的商標。本指南並未獲得 Google 的背書，也與 Google 沒有關聯。"
     },
     "cmp:google-docs:row:spelling-and-grammar.note": {
       "h": "246e7d0e6826",

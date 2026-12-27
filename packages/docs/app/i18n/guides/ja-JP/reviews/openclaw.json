@@ -453,12 +453,12 @@
       "t": "まだテストできません"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw は、実行中のゲートウェイを通じて別の OpenClaw 環境からのみ過去のセッションを取り込めるため、今回の検証ではレシピに関するチャットを移行できるかテストできませんでした。"
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 は 3 回の実行それぞれで、ローカルスキルファイル 10 件中 10 件の名前、説明、指示を読み取りました。ファイルは当社自作であるため、グレードはありません。スキルは実行しておらず、Manus からのチャット移行も行っていません。"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

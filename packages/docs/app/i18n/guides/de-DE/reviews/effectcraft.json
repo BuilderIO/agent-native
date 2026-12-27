@@ -65,16 +65,16 @@
       "t": "**Sie können es nutzen, wenn After Effects keine Option ist.** Es läuft im Browser und unter Linux, wobei eine Person unter Linux bei jedem Ziehen warten musste. Eine andere Person griff darauf zurück, weil ihre macOS-Version zu alt für das neueste After Effects ist."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "3cda1709c38e",
-      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** Ein Titel in ProRes 4444, den wir über die Befehlszeile exportiert haben, blieb über einem anderen Clip durchsichtig."
+      "h": "76bb61878aec",
+      "t": "**Ein Titel kann seinen transparenten Hintergrund behalten.** ProRes-4444-Exporte von der Befehlszeile können über einem anderen Clip durchsichtig bleiben, obwohl wir das in der Edition, die Get installiert, nicht ausprobiert haben."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "8115433bcee0",
-      "t": "**Der MP4-Export hat uns im Stich gelassen.** Jeder H.264-Export, den wir in der mit Get installierten Edition versucht haben, schlug fehl, ohne ein Video zu erzeugen. ProRes funktionierte, plane also damit."
+      "h": "099b87de96bd",
+      "t": "**Der MP4-Export ist fehlgeschlagen.** Der H.264-Export schlug in der Edition, die Get installiert, bei jedem Versuch fehl; ProRes funktionierte. Planen Sie also entsprechend."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "82a1866f458b",
-      "t": "**Ihre After-Effects-Projekte lassen sich nicht sauber übernehmen.** Nachdem wir die Videodateien wieder verknüpft und gespeichert hatten, fehlten in unseren Projekten Ebenen oder After Effects zeigte Farbbalken. EffectCraft kann außerdem keine After-Effects-Plug-ins ausführen und keine .ffx-Voreinstellungen laden."
+      "h": "a0649cde7dc2",
+      "t": "**Ihre After-Effects-Arbeit wechselt nicht sauber.** Das erneute Verknüpfen von Material und das Speichern ließ in unseren Projekten entweder Videoebenen fallen oder hinterließ Farbbalken zurück in After Effects, und After-Effects-Plugins und .ffx-Presets funktionieren nicht."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -189,8 +189,8 @@
       "t": "0 von 20 intakt"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "5a9a8f499c03",
-      "t": "Videos bleiben verschwunden, bis Sie jeden Clip erneut auswählen. Nachdem wir das getan und gespeichert hatten, **fehlten in 8 der 20 Projekte Videoebenen**."
+      "h": "023d1263f8f5",
+      "t": "Fehlende Clips müssen vor dem Speichern erneut ausgewählt werden. **Acht unserer 20 Projekte verloren beim Speichern Videoebenen.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
@@ -205,16 +205,16 @@
       "t": "Videos in allen 20 sichtbar"
     },
     "rev:effectcraft:compat.table.row[3].c[1]": {
-      "h": "84f949af8c40",
-      "t": "Auch nachdem wir nur einen Titel und einen Keyframe geändert hatten, waren die Videos in After Effects weiterhin zu sehen. Öffnen Sie die gespeicherte Kopie auf dem Computer, auf dem After Effects die Originalclips findet."
+      "h": "ff207f7f90d0",
+      "t": "Eine kleine Titel- oder Keyframe-Bearbeitung kann das Material intakt halten, wenn Sie das erneute Verknüpfen auslassen. Öffnen Sie die gespeicherte Kopie auf dem Computer, auf dem After Effects die Originalclips findet."
     },
     "rev:effectcraft:story:back-to-after-effects.heading": {
       "h": "e8a107d3c96a",
       "t": "Können Sie ein Projekt zurück an After Effects senden?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "c52351862752",
-      "t": "**Nicht sicher, wenn Video darin enthalten ist.** Nachdem wir die fehlenden Clips neu verbunden und gespeichert hatten, kam keines unserer Testprojekte unversehrt an. Einige verloren Videoebenen. Der Rest zeigte in After Effects Farbbalken, wo das Video sein sollte."
+      "h": "430fc638e5a2",
+      "t": "**Nicht sicher, wenn sie Video enthält.** Das erneute Verbinden fehlender Clips und das Speichern ließ in unseren Projekten entweder Videoebenen fallen oder ließ After Effects Farbbalken anzeigen."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
       "h": "ca3f97f08ded",
@@ -417,8 +417,8 @@
       "t": "EffectCraft enthält einen Greenscreen-Keyer."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "464d1d5eba12",
-      "t": "EffectCraft bietet den H.264-Export als MP4 an, aber alle drei unserer Versuche sind in der Version fehlgeschlagen, die Sie mit Get installieren."
+      "h": "0744239f19e8",
+      "t": "Der H.264-MP4-Export schlug in der Edition, die Get installiert, bei jedem Versuch fehl."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -485,8 +485,8 @@
       "t": "Vergrößern einer erfundenen Titelebene Harbor Nights in EffectCraft von 72px auf 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "14f9768ed222",
-      "t": "**Rechne mit einer langen Wartezeit, wenn du in EffectCraft renderst.** Zwölf Sekunden 1080p-Video dauerten etwa 91 Sekunden, gegenüber weniger als neun in After Effects.\n\nVorschauen liegen näher beieinander. 300 Frames für eine flüssige Wiedergabe vorzubereiten dauerte etwa 13 Sekunden gegenüber neun, und das Anzeigen von acht Frames in voller Auflösung dauerte etwa drei Sekunden gegenüber einer.\n\nWir haben die Web-Edition von EffectCraft in Chrome mit einem Projekt aus bewegten Rechtecken gemessen, daher kann sich ein Projekt mit Video, Text oder Effekten anders verhalten."
+      "h": "96d503c6ebb0",
+      "t": "**Erwarten Sie in EffectCraft deutlich langsamere Renderings.** Das Rendern dauerte ungefähr zehnmal so lange wie in After Effects, während der Aufbau und das Durchsteppen von Vorschauen näher beieinander blieben.\n\nDiese Zeiten nutzten eine Animation nur mit Formen, sodass Projekte mit Video, Text oder Effekten sich anders verhalten können."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",

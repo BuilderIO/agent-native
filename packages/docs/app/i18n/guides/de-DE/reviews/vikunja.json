@@ -81,8 +81,8 @@
       "t": "**Die Smartphone-Apps sind noch nicht einsatzbereit.** Für Android gibt es eine Testversion, und die iPhone-App ist noch nicht erschienen. Wenn Ihre To-do-Liste auf dem Smartphone verfügbar sein muss, bleiben Sie bei Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "f44a6dfa3ea8",
-      "t": "**Prüfen Sie Ihre Termine.** Wiederholungen nach einer Regel wie „jeden ersten Dienstag im Monat“ sind nicht möglich. Eine zweizeilige CSV-Datei im Todoist-Format wurde mit „jeden Freitag“ importiert, aber ohne Datum, Wiederholung oder Warnung."
+      "h": "3a817a034034",
+      "t": "**Prüfen Sie Ihre Daten.** Es kann nicht nach einer Regel wie am ersten Dienstag des Monats wiederholen, und ein CSV-Import kann wiederkehrende Regeln wie „every Friday“ ohne Datum, ohne Wiederholung und ohne Warnung fallen lassen."
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -101,8 +101,8 @@
       "t": "Kann ich meine Todoist-Aufgaben zu Vikunja übertragen?"
     },
     "rev:vikunja:compat.body": {
-      "h": "975f8964c393",
-      "t": "**Legen Sie die Spalten selbst fest: Mit den voreingestellten Optionen von Vikunja würden aus einer Datei im Todoist-Format (für den Test erstellt, nicht mit Todoist gespeichert) zwei dringende Aufgaben ohne Titel und Datum entstehen.**"
+      "h": "f5d3e4cabe7d",
+      "t": "**Legen Sie die Spalten beim Import einer Todoist-artigen CSV selbst fest.** Vikunjas Standardzuordnung kann Zeilen in unbetitelte, dringende Aufgaben ohne Daten verwandeln, und eine direkt aus Todoist exportierte Datei haben wir nicht getestet."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -137,8 +137,8 @@
       "t": "Funktioniert nach Zuordnung der Spalten"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "cddb6aa7b40c",
-      "t": "Mit festgelegten Spalten für Titel und Fälligkeitsdatum und ohne Priorität wurden beide Namen und das einfache Datum übernommen. Ein als @Rooms eingetragenes Label blieb im Aufgabentitel, und **eine Aufgabe mit Fälligkeit „jeden Freitag“ wurde ohne Datum, Wiederholung oder Warnung übernommen**."
+      "h": "c277457fa38a",
+      "t": "Ordnen Sie die Spalten für Titel und Fälligkeitsdatum selbst zu (lassen Sie die Priorität unzugeordnet), damit Namen und einfache Daten sauber importiert werden. Beschriftungen im Titel bleiben Klartext, und **wiederkehrende Daten wie „every Friday“ können ohne Datum, ohne Wiederholung und ohne Warnung ankommen**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
@@ -405,8 +405,8 @@
       "t": "Nicht getestet"
     },
     "rev:vikunja:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity öffnet und lädt ein großes Projekt spürbar schneller neu als Vikunja.** Sobald das Projekt geöffnet ist, fühlt sich die Suche in beiden gleich schnell an; Todoist begrenzt Projekte auf 300 offene Aufgaben, daher ist es in diesen Zeiten nicht enthalten."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

@@ -43,3 +43,20 @@
     align-items: stretch;
   }
 }
+
+.store-defer-shelf {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+.store-defer-small {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 360px;
+}
+@media (max-width: 767px) {
+  .store-defer-shelf {
+    contain-intrinsic-size: auto 920px;
+  }
+  .store-defer-small {
+    contain-intrinsic-size: auto 480px;
+  }
+}

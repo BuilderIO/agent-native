@@ -97,8 +97,8 @@
       "t": "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon"
     },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**Prévoyez au moins une minute par image dans chaque application sur un Mac comme le nôtre.** InvokeAI a produit la première image environ 13 secondes plus vite que ComfyUI, mais la retouche d’une image existante a pris à peu près autant de temps dans les deux applications.\n\nNous avons chronométré la génération et la retouche d’images, pas la réactivité des commandes. La comparaison exclut Midjourney et la version modifiée de ComfyUI installée par Get."
+      "h": "b6f219792521",
+      "t": "**Prévoyez au moins une minute par image dans l'une ou l'autre application sur un Mac de 16 GB.** InvokeAI est légèrement plus rapide sur la première image après le lancement, tandis que la modification d'une image existante prend environ le même temps dans les deux."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -373,8 +373,8 @@
       "t": "Gardez la photo d’origine, les modèles et les modules complémentaires avec le PNG, car le workflow indique seulement à ComfyUI quels fichiers utiliser. Supprimez les métadonnées des copies partagées si vous souhaitez garder vos prompts et réglages privés."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "Vérifiez les résultats avant de les publier : un recadrage carré adapté à des chaussures pourrait couper les anses d’un sac à main. Sur un Mac de 16 GB, la génération de quatre images à la suite a pris plus de six minutes et demie lors de notre test chronométré. Tenez donc compte de la vitesse de votre matériel."
+      "h": "34fd907e8ed9",
+      "t": "Vérifiez les résultats avant de les publier, car un recadrage carré qui convient aux chaussures peut couper les anses d'un sac à main. Sur un Mac de 16 GB, générer quatre images à la suite peut prendre plus de six minutes, alors adaptez vos plans à la vitesse de votre matériel."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",

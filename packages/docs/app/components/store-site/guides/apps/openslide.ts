@@ -52,14 +52,14 @@ export const openslide: AppGuide = {
           app: "PowerPoint decks (.pptx import)",
           cells: [
             { status: "missing", text: "No importer found" },
-            "**Plan to rebuild existing slides.** Dragging a PowerPoint file into Agent-Native downloaded a copy without adding any slides. We found no importer in Open Slide’s code.",
+            "**Open Slide can’t import a PowerPoint deck.** Dragging one in only downloads a copy and adds no slides, so plan to rebuild existing slides.",
           ],
         },
         {
           app: "Editable PowerPoint export",
           cells: [
             { status: "unknown", text: "Text only checked" },
-            "**All nine text boxes stayed editable** across three slides in PowerPoint for Mac. That tells us little about complex layouts, tables or animations.",
+            "**Text boxes stay editable, but complex slides are untested.** Nine text boxes stayed editable across three slides in PowerPoint. That tells us little about complex layouts, tables or animations.",
           ],
         },
       ],
@@ -171,7 +171,7 @@ export const openslide: AppGuide = {
         },
         {
           text: [
-            "**For editing in PowerPoint, check the file before handing it over.** Our text slides opened with editable text, but we didn’t check tables or animations.",
+            "**For editing in PowerPoint, check the file before handing it over.** Text slides opened with editable text, but tables and animations were not checked.",
           ],
         },
         {

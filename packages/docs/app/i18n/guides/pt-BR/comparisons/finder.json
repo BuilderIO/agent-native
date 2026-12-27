@@ -20,10 +20,6 @@
       "h": "3693dffc32dd",
       "t": "**O Finder tem abas, mas não visão dividida.** Para ver duas pastas sem relação lado a lado, alinhe duas janelas. Clicar duas vezes em um ZIP o descompacta."
     },
-    "alt:finder:orig.slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder na visão em lista com Sample1 e cópia de Sample1 na pasta Run1"
-    },
     "alt:finder:orig.rev.intro": {
       "h": "279da0fc6f0c",
       "t": "**O Finder ainda é o gerenciador de arquivos mais integrado ao Mac**, mas organizar arquivos entre duas pastas exige lidar com várias janelas."
@@ -345,8 +341,8 @@
       "t": "para um gerenciador de arquivos pago para Mac com dois painéis"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Se você costuma compactar pastas grandes com arquivos comuns, RustyFiles é a escolha mais clara: levou cerca de 3 segundos, enquanto Finder e muCommander levaram mais de 20. **Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando.** O Finder é o mais rápido para descompactar e fica apenas alguns segundos atrás do RustyFiles na cópia. O muCommander levou cerca de 24 segundos para copiar a pasta, em comparação com 13 do Finder. Levou cerca do dobro do tempo para descompactar. Testamos com uma pasta de 86,602 arquivos, então é nesse tipo de situação que você perceberia a diferença."
+      "h": "bc52b0469833",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -497,8 +493,8 @@
       "t": "GitHub, 2026, no Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Se você costuma compactar pastas grandes com arquivos comuns, o RustyFiles é a escolha certa: cerca de 3 segundos, enquanto Finder e muCommander levaram mais de 20. **Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando.** O Finder é o mais rápido para extrair e fica apenas alguns segundos atrás do RustyFiles na cópia. O muCommander levou cerca de 24 segundos para copiar a pasta, contra 13 do Finder. Também levou cerca do dobro do tempo para extrair. Testamos com uma pasta de 86,602 arquivos, então é nesse tipo de tarefa que você notaria a diferença."
+      "h": "bc52b0469833",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
     },
     "cmp:finder:trial.method": {
       "h": "9badfbbaf347",

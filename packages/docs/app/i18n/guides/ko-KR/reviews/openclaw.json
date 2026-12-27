@@ -453,12 +453,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw는 실행 중인 게이트웨이를 통해서만 다른 OpenClaw 설정에서 이전 세션을 가져오므로, 이번에는 레시피 관련 채팅을 옮길 수 있는지 테스트하지 못했습니다."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21은 세 번의 실행 각각에서 로컬 스킬 파일 10개 중 10개에서 이름, 설명, 지침을 읽었습니다. 파일은 저희가 직접 썼으므로 등급은 없습니다. 스킬을 실행하거나 Manus에서 채팅을 전송하지는 않았습니다."
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

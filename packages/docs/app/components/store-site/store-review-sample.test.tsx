@@ -188,7 +188,8 @@ const detailed = [
   {
     id: "materialcraft",
     counts: [4, 8],
-    evidence: ["7 of 12 kept our change, 4 looked right"],
+    // oracle-change: The shorter label keeps both counts.
+    evidence: ["7 of 12 kept edits, 4 looked right"],
   },
   {
     id: "figcraft",
@@ -224,7 +225,7 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
 it("shows all four rejected calendar imports", () => {
   // oracle-change: The review names the rejected kind of file and the chart gives the count.
   expect(reviewFor("calendar")?.snag).toContain(
-    "rejected every sample file with repeating events",
+    "rejects calendar files with repeating events",
   );
   expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
 });

@@ -73,8 +73,8 @@
       "t": "**Ihre Premiere-Pro-Projekte lassen sich nicht öffnen.** Wir haben auch keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste aus Premiere zu importieren. Schließen Sie die Arbeit, die Sie in Premiere begonnen haben, ab, bevor Sie wechseln."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "0b54754b98c7",
-      "t": "**Schließen Sie Ihr Projekt, bevor Sie das Programm beenden.** Shotcut stürzte jedes Mal ab, wenn wir es mit geöffnetem Projekt beendeten, obwohl unsere Arbeit gespeichert war. Wenn wir das Projekt vorher schlossen, stürzte es nie ab. Die Berichte anderer Nutzer sind unterschiedlich und reichen von häufigen Abstürzen bis zu einwandfreier Stabilität. Speichern Sie daher regelmäßig."
+      "h": "b05f193de06f",
+      "t": "**Schließen Sie Ihr Projekt, bevor Sie beenden.** Shotcut stürzte jedes Mal ab, wenn wir mit einem geöffneten Projekt beendeten, obwohl unsere gespeicherte Arbeit intakt war. Andere berichten von allem, von häufigem Einfrieren bis zu überhaupt keinen Problemen. Speichern Sie also oft."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -101,8 +101,8 @@
       "t": "Premiere Pro ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
     },
     "rev:shotcut:method[1][0]": {
-      "h": "526d41ea926a",
-      "t": "Wir haben drei fertige Projekte im Shotcut-Fenster auf einem Mac geöffnet und uns Menüs, Werkzeuge und Filter angesehen. Einen ganzen Film haben wir nicht von Hand damit geschnitten. Die sieben Dateien haben wir in Shotcut 26.11.15 unter Linux getestet und die Final Cut Pro 7 XML-Datei noch einmal unter Windows. „Open File“ lehnt diese Datei ab, weil "
+      "h": "4ca5efd418ee",
+      "t": "Wir öffneten drei fertige Projekte im Fenster von Shotcut auf einem Mac und sahen seine Menüs, Werkzeuge und Filter durch. Wir haben darin keinen ganzen Film von Hand bearbeitet. Wir probierten drei öffentliche Premiere-Projekte und eine Datei in jedem der anderen vier Formate in Shotcut 26.11.15 unter Linux aus und die Final-Cut-Pro-7-XML erneut unter Windows. „Open File“ weist diese eine ab, weil "
     },
     "rev:shotcut:method[1][1]": {
       "h": "641fff4fb3e5",
@@ -197,16 +197,16 @@
       "t": "Unter Linux nicht unterstützt"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "f7a47e772ed4",
-      "t": "Shotcut kann sie nicht importieren, und keines der öffentlichen Beispielprojekte, die wir ausprobiert haben, ließ sich öffnen."
+      "h": "e10366f1afff",
+      "t": "Shotcut hat keine Möglichkeit, sie zu importieren. Beenden Sie die Projekte, die Sie begonnen haben, bevor Sie wechseln."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Keines ließ sich als Schnittprojekt öffnen"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "7d174ee91a41",
-      "t": "Als wir jeweils eines ausprobiert haben, hat Shotcut keines davon als Schnitt geöffnet. Der Import von EDL und OpenTimelineIO ist geplant. Planen Sie vorerst damit, **nur Ihr Rohmaterial und fertige Videos mitzunehmen**."
+      "h": "6775c13f553c",
+      "t": "Ihre Schnitte werden nicht übernommen. Der Import von EDL und OpenTimelineIO ist geplant. Planen Sie vorerst, **nur Ihr Material und fertige Videos mitzunehmen**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -397,8 +397,8 @@
       "t": ", lassen Sie Shotcut den Clip analysieren und übernehmen Sie dann diese Bewegung in einen Textfilter."
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "792f26dd7f7c",
-      "t": "Sie müssen nur einmal tracken: Dieselbe Bewegung kann auch eine Maske oder ein darübergelegtes Bild steuern. Wir haben einen Clip getrackt, aber noch nicht ausprobiert, Text daran zu koppeln."
+      "h": "f81f9152c5f2",
+      "t": "Sie verfolgen nur einmal: Dieselbe Bewegung kann auch eine Maske oder ein Bild führen, das Sie oben platziert haben. Wir haben das Anbringen von Text nicht ausprobiert."
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",

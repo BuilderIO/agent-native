@@ -20,10 +20,6 @@
       "h": "3693dffc32dd",
       "t": "**Finder tiene pestañas pero no vista dividida.** Para ver dos carpetas sin relación lado a lado, alinea dos ventanas. Hacer doble clic en un ZIP lo descomprime."
     },
-    "alt:finder:orig.slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder en vista de lista con Sample1 y Sample1 copy en la carpeta Run1"
-    },
     "alt:finder:orig.rev.intro": {
       "h": "279da0fc6f0c",
       "t": "**Finder sigue siendo el gestor de archivos mejor integrado en un Mac**, pero para organizar archivos entre dos carpetas hay que manejar varias ventanas."
@@ -345,8 +341,8 @@
       "t": "para un gestor de archivos de pago para Mac con dos paneles"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Si suele comprimir carpetas grandes con archivos normales, RustyFiles es la opción clara: tardó unos 3 segundos, frente a los más de 20 de Finder y muCommander. **Use otra herramienta si el ZIP tiene que conservar el funcionamiento de los archivos enlazados o los programas.** Finder es el más rápido al descomprimir y solo tarda unos segundos más que RustyFiles al copiar. muCommander tardó unos 24 segundos en copiar la carpeta, frente a los 13 de Finder. Tardó aproximadamente el doble en descomprimir. Hicimos la prueba con una carpeta de 86,602 archivos, así que ahí es donde se notaría la diferencia."
+      "h": "bc52b0469833",
+      "t": "**Comprimir una carpeta grande en ZIP es donde RustyFiles se despega, y Finder es el más rápido al descomprimir.** Usa otra herramienta si el ZIP tiene que mantener funcionando archivos o programas vinculados. muCommander es más lento al copiar y descomprimir. Estos tiempos son para una carpeta muy grande, así que las más pequeñas parecerán más cercanas."
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -497,8 +493,8 @@
       "t": "GitHub, 2026, en Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "Si suele comprimir carpetas grandes con archivos normales, RustyFiles es la opción clara: unos 3 segundos, frente a los más de 20 que tardaron Finder y muCommander. **Use otra herramienta si el ZIP tiene que conservar el funcionamiento de los archivos enlazados o los programas.** Finder es el más rápido al descomprimir y solo tarda unos segundos más que RustyFiles al copiar. muCommander tardó unos 24 segundos en copiar la carpeta, frente a los 13 de Finder. También tardó aproximadamente el doble en descomprimirla. Hicimos la prueba con una carpeta de 86,602 archivos, así que ahí es donde se notaría la diferencia."
+      "h": "bc52b0469833",
+      "t": "**Comprimir una carpeta grande en ZIP es donde RustyFiles se despega, y Finder es el más rápido al descomprimir.** Usa otra herramienta si el ZIP tiene que mantener funcionando archivos o programas vinculados. muCommander es más lento al copiar y descomprimir. Estos tiempos son para una carpeta muy grande, así que las más pequeñas parecerán más cercanas."
     },
     "cmp:finder:trial.method": {
       "h": "9badfbbaf347",

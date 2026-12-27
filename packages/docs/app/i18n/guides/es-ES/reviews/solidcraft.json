@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "ab6b518fecb6",
-      "t": "**Pide una copia STEP antes de cambiarte.** SolidCraft no pudo abrir ninguno de nuestros archivos de pieza de SOLIDWORKS. Con STEP puedes editar la forma, pero pierdes los bocetos y las relaciones de posición originales."
+      "h": "6a9e84a5a616",
+      "t": "**Pide una copia STEP antes de cambiar.** SolidCraft no pudo abrir los archivos de pieza nativos de SOLIDWORKS. Con STEP puedes editar la forma, pero pierdes los bocetos y las relaciones de ensamblaje originales."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
@@ -69,8 +69,8 @@
       "t": "**Los usuarios cuentan que crean piezas con IA.** El chat de escritorio es compatible con Claude Code y Codex."
     },
     "rev:solidcraft:v.bad[0]": {
-      "h": "de24b302cd43",
-      "t": "**Necesitarás una copia STEP.** No se abrió ninguna de nuestras piezas nativas de SOLIDWORKS y SolidCraft tampoco tiene una forma documentada de abrir ensamblajes."
+      "h": "ef66e06c6763",
+      "t": "**Necesitarás una copia STEP.** SolidCraft no pudo abrir piezas nativas de SOLIDWORKS, y tampoco tiene compatibilidad documentada con ensamblajes nativos."
     },
     "rev:solidcraft:v.bad[1]": {
       "h": "f866485e25ef",
@@ -81,8 +81,8 @@
       "t": "**Necesitarás otra herramienta para fresar.** SOLIDWORKS incluye funciones básicas de fresado con una suscripción, mientras que SolidCraft incluye el mecanizado en su hoja de ruta."
     },
     "rev:solidcraft:perf": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft nos pareció rápido en comparación con FreeCAD**, sobre todo al abrir nuestro modelo grande. Pudimos ver el modelo completo en aproximadamente un segundo en SolidCraft, frente a ocho segundos en FreeCAD.\n\nSolidCraft también exportó el modelo en aproximadamente la mitad de tiempo. FreeCAD lo redimensionó medio segundo más rápido, aunque se bloqueó una vez durante esa tarea.\n\nProbamos un modelo grande en un Mac. No hemos cronometrado SOLIDWORKS, que funciona en Windows."
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft se siente mucho más ágil que FreeCAD** al abrir y exportar un ensamblaje STEP pesado. FreeCAD puede sentirse ligeramente más rápida al escalar el modelo entero, pero guarda primero porque la nuestra se cerró una vez al redimensionar.\n\nSOLIDWORKS no se cronometra aquí porque solo funciona en Windows, y las velocidades pueden diferir en otros modelos."
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -137,12 +137,12 @@
       "t": "Qué puede esperar"
     },
     "rev:solidcraft:compat.table.row[0].c[0]": {
-      "h": "d65401ccdf4c",
-      "t": "Rechazó los 10 archivos probados; solo abrió"
+      "h": "603a7f9eceab",
+      "t": "0 de 10 piezas se abrieron"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "104f54ce51ae",
-      "t": "SolidCraft no abrió ninguna de nuestras 10 piezas (.sldprt). Para las piezas y los ensamblajes (.sldasm), **guarda una copia STEP** mientras aún tengas SOLIDWORKS."
+      "h": "d5e0b546d6ec",
+      "t": "Las piezas nativas (.sldprt) no se abrieron (0 de 10), y los ensamblajes nativos (.sldasm) no son compatibles. **Guarda una copia STEP** mientras aún tienes SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
@@ -165,8 +165,8 @@
       "t": "Se vuelve a abrir como cuerpo sólido"
     },
     "rev:solidcraft:compat.table.row[3].c[1]": {
-      "h": "55e8b55d3d1b",
-      "t": "En Agent-Native, ⌘S guarda dentro de SolidCraft, así que usa Download design para guardar un archivo .sc en tu Mac. El cuerpo sólido seguía ahí cuando volvimos a abrir nuestro archivo."
+      "h": "46c631519583",
+      "t": "En Agent-Native, ⌘S guarda dentro de SolidCraft, así que usa Download design para conservar una copia local .sc. Volver a abrir un archivo .sc descargado conservó el sólido intacto."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
       "h": "7a39147eb2f0",

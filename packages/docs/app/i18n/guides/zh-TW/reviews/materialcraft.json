@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中的連接方塊，以及圓角立方體上的綠色釉面磁磚"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker 更方便逐步微調紋理**，一次調整一項設定。在 Material Maker 中，Levels 調整只花了不到一秒；在 MaterialCraft 中則花了將近九秒。\n\nMaterial Maker 開啟專案和匯出紋理也更快。我們只測量了一種材質，無法納入 Designer，因為它需要登入 Adobe 帳號。"
+      "h": "8efadeb4a751",
+      "t": "**逐項微調材質時，Material Maker 的反應明顯俐落得多**。調整階層值幾乎立即更新，而 MaterialCraft 可能停頓將近九秒。\n\nMaterial Maker 開啟專案和匯出完成紋理的速度也較快。這裡不包含 Substance 3D Designer，其他節點圖的結果可能不同。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "預期情況"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "12 個中有 7 個保留修改，4 個看起來正確"
+      "h": "ee47f39c9b20",
+      "t": "12 份中有 7 份保留編輯，4 份外觀正確"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "12 個專案都能在 MaterialCraft 中開啟，但**其中五個在存回時遺失了我們的編輯內容**。這五個都是用相同積木建立的金屬材質。七個專案無需修復就能存回 Designer，而且兩位 AI 評讀者都認為其中四個看起來正確。"
+      "h": "e6911fc0f6d9",
+      "t": "12 個專案全部開啟，但**五個在回到 Designer 的過程中遺失了編輯和區塊連結**。七個完整無缺地回來，四個與原始外觀吻合。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft 會使用隨專案儲存的字型，但沒有新增字型的指令。若找不到字型，通常會在未提醒的情況下改用 Liberation Mono。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "請使用副本進行作業。12 個專案都能在 MaterialCraft 中開啟，但只有七個能在 Designer 中保留我們的編輯內容，且無需修復。兩位 AI 評讀者都認為其中四個看起來正確。"
+      "h": "4f118f5c28d6",
+      "t": "請在副本上作業。12 個專案全部開啟，7 個帶著完整編輯回到 Designer，4 個與原始外觀吻合。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

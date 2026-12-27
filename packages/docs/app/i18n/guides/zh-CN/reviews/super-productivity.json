@@ -437,8 +437,8 @@
       "t": "每款应用都会为任务设置优先级。Todoist 有四个级别，Super Productivity 有高、中、低三个级别。"
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+      "h": "5ee0cabc9493",
+      "t": "**打开和重新加载大型项目时，Super Productivity 明显比 Vikunja 快。** 项目打开后，两款搜索的速度感一样；Todoist 把项目限制在300个未完成任务，因此没有参加这些计时。"
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

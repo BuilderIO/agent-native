@@ -25,8 +25,8 @@
       "t": "**Quienes usan Painter reconocerán la pila de capas y la textura plana junto al modelo.** Arrastre un material al modelo para crear una capa de relleno y luego aplique una máscara para cubrir solo el cuero de una cámara."
     },
     "rev:texturecraft:result": {
-      "h": "1dff230559a0",
-      "t": "Puede importar archivos OBJ, FBX, glTF y USD. En nuestro Mac, al iniciar un proyecto nuevo pudimos usar un OBJ que no se abría directamente."
+      "h": "f1908e291071",
+      "t": "Puedes importar archivos OBJ, FBX, glTF y USD. Si un OBJ no se abre directamente, crea primero un proyecto nuevo y lleva la malla ahí."
     },
     "rev:texturecraft:snag": {
       "h": "227a9bbe7693",
@@ -61,8 +61,8 @@
       "t": "**Puede revisar cómo queda la pintura sobre la marcha.** En Mac, un trazo en la textura plana aparece en el modelo 3D, así que puede detectar pronto si una marca está fuera de lugar."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "5aa058b3ad79",
-      "t": "**Puedes crear un acabado sin usar un pincel.** Las capas y las máscaras dieron a nuestra cámara una correa de cuero, una lente de cristal y unos bordes metálicos desgastados. Creamos ese acabado desde la línea de comandos."
+      "h": "37232721d4f2",
+      "t": "**Puedes crear un acabado sin pincel.** Apila capas de relleno, máscaras y desgaste en los bordes para combinar cuero, metal y vidrio en un mismo modelo."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -105,8 +105,8 @@
       "t": "La cámara en gris en el modo de horneado de TextureCraft, con una lista de mapas para hornear a la izquierda"
     },
     "rev:texturecraft:perf": {
-      "h": "be6f7b96f4ea",
-      "t": "ArmorPaint **fue la más rápida en general**: abrió el modelo esculpido en 1.7 segundos y generó su mapa de sombreado 4K en 2.6 segundos. TextureCraft fue la más rápida al exportar las tres texturas de juego 4K (2.1 segundos, frente a 2.6 en ArmorPaint y 6.4 en Material Maker), mientras que el horneado tardó 5.7 segundos en TextureCraft y 25 en Material Maker.\n\nTextureCraft obtuvo una A antes de que se añadiera ArmorPaint, porque la puntuación compara cada app con la más rápida en cada tarea. No cronometramos Substance 3D Painter porque requiere iniciar sesión en Adobe."
+      "h": "dcc713ed1754",
+      "t": "**ArmorPaint se siente la más rápida en general**, sobre todo al abrir un modelo detallado y hornear un mapa 4K. TextureCraft exporta texturas terminadas de 4K para juegos ligeramente más rápido, mientras que Material Maker va muy por detrás al hornear.\n\nSubstance 3D Painter no se cronometra aquí, y la velocidad puede diferir en proyectos más pesados con varias teselas."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -217,8 +217,8 @@
       "t": "Sin lector de SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "db9215a095dd",
-      "t": "La herramienta de línea de comandos de TextureCraft **rechazó los 12 proyectos de Painter**. Su hoja de ruta indica que no hay ningún lector de SPP."
+      "h": "76cd9c25ff23",
+      "t": "**Se rechazaron los 12 proyectos de Painter**, y la hoja de ruta de TextureCraft afirma que no tiene lector de SPP."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
@@ -233,16 +233,16 @@
       "t": "Se abre con New Project"
     },
     "rev:texturecraft:compat.table.row[2].c[1]": {
-      "h": "a43c300a578f",
-      "t": "Cuando no se pudo abrir directamente un OBJ, pudimos cargarlo mediante File > New Project."
+      "h": "f6287c18273d",
+      "t": "Empieza en su lugar desde File > New Project, que abrió un OBJ que la apertura directa rechazó."
     },
     "rev:texturecraft:story:wear-and-scratches.heading": {
       "h": "448612f0d0e3",
       "t": "¿Puedo dar un aspecto desgastado a los bordes pintados?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "abb65a3aa221",
-      "t": "**El generador de desgaste de bordes puede mostrar el metal bajo la pintura sin que tengas que trazar cada borde.** En nuestra cámara, la máscara dejó ver el níquel a lo largo de los bordes de la lente.\n\nHornea primero el modelo y vuelve a comprobar el horneado si el modelo cambia. Busca un reloj junto a los mapas que deban actualizarse.\n\nLa herramienta Metal Edge Wear de Adobe también usa mapas horneados para localizar los bordes."
+      "h": "b626e4e18214",
+      "t": "**El generador de desgaste en los bordes puede dejar metal al descubierto bajo la pintura sin que traces cada borde.** Aquí revela níquel brillante en los bordes de la lente una vez horneados los mapas de superficie.\n\nHornea primero el modelo y comprueba el horneado otra vez si el modelo cambia. Busca un reloj junto a los mapas que necesitan actualizarse.\n\nLa herramienta Metal Edge Wear de Adobe también usa mapas horneados para localizar los bordes."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "¿Puedo pintar a mano sobre el modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "17ddcbb93752",
-      "t": "**Es útil para colocar marcas, pero prueba tu propio lápiz antes de depender de esta función.** Puedes pintar sobre la textura plana y ver dónde queda el trazo en el modelo.\n\nEn Mac, una marca de verificación que pintamos en la textura plana apareció tanto en el mapa de color como en el de rugosidad exportados. TextureCraft también explica cómo pintar directamente sobre el modelo a través de las costuras sin dejar marcas en la parte posterior.\n\n**La compatibilidad con lápices es más reciente que en Painter.** Las notas de la versión de TextureCraft describen la compatibilidad con la presión en Mac y Linux, pero su guía la descarta en los navegadores de escritorio.\n\nUna persona comenta que es difícil cambiar el tamaño del pincel con un lápiz sin cambiar también la dureza. Adobe documenta la presión para el tamaño y el flujo en Painter.\n\nNo hemos probado una tableta en ninguna de las dos apps."
+      "h": "803b01c35bfa",
+      "t": "**Es buena para colocar marcas, pero prueba tu propia pluma antes de depender de ella.** Puedes pintar sobre la textura plana y ver dónde cae el trazo en el modelo.\n\nLas marcas pintadas en la textura plana se trasladan a los mapas de color y rugosidad exportados. TextureCraft también admite pintar sobre las costuras directamente en el modelo sin marcar el reverso.\n\n**La compatibilidad con la pluma es más reciente que la de Painter.** Las notas de la versión de TextureCraft describen compatibilidad con la presión en Mac y Linux, pero su guía la descarta en navegadores de escritorio.\n\nUna persona afirma que es difícil cambiar el tamaño del pincel con una pluma sin cambiar también la dureza. Adobe documenta la presión para el tamaño y el flujo en Painter.\n\nNo hemos probado una tableta en ninguna de las dos apps."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",

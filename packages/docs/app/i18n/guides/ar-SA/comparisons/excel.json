@@ -565,8 +565,8 @@
       "t": "قالب Project Planner من Microsoft مفتوح في Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**رتّب GridCraft وLibreOffice Calc المصنف في أقل من ثلاث ثوانٍ.** استغرق Excel قرابة عشر ثوانٍ.\n\nأنهى Calc المهمة أولًا أيضًا عند تغيير معدل أو تصفية القائمة. وكان Excel الأسرع في حفظ المصنف وتحديث PivotTable."
+      "h": "db43eeb5f8e6",
+      "t": "**قلّص GridCraft و Calc انتظار فرز كبير من نحو عشر ثوان في Excel إلى أقل من ثلاث.** كما أعاد Calc الحساب وصفّى بأسرع وقت.\n\nحفظ Excel المصنّف وحدّث PivotTable بأسرع وقت."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "خمسة أعمال يومية على مصنف كبير واحد"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**فرز GridCraft وLibreOffice Calc المصنف في أقل من ثلاث ثوانٍ. استغرق Excel قرابة عشر ثوانٍ.**\n\nتفوق Excel على GridCraft في إعادة الحساب والتصفية، مع أن Calc كان الأسرع في كليهما. وكان Excel الأسرع في حفظ PivotTable وتحديثها."
+      "h": "32d13500f6cb",
+      "t": "**كان فرز مصنّف كبير أسرع بكثير في GridCraft و Calc منه في Excel.** لإعادة الحساب والتصفية، تقدّم Calc على Excel وتفوق Excel على GridCraft.\n\nحفظ Excel المصنّف وحدّث PivotTable بأسرع وقت."
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "الفتح والبحث والحفظ على Linux"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**وجد Calc جميع التطابقات البالغ عددها 120 في 0.597 ثانية، مقارنة بـ 1.424 ثانية لـ GenOffice Sheets.** حفظ GenOffice نسخة أسرع، في 2.047 ثانية مقابل 2.423 ثانية لـ Calc.\n\nاستغرق فتح 120,000 صف والانتقال إلى الخلية الأخيرة 1.623 ثانية في GenOffice و1.573 ثانية في Calc. استبعدنا الصيغ وPivotTables لأن GenOffice، في 22 ديسمبر، لم يعِد حساب مصنف اختبار Excel ورفض فرزه أو تحديث PivotTable الخاص به.\n\nعلى Linux، حصل GenOffice Sheets 0.15.893 على درجة B وحصل LibreOffice Calc 24.2.7 الأقدم من Ubuntu على درجة A. تنطبق هذه الدرجات على هذه الإصدارات فقط في هذه المهام الثلاث ولا يمكن مقارنتها بدرجات Mac الواردة في الجدول."
+      "h": "ad6dfbdfac1f",
+      "t": "**على Linux، وجد Calc كل مطابقة في أقل من نصف الوقت الذي استغرقه GenOffice Sheets.** حفظ GenOffice نسخة أسرع قليلا، واستغرق فتح المصنّف الوقت نفسه تقريبا في كليهما.\n\nتغطي درجات Linux تلك المهام الثلاث فقط وليست قابلة للمقارنة مع درجات Mac. على مصنّف اختبار Excel، فشل GenOffice في إعادة الحساب أو الفرز أو تحديث PivotTable."
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "يجد XLOOKUP سعر ذراع الشاشة بقيمة $95 في Excel."
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "حصل GenOffice Sheets 0.15.893 على B وحصل LibreOffice Calc 24.2.7 في Ubuntu على A. تركنا الصيغ و PivotTables لأن GenOffice لم يعِد حساب مصنّف Excel في 22 ديسمبر ورفض فرزه أو تحديث PivotTable الخاص به."
     }
   }
 }

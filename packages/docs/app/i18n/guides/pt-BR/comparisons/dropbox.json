@@ -517,8 +517,8 @@
       "t": "Dropbox, recuperando um arquivo excluído"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "O Syncthing transferiu 400 arquivos pequenos para a segunda pasta em cerca de 12 segundos, contra 44 segundos no Nextcloud. Adicionar um arquivo de 1 GiB levou cerca de 16 segundos no Syncthing e 42 no Nextcloud.\n\nAlterar apenas 8 MiB no meio desse arquivo levou quase o mesmo tempo que enviar o arquivo inteiro. Esperamos 16 segundos no Syncthing e 41 no Nextcloud."
+      "h": "b371377cac72",
+      "t": "O Syncthing moveu 400 arquivos pequenos para uma segunda pasta bem mais rápido que o Nextcloud, e um arquivo de 1 GiB chegou em bem menos da metade do tempo. Mudar uma parte pequena daquele arquivo levou quase o mesmo tempo que enviar tudo nos dois, então edições pequenas não economizam muito tempo."
     },
     "orig:dropbox:perf.scope": {
       "h": "b2dbdd7905a0",
@@ -689,8 +689,8 @@
       "t": "Tempo mediano até a segunda pasta ter uma cópia completa, cinco rodadas · 26 de dezembro de 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "29ef619ed14d",
-      "t": "O Syncthing transferiu 400 arquivos pequenos para a segunda pasta em cerca de 12 segundos, contra 44 segundos no Nextcloud. Adicionar um arquivo de 1 GiB levou cerca de 16 segundos no Syncthing e 42 no Nextcloud.\n\nAlterar apenas 8 MiB no meio desse arquivo levou quase o mesmo tempo que enviar o arquivo inteiro. Esperamos 16 segundos no Syncthing e 41 no Nextcloud."
+      "h": "b371377cac72",
+      "t": "O Syncthing moveu 400 arquivos pequenos para uma segunda pasta bem mais rápido que o Nextcloud, e um arquivo de 1 GiB chegou em bem menos da metade do tempo. Mudar uma parte pequena daquele arquivo levou quase o mesmo tempo que enviar tudo nos dois, então edições pequenas não economizam muito tempo."
     },
     "cmp:dropbox:trial.method": {
       "h": "f0a38ff4d01b",

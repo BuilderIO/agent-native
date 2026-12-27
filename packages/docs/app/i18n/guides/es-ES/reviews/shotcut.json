@@ -73,8 +73,8 @@
       "t": "**Sus proyectos de Premiere Pro no se abrirán.** Tampoco encontramos una forma de importar una línea de tiempo editable desde Premiere. Termine el trabajo que haya empezado en Premiere antes de cambiarse."
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "0b54754b98c7",
-      "t": "**Cierre el proyecto antes de salir.** Shotcut se cerró inesperadamente cada vez que salimos con un proyecto abierto, aunque el trabajo se había guardado, y nunca cuando cerramos antes el proyecto. Las opiniones de otras personas son dispares, desde bloqueos frecuentes hasta un funcionamiento perfectamente estable, así que guarde a menudo."
+      "h": "b05f193de06f",
+      "t": "**Cierra tu proyecto antes de salir.** Shotcut se cerró cada vez que salimos con un proyecto abierto, aunque nuestro trabajo guardado estaba intacto. Otras personas informan de todo, desde bloqueos frecuentes hasta ningún problema, así que guarda a menudo."
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -101,8 +101,8 @@
       "t": "Premiere Pro es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como la nota máxima."
     },
     "rev:shotcut:method[1][0]": {
-      "h": "526d41ea926a",
-      "t": "Abrimos tres proyectos terminados en la ventana de Shotcut en un Mac y revisamos sus menús, herramientas y filtros. No hemos editado a mano una película completa. Probamos los siete archivos en Shotcut 26.11.15 en Linux y, de nuevo, el XML de Final Cut Pro 7 en Windows. Al abrirlo desde File, Shotcut rechaza ese archivo porque "
+      "h": "4ca5efd418ee",
+      "t": "Abrimos tres proyectos terminados en la ventana de Shotcut en un Mac y repasamos sus menús, herramientas y filtros. No hemos editado una película entera ahí a mano. Probamos tres proyectos públicos de Premiere y un archivo en cada uno de los otros cuatro formatos en Shotcut 26.11.15 en Linux, y otra vez el XML de Final Cut Pro 7 en Windows. Open File lo rechaza, porque "
     },
     "rev:shotcut:method[1][1]": {
       "h": "641fff4fb3e5",
@@ -197,16 +197,16 @@
       "t": "No compatible con Linux"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "f7a47e772ed4",
-      "t": "Shotcut no permite importarlos y ninguno de los proyectos de muestra públicos que probamos se abrió."
+      "h": "e10366f1afff",
+      "t": "Shotcut no tiene forma de importarlos. Termina los proyectos que has empezado antes de cambiar."
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "Ninguno se abrió como una edición"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "7d174ee91a41",
-      "t": "Al probar uno de cada tipo, Shotcut no abrió ninguno como montaje. La importación de EDL y OpenTimelineIO está prevista. Por ahora, **cuente con poder traer solo el metraje y los vídeos terminados**."
+      "h": "6775c13f553c",
+      "t": "Tus cortes no se trasladarán. La importación de EDL y OpenTimelineIO está prevista. Por ahora, **planifica llevar solo tu material y tus vídeos terminados**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -397,8 +397,8 @@
       "t": ", deje que Shotcut analice el clip y cargue ese movimiento en un filtro de texto."
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "792f26dd7f7c",
-      "t": "Solo tiene que hacer el seguimiento una vez: el mismo movimiento también puede guiar una máscara o una imagen que haya colocado encima. Hemos seguido un clip, pero no hemos probado a vincular texto."
+      "h": "f81f9152c5f2",
+      "t": "Solo rastreas una vez: el mismo movimiento también puede guiar una máscara o una imagen que hayas colocado encima. No hemos probado a adjuntar texto."
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",

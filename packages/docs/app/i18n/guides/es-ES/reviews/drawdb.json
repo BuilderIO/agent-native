@@ -109,8 +109,8 @@
       "t": "Ventana de exportación de drawDB para un esquema portuario ficticio."
     },
     "rev:drawdb:perf": {
-      "h": "00eb61796ce8",
-      "t": "Si suele volver a un diagrama grande, **drawDB nos permitió retomar el trabajo antes tras volver a abrirlo o reorganizar las tablas.** ChartDB fue más rápido al importar el archivo SQL: tardó unos 10 segundos, frente a los 32 de drawDB.\n\nEn drawDB, el diagrama apareció en menos de dos segundos cada vez, pero después la página dejó de responder durante un rato. Nuestros tiempos incluyen esa espera.\n\nLos diagramas más pequeños pueden comportarse de otra manera. No medimos el tiempo de dbdiagram.io."
+      "h": "1a57a9a85278",
+      "t": "Para un diagrama grande que revisas a menudo, **drawDB nos devolvió al trabajo antes tras volver a abrirlo o reordenar tablas.** ChartDB fue más rápido solo después de importar el archivo SQL.\n\nEn drawDB, el diagrama aparece rápido y luego la página se congela un rato. Nuestros tiempos incluyen esa espera.\n\nLos diagramas más pequeños pueden comportarse de otra manera. No cronometramos dbdiagram.io."
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -213,8 +213,8 @@
       "t": "¿Es más fácil usar drawDB con el ratón o con código?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "b30284d6a60d",
-      "t": "**Escriba una tabla una vez en DBML y aparecerá en el diagrama.** En el editor web, escribimos una tabla de tripulación y la vinculamos a la tabla de vuelos."
+      "h": "994e528009cb",
+      "t": "**Escribe una tabla una vez en DBML y aparece en el diagrama.** Los enlaces entre tablas se actualizan mientras escribes."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
@@ -225,8 +225,8 @@
       "t": "¿drawDB conservará la estructura de mi base de datos?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "637ef3fdfcfe",
-      "t": "**Compruebe si faltan vistas después de importar.** Las dos tablas se importaron desde nuestro archivo de PostgreSQL, pero faltaba la vista, una consulta guardada. Un usuario de SQLite informó del mismo problema."
+      "h": "2f2680f41055",
+      "t": "**Comprueba si faltan vistas tras importar.** Las tablas pueden pasar, mientras que la vista, una consulta guardada, falta. Un usuario de SQLite informó del mismo problema."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -249,8 +249,8 @@
       "t": "¿Puedo fiarme de los valores predeterminados de las columnas importadas?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "557544e987e1",
-      "t": "**Incluso una importación que se abre puede perder el valor predeterminado de una columna.** En nuestra tabla de libros, la columna de notas perdió su cadena vacía, mientras que se conservó un valor predeterminado que contenía texto."
+      "h": "5031f1fad721",
+      "t": "**Incluso una importación que se abre puede perder el valor predeterminado de una columna.** Un valor predeterminado de cadena vacía puede perderse mientras un valor predeterminado de texto sobrevive."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
       "h": "6233c7b4cb60",

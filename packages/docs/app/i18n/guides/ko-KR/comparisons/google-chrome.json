@@ -525,8 +525,8 @@
       "t": "상단에 탭 5개가 있는 Google Chrome 화면. 그중 3개는 파란색 '겨울 여행' 탭 그룹에 있습니다. 해안 등대 사진이 실린 가상의 Larkhollow Journal 기사가 표시되어 있습니다"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게** 썸네일 페이지를 그렸습니다. 긴 설명서와 대용량 표도 가장 먼저 처리했습니다. 등급은 달랐지만 세 가지 작업 모두 Chrome과 Brave의 속도는 비슷했습니다."
+      "h": "a56643c261a0",
+      "t": "**썸네일 페이지를 그리는 속도는 Zen이 Chrome이나 Brave보다 훨씬 빨랐습니다**. 긴 매뉴얼과 큰 표를 마치는 속도도 가장 빨랐습니다. Chrome과 Brave는 세 작업 모두 비슷했습니다."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen은 Chrome과 Brave보다 세 배 넘게 빠르게 썸네일 페이지를 그렸습니다**. 긴 설명서와 큰 표도 가장 먼저 표시했습니다. 등급은 달랐지만 Chrome과 Brave는 세 작업 모두 비슷했습니다."
+      "h": "a56643c261a0",
+      "t": "**썸네일 페이지를 그리는 속도는 Zen이 Chrome이나 Brave보다 훨씬 빨랐습니다**. 긴 매뉴얼과 큰 표를 마치는 속도도 가장 빨랐습니다. Chrome과 Brave는 세 작업 모두 비슷했습니다."
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -729,8 +729,8 @@
       "t": "Firefox 등급은 Brave, Zen, Chromium과 별도로 진행한 Linux 테스트에서 나온 결과입니다. Brave와 Zen의 Mac 등급은 그대로 유지됩니다."
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "cba37f190cc5",
-      "t": "별도로 진행한 Linux 테스트에서 Firefox는 A 등급을 받았습니다. 세 작업 모두에서 Firefox의 중앙값은 Zen과 51밀리초 이내로 차이가 났습니다. 비교를 위해 Brave, Zen, Chromium의 Linux 측정 시간도 함께 표시합니다. Chrome, Brave, Zen의 Mac 등급은 그대로 유지됩니다."
+      "h": "5a8a86ccb52d",
+      "t": "Linux에서는 Firefox가 세 작업 모두 Zen과 비슷했습니다. Brave와 Chromium은 작업마다 더 오래 걸렸습니다. Chrome, Brave, Zen은 위의 Mac 등급을 그대로 유지합니다."
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

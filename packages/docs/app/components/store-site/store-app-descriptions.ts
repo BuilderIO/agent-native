@@ -1,12 +1,12 @@
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
-    "You can **rework a plan without redrawing the flowchart**. If your team adds a review between Build and Ship, move the boxes apart to make room for it.",
+    "You can **rework a plan without redrawing the flowchart**. Move the boxes apart whenever you need to make room for a new step.",
     "In Excalidraw’s web editor, guests can join a drawing session by link without an account. Save a separate .excalidraw file for each project so you can pick up where you left off.",
   ],
   openpencil: [
     "**Explore a new direction in your own copy** while your team keeps working in the original. Your layers are on the left and the settings for whatever you select are on the right, as in Figma.",
-    "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
+    "Auto layout lets buttons grow to fit longer text. You can give one button several states and share colors and spacing across the design.",
     "You can’t link screens into a clickable prototype or connect to Figma’s shared libraries, so keep that work in Figma. Check your copy there too, because pictures can go missing and text can shift.",
   ],
   photocraft: [
@@ -16,39 +16,39 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   figcraft: [
     "Design websites and apps offline when you work alone. Link screens together to **try a clickable prototype before writing code**.",
-    "On a travel page, auto layout can keep cards evenly spaced and wrap them into fewer columns as the page narrows. Make the Book button a component, and a new color on the main one reaches every copy.",
+    "Auto layout can keep cards evenly spaced and wrap them into fewer columns as a page narrows. Turn a button into a component, and a new color on the main one reaches every copy.",
     "You can start without an account. Keep your original Figma files, because some designs look different in FigCraft than in Figma.",
   ],
   hyperframes: [
     "Turn web pages into finished video. Combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to update them.",
-    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, swap in new figures and render again while the layout stays put.",
+    "It’s at its best with **a video you make again and again**, such as a weekly sales chart. Swap in new figures and render again while the layout stays put.",
     "Plan to export from the command line (which needs FFmpeg and a browser), because the editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
     "T3 Code keeps your coding agents’ conversations in one inbox. When an agent fixes a bug, you can **review the changed lines beside your request** before you commit.",
-    "Two agents can edit the same files by default. Choose New worktree to give a second job its own copy of the project.",
+    "New worktree gives each job its own copy of the project so two agents can work in parallel.",
     "You can answer an agent from your phone, but the computer running the job has to stay on. T3 Code has no hosted version.",
     "The desktop app is free and still in beta. Agent subscriptions cost extra.",
   ],
   appflowy: [
     "AppFlowy gives you **project pages, boards and calendars on your own computer**. You can start offline without an account or a server.",
     "Track decisions, owners and deadlines beside meeting notes. Save notes as Markdown and tables as CSV, and back up databases and attachments separately.",
-    "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
+    "On a Mac set to US Pacific time, check dates after importing a CSV. They can shift a day early. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
     "OpenCode lets you **assign different models to different jobs**. For example, one agent can add a dark mode switch and another can review the change.",
-    "Open the project folder and check which instructions apply. If it contains both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md.",
+    "If a project folder contains both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md, so check which instructions apply.",
     "Set separate permission rules if you want to approve both file edits and shell commands. When rules overlap, the last match wins.",
     "Try a small change first with a local model. One developer reported that theirs stalled halfway through a job.",
   ],
   drawdb: [
     "You can **turn an existing SQL schema into a diagram** or start with an empty canvas. A line between two tables shows how their records relate.",
-    "In a botanical garden database, you can trace a plant to its bed and then to its glasshouse. Check imported diagrams carefully because our PostgreSQL tables came through without their view.",
+    "Follow the lines between tables to see how records connect. Check an imported PostgreSQL schema carefully, because views can go missing.",
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
     "You can **keep work and personal sign-ins separate** by giving each Zen workspace its own container. Your history and extensions are still shared.",
-    "Split View fits up to four pages in one window. For comparing two drafts on a laptop, start with just those two.",
+    "Split View fits up to four pages in one window, though two are easier to read on a laptop.",
     "Zen uses Firefox add-ons instead of Chrome extensions. Setup offers the full uBlock Origin, preselected when available.",
     "There’s no Zen phone app. Firefox on your phone can sync bookmarks, passwords and history through the same Mozilla account.",
     "Zen says the release we reviewed couldn’t play protected video. We haven’t tried the fix in newer versions.",
@@ -60,99 +60,99 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   audacity: [
     "Audacity is **at its best with one or two voices**. Each track has its own volume and effects, but there’s no mixer window for a show with twenty tracks.",
-    "Say an interview has a fan humming behind it: sample a few seconds of the fan for noise reduction, then cut the rambling answers and dip the music under the introduction. When it sounds right, export an MP3.",
+    "To reduce a steady hum such as a fan, give noise reduction a few seconds of the hum on its own. You can also cut rambling answers, dip music under speech and export an MP3.",
     "This edition requires an Apple silicon Mac and keeps outside plug-ins and cloud sharing off. We haven’t confirmed that it can record from a microphone, so use the download from Audacity’s site if you record live.",
     "Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
   ],
   clips: [
     "Record walkthroughs, demos and feedback without booking a meeting. Capture your screen, send a link, and **teammates can watch when it suits them**.",
-    "If a customer can’t find a setting, record yourself opening it, trim the slow start and send the page. They can react or comment at the exact moment they got lost.",
+    "Trim a slow start on the timeline before you send the link. Viewers can react or comment at the exact moment they mean.",
     "Clips is in beta, and you connect your own video storage. New recordings are public by default, so change that setting before sharing anything private.",
     "On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
     "Stack video, artwork and type, then **use keyframes to decide when each one moves**. If you know After Effects, you’ll find the layers and the Graph Editor in the same place, below the picture.",
-    "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
+    "It suits short pieces such as a channel’s opening title, where a name and logo slide in and ease to a gentle stop.",
     "EffectCraft is in alpha and isn’t recommended for client work yet. After Effects plug-ins and .ffx presets won’t run.",
-    "Export your video as ProRes. H.264 MP4 export failed all three times we tried it in this edition.",
+    "Choose ProRes for export. H.264 MP4 export failed on all three attempts in this edition.",
   ],
   filmcraft: [
     "Keep your source clip, your cut and a multitrack timeline in view at once. **Trim footage with ripple, roll, slip and slide tools** alongside audio and captions.",
-    "Start with an interview, cut the pauses and cover the joins with supporting footage and music. Then import an SRT file for the captions.",
+    "For interviews and talking-head videos, you can cut out pauses, cover the joins with other footage and music, and import an SRT file for captions.",
     "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
     "Write melodies and chords on a single shared note grid, so **you can see how the tune moves against the bass**.",
-    "Pick a scale and its rows light up, making a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending knowing you can always return to the first.",
+    "Pick a scale and its rows light up, making a wrong note easy to spot. Save a version before trying a bolder ending, and you can always return to it.",
     "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. The version here requires a Mac with Apple silicon.",
   ],
   musescore: [
     "Write sheet music from a solo lead sheet to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
-    "Say you’re arranging a piece for a school orchestra. Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
-    "Look over page turns and expression marks before printing an imported score, and export Sibelius files as MusicXML first because MuseScore Studio can’t open them directly. This edition requires a Mac with Apple silicon.",
+    "**Each linked part opens in its own tab** for printing or saving as a PDF.",
+    "MuseScore Studio opens MusicXML exports from Sibelius, but it can’t open Sibelius files directly. This edition requires a Mac with Apple silicon.",
   ],
   opendaw: [
     "**Build a beat, write a melody in the piano roll and arrange the parts into a song** using built-in drums, synths and effects.",
-    "Try two bass lines against the same drum pattern. Keep each idea as a clip, launch them in groups and decide which one belongs in the chorus.",
+    "Keep alternatives such as two bass lines as separate clips, then launch them in groups with the drums to hear which one belongs in the chorus.",
     "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record.",
     "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
     "Every voice and instrument gets its own track and its own strip in the mixer. If you’ve used Pro Tools, the layout will feel familiar.",
-    "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
+    "For a podcast, **balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
     "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
   ],
   pireel: [
     "Edit short Mac videos with **the transcript, preview and timeline side by side**, so you can see exactly where each caption lands.",
-    "Say you’ve filmed a short product tip. Drop in the clips, cut the fumbled start, type the captions and export an MP4 to post.",
+    "For a short product tip, trim the start, add captions and export an MP4 to share.",
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
   comfyui: [
     "ComfyUI lets you build a series of steps for generating or editing pictures. Connect the boxes once and **reuse them for each new image**.",
-    "For a product catalog, start with the sample that resizes a photo. Set the width you need, run it on one picture, then save those steps for the next product.",
+    "To try it, open the sample that resizes a photo and set the width you need. Save those steps and you can run them on the next picture.",
     "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
     "Compositor **keeps the canvas uncluttered**, with a toolbar and layers that Photoshop users will find easily. Select a headline and its size and alignment appear above the picture.",
-    "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
+    "Keep photos and text on separate layers and save the Compositor project, so you can swap a picture or change a date later without rebuilding the poster.",
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
     "Keep the original project if you export a Photoshop file, because its text turns into pixels there.",
   ],
   designcraft: [
     "Change a heading style once and **every heading that uses it follows**. Move a picture and the text wraps around it in its new place.",
-    "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
+    "Link a column to a text frame on the next page, and when you add a paragraph the extra lines flow onto that page.",
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
   immich: [
     "Immich suits people who want to **browse a private photo and video collection** on one computer. You’ll need Linux and Docker on a 64-bit Intel or AMD computer.",
-    "Scroll back to the week of a family trip, mark your favorite shots and collect them in an album. Back up both the original files and the database that keeps track of your albums.",
+    "Scroll back through your timeline, mark favorite shots and collect them in albums. Back up both the original files and the database that keeps track of your albums.",
     "The version here doesn’t connect to other devices or show a map. For automatic phone backups, face groups or searches like “sunset at the beach,” use the full version on a server you manage.",
   ],
   lightcraft: [
     "Sort a photo shoot on your own computer and **adjust light and color without changing the originals**.",
-    "On a Mac, zoom in on two shots together to see which one has the eyes in focus. Rate the sharper frame, then save your picks as a PDF contact sheet with filenames.",
+    "On a Mac, you can zoom in on two shots together to compare focus. Rate your picks and save them as a PDF contact sheet with filenames.",
     "We’ve paused Get because the version we offer repeatedly crashed while exporting large RAW photos. For RAW files or a Lightroom Classic catalog, use the standalone app.",
     "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [
     "Shrink photos for the web while comparing the original and compressed copy side by side. Drag the divider to **see what you lose as the file shrinks**.",
-    "Resize a photo to fit your page, then drag the divider across hair or leaves as you lower the quality. Stop before edges break up.",
+    "Resize a photo to fit your page first. As you lower the quality, watch fine detail such as hair or leaves and stop before edges break up.",
     "Squoosh handles one picture at a time. Your pictures stay in the browser, though Squoosh reports file sizes to Google Analytics.",
   ],
   svgedit: [
     "Make **quick changes to SVG icons, logos and diagrams** right in your browser.",
-    "To match an icon to your website, select a single shape and change its color without touching the others. You can also open the SVG code, paste in the exact brand color and see the result on the canvas.",
+    "Select a single shape to change its color without touching the others, or open the SVG code to paste in an exact brand color and see the result on the canvas.",
     "SVG-Edit can’t open Illustrator’s .ai files. Export an SVG copy first and check the colors and shading when you bring it back into Illustrator.",
   ],
   vectorcraft: [
     "Draw logos, icons and lettering with editable curves. Reshape any path and **scale the finished artwork from a business card to a storefront sign**.",
-    "For a bird logo, start with a photo and choose Image Trace, then Expand. Now you can smooth the outline of a wing or change the color of the beak independently.",
+    "Choose Image Trace, then Expand, to turn a photo into shapes you can edit. You can then smooth outlines and recolor each part separately.",
     "VectorCraft is still in alpha. Keep the original Illustrator file because layers or effects can disappear when you save a copy.",
   ],
   design: [
     "Agent-Native Design turns a description, a reference image or an HTML page into an interactive prototype. It suits teams that want to **compare working pages side by side** before committing to a design.",
-    "For an appointment page, compare a calendar-first design with one that starts with a list of services. Click through both, refine the stronger one in chat and export the HTML.",
+    "Click through each version, refine the strongest one in chat and export the HTML.",
   ],
   opendesign: [
     "OpenDesign lets you review a prototype and **pin comments to individual parts of the screen**. It runs on your computer.",
@@ -160,17 +160,17 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   jspaint: [
     "JS Paint brings **the toolbox and color palette of classic Microsoft Paint** to your browser. It’s handy for a quick sketch, a small image edit or a piece of pixel art.",
-    "To draw a tiny game character, zoom in until you can place each pixel with the pencil. Fill the outline with a color from the palette, then zoom back out to see whether the face is still easy to read.",
+    "Zoom in to place single pixels with the pencil and fill outlines from the palette, then zoom back out to check that the picture is still easy to read.",
   ],
   cadcraft: [
     "Draw a floor plan or a part at full size, then **print a scaled view without resizing the drawing**. Add dimensions so a builder can check the measurements.",
-    "On a panel with mounting holes, a hatch can mark the material and leave the holes clear. You can adjust the pattern after reopening the DXF.",
+    "Hatching can mark a material while leaving holes clear, and you can adjust the pattern after reopening the DXF.",
     "Ask for a DXF with any background drawings included. The pre-alpha version here can’t open DWGs or link other drawings, though the separate desktop app can.",
     "Save before you close the tab. There’s no autosave.",
   ],
   graphviz: [
     "With Graphviz Online, you can **compare layouts without retyping a single connection**. A circle makes it easy to follow routes from one city, while a network brings connected cities closer together.",
-    "To show which tests can run in parallel, give each one its own arrow from the build step. Graphviz places the boxes and arrows for you, but you can’t drag a label out of the way.",
+    "Graphviz places the boxes and arrows for you as you add connections, but you can’t drag a label out of the way.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
   materialcraft: [
@@ -179,47 +179,47 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "For Substance 3D Painter, send the finished texture images. MaterialCraft can’t export an SBSAR file with editable sliders.",
   ],
   mermaid: [
-    "With Mermaid Live Editor, you can **revise a flowchart without moving boxes by hand**. Add a path for urgent tickets to a support workflow and the editor makes room for it.",
+    "With Mermaid Live Editor, you can **revise a flowchart without moving boxes by hand**. Add a new path in the text and the editor makes room for it.",
     "You can download a PNG or SVG without an account. A shared link shows a snapshot, so send a fresh link after each change.",
     "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
-    "If a bracket’s mounting holes are too close together, **change the spacing without redrawing the part**. Edit the dimensions in the sketch and the model updates.",
-    "SolidCraft lists STL and 3MF as export options. Check that you’ve selected every piece you want to print, then check the dimensions in your slicer.",
+    "**Edit a dimension in the sketch** and the model updates without redrawing the part.",
+    "SolidCraft lists STL and 3MF as export options for 3D printing.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
     "A camera can have a leather strap, a glass lens and a painted metal body. Use layers and masks to **control where each material shows through**.",
-    "For a worn finish, bake the model’s maps, hide a metal layer with a black mask and apply the edge wear generator. In our command-line example, metal showed through around the lens rims.",
+    "For wear along edges, bake the model’s maps, hide a metal layer with a black mask and apply the edge wear generator.",
     "The alpha version available here can’t open Substance 3D Painter’s SPP files. Start with a project you can afford to redo.",
   ],
   jsoncrack: [
     "JSON Crack **turns nested data into an interactive diagram**. If you work with web services, you can follow the branches of a long JSON response to see which values belong together.",
-    "Suppose a shop returns several orders, each with a list of items. Follow one branch to see whether the discount field sits on the order or inside an individual item.",
+    "Following a branch shows where a field sits, for example whether a discount applies to a whole order or a single item.",
   ],
   storybook: [
     "Storybook lets developers and designers **look at one interface component at a time**. Each example, called a story, shows the component in a particular state, such as a button waiting for a payment to finish.",
-    "Open a button story with a label control, try a longer translation and narrow the preview to phone width. You can see whether the text wraps without going through checkout.",
+    "Where a story has a label control, you can try longer text and narrow the preview to phone width to see whether it wraps, without clicking through your app.",
     "You’ll need a Storybook running locally. Enter its address in Agent-Native to open it in a separate tab beside your coding agent.",
   ],
   deckcraft: [
     "Write and present slide decks with tabs, thumbnails and speaker notes laid out for solo talks.",
-    "**Arrange a lesson in the slide sorter**, add charts and pictures, and keep longer explanations in your notes.",
+    "**Reorder slides in the slide sorter**, add charts and pictures, and keep longer explanations in your notes.",
     "This version can’t use fonts installed on your computer. Check line breaks and symbols, and rehearse video and animations on the computer you’ll use.",
   ],
   gridcraft: [
     "Open and edit Excel spreadsheets on your own without converting the file. Saving downloads a new copy.",
-    "**Use formulas and charts to compare monthly sales or plan a budget**. If a substitute font leaves a column full of # signs, try widening it.",
-    "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
+    "**Use formulas and charts to compare monthly sales or plan a budget**.",
+    "Deleting a filtered range can also delete hidden rows. GridCraft can’t run Excel macros and removes them from the saved .xlsx copy.",
   ],
   memos: [
     "Memos keeps short notes and attachments on one Mac. Write in a single stream and **organize notes with tags instead of folders**.",
-    "Attach a recipe photo, tag the note #dinner and search later for an ingredient you typed.",
+    "Attach a photo to a note, add a tag such as #dinner and search later for words you typed.",
     "Check Downloads after an export because the ZIP file can be missing even when Memos says the download started. If you copy text by hand, save attachments separately.",
   ],
   notecraft: [
     "Sketch right beside your typed notes. **Move text, pictures and drawings anywhere on a page**.",
-    "Sketch a room, add measurements beside the walls and keep a furniture checklist next to the plan.",
+    "Drawings, measurements and checklists can sit side by side, which helps when you’re planning a room.",
     "Keep a second copy because this version stores notebooks inside the app and exports can fail. The File menu can freeze, and deleting a page or section can trigger a recycle bin error.",
   ],
   openslide: [
@@ -239,17 +239,17 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   wordcraft: [
     "Draft letters, essays and reports you write on your own, with styles, footnotes and tracked changes on a top ribbon.",
-    "**Organize a draft with headings and add a table of figures**. Check page references before sharing because text and tables can move in Word.",
-    "WordCraft is still in alpha and has no version history, so save a dated copy before a big edit. PDF export can fail in the version you get here.",
+    "**Organize a draft with headings and add a table of figures**. Text and tables can shift to different pages in Word.",
+    "WordCraft is still in alpha and has no version history. PDF export can fail in the version you get here.",
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can **write slides by hand or ask an AI model to draft them**.",
-    "For a project update, put the decision you need at the top of the outline. Then choose a layout for each slide and edit the text.",
+    "From your outline, choose a layout for each slide and edit the text.",
     "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
-    "Brave uses the same browser engine as Chrome and blocks third-party ads and trackers by default. If a page stops working, **adjust Shields for just that site**.",
-    "Check that your passwords and everyday sites work before you switch. You can install extensions from the Chrome Web Store or get the original uBlock Origin from Brave’s extension settings.",
+    "Brave uses the same browser engine as Chrome and blocks third-party ads and trackers by default. You can **adjust Shields for each site**.",
+    "You can install extensions from the Chrome Web Store or get the original uBlock Origin from Brave’s extension settings.",
     "To sync tabs and passwords with your phone, use Brave’s private sync code instead of your Google Account.",
     "The VPN costs extra. Brave Origin is free on Linux and costs extra on Mac and Windows.",
   ],
@@ -265,7 +265,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "On a Mac, you can set Ghostty to reopen your tabs and panes after you quit. Linux users need to arrange them again, and there’s no Windows version.",
   ],
   posthog: [
-    "Connect your PostHog Cloud account to see which features people use and where they leave. When signups dip, **open a session recording from the funnel** to see what happened at that step.",
+    "Connect your PostHog Cloud account to see which features people use and where they leave. You can **open a session recording from a funnel** to see what happened at the step where people dropped off.",
     "PostHog groups errors into issues you can assign to an engineer. You can start without a card, but once you reach the free limit, PostHog drops new events until the allowance renews.",
     "Most of PostHog is MIT licensed. You can host it separately on your own servers, but you’ll manage it yourself without paid support or some enterprise features.",
     "Moving from Amplitude? You need a paid plan to import past events, and you’ll have to rebuild saved charts and dashboards.",
@@ -278,7 +278,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   syncthing: [
     "Keep folders in step across your own computers directly. Your files travel straight between your devices, **with no account, no central server and no storage plan**.",
-    "Share a folder between your laptop and desktop, then edit on either machine. When both are online together, each copy catches up with the other’s changes.",
+    "Edit a shared folder on either machine. When both are online together, each copy catches up with the other’s changes.",
     "Syncthing does not give you a link to send to other people. If you need to share files with clients or colleagues, you still need a service built for that.",
   ],
   zed: [
@@ -289,12 +289,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   codeedit: [
     "Edit projects in a native macOS app with completion, project-wide find and replace, a terminal, debugging, Git tools and extensions in one window.",
-    "Open a project and work through a change with completion and find and replace across the folder, **run tasks and debug from the same window**, and review your Git changes beside the code.",
+    "You can **run tasks and debug from the same window** you edit in, and review your Git changes beside the code.",
     "CodeEdit is still in development and is not yet recommended for production use. It runs only on an Apple silicon Mac, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
   ],
   lapce: [
     "Write code in a Rust editor with built-in language server completion, diagnostics and code actions. It includes a workspace terminal and optional Vim-style modal editing.",
-    "Open a project, let the language server complete and check your code as you type, and **run commands in the built-in terminal without leaving the editor**. Plugins can be written in languages that compile to WebAssembly.",
+    "**Run commands in the built-in terminal without leaving the editor**. Plugins can be written in languages that compile to WebAssembly.",
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. The version here requires a Mac with Apple silicon.",
   ],
   calendar: [
@@ -315,7 +315,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version here starts offline with update checks off and leaves out document search. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
-    "Keep a separate conversation for each project. For a trail guide, you could ask OpenClaw what’s left to do, then use the same chat to choose a cover photo.",
+    "Keep a separate conversation for each project. That way, when you ask what’s left to do, the earlier discussion is right there.",
     "You can **run the model on your computer or use a hosted provider**. A hosted provider receives your messages, and you pay any usage charges.",
     "The version you get here turns off scheduled jobs and chat apps. For a daily update in WhatsApp, use OpenClaw’s own download and leave the computer running.",
   ],
@@ -328,7 +328,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Your tasks stay in this browser on one computer, with no account or phone sync. Use the full version from the maker if you add tasks from several devices.",
   ],
   plannotator: [
-    "Plannotator helps you **review a plan before the work begins**. Open a proposal, revise the wording in a Markdown editor and attach questions to the exact passages that need a decision.",
+    "Plannotator helps you **review a plan before the work begins**. Revise a proposal’s wording in a Markdown editor and attach questions to the exact passages that need a decision.",
     "It works on one local plan at a time.",
   ],
   "chrome-devtools": [
@@ -337,7 +337,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "actual-budget": [
     "**Plan each month with envelope budgeting**, import an existing YNAB budget or start fresh, and see where your money went in reports.",
-    "Set up envelopes for rent, groceries and scheduled bills, then check your spending at the end of the month. You can use it here without an account, with bank connections and sync turned off.",
+    "Put money in envelopes for bills and everyday spending, then check what you spent at the end of the month. You can use it here without an account, with bank connections and sync turned off.",
   ],
   marimo: [
     "marimo is a free, open-source alternative to Hex for writing Python in a browser notebook.",

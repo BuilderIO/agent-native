@@ -165,8 +165,8 @@
       "t": "**축척 도면 기능이나 전문적인 완성도는 기대하기 어렵습니다.** 평면도를 그릴 때 필요한 눈금자나 실제 단위가 없으며, 한 사용자는 손으로 그린 듯한 모양이 고객에게 보여 주는 다이어그램에는 전문성이 떨어져 보인다고 지적했습니다."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
-      "h": "d2afe0b4bc9c",
-      "t": "**기존 OmniGraffle 도면은 가져올 수 없습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, OmniGraffle에서 내보낸 SVG는 편집할 수 없는 단일 이미지로 표시됐습니다."
+      "h": "1dfc25dec9ca",
+      "t": "**기존 OmniGraffle 그림은 그대로 넘어오지 않습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, 내보낸 SVG는 편집할 수 없는 평평한 그림 하나로 도착합니다."
     },
     "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
       "h": "201f01b76c3d",
@@ -301,8 +301,8 @@
       "t": "**상자나 레이블 하나만 살짝 옮길 수는 없습니다.** OmniGraffle과 달리 모든 세부 조정은 DOT 텍스트를 입력하거나 레이아웃 알고리즘을 바꿔서 해야 합니다."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[1]": {
-      "h": "b3718126708a",
-      "t": "**선을 드래그해서 비켜 놓을 수는 없습니다.** 저희 순서도에서는 몇몇 선이 멀리 돌아갔습니다. 텍스트로 스타일을 조정하거나 다른 레이아웃을 시도할 수 있습니다."
+      "h": "bce993e2e3c9",
+      "t": "**선을 끌어서 치울 수 없습니다.** 흐름도에 긴 우회가 생길 수 있고, 제어 방법은 DOT 스타일링이나 레이아웃 전환뿐입니다."
     },
     "alt:omnigraffle:app:graphviz.rev.bad[2]": {
       "h": "42f8c0ba161e",
@@ -377,8 +377,8 @@
       "t": "**그림을 계속 수정해야 한다면 OmniGraffle 파일을 보관하세요.** 옮기는 작업은 새로 그리는 것으로 생각하세요."
     },
     "alt:omnigraffle:compat.table.caption": {
-      "h": "060a4ccde0f7",
-      "t": "Graphviz Online은 저희가 시험한 OmniGraffle 그림 두 개를 모두 거부했습니다. OmniGraffle은 DOT를 가져오기 형식으로만 지원한다고 안내합니다."
+      "h": "a0714afa434c",
+      "t": "Graphviz Online은 OmniGraffle(.graffle) 파일을 직접 열 수 없으며, OmniGraffle은 DOT를 가져오기 형식으로만 표시합니다."
     },
     "alt:omnigraffle:compat.table.col[0]": {
       "h": "1620f5db1ff8",
@@ -397,8 +397,8 @@
       "t": "OmniGraffle 파일을 열 수 없음"
     },
     "alt:omnigraffle:compat.table.row[0].c[1]": {
-      "h": "f85d1007ed08",
-      "t": "SVG가 하나의 그림으로 열림"
+      "h": "26dc4727d649",
+      "t": "SVG는 평평한 그림 하나로 열립니다"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
       "h": "3eebd3a6af4f",

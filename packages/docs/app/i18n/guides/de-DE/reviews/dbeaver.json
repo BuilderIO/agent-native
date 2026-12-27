@@ -101,8 +101,8 @@
       "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur Zeilen mit mindestens 3 in der Spalte bikes_left. Eine zweite Abfrage gibt alle Fähren zurück."
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**DataGrip war beim Durchsuchen schneller, DBeaver beim Exportieren.** DataGrip zeigte ein großes PostgreSQL-Ergebnis etwa 19 Sekunden früher an. DBeaver schloss den großen CSV-Export etwa 16 Sekunden früher ab."
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip war beim Durchsuchen schneller, DBeaver bei Exporten.** DataGrip zeigte ein großes PostgreSQL-Ergebnis früher. DBeaver beendete den großen CSV-Export früher."
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10 von 10 geöffnet"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaver hat alle zehn Dateien in Editor-Tabs geöffnet. Wir haben keine Verbindung zu einer Datenbank hergestellt und das SQL nicht ausgeführt."
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver öffnete alle zehn Dateien. Wir verbanden uns nicht mit einer Datenbank und führten das SQL nicht aus."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

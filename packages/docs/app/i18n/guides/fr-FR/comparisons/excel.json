@@ -565,8 +565,8 @@
       "t": "Le modèle Project Planner de Microsoft ouvert dans Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft et LibreOffice Calc ont trié le classeur en moins de trois secondes.** Excel a mis presque dix secondes.\n\nCalc a aussi terminé en premier lorsque nous avons modifié un taux ou filtré la liste. Excel a été le plus rapide pour enregistrer le classeur et actualiser un tableau croisé dynamique."
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraft et Calc ont réduit l’attente d’un gros tri de près de dix secondes dans Excel à moins de trois.** Calc a aussi recalculé et filtré le plus vite.\n\nExcel a enregistré le classeur et actualisé un PivotTable le plus vite."
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "Cinq tâches quotidiennes sur un grand classeur"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft et LibreOffice Calc ont trié le classeur en moins de trois secondes. Excel a mis près de dix secondes.**\n\nExcel a fait mieux que GridCraft pour le recalcul et le filtrage, même si Calc a été le plus rapide pour les deux. Excel a enregistré le classeur et actualisé un tableau croisé dynamique le plus rapidement."
+      "h": "32d13500f6cb",
+      "t": "**Trier un gros classeur a été bien plus rapide dans GridCraft et Calc que dans Excel.** Pour recalculer et filtrer, Calc a devancé Excel et Excel a battu GridCraft.\n\nExcel a enregistré le classeur et actualisé un PivotTable le plus vite."
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "Ouverture, recherche et enregistrement sous Linux"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**Calc a trouvé les 120 correspondances en 0.597 seconde, contre 1.424 seconde pour GenOffice Sheets.** GenOffice a enregistré une copie plus vite, en 2.047 secondes contre 2.423 pour Calc.\n\nL’ouverture de 120,000 lignes et l’accès à la dernière cellule ont pris 1.623 secondes dans GenOffice et 1.573 dans Calc. Nous avons exclu les formules et les PivotTables parce que, le 22 décembre, GenOffice n’a pas recalculé le classeur de test Excel et a refusé de le trier ou d’actualiser son PivotTable.\n\nSous Linux, GenOffice Sheets 0.15.893 a obtenu un B et LibreOffice Calc 24.2.7, la version plus ancienne d’Ubuntu, a obtenu un A. Ces notes ne s’appliquent qu’à ces versions sur ces trois tâches et ne peuvent pas être comparées aux notes Mac du tableau."
+      "h": "ad6dfbdfac1f",
+      "t": "**Sous Linux, Calc a trouvé chaque occurrence en moins de la moitié du temps de GenOffice Sheets.** GenOffice a enregistré une copie un peu plus vite, et l’ouverture du classeur a pris environ le même temps dans les deux cas.\n\nLes notes Linux ne couvrent que ces trois tâches et ne sont pas comparables aux notes sur Mac. Sur le classeur de test Excel, GenOffice n’a pas réussi à recalculer, à trier ni à actualiser un PivotTable."
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP trouve le prix de $95 d’un bras de moniteur dans Excel."
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893 a obtenu un B et LibreOffice Calc 24.2.7 d’Ubuntu un A. Nous avons laissé de côté les formules et les PivotTables, car le 22 décembre, GenOffice n’a pas recalculé le classeur Excel et a refusé de le trier ou d’actualiser son PivotTable."
     }
   }
 }

@@ -525,8 +525,8 @@
       "t": "Google Chrome مع خمس علامات تبويب في الأعلى، ثلاث منها ضمن مجموعة علامات تبويب زرقاء باسم Winter trip، تعرض مقالًا خياليًا من Larkhollow Journal مع صورة لمنارة ساحلية"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**رسم Zen صفحة من الصور المصغّرة في وقت يقل عن ثلث الوقت الذي استغرقه Chrome وBrave**. كما أنهى الدليل الطويل والجدول الكبير أولًا. تقارب أداء Chrome وBrave في الاختبارات الثلاثة، رغم اختلاف تقييماتهما."
+      "h": "a56643c261a0",
+      "t": "**رسم Zen صفحة مصغرات أسرع بكثير من Chrome أو Brave**، وأنهى الدليل الطويل والجدول الكبير أولا أيضا. كان Chrome و Brave متقاربين في المهام الثلاث كلها."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**أنشأ Zen صفحة من الصور المصغّرة بأكثر من ثلاثة أضعاف سرعة Chrome وBrave**. كما أنهى الدليل الطويل والجدول الكبير أولًا. كانت نتائج Chrome وBrave متقاربة في الاختبارات الثلاثة، رغم اختلاف درجاتهما."
+      "h": "a56643c261a0",
+      "t": "**رسم Zen صفحة مصغرات أسرع بكثير من Chrome أو Brave**، وأنهى الدليل الطويل والجدول الكبير أولا أيضا. كان Chrome و Brave متقاربين في المهام الثلاث كلها."
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -729,8 +729,8 @@
       "t": "تعتمد درجة Firefox على اختبار منفصل أجريناه على Linux مع Brave وZen وChromium. احتفظ Brave وZen بدرجتيهما على Mac."
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "cba37f190cc5",
-      "t": "حصل Firefox على التقدير A في اختبارنا المنفصل على Linux. لم تتجاوز الفروق بين أزمنته الوسيطة وأزمنة Zen 51 مللي ثانية في أي من المهام الثلاث. نعرض أزمنة Linux لكل من Brave وZen وChromium للمقارنة. احتفظ Chrome وBrave وZen بدرجاتهم على Mac."
+      "h": "5a8a86ccb52d",
+      "t": "على Linux، طابق Firefox ‏Zen عن قرب في المهام الثلاث كلها. استغرق Brave و Chromium وقتا أطول في كل منها. يحتفظ Chrome و Brave و Zen بدرجات Mac أعلاه."
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

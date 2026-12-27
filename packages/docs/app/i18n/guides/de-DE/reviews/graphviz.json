@@ -145,8 +145,8 @@
       "t": "OmniGraffle dient als Referenz für sein eigenes Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
     },
     "rev:graphviz:method[2][0]": {
-      "h": "1d1afd6c1a81",
-      "t": "Wir haben den Webeditor von Graphviz Online (ecaf161a) lokal in Chrome 159 auf einem Mac ausgeführt. Sein Code sendet den eingegebenen Text an den DOT-Parser. Wir haben den vollständigen Text von zwei öffentlichen .graffle-Dateien eingegeben. Bei beiden erschien in der ersten Zeile ein Syntaxfehler. Ein DOT-Diagramm funktionierte vor und nach jedem Versuch."
+      "h": "ca04be4e0439",
+      "t": "Wir ließen den Web-Editor von Graphviz Online (ecaf161a) lokal in Chrome 159 auf einem Mac laufen. Sein Code sendet den eingegebenen Text an den DOT-Parser. Wir gaben den vollständigen Text von zwei öffentlichen .graffle-Dateien ein. Beide gaben in der ersten Zeile einen Syntaxfehler. Ein DOT-Diagramm funktionierte vor und nach jedem Versuch. In derselben Offline-Browserkopie löschte das Neuladen, während ein Syntaxfehler angezeigt wurde, ungespeicherte Bearbeitungen ohne Warnung; andere Browser oder die Agent-Native-Mac-Edition testeten wir nicht."
     },
     "rev:graphviz:method[3][0]": {
       "h": "338752ee6ef5",
@@ -169,8 +169,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "e8cc01e65eec",
-      "t": "Graphviz Online konnte keine der beiden ausprobierten OmniGraffle-Zeichnungen öffnen. Beide ergaben einen Syntaxfehler, weil der Editor DOT-Text erwartet."
+      "h": "01c3e8a4c980",
+      "t": "Graphviz Online erwartet DOT-Text, daher kann es OmniGraffle-Dateien (.graffle) nicht direkt öffnen."
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "Unsere Datei ließ sich nicht öffnen"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "2941ab939d3a",
-      "t": "OmniGraffle führt nur Unterstützung für einen Teil der DOT-Sprache auf. Wir haben eine Datei ohne Omni-Konto ausprobiert und konnten nicht feststellen, warum sie sich nicht öffnen ließ."
+      "h": "50c83a8dbaa0",
+      "t": "OmniGraffle führt Unterstützung nur für einen Teil der DOT-Sprache auf. Unsere DOT-Datei würde sich dort nicht öffnen, testen Sie also ein kleines Beispiel, bevor Sie eine ganze Karte verschieben."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -317,8 +317,8 @@
       "t": "Setzen Sie ein Lesezeichen für Ihr Diagramm oder speichern Sie den DOT-Text, da die Startseite mit einem Beispiel geöffnet wird. **Beheben Sie jeden Fehler, bevor Sie die Seite neu laden.**"
     },
     "rev:graphviz:story:share.b[5].t[0]": {
-      "h": "28e701373e0b",
-      "t": "In einer Offline-Kopie, die wir in Chrome 159 ausgeführt haben, wurden beim Neuladen Änderungen gelöscht, die während eines angezeigten Fehlers vorgenommen worden waren. Es gab keine Warnung. Wir haben das nicht in anderen Browsern oder in der Agent-Native-Mac-Version getestet."
+      "h": "d27af8e990b5",
+      "t": "Das Neuladen, während ein Syntaxfehler angezeigt wird, kann Ihre jüngsten Bearbeitungen ohne Warnung löschen."
     },
     "rev:graphviz:story:share.credit[0]": {
       "h": "949b2bad4e06",

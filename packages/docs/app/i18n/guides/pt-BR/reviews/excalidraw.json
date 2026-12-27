@@ -161,8 +161,8 @@
       "t": "O texto de origem não foi atualizado"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "72623eb4290e",
-      "t": "**Mantenha o texto do Mermaid atualizado separadamente**. Quando editamos um rótulo depois de converter um diagrama com a biblioteca do Excalidraw, o texto de origem continuou igual."
+      "h": "c28fb3c4f53d",
+      "t": "**Mantenha o texto Mermaid atualizado separadamente.** Editar um diagrama convertido na tela não atualiza o texto-fonte Mermaid original."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -197,8 +197,8 @@
       "t": "Para uma apresentação, você pode finalizar o diagrama na tela. Para um diagrama que fica em um documento, mantenha o texto Mermaid como cópia principal."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "64cb48c7fc11",
-      "t": "Se você mudar o plano, atualize o texto e converta-o de novo. Na nossa verificação com a biblioteca de conversão do Excalidraw, as alterações nos rótulos não foram refletidas no texto de origem."
+      "h": "7c4e2ffcc405",
+      "t": "Se você mudar o plano, atualize aquele texto e converta de novo, porque edições na tela não voltam para a fonte Mermaid."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -333,8 +333,8 @@
       "t": "O Excalidraw funciona sem internet?"
     },
     "rev:excalidraw:qa[4][1]": {
-      "h": "fd510a819367",
-      "t": "**O Excalidraw informa que o app web funciona offline.** Nosso desenho continuou intacto após recarregarmos a página enquanto estávamos online. Não testamos recarregar sem internet."
+      "h": "6a2c2e829bc2",
+      "t": "**O Excalidraw lista suporte offline para seu app web**, embora não tenhamos testado recarregar offline. Salve um arquivo local se você vai trabalhar sem conexão."
     },
     "rev:excalidraw:qa[4][2]": {
       "h": "b263ba30e2c9",

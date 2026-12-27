@@ -69,8 +69,8 @@
       "t": "**Capítulos separados viram um só documento.** Coloque-os em um projeto, escolha a ordem e salve todos em um único arquivo."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "9f9c087c3f99",
-      "t": "**As alterações nos títulos não afetaram o restante do texto.** No Linux, os arquivos salvos mantiveram todas as palavras, mesmo quando a aparência na tela mudou."
+      "h": "0820c2a56fd7",
+      "t": "**Nossas edições de título deixaram o resto do texto em paz.** Arquivos salvos mantiveram cada palavra, mesmo quando pareceram diferentes na tela (testado no Linux)."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -249,8 +249,8 @@
       "t": "O Zettlr consegue transformar capítulos em um só documento?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "a98f9e1b7bbd",
-      "t": "**Capítulos em arquivos separados viram um livro.** Escolha os arquivos e a ordem deles em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores, mesmo que estejam na mesma pasta. Se renomear um capítulo ou adicionar outro, atualize a lista manualmente.\n\nVimos a janela de exportação em um Mac, mas não exportamos um livro pronto. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua em aberto."
+      "h": "5afecb1bb77f",
+      "t": "**Capítulos em arquivos separados viram um livro só.** Escolha os arquivos e sua ordem em um projeto.\n\nVocê pode deixar de fora notas e rascunhos anteriores mesmo que estejam na mesma pasta. Se você renomear um capítulo ou acrescentar um, atualize a lista você mesmo.\n\nNão exportamos um livro pronto dele, então experimente um capítulo na janela de exportação antes de depender disso. Usuários do Typora pediram uma forma de combinar arquivos, e o pedido continua aberto."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -265,8 +265,8 @@
       "t": "O que devo configurar antes de começar um texto longo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "f5838b2125a9",
-      "t": "**Ative o salvamento automático primeiro.** Ele vem desativado e, duas vezes no Linux, perdemos uma frase nova ao forçar o encerramento do Zettlr.\n\nEle não travou sozinho durante nosso teste no Linux. Uma pessoa usuária de Mac relatou nove travamentos nas versões 4.7 e 4.8, alguns em até 15 minutos após abrir o aplicativo.\n\nOs dois últimos, em outubro de 2026, aconteceram enquanto ela escrevia em um capítulo com cerca de 300 imagens. Esse relato continua aberto.\n\n**Experimente um capítulo no formato em que você vai entregar o trabalho.** Para uma página da web, um documento do Word ou um PDF simples, não é preciso instalar outro programa.\n\nPara criar um PDF com diagramação de artigo impresso, geralmente você vai precisar de um programa gratuito chamado LaTeX."
+      "h": "311a1c02edcc",
+      "t": "**Ative o salvamento automático primeiro.** Ele começa desativado, e no Linux perdemos uma frase nova duas vezes ao forçar o encerramento do Zettlr.\n\nEle não travou sozinho durante o nosso uso. Um usuário de Mac relatou nove travamentos nas versões 4.7 e 4.8, alguns nos primeiros 15 minutos depois de abrir o app.\n\nOs dois últimos, em outubro de 2026, aconteceram enquanto ele escrevia em um capítulo com cerca de 300 imagens. Esse relato continua aberto.\n\n**Experimente um capítulo no formato em que você vai enviar.** Uma página da web, um documento do Word ou um PDF simples não precisam de software extra.\n\nPara um PDF com layout de artigo impresso, você geralmente vai precisar de um programa gratuito chamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",
