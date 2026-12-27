@@ -452,14 +452,6 @@
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中設定專案"
     },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora 未納入本次測試。我們在 Linux 上測試 MarkText 與 Zettlr，各跑三輪，MarkText 匯出 HTML 與 PDF 的速度快上許多。"
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "在 Linux 上，**Zettlr 剪下整本書並存檔的速度最快，而 MarkText 匯出 HTML 與 PDF 的速度最快。**Zettlr 剪下並存檔約需 0.3 秒，MarkText 則約 3.6 秒。MarkText 匯出 HTML 不到半秒，Zettlr 約需 4.6 秒；匯出 PDF 時 MarkText 約需 1.8 秒，Zettlr 約需 5.7 秒。兩款應用程式在兩種匯出格式中都完整保留了書中的每一個字母；執行剪下作業後，也如預期只留下全書的最後一行。"

@@ -1,3 +1,4 @@
+import { omniMacTrial } from "../omnigraffle-performance";
 import { graphvizMermaidTrial } from "../graphviz-mermaid-performance";
 import type { GuideData } from "./types";
 
@@ -5,6 +6,7 @@ import type { GuideData } from "./types";
 export const omnigraffle: GuideData = {
   slug: "omnigraffle",
   trial: graphvizMermaidTrial,
+  additionalTrials: [omniMacTrial],
   grid: {
     apps: ["OmniGraffle", "Excalidraw", "Graphviz Online"],
     rows: [

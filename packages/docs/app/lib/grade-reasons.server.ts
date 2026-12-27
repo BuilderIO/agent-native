@@ -178,11 +178,6 @@ export const gradeReasons: Partial<
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
-      },
     },
     "VS Code (OSS)": {
       Features: {
@@ -399,11 +394,6 @@ export const gradeReasons: Partial<
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
       },
     },
     "LibreOffice Writer": {},
@@ -640,13 +630,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "alternatives/onenote": {
     "Microsoft OneNote": {
@@ -917,11 +901,6 @@ export const gradeReasons: Partial<
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
-      },
     },
     "VS Code (OSS)": {
       Features: {
@@ -1083,13 +1062,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Cursor: {
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
-      },
-    },
+    Cursor: {},
   },
   "reviews/comfyui": {
     ComfyUI: {
@@ -1237,13 +1210,7 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "reviews/helio": {},
   "reviews/hyperframes": {
@@ -1346,15 +1313,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/marktext": {
-    Typora: {
-      Performance: {
-        sentence:
-          "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/marktext": { Typora: {} },
   "reviews/materialcraft": {
     MaterialCraft: {
       Development: {
@@ -1691,13 +1650,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Cursor: {
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
-      },
-    },
+    Cursor: {},
   },
   "reviews/zen": {
     Arc: {

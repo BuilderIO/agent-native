@@ -1760,11 +1760,11 @@ it("gives the same reason for a missing Overall in its panel as under the table"
 it.each([
   [
     "cursor",
-    "zed",
+    "code-server",
     "vs-code",
-    "B",
-    // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
+    "D",
+    // oracle-change: Only VS Code (OSS) still uses the December 24 test.
+    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
   ],
   [
     "google-sheets",
@@ -1785,7 +1785,10 @@ it.each([
     const score = page.rows.find((item) => item.id === id);
     const original = guideScores(tested).rows.find((item) => item.id === id);
     assert(score && original && score.performance !== null);
-    expect(page.originalScores.performance).toBeNull();
+    // oracle-change: Cursor joined the three-editor trial on December 27.
+    expect(page.originalScores.performance?.toFixed(2) ?? null).toBe(
+      slug === "cursor" ? "15.22" : null,
+    );
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -1949,6 +1952,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: The OSS edition retains its separate December 24 test.
+    "vs-code":
+      "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
     "ableton-live":
       "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
     // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
@@ -2044,6 +2050,12 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Both editors have a grade from separate Zettlr trials.
+    marktext:
+      "MarkText and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
+    "code-server":
+      "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",
     hyperframes:
       "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.

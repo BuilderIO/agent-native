@@ -404,6 +404,25 @@ it.each(["miro", "lucidchart", "omnigraffle"])(
   },
 );
 
+it("grades OmniGraffle on the guide and Graphviz review from the separate Mac test", () => {
+  const guide = alternatives.find((g) => g.slug === "omnigraffle");
+  const review = reviews.find((r) => r.id === "graphviz");
+  assert(guide && review);
+  const { originalScores, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.additionalTrials?.find((t) => t.platform === "mac");
+  assert(trial?.apart);
+  expect(
+    speedScores(["OmniGraffle", "Excalidraw"], trial).map((r) =>
+      r?.score.toFixed(2),
+    ),
+  ).toEqual(["5.68", "100.00"]);
+  expect(originalScores.performance).toBeCloseTo(5.67888, 4);
+  expect(reviewReport(review).originalScores.performance).toBeCloseTo(
+    5.67888,
+    4,
+  );
+});
+
 it("grades draw.io against Excalidraw while Lucidchart stays untimed", () => {
   const guide = alternatives.find((page) => page.slug === "lucidchart");
   assert(guide);
@@ -505,12 +524,19 @@ it("separates the CSV save from database query speed", () => {
 });
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
-// oracle-change: The Word guide has its own speed test now, so only Google Docs goes without timings.
-it("publishes no WordCraft timings on the Google Docs guide", () => {
-  const data = storeFieldwork("en-US", "google-docs");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials).toBeUndefined();
+// oracle-change: Google Docs and WordCraft completed three jobs on the same Word file.
+it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade", () => {
+  const guide = alternatives.find((page) => page.slug === "google-docs");
+  assert(guide);
+  const { rows, originalScores, fieldwork } = guideScores(guide);
+  const scores = speedScores(["Google Docs", "WordCraft"], fieldwork?.trial);
+  expect(scores[0]?.score).toBeCloseTo(8.65, 2);
+  expect(scores[1]?.score).toBe(100);
+  expect(originalScores.performance).toBe(scores[0]?.score);
+  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBeCloseTo(
+    82.63,
+    2,
+  );
 });
 
 // oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
@@ -1171,16 +1197,37 @@ it("grades local terminal jobs in the guide and T3 Code review", () => {
   expect(reviewReport(review).score.performance).toBe(100);
 });
 
-it("shows five rounds of Cursor and Microsoft VS Code without grades", () => {
-  const trial = storeFieldwork("en-US", "cursor")?.trial;
-  assert(trial);
-  expect(
-    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
-  ).toEqual([
-    [5, 5, 5],
-    [5, 5, 5],
-  ]);
-  expect(speedScores(["VS Code", "Cursor"], trial)).toEqual([null, null]);
+// oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
+it("grades the same three editors on both guides and keeps the original OSS result", () => {
+  for (const slug of ["cursor", "vs-code"]) {
+    const guide = alternatives.find((g) => g.slug === slug);
+    assert(guide);
+    const { fieldwork, rows } = guideScores(guide);
+    const trial = fieldwork?.trial;
+    assert(trial);
+    expect(
+      trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+    ).toEqual([
+      [5, 5, 3],
+      [5, 5, 3],
+      [3, 3, 3],
+    ]);
+    const scores = speedScores(["VS Code", "Cursor", "Zed"], trial);
+    expect(scores.map((r) => r?.score.toFixed(2))).toEqual([
+      "15.48",
+      "15.22",
+      "100.00",
+    ]);
+    expect(scores.map((r) => r?.range)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
+    expect(rows.find((row) => row.app === "Zed")?.performance).toBe(100);
+    expect(
+      rows.find((row) => row.app === "VS Code (OSS)")?.performance,
+    ).toBeCloseTo(15.73, 2);
+  }
 });
 
 // oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.

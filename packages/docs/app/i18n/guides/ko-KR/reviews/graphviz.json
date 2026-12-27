@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "와이어프레임과 앱 디자인을 만드는 경우"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업 방식이 다릅니다."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "OmniGraffle에서는 도형을 옮겨도 선이 도형에 붙어 있습니다. Graphviz Online에서는 연결 관계를 입력해야 하며 도형을 드래그할 수 없습니다."

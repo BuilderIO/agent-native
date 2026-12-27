@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "pour les maquettes filaires et la conception d’applications"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online crée des diagrammes à partir de texte, tandis que les éditeurs visuels permettent de placer des formes. Modifier une étiquette demande donc un travail différent."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "Dans OmniGraffle, la ligne reste attachée à la forme quand vous la déplacez. Dans Graphviz Online, vous saisissez les connexions et ne pouvez pas faire glisser les formes."

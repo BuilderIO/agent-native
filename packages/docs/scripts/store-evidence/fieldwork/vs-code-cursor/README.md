@@ -1,16 +1,21 @@
-# VS Code and Cursor
+# VS Code, Cursor and Zed
 
-December 27, 2026
+**Zed was much faster at all three large-file jobs.** Cursor sorted slightly faster than VS Code. VS Code was slightly faster at changing text to uppercase and removing duplicate lines.
 
-We used Microsoft’s VS Code 1.151.1 and Cursor, now called Grok Build 3.36.4, signed out with fresh profiles on an M4 Mac mini with 16 GB of memory and macOS 26.6.2. We used made-up text files of 27, 49 and 42 MB. The same extension in each editor ran each command directly and timed it through saving. We checked all 30 saved files. This test leaves out startup, opening files, typing, AI and projects with many files. We alternated which app went first. We planned three rounds and added two after Cursor’s uppercase times varied by more than 15%. We give no letters for this test because Zed sorted much faster than VS Code on December 24 and hasn’t finished these jobs. That earlier test used different files and tasks, so the times aren’t directly comparable.
+December 27, 2026 · We tested Microsoft VS Code 1.151.1, Cursor (now Grok Build) 3.36.4 and Zed 1.33.0 on one M4 Mac mini with 16 GB of memory and macOS 26.6.2. We used fresh profiles, signed out, and made-up text files of 27 and 49 MB. We checked every saved file against the expected result. We didn’t measure startup, opening files, typing, AI or projects with many files. Small files may give different results.
 
-Milliseconds in round order
+In VS Code and Cursor an extension timed each command until the app reported the file saved. Zed couldn’t run it, so we timed from just before the keyboard shortcut to the last file change on disk. VS Code and Cursor took turns going first on sorting and uppercase. We added two rounds to the planned three for both jobs because Cursor’s uppercase times varied by more than 15%. Zed ran those jobs later that day. We restarted Zed before each job and the others once per round. Rechecking both jobs with a restart before each changed times by at most 13.4%, for uppercase in VS Code. We couldn’t trim trailing spaces in Zed on the large file, so we chose duplicate removal before timing that job. All three took turns going first. The December 24 test used different files and jobs, so its times aren’t directly comparable.
 
-| App     | Task                                             | Times                                       |
-| ------- | ------------------------------------------------ | ------------------------------------------- |
-| VS Code | Sort 800,000 lines and save                      | 2622.24, 2642.28, 2717.41, 2583.56, 2607.72 |
-| VS Code | Change 49 MB of text to uppercase and save       | 1143.98, 1158.69, 1137.97, 1118.82, 1123.49 |
-| VS Code | Trim trailing spaces on 1,200,000 lines and save | 1254.82, 1258.68, 1312.55, 1285.42, 1290.25 |
-| Cursor  | Sort 800,000 lines and save                      | 2335.41, 2452.59, 2458.08, 2557.34, 2468.96 |
-| Cursor  | Change 49 MB of text to uppercase and save       | 958.85, 999.4, 1193.47, 1167.21, 1177.34    |
-| Cursor  | Trim trailing spaces on 1,200,000 lines and save | 1429.44, 1419.25, 1426.01, 1414.71, 1458.54 |
+Milliseconds in round order. Each job uses the median of all its rounds.
+
+| App     | Task                                                 | Times                                       |
+| ------- | ---------------------------------------------------- | ------------------------------------------- |
+| VS Code | Sort 800,000 lines and save                          | 2622.24, 2642.28, 2717.41, 2583.56, 2607.72 |
+| VS Code | Change 49 MB of text to uppercase and save           | 1143.98, 1158.69, 1137.97, 1118.82, 1123.49 |
+| VS Code | Remove duplicate lines from 5,440,000 lines and save | 2828.65, 2909.63, 2829.11                   |
+| Cursor  | Sort 800,000 lines and save                          | 2335.41, 2452.59, 2458.08, 2557.34, 2468.96 |
+| Cursor  | Change 49 MB of text to uppercase and save           | 958.85, 999.40, 1193.47, 1167.21, 1177.34   |
+| Cursor  | Remove duplicate lines from 5,440,000 lines and save | 3166.56, 3095.79, 3094.93                   |
+| Zed     | Sort 800,000 lines and save                          | 170.87, 171.16, 167.72                      |
+| Zed     | Change 49 MB of text to uppercase and save           | 144.91, 145.29, 144.12                      |
+| Zed     | Remove duplicate lines from 5,440,000 lines and save | 378.77, 367.10, 371.99                      |

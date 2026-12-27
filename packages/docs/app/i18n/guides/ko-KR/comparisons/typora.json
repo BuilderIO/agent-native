@@ -679,6 +679,10 @@
     "cmp:typora:speed[MarkText]": {
       "h": "2bd4d96556e3",
       "t": "Linux에서 Zettlr과 비교해 1.8 MB 책을 자르고 저장하고 HTML과 PDF로 내보내는 시간을 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "2026년 12월 26일 · Zettlr와 진행한 별도 테스트 결과입니다. MarkText는 그 테스트에 포함되지 않았으므로 두 등급을 비교하지 마세요."
     }
   }
 }

@@ -89,8 +89,8 @@
       "t": "Zed aberto no projeto de agendamento, com o código de round-robin.ts no centro e os arquivos do projeto à direita"
     },
     "rev:zed:perf": {
-      "h": "9a4eb835f530",
-      "t": "**Em arquivos grandes, o VS Code foi o mais rápido para substituir texto em todo lugar. O Zed foi o mais rápido para ordenar e editar vários lugares de uma vez.** O VS Code (OSS) dentro do Agent-Native foi o mais lento nas três tarefas."
+      "h": "35a9bd4969f5",
+      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O Cursor ordenou um pouco mais rápido que o VS Code. O VS Code foi um pouco mais rápido ao converter o texto para maiúsculas e remover linhas duplicadas."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -697,20 +697,20 @@
       "t": "para um aplicativo de desktop criado com o mesmo núcleo aberto"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**O VS Code concluiu o Replace All primeiro em arquivos grandes.** O Zed economizou vários segundos ao ordenar mais de um milhão de linhas e também foi mais rápido nas edições simultâneas. O VS Code (OSS) dentro do Agent-Native levou mais tempo nos três testes."
+      "h": "35a9bd4969f5",
+      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O Cursor ordenou um pouco mais rápido que o VS Code. O VS Code foi um pouco mais rápido ao converter o texto para maiúsculas e remover linhas duplicadas."
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "Três tarefas, cinco rodadas cada, em um Mac mini."
+      "h": "e4190445263b",
+      "t": "De três a cinco rodadas por tarefa · Mac · December 27, 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "24 de dezembro de 2026 · O VS Code (OSS) foi executado dentro do Agent-Native, onde a Store o instala, e não como um app de desktop separado. Usamos arquivos de texto fictícios de cerca de 47 e 95 MB. Os resultados não representam arquivos pequenos do dia a dia. Não cronometramos a inicialização dos apps, a abertura de arquivos, a digitação, as extensões ou projetos com muitos arquivos. Fizemos os testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Usamos VS Code 1.151.1, Zed 1.33.0 e VS Code (OSS), que é o code-server 4.150.0 dentro do Agent-Native 0.2.2050. Todos estavam desconectados, com perfis novos, sem extensões adicionadas e com a IA e as atualizações desativadas. Foram cinco rodadas, alternando qual app começava. Cada rodada vai do primeiro pressionamento de tecla até o arquivo final ser salvo no disco. Um script pressionou as teclas. Este teste substitui nossas notas anteriores do VS Code e do Zed, de 23 de dezembro."
+      "h": "461b6db7311f",
+      "t": "December 27, 2026 · Testamos o Microsoft VS Code 1.151.1, o Cursor (agora Grok Build) 3.36.4 e o Zed 1.33.0 em um Mac mini M4 com 16 GB de memória e macOS 26.6.2. Usamos perfis novos, sem login, e arquivos de texto inventados de 27 e 49 MB. Conferimos cada arquivo salvo em relação ao resultado esperado. Não medimos a inicialização, a abertura de arquivos, a digitação, a IA nem projetos com muitos arquivos. Arquivos pequenos podem gerar resultados diferentes.\n\nNo VS Code e no Cursor, uma extensão cronometrava cada comando até o aplicativo informar que o arquivo havia sido salvo. O Zed não conseguia executá-la, então cronometramos do momento logo antes do atalho de teclado até a última alteração no arquivo em disco. No VS Code e no Cursor, alternávamos quem começava primeiro na ordenação e na conversão para maiúsculas. Acrescentamos duas rodadas às três planejadas para as duas tarefas porque os tempos do Cursor na conversão para maiúsculas variaram mais de 15%. O Zed executou essas tarefas mais tarde naquele dia. Reiniciávamos o Zed antes de cada tarefa e os outros uma vez por rodada. Ao verificar as duas tarefas de novo, com uma reinicialização antes de cada uma, os tempos mudaram no máximo 13.4%, na conversão para maiúsculas no VS Code. Não conseguimos remover os espaços no fim das linhas no Zed no arquivo grande, então escolhemos a remoção de duplicatas antes de cronometrar essa tarefa. Os três alternavam quem começava primeiro. O teste de December 24 usou arquivos e tarefas diferentes, então seus tempos não são diretamente comparáveis."
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "O VS Code (OSS) abre e salva arquivos por meio de um pequeno servidor local, enquanto os outros dois trabalham diretamente no arquivo. Os tempos incluem esse processo e o trabalho do próprio Agent-Native. O VS Code (OSS) executa o code-server 4.150.0, que não é a mesma versão do VS Code 1.151.1. As janelas dos apps tinham o mesmo tamanho, mas a área de texto não. Dentro do Agent-Native, ela era bem mais estreita. Não medimos se isso altera algum tempo. Aumentamos o limite para arquivos grandes nos dois VS Codes e configuramos os mesmos atalhos nos três editores para as tarefas. Antes das tarefas de cada app, clicamos uma vez na área de texto. Sem esse clique, o VS Code (OSS) não retomava o teclado depois que trocávamos de app. A pontuação permite 0.1 segundos por tarefa além do melhor tempo, então diferenças pequenas não contam. Se permitíssemos 0.1 segundos por pressionamento de tecla, o VS Code teria 50.0 (C), o VS Code (OSS), 19.2 (D), e o Zed, 92.7 (A). A ordem seria a mesma."
+      "h": "f08301dd1ff0",
+      "t": "O VS Code (OSS) tem sua nota de velocidade do nosso teste de December 24. Ele não estava no teste com o Cursor."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -829,14 +829,6 @@
       "t": "Esses editores trabalham diretamente nos arquivos de origem. Não avaliamos como projetos e configurações são transferidos. O suporte a extensões conta em Recursos."
     },
     "gr:reviews/zed:Visual Studio Code:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
-    "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "2e9bdaaf987f",
-      "t": "O Cursor e o VS Code levaram cerca do mesmo tempo em três tarefas com arquivos grandes. Ainda não há nenhuma letra porque o Zed ainda não terminou o mesmo teste."
-    },
-    "gr:reviews/zed:Cursor:Performance.st": {
       "h": "f83d298e6751",
       "t": "Não avaliado"
     },

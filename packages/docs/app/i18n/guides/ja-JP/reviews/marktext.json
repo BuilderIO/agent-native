@@ -452,14 +452,6 @@
       "h": "fe8e421e0918",
       "t": "Zettlrでプロジェクトを設定する方法"
     },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typoraはこのテストに含まれていません。LinuxでMarkTextとZettlrを各3回計測したところ、MarkTextはHTMLとPDFの書き出しが大幅に高速でした。"
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "Linuxでは、**書籍の切り取りと保存はZettlrが最速で、HTMLとPDFの書き出しはMarkTextが最速でした。** Zettlrの切り取りと保存は約0.3秒で、MarkTextの約3.6秒を大きく上回りました。MarkTextのHTML書き出しは0.5秒未満で、Zettlrの約4.6秒より速く、PDF書き出しも約1.8秒とZettlrの約5.7秒より高速でした。どちらの書き出しでも両アプリとも書籍のすべての文字を保持しており、切り取り作業後は意図どおり書籍の最後の行だけが残りました。"
