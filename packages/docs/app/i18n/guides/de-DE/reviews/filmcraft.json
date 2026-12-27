@@ -301,8 +301,8 @@
       "t": "Kann FilmCraft eine Aufnahme ohne Plug-ins graden?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**Für einfache Korrekturen: ja.** Die Scopes werden wie in Premiere neben der Aufnahme angezeigt. So können Sie die Lichter beobachten, während Sie das Bild anpassen.\n\nFür Schatten, Mitteltöne und Lichter gibt es separate Farbräder. Wir haben uns allerdings nur die Scopes angesehen.\n\n**Einen Look, der von einem OpenFX-Plug-in abhängt, müssen Sie neu erstellen**, da FilmCraft keine solchen Plug-ins laden kann."
+      "h": "d71dac8fdcc0",
+      "t": "Wie in Premiere sitzen die Scopes neben der Einstellung, sodass du die Glanzlichter beobachten kannst, während du das Bild anpasst.\n\nEs gibt separate Regler für Schatten, Mitteltöne und Glanzlichter, obwohl wir nur die Scopes angesehen haben.\n\n**Ein Look, der von einem OpenFX-Plug-in abhängt, muss neu aufgebaut werden**, weil FilmCraft kein solches laden kann."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "Hat FilmCraft ein richtiges Mischpult für Ton?"
+      "h": "75675e029b4b",
+      "t": "Kann ich die Musik leiser machen, wenn jemand zu sprechen beginnt?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**Ja, und es wird Ihnen aus Premiere vertraut vorkommen.** Sie können die Musik unter einer Stimme absenken, während sie spielt, und dann die Fader-Bewegungen auf der Timeline korrigieren. Wir haben selbst keinen Mix aufgenommen.\n\n**Audio-Plug-ins bleiben zurück.** FilmCraft kann VST3 oder Audio Units nicht laden, sodass ein Mix, der davon abhängt, neu aufgebaut werden muss."
+      "h": "6750526c4ff5",
+      "t": "Wie in Premiere **kannst du die Musik während der Wiedergabe leiser machen und die Fader-Bewegungen auf der Zeitleiste bearbeiten.** Wir haben selbst keinen Mix aufgenommen.\n\n**Audio-Plug-ins bleiben zurück.** FilmCraft kann VST3 oder Audio Units nicht laden, sodass ein Mix, der davon abhängt, neu aufgebaut werden muss."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

@@ -381,12 +381,12 @@
       "t": "¿Puedo buscar varias cuentas de Gmail a la vez?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Sí. La búsqueda en varias cuentas es el flujo de trabajo principal que la aplicación web de Gmail no te ofrece.** Conecta más de una cuenta de Gmail y una sola bandeja de entrada mostrará sus conversaciones juntas en lugar de obligarte a cambiar de pestaña.\n\nUna sola búsqueda cubre todas las cuentas conectadas con los términos de búsqueda que conoces de Gmail, como from: e is:unread. El proyecto Mail lo documenta, y probamos la búsqueda solo con una cuenta."
+      "h": "9f2c83736297",
+      "t": "Según el proyecto Mail, **una sola búsqueda abarca todas tus cuentas de Gmail conectadas.** Las conversaciones de esas cuentas aparecen en la misma bandeja de entrada.\n\nPuedes usar filtros conocidos de Gmail como from: e is:unread. Probamos la búsqueda solo con una cuenta."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "¿Cómo funciona leer, responder y vaciar hilos?"
+      "h": "fc40a42d19cd",
+      "t": "¿Puedo vaciar mi bandeja de entrada sin usar el ratón?"
     },
     "rev:mail:story:keyboard-triage.body": {
       "h": "579fd02ee538",
@@ -397,8 +397,8 @@
       "t": "Un hilo sintético abierto en Agent-Native Mail con un borrador de respuesta, los controles Send later y Remind me, sugerencias de teclado en la parte inferior y el mod opcional Unanswered questions señalando una pregunta sin respuesta"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "¿Puedo dividir mi bandeja, automatizar la clasificación o leer junto a la lista?"
+      "h": "3a2a46e82433",
+      "t": "¿Cómo puedo organizar el correo entrante en pestañas?"
     },
     "rev:mail:story:splits-and-rules.body": {
       "h": "23a4fb4471a5",

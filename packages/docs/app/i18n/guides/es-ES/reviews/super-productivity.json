@@ -145,12 +145,12 @@
       "t": "No hemos migrado una cuenta real. La lista de elementos que se transfieren procede de la guía de Super Productivity."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "¿Te ayudará a no planificar demasiado?"
+      "h": "400d67bba585",
+      "t": "¿Puedo darme cuenta de cuándo he planificado demasiado para un día?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**Puede, siempre que estime el trabajo.** Si tiene nueve horas de tareas en una jornada de ocho horas, es buena idea pasar alguna a mañana."
+      "h": "44dcf287fb60",
+      "t": "**Solo las tareas con estimaciones de tiempo cuentan para el total de tu día.** Si la lista suma nueve horas y tienes ocho, puedes ver cuánto pasar a mañana."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "¿Es útil si cobras por horas?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**Sí, ahí es donde supera a Todoist.** El temporizador está integrado, así que la tarea y las horas permanecen en el mismo sitio. En la app web, nuestra tarea de prueba mostraba 1m empleado frente a una estimación de 30m, mientras que Working today también marcaba 1m."
+      "h": "5839c15cd9cb",
+      "t": "**El temporizador integrado muestra cuánto tiempo pasaste en cada tarea.** En la app web, nuestra tarea de prueba mostró 1m gastados frente a una estimación de 30m, mientras que Working today también marcaba 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -309,12 +309,12 @@
       "t": "No probado"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "¿Qué tal gestiona las sesiones de concentración, los atajos y los gestores de incidencias?"
+      "h": "75113b9a3418",
+      "t": "¿Puedo planificar un día en torno a incidencias de Jira o GitHub?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity incluye sesiones de concentración y enlaces a gestores de incidencias, aunque es más exigente que Todoist al escribir fechas rápidamente.** Activa "
+      "h": "c97f5441741d",
+      "t": "**Puedes incorporar incidencias a tu lista de tareas y trabajarlas en sesiones cronometradas.** Activar "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +345,8 @@
       "t": ", y los usuarios cuentan que pueden registrar el tiempo directamente en Jira y guardar sus datos en su propio ordenador."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**El inconveniente:** Sincronizar entre dispositivos requiere una configuración manual mediante Dropbox, WebDAV o un servidor local, y una persona perdió la posibilidad de editar tareas después de sincronizar un archivo con Nextcloud. Otra contó que la aplicación se bloqueaba al minimizarla durante el modo de concentración."
+      "h": "7be3d8b9b020",
+      "t": "La sincronización entre dispositivos requiere una configuración manual mediante Dropbox, WebDAV o un servidor local. Un usuario perdió la capacidad de editar tareas tras sincronizar un archivo mediante Nextcloud. Otro informó de fallos al minimizar la app durante el modo de enfoque."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

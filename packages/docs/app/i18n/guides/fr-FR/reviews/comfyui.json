@@ -177,8 +177,8 @@
       "t": "Vous pouvez lancer l’exemple sans modèle. Fournissez des fichiers de modèle pour créer une image à partir de texte."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "Comment modifier un workflow ?"
+      "h": "7e5a60af8668",
+      "t": "Pouvez-vous modifier une étape sans reconstruire le flux de travail ?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,12 +201,12 @@
       "t": "**Oui, en faisant glisser une image PNG de ComfyUI sur le canevas, vous restaurez son workflow**, à condition que les métadonnées soient toujours présentes dans le fichier. Un utilisateur a indiqué avoir chargé une mise en page complète en faisant simplement glisser une capture d’écran de la documentation dans l’éditeur. Nous avons déposé un PNG enregistré sur un canevas vide et les six boîtes sont toutes revenues avec leurs réglages, les boîtes de résultat étant vides jusqu’à Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "Peut-on retoucher un dossier de photos en une seule fois ?"
+      "h": "f3d97cefe0d2",
+      "t": "Pouvez-vous appliquer la même retouche à un dossier de photos ?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**Exportez le workflow au format JSON et automatisez-le avec l’API de ComfyUI.** Les conditions de Midjourney interdisent les entrées automatisées. ComfyUI convient donc mieux si des dizaines de photos doivent avoir le même cadrage ou le même redimensionnement."
+      "h": "104e53dfc943",
+      "t": "**Les retouches par lots demandent un peu de programmation.** Exportez le flux de travail en JSON, puis utilisez l’API de ComfyUI pour l’appliquer à chaque photo. Les conditions de Midjourney excluent les entrées automatisées."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -365,8 +365,8 @@
       "t": "Le PNG enregistré ne stocke que le graphe du workflow, et non la photo source, les modèles ou les modules complémentaires auxquels il fait référence. Supprimez les métadonnées des copies partagées si vous voulez que vos prompts et paramètres restent privés."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "Un recadrage carré qui convient aux chaussures peut couper les anses d’un sac à main. Sur un Mac de 16 GB, générer quatre images de suite peut prendre plus de six minutes."
+      "h": "5c7d183062a4",
+      "t": "Redimensionner un catalogue de photos produits est simple. Recadrer demande davantage d’attention. Le même recadrage carré qui cadre bien une paire de chaussures peut couper les anses d’un sac à main."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -377,8 +377,8 @@
       "t": "De quel matériel avez-vous besoin pour créer des images ou des vidéos ?"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**Comptez au moins une minute par image sur un Mac de 16 GB, et beaucoup plus longtemps pour une vidéo.** ComfyUI Desktop nécessite une puce Apple et au moins 8 GB de mémoire. 16 GB sont recommandés, et les modèles plus volumineux en demandent davantage."
+      "h": "c24f4e9bb00c",
+      "t": "**La génération de quatre images à la suite peut prendre plus de six minutes sur un Mac de 16 Go.** ComfyUI Desktop exige une puce Apple silicon et au moins 8 Go de mémoire, 16 Go étant recommandé ; les modèles plus gros en demandent davantage."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",

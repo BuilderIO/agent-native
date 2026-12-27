@@ -109,22 +109,14 @@
       "t": "RustyFiles、NASA の写真フォルダを大きな画像で表示"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles、ZIP を展開せずに中を表示"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3で、架空のFieldKit.zipアーカイブを解凍せずに閲覧しています。録画は早送りです。"
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "RustyFiles 1.3.3 で、架空の FieldKit.zip アーカイブを展開せずに閲覧。録画は早送りです。"
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "RustyFiles 1.3.3 で、架空の FieldKit.zip アーカイブを展開せずに閲覧。録画は早送りです。"
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles、変更を適用する前に新しい名前をすべて確認"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles、容量を最も使っているもの"
     },
@@ -233,8 +225,8 @@
       "t": "2つのフォルダを並べて表示"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**はい。Macに追加する一番の理由です。** 2つ目のペインを表示すれば、ファイルを移動する前に移動先を確認できます。Finderのウィンドウを2つ並べる必要はありません。ファイルを反対側へドラッグするか、メニューから送れます。"
+      "h": "4a11b0d53038",
+      "t": "**2つのペインで送信元と送信先を並べて表示します。** Finder ウィンドウを2つ並べなくても、ファイルがどこへ行くか分かります。ドラッグするか、メニューからもう一方に送ります。"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "ZIPを解凍せずに中身を見られますか？"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles、ZIPを解凍せずに中身を表示"
+      "h": "7f710a36dd42",
+      "t": "ファイルを展開せずに中身のフォルダーを閲覧しながら、RustyFiles で ZIP を開いているところ"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "容量を最も使っているもの"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**大きなフォルダをすばやく見つけるのに便利です。** RustyFilesはフォルダの中身をブロックで表示し、容量が大きいものほど大きなブロックになります。"
+      "h": "01a975cc4110",
+      "t": "RustyFiles はフォルダーの中身をブロックとして描画します。最大のブロックが最も多くの容量を使っています。"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**合計数をすぐに信頼しないでください。** 開けないフォルダは集計から除外されるため、削除するものを決める前に、スキップされたフォルダの数を確認してください。"
+      "h": "68d76b8930f7",
+      "t": "**合計には RustyFiles が開けないフォルダーは含まれません。** スキップしたフォルダーの数が、そのビューから欠けているフォルダーの数を示します。"
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": "です。報告には古いバージョンに関するものも含まれます。"
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3で、架空のFieldKit.zipアーカイブを解凍せずに閲覧しています。録画は早送りです。"
     }
   }
 }

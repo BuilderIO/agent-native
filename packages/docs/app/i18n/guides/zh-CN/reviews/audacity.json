@@ -189,8 +189,8 @@
       "t": "您可以试听即将去除的声音，这样就能留意它是否影响了人声。"
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "7394e107a6a3",
-      "t": "Audacity 的“降噪”窗口，包含用于学习噪声的按钮，以及用于调节去除程度的滑块"
+      "h": "0a003a0c33b7",
+      "t": "选取一小段背景噪声样本，在 Audacity 中打开 Noise Reduction"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "可以在 Audacity 中把人声和音乐混在一起吗？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**可以，为人声设一条轨道，音乐每段各设一条。** 在“与 Adobe Audition 相比，Audacity 用起来如何？”下的图片所示节目中，旁白、主题、背景和结尾音乐各有一种颜色。"
+      "h": "4fb50cf8d305",
+      "t": "我们的播客有四条用颜色区分的音轨。旁白、开场主题、背景音乐和结尾音乐各有自己的音量控制。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上调低人声下方的音乐音量**，等说话结束后再调高。"
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**没有调音台窗口**，因此你只能逐条轨道设置音量和效果。访谈这样做没问题。对于有二十条轨道的节目，Audition 更易管理。"
+      "h": "a0836f6477b9",
+      "t": "没有混音器窗口，所以您要逐条音轨设置音量和效果。对于访谈节目这没有问题。对于有二十条音轨的节目，Audition 更容易管理。"
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "能否去掉提示音，同时保留它周围的话语？"
+      "h": "006c1ef7bb7c",
+      "t": "叠在人声上的哔声我能去掉吗？"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -461,28 +461,16 @@
       "t": "Kevin MacLeod"
     },
     "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2 在合成测试音频上运行 Noise Reduction，选中的是仅含噪声的配置文件。"
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成测试音频。停顿已剪除；播放速度快于实时。"
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2 在合成测试音频上运行 Noise Reduction，选中的是仅含噪声的配置文件。"
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成测试音频。停顿已剪除；播放速度快于实时。"
+      "h": "1d5e76ae26a5",
+      "t": "Audacity 的 Noise Reduction 控件，用于学习噪声样本并调节效果强度"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "你能在 Audacity 中消音某个词吗？"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**可以。选定该词，然后选择 Generate > Tone。** 音调会精确填充你选定的部分，句子的其余部分保持原位。"
+      "h": "451a5079b4af",
+      "t": "选中要替换的单词，选择 Generate > Tone。**哔声会替换这个单词，而不会让句子的其余部分移位。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
       "h": "c85c0c86a36e",

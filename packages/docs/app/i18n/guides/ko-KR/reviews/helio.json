@@ -161,8 +161,8 @@
       "t": "잘 모르는 음계로 곡을 쓰는 데 Helio가 도움이 되나요?"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**네. Helio에서는 음계에 속하는 행이 밝게 표시되어**, 음계에 맞지 않는 음표를 더 쉽게 찾을 수 있습니다.\n\n곡 중간에 음계가 바뀌면 밝게 표시되는 행도 함께 바뀝니다. Custom scale 모드를 사용하면 직접 편집할 수 있는 음계인 Studio Blues가 추가됩니다. 클립에서는 C Phrygian을 선택하고 Apply를 누르면 Morning Tune이 C Ionian에서 C Phrygian으로 바뀌어 다른 행 집합이 밝게 표시됩니다. 그런 다음 Undo를 하면 C Ionian으로 돌아옵니다. 이 내장 변경 사항은 옆에 그대로 남아 있는 Studio Blues와는 별개입니다.\n\n음계를 바꾼 뒤에는 해당 구간을 다시 들어 보세요. 일부 음표가 이동할 수 있습니다."
+      "h": "f7a6c41cedd5",
+      "t": "**Helio는 스케일 안의 행들을 밝게 표시합니다.** 더 어두운 행에 있는 음은 바로 눈에 띕니다.\n\n강조된 행은 곡 안의 스케일 변화를 따라갑니다. Morning Tune을 C Ionian에서 C Phrygian으로 바꾸면 다른 행 집합이 밝아지고, 실행 취소하면 다시 돌아갑니다.\n\nHelio는 자체적으로 그런 스케일을 처리합니다. Custom scale 모드는 여기에 표시된 편집 가능한 스케일인 Studio Blues를 추가합니다.\n\n스케일을 바꾸면 음이 이동할 수도 있어, 같은 구절이 다르게 들릴 수 있습니다."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio에서 코드를 아르페지오로 바꿀 수 있나요?"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**네, 하지만 Ableton Live가 시작하기 더 쉽습니다.** Live에는 아르페지에이터가 기본으로 포함되어 있습니다.\n\nHelio에서는 먼저 패턴이 필요합니다. 직접 음표로 만들거나, 여기서 다섯 가지 중 선택할 수 있는 Arpeggio patterns 모드에서 가져오세요. 코드에는 음표가 최소 세 개 있어야 하며, 실행 취소하면 코드가 다시 나타납니다."
+      "h": "c9c63aed6a9a",
+      "t": "**Helio는 코드를 개별 음으로 나누기 전에 패턴이 필요합니다.** Ableton Live에는 바로 사용할 수 있는 아르페지에이터가 내장되어 있습니다.\n\n자신의 음으로 패턴을 만들거나 Arpeggio patterns 모드의 패턴 다섯 개 중 하나를 선택하세요. 코드에는 최소 음 세 개가 필요하고, 실행 취소하면 코드가 돌아옵니다."
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",

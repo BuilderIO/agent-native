@@ -189,8 +189,8 @@
       "t": "您可以先聆聽即將移除的聲音，留意是否連人聲也一起被削掉。"
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "7394e107a6a3",
-      "t": "Audacity 的降噪視窗，包含學習噪音的按鈕，以及調整降噪程度的滑桿"
+      "h": "0a003a0c33b7",
+      "t": "在 Audacity 中選取一小段背景噪音，並開啟降噪功能"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "可以在 Audacity 中混合人聲和音樂嗎？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**可以，一條音軌放人聲，其他音樂各一條。**圖示節目中，旁白、主題、背景和結尾音樂各有一個顏色。"
+      "h": "4fb50cf8d305",
+      "t": "我們的 Podcast 有四條以顏色區分的音軌。旁白、開場主題曲、背景音樂和結尾音樂各有自己的音量控制。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上調低人聲下方的音樂音量**，並在人聲停止時再把音量調高。"
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**沒有混音器視窗**，所以你一次設定一條音軌的音量和特效。訪談這樣就夠了。二十條音軌的節目，Audition 更容易管理。"
+      "h": "a0836f6477b9",
+      "t": "沒有混音器視窗，所以你一次調整一條音軌的音量和效果。採訪節目這樣就夠了。若節目有二十條音軌，Audition 會更易於管理。"
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "可以移除嗶聲，又不剪掉前後的字詞嗎？"
+      "h": "006c1ef7bb7c",
+      "t": "我能移除與語音重疊的嗶聲嗎？"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -461,28 +461,16 @@
       "t": "Kevin MacLeod"
     },
     "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "在 Audacity 4.0.2 中對合成測試音訊執行 Noise Reduction，選取的是只有雜訊的設定檔。"
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成測試音訊。已剪掉停頓；播放速度比即時快。"
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "在 Audacity 4.0.2 中對合成測試音訊執行 Noise Reduction，選取的是只有雜訊的設定檔。"
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成測試音訊。已剪掉停頓；播放速度比即時快。"
+      "h": "1d5e76ae26a5",
+      "t": "Audacity 的降噪控制，可學習噪音設定檔並調整效果強度"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "你可以在 Audacity 中把一個字消音嗎？"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**可以。選取該字，然後選 Generate > Tone。**音調會剛好填滿你選取的部分，句子其餘部分保持原來位置。"
+      "h": "451a5079b4af",
+      "t": "選取那個字，再選擇「Generate > Tone」。**蜂鳴聲會取代那個字，又不會移動句子其餘部分。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
       "h": "c85c0c86a36e",

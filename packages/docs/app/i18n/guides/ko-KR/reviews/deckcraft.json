@@ -177,8 +177,8 @@
       "t": "실제 발표에 DeckCraft를 믿고 사용해도 될까요?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**효과는 DeckCraft에서 다르게 보일 수 있고, 발표자 노트는 청중 화면에 닿을 수 있습니다.** 두 앱 모두 슬라이드 간 효과를 Transitions 탭에 넣지만, 일부 효과는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 발표자 노트를 별도 창에서 엽니다. 본인 화면에 두세요. 발표자 한 명은 노트가 청중 화면에도 나타나는 것을 봤습니다.\n\nDeckCraft는 애니메이션 효과 64개를 안내하고 WMV 비디오를 지원하지 않습니다. 사용자는 Touch Bar가 있는 MacBook Pro에서 충돌이 났고 Linux에서 비디오가 시작되지 않았다고 보고했습니다."
+      "h": "e28bdbc07153",
+      "t": "**발표자 한 명이 청중 디스플레이에서 발표자 노트를 봤습니다.** DeckCraft는 노트를 별도 창에서 열므로 화면을 공유할 때 그 위치가 중요합니다.\n\n슬라이드 전환은 PowerPoint와 같은 탭에 있지만, 일부는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 Touch Bar가 있는 MacBook Pro에서 충돌이 나고 Linux에서는 비디오가 시작되지 않았다고 보고했습니다."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "동영상 및 발표자 보기"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "PowerPoint 슬라이드가 DeckCraft에서도 똑같이 보일까요?"
+      "h": "7c18f7133c10",
+      "t": "내 PowerPoint 제목이 여전히 들어갈까요?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",

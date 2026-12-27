@@ -241,8 +241,8 @@
       "t": "Kann es mithalten, wenn mein Laptop im Ruhezustand ist?"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**Beide Computer müssen gleichzeitig online sein.** Wenn Sie ein Foto auf Ihrem Desktop bearbeiten, während Ihr Laptop im Ruhezustand ist, lassen Sie den Desktop eingeschaltet, bis der Laptop das Foto empfangen kann."
+      "h": "a9cfccb01743",
+      "t": "**Für eine direkte Übertragung müssen beide Computer gleichzeitig online sein.** Wenn du auf deinem Desktop ein Foto bearbeitest, während dein Laptop schläft, lasse den Desktop an, bis der Laptop das Foto abholen kann."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +317,16 @@
       "t": "Kann ich verhindern, dass eine Kopie Änderungen zurücksendet?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**Ja. Ein Ordner mit Nur-Empfangen verhindert, dass sich Ihre lokalen Änderungen verbreiten, und übernimmt trotzdem Aktualisierungen von Ihren anderen Computern.** Ein Entwurf, der auf einer Kopie hinzugefügt wurde, fehlte elf Sekunden später noch auf der anderen."
+      "h": "3fcd7c02434e",
+      "t": "Ein Nur-Empfangen-Ordner nimmt Updates von deinen anderen Computern an, behält aber deine Änderungen lokal. Wir haben einen Entwurf zu einer von zwei Kopien hinzugefügt, die auf demselben Mac laufen. Elf Sekunden später hatte die andere Kopie ihn immer noch nicht."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "Earth from Above im Nur-Empfangen-Modus mit einem lokalen Element und Studio Mac als anderem aufgeführten Gerät"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "Sie können dieser Kopie weiterhin Dateien hinzufügen. Syncthing kennzeichnet sie als lokale Ergänzung, statt sie an Ihre anderen Geräte zu senden."
+      "h": "05aa4d718b6f",
+      "t": "Syncthing hat den Entwurf als lokale Ergänzung markiert."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",

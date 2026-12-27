@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "你能多細緻地控制動態？"
+      "h": "e509622b9e6b",
+      "t": "我能控制標題加速和減速的方式嗎？"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**您在 After Effects 常用的大部分功能都找得到。**您可以用關鍵影格設定每個圖層的時間，再用畫面下方的 Graph Editor 調整速度變化。"
+      "h": "8aa2ac5476ff",
+      "t": "和 After Effects 一樣，關鍵影格設定每圖層的時機。**Graph Editor 讓你塑造關鍵影格之間的速度。**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "這條線表示物件在每個時間點的移動速度。線條的高點代表速度最快，平坦的兩端則代表開始和停止。"
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**如果您不想調整曲線，Easy Ease 可以幫您柔化動態的起始和結束。**此外還有"
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease 能柔化起點和終點，不必你親自編輯曲線。另外還有 "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,8 +313,8 @@
       "t": "可以在自己的影片上加標題嗎？"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**可以。**把標題放在時間軸中片段的上方，標題就會顯示在影片上。"
+      "h": "9b55abe55f38",
+      "t": "**放在片段上方圖層的標題會出現在影片畫面上。**"
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",

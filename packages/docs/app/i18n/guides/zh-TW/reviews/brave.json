@@ -197,28 +197,28 @@
       "t": "Brave 使用自己的私人同步代碼，不使用 Google。請在手機上安裝 Brave，才能分享分頁和密碼。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "可以把 Chrome 的所有內容都帶過來嗎？"
+      "h": "2598e25371a5",
+      "t": "從 Chrome 可以帶走什麼？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**您可以搬移書籤和擴充功能。**Brave 表示可以匯入 Chrome 書籤，也可以從 Chrome 線上應用程式商店安裝擴充功能。"
+      "h": "d149657d8875",
+      "t": "**Brave 表示可以匯入你的 Chrome 書籤。** 你可以從 Chrome 線上應用程式商店安裝擴充功能。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**您的 Google 帳戶無法讓兩個瀏覽器保持同步。**若要與手機分享分頁和密碼，請在手機上安裝 Brave，並使用私人同步碼連結裝置。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "試用期間可以繼續使用 Chrome。先從幾個每天常用的網站開始，確認能否登入，以及密碼管理工具是否正常運作。"
+      "h": "d1510f73f375",
+      "t": "切換時，你可以讓 Chrome 與 Brave 並存安裝。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "不用設定就能封鎖廣告嗎？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**不需要另外安裝任何東西。**Brave 表示，Shields 預設會封鎖第三方廣告和追蹤器。點選網址列中的獅子圖示，就能查看它在目前頁面封鎖了哪些內容。"
+      "h": "bbb4a5d0b4ef",
+      "t": "**你不需要額外安裝任何東西。** Brave 表示 Shields 預設會阻擋第三方廣告和追蹤器。在我們測試的兩個範例頁面上，網址列中的獅子圖示顯示 Harbor Ferries 阻擋了五項，Larkhollow Journal 則阻擋了零項。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

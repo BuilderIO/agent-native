@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver convient-il aux requêtes du quotidien ?"
+      "h": "f8c2a984fc89",
+      "t": "Comment DBeaver gère-t-il les gros résultats de requêtes ?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Vous pouvez consulter les résultats sans quitter l’éditeur SQL.** DBeaver peut suggérer des noms de tables et de colonnes pendant que vous tapez.\n\n**Filtrez les résultats volumineux avant de les charger.** Lorsque nous avons augmenté la limite de lignes, DBeaver s’est interrompu sur PostgreSQL comme sur SQLite, puis a repris de lui-même."
+      "h": "3906a8dc4984",
+      "t": "**Vous pouvez lire les résultats sans quitter l’éditeur SQL.** DBeaver peut suggérer des noms de tables et de colonnes au fur et à mesure que vous tapez.\n\n**Des résultats plus gros ont fait hésiter l’éditeur.** Quand nous avons augmenté la limite de lignes, DBeaver a bloqué sur PostgreSQL comme sur SQLite, puis s’est repris tout seul. Filtrer d’abord la requête réduit ce qu’il doit charger."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

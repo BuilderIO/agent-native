@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "움직임을 얼마나 세밀하게 조절할 수 있나요?"
+      "h": "e509622b9e6b",
+      "t": "제목의 속도가 빨라지고 느려지는 방식을 제어할 수 있나요?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**After Effects에서 자주 쓰던 기능을 대부분 사용할 수 있어요.** 키프레임으로 각 레이어의 타이밍을 조절한 다음, 그림 아래의 그래프 편집기에서 속도를 다듬습니다."
+      "h": "8aa2ac5476ff",
+      "t": "After Effects와 마찬가지로 키프레임이 각 레이어의 타이밍을 설정합니다. **Graph Editor를 이용하면 키프레임 사이의 속도를 원하는 모양으로 만들 수 있습니다.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "그래프 선은 각 시점의 움직임 속도를 보여줘요. 가장 높은 지점에서 가장 빠르게 움직이고, 양 끝의 평평한 부분에서는 움직임이 시작되고 멈춰요."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**그래프를 직접 조절하고 싶지 않다면 Easy Ease가 시작과 끝을 부드럽게 처리해 줍니다.** 다음 기능도 있습니다. "
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease는 곡선을 직접 편집하지 않아도 시작과 끝을 부드럽게 만듭니다. 또한 "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,8 +313,8 @@
       "t": "내 영상 위에 타이틀을 올릴 수 있나요?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**네.** 타임라인에서 제목을 클립 위에 놓으면 영상 위에 표시돼요."
+      "h": "9b55abe55f38",
+      "t": "**클립 위쪽 레이어에 있는 제목은 영상 위에 표시됩니다.**"
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",

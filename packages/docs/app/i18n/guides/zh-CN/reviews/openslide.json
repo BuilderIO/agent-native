@@ -173,16 +173,16 @@
       "t": "智能体如何检查幻灯片"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "用于演示时效果如何？"
+      "h": "0a84b1c43d1e",
+      "t": "您能把演讲要点留在幻灯片之外吗？"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**演讲者备注能让您讲解幻灯片，同时避免页面过于拥挤。**如果之后要分享演示文稿，请把日期等关键信息放在幻灯片上，方便读者在没有您讲解时查看。"
+      "h": "6c2fef0cdd41",
+      "t": "**演讲者视图让您可以查看演讲者备注，而不用把备注放在幻灯片上。**如果之后您打算分享这份演示文稿，请把日期等要点保留在幻灯片上，这样读者不用听您讲解也能找到它们。"
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "视频通话前先排练。一位演讲者反映，退出全屏会结束演讲，并建议在窗口中使用演讲者模式。"
+      "h": "df7de34b7461",
+      "t": "一位演讲者反映，退出全屏后演讲就结束了。该演讲者建议在视频通话时在窗口中打开演讲者模式。"
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,8 +209,8 @@
       "t": "Carol M. Highsmith 档案，美国国会图书馆"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "我可以发给客户什么？"
+      "h": "ad0d45fdb6ed",
+      "t": "导出后，客户可以查看或编辑哪些内容？"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",

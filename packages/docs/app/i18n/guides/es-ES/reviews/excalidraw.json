@@ -189,16 +189,16 @@
       "t": "¿Puedes convertir un plan escrito en un diagrama editable?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**Sí, para un diagrama de flujo sencillo en Mermaid.** En este plan del evento, puedes mover y cambiar el nombre del paso de reservar el lugar sin tener que volver a dibujar las flechas."
+      "h": "9a26943baec5",
+      "t": "**Excalidraw convierte un diagrama de flujo simple de Mermaid en formas editables.** Cuando movemos la caja «Solicitar acceso», la flecha «No» la sigue."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si el diagrama va a formar parte de un documento, conserva el texto de Mermaid como copia maestra."
+      "h": "9f55d946fd0e",
+      "t": "Para una presentación, puedes terminar el diagrama en el lienzo. Si tu equipo conserva el diagrama en un documento, edita primero el texto de Mermaid allí."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "Si cambias el plan, actualiza ese texto y conviértelo de nuevo, porque las ediciones en el lienzo no vuelven al código fuente de Mermaid (cambiar una etiqueta en la biblioteca de conversión de Excalidraw dejó el nuestro sin cambios)."
+      "h": "3121853408aa",
+      "t": "Las ediciones en el lienzo no actualizan la fuente de Mermaid. Cuando cambiamos una etiqueta en la biblioteca de conversión de Excalidraw, el texto original no cambió."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +225,8 @@
       "t": "**Un boceto invita a dar opiniones sobre un diseño sin terminar.** Un usuario de Excalidraw dice que el aspecto «deja claro que los diseños son borradores y no planos definitivos»."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "Para entregar una versión final, puedes enderezar las líneas y elegir una fuente sencilla. No puedes poner en negrita una sola palabra dentro de una etiqueta, así que pon la fecha límite en su propio recuadro si quieres destacarla."
+      "h": "a63f1aed9e9d",
+      "t": "Aquí la primera pregunta para un cliente es quién debe gestionar una interrupción del servicio. Para una entrega final, puedes alinear las líneas y elegir una fuente sencilla. No puedes poner una palabra en negrita dentro de una etiqueta, así que dale a una fecha límite su propia caja si necesita destacar."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +241,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "¿Es fácil reorganizar un diagrama de flujo?"
+      "h": "d1d0ead5cbb1",
+      "t": "¿Las flechas permanecen conectadas al mover un paso?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**Mueva un paso de un diagrama de flujo sin volver a conectar las flechas.** Miro encaja mejor si el equipo también necesita hacer un seguimiento de las tareas resultantes en el tablero."
+      "h": "2ce3f5429059",
+      "t": "Mueve hacia arriba la caja de Triage y **ambas flechas la siguen.** Los enlaces a File report y Ship fix permanecen intactos. Miro encaja mejor si el equipo también necesita seguir las tareas resultantes en el tablero."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -551,6 +551,14 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Un diagrama de flujo de clasificación de errores en tres pasos en Excalidraw después de arrastrar el cuadro Triage hacia arriba, con las flechas desde File report y hacia Ship fix todavía conectadas"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "Un ticket de soporte va al ingeniero de guardia durante una interrupción y a la cola de soporte en caso contrario. Ambas rutas terminan con una respuesta al cliente."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "quién responde un ticket de soporte durante una interrupción"
     }
   }
 }

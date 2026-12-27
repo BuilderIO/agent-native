@@ -173,12 +173,12 @@
       "t": "Les extensions VS Code fonctionnent-elles dans VS Code (OSS) ?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**C’est la raison la plus probable de rester sur VS Code.** VS Code (OSS) obtient ses extensions d’Open VSX, un catalogue distinct de celui de Microsoft. On y trouve de nombreuses extensions populaires, dont GitLens, Prettier et ESLint."
+      "h": "0193ce8d5f95",
+      "t": "**Nous avons trouvé 36 des 50 extensions VS Code les plus installées dans Open VSX.** C’est le catalogue utilisé par VS Code (OSS). Il comprenait GitLens, Prettier et ESLint."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, les outils C# et C++ de Microsoft, Live Share et Remote SSH n’y figuraient pas. Si votre travail dépend de l’un d’eux, cela peut suffire à trancher."
+      "h": "62d6655f2266",
+      "t": "Pylance, les outils C# et C++ de Microsoft, Live Share et Remote SSH n’y étaient pas. Si vous en dépendez, changer signifie trouver un remplaçant."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "Pouvez-vous garder vos raccourcis VS Code ?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Selon Coder, vous pouvez copier vos raccourcis VS Code, mais vérifiez lesquels fonctionnent.** Si vous hébergez l’éditeur vous-même, votre navigateur conserve certains raccourcis, comme celui qui ferme un onglet."
+      "h": "ca438a3e30dc",
+      "t": "**Vous pouvez copier vos raccourcis VS Code, selon Coder.** Dans une session auto-hébergée, le navigateur peut toujours intercepter un raccourci et fermer un onglet de navigateur quand vous vouliez fermer un fichier."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

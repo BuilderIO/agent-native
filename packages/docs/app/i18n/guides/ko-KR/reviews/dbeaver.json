@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver로 일상적인 쿼리를 처리할 수 있나요?"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver는 큰 쿼리 결과를 어떻게 처리하나요?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**SQL 편집기를 나가지 않고도 결과를 확인할 수 있습니다.** DBeaver는 입력하는 동안 테이블 이름과 열 이름을 추천할 수 있습니다.\n\n**결과를 불러오기 전에 큰 결과 집합을 필터링하세요.** 행 제한을 높였을 때 DBeaver는 PostgreSQL과 SQLite 모두에서 잠시 멈췄다가 자동으로 복구했습니다."
+      "h": "3906a8dc4984",
+      "t": "**SQL 편집기를 떠나지 않고 결과를 읽을 수 있습니다.** DBeaver는 입력하는 대로 테이블 이름과 열 이름을 제안할 수 있습니다.\n\n**결과가 클수록 편집기가 멈칫했습니다.** 행 제한을 높이자 DBeaver는 PostgreSQL과 SQLite 모두에서 멈췄다가 스스로 복구됐습니다. 쿼리를 먼저 필터링하면 로드해야 할 양이 줄어듭니다."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

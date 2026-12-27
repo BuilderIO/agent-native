@@ -201,8 +201,8 @@
       "t": "O GridCraft informa que gráficos, imagens e comentários não são transferidos."
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "Suas fórmulas funcionam no GridCraft?"
+      "h": "fbd5e27fbaaf",
+      "t": "Quais fórmulas do Excel posso usar no GridCraft?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
       "h": "8814168e7976",
@@ -285,16 +285,16 @@
       "t": "A ferramenta de linha de comando do GridCraft manteve o código da macro em seis arquivos .xlsm editáveis. Não verificamos se as macros ainda executam no Excel ou se o app de desktop as preserva."
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "O GridCraft consegue criar Tabelas Dinâmicas?"
+      "h": "8d883765936d",
+      "t": "Posso agrupar vendas por mês em uma Tabela Dinâmica?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**Sim, mas as datas podem acabar nos totais.** O GridCraft somou inicialmente nossas datas como valores em vez de agrupar as vendas por mês."
+      "h": "dad7ca0a8471",
+      "t": "**O GridCraft inicialmente somou nossas datas como se fossem valores de vendas.** Tivemos que mover as datas para grupos mensais."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "O Excel agrupou as datas automaticamente. Agrupá-las por mês no GridCraft nos deu os mesmos totais no Mac."
+      "h": "8cb8756e42ea",
+      "t": "O Excel agrupou as datas automaticamente. Os dois apps para Mac então nos deram os mesmos totais."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +313,8 @@
       "t": "não conseguiu arrastar o campo de data"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": " para o lugar. Reserve um tempo para configurar o agrupamento antes do prazo."
+      "h": "e335dd95e026",
+      "t": " para o seu lugar."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +365,8 @@
       "t": "**Continue usando o Excel para importações que você repete todo mês.** O GridCraft não tem Power Query. Para um trabalho pontual, os mods opcionais do Agent-Native podem comparar duas planilhas ou transformar colunas mensais em linhas para uma Tabela Dinâmica."
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "Os gráficos estão prontos para os clientes?"
+      "h": "3418d27bf91c",
+      "t": "Posso dar a mesma escala a dois gráficos?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",

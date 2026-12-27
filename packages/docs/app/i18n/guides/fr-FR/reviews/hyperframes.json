@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "Peut-on refaire la même vidéo avec de nouveaux chiffres ?"
+      "h": "ecf3c2eeda58",
+      "t": "Puis-je mettre à jour un graphique animé sans le reconstruire ?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**Oui, si vous créez le graphique comme un modèle qui récupère ses chiffres à partir de données.** Saisissez les chiffres de l’année prochaine et les nombres, les barres et l’année changeront."
+      "h": "4578848745b7",
+      "t": "**Un modèle de graphique peut redessiner les barres à partir de nouvelles données.** Dans le rapport de ferry, remplacer les chiffres de 2025 par ceux de 2026 modifie l’année, les étiquettes et la hauteur des barres."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "La mise en page reste en place : vous n’avez pas besoin de recréer le graphique. Une vidéo classique ne se met pas à jour de cette façon."
+      "h": "1d02d342477d",
+      "t": "La mise en page reste en place. Vous avez besoin du modèle d’origine pour cela, car une vidéo exportée ne peut pas lire les nouveaux chiffres."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "Le même graphique à barres avec les chiffres de 2026, de 520 en janvier à 870 en juin"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**C’est pratique pour un rapport commercial hebdomadaire**, ou pour une introduction que vous créez pour chaque personne d’une liste. Si vous n’avez besoin de la vidéo qu’une seule fois, créer un modèle demande du travail en plus."
+      "h": "f6ea2615aaa2",
+      "t": "Un modèle fait gagner du temps sur un rapport de ventes hebdomadaire ou une intro personnalisée pour chaque personne d’une liste. Si vous n’avez besoin de la vidéo qu’une seule fois, créer un modèle est un travail supplémentaire."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",

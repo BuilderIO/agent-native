@@ -105,8 +105,8 @@
       "t": "Google Calendar 휴대전화 앱에서 Outlook 및 Apple 캘린더를 사용하는 방법"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Google Calendar를 떠나지 않고 유료 예약 링크를 대체할 수 있습니까?"
+      "h": "16b2ce8d6e75",
+      "t": "예약을 받으려면 유료 요금제가 필요한가요?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -429,20 +429,20 @@
       "t": "**반복 이벤트는 파일에서 가져오지 않습니다.** 시도한 반복 이벤트가 있는 .ics 파일 네 개 모두를 거부했습니다. Outlook과 iCloud 캘린더는 읽기 전용 공유 링크로만 연결됩니다."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "계정과 동료를 가로지르는 주간 계획을 어떻게 처리합니까?"
+      "h": "7393b60bec6a",
+      "t": "모두에게 맞는 시간을 어떻게 찾나요?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**다중 계정 오버레이, 동료 일정, 시간 슬롯 찾기를 키보드 주도 그리드 하나에 결합합니다.** D, W, M은 일, 주, 월을 전환하고 P는 동료 캘린더를 표시하며 ⌘K는 이벤트를 검색합니다.\n\n회의를 옮겨야 할 때 새 시간을 찾기는 연결된 캘린더들을 살핍니다. 이 가상의 주에서는 1 PM과 2 PM을 제안하는 겹침 패널이 선택 사항인 Conflict Preview 모드에서 오며, 실시간으로는 테스트하지 않았습니다."
+      "h": "28d229005ba4",
+      "t": "**연결된 계정 전체와 함께 팀원들의 캘린더를 나란히 볼 수 있습니다.** W 키로 주간 보기를, P 키로 누가 바쁜지 확인하세요. D와 M은 일간 보기와 월간 보기로 전환하고, ⌘K는 이벤트를 검색합니다.\n\n회의 일정을 다시 잡으려면 '새 시간 찾기'가 캘린더 전반에서 빈 시간을 찾습니다. 이 가상의 주에서는 오후 1시와 오후 2시를 제안하는 겹침 패널이 선택 사항인 Conflict Preview 모드에서 온 것이며, 저희는 이를 실제 환경에서 테스트하지 않았습니다."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**기본 예약 페이지 하나로 충분하다면 Google Calendar는 이미 모든 개인 계정에 무료로 하나를 제공합니다.** 추가 기능은 Google에 결제합니다. 적격한 유료 플랜은 여러 캘린더를 한 번에 확인하고, 게스트 알림을 보내고, Stripe 결제를 받습니다."
+      "h": "be58baef94d2",
+      "t": "**개인 Google Calendar 계정에는 무료 예약 페이지 하나가 포함됩니다.** 자격을 갖춘 유료 요금제는 여러 캘린더를 한꺼번에 확인하고, 게스트에게 알림을 보내고, Stripe 결제를 받을 수도 있습니다."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
       "h": "57ff6859078b",

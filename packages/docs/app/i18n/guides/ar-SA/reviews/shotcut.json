@@ -93,8 +93,8 @@
       "t": "فيلم سفر مفتوح في Shotcut، مع فلتر تباين على اليسار، ومضيق بحري ثلجي يحمل عنوان Arctic Norway في نافذة المعاينة، وعناوين ولقطات وموسيقى في المخطط الزمني"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "تصدير عمودي مدته خمس عشرة ثانية في Shotcut لمقطع عبارة مختلق."
+      "h": "cd38245cf916",
+      "t": "Motion Tracker في Shotcut، مع مربع أخضر فوق كوخ أحمر بجانب جدول تغطيه الثلوج"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -261,8 +261,8 @@
       "t": "هل يمكن لـ Shotcut بناء فيديو عمودي لـ TikTok أو Reels؟"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**نعم. في مشروع عمودي، تكبّر كل لقطة عريضة حتى تملأ الإطار.** لن يعثر Shotcut على الموضوع نيابة عنك، لذا تضع كل لقطة بنفسك."
+      "h": "dcdc7e16a141",
+      "t": "في مشروع عمودي، تكبّر كل لقطة عريضة حتى تملأ الإطار. **لن يجد Shotcut الموضوع نيابة عنك**، لذا تضع كل لقطة بنفسك."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +301,8 @@
       "t": "هل يمكن لـ Shotcut تتبع موضوع متحرك؟"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**نعم. تتبّع Motion Tracker كوخا أحمر عبر مقطعنا بمجرد رسمنا صندوقا حوله.** "
+      "h": "3aaff895b887",
+      "t": "رسمنا مربعًا حول كوخ أحمر. **تتبع Motion Tracker الكوخ عبر المقطع.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +528,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "تصدير عمودي مدته خمس عشرة ثانية في Shotcut لمقطع عبارة مختلق."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut يتتبع نقطة على مقطع مسح عبارة مختلق عبر المعاينة."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut يتتبع نقطة على مقطع مسح عبارة مختلق عبر المعاينة."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "لم يكن مستقراً تماماً فحسب، بل كان تجربة مونتاج ممتازة بدقة 1080p60fps."
@@ -585,12 +573,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "كيف يعمل التحرير متعدد المسارات في Shotcut؟"
+      "h": "e987b2d110c9",
+      "t": "هل يستطيع Shotcut التعامل مع فيلم متعدد المسارات من التحرير إلى التصدير؟"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**تتسع العناوين والتلاشيات واللون والموسيقى كلها على خط زمني واحد، لكن عمليات التصدير بطيئة.** استغرق فيلم من خمس دقائق نحو 4 أضعاف ما استغرقه في التصدير في Final Cut Pro على جهاز Mac نفسه."
+      "h": "c52e8f158226",
+      "t": "تتسع العناوين والتلاشيات واللون والموسيقى كلها على خط زمني واحد. **استغرق فيلمنا الذي يبلغ خمس دقائق نحو أربعة أضعاف وقت التصدير في Final Cut Pro** على جهاز Mac نفسه."
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -657,12 +645,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "Motion Tracker في Shotcut، مع مربع أخضر فوق كوخ أحمر بجانب جدول تغطيه الثلوج"
+      "h": "9cd9d1aadf61",
+      "t": "مربع تتبع أخضر يتبع شكلًا أحمر عبر مشهد جبلي مرسوم في Shotcut"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "المربع الأخضر يتتبع الكوخ"
+      "h": "e7b6030e5b8c",
+      "t": "تتبع شكل متحرك في مقطع ثانٍ"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -681,12 +669,12 @@
       "t": "فلتر إعادة التأطير في Shotcut"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "فيديو عمودي للشفق القطبي في Shotcut، مع عبارة This is what aurora looks like from above"
+      "h": "5d9ab261f7c5",
+      "t": "يشغّل Shotcut فيديو عموديًا للشفق القطبي مع عنوان فوق السماء"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "مشروع عمودي، مع تكبير مقطع عريض لملء الإطار"
+      "h": "8a370e1dbdb5",
+      "t": "مشروع عمودي مع عنوان فوق اللقطات"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -695,6 +683,14 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "تصدير مكتمل في لوحة Jobs"
+    },
+    "rev:shotcut:slides[2].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

@@ -381,12 +381,12 @@
       "t": "Kann ich mehrere Gmail-Konten gleichzeitig durchsuchen?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Ja. Die Suche über mehrere Konten hinweg ist der Hauptworkflow, den die Web-App von Gmail dir nicht bietet.** Verbinde mehr als ein Gmail-Konto, und ein Posteingang zeigt deren Unterhaltungen zusammen, statt dich zwischen Tabs wechseln zu lassen.\n\nEine einzelne Suche deckt jedes verbundene Konto mit den Suchbegriffen ab, die du von Gmail kennst, wie from: und is:unread. Das Mail-Projekt dokumentiert dies, und wir haben die Suche nur mit einem Konto getestet."
+      "h": "9f2c83736297",
+      "t": "Laut dem Mail-Projekt **deckt eine Suche alle deine verbundenen Gmail-Konten ab.** Unterhaltungen aus diesen Konten erscheinen in demselben Posteingang.\n\nDu kannst vertraute Gmail-Filter wie from: und is:unread verwenden. Wir haben die Suche nur mit einem Konto getestet."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Wie funktionieren Lesen, Antworten und Erledigen von Threads?"
+      "h": "fc40a42d19cd",
+      "t": "Kann ich meinen Posteingang leeren, ohne die Maus zu verwenden?"
     },
     "rev:mail:story:keyboard-triage.body": {
       "h": "579fd02ee538",
@@ -397,8 +397,8 @@
       "t": "Ein geöffneter synthetischer Thread in Agent-Native Mail mit einem Antwortentwurf, den Steuerelementen Send later und Remind me, Tastaturhinweisen am unteren Rand und dem optionalen Unanswered questions-Mod, das eine übersehene Frage markiert"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Kann ich meinen Posteingang aufteilen, die Sortierung automatisieren oder neben der Liste lesen?"
+      "h": "3a2a46e82433",
+      "t": "Wie sortiere ich eingehende Mails in Tabs?"
     },
     "rev:mail:story:splits-and-rules.body": {
       "h": "23a4fb4471a5",

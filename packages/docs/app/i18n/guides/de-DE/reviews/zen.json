@@ -185,8 +185,8 @@
       "t": "Laut Zen werden Lesezeichen und Verlauf aus Chrome importiert. Chrome-Erweiterungen werden nicht übernommen. Suchen Sie daher nach Firefox-Versionen."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Kann ich Arbeit und Privates getrennt halten?"
+      "h": "d64623df827e",
+      "t": "Kann ich auf derselben Website in zwei Konten eingeloggt bleiben?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix spielte in der von uns geprüften Version auf Mac oder Windows nicht.** Zen sagt, eine spätere Version behebe geschütztes Video, und wir haben diese Korrektur nicht getestet."
+      "h": "f0df19cfb462",
+      "t": "**Netflix ließ sich auf Mac oder Windows in der von uns getesteten Version nicht abspielen.**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "Der Fix wurde nicht getestet, daher kann es weiterhin vorkommen, dass geschützte Videos nicht laufen."
+      "h": "f7b2de51033c",
+      "t": "Zen sagt, dass eine spätere Version geschütztes Video repariert. Wir haben diese Reparatur nicht getestet."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Können Links im passenden Space geöffnet werden?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Arbeitslinks können zusammen mit Ihren Arbeitstabs geöffnet werden.** Zen beschreibt, wie sich eine ausgewählte Webadresse an einen ausgewählten Arbeitsbereich senden lässt, ähnlich wie mit Air Traffic Control in Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen kann passende Links an einen gewählten Bereich senden.** Zum Beispiel könnte ein Link zu der Website deiner Firma neben deinen Arbeitstabs geöffnet werden, ähnlich wie Air Traffic Control in Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",

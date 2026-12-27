@@ -189,16 +189,16 @@
       "t": "Können Sie einen schriftlichen Plan in ein bearbeitbares Diagramm umwandeln?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**Ja, für ein einfaches Mermaid-Flussdiagramm.** In diesem Eventplan können Sie den Schritt zum Buchen des Saals verschieben und umbenennen, ohne die Pfeile neu zu zeichnen."
+      "h": "9a26943baec5",
+      "t": "**Excalidraw verwandelt ein einfaches Mermaid-Flussdiagramm in bearbeitbare Formen.** Wenn wir das Feld „Request access“ verschieben, folgt der Pfeil „No“ ihm."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "Für eine Präsentation können Sie das Diagramm direkt auf der Arbeitsfläche fertigstellen. Soll das Diagramm in einem Dokument stehen, behalten Sie den Mermaid-Text als Masterkopie."
+      "h": "9f55d946fd0e",
+      "t": "Für eine Präsentation können Sie das Diagramm auf der Leinwand fertigstellen. Wenn Ihr Team das Diagramm in einem Dokument behält, bearbeiten Sie den Mermaid-Text zuerst dort."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "Wenn du den Plan änderst, aktualisiere diesen Text und wandle ihn erneut um, denn Bearbeitungen auf der Zeichenfläche fließen nicht zurück in die Mermaid-Quelle (das Ändern einer Beschriftung in der Umwandlungsbibliothek von Excalidraw ließ unsere unverändert)."
+      "h": "3121853408aa",
+      "t": "Änderungen auf der Leinwand aktualisieren die Mermaid-Quelle nicht. Als wir eine Beschriftung in der Umwandlungsbibliothek von Excalidraw änderten, blieb der Originaltext unverändert."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +225,8 @@
       "t": "**Eine Skizze lädt dazu ein, Feedback zu einem unfertigen Entwurf zu geben.** Ein Excalidraw-Nutzer sagt, der Look „makes it clear designs are rough and not blueprints“."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "Für eine finale Übergabe können Sie die Linien begradigen und eine schlichte Schriftart wählen. Innerhalb einer Beschriftung können Sie einzelne Wörter nicht fett formatieren. Wenn eine Frist hervorstechen soll, geben Sie ihr deshalb ein eigenes Feld."
+      "h": "a63f1aed9e9d",
+      "t": "Hier ist die erste Frage an einen Kunden, wer einen Ausfall übernehmen soll. Für eine endgültige Übergabe können Sie die Linien begradigen und eine einfache Schrift wählen. Sie können in einer Beschriftung kein einzelnes Wort fett machen. Geben Sie einer Frist daher ein eigenes Feld, wenn sie hervorstechen soll."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +241,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "Wie einfach lässt sich ein Flussdiagramm neu anordnen?"
+      "h": "d1d0ead5cbb1",
+      "t": "Bleiben Pfeile verbunden, wenn Sie einen Schritt verschieben?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**Verschieben Sie einen Schritt im Flussdiagramm, ohne die Pfeile neu zu verbinden.** Miro eignet sich besser, wenn das Team auch die daraus entstehenden Aufgaben auf dem Board nachverfolgen muss."
+      "h": "2ce3f5429059",
+      "t": "Verschieben Sie das Triage-Feld nach oben und **beide Pfeile folgen ihm.** Die Verbindungen zu File report und Ship fix bleiben intakt. Miro passt besser, wenn das Team auch die resultierenden Aufgaben auf dem Board verfolgen muss."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -551,6 +551,14 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Ein dreistufiges Ablaufdiagramm zur Fehler-Triage in Excalidraw, nachdem die Box Triage nach oben gezogen wurde, wobei die Pfeile von File report und zu Ship fix weiterhin verbunden sind"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "Ein Support-Ticket geht während eines Ausfalls an den Bereitschaftsingenieur und sonst an die Support-Warteschlange. Beide Wege enden mit einer Antwort an den Kunden."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "wer während eines Ausfalls ein Support-Ticket beantwortet"
     }
   }
 }

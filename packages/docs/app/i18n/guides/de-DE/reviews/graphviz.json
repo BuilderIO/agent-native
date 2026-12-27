@@ -217,8 +217,8 @@
       "t": "Links eine Liste von Flugverbindungen, rechts dieselben Verbindungen als Kreis aus Städten in Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Dieselben Städte in Graphviz Online als lockeres Netzwerk, in dem verbundene Städte nahe beieinander liegen"
+      "h": "06f42e70904f",
+      "t": "Während das Streckennetz der Fluggesellschaften in Graphviz Online durchsucht wird, bleibt die Routenliste in Sicht"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Sie können im Menü Engine zwischen Layouts wechseln, ohne die DOT-Liste zu bearbeiten."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Vermeiden Sie Patchwork, wenn Sie Verbindungen sehen müssen.** Es zeigte die Städte, ließ aber alle Routen weg."
+      "h": "5882e73761d2",
+      "t": "**Patchwork behielt alle 18 Städte, ließ aber alle 51 Routen weg.** Die anderen sieben Layouts, die wir ausprobierten, zeigten jede Verbindung."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Kann Graphviz Online ein gutes Flussdiagramm zeichnen?"
+      "h": "b11317fa6a98",
+      "t": "Was passiert, wenn ein Pfeil in einem Flussdiagramm eine Beschriftung kreuzt?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Linien können eine Überschrift kreuzen oder einen langen Umweg nehmen.** Das Platzieren von Kästen von Hand in einem manuellen Editor kann eine Flussdiagramm-Übergabe zwischen Teams klarer machen."
+      "h": "9cd9450e4f4b",
+      "t": "**Sie können einen Pfeil nicht aus dem Weg ziehen.** Graphviz Online führt die Linien für Sie, manchmal über eine Überschrift oder auf einem langen Umweg zwischen Teams."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

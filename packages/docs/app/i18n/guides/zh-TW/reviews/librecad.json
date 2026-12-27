@@ -249,8 +249,8 @@
       "t": "我可以一次修改某個符號的所有副本嗎？"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**只要副本共用同一個圖塊，修改一次符號就會更新所有副本。**\n\n從 Library Browser 插入的每個項目都會建立獨立圖塊。之後請從 Block List 放置副本，讓它們保持連結。"
+      "h": "dff4548e7b5d",
+      "t": "**只有共用同一個區塊的副本會一起更新。**\n\n從 Library Browser 插入的每一份都是獨立區塊。後續副本請從 Block List 放置，以保持連動。"
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "我可以按比例匯出平面圖嗎？"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**可以，限於單張圖紙。** 使用正確的圖面單位時，我們的 1:50 PDF 與預期長度的差距在最近一毫米之內。\n\n公尺和毫米搞混，在預覽中仍可能看起來合理。我們只量測了 PDF，沒有量測紙本列印。"
+      "h": "370e67b88d57",
+      "t": "單頁的話，可以。在圖面單位正確時，**我們的 1:50 PDF 與預期長度相差不到最接近的毫米。**\n\n公尺和毫米搞混，在預覽中看起來仍可能合理。我們只量測 PDF，沒有印出紙本。"
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",

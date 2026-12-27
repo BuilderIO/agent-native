@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "Quel contrôle avez-vous sur les mouvements ?"
+      "h": "e509622b9e6b",
+      "t": "Puis-je contrôler la façon dont un titre accélère et ralentit ?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Vous disposez d’une grande partie des outils que vous utiliseriez dans After Effects.** Réglez le minutage de chaque calque avec des images clés, puis façonnez sa vitesse dans un éditeur de graphiques sous l’image."
+      "h": "8aa2ac5476ff",
+      "t": "Comme dans After Effects, les images clés définissent le timing de chaque calque. **Le Graph Editor vous permet de façonner la vitesse entre les images clés.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "La courbe indique la vitesse de déplacement à chaque instant. Un pic correspond à la vitesse maximale, et les extrémités plates indiquent le début et l’arrêt du mouvement."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Si vous préférez ne pas toucher aux graphiques, Easy Ease adoucit le début et la fin du mouvement.** Il y a aussi "
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease adoucit le début et la fin sans vous obliger à modifier la courbe. Il y a aussi "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,8 +313,8 @@
       "t": "Peut-on placer un titre sur sa propre vidéo ?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Oui.** Placez le titre au-dessus de votre clip dans la timeline : il s’affichera par-dessus la vidéo."
+      "h": "9b55abe55f38",
+      "t": "**Un titre sur un calque au-dessus de votre clip apparaît sur la vidéo.**"
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",

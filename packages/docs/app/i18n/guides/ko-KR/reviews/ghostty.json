@@ -89,12 +89,12 @@
       "t": "Ghostty에서 Git 로그를 표시한 모습. 변경된 각 파일 옆에 초록색과 빨간색 표시가 있고 아래쪽에 프롬프트가 있습니다"
     },
     "rev:ghostty:slides[0].alt": {
-      "h": "813dfe30f57d",
-      "t": "가상의 페리 로그를 검색하는 Ghostty 터미널."
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty가 터미널 출력에서 검색 결과를 차례로 이동합니다"
     },
     "rev:ghostty:slides[0].clip.alt": {
-      "h": "813dfe30f57d",
-      "t": "가상의 페리 로그를 검색하는 Ghostty 터미널."
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty가 터미널 출력에서 검색 결과를 차례로 이동합니다"
     },
     "rev:ghostty:slides[1].alt": {
       "h": "b0efaa928374",
@@ -221,16 +221,16 @@
       "t": "."
     },
     "rev:ghostty:story:search.heading": {
-      "h": "08c0b9abf40c",
-      "t": "이전 출력에서 필요한 내용을 찾을 수 있나요?"
+      "h": "290b6a71ccc6",
+      "t": "화면을 넘어간 오류를 찾을 수 있나요?"
     },
     "rev:ghostty:story:search.b[0].t[0]": {
-      "h": "8afe18b1378f",
-      "t": "**네, 지나쳐서 스크롤해 버린 오류도 찾을 수 있습니다.** Mac에서는 Command-F, Linux에서는 Ctrl-Shift-F를 눌러 창 안의 모든 내용을 검색하세요. 검색 기능이 없다고 한 예전 리뷰는 더 이상 정확하지 않습니다."
+      "h": "fb4eb70f2200",
+      "t": "**검색은 창 전체를 대상으로 합니다.** Mac에서는 Command-F를, Linux에서는 Ctrl-Shift-F를 눌러 스크롤백에서 오류를 찾으세요."
     },
     "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "3bcf96409152",
-      "t": "reftable을 검색하는 상자가 있는 Ghostty 화면. 네 개 결과 중 하나는 주황색으로, 나머지는 노란색으로 강조 표시되어 있습니다"
+      "h": "34ab7b454b17",
+      "t": "Ghostty가 터미널에서 일치하는 줄 사이를 이동하며 현재 일치를 주황색으로 강조합니다"
     },
     "rev:ghostty:story:search.b[2].t[0]": {
       "h": "24d320a9690f",
@@ -365,8 +365,8 @@
       "t": "**대부분 한 줄만 바꾸면 됩니다.** 예를 들어 글꼴 크기를 새로 설정할 수 있습니다. 처음에는 옵션 이름을 찾는 데 시간이 걸립니다."
     },
     "rev:ghostty:story:settings.b[2].t[0]": {
-      "h": "03bf5e55a7f2",
-      "t": "Ghostty에서 각 옵션에 대한 설명을 직접 출력할 수 있습니다."
+      "h": "77af8a277a99",
+      "t": "Ghostty는 각 설정에 대한 설명을 출력할 수 있습니다. 여기에서는 빠른 터미널이 화면의 어느 가장자리에서 밀려 들어올 수 있는지 설명합니다."
     },
     "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
@@ -377,8 +377,8 @@
       "t": "Mac용"
     },
     "rev:ghostty:story:settings.b[4].t[0]": {
-      "h": "bfbc19b6f6b0",
-      "t": "설정을 바꾸지 않아도 될 수 있습니다. Ghostty는 설정 없이도 작동하도록 만들어졌으니, 조정하기 전에 며칠 사용해 보세요."
+      "h": "4f66794528d3",
+      "t": "기본값이 마음에 든다면 설정 파일 없이 Ghostty를 실행할 수 있습니다."
     },
     "rev:ghostty:story:settings.credit[0]": {
       "h": "949b2bad4e06",

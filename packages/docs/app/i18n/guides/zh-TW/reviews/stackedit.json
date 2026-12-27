@@ -165,36 +165,36 @@
       "t": "**可以，兩側會同步捲動。** 您在左側輸入 Markdown，右側的完成頁面會隨之更新。"
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "StackEdit 適合含有圖片和圖表的頁面嗎？"
+      "h": "39f7958433c2",
+      "t": "圖片和圖表匯入後會留下來嗎？"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**如果圖片對完成頁面很重要，就不行。** StackEdit 一次只會匯入一個 Markdown 檔案，不會帶入存放在旁邊的圖片。"
+      "h": "922462524b48",
+      "t": "StackEdit 一次只能匯入一個 Markdown 檔案。**存放在檔案旁的圖片會被留下。**"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit 能顯示數學公式嗎？"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**可以，但分享數學內容頁面前，請先檢查結果。** StackEdit 的數學擴充功能會將 LaTeX 指令轉換成文字旁的公式。"
+      "h": "a7a0746c1bad",
+      "t": "**StackEdit 會在您輸入時即時預覽 LaTeX。**它的數學擴充功能會在產生結果的指令旁顯示公式。"
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit 能和 Google 雲端硬碟或 Dropbox 同步嗎？"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**StackEdit 列出 Google Drive 和 Dropbox 同步，但我們沒有連接帳戶，也沒有測試傳輸。**"
+      "h": "5b7eb4cce2d8",
+      "t": "**同步選單提供 Google Drive 和 Dropbox**，以及 GitHub 和 GitLab。我們沒有連接任何帳號，也沒有測試傳輸。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "我的筆記放在 StackEdit 安全嗎？"
+      "h": "f8e735afc0d8",
+      "t": "換電腦前我該先儲存什麼？"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**只有備份包含整份文件時，才有幫助。**StackEdit 的公開程式碼設定了 250,000 個字元的上限，因此替換文件前，請先比對原稿中的最後一段。"
+      "h": "99f184b744ee",
+      "t": "StackEdit 的公開程式碼設定了**每份文件上限 250,000 字元。**對於長篇草稿，請先把最後一段與原文比對，再進行取代。"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -433,12 +433,12 @@
       "t": "Hacker News, 2017"
     },
     "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**存放在 Markdown 檔案旁邊的圖片不會一起帶過去**，因此分享前請檢查含圖片的頁面。"
+      "h": "f66d8fa512f7",
+      "t": "如果檔案連結到您電腦上的圖片，預覽仍可能有缺漏。"
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "Mermaid 圖表可能會顯示成程式碼，我們一個檔案中的四個全都這樣。如果文字旁的圖片對你很重要，Typora 更適合你。"
+      "h": "13b0289c9959",
+      "t": "當我們匯入含有四張 Mermaid 圖表的檔案時，四張都以程式碼形式出現。如果您把圖片放在寫作內容旁邊，Typora 會更合適。"
     },
     "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
       "h": "580754cc258e",
@@ -457,8 +457,8 @@
       "t": "StackEdit 顯示我們虛構的幼苗照護筆記，預覽中將簡單的 Mermaid 圖表渲染成分支圖，旁邊是對應的 Markdown 原始碼"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "在託管編輯器中輸入的一個簡單範例裡，Mermaid 小圖表會在原始碼旁渲染成分支圖。但這不代表先前匯入的檔案中每一種圖表都能獲得支援。"
+      "h": "f8d98d2a3d93",
+      "t": "當我們在託管編輯器中輸入小型 Mermaid 圖表時，程式碼旁邊出現了一張分枝圖。"
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +469,8 @@
       "t": "StackEdit 顯示我們虛構的花園測量資料，預覽中將行內公式和獨立行 LaTeX 公式渲染在對應的 Markdown 原始碼旁"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "我們的簡單花園測量資料在原始碼旁渲染成行內公式和獨立行公式。"
+      "h": "6e0e03b42bd5",
+      "t": "我們的花園測量數據同時出現在句子中，也以獨立行呈現為方程式。"
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +481,8 @@
       "t": "StackEdit 託管網頁編輯器，在 Linux 上測試，未登入狀態，日期為 2026 年 12 月 27 日。內容是我們虛構的筆記，未連結任何帳戶。"
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "選單列出 Google Drive、Dropbox、GitHub 和 GitLab。部分使用者回報，Google 封鎖了他們的 Drive 存取權。"
+      "h": "774eb8a9c9c5",
+      "t": "有些使用者回報，Google 封鎖了 StackEdit 存取他們 Drive 的權限。"
     }
   }
 }

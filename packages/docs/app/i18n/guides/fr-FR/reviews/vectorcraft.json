@@ -189,24 +189,24 @@
       "t": "Envoyez un PDF si le client veut seulement consulter ou imprimer le logo. S’il attend un fichier .ai modifiable, faites le travail dans Illustrator."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "Votre tablette graphique fonctionnera-t-elle ?"
+      "h": "d63cdb6b2e3e",
+      "t": "La pression du stylet est-elle fiable dans VectorCraft ?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**Des rapports de bugs ouverts concernent les tablettes de dessin.** Sur le suivi de bugs de VectorCraft, des personnes signalent des clics manqués et des lignes qui ignorent la pression, même si un utilisateur sous Linux affirme qu’une mise à jour a réglé le problème chez lui."
+      "h": "03eb9ca5801b",
+      "t": "**Certains utilisateurs de tablette rapportent qu’appuyer plus fort ne change rien à la ligne.** Le suivi de bogues de VectorCraft contient aussi des rapports de clics manqués. Un utilisateur Linux dit qu’une mise à jour a résolu son problème."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "Nous n’avons pas testé de tablette nous-mêmes. Les utilisateurs signalent aussi la réassignation des raccourcis d’empilement de calques sur Mac et des points de contrôle qui se bloquent après une distorsion d’enveloppe."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "La vectorisation d’images est-elle assez bonne pour être utilisée ?"
+      "h": "1ad1cccb0056",
+      "t": "Une image tracée ressemble-t-elle de près à l’original ?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**Le tracé fonctionne mieux pour une illustration stylisée que pour une copie fidèle.** Les couleurs peuvent décaler et les détails fins peuvent paraître mouchetés, comme sur ce papillon où l'orange est devenu marron.\n\nExpand permet de recolorer des formes individuelles, mais cela est lent sur une photo chargée. VectorCraft recommande de commencer avec une image de 1,500 pixels de large maximum."
+      "h": "bda581d18317",
+      "t": "**L’orange du papillon est devenu brun après le traçage.** Les détails fins peuvent aussi paraître tachetés. Le traçage est donc un meilleur point de départ pour une illustration stylisée que pour une copie fidèle.\n\nExpand vous permet de recolorer des formes individuelles, mais c’est lent sur une photo chargée. VectorCraft recommande de partir d’une image de 1 500 pixels de large maximum."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

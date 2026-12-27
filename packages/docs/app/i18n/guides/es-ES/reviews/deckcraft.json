@@ -177,8 +177,8 @@
       "t": "¿Puedo confiar en DeckCraft para una presentación en directo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**Los efectos pueden verse diferentes en DeckCraft, y las notas del orador pueden llegar a la pantalla del público.** Ambas apps ponen los efectos entre diapositivas en la pestaña Transitions, pero algunos efectos se ven diferentes en DeckCraft.\n\nDeckCraft abre las notas del orador en una ventana separada. Déjala en tu propia pantalla, porque un presentador vio las notas también en la pantalla del público.\n\nDeckCraft incluye 64 efectos de animación y no admite vídeo WMV. Los usuarios informaron de un bloqueo en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux."
+      "h": "e28bdbc07153",
+      "t": "**Una presentadora vio sus notas del orador en la pantalla del público.** DeckCraft abre las notas en una ventana separada, así que su ubicación importa al compartir pantalla.\n\nEncontrarás las transiciones de diapositivas en la misma pestaña que en PowerPoint, pero algunas se ven distintas en DeckCraft.\n\nDeckCraft enumera 64 efectos de animación y no admite vídeo WMV. Los usuarios informaron de un fallo en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "Vídeos y vista del presentador"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "¿Mis diapositivas de PowerPoint se verán igual en DeckCraft?"
+      "h": "7c18f7133c10",
+      "t": "¿Seguirán cabiendo mis títulos de PowerPoint?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",

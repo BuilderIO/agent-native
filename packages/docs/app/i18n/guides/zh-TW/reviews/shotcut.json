@@ -93,8 +93,8 @@
       "t": "Shotcut 中開啟的旅遊影片，左側套用了對比濾鏡；預覽畫面顯示覆有標題 Arctic Norway 的雪地峽灣；時間軸上有標題、影片素材和音樂"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
+      "h": "cd38245cf916",
+      "t": "Shotcut 的 Motion Tracker，在雪溪旁的紅色小屋上方有一個綠色方框"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -261,8 +261,8 @@
       "t": "Shotcut 能為 TikTok 或 Reels 製作直式影片嗎？"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**可以。在直式專案中，你把每個寬幅鏡頭放大到填滿畫面為止。** Shotcut 不會幫你找主體，所以每個鏡頭都要你自己擺放。"
+      "h": "dcdc7e16a141",
+      "t": "在直式專案中，你把每個寬鏡頭放大，直到填滿畫面。**Shotcut 不會幫你找到主體**，因此每個鏡頭都要你自己擺放。"
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +301,8 @@
       "t": "Shotcut 能追蹤移動的主體嗎？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**可以。我們在紅色小屋周圍畫了一個框之後，Motion Tracker 就跟著它橫越我們的短片。** "
+      "h": "3aaff895b887",
+      "t": "我們在一間紅色小木屋四周畫了一個方框。**動態追蹤器跟著小木屋橫越整段片段。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +528,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在預覽畫面中追蹤自製渡輪調查片段上的一個點。"
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在預覽畫面中追蹤自製渡輪調查片段上的一個點。"
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "不僅完全穩定，在 1080p60fps 下也是非常出色的剪輯體驗。"
@@ -585,12 +573,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "在 Shotcut 中，多軌剪輯如何運作？"
+      "h": "e987b2d110c9",
+      "t": "我能從剪輯一路做到匯出，處理多軌影片嗎？"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**標題、溶解、色彩和音樂都能放在同一條時間軸上，但匯出很慢。** 一部五分鐘的影片在同一台 Mac 上匯出所花的時間，大約是 Final Cut Pro 的四倍。"
+      "h": "c52e8f158226",
+      "t": "標題、溶接、色彩和音樂全都放在同一條時間軸上。**在同一台 Mac 上，我們那部五分鐘影片的匯出時間約為 Final Cut Pro 的四倍。**"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -657,12 +645,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcut 的 Motion Tracker，在雪溪旁的紅色小屋上方有一個綠色方框"
+      "h": "9cd9d1aadf61",
+      "t": "在 Shotcut 中，綠色追蹤框跟著插圖山景中的紅色形狀橫越畫面"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "綠色方框正跟著小屋移動"
+      "h": "e7b6030e5b8c",
+      "t": "在第二段片段中追蹤移動的形狀"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -681,12 +669,12 @@
       "t": "Shotcut 的 Reframe 濾鏡"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut 中的一段極光直式影片，畫面上有「這就是從上方看極光的樣子」這幾個字"
+      "h": "5d9ab261f7c5",
+      "t": "Shotcut 播放一段北極光直式影片，畫面上有標題蓋在天空上"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "一個直式專案，其中放大了一段橫式片段，讓畫面填滿專案"
+      "h": "8a370e1dbdb5",
+      "t": "一個直式專案，標題蓋在畫面上方"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -695,6 +683,14 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 面板中已完成的匯出"
+    },
+    "rev:shotcut:slides[2].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

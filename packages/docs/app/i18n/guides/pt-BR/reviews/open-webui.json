@@ -169,12 +169,12 @@
       "t": "O Open WebUI exporta todas as mensagens para um arquivo, mas o ChatGPT não tem uma forma documentada de importá-lo."
     },
     "rev:open-webui:story:another-try.heading": {
-      "h": "5d917b27bc56",
-      "t": "O Open WebUI pode me dar uma resposta melhor?"
+      "h": "c7f1cd26414a",
+      "t": "Posso tentar uma resposta diferente sem perder a primeira?"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "13240700eeed",
-      "t": "**Sim, você pode comparar uma nova resposta com a primeira sem perdê-la.** Gere outra versão de qualquer resposta e use as setas ao lado do contador para alternar entre as versões."
+      "h": "acecd216d190",
+      "t": "**O Open WebUI mantém as duas respostas.** Escolha Tentar novamente para uma resposta nova ou Mais conciso para uma mais curta. As setas ao lado do contador 2/2 levam você de volta à primeira versão e adiante para a reescrita."
     },
     "rev:open-webui:story:another-try.b[1].t[0]": {
       "h": "e95999223ca3",
@@ -197,12 +197,12 @@
       "t": "resposta reescrita com o contador 2/2"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
-      "h": "ecae76fc5fae",
-      "t": "**Vantagem:** Você pode tentar seguir outra direção e voltar exatamente à resposta anterior. Um usuário frequente diz que a ramificação “me acostumou mal para usar a maioria das outras interfaces”."
+      "h": "55414ea82710",
+      "t": "Um usuário regular diz que o recurso de ramificação “me estragou para usar a maioria das outras interfaces”."
     },
     "rev:open-webui:story:another-try.b[4].t[0]": {
-      "h": "ab3fe13ca791",
-      "t": "**O porém:** O mesmo usuário observa que os saltos no mapa nem sempre se alinham perfeitamente. Tentar de novo pode repetir o mesmo erro, e a concordância entre dois modelos ainda não confirma os fatos. Por isso, confira afirmações importantes em uma fonte."
+      "h": "079094d2983f",
+      "t": "O mesmo usuário descobriu que o mapa às vezes caía no lugar errado. **Uma segunda resposta pode repetir o mesmo erro**, mesmo quando vem de um modelo diferente."
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,16 +229,16 @@
       "t": "O Open WebUI consegue ler meus documentos?"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "d5e8066fd89f",
-      "t": "**Só a versão completa pode buscar nos seus arquivos.** A versão instalada pelo Get não inclui busca em documentos."
+      "h": "34b0b055f29b",
+      "t": "**A versão que você recebe pelo Agent-Native deixa de fora a busca em documentos.** A versão completa oferece esse recurso."
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0a4550e64bc4",
-      "t": "Na versão completa, você pode anexar um arquivo e fazer perguntas sobre ele ou reunir documentos que usa com frequência em uma coleção reutilizável e pesquisar neles. No nosso teste, uma imagem de telescópio anexada acima do prompt recebeu um rótulo de galeria e uma tabela. Settings também lista Import Chats e um gerenciador de arquivos para os arquivos enviados."
+      "h": "f4064fa85ffd",
+      "t": "Na versão completa, anexe um arquivo para perguntar sobre ele uma vez, ou agrupe os documentos que você usa com frequência em uma coleção que pode ser pesquisada entre conversas."
     },
     "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**O porém:** A busca pode não encontrar trechos em arquivos longos. Para enviar o documento inteiro, é preciso ativar Preload files, e todo o texto ainda precisa caber na memória do modelo."
+      "h": "b60c13011543",
+      "t": "**A busca pode deixar passar trechos em arquivos longos.** Enviar o documento inteiro exige ativar Pré-carregar arquivos, e o texto todo ainda precisa caber na memória do modelo."
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -385,8 +385,8 @@
       "t": ". Usuários também relatam compartilhar um servidor doméstico com contas da família e conectar ferramentas MCP para uma equipe."
     },
     "rev:open-webui:story:models-and-tools.b[2].t[0]": {
-      "h": "7d993993bb6a",
-      "t": "**A desvantagem:** hospedar por conta própria dá mais trabalho do que usar uma simples janela de chat. Usuários relataram desistir de downloads grandes do Docker e observar o uso de quase um gigabyte de memória, mesmo com todos os modelos hospedados em outro lugar. Além disso, o administrador de um servidor compartilhado pode conseguir ler as conversas de outros usuários."
+      "h": "d34d5b4d0dd2",
+      "t": "**O administrador de um servidor compartilhado pode conseguir ler as conversas de outros usuários.** Hospedar o serviço também consome recursos. Usuários relatam ter abandonado downloads grandes do Docker e visto quase um gigabyte de uso de memória mesmo com todos os modelos hospedados em outro lugar."
     },
     "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "f1f0d1078920",
@@ -661,8 +661,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**Vantagem:** As citações no texto levam ao trecho da fonte para você conferir as respostas."
+      "h": "b18f237bafd0",
+      "t": "Citações embutidas levam você de volta ao trecho por trás de uma resposta. Testamos um anexo de imagem, então não podemos julgar a precisão da busca em documentos."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -671,6 +671,26 @@
     "rev:open-webui:perf": {
       "h": "8e3ccacf37b7",
       "t": "A velocidade mede com que rapidez você pode usar o app. Ela não mede com que rapidez as respostas da IA chegam. Cronometramos a abertura do app até poder digitar, a abertura de um chat longo salvo e a troca para outro chat longo. Usamos as mesmas conversas sintéticas em um único Mac e pegamos o tempo do meio entre três execuções. O servidor local do Open WebUI já estava em execução quando iniciamos o Chrome. Iniciar o servidor também elevou o tempo mediano de abertura dele para 5.51 segundos."
+    },
+    "rev:open-webui:story:bring-chats.heading": {
+      "h": "052ac4b4189f",
+      "t": "O que vem do ChatGPT?"
+    },
+    "rev:open-webui:story:bring-chats.b[0].t[0]": {
+      "h": "609e7a39a5ce",
+      "t": "**Todas as dez conversas de exemplo mantiveram seus títulos, as duas mensagens e quem disse o quê.** As mensagens permaneceram em ordem. Fizemos os exemplos no formato de arquivo do ChatGPT e os importamos no Linux."
+    },
+    "rev:open-webui:story:bring-chats.b[1].t[0]": {
+      "h": "d1c2dcf4077c",
+      "t": "Descompacte a exportação do ChatGPT e escolha conversations.json em Configurações → Controles de dados → Importar conversas. Não testamos anexos nem a importação direta do ZIP."
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
+      "h": "7619bb439e0f",
+      "t": "A tela de Controles de dados do Open WebUI confirma que três conversas foram importadas"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
+      "h": "9c390b68ea2c",
+      "t": "uma importação separada de três conversas"
     }
   }
 }

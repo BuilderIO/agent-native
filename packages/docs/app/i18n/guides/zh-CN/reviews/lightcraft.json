@@ -201,12 +201,12 @@
       "t": "桌面应用文档说明支持导入预设（我们没有在桌面版测试），而这里提供的版本中预设选择器打不开。LightCraft 读取不了 Adobe 单独的颜色配置文件，所以依赖这类配置文件的预设可能看起来不同，或没有可见效果。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "LightCraft 适合挑选最佳照片吗？"
+      "h": "70a720a71b30",
+      "t": "我能比较相似照片之间的对焦吗？"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**可以，尤其适合比较对焦效果。** 在 Mac 版 LightCraft 中，两张照片会像在 Lightroom 中一样同步缩放，更容易发现失焦的照片。"
+      "h": "ce2607e0c16a",
+      "t": "**在 LightCraft for Mac 里，两张照片会同步缩放**，Lightroom 里也是这样。你可以把同一细节并排比较，看哪一张更清晰。"
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
@@ -241,8 +241,8 @@
       "t": "可以在 LightCraft 中只修整照片的一部分吗？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**不用压暗地面也能压暗天空。**红色叠加层显示渐变淡出的位置，下面的短片展示了线性渐变如何压暗海岸天空。\n\nSky 和 Subject 遵循简单规则，不使用 AI 模型，所以天空蒙版可能会溢出到附近的山丘或建筑（我们那张把部分山脉也包含进去了）。\n\nLightroom 可以选中一个人的头发或皮肤。在 LightCraft 中，你得手动刷过那些区域，这对整个拍摄过程来说会花不少时间。"
+      "h": "3a29d6beb192",
+      "t": "**你可以把天空调暗，而不让地面变暗。**红色覆盖层显示渐变淡出的位置，视频则展示了线性渐变如何加深海岸线的天空。\n\n天空和主体都遵循简单规则，不用 AI 模型，所以天空蒙版可能会溢到附近的山丘或建筑上（我们的就包含了部分山地）。\n\nLightroom 可以选中某个人的头发或皮肤。在 LightCraft 里，你得手动刷过这些区域，拍一整套照片下来要花不少时间。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -721,8 +721,8 @@
       "t": "LightCraft 中 RAW 编辑和导出的结果如何？"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**在同一张 RAW 照片上匹配 Lightroom 的滑杆，仍可能得到不同的外观。**对于一张石楠荒原的 Canon RAW 照片，在 Exposure、Highlights、Shadows 和 Vibrance 设置完全相同的情况下，Mac 版 LightCraft 生成的日出比 Lightroom 更冷、更平。"
+      "h": "815fdebe5400",
+      "t": "我们在同一张 Canon RAW 照片上校准了曝光、高光、阴影和鲜艳度。**LightCraft for Mac 拍出的日出比 Lightroom 更冷、更平。**"
     },
     "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
       "h": "f7b0968eb698",

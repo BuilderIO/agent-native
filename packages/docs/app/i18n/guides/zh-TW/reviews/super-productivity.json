@@ -145,12 +145,12 @@
       "t": "我們沒有實際移轉帳戶。可匯入項目的清單來自 Super Productivity 的指南。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "它能阻止你安排太多工作嗎？"
+      "h": "400d67bba585",
+      "t": "我能看出自己把一天排得太滿了嗎？"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**可以，只要您先預估工作時間。**如果八小時的工作日排了九小時的任務，就該把某件事移到明天。"
+      "h": "44dcf287fb60",
+      "t": "**只有有時間估計的任務才計入您這一天的總量。**如果清單加起來是九小時而您只有八小時，您就能看出要把多少移到明天。"
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "按小時計費時，它好用嗎？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**是的，這正是它勝過 Todoist 的地方。** 計時器是內建功能，因此任務和工時都集中在同一處。在網頁版應用程式中，我們的測試任務顯示已花 1m，預估為 30m，而 Working today 也顯示 1m。"
+      "h": "5839c15cd9cb",
+      "t": "**內建計時器會顯示您在每項任務上花了多少時間。**在網頁應用程式中，我們的測試任務顯示花費 1m、估計 30m，而「今日工作」也顯示 1m。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -309,12 +309,12 @@
       "t": "未測試"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "它處理專注時段、快捷鍵和議題追蹤工具的表現如何？"
+      "h": "75113b9a3418",
+      "t": "我能圍繞來自 Jira 或 GitHub 的議題來規劃一天嗎？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity 內建專注時段和議題追蹤工具連結，但快速輸入日期的彈性不如 Todoist。** 在設定中開啟 "
+      "h": "c97f5441741d",
+      "t": "**您可以把議題帶入任務清單，並在計時工作階段中逐一處理。**開啟"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +345,8 @@
       "t": "中的議題。使用者表示，可以將記錄的工時直接回報到 Jira，同時把資料留在自己的電腦上。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**缺點：** 跨裝置同步需要透過 Dropbox、WebDAV 或本機伺服器手動設定；有位使用者表示，透過 Nextcloud 同步檔案後就無法再編輯任務。另一位使用者則回報，在專注模式中將應用程式最小化時會當機。"
+      "h": "7be3d8b9b020",
+      "t": "跨裝置同步需要透過 Dropbox、WebDAV 或本機伺服器手動設定。一位使用者透過 Nextcloud 同步檔案後，遺失了編輯任務的能力。另一位使用者回報，在專注模式下縮小應用程式時會當機。"
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

@@ -165,12 +165,12 @@
       "t": "O T3 Code pode dar a cada tarefa uma cópia própria do projeto?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "22988d4b343c",
-      "t": "**Sim, mas você precisa pedir.** O Conductor cria automaticamente uma cópia para cada tarefa."
+      "h": "9f859d440d0a",
+      "t": "**Escolha Nova worktree para dar a uma tarefa a própria cópia.** O Conductor faz isso automaticamente."
     },
     "rev:t3:story:copies.b[1].t[0]": {
-      "h": "a14b874a6dee",
-      "t": "**O T3 Code começa na cópia que você já tem**, então dois agentes podem acabar alterando os mesmos arquivos. Antes de enviar a segunda tarefa, escolha New worktree abaixo da caixa de mensagem ou defina essa opção como padrão do projeto."
+      "h": "22e858933566",
+      "t": "**O checkout atual compartilha os arquivos que você já está editando.** Esse é o padrão, então dois agentes podem alterar os mesmos arquivos. Troque a configuração abaixo da caixa de mensagem antes de começar a segunda tarefa, ou defina Nova worktree como padrão do projeto."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "78e54a997079",
@@ -213,8 +213,8 @@
       "t": "É possível enviar uma solicitação para vários modelos?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "5f410d0f28cf",
-      "t": "**Sim. Em um projeto Git, escolha vários modelos com Shift-clique no seletor de modelos de uma nova conversa.** Cada modelo trabalha no mesmo comando em uma conversa própria e em uma cópia própria do projeto. Depois, você compara os resultados."
+      "h": "8dc809536d65",
+      "t": "**Cada modelo recebe o mesmo prompt e uma cópia separada do projeto.** Em um projeto Git, inicie uma thread e clique com Shift em vários modelos no seletor. As respostas deles chegam em threads separadas para você comparar."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",

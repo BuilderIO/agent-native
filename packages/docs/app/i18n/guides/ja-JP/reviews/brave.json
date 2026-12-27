@@ -197,28 +197,28 @@
       "t": "Brave は Google の代わりに独自の非公開同期コードを使います。タブやパスワードを共有するには、スマートフォンにも Brave をインストールしてください。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "Chrome からすべて引き継げますか？"
+      "h": "2598e25371a5",
+      "t": "Chrome から何が引き継がれますか？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**ブックマークと拡張機能を移行できます。** Brave によると、Chrome のブックマークをインポートでき、Chrome ウェブストアから拡張機能をインストールできます。"
+      "h": "d149657d8875",
+      "t": "**Brave は Chrome のブックマークを取り込めると述べています。** Chrome ウェブストアから拡張機能をインストールできます。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**Google アカウントでは、2つのブラウザーを同期できません。** スマートフォンとタブやパスワードを共有するには、そちらにも Brave をインストールし、専用の同期コードでデバイスをリンクします。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "試している間も Chrome を使い続けられます。まずは毎日使うサイトをいくつか開き、ログインできることとパスワードマネージャーが動作することを確認してください。"
+      "h": "d1510f73f375",
+      "t": "切り替え中は Chrome を Brave と並べてインストールしたままにできます。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "設定なしで広告をブロックできますか？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**追加でインストールするものはありません。** Brave によると、Shields はサードパーティの広告とトラッカーを初期設定でブロックします。アドレスバーのライオンをクリックすると、表示中のページでブロックされた内容を確認できます。"
+      "h": "bbb4a5d0b4ef",
+      "t": "**追加でインストールするものはありません。** Brave によれば、Shields が初期設定でサードパーティの広告とトラッカーをブロックします。サンプルページ2つでは、アドレスバーにあるライオンのアイコンが Harbor Ferries では5件ブロックしたと報告し、Larkhollow Journal では0件でした。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

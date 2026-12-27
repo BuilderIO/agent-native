@@ -213,8 +213,8 @@
       "t": "SoundCraft peut-il faire baisser la musique sous une voix ?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**Oui, et vous pouvez voir tous les fondus de l’émission en même temps.** Le volume de la musique est représenté par une ligne. Déplacez un point sur cette ligne pour modifier le fondu.\n\n**Désélectionnez tous les clips avant d’exporter l’émission entière.** Si un clip est encore sélectionné, SoundCraft n’exporte que celui-ci."
+      "h": "d5a7e987e56e",
+      "t": "**Vous dessinez le fondu sur la piste musicale.** Abaissez la ligne de volume à l’entrée de la voix et remontez-la après le dernier mot. Déplacer un point décale le fondu.\n\n**Effacez votre sélection avant d’exporter toute l’émission.** Si un clip est encore sélectionné, SoundCraft n’exporte que ce clip."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "SoundCraft peut-il régler le volume sonore d’un podcast ?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**Oui, même si la sonie n'apparaît qu'après l'export.** Placez le maximiseur sur la piste master et abaissez son seuil pour augmenter le niveau.\n\nComme il n'y a aucune mesure de sonie en direct pendant le mixage, atteindre une cible demande un premier export, puis un ajustement si nécessaire."
+      "h": "e38ea0d8a544",
+      "t": "**Nous avons porté notre mix podcast de −21,5 à −16 LUFS.** Abaisser le seuil du maximiseur sur la piste master augmente le niveau.\n\nSoundCraft n’affiche la mesure de loudness qu’après l’export : chaque réglage demande donc un nouvel export pour être vérifié."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "SoundCraft peut-il gérer un enregistrement long ?"
+      "h": "4223a29c5efe",
+      "t": "Pourquoi la fin d’un long enregistrement a-t-elle disparu ?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**Oui, si la session correspond à la fréquence d'échantillonnage de l'enregistrement.** Lorsque les fréquences ne correspondent pas, la fin peut disparaître sans avertissement : notre enregistrement de près de deux heures a perdu ses 22 dernières minutes dans la session 48 kHz ci-dessous.\n\nRégler la session sur la fréquence de 44.1 kHz de l'enregistrement avant l'importation a permis d'importer l'enregistrement complet."
+      "h": "7600af8c2346",
+      "t": "**Un écart de fréquence d’échantillonnage nous a coûté les 22 dernières minutes.** SoundCraft n’a émis aucun avertissement lorsque nous avons importé un enregistrement d’environ deux heures en 44,1 kHz dans une session en 48 kHz.\n\nRégler la session sur la fréquence de l’enregistrement, 44,1 kHz, avant l’import a permis de récupérer l’enregistrement complet."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

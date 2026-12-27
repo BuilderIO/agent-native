@@ -209,8 +209,8 @@
       "t": "Der DBML-Exportcode von drawDB enthält Notizen an Tabellen und Spalten, lässt Bereiche und Haftnotizen jedoch aus. **Speichern Sie eine drawDB-Projektdatei**, um auch diese zu behalten."
     },
     "rev:drawdb:story:type-or-click.heading": {
-      "h": "234429b09a68",
-      "t": "Lässt sich drawDB leichter mit der Maus oder mit Code bedienen?"
+      "h": "314c485dc02a",
+      "t": "Kann ich ein Diagramm erstellen, indem ich die Tabellendefinitionen tippe?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
       "h": "994e528009cb",
@@ -225,8 +225,8 @@
       "t": "Behält drawDB meine Datenbankstruktur bei?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "6b337008839d",
-      "t": "**SQL-Importe können Ansichten ohne Warnung entfernen.** Die Tabellen können durchkommen, während die Ansicht, eine gespeicherte Abfrage, fehlt (wie bei unserer PostgreSQL-Datei; ein SQLite-Nutzer berichtete dasselbe Problem)."
+      "h": "ecb5aa69fbee",
+      "t": "**SQL-Importe können Ansichten ohne Warnung fallen lassen.** Unsere PostgreSQL-Datei brachte die Tabellen mit, verlor aber eine Ansicht, eine gespeicherte Abfrage, die sie verwendet. Ein SQLite-Nutzer berichtete über dasselbe Problem."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "dec27a92c91f",
@@ -249,12 +249,12 @@
       "t": "Kann ich den importierten Standardwerten für Spalten vertrauen?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "5031f1fad721",
-      "t": "**Selbst ein Import, der sich öffnet, kann den Standardwert einer Spalte verlieren.** Ein Standardwert als leerer String kann verloren gehen, während ein Text-Standardwert überlebt."
+      "h": "fe599b1f72cb",
+      "t": "**drawDB kann einen Standardwert mit leerer Zeichenfolge beim Import fallen lassen.** In unserer Beispieltabelle books kam das Feld Standard für die Spalte note leer zurück. Ein Standardwert mit Text blieb erhalten."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "6233c7b4cb60",
-      "t": "Bewahren Sie das ursprüngliche DBML neben dem importierten Diagramm auf. Vergleichen Sie die Standardwerte, bevor Sie SQL erzeugen."
+      "h": "ae0869feeabd",
+      "t": "Ein leeres Feld sieht harmlos aus, aber der Unterschied ist wichtig. Eine leere Zeichenfolge gibt neuen Zeilen einen Wert für diese Spalte, selbst wenn Sie ihn weglassen."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",

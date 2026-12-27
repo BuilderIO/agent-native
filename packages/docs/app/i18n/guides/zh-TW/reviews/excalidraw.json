@@ -189,16 +189,16 @@
       "t": "能把書面計畫轉成可編輯的圖表嗎？"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**可以，適用於簡單的 Mermaid 流程圖。**在這份活動計畫中，您可以移動並重新命名預訂場地的步驟，不必重畫箭頭。"
+      "h": "9a26943baec5",
+      "t": "**Excalidraw 能把簡單的 Mermaid 流程圖轉成可編輯的圖形。**當我們移動「Request access」方框時，「No」箭頭會跟著移動。"
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "要用於簡報時，您可以直接在畫布上完成圖表。若圖表要放在文件中，請保留 Mermaid 文字作為主要版本。"
+      "h": "9f55d946fd0e",
+      "t": "簡報時，您可以直接在畫布上完成圖表。如果您的團隊在文件中保留圖表，請先在那裡編輯 Mermaid 文字。"
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "如果你改了計畫，請更新那段文字並重新轉換，因為畫布上的編輯不會回流到 Mermaid 原始文字（在 Excalidraw 轉換函式庫中修改標籤後，我們的原始文字沒有改變）。"
+      "h": "3121853408aa",
+      "t": "畫布上的修改不會更新 Mermaid 原始碼。當我們在 Excalidraw 的轉換函式庫中變更標籤時，原始文字保持不變。"
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +225,8 @@
       "t": "**草圖能邀請大家對尚未完成的設計提供回饋。** 一位 Excalidraw 使用者表示，這種風格「讓人一看就知道設計還很粗略，並非施工藍圖」。"
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "要交付定稿時，您可以把線條拉直，並選擇簡單的字型。標籤內無法只把單一字詞設為粗體，因此如果截止日期需要醒目呈現，可以為它單獨畫一個方框。"
+      "h": "a63f1aed9e9d",
+      "t": "在這裡，第一個要問客戶的問題是誰應該處理中斷事件。最終交付時，您可以把線條拉直並選擇樸素的字型。您無法在標籤中讓單一字詞加粗，所以如果截止日期需要突顯，請給它一個獨立方框。"
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +241,12 @@
       "t": "。"
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "重新排列流程圖有多簡單？"
+      "h": "d1d0ead5cbb1",
+      "t": "移動步驟時，箭頭會保持連接嗎？"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**在流程圖中移動一個步驟，不必重新連接箭頭。** 如果團隊也需要在白板上追蹤後續任務，Miro 會更合適。"
+      "h": "2ce3f5429059",
+      "t": "把 Triage 方框往上移，**兩支箭頭都會跟著它走。**連到 File report 和 Ship fix 的連結保持完整。如果團隊也需要在畫板上追蹤後續任務，Miro 會更合適。"
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -551,6 +551,14 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "在 Excalidraw 中將 Triage 方塊往上拖曳後的三步驟錯誤分類流程圖，從 File report 和到 Ship fix 的箭頭仍保持連接"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "支援工單在中斷期間會送給值班工程師，否則會送到支援佇列。兩條路徑最後都會回覆客戶。"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "在中斷期間回答支援工單的人"
     }
   }
 }

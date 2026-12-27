@@ -189,8 +189,8 @@
       "t": "Você pode ouvir o que está prestes a ser removido e perceber se a ferramenta está cortando parte da voz de alguém."
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "7394e107a6a3",
-      "t": "A janela Redução de ruído do Audacity, com um botão para aprender o ruído e controles deslizantes para ajustar quanto remover"
+      "h": "0a003a0c33b7",
+      "t": "Selecionando uma amostra curta de ruído de fundo e abrindo a Redução de Ruído no Audacity"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Dá para mixar uma voz com música no Audacity?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**Sim, com uma faixa para a voz e uma para cada trecho de música.** No episódio mostrado em “How does Audacity feel next to Adobe Audition?”, o narrador, o tema, o fundo e a música de encerramento têm cada um uma cor."
+      "h": "4fb50cf8d305",
+      "t": "Nosso podcast tem quatro trilhas codificadas por cor. O narrador, a abertura, a música de fundo e o encerramento cada um têm seu próprio controle de volume."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Você pode baixar o volume da música sob a voz diretamente no clipe** e aumentá-lo de novo quando a fala terminar."
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**Não há janela de mixer**, então você define o volume e os efeitos uma faixa de cada vez. Isso é bom para uma entrevista. Para um programa com vinte faixas, o Audition é mais fácil de gerenciar."
+      "h": "a0836f6477b9",
+      "t": "Não há janela de mixer, então você define volume e efeitos uma trilha por vez. Isso funciona bem para uma entrevista. Para um programa com vinte trilhas, o Audition é mais fácil de gerenciar."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "Dá para remover um bipe sem cortar as palavras ao redor?"
+      "h": "006c1ef7bb7c",
+      "t": "Você consegue remover um bip que se sobrepõe à fala?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -461,28 +461,16 @@
       "t": "Kevin MacLeod"
     },
     "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction em execução no Audacity 4.0.2 em áudio de bancada sintético com uma seleção de perfil apenas de ruído."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "Áudio de bancada sintético. Pausas cortadas; reprodução mais rápida que o tempo real."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction em execução no Audacity 4.0.2 em áudio de bancada sintético com uma seleção de perfil apenas de ruído."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Áudio de bancada sintético. Pausas cortadas; reprodução mais rápida que o tempo real."
+      "h": "1d5e76ae26a5",
+      "t": "Controles de Redução de Ruído do Audacity para aprender um perfil de ruído e ajustar a intensidade do efeito"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Você pode censurar uma palavra com bleep no Audacity?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**Sim. Selecione a palavra e escolha Generate > Tone.** O tom preenche exatamente a parte que você selecionou, então o resto da frase fica onde estava."
+      "h": "451a5079b4af",
+      "t": "Selecione a palavra e escolha Generate > Tone. **O bip substitui a palavra sem deslocar o restante da frase.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
       "h": "c85c0c86a36e",

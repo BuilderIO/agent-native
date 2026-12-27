@@ -225,12 +225,12 @@
       "t": "Desdobrar uma peça dobrada pode exportar um DXF plano com seus recortes intactos (o nosso manteve todos os cinco), embora não tenhamos dobrado uma peça física para verificar a tolerância de dobra."
     },
     "rev:freecad:story:resize-a-part.heading": {
-      "h": "2f179b8c53ff",
-      "t": "É fácil revisar uma peça?"
+      "h": "425e8ddafd5c",
+      "t": "Consigo redimensionar uma peça sem redesenhar os furos?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "93ae98a03722",
-      "t": "**O FreeCAD funciona bem para famílias de peças construídas a partir do mesmo esboço.** Vincule uma dimensão a uma planilha e você pode mudar tamanhos sem redesenhar os furos.\n\nMudar qual célula da planilha controla a espessura de uma peça pode redimensionar o corpo mantendo rebaixos e furos passantes alinhados.\n\nSe a próxima revisão depender de um esboço do SOLIDWORKS, guarde o original. Não conseguimos abrir as peças nativas que experimentamos, e não verificamos se esboços ou acoplamentos de conjunto são transferidos."
+      "h": "ba988eecc42c",
+      "t": "**Um esboço pode comandar uma família inteira de peças.** Vincule suas dimensões a células de planilha e mude os valores ali.\n\nMudar qual célula da planilha controla a espessura de uma peça pode redimensionar o corpo mantendo reentrâncias e furos passantes alinhados.\n\nSe a próxima revisão depender de um esboço do SOLIDWORKS, guarde o original. Não conseguimos abrir as peças nativas que tentamos, e não verificamos se esboços ou acoplamentos de montagem são transferidos."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",

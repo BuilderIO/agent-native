@@ -301,8 +301,8 @@
       "t": "O FilmCraft consegue corrigir a cor de uma tomada sem plug-ins?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**Para correções básicas, sim.** Os osciloscópios ficam ao lado do plano, como no Premiere, para você acompanhar os realces enquanto ajusta a imagem.\n\nHá rodas separadas para sombras, tons médios e realces, embora só tenhamos analisado os osciloscópios.\n\n**Um visual que dependa de um plug-in OpenFX precisa ser recriado**, porque o FilmCraft não consegue carregar esse tipo de plug-in."
+      "h": "d71dac8fdcc0",
+      "t": "Como no Premiere, os escopos ficam ao lado da tomada para você acompanhar os realces enquanto ajusta a imagem.\n\nHá rodas separadas para sombras, meios-tons e realces, embora só tenhamos olhado para os escopos.\n\n**Um visual que depende de um plug-in OpenFX precisa ser reconstruído**, porque o FilmCraft não consegue carregá-lo."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "O FilmCraft tem um mixer de áudio completo?"
+      "h": "75675e029b4b",
+      "t": "Consigo baixar a música quando alguém começa a falar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**Sim, e vai parecer familiar para quem usa o Premiere.** Você pode baixar a música sob uma voz enquanto ela toca, e depois ajustar os movimentos do fader na linha do tempo. Não gravamos uma mixagem nós mesmos.\n\n**Plug-ins de áudio ficam de fora.** O FilmCraft não consegue carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser reconstruída."
+      "h": "6750526c4ff5",
+      "t": "Como no Premiere, **você pode baixar a música durante a reprodução e editar os movimentos do fader na linha do tempo.** Não gravamos uma mixagem por conta própria.\n\n**Plug-ins de áudio ficam de fora.** O FilmCraft não consegue carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser reconstruída."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

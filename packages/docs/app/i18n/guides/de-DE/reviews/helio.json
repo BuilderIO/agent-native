@@ -161,8 +161,8 @@
       "t": "Kann Helio mir helfen, in einer Tonleiter zu schreiben, die ich nicht kenne?"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**Ja. Helio hebt die Zeilen hervor, die zu Ihrer Tonleiter gehören**, damit Sie leichter erkennen, wenn eine Note nicht passt.\n\nEine Melodie kann zwischendurch die Tonleiter wechseln. Dann ändern sich auch die helleren Zeilen. Der Custom scale-Mod fügt Studio Blues hinzu, eine Tonleiter, die Sie selbst bearbeiten können. Im Clip wechselt Morning Tune von C Ionian zu C Phrygian, wenn C Phrygian gewählt und Apply gedrückt wird, sodass ein anderer Satz von Zeilen aufleuchtet. Mit Undo kommt C Ionian dann zurück. Diese eingebaute Änderung ist getrennt von Studio Blues, der weiterhin daneben steht.\n\nHören Sie sich die Passage nach dem Ändern der Tonleiter noch einmal an, denn einige Noten können sich verschieben."
+      "h": "f7a6c41cedd5",
+      "t": "**Helio hebt die Zeilen deiner Tonleiter hervor.** Eine Note auf einer dunkleren Zeile fällt sofort auf.\n\nDie hervorgehobenen Zeilen folgen Tonleiter-Wechseln innerhalb einer Melodie. Wenn Morning Tune von C Ionian zu C Phrygian wechselt, werden andere Zeilen hervorgehoben, und Undo schaltet zurück.\n\nHelio übernimmt diese Tonleitern selbst. Die Custom scale-Mod fügt Studio Blues hinzu, die hier gezeigte bearbeitbare Tonleiter.\n\nDas Ändern der Tonleiter kann auch Noten verschieben, sodass dieselbe Passage anders klingen kann."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Kann Helio Akkorde in Arpeggios umwandeln?"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**Ja, aber der Einstieg ist mit Ableton Live einfacher.** Der Arpeggiator ist in Live bereits enthalten.\n\nIn Helio brauchen Sie zuerst ein Muster. Sie können es aus eigenen Noten erstellen oder über unseren Arpeggio patterns-Mod laden. Hier werden fünf Muster zur Auswahl angezeigt. Ihr Akkord braucht mindestens drei Noten. Mit Rückgängig können Sie ihn wiederherstellen."
+      "h": "c9c63aed6a9a",
+      "t": "**Helio braucht ein Muster, bevor es einen Akkord in einzelne Noten zerlegen kann.** Ableton Live kommt mit einem sofort einsatzbereiten Arpeggiator.\n\nErstelle ein Muster aus deinen eigenen Noten oder wähle eines der fünf in der Mod Arpeggio patterns. Dein Akkord braucht mindestens drei Noten, und Rückgängig bringt ihn zurück."
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",

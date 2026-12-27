@@ -381,12 +381,12 @@
       "t": "Posso pesquisar várias contas Gmail ao mesmo tempo?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Sim. A busca em várias contas é o principal fluxo de trabalho que o app web do Gmail não oferece para você.** Conecte mais de uma conta do Gmail e uma única caixa de entrada mostrará as conversas delas juntas, em vez de obrigar você a trocar de guias.\n\nUma única busca abrange todas as contas conectadas com os termos de busca conhecidos do Gmail, como from: e is:unread. O projeto Mail documenta isso, e testamos a busca com apenas uma conta."
+      "h": "9f2c83736297",
+      "t": "Segundo o projeto Mail, **uma pesquisa cobre todas as suas contas Gmail conectadas.** As conversas dessas contas aparecem na mesma caixa de entrada.\n\nVocê pode usar filtros familiares do Gmail, como from: e is:unread. Testamos a pesquisa com apenas uma conta."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Como funcionam a leitura, a resposta e o encerramento de conversas?"
+      "h": "fc40a42d19cd",
+      "t": "Posso limpar minha caixa de entrada sem usar o mouse?"
     },
     "rev:mail:story:keyboard-triage.body": {
       "h": "579fd02ee538",
@@ -397,8 +397,8 @@
       "t": "Uma conversa sintética aberta no Agent-Native Mail com um rascunho de resposta, controles Send later e Remind me, dicas de teclado na parte inferior, e o mod opcional Unanswered questions sinalizando uma pergunta sem resposta"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Posso dividir minha caixa de entrada, automatizar a organização ou ler ao lado da lista?"
+      "h": "3a2a46e82433",
+      "t": "Como organizo os e-mails recebidos em abas?"
     },
     "rev:mail:story:splits-and-rules.body": {
       "h": "23a4fb4471a5",

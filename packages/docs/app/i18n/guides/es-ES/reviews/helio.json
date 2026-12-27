@@ -161,8 +161,8 @@
       "t": "¿Puede Helio ayudarme a escribir en una escala que no conozco?"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**Sí. Helio resalta las filas que pertenecen a su escala**, así es más fácil detectar una nota que no encaja.\n\nUna melodía puede cambiar de escala a mitad del fragmento, y las filas más claras cambian con ella. El mod Custom scale añade Studio Blues, una escala que puede editar usted mismo. En el clip, Morning Tune pasa de C Ionian a C Phrygian cuando se elige C Phrygian y se pulsa Apply, por lo que se ilumina un grupo distinto de filas. Undo devuelve entonces C Ionian. Ese cambio integrado es independiente del Studio Blues que sigue a su lado.\n\nVuelva a escuchar el fragmento después de cambiar la escala, porque algunas notas pueden moverse."
+      "h": "f7a6c41cedd5",
+      "t": "**Helio ilumina las filas de tu escala.** Una nota en una fila más oscura destaca al momento.\n\nLas filas resaltadas siguen los cambios de escala dentro de una melodía. Cambiar Morning Tune de C Ionian a C Phrygian ilumina otro conjunto de filas, y Undo vuelve atrás.\n\nHelio gestiona esas escalas por su cuenta. El mod Custom scale añade Studio Blues, la escala editable que se muestra aquí.\n\nCambiar la escala también puede desplazar notas, así que el mismo pasaje puede sonar distinto."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "¿Puede Helio convertir acordes en arpegios?"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**Sí, pero Ableton Live es más fácil para empezar.** El arpegiador de Live viene incluido en la app.\n\nHelio necesita primero un patrón, que puede crear con sus propias notas o conseguir con nuestro mod Arpeggio patterns, que aquí aparece con cinco opciones. Su acorde necesita al menos tres notas, y con deshacer lo recupera."
+      "h": "c9c63aed6a9a",
+      "t": "**Helio necesita un patrón antes de poder dividir un acorde en notas individuales.** Ableton Live incluye un arpegiador listo para usar.\n\nCrea un patrón con tus propias notas o elige uno de los cinco del mod Arpeggio patterns. Tu acorde necesita al menos tres notas, y deshacer lo recupera."
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",

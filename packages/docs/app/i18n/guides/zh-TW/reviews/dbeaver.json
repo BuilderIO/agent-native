@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver 能應付日常查詢嗎？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver 如何處理大型查詢結果？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**您不必離開 SQL 編輯器，就能查看查詢結果。**DBeaver 可以在您輸入時建議資料表和欄位名稱。\n\n**載入前先篩選大量查詢結果。**我們調高資料列上限時，DBeaver 在 PostgreSQL 和 SQLite 上都暫停了一下，之後自行恢復。"
+      "h": "3906a8dc4984",
+      "t": "**您不必離開 SQL 編輯器就能讀取結果。**DBeaver 可以在您輸入時提示表格和欄位名稱。\n\n**結果越大，編輯器頓得越久。**我們調高列數上限後，DBeaver 在 PostgreSQL 和 SQLite 上都卡住了，之後才自行恢復。先過濾查詢可以減少它需要載入的資料量。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

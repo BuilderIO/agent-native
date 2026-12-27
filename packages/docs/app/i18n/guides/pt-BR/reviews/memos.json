@@ -365,12 +365,12 @@
       "t": "Ainda não é possível testar"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "O Memos funciona bem no Windows, Linux e celulares?"
+      "h": "9c9c592614d2",
+      "t": "Posso abrir as mesmas notas no telefone e no computador?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**Sim, ele funciona em qualquer navegador no Windows, Linux, Mac ou celular, desde que o dispositivo consiga acessar seu servidor.** O Apple Notes não tem aplicativo para Windows ou Linux e depende do iCloud.com no navegador."
+      "h": "c6f4f593ba35",
+      "t": "**A edição do Agent-Native mantém suas notas em um único Mac.** Se você executar seu próprio servidor Memos, pode abrir suas notas em um navegador em qualquer telefone ou computador que consiga acessá-lo."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " para acessar as notas offline no celular, ou acessam o servidor por uma VPN privada, como Tailscale ou WireGuard."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**O porém:** o Memos não salva as edições automaticamente, então você pode perder alterações se esquecer de salvar. Além disso, rolar por anos de notas em um único feed pode ser lento. A versão do Agent-Native mantém todas as notas em um único arquivo SQLite local em um Mac, sem servidor de rede."
+      "h": "74fcc1b36800",
+      "t": "O Memos não salva edições automaticamente, então você pode perder alterações se esquecer de salvar. Rolar por anos de notas em um único feed também pode parecer lento."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",

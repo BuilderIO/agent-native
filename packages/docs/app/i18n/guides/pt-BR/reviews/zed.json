@@ -173,12 +173,12 @@
       "t": "Cursor com uma lista de agentes à esquerda, um resumo do trabalho concluído e os arquivos alterados à direita"
     },
     "rev:zed:story:agents.b[3].t[0]": {
-      "h": "817a2b793105",
-      "t": "Não cancele nada ainda. **Um agente pode se comportar no Zed de um jeito diferente do que no próprio aplicativo.** Uma pessoa usou o Codex no Zed, mas preferiu o Claude no próprio aplicativo."
+      "h": "317e50d62564",
+      "t": "**Um agente pode se comportar de modo diferente dentro do Zed.** Uma pessoa usava o Codex no Zed, mas preferia o Claude no próprio app dele."
     },
     "rev:zed:story:agents.b[4].t[0]": {
-      "h": "98eac967a745",
-      "t": "Ainda não conectamos esses agentes por conta própria, então experimente primeiro com o trabalho que você costuma fazer."
+      "h": "d395d781d3ae",
+      "t": "Não conectamos esses agentes nós mesmos."
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -217,8 +217,8 @@
       "t": "."
     },
     "rev:zed:story:changes.heading": {
-      "h": "2a222a935d60",
-      "t": "O Zed é bom para revisar alterações?"
+      "h": "86fff1f19199",
+      "t": "Quão fácil é revisar mudanças em vários arquivos?"
     },
     "rev:zed:story:changes.b[0].t[0]": {
       "h": "8763bd1442ca",
@@ -237,8 +237,8 @@
       "t": "Essa página pode ficar cansativa quando um agente altera muitos arquivos. Um desenvolvedor achou difícil acompanhar, e outra pessoa, que gosta do Zed, ainda prefere o VS Code para conferir alterações feitas por IA."
     },
     "rev:zed:story:changes.b[3].t[0]": {
-      "h": "55180eaca210",
-      "t": "**Se você passa a maior parte do dia nisso, experimente uma alteração grande nos dois antes de trocar.**"
+      "h": "5d46661e18a4",
+      "t": "**O Zed mantém toda a revisão junta.** O VS Code permite que você se concentre em um arquivo por vez."
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,8 +305,8 @@
       "t": "CC BY 3.0 US"
     },
     "rev:zed:story:conflicts.heading": {
-      "h": "5822980c6c8b",
-      "t": "O Zed dá conta de resolver conflitos de merge?"
+      "h": "4c43a47351c2",
+      "t": "Posso combinar duas versões de uma linha em conflito?"
     },
     "rev:zed:story:conflicts.b[0].t[0]": {
       "h": "4dd1d2cc0641",

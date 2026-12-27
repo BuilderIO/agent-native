@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "Kann DBeaver alltägliche Abfragen bewältigen?"
+      "h": "f8c2a984fc89",
+      "t": "Wie geht DBeaver mit großen Abfrageergebnissen um?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen.** DBeaver kann während der Eingabe Tabellen- und Spaltennamen vorschlagen.\n\n**Filtern Sie große Ergebnisse, bevor Sie sie laden.** Als wir das Zeilenlimit erhöhten, pausierte DBeaver sowohl bei PostgreSQL als auch bei SQLite und lief anschließend von selbst weiter."
+      "h": "3906a8dc4984",
+      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen.** DBeaver kann beim Tippen Tabellennamen und Spaltennamen vorschlagen.\n\n**Größere Ergebnisse ließen den Editor stocken.** Als wir das Zeilenlimit erhöhten, hing DBeaver sowohl bei PostgreSQL als auch bei SQLite, erholte sich dann aber von selbst. Wenn Sie die Abfrage zuerst filtern, muss er weniger laden."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

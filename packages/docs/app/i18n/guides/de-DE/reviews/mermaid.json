@@ -221,20 +221,20 @@
       "t": "Fügen Sie einen Schritt hinzu, ohne die späteren Nachrichten von Hand verschieben zu müssen. Sie können die Schritte nummerieren, Notizen hinzufügen oder zwei mögliche Ergebnisse jeweils mit einer kurzen Textzeile anzeigen."
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Kann Mermaid ein übersichtliches Flussdiagramm erstellen?"
+      "h": "4299d7fd8b1b",
+      "t": "Was passiert, wenn ein Team einen Schritt zu einem Flussdiagramm hinzufügt?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**Separate Bahnen für jedes Team zeigen klar, wer bei jeder Entscheidung übernimmt.** Lucidchart gibt Ihnen mehr Kontrolle, wenn Sie jedes Kästchen selbst positionieren möchten."
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid ordnet die Felder beim Bearbeiten des Textes neu an.** In diesem Plan für Flugverspätungen zeigen getrennte Spuren, was bei jeder Entscheidung mit Betrieb, Besatzung und Passagieren geschieht."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Der Plan für den verspäteten Flug in Mermaid Live Editor, mit dem Text links und je einer Spur für Betrieb, Crew und Passagiere rechts"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "Fügen Sie einen Schritt hinzu, und Mermaid schafft Platz dafür."
+      "h": "d41a706dd1fc",
+      "t": "Lucidchart gibt Ihnen mehr Kontrolle, wenn Sie jedes Feld selbst positionieren müssen."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用外掛程式也能調整鏡頭色彩嗎？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**基本校正的話，可以。**示波器會像在 Premiere 裡一樣顯示在鏡頭旁，讓你調整畫面時能留意亮部。\n\n陰影、中間調和亮部各有獨立色輪，不過我們目前只看過示波器。\n\n**如果某種影像風格仰賴 OpenFX 外掛，就需要重新製作**，因為 FilmCraft 無法載入這類外掛。"
+      "h": "d71dac8fdcc0",
+      "t": "和 Premiere 一樣，示波器會放在鏡頭旁，讓你在調整畫面時同時看著高光。\n\n陰影、中間調和高光有各自獨立的色輪，不過我們只看了示波器。\n\n**依賴 OpenFX 外掛的外觀需要重建**，因為 FilmCraft 無法載入這類外掛。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "FilmCraft 有完整的混音器嗎？"
+      "h": "75675e029b4b",
+      "t": "我能在某人開始說話時降低音樂嗎？"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**可以，而且操作會讓你覺得跟 Premiere 很像。**播放時你可以把人聲下的音樂降低，然後在時間軸上修正推桿移動。我們沒有自己錄製混音。\n\n**音訊外掛留在了身後。**FilmCraft 無法載入 VST3 或 Audio Units，所以仰賴它們的混音需要重建。"
+      "h": "6750526c4ff5",
+      "t": "和 Premiere 一樣，**你可以在播放時降低音樂，並在時間軸上編輯推桿的變化。** 我們自己尚未錄製混音。\n\n**音訊外掛無法沿用。** FilmCraft 無法載入 VST3 或 Audio Units，因此依賴這些外掛的混音需要重建。"
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",

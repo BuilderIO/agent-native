@@ -157,12 +157,12 @@
       "t": "**JPEG kann keinen transparenten Hintergrund behalten.** Wenn Sie Reduce palette aktivieren, werden Farben reduziert, und weiche Kanten können streifig wirken."
     },
     "rev:squoosh:story:quality.heading": {
-      "h": "1e5ec8d296b9",
-      "t": "Wie viele Details bleiben erhalten?"
+      "h": "ab6784cb875c",
+      "t": "Wie klein kann ein JPEG werden, bevor es blockig aussieht?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "e7f9ae2a0302",
-      "t": "**Hören Sie auf, wenn feine Kanten unscharf werden.** Beim Leuchtturmfoto wurde die Datei durch Senken der JPEG-Qualität von 75 auf 11 von 374 kB auf 48.8 kB verkleinert, aber das Bild wurde blockig."
+      "h": "78e74bcb1411",
+      "t": "**Bei Qualität 11 fiel das Leuchtturmfoto unter 50 kB und die Kanten brachen auf.** Das Herunterstellen des JPEG-Reglers von 75 auf 11 verkleinerte die Datei von 374 kB auf 48.8 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",

@@ -169,12 +169,12 @@
       "t": "Bei den meisten Fehlern ging es um Farben oder Schattierungen. Eine Zeichnung sah schon vor der Bearbeitung falsch aus."
     },
     "rev:svgedit:story:recolor-icon.heading": {
-      "h": "9470431e392e",
-      "t": "Kann SVG-Edit ein Icon umfärben?"
+      "h": "e9098bdda753",
+      "t": "Kann ich nur einen Teil eines Symbols neu einfärben?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "6b2f9121d7ba",
-      "t": "**Ja, und für eine schnelle Farbänderung ist es eine gute Wahl.** Öffnen Sie die SVG-Datei direkt, statt sie zu importieren, damit die einzelnen Elemente auswählbar bleiben. Klicken Sie dann auf eine Form und wählen Sie eine Farbe aus der Leiste.\n\nWenn Sie in Agent-Native dieselbe Volltonfarbe in einem ganzen Symbol ändern möchten, wählt der optionale Mod „Select matching paint“ alle nicht gesperrten Formen mit genau dieser Füll- oder Konturfarbe aus."
+      "h": "b9d0d8559854",
+      "t": "**Öffnen Sie das SVG direkt, damit seine Teile auswählbar bleiben.** Hier können Sie nur das vordere Zelt auswählen und eine Farbe aus der Leiste darunter wählen. Beim Importieren der Zeichnung kann es passieren, dass Sie das Zelt nicht mehr einzeln auswählen können.\n\nWenn Sie dieselbe Volltonfarbe in einem ganzen Symbol in Agent-Native aktualisieren müssen, wählt die optionale Mod Select matching paint jede entsperrte Form mit genau dieser Füllung oder Kontur aus."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -357,16 +357,16 @@
       "t": "Im Bugtracker von SVG-Edit berichten Nutzer außerdem, dass importierte Grafiken brechen oder Kontrollpunkte nach dem Aufheben driften, und Kurvengriffe sich beim Zoomen unter Linux verschieben."
     },
     "rev:svgedit:story:limits-and-print.heading": {
-      "h": "881b3d3da2dd",
-      "t": "Wo liegen die Grenzen von SVG-Edit bei Logos und Drucksachen?"
+      "h": "9fce867b781a",
+      "t": "Kann ich ein Logo als Vektor-PDF an eine Druckerei senden?"
     },
     "rev:svgedit:story:limits-and-print.b[0].t[0]": {
-      "h": "9568412624c1",
-      "t": "**Verwenden Sie SVG-Edit für einzelne Korrekturen auf einer Web-Zeichenfläche, nicht für komplette Marken- oder Druckaufträge.** Formen lassen sich nicht kombinieren oder voneinander abziehen, Fotos nicht in Vektoren umwandeln, Textstile nicht wiederverwenden und mehrere Zeichenflächen nicht in einer Datei verwalten."
+      "h": "36a960848770",
+      "t": "**SVG-Edit verwandelt die Grafik beim Exportieren eines PDF in Pixel.** Eine Druckerei kann diese Formen nicht als Vektoren bearbeiten."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "b79bdb85acca",
-      "t": "Beim PDF-Export wird ein flaches Pixelbild eingebettet statt bearbeitbarer Vektoren. Außerdem fehlen PDF/X und eine Vorschau der Farbseparation für Druckereien. Unter Linux blockierte unser Testbrowser auch das Fenster „Save As“ von SVG-Edit."
+      "h": "74a71e2ad69a",
+      "t": "Es gibt keinen PDF/X-Export und keine Vorschau der Farbseparation. Auch das Logo-Design hat Grenzen. Sie können Formen nicht miteinander kombinieren oder voneinander abschneiden, Fotos nicht in Vektoren umwandeln, Textstile nicht wiederverwenden und nicht mehrere Zeichenflächen in einer Datei behalten. Unter Linux blockierte unser Testbrowser außerdem das Dialogfeld Speichern unter von SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",

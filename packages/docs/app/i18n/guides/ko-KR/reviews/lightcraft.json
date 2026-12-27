@@ -201,12 +201,12 @@
       "t": "프리셋 가져오기는 데스크톱 앱용으로 문서화돼 있지만(거기서는 테스트하지 않았습니다), 여기서 제공하는 버전에서는 프리셋 선택기가 열리지 않았습니다. LightCraft는 Adobe의 별도 color profile 파일을 읽을 수 없으므로, 그런 파일에 의존하는 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "LightCraft로 가장 잘 나온 사진을 고를 수 있나요?"
+      "h": "70a720a71b30",
+      "t": "비슷한 사진들 사이에서 초점을 비교할 수 있나요?"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**네, 특히 초점 비교에 유용합니다.** Mac용 LightCraft에서는 Lightroom처럼 사진 두 장을 함께 확대할 수 있어 흐릿한 사진을 더 쉽게 찾을 수 있습니다."
+      "h": "ce2607e0c16a",
+      "t": "**LightCraft for Mac에서는 사진 두 장이 함께 확대되며**, Lightroom에서도 같은 방식으로 됩니다. 같은 디테일을 나란히 비교해 어느 프레임이 더 선명한지 볼 수 있습니다."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
@@ -241,8 +241,8 @@
       "t": "LightCraft에서 사진의 일부만 보정할 수 있나요?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**땅을 어둡게 하지 않고도 하늘을 어둡게 할 수 있습니다.** 빨간 오버레이는 그라데이션이 페이드되는 위치를 보여 주고, 아래 클립은 해안가의 하늘을 어둡게 하는 선형 그라데이션을 보여 줍니다.\n\nSky와 Subject는 AI 모델 없이 간단한 규칙을 따르므로 스카이 마스크가 근처 언덕이나 건물로 번질 수 있습니다(저희의 경우 산 일부가 포함되었습니다).\n\nLightroom은 한 사람의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 손으로 해당 영역을 브러시로 칠해야 하며, 촬영 전체에 걸쳐 시간이 걸립니다."
+      "h": "3a29d6beb192",
+      "t": "**땅을 어둡게 하지 않고 하늘을 어둡게 할 수 있습니다.** 빨간 오버레이는 그라데이션이 페이드되는 위치를 보여 주고, 클립에서는 해안 하늘에 선형 그라데이션으로 어둠을 적용하는 모습을 보여 줍니다.\n\nSky와 Subject는 AI 모델 없이 간단한 규칙을 따르므로, 하늘 마스크가 근처 언덕이나 건물 쪽으로 번질 수 있습니다 (저희 테스트에서는 산 일부가 포함됐습니다).\n\nLightroom은 한 사람의 머리카락이나 피부를 선택할 수 있습니다. LightCraft에서는 그런 영역을 손으로 브러시로 칠해야 하며, 촬영 전체에 걸쳐 하면 시간이 걸립니다."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -721,8 +721,8 @@
       "t": "LightCraft에서 RAW 편집과 내보내기 결과는 어떻습니까?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**같은 RAW 사진에 Lightroom의 슬라이더를 맞춰도 여전히 다른 느낌이 될 수 있습니다.** 황무지의 Canon RAW 사진에 동일한 Exposure, Highlights, Shadows, Vibrance 설정을 적용했을 때 LightCraft for Mac은 Lightroom보다 더 차갑고 평탄한 일출을 만들었습니다."
+      "h": "815fdebe5400",
+      "t": "같은 Canon RAW 사진으로 Exposure, Highlights, Shadows, Vibrance를 맞췄습니다. **LightCraft for Mac은 Lightroom보다 더 차갑고 평탄한 일출을 만들었습니다.**"
     },
     "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
       "h": "f7b0968eb698",

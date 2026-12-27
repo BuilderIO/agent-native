@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver 能处理日常查询吗？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver 怎么处理大型查询结果？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**您无需离开 SQL 编辑器即可查看结果。**DBeaver 可以在您输入时建议表名和列名。\n\n**加载前先筛选大量结果。**提高行数上限后，DBeaver 在 PostgreSQL 和 SQLite 上都暂停了一会儿，随后自行恢复。"
+      "h": "3906a8dc4984",
+      "t": "**你不用离开 SQL 编辑器就能查看结果。**输入时，DBeaver 可以建议表名和列名。\n\n**结果越大，编辑器停顿越明显。**我们调高行数上限后，DBeaver 在 PostgreSQL 和 SQLite 上都卡住了，然后自己恢复了。先过滤查询，可以减少它需要加载的内容。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

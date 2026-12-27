@@ -145,12 +145,12 @@
       "t": "Nous n’avons pas transféré de compte réel. La liste des éléments transférés provient du guide de Super Productivity."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "L’application vous empêchera-t-elle de trop planifier ?"
+      "h": "400d67bba585",
+      "t": "Puis-je savoir quand j’ai trop planifié pour une journée ?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**C’est possible, à condition d’estimer le travail.** Si vous avez neuf heures de tâches dans une journée de huit heures, mieux vaut en reporter une à demain."
+      "h": "44dcf287fb60",
+      "t": "**Seules les tâches avec des estimations de durée comptent dans le total de votre journée.** Si la liste totalise neuf heures et que vous en avez huit, vous pouvez voir combien reporter à demain."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "Est-ce utile si vous facturez à l’heure ?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**Oui, c’est là qu’il a un avantage sur Todoist.** Le minuteur est intégré, les tâches et les heures restent donc au même endroit. Dans l’application web, notre tâche de test affichait 1m passé pour une estimation de 30m, tandis que Working today indiquait aussi 1m."
+      "h": "5839c15cd9cb",
+      "t": "**Le minuteur intégré montre le temps passé sur chaque tâche.** Sur l’application web, notre tâche de test affichait 1m passées sur une estimation de 30m, alors que Working today affichait aussi 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -309,12 +309,12 @@
       "t": "Non testé"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "Gère-t-il bien les sessions de concentration, les raccourcis et les outils de suivi des tickets ?"
+      "h": "75113b9a3418",
+      "t": "Puis-je planifier une journée autour de problèmes de Jira ou GitHub ?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity intègre des sessions de concentration et des liens vers les outils de suivi des tickets, mais la saisie rapide des dates est plus stricte que dans Todoist.** Activez "
+      "h": "c97f5441741d",
+      "t": "**Vous pouvez amener des problèmes dans votre liste de tâches et les travailler en sessions chronométrées.** Activez "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +345,8 @@
       "t": ", et des utilisateurs indiquent pouvoir enregistrer le temps passé directement dans Jira tout en conservant leurs données sur leur propre ordinateur."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**À savoir :** la synchronisation entre appareils nécessite une configuration manuelle via Dropbox, WebDAV ou un serveur local. Un utilisateur a perdu la possibilité de modifier ses tâches après avoir synchronisé un fichier via Nextcloud. Un autre a signalé des plantages lorsqu’il réduit l’application en mode concentration."
+      "h": "7be3d8b9b020",
+      "t": "La synchronisation entre appareils demande une configuration manuelle via Dropbox, WebDAV ou un serveur local. Un utilisateur a perdu la possibilité de modifier des tâches après avoir synchronisé un fichier via Nextcloud. Un autre a signalé des plantages en réduisant l’app pendant le mode concentration."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

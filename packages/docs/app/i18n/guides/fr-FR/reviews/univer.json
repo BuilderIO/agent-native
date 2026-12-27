@@ -161,8 +161,8 @@
       "t": "Univer Sheets n’enregistre rien tant qu’un développeur n’a pas ajouté cette fonctionnalité. **Décidez où les modifications sont enregistrées** avant que les clients l’utilisent."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "Puis-je créer un outil de devis ?"
+      "h": "b91e1d95022a",
+      "t": "Les clients peuvent-ils chiffrer une commande sur mon site web ?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer est-il utile pour les rapports de ventes ?"
+      "h": "ab324347d7dd",
+      "t": "Puis-je voir quelles commandes composent les ventes d’une région ?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",

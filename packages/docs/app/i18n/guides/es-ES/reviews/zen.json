@@ -185,8 +185,8 @@
       "t": "Zen indica que importa los marcadores y el historial de Chrome. Las extensiones de Chrome no se trasladan, así que busque versiones para Firefox."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "¿Puede mantener separados el trabajo y la vida personal?"
+      "h": "d64623df827e",
+      "t": "¿Puedo mantener iniciada la sesión en dos cuentas en el mismo sitio?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "¿Puede reproducir Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix no se reproducía en Mac ni en Windows en la versión que revisamos.** Zen afirma que una versión posterior corrige el vídeo protegido, y no hemos probado esa corrección."
+      "h": "f0df19cfb462",
+      "t": "**Netflix no se reproducía en Mac ni en Windows en la versión que analizamos.**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "No se ha probado la corrección, así que el video protegido puede seguir fallando."
+      "h": "f7b2de51033c",
+      "t": "Zen dice que una versión posterior corrige el video protegido. No hemos probado esa corrección."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "¿Pueden abrirse los enlaces en el espacio adecuado?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Los enlaces de trabajo pueden abrirse con tus pestañas del trabajo.** Zen explica que puedes enviar una dirección web concreta a un espacio concreto, de forma parecida a Air Traffic Control de Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen puede enviar enlaces coincidentes a un espacio elegido.** Por ejemplo, un enlace a la web de tu empresa podría abrirse junto a tus pestañas de trabajo, de forma muy parecida a Air Traffic Control en Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",

@@ -173,12 +173,12 @@
       "t": "هل تعمل إضافات VS Code في VS Code (OSS)؟"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**هذا هو السبب الأرجح للبقاء مع VS Code.** يجلب VS Code (OSS) إضافاته من Open VSX، وهو كتالوج منفصل عن كتالوج Microsoft. ويضم كثيرًا من الإضافات الرائجة، ومنها GitLens وPrettier وESLint."
+      "h": "0193ce8d5f95",
+      "t": "**وجدنا 36 من أكثر 50 إضافة VS Code تثبيتا في Open VSX.** هذا هو الكتالوج الذي يستخدمه VS Code (OSS). تضمّن GitLens وPrettier وESLint."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "لم نجد Pylance وأدوات Microsoft لـ C# وC++ وLive Share وRemote SSH. إذا كان عملك يعتمد على إحداها، فقد يحسم ذلك قرارك."
+      "h": "62d6655f2266",
+      "t": "لم تكن Pylance وأدوات Microsoft لـ C# وC++ وLive Share وRemote SSH هناك. إن اعتمدت على واحدة منها فالانتقال يعني إيجاد بديل."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "هل يمكنك الاحتفاظ باختصارات VS Code؟"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**يقول Coder إن بإمكانك نسخ اختصارات VS Code، لكن تحقّق من الاختصارات التي تعمل.** إذا استضفت المحرر بنفسك، فسيحتفظ المتصفح ببعض الاختصارات، مثل الاختصار الذي يغلق علامة تبويب."
+      "h": "ca438a3e30dc",
+      "t": "**يمكنك نسخ اختصارات VS Code الخاصة بك، وفق Coder.** في جلسة مستضافة ذاتيا، ما زال المتصفح يستطيع اعتراض اختصار وإغلاق علامة تبويب متصفح عندما كنت تقصد إغلاق ملف."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

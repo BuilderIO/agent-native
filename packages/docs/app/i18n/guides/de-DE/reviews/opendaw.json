@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "Wie einfach lässt sich eine Melodie bearbeiten?"
+      "h": "645d5448076a",
+      "t": "Kann ich eine falsche Note korrigieren, ohne eine weitere Aufnahme zu machen?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Sie können eine falsche Note korrigieren, ohne den ganzen Part neu einzuspielen.** Tonhöhe, Timing und Lautstärke jeder Note lassen sich einzeln ändern."
+      "h": "c169d514bfd6",
+      "t": "**Im Noteneditor kannst du die Tonhöhe, das Timing oder die Lautstärke einer einzelnen Note ändern.** Der Rest der Melodie bleibt an seinem Platz."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Das funktioniert nur bei Parts aus Noten. Eine aufgenommene Stimme oder Gitarre ist Audio. Sie können sie also kürzen oder verschieben, aber ihre Noten nicht ändern."
+      "h": "2132ec5834a6",
+      "t": "Ein aufgenommenes Gesangs- oder Gitarrenstück ist eine einzige Audiodatei. Du kannst es zuschneiden oder verschieben, aber einzelne Noten kannst du so nicht bearbeiten."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",

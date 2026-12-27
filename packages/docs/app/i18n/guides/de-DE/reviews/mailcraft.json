@@ -165,8 +165,8 @@
       "t": "Kann ich alte Outlook-Archive oder ein Browser-Postfach übernehmen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "96a947de480d",
-      "t": "**In der Desktop-App wird ein Outlook-.pst-Archiv als separate lokale Kopie importiert.** MailCraft kann .ost-Dateien nicht öffnen und keine neue .pst-Datei speichern, und wir haben den Import nicht getestet, also behalte das Originalarchiv.\n\n**Auf einem Mac bleibt dein Browser-Postfach samt seinen Mods unverändert, wenn du von der Browser-Edition umsteigst.** Speichere offene Entwürfe und beende die Mac-Edition, dann wähle **Bring my mail**, um bis zu 32 MB pro Postfach zu kopieren."
+      "h": "234580a82fe4",
+      "t": "Als wir im Browser den Befehl zum Importieren der .pst-Datei wählten, sagte MailCraft, dass es die Datei nicht importieren kann. **Outlook-Archive brauchen die Desktop-App.**\n\nMailCraft sagt, die Desktop-App importiert eine .pst-Datei als separate lokale Kopie. Sie kann keine .ost-Dateien öffnen oder eine neue .pst-Datei speichern, und wir haben den Desktop-Import nicht getestet, also behalte das Originalarchiv.\n\nAuf einem Mac kannst du bis zu 32 MB pro Postfach kopieren, während dein Browser-Postfach und deine Mods intakt bleiben. Speichere offene Entwürfe, beende die Mac-Edition und wähle Bring my mail."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -177,12 +177,12 @@
       "t": "Importiere deine eigenen Daten mit der Desktop-App."
     },
     "rev:mailcraft:story:meetings.heading": {
-      "h": "c7c3a416ccfd",
-      "t": "Kann ich meine Besprechungen darüber verwalten?"
+      "h": "999f21557c00",
+      "t": "Welche Konten können Besprechungseinladungen senden?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "dbd4297d0e65",
-      "t": "**Es hängt davon ab, von welcher Adresse Sie Einladungen versenden.** Mit einem Microsoft 365-Arbeitskonto prüft die Desktop-App, wann Kolleginnen und Kollegen Zeit haben, lädt sie ein, fügt einen Teams-Link hinzu und verfolgt Antworten."
+      "h": "f881676d7570",
+      "t": "MailCraft sagt, **ein Microsoft 365-Arbeitskonto unterstützt Besprechungseinladungen und Teams-Links.** Die Desktop-App kann außerdem prüfen, wann Kollegen frei sind, und ihre Antworten verfolgen."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "a133d3556227",
@@ -441,12 +441,12 @@
       "t": "Der eingebaute Demo-Posteingang, kein echtes Postfach."
     },
     "rev:mailcraft:story:daily-triage.heading": {
-      "h": "a6dfb8bfd4f0",
-      "t": "Wie funktioniert die alltägliche Sichtung im Vergleich zu Outlook?"
+      "h": "13afc82c03df",
+      "t": "Wie viel von meinem Outlook-Posteingang wird sich vertraut anfühlen?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "43fcc7b5feeb",
-      "t": "**Die klassische dreiteilige Sichtung wird sauber übernommen, mit einer einzeiligen Multifunktionsleiste, wenn du mehr Platz willst.** Du kannst Nachrichten anheften, markieren oder farblich kennzeichnen und Konten unter All Inboxes zusammenführen.\n\n**Die automatische Sortierung braucht mehr manuelle Einrichtung als in Outlook.** Gmail-Konten behalten die Gruppen Promotions und Social von Gmail, während du für andere Konten Regeln erstellst, indem du mit der rechten Maustaste auf einen Absender klickst."
+      "h": "7135e826d105",
+      "t": "MailCraft behält das Drei-Bereiche-Layout von Outlook und bietet eine einzeilige Multifunktionsleiste, um mehr Platz für Mails zu schaffen. Du kannst Nachrichten anheften, kennzeichnen oder farblich codieren und Konten unter All Inboxes zusammenführen.\n\n**Automatisches Sortieren braucht mehr manuelle Einrichtung als Outlook.** Gmail-Konten behalten die Gmail-Gruppen Promotions und Social, während du bei anderen Konten Regeln erstellst, indem du mit der rechten Maustaste auf einen Absender klickst."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

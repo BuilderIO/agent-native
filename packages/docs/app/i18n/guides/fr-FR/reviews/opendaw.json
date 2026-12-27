@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "Est-il facile de modifier une mélodie ?"
+      "h": "645d5448076a",
+      "t": "Puis-je corriger une mauvaise note sans réenregistrer ?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Vous pouvez corriger une fausse note sans rejouer toute la partie.** Vous pouvez modifier séparément la hauteur, le placement et le volume de chaque note."
+      "h": "c169d514bfd6",
+      "t": "**Dans l’éditeur de notes, vous pouvez modifier la hauteur, le timing ou le volume d’une note.** Le reste de la mélodie reste en place."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Cela ne fonctionne qu’avec les parties composées de notes. Une voix ou une guitare enregistrée est un fichier audio : vous pouvez le raccourcir ou le déplacer, mais pas en modifier les notes."
+      "h": "2132ec5834a6",
+      "t": "Une partie vocale ou de guitare enregistrée forme un seul bloc audio. Vous pouvez la découper ou la déplacer, mais pas modifier des notes individuelles ainsi."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",

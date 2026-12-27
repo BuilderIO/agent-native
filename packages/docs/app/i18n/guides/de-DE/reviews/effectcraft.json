@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "Wie viel Kontrolle haben Sie über Bewegungen?"
+      "h": "e509622b9e6b",
+      "t": "Kann ich steuern, wie ein Titel beschleunigt und abbremst?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Vieles von dem, was Sie in After Effects verwenden würden, ist vorhanden.** Sie legen das Timing jeder Ebene mit Keyframes fest und passen anschließend ihre Geschwindigkeit in einem Graph Editor unter dem Bild an."
+      "h": "8aa2ac5476ff",
+      "t": "Wie in After Effects legen Keyframes das Timing für jede Ebene fest. **Der Graph Editor lässt dich die Geschwindigkeit zwischen Keyframes formen.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "Die Linie zeigt, wie schnell sich etwas zu jedem Zeitpunkt bewegt. An einem Hochpunkt ist es am schnellsten. An den flachen Enden beginnt und endet die Bewegung."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Wenn Sie keinen Graphen bearbeiten möchten, sorgt Easy Ease für weichere Starts und Enden.** Außerdem gibt es "
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease mildert Anfang und Ende ab, ohne dass du die Kurve bearbeiten musst. Es gibt außerdem "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,8 +313,8 @@
       "t": "Kann man einen Titel über das eigene Video legen?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Ja.** Platzieren Sie den Titel in der Timeline über Ihrem Clip. Dann erscheint er über dem Video."
+      "h": "9b55abe55f38",
+      "t": "**Ein Titel auf einer Ebene über deinem Clip erscheint über dem Video.**"
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",

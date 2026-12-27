@@ -209,8 +209,8 @@
       "t": "Le code d’exportation DBML de drawDB inclut les notes associées aux tables et aux colonnes, mais exclut les zones et les notes autocollantes. **Enregistrez un fichier de projet drawDB** pour les conserver aussi."
     },
     "rev:drawdb:story:type-or-click.heading": {
-      "h": "234429b09a68",
-      "t": "Est-il plus facile d’utiliser drawDB avec la souris ou avec du code ?"
+      "h": "314c485dc02a",
+      "t": "Puis-je construire un diagramme en tapant les définitions de tables ?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
       "h": "994e528009cb",
@@ -225,8 +225,8 @@
       "t": "drawDB préserve-t-il la structure de ma base de données ?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "6b337008839d",
-      "t": "**Les importations SQL peuvent supprimer des vues sans avertissement.** Les tables peuvent arriver alors que la vue, une requête enregistrée, est manquante (comme avec notre fichier PostgreSQL ; un utilisateur SQLite a signalé le même problème)."
+      "h": "ecb5aa69fbee",
+      "t": "**Les imports SQL peuvent faire tomber des vues sans avertissement.** Notre fichier PostgreSQL a importé les tables mais a perdu une vue, une requête enregistrée qui les utilise. Un utilisateur SQLite a signalé le même problème."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "dec27a92c91f",
@@ -249,12 +249,12 @@
       "t": "Puis-je faire confiance aux valeurs par défaut des colonnes importées ?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "5031f1fad721",
-      "t": "**Même un import qui s'ouvre peut perdre la valeur par défaut d'une colonne.** Une valeur par défaut de chaîne vide peut être perdue tandis qu'une valeur par défaut de texte survit."
+      "h": "fe599b1f72cb",
+      "t": "**drawDB peut faire tomber une valeur par défaut de chaîne vide à l’importation.** Dans notre table d’exemple books, le champ Default de la colonne note est revenu vide. Une valeur par défaut contenant du texte a survécu."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "6233c7b4cb60",
-      "t": "Gardez le DBML original à côté du diagramme importé. Comparez les valeurs par défaut avant de générer le SQL."
+      "h": "ae0869feeabd",
+      "t": "Un champ vide semble inoffensif, mais la distinction compte. Une chaîne vide donne aux nouvelles lignes une valeur pour cette colonne même quand vous l’omettez."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",

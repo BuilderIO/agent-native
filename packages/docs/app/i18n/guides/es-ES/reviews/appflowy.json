@@ -201,12 +201,12 @@
       "t": "Puede importar todo un espacio de trabajo a través de la nube de AppFlowy. No hemos probado esa opción."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "¿Se conservarán las fechas y las imágenes?"
+      "h": "80932961c129",
+      "t": "¿AppFlowy conservará mis fechas e imágenes al importar notas?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**Las fechas CSV importadas se adelantaron un día en la hora del Pacífico de EE. UU.**, y volver a exportar la tabla no las corrigió.\n\n**Las imágenes guardadas junto a páginas Markdown no se cargaron sin las rutas de archivo completas** en nuestros archivos."
+      "h": "5bbd36bb367c",
+      "t": "Con nuestro ordenador en hora del Pacífico de EE. UU., **las fechas del CSV importado retrocedieron un día.** Volver a exportar la tabla conservó las fechas incorrectas.\n\nAppFlowy mostraba «Loading image…» en lugar de una imagen guardada junto a una página Markdown. Nuestras imágenes necesitaban rutas de archivo completas para cargarse."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "AppFlowy con una página importada que muestra “Loading image…” donde debería aparecer una estampa"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "¿Puedes volver a sacar tu trabajo de AppFlowy?"
+      "h": "42f184a0c414",
+      "t": "¿Qué cambia al llevar las páginas de vuelta a Notion?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**Sí, pero espera tener que reformatear las páginas en Notion.** Las ediciones pueden volver en archivos ZIP Markdown exportados (las 12 nuestras lo hicieron), aunque Notion puede mostrar marcas sin procesar como ## en lugar de subencabezados.\n\nNo probamos a importar los archivos descomprimidos por separado. Para una copia para leer, guarda una página como PDF o HTML y una tabla como PDF o CSV.\n\nLas exportaciones Markdown ponen las imágenes en una carpeta compañera. El mod Export Markdown guarda un espacio de trabajo como carpetas anidadas, pero omite adjuntos, chats y bases de datos."
+      "h": "e65699befebf",
+      "t": "**Las 12 páginas conservaron nuestras ediciones, pero ninguna conservó su formato.** Cuando importamos los archivos ZIP de Markdown en Notion, algunos subtítulos aparecieron como texto plano con ## delante.\n\nNo probamos importar los archivos descomprimidos por separado. Para una copia para leer, guarda una página como PDF o HTML y una tabla como PDF o CSV.\n\nLas exportaciones Markdown ponen las imágenes en una carpeta adjunta. El mod Export Markdown guarda un espacio de trabajo como carpetas anidadas, pero omite archivos adjuntos, chats y bases de datos."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

@@ -161,8 +161,8 @@
       "t": "Helio peut-il m’aider à écrire dans une gamme que je ne connais pas ?"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**Oui. Helio met en évidence les lignes correspondant à votre gamme**, ce qui vous aide à repérer les notes qui ne s’y accordent pas.\n\nUne mélodie peut changer de gamme en cours de route, et les lignes plus claires s’adaptent. Le mod Custom scale ajoute Studio Blues, une gamme que vous pouvez modifier vous-même. Dans le clip, Morning Tune passe de C Ionian à C Phrygian lorsque C Phrygian est choisi et que Apply est enfoncé, de sorte qu’un autre groupe de lignes s’allume. Undo ramène ensuite C Ionian. Ce changement intégré est distinct du Studio Blues qui se trouve toujours à côté.\n\nRéécoutez le passage après avoir changé sa gamme, car certaines notes peuvent se déplacer."
+      "h": "f7a6c41cedd5",
+      "t": "**Helio illumine les lignes de votre gamme.** Une note sur une ligne plus sombre se détache immédiatement.\n\nLes lignes surlignées suivent les changements de gamme au sein d’un morceau. Passer Morning Tune du do ionien au do phrygien illumine un autre ensemble de lignes, et Undo revient en arrière.\n\nHelio gère ces gammes par lui-même. Le mod Custom scale ajoute Studio Blues, la gamme modifiable affichée ici.\n\nChanger de gamme peut aussi déplacer des notes : le même passage peut donc sonner différemment."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio peut-il transformer des accords en arpèges ?"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**Oui, mais Ableton Live est plus facile à prendre en main.** L’arpégiateur est inclus dans Live.\n\nHelio a d’abord besoin d’un motif, que vous pouvez créer à partir de vos propres notes ou obtenir avec notre mod Arpeggio patterns, présenté ici avec cinq motifs au choix. Votre accord doit comporter au moins trois notes, et la fonction d’annulation le rétablit."
+      "h": "c9c63aed6a9a",
+      "t": "**Helio a besoin d’un motif avant de pouvoir décomposer un accord en notes individuelles.** Ableton Live est fourni avec un arpégiateur prêt à l’emploi.\n\nCréez un motif à partir de vos propres notes ou choisissez l’un des cinq du mod Arpeggio patterns. Votre accord doit comporter au moins trois notes, et undo le rétablit."
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",

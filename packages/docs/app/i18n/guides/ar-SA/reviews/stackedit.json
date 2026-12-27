@@ -165,36 +165,36 @@
       "t": "**نعم، ويتحرك الجانبان معًا عند التمرير.** تكتب Markdown على اليسار بينما تتحدّث الصفحة النهائية على اليمين."
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "هل يناسب StackEdit الصفحات التي تحتوي على صور ومخططات؟"
+      "h": "39f7958433c2",
+      "t": "هل ستصمد الصور والمخططات أمام الاستيراد؟"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**ليس إذا كانت مهمة للصفحة النهائية.** يستورد StackEdit ملف Markdown واحدًا في كل مرة، من دون الصور المحفوظة بجانبه."
+      "h": "922462524b48",
+      "t": "يستورد StackEdit ملف Markdown واحدا في كل مرة. **تبقى الصور المخزنة بجانب الملف خلفه.**"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "هل يستطيع StackEdit عرض المعادلات الرياضية؟"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**نعم، لكن تحقّق من النتيجة قبل مشاركة صفحة تحتوي على معادلات.** يحوّل ملحق الرياضيات في StackEdit أوامر LaTeX إلى صيغ بجانب نصك."
+      "h": "a7a0746c1bad",
+      "t": "**يعاين StackEdit لغة LaTeX أثناء الكتابة.** يُظهر امتداده الرياضي الصيغة بجانب الأوامر التي تنتجها."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "هل يتزامن StackEdit مع Google Drive أو Dropbox؟"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**يذكر StackEdit مزامنة Google Drive و Dropbox، لكننا لم نصل حسابًا ولم نختبر أي نقل.**"
+      "h": "5b7eb4cce2d8",
+      "t": "**تقدم قائمة المزامنة Google Drive وDropbox**، إلى جانب GitHub وGitLab. لم نربط حسابا ولا نختبر نقلا."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "هل ستكون ملاحظاتي آمنة في StackEdit؟"
+      "h": "f8e735afc0d8",
+      "t": "ما الذي ينبغي أن أحفظه قبل تبديل الحواسيب؟"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**لا يفيدك النسخ الاحتياطي إلا إذا احتوى المستند كاملًا.** يحدّد الرمز العام في StackEdit الحد بـ250,000 حرف، لذا تحقّق من الفقرة الأخيرة بمقارنتها بالأصل قبل استبداله."
+      "h": "99f184b744ee",
+      "t": "يضع كود StackEdit العام **حدا قدره 250,000 حرف لكل مستند.** للمسودات الطويلة، قارن الفقرة الأخيرة بالأصل قبل استبدالها."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -433,12 +433,12 @@
       "t": "Hacker News، 2017"
     },
     "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**الصور المحفوظة بجانب ملف Markdown لا تنتقل معه**، لذا تحقّق من صفحة تتضمن صورًا قبل مشاركتها."
+      "h": "f66d8fa512f7",
+      "t": "قد تكون للمعاينة فجوات إن ارتبط الملف بصور على حاسوبك."
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "قد تظهر مخططات Mermaid كشيفرة، كما ظهرت الأربعة كلها في أحد ملفاتنا. إذا كانت الصور بجانب كتابتك مهمة، فإن Typora يناسبك أكثر."
+      "h": "13b0289c9959",
+      "t": "عندما استوردنا ملفا يحتوي أربعة مخططات Mermaid، ظهرت كلها كودا. Typora أنسب إن احتفظت بالصور بجانب كتابتك."
     },
     "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
       "h": "580754cc258e",
@@ -457,8 +457,8 @@
       "t": "StackEdit يعرض ملاحظات العناية بالشتلات الخيالية لدينا، مع رسم Mermaid بسيط يظهر كمخطط متفرع في المعاينة بجانب مصدر Markdown الخاص به"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "في مثال بسيط كتبناه في المحرر المستضاف، ظهر رسم Mermaid صغير كمخطط متفرع بجانب مصدره. ولا يثبت ذلك دعم كل مخطط في ملف مستورد سابق."
+      "h": "f8d98d2a3d93",
+      "t": "عندما كتبنا رسما بيانيا صغيرا بـ Mermaid في المحرر المستضاف، ظهر مخطط متفرع بجانب الكود."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +469,8 @@
       "t": "StackEdit يعرض قياسات الحديقة الخيالية لدينا، مع صيغ LaTeX مضمنة ومعروضة تظهر في المعاينة بجانب مصدر Markdown الخاص بها"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "قياسات حديقتنا البسيطة تظهر بصيغ مضمنة ومعروضة بجانب المصدر."
+      "h": "6e0e03b42bd5",
+      "t": "ظهرت قياسات حديقتنا داخل الجمل وكمعادلات على أسطر منفردة معا."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +481,8 @@
       "t": "محرر الويب المستضاف من StackEdit على Linux، دون تسجيل دخول، 27 ديسمبر 2026. ملاحظاتنا الخيالية؛ لا يوجد حساب مرتبط."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "تذكر القائمة Google Drive و Dropbox و GitHub و GitLab. أفاد بعض المستخدمين بأن Google تحظر وصولهم إلى Drive."
+      "h": "774eb8a9c9c5",
+      "t": "أبلغ بعض المستخدمين أن Google حظر وصول StackEdit إلى Drive الخاص بهم."
     }
   }
 }

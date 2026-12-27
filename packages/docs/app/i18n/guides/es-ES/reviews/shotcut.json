@@ -93,8 +93,8 @@
       "t": "Un vídeo de viajes abierto en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa, y títulos, imágenes y música en la línea de tiempo"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
+      "h": "cd38245cf916",
+      "t": "El rastreador de movimiento de Shotcut, con un recuadro verde sobre una cabaña roja junto a un arroyo nevado"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -261,8 +261,8 @@
       "t": "¿Puede Shotcut crear un vídeo vertical para TikTok o Reels?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**Sí. En un proyecto vertical, amplías cada toma panorámica hasta que llena el encuadre.** Shotcut no encontrará el sujeto por ti, así que colocas cada toma tú mismo."
+      "h": "dcdc7e16a141",
+      "t": "En un proyecto vertical, amplías cada toma ancha hasta que llena el encuadre. **Shotcut no encontrará el sujeto por ti**, así que colocas cada toma tú mismo."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +301,8 @@
       "t": "¿Puede Shotcut seguir a un sujeto en movimiento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**Sí. Motion Tracker siguió una cabaña roja en nuestro clip una vez que dibujamos un recuadro a su alrededor.** "
+      "h": "3aaff895b887",
+      "t": "Dibujamos una caja alrededor de una cabaña roja. **Motion Tracker siguió la cabaña a lo largo del clip.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +528,6 @@
       "h": "f83d298e6751",
       "t": "Sin nota"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut siguiendo un punto en un clip inventado de inspección de ferry por la vista previa."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut siguiendo un punto en un clip inventado de inspección de ferry por la vista previa."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "No solo fue perfectamente estable, sino que fue una experiencia de edición excelente a 1080p60fps."
@@ -585,12 +573,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "¿Cómo funciona un montaje con varias pistas en Shotcut?"
+      "h": "e987b2d110c9",
+      "t": "¿Puede Shotcut manejar una película multipista desde la edición hasta la exportación?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**Los títulos, las disoluciones, el color y la música caben en una sola línea de tiempo, pero las exportaciones son lentas.** Una película de cinco minutos tardó unas cuatro veces más en exportarse que en Final Cut Pro en el mismo Mac."
+      "h": "c52e8f158226",
+      "t": "Títulos, fundidos, color y música encajan todos en una sola línea de tiempo. **Nuestra película de cinco minutos tardó en exportarse unas cuatro veces más que en Final Cut Pro** en el mismo Mac."
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -657,12 +645,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "El rastreador de movimiento de Shotcut, con un recuadro verde sobre una cabaña roja junto a un arroyo nevado"
+      "h": "9cd9d1aadf61",
+      "t": "Una caja verde de seguimiento sigue una forma roja en un paisaje montañoso ilustrado en Shotcut"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "el recuadro verde sigue la cabaña"
+      "h": "e7b6030e5b8c",
+      "t": "seguimiento de una forma en movimiento en un segundo clip"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -681,12 +669,12 @@
       "t": "El filtro Reframe de Shotcut"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Un vídeo vertical de una aurora en Shotcut, con las palabras This is what aurora looks like from above"
+      "h": "5d9ab261f7c5",
+      "t": "Shotcut reproduce un video vertical de auroras boreales con un título sobre el cielo"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "un proyecto vertical, con un clip apaisado ampliado para llenar el encuadre"
+      "h": "8a370e1dbdb5",
+      "t": "un proyecto vertical con un título sobre el material"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -695,6 +683,14 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "exportación completada en el panel Jobs"
+    },
+    "rev:shotcut:slides[2].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

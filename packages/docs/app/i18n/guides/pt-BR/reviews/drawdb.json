@@ -209,8 +209,8 @@
       "t": "O código de exportação DBML do drawDB inclui notas anexadas a tabelas e colunas, mas deixa de fora áreas e notas adesivas. **Salve um arquivo de projeto do drawDB** para manter esses itens também."
     },
     "rev:drawdb:story:type-or-click.heading": {
-      "h": "234429b09a68",
-      "t": "É mais fácil usar o drawDB com o mouse ou com código?"
+      "h": "314c485dc02a",
+      "t": "Posso montar um diagrama digitando as definições das tabelas?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
       "h": "994e528009cb",
@@ -225,8 +225,8 @@
       "t": "O drawDB preserva a estrutura do meu banco de dados?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "6b337008839d",
-      "t": "**Importações de SQL podem descartar views sem aviso.** As tabelas podem vir, enquanto a view, uma consulta salva, está ausente (como aconteceu com nosso arquivo PostgreSQL; um usuário do SQLite relatou o mesmo problema)."
+      "h": "ecb5aa69fbee",
+      "t": "**Importações SQL podem descartar views sem aviso.** Nosso arquivo PostgreSQL trouxe as tabelas, mas perdeu uma view, uma consulta salva que as usa. Um usuário de SQLite relatou o mesmo problema."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "dec27a92c91f",
@@ -249,12 +249,12 @@
       "t": "Posso confiar nos valores padrão das colunas importadas?"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "5031f1fad721",
-      "t": "**Até uma importação que abre pode perder o valor padrão de uma coluna.** Um padrão de string vazia pode se perder enquanto um padrão de texto sobrevive."
+      "h": "fe599b1f72cb",
+      "t": "**O drawDB pode descartar um padrão de string vazia na importação.** Na nossa tabela de exemplo books, o campo Padrão da coluna note voltou em branco. Um padrão com texto sobreviveu."
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "6233c7b4cb60",
-      "t": "Mantenha o DBML original junto ao diagrama importado. Compare os valores padrão antes de gerar o SQL."
+      "h": "ae0869feeabd",
+      "t": "Um campo em branco parece inofensivo, mas a distinção importa. Uma string vazia dá às novas linhas um valor para essa coluna mesmo quando você a omite."
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",

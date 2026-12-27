@@ -445,12 +445,12 @@
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "Kann MuseScore Studio schreiben, Stimmen aufteilen und eine Ensemblepartitur exportieren?"
+      "h": "9d57d1b15a04",
+      "t": "Kann ich jedem Spieler einen Part aus derselben Partitur geben?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**Ja, mit verknüpften Stimmen und vollem Export kostenlos enthalten.** Notenwerte befinden sich entlang der oberen Symbolleiste neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur im Eröffnungsclip Takt für Takt.\n\nJeder Spieler erhält einen Tab für seine verknüpfte Stimme, und im Exportdialog können Sie die Hauptpartitur oder einzelne Stimmen als PDF, Audio, MIDI oder MusicXML auswählen."
+      "h": "c0bb5caaef14",
+      "t": "**Der Part jedes Spielers bleibt mit der Gesamtpartitur verknüpft.** Während du schreibst, legt die Symbolleiste Notenlängen fest, fügen die Paletten Dynamik und Artikulationen hinzu, und die Wiedergabe folgt der Partitur Takt für Takt.\n\nÖffne den Tab eines Spielers, um nur seine Musik zu sehen. Du kannst die Gesamtpartitur oder einzelne Parts kostenlos als PDF, Audio, MIDI oder MusicXML exportieren."
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

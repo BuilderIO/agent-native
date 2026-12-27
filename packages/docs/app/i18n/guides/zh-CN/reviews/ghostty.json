@@ -89,12 +89,12 @@
       "t": "Ghostty 中的 Git 日志输出，每个已更改文件旁都有绿色和红色标记，命令提示符位于底部"
     },
     "rev:ghostty:slides[0].alt": {
-      "h": "813dfe30f57d",
-      "t": "Ghostty 终端正在搜索虚构的渡轮日志。"
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty 在终端输出中逐个查看搜索结果。"
     },
     "rev:ghostty:slides[0].clip.alt": {
-      "h": "813dfe30f57d",
-      "t": "Ghostty 终端正在搜索虚构的渡轮日志。"
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty 在终端输出中逐个查看搜索结果。"
     },
     "rev:ghostty:slides[1].alt": {
       "h": "b0efaa928374",
@@ -221,16 +221,16 @@
       "t": "。"
     },
     "rev:ghostty:story:search.heading": {
-      "h": "08c0b9abf40c",
-      "t": "能在旧输出中找到内容吗？"
+      "h": "290b6a71ccc6",
+      "t": "我能找到已经滚出屏幕的错误吗？"
     },
     "rev:ghostty:story:search.b[0].t[0]": {
-      "h": "8afe18b1378f",
-      "t": "**是的，而且足以找到您滚动过去的错误。**在 Mac 上按 Command-F，或在 Linux 上按 Ctrl-Shift-F，即可搜索分屏区域中的全部内容。把它说成没有搜索功能的旧评测已经过时。"
+      "h": "fb4eb70f2200",
+      "t": "**搜索覆盖整个窗格。**在 Mac 上按 Command-F，在 Linux 上按 Ctrl-Shift-F，就能在回滚内容里找到错误。"
     },
     "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty 的搜索框中输入了 reftable，四个匹配项中的一个以橙色标出，其余项以黄色标出"
+      "h": "34ab7b454b17",
+      "t": "Ghostty 在终端里在匹配行之间跳转，并把当前匹配高亮为橙色"
     },
     "rev:ghostty:story:search.b[2].t[0]": {
       "h": "24d320a9690f",
@@ -365,8 +365,8 @@
       "t": "**通常只需改一行**，例如更改字体大小。第一次设置时，比较费时间的是查找选项名称。"
     },
     "rev:ghostty:story:settings.b[2].t[0]": {
-      "h": "03bf5e55a7f2",
-      "t": "Ghostty 可以显示每个选项的说明。"
+      "h": "77af8a277a99",
+      "t": "Ghostty 可以打印每个设置的说明。这里它解释了快速终端可以从屏幕哪条边滑入。"
     },
     "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
@@ -377,8 +377,8 @@
       "t": "适用于 Mac"
     },
     "rev:ghostty:story:settings.b[4].t[0]": {
-      "h": "bfbc19b6f6b0",
-      "t": "您可能不需要更改任何设置。Ghostty 的设计目标是无需设置也能使用，所以先用几天，再考虑调整。"
+      "h": "4f66794528d3",
+      "t": "如果默认设置合你心意，你不用设置文件也能运行 Ghostty。"
     },
     "rev:ghostty:story:settings.credit[0]": {
       "h": "949b2bad4e06",

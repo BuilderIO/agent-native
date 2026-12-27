@@ -197,28 +197,28 @@
       "t": "Brave 使用自己的私人同步代码，而非 Google；要共享标签页和密码，请在手机上安装 Brave。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "我可以把 Chrome 中的所有内容都带过来吗？"
+      "h": "2598e25371a5",
+      "t": "从 Chrome 可以带过去哪些内容？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**您可以迁移书签和扩展程序。**Brave 表示可以导入 Chrome 书签，也可以从 Chrome 网上应用店安装扩展程序。"
+      "h": "d149657d8875",
+      "t": "**Brave 表示，它可以导入您的 Chrome 书签。**您可以从 Chrome 网上应用店安装扩展程序。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**您的 Google 账号无法让这两个浏览器保持同步。**若要与手机共享标签页和密码，请在手机上安装 Brave，并使用专属同步代码关联设备。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "试用时可以继续保留 Chrome。先从几个日常使用的网站开始，确认能正常登录，密码管理器也能正常使用。"
+      "h": "d1510f73f375",
+      "t": "切换期间，您可以继续保留已安装的 Chrome，与 Brave 并存。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "它能否无需设置就拦截广告？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**无需额外安装任何内容。** Brave 表示，Shields 默认会拦截第三方广告和跟踪器。点击地址栏中的狮子图标，即可查看它在当前页面拦截了哪些内容。"
+      "h": "bbb4a5d0b4ef",
+      "t": "**无需额外安装任何东西。**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。在我们测试的两个示例页面上，地址栏中的狮子图标显示：Harbor Ferries 页面拦截了 5 项内容，Larkhollow Journal 页面拦截了 0 项。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

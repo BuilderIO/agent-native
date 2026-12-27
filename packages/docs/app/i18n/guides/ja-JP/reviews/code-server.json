@@ -173,12 +173,12 @@
       "t": "VS Code の拡張機能は VS Code (OSS) でも使える？"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**VS Code を使い続ける一番の理由になりそうです。** VS Code (OSS) は、Microsoft のものとは別のカタログである Open VSX から拡張機能を入手します。GitLens、Prettier、ESLint など、多くの人気拡張機能が掲載されています。"
+      "h": "0193ce8d5f95",
+      "t": "**Open VSX で、最もインストール数の多い VS Code 拡張機能 50 件のうち 36 件が見つかりました。** これは VS Code (OSS) が使うカタログです。GitLens、Prettier、ESLint が含まれていました。"
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance、Microsoft の C# と C++ のツール、Live Share、Remote SSH はありませんでした。仕事でそのどれかが必要なら、判断の決め手になるかもしれません。"
+      "h": "62d6655f2266",
+      "t": "Pylance、Microsoft の C# および C++ ツール、Live Share、Remote SSH はありませんでした。どれか 1 つに頼っている場合は、切り替えには代替品が必要です。"
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "VS Code のショートカットを引き継げる？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Coder によると、VS Code のショートカットをコピーできますが、どれが使えるか確認しましょう。** エディターを自分でホストする場合、タブを閉じるショートカットなど、一部のショートカットはブラウザーに使われます。"
+      "h": "ca438a3e30dc",
+      "t": "**Coder によると、VS Code のショートカットをコピーできます。** セルフホスト型セッションでは、ブラウザーがショートカットを横取りし、ファイルを閉じたいつもりがブラウザーのタブを閉じてしまうことがあります。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

@@ -217,8 +217,8 @@
       "t": "Graphviz Online 左侧是航空路线列表，右侧是根据同一列表绘制的城市环形图"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Graphviz Online 中的同一组城市布局成松散的网络，相连的城市彼此靠近"
+      "h": "06f42e70904f",
+      "t": "在 Graphviz Online 里平移查看航空路线网络，路线列表仍保持在视野内"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "你可以在 Engine 菜单中切换布局，而无需编辑 DOT 列表。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**如果您需要查看连接关系，请避开 Patchwork。**它显示了城市，却漏掉了所有路线。"
+      "h": "5882e73761d2",
+      "t": "**Patchwork 保留了全部 18 座城市，却丢掉了全部 51 条路线。**我们试的其他七种布局都显示了每条连线。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "。"
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online 能画出清晰的流程图吗？"
+      "h": "b11317fa6a98",
+      "t": "如果流程图的箭头压到了标签怎么办？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**线条可能穿过标题，或绕很长的远路。** 在手动编辑器里亲手摆放方框，团队之间交接流程图时能更清楚。"
+      "h": "9cd9450e4f4b",
+      "t": "**你没法把箭头拖开。**Graphviz Online 会替你布线，有时会穿过标题，或者在团队之间绕一大圈长路。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

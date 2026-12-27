@@ -177,8 +177,8 @@
       "t": "不需要模型也能執行範例。提供模型檔案後，就能根據文字生成圖片。"
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "如何更改工作流程？"
+      "h": "7e5a60af8668",
+      "t": "我能改動工作流程中的一步，而不用重建整個流程嗎？"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,12 +201,12 @@
       "t": "**是的，將 ComfyUI PNG 拖到畫布上就能還原工作流程**，前提是中繼資料仍保留在檔案中。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。我們將已儲存的 PNG 放到空白畫布上，六個方框全都帶著原有設定回來了，結果方框會保持空白，直到執行 Run 為止。"
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "可以一次編輯整個資料夾的照片嗎？"
+      "h": "f3d97cefe0d2",
+      "t": "我能對整個資料夾的照片套用同一項編輯嗎？"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**將工作流程匯出為 JSON，再透過 ComfyUI 的 API 自動處理。**Midjourney 的條款不允許自動輸入，因此需要讓數十張圖片使用相同構圖或尺寸時，ComfyUI 更合適。"
+      "h": "104e53dfc943",
+      "t": "**批次編輯需要寫一點程式。** 將工作流程匯出為 JSON，再用 ComfyUI 的 API 對每張照片執行。Midjourney 的條款排除了自動化輸入。"
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -365,8 +365,8 @@
       "t": "儲存的 PNG 只保存工作流程圖，不保存它指向的來源照片、模型或附加元件。如果你想讓提示和設定保持隱私，請從分享的副本中移除中繼資料。"
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "適合鞋子的方形裁切可能會切掉手提包的提把。在 16 GB 的 Mac 上，連續產生四張圖片可能要超過六分鐘。"
+      "h": "5c7d183062a4",
+      "t": "調整一整批產品照片的大小很直接。裁切則需要更仔細。同一種方形裁切能框住一雙鞋，也可能把手提包的提把裁掉。"
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -377,8 +377,8 @@
       "t": "生成圖片或影片需要什麼硬體？"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**使用 16 GB 的 Mac，生成每張圖片至少要預留一分鐘，影片則需要更久。**ComfyUI Desktop 需要 Apple 晶片和至少 8 GB 記憶體，建議使用 16 GB；較大的模型需要更多記憶體。"
+      "h": "c24f4e9bb00c",
+      "t": "**連續生成四張圖片，在 16 GB 的 Mac 上可能要超過六分鐘。** ComfyUI Desktop 需要 Apple silicon 和至少 8 GB 記憶體，建議 16 GB，較大的模型則需要更多。"
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",

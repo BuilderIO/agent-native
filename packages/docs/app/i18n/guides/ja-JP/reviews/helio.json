@@ -161,8 +161,8 @@
       "t": "知らないスケールで作曲するのに Helio は役立ちますか？"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**はい。Helio では、選んだ音階に含まれる行が明るく表示される**ので、音階に合わないノートを見つけやすくなります。\n\n曲の途中で音階を変えると、明るく表示される行も切り替わります。Custom scale mod を使うと、自分で編集できる音階 Studio Blues が追加されます。クリップでは、C Phrygian を選んで Apply を押すと Morning Tune が C Ionian から C Phrygian に変わり、別の行の組み合わせが明るく表示されます。Undo を使うと C Ionian に戻ります。この内蔵の変更は、隣にまだある Studio Blues とは別です。\n\n音階を変えたあとは、そのフレーズをもう一度聴いてみましょう。ノートの位置が変わることがあります。"
+      "h": "f7a6c41cedd5",
+      "t": "**Helio はスケール内の行を光らせます。** 暗い行上の音符はすぐに目立ちます。\n\nハイライトされた行は曲中のスケール変更に追従します。Morning Tune を C Ionian から C Phrygian に切り替えると、光る行の組み合わせが変わり、Undo で元に戻ります。\n\nHelio はそれらのスケールを自ら処理します。Custom scale モッドが、ここに表示されている編集可能なスケール Studio Blues を追加します。\n\nスケールを変更すると音符が動くこともあるため、同じ一節でも異なる響きになることがあります。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio でコードをアルペジオにできますか？"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**はい。ただし、Ableton Live のほうが手軽に始められます。** Live にはアルペジエーターが付属しています。\n\nHelio では、まずパターンを用意します。自分のノートから作るか、ここでは5種類から選べる Arpeggio patterns mod を使います。コードには最低3つのノートが必要で、取り消すと元に戻せます。"
+      "h": "c9c63aed6a9a",
+      "t": "**Helio はコードを個々の音符に分解する前にパターンを必要とします。** Ableton Live には、すぐに使えるアルペジエーターが付属しています。\n\n自分の音符からパターンを作るか、Arpeggio patterns モッドにある5つのパターンのいずれかを選びます。コードには少なくとも3つの音符が必要で、元に戻すには undo を使います。"
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",

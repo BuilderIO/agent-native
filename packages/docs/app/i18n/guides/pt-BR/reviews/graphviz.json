@@ -217,8 +217,8 @@
       "t": "Uma lista de rotas aéreas à esquerda e as mesmas rotas desenhadas como um círculo de cidades à direita no Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "As mesmas cidades no Graphviz Online como uma rede mais solta, com as cidades conectadas próximas umas das outras"
+      "h": "06f42e70904f",
+      "t": "Percorrendo a rede de rotas aéreas no Graphviz Online enquanto a lista de rotas permanece à vista"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Você pode alternar entre layouts no menu Engine sem editar a lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Evite o Patchwork se precisar ver as conexões.** Ele mostrou as cidades, mas deixou de fora todas as rotas."
+      "h": "5882e73761d2",
+      "t": "**O Patchwork manteve todas as 18 cidades, mas descartou todas as 51 rotas.** Os outros sete layouts que testamos mostraram todas as conexões."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "O Graphviz Online consegue criar um bom fluxograma?"
+      "h": "b11317fa6a98",
+      "t": "E se uma seta de fluxograma cruzar um rótulo?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Linhas podem cruzar um título ou fazer um desvio longo.** Posicionar caixas à mão em um editor manual pode deixar a entrega de um fluxograma entre equipes mais clara."
+      "h": "9cd9450e4f4b",
+      "t": "**Não é possível arrastar uma seta para fora do caminho.** O Graphviz Online roteia as linhas para você, às vezes cruzando um título ou fazendo um longo desvio entre equipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

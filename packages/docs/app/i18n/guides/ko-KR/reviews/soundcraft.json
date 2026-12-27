@@ -213,8 +213,8 @@
       "t": "SoundCraft에서 음성 아래로 음악을 페이드할 수 있나요?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**네, 쇼 전체의 페이드 효과를 한눈에 확인할 수 있습니다.** 음악 음량은 선으로 표시되며, 선 위의 점을 옮기면 페이드가 조정됩니다.\n\n**쇼 전체를 내보내기 전에 선택을 해제하세요.** 클립 하나가 선택된 상태라면 SoundCraft는 그 클립만 내보냅니다."
+      "h": "d5a7e987e56e",
+      "t": "**음악 트랙에 페이드를 직접 그립니다.** 목소리가 들어오는 부분에서 볼륨 선을 낮추고 마지막 단어 뒤에 다시 올리세요. 점을 이동하면 페이드가 바뀝니다.\n\n**쇼 전체를 내보내기 전에 선택 영역을 해제하세요.** 클립 하나가 여전히 선택되어 있으면 SoundCraft는 그 클립만 내보냅니다."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "SoundCraft에서 팟캐스트 음량을 적정 수준으로 맞출 수 있나요?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**네, 다만 loudness는 내보낸 뒤에만 나타납니다.** maximizer를 master track에 넣고 threshold를 낮추면 레벨을 올릴 수 있습니다.\n\n믹싱 중 실시간 loudness 표시가 없으므로, 목표에 맞추려면 한 번 내보낸 뒤 필요하면 조정해야 합니다."
+      "h": "e38ea0d8a544",
+      "t": "**팟캐스트 믹스를 -21.5 LUFS에서 -16 LUFS로 올렸습니다.** 마스터 트랙의 리미터 스레숄드를 낮추면 레벨이 올라갑니다.\n\nSoundCraft는 내보낸 뒤에만 라우드니스 수치를 표시하므로, 조정할 때마다 확인하려면 다시 내보내야 합니다."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "SoundCraft에서 긴 녹음을 처리할 수 있나요?"
+      "h": "4223a29c5efe",
+      "t": "긴 녹음 끝에 부분이 왜 사라졌나요?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**네, 세션이 녹음의 샘플링 속도와 일치하면 가능합니다.** 속도가 맞지 않으면 경고 없이 끝부분이 사라질 수 있습니다. 거의 2시간짜리 저희 녹음은 아래의 48 kHz 세션에서 마지막 22분을 잃었습니다.\n\n가져오기 전에 세션을 녹음의 44.1 kHz 속도로 설정하니 전체 녹음이 들어왔습니다."
+      "h": "7600af8c2346",
+      "t": "**샘플 레이트 불일치로 마지막 22분을 잃었습니다.** 48 kHz 세션으로 44.1 kHz에서 녹음한 거의 두 시간짜리 녹음을 가져올 때 SoundCraft는 아무 경고도 하지 않았습니다.\n\n가져오기 전에 세션을 녹음과 같은 44.1 kHz 레이트로 설정하니 전체 녹음이 들어왔습니다."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

@@ -185,16 +185,16 @@
       "t": "O app do celular faz backup dos álbuns selecionados quando você o abre e periodicamente em segundo plano, via Wi-Fi por padrão. Um iPhone decide quando os apps em segundo plano podem rodar, e alguns celulares Android os suspendem para economizar energia."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "É fácil compartilhar álbuns?"
+      "h": "f743e750ab48",
+      "t": "Posso compartilhar um álbum com a família que não usa o Immich?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**É fácil com pessoas no seu servidor, mais difícil com as demais.** Quem tem uma conta pode adicionar as próprias fotos a um álbum. "
+      "h": "419ae7964031",
+      "t": "**Os convidados podem usar um link se conseguirem acessar o seu servidor.** Quem tem uma conta no servidor pode adicionar as próprias fotos a um álbum. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "Para as outras pessoas, você pode criar um link com senha, data de validade e opção de enviar fotos. Os convidados ainda precisam de uma forma segura de acessar seu servidor, então o Google Photos é mais simples se você costuma enviar álbuns para parentes."
+      "h": "7d3f10a90cbf",
+      "t": "Para os convidados, você pode definir uma senha e uma data de validade no link e decidir se permite uploads. Os convidados ainda precisam de uma forma segura de acessar o seu servidor, então o Google Photos é mais simples se você costuma enviar álbuns para parentes."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",

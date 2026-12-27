@@ -157,12 +157,12 @@
       "t": "**アカウントを再接続し、スケジュールを設定し直す必要があります**。Agent-Native 版ではスケジュール機能とチャットアプリが無効になっています。"
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw に調べものを頼めますか？"
+      "h": "587f38c777dc",
+      "t": "OpenClaw は旅行費用を比較したり、運賃を追跡したりできますか？"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**情報を集めることはできますが、見せ方は Manus のほうが優れています。** OpenClaw のドキュメントには、2つの都市を訪れる費用を比較し、その後、運賃を追跡する例があります。"
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw は 2 つの旅程を比較した後も、運賃を見守り続けられます。** ドキュメントでは、Victoria と Vancouver の費用比較の後に、価格が下がったときのアラートが示されています。"
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "。"
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "OpenClaw に新しいことを教えられますか？"
+      "h": "76910e9367d4",
+      "t": "Manus のスキルを OpenClaw で再利用できますか？"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",

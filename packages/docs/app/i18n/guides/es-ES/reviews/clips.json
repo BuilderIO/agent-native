@@ -173,12 +173,12 @@
       "t": "¿Puedo quitar un error del principio o del final?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Sí, y a diferencia de Loom, recortar es gratis.** Las partes que recortas permanecen en gris en la línea de tiempo, para que puedas recuperarlas."
+      "h": "01ecedfde501",
+      "t": "Recortar es gratis en Clips, a diferencia de Loom. Las partes que cortas quedan en la línea de tiempo en gris, para que puedas recuperarlas."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**Recortar solo cambia lo que se reproduce.** Las partes recortadas siguen en el archivo original, así que, si muestran algo privado, exporta el vídeo editado, revísalo y comparte una nueva copia subida."
+      "h": "379ba13d87a5",
+      "t": "**El recorte deja el material original en el archivo.** Si cortas algo privado, exporta el video editado, revísalo y comparte solo la nueva subida."
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -209,12 +209,12 @@
       "t": "Las opciones para compartir de Agent-Native Clips, configuradas para que cualquiera con el enlace pueda acceder, con un interruptor para añadir una contraseña"
     },
     "rev:clips:story:comments.heading": {
-      "h": "babda53c3f4c",
-      "t": "¿Pueden comentar un momento concreto de tu vídeo?"
+      "h": "679b17f7fee6",
+      "t": "¿Puede un revisor señalar un momento concreto de la grabación?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "86b856cf2627",
-      "t": "**Sí. Cada comentario conserva su posición en la grabación**, así que nadie tiene que explicar a qué momento se refiere."
+      "h": "0cc58e1f9716",
+      "t": "**Cada comentario está vinculado a un punto de la línea de tiempo.** Un revisor puede señalar un error sin apuntar la hora."
     },
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",

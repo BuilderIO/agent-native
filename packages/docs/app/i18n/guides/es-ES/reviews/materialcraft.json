@@ -209,16 +209,16 @@
       "t": "Mosaicos verdes con acabado vidriado sobre una superficie redondeada"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "¿Cómo se verá el acabado en una esquina?"
+      "h": "1eb999edae62",
+      "t": "¿Puedo ver cómo brilla un material en un objeto 3D?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**La vista previa 3D facilita juzgar el brillo a lo largo de un borde.** Cuando el cubo gira, los reflejos se desplazan por las esquinas y revelan lo brillante que es la superficie."
+      "h": "c9477262ba6d",
+      "t": "**Gira el cubo para ver dónde capta la luz.** Los brillos se desplazan por sus esquinas, lo que facilita juzgar el brillo que en la vista plana."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "La vista plana facilita detectar repeticiones del mosaico, mientras que la vista previa 3D usa su propia iluminación en lugar de la de tu escena final."
+      "h": "07a7b0786156",
+      "t": "La vista plana es mejor para detectar dónde se repite el patrón. La vista previa 3D tiene su propia iluminación, así que el acabado puede verse distinto en tu escena."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

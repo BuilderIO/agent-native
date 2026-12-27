@@ -197,28 +197,28 @@
       "t": "Brave verwendet statt Google einen eigenen privaten Synchronisierungscode. Installieren Sie Brave auf Ihrem Smartphone, um Tabs und Passwörter zu teilen."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "Kann ich alles aus Chrome übernehmen?"
+      "h": "2598e25371a5",
+      "t": "Was wird von Chrome übernommen?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**Sie können Ihre Lesezeichen und Erweiterungen übernehmen.** Brave gibt an, dass Sie Chrome-Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren können."
+      "h": "d149657d8875",
+      "t": "**Brave sagt, dass es deine Chrome-Lesezeichen importieren kann.** Du kannst Erweiterungen aus dem Chrome Web Store installieren."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**Ihr Google-Konto synchronisiert die beiden Browser nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Synchronisierungscode."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "Sie können Chrome behalten, während Sie den Browser ausprobieren. Beginnen Sie mit ein paar Websites, die Sie täglich nutzen, und prüfen Sie, ob Sie sich anmelden können und Ihr Passwortmanager funktioniert."
+      "h": "d1510f73f375",
+      "t": "Du kannst Chrome neben Brave installiert lassen, während du umsteigst."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "Kann der Browser ohne Einrichtung Werbung blockieren?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**Sie müssen nichts Zusätzliches installieren.** Laut Brave blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern. Klicken Sie in der Adressleiste auf den Löwen, um zu sehen, was auf der gerade geöffneten Seite blockiert wurde."
+      "h": "bbb4a5d0b4ef",
+      "t": "**Es gibt nichts Zusätzliches zu installieren.** Brave sagt, dass Shields Werbeanzeigen und Tracker von Drittanbietern standardmäßig blockiert. Auf unseren beiden Beispielseiten meldete der Löwe in der Adressleiste fünf blockierte Elemente bei Harbor Ferries und keine bei Larkhollow Journal."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",

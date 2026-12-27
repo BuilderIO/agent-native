@@ -241,8 +241,8 @@
       "t": "Peut-il suivre le rythme quand mon ordinateur portable est en veille ?"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**Les deux ordinateurs doivent être en ligne en même temps.** Si vous modifiez une photo sur votre ordinateur de bureau pendant que votre ordinateur portable est en veille, laissez l’ordinateur de bureau allumé jusqu’à ce que l’ordinateur portable puisse récupérer la photo."
+      "h": "a9cfccb01743",
+      "t": "**Pour un transfert direct, les deux ordinateurs doivent être en ligne en même temps.** Si vous modifiez une photo sur votre ordinateur de bureau pendant que votre portable est en veille, gardez le bureau allumé jusqu’à ce que le portable puisse récupérer la photo."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +317,16 @@
       "t": "Puis-je empêcher une copie de renvoyer les modifications ?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**Oui. Un dossier en réception seule empêche vos modifications locales de se propager tout en continuant à recevoir les mises à jour de vos autres ordinateurs.** Un brouillon ajouté sur une copie manquait toujours à l’autre onze secondes plus tard."
+      "h": "3fcd7c02434e",
+      "t": "Un dossier en réception seule accepte les mises à jour de vos autres ordinateurs, mais garde vos modifications en local. Nous avons ajouté un brouillon à l’une des deux copies exécutées sur le même Mac. Onze secondes plus tard, l’autre copie ne l’avait toujours pas."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "Earth from Above en mode Réception seule, avec un ajout local et le Mac Studio indiqué comme autre appareil"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "Vous pouvez toujours ajouter un fichier à cette copie. Syncthing le signale comme un ajout local au lieu de l’envoyer à vos autres appareils."
+      "h": "05aa4d718b6f",
+      "t": "Syncthing a marqué le brouillon comme un ajout local."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",

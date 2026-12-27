@@ -105,8 +105,8 @@
       "t": "Google Calendar 手機應用程式如何搭配 Outlook 和 Apple 日曆使用"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "它能在不離開 Google Calendar 的情況下取代付費預約連結嗎？"
+      "h": "16b2ce8d6e75",
+      "t": "接案預約需要付費方案嗎？"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -429,20 +429,20 @@
       "t": "**重複活動無法從檔案匯入。** 我們試過的四個含重複活動的 .ics 檔案全部被拒絕。Outlook 和 iCloud 行事曆只能以唯讀分享連結連接。"
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "它如何處理跨帳號和隊友的每週規劃？"
+      "h": "7393b60bec6a",
+      "t": "我該如何找到對每個人都合適的時間？"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**它把多帳號疊加、隊友行程和找時段整合在一個鍵盤操作的網格裡。** D、W 和 M 在日、週、月之間切換，P 顯示隊友行事曆，⌘K 搜尋活動。\n\n當會議需要改期時，「Find a new time」會跨已連線的行事曆查看。在這個虛構的這一週裡，建議 1 PM 和 2 PM 的重疊面板來自選用的 Conflict Preview mod，我們尚未正式測試它。"
+      "h": "28d229005ba4",
+      "t": "**你可以同時查看隊友的行事曆和你連接的所有帳戶。** 按 W 查看週視圖，按 P 查看誰有空。D 和 M 切換到日和月檢視，⌘K 搜尋活動。\n\n要重新安排會議時，「尋找新時間」會在你的行事曆間尋找空檔。在這個虛構的週裡，建議 1 PM 和 2 PM 的重疊面板來自選用的 Conflict Preview 模組，我們尚未實機測試。"
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中一個合成的一週，側邊欄有 Scheduling、Meet with 和 My calendars，活動面板有 Find a new time，還有選用的 Conflict Preview mod 為一場重疊會議建議了 1 PM 和 2 PM"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**如果一個基本預約頁面就夠了，Google Calendar 本來就讓每個個人帳號免費擁有一個。** 額外功能要另外付費給 Google：符合資格的付費方案能一次檢查多個行事曆、寄出賓客提醒，並接受 Stripe 付款。"
+      "h": "be58baef94d2",
+      "t": "**個人 Google Calendar 帳戶包含一個免費預約頁面。** 符合資格的付費方案還能同時檢查多個行事曆、傳送訪客提醒，並收取 Stripe 付款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
       "h": "57ff6859078b",

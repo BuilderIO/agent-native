@@ -445,12 +445,12 @@
       "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio peut-il écrire, séparer les parties et exporter une partition d’ensemble ?"
+      "h": "9d57d1b15a04",
+      "t": "Puis-je donner à chaque musicien une partie tirée de la même partition ?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**Oui, avec les parties liées et l’exportation complète inclus gratuitement.** Les valeurs de notes se trouvent le long de la barre d’outils supérieure, à côté des palettes pour les nuances et les articulations, et la lecture suit la partition mesure par mesure dans le clip d’ouverture.\n\nChaque instrumentiste reçoit un onglet de partie liée, et la boîte de dialogue Export permet de choisir la partition principale ou des parties individuelles en PDF, audio, MIDI ou MusicXML."
+      "h": "c0bb5caaef14",
+      "t": "**La partie de chaque musicien reste liée à la partition complète.** Pendant que vous écrivez, la barre d’outils définit les durées de notes, les palettes ajoutent nuances et articulations, et la lecture suit la partition mesure par mesure.\n\nOuvrez l’onglet d’un musicien pour ne voir que sa musique. Vous pouvez exporter gratuitement la partition complète ou les parties individuelles en PDF, audio, MIDI ou MusicXML."
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

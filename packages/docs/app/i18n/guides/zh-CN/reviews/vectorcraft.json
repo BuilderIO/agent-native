@@ -189,24 +189,24 @@
       "t": "如果客户只需要查看或打印徽标，请发送 PDF。如果对方需要可编辑的 .ai 文件，请用 Illustrator 完成工作。"
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "您的压感笔绘图板能用吗？"
+      "h": "d63cdb6b2e3e",
+      "t": "VectorCraft 的笔压有多可靠？"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**数位板有未关闭的问题反馈。** VectorCraft 问题跟踪器上的人反馈点击无响应、线条忽略压感，不过一位 Linux 用户说更新修复了他的问题。"
+      "h": "03eb9ca5801b",
+      "t": "**一些平板用户反映，用力按并不会让线条有任何变化。**VectorCraft 的缺陷追踪器里也有关于点击无反应的报告。一位 Linux 用户说，一次更新修好了他的问题。"
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "我们自己还没有测试过数位板。用户还反馈在 Mac 上重新映射了图层堆叠快捷键，以及信封扭曲后控制点卡住。"
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "图像描摹效果够好吗？"
+      "h": "1ad1cccb0056",
+      "t": "描摹出的图像和原图有多接近？"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**描摹对风格化作品比真实还原的效果更好。** 颜色可能偏移，细部可能看起来斑驳，正如这只蝴蝶中橙色变成了棕色。\n\n“扩展”（Expand）让你给单个形状重新上色，但在一张繁忙照片上很慢。VectorCraft 建议从宽度不超过1,500像素的图片开始。"
+      "h": "bda581d18317",
+      "t": "**描摹之后，蝴蝶的橙色变成了棕色。**细小细节看起来也可能斑斑点点。所以描摹更适合做风格化插画的起点，而不是忠实的复制品。\n\nExpand 可以单独给每个形状换色，但处理繁忙的照片时这很慢。VectorCraft 建议从宽度不超过 1,500 像素的图像开始。"
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",

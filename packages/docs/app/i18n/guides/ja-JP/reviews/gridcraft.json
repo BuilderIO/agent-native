@@ -201,8 +201,8 @@
       "t": "GridCraftによると、グラフ、画像、コメントは引き継がれません。"
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "GridCraft で数式は使えますか？"
+      "h": "fbd5e27fbaaf",
+      "t": "GridCraft で使える Excel の数式はどれですか？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
       "h": "8814168e7976",
@@ -285,16 +285,16 @@
       "t": "GridCraftのコマンドラインツールでは、6つの編集可能な.xlsmファイルにマクロコードが保持されていました。マクロがExcelでまだ実行できるかどうか、またデスクトップアプリがマクロを保持するかどうかは確認していません。"
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "GridCraft で PivotTable を作成できますか？"
+      "h": "8d883765936d",
+      "t": "ピボットテーブルで売上を月ごとに集計できますか？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**はい、ただし日付が合計に含まれてしまうことがあります。** GridCraftは最初、私たちの日付を月別に売上を集計する代わりに金額として加算していました。"
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft は最初、日付を売上数値のように合計してしまいました。** 日付を月単位のグループに移動しなければなりませんでした。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excelは日付を自動で集計しました。GridCraftで月別に集計しても、Macでは同じ合計が得られました。"
+      "h": "8cb8756e42ea",
+      "t": "Excel は日付を自動でグループ化しました。その後、どちらの Mac アプリも同じ合計になりました。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +313,8 @@
       "t": "ドラッグして配置できなかった"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "という人がいました。締め切り前にグループ化を設定する時間を確保してください。"
+      "h": "e335dd95e026",
+      "t": " 位置に収めました。"
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +365,8 @@
       "t": "**毎月繰り返すデータの取り込みには、Excelを使い続けましょう。**GridCraftにはPower Queryがありません。1回限りの作業なら、任意で追加できるAgent-NativeのModを使って、2つのシートを比較したり、月別の列をピボットテーブル用の行に変換したりできます。"
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "グラフはクライアントに見せられる状態ですか？"
+      "h": "3418d27bf91c",
+      "t": "2つのグラフに同じスケールを適用できますか？"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",

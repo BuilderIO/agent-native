@@ -445,12 +445,12 @@
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio能撰寫樂譜、拆分分譜，並匯出合奏總譜嗎？"
+      "h": "9d57d1b15a04",
+      "t": "我能從同一份總譜給每位演奏者一份分譜嗎？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**可以，而且連結分譜和完整匯出功能都免費包含在內。** 音符時值沿著頂部工具列排列，旁邊是強弱記號和演奏法記號的面板，在開頭的片段中，播放會逐小節跟隨樂譜。\n\n每位演奏者都有一個連結分譜分頁，匯出對話框讓你可以選擇將主樂譜或個別分譜匯出為PDF、音訊、MIDI或MusicXML。"
+      "h": "c0bb5caaef14",
+      "t": "**每位演奏者的分譜都與總譜保持連動。** 寫作時，工具列會設定音符長度，調色盤會加入力度和發音標記，播放也會逐小節跟隨總譜。\n\n開啟演奏者的分頁，即可只看到他們的樂譜。你可以免費把總譜或個別分譜匯出為 PDF、音訊、MIDI 或 MusicXML。"
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

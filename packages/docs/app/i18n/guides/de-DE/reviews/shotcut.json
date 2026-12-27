@@ -93,8 +93,8 @@
       "t": "Ein Reisevideo in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Videomaterial und Musik in der Zeitleiste"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
+      "h": "cd38245cf916",
+      "t": "Shotcuts Motion Tracker mit einem grünen Rahmen über einer roten Hütte neben einem verschneiten Bach"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -261,8 +261,8 @@
       "t": "Kann Shotcut ein vertikales Video für TikTok oder Reels erstellen?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**Ja. In einem vertikalen Projekt vergrößerst du jede weite Einstellung, bis sie den Rahmen füllt.** Shotcut findet das Motiv nicht für dich, also platzierst du jede Einstellung selbst."
+      "h": "dcdc7e16a141",
+      "t": "In einem vertikalen Projekt vergrößerst du jede weite Einstellung, bis sie den Rahmen ausfüllt. **Shotcut wird das Motiv nicht für dich finden**, also platzierst du jede Einstellung selbst."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +301,8 @@
       "t": "Kann Shotcut ein sich bewegendes Motiv verfolgen?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**Ja. Motion Tracker folgte einer roten Hütte über unseren Clip, sobald wir einen Kasten um sie gezogen hatten.** "
+      "h": "3aaff895b887",
+      "t": "Wir haben ein Kästchen um eine rote Hütte gezeichnet. **Motion Tracker folgte der Hütte durch den Clip.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +528,6 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut verfolgt einen Punkt auf einem fiktiven Fähren-Vermessungsclip durch die Vorschau."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut verfolgt einen Punkt auf einem fiktiven Fähren-Vermessungsclip durch die Vorschau."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "Es war nicht nur vollkommen stabil, sondern auch ein hervorragendes Schnitterlebnis bei 1080p60fps."
@@ -585,12 +573,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Wie funktioniert die Bearbeitung mit mehreren Spuren in Shotcut?"
+      "h": "e987b2d110c9",
+      "t": "Kann Shotcut einen mehrspurigen Film vom Schnitt bis zum Export verarbeiten?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**Titel, Überblendungen, Farbe und Musik passen alle auf eine Timeline, aber Exporte sind langsam.** Ein fünfminütiger Film brauchte auf demselben Mac für den Export etwa viermal so lange wie in Final Cut Pro."
+      "h": "c52e8f158226",
+      "t": "Titel, Überblendungen, Farbe und Musik passen alle auf eine Zeitleiste. **Unser fünfminütiger Film brauchte auf demselben Mac etwa viermal so lange für den Export wie in Final Cut Pro.**"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -657,12 +645,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcuts Motion Tracker mit einem grünen Rahmen über einer roten Hütte neben einem verschneiten Bach"
+      "h": "9cd9d1aadf61",
+      "t": "Ein grüner Tracking-Kasten folgt einer roten Form über eine illustrierte Berglandschaft in Shotcut"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "der grüne Rahmen folgt der Hütte"
+      "h": "e7b6030e5b8c",
+      "t": "das Nachverfolgen einer sich bewegenden Form in einem zweiten Clip"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -681,12 +669,12 @@
       "t": "Der Reframe-Filter von Shotcut"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Ein vertikales Aurora-Video in Shotcut mit dem Text This is what aurora looks like from above"
+      "h": "5d9ab261f7c5",
+      "t": "Shotcut spielt ein vertikales Video des Nordlichts mit einem Titel über dem Himmel ab"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "ein vertikales Projekt, in dem ein breiter Clip vergrößert wurde, bis er den ganzen Bildausschnitt ausfüllt"
+      "h": "8a370e1dbdb5",
+      "t": "ein vertikales Projekt mit einem Titel über dem Material"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -695,6 +683,14 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "abgeschlossener Export im Jobs-Panel"
+    },
+    "rev:shotcut:slides[2].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

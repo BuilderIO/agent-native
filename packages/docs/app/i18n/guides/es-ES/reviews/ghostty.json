@@ -89,12 +89,12 @@
       "t": "La salida de un registro de Git en Ghostty, con marcas verdes y rojas junto a cada archivo modificado y el indicador de comandos abajo"
     },
     "rev:ghostty:slides[0].alt": {
-      "h": "813dfe30f57d",
-      "t": "Terminal de Ghostty con una búsqueda inventada en el registro de un ferry."
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty avanza por los resultados de búsqueda en la salida de la terminal."
     },
     "rev:ghostty:slides[0].clip.alt": {
-      "h": "813dfe30f57d",
-      "t": "Terminal de Ghostty con una búsqueda inventada en el registro de un ferry."
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty avanza por los resultados de búsqueda en la salida de la terminal."
     },
     "rev:ghostty:slides[1].alt": {
       "h": "b0efaa928374",
@@ -221,16 +221,16 @@
       "t": "."
     },
     "rev:ghostty:story:search.heading": {
-      "h": "08c0b9abf40c",
-      "t": "¿Puedes encontrar algo en la salida anterior?"
+      "h": "290b6a71ccc6",
+      "t": "¿Puedo encontrar un error que salió de la pantalla?"
     },
     "rev:ghostty:story:search.b[0].t[0]": {
-      "h": "8afe18b1378f",
-      "t": "**Sí, y basta para encontrar un error por el que ya se había desplazado.** Pulse Command-F en Mac o Ctrl-Shift-F en Linux para buscar en todo el panel. Las reseñas antiguas que dicen que esta función no está disponible ya están desactualizadas."
+      "h": "fb4eb70f2200",
+      "t": "**La búsqueda cubre todo el panel.** Pulsa Command-F en un Mac o Ctrl-Shift-F en Linux para encontrar un error en el historial desplazable."
     },
     "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty con un cuadro de búsqueda para reftable, una de cuatro coincidencias resaltada en naranja y las demás en amarillo"
+      "h": "34ab7b454b17",
+      "t": "Ghostty salta entre las líneas coincidentes en la terminal y resalta la coincidencia actual en naranja"
     },
     "rev:ghostty:story:search.b[2].t[0]": {
       "h": "24d320a9690f",
@@ -365,8 +365,8 @@
       "t": "**Por lo general, basta con una línea para hacer un cambio**, como elegir otro tamaño de fuente. Lo que lleva tiempo es encontrar el nombre de la opción la primera vez."
     },
     "rev:ghostty:story:settings.b[2].t[0]": {
-      "h": "03bf5e55a7f2",
-      "t": "Ghostty puede mostrar una explicación de cada opción."
+      "h": "77af8a277a99",
+      "t": "Ghostty puede imprimir una descripción de cada ajuste. Aquí explica desde qué borde de la pantalla puede deslizarse la terminal rápida."
     },
     "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
@@ -377,8 +377,8 @@
       "t": "para Mac"
     },
     "rev:ghostty:story:settings.b[4].t[0]": {
-      "h": "bfbc19b6f6b0",
-      "t": "Puede que no tenga que cambiar nada. Ghostty está pensado para funcionar sin ajustes, así que úselo unos días antes de empezar a configurarlo."
+      "h": "4f66794528d3",
+      "t": "Si los valores predeterminados te convienen, puedes ejecutar Ghostty sin un archivo de ajustes."
     },
     "rev:ghostty:story:settings.credit[0]": {
       "h": "949b2bad4e06",

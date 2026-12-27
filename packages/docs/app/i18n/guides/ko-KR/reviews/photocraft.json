@@ -217,12 +217,12 @@
       "t": "결과 26개 모두 보기"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "브러시 선이 매끄럽게 그려지나요?"
+      "h": "1f60b98faff2",
+      "t": "마우스로 그린 곡선은 얼마나 매끈한가요?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**큰 부드러운 브러시는 부드러운 획을 만들었지만, 작고 딱딱한 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 마우스로만 작업했습니다."
+      "h": "318bf1b437c8",
+      "t": "큰 부드러운 브러시는 매끈한 획을 만들어 냈습니다. **작고 딱딱한 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 저희는 마우스만 사용했습니다."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "사진에서 사물을 제거할 수 있나요?"
+      "h": "99914add5936",
+      "t": "객체를 제거한 뒤 PhotoCraft는 빈틈을 얼마나 잘 메우나요?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,8 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "PhotoCraft 웹 에디션에서 같은 올빼미를 대상으로 Object Selection을 드래그하면 눈과 부리는 유지되지만 귀깃 두 개와 몸통은 놓치며, 레이어 마스크를 추가하면 나머지를 가릴 수 있다."
+      "h": "e896984049a5",
+      "t": "PhotoCraft 웹 에디션에서는 Object Selection이 올빼미의 눈과 부리는 유지했지만, 귀 깃 두 개와 몸통은 놓쳤습니다. 레이어 마스크를 적용하면 그 선택 범위 밖의 모든 것이 숨겨집니다."
     },
     "rev:photocraft:story:cutouts.clip.alt": {
       "h": "c01e4c62f430",

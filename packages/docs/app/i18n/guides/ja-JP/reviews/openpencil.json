@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "OpenPencilでデザインシステムを運用できますか？"
+      "h": "3aa5aa3c7811",
+      "t": "Figma コンポーネントをチーム全体で再利用できますか？"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**チームライブラリを運用するより、コンポーネントを再利用するほうが簡単です。** IT-WalletのヘッダーにはColor、Navigation、User Statusのオプションがありますが、フォントに関する5つの警告はそのままです。"
+      "h": "1bb7794d5827",
+      "t": "**取り込んだコンポーネントは再利用できますが、OpenPencil は Figma のチームライブラリに接続できません。** IT-Wallet のヘッダーには Color、Navigation、User Status のオプションが残っており、5つのフォントに関する警告も表示されています。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "スタイルは再利用できますが、新しいテキストスタイルやカラースタイルは作成できません。ファイルをまたいで変更を公開するには、OpenPencilはFigmaの共有ライブラリに接続できないため、Figmaを使い続けてください。"
+      "h": "f5f1f0c4b737",
+      "t": "既存のスタイルは適用できますが、新しいテキストスタイルやカラースタイルは作成できません。ファイルを超えてコンポーネントを共有するには、OpenPencil ライブラリを公開するか、チームの既存ライブラリを Figma に置いたままにしてください。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -565,8 +565,8 @@
       "t": "編集されたファイルはFigmaにそのまま戻ってきますか？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**OpenPencilの中で見た目が異なって見えるファイルも、Figmaに戻すと元のような見た目になることがよくあります。** Figmaは当社の保存したコピー20件すべてを、見出しを編集可能なまま開き、19件は編集箇所を除いて元のものと一致しました。"
+      "h": "37b6b4ac45c9",
+      "t": "Figma では20コピーすべてを見出しを編集できる状態で再オープンしました。**19コピーでは、今回の編集を除いてデザインが元のまま一致していました。**"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
       "h": "7f076ae13f39",

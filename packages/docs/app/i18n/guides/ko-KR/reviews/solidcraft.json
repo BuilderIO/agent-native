@@ -193,20 +193,20 @@
       "t": "**가져온 STEP 어셈블리는 서로 잠긴 채로 시작합니다.** 스케치나 mate 없이 도착하므로, Unlock Contents를 사용하고 부품이 미끄러지거나 회전해야 하는 곳마다 조인트를 추가하세요."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "출력하기 전에 부품 내부를 볼 수 있나요?"
+      "h": "0b2edb30ff4f",
+      "t": "구멍이 완전히 관통했는지 어떻게 알 수 있나요?"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**네, 단면 뷰로 부품을 잘라 내부를 확인할 수 있습니다.** 이 베어링 플레이트의 줄무늬는 절단면이 고체 재료를 통과하는 부분을 보여 줍니다."
+      "h": "dc3052de5789",
+      "t": "**단면 보기는 부품을 가로질러 절단합니다.** 이 베어링 플레이트에서는 줄무늬가 단단한 재질을 표시합니다. 중간에 멈춘 구멍은 아래쪽에 재질 띠를 남깁니다."
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "SolidCraft에서 베어링 플레이트를 자른 단면 뷰. 절단면에 대각선이 표시되어 있음"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "절단 기능으로 구멍이 얼마나 깊이 이어지는지 확인하세요. 볼트가 맞는지 확인하려면 지름도 살펴보세요."
+      "h": "48fa75266948",
+      "t": "볼트에서는 깊이가 질문의 절반일 뿐입니다. 지름도 구멍에 맞아야 합니다."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",

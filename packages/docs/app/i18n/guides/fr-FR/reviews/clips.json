@@ -173,12 +173,12 @@
       "t": "Puis-je couper une erreur au début ou à la fin ?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Oui, et contrairement à Loom, le raccourcissement est gratuit.** Les parties coupées restent en gris sur la timeline, ce qui vous permet de les récupérer."
+      "h": "01ecedfde501",
+      "t": "Le découpage est gratuit dans Clips, contrairement à Loom. Les parties coupées restent sur la timeline en gris, si bien que vous pouvez les réintégrer."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**Le raccourcissement modifie uniquement la lecture.** Les parties coupées sont toujours dans le fichier d’origine. Si elles montrent quelque chose de privé, exportez la vidéo modifiée, vérifiez-la puis partagez-en une nouvelle version téléversée."
+      "h": "379ba13d87a5",
+      "t": "**Le découpage laisse les images d’origine dans le fichier.** Si vous coupez un passage privé, exportez la vidéo modifiée, vérifiez-la et ne partagez que le nouvel envoi."
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -209,12 +209,12 @@
       "t": "Options de partage dans Agent-Native Clips, réglées sur « Toute personne disposant du lien », avec une option pour ajouter un mot de passe"
     },
     "rev:clips:story:comments.heading": {
-      "h": "babda53c3f4c",
-      "t": "Les personnes peuvent-elles commenter un moment précis de votre vidéo ?"
+      "h": "679b17f7fee6",
+      "t": "Un relecteur peut-il indiquer un moment précis de l’enregistrement ?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "86b856cf2627",
-      "t": "**Oui. Chaque commentaire reste associé à son moment dans l’enregistrement**, pour que personne n’ait besoin de préciser de quel passage il s’agit."
+      "h": "0cc58e1f9716",
+      "t": "**Chaque commentaire est lié à un point de la timeline.** Un relecteur peut signaler une erreur sans noter l’heure."
     },
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",

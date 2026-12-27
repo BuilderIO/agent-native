@@ -225,12 +225,12 @@
       "t": "Déplier une pièce pliée peut exporter un DXF plat avec ses découpes de trous intactes (les nôtres ont conservé les cinq), même si nous n'avons pas plié une pièce physique pour vérifier la marge de pliage."
     },
     "rev:freecad:story:resize-a-part.heading": {
-      "h": "2f179b8c53ff",
-      "t": "Est-il facile de réviser une pièce ?"
+      "h": "425e8ddafd5c",
+      "t": "Puis-je redimensionner une pièce sans redessiner les trous ?"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "93ae98a03722",
-      "t": "**FreeCAD convient bien aux familles de pièces bâties à partir de la même esquisse.** Liez une cote à un tableur et vous pouvez changer les tailles sans redessiner les trous.\n\nChanger la cellule du tableur qui contrôle l'épaisseur d'une pièce peut redimensionner le corps tout en gardant les creux et les trous traversants alignés.\n\nSi la prochaine révision dépend d'une esquisse SOLIDWORKS, conservez l'original. Nous n'avons pas pu ouvrir les pièces natives essayées, et nous n'avons pas vérifié que les esquisses ou les appariements d'assemblage se transfèrent."
+      "h": "ba988eecc42c",
+      "t": "**Une seule esquisse peut piloter toute une famille de pièces.** Liez ses cotes à des cellules de tableur et modifiez les valeurs là-bas.\n\nChanger la cellule qui contrôle l’épaisseur d’une pièce peut redimensionner le corps tout en gardant cavités et trous traversants alignés.\n\nSi la prochaine révision dépend d’une esquisse SOLIDWORKS, conservez l’original. Nous n’avons pas pu ouvrir les pièces natives essayées, et nous n’avons pas vérifié que les esquisses ou les contraintes d’assemblage se transfèrent."
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",

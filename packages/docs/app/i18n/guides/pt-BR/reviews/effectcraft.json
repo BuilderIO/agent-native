@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "Quanto controle você tem sobre o movimento?"
+      "h": "e509622b9e6b",
+      "t": "Consigo controlar como um título acelera e desacelera?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Você encontra boa parte do que usaria no After Effects.** Você define o tempo de cada camada com quadros-chave e depois ajusta a velocidade dela em um Editor de Gráficos abaixo da imagem."
+      "h": "8aa2ac5476ff",
+      "t": "Como no After Effects, os quadros-chave definem a duração de cada camada. **O Graph Editor permite moldar a velocidade entre os quadros-chave.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "A linha mostra a velocidade do movimento em cada instante. O pico indica onde o movimento é mais rápido, e as extremidades planas mostram onde ele começa e para."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Se você não quiser mexer em um gráfico, o Easy Ease suaviza o início e o fim para você.** Também há "
+      "h": "e6d455fdbae8",
+      "t": "O Easy Ease suaviza o início e o fim sem exigir que você edite a curva. Também há "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,8 +313,8 @@
       "t": "Dá para colocar um título sobre seu próprio vídeo?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Sim.** Coloque o título acima do clipe na linha do tempo para que ele apareça sobre o vídeo."
+      "h": "9b55abe55f38",
+      "t": "**Um título em uma camada acima do seu clipe aparece sobre o vídeo.**"
     },
     "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
       "h": "9c31b50df739",

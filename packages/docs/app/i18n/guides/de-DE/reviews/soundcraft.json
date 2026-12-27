@@ -213,8 +213,8 @@
       "t": "Kann SoundCraft Musik unter einer Stimme ausblenden?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**Ja, und Sie können alle Überblendungen in der Sendung auf einmal sehen.** Die Lautstärke der Musik wird als Linie dargestellt. Wenn Sie einen Punkt darauf verschieben, verändert sich die Überblendung.\n\n**Heben Sie die Auswahl auf, bevor Sie die ganze Sendung exportieren.** Ist noch ein Clip ausgewählt, exportiert SoundCraft nur diesen Clip."
+      "h": "d5a7e987e56e",
+      "t": "**Du zeichnest den Fade auf der Musikspur ein.** Senke die Lautstärkekurve dort, wo die Stimme einsetzt, und bringe sie nach dem letzten Wort wieder hoch. Das Verschieben eines Punkts verschiebt den Fade.\n\n**Leere deine Auswahl, bevor du die ganze Sendung exportierst.** Wenn ein Clip noch ausgewählt ist, exportiert SoundCraft nur diesen Clip."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "Kann SoundCraft einen Podcast auf die richtige Lautheit bringen?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**Ja, wobei die Lautheit erst nach dem Export sichtbar wird.** Lege den Maximizer auf die Master-Spur und senke seine Schwelle, um den Pegel anzuheben.\n\nDa es beim Mischen keine Live-Anzeige der Lautheit gibt, erreichst du einen Zielwert mit einem Export und bei Bedarf einer Anpassung."
+      "h": "e38ea0d8a544",
+      "t": "**Wir haben unseren Podcast-Mix von −21.5 auf −16 LUFS angehoben.** Wenn du die Schwelle am Maximizer der Master-Spur senkst, steigt der Pegel.\n\nSoundCraft zeigt die Lautstärke-Messung erst nach dem Export, sodass jede Anpassung einen weiteren Export zur Prüfung braucht."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "Kommt SoundCraft mit langen Aufnahmen zurecht?"
+      "h": "4223a29c5efe",
+      "t": "Warum ist das Ende einer langen Aufnahme verschwunden?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**Ja, wenn die Session zur Sample-Rate der Aufnahme passt.** Wenn die Raten nicht übereinstimmen, kann das Ende ohne Warnung verschwinden: Unsere knapp zweistündige Aufnahme verlor in der unten gezeigten Session mit 48 kHz ihre letzten 22 Minuten.\n\nWenn wir die Session vor dem Import auf die Rate von 44.1 kHz der Aufnahme eingestellt haben, kam die vollständige Aufnahme herein."
+      "h": "7600af8c2346",
+      "t": "**Eine Abweichung bei der Sample-Rate hat uns die letzten 22 Minuten gekostet.** SoundCraft gab keine Warnung, als wir eine fast zweistündige Aufnahme mit 44.1 kHz in eine 48-kHz-Sitzung importierten.\n\nWenn wir die Sitzung vor dem Import auf die 44.1-kHz-Rate der Aufnahme stellten, kam die ganze Aufnahme herein."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

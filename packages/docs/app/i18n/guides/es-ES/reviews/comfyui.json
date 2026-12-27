@@ -177,8 +177,8 @@
       "t": "Puedes ejecutar el ejemplo sin un modelo. Añade archivos de modelo para generar una imagen a partir de texto."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "¿Cómo se cambia un flujo de trabajo?"
+      "h": "7e5a60af8668",
+      "t": "¿Puedes cambiar un paso sin reconstruir el flujo de trabajo?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,12 +201,12 @@
       "t": "**Sí, al arrastrar un PNG de ComfyUI al lienzo se restaura su flujo de trabajo**, siempre que los metadatos sigan en el archivo. Un usuario contó que cargó un diseño completo con solo arrastrar al editor una captura de pantalla de la documentación. Soltamos un PNG guardado sobre un lienzo en blanco y volvieron a aparecer los seis cuadros con sus ajustes, con los cuadros de resultado vacíos hasta ejecutar Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "¿Puedes editar una carpeta de fotos de una vez?"
+      "h": "f3d97cefe0d2",
+      "t": "¿Puedes aplicar la misma edición a una carpeta de fotos?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**Exporta el flujo de trabajo como JSON y automatízalo mediante la API de ComfyUI.** Las condiciones de Midjourney no permiten la entrada automatizada, así que ComfyUI encaja mejor cuando necesitas aplicar el mismo encuadre o cambio de tamaño a decenas de fotos."
+      "h": "104e53dfc943",
+      "t": "**Las ediciones por lotes requieren algo de programación.** Exporta el flujo de trabajo como JSON y luego usa la API de ComfyUI para ejecutarlo en cada foto. Los términos de Midjourney descartan la entrada automatizada."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -365,8 +365,8 @@
       "t": "El PNG guardado almacena solo el grafo del flujo de trabajo, no la foto fuente, los modelos ni los complementos a los que apunta. Elimina los metadatos de las copias compartidas si quieres que tus prompts y ajustes sigan siendo privados."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "Un recorte cuadrado que sirve para zapatos puede cortar las asas de un bolso. En un Mac de 16 GB, generar cuatro imágenes seguidas puede llevar más de seis minutos."
+      "h": "5c7d183062a4",
+      "t": "Redimensionar un catálogo de fotos de productos es sencillo. Recortar necesita más cuidado. El mismo recorte cuadrado que encuadra un par de zapatos puede cortarle las asas a un bolso."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -377,8 +377,8 @@
       "t": "¿Qué equipo necesitas para imágenes o vídeos?"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**Calcula un minuto o más por imagen en un Mac de 16 GB, y mucho más para vídeo.** ComfyUI Desktop necesita un chip de Apple y al menos 8 GB de memoria. Se recomiendan 16 GB y los modelos más grandes necesitan más."
+      "h": "c24f4e9bb00c",
+      "t": "**Generar cuatro imágenes seguidas puede llevar más de seis minutos en un Mac de 16 GB.** ComfyUI Desktop necesita Apple silicon y al menos 8 GB de memoria, con 16 GB recomendados, y los modelos más grandes necesitan más."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",

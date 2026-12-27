@@ -381,12 +381,12 @@
       "t": "Puis-je rechercher dans plusieurs comptes Gmail à la fois ?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Oui. La recherche multi-comptes est le principal flux de travail que l'application web de Gmail ne vous offre pas.** Connectez plus d'un compte Gmail et une seule boîte de réception affichera leurs conversations ensemble, au lieu de vous obliger à changer d'onglet.\n\nUne seule recherche couvre tous les comptes connectés avec les termes que vous connaissez de Gmail, tels que from: et is:unread. Le projet Mail le documente, et nous avons testé la recherche avec un seul compte."
+      "h": "9f2c83736297",
+      "t": "Selon le projet Mail, **une seule recherche couvre tous vos comptes Gmail connectés.** Les conversations de ces comptes apparaissent dans la même boîte de réception.\n\nVous pouvez utiliser les filtres Gmail familiers tels que from: et is:unread. Nous avons testé la recherche avec un seul compte."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Comment fonctionne la lecture, la réponse et le classement des fils ?"
+      "h": "fc40a42d19cd",
+      "t": "Puis-je vider ma boîte de réception sans utiliser la souris ?"
     },
     "rev:mail:story:keyboard-triage.body": {
       "h": "579fd02ee538",
@@ -397,8 +397,8 @@
       "t": "Un fil synthétique ouvert dans Agent-Native Mail avec un brouillon de réponse, les commandes Send later et Remind me, des indications au clavier en bas, et le mod optionnel Unanswered questions qui signale une question manquée"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Puis-je diviser ma boîte de réception, automatiser le classement ou lire à côté de la liste ?"
+      "h": "3a2a46e82433",
+      "t": "Comment trier les courriers entrants dans des onglets ?"
     },
     "rev:mail:story:splits-and-rules.body": {
       "h": "23a4fb4471a5",

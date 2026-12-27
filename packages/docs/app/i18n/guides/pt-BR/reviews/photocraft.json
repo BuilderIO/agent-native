@@ -217,12 +217,12 @@
       "t": "Veja os 26 resultados"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "Os traços de pincel ficam suaves?"
+      "h": "1f60b98faff2",
+      "t": "Quão suaves são as curvas desenhadas com o mouse?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Pincéis grandes e macios produziram traços suaves, mas curvas rápidas com um pincel pequeno e duro saíram angulosas.** Usamos apenas um mouse."
+      "h": "318bf1b437c8",
+      "t": "Pincéis grandes e macios deram traços suaves. **Curvas rápidas com um pincel pequeno e duro saíram angulosas.** Usamos só o mouse."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "Ele consegue remover um objeto de uma foto?"
+      "h": "99914add5936",
+      "t": "Quão bem o PhotoCraft preenche o espaço depois que você remove um objeto?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,8 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "Na edição web do PhotoCraft, arrastar o Object Selection ao redor da mesma coruja manteve o olho e o bico, mas deixou de fora os dois tufos de orelha e o corpo; adicionar uma máscara de camada oculta o restante."
+      "h": "e896984049a5",
+      "t": "Na edição web do PhotoCraft, a Seleção de Objeto manteve o olho e o bico da coruja, mas perdeu as duas tufas das orelhas e o corpo. Aplicar uma máscara de camada esconde tudo o que está fora dessa seleção."
     },
     "rev:photocraft:story:cutouts.clip.alt": {
       "h": "c01e4c62f430",

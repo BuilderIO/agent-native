@@ -201,8 +201,8 @@
       "t": "GridCraft에 따르면 차트, 그림, 메모는 가져오지 못해요."
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "GridCraft에서 수식이 제대로 작동하나요?"
+      "h": "fbd5e27fbaaf",
+      "t": "GridCraft에서 Excel 수식 중 무엇을 사용할 수 있나요?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
       "h": "8814168e7976",
@@ -285,16 +285,16 @@
       "t": "GridCraft의 명령줄 도구는 편집 가능한 .xlsm 파일 6개에 매크로 코드를 유지했습니다. 매크로가 Excel에서 여전히 실행되는지, 데스크톱 앱이 매크로를 보존하는지는 확인하지 않았습니다."
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "GridCraft에서 피벗 테이블을 만들 수 있나요?"
+      "h": "8d883765936d",
+      "t": "PivotTable에서 매출을 월별로 그룹화할 수 있나요?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**네, 하지만 날짜가 합계에 들어갈 수 있습니다.** GridCraft는 처음에 날짜를 월별 매출로 묶는 대신 금액으로 더했습니다."
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft는 처음에 날짜를 매출 수치인 것처럼 모두 합산했습니다.** 날짜를 월별 그룹으로 옮겨야 했습니다."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel은 날짜를 자동으로 그룹화했습니다. Mac에서 GridCraft로 월별로 그룹화했더니 합계가 같았습니다."
+      "h": "8cb8756e42ea",
+      "t": "Excel은 날짜를 자동으로 그룹화했습니다. 두 Mac 앱 모두 이후에는 같은 합계를 냈습니다."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +313,8 @@
       "t": "날짜 필드를 제자리에 끌어다 놓지 못했어요"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": ". 마감 전에 날짜 그룹을 설정할 시간을 따로 두세요."
+      "h": "e335dd95e026",
+      "t": " 맞는 위치에 둡니다."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +365,8 @@
       "t": "**매달 반복하는 가져오기 작업에는 Excel을 계속 사용하세요.** GridCraft에는 Power Query가 없습니다. 한 번만 할 작업이라면 선택 사항인 Agent-Native 모드로 시트 두 개를 비교하거나 월별 열을 피벗 테이블용 행으로 바꿀 수 있습니다."
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "차트를 고객에게 보여줘도 괜찮을까요?"
+      "h": "3418d27bf91c",
+      "t": "차트 두 개에 같은 눈금을 적용할 수 있나요?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",

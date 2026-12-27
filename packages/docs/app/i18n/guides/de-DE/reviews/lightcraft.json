@@ -201,12 +201,12 @@
       "t": "Der Preset-Import ist für die Desktop-App dokumentiert (wir haben ihn dort nicht getestet), während sich die Preset-Auswahl in der hier angebotenen Version nicht öffnen ließ. LightCraft kann Adobes separate Farbprofildateien nicht lesen, sodass Presets, die von einem solchen Profil abhängen, anders aussehen oder keine sichtbare Wirkung haben können."
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "Eignet sich LightCraft, um die besten Aufnahmen auszuwählen?"
+      "h": "70a720a71b30",
+      "t": "Kann ich die Fokussierung zwischen ähnlichen Aufnahmen vergleichen?"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**Ja, besonders zum Vergleichen des Fokus.** In LightCraft für Mac werden zwei Fotos gemeinsam gezoomt, genau wie in Lightroom. So lässt sich ein unscharfes Foto leichter erkennen."
+      "h": "ce2607e0c16a",
+      "t": "**In LightCraft für Mac zoomen zwei Fotos gemeinsam**, genau wie in Lightroom. Sie können dasselbe Detail nebeneinander vergleichen, um zu sehen, welcher Rahmen schärfer ist."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
@@ -241,8 +241,8 @@
       "t": "Kannst du in LightCraft einen Teil eines Fotos bearbeiten?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**Du kannst den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf ausläuft, und der Clip unten zeigt einen linearen Verlauf, der einen Küstenhimmel abdunkelt.\n\nSky und Subject folgen einfachen Regeln ohne KI-Modell, sodass eine Himmelsmaske in nahe Hügel oder Gebäude auslaufen kann (unsere Maske erfasste einen Teil der Berge).\n\nLightroom kann Haare oder Haut einer Person auswählen. In LightCraft würdest du diese Bereiche von Hand übermalen, was bei einer ganzen Fotoserie Zeit kostet."
+      "h": "3a29d6beb192",
+      "t": "**Sie können den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf verblasst, und der Clip zeigt einen linearen Verlauf, der den Himmel an der Küste abdunkelt.\n\nHimmel und Motiv folgen einfachen Regeln ohne ein KI-Modell, sodass eine Himmelsmaske in benachbarte Hügel oder Gebäude überlaufen kann (bei uns erfasste sie einen Teil der Berge).\n\nLightroom kann die Haare oder Haut einer Person auswählen. In LightCraft würden Sie diese Bereiche von Hand übermalen, was bei einem ganzen Shooting Zeit kostet."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -721,8 +721,8 @@
       "t": "Wie fallen RAW-Bearbeitungen und Exporte in LightCraft aus?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**Wenn du die Regler von Lightroom auf demselben RAW-Foto nachstellst, kann das Ergebnis trotzdem anders aussehen.** Mit identischen Einstellungen für Exposure, Highlights, Shadows und Vibrance bei einer Canon-RAW-Aufnahme der Heide erzeugte LightCraft für Mac einen kühleren, flacheren Sonnenaufgang als Lightroom."
+      "h": "815fdebe5400",
+      "t": "Wir haben Belichtung, Lichter, Schatten und Lebendigkeit an demselben Canon-RAW-Foto abgeglichen. **LightCraft für Mac erzeugte einen kühleren, flacheren Sonnenaufgang als Lightroom.**"
     },
     "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
       "h": "f7b0968eb698",

@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "É possível criar o mesmo vídeo de novo com números diferentes?"
+      "h": "ecf3c2eeda58",
+      "t": "Consigo atualizar um gráfico animado sem reconstruí-lo?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**Sim, se você criar o gráfico como um modelo que usa dados para definir os números.** Insira os valores do próximo ano, e os números, as barras e o ano serão atualizados."
+      "h": "4578848745b7",
+      "t": "**Um modelo de gráfico pode redesenhar as barras a partir de dados novos.** No relatório de balsas, substituir os números de 2025 pelos de 2026 muda o ano, os rótulos e as alturas das barras."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "O layout permanece igual, então você não precisa criar o gráfico de novo. Um vídeo comum não se atualiza dessa forma."
+      "h": "1d02d342477d",
+      "t": "O layout fica no lugar. Você precisa do modelo original para isso, já que um vídeo exportado não consegue ler os novos números."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "O mesmo gráfico de barras com os números de 2026, que vai de 520 em janeiro a 870 em junho"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**Isso funciona bem para um relatório semanal de vendas** ou para uma introdução feita para cada pessoa de uma lista. Se você só precisa do vídeo uma vez, criar um modelo dá trabalho extra."
+      "h": "f6ea2615aaa2",
+      "t": "Um modelo economiza tempo em um relatório semanal de vendas ou em uma abertura personalizada para cada pessoa de uma lista. Se você só precisa do vídeo uma vez, criar um modelo é trabalho extra."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",

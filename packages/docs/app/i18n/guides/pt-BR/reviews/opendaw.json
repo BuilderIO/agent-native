@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "É fácil editar uma melodia?"
+      "h": "645d5448076a",
+      "t": "Posso corrigir uma nota errada sem gravar outra tomada?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Você pode corrigir uma nota errada sem tocar a parte inteira de novo.** É possível alterar separadamente a altura, o tempo e o volume de cada nota."
+      "h": "c169d514bfd6",
+      "t": "**No editor de notas, você pode mudar a altura, a duração ou o volume de uma nota.** O restante da melodia fica no lugar."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Isso só funciona com partes feitas de notas. Uma voz ou guitarra gravada é áudio, então você pode cortar ou mover o trecho, mas não alterar as notas."
+      "h": "2132ec5834a6",
+      "t": "Uma parte vocal ou de guitarra gravada é um único trecho de áudio. Você pode recortá-lo ou movê-lo, mas não consegue editar notas individuais desse jeito."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",

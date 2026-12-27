@@ -177,8 +177,8 @@
       "t": "Sie können das Beispiel ohne Modell ausführen. Stellen Sie Modelldateien bereit, um ein Bild anhand einer Beschreibung zu erstellen."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "Wie ändern Sie einen Workflow?"
+      "h": "7e5a60af8668",
+      "t": "Kannst du einen Schritt ändern, ohne den Workflow neu aufzubauen?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,12 +201,12 @@
       "t": "**Ja, ziehst du eine ComfyUI-PNG-Datei auf die Arbeitsfläche, wird ihr Workflow wiederhergestellt**, sofern die Metadaten noch in der Datei enthalten sind. Ein Nutzer berichtete, ein vollständiges Layout einfach dadurch geladen zu haben, dass er einen Screenshot aus der Dokumentation in den Editor zog. Wir haben eine gespeicherte PNG-Datei auf eine leere Arbeitsfläche fallen lassen, und alle sechs Boxen kamen mit ihren Einstellungen zurück, die Ergebnisboxen blieben leer, bis Run ausgeführt wurde."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "Können Sie einen Ordner mit Fotos auf einmal bearbeiten?"
+      "h": "f3d97cefe0d2",
+      "t": "Kannst du dieselbe Bearbeitung auf einen ganzen Fotoordner anwenden?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**Exportiere den Workflow als JSON und automatisiere ihn über die API von ComfyUI.** Die Nutzungsbedingungen von Midjourney erlauben keine automatisierte Eingabe. ComfyUI eignet sich daher besser, wenn Dutzende Aufnahmen denselben Bildausschnitt oder dieselbe Größenänderung benötigen."
+      "h": "104e53dfc943",
+      "t": "**Stapel-Bearbeitungen erfordern etwas Programmierung.** Exportiere den Workflow als JSON und verwende dann die API von ComfyUI, um ihn auf jedes Foto auszuführen. Die Bedingungen von Midjourney schließen automatisierte Eingaben aus."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -365,8 +365,8 @@
       "t": "Das gespeicherte PNG speichert nur den Workflow-Graphen, nicht das Quellfoto, die Modelle oder Add-ons, auf die er verweist. Entfernen Sie die Metadaten aus geteilten Kopien, wenn Ihre Prompts und Einstellungen privat bleiben sollen."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "Ein quadratischer Zuschnitt, der zu Schuhen passt, kann die Griffe einer Handtasche abschneiden. Auf einem 16 GB Mac kann die Erstellung von vier Bildern hintereinander über sechs Minuten dauern."
+      "h": "5c7d183062a4",
+      "t": "Einen Katalog von Produktfotos zu verkleinern ist unkompliziert. Das Zuschneiden braucht mehr Sorgfalt. Derselbe quadratische Zuschnitt, der ein Paar Schuhe gut rahmt, kann einer Handtasche die Henkel abschneiden."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",
@@ -377,8 +377,8 @@
       "t": "Welche Hardware benötigst du für Bilder oder Videos?"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**Rechne auf einem Mac mit 16 GB mit mindestens einer Minute pro Bild und bei Videos mit deutlich längeren Zeiten.** ComfyUI Desktop benötigt Apple-Chips und mindestens 8 GB Arbeitsspeicher; 16 GB werden empfohlen. Größere Modelle benötigen mehr."
+      "h": "c24f4e9bb00c",
+      "t": "**Vier Bilder hintereinander zu generieren kann auf einem 16-GB-Mac über sechs Minuten dauern.** ComfyUI Desktop braucht Apple silicon und mindestens 8 GB Speicher, empfohlen sind 16 GB, und größere Modelle brauchen mehr."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",

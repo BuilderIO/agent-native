@@ -93,8 +93,8 @@
       "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
+      "h": "cd38245cf916",
+      "t": "Shotcut의 Motion Tracker. 눈 덮인 개울 옆 빨간 오두막에 초록색 상자가 표시되어 있습니다."
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -261,8 +261,8 @@
       "t": "Shotcut으로 TikTok이나 Reels용 세로 영상을 만들 수 있습니까?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**네. 세로 프로젝트에서는 각 와이드 샷을 확대해 프레임을 채웁니다.** Shotcut이 피사체를 대신 찾아 주지는 않으므로 샷마다 직접 배치해야 합니다."
+      "h": "dcdc7e16a141",
+      "t": "세로 프로젝트에서는 와이드 샷을 각각 확대해 프레임을 채웁니다. **Shotcut이 피사체를 대신 찾아주지는 않으므로**, 모든 샷을 직접 배치해야 합니다."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +301,8 @@
       "t": "Shotcut이 움직이는 피사체를 추적할 수 있습니까?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**네. 상자를 그어 주자 Motion Tracker가 저희 클립 전반에서 빨간 오두막을 따라갔습니다.** "
+      "h": "3aaff895b887",
+      "t": "빨간 오두막 주변에 상자를 그렸습니다. **Motion Tracker가 클립을 가로질러 그 오두막을 따라갔습니다.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +528,6 @@
       "h": "f83d298e6751",
       "t": "평가하지 않음"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "미리보기 화면에서 가상의 페리 설문 클립 위 한 지점을 추적하는 Shotcut 화면."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "미리보기 화면에서 가상의 페리 설문 클립 위 한 지점을 추적하는 Shotcut 화면."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "완벽하게 안정적이었을 뿐만 아니라 1080p60fps에서도 편집 경험이 훌륭했습니다."
@@ -585,12 +573,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Shotcut에서 다중 트랙 편집은 어떻게 동작합니까?"
+      "h": "e987b2d110c9",
+      "t": "Shotcut이 편집부터 내보내기까지 멀티트랙 영화를 처리할 수 있나요?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**제목, 디졸브, 색상, 음악 모두 타임라인 하나에 맞지만 내보내기는 느립니다.** 5분짜리 영화는 같은 Mac의 Final Cut Pro보다 내보내는 데 약 네 배 오래 걸렸습니다."
+      "h": "c52e8f158226",
+      "t": "제목, 디졸브, 색상, 음악이 모두 한 타임라인에 들어갑니다. **저희의 5분짜리 영화는 같은 Mac에서 Final Cut Pro보다 내보내는 데 약 네 배 오래 걸렸습니다.**"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -657,12 +645,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcut의 Motion Tracker. 눈 덮인 개울 옆 빨간 오두막에 초록색 상자가 표시되어 있습니다."
+      "h": "9cd9d1aadf61",
+      "t": "Shotcut에서 삽화가 들어간 산 풍경에서 녹색 트래킹 상자가 빨간 모양을 따라가는 모습"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "초록색 상자가 오두막을 따라갑니다"
+      "h": "e7b6030e5b8c",
+      "t": "두 번째 클립에서 움직이는 모양 추적하기"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -681,12 +669,12 @@
       "t": "Shotcut의 Reframe 필터"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut에서 오로라를 세로로 촬영한 영상과 This is what aurora looks like from above라는 문구"
+      "h": "5d9ab261f7c5",
+      "t": "Shotcut이 하늘에 제목이 얹힌 오로라의 세로 영상을 재생하는 모습"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "세로 프로젝트에 화면을 채우도록 확대된 가로 클립"
+      "h": "8a370e1dbdb5",
+      "t": "영상 위에 제목이 얹힌 세로 프로젝트"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -695,6 +683,14 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 패널에 표시된 완료된 내보내기"
+    },
+    "rev:shotcut:slides[2].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

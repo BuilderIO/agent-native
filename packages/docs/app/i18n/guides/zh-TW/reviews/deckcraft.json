@@ -177,8 +177,8 @@
       "t": "DeckCraft 適合現場簡報嗎？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**效果在 DeckCraft 中可能看起來不同，而且演講者備註可能會出現在觀眾顯示器上。** 兩個應用程式都把投影片之間的切換效果放在 Transitions 分頁，但有些效果在 DeckCraft 中看起來不同。\n\nDeckCraft 會在獨立視窗中開啟演講者備註。請讓它停留在你自己的畫面上，因為有一位簡報者發現備註同時出現在觀眾顯示器上。\n\nDeckCraft 列出了 64 種動畫效果，而且不支援 WMV 影片。使用者回報，在配備 Touch Bar 的 MacBook Pro 上會當機，而且在 Linux 上影片無法開始播放。"
+      "h": "e28bdbc07153",
+      "t": "**一位簡報者發現，自己的講者備註出現在觀眾顯示幕上。**DeckCraft 會在獨立視窗中開啟備註，所以共用畫面時它的位置很重要。\n\n您會在 DeckCraft 與 PowerPoint 相同的分頁上找到投影片轉場效果，但有些效果在 DeckCraft 中看起來不同。\n\nDeckCraft 列出 64 種動畫效果，不支援 WMV 影片。使用者回報，在配備觸控列的 MacBook Pro 上發生當機，在 Linux 上則有影片無法啟動。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "影片和簡報者檢視"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "我的 PowerPoint 投影片在 DeckCraft 中看起來會一樣嗎？"
+      "h": "7c18f7133c10",
+      "t": "我的 PowerPoint 標題還能放得下嗎？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",

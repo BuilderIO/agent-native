@@ -185,16 +185,16 @@
       "t": "La aplicación para teléfono hace copia de seguridad de los álbumes elegidos cuando la abres y periódicamente en segundo plano, por Wi-Fi de forma predeterminada. Un iPhone decide cuándo pueden ejecutarse las aplicaciones en segundo plano, y algunos teléfonos Android las suspenden para ahorrar energía."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "¿Es fácil compartir álbumes?"
+      "h": "f743e750ab48",
+      "t": "¿Puedo compartir un álbum con familiares que no usan Immich?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**Es fácil con las personas que tienen cuenta en tu servidor, pero más difícil con las demás.** Las personas con una cuenta pueden añadir sus propias fotos a un álbum. "
+      "h": "419ae7964031",
+      "t": "**Los invitados pueden usar un enlace si pueden acceder a tu servidor.** Las personas con una cuenta en el servidor pueden añadir sus propias fotos a un álbum. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "Para los demás, puede crear un enlace con contraseña, fecha de caducidad y opción para subir fotos. Los invitados siguen necesitando una forma segura de acceder a su servidor, así que Google Photos es más sencillo si suele enviar álbumes a sus familiares."
+      "h": "7d3f10a90cbf",
+      "t": "Para los invitados, puedes poner una contraseña y una fecha de caducidad al enlace y decidir si permites subidas. Los invitados aún necesitan una forma segura de acceder a tu servidor, así que Google Photos es más sencillo si sueles enviar álbumes a familiares."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",

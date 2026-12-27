@@ -201,12 +201,12 @@
       "t": "プリセットインポートはデスクトップアプリ向けに文書化されています (そこではテストしていません)。一方、ここで提供されているバージョンではプリセットピッカーは開きませんでした。LightCraft は Adobe 専用のカラープロファイルを読み込めないため、それに依存するプリセットは見え方が異なるか、目に見える効果がないことがあります。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "LightCraft はベストショットを選ぶのに向いていますか？"
+      "h": "70a720a71b30",
+      "t": "似た写真同士でピントを比較できますか？"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**はい。特にピントの比較に便利です。** Mac版LightCraftでは、Lightroomと同じように2枚の写真を一緒に拡大できるため、ピントの甘い写真を見つけやすくなります。"
+      "h": "ce2607e0c16a",
+      "t": "**LightCraft for Mac では、Lightroom と同様に 2 枚の写真を一緒にズームできます。** 同じ詳細を並べて比較し、どちらがシャープか確認できます。"
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
@@ -241,8 +241,8 @@
       "t": "LightCraft で写真の一部だけを修正できますか？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**地面を暗くせずに空を暗くできます。** 赤いオーバーレイはグラデーションがフェードする場所を示し、下のクリップでは線形グラデーションが海岸の空を暗くしています。\n\nSkyとSubjectはAIモデルを使わず単純なルールに従うため、空のマスクが近くの丘や建物に広がることがあります。当社のものでは山の一部も含まれました。\n\nLightroomは1人の髪や肌を選択できます。LightCraftでは、それらの領域を手作業でブラシでなぞる必要があり、撮影全体を通して時間がかかります。"
+      "h": "3a29d6beb192",
+      "t": "**地面を暗くせずに、空を暗くできます。** 赤いオーバーレイはグラデーションがフェードする範囲を示し、クリップでは海岸の空を暗くする線形グラデーションが見えます。\n\n空と被写体は AI モデルを使わないシンプルなルールに従うため、空のマスクが近くの丘や建物に漏れることがあります（私たちの場合は山の一部も含まれてしまいました）。\n\nLightroom では 1 人分の髪や肌を選択できます。LightCraft ではそれらの部分に手でブラシをかける必要があり、撮影全体では時間がかかります。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -721,8 +721,8 @@
       "t": "LightCraftでは、RAW編集とエクスポートはどのような仕上がりになりますか？"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**同じRAW写真でLightroomのスライダーを合わせても、見た目は変わることがあります。** ヒースのCanon RAW撮影について、Exposure、Highlights、Shadows、Vibranceの設定を同一にした場合、Lightroomに比べてLightCraft for Macではより冷たく平坦な日の出になりました。"
+      "h": "815fdebe5400",
+      "t": "同じ Canon RAW 写真で、露光、ハイライト、シャドウ、鮮やかさを合わせました。**LightCraft for Mac では、Lightroom よりも寒色で平坦な日の出になりました。**"
     },
     "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
       "h": "f7b0968eb698",

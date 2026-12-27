@@ -165,36 +165,36 @@
       "t": "**Oui, et les deux volets défilent ensemble.** Vous saisissez du Markdown à gauche tandis que la page finale s’actualise à droite."
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "StackEdit convient-il aux pages contenant des images et des diagrammes ?"
+      "h": "39f7958433c2",
+      "t": "Les images et diagrammes survivront-ils à une importation ?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**Pas si elles sont importantes pour le rendu final.** StackEdit importe un seul fichier Markdown à la fois, sans les images enregistrées à côté."
+      "h": "922462524b48",
+      "t": "StackEdit importe un fichier Markdown à la fois. **Les images stockées à côté du fichier restent en arrière.**"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit peut-il afficher des équations ?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**Oui, mais vérifiez le résultat avant de partager une page contenant des formules mathématiques.** L’extension mathématique de StackEdit transforme les commandes LaTeX en formules affichées à côté de votre texte."
+      "h": "a7a0746c1bad",
+      "t": "**StackEdit prévisualise LaTeX au fur et à mesure que vous tapez.** Son extension mathématique montre la formule à côté des commandes qui la produisent."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "StackEdit se synchronise-t-il avec Google Drive ou Dropbox ?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**StackEdit annonce la synchronisation Google Drive et Dropbox, mais nous n’avons connecté aucun compte ni testé de transfert.**"
+      "h": "5b7eb4cce2d8",
+      "t": "**Le menu de synchronisation offre Google Drive et Dropbox**, ainsi que GitHub et GitLab. Nous n’avons connecté aucun compte ni testé de transfert."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "Mes notes seront-elles en sécurité dans StackEdit ?"
+      "h": "f8e735afc0d8",
+      "t": "Que dois-je enregistrer avant de changer d’ordinateur ?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**Une sauvegarde n’est utile que si elle contient le document entier.** Le code public de StackEdit fixe une limite de 250,000 caractères. Vérifiez donc le dernier paragraphe par rapport à l’original avant de le remplacer."
+      "h": "99f184b744ee",
+      "t": "Le code public de StackEdit fixe **une limite de 250 000 caractères par document.** Pour de longs brouillons, comparez le dernier paragraphe avec l’original avant de le remplacer."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -433,12 +433,12 @@
       "t": "Hacker News, 2017"
     },
     "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Les images enregistrées à côté d’un fichier Markdown ne sont pas incluses** : vérifiez une page contenant des images avant de la partager."
+      "h": "f66d8fa512f7",
+      "t": "L’aperçu peut toujours avoir des trous si le fichier lie des images sur votre ordinateur."
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "Les diagrammes Mermaid peuvent s’afficher sous forme de code, comme les quatre dans l’un de nos fichiers. Si les images à côté de votre texte comptent, Typora vous conviendra mieux."
+      "h": "13b0289c9959",
+      "t": "Quand nous avons importé un fichier contenant quatre diagrammes Mermaid, les quatre sont apparus comme du code. Typora convient mieux si vous gardez des images à côté de votre écriture."
     },
     "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
       "h": "580754cc258e",
@@ -457,8 +457,8 @@
       "t": "StackEdit affichant nos notes fictives sur l’entretien des semis, avec un simple graphique Mermaid rendu sous forme de diagramme ramifié dans l’aperçu, à côté de sa source Markdown"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "Dans un exemple simple saisi dans l’éditeur hébergé, un petit graphique Mermaid a été rendu sous forme de diagramme ramifié à côté de sa source. Cela ne prouve pas la prise en charge de tous les diagrammes d’un fichier importé auparavant."
+      "h": "f8d98d2a3d93",
+      "t": "Quand nous avons tapé un petit graphe Mermaid dans l’éditeur hébergé, un diagramme ramifié est apparu à côté du code."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +469,8 @@
       "t": "StackEdit affichant nos mesures fictives du jardin, avec des formules LaTeX intégrées au texte et affichées en bloc dans l’aperçu, à côté de leur source Markdown"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "Nos simples mesures du jardin ont produit des formules intégrées au texte et affichées en bloc à côté de la source."
+      "h": "6e0e03b42bd5",
+      "t": "Nos mesures de jardin sont apparues à la fois dans les phrases et comme équations sur leurs propres lignes."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +481,8 @@
       "t": "Éditeur web hébergé StackEdit sur Linux, sans être connecté, le 27 décembre 2026. Nos notes fictives ; aucun compte lié."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "Le menu répertorie Google Drive, Dropbox, GitHub et GitLab. Certains utilisateurs ont signalé que Google bloquait leur accès Drive."
+      "h": "774eb8a9c9c5",
+      "t": "Certains utilisateurs ont rapporté que Google a bloqué l’accès de StackEdit à leur Drive."
     }
   }
 }

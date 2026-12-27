@@ -109,22 +109,14 @@
       "t": "RustyFiles: ein Ordner mit NASA-Fotos als große Bilder"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles: eine ZIP-Datei durchsuchen, ohne sie zu entpacken"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 beim Durchsuchen eines erfundenen FieldKit.zip-Archivs, ohne es zu entpacken. Die Aufnahme ist beschleunigt."
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "RustyFiles 1.3.3 beim Durchsuchen eines erfundenen FieldKit.zip-Archivs, ohne es zu entpacken. Die Aufnahme läuft schneller als in Echtzeit."
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "RustyFiles 1.3.3 beim Durchsuchen eines erfundenen FieldKit.zip-Archivs, ohne es zu entpacken. Die Aufnahme läuft schneller als in Echtzeit."
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles: alle neuen Namen anzeigen, bevor etwas geändert wird"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles: anzeigen, was den meisten Speicherplatz belegt"
     },
@@ -233,8 +225,8 @@
       "t": "zwei Ordner nebeneinander"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**Ja, und das ist der beste Grund, die App auf einem Mac zu installieren.** Aktivieren Sie den zweiten Bereich. Dann sehen Sie vor dem Verschieben, wohin eine Datei gelangt, ohne zwei Finder-Fenster nebeneinander anordnen zu müssen. Ziehen Sie die Datei hinüber oder senden Sie sie über das Menü auf die andere Seite."
+      "h": "4a11b0d53038",
+      "t": "**Zwei Bereiche zeigen Quelle und Ziel nebeneinander.** Du siehst, wohin eine Datei gehen wird, ohne zwei Finder-Fenster ausrichten zu müssen. Ziehe sie hinüber oder sende sie über das Menü auf die andere Seite."
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "Kann ich eine ZIP-Datei ansehen, ohne sie zu entpacken?"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, eine ZIP-Datei ansehen, ohne sie zu entpacken"
+      "h": "7f710a36dd42",
+      "t": "Öffnen einer ZIP-Datei in RustyFiles und Durchsuchen der Ordner darin, ohne die Dateien zu entpacken"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "was am meisten Speicherplatz belegt"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**Ja, damit finden Sie schnell einen großen Ordner.** RustyFiles stellt den Inhalt eines Ordners als Blöcke dar. Der größte Block belegt am meisten Speicherplatz."
+      "h": "01a975cc4110",
+      "t": "RustyFiles stellt den Inhalt eines Ordners als Blöcke dar. Der größte Block nimmt am meisten Platz ein."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**Verlassen Sie sich nicht sofort auf die Gesamtzahl.** Ordner, die sich nicht öffnen lassen, werden übersprungen. Prüfen Sie daher die Anzahl der übersprungenen Ordner, bevor Sie entscheiden, was Sie löschen."
+      "h": "68d76b8930f7",
+      "t": "**Die Gesamtmenge lässt Ordner aus, die RustyFiles nicht öffnen kann.** Die Anzahl der übersprungenen Ordner sagt dir, wie viele Ordner in dieser Ansicht fehlen."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": ". Die Berichte umfassen auch ältere Versionen."
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 beim Durchsuchen eines erfundenen FieldKit.zip-Archivs, ohne es zu entpacken. Die Aufnahme ist beschleunigt."
     }
   }
 }

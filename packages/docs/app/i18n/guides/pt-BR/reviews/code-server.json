@@ -173,12 +173,12 @@
       "t": "As extensões do VS Code funcionam no VS Code (OSS)?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**Esse é o motivo mais provável para continuar usando o VS Code.** O VS Code (OSS) obtém suas extensões do Open VSX, um catálogo separado do da Microsoft. Ele tem muitas extensões populares, incluindo GitLens, Prettier e ESLint."
+      "h": "0193ce8d5f95",
+      "t": "**Encontramos 36 das 50 extensões mais instaladas do VS Code no Open VSX.** Esse é o catálogo que o VS Code (OSS) usa. Ele incluía GitLens, Prettier e ESLint."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, as ferramentas C# e C++ da Microsoft, Live Share e Remote SSH não estavam disponíveis. Se seu trabalho depende de alguma delas, isso pode decidir a questão."
+      "h": "62d6655f2266",
+      "t": "Pylance, as ferramentas C# e C++ da Microsoft, Live Share e Remote SSH não estavam lá. Se você depende de uma delas, trocar significa encontrar um substituto."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "Você pode manter seus atalhos do VS Code?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**A Coder diz que você pode copiar seus atalhos do VS Code, mas confira quais funcionam.** Se você hospedar o editor por conta própria, o navegador continuará usando alguns atalhos, como o que fecha uma aba."
+      "h": "ca438a3e30dc",
+      "t": "**Você pode copiar seus atalhos do VS Code, segundo a Coder.** Em uma sessão auto-hospedada, o navegador ainda pode interceptar um atalho e fechar uma aba quando você queria fechar um arquivo."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",

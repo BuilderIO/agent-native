@@ -185,8 +185,8 @@
       "t": "Zen によると、Chrome からブックマークと履歴をインポートできます。Chrome 拡張機能は引き継がれないため、Firefox 版を探しましょう。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "仕事用と自宅用を分けられますか？"
+      "h": "d64623df827e",
+      "t": "同じサイトで2つのアカウントにサインインしたままにできますか？"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Netflix を再生できますか？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**私たちがレビューしたリリースでは、MacでもWindowsでもNetflixを再生できませんでした。** Zenによれば保護された動画は後のリリースで修正されるとのことですが、その修正はテストしていません。"
+      "h": "f0df19cfb462",
+      "t": "**レビューしたリリースでは、Mac でも Windows でも Netflix は再生されませんでした。**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "その修正はテストされていないため、保護された動画がまだ再生できない可能性があります。"
+      "h": "f7b2de51033c",
+      "t": "Zen によれば、後続のリリースで保護された動画の問題は修正されています。その修正はまだ試していません。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "リンクをスペースごとに開けますか？"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**仕事用のリンクを、仕事用のタブと一緒に開けます。** Zen では、選んだウェブアドレスを指定したスペースに送れます。Arc の Air Traffic Control に似た機能です。"
+      "h": "4d3623191d61",
+      "t": "**Zen は一致するリンクを任意のスペースに送れます。** たとえば会社のサイトへのリンクは、Arc の Air Traffic Control のように、仕事用のタブと一緒に開くことができます。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",

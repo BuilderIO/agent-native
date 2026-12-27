@@ -165,8 +165,8 @@
       "t": "¿Puedo traer archivos antiguos de Outlook o un buzón del navegador?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "96a947de480d",
-      "t": "**En la app de escritorio, un archivo .pst de Outlook se importa como una copia local separada.** MailCraft no puede abrir archivos .ost ni guardar un .pst nuevo, y no hemos probado la importación, así que conserva el archivo original.\n\n**En un Mac, actualizar desde la edición para navegador deja intactos tu buzón del navegador y sus mods.** Guarda los borradores abiertos y sal de la edición para Mac, luego elige **Bring my mail** para copiar hasta 32 MB por buzón."
+      "h": "234580a82fe4",
+      "t": "Cuando elegimos el comando de importación .pst en el navegador, MailCraft dijo que no podía importar el archivo. **Los archivos de Outlook necesitan la aplicación de escritorio.**\n\nMailCraft dice que la aplicación de escritorio importa un .pst como una copia local aparte. No puede abrir archivos .ost ni guardar un .pst nuevo, y no hemos probado la importación de escritorio, así que conserva el archivo original.\n\nEn un Mac, puedes copiar hasta 32 MB por buzón sin alterar tu buzón del navegador ni tus mods. Guarda los borradores abiertos, sal de la edición para Mac y elige Bring my mail."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
@@ -177,12 +177,12 @@
       "t": "Use la app de escritorio para importar sus propios archivos."
     },
     "rev:mailcraft:story:meetings.heading": {
-      "h": "c7c3a416ccfd",
-      "t": "¿Puedo gestionar mis reuniones desde MailCraft?"
+      "h": "999f21557c00",
+      "t": "¿Qué cuentas pueden enviar invitaciones a reuniones?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "dbd4297d0e65",
-      "t": "**Depende de la dirección desde la que envíe las invitaciones.** Con una cuenta de trabajo de Microsoft 365, la aplicación de escritorio consulta cuándo están disponibles sus compañeros, los invita, añade un enlace de Teams y hace seguimiento de las respuestas."
+      "h": "f881676d7570",
+      "t": "MailCraft dice que **una cuenta laboral de Microsoft 365 admite invitaciones a reuniones y enlaces de Teams.** La aplicación de escritorio también puede comprobar cuándo están libres tus compañeros y seguir sus respuestas."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "a133d3556227",
@@ -441,12 +441,12 @@
       "t": "La bandeja de entrada de demostración integrada, no un buzón real."
     },
     "rev:mailcraft:story:daily-triage.heading": {
-      "h": "a6dfb8bfd4f0",
-      "t": "¿Cómo funciona la clasificación diaria en comparación con Outlook?"
+      "h": "13afc82c03df",
+      "t": "¿Qué parte de mi bandeja de entrada de Outlook me resultará familiar?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "43fcc7b5feeb",
-      "t": "**La clasificación clásica de tres paneles se traslada con limpieza, con una cinta de una sola fila cuando quieres más espacio.** Puedes fijar, marcar o codificar por colores los mensajes y combinar cuentas en All Inboxes.\n\n**La clasificación automática requiere más configuración manual que en Outlook.** Las cuentas de Gmail conservan los grupos Promotions y Social de Gmail, mientras que para otras cuentas creas reglas haciendo clic derecho en un remitente."
+      "h": "7135e826d105",
+      "t": "MailCraft mantiene el diseño de tres paneles de Outlook y ofrece una cinta de una sola fila para dejar más espacio al correo. Puedes fijar, marcar o codificar por colores los mensajes y combinar cuentas en All Inboxes.\n\n**La ordenación automática requiere más configuración manual que en Outlook.** Las cuentas de Gmail mantienen los grupos Promotions y Social de Gmail, mientras que para otras cuentas creas reglas haciendo clic derecho en un remitente."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

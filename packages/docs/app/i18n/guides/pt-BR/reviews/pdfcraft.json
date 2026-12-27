@@ -277,12 +277,12 @@
       "t": "Lista de limitações do PdfCraft para formulários e assinaturas"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "O PdfCraft pode editar o texto de um PDF?"
+      "h": "84f609931eab",
+      "t": "Posso corrigir um erro de digitação sem mexer no layout?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**Se você tiver o documento original, edite nele e crie um PDF novo.** Uma pequena edição de texto pode bagunçar a página ao redor: substituir uma palavra deslocou marcadores e recuos em uma página, mesmo com a mesma fonte.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
+      "h": "1ced940e4bf7",
+      "t": "**Substituir uma palavra deslocou os marcadores e recuos da nossa página**, mesmo com a mesma fonte. Se você tem o documento original, edite-o nele e gere um novo PDF.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",

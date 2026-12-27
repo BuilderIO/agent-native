@@ -217,8 +217,8 @@
       "t": "Liste d’itinéraires aériens à gauche et les mêmes itinéraires représentés par un cercle de villes à droite dans Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Les mêmes villes dans Graphviz Online, organisées en réseau plus libre, avec les villes liées rapprochées"
+      "h": "06f42e70904f",
+      "t": "Un panoramique sur le réseau de routes aériennes dans Graphviz Online pendant que la liste des routes reste en vue"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Vous pouvez changer de disposition depuis le menu Engine sans modifier la liste DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Évitez Patchwork si vous devez voir les liens.** Il a affiché les villes, mais aucun itinéraire."
+      "h": "5882e73761d2",
+      "t": "**Patchwork a conservé les 18 villes mais a fait tomber les 51 routes.** Les sept autres mises en page que nous avons essayées montraient chaque connexion."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online peut-il dessiner un bon organigramme ?"
+      "h": "b11317fa6a98",
+      "t": "Que se passe-t-il si une flèche de flowchart croise une étiquette ?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Les lignes peuvent traverser un titre ou faire un long détour.** Placer les boîtes à la main dans un éditeur manuel peut rendre un organigramme transmis entre équipes plus clair."
+      "h": "9cd9450e4f4b",
+      "t": "**Vous ne pouvez pas traîner une flèche hors du chemin.** Graphviz Online route les lignes pour vous, parfois à travers un titre ou sur un long détour entre équipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",

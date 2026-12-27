@@ -201,16 +201,16 @@
       "t": "**O Compositor não consegue abrir arquivos PXD.** O Pixelmator Pro pode exportar um PNG ou PSD."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "O que funciona bem para pôsteres e onde estão os problemas?"
+      "h": "3dfb237b5140",
+      "t": "Posso continuar editando um cartaz em camadas?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**O Compositor é adequado para artes em camadas no Mac que você mantém no formato .comp.** Títulos, camadas e máscaras continuam editáveis quando você reabre um projeto. No nosso teste de tempo no Mac, ele abriu e exportou um arquivo grande em camadas mais rápido que o PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "No rastreador de bugs, usuários relatam problemas do dia a dia: mudar o tamanho ou o espaçamento das letras afetava toda a camada de texto, em vez de só as palavras selecionadas; os atalhos falhavam em teclados que não eram em inglês; e limpar uma seleção ou trocar as camadas ativas causava confusão."
+      "h": "0fb133acc3d5",
+      "t": "Usuários no rastreador de bugs dizem que alterar o tamanho da fonte ou o espaçamento entre letras às vezes mudava a camada inteira quando eles selecionavam apenas algumas palavras. Outros tiveram dificuldade para limpar uma seleção, trocar de camada ou usar atalhos em teclados que não são em inglês."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "Vale a pena conectar o ChatGPT ou o Claude?"
+      "h": "8f4852c6f8a1",
+      "t": "O ChatGPT ou o Claude podem editar as camadas do meu projeto?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**Conecte um assistente só se você quer que ele trabalhe no projeto aberto.** O código do Compositor suporta inspecionar e editar camadas, mas não tentamos nenhum dos dois com ChatGPT ou Claude."
+      "h": "350bb4a74ca6",
+      "t": "O app para Mac do Compositor tem um código que permite a um assistente inspecionar e editar camadas pelo MCP, embora ainda não tenhamos testado isso com o ChatGPT ou o Claude. **A versão do Agent-Native desativa a automação por MCP.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "Você pode fazer todo o resto desta avaliação sem conectar nenhum dos dois. A cópia do Agent-Native Store desativa a automação MCP e usa uma pasta de configurações privada, embora o macOS ainda possa compartilhar arquivos recentes com outras cópias do Compositor."
+      "h": "c494bb2e1e11",
+      "t": "Você pode fazer todo o resto desta avaliação sem conectar nenhum dos dois. A versão do Agent-Native usa uma pasta privada de configurações, embora o macOS ainda possa compartilhar arquivos recentes com outras cópias do Compositor."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**Todas as 12 camadas sobreviveram, mas as cores mudaram.** Na nossa foto de nebulosa, sombras verdes ficaram amarelo mostarda e a exportação não continha azul.\n\nO Compositor nos avisou que os ajustes podiam parecer diferentes."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "As letras vão aparecer corretamente?"
+      "h": "656caf8e5e06",
+      "t": "As letras do meu cartaz vão caber?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",

@@ -93,8 +93,8 @@
       "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
+      "h": "cd38245cf916",
+      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -261,8 +261,8 @@
       "t": "Shotcut 能为 TikTok 或 Reels 制作竖屏视频吗？"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**可以。在竖屏项目中，你把每个广角镜头放大到填满画面。**Shotcut 不会替你找主体，所以每个镜头都得由你自己摆放。"
+      "h": "dcdc7e16a141",
+      "t": "在竖屏项目中，您需要把每个宽镜头放大，直到填满画面。**Shotcut 不会为您找到主体**，所以每个镜头都需要您自己摆放。"
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +301,8 @@
       "t": "Shotcut 能跟踪移动的主体吗？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**可以。我们画了一个框把它框住后，运动跟踪器（Motion Tracker）就跟住了片段中的红色小屋。** "
+      "h": "3aaff895b887",
+      "t": "我们给一间红色小木屋画了一个框。**Motion Tracker 跟踪了小木屋在整段片段中的位置。** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +528,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在预览画面中跟踪虚构渡轮调查片段上的一个点。"
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在预览画面中跟踪虚构渡轮调查片段上的一个点。"
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "不仅非常稳定，而且在 1080p 60fps 下的剪辑体验也非常出色。"
@@ -585,12 +573,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Shotcut 中多轨道剪辑如何进行？"
+      "h": "e987b2d110c9",
+      "t": "从编辑到导出，Shotcut 能处理多轨道影片吗？"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**标题、叠化、色彩和音乐都能放在一条时间线上，但导出很慢。**在同一台 Mac 上，一部五分钟影片的导出耗时约为 Final Cut Pro 的四倍。"
+      "h": "c52e8f158226",
+      "t": "标题、溶解、色彩和音乐都能放在一条时间线上。**我们的五分钟影片在同一台 Mac 上的导出时间约为 Final Cut Pro 的四倍**。"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -657,12 +645,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
+      "h": "9cd9d1aadf61",
+      "t": "在 Shotcut 中，一个绿色跟踪框在一幅插画风格的山地风景上跟随一个红色形状移动"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "814eec7ed5f4",
-      "t": "绿色框正在跟随小屋"
+      "h": "e7b6030e5b8c",
+      "t": "在第二个片段中跟踪一个移动形状"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -681,12 +669,12 @@
       "t": "Shotcut 的 Reframe 滤镜"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "Shotcut 中一段竖屏极光视频，配有文字 This is what aurora looks like from above"
+      "h": "5d9ab261f7c5",
+      "t": "Shotcut 播放一段竖屏视频，呈现北极光上方带标题的画面"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "一个竖屏项目，宽画面片段放大后铺满画面"
+      "h": "8a370e1dbdb5",
+      "t": "画面上方带标题的竖屏项目"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -695,6 +683,14 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 面板中的已完成导出"
+    },
+    "rev:shotcut:slides[2].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

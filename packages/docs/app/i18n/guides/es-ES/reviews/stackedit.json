@@ -165,36 +165,36 @@
       "t": "**Sí, y ambos paneles se desplazan a la vez.** Escribes Markdown a la izquierda mientras la página final se actualiza a la derecha."
     },
     "rev:stackedit:story:preview-in-stackedit.heading": {
-      "h": "d9d47916fa32",
-      "t": "¿StackEdit va bien para páginas con imágenes y diagramas?"
+      "h": "39f7958433c2",
+      "t": "¿Sobrevivirán las imágenes y los diagramas a una importación?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "bad9ea488712",
-      "t": "**No, si son importantes para la página final.** StackEdit importa un archivo Markdown cada vez, sin las imágenes guardadas junto a él."
+      "h": "922462524b48",
+      "t": "StackEdit importa un archivo Markdown cada vez. **Las imágenes guardadas junto al archivo se quedan atrás.**"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "¿Puede StackEdit mostrar ecuaciones?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "7c4f331bdc81",
-      "t": "**Sí, pero comprueba el resultado antes de compartir una página con fórmulas.** La extensión matemática de StackEdit convierte los comandos de LaTeX en fórmulas junto al texto."
+      "h": "a7a0746c1bad",
+      "t": "**StackEdit muestra una vista previa de LaTeX mientras escribes.** Su extensión matemática muestra la fórmula junto a los comandos que la producen."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
       "t": "¿StackEdit se sincroniza con Google Drive o Dropbox?"
     },
     "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
-      "h": "4e6ee797eefc",
-      "t": "**StackEdit incluye sincronización con Google Drive y Dropbox, pero no conectamos ninguna cuenta ni probamos ninguna transferencia.**"
+      "h": "5b7eb4cce2d8",
+      "t": "**El menú de sincronización ofrece Google Drive y Dropbox**, además de GitHub y GitLab. No conectamos una cuenta ni probamos una transferencia."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
-      "h": "73d6ee88c451",
-      "t": "¿Están seguras mis notas en StackEdit?"
+      "h": "f8e735afc0d8",
+      "t": "¿Qué debería guardar antes de cambiar de ordenador?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "6810bdf2f94e",
-      "t": "**Una copia de seguridad solo sirve si contiene el documento completo.** El código público de StackEdit establece un límite de 250,000 caracteres, así que compare el último párrafo con el original antes de sustituirlo."
+      "h": "99f184b744ee",
+      "t": "El código público de StackEdit pone **un límite de 250.000 caracteres por documento.** En borradores largos, compara el último párrafo con el original antes de sustituirlo."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
@@ -433,12 +433,12 @@
       "t": "Hacker News, 2017"
     },
     "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "2f527b69d946",
-      "t": "**Las imágenes guardadas junto a un archivo Markdown no se incluyen**, así que comprueba una página con imágenes antes de compartirla."
+      "h": "f66d8fa512f7",
+      "t": "La vista previa aún puede tener huecos si el archivo enlaza a imágenes en tu ordenador."
     },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "4b5028654a38",
-      "t": "Los diagramas Mermaid pueden aparecer como código, como ocurrió con los cuatro en uno de nuestros archivos. Si las imágenes junto a tu texto te importan, Typora te conviene más."
+      "h": "13b0289c9959",
+      "t": "Cuando importamos un archivo con cuatro diagramas de Mermaid, los cuatro aparecieron como código. Typora encaja mejor si conservas imágenes junto a tu escritura."
     },
     "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
       "h": "580754cc258e",
@@ -457,8 +457,8 @@
       "t": "StackEdit mostrando nuestras notas ficticias sobre el cuidado de las plántulas, con un gráfico sencillo de Mermaid representado como un diagrama ramificado en la vista previa junto a su código fuente en Markdown"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "15de4518bac5",
-      "t": "En un ejemplo sencillo que escribimos en el editor alojado, un gráfico pequeño de Mermaid apareció representado como un diagrama ramificado junto a su código fuente. Eso no demuestra que haya compatibilidad con todos los diagramas de un archivo importado anteriormente."
+      "h": "f8d98d2a3d93",
+      "t": "Cuando escribimos un gráfico pequeño de Mermaid en el editor alojado, un diagrama con ramificaciones apareció junto al código."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +469,8 @@
       "t": "StackEdit mostrando nuestras mediciones ficticias del jardín, con fórmulas LaTeX en línea y en bloque representadas en la vista previa junto a su código fuente en Markdown"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "8987f8bf028d",
-      "t": "Nuestras sencillas mediciones del jardín, con las fórmulas en línea y en bloque representadas junto al código fuente."
+      "h": "6e0e03b42bd5",
+      "t": "Nuestras mediciones del jardín aparecieron tanto dentro de frases como en ecuaciones en sus propias líneas."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -481,8 +481,8 @@
       "t": "Editor web alojado de StackEdit en Linux, sin sesión iniciada, 27 de diciembre de 2026. Nuestras notas ficticias; ninguna cuenta vinculada."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "e700307df32d",
-      "t": "El menú incluye Google Drive, Dropbox, GitHub y GitLab. Algunos usuarios informaron de que Google bloqueó su acceso a Drive."
+      "h": "774eb8a9c9c5",
+      "t": "Algunos usuarios dijeron que Google bloqueó el acceso de StackEdit a su Drive."
     }
   }
 }

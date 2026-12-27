@@ -201,12 +201,12 @@
       "t": "AppFlowy のクラウドを使えば、ワークスペース全体をインポートできます。この方法は試していません。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "日付や画像はそのまま使えますか？"
+      "h": "80932961c129",
+      "t": "ノートをインポートするとき、AppFlowy は日付と画像を保持しますか？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**インポートした CSV の日付は、米国太平洋時間で1日早まりました**。表を再書き出ししても直りませんでした。\n\n**Markdown ページの横に保存された画像は完全なファイルパスなしでは読み込まれませんでした**。私たちのファイルではそうでした。"
+      "h": "5bbd36bb367c",
+      "t": "コンピューターの時刻が米国太平洋時間だったため、**インポートした CSV の日付が 1 日前にずれました。** テーブルを再び書き出しても、間違った日付のまま保持されました。\n\nAppFlowy は Markdown ページの横に保存された画像の代わりに「Loading image…」と表示しました。画像を読み込むには完全なファイルパスが必要でした。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "AppFlowy にインポートしたページ。版画が表示される場所に「画像を読み込み中…」と表示"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "AppFlowy から作業内容を再びエクスポートできますか？"
+      "h": "42f184a0c414",
+      "t": "ページを Notion に戻すと何が変わりますか？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**はい、ただし Notion でページの書式を直すつもりでいてください。** 編集内容は書き出した Markdown ZIP ファイルに戻せます (私たちの12件すべてが戻りました)。ただし、Notion では小見出しの代わりに ## のような生のマークが表示されることがあります。\n\n解凍したファイルを別々にインポートすることは試していません。読むためのコピーには、ページを PDF または HTML で、表を PDF または CSV で保存してください。\n\nMarkdown 書き出しでは画像は補助フォルダに入ります。Export Markdown mod はワークスペースを入れ子のフォルダとして保存しますが、添付ファイル、チャット、データベースはスキップします。"
+      "h": "e65699befebf",
+      "t": "**ページ 12 件すべてで編集は保持されましたが、書式はどれも保持されませんでした。** Markdown ZIP ファイルを Notion にインポートすると、一部の小見出しが ## を前に付けたプレーンテキストとして表示されました。\n\n展開したファイルを個別にインポートすることは試しませんでした。読む用コピーとしては、ページを PDF または HTML で、テーブルを PDF または CSV で保存してください。\n\nMarkdown の書き出しでは、画像は同梱フォルダーに入ります。Export Markdown モッドはワークスペースを入れ子のフォルダーとして保存しますが、添付ファイル、チャット、データベースは省きます。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

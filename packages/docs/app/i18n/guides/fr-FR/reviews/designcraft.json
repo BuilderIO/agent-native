@@ -157,12 +157,12 @@
       "t": "Le choix du dossier d’images a restauré les images manquantes, mais DesignCraft les a intégrées au fichier. Les images EPS sont restées introuvables."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft gère-t-il bien les longs articles ?"
+      "h": "3a30a1b7efc0",
+      "t": "Le texte se réorganise-t-il au fur et à mesure que je déplace une image ?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Vous pouvez déplacer une image même après la mise en page de l’article.** Regardez les colonnes se resserrer d’un côté du tableau et remplir l’espace laissé libre."
+      "h": "4ef76f12a95b",
+      "t": "**Les colonnes se réorganisent au fur et à mesure que vous déplacez la peinture.** Les lignes raccourcissent du côté vers lequel elle se déplace et remplissent l’espace qu’elle laisse derrière elle."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Les fichiers .indd importés perdaient du texte.** L’outil d’importation séparé de DesignCraft a ouvert les quatre fichiers que nous avons essayés, et chacun a perdu du texte."
+      "h": "deb83454920a",
+      "t": "L’outil d’importation distinct de DesignCraft a ouvert les quatre fichiers .indd que nous avons essayés. **Chaque fichier a perdu du texte.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft supprime aussi les notes de fin sans avertissement, et il ne peut pas enregistrer à nouveau en .indd."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "Est-il facile de modifier le style d’une mise en page ?"
+      "h": "aba0aba645bb",
+      "t": "Puis-je changer toutes les titres d’un bulletin d’une seule fois ?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",

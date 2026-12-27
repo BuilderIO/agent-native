@@ -277,12 +277,12 @@
       "t": "PdfCrafts Liste von Lücken bei Formularen und Unterschriften"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "Kann PdfCraft den Text in einem PDF bearbeiten?"
+      "h": "84f609931eab",
+      "t": "Kann ich einen Tippfehler korrigieren, ohne das Layout zu stören?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**Wenn Sie das Originaldokument haben, bearbeiten Sie es dort und erstellen Sie ein neues PDF.** Eine kleine Textänderung kann die Seite um sie herum stören: Das Ersetzen eines Wortes verschob Aufzählungen und Einzüge auf einer Seite, obwohl die Schrift gleich blieb.\n\nAuf dem Mac markieren Kästen den Text, den Sie bearbeiten können. PdfCraft verwendet nur offen lizenzierte Schriften, die auf Ihrem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
+      "h": "1ced940e4bf7",
+      "t": "**Ein einziges Wort zu ersetzen verschob die Aufzählungszeichen und Einzüge auf unserer Seite**, obwohl die Schrift gleich blieb. Wenn du das Originaldokument hast, bearbeite es dort und erstelle eine frische PDF-Datei.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",

@@ -201,12 +201,12 @@
       "t": "La importación de ajustes preestablecidos está documentada para la app de escritorio (no la hemos probado allí), mientras que el selector de ajustes preestablecidos no se abría en la versión ofrecida aquí. LightCraft no puede leer los archivos de perfil de color independientes de Adobe, así que los ajustes preestablecidos que dependen de uno pueden verse diferentes o no tener ningún efecto visible."
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "¿LightCraft sirve para elegir las mejores fotos?"
+      "h": "70a720a71b30",
+      "t": "¿Puedo comparar el enfoque entre fotos parecidas?"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**Sí, sobre todo para comparar el enfoque.** En LightCraft para Mac, dos fotos se amplían a la vez, igual que en Lightroom, lo que facilita detectar una foto desenfocada."
+      "h": "ce2607e0c16a",
+      "t": "**Dos fotos hacen zoom juntas en LightCraft para Mac**, igual que en Lightroom. Puedes comparar el mismo detalle lado a lado para ver qué foto es más nítida."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
@@ -241,8 +241,8 @@
       "t": "¿Puedes corregir una parte de una foto en LightCraft?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**Puedes oscurecer el cielo sin oscurecer el suelo.** La superposición roja muestra dónde se desvanece el degradado, y el clip inferior muestra un degradado lineal que oscurece un cielo costero.\n\nSky y Subject siguen reglas sencillas sin un modelo de IA, así que una máscara de cielo puede extenderse a colinas o edificios cercanos (la nuestra incluyó parte de las montañas).\n\nLightroom puede seleccionar el pelo o la piel de una persona. En LightCraft tendrías que pintar esas zonas a mano, lo que lleva tiempo en toda una sesión."
+      "h": "3a29d6beb192",
+      "t": "**Puedes oscurecer el cielo sin oscurecer el suelo.** La superposición roja muestra dónde se desvanece el degradado, y el clip muestra un degradado lineal que oscurece un cielo costero.\n\nCielo y Sujeto siguen reglas simples sin un modelo de IA, así que una máscara de cielo puede extenderse a colinas o edificios cercanos (la nuestra incluyó parte de las montañas).\n\nLightroom puede seleccionar el pelo o la piel de una persona. En LightCraft tendrías que pintar esas zonas a mano, lo que lleva tiempo en una sesión completa."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -721,8 +721,8 @@
       "t": "¿Cómo quedan las ediciones RAW y las exportaciones en LightCraft?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**Igualar los controles deslizantes de Lightroom en la misma foto RAW aún puede darte un resultado distinto.** Con ajustes idénticos de Exposure, Highlights, Shadows y Vibrance en una foto RAW de Canon del brezal, LightCraft para Mac generó un amanecer más frío y apagado que Lightroom."
+      "h": "815fdebe5400",
+      "t": "Igualamos Exposición, Altas luces, Sombras y Vibración en la misma foto RAW de Canon. **LightCraft para Mac produjo un amanecer más frío y plano que Lightroom.**"
     },
     "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
       "h": "f7b0968eb698",

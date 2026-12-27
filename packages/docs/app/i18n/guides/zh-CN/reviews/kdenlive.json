@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "重要项目可以放心交给 Kdenlive 吗？"
+      "h": "09ce4ac5e51f",
+      "t": "编辑出错后，我能恢复什么？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**这取决于你问谁。** 一位剪辑师用 Kdenlive 做了七年纪录片，另一位说它丢工作的情况比 Premiere Pro 少。第三位报告说早期版本会崩溃。"
+      "h": "eef5cc9bb56e",
+      "t": "**Kdenlive 在每次保存时都会创建备份。**通过 File > Open Backup File，您可以访问过去一小时、一天和一周内的早期版本。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**你可以回退到更早的存档。**每次保存时 Kdenlive 都会生成一份备份，并保留最近一小时、一天和一周内的旧备份。在 File 菜单中选择 Open Backup File 即可打开。"
+      "h": "421f209ff600",
+      "t": "一位剪辑师在 Kdenlive 中制作纪录片已经有七年，另一位反映丢失作品的频率比在 Premiere Pro 中更低。第三位则反映早期版本出现过崩溃。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**我们没有测试崩溃恢复**，所以无法告诉你能恢复多少编辑内容。"
+      "h": "2025d389af2c",
+      "t": "我们尚未测试崩溃恢复功能，因此无法断言在上次保存之后，您能找回多少工作。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "Kdenlive 能做专业的调色吗？"
+      "h": "dab75bc0baf8",
+      "t": "不丢失色彩深度，我能调 10-bit 素材吗？"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "Kdenlive 的“Color”布局，冻结的瀑布画面旁有红、绿、蓝示波图和矢量示波图，右侧有三个色轮"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**可以，适合大多数视频，但 10 位素材可能会失去额外的色深。** 独立的色轮可以分别调整阴影、中间调和高光，示波器则显示每次调整对画面的影响。"
+      "h": "a9e2b8b5ec79",
+      "t": "**添加效果或转场时，您可能会丢失 10-bit 素材的额外色彩深度。**单独的色轮可以调节阴影、中间调和高光，示波器会显示每一次调整对画面的影响。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "如果最亮的部分已经到达上限，您就能看出，提亮整个镜头可能会让浅色天空变得惨白。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**你可以查看示波器来匹配两个镜头，不必靠猜。** 你也可以加载现成的风格预设，也就是 LUT。"
+      "h": "e0a7236201f4",
+      "t": "示波器还能帮助您匹配两个镜头的色彩。您还可以加载现成的外观，称为 LUT。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**为了后期调色而用 10 位拍摄可能不值得。** 成品视频 "
+      "h": "4e047e041711",
+      "t": "Kdenlive 的导出指南说，一段成品视频 "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",

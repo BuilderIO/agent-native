@@ -201,8 +201,8 @@
       "t": "GridCraft 表示，图表、图片和批注无法带入。"
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "你的公式在 GridCraft 中能正常使用吗？"
+      "h": "fbd5e27fbaaf",
+      "t": "我能在 GridCraft 中使用哪些 Excel 公式？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
       "h": "8814168e7976",
@@ -285,16 +285,16 @@
       "t": "GridCraft 的命令行工具在 6 个可编辑的 .xlsm 文件中保留了宏代码。我们还没有验证这些宏在 Excel 里是否还能运行，也没有验证桌面应用是否会保留它们。"
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "GridCraft 能创建 PivotTable 吗？"
+      "h": "8d883765936d",
+      "t": "我能在数据透视表（PivotTable）中按月对销售额分组吗？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**可以，但日期可能会被算进总计。** GridCraft 最初把我们的日期当作金额相加，而不是按月汇总销售额。"
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft 最初把我们的日期当作销售额加了起来。**我们不得不把日期手动移到按月分组中。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel 能自动对日期进行分组。在 GridCraft 中按月分组后，我们在 Mac 上得到了相同的总计。"
+      "h": "8cb8756e42ea",
+      "t": "Excel 自动对日期进行了分组。两款 Mac 应用随后给出了相同的总数。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +313,8 @@
       "t": "无法拖动日期字段"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "到指定位置。请预留时间设置分组，避免赶在截止时间前手忙脚乱。"
+      "h": "e335dd95e026",
+      "t": " 就位。"
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +365,8 @@
       "t": "**需要每月重复导入数据时，请继续使用 Excel。**GridCraft 没有 Power Query。对于一次性任务，可选的 Agent-Native 模组可以比较两张工作表，或将按月排列的列转换为 PivotTable 所需的行。"
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "图表可以直接给客户看吗？"
+      "h": "3418d27bf91c",
+      "t": "我能让两张图表使用相同的刻度吗？"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",

@@ -217,12 +217,12 @@
       "t": "Ver los 26 resultados"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "¿Los trazos de pincel son suaves?"
+      "h": "1f60b98faff2",
+      "t": "¿Qué tan suaves salen las curvas dibujadas con un ratón?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Los pinceles grandes y suaves nos dieron trazos uniformes, pero las curvas rápidas con un pincel pequeño y duro salieron angulosas.** Solo usamos un ratón."
+      "h": "318bf1b437c8",
+      "t": "Los pinceles grandes y suaves dejaron trazos lisos. **Las curvas rápidas con un pincel pequeño y duro salieron angulosas.** Usamos solo un ratón."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "¿Puede eliminar un objeto de una foto?"
+      "h": "99914add5936",
+      "t": "¿Qué tan bien rellena PhotoCraft el hueco al eliminar un objeto?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,8 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "En la edición web de PhotoCraft, al arrastrar Object Selection alrededor del mismo búho se conservaban el ojo y el pico, pero se perdían ambos mechones de las orejas y el cuerpo; añadir una máscara de capa oculta el resto."
+      "h": "e896984049a5",
+      "t": "En la edición web de PhotoCraft, Selección de objeto conservó el ojo y el pico del búho, pero perdió ambas orejas puntiagudas y el cuerpo. Al aplicar una máscara de capa, se oculta todo lo que queda fuera de esa selección."
     },
     "rev:photocraft:story:cutouts.clip.alt": {
       "h": "c01e4c62f430",

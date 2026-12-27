@@ -209,16 +209,16 @@
       "t": "Carreaux verts à la finition émaillée sur une surface arrondie"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "À quoi ressemblera la finition autour d’un angle ?"
+      "h": "1eb999edae62",
+      "t": "Puis-je voir le rendu brillant d’un matériau sur un objet 3D ?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**L’aperçu 3D facilite l’évaluation de la brillance le long d’un bord.** À mesure que le cube tourne, les reflets se déplacent sur les coins et révèlent le degré de brillance de la surface."
+      "h": "c9477262ba6d",
+      "t": "**Faites pivoter le cube pour voir où il accroche la lumière.** Les reflets se déplacent sur ses coins, ce qui rend la brillance plus facile à évaluer que dans la vue plate."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "La vue plate permet de repérer plus facilement les répétitions de tuiles, tandis que l'aperçu 3D utilise son propre éclairage plutôt que celui de votre scène finale."
+      "h": "07a7b0786156",
+      "t": "La vue plate permet mieux de repérer les répétitions du motif. L’aperçu 3D a son propre éclairage : le fini peut donc paraître différent dans votre scène."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",

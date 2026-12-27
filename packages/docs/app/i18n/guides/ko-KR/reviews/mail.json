@@ -381,12 +381,12 @@
       "t": "여러 Gmail 계정을 한 번에 검색할 수 있습니까?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**네. 여러 계정 검색은 Gmail 웹 앱이 제공하지 않는 주요 워크플로입니다.** Gmail 계정을 두 개 이상 연결하면 탭을 바꿀 필요 없이 한 받은 편지함에 두 계정의 대화가 함께 표시됩니다.\n\n검색 한 번으로 Gmail에서 아는 검색어(from: 및 is:unread 등)를 사용해 연결된 모든 계정을 검색합니다. Mail 프로젝트에 이 기능이 문서화되어 있고, 저희는 계정 하나로만 검색을 테스트했습니다."
+      "h": "9f2c83736297",
+      "t": "Mail 프로젝트에 따르면 **검색 한 번으로 연결된 Gmail 계정 전체를 커버합니다.** 해당 계정들의 대화는 같은 받은 편지함에 나타납니다.\n\nfrom:, is:unread 같은 익숙한 Gmail 필터를 사용할 수 있습니다. 저희는 계정 하나로만 검색을 테스트했습니다."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "읽고, 답장하고, 스레드를 정리하는 방식은 어떻습니까?"
+      "h": "fc40a42d19cd",
+      "t": "마우스를 사용하지 않고 받은 편지함을 비울 수 있나요?"
     },
     "rev:mail:story:keyboard-triage.body": {
       "h": "579fd02ee538",
@@ -397,8 +397,8 @@
       "t": "답장 초안, Send later 및 Remind me 컨트롤, 하단을 따라 있는 키보드 힌트, 누락된 질문 하나를 표시하는 선택 사항인 Unanswered questions 모드가 있는, Agent-Native Mail의 열린 합성 스레드"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "받은편지함을 분할하고, 정렬을 자동화하고, 목록 옆에서 읽을 수 있습니까?"
+      "h": "3a2a46e82433",
+      "t": "들어오는 메일을 탭으로 어떻게 정렬하나요?"
     },
     "rev:mail:story:splits-and-rules.body": {
       "h": "23a4fb4471a5",

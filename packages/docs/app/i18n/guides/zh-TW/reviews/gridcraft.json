@@ -201,8 +201,8 @@
       "t": "GridCraft 表示，圖表、圖片和註解不會帶過來。"
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "您的公式在 GridCraft 中能正常運作嗎？"
+      "h": "fbd5e27fbaaf",
+      "t": "我能在 GridCraft 中使用哪些 Excel 公式？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
       "h": "8814168e7976",
@@ -285,16 +285,16 @@
       "t": "GridCraft 的命令列工具在六個可編輯的 .xlsm 檔案中保留了巨集程式碼。我們尚未驗證這些巨集在 Excel 中是否還能執行，或桌面應用程式是否會保留它們。"
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "GridCraft 可以建立樞紐分析表嗎？"
+      "h": "8d883765936d",
+      "t": "我能在資料透視表中按月份分組銷售資料嗎？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**可以，但日期可能會進入總計中。** GridCraft 最初將我們的日期當成金額相加，而不是依月份分組銷售資料。"
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft 一開始把我們的日期加起來，就像銷售數字一樣。** 我們得把日期移入按月分組。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel 會自動分組日期。在 GridCraft 中依月份分組後，我們在 Mac 上得到的總計相同。"
+      "h": "8cb8756e42ea",
+      "t": "Excel 自動把日期分了組。兩款 Mac 應用程式隨後都得出相同總計。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +313,8 @@
       "t": "無法拖曳日期欄位"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "到指定位置。若有期限，請預留時間設定分組方式。"
+      "h": "e335dd95e026",
+      "t": "到正確的位置。"
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +365,8 @@
       "t": "**每月都要重複匯入資料的話，請繼續使用 Excel。**GridCraft 沒有 Power Query。若是一次性的工作，可以選用 Agent-Native 模組來比較兩張工作表，或將每月欄轉成列，以建立樞紐分析表。"
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "圖表可以直接提供給客戶嗎？"
+      "h": "3418d27bf91c",
+      "t": "我能讓兩張圖表使用相同的刻度嗎？"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",

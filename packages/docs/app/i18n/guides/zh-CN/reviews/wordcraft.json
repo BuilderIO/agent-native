@@ -245,12 +245,12 @@
       "t": "一位审阅者关于覆盖正文的评论的报告"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "页码可信吗？"
+      "h": "ec85b025df44",
+      "t": "表格会像在 Word 中一样留在同一页吗？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**同事按页码指给您看某个表格时，可以根据表格标题查找。** 即使总页数一致，表格也可能移到下一页。"
+      "h": "4fed5c9ee31d",
+      "t": "**即使页数一致，表格也可能移到下一页。**如果同事在 Word 中指给您看某一页，表格标题是更好的参照。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "你可以合并单元格、排序行和重复标题行。用户反馈过**列宽移位和更改表格样式有困难**。\n\n一张宽照片可以放在两列文字上方。WordCraft 列出了环绕图片的文字，但它只能显示 Word 图表，不能编辑。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "WordCraft 中一张旅行日期表格，上方打开了表格工具。"
+      "h": "2fe90dec664f",
+      "t": "在 WordCraft 的铁路行程表中加宽目的地列"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

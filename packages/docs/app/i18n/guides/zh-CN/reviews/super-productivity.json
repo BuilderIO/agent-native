@@ -145,12 +145,12 @@
       "t": "我们没有迁移真实账号。哪些内容可以迁移的信息来自 Super Productivity 的指南。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "它能帮你避免安排过多吗？"
+      "h": "400d67bba585",
+      "t": "我能看出某天是不是计划得太多了吗？"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**可以，只要你预估了工作量。**如果一天只有八小时，却安排了九小时的任务，就该把一些任务挪到明天。"
+      "h": "44dcf287fb60",
+      "t": "**只有带时间估算的任务才计入你当天的总量。**如果列表加起来是九小时，而你只有八小时，就能看出该把多少挪到明天。"
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "按小时计费的话，它有用吗？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**是的，这正是它胜过 Todoist 的地方。**计时器是内置的，所以任务和工时都集中在一处。在网页应用中，我们的测试任务显示已花费 1m，预估为 30m，而 Working today 也显示 1m。"
+      "h": "5839c15cd9cb",
+      "t": "**内置计时器会显示每个任务花了多少时间。**在网页应用里，我们的测试任务显示已用 1m，估算是 30m，“今日工作”也显示 1m。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -309,12 +309,12 @@
       "t": "未测试"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "它处理专注时段、快捷键和问题跟踪器的效果如何？"
+      "h": "75113b9a3418",
+      "t": "我能围绕 Jira 或 GitHub 的问题来计划一天吗？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity 内置专注时段和问题跟踪器链接，但用快捷输入设置日期时不如 Todoist 灵活。**在设置中开启 "
+      "h": "c97f5441741d",
+      "t": "**你可以把问题带进任务列表，用定时专注时段逐个处理。**打开 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +345,8 @@
       "t": "的问题。用户反馈称，他们可以直接将记录的工时回填到 Jira，同时把数据保存在自己的电脑上。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**需要注意：**在不同设备间同步需要通过 Dropbox、WebDAV 或本地服务器手动设置；有位用户通过 Nextcloud 同步文件后，失去了编辑任务的能力。另一位用户反馈，在专注模式下最小化应用时会崩溃。"
+      "h": "7be3d8b9b020",
+      "t": "跨设备同步需要通过 Dropbox、WebDAV 或本地服务器手动设置。一位用户通过 Nextcloud 同步文件后失去了编辑任务的能力。另一位用户报告，专注模式下最小化应用时崩溃了。"
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",

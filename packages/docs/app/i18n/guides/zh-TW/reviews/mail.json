@@ -381,12 +381,12 @@
       "t": "我能一次搜尋多個 Gmail 帳號嗎？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**有。跨帳號搜尋是 Gmail 網頁應用程式沒有提供給你的主要工作流程。** 連接一個以上的 Gmail 帳號後，一個收件匣就能同時顯示它們的對話，不必來回切換分頁。\n\n一次搜尋就能涵蓋所有已連接的帳號，並可使用你在 Gmail 中熟悉的搜尋條件，例如 from: 和 is:unread。Mail 專案記錄了這項功能，我們測試搜尋時只用了一個帳號。"
+      "h": "9f2c83736297",
+      "t": "依 Mail 專案的說法，**一次搜尋涵蓋你連接的所有 Gmail 帳戶。** 這些帳戶的對話會出現在同一個收件匣。\n\n你可以使用熟悉的 Gmail 篩選條件，例如 from: 和 is:unread。我們只用一個帳戶測試搜尋功能。"
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "閱覽、回覆和清除對話如何操作？"
+      "h": "fc40a42d19cd",
+      "t": "我能不用滑鼠就清理收件匣嗎？"
     },
     "rev:mail:story:keyboard-triage.body": {
       "h": "579fd02ee538",
@@ -397,8 +397,8 @@
       "t": "在 Agent-Native Mail 中開啟的一封合成對話，有回覆草稿、Send later 和 Remind me 控制項，底部有鍵盤提示，還有選用的 Unanswered questions mod 標記了一個遺漏的問題"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "我能拆分收件匣、自動分類，或在清單旁邊閱覽嗎？"
+      "h": "3a2a46e82433",
+      "t": "我該如何把新進信件分到不同分頁？"
     },
     "rev:mail:story:splits-and-rules.body": {
       "h": "23a4fb4471a5",

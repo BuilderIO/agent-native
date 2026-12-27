@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "¿Puedes volver a hacer el mismo vídeo con cifras nuevas?"
+      "h": "ecf3c2eeda58",
+      "t": "¿Puedo actualizar un gráfico animado sin reconstruirlo?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**Sí, si creas el gráfico como una plantilla que obtiene las cifras de los datos.** Introduce las cifras del año que viene y cambiarán los números, las barras y el año."
+      "h": "4578848745b7",
+      "t": "**Una plantilla de gráfico puede redibujar las barras con datos nuevos.** En el informe del ferry, reemplazar las cifras de 2025 por las de 2026 cambia el año, las etiquetas y la altura de las barras."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "El diseño se mantiene, así que no tienes que volver a crear el gráfico. Un vídeo normal no se actualiza así."
+      "h": "1d02d342477d",
+      "t": "El diseño se mantiene en su sitio. Necesitas la plantilla original para hacerlo, ya que un video exportado no puede leer las cifras nuevas."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "El mismo gráfico de barras con las cifras de 2026, de 520 en enero a 870 en junio"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**Eso viene bien para un informe semanal de ventas**, o para una presentación que preparas para cada persona de una lista. Si solo necesitas el vídeo una vez, crear una plantilla supone trabajo extra."
+      "h": "f6ea2615aaa2",
+      "t": "Una plantilla ahorra tiempo en un informe semanal de ventas o en una introducción personalizada para cada persona de una lista. Si solo necesitas el video una vez, crear una plantilla es trabajo extra."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",

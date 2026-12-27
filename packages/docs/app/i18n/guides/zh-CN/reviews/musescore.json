@@ -445,12 +445,12 @@
       "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio 能编写乐谱、拆分分谱并导出合奏乐谱吗？"
+      "h": "9d57d1b15a04",
+      "t": "我能从同一份总谱给每位演奏者分发乐谱吗？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**可以，而且关联分谱和完整导出功能都免费包含。** 音符时值沿顶部工具栏排列，旁边是力度和演奏法面板，开场片段中播放会逐小节跟随乐谱。\n\n每位演奏者都有一个关联的分谱标签页，Export 对话框让你可以选择将总谱或各个分谱导出为 PDF、音频、MIDI 或 MusicXML。"
+      "h": "c0bb5caaef14",
+      "t": "**每位演奏者的乐谱都与完整总谱保持关联。**您写作时，工具栏设定音符时值，面板添加力度记号和演奏法标记，播放会逐小节跟随总谱。\n\n打开某位演奏者的标签页，即可只看其乐谱。您可以免费导出完整总谱或单独乐谱为 PDF、音频、MIDI 或 MusicXML。"
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

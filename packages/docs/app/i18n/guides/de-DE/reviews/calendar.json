@@ -105,8 +105,8 @@
       "t": "So funktionieren die Smartphone-Apps von Google Calendar mit Outlook- und Apple-Kalendern"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Kann die App bezahlte Buchungslinks ersetzen, ohne Google Calendar zu verlassen?"
+      "h": "16b2ce8d6e75",
+      "t": "Brauche ich einen kostenpflichtigen Tarif, um Buchungen anzunehmen?"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -429,20 +429,20 @@
       "t": "**Wiederkehrende Termine lassen sich nicht aus Dateien importieren.** Die App hat alle vier .ics-Dateien mit wiederkehrenden Terminen abgelehnt, die wir ausprobiert haben. Outlook- und iCloud-Kalender verbinden sich nur als schreibgeschützte Freigabelinks."
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "Wie bewältigt die App die Wochenplanung über Konten und Teammitglieder hinweg?"
+      "h": "7393b60bec6a",
+      "t": "Wie finde ich eine Zeit, die für alle passt?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**Die App kombiniert Überlagerungen über mehrere Konten, Zeitpläne von Teammitgliedern und die Suche nach freien Zeiten in einem tastaturgesteuerten Raster.** D, W und M wechseln zwischen Tag, Woche und Monat, P zeigt Kalender von Teammitgliedern und ⌘K durchsucht Termine.\n\nFind a new time durchsucht verbundene Kalender, wenn ein Meeting verschoben werden muss. In dieser erfundenen Woche stammt das Panel zu Überschneidungen, das 1 PM und 2 PM vorschlägt, vom optionalen Conflict Preview-Mod, das wir nicht live getestet haben."
+      "h": "28d229005ba4",
+      "t": "**Du kannst die Kalender deiner Teammitglieder neben all deinen verbundenen Konten sehen.** Drücke W für die Woche und P, um zu sehen, wer beschäftigt ist. D und M wechseln zu Tages- und Monatsansicht, und ⌘K sucht nach Terminen.\n\nUm ein Meeting zu verschieben, sucht Find a new time nach freien Zeiten in deinen Kalendern. In dieser erfundenen Woche stammt das Panel mit Überschneidungen, das 1 PM und 2 PM vorschlägt, von der optionalen Conflict Preview-Mod, die wir noch nicht live getestet haben."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**Wenn eine einfache Buchungsseite reicht, gibt Google Calendar jedem persönlichen Konto bereits eine kostenlos.** Du zahlst Google für Extras: berechtigte kostenpflichtige Tarife prüfen mehrere Kalender gleichzeitig, senden Gasterinnerungen und nehmen Stripe-Zahlungen entgegen."
+      "h": "be58baef94d2",
+      "t": "**Ein persönliches Google Calendar-Konto enthält eine kostenlose Buchungsseite.** Berechtigte kostenpflichtige Tarife prüfen außerdem mehrere Kalender gleichzeitig, senden Gästen Erinnerungen und nehmen Stripe-Zahlungen an."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
       "h": "57ff6859078b",

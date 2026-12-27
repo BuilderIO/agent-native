@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "可以在 OpenPencil 中使用設計系統嗎？"
+      "h": "3aa5aa3c7811",
+      "t": "我能在團隊間共用 Figma 元件嗎？"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**重用元件比使用團隊程式庫容易。**IT-Wallet 標頭有 Color、Navigation 和 User Status 選項，但相同的五個字型警告仍然適用。"
+      "h": "1bb7794d5827",
+      "t": "**你可以重用匯入的元件，但 OpenPencil 無法連接到 Figma 的團隊程式庫。** IT-Wallet 頁首仍提供 Color、Navigation 和 User Status 選項，並對五種字體發出警告。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "您可以重複使用樣式，但無法建立新的文字或顏色樣式。若要將變更發布到多個檔案，請繼續使用 Figma，因為 OpenPencil 無法連接 Figma 的共用程式庫。"
+      "h": "f5f1f0c4b737",
+      "t": "你可以套用現有的樣式，但無法建立新的文字或色彩樣式。若要在多個檔案間共用元件，請發佈 OpenPencil 程式庫，或繼續在 Figma 中使用團隊既有的程式庫。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -565,8 +565,8 @@
       "t": "編輯過的檔案回到 Figma 後還完整無缺嗎？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**在 OpenPencil 裡看起來不一樣的檔案，回到 Figma 後往往又恢復正常。** Figma 開啟了我們儲存的全部 20 份副本，標題仍可編輯，其中 19 份除了編輯處之外都與原檔一致。"
+      "h": "37b6b4ac45c9",
+      "t": "Figma 重新開啟了全部 20 份副本，標題仍可編輯。**19 份副本中，除了我們的編輯之外，設計都與原稿相符。**"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
       "h": "7f076ae13f39",

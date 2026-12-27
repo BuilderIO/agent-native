@@ -105,8 +105,8 @@
       "t": "Google Calendar 手机应用如何配合 Outlook 和 Apple 日历使用"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "它能在不离开 Google Calendar 的情况下替代付费预订链接吗？"
+      "h": "16b2ce8d6e75",
+      "t": "接预订需要付费套餐吗？"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -429,20 +429,20 @@
       "t": "**文件中的重复事件无法导入。**我们试的四个带重复事件的 .ics 文件全部被它拒绝。Outlook 和 iCloud 日历只能以只读共享链接连接。"
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "它如何处理跨账户和同事的周规划？"
+      "h": "7393b60bec6a",
+      "t": "我怎么找到对每个人都合适的时间？"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**它把多账户叠加、同事日程和找空位结合在一个由键盘驱动的网格中。**D、W 和 M 在日、周、月之间切换，P 显示同事日历，⌘K 搜索事件。\n\n当会议需要改期时，「Find a new time」会跨已连接的日历查找。在这个编造的一周里，建议 1 PM 和 2 PM 的重叠面板来自可选的 Conflict Preview mod，我们还没有实际测试过。"
+      "h": "28d229005ba4",
+      "t": "**您可以把队友的日历与您已连接的全部账号并排查看。**按 W 查看周视图，按 P 看谁在忙。D 和 M 分别切换到日视图和月视图，⌘K 可搜索活动。\n\n要重新安排会议，Find a new time 会在您的各个日历中查找空位。在这个虚构的一周里，重叠面板建议的 1 PM 和 2 PM 来自可选的 Conflict Preview mod，我们尚未在实际环境中测试它。"
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**如果一个基础预订页面就够了，Google Calendar 已经为每个个人账户提供一个免费的。**额外功能要向 Google 付费：符合条件的付费方案可一次检查多个日历、发送访客提醒，并接受 Stripe 付款。"
+      "h": "be58baef94d2",
+      "t": "**个人 Google Calendar 账号包含一个免费的预订页面。**符合条件的付费套餐还可一次查看多个日历、向来宾发送提醒，并通过 Stripe 收款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
       "h": "57ff6859078b",

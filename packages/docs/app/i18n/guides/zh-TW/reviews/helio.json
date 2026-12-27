@@ -161,8 +161,8 @@
       "t": "Helio 能幫我用不熟悉的音階寫曲子嗎？"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**可以。Helio 會標亮音階中的音符列，**讓您更容易看出不符合音階的音符。\n\n曲子可以在中途改變音階，標亮的音符列也會跟著改變。Custom scale 模組會新增 Studio Blues，這個音階可以自行編輯。在影片片段中，選擇 C Phrygian 並按下 Apply 時，Morning Tune 會從 C Ionian 變為 C Phrygian，因此另一組音符列會被點亮。接著 Undo 會恢復 C Ionian。這個內建更改與仍在其旁邊的 Studio Blues 是分開的。\n\n更改音階後，請再聽一次這段樂句，因為有些音符可能會移動。"
+      "h": "f7a6c41cedd5",
+      "t": "**Helio 會點亮你音階中的列。** 深色列上的音符會立刻顯眼。\n\n標亮的列會跟隨曲調內的音階變化。把 Morning Tune 從 C Ionian 切換到 C Phrygian，會點亮另一組列，按 Undo 即可切回。\n\nHelio 自己就能處理這些音階。Custom scale 模組新增了畫面中顯示的可編輯音階 Studio Blues。\n\n變更音階也可能移動音符，因此同一段樂句聽起來可能不同。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio 能把和弦轉成琶音嗎？"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**可以，但 Ableton Live 比較容易上手。** Live 內建琶音器。\n\nHelio 需要先有一個音型，您可以用自己的音符製作，也可以使用我們的 Arpeggio patterns 模組取得；這裡展示的模組有五種音型可選。和弦至少需要三個音符，而且可以復原。"
+      "h": "c9c63aed6a9a",
+      "t": "**Helio 需要一種模式，才能把和弦拆成個別音符。** Ableton Live 內建現成的琶音器。\n\n從你自己的音符建立模式，或從 Arpeggio patterns 模組選五種模式之一。你的和弦至少需要三個音符，按復原即可還原。"
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
