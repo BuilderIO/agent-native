@@ -69,3 +69,27 @@ it("requires a current local explanation for a grade borrowed from another compa
   expect(hidden.row.performance).toBeNull();
   expect(hidden.notes).not.toContain("Excalidraw: " + translated);
 });
+
+it("shares one translated explanation between the apps it covers", async () => {
+  const page = await loader({
+    params: { slug: "photoshop", locale: "de-DE" },
+    request: new Request(
+      "https://www.agent-native.com/de-de/apps/alternatives/photoshop/",
+    ),
+  });
+  assert("title" in page);
+  const shared = page.scores?.filter(
+    (row) => row.id === "photocraft" || row.id === "compositor",
+  );
+  assert(shared?.length === 2);
+  const notes = shared.map((row) =>
+    "performanceNote" in row ? row.performanceNote : undefined,
+  );
+  const note = notes[0];
+  assert(note);
+  expect(notes[1]).toBe(note);
+  const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
+  expect(lines).toHaveLength(1);
+  expect(lines[0]).toContain("PhotoCraft");
+  expect(lines[0]).toContain("Compositor");
+});
