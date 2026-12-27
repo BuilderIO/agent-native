@@ -315,7 +315,6 @@ export type ProductSection = {
 
 /** The words on one alternatives page. */
 export type AlternativesGuide = {
-  /** Keep the authored app sequence across sections when the guide follows a workflow. */
   keepAppOrder?: boolean;
   slug: string;
   lead?: string;
