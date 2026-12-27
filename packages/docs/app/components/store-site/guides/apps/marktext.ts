@@ -47,6 +47,7 @@ export const marktext: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "Is MarkText really like Typora?",
   body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:

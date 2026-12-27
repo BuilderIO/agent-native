@@ -34,6 +34,7 @@ export const stackedit: AppGuide = {
   opensWithClip: true,
   slides: [],
   originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "How does StackEdit feel next to Typora?",
   body: "Typora replaces Markdown symbols with formatting as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
