@@ -561,7 +561,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -619,7 +619,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1095,7 +1095,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1358,7 +1358,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1659,7 +1659,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2174,7 +2174,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2345,7 +2345,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
         status: "Too few reports",
       },
     },
