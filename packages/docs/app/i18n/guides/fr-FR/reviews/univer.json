@@ -5,8 +5,8 @@
       "t": "Avis sur Univer Sheets : un tableur gratuit pour votre propre application"
     },
     "rev:univer:edition": {
-      "h": "532711d6fbe5",
-      "t": "Avis rédigé en décembre 2026 · Univer Sheets 1.6.3 · Comparé à Microsoft Excel"
+      "h": "338911f7078b",
+      "t": "Évaluation en décembre 2026 · Comparaison avec Microsoft Excel"
     },
     "rev:univer:intro": {
       "h": "53eec498a36d",
@@ -17,8 +17,8 @@
       "t": "Un tableur gratuit et open source pour les développeurs"
     },
     "rev:univer:reason": {
-      "h": "dbd983688f45",
-      "t": "Univer Sheets intègre gratuitement un tableur fonctionnel à votre application web, y compris pour un usage commercial. Les fichiers Excel, les graphiques, les tableaux croisés dynamiques et la modification en direct sont des fonctionnalités commerciales."
+      "h": "607bddbad059",
+      "t": "**Intégrez un tableur à votre propre application** gratuitement, même si vous la vendez. Prévoyez un forfait payant si vos clients ont besoin de fichiers Excel, de graphiques, de tableaux croisés dynamiques ou de modifications en direct."
     },
     "rev:univer:headline": {
       "h": "4e827d8f70cc",
@@ -41,12 +41,12 @@
       "t": "Fonctionnalités"
     },
     "rev:univer:tradeoff": {
-      "h": "27aa428cc752",
-      "t": "La version gratuite d’Univer Sheets comprend **les formules, le tri, le filtrage, les commentaires et les règles de couleur**. Les fichiers Excel, les graphiques et la modification en temps réel sont réservés à la version commerciale.\n\nLes développeurs peuvent créer des plugins pour Univer, mais il ne peut pas exécuter les macros Excel. Si vous voulez simplement ouvrir gratuitement des fichiers Excel, essayez LibreOffice Calc, GenOffice Sheets ou GridCraft."
+      "h": "fda74937bd9c",
+      "t": "**Vous pouvez créer gratuitement une liste de prix fonctionnelle.** Triez les éléments, filtrez les lignes, ajoutez des commentaires et utilisez des formules ou des règles de couleur. Les graphiques, les modifications en direct et les fichiers Excel sont payants.\n\nLes développeurs peuvent écrire des extensions, mais Univer ne peut pas exécuter les macros Excel. Pour ouvrir gratuitement des fichiers Excel, essayez LibreOffice Calc, GenOffice Sheets ou GridCraft."
     },
     "rev:univer:takeaway": {
-      "h": "f8a09f7fbbf0",
-      "t": "**Choisissez Univer Sheets si vous créez une application dans laquelle les utilisateurs doivent travailler avec des lignes et des chiffres.** Un formulaire de devis, une liste de prix ou un bon de commande conviennent bien.\n\nPrévoyez un forfait payant s’ils ont besoin de graphiques ou souhaitent ouvrir et enregistrer des fichiers Excel. Les forfaits payants commencent à $99 par mois.\n\n**Restez sur Excel si vous avez simplement besoin d’un tableur.**\n\nSi vous souhaitez arrêter de payer pour Excel, commencez par consulter notre guide des alternatives à Excel."
+      "h": "e161c50576e1",
+      "t": "**Choisissez Univer Sheets si vous développez une application** avec un formulaire de devis, une liste de prix ou une feuille de commande. Prévoyez un forfait payant à partir de $99 par mois si vos clients ont besoin de graphiques ou veulent ouvrir et enregistrer des fichiers Excel.\n\n**Gardez Excel si vous avez simplement besoin d’un tableur.** Si vous voulez arrêter de payer pour Excel, commencez par notre guide des alternatives à Excel."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -69,8 +69,8 @@
       "t": "**Les fonctionnalités de base sont gratuites, même dans un produit que vous vendez.** Elles comprennent les formules, le tri, les filtres, les commentaires et les règles de couleur."
     },
     "rev:univer:v.bad[0]": {
-      "h": "0dd18f6fb111",
-      "t": "**Univer propose l’importation et l’exportation de fichiers Excel parmi les fonctionnalités payantes** d’un produit finalisé. Ses offres commerciales commencent à $99 par mois."
+      "h": "3eb0ea1b4c2d",
+      "t": "**Un forfait payant est nécessaire pour ouvrir et enregistrer des fichiers Excel** dans un produit finalisé. Les forfaits commencent à $99 par mois."
     },
     "rev:univer:v.bad[1]": {
       "h": "1a295d8c1980",
@@ -81,8 +81,8 @@
       "t": "**Pour en tirer le meilleur parti, vous devez écrire du code.** Un développeur qui l’utilise le trouve très puissant, mais difficile à prendre en main, avec une documentation trop limitée."
     },
     "rev:univer:v.bad[3]": {
-      "h": "08aff48e8102",
-      "t": "**C’est à vous de gérer l’enregistrement.** Univer Sheets ne stocke rien tant qu’un développeur n’a pas ajouté cette fonctionnalité. La version Agent-Native enregistre bien votre feuille, mais uniquement sur cet ordinateur."
+      "h": "0d941f6f8d80",
+      "t": "**Choisissez où enregistrer les modifications.** Lorsque vous intégrez Univer, votre développeur doit ajouter le stockage. Dans Agent-Native, votre feuille est enregistrée uniquement sur cet ordinateur."
     },
     "rev:univer:method[0][0]": {
       "h": "866cd942744b",
@@ -125,8 +125,8 @@
       "t": "Ce que vous importez"
     },
     "rev:univer:compat.table.takeaway": {
-      "h": "36cd7a31c138",
-      "t": "Prévoyez le coût de la version commerciale si vos utilisateurs importent des fichiers Excel."
+      "h": "3c4d556988c2",
+      "t": "**Prévoyez la prise en charge d’Excel** si vos clients ont besoin d’importer leurs propres classeurs."
     },
     "rev:univer:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,12 +145,12 @@
       "t": "Univer présente **l’import et l’export Excel comme des fonctionnalités commerciales**, à partir de $99 par mois. Nous n’avons pas essayé la version commerciale."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f04ed59050fb",
+      "t": "Coller des cellules sans vérification"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "a71af021a140",
-      "t": "Vous pouvez copier les cellules, mais vérifiez vous-même le résultat."
+      "h": "9ac7839cbac3",
+      "t": "**Vérifiez les cellules collées par rapport à l’original.** Nous n’avons pas essayé de déplacer une liste de cette façon."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",

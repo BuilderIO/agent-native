@@ -9,8 +9,8 @@
       "t": "Documentation vérifiée en décembre 2026"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "t": "Open WebUI est une application de chat gratuite que vous hébergez vous-même. Elle s’adresse aux personnes qui veulent choisir leur propre modèle plutôt que d’utiliser celui d’un seul fournisseur. Lancez un modèle sur votre ordinateur et gardez vos conversations hors ligne, ou connectez-en un hébergé."
+      "h": "1d3723450c65",
+      "t": "Open WebUI est une application de chat gratuite que vous hébergez vous-même, pour choisir votre propre modèle au lieu d’en utiliser un seul fournisseur. **Exécutez un modèle sur votre ordinateur et gardez vos conversations hors ligne**, ou connectez-en un hébergé."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",

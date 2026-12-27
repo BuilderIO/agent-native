@@ -25,20 +25,20 @@
       "t": "Comme dans Loom, **vous enregistrez votre écran, arrêtez l’enregistrement et envoyez un lien.**\n\n**Chaque enregistrement a sa propre page**, où chacun peut réagir ou laisser un commentaire à un moment précis de la vidéo."
     },
     "rev:clips:result": {
-      "h": "471fdf5c6d15",
-      "t": "Vous pouvez raccourcir et couper des enregistrements sur la timeline gratuitement. Le stockage et les fonctionnalités d’IA peuvent entraîner des frais supplémentaires."
+      "h": "0244c9947af8",
+      "t": "**Vous pouvez raccourcir et scinder des enregistrements sur la timeline gratuitement.** Le stockage et les fonctionnalités d’IA peuvent coûter plus cher."
     },
     "rev:clips:snag": {
-      "h": "68c930ef2121",
-      "t": "Nous n’avons trouvé aucune application mobile Clips pour enregistrer votre écran."
+      "h": "23bc2ffa8258",
+      "t": "**Gardez Loom pour les démos sur téléphone.** Nous n’avons trouvé aucune application Clips pour téléphone permettant d’enregistrer l’écran."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "Fonctionnalités"
     },
     "rev:clips:tradeoff": {
-      "h": "9d63088e91db",
-      "t": "Loom stocke vos vidéos pour vous.\n\n**Clips vous permet de couper des enregistrements et d’ajouter des mots de passe gratuitement.**\n\nSon extension Chrome gratuite peut inclure les journaux du navigateur dans les rapports de bogues. Loom facture ces fonctionnalités.\n\nLoom crée des transcriptions avec toutes ses formules. Clips essaie d’abord de transcrire sur votre appareil et peut utiliser des crédits d’IA en solution de secours."
+      "h": "1902245bf634",
+      "t": "Loom stocke vos vidéos pour vous.\n\n**Clips vous permet de raccourcir les enregistrements et d’ajouter des mots de passe gratuitement.** Son extension Chrome gratuite peut inclure les journaux du navigateur dans les rapports de bugs. Loom facture ces fonctionnalités.\n\nLoom génère des transcriptions avec toutes ses offres. Clips essaie d’abord de transcrire sur votre appareil et peut utiliser des crédits d’IA en solution de secours."
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips vous permet de raccourcir gratuitement des enregistrements d’écran. Découvrez quand configurer votre propre stockage et quand garder Loom."
     },
     "rev:clips:v.intro": {
-      "h": "41f65d0fc057",
-      "t": "Loom facture la coupe des vidéos et l’ajout de mots de passe. Agent-Native Clips, notre enregistreur d’écran, vous propose les deux gratuitement. **Que devez-vous prendre en charge vous-même à la place ?**"
+      "h": "18dd59661991",
+      "t": "Enregistrez votre écran, coupez les hésitations du début et envoyez un lien, le tout gratuitement. Agent-Native Clips, que nous développons, ne facture ni le raccourcissement ni les mots de passe, contrairement à Loom. **De quoi devez-vous vous occuper vous-même en contrepartie ?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -133,8 +133,8 @@
       "t": "Avant de supprimer quoi que ce soit de Loom, vérifiez si un lien Loom importé a copié le MP4 dans votre espace de stockage ou s’il a seulement intégré un lecteur."
     },
     "rev:clips:compat.table.caption": {
-      "h": "ac8742d4b2c9",
-      "t": "Clips a ouvert les enregistrements d’écran MP4 classiques que nous avons essayés, mais aucun ne venait de Loom. Les options Loom présentées ci-dessus proviennent de la documentation, et nous ne les avons pas essayées."
+      "h": "78a3cd0193e2",
+      "t": "Clips a ouvert les enregistrements d’écran MP4 ordinaires que nous avons essayés, mais aucun ne provenait de Loom. Nous n’avons pas essayé les options Loom ci-dessus."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,24 +145,24 @@
       "t": "À quoi s’attendre"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documenté, non testé"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
       "t": "Coller une URL Loom publique copie un MP4 téléchargeable dans votre espace de stockage connecté."
     },
     "rev:clips:compat.table.row[1].c[0]": {
-      "h": "e5899ff42cd8",
-      "t": "Intégration uniquement (documentée)"
+      "h": "aaedd152d741",
+      "t": "Intégrations uniquement (non testé)"
     },
     "rev:clips:compat.table.row[1].c[1]": {
       "h": "519b29a6dd48",
       "t": "Lit la vidéo depuis Loom au lieu de la copier, donc **vous ne pouvez pas la modifier dans Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documenté, non testé"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,24 +173,20 @@
       "t": "Puis-je couper une erreur au début ou à la fin ?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "11a3f54eef76",
-      "t": "**Oui, et le découpage est gratuit.** Les parties coupées restent en gris sur la timeline, ce qui vous permet de les récupérer."
+      "h": "c5028de8927f",
+      "t": "**Oui, et contrairement à Loom, le raccourcissement est gratuit.** Les parties coupées restent en gris sur la timeline, ce qui vous permet de les récupérer."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "a1c3e9925578",
-      "t": "Loom facture le découpage."
+      "h": "657f4b32ea5c",
+      "t": "**Le raccourcissement modifie uniquement la lecture.** Les parties coupées sont toujours dans le fichier d’origine. Si elles montrent quelque chose de privé, exportez la vidéo modifiée, vérifiez-la puis partagez-en une nouvelle version téléversée."
     },
     "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**Le découpage ne change que ce qui est lu.** Les parties coupées restent dans le fichier d’origine. Si elles montrent quelque chose de privé, exportez la vidéo modifiée, vérifiez-la, puis partagez un nouvel envoi de cette vidéo."
-    },
-    "rev:clips:story:fix-a-mistake.b[3].t[0]": {
       "h": "375ad65be041",
-      "t": "L’éditeur est encore en aperçu et vous devez l’activer."
+      "t": "L’éditeur est encore en version préliminaire et doit être activé."
     },
-    "rev:clips:story:fix-a-mistake.b[4].img[0].alt": {
+    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
       "h": "1bfc7d95b343",
-      "t": "L’éditeur Agent-Native Clips avec les premières et dernières parties d’un enregistrement grisées sur la timeline"
+      "t": "L’éditeur Agent-Native Clips, avec les première et dernière parties d’un enregistrement grisées sur la timeline"
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -297,8 +293,8 @@
       "t": "Y a-t-il une durée maximale d’enregistrement ?"
     },
     "rev:clips:qa[4][1]": {
-      "h": "55be72d803e2",
-      "t": "**Nous n’avons trouvé aucune limite fixe, mais votre espace de stockage peut en avoir une.** Les notes de version de Clips mentionnent des enregistrements de plus de cinq minutes.\n\nNous n’en avons pas essayé de long. Testez donc un enregistrement de la durée prévue et téléchargez-le avant de vous y fier."
+      "h": "f95d2f7fc4d6",
+      "t": "**Nous n’avons trouvé aucune limite fixe, mais votre espace de stockage peut en avoir une.** Clips peut enregistrer plus longtemps que les cinq minutes autorisées avec l’offre gratuite de Loom.\n\nNous n’avons pas essayé d’enregistrement long. Faites donc un essai avec un enregistrement complet et téléchargez-le avant de vous y fier."
     },
     "rev:clips:qa[4][2]": {
       "h": "8b78c2dc025a",

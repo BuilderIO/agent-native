@@ -21,8 +21,8 @@
       "t": "Comment drawDB se compare-t-il à dbdiagram.io à l’usage ?"
     },
     "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "t": "Si vous écrivez déjà du DBML dans dbdiagram.io, vous pouvez continuer à l’utiliser dans drawDB. **Vous pouvez travailler sur le même schéma sous forme de texte ou de liste de tables.**"
+      "h": "52f760f344d1",
+      "t": "**Vous pouvez passer de la saisie au dessin sans recommencer.** Si vous écrivez en DBML dans dbdiagram.io, vous pouvez utiliser le même langage dans drawDB."
     },
     "rev:drawdb:result": {
       "h": "820a02f93679",
@@ -189,8 +189,8 @@
       "t": "7 sur 10 ouverts avec toutes les tables"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "t": "Ouverture uniquement, 26 décembre 2026 : ChartDB a ouvert 4 des mêmes 10 schémas. Un schéma a perdu une table dans les deux éditeurs (55 tables sur 56) et deux fichiers ont été refusés à l’import dans drawDB. Nous avons mis de côté un autre fichier publié qui ne contenait aucune table et avons figé un schéma de remplacement avant de le tester dans l’un ou l’autre éditeur."
+      "h": "e462298ff04d",
+      "t": "ChartDB a ouvert 4 des 10 mêmes schémas, avec toutes leurs tables intactes. Les deux éditeurs ont supprimé une table d’un schéma de 56 tables, et drawDB a refusé deux autres fichiers."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -225,8 +225,8 @@
       "t": "drawDB préserve-t-il la structure de ma base de données ?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "917f4dfd1fc4",
-      "t": "**drawDB a importé les deux tables de notre fichier PostgreSQL, mais pas la vue, une requête enregistrée.** Un utilisateur de SQLite a signalé le même problème."
+      "h": "637ef3fdfcfe",
+      "t": "**Vérifiez qu’il ne manque aucune vue après l’importation.** Les deux tables de notre fichier PostgreSQL ont bien été importées, mais la vue, une requête enregistrée, manquait. Un utilisateur de SQLite a signalé le même problème."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -265,8 +265,8 @@
       "t": "Puis-je simplifier un diagramme chargé pour une présentation ?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "t": "**Oui. Vous pouvez espacer les tables sans les relier à nouveau.** Dans ce diagramme de douze tables, les liens restent attachés quand une table est déplacée à l’écart de ses voisines."
+      "h": "d5d166cbf9bb",
+      "t": "**Écartez les tables sans redessiner les liens.** Dans ce schéma de douze tables, vous pouvez faire de la place autour d’une table tout en gardant ses liens visibles."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -329,8 +329,8 @@
       "t": "drawDB peut-il se connecter à ma base de données ?"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "t": "**Vous exécutez la requête vous-même.** Selon les notes de version de drawDB, vous collez le résultat dans l’éditeur. Cela fonctionne avec PostgreSQL, MySQL, MariaDB, SQL Server, SQLite et Oracle."
+      "h": "3957f23ec6a6",
+      "t": "**Exécutez la requête vous-même, puis collez le résultat dans drawDB.** Cela fonctionne avec PostgreSQL, MySQL, MariaDB, SQL Server, SQLite et Oracle."
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -419,6 +419,14 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "Quand le schéma contient un grand nombre de tables, la liste des tables dans la barre latérale gauche devient encombrée et difficile à parcourir."
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

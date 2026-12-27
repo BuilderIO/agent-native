@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:posthog:tradeoff": {
-      "h": "ea84906a94ad",
-      "t": "**Réfléchissez aux personnes que vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont visité la page d’inscription sans aller au bout. Amplitude propose l’enregistrement de groupes sur son offre Plus.\n\nL’offre gratuite de PostHog propose des parcours simples. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent l’offre payante. Vérifiez donc si la vue de base affiche le parcours que vous souhaitez voir. En passant d’Amplitude à PostHog, vous devrez recréer vos graphiques et tableaux de bord enregistrés."
+      "h": "7a3c7a63cf96",
+      "t": "**Réfléchissez aux personnes que vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont visité la page d’inscription sans terminer leur inscription. Amplitude propose les groupes enregistrés dans son offre Plus.\n\nL’offre gratuite de PostHog propose des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent une offre payante. Vérifiez donc si la vue de base montre le parcours que vous souhaitez suivre."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -85,8 +85,8 @@
       "t": "Peut-on transférer l’historique d’Amplitude vers PostHog ?"
     },
     "rev:posthog:compat.body": {
-      "h": "7aab3ea48625",
-      "t": "**Faites fonctionner les deux services côte à côte avant de comparer les totaux.** Le guide de PostHog indique qu’il filtre les robots par défaut, contrairement à Amplitude. Le nombre de visiteurs peut donc différer."
+      "h": "2256d6d3e7e1",
+      "t": "**Utilisez les deux services en parallèle avant de comparer les totaux.** PostHog indique qu’il filtre les robots par défaut, contrairement à Amplitude. Le nombre de visiteurs peut donc différer."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -97,8 +97,8 @@
       "t": "Éléments transférés"
     },
     "rev:posthog:compat.table.takeaway": {
-      "h": "6bd7c6828549",
-      "t": "Vous aurez besoin d’un forfait PostHog payant pour transférer les événements passés. Même dans ce cas, vous devrez recréer les graphiques, les tableaux de bord et les groupes enregistrés."
+      "h": "0c8c7c386406",
+      "t": "**Vous aurez besoin d’une offre PostHog payante pour importer les événements passés.** Même dans ce cas, vous devrez recréer les graphiques, les tableaux de bord et les groupes enregistrés."
     },
     "rev:posthog:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -113,8 +113,8 @@
       "t": "Forfait payant requis"
     },
     "rev:posthog:compat.table.row[0].c[1]": {
-      "h": "14b4187fe8c0",
-      "t": "Le guide de migration de PostHog indique que l’import lui-même est gratuit et couvre jusqu’à un an à la fois. Les projets volumineux peuvent nécessiter un export manuel."
+      "h": "c6ec6306094a",
+      "t": "**PostHog indique que l’importation est gratuite** et couvre jusqu’à un an de données à la fois. Les projets volumineux peuvent nécessiter une exportation manuelle."
     },
     "rev:posthog:compat.table.row[1].c[0]": {
       "h": "5a57ad10221b",
@@ -141,28 +141,28 @@
       "t": "PostHog peut-il tester un changement avant de le déployer pour tout le monde ?"
     },
     "rev:posthog:story:experiments.b[0].t[0]": {
-      "h": "a13302be1542",
-      "t": "**Oui, et le forfait gratuit de PostHog est plus simple pour commencer.** Un feature flag affiche un changement à une partie des visiteurs, et "
+      "h": "74d30bd6d50f",
+      "t": "**Oui, et l’offre gratuite de PostHog est la plus simple pour commencer.** Un indicateur de fonctionnalité affiche une modification à une partie seulement des visiteurs, et PostHog montre "
     },
     "rev:posthog:story:experiments.b[0].t[1]": {
-      "h": "15f6fbedb8f8",
-      "t": "le guide de PostHog sur les expériences"
+      "h": "1a3f70d23790",
+      "t": "comment comparer les résultats"
     },
     "rev:posthog:story:experiments.b[0].t[2]": {
-      "h": "4f9994adbffa",
-      "t": " explique comment comparer les résultats. Le quota gratuit de PostHog couvre un million de requêtes de feature flags par mois."
+      "h": "2a9091db5a8c",
+      "t": ". Son offre gratuite couvre un million de requêtes d’indicateurs par mois."
     },
     "rev:posthog:story:experiments.b[1].t[0]": {
-      "h": "d0c26d07ccb0",
-      "t": "Amplitude indique qu’un seul test peut être actif à la fois avec Free et Plus. Son guide sur les résultats des tests et sa "
+      "h": "28cd981cc66a",
+      "t": "Amplitude indique un seul test actif à la fois dans les offres Free et Plus. Son "
     },
     "rev:posthog:story:experiments.b[1].t[1]": {
       "h": "154baa9f9bc7",
       "t": "page des prix"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "a96572c6846b",
-      "t": "réservent le graphique des résultats aux forfaits Growth et Enterprise. Vérifiez quels résultats vous pourrez consulter avant de déplacer un test."
+      "h": "e0dc1e4a840e",
+      "t": " ne propose le graphique des résultats que dans les offres Growth et Enterprise. Vérifiez quels résultats vous pourrez consulter avant de déplacer un test."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "46f3f42f759a",
@@ -289,8 +289,8 @@
       "t": "Une entreprise a réussi à **faire adopter Amplitude à toute son équipe**, des ingénieurs aux designers. Un autre utilisateur a apprécié la générosité du forfait gratuit."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "fd3ba4e0c4f5",
-      "t": "Une personne a trouvé **la hausse de prix** importante. Une autre a passé des jours à essayer de créer un graphique utile."
+      "h": "a007ae32033f",
+      "t": "Une personne a trouvé la **hausse de prix** importante. Une autre a constaté que les recherches partielles par nom ne renvoyaient aucun résultat, même lorsque des correspondances existaient."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -309,12 +309,12 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:rep:fb[0].q[2].text": {
-      "h": "1df8de8e4d12",
-      "t": "J’ai littéralement passé des jours sur Amplitude à essayer de créer un graphique utile au lieu de travailler sur mon produit"
+      "h": "e432079b8562",
+      "t": "Les recherches partielles ou par préfixe (par exemple, le prénom ou le début d’une adresse e-mail) ne renvoient aucun résultat, même lorsque des utilisateurs correspondent."
     },
     "rev:posthog:rep:fb[0].q[2].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
+      "h": "bf8530c280ec",
+      "t": "Communauté Amplitude, 2026, sur la recherche d’une personne"
     },
     "rev:posthog:rep:fb[1].love": {
       "h": "7d66d288fc23",
