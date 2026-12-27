@@ -689,7 +689,6 @@ function heroWindows({
       const copy = Object.hasOwn(words.apps, app.id)
         ? words.apps[app.id]
         : undefined;
-      // The guide's own pictures are cleared: its gallery shows them below.
       const slides = opening ? undefined : copy?.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;

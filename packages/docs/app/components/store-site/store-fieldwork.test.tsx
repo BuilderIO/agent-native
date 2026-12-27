@@ -770,8 +770,9 @@ it("uses the Premiere Pro trial for Kdenlive and Shotcut reviews", () => {
     expect(score.performance).toBeCloseTo(expected, 1);
     expect(score.performance).toBe(source?.performance);
     expect(score.performanceNote).toBe(source?.performanceNote);
-    if (id === "kdenlive")
-      expect(score.performanceNote).toContain("small messages");
+    expect(score.performanceNote?.includes("small messages") ?? false).toBe(
+      id === "kdenlive",
+    );
   }
 });
 

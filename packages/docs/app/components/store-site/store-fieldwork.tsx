@@ -496,8 +496,6 @@ export function separateTests(trial: Trial, extras: Trial[]) {
         `We graded ${extra} for speed against ${shared}. ${shared} keeps its grade from the ${other} test. The two grades can’t be compared directly.`,
     };
   }
-  // A test apart that shares no app with the main one puts no grade in the
-  // table. Its grades and their note sit under its own results.
   const graded = separate.filter(
     (extra) =>
       !extra.apart ||
