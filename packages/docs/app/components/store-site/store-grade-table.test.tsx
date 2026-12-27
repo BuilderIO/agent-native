@@ -1772,7 +1772,8 @@ it.each([
 it.each([
   [
     "midjourney",
-    "Midjourney makes its pictures on its own servers, so we only timed apps that run on your own computer.",
+    // oracle-change: The shorter note gives the same reason, and only the local apps have a speed grade.
+    "Midjourney runs on its own servers, so only the local apps are graded.",
   ],
   [
     "tinypng",
