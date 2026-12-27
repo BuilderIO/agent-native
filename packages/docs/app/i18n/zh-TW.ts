@@ -782,9 +782,8 @@ const messages = {
       "svgedit-merge-shades":
         "預覽相近的填色，選擇要合併的色調，所有變更都能一次復原。",
       "graphviz-trace-branch":
-        "右鍵點選任意已渲染節點即可調暗不可達節點，無需改寫 DOT 源碼。按 Escape 鍵清除。",
-      "graphviz-shortest-route":
-        "在起始節點上按右鍵，再點選目標節點，即可醒目顯示邊數最少的路線。",
+        "不必改寫 DOT 原始碼，就能查看從所選節點無法抵達的節點。",
+      "graphviz-shortest-route": "查看兩個節點之間經過的邊數最少的路徑。",
       "jsoncrack-create-patch":
         "比較 JSON 的兩個版本，並將變更複製或下載為修補檔。",
       "jsoncrack-find-outliers":
@@ -956,7 +955,7 @@ const messages = {
       "openpencil-merge-shades":
         "將圖示集中相似的填滿和描邊統一為每組中最常見的色調。",
       "openpencil-simulate-colorblindness":
-        "查看圖表中哪些紅線和綠線會變得無法區分，不必更改任何填滿。",
+        "預覽色覺不同的人可能看到的設計效果。",
       "openslide-print-handouts":
         "在每個 PDF 頁面上放置三張投影片，旁邊留出有橫線的筆記區。",
       "pdfcraft-find-duplicates":
