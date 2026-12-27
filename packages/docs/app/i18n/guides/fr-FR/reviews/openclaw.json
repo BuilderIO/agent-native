@@ -57,8 +57,8 @@
       "t": "OpenClaw exécute un assistant IA sur un ordinateur que vous gérez. L’édition choisie détermine s’il peut travailler selon un horaire."
     },
     "rev:openclaw:v.intro": {
-      "h": "c224a34279e5",
-      "t": "OpenClaw est un assistant gratuit qui fonctionne sur votre propre ordinateur, avec le modèle de votre choix. Si vous souhaitez qu’un rapport vous attende chaque matin, pensez à **ce qui se passe lorsque votre ordinateur portable est en veille**."
+      "h": "fa548ce36e1f",
+      "t": "Si vous voulez qu’un assistant ait un rapport prêt chaque matin, pensez à **ce qui se passe quand votre ordinateur portable est en veille**. En exécutant OpenClaw vous-même, vous prenez aussi en charge les frais de modèle, les autorisations et le choix de l’édition qui inclut les tâches planifiées."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

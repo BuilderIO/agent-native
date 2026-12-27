@@ -9,8 +9,8 @@
       "t": "Évalué en décembre 2026"
     },
     "rev:comfyui:intro": {
-      "h": "2bfdda45401f",
-      "t": "ComfyUI vous permet de relier les étapes qui transforment une consigne en image. Une fois la première photo de produit réussie, quel travail faut-il pour **reproduire la retouche sur tout un catalogue** ?"
+      "h": "ccdaec4f225b",
+      "t": "Une fois la première photo de produit réussie, combien de réglages faut-il pour **reproduire la même retouche sur tout un catalogue** ? Et votre matériel suivra-t-il quand vous fournirez vous-même les modèles d’IA ?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "ComfyUI vous permet d’enregistrer les étapes de création d’une image et de les réutiliser gratuitement. Cela vaut-il la peine de prendre le temps de tout configurer, alors que vous pouvez commencer par une phrase dans Midjourney ?"
     },
     "rev:comfyui:v.intro": {
-      "h": "2bfdda45401f",
-      "t": "ComfyUI vous permet de relier les étapes qui transforment une consigne en image. Une fois la première photo de produit réussie, quel travail faut-il pour **reproduire la retouche sur tout un catalogue** ?"
+      "h": "ccdaec4f225b",
+      "t": "Une fois la première photo de produit réussie, combien de réglages faut-il pour **reproduire la même retouche sur tout un catalogue** ? Et votre matériel suivra-t-il quand vous fournirez vous-même les modèles d’IA ?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

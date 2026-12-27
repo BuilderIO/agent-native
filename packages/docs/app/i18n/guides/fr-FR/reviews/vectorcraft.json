@@ -9,8 +9,8 @@
       "t": "Évalué en décembre 2026 · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft est une application de dessin gratuite pour créer des logos, des icônes et des lettrages. **Quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator ?"
+      "h": "2a5e6e08b105",
+      "t": "Après avoir créé un logo ou une affiche ici, **quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator, et une version alpha est-elle assez fiable pour un travail rémunéré ?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -57,8 +57,8 @@
       "t": "VectorCraft est une application de dessin gratuite et open source. Elle reprend la disposition, les outils et les raccourcis d’Illustrator pour créer des logos, des icônes, des affiches et des cartes. Ses créateurs indiquent qu’elle ouvre de nombreux fichiers .ai, mais que les calques et les effets dynamiques risquent de ne pas être conservés lors de l’enregistrement au format .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft est une application de dessin gratuite pour créer des logos, des icônes et des lettrages. **Quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator ?"
+      "h": "2a5e6e08b105",
+      "t": "Après avoir créé un logo ou une affiche ici, **quelle partie du dessin reste modifiable** quand un client l’ouvre dans Illustrator, et une version alpha est-elle assez fiable pour un travail rémunéré ?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "bb6bb8e0609f",
-      "t": "**Vous envisagez de quitter Manus : souhaitez-vous qu’il continue à travailler après la fermeture de votre ordinateur portable, ou préférez-vous choisir l’ordinateur sur lequel il fonctionne ?** Manus continue une tâche de recherche dans le cloud même lorsque votre ordinateur portable est fermé. Hermes Agent et OpenClaw fonctionnent sur l’ordinateur de votre choix, qui doit donc rester allumé."
+      "h": "d4acbe92a6ed",
+      "t": "Manus exécute des tâches de recherche dans le cloud pendant que votre ordinateur portable est fermé. Si vous passez à un assistant open source que vous gérez vous-même, **peut-il continuer à travailler selon un calendrier sans les frais de crédits de Manus ?**"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
       "t": "Manus est l’option hébergée : il fonctionne dans un navigateur cloud, vous pouvez suivre son travail ou reprendre la main, et modifier ses diapositives avant de les télécharger. Hermes Agent et OpenClaw fonctionnent sur l’ordinateur de votre choix. Les tâches programmées ne s’exécutent donc que lorsque cet ordinateur est allumé.\n\nAu quotidien, la différence tient à la personne qui laisse l’ordinateur allumé, à qui paie le modèle et à la part de la configuration que vous prenez en charge."
     },
     "alt:manus:orig.intro": {
-      "h": "55e3d517734e",
-      "t": "Manus est un assistant hébergé. Son guide le montre en train de planifier une tâche et de l’effectuer sur un ordinateur dans le cloud."
+      "h": "d7ffc49db094",
+      "t": "Manus exécute les tâches de recherche sur un ordinateur dans le cloud. Ainsi, **elles continuent une fois votre ordinateur portable fermé**."
     },
     "alt:manus:orig.slides[0].alt": {
       "h": "76317f1cf4f5",

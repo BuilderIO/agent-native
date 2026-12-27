@@ -53,8 +53,8 @@
       "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
     },
     "rev:materialcraft:v.intro": {
-      "h": "d4a7882485b2",
-      "t": "Les artistes de jeux vidéo peuvent créer une surface dans MaterialCraft et la modifier avec des curseurs. **Un collègue pourra-t-il encore ajuster le rendu** une fois le travail entre ses mains ?"
+      "h": "403f68a71d47",
+      "t": "Votre collègue aime le mur de pierre, mais souhaite réduire l’espacement. **Peut-il le régler lui-même**, ou devez-vous envoyer un autre jeu de textures ?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",

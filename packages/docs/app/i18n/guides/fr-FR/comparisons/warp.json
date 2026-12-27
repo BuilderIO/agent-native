@@ -9,8 +9,8 @@
       "t": "**La différence apparaît quand vous revenez à une ancienne commande.** Warp donne à chaque résultat sa propre boîte, avec un menu pour la copier ou la partager. Avec Ghostty, vous sélectionnez ce qu'une commande a imprimé. Avec iTerm2, vous pouvez cliquer une commande et chercher uniquement dans sa sortie."
     },
     "alt:warp:orig.intro": {
-      "h": "cd874de8d922",
-      "t": "Warp est un terminal reconstruit autour de blocs et d'un éditeur de texte, avec un agent de codage intégré."
+      "h": "52253da63095",
+      "t": "Warp est un terminal repensé autour des **blocs de commandes et d’un éditeur de texte**, avec un agent de codage intégré."
     },
     "alt:warp:orig.slides[0].alt": {
       "h": "d71ec782ea31",

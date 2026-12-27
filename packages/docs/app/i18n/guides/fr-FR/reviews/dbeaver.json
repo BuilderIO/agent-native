@@ -53,8 +53,8 @@
       "t": "DBeaver Community est un éditeur SQL gratuit qui regroupe plusieurs bases de données dans une seule fenêtre. Il relie les tables entre elles et affiche les modifications en SQL avant de les exécuter. Renommer une colonne dans plusieurs requêtes demande de la prudence, et les graphiques des résultats de requête sont payants."
     },
     "rev:dbeaver:v.intro": {
-      "h": "4b05f0547538",
-      "t": "DBeaver Community vous permet d’explorer des tables, d’écrire du SQL et de modifier des lignes dans une seule fenêtre. Avant d’enregistrer, **pouvez-vous savoir exactement quelles données vont changer ?**"
+      "h": "90634b1adca6",
+      "t": "Vous avez modifié une cellule dans une base de données en direct. Avant d’enregistrer, **pouvez-vous vérifier la requête SQL que DBeaver va exécuter ?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",

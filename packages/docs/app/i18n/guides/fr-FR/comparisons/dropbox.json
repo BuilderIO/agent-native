@@ -9,8 +9,8 @@
       "t": "**Où seront vos photos quand votre portable est éteint ?** Dropbox garde une copie en ligne après leur téléversement. Nextcloud garde la sienne sur votre serveur, à la maison ou chez un hébergeur. La documentation de Syncthing indique que vos appareils échangent des fichiers entre eux, un autre appareil a donc besoin d'une copie avant votre extinction."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox garde une copie en ligne pour que vous puissiez atteindre vos fichiers même quand vos ordinateurs sont éteints."
+      "h": "d16cc973b72d",
+      "t": "**Dropbox conserve une copie en ligne**, pour que vous puissiez accéder à vos fichiers même lorsque vos ordinateurs sont éteints."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",

@@ -53,8 +53,8 @@
       "t": "Memos est un fil privé de notes courtes avec des listes de tâches, des tableaux et des tags, sur un ordinateur ou un serveur que vous gérez. Découvrez ce qu’implique le transfert d’Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "t": "Memos rassemble de courtes notes et des listes de contrôle dans un flux consultable. En l’hébergeant vous-même, vous prenez en charge **la disponibilité et les sauvegardes de vos notes**."
+      "h": "329b036d5b8e",
+      "t": "En gérant vous-même votre flux de notes, vous devez **veiller à ce que chaque note reste disponible et sauvegardée**. Votre archive Apple Notes ne s’importera pas automatiquement non plus, et les listes partagées fonctionnent différemment."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",

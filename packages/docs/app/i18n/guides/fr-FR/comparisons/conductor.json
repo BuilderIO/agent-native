@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "8741affdf2f6",
-      "t": "Travailler avec plusieurs agents de codage à la fois signifie devoir suivre plusieurs copies de votre projet. **Une application gratuite peut-elle attribuer une copie à chaque tâche, ou la simplicité de la configuration sur Mac vaut-elle le prix ?**"
+      "h": "863aa4df413e",
+      "t": "Sur Mac, Conductor attribue sa propre copie de votre projet à chaque agent de codage. Si vous passez à une solution gratuite et open source, **pouvez-vous conserver ce flux de travail par tâche avec le même niveau de finition ?**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "t": "**T3 Code affiche les conversations, tandis que Conductor et Emdash affichent les tâches sous forme d’espaces de travail.** Conductor place la pull request à côté du chat pour que vous puissiez voir ce qu’il reste à faire avant de la fusionner. T3 Code ramène une conversation en haut de la liste lorsqu’un agent attend une réponse. Emdash donne à chaque tâche sa propre copie du projet, avec les modifications et la pull request dans la même fenêtre."
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "t": "Conductor est une application Mac qui permet de faire travailler une équipe d’agents de codage, de la première demande à la pull request fusionnée."
+      "h": "7f14c450eae9",
+      "t": "Conductor est une application Mac qui gère une équipe d’agents de codage, **de la première demande à la pull request fusionnée**."
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",

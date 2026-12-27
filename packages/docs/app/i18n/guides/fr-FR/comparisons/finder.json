@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "c25f705af3c9",
-      "t": "**Lequel facilite le tri entre dossiers sans avoir à jongler avec plusieurs fenêtres ?** Dans Finder, vous passez d’un onglet à l’autre ou alignez deux fenêtres pour voir l’autre dossier, tandis que RustyFiles et muCommander affichent deux dossiers dans une seule fenêtre."
+      "h": "b40ae3195ba9",
+      "t": "Pour passer d’un dossier à l’autre dans Finder, il faut changer d’onglet ou placer deux fenêtres côte à côte. **Un gestionnaire de fichiers à deux volets peut-il accélérer les choses sans perdre l’intégration de Finder à Mac ?**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder, RustyFiles et muCommander travaillent tous avec vos dossiers existants. **RustyFiles et muCommander vous laissent aussi parcourir un ZIP comme un dossier** sans le déballer d'abord."
     },
     "alt:finder:orig.intro": {
-      "h": "279da0fc6f0c",
-      "t": "**Finder reste le gestionnaire de fichiers le mieux intégré à un Mac**, mais pour trier des fichiers entre deux dossiers, il faut jongler avec les fenêtres."
+      "h": "0ab7f89e321b",
+      "t": "Finder est fourni avec chaque Mac et s’intègre directement à **iCloud, AirDrop, Coup d’œil et aux dossiers intelligents**."
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",

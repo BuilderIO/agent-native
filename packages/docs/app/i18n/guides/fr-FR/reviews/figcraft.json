@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "0057b32632cc",
-      "t": "FigCraft vous permet de concevoir des sites web et de créer gratuitement des prototypes interactifs hors ligne. Le défi se présente lorsqu’une équipe a besoin que **le même bouton reste synchronisé entre les fichiers**."
+      "h": "139f8388c29a",
+      "t": "Votre équipe change la couleur d’un bouton utilisé dans une douzaine de créations. **Chaque copie sera-t-elle mise à jour**, même dans un autre fichier ?"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
     },
     "rev:figcraft:v.intro": {
-      "h": "0057b32632cc",
-      "t": "FigCraft vous permet de concevoir des sites web et de créer gratuitement des prototypes interactifs hors ligne. Le défi se présente lorsqu’une équipe a besoin que **le même bouton reste synchronisé entre les fichiers**."
+      "h": "139f8388c29a",
+      "t": "Votre équipe change la couleur d’un bouton utilisé dans une douzaine de créations. **Chaque copie sera-t-elle mise à jour**, même dans un autre fichier ?"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",

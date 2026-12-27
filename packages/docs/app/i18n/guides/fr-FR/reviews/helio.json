@@ -49,8 +49,8 @@
       "t": "Helio est une application gratuite pour écrire des mélodies et des accords sur une même grille de notes. Pour enregistrer des voix ou de la guitare et faire le mixage, il faut utiliser une autre application."
     },
     "rev:helio:v.intro": {
-      "h": "25049082af8d",
-      "t": "Nommez une gamme dans Helio et ses notes s’allument sur une grande grille. Vous pouvez ainsi trouver une mélodie et entendre où elle vous mène. L’application est gratuite et offre bien moins de fonctions qu’Ableton Live. **Cela vous aiderait-il à terminer la mélodie, ou vous laisserait-il bloqué à mi-chemin ?**"
+      "h": "f527c49db754",
+      "t": "Indiquez une gamme dans Helio et ses notes s’allument sur une grande grille. Vous pouvez ainsi construire une mélodie et entendre où elle vous mène. L’outil fait bien moins qu’Ableton Live. **Cela vous aiderait-il à terminer le morceau ou vous laisserait-il bloqué à mi-chemin ?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
