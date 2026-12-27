@@ -937,7 +937,7 @@ it("shows Native in gray, with its reason for screen readers too", async () => {
   const cell = cells(view, "SOLIDWORKS").at(column);
   expect(cell).toContain("Native. " + nativeScores.native);
   expect(cell).not.toMatch(/\d+\/100|Not yet graded/);
-  const mark = view.getAllByText("Native", { exact: false })[0];
+  const mark = view.getAllByText("Native", { exact: false }).at(0);
   expect(mark?.closest("span")?.className).toContain("--b-text-secondary");
   const overall = gradePanels({ product, products })[0]?.panel;
   cleanup();
@@ -982,9 +982,8 @@ it("says Native only on the original row, including when the app is an alternati
       guide.slug !== "arc" &&
       guide.slug !== "tinypng" &&
       !cell?.fileResult;
-    expect(cell?.native).toEqual(
-      native ? expect.stringContaining("nothing to grade.") : undefined,
-    );
+    const nativeReason = expect.stringContaining("nothing to grade.");
+    expect(cell?.native).toEqual(native ? nativeReason : undefined);
     expect(!native || cell?.value === null).toBe(true);
   }
   expect(nativeFor("arc", "Arc")).toBeUndefined();
