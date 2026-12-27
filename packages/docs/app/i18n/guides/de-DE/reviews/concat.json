@@ -593,8 +593,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "d9452e31d950",
-      "t": "In unserem CapCut-Vergleich hat CapCut eine Geschwindigkeitsbewertung. Concat war in diesem Test nicht enthalten, und wir haben die Tests noch nicht abgeschlossen. Daher vergleichen wir die Geschwindigkeit der beiden hier noch nicht."
+      "h": "5f0597073f3f",
+      "t": "CapCut hat in unserem CapCut-Vergleich eine Geschwindigkeitsnote. Wir vergleichen die beiden hier nach zwei weiteren Durchläufen mit Concat, da dessen Zeiten in den ersten drei Durchläufen zu stark schwankten."
     },
     "gr:reviews/concat:CapCut:Performance.st": {
       "h": "18e7c18acb71",
@@ -609,12 +609,12 @@
       "t": "Nicht bewertet"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat öffnet unsere zehnminütige Testbearbeitung und springt zu allen acht geprüften Stellen. Die Tests für Import und Export sind noch nicht abgeschlossen. Daher gibt es noch keine Geschwindigkeitsbewertung."
+      "h": "01720f4893db",
+      "t": "In unseren ersten drei Durchläufen schwankten die Zeiten von Concat beim Öffnen eines Projekts und Importieren von Clips zu stark. Wir führen zwei weitere Durchläufe durch, bevor wir die Geschwindigkeit bewerten."
     },
     "gr:reviews/concat:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Nicht verglichen"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:reviews/concat:Concat:User feedback.s": {
       "h": "efd76d68fb17",

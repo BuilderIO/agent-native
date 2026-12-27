@@ -593,8 +593,8 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "d9452e31d950",
-      "t": "CapCut은 CapCut 비교 평가에서 속도 등급을 받았습니다. Concat은 해당 테스트에 포함되지 않았고 테스트도 아직 끝나지 않아, 여기서는 두 앱의 속도를 아직 비교하지 않습니다."
+      "h": "5f0597073f3f",
+      "t": "CapCut은 CapCut 비교에서 속도 등급을 받았습니다. 처음 세 번의 라운드에서 Concat의 시간 편차가 너무 컸기 때문에, Concat으로 두 번 더 테스트한 뒤 여기에서 두 앱을 비교할 예정입니다."
     },
     "gr:reviews/concat:CapCut:Performance.st": {
       "h": "18e7c18acb71",
@@ -609,12 +609,12 @@
       "t": "등급 없음"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat은 10분 분량의 테스트 편집본을 열고 확인 지점 8곳으로 모두 이동합니다. 가져오기와 내보내기 테스트는 아직 끝나지 않아 속도 등급은 없습니다."
+      "h": "01720f4893db",
+      "t": "처음 세 번의 라운드에서 프로젝트를 열고 클립을 가져오는 Concat의 시간 편차가 너무 컸습니다. 속도 등급을 매기기 전에 두 번의 라운드를 추가로 진행하고 있습니다."
     },
     "gr:reviews/concat:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "비교하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:reviews/concat:Concat:User feedback.s": {
       "h": "efd76d68fb17",

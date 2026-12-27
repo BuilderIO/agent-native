@@ -637,8 +637,8 @@
       "t": "CC0 1.0"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "Nous n’avons pas encore terminé de chronométrer Photoshop pour cette comparaison."
+      "h": "f071ee1fb335",
+      "t": "Nous n'avons pas encore de temps exploitables pour Photoshop concernant l'ouverture d'un gros PSD, l'exportation d'un PNG et l'enregistrement d'un PSD avec calques. Ses fenêtres d'enregistrement n'indiquaient pas à notre chronomètre où le fichier serait enregistré, nous l'avons donc modifié et sommes encore en train de le tester."
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

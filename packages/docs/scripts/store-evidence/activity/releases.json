@@ -482,7 +482,8 @@
     "source": "https://manus.im/blog",
     "secondSource": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/m/manus.rb",
     "counted": 12,
-    "released": 12
+    "released": 11,
+    "unknown": 1
   },
   "MarkText": {
     "source": "https://github.com/marktext/marktext/releases",
