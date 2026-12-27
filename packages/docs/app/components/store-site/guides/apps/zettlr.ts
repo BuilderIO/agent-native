@@ -306,7 +306,7 @@ export const zettlr: AppGuide = {
     "one-document":
       "In Zettlr, a folder can become one project. People have asked for this in Typora, and the request is still open.",
     "daily-count":
-      "Typora counts the words in a document. Its guide doesn’t mention a daily total, and its code isn’t public, so we can’t rule it out.",
+      "Typora counts the words in a document. There is no daily total in Typora itself; counting words by day is a separate add-on from its makers.",
     "export-word":
       "Typora needs a free helper called Pandoc. Zettlr has it built in.",
     slides: "Zettlr slides open in a browser. Typora needs Pandoc for this.",

@@ -353,8 +353,8 @@
       "t": "未測試"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "我們在 Mac 上將一份約 176,000 字的指南貼到 NoteCraft。文字全都貼上了，但頁面停留在頂端，所以計時器無法判斷貼上作業何時完成。"
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft 完整儲存了我們這份 176,271 字的筆記，但當我們以純文字複製時，表格中的 1,332 個字卻遺失了。這使得只剩下兩項作業可以比較，而速度評級需要三項。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "f83d298e6751",

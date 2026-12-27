@@ -389,12 +389,12 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때 세 앱 모두 각 작업을 대체로 1초 안에 처리했습니다. 테스트 결과를 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
+      "h": "d2d50403fdc6",
+      "t": "Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 동일한 3,000개 작업으로 테스트할 수 없었습니다."
     },
     "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
+      "h": "51e3a01219f2",
+      "t": "테스트되지 않음"
     },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -411,6 +411,30 @@
     "gr:reviews/vikunja:Vikunja:Performance.st": {
       "h": "f83d298e6751",
       "t": "등급 미산정"
+    },
+    "rev:vikunja:perf": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "3회 라운드 중앙값 · 2026년 12월 26일"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "같은 Mac에서 Vikunja 서버를 실행한 상태로 헤드리스 Chrome에서 가상 작업 3,000개가 들어 있는 프로젝트를 열고 다시 불러온 뒤 그중 여덟 개를 검색했습니다. Super Productivity 20.3.2와 Vikunja 2.9.1을 사용했습니다. 먼저 실행하는 앱을 번갈아 바꾸며 3회 라운드를 진행했습니다. 각 검색은 마지막 키 입력부터 해당 작업이 나타나고 페이지가 응답할 때까지 시간을 측정했습니다. 여덟 번의 대기 시간을 모두 더했으며, 점수를 차감하기 전에 검색당 0.1초를 허용했습니다."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja는 한 번에 50개의 작업을 표시했습니다. Super Productivity는 3,000개 행을 모두 그렸습니다. 변경되지 않고 유지된 첫 번째 화면을 기준으로 삼았습니다. 제목을 읽을 수 있게 된 시점부터 계산하면 Vikunja는 70점 대신 59점을 받지만 여전히 C 등급입니다. 이 시간에는 앱 시작 시간이 제외되어 있으며, 원격 서버가 응답하는 데 얼마나 걸릴지는 반영하지 않습니다."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "작업 시간 측정 방식 및 모든 실행 기록"
     }
   }
 }

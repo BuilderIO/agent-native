@@ -313,12 +313,12 @@
       "t": "Non testé"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos opérations en moins d’une seconde. C’est trop rapide pour permettre une comparaison équitable lors de notre test, donc aucune note de vitesse n’est attribuée."
+      "h": "d2d50403fdc6",
+      "t": "Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu le tester avec les mêmes 3 000 tâches."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
       "h": "ca8b469df39f",
@@ -447,6 +447,62 @@
     "rev:super-productivity:note:priorities": {
       "h": "d0fab25dc1b0",
       "t": "Chaque application permet d’attribuer un niveau de priorité à une tâche. Todoist en propose quatre, et Super Productivity propose High, Medium et Low."
+    },
+    "rev:super-productivity:perf": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "Médiane de trois séries · 26 décembre 2026"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "Nous avons ouvert et rechargé un projet contenant 3 000 tâches fictives et recherché huit d’entre elles dans Chrome en mode headless sur le même Mac, avec le serveur de Vikunja exécuté sur ce Mac. Nous avons utilisé Super Productivity 20.3.2 et Vikunja 2.9.1. Nous avons effectué trois séries en alternant l’application lancée en premier. Nous avons chronométré chaque recherche depuis la dernière frappe jusqu’à l’apparition de la bonne tâche et la réponse de la page. Nous avons additionné les huit temps d’attente, en accordant un dixième de seconde par recherche avant de déduire des points."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja affichait 50 tâches à la fois. Super Productivity a dessiné toutes les 3 000 lignes. Nous avons retenu la première image restée inchangée. En comptant à partir du moment où les titres étaient lisibles, Vikunja obtenait 59 points au lieu de 70, ce qui reste un C. Ces temps excluent le démarrage des applications et n’indiquent pas le délai de réponse d’un serveur distant."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "Comment nous avons chronométré les tâches et chaque série"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Cela rend le suivi de mon temps et la planification de ma journée tellement plus faciles."
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Boutique d’applications Linux, 2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "Je l’utilise comme outil léger de gestion de projet pour m’aider à planifier et à me concentrer sur mon travail entre différents clients et projets."
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Boutique d’applications Linux, 2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "J’utilise l’application #opensource #productivity \"Super Productivity\" depuis 2 mois et je peux vraiment la recommander."
+    },
+    "hl:super-productivity[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, février 2026"
+    },
+    "hl:super-productivity[3].text": {
+      "h": "5334d4ef9eea",
+      "t": "En mode concentration, réduire l’application la fait planter et disparaître."
+    },
+    "hl:super-productivity[3].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Boutique d’applications Linux, 2026"
     }
   }
 }

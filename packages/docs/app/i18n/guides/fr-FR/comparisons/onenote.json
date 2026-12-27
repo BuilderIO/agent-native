@@ -389,8 +389,8 @@
       "t": "**Choisissez l’application de bureau de NoteCraft pour ouvrir d’anciens carnets** et stocker les pages dans des dossiers que vous pouvez sauvegarder. Gardez les originaux jusqu’à ce que vous ayez confiance dans la copie.\n\n**Choisissez AFFiNE pour repartir de zéro** en mêlant écriture et croquis. Gardez OneNote pour les carnets partagés ou si les traits du stylet doivent rester exactement à leur place.\n\nVérifiez auprès de votre école ou de votre employeur avant de copier un carnet qui leur appartient."
     },
     "cmp:onenote:method": {
-      "h": "25d52b164dd9",
-      "t": "Le menu File a fonctionné dans la version web 0.0.42 de NoteCraft, mais s’est figé dans la version 0.0.34 sous Agent-Native Desktop.\n\nNous avons consulté des guides universitaires et la documentation sur l’importation de carnets OneNote. Nous n’avons pas pu confirmer si vous pouvez démarrer la version actuelle sans compte.\n\nNoteCraft obtient un C pour les Fonctionnalités. Sous Agent-Native Desktop, NoteCraft 0.0.34 a renvoyé une erreur lorsque nous avons essayé d’exporter depuis Send Page. Nous n’avons donc pas pu récupérer de carnet. L’édition que nous proposons ne dispose pas non plus de l’enregistrement audio ni du verrouillage des sections.\n\nHomebrew répertorie une nouvelle version de OneNote pour Mac pour chacun des 12 mois que nous avons vérifiés.\n\nLa note de Développement d’AFFiNE est passée de C à D après que nous avons exclu les versions préliminaires, les mises à jour mobiles et les numéros de version sans notes de publication.\n\nNous avons utilisé NoteCraft 0.0.42 sur un Mac avec nos propres notes. Nous avons aussi utilisé son outil d’importation sur cinq vrais carnets de cours partagés publiquement par des étudiants, puis ouvert l’un des cinq dans NoteCraft. Comme ces carnets appartiennent à d’autres personnes, nous ne les montrons pas. Pour AFFiNE, nous avons utilisé son code et sa documentation publiés pour la version 0.27.4. Nous avons créé nous-mêmes le tableau et la page AFFiNE des images, dans la version 0.27.4 sur Mac. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur Mac. Nous avons quitté puis rouvert l’application, cliqué sur File et essayé d’exporter un carnet. Nous ne nous sommes pas connectés à OneNote. Nous avons exclu du tableau des fonctionnalités le tri des notes en carnets et en sections, car nous n’avons pas pu le vérifier dans OneNote. L’image de OneNote appartient à Microsoft.\n\nChaque avis est le témoignage d’une personne sur son propre usage. Les sources des avis des utilisateurs de chaque application sont indiquées avec ses avis. Le score attribue un point aux avis positifs et un demi-point aux avis mitigés. Un score de 100 signifierait que tout le monde a donné un avis positif. Une application reçoit une note seulement à partir de 10 avis. Les listes de signalements de bugs ne sont jamais prises en compte, car on s’y rend quand un problème survient.\n\nL’exposition représentée dans nos images est un exemple de plan. Les estampes sont des œuvres authentiques de Katsushika Hokusai issues de la collection Open Access du Met."
+      "h": "669c426202f7",
+      "t": "Le menu File fonctionnait dans la version web 0.0.42 de NoteCraft mais s’est figé dans la 0.0.34 sur Agent-Native Desktop.\n\nNous avons utilisé des guides universitaires et de la documentation pour importer des blocs-notes OneNote. Nous n’avions pas OneNote installé et nous n’avons pas pu lire les pages d’aide de Microsoft, nous n’avons donc pas vérifié si la version actuelle démarre sans compte.\n\nNoteCraft obtient un C pour les Fonctionnalités. Dans Agent-Native Desktop, NoteCraft 0.0.34 a affiché une erreur lorsque nous avons essayé d’exporter depuis Send Page, nous n’avons donc pas pu récupérer de bloc-notes. L’édition que nous proposons ne dispose pas non plus d’enregistrement audio ni de verrouillage de section.\n\nHomebrew répertorie une nouvelle version de OneNote pour Mac pour chacun des 12 mois vérifiés.\n\nLa note de Développement d’AFFiNE est passée de C à D après que nous avons exclu les aperçus, les mises à jour mobiles et les numéros de version sans notes de publication.\n\nNous avons utilisé NoteCraft 0.0.42 sur un Mac avec nos propres notes. Nous avons également exécuté son outil d’importation sur cinq vrais blocs-notes de cours que des étudiants avaient partagés publiquement, et ouvert l’un des cinq dans NoteCraft. Comme ces blocs-notes appartiennent à d’autres personnes, nous ne les montrons pas. Pour AFFiNE, nous avons utilisé son code publié en version 0.27.4 et sa documentation. Nous avons créé nous-mêmes le tableau et la page AFFiNE visibles sur les images, dans la version 0.27.4 sur un Mac. Le 24 décembre 2026, nous avons essayé NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099 sur un Mac. Nous l’avons quitté puis rouvert, cliqué sur File et essayé d’exporter un bloc-notes. Nous ne nous sommes pas connectés à OneNote. Nous avons laissé le tri des notes en blocs-notes et sections hors du tableau des fonctionnalités, car nous n’avons pas pu le vérifier dans OneNote. L’image de OneNote provient de Microsoft.\n\nChaque retour correspond à une personne décrivant sa propre utilisation. Les sources des retours utilisateurs de chaque application sont listées avec ses témoignages. Le score compte les avis positifs pour un et les avis mitigés pour un demi, donc 100 signifierait des avis positifs de tout le monde. Une application n’obtient une note qu’à partir de 10 retours à son sujet, et les listes de rapports de bugs ne comptent jamais, car les gens s’y rendent quand quelque chose ne fonctionne pas.\n\nL’exposition dans nos images est un plan d’exemple. Les estampes sont de véritables œuvres de Katsushika Hokusai, issues de la collection Open Access du Met."
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -413,8 +413,8 @@
       "t": "L'application de bureau de NoteCraft enregistre le son, mais la version Agent-Native ne le peut pas. AFFiNE enregistre les réunions, sur Mac uniquement."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "d8cefc6e3d21",
-      "t": "L’application de bureau de OneNote peut convertir les traits de stylet en texte saisi. Dans NoteCraft, il faut d’abord configurer son lecteur de texte, conçu pour le texte imprimé. Attendez-vous donc à des erreurs. Nous ne l’avons pas essayé. Nous n’avons pas pu confirmer qu’AFFiNE convertit l’écriture manuscrite en texte saisi dans ses menus, sa documentation ou son code public."
+      "h": "ef84c285f10b",
+      "t": "L’application de bureau de OneNote peut transformer des tracés au stylet en texte dactylographié. NoteCraft nécessite d’abord de configurer son lecteur de texte, et celui-ci est conçu pour du texte imprimé, attendez-vous donc à des erreurs. Nous ne l’avons pas essayé. La barre d’outils pinceau du tableau blanc d’AFFiNE ne modifie que l’épaisseur et la couleur du trait, et la conversion des tracés en texte brut produit « Brush Stroke » sans lire l’écriture manuscrite."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
@@ -449,8 +449,8 @@
       "t": "OneNote pour Windows permet de conserver un bloc-notes sur votre ordinateur. Cette option n’est pas disponible sur Mac. L’application de bureau de NoteCraft conserve chaque page dans un dossier sur votre ordinateur. Dans Agent-Native Desktop, NoteCraft conserve vos notes sur votre Mac entre les démarrages, à l’intérieur de l’application."
     },
     "cmp:onenote:row:no-account.note": {
-      "h": "d0a346e81a5d",
-      "t": "Nous avons trouvé des instructions pour démarrer une ancienne édition Windows sans vous connecter, mais nous n’avons pas pu confirmer que cela fonctionne avec la version actuelle."
+      "h": "1a8024dd0b23",
+      "t": "Nous avons trouvé un guide de 2021 expliquant comment démarrer une ancienne édition Windows sans se connecter, mais nous n’avions pas OneNote installé pour vérifier la version actuelle et nous n’avons pas pu lire les pages d’aide de Microsoft pour confirmer si cela fonctionne toujours."
     },
     "cmp:onenote:row:linux.note": {
       "h": "011f48840d69",
@@ -585,24 +585,24 @@
       "t": "Non testé"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "Nous ne l'avons pas chronométré, car nous n'avons pas le même bloc-notes configuré dans chaque application."
+      "h": "0521e4c9d91f",
+      "t": "Nous ne nous sommes pas connectés à OneNote, nous n’avions donc aucun bloc-notes à chronométrer."
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
+      "h": "51e3a01219f2",
+      "t": "Non testé"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "Nous avons collé dans NoteCraft sur Mac un guide d’environ 176,000 mots. Tout le texte est arrivé, mais la page est restée en haut, ce qui empêchait notre chronomètre de détecter la fin du collage."
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft a enregistré toute notre note de 176 271 mots, mais lorsque nous l’avons copiée en texte brut, les 1 332 mots de ses tableaux avaient disparu. Cela ne laissait que deux tâches à comparer, alors qu’une note de vitesse en exige trois."
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.s": {
-      "h": "566b62c448fb",
-      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour noter les avis des utilisateurs de NoteCraft."
+      "h": "1e63d9eb63dd",
+      "t": "Nous n’avons trouvé aucun retour récent de première main sur NoteCraft. Une note en exige 10."
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",

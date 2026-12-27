@@ -353,8 +353,8 @@
       "t": "Não testado"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "Colamos um guia de cerca de 176.000 palavras no NoteCraft em um Mac. Todo o texto apareceu, mas a página continuou no topo, então o cronômetro não conseguiu mostrar quando a colagem terminou."
+      "h": "59acbcd60cdf",
+      "t": "O NoteCraft salvou toda a nossa nota de 176.271 palavras, mas quando a copiamos como texto simples, as 1.332 palavras em suas tabelas desapareceram. Isso deixou apenas duas tarefas para comparar, e uma nota de velocidade exige três."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "f83d298e6751",
