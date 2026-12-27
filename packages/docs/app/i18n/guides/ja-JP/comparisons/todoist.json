@@ -213,16 +213,16 @@
       "t": "12月21日から30日までのタイムラインにバーとして表示された展示タスク10件の Vikunja"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "展示タスクがカードとしてボードに並んだ Vikunja"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Permission メニューを「Read only」で開いた状態の Vikunja のリンク共有フォーム。「Read & write」と「Admin」も選べ、任意のパスワード欄は空になっています"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "展示タスクがリストとして表示された Vikunja"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "表に展示タスクを表示した Vikunja"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Super Productivity の Today ビューにある架空のタスク3件。「Draft field report」の詳細パネルを開き、優先度を High に設定してから None に戻し、パネルを閉じます。"
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "表に展示タスクを表示した Vikunja"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity は、ベーカリーを開くための 6 件のタスク（カルダモンのバンを焼くことやコーヒーステーションの設置を含む）に 3 時間 45 分と見積もりました"
     }
   }
 }

@@ -213,16 +213,16 @@
       "t": "Vikunja avec dix tâches d'exposition sous forme de barres sur une chronologie du 21 au 30 décembre"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja avec les tâches d'exposition sous forme de cartes sur un tableau"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Le formulaire de partage par lien de Vikunja, avec le menu Permission ouvert sur Read only, avec Read & write et Admin également proposés, et un champ de mot de passe facultatif vide"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja avec les tâches d'exposition sous forme de liste"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja avec les tâches d'exposition dans un tableau"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Trois tâches inventées dans la vue Aujourd'hui de Super Productivity. L'ouverture du panneau de détails du rapport de champ Brouillon définit sa priorité sur Élevée, puis la redéfinit sur Aucune et ferme le panneau."
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja avec les tâches d'exposition dans un tableau"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity estime 3 heures et 45 minutes pour six tâches d’ouverture d’une boulangerie, notamment la cuisson de brioches à la cardamome et l’installation du poste de café"
     }
   }
 }

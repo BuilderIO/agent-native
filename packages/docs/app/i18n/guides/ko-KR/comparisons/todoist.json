@@ -213,16 +213,16 @@
       "t": "12월 21일부터 30일까지 타임라인에 막대로 전시 업무 열 개가 있는 Vikunja 화면"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "보드에서 카드로 전시 업무가 있는 Vikunja 화면"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Permission 메뉴가 Read only로 열린 상태의 Vikunja 링크 공유 폼입니다. Read & write와 Admin도 선택지로 제공되고, 선택 사항인 비밀번호 입력란은 비어 있습니다"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "목록으로 전시 업무가 있는 Vikunja 화면"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "테이블에 전시 업무가 있는 Vikunja 화면"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Super Productivity Today 보기의 가상 할 일 세 개. Draft field report 세부 패널을 열면 우선순위가 High로 설정됐다가 다시 None으로 설정되고 패널이 닫힙니다."
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "테이블에 전시 업무가 있는 Vikunja 화면"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity는 카다멈 번을 굽는 작업과 커피 스테이션을 준비하는 작업을 포함해 빵집을 여는 작업 여섯 개에 3시간 45분이 든다고 추정합니다"
     }
   }
 }

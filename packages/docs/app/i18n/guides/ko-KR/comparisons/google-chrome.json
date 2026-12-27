@@ -863,6 +863,14 @@
     "alt:google-chrome:app:firefox.slides[2].alt": {
       "h": "0110f1751c41",
       "t": "macOS의 Firefox가 NASA의 Apollo 11 페이지로 열려 있고, Apollo 11 탭과 nasa.gov 주소창이 임무 정보 위에 있으며, 달에서 펼쳐진 U.S. flag를 마주 보고 있는 Buzz Aldrin의 사진이 있는 모습"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
     }
   }
 }

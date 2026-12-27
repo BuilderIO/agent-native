@@ -213,16 +213,16 @@
       "t": "Vikunja 十条展览任务从 12 月 21 日到 30 日的时间线条"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja 看板上展览任务卡片"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Vikunja 的链接共享表单中，Permission 菜单展开，选中 Read only，同时还提供 Read & write 和 Admin，还有一个为空的可选密码字段"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja 展览任务列表"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja 展览任务表格"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Super Productivity 今日视图三个虚构任务。打开 Draft field report 详情面板，把优先级设 High，再设回 None 并关闭面板。"
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja 展览任务表格"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity 为开一家面包店的六项任务估时 3 小时 45 分钟，其中包括烤豆蔻面包卷和设置咖啡站"
     }
   }
 }

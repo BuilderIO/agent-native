@@ -213,16 +213,16 @@
       "t": "Vikunja mit zehn Ausstellungsaufgaben als Balken auf einer Zeitleiste vom 21. bis 30. Dezember"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja mit den Ausstellungsaufgaben als Karten auf einer Tafel"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "Vikunjas Formular zur Link-Freigabe mit dem geöffneten Menü „Permission“ auf „Read only“, wobei auch „Read & write“ und „Admin“ zur Auswahl stehen, und ein leeres optionales Passwortfeld"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja mit den Ausstellungsaufgaben als Liste"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "Drei erfundene Aufgaben in der Heute-Ansicht von Super Productivity. Das Öffnen des Detailbereichs für Draft field report setzt dessen Priorität auf High, danach zurück auf None und schließt den Bereich."
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "Super Productivity schätzt 3 Stunden und 45 Minuten für sechs Aufgaben zum Eröffnen einer Bäckerei, darunter das Backen von Kardamombrötchen und das Einrichten der Kaffeestation"
     }
   }
 }

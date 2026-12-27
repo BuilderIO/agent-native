@@ -649,8 +649,8 @@
       "t": "Mediana de três rodadas por tarefa em um Mac · 27 de dezembro de 2026"
     },
     "orig:manus:perf.method": {
-      "h": "6faef32f3a28",
-      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Os dois listaram uma skill local de teste, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro quando executamos o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. O OpenClaw foi primeiro na primeira lista, e o Hermes, nas duas seguintes. As outras tarefas alternaram. Mantivemos todas as rodadas. A amplitude dividida pela mediana foi de 134% para abrir a ajuda no Hermes e de 140% para reabrir a conversa dele. No OpenClaw, foi de 44% para reabrir a conversa. A lista de skills no Hermes variou 18%."
+      "h": "6592355cf3ef",
+      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Os dois listaram uma skill local de teste, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro quando executamos o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. Para a lista de skills, o OpenClaw foi primeiro na primeira rodada, e o Hermes, na segunda e na terceira. O OpenClaw foi primeiro em todas as rodadas de abertura e de retomada. O Hermes levou mais que o dobro do tempo na primeira rodada em comparação com qualquer uma das rodadas seguintes nas duas tarefas. A amplitude dividida pela mediana foi de 132% para abrir o Hermes e mostrar a ajuda, de 151% para retomar uma conversa no Hermes e de 32% para retomar no OpenClaw. A lista de skills no Hermes variou 18%."
     },
     "orig:manus:perf.limits": {
       "h": "d705b95089c7",
@@ -669,8 +669,8 @@
       "t": "O Hermes Agent listou skills e abriu a ajuda mais rápido. O OpenClaw voltou à última mensagem em uma conversa longa mais rápido. Medimos comandos locais sem pedir uma resposta a um modelo de IA."
     },
     "cmp:manus:trial.method": {
-      "h": "6faef32f3a28",
-      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Os dois listaram uma skill local de teste, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro quando executamos o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. O OpenClaw foi primeiro na primeira lista, e o Hermes, nas duas seguintes. As outras tarefas alternaram. Mantivemos todas as rodadas. A amplitude dividida pela mediana foi de 134% para abrir a ajuda no Hermes e de 140% para reabrir a conversa dele. No OpenClaw, foi de 44% para reabrir a conversa. A lista de skills no Hermes variou 18%."
+      "h": "6592355cf3ef",
+      "t": "Cronometramos o OpenClaw 2026.12.22 e o Hermes Agent 0.23.5. Os dois listaram uma skill local de teste, mostraram o resultado de /help após a abertura e reabriram uma conversa salva de 4,800 mensagens. O OpenClaw usou um gateway local. O Hermes apontou para um endereço local sem nenhum modelo em execução. Iniciamos cada cronômetro quando executamos o comando. Paramos quando a lista terminou, a ajuda apareceu ou a última mensagem ficou visível. Para a lista de skills, o OpenClaw foi primeiro na primeira rodada, e o Hermes, na segunda e na terceira. O OpenClaw foi primeiro em todas as rodadas de abertura e de retomada. O Hermes levou mais que o dobro do tempo na primeira rodada em comparação com qualquer uma das rodadas seguintes nas duas tarefas. A amplitude dividida pela mediana foi de 132% para abrir o Hermes e mostrar a ajuda, de 151% para retomar uma conversa no Hermes e de 32% para retomar no OpenClaw. A lista de skills no Hermes variou 18%."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "4ff5deb98fb8",

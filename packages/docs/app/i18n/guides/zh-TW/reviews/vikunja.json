@@ -85,16 +85,12 @@
       "t": "**重複日期有其限制，而且匯入 CSV 時可能消失。** Vikunja 無法依「每個月第一個星期二」這類規則重複，而我們的 CSV 匯入在沒有日期、沒有重複設定、也沒有警告的情況下，捨棄了「every Friday」。"
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja 看板上有十個展覽任務，分在名稱為 To-Do、Doing 和 Done 的欄中"
+      "h": "afd151bd0c89",
+      "t": "Vikunja 表格中的展覽任務，欄位包括標籤、人員和到期日。目前沒有任務指派給任何人"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "Vikunja 清單中的展覽任務，每項都有彩色標籤和到期日"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja 表格中的展覽任務，欄位包括標籤、人員和到期日。目前沒有任務指派給任何人"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",
