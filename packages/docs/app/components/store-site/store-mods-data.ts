@@ -2108,6 +2108,7 @@ export type ModAppId = Mod["app"];
 export const pictureRevisions: Record<string, string> = {
   "audacity-detect-plosives": "9ee3e362ff",
   "audacity-tame-sibilance": "73ad9d3980",
+  "chrome-devtools-responsive-bar": "e5a57eac24",
   "deckcraft-estimate-pacing": "45db7bc406",
   "deckcraft-flag-overflow": "3f81a5e2ab",
   "excalidraw-code-window": "2b126e2582",
@@ -2160,6 +2161,7 @@ export const pictureRevisions: Record<string, string> = {
   "squoosh-choose-background": "acb10bcec8",
   "stackedit-check-anchors": "f7a121b7fb",
   "stackedit-paste-table": "8cb6250f3c",
+  "storybook-viewport-bar": "bf2c880de5",
   "super-productivity-focus3": "2963374cc7",
   "super-productivity-quick-capture": "3a736056ff",
   "svgedit-merge-shades": "e4bef10ce9",
@@ -2186,11 +2188,6 @@ export function modImage(mod: Mod) {
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";
-  if (
-    mod.id === "chrome-devtools-responsive-bar" ||
-    mod.id === "storybook-viewport-bar"
-  )
-    return "/store-preview/mods/" + mod.id + ".webp?v=7e0c4a20a2";
   if (
     mod.id === "mail-compose-dock" ||
     mod.id === "mail-unanswered-questions" ||
