@@ -1,8 +1,8 @@
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   excalidraw: [
-    "Excalidraw is a **shared whiteboard for sketches, flowcharts and wireframes**. Its hand-drawn lines give even a neatly organized diagram the feel of a work in progress.",
-    "In a design review, teammates can rearrange a flowchart together and the arrows follow the boxes. Save an editable copy if you’ll need it after the session.",
+    "You can **rework a plan without redrawing the flowchart**. If your team adds a review between Build and Ship, move the boxes apart to make room for it.",
+    "In Excalidraw’s web editor, guests can join a drawing session by link without an account. Save a separate .excalidraw file for each project so you can pick up where you left off.",
   ],
   openpencil: [
     "OpenPencil is a design editor that opens Figma files on your computer. You can **explore a new direction in a local copy** while your team keeps working in the original.",
