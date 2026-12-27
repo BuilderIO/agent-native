@@ -56,6 +56,24 @@ export const calendar: AppGuide = {
   feedback:
     "Builder.io makes Agent-Native Calendar and runs this site. We grade our own apps by the same rules as the others. Each app’s user feedback sources are listed with its reports.",
   original: "google-calendar",
+  notes: {
+    views: "Google Calendar offers all three views. Agent-Native Calendar has day, week and month views.",
+    "create-events": "Google Calendar lets you add anyone with an email address as a guest, and the guest should receive a new invitation email. Agent-Native Calendar lets you invite guests by email address too.",
+    "other-calendars": "Google Calendar’s phone apps can show these calendars and add events to them. On a computer, you can only add one from a link, and only if it’s public. Agent-Native Calendar adds other calendars from a shareable link, including iCloud and Outlook links.",
+    "google-events": "Our listing says Agent-Native Calendar can sync changes with Google Calendar. The events stay in Google Calendar.",
+    "find-time": "Google Calendar can compare schedules that guests share with you. Agent-Native Calendar finds times across the calendars you connect.",
+    "search-events": "Google Calendar search finds past and future events by your search terms. Agent-Native Calendar searches your events from its command bar.",
+    "time-zones": "Google Calendar shows events in your local time zone. Agent-Native Calendar lets you set the calendar time zone and clear it back to automatic.",
+    tasks: "Google Calendar lets you keep tasks alongside events. Tasks can live on calendars that support them. We found no tasks list in Agent-Native Calendar.",
+    booking: "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar; we haven’t tested its booking page.",
+    conflicts: "Google Calendar includes this on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar checks your connected calendars when it finds a time for a booking.",
+    location: "Google offers working location on some Workspace plans, such as Business Standard and Education. Free personal accounts don’t have it. Agent-Native Calendar has working locations too.",
+    focus: "Google offers focus time on some work and school plans, such as Workspace Business Standard, where it can turn down meetings for you. Our published picture shows the Focus Blocks mod suggesting free slots in Agent-Native Calendar. We haven’t tried the mod.",
+    "guest-reminders": "Google Calendar sends these on some plans, such as Google One Premium and Workspace Business Standard. Agent-Native Calendar emails reminders to people who book.",
+    questions: "Agent-Native Calendar booking pages ask custom questions too. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one.",
+    payments: "Google Calendar can take payments on some Workspace plans, such as Business Standard, but not on Google One. We found no payment option in Agent-Native Calendar.",
+    phone: "Google Calendar has iPhone and Android apps. Agent-Native Calendar has no phone app of its own. Keep Google Calendar on your phone for alerts.",
+  },
   studies: {},
   stories: [
     {

@@ -211,6 +211,7 @@ export const opendaw: AppGuide = {
     },
   ],
   notes: {
+    "cut-clips": "Both let you split, trim and move audio on the timeline.",
     loops: "Both start and stop groups of clips while the song plays.",
     "midi-keyboard": "openDAW can record a MIDI keyboard only on its website.",
     warping:
@@ -263,7 +264,7 @@ export const opendaw: AppGuide = {
   reports: [
     {
       name: "Ableton Live",
-      love: "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown.",
+      love: "**One group changed how they write songs.** They try ideas in Session View and leave the order of the song until mixdown. Another musician enjoys its simplicity.",
       miss: "**Stability matters on stage.** One musician reports crashes in almost every session. Another had trouble running Live on Linux.",
       quotes: [
         {
@@ -277,6 +278,12 @@ export const opendaw: AppGuide = {
           emphasis: "doesn't play nice with Linux",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45505305",
+        },
+        {
+          text: "I recently bought an Akai MPK Mini IV and that's how I got into Ableton, which I really enjoy for its simplicity.",
+          emphasis: "really enjoy for its simplicity",
+          source: "HomeRecording, 2026",
+          href: "https://homerecording.com/bbs/threads/studio-instruments-collection-and-ableton.431439/#post-4988249",
         },
       ],
     },

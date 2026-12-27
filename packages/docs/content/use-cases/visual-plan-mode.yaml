@@ -73,13 +73,13 @@ integrations:
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8be66b264343497caddac07fd7c26935
           mono: true
       body: One install command sets up Plan in Cursor, OpenCode or GitHub Copilot in VS Code, and any other MCP agent can add it by URL.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Linear
         - name: Sentry
         - name: Context7
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Plan
   cards:

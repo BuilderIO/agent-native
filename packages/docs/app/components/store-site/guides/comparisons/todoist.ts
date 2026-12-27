@@ -263,6 +263,8 @@ export const todoist: GuideData = {
       },
     ],
   },
+  gridIntro:
+    "All three sort tasks into projects, subtasks and boards. Todoist leads on **plain-language repeating dates and phone apps**, while Super Productivity adds built-in time tracking and a daily planner.\n\nVikunja covers shared projects and self-hosting, but leaves out a built-in calendar and an iPhone app.",
   feedback: [
     {
       name: "Todoist",
@@ -302,36 +304,54 @@ export const todoist: GuideData = {
         },
       ],
     },
-    { name: "Vikunja" },
+    {
+      name: "Vikunja",
+      love: "**Running it at home for shared lists.** One person says moving to self-hosted Vikunja kept them from looking back.",
+      miss: "**Keyboard controls.** One person running Vikunja locally wished the interface were more keyboard-driven.",
+      quotes: [
+        {
+          text: "A few years ago I moved to “self hosting” Vikunja and haven’t really looked back.",
+          emphasis: "haven’t really looked back",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50565108",
+        },
+        {
+          text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
+          emphasis: "the UX really isn't the best",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=44158301",
+        },
+      ],
+    },
   ],
   questions: [
     [
       "Is Todoist free?",
-      "Yes, with limits. The free plan has five personal projects and five team projects. Each can hold 300 open tasks, which is the same on every Todoist plan. Pro costs $5 a month when paid yearly.",
+      "**Yes, with limits.** The free plan has five personal projects and five team projects, each capped at 300 open tasks on every plan. Pro costs $5 a month when paid yearly.",
       "Todoist pricing",
       "https://www.todoist.com/pricing",
     ],
     [
       "What is the best free Todoist alternative?",
-      "Super Productivity for yourself. Vikunja if you share projects and can run a server.",
+      "**Super Productivity for solo planning, or Vikunja for shared projects** if you can run a server.",
       "Vikunja features",
       "https://vikunja.io/features/",
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "Yes. Super Productivity and Vikunja both import them directly. Super Productivity needs a key from Todoist’s settings. Its importer can’t read CSV files, but you can save each project as a CSV file for your records.",
+      "**Yes, both apps offer Todoist importers.** Super Productivity needs a key from Todoist’s settings and can’t read CSV files, though you can still save each project as CSV for your records.",
       "How to switch from Todoist to Super Productivity",
       "https://super-productivity.com/compare/todoist-vs-super-productivity/",
     ],
     [
       "Does Super Productivity work on iPhone?",
-      "Yes, and on Android. To see the same tasks everywhere, set up syncing on each device. The Agent-Native version keeps tasks on the computer you install it on and doesn’t sync.",
+      "**Yes, and on Android**, once you set up syncing on each device. The Agent-Native version keeps tasks on one computer and doesn’t sync.",
       "Super Productivity downloads",
       "https://super-productivity.com/download/",
     ],
     [
       "Is Todoist open source?",
-      "No. Super Productivity and Vikunja are.",
+      "**No.** Super Productivity and Vikunja are.",
       "Vikunja’s comparison with Todoist",
       "https://vikunja.io/compare/todoist",
     ],

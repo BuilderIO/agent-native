@@ -177,10 +177,10 @@ export const finalCutPro: GuideData = {
       miss: "One developer reported **a crash importing XML** when the file they generated didn’t match what Final Cut Pro expects.",
       quotes: [
         {
-          text: "FCP is just faster to edit and has a smoother end-to-end workflow",
-          emphasis: "just faster to edit",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=48395936",
+          text: "FCP is faster and easier to edit. It performs better because Apple designed it to work with it’s hardware.",
+          emphasis: "faster and easier to edit",
+          source: "DVXuser, 2025",
+          href: "https://www.dvxuser.com/threads/has-anyone-removed-adobe-cc-completely-from-their-pc.5712576/post-5719019",
         },
         {
           text: "literally 13 years with all updates",

@@ -191,7 +191,7 @@ export const premierePro: GuideData = {
   feedback: [
     {
       name: "Premiere Pro",
-      love: "Editors value **working across Adobe apps**. One person says lighter copies of footage are essential for editing at high resolutions.",
+      love: "Editors value **working across Adobe apps**. One says the only reason to use Premiere is working with others who use it.",
       miss: "One editor switched because Premiere was **unstable** and reported losing work less often in Kdenlive.",
       quotes: [
         {
@@ -207,10 +207,10 @@ export const premierePro: GuideData = {
           href: "https://news.ycombinator.com/item?id=47816252",
         },
         {
-          text: "I could not work without the proxy feature of Premiere.",
-          emphasis: "could not work without the proxy feature",
-          source: "Hacker News, 2019",
-          href: "https://news.ycombinator.com/item?id=18841376",
+          text: "Only reason to use Premiere is if you collaborate with others who use it.",
+          emphasis: "Only reason to use Premiere",
+          source: "DVXuser, 2025",
+          href: "https://www.dvxuser.com/threads/has-anyone-removed-adobe-cc-completely-from-their-pc.5712576/post-5719019",
         },
         {
           text: "Premiere Pro kept crashing frequently and was a bit tedious to use for simple tasks.",
