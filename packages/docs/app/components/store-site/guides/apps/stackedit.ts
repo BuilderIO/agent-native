@@ -172,7 +172,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
+      credit: [
+        "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
+      ],
     },
     {
       kind: "story",
@@ -206,7 +208,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
+      credit: [
+        "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
+      ],
     },
     {
       kind: "story",
@@ -235,7 +239,9 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
+      credit: [
+        "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
+      ],
     },
     {
       kind: "story",
