@@ -665,7 +665,7 @@ export const zettlrSearchClip: StudyClip = {
   poster: "/store-preview/guides/zettlr/zettlr-search-clip.webp?v=bbfc76bd88",
   width: 1280,
   height: 800,
-  alt: "Zettlr search across invented ferry notes with results listed.",
+  alt: "Zettlr searching invented Mountain Lakes notes for mountain. The results list matches across chapters, and picking one opens that chapter at the match.",
 };
 
 export const ghosttySearchClip: StudyClip = {
