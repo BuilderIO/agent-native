@@ -737,10 +737,6 @@ export function gradeNotesMarkdown({
     .join("\n\n");
 }
 
-/** Names the grades only the original has. */
-const leadOnlyNote = ({ name }: ProductGrades, alone: readonly string[]) =>
-  `Only ${name} has ${alone.length > 1 ? "" : "a "}${listed(lower(alone))} ${alone.length > 1 ? "grades" : "grade"}.`;
-
 export const fileSample = ({
   passed,
   total,
@@ -780,52 +776,22 @@ export const fileTally = ({ value, note }: GradeValue) =>
 
 /** These columns stay while they’re empty, wherever they apply. */
 const alwaysShown = ["Features", "Compatibility", "Development"];
-/** The original’s own grade is enough to show these. */
-const withOriginal = ["Overall", "User feedback"];
-
-/**
- * Which grades a page shows. Overall comes with the first app that has a score,
- * the original included, and so does User feedback. Any other column comes with
- * the first alternative that has a grade in it. There the original’s own grade
- * isn’t enough, because there’s nothing to compare it with. The note names it
- * instead, since it can still count toward the original’s Overall.
- */
 export function gradeCoverage(products: ProductGrades[]) {
-  const lead = products.find(({ original }) => original);
-  // An app we don’t grade can’t add a column.
   const comparable = products.filter(({ ungraded }) => !ungraded);
-  const columns = gradeColumns.map((label, i) => {
+  const shown = gradeColumns.map((label, i) => {
     const items = comparable.map((product) => ({
       ...everyGrade(product)[i],
       original: product.original,
     }));
-    const graded = items.some(
-      (item) =>
-        hasGrade(item) && (!item.original || withOriginal.includes(label)),
-    );
-    // The original’s files alone don’t make a column when no alternative opens any.
     const compared = items.some((item) => !item.original);
     const applies = items.some(
       (item) =>
         item.applies !== false &&
         !(label === "Compatibility" && compared && item.original),
     );
-    const shown = applies && (graded || alwaysShown.includes(label));
-    const some = items.some(hasGrade);
-    return {
-      label,
-      shown,
-      leadOnly: Boolean(lead?.name) && some,
-      // A column on show with the original’s grade in it isn’t ungraded.
-      ungraded: i > 0 && applies && !graded && !(shown && some),
-    };
+    return applies && (items.some(hasGrade) || alwaysShown.includes(label));
   });
-  const alone = columns
-    .filter((column) => column.ungraded && column.leadOnly)
-    .map((column) => column.label);
-  const shown = columns.map((column) => column.shown);
   const notes = [
-    lead && alone.length ? leadOnlyNote(lead, alone) : undefined,
     ...products.flatMap(({ cells }) =>
       cells.flatMap(({ value, note }, i) =>
         i !== 1 && value != null && note ? [note] : [],
