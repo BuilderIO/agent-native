@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "Ein Film über das arktische Norwegen geöffnet in EffectCraft, mit den Einstellungen eines Glüheffekts links, dem Titel über einem verschneiten Fluss und den Ebenen unten"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "Größe einer erfundenen Harbor-Nights-Titelebene in EffectCraft von 72px auf 92px erhöhen."
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects ist die Referenz für sein eigenes Dateiformat, daher haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "Wenn Kunden das Projekt zurückerwarten, bleibe bei After Effects, weil es seine eigenen Dateien ohne diese Konvertierung öffnet."
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "Wenn Ihre Kunden das Projekt zurückerwarten, bleiben Sie bei After Effects, denn dort lassen sich die eigenen Dateien ohne diese Umwandlung öffnen."
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "EffectCrafts Liste der Inhalte, die eine After-Effects-Kopie des Projekts auslässt oder verändert"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "Öffne das Beispiel und bewege die Kamera, bevor du eine eigene Szene planst. Wir haben noch keine von Grund auf neu gebaut."
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "Öffnen Sie das Beispiel und bewegen Sie die Kamera, bevor Sie eine eigene Szene planen. Wir haben noch keine Szene von Grund auf erstellt."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "Ein Diagramm der Tageslichtstunden in After Effects mit geöffnetem Graph-Editor darunter"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobes öffentliche Funktionsübersicht führt After-Effects-Updates für Januar, April, Juni und September 2026 auf. Sie wurde jedoch zuletzt im September geändert, daher können wir nicht das gesamte Jahr berücksichtigen."
+      "h": "18116431e81a",
+      "t": "Wir bestätigten After Effects-Updates in fünf Monaten: Januar, April, Juni, September und November 2026. Wir konnten keine Veröffentlichungsdaten für die anderen sieben finden."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "Kein öffentlicher Nachweis"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "After Effects und EffectCraft haben unser Testprojekt mit 69 Ebenen in allen acht geprüften Einzelbildern gleich dargestellt. Wir haben die Zeitmessungen noch nicht abgeschlossen, daher gibt es noch keine Geschwindigkeitsbewertung."
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Nicht verglichen"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "After Effects und EffectCraft haben unser Testprojekt mit 69 Ebenen in allen acht geprüften Einzelbildern gleich dargestellt. Wir haben die Zeitmessungen noch nicht abgeschlossen, daher gibt es noch keine Geschwindigkeitsbewertung."
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Nicht verglichen"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

@@ -205,12 +205,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:arc:app:zen.rev.q[1].text": {
-      "h": "b80b16b55b99",
-      "t": "…Zen으로 바꿨는데 제가 필요로 하는 기능은 거의 다 갖춰져 있었고, 그 뒤로는 돌아보지 않았어요."
+      "h": "88ff53101eea",
+      "t": "(놀랍게도) 오래된 머신에서 엄청나게 잘 작동합니다. 처음에는 모든 모드에 코를 찡그렸지만, 이제 써본 것들은 중독됐습니다."
     },
     "alt:arc:app:zen.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "alt:arc:app:zen.rev.q[2].text": {
       "h": "9dec1045ba05",
@@ -221,12 +221,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:arc:app:zen.rev.q[3].text": {
-      "h": "c9f837c67544",
-      "t": "대안으로 Zen 브라우저를 써 보는데 기능이 많이 빠져 있어요."
+      "h": "fd93f86a5926",
+      "t": "Zen은 UI가 정말 좋고 삶의 질 기능이 많지만, 안타깝게도 하드웨어 디코딩을 쓰지 않는 문제와 Fedora에서 코덱 지원이 누락된 문제(일반 Firefox는 잘 가져오는 듯)가 있습니다. 그 때문에 일부 웹사이트에서 엄청나게 느려집니다."
     },
     "alt:arc:app:zen.rev.q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "alt:arc:app:zen.rev.qa[0].q": {
       "h": "0d09a4e5cdf6",
@@ -337,12 +337,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:arc:app:brave.rev.q[2].text": {
-      "h": "899461998427",
-      "t": "전에는 캡차나 Cloudflare 보호 화면이 뜨지 않던 웹사이트에서도 이제 그런 화면이 자주 나타나기 시작했어요."
+      "h": "1c39317e3a7b",
+      "t": "Brave Browser를 아마 2019년부터 개인 용도로 사용해 왔는데, 이번 주에 마침내 너무 느려진 것에 짜증이 나 Firefox로 옮겼습니다."
     },
     "alt:arc:app:brave.rev.q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:arc:app:brave.rev.q[3].text": {
       "h": "a6ac9c4c3623",
@@ -549,8 +549,8 @@
       "t": "Zen: Boosts라고도 합니다. Brave: 확장 프로그램을 사용합니다."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "248f8854efd6",
-      "t": "Zen에 따르면 최신 미리보기 버전은 보호된 동영상을 재생하지만, 직접 테스트하지는 않았습니다. Brave는 보호된 동영상에 쓰이는 Netflix의 Widevine 구성 요소를 설치하기 전에 사용자에게 묻는다고 합니다. Arc에서는 확인할 수 없었습니다."
+      "h": "e776ca6b8d20",
+      "t": "Zen은 새 미리보기 릴리스가 보호 비디오를 재생한다고 말하지만 테스트하지 않았습니다. Brave는 Netflix가 보호 비디오에 쓰는 구성 요소인 Widevine을 설치하기 전에 묻는다고 말합니다. Arc가 Netflix와 다른 보호 비디오를 재생했는지는 읽을 수 있었던 페이지에 나와 있지 않으며, Arc는 더 이상 시도할 수 없습니다."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -605,16 +605,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:arc:fb[1].q[1].text": {
-      "h": "c394c82bf621",
-      "t": "사용자 경험이 마음에 들어요. 여러 면에서는 Arc보다도 더 좋습니다. 하지만 M1 Max에서 쓰기에는 너무 느려요"
+      "h": "88ff53101eea",
+      "t": "(놀랍게도) 오래된 머신에서 엄청나게 잘 작동합니다. 처음에는 모든 모드에 코를 찡그렸지만, 이제 써본 것들은 중독됐습니다."
     },
     "cmp:arc:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     },
     "cmp:arc:fb[1].q[2].text": {
-      "h": "69bbcfce49bb",
-      "t": "Firefox 엔진에서는 거의 모든 대화형 웹사이트가 보기 좋지 않아요"
+      "h": "c394c82bf621",
+      "t": "UX가 마음에 들고 여러 곳에서 Arc보다 더 좋습니다. 하지만 M1 Max에서는 저에게는 너무 느립니다"
     },
     "cmp:arc:fb[1].q[2].source": {
       "h": "c129f189b2ed",
@@ -811,6 +811,22 @@
     "gr:alternatives/arc:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
+    },
+    "cmp:arc:fb[1].q[3].text": {
+      "h": "69bbcfce49bb",
+      "t": "대부분의 인터랙티브 웹사이트가 Firefox 엔진에서는 나빠 보입니다"
+    },
+    "cmp:arc:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:arc:fb[2].q[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "Brave Browser를 아마 2019년부터 개인 용도로 사용해 왔는데, 이번 주에 마침내 너무 느려진 것에 짜증이 나 Firefox로 옮겼습니다."
+    },
+    "cmp:arc:fb[2].q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     }
   }
 }

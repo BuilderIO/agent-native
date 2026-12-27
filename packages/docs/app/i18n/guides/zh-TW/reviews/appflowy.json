@@ -25,8 +25,8 @@
       "t": "AppFlowy 用起來和 Notion 有什麼不同？"
     },
     "rev:appflowy:body": {
-      "h": "92d073420cd7",
-      "t": "**專案可以從一頁筆記開始。** 為工作中的每個部分建立子頁面，並在圖片旁放上核取清單，就像在 Notion 中一樣。"
+      "h": "d18468b4563c",
+      "t": "**兩款應用程式都能在日曆上規劃專案。**這裡 AppFlowy 顯示展覽日期，Notion 顯示行銷活動。\n\n詳細內容方面，請為工作的每一部分巢狀一頁，並在圖片旁放一份檢核表，就像在 Notion 中一樣。"
     },
     "rev:appflowy:result": {
       "h": "2d4e2d150aa4",
@@ -97,20 +97,16 @@
       "t": "AppFlowy 表格中有八幅 Hokusai 版畫，並以彩色標籤標示房間和狀態"
     },
     "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy 頁面中有部分 Hokusai《大浪》圖片、核取清單和版畫表格"
+      "h": "e2e1d26dda4b",
+      "t": "AppFlowy 日曆上按日期排列的展覽任務。"
     },
     "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "AppFlowy 匯入視窗中的兩個選項：Text & Markdown 和 CSV"
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy 同一頁上有 Hokusai 的 Great Wave 的一部分、一份檢核表和一份版畫表格"
     },
     "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy 中虛構的 Harbor Crew 核取清單。「Check bikes on MV Alder」先被勾選完成，接著取消勾選。"
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy 中虛構的 Harbor Crew 核取清單。「Check bikes on MV Alder」先被勾選完成，接著取消勾選。"
+      "h": "6b7fd5c528f1",
+      "t": "AppFlowy 的匯入視窗，有 Text & Markdown 和 CSV 兩個選項"
     },
     "rev:appflowy:perf": {
       "h": "51f63282ac1b",
@@ -443,6 +439,30 @@
     "rev:appflowy:note:format-pages": {
       "h": "9972eb490b37",
       "t": "兩者都支援標題、清單、核取方塊和圖片。我們使用的 Notion 頁面包含這四種內容。"
+    },
+    "rev:appflowy:slides[3].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy 中一份虛構的 Harbor Crew 檢核表。「Check bikes on MV Alder」被勾選，然後取消勾選。"
+    },
+    "rev:appflowy:slides[3].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy 中一份虛構的 Harbor Crew 檢核表。「Check bikes on MV Alder」被勾選，然後取消勾選。"
+    },
+    "hl:appflowy[0].text": {
+      "h": "51e35c7e288b",
+      "t": "適合制訂計畫、待辦事項清單、整理專案等等。"
+    },
+    "hl:appflowy[0].source": {
+      "h": "9ba3cbbb17ad",
+      "t": "Linux app store, 2024"
+    },
+    "hl:appflowy[1].text": {
+      "h": "da065c900e6a",
+      "t": "它以前運作得很好，但最近一次更新後在我的系統上完全壞掉了，清除重裝也沒有解決問題。"
+    },
+    "hl:appflowy[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
     }
   }
 }

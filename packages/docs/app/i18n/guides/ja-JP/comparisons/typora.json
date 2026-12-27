@@ -153,12 +153,12 @@
       "t": "**Mac が最初に MarkText を遮断することがあります。** Mac のコマンドラインチェックが MarkText ダウンロードを拒否したため、Linux で MarkText をテストしました。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
-      "h": "375ee4c74466",
-      "t": "VS Code と MarkText の間を行き来しています。完璧に仕事をしてくれます。"
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1 は大きな前進です。ありがとうございます！Git 同期した Markdown ファイルのフォルダーでメモを取り、毎日使っています。"
     },
     "alt:typora:app:marktext.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News、2025年"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:typora:app:marktext.rev.q[1].text": {
       "h": "f4decbe04d70",
@@ -261,12 +261,12 @@
       "t": "Hacker News、2026年"
     },
     "alt:typora:app:zettlr.rev.q[2].text": {
-      "h": "1979d4cf6d53",
-      "t": "全体として、科学的なノート取りや Zettelkasten には本当によいツールだと思います。ただし博士課程を辞めたため、最近はあまり使っていません。"
+      "h": "079b6a7c29a0",
+      "t": "不満は /Documents 以外のディレクトリを開けなかったことだけでした。しかし Flatseal でアクセスを与えられると知りました。"
     },
     "alt:typora:app:zettlr.rev.q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News、2024年"
+      "h": "1c9d72f0579f",
+      "t": "Flathub, 2025"
     },
     "alt:typora:app:zettlr.rev.qa[0].q": {
       "h": "85e62a7c5ad0",
@@ -397,20 +397,20 @@
       "t": "オープンソースであることにこだわらない場合に、リンク付きノート用として"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "Linuxでは、**書籍の一括削除と保存はZettlrが最速で、HTMLとPDFの書き出しはMarkTextが最速でした。**Zettlrの削除と保存は約0.3秒で、MarkTextは約3.6秒でした。MarkTextのHTML書き出しは0.5秒未満で、Zettlrは約4.6秒でした。PDFはMarkTextが約1.8秒、Zettlrが約5.7秒でした。どちらの書き出しでも、各アプリは書籍の文字をすべて保持しました。一括削除の後は、意図どおり書籍の最後の行だけが残りました。"
+      "h": "cec9c8690a37",
+      "t": "**Mac では、ほぼ書籍1冊分の切り取りと PDF 保存では Zettlr が速く、ウェブページ保存では Typora が速かったです。** 切り取りは Typora で約1.86秒、Zettlr で0.24秒かかりました。PDF は Typora で約6.2秒、Zettlr で3.7秒、ウェブページ（HTML）は Typora で約1.9秒、Zettlr で2.8秒でした。どちらのアプリも両形式の書き出しで書籍のすべての文字を保持しました。"
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "LinuxでMarkTextとZettlrをそれぞれ3回計測しました。Typoraはこのテストに含まれていません。"
+      "h": "741bb8d2cbe8",
+      "t": "Mac 上の Typora と Zettlr、各6ラウンド。MarkText はこのテストには含まれていません。"
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "2026年12月26日、Linuxのコンピューター1台（Ubuntu 24.04、仮想CPU 8個、メモリ16 GB）でMarkText 0.24.0とZettlr 4.11.1を計測しました。どちらも公式のLinux版を使い、アカウント登録やサインインは不要でした。Zettlrは付属のPandocを使い、MarkTextは起動にシステムライブラリを1つ追加する必要がありました。両アプリで同じMarkdownの書籍を使用しました。Moby-Dickの本文に2行を追加したもので、1,828,228バイトです。各アプリで3回計測し、各回で先に起動するアプリを交互にしました。各作業の中央の計測値を採用し、減点せず、0.1秒単位で記録しました。少なくとも一方のアプリで1秒以上かかった作業のみを対象にしました。一括削除では最後のEnd行を残してすべて選択し、削除して保存します。両アプリで削除キーと保存キーの間に同じ230 msの待ち時間を設けました。この待ち時間を除けば、対象の文字列は同じです。HTML書き出しには各アプリ独自のHTML書き出し機能を使い、PDFにはZettlrのSimple PDFプロファイルとMarkTextのPDF書き出し機能を使いました。書き出しの計測は最後のクリックから開始します。その後、完成したファイルの変更が止まったことを確認するため、さらに1秒待ちます。この1秒はすべての書き出し時間から差し引きました。計測ツールはクリックの0.3秒後にファイルを最初に確認するため、それより短い書き出しでも最低0.3秒と表示されます。そのため、MarkTextのHTML書き出し時間は表示より短い可能性があります。書き出されたファイルの内容をすべて書籍と照合しました。Pandocがリスト番号として書き出す章番号も含め、文字がすべて順番どおりに残っていることを確認しました。"
+      "h": "15c2a61813ae",
+      "t": "2026年12月26日に Apple M4 チップ、メモリー16 GB、macOS 26.6.2 の Mac mini 1台で Typora 1.14.18 と Zettlr 4.11.1 を計測しました。両アプリで同じ Markdown 書籍を使いました。Moby-Dick のテキストに2行を追加し、1,828,228バイト、最後に End 行を切り取り作業用に置き、各6ラウンドで各アプリが3回ずつ先行しました。各作業の中央値時間が採用され、作業ごとに0.1秒が減点なしで与えられ、作業は少なくとも一方のアプリが1秒以上必要とした場合のみ数えられ、単一ラウンドを除いても同様です。切り取りは最後の End 行以外すべてを選択し、切り取って保存します。両アプリとも切り取りと保存キー間の同じ固定230 ms ポーズがあり、そのポーズは両方の切り取り時間に含まれ、それがなければ Typora は34.7点となり依然として D です。HTML 書き出しは各アプリ自身の HTML 書き出しを使い、PDF は Typora の PDF 書き出しと Zettlr の Simple PDF プロファイルを使います。各書き出し時計は最後のクリックで始まり、完成ファイルが完全で正しくなった時点で止まります。書き出したすべてのファイル内容を書籍と照合しました。Zettlr の HTML がリスト番号として書く章番号も含め、順序どおりすべての文字です。最初の3ラウンドでは macOS の通知サービスがバックグラウンドで有効でした。アプリ上に通知は見られませんでしたが、各作業の前後で確認し、作業中は確認していません。この Mac の安定性を見るため同じ小作業も繰り返し計測しました。第1確認では時間が5.1%変動し、当方上限5%をわずかに上回り、第2確認では4.5%でした。1つのアプリの時間が5.1%変わると Zettlr が B になる可能性があります。両アプリの時間が反対方向にその分変わると Typora が C を得る可能性があります。"
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "計測したのはLinux上のMarkTextとZettlrのみです。Typoraはこのテストに含まれていないため、速度の評価はありません。"
+      "h": "9b2514c40996",
+      "t": "計測したのは Mac 上の Typora と Zettlr のみです。MarkText はこのテストに含まれていないため、ここには速度評価がありません。これは1台の Mac で2つの名前付きバージョンにおける、長いプレーンテキスト Markdown 書籍1件を対象とし、LaTeX ビルドではなく Zettlr の Simple PDF プロファイルを対象とします。画像が多い書籍や LaTeX PDF では異なる結果になる場合があります。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -473,8 +473,8 @@
       "t": "Zettlr のスライドはブラウザで開きます。Typora ではこれに Pandoc が必要です。"
     },
     "cmp:typora:row:daily-count.note": {
-      "h": "601470b5443b",
-      "t": "TyporaとMarkTextは、ドキュメント内の単語数を数えます。MarkTextのコードには、日ごとの合計表示は見つかりませんでした。Typoraのガイドにも記載がなく、コードも公開されていないため、その機能がないとは断定できません。"
+      "h": "d7900a703644",
+      "t": "Typora と MarkText は文書の単語数を数えますが、どちらも1日の合計を保持しません。Typora のガイドは文書カウントのみを挙げ、リリース履歴にも1日カウントは加わっていません。製作者の Writing Stats アドオンは毎日書く単語を数えますが、Typora 2.0 ベータが必要です。"
     },
     "cmp:typora:row:phone.note": {
       "h": "97e34693087d",
@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Typora が動作する場所"
     },
-    "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "評価用にTyporaの計測は行っていません。1.8 MBの書籍を使った一度限りの確認では、各コマンドの約1.25秒後に状態を見ました。その時点で両方のエディターがテキストを挿入し、書籍全体の単語を置き換えていました。Zettlrはテキスト全体の一括削除も終えていました。Typoraはその処理中でした。Typoraでは3.7 MBのファイルを開けませんでした。"
-    },
-    "gr:alternatives/typora:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/typora:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora は2026年4月にバージョン1.13を、7月に1.14を公開しましたが、その一覧では一部のアップデートに日付がありません。"
@@ -619,6 +611,38 @@
     "cmp:typora:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News、2026年"
+    },
+    "alt:typora:app:zettlr.rev.q[3].text": {
+      "h": "1979d4cf6d53",
+      "t": "全体として科学的メモ作成やツェッテルカステンとして本当に良いツールだと思いますが、博士課程をやめたため最近はあまり使っていません。"
+    },
+    "alt:typora:app:zettlr.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:typora:fb[1].q[2].text": {
+      "h": "079b6a7c29a0",
+      "t": "不満は /Documents 以外のディレクトリを開けなかったことだけでした。しかし Flatseal でアクセスを与えられると知りました。"
+    },
+    "cmp:typora:fb[1].q[2].source": {
+      "h": "1c9d72f0579f",
+      "t": "Flathub, 2025"
+    },
+    "cmp:typora:link[0]": {
+      "h": "aadbd1a95d29",
+      "t": "Typora の単語数ガイド"
+    },
+    "cmp:typora:link[1]": {
+      "h": "db20c231ef01",
+      "t": "Typora のリリース履歴"
+    },
+    "gr:alternatives/typora:MarkText:Performance.s": {
+      "h": "2e47387a4838",
+      "t": "MarkText は Linux で Zettlr に対してのみ、各3ラウンドで計測しました。[Linux での MarkText と Zettlr テスト](/apps/reviews/marktext/#performance) を参照してください。"
+    },
+    "gr:alternatives/typora:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     }
   }
 }

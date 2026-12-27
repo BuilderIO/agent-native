@@ -296,14 +296,6 @@
       "h": "1f630e382176",
       "t": "Todoist 웹사이트에서 보기"
     },
-    "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업이 300개 있을 때 세 앱 모두 테스트한 각 작업을 보통 1초 안에 마쳤습니다. 테스트에서 공정하게 속도를 비교하기에는 너무 빨라 속도 등급은 매기지 않았습니다."
-    },
-    "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
       "t": "등급을 산정하지 않았습니다. Todoist에서 파일을 저장하고 다시 여는 기능은 테스트하지 않았습니다."

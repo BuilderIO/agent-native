@@ -93,36 +93,32 @@
       "t": "왼쪽에는 항공 노선 목록이 있고, 오른쪽에는 같은 노선을 도시 원형 배치로 그린 Graphviz Online 화면"
     },
     "rev:graphviz:slides[0].alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online에 입력한 가상의 페리 노선 목록입니다. Engine 메뉴에서 circo를 선택하면 Harbor가 가운데에 오고 나머지 정류장이 주변에 배치됩니다. 지도를 옮겼다가 원래 위치로 돌린 뒤 dot을 선택하면 처음 배치로 돌아옵니다."
-    },
-    "rev:graphviz:slides[0].clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online에 입력한 가상의 페리 노선 목록입니다. Engine 메뉴에서 circo를 선택하면 Harbor가 가운데에 오고 나머지 정류장이 주변에 배치됩니다. 지도를 옮겼다가 원래 위치로 돌린 뒤 dot을 선택하면 처음 배치로 돌아옵니다."
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online의 늦은 항공편 계획으로, 운영, 승무원, 승객 그룹이 있습니다"
     },
     "rev:graphviz:slides[1].alt": {
-      "h": "a8b942d410af",
-      "t": "두 개의 연결된 프로세스가 있는 Graphviz Online 예시 도표입니다. 도표를 오른쪽 아래로 옮겼다가 다시 돌려놓습니다. 그런 다음 첫 번째 그룹의 라벨을 텍스트와 그림에서 process #1에서 process #1 revised로 바꾸고 다시 원래대로 돌립니다."
+      "h": "3d344c28721d",
+      "t": "Graphviz Online의 만들어낸 페리 노선 목록. Engine 메뉴에서 circo를 선택하면 Harbor를 가운데에 두고 다른 정류장을 그 주위에 배치해 지도를 다시 그립니다. 지도가 이동했다가 돌아오고, dot가 첫 레이아웃을 되돌립니다."
     },
     "rev:graphviz:slides[1].clip.alt": {
-      "h": "a8b942d410af",
-      "t": "두 개의 연결된 프로세스가 있는 Graphviz Online 예시 도표입니다. 도표를 오른쪽 아래로 옮겼다가 다시 돌려놓습니다. 그런 다음 첫 번째 그룹의 라벨을 텍스트와 그림에서 process #1에서 process #1 revised로 바꾸고 다시 원래대로 돌립니다."
+      "h": "3d344c28721d",
+      "t": "Graphviz Online의 만들어낸 페리 노선 목록. Engine 메뉴에서 circo를 선택하면 Harbor를 가운데에 두고 다른 정류장을 그 주위에 배치해 지도를 다시 그립니다. 지도가 이동했다가 돌아오고, dot가 첫 레이아웃을 되돌립니다."
     },
     "rev:graphviz:slides[2].alt": {
-      "h": "193ca7001e06",
-      "t": "Graphviz Online에서 fdp 엔진으로 배치한 항공 노선 연결망입니다. 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 프레임 안에서 연결망 전체가 이동하고, 다시 처음 위치로 돌아옵니다."
+      "h": "a8b942d410af",
+      "t": "연결된 프로세스 두 개의 샘플 다이어그램이 있는 Graphviz Online. 다이어그램이 아래쪽과 오른쪽으로 미끄러졌다가 돌아옵니다. 그런 뒤 첫 그룹의 레이블이 텍스트와 그림 모두에서 process #1에서 process #1 revised로 바뀌었다가 돌아갑니다."
     },
     "rev:graphviz:slides[2].clip.alt": {
-      "h": "193ca7001e06",
-      "t": "Graphviz Online에서 fdp 엔진으로 배치한 항공 노선 연결망입니다. 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 프레임 안에서 연결망 전체가 이동하고, 다시 처음 위치로 돌아옵니다."
+      "h": "a8b942d410af",
+      "t": "연결된 프로세스 두 개의 샘플 다이어그램이 있는 Graphviz Online. 다이어그램이 아래쪽과 오른쪽으로 미끄러졌다가 돌아옵니다. 그런 뒤 첫 그룹의 레이블이 텍스트와 그림 모두에서 process #1에서 process #1 revised로 바뀌었다가 돌아갑니다."
     },
     "rev:graphviz:slides[3].alt": {
-      "h": "df8afd79ba96",
-      "t": "Graphviz Online에서 같은 도시들을 서로 겹치지 않도록 간격을 두고 배치한 모습"
+      "h": "193ca7001e06",
+      "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     },
     "rev:graphviz:slides[4].alt": {
-      "h": "50cb75c3d48a",
-      "t": "Graphviz Online에서 운영, 승무원, 승객 그룹으로 나눈 지연 항공편 계획"
+      "h": "df8afd79ba96",
+      "t": "Graphviz Online의 같은 도시들로, 어떤 원도 서로 닿지 않도록 간격을 벌렸습니다"
     },
     "rev:graphviz:slides[5].alt": {
       "h": "58300d39f7bf",
@@ -157,12 +153,12 @@
       "t": "같은 장소 18곳과 경로 51개를 사용해 레이아웃 8가지를 비교했습니다. Patchwork는 장소 18곳을 모두 표시했지만 경로는 하나도 표시하지 않았습니다. 나머지 7가지는 모든 경로를 표시했습니다."
     },
     "rev:graphviz:compat.heading": {
-      "h": "bd90bcb10f29",
-      "t": "OmniGraffle로 다이어그램을 옮길 수 있나요?"
+      "h": "75fa7d4c15cf",
+      "t": "Graphviz Online과 OmniGraffle 사이에서 다이어그램을 옮길 수 있나요?"
     },
     "rev:graphviz:compat.body": {
-      "h": "45eed1dbe4cf",
-      "t": "**Graphviz Online은 OmniGraffle 그림을 열 수 없습니다.** 시험한 파일 두 개 모두 구문 오류가 발생했습니다. OmniGraffle은 DOT를 내보내기 형식으로 제공하지 않습니다."
+      "h": "9b94c9586fea",
+      "t": "OmniGraffle은 DOT를 내보내기 형식으로 나열하지 않습니다. 반대 방향으로는 전체 지도를 옮기기 전에 **OmniGraffle에서 작은 DOT 파일을 먼저 시도해 보세요.**"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -173,8 +169,8 @@
       "t": "가져올 항목"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "4dd50ca13bfc",
-      "t": "DOT 파일을 보관하고, 전체 지도를 옮기기 전에 작은 도표를 OmniGraffle에서 시험해 보세요."
+      "h": "e8cc01e65eec",
+      "t": "Graphviz Online은 저희가 시도한 OmniGraffle 그림 두 개를 모두 열지 못했습니다. 편집기가 DOT 텍스트를 기대하기 때문에 둘 다 구문 오류를 냈습니다."
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -473,12 +469,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:graphviz:rep:fb[1].q[1].text": {
-      "h": "069c4716172f",
-      "t": "저는 이 도구로 그래프를 빠르게 스케치하기도 합니다"
+      "h": "f070eafb0155",
+      "t": "이 도구에 작업해 주셔서 감사합니다. 빠른 다이어그램에 늘 사용하고 있습니다."
     },
     "rev:graphviz:rep:fb[1].q[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
+      "h": "12d20acc6218",
+      "t": "GitHub, 2024"
     },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
@@ -553,12 +549,12 @@
       "t": "와이어프레임과 앱 디자인을 만드는 경우"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "여기서 사용한 웹 편집기 Graphviz Online 자체의 날짜가 명시된 릴리스는 찾지 못했습니다."
+      "h": "2ca086dbfb2c",
+      "t": "Graphviz Online의 3월 업데이트를 확인했습니다. 나머지 열한 달의 웹 편집기 업데이트는 확인할 수 없었습니다."
     },
     "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜가 명시된 릴리스 없음"
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -569,8 +565,8 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Graphviz에 관한 후기는 찾았지만, 최근 사용자가 이 웹 편집기를 사용한 경험을 설명한 후기는 찾지 못했습니다."
+      "h": "e78565bbc1b0",
+      "t": "Graphviz Online에 대한 직접 보고 3건을 찾았습니다. 등급에는 10건이 필요합니다."
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -591,6 +587,10 @@
     "rev:graphviz:note:arrange": {
       "h": "de1774bb12ad",
       "t": "두 앱은 같은 레이아웃 엔진을 사용합니다. OmniGraffle에서는 결과를 직접 조정할 수도 있습니다."
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     }
   }
 }

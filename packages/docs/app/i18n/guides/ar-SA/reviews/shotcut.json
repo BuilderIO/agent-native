@@ -88,25 +88,13 @@
       "h": "63db6670c378",
       "t": "فيلم سفر مفتوح في Shotcut، مع مرشح تباين على اليسار، ومضيق ثلجي بعنوان Arctic Norway في المعاينة، وعناوين ولقطات وموسيقى على المخطط الزمني"
     },
-    "rev:shotcut:slides[0].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "يتتبّع Shotcut نقطة في مقطع تجريبي عن مسح العبّارات عبر نافذة المعاينة."
-    },
     "rev:shotcut:slides[1].alt": {
       "h": "97c5723802de",
       "t": "Shotcut مع أدوات الألوان الخاصة به بجانب شلال متجمد"
     },
-    "rev:shotcut:slides[1].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "تصدير عمودي مدته 15 ثانية في Shotcut لمقطع تجريبي عن عبّارة."
-    },
     "rev:shotcut:slides[2].alt": {
       "h": "e263fb3247cb",
       "t": "تصدير عمودي مدته خمس عشرة ثانية في Shotcut لمقطع عبارة مختلق."
-    },
-    "rev:shotcut:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
@@ -268,10 +256,6 @@
       "h": "6afa7496c136",
       "t": "لإجراء إصلاحات دقيقة على التسجيل، يوجّهك صانعو Shotcut إلى Audacity، وهو محرر صوت مجاني."
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
-      "h": "6afa7496c136",
-      "t": "لإجراء إصلاحات دقيقة على التسجيل، يوجّهك مطورو Shotcut أنفسهم إلى Audacity، وهو محرر صوت مجاني."
-    },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -320,18 +304,6 @@
       "h": "986ec0077916",
       "t": "**أغلق مشروعك قبل الإنهاء**، لأن Shotcut تعطل في كل مرة أنهينا فيها التطبيق مع بقاء مشروع مفتوح. كان عملنا المحفوظ سليمًا، لكن احتفظ أيضًا بنسخة منفصلة من مشروعك ولقطاته."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "t": "**أغلق مشروعك قبل إنهاء البرنامج.** تعطل Shotcut في كل مرة أنهينا فيها البرنامج وكان المشروع مفتوحًا."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "t": "كان عملنا المحفوظ سليمًا، ولم يتعطل البرنامج عندما أغلقنا المشروع أولًا."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "t": "احتفظ بنسخة منفصلة من مشروعك ولقطاته أيضًا."
-    },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
       "t": "هل يستطيع Shotcut تحويل فيديو عريض إلى فيديو مناسب لـ TikTok أو Reels؟"
@@ -363,18 +335,6 @@
     "rev:shotcut:story:vertical.b[4].t[0]": {
       "h": "6a4d987dd21e",
       "t": "ميزة Reframe غير متاحة في وضع Linear 10-bit GPU/CPU. إذا كنت تحتاج إلى نسخة عمودية فقط، فابدأ بمشروع عمودي."
-    },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "t": "إذا كنت تحتاج إلى نسخة عمودية فقط، فابدأ بمشروع عمودي بدلًا من ذلك."
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
-      "h": "adc9f8c7b5fb",
-      "t": "فيديو عمودي لشفق قطبي في Shotcut، مع عبارة هذا هو شكل الشفق القطبي من الأعلى"
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
-      "h": "0d676b1c21f4",
-      "t": "مشروع عمودي، مع تكبير مقطع عريض لملء الإطار"
     },
     "rev:shotcut:story:vertical.credit[0]": {
       "h": "8c91b740e64f",
@@ -451,10 +411,6 @@
     "rev:shotcut:story:tracking.b[3].t[0]": {
       "h": "77b045b025d9",
       "t": "**اترك التعديلات الصغيرة للنهاية.** إذا عدّلت الحركة يدويًا ثم حمّلت التتبّع مجددًا، فستفقد تعديلاتك."
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
-      "h": "77b045b025d9",
-      "t": "**اترك التعديلات الصغيرة إلى النهاية.** إذا عدّلت الحركة يدويًا ثم حمّلت المسار مجددًا، فستفقد تعديلاتك."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",
@@ -665,8 +621,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "تسرد ملاحظات Adobe العامة للمطوّرين إصدارات Premiere الجديدة دون تواريخ إصدار، لذا لا يمكننا احتساب تحديثاته الشهرية."
+      "h": "dc3402f52085",
+      "t": "أكدنا تحديثات Premiere Pro في خمسة أشهر: يناير وأبريل ويونيو وسبتمبر ونوفمبر 2026. ولم نجد تواريخ إصدار للسبعة الأخرى."
     },
     "gr:reviews/shotcut:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

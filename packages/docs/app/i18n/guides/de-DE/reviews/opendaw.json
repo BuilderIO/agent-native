@@ -77,8 +77,8 @@
       "t": "**Bei großen Songs kann es langsam werden.** Das Bearbeiten oder Exportieren eines sehr dichten Songs auf der Website dauerte so lange, dass es Ihre Arbeit unterbrechen kann."
     },
     "rev:opendaw:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei demselben Song mussten wir in openDAW warten. Alle Noten zu verschieben dauerte mehrere Sekunden, das Audio zu speichern fast eine halbe Minute. Rechnen Sie bei einem großen Arrangement also mit Pausen. Kleinere Songs könnten schneller sein, wir haben das aber nicht gemessen.\n\nWir haben die openDAW-Website gemessen, nicht die Edition Get. Ableton Live haben wir nicht gemessen."
+      "h": "29a9d368a242",
+      "t": "**Rechnen Sie mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte das Verschieben jeder Note in eine neue Tonart mehrere Sekunden und das Speichern des Audios fast eine halbe Minute.\n\nDas Diagramm zeigt ihn neben Helio, einem kostenlosen Noten-Editor, der jede dieser Aufgaben in unter einer Sekunde erledigte. Kleinere Songs können schneller wirken, aber wir haben keinen getimt.\n\nWir haben weder Ableton Live noch die Edition getimt, die Sie mit Get installieren."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -445,8 +445,8 @@
       "t": "Noch nicht testbar"
     },
     "gr:reviews/opendaw:openDAW:Development.s": {
-      "h": "aa05e71d6d24",
-      "t": "Die ersten datierten Versionshinweise zu openDAW erschienen am 30. November 2026. Davor fanden wir keine datierten Veröffentlichungen der App."
+      "h": "63a12c7d2401",
+      "t": "Wir bestätigten openDAW-Updates in sieben Monaten. Wir konnten öffentliche Updates in den anderen fünf nicht verifizieren."
     },
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
@@ -455,6 +455,22 @@
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",
       "t": "Mit beiden können Sie Audio in der Zeitleiste teilen, kürzen und verschieben."
+    },
+    "hl:opendaw[0].text": {
+      "h": "5b6b7e5efed2",
+      "t": "Die Oberfläche sieht ausgezeichnet aus, und ich bin besonders von den Instrumenten beeindruckt, besonders von der physikalischen Modellierungssynthese."
+    },
+    "hl:opendaw[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:opendaw[1].text": {
+      "h": "81ee2e0b4231",
+      "t": "Es ist eine nette Idee, obwohl ich nichts sehe, was darauf hindeutet, dass VST unterstützt wird, und ich bin nicht sicher, ob das in einer Browser-App überhaupt möglich ist. Ich bräuchte das, damit es nützlich wäre."
+    },
+    "hl:opendaw[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

@@ -25,12 +25,12 @@
       "t": "Wie schlägt sich LightCraft im Vergleich zu Lightroom?"
     },
     "rev:lightcraft:body": {
-      "h": "3a1658eb720b",
-      "t": "**Lightroom-Nutzer erkennen die Anordnung der Regler für Licht, Farbe, Effekte und Details wieder.** Die Mac-App ist noch in der Alpha-Phase. Bewahren Sie daher eine zweite Kopie von allem auf, was Sie nicht erneut aufnehmen können."
+      "h": "38aff45384d6",
+      "t": "In beiden Apps **befindet sich der Filmstreifen unter dem Foto und die Regler befinden sich rechts**. Die Mac-App ist noch in der Alpha-Phase, bewahren Sie daher eine zweite Kopie von allem auf, was Sie nicht erneut aufnehmen können."
     },
     "rev:lightcraft:result": {
-      "h": "e055f7e011de",
-      "t": "Auf dem Mac blieben die Sternebewertungen nach einem Neustart erhalten und wurden in die exportierte JPEG-Datei übernommen."
+      "h": "591a5a54cff0",
+      "t": "Auf dem Mac überstanden unsere Sternebewertungen einen Neustart und blieben im exportierten JPEG erhalten."
     },
     "rev:lightcraft:snag": {
       "h": "b69f3987a657",
@@ -93,32 +93,24 @@
       "t": "Eine neblige, violette Heidelandschaft bei Sonnenaufgang in LightCraft für Mac, darunter Miniaturansichten und rechts Regler für Licht und Farbe"
     },
     "rev:lightcraft:slides[0].alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Ein dunkles Stillleben mit Obst und Wein in LightCraft. Ein heller ovaler Bereich wandert vom Glas und angeschnittenen Apfel zu den Trauben und zurück."
-    },
-    "rev:lightcraft:slides[0].clip.alt": {
-      "h": "2b9bfa61bf7e",
-      "t": "Ein dunkles Stillleben mit Obst und Wein in LightCraft. Ein heller ovaler Bereich wandert vom Glas und angeschnittenen Apfel zu den Trauben und zurück."
+      "h": "413757304d04",
+      "t": "Eine neblige violette Heide bei Sonnenaufgang in LightCraft für Mac, mit Miniaturansichten unten und Reglern für Licht und Farbe rechts"
     },
     "rev:lightcraft:slides[1].alt": {
-      "h": "74cc23636793",
-      "t": "Zwei nebeneinander angezeigte Fotos einer Heidelandschaft bei Sonnenaufgang in LightCraft, mit Sternen unter jedem Bild"
+      "h": "2b9bfa61bf7e",
+      "t": "Ein dunkles Stillleben mit Obst und Wein in LightCraft. Ein helles Oval bewegt sich vom Glas und geschnittenen Apfel zu den Trauben und dann zurück."
     },
     "rev:lightcraft:slides[2].alt": {
-      "h": "bc8fb765869e",
-      "t": "Ein weißer Leuchtturm, ein Holzhaus und ein windgepeitschter Baum am Meer in LightCraft. Ein Verlauf bewegt sich das Foto hinunter und verdunkelt es vom Himmel bis zum Zaun, dann wandert er wieder nach oben."
-    },
-    "rev:lightcraft:slides[2].clip.alt": {
-      "h": "bc8fb765869e",
-      "t": "Ein weißer Leuchtturm, ein Holzhaus und ein windgepeitschter Baum am Meer in LightCraft. Ein Verlauf bewegt sich das Foto hinunter und verdunkelt es vom Himmel bis zum Zaun, dann wandert er wieder nach oben."
+      "h": "74cc23636793",
+      "t": "Zwei Sonnenaufgangs-Fotos einer Heide Seite an Seite in LightCraft, mit Sternen darunter"
     },
     "rev:lightcraft:slides[3].alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft mit dem integrierten Beispielfoto LC01347 einer Landschaft. Wenn du den Regler Exposure von 0.00 auf +2.34 ziehst, wird das Bild heller und das Histogramm verschiebt sich nach rechts. Ein Doppelklick auf den Regler setzt Exposure wieder auf 0.00."
+      "h": "bc8fb765869e",
+      "t": "Ein weißer Leuchtturm, ein Holzhaus und ein vom Wind zerzauster Baum am Meer in LightCraft. Ein Verlauf bewegt sich über das Foto nach unten und dunkelt es vom Himmel bis zum Zaun ab, dann wieder nach oben."
     },
     "rev:lightcraft:slides[3].clip.alt": {
-      "h": "e0cd53414bd6",
-      "t": "LightCraft mit dem integrierten Beispielfoto LC01347 einer Landschaft. Wenn du den Regler Exposure von 0.00 auf +2.34 ziehst, wird das Bild heller und das Histogramm verschiebt sich nach rechts. Ein Doppelklick auf den Regler setzt Exposure wieder auf 0.00."
+      "h": "bc8fb765869e",
+      "t": "Ein weißer Leuchtturm, ein Holzhaus und ein vom Wind zerzauster Baum am Meer in LightCraft. Ein Verlauf bewegt sich über das Foto nach unten und dunkelt es vom Himmel bis zum Zaun ab, dann wieder nach oben."
     },
     "rev:lightcraft:clip.alt": {
       "h": "4b54470b166b",
@@ -257,8 +249,8 @@
       "t": "Kannst du in LightCraft einen Teil eines Fotos bearbeiten?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "16a6c6ea181d",
-      "t": "**Ein Verlauf eignet sich gut für den Himmel.** Die rote Überlagerung zeigt, wo der Effekt ausblendet, bevor er den Boden erreicht.\n\n**Prüfen Sie automatische Masken, bevor Sie sie anwenden.** Als wir den Himmel über einem See auswählten, bezog die Web-App von LightCraft einen Teil der Berge mit ein.\n\nLightroom kann die Haare oder Haut einer einzelnen Person auswählen. In LightCraft müssten Sie diese Bereiche von Hand übermalen. Bei einer ganzen Fotoserie kostet das Zeit."
+      "h": "6f40c79f151a",
+      "t": "**Sie können den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf verblasst.\n\nPrüfen Sie automatische Masken, bevor Sie sie anwenden. Die Web-App von LightCraft bezog einen Teil der Berge ein, als wir den Himmel über einem See auswählten.\n\nLightroom kann Haare oder Haut einer Person auswählen. In LightCraft würden Sie diese Bereiche von Hand überpinseln, was bei einer ganzen Aufnahmeserie Zeit kostet."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -707,6 +699,30 @@
     "rev:lightcraft:note:edit-on-a-phone": {
       "h": "1d0009be8ba5",
       "t": "Lightroom bietet Apps für iPhone, iPad und Android. LightCraft ist für Computer gedacht."
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "Europäische Weltraumorganisation, NASA und J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "Ein dunkles Stillleben mit Obst und Wein in LightCraft. Ein helles Oval bewegt sich vom Glas und geschnittenen Apfel zu den Trauben und dann zurück."
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft mit seiner integrierten LC01347-Beispiellandschaft geöffnet. Das Ziehen des Exposure-Reglers von 0.00 auf +2.34 hellt das Bild auf und verschiebt das Histogramm nach rechts, dann setzt ein Doppelklick auf den Regler Exposure auf 0.00 zurück."
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft mit seiner integrierten LC01347-Beispiellandschaft geöffnet. Das Ziehen des Exposure-Reglers von 0.00 auf +2.34 hellt das Bild auf und verschiebt das Histogramm nach rechts, dann setzt ein Doppelklick auf den Regler Exposure auf 0.00 zurück."
     }
   }
 }

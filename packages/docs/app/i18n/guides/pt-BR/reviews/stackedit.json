@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**As imagens salvas junto com um arquivo Markdown não são incluídas**, então confira uma página com imagens antes de compartilhá-la."
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "StackEdit com anotações em Markdown à esquerda e a página formatada à direita. Os dois lados rolam até uma lista de verificação, onde um item recebe mais texto e uma marca de seleção. Depois, as alterações são desfeitas e a página volta para o início."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "O StackEdit é bom para páginas com imagens e diagramas?"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Diagramas Mermaid podem aparecer como código, como aconteceu com os quatro em um dos nossos arquivos. Confira a visualização de leitura antes de compartilhar uma página. Se você mantém imagens junto com seus textos, o Typora é mais adequado."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Se você guarda imagens junto com seus textos, o Typora é mais adequado."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "O menu lista Google Drive, Dropbox, GitHub e GitLab. Alguns usuários relataram que o Google bloqueou o acesso ao Drive, então abra uma nota curta no destino antes de mover mais trabalho."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Abra uma nota curta no destino antes de transferir mais conteúdo."
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "Minhas anotações estarão seguras no StackEdit?"
@@ -225,10 +213,6 @@
       "t": "**Um backup só ajuda se contiver o documento inteiro.** O código público do StackEdit define um limite de 250,000 caracteres. Confira se o último parágrafo corresponde ao original antes de substituí-lo."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "O StackEdit mantém as notas no navegador em que você as escreveu. Salve uma cópia em Markdown em outro lugar antes de limpar os dados do navegador ou trocar de computador."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
       "t": "O StackEdit mantém as notas no navegador em que você as escreveu. Salve uma cópia em Markdown em outro lugar antes de limpar os dados do navegador ou trocar de computador."
     },
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "Como configurar um projeto no Zettlr"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Não avaliamos a velocidade desses apps. Em um teste com um texto quase do tamanho máximo aceito pelo StackEdit, não conseguimos cronometrar todas as tarefas de forma justa."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "O Typora publicou a versão 1.13 em abril de 2026 e a 1.14 em julho, mas a lista deixa algumas atualizações sem data."
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Sem registro público"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "Não avaliamos a velocidade desses apps. Em um teste com um texto quase do tamanho máximo aceito pelo StackEdit, não conseguimos cronometrar todas as tarefas de forma justa."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

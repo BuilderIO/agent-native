@@ -449,8 +449,8 @@
       "t": "Hacker News，2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "為什麼 Apple Notes 桌面版會這樣？如果使用表格，最後幾列就會開始逐漸消失。每則筆記裡的每個表格都會發生這個問題。這個問題至少已經存在 4 年了。"
+      "h": "5bab58661b09",
+      "t": "如果你使用表格，最後幾列會開始淡出。每份筆記中的每個表格都會發生。"
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "兩者都支援標題、粗體文字和清單。Memos 除了 Markdown，也提供格式工具列和快捷鍵。"
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "這是我第一款投入全部心力、似乎把時間當作一等特色的筆記應用程式"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "這就像個人 Twitter，對於快速筆記和想法來說很可愛。"
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, March 2025"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "我在我的 Tailnet 上自行託管 https://usememos.com/ 過去 6 個月了，一直運作得很好，沒有問題"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy, September 2026"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "我上次試 usememos 時，搞不清楚怎麼匯出筆記，這讓我感覺很不好"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, August 2025"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "最近發現，我的 memos 實例上的其他使用者無法編輯我分享給他們的筆記。他們甚至無法勾選清單中的核取方塊"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "Fonctionnement des espaces de travail AFFiNE"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Les versions datées que nous avons trouvées couvrent la bibliothèque de dessins et le service payant d'Excalidraw, ne laissant aucune trace datée de l'application Web gratuite."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Aucune sortie datée"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "Nous avons utilisé les propres tableaux de tldraw pour tester Excalidraw et nous n'avons pas évalué tldraw dessus."
@@ -697,12 +689,12 @@
       "t": "Non testé"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "Les notes de version que nous avons trouvées couvrent les outils destinés aux développeurs, ils ne peuvent donc pas nous dire quand l'application Web tldraw a changé."
+      "h": "57d1decf663c",
+      "t": "Nous avons confirmé des mises à jour de l’application web de tldraw dans huit mois. Nous n’avons pas pu vérifier quand les changements ont atteint le site dans les quatre autres."
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Aucune sortie datée"
+      "h": "5f1009f86533",
+      "t": "Aucun enregistrement public"
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
       "h": "e12a24e15c53",

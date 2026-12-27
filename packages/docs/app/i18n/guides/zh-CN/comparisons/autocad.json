@@ -597,8 +597,8 @@
       "t": "LibreCAD 中的该部分现在标注为 47，台阶原本方正的两侧变成了斜边"
     },
     "cmp:autocad:gridIntro": {
-      "h": "3fbfa3b97d67",
-      "t": "请先检查文件格式。**Agent-Native 中的 CADCraft 无法打开 DWG 或加载链接图纸。**DWG、链接表格和链接图纸的评分包含桌面应用。QCAD Community 在五项需要 QCAD Professional 的工具上获得一半分数，涉及 DWG 文件、沿路径复制、标注样式、图纸视口和链接图纸。这些项目会将每款应用与 AutoCAD 的专业工具进行比较。对于简单的 2D 平面图，请优先关注图层、块、捕捉和 DXF。"
+      "h": "2dfdc9226930",
+      "t": "**Agent-Native 中的 CADCraft 无法打开 DWG 或加载链接图稿。** 它在 DWG、链接表和链接图稿上的得分包括单独的桌面应用。\n\nQCAD Community 在五项需要 QCAD Professional 的工具上各得一半分数。那些涵盖 DWG 文件、沿路径复制、标注样式、图纸视口和链接图稿。\n\n简单的 2D 平面图从图层、块、捕捉和 DXF 开始。"
     },
     "cmp:autocad:takeaway": {
       "h": "1815748794c2",
@@ -769,8 +769,8 @@
       "t": "2026 年 12 月 26 日，我们在一台配备 16 个虚拟 CPU 和 NVIDIA L4 的 Ubuntu 24.04 云计算机上，对每项任务各运行了三次。我们根据开发者公开的代码构建了 LibreCAD 2.2.1.7 和 QCAD Community 3.33.1。两者都使用 Qt 5.15.13。我们使用了同一份 28.8 MB DXF 文件，其中有 300,000 个对象，分布在六个图层上。打开计时从开始到整张图纸显示完成，包括 LibreCAD 额外执行的 Zoom Auto 命令。我们将四次适配图纸的等待时间相加，期间从近景逐步缩小。移动操作的计时包括全选、选择 Move、输入起点和终点并确认所需的等待时间，也包括打开 LibreCAD 菜单。我们将所有内容向右移动 420 个单位、向上移动 297 个单位。每条命令执行后，我们记录最后一次可见变化的时间。我们在同一台 Linux 机器上的 Chrome for Testing 159.0.8154.112 中运行 CADCraft 0.21.0。QCAD 和 CADCraft 在打开时显示了整张图纸。三轮测试结果全部计入。这项测试只衡量一张大图纸。"
     },
     "cmp:autocad:add[0].gn[CADCraft]": {
-      "h": "73c6e2130f71",
-      "t": "CADCraft 在这里获得 B，在其单独页面上获得 A。我们在 Linux 上通过 Chrome for Testing 测试 CADCraft，并与 LibreCAD 和 QCAD Community 对比。我们在 Mac 上将它与 AutoCAD 对比，因此这两个等级无法直接比较。"
+      "h": "73c2e9361c51",
+      "t": "CADCraft 在 Linux 上与 LibreCAD 和 QCAD Community 对比得到了 B 级。它在与 AutoCAD 的单独 Mac 测试中得到了 A 级。两个评级不可比较。"
     },
     "cmp:autocad:qa[0][0]": {
       "h": "1f17388fe4d1",

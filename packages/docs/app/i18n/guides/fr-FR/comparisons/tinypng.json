@@ -545,8 +545,8 @@
       "t": "C’est le traitement PNG qui détermine cette note. Sans lui, Squoosh aurait un C. Nous avons chronométré squoosh.app, et non la copie légèrement modifiée installée par Get."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "C’est le traitement PNG qui détermine cette note. Sans lui, MAZANOKE aurait un A et sa note Global serait C au lieu de D."
+      "h": "22f0789b797e",
+      "t": "La tâche PNG décide de cette note. Sans elle, MAZANOKE obtiendrait un A."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "Sans objet"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "Nous avons trouvé cinq témoignages récents de première main, ce qui est insuffisant pour attribuer une note."
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d’avis"
     }
   }
 }

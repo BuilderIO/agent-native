@@ -5,8 +5,8 @@
       "t": "PostHog 评测：它能取代 Amplitude 吗？"
     },
     "rev:posthog:edition": {
-      "h": "5c8213bc34a7",
-      "t": "评测日期：2026年12月 · PostHog Cloud · 文档和用户反馈"
+      "h": "12e67aa229a8",
+      "t": "2026 年 12 月评测 · PostHog Cloud · 文档、用户报告与自托管速度测试"
     },
     "rev:posthog:choice": {
       "h": "116a38119d08",
@@ -165,8 +165,8 @@
       "t": " 仅在 Growth 和 Enterprise 套餐中提供结果图表。迁移测试前，请确认您能看到哪些结果。"
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "46f3f42f759a",
-      "t": "下方图片是 PostHog 自带的结果页面，使用本地运行的虚构示例数据：原版结账流程的转化率为 25.00%，单步结账变体为 32.95%，快捷结账变体为 29.55%。这些数字仅用于展示页面，并非真实购物者的数据。"
+      "h": "a42be145a714",
+      "t": "图片显示的是 PostHog 自身的结果界面，在本地使用虚构的样本数据运行：原始结账转化率为 25.00%，一步式变体为 32.95%，快捷变体为 29.55%。数据仅用于说明界面，并非真实购物者数据。"
     },
     "rev:posthog:story:experiments.b[3].img[0].alt": {
       "h": "63c43b2b368f",
@@ -428,22 +428,6 @@
       "h": "a1854e1350e4",
       "t": "我们还没有测试这些工具之间迁移历史事件、图表和设置的效果。"
     },
-    "gr:reviews/posthog:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "我们在 Linux 上测试了 PostHog 和 Umami 的速度。只有两项任务耗时足够长，可以纳入统计。评定速度等级需要三项任务。"
-    },
-    "gr:reviews/posthog:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
-    },
-    "gr:reviews/posthog:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "我们在 Linux 上测试了 PostHog 和 Umami 的速度。只有两项任务耗时足够长，可以纳入统计。评定速度等级需要三项任务。"
-    },
-    "gr:reviews/posthog:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude 和 PostHog 都可以按时间绘制事件发生频率，并按某个属性拆分数据。Amplitude 的免费方案最多可保存十个图表。"
@@ -483,6 +467,42 @@
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
       "t": "两者都会打开某位用户的页面并列出其事件。Amplitude 按会话分组，最新的排在最前面。PostHog 还支持搜索和筛选。"
+    },
+    "rev:posthog:perf": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami 更早显示了页面计数，但我们等了约 91 秒才看到它的注册漏斗。** PostHog 在 1.2 秒内重新打开了同一漏斗。如果你经常查看人们在注册时的流失位置，这一点很重要。\n\nPostHog 复用了已保存的结果。Umami 则重新计算了漏斗。我们对包含 78,750 次虚构页面浏览的自托管版本计时。我们无法对 Amplitude 计时，因为我们没有账户访问权限。"
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "我可以向它提产品问题，让它切分数据等，它在筛选事件、做分析、构建仪表板等方面做得非常好。"
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "我喜欢 PostHog（而且在我们几乎所有网页资产/产品中使用它），但对大多数用途来说它过剩了，尤其是小型和个人项目/网站/应用。"
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "简单的查询可能要花十几秒左右。另外，我似乎失去了大量非机器人流量的屏幕录制。"
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "我最近不得不关闭我应用上的 posthog，它收集了太多不需要的信息，导致我的应用慢到无法使用。"
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
     }
   }
 }

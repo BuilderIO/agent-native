@@ -89,24 +89,12 @@
       "t": "MailCraft 收件箱：功能区完全展开，文件夹在左侧，邮件在右侧"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft 日历中一周的虚构会议安排"
+      "h": "fbf4ec8f5918",
+      "t": "正在滚动的 MailCraft 0.17.1 内置演示收件箱。录像已加速并显示指针。"
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 内置演示收件箱的滚动录屏。视频已加速，并显示了鼠标指针。"
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "内置演示收件箱，并非真实邮箱。"
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 内置演示收件箱的滚动录屏。视频已加速，并显示了鼠标指针。"
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "内置演示收件箱，并非真实邮箱。"
+      "h": "574a3d03d394",
+      "t": "MailCraft 日历中一周的虚构会议"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "应用在发送更新或取消通知前会先询问您。我们尚未测试此功能，请先与一位同事测试发送一封邀请。"
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "如果您使用个人 Outlook.com 帐户，请继续使用 Outlook。您可能收不到邀请、回复和取消通知。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "在 Linux 上，请通过浏览器使用 Outlook。非官方 Linux 应用封装了网页版。MailCraft 有自己的 Linux 应用。"
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "内置演示收件箱，不是真实邮箱。"
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "正在滚动的 MailCraft 0.17.1 内置演示收件箱。录像已加速并显示指针。"
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "内置演示收件箱，不是真实邮箱。"
     }
   }
 }

@@ -25,8 +25,8 @@
       "t": "**OpenClaw peut conserver le résultat à côté de la conversation.** Dans son exemple de factures, vous pouvez comparer la liste de clients et le graphique à votre demande."
     },
     "rev:openclaw:result": {
-      "h": "cbd7d2fbab1b",
-      "t": "Manus affiche une vidéo terminée à côté des fichiers créés. Pour les présentations et les sites web, il propose aussi un éditeur pour que vous puissiez apporter vous-même des modifications."
+      "h": "b627a4f45cfa",
+      "t": "Manus conserve aussi les fichiers terminés à côté de la tâche et vous donne un éditeur pour modifier vous-même les diapositives et les sites web."
     },
     "rev:openclaw:snag": {
       "h": "e666a1007ce8",
@@ -45,8 +45,8 @@
       "t": "**Choisissez la version complète d’OpenClaw si vous souhaitez gérer vous-même les tâches récurrentes.** Essayez une routine et vérifiez la facture avant d’en ajouter d’autres.\n\n**Restez sur Manus si vous avez besoin que le travail continue pendant que votre ordinateur portable est en veille** et que vous n’avez pas d’autre ordinateur allumé. Manus les exécute dans le cloud."
     },
     "rev:openclaw:feedback": {
-      "h": "c82eea3608d0",
-      "t": "Le tableau des fonctionnalités s’appuie sur la documentation des deux éditeurs et sur les paramètres publics de la version d’OpenClaw proposée dans Agent-Native. Les conversations sur les factures et les voyages sont des exemples d’OpenClaw. Les images de Manus proviennent de ses guides et de son blog."
+      "h": "39d7f9a65e2e",
+      "t": "Le tableau des fonctionnalités s’appuie sur la documentation des deux éditeurs et sur les paramètres publics de la version Agent-Native d’OpenClaw. Les discussions sur la facture et le voyage sont des exemples d’OpenClaw. Les images de Manus proviennent de ses guides."
     },
     "rev:openclaw:activity": {
       "h": "3f78e3363905",
@@ -101,8 +101,8 @@
       "t": "OpenClaw obtient la moitié des points pour les horaires et les applications de chat, car l’édition que nous proposons désactive ces deux fonctionnalités."
     },
     "rev:openclaw:method[1][0]": {
-      "h": "0aa2e3a8e15e",
-      "t": "9to5Mac a annoncé le lancement de l’application de bureau Manus le 17 mars 2026. Homebrew recense des mises à jour de mai à novembre. Nous n’avons pas pu vérifier les quatre autres mois, donc nous n’avons pas attribué de note à Développement."
+      "h": "dff7fb960afc",
+      "t": "Le blog de Manus et Homebrew montrent des mises à jour dans au moins 11 des 12 mois. Nous n’avons pas pu confirmer que la mise à jour de janvier est parvenue à tout le monde."
     },
     "rev:openclaw:method[2][0]": {
       "h": "650742775936",
@@ -452,14 +452,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/openclaw:Manus:Development.s": {
-      "h": "76616b6aff40",
-      "t": "9to5Mac a annoncé le lancement de l’application de bureau en mars et Homebrew recense des mises à jour de mai à novembre. Nous n’avons pas pu vérifier les quatre autres mois."
-    },
-    "gr:reviews/openclaw:Manus:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune trace publique"
-    },
     "gr:reviews/openclaw:Manus:Performance.s": {
       "h": "0c259b1045f5",
       "t": "Manus fonctionne dans le cloud, tandis qu’OpenClaw tourne sur un ordinateur de votre choix avec un modèle que vous fournissez. Le temps mesuré dépendrait donc de l’ordinateur et du modèle, pas de l’application."
@@ -663,6 +655,46 @@
     "rev:openclaw:note:other-models": {
       "h": "2425a6749981",
       "t": "Dans Manus, vous ajoutez votre propre clé de développeur, une fonctionnalité en bêta. Dans OpenClaw, vous choisissez vous-même le modèle."
+    },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "Il publiait un itinéraire quotidien pour tout le monde dans notre groupe WhatsApp et gérait tout le « travail de routine » que je déteste faire en tant que personne qui réserve le voyage du « groupe d’amis »."
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "4566d9f1579d",
+      "t": "J’utilise le bot OpenClaw depuis environ un mois maintenant, et j’en suis plutôt satisfait."
+    },
+    "hl:openclaw[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, mars 2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "Principalement, c’est juste mon LLM principal au quotidien, auquel j’accède via WhatsApp, mais au lieu que la mémoire soit verrouillée chez un fournisseur précis, elle est stockée dans un contrôle de version que je peux lire et modifier."
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "8acc02fc683e",
+      "t": "Parfois, la lutte contre le modèle est épuisante dans OpenClaw. Le modèle principal que vous choisissez est un équilibre entre intelligence et coût. Un bon équilibre la plupart du temps, jusqu’à ce que ça ne le soit plus."
+    },
+    "hl:openclaw[3].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, mars 2026"
+    },
+    "hl:openclaw[4].text": {
+      "h": "e619becf9268",
+      "t": "eh bien, je veux toujours l’utiliser, mais le premier jour où j’ai essayé OpenClaw + Opus, cela m’a coûté environ 500$..."
+    },
+    "hl:openclaw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

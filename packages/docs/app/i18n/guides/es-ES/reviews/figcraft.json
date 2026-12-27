@@ -260,10 +260,6 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft puede reorganizar una cuadrícula al cambiar el tamaño de la página.** Con el ajuste de texto activado, los dos primeros viajes pasan debajo del título cuando el diseño cambia de cuatro columnas a dos."
     },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Lo probamos en una página creada en FigCraft. Si va a traer un diseño de Figma, revíselo en cada ancho que tenga previsto usar."
-    },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
       "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viajes. La página se estrecha y las tarjetas se reorganizan en menos columnas; después, la página vuelve a ensancharse."

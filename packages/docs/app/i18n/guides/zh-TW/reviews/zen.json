@@ -445,8 +445,8 @@
       "t": "Hacker News，2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "58dbb925b9b4",
-      "t": "Zen 有提供匯入功能的說明。我們沒有親自試用。"
+      "h": "7dba15ca39bf",
+      "t": "Zen 有文件說明匯入。我們沒有試。Arc：這是關於離開 Arc，所以不適用於 Arc 本身。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Zen 也將這項功能稱為 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "57e2160928bf",
-      "t": "我們檢視的版本無法播放受保護的影片。Zen 表示 1.28b 已修正這個問題，但我們尚未測試。Arc 是否有此問題尚未確認。"
+      "h": "c3004e830f1c",
+      "t": "在我們評測的版本中，受保護的影片無法播放。Zen 表示 1.28b 已修復；我們尚未測試。Arc 是否能播放受保護影片，我們能讀的頁面上沒有說明，而且 Arc 已無法試用。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -583,6 +583,46 @@
     "gr:reviews/zen:Zen:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "hl:zen[0].text": {
+      "h": "8d4bd6b2db00",
+      "t": "可以高度推薦它作為 Arc 的近乎直接取代品，儘管建於 Firefox 之上。"
+    },
+    "hl:zen[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[1].text": {
+      "h": "88ff53101eea",
+      "t": "在我較舊的機器上運作得好到驚人（出乎意料）。一開始我對那些 mods 都很不以為然，但現在試過一些之後我上癮了。"
+    },
+    "hl:zen[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zen[2].text": {
+      "h": "b80b16b55b99",
+      "t": "…我轉用 Zen，對我需要的功能來說幾乎完整，之後就沒有回頭了。"
+    },
+    "hl:zen[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[3].text": {
+      "h": "9dec1045ba05",
+      "t": "我真的想喜歡 zen，但它不時會吃光我的 RAM。"
+    },
+    "hl:zen[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zen[4].text": {
+      "h": "fd93f86a5926",
+      "t": "Zen 的 UI 真的很棒，有很多 QOL 功能，但不幸的是有些問題：它不用硬體解碼，在 fedora 上也缺少 codec 支援（一般的 firefox 卻能取得），這讓某些網站卡到爆。"
+    },
+    "hl:zen[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
     }
   }
 }

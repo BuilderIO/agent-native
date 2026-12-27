@@ -431,6 +431,10 @@
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "圆柱体上的石墙，以及旁边图中的平面预览，Stones across 设为 11，Surface grain 设为 0.55，Gap width 设为 2.50"
     }
   }
 }

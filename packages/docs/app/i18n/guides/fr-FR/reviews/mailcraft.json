@@ -89,24 +89,12 @@
       "t": "Boîte de réception MailCraft avec le ruban complet ouvert, les dossiers à gauche et un message à droite"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Une semaine de réunions fictives dans le calendrier MailCraft"
+      "h": "fbf4ec8f5918",
+      "t": "La boîte de réception de démo intégrée de MailCraft 0.17.1 en défilement. L’enregistrement est accéléré et montre un pointeur."
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "Défilement de la boîte de réception de démonstration intégrée à MailCraft 0.17.1. L’enregistrement est accéléré et affiche un pointeur."
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "La boîte de réception de démonstration intégrée, et non une véritable boîte mail."
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "Défilement de la boîte de réception de démonstration intégrée à MailCraft 0.17.1. L’enregistrement est accéléré et affiche un pointeur."
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "La boîte de réception de démonstration intégrée, et non une véritable boîte mail."
+      "h": "574a3d03d394",
+      "t": "Une semaine de réunions inventées dans le calendrier de MailCraft"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "L’application demande confirmation avant d’envoyer des mises à jour ou des annulations. Nous n’avons pas essayé cette fonction : testez d’abord avec une invitation à un collègue."
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "Pour un compte Outlook.com personnel, continuez à utiliser Outlook. Les invitations, les réponses et les annulations risquent de ne jamais arriver."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "Sous Linux, utilisez Outlook dans un navigateur. L’application Linux non officielle encapsule la version Web. MailCraft propose sa propre application Linux."
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "La boîte de réception de démo intégrée, pas une vraie boîte aux lettres."
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "La boîte de réception de démo intégrée de MailCraft 0.17.1 en défilement. L’enregistrement est accéléré et montre un pointeur."
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "La boîte de réception de démo intégrée, pas une vraie boîte aux lettres."
     }
   }
 }

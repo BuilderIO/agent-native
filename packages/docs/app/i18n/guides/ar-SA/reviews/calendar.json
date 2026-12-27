@@ -21,8 +21,8 @@
       "t": "كيف يبدو Agent-Native Calendar؟"
     },
     "rev:calendar:body": {
-      "h": "b7761728b8b2",
-      "t": "تستخدم الشبكة الأسبوعية كتلًا ملوّنة تشبه إلى حد كبير Google Calendar. **وتأتي الأوقات المقترحة أسفلها من Focus Blocks**، وهو تعديل اختياري."
+      "h": "95b64ff10023",
+      "t": "يستخدم الشبكة الأسبوعية كتلا ملونة كثيرا مثل Google Calendar. **لوحة التداخل أسفلها تأتي من Conflict Preview، والأوقات المقترحة في الأعلى تأتي من Focus Blocks**، وكلاهما إضافات اختيارية."
     },
     "rev:calendar:result": {
       "h": "173ce84fffb8",
@@ -277,16 +277,16 @@
       "t": "لم يُقيَّم"
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "لم نقس أوقات استخدام هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يتطلب الاختبار العادل منع اتصال الإنترنت من التأثير في النتيجة."
+      "h": "ae8725e99c92",
+      "t": "جهّزنا اختبارا بـ 5,000 حدث مختلق للتطبيقين، لكنه توقف في Google Calendar قبل أن نتمكن من قياس المهمة الأولى. لذا ليس لدينا أوقات للمقارنة بعد."
     },
     "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبَر"
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "لم نتحقق من 10 آراء مباشرة المطلوبة لتقييم آراء المستخدمين عن Agent-Native Calendar."
+      "h": "0e5dbb37b3a8",
+      "t": "لم نجد تقارير مباشرة حديثة حول Agent-Native Calendar من أشخاص خارج فريق Agent-Native. تحتاج الدرجة 10."
     },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -309,8 +309,8 @@
       "t": "لا يوجد سجل علني"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "لم نقِس مدة استخدام هذه التطبيقات بعد. يعمل Google Calendar مع خوادم Google، لذا يتطلب الاختبار العادل منع اتصال الإنترنت من التأثير في النتيجة."
+      "h": "ae8725e99c92",
+      "t": "جهّزنا اختبارا بـ 5,000 حدث مختلق للتطبيقين، لكنه توقف في Google Calendar قبل أن نتمكن من قياس المهمة الأولى. لذا ليس لدينا أوقات للمقارنة بعد."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -409,8 +409,8 @@
       "t": "هل يمكنني إضافة أداة غير موجودة إلى Agent-Native Calendar؟"
     },
     "rev:calendar:qa[6][1]": {
-      "h": "712b6520eec6",
-      "t": "**تعديلات Conflict Preview وFocus Blocks وMeeting Briefs جاهزة للاستخدام.** ترصد الأحداث المتداخلة وتقترح أوقاتًا بديلة، وتقترح فترات تركيز متاحة من 60 إلى 120 دقيقة كمسودات، وتُعدّ ملخصات اجتماعات خاصة، لكننا لم نختبرها فعليًا."
+      "h": "ba2eb441959f",
+      "t": "**Conflict Preview وFocus Blocks وPre-Meeting Briefs جاهزة للاستخدام كإضافات.** هي تنبّه إلى الأحداث المتداخلة بأوقات بديلة، وتقترح فجوات تركيز مفتوحة من 60 إلى 120 دقيقة كمسودات، وتجهّز موجزات اجتماعات خاصة، وإن كنا لم نختبرها حيا."
     },
     "rev:calendar:qa[6][2]": {
       "h": "545a1701f224",

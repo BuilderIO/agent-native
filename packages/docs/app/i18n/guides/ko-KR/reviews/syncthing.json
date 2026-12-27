@@ -555,6 +555,46 @@
     "rev:syncthing:note:straight-across-your-home-or-office-network": {
       "h": "9e2ed45cedcc",
       "t": "Dropbox: Dropbox가 권장하는 Mac 버전에서는 지원하지 않습니다. Syncthing: 컴퓨터끼리 직접 동기화합니다."
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "제가 쓰는 방식에서는 Dropbox를 쓰던 방식의 1:1 대체품입니다. 여러 머신에 걸쳐 지속적으로 동기화되는 파일 디렉터리와 정기적인 스냅샷 백업을 받는 내구성 있는 중앙 복사본이 있습니다."
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "실제로 Dropbox에서 Syncthing으로 옮겼는데, Dropbox가 데스크톱 기기들 사이에서도 가끔 허위 충돌을 만들곤 해서 Syncthing이 더 안정적이라고 생각했습니다."
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "Syncthing을 정말 좋아합니다. 제 작업을 서버에 백업하려고 1년 넘게 쓰고 있는데 문제가 한 번도 없었습니다. 제 바보 같은 iPad에서 실행하려고 했을 때를 제외하고는요"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "iCloud Drive보다 SyncThing에서 동기화 충돌이 훨씬 더 많이 발생합니다."
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "Syncthing 설정을 잘못해서 한참 전에 FFVI와 Symphony of the Night 세이브 파일을 잃었고 아직 정신적으로 회복하지 못했습니다"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

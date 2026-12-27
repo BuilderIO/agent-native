@@ -149,12 +149,12 @@
       "t": "可匯出 PNG 和 SVG，也能選擇將繪圖資料一併放入 PNG。"
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "421cf21e99da",
-      "t": "可開啟 Miro 的 .mmd 流程圖"
+      "h": "b79c23205215",
+      "t": "10 個中有 10 個已開啟"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
-      "h": "8f7f4b04a23e",
-      "t": "Miro 會將 Mermaid 圖表匯出為 .mmd 檔案。將其中的文字貼到 Excalidraw 的 Mermaid 工具，再點選 Insert，就會產生可編輯的方框和箭頭。我們測試的 10 個公開 .mmd 流程圖都能這樣開啟。這只能開啟流程圖，仍無法匯入一般 Miro 看板。"
+      "h": "1c9738839365",
+      "t": "將文字貼到 Excalidraw 的 Mermaid 工具中，就能得到可編輯的方框和箭頭。我們使用的是 Miro 匯出格式的已發佈檔案，沒有測試回程。"
     },
     "rev:excalidraw:compat.table.row[2].c[0]": {
       "h": "91d046eb5129",
@@ -492,14 +492,6 @@
       "h": "955d4c03e755",
       "t": "適合已經使用 Figma 的團隊"
     },
-    "gr:reviews/excalidraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我們找到的有日期版本涵蓋 Excalidraw 的繪圖程式庫和付費服務，沒有找到免費網頁應用程式的有日期紀錄。"
-    },
-    "gr:reviews/excalidraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有有日期的版本"
-    },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "我們尚未測試這項功能。您需要 Miro 帳號。"
@@ -523,6 +515,50 @@
     "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "rev:excalidraw:compat.table.takeaway": {
+      "h": "fb2f8212d43b",
+      "t": "評級僅涵蓋開啟 Mermaid 流程圖。你可以從 Miro 帶入一張流程圖，但無法匯入整個看板。"
+    },
+    "hl:excalidraw[0].text": {
+      "h": "06b62cede5f7",
+      "t": "我能和同儕即時進行餐巾紙草圖式的繪圖會議…"
+    },
+    "hl:excalidraw[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "不需要登入，所以我經常在遠端求職面試時使用它。"
+    },
+    "hl:excalidraw[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[2].text": {
+      "h": "17507e468d6e",
+      "t": "我常在不同的數位白板之間切換，而且常發現 Excalidraw 是我快速的首選。"
+    },
+    "hl:excalidraw[2].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "hl:excalidraw[3].text": {
+      "h": "9e1a29021a2f",
+      "t": "是啊，我用過一段時間 Excalidraw，但手繪風格的新鮮感消退後，它其實只是一個很基本的繪圖程式。"
+    },
+    "hl:excalidraw[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:excalidraw[4].text": {
+      "h": "9eb09db14953",
+      "t": "如果 Excalidraw 能讓管理多個場景更容易，那就太好了。"
+    },
+    "hl:excalidraw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

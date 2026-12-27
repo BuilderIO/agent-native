@@ -393,8 +393,32 @@
       "t": "يدعم Illustrator عدة لوحات رسم في ملف واحد. يعمل SVG-Edit على لوحة واحدة في كل مرة."
     },
     "rev:svgedit:note:export-artwork": {
-      "h": "f7a692a65bf5",
-      "t": "يحفظ SVG-Edit ملفات SVG ويصدّر PNG أو PDF مسطحًا. يصدّر Illustrator ملفات SVG وPDF؛ ولم نتحقق من تصدير PNG في Illustrator."
+      "h": "1abfc72d9c33",
+      "t": "كلا التطبيقين يمكنه حفظ ملفات SVG وPNG وPDF. ملف PDF في SVG-Edit صورة مسطحة."
+    },
+    "hl:svgedit[0].text": {
+      "h": "0c17bd058aec",
+      "t": "إنه مشروع أقدم لكنه يعمل جيدا جدا بالنسبة لي عندما أحتاج رسم بعض SVG (ليس كثيرا)."
+    },
+    "hl:svgedit[0].source": {
+      "h": "c867eaca3eaa",
+      "t": "Hacker News، 2015"
+    },
+    "hl:svgedit[1].text": {
+      "h": "d2928634b18a",
+      "t": "أداة ويب مفيدة جدا لرسم المتجهات."
+    },
+    "hl:svgedit[1].source": {
+      "h": "e4294e3af75c",
+      "t": "Hacker News، 2013"
+    },
+    "hl:svgedit[2].text": {
+      "h": "b5723f06a676",
+      "t": "…واجهة SVG Edit ليست سهلة الاستخدام فعلا."
+    },
+    "hl:svgedit[2].source": {
+      "h": "b790d9018dc6",
+      "t": "LightBurn Software Forum، 2023"
     }
   }
 }

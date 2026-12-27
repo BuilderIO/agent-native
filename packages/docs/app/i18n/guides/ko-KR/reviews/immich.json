@@ -177,16 +177,12 @@
       "t": "휴대폰 백업은 자동으로 진행되나요?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "0cd42807f024",
-      "t": "**네. 다만 휴대전화에서 사진을 지우기 전에 최신 사진이 모두 도착했는지 확인하세요.** 앱을 열면 선택한 앨범을 백업하고, 기본적으로 Wi-Fi를 통해 백그라운드에서도 주기적으로 백업합니다."
+      "h": "0eb8f479df67",
+      "t": "**휴대폰 자동 백업에는 전체 Immich 서버가 필요합니다.** 휴대폰은 여기서 제공하는 복사본에 연결할 수 없습니다."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "906928c7e390",
-      "t": "iPhone은 백그라운드 앱의 실행 시점을 결정하고, 일부 Android 휴대폰은 전력을 절약하려고 앱을 일시 중지해요. 여행을 다녀온 뒤 Immich를 열어 백업된 사진 수를 확인하세요."
-    },
-    "rev:immich:story:phone-backup.b[2].img[0].alt": {
-      "h": "a05ffe85b937",
-      "t": "Immich 휴대폰 화면 세 개: 사진 타임라인, 사진 한 장, 모든 사진이 백업된 백업 페이지"
+      "h": "c177a1a86002",
+      "t": "휴대폰 앱은 앱을 열 때와 백그라운드에서 주기적으로 선택한 앨범을 백업하며, 기본값은 Wi-Fi를 사용합니다. iPhone은 백그라운드 앱이 실행될 시기를 결정하고, 일부 Android 휴대폰은 전력을 절약하려고 백그라운드 앱을 일시 중단합니다."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "43a8e9055d8e",
@@ -405,18 +401,10 @@
       "t": "공개 기록 없음"
     },
     "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "두 앱에 같은 사진 라이브러리를 설정하지 못해 시간을 측정하지 않았습니다."
+      "h": "7965026c5cf9",
+      "t": "Google Photos는 라이브러리를 Google 서버에 보관하므로, 저희 측정 시간은 그 서버와 연결 상태를 부분적으로 측정하게 됩니다. 또 저희는 그 안에 맞는 사진 라이브러리가 없었습니다."
     },
     "gr:reviews/immich:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
-    "gr:reviews/immich:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "Google Photos 가져오기 테스트용으로 분리된 Immich 라이브러리를 설정하지 못했습니다."
-    },
-    "gr:reviews/immich:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
@@ -499,6 +487,54 @@
     "rev:immich:note:works-without-looking-after-a-server": {
       "h": "4e29c42f5e03",
       "t": "Immich에서는 사용자 본인이나 신뢰하는 사람이 업데이트를 설치하고 백업을 만듭니다."
+    },
+    "rev:immich:story:phone-backup.b[2].t[0]": {
+      "h": "a3cc9d421c69",
+      "t": "여행을 다녀온 뒤에는 Immich를 열고 휴대폰을 비우기 전에 최신 사진이 도착했는지 확인하세요."
+    },
+    "rev:immich:story:phone-backup.b[3].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Immich 휴대폰 화면 세 개: 사진 타임라인, 사진 한 장, 그리고 모든 사진이 백업된 백업 페이지"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "NAS에 백업하고 무료 저장 공간 15GB를 이리저리 관리하거나(더 많은 공간을 위해 Google에 비용을 지불하거나) 신경 쓰지 않아도 된다는 안심감은 놀라울 정도입니다."
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "Immich에서 발견한 가장 멋진 점 중 하나는 친구 무리에게 앨범 링크를 공유하면, 계정을 만들지 않고도 모두 그 앨범에 사진을 업로드하고 다운로드할 수 있다는 것입니다."
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "Immich 네이티브 앱이 제 사진을 문제없이 동기화하고 있습니다."
+    },
+    "hl:immich[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "네, 공유는 Immich의 큰 문제 중 하나입니다. 공유 링크를 공개적으로 사용할 수 있게 하려면 인스턴스 전체를 노출해야 하고(사용자 계정을 2FA로 보호할 방법도 없습니다), 아니면 공유하려는 사람들에게 사용자 계정을 만들어 줘야 합니다…"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos는 초기 동기화를 몇 시간 만에 마친 반면, Immich는 며칠이 걸렸습니다."
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

@@ -88,10 +88,6 @@
       "h": "e4c5037343b6",
       "t": "Kdenlive में खुली एक ट्रैवल फ़िल्म, जिसके क्लिप ऊपर बाईं ओर हैं, प्रीव्यू में एक बर्फीला फ़्योर्ड है, और टाइमलाइन पर टाइटल, फुटेज और संगीत हैं"
     },
-    "rev:kdenlive:slides[0].clip.alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive की टाइमलाइन में एक काल्पनिक फ़ेरी क्लिप पर समय के साथ दिखते कैप्शन।"
-    },
     "rev:kdenlive:slides[1].alt": {
       "h": "f0029c11d44a",
       "t": "एक काल्पनिक फ़ेरी क्लिप पर समयबद्ध कैप्शन के साथ Kdenlive टाइमलाइन।"
@@ -104,29 +100,9 @@
       "h": "ec97d2b47e80",
       "t": "दो वीडियो ट्रैक पर सूर्यास्त क्लिप और लाइटहाउस क्लिप के साथ Mac पर Kdenlive। प्लेहेड टाइमलाइन के साथ चलता है जबकि प्रीव्यू में लाइटहाउस की किरण घूमती है, रुकती है, और फिर वापस वहीं जाती है जहाँ से शुरू हुई थी।"
     },
-    "rev:kdenlive:slides[2].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "rev:kdenlive:slides[3].alt": {
       "h": "b1a9adefe3ee",
       "t": "अपने ऑडियो मिक्सर के खुले होने के साथ Kdenlive"
-    },
-    "rev:kdenlive:slides[3].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "rev:kdenlive:slides[4].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "ऑडियो मिक्सर खुला हुआ Kdenlive"
-    },
-    "rev:kdenlive:slides[4].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:kdenlive:slides[4].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "rev:kdenlive:method[0][0]": {
       "h": "f362275f2191",
@@ -344,14 +320,6 @@
       "h": "f7bcead39194",
       "t": "**केवल ऑटोसेव पर निर्भर न रहें।** हमने क्रैश रिकवरी का टेस्ट नहीं किया है। बार-बार सेव करें, और जब आप दिन का काम समाप्त करें तो प्रोजेक्ट को किसी दूसरे ड्राइव पर कॉपी कर लें।"
     },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
-      "h": "14d1b67bee89",
-      "t": "**सिर्फ़ ऑटोसेव पर निर्भर न रहें।** हमने क्रैश के बाद रिकवरी को नहीं आज़माया है।"
-    },
-    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[4].t[0]": {
-      "h": "d8f6e9b83a6f",
-      "t": "बार-बार सेव करें और दिन का काम रोकते समय प्रोजेक्ट को दूसरी ड्राइव पर कॉपी करें।"
-    },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
       "h": "20cfaaf45ce3",
       "t": "क्या Kdenlive में रंगों पर गंभीरता से काम किया जा सकता है?"
@@ -431,10 +399,6 @@
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
       "t": "Premiere Pro एक फ्रेम पर किसी व्यक्ति की आउटलाइन बना सकता है, लेकिन हमने पूरे शॉट में उन्हें ट्रैक करने का प्रयास नहीं किया है।"
-    },
-    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
-      "h": "db464b947f86",
-      "t": "Premiere Pro एक फ़्रेम में व्यक्ति की आउटलाइन बना पाया, लेकिन हमने यह नहीं आज़माया कि शॉट में चलते हुए व्यक्ति को ट्रैक कर सकता है या नहीं।"
     },
     "rev:kdenlive:qa[0][0]": {
       "h": "9b2f3f1b238b",
@@ -621,8 +585,8 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe के सार्वजनिक डेवलपर नोट्स में Premiere के नए वर्शन की सूची है, लेकिन रिलीज़ की तारीखें नहीं हैं, इसलिए हम इसके मासिक अपडेट नहीं गिन सकते।"
+      "h": "dc3402f52085",
+      "t": "हमने पाँच महीनों में Premiere Pro अपडेट की पुष्टि की: जनवरी, अप्रैल, जून, सितंबर और नवंबर 2026। हम अन्य सात की रिलीज़ तिथियाँ नहीं खोज सके।"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

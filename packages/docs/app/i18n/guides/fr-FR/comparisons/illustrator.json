@@ -409,8 +409,8 @@
       "t": "Il faut d’abord une copie SVG. **Son PDF contient une image aplatie**, dont les contours peuvent devenir flous lorsqu’on l’agrandit."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "2d46072aa6d7",
-      "t": "11 fichiers .ai sur 12 ouverts"
+      "h": "1159ea789b7e",
+      "t": "11 sur 12 ouverts dans Inkscape 1.2.2"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -421,8 +421,8 @@
       "t": "Le SVG a conservé notre modification dans Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "acbefca184ec",
-      "t": "Inkscape a ouvert les 11 fichiers contenant une copie PDF, mais a refusé un ancien fichier PostScript. Nous n’avons pas refait l’essai avec la version plus récente ni vérifié le SVG modifié dans Illustrator."
+      "h": "bdea66b2a35f",
+      "t": "Les 11 fichiers avec une copie PDF se sont tous ouverts, mais un ancien fichier PostScript non. Dans un contrôle séparé avec Inkscape 1.4.3, **seule la carte avec le dessin PDF est apparue**. Nous n’avons pas vérifié le SVG modifié dans Illustrator."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",
@@ -473,12 +473,12 @@
       "t": "**Choisissez VectorCraft pour les logos, icônes, affiches et cartes** si vous livrez des PDF ou des SVG. Il peut ouvrir de nombreux anciens fichiers .ai, mais gardez Illustrator si vos clients attendent en retour un fichier .ai modifiable ou si vous dessinez toute la journée avec une tablette.\n\nChoisissez Inkscape pour les SVG modifiables et les dessins de plusieurs pages. Utilisez SVG-Edit pour retoucher occasionnellement une couleur, une courbe ou un mot dans une icône.\n\nLe responsable de SVG-Edit cherche un repreneur, évitez donc de vous y fier pour des projets à long terme."
     },
     "cmp:illustrator:method": {
-      "h": "778bbb5325e9",
-      "t": "Illustrator est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient tous les points dans Global.\n\nNous avons ouvert chaque dessin publié dans Illustrator et l’avons exporté en SVG pour les autres applications. Quatorze des 20 étaient déjà des SVG. Sept des 20 dessins exportés avaient déjà un aspect différent lorsque nous les avons rouverts dans Illustrator. Nous n’avons pas compté les différences que la version SVG d’Illustrator affichait également. Cette règle a déterminé le résultat de deux dessins dans chaque application. Sans elle, SVG-Edit garderait son C et VectorCraft aurait 9 réussites sur 20 au lieu de 11. Deux modèles d’IA différents ont comparé les images. En cas de désaccord, un autre lecteur a tranché en utilisant le même modèle que l’un des deux premiers. Dans SVG-Edit, 15 des 20 dessins avaient l’air corrects, 14 d’entre eux ont conservé notre modification et 13 avaient aussi l’air corrects une fois rouverts dans Illustrator. Dans VectorCraft, 12 avaient l’air corrects, les 12 ont conservé notre modification et 11 avaient aussi l’air corrects une fois rouverts dans Illustrator. Nous n’avons pas pu trancher pour le douzième : il avait l’air correct dans VectorCraft, mais nos lecteurs n’étaient pas d’accord sur la copie rouverte dans Illustrator. VectorCraft a donc 19 résultats clairs. Les deux applications tournaient dans des navigateurs de bureau sur des Mac distincts, leurs polices installées étaient donc différentes ; Illustrator a rouvert les copies enregistrées sur un seul Mac. Un dessin était considéré comme réussi uniquement s’il avait l’air correct dans l’application, s’ouvrait dans Illustrator sans demande de réparation avec notre modification en place et y avait toujours l’air correct. Nous avons écarté un dessin, car il fait aussi partie d’un autre dessin de l’ensemble, ce qui en laisse 20.\n\nSous Linux, nous avons essayé d’ouvrir 12 fichiers Illustrator dans Inkscape 1.2.2. Dans la version 1.4.3, nous avons seulement vérifié si le menu Open répertoriait les fichiers .ai.\n\nNos informations sur la prise en charge des fichiers .ai par VectorCraft viennent de la documentation de ses créateurs."
+      "h": "db7686b2cde9",
+      "t": "Illustrator est la référence pour son propre format, donc nous ne l’avons pas testé séparément. Il compte pour la note maximale dans le résultat global (Overall).\n\nNous avons ouvert chaque dessin publié dans Illustrator et nous l’avons exporté en SVG pour les autres applications. Quatorze sur 20 étaient déjà des SVG. Sept des 20 dessins exportés semblaient déjà différents lorsque nous les avons rouverts dans Illustrator. Nous n’avons pas compté les différences que la propre version SVG d’Illustrator montre aussi. Cela a décidé deux dessins dans chaque application. Sans cette règle, SVG-Edit garderait son C et VectorCraft aurait 9 réussites sur 20 au lieu de 11. Deux modèles d’IA différents ont comparé les images. Lorsqu’ils étaient en désaccord, un autre lecteur a tranché, en utilisant le même modèle que l’un des deux premiers. Dans SVG-Edit, 15 des 20 dessins semblaient corrects, 14 d’entre eux ont conservé notre modification et 13 semblaient aussi corrects au retour dans Illustrator. Dans VectorCraft, 12 semblaient corrects, les 12 ont tous conservé notre modification et 11 semblaient aussi corrects au retour dans Illustrator. Nous n’avons pas pu trancher pour le douzième, qui semblait correct dans VectorCraft mais a divisé nos lecteurs sur la copie au retour dans Illustrator, donc VectorCraft a 19 résultats clairs. Les deux applications tournaient dans des navigateurs de bureau sur des Mac distincts, donc leurs polices installées différaient ; Illustrator a rouvert les copies enregistrées sur un seul Mac. Un dessin réussissait seulement s’il semblait correct dans l’application, se rouvrait dans Illustrator sans alerte de réparation avec notre modification en place et semblait toujours correct à cet endroit. Un dessin a été laissé de côté parce qu’il fait aussi partie d’un autre dessin de l’ensemble, ce qui laisse 20 dessins.\n\nLe comptage d’ouverture de 12 fichiers vient d’Inkscape 1.2.2 sous Linux. Nous avons séparément ouvert deux cartes du National Park Service dans Inkscape 1.4.3 sous Linux avec les réglages d’importation PDF par défaut, y compris “Draw missing fonts”. Nous n’avons pas essayé d’enregistrer les cartes ni de les rouvrir.\n\nCe que nous disons sur la prise en charge des fichiers .ai par VectorCraft vient de la documentation de ses créateurs."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "5b6815c5a2d4",
-      "t": "VectorCraft ouvre de nombreux fichiers .ai. Les objets avec des effets, plusieurs remplissages ou certains pinceaux sont convertis en formes simples. SVG-Edit nécessite un fichier SVG. Inkscape 1.4.3 répertoriait les fichiers Illustrator dans sa fenêtre Open, mais nous n’avons vérifié les fichiers eux-mêmes que dans une ancienne version."
+      "h": "82231da3c82e",
+      "t": "VectorCraft ouvre de nombreux fichiers .ai. Les objets avec effets, plusieurs remplissages ou certains pinceaux arrivent sous forme de formes simples. SVG-Edit a besoin d’un SVG. Inkscape 1.4.3 sous Linux a conservé les calques de la carte de Denali, mais sa police manquait et les étiquettes sont devenues des formes. Le fichier Yosemite n’avait aucun dessin PDF, donc seul l’avis d’Adobe est apparu."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,8 +501,8 @@
       "t": "Modifiez le style une fois, et tous les titres qui l’utilisent se mettent à jour. SVG-Edit met en forme chaque partie du texte séparément. Dans Inkscape, nous avons modifié deux titres ensemble en leur attribuant une classe CSS commune."
     },
     "cmp:illustrator:row:export-artwork.note": {
-      "h": "4a144ecf0158",
-      "t": "VectorCraft et SVG-Edit enregistrent les dessins aux formats SVG, PNG et PDF. Le PDF de SVG-Edit est une image aplatie. Nous n’avons pas confirmé l’export PNG dans Adobe Illustrator. Inkscape propose les trois formats. Son PDF a conservé les formes et le texte modifiables."
+      "h": "cf2e478e0cec",
+      "t": "Illustrator, VectorCraft et SVG-Edit enregistrent des fichiers SVG, PNG et PDF. Inkscape affiche les trois formats. Le PDF de SVG-Edit est une image plate, alors que celui d’Inkscape a conservé des formes et du texte modifiables."
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
       "h": "cec0c903748c",

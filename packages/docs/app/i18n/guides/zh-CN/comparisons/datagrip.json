@@ -237,8 +237,8 @@
       "t": "从 DataGrip 搬到 DBeaver 有多容易？"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**连接很容易，只要你有密码。** 选择 File，再选 Import，选中你的 DataGrip 项目文件夹。密码和 SSH 密钥不会搬过来，请把它们准备好。"
+      "h": "e0d1dba09b2e",
+      "t": "**保留你的 DataGrip 项目文件夹。** DBeaver 有文档说明如何从中导入连接。你需要单独提供密码和 SSH 密钥。"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "DBeaver 如何导入连接"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "你的数据留在你的数据库里；变的是连接处理方式和哪些比较功能免费。"
+      "h": "f092b33abaca",
+      "t": "DBeaver 和 DbGate 都打开了全部 10 个已发布的 SQL 文件。文件评级涵盖的是打开这些文件，而不是运行查询或迁移连接。"
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "重命名前列出受影响的查询，并写出让两个 schema 对齐的脚本。付费工作需订阅。"
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "两者都能打开"
+      "h": "144d0bf265b7",
+      "t": "SQL 已打开，导入有文档说明"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "结构列表免费"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "导入 DataGrip 项目文件夹（选择 File，然后选择 Import）；**密码和 SSH 密钥需要另行迁移**。匹配脚本和整表数据比较需要 Enterprise 或 Ultimate。"
+      "h": "20ec07a94166",
+      "t": "对于连接，请导入 DataGrip 项目文件夹，并**单独提供密码和 SSH 密钥**。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

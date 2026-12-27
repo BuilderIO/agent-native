@@ -161,8 +161,8 @@
       "t": "Vor dem ersten Test wurden mehrere Übungsstarts beendet, bevor ein Durchlauf zeitlich gemessen wurde. Einmal war macOS gerade mit Apple-Updateaktivitäten beschäftigt, die unsere Stabilitätsprüfung als Abbruchgrund behandelt. Diese Starts ergaben keine Zeiten."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "f6c020920deb",
-      "t": "Wir haben die Entwicklungsbewertung des Finders entfernt, weil Apple macOS-Versionen mit Sicherheitsupdates versieht, ohne anzugeben, wann sich der Finder geändert hat."
+      "h": "5e2f34e528fe",
+      "t": "Wir ließen die Entwicklungsbewertung von Finder leer. Wir bestätigten Finder-Updates in drei der 12 Monate (Februar, September und Oktober 2026) und keine in vier anderen (Januar, April, Juni und November). Wir konnten nicht sagen, ob sich Finder in den verbleibenden fünf änderte."
     },
     "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
@@ -509,8 +509,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "1bc7f1d73168",
-      "t": "Apples Sicherheitsupdates nennen Daten für macOS, aber sie verraten uns nicht, wann sich Finder geändert hat."
+      "h": "8fc0fbb827a3",
+      "t": "Wir bestätigten Finder-Updates in drei Monaten und keine in vier anderen. Wir konnten nicht sagen, ob sich Finder in den verbleibenden fünf änderte."
     },
     "gr:reviews/rustyfiles:Finder:Development.st": {
       "h": "5f1009f86533",

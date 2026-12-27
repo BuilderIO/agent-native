@@ -140,10 +140,6 @@
       "h": "ec97d2b47e80",
       "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著日落片段和燈塔片段。播放頭沿著時間軸移動時，預覽中的燈塔光束轉動、停下，接著回到起點。"
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
       "h": "c66df5e9f252",
       "t": "Kdenlive 開啟著北極挪威旅遊影片"
@@ -163,14 +159,6 @@
     "alt:premiere-pro:app:kdenlive.slides[3].alt": {
       "h": "0cb422e6bed7",
       "t": "Kdenlive 為《Tears of Steel》片段加上字幕"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
       "h": "be3004a0acec",
@@ -901,8 +889,8 @@
       "t": "Shotcut 的語音辨識設定"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "Adobe 公開的開發者說明列出新版 Premiere，但沒有發布日期，因此我們無法計算每月更新次數。"
+      "h": "dc3402f52085",
+      "t": "我們在五個月中確認了 Premiere Pro 的更新：2026 年 1 月、4 月、6 月、9 月和 11 月。其他七個月的發行日期我們找不到。"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

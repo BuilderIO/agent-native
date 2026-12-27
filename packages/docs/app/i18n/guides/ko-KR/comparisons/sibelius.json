@@ -49,12 +49,12 @@
       "t": "Conrad Askland, 2021, 뮤지컬 네 편 관련"
     },
     "alt:sibelius:orig.rev.q[1].text": {
-      "h": "d8b00174c014",
-      "t": "Sibelius가 훨씬 더 쓰기 쉽다고 느꼈습니다..."
+      "h": "cd3bb0203a23",
+      "t": "Musescore에서 내보낸 악보를 MusicXML로 Sibelius에서 읽으려 하거나 그 반대로 하려는 시도는 겉보기에 호환되는 Microsoft Office와 다른 형식 사이를 오가는 것보다 더 나쁘게 느껴집니다."
     },
     "alt:sibelius:orig.rev.q[1].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News, 2024, Finale를 수년 쓴 뒤"
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
     },
     "alt:sibelius:orig.rev.link": {
       "h": "e2daa9970532",
@@ -125,12 +125,12 @@
       "t": "**페이지 넘김은 직접 확인해야 합니다.** Check page turns 모드는 쉼표가 짧은 곳을 표시해 주지만, 각 파트의 페이지 나누기는 직접 옮겨야 합니다."
     },
     "alt:sibelius:app:musescore.rev.q[0].text": {
-      "h": "0b88937225ce",
-      "t": "Lilypond도 고려해 봤지만 MuseScore의 자동재생 기능과 노트를 놓고 결과를 보기까지 지연이 없는 점이 정말 마음에 듭니다."
+      "h": "435b7f99e9d3",
+      "t": "먼저 써보고는, 상용 제품을 써보자, 분명 더 좋을 거야, 라고 생각했습니다. 하지만 필요한 용도에서는 MuseScore가 실제로 더 마음에 들어 다시 돌아갔습니다"
     },
     "alt:sibelius:app:musescore.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:sibelius:app:musescore.rev.q[1].text": {
       "h": "daa4698185e5",
@@ -607,6 +607,38 @@
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**세 가지 앱 모두 기본 악보 표기, 연결된 파트, PDF 내보내기를 지원합니다.** 다만 Sibelius는 유료 에디션에서만 PDF, 오디오, MIDI, MusicXML 내보내기를 지원합니다.\n\nMuseScore Studio와 LilyPond는 무료로 오선보 수 제한을 없애며, 두 앱 모두 Sibelius 파일을 바로 열 수 없습니다."
+    },
+    "alt:sibelius:orig.rev.q[2].text": {
+      "h": "d8b00174c014",
+      "t": "Sibelius가 훨씬 더 사용하기 쉬웠습니다…"
+    },
+    "alt:sibelius:orig.rev.q[2].source": {
+      "h": "1cb2662a0b17",
+      "t": "Hacker News, 2024, Finale를 오랜 세월 쓴 뒤"
+    },
+    "alt:sibelius:app:musescore.rev.q[2].text": {
+      "h": "0b88937225ce",
+      "t": "Lilypond 사용도 고려했지만 Musescore의 자동재생 기능과 음표를 놓는 것과 결과를 보는 것 사이의 지연이 없다는 점을 정말 좋아합니다."
+    },
+    "alt:sibelius:app:musescore.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:sibelius:fb[1].q[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "먼저 써보고는, 상용 제품을 써보자, 분명 더 좋을 거야, 라고 생각했습니다. 하지만 필요한 용도에서는 MuseScore가 실제로 더 마음에 들어 다시 돌아갔습니다"
+    },
+    "cmp:sibelius:fb[1].q[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "cmp:sibelius:fb[1].q[1].text": {
+      "h": "daa4698185e5",
+      "t": "…muse score는 각 마디에 음표 수와 길이가 정확히 맞도록 하는 데 엄청나게 완고합니다."
+    },
+    "cmp:sibelius:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
     }
   }
 }

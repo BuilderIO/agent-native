@@ -265,12 +265,12 @@
       "t": "OpenPencilのキャンバスに、展示会のプログラム、ポスター、チケットのデザインを横に並べた画面。どれにも北斎の富士山の版画が使われています。右側にはオプションの Export sets Mod による PNG 1×、2×、3×、SVG ボタンが表示されています。"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジが青になり、元に戻すとオレンジに戻ります。その後バッジとラベルが右へドラッグされて戻ります。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジが青になり、元に戻すとオレンジに戻ります。その後バッジとラベルが右へドラッグされて戻ります。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "OpenPencilのデザインエディターについて、実体験に基づく意見を10件未満しか確認できなかったため、ユーザー評価は付けていません。"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート不足"
     }
   }
 }

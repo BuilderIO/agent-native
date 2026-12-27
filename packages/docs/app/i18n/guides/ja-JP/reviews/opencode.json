@@ -643,6 +643,38 @@
     "rev:opencode:note:desktop-app": {
       "h": "f75e4c2bf7f0",
       "t": "どちらにもデスクトップアプリがあり、ターミナル以外でも作業できます。"
+    },
+    "hl:opencode[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "llama.cpp で動作するローカルの Qwen 3.6 または GLM 4.7 モデルと一緒に opencode を使っていて、多くのコーディングやコード分析作業で非常に満足しています。"
+    },
+    "hl:opencode[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "OpenCode の無料モデルだけと、OpenAi または Anthropic の時折の 20$ サブスクリプションを使っています。そして、完全で動作するプロダクトを作れています。"
+    },
+    "hl:opencode[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "以前は API 利用に OpenCode を使っていましたが、修正されない問題が多すぎて、奇妙な問題も多すぎて対処に疲れたので、Oh my Pi に切り替えました。"
+    },
+    "hl:opencode[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[3].text": {
+      "h": "2618a4cab086",
+      "t": "最後に OpenCode を試したのは小さな VPS で、起動時に OpenCode が 2GB 以上の RAM を食べようとして応答しなくなりました。"
+    },
+    "hl:opencode[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

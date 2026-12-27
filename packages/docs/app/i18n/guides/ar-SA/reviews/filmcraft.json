@@ -84,17 +84,9 @@
       "h": "5177af3cbfb4",
       "t": "FilmCraft مع إعدادات حركة المقطع بجانب فيلم سفر عن القطب الشمالي في النرويج، وفوق اللقطات والخط الزمني"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "أدوات تصحيح الألوان في FilmCraft أثناء ضبط ألوان مقطع عبّارة من إنشاء فريق الاختبار."
-    },
     "rev:filmcraft:slides[1].alt": {
       "h": "fcaa9982435d",
       "t": "مساحة العمل Color Grading في FilmCraft تضبط Basic Correction Temperature (-55.2) لمقطع المناظر الجبلية Dawn.mp4، إلى جانب نطاقات RGB Parade المباشرة."
-    },
-    "rev:filmcraft:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
       "h": "3e57a138fa6b",
@@ -593,8 +585,8 @@
       "t": "لم يُقيّم"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "تسرد ملاحظات المطوّرين العامة من Adobe إصدارات Premiere الجديدة من دون تواريخ إصدار، لذلك لا يمكننا احتساب تحديثاته الشهرية."
+      "h": "dc3402f52085",
+      "t": "أكدنا تحديثات Premiere Pro في خمسة أشهر: يناير وأبريل ويونيو وسبتمبر ونوفمبر 2026. ولم نجد تواريخ إصدار للسبعة الأخرى."
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

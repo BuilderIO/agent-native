@@ -85,28 +85,16 @@
       "t": "ONLYOFFICE 中的一份约塞米蒂报告，页面上方有简短标签和较大的样式示例。"
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "ONLYOFFICE 文档，打开了内容面板，里面是一份虚构的渡轮时刻表。"
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "ONLYOFFICE 文档，打开了内容面板，里面是一份虚构的渡轮时刻表。"
+      "h": "9298dd1a8460",
+      "t": "ONLYOFFICE 中一份摄影合同左侧有两位审阅者的评论。"
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "ONLYOFFICE 中的一份新闻简报，配有一张宽幅星云照片。"
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA 和 STScI"
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE 文档打开了内容面板，显示一张虚构的渡轮时刻表。"
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE 电子表格编辑器中的虚构渡轮时刻表。将剩余自行车数量从 6 改为 10 后，总数从 23 更新为 27；随后撤销操作，两处数值都会恢复。"
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE 电子表格编辑器中的虚构渡轮时刻表。将剩余自行车数量从 6 改为 10 后，总数从 23 更新为 27；随后撤销操作，两处数值都会恢复。"
+      "h": "dde878268b88",
+      "t": "ONLYOFFICE 中包含一张大幅星云照片的通讯。"
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "我们检查的 12 个月里，Homebrew 每个月都会列出一个新版 Mac 版 Word。"
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "我们于 December 23, 2026 亲自测试了 Word 16.118 的引文功能、AI 写作面板、分栏和查找替换。December 24，我们查看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 打印窗口中的页面选择选项，没有实际打印。同一天，我们尝试在 Agent-Native Desktop 0.2.2068 和 Chrome 中从 WordCraft 0.21.0 网页版打印。我们无法确认 Word 是否能在 Linux 上运行，因此该项计为零；无论答案如何，其功能评级字母都不变。"
+      "h": "910ce01d0df0",
+      "t": "我们于 2026 年 12 月 23 日自行测试了 Word 16.118 的引用、其 AI 写作面板、文本分栏和查找替换功能。12 月 24 日，我们在未打印的情况下查看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 打印窗口中的页面选择。在 Chrome 中，WordCraft 将第 2 页和第 3 页打印成了 PDF。已签名的 Agent-Native 构建在 Preview 中打开了 WordCraft 的 PDF，但我们尚未检查从那里打印选定页面。桌面版 Word 没有微软的 Linux 版本，因此 Word 的 Runs on Linux 记为零，其 Features 等级保持不变。"
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "Word 内置了文档翻译命令。ONLYOFFICE 的免费插件可以翻译您选中的文本。其帮助文档称，连接 AI 后也能翻译整份文档。"
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "ONLYOFFICE 提供 Linux 桌面应用。"
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE 提供 Linux 桌面应用。桌面版 Word 仅运行于 Windows 和 Mac，没有微软的 Linux 版本。网页版 Word 是单独的版本。"
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "。"
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE 文档打开了内容面板，显示一张虚构的渡轮时刻表。"
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA、ESA、CSA 和 STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE 电子表格编辑器中一张虚构的渡轮时刻表。将剩余自行车从 6 改为 10，总数从 23 更新为 27，然后撤销可恢复两者。"
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE 电子表格编辑器中一张虚构的渡轮时刻表。将剩余自行车从 6 改为 10，总数从 23 更新为 27，然后撤销可恢复两者。"
     }
   }
 }

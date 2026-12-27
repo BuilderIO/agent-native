@@ -509,8 +509,8 @@
       "t": "Adobe documente l’import de maillages Alembic. Painter et TextureCraft importent une seule image. TextureCraft exclut les anciens fichiers HDF5. Si Painter ouvre cet ancien format est inconnu. ArmorPaint a rejeté un cube Alembic sur Linux, et le manuel Material Maker ne liste pas le format."
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "4b57bcada033",
-      "t": "TextureCraft affiche le réglage OpenColorIO, mais ne permet pas de l’utiliser. ArmorPaint peut charger une table de correspondance des couleurs, mais nous n’avons pas pu vérifier la prise en charge des réglages OpenColorIO. Nous n’avons trouvé aucun réglage OpenColorIO dans Material Maker sur Mac."
+      "h": "eecee7a571fb",
+      "t": "TextureCraft affiche le réglage OpenColorIO mais ne vous laisse pas l’utiliser. ArmorPaint peut appliquer une table de correspondance .cube à l’aperçu, mais il ne peut pas charger une configuration OpenColorIO d’un studio. Aucun réglage OpenColorIO n’a été trouvé dans Material Maker sur Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "22d8b4dc0e3a",

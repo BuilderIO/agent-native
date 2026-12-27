@@ -409,8 +409,8 @@
       "t": "먼저 SVG 사본이 필요합니다. **PDF에는 평면 이미지가 담겨** 있어, 확대하면 가장자리가 흐려질 수 있습니다."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
-      "h": "2d46072aa6d7",
-      "t": ".ai 파일 12개 중 11개 열림"
+      "h": "1159ea789b7e",
+      "t": "Inkscape 1.2.2에서 12개 중 11개가 열렸습니다"
     },
     "alt:illustrator:compat.table.row[2].c[1]": {
       "h": "54c1de4b0947",
@@ -421,8 +421,8 @@
       "t": "Inkscape에서 수정한 내용이 SVG에 저장되었습니다"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "acbefca184ec",
-      "t": "Inkscape는 PDF 사본이 들어 있는 파일 11개를 모두 열었지만, 오래된 PostScript 파일은 열지 못했습니다. 최신 버전에서는 다시 확인하지 않았고, 수정한 SVG를 Illustrator에서 다시 열어 보지도 않았습니다."
+      "h": "bdea66b2a35f",
+      "t": "PDF 사본이 있는 11개 파일은 모두 열렸지만 오래된 PostScript 파일은 열리지 않았습니다. Inkscape 1.4.3로 별도로 확인한 결과 **PDF 아트워크가 있는 지도만 나타났습니다**. 편집한 SVG를 Illustrator에서 다시 확인하지는 않았습니다."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",
@@ -473,12 +473,12 @@
       "t": "PDF나 SVG를 납품한다면 **로고, 아이콘, 포스터와 지도 작업에는 VectorCraft를 선택하세요**. 오래된 .ai 파일도 많이 열 수 있지만, 고객이 편집 가능한 .ai 파일을 돌려받길 기대하거나 태블릿으로 하루 종일 그림을 그린다면 Illustrator를 계속 사용하세요.\n\n편집 가능한 SVG와 여러 페이지로 된 그림에는 Inkscape를 선택하세요. 아이콘의 색, 곡선 또는 단어를 가끔 수정할 때는 SVG-Edit를 사용해 보세요.\n\nSVG-Edit의 관리자가 후임자를 찾고 있으므로 장기 작업에 의존하지 않는 편이 좋습니다."
     },
     "cmp:illustrator:method": {
-      "h": "778bbb5325e9",
-      "t": "Illustrator 자체 파일 형식에서는 Illustrator를 기준으로 삼았으므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점으로 계산합니다.\n\nIllustrator에서 공개된 그림을 각각 열고 다른 앱에서 사용할 수 있도록 SVG로 내보냈습니다. 20개 중 14개는 원래 SVG였습니다. 내보낸 그림 20개 중 7개는 Illustrator에서 다시 열었을 때 이미 다르게 보였습니다. Illustrator 자체 SVG 버전에서도 나타나는 차이는 계산하지 않았습니다. 이 기준에 따라 각 앱에서 그림 2개의 결과가 달라졌습니다. 이 기준이 없었다면 SVG-Edit은 C를 유지하고 VectorCraft는 11개가 아니라 20개 중 9개를 통과했을 것입니다. 서로 다른 AI 모델 2개가 그림을 비교했습니다. 두 모델의 판단이 다를 때는 첫 두 모델 중 하나와 같은 모델을 사용해 다른 판독자가 결정했습니다. SVG-Edit에서는 그림 20개 중 15개가 올바르게 보였고, 그중 14개에서 편집 내용이 유지됐으며, 13개는 Illustrator에서 다시 열었을 때도 올바르게 보였습니다. VectorCraft에서는 12개가 올바르게 보였고, 12개 모두 편집 내용이 유지됐으며, 11개는 Illustrator에서 다시 열었을 때도 올바르게 보였습니다. VectorCraft에서 올바르게 보였지만 Illustrator로 다시 가져온 사본에 대해서는 판독자들의 의견이 갈린 12번째 그림은 판단할 수 없었습니다. 따라서 VectorCraft에는 명확한 결과가 19개 있습니다. 두 앱은 서로 다른 Mac의 데스크톱 브라우저에서 실행해 설치된 글꼴이 달랐습니다. Illustrator에서는 저장된 사본을 한 대의 Mac에서 다시 열었습니다. 그림은 앱에서 올바르게 보이고, 편집 내용이 반영된 상태로 복구 안내 없이 Illustrator에서 다시 열리며, 그곳에서도 올바르게 보여야 통과로 판정했습니다. 한 그림은 세트의 다른 그림에도 포함되어 있어 제외했고, 최종적으로 20개를 평가했습니다.\n\nLinux에서는 Illustrator 파일 12개를 Inkscape 1.2.2에서 열어 보았습니다. 1.4.3에서는 열기 메뉴에 .ai 파일이 표시되는지만 확인했습니다.\n\nVectorCraft의 .ai 지원에 관한 내용은 제작사의 문서를 바탕으로 했습니다."
+      "h": "db7686b2cde9",
+      "t": "Illustrator는 자기 형식을 위한 기준이므로 별도로 테스트하지 않았습니다. Overall에서는 만점으로 계산합니다.\n\n공개된 도면마다 Illustrator에서 열어 다른 앱을 위해 SVG로 내보냈습니다. 20개 중 14개는 이미 SVG였습니다. 내보낸 도면 20개 중 7개는 Illustrator에서 다시 열었을 때 이미 다르게 보였습니다. Illustrator 자체의 SVG 버전에서도 나타나는 차이는 계산하지 않았습니다. 그 규칙이 각 앱에서 도면 두 개를 결정했습니다. 그 규칙이 없었다면 SVG-Edit은 C를 유지했을 것이고 VectorCraft는 11개가 아니라 20개 중 9개 통과했을 것입니다. 서로 다른 AI 모델 두 개가 그림을 비교했습니다. 의견이 갈린 경우, 처음 두 모델 중 하나와 같은 모델을 쓰는 다른 판독자가 결정했습니다. SVG-Edit에서는 도면 20개 중 15개가 제대로 보였고, 그중 14개가 편집 내용을 유지했으며, 13개는 Illustrator에서도 제대로 보였습니다. VectorCraft에서는 12개가 제대로 보였고, 12개 모두 편집 내용을 유지했으며, 11개는 Illustrator에서도 제대로 보였습니다. 열두 번째 도면은 VectorCraft에서는 제대로 보였지만 Illustrator로 가져간 사본에서는 판독자 의견이 갈려 판단할 수 없었으므로, VectorCraft의 분명한 결과는 19개입니다. 두 앱은 서로 다른 Mac의 데스크톱 브라우저에서 실행되어 설치된 글꼴이 달랐고, Illustrator는 한 Mac에서 저장된 사본을 다시 열었습니다. 도면은 앱에서 제대로 보이고, 편집 내용이 그대로인 채 복구 프롬프트 없이 Illustrator에서 다시 열리며, 그곳에서도 제대로 보여야 통과했습니다. 도면 하나는 다른 도면의 일부이기도 해서 제외되어 20개가 남았습니다.\n\n12개 파일을 여는 개수는 Linux의 Inkscape 1.2.2에서 나온 결과입니다. 별도로 Linux의 Inkscape 1.4.3에서 기본 PDF 가져오기 설정(「누락된 글꼴 표시」 포함)으로 National Park Service 지도 두 개를 열었습니다. 지도를 저장해 다시 여는 시도는 하지 않았습니다.\n\nVectorCraft의 .ai 지원에 대해 말하는 내용은 제작자 문서에서 가져왔습니다."
     },
     "cmp:illustrator:row:open-ai-files.note": {
-      "h": "5b6815c5a2d4",
-      "t": "VectorCraft는 .ai 파일을 많이 엽니다. 효과, 여러 채우기 또는 일부 브러시가 적용된 개체는 단순한 도형으로 가져옵니다. SVG-Edit에는 SVG 파일이 필요합니다. Inkscape 1.4.3은 열기 창에 Illustrator 파일을 표시했지만, 실제 파일은 이전 버전에서만 확인했습니다."
+      "h": "82231da3c82e",
+      "t": "VectorCraft는 많은 .ai 파일을 엽니다. 효과, 여러 채우기 또는 일부 브러시가 있는 개체는 일반 도형으로 들어옵니다. SVG-Edit은 SVG가 필요합니다. Linux의 Inkscape 1.4.3은 Denali 지도의 레이어는 유지했지만 글꼴이 누락되어 레이블이 도형이 되었습니다. Yosemite 파일에는 PDF 아트워크가 없어 Adobe의 안내만 나타났습니다."
     },
     "cmp:illustrator:row:draw-and-reshape-curves.note": {
       "h": "afa72da0c7a7",
@@ -501,8 +501,8 @@
       "t": "스타일을 한 번 바꾸면 해당 스타일을 사용하는 모든 제목에 변경 사항이 적용됩니다. SVG-Edit에서는 텍스트 각 부분을 개별적으로 서식 지정합니다. Inkscape에서는 두 제목에 같은 CSS 클래스를 지정해 함께 변경했습니다."
     },
     "cmp:illustrator:row:export-artwork.note": {
-      "h": "4a144ecf0158",
-      "t": "VectorCraft와 SVG-Edit에서는 그림을 SVG, PNG, PDF로 저장할 수 있습니다. SVG-Edit의 PDF는 평면 이미지입니다. Adobe Illustrator의 PNG 내보내기는 확인하지 않았습니다. Inkscape에는 세 형식이 모두 표시됩니다. PDF에는 편집 가능한 도형과 텍스트가 유지됐습니다."
+      "h": "cf2e478e0cec",
+      "t": "Illustrator, VectorCraft, SVG-Edit은 SVG, PNG, PDF 파일을 저장합니다. Inkscape는 세 형식을 모두 나열합니다. SVG-Edit의 PDF는 납작한 그림인 반면, Inkscape의 PDF는 편집 가능한 도형과 텍스트를 유지했습니다."
     },
     "cmp:illustrator:row:turn-a-picture-into-vector-shapes.note": {
       "h": "cec0c903748c",

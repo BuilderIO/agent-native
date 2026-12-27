@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "Warp와 Ghostty는 Mac 및 Linux 버전을 제공합니다."
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "제 하루의 대부분은 터미널에서 살고, Ghostty는 그저 빠르고 깔끔하고, 가장 좋은 의미에서 방해가 되지 않는 느낌입니다."
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "방금 확인해 보니 매일 쓰는 터미널 설정의 구성 파일은 3줄입니다."
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "Linux에서 너무 자주 충돌해서 Ghostty에서 아마 옮기게 될 것 같습니다"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "메모리 누수 문제 때문에 Ghostty를 포기할 수밖에 없었습니다."
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "Ghostty를 정말 좋아했지만 iTerm으로 다시 돌아갈 수밖에 없었습니다. (놀랍게도) Ghostty에는 영구 스크롤백도, tmux 지원도, (제 생각에) iTerm의 UI 앱을 셸 세션과 독립적으로 유지하고 재시작을 방해받지 않게 해 주는 백그라운드 데몬도 없었기 때문입니다."
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters, 2026"
     }
   }
 }

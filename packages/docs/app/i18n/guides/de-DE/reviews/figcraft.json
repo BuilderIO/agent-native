@@ -260,10 +260,6 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft kann ein Raster beim Vergrößern und Verkleinern der Seite neu anordnen.** Ist der Umbruch aktiviert, rücken die ersten beiden Reisen unter den Titel, wenn das Layout von vier auf zwei Spalten wechselt."
     },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Wir haben das auf einer in FigCraft erstellten Seite ausprobiert. Wenn Sie ein Layout aus Figma übernehmen, prüfen Sie es bei jeder Breite, die Sie verwenden möchten."
-    },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
       "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."

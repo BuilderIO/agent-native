@@ -149,12 +149,12 @@
       "t": "A exportação oferece PNG e SVG, com a opção de incluir os dados do desenho no PNG."
     },
     "rev:excalidraw:compat.table.row[1].c[0]": {
-      "h": "421cf21e99da",
-      "t": "Abre fluxogramas .mmd do Miro"
+      "h": "b79c23205215",
+      "t": "10 de 10 abriram"
     },
     "rev:excalidraw:compat.table.row[1].c[1]": {
-      "h": "8f7f4b04a23e",
-      "t": "O Miro exporta um diagrama Mermaid como arquivo .mmd. Cole o texto na ferramenta Mermaid do Excalidraw e clique em Insert para criar caixas e setas editáveis. Todos os 10 fluxogramas .mmd publicados que testamos abriram dessa forma. Só é possível abrir: ainda não há como importar um quadro geral do Miro."
+      "h": "1c9738839365",
+      "t": "Cole o texto na ferramenta Mermaid do Excalidraw para obter caixas e setas editáveis. Usamos arquivos publicados no formato que o Miro exporta e não testamos o caminho de volta."
     },
     "rev:excalidraw:compat.table.row[2].c[0]": {
       "h": "91d046eb5129",
@@ -492,14 +492,6 @@
       "h": "955d4c03e755",
       "t": "para equipes que já trabalham no Figma"
     },
-    "gr:reviews/excalidraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "As versões datadas que encontramos abrangem a biblioteca de desenho e o serviço pago do Excalidraw, mas não há registros datados do app web gratuito."
-    },
-    "gr:reviews/excalidraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Nenhuma versão datada"
-    },
     "gr:reviews/excalidraw:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "Não testamos isso. É preciso ter uma conta do Miro."
@@ -523,6 +515,50 @@
     "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:excalidraw:compat.table.takeaway": {
+      "h": "fb2f8212d43b",
+      "t": "A nota cobre apenas a abertura de fluxogramas Mermaid. Você pode trazer um fluxograma do Miro, mas não pode importar um quadro inteiro."
+    },
+    "hl:excalidraw[0].text": {
+      "h": "06b62cede5f7",
+      "t": "Posso fazer sessões de desenho rápido no guardanapo com meus colegas em tempo real…"
+    },
+    "hl:excalidraw[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "Não exige login, então usei muito para entrevistas de emprego remotas."
+    },
+    "hl:excalidraw[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:excalidraw[2].text": {
+      "h": "17507e468d6e",
+      "t": "Tendo a alternar entre diferentes quadros digitais e, frequentemente, acho que o Excalidraw é minha opção rápida."
+    },
+    "hl:excalidraw[2].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "hl:excalidraw[3].text": {
+      "h": "9e1a29021a2f",
+      "t": "Sim, usei o Excalidraw por um tempo, mas, quando a novidade do visual rabiscado passa, ele é realmente um programa de desenho muito básico."
+    },
+    "hl:excalidraw[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:excalidraw[4].text": {
+      "h": "9eb09db14953",
+      "t": "Teria sido ótimo se o Excalidraw facilitasse o gerenciamento de várias cenas."
+    },
+    "hl:excalidraw[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

@@ -537,8 +537,8 @@
       "t": "**Behalten Sie Midjourney für schnelle Ideen**, etwa für ein Buchcover oder eine Illustration für eine Folie, wenn Sie einfach einen Satz eingeben und die Einrichtung eines Modells überspringen möchten.\n\n**Wählen Sie InvokeAI, um ein Bild anhand eines Prompts zu erstellen und einzelne Bereiche nach und nach zu retuschieren.** Das Generate-Panel ist ein Formular, und der Model Manager installiert ein Einsteigermodell für Sie.\n\n**Wählen Sie ComfyUI für einen Katalog von Produktfotos, die alle gleich bearbeitet werden sollen.** Sie können die Schritte speichern, einzelne Teile ändern und den Workflow erneut ausführen.\n\nBeide lokalen Tools speichern Kundenbilder auf Ihrem Computer, wenn Sie ein lokales Modell und ausreichend Arbeitsspeicher verwenden (auf einem Mac werden mindestens 16 GB empfohlen). Erstellen Sie ein echtes Bild nach, bevor Sie kündigen."
     },
     "cmp:midjourney:method": {
-      "h": "6b91aaf2ad9f",
-      "t": "Wir haben die Dokumentation aller drei Apps geprüft und Erfahrungsberichte aus erster Hand gelesen. Wir konnten nicht bestätigen, welche Computer Midjourney unterstützt. Die Angaben zu InvokeAI stammen aus der Dokumentation zu Version 7.0.1. Wir haben mit der App Bilder erstellt, aber die Funktionen in der Tabelle nicht getestet. Wir haben keinen Midjourney-Tarif gekauft und nicht getestet, wie genau eine der Apps einem Prompt oder Referenzbild folgt. Die Erstellung von Bildvarianten haben wir aus der Funktionstabelle weggelassen, weil wir das in Midjourney nicht überprüfen konnten. Get installiert eine veränderte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben. Das Kesselbild in InvokeAI haben wir am 24. Dezember 2026 auf einem Mac mit 16 GB Arbeitsspeicher erstellt, wobei das Modell auf demselben Mac lag. Die fertigen Midjourney-Bilder sind Beispiele, die Dennis Sylvester Hurd und Chikorita geteilt haben.\n\nZuletzt aktualisiert im Dezember 2026."
+      "h": "1400b0d08d22",
+      "t": "Wir haben die Dokumentation aller drei Apps geprüft und Berichte aus erster Hand gelesen. Wir haben den Hardwarevergleich von ClickUp und den Guide von Zapier zur Web-App von Midjourney am 26. Dezember 2026 geprüft. Wir haben keine einzelnen Browser oder Betriebssysteme getestet. Die Zeilen von InvokeAI stammen aus seiner Dokumentation zu Version 7.0.1. Wir haben Bilder mit der App erstellt, aber die Funktionen in der Tabelle nicht getestet. Wir haben keinen Midjourney-Plan gekauft oder getestet, wie nah eine App einem Prompt oder einem Referenzbild folgt. Wir haben das Erstellen von Variationen eines Bildes aus der Funktionstabelle gelassen, weil wir es in Midjourney nicht prüfen konnten. Get installiert eine modifizierte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben. Wir haben das Wasserkocher-Bild von InvokeAI am 24. Dezember 2026 auf einem Mac mit 16 GB Arbeitsspeicher erstellt, mit einem Modell auf demselben Mac. Die fertigen Midjourney-Bilder sind Beispiele, die Dennis Sylvester Hurd und Chikorita geteilt haben.\n\nZuletzt aktualisiert im Dezember 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -589,8 +589,8 @@
       "t": "ComfyUI lässt sich per Skript steuern. Die Nutzungsbedingungen von Midjourney erlauben keine automatisierte Eingabe, daher kann ein Skript Ihnen dort die Arbeit nicht abnehmen. In InvokeAI kann ein Workflow dieselben Schritte für jedes Element einer Sammlung wiederholen."
     },
     "cmp:midjourney:row:works-on-any-computer.note": {
-      "h": "41b4e2f5b290",
-      "t": "In den von uns geprüften Hilfeseiten von Midjourney steht nicht, welche Computer oder Browser die Website unterstützt. ComfyUI empfiehlt für die Desktop-App auf dem Mac mindestens 16 GB Arbeitsspeicher. Sie erfordert einen Apple-Chip und mindestens 8 GB Arbeitsspeicher. InvokeAI läuft unter macOS 14 oder neuer. Alle Macs mit Apple-Chip werden unterstützt; empfohlen werden mindestens 16 GB Arbeitsspeicher."
+      "h": "8b4e5e9f31b6",
+      "t": "Midjourney erstellt Bilder auf seinen Servern, sodass Sie einen Webbrowser ohne leistungsstarke Grafikkarte verwenden können. ComfyUI empfiehlt mindestens 16 GB Arbeitsspeicher für seine Mac-Desktop-App, die einen Apple-Chip und mindestens 8 GB erfordert. InvokeAI läuft unter macOS 14 oder neuer, und alle Apple-Silicon-Macs funktionieren mit 16 GB oder mehr Arbeitsspeicher, wie empfohlen."
     },
     "cmp:midjourney:row:work-offline.note": {
       "h": "67e812d30e05",
@@ -755,22 +755,6 @@
     "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.s": {
-      "h": "6a993cac6cf6",
-      "t": "Wir konnten fünf der 14 von uns verglichenen Midjourney-Funktionen nicht bestätigen, also hat es keine Funktionsnote."
-    },
-    "gr:alternatives/midjourney:Midjourney:Features.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.s": {
-      "h": "6a993cac6cf6",
-      "t": "Wir konnten fünf der 14 von uns verglichenen Midjourney-Funktionen nicht bestätigen, also hat es keine Funktionsnote."
-    },
-    "gr:alternatives/midjourney:Midjourney:Overall.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     },
     "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
       "h": "ddde4f8d3b4a",

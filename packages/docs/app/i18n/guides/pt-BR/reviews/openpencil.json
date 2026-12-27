@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "Texto selecionado abaixo do título no IT-Wallet. O OpenPencil avisa que cinco estilos de fonte estão indisponíveis ou foram substituídos."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Ao selecionar o selo Boarding laranja e clicar no sinal de mais ao lado de Fill, você adiciona um preenchimento cinza que cobre o laranja. Use Undo no menu Edit para trazer o laranja de volta."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Verificamos menos de 10 opiniões em primeira mão sobre o editor de design OpenPencil, então não avaliamos o feedback dos usuários."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

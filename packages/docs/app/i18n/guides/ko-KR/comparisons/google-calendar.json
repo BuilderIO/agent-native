@@ -100,10 +100,6 @@
       "h": "b7021eff9ee4",
       "t": "세 가지 캘린더의 일정이 세 가지 색으로 표시된 Thunderbird 캘린더의 주간 일정"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "t": "왼쪽에 폴더, 가운데에 주문 목록, 오른쪽에 열린 주문 하나가 표시된 Thunderbird"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "t": "Thunderbird 캘린더에는 일간, 주간, 월간 보기가 있고 옆에 작업 목록도 표시됩니다. 이 리뷰에서는 기본 제공 캘린더를 다룹니다.\n\nThunderbird 데스크톱 캘린더와 제작사의 별도 Appointment 예약 서비스는 기능이 서로 다릅니다."
@@ -469,16 +465,16 @@
       "t": "등급 미산정"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "아직 이 앱들의 시간을 측정하지 않았습니다. Google Calendar는 Google 서버와 연결되므로 공정한 테스트를 하려면 인터넷 연결 상태가 결과에 영향을 주지 않도록 해야 합니다."
+      "h": "ae8725e99c92",
+      "t": "두 앱 모두 가상의 이벤트 5,000개 테스트를 준비했지만, 첫 작업을 측정하기 전에 Google Calendar에서 멈췄습니다. 그래서 비교할 시간이 아직 없습니다."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "7d54035ebbb5",
-      "t": "Agent-Native Calendar의 사용자 피드백 등급을 매기는 데 필요한 직접 작성된 의견 10개를 확인하지 못했습니다."
+      "h": "0e5dbb37b3a8",
+      "t": "Agent-Native 팀 외의 사람들로부터 Agent-Native Calendar에 대한 최근 직접 보고를 찾지 못했습니다. 등급에는 10개가 필요합니다."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -501,8 +497,8 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "46c7ff17af4a",
-      "t": "아직 이 앱들의 시간을 측정하지 않았습니다. Google Calendar는 Google 서버와 연결되므로 공정한 테스트를 하려면 인터넷 연결 상태가 결과에 영향을 주지 않도록 해야 합니다."
+      "h": "ae8725e99c92",
+      "t": "두 앱 모두 가상의 이벤트 5,000개 테스트를 준비했지만, 첫 작업을 측정하기 전에 Google Calendar에서 멈췄습니다. 그래서 비교할 시간이 아직 없습니다."
     },
     "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",

@@ -85,28 +85,16 @@
       "t": "Ein Bericht über Yosemite in ONLYOFFICE, mit kurzen Registerkarten und großen Stilbeispielen über der Seite."
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "ONLYOFFICE-Dokument mit geöffnetem Inhaltsbereich und einem erfundenen Fährplan."
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "ONLYOFFICE-Dokument mit geöffnetem Inhaltsbereich und einem erfundenen Fährplan."
+      "h": "9298dd1a8460",
+      "t": "Zwei Kommentare von Reviewern links von einem Fotografievertrag in ONLYOFFICE."
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "Ein Newsletter mit einem breiten Nebelfoto in ONLYOFFICE."
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA und STScI"
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE-Dokument mit geöffnetem Inhaltsbereich zu einem erfundenen Fährfahrplan."
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "Ein erfundener Fährplan im Tabelleneditor von ONLYOFFICE. Wenn Sie die verbleibenden Fahrräder von 6 auf 10 ändern, wird die Summe von 23 auf 27 aktualisiert. Mit Rückgängig werden beide Werte wiederhergestellt."
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "Ein erfundener Fährplan im Tabelleneditor von ONLYOFFICE. Wenn Sie die verbleibenden Fahrräder von 6 auf 10 ändern, wird die Summe von 23 auf 27 aktualisiert. Mit Rückgängig werden beide Werte wiederhergestellt."
+      "h": "dde878268b88",
+      "t": "Ein Newsletter mit einem weiten Nebel-Foto in ONLYOFFICE."
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "Homebrew listet in jedem der 12 geprüften Monate eine neue Word-Version für Mac."
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "Wir haben Word 16.118 am 23. Dezember 2026 selbst auf Zitate, das KI-Schreibfeld, Textspalten und Suchen und Ersetzen getestet. Am 24. Dezember haben wir in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259 nach der Seitenauswahl gesucht, ohne zu drucken. Am selben Tag haben wir versucht, aus der Webversion von WordCraft 0.21.0 in Agent-Native Desktop 0.2.2068 und in Chrome zu drucken. Wir konnten nicht bestätigen, ob Word unter Linux läuft. Das zählt als 0, und beide Antworten lassen die Bewertung für Funktionen unverändert."
+      "h": "910ce01d0df0",
+      "t": "Wir testeten Word 16.118 selbst am 23. Dezember 2026 für Zitate, sein KI-Schreibpanel, Textspalten und Suchen-und-Ersetzen. Am 24. Dezember suchten wir die Seitenauswahl in den Druckfenstern von Word, ONLYOFFICE 10.0.0 und GenOffice Docs 0.15.259, ohne zu drucken. In Chrome druckte WordCraft die Seiten 2 und 3 in ein PDF. Ein signierter Build von Agent-Native öffnete die PDF von WordCraft in Preview, aber wir haben das Drucken ausgewählter Seiten von dort nicht geprüft. Desktop Word hat keine Linux-Version von Microsoft, sodass Runs on Linux für Word als null zählt und seinen Features-Buchstaben unverändert lässt."
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "Word hat einen integrierten Befehl zum Übersetzen von Dokumenten. Das kostenlose Plugin von ONLYOFFICE übersetzt ausgewählten Text. Laut Hilfe kann es auch ein ganzes Dokument übersetzen, sobald Sie eine KI verbunden haben."
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "ONLYOFFICE bietet eine Linux-Desktop-App."
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE bietet eine Linux-Desktop-App. Desktop Word läuft nur unter Windows und Mac, und es gibt keine Linux-Version von Microsoft. Word im Web ist eine separate Edition."
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "ONLYOFFICE-Dokument mit geöffnetem Inhaltsbereich zu einem erfundenen Fährfahrplan."
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA und STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "Ein erfundener Fährfahrplan im Tabellen-Editor von ONLYOFFICE. Das Ändern der verbleibenden Fahrräder von 6 auf 10 aktualisiert die Summe von 23 auf 27, dann stellt Rückgängig beides wieder her."
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "Ein erfundener Fährfahrplan im Tabellen-Editor von ONLYOFFICE. Das Ändern der verbleibenden Fahrräder von 6 auf 10 aktualisiert die Summe von 23 auf 27, dann stellt Rückgängig beides wieder her."
     }
   }
 }

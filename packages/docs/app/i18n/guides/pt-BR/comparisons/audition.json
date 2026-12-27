@@ -125,12 +125,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "a7a2e9d11fc9",
-      "t": "Uma faixa com tons curtos inventados no Audacity. O cursor de reprodução percorre a forma de onda ampliada enquanto o medidor de nível sobe; depois, a reprodução para e volta ao início."
+      "h": "8c3da430ac1e",
+      "t": "Uma frase falada no Audacity 4 com uma palavra destacada de 1.18 a 1.74 segundos. Uma transição suave substitui a palavra selecionada por um bloco sólido de tom senoidal de 1,000 Hz e depois restaura a forma de onda falada. Cortado."
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "a7a2e9d11fc9",
-      "t": "Uma faixa com tons curtos inventados no Audacity. O cursor de reprodução percorre a forma de onda ampliada enquanto o medidor de nível sobe; depois, a reprodução para e volta ao início."
+      "h": "8c3da430ac1e",
+      "t": "Uma frase falada no Audacity 4 com uma palavra destacada de 1.18 a 1.74 segundos. Uma transição suave substitui a palavra selecionada por um bloco sólido de tom senoidal de 1,000 Hz e depois restaura a forma de onda falada. Cortado."
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",
@@ -647,6 +647,22 @@
     "cmp:audition:gridIntro": {
       "h": "e1ece926be71",
       "t": "**Nenhum dos dois editores gratuitos substitui sozinho as duas partes do Audition.** O Audacity permite gravar, fazer seleção espectral e remover ruído constante, enquanto o SoundCraft oferece uma mesa de mixagem mais completa, com envios, barramentos e um de-esser integrado.\n\nSe você depende de macros em lote para pastas inteiras ou de entregas OMF para outro estúdio, o Audition é o único daqui que oferece os dois recursos."
+    },
+    "alt:audition:app:audacity.rev.q[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Estou extremamente decepcionado com o Audacity 4.0 e decidi parar de usar esta versão porque seus numerosos problemas tornam até a edição básica de áudio desnecessariamente difícil."
+    },
+    "alt:audition:app:audacity.rev.q[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Fórum do Audacity, 2026"
+    },
+    "cmp:audition:fb[1].q[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "Estou extremamente decepcionado com o Audacity 4.0 e decidi parar de usar esta versão porque seus numerosos problemas tornam até a edição básica de áudio desnecessariamente difícil."
+    },
+    "cmp:audition:fb[1].q[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Fórum do Audacity, 2026"
     }
   }
 }

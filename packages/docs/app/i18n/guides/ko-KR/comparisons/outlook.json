@@ -513,12 +513,12 @@
       "t": "2026년 12월 26일, 같은 Linux 가상 컴퓨터(프로세서 코어 8개, Ubuntu 24.04, 물리 화면 없음)에서 MailCraft 0.19.0과 Thunderbird 162.0을 실행했습니다. 두 앱에 계정이나 메일 서버 없이 똑같이 만든 메시지 100,000개를 넣었습니다. Get에서 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. 각 앱에서 모든 작업을 번갈아 가며 세 번씩 수행했고, 가운데 값을 기준으로 삼았습니다. 작업당 0.1초까지는 감점하지 않았습니다. MailCraft에서 메시지를 직접 가져왔습니다. Thunderbird에서는 비어 있는 피드 항목에 연결된 로컬 폴더에 메일 파일을 넣었습니다. Thunderbird의 전체 검색은 이런 폴더를 검색하지 않으므로, 열린 폴더를 검색하는 Quick Filter를 사용했습니다. 각 측정은 마지막으로 클릭하거나 붙여넣은 시점부터 메시지 목록이 멈출 때까지입니다. Thunderbird 시간을 한 번 측정한 뒤 이 기준을 추가했습니다. 첫 결과가 나타날 때까지만 계산해도 등급은 같습니다. 0.05초 간격으로 찍은 화면을 바탕으로 측정했으므로, MailCraft에서 폴더를 여는 데 걸린 0.05초는 다음 화면을 찍을 때쯤 준비가 끝났다는 뜻일 뿐입니다. Mac이나 Windows에서, 실제 계정으로, 또는 메일을 다운로드하는 동안 두 앱을 시험하지는 않았습니다."
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "9dba5c1cde26",
-      "t": "Linux에서 MailCraft 데스크톱 앱을 측정했으며, Get에서 설치되는 웹 버전은 측정하지 않았습니다. 등급은 메시지 100,000개를 임의로 만든 폴더에서 Thunderbird와 비교한 결과입니다."
+      "h": "cac83bd421fe",
+      "t": "Linux에서 가상의 메시지 100,000개 로컬 폴더로 MailCraft와 Thunderbird를 서로만 대조해 측정했습니다. Get이 설치하는 웹판이 아닌 MailCraft 데스크톱 앱을 측정했습니다. Thunderbird 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 세면 Thunderbird는 여전히 D를 받았을 것입니다."
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "6f1bc2d04965",
-      "t": "Linux의 로컬 폴더에 임의로 만든 메시지 100,000개를 넣고 Thunderbird를 측정했으며, MailCraft와만 비교했습니다. 검색에는 Quick Filter를 사용했습니다. 첫 결과가 나타날 때까지만 계산해도 Thunderbird 등급은 D입니다."
+      "h": "cac83bd421fe",
+      "t": "Linux에서 가상의 메시지 100,000개 로컬 폴더로 MailCraft와 Thunderbird를 서로만 대조해 측정했습니다. Get이 설치하는 웹판이 아닌 MailCraft 데스크톱 앱을 측정했습니다. Thunderbird 검색은 Quick Filter였습니다. 결과가 처음 나타날 때까지만 세면 Thunderbird는 여전히 D를 받았을 것입니다."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",

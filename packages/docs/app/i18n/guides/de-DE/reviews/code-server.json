@@ -859,6 +859,54 @@
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "Wenn Sie den Computer in die Cloud auslagern und nichts grafisch Intensives benötigen, macht es das tägliche Arbeiten auf einem leistungsschwachen Tablet sehr einfach."
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "Ich nutze es viel auf meinem Boox-Tablet mit einer Bluetooth-Tastatur und es funktioniert großartig."
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "…es ist praktisch genau dieselbe Erfahrung, egal von wo ich mich verbinde."
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "Ich hatte leider zu viele Probleme mit code-server und VSCodium und solchen Dingen, wenn es um proprietäre Erweiterungen ging, und mein eigentlicher Entwicklungsrechner ist in der Cloud, sodass ich mich auf die Remote Dev-Erweiterung verlasse."
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "Wenn Sie also vom Editor zur Webseite wechseln, wird Ihr Editor oft ausgesetzt, sodass er beim Zurückwechseln neu laden muss und Sie die SSH-Verbindung, den Debugger oder was auch immer sonst läuft verlieren."
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "caa57f1c883f",
+      "t": "Ich habe code-server auf meinem Telefon als echten Editor genutzt und bin auf ein grundlegendes Problem gestoßen: Die Bildschirmtastatur erscheint sofort, sobald ich irgendwo im Editor tippe."
+    },
+    "hl:code-server[5].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

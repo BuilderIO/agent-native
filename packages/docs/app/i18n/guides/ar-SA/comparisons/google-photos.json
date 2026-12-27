@@ -717,18 +717,10 @@
       "t": "لا سجل عام"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "لم نقِس توقيت هذين لأن ليس لدينا مكتبة الصور نفسها معدة في كليهما."
+      "h": "7965026c5cf9",
+      "t": "يحتفظ Google Photos بمكتبتك على خوادم Google، لذا كانت أوقاتنا ستقيس جزئيًا تلك الخوادم واتصالك. ولم تكن لدينا أيضًا مكتبة صور مطابقة فيه."
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "لم نتمكن من إعداد مكتبة Immich معزولة لاختبار الاستيراد من Google Photos."
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
@@ -739,14 +731,6 @@
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "رأينا صورًا مصغّرة في Ente Photos، لكن أُزيلت مكتبة الاختبار قبل أن نتمكن من التحقق من كل صورة بالحجم الكامل."
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
       "h": "2e58365efe0c",

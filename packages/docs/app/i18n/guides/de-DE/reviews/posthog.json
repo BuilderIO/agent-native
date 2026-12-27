@@ -5,8 +5,8 @@
       "t": "PostHog im Test: Kann es Amplitude ersetzen?"
     },
     "rev:posthog:edition": {
-      "h": "5c8213bc34a7",
-      "t": "Geprüft im Dezember 2026 · PostHog Cloud · Dokumentation und Nutzerberichte"
+      "h": "12e67aa229a8",
+      "t": "Geprüft im Dezember 2026 · PostHog Cloud · Dokumentation, Nutzerberichte und selbstgehostete Geschwindigkeitstests"
     },
     "rev:posthog:choice": {
       "h": "116a38119d08",
@@ -165,8 +165,8 @@
       "t": " bietet das Ergebnisdiagramm nur in Growth und Enterprise. Prüfen Sie vor dem Wechsel eines Tests, welche Ergebnisse Sie sehen können."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "46f3f42f759a",
-      "t": "Das Bild unten zeigt den eigenen Ergebnisbildschirm von PostHog, der lokal mit erfundenen Beispieldaten ausgeführt wird: Beim ursprünglichen Checkout lag die Abschlussrate bei 25.00%, bei einer Variante mit einem Schritt bei 32.95% und bei einer Express-Variante bei 29.55%. Die Zahlen veranschaulichen den Bildschirm und stammen nicht von echten Käufern."
+      "h": "a42be145a714",
+      "t": "Das Bild zeigt den eigenen Ergebnisbildschirm von PostHog, lokal mit erfundenen Beispieldaten ausgeführt: Die ursprüngliche Kaufabwicklung konvertierte mit 25.00%, eine Ein-Schritt-Variante mit 32.95% und eine Express-Variante mit 29.55%. Die Zahlen veranschaulichen den Bildschirm, nicht echte Käufer."
     },
     "rev:posthog:story:experiments.b[3].img[0].alt": {
       "h": "63c43b2b368f",
@@ -428,22 +428,6 @@
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
     },
-    "gr:reviews/posthog:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Wir haben PostHog und Umami unter Linux zeitlich verglichen. Nur zwei Aufgaben dauerten lang genug, um berücksichtigt zu werden. Für eine Geschwindigkeitsbewertung benötigen wir drei."
-    },
-    "gr:reviews/posthog:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:reviews/posthog:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Wir haben PostHog und Umami unter Linux zeitlich verglichen. Nur zwei Aufgaben dauerten lang genug, um berücksichtigt zu werden. Für eine Geschwindigkeitsbewertung benötigen wir drei."
-    },
-    "gr:reviews/posthog:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude und PostHog zeigen, wie oft ein Ereignis im Zeitverlauf auftritt, und schlüsseln es nach einer Eigenschaft auf. Im kostenlosen Tarif von Amplitude können Sie bis zu zehn Diagramme speichern."
@@ -483,6 +467,42 @@
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
       "t": "Beide öffnen eine Person und listen ihre Ereignisse auf. Amplitude gruppiert sie nach Sitzung, beginnend mit der neuesten. In PostHog können Sie außerdem suchen und filtern."
+    },
+    "rev:posthog:perf": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami zeigte die Seitenzählungen früher, aber wir warteten etwa 91 Sekunden auf seinen Anmelde-Funnel.** PostHog öffnete denselben Funnel in 1.2 Sekunden erneut. Das zählt, wenn Sie regelmäßig prüfen, wo Menschen bei der Anmeldung abspringen.\n\nPostHog nutzte ein gespeichertes Ergebnis wieder. Umami berechnete den Funnel erneut. Wir timeten selbstgehostete Versionen mit 78,750 erfundenen Seitenaufrufen. Wir konnten Amplitude nicht timen, weil wir keinen Zugang zu einem Konto hatten."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "Ich kann ihm eine Produktfrage stellen, ihn Daten zerlegen lassen usw., und er macht einen wirklich guten Job, meine Ereignisse zu durchsuchen, Analysen durchzuführen, Dashboards zu bauen usw."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "Ich liebe PostHog (und nutze es in fast allen unseren Web-Assets/Produkten), aber es ist für die meisten Nutzungen übertrieben, besonders für kleine und persönliche Projekte/Websites/Apps."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "Wie die einfachsten Abfragen können etwa ein Dutzend Sekunden dauern. Außerdem scheine ich viel Bildschirmaufzeichnung für nicht-bot-artigen Traffic zu verlieren."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "Ich musste PostHog kürzlich in meiner App abschalten, es sammelte so viele Informationen, die nicht benötigt wurden, dass meine App unbrauchbar langsam wurde."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

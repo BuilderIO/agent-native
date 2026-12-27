@@ -21,24 +21,24 @@
       "t": "Agent-Native Clips 用起来像 Loom 吗？"
     },
     "rev:clips:body": {
-      "h": "0ea870454c77",
-      "t": "和 Loom 一样，**您可以录制屏幕、停止录制并发送链接。**\n\n**每段录制内容都有自己的页面**，其他人可以在视频的特定时刻留言或发表评论。"
+      "h": "7f1acacee100",
+      "t": "**你录制屏幕、停止，然后发送链接**，就像在 Loom 中一样。每条录像都有自己的页面，人们可以在视频的特定时刻发表反应或留言。"
     },
     "rev:clips:result": {
       "h": "0244c9947af8",
       "t": "**您可以免费在时间轴上裁剪和拆分录制内容。**存储和 AI 功能可能需要额外付费。"
     },
     "rev:clips:snag": {
-      "h": "23bc2ffa8258",
-      "t": "**手机演示继续用 Loom。**我们没有找到 Clips 手机应用来录制屏幕。"
+      "h": "4fdc8a692cda",
+      "t": "**你必须先开启编辑器**，因为它仍是预览功能。"
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:clips:tradeoff": {
-      "h": "1902245bf634",
-      "t": "Loom 会为您存储视频。\n\n**Clips 可以免费裁剪录制内容并添加密码。**它的免费 Chrome 扩展程序可以在错误报告中附上浏览器日志。Loom 的这些功能则需要付费。\n\nLoom 在所有套餐中都会生成文字转录。Clips 会先尝试在您的设备上转录，也可以使用 AI 额度作为备用方案。"
+      "h": "99172e9c352a",
+      "t": "**Clips 可免费剪辑录像并添加密码。** 其免费 Chrome 扩展可以把浏览器日志包含在 bug 报告中。Loom 对这些功能收费。\n\n**Loom 会为你存储视频**，并在每个套餐中转写字幕。Clips 先尝试在你的设备上转写，并在需要时使用 AI 额度作为备用。"
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -180,14 +180,6 @@
       "h": "657f4b32ea5c",
       "t": "**裁剪只会改变播放内容。**剪掉的部分仍保留在原始文件中。如果其中包含私人内容，请导出编辑后的视频，检查确认后再上传并分享新文件。"
     },
-    "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "375ad65be041",
-      "t": "编辑器仍处于预览阶段，需要您手动开启。"
-    },
-    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
-      "h": "1bfc7d95b343",
-      "t": "Agent-Native Clips 编辑器，录制内容的开头和结尾部分在时间轴上显示为灰色"
-    },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
       "t": "我可以隐藏录制内容中的电子邮件地址吗？"
@@ -197,16 +189,8 @@
       "t": "**您可以在上面画一个模糊框，但仅这样还不够。**在将模糊效果永久应用到视频之前，视频仍会显示全部内容，Clips 也会提醒您这一点。"
     },
     "rev:clips:story:hide-private-details.b[1].t[0]": {
-      "h": "fd633a4ba625",
-      "t": "应用模糊效果后会生成新视频，并永久删除原视频，因此请先确认模糊框遮住了所有地址。分享前请检查处理完成的视频。"
-    },
-    "rev:clips:story:hide-private-details.b[2].t[0]": {
-      "h": "33443883e01e",
-      "t": "如果可以，请在录制前隐藏隐私信息。"
-    },
-    "rev:clips:story:hide-private-details.b[3].img[0].alt": {
-      "h": "498306d267c1",
-      "t": "Agent-Native Clips 编辑器，三个电子邮件地址上方覆盖着模糊框，并提示在将模糊效果应用到视频前，视频仍会显示全部内容"
+      "h": "1502281b6c26",
+      "t": "烧入处理会生成新视频并永久删除原视频，因此请先确认方框覆盖了所有地址。分享前请先观看成品视频。如果可以，请在录制前隐藏私密细节。"
     },
     "rev:clips:story:who-can-watch.heading": {
       "h": "00a260dd1407",
@@ -443,6 +427,18 @@
     "rev:clips:note:phone": {
       "h": "817cc209eef2",
       "t": "Loom 有 iPhone 和 Android 应用。我们没找到可安装的 Clips 手机应用。"
+    },
+    "rev:clips:story:fix-a-mistake.b[2].img[0].alt": {
+      "h": "1bfc7d95b343",
+      "t": "Agent-Native Clips 编辑器，时间线上录像的开头和结尾部分已变灰"
+    },
+    "rev:clips:story:hide-private-details.b[2].img[0].alt": {
+      "h": "498306d267c1",
+      "t": "Agent-Native Clips 编辑器，三个邮箱地址上覆盖了模糊方框，并警告在方框烧入前视频仍会显示一切"
+    },
+    "rev:clips:rep:fb[0].miss": {
+      "h": "466c8bd293f1",
+      "t": "**一位用户自行存储的播放失败。** 这是 GitHub 上的一份 bug 报告，现已关闭，我们不将其计为评测。"
     }
   }
 }

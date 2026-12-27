@@ -153,12 +153,12 @@
       "t": "**你的 Mac 可能一開始就阻擋 MarkText。**Mac 的命令列檢查拒絕了 MarkText 下載，所以我們在 Linux 上測試 MarkText。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
-      "h": "375ee4c74466",
-      "t": "我在 VS Code 和 MarkText 之間切換。它做得完美。"
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1 是一大跳躍，謝謝！我每天用它在一個與 Git 同步的 Markdown 檔案資料夾中做筆記。"
     },
     "alt:typora:app:marktext.rev.q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:typora:app:marktext.rev.q[1].text": {
       "h": "f4decbe04d70",
@@ -261,12 +261,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:typora:app:zettlr.rev.q[2].text": {
-      "h": "1979d4cf6d53",
-      "t": "總的來說，我認為它是很棒的科學筆記工具或 Zettelkasten，雖然我離開博士學位後最近用得少了。"
+      "h": "079b6a7c29a0",
+      "t": "我唯一的抱怨是無法開啟 /Documents 以外的其他目錄。但我學到了可以用 Flatseal 給予存取權。"
     },
     "alt:typora:app:zettlr.rev.q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "1c9d72f0579f",
+      "t": "Flathub，2025"
     },
     "alt:typora:app:zettlr.rev.qa[0].q": {
       "h": "85e62a7c5ad0",
@@ -397,20 +397,20 @@
       "t": "適合整理互相連結的筆記，如果您不在意是否為開放原始碼"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 刪除書籍內容並儲存的速度最快，MarkText 匯出 HTML 和 PDF 的速度最快。**Zettlr 刪除並儲存約需 0.3 秒，MarkText 則約需 3.6 秒。MarkText 匯出 HTML 不到半秒，Zettlr 約需 4.6 秒；匯出 PDF 時，MarkText 約需 1.8 秒，Zettlr 約需 5.7 秒。兩款應用程式匯出的內容都完整保留書中每個字元；刪除作業完成後，只剩下書籍最後一行，符合預期。"
+      "h": "cec9c8690a37",
+      "t": "在 Mac 上，**Zettlr 在切割幾乎整本書和存成 PDF 方面較快，Typora 在存成網頁方面較快。** 切割在 Typora 中花了大約 1.86 秒，在 Zettlr 中花了 0.24 秒。PDF 在 Typora 中花了大約 6.2 秒，在 Zettlr 中花了 3.7 秒，網頁（HTML）在 Typora 中花了大約 1.9 秒，在 Zettlr 中花了 2.8 秒。兩個應用程式在兩種匯出中都保留了書的每個字母。"
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "在 Linux 上測試 MarkText 和 Zettlr，各跑三輪。Typora 未納入這次測試。"
+      "h": "741bb8d2cbe8",
+      "t": "Mac 上的 Typora 和 Zettlr，各六輪。MarkText 不在這次測試中。"
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "2026 年 12 月 26 日，我們在一台 Linux 電腦（Ubuntu 24.04、8 個虛擬 CPU、16 GB 記憶體）上測量 MarkText 0.24.0 和 Zettlr 4.11.1 的速度。兩者都使用官方 Linux 版本，不需要帳號或登入。Zettlr 使用內附的 Pandoc；MarkText 則需要額外安裝一個系統程式庫才能啟動。兩款應用程式使用相同的 Markdown 書籍，內容取自《白鯨記》，另加兩行，共 1,828,228 位元組。每項作業各跑三輪，每輪交替先啟動的應用程式。各項作業採用三輪中的中間值；每項作業時間精確到十分之一秒，不扣除時間，且只有至少一款應用程式需要一秒以上的作業才列入計時。刪除作業會選取除最後一行 End 以外的所有內容，再刪除並儲存；兩款應用程式在刪除與儲存按鍵之間都固定暫停 230 毫秒，扣除這段暫停時間後，兩者刪除的字元數相同。HTML 使用各應用程式內建的 HTML 匯出功能；PDF 則使用 Zettlr 的 Simple PDF 設定檔和 MarkText 的 PDF 匯出功能。每次匯出計時都從最後一次點擊開始，接著再等一秒，確認完成的檔案已停止變動，並從每次匯出時間中扣除這一秒。我們在點擊後 0.3 秒才首次檢查檔案是否出現，因此匯出時間即使更短，顯示結果也至少會是這個時間。MarkText 的 HTML 匯出時間可能比顯示的更短。我們逐一檢查匯出檔案的內容是否與書籍一致：每個字元都依序相同，包含 Pandoc 以清單編號呈現的章節數字。"
+      "h": "15c2a61813ae",
+      "t": "2026 年 12 月 26 日，我們在一台配備 Apple M4 晶片和 16 GB 記憶體、執行 macOS 26.6.2 的 Mac mini 上，計時 Typora 1.14.18 和 Zettlr 4.11.1。我們在兩個應用程式中使用同一本 Markdown 書，是《Moby-Dick》的文字加上兩行，1,828,228 位元組，最後有一行 End 供切割工作用，各六輪，每個應用程式在其中三輪先跑。每項工作的中間時間算數，每項工作有 0.1 秒不用扣分，而且一項工作只有在至少一個應用程式需要一秒以上、或有任意單輪被排除時才算數。切割是選取除最後一行 End 之外的一切，然後切割並儲存，兩個應用程式中切割鍵和儲存鍵之間都有同樣的固定 230 ms 暫停；那個暫停算在兩者的切割時間裡，沒有它 Typora 會得 34.7 分，仍然是 D。HTML 匯出使用每個應用程式自己的 HTML 匯出，PDF 使用 Typora 的 PDF 匯出和 Zettlr 的 Simple PDF 設定。每次匯出的時鐘從最後一次點選開始，到完成的檔案完整且正確時停止。我們把每個匯出檔案的內容與原書作了檢查：每個字母按順序，包括 Zettlr 的 HTML 把章節數字寫成清單編號的那個。前三輪中，macOS 的通知服務在背景作用；我們沒有看到通知蓋在應用程式上，但我們在每項工作前後看了項目，不是工作中。我們也反覆計時同樣的小工作，看看這台 Mac 有多穩定。第一次檢查時間變動了 5.1%，剛超過我們的 5% 限制，第二次則是 4.5%。一個應用程式的時間變動 5.1% 可能讓 Zettlr 得到 B。若兩個應用程式的時間朝相反方向變動那麼多，Typora 可能得到 C。"
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "只測量了 Linux 上的 MarkText 和 Zettlr。Typora 未納入這次測試，因此沒有速度評分。"
+      "h": "9b2514c40996",
+      "t": "只有 Typora 和 Zettlr 在 Mac 上被計時。MarkText 不在這次測試中，所以這裡沒有速度等級。這涵蓋了在一台 Mac 上以兩個指定版本處理的一本長篇純文字 Markdown 書，以及 Zettlr 的 Simple PDF 設定，而不是 LaTeX 版本。圖片多的書或 LaTeX PDF 可能結果不同。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -473,8 +473,8 @@
       "t": "Zettlr 的投影片可在瀏覽器中開啟。Typora 需要 Pandoc 才能做到。"
     },
     "cmp:typora:row:daily-count.note": {
-      "h": "601470b5443b",
-      "t": "Typora 和 MarkText 都會計算文件字數。我們在 MarkText 程式碼中找不到每日字數總計功能。Typora 的指南沒有提到這項功能，而且其程式碼並未公開，因此無法排除它有這項功能的可能。"
+      "h": "d7900a703644",
+      "t": "Typora 和 MarkText 都會計算文件裡的字數，但兩者都不保留每日總數。Typora 的指南只列出文件計數，它的發行歷史沒有加每日計數。開發者的 Writing Stats 擴充套件會計算你每天寫的字數，但它需要 Typora 2.0 beta。"
     },
     "cmp:typora:row:phone.note": {
       "h": "97e34693087d",
@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Typora 的執行平台"
     },
-    "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "我們沒有為 Typora 計時評分。一次性的測試中，我們使用一本 1.8 MB 的書籍，在每個指令執行後約 1.25 秒查看結果。那時兩款編輯器都已插入文字，並在整本書中替換了指定字詞。Zettlr 也已刪除所有文字，Typora 則仍在處理這個步驟。Typora 無法開啟我們的 3.7 MB 檔案。"
-    },
-    "gr:alternatives/typora:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/typora:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora 在 2026 年 4 月發布 1.13 版，7 月發布 1.14 版，但它的清單有些更新沒有日期。"
@@ -619,6 +611,38 @@
     "cmp:typora:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
+    },
+    "alt:typora:app:zettlr.rev.q[3].text": {
+      "h": "1979d4cf6d53",
+      "t": "總的來說，我認為它是科學筆記或當 Zettelkasten 很好的工具，雖然我自從退出博士學位後，現在用得比較少了。"
+    },
+    "alt:typora:app:zettlr.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:typora:fb[1].q[2].text": {
+      "h": "079b6a7c29a0",
+      "t": "我唯一的抱怨是無法開啟 /Documents 以外的其他目錄。但我學到了可以用 Flatseal 給予存取權。"
+    },
+    "cmp:typora:fb[1].q[2].source": {
+      "h": "1c9d72f0579f",
+      "t": "Flathub，2025"
+    },
+    "cmp:typora:link[0]": {
+      "h": "aadbd1a95d29",
+      "t": "Typora 字數指南"
+    },
+    "cmp:typora:link[1]": {
+      "h": "db20c231ef01",
+      "t": "Typora 發行歷史"
+    },
+    "gr:alternatives/typora:MarkText:Performance.s": {
+      "h": "2e47387a4838",
+      "t": "我們只針對 Zettlr，在 Linux 上計時了 MarkText，每個各三輪。見[我們在 Linux 上的 MarkText 與 Zettlr 測試](/apps/reviews/marktext/#performance)。"
+    },
+    "gr:alternatives/typora:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
     }
   }
 }

@@ -25,8 +25,8 @@
       "t": "**如果你用過 Pro Tools，就會很熟悉。** SoundCraft 的版面配置相同，有用來編排的時間軸，也有獨立的混音器可調整音量平衡。\n\n如果你是從 Audacity 轉過來，需要花點時間熟悉。它看起來有點複雜，但你會發現每個人聲和每段音樂都有相同的控制列，只有幾個控制項。"
     },
     "rev:soundcraft:result": {
-      "h": "984dd7efade6",
-      "t": "**最大音量器可將音量較低的片段提高到指定音量**，這是大多數 Podcast 的最後處理步驟。\n\nSoundCraft 只會在匯出後顯示音量，因此請在匯出後檢查，必要時再調整。"
+      "h": "6de6e1384ea7",
+      "t": "**如果你要發布 MP3，請多安排一步。**SoundCraft 儲存 WAV、AIFF 或 FLAC，所以最後檔案你還需要另一個應用程式。"
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -89,20 +89,12 @@
       "t": "SoundCraft 時間軸上有鼓、貝斯、鍵盤、襯底、主旋律和琶音六條音軌"
     },
     "rev:soundcraft:slides[0].alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft 開啟 Midnight Groove 工作階段，並加入一段虛構的港灣琶音音軌。放大時間軸時，新音軌的聲音會顯示為平滑波形；縮小後則會回到較寬廣的檢視範圍。"
-    },
-    "rev:soundcraft:slides[0].clip.alt": {
-      "h": "8880404a6b22",
-      "t": "SoundCraft 開啟 Midnight Groove 工作階段，並加入一段虛構的港灣琶音音軌。放大時間軸時，新音軌的聲音會顯示為平滑波形；縮小後則會回到較寬廣的檢視範圍。"
+      "h": "c93e5bac4b85",
+      "t": "SoundCraft 中一集旁白節目，一條音軌上有人聲片段，兩條音樂音軌上有在其下方凹陷的音量線"
     },
     "rev:soundcraft:slides[1].alt": {
-      "h": "c372ff394f42",
-      "t": "SoundCraft 混音器，開啟 EQ、壓縮器和最大化器視窗"
-    },
-    "rev:soundcraft:slides[1].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "8880404a6b22",
+      "t": "SoundCraft 開啟 Midnight Groove 工作階段和一條虛構的港口琶音音軌。放大時間軸顯示新音軌的聲音是一道平滑波形，縮小回去則回到較寬的視野。"
     },
     "rev:soundcraft:perf": {
       "h": "66a9a48f2774",
@@ -269,8 +261,8 @@
       "t": "SoundCraft 能處理長時間錄音嗎？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "b07c0b1e778e",
-      "t": "**可以，但工作階段必須符合錄音的取樣率。** 如果不一致，結尾可能會在沒有提示的情況下遺失。\n\n我們一段將近兩小時的錄音，在取樣率不同的工作階段中少了最後 22 分鐘。取樣率一致時，整段錄音都成功匯入。\n\n匯入長篇訪談前，請先確認取樣率，之後再檢查錄音長度。"
+      "h": "51d98dfed0ff",
+      "t": "**可以，只要工作階段與錄音的取樣率相符。**若不相符，結尾可能在無警告下遺失。\n\n我們近兩小時的錄音，在設定為不同取樣率的工作階段中遺失了最後 22 分鐘。取樣率相符後，全部都進來了，所以匯入長訪談前請檢查取樣率，匯入後檢查長度。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -467,6 +459,22 @@
     "rev:soundcraft:note:recording": {
       "h": "7d6b6cfc5304",
       "t": "透過 Get 安裝的 SoundCraft 版本無法使用麥克風。從 SoundCraft 網站下載的桌面版可以錄音。"
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "SoundCraft 開啟 Midnight Groove 工作階段和一條虛構的港口琶音音軌。放大時間軸顯示新音軌的聲音是一道平滑波形，縮小回去則回到較寬的視野。"
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "SoundCraft 混音器，EQ、壓縮器和最大化器視窗都開啟著"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

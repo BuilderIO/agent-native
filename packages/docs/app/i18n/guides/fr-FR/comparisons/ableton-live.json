@@ -593,12 +593,12 @@
       "t": "Nous n’avons pas chronométré Ableton Live, car nous n’avons pas de copie avec une session ouverte."
     },
     "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "20e8f40d5419",
-      "t": "Nous avons chronométré Helio sur Linux, sans carte graphique, avec le même SoundFont que dans openDAW. Pour la plupart des autres vérifications de cette page, nous avons utilisé Helio sur un Mac."
+      "h": "5e97c32044c8",
+      "t": "Nous avons chronométré Helio et openDAW Studio sous Linux sans carte graphique, en utilisant le même SoundFont. La plupart de nos autres contrôles Helio ont été faits sur un Mac. L’ouverture de l’éditeur de notes compte dans la première tâche d’openDAW."
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "19221003b38a",
-      "t": "Nous avons chronométré openDAW Studio sur Linux, sans carte graphique, avec le même SoundFont que dans Helio. L’ouverture de l’éditeur de notes est incluse dans sa première tâche."
+      "h": "5e97c32044c8",
+      "t": "Nous avons chronométré Helio et openDAW Studio sous Linux sans carte graphique, en utilisant le même SoundFont. La plupart de nos autres contrôles Helio ont été faits sur un Mac. L’ouverture de l’éditeur de notes compte dans la première tâche d’openDAW."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
       "h": "e8f1a1898619",
@@ -685,8 +685,8 @@
       "t": "Impossible à tester pour l’instant"
     },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "aa05e71d6d24",
-      "t": "Les premières notes de version datées d’openDAW ont été publiées le November 30, 2026, et nous n’avons trouvé aucune version de l’application datée d’avant cette date."
+      "h": "63a12c7d2401",
+      "t": "Nous avons confirmé des mises à jour d’openDAW dans sept mois. Nous n’avons pas pu vérifier les mises à jour publiques dans les cinq autres."
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

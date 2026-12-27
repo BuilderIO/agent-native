@@ -89,24 +89,12 @@
       "t": "MailCraft 收件匣，完整功能區已展開，左側顯示資料夾，右側顯示郵件"
     },
     "rev:mailcraft:slides[0].alt": {
-      "h": "574a3d03d394",
-      "t": "MailCraft 行事曆中的一週虛構會議"
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 的內建示範收件匣正在捲動。錄影已加速，並顯示指標。"
     },
     "rev:mailcraft:slides[1].alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 內建示範收件匣的捲動畫面。錄影已加速，並顯示游標。"
-    },
-    "rev:mailcraft:slides[1].caption": {
-      "h": "6af48e7875d6",
-      "t": "內建示範收件匣，並非真實信箱。"
-    },
-    "rev:mailcraft:slides[1].clip.alt": {
-      "h": "fbf4ec8f5918",
-      "t": "MailCraft 0.17.1 內建示範收件匣的捲動畫面。錄影已加速，並顯示游標。"
-    },
-    "rev:mailcraft:slides[1].clip.caption": {
-      "h": "6af48e7875d6",
-      "t": "內建示範收件匣，並非真實信箱。"
+      "h": "574a3d03d394",
+      "t": "MailCraft 日曆中一週的虛構會議"
     },
     "rev:mailcraft:perf": {
       "h": "37bb48823a12",
@@ -199,10 +187,6 @@
     "rev:mailcraft:story:meetings.b[1].t[0]": {
       "h": "b91b3d2b786c",
       "t": "應用程式會在寄送更新或取消通知前先詢問您。我們尚未測試這項功能，因此請先和同事測試一封邀請。"
-    },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "t": "如果您使用個人 Outlook.com 帳戶，請繼續使用 Outlook。邀請、回覆和取消通知可能完全收不到。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -463,6 +447,18 @@
     "rev:mailcraft:note:linux": {
       "h": "2d77f7847038",
       "t": "在 Linux 上，請透過瀏覽器使用 Outlook。非官方的 Linux 應用程式只是包裝網頁版。MailCraft 則有自己的 Linux 應用程式。"
+    },
+    "rev:mailcraft:slides[0].caption": {
+      "h": "6af48e7875d6",
+      "t": "內建示範收件匣，不是真的信箱。"
+    },
+    "rev:mailcraft:slides[0].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 的內建示範收件匣正在捲動。錄影已加速，並顯示指標。"
+    },
+    "rev:mailcraft:slides[0].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "內建示範收件匣，不是真的信箱。"
     }
   }
 }

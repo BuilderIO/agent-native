@@ -129,8 +129,8 @@
       "t": "Glatte Schleifen über einer weichen Welle in Photoshop"
     },
     "rev:photocraft:perf": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor war auf einem Mac bei allen drei Aufgaben schneller**, mit dem deutlichsten Abstand beim Export einer PNG-Datei in voller Größe (etwa 1,6 Sekunden gegenüber 3,3 bei PhotoCraft). Beim Öffnen der 604 MB großen PSD-Datei war der Unterschied geringer (etwa 2,6 Sekunden gegenüber 3,1), beim Speichern der PSD mit Ebenen noch etwas geringer (etwa 3,9 Sekunden gegenüber 4,2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter einer B (75). Daher sollten Sie den Unterschied bei der Note nicht überbewerten. In Compositor war ein schwacher Rest des Öffnen-Dialogs noch am Ausblenden, als unser Timer das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte dadurch um bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B erreichen.\n\nBeide Editoren erhielten jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Rasterebenen unverändert. Es handelte sich um einfache Bildebenen. Der Test sagt daher nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben.\n\nWir haben die Zeitmessung für Photoshop in diesem Vergleich noch nicht abgeschlossen."
+      "h": "ab4735a165b3",
+      "t": "**Compositor sparte bei PNG-Exporten in voller Größe am meisten Zeit** auf dem Mac. Eine PNG dauerte in Compositor etwa 1.6 Sekunden und in PhotoCraft 3.3 Sekunden.\n\nDas Öffnen der mehrlagigen PSD und das erneute Speichern lagen näher beieinander. Compositor beendete jeden Vorgang weniger als eine halbe Sekunde vor PhotoCraft."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -771,6 +771,22 @@
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "hl:photocraft[0].text": {
+      "h": "0e6a6dd56e5a",
+      "t": "…Ich lud PhotoCraft herunter… und habe seitdem nicht zurückgeschaut. Es ist kostenlos, es kommt mir vertraut vor und es kann alles, was ich brauche."
+    },
+    "hl:photocraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:photocraft[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft ist sehr instabil und schließt sich unerwartet, während ich arbeite. Am häufigsten passiert das, wenn ich zwei Ebenen auswähle und zusammenführe."
+    },
+    "hl:photocraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

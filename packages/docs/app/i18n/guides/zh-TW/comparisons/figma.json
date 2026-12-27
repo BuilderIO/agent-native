@@ -265,12 +265,12 @@
       "t": "OpenPencil 畫布上並排顯示三個設計：展覽節目冊、海報和票券，三者都使用葛飾北齋的富士山版畫。右側有選用的 Export sets 模組，提供 PNG 1×、2×、3× 和 SVG 按鈕。"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。橘色的登船徽章變藍，又復原成橘色，然後徽章與標籤被拖到右邊再拖回來。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。橘色的登船徽章變藍，又復原成橘色，然後徽章與標籤被拖到右邊再拖回來。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "我們查證到的 OpenPencil 設計編輯器第一手使用者意見少於 10 則，因此沒有為使用者回饋評分。"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報太少"
     }
   }
 }

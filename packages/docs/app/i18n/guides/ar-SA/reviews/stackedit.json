@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**الصور المحفوظة بجانب ملف Markdown لا تنتقل معه**، لذا تحقّق من صفحة تتضمن صورًا قبل مشاركتها."
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "يعرض StackEdit ملاحظات Markdown على اليسار والصفحة المنسّقة على اليمين. يتحرك الجانبان معًا إلى قائمة تحقق، حيث يُضاف نص إلى أحد البنود وتوضع عليه علامة. ثم تُلغى التعديلات وتعود الصفحة إلى أعلاها."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "هل يناسب StackEdit الصفحات التي تحتوي على صور ومخططات؟"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "قد تظهر مخططات Mermaid على هيئة رموز، كما حدث للمخططات الأربعة في أحد ملفاتنا. تحقّق من وضع القراءة قبل مشاركة الصفحة، وإذا كنت تحتفظ بالصور بجانب كتابتك، فـTypora أنسب لك."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "إذا كنت تحفظ الصور بجانب كتاباتك، فـ Typora أنسب لك."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "تسرد القائمة Google Drive وDropbox وGitHub وGitLab. أفاد بعض المستخدمين بأن Google حظرت الوصول إلى Drive، لذا افتح ملاحظة قصيرة من الوجهة قبل نقل مزيد من عملك."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "افتح ملاحظة قصيرة من الوجهة قبل نقل مزيد من العمل."
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "هل ستكون ملاحظاتي آمنة في StackEdit؟"
@@ -227,10 +215,6 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
       "t": "يحتفظ StackEdit بالملاحظات في المتصفح الذي كتبتها فيه. احفظ نسخة Markdown في مكان آخر قبل مسح بيانات المتصفح أو الانتقال إلى جهاز آخر."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "يحفظ StackEdit الملاحظات في المتصفح الذي كتبتها فيه. احفظ نسخة Markdown في مكان آخر قبل مسح بيانات المتصفح أو الانتقال إلى جهاز آخر."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "كيفية إعداد مشروع في Zettlr"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "لم نقيّم سرعة هذه التطبيقات. وفي تجربة باستخدام نص يقارب الحد الأقصى الذي يقبله StackEdit، لم نتمكن من قياس وقت كل مهمة على نحو منصف."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "لم يُقيّم"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "أصدر Typora الإصدار 1.13 في أبريل 2026 والإصدار 1.14 في يوليو، لكن بعض التحديثات في قائمته بلا تواريخ."
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "لا يوجد سجل علني"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "لم نقيّم سرعة هذه التطبيقات. وفي تجربة باستخدام نص يقارب الحد الأقصى الذي يقبله StackEdit، لم نتمكن من قياس وقت كل مهمة على نحو منصف."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "لم يُقيّم"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

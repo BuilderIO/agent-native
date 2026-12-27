@@ -643,6 +643,38 @@
     "rev:opencode:note:desktop-app": {
       "h": "f75e4c2bf7f0",
       "t": "兩者都有桌面應用程式，讓您也能在終端機以外的地方工作。"
+    },
+    "hl:opencode[0].text": {
+      "h": "7e4c9a4bf4d4",
+      "t": "我用 opencode 搭配本機的 Qwen 3.6 或 GLM 4.7 模型，在 llama.cpp 中執行，對於大量程式碼和程式碼分析工作，我對它非常滿意。"
+    },
+    "hl:opencode[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[1].text": {
+      "h": "2a32ed584c4b",
+      "t": "我只使用 OpenCode 的免費模型，偶爾訂閱 OpenAi 或 Anthropic 的 20 美元方案，就能從中做出完整／可運作的產品。"
+    },
+    "hl:opencode[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[2].text": {
+      "h": "19cd7d8ea04b",
+      "t": "我以前用 OpenCode 處理 API 用量，但問題太多且遲未修復，怪問題也太多，我受不了要一直繞過它們，所以改用 Oh my Pi。"
+    },
+    "hl:opencode[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:opencode[3].text": {
+      "h": "2618a4cab086",
+      "t": "我上次試 OpenCode 是在一台 tiny VPS 上，OpenCode 啟動時試圖吃掉超過 2GB RAM，機器就停止回應了。"
+    },
+    "hl:opencode[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

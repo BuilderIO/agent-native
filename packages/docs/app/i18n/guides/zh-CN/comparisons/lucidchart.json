@@ -605,12 +605,12 @@
       "t": "10 个 VSDX 文件中有 8 个通过"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "未检查"
+      "h": "1214e6708013",
+      "t": "网页编辑器可以导入 SQL，但不能导出 SQL"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "全部 10 个 VSDX 文件都能打开，但 draw.io 将其中两个文件里的直撇号改成了角分符号。在另一项单独测试中，**10 个较旧 VDX 文件中有 0 个能打开**。我们没有测试复制和粘贴或 JSON。"
+      "h": "aad1de4bce57",
+      "t": "全部 10 个 VSDX 文件都打开了，但 draw.io 在其中两个文件里把直撇号改成了 prime 记号。在单独测试中，**10 个较旧的 VDX 文件中有 0 个打开**。我们没有尝试复制粘贴、导入 JSON，或把 Lucidchart 中的 SQL 移到 draw.io 中。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "Lucidchart 需要 Team 方案，drawDB 则将此功能列在 Solo Pro 方案下。Mermaid Live Editor 会在浏览器中保留历史记录。在 Excalidraw 中，如果你在修改前保存了快照链接，就可以重新打开快照。在 draw.io 中，Google Drive 会保留较早的版本。"
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "Lucidchart 导出的 SQL 不包含表之间的连接关系。drawDB 的 PostgreSQL 导出代码会为表间连接写入外键。draw.io 可以将 SQL 转换成图表，但我们无法确认它能否反向转换。"
+      "h": "b96e0a304e96",
+      "t": "Lucidchart 的 SQL 省略了表间链接。drawDB 的 PostgreSQL 导出代码会为表间链接写出外键。标准 draw.io 网页编辑器可以导入 SQL，但没有把图导出为 SQL 的选项。"
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "draw.io 33.0.9 对 Visio 文件的处理"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我们找到的带日期发布记录涵盖了 Excalidraw 的绘图库和付费服务，没有找到免费网页版应用的带日期记录。"
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "没有带日期的发布记录"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "我们尚未测试此项功能。需要 Lucidchart 账号。"
@@ -1009,12 +1001,12 @@
       "t": "未测试"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "我们找不到 Mermaid Live Editor 本身的带日期版本记录，只有它所使用的图表语言的版本记录。"
+      "h": "4fd1573def43",
+      "t": "我们确认了 Mermaid Live Editor 在七个月内有变化。我们无法确认编辑器本身在其他五个月内有更新。"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "没有带日期的版本记录"
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",

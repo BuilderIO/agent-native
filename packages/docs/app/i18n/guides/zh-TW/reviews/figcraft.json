@@ -260,10 +260,6 @@
       "h": "dbb8e79acb58",
       "t": "**調整頁面大小時，FigCraft 可以重新排列網格。**開啟換行後，版面配置從四欄變成兩欄時，前兩張行程卡片會移到標題下方。"
     },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "我們在 FigCraft 製作的頁面上測試了這項功能。如果您要從 Figma 匯入版面配置，請在預計使用的每種寬度下檢查。"
-    },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
       "t": "FigCraft 中的旅遊頁面，包含一張標題卡片和六張行程卡片。頁面變窄時，卡片會換行並排列成較少欄數；頁面再次變寬時，卡片也會重新排列。"

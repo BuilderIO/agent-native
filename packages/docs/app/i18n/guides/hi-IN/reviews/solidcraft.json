@@ -579,6 +579,30 @@
     "gr:reviews/solidcraft:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं सकते"
+    },
+    "hl:solidcraft[0].text": {
+      "h": "4afb8e3a20a1",
+      "t": "अधिकांश cad प्रोग्रामों से stl फ़ाइलें संपादित करना आसान नहीं है, लेकिन solidcraft में रूपांतरण विकल्प पहले ऐसे हैं जिन्होंने इसे कुछ हद तक आसान बनाया है।"
+    },
+    "hl:solidcraft[0].source": {
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking, 29 नवंबर 2026"
+    },
+    "hl:solidcraft[1].text": {
+      "h": "1f0fff9737e4",
+      "t": "मैंने इसे पेन्सिल स्केच की एक फ़ोटो और एक पैराग्राफ़ दिया; कुछ मिनट बाद मेरे पास एक 3D मॉडल था।"
+    },
+    "hl:solidcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:solidcraft[2].text": {
+      "h": "65f706c1050f",
+      "t": "मैंने Solidcraft को भी हाल ही में आज़माया है, यह प्रभावशाली सॉफ़्टवेयर है लेकिन बहुत धीमा है और मैं बग्स में फँसता रहता हूँ, इसलिए FreeCAD अभी भी जीतता है।"
+    },
+    "hl:solidcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

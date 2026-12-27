@@ -25,8 +25,8 @@
       "t": "**Pro Tools를 써 보셨다면 익숙하게 느껴질 거예요.** SoundCraft는 같은 방식으로 구성되어 있어요. 편곡용 타임라인과 음량 조절용 믹서가 따로 있습니다.\n\nAudacity에서 옮겨 오신다면 익숙해지는 데 시간이 걸릴 수 있어요. 처음엔 복잡해 보이지만, 모든 음성과 음악이 같은 몇 가지 조절 기능이 있는 동일한 트랙으로 되어 있다는 걸 알게 되면 한결 쉬워집니다."
     },
     "rev:soundcraft:result": {
-      "h": "984dd7efade6",
-      "t": "**마스터 리미터를 사용하면 조용한 구간의 음량을 설정한 수준까지 높일 수 있어**, 대부분의 팟캐스트에서 마지막으로 거치는 단계예요.\n\nSoundCraft는 내보낸 후에만 음량을 표시하므로, 내보낸 파일에서 확인하고 필요하면 다시 조정하세요."
+      "h": "6de6e1384ea7",
+      "t": "**MP3를 게시한다면 한 단계를 더 계획하세요.** SoundCraft는 WAV, AIFF 또는 FLAC으로 저장하므로 최종 파일을 만들려면 다른 앱이 필요합니다."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -89,20 +89,12 @@
       "t": "타임라인에 드럼, 베이스, 건반, 패드, 리드, 아르페지오 등 여섯 트랙이 있는 SoundCraft"
     },
     "rev:soundcraft:slides[0].alt": {
-      "h": "8880404a6b22",
-      "t": "Midnight Groove 세션과 임의로 만든 harbor 아르페지오 트랙이 열린 SoundCraft. 타임라인을 확대하면 새 트랙의 소리가 매끄러운 파형으로 보이고, 다시 축소하면 넓은 화면으로 돌아옵니다."
-    },
-    "rev:soundcraft:slides[0].clip.alt": {
-      "h": "8880404a6b22",
-      "t": "Midnight Groove 세션과 임의로 만든 harbor 아르페지오 트랙이 열린 SoundCraft. 타임라인을 확대하면 새 트랙의 소리가 매끄러운 파형으로 보이고, 다시 축소하면 넓은 화면으로 돌아옵니다."
+      "h": "c93e5bac4b85",
+      "t": "SoundCraft의 내레이션 에피소드로, 한 트랙에는 음성 클립이 있고 두 음악 트랙에는 그 아래로 꺾이는 음량 선이 있습니다"
     },
     "rev:soundcraft:slides[1].alt": {
-      "h": "c372ff394f42",
-      "t": "EQ, 컴프레서, 맥시마이저 창이 열린 SoundCraft 믹서"
-    },
-    "rev:soundcraft:slides[1].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
+      "h": "8880404a6b22",
+      "t": "Midnight Groove 세션과 만들어낸 항구 아르페지오 트랙이 있는 SoundCraft. 타임라인에서 확대하면 새 트랙의 소리가 부드러운 파도로 보이고, 다시 축소하면 넓은 뷰로 돌아갑니다."
     },
     "rev:soundcraft:perf": {
       "h": "66a9a48f2774",
@@ -269,8 +261,8 @@
       "t": "SoundCraft에서 긴 녹음을 처리할 수 있나요?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "b07c0b1e778e",
-      "t": "**네, 세션의 샘플 레이트가 녹음 파일과 같다면 가능합니다.** 다르면 경고 없이 끝부분이 사라질 수 있습니다.\n\n거의 두 시간 분량의 녹음 파일을 샘플 레이트가 다른 세션에서 열었더니 마지막 22분이 사라졌습니다. 샘플 레이트를 맞추자 전체 파일이 들어왔습니다.\n\n긴 인터뷰를 가져오기 전에 샘플 레이트를 확인하고, 가져온 뒤에는 파일 길이도 확인하세요."
+      "h": "51d98dfed0ff",
+      "t": "**네, 세션이 녹음의 샘플 속도와 일치한다면요.** 일치하지 않으면 경고 없이 끝부분이 사라질 수 있습니다.\n\n거의 두 시간 분량의 저희 녹음은 다른 속도로 설정된 세션에서 마지막 22분을 잃었습니다. 속도를 맞추자 전체가 들어왔으므로, 긴 인터뷰를 가져오기 전에 속도를 확인하고 가져온 뒤 길이를 확인하세요."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -467,6 +459,22 @@
     "rev:soundcraft:note:recording": {
       "h": "7d6b6cfc5304",
       "t": "Get으로 설치하는 SoundCraft 버전에서는 마이크를 사용할 수 없습니다. SoundCraft 웹사이트에서 받은 데스크톱 버전에서는 녹음할 수 있습니다."
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "Midnight Groove 세션과 만들어낸 항구 아르페지오 트랙이 있는 SoundCraft. 타임라인에서 확대하면 새 트랙의 소리가 부드러운 파도로 보이고, 다시 축소하면 넓은 뷰로 돌아갑니다."
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "EQ, 컴프레서, 맥시마이저 창이 열린 SoundCraft 믹서"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
     }
   }
 }

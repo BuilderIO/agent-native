@@ -843,6 +843,54 @@
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "Zed ist vollständig Open Source. Der Kern von VS Code ist Open Source, aber die von Microsoft heruntergeladene App enthält zusätzlich proprietäre Bestandteile."
+    },
+    "hl:zed[0].text": {
+      "h": "043c1b6fb147",
+      "t": "Ich bin vor etwa drei Monaten zu Zed gewechselt und bin ehrlich gesagt begeistert. Es funktioniert einfach, es ruckelt nicht und es frisst nicht meinen ganzen RAM."
+    },
+    "hl:zed[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[1].text": {
+      "h": "95486f076a09",
+      "t": "Ich nutze Zed täglich seit der Linux-Version nach Jahren mit Neovim - es ist einfach so gut."
+    },
+    "hl:zed[1].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[2].text": {
+      "h": "fb432c0bdf93",
+      "t": "Das Multibuffer-Ergebnis ist so schön für \"praktisches\" Suchen und Ersetzen."
+    },
+    "hl:zed[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[3].text": {
+      "h": "ff433dfc95d3",
+      "t": "Ich möchte Zed wirklich gern nutzen, ihr technischer Ansatz und ihr Produktdesign scheinen großartig. Ich musste die Nutzung jedoch nach wenigen Monaten einstellen, weil der TypeScript-LSP einfach unerträglich langsam war. Eine Größenordnung langsamer als VSCode, oft über 10 Sekunden, um eine Änderung zu typprüfen."
+    },
+    "hl:zed[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:zed[4].text": {
+      "h": "6de714499ab1",
+      "t": "Bricht bei jedem Update, besonders remote."
+    },
+    "hl:zed[4].source": {
+      "h": "54a0ad7979dc",
+      "t": "Flathub, 2026"
+    },
+    "hl:zed[5].text": {
+      "h": "72440571602f",
+      "t": "Vielleicht muss ich mich nur daran gewöhnen, aber Code-Review mit der Git-Integration ist für mich einfach schwer nachzuvollziehen; ein riesiger Editor mit jeder Änderung darin ist für mich einfach schwerer zu verstehen, als jede Datei einzeln zu zeigen; so war es ermüdend, die großen von LLMs erzeugten Änderungen zu reviewen."
+    },
+    "hl:zed[5].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

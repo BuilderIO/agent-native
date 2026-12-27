@@ -260,10 +260,6 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft peut réorganiser une grille lorsque vous redimensionnez la page.** Avec le retour à la ligne activé, les deux premiers trajets passent sous le titre quand la mise en page passe de quatre colonnes à deux."
     },
-    "rev:figcraft:story:trip-card-layout.b[1].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Nous avons essayé cette fonction sur une page créée dans FigCraft. Si vous importez une mise en page depuis Figma, vérifiez-la à chaque largeur prévue."
-    },
     "rev:figcraft:story:trip-card-layout.clip.alt": {
       "h": "02ce8ded400f",
       "t": "Page de voyage dans FigCraft avec une carte de titre et six cartes de séjour. La page se rétrécit, les cartes passent à un nombre inférieur de colonnes, puis la page s’élargit à nouveau."

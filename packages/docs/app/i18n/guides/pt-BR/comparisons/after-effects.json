@@ -569,28 +569,12 @@
       "t": "Guia da Adobe para reunir arquivos"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "A lista pública de recursos da Adobe registra atualizações do After Effects em janeiro, abril, junho e setembro de 2026, mas foi atualizada pela última vez em setembro, então não podemos contabilizar o ano inteiro."
+      "h": "18116431e81a",
+      "t": "Confirmamos atualizações do After Effects em cinco meses: janeiro, abril, junho, setembro e novembro de 2026. Não encontramos datas de lançamento para os outros sete."
     },
     "gr:alternatives/after-effects:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "Sem registro público"
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "O After Effects e o EffectCraft renderizaram nosso projeto de teste com 69 camadas da mesma maneira nos oito quadros que verificamos. Ainda não terminamos de cronometrar, então ainda não há nota de velocidade."
-    },
-    "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Não comparado"
-    },
-    "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "O After Effects e o EffectCraft renderizaram nosso projeto de teste com 69 camadas da mesma maneira nos oito quadros que verificamos. Ainda não terminamos de cronometrar, então ainda não há nota de velocidade."
-    },
-    "gr:alternatives/after-effects:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Não comparado"
     },
     "gr:alternatives/after-effects:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
@@ -623,6 +607,50 @@
     "cmp:after-effects:fb[1].q[1].source": {
       "h": "153caa894202",
       "t": "Hashnode, 2026"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**Espere uma longa espera ao renderizar no EffectCraft.** Doze segundos de vídeo 1080p levaram cerca de 91 segundos nele, contra menos de nove no After Effects.\n\nAs pré-visualizações são mais próximas. Preparar 300 quadros para reprodução suave levou cerca de 13 segundos contra nove, e mostrar oito quadros em resolução total levou cerca de três segundos contra um.\n\nCronometramos a edição web do EffectCraft no Chrome com um projeto feito de retângulos em movimento, então um projeto com vídeo, texto ou efeitos pode se comportar de forma diferente."
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "Tempos medianos para três tarefas com um projeto de 69 camadas, três rodadas cada · 26 de dezembro de 2026"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "Em 26 de dezembro de 2026, cronometramos o Adobe After Effects 27.0.1 e a edição web 0.26.0 do EffectCraft no Chrome 159.0.8154.113, no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Cada app executou três rodadas, e conta o tempo do meio. Ambos abriram o mesmo projeto: 69 camadas em cinco composições, com 2,400 retângulos que se movem, desaparecem e se misturam uns com os outros, a 1,920 por 1,080 pixels e 25 quadros por segundo. A primeira tarefa prepara todos os 300 quadros para reprodução suave, de ativar Cache Frames When Idle até a barra de pré-visualização parar de mudar. A segunda mostra oito quadros em resolução total e soma as oito esperas. A terceira renderiza 12 segundos de vídeo 1080p em ProRes 422 HQ, do clique em Renderizar até o arquivo de vídeo estar completo. Ambos os apps esperam antes de preencher a pré-visualização, 2 segundos no After Effects (o menor que ele aceita) e 1 segundo no EffectCraft, e essas esperas estão nos tempos da primeira tarefa. Cada app ganha um décimo de segundo por tarefa sem desconto, oito décimos para os oito quadros, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais."
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "Testamos um projeto feito de retângulos. Ele não tem desfoque, texto, clipes de vídeo, imagens, máscaras, 3D ou efeitos, então o resultado nada diz sobre eles. Cronometramos a edição web do EffectCraft no Chrome, não um app no Mac. Não comparamos qualidade de imagem. O After Effects não mostra como codifica o vídeo, então não podemos dizer por que a renderização levou mais tempo."
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como cronometramos, e cada execução"
+    },
+    "cmp:after-effects:fb[2].miss": {
+      "h": "7102132bf46e",
+      "t": "**Edição de linha do tempo mais rápida.** Uma pessoa no Linux achou dolorosamente lenta, embora ainda útil para pequenas edições."
+    },
+    "cmp:after-effects:trial.metric": {
+      "h": "e624ef9f0d57",
+      "t": "After Effects e EffectCraft em um Mac"
+    },
+    "cmp:after-effects:trial.summary": {
+      "h": "14f9768ed222",
+      "t": "**Espere uma longa espera ao renderizar no EffectCraft.** Doze segundos de vídeo 1080p levaram cerca de 91 segundos nele, contra menos de nove no After Effects.\n\nAs pré-visualizações são mais próximas. Preparar 300 quadros para reprodução suave levou cerca de 13 segundos contra nove, e mostrar oito quadros em resolução total levou cerca de três segundos contra um.\n\nCronometramos a edição web do EffectCraft no Chrome com um projeto feito de retângulos em movimento, então um projeto com vídeo, texto ou efeitos pode se comportar de forma diferente."
+    },
+    "cmp:after-effects:trial.method": {
+      "h": "f88456ae385d",
+      "t": "Em 26 de dezembro de 2026, cronometramos o Adobe After Effects 27.0.1 e a edição web 0.26.0 do EffectCraft no Chrome 159.0.8154.113, no mesmo Mac com chip M4, 16 GB de memória e macOS 26.6.2. Cada app executou três rodadas, e conta o tempo do meio. Ambos abriram o mesmo projeto: 69 camadas em cinco composições, com 2,400 retângulos que se movem, desaparecem e se misturam uns com os outros, a 1,920 por 1,080 pixels e 25 quadros por segundo. A primeira tarefa prepara todos os 300 quadros para reprodução suave, de ativar Cache Frames When Idle até a barra de pré-visualização parar de mudar. A segunda mostra oito quadros em resolução total e soma as oito esperas. A terceira renderiza 12 segundos de vídeo 1080p em ProRes 422 HQ, do clique em Renderizar até o arquivo de vídeo estar completo. Ambos os apps esperam antes de preencher a pré-visualização, 2 segundos no After Effects (o menor que ele aceita) e 1 segundo no EffectCraft, e essas esperas estão nos tempos da primeira tarefa. Cada app ganha um décimo de segundo por tarefa sem desconto, oito décimos para os oito quadros, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. Testamos um projeto feito de retângulos. Ele não tem desfoque, texto, clipes de vídeo, imagens, máscaras, 3D ou efeitos, então o resultado nada diz sobre eles. Cronometramos a edição web do EffectCraft no Chrome, não um app no Mac. Não comparamos qualidade de imagem. O After Effects não mostra como codifica o vídeo, então não podemos dizer por que a renderização levou mais tempo."
+    },
+    "cmp:after-effects:trial.gn[Adobe After Effects]": {
+      "h": "f47994aeaf23",
+      "t": "Cronometramos o After Effects contra a edição web do EffectCraft no Chrome em um Mac. O HyperFrames não estava neste teste."
+    },
+    "cmp:after-effects:trial.gn[EffectCraft]": {
+      "h": "f47994aeaf23",
+      "t": "Cronometramos o After Effects contra a edição web do EffectCraft no Chrome em um Mac. O HyperFrames não estava neste teste."
     }
   }
 }

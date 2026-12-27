@@ -13,8 +13,8 @@
       "t": "Zettlr は、長めの文章を書く人や、**下書きが引用元を添えた章へと育っていく**書き手に向いた、無料の Markdown エディターです。引用、ノート間のリンク、文書全体の書き出し機能が最初から備わっています。短い文章なら、もっとシンプルなツールで十分です。"
     },
     "rev:zettlr:speed": {
-      "h": "6172178bc2a4",
-      "t": "LinuxでMarkTextと比較し、それぞれ3回計測しました。Typoraは今回のテストに含まれていません。"
+      "h": "86cf6a5c6a88",
+      "t": "Mac 上で Typora と比較し、各 6 ラウンドで計測しました。Linux 上で MarkText と比較したところ、Zettlr は D (34.4) でした。MarkText の方がはるかに速くエクスポートするためです。"
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -113,8 +113,8 @@
       "t": "図、ダイアグラム、50語中46語の執筆状況を示すリングを表示した Zettlr"
     },
     "rev:zettlr:perf": {
-      "h": "79745814533c",
-      "t": "**Zettlrは本全体の切り取りと保存を約0.3秒で終えましたが、HTMLとPDFの書き出しにはそれぞれ約4.6秒と5.7秒かかりました。** MarkTextはHTMLを書き出すのに0.5秒未満、PDFには約1.8秒かかり、切り取りと保存は約3.6秒でした。どちらもLinuxで計測しました。Typoraは今回のテストに含まれていません。"
+      "h": "55cfabb91cb0",
+      "t": "**Mac では、Zettlr は約 3.7 秒で本全体を PDF として保存しました。Typora は約 6.2 秒かかりました。**本のほぼすべてをカットして保存する作業は Zettlr で約 0.24 秒、Typora で 1.86 秒でした。Typora は本を Web ページ (HTML) として保存するのが速く、約 1.9 秒対 2.8 秒でした。Linux 上で MarkText と比較した別のテストでは、Zettlr は D (34.4) でした。MarkText の方がはるかに速くエクスポートするためです。そのテストは MarkText レビューにあります。"
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -389,8 +389,8 @@
       "t": "Zettlr では、フォルダを1つのプロジェクトにできます。Typora にもこの機能を求める声がありますが、要望はまだ対応中です。"
     },
     "rev:zettlr:note:daily-count": {
-      "h": "613e4b77bc05",
-      "t": "Typora は文書内の単語数を数えます。ガイドには1日の合計数について記載がなく、コードも公開されていないため、対応していないとは言い切れません。"
+      "h": "3fe8896b317c",
+      "t": "Typora は文書の単語数を数えます。Typora 自体には毎日の合計はありません。制作者の Writing Stats アドオンは毎日書いた単語を数えますが、Typora 2.0 beta が必要です。"
     },
     "rev:zettlr:note:export-word": {
       "h": "05d8b24d0bef",
@@ -479,14 +479,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Zettlr でプロジェクトを設定する方法"
-    },
-    "gr:reviews/zettlr:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "Typoraの評価用計測はしていません。1.8 MBの本を使った単発の確認では、各コマンドの約1.25秒後に状態を確認しました。その時点で、どちらのエディターも本文の挿入と、文書全体の単語の置換を終えていました。Zettlrは本文全体の切り取りも終えていましたが、Typoraはその作業中でした。Typoraでは3.7 MBのファイルを開けませんでした。"
-    },
-    "gr:reviews/zettlr:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "gr:reviews/zettlr:Typora:Development.s": {
       "h": "e6d09f6b428f",

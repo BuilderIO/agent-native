@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:concat:tradeoff": {
-      "h": "1d6f2780f300",
-      "t": "**Una etiqueta no sigue a alguien automáticamente.** CapCut puede hacerlo, pero en Concat tienes que ajustar la posición con fotogramas clave. Si no, la etiqueta se queda fija mientras el sujeto se aleja.\n\nEl ajuste Tracking, dentro de Text, solo cambia el espacio entre letras."
+      "h": "fd6a2ed9c6cf",
+      "t": "**Una etiqueta no seguirá a alguien por sí sola.** CapCut puede hacerlo automáticamente, pero en Concat tú marcas la posición con fotogramas clave o la etiqueta se queda quieta mientras el sujeto se aleja. No te dejes engañar por el ajuste Tracking en Text, que solo cambia el espacio entre letras."
     },
     "rev:concat:takeaway": {
       "h": "2394d551d11f",
@@ -353,8 +353,8 @@
       "t": "¿Puedes poner una imagen sobre el vídeo en Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "059be5e541fa",
-      "t": "**Sí, para una superposición sencilla.** Una máscara puede recortar una foto en forma de círculo y colocarla sobre el plano.\n\nLa nuestra seguía en su sitio después de volver a abrir el proyecto. No la hemos probado con un segundo vídeo, como una grabación de cámara web.\n\n**No cuentes con que Concat sustituya un fondo irregular.** Eliminó casi todo un cielo azul, pero quedaron franjas alrededor de las torres de lanzamiento.\n\nNo probamos una pantalla verde real ni la eliminación automática del fondo en personas."
+      "h": "a1f0e1d3d173",
+      "t": "**Sí, para un inserto sencillo.** Una máscara puede recortar una foto a un círculo y colocarla sobre la toma. La nuestra seguía en su sitio después de reabrir el proyecto. No lo hemos probado con un segundo video, como una grabación de webcam.\n\n**No cuentes con que Concat reemplace un fondo irregular.** Despejó la mayor parte de un cielo azul, pero quedaron rastros alrededor de las torres de lanzamiento. No probamos un croma verde real ni su recorte automático de personas."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -409,18 +409,6 @@
       "t": "**Sí, salvo en iPhone.** Concat tiene versiones para Windows, Mac, Linux y Android, pero no hay una versión actual para iPhone."
     },
     "rev:concat:qa[3][2]": {
-      "h": "284a6c61cab8",
-      "t": "Requisitos del sistema de Concat"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "¿Concat funciona en mi teléfono o computadora?"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**Sí, salvo que uses un iPhone.** Concat tiene versiones para Windows, Mac, Linux y Android, pero actualmente no para iPhone."
-    },
-    "rev:concat:qa[4][2]": {
       "h": "284a6c61cab8",
       "t": "Requisitos del sistema de Concat"
     },
@@ -592,14 +580,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "5f0597073f3f",
-      "t": "CapCut tiene una calificación de velocidad en nuestra comparativa de CapCut. Compararemos ambos aquí después de dos rondas más con Concat, ya que sus tiempos variaron demasiado en las primeras tres."
-    },
-    "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Sin comparar"
-    },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
       "t": "Probamos un proyecto que hicimos en CapCut. Para poner una nota hacen falta 10 proyectos publicados por otras personas con sus archivos multimedia originales."
@@ -609,8 +589,8 @@
       "t": "Sin nota"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "01720f4893db",
-      "t": "En nuestras primeras tres rondas, los tiempos de Concat para abrir un proyecto e importar clips variaron demasiado. Estamos realizando dos rondas más antes de calificar su velocidad."
+      "h": "50630e63673a",
+      "t": "Calificamos la velocidad de Concat en nuestra [comparación con CapCut](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",

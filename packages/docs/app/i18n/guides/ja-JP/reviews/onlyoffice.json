@@ -85,28 +85,16 @@
       "t": "ONLYOFFICE で作成したヨセミテのレポート。ページ上部に短いタブと大きなスタイル見本が表示されています。"
     },
     "rev:onlyoffice:slides[0].alt": {
-      "h": "230e5c0c14df",
-      "t": "架空のフェリー時刻表を開き、目次パネルを表示した ONLYOFFICE の文書。"
-    },
-    "rev:onlyoffice:slides[0].clip.alt": {
-      "h": "230e5c0c14df",
-      "t": "架空のフェリー時刻表を開き、目次パネルを表示した ONLYOFFICE の文書。"
+      "h": "9298dd1a8460",
+      "t": "ONLYOFFICE の写真契約の左側にある 2 人のレビュアーのコメント。"
     },
     "rev:onlyoffice:slides[1].alt": {
-      "h": "dde878268b88",
-      "t": "星雲の大きな写真を載せた、ONLYOFFICE のニュースレター。"
-    },
-    "rev:onlyoffice:slides[1].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA、STScI"
+      "h": "230e5c0c14df",
+      "t": "作り話のフェリー時刻表を含む ONLYOFFICE 文書。目次パネルが開いています。"
     },
     "rev:onlyoffice:slides[2].alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE のスプレッドシートエディターで作成した架空のフェリー時刻表。「残りの自転車」を6から10に変えると、合計が23から27に更新され、元に戻すと両方が戻ります。"
-    },
-    "rev:onlyoffice:slides[2].clip.alt": {
-      "h": "732869b4b85c",
-      "t": "ONLYOFFICE のスプレッドシートエディターで作成した架空のフェリー時刻表。「残りの自転車」を6から10に変えると、合計が23から27に更新され、元に戻すと両方が戻ります。"
+      "h": "dde878268b88",
+      "t": "ONLYOFFICE の広い星雲写真を含むニュースレター。"
     },
     "rev:onlyoffice:perf": {
       "h": "bdb5695d0c5e",
@@ -141,8 +129,8 @@
       "t": "Homebrew には、確認した12か月それぞれで Word for Mac の新しいバージョンが掲載されています。"
     },
     "rev:onlyoffice:method[7][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "2026年12月23日に Word 16.118 を自分たちでテストし、引用、AI ライティングパネル、段組み、検索と置換を確認しました。12月24日には、Word、ONLYOFFICE 10.0.0、GenOffice Docs 0.15.259 の印刷ウィンドウでページ選択を確認しました。印刷はしていません。同じ日に、Agent-Native Desktop 0.2.2068 と Chrome で WordCraft 0.21.0 のWeb版から印刷を試しました。Word が Linux で動くかどうかは確認できませんでした。これは0点として扱っており、どちらの答えでも「機能」の評価文字は変わりません。"
+      "h": "910ce01d0df0",
+      "t": "2026 年 12 月 23 日に Word 16.118 自体をテストし、引用、AI ライティングパネル、テキストカラム、検索と置換を確認しました。12 月 24 日には、印刷せずに Word、ONLYOFFICE 10.0.0、GenOffice Docs 0.15.259 の印刷ウィンドウでページ選択を探しました。Chrome では、WordCraft が 2 ページと 3 ページを PDF に印刷しました。署名済みビルドの Agent-Native は WordCraft の PDF を Preview で開きましたが、そこから選択ページを印刷することは確認していません。Desktop Word には Microsoft の Linux 版がないため、Runs on Linux は Word で 0 と数え、Features の評価には影響しません。"
     },
     "rev:onlyoffice:compat.heading": {
       "h": "c6fc9a768e38",
@@ -477,8 +465,8 @@
       "t": "Wordには文書全体を翻訳するコマンドが組み込まれています。ONLYOFFICEの無料プラグインでは、選択したテキストを翻訳できます。ヘルプによると、AIに接続すれば文書全体も翻訳できます。"
     },
     "rev:onlyoffice:note:runs-on-linux": {
-      "h": "42829164375b",
-      "t": "ONLYOFFICEにはLinux向けデスクトップアプリがあります。"
+      "h": "668deb19cea5",
+      "t": "ONLYOFFICE は Linux デスクトップアプリを提供します。Desktop Word は Windows と Mac のみで動作し、Microsoft の Linux 版はありません。Web 版の Word は別のエディションです。"
     },
     "rev:onlyoffice:note:live-coauthoring": {
       "h": "d4df2aaca663",
@@ -687,6 +675,22 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "について。"
+    },
+    "rev:onlyoffice:slides[1].clip.alt": {
+      "h": "230e5c0c14df",
+      "t": "作り話のフェリー時刻表を含む ONLYOFFICE 文書。目次パネルが開いています。"
+    },
+    "rev:onlyoffice:slides[2].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA and STScI"
+    },
+    "rev:onlyoffice:slides[3].alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE のスプレッドシートエディタ上の作り話のフェリー時刻表。残りの自転車を 6 から 10 に変更すると合計が 23 から 27 へ更新され、元に戻すと両方とも復元されます。"
+    },
+    "rev:onlyoffice:slides[3].clip.alt": {
+      "h": "732869b4b85c",
+      "t": "ONLYOFFICE のスプレッドシートエディタ上の作り話のフェリー時刻表。残りの自転車を 6 から 10 に変更すると合計が 23 から 27 へ更新され、元に戻すと両方とも復元されます。"
     }
   }
 }

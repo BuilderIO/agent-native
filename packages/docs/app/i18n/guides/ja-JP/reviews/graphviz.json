@@ -93,36 +93,32 @@
       "t": "Graphviz Online で、左に航空路線のリスト、右に同じ路線を都市の円形配置として描いた図"
     },
     "rev:graphviz:slides[0].alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online に入力した、架空のフェリールートのリスト。「Engine」メニューで circo を選ぶと、Harbor が中央、そのほかの停留所が周囲に並ぶ地図に描き直されます。地図を移動して元の位置に戻した後、dot を選ぶと最初のレイアウトに戻ります。"
-    },
-    "rev:graphviz:slides[0].clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online に入力した、架空のフェリールートのリスト。「Engine」メニューで circo を選ぶと、Harbor が中央、そのほかの停留所が周囲に並ぶ地図に描き直されます。地図を移動して元の位置に戻した後、dot を選ぶと最初のレイアウトに戻ります。"
+      "h": "50cb75c3d48a",
+      "t": "Graphviz Online の遅延便計画。運用、乗務員、搭乗者向けのグループがあります"
     },
     "rev:graphviz:slides[1].alt": {
-      "h": "a8b942d410af",
-      "t": "サンプルの、2つのプロセスをつないだ図を表示する Graphviz Online。図を右下に動かしてから元に戻します。次に、最初のグループのラベルをテキストと図の両方で process #1 から process #1 revised に変更し、元に戻します。"
+      "h": "3d344c28721d",
+      "t": "Graphviz Online の作り話のフェリー航路リスト。Engine メニューで circo を選ぶと、Harbor が中央に、他の停留所が周りに配置されて地図が再描画されます。地図は移動されて戻され、次に dot が最初のレイアウトを取り戻します。"
     },
     "rev:graphviz:slides[1].clip.alt": {
-      "h": "a8b942d410af",
-      "t": "サンプルの、2つのプロセスをつないだ図を表示する Graphviz Online。図を右下に動かしてから元に戻します。次に、最初のグループのラベルをテキストと図の両方で process #1 から process #1 revised に変更し、元に戻します。"
+      "h": "3d344c28721d",
+      "t": "Graphviz Online の作り話のフェリー航路リスト。Engine メニューで circo を選ぶと、Harbor が中央に、他の停留所が周りに配置されて地図が再描画されます。地図は移動されて戻され、次に dot が最初のレイアウトを取り戻します。"
     },
     "rev:graphviz:slides[2].alt": {
-      "h": "193ca7001e06",
-      "t": "Graphviz Online で fdp エンジンを使ってネットワーク状に配置した航空路線。左に DOT テキスト、右にグラフが表示されています。ドラッグすると枠内のネットワーク全体が移動し、その後、元の位置に戻ります。"
+      "h": "a8b942d410af",
+      "t": "2 つのリンクしたプロセスのサンプル図を含む Graphviz Online。図は右下へ滑ってから戻ります。次に最初のグループのラベルが process #1 から process #1 revised へ、テキストと描画の両方で変わり、戻ります。"
     },
     "rev:graphviz:slides[2].clip.alt": {
-      "h": "193ca7001e06",
-      "t": "Graphviz Online で fdp エンジンを使ってネットワーク状に配置した航空路線。左に DOT テキスト、右にグラフが表示されています。ドラッグすると枠内のネットワーク全体が移動し、その後、元の位置に戻ります。"
+      "h": "a8b942d410af",
+      "t": "2 つのリンクしたプロセスのサンプル図を含む Graphviz Online。図は右下へ滑ってから戻ります。次に最初のグループのラベルが process #1 から process #1 revised へ、テキストと描画の両方で変わり、戻ります。"
     },
     "rev:graphviz:slides[3].alt": {
-      "h": "df8afd79ba96",
-      "t": "Graphviz Online で、2つの円が触れないよう間隔を空けて配置した同じ都市"
+      "h": "193ca7001e06",
+      "t": "Graphviz Online で fdp エンジンを用いてネットワークとしてレイアウトされた航空路線。左に DOT テキスト、右にグラフがあります。ドラッグするとネットワーク全体が枠内でパンし、開始位置に戻ります。"
     },
     "rev:graphviz:slides[4].alt": {
-      "h": "50cb75c3d48a",
-      "t": "Graphviz Online の遅延便の運航計画。運航、乗務員、乗客のグループに分かれています。"
+      "h": "df8afd79ba96",
+      "t": "同じ都市が Graphviz Online にあり、2 つの円が触れないように間隔を空けています"
     },
     "rev:graphviz:slides[5].alt": {
       "h": "58300d39f7bf",
@@ -157,12 +153,12 @@
       "t": "同じ18か所と51ルートを使って、8種類のレイアウトを比較しました。Patchwork では18か所すべてが表示されましたが、ルートは1つも表示されませんでした。ほかの7種類では、すべてのルートが表示されました。"
     },
     "rev:graphviz:compat.heading": {
-      "h": "bd90bcb10f29",
-      "t": "図を OmniGraffle に移せますか？"
+      "h": "75fa7d4c15cf",
+      "t": "Graphviz Online と OmniGraffle の間で図を移動できますか?"
     },
     "rev:graphviz:compat.body": {
-      "h": "45eed1dbe4cf",
-      "t": "**Graphviz Online では OmniGraffle の図を開けません。** 試したファイルはどちらも構文エラーになりました。OmniGraffle のエクスポート形式に DOT はありません。"
+      "h": "9b94c9586fea",
+      "t": "OmniGraffle は DOT をエクスポート形式として挙げていません。逆方向では、地図全体を移動する前に **OmniGraffle で小さな DOT ファイルを試してください**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -173,8 +169,8 @@
       "t": "持ち込むもの"
     },
     "rev:graphviz:compat.table.takeaway": {
-      "h": "4dd50ca13bfc",
-      "t": "DOT ファイルを保管し、地図全体を移す前に、小さな図を OmniGraffle で試してください。"
+      "h": "e8cc01e65eec",
+      "t": "Graphviz Online は試した OmniGraffle の描画のどちらも開けませんでした。どちらもエディタが DOT テキストを期待するため構文エラーを返しました。"
     },
     "rev:graphviz:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -473,12 +469,12 @@
       "t": "Hacker News、2020年"
     },
     "rev:graphviz:rep:fb[1].q[1].text": {
-      "h": "069c4716172f",
-      "t": "このツールでグラフのラフを素早く描くこともあります"
+      "h": "f070eafb0155",
+      "t": "このツールの作業に感謝します。素早い図作成によく使っています。"
     },
     "rev:graphviz:rep:fb[1].q[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News、2022年"
+      "h": "12d20acc6218",
+      "t": "GitHub, 2024"
     },
     "rev:graphviz:note:from-text": {
       "h": "eb133029ad0e",
@@ -553,12 +549,12 @@
       "t": "ワイヤーフレームやアプリのデザインをお探しの方に"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "ここで使ったWebエディター、Graphviz Online 自体について、日付のあるリリース情報は見つかりませんでした。"
+      "h": "2ca086dbfb2c",
+      "t": "Graphviz Online の 3 月の更新を確認しました。他の 11 か月の Web エディタの更新は確認できませんでした。"
     },
     "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付のあるリリース情報なし"
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
     },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -569,8 +565,8 @@
       "t": "まだテストできません"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Graphviz に関するユーザーの声は見つかりましたが、このWebエディターを使った最近のユーザーの感想は見つかりませんでした。"
+      "h": "e78565bbc1b0",
+      "t": "Graphviz Online に関する直接の報告を 3 件見つけました。評価には 10 件が必要です。"
     },
     "gr:reviews/graphviz:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",
@@ -591,6 +587,10 @@
     "rev:graphviz:note:arrange": {
       "h": "de1774bb12ad",
       "t": "どちらも同じレイアウトエンジンを使っています。OmniGraffle では、結果を手動で調整することもできます。"
+    },
+    "rev:graphviz:slides[3].clip.alt": {
+      "h": "193ca7001e06",
+      "t": "Graphviz Online で fdp エンジンを用いてネットワークとしてレイアウトされた航空路線。左に DOT テキスト、右にグラフがあります。ドラッグするとネットワーク全体が枠内でパンし、開始位置に戻ります。"
     }
   }
 }

@@ -449,8 +449,8 @@
       "t": "Hacker News, 2024"
     },
     "rev:memos:rep:fb[0].q[3].text": {
-      "h": "cc7b66d00000",
-      "t": "Pourquoi Apple Notes fait ça sur ordinateur ? Quand on utilise des tableaux, les dernières lignes commencent à s’estomper. Ça arrive avec chaque tableau, dans chaque note. Ce problème existe depuis au moins 4 ans."
+      "h": "5bab58661b09",
+      "t": "Si vous utilisez des tableaux, les dernières lignes commencent à s’estomper. Cela arrive pour chaque tableau utilisé dans chaque note."
     },
     "rev:memos:rep:fb[0].q[3].source": {
       "h": "b56190a7aca7",
@@ -503,6 +503,46 @@
     "rev:memos:note:format-text": {
       "h": "b2783f07f8ea",
       "t": "Les deux proposent des titres, du texte en gras et des listes. Memos dispose d’une barre d’outils de mise en forme et de raccourcis, ainsi que de Markdown."
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "C’est la première application de prise de notes dans laquelle je me suis lancé à fond et qui semble faire du temps une fonctionnalité de premier plan"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "C’est juste un Twitter personnel, ce qui est adorable pour des notes et des idées rapides."
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, mars 2025"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "J’héberge moi-même https://usememos.com/ depuis 6 mois sur mon Tailnet et tout fonctionne très bien sans problèmes"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy, septembre 2026"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "La dernière fois que j’ai essayé usememos, je n’ai pas compris comment exporter les notes, ce qui m’a laissé une mauvaise impression"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, août 2025"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "Je viens de découvrir que d’autres utilisateurs sur mon instance Memos ne peuvent pas modifier les notes que je leur ai partagées. Ils ne peuvent même pas cocher les cases dans les listes"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

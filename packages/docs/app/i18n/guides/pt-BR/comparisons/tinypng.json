@@ -545,8 +545,8 @@
       "t": "A tarefa de PNG define esta nota. Sem ela, o Squoosh receberia C. Cronometramos o squoosh.app, não a cópia ligeiramente modificada instalada pelo Get."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "A tarefa de PNG define esta nota. Sem ela, o MAZANOKE receberia A, e sua nota Geral seria C em vez de D."
+      "h": "22f0789b797e",
+      "t": "A tarefa de PNG decide esta nota. Sem ela, o MAZANOKE teria um A."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "Não se aplica"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "Encontramos cinco relatos recentes de pessoas que usaram os apps, poucos demais para dar uma nota."
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
     }
   }
 }

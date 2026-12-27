@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "كيف تعمل مساحات عمل AFFiNE"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "تغطي الإصدارات المؤرخة التي وجدناها مكتبة رسومات Excalidraw وخدمتها المدفوعة، دون ترك سجل مؤرخ لتطبيق الويب المجاني."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "استخدمنا لوحات tldraw الخاصة لاختبار Excalidraw ولم نقيّم tldraw نفسه عليها."
@@ -697,12 +689,12 @@
       "t": "لم يتم اختباره بعد"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "تغطي ملاحظات الإصدار التي وجدناها أدوات للمطورين، لذا لا تستطيع إخبارنا بمتى تغير تطبيق ويب tldraw."
+      "h": "57d1decf663c",
+      "t": "أكدنا تحديثات لتطبيق الويب الخاص بـ tldraw في ثمانية أشهر. ولم نتمكن من التحقق من وقت وصول التغييرات إلى الموقع في الأشهر الأربعة الأخرى."
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
       "h": "e12a24e15c53",

@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard और Pro में सब कुछ"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "हमें जो तारीख़ वाले रिलीज़ मिले, वे Excalidraw की ड्रॉइंग लाइब्रेरी और सशुल्क सेवा से जुड़े हैं। मुफ़्त वेब ऐप के लिए तारीख़ वाला कोई रिकॉर्ड नहीं मिला।"
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "तारीख़ वाले रिलीज़ नहीं मिले"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "हमें Graphviz Online के लिए तारीख़ वाले रिलीज़ नहीं मिले। यही वह वेब एडिटर है जिसका इस्तेमाल यहाँ किया गया है।"
+      "h": "2ca086dbfb2c",
+      "t": "हमने Graphviz Online में मार्च अपडेट की पुष्टि की। अन्य ग्यारह महीनों में वेब एडिटर के अपडेट्स को हम सत्यापित नहीं कर सके।"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "तारीख़ वाले रिलीज़ नहीं मिले"
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं।"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "अभी जाँच नहीं कर सकते"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "हमें Graphviz के बारे में रिपोर्ट मिलीं, लेकिन हाल के किसी उपयोगकर्ता ने इस वेब एडिटर के साथ अपना अनुभव नहीं बताया।"
+      "h": "e78565bbc1b0",
+      "t": "हमें Graphviz Online के बारे में 3 प्रत्यक्ष रिपोर्टें मिलीं। ग्रेड के लिए 10 चाहिए।"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

@@ -605,12 +605,12 @@
       "t": "VSDX 파일 10개 중 8개 통과"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "확인하지 않음"
+      "h": "1214e6708013",
+      "t": "웹 편집기는 SQL을 가져오지만 내보낼 수는 없습니다"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "VSDX 파일은 10개 모두 열렸지만, draw.io가 두 파일에서 일반 아포스트로피를 프라임 기호로 바꿨습니다. 별도 테스트에서는 **오래된 VDX 파일 10개 중 0개가 열렸습니다**. 복사 및 붙여넣기나 JSON은 테스트하지 않았습니다."
+      "h": "aad1de4bce57",
+      "t": "VSDX 파일 10개는 모두 열렸지만, draw.io는 두 파일에서 일반 아포스트로피를 프라임 기호로 바꿨습니다. 별도 테스트에서 **오래된 VDX 파일 10개 중 0개가 열렸습니다**. 복사해 붙여넣기, JSON 가져오기, Lucidchart에서 draw.io로 SQL 옮기기는 시도하지 않았습니다."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "Lucidchart에서는 Team 요금제가 필요하고, drawDB에서는 Solo Pro에 포함되어 있습니다. Mermaid Live Editor에는 브라우저 기록이 있습니다. Excalidraw에서는 변경하기 전에 링크로 스냅샷을 저장했다면 다시 열 수 있습니다. draw.io에서는 Google Drive가 이전 버전을 보관합니다."
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "Lucidchart의 SQL에는 테이블 간 연결 정보가 빠집니다. drawDB의 PostgreSQL 내보내기 코드는 테이블 간 연결을 위한 외래 키를 작성합니다. draw.io에서는 SQL을 다이어그램으로 바꿀 수 있지만, 반대 방향도 가능한지는 확인하지 못했습니다."
+      "h": "b96e0a304e96",
+      "t": "Lucidchart의 SQL은 테이블 간 링크를 생략합니다. drawDB의 PostgreSQL 내보내기 코드는 테이블 간 링크에 대한 외부 키를 씁니다. 표준 draw.io 웹 편집기는 SQL을 가져오지만 다이어그램을 SQL로 내보내는 옵션은 없습니다."
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "draw.io 33.0.9의 Visio 파일 처리"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "확인한 날짜가 있는 릴리스 기록은 Excalidraw의 그리기 라이브러리와 유료 서비스에 관한 내용뿐이어서 무료 웹 앱의 날짜별 기록은 찾을 수 없었습니다."
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜가 표시된 릴리스 없음"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "테스트하지 않았습니다. Lucidchart 계정이 필요합니다."
@@ -1009,12 +1001,12 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Mermaid Live Editor 자체의 날짜가 명시된 릴리스는 찾지 못했습니다. Mermaid Live Editor가 사용하는 다이어그램 언어의 릴리스와는 별개입니다."
+      "h": "4fd1573def43",
+      "t": "7개 달 동안 Mermaid Live Editor의 변경을 확인했습니다. 나머지 다섯 달 동안 편집기 자체의 업데이트는 확인할 수 없었습니다."
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜가 명시된 릴리스 없음"
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",

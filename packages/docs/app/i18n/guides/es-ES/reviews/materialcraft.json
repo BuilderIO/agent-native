@@ -431,6 +431,10 @@
     "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "Pared de piedra en un cilindro y en una vista previa plana junto al grafo, con Stones across en 11, Surface grain en 0.55 y Gap width en 2.50"
     }
   }
 }

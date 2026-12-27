@@ -859,6 +859,54 @@
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
+    },
+    "hl:code-server[0].text": {
+      "h": "74e1e14ee97f",
+      "t": "如果你把计算卸载到云端，而且不需要做图形密集型工作，用它日常驱动性能不足的平板会非常容易。"
+    },
+    "hl:code-server[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:code-server[1].text": {
+      "h": "8bcdfe04abc5",
+      "t": "我经常在我的 Boox 平板上配合蓝牙键盘使用它，效果很好。"
+    },
+    "hl:code-server[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:code-server[2].text": {
+      "h": "5358fe361f64",
+      "t": "……无论我从哪里连接，体验都几乎完全一样。"
+    },
+    "hl:code-server[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:code-server[3].text": {
+      "h": "e8821cd1cc16",
+      "t": "不幸的是，在专有扩展方面，我用 code-server、vscodium 等工具遇到了太多问题，而且我的实际开发机在云端，我依赖 Remote Dev 扩展。"
+    },
+    "hl:code-server[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:code-server[4].text": {
+      "h": "ad1c001b96d5",
+      "t": "所以当你从编辑器切换到网页时，它经常会挂起你的编辑器，强制它在你切回去时刷新，你会失去 ssh 连接、调试器，或者正在运行的其他任何东西。"
+    },
+    "hl:code-server[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "hl:code-server[5].text": {
+      "h": "caa57f1c883f",
+      "t": "我把 code-server 当作真正的编辑器在手机上使用，遇到了一个基本问题：我点击编辑器中任何位置，屏幕键盘都会立刻弹出。"
+    },
+    "hl:code-server[5].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     }
   }
 }

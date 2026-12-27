@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "EffectCraftで開いた北極圏ノルウェーの映像。左にグローエフェクトの設定、雪の川の上にタイトル、下部にレイヤーが並んでいる"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "EffectCraftで、架空のHarbor Nightsタイトルレイヤーのサイズを72pxから92pxに変更。"
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effectsは独自形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱っています。"
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "クライアントがプロジェクトファイルの返却を求めている場合は、このような変換なしで自身のファイルを開けるAfter Effectsを使い続けてください。"
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "クライアントにプロジェクトを返す必要があるなら、After Effectsを使い続けましょう。変換せずに自分のファイルを開けます。"
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "After Effectsのプロジェクトをコピーする際に省略または変更される項目を示すEffectCraftの一覧"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "独自のシーンを設計する前に、サンプルを開いてカメラを動かしてみてください。ゼロからの構築は試していません。"
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "自分のシーンを作る前に、サンプルを開いてカメラを動かしてみましょう。最初からシーンを作ったことはありません。"
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "After Effects の日照時間のグラフ。下部に Graph Editor が開いています。"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe の公開機能一覧には、After Effects の 2026 年 1 月、4 月、6 月、9 月のアップデートが記載されています。ただし、最終更新は 9 月のため、1 年分すべてを集計することはできません。"
+      "h": "18116431e81a",
+      "t": "After Effects の更新を 5 か月で確認しました: 2026 年 1 月、4 月、6 月、9 月、11 月。他の 7 か月のリリース日は見つけられませんでした。"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "公開記録なし"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "確認した8つのフレームすべてで、After Effects と EffectCraft は69レイヤーのテストプロジェクトを同じように描画しました。計測はまだ終わっていないため、速度の評価はありません。"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "比較なし"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "確認した8つのフレームすべてで、After Effects と EffectCraft は69レイヤーのテストプロジェクトを同じように描画しました。計測はまだ終わっていないため、速度の評価はありません。"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "比較なし"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

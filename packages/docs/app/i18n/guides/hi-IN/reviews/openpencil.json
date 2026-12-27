@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "IT-Wallet में हेडिंग के नीचे चुना गया टेक्स्ट। OpenPencil चेतावनी देता है कि पांच फ़ॉन्ट फ़ेस अनुपलब्ध हैं या बदल दिए गए हैं।"
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में बनाया गया एक काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज चुनकर Fill के पास वाले प्लस पर क्लिक करने से धूसर भराव जुड़ता है, जो नारंगी रंग को ढक देता है। Edit मेनू में Undo करने से नारंगी रंग वापस आ जाता है।"
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil में एक काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज को चुनने और Fill के बगल में प्लस पर क्लिक करने से एक ग्रे फ़िल जुड़ जाता है जो नारंगी रंग को ढक देता है। Edit मेनू में Undo करने से नारंगी रंग वापस आ जाता है।"
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "जाँचा नहीं गया"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "हम OpenPencil डिज़ाइन एडिटर के बारे में 10 से कम प्रत्यक्ष अनुभव वाली राय की पुष्टि कर पाए, इसलिए हमने उपयोगकर्ता प्रतिक्रिया को ग्रेड नहीं दिया।"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

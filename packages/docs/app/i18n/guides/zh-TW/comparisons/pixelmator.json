@@ -501,16 +501,16 @@
       "t": "**如果您仍需要重新開啟舊的 .pxd 專案，或仰賴 Pixelmator Pro 的現成範本，請保留 Pixelmator Pro。**這兩款免費編輯器都無法直接開啟 Pixelmator Pro 檔案。\n\n如果您已經付過一次費用，而且應用程式能滿足需求，就繼續使用吧。若只需要 Warp，兩款免費應用程式都有免費選項。\n\n**如果您使用配備 Apple 晶片且搭載 macOS 26 或更新版本的 Mac，想快速修圖、製作海報和封面，請選 Compositor。**它需要學習的面板較少，但請保留原始專案，因為匯出 PSD 時，文字會變成像素。\n\n**如果您經常交換 Photoshop 檔案，或也使用 Windows 或 Linux，請選 PhotoCraft。**在 PhotoCraft 的 Mac 應用程式中，文字仍可編輯，但去背需要修整；開發者也仍將它稱為早期 alpha 版，因此請保留備份。"
     },
     "cmp:pixelmator:method": {
-      "h": "be909e1bc326",
-      "t": "功能資訊來自各應用程式的說明文件和實際使用結果。分數代表應用程式支援清單中功能的比例，部分支援以一半計算。90 分以上為 A，75 分以上為 B，50 分以上為 C，低於 50 分則為 D。\n\n我們評估的是 Pixelmator Pro 5.0，也就是 Apple Creator Studio 訂閱版。我們沒有測試一次付費 $49.99 的應用程式，因此它可能缺少其中一些功能。在 5.0 版中，我們開啟一個分層 PSD，但沒有編輯；對一張貓頭鷹照片使用一次「移除背景」，並對一張巴士照片使用一次「修復選取範圍」。巴士周圍的選取線與我們在免費應用程式中使用的相同。我們不計入先前使用寬筆刷的嘗試，因為那次涵蓋了更多照片，結果也更差。兩位 AI 評審在不知道各張巴士圖片由哪款應用程式製作的情況下進行評分。兩位都認為 Compositor 部分符合。我們對 Pixelmator Pro 的看法不一：一位認為符合，另一位認為部分符合。我們事先決定，若出現這種情況就評為部分符合。他們對 PhotoCraft 的看法也不一：一位認為部分符合，另一位認為不符合。我們同樣評為部分符合。我們也用範例檔案在 5.0 版測試了另外九項功能：使用鋼筆工具繪圖、編輯 SVG、裁切影片、匯出供網頁使用的檔案、以 CMYK 儲存、Warp、仿製工具、超高解析度，以及根據描述產生圖片。最後一項我們只開啟了輸入描述的欄位。Pixelmator Pro 其餘功能欄的資訊來自 Apple 使用手冊、產品頁面和 App Store 清單。無法確認的功能標為未知。我們在 Pixelmator Pro 5.0 中開啟一張蝴蝶照片，展示色彩控制項。\n\nPixelmator Pro 有 23 項功能，其中三項無法確認：裁切和拉正、根據描述產生圖片，以及在 iPad 上編輯。在功能評分中，這三項都算未提供。PhotoCraft 的 RAW 照片功能得一半分數。由「Get」安裝的網頁版能處理並儲存我們試用的那張照片，但預覽仍是空白。\n\nPhotoCraft 版本為 0.24.6。我們在 Mac 應用程式中編輯分層 PSD，並測試去背和移除物件。我們用它的命令列工具處理十個 RAW 檔案，另在網頁版處理一個。「Get」安裝的是網頁版，版本同樣為 0.24.6。PhotoCraft 的其他功能資訊來自其說明文件。Compositor 版本為 2.1.1。我們在 Mac 應用程式中用相同照片測試去背和移除物件。我們在 1.9.5 版進行 PSD 測試。有兩個結果不正確，因此我們在 2.1.1 版重測，結果仍然不正確。在 2.1.1 版的測試副本中，我們關閉網路連線、更新檢查，以及對 AI 程式設計工具所用資料夾的存取權，其他設定都沒有更動。Compositor 的其他功能資訊來自其說明文件和程式碼。\n\nPixelmator Pro 是自家格式的參照標準，因此我們沒有另外測試。它在整體評分中得滿分。我們在 Mac 上用 Compositor 2.1.1 和 PhotoCraft 網頁版 0.24.6 測試了相同的 10 個公開 .pxd 檔案，兩者都無法開啟任何一個。各篇評測中的 PSD 數量是以 Photoshop 為基準，不是 Pixelmator Pro。\n\n我們計算過去 12 個完整月份中有日期的版本更新月份；若應用程式推出未滿 12 個月，則計算推出以來的完整月份。若少於六個月，還必須在首次發行後至少有兩次公開更新，且兩次更新相隔至少兩週。Pixelmator Pro 的兩種 Mac 版本都納入計算。\n\n各應用程式的使用者回饋來源列在其評測中。評分代表正面回饋的比例；褒貶不一的回饋以一半計算。每款應用程式至少需要 10 則回饋才會獲得評分。GitHub 上的留言一律不計，因為使用者通常會在那裡回報問題。"
+      "h": "a5f461219e08",
+      "t": "功能來自每個應用程式的文件，以及實際使用這些應用程式。分數是一個應用程式涵蓋清單的比例，部分支援算一半。A 是 90 以上，B 是 75 以上，C 是 50 以上，更低的都是 D。\n\n我們評定了 Pixelmator Pro 5.0，也就是 Apple Creator Studio 的訂閱版。我們還沒有運行 49.99 美元的一次買斷版，所以它可能缺少其中有些功能。在 5.0 中，我們開啟了一個分層 PSD 沒有編輯它，在一張貓頭鷹照片上用了一次 Remove Background，在一輛巴士的照片上用了一次 Repair Selection。巴士周圍的輪廓與我們在免費應用程式中用的是同一個。我們不算較早一次用寬筆刷的嘗試，那次遮住了照片的許多部分，效果更差。兩位 AI 審查者在不知道哪個應用程式做了每張巴士圖片的情況下，判斷了這三張巴士圖片。兩位都對 Compositor 說部分符合。他們對 Pixelmator Pro 意見不同：一位說是，一位說部分符合。我們事先決定若發生這種情況就用部分符合。他們對 PhotoCraft 也意見不同：一位說部分符合，一位說不符合。我們在那裡也用了部分符合。我們也在 5.0 中用範例檔案試了另外八項功能：用筆工具繪圖、編輯 SVG、裁剪視訊、為網路匯出、以 CMYK 儲存、Warp、複製工具和 Super Resolution。我們在 Pixelmator Pro 5.0 中開啟了一張蝴蝶照片，展示色彩控制。\n\n我們開啟了圖片描述方塊，但沒有生成圖片。2026 年 12 月 26 日，我們在 Apple 的文件中確認了圖片生成、裁剪和拉直，以及 iPad 編輯。其餘功能來自 Apple 的使用指南、產品頁面和 App Store 上架資訊。\n\nPhotoCraft 的 RAW 照片得到一半分數。它的網頁版，也就是 Get 安裝的那個，開發並儲存了我們試的那一份，但預覽保持空白。\n\nPhotoCraft 是 0.24.6 版。我們在它的 Mac 應用程式中編輯了分層 PSD，並跑了去背和物件移除檢查。我們用它的命令列工具開發了十個 RAW 檔案，網頁版開發了一個。Get 安裝的是網頁版，同樣是 0.24.6 版。PhotoCraft 的其他功能來自它的文件。Compositor 是 2.1.1 版。在它的 Mac 應用程式中，我們對同樣的照片跑了去背和物件移除檢查。PSD 檢查我們在 1.9.5 版中跑。兩份結果錯誤，所以我們在 2.1.1 中重跑。兩份仍然錯誤。在我們的 2.1.1 測試副本中，我們關閉了網路存取、更新檢查，以及 AI 程式碼工具使用的資料夾存取，其他設定都沒有改。Compositor 的其他功能來自它的文件和程式碼。\n\nPixelmator Pro 是自家格式的基準，所以我們沒有另外測試它。它在總分中計為滿分。我們在 Mac 上用 Compositor 2.1.1 和 PhotoCraft 網頁版 0.24.6 試了同樣的 10 個已發表 .pxd 檔案。兩者都沒有開啟任何一個。它們各自評論中的 PSD 檔案數量是針對 Photoshop，不是 Pixelmator Pro。\n\n我們計算有帶日期發行的月份，範圍是過去 12 個完整月，或對較新應用程式而言是它發行以來的完整月。少於六個月的應用程式還需要在首次發行之後有兩次公開更新，至少相隔兩週。Pixelmator Pro 方面我們兩種 Mac 版本都算。\n\n每個應用程式的使用者意見回饋來源都列在它的回報旁。等級是正面比例，混合回報算一半，一個應用程式總共需要至少 10 份回報才會得到等級。GitHub 留言永遠不算，因為人們去那裡是回報問題。"
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
       "t": "三款應用程式都能將圖層分組，並一起移動。"
     },
     "cmp:pixelmator:row:crop.note": {
-      "h": "24f3007819e3",
-      "t": "PhotoCraft 可以裁切照片，也能稍微旋轉。使用 Compositor 時，先用「Transform」旋轉照片，再裁切。我們尚未確認 Pixelmator Pro 是否支援這項功能。"
+      "h": "8bd9004f5f9f",
+      "t": "Pixelmator Pro 可以建議裁剪，並自動拉直地平線。PhotoCraft 讓你以小角度裁剪和旋轉。在 Compositor 中，先用 Transform 旋轉，再裁剪。"
     },
     "cmp:pixelmator:row:adjustment-layers.note": {
       "h": "94788ef171f1",
@@ -565,8 +565,8 @@
       "t": "Pixelmator Pro 訂閱版的「Super Resolution」將一張 600 × 338 的照片放大到 1800 × 1014 像素。雪地邊緣和樹枝看起來更清晰，但細緻的岩石紋理變得較平滑。免費應用程式可以調整照片尺寸，但都不會用 AI 補上細節。"
     },
     "cmp:pixelmator:row:make-images-from-text.note": {
-      "h": "b04975a9a6ca",
-      "t": "Pixelmator Pro 的訂閱版有描述欄位，但我們沒有用它來製作圖片。兩款免費應用程式都無法做到這點。"
+      "h": "d3f565aaa96d",
+      "t": "Pixelmator Pro 可以從描述生成圖片。在 Mac 上，你需要 Apple silicon、macOS 26 或更新版，以及已啟用 iCloud 的 Apple Account。兩款免費應用程式都沒有提供這項功能。"
     },
     "cmp:pixelmator:row:templates-and-mockups.note": {
       "h": "4a2887792d68",
@@ -589,8 +589,8 @@
       "t": "在 Pixelmator Pro 的訂閱版中，我們把一段 10 秒的影片裁成 6 秒、轉成灰階並播放。我們沒有匯出影片，也沒有檢查聲音。Compositor 可以在設計中放入並播放 MP4 和 MOV 影片。根據版本更新說明，2.2 版也能將影片匯出為 MOV，並保留色彩調整和聲音。我們在更新說明中找不到縮短影片的相關資訊，也沒有親自試過。PhotoCraft 可讀取 GIF 和 WebP 動態圖片，但不支援影片。"
     },
     "cmp:pixelmator:row:ipad.note": {
-      "h": "f3f3cdbdbf7c",
-      "t": "Apple 提供 Pixelmator Pro iPad 版的使用手冊。我們只測試了 Mac 應用程式，也無法確認訂閱是否包含 iPad 版。"
+      "h": "4abde546757a",
+      "t": "Apple Creator Studio 包含 iPad 和 Mac 的 Pixelmator Pro。單次買斷的 Mac 購買不涵蓋 iPad 編輯。"
     },
     "cmp:pixelmator:row:windows-or-linux.note": {
       "h": "22b7101589d1",
@@ -737,12 +737,12 @@
       "t": "使用心得太少"
     },
     "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "35b3dec635ae",
-      "t": "PhotoCraft 未納入我們的 Pixelmator Pro 速度測試。"
+      "h": "91092744a816",
+      "t": "PhotoCraft 的網頁版無法開啟這次比較中的大型 PSD。因為它在我們的測試 Mac 上要求付費方案，我們無法用一個較小的 604 MB PSD 對 Pixelmator Pro 計時。在[那個檔案的獨立測試](/apps/reviews/photocraft/#performance)中，PhotoCraft 得到 C，Compositor 得到 A。"
     },
     "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",

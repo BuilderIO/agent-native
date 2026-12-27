@@ -655,6 +655,38 @@
     "rev:open-webui:note:local-model": {
       "h": "542afb1dd604",
       "t": "يعمل ChatGPT مع نماذج OpenAI المستضافة فقط. ويتصل Open WebUI بنماذج محلية أو بمزوّدي خدمات مستضافة."
+    },
+    "hl:open-webui[0].text": {
+      "h": "331ddcf0de52",
+      "t": "أستخدم Open WebUI منذ فترة وقد أدهشني، إنه واجهة ChatGPT أفضل من ChatGPT!"
+    },
+    "hl:open-webui[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "hl:open-webui[1].text": {
+      "h": "355a5a8b7469",
+      "t": "لديه مجموعة ميزات رائعة، ودعم جيد لـ MCPs، ومن السهل إعداده وصيانته."
+    },
+    "hl:open-webui[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "hl:open-webui[2].text": {
+      "h": "2e78a18a7abd",
+      "t": "يمنحك Ollama + Open WebUI تجربة شبيهة بـ ChatGPT دون اتصال تماما، تعمل على عتاد استهلاكي. وللعمل الحساس للخصوصية أو التجريب فقط دون تكاليف API، يصعب التغلب عليه."
+    },
+    "hl:open-webui[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky، مارس 2026"
+    },
+    "hl:open-webui[3].text": {
+      "h": "5e23505469ea",
+      "t": "أستخدم Open WebUI كثيرا، لكنه يفتقر إلى جوانب قليلة (UI، صور Docker ضخمة)، وتركيزه على التسويق التجاري لا يحفزني على المساهمة."
+    },
+    "hl:open-webui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
     }
   }
 }

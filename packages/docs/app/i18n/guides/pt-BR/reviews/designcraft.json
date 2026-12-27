@@ -25,16 +25,16 @@
       "t": "Como é usar o DesignCraft em comparação com o InDesign?"
     },
     "rev:designcraft:body": {
-      "h": "600791bcc80e",
-      "t": "**A página parece familiar assim que você começa a posicionar textos e imagens.** Como no InDesign, você desenha quadros para definir onde o artigo fica e usa estilos de parágrafo para manter a tipografia consistente."
+      "h": "458e4c2b1212",
+      "t": "Se você usa o InDesign, **os quadros de texto e os estilos de parágrafo parecerão familiares**. Desenhe um quadro para cada coluna e aplique um estilo para manter o texto consistente em toda a página dupla."
     },
     "rev:designcraft:result": {
-      "h": "a3571e481d18",
-      "t": "É fácil encaixar uma alteração de última hora em uma página dupla. Vincule as colunas, adicione um parágrafo no início e as últimas linhas passam sozinhas para a coluna seguinte."
+      "h": "db74585c6fb1",
+      "t": "Vincule os quadros e uma edição tardia pode fluir para a próxima coluna. Você também pode mover uma imagem pela página e ver o texto se ajustar ao redor dela."
     },
     "rev:designcraft:snag": {
-      "h": "07ec953fb9d1",
-      "t": "**Livros exigem mais cuidado.** Vincule os quadros manualmente se você tiver um número fixo de páginas. Pode ser difícil remover as páginas que o DesignCraft adiciona automaticamente."
+      "h": "7bf8a991be11",
+      "t": "Para um livro com número fixo de páginas, vincule os quadros manualmente. As páginas que o DesignCraft adiciona automaticamente podem ser difíceis de remover."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
@@ -217,8 +217,8 @@
       "t": "Para um logotipo ou número de página recorrente, coloque-o em uma página principal. Mova-o uma vez e a alteração será aplicada a todas as páginas que usam esse layout."
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "737daa4e34fe",
-      "t": "**O que leva tempo é conferir se tudo se encaixa.** Aumente uma manchete e talvez você precise mover uma imagem ou encurtar o parágrafo de abertura para manter o equilíbrio da primeira página."
+      "h": "5d6eed8693ea",
+      "t": "Verifique o encaixe depois de mudar um estilo. Um título maior pode deixar menos espaço para a imagem ou para o parágrafo inicial."
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",

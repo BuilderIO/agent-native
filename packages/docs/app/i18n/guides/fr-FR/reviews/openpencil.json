@@ -92,10 +92,6 @@
       "h": "8def77b8f98f",
       "t": "Texte sélectionné sous le titre dans IT-Wallet. OpenPencil avertit que cinq styles de police sont indisponibles ou substitués."
     },
-    "rev:openpencil:slides[0].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Une carte fictive de ferry Weekend dans OpenPencil. Si vous sélectionnez le badge orange Boarding et cliquez sur le plus à côté de Fill, un remplissage gris recouvre l’orange. Annuler dans le menu Edit rétablit l’orange."
-    },
     "rev:openpencil:slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Une carte fictive Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer sur le plus à côté de Fill ajoute un remplissage gris qui recouvre l'orange. Annuler dans le menu Édition ramène l'orange."
@@ -579,14 +575,6 @@
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Nous avons vérifié moins de 10 avis de première main sur l’éditeur de design OpenPencil. Nous n’avons donc pas évalué les avis des utilisateurs."
-    },
-    "gr:reviews/openpencil:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d’avis"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
       "h": "14c0a670aa49",

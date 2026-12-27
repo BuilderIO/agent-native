@@ -580,14 +580,6 @@
       "h": "94fe81705a67",
       "t": "Vikunja 與 Todoist 的比較"
     },
-    "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "清單中有 300 個任務時，三款應用程式通常都能在不到一秒內完成我們的每項工作。速度太快，無法透過這次測試公平比較，因此不評定速度。"
-    },
-    "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
-    },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
       "t": "我們沒有為這項評分。我們沒有測試在 Todoist 中存檔並重新開啟檔案。"
@@ -611,14 +603,6 @@
     "gr:alternatives/todoist:Vikunja:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "清單中有 300 個任務時，三款應用程式通常都能在不到一秒內完成我們的每項工作。速度太快，無法透過這次測試公平比較，因此不評定速度。"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
     },
     "cmp:todoist:gridIntro": {
       "h": "abbb697e5b60",

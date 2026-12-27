@@ -535,6 +535,30 @@
     "rev:squoosh:note:convert-to-jpeg-xl": {
       "h": "7f9a7d047200",
       "t": "Os dois convertem para JPEG XL. O Squoosh ainda identifica o JPEG XL como beta, então mantenha uma cópia JPEG para navegadores mais antigos."
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "A opção padrão - MozJPEG com qualidade de 75% - reduziu o tamanho da imagem em mais da metade, para 2.24MB, sem perda aparente de qualidade mesmo no zoom alto."
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "dfd90e783304",
+      "t": "o squoosh é muito bom se você quer extrair o último resquício ou comparar formatos diferentes"
+    },
+    "hl:squoosh[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "Desde a saída deles do Google, o projeto CLI foi abandonado e parece que o app web também foi."
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

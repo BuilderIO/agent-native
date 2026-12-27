@@ -545,8 +545,8 @@
       "t": "مهمة PNG هي التي تحدد هذا التقييم. من دونها، سيحصل Squoosh على C. قِسنا squoosh.app، وليس النسخة المعدّلة قليلًا التي يثبّتها Get."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "مهمة PNG هي التي تحدد هذا التقييم. من دونها، سيحصل MAZANOKE على A، وسيكون تقييمه الإجمالي C بدلًا من D."
+      "h": "22f0789b797e",
+      "t": "يحدد عمل PNG هذه الدرجة. وبدونه كان MAZANOKE سيحصل على درجة A."
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "لا ينطبق"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "وجدنا خمسة تقارير حديثة من أشخاص استخدموا التطبيق بأنفسهم، وهذا عدد قليل جدًا لوضع تقييم."
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     }
   }
 }

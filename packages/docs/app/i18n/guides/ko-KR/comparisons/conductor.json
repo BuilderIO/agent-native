@@ -173,12 +173,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:conductor:app:t3.rev.q[1].text": {
-      "h": "f778c07dd576",
-      "t": "T3 Code를 써 보고 있어요. 한동안 Conductor를 열심히 썼는데 T3도 훌륭하네요."
+      "h": "fcbe264e277e",
+      "t": "노트북에 설치하고 휴대폰에서 t3 connect 터널을 설정했습니다. 이제 어디서든 노트북에서 여러 에이전트와 스레드를 실행할 수 있습니다."
     },
     "alt:conductor:app:t3.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:conductor:app:t3.rev.q[2].text": {
       "h": "a9564cbd662d",
@@ -189,12 +189,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:conductor:app:t3.rev.q[3].text": {
-      "h": "1a9a4e123864",
-      "t": "T3Code를 쓰기 시작했지만 Conductor에 기본으로 있던 기능 몇 가지가 정말 그리워요."
+      "h": "a33bbf0b2190",
+      "t": "T3Code에서 옮겨왔는데, 기술적으로 매우 진보하고 완성도가 높지만, 스레드/PR 기반 워크플로 전체가 제 스타일은 아니었고 많이 힘들었습니다"
     },
     "alt:conductor:app:t3.rev.q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:conductor:app:t3.rev.qa[0].q": {
       "h": "41a0c52bf37c",
@@ -243,10 +243,6 @@
     "alt:conductor:app:emdash.slides[1].alt": {
       "h": "9b17d6eb8992",
       "t": "가상의 상점을 위한 작업 6개와 각 작업에서 추가하거나 삭제한 줄 수를 보여 주는 Emdash 작업 목록"
-    },
-    "alt:conductor:app:emdash.slides[1].caption": {
-      "h": "3320b9ecf858",
-      "t": "AI 에이전트 없이 직접 변경했습니다."
     },
     "alt:conductor:app:emdash.rev.intro": {
       "h": "939e10ba2373",
@@ -413,8 +409,8 @@
       "t": "**Windows나 Linux를 사용하거나, Android 휴대폰을 쓰거나, 한 작업에서 여러 저장소가 필요하다면 T3 Code로 전환하세요.**\n\n**Conductor에서 하던 방식과 비슷하게 계속 작업하고 싶다면 Emdash로 전환하세요.** 각 작업은 프로젝트의 별도 복사본에서 진행되며, 변경 사항과 풀 리퀘스트를 한 창에서 볼 수 있습니다. Mac, Windows, Linux에서 무료로 사용할 수 있습니다.\n\n**서버를 관리하지 않고 클라우드에서 에이전트를 실행하고 싶거나, 작업부터 병합된 풀 리퀘스트까지 이어지는 Conductor의 과정이 이미 잘 맞는다면 Conductor를 계속 사용하세요.**\n\n저희가 만든 Agent-Native Desktop은 T3 Code를 기반으로 합니다."
     },
     "cmp:conductor:method": {
-      "h": "ea3e6667c0e4",
-      "t": "Conductor의 클라우드 작업은 최소 Pro 요금제가 필요하므로 점수를 절반으로 계산했습니다.\n\n버전. Conductor 0.107.2, T3 Code 0.1.17 (Beta), Emdash v1.2.24, 2026년 12월. 기능과 가격은 각 제품의 공식 페이지를 2026년 12월 24일에 확인했습니다.\n\n기능 점수. 13개 항목에서 지원하면 1점, 일부 지원하면 0.5점, 미지원이면 0점입니다. Conductor는 10점, T3 Code는 12점, Emdash는 9.5점입니다. Emdash는 휴대폰 앱과 공유 채팅이 없고, 프로젝트당 저장소 하나만 담을 수 있으며, 노트북을 닫은 뒤에도 작업하려면 본인 소유의 원격 컴퓨터가 필요해 점수가 낮아졌습니다.\n\n호환성. 같은 프로젝트를 각 앱에서 편집했을 때 변경 사항이 유지되는지는 시험하지 않았습니다.\n\n사용자 피드백. Conductor와 T3 Code에 관한 사용자 의견은 대부분 Hacker News에서 가져왔습니다. Hacker News를 제외하면 Conductor 의견 55개 중 5개만 남아 등급을 매기기에 부족합니다. Conductor에 대한 긍정과 부정 의견은 거의 비슷한 비율이었습니다. 긍정 의견은 1점, 긍정과 부정이 섞인 의견은 0.5점으로 계산합니다. T3 Code의 공개 이슈 목록에는 문제만 올라오므로 점수에 포함하지 않습니다. 사용자 피드백 등급을 매기려면 직접 사용한 사람의 의견이 10개 필요합니다.\n\n개발. 날짜가 표시된 공개 버전이 출시된 달의 수를 최근 12개월 기준으로 계산합니다. 첫 출시 후 12개월이 지나지 않았다면 그때까지의 전체 개월을 기준으로 합니다. Conductor는 12개월 중 12개월에 출시했습니다. T3 Code는 2026년 4월부터 11월까지 8개월 내내 버전을 출시했습니다. Emdash는 2025년 12월부터 2026년 11월까지 12개월 내내 안정 버전 데스크톱 앱을 출시했습니다.\n\n이미지. Conductor와 T3 Code 이미지는 모두 제작사에서 제공했으며, 일부에는 가상의 프로젝트가 나옵니다. Emdash 이미지 두 장은 Mac에서 직접 찍었습니다. 이미지에 나온 상점은 가상이며, 에이전트 없이 직접 변경했습니다. Conductor 계정을 사용하지 않았으므로 Conductor에 관한 내용은 직접 시험한 결과가 아닙니다. T3 Code에 관한 내용은 문서와 사용자 의견을 바탕으로 했습니다. Emdash에 관한 내용은 문서와 코드에서 확인했습니다.\n\nClaude가 이 가이드 초안을 작성했고 GPT가 편집했으며, Gemini와 Muse 모델이 사용자 후기를 분류하는 데 도움을 줬습니다. Conductor는 현재 Meta의 일부이며, Meta는 Muse도 만듭니다. Anthropic, OpenAI, Google도 각각 코딩 에이전트를 실행하는 앱을 제공합니다."
+      "h": "f51089e26f1f",
+      "t": "Conductor는 최소 Pro 요금제가 필요한 클라우드 작업에 대해 절반의 점수를 받습니다.\n\n기능 비교용 버전. Conductor 0.107.2, T3 Code 0.1.17 (Beta), Emdash v1.2.24, 2026년 12월. 기능과 가격은 각 제품 자체 페이지에서 가져왔으며, 2026년 12월 24일에 읽었습니다.\n\n기능 점수. 13행 전체에서 지원됨은 1점, 부분 지원은 0.5점, 없음은 0점입니다. Conductor는 10점, T3 Code는 12점, Emdash는 9.5점입니다. Emdash는 휴대폰 앱과 공유 채팅이 없고, 프로젝트당 저장소가 하나이며, 노트북을 닫은 상태로 계속 작업하려면 자체 원격 머신이 필요해 점수를 잃습니다.\n\n호환성. T3 Code 0.1.18과 Emdash 1.2.26은 각각 공개된 npm 프로젝트 10개 중 10개에서 편집 내용을 저장했습니다. 각 앱의 Files 편집기에서 package.json의 각 설명 시작 부분에 「Example」이라는 단어와 공백을 추가했습니다. 파일 74개를 바이트 단위로 비교했습니다. 변경된 것은 설명 10개뿐이었습니다. 이 별도 테스트는 AI 에이전트 없이 편집을 저장하는 경우를 다룹니다. Conductor에서는 프로젝트를 다시 열지 않았습니다.\n\n사용자 피드백. Conductor와 T3 Code에 대한 보고 대부분은 Hacker News에서 나옵니다. Hacker News가 없으면 Conductor 보고 55개 중 5개만 남게 되어 등급을 매기기에 너무 적습니다. Conductor에 대한 칭찬과 비판은 거의 절반씩 갈렸습니다. 긍정적인 보고는 1점, 혼합된 보고는 0.5점입니다. T3 Code의 공개 이슈 목록은 문제만 수집하므로 계산하지 않습니다. 피드백 등급에는 직접 보고한 보고 10개가 필요합니다.\n\n개발. 지난 12개 전체 달 중 날짜가 있는 공개 릴리스가 있던 달의 수이거나, 그보다 짧으면 첫 릴리스 이후의 전체 달 수입니다. Conductor는 12개 달 중 12개 달에 릴리스가 있었습니다. T3 Code는 2026년 4월부터 11월까지의 전체 여덟 달마다 버전을 릴리스했습니다. Emdash는 2025년 12월부터 2026년 11월까지 12개 달마다 안정적인 데스크톱 릴리스가 있었습니다.\n\n그림. Conductor와 T3 Code의 그림은 모두 제작자 자체 자료이며, 일부는 가상의 프로젝트를 보여줍니다. Emdash 그림 두 장은 Mac에서 직접 찍었습니다. 그 안의 상점은 가상의 것이며, 변경은 에이전트 없이 손으로 했습니다. Conductor 계정을 사용하지 않았으므로 Conductor에 대한 내용은 자체 테스트에서 나온 것이 없습니다. 기능 비교에는 T3 Code의 문서와 사용자 보고, Emdash의 문서와 코드를 사용했습니다.\n\nClaude가 이 가이드를 초안 작성하고, GPT가 편집했으며, Gemini와 Muse 모델이 사용자 리뷰 정리를 도왔습니다. Conductor는 이제 Meta의 일부이며, Meta는 Muse도 만듭니다. Anthropic, OpenAI, Google도 코딩 에이전트를 실행하는 자체 앱을 보유하고 있습니다."
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -429,8 +425,8 @@
       "t": "댓글은 지시 사항으로 에이전트에 전달됩니다. Emdash에서는 변경 내용 비교 화면의 수정된 줄에 댓글이 표시됩니다."
     },
     "cmp:conductor:row:agent-finished.note": {
-      "h": "b1e403985af5",
-      "t": "T3 Code는 실행 중인 스레드를 Working 섹션에 모아 두었다가 작업이 끝나거나 실패하거나 입력이 필요하면 해당 섹션에서 이동합니다. Conductor에서도 이렇게 작동하는지는 확인하지 못했습니다. Emdash는 사이드바에서 각 작업 옆에 에이전트 상태를 표시합니다."
+      "h": "39bb02ee1ba2",
+      "t": "T3 Code는 활발히 실행 중인 스레드를 Working 섹션에 묶어 두었다가 종료되거나 실패하거나 입력이 필요해지면 돌려줍니다. Conductor는 로컬 워크스페이스에서도 에이전트가 종료되면 완료 알림을 보냅니다. Emdash는 사이드바에서 각 에이전트의 상태를 작업 옆에 표시합니다."
     },
     "cmp:conductor:row:pull-requests.note": {
       "h": "2f85732b3429",
@@ -656,14 +652,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/conductor:Emdash:Compatibility.s": {
-      "h": "d8f998bc6f14",
-      "t": "Mac 파일 선택기를 제어하려면 추가 권한이 필요해 Emdash에서 프로젝트 폴더를 선택할 수 없었습니다."
-    },
-    "gr:alternatives/conductor:Emdash:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "gr:alternatives/conductor:Emdash:Performance.s": {
       "h": "26e3de8e843b",
       "t": "T3 Code와 Emdash에서 같은 방식으로 실행되는 절차를 찾지 못해 비교할 만한 시간이 없어요."
@@ -679,6 +667,18 @@
     "gr:alternatives/conductor:Emdash:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "후기가 너무 적음"
+    },
+    "cmp:conductor:fb[1].q[4].text": {
+      "h": "fcbe264e277e",
+      "t": "노트북에 설치하고 휴대폰에서 t3 connect 터널을 설정했습니다. 이제 어디서든 노트북에서 여러 에이전트와 스레드를 실행할 수 있습니다."
+    },
+    "cmp:conductor:fb[1].q[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "cmp:conductor:link[0]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 워크플로"
     }
   }
 }

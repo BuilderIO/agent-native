@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "EffectCraft에서 북극 노르웨이 영상이 열려 있는 화면으로, 왼쪽에는 글로우 효과 설정, 눈 덮인 강 위에는 타이틀, 아래쪽에는 레이어가 배치되어 있습니다"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "EffectCraft에서 가상의 Harbor Nights 타이틀 레이어 크기를 72px에서 92px로 키우는 모습."
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합에서는 만점으로 처리했습니다."
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "클라이언트가 프로젝트 파일을 다시 돌려받기를 기대한다면, 이러한 변환 과정 없이 자체 파일을 바로 여는 After Effects를 그대로 사용하세요."
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "고객에게 프로젝트를 다시 보내야 한다면 After Effects를 계속 사용하세요. 변환하지 않고도 자체 파일을 열 수 있어요."
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "EffectCraft에서 After Effects 프로젝트를 열 때 사라지거나 달라지는 항목 목록"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "직접 장면을 구성하기 전에 샘플을 열어 카메라를 움직여 보세요. 처음부터 새로 장면을 만들어 보지는 않았습니다."
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "직접 장면을 만들기 전에 샘플을 열고 카메라를 움직여 보세요. 처음부터 장면을 만들어 보지는 않았어요."
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "아래에 Graph Editor가 열린 After Effects의 일조 시간 차트"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe의 공개 기능 목록에는 After Effects 업데이트 날짜가 2026년 1월, 4월, 6월, 9월로 나와 있지만, 마지막 수정일이 9월이라 연간 전체 업데이트를 셀 수 없습니다."
+      "h": "18116431e81a",
+      "t": "After Effects 업데이트가 다섯 달 동안 있었다는 것을 확인했습니다. 2026년 1월, 4월, 6월, 9월, 11월입니다. 나머지 일곱 달의 릴리스 날짜는 찾지 못했습니다."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "공개 기록 없음"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "확인한 8개 프레임 모두에서 After Effects와 EffectCraft는 69개 레이어로 만든 테스트 프로젝트를 똑같이 그렸습니다. 아직 시간을 측정하지 않아 속도 등급은 없습니다."
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "비교하지 않음"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "확인한 8개 프레임 모두에서 After Effects와 EffectCraft는 69개 레이어로 만든 테스트 프로젝트를 똑같이 그렸습니다. 아직 시간을 측정하지 않아 속도 등급은 없습니다."
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "비교하지 않음"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

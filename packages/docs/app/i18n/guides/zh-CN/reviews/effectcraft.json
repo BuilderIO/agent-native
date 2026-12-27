@@ -84,10 +84,6 @@
       "h": "0c3fd987c16f",
       "t": "在 EffectCraft 中打开的一部关于北极圈挪威的影片，左侧是发光效果的设置，雪地河流上方是标题，底部是图层"
     },
-    "rev:effectcraft:slides[0].clip.alt": {
-      "h": "d80aa2aa22d1",
-      "t": "在 EffectCraft 中将虚构的 Harbor Nights 标题图层从 72px 放大到 92px。"
-    },
     "rev:effectcraft:method[0][0]": {
       "h": "b9f27fe36549",
       "t": "After Effects 是其自身格式的参考软件，因此我们没有单独测试。它在总体评分中获得满分。"
@@ -232,14 +228,6 @@
       "h": "9f419f3f1b5a",
       "t": "如果客户要求交回原工程文件，还是留在 After Effects 里吧，因为它不需要这种转换就能直接打开自己的文件。"
     },
-    "rev:effectcraft:story:back-to-after-effects.b[4].t[0]": {
-      "h": "9f419f3f1b5a",
-      "t": "如果客户需要您返还项目，请继续使用 After Effects，因为它可以直接打开自己的文件，无需经过这种转换。"
-    },
-    "rev:effectcraft:story:back-to-after-effects.b[5].img[0].alt": {
-      "h": "183b8faec48e",
-      "t": "EffectCraft 列出的 After Effects 项目副本转换后会遗漏或更改的内容"
-    },
     "rev:effectcraft:story:back-to-after-effects.credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
@@ -303,10 +291,6 @@
     "rev:effectcraft:story:three-d.b[1].t[0]": {
       "h": "fa2930d92692",
       "t": "在规划自己的场景之前，先打开示例移动一下摄像机试试。我们还没有从零开始搭建过一个。"
-    },
-    "rev:effectcraft:story:three-d.b[2].t[0]": {
-      "h": "fa2930d92692",
-      "t": "自己规划场景之前，可以先打开示例并移动摄像机。我们还没有从头开始制作过场景。"
     },
     "rev:effectcraft:story:three-d.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,28 +461,12 @@
       "t": "After Effects 中的日照时长图表，下方打开了 Graph Editor"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
-      "h": "6fd4aec0e81c",
-      "t": "Adobe 的公开功能列表记录了 After Effects 在 2026 年 1 月、4 月、6 月和 9 月的更新，但页面最后一次修改是在 9 月，因此我们无法统计完整一年的更新。"
+      "h": "18116431e81a",
+      "t": "我们确认 After Effects 在五个月有更新：2026 年 1 月、4 月、6 月、9 月和 11 月。我们无法找到其余七个月的发布日期。"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Development.st": {
       "h": "5f1009f86533",
       "t": "无公开记录"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "在我们检查的全部八帧中，After Effects 和 EffectCraft 对 69 层测试项目的绘制效果相同。我们还没有完成计时，因此暂未评定速度。"
-    },
-    "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比较"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "2653c63cc1bc",
-      "t": "在我们检查的全部八帧中，After Effects 和 EffectCraft 对 69 层测试项目的绘制效果相同。我们还没有完成计时，因此暂未评定速度。"
-    },
-    "gr:reviews/effectcraft:EffectCraft:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比较"
     },
     "rev:effectcraft:note:keyframes": {
       "h": "061fa94db4cd",

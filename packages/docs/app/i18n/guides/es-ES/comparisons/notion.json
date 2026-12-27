@@ -525,12 +525,12 @@
       "t": "Solo medimos AppFlowy y AFFiNE. Notion no formó parte de esa prueba, así que no tiene nota de velocidad."
     },
     "cmp:notion:trial.gn[AppFlowy]": {
-      "h": "f6d272bcfc78",
-      "t": "Esta nota compara AppFlowy solo con AFFiNE en páginas de unas 90,000 palabras. Notion no formó parte de esa prueba."
+      "h": "9d895e7d6762",
+      "t": "Esta nota compara solo AppFlowy y AFFiNE, en páginas de unas 90,000 palabras. Las páginas cortas pueden parecer mucho más cercanas. Notion no estaba en esa prueba."
     },
     "cmp:notion:trial.gn[AFFiNE]": {
-      "h": "28440454f972",
-      "t": "Esta nota compara AFFiNE solo con AppFlowy en páginas de unas 90,000 palabras. Las páginas cortas pueden sentirse mucho más parecidas. Notion no formó parte de esa prueba."
+      "h": "9d895e7d6762",
+      "t": "Esta nota compara solo AppFlowy y AFFiNE, en páginas de unas 90,000 palabras. Las páginas cortas pueden parecer mucho más cercanas. Notion no estaba en esa prueba."
     },
     "cmp:notion:qa[0][0]": {
       "h": "210a60751104",

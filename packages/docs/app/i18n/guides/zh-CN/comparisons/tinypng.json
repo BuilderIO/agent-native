@@ -545,8 +545,8 @@
       "t": "PNG 任务决定了这个等级。如果不计入 PNG，Squoosh 会得 C。我们计时的是 squoosh.app，而不是通过 Get 安装的稍有不同的副本。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
-      "h": "ce85ea6b5d5f",
-      "t": "PNG 任务决定了这个等级。如果不计入 PNG，MAZANOKE 会得 A，总体评分也会从 D 升到 C。"
+      "h": "22f0789b797e",
+      "t": "PNG 任务决定了这一评级。没有它，MAZANOKE 会获得 A 级。"
     },
     "cmp:tinypng:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -671,14 +671,6 @@
     "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
       "h": "9346653a9693",
       "t": "不适用"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.s": {
-      "h": "899123c1e5b4",
-      "t": "我们找到五条近期的亲身使用反馈，数量太少，无法评分。"
-    },
-    "gr:alternatives/tinypng:MAZANOKE:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "反馈太少"
     }
   }
 }

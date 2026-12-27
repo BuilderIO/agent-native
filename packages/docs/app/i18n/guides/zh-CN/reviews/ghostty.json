@@ -599,6 +599,46 @@
     "rev:ghostty:note:mac-linux": {
       "h": "55a7ede4e62e",
       "t": "Warp 和 Ghostty 都有 Mac 和 Linux 版本。"
+    },
+    "hl:ghostty[0].text": {
+      "h": "03ae59fca62f",
+      "t": "我一天中的大部分时间都活在终端里，而 Ghostty 就是感觉快速、干净，而且以最好的方式不碍事。"
+    },
+    "hl:ghostty[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[1].text": {
+      "h": "e8c0856de87e",
+      "t": "刚查了一下，我日常使用的终端配置只有 3 行。"
+    },
+    "hl:ghostty[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[2].text": {
+      "h": "57d6ee6172fb",
+      "t": "我可能要离开 Ghostty 了，因为它在 Linux 上崩溃太频繁"
+    },
+    "hl:ghostty[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[3].text": {
+      "h": "d0b4082617e1",
+      "t": "由于内存泄漏问题，我不得不放弃 Ghostty。"
+    },
+    "hl:ghostty[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:ghostty[4].text": {
+      "h": "7320f10faccb",
+      "t": "我真的很喜欢 ghostty，但不得不换回 iTerm，因为（令我惊讶的是）ghostty 没有持久的回滚功能，也没有 tmux 支持，或者（我认为）没有 iTerm 那种让 UI 应用独立于 shell 会话并使重启不中断的后台守护进程。"
+    },
+    "hl:ghostty[4].source": {
+      "h": "3de26845a16d",
+      "t": "Lobsters，2026"
     }
   }
 }

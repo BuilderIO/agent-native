@@ -84,17 +84,9 @@
       "h": "5177af3cbfb4",
       "t": "FilmCraft mit den Bewegungseinstellungen eines Clips neben dem Reisefilm über die Arktis in Norwegen, oberhalb des Filmmaterials und der Zeitleiste"
     },
-    "rev:filmcraft:slides[0].clip.alt": {
-      "h": "07e19a6aa281",
-      "t": "Die Farbregler von FilmCraft beim Grading eines erfundenen Fährclips."
-    },
     "rev:filmcraft:slides[1].alt": {
       "h": "fcaa9982435d",
       "t": "Der Color-Grading-Arbeitsbereich von FilmCraft passt die Temperatur unter Basic Correction (-55.2) im Landschaftsclip Dawn.mp4 an. Daneben sind die Live-RGB-Parade-Scope-Anzeigen zu sehen."
-    },
-    "rev:filmcraft:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
     },
     "rev:filmcraft:slides[2].alt": {
       "h": "3e57a138fa6b",
@@ -593,8 +585,8 @@
       "t": "Nicht bewertet"
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.s": {
-      "h": "0de17dbb2dc9",
-      "t": "In den öffentlichen Entwicklerhinweisen von Adobe werden neue Premiere-Versionen ohne Veröffentlichungsdatum aufgeführt. Daher können wir die monatlichen Updates nicht zählen."
+      "h": "dc3402f52085",
+      "t": "Wir bestätigten Premiere Pro-Updates in fünf Monaten: Januar, April, Juni, September und November 2026. Wir konnten keine Veröffentlichungsdaten für die anderen sieben finden."
     },
     "gr:reviews/filmcraft:Premiere Pro:Development.st": {
       "h": "5f1009f86533",

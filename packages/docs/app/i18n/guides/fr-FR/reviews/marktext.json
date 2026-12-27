@@ -353,8 +353,8 @@
       "t": "Des personnes l’ont demandé dans les deux applications, et les demandes sont toujours ouvertes."
     },
     "rev:marktext:note:daily-count": {
-      "h": "26910e488abf",
-      "t": "Les deux applications comptent les mots d’un document. Nous n’avons trouvé aucun total quotidien dans le code de MarkText. Le guide de Typora n’en parle pas et son code n’est pas public : nous ne pouvons donc pas l’exclure."
+      "h": "a8cc39ca9e80",
+      "t": "Les deux comptent les mots d’un document. Nous n’avons trouvé aucun total quotidien dans le code de MarkText, et Typora n’en a pas d’intégré non plus : son guide ne liste que des comptages par document. L’extension Writing Stats de ses créateurs compte les mots que vous écrivez chaque jour, mais elle nécessite la bêta de Typora 2.0."
     },
     "rev:marktext:note:format-in-place": {
       "h": "7b0fef41cb4a",

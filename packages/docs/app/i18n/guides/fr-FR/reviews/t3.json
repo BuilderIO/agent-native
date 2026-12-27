@@ -469,8 +469,8 @@
       "t": "Les commentaires sont renvoyés à l’agent sous forme d’instructions."
     },
     "rev:t3:note:agent-finished": {
-      "h": "3ab5a1e130ab",
-      "t": "T3 Code regroupe les conversations en cours dans une section Working et les déplace lorsqu’elles sont terminées, échouent ou nécessitent votre intervention. Nous n’avons pas confirmé ce comportement dans Conductor."
+      "h": "e304b03f7373",
+      "t": "T3 Code regroupe les fils actifs dans une section Working et les y ramène quand ils se terminent, échouent ou ont besoin d’une entrée. Conductor envoie une notification d’achèvement quand un agent termine, dans les espaces de travail locaux aussi."
     },
     "rev:t3:note:pull-requests": {
       "h": "c238091bfb46",
@@ -503,6 +503,38 @@
     "rev:t3:note:separate-copies": {
       "h": "7b75ac71a83c",
       "t": "Dans T3 Code, vous choisissez une copie distincte pour chaque fil ou vous en faites la copie par défaut. Conductor crée automatiquement une copie pour chaque tâche."
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "J’adore T3 Code. Ça fonctionne comme l’inbox zéro, en masquant les fils en cours jusqu’à ce que Claude ait besoin d’une entrée ou qu’il ait terminé."
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "Je l’ai installé sur mon portable, configuré le tunnel t3 connect depuis mon téléphone et je peux lancer plusieurs agents/fils sur mon portable depuis n’importe où."
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "J’ai essayé T3 Code un court instant, mais je l’ai trouvé trop bogué et il manquait des fonctionnalités qui me manquaient de Claude Code Desktop."
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "J’ai migré hors de T3Code, c’est super avancé techniquement et soigné, mais tout le flux basé sur les fils/PR n’est pas vraiment mon truc, je me battais beaucoup avec."
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     }
   }
 }

@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**与 Markdown 文件放在一起的图片不会一并导入**，所以分享前请检查含图片的页面。"
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "StackEdit 左侧显示 Markdown 笔记，右侧显示排版后的页面。两侧同步滚动到一个检查清单，您为其中一项添加更多文字并勾选。随后撤销修改，页面滚回顶部。"
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "StackEdit 适合带图片和图表的页面吗？"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Mermaid 图表可能会显示为代码；我们有一个文件中的四个图表都是如此。分享页面前请检查阅读视图。如果您会把图片和文字放在一起，Typora 会更适合您。"
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "如果您会把图片和文字放在一起，Typora 更适合您。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "菜单中列出了 Google Drive、Dropbox、GitHub 和 GitLab。有些用户反馈 Google 阻止了对 Drive 的访问，因此在迁移更多内容前，请先从目标位置打开一则简短笔记。"
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "先从目标位置打开一条短笔记，再迁移更多内容。"
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "我的笔记保存在 StackEdit 里安全吗？"
@@ -227,10 +215,6 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit 会将笔记保存在您写作时使用的浏览器中。清除浏览器数据或更换电脑前，请先在别处保存一份 Markdown 副本。"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit 会将笔记保存在您写作时使用的浏览器中。清除浏览器数据或更换电脑前，请在其他位置保存一份 Markdown 副本。"
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中设置项目"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "我们没有评测这些应用的速度。在一次试运行中，我们使用了接近 StackEdit 可接受的最长文本，但无法公平地计时每项任务。"
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评测"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora 于 2026 年 4 月发布了 1.13 版本，并于 7 月发布了 1.14 版本，但其更新列表中有些更新没有标注日期。"
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "没有公开记录"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "我们没有评测这些应用的速度。在一次试运行中，我们使用了接近 StackEdit 可接受的最长文本，但无法公平地计时每项任务。"
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评测"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

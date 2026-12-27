@@ -425,8 +425,8 @@
       "t": "**Quédate con Amplitude** si quienes más analizan los datos son los responsables de producto y marketing, si te basta con el plan gratuito o si tu equipo ya confía en sus gráficos. Recuperar esa confianza lleva más tiempo que trasladar los datos.\n\n**Elige PostHog** si se encargarán de la herramienta los ingenieros o si quieres tener un gestor de errores e indicadores de funciones junto a tus gráficos. Sus cohortes y gráficos de retención son más flexibles que los de Umami.\n\n**Elige Umami** si quieres una herramienta más sencilla en tu propio servidor, con embudos, incidencias de errores y reproducciones, sin pagar por eventos. Combínala con otra herramienta si necesitas indicadores de funciones o retención semanal.\n\n**Si solo te vas por el precio**, calcula primero las facturas de Amplitude y PostHog con el recuento de eventos del mes pasado. Puede que la respuesta te sorprenda."
     },
     "cmp:amplitude:method": {
-      "h": "8deec5ccf56a",
-      "t": "Las funciones, los límites y los precios proceden de la documentación y la página de precios de cada empresa. Para probar la transferencia del historial, creamos 10 eventos en el formato de Export API de Amplitude y los probamos en Linux el 26 de diciembre de 2026. El analizador de PostHog convirtió los 10 y conservó sus marcas de tiempo y propiedades. Su nota independiente solo evalúa esa conversión y no afecta a las clasificaciones. No ejecutamos un servidor de PostHog para comprobar el almacenamiento. Umami no permite importar eventos de Amplitude.\n\nMedimos PostHog autoalojado (build 91bf421c) y Umami 3.5.1 con 78,750 visitas de página ficticias. Ambos se ejecutaron localmente con Chromium 156 en una máquina Linux con 16 núcleos de CPU virtuales y 61 GiB de memoria. Calculamos la mediana de tres rondas para cada tarea. Estos tiempos no miden los servicios en la nube.\n\nVolver a abrir un informe tardó 1.0 s en PostHog y 0.6 s en Umami para una tabla de visitas de página de 90 días. Para un embudo de registro de tres pasos, tardó 1.1 s en PostHog y 89.7 s en Umami. PostHog mostró resultados que había guardado unos minutos antes, mientras que Umami volvió a calcular cada informe.\n\nCalcularlo desde cero tardó 205 ms en PostHog y 624 ms en Umami para la tabla, y 278 ms en PostHog y 89.8 s en Umami para el embudo. El cronómetro empezó al hacer clic en Refresh en un informe abierto de PostHog o al abrir el informe en Umami, así que solo los tiempos de Umami incluyen la carga de la página. Umami redondea las cifras del embudo en pantalla. Comprobamos los valores exactos en la respuesta del informe. Con 315,000 visitas de página, el embudo de Umami seguía calculándose después de cinco minutos.\n\nFiltrar la tabla a 30 días tardó 0.45 s en PostHog y 0.21 s en Umami. Ambos tiempos fueron inferiores a un segundo, por lo que solo quedan dos de las tres tareas que necesitamos para asignar una nota de velocidad.\n\nLa mayoría de las opiniones de los usuarios sobre PostHog proceden de Hacker News. Las publicaciones de soporte y los informes de errores no cuentan para la nota. El coste para 5 millones de eventos se calcula con las tarifas publicadas por Amplitude y PostHog. Los datos de Umami proceden de su propia documentación, página de precios y código en la versión 3.5.1. Para las capturas de Umami, ejecutamos la versión 3.5.1 nosotros mismos y la llenamos con visitas ficticias. No hemos probado su recopilación de errores ni sus grabaciones. Las capturas de PostHog muestran una build de diciembre de 2026 que ejecutamos en nuestro propio servidor el 23 de diciembre de 2026, con los datos de demostración incluidos. La guía describe PostHog Cloud, al que se conecta la versión de nuestra Store."
+      "h": "3375f006aeec",
+      "t": "Las funciones, los límites y los precios proceden de la documentación y la página de precios propias de cada empresa. Para traer el historial, creamos 10 eventos en el formato Export API de Amplitude y los probamos en Linux el 26 de diciembre de 2026. El analizador de PostHog convirtió los 10 y conservó sus tiempos y propiedades. Su nota independiente cubre solo esa conversión y no afecta a las clasificaciones. No comprobamos si PostHog almacenó esos eventos importados. Umami no tiene forma de importar eventos de Amplitude.\n\nLa mayoría de los comentarios de usuarios sobre PostHog proceden de Hacker News. Las publicaciones de soporte y los informes de errores no cuentan para una nota. La factura con 5 millones de eventos usa las tarifas publicadas de Amplitude y PostHog. Las filas de Umami proceden de su propia documentación, página de precios y código en la versión 3.5.1. Para las imágenes de Umami, ejecutamos nosotros mismos la versión 3.5.1 y la rellenamos con visitas inventadas. No hemos probado su recopilación de errores ni sus grabaciones. Las imágenes de PostHog muestran una compilación de diciembre de 2026 que ejecutamos en nuestro propio servidor el 23 de diciembre de 2026, con los datos de demostración que incluye. La guía describe PostHog Cloud, al que se conecta la versión de nuestra Store."
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -636,14 +636,6 @@
       "h": "a1854e1350e4",
       "t": "Pocos informes"
     },
-    "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Medimos PostHog y Umami en Linux. Solo dos tareas tardaron lo suficiente para contar. Necesitamos tres para poner una nota de velocidad."
-    },
-    "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "No hemos probado qué tal se mueven los eventos pasados, gráficos y ajustes entre estas herramientas."
@@ -651,14 +643,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Medimos PostHog y Umami en Linux. Solo dos tareas tardaron lo suficiente para contar. Necesitamos tres para poner una nota de velocidad."
-    },
-    "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
       "h": "956fa1a94073",
@@ -671,6 +655,42 @@
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",
       "t": "Imágenes de Umami: datos de ejemplo de una tienda de muebles ficticia."
+    },
+    "orig:amplitude:perf.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami mostró los recuentos de páginas antes, pero esperamos unos 91 segundos su embudo de registro.** PostHog volvió a abrir el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde abandona la gente durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autoalojadas con 78,750 páginas vistas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "13fb39e56416",
+      "t": "Espera mediana en tres rondas · 26 de diciembre de 2026"
+    },
+    "orig:amplitude:perf.method": {
+      "h": "554c803572fc",
+      "t": "Ejecutamos PostHog compilación 91bf421c y Umami 3.5.1 en un servidor Linux sin conexión con 16 núcleos de CPU virtual y 61 GiB de memoria. Usamos Chromium 156 sin ventana visible. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos la fecha de inicio ocho veces y abrimos un embudo de registro de tres pasos. Umami fue más rápida en la tabla y en los ocho cambios. Sumamos las ocho esperas, excluyendo el tiempo empleado en elegir fechas. Umami redondeó sus recuentos del embudo en pantalla. Comprobamos los totales exactos en la respuesta del informe.\n\nEn la primera prueba, un cambio de fecha tardó menos de un segundo en ambas apps. Eso dejó solo dos tareas contables. Elegimos ocho cambios para la segunda prueba y cronometramos de nuevo las tres tareas. Un revisor de IA que no podía ver los tiempos detectó que nuestro temporizador esperaba un icono de descarga después de que la tabla de Umami estuviera lista. Revisamos cada grabación de nuevo y nos detuvimos en el informe terminado.\n\nTambién medimos tres cálculos nuevos para cada informe. PostHog tardó 218 ms en la tabla, 2.31 segundos en los ocho rangos y 296 ms en el embudo. Umami tardó 426 ms, 2.76 segundos y 90.56 segundos. Hicimos clic en Refresh en un informe abierto de PostHog y abrimos una página nueva en Umami, así que solo los tiempos de Umami incluyen cargar la página. Estas comprobaciones separadas no cuentan para las notas."
+    },
+    "orig:amplitude:perf.limits": {
+      "h": "9ea3338ecaf7",
+      "t": "Cronometramos versiones autoalojadas de PostHog y Umami en Linux. La Store se conecta a PostHog Cloud. No teníamos una cuenta de Amplitude para probar."
+    },
+    "orig:amplitude:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo cronometramos, y cada ejecución"
+    },
+    "cmp:amplitude:trial.scope": {
+      "h": "13fb39e56416",
+      "t": "Espera mediana en tres rondas · 26 de diciembre de 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami mostró los recuentos de páginas antes, pero esperamos unos 91 segundos su embudo de registro.** PostHog volvió a abrir el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde abandona la gente durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autoalojadas con 78,750 páginas vistas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "554c803572fc",
+      "t": "Ejecutamos PostHog compilación 91bf421c y Umami 3.5.1 en un servidor Linux sin conexión con 16 núcleos de CPU virtual y 61 GiB de memoria. Usamos Chromium 156 sin ventana visible. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos la fecha de inicio ocho veces y abrimos un embudo de registro de tres pasos. Umami fue más rápida en la tabla y en los ocho cambios. Sumamos las ocho esperas, excluyendo el tiempo empleado en elegir fechas. Umami redondeó sus recuentos del embudo en pantalla. Comprobamos los totales exactos en la respuesta del informe.\n\nEn la primera prueba, un cambio de fecha tardó menos de un segundo en ambas apps. Eso dejó solo dos tareas contables. Elegimos ocho cambios para la segunda prueba y cronometramos de nuevo las tres tareas. Un revisor de IA que no podía ver los tiempos detectó que nuestro temporizador esperaba un icono de descarga después de que la tabla de Umami estuviera lista. Revisamos cada grabación de nuevo y nos detuvimos en el informe terminado.\n\nTambién medimos tres cálculos nuevos para cada informe. PostHog tardó 218 ms en la tabla, 2.31 segundos en los ocho rangos y 296 ms en el embudo. Umami tardó 426 ms, 2.76 segundos y 90.56 segundos. Hicimos clic en Refresh en un informe abierto de PostHog y abrimos una página nueva en Umami, así que solo los tiempos de Umami incluyen cargar la página. Estas comprobaciones separadas no cuentan para las notas."
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "ddd5eb50fc5a",
+      "t": "Cronometramos PostHog autoalojado. La Store se conecta a PostHog Cloud."
     }
   }
 }

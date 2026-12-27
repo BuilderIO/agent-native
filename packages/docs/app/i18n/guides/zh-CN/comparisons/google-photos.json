@@ -717,18 +717,10 @@
       "t": "无公开记录"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "我们没有给两者计时，因为同一套图库没有装进两个应用里。"
+      "h": "7965026c5cf9",
+      "t": "Google Photos 将你的图库保存在 Google 的服务器上，所以我们的计时会部分测到那些服务器和你的网络连接。我们在其中也没有可匹配的照片图库。"
     },
     "gr:alternatives/google-photos:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "我们无法为 Google Photos 导入测试搭建独立的 Immich 照片库。"
-    },
-    "gr:alternatives/google-photos:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
@@ -739,14 +731,6 @@
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评分"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.s": {
-      "h": "0ba97ad02c8c",
-      "t": "我们在 Ente Photos 中看到了缩略图，但测试照片库在我们逐张检查原尺寸照片前就被删除了。"
-    },
-    "gr:alternatives/google-photos:Ente Photos:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
       "h": "2e58365efe0c",

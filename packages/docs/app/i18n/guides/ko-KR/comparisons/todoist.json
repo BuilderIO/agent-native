@@ -580,14 +580,6 @@
       "h": "94fe81705a67",
       "t": "Todoist와 Vikunja 비교"
     },
-    "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
-    },
-    "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미정"
-    },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
       "t": "평가하지 않았습니다. Todoist에서 파일 저장하고 다시 여는 것은 시험하지 않았습니다."
@@ -611,14 +603,6 @@
     "gr:alternatives/todoist:Vikunja:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
-    },
-    "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미정"
     },
     "cmp:todoist:gridIntro": {
       "h": "abbb697e5b60",

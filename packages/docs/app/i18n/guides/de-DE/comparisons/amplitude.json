@@ -425,8 +425,8 @@
       "t": "**Bleiben Sie bei Amplitude**, wenn Produktmanager und Marketingfachleute den Großteil der Analysen durchführen, Sie mit dem kostenlosen Tarif auskommen oder Ihr Team den Diagrammen bereits vertraut. Dieses Vertrauen wieder aufzubauen dauert länger als der Datentransfer.\n\n**Wählen Sie PostHog**, wenn Entwickler das Tool betreiben oder Sie einen Fehler-Tracker und Feature-Flags neben Ihren Diagrammen möchten. Kohorten und Bindungsdiagramme sind flexibler als bei Umami.\n\n**Wählen Sie Umami**, wenn Sie ein schlankeres Tool auf Ihrem eigenen Server mit Funnels, Fehlerproblemen und Replays ohne Kosten pro Ereignis möchten. Ergänzen Sie es durch ein separates Tool, wenn Sie Feature-Flags oder wöchentliche Bindung brauchen.\n\n**Wenn Sie nur wegen des Preises wechseln möchten**, schätzen Sie zuerst die Kosten für Amplitude und PostHog anhand der Ereigniszahl des letzten Monats. Das Ergebnis könnte Sie überraschen."
     },
     "cmp:amplitude:method": {
-      "h": "8deec5ccf56a",
-      "t": "Funktionen, Einschränkungen und Preise stammen aus der jeweiligen Dokumentation und Preisübersicht der Anbieter. Um die Übernahme des Verlaufs zu prüfen, haben wir 10 Ereignisse im Format von Amplitudes Export-API erstellt und am 26. Dezember 2026 unter Linux getestet. Der Parser von PostHog hat alle 10 konvertiert und ihre Zeitangaben und Eigenschaften beibehalten. Die separate Bewertung berücksichtigt nur diese Konvertierung und wirkt sich nicht auf die Rangfolge aus. Wir haben keinen PostHog-Server gestartet, um die Speicherung zu prüfen. Umami kann Amplitude-Ereignisse nicht importieren.\n\nWir haben PostHog (Build 91bf421c) und Umami 3.5.1 selbst gehostet und mit 78,750 erfundenen Seitenaufrufen gemessen. Beide liefen lokal mit Chromium 156 auf einem Linux-Rechner mit 16 virtuellen CPU-Kernen und 61 GiB Arbeitsspeicher. Für jede Aufgabe haben wir den Median aus drei Durchläufen ermittelt. Diese Zeiten messen nicht die Cloud-Dienste.\n\nEinen Bericht erneut zu öffnen, dauerte bei einer Tabelle mit Seitenaufrufen über 90 Tage in PostHog 1.0 s und in Umami 0.6 s. Bei einem dreistufigen Registrierungs-Funnel dauerte es in PostHog 1.1 s und in Umami 89.7 s. PostHog zeigte Ergebnisse an, die es bereits einige Minuten zuvor gespeichert hatte, während Umami jeden Bericht erneut berechnete.\n\nDie Neuberechnung dauerte bei der Tabelle in PostHog 205 ms und in Umami 624 ms, beim Funnel in PostHog 278 ms und in Umami 89.8 s. Die Zeitmessung begann, als wir in einem geöffneten PostHog-Bericht auf „Refresh“ klickten oder den Bericht in Umami öffneten. Daher umfassen nur Umamis Zeiten auch das Laden der Seite. Umami rundet die Funnel-Zahlen auf dem Bildschirm. Die genauen Zahlen haben wir in der Antwort des Berichts geprüft. Bei 315,000 Seitenaufrufen lief Umamis Funnel auch nach fünf Minuten noch.\n\nDie Tabelle auf 30 Tage einzugrenzen, dauerte in PostHog 0.45 s und in Umami 0.21 s. Beide Zeiten lagen unter einer Sekunde. Damit bleiben nur zwei der drei Aufgaben übrig, die wir für eine Geschwindigkeitsbewertung benötigen.\n\nDer Großteil des Nutzer-Feedbacks zu PostHog stammt von Hacker News. Support-Beiträge und Fehlerberichte fließen nicht in die Bewertung ein. Die Kosten bei 5 Millionen Ereignissen basieren auf den veröffentlichten Preisen von Amplitude und PostHog. Die Angaben zu Umami stammen aus der eigenen Dokumentation, der Preisübersicht und dem Code in Version 3.5.1. Für die Abbildungen zu Umami haben wir Version 3.5.1 selbst ausgeführt und mit erfundenen Besuchen befüllt. Wir haben die Fehlererfassung und Aufzeichnungen nicht ausprobiert. Die Abbildungen zu PostHog zeigen einen Build vom Dezember 2026, den wir am 23. Dezember 2026 auf unserem eigenen Server mit den enthaltenen Demodaten ausgeführt haben. Die Anleitung beschreibt PostHog Cloud, mit dem sich die Version aus unserem Store verbindet."
+      "h": "3375f006aeec",
+      "t": "Funktionen, Grenzen und Preise stammen aus der eigenen Dokumentation und Preisseite jedes Unternehmens. Um Verlauf zu übernehmen, haben wir 10 Ereignisse im Export-API-Format von Amplitude erstellt und sie am 26. Dezember 2026 unter Linux ausprobiert. Der Parser von PostHog wandelte alle 10 um und behielt ihre Zeiten und Eigenschaften. Seine gesonderte Note deckt nur diese Umwandlung ab und beeinflusst die Rangliste nicht. Wir haben nicht geprüft, ob PostHog diese importierten Ereignisse speicherte. Umami hat keine Möglichkeit, Amplitude-Ereignisse zu importieren.\n\nDas meiste Benutzerfeedback von PostHog stammt von Hacker News. Support-Beiträge und Fehlerberichte zählen nicht zur Note. Die Rechnung bei 5 Millionen Ereignissen verwendet die veröffentlichten Tarife von Amplitude und PostHog. Die Zeilen von Umami stammen aus seiner eigenen Dokumentation, Preisseite und seinem Code in Version 3.5.1. Für die Bilder von Umami haben wir Version 3.5.1 selbst ausgeführt und sie mit erfundenen Besuchen gefüllt. Wir haben seine Fehlererfassung oder Aufzeichnungen nicht ausprobiert. Die Bilder von PostHog zeigen einen Build vom Dezember 2026, den wir am 23. Dezember 2026 auf unserem eigenen Server mit den mitgelieferten Demodaten ausgeführt haben. Der Guide beschreibt PostHog Cloud, mit dem sich die Version unseres Stores verbindet."
     },
     "cmp:amplitude:row:event-charts.note": {
       "h": "d3b2f7f74974",
@@ -636,14 +636,6 @@
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
     },
-    "gr:alternatives/amplitude:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Wir haben PostHog und Umami unter Linux gemessen. Nur zwei Aufgaben dauerten lang genug, um berücksichtigt zu werden. Für eine Leistungsbewertung benötigen wir drei."
-    },
-    "gr:alternatives/amplitude:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "Wir haben noch nicht getestet, wie gut vergangene Ereignisse, Diagramme und Einstellungen zwischen diesen Werkzeugen verschoben werden."
@@ -651,14 +643,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:alternatives/amplitude:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Wir haben PostHog und Umami unter Linux gemessen. Nur zwei Aufgaben dauerten lang genug, um berücksichtigt zu werden. Für eine Leistungsbewertung benötigen wir drei."
-    },
-    "gr:alternatives/amplitude:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     },
     "gr:alternatives/amplitude:Umami:User feedback.s": {
       "h": "956fa1a94073",
@@ -671,6 +655,42 @@
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",
       "t": "Umami-Bilder: Beispieldaten eines erfundenen Möbelgeschäfts."
+    },
+    "orig:amplitude:perf.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami zeigte die Seitenzahlen früher, aber wir warteten etwa 91 Sekunden auf seinen Anmeldungs-Funnel.** PostHog öffnete denselben Funnel in 1.2 Sekunden erneut. Das zählt, wenn Sie regelmäßig prüfen, wo Menschen bei der Anmeldung abbrechen.\n\nPostHog nutzte ein gespeichertes Ergebnis erneut. Umami berechnete den Funnel erneut. Wir haben selbst gehostete Versionen mit 78,750 erfundenen Seitenaufrufen gestoppt. Wir konnten Amplitude nicht stoppen, weil wir keinen Zugang zu einem Account hatten."
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "13fb39e56416",
+      "t": "Mediane Wartezeit über drei Runden · 26. Dezember 2026"
+    },
+    "orig:amplitude:perf.method": {
+      "h": "554c803572fc",
+      "t": "Wir haben PostHog-Build 91bf421c und Umami 3.5.1 auf einem offline Linux-Server mit 16 virtuellen CPU-Kernen und 61 GiB Arbeitsspeicher ausgeführt. Wir haben Chromium 156 ohne sichtbares Fenster verwendet. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir haben eine Tabelle der Seitenaufrufe über 90 Tage geöffnet, das Startdatum achtmal geändert und einen dreistufigen Anmeldungs-Funnel geöffnet. Umami war für die Tabelle und die acht Änderungen schneller. Wir haben die acht Wartezeiten addiert, ohne die Zeit für die Datumsauswahl. Umami rundete seine Funnel-Zahlen auf dem Bildschirm. Wir haben die genauen Summen in der Berichtsantwort geprüft.\n\nIm ersten Test dauerte eine Datumsänderung in beiden Apps weniger als eine Sekunde. Damit blieben nur zwei Aufgaben, die zählten. Wir wählten acht Änderungen für den zweiten Test und stoppten alle drei Aufgaben erneut. Ein KI-Prüfer, der die Zeiten nicht sehen konnte, bemerkte, dass unser Timer auf ein Download-Symbol wartete, nachdem Umamis Tabelle fertig war. Wir haben jede Aufzeichnung erneut geprüft und beim fertigen Bericht gestoppt.\n\nWir haben auch drei frische Berechnungen für jeden Bericht gemessen. PostHog brauchte 218 ms für die Tabelle, 2.31 Sekunden für die acht Bereiche und 296 ms für den Funnel. Umami brauchte 426 ms, 2.76 Sekunden und 90.56 Sekunden. Wir klickten Aktualisieren in einem offenen PostHog-Bericht und öffneten eine neue Seite in Umami, sodass nur die Zeiten von Umami das Laden der Seite einschließen. Diese gesonderten Prüfungen zählen nicht zu den Noten."
+    },
+    "orig:amplitude:perf.limits": {
+      "h": "9ea3338ecaf7",
+      "t": "Wir haben selbst gehostete Versionen von PostHog und Umami unter Linux gestoppt. Der Store verbindet sich mit PostHog Cloud. Wir hatten keinen Amplitude-Account zum Testen."
+    },
+    "orig:amplitude:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Wie wir es gestoppt haben, und jeder Lauf"
+    },
+    "cmp:amplitude:trial.scope": {
+      "h": "13fb39e56416",
+      "t": "Mediane Wartezeit über drei Runden · 26. Dezember 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami zeigte die Seitenzahlen früher, aber wir warteten etwa 91 Sekunden auf seinen Anmeldungs-Funnel.** PostHog öffnete denselben Funnel in 1.2 Sekunden erneut. Das zählt, wenn Sie regelmäßig prüfen, wo Menschen bei der Anmeldung abbrechen.\n\nPostHog nutzte ein gespeichertes Ergebnis erneut. Umami berechnete den Funnel erneut. Wir haben selbst gehostete Versionen mit 78,750 erfundenen Seitenaufrufen gestoppt. Wir konnten Amplitude nicht stoppen, weil wir keinen Zugang zu einem Account hatten."
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "554c803572fc",
+      "t": "Wir haben PostHog-Build 91bf421c und Umami 3.5.1 auf einem offline Linux-Server mit 16 virtuellen CPU-Kernen und 61 GiB Arbeitsspeicher ausgeführt. Wir haben Chromium 156 ohne sichtbares Fenster verwendet. Diese Ergebnisse messen nicht die Cloud-Dienste.\n\nWir haben eine Tabelle der Seitenaufrufe über 90 Tage geöffnet, das Startdatum achtmal geändert und einen dreistufigen Anmeldungs-Funnel geöffnet. Umami war für die Tabelle und die acht Änderungen schneller. Wir haben die acht Wartezeiten addiert, ohne die Zeit für die Datumsauswahl. Umami rundete seine Funnel-Zahlen auf dem Bildschirm. Wir haben die genauen Summen in der Berichtsantwort geprüft.\n\nIm ersten Test dauerte eine Datumsänderung in beiden Apps weniger als eine Sekunde. Damit blieben nur zwei Aufgaben, die zählten. Wir wählten acht Änderungen für den zweiten Test und stoppten alle drei Aufgaben erneut. Ein KI-Prüfer, der die Zeiten nicht sehen konnte, bemerkte, dass unser Timer auf ein Download-Symbol wartete, nachdem Umamis Tabelle fertig war. Wir haben jede Aufzeichnung erneut geprüft und beim fertigen Bericht gestoppt.\n\nWir haben auch drei frische Berechnungen für jeden Bericht gemessen. PostHog brauchte 218 ms für die Tabelle, 2.31 Sekunden für die acht Bereiche und 296 ms für den Funnel. Umami brauchte 426 ms, 2.76 Sekunden und 90.56 Sekunden. Wir klickten Aktualisieren in einem offenen PostHog-Bericht und öffneten eine neue Seite in Umami, sodass nur die Zeiten von Umami das Laden der Seite einschließen. Diese gesonderten Prüfungen zählen nicht zu den Noten."
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "ddd5eb50fc5a",
+      "t": "Wir haben selbst gehostetes PostHog gestoppt. Der Store verbindet sich mit PostHog Cloud."
     }
   }
 }

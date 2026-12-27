@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:concat:tradeoff": {
-      "h": "1d6f2780f300",
-      "t": "**Um rótulo não acompanha alguém sozinho.** O CapCut faz isso automaticamente, mas no Concat você precisa definir a posição com keyframes; caso contrário, o rótulo fica parado enquanto a pessoa se afasta.\n\nA configuração Tracking em Text só altera o espaço entre as letras."
+      "h": "fd6a2ed9c6cf",
+      "t": "**Um rótulo não segue alguém sozinho.** O CapCut pode fazer isso automaticamente, mas no Concat você faz keyframe da posição você mesmo ou o rótulo fica parado enquanto o assunto se afasta. Não se deixe enganar pela configuração Tracking em Text, que só muda o espaço entre as letras."
     },
     "rev:concat:takeaway": {
       "h": "2394d551d11f",
@@ -353,8 +353,8 @@
       "t": "Você consegue colocar uma imagem sobre seu vídeo no Concat?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "059be5e541fa",
-      "t": "**Sim, para uma sobreposição simples.** Uma máscara pode recortar uma foto em círculo e colocá-la sobre o trecho.\n\nEla continuou no lugar depois que reabrimos o projeto. Não testamos com um segundo vídeo, como uma gravação de webcam.\n\n**Não conte com o Concat para substituir um fundo irregular.** Ele removeu a maior parte de um céu azul, mas restaram faixas ao redor das torres de lançamento.\n\nNão testamos uma tela verde de verdade nem o recorte automático de pessoas."
+      "h": "a1f0e1d3d173",
+      "t": "**Sim, para uma inserção simples.** Uma máscara pode cortar uma foto em um círculo e colocá-la sobre a tomada. A nossa continuou no lugar depois que reabrimos o projeto. Não experimentamos com um segundo vídeo, como uma gravação de webcam.\n\n**Não conte com o Concat para substituir um fundo irregular.** Ele limpou a maior parte de um céu azul, mas faixas permaneceram ao redor das torres de lançamento. Não testamos uma tela verde de verdade nem seu recorte automático de pessoas."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -409,18 +409,6 @@
       "t": "**Sim, exceto no iPhone.** O Concat tem versões para Windows, Mac, Linux e Android, mas não há uma versão atual para iPhone."
     },
     "rev:concat:qa[3][2]": {
-      "h": "284a6c61cab8",
-      "t": "Requisitos de sistema do Concat"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "O Concat funciona no meu celular ou computador?"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**Sim, a menos que seja um iPhone.** O Concat tem versões para Windows, Mac, Linux e Android, mas não tem uma versão atual para iPhone."
-    },
-    "rev:concat:qa[4][2]": {
       "h": "284a6c61cab8",
       "t": "Requisitos de sistema do Concat"
     },
@@ -592,14 +580,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "5f0597073f3f",
-      "t": "O CapCut tem uma nota de velocidade em nossa comparação do CapCut. Compararemos os dois aqui após mais duas rodadas com o Concat, pois seus tempos variaram demais nas três primeiras."
-    },
-    "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "Não comparado"
-    },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
       "t": "Testamos um projeto que criamos no CapCut. Uma nota exige 10 projetos publicados por outras pessoas, com a mídia original."
@@ -609,8 +589,8 @@
       "t": "Sem nota"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "01720f4893db",
-      "t": "Em nossas três primeiras rodadas, os tempos do Concat para abrir um projeto e importar clipes variaram demais. Estamos realizando mais duas rodadas antes de avaliar sua velocidade."
+      "h": "50630e63673a",
+      "t": "Avaliamos a velocidade do Concat na nossa [comparação com o CapCut](/apps/alternatives/capcut/#performance)."
     },
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",

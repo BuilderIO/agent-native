@@ -551,6 +551,38 @@
     "rev:brave:note:private-windows": {
       "h": "48a667389124",
       "t": "Brave: مع نافذة Tor اختيارية."
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "سريع، يعمل خفيفا على البطارية، لم أر أي إعلانات منذ استخدام Brave."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave هو متصفح Chromium الوحيد الذي أعرفه ويستمر في دعم Manifest V2 لـ UBlock Origin، وهو حاسم لحالتي الاستخدام."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "أستخدم متصفح Brave للاستخدام الشخصي منذ 2019 تقريبا، وهذا الأسبوع أخيرا انزعجت من بطئه الشديد وانتقلت إلى Firefox."
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon، 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "توقفت عن استخدام Brave بعد أن بدأوا بدفع إعلانات في شاشة البداية."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
     }
   }
 }

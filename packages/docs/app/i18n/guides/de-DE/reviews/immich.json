@@ -177,16 +177,12 @@
       "t": "Läuft die Telefonsicherung automatisch?"
     },
     "rev:immich:story:phone-backup.b[0].t[0]": {
-      "h": "0cd42807f024",
-      "t": "**Ja, aber prüfen Sie, ob die neuesten Fotos angekommen sind, bevor Sie Ihr Smartphone leeren.** Die App sichert ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund, standardmäßig über WLAN."
+      "h": "0eb8f479df67",
+      "t": "**Für die automatische Handy-Sicherung ist der vollständige Immich-Server erforderlich.** Ihr Telefon kann sich nicht mit der hier bereitgestellten Kopie verbinden."
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "906928c7e390",
-      "t": "Ein iPhone entscheidet selbst, wann Apps im Hintergrund laufen dürfen. Manche Android-Smartphones beenden sie, um Strom zu sparen. Öffnen Sie Immich nach einer Reise und prüfen Sie die Anzahl der gesicherten Fotos."
-    },
-    "rev:immich:story:phone-backup.b[2].img[0].alt": {
-      "h": "a05ffe85b937",
-      "t": "Drei Immich-Ansichten auf dem Smartphone: die Fototimeline, ein Foto und die Sicherungsseite mit allen gesicherten Fotos"
+      "h": "c177a1a86002",
+      "t": "Die Handy-App sichert ausgewählte Alben, wenn Sie sie öffnen, und regelmäßig im Hintergrund, standardmäßig über WLAN. Ein iPhone entscheidet, wann Hintergrund-Apps laufen dürfen, und manche Android-Geräte setzen sie aus, um Strom zu sparen."
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "43a8e9055d8e",
@@ -405,18 +401,10 @@
       "t": "Keine öffentlichen Angaben"
     },
     "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "0ebb75d23793",
-      "t": "Wir haben diese beiden nicht zeitlich verglichen, da wir nicht dieselbe Fotomediathek in beiden eingerichtet haben."
+      "h": "7965026c5cf9",
+      "t": "Google Fotos speichert Ihre Bibliothek auf Googles Servern, sodass unsere Zeiten teilweise diese Server und Ihre Verbindung messen würden. Außerdem hatten wir darin keine passende Fotobibliothek."
     },
     "gr:reviews/immich:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:reviews/immich:Immich:Compatibility.s": {
-      "h": "ceeb718f9fb5",
-      "t": "Wir konnten für den Google-Fotos-Importtest keine separate Immich-Mediathek einrichten."
-    },
-    "gr:reviews/immich:Immich:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
@@ -499,6 +487,54 @@
     "rev:immich:note:works-without-looking-after-a-server": {
       "h": "4e29c42f5e03",
       "t": "Bei Immich installieren Sie oder eine Person Ihres Vertrauens Updates und erstellen Sicherungen."
+    },
+    "rev:immich:story:phone-backup.b[2].t[0]": {
+      "h": "a3cc9d421c69",
+      "t": "Öffnen Sie Immich nach einer Reise und prüfen Sie, ob die neuesten Fotos angekommen sind, bevor Sie Ihr Telefon leeren."
+    },
+    "rev:immich:story:phone-backup.b[3].img[0].alt": {
+      "h": "a05ffe85b937",
+      "t": "Drei Immich-Handybildschirme: die Foto-Zeitleiste, ein Foto und die Sicherungsseite mit allen gesicherten Fotos"
+    },
+    "hl:immich[0].text": {
+      "h": "5032ee64c954",
+      "t": "Die Ruhe, auf mein NAS zu sichern und nicht mit meinen 15GB freiem Speicher jonglieren zu müssen (oder Google für mehr zu bezahlen), ist erstaunlich."
+    },
+    "hl:immich[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[1].text": {
+      "h": "4d21181f5ade",
+      "t": "Eine der coolsten Entdeckungen mit Immich ist, dass man einen Album-Link mit einer Gruppe von Freunden teilen kann und alle ohne Konto Fotos in dieses Album hochladen und daraus herunterladen können."
+    },
+    "hl:immich[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[2].text": {
+      "h": "2ecad0b52cb8",
+      "t": "Die native Immich-App synchronisiert meine Bilder ohne Probleme."
+    },
+    "hl:immich[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "hl:immich[3].text": {
+      "h": "bf7dbceaf35f",
+      "t": "Ja, Teilen ist eines der großen Probleme mit Immich. Entweder man muss seine gesamte Instanz offenlegen, um Freigabe-Links öffentlich zugänglich zu machen (und Benutzerkonten lassen sich nicht mit 2FA absichern), oder man erstellt Benutzerkonten für die Personen, mit denen man teilen möchte…"
+    },
+    "hl:immich[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:immich[4].text": {
+      "h": "90791c865f94",
+      "t": "Synology Photos schloss die erste Synchronisierung in wenigen Stunden ab, während Immich mehrere Tage brauchte."
+    },
+    "hl:immich[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

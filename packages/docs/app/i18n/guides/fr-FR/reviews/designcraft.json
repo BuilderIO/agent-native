@@ -25,16 +25,16 @@
       "t": "Que vaut DesignCraft face à InDesign ?"
     },
     "rev:designcraft:body": {
-      "h": "600791bcc80e",
-      "t": "**La page vous semble familière dès que vous commencez à placer du texte et des images.** Comme dans InDesign, vous dessinez des blocs pour définir l’emplacement d’un article et utilisez des styles de paragraphe pour uniformiser la typographie."
+      "h": "458e4c2b1212",
+      "t": "Si vous utilisez InDesign, **les cadres de texte et les styles de paragraphe vous sembleront familiers**. Dessinez un cadre pour chaque colonne et appliquez un style pour garder une typographie cohérente sur toute la double page."
     },
     "rev:designcraft:result": {
-      "h": "a3571e481d18",
-      "t": "Une correction de dernière minute s’intègre facilement dans une double page. Reliez les colonnes, ajoutez un paragraphe en haut et les dernières lignes passent automatiquement dans la colonne suivante."
+      "h": "db74585c6fb1",
+      "t": "Reliez les cadres et une modification tardive peut couler dans la colonne suivante. Vous pouvez aussi déplacer une image sur la page et regarder le texte s’adapter autour d’elle."
     },
     "rev:designcraft:snag": {
-      "h": "07ec953fb9d1",
-      "t": "**Les livres demandent plus d’attention.** Reliez les pages à la main si leur nombre est fixe. Les pages ajoutées automatiquement par DesignCraft peuvent être difficiles à supprimer."
+      "h": "7bf8a991be11",
+      "t": "Pour un livre avec un nombre de pages fixe, reliez les cadres à la main. Les pages que DesignCraft ajoute automatiquement peuvent être difficiles à supprimer."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
@@ -217,8 +217,8 @@
       "t": "Pour un logo ou un numéro de page récurrent, placez-le sur une page parente. Déplacez-le une fois et la modification s’applique à toutes les pages qui utilisent cette mise en page."
     },
     "rev:designcraft:story:styles.b[4].t[0]": {
-      "h": "737daa4e34fe",
-      "t": "**Ce qui prend du temps, c’est de vérifier l’ajustement.** Agrandissez un titre et vous devrez peut-être déplacer une image ou raccourcir le premier paragraphe pour garder une première page équilibrée."
+      "h": "5d6eed8693ea",
+      "t": "Vérifiez l’ajustement après avoir changé un style. Un titre plus grand peut laisser moins de place à l’image ou au paragraphe d’ouverture."
     },
     "rev:designcraft:story:data-merge.heading": {
       "h": "8c3287592cb2",

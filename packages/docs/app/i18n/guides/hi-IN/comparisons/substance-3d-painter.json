@@ -509,8 +509,8 @@
       "t": "Adobe Alembic मेश आयात का दस्तावेज़ीकरण करता है। Painter और TextureCraft एक एकल फ़्रेम लाते हैं। TextureCraft पुरानी HDF5 फ़ाइलों को ख़ारिज करता है। क्या Painter वह पुराना स्वरूप खोलता है, यह अज्ञात है। ArmorPaint ने Linux पर एक Alembic क्यूब ख़ारिज किया, और Material Maker का मैन्युअल उस स्वरूप को सूचीबद्ध नहीं करता।"
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "4b57bcada033",
-      "t": "TextureCraft OpenColorIO की सेटिंग दिखाता है, लेकिन आपको उसका इस्तेमाल नहीं करने देता। ArmorPaint रंग की लुकअप टेबल लोड कर सकता है, लेकिन हम OpenColorIO सेटिंग के समर्थन की पुष्टि नहीं कर सके। Mac पर Material Maker में OpenColorIO की कोई सेटिंग नहीं मिली।"
+      "h": "eecee7a571fb",
+      "t": "TextureCraft OpenColorIO सेटिंग दिखाता है लेकिन आपको इसका उपयोग करने नहीं देता। ArmorPaint पूर्वावलोकन पर .cube लुकअप टेबल लगा सकता है, लेकिन यह स्टूडियो का OpenColorIO कॉन्फ़िगरेशन लोड नहीं कर सकता। Mac पर Material Maker में कोई OpenColorIO सेटिंग्स नहीं मिलीं।"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "22d8b4dc0e3a",

@@ -605,12 +605,12 @@
       "t": "8 von 10 VSDX-Dateien bestanden den Test"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "Nicht geprüft"
+      "h": "1214e6708013",
+      "t": "Web-Editor importiert SQL, kann es aber nicht exportieren"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "Alle 10 VSDX-Dateien ließen sich öffnen, aber draw.io wandelte in zwei Dateien gerade Apostrophe in Prime-Zeichen um. In einem separaten Test ließen sich **0 von 10 älteren VDX-Dateien öffnen**. Kopieren und Einfügen sowie JSON haben wir nicht getestet."
+      "h": "aad1de4bce57",
+      "t": "Alle 10 VSDX-Dateien wurden geöffnet, aber draw.io änderte in zweien gerade Apostrophe zu Primzeichen. In einem gesonderten Test **ließen sich 0 von 10 älteren VDX-Dateien öffnen**. Wir haben Kopieren und Einfügen, den JSON-Import oder das Verschieben von SQL aus Lucidchart nach draw.io nicht versucht."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "Bei Lucidchart ist der Team-Tarif erforderlich, und drawDB führt die Funktion unter Solo Pro. Mermaid Live Editor hat einen Verlauf in Ihrem Browser. In Excalidraw können Sie einen Snapshot erneut öffnen, wenn Sie vor den Änderungen einen Link dazu gespeichert haben. In draw.io speichert Google Drive frühere Versionen."
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "Im SQL von Lucidchart fehlen die Verknüpfungen zwischen Tabellen. Der PostgreSQL-Exportcode von drawDB schreibt Fremdschlüssel für Verknüpfungen zwischen Tabellen. draw.io kann SQL in ein Diagramm umwandeln, aber wir konnten nicht bestätigen, dass es auch umgekehrt funktioniert."
+      "h": "b96e0a304e96",
+      "t": "Das SQL von Lucidchart lässt die Links zwischen Tabellen aus. Der PostgreSQL-Exportcode von drawDB schreibt Fremdschlüssel für Links zwischen Tabellen. Der standardmäßige draw.io-Web-Editor importiert SQL, hat aber keine Option, ein Diagramm als SQL zu exportieren."
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "Umgang mit Visio-Dateien in draw.io 33.0.9"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "Die datierten Veröffentlichungen, die wir gefunden haben, betreffen Excalidraws Zeichenbibliothek und kostenpflichtigen Dienst. Für die kostenlose Web-App gibt es keine datierten Einträge."
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "Wir haben dies nicht getestet. Dafür benötigen Sie ein Lucidchart-Konto."
@@ -1009,12 +1001,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Wir konnten keine datierten Veröffentlichungen für den Mermaid Live Editor selbst finden, unabhängig von der verwendeten Diagrammsprache."
+      "h": "4fd1573def43",
+      "t": "Wir haben Änderungen an Mermaid Live Editor in sieben Monaten bestätigt. Aktualisierungen des Editors selbst konnten wir in den anderen fünf nicht verifizieren."
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
+      "h": "5f1009f86533",
+      "t": "Kein öffentlicher Eintrag"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",

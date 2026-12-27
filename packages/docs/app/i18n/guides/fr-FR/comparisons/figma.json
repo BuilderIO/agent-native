@@ -265,12 +265,12 @@
       "t": "OpenPencil avec trois créations côte à côte sur la zone de travail : un programme d’exposition, une affiche et un billet, tous illustrés par l’estampe du mont Fuji de Hokusai. Le mod Export en option ajoute à droite les boutons PNG 1×, 2×, 3× et SVG."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "Une carte inventée Weekend ferry dans OpenPencil. Le badge orange Boarding devient bleu et s'annule de retour en orange, puis le badge et son libellé sont traînés à droite et ramenés."
+      "h": "621c5cce1b39",
+      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "Une carte inventée Weekend ferry dans OpenPencil. Le badge orange Boarding devient bleu et s'annule de retour en orange, puis le badge et son libellé sont traînés à droite et ramenés."
+      "h": "621c5cce1b39",
+      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "Nous avons vérifié moins de 10 avis de première main sur l’éditeur de design OpenPencil, nous n’avons donc pas évalué les avis des utilisateurs."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d'avis"
     }
   }
 }

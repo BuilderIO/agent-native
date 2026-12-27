@@ -579,6 +579,30 @@
     "gr:reviews/solidcraft:SolidCraft:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
+    },
+    "hl:solidcraft[0].text": {
+      "h": "4afb8e3a20a1",
+      "t": "Editar arquivos stl não é fácil na maioria dos programas CAD, mas as opções de conversão no Solidcraft são as primeiras que o tornaram um pouco fácil."
+    },
+    "hl:solidcraft[0].source": {
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking, 29 de novembro de 2026"
+    },
+    "hl:solidcraft[1].text": {
+      "h": "1f0fff9737e4",
+      "t": "Dei a ele uma foto de um esboço a lápis e um parágrafo; alguns minutos depois eu tinha um modelo 3D."
+    },
+    "hl:solidcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:solidcraft[2].text": {
+      "h": "65f706c1050f",
+      "t": "Também experimentei o Solidcraft recentemente, é um software impressionante, mas muito lento e eu vivo esbarrando em bugs, então o FreeCAD ainda vence por enquanto."
+    },
+    "hl:solidcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

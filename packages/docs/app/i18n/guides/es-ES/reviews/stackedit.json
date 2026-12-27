@@ -168,10 +168,6 @@
       "h": "2f527b69d946",
       "t": "**Las imágenes guardadas junto a un archivo Markdown no se incluyen**, así que comprueba una página con imágenes antes de compartirla."
     },
-    "rev:stackedit:story:preview-while-you-write.clip.alt": {
-      "h": "5e4505cae4b4",
-      "t": "StackEdit muestra notas Markdown a la izquierda y la página con formato a la derecha. Ambos lados se desplazan hasta una lista, donde un elemento recibe más texto y una marca de verificación. Después se deshacen los cambios y la página vuelve al principio."
-    },
     "rev:stackedit:story:preview-in-stackedit.heading": {
       "h": "d9d47916fa32",
       "t": "¿StackEdit va bien para páginas con imágenes y diagramas?"
@@ -183,10 +179,6 @@
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
       "h": "6928161beaeb",
       "t": "Los diagramas Mermaid pueden aparecer como código, como ocurrió con los cuatro de uno de nuestros archivos. Compruebe la vista de lectura antes de compartir una página. Si suele tener imágenes junto al texto, Typora le conviene más."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "t": "Si guardas imágenes junto a tus textos, Typora te conviene más."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -212,10 +204,6 @@
       "h": "92f41cce9358",
       "t": "El menú incluye Google Drive, Dropbox, GitHub y GitLab. Algunos usuarios informaron de que Google bloqueó el acceso a Drive, así que abra una nota breve desde el destino antes de trasladar más trabajo."
     },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "t": "Abre una nota breve desde el destino antes de trasladar más trabajo."
-    },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "t": "¿Están seguras mis notas en StackEdit?"
@@ -227,10 +215,6 @@
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
       "h": "e66f7b94a461",
       "t": "StackEdit guarda las notas en el navegador donde las escribió. Guarde una copia en Markdown en otro lugar antes de borrar los datos del navegador o cambiar de ordenador."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
-      "h": "e66f7b94a461",
-      "t": "StackEdit guarda las notas en el navegador donde las escribiste. Guarda una copia en Markdown en otro lugar antes de borrar los datos del navegador o cambiar de ordenador."
     },
     "rev:stackedit:qa[0][0]": {
       "h": "2fe508e79a04",
@@ -396,14 +380,6 @@
       "h": "fe8e421e0918",
       "t": "Cómo configurar un proyecto en Zettlr"
     },
-    "gr:reviews/stackedit:StackEdit:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "No hemos puntuado la velocidad de estas apps. En una prueba con un texto casi tan largo como el máximo que acepta StackEdit, no pudimos medir cada tarea en condiciones comparables."
-    },
-    "gr:reviews/stackedit:StackEdit:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin puntuación"
-    },
     "gr:reviews/stackedit:Typora:Development.s": {
       "h": "e6d09f6b428f",
       "t": "Typora publicó la versión 1.13 en abril de 2026 y la 1.14 en julio, pero en su lista algunas actualizaciones no tienen fecha."
@@ -411,14 +387,6 @@
     "gr:reviews/stackedit:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "Sin registro público"
-    },
-    "gr:reviews/stackedit:Typora:Performance.s": {
-      "h": "851d61e668e5",
-      "t": "No hemos puntuado la velocidad de estas apps. En una prueba con un texto casi tan largo como el máximo que acepta StackEdit, no pudimos medir cada tarea en condiciones comparables."
-    },
-    "gr:reviews/stackedit:Typora:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin puntuación"
     },
     "rev:stackedit:speed": {
       "h": "1919390e6960",

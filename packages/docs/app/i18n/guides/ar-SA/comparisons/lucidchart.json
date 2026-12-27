@@ -605,12 +605,12 @@
       "t": "اجتازت 8 ملفات VSDX من أصل 10"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "لم يُتحقّق منه"
+      "h": "1214e6708013",
+      "t": "يستورد محرر الويب SQL لكنه لا يستطيع تصديره"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "فُتحت ملفات VSDX الـ10 كلها، لكن draw.io غيّر علامتي اقتباس مستقيمتين إلى علامتي prime في ملفين. وفي اختبار منفصل، **لم يُفتح أي من ملفات VDX الأقدم الـ10، 0 منها فُتح**. لم نختبر النسخ واللصق أو JSON."
+      "h": "aad1de4bce57",
+      "t": "فُتحت جميع ملفات VSDX الـ 10، لكن draw.io غيّر الفواصل العليا المستقيمة إلى علامات أولية في ملفين. وفي اختبار منفصل، **لم تفتح 0 من 10 ملفات VDX أقدم**. ولم نحاول النسخ واللصق أو استيراد JSON أو نقل SQL من Lucidchart إلى draw.io."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "يتطلب Lucidchart خطة Team، ويعرض drawDB هذه الميزة ضمن Solo Pro. لدى Mermaid Live Editor سجل في متصفحك. في Excalidraw، يمكنك إعادة فتح لقطة إذا حفظت رابطًا لها قبل إجراء التغييرات. وفي draw.io، يحتفظ Google Drive بالإصدارات السابقة."
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "لا يتضمن SQL من Lucidchart الروابط بين الجداول. يكتب رمز تصدير PostgreSQL في drawDB مفاتيح خارجية لربط الجداول. ويمكن لـ draw.io تحويل SQL إلى مخطط، لكن لم نتمكن من التحقق من قدرته على إجراء التحويل العكسي."
+      "h": "b96e0a304e96",
+      "t": "يترك SQL الخاص بـ Lucidchart الروابط بين الجداول خارجًا. ويكتب كود تصدير PostgreSQL الخاص بـ drawDB مفاتيح أجنبية للروابط بين الجداول. ويستورد محرر ويب draw.io القياسي SQL لكنه لا يملك خيارًا لتصدير مخطط بصيغة SQL."
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "التعامل مع ملفات Visio في draw.io 33.0.9"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "تغطي الإصدارات المؤرخة التي عثرنا عليها مكتبة الرسم والخدمة المدفوعة في Excalidraw، ولا تتضمن سجلًا مؤرخًا لتطبيق الويب المجاني."
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "لم نختبر ذلك. يتطلب حسابًا في Lucidchart."
@@ -1009,12 +1001,12 @@
       "t": "لم يُختبر"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "لم نعثر على إصدارات مؤرخة لـ Mermaid Live Editor نفسه، بمعزل عن لغة المخططات التي يستخدمها."
+      "h": "4fd1573def43",
+      "t": "أكدنا تغييرات في Mermaid Live Editor في سبعة أشهر. ولم نتمكن من التحقق من تحديثات المحرر نفسه في الأشهر الخمسة الأخرى."
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "لا توجد إصدارات مؤرخة"
+      "h": "5f1009f86533",
+      "t": "لا يوجد سجل عام"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",

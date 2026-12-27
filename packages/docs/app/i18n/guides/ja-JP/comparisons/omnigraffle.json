@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard と Pro の全機能"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "確認できた日付付きリリースは、Excalidraw の描画ライブラリと有料サービスに関するものです。無料のウェブアプリについては、日付付きの記録がありません。"
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付付きリリースはありません"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "ここで使用したウェブエディター、Graphviz Online 自体の日付付きリリースは確認できませんでした。"
+      "h": "2ca086dbfb2c",
+      "t": "Graphviz Online の3月の更新を確認しました。残り11か月についてはウェブエディターの更新を確認できませんでした。"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付付きリリースはありません"
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "まだテストできません"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "Graphviz に関する報告は見つかりましたが、このウェブエディターを最近使った人の体験談は見つかりませんでした。"
+      "h": "e78565bbc1b0",
+      "t": "Graphviz Online に関する現場からの報告を3件見つけました。評価には10件が必要です。"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

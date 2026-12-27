@@ -265,12 +265,12 @@
       "t": "OpenPencil 캔버스에 나란히 놓인 디자인 세 가지: 전시 일정표, 포스터, 티켓입니다. 모두 호쿠사이의 후지산 판화를 보여 줍니다. 선택 사항인 Export sets 모드를 추가하면 오른쪽에 PNG 1×, 2×, 3× 및 SVG 버튼이 표시됩니다."
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지가 파란색으로 바뀌었다가 실행 취소로 다시 주황색이 됩니다. 그런 다음 배지와 레이블을 오른쪽으로 끌었다가 원래 위치로 되돌립니다."
+      "h": "621c5cce1b39",
+      "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "1618cde744e9",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지가 파란색으로 바뀌었다가 실행 취소로 다시 주황색이 됩니다. 그런 다음 배지와 레이블을 오른쪽으로 끌었다가 원래 위치로 되돌립니다."
+      "h": "621c5cce1b39",
+      "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
       "h": "0bf34024dfb1",
@@ -811,14 +811,6 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.s": {
-      "h": "3ff8c6866903",
-      "t": "OpenPencil 디자인 편집기에 관한 직접적인 의견을 10개 미만으로 확인해 사용자 피드백 등급을 매기지 않았습니다."
-    },
-    "gr:alternatives/figma:OpenPencil:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "사용자 피드백이 너무 적습니다"
     }
   }
 }

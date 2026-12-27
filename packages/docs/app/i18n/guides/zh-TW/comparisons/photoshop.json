@@ -651,66 +651,6 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報數量不足"
-    },
-    "cmp:photoshop:qa[0][0]": {
-      "h": "3000c23fa363",
-      "t": "我可以將 PhotoCraft 的 PSD 傳回給使用 Photoshop 的人嗎？"
-    },
-    "cmp:photoshop:qa[0][1]": {
-      "h": "3e98d5f3e3e2",
-      "t": "**就我們測試的修改項目而言可以。**我們在 PhotoCraft 的 Mac 應用程式中更改了一張海報上的城市名稱並儲存為 PSD，Photoshop 仍可編輯該文字。如果您的客戶需要替換智慧型物件中的相片，請在決定轉換前單獨測試該功能。"
-    },
-    "cmp:photoshop:qa[0][2]": {
-      "h": "c4a99c2c2b9e",
-      "t": "閱讀我們的 PhotoCraft 評測"
-    },
-    "cmp:photoshop:qa[1][0]": {
-      "h": "e24fd204a32f",
-      "t": "有沒有免費編輯器能做到 Photoshop 的所有功能？"
-    },
-    "cmp:photoshop:qa[1][1]": {
-      "h": "8c99ad23a86c",
-      "t": "**PhotoCraft 與 Compositor 都無法涵蓋 Photoshop 的所有工作流程。**例如，PhotoCraft 無法執行 Photoshop 的 UXP 面板，而 Compositor 會將匯入的智慧型物件轉為像素。如果您仰賴特定外掛程式或可重複使用的模型樣板，這會是首先要檢查的項目。"
-    },
-    "cmp:photoshop:qa[1][2]": {
-      "h": "4ed20bc1fbf3",
-      "t": "比較編輯功能"
-    },
-    "cmp:photoshop:qa[2][0]": {
-      "h": "7319fab13192",
-      "t": "我可以在 Photoshop 中繼續編輯 Compositor 的標題嗎？"
-    },
-    "cmp:photoshop:qa[2][1]": {
-      "h": "4e6d406cc7bd",
-      "t": "**請保留 .comp 專案以便日後修改。**Compositor 會將文字匯出為 PSD 中的像素。如果團隊中有人需要在 Photoshop 裡重寫標題，請保留一份帶有可編輯文字圖層的 Photoshop 版本。"
-    },
-    "cmp:photoshop:qa[2][2]": {
-      "h": "6e400aba60d1",
-      "t": "閱讀我們的 Compositor 評測"
-    },
-    "cmp:photoshop:qa[3][0]": {
-      "h": "4bb262245762",
-      "t": "為什麼所有圖層都還在，我的 PSD 看起來卻不一樣？"
-    },
-    "cmp:photoshop:qa[3][1]": {
-      "h": "4c79f5279d5d",
-      "t": "編輯器可能會保留圖層，但**以不同的方式繪製其效果**。我們在圖樣與色彩調整上觀察到此現象。在影像平面化或送印之前，請先將匯出的 PNG 與原始檔案進行比對。"
-    },
-    "cmp:photoshop:qa[3][2]": {
-      "h": "3d0b3e78297c",
-      "t": "檢查像素差異"
-    },
-    "cmp:photoshop:qa[4][0]": {
-      "h": "65dfaedfe3ba",
-      "t": "我可以在 PhotoCraft 中重複使用 Photoshop 動作嗎？"
-    },
-    "cmp:photoshop:qa[4][1]": {
-      "h": "ad973a4f6d36",
-      "t": "**部分動作需要修改。**PhotoCraft 會在無法執行的步驟停下並標示該步驟名稱。在套用到整批拍攝相片之前，請先在單張相片的複本上測試您的動作。"
-    },
-    "cmp:photoshop:qa[4][2]": {
-      "h": "5e500dbb9da0",
-      "t": "檢查動作支援情況"
     }
   }
 }

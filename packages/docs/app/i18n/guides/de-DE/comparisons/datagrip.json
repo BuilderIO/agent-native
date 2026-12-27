@@ -237,8 +237,8 @@
       "t": "Wie einfach ist der Wechsel von DataGrip zu DBeaver?"
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].a": {
-      "h": "388b79a61515",
-      "t": "**Einfach bei den Verbindungen, solange Sie Ihre Passwörter haben.** Wählen Sie File, dann Import, und wählen Sie Ihren DataGrip-Projektordner. Passwörter und SSH-Schlüssel werden nicht übernommen, halten Sie sie also bereit."
+      "h": "e0d1dba09b2e",
+      "t": "**Behalten Sie Ihren DataGrip-Projektordner.** DBeaver dokumentiert, wie Verbindungen daraus importiert werden. Passwörter und SSH-Schlüssel müssen Sie gesondert angeben."
     },
     "alt:datagrip:app:dbeaver.rev.qa[0].sources[0]": {
       "h": "3761412b9347",
@@ -385,8 +385,8 @@
       "t": "Wie DBeaver Verbindungen importiert"
     },
     "alt:datagrip:compat.table.takeaway": {
-      "h": "c9cd6bcd6a51",
-      "t": "Ihre Daten bleiben in Ihrer Datenbank; was sich ändert, sind die Verbindungsverwaltung und welche Vergleichsfunktionen kostenlos sind."
+      "h": "f092b33abaca",
+      "t": "DBeaver und DbGate öffneten jeweils alle 10 veröffentlichten SQL-Dateien. Die Dateinoten decken das Öffnen dieser Dateien ab, nicht das Ausführen von Abfragen oder das Verschieben von Verbindungen."
     },
     "alt:datagrip:compat.table.col[0]": {
       "h": "946497bec32e",
@@ -413,16 +413,16 @@
       "t": "Listet die Abfragen auf, die eine Umbenennung betrifft, bevor Sie umbenennen, und schreibt das Skript, das zwei Schemas in Einklang bringt. Abo für bezahlte Arbeit."
     },
     "alt:datagrip:compat.table.row[1].c[0]": {
-      "h": "f306840407b9",
-      "t": "Beide öffnen"
+      "h": "144d0bf265b7",
+      "t": "SQL geöffnet, Import dokumentiert"
     },
     "alt:datagrip:compat.table.row[1].c[1]": {
       "h": "f3e7615e2f8e",
       "t": "Struktur kostenlos gelistet"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "Importieren Sie den DataGrip-Projektordner („File“, dann „Import“); **Passwörter und SSH-Schlüssel müssen separat übertragen werden**. Für den Abgleich von Skripten und den Vergleich ganzer Tabellen benötigen Sie Enterprise oder Ultimate."
+      "h": "20ec07a94166",
+      "t": "Für Verbindungen importieren Sie den DataGrip-Projektordner und **geben Passwörter und SSH-Schlüssel gesondert an**. Ein Skript zu erstellen, das Schemata abgleicht, oder ganze Tabellen zu vergleichen, erfordert Enterprise oder Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

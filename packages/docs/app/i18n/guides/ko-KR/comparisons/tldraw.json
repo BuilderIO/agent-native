@@ -680,14 +680,6 @@
       "h": "2a68f7d87267",
       "t": "AFFiNE 작업 공간 사용 방법"
     },
-    "gr:alternatives/tldraw:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "찾은 날짜 찍힌 출시는 Excalidraw 그림 라이브러리와 유료 서비스를 다루어 무료 웹 앱 날짜 기록이 없습니다."
-    },
-    "gr:alternatives/tldraw:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜 찍힌 출시 없음"
-    },
     "gr:alternatives/tldraw:tldraw:Compatibility.s": {
       "h": "d5deac8cfaf7",
       "t": "Excalidraw를 시험하려고 tldraw 자체 보드를 썼고 tldraw 자체는 그것으로 평가하지 않았습니다."
@@ -697,12 +689,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/tldraw:tldraw:Development.s": {
-      "h": "9d63f72d1652",
-      "t": "찾은 릴리스 노트는 개발자 도구를 다루어 tldraw 웹 앱이 언제 바뀌었는지 말해 주지 못합니다."
+      "h": "57d1decf663c",
+      "t": "여덟 달 동안 tldraw 웹 앱 업데이트를 확인했습니다. 나머지 네 달 동안 변경이 사이트에 도달한 시점은 확인할 수 없었습니다."
     },
     "gr:alternatives/tldraw:tldraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "날짜 찍힌 출시 없음"
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
     },
     "gr:alternatives/tldraw:AFFiNE:Performance.s": {
       "h": "e12a24e15c53",

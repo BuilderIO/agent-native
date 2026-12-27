@@ -728,21 +728,13 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的全部内容"
     },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "我们找到的带日期发布记录涵盖 Excalidraw 的绘图库和付费服务，但没有找到免费网页版的带日期记录。"
-    },
-    "gr:alternatives/omnigraffle:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "没有带日期的发布记录"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "b57379e3c5fa",
-      "t": "我们没有找到 Graphviz Online 本身（即本文使用的网页版编辑器）的带日期发布记录。"
+      "h": "2ca086dbfb2c",
+      "t": "我们确认了 Graphviz Online 在 3 月有更新。我们无法确认网页编辑器在其他十一个月内有更新。"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "987258b91c64",
-      "t": "没有带日期的发布记录"
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
@@ -753,8 +745,8 @@
       "t": "暂时无法测试"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
-      "h": "6faf9950de38",
-      "t": "我们找到了关于 Graphviz 的用户反馈，但没有近期用户描述使用这款网页版编辑器体验的报告。"
+      "h": "e78565bbc1b0",
+      "t": "我们找到了 3 份关于 Graphviz Online 的第一手报告。评级需要 10 份。"
     },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.st": {
       "h": "a1854e1350e4",

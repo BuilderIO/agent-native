@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:concat:tradeoff": {
-      "h": "1d6f2780f300",
-      "t": "**标签不会自动跟随人物移动。**CapCut 可以自动跟踪，但在 Concat 中，您需要自行设置位置关键帧，否则人物离开后，标签仍会留在原处。\n\n“文本”下的“跟踪”设置只会改变字母之间的间距。"
+      "h": "fd6a2ed9c6cf",
+      "t": "**标签不会自己跟随人物。** CapCut 能自动做到这一点，但在 Concat 中你必须自己为位置设置关键帧，否则人物走开时标签仍停在原地。不要被 Text 下的 Tracking 设置误导，它只改变字母之间的间距。"
     },
     "rev:concat:takeaway": {
       "h": "2394d551d11f",
@@ -353,8 +353,8 @@
       "t": "可以在 Concat 中把图片放到视频上吗？"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "059be5e541fa",
-      "t": "**可以，适合制作简单的画中画。** 您可以用蒙版将照片裁成圆形，并叠加在镜头上。\n\n重新打开项目后，我们的蒙版仍然保留。我们还没有尝试将它用于第二段视频，例如网络摄像头录制的视频。\n\n**不要指望 Concat 能替您移除不均匀的背景。** 它清除了大部分蓝天，但发射塔周围仍有条纹。\n\n我们没有测试真正的绿幕，也没有测试自动抠除人物背景的功能。"
+      "h": "a1f0e1d3d173",
+      "t": "**可以，简单的画中画没问题。** 蒙版可把照片剪成圆形并放在画面上。我们重新打开项目后，它仍在原位。我们没有在第二个视频上试过，例如网络摄像头录像。\n\n**不要指望 Concat 替换不均匀的背景。** 它清除了一大部分蓝天，但发射塔周围仍留下了条纹。我们没有测试真正的绿幕，也没有测试它针对人物的自动抠图。"
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -411,18 +411,6 @@
     "rev:concat:qa[3][2]": {
       "h": "284a6c61cab8",
       "t": "Concat 的系统要求"
-    },
-    "rev:concat:qa[4][0]": {
-      "h": "4c6cdc53bbb9",
-      "t": "Concat 能在手机或电脑上运行吗？"
-    },
-    "rev:concat:qa[4][1]": {
-      "h": "370704e9fd24",
-      "t": "**可以，iPhone 除外。**Concat 有 Windows、Mac、Linux 和 Android 版本，但目前没有 iPhone 版本。"
-    },
-    "rev:concat:qa[4][2]": {
-      "h": "284a6c61cab8",
-      "t": "Concat 系统要求"
     },
     "rev:concat:rep:fb[0].love": {
       "h": "ba885aa28d7b",
@@ -592,14 +580,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/concat:CapCut:Performance.s": {
-      "h": "5f0597073f3f",
-      "t": "CapCut 在我们的 CapCut 对比测试中已有速度评级。由于 Concat 在前三轮中的耗时波动过大，我们将在对 Concat 进行另外两轮测试后在此对比这两款软件。"
-    },
-    "gr:reviews/concat:CapCut:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比较"
-    },
     "gr:reviews/concat:Concat:Compatibility.s": {
       "h": "29e951f6f47c",
       "t": "我们测试了一个用 CapCut 制作的项目。评分需要 10 个由其他人发布、并使用原始媒体的项目。"
@@ -609,8 +589,8 @@
       "t": "未评分"
     },
     "gr:reviews/concat:Concat:Performance.s": {
-      "h": "01720f4893db",
-      "t": "在我们的前三轮测试中，Concat 打开项目和导入片段的耗时波动过大。在对其速度进行评级之前，我们正在进行另外两轮测试。"
+      "h": "50630e63673a",
+      "t": "我们在[CapCut 对比](/apps/alternatives/capcut/#performance)中为 Concat 的速度定级。"
     },
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",

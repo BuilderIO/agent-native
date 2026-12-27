@@ -605,12 +605,12 @@
       "t": "VSDX ファイル10件中8件を開けました"
     },
     "alt:lucidchart:compat.table.row[3].c[1]": {
-      "h": "d16948e73a68",
-      "t": "未確認"
+      "h": "1214e6708013",
+      "t": "ウェブエディターは SQL をインポートできますが書き出せません"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "VSDXファイルは10件すべて開けましたが、draw.ioでは2件のまっすぐなアポストロフィがプライム記号に変わりました。別のテストでは、**古いVDXファイルは10件中0件しか開けませんでした**。コピー＆ペーストとJSONはテストしていません。"
+      "h": "aad1de4bce57",
+      "t": "VSDX ファイル10件すべてが開けましたが、draw.io はそのうち2件で通常のアポストロフィーをプライム記号に変更しました。別途テストでは、**古い VDX ファイル10件中0件が開けました**。コピーと貼り付け、JSON のインポート、Lucidchart から draw.io への SQL 移行は試していません。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -737,8 +737,8 @@
       "t": "Lucidchart では Team プランが必要で、drawDB では Solo Pro に含まれています。Mermaid Live Editor にはブラウザー内の履歴があります。Excalidraw では、変更前にリンクを保存していれば、スナップショットを再度開けます。draw.io では、Google Drive に以前のバージョンが保存されます。"
     },
     "cmp:lucidchart:row:sql.note": {
-      "h": "fe042a18de92",
-      "t": "Lucidchart の SQL にはテーブル間のリンクが含まれません。drawDB の PostgreSQL エクスポートコードでは、テーブル間のリンクに外部キーが書き出されます。draw.io では SQL から図を作れますが、逆方向にも変換できるかは確認できませんでした。"
+      "h": "b96e0a304e96",
+      "t": "Lucidchart の SQL はテーブル間のリンクを省略します。drawDB の PostgreSQL 書き出しコードはテーブル間リンクについて外部キーを書きます。標準の draw.io ウェブエディターは SQL をインポートできますが、図を SQL として書き出すオプションはありません。"
     },
     "cmp:lucidchart:row:visio.note": {
       "h": "6b470ed1578d",
@@ -976,14 +976,6 @@
       "h": "77002ef9953b",
       "t": "draw.io 33.0.9でのVisioファイルの扱い"
     },
-    "gr:alternatives/lucidchart:Excalidraw:Development.s": {
-      "h": "f82d7b4ce3c8",
-      "t": "確認できた日付付きリリースはExcalidrawの描画ライブラリと有料サービスに関するもので、無料のウェブアプリについて日付付きの記録は見つかりませんでした。"
-    },
-    "gr:alternatives/lucidchart:Excalidraw:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付付きのリリースなし"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
       "h": "715958059c56",
       "t": "これはテストしていません。Lucidchartのアカウントが必要です。"
@@ -1009,12 +1001,12 @@
       "t": "未テスト"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "7d8d5f6f4b7c",
-      "t": "Mermaid Live Editor 自体について、使用する図表言語とは別に、日付付きのリリースは確認できませんでした。"
+      "h": "4fd1573def43",
+      "t": "Mermaid Live Editor の変更を7か月分確認しました。残り5か月についてはエディター自体の更新を確認できませんでした。"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "987258b91c64",
-      "t": "日付付きのリリースなし"
+      "h": "5f1009f86533",
+      "t": "公開記録なし"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",

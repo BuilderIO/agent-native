@@ -509,8 +509,8 @@
       "t": "Adobe 的文件說明 Alembic 網格匯入。Painter 和 TextureCraft 匯入單一影格。TextureCraft 排除了較舊的 HDF5 檔案。Painter 是否開啟那個舊格式未知。Linux 上的 ArmorPaint 拒絕了 Alembic 立方體，Material Maker 的手冊沒有列出該格式。"
     },
     "cmp:substance-3d-painter:row:studio-color.note": {
-      "h": "4b57bcada033",
-      "t": "TextureCraft 會顯示 OpenColorIO 設定，但無法讓您使用。ArmorPaint 可以載入色彩查找表，但我們無法確認它是否支援 OpenColorIO 設定。在 Mac 版 Material Maker 中，我們沒有找到 OpenColorIO 設定。"
+      "h": "eecee7a571fb",
+      "t": "TextureCraft 顯示 OpenColorIO 設定，但不讓你使用它。ArmorPaint 可以把 .cube 查閱表套用到預覽，但無法載入工作室的 OpenColorIO 設定。在 Mac 的 Material Maker 中沒有找到 OpenColorIO 設定。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
       "h": "22d8b4dc0e3a",

@@ -21,8 +21,8 @@
       "t": "WordCraft は Microsoft Word に似ていますか？"
     },
     "rev:wordcraft:body": {
-      "h": "213443fa3344",
-      "t": "**見出しの一覧や余白へのコメントは、Wordに慣れていればすぐに使いこなせます。** Google Docsから乗り換える場合は、ボタンが増え、下書きごとに別ファイルを使うことを想定してください。"
+      "h": "64f09e4ceb44",
+      "t": "**どちらのアプリもコメントをドラフトの横に置きます。**ここのコメントは WordCraft の契約と Word の記事に対するものです。\n\nWordCraft の見出しリストも Word とよく似て機能します。Google Docs から来る場合は、ボタンが増え、ドラフトごとに別ファイルになることを覚悟してください。"
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -85,60 +85,48 @@
       "t": "WordCraft でヨセミテについてのレポートを表示。デザインタブを開き、見出しの上に渓谷の写真を配置"
     },
     "rev:wordcraft:slides[0].alt": {
-      "h": "53d14a76a0cf",
-      "t": "WordCraft の Open Studio Handbook テンプレート。見出しの「スタジオを共有する？」をドラッグして選択し、「斜体」をクリックすると文字が斜体になります。もう一度「斜体」をクリックすると通常の文字に戻ります。"
-    },
-    "rev:wordcraft:slides[0].clip.alt": {
-      "h": "53d14a76a0cf",
-      "t": "WordCraft の Open Studio Handbook テンプレート。見出しの「スタジオを共有する？」をドラッグして選択し、「斜体」をクリックすると文字が斜体になります。もう一度「斜体」をクリックすると通常の文字に戻ります。"
+      "h": "25801b1b2fb8",
+      "t": "WordCraft の写真契約の横にある 2 人のレビュアーのコメント。"
     },
     "rev:wordcraft:slides[1].alt": {
-      "h": "7699e2e2189d",
-      "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。「スタジオを共有する理由」という見出しをクリックして「中央揃え」を選ぶと、見出しがページ中央に配置されます。「左揃え」をクリックすると左余白に戻り、最後にクリックするとタイトルにカーソルが戻ります。"
+      "h": "53d14a76a0cf",
+      "t": "WordCraft の Open Studio Handbook テンプレート。見出しの「share a studio?」をドラッグし、Italic をクリックすると選択部分が斜体になり、再度 Italic をクリックすると通常のテキストに戻ります。"
     },
     "rev:wordcraft:slides[1].clip.alt": {
-      "h": "7699e2e2189d",
-      "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。「スタジオを共有する理由」という見出しをクリックして「中央揃え」を選ぶと、見出しがページ中央に配置されます。「左揃え」をクリックすると左余白に戻り、最後にクリックするとタイトルにカーソルが戻ります。"
+      "h": "53d14a76a0cf",
+      "t": "WordCraft の Open Studio Handbook テンプレート。見出しの「share a studio?」をドラッグし、Italic をクリックすると選択部分が斜体になり、再度 Italic をクリックすると通常のテキストに戻ります。"
     },
     "rev:wordcraft:slides[2].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 で作成した、架空の4行の Harbor チェックリストメモ。チェックリストの3行を選択して「箇条書き」をクリックすると、インデント付きの箇条書きになります。もう一度「箇条書き」をクリックすると、通常の行に戻ります。"
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? 見出しをクリックして Center align を選ぶと見出しがページ中央に配置され、Left align をクリックすると左マージンに戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
     "rev:wordcraft:slides[2].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 で作成した、架空の4行の Harbor チェックリストメモ。チェックリストの3行を選択して「箇条書き」をクリックすると、インデント付きの箇条書きになります。もう一度「箇条書き」をクリックすると、通常の行に戻ります。"
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0 の Open Studio Handbook テンプレート。Why share a studio? 見出しをクリックして Center align を選ぶと見出しがページ中央に配置され、Left align をクリックすると左マージンに戻ります。最後のクリックでカーソルがタイトルに戻ります。"
     },
     "rev:wordcraft:slides[3].alt": {
-      "h": "b026a4edce8d",
-      "t": "横長の写真と2段組みのテキストを使った、WordCraft のニュースレター。"
-    },
-    "rev:wordcraft:slides[3].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA、STScI"
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0 の作り話の 4 行 Harbor チェックリストメモ。3 行のチェックリストを選択して Bullets をクリックするとインデントされた箇条書きリストになり、再度 Bullets をクリックすると通常の行に戻ります。"
     },
     "rev:wordcraft:slides[4].alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft で架空のレポートに見出しスタイルを適用。"
-    },
-    "rev:wordcraft:slides[4].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft で架空のレポートに見出しスタイルを適用。"
+      "h": "b026a4edce8d",
+      "t": "WordCraft の広い写真と 2 カラムのテキストを含むニュースレター。"
     },
     "rev:wordcraft:slides[5].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft で架空の旅程表の列幅を広げる。"
+      "h": "bc31215f4be5",
+      "t": "WordCraft の作り話のレポートに見出しスタイルを適用しています。"
     },
     "rev:wordcraft:slides[5].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft で架空の旅程表の列幅を広げる。"
+      "h": "bc31215f4be5",
+      "t": "WordCraft の作り話のレポートに見出しスタイルを適用しています。"
     },
     "rev:wordcraft:slides[6].alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft で架空の3行の手紙の日付行を太字にする。"
+      "h": "24acbbe3d2bc",
+      "t": "WordCraft の作り話の行程で表のカラムを広げています。"
     },
     "rev:wordcraft:slides[6].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft で架空の3行の手紙の日付行を太字にする。"
+      "h": "24acbbe3d2bc",
+      "t": "WordCraft の作り話の行程で表のカラムを広げています。"
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -157,8 +145,8 @@
       "t": "Homebrew には、確認した12か月すべてで Word for Mac の新しいバージョンが掲載されていました。"
     },
     "rev:wordcraft:method[3][0]": {
-      "h": "5b4e6fd5b1e5",
-      "t": "2026年12月23日に Word 16.118 を使い、引用、AI 執筆パネル、段組み、検索と置換を自分たちでテストしました。12月24日には、印刷せずに Word、ONLYOFFICE 10.0.0、GenOffice Docs 0.15.259 の印刷画面でページ指定の項目を確認しました。同日、Agent-Native Desktop 0.2.2068 と Chrome で WordCraft 0.21.0 のウェブ版から印刷を試しました。Word が Linux で動くかは確認できませんでした。ここは0点として扱いますが、どちらの結果でも機能評価の文字は変わりません。"
+      "h": "910ce01d0df0",
+      "t": "2026 年 12 月 23 日に Word 16.118 自体をテストし、引用、AI ライティングパネル、テキストカラム、検索と置換を確認しました。12 月 24 日には、印刷せずに Word、ONLYOFFICE 10.0.0、GenOffice Docs 0.15.259 の印刷ウィンドウでページ選択を探しました。Chrome では、WordCraft が 2 ページと 3 ページを PDF に印刷しました。署名済みビルドの Agent-Native は WordCraft の PDF を Preview で開きましたが、そこから選択ページを印刷することは確認していません。Desktop Word には Microsoft の Linux 版がないため、Runs on Linux は Word で 0 と数え、Features の評価には影響しません。"
     },
     "rev:wordcraft:method[4][0]": {
       "h": "cdf54c1fec08",
@@ -173,12 +161,12 @@
       "t": "WordCraft 自体で見ると、元の文書12件のうち5件が Word と同じように表示されました。その5件のうち4件は、保存後に Word で開き直しても正しく表示されました。この確認には、Mac 本体のフォントを読み込む WordCraft のコマンドを使いました。このコマンドはツールバーに自分で追加する必要があります。"
     },
     "rev:wordcraft:method[7][0]": {
-      "h": "16fac4e09317",
-      "t": "以前の確認では、Mac 上で WordCraft 0.21.0 のコマンドラインツールを使い、公開済みの Word ファイルを編集して保存しました。保存後のファイルの内容は確認しましたが、Word では開いていません。ウェブ版の「書き出し」メニューは別に確認しました。また、Mac アプリのバージョン0.21.0で短い文書を PDF に書き出しました。"
+      "h": "54e3a1ff0f98",
+      "t": "以前のチェックでは、Mac 上で WordCraft 0.21.0 のコマンドラインツールを用いて公開された Word ファイルを変更して保存しました。保存ファイル内にテキスト、コメント、脚注、表、変更履歴を見つけました。そのコピーを Word で開くことはしていません。Web エディションの Export メニューは別途テストしました。Mac アプリ版 0.21.0 でも短い文書を PDF にエクスポートしました。"
     },
     "rev:wordcraft:method[8][0]": {
-      "h": "85393775c653",
-      "t": "改ページを別に確認するため、コマンドラインツールで作った PDF と、執筆者が Word で作った PDF を比較しました。22件中18件でページ数が変わりませんでした。さらに2件のファイルはフォントを揃えられず、1件はアラビア語、もう1件は中国語でした。どちらも1ページ増えました。"
+      "h": "a76bbb790e2e",
+      "t": "改ページを個別に確認するため、Mac 上で WordCraft のコマンドラインツールで作成した PDF と著者が Word で作成した PDF を比較しました。22 文書中 18 件がページ数を保持しました。長い表により、国連予算 44 ページが WordCraft の PDF では 53 ページに伸びました。ONLYOFFICE では 44 ページを保持しました。アラビア語 1 件と中国語 1 件の計 2 件追加ファイルではフォントを合わせることができませんでした。それぞれ 1 ページ増えました。"
     },
     "rev:wordcraft:method[8][1]": {
       "h": "85c45dc10e8e",
@@ -193,8 +181,8 @@
       "t": "WordCraft で Word ファイルを保存すると、何が保持されますか？"
     },
     "rev:wordcraft:compat.body": {
-      "h": "2c3448ce03ac",
-      "t": "**テーマを変更したら、フォントを確認しましょう。** WordCraftではテーマフォントが固定フォントに置き換わるため、以前の書体がそのまま残る場合があります。\n\n別途確認したところ、コマンドラインから保存したファイルには、テキスト、コメント、脚注、表、変更履歴が残っていました。これらのコピーはWordで開いていません。"
+      "h": "213130b983c7",
+      "t": "**テーマを変更した後はフォントを確認してください。**WordCraft はテーマフォントを固定フォントに置き換えたため、古い書体がそのまま残る場合があります。"
     },
     "rev:wordcraft:compat.evidence": {
       "h": "dcc34b85bee8",
@@ -221,8 +209,8 @@
       "t": "12件中9件で正しく表示"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "a3b14dd26f85",
-      "t": "見た目が異なっていた3つの文書のうち1つでは、表の黒い網掛けが消えていました。白い見出しは、白地に黒い文字で表示されました。"
+      "h": "2cd7bf08ac98",
+      "t": "**12 件中正しく見えたのは 4 件だけでした。**それが評価で測ることです。Word に戻って誤っていた 3 件のうち 1 件では、表が黒い網掛けを失い、白い見出しが白地に黒になっていました。"
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -237,8 +225,8 @@
       "t": "44ページから53ページに増加"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "2d7125b265a0",
-      "t": "国連の44ページの予算書は、Macでコマンドラインから作成したPDFでは**53ページになりました**。長い表ではページ番号を確認してください。"
+      "h": "29a72bba7883",
+      "t": "44 ページの国連予算は WordCraft の PDF では **53 ページになりました**。長い表が複数ページにわたる箇所ではページ参照を確認してください。"
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
@@ -253,16 +241,8 @@
       "t": "WordCraft で、2人のレビュー担当者による編集が別々の色で表示され、余白にコメントが付いた契約書。"
     },
     "rev:wordcraft:story:reviewing.credit[0]": {
-      "h": "3913f28852e8",
-      "t": "コメントに関する問題は"
-    },
-    "rev:wordcraft:story:reviewing.credit[1]": {
-      "h": "3e61fa94d2e0",
-      "t": "未解決の報告"
-    },
-    "rev:wordcraft:story:reviewing.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "があります。"
+      "h": "17ac877b3647",
+      "t": "テキストを覆うコメントを示すレビュアーのレポート"
     },
     "rev:wordcraft:story:word-files.heading": {
       "h": "c7d01bf7aa3d",
@@ -273,8 +253,8 @@
       "t": "**同僚からページを指定されたら、表のタイトルで探しましょう。** ページ数が一致していても、表が次のページに移動していることがあります。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f09a3c8c7885",
-      "t": "ここで編集した文書の多くはWordで開き直すと正しく表示されましたが、両方のアプリで正しく表示されたのは一部だけでした。別途コマンドラインからPDFを比較したところ、長い表がある予算書はWordCraftで44ページから53ページに増えましたが、ONLYOFFICEでは44ページのままでした。"
+      "h": "8a3e20665a64",
+      "t": "レポートは、WordCraft でページの区切り方が異なっていても、Word では正しく見えることがあります。PDF を送る場合は、長い表がどこで始まりどこで終わるかを確認してください。"
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
@@ -529,8 +509,8 @@
       "t": "Word ではドキュメントを翻訳できます。WordCraft ではできません。"
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "8ab88f305408",
-      "t": "WordCraft には Linux デスクトップアプリがあります。Microsoft が現在の Linux 版 Word を提供しているかは確認できませんでした。"
+      "h": "3d4c5b72fab5",
+      "t": "WordCraft は Linux デスクトップアプリを提供します。Desktop Word は Windows と Mac のみで動作し、Microsoft の Linux 版はありません。Web 版の Word は別のエディションです。"
     },
     "rev:wordcraft:note:citations": {
       "h": "1994bb62b69f",
@@ -741,8 +721,48 @@
       "t": "どちらも .docx ファイルを開いて編集し、保存できます。"
     },
     "rev:wordcraft:note:print": {
-      "h": "ee7f8a78391a",
-      "t": "Chrome では、WordCraft から2ページ目と3ページ目を PDF に印刷できました。Agent-Native Desktop では「Print」を押しても何も起きませんでした。Word にはページ範囲の指定がありましたが、印刷は試していません。"
+      "h": "a0e77757db06",
+      "t": "Word ではページ範囲を選べます。Agent-Native では、WordCraft で Print を選び、PDF ビューアから印刷してください。選択ページについては Chrome の印刷ダイアログを使ってください。Agent-Native 経由のページ範囲は確認していません。"
+    },
+    "rev:wordcraft:slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0 の作り話の 4 行 Harbor チェックリストメモ。3 行のチェックリストを選択して Bullets をクリックするとインデントされた箇条書きリストになり、再度 Bullets をクリックすると通常の行に戻ります。"
+    },
+    "rev:wordcraft:slides[4].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA and STScI"
+    },
+    "rev:wordcraft:slides[7].alt": {
+      "h": "199c9fffb533",
+      "t": "WordCraft の作り話の 3 行手紙で日付行を太字にしています。"
+    },
+    "rev:wordcraft:slides[7].clip.alt": {
+      "h": "199c9fffb533",
+      "t": "WordCraft の作り話の 3 行手紙で日付行を太字にしています。"
+    },
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "私のところではクラッシュせず、すでに機能の 90% があります。"
+    },
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…テキストを見出しに変更したところ、M4 MacBook で 3 分間非常に遅く応答しなくなった後、クラッシュしました。"
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "2664d17eb383",
+      "t": "ibus-unikey、m17n 経由でベトナム語を入力できません"
+    },
+    "hl:wordcraft[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux app store reviews, 2026"
     }
   }
 }

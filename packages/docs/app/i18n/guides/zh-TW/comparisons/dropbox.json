@@ -601,8 +601,8 @@
       "t": "Syncthing：由其他開發者製作。Nextcloud：由其開發者製作 Android 應用程式，但手冊指出 Android 上的雙向同步尚未完全實作。Google Drive：由 Google 製作 Android 應用程式。"
     },
     "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
-      "h": "e0e6cd250639",
-      "t": "Dropbox：不支援 Dropbox 推薦的 Mac 版本。Nextcloud：電腦會與您的伺服器同步，而不是彼此直接同步。在家中的伺服器可讓這些傳輸都留在您的網路內。我們無法確認 Google Drive 是否會在您網路內的電腦間直接同步。"
+      "h": "99b8bba6c443",
+      "t": "Dropbox：不在 Dropbox 推薦的 Mac 版本中。Nextcloud：電腦與你的伺服器同步，不是彼此直接同步。家裡的伺服器會讓那些傳輸留在你的網路內。Google Drive 會把每台電腦與 Google 的雲端同步，所以同一網路上的兩台電腦仍然要經過 Google 的伺服器。"
     },
     "cmp:dropbox:row:no-storage-limit.note": {
       "h": "e64b4fe54bf9",

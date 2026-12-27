@@ -5,8 +5,8 @@
       "t": "PostHog 리뷰: Amplitude를 대체할 수 있을까요?"
     },
     "rev:posthog:edition": {
-      "h": "5c8213bc34a7",
-      "t": "2026년 12월 검토 · PostHog Cloud · 문서 및 사용자 보고"
+      "h": "12e67aa229a8",
+      "t": "2026년 12월 리뷰 · PostHog Cloud · 문서, 사용자 보고, 자체 호스팅 속도 테스트"
     },
     "rev:posthog:choice": {
       "h": "116a38119d08",
@@ -165,8 +165,8 @@
       "t": "에서는 Growth 및 Enterprise 요금제에서만 결과 차트를 제공합니다. 테스트를 옮기기 전에 어떤 결과를 확인할 수 있는지 살펴보세요."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "46f3f42f759a",
-      "t": "아래 이미지는 PostHog의 자체 결과 화면을 로컬에서 임의의 샘플 데이터로 실행한 모습입니다. 기존 결제 화면의 전환율은 25.00%, 한 단계 결제 화면은 32.95%, 간편 결제 화면은 29.55%입니다. 이 수치는 화면을 보여 주기 위한 예시이며 실제 쇼핑객 데이터가 아닙니다."
+      "h": "a42be145a714",
+      "t": "그림은 로컬에서 만들어낸 샘플 데이터로 실행한 PostHog 자체 결과 화면을 보여 줍니다. 원래 결제 전환율은 25.00%, 한 단계 변형은 32.95%, 익스프레스 변형은 29.55%입니다. 이 수치는 실제 쇼핑객이 아니라 화면을 설명하기 위한 것입니다."
     },
     "rev:posthog:story:experiments.b[3].img[0].alt": {
       "h": "63c43b2b368f",
@@ -428,22 +428,6 @@
       "h": "a1854e1350e4",
       "t": "의견이 너무 적음"
     },
-    "gr:reviews/posthog:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Linux에서 PostHog와 Umami의 소요 시간을 측정했습니다. 세 가지 작업이 있어야 속도 등급을 매길 수 있지만, 측정 가능한 작업은 두 가지뿐이었습니다."
-    },
-    "gr:reviews/posthog:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
-    "gr:reviews/posthog:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "Linux에서 PostHog와 Umami의 소요 시간을 측정했습니다. 세 가지 작업이 있어야 속도 등급을 매길 수 있지만, 측정 가능한 작업은 두 가지뿐이었습니다."
-    },
-    "gr:reviews/posthog:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미산정"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude와 PostHog는 시간에 따른 이벤트 발생 횟수를 그래프로 보여 주고 속성별로 나눠 볼 수 있습니다. Amplitude 무료 플랜에서는 그래프를 최대 열 개까지 저장할 수 있습니다."
@@ -483,6 +467,42 @@
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",
       "t": "두 앱 모두 한 사람을 열어 그 사람의 이벤트를 보여 줍니다. Amplitude는 이벤트를 세션별로 묶어 최신순으로 표시합니다. PostHog에서는 이벤트를 검색하고 필터링할 수도 있습니다."
+    },
+    "rev:posthog:perf": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami는 페이지 수를 더 빨리 보여 줬지만, 가입 퍼널을 기다리는 데 약 91초가 걸렸습니다.** PostHog는 같은 퍼널을 1.2초 만에 다시 열었습니다. 가입 중 사람들이 어디에서 이탈하는지 정기적으로 확인한다면 그 점이 중요합니다.\n\nPostHog는 저장된 결과를 재사용했습니다. Umami는 퍼널을 다시 계산했습니다. 저희는 만들어낸 페이지 조회 78,750건으로 자체 호스팅 버전을 측정했습니다. 계정에 접근할 수 없어서 Amplitude는 측정할 수 없었습니다."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "제품에 관한 질문을 하거나, 데이터를 여러 각도로 잘라 분석해 달라고 요청하는 등 제 이벤트를 샅샅이 살펴보고, 분석을 하고, 대시보드를 만드는 일을 정말 잘해 줍니다."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "PostHog를 (거의 모든 웹 자산과 제품에서 사용하며) 좋아하지만 대부분의 사용, 특히 작고 개인적인 프로젝트와 웹사이트와 앱에는 과합니다."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "가장 간단한 쿼리조차 십여 초 정도 걸립니다. 또 봇 같지 않은 트래픽의 화면 녹화가 많이 사라지는 것 같습니다."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "최근 앱에서 posthog를 꺼야 했습니다. 필요하지 않은 정보를 너무 많이 수집하고 있어서 앱이 쓸 수 없을 정도로 느려졌기 때문입니다."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }
