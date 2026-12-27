@@ -89,12 +89,14 @@ export function StoreReview({
   panelTrials,
   originalSpeedHref,
   separateSpeedNotice,
+  translatedSpeedNotes = [],
   feedback,
   highlights,
   related,
   original: localizedOriginal,
   questions: localizedQuestions,
 }: ReturnType<typeof reviewReport> & {
+  translatedSpeedNotes?: string[];
   original?: ReturnType<typeof reviewOriginal>;
   questions?: ReturnType<
     typeof import("./store-comparison-questions").questionsFor
@@ -266,6 +268,7 @@ export function StoreReview({
           <GradeTable
             products={products}
             notice={separateSpeedNotice}
+            notes={translatedSpeedNotes}
             panels={
               verdict &&
               ((product) =>
