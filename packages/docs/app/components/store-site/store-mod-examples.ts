@@ -277,9 +277,9 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "openpencil-simulate-colorblindness": {
     intro:
       "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
-    heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Do the flowers still stand out?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+      "In the BLOOM poster, the red flowers and green leaves look closer in color when the preview switches on. If the petals blend into the leaves, try a lighter outline and compare again.",
   },
   "openpencil-spacing-guides": {
     intro:
