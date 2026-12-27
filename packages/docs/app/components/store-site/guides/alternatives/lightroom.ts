@@ -396,21 +396,24 @@ export const lightroomAlternatives: AlternativesGuide = {
           app: "LightCraft",
           cells: [
             { status: "partial", text: "Desktop imports Classic catalogs" },
-            { status: "partial", text: "Large files crash the web edition" },
+            {
+              status: "partial",
+              text: "Large RAW exports crashed in the web app",
+            },
             "Smart Collections become ordinary albums. All five single photos up to 42 MP exported at full size. **All four from 45 to 60 MP crashed** the web app, as did 6 of 8 batches containing a 42 MP photo.",
           ],
         },
         {
           app: "RawTherapee",
           cells: [
-            { status: "unknown", text: "Catalog transfer unknown" },
+            { status: "unknown", text: "No confirmed catalog import" },
             { status: "verified", text: "20 of 20 opened" },
-            "RawTherapee opened 20 RAW photos from a folder, applied the exposure change and exported all 20 as full-size JPEGs. Catalog and edit transfer remain untested.",
+            "RawTherapee opened 20 RAW photos from a folder and **exported all 20 as full-size JPEGs** after an exposure change. We haven’t tried transferring a catalog or edits.",
           ],
         },
       ],
       caption:
-        "Catalog and XMP reading come from the makers' documentation and weren't tested. The RAW results are hands-on. Some Nikon, Olympus and OM System files open only as previews in LightCraft.",
+        "We opened RAW files but didn’t test catalog or XMP import. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
     },
     body: "Export a full-size photo before moving the rest. Compare skin tones and bright skies against your finished version because even matching Lightroom preset values can produce different colors in LightCraft.",
     evidence: {

@@ -26,8 +26,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Try describing a bug and asking the agent to trace the behavior through the project. Read the relevant files alongside its explanation, then ask for a fix and review the changes before you commit. **You can also answer an agent from your phone.**",
-    "T3 Code is still a beta. The desktop app is free, but agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default. To keep them apart, give a job its own copy of the project.",
+    "Describe a bug, trace it through the project files beside the agent’s explanation, then review its fix before you commit. **You can also answer an agent from your phone.**",
+    "T3 Code is still in beta, and while the desktop app is free, agent subscriptions are separate. There’s no hosted version, so agents stop when your computer does.",
+    "Two agents can edit the same files by default. To keep them apart, give each job its own copy of the project.",
   ],
   appflowy: [
     "AppFlowy gives you **project pages, boards and calendars on your own computer**. You can start offline without an account or a server.",
@@ -35,8 +36,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder, describe the change you want and follow the work in a session you can return to later. **Different helpers can run different models, including a model on your own computer or free models to start.**",
-    "Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, OpenCode gives AGENTS.md priority. When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
+    "OpenCode is a coding agent that lets you point a folder at your own AI provider and follow the work in resumable sessions. **Different helpers can run different models, including a local model or free models to start.**",
+    "Before starting a job, check your project instructions: if a folder has both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md first. Overlapping permission rules follow the last match, so set separate rules for file edits and shell commands if you want to approve both.",
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
@@ -47,7 +48,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   zen: [
     "Zen is a free browser built on Firefox that keeps each project’s tabs in its own workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or open a link in Glance for a quick look without losing your place.",
     "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
-    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, but Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account. Streaming sites had trouble in the version we reviewed. Newer versions have a fix, which we haven’t tested.",
+    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, though Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
+    "Protected streaming sites can have trouble playing video in Zen.",
   ],
   dbeaver: [
     "DBeaver Community is a free, open-source SQL editor for **working with several databases in one window**. You can browse tables, run queries and move data between PostgreSQL, MySQL, SQLite and other databases.",
@@ -56,8 +58,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   audacity: [
     "Audacity is a free, open-source audio editor for **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
-    "Say an interview has a fan humming behind it. Pick a few seconds of the fan on its own and noise reduction uses them to clean the rest. Then cut the rambling answers, dip the music under the introduction and export an MP3.",
-    "The version here requires a Mac with Apple silicon, and outside plug-ins and cloud sharing are off. If you want to record with a microphone, use the download from Audacity’s site, because we haven’t confirmed recording here. Keep a backup of older projects, since Audacity 3 can’t open them once version 4 has converted them.",
+    "Say an interview has a fan humming behind it: sample a few seconds of the fan for noise reduction, then cut the rambling answers and dip the music under the introduction. When it sounds right, export an MP3.",
+    "This edition requires an Apple silicon Mac, keeps outside plug-ins and cloud sharing off, and hasn’t been confirmed for microphone recording (use the download from Audacity’s site if you record live). Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
   ],
   clips: [
     "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. **Teammates can watch when it suits them.**",
@@ -71,7 +73,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",
-    "Start with an interview. Cut the pauses, cover the joins with supporting footage and lay music underneath. Then import an SRT file for the captions.",
+    "Start with an interview, cut the pauses and cover the joins with supporting footage and music. Then import an SRT file for the captions.",
     "FilmCraft is an alpha, so try a short video and keep copies before you take on paid work. It can’t open Premiere Pro projects, and a 4K export can stop partway, so leave time to try again.",
   ],
   helio: [
@@ -95,7 +97,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
   ],
   pireel: [
-    "Pireel is an open-source video editor for trimming clips and adding captions on your Mac. The transcript, preview and timeline sit together, so you can see where each caption lands.",
+    "Pireel is an open-source video editor for **trimming clips and adding captions on your Mac**. The transcript, preview and timeline sit together, so you can see where each caption lands.",
     "Say you’ve filmed a short product tip. Drop in the clips, cut the fumbled start, type the captions and export an MP4 to post.",
     "You type captions by hand, and only on the first video clip. This build has no hosted AI or automatic transcription.",
   ],
@@ -240,10 +242,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   brave: [
     "Brave is a free browser built on the same engine as Chrome. **Its Shields block third-party ads and trackers from the first page**, and it installs extensions from the Chrome Web Store, including the full uBlock Origin in its own settings.",
     "If your Chrome extensions and bookmarks matter most, import your bookmarks, keep Chrome installed for now, and check that your passwords and everyday sites work in Brave before you make it your default.",
-    "Brave does not sync through your Google Account. To keep bookmarks, passwords and open tabs matching on your phone, install Brave there too and link the devices with a private code. Brave also sells optional extras such as a VPN and Brave Origin.",
+    "Brave does not sync through your Google Account, so link your phone and computer with Brave’s own private code instead. Optional extras such as a VPN and Brave Origin cost extra.",
   ],
   "code-server": [
-    "code-server is the open-source core of VS Code, run in a browser on a computer you host. You can change the editor itself, adapt it and **share one setup across devices**.",
+    "VS Code (OSS) is the open-source editor behind Visual Studio Code, hosted in a browser through code-server. You can adapt the editor itself and **share one setup across devices**.",
     "Host it on a machine that stays on, then open your project from another laptop or an iPad with a keyboard and keep editing the same folders and Git repositories.",
     "If you host it yourself, you look after the server: keep the password on and use SSH or an encrypted web address from outside your home. Its extensions come from Open VSX instead of Microsoft’s Marketplace, and some popular ones are missing there, including Pylance and Live Share, so check yours first.",
   ],
@@ -284,7 +286,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   calendar: [
     "Agent-Native Calendar works with the Google Calendar you already have, so you can plan your week without moving to a new calendar. Let guests pick a slot from your bookable hours, and **see how your meetings fit together**.",
-    "It is a free alpha, so keep Google Calendar handy for repeating events, whose files are rejected. If other people depend on your bookings, Google Calendar’s booking page is the safer start.",
+    "It is a free alpha. Calendar files with repeating events are rejected on import, so keep Google Calendar handy for recurring meetings and for bookings other people depend on.",
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. **Conversations that need attention come to the front**, and you can work through them from the keyboard with replies beside their history.",
@@ -296,11 +298,12 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   "open-webui": [
     "Open WebUI is a chat workspace where you choose the model behind your answers. **Run a model on your own computer**, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup, and groups over 50 people in 30 days must keep its name and logo without permission or a license. If you use a remote model, your messages go to that provider.",
+    "The app is free, but you supply the models and look after the setup, and if you use a remote model your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
     "OpenClaw is a free, open-source assistant that runs on your computer. Chat with it from the Control UI, watch tool runs as they work, and **manage local sessions without sending your setup to a hosted service**.",
-    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download. You also choose the model and pay any usage charges yourself.",
+    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download.",
+    "You choose the model and pay any usage charges yourself. If you use a hosted model, your messages go to that provider.",
   ],
   stackedit: [
     "StackEdit is a free, open-source Markdown editor that runs in your browser, with nothing to install. Write a post, README or set of notes on the left **while the finished page builds beside it and scrolls along as you type**.",
@@ -311,16 +314,16 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Your tasks stay in this browser on one computer, with no account or phone sync. Use the full version from the maker if you add tasks from several devices.",
   ],
   plannotator: [
-    "Plannotator helps you review a plan before the work begins. Open a proposal, revise the wording in a Markdown editor, and attach questions to the passages that need a decision, so reviewers argue about the exact lines instead of talking past each other.",
-    "It works on one local plan at a time. Mark the passages that need a decision as you read, then revise the wording with every question still attached to its place in the text.",
+    "Plannotator helps you **review a plan before the work begins**. Open a proposal, revise the wording in a Markdown editor and attach questions to the exact passages that need a decision.",
+    "It works on one local plan at a time.",
   ],
   "chrome-devtools": [
-    "Chrome DevTools in Agent-Native opens Chromium’s inspection tools in their own session, beside your everyday browsing. Inspect elements and their computed styles, read console messages and network requests, and check how a page lays out at preset widths.",
-    "Your personal browser profile stays separate, so inspecting a local page never touches your signed-in browsing.",
+    "Chrome DevTools opens **Chromium’s inspection tools in their own session**, separate from your everyday browser. Inspect elements and computed styles, read console messages and watch network requests.",
+    "Open a local page at phone width to check a layout issue without touching your signed-in browser profile.",
   ],
   "actual-budget": [
-    "Actual Budget is a monthly budget that stays on your computer. Plan the month with envelopes, import an existing YNAB budget or start fresh, schedule bills and regular payments, and see where the money went in reports.",
-    "You can use it here without an account. Bank connections and sync are off.",
+    "Actual Budget is a **monthly budget that stays on your computer**. Plan each month with envelopes, import an existing YNAB budget or start fresh, and see where the money went in reports.",
+    "Set up envelopes for rent, groceries and scheduled bills, then check your spending at the end of the month. You can use it here without an account, with bank connections and sync turned off.",
   ],
   marimo: [
     "marimo is a free, open-source alternative to Hex for writing Python in a browser notebook.",

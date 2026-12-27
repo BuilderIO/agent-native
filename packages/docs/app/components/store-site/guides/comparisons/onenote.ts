@@ -138,7 +138,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/v0.0.34/docs/feature-parity.md?plain=1#L36",
           "https://github.com/toeverything/AFFiNE/discussions/13683",
         ],
-        note: "OneNote locks a section at a time. NoteCraft’s desktop app can lock a section, but the Agent-Native version can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open.",
+        note: "OneNote locks a section at a time. NoteCraft’s desktop app can lock a section, but the Agent-Native version can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE’s public code, and a request for one is still open.",
       },
       {
         id: "open-onenote",
@@ -258,7 +258,7 @@ export const onenote: GuideData = {
     },
     {
       name: "NoteCraft",
-      love: "**One person says NoteCraft is the OneNote alternative they’d finally found**, though they’re waiting for its touch and pen support to work. Another likes what it adds over OneNote.",
+      love: "One person calls NoteCraft **the OneNote alternative they’d finally found**, though they’re waiting for touch and pen support to work. Another likes what it adds over OneNote.",
       miss: "**Bringing notebooks over in one piece.** In an earlier version, one person lost some text, links and images when they imported theirs. These quotes come from its bug list, where people go when something breaks.",
       quotes: [
         {
@@ -286,25 +286,25 @@ export const onenote: GuideData = {
   questions: [
     [
       "Is OneNote free?",
-      "Yes. OneNote for the web is free with a Microsoft account.",
+      "**Yes.** OneNote for the web is free with a Microsoft account.",
       "OneNote",
       "https://www.onenote.com/download",
     ],
     [
       "Can any free app open OneNote files?",
-      "Yes. NoteCraft’s app for your computer opens OneNote sections and whole notebooks, though pen marks can shift.",
+      "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift.",
       "NoteCraft on GitHub",
       "https://github.com/AlienTechSoftware/notecraft",
     ],
     [
       "What is the best free OneNote alternative?",
-      "NoteCraft’s own desktop app if you have old notebooks or love OneNote’s layout. AFFiNE for a fresh start.",
+      "**NoteCraft’s desktop app** if you have old notebooks or want OneNote’s layout, or **AFFiNE** for a fresh start.",
       "NoteCraft, feature by feature",
       "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/feature-parity.md",
     ],
     [
       "Can I export a OneNote notebook from work?",
-      "Not from the web version. Its export works only for notebooks in a personal OneDrive, not ones in a work or school account. Ask your employer before you move work notes to a personal account.",
+      "**Not from the web version**, which only exports notebooks in a personal OneDrive. Ask your employer before moving work notes to a personal account.",
       "Microsoft’s notebook export limits",
       "https://support.microsoft.com/en-us/office/export-and-import-onenote-notebooks-a4b60da5-8f33-464e-b1ba-b95ce540f309",
     ],
@@ -316,7 +316,7 @@ export const onenote: GuideData = {
     ],
   ],
   takeaway:
-    "Choose NoteCraft’s desktop app to open old notebooks and store the pages in folders you can back up. **Keep the originals until you trust the copy.**\n\nChoose AFFiNE for a new project that mixes writing and sketches. Keep OneNote for shared notebooks or if pen marks need to stay exactly where you put them.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them.",
+    "**Choose NoteCraft’s desktop app to open old notebooks** and store pages in folders you can back up. Keep the originals until you trust the copy.\n\n**Choose AFFiNE for a fresh start** that mixes writing and sketches. Keep OneNote for shared notebooks or when pen marks must stay exactly where you put them.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them.",
   method:
     "The File menu worked in NoteCraft’s web version 0.0.42 but froze in 0.0.34 in Agent-Native Desktop.\n\nWe used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nHomebrew lists a new version of OneNote for Mac in each of the 12 months we checked.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote. We left sorting notes into notebooks and sections out of the feature table, because we couldn’t check it in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 10 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection.",
 };
