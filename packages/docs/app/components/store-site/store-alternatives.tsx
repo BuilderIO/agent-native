@@ -1224,7 +1224,7 @@ function AppSections({
                 </a>
               )}
             </div>
-            <div className={actionLinks + " ms-auto"}>
+            <div className={actionLinks}>
               {!found && get}
               {outside && (
                 <a href={outside.href} className={link}>

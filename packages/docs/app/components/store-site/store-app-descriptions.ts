@@ -21,8 +21,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   hyperframes: [
     "HyperFrames is a free, open-source tool that turns web pages into videos. You combine footage, sound and captions with graphics built in HTML, CSS and JavaScript, or ask an AI agent to make the changes.",
-    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, put in the new figures and render it again. The numbers and bars change while the layout stays put.",
-    "Plan to export from the command line, which needs FFmpeg and a browser. The editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
+    "It’s at its best with **a video you make again and again**. Build a weekly sales chart once, swap in new figures and render again while the layout stays put.",
+    "Plan to export from the command line (which needs FFmpeg and a browser), because the editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
     "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
@@ -62,14 +62,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "This edition requires an Apple silicon Mac, keeps outside plug-ins and cloud sharing off, and hasn’t been confirmed for microphone recording (use the download from Audacity’s site if you record live). Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
   ],
   clips: [
-    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, stop and send a link. **Teammates can watch when it suits them.**",
-    "Say a customer can’t find a setting. Record yourself opening it, trim the slow start and send the page. They can react or leave a comment at the exact moment they got lost.",
-    "Clips is in beta, and you connect storage for your videos yourself. New recordings are public by default, so change that setting before you share anything private. On Linux, Clips can’t capture the computer’s own sound.",
+    "Agent-Native Clips is a free, open-source screen recorder for walkthroughs, demos and feedback. Record your screen, send a link, and **teammates can watch when it suits them**.",
+    "If a customer can’t find a setting, record yourself opening it, trim the slow start and send the page. They can react or comment at the exact moment they got lost.",
+    "Clips is in beta, you connect your own video storage, and new recordings are public by default so change that setting before sharing anything private. On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
     "EffectCraft is a free, open-source app for motion graphics and visual effects. Stack video, artwork and type in layers, then **use keyframes to decide when each one moves**.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
-    "EffectCraft is an alpha, and its makers don’t recommend it for client work yet. H.264 export can fail, so choose ProRes if that happens. After Effects plug-ins and .ffx presets won’t run.",
+    "EffectCraft is in alpha and isn’t recommended for client work yet, and After Effects plug-ins and .ffx presets won’t run. If H.264 export fails, choose ProRes instead.",
   ],
   filmcraft: [
     "FilmCraft is a free, open-source video editor with your source clip, your cut and the timeline all in view. If you’ve used Premiere Pro, **the layout and trim tools should look familiar**.",
@@ -78,23 +78,25 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   helio: [
     "Helio is a free, open-source app for writing melodies and chords. Every part shares one note grid, so **you can see how the tune moves against the bass**.",
-    "Pick a scale and its rows light up, which makes a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending. You can always go back to the first one.",
+    "Pick a scale and its rows light up, making a wrong note easy to spot. Sketch a verse, save that version, then try a bolder ending knowing you can always return to the first.",
     "Helio works with notes, so you’ll need another app to record a voice or guitar and mix the song. The version here requires a Mac with Apple silicon.",
   ],
   musescore: [
     "MuseScore Studio is free, open-source software for writing sheet music, from a song for one instrument to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
     "Say you’re arranging a piece for a school orchestra. Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
-    "Look over page turns and expression marks before you print, especially in a score you’ve imported. MuseScore Studio can’t open Sibelius files directly, so export those as MusicXML first. The version here requires a Mac with Apple silicon.",
+    "Look over page turns and expression marks before printing an imported score, and export Sibelius files as MusicXML first because MuseScore Studio can’t open them directly. This edition requires a Mac with Apple silicon.",
   ],
   opendaw: [
     "openDAW is a free, open-source music studio with its own drums, synths and effects. **Build a beat, write a melody in the piano roll and arrange the parts into a song.**",
     "Try two bass lines against the same drum pattern. Keep each idea as a clip, launch them in groups and decide which one belongs in the chorus.",
-    "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record. VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
+    "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record.",
+    "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
     "SoundCraft is a free, open-source mixing studio for podcasts, spoken shows and music. Each voice and instrument gets its own track and its own strip in the mixer.",
     "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
-    "SoundCraft’s makers still call it pre-alpha. It can’t record from a microphone here, so record in another app first. Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before you export the whole show.",
+    "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
+    "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
   ],
   pireel: [
     "Pireel is an open-source video editor for **trimming clips and adding captions on your Mac**. The transcript, preview and timeline sit together, so you can see where each caption lands.",
@@ -149,7 +151,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   opendesign: [
     "OpenDesign lets you review a prototype and **pin comments to individual parts of the screen**. It runs on your computer.",
-    "On a checkout page, pin a question about shipping costs to the order total. Mark the payment button with a suggestion for a clearer label. You can inspect the page code alongside the design.",
+    "On a checkout page, pin a question about shipping costs to the order total or mark the payment button with a clearer label. You can inspect the page code alongside the design.",
   ],
   jspaint: [
     "JS Paint brings **the toolbox and color palette of classic Microsoft Paint** to your browser. It’s handy for a quick sketch, a small image edit or a piece of pixel art.",
@@ -257,12 +259,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   posthog: [
     "PostHog brings product analytics together in one place: dashboards and funnels built from your events, session recordings, and errors grouped into issues your team can assign. Most of PostHog is MIT licensed, so you can also self-host it when data must stay on your servers.",
     "When signups dip, **follow the funnel into a session recording to see where people struggle**, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
-    "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support for your own copy. Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
+    "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support.",
+    "Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
   ],
   rustyfiles: [
     "RustyFiles is a free, open-source file manager for Mac with two panes side by side. Keep your photo folder beside the project folder, sort with both in view, and **browse inside a ZIP without unpacking the whole archive first**.",
     "It is fast at zipping big folders of ordinary files, and everyday jobs like renaming many files show every new name before anything changes. Finder color tags show in its sidebar.",
-    "The Mac version is still in beta. Use another tool when a ZIP has to keep linked files or programs working, because ZIPs RustyFiles creates can leave those behind. The version here requires Apple silicon and macOS 26 or later. Nearby sharing and automatic organization are off.",
+    "RustyFiles is still in beta. Use another tool when a ZIP must keep linked files or programs working, because ZIPs it creates can leave those behind.",
+    "This edition requires an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off.",
   ],
   syncthing: [
     "Syncthing is a free, open-source way to keep folders in step across your own computers. Your files travel directly between your devices, **with no account, no central server and no storage plan**.",
@@ -275,9 +279,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Zed uses its own extension catalog, and documented options do not include custom panels such as a database browser. There is no full notebook editor: you run code cells in an ordinary file, and merge-conflict tools are basic.",
   ],
   codeedit: [
-    "CodeEdit is a free, open-source code editor written for macOS. It brings syntax highlighting, code completion, project-wide find and replace, snippets, a terminal, task running, debugging and Git tools together in a native Mac app. You can also extend it with extensions.",
+    "CodeEdit is a free, open-source code editor built natively for macOS. It brings completion, project-wide find and replace, a terminal, debugging, Git tools and extensions into one Mac app.",
     "Open a project and work through a change with completion and find and replace across the folder, **run tasks and debug from the same window**, and review your Git changes beside the code.",
-    "CodeEdit is still in development, and its makers say it is not yet recommended for production use. It runs only on a Mac. The version here needs Apple silicon, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
+    "CodeEdit is still in development and is not yet recommended for production use. It runs only on an Apple silicon Mac, and other copies of CodeEdit can share its recent projects and some macOS preferences.",
   ],
   lapce: [
     "Lapce is a free, open-source code editor written in Rust, for Windows, Linux and macOS. It has built-in language server support for completion, diagnostics and code actions, a terminal inside the workspace, and optional Vim-style modal editing.",
@@ -290,7 +294,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. **Conversations that need attention come to the front**, and you can work through them from the keyboard with replies beside their history.",
-    "You connect one Gmail account, which means giving this app access to that mail.",
+    "Agent-Native Mail is still in alpha, so keep Gmail on your phone and check there first if a message seems missing. You connect one Gmail account, which gives this app access to that mail.",
   ],
   mailcraft: [
     "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window with sample messages already loaded. Browse the folder list and reading pane, open your calendar, and **see how a busy inbox looks before you commit to anything**.",
