@@ -216,7 +216,7 @@ export const excelAlternatives: AlternativesGuide = {
             text: "I always use spreadsheets in Italian and unfortunately I don't like it here as my knowledge of formulas in English is 0 …",
             source: "GitHub, 2026",
             url: "https://github.com/storytold/gridcraft/issues/4927",
-            emphasis: "unfortunately I don't like it here",
+            emphasis: "my knowledge of formulas in English is 0",
           },
         ],
         questions: [
