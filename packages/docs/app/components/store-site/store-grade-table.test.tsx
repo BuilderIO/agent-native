@@ -1788,8 +1788,8 @@ it.each([
     assert(score && original && score.performance !== null);
     // oracle-change: Cursor joined the three-editor trial on December 27.
     // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
-    expect(page.originalScores.performance?.toFixed(2) ?? null).toBe(
-      slug === "cursor" ? "15.22" : slug === "google-sheets" ? "71.12" : null,
+    expect(page.originalScores.performance?.toFixed(2)).toBe(
+      slug === "cursor" ? "15.22" : "71.12",
     );
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
