@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "1001023c76c6",
-      "t": "프로토타입이 완성된 것 같습니다. 그러자 팀원이 **편집할 수 있는 Figma 파일**과 모든 화면에서 업데이트되는 버튼을 요청합니다."
+      "h": "8f04c37cc49b",
+      "t": "팀의 버튼, 레이아웃, 프로토타입이 모두 Figma에 있습니다. 무료 디자인 도구로 바꾸면 **작업한 내용 중 얼마나 가져갈 수 있을까요?**"
     },
     "alt:figma:overview": {
-      "h": "d436e3ff24fc",
-      "t": "Agent-Native Design은 설명을 작동하는 웹 페이지로 만들어 줍니다. 이 가이드에서는 직접 만들어 보지 않았습니다."
+      "h": "3b33c0812f29",
+      "t": "FigCraft와 OpenPencil에서는 Figma 파일로 시작할 수 있습니다. Agent-Native Design은 만들고 싶은 페이지에 대한 설명으로 시작합니다."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",
@@ -207,6 +207,14 @@
     "alt:figma:app:figcraft.rev.q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "alt:figma:app:figcraft.rev.q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…붙여넣은 결과가 클립 경로가 적용된 평면 벡터 도형으로 들어옵니다. 텍스트, 프레임, 자동 레이아웃, 스타일, 컴포넌트는 사라집니다."
+    },
+    "alt:figma:app:figcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:figma:app:figcraft.rev.qa[0].q": {
       "h": "eeb584f5c920",
@@ -557,8 +565,8 @@
       "t": "팀이 **라이브러리를 공유하거나 플러그인에 의존한다면** Figma가 앞섭니다. 네 앱 모두 도형, 댓글, 자동 레이아웃을 지원합니다. 자동 레이아웃은 콘텐츠가 바뀔 때 디자인 크기를 조정합니다.\n\n프로토타입의 경우 FigCraft에서는 화면을 연결하고 디자인을 재생할 수 있습니다. OpenPencil에서는 아직 화면을 연결할 수 없습니다."
     },
     "cmp:figma:takeaway": {
-      "h": "da32fb47d013",
-      "t": "혼자 디자인한다면 **오프라인 프로토타입용으로 FigCraft를 사용해 보세요**. 로컬 Figma 파일을 수정할 때는 OpenPencil을 사용하고, 돌려보내기 전에 Figma에서 사본을 확인하세요.\n\n팀원이 함께 편집하거나, 구성 요소 라이브러리를 공유하거나, 플러그인에 의존하거나, 매일 편집 가능한 파일을 주고받는다면 Figma를 계속 사용하세요."
+      "h": "fcc587316a89",
+      "t": "혼자 디자인한다면 **FigCraft로 오프라인 프로토타입을 만들어 보세요**. 로컬 Figma 파일을 수정할 때는 OpenPencil을 사용하고, 다시 보내기 전에 Figma에서 복사 결과를 확인하세요.\n\n설명에서 시작하고 Figma 파일을 다시 보낼 필요가 없다면 **인터랙티브 웹 페이지 제작에 Agent-Native Design을 선택하세요**.\n\n팀에서 함께 편집하고, 컴포넌트 라이브러리를 공유하고, 플러그인에 의존하거나 편집 가능한 파일을 매일 주고받는다면 **Figma를 계속 사용하세요**."
     },
     "cmp:figma:method": {
       "h": "7fe2e4acf5ff",
@@ -652,6 +660,10 @@
       "h": "9b8928f4f045",
       "t": "**익숙한 배치.** 한 리뷰어는 Figma에서 도구가 있는 위치마다 도구를 찾았습니다."
     },
+    "cmp:figma:fb[1].miss": {
+      "h": "baaf99e12ccd",
+      "t": "**Figma에 붙여넣을 때 편집 가능한 레이어.** 한 사용자는 FigCraft에서 디자인을 Figma로 붙여넣으면 텍스트와 컴포넌트가 평면 도형으로 바뀐다고 말합니다."
+    },
     "cmp:figma:fb[1].q[0].text": {
       "h": "66e65187e192",
       "t": "지금까지 이 도구를 쓰면서 대부분의 시간을 평소 쓰던 도구를 찾는 데 썼는데, Figma에서 보던 위치에 있었습니다."
@@ -659,6 +671,14 @@
     "cmp:figma:fb[1].q[0].source": {
       "h": "aa65f4bebea4",
       "t": "XDA Developers, 2026"
+    },
+    "cmp:figma:fb[1].q[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…붙여넣은 결과가 클립 경로가 적용된 평면 벡터 도형으로 들어옵니다. 텍스트, 프레임, 자동 레이아웃, 스타일, 컴포넌트는 사라집니다."
+    },
+    "cmp:figma:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:figma:fb[2].love": {
       "h": "ac4e0e12413c",

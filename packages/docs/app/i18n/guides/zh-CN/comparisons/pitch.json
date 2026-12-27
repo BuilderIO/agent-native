@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "如果您要编辑 PowerPoint 文件，请选择 DeckCraft；如果您想在自己的网站上发布新演示文稿，请选择 **Open Slide**。如果需要多人同时编辑，或需要了解客户看过哪些幻灯片，请继续使用 Pitch。"
+      "h": "56b930cfa80d",
+      "t": "如果您离开 Pitch，还能**发给客户一个链接，并查看谁打开了演示文稿**吗？"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "进入 Pitch 时默认就是漂亮的幻灯片，做起来很有趣，因为它让你很容易把幻灯片做漂亮。"
+      "h": "9557551a2ff2",
+      "t": "在 Pitch 中，您可以通过一个按钮创建链接，与任何外部人员分享。"
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "Transitions 看起来卡顿、迟滞，不如预期的流畅。"
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -249,8 +249,8 @@
       "t": "**你的演示文稿以文件的形式归你所有。** 终端版把它存成一个文件夹，所以你能留住早期草稿，并把喜欢的那份发到自己网站上。"
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**你可以一次交一份修改清单。** Open Slide 的文档说，在终端版里你把注释钉到幻灯片上，智能体会一起处理它们。"
+      "h": "310e9975be2b",
+      "t": "**您可以一次性交付一份修改清单。**在终端版本中，您可以把备注固定到需要修改的幻灯片上，让您的智能体一次性处理这些修改。"
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -277,16 +277,16 @@
       "t": "多个人在同一个自托管 Open Slide 实例上审一份演示文稿时，很难分清每条评论是谁留的。"
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑……"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -309,8 +309,8 @@
       "t": "我能保住品牌的样式吗？"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**可以。** Open Slide 的文档说，在终端版里你可以加上自己的标志，为整个演示文稿选字体和颜色，并把主题存下来，让智能体下次照着做。"
+      "h": "96174aef94ed",
+      "t": "**为下一份演示文稿保存主题。**在终端版本中，您可以添加徽标，并为整份演示文稿选择字体和颜色。您的智能体下次可以重复使用这些设置。"
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",
@@ -385,8 +385,8 @@
       "t": "没有找到导入器"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "我们在 Open Slide 里没找到 PowerPoint 导入器，所以要计划把那些演示文稿重搭一遍。"
+      "h": "2f8491919779",
+      "t": "我们在 Open Slide 中**没有找到 PowerPoint 导入器**，因此需要做好重新制作这些演示文稿的准备。"
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Open Slide 图片：我们的 Agent-Native 版本。"
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch **最多支持五人免费使用**，演示文稿数量不限。Plus 每月 $13，适用于一人。Team 每人每月 $19，Business 每人每月 $25。所有套餐均按年付费。详细查看跟踪功能从 Team 套餐开始提供。各国价格有所不同，价格信息于 December 2026 核实。"
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "比较 Pitch 的替代产品"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Pitch for Mac 中打开的 NASA 星系幻灯片，左侧显示缩略图"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Pitch for Mac 中的 NASA 星系幻灯片，左侧显示缩略图，幻灯片周围有一些工具。"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "在 Pitch 中选中的星系幻灯片标题，上方有一个小型文本工具栏。"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "适合与任何人免费实时编辑"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "适合喜欢用 Markdown 编写幻灯片的开发者"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "适合在 Mac、iPhone 或 iPad 上制作精致演讲"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "我的标题还放得下吗？"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**以完整尺寸检查较长的标题。**DeckCraft for Mac 使用已安装的字体，不过有用户报告阿拉伯文字体遇到问题。\n\nDeckCraft 提示，网页版编辑器可能会用方框代替阿拉伯语或希伯来语字母。"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft 中以缩略图网格显示的 NASA 演示文稿"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "无法识别的字体"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 的网页版字体和语言支持"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**Pitch 支持多人同时编辑一份演示文稿。** DeckCraft 可以打开现有 PowerPoint 文件，Open Slide 则可以让您在自己的网站上发布新演示文稿。"
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**如果您需要实时协作或跟进客户，请继续使用 Pitch。** DeckCraft 不会追踪访问情况；我们也无法确认 Open Slide 是否会追踪。\n\n如果您需要免费编辑和发送 PowerPoint 文件，请选择 DeckCraft。Open Slide 适合用编程代理起草新演示文稿，并发布到自己的网站上。\n\n如果您主要考虑费用，可以先试试 Pitch 的免费套餐。"
+      "h": "4fefabfe0963",
+      "t": "**如果您需要实时协作编辑，或查看客户看过哪些幻灯片，请继续使用 Pitch。**详细跟踪功能需要 Team 或更高版本。\n\nDeckCraft 不会跟踪访问情况，我们也无法确认 Open Slide 是否支持此功能。\n\n如果您需要免费编辑并发送 PowerPoint 文件，请选择 DeckCraft。Open Slide 适合制作新演示文稿：您可以用编程智能体起草，再发布到自己的网站上。\n\n如果您最在意费用，可以先试试 Pitch 的免费套餐。"
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",
@@ -517,24 +581,24 @@
       "t": "你好，谢谢你们这个很棒的幻灯片框架。"
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "open-slide 的 PDF 导出器在这些方面真的很不错"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, 关于字体和阴影 (不计入统计)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026，字体和阴影相关"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -557,16 +621,16 @@
       "t": "谢谢 DeckCraft，也谢谢你让 CLI 这么容易用脚本驱动。"
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "当我用演讲者模式放映，只共享放幻灯片的那个屏幕时，共享屏幕里也会出现演讲者备注窗口……"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

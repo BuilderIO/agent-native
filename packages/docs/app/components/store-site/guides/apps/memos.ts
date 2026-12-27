@@ -287,7 +287,7 @@ export const memos: AppGuide = {
           href: "https://news.ycombinator.com/item?id=41690522",
         },
         {
-          text: "Why does Apple Notes do this on desktop? If you use tables, the last few rows start to fade away. This happens for every table used in every single note. This issue has been in existence for at least 4 years now.",
+          text: "If you use tables, the last few rows start to fade away. This happens for every table used in every single note.",
           emphasis: "the last few rows start to fade away",
           source: "Bluesky, April 2024",
           href: "https://bsky.app/profile/luciusnite.com/post/3kq7km7inra2c",

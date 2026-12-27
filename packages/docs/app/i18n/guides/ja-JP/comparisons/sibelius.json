@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "t": "Sibeliusは、譜表が8段を超えるまでは無料で使えます。MuseScore StudioとLilyPondにはそのような制限はありませんが、**乗り換えると、これまでの楽譜や演奏者用のパート譜、ページめくりに影響が出る可能性があります**。"
+      "h": "497d629c3612",
+      "t": "Sibelius は、スコアの五線が8段を超えるまでは無料です。MuseScore Studio や LilyPond に乗り換えた場合、**以前のスコアを開けますか？演奏者が無理なく譜めくりできる状態を保てますか？**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

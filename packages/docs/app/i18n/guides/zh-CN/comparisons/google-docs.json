@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**如果您依赖分享链接并一起编辑草稿，请继续使用 Google Docs。**连接服务后，ONLYOFFICE 也能做到这一点；LibreOffice Writer 和 WordCraft 则让独立写作者更能掌控打印页面。"
+      "h": "ba8a96b3d400",
+      "t": "如果您的团队不再使用 Google Docs，有哪些免费编辑器支持**共同撰写，并控制报告的打印效果**？"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft 没能识别段落后的间距，我用不了“Remove spacing after paragraph”，而 Word 里可以。"
+      "h": "2664d17eb383",
+      "t": "我无法通过 ibus-unikey、m17n 输入越南语"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评价，2026 年"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "我写作时 WordCraft 崩溃了会怎样？"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "WordCraft 文档说桌面应用会保存恢复副本，但受密码保护的文件除外。我们还没有检查网页版的恢复功能。重要草稿请另外备份。"
+      "h": "2138a13b8a34",
+      "t": "**请单独备份重要草稿。** WordCraft 桌面应用会保存恢复副本，密码保护的文件除外。我们尚未检查网页版的恢复功能。"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "逐条接受或拒绝"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "网页版把短文档存成了 .docx，但我们试着把同一文档导出为 PDF 时它什么都没做。"
+      "h": "c702ae7f19ae",
+      "t": "网页版将一份短文档保存为 .docx，但**我们尝试将同一份文档导出为 PDF 时，却没有任何反应**。"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "可能漏掉新编辑"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "你可以接受或拒绝修订。哪怕开着跟踪，命令行工具也会把新编辑存成普通文字。"
+      "h": "2ca779749f7e",
+      "t": "您可以接受或拒绝修订。即使开启了修订，命令行工具**仍将新修改保存为普通文本**。"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs 图片：只有部分付费套餐有视频通话。"
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs 可通过 Google 账号免费使用。**部分功能（包括 Gemini）需要付费套餐，该套餐也适用于 Google 的其他办公应用。信息核实于 2026 年 12 月。"
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "免费 Google Docs 替代品对比"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 页面旁边显示“分页”和“无分页”选项"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 页面旁边显示“分页”和“无分页”选项"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "视频通话期间，同一份 Google Docs 文档中的两个实名光标"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "只有部分付费套餐支持视频通话。"
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Google Docs 中指派给一位队友的评论"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Google Docs 文档按作者列出的早期版本"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "Google Docs 的共享窗口，包含查看者、评论者和编辑者角色"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "WordCraft 能处理论文吗？"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**请先检查您的文献管理工具。**WordCraft 列出了对 Zotero 的支持，但不支持 EndNote 和 Mendeley。\n\n您可以根据标题生成目录，并为脚注编号。建议先试试插入图片后的章节，因为有读者反馈，一本插图太多的书无法打开。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "WordCraft 中一份报告的首页，包含一张大幅照片和三个关键数据。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "WordCraft 中的一篇简短科学论文，包含两个公式和一张表格。"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith 档案，国会图书馆"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": "。查看"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "关于插图过多的书籍的报告"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "对于共享草稿，**ONLYOFFICE 需要连接服务才能实时编辑**。在 WordCraft 中，评审者轮流编辑副本。"
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**如果您每天都要协作，请继续使用 Google Docs。**如果团队可以连接共享服务，也可以试试 ONLYOFFICE。\n\n独立写作时，长篇报告可选 Writer，偏好 Word 风格页面可选 WordCraft。GenOffice Docs 配有 AI 助手，但请确认评审者能看到您的修改。"
+      "h": "cc7e845f6c69",
+      "t": "**日常协作继续使用 Google Docs。**如果您的团队能将 ONLYOFFICE 连接到共享服务，也可以试试它。\n\n如果您想更好地控制打印页面，可以用 LibreOffice Writer 编写长篇报告，或用 WordCraft 使用熟悉的 Word 工具。GenOffice Docs 提供 AI 助手，但请确认审阅者能看到您的修改。"
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

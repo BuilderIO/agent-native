@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "要編輯 PowerPoint 檔案，請選 DeckCraft；要在自己的網站上發布新簡報，請選 **Open Slide**。如果有多人需要同時編輯，或您需要知道客戶看過哪些投影片，請繼續使用 Pitch。"
+      "h": "56b930cfa80d",
+      "t": "離開 Pitch 之後，您還能**傳給客戶一個連結，並查看誰開啟了簡報**嗎？"
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -53,12 +53,12 @@
       "t": "Hacker News, 2020"
     },
     "alt:pitch:orig.rev.q[1].text": {
-      "h": "b633f6f4e638",
-      "t": "Pitch 默認的是美麗投影片，做起來很有趣，因為它讓做美麗變得容易。"
+      "h": "9557551a2ff2",
+      "t": "在 Pitch 中，您可以按一下按鈕，建立連結分享給任何外部對象。"
     },
     "alt:pitch:orig.rev.q[1].source": {
-      "h": "33361c4b5831",
-      "t": "Hacker News, 2020"
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
     },
     "alt:pitch:orig.rev.link": {
       "h": "87fbe1620b49",
@@ -153,8 +153,8 @@
       "t": "轉場看起來卡頓、延遲，不如預期流暢。"
     },
     "alt:pitch:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:deckcraft.rev.qa[0].q": {
       "h": "e5bf055aff2a",
@@ -249,8 +249,8 @@
       "t": "**你的簡報以檔案屬於你。**終端機版把它存成資料夾，所以你可以保留早前的草稿，並把喜歡的一份發布在自己的網站上。"
     },
     "alt:pitch:app:openslide.rev.good[1]": {
-      "h": "654b6e26317c",
-      "t": "**你可以一次交一份修改清單。**Open Slide 的文件說，終端機版中你把備註釘在投影片上，代理程式會一起處理它們。"
+      "h": "310e9975be2b",
+      "t": "**您可以一次交代多項修改。**在終端機版本中，您可以在想修改的投影片上釘選備註，讓代理程式一次處理。"
     },
     "alt:pitch:app:openslide.rev.good[2]": {
       "h": "e484e4972566",
@@ -277,16 +277,16 @@
       "t": "當多人在同一個自託管 Open Slide 實例上審閱一份簡報時，很難分辨誰留了哪則留言。"
     },
     "alt:pitch:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.q[1].text": {
       "h": "7351ae623c03",
       "t": "目前匯出視覺上沒問題，只是產生 .pptx 之後表格很難編輯…"
     },
     "alt:pitch:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:pitch:app:openslide.rev.qa[0].q": {
       "h": "b656a6c0e930",
@@ -309,8 +309,8 @@
       "t": "我能在 Open Slide 中保留品牌外觀嗎？"
     },
     "alt:pitch:app:openslide.rev.qa[1].a": {
-      "h": "1ca0da03b250",
-      "t": "**可以。**Open Slide 的文件說，終端機版中你可以加標誌，為整份簡報選字型和顏色，並存一個主題供代理程式下次遵循。"
+      "h": "96174aef94ed",
+      "t": "**儲存主題，供下次製作簡報時使用。**在終端機版本中，您可以加入標誌，並為整份簡報挑選字型和色彩。代理程式下次可以重複使用這些設定。"
     },
     "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
       "h": "2ac7aabe8add",
@@ -385,8 +385,8 @@
       "t": "沒有找到匯入器"
     },
     "alt:pitch:compat.table.row[1].c[2]": {
-      "h": "243b3c3796b5",
-      "t": "我們在 Open Slide 中沒有找到 PowerPoint 匯入器，所以請預期那些簡報要重新開始。"
+      "h": "2f8491919779",
+      "t": "我們在 Open Slide 中**找不到 PowerPoint 匯入功能**，因此請預留時間重新製作這些簡報。"
     },
     "alt:pitch:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Open Slide 圖片：我們的 Agent-Native 版本。"
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch **最多可供五人免費使用**，簡報數量不限。Plus 每人每月 $13。Team 每人每月 $19，Business 每人每月 $25。所有方案皆按年付費。Team 及以上方案提供詳細的檢視追蹤。各國價格不同，以上價格於 2026 年 12 月查詢。"
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "比較 Pitch 替代方案"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Pitch for Mac 中開啟的 NASA 星系投影片，左側顯示縮圖"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Pitch for Mac 中的 NASA 星系投影片，左側顯示縮圖，投影片周圍有幾個工具。"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "在 Pitch 中選取的星系投影片標題，上方有小型文字工具列。"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "適合免費與任何人即時共同編輯"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "適合偏好用 Markdown 撰寫投影片的開發者"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "適合在 Mac、iPhone 或 iPad 上製作精美簡報"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "我的標題還放得下嗎？"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**請以實際大小檢查較長的標題。**DeckCraft for Mac 會使用已安裝的字型，但有使用者回報阿拉伯文字型遇到問題。\n\nDeckCraft 提醒，網頁編輯器可能會用方框代替阿拉伯文或希伯來文字母。"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft 中以縮圖網格呈現的 NASA 簡報"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 與 STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "無法辨識的字型"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 的網頁字型與語言支援"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**Pitch 允許多人同時編輯簡報。** DeckCraft 可以開啟現有 PowerPoint 檔案，而 Open Slide 可讓您在自己的網站上發布新簡報。"
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**若需要即時協作編輯或追蹤客戶後續互動，請繼續使用 Pitch。** DeckCraft 不會追蹤瀏覽情況，我們也無法確認 Open Slide 是否有這項功能。\n\n如果您需要免費編輯並寄送 PowerPoint 檔案，請選 DeckCraft。若要用程式碼代理起草新簡報，並發布在自己的網站上，Open Slide 很適合。\n\n如果您最在意費用，可以先試試 Pitch 的免費方案。"
+      "h": "4fefabfe0963",
+      "t": "**若您需要即時共同編輯，或查看客戶看過哪些投影片，請繼續使用 Pitch。**詳細追蹤功能需使用 Team 或更高級方案。\n\nDeckCraft 不會追蹤造訪紀錄，我們也無法確認 Open Slide 是否提供這項功能。\n\n如果您需要免費編輯並傳送 PowerPoint 檔案，請選擇 DeckCraft。若要用程式碼代理程式草擬新簡報，並自行發布到網站上，Open Slide 就很適合。\n\n如果您最在意費用，可以先試用 Pitch 的免費方案。"
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",
@@ -517,24 +581,24 @@
       "t": "你好，謝謝這個很棒的投影片框架。"
     },
     "cmp:pitch:fb[1].q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[1].q[1].text": {
       "h": "7bfdbb41628c",
       "t": "open-slide 的 PDF 匯出器真的很擅長這些"
     },
     "cmp:pitch:fb[1].q[1].source": {
-      "h": "3ecb82319c77",
-      "t": "GitHub, 2026, on fonts and shadows (not included in the count)"
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026，關於字型與陰影"
     },
     "cmp:pitch:fb[1].q[2].text": {
       "h": "e21e7cbe98aa",
       "t": "目前匯出視覺上沒問題，只是產生 .pptx 之後表格很難編輯"
     },
     "cmp:pitch:fb[1].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].love": {
       "h": "78335dcdc0c0",
@@ -557,16 +621,16 @@
       "t": "謝謝 DeckCraft，也謝謝它讓 CLI 這麼容易用腳本控制。"
     },
     "cmp:pitch:fb[2].q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:fb[2].q[2].text": {
       "h": "e1524ecf4c3e",
       "t": "當我用演講者模式簡報，並只分享專放投影片的畫面時，共用畫面也會顯示演講者備註視窗…"
     },
     "cmp:pitch:fb[2].q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "cmp:pitch:trial.summary": {
       "h": "cbbf1a0e7df5",

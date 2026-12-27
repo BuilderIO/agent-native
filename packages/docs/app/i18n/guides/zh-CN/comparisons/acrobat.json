@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "39c938c2c55c",
-      "t": "PdfCraft 和 ONLYOFFICE 是免费的 PDF 编辑器，可用于合并文件、填写表单和重新排列页面。需要可靠的签名时间戳时，请保留 Acrobat；仔细检查涂黑内容，因为**隐藏的姓名可能仍留在文件中**。"
+      "h": "a4cd65ea8bc8",
+      "t": "Acrobat 的免费替代品能否**彻底从 PDF 中删除客户姓名**，包括隐藏的图片描述中的姓名？"
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",
@@ -37,8 +37,8 @@
       "t": "**您可以记住读到哪里。**在 Acrobat Pro 中，您可以通过书签面板浏览书籍章节，同时让当前页面保持在视野中。"
     },
     "alt:acrobat:orig.rev.good[1]": {
-      "h": "2103e495998f",
-      "t": "**它能谨慎处理扫描件。**Adobe 的文档介绍，Acrobat 可以识别多种语言，并标出它不确定的文字，方便您优先检查。"
+      "h": "0c5acb41315e",
+      "t": "**您可以直接查看需要核对的文字。** Acrobat 能识别多种语言扫描件中的文字，并标出它不确定的词语。"
     },
     "alt:acrobat:orig.rev.good[2]": {
       "h": "235a85d26e1f",
@@ -201,12 +201,12 @@
       "t": "**小幅文字修改也可能影响版面。**使用 PdfCraft 的命令行工具替换一个词，可能会导致页面上的项目符号和缩进发生偏移。"
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].text": {
-      "h": "2b1e6b921ea8",
-      "t": "……PdfCraft 对我来说够用了，所以我取消了订阅"
+      "h": "f4542893f0fa",
+      "t": "它就像 Adobe Acrobat，但免费、开源，而且支持 Linux"
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评价，2026 年"
     },
     "alt:acrobat:app:pdfcraft.rev.q[1].text": {
       "h": "370ada0f7eed",
@@ -400,13 +400,101 @@
       "h": "1a24c6a6758b",
       "t": "视频片段展示 PdfCraft 网页版，图片展示其 Mac 应用。"
     },
+    "orig:acrobat:plans": {
+      "h": "f099735d2c81",
+      "t": "Acrobat Pro 的年付月结方案费用为**每月 $19.99**。"
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "比较 Acrobat 替代品"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Acrobat Pro for Mac 中打开了《Earth at Night》的两页，右侧显示书签"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Acrobat Pro for Mac 中打开了《Earth at Night》中介绍夜间那不勒斯的两页，右侧显示书签。"
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Acrobat Pro for Mac 中的《Earth at Night》封面。"
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro 处于编辑模式，页面上关于埃特纳火山的文字周围显示方框和标签。"
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Acrobat Pro 的“Organize pages”视图中显示《Earth at Night》的页面缩略图。"
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "适合在您已有的 Mac 上签名、标注和合并 PDF"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "适合在您自己的服务器上运行 PDF 工具"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "de6b6e9e35f9",
+      "t": "**PdfCraft 保存独立提取文件和合并文件的速度都比 Acrobat 快。**在 PdfCraft 中添加文档大约需要 3 秒，在 Acrobat 中大约需要 7 秒。组装多个文件包时，您会注意到这个差别。"
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "badbb3513825",
+      "t": "旋转、移动和删除页面在两款应用中耗时大致相同。这两项速度评分都很接近。"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "94021aeb46a3",
+      "t": "提取页面的中位耗时是 PdfCraft 1.7 秒、Acrobat 4.8 秒。追加页面分别耗时 2.6 秒和 7.0 秒，重新排列页面在两款应用中都约需 7 秒。2026 年 12 月 26 日，我们在一份 600 页的 PDF 中计时完成了三项任务：将 56 页保存为新文件、在末尾添加一份 31 页的 PDF，以及旋转、删除和移动页面。两款应用都在同一台 Mac mini 上运行，配备 10 核、16 GB 内存，系统为 macOS 26.6.2。Adobe Acrobat 26.003.22210 以 Mac 应用运行，生成式 AI 功能已关闭。PdfCraft 0.23.2 在 Google Chrome 159 中运行，未登录，使用的是存储在该 Mac 上的一份副本。每款应用都将每项任务执行了三次，轮流先做，取中间耗时。每项任务每款应用都有 0.1 秒的宽限时间，不扣分；只有至少一款应用耗时达到 1 秒或以上，任务才计入。计时从我们点击开始，直到结果显示在屏幕上且不再变化。两款应用中稍晚出现的小变化也计入。保存任务要等到文件保存完成且不再变化才结束。此后应用仍在屏幕上进行的操作不计入。我们自己输入文字或移动鼠标的时间不计入。Acrobat 会询问新页面应放在哪里。我们每次启动后、开始计时前都将其设为“Last”。PdfCraft 不会询问。它会将新页面加到所选页面之后，因此我们先选择“All pages”，这两次点击后的响应时间也计入。要移动 20 页，PdfCraft 需要两次点击来缩小页面预览图，还要按一次 Tab。这些操作的响应时间也计入。另有一款 AI 阅读器在未看到任何耗时数据的情况下检查了录制的画面。我们没有计时打开文件、滚动、搜索、编辑文字、填写表单或签名。《Earth at Night》和《Expanding Our View》这两份 PDF 来自 NASA。NASA 不为这项测试背书。"
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "这是我们对这两款应用进行的第二次测试。第一次没有给出评分，因为结果会随着两项计时规则而变化：应用在步骤之间进行的操作，以及屏幕上稍晚出现的小变化。之后我们修改了计时规则。修改时，我们已经知道第一次测试的耗时。第二次测试前，我们先写下新规则，然后从头重新测试两款应用。第一次测试的耗时没有用于评分。两款应用也会在我们操作步骤之间自行处理一些工作，那时我们并没有等它们完成。我们没有把这部分时间计入耗时：Acrobat 保存页面时约 3.3 秒，整理页面时最多 1.7 秒；PdfCraft 整理页面时约 3.3 秒。若把这部分时间加进去，Acrobat 会得 D，PdfCraft 仍得 A。我们的计时器通过比较画面来计时。在正式计时前，我们希望 PdfCraft 的每次画面比较都不超过 11 毫秒。有两次超过了，分别是 11.4 毫秒和 13 毫秒。Acrobat 早期练习中的一次比较耗时 24.6 毫秒。随后，在第一轮正式计时开始前、我们还没看到任何耗时数据时，我们修改了规则：不停止计时，而是估算较慢的画面比较最多会给每个步骤增加多少时间，再扣除这部分重新计算评分。它最多会给 Acrobat 每个步骤增加 0.06 秒，给 PdfCraft 增加 0.08 秒。扣除后，Acrobat 得 C 或 D，PdfCraft 仍得 A。这样计算后，PdfCraft 在旋转、删除和移动页面这项任务上可能略快于或略慢于 Acrobat，因此无法判定哪款应用更快。Acrobat 的文件窗口会在我们测试文件的保存文件夹中打开，因此列表从第 1 轮的 9 项增加到 15 项和 21 项。从第 2 轮起，列表长度超过了窗口可显示的范围。PdfCraft 的列表始终只有 5 项。列表变长只会增加 Acrobat 的耗时。我们在第 1 轮后注意到这一点，并决定在未查看耗时数据的情况下，去掉这一步重新计算。两款应用的字母评分都没变。有些画面是在登录账户中截取的，因此阅读器查看前，我们用灰色方框遮住了隐私信息。Acrobat 的 105 个步骤中有 9 个、PdfCraft 的 96 个步骤中有 3 个，结果被方框挡住。对于这些步骤，脚本比较未遮挡的画面，确认计时器停止的位置。我们在阅读器检查前就知道 Acrobat 有 9 个这样的步骤。PdfCraft 的 3 个是在检查过程中才发现的；当时耗时数据仍处于封存状态，我们就确定了处理方式。另有 14 个步骤中，方框遮住了部分变化，因此由脚本判断画面何时停止变化。第一位阅读器无法判断的 6 个步骤只交给第二位阅读器检查了一次，且没有告知原因。我们还按阅读器认为画面已经完成的第一帧重新计算了评分，即使之后仍有小变化。对于 12 个被遮挡的步骤，我们分别采用计时器停止时的画面和最早出现的画面进行计算。在这 8 种计算结果中，PdfCraft 都得 B，Acrobat 得 B 或 C。每次点击或按键增加 0.1 秒宽限时间时，两款应用的字母评分都没变；这原本是我们的计划。去掉任意一轮后，评分也都不变。计时时，我们没有看到其他窗口遮挡任一应用；macOS 没有在测试轮次中检查更新，也没有丢弃任何一轮。这些字母评分只比较这两款应用。我们没有测试 ONLYOFFICE。"
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "涂黑页面内容后，哪些东西会消失？"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**涂黑姓名后，检查剩下的内容。**我们在 PdfCraft 的 Mac 应用中删除“Etna”时，标签后面的整张照片都消失了。Acrobat Pro 保留了照片，但删除了书中其他位置的一些相邻文字。\n\n**在使用 PdfCraft 命令行工具生成的副本中，隐藏的图片描述里仍然有这个词**，即使清理后也是如此。关闭清理功能时，Acrobat Pro 也会留下这个词。使用默认开启的清理功能后，Acrobat 会在我们检查的所有位置删除该词，但书中 200 页有 155 页的可选中文字消失了。"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "介绍埃特纳火山的一页，配有一张夜间熔岩和城市灯光的照片"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "在 PdfCraft for Mac 中涂黑内容后的同一页。姓名已涂黑，照片也不见了"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "在 Acrobat Pro 中涂黑内容后的同一页。姓名已涂黑，照片仍然保留"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "PdfCraft 上关于图片的未解决问题"
+    },
     "cmp:acrobat:gridIntro": {
       "h": "f98214fe5c95",
       "t": "两款免费编辑器都能调整页面顺序并填写表单。**只有 Acrobat 能添加可信时间戳**来显示您的签名时间。"
     },
     "cmp:acrobat:takeaway": {
-      "h": "cf5f67318cfb",
-      "t": "如果您需要阅读、评论、合并文件和填写普通表单，可以选择 PdfCraft。它仍处于 alpha 阶段，切换前请先试着打印并保存您自己的文档。\n\n如果您想在一款免费应用中编辑文字、填写表单和调整页面顺序，可以选择 ONLYOFFICE。它的扫描件读取器在 Document Editor 中运行，不能让扫描版 PDF 变得可搜索。\n\n**需要可信签名时间戳时，请保留 Acrobat。** 请勿使用 PdfCraft 处理敏感信息的涂黑，尤其是扫描件或带照片的页面。"
+      "h": "e67fe8b263d2",
+      "t": "选择 PdfCraft 来阅读、添加评论、合并文件和填写普通表单。它仍处于 alpha 阶段，因此切换前请先试着打印和保存您自己的文档。\n\n选择 ONLYOFFICE，可在一款免费应用中编辑文字、填写表单和重新排列页面。它的扫描件阅读器在 Document Editor 中运行，无法让扫描版 PDF 支持搜索。\n\n**继续使用 Acrobat 来获取可信的签名时间戳。**请勿使用 PdfCraft 处理敏感信息的涂黑操作，尤其是扫描件或带照片的页面。在 Acrobat 中也要检查隐藏文字，因为姓名可能仍留在图片描述中。"
     },
     "cmp:acrobat:method": {
       "h": "cc9e3b6ff34f",

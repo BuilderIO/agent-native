@@ -1,4 +1,4 @@
-import { clipSlide, filmcraftDesktop, kdenlivePlay } from "../clips";
+import { clipSlide, filmcraftTrim, kdenlivePlay } from "../clips";
 import { filmcraftHighlights } from "../highlights/filmcraft";
 import { kdenliveHighlights } from "../highlights/kdenlive";
 import { shotcutHighlights } from "../highlights/shotcut";
@@ -215,7 +215,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       intro:
         "FilmCraft is a free editor with a Premiere-style timeline and mixer, **best for short videos you’ll finish yourself**. It can’t open Premiere projects.",
       slides: [
-        clipSlide(filmcraftDesktop),
+        clipSlide(filmcraftTrim),
         {
           src: "/store-preview/guides/premiere-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",

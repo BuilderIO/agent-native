@@ -313,12 +313,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-photos:app:immich.rev.q[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "처음 Immich로 바꿨을 때 모바일 앱이 좀 엉성했는데 최근 개선돼 이제 정말 좋습니다."
+      "h": "2ecad0b52cb8",
+      "t": "Immich 네이티브 앱으로 사진을 문제없이 동기화하고 있어요."
     },
     "alt:google-photos:app:immich.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "alt:google-photos:app:immich.rev.q[3].text": {
       "h": "8f77a922b5d1",
@@ -569,12 +569,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-photos:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "google photos에서는 디지털 사진 컬렉션이 시작된 2007년까지 거슬러 올라갈 수 있습니다"
+      "h": "1277ecd302b4",
+      "t": "몇 년째 사진을 Apple Photos와 Google Photos에 모두 동기화하고 있어요. Google은 검색 기능이 더 뛰어나지만, 두 서비스 모두 장점이 있어요."
     },
     "cmp:google-photos:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users, 2023"
     },
     "cmp:google-photos:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -601,12 +601,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].q[1].text": {
-      "h": "4ec8e24315bc",
-      "t": "처음 Immich로 바꿨을 때 모바일 앱이 좀 엉성했는데 최근 개선돼 이제 정말 좋습니다."
+      "h": "2ecad0b52cb8",
+      "t": "Immich 네이티브 앱으로 사진을 문제없이 동기화하고 있어요."
     },
     "cmp:google-photos:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
     },
     "cmp:google-photos:fb[1].q[2].text": {
       "h": "f6584e73ecb6",

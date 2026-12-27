@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "c75f5ea2709b",
-      "t": "يمكن لـ Midjourney تحويل بضع كلمات إلى رسم توضيحي جديد. لكن إنشاء سلسلة كاملة على جهازك يعني معرفة **كيفية تكرار المظهر** في كل صورة."
+      "h": "85cbabe54dd0",
+      "t": "كيف تحافظ على **اتساق مظهر سلسلة من الرسوم التوضيحية** إذا غادرت Midjourney وأنشأت الصور على جهازك؟"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:midjourney:app:comfyui.rev.q[4].text": {
-      "h": "947b8a139375",
-      "t": "في جانب الكراهية، ComfyUI صعب جدًا، جدًا للاستخدام على شاشة بحجم عادي مع لوحة لمس."
+      "h": "a647514b3392",
+      "t": "أستخدم نظامًا بمكونات AMD بالكامل مع بطاقة 9070 (وليست XT) وأحاول تشغيل Comfy UI منذ أسابيع…"
     },
     "alt:midjourney:app:comfyui.rev.q[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs، 2025"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].q": {
       "h": "e939cc15fe75",
