@@ -4,16 +4,28 @@ import { Link, useSearchParams } from "react-router";
 import choices from "../../../scripts/store-evidence/ranking.json";
 import { Toggle } from "../website-redesign/ds/toggle";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
-import { benchmarkIndex, benchmarkMethodology } from "./benchmark-pages";
+import {
+  benchmarkHref,
+  benchmarkIndex,
+  benchmarkMethodology,
+} from "./benchmark-pages";
 import { alternatives, alternativesPath } from "./store-alternatives-data";
 import { Ranking, type RankingRows } from "./store-benchmark-ranking";
+import { storeApps } from "./store-content";
 import { guideScore } from "./store-file-results";
+import { display, letterGrade } from "./store-grade";
 import { StoreDisclaimer } from "./store-parts";
-import { rankApps } from "./store-scoring";
+import { benchmarkFields, rankApps } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
+import { AppIcon, FeatureCard } from "./store-tiles";
 type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 const copy = {
   pageTitle: benchmarkIndex.title,
+  pick: "Our pick for editing Photoshop files",
+  pickReason:
+    "PhotoCraft kept the text on our poster editable when we sent it back to Photoshop. Fine cutouts needed extra work.",
+  defaultScore: "Overall with default weights",
+  readReview: "Read review",
   intro:
     "Which open source apps rank highest when speed or file compatibility matters most to you? Adjust the weights to see the order change. Open an app’s page to check which parts are paid or closed source.",
   methodology: "How we score apps",
@@ -98,6 +110,8 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
       (!tested || app.measured >= wellTested),
   );
   const filtered = category !== "all" || tested;
+  const pick = !filtered && everyone.find((row) => row.id === "photocraft");
+  const app = pick && storeApps.find(({ id }) => id === pick.id);
   const notes = original
     ? []
     : choices.notRanked
@@ -121,6 +135,32 @@ export function StoreBenchmarks({ rows }: { rows: RankingRows }) {
               {copy.intro}
             </p>
           </header>
+          {pick && app && pick.score != null && (
+            <section aria-label={copy.pick} className="space-y-3">
+              <h2 className="m-0 text-lg font-medium">{copy.pick}</h2>
+              <FeatureCard
+                to={benchmarkHref(pick, path)}
+                name={app.name}
+                icon={<AppIcon app={app} size={52} />}
+                action={copy.readReview}
+                summary={copy.pickReason}
+                note={{
+                  text: [
+                    copy.defaultScore + " " + display(pick.score) + "/100",
+                    ...pick.values.flatMap((value, i) =>
+                      value == null
+                        ? []
+                        : [
+                            benchmarkFields[i] +
+                              " " +
+                              letterGrade(value, benchmarkFields[i]),
+                          ],
+                    ),
+                  ].join(" · "),
+                }}
+              />
+            </section>
+          )}
           <Ranking
             rows={ranked}
             everyone={filtered ? everyone : undefined}
