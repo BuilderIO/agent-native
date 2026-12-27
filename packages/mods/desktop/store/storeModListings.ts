@@ -26,6 +26,22 @@ interface LocalWebModListing {
 
 export const nativeToolListings = [
   {
+    appId: "hex",
+    id: "batch-transcription",
+    name: msg("Batch transcription"),
+    summary: msg(
+      "Transcribe several recordings locally and save them together as one text file.",
+    ),
+  },
+  {
+    appId: "hex",
+    id: "document-vocabulary",
+    name: msg("Vocabulary from writing"),
+    summary: msg(
+      "Find names and acronyms in pasted text, then add the ones you choose to Hex.",
+    ),
+  },
+  {
     appId: "bruno",
     id: "check-import",
     name: msg("Check Postman import"),
