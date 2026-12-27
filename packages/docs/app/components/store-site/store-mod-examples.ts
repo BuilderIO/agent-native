@@ -299,7 +299,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     intro: "Ask about a terminal error without leaving the prompt.",
     heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
+      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead.",
   },
   "ghostty-toggle-tabs": {
     intro:
