@@ -623,6 +623,14 @@
     "rev:zen:slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
     }
   }
 }

@@ -863,6 +863,14 @@
     "alt:google-chrome:app:firefox.slides[2].alt": {
       "h": "0110f1751c41",
       "t": "macOS पर Firefox NASA के Apollo 11 पृष्ठ पर खुला है, जिसके ऊपर Apollo 11 टैब और nasa.gov एड्रेस बार है, मिशन तथ्यों के साथ और Moon पर खड़े किए गए U.S. flag की ओर देखते Buzz Aldrin की फ़ोटो के साथ"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen सड़क के पेड़ों के बारे में एक लेख को तापमान चार्ट तक नीचे स्क्रॉल करता है, फिर ऊपर की ओर वापस लौटता है।"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen सड़क के पेड़ों के बारे में एक लेख को तापमान चार्ट तक नीचे स्क्रॉल करता है, फिर ऊपर की ओर वापस लौटता है।"
     }
   }
 }

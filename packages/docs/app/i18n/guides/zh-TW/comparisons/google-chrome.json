@@ -863,6 +863,14 @@
     "alt:google-chrome:app:firefox.slides[2].alt": {
       "h": "0110f1751c41",
       "t": "在macOS上的Firefox開啟NASA的Apollo 11頁面，Apollo 11分頁和nasa.gov位址列位於任務資訊上方，並有一張Buzz Aldrin在月球上正面對著展開的美國國旗的照片"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
     }
   }
 }

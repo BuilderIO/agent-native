@@ -213,16 +213,16 @@
       "t": "Vikunja مع عشر مهام معرض كأعمدة على خط زمني من 21 إلى 30 ديسمبر"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
-      "h": "588e66a7e159",
-      "t": "Vikunja مع مهام المعرض كبطاقات على لوحة"
-    },
-    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "eb537961d095",
       "t": "نموذج مشاركة الرابط في Vikunja مع قائمة Permission مفتوحة على Read only، مع عرض Read & write وAdmin أيضًا، وحقل كلمة مرور اختياري فارغ"
     },
-    "alt:todoist:app:vikunja.slides[3].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja مع مهام المعرض كقائمة"
+    },
+    "alt:todoist:app:vikunja.slides[3].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja مع مهام المعرض في جدول"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -688,9 +688,9 @@
       "h": "2efc2f6f80d4",
       "t": "ثلاث مهام مختلقة في عرض اليوم في Super Productivity. فتح لوحة تفاصيل Draft field report يحدد أولويتها إلى High، ثم يعيدها إلى None ويغلق اللوحة."
     },
-    "alt:todoist:app:vikunja.slides[4].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja مع مهام المعرض في جدول"
+    "alt:todoist:app:super-productivity.slides[4].alt": {
+      "h": "dd308e87b88b",
+      "t": "يقدّر Super Productivity 3 ساعات و45 دقيقة لست مهام لفتح مخبز، بما في ذلك خبز كعك الهيل وإعداد محطة القهوة"
     }
   }
 }

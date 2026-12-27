@@ -623,6 +623,14 @@
     "rev:zen:slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
     }
   }
 }

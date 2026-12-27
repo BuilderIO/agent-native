@@ -649,8 +649,8 @@
       "t": "Mediana de tres rondas por tarea en un Mac · 27 de diciembre de 2026"
     },
     "orig:manus:perf.method": {
-      "h": "6faef32f3a28",
-      "t": "Cronometramos OpenClaw 2026.12.22 y Hermes Agent 0.23.5. Ambos mostraron la lista de una skill de prueba local, mostraron el resultado de /help después del inicio y volvieron a abrir una conversación guardada de 4,800 mensajes. OpenClaw utilizó una pasarela local. Hermes apuntaba a una dirección local sin ningún modelo en ejecución. Empezamos cada cronómetro cuando lanzábamos el comando. Lo detuvimos cuando la lista terminaba, aparecía la ayuda o el último mensaje era visible. OpenClaw fue primero en la primera lista y Hermes en las dos siguientes. Las demás tareas se alternaron. Conservamos todas las rondas. El rango dividido por la mediana fue del 134% al abrir la ayuda en Hermes y del 140% al volver a abrir su conversación. En OpenClaw fue del 44% al volver a abrir la conversación. La lista de skills en Hermes varió un 18%."
+      "h": "6592355cf3ef",
+      "t": "Cronometramos OpenClaw 2026.12.22 y Hermes Agent 0.23.5. Ambos mostraron la lista de una skill de prueba local, mostraron el resultado de /help después del inicio y volvieron a abrir una conversación guardada de 4,800 mensajes. OpenClaw utilizó una pasarela local. Hermes apuntaba a una dirección local sin ningún modelo en ejecución. Empezamos cada cronómetro cuando lanzábamos el comando. Lo detuvimos cuando la lista terminaba, aparecía la ayuda o el último mensaje era visible. Para la lista de skills, OpenClaw fue primero en la primera ronda y Hermes en la segunda y la tercera. OpenClaw fue primero en todas las rondas de inicio y de reanudación. Hermes tardó más del doble en la primera ronda que en cualquiera de las dos siguientes en ambas tareas. El rango dividido por la mediana fue del 132% al iniciar Hermes y mostrar la ayuda, del 151% al volver a abrir una conversación en Hermes y del 32% al volver a abrirla en OpenClaw. La lista de skills en Hermes varió un 18%."
     },
     "orig:manus:perf.limits": {
       "h": "d705b95089c7",
@@ -669,8 +669,8 @@
       "t": "Hermes Agent mostró la lista de skills y abrió la ayuda más rápido. OpenClaw volvió al último mensaje en una conversación larga más rápido. Medimos comandos locales sin pedir una respuesta a un modelo de IA."
     },
     "cmp:manus:trial.method": {
-      "h": "6faef32f3a28",
-      "t": "Cronometramos OpenClaw 2026.12.22 y Hermes Agent 0.23.5. Ambos mostraron la lista de una skill de prueba local, mostraron el resultado de /help después del inicio y volvieron a abrir una conversación guardada de 4,800 mensajes. OpenClaw utilizó una pasarela local. Hermes apuntaba a una dirección local sin ningún modelo en ejecución. Empezamos cada cronómetro cuando lanzábamos el comando. Lo detuvimos cuando la lista terminaba, aparecía la ayuda o el último mensaje era visible. OpenClaw fue primero en la primera lista y Hermes en las dos siguientes. Las demás tareas se alternaron. Conservamos todas las rondas. El rango dividido por la mediana fue del 134% al abrir la ayuda en Hermes y del 140% al volver a abrir su conversación. En OpenClaw fue del 44% al volver a abrir la conversación. La lista de skills en Hermes varió un 18%."
+      "h": "6592355cf3ef",
+      "t": "Cronometramos OpenClaw 2026.12.22 y Hermes Agent 0.23.5. Ambos mostraron la lista de una skill de prueba local, mostraron el resultado de /help después del inicio y volvieron a abrir una conversación guardada de 4,800 mensajes. OpenClaw utilizó una pasarela local. Hermes apuntaba a una dirección local sin ningún modelo en ejecución. Empezamos cada cronómetro cuando lanzábamos el comando. Lo detuvimos cuando la lista terminaba, aparecía la ayuda o el último mensaje era visible. Para la lista de skills, OpenClaw fue primero en la primera ronda y Hermes en la segunda y la tercera. OpenClaw fue primero en todas las rondas de inicio y de reanudación. Hermes tardó más del doble en la primera ronda que en cualquiera de las dos siguientes en ambas tareas. El rango dividido por la mediana fue del 132% al iniciar Hermes y mostrar la ayuda, del 151% al volver a abrir una conversación en Hermes y del 32% al volver a abrirla en OpenClaw. La lista de skills en Hermes varió un 18%."
     },
     "cmp:manus:trial.gn[Manus]": {
       "h": "4ff5deb98fb8",

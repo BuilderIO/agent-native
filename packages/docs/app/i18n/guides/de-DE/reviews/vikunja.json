@@ -85,16 +85,12 @@
       "t": "**Sich wiederholende Daten haben Grenzen und können beim CSV-Import verschwinden.** Vikunja kann nicht nach einer Regel wie dem ersten Dienstag des Monats wiederholen, und unser CSV-Import entfernte „every Friday“ ohne Datum, ohne Wiederholung und ohne Warnung."
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja mit zehn Ausstellungsaufgaben auf einem Board, in den Spalten To-Do, Doing und Done"
+      "h": "afd151bd0c89",
+      "t": "Vikunja mit Ausstellungsaufgaben in einer Tabelle mit Spalten für Labels, Personen und Fälligkeitsdaten. Niemandem wurde eine Aufgabe zugewiesen"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "Vikunja mit Ausstellungsaufgaben in einer Liste, jeweils mit farbigem Label und Fälligkeitsdatum"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja mit Ausstellungsaufgaben in einer Tabelle mit Spalten für Labels, Personen und Fälligkeitsdaten. Niemandem wurde eine Aufgabe zugewiesen"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",
