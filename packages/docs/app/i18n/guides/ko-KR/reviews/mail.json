@@ -45,8 +45,8 @@
       "t": "**컴퓨터에서 여러 Gmail 계정을 함께 다루며** 모두를 아우르는 한 번의 검색, 키보드 분류, Gmail 주소를 떠나지 않는 맞춤 받은편지함 분할을 원한다면 Agent-Native Mail을 시도해 보세요.\n\n**Chrome 오프라인 접근이나 휴대폰과 데스크톱을 아우르는 하나의 앱에 의존한다면 Gmail에 머무세요.** 단일 받은편지함에서 덜 어수선한 환경만 원한다면 먼저 Gmail의 Promotions와 Social 탭을 끄세요."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 저희 앱도 다른 앱과 같은 규칙으로 평가합니다.\n\nAgent-Native Mail에 대한 설명은 Apps & Mods 목록, 오픈 소스 템플릿 코드, 그리고 모두 합성 메일을 사용한 저희 공개 스크린샷에서 가져왔습니다. Gmail 계정 하나를 테스트했습니다. 계정을 넘나드는 검색이나 그림에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)는 시도하지 않았습니다. Gmail의 기능 설명은 Google의 도움말 페이지에서 가져왔습니다."
+      "h": "5b2d423181da",
+      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 우리는 다른 앱과 같은 규칙으로 우리 앱에도 등급을 매깁니다.\n\nAgent-Native Mail에 대한 설명은 Apps & Mods 목록, 오픈 소스 템플릿 코드, 합성 메일을 사용해 게시한 스크린샷에서 가져왔습니다. 검색 결과는 Gmail 계정 하나를 다룹니다. 계정을 넘나드는 검색은 아직 검증되지 않았고, 사진에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)도 마찬가지입니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "웹에서 Gmail 업데이트는 5개월에 확인했습니다. Google의 발표만으로는 모든 배포가 언제 끝났는지 알 수 없습니다."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "저희는 합성 메일을 사용한 Apps & Mods 목록, 오픈 소스 템플릿 코드, 저희 공개 스크린샷을 사용했습니다. Gmail 계정 하나를 테스트했습니다. 계정을 넘나드는 검색이나 그림에 나온 모드는 시도하지 않았습니다."
+      "h": "c113f2fcc80a",
+      "t": "Apps & Mods의 목록, 오픈 소스 템플릿 코드, 합성 메일의 게시된 스크린샷을 사용했습니다. 검색 결과는 Gmail 계정 하나를 다룹니다. 계정을 넘나드는 검색은 아직 검증되지 않았고, 사진에 나온 모드도 마찬가지입니다."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",

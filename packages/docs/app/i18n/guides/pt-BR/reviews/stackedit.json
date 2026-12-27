@@ -365,8 +365,8 @@
       "t": "Como configurar um projeto no Zettlr"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "Cronometramos o StackEdit contra o Zettlr em um Mac. O Typora não participou deste teste."
+      "h": "431cf2d0bd13",
+      "t": "A nota de velocidade do StackEdit o compara com o Zettlr em um Mac. O Typora não fazia parte deste teste."
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**O Zettlr concluiu todas as três edições mais rápido.** Colar o documento levou 1,53 segundo no StackEdit e 0,23 no Zettlr. Substituir uma palavra em 5.881 lugares levou 2,95 segundos no StackEdit e 0,41 no Zettlr. Desfazer essa alteração levou 2,07 segundos e 0,36 segundo, respectivamente. O tempo do StackEdit inclui a atualização da pré-visualização formatada ao lado do texto."
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "Cronometramos o StackEdit contra o Zettlr em um Mac. O Typora não participou deste teste."
+      "h": "431cf2d0bd13",
+      "t": "A nota de velocidade do StackEdit o compara com o Zettlr em um Mac. O Typora não fazia parte deste teste."
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

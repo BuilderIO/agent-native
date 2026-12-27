@@ -329,8 +329,8 @@
       "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid. Avid hat nichts mit diesem Ratgeber zu tun."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux, verglichen mit 13.47 Sekunden in Frescobaldi. Wir haben Sibelius First separat auf einem Mac mit einer deutlich längeren Partitur gemessen."
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio transponierte 240 Takte in 0,33 Sekunden unter Linux, gegenüber 13,47 Sekunden in Frescobaldi. Der Mac-Vergleich mit Sibelius First verwendet eine viel längere Partitur, die Zeiten sind also nicht direkt vergleichbar."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**Sie vermissen reibungslosere Noteneingabe.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux, verglichen mit 13.47 Sekunden in Frescobaldi. Wir haben Sibelius First separat auf einem Mac mit einer deutlich längeren Partitur gemessen."
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio transponierte 240 Takte in 0,33 Sekunden unter Linux, gegenüber 13,47 Sekunden in Frescobaldi. Der Mac-Vergleich mit Sibelius First verwendet eine viel längere Partitur, die Zeiten sind also nicht direkt vergleichbar."
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -629,8 +629,8 @@
       "t": "Die vierstimmige Streichquartett-Partitur in G in MuseScore Studio. Der blaue Wiedergabekopf läuft über die Takte und kehrt dann zum Anfang zurück."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "Wir haben das kostenlose Sibelius First auf einem Mac gemessen. MuseScore Studio behält seine Note aus dem separaten Linux-Test."
+      "h": "45ceb3d59c63",
+      "t": "Die Sibelius-Note deckt die kostenlose Mac-Edition Sibelius First ab. MuseScore Studio behält seine Note aus dem separaten Linux-Test."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

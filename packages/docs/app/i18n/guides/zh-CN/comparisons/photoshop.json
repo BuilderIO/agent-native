@@ -669,8 +669,8 @@
       "t": "2026 年 12 月 26 日，我们在一台配备 NVIDIA L4 的 Linux 电脑上，通过 Chromium 156.0.8078.159 运行了 GIMP 3.2.2 和网页版 PhotoCraft 0.24.6。PNG、PSD 预览图和三个栅格图层中的每个像素都完全一致。每款应用各练习两轮后，我们在三轮测试中交替决定哪款应用先运行，并取每项任务的中间时间。打开过程的计时从点击 Open 按钮开始，到最后一次重绘结束，包括 PhotoCraft 的内存提示。每次导出的计时从发出命令开始，到文件最后一次更改结束，包括对话框。GIMP 报告称，其 Glycin 图像加载器在导出时未使用自身沙箱运行。这可能为 GIMP 节省了一些时间。两款应用均离线运行。"
     },
     "cmp:photoshop:add[0].gn[GIMP]": {
-      "h": "dabc93224daa",
-      "t": "我们在 Linux 上对 GIMP 和 PhotoCraft 网页版进行了计时测试。Photoshop 没有参与本次测试。"
+      "h": "42243116a031",
+      "t": "GIMP 在 Linux 上的结果是将它与 PhotoCraft 的网页版进行比较。Photoshop 未包含在此次测试中。"
     },
     "cmp:photoshop:qa[0][0]": {
       "h": "3000c23fa363",

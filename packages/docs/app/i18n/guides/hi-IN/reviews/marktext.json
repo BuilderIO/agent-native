@@ -281,8 +281,8 @@
       "t": "क्या मैं Mac पर MarkText खोल सकता हूँ?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkText का Mac वर्शन उपलब्ध है, लेकिन उसके डाउनलोड पर हस्ताक्षर नहीं हैं और Mac की जाँच में यह नामंज़ूर हुआ। हमने इसे Linux पर जाँचा।"
+      "h": "fb223d4d8dac",
+      "t": "हमारे Mac ने unsigned download को ब्लॉक कर दिया। हम Linux पर MarkText इस्तेमाल कर सके और Mac पर source से बनाए गए संस्करण के साथ PDF export कर सके।"
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",

@@ -541,8 +541,8 @@
       "t": "يشمل وقت TinyPNG رفع الصورة وتنزيل النتيجة."
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "625ebde55480",
-      "t": "اخترنا OxiPNG وWebP بعد فتح الملف في Squoosh. اختبرنا squoosh.app. ويقوم Get بتثبيت نسخة معدلة."
+      "h": "824f72f05f41",
+      "t": "تشمل أوقات squoosh.app اختيار OxiPNG و WebP بعد فتح الملف. يثبت Get نسخة معدلة."
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
       "h": "9a8398a111a7",

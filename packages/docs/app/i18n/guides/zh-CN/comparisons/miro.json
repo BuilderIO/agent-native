@@ -697,8 +697,8 @@
       "t": "Miro 各套餐的全部内容"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 Miro。"
+      "h": "1e4a239a59aa",
+      "t": "Linux 结果将 Graphviz Online 与 Mermaid Live Editor 进行比较。Miro 未包含在此次测试中。"
     }
   }
 }

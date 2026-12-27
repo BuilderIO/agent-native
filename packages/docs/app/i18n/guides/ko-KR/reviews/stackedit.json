@@ -365,8 +365,8 @@
       "t": "Zettlr에서 프로젝트 설정하는 방법"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "Mac에서 StackEdit와 Zettlr의 속도를 비교 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+      "h": "431cf2d0bd13",
+      "t": "StackEdit의 속도 등급은 Mac에서 Zettlr과의 비교입니다. Typora는 이 테스트에 포함되지 않았습니다."
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**Zettlr가 세 가지 편집 작업을 모두 더 빨리 마쳤습니다.** 문서 붙여넣기는 StackEdit에서 1.53초, Zettlr에서 0.23초가 걸렸습니다. 5,881곳의 단어를 바꾸는 데는 StackEdit에서 2.95초, Zettlr에서 0.41초가 걸렸습니다. 그 변경을 실행 취소하는 데는 각각 2.07초와 0.36초가 걸렸습니다. StackEdit의 시간에는 텍스트 옆의 서식이 적용된 미리 보기를 업데이트하는 시간이 포함됩니다."
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "Mac에서 StackEdit와 Zettlr의 속도를 비교 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+      "h": "431cf2d0bd13",
+      "t": "StackEdit의 속도 등급은 Mac에서 Zettlr과의 비교입니다. Typora는 이 테스트에 포함되지 않았습니다."
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

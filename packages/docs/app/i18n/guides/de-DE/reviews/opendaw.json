@@ -405,8 +405,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei demselben Song mussten wir in openDAW warten. Alle Noten zu verschieben dauerte mehrere Sekunden, das Audio zu speichern fast eine halbe Minute. Rechnen Sie bei einem großen Arrangement also mit Pausen. Kleinere Songs könnten schneller sein, wir haben das aber nicht gemessen.\n\nWir haben die openDAW-Website gemessen, nicht die Edition Get. Ableton Live haben wir nicht gemessen."
+      "h": "3206895d621f",
+      "t": "**Helio bleibt selbst bei einem sehr dichten Song schnell.** Das Öffnen der Noten, das Transponieren aller Noten in eine neue Tonart und das Speichern der fertigen Audiodatei dauerten jeweils unter einer Sekunde.\n\nopenDAW ließ uns bei demselben Song warten. Das Verschieben jeder Note dauerte mehrere Sekunden und das Speichern des Audios dauerte fast eine halbe Minute, rechnen Sie also mit Pausen in einem großen Arrangement. Kleinere Songs können sich schneller anfühlen, aber wir haben keinen davon gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Get installiert eine andere Edition. Die Mac-Ergebnisse von Ableton Live decken 16 Audiospuren ab und zeigen daher nicht, wie es diesen MIDI-Song verarbeitet."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",

@@ -381,8 +381,8 @@
       "t": "सशुल्क Ultimate संस्करण। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया, जबकि Frescobaldi में 13.47 seconds लगे। हमने Sibelius First को अलग से Mac पर, बहुत लंबे score के साथ समय मापा।"
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio ने Linux पर 240 bars का transpose 0.33 सेकंड में किया, जबकि Frescobaldi में 13.47 सेकंड लगे। Sibelius First के साथ Mac तुलना में बहुत लंबा score इस्तेमाल किया गया है, इसलिए समय सीधे तुलनीय नहीं हैं।"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
