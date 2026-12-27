@@ -51,7 +51,7 @@ export const notionAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Which Notion export should I choose?",
-          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but pages lose headings and bullet lists with it.",
+          a: "**Choose Markdown and CSV for AppFlowy on your computer.** Unzip the export and import each file separately.\n\nAFFiNE recommends HTML, but pages can lose headings and bullet lists with it.",
           sources: [
             [
               "Notion’s help page",
@@ -121,8 +121,8 @@ export const notionAlternatives: AlternativesGuide = {
           "**You can link tables and write formulas.** AppFlowy’s release notes list both, though you’ll need to rebuild formulas after importing a CSV.",
         ],
         bad: [
-          "**Check each page if you move back to Notion.** Your edits return, but headings, quotes and tables turn into plain text with visible formatting marks.",
-          "**Check your deadlines.** Every date in our sample CSV files appeared a day early on US Pacific time, so compare a few against your original table before moving the rest.",
+          "**Pages lost their formatting on the way back to Notion.** All 12 of our pages kept their edits, but headings, quotes and tables turned into plain text with visible formatting marks.",
+          "**Imported CSV dates can shift a day early.** Every date in our CSV files landed a day early on US Pacific time.",
           "**A whole workspace takes a cloud account.** AppFlowy uses its cloud to import a full Notion workspace; without an account, you import individual Markdown and CSV files.",
           "**Adding teammates can cost more.** AppFlowy’s free cloud plan is for one person, and Pro costs $12 per person a month billed yearly, versus $10 for Notion Plus.",
         ],
@@ -145,7 +145,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AppFlowy import my whole Notion workspace?",
-            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account you import files one by one, and pictures beside pages need full paths.",
+            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account you import files one by one, and pictures beside Markdown pages may need full paths.",
             sources: [
               [
                 "AppFlowy’s guide",
@@ -195,13 +195,13 @@ export const notionAlternatives: AlternativesGuide = {
         bad: [
           "**Expect to reformat pages in both apps.** AFFiNE’s experimental Notion import turned headings, bullet lists and quotes into plain text, and none of our 22 pages looked right back in Notion.",
           "**Its tables are simpler than Notion’s.** AFFiNE leaves out formulas and links between tables.",
-          "**Keep a separate copy of important pages.** Clearing your browser’s data can erase work saved only there.",
-          "**Check who can edit your pages.** Page-level permissions in AFFiNE’s cloud require Pro.",
+          "**Work saved only in the browser is erased when you clear browser data.** Keep a separate copy of important pages.",
+          "**Page-level permissions in AFFiNE’s cloud require Pro.**",
         ],
         questions: [
           {
             q: "Can AFFiNE import my Notion databases?",
-            a: "**Keep your databases in Notion until you’ve checked the copy.** AFFiNE recommends HTML, but its experimental import loses databases even though the exported file contains the tables.",
+            a: "**AFFiNE’s experimental HTML import dropped all three of our Notion databases**, even though the exported file contained the tables.",
             sources: [
               [
                 "AFFiNE’s guide",
@@ -260,7 +260,7 @@ export const notionAlternatives: AlternativesGuide = {
               text: "Text opened, layout and databases lost",
             },
             { status: "missing", text: "0 of 22 pages looked right" },
-            "**Databases are missing on pages that have one**, even though the tables are in the imported file. AFFiNE marks its Notion import as experimental.",
+            "**Databases can go missing on import** (all three of our pages with one lost theirs, even though the tables were in the file). AFFiNE marks its Notion import as experimental.",
           ],
         },
       ],

@@ -58,7 +58,7 @@ export const brave: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your Google Account won’t carry your passwords and tabs into Brave, so plan for that before you switch.",
+        "Your Google Account won’t carry your passwords and tabs into Brave.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -99,7 +99,7 @@ export const brave: AppGuide = {
     },
   },
   takeaway:
-    "**Try Brave if you like Chrome’s layout and want fewer ads.** Keep Chrome installed while you check your sign-ins and the sites you use at work.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
+    "**Try Brave if you like Chrome’s layout and want fewer ads.** Passwords don’t move from Chrome to Brave, so keep Chrome for sign-ins at first.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
   feedback:
     "This review compares Brave with Google Chrome. The Arc guide uses a different checklist.",
   original: "google-chrome",
@@ -298,7 +298,7 @@ export const brave: AppGuide = {
     ],
     [
       "Will my Chrome extensions work?",
-      "**You can install extensions from the Chrome Web Store, Brave says.** We didn’t test individual extensions. Check the ones you use for work, especially your password manager.",
+      "**Brave installs extensions from the Chrome Web Store.** Individual extensions weren’t tested, so a password manager may not work there.",
       "Brave’s comparison with Chrome",
       "https://brave.com/compare/chrome-vs-brave/",
     ],
