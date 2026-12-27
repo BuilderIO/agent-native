@@ -9,8 +9,8 @@
       "t": "MarkText では Typora のように完成したページとして表示できます。Linux では、MarkText で見出しを変更したところ、触れていない表のテキストが失われました。\n\nZettlr ではテキストがそのまま保たれ、引用や章立てのツールも使えます。ただし、Zettlr では一部の表がコードのように表示されました。"
     },
     "alt:typora:orig.intro": {
-      "h": "7ad6c9caae52",
-      "t": "Typora は有料の Markdown エディタで、入力する様子で文章が完成形を取ります。"
+      "h": "f52418527263",
+      "t": "Typoraは有料のMarkdownエディターで、**書き進めながら文章が完成形になっていきます**。"
     },
     "alt:typora:orig.slides[0].alt": {
       "h": "4a71db8827be",

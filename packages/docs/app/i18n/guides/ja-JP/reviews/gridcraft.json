@@ -9,8 +9,8 @@
       "t": "2026年12月レビュー · GridCraft 0.20.0 · Microsoft Excel for Mac と比較"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft は、Excel とよく似た操作ができる無料の表計算エディターです。売上レポートを共有するなら、**Excel に戻したときも合計値と書式が保たれている必要があります**。"
+      "h": "8b133ce783fa",
+      "t": "同僚がExcelで売上レポートを開いても、**合計値や書式はそのまま保たれるでしょうか**？"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -65,8 +65,8 @@
       "t": "GridCraft は、Excel に似たレイアウトで XLSX ファイルを扱える無料のオープンソース表計算ソフトです。マクロ、Power Query、共有ブックでは Excel と違いがあります。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft は、Excel とよく似た操作ができる無料の表計算エディターです。売上レポートを共有するなら、**Excel に戻したときも合計値と書式が保たれている必要があります**。"
+      "h": "8b133ce783fa",
+      "t": "同僚がExcelで売上レポートを開いても、**合計値や書式はそのまま保たれるでしょうか**？"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",

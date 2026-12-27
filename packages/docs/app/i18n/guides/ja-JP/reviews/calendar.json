@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar は、Google Calendar と連携する無料アプリです。どんな人に向いているか、どの情報にアクセスして保存するか、Google Calendar だけで十分な場合についてご紹介します。"
     },
     "rev:calendar:v.intro": {
-      "h": "cbe9e0d73eac",
-      "t": "私たちが開発しているAgent-Native Calendarは、お使いのGoogle Calendarと連携し、Focus Blocksなどのツールを追加します。Googleにはすでに無料の予約ページがあります。**2つ目のカレンダーアプリを開く価値があるのはどんなときでしょうか？**"
+      "h": "ecf142ba6cda",
+      "t": "Googleには無料の予約ページとスマートフォンアプリがあるので、**もう1つカレンダーを開く価値はどこにあるでしょうか**？私たちが提供するAgent-Native Calendarは無料のアルファ版で、予約に便利な機能や、Focus Blocksなどの任意のModを追加できます。"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
