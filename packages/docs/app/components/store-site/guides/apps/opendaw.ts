@@ -211,6 +211,7 @@ export const opendaw: AppGuide = {
     },
   ],
   notes: {
+    "cut-clips": "Both let you split, trim and move audio on the timeline.",
     loops: "Both start and stop groups of clips while the song plays.",
     "midi-keyboard": "openDAW can record a MIDI keyboard only on its website.",
     warping:
