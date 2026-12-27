@@ -1,8 +1,11 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 const note =
   "We compared only NoteCraft and AFFiNE on one made-up note of about 176,000 words. Shorter notes may feel much closer. NoteCraft saved the whole note, but its plain-text copy left out all 1,332 words in the tables. We timed HTML export instead.";
+
+const summary =
+  "**NoteCraft opened the note in about a quarter of a second. AFFiNE took 17.5 seconds.** Both apps found the word in the last line and exported every word, including the tables. " +
+  note;
 
 export const onenoteTrial: Trial = {
   fullGroup: true,
@@ -11,9 +14,7 @@ export const onenoteTrial: Trial = {
     NoteCraft: note,
     AFFiNE: note,
   },
-  summary:
-    "**NoteCraft opened the note in about a quarter of a second. AFFiNE took 17.5 seconds.** Both apps found the word in the last line and exported every word, including the tables. " +
-    note,
+  summary,
   method:
     "We timed the standalone Mac apps, NoteCraft 0.0.42 and AFFiNE 0.27.4, on December 26, 2026. We used the same Mac mini (M4, 16 GB, macOS 26.6.2) offline. We imported the note before timing. We alternated which app went first and took the middle time of three rounds for each job. We repeated one round because background activity differed too much.\n\nWe clicked the saved note and waited for the first screen of text. Then we entered “marigold” in the note’s Find box and waited for the only match to appear in the last sentence. We counted the first correct picture that stayed still for 0.2 seconds, excluding that wait. Our timer can miss a slight fade. Allowing another 57 milliseconds for it didn’t change either grade. For HTML export we included the time to prepare the file and write it to disk. We excluded the time we spent choosing a folder and confirming.\n\nAFFiNE 0.27.4 crashed when we quit it after timing. We checked the last HTML file again after the crash. All 176,271 words and all 32 tables were there.",
   source:
