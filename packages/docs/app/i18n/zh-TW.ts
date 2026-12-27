@@ -642,6 +642,15 @@ const messages = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "在執行 macOS 15 或更高版本的 Apple silicon Mac 上口述訊息或草稿。Hex 會在首次啟動時自動下載語音模型，然後離線轉錄。\n\n示範顯示 Linux 上的 Hex。",
+        features: {
+          "0": "將口述文字貼到游標處",
+          "1": "刪除填充詞",
+          "2": "將名稱加入你的詞彙表",
+        },
+      },
       opendesign: {
         overview: "在本機版 OpenDesign 中檢閱原型，針對個別元素提出問題。",
         features: {
@@ -1214,6 +1223,7 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      hex: "使用 Hex 將語音離線轉換為文字。",
       opendesign: "在原型的特定部分標註意見。",
       pireel: "修剪片段、加上字幕並匯出 MP4。",
       presenton: "手動草擬投影片，或使用你選擇的 AI 模型。",

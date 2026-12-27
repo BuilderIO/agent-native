@@ -699,6 +699,15 @@ const frFR = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dictez un message ou un brouillon sur un Apple silicon Mac sous macOS 15 ou version ultérieure. Hex télécharge automatiquement les modèles vocaux au premier lancement, puis transcrit hors ligne.\n\nLa démo montre Hex sous Linux.",
+        features: {
+          "0": "Collez le texte dicté au curseur",
+          "1": "Supprimez les mots parasites",
+          "2": "Ajoutez des noms à votre vocabulaire",
+        },
+      },
       opendesign: {
         overview:
           "Examinez un prototype dans une version locale d’OpenDesign et posez des questions sur chaque élément.",
@@ -1350,6 +1359,7 @@ const frFR = {
     scrollMod: "Saisissez plus facilement les barres de défilement.",
     craftTagline: "Alternative open source à {{product}}",
     summaries: {
+      hex: "Transforme la parole en texte hors ligne avec Hex.",
       opendesign:
         "Épinglez vos commentaires sur des éléments précis d’un prototype.",
       pireel: "Coupez des clips, ajoutez des sous-titres et exportez un MP4.",
