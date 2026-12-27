@@ -380,3 +380,12 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   expect(compatibility()).toBe("—Not graded");
   expect(compatibility("Lapce defines this format.")).toBe("Not graded");
 });
+
+it("shows the dictation comparison separately from Wispr Flow", async () => {
+  const { html } = await comparisonPage("wispr-flow", "en-us");
+  expect(html).toContain("Time from stopping dictation to seeing the text");
+  expect(html).toContain("overlooking theoking the water");
+  expect(html).toContain("46.6");
+  expect(html).toContain("24.6");
+  expect(html).not.toContain('id="score-wispr-flow"');
+});
