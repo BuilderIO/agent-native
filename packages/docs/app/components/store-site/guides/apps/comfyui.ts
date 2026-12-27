@@ -117,7 +117,9 @@ export const comfyui: AppGuide = {
     ],
   ],
   credits: [
-    { text: "ComfyUI pictures: no AI model used." },
+    {
+      text: "ComfyUI pictures: the butterfly steps resize a real photo with no AI model, and the desert bus was repainted locally with SD 1.5 inpainting in ComfyUI.",
+    },
     { text: "Midjourney pictures: made with an older version." },
   ],
   original: "midjourney",
@@ -222,8 +224,39 @@ export const comfyui: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Before",
+              detail: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-masked-before.webp?v=6aaff005a1",
+              alt: "Original desert photo of a rusted bus in front of a mountain under a clear sky, before editing",
+              width: 1280,
+              height: 800,
+            },
+            {
+              label: "After",
+              detail: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-masked-after.webp?v=1f204b97fe",
+              alt: "The same desert photo after ComfyUI inpainting repainted only the masked bus as an intact rust-red bus, with the sky, mountain and desert unchanged",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-ui-workflow.webp?v=2791397990",
+              alt: "Live ComfyUI canvas showing all eight wired boxes of the masked bus inpainting workflow, from loading the photo and checkpoint through the sampler to the saved result preview",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
           text: [
-            "Users also load style files called LoRAs to keep a consistent look across a comic, or restore old film photos before finishing them in Photoshop or Lightroom. We haven’t tested inpainting or reference control ourselves.",
+            "Users also load style files called LoRAs to keep a consistent look across a comic, or restore old film photos before finishing them in Photoshop or Lightroom. We tested inpainting locally by painting over a bus in a desert photo and running SD 1.5 inpainting in ComfyUI, which repainted the masked bus as an intact rust-red bus while the sky, mountain and desert stayed unchanged. We have not tested reference control ourselves.",
           ],
         },
       ],

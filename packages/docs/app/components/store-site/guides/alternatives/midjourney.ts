@@ -9,7 +9,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     works.icebear,
     { text: "Midjourney pictures: made with an older version." },
     {
-      text: "ComfyUI pictures: a real photo resized and a saved picture reopened, no AI model used.",
+      text: "ComfyUI pictures: a real photo resized and a saved picture reopened with no AI model, plus a desert bus repainted locally with SD 1.5 inpainting.",
     },
   ],
   lead: "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?",
