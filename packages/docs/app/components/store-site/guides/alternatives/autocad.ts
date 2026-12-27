@@ -68,7 +68,7 @@ export const autocadAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I send a DWG with the drawings it links to?",
-          a: "**Use eTransmit.** Autodesk says it collects the drawing and its dependencies in a package. Check the file list for the survey and other references your recipient needs.",
+          a: "**eTransmit packages the drawing with its dependencies**, including linked references.",
           sources: [
             [
               "Autodesk on drawing packages",
@@ -95,7 +95,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "CADCraft suits **standalone DXF plans**. You’ll recognize the command line below the drawing and the Properties panel on the right.",
       good: "**Show a plan at scale.** CADCraft’s guide shows how to put a scaled view of a drawing on a sheet.",
-      bad: "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave either, so an unsaved tab is lost work.",
+      bad: "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
       slides: [
         {
           src: "/store-preview/guides/cadcraft/twin-vent.png",
@@ -119,8 +119,8 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Fill a panel without covering the holes.** The pattern on our panel printed in black and stayed editable in the saved DXF.",
         ],
         bad: [
-          "**The Agent-Native version can’t open DWG.** Ask for a DXF instead. The web app has no autosave, so save often.",
-          "**Ask for a self-contained drawing.** CADCraft documents linked drawings only for its desktop app. The web app rejects a DWG attachment in favour of DXF, and a linked DXF opens in a separate tab instead.",
+          "**The version you get here needs DXF for AutoCAD drawings.** It can’t open DWGs and has no autosave, so closing the tab can lose unsaved work.",
+          "**Linked drawings need the desktop app.** The web app rejected a DWG attachment and opened a linked DXF in a separate tab instead of showing it in the plan.",
           "**Keep a copy of your plot settings.** CADCraft says it can’t read AutoCAD’s binary CTB or STB files, which control how lines look on paper.",
         ],
         quotes: [
@@ -170,7 +170,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my AutoLISP routines run in CADCraft?",
-            a: "**Check which commands your routines use.** CADCraft’s roadmap lists Visual LISP, custom dialogs written in DCL and reactors as unfinished. Try the routines your office depends on before switching.",
+            a: "**Some AutoLISP routines may need changes.** CADCraft’s roadmap lists Visual LISP, custom dialogs written in DCL and reactors as unfinished.",
             sources: [
               [
                 "CADCraft’s roadmap",
@@ -180,7 +180,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Does CADCraft back up a DWG before replacing it?",
-            a: "**Yes, for a desktop quick save.** CADCraft’s notes say QSAVE asks before replacing a DWG and keeps the old file as a .bak copy. Keep your own original too.",
+            a: "**Yes, for a desktop quick save.** CADCraft’s notes say QSAVE asks before replacing a DWG and keeps the old file as a .bak copy.",
             sources: [
               [
                 "CADCraft’s save warning",
@@ -195,7 +195,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "LibreCAD is a free 2D drafting app for **plans you can exchange as DXF**.",
       good: "**Use DXF to work with individual layers.** Our house plan kept its separate glazing layer.",
-      bad: "**Ask for a DXF before you start.** LibreCAD’s basic DWG importer couldn’t open any of our five files.",
+      bad: "**None of our five DWGs opened** in LibreCAD’s basic importer, including both older R14 drawings.",
       slides: [
         {
           src: "/store-preview/guides/librecad-review/house.webp",
@@ -218,8 +218,8 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Edit a symbol once to update every copy.** All three copies of our plant symbol kept the new ring in the saved drawing.",
         ],
         bad: [
-          "**Ask for a DXF before you start.** LibreCAD’s basic DWG importer couldn’t open any of our five files.",
-          "**Keep a PDF of each sheet.** Saving in LibreCAD replaced both named sheets in our drawing with one empty layout.",
+          "**None of our five DWGs opened** in LibreCAD’s basic importer, including both older R14 drawings.",
+          "**Both named sheets disappeared.** LibreCAD kept the floor plan but replaced the sheets with one empty layout.",
         ],
         quotes: [
           {
@@ -254,7 +254,7 @@ export const autocadAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I use a DWG that LibreCAD won’t open?",
-            a: "**Try a DXF copy.** LibreCAD’s FAQ recommends converting the drawing if import fails. Ask the sender for DXF 2000 if you also work with QCAD Community.",
+            a: "**LibreCAD recommends converting the drawing if import fails.** DXF 2000 is also the format QCAD Community could save.",
             sources: [
               [
                 "LibreCAD’s file advice",
@@ -275,7 +275,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I print to scale from LibreCAD?",
-            a: "**Yes, to a PDF.** Set the drawing units first, choose a scale such as 1:50 in print preview, then export. Measure a known length on the printout to check the scale.",
+            a: "**Yes, to a PDF.** With the drawing units set correctly, our 1:50 PDF was accurate to the nearest millimeter.\n\nWe didn’t measure a paper print.",
             sources: [
               [
                 "LibreCAD’s common questions",
@@ -290,7 +290,7 @@ export const autocadAlternatives: AlternativesGuide = {
       intro:
         "QCAD Community suits **keyboard-driven 2D drafting** if you can deliver a DXF 2000 file.",
       good: "**Protect a layer while you draw.** Lock the glass layer and you can’t select it by mistake. You can also hide it and bring it back.",
-      bad: "**Save a DXF copy before your trial ends.** DWG support ends with the Professional trial.",
+      bad: "**DWG import requires QCAD Professional.** Our R14 drawings wouldn’t open in Community.",
       slides: [
         {
           src: "/store-preview/guides/qcad-review/01-plan.webp",
@@ -316,8 +316,8 @@ export const autocadAlternatives: AlternativesGuide = {
           "**Start tools with two letters.** Use Trim to shorten a line because TR starts a rectangular selection in QCAD.",
         ],
         bad: [
-          "**Save a DXF copy before your trial ends.** DWG support ends with the Professional trial.",
-          "**Keep a PDF of each sheet.** Both sheets in our saved DXF lost their plan images. Sheet viewports and linked drawings require QCAD Professional.",
+          "**DWG import disappears when the Professional trial ends.** None of our three R14 drawings opened in Community.",
+          "**Both sheets in our saved DXF lost their plan images.** Sheet viewports and linked drawings require QCAD Professional.",
         ],
         quotes: [
           {
@@ -338,7 +338,7 @@ export const autocadAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will files from the QCAD trial open in Community?",
-            a: "**The trial includes Professional’s DWG importer.** QCAD Community leaves it out. Community opened some DXF 2018 files but could save only DXF 2000 (R15). Keep the original if you need a newer format.",
+            a: "**The Professional trial includes a DWG importer.** Community leaves it out.\n\nCommunity opened some DXF 2018 files but could save only DXF 2000 (R15).",
             sources: [
               ["QCAD’s editions", "https://qcad.org/en/features/"],
               ["QCAD downloads", "https://www.qcad.org/en/download"],
@@ -351,7 +351,7 @@ export const autocadAlternatives: AlternativesGuide = {
           },
           {
             q: "Should I choose QCAD Community or LibreCAD for DWG files?",
-            a: "**Ask for a DXF instead.** Neither LibreCAD nor QCAD Community opened our DWGs. If someone needs a DWG back, you’ll need another app, such as AutoCAD.",
+            a: "**Neither LibreCAD nor QCAD Community opened our DWGs.** Returning a DWG requires another app, such as AutoCAD.",
             sources: [
               [
                 "LibreCAD’s FAQ",
@@ -384,7 +384,7 @@ export const autocadAlternatives: AlternativesGuide = {
     heading: "Can I send the drawing back to someone using AutoCAD?",
     table: {
       takeaway:
-        "Agree a return format first, and send a PDF of each sheet with the DXF.",
+        "**An edited DXF can look right and still lose data.** None of the three free apps returned all the drawing details intact across our set.",
       columns: ["DWG file", "DXF drawing", "What to expect"],
       rows: [
         {
@@ -395,7 +395,7 @@ export const autocadAlternatives: AlternativesGuide = {
               text: "Desktop app documented; web edition needs DXF",
             },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "**Check the lines around drill notes.** Two came back short in one drawing, and AutoCAD couldn’t open one saved copy.",
+            "**AutoCAD couldn’t open one saved copy.** CADCraft cut two lines short under the drill notes in one drawing and added an empty layer to 17 of 18 copies.",
           ],
         },
         {
@@ -403,7 +403,7 @@ export const autocadAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "None of our DWGs opened on Linux" },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "**Check the units and page tabs.** Three drawings that looked right changed units, four lost page tabs and AutoCAD couldn’t open one copy.",
+            "**Three drawings that looked right changed units**, and four copies lost page tabs. All 18 copies gained unused line types, and AutoCAD couldn’t open one.",
           ],
         },
         {
@@ -411,14 +411,14 @@ export const autocadAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "None of our DWGs opened on Linux" },
             { status: "partial", text: "Opened 18 of 20 drawings" },
-            "**Check the page tabs and line types.** QCAD added empty tabs and unused line types, and AutoCAD couldn’t open one saved copy.",
+            "**AutoCAD couldn’t open one saved copy.** QCAD added an empty page tab to 14 of 18 copies and unused line types to 17.",
           ],
         },
       ],
       caption:
         "All three apps started with the same 20 public drawings. A drawing can look right in AutoCAD even when its units or layers have changed.",
     },
-    body: "**Keep the original DWG.** If your client accepts DXF, send a copy with one change. Ask them to edit it in AutoCAD, switch layouts and check linked drawings.\n\nThe CADCraft app you get here needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.",
+    body: "**CADCraft needs DXF here.** Its makers warn that the separate desktop app can lose objects when saving a DWG.\n\nOne user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once.",
     evidence: {
       label: "Read the CADCraft layout report",
       href: "https://github.com/storytold/cadcraft/issues/3451",

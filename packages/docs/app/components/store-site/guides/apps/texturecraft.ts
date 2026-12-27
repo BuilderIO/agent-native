@@ -23,9 +23,9 @@ export const texturecraft: AppGuide = {
       "**Try it in a browser first.** That’s the edition Get installs, and the separate desktop apps are free too.",
     ],
     bad: [
-      "**Check that it starts on your PC.** A Windows user reported crashes at startup in earlier releases, before the makers disabled a memory check they suspected.",
+      "**Earlier Windows releases hit startup crashes.** A Windows user reported crashes at launch before the makers disabled a memory check they suspected.",
       "**Keep Painter for your material library.** We found no documented way to import Adobe’s adjustable SBSAR materials.",
-      "**Its own project files may change.** TextureCraft's makers call it an alpha and haven't settled the format. Export your finished textures as well as saving the project.",
+      "**Its own project files may change.** TextureCraft’s makers call it an alpha and haven’t settled the format, so saved projects aren’t guaranteed to stay readable.",
     ],
   },
   window: {
@@ -133,7 +133,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nMarks painted on the flat texture carry through to exported color and roughness maps. TextureCraft also supports painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      body: "**Good for placing marks on the flat texture, though we haven’t tested a pen tablet.** You can paint on the flat texture and see where the stroke lands on the model.\n\nA mark we painted on the flat texture carried through to exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",
@@ -174,7 +174,7 @@ export const texturecraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Try TextureCraft on a new prop** if you want to paint and mask materials for free. It’s still in alpha, so pick something you can redo.\n\nUse a model the size you normally work on, reopen the saved project and check an export in your target app.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
+    "**TextureCraft fits new props** when you want familiar layers and masks for free. It’s still in alpha and its project format may change, so finished textures are safer than relying on saved projects alone.\n\n**Stay with Painter** if your team exchanges SPP files, adjusts SBSAR materials or relies on OpenColorIO. A folder of exported images can’t give you those editing controls.",
   feedback: "We checked the same 16 features for Painter and TextureCraft.",
   method: [
     [
@@ -281,7 +281,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "Will I lose my work if TextureCraft crashes?",
-      "**Save copies as you work.** The recovery choices described in the 0.7.4 release notes are newer than the edition Get installs, and we haven’t tested them.",
+      "**Crash recovery isn’t verified here.** The recovery options described in the 0.7.4 release notes are newer than the edition Get installs, and we haven’t tested them.",
       "TextureCraft 0.7.4 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.4",
     ],
@@ -299,7 +299,7 @@ export const texturecraft: AppGuide = {
     ],
     [
       "How big do TextureCraft projects get?",
-      "**Allow room for project files as well as exported images.** One user reported a project with four large texture tiles and a couple of layers exceeding 1 GB in TextureCraft 0.3. We haven’t measured project sizes in the current version.",
+      "**Project files can exceed 1 GB.** One user reported a project with four large texture tiles and a couple of layers exceeding 1 GB in TextureCraft 0.3, and we haven’t measured project sizes in the current version.",
       "The report about file size",
       "https://github.com/storytold/texturecraft/issues/200",
     ],
