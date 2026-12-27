@@ -695,6 +695,15 @@ const ptBR = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dicte uma mensagem ou um rascunho em um Apple silicon Mac com macOS 15 ou posterior. O Hex baixa automaticamente os modelos de fala na primeira abertura e depois transcreve offline.\n\nA demonstração mostra o Hex no Linux.",
+        features: {
+          "0": "Cole o texto ditado no cursor",
+          "1": "Remova palavras de preenchimento",
+          "2": "Adicione nomes ao seu vocabulário",
+        },
+      },
       opendesign: {
         overview:
           "Revise um protótipo em uma versão local do OpenDesign e faça perguntas sobre cada elemento.",
@@ -1339,6 +1348,7 @@ const ptBR = {
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     craftTagline: "Alternativa de código aberto ao {{product}}",
     summaries: {
+      hex: "Transforme fala em texto offline com o Hex.",
       opendesign: "Fixe comentários em partes específicas de um protótipo.",
       pireel: "Apare clipes, adicione legendas e exporte um MP4.",
       presenton:

@@ -642,6 +642,15 @@ const zhCN = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "在运行 macOS 15 或更高版本的 Apple silicon Mac 上通过口述输入消息或草稿。Hex 会在首次启动时自动下载语音模型，然后离线转录。\n\n演示展示了 Linux 上的 Hex。",
+        features: {
+          "0": "将口述文本粘贴到光标处",
+          "1": "删除填充词",
+          "2": "将名称添加到你的词汇表",
+        },
+      },
       opendesign: {
         overview: "在本地版 OpenDesign 中审阅原型，针对具体元素提问。",
         features: {
@@ -1201,6 +1210,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      hex: "使用 Hex 将语音离线转换为文本。",
       opendesign: "在原型的具体部分标注反馈。",
       pireel: "修剪片段、添加字幕并导出 MP4。",
       presenton: "手动起草幻灯片，或使用你选择的 AI 模型。",
