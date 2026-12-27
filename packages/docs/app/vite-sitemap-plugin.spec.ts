@@ -285,6 +285,14 @@ describe("docs agent web generation", () => {
     expect(excel).toContain("LibreOffice Calc 24.2.7 earned an A");
     for (const app of ["GenOffice Sheets", "LibreOffice Calc"])
       expect(excel).toContain("- Find all 120 matches · " + app + " · ");
+    // oracle-change: ONLYOFFICE has separate PDF timings outside the Acrobat test.
+    const acrobat = pages.find(
+      ({ path }) => path === "/apps/alternatives/acrobat/",
+    )?.markdown;
+    expect(acrobat).toContain("ONLYOFFICE earned a C and PdfCraft an A");
+    expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
+    for (const app of ["ONLYOFFICE Document Editor", "PdfCraft"])
+      expect(acrobat).toContain("- Jump to eight pages · " + app + " · ");
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",
     )?.markdown;

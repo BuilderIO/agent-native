@@ -592,6 +592,15 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE 
     rows.find((row) => row.app === app)?.performance;
   expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
   expect(speed("ONLYOFFICE Document Editor")).toBeNull();
+  const separate = fieldwork?.additionalTrials?.at(0);
+  assert(separate?.apart);
+  const [office, pdfcraft] = speedRatios(
+    separate.runs.map(({ app }) => app),
+    separate,
+  );
+  assert(office && pdfcraft);
+  expect(100 / office).toBeCloseTo(70.047861, 5);
+  expect(100 / pdfcraft).toBe(100);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);

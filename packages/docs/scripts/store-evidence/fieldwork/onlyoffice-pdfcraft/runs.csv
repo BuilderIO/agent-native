@@ -1,0 +1,19 @@
+app,task,round,ms
+ONLYOFFICE Document Editor,Open a 600-page PDF,1,2419.238250
+ONLYOFFICE Document Editor,Open a 600-page PDF,2,2378.718292
+ONLYOFFICE Document Editor,Open a 600-page PDF,3,2392.763417
+ONLYOFFICE Document Editor,Jump to eight pages,1,660.551417
+ONLYOFFICE Document Editor,Jump to eight pages,2,694.991333
+ONLYOFFICE Document Editor,Jump to eight pages,3,690.346083
+ONLYOFFICE Document Editor,Delete page 444 and save a new PDF,1,4562.429167
+ONLYOFFICE Document Editor,Delete page 444 and save a new PDF,2,4587.606708
+ONLYOFFICE Document Editor,Delete page 444 and save a new PDF,3,4594.705792
+PdfCraft,Open a 600-page PDF,1,1724.843792
+PdfCraft,Open a 600-page PDF,2,1703.965042
+PdfCraft,Open a 600-page PDF,3,1699.413917
+PdfCraft,Jump to eight pages,1,1247.206083
+PdfCraft,Jump to eight pages,2,1202.618042
+PdfCraft,Jump to eight pages,3,1275.297042
+PdfCraft,Delete page 444 and save a new PDF,1,1991.425792
+PdfCraft,Delete page 444 and save a new PDF,2,1970.286292
+PdfCraft,Delete page 444 and save a new PDF,3,2012.772500
