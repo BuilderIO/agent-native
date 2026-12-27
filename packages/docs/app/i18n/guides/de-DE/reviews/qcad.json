@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:qcad:tradeoff": {
-      "h": "e10e70c212b1",
-      "t": "**Mit der kostenlosen Version arbeiten Sie am besten an einer einzelnen Zeichnung.** Sie können Kanten kürzen, einen Ring schraffieren und Kopien um einen Mittelpunkt drehen.\n\nQCAD führt Verweise auf andere Zeichnungen, benannte Bemaßungsstile und Ansichtsfenster für Blätter unter Professional auf. Wenn Sie auf verknüpfte Dateien angewiesen sind, bitten Sie um eine eigenständige Kopie.\n\nViele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Tabellen und Projekte mit vielen Blättern. Für einen Grundriss oder ein flaches Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangmodi und DXF ansehen."
+      "h": "675223fa5c80",
+      "t": "**QCAD Community eignet sich am besten für eine eigenständige Zeichnung.** Sie können Kanten trimmen, einen Ring schraffieren und Kopien um einen Mittelpunkt drehen.\n\nFür verknüpfte Zeichnungen, benannte Bemaßungsstile und Ansichtsfenster auf einem Blatt benötigen Sie Professional. Wenn Sie auf verknüpfte Dateien angewiesen sind, bitten Sie um eine eigenständige Kopie.\n\nViele der fehlenden Funktionen in der Tabelle sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Tabellen und Projekte mit vielen Blättern. Bei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
     },
     "rev:qcad:takeaway": {
       "h": "6fa355f90b72",
@@ -69,8 +69,8 @@
       "t": "**Einen Plan in festem Maßstab weitergeben.** Sie können den Maßstab für ein einzelnes PDF-Blatt festlegen, statt die Zeichnung zum Einpassen zu verkleinern."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "39aa3d4787eb",
-      "t": "**Prüfen Sie die Edition, bevor Sie eine DWG-Datei von einem Kunden annehmen.** QCAD führt die DWG-Unterstützung unter Professional auf, und Community konnte keinen DWG-Importer finden."
+      "h": "f74de951c2ea",
+      "t": "**Bitten Sie um eine DXF-Datei, bevor Sie einen Auftrag annehmen.** DWG-Unterstützung gibt es nur in Professional und sie entfällt nach Ablauf der Testversion."
     },
     "rev:qcad:v.bad[1]": {
       "h": "cf38ec59ca22",
@@ -237,24 +237,24 @@
       "t": "Einige lassen sich öffnen"
     },
     "rev:qcad:compat.table.row[1].c[1]": {
-      "h": "56c6712d782e",
-      "t": "Unser kostenloser Build öffnete einige Zeichnungen, die als DXF 2018 gespeichert waren. „Save As“ bot nur DXF 2000 (R15) an. Prüfen Sie daher, ob der Empfänger diese Version zurücknehmen kann."
+      "h": "ecd9c70599dc",
+      "t": "Unsere kostenlose Version öffnete einige Zeichnungen im DXF-2018-Format. **„Save As“ bot nur DXF 2000 (R15) an**, prüfen Sie also, ob der Empfänger diese Version wieder annehmen kann."
     },
     "rev:qcad:compat.table.row[2].c[0]": {
       "h": "734233f14d7d",
       "t": "0 von 20 exakten Kopien"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "4ba1664461ca",
-      "t": "QCAD öffnete 18 von 20 öffentlichen Zeichnungen. Die übrigen zwei waren DWG-Dateien. Bei 12 sah die Zeichnung selbst in beiden Apps richtig aus. AutoCAD konnte eine von QCAD gespeicherte Kopie nicht öffnen. QCAD fügte 14 Kopien einen leeren Blattreiter und 17 nicht verwendete Linientypen hinzu."
+      "h": "7b899d057431",
+      "t": "QCAD öffnete 18 von 20 öffentlichen Zeichnungen. Die beiden anderen waren DWG-Dateien. Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps richtig aus. **AutoCAD konnte eine von QCAD gespeicherte Kopie nicht öffnen**. QCAD fügte 14 Kopien einen leeren Seiten-Tab und 17 Kopien ungenutzte Linientypen hinzu."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
       "t": "Kann ich präzise über die Tastatur zeichnen?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "dfb7187685f1",
-      "t": "**Ja, Sie können jede Ecke einer geraden Strecke durch Eingabe von Koordinaten, Längen und Winkeln festlegen.** Warten Sie auf die Schnittpunktmarkierung, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte."
+      "h": "88aedc3a0f69",
+      "t": "**Geben Sie Koordinaten, Längen und Winkel ein, um jede Ecke zu positionieren.** Warten Sie auf die Markierung des Schnittpunkts, bevor Sie eine Bemaßung hinzufügen, sonst messen Sie möglicherweise die falschen Punkte."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -333,8 +333,8 @@
       "t": "Ist QCAD Community zeitlich begrenzt nutzbar?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "e64a81a9cc11",
-      "t": "**Community ist zeitlich unbegrenzt nutzbar.** Laut QCAD enthält der übliche Download eine zeitlich begrenzte Professional-Testversion. Prüfen Sie daher, welche Edition läuft, bevor Sie sich auf ein Werkzeug verlassen."
+      "h": "55fdc4953803",
+      "t": "**Community hat kein Zeitlimit.** Der übliche Download enthält eine zeitlich begrenzte Professional-Testversion. Prüfen Sie daher vor einem Projekt, welche Werkzeuge Ihnen danach noch zur Verfügung stehen."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -369,8 +369,8 @@
       "t": "Kann ich eigene Symbole verwenden?"
     },
     "rev:qcad:qa[3][1]": {
-      "h": "646241e98925",
-      "t": "**Ja.** Über Datei, Als Block importieren können Sie eine DXF-Datei einfügen. Kopien lassen sich platzieren, indem Sie ihre Mittelpunkte eingeben."
+      "h": "907e71090586",
+      "t": "**Importieren Sie die DXF-Datei als Block.** Sie können jede Kopie platzieren, indem Sie die Koordinaten ihres Mittelpunkts eingeben."
     },
     "rev:qcad:qa[3][2]": {
       "h": "ffd9d6322466",
@@ -381,8 +381,8 @@
       "t": "Kann ich eine Zeichnung nach einem Absturz wiederherstellen?"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "f571748269d2",
-      "t": "**Versuchen Sie, die ursprüngliche Zeichnung erneut zu öffnen.** Ist das automatische Speichern auf eine Minute eingestellt, stellt die Wiederherstellungsabfrage nicht gespeicherte Einfügungen wieder her, nachdem QCAD zwangsweise geschlossen wurde. Eine neue Kopie lässt sich speichern."
+      "h": "5a60b323fe04",
+      "t": "**Öffnen Sie die Originalzeichnung erneut und achten Sie auf die Wiederherstellungsabfrage.** Bei einer auf eine Minute eingestellten automatischen Speicherung konnten wir nicht gespeicherte Einfügungen wiederherstellen, nachdem wir QCAD zwangsweise geschlossen hatten, und eine neue Kopie speichern."
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",

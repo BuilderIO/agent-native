@@ -21,8 +21,8 @@
       "t": "Wie schlägt sich drawDB im Vergleich zu dbdiagram.io?"
     },
     "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "t": "Wenn Sie DBML bereits in dbdiagram.io schreiben, können Sie sie auch in drawDB verwenden. **Sie können am selben Design entweder als Text oder in einer Tabellenliste arbeiten.**"
+      "h": "52f760f344d1",
+      "t": "**Sie können zwischen Tippen und Zeichnen wechseln, ohne von vorn anzufangen.** Wenn Sie DBML in dbdiagram.io schreiben, können Sie dieselbe Sprache in drawDB verwenden."
     },
     "rev:drawdb:result": {
       "h": "820a02f93679",
@@ -181,16 +181,16 @@
       "t": "2 von 16 vollständig"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "42d45a55c413",
-      "t": "Nur zwei Exporte waren vollständig. Die folgenden Probleme können sich überschneiden. 10 der 16 Designs ließen sich in drawDB nicht öffnen. Bei den übrigen 6 haben wir eine Spalte umbenannt. Drei dieser Exporte ließen sich weder in drawDB noch in dbdiagram.io erneut öffnen, und bei einem gingen die benannten Definitionen zusammengesetzter Schlüssel verloren. In zwei Exporten verwendete ein Index noch den alten Spaltennamen."
+      "h": "baafc0fbd3f5",
+      "t": "Nur zwei Exporte waren vollständig. Die folgenden Probleme können sich überschneiden. 10 der 16 ließen sich in drawDB nicht öffnen. Bei den anderen 6 haben wir eine Spalte umbenannt. **Drei dieser Exporte ließen sich weder in drawDB noch in dbdiagram.io erneut öffnen**, und bei einem gingen die benannten Definitionen zusammengesetzter Schlüssel verloren. In zwei Exporten verwendete ein Index noch den alten Spaltennamen."
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "7 von 10 mit allen Tabellen geöffnet"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "t": "Nur Öffnung getestet, 26. Dezember 2026: ChartDB öffnete 4 derselben 10 Designs. Bei einem Design fehlte in beiden Editoren eine Tabelle (55 von 56 Tabellen), und zwei Designs wurden beim Import in drawDB abgelehnt. Eine weitere veröffentlichte Datei ohne Tabellen haben wir beiseitegelegt und ein Ersatzschema festgelegt, bevor wir es in einem der beiden Editoren getestet haben."
+      "h": "e462298ff04d",
+      "t": "ChartDB öffnete 4 derselben 10 Entwürfe mit allen Tabellen. In beiden Editoren fehlte eine Tabelle aus einem Entwurf mit 56 Tabellen, und drawDB lehnte zwei weitere Dateien ab."
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -205,8 +205,8 @@
       "t": "Der Exportcode erhält Notizen zu Tabellen und Spalten"
     },
     "rev:drawdb:compat.table.row[3].c[1]": {
-      "h": "d2763f41f27f",
-      "t": "Der DBML-Exportcode von drawDB enthält Notizen zu Tabellen und Spalten, lässt Bereiche und Haftnotizen jedoch aus. Speichern Sie eine drawDB-Projektdatei, um auch diese zu behalten."
+      "h": "35113dfc492b",
+      "t": "Der DBML-Exportcode von drawDB enthält Notizen an Tabellen und Spalten, lässt Bereiche und Haftnotizen jedoch aus. **Speichern Sie eine drawDB-Projektdatei**, um auch diese zu behalten."
     },
     "rev:drawdb:story:type-or-click.heading": {
       "h": "234429b09a68",
@@ -225,8 +225,8 @@
       "t": "Behält drawDB meine Datenbankstruktur bei?"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "917f4dfd1fc4",
-      "t": "**drawDB hat beide Tabellen aus unserer PostgreSQL-Datei importiert, aber die View, eine gespeicherte Abfrage, ausgelassen.** Eine Person mit SQLite berichtete vom selben Problem."
+      "h": "637ef3fdfcfe",
+      "t": "**Prüfen Sie nach dem Import, ob Ansichten fehlen.** Beide Tabellen wurden aus unserer PostgreSQL-Datei übernommen, aber die Ansicht, eine gespeicherte Abfrage, fehlte. Ein SQLite-Nutzer berichtete vom selben Problem."
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -265,8 +265,8 @@
       "t": "Kann ich ein unübersichtliches Diagramm für eine Präsentation vereinfachen?"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "t": "**Ja. Sie können die Tabellen auseinanderziehen, ohne sie erneut zu verbinden.** In diesem Diagramm mit zwölf Tabellen bleiben die Verknüpfungen bestehen, während eine Tabelle von ihren Nachbartabellen wegbewegt wird."
+      "h": "d5d166cbf9bb",
+      "t": "**Verschieben Sie Tabellen, ohne die Verbindungen neu zu zeichnen.** In diesem Diagramm mit zwölf Tabellen können Sie um eine Tabelle herum Platz schaffen und ihre Verbindungen weiterhin im Blick behalten."
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -329,8 +329,8 @@
       "t": "Kann drawDB eine Verbindung zu meiner Datenbank herstellen?"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "t": "**Sie führen die Abfrage selbst aus.** Laut den Versionshinweisen von drawDB fügen Sie das Ergebnis in den Editor ein. Das funktioniert mit PostgreSQL, MySQL, MariaDB, SQL Server, SQLite und Oracle."
+      "h": "3957f23ec6a6",
+      "t": "**Führen Sie die Abfrage selbst aus und fügen Sie das Ergebnis in drawDB ein.** Das funktioniert mit PostgreSQL, MySQL, MariaDB, SQL Server, SQLite und Oracle."
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -419,6 +419,14 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "Bei einer großen Anzahl von Tabellen im Diagramm wird die Tabellenliste in der linken Seitenleiste unübersichtlich und lässt sich nur schwer durchsuchen."
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
