@@ -6,9 +6,9 @@ import { display, gradeStatusLabel, letterGrade } from "./store-grade";
 export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "Established commercial products still sold and supported get an A if we verified an update in the last three months. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
+  "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
 export const developmentLimits =
-  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. We exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.";
+  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.";
 
 type Releases = {
   commercialRelease?: string;
@@ -55,7 +55,7 @@ function currentCommercialRelease(record?: Releases) {
     date &&
     record?.source &&
     !record.discontinued &&
-    date >= "2026-09-27" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
     date <= "2026-12-27",
   );
 }
@@ -219,8 +219,29 @@ export function releaseSummary(
   { name, score, releases, status }: ProductDevelopment,
   reasons?: DevelopmentReasons,
 ) {
-  if (currentCommercialRelease(releases))
-    return "Established commercial product, still updated regularly.";
+  if (currentCommercialRelease(releases)) {
+    const summary = "Established commercial product, still updated regularly.";
+    if (name === "Apple Notes" || name === "Finder")
+      return (
+        summary +
+        " " +
+        name +
+        " is part of macOS, which Apple updated on December 21, 2026."
+      );
+    if (name === "TinyPNG")
+      return (
+        summary +
+        " TinyPNG updated its WordPress plugin to 3.9.1 on December 10, 2026."
+      );
+    if (name === "AutoCAD")
+      return (
+        summary +
+        " Autodesk released AutoCAD 2027 on March 25, 2026 and has since announced 2027.1."
+      );
+    if (name === "Skydive")
+      return "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on July 9, 2026. OpenAI added Skydive on December 14.";
+    return summary;
+  }
   const historical = releases?.discontinued && releaseGradeNotes[name];
   if (historical && score !== null) return historical;
   const partial = partialReleaseNote(releases);

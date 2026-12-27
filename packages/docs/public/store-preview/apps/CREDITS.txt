@@ -3121,6 +3121,13 @@ finder/rustyfiles-zip-clip.mp4
 finder/rustyfiles-zip-clip.webp
   Recorded in RustyFiles 1.3.3 (MIT) on macOS browsing inside an invented FieldKit.zip archive without extracting it. We captured it frame by frame and sped it up. The poster is the clip's first frame.
 
+/store-preview/guides/finder/finder-gallery.webp
+  Finder in gallery view captured on our own Mac in a test folder (Print selections) with invented pictures, Dec 27, 2026. No personal files shown.
+
+/store-preview/guides/finder/finder-sorting.webp
+  Two Finder windows captured on our own Mac in invented test folders (Coast Field Guide and Print selections), Dec 27, 2026. No personal files shown.
+
+
 
 
 guides/acrobat/organize-pdfcraft-clip.mp4
