@@ -2643,7 +2643,7 @@ export const gradeReasons: Partial<
     StackEdit: {
       Performance: {
         sentence:
-          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
+          "We haven’t graded StackEdit for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
         status: "Not graded",
       },
     },
@@ -2652,11 +2652,6 @@ export const gradeReasons: Partial<
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
-        status: "Not graded",
       },
     },
   },

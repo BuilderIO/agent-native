@@ -8157,12 +8157,6 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
       return {
         grid: own.grid,
         trial: typoraZettlrTrial,
-        // Ungraded here: its times show in the details, and the MarkText
-        // review takes this test apart from the Mac one. MarkText keeps
-        // its grade on that review through the marktext slug instead.
-        additionalTrials: [
-          { ...marktextZettlrTrial, graded: false, apart: true },
-        ],
         feedback: own.feedback.map(ownReports),
       };
     }

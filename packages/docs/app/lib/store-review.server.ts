@@ -59,7 +59,7 @@ import {
   originalValues,
 } from "../components/store-site/store-scoring";
 import enUS from "../i18n/en-US";
-import { ownReports } from "./store-fieldwork.server";
+import { ownReports, storeFieldwork } from "./store-fieldwork.server";
 import { guideScores, reviewGrid } from "./store-report.server";
 
 function requiredCell<T>(cells: T[], index: number) {
@@ -70,7 +70,21 @@ function requiredCell<T>(cells: T[], index: number) {
 export function reviewReport(review: AppGuide) {
   const guide = alternatives.find((g) => g.slug === review.original);
   if (!guide) throw new Error("Missing comparison: " + review.original);
-  const { rows, fieldwork, originalScores } = guideScores(guide, review);
+  const scores = guideScores(guide, review);
+  const { rows, originalScores } = scores;
+  // The Typora guide shows only its Mac test. MarkText was timed on Linux, so
+  // its review brings that test along.
+  const linux =
+    review.id === "marktext"
+      ? storeFieldwork("en-US", "marktext")?.trial
+      : undefined;
+  const fieldwork =
+    scores.fieldwork && linux
+      ? {
+          ...scores.fieldwork,
+          additionalTrials: [{ ...linux, graded: false, apart: true }],
+        }
+      : scores.fieldwork;
   const grid = reviewGrid(guide, review) ?? fieldwork?.grid;
   if (!grid) throw new Error("Missing feature grid");
   const score = rows.find((row) => row.id === review.id);
