@@ -11,19 +11,43 @@ import {
   DialogTrigger,
 } from "../ui/dialog";
 import { Button, buttonClassName } from "../website-redesign/ds/button";
-import { reportCommunityMod, type CommunityMod } from "./store-community-mods";
+import {
+  reportCommunityMod,
+  type CommunityMod,
+  type ReportResult,
+} from "./store-community-mods";
 
 const maxReason = 500;
 
+export interface ReportTarget {
+  id: string;
+  revision: string;
+  name: string;
+}
+
 /**
- * Reports one community revision to the same Labs service that listed it.
+ * Reports one community revision to the Labs service that listed it.
  * The form collects only the reason text; nothing else leaves the browser.
  */
-export function ReportCommunityMod({
-  mod,
+export function ReportCommunityListing({
+  target,
+  onReport,
+  titleKey = "store.report.title",
+  titleDefault = "Report this mod",
+  sentBodyKey = "store.report.sentBody",
+  sentBodyDefault = "We’ll review this revision. Reporting doesn’t change your installed copy; remove the mod in Agent-Native if you don’t want to keep it.",
   children,
 }: {
-  mod: CommunityMod;
+  target: ReportTarget;
+  onReport: (input: {
+    id: string;
+    revision: string;
+    reason: string;
+  }) => Promise<ReportResult>;
+  titleKey?: string;
+  titleDefault?: string;
+  sentBodyKey?: string;
+  sentBodyDefault?: string;
   children: ReactElement;
 }) {
   const t = useT();
@@ -38,9 +62,9 @@ export function ReportCommunityMod({
     event.preventDefault();
     if (status === "sending" || tooShort) return;
     setStatus("sending");
-    const result = await reportCommunityMod({
-      id: mod.id,
-      revision: mod.revision,
+    const result = await onReport({
+      id: target.id,
+      revision: target.revision,
       reason: reason.trim(),
     });
     setStatus(result === "ok" ? "sent" : result);
@@ -70,9 +94,8 @@ export function ReportCommunityMod({
               })}
             </DialogTitle>
             <DialogDescription className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
-              {t("store.report.sentBody", {
-                defaultValue:
-                  "We’ll review this revision. Reporting doesn’t change your installed copy; remove the mod in Agent-Native if you don’t want to keep it.",
+              {t(sentBodyKey, {
+                defaultValue: sentBodyDefault,
               })}
             </DialogDescription>
             <div className="mt-2 flex justify-end">
@@ -90,12 +113,12 @@ export function ReportCommunityMod({
           >
             <div className="flex flex-col gap-2">
               <DialogTitle className="m-0 text-xl font-medium leading-tight tracking-tight">
-                {t("store.report.title", { defaultValue: "Report this mod" })}
+                {t(titleKey, { defaultValue: titleDefault })}
               </DialogTitle>
               <DialogDescription className="m-0 text-base leading-relaxed text-[var(--b-text-secondary)]">
                 {t("store.report.body", {
                   defaultValue: "Tell us what happened with {{name}}.",
-                  name: mod.name,
+                  name: target.name,
                 })}
               </DialogDescription>
             </div>
@@ -175,5 +198,19 @@ export function ReportCommunityMod({
         )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+export function ReportCommunityMod({
+  mod,
+  children,
+}: {
+  mod: CommunityMod;
+  children: ReactElement;
+}) {
+  return (
+    <ReportCommunityListing target={mod} onReport={reportCommunityMod}>
+      {children}
+    </ReportCommunityListing>
   );
 }

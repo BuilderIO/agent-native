@@ -1,7 +1,7 @@
 import { useT } from "@agent-native/core/client/i18n";
 
 import { ModHost } from "./store-app-mods";
-import { useCommunityMods } from "./store-community-mods";
+import { isRepoHostMod, useCommunityMods } from "./store-community-mods";
 import { StoreModDetail } from "./store-mod-detail";
 
 /**
@@ -59,7 +59,9 @@ export function StoreCommunityModDetailPage({ slug }: { slug: string }) {
   return (
     <>
       <StoreModDetail community={mod} />
-      <ModHost mod={{ app: mod.app, id: "community:" + mod.id }} />
+      {!isRepoHostMod(mod) && (
+        <ModHost mod={{ app: mod.app, id: "community:" + mod.id }} />
+      )}
     </>
   );
 }

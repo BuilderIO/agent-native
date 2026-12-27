@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  communityInstallCommand,
+  isRepoHostMod,
   loadCommunityMods,
   isInstallableCommunityMod,
   isListableCommunityMod,
@@ -228,5 +230,113 @@ describe("community mod listings", () => {
       reportCommunityMod({ id: "review-1", revision: "v1", reason: "no" }),
     ).resolves.toBe("error");
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("community mods for any GitHub app", () => {
+  const target = (repo: string, subdir: unknown = ".") => ({ repo, subdir });
+  const sha = "c".repeat(40);
+  const unknown = (overrides: Record<string, unknown> = {}) =>
+    item({
+      path: "mods/bigger-cursor",
+      ...overrides,
+      mod: {
+        app: "photocraft",
+        target: target("acme/photocraft"),
+        ...(overrides.mod as Record<string, unknown> | undefined),
+      },
+    });
+
+  it("lists a validated target on an app with no official host", () => {
+    const mod = parsed({ mods: [unknown()] });
+    expect(mod.app).toBe("acme/photocraft");
+    expect(mod.target).toEqual({ repo: "acme/photocraft" });
+    // The author's package repo and the app it changes are different things.
+    expect(mod.repo).toBe("maya/agent-native-mods");
+    expect(isRepoHostMod(mod)).toBe(true);
+    expect(isListableCommunityMod(mod, host)).toBe(true);
+    expect(isInstallableCommunityMod(mod, host)).toBe(false);
+  });
+
+  it("builds the canonical install command from the target and exact source", () => {
+    const mod = parsed({ mods: [unknown()] });
+    const source = `https://github.com/maya/agent-native-mods/tree/${sha}/mods/bigger-cursor`;
+    expect(mod.sourceUrl).toBe(source);
+    expect(communityInstallCommand(mod)).toBe(
+      "npx an-mod@latest acme/photocraft " + source,
+    );
+    expect(communityInstallCommand(mod, true)).toBe(
+      "npx an-mod@latest acme/photocraft " + source + " --plan",
+    );
+    expect(communityInstallCommand({ ...mod, path: undefined })).toBe("");
+  });
+
+  it("keeps an official host when the target is that host's repository", () => {
+    const mod = parsed({
+      mods: [
+        unknown({ mod: { app: "t3", target: target("PingDotGG/t3code") } }),
+      ],
+    });
+    expect(mod.app).toBe("t3");
+    expect(isRepoHostMod(mod)).toBe(false);
+    expect(communityInstallCommand(mod)).toMatch(
+      /^npx an-mod@latest add https:\/\/github\.com\/maya\//,
+    );
+  });
+
+  it("does not let a package borrow an official host by naming its id", () => {
+    const mod = parsed({
+      mods: [unknown({ mod: { app: "t3", target: target("evil/t3code") } })],
+    });
+    expect(mod.app).toBe("evil/t3code");
+    expect(isRepoHostMod(mod)).toBe(true);
+    expect(communityInstallCommand(mod)).toContain("evil/t3code ");
+  });
+
+  it("drops an unknown app whose target is not a whole-repo target", () => {
+    for (const bad of [
+      target("acme/photocraft", "packages/app"),
+      target("acme/photocraft", ".."),
+      { repo: "acme/photocraft" },
+      target("acme/..", "."),
+      target("not-a-repo", "."),
+      target("https://github.com/acme/photocraft", "."),
+      "acme/photocraft",
+      null,
+    ]) {
+      const mod = parseCommunityMods({
+        mods: [unknown({ mod: { target: bad } })],
+      }).at(0);
+      expect(mod && isListableCommunityMod(mod, host)).toBeFalsy();
+    }
+  });
+
+  it("keeps revocation, blocks and failed checks in force", () => {
+    for (const overrides of [
+      { revoked: true },
+      { status: "revoked" },
+      { blocked: true },
+      { checks: { basic: "failed", aiScan: "not_run" } },
+      { checks: { basic: "passed", aiScan: "failed" } },
+      { checks: { basic: "unchecked", aiScan: "not_run" } },
+    ]) {
+      const mod = parsed({ mods: [unknown(overrides)] });
+      expect(isListableCommunityMod(mod, host)).toBe(false);
+      expect(isInstallableCommunityMod(mod, host)).toBe(false);
+    }
+  });
+
+  it("groups one repository under one spelling and keeps slugs apart", () => {
+    const mods = parseCommunityMods({
+      mods: [
+        unknown({ id: "a", mod: { target: target("Acme/PhotoCraft") } }),
+        unknown({ id: "b", mod: { target: target("acme/photocraft") } }),
+      ],
+    });
+    expect(mods.map((mod) => mod.app)).toEqual([
+      "Acme/PhotoCraft",
+      "Acme/PhotoCraft",
+    ]);
+    expect(new Set(mods.map((mod) => mod.slug)).size).toBe(2);
   });
 });

@@ -26,6 +26,10 @@ import {
 } from "./store-content";
 import { GuideLinks } from "./store-guide-links";
 import { Highlights } from "./store-highlights";
+import {
+  officialStoreInstallItem,
+  StoreInstallCount,
+} from "./store-install-count";
 import { InterfaceGallery } from "./store-interface-gallery";
 import {
   listingCopy,
@@ -164,6 +168,13 @@ export function AppDetail({ app }: { app: App }) {
                       <LogoMark className="h-3 w-auto shrink-0" />
                       {t("store.builtWith")}
                     </Link>
+                  )}
+                  {canOpenInDesktop && isListed(app.id) && (
+                    <StoreInstallCount
+                      kind="app"
+                      item={officialStoreInstallItem(app.id)}
+                      className="mt-2"
+                    />
                   )}
                 </div>
               </div>

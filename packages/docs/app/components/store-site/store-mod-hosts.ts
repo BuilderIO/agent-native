@@ -23,6 +23,27 @@ export function hostApp(id: string): HostApp | undefined {
   return [...apps, ...unlistedHosts].find((app) => app.id === id);
 }
 
+const githubRepo =
+  /^https:\/\/github\.com\/([A-Za-z0-9-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?\/?$/;
+
+/**
+ * Official host ids whose source repository is `repo`, case-insensitive.
+ * A community package's target repo, not its self-declared app id, decides
+ * which official host it runs in.
+ */
+export function hostIdsForRepo(repo: string): string[] {
+  const wanted = repo.toLowerCase();
+  const ids = new Set<string>();
+  for (const app of apps) {
+    const match = githubRepo.exec(app.source)?.[1];
+    if (match?.toLowerCase() === wanted) ids.add(app.id);
+  }
+  for (const native of nativeApps) {
+    if (native.repo.toLowerCase() === wanted) ids.add(native.id);
+  }
+  return [...ids];
+}
+
 /** Leaves out retired apps, whose mods have no page. */
 export function publicHost(id: string): HostApp | undefined {
   return [...storeApps, ...unlistedHosts].find((app) => app.id === id);

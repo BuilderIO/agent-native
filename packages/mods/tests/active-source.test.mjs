@@ -395,3 +395,45 @@ test("T3 uses one explicit home without seeding personal data when the mod chang
     );
   }
 });
+
+test("retry never opens an interrupted source checkout or overwrites files left there", (t) => {
+  const { home, root, app, base } = setup(t);
+  const hooks = join(home, "hooks");
+  mkdirSync(hooks);
+  git(root, "config", "core.hooksPath", hooks);
+  // Leave the correct HEAD and an incomplete tree, as a kill during checkout can.
+  writeFileSync(
+    join(hooks, "post-checkout"),
+    `#!/bin/sh
+set -eu
+if [ ! -e "$HOME/interrupted" ]; then
+  pwd -P > "$HOME/interrupted"
+  rm item.txt
+  echo mine > personal.txt
+  exit 1
+fi
+`,
+    { mode: 0o755 },
+  );
+  ensureActiveSource(app, base);
+  const partial = readFileSync(join(home, "interrupted"), "utf8").trim();
+  assert.equal(git(partial, "rev-parse", "HEAD"), base);
+  const retry = ensureActiveSource(app, base);
+  assert.equal(retry.cwd, activeSource(app));
+  assert.equal(readFileSync(join(retry.cwd, "item.txt"), "utf8"), "original\n");
+  assert.equal(readFileSync(join(partial, "personal.txt"), "utf8"), "mine\n");
+});
+
+test("a pre-upgrade install without a setup record opens offline", async (t) => {
+  const { home, app, publish } = setup(t);
+  const commit = publish("existing");
+  const { cwd } = ensureActiveSource(app, commit);
+  mkdirSync(join(cwd, "node_modules"));
+  const offline = {
+    ...app,
+    setup: [process.execPath, "-e", "process.exit(44)"],
+    launch: [process.execPath, "start.js"],
+  };
+  await openApp(offline, true);
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), cwd + "\nexisting\n");
+});

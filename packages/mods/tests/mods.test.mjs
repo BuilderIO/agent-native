@@ -868,12 +868,21 @@ test("schedules pin the worker and never invoke npx", () => {
   assert.ok(task.windows.includes("WEEKLY"));
   assert.doesNotMatch(JSON.stringify(task), /npx/);
 });
+test("workflow and executable source files with spaces are valid", () => {
+  const file = ".github/workflows/my build.yml";
+  assert.deepEqual(
+    paths(
+      `diff --git a/${file} b/${file}\nindex abc..def 100755\n--- a/${file}\t\n+++ b/${file}\t\n@@ -1 +1 @@\n-a\n+b\n`,
+    ),
+    [file],
+  );
+});
 test("unsafe patch formats fail closed", () => {
   for (const name of [
     ".git/config",
     "../bad",
     ".agent-native/mods.lock.json",
-    ".github/workflows/run.yml",
+    "node_modules/unsafe.js",
     ".env",
   ])
     assert.throws(() =>
@@ -1655,7 +1664,7 @@ test("a Desktop GitHub publication targets its catalog app and keeps the pinned 
   assert.deepEqual(readdirSync(desktop), ["installed.json"]);
 
   const mod = files["mod.t3mod.json"];
-  const unsafe = mod.patch.replaceAll(file, ".github/workflows/run.yml");
+  const unsafe = mod.patch.replaceAll(file, ".git/config");
   for (const [changes, error] of [
     [{ "change.patch": mod.patch + " " }, /does not match/],
     [{ "mod.t3mod.json": { ...mod, base: "f".repeat(40) } }, /does not match/],
@@ -2352,6 +2361,7 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
     "an-mod-add",
     "an-mod-search",
     "an-mod-publish",
+    "an-mod-publish-app",
   ];
   const report = names.map((name) => ({
     name,
@@ -2367,7 +2377,10 @@ test("skills setup distinguishes cancellation, exclusions and completed installs
   const partial = call(install, 1);
   assert.equal(partial.state, "error");
   assert.deepEqual(partial.missing, ["an-mod-publish"]);
-  assert.deepEqual(partial.skills, names.slice(0, 4));
+  assert.deepEqual(
+    partial.skills,
+    names.filter((name) => name !== "an-mod-publish"),
+  );
   report[4] = { name: "an-mod-publish", status: "installed", agents: [] };
   reply();
   assert.deepEqual(call(install, 1).missing, ["an-mod-publish"]);
@@ -2607,8 +2620,11 @@ test("native package launches pin the repository and revision before installing"
   manifest.target.repo = "microsoft/vscode";
   writeFileSync(path, JSON.stringify(manifest));
   const args = ["vscode", folder, "--plan"];
-  assert.match(call(args, 2).error, /Expected a package for microsoft\/vscode/);
-  manifest.base = "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d";
+  const plan = call(args);
+  assert.equal(plan.appRevision, "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d");
+  assert.equal(plan.mod.base, manifest.base);
+  assert.notEqual(plan.appRevision, plan.mod.base);
+  manifest.base = plan.appRevision;
   writeFileSync(path, JSON.stringify(manifest));
   assert.equal(call(args).state, "planned");
   manifest.target.repo = "other/vscode";
@@ -4083,12 +4099,20 @@ test("Store links resolve like IDs, without treating lookalike domains as truste
   );
 });
 
-test("blocked scripts and withdrawn changes never enter the stack, and launch checks again", (t) => {
+test("startup edits require trust before running and withdrawal checks still apply", (t) => {
   const { call, mod, env, home } = setup(t, true);
   const root = call(["install", "example/fixture"]).root;
   const startup = mod("startup", "package.json");
-  assert.match(call(["validate", startup], 2).error, /startup/);
-  assert.match(call(["add", startup], 2, root).error, /startup/);
+  assert.match(
+    call(["validate", startup]).checks.warnings.join(" "),
+    /startup/,
+  );
+  call(["add", startup], 0, root);
+  const error = call(["open", "fixture", "--foreground"], 2, home).error;
+  assert.match(error, /trust the author/);
+  assert.match(error, /startup/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  call(["remove", "startup"], 0, root);
   const feature = mod("extra");
   const digest = hash(readFileSync(join(feature, "changes.patch")));
   env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
@@ -4098,7 +4122,7 @@ test("blocked scripts and withdrawn changes never enter the stack, and launch ch
   call(["add", feature], 0, root);
   assert.match(
     call(["open", "fixture", "--foreground"], 2, home).error,
-    /No AI check was run/,
+    /Only continue if you trust the author/,
   );
   call(["open", "fixture", "--foreground", "--yes"], 0, home);
   // Finder shortcuts have no terminal. Consent only covers this exact stack.
@@ -4106,7 +4130,7 @@ test("blocked scripts and withdrawn changes never enter the stack, and launch ch
   call(["add", mod("second", "README.md")], 0, root);
   assert.match(
     call(["open", "fixture", "--foreground"], 2, home).error,
-    /No AI check was run/,
+    /Only continue if you trust the author/,
   );
   call(["remove", "second"], 0, root);
   env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
@@ -4120,4 +4144,110 @@ test("blocked scripts and withdrawn changes never enter the stack, and launch ch
     /Reconnect/,
   );
   call(["remove", "extra"], 0, root);
+});
+
+test("an unpinned native catalog app keeps editable source when no launcher exists", (t) => {
+  const { call, env, home, mod } = setup(t, false, {
+    "src-tauri/Cargo.toml": "# original\n",
+  });
+  env.AGENT_NATIVE_MODS_CATALOG = join(home, "catalog.json");
+  writeFileSync(
+    env.AGENT_NATIVE_MODS_CATALOG,
+    JSON.stringify({
+      schemaVersion: 1,
+      repository: "BuilderIO/agent-native",
+      mods: [],
+      apps: [{ id: "fixture", name: "Native app", repo: "example/fixture" }],
+    }),
+  );
+  const folder = mod("native", "src-tauri/Cargo.toml");
+  const digest = hash(readFileSync(join(folder, "changes.patch")));
+  const args = [
+    "fixture",
+    folder,
+    "--dir",
+    join(home, "apps"),
+    "--expect-patch",
+  ];
+  assert.match(call([...args, "0".repeat(64)], 2).error, /changed/);
+  assert.equal(existsSync(join(home, "apps", "fixture")), false);
+  const result = call([...args, digest]);
+  assert.equal(result.state, "source_ready");
+  assert.equal(
+    readFileSync(join(result.source, "src-tauri/Cargo.toml"), "utf8"),
+    "native\n",
+  );
+  assert.equal(
+    readFileSync(join(result.root, "src-tauri/Cargo.toml"), "utf8"),
+    "# original\n",
+  );
+  assert.equal(existsSync(join(home, "ran")), false);
+});
+
+test("a GitHub app outside the catalog launches with a mod from a clean home", (t) => {
+  const { call, mod, home, base, env } = setup(t, true);
+  const folder = mod("unlisted");
+  const dir = join(home, "unlisted-apps");
+  const url = "https://github.com/example/fixture";
+  const args = [url, folder, "--dir", dir, "--foreground"];
+  assert.equal(call([...args, "--plan"]).repo, "example/fixture");
+  assert.equal(existsSync(dir), false);
+  assert.match(call(args, 2).error, /trust the author/);
+  assert.equal(existsSync(join(home, "ran")), false);
+  const result = call([...args, "--yes"]);
+  assert.equal(
+    readFileSync(join(result.source, "item.txt"), "utf8"),
+    "unlisted\n",
+  );
+  assert.equal(readFileSync(join(home, "ran"), "utf8"), result.source);
+  assert.equal(
+    call(["fixture", folder, "--dir", dir, "--foreground"]).source,
+    result.source,
+  );
+  assert.match(
+    call(["example/other", folder, "--dir", dir], 2).error,
+    /different repository/,
+  );
+  const pinned = "example/fixture@" + base;
+  const run = ["app", pinned, "--dir", join(home, "direct"), "--foreground"];
+  assert.match(call(run, 2).error, /github.com\/example\/fixture/);
+  assert.equal(call([...run, "--yes"]).state, "closed");
+  env.FIXTURE_REVOCATIONS = JSON.stringify([base]);
+  assert.match(call([...run, "--yes"], 2).error, /withdrawn/);
+});
+test("add can fetch an unlisted app without running it", (t) => {
+  const { home, mod, call } = setup(t, true);
+  const dir = join(home, "auto");
+  const args = ["add", mod("tweak"), "--dir", dir];
+  assert.equal(call([...args, "--plan"]).install, true);
+  assert.equal(existsSync(dir), false);
+  call(args);
+  assert.equal(
+    call(["status", "--repo", "fixture", "--dir", dir]).mods[0].id,
+    "tweak",
+  );
+  assert.equal(existsSync(join(home, "ran")), false);
+});
+
+test("a Desktop handoff binds both the GitHub app revision and mod bytes", (t) => {
+  const { call, mod, home, base } = setup(t, true);
+  const folder = mod("pinned");
+  const dir = join(home, "pinned-apps");
+  const args = [folder, "--dir", dir, "--foreground", "--yes"];
+  const repo = "example/fixture@";
+  assert.match(call([repo + "main", ...args], 2).error, /different repository/);
+  assert.match(
+    call([repo + base, ...args, "--expect-patch", "a".repeat(64)], 2).error,
+    /mod changed/,
+  );
+  assert.equal(existsSync(dir), false);
+  const result = call([repo + base, ...args]);
+  assert.equal(
+    readFileSync(join(result.source, "item.txt"), "utf8"),
+    "pinned\n",
+  );
+  assert.match(
+    call([repo + "f".repeat(40), ...args], 2).error,
+    /differs from the pinned source/,
+  );
 });

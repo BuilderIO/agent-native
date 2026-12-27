@@ -4,6 +4,8 @@ import { parseArgs } from "node:util";
 
 import {
   cargoTools,
+  ensureActiveSource,
+  hasLaunchCommand,
   install,
   openApp,
   requireCargo,
@@ -11,6 +13,7 @@ import {
 } from "./apps.ts";
 import {
   catalog,
+  type App,
   type Catalog,
   type Listing,
   fromStore,
@@ -18,12 +21,23 @@ import {
   search,
 } from "./catalog.ts";
 import { launchTarget } from "./checkout.ts";
+import { publishApp, reportApp, withdrawApp } from "./communityApps.ts";
 import { openDesktop } from "./desktop.ts";
+import { discover } from "./directory.ts";
 import { githubMod } from "./githubChange.ts";
+import {
+  type InstallReportTarget,
+  fetchOptionalInstallCount,
+  reportStoreInstalls,
+  resolveAppInstallTarget,
+  resolveModInstallTarget,
+  resolveOfficialModTarget,
+} from "./installCounts.ts";
 import {
   type Mod,
   init,
   localMod,
+  remoteLocation,
   publish,
   summary,
   diff,
@@ -76,6 +90,7 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
     First run: install (default) or remember a trusted clone. --yes skips the prompt.
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
+  app <owner/repo[@revision]|GitHub URL> [--dir <apps-home>] [--yes] [--foreground]
   open <app> [--yes] | shortcut add|remove <app>
   skills install [--agent <name>] [--global] [--yes]
   search [query] (alias: find) [--repo <target>] | info <ref|github-url> [--catalog <file>]
@@ -83,6 +98,8 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
   resolve <operation> --verify|--commit
   init <id> | diff [--base <ref>] | validate [dir]
   share --title <title> [--staged|--all] [paths...] [--zip <file>] [--github <owner/repo> --public]
+  publish app [owner/repo|GitHub URL] [--dry-run] [--yes --digest <digest>]
+  report app <owner/repo> --reason <text> | withdraw app --id <listing-id>
   publish [dir] --to <owner/repo/path> [--dry-run] [--yes]
     Review the files and Git identity first. --yes skips the question and is required to push with --json.
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
@@ -103,9 +120,11 @@ const flags = {
   dock: "",
   "no-setup": "",
   "desktop-base": "",
+  dev: "",
   verify: "",
   commit: "",
   "dry-run": "",
+  "expect-patch": "s",
   weekly: "",
   daily: "",
   check: "",
@@ -116,9 +135,18 @@ const flags = {
   catalog: "s",
 };
 const allowed: Record<string, string[]> = {
-  launch: ["dir", "repo", "plan", "foreground", "yes", "catalog"],
+  launch: [
+    "dir",
+    "repo",
+    "plan",
+    "foreground",
+    "yes",
+    "catalog",
+    "expect-patch",
+  ],
+  app: ["dir", "yes", "foreground", "dev"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
-  open: ["dir", "foreground", "yes"],
+  open: ["dir", "foreground", "yes", "dev"],
   shortcut: ["dir"],
   skills: ["agent", "global", "yes"],
   search: ["catalog", "repo", "dir"],
@@ -174,6 +202,13 @@ function announce(mod: Mod) {
   );
 }
 export async function run(args: string[]): Promise<Record<string, unknown>> {
+  if (args[1] === "app" || args[1] === "--app") {
+    if (args[0] === "publish" && !args.includes("--to"))
+      return publishApp(args.slice(2), process.cwd());
+    if (args[0] === "withdraw")
+      return withdrawApp(args.slice(2), process.cwd());
+    if (args[0] === "report") return reportApp(args.slice(2), process.cwd());
+  }
   if (args[0] === "share") return share(args.slice(1), process.cwd());
   const options = Object.fromEntries(
     Object.entries(flags).map(([name, kind]) => [
@@ -256,6 +291,8 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       !!v.foreground,
       cargoEnv,
       !!v.yes,
+      value("expect-patch"),
+      !!file,
     );
   }
   if (action === "skills") {
@@ -266,16 +303,91 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   if (action === "install") {
     count(1);
     if (!first.includes("/")) requireCargo(first, dir);
-    return install(
-      first,
+    const catalogData =
       first.includes("/") || nativeApps.some((a) => a.id === first)
         ? undefined
-        : (await catalog(file)).data,
+        : (await catalog(file)).data;
+    const result = await install(
+      first,
+      catalogData,
       dir,
       !!v.dock,
       !!v["desktop-base"],
       !v["no-setup"],
     );
+    const target = resolveAppInstallTarget({
+      appId: result.id,
+      official: !first.includes("/"),
+      repo: first.includes("/") ? remoteLocation(first).repo : undefined,
+      revision: result.base,
+      catalog: catalogData,
+    });
+    if (target) reportStoreInstalls([target], { offline: !!file });
+    return result;
+  }
+  if (action === "app") {
+    count(1);
+    const remote = remoteLocation(first);
+    check(
+      !remote.path &&
+        !remote.tail &&
+        (!remote.ref || /^[0-9a-f]{40}$/.test(remote.ref)),
+      "Use a GitHub repository and an optional full commit.",
+    );
+    const id = repoId(remote.repo);
+    const current = installed(id, appHome(dir), false);
+    check(current?.owner !== "desktop", "Desktop owns this app.");
+    check(
+      !current ||
+        (current.communityRepo?.toLowerCase() === remote.repo.toLowerCase() &&
+          (!remote.ref || current.base === remote.ref)),
+      "Different install. Choose another --dir.",
+    );
+    if (!current && remote.ref)
+      await checkRevocations(
+        [{ digest: remote.ref, source: first }],
+        true,
+        "apps",
+      );
+    const app =
+      current ??
+      (await install(
+        first,
+        undefined,
+        appHome(dir),
+        false,
+        false,
+        false,
+        remote.repo,
+      ));
+    const state = project(app.root).status();
+    await authorizeLaunch(app.root, state.repo, state.mods, !!v.yes, app);
+    const reportFreshApp = () => {
+      if (current) return;
+      const target = resolveAppInstallTarget({
+        repo: remote.repo,
+        revision: app.base,
+      });
+      if (target) reportStoreInstalls([target], { offline: !!file });
+    };
+    if (!hasLaunchCommand(app, state.commit)) {
+      return {
+        state: "source_ready",
+        source: app.root,
+        root: app.root,
+        next: "Inspect this repository's README for build and launch instructions.",
+      };
+    }
+    const launched = await openApp(
+      app,
+      !!v.foreground,
+      state.commit,
+      true,
+      undefined,
+      v.dev ? "dev" : undefined,
+    );
+    reportFreshApp();
+    return { ...launched, root: app.root };
   }
   if (action === "open") {
     count(1);
@@ -283,8 +395,15 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     check(app, "Unknown installed app");
     if (app.owner === "desktop") return openDesktop(app);
     const state = project(app.root).status();
-    await authorizeLaunch(app.root, state.repo, state.mods, !!v.yes);
-    const result = await openApp(app, !!v.foreground, state.commit);
+    await authorizeLaunch(app.root, state.repo, state.mods, !!v.yes, app);
+    const result = await openApp(
+      app,
+      !!v.foreground,
+      state.commit,
+      true,
+      undefined,
+      v.dev ? "dev" : undefined,
+    );
     return { ...result, next: updateNotice(app.root, String(result.commit)) };
   }
   if (action === "shortcut") {
@@ -300,15 +419,32 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       action === "info" &&
       first === p[0] &&
       (existsSync(first) || isRemote(first))
-    )
-      return {
-        mod: summary(
-          existsSync(first) ? readLocal(first) : await githubMod(first),
-        ),
-      };
+    ) {
+      if (existsSync(first)) return { mod: summary(readLocal(first)) };
+      const mod = await githubMod(first);
+      const info = summary(mod);
+      const target = file ? undefined : resolveModInstallTarget(mod);
+      const installs = target
+        ? await fetchOptionalInstallCount(target, { offline: !!file })
+        : undefined;
+      return { mod: installs !== undefined ? { ...info, installs } : info };
+    }
     const { data, origin: catalogOrigin, reason } = await catalog(file);
-    if (action === "info")
-      return { mod: listing(data, first), catalogOrigin, reason };
+    if (action === "info") {
+      const row = listing(data, first);
+      const target =
+        !file && catalogOrigin === "live"
+          ? resolveOfficialModTarget(row.id)
+          : undefined;
+      const installs = target
+        ? await fetchOptionalInstallCount(target, { offline: !!file })
+        : undefined;
+      return {
+        mod: installs !== undefined ? { ...row, installs } : row,
+        catalogOrigin,
+        reason,
+      };
+    }
     const sources =
       repo && existsSync(repo) ? checkoutSources(rootOf(repo)) : undefined;
     const coordinate = repo?.replace(/^desktop:/, "");
@@ -322,9 +458,23 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
           ),
     );
     return {
-      mods: search(data, p.join(" ")).filter(
-        (m) => !repo || matches.some((a) => a.id === m.app),
-      ),
+      ...(await discover(
+        data,
+        p.join(" "),
+        search(data, p.join(" ")).filter(
+          (m) => !repo || matches.some((a) => a.id === m.app),
+        ),
+        !!file,
+        repo
+          ? (target) =>
+              sources
+                ? sources.matches(target)
+                : target.toLowerCase() === coordinate?.toLowerCase() ||
+                  matches.some(
+                    (a) => a.repo.toLowerCase() === target.toLowerCase(),
+                  )
+          : undefined,
+      )),
       catalogOrigin,
       reason,
     };
@@ -345,11 +495,11 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   if (action === "validate") {
     count(0, 1);
     const location = first || ".";
-    const { manifest, digest, patch, repo } = location.endsWith(".zip")
+    const { manifest, digest, patch } = location.endsWith(".zip")
       ? readSharedZip(location)
       : localMod(location);
-    const checks = checkSource(patch, repo, manifest.metadata.networkHosts);
-    return { manifest, digest, checks, aiCheck: "No AI check was run" };
+    const checks = checkSource(patch, manifest.metadata.networkHosts);
+    return { manifest, digest, checks };
   }
   if (action === "publish") {
     count(0, 1);
@@ -369,7 +519,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "add") count(1, 100);
   const add = action === "add" ? await prepareAdd(p, file) : undefined;
-  const app =
+  let app =
     !repo && add
       ? modInstall(add.app, add.repo, dir)
       : repo && (slug(repo) || repo.startsWith("desktop:"))
@@ -410,6 +560,36 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         app.id,
     );
   }
+  let autoInstalledApp: { repo: string; revision: string } | undefined;
+  if (
+    add?.repo &&
+    add.external &&
+    !app &&
+    !repo &&
+    (dir || process.env.AGENT_NATIVE_APPS_DIR || !inCheckout())
+  ) {
+    if (v.plan)
+      return {
+        state: "planned",
+        repo: add.repo,
+        app: add.app,
+        install: true,
+        mods: (await add.load()).map((m) => summary(m)),
+      };
+    const mods = await add.load();
+    await checkInstall(mods);
+    const fresh = await install(
+      add.repo,
+      undefined,
+      appHome(dir),
+      false,
+      false,
+      false,
+      add.repo,
+    );
+    app = { ...fresh, owner: "cli" as const };
+    autoInstalledApp = { repo: add.repo, revision: fresh.base };
+  }
   if (add && !app && !repo)
     check(
       !dir && !process.env.AGENT_NATIVE_APPS_DIR && inCheckout(),
@@ -446,9 +626,22 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     const mods = await add.load();
     if (!v.plan) await checkInstall(mods);
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
-    return withSkill(["/an-mod-add", ...p, "--repo " + root], () =>
+    const result = withSkill(["/an-mod-add", ...p, "--repo " + root], () =>
       project(root).change(mods, [], !!v.plan),
     );
+    if (!v.plan && !file) {
+      const targets: InstallReportTarget[] = [];
+      if (autoInstalledApp) {
+        const appTarget = resolveAppInstallTarget(autoInstalledApp);
+        if (appTarget) targets.push(appTarget);
+      }
+      for (const mod of mods) {
+        const modTarget = resolveModInstallTarget(mod);
+        if (modTarget) targets.push(modTarget);
+      }
+      reportStoreInstalls(targets, { offline: !!file });
+    }
+    return result;
   }
   if (action === "diff") {
     count(0);
@@ -478,7 +671,43 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   if (action === "resolve") {
     count(1);
     check(!!v.verify !== !!v.commit, "Choose --verify or --commit");
-    return targetRepo.resume(first, v.verify ? "verify" : "commit");
+    let before: Set<string> | undefined;
+    if (v.commit && !file) {
+      try {
+        before = new Set(
+          targetRepo.status().mods.map((m) => m.id + "\0" + m.digest),
+        );
+      } catch {
+        before = undefined;
+      }
+    }
+    const result = targetRepo.resume(first, v.verify ? "verify" : "commit");
+    if (
+      v.commit &&
+      !file &&
+      before &&
+      "mods" in result &&
+      Array.isArray(result.mods)
+    ) {
+      const targets: InstallReportTarget[] = [];
+      const resultRepo =
+        "repo" in result && typeof result.repo === "string"
+          ? result.repo
+          : undefined;
+      for (const m of result.mods) {
+        if (before.has(m.id + "\0" + m.digest)) continue;
+        const modTarget = resolveModInstallTarget({
+          id: m.id,
+          alias: m.alias,
+          source: m.source,
+          digest: m.digest,
+          repo: resultRepo,
+        });
+        if (modTarget) targets.push(modTarget);
+      }
+      reportStoreInstalls(targets, { offline: !!file });
+    }
+    return result;
   }
   count(1, 100);
   const result = targetRepo.change([], p);
@@ -537,6 +766,9 @@ async function prepareAdd(refs: string[], file?: string) {
   );
   return {
     app: first.app,
+    external:
+      pending.every((item) => !item.listing) &&
+      refs.some((ref) => isRemote(ref) || ref.toLowerCase().endsWith(".zip")),
     repo: first.repo,
     localBase: pending.every((item) => item.localBase === first.localBase)
       ? first.localBase
@@ -573,21 +805,60 @@ async function launchMod(
   foreground = false,
   cargoEnv?: NodeJS.ProcessEnv,
   yes = false,
+  expectedPatch?: string,
+  offline = false,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
-  check(
-    data.apps.some((a) => a.id === requested),
-    "Unknown app: " + name,
-  );
-  const row = isRemote(ref) ? undefined : listing(data, ref);
-  // The legacy vscode search alias belongs to code-server. A listing identifies its own app.
-  const id =
+  const row =
+    isRemote(ref) || (ref.toLowerCase().endsWith(".zip") && existsSync(ref))
+      ? undefined
+      : listing(data, ref);
+  const external = row
+    ? undefined
+    : existsSync(ref)
+      ? readLocal(ref)
+      : await githubMod(ref);
+  const coordinate = requested.includes("/")
+    ? remoteLocation(requested)
+    : undefined;
+  if (coordinate)
+    check(
+      !coordinate.path &&
+        !coordinate.tail &&
+        (!coordinate.ref || /^[a-f0-9]{40}$/.test(coordinate.ref)) &&
+        coordinate.repo.toLowerCase() === external?.repo.toLowerCase(),
+      "Mod targets a different repository",
+    );
+  const requestedId =
     requested === "vscode" && row?.app === "code-server" ? row.app : requested;
-  const native = nativeApps.find((a) => a.id === id);
-  const target = data.apps.find((a) => a.id === id);
+  const listed = coordinate?.ref
+    ? undefined
+    : data.apps.find((a) =>
+        coordinate
+          ? a.repo.toLowerCase() === coordinate.repo.toLowerCase()
+          : a.id === requestedId,
+      );
+  const outside =
+    external &&
+    (coordinate ||
+      requestedId === repoId(external.repo) ||
+      requestedId === external.manifest.app)
+      ? { id: repoId(external.repo), name: external.repo, repo: external.repo }
+      : undefined;
+  const target: App | undefined =
+    listed ??
+    (outside && coordinate?.ref
+      ? { ...outside, base: coordinate.ref }
+      : outside);
   check(target, "Unknown app: " + name);
+  const id = target.id;
+  const native = nativeApps.find(
+    (a) => a.id === id && a.repo.toLowerCase() === target.repo.toLowerCase(),
+  );
   check(
-    !native || (native.repo === target.repo && native.base === target.base),
+    !native ||
+      !!coordinate?.ref ||
+      (native.repo === target.repo && native.base === target.base),
     "This version of an-mod can't build the current " +
       target.name +
       " release. Run npx an-mod@latest " +
@@ -598,13 +869,12 @@ async function launchMod(
   );
   let mod: Mod;
   if (!row) {
-    check(target.base, "Missing app source pin");
-    mod = existsSync(ref) ? readLocal(ref) : await githubMod(ref);
+    check(external, "Missing mod package");
+    mod = external;
     check(
-      mod.manifest.app === id &&
-        mod.repo.toLowerCase() === target.repo.toLowerCase() &&
-        (!native || mod.manifest.base === target.base),
-      "Expected a package for " + target.repo + " at " + target.base,
+      (!listed || coordinate || mod.manifest.app === id) &&
+        mod.repo.toLowerCase() === target.repo.toLowerCase(),
+      "Expected a package for " + target.repo,
     );
   } else {
     check(row.app === id, "Mod targets " + row.app + ", not " + name);
@@ -615,12 +885,29 @@ async function launchMod(
     mod = await fromStore(data, ref);
     validate(mod.manifest, mod.patch, true);
   }
+  if (expectedPatch !== undefined)
+    check(
+      hash(mod.patch) === expectedPatch,
+      "This mod changed. Review it again before installing.",
+    );
   const { current, custom, remember } = await launchTarget(
     target,
     dir,
     repo,
     interactive,
   );
+  if (coordinate?.ref) {
+    check(
+      !custom && (!current || current.base === coordinate.ref),
+      "Installed app differs from the pinned source. Use --dir <new parent>.",
+    );
+    if (!plan)
+      await checkRevocations(
+        [{ digest: coordinate.ref, source: requested }],
+        true,
+        "apps",
+      );
+  }
   const matches = (m: { identity?: string | undefined; digest: string }) =>
     mod.identity
       ? m.identity === mod.identity
@@ -639,12 +926,12 @@ async function launchMod(
     receipt.alias === mod.alias
   );
   check(
-    !receipt || outdated || matches(receipt),
+    !receipt || (outdated && expectedPatch === undefined) || matches(receipt),
     "A different version is installed. Review the existing stack first.",
   );
   if (current && !custom)
     check(
-      (receipt || current.base === target.base) &&
+      (receipt || !target.base || current.base === target.base) &&
         checkoutSources(rootOf(current.root)).matches(target.repo),
       "Installed app differs from the pinned source. Use --dir <new parent>.",
     );
@@ -667,6 +954,7 @@ async function launchMod(
       state: "planned",
       app: id,
       repo: target.repo,
+      appRevision: current?.base ?? target.base,
       mod: summary(mod),
       installed: !!receipt,
       warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,
@@ -679,11 +967,18 @@ async function launchMod(
       "Installing " + native.name + ". The first build takes several minutes.",
     );
   const app =
-    current ?? (await install(id, data, appHome(dir), false, false, false));
-  check(
-    app.launch.length,
-    "No known launch command. Inspect the app instructions in " + app.root,
-  );
+    current ??
+    (listed
+      ? await install(id, data, appHome(dir), false, false, false)
+      : await install(
+          coordinate?.ref ? target.repo + "@" + coordinate.ref : target.repo,
+          undefined,
+          appHome(dir),
+          false,
+          false,
+          false,
+          target.repo,
+        ));
   const stack = project(app.root);
   if (!receipt) {
     await checkInstall([mod]);
@@ -701,10 +996,60 @@ async function launchMod(
     "Mod is no longer installed",
     3,
   );
-  await authorizeLaunch(app.root, status.repo, status.mods, yes);
+  const reportLaunchInstalls = () => {
+    if (offline) return;
+    const targets: InstallReportTarget[] = [];
+    if (!current) {
+      const appTarget = resolveAppInstallTarget({
+        appId: id,
+        official: !!listed,
+        repo: listed ? undefined : target.repo,
+        revision: app.base,
+        catalog: data,
+      });
+      if (appTarget) targets.push(appTarget);
+    }
+    if (!receipt) {
+      const modTarget = row
+        ? resolveOfficialModTarget(row.id)
+        : resolveModInstallTarget(mod, data);
+      if (modTarget) targets.push(modTarget);
+    }
+    reportStoreInstalls(targets, { offline });
+  };
+  // An app can have editable source without a known build command. Never
+  // invent one or claim a running app. Leave a user's own checkout untouched.
+  if (!hasLaunchCommand(app, status.commit)) {
+    const source = custom
+      ? undefined
+      : ensureActiveSource(app, status.commit).source;
+    const location = source ?? status.branch + " in " + app.root;
+    const next =
+      "Changes prepared at " +
+      location +
+      ". Follow the project's build instructions. Only run code from authors you trust.";
+    return {
+      state: "source_ready",
+      source,
+      root: app.root,
+      branch: status.branch,
+      mod: mod.manifest.id,
+      next,
+      brief: next,
+    };
+  }
+  await authorizeLaunch(app.root, status.repo, status.mods, yes, app);
   remember?.();
+  const launched = await openApp(
+    app,
+    foreground,
+    status.commit,
+    !custom,
+    cargoEnv,
+  );
+  reportLaunchInstalls();
   return {
-    ...(await openApp(app, foreground, status.commit, !custom, cargoEnv)),
+    ...launched,
     root: app.root,
     branch: status.branch,
     mod: mod.manifest.id,

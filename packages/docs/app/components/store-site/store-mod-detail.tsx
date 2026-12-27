@@ -9,8 +9,10 @@ import { pictureCredit } from "./guides/picture-credits";
 import { fullModCredits } from "./guides/works";
 import { TerminalInstall } from "./store-command";
 import {
+  communityInstallCommand,
   isInstallableCommunityMod,
   isListableCommunityMod,
+  isRepoHostMod,
   type CommunityMod,
 } from "./store-community-mods";
 import {
@@ -21,6 +23,11 @@ import {
 } from "./store-community-ui";
 import { apps, withdrawnMods } from "./store-content";
 import { Highlights } from "./store-highlights";
+import {
+  communityStoreInstallItem,
+  officialStoreInstallItem,
+  StoreInstallCount,
+} from "./store-install-count";
 import { modBenefits } from "./store-mod-benefits";
 import { modDetail, type ModComparisonDetail } from "./store-mod-details";
 import {
@@ -103,12 +110,14 @@ function ModDetailHeader({
   name,
   host,
   originLine,
+  installItem,
   actions,
 }: {
   icon: ReactNode;
   name: string;
   host: ReactNode;
   originLine?: ReactNode;
+  installItem?: string | undefined;
   actions: ReactNode;
 }) {
   return (
@@ -124,9 +133,18 @@ function ModDetailHeader({
               {host}
               <span>·</span>
               {originLine}
+              <StoreInstallCount kind="mod" item={installItem} prefix="·" />
             </div>
           ) : (
-            host
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--b-text-secondary)]">
+              {host}
+              <StoreInstallCount
+                kind="mod"
+                item={installItem}
+                prefix="·"
+                className="mt-1"
+              />
+            </div>
           )}
         </div>
       </div>
@@ -152,16 +170,23 @@ function CommunityGet({ mod }: { mod: CommunityMod }) {
   // Community listings aren't in Desktop's built-in slug map. Open search only.
   const query = new URLSearchParams({ tab: "mods", q: mod.name });
   const desktop = "agentnative-app://store/?" + query;
+  const command = communityInstallCommand(mod, !available);
+  // Desktop has no page for an app that only exists as a GitHub repository,
+  // so the terminal command is the one way in.
+  if (isRepoHostMod(mod))
+    return command ? (
+      <TerminalInstall
+        beside={false}
+        command={command}
+        label={available ? undefined : t("store.community.inspect")}
+      />
+    ) : null;
   return (
     <div className="flex max-w-full items-center gap-1">
-      {mod.path && mod.sourceUrl && (
+      {command && (
         <TerminalInstall
           beside
-          command={
-            "npx an-mod@latest add " +
-            mod.sourceUrl +
-            (available ? "" : " --plan")
-          }
+          command={command}
           label={available ? undefined : t("store.community.inspect")}
         />
       )}
@@ -236,6 +261,7 @@ function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
         name={mod.name}
         host={<CommunityHostLink mod={mod} />}
         originLine={<CommunityOrigin mod={mod} />}
+        installItem={listed ? communityStoreInstallItem(mod.id) : undefined}
         actions={listed && <CommunityGet mod={mod} />}
       />
       {!listed && (
@@ -328,6 +354,11 @@ function OfficialModDetail({
       <ModDetailHeader
         icon={<ModIcon mod={mod} size={56} showHost={false} />}
         name={name}
+        installItem={
+          withdrawnMods.has(mod.id)
+            ? undefined
+            : officialStoreInstallItem(mod.id)
+        }
         host={
           listed ? (
             <Link

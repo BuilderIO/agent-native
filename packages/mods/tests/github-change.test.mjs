@@ -387,7 +387,7 @@ test("ambiguous, oversized and unsupported fork changes are refused whole", asyn
     {
       name: "too many files",
       extra: (repo) => {
-        for (let i = 0; i < 31; i++)
+        for (let i = 0; i < 101; i++)
           write(repo, "bulk/file-" + i + ".txt", "bulk " + i + "\n");
         commit(repo, "Add bulk files");
       },

@@ -224,6 +224,8 @@ function matchesCommunity(term: string, mod: CommunityMod): boolean {
     mod.creator,
     host?.name ?? "",
     ...(host?.aliases ?? []),
+    // An app without an official page is found by its GitHub repository.
+    ...(mod.target ? [mod.target.repo, ...mod.target.repo.split("/")] : []),
   ]);
 }
 
@@ -308,9 +310,11 @@ function CommunitySection({
     communityModListing(mod, t, path, origin !== "community"),
   );
   if (term) return <ModListingRows listings={listings} showApp />;
+  // Official hosts first, then each GitHub repository on its own.
+  const rank = (id: string) =>
+    id.includes("/") ? modAppIds.length : modAppIds.indexOf(id as ModAppId);
   const hostIds = [...new Set(listed.map((mod) => mod.app))].sort(
-    (a, b) =>
-      modAppIds.indexOf(a as ModAppId) - modAppIds.indexOf(b as ModAppId),
+    (a, b) => rank(a) - rank(b) || a.localeCompare(b),
   );
   const body = (
     <div className="flex min-w-0 flex-col gap-8">

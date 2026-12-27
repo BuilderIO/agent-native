@@ -150,7 +150,7 @@ All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 
 ## Add a mod from a link or ZIP
 
 > **Only run code you trust.**
-> A mod can use the app’s access to your data and tools. The CLI lists what it detects and tells you if no AI check ran.
+> Community code can run with your permissions. Only install it if you trust the author. Automated checks can miss harmful code.
 
 Use a link from Apps & Mods or a ZIP from a friend. See which files will change before you install.
 
@@ -162,7 +162,7 @@ npx an-mod add ./compact-sidebar.zip
 
 For a focused T3 Code change, you can also paste a GitHub fork, a branch or an existing pull request. The CLI finds the common base and pins the change to a commit. For a fork with unrelated work, ask the author to share just the feature you want.
 
-The CLI checks the final changes and asks before running them. It blocks withdrawn mods, unsupported startup changes and undeclared network destinations, even with `--yes`. You can remove a mod when the withdrawal list is offline.
+Mods can edit server, desktop, native, build and dependency files. The CLI reports the changes it detects and asks before running the code. A withdrawn mod stays blocked even with `--yes`. You can remove it offline. If there’s no known launch command, the CLI shows where to find the modified source.
 
 ### GitHub package links
 
@@ -260,6 +260,16 @@ Run `update --check` to check all registered CLI apps in scope, including idle o
 The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.
+
+## Privacy and install counts
+
+After a successful CLI install of a public official app or mod, or a publicly listed community app or mod, the CLI sends a non-blocking background count report to `https://labs.agent-native.com/dispatch/_agent-native/store-installs` containing only four fields: `kind` (`app` or `mod`), public listing `item` (`official/<slug>` or `community/<uuid>`), `source` (`cli`), and an item-specific 64-character hex deduplication nonce.
+
+The nonce is derived from a persistent random local ID. When Agent-Native Desktop is installed, the CLI reads `~/.agent-native-desktop/userdata/anonymous-id` read-only so CLI and Desktop installs of the same item deduplicate; otherwise the CLI keeps a random seed in `~/.agent-native/mods/install-counter-id` (mode `0600`). Different items produce unrelated nonces.
+
+Failed installs, `--plan` runs, local folders, ZIPs, forks, pull requests, custom `--catalog` runs, and unlisted or private repositories are never reported, and no private paths, URLs, repository names, usernames, or credentials are sent. Reporting is automatically disabled in CI, test, and QA environments (`CI`, `NODE_ENV=test`, `AGENT_NATIVE_QA`, `AN_MOD_TEST_PROFILE`, and related runners) and whenever `DO_NOT_TRACK=1`, `AGENT_NATIVE_TELEMETRY=0`, `AGENT_NATIVE_INSTALL_COUNTS=0`, or `T3CODE_TELEMETRY_ENABLED=0` is set.
+
+Public install counts are off by default on the Store. When enabled, `an-mod info` includes an optional `installs` count for publicly listed mods and omits it whenever counts are disabled, below threshold, unavailable, or unlisted.
 
 ## Local development
 

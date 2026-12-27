@@ -1244,6 +1244,8 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    installCount_one: "{{formatted}}회 설치",
+    installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
@@ -1288,16 +1290,16 @@ const koKR = {
       community: "커뮤니티",
       originLabel: "출처",
       shelf: "커뮤니티 모드",
+      appsShelf: "커뮤니티 앱",
       byCreator: "{{creator}} 님",
       revision: "리비전 {{revision}}",
       basicPassedDetail: "기본 검사 통과",
       basicFailed: "기본 검사 실패",
       basicPending: "기본 검사 보류 중",
       basicNotRun: "기본 검사가 실행되지 않음",
-      aiPassed: "Agent-Native AI 스캔 통과",
+      aiPassed: "AI가 코드에서 뚜렷한 보안 문제를 발견하지 못했습니다.",
       aiFailed: "Agent-Native AI 스캔에서 문제가 발견됨",
       aiPending: "Agent-Native AI 스캔 보류 중",
-      aiNotRun: "AI 검토를 실행하지 않았습니다.",
       securityChecks: "보안 검사",
       loadingChanges: "변경 사항을 불러오는 중…",
       changesError: "변경 사항을 불러올 수 없습니다.",
@@ -1306,14 +1308,23 @@ const koKR = {
         "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",
       t3Access:
         "이 모드는 T3 Code의 채팅, 파일 및 에이전트 도구에 접근할 수 있습니다.",
-      hostWarning: "이 모드는 {{app}}과 같은 권한으로 실행됩니다.",
+      accessTitle: "이 코드가 무엇을 할 수 있나요?",
+      accessDescription:
+        "커뮤니티 코드는 앱의 모든 부분을 변경할 수 있습니다. 파일을 읽거나, 명령을 실행하거나, 인터넷으로 데이터를 보낼 수 있습니다.",
+      hostWarning:
+        "{{creator}} 님을 신뢰하는 경우에만 설치하세요. 이 코드는 독립적인 검토를 거치지 않았습니다.",
       hostWarningAccess:
         "이 모드는 {{app}}에서 {{access}}을(를) 사용할 수 있습니다.",
       loading: "커뮤니티 모드를 불러오는 중…",
+      appsLoading: "커뮤니티 앱을 불러오는 중…",
       loadError:
         "지금은 커뮤니티 모드를 불러올 수 없습니다. 공식 모드는 계속 작동합니다.",
       loadErrorTitle: "커뮤니티 모드를 불러올 수 없습니다",
       empty: "지금은 등록된 커뮤니티 모드가 없습니다.",
+      appsLoadErrorTitle: "커뮤니티 앱을 불러올 수 없습니다",
+      appsLoadError:
+        "지금은 커뮤니티 앱을 불러올 수 없습니다. 공식 앱은 계속 작동합니다.",
+      appsEmpty: "지금은 등록된 커뮤니티 앱이 없습니다.",
       retry: "다시 시도",
       share: "링크 복사",
       copied: "링크가 복사되었습니다",
@@ -1325,6 +1336,7 @@ const koKR = {
     report: {
       button: "신고",
       title: "이 모드 신고",
+      appTitle: "이 앱 신고",
       body: "{{name}}에서 어떤 일이 있었는지 알려 주세요.",
       reasonLabel: "무엇이 잘못되었나요?",
       reasonPlaceholder: "이 리비전의 문제를 설명해 주세요.",
@@ -1336,6 +1348,8 @@ const koKR = {
       sentTitle: "신고해 주셔서 감사합니다",
       sentBody:
         "이 리비전을 검토하겠습니다. 신고해도 설치된 사본은 바뀌지 않습니다. 더 이상 필요하지 않으면 Agent-Native에서 모드를 제거하세요.",
+      appSentBody:
+        "이 신고를 검토하겠습니다. 설치된 사본은 제거할 때까지 컴퓨터에 남아 있습니다.",
       error:
         "신고를 보내지 못했습니다. 입력한 내용은 그대로 있습니다. 잠시 후 다시 시도해 주세요.",
       limit:

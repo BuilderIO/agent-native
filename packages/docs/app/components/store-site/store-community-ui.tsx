@@ -31,8 +31,13 @@ import {
 import { copyText } from "../website-redesign/ds/clipboard";
 import { useSnackbar } from "../website-redesign/ds/snackbar";
 import { ModChanges } from "./store-community-changes";
-import { communityModPath, type CommunityMod } from "./store-community-mods";
+import {
+  communityModPath,
+  isRepoHostMod,
+  type CommunityMod,
+} from "./store-community-mods";
 import { ReportCommunityMod } from "./store-community-report";
+import { CommunityTrust } from "./store-community-trust";
 import { hostApp } from "./store-mod-hosts";
 import { useStorePath } from "./store-site-flag";
 import { AppIcon } from "./store-tiles";
@@ -72,7 +77,7 @@ function CheckResults({ mod }: { mod: CommunityMod }) {
   const aiDetail =
     mod.checks.aiScan === "passed"
       ? t("store.community.aiPassed", {
-          defaultValue: "Agent-Native AI scan passed",
+          defaultValue: "AI found no obvious security issues in the code.",
         })
       : mod.checks.aiScan === "failed"
         ? t("store.community.aiFailed", {
@@ -82,21 +87,22 @@ function CheckResults({ mod }: { mod: CommunityMod }) {
           ? t("store.community.aiPending", {
               defaultValue: "Agent-Native AI scan pending",
             })
-          : t("store.community.aiNotRun", {
-              defaultValue: "No AI review was run.",
-            });
+          : null;
   return (
     <div className="grid gap-2 pt-2 leading-relaxed">
-      {mod.app === "t3" && mod.access.length > 0 && (
+      {mod.app === "t3" && (
+        <p className="m-0">{t("store.community.t3Access")}</p>
+      )}
+      {mod.access.length > 0 && (
         <p className="m-0">
           {t("store.community.hostWarningAccess", {
-            app: "T3 Code",
+            app: hostApp(mod.app)?.name ?? mod.app,
             access: mod.access.join(", "),
           })}
         </p>
       )}
       {checkLine(basicPassed, basicDetail)}
-      {checkLine(mod.checks.aiScan === "passed", aiDetail)}
+      {aiDetail && checkLine(mod.checks.aiScan === "passed", aiDetail)}
       <p className="m-0 mt-2 max-w-[68ch] leading-relaxed">
         {t("store.community.howChecksBody", {
           defaultValue:
@@ -114,26 +120,7 @@ function CheckResults({ mod }: { mod: CommunityMod }) {
 }
 
 export function CommunityHostWarning({ mod }: { mod: CommunityMod }) {
-  const t = useT();
-  const host = hostApp(mod.app);
-  const text =
-    mod.app === "t3"
-      ? t("store.community.t3Access")
-      : mod.access.length
-        ? t("store.community.hostWarningAccess", {
-            defaultValue: "This mod can use {{access}} in {{app}}.",
-            access: mod.access.join(", "),
-            app: host?.name ?? mod.app,
-          })
-        : t("store.community.hostWarning", {
-            defaultValue: "This mod runs with the same access as {{app}}.",
-            app: host?.name ?? mod.app,
-          });
-  return (
-    <p className="m-0 max-w-[68ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-      {text}
-    </p>
-  );
+  return <CommunityTrust owner={mod.creator} href={mod.creatorUrl} />;
 }
 
 export function CommunityOrigin({ mod }: { mod: CommunityMod }) {
@@ -148,7 +135,7 @@ export function CommunityOrigin({ mod }: { mod: CommunityMod }) {
         <a
           href={mod.creatorUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="ugc nofollow noopener noreferrer"
           className="text-inherit underline underline-offset-4"
         >
           {creator}
@@ -257,7 +244,7 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
                   className={action}
                   href={mod.sourceUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="ugc nofollow noopener noreferrer"
                   aria-label={source}
                 >
                   <IconBrandGithub size={18} aria-hidden />
@@ -270,7 +257,7 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
                   className={action}
                   href={mod.homepage}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="ugc nofollow noopener noreferrer"
                   aria-label={homepage}
                 >
                   <IconWorld size={18} aria-hidden />
@@ -314,7 +301,21 @@ export function CommunityActions({ mod }: { mod: CommunityMod }) {
 export function CommunityHostLink({ mod }: { mod: CommunityMod }) {
   const path = useStorePath();
   const host = hostApp(mod.app);
-  if (!host) return null;
+  if (!host) {
+    // No official page: name the app by its GitHub repository.
+    if (!mod.target || !isRepoHostMod(mod)) return null;
+    return (
+      <a
+        className="inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"
+        href={"https://github.com/" + mod.target.repo}
+        target="_blank"
+        rel="ugc nofollow noopener noreferrer"
+      >
+        <IconBrandGithub size={18} aria-hidden className="shrink-0" />
+        {mod.target.repo}
+      </a>
+    );
+  }
   return (
     <Link
       className="inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)] underline-offset-4 hover:underline"

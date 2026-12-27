@@ -25,7 +25,7 @@ import {
 // A fork branch or pull request becomes one source mod only when it is a
 // focused, text-only change. Larger or ambiguous histories are refused
 // instead of being cropped into something the author did not ship.
-const maxFiles = 30;
+const maxFiles = 100;
 const maxChangedLines = 4000;
 const maxCommits = 50;
 const maxPatchBytes = 2 * 1024 * 1024;
@@ -519,7 +519,7 @@ async function synthesizeChange(spec: ChangeSpec): Promise<Mod> {
       spec.label + " is larger than one mod can carry (2 MiB at most).",
     );
     check(
-      !/^(?:new file mode (?!100644)|deleted file mode|old mode|new mode|Binary files )/m.test(
+      !/^(?:new file mode (?!100(?:644|755))|deleted file mode|old mode|new mode|Binary files )/m.test(
         patch,
       ),
       spec.label +

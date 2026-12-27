@@ -1269,6 +1269,9 @@ const esES = {
       },
     },
     freeAlternative: "Alternativa gratuita y de código abierto a {{product}}",
+    installCount_one: "{{formatted}} instalación",
+    installCount_many: "{{formatted}} instalaciones",
+    installCount_other: "{{formatted}} instalaciones",
     terminalInstall: "Instalar desde el terminal",
     getPaused:
       "La descarga está en pausa mientras corregimos un fallo con las fotos RAW.",
@@ -1311,16 +1314,17 @@ const esES = {
       community: "Comunidad",
       originLabel: "Origen",
       shelf: "Mods de la comunidad",
+      appsShelf: "Aplicaciones de la comunidad",
       byCreator: "Por {{creator}}",
       revision: "Revisión {{revision}}",
       basicPassedDetail: "Comprobaciones básicas superadas",
       basicFailed: "Las comprobaciones básicas fallaron",
       basicPending: "Comprobaciones básicas pendientes",
       basicNotRun: "Comprobaciones básicas no ejecutadas",
-      aiPassed: "El escaneo con IA de Agent-Native se superó",
+      aiPassed:
+        "La IA no encontró problemas de seguridad evidentes en el código.",
       aiFailed: "El escaneo con IA de Agent-Native encontró problemas",
       aiPending: "Escaneo con IA de Agent-Native pendiente",
-      aiNotRun: "No se ha revisado con IA.",
       securityChecks: "Controles de seguridad",
       loadingChanges: "Cargando cambios…",
       changesError: "No se pudieron cargar los cambios.",
@@ -1329,13 +1333,22 @@ const esES = {
         "Los controles pueden pasar por alto código malicioso. Un mod puede usar los mismos archivos, cuentas y herramientas que la aplicación. Eliminarlo no deshace las acciones que ya realizó.",
       t3Access:
         "Este mod puede acceder a tus chats, archivos y herramientas de agente en T3 Code.",
-      hostWarning: "Este mod tiene los mismos permisos que {{app}}.",
+      accessTitle: "¿Qué puede hacer este código?",
+      accessDescription:
+        "El código de la comunidad puede cambiar cualquier parte de la aplicación. Podría leer tus archivos, ejecutar comandos o enviar datos a través de internet.",
+      hostWarning:
+        "Instala el código solo si confías en {{creator}}. No se ha revisado de forma independiente.",
       hostWarningAccess: "Este mod puede usar {{access}} en {{app}}.",
       loading: "Cargando mods de la comunidad…",
+      appsLoading: "Cargando aplicaciones de la comunidad…",
       loadError:
         "Los mods de la comunidad no se están cargando ahora. Los mods oficiales siguen funcionando.",
       loadErrorTitle: "Los mods de la comunidad no se cargan",
       empty: "Ahora mismo no hay mods de la comunidad publicados.",
+      appsLoadErrorTitle: "Las aplicaciones de la comunidad no se cargan",
+      appsLoadError:
+        "Las aplicaciones de la comunidad no se están cargando ahora. Las aplicaciones oficiales siguen funcionando.",
+      appsEmpty: "Ahora mismo no hay aplicaciones de la comunidad publicadas.",
       retry: "Intentar de nuevo",
       share: "Copiar enlace",
       copied: "Enlace copiado",
@@ -1347,6 +1360,7 @@ const esES = {
     report: {
       button: "Informar",
       title: "Informar sobre este mod",
+      appTitle: "Informar sobre esta aplicación",
       body: "Cuéntanos qué pasó con {{name}}.",
       reasonLabel: "¿Qué está mal?",
       reasonPlaceholder: "Describe el problema con esta revisión.",
@@ -1358,6 +1372,8 @@ const esES = {
       sentTitle: "Gracias por informar",
       sentBody:
         "Revisaremos esta revisión. Informar no cambia tu copia instalada; elimina el mod en Agent-Native si no quieres conservarlo.",
+      appSentBody:
+        "Revisaremos este informe. Tu copia instalada permanecerá en tu ordenador hasta que la elimines.",
       error:
         "No pudimos enviar el informe. Tu texto sigue ahí; inténtalo de nuevo en un momento.",
       limit:

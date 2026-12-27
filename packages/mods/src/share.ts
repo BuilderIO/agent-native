@@ -229,7 +229,7 @@ export async function share(
     },
   };
   validate(manifest, patch);
-  checkSource(patch, repo, manifest.metadata.networkHosts);
+  checkSource(patch, manifest.metadata.networkHosts);
   const files: Files = {
     "mod.json": Buffer.from(JSON.stringify(manifest, null, 2) + "\n"),
     "README.md": Buffer.from("# " + title + "\n\n" + description + "\n"),

@@ -1253,6 +1253,8 @@ const enUS = {
       },
     },
     freeAlternative: "Free, open-source alternative to {{product}}",
+    installCount_one: "{{formatted}} install",
+    installCount_other: "{{formatted}} installs",
     terminalInstall: "Install from the terminal",
     getPaused: "Get is paused while we fix a crash with RAW photos.",
     getPausedSaving: "Get is paused while we fix saving in the Mac app.",
@@ -1294,16 +1296,16 @@ const enUS = {
       community: "Community",
       originLabel: "Origin",
       shelf: "Community mods",
+      appsShelf: "Community apps",
       byCreator: "By {{creator}}",
       revision: "Revision {{revision}}",
       basicPassedDetail: "Basic checks passed",
       basicFailed: "Basic checks failed",
       basicPending: "Basic checks pending",
       basicNotRun: "Basic checks not run",
-      aiPassed: "Agent-Native AI scan passed",
+      aiPassed: "AI found no obvious security issues in the code.",
       aiFailed: "Agent-Native AI scan found problems",
       aiPending: "Agent-Native AI scan pending",
-      aiNotRun: "No AI review was run.",
       securityChecks: "Security checks",
       loadingChanges: "Loading changes…",
       changesError: "Couldn’t load the changes.",
@@ -1312,13 +1314,22 @@ const enUS = {
         "Checks can miss harmful code. A mod can use the same files, accounts and tools as its app. Removing it cannot undo actions it already took.",
       t3Access:
         "This mod can access your chats, files and agent tools in T3 Code.",
-      hostWarning: "This mod runs with the same access as {{app}}.",
+      accessTitle: "What can this code do?",
+      accessDescription:
+        "Community code can change any part of the app. It could read your files, run commands or send data over the internet.",
+      hostWarning:
+        "Only install if you trust {{creator}}. This code hasn’t been independently reviewed.",
       hostWarningAccess: "This mod can use {{access}} in {{app}}.",
       loading: "Loading community mods…",
+      appsLoading: "Loading community apps…",
       loadError:
         "Community mods aren’t loading right now. Official mods still work.",
       loadErrorTitle: "Community mods aren’t loading",
       empty: "No community mods are listed right now.",
+      appsLoadErrorTitle: "Community apps aren’t loading",
+      appsLoadError:
+        "Community apps aren’t loading right now. Official apps still work.",
+      appsEmpty: "No community apps are listed right now.",
       retry: "Try again",
       share: "Copy link",
       copied: "Link copied",
@@ -1330,6 +1341,7 @@ const enUS = {
     report: {
       button: "Report",
       title: "Report this mod",
+      appTitle: "Report this app",
       body: "Tell us what happened with {{name}}.",
       reasonLabel: "What’s wrong?",
       reasonPlaceholder: "Describe the problem with this revision.",
@@ -1341,6 +1353,8 @@ const enUS = {
       sentTitle: "Thanks for reporting",
       sentBody:
         "We’ll review this revision. Reporting doesn’t change your installed copy; remove the mod in Agent-Native if you don’t want to keep it.",
+      appSentBody:
+        "We’ll look into this report. Your installed copy stays on your computer until you remove it.",
       error:
         "We couldn’t send the report. Your text is still here; try again in a moment.",
       limit:
@@ -4657,12 +4671,16 @@ type PluralKey =
   `${string}_${"zero" | "one" | "two" | "few" | "many" | "other"}`;
 
 /** Locales supply only the plural categories their language uses. */
-export type PluralLocaleMessages = Omit<typeof enUS, "siteContent"> & {
-  siteContent: {
-    [K in keyof typeof enUS.siteContent as K extends PluralKey
-      ? never
-      : K]: (typeof enUS.siteContent)[K];
-  } & Record<PluralKey, string>;
+type LocalizedPlurals<T> = {
+  [K in keyof T as K extends PluralKey ? never : K]: T[K];
+} & Record<PluralKey, string>;
+
+export type PluralLocaleMessages = Omit<
+  typeof enUS,
+  "siteContent" | "store"
+> & {
+  siteContent: LocalizedPlurals<typeof enUS.siteContent>;
+  store: typeof enUS.store & Record<PluralKey, string>;
 };
 
 export default enUS;

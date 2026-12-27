@@ -13,7 +13,7 @@ export function inspectModPatch(
   function inspectFile() {
     if (!file) return;
     const code = added.join("\n");
-    const finding = (reason: string) => blocked.add(file + ": " + reason);
+    const finding = (reason: string) => warnings.add(file + ": " + reason);
     if (
       /(?:^|\/)(?:package\.json|(?:pnpm-lock|yarn\.lock|bun\.lockb?|package-lock|npm-shrinkwrap|Cargo\.lock|Cargo\.toml|deno\.json|(?:webpack|rollup|vite|electron|next|babel|tsup)\.config)(?:\..*)?|\.npmrc|\.yarnrc.*|\.pnpmfile.*|Makefile|Dockerfile|build\.rs|(?:preinstall|postinstall|start|bootstrap)\.[\w.]+)$/i.test(
         file,
@@ -63,8 +63,8 @@ export function inspectModPatch(
           url.password ||
           !declaredHosts.includes(url.host)
         )
-          finding("undeclared or unsupported network address " + url.host);
-        else warnings.add(file + ": connects to " + url.host);
+          finding("references an undeclared or non-HTTPS address, " + url.host);
+        else warnings.add(file + ": references " + url.host);
       } catch {
         finding("unrecognized network address");
       }
@@ -82,7 +82,7 @@ export function inspectModPatch(
   for (const line of patch.split("\n")) {
     if (line.startsWith("diff --git ")) {
       inspectFile();
-      file = /^diff --git a\/(\S+) b\/\1$/.exec(line)?.[1] ?? "";
+      file = /^diff --git a\/(.+) b\/\1$/.exec(line)?.[1] ?? "";
       if (!file) blocked.add("Unsupported file change");
       else files.push(file);
       added = [];
