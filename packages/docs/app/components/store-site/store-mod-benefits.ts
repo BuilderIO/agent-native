@@ -204,13 +204,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-compare-ocr": {
     intro:
-      "**Fix searchable text** that doesn’t match a scanned page without changing the picture of the page.",
+      "**Correct the searchable text** in a scanned PDF while keeping the page image intact.",
     points: [
-      "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
+      "PdfCraft reads the scan again on your computer and flags differences. For example, the scan might say “soon” where the searchable text says “now”.",
       "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
     ],
     howTo:
-      "Open OCR Verify, review the differences and select only the replacements you want.",
+      "In Scan & OCR, choose Correct recognized text. Turn on Compare embedded text and click Run OCR.",
   },
   "pdfcraft-find-duplicates": {
     intro:
@@ -244,10 +244,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-find-blanks": {
     intro:
-      "**Find blank backs** in a double-sided scan without deleting anything automatically.",
+      "**Spot blank pages** in a double-sided scan before you share the PDF.",
     points: [
-      "PdfCraft checks the pages locally and selects likely blanks for review.",
-      "Check the thumbnails for faint initials or pencil marks before deleting pages.",
+      "PdfCraft checks pages on your computer and selects likely blanks. It deletes nothing until you confirm.",
+      "Look for faint initials or pencil marks before deleting. Undo restores the whole group.",
     ],
     howTo:
       "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page.",
@@ -256,11 +256,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Ask a question beside the clause it concerns and **keep the answer in the comment thread**.",
     points: [
-      "Highlight a renewal clause and ask when the notice period starts.",
-      "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
+      "Highlight a renewal clause and ask when the notice period starts. Anyone you share the saved PDF with can read the conversation.",
+      "Posting or saving a tagged comment sends it to the assistant with a short page excerpt if available. Replies also include the parent comment.",
     ],
     howTo:
-      "Type @ in the Comments panel and choose a connected assistant. Check the text before posting.",
+      "Type @ in the Comments panel and choose a connected assistant. If the page has no readable text, quote the relevant passage in your comment.",
   },
   "pdfcraft-interleave-scans": {
     intro:
@@ -1132,24 +1132,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Keep your inbox list on the left and read the selected conversation on the right**, without opening each message in turn.",
     points: [
-      "The list stays put while you read, so the next message is one click away.",
-      "You need a window at least 1024 px wide.",
+      "Drag the divider between the list and the message to resize them, or double-click it to reset.",
+      "Needs a window at least 1024 px wide.",
     ],
     howTo:
-      "Turn on the reading pane; the conversation opens beside your inbox list.",
+      "Turn on Reading pane, then click a message or press J to step through conversations.",
   },
   "mail-compose-dock": {
     intro:
       "Write a draft while **keeping your inbox in view**, instead of a compose window covering the mail you are answering.",
-    points: ["You can check the original message while you write your reply."],
+    points: [
+      "Minimize the draft to a bottom bar or expand it when you want more room.",
+      "Open drafts appear as tabs in the composer’s title bar.",
+    ],
     howTo:
-      "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
+      "Start a new message or reply with Docked Compose on to write from the bottom corner.",
   },
   "mail-unanswered-questions": {
     intro:
       "**Spot the question in someone’s message that your draft hasn’t answered**, before you send the reply.",
     points: [
-      "It points out gaps between what was asked and what your draft covers.",
       "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
     ],
     howTo:
@@ -1310,17 +1312,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Add up path lengths by layer and copy the totals for a cutting estimate**, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
-      "Lines, arcs, circles and polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
+      "Lines, arcs, circles and lightweight polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
       "The calculation makes no edits to your drawing.",
     ],
-    howTo: "Choose Tools → Total paths, then copy the totals by layer.",
+    howTo: "Choose Tools → Total paths, then click Copy layer totals.",
   },
   "cadcraft-group-circles": {
     intro:
       "Compare circle diameters and copy center coordinates by layer, **ready to check which circles are holes before machining**.",
     points: [
       "Expand a diameter to see its layers and center coordinates in drawing units, and copy the full schedule for a spreadsheet.",
-      "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
+      "Only standalone circles count (blocks are excluded). With no selection, all layers of the active space are included, even hidden ones.",
+      "The calculation makes no edits to your drawing.",
     ],
     howTo:
       "Choose Tools → Group circles. Select objects first to limit the scope.",
@@ -1392,7 +1395,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
-      "Marks go onto a separate label track, leaving your audio untouched. Adjust the thump level (-30 dB by default) and merge gap (250 ms) to fit the voice.",
+      "Marks go onto a separate label track, leaving your audio untouched. Set how strong a thump has to be before it’s marked, and how close together nearby pops merge.",
       "Review the results, since rumble and low voices can also trigger the detector.",
     ],
     howTo:
@@ -1402,8 +1405,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
-      "Splits the voice at 5500 Hz by default (3000 to 10000 Hz) and lowers only the upper band when it crosses the threshold (-30 dB by default).",
-      "Set the reduction (0 to 100%) to zero to bypass processing, and Undo in Audacity restores the original audio.",
+      "Choose where the high-end reduction starts, how loud harsh sounds have to get before it steps in, and how much to soften them.",
+      "Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
       "Select the speech, then under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",

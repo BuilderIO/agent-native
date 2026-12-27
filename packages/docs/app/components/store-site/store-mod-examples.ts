@@ -334,13 +334,6 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
   },
-  "hyperframes-linked-narration": {
-    intro:
-      "Replace a spoken line and its caption together, with one Undo for both.",
-    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
-  },
   "openslide-print-handouts": {
     intro:
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
