@@ -38,7 +38,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Put a **readable code sample** next to the part of a diagram it explains.",
     points: [
       "Choose a language to color the syntax.",
-      "Change the window’s title or switch between light and dark code themes.",
+      "Change the window’s title or switch between light and dark code themes. Drag the window wider if a long line wraps.",
     ],
     howTo:
       "Choose Code window and paste your code. Double-click the window to edit it again.",

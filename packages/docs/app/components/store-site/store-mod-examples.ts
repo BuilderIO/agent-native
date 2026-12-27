@@ -46,19 +46,12 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
   },
-  "excalidraw-code-window": {
-    intro:
-      "Put a short piece of code in its own window on the board. It gets syntax colors and stays editable, right next to your boxes and arrows.",
-    heading: "Match the window to a Python script", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Select the window and find Code Window in the panel on the left. Change TypeScript to Python, and a title that still says app.ts becomes main.py. Switch Code theme from Dark to Light for a handout that will be printed. If a long line wraps, drag the window wider. The language list also has JavaScript, Rust, JSON, Bash and CSS.",
-  },
   "excalidraw-dark": {
     intro:
       "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
     heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
+      "You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
   "excalidraw-insert-equation": {
     intro:
@@ -98,7 +91,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Turn the frames on your board into slides and step through them one at a time, with the toolbars out of the way.",
     heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. Open Slides in the sidebar and choose Sort left to right. The frames stay where they are on the board. A frame you add later goes to the end, so sort again if it belongs earlier.",
+      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. A frame you add later goes to the end, so sort again if it belongs earlier.",
   },
   "figcraft-compare-gaps": {
     intro:
