@@ -231,6 +231,20 @@ export const sibelius: GuideData = {
       name: "MuseScore Studio",
       love: "**People love that MuseScore Studio is free and good enough to replace paid notation software.**",
       miss: "**They miss smoother note entry.**",
+      quotes: [
+        {
+          text: "I tried it first and then said, well, let me try the commercial products, they MUST be better, right? But for what I need, I actually like MuseScore better and went back to it",
+          emphasis: "for what I need, I actually like MuseScore better",
+          source: "Mastodon, 2026",
+          href: "https://hachyderm.io/@constantorbit/117102052943709235",
+        },
+        {
+          text: "…muse score is incredibly stubborn about making sure that you have exactly the number of notes and durations in each bar.",
+          emphasis: "incredibly stubborn about making sure",
+          source: "Hacker News, 2022",
+          href: "https://news.ycombinator.com/item?id=33992469",
+        },
+      ],
     },
   ],
   questions: [
