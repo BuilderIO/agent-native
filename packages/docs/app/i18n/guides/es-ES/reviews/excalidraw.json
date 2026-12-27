@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro mantiene sus tableros en línea, así que el tiempo que tardara incluiría los servidores de Miro y tu conexión."
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "La nota solo cubre la apertura de diagramas de flujo Mermaid. Puedes traer un diagrama de flujo desde Miro, pero no puedes importar un tablero completo."

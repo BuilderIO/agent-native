@@ -284,11 +284,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/dbdiagram-io": {
     "dbdiagram.io": {
-      Performance: {
-        sentence:
-          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
@@ -738,13 +733,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Mermaid Live Editor": {
-      Performance: {
-        sentence:
-          "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
-    },
+    "Mermaid Live Editor": {},
     drawDB: {
       "User feedback": {
         sentence:
@@ -810,13 +799,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/miro": {
-    "Mermaid Live Editor": {
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
-    },
+    "Mermaid Live Editor": {},
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
@@ -847,11 +830,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
@@ -1522,11 +1500,6 @@ export const gradeReasons: Partial<
   },
   "reviews/drawdb": {
     "dbdiagram.io": {
-      Performance: {
-        sentence:
-          "dbdiagram.io runs on its maker’s website, while we timed drawDB and ChartDB from copies on one Mac without an internet connection. A time for dbdiagram.io would include its servers and the connection.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence:
           "We haven’t verified the 10 firsthand opinions needed to grade user feedback for dbdiagram.io.",
@@ -1562,13 +1535,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Mermaid Live Editor": {
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
-        status: "Not tested",
-      },
-    },
+    "Mermaid Live Editor": {},
   },
   "reviews/figcraft": {
     Figma: {
@@ -1622,11 +1589,6 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
@@ -1816,13 +1778,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Mermaid Live Editor": {
-      Performance: {
-        sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
-      },
-    },
+    "Mermaid Live Editor": {},
   },
   "reviews/musescore": {
     Sibelius: {

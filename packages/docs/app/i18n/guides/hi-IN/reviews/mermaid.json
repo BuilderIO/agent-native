@@ -580,14 +580,6 @@
       "h": "6cd49c0652e4",
       "t": "अभी टेस्ट नहीं कर सकते"
     },
-    "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "टेबल जोड़ने में टेक्स्ट संपादित करना या आकृतियाँ बनाना शामिल हो सकता है, इसलिए दोनों ऐप एक ही काम नहीं कर रहे होते।"
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी टेस्ट नहीं कर सकते"
-    },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
       "t": "साझा करने के समय का स्नैपशॉट"

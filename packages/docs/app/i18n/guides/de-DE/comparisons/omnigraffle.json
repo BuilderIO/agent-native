@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "Alles zu OmniGraffle Standard und Pro"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online ordnet Diagramme anhand von Text an, während visuelle Editoren Formen platzieren. Deshalb ist das Ändern einer Beschriftung mit anderer Arbeit verbunden."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "Wir haben 3 Berichte aus erster Hand über Graphviz Online gefunden. Eine Note braucht 10."
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "Diese Bewertung stammt aus einem separaten Linux-Test nur gegen den anderen Editor. Sie wird nicht mit draw.io, Excalidraw oder tldraw zusammengefasst."
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "Wir haben Graphviz Online gegen Mermaid Live Editor unter Linux gemessen. OmniGraffle war in diesem Test nicht enthalten."
     }
   }
 }

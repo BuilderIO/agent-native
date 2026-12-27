@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的全部内容"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 根据文本排布图表，而可视化编辑器通过摆放形状来创建图表，因此修改标签时的操作也不同。"
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "我们找到了 3 份关于 Graphviz Online 的第一手报告。评级需要 10 份。"
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 OmniGraffle。"
     }
   }
 }

@@ -664,14 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "我们的 tldraw 替代品指南"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro 会将白板保存在网上，因此测得的耗时会包含 Miro 服务器和你的网络连接所需的时间。"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/miro:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "我们尚未测试此功能。使用它需要 Miro 账号。"
@@ -703,6 +695,10 @@
     "cmp:miro:qa[7][2]": {
       "h": "6731602c2a75",
       "t": "Miro 各套餐的全部内容"
+    },
+    "cmp:miro:speed[Mermaid Live Editor]": {
+      "h": "031146cff2c6",
+      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 Miro。"
     }
   }
 }

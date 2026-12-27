@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro는 보드를 온라인에 저장하므로, Miro와 비교한 시간에는 Miro 서버와 인터넷 연결에 걸리는 시간도 포함됩니다."
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "등급은 Mermaid 순서도를 여는 것만 다룹니다. Miro에서 순서도를 가져올 수는 있지만 보드 전체를 가져올 수는 없습니다."

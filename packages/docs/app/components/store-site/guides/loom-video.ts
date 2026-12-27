@@ -75,14 +75,16 @@ export const videoTrial = {
   ],
 } satisfies Trial;
 
+const recordingSummary =
+  "Clips started recording in 3.4 seconds and Loom in 5.0. After we stopped, the recording played in 2.1 seconds in Clips and 5.4 seconds in Loom.";
+
 export const recordingTrial: Trial = {
   apart: true,
   graded: true,
   fullGroup: true,
   platform: "mac",
   scope: "Browser recording · Three rounds on one Mac · December 27, 2026",
-  summary:
-    "Clips started recording in 3.4 seconds and Loom in 5.0. After we stopped, the recording played in 2.1 seconds in Clips and 5.4 seconds in Loom.",
+  summary: recordingSummary,
   method:
     "We recorded the same animated sample report in Chrome 159 on a 16 GB M4 Mac running macOS 26.6.2, without a camera or microphone. We timed from Share until recording started, from Stop until the first moving frame, and from reopening in a new tab until playback. We alternated which app went first. The middle of three runs counts. Times varied by less than 13%. We used only free-plan features during Loom’s automatic trial.",
   gradeNotes: {

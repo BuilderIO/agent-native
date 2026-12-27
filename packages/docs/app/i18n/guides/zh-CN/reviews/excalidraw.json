@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "Miro 会将画板保存在网上，因此与它相比的耗时会包含 Miro 服务器和您的网络连接所需的时间。"
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "评分只涵盖打开 Mermaid 流程图。你可以从 Miro 导入一张流程图，但不能导入整块画板。"

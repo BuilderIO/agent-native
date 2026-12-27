@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 및 Pro의 모든 기능"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 직접 배치합니다. 따라서 레이블을 바꿀 때 필요한 작업도 다릅니다."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트하지 못함"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:User feedback.s": {
       "h": "e78565bbc1b0",
       "t": "Graphviz Online에 대한 직접 보고 3개를 찾았습니다. 등급에는 10개가 필요합니다."
@@ -783,6 +775,10 @@
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
       "h": "5017ddac59b2",
       "t": "이 등급은 다른 편집기와만 비교한 별도의 Linux 테스트에서 나온 결과이며 draw.io, Excalidraw 또는 tldraw 테스트와 합치지 않았습니다."
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "b26494ebe49e",
+      "t": "Linux에서 Graphviz Online과 Mermaid Live Editor를 측정했습니다. OmniGraffle은 이 테스트에 포함되지 않았습니다."
     }
   }
 }

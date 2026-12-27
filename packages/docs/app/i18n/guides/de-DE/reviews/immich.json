@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/immich:Google Photos:Performance.s": {
-      "h": "7965026c5cf9",
-      "t": "Google Fotos speichert Ihre Bibliothek auf Googles Servern, sodass unsere Zeiten teilweise diese Server und Ihre Verbindung messen würden. Außerdem hatten wir darin keine passende Fotobibliothek."
-    },
-    "gr:reviews/immich:Google Photos:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:immich:note:automatic-phone-backup": {
       "h": "6b1dcade3a9b",
       "t": "Beide Apps können Fotos auf iPhone und Android automatisch sichern. Bei Immich können Sie Alben auswählen. Sie brauchen die Vollversion von Immich, da Ihr Smartphone keine Verbindung zur hier verfügbaren Kopie herstellen kann."
@@ -513,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "0cbd18b2c1ab",
-      "t": "Mit bereits 3,900 Fotos in der Bibliothek brauchte **Immich 25 Sekunden, um 300 weitere Fotos hinzuzufügen und jede Vorschau anzuzeigen**. Ente Photos brauchte 1 Minute und 53 Sekunden. Das Herunterladen desselben Albums dauerte in Immich 0.95 Sekunden und in Ente 13.75 Sekunden.\n\nDie erste Anmeldung in einem neuen Browser dauerte in Immich 0.55 Sekunden und in Ente 5.73 Sekunden. In der Praxis luden beide Apps eine geöffnete Bibliothek in unter einer Sekunde neu, daher haben wir diese alltägliche Aufgabe durch die erste Anmeldung ersetzt."
+      "h": "d5e337c6c39b",
+      "t": "Google Photos hat 24 Fotos etwa 1,5 Sekunden schneller hochgeladen. Immich hat das Album in 1,5 Sekunden heruntergeladen, verglichen mit 8,8 Sekunden bei Google Photos. Ein Album zu erstellen dauerte bei beiden etwa drei Sekunden."
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",

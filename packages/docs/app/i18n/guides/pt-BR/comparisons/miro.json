@@ -664,14 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "Nosso guia de alternativas ao tldraw"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "O Miro mantém os quadros online, então uma medição de tempo incluiria os servidores do Miro e sua conexão."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/miro:Miro:Compatibility.s": {
       "h": "2eb83ebf38e7",
       "t": "Não testamos isso. É preciso ter uma conta do Miro."
@@ -703,6 +695,10 @@
     "cmp:miro:qa[7][2]": {
       "h": "6731602c2a75",
       "t": "Tudo nos planos do Miro"
+    },
+    "cmp:miro:speed[Mermaid Live Editor]": {
+      "h": "031146cff2c6",
+      "t": "Cronometramos o Graphviz Online contra o Mermaid Live Editor no Linux. O Miro não estava neste teste."
     }
   }
 }

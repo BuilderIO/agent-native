@@ -356,14 +356,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
-    "gr:reviews/clips:Loom:Performance.s": {
-      "h": "3f06c685f7e4",
-      "t": "이 로컬 영상들로 Loom의 시간은 측정하지 않았습니다."
-    },
-    "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:clips:note:trim": {
       "h": "6503883fbe13",
       "t": "Loom에서 이 기능을 사용하려면 Business 요금제가 필요합니다. Clips에서는 타임라인에서 무료로 다듬을 수 있습니다."

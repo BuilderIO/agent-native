@@ -356,14 +356,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:reviews/clips:Loom:Performance.s": {
-      "h": "3f06c685f7e4",
-      "t": "Loomについては、これらのローカル動画での計測は行いませんでした。"
-    },
-    "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "rev:clips:note:trim": {
       "h": "6503883fbe13",
       "t": "LoomではBusinessプランが必要です。Clipsではタイムライン上で無料でトリミングできます。"

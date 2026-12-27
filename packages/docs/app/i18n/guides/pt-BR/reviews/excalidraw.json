@@ -504,14 +504,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.s": {
-      "h": "d40c2b15478e",
-      "t": "O Miro mantém os quadros online, então o tempo medido em relação a ele incluiria os servidores do Miro e sua conexão."
-    },
-    "gr:reviews/excalidraw:Mermaid Live Editor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "A nota cobre apenas a abertura de fluxogramas Mermaid. Você pode trazer um fluxograma do Miro, mas não pode importar um quadro inteiro."
