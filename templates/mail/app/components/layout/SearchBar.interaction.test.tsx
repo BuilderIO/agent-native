@@ -504,6 +504,110 @@ describe("SearchBar suggestion selection", () => {
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
 
+  it("closes suggestions once the automatic search lands, reopens on ArrowDown, and splits Escape into panel then clear", () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+    render(<SearchBar onClose={onClose} />);
+    const input = screen.getByRole("combobox") as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: "ada" } });
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+
+    // The 400 ms automatic search runs and the results load: the panel
+    // closes by itself while focus and text stay put.
+    act(() => vi.advanceTimersByTime(400));
+    expect(mocks.navigate).toHaveBeenCalledWith("/all?q=ada");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.queryAllByRole("option")).toHaveLength(0);
+    expect(input.getAttribute("aria-expanded")).toBe("false");
+    expect(input.value).toBe("ada");
+    expect(document.activeElement).toBe(input);
+    expect(onClose).not.toHaveBeenCalled();
+
+    // ArrowDown reopens the panel on the first suggestion.
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(screen.getByRole("listbox")).toBeTruthy();
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "mail-search-suggestion-0",
+    );
+
+    // First Escape closes only the panel; the query and search survive.
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(input.value).toBe("ada");
+    expect(onClose).not.toHaveBeenCalled();
+    expect(mocks.navigate).toHaveBeenCalledTimes(1);
+
+    // Second Escape clears the search as before.
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(input.value).toBe("");
+  });
+
+  it("keeps suggestions open when the user arrow-selects before results land, until they type again", () => {
+    vi.useFakeTimers();
+    const onClose = vi.fn();
+    render(<SearchBar onClose={onClose} />);
+    const input = screen.getByRole("combobox") as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: "ada" } });
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(input.getAttribute("aria-activedescendant")).toBe(
+      "mail-search-suggestion-0",
+    );
+
+    // Results for "ada" load while a suggestion is selected: no auto-close.
+    act(() => vi.advanceTimersByTime(400));
+    expect(mocks.navigate).toHaveBeenCalledWith("/all?q=ada");
+    expect(screen.getByRole("listbox")).toBeTruthy();
+
+    // Backing off the selection does not close it either; typing does.
+    fireEvent.keyDown(input, { key: "ArrowUp" });
+    expect(screen.getByRole("listbox")).toBeTruthy();
+
+    fireEvent.change(input, { target: { value: "ada " } });
+    act(() => vi.advanceTimersByTime(400));
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(input.value).toBe("ada ");
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("never opens suggestions for a saved search arriving by URL or prop while focused", () => {
+    const onClose = vi.fn();
+    const first = render(
+      <SearchBar
+        autoFocus={false}
+        hasActiveSearch
+        initialQuery="ada"
+        onClose={onClose}
+      />,
+    );
+    const linkInput = screen.getByRole("combobox") as HTMLInputElement;
+    expect(linkInput.value).toBe("ada");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    first.unmount();
+
+    vi.useFakeTimers();
+    const { rerender } = render(<SearchBar onClose={onClose} />);
+    const input = screen.getByRole("combobox") as HTMLInputElement;
+    fireEvent.change(input, { target: { value: "ada" } });
+    expect(screen.getByRole("listbox")).toBeTruthy();
+
+    rerender(
+      <SearchBar hasActiveSearch initialQuery="bea" onClose={onClose} />,
+    );
+    expect((screen.getByRole("combobox") as HTMLInputElement).value).toBe(
+      "bea",
+    );
+    expect(screen.queryByRole("listbox")).toBeNull();
+
+    // Typing again is the deliberate way back into suggestions.
+    fireEvent.change(screen.getByRole("combobox"), {
+      target: { value: "bea " },
+    });
+    expect(screen.getByRole("listbox")).toBeTruthy();
+  });
+
   it("cancels the pending Search collapse when focus returns before the delay", () => {
     vi.useFakeTimers();
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

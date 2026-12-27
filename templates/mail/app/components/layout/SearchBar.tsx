@@ -68,6 +68,14 @@ export function SearchBar({
   const [query, setQuery] = useState(initialQuery);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [isFocused, setIsFocused] = useState(autoFocus);
+  // Suggestions stay dismissed for text whose results already loaded (or
+  // that arrived by link/saved search) until the user types or presses
+  // ArrowDown again. Focus alone must not reopen them over the results.
+  const [dismissed, setDismissed] = useState(
+    () => initialQuery.trim().length > 0,
+  );
+  const [submittedQuery, setSubmittedQuery] = useState("");
+  const selectionEngagedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -113,6 +121,8 @@ export function SearchBar({
     if (initialQuery !== lastSyncedQueryRef.current) {
       lastSyncedQueryRef.current = initialQuery;
       setQuery(initialQuery);
+      setDismissed(true);
+      selectionEngagedRef.current = false;
     }
   }, [initialQuery]);
 
@@ -180,7 +190,16 @@ export function SearchBar({
 
   const showLocalResults = isFocused && query.trim().length >= 2;
   const showDropdown =
-    isFocused && (matchedContacts.length > 0 || showLocalResults);
+    isFocused && !dismissed && (matchedContacts.length > 0 || showLocalResults);
+
+  // Close the panel once the results for the submitted text have loaded,
+  // unless the user already moved onto a suggestion with the arrow keys.
+  useEffect(() => {
+    if (!submittedQuery || submittedQuery !== query.trim()) return;
+    if (remoteSearchPending) return;
+    if (selectionEngagedRef.current || selectedIndex >= 0) return;
+    setDismissed(true);
+  }, [submittedQuery, query, remoteSearchPending, selectedIndex]);
 
   useEffect(() => {
     setSelectedIndex(-1);
@@ -201,6 +220,7 @@ export function SearchBar({
                 : "11_plus",
         });
         lastSyncedQueryRef.current = trimmed;
+        setSubmittedQuery(trimmed);
         void navigate(`/all?q=${encodeURIComponent(trimmed)}`);
       }
     },
@@ -273,13 +293,23 @@ export function SearchBar({
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      if (showDropdown) {
-        setSelectedIndex((prev) => Math.min(prev + 1, combinedMatchCount - 1));
+      if (dismissed) {
+        setDismissed(false);
+        if (combinedMatchCount > 0) {
+          selectionEngagedRef.current = true;
+          setSelectedIndex(0);
+        }
+      } else if (showDropdown) {
+        const next = Math.min(selectedIndex + 1, combinedMatchCount - 1);
+        if (next >= 0) selectionEngagedRef.current = true;
+        setSelectedIndex(next);
       }
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       if (showDropdown) {
-        setSelectedIndex((prev) => Math.max(prev - 1, -1));
+        const next = Math.max(selectedIndex - 1, -1);
+        if (next >= 0) selectionEngagedRef.current = true;
+        setSelectedIndex(next);
       }
     } else if (e.key === "Enter") {
       e.preventDefault();
@@ -290,14 +320,20 @@ export function SearchBar({
         if (thread) selectThread(thread);
       } else if (query.trim().length >= MIN_REMOTE_QUERY_LENGTH) {
         executeSearch(query);
+        setDismissed(true);
         inputRef.current?.blur();
       } else if (localMatches[0]) {
         selectThread(localMatches[0]);
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
-      setQuery("");
-      onClose();
+      e.stopPropagation();
+      if (showDropdown) {
+        setDismissed(true);
+      } else {
+        setQuery("");
+        onClose();
+      }
     }
   };
 
@@ -386,7 +422,11 @@ export function SearchBar({
               )}
               autoFocus={autoFocus}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                selectionEngagedRef.current = false;
+                setDismissed(false);
+                setQuery(e.target.value);
+              }}
               onKeyDown={handleKeyDown}
               onFocus={() => {
                 if (blurCloseTimeoutRef.current !== null) {
