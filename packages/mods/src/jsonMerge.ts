@@ -28,8 +28,9 @@ function parseCatalog(text: string): JsonCatalog | undefined {
   let value: unknown;
   try {
     value = JSON.parse(text);
-  } catch {
-    return undefined;
+  } catch (error) {
+    if (error instanceof SyntaxError) return undefined;
+    throw error;
   }
   if (!isObject(value)) return undefined;
   const walk = (node: unknown): boolean =>

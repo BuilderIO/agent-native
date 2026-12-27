@@ -3,7 +3,13 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it, onTestFinished, vi } from "vitest";
 
@@ -675,10 +681,10 @@ it.each([
       <ModsBrowser term={term} appId="all" />
     </MemoryRouter>,
   );
-  const first = document
-    .querySelector('[data-mods="rows"]')
-    ?.querySelector("a");
-  if (!first) throw new Error("expected the first mod row link");
+  const rows = document.querySelector<HTMLElement>('[data-mods="rows"]');
+  assert(rows, "expected mod search results");
+  const first = within(rows).getAllByRole("link").at(0);
+  assert(first, "expected the first mod row link");
   expect(first.textContent).toMatch(
     term === "Merge shades"
       ? /^Merge shades/
