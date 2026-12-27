@@ -78,7 +78,7 @@ export const excalidraw: AppGuide = {
   takeaway:
     "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes.\n\n**Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
   feedback:
-    "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code.",
+    "We joined the same free drawing in two signed-out Chrome profiles on one Mac. The guest reopened the link within seconds while the host stayed connected. For offline work, we checked Excalidraw’s documentation and code.",
   method: [
     [
       "What we say about Miro comes from its own pages and the people who use it. Prices come from each maker’s plans.",
@@ -104,12 +104,12 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "Miro offers visitor editing from Starter up. Its paid workshop tools let you run a timer and collect votes.",
+            "A shape the guest drew appeared on the host’s canvas. When the guest closed the tab and reopened the link, the shape was still there. The host stayed connected, so we can’t say what happens after everyone leaves.",
           ],
         },
         {
           text: [
-            "We haven’t tried a live session or checked whether guests can return later to keep editing.",
+            "Miro offers visitor editing from Starter up. Its paid workshop tools let you run a timer and collect votes.",
           ],
         },
         {
