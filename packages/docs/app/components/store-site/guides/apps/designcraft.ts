@@ -145,27 +145,7 @@ export const designcraft: AppGuide = {
         },
         {
           text: [
-            "Missing fonts can cause widespread text overflow, and frames can still cut off text even when the original fonts and pictures are installed. Below, opening an IDML booklet without its fonts substitutes every contents line in pink and flags 78 errors.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Original",
-              detail: "InDesign PDF",
-              src: "/store-preview/guides/designcraft/pdf-before-page.webp",
-              width: 1280,
-              height: 800,
-              alt: "Page 3 of the Connected Interaction Kit booklet PDF exported from InDesign, showing a monospace contents list with red Tutorial labels and right-aligned page numbers.",
-            },
-            {
-              label: "Opened in DesignCraft",
-              detail: "IDML import",
-              src: "/store-preview/guides/designcraft/designcraft-import-loss.webp",
-              width: 1280,
-              height: 800,
-              alt: "The same booklet’s IDML file opened in DesignCraft with every contents line shaded pink for missing fonts, substituted in a sans-serif face with page numbers pushed against the right frame edge and 78 errors in the status bar.",
-            },
+            "Missing fonts can cause widespread text overflow, and frames can still cut off text even when the original fonts and pictures are installed.",
           ],
         },
         {

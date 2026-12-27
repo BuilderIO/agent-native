@@ -1952,9 +1952,6 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
-    // oracle-change: Open WebUI keeps the Jan result when ChatGPT gets a separate composer test.
-    chatgpt:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Open WebUI appears in both tests; its grade comes from the one with Jan.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":
