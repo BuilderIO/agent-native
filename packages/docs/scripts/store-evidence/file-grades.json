@@ -254,8 +254,8 @@
       "CADCraft": 0
     },
     "notes": {
-      "QCAD Community": "QCAD Community opened 18 of the 20 drawings, and none of the 20 passed. AutoCAD couldn’t open one of the copies QCAD saved. In twelve, the drawing itself looked right in both apps, but each of those copies gained an empty page tab (14 copies in all) and unused line types (17 of the 18 copies it saved).",
-      "LibreCAD": "LibreCAD opened 18 of the 20 drawings, and none came back without other changes. AutoCAD couldn’t open one of the copies LibreCAD saved. In twelve, the drawing itself looked right in both apps, but LibreCAD had added unused line types to every copy it saved and lost the page tabs in four. It also changed the units in three of those twelve. We couldn’t judge how two others looked.",
+      "QCAD Community": "AutoCAD couldn’t open one copy, and even drawings that looked right gained an empty page tab and unused line types. QCAD Community opened 18 of 20 drawings, but no copy kept only our edit.",
+      "LibreCAD": "LibreCAD opened 18 of 20 drawings, but every saved copy gained unused line types. Three drawings that looked right changed units, four copies lost page tabs and AutoCAD couldn’t open one copy.",
       "CADCraft": "AutoCAD couldn’t open one saved copy, and two lines under the drill notes came back short in one drawing. CADCraft opened 18 of 20 drawings, but every copy had extra changes, usually an empty layer."
     }
   },
@@ -856,9 +856,9 @@
       "Zen": 20,
       "Firefox": 20
     },
-    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "note": "Graded on 20 published project links, as bookmarks in one folder, imported and exported again. Edited titles and folders had to survive for a bookmark to count. The links weren’t opened, so a dead link would still copy over.",
     "notes": {
-      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Brave": "20 of 20 bookmarks came back with links, edited titles and folders intact. The links weren’t opened, so a dead link would still copy over.",
       "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
       "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
     }
@@ -871,9 +871,9 @@
       "Zen": 20,
       "Firefox": 20
     },
-    "note": "Graded on 20 published project links from other people, as bookmarks in one folder. We made the set in Chrome, imported it into the app, added “ test” to each title, exported the bookmarks, and read the export back into a clean Chrome. A bookmark passed if its link and edited title came back in the same folder. We did not visit the links.",
+    "note": "Graded on 20 published project links, as bookmarks in one folder, imported and exported again. Edited titles and folders had to survive for a bookmark to count. The links weren’t opened, so a dead link would still copy over.",
     "notes": {
-      "Brave": "20 of 20 bookmarks in Brave 1.101.68 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back in the same folder. We did not visit the links.",
+      "Brave": "20 of 20 bookmarks came back with links, edited titles and folders intact. The links weren’t opened, so a dead link would still copy over.",
       "Zen": "20 of 20 bookmarks in Zen 1.28b on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back. In Chrome they landed in a nested folder (our folder inside a Bookmarks bar folder), which is how Firefox-style exports nest. We did not visit the links.",
       "Firefox": "20 of 20 bookmarks in Firefox ESR 140.12.0 on Linux (Ubuntu 24.04). We imported a bookmarks file exported from Chrome for Testing 159.0.8154.112, added “ test” to each title, exported again, and Chrome read all 20 links and edited titles back, in a nested folder as with Zen. We did not visit the links."
     }
