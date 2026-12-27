@@ -405,6 +405,18 @@ export function FeatureReport({
                                   {note}
                                 </p>
                               )}
+                              {apps.map(
+                                (app, i) =>
+                                  values[i] === "unknown" &&
+                                  reasons?.[i] && (
+                                    <p
+                                      key={app}
+                                      className="mt-0 mb-3 text-sm text-[var(--b-text-secondary)]"
+                                    >
+                                      {app} · {reasons[i]}
+                                    </p>
+                                  ),
+                              )}
                               <div className="flex flex-wrap gap-x-5 gap-y-2">
                                 {sources.map((url, i) => {
                                   if (!url && !tested?.includes(i)) return null;
