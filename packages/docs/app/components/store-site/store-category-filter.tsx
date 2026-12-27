@@ -1,12 +1,11 @@
 export type CategoryId = "all" | "creative" | "editors" | "office" | "data";
 
-// i18n-ignore: English-only pages.
 const categoryOptions: { id: CategoryId; label: string }[] = [
   { id: "all", label: "All" },
   { id: "creative", label: "Creative" },
-  { id: "editors", label: "Coding tools" },
+  { id: "editors", label: "Coding tools" }, // i18n-ignore: English-only pages.
   { id: "office", label: "Office" },
-  { id: "data", label: "Data, diagrams & web" },
+  { id: "data", label: "Data, diagrams & web" }, // i18n-ignore: English-only pages.
 ];
 
 /** The category in the address, or every category. */

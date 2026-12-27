@@ -99,8 +99,10 @@ it("filters the reviews by category, and shows them all again", () => {
 });
 
 it("shows the review’s own overall score on its card, or nothing without one", () => {
-  const [first, second] = reviews;
-  ok(first && second);
+  const first = reviews.at(0);
+  const second = reviews.at(1);
+  ok(first);
+  ok(second);
   const { container } = wrap(
     <StoreReviewsPage
       scores={{ ...scores, [first.id]: { category: "data", score: null } }}
