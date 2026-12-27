@@ -111,27 +111,14 @@ it("keeps every English speed grade on each translated review with current notes
       if (locale === "en-US") continue;
       const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
       assert(result);
-      if (
+      const table = gradeCoverage([
+        appValues(guideScore(result.score)),
+        originalValues(result.originalScores),
+      ]);
+      expect(table.shown[3]).toBe(
         english.originalScores.performance !== null ||
-        english.score.performance !== null
-      ) {
-        const table = gradeCoverage([
-          appValues(guideScore(result.score)),
-          originalValues(result.originalScores),
-        ]);
-        expect(table.shown[3], locale + "/" + review.id).toBe(true);
-      }
-      if (review.id === "univer" || review.id === "hyperframes") {
-        assert("translatedSpeedNotes" in result);
-        expect(result.translatedSpeedNotes?.[0]).toContain(review.name);
-        expect(result.originalSpeedHref).toBe(
-          "/" +
-            locale.toLowerCase() +
-            "/apps/alternatives/" +
-            review.original +
-            "/#performance",
-        );
-      }
+          english.score.performance !== null,
+      );
       for (const key of ["score", "originalScores"] as const) {
         const label = locale + "/" + review.id + "/" + key;
         expect({ [label]: result[key].performance }).toEqual({
@@ -166,5 +153,23 @@ it("hides a review speed grade when its comparison note is stale", async () => {
     expect(page.score).toMatchObject({ overallPerformance: 100 });
   } finally {
     spy.mockRestore();
+  }
+});
+
+it("explains the untimed app and links to the original test in each language", async () => {
+  for (const [id, slug] of [
+    ["univer", "excel"],
+    ["hyperframes", "after-effects"],
+  ] as const) {
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const segment = locale.toLowerCase();
+      const page = await loadLocalizedReview(segment, id);
+      assert(page && "translatedSpeedNotes" in page);
+      expect(page.translatedSpeedNotes[0]).toContain(page.review.name + ": ");
+      expect(page.originalSpeedHref).toBe(
+        "/" + segment + "/apps/alternatives/" + slug + "/#performance",
+      );
+    }
   }
 });
