@@ -176,9 +176,21 @@ export const openaiSkydive: GuideData = {
   links: [
     { label: "OpenAI announcement", href: skydive },
     { label: "ChatGPT pricing", href: "https://chatgpt.com/pricing" },
-    { label: "Freefall on GitHub", href: "https://github.com/walidboulanouar/freefall" },
-    { label: "Opensky on GitHub", href: "https://github.com/saadkamal/opensky" },
-    { label: "DeskDive on GitHub", href: "https://github.com/lymvista/DeskDive" },
-    { label: "LocalDive on GitHub", href: "https://github.com/EschatiaLabs/localdive" },
+    {
+      label: "Freefall on GitHub",
+      href: "https://github.com/walidboulanouar/freefall",
+    },
+    {
+      label: "Opensky on GitHub",
+      href: "https://github.com/saadkamal/opensky",
+    },
+    {
+      label: "DeskDive on GitHub",
+      href: "https://github.com/lymvista/DeskDive",
+    },
+    {
+      label: "LocalDive on GitHub",
+      href: "https://github.com/EschatiaLabs/localdive",
+    },
   ],
 };

@@ -45,7 +45,6 @@ export type Comparison = {
   path: string;
   /** Store apps on the page. Empty when every alternative is outside the Store. */
   apps: App[];
-  /** The app that supplies the guide artwork. */
   cover: App | OutsideApp;
   shot: Screenshot;
 };

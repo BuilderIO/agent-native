@@ -1569,7 +1569,8 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             english
               ? {
                   interface: true,
-                  matrix: true,
+                  matrix: page.locale === "en-US" || Boolean(page.featureNames),
+                  recommendation: Boolean(verdict),
                   "file-compatibility": files,
                   performance: desktopEditors || hasPrimary || Boolean(extra),
                   prices: true,

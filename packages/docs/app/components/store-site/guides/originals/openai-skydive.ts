@@ -1,6 +1,6 @@
 import type { OriginalGuide } from "../types";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 export const openaiSkydive: OriginalGuide = {
   slug: "openai-skydive",
   name: "Skydive",
@@ -14,7 +14,10 @@ export const openaiSkydive: OriginalGuide = {
       href: "https://github.com/walidboulanouar/freefall",
       fit: "suits you if you want a free screen agent that works with a model you choose, including a local one",
       free: "Free apart from your model usage. The maker’s Demo mode is scripted and never acts.",
-      source: ["Freefall README", "https://github.com/walidboulanouar/freefall"],
+      source: [
+        "Freefall README",
+        "https://github.com/walidboulanouar/freefall",
+      ],
     },
     {
       name: "Opensky",

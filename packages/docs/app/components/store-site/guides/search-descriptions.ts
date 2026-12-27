@@ -6,6 +6,8 @@
  * a page's advice changes. The page's opening paragraph lives in its guide.
  */
 export const searchDescriptions: Partial<Record<string, string>> = {
+  "openai-skydive":
+    "Compare four free Skydive alternatives that run locally. See what each did when we asked it to edit a spreadsheet on Linux.",
   "ableton-live":
     "openDAW suits arranging audio and MIDI in a browser. Helio suits writing melodies. Keep Ableton Live if you build a performance from several takes.",
   acrobat:
