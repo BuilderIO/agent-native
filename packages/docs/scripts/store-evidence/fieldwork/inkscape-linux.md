@@ -17,7 +17,16 @@ We checked Inkscape 1.4.3 on Ubuntu on December 26, 2026. These observations cov
 
 ## Exchange and print
 
-- Open listed Adobe Illustrator 9.0 and later. We had no Illustrator file to try. Save As offered no .ai option.
+- Open listed Adobe Illustrator 9.0 and later. We checked two files separately below. Save As offered no .ai option.
 - The Export panel listed PNG, JPEG, PDF, SVG, TIFF and WebP. The exported PDF kept a font and shapes. Reopening it from the command line gave two paths and text.
 - Normal PDF export offered PDF 1.4 and 1.5. The separate Scribus CMYK PDF extension lists PDF/X-1a and PDF/X-3 in its settings. Scribus wasn’t installed, so we didn’t make a PDF/X file.
 - We found no menu command to preview individual inks, share a link for comments or draw from a prompt.
+
+## Opening Illustrator files
+
+On December 26, 2026, we opened two National Park Service maps in Inkscape 1.4.3 on Ubuntu. This check is separate from the 12 files tried in Inkscape 1.2.2. We used the PDF import window’s defaults, including internal import, all pages, no clipping, “Draw missing fonts”, mesh precision 2.0, embedded images and imported pages.
+
+- Yosemite (YOSE_ParkMap.ai) showed only Adobe’s notice that the file was saved without PDF content. Ghostscript and Poppler showed the same notice. The map itself did not appear.
+- Denali (DENAmap2.ai) looked like the Illustrator reference. Roads, trails, rivers, symbols and labels were visible. Named layers survived, and we could select the highway as a path. Frutiger LT Std was missing. The Denali Visitor Center label became a path with 211 nodes, and the exported SVG contained no text objects.
+
+We didn’t test with the missing font installed, other font settings, multiple artboards, saving and reopening the maps, or other operating systems.
