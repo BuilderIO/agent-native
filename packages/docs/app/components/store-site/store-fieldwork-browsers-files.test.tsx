@@ -304,3 +304,24 @@ it("keeps composer scores separate from opening saved chats", () => {
     1,
   );
 });
+
+it("grades local commands separately from Manus and AI answers", () => {
+  const data = storeFieldwork("en-US", "manus");
+  assert(data?.trial);
+  const scores = speedScores(["Manus", "OpenClaw", "Hermes Agent"], data.trial);
+  expect(scores[0]?.score ?? null).toBeNull();
+  expect(scores[1]?.score).toBeCloseTo(66.721, 2);
+  expect(scores[2]?.score).toBeCloseTo(82.472, 2);
+  const guide = alternatives.find(({ slug }) => slug === "manus");
+  const review = reviewFor("openclaw");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  expect(comparison.originalScores.performance).toBeNull();
+  expect(
+    comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
+  ).toBeCloseTo(66.721, 2);
+  expect(
+    comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
+  ).toBeCloseTo(82.472, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(66.721, 2);
+});

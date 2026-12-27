@@ -631,24 +631,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
+          "Manus required sign-in, so we couldn’t include it in the local command test.",
         status: "Can't test yet",
       },
     },
-    OpenClaw: {
-      Performance: {
-        sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    "Hermes Agent": {
-      Performance: {
-        sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
-        status: "Not tested",
-      },
-    },
+    OpenClaw: {},
+    "Hermes Agent": {},
   },
   "alternatives/midjourney": {
     ComfyUI: {
@@ -1606,24 +1594,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
+          "Manus required sign-in, so we couldn’t include it in the local command test.",
         status: "Can't test yet",
       },
     },
-    OpenClaw: {
-      Performance: {
-        sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    "Hermes Agent": {
-      Performance: {
-        sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
-        status: "Not tested",
-      },
-    },
+    OpenClaw: {},
+    "Hermes Agent": {},
   },
   "reviews/opencode": {
     "Claude Code": {
