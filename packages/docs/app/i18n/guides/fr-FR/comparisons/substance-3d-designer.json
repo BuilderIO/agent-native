@@ -587,6 +587,10 @@
     "cmp:substance-3d-designer:fb[0].q[1].source": {
       "h": "d558ec2c8ab0",
       "t": "Blender Artists, 2017"
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 en train de créer un matériau bois, avec des blocs Warp et Blend connectés au centre, la bibliothèque de blocs à gauche, et le grain du bois sur un cube arrondi dans l'aperçu 3D en bas à droite"
     }
   }
 }

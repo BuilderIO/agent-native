@@ -21,8 +21,8 @@
       "t": "Agent-Native Mail 看起來如何？"
     },
     "rev:mail:body": {
-      "h": "bf8fe65d3bb0",
-      "t": "**感覺就像一個更安靜的 Gmail：每段對話只佔一行，沿用你現有的 Gmail 標籤，還有你用 Add Split 建立的自訂分頁。**\n\n起始畫面中的 High、Medium 和 Low 分組來自選用的 Priority Inbox mod，浮動的回覆框則來自 Docked Compose。"
+      "h": "9795728350d2",
+      "t": "**用起來感覺像更安靜的 Gmail：每個對話一行、沿用你現有的 Gmail 標籤，還有可以用 Add Split 建立的自訂分頁。**\n\n我們在網頁應用程式中寫了工作坊議程並留在未寄出狀態。開頭圖片中的 High、Medium 和 Low 群組來自 Priority Inbox 模組。第二張圖庫圖片中的回覆框來自 Docked Compose。"
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
@@ -45,8 +45,8 @@
       "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，一次搜尋全部帳號，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
     },
     "rev:mail:feedback": {
-      "h": "6f3e43c5b72b",
-      "t": "Builder.io 製作了 Agent-Native Mail，也營運這個網站。我們用與其他應用程式相同的規則評比自己製作的應用程式。\n\nAgent-Native Mail 的說明來自它的 Apps & Mods 清單、開源範本程式碼，以及我們公布的合成郵件截圖。我們尚未測試正式的 Gmail 帳號，也未測試畫面中的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能說明來自 Google 的說明頁面。"
+      "h": "e9e467846fc2",
+      "t": "Builder.io 製作 Agent-Native Mail 並營運這個網站。我們評分自家應用程式時採用與其他應用程式相同的規則。\n\nAgent-Native Mail 的說明來自它的 Apps & Mods 清單、開源範本程式碼，以及我們發布的合成郵件截圖。我們測試了一個 Gmail 帳號。我們還沒有試過跨帳號搜尋，或是使用圖片中的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能說明來自 Google 的說明頁面。"
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -81,20 +81,16 @@
       "t": "Agent-Native Mail 使用選用的 Priority Inbox mod，上方有 All、Important、Other 和 Studio 分頁，下方是分成 High、Medium 和 Low 的合成訊息"
     },
     "rev:mail:slides[0].alt": {
-      "h": "dc801212e924",
-      "t": "Agent-Native Mail 的單行收件匣清單，有 All、Important 和 Add Split 分頁，還有一個停靠式回覆草稿，在合成郵件上顯示 Send、Send later 和 Remind me"
-    },
-    "rev:mail:slides[0].caption": {
-      "h": "342da78b4b1e",
-      "t": "畫面中使用的是我們的 Docked Compose mod。"
+      "h": "7faf8a157e9a",
+      "t": "Agent-Native Mail 中一份未寄出的工作坊議程，收件人欄位是空的，草稿下方有 Send、Send later 和 Remind me"
     },
     "rev:mail:method[0][0]": {
       "h": "312d8727c8da",
       "t": "我們確認 Gmail 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "81cdaad0e44d",
-      "t": "我們使用它在 Apps & Mods 的清單、開源範本程式碼，以及我們公布的合成郵件截圖。我們尚未測試正式的 Gmail 帳號或畫面中的模組。"
+      "h": "907d602441c3",
+      "t": "我們使用了它在 Apps & Mods 中的清單、開源範本程式碼，以及我們發布的合成郵件截圖。我們測試了一個 Gmail 帳號。我們還沒有試過跨帳號搜尋，或是使用圖片中的模組。"
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -157,8 +153,8 @@
       "t": "有文件記錄"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e528170bbace",
-      "t": "**一起檢視並搜尋來自多個 Gmail 帳號的訊息。** 這記錄在 Mail 專案和範本程式碼中；我們尚未以正式帳號測試。"
+      "h": "3c8683ae4264",
+      "t": "**同時查看並搜尋來自多個 Gmail 帳號的郵件。** 這一點記錄在 Mail 專案和範本程式碼中；我們測試搜尋時只用了一個帳號。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -300,14 +296,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:reviews/mail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail 會開啟您 Gmail 帳號中的信件，因此兩款應用程式都仰賴 Google 的伺服器。我們也沒有信件量足夠的測試信箱來進行公平的計時比較。"
-    },
-    "gr:reviews/mail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "我們找不到來自 Agent-Native 團隊以外使用者的近期第一手回報。評等需要至少 10 則回報。"
@@ -321,14 +309,6 @@
       "t": "兩者都能開啟同一個信箱。我們尚未測試規則、簽名和設定能否順利轉移。"
     },
     "gr:reviews/mail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
-    "gr:reviews/mail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail 會開啟您 Gmail 帳號中的信件，因此兩款應用程式都仰賴 Google 的伺服器。我們也沒有信件量足夠的測試信箱來進行公平的計時比較。"
-    },
-    "gr:reviews/mail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
@@ -401,8 +381,8 @@
       "t": "我能一次搜尋多個 Gmail 帳號嗎？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "30c025822e73",
-      "t": "**可以。多帳號搜尋是 Gmail 網頁版沒有給你的主要工作流程。** 連接一個以上的 Gmail 帳號後，一個收件匣會把各帳號的對話一起顯示，不必再切換分頁。\n\n一次搜尋會用你在 Gmail 中已經熟悉的搜尋詞彙（例如 from: 和 is:unread），涵蓋每一個已連線的帳號。Mail 專案有文件記錄這項功能，我們尚未以正式帳號測試。"
+      "h": "7b41b1546712",
+      "t": "**有。跨帳號搜尋是 Gmail 網頁應用程式沒有提供給你的主要工作流程。** 連接一個以上的 Gmail 帳號後，一個收件匣就能同時顯示它們的對話，不必來回切換分頁。\n\n一次搜尋就能涵蓋所有已連接的帳號，並可使用你在 Gmail 中熟悉的搜尋條件，例如 from: 和 is:unread。Mail 專案記錄了這項功能，我們測試搜尋時只用了一個帳號。"
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "302182cab6d9",
@@ -427,6 +407,18 @@
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",
       "t": "Agent-Native Mail 左側有合成對話清單和 Add Split 按鈕，右側開啟了一段對話，使用的是選用的 Split Reading Pane mod"
+    },
+    "rev:mail:perf": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail 在 1.08 秒內顯示了收件匣前十列。Agent-Native Mail 花了 17.92 秒。Mail 在顯示搜尋結果和開啟有 44 封郵件的對話方面比較快。"
+    },
+    "rev:mail:slides[1].alt": {
+      "h": "dc801212e924",
+      "t": "Agent-Native Mail 的單行收件匣清單，有 All、Important 和 Add Split 分頁，還有一個停靠式回覆草稿，在合成郵件上顯示 Send、Send later 和 Remind me"
+    },
+    "rev:mail:slides[1].caption": {
+      "h": "342da78b4b1e",
+      "t": "畫面中使用的是我們的 Docked Compose mod。"
     }
   }
 }

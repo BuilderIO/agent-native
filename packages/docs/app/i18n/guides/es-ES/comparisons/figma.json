@@ -257,16 +257,16 @@
       "t": "**OpenPencil es ideal para hacer cambios rápidos** en un encabezado o un botón de un archivo .fig local."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
+      "h": "9e9076aa7c1c",
+      "t": "OpenPencil con la portada del álbum seleccionada junto a las pantallas de biblioteca y ajustes del reproductor de música Lumen"
+    },
+    "alt:figma:app:openpencil.slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. Seleccionar la insignia naranja de Embarque y pulsar el más junto a Relleno añade un relleno gris que cubre el naranja. Deshacer en el menú Editar devuelve el naranja."
     },
-    "alt:figma:app:openpencil.slides[1].alt": {
+    "alt:figma:app:openpencil.slides[2].alt": {
       "h": "621c5cce1b39",
       "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
-    },
-    "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "541823f5d23f",
-      "t": "Texto seleccionado bajo el encabezado en el diseño de IT-Wallet en OpenPencil, que advierte de que cinco familias tipográficas no están disponibles o han sido sustituidas"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,34 +793,38 @@
       "t": "No probado"
     },
     "alt:figma:app:openpencil.slides[3].alt": {
-      "h": "6072f982b94c",
-      "t": "El encabezado de IT-Wallet seleccionado en OpenPencil con las opciones Color, Navigation y User Status y un aviso sobre cinco fuentes ausentes o sustituidas"
+      "h": "541823f5d23f",
+      "t": "Texto seleccionado bajo el encabezado en el diseño de IT-Wallet en OpenPencil, que advierte de que cinco familias tipográficas no están disponibles o han sido sustituidas"
     },
     "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "1f91248d3356",
       "t": "Espaciado de diseño automático ajustado en una maqueta inventada de una tarjeta de ferry en FigCraft."
     },
-    "alt:figma:app:openpencil.slides[0].clip.alt": {
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. Seleccionar la insignia naranja de Embarque y pulsar el más junto a Relleno añade un relleno gris que cubre el naranja. Deshacer en el menú Editar devuelve el naranja."
     },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
-    },
-    "alt:figma:app:openpencil.slides[2].caption": {
+    "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
       "t": "Selecciona texto para editarlo. OpenPencil advierte de que aquí faltan cinco fuentes o han sido sustituidas."
     },
-    "alt:figma:app:openpencil.slides[2].credit.text": {
+    "alt:figma:app:openpencil.slides[3].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     },
-    "alt:figma:app:openpencil.slides[3].caption": {
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "621c5cce1b39",
+      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
+    },
+    "alt:figma:app:openpencil.slides[4].alt": {
+      "h": "6072f982b94c",
+      "t": "El encabezado de IT-Wallet seleccionado en OpenPencil con las opciones Color, Navigation y User Status y un aviso sobre cinco fuentes ausentes o sustituidas"
+    },
+    "alt:figma:app:openpencil.slides[4].caption": {
       "h": "bb06c9f31f99",
       "t": "Un componente de encabezado seleccionado, con el mismo aviso sobre las fuentes."
     },
-    "alt:figma:app:openpencil.slides[3].credit.text": {
+    "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     }

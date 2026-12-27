@@ -827,6 +827,26 @@
     "alt:google-sheets:cred[1].text": {
       "h": "ebe1e68e44c5",
       "t": "Imagen de la tabla dinámica de LibreOffice Calc: la tabla dinámica de nuestro libro de pruebas en Calc, diciembre de 2026, recortada a la ventana de Calc desde una captura de pantalla más grande."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "ffbc84a1a7a4",
+      "t": "Tres rondas cronometradas de cinco tareas con 25,000 filas · Linux · 27 de diciembre de 2026"
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "63021bf049e4",
+      "t": "**LibreOffice Calc fue más rápida que Univer Sheets en Linux en todas las tareas.** La mayor diferencia se dio al recalcular tras cambiar un valor, donde Calc tardó alrededor de un segundo y Univer Sheets bastante más de dos. Ordenar y filtrar fueron lo más igualado, con Calc por delante en aproximadamente un séptimo."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "f4f33234bd54",
+      "t": "El 27 de diciembre de 2026 cronometramos Univer Sheets 1.7.0 (la edición gratuita, servida localmente) y LibreOffice Calc 24.2.7.2 en el mismo ordenador Linux (16 núcleos), una aplicación cada vez en una ventana visible, alternando qué aplicación iba primero. Al pegar se insertaron las mismas 25,000 filas de texto en una hoja en blanco. Al rellenar se copió =D2*E2*$H$1 de la fila 2 a la fila 25,001. Al recalcular se cambió H1 de 2 a 3 y se esperó a que terminaran tres columnas de fórmulas encadenadas en todas las filas. Al ordenar se ordenó la tabla por cantidad, en orden ascendente. Al filtrar se conservaron solo las filas West (6,445 de 25,000). Para rellenar y recalcular, las últimas filas estaban en pantalla cuando empezó la tarea, así que el final muestra la última fila terminada. Una grabación de pantalla con ffmpeg a 30 fotogramas por segundo cubrió ambas aplicaciones. El cronómetro iba desde el pegado, la tecla o el último clic hasta que el área de celdas coincidió por primera vez con su imagen final y permaneció sin cambios durante 3 segundos (las barras de herramientas, la barra de fórmulas y la barra de estado no cuentan). Fijamos el margen de coincidencia por debajo del cambio que produce un dígito escrito, tras comprobar que un solo dígito se registra en ambas aplicaciones y que una pantalla inmóvil no registra nada. Se hizo clic en la ventana de importación de texto de Calc en cuanto apareció, sin tocar los ajustes de sus pestañas. Cada aplicación tiene un margen de una décima de segundo por tarea sin deducción, y una tarea solo cuenta si la mediana de al menos una aplicación fue de un segundo o más. Elegimos pegar, rellenar y recalcular sabiendo los tiempos de Univer Sheets en esos casos según la prueba del 26 de diciembre anterior. Un intento anterior ese mismo día se descartó antes de estas rondas porque su temporizador de capturas reutilizaba fotogramas obsoletos, así que sus tiempos no cuentan en ningún sitio. Comprobamos cada resultado frente a valores calculados por separado, incluida la última fila, y leímos las imágenes finales a ciegas antes de decodificarlas. Las tres rondas contaron en todas las tareas. Ninguna se descartó."
+    },
+    "cmp:google-sheets:add[1].gn[Univer Sheets]": {
+      "h": "6173d0810b84",
+      "t": "Esta calificación en Linux aparece junto a la calificación del 26 de diciembre frente a GridCraft. Ambas pruebas usaron las mismas 25,000 filas, y las tres tareas compartidas se eligieron sabiendo los tiempos de Univer Sheets en esa prueba anterior."
+    },
+    "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
+      "h": "d63d3652a64d",
+      "t": "LibreOffice Calc conserva la calificación de velocidad que obtuvo en la prueba en Mac de esta página. En esta prueba en Linux terminó primero en todas las tareas."
     }
   }
 }

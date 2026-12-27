@@ -257,16 +257,16 @@
       "t": "**OpenPencil은 로컬 .fig 파일에서 제목이나 버튼을 빠르게 바꾸기에 좋습니다.**"
     },
     "alt:figma:app:openpencil.slides[0].alt": {
+      "h": "9e9076aa7c1c",
+      "t": "Lumen 뮤직 플레이어의 라이브러리 및 설정 화면 옆에 앨범 커버가 선택된 채로 있는 OpenPencil"
+    },
+    "alt:figma:app:openpencil.slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기를 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 실행 취소하면 주황색이 다시 나타납니다."
     },
-    "alt:figma:app:openpencil.slides[1].alt": {
+    "alt:figma:app:openpencil.slides[2].alt": {
       "h": "621c5cce1b39",
       "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
-    },
-    "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "541823f5d23f",
-      "t": "OpenPencil에서 IT-Wallet 디자인 제목 아래에서 선택한 텍스트이며, 폰트 페이스 다섯 개를 사용할 수 없거나 대체되었다고 경고합니다"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,34 +793,38 @@
       "t": "테스트하지 않음"
     },
     "alt:figma:app:openpencil.slides[3].alt": {
-      "h": "6072f982b94c",
-      "t": "OpenPencil에서 선택된 IT-Wallet 헤더이며 Color, Navigation, User Status 옵션과 폰트 다섯 개가 없거나 대체되었다는 경고가 함께 보입니다"
+      "h": "541823f5d23f",
+      "t": "OpenPencil에서 IT-Wallet 디자인 제목 아래에서 선택한 텍스트이며, 폰트 페이스 다섯 개를 사용할 수 없거나 대체되었다고 경고합니다"
     },
     "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "1f91248d3356",
       "t": "FigCraft에서 가상의 페리 카드 시안의 자동 레이아웃 간격을 조정합니다."
     },
-    "alt:figma:app:openpencil.slides[0].clip.alt": {
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기를 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 실행 취소하면 주황색이 다시 나타납니다."
     },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
-    },
-    "alt:figma:app:openpencil.slides[2].caption": {
+    "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
       "t": "편집하려면 텍스트를 선택하세요. OpenPencil에서는 폰트 다섯 개가 없거나 대체되었다고 경고합니다."
     },
-    "alt:figma:app:openpencil.slides[2].credit.text": {
+    "alt:figma:app:openpencil.slides[3].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     },
-    "alt:figma:app:openpencil.slides[3].caption": {
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "621c5cce1b39",
+      "t": "OpenPencil의 가상의 Weekend 페리 카드입니다. 주황색 Boarding 배지와 레이블이 Book seats 버튼을 지나 오른쪽으로 끌려간 뒤 시작 위치로 돌아옵니다."
+    },
+    "alt:figma:app:openpencil.slides[4].alt": {
+      "h": "6072f982b94c",
+      "t": "OpenPencil에서 선택된 IT-Wallet 헤더이며 Color, Navigation, User Status 옵션과 폰트 다섯 개가 없거나 대체되었다는 경고가 함께 보입니다"
+    },
+    "alt:figma:app:openpencil.slides[4].caption": {
       "h": "bb06c9f31f99",
       "t": "헤더 컴포넌트가 선택되었고 같은 폰트 경고가 표시됩니다."
     },
-    "alt:figma:app:openpencil.slides[3].credit.text": {
+    "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     }

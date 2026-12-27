@@ -653,16 +653,16 @@
       "t": "Miro 的公告"
     },
     "cmp:miro:qa[6][0]": {
-      "h": "8fd6293c2746",
-      "t": "誰該改換，誰該留在 Miro？"
+      "h": "ef439610b195",
+      "t": "tldraw 呢？它可以當作 Miro 的替代方案嗎？"
     },
     "cmp:miro:qa[6][1]": {
-      "h": "54971364910a",
-      "t": "**若你大多在小組裡畫圖解釋，改用 Excalidraw**，圖表住在文件或程式碼旁時改用 Mermaid Live Editor。你能兩個都用，因為 Excalidraw 能開 Mermaid 文字。**若你主持工作坊**、或保留整個團隊住在裡面的看板，留在 Miro。它的投票、範本與其他應用程式的連線，這裡沒有免費對應品。"
+      "h": "55f1a8380e11",
+      "t": "**tldraw 是另一款免費白板**，一張圖裡可以有多個頁面，也有桌面應用程式，不過我們在這裡還沒有拿它跟 Miro 對照測試過。"
     },
     "cmp:miro:qa[6][2]": {
-      "h": "6731602c2a75",
-      "t": "Miro 方案的一切"
+      "h": "8263cdc5af0b",
+      "t": "我們的 tldraw 替代方案指南"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "ad49c514926b",
@@ -699,6 +699,18 @@
     "cmp:miro:speed[Excalidraw]": {
       "h": "d6b324697c9f",
       "t": "Excalidraw 的速度評級來自我們與 tldraw 進行的座位圖測試。兩款編輯器都是在我們自製的測試頁面中離線運行，每張圖表有 3,240 個座位。Miro 未包含在該測試中。"
+    },
+    "cmp:miro:qa[7][0]": {
+      "h": "8fd6293c2746",
+      "t": "誰該改換，誰該留在 Miro？"
+    },
+    "cmp:miro:qa[7][1]": {
+      "h": "54971364910a",
+      "t": "**若你大多在小組裡畫圖解釋，改用 Excalidraw**，圖表住在文件或程式碼旁時改用 Mermaid Live Editor。你能兩個都用，因為 Excalidraw 能開 Mermaid 文字。**若你主持工作坊**、或保留整個團隊住在裡面的看板，留在 Miro。它的投票、範本與其他應用程式的連線，這裡沒有免費對應品。"
+    },
+    "cmp:miro:qa[7][2]": {
+      "h": "6731602c2a75",
+      "t": "Miro 方案的一切"
     }
   }
 }

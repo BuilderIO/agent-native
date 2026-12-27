@@ -587,6 +587,10 @@
     "cmp:substance-3d-designer:fb[0].q[1].source": {
       "h": "d558ec2c8ab0",
       "t": "Blender Artists، 2017"
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 يبني مادة خشبية، مع كتلتي Warp وBlend متصلتين في المنتصف، ومكتبة الكتل على اليسار، وحبيبات الخشب على مكعب مستدير في معاينة 3D في الأسفل يمينًا"
     }
   }
 }

@@ -707,6 +707,10 @@
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "我们对自托管 PostHog 进行了计时。Store 连接到 PostHog Cloud。"
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "Amplitude 的漏斗显示，注册后有 53.3% 的访客达到了激活状态"
     }
   }
 }

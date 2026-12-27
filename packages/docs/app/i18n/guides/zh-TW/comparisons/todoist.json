@@ -101,8 +101,8 @@
       "t": "Super Productivity 是免費的任務清單，**每個任務都有計時器，也能為每天安排計畫**。"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "Super Productivity 網頁版中的 Today 畫面：計時器正在為「Sketch the garden layout」計時，顯示已花 1m，預估為 30m，而標題列中的 Working today 顯示為 1m"
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity 網頁應用程式的緊裁畫面：正在進行中的「Sketch the garden layout」標籤按鈕附暫停按鈕、「Without break 1m」、10m 和 15m 的估計時間，以及醒目標示的任務列顯示已花費 1m，相對於其 30m 的估計時間"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja 是免費任務應用程式，適合用來管理**可在自己的伺服器上架設的共用專案**。"
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Vikunja 的連結分享表單，Permission 功能表開啟並設為 Read only，另外還提供 Read & write 和 Admin，密碼欄位則是空白且非必填"
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja 中十項展覽任務，12 月 21 日到 30 日以時間軸列呈現"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja 以展覽任務作為看板上的卡片"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "Vikunja 以清單呈現展覽任務"
+      "h": "eb537961d095",
+      "t": "Vikunja 的連結分享表單，Permission 功能表開啟並設為 Read only，另外還提供 Read & write 和 Admin，密碼欄位則是空白且非必填"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "Vikunja 中十項展覽任務，12 月 21 日到 30 日以時間軸列呈現"
+      "h": "e0b62e15486c",
+      "t": "Vikunja 以清單呈現展覽任務"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja 以表格呈現展覽任務"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "「勾勒花園布局」至今已花費 1 分鐘，而估計時間為 30 分鐘。"
     }
   }
 }

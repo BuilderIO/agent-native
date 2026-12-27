@@ -707,6 +707,10 @@
     "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "자체 호스팅 PostHog를 측정했습니다. Store는 PostHog Cloud에 연결합니다."
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "Amplitude의 퍼널에서는 가입 후 활성화에 도달한 방문자가 53.3%로 나타납니다"
     }
   }
 }

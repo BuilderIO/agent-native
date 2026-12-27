@@ -257,16 +257,16 @@
       "t": "**OpenPencil eignet sich für schnelle Änderungen** an einer Überschrift oder einer Schaltfläche in einer lokalen .fig-Datei."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
+      "h": "9e9076aa7c1c",
+      "t": "OpenPencil mit ausgewähltem Albumcover neben den Bibliotheks- und Einstellungsbildschirmen des Lumen-Musikplayers"
+    },
+    "alt:figma:app:openpencil.slides[1].alt": {
       "h": "0bf34024dfb1",
       "t": "Eine erfundene Weekend-Ferry-Karte in OpenPencil. Das Auswählen des orange Boarding-Abzeichens und das Klicken auf das Plus neben Füllung fügt eine graue Füllung hinzu, die das Orange bedeckt. Rückgängig im Bearbeiten-Menü bringt das Orange zurück."
     },
-    "alt:figma:app:openpencil.slides[1].alt": {
+    "alt:figma:app:openpencil.slides[2].alt": {
       "h": "621c5cce1b39",
       "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
-    },
-    "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "541823f5d23f",
-      "t": "Text unterhalb der Überschrift im IT-Wallet-Design in OpenPencil ausgewählt, wobei OpenPencil warnt, dass fünf Schriftarten nicht verfügbar sind oder ersetzt wurden"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,34 +793,38 @@
       "t": "Nicht getestet"
     },
     "alt:figma:app:openpencil.slides[3].alt": {
-      "h": "6072f982b94c",
-      "t": "Die IT-Wallet-Kopfzeile in OpenPencil ausgewählt mit den Optionen Color, Navigation und User Status und einer Warnung über fünf fehlende oder ersetzte Schriften"
+      "h": "541823f5d23f",
+      "t": "Text unterhalb der Überschrift im IT-Wallet-Design in OpenPencil ausgewählt, wobei OpenPencil warnt, dass fünf Schriftarten nicht verfügbar sind oder ersetzt wurden"
     },
     "alt:figma:app:figcraft.slides[3].clip.alt": {
       "h": "1f91248d3356",
       "t": "Abstände im automatischen Layout von FigCraft auf einer erfundenen Fährkarten-Mockup angepasst."
     },
-    "alt:figma:app:openpencil.slides[0].clip.alt": {
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "Eine erfundene Weekend-Ferry-Karte in OpenPencil. Das Auswählen des orange Boarding-Abzeichens und das Klicken auf das Plus neben Füllung fügt eine graue Füllung hinzu, die das Orange bedeckt. Rückgängig im Bearbeiten-Menü bringt das Orange zurück."
     },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
-    },
-    "alt:figma:app:openpencil.slides[2].caption": {
+    "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
       "t": "Markieren Sie Text, um ihn zu bearbeiten. OpenPencil warnt, dass hier fünf Schriften fehlen oder ersetzt sind."
     },
-    "alt:figma:app:openpencil.slides[2].credit.text": {
+    "alt:figma:app:openpencil.slides[3].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     },
-    "alt:figma:app:openpencil.slides[3].caption": {
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "621c5cce1b39",
+      "t": "Eine erfundene Wochenend-Fährkarte in OpenPencil. Das orange „Boarding“-Abzeichen und seine Beschriftung werden nach rechts an der Schaltfläche „Plätze buchen“ vorbeigezogen, dann zurück an ihren Ausgangsort."
+    },
+    "alt:figma:app:openpencil.slides[4].alt": {
+      "h": "6072f982b94c",
+      "t": "Die IT-Wallet-Kopfzeile in OpenPencil ausgewählt mit den Optionen Color, Navigation und User Status und einer Warnung über fünf fehlende oder ersetzte Schriften"
+    },
+    "alt:figma:app:openpencil.slides[4].caption": {
       "h": "bb06c9f31f99",
       "t": "Eine ausgewählte Kopfzeilen-Komponente mit derselben Warnung zu den Schriften."
     },
-    "alt:figma:app:openpencil.slides[3].credit.text": {
+    "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
     }
