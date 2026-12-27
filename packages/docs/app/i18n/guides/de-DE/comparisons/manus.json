@@ -605,28 +605,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus läuft in der Cloud. OpenClaw läuft auf einem Computer Ihrer Wahl und verwendet ein von Ihnen bereitgestelltes Modell. Eine Zeitmessung würde daher den Computer und das Modell bewerten, nicht die App."
+      "h": "d278293de18f",
+      "t": "Manus erforderte eine Anmeldung, sodass wir es nicht in den Test der lokalen Befehle aufnehmen konnten."
     },
     "gr:alternatives/manus:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus läuft in der Cloud. OpenClaw läuft auf einem Computer Ihrer Wahl und verwendet ein von Ihnen bereitgestelltes Modell. Eine Zeitmessung würde daher den Computer und das Modell bewerten, nicht die App."
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus und Hermes Agent können bei derselben Aufgabe jedes Mal unterschiedliche Schritte ausführen. Wie lange sie brauchen, hängt außerdem vom verwendeten KI-Modell ab."
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
@@ -655,6 +639,42 @@
     "alt:manus:app:openclaw.slides[2].alt": {
       "h": "90cd7585fb80",
       "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
+    },
+    "orig:manus:perf.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent listete Skills schneller auf und öffnete die Hilfe schneller. OpenClaw kehrte schneller zur letzten Nachricht in einem langen Gespräch zurück. Wir haben lokale Befehle gemessen, ohne ein KI-Modell um eine Antwort zu bitten."
+    },
+    "orig:manus:perf.scope": {
+      "h": "433120d6f232",
+      "t": "Median aus drei Runden pro Aufgabe auf einem Mac · 27. Dezember 2026"
+    },
+    "orig:manus:perf.method": {
+      "h": "6faef32f3a28",
+      "t": "Wir haben OpenClaw 2026.12.22 und Hermes Agent 0.23.5 mit der Stoppuhr gemessen. Beide listeten einen lokalen Test-Skill auf, zeigten nach dem Start das Ergebnis von /help und öffneten erneut ein gespeichertes Gespräch mit 4.800 Nachrichten. OpenClaw verwendete ein lokales Gateway. Hermes zeigte auf eine lokale Adresse, ohne dass ein Modell lief. Wir starteten jede Stoppuhr, wenn wir den Befehl ausführten. Wir stoppten, wenn die Liste fertig war, die Hilfe erschien oder die letzte Nachricht sichtbar war. OpenClaw war bei der ersten Liste zuerst dran, Hermes bei den nächsten beiden. Die anderen Aufgaben wechselten sich ab. Wir haben jede Runde behalten. Die Spanne geteilt durch den Median betrug 134% für das Öffnen der Hilfe in Hermes und 140% für das erneute Öffnen seines Gesprächs. Für OpenClaw waren es 44% für das erneute Öffnen des Gesprächs. Die Skill-Liste in Hermes variierte um 18%."
+    },
+    "orig:manus:perf.limits": {
+      "h": "d705b95089c7",
+      "t": "Wir haben lokale Befehle gemessen. Kein KI-Modell hat eine Antwort erstellt, und Manus erforderte eine Anmeldung."
+    },
+    "orig:manus:perf.evidence": {
+      "h": "6e0238b889c7",
+      "t": "Wie wir die Befehle gestoppt haben und alle neun Läufe pro App"
+    },
+    "cmp:manus:trial.scope": {
+      "h": "433120d6f232",
+      "t": "Median aus drei Runden pro Aufgabe auf einem Mac · 27. Dezember 2026"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent listete Skills schneller auf und öffnete die Hilfe schneller. OpenClaw kehrte schneller zur letzten Nachricht in einem langen Gespräch zurück. Wir haben lokale Befehle gemessen, ohne ein KI-Modell um eine Antwort zu bitten."
+    },
+    "cmp:manus:trial.method": {
+      "h": "6faef32f3a28",
+      "t": "Wir haben OpenClaw 2026.12.22 und Hermes Agent 0.23.5 mit der Stoppuhr gemessen. Beide listeten einen lokalen Test-Skill auf, zeigten nach dem Start das Ergebnis von /help und öffneten erneut ein gespeichertes Gespräch mit 4.800 Nachrichten. OpenClaw verwendete ein lokales Gateway. Hermes zeigte auf eine lokale Adresse, ohne dass ein Modell lief. Wir starteten jede Stoppuhr, wenn wir den Befehl ausführten. Wir stoppten, wenn die Liste fertig war, die Hilfe erschien oder die letzte Nachricht sichtbar war. OpenClaw war bei der ersten Liste zuerst dran, Hermes bei den nächsten beiden. Die anderen Aufgaben wechselten sich ab. Wir haben jede Runde behalten. Die Spanne geteilt durch den Median betrug 134% für das Öffnen der Hilfe in Hermes und 140% für das erneute Öffnen seines Gesprächs. Für OpenClaw waren es 44% für das erneute Öffnen des Gesprächs. Die Skill-Liste in Hermes variierte um 18%."
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "4ff5deb98fb8",
+      "t": "Manus erforderte eine Anmeldung. Wir haben nur die lokalen Befehle in OpenClaw und Hermes Agent gemessen."
     }
   }
 }
