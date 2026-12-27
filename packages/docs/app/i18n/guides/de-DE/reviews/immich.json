@@ -352,6 +352,70 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
+    "rev:immich:note:automatic-phone-backup": {
+      "h": "6b1dcade3a9b",
+      "t": "Beide Apps können Fotos auf iPhone und Android automatisch sichern. Bei Immich können Sie Alben auswählen. Sie brauchen die Vollversion von Immich, da Ihr Smartphone keine Verbindung zur hier verfügbaren Kopie herstellen kann."
+    },
+    "rev:immich:note:timeline": {
+      "h": "41dbc0415520",
+      "t": "Mit der Zeitleiste von Immich können Sie zu einem Monat oder Jahr springen oder Google Photos nach Datum durchsuchen. Bei einem Scan wird möglicherweise das Scan-Datum angezeigt."
+    },
+    "rev:immich:note:search-by-what-s-in-the-photo": {
+      "h": "baf90d8e7935",
+      "t": "Probieren Sie „Strand“ oder „rotes Auto“ in Google Photos aus. Diese Suche ist hier deaktiviert, daher brauchen Sie die Vollversion von Immich."
+    },
+    "rev:immich:note:group-photos-by-face": {
+      "h": "91307800280e",
+      "t": "Google bietet diese Funktion nicht in allen Regionen an. In der Agent-Native-Version von Immich ist sie deaktiviert, daher brauchen Sie die Vollversion."
+    },
+    "rev:immich:note:albums-that-several-people-add-to": {
+      "h": "d18dd3d10ed9",
+      "t": "In der Vollversion von Immich können eingeladene Bearbeiter Fotos hinzufügen und Gäste Fotos über einen Link hochladen. Die hier verfügbare Kopie nimmt keine Verbindungen von anderen Geräten an."
+    },
+    "rev:immich:note:editing": {
+      "h": "c690b84530c4",
+      "t": "Google bietet Werkzeuge für Licht, Farben und zum Entfernen von Objekten. Mit Immich können Sie Fotos zuschneiden, drehen und spiegeln."
+    },
+    "rev:immich:note:share-an-album-with-someone-who-has-no-account": {
+      "h": "2435ca97e03a",
+      "t": "Immich kann einen Link mit einem Passwort und einem Enddatum schützen. Wer den Link öffnet, muss jedoch auf Ihren Server zugreifen können. Wir haben dies in der Agent-Native-Version von Immich nicht ausprobiert."
+    },
+    "rev:immich:note:memories-from-past-years": {
+      "h": "e7c65937118e",
+      "t": "Google Photos und Immich zeigen Fotos aus früheren Jahren wieder an."
+    },
+    "rev:immich:note:map-of-where-photos-were-taken": {
+      "h": "942795d2f88e",
+      "t": "Die Karte von Google finden Sie in der Smartphone-App, nicht auf der Website. In der Agent-Native-Version von Immich ist die Karte deaktiviert, daher brauchen Sie die Vollversion."
+    },
+    "rev:immich:note:share-automatically-with-a-partner": {
+      "h": "6c24a4ae86d4",
+      "t": "Bei Google können Sie Personen oder ein Startdatum auswählen, während Immich die gesamte Bibliothek freigibt. Wir haben die Partnerfreigabe in der hier verfügbaren Kopie von Immich nicht ausprobiert."
+    },
+    "rev:immich:note:question-in-own-words": {
+      "h": "b979163edbfe",
+      "t": "Ask Photos von Google beantwortet auf Smartphones, sofern verfügbar, auch ausführliche Fragen. Bei Immich brauchen Sie stattdessen eine kurze Beschreibung."
+    },
+    "rev:immich:note:locked-folder": {
+      "h": "01a161591f14",
+      "t": "Google öffnet die App mit der Displaysperre Ihres Smartphones oder Ihrem Passwort. Immich verwendet eine PIN."
+    },
+    "rev:immich:note:photos-stay-on-your-own-drive": {
+      "h": "54292b5ad768",
+      "t": "Immich lässt Ihre Originale unverändert, gibt den Dateien aber zufällige Namen, sofern Sie nicht die Storage Template aktivieren."
+    },
+    "rev:immich:note:no-monthly-storage-limit": {
+      "h": "1e9638992281",
+      "t": "Bei Immich ist der Speicherplatz auf Ihrem Laufwerk die einzige Begrenzung."
+    },
+    "rev:immich:note:easy-to-take-everything-with-you": {
+      "h": "858e82871a01",
+      "t": "Google stellt ZIP-Dateien bereit. Zusätzliche Inhalte wie Kommentare befinden sich in separaten Dateien. Die Originale von Immich liegen bereits auf Ihrem Laufwerk, Alben und Namen von Personen bleiben jedoch in der Datenbank gespeichert."
+    },
+    "rev:immich:note:works-without-looking-after-a-server": {
+      "h": "4e29c42f5e03",
+      "t": "Bei Immich installieren Sie oder eine Person Ihres Vertrauens Updates und erstellen Sicherungen."
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "t": "Google bietet **15 GB kostenlos**, gemeinsam nutzbar mit Gmail und Drive.\n\nIn den USA kosten 100 GB $1.99 pro Monat und 5 TB $19.99. Stand: Dezember 2026."

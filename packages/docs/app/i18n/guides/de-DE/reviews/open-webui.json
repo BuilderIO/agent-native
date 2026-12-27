@@ -97,8 +97,8 @@
       "t": "fordert die erste Person auf, ein Administratorkonto zu erstellen. Wir haben eines auf einem Offline-Linux-Server eingerichtet. Aus Rezeptdaten im OpenAI Cookbook haben wir 10 Chats mit jeweils zwei Nachrichten erstellt und im Format conversations.json von ChatGPT gespeichert. Open WebUI 0.14.3 hat alle 10 unter Linux importiert. Wir haben die gespeicherten Titel, beide Nachrichten in jedem Chat, die jeweiligen Absender und die Reihenfolge geprüft. Den direkten ZIP-Import, Anhänge und die Übertragung von Chats zurück zu ChatGPT haben wir nicht getestet."
     },
     "rev:open-webui:method[1][0]": {
-      "h": "fcb56ccd1381",
-      "t": "Die Funktionen und Einschränkungen hier stammen aus der Dokumentation von Open WebUI und OpenAI. Die Beispiele dafür, wie Menschen die Apps nutzen, stammen von Hacker News."
+      "h": "024f5c7f08c3",
+      "t": "Die Funktionen und Einschränkungen hier stammen aus der Dokumentation von Open WebUI und OpenAI sowie aus der öffentlichen Startkonfiguration der Agent-Native-Edition. Die Beispiele dafür, wie Menschen die Apps nutzen, stammen von Hacker News und Bluesky."
     },
     "rev:open-webui:method[2][0]": {
       "h": "b2ebe964c5ff",
@@ -167,6 +167,78 @@
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",
       "t": "Open WebUI exportiert jede Nachricht in eine Datei. Für ChatGPT ist jedoch keine Möglichkeit zum Importieren dokumentiert."
+    },
+    "rev:open-webui:story:models-and-tools.heading": {
+      "h": "b75eb49e2ada",
+      "t": "Kann eine Open-WebUI-Installation mehrere Modelle, Tools und Personen unterstützen?"
+    },
+    "rev:open-webui:story:models-and-tools.b[0].t[0]": {
+      "h": "9d3e6cca2e61",
+      "t": "**Ja, Sie können mitten im Chat das Modell wechseln, wiederverwendbare Assistenten speichern und einen Server mit einem Haushalt oder Team teilen.** Geben Sie /model ein, um das Modell für die nächste Antwort zu ändern, ohne einen neuen Thread zu starten."
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+      "h": "bd5c4d03f407",
+      "t": "Sie können "
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "ein Modell mit eigenem Prompt, eigenen Dateien und Tools speichern"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
+      "h": "e2001e110bb4",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python im Browser ausführen"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " und "
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
+      "h": "a193def6141b",
+      "t": "geplante Automatisierungen einrichten"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
+      "h": "e3fe38a0b43e",
+      "t": ". Nutzer berichten auch, dass sie einen Heimserver mit Familienkonten teilen und MCP-Tools für ein Team verbinden."
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+      "h": "7d993993bb6a",
+      "t": "**Der Haken:** Selbsthosting ist aufwendiger als ein einfaches Chatfenster. Nutzer berichteten, dass sie große Docker-Downloads abgebrochen haben und dass fast ein Gigabyte Arbeitsspeicher belegt wurde, obwohl alle Modelle anderswo gehostet waren. Außerdem kann der Administrator eines gemeinsam genutzten Servers möglicherweise die Chats anderer Nutzer lesen."
+    },
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Die Agent-Native-Edition startet offline. Update-Prüfungen und Telemetrie sind deaktiviert, sodass keine Verbindung zu einem Modellanbieter hergestellt wird, bis Sie in den Einstellungen eine Verbindung hinzufügen."
+    },
+    "rev:open-webui:story:models-and-tools.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:open-webui:story:models-and-tools.credit[1]": {
+      "h": "e923bc47d1e1",
+      "t": "wiederverwendbare Modelle in Open WebUI"
+    },
+    "rev:open-webui:story:models-and-tools.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.credit[3]": {
+      "h": "87bd10899a28",
+      "t": "Codeausführung im Browser"
+    },
+    "rev:open-webui:story:models-and-tools.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:models-and-tools.credit[5]": {
+      "h": "a193def6141b",
+      "t": "geplante Automatisierungen"
+    },
+    "rev:open-webui:story:models-and-tools.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "rev:open-webui:story:another-try.heading": {
       "h": "5d917b27bc56",
@@ -256,6 +328,74 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
+    "rev:open-webui:story:extra-setup.heading": {
+      "h": "37bb938f14cf",
+      "t": "Für welche ChatGPT-Funktionen ist in Open WebUI zusätzliche Einrichtung nötig?"
+    },
+    "rev:open-webui:story:extra-setup.b[0].t[0]": {
+      "h": "1f13ce8741a4",
+      "t": "**Websuche, Bildgenerierung und mobiler Zugriff erfordern zusätzliche Einrichtung.** In ChatGPT funktionieren sie direkt nach der Anmeldung."
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[0]": {
+      "h": "6a67cb370030",
+      "t": "Ein Administrator muss die "
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[1]": {
+      "h": "185474f7f146",
+      "t": "Websuche"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[2]": {
+      "h": "90d91adfdb78",
+      "t": " aktivieren. Eine Option benötigt allerdings keinen Schlüssel. Für die "
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[3]": {
+      "h": "612bd3010bd5",
+      "t": "Bildgenerierung"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[4]": {
+      "h": "69a237a2e4d1",
+      "t": " muss ein externer Bilddienst verbunden werden. Mehrere Nutzer berichteten von enttäuschenden Suchergebnissen oder Schwierigkeiten, Bild-Tools zusammen mit lokalen Modellen zum Laufen zu bringen."
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[0]": {
+      "h": "ee171682db88",
+      "t": "Open WebUI bietet einen "
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[1]": {
+      "h": "9422da61b28f",
+      "t": "Sprachmodus"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[2]": {
+      "h": "b2e80c2d5595",
+      "t": " und kann Ihre Kamera als Standbilder mit einem Vision-Modell teilen, während ChatGPT Live-Video im Plus-Abo anbietet. Auf einem Smartphone läuft Open WebUI nur im Browser, wenn das Gerät Ihren Server erreichen kann. Einige Nutzer machen das über Tailscale, andere finden es unter iOS umständlich."
+    },
+    "rev:open-webui:story:extra-setup.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "rev:open-webui:story:extra-setup.credit[1]": {
+      "h": "e60274735a23",
+      "t": "Websuche in Open WebUI"
+    },
+    "rev:open-webui:story:extra-setup.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:extra-setup.credit[3]": {
+      "h": "612bd3010bd5",
+      "t": "Bildgenerierung"
+    },
+    "rev:open-webui:story:extra-setup.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:open-webui:story:extra-setup.credit[5]": {
+      "h": "9422da61b28f",
+      "t": "Sprachmodus"
+    },
+    "rev:open-webui:story:extra-setup.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "rev:open-webui:qa[0][0]": {
       "h": "714b4fb3cca6",
       "t": "Ist Open WebUI wirklich kostenlos?"
@@ -315,6 +455,146 @@
     "rev:open-webui:qa[4][2]": {
       "h": "0184e73ee6ff",
       "t": "Chats aus Open WebUI exportieren"
+    },
+    "rev:open-webui:qa[5][0]": {
+      "h": "493ea9c94a44",
+      "t": "Kann ich ein fehlendes Tool zu Open WebUI hinzufügen?"
+    },
+    "rev:open-webui:qa[5][1]": {
+      "h": "e236d6edc1ae",
+      "t": "**Compare answers und Collect code können Sie direkt als Mods verwenden.** Compare answers hebt Wort- oder Zeilenunterschiede zwischen zwei Antworten hervor. Collect code speichert alle Codeblöcke aus einer Antwort in einer einzelnen Markdown-Datei."
+    },
+    "rev:open-webui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Was Mods sind"
+    },
+    "rev:open-webui:rep:fb[0].love": {
+      "h": "e769facad95d",
+      "t": "Viele Funktionen an einem Ort. Eine Person nannte es als App für Code, Suche, Sprache, Bilder und Gedächtnis „einfach meilenweit voraus“. Eine andere bekam eine Django-Frage „perfekt“ beantwortet."
+    },
+    "rev:open-webui:rep:fb[0].miss": {
+      "h": "e2c86c7e2a69",
+      "t": "Geschwindigkeit und Übersicht. Eine Person beschreibt im Browser eine „Verzögerung von über 1 Sekunde zwischen Tastendruck und Eingabe“. Eine andere sagt: „Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwierig“."
+    },
+    "rev:open-webui:rep:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "einfach meilenweit voraus"
+    },
+    "rev:open-webui:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:open-webui:rep:fb[0].q[1].text": {
+      "h": "89b059a8e352",
+      "t": "In letzter Zeit habe ich im Allgemeinen nicht die Art von Python-Programmierung gemacht, bei der es sich anbieten würde, ChatGPT um Hilfe zu bitten. Aber ich wollte gerade etwas in Django machen, das ich seit Ewigkeiten nicht mehr gemacht hatte, fragte ChatGPT und bekam eine perfekte Antwort."
+    },
+    "rev:open-webui:rep:fb[0].q[1].source": {
+      "h": "dbeb01cb6c95",
+      "t": "Bluesky, März 2023"
+    },
+    "rev:open-webui:rep:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "Verzögerung von über 1 Sekunde zwischen Tastendruck und Eingabe"
+    },
+    "rev:open-webui:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:open-webui:rep:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "Die Seitenleiste ist ein Dschungel, und Chats zu finden ist schwierig"
+    },
+    "rev:open-webui:rep:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:open-webui:rep:fb[1].love": {
+      "h": "2bc9a1ad7f11",
+      "t": "Eine Person nennt es „eine bessere ChatGPT-Oberfläche als ChatGPT“, eine andere lobt die Offline-Einrichtung mit Ollama als „kaum zu übertreffen“ für Arbeiten mit hohen Datenschutzanforderungen.\n\nEin Team, das Open WebUI mit eigenen Modellen nutzt, sagt, es „lässt sich einfach einrichten und warten“."
+    },
+    "rev:open-webui:rep:fb[1].miss": {
+      "h": "bc5dac7a1e7d",
+      "t": "Für ein Chatfenster ist es ressourcenintensiv. Eine Person gab auf, nachdem sie viele Gigabyte an Abhängigkeiten heruntergeladen hatte. Eine andere erwähnte „riesige Docker-Images“ und Lücken in der Benutzeroberfläche.\n\nBei einer weiteren Person belegte es „satte 960 MB“ Arbeitsspeicher, obwohl alle Modelle anderswo gehostet waren."
+    },
+    "rev:open-webui:rep:fb[1].q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "Ich nutze Open WebUI und bin begeistert. Es ist eine bessere ChatGPT-Oberfläche als ChatGPT!"
+    },
+    "rev:open-webui:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:rep:fb[1].q[1].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI bietet Ihnen ein ChatGPT-ähnliches Erlebnis, komplett offline und auf handelsüblicher Hardware. Für Arbeiten mit hohen Datenschutzanforderungen oder einfach zum Ausprobieren ohne API-Kosten ist es kaum zu übertreffen."
+    },
+    "rev:open-webui:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, März 2026"
+    },
+    "rev:open-webui:rep:fb[1].q[2].text": {
+      "h": "355a5a8b7469",
+      "t": "Es bietet einen starken Funktionsumfang, gute Unterstützung für MCPs und lässt sich einfach einrichten und warten."
+    },
+    "rev:open-webui:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:rep:fb[1].q[3].text": {
+      "h": "5e23505469ea",
+      "t": "Ich nutze Open WebUI oft, aber in einigen Punkten gibt es noch Defizite (Benutzeroberfläche, riesige Docker-Images). Der Fokus auf Kommerzialisierung motiviert mich nicht, etwas beizutragen."
+    },
+    "rev:open-webui:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:open-webui:note:web-search": {
+      "h": "cc629f42bc8b",
+      "t": "Ein Administrator von Open WebUI muss die Websuche aktivieren. Eine Suchoption benötigt keinen Schlüssel. ChatGPT durchsucht standardmäßig das Web."
+    },
+    "rev:open-webui:note:ask-about-picture": {
+      "h": "9ca5754a73a4",
+      "t": "Open WebUI benötigt ein Modell, das Bilder erkennen kann."
+    },
+    "rev:open-webui:note:ask-documents": {
+      "h": "4a3736b42484",
+      "t": "ChatGPT speichert Referenzdateien in einem Projekt, während die vollständige Version von Open WebUI sie in einer Wissensdatenbank ablegt. In der Agent-Native-Edition fehlt die Dokumentensuche."
+    },
+    "rev:open-webui:note:make-images": {
+      "h": "c92604fc8fef",
+      "t": "ChatGPT begrenzt die Anzahl der Bilder im kostenlosen Tarif. Open WebUI erstellt Bilder erst, wenn Sie einen externen Bilddienst verbinden."
+    },
+    "rev:open-webui:note:voice": {
+      "h": "bffd4fad1c87",
+      "t": "In ChatGPT ist Live-Video während eines Gesprächs nur mit Plus möglich. Open WebUI kann Ihre Kamera als Standbilder mit einem Vision-Modell teilen."
+    },
+    "rev:open-webui:note:phone": {
+      "h": "44fcc9e9368e",
+      "t": "Für ChatGPT gibt es Apps für iPhone und Android. Open WebUI lässt sich im Browser des Smartphones öffnen, wenn das Smartphone Ihren Server erreichen kann."
+    },
+    "rev:open-webui:note:group-chats": {
+      "h": "cb2c9d147ee5",
+      "t": "ChatGPT nennt sie Projekte. Open WebUI nennt sie Ordner."
+    },
+    "rev:open-webui:note:memory": {
+      "h": "b7debf63c1c4",
+      "t": "Bei beiden können Sie überprüfen und löschen, was sie sich aus früheren Chats merken."
+    },
+    "rev:open-webui:note:run-python": {
+      "h": "1a99c0217189",
+      "t": "Open WebUI führt Python im Browser mit einer festgelegten Auswahl an Paketen aus."
+    },
+    "rev:open-webui:note:reusable-assistant": {
+      "h": "e1447bdcc4e8",
+      "t": "OpenAI hat benutzerdefinierte GPTs in Standardtarifen am December 11, 2026 eingestellt und verweist Nutzer auf Plugins. In Open WebUI können Sie ein Modell mit eigenem Prompt, eigenen Dateien und Tools speichern."
+    },
+    "rev:open-webui:note:scheduled-prompts": {
+      "h": "e14d3e4ef7ee",
+      "t": "Im kostenlosen ChatGPT-Tarif sind drei aktive Aufgaben möglich. Open WebUI bietet geplante Automatisierungen."
+    },
+    "rev:open-webui:note:local-model": {
+      "h": "542afb1dd604",
+      "t": "ChatGPT führt nur gehostete Modelle von OpenAI aus. Open WebUI verbindet sich mit lokalen Modellen oder gehosteten Anbietern."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",
