@@ -161,32 +161,28 @@
       "t": "Du bekommst Mail, einen Kalender und Einladungen, mit Frei-/Belegt-Prüfungen, Teams-Links und Antwortverfolgung. Dein Arbeitgeber muss möglicherweise zuerst externe Apps erlauben."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "Kann ich alte Outlook-Archive oder ein Browser-Postfach übernehmen?"
+      "h": "89a79287683f",
+      "t": "Kann ich ein altes Outlook-Archiv in MailCraft öffnen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "234580a82fe4",
-      "t": "Als wir im Browser den Befehl zum Importieren der .pst-Datei wählten, sagte MailCraft, dass es die Datei nicht importieren kann. **Outlook-Archive brauchen die Desktop-App.**\n\nMailCraft sagt, die Desktop-App importiert eine .pst-Datei als separate lokale Kopie. Sie kann keine .ost-Dateien öffnen oder eine neue .pst-Datei speichern, und wir haben den Desktop-Import nicht getestet, also behalte das Originalarchiv.\n\nAuf einem Mac kannst du bis zu 32 MB pro Postfach kopieren, während dein Browser-Postfach und deine Mods intakt bleiben. Speichere offene Entwürfe, beende die Mac-Edition und wähle Bring my mail."
+      "h": "5efec1a050ea",
+      "t": "**Um ein Outlook-.pst-Archiv zu importieren, brauchst du die Desktop-App.** Die Browser-Edition stoppte uns, bevor wir überhaupt eine Datei auswählen konnten.\n\nLaut MailCraft erstellt die Desktop-App eine separate lokale Kopie. Sie kann keine .ost-Dateien öffnen oder eine neue .pst-Datei speichern. Wir haben den Import in der Desktop-App noch nicht getestet."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "Das Importfenster von MailCraft auf synthetischen Daten, mit Auswahlmöglichkeiten, wohin Mail und Kalender aus einer alten Outlook-.pst-Datei gehen sollen"
-    },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "Importiere deine eigenen Daten mit der Desktop-App."
     },
     "rev:mailcraft:story:meetings.heading": {
       "h": "999f21557c00",
       "t": "Welche Konten können Besprechungseinladungen senden?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "f881676d7570",
-      "t": "MailCraft sagt, **ein Microsoft 365-Arbeitskonto unterstützt Besprechungseinladungen und Teams-Links.** Die Desktop-App kann außerdem prüfen, wann Kollegen frei sind, und ihre Antworten verfolgen."
+      "h": "671f2678bed5",
+      "t": "**Verwende ein Microsoft 365-Arbeitskonto für Einladungen und Teams-Links.** Laut MailCraft kann seine Desktop-App prüfen, wann Kollegen frei sind, und ihre Antworten verfolgen."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "Die App fragt vor dem Senden von Aktualisierungen oder Absagen. Wir haben dies nicht ausprobiert."
+      "h": "4a10c9aca173",
+      "t": "Laut MailCraft fragt die App, bevor sie Aktualisierungen oder Absagen sendet. Wir haben selbst noch keine Einladungen gesendet."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,8 +441,8 @@
       "t": "Wie viel von meinem Outlook-Posteingang wird sich vertraut anfühlen?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "7135e826d105",
-      "t": "MailCraft behält das Drei-Bereiche-Layout von Outlook und bietet eine einzeilige Multifunktionsleiste, um mehr Platz für Mails zu schaffen. Du kannst Nachrichten anheften, kennzeichnen oder farblich codieren und Konten unter All Inboxes zusammenführen.\n\n**Automatisches Sortieren braucht mehr manuelle Einrichtung als Outlook.** Gmail-Konten behalten die Gmail-Gruppen Promotions und Social, während du bei anderen Konten Regeln erstellst, indem du mit der rechten Maustaste auf einen Absender klickst."
+      "h": "46640f3440e4",
+      "t": "MailCraft behält das dreiteilige Layout von Outlook und bietet eine einzeilige Multifunktionsleiste, um mehr Platz für Mails zu schaffen. Du kannst Nachrichten anheften, kennzeichnen oder farblich codieren und Konten unter All Inboxes zusammenführen.\n\n**Gmail behält seine Gruppen Promotions und Social.** Für andere Konten kannst du mit einem Rechtsklick auf einen Absender eigene Sortierregeln erstellen."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

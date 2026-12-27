@@ -213,8 +213,8 @@
       "t": "LightCraft は似たショットをグループ化し、ブレを検知できますが、グループ写真で目を閉じている人を検知することはできません。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "評価を JPEG とともに運ばせたい場合はスターを使用してください。ピックフラグはエクスポート時に消えることがあります（当社では消え、スターは残りました）。"
+      "h": "d60a14f3101f",
+      "t": "**星の評価はフラグよりもよく引き継がれます。**メタデータを「すべて」に設定すると、書き出した JPEG に星5つすべてが残りましたが、Pickフラグは失われました。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -717,32 +717,12 @@
       "t": "内蔵サンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 へドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 にリセットされます。"
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "LightCraftでは、RAW編集とエクスポートはどのような仕上がりになりますか？"
+      "h": "3f8e15c259bf",
+      "t": "RAW写真は Lightroom と同じ見た目になりますか？"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "815fdebe5400",
-      "t": "同じ Canon RAW 写真で、露光、ハイライト、シャドウ、鮮やかさを合わせました。**LightCraft for Mac では、Lightroom よりも寒色で平坦な日の出になりました。**"
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**大規模なRAWエクスポートでウェブ版がクラッシュしました。** 最大42メガピクセルの単一写真と最大30メガピクセルのバッチはフルサイズで出力されましたが、45メガピクセルから60メガピクセルの4ファイルすべてと、42メガピクセル写真を含む8バッチのうち6つがクラッシュしました。"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "LightCraft for Macで日の出の霧に包まれた紫色のヒース。Exposureは0.5、Highlightsは-60、Shadowsは40、Vibranceは20です"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW、同じスライダー"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "Adobe Lightroomで同じ霧に包まれた紫色のヒース。Exposureは+0.50、Highlightsは-60、Shadowsは+40、Vibranceは+20です"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW、同じスライダー"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft for Mac では、日の出の色が Lightroom よりも寒色寄りで、コントラストも弱く出ました。**どちらのアプリも、同じ Canon の RAW写真で始め、露光量、ハイライト、シャドウ、鮮やかさも同じ設定にしています。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "LightCraft の白い灯台、木造の家、海辺の風に吹かれる木。グラデーションが写真を下へ移動して空からフェンスまで暗くし、次に上へ戻ります。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**Web版では、大きな RAWファイルが書き出し中にアプリをクラッシュさせることがあります。**42メガピクセルまでの写真5枚はすべてフルサイズで書き出せました。45メガピクセルから60メガピクセルの写真4枚はすべてアプリをクラッシュさせましたが、再び開くと編集内容はそのまま残っていました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "30メガピクセルまでの写真のバッチは問題ありませんでした。バッチに42メガピクセルの写真が含まれている場合、8回の書き出しのうち6回でクラッシュしました。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "LightCraft for Macで日の出の霧に包まれた紫色のヒース。Exposureは0.5、Highlightsは-60、Shadowsは40、Vibranceは20です"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW、同じスライダー"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroomで同じ霧に包まれた紫色のヒース。Exposureは+0.50、Highlightsは-60、Shadowsは+40、Vibranceは+20です"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW、同じスライダー"
     }
   }
 }
