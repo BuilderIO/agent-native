@@ -161,21 +161,25 @@ export const conductor: GuideData = {
       quotes: [
         {
           text: "a huge productivity boost",
+          emphasis: "a huge productivity boost",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50370579",
         },
         {
           text: "the killer feature",
+          emphasis: "the killer feature",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47619699",
         },
         {
           text: "I don't want to give up my freedom and get heavily reliant on closed source",
+          emphasis: "don't want to give up my freedom",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=46936390",
         },
         {
           text: "needed to be rebooted twice a day",
+          emphasis: "needed to be rebooted twice a day",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47871275",
         },
@@ -188,21 +192,25 @@ export const conductor: GuideData = {
       quotes: [
         {
           text: "it's so nice to be able to settle/snooze threads",
+          emphasis: "so nice to be able to settle/snooze threads",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50540183",
         },
         {
           text: "excellent",
+          emphasis: "excellent",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50370254",
         },
         {
           text: "just to jump to definitions",
+          emphasis: "just to jump to definitions",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50477897",
         },
         {
           text: "too buggy",
+          emphasis: "too buggy",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50385453",
         },

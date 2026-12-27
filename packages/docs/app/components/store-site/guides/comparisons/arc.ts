@@ -175,11 +175,13 @@ export const arc: GuideData = {
       quotes: [
         {
           text: "It was a revelation when I first discovered it",
+          emphasis: "a revelation when I first discovered it",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50202097",
         },
         {
           text: "missed it's tab management features so much",
+          emphasis: "missed it's tab management features so much",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40213834",
         },
@@ -197,16 +199,19 @@ export const arc: GuideData = {
       quotes: [
         {
           text: "a near drop-in replacement for Arc, albeit built on Firefox",
+          emphasis: "near drop-in replacement for Arc",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50201028",
         },
         {
           text: "I like the UX, even more than Arc in many places. But it is just too slow for me on an M1 Max",
+          emphasis: "it is just too slow for me",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44954982",
         },
         {
           text: "almost all interactive websites look bad on the Firefox engine",
+          emphasis: "interactive websites look bad on the Firefox engine",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=46300305",
         },
@@ -219,11 +224,14 @@ export const arc: GuideData = {
       quotes: [
         {
           text: "I settled on Brave for now because I won't give up uBlock Origin",
+          emphasis: "I won't give up uBlock Origin",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45383563",
         },
         {
           text: "happy using brave after disabling most of their own features",
+          emphasis:
+            "happy using brave after disabling most of their own features",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45374768",
         },

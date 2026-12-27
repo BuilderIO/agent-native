@@ -172,11 +172,13 @@ export const amplitude: GuideData = {
       quotes: [
         {
           text: "We got on for the generous free plan, stayed for the simple UX.",
+          emphasis: "generous free plan, stayed for the simple UX",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28371579",
         },
         {
           text: "Literally spent days on Amplitude trying to get out a useful chart instead of working on my product",
+          emphasis: "Literally spent days on Amplitude",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26159583",
         },
@@ -189,16 +191,19 @@ export const amplitude: GuideData = {
       quotes: [
         {
           text: "I can ask it a product question, ask it to slice and dice data, etc and it does a really good job of sifting through my events",
+          emphasis: "it does a really good job",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48848707",
         },
         {
           text: "I'm a big fan of Posthog right now because they have both a generous free tier & a generous startup scholarship.",
+          emphasis: "I'm a big fan of Posthog right now",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40275187",
         },
         {
           text: "I love PostHog (and using in almost all of our web assets/products) but it is overkill for most usage, especially small and personal projects/websites/apps.",
+          emphasis: "but it is overkill for most usage",
           source: "Hacker News, 2024",
           href: "https://news.ycombinator.com/item?id=40437019",
         },
