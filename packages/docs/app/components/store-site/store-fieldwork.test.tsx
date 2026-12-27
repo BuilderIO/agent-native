@@ -455,7 +455,7 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
 });
 
 // oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and leaves MarkText ungraded. The Linux MarkText and Zettlr test lives under the marktext slug.
-it("grades Typora and Zettlr on the Typora guide, leaving MarkText ungraded", () => {
+it("keeps MarkText out of the Typora trial and uses its Linux grade on the page", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
@@ -524,7 +524,8 @@ it("grades GenOffice Docs and Writer separately from the illustrated Word test",
   expect(speed("WordCraft")).toBeCloseTo(82.63, 2);
   expect(speed("LibreOffice Writer")).toBeCloseTo(80.67, 2);
   expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(6.89, 2);
-  expect(speed("GenOffice Docs")).toBeNull();
+  // oracle-change: Use the separate 2,400-page test for GenOffice Docs.
+  expect(speed("GenOffice Docs")).toBeCloseTo(8.912773, 5);
   const separate = guideScores(guide).fieldwork?.additionalTrials?.at(0);
   assert(separate?.apart);
   const [docs, writer] = speedRatios(
@@ -615,7 +616,7 @@ it("grades Helio and openDAW on one 24,000-note MIDI song and leaves Ableton Liv
 });
 
 // oracle-change: Adobe Acrobat and PdfCraft completed the December 26 test. ONLYOFFICE wasn’t in it.
-it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE ungraded", () => {
+it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and uses the separate PDF test for ONLYOFFICE", () => {
   const guide = alternatives.find((page) => page.slug === "acrobat");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -624,7 +625,8 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
-  expect(speed("ONLYOFFICE Document Editor")).toBeNull();
+  // oracle-change: ONLYOFFICE completed the separate test against PdfCraft.
+  expect(speed("ONLYOFFICE Document Editor")).toBeCloseTo(70.047861, 5);
   const separate = fieldwork?.additionalTrials?.at(0);
   assert(separate?.apart);
   const [office, pdfcraft] = speedRatios(
@@ -1164,7 +1166,8 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Compositor")).toBeCloseTo(85.26, 3);
-  expect(speed("PhotoCraft")).toBeNull();
+  // oracle-change: PhotoCraft uses the Compositor result, not a Pixelmator timing.
+  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
   assert(fieldwork?.trial);
   expect(fieldwork.trial.timedVersions).toEqual([
     { app: "Compositor", timed: "1.9.5", checked: "2.1.1" },
@@ -1634,3 +1637,21 @@ it("links the Linux flowchart grades to their own test across guides, reviews an
     expect(mermaidRow?.performanceNote).toContain("Miro wasn’t in this test");
   }
 });
+
+it.each([
+  ["typora", "MarkText", 48.42, "Zettlr"],
+  ["superhuman", "Agent-Native Mail", 40.41, "Gmail"],
+  ["google-docs", "GenOffice Docs", 8.91, "LibreOffice Writer"],
+  ["pixelmator", "PhotoCraft", 74.66, "Compositor"],
+] as const)(
+  "links %s to the test that graded %s",
+  (slug, name, score, against) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert(guide);
+    const row = guideScores(guide).rows.find((item) => item.app === name);
+    assert(row);
+    expect(row.performance).toBeCloseTo(score, 2);
+    expect(row.performanceNote).toContain(against);
+    expect(row.performanceHref).toContain("#performance");
+  },
+);

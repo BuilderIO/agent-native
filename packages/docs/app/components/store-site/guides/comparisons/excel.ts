@@ -344,14 +344,13 @@ export const excel: GuideData = {
     },
   ],
   trial: {
-    timesOnly: ["GenOffice Sheets"],
     platform: "mac",
     separateGradeSources: {
       shared: "LibreOffice Calc",
       other: "Microsoft Excel",
       extra: "GenOffice Sheets",
       sentence:
-        "The table compares apps on a Mac. GenOffice Sheets and LibreOffice Calc also have separate Linux grades under Performance. Calc’s grade here comes from the Mac test.",
+        "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
     },
     metric: "Five everyday jobs on one large workbook",
     scope:
@@ -363,6 +362,8 @@ export const excel: GuideData = {
     source:
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/excel/speed.md",
     gradeNotes: {
+      "GenOffice Sheets":
+        "We timed opening a workbook and CSV, pasting and saving against GridCraft on a Mac using 120,000 rows.",
       GridCraft:
         "We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.",
     },
