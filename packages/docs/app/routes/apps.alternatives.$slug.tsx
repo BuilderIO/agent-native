@@ -132,7 +132,12 @@ export async function loader({
         const note = localTrial.gradeNotes?.[name];
         return source && (!note || note === source);
       }));
-  const translatedNotes = new Set<string>();
+  const translatedNotes = new Map<string, Set<string>>();
+  function addNote(app: string, note: string) {
+    const names = translatedNotes.get(note) ?? new Set<string>();
+    names.add(app);
+    translatedNotes.set(note, names);
+  }
   function visibleSpeed<
     T extends
       | NonNullable<typeof report>["rows"][number]
@@ -143,14 +148,14 @@ export async function loader({
     const name = trial?.timedAs?.[app] ?? app;
     const sharedNote = localizedRowNotes?.[app];
     if (!hidePairedSpeed && sharedNote && sharedNote !== row.performanceNote) {
-      translatedNotes.add(app + ": " + sharedNote);
+      addNote(app, sharedNote);
       return localizedSpeed(row, false, sharedNote);
     }
     const source = trial?.gradeNotes?.[name];
     const note = localizedFieldwork?.trial?.gradeNotes?.[name];
     if (!hidePairedSpeed && source && row.performanceNote === source) {
       if (note && note !== source) {
-        if (!trial.pairedGradeNotice) translatedNotes.add(name + ": " + note);
+        if (!trial.pairedGradeNotice) addNote(name, note);
         return localizedSpeed(row, false, note);
       }
       if (trial.translatedNotes?.length) {
@@ -167,14 +172,22 @@ export async function loader({
       additionalTrials: [],
     };
   }
+  const scores = report?.rows.map(visibleSpeed);
+  const originalScores = report
+    ? visibleSpeed(report.originalScores)
+    : undefined;
   return {
     card: socialCard(guide?.path ?? alternativesPath),
     ...comparisonPage(locale, messages, guide, pageOrders()),
     stage2,
     fieldwork: localizedFieldwork,
-    scores: report?.rows.map(visibleSpeed),
-    originalScores: report ? visibleSpeed(report.originalScores) : undefined,
-    translatedSpeedNotes: [...translatedNotes],
+    scores,
+    originalScores,
+    translatedSpeedNotes: Array.from(
+      translatedNotes,
+      ([note, names]) =>
+        new Intl.ListFormat(locale).format(names) + ": " + note,
+    ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
     separateTests: report?.fieldwork?.trial
