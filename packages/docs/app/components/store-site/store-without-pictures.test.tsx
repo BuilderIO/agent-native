@@ -226,7 +226,7 @@ it("describes the ComfyUI resize step and captions the reopened picture in Frenc
   );
   expect(section).toContain("/store-preview/apps/comfyui-reopened.webp");
   expect(section).toContain(
-    "Image enregistrée rouverte. Aucun modèle d’IA utilisé.",
+    "Une image enregistrée rouverte. Aucun modèle d’IA utilisé.",
   );
   expect(section).not.toContain("No AI model used.");
   expect(section).not.toContain("No model is used.");
