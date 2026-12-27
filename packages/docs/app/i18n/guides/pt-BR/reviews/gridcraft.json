@@ -101,12 +101,12 @@
       "t": "O XLOOKUP encontra o preço de $95 de um braço de monitor no GridCraft para Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "3b7812ace01b",
-      "t": "**O GridCraft ordenou uma pasta de trabalho grande em menos de três segundos, enquanto o Excel levou quase dez.** O Excel nos fez esperar menos ao alterar uma taxa, filtrar uma lista, atualizar uma Tabela Dinâmica ou salvar o arquivo."
+      "h": "f64aeca9bfe2",
+      "t": "**O GridCraft foi mais rápido para ordenações grandes.** O Excel foi mais rápido para recalcular depois de uma mudança de taxa, filtrar a lista, atualizar uma Tabela Dinâmica e salvar a pasta de trabalho."
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "576c42297c54",
-      "t": "Editamos e salvamos 20 pastas de trabalho no editor web do GridCraft. Todas as 20 mantiveram nossa edição, 11 pareceram corretas de volta no Excel e seis pareceram corretas nos dois apps. Em uma verificação separada em um Mac, agrupamos 180 vendas por mês manualmente. A PivotTable correspondeu ao total de $147,567 do Excel. Quando reaberta no Excel, manteve os valores, mas perdeu os sinais de dólar."
+      "h": "3731d9f9c021",
+      "t": "Editamos e salvamos 20 pastas de trabalho no editor da web do GridCraft. Todas as 20 mantiveram nossa edição, 11 ficaram corretas de volta no Excel e seis ficaram corretas nos dois apps. Em uma verificação separada em um Mac, agrupamos 180 vendas por mês manualmente depois que o GridCraft somou as datas como valores primeiro. A Tabela Dinâmica igualou o total do Excel de $147,567. Ao ser reaberta no Excel, ela manteve os números, mas perdeu os sinais de dólar."
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -173,16 +173,16 @@
       "t": "6 de 20 sem alterações"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "9eaca521e9fd",
-      "t": "Todas as 20 pastas de trabalho mantiveram nossa edição. Onze pareceram corretas de volta no Excel, mas **apenas seis pareceram corretas nos dois apps**."
+      "h": "4e3706b5f00a",
+      "t": "**Uma edição pode sobreviver mesmo quando o layout muda.** Todas as 20 mantiveram a edição, mas apenas 11 ficaram corretas no Excel e seis nos dois apps."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "Depende do formato do arquivo"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "42ad092ad188",
-      "t": "Salvar nossa calculadora como .xlsx **removeu suas macros**. Mantenha o arquivo .xlsm original mesmo se você só mudar uma célula."
+      "h": "22bb658a1958",
+      "t": "**Mantenha o arquivo .xlsm original.** Salvar como .xlsx pode remover suas macros mesmo se você alterar apenas uma célula."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -269,16 +269,16 @@
       "t": " próprias."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e65810c61d82",
-      "t": "Ao salvar nossa calculadora aqui, foi criada uma cópia "
+      "h": "22a3e6435026",
+      "t": "Mantenha o arquivo .xlsm original. Salvar nossa calculadora como "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
       "t": ".xlsx"
     },
     "rev:gridcraft:story:macros.b[1].t[2]": {
-      "h": "14cc392c2309",
-      "t": " sem as macros. Mantenha o arquivo .xlsm original."
+      "h": "e140c191f6e6",
+      "t": " removeu suas macros."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
       "h": "204ecb577b2a",
@@ -289,12 +289,12 @@
       "t": "O GridCraft consegue criar Tabelas Dinâmicas?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "34e5bf809a73",
-      "t": "**Sim, mas talvez seja preciso agrupar datas à mão.** Nossos totais mensais de vendas corresponderam aos do Excel depois que fizemos isso."
+      "h": "62e36c6c0280",
+      "t": "**Sim, mas confira como o GridCraft agrupa datas.** Ele pode somá-las como valores em vez de agrupar as vendas por mês."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "aef5c858f6b4",
-      "t": "O Excel agrupou as vendas por mês automaticamente. Primeiro, o GridCraft adicionou as datas como se fossem valores."
+      "h": "6275b74c7a81",
+      "t": "O Excel agrupou as datas automaticamente. Agrupá-las por mês no GridCraft nos deu os mesmos totais no Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
@@ -341,8 +341,8 @@
       "t": ". Não é possível adicionar segmentações de dados nem itens calculados a uma Tabela Dinâmica, ou filtrá-la por valor."
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "79990ee170ae",
-      "t": "**Confira os totais e a formatação de volta no Excel.** Os totais estavam corretos, mas os sinais de dólar tinham sumido."
+      "h": "9c6a487b89a1",
+      "t": "**Confira a formatação de moeda de volta no Excel.** Nossa Tabela Dinâmica manteve os totais, mas perdeu os sinais de dólar."
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -405,24 +405,24 @@
       "t": "."
     },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "9f227da0a974",
-      "t": "O tamanho do arquivo, por si só, não indica se ele vai abrir. Uma pessoa abriu uma planilha com "
+      "h": "1f4469c1dbf9",
+      "t": "**Uma planilha grande pode impedir a abertura de toda a pasta de trabalho.** Uma pessoa abriu uma planilha com "
     },
     "rev:gridcraft:story:big-files.b[1].t[1]": {
       "h": "be7fa91a1e40",
       "t": "8.4 milhões de células preenchidas"
     },
     "rev:gridcraft:story:big-files.b[1].t[2]": {
-      "h": "3333acb86904",
-      "t": ", enquanto uma pasta de trabalho de 74 MB atingiu o "
+      "h": "0d1319a64baa",
+      "t": ", mas outra pasta de trabalho atingiu o "
     },
     "rev:gridcraft:story:big-files.b[1].t[3]": {
       "h": "40caef2f118c",
       "t": "limite de tamanho"
     },
     "rev:gridcraft:story:big-files.b[1].t[4]": {
-      "h": "7d77f961fea8",
-      "t": " porque uma planilha passou de 512 MB descompactada."
+      "h": "a115bace35d5",
+      "t": " quando uma única planilha passou de 512 MB."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",

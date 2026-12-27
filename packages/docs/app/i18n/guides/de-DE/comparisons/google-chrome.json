@@ -525,8 +525,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“. Zu sehen ist ein erfundener Artikel aus dem Larkhollow Journal mit dem Foto eines Leuchtturms an der Küste."
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren zuerst fertig. Bei allen drei Aufgaben lagen Chrome und Brave dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a56643c261a0",
+      "t": "**Zen zeichnete eine Seite mit Miniaturen viel schneller als Chrome oder Brave** und beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei Aufgaben nahe beieinander."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen zeigte eine Seite mit Vorschaubildern mehr als dreimal so schnell an** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben nah beieinander, obwohl sie unterschiedliche Bewertungen erhielten."
+      "h": "a56643c261a0",
+      "t": "**Zen zeichnete eine Seite mit Miniaturen viel schneller als Chrome oder Brave** und beendete auch das lange Handbuch und die große Tabelle zuerst. Chrome und Brave lagen bei allen drei Aufgaben nahe beieinander."
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -729,8 +729,8 @@
       "t": "Die Note von Firefox stammt aus einem separaten Linux-Test mit Brave, Zen und Chromium. Brave und Zen behalten ihre Mac-Noten."
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "cba37f190cc5",
-      "t": "Firefox erhielt in unserem separaten Linux-Test die Note A. Seine mittleren Zeiten lagen bei allen drei Aufgaben höchstens 51 Millisekunden von Zens Zeiten entfernt. Zur Einordnung zeigen wir die Linux-Zeiten von Brave, Zen und Chromium. Chrome, Brave und Zen behalten ihre Mac-Noten."
+      "h": "5a8a86ccb52d",
+      "t": "Unter Linux kam Firefox bei allen drei Aufgaben Zen nahe. Brave und Chromium brauchten bei jeder länger. Chrome, Brave und Zen behalten ihre Mac-Noten oben."
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",

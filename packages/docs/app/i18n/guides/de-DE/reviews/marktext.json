@@ -73,16 +73,16 @@
       "t": "**Die App kostet nichts und wird wieder aktualisiert.** Nach mehr als vier Jahren ohne Veröffentlichung erscheinen seit Mai 2026 wieder neue Versionen. Typora kostet einmalig $14.99, zuzüglich Steuern."
     },
     "rev:marktext:v.bad[0]": {
-      "h": "87dc70cf2be1",
-      "t": "**Speichere vor dem Bearbeiten von Tabellen eine Kopie.** Wenn du nach einer Änderung des Titels speicherst, kann Text in Zeilen abgeschnitten werden, die breiter als ihre Überschriften sind. Bei der vorherigen Bearbeitung in der Quellansicht (Ctrl+E) blieb der Text erhalten."
+      "h": "79a83cf41490",
+      "t": "**Speichern Sie eine Kopie, bevor Sie Tabellen bearbeiten.** Das Speichern nach einer Titeländerung kann Text in Zeilen abschneiden, die breiter als ihre Überschriften sind, bearbeiten Sie also in der Quellansicht (Strg+E) und behalten Sie zuerst eine Kopie."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "80e41891d176",
-      "t": "**Dein Mac blockiert die App möglicherweise zunächst.** Laut den Versionshinweisen von MarkText ist der Mac-Download nicht signiert. Die Befehlszeilenprüfung auf einem Mac lehnte ihn ab."
+      "h": "01e297bcdee4",
+      "t": "**Ihr Mac kann es zuerst blockieren.** Der Mac-Download ist unsigniert, sodass macOS sich möglicherweise weigert, ihn zu öffnen, bis Sie ihn erlauben."
     },
     "rev:marktext:v.bad[2]": {
-      "h": "c4c0264ef740",
-      "t": "**Prüfen Sie eingefügte und exportierte Inhalte.** Zwei Zeilen tabulatorgetrennter Text, die wir in eine Tabelle einfügten, landeten in einer einzigen Zelle. Bei einer unter Linux gespeicherten Webseite verwies ein Bildlink auf unseren eigenen Computer."
+      "h": "bf93bacd9ddf",
+      "t": "**Prüfen Sie, was Sie einfügen und exportieren.** In eine Tabelle eingefügter Text, der durch Tabulatoren getrennt ist, kann Zeilen in eine einzelne Zelle zusammenfallen lassen, und eine exportierte Webseite kann auf ein Bild verlinken, das nur auf Ihrem eigenen Computer existiert."
     },
     "rev:marktext:win.alt": {
       "h": "47c83d55badd",
@@ -97,8 +97,8 @@
       "t": "**MarkText exportierte das Buch in weniger als einer halben Sekunde als HTML und in etwa 1.8 Sekunden als PDF. Das Ausschneiden des ganzen Buchs und Speichern dauerte jedoch etwa 3.6 Sekunden.** Zettlr brauchte für HTML etwa 4.6 Sekunden und für PDF 5.7 Sekunden. Ausschneiden und Speichern dauerte etwa 0.3 Sekunden. Wir haben beide Apps unter Linux gemessen. Typora war nicht Teil dieses Tests."
     },
     "rev:marktext:method[0][0]": {
-      "h": "dd0593447d19",
-      "t": "Wir haben MarkText 0.24.0 im Dezember 2026 unter Linux (Debian 13) verwendet. Da die Befehlszeilenprüfung eines Mac den Download zurückwies, haben wir MarkText dort nicht geöffnet. Darstellung und Verhalten können auf einem Mac leicht abweichen."
+      "h": "35e6f662e7d5",
+      "t": "Wir verwendeten MarkText 0.24.0 unter Linux im Dezember 2026. Auf einem Mac öffneten wir es nicht, daher kann es dort etwas anders aussehen oder sich verhalten."
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -233,8 +233,8 @@
       "t": "Sind meine Dateien in MarkText sicher?"
     },
     "rev:marktext:story:files-in-marktext.body": {
-      "h": "be4255b16c17",
-      "t": "**Speichern Sie alles, bevor Sie von 0.23 aktualisieren.** Versionen bis einschließlich 0.23 konnten sich schließen, ohne nach dem Speichern zu fragen. Nicht gespeicherter Text aus der alten Version wird in der neuen nicht automatisch wiederhergestellt.\n\nNutzerinnen und Nutzer haben berichtet, dass dabei ganze Bearbeitungen verloren gingen, bei einer Person sogar zweimal, obwohl der Text beim nächsten Start von MarkText meist wieder auftauchte. Laut den Entwicklern fragt Version 0.24 vor dem Schließen nun nach.\n\nUnter Linux wurde eine nicht gespeicherte Überschrift in Version 0.24.0 wiederhergestellt, nachdem wir das Programm zum Beenden gezwungen hatten. Auto Save ist weiterhin deaktiviert, bis Sie es einschalten. Text aus der alten Version kann außerdem noch in einer Datei auf Ihrem Computer liegen.\n\nWenn Sie eine Zeile ändern, können sich an anderer Stelle Leerzeilen und Abstände ändern. Das ist lästig, wenn Sie Dateien über Git teilen, wo jede Änderung aufgezeichnet wird. Bewahren Sie daher Kopien auf.\n\n**Bei Tabellen ist das Risiko größer.** Unter Linux gingen in zwei technischen Dateien die Enden von Tabellenzeilen verloren. In beiden Fällen stand ein | in einer Zelle: In einer Datei fehlten die Enden von 212 Zeilen und etwa 8,000 Wörtern, in der anderen zwei Zeilen.\n\nDer Text fehlte bereits beim Öffnen. Durch das Speichern einer Änderung nur am Titel wurde er endgültig gelöscht. Beim erneuten Speichern trat dasselbe Ergebnis auf. Wenn wir zuerst in der Quellansicht (Ctrl+E) bearbeiteten, blieb der Text erhalten."
+      "h": "e33b9d28df65",
+      "t": "**Speichern Sie alles, bevor Sie von 0.23 aktualisieren.** Versionen bis 0.23 konnten sich schließen, ohne Sie zum Speichern aufzufordern, sodass ungespeicherter Text aus der alten Version im neuen nicht von selbst zurückkehren wird.\n\nPersonen haben gemeldet, ganze Bearbeitungen so zu verlieren, eine Person zweimal, obwohl der Text beim nächsten Öffnen von MarkText meist zurückkam. Die Entwickler sagen, Version 0.24 fragt jetzt vor dem Schließen.\n\nUnsere ungespeicherte Überschrift kam einmal nach einem erzwungenen Beenden zurück, aber automatisches Speichern ist aus, bis Sie es einschalten, und Text aus der alten Version kann weiterhin in einer von ihr auf Ihrem Computer hinterlassenen Datei sitzen.\n\nDas Ändern einer Zeile kann Leerzeilen und Abstände anderswo verändern. Das ist lästig, wenn Sie Dateien über Git teilen, wo jede Änderung aufgezeichnet wird, behalten Sie also Kopien.\n\n**Tabellen bergen ein größeres Risiko.** Eine Datei mit einem | innerhalb einer Zelle kann beim Speichern die Enden ihrer Zeilen verlieren: Eine verlor etwa 8,000 Wörter über 212 Zeilen hinweg, eine andere verlor zwei Zeilen.\n\nDer Text war bereits weg, als die Datei sich öffnete, und das Speichern entfernte ihn endgültig. Das Bearbeiten zuerst in der Quellansicht (Strg+E) behielt den Text."
     },
     "rev:marktext:story:files-in-marktext.img[0].alt": {
       "h": "65f53d617b08",

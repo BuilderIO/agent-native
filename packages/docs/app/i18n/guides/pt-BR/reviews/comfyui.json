@@ -97,8 +97,8 @@
       "t": "Etapa de redimensionamento do ComfyUI ao lado da foto menor da borboleta"
     },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**Reserve pelo menos um minuto por imagem em qualquer um dos aplicativos, em um Mac como o nosso.** O InvokeAI gerou a primeira imagem cerca de 13 segundos antes do ComfyUI, mas editar uma imagem existente levou praticamente o mesmo tempo nos dois.\n\nCronometramos a geração e a edição de imagens, não a rapidez de resposta dos controles. A comparação não inclui o Midjourney nem a cópia modificada do ComfyUI instalada pelo botão Get."
+      "h": "b6f219792521",
+      "t": "**Reserve pelo menos um minuto por imagem em qualquer um dos apps em um Mac com 16 GB.** O InvokeAI é um pouco mais rápido na primeira imagem depois da abertura, enquanto editar uma imagem existente leva cerca do mesmo tempo nos dois."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -373,8 +373,8 @@
       "t": "Mantenha a foto original, os modelos e os complementos junto com o PNG, pois o fluxo de trabalho apenas informa ao ComfyUI quais arquivos usar. Remova os metadados das cópias compartilhadas se quiser manter seus prompts e configurações privados."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "Confira os resultados antes de publicar, pois um recorte quadrado que funciona para sapatos pode cortar as alças de uma bolsa. Em um Mac com 16 GB, gerar quatro imagens seguidas levou mais de seis minutos e meio no nosso teste de tempo, então planeje de acordo com a velocidade do seu hardware."
+      "h": "34fd907e8ed9",
+      "t": "Confira os resultados antes de publicá-los, porque um corte quadrado adequado para sapatos pode cortar as alças de uma bolsa. Em um Mac com 16 GB, gerar quatro imagens seguidas pode levar mais de seis minutos, então planeje de acordo com a velocidade do seu hardware."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",

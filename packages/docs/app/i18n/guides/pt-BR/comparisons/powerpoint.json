@@ -149,8 +149,8 @@
       "t": "**O próprio show é o ponto fraco.** Pessoas relataram vídeo que não inicia, uma barra de espaço que para de avançar os slides, e notas privadas visíveis em uma tela compartilhada. Ensaiem no computador de onde você vai apresentar."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "f6df8749bc15",
-      "t": "**Confira os títulos e símbolos antes de apresentar.** No editor web do DeckCraft, parte do texto quebrou em uma linha a mais e alguns símbolos apareceram como quadrados vazios."
+      "h": "eac361cbe0ee",
+      "t": "**Confira títulos e símbolos antes de apresentar.** Um pouco de texto quebrou para uma linha extra e alguns símbolos apareceram como caixas vazias no editor web, então ensaie no computador da apresentação."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -353,8 +353,8 @@
       "t": "Problema 467 do Open Slide"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "e2e128cf0c30",
-      "t": "**O Google Slides permite que uma equipe edite uma apresentação no navegador.** Ele abriu todos os arquivos do PowerPoint que testamos, mas não verificamos o layout nem se as alterações voltaram para o arquivo original."
+      "h": "5777047f1538",
+      "t": "**O Google Slides permite que uma equipe edite uma apresentação em um navegador.** Ele abriu todos os arquivos PowerPoint que experimentamos, mas o layout e as edições de ida e volta não foram conferidos, então não confie nele para uma transferência fiel."
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "Suas apresentações em PowerPoint vão abrir?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "5690ca035e68",
-      "t": "**Abra a apresentação e confira as quebras de linha e os símbolos antes de apresentar.** O DeckCraft abriu nossos arquivos, mas alguns slides ficaram diferentes, e o Open Slide não consegue importar uma apresentação do PowerPoint.\n\nO Google Slides abriu todos os arquivos em um conjunto separado. Verificamos apenas se era possível chegar ao último slide, então a nota não diz nada sobre o layout nem sobre a aparência das edições no PowerPoint."
+      "h": "869d567785c8",
+      "t": "**Confira a cópia salva do DeckCraft no PowerPoint antes de apresentar.** Alguns slides pareceram diferentes depois de abertos, e o Open Slide não consegue importar uma apresentação PowerPoint de jeito nenhum.\n\n**O Google Slides abriu todos os arquivos, mas o layout não recebeu nota.** Apenas chegar ao último slide foi conferido, então a nota não diz nada sobre como os slides parecem nem como as edições voltam no PowerPoint."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,8 +453,8 @@
       "t": "Abre, com perdas"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "aa595b4ffd0f",
-      "t": "No editor web do DeckCraft, 12 de 19 apresentações ficaram corretas nos slides que conferimos. Ao voltar para o PowerPoint, as 19 mantiveram nossa edição e 18 ficaram corretas. Arquivos .ppt antigos **perdem animações, som e vídeo** no DeckCraft."
+      "h": "b6e878009f9e",
+      "t": "**A maioria das apresentações volta mudada em algum ponto.** No DeckCraft, 12 de 19 pareceram certas. De volta ao PowerPoint, todos os arquivos mantiveram sua edição e 18 pareceram certos, então confira a cópia antes de enviar. Arquivos .ppt antigos **perdem animações, som e vídeo** no DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -817,8 +817,8 @@
       "t": "A edição web do DeckCraft recebeu esta nota de velocidade em nosso teste com o Pitch e o Open Slide. O PowerPoint não participou desse teste, e a nota não cobre o DeckCraft para Mac. O D do DeckCraft está próximo de um C. Se nosso cronômetro tivesse parado 57 ms cedo demais na abertura e em cada troca de imagem no Open Slide, mas não no DeckCraft, o DeckCraft receberia um C."
     },
     "cmp:powerpoint:speed[Open Slide]": {
-      "h": "0cb16adf0536",
-      "t": "O Open Slide recebeu sua nota de velocidade em nosso teste com o Pitch e o DeckCraft. O PowerPoint não participou desse teste. Uma verificação planejada com antecedência teria dado um C ao Open Slide. Deixamos isso de fora porque ela consome mais tempo do que algumas das esperas duraram."
+      "h": "6ec4c29db8c1",
+      "t": "O Open Slide ganhou sua letra de velocidade em nosso teste com Pitch e DeckCraft. O PowerPoint não estava naquele teste. Perto de um C em uma contagem mais rigorosa."
     }
   }
 }

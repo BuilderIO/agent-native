@@ -29,8 +29,8 @@
       "t": "Geben Sie „tm“ ein, um eine Linie zu stutzen. Das vertraute „tr“ startet stattdessen einen Kreis.\n\nBlenden Sie im Layer Tree die Möbel aus, um den Grundriss zu sehen, oder sperren Sie einen Abschnitt, damit Sie auswählen können, was darunter liegt."
     },
     "rev:librecad:snag": {
-      "h": "ef09c4424baa",
-      "t": "Rasten Sie vor dem Hinzufügen eines Maßes an beiden Endpunkten ein. Nach Augenmaß erhielten wir 111 für einen Abschnitt, der mit ausgewählten Endpunkten 110 maß."
+      "h": "0a31ae605739",
+      "t": "Rasten Sie an beiden Endpunkten ein, bevor Sie ein Maß hinzufügen. Das Platzieren nach Augenmaß ließ unser Teil länger erscheinen, als es war."
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
@@ -65,8 +65,8 @@
       "t": "**Halten Sie wiederkehrende Symbole einheitlich.** Kopien desselben Blocks werden gemeinsam aktualisiert, auch nachdem Sie die Zeichnung geschlossen und erneut geöffnet haben."
     },
     "rev:librecad:v.good[2]": {
-      "h": "6388893324b8",
-      "t": "**Drucken Sie einen Plan maßstabsgetreu.** Bei einer Zeichnung in Millimetern entsprach eine bekannte Strecke im 1:50-PDF bis auf den nächsten Millimeter der erwarteten Länge."
+      "h": "61344bbf28bf",
+      "t": "**Exportieren Sie einen Plan im Maßstab.** Unser PDF im Maßstab 1:50 behielt die gemessene Strecke auf den nächsten Millimeter genau."
     },
     "rev:librecad:v.bad[0]": {
       "h": "cb9b1607c06c",
@@ -93,12 +93,12 @@
       "t": "Ein Drei-Zimmer-Haus mit beschrifteten Räumen und einem Carport in LibreCAD, mit im Layer-Baum hervorgehobener Verglasung"
     },
     "rev:librecad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft öffnete eine große Zeichnung am schnellsten und passte sie am schnellsten in den Bildschirm ein. **Den gesamten Plan verschieben ging mit LibreCAD am schnellsten.**\n\nDas ist wichtig, wenn Sie große Zeichnungen häufig neu positionieren. Das Verschieben dauerte in LibreCAD etwa vier Sekunden, in CADCraft sieben und in QCAD Community fast zwei Minuten."
+      "h": "136165ff7771",
+      "t": "CADCraft war am schnellsten, unseren großen Plan zu öffnen und auf dem Bildschirm zu zeigen. **LibreCAD bewegte die ganze Zeichnung am schnellsten**, während QCAD Community uns fast zwei Minuten warten ließ."
     },
     "rev:librecad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft öffnete eine große Zeichnung am schnellsten und passte sie am schnellsten in den Bildschirm ein. **Den gesamten Plan verschieben ging mit LibreCAD am schnellsten.**\n\nDas ist wichtig, wenn Sie große Zeichnungen häufig neu positionieren. Das Verschieben dauerte in LibreCAD etwa vier Sekunden, in CADCraft sieben und in QCAD Community fast zwei Minuten."
+      "h": "136165ff7771",
+      "t": "CADCraft war am schnellsten, unseren großen Plan zu öffnen und auf dem Bildschirm zu zeigen. **LibreCAD bewegte die ganze Zeichnung am schnellsten**, während QCAD Community uns fast zwei Minuten warten ließ."
     },
     "rev:librecad:perfText.scope": {
       "h": "5fb123218d91",
@@ -129,76 +129,76 @@
       "t": "Alles verschieben"
     },
     "rev:librecad:method[0][0]": {
+      "h": "2fc3d0cc1432",
+      "t": "Ein Abschnitt maß nach Augenmaß 111 und mit Endpunkt-Rasterung 110. In der Streckprüfung änderte sich das Maß von 37 auf 47."
+    },
+    "rev:librecad:method[1][0]": {
+      "h": "6d68b98e6ea1",
+      "t": "Nachdem wir LibreCAD zum Schließen gezwungen hatten, enthielt die automatisch gespeicherte Datei immer noch den letzten Kreis, den wir gezeichnet hatten."
+    },
+    "rev:librecad:method[2][0]": {
       "h": "293e3158d67b",
       "t": "Ein Skript fand Geometrie, aber keine Textelemente in den CAM-/Plain-SVG-Exporten."
     },
-    "rev:librecad:method[1][0]": {
+    "rev:librecad:method[3][0]": {
       "h": "abd46d02fda6",
       "t": "Ein Skript erstellte unsere eigenen Ausgangszeichnungen. Die Änderungen nahmen wir mit den Zeichenwerkzeugen vor, einschließlich Fangfunktionen, Ebenen, Blöcken, Schraffuren und kreisförmigen Kopien."
     },
-    "rev:librecad:method[2][0]": {
+    "rev:librecad:method[4][0]": {
       "h": "538dea068d44",
       "t": "Die AutoCAD-Funktionen stammen aus der Dokumentation von Autodesk. Die übrigen Details stammen aus der Dokumentation und dem öffentlichen Quellcode von LibreCAD."
     },
-    "rev:librecad:method[3][0]": {
+    "rev:librecad:method[5][0]": {
       "h": "f83d2124bac5",
       "t": "In unserem ersten Satz aus 20 Zeichnungen fügten wir jeder DXF-Datei, die sich öffnen ließ, eine Ebene hinzu und anschließend einer frischen Kopie jeder Datei eine Notiz. Alle 18 lesbaren DXF-Dateien behielten die Notiz."
     },
-    "rev:librecad:method[4][0]": {
+    "rev:librecad:method[6][0]": {
       "h": "bb3573df3209",
       "t": "Bei vier gab es Probleme mit Beschriftungen oder Layouts. Sechs weitere Dateien umfassten das Haus mit drei Schlafzimmern."
     },
-    "rev:librecad:method[5][0]": {
+    "rev:librecad:method[7][0]": {
       "h": "9f6422b41f2f",
       "t": "Wir testeten zwei R14-Zeichnungen sowie je eine aus den Jahren 2007, 2013 und 2018. Keine der fünf DWG-Dateien ließ sich öffnen."
     },
-    "rev:librecad:method[6][0]": {
+    "rev:librecad:method[8][0]": {
       "h": "da68c4d14bdc",
       "t": "Wir testeten jede Datei mindestens zweimal. Die erneut geöffneten Zeichnungen prüften wir in LibreCAD und kontrollierten Notizen, Objekte und Layouts mit Skripten."
     },
-    "rev:librecad:method[7][0]": {
+    "rev:librecad:method[9][0]": {
       "h": "733c764c69e2",
       "t": "Für die Kompatibilitätsprüfung verwendeten wir 20 öffentliche Zeichnungen. Eine Zeichnung musste in LibreCAD und anschließend auch in AutoCAD richtig aussehen."
     },
-    "rev:librecad:method[8][0]": {
+    "rev:librecad:method[10][0]": {
       "h": "707e3a2f688e",
-      "t": "Wir zählten nur Kopien, die unsere Änderung ohne weitere Änderungen beibehielten. Ungenutzte Einträge, die eine App hinzufügt oder entfernt, etwa eine leere Ebene oder ein zusätzlicher Linientyp, gelten als Änderung."
+      "t": "Wir haben nur Kopien gezählt, die unsere Bearbeitung ohne weitere Änderungen beibehielten. Nicht verwendete Einträge, die eine App hinzufügt oder entfernt, etwa eine leere Ebene oder ein zusätzlicher Linientyp, zählen als Änderung."
     },
-    "rev:librecad:method[9][0]": {
+    "rev:librecad:method[11][0]": {
       "h": "5d06b52a5dff",
       "t": "LibreCAD fügte allen 18 gespeicherten Kopien ungenutzte Linientypen hinzu und konnte die zwei DWG-Dateien nicht öffnen. Daher bestand keine der 20 Dateien die Prüfung. AutoCAD konnte eine von LibreCAD gespeicherte Kopie nicht öffnen."
     },
-    "rev:librecad:method[10][0]": {
+    "rev:librecad:method[12][0]": {
       "h": "b83b15645637",
       "t": "Bei 12 Zeichnungen sah die Zeichnung selbst in beiden Apps richtig aus. LibreCAD änderte außerdem bei drei dieser 12 die Einheiten und verlor bei vier der 18 Kopien die Registerkarten der Seiten."
     },
-    "rev:librecad:method[11][0]": {
+    "rev:librecad:method[13][0]": {
       "h": "84373b8fd8a6",
       "t": "Bei zwei weiteren Zeichnungen zeigte unsere erste Ansicht nur eine Ecke, daher konnten wir ihr Aussehen nicht beurteilen."
     },
-    "rev:librecad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD ist die Referenz für das eigene Format, daher haben wir es nicht separat getestet. Bei Gesamt zählt es als volle Punktzahl."
-    },
-    "rev:librecad:method[13][0]": {
-      "h": "dd6a4beb1130",
-      "t": "Für die Maßstabsprüfung 1:50 maß ein Skript eine Strecke von 13.5 m im A3-PDF mit 270.065 mm, statt der erwarteten 270 mm."
-    },
     "rev:librecad:method[14][0]": {
-      "h": "2a09f942a6e1",
-      "t": "Die Bewertung für Funktionen vergleicht LibreCAD mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Sie bewertet nicht, wie gut LibreCAD eine einfache 2D-Zeichnung verarbeitet."
+      "h": "2897d3d2e509",
+      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
     },
     "rev:librecad:method[15][0]": {
-      "h": "c336dee94253",
-      "t": "Die hier zitierten Kommentare stammen von Hacker News. Zuletzt aktualisiert im Dezember 2026."
+      "h": "de3f6ea5727b",
+      "t": "Die Zeichnung verwendete Millimeter. Bei 1:50 maß ein Skript eine Strecke von 13.5 m im A3-PDF auf 270.065 mm, gegenüber den erwarteten 270 mm."
     },
     "rev:librecad:compat.heading": {
       "h": "f1e9c9a94ca1",
       "t": "AutoCAD-Zeichnungen öffnen und zurückgeben"
     },
     "rev:librecad:compat.body": {
-      "h": "46b667cfc66c",
-      "t": "**Prüfen Sie die zurückgegebene Kopie anhand des PDFs:** Blattnamen, Einheiten, Maße und Text. LibreCAD warnte uns vor der unvollständigen DWG-Unterstützung."
+      "h": "5ca1b66e7257",
+      "t": "**Vergleichen Sie Maße und Text mit dem PDF.** LibreCAD warnte uns vor unvollständiger DWG-Unterstützung."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -225,24 +225,24 @@
       "t": "0 von 5 geöffnet"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "db468e62b958",
-      "t": "Fragen Sie auch bei älteren Zeichnungen nach DXF. Wir haben jede von fünf DWG-Dateien mindestens zweimal ausprobiert. **Keine ließ sich öffnen**, auch die beiden R14-Dateien nicht."
+      "h": "ddbc988d1e81",
+      "t": "**Bitten Sie auch für ältere Zeichnungen um DXF.** Keine unserer beiden R14-Dateien öffnete sich."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 von 20 exakte Kopien"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "2ff928d4df88",
-      "t": "LibreCAD öffnete 18 von 20 öffentlichen Zeichnungen. Die übrigen beiden waren DWG-Dateien. Bei 12 sah die Zeichnung in LibreCAD und AutoCAD richtig aus, aber keine Kopie enthielt ausschließlich unsere Änderung. LibreCAD fügte jeder Kopie nicht verwendete Linientypen hinzu, änderte bei drei dieser 12 die Einheiten und verlor bei vier Kopien die Registerkarten der Seiten. AutoCAD konnte eine Kopie nicht öffnen."
+      "h": "1fea730c1c1b",
+      "t": "**Prüfen Sie Einheiten und Seiten-Tabs, bevor Sie eine DXF senden.** Drei Zeichnungen, die richtig aussahen, änderten Einheiten, vier Kopien verloren Tabs und AutoCAD konnte eine Kopie nicht öffnen."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Blätter können verloren gehen"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "df04de6d554e",
-      "t": "Speichern Sie von jedem Blatt eine PDF-Datei. Das Haus war noch da, als wir unsere Zeichnung erneut öffneten, aber **ein leeres Layout ersetzte beide benannten Blätter**."
+      "h": "7007bafa5a97",
+      "t": "**Speichern Sie ein PDF von jedem Blatt.** Unser Grundriss überlebte, aber ein leeres Layout ersetzte beide benannten Blätter."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -265,8 +265,8 @@
       "t": "Behält ein Bauteil seine Form, wenn ich es strecke?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "bfabb3f1f665",
-      "t": "**Prüfen Sie die Form auch dann, wenn das Maß stimmt.** Beziehen Sie beim Strecken eines Bauteils auch die Maßpunkte ein.\n\nUnser Maß änderte sich von 37 auf 47, aber die rechtwinkligen Schultern wurden zu Schrägen. Wir konnten nicht bestätigen, dass Maße Änderungen automatisch übernehmen."
+      "h": "6e8a8e66305a",
+      "t": "**Prüfen Sie die Form, selbst wenn das Maß richtig aussieht.** Beziehen Sie die Maßpunkte ein, wenn Sie ein Teil strecken.\n\nDie quadratischen Schultern an unserem Teil wurden zu Schrägen, obwohl sich das Maß aktualisierte. Wir konnten nicht bestätigen, dass Maße Änderungen automatisch folgen."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +281,8 @@
       "t": "Kann ich einen Grundriss maßstabsgetreu exportieren?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "2f338c011313",
-      "t": "**Ja, für ein einzelnes Blatt.** Der Maßstab im exportierten PDF stimmte, sobald die Zeichnungseinheiten korrekt waren.\n\nEine Verwechslung von Metern und Millimetern kann in der Vorschau trotzdem überzeugend aussehen. Drucken Sie für eine Papierkopie in Originalgröße und prüfen Sie eine bekannte Länge mit einem Lineal.\n\nWir haben nur das PDF geprüft."
+      "h": "e2f8c9a82e62",
+      "t": "**Ja, für ein einzelnes Blatt.** Prüfen Sie zuerst die Zeichnungseinheiten, denn eine Verwechslung zwischen Metern und Millimetern kann in der Vorschau überzeugend aussehen.\n\nWir prüften den Maßstab nur im PDF. Für eine Papierkopie drucken Sie in tatsächlicher Größe und prüfen Sie eine bekannte Länge mit einem Lineal."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -345,8 +345,8 @@
       "t": "Wie halte ich das Loch frei, wenn ich einen Ring schraffiere?"
     },
     "rev:librecad:qa[2][1]": {
-      "h": "12118a285af1",
-      "t": "**Wählen Sie beide Kreise aus, bevor Sie die Schraffur starten.** Die Öffnungen blieben bei beiden Füllarten, die wir ausprobiert haben, frei, sowohl bei einer Volltonfarbe als auch bei einem diagonalen Muster."
+      "h": "ee33bcee9a42",
+      "t": "**Wählen Sie beide Kreise aus, bevor Sie mit Hatch beginnen.** Die Löcher in unserer gespeicherten Zeichnung blieben mit massiven und diagonalen Füllungen frei."
     },
     "rev:librecad:qa[2][2]": {
       "h": "764ac5975d34",
@@ -357,8 +357,8 @@
       "t": "Kann ich nicht gespeicherte Änderungen in LibreCAD wiederherstellen?"
     },
     "rev:librecad:qa[3][1]": {
-      "h": "bfbdba3b0422",
-      "t": "**Wenn LibreCAD unerwartet geschlossen wird, suchen Sie neben der Originaldatei nach einer Datei, deren Name mit # beginnt.** Öffnen Sie diese automatisch gespeicherte Datei und speichern Sie eine neue Kopie. So konnten wir unseren letzten Kreis wiederherstellen, nachdem wir das Schließen der App erzwungen hatten."
+      "h": "56b95a2e4706",
+      "t": "**Suchen Sie neben dem Original nach einem Dateinamen, der mit # beginnt.** Öffnen Sie diese automatisch gespeicherte Datei und speichern Sie eine neue Kopie."
     },
     "rev:librecad:qa[3][2]": {
       "h": "88685ae92e90",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "d02e6f087203",
-      "t": "LibreCAD hat einen einfachen DWG-Importer, aber keine der fünf Dateien, die wir ausprobiert haben, ließ sich öffnen. Wir haben es mit jeder Datei mindestens zweimal versucht."
+      "h": "1231b7212de5",
+      "t": "LibreCADs einfacher DWG-Importer konnte keine unserer fünf Dateien öffnen. Bitten Sie stattdessen um DXF."
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",
@@ -583,6 +583,14 @@
     "rev:librecad:slides[1].credit.text": {
       "h": "7b8bbbfa72ce",
       "t": "floorplan-suite Mitwirkende"
+    },
+    "rev:librecad:method[16][0]": {
+      "h": "2a09f942a6e1",
+      "t": "Die Bewertung für Funktionen vergleicht LibreCAD mit den professionellen Werkzeugen von AutoCAD und gewichtet jede Zeile gleich. Sie bewertet nicht, wie gut LibreCAD eine einfache 2D-Zeichnung verarbeitet."
+    },
+    "rev:librecad:method[17][0]": {
+      "h": "c336dee94253",
+      "t": "Die hier zitierten Kommentare stammen von Hacker News. Zuletzt aktualisiert im Dezember 2026."
     }
   }
 }

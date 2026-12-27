@@ -65,8 +65,8 @@
       "t": "**Puedes dejarle las partes tediosas a un agente de IA.** SoundCraft se puede controlar con el agente que ya usas. Un ingeniero de sonido dice que funciona sorprendentemente bien en el trabajo real."
     },
     "rev:soundcraft:v.bad[0]": {
-      "h": "9f5727059f93",
-      "t": "**Comprueba que las grabaciones largas estén completas.** Si la frecuencia de muestreo de la sesión no coincide con la de la grabación, SoundCraft puede cortar el final sin avisar. Al crear la sesión, elige la frecuencia de la grabación, que suele ser de 44.1 kHz."
+      "h": "fdfd66a01ecd",
+      "t": "**Comprueba que las grabaciones largas están completas.** Si la frecuencia de muestreo de la sesión no coincide con la de la grabación, SoundCraft puede cortar el final sin avisar (la nuestra perdió 22 minutos). Ajusta la sesión a la frecuencia de la grabación, a menudo 44.1 kHz, antes de importar."
     },
     "rev:soundcraft:v.bad[1]": {
       "h": "121be2b124fc",
@@ -97,8 +97,8 @@
       "t": "SoundCraft con la sesión Midnight Groove y una pista inventada de arpegio de puerto. Acercar la línea de tiempo muestra el sonido de la nueva pista como una onda suave, y luego alejarla vuelve a la vista más amplia."
     },
     "rev:soundcraft:perf": {
-      "h": "66a9a48f2774",
-      "t": "**Audition y Audacity te hacen esperar menos cuando tienes una grabación larga lista para exportar.** Reducir los picos de una grabación de media hora y guardarla llevó unos siete segundos en cada uno y unos 49 en SoundCraft. Notarás esa pausa cada vez que vuelvas a exportar.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas llevó unos segundos en los tres, así que eso no te ayudará a decidir. Son las únicas tareas que cronometramos."
+      "h": "c162f16bf8b6",
+      "t": "**Audition y Audacity te hacen esperar menos cuando una grabación larga está lista para exportar.** Limitar y guardar una grabación de media hora lleva solo unos segundos en cualquiera de las dos, frente a casi un minuto en SoundCraft, una pausa que notarás cada vez que repitas una exportación.\n\nAbrir una grabación larga y mezclar una docena de pistas cortas es lo bastante rápido en las tres como para que no decida la elección. No se cronometraron otros trabajos de edición ni efectos."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
@@ -189,8 +189,8 @@
       "t": "20 de 20 intactos"
     },
     "rev:soundcraft:compat.table.row[1].c[1]": {
-      "h": "02abfd9b0e6e",
-      "t": "Los cambios seguían intactos cuando Audition abrió los 20 archivos WAV mono cortos. SoundCraft guarda las grabaciones de 16 bits como archivos de 24 bits, así que las copias ocupan más espacio."
+      "h": "d1eaf6e82c9c",
+      "t": "Las ediciones cortas en WAV mono volvieron intactas en Audition. SoundCraft guarda las grabaciones de 16 bits como archivos de 24 bits, así que las copias son más grandes."
     },
     "rev:soundcraft:compat.table.row[2].c[0]": {
       "h": "ee04e411aa5d",
@@ -201,12 +201,12 @@
       "t": "SoundCraft abre archivos MP3 y guarda en formato WAV, AIFF o FLAC. **Otra aplicación crea el MP3 final.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
-      "h": "84f17e3f1886",
-      "t": "En el Mac faltaron los últimos ~22 min"
+      "h": "3a2306a49364",
+      "t": "El final puede cortarse"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "7ec7953b080f",
-      "t": "La misma grabación de 115 minutos mantuvo su duración completa en una sesión de 44.1 kHz, así que **ajusta la sesión a la grabación**."
+      "h": "4f7f1dd5403f",
+      "t": "Una frecuencia de sesión que no coincide puede cortar el final en silencio. **Ajusta la sesión a la frecuencia de muestreo de la grabación** para conservar la duración completa."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -261,8 +261,8 @@
       "t": "¿Puede SoundCraft manejar una grabación larga?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "51d98dfed0ff",
-      "t": "**Sí, si la sesión coincide con la frecuencia de muestreo de la grabación.** Si no coincide, el final puede desaparecer sin aviso.\n\nNuestra grabación de casi dos horas perdió sus últimos 22 minutos en una sesión configurada con una frecuencia distinta. Con las frecuencias coincidentes, entró todo, así que comprueba la frecuencia antes de importar una entrevista larga y la duración después."
+      "h": "5dd2600d7cdc",
+      "t": "**Sí, si la sesión coincide con la frecuencia de muestreo de la grabación.** Cuando las frecuencias no coinciden, el final puede desaparecer sin avisar, como en la sesión de 48 kHz de abajo.\n\nAjusta la sesión a la frecuencia de tu grabación antes de importar una entrevista larga y comprueba la duración después."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

@@ -81,8 +81,8 @@
       "t": "**定稿前请在 Figma 中检查设计。**有些文件在 OpenPencil 中看起来不一样，但回到 Figma 后又显示正常。"
     },
     "rev:openpencil:v.bad[2]": {
-      "h": "d64ee0e8e0ae",
-      "t": "**图片可能会消失或褪色。**我们在一个设计中看到两个灰色方框和一个缺失的 Figma 标志；另一个设计中，五名骑行者变成了黑色剪影，而 FigCraft 中他们的上衣是彩色的。"
+      "h": "fc3eb113b37c",
+      "t": "**图片可能消失或失去颜色。**导入的图片可能变成灰色方框、丢失嵌入的徽标，或被压平为黑色剪影。"
     },
     "rev:openpencil:v.bad[3]": {
       "h": "643f6375dcd1",
@@ -97,8 +97,8 @@
       "t": "OpenPencil 中虚构的 Weekend ferry 卡片。选中橙色的 Boarding 徽章并点击 Fill 旁的加号，会添加一个覆盖橙色的灰色填充。在 Edit 菜单中执行 Undo 可恢复橙色。"
     },
     "rev:openpencil:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft 在三项操作中都是最快的。** 打开该设计时，FigCraft 用了 1.6 秒，Agent-Native Design 用了 8.6 秒，OpenPencil 用了 12.7 秒。\n\n复制 70 个对象时，FigCraft 用了 0.6 秒，OpenPencil 用了 4.5 秒，我们开发的 Agent-Native Design 用了 21.8 秒。导出 PNG 则比较接近，在 1.3 秒到 2 秒之间。\n\nDesign 在绘制副本时就已经保存了全部 70 个副本。之后手工保存又用了 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），其中包括我们在保存窗口中的选择。"
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft 在大型设计上明显感觉更快**，尤其是在打开重文件或一次复制几十个对象时。OpenPencil 打开时更慢，而 Agent-Native Design（我们开发的）在复制时停顿最久。\n\n**三款应用导出大型 PNG 时都感觉很快**，彼此差距很小。Agent-Native Design 在绘制时即保存更改，而 FigCraft 和 OpenPencil 则在你操作时才保存。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -113,8 +113,8 @@
       "t": "Figma 无需修复就打开了全部 20 份副本，并且每份副本中编辑过的标题都保持准确、位置不变且可编辑。除这处编辑外，20 份文件中的 19 份在 Figma 中与原稿一致。"
     },
     "rev:openpencil:method[3][0]": {
-      "h": "09f8fef44808",
-      "t": "我们能判断的 11 个设计稿在 OpenPencil 中打开后看起来都不一样，因此这些文件以及超时的文件都计为失败。其余九个文件因无法检查它们在 OpenPencil 中最初的显示效果，所以未纳入统计。"
+      "h": "fc6524979a76",
+      "t": "我们能在 OpenPencil 中打开时判断的 11 个设计看起来都不同，所以这些设计和超时都算作失败。例如，一个设计显示出两个灰色方框并缺少 Figma 徽标，另一个则把五位彩色骑行者变成了黑色剪影。其余九个因我们无法检查它们在 OpenPencil 中最初的样子而被排除在外。"
     },
     "rev:openpencil:method[4][0]": {
       "h": "002e364471a3",
@@ -189,8 +189,8 @@
       "t": "20 份中有 19 份在 Figma 中一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "8f286b965fc4",
-      "t": "Figma 打开了 Mac 应用导出的全部 20 个副本，其中 **19 个除我们的编辑外均完全一致**。在 OpenPencil 中打开时，我们能够判断的 11 个设计全部看起来与原版不同，另有 1 个设计在 Linux 应用中超时。"
+      "h": "c2e47da98fd2",
+      "t": "Figma 干净地重新打开了全部 20 份副本，其中**19 份在修改之外完全一致**。文件在 OpenPencil 内部常常看起来不同，而大型设计在 Linux 上可能会超时。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "可以更改 Figma 文件中的文本吗？"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "c8f12ccc67ee",
-      "t": "**OpenPencil 很适合快速修改文案。**我们在 Figma 中打开副本后，仍能编辑所有被改动过的标题。"
+      "h": "f4ac1bb4b1d8",
+      "t": "**OpenPencil 很适合快速修改文字。**文件返回 Figma 后，文字修改仍可编辑。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4b6ad681cc43",
-      "t": "请在 Figma 中检查最终版式，因为文件在 OpenPencil 中可能看起来不一样。在这个 IT-Wallet 设计中，OpenPencil 提示有五种字体缺失或被替换，足以改变换行位置。"
+      "h": "4d1493af8f17",
+      "t": "请在 Figma 中检查最终布局，因为文件在 OpenPencil 中可能看起来不同。缺失或被替换的字体（下图中有五个）会改变换行位置。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -281,8 +281,8 @@
       "t": "**Figma 会标注项目之间的间距和周围的内边距。**OpenPencil 用图标表示这两项，刚开始使用时可能会让操作变慢。"
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "70d960d28e9b",
-      "t": "两张图片显示的间距都是零。我们尚未检查更改这些数值后，布局是否会相同。"
+      "h": "3908ac710daf",
+      "t": "我们尚未检查改变间距数值是否会在两个应用中产生相同的布局。"
     },
     "rev:openpencil:story:spacing.b[2].img[0].alt": {
       "h": "8b1c8c6a051e",
@@ -313,12 +313,12 @@
       "t": "开发者能查看哪些字体设置？"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
-      "h": "29587cba43a4",
-      "t": "**开发者可以在任一应用中查看字体设置。**两者都显示相同的 40 像素标题、48 像素行高和深灰色。"
+      "h": "30129f12b941",
+      "t": "**开发人员可在任一应用中查看相同的字号、行高和颜色。**"
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "0c86bb622012",
-      "t": "Figma 显示 CSS，但这里最后一行被截断了。OpenPencil 显示 Design JSX。"
+      "h": "5b26f922b7d1",
+      "t": "Figma 将这些值显示为 CSS，而 OpenPencil 显示的是 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",

@@ -861,12 +861,12 @@
       "t": "まだテストできません"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) と Zed の速度評価は、VS Code との比較テストで得たものです。Cursor はそのテストには含まれていません。"
+      "h": "97b21173b8e6",
+      "t": "VS Code (OSS)とZedの速度評価は、VS Codeとの大きなファイルのテストに基づいています。Cursorはそこで計測していません。"
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) と Zed の速度評価は、VS Code との比較テストで得たものです。Cursor はそのテストには含まれていません。"
+      "h": "97b21173b8e6",
+      "t": "VS Code (OSS)とZedの速度評価は、VS Codeとの大きなファイルのテストに基づいています。Cursorはそこで計測していません。"
     }
   }
 }

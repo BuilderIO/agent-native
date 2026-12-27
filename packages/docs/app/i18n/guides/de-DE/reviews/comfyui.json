@@ -97,8 +97,8 @@
       "t": "ComfyUIs Schritt zum Ändern der Größe neben dem kleineren Schmetterlingsfoto"
     },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**Planen Sie auf einem Mac wie unserem für beide Apps mindestens eine Minute pro Bild ein.** InvokeAI erstellte das erste Bild etwa 13 Sekunden schneller als ComfyUI. Die Bearbeitung eines vorhandenen Bildes dauerte in beiden Apps ungefähr gleich lang.\n\nWir haben die Bildgenerierung und Bearbeitungen gemessen, nicht die Reaktionszeit der Bedienelemente. Der Vergleich schließt Midjourney und die modifizierte ComfyUI-Kopie aus, die Get installiert."
+      "h": "b6f219792521",
+      "t": "**Rechnen Sie in beiden Apps auf einem 16-GB-Mac mit mindestens einer Minute pro Bild.** InvokeAI ist beim ersten Bild nach dem Start etwas schneller, während das Bearbeiten eines vorhandenen Bildes in beiden etwa gleich lang dauert."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -373,8 +373,8 @@
       "t": "Bewahre das Originalfoto, die Modelle und Erweiterungen zusammen mit der PNG-Datei auf, denn der Workflow gibt ComfyUI nur an, welche Dateien verwendet werden sollen. Entferne die Metadaten aus geteilten Kopien, wenn deine Prompts und Einstellungen privat bleiben sollen."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "Prüfe die Ergebnisse vor dem Veröffentlichen, denn ein quadratischer Zuschnitt, der für Schuhe passt, könnte die Henkel einer Handtasche abschneiden. Auf einem Mac mit 16 GB dauerte es in unserem Zeitmessungstest über sechseinhalb Minuten, vier Bilder nacheinander zu erstellen. Richte dich also nach der Geschwindigkeit deiner Hardware."
+      "h": "34fd907e8ed9",
+      "t": "Prüfen Sie die Ergebnisse, bevor Sie sie veröffentlichen, denn ein quadratischer Zuschnitt, der zu Schuhen passt, kann die Griffe einer Handtasche abschneiden. Auf einem 16-GB-Mac kann das Erzeugen von vier Bildern hintereinander über sechs Minuten dauern. Planen Sie also nach der Geschwindigkeit Ihrer Hardware."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",

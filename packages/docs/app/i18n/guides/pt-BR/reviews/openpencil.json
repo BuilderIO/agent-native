@@ -81,8 +81,8 @@
       "t": "**Confira o design no Figma antes de aprová-lo.** Arquivos que pareciam diferentes no OpenPencil muitas vezes voltavam a parecer corretos no Figma."
     },
     "rev:openpencil:v.bad[2]": {
-      "h": "d64ee0e8e0ae",
-      "t": "**As imagens podem desaparecer ou perder a cor.** Em um design, vimos dois retângulos cinza e um logotipo do Figma ausente. Em outro, vimos cinco ciclistas como silhuetas pretas, enquanto no FigCraft as camisetas apareciam coloridas."
+      "h": "fc3eb113b37c",
+      "t": "**Imagens podem desaparecer ou perder a cor.** Imagens importadas podem virar caixas cinzas, perder logotipos incorporados ou achatar em silhuetas pretas."
     },
     "rev:openpencil:v.bad[3]": {
       "h": "643f6375dcd1",
@@ -97,8 +97,8 @@
       "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
     },
     "rev:openpencil:perf": {
-      "h": "6799b1c35d63",
-      "t": "**O FigCraft foi o mais rápido nas três tarefas.** Abrir o design levou 1.6 segundos no FigCraft, 8.6 no Agent-Native Design e 12.7 no OpenPencil.\n\nCopiar 70 objetos levou 0.6 segundos no FigCraft, 4.5 no OpenPencil e 21.8 no Agent-Native Design, que nós fazemos. Exportar um PNG foi mais próximo, de 1.3 a 2 segundos.\n\nO Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las. Salvar manualmente depois levou mais 7.5 segundos no FigCraft e 14.2 no OpenPencil, incluindo nossas escolhas na janela de salvar."
+      "h": "1d3d3bcddf69",
+      "t": "**O FigCraft pareceu visivelmente mais rápido em um design grande**, especialmente ao abrir um arquivo pesado ou duplicar dezenas de objetos de uma vez. O OpenPencil demorou mais para abrir, e o Agent-Native Design (que nós criamos) pausou por mais tempo ao duplicar.\n\n**Exportar um PNG grande pareceu rápido nos três**, com pouca diferença entre eles. O Agent-Native Design salva as mudanças enquanto você desenha, enquanto o FigCraft e o OpenPencil salvam quando você salva."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -113,8 +113,8 @@
       "t": "O Figma abriu as 20 cópias sem reparos e manteve cada título editado exatamente igual, no lugar e editável. Tirando essa edição, 19 das 20 visualizações estavam iguais às originais no Figma."
     },
     "rev:openpencil:method[3][0]": {
-      "h": "09f8fef44808",
-      "t": "Todos os 11 designs que conseguimos avaliar ao abrir no OpenPencil pareciam diferentes, então contamos esses casos e o tempo excedido como falhas. Excluímos os outros nove porque não conseguimos conferir como apareciam inicialmente no OpenPencil."
+      "h": "fc6524979a76",
+      "t": "Todos os 11 designs que pudemos julgar ao abrir no OpenPencil ficaram diferentes, então esses resultados e o tempo limite contam como falhas. Por exemplo, um design mostrou duas caixas cinzas e um logotipo do Figma faltando, e outro transformou cinco ciclistas coloridos em silhuetas pretas. Excluímos os outros nove porque não conseguimos verificar como eles apareciam primeiro no OpenPencil."
     },
     "rev:openpencil:method[4][0]": {
       "h": "002e364471a3",
@@ -189,8 +189,8 @@
       "t": "19 de 20 estavam iguais no Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "8f286b965fc4",
-      "t": "O Figma abriu todas as 20 cópias do app para Mac, e **19 corresponderam, exceto pela nossa edição**. Todos os 11 designs que pudemos avaliar ao abrir pareciam diferentes no OpenPencil, e outro design atingiu o tempo limite no app para Linux."
+      "h": "c2e47da98fd2",
+      "t": "O Figma reabriu todas as 20 cópias sem problemas, e **19 coincidiram, além da edição**. Os arquivos costumam parecer diferentes dentro do próprio OpenPencil, e um design grande pode estourar o tempo limite no Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "É possível alterar o texto em um arquivo do Figma?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "c8f12ccc67ee",
-      "t": "**O OpenPencil funciona bem para fazer alterações rápidas no texto.** Ainda conseguimos editar todos os títulos alterados quando abrimos as cópias no Figma."
+      "h": "f4ac1bb4b1d8",
+      "t": "**O OpenPencil funciona bem para alterações rápidas de texto.** As edições de texto continuam editáveis quando o arquivo volta ao Figma."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4b6ad681cc43",
-      "t": "Confira o layout final no Figma, pois os arquivos podem parecer diferentes no OpenPencil. Neste design do IT-Wallet, o OpenPencil apontou cinco fontes ausentes ou substituídas, o suficiente para mudar as quebras de linha."
+      "h": "4d1493af8f17",
+      "t": "Confira o layout final no Figma, porque os arquivos podem parecer diferentes no OpenPencil. Fontes ausentes ou substituídas (cinco na tela abaixo) podem deslocar as quebras de linha."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -281,8 +281,8 @@
       "t": "**O Figma identifica o espaço entre os itens e o preenchimento ao redor deles.** O OpenPencil usa ícones para os dois, o que pode deixar o uso mais lento enquanto você aprende."
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "70d960d28e9b",
-      "t": "As duas imagens mostram espaçamento zero. Não verificamos se alterar esses valores produz o mesmo layout."
+      "h": "3908ac710daf",
+      "t": "Não verificamos se alterar os valores de espaçamento produz o mesmo layout nos dois apps."
     },
     "rev:openpencil:story:spacing.b[2].img[0].alt": {
       "h": "8b1c8c6a051e",
@@ -313,12 +313,12 @@
       "t": "Quais configurações de texto um desenvolvedor consegue ler?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
-      "h": "29587cba43a4",
-      "t": "**Um desenvolvedor consegue ler as configurações de texto nos dois apps.** Ambos mostram o mesmo título de 40 pixels, altura da linha de 48 pixels e cor cinza-escura."
+      "h": "30129f12b941",
+      "t": "**Um desenvolvedor pode inspecionar o mesmo tamanho de fonte, altura de linha e cor em qualquer um dos apps.**"
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "0c86bb622012",
-      "t": "O Figma mostra CSS, com a última linha cortada aqui. O OpenPencil mostra Design JSX."
+      "h": "5b26f922b7d1",
+      "t": "O Figma mostra esses valores como CSS, enquanto o OpenPencil mostra Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",

@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "cd639edcdc7d",
-      "t": "O Zen oferece espaços, pastas, visualização dividida e prévias de links. **Você precisará usar complementos do Firefox no lugar das extensões do Chrome.** A versão que avaliamos não reproduzia vídeos protegidos, mas o Zen diz que a versão 1.28b corrige isso. Não testamos a correção."
+      "h": "4ef886819f78",
+      "t": "O Zen cobre espaços, pastas, exibição dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** O vídeo protegido não reproduzia na versão que analisamos, embora o Zen diga que uma versão posterior corrige isso. Não testamos a correção."
     },
     "rev:zen:takeaway": {
-      "h": "9a23bc683cdb",
-      "t": "**Experimente o Zen se quiser ter a barra lateral do Arc de volta.** Comece com um projeto e confira os sites e logins de que precisa para ele.\n\nSe você assiste a vídeos protegidos, confira primeiro seus serviços na versão 1.28b ou posterior. Avaliamos a versão 1.27.1b e não testamos a correção. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe quiser usar o mesmo navegador no celular e no computador, experimente o Brave."
+      "h": "329a124f7b5e",
+      "t": "**Experimente o Zen se você quer sua barra lateral do Arc de volta.** Comece com um projeto e confira os sites e logins de que você precisa para ele.\n\nSe você assiste a vídeo protegido, confira seus serviços depois de atualizar primeiro. Não testamos a correção que o Zen descreve para isso. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, experimente o Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "0a528aaf67d1",
-      "t": "**Confira o streaming depois de atualizar.** A versão que avaliamos não reproduzia Netflix, Disney+, Prime Video nem o player da web do Spotify no Mac ou Windows. O Zen diz que a versão 1.28b corrige a reprodução de vídeos protegidos. Não testamos a correção."
+      "h": "9735b057bcd1",
+      "t": "**Confira o streaming depois de atualizar.** Netflix, Disney+, Prime Video e o player da web do Spotify não reproduziam no Mac nem no Windows na versão que analisamos. O Zen diz que uma versão posterior corrige o vídeo protegido. Não testamos a correção."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -101,8 +101,8 @@
       "t": "Uma página fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
     },
     "rev:zen:perf": {
-      "h": "cbd5d6405dc1",
-      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave tiveram resultados parecidos nos três testes, apesar das notas diferentes."
+      "h": "a56643c261a0",
+      "t": "**O Zen desenhou uma página de miniaturas muito mais rápido que o Chrome ou o Brave**, e também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nas três tarefas."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -257,8 +257,8 @@
       "t": "Ele reproduz Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "9977bcf29c75",
-      "t": "**A versão que avaliamos não reproduzia Netflix no Mac nem no Windows.** O Zen diz que a versão 1.28b corrige a reprodução de vídeos protegidos, mas não testamos essa correção."
+      "h": "189561de4351",
+      "t": "**A Netflix não reproduzia no Mac nem no Windows na versão que analisamos.** O Zen diz que uma versão posterior corrige o vídeo protegido, e não testamos essa correção."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
       "h": "ba213f0a83e2",
@@ -285,8 +285,8 @@
       "t": "Você escolhe parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "f83a3f7a4d77",
-      "t": "Não verificamos isso na versão 1.27.1b."
+      "h": "7786a5e5d8e9",
+      "t": "Não verificamos isso na versão que analisamos."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -477,8 +477,8 @@
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "c3004e830f1c",
-      "t": "O vídeo protegido não tocou no lançamento que revisamos. O Zen diz que a 1.28b corrige isso; não testamos isso. Se o Arc tocava vídeo protegido não está declarado nas páginas que conseguimos ler, e o Arc não está mais disponível para teste."
+      "h": "4a80ad81206f",
+      "t": "O vídeo protegido não reproduzia na versão que analisamos. O Zen diz que uma versão posterior corrige isso; não testamos. Se o Arc reproduzia vídeo protegido não consta nas páginas que pudemos ler, e o Arc não está mais disponível para teste."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

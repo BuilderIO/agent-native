@@ -81,8 +81,8 @@
       "t": "**최종 확인 전에 Figma에서 디자인을 점검하세요.** OpenPencil에서 다르게 보였던 파일이 Figma에서는 제대로 보이는 경우가 많았어요."
     },
     "rev:openpencil:v.bad[2]": {
-      "h": "d64ee0e8e0ae",
-      "t": "**이미지가 사라지거나 색이 빠질 수 있어요.** 한 디자인에서는 회색 상자 두 개와 Figma 로고가 사라졌고, 다른 디자인에서는 FigCraft에서 색깔 있는 셔츠를 입고 있던 자전거 타는 사람 다섯 명이 검은 실루엣으로 보였어요."
+      "h": "fc3eb113b37c",
+      "t": "**사진이 사라지거나 색을 잃을 수 있습니다.** 가져온 이미지가 회색 상자로 바뀌거나, 박힌 로고가 사라지거나, 검은 실루엣으로 평평해질 수 있습니다."
     },
     "rev:openpencil:v.bad[3]": {
       "h": "643f6375dcd1",
@@ -97,8 +97,8 @@
       "t": "OpenPencil에서 만든 가상의 Weekend ferry 카드. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 다시 주황색으로 돌아옵니다."
     },
     "rev:openpencil:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft가 세 가지 작업 모두에서 가장 빨랐습니다.** 디자인을 여는 데 FigCraft는 1.6초, Agent-Native Design은 8.6초, OpenPencil은 12.7초가 걸렸습니다.\n\n객체 70개를 복사하는 데 FigCraft는 0.6초, OpenPencil은 4.5초, 자체 제작인 Agent-Native Design은 21.8초가 걸렸습니다. PNG를 내보내는 데는 1.3초에서 2초 사이로 차이가 더 작았습니다.\n\nDesign은 복제본 그리기를 마치면 이미 70개 복제본을 모두 저장해 두었습니다. 이후 수동으로 저장하는 데 FigCraft는 7.5초, OpenPencil은 14.2초가 더 걸렸으며 저장 창에서 선택한 항목도 포함했습니다."
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft는 큰 디자인에서 눈에 띄게 더 빠르게 느껴졌습니다.** 특히 무거운 파일을 열거나 객체 수십 개를 한 번에 복제할 때 그랬습니다. OpenPencil은 여는 데 더 오래 걸렸고, Agent-Native Design(저희가 만든 제품)은 복제하는 동안 가장 오래 멈췄습니다.\n\n**큰 PNG 내보내기는 세 제품 모두 빠르게 느껴졌고** 차이는 작았습니다. Agent-Native Design은 그리는 대로 변경 사항을 저장하고, FigCraft와 OpenPencil은 사용자가 저장할 때 저장합니다."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -113,8 +113,8 @@
       "t": "Figma는 사본 20개를 모두 복구 없이 열었고, 편집한 제목을 정확한 내용과 위치로 유지하면서 계속 편집할 수 있게 했습니다. 해당 편집을 제외하면 사본 20개 중 19개의 화면이 Figma에서 원본과 일치했습니다."
     },
     "rev:openpencil:method[3][0]": {
-      "h": "09f8fef44808",
-      "t": "OpenPencil에서 열었을 때 상태를 확인할 수 있었던 디자인 11개는 모두 다르게 보여 실패로 계산했습니다. 시간 초과도 실패로 계산했습니다. 나머지 9개는 OpenPencil에서 처음 어떻게 보였는지 확인할 수 없어 제외했습니다."
+      "h": "fc6524979a76",
+      "t": "OpenPencil에서 열어 판정할 수 있었던 디자인 11개는 모두 다르게 보였으므로, 이것들과 시간 초과는 실패로 셉니다. 예를 들어 한 디자인은 회색 상자 2개와 사라진 Figma 로고를 보였고, 다른 디자인은 색상 자전거 선수 5명을 검은 실루엣으로 바꿨습니다. OpenPencil에서 처음에 어떻게 보였는지 확인할 수 없었던 나머지 9개는 제외했습니다."
     },
     "rev:openpencil:method[4][0]": {
       "h": "002e364471a3",
@@ -189,8 +189,8 @@
       "t": "Figma에서 20개 중 19개 일치"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "8f286b965fc4",
-      "t": "Figma는 Mac 앱에서 가져온 사본 20개를 모두 열었고, **우리가 수정한 부분을 제외하면 19개가 일치했습니다.** OpenPencil에서 열 때 확인할 수 있었던 디자인 11개는 모두 원본과 다르게 보였고, 다른 디자인 1개는 Linux 앱에서 시간 초과가 발생했습니다."
+      "h": "c2e47da98fd2",
+      "t": "Figma는 사본 20개를 모두 깨끗하게 다시 열었고, **편집한 부분을 제외하고 19개가 일치했습니다**. 파일은 OpenPencil 자체에서는 종종 다르게 보이며, 큰 디자인은 Linux에서 시간 초과가 날 수 있습니다."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "Figma 파일에서 텍스트를 바꿀 수 있나요?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "c8f12ccc67ee",
-      "t": "**OpenPencil은 간단한 문구 수정에 잘 맞아요.** 수정한 파일을 Figma에서 열었을 때도 바뀐 제목을 모두 계속 편집할 수 있었어요."
+      "h": "f4ac1bb4b1d8",
+      "t": "**OpenPencil은 빠른 문구 수정에 잘 어울립니다.** 파일을 Figma로 되돌렸을 때 텍스트 편집이 그대로 편집 가능합니다."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4b6ad681cc43",
-      "t": "파일이 OpenPencil에서 다르게 보일 수 있으니 Figma에서 최종 레이아웃을 확인하세요. 이 IT-Wallet 디자인에서는 OpenPencil이 누락되거나 대체된 글꼴 다섯 개를 표시했고, 그 때문에 줄바꿈이 달라질 수 있었어요."
+      "h": "4d1493af8f17",
+      "t": "파일이 OpenPencil에서는 다르게 보일 수 있으니 최종 레이아웃은 Figma에서 확인하세요. 아래 화면의 폰트 5개처럼 없는 폰트나 대체된 폰트는 줄 바꿈을 밀어낼 수 있습니다."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -281,8 +281,8 @@
       "t": "**Figma에서는 항목 사이 간격과 항목 주변 여백을 글자로 표시해요.** OpenPencil에서는 둘 다 아이콘으로 표시해서 익숙해지는 동안 작업 속도가 느려질 수 있어요."
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "70d960d28e9b",
-      "t": "두 이미지 모두 간격이 0으로 표시되어 있습니다. 값을 바꿨을 때 같은 레이아웃이 되는지는 확인하지 않았습니다."
+      "h": "3908ac710daf",
+      "t": "간격 값을 바꾸면 두 앱에서 같은 레이아웃이 나오는지는 확인하지 않았습니다."
     },
     "rev:openpencil:story:spacing.b[2].img[0].alt": {
       "h": "8b1c8c6a051e",
@@ -313,12 +313,12 @@
       "t": "개발자가 어떤 글꼴 설정을 확인할 수 있나요?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
-      "h": "29587cba43a4",
-      "t": "**두 앱 모두 개발자가 글꼴 설정을 확인할 수 있습니다.** 양쪽 모두 같은 40픽셀 제목, 48픽셀 줄 높이, 진회색을 보여 줍니다."
+      "h": "30129f12b941",
+      "t": "**개발자는 어느 앱에서든 동일한 글자 크기, 줄 높이, 색상을 확인할 수 있습니다.**"
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "0c86bb622012",
-      "t": "Figma에서는 CSS를 보여 주지만, 여기서는 마지막 줄이 잘려 있어요. OpenPencil에서는 Design JSX를 보여 줘요."
+      "h": "5b26f922b7d1",
+      "t": "Figma는 이 값들을 CSS로 보여 주고, OpenPencil은 Design JSX로 보여 줍니다."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",

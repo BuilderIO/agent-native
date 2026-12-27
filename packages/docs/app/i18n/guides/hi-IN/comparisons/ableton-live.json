@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "हमने Ableton Live का समय नहीं मापा, क्योंकि हमारे पास साइन-इन की हुई कॉपी नहीं है।"
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "हमने Helio और openDAW Studio का समय Linux पर ग्राफिक्स कार्ड के बिना, वही SoundFont उपयोग करके मापा। हमारी अधिकांश अन्य Helio जांचें Mac पर थीं। नोट एडिटर खोलना openDAW के पहले काम में गिना जाता है।"
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "हमने Helio और openDAW Studio का समय Linux पर ग्राफिक्स कार्ड के बिना, वही SoundFont उपयोग करके मापा। हमारी अधिकांश अन्य Helio जांचें Mac पर थीं। नोट एडिटर खोलना openDAW के पहले काम में गिना जाता है।"
+      "h": "d2e332b477d8",
+      "t": "openDAW के पहले कार्य में नोट संपादक खोलना गिना जाता है।"
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "हमारे Linux स्पीड टेस्ट और Mac पर फ़ीचर की जाँच, दोनों में Helio 3.18 इस्तेमाल हुआ।"
+      "h": "3ce9ad58af9c",
+      "t": "हमने Helio 3.18 का समय Linux पर बिना ग्राफ़िक्स कार्ड के मापा, openDAW के समान SoundFont इस्तेमाल करके। हमारी अधिकांश अन्य Helio जाँचें Mac पर थीं।"
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "हमने Chrome for Testing 159.0.8154.112 में openDAW Studio का समय मापा।"
+      "h": "544c7b22d1f5",
+      "t": "हमने Linux पर बिना ग्राफ़िक्स कार्ड के, Helio के समान SoundFont इस्तेमाल करके, Chrome for Testing 159.0.8154.112 में openDAW Studio का समय मापा।"
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",

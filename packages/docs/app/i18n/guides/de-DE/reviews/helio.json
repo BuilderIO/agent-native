@@ -25,8 +25,8 @@
       "t": "**Stellen Sie sich auf eine andere Arbeitsweise ein.** Alle Teile teilen sich ein großes Notenraster, jedes in einer eigenen Farbe. So sehen Sie, wie sich eine Melodie zum Bass bewegt.\n\nVerwenden Sie eine andere App, um Audio aufzunehmen, Spuren zu mischen oder Clips live zu starten."
     },
     "rev:helio:result": {
-      "h": "4f0e27f93edc",
-      "t": "**Sie können die Melodie hier schreiben und in einer anderen App fertigstellen.** Eine kurze Melodie, die wir als MIDI exportiert haben, behielt ihre Tonhöhen und ihr Timing bei, allerdings klangen die Noten danach minimal leiser.\n\nWir haben die Datei nicht in einer anderen App geöffnet."
+      "h": "ad59943d0e91",
+      "t": "**Sie können die Melodie hier schreiben und in einer anderen App fertigstellen.** Exportierte MIDI-Noten können ihre Tonhöhen und ihr Timing behalten, obwohl unsere etwas leiser herauskamen.\n\nWir haben eine Helio-MIDI-Datei noch nicht in einer anderen App geöffnet."
     },
     "rev:helio:snag": {
       "h": "19984d24c4f7",
@@ -153,8 +153,8 @@
       "t": "Tonhöhen bleiben erhalten, Anschlagstärke ändert sich"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "0cb5602974f2",
-      "t": "Bei einer kurzen Melodie blieben Tonhöhen und Timing beim Export erhalten. Jede Note klang danach minimal leiser."
+      "h": "5e66f199e583",
+      "t": "Tonhöhen und Timing blieben in einem kurzen MIDI-Export erhalten, obwohl jede Note etwas leiser herauskam."
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
@@ -189,8 +189,8 @@
       "t": "Können Sie zu einer früheren Version zurückkehren?"
     },
     "rev:helio:story:saving.body": {
-      "h": "36948f3968ab",
-      "t": "**Ja. Sie können Versionen innerhalb eines Projekts speichern**, sodass Sie mit einer neuen Idee nicht die alte verlieren oder einen Ordner voller Kopien behalten müssen. Die Seite Versions listet die Project changes links, Spur für Spur, mit einem Revision tree rechts, der bei Project start beginnt.\n\nIhre aktuelle Arbeit bleibt auch erhalten. Als wir eine Melodie geändert und Helio beendet haben, war die Bearbeitung noch da, als wir zurückkamen.\n\nBewahren Sie auch irgendwo anders eine Sicherung des Projekts auf."
+      "h": "a1b62ab8ed5e",
+      "t": "**Ja. Sie können Versionen innerhalb eines Projekts speichern**, sodass das Ausprobieren einer neuen Idee nicht bedeutet, die alte zu verlieren oder einen Ordner voller Kopien zu behalten. Die Seite „Versionen“ führt die Projektänderungen links auf, Spur für Spur, mit einem Revisionsbaum rechts, der bei „Projektstart“ beginnt.\n\nIhre aktuelle Arbeit blieb gespeichert, als wir Helio beendeten und erneut öffneten, aber Sie sollten dennoch ein separates Backup des Projekts behalten."
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "c291c2dbc26a",

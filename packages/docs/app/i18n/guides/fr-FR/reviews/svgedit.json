@@ -97,8 +97,8 @@
       "t": "Un dessin fictif de camping au format SVG dans SVG-Edit 7.5.0. La grande tente verte est sélectionnée et se déplace vers la droite, en direction du lac, puis revient à sa place."
     },
     "rev:svgedit:perf": {
-      "h": "5451df834ad6",
-      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit près d’une seconde avant SVG-Edit. Sur un logo simple, la différence sera peut-être moins perceptible.\n\n**L’enregistrement d’un SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même l’application la plus lente a mis moins de 2.5 secondes."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit derrière d'environ une seconde. Sur un logo simple, vous remarquerez à peine l'écart.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement devant."
     },
     "rev:svgedit:method[0][0]": {
       "h": "4b9fcecc5b6f",
@@ -357,8 +357,8 @@
       "t": "**Oui, vous pouvez dissocier les formes pour modifier une étiquette ou une courbe, mais vérifiez le fichier ensuite.** Dans SVG-Edit, la plume s’appelle l’outil Path. Faites un clic droit sur un groupe pour dissocier ses éléments et en modifier un seul."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "9ee4cf418788",
-      "t": "Lors de notre test de réouverture, 13 des 20 fichiers SVG d’Illustrator avaient l’air corrects après modification et réouverture dans Illustrator, même si deux ont été rouverts avec du texte divisé en éléments supplémentaires. La plupart des problèmes concernaient les couleurs ou les ombrages."
+      "h": "6a240f885a89",
+      "t": "13 SVG Illustrator sur 20 sont revenus corrects après modification, même si deux ont divisé le texte en morceaux supplémentaires et que la plupart des problèmes concernaient les couleurs ou l'ombrage."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "9f7058598614",

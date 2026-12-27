@@ -565,8 +565,8 @@
       "t": "Microsoft Excelで開いた、Microsoftの Project Planner テンプレート"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft と LibreOffice Calc は、3秒以内にブックの並べ替えを完了しました。** Excelは10秒近くかかりました。\n\nレートを変更したときやリストをフィルターしたときも、Calcが最初に完了しました。ブックの保存とピボットテーブルの更新は、Excelが最速でした。"
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraftとCalcにより、Excelで約10秒近くかかっていた大きな並べ替えの待ち時間が3秒未満に短縮されました。** Calcは再計算とフィルタも最速でした。\n\nExcelはワークブックの保存とPivotTableの更新が最速でした。"
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "大きなワークブック1件で行う日常の作業5つ"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft と LibreOffice Calc は3秒未満でブックを並べ替えました。Excel は10秒近くかかりました。**\n\n再計算とフィルターでは Excel が GridCraft を上回りましたが、どちらも最速は Calc でした。保存と PivotTable の更新は Excel が最速でした。"
+      "h": "32d13500f6cb",
+      "t": "**大きなワークブックの並べ替えは、ExcelよりGridCraftとCalcでかなり速くなりました。** 再計算とフィルタでは、CalcがExcelをリードし、ExcelがGridCraftを上回りました。\n\nExcelはワークブックの保存とPivotTableの更新が最速でした。"
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "Linux での開く、検索、保存"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**Calc は 120 件すべてを 0.597 秒で見つけ、GenOffice Sheets の 1.424 秒と比べると速くなりました。** GenOffice はコピーの保存が速く、2.047 秒で、Calc の 2.423 秒よりも短くなりました。\n\n120,000 行を開いて最後のセルへ移動する処理は、GenOffice で 1.623 秒、Calc で 1.573 秒かかりました。数式と PivotTable は除外しました。12月22日に、GenOffice が Excel テスト ワークブックを再計算できず、並べ替えも PivotTable の更新も拒否したためです。\n\nLinux では、GenOffice Sheets 0.15.893 が B、Ubuntu の旧バージョンである LibreOffice Calc 24.2.7 が A でした。この評価は、これらのバージョンで実施した3つの作業にのみ適用され、表の Mac 版の評価とは比較できません。"
+      "h": "ad6dfbdfac1f",
+      "t": "**Linuxでは、CalcがGenOffice Sheetsの半分未満の時間ですべての一致を見つけました。** GenOfficeはコピーをわずかに速く保存し、ワークブックを開く時間はどちらもほぼ同じでした。\n\nLinuxの評価はその3つの作業のみを対象とし、Macの評価とは比較できません。Excelのテスト ワークブックでは、GenOfficeは再計算、並べ替え、PivotTableの更新に失敗しました。"
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP が Excel でモニターアームの95ドル価格を見つけます。"
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893はB、UbuntuのLibreOffice Calc 24.2.7はAでした。12月22日にGenOfficeがExcelワークブックを再計算せず、並べ替えもPivotTableの更新も拒否したため、数式とPivotTableは除外しました。"
     }
   }
 }

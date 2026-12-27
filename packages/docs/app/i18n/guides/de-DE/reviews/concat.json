@@ -61,8 +61,8 @@
       "t": "**Sie können Ihre Untertitel mitnehmen.** Korrigieren Sie Fehler in der Untertitelliste neben dem Video und exportieren Sie den korrigierten Text samt Zeitangaben als SRT-Datei, die Sie auch außerhalb von Concat verwenden können."
     },
     "rev:concat:v.good[1]": {
-      "h": "c7aa358361a4",
-      "t": "**Sie können ein Video fertigstellen, ohne etwas zu bezahlen.** Sie brauchen kein Konto, und unser Export hatte kein Wasserzeichen (4K haben wir nicht geprüft). In CapCut können manche Untertiteloptionen beim Export eine Pro-Aufforderung auslösen."
+      "h": "048476014545",
+      "t": "**Sie können ein Video fertigstellen, ohne zu bezahlen.** Sie brauchen kein Konto, und unser Standard-Export hatte kein Wasserzeichen (4K haben wir nicht geprüft), während einige Untertitel-Optionen von CapCut beim Export eine Pro-Aufforderung auslösen können."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -145,8 +145,8 @@
       "t": "Unter Linux hat ein Tool Mausklicks und Tastatureingaben an Concat gesendet. In einem separaten Beispielprojekt haben wir eine Quelldatei verschoben und beide Verwendungen mit Locate wieder verbunden."
     },
     "rev:concat:method[3][0]": {
-      "h": "23a7bb74b2c5",
-      "t": "Bei den 20 öffentlichen Dateien haben wir beide Bearbeitungen erneut geöffnet und die Exporte in der App geprüft. Skripte haben einzelne Frames, die Dauer jedes Exports und die Wellenformen der vier Soundeffekte geprüft."
+      "h": "39f0ff1d7366",
+      "t": "Für die 20 öffentlichen Dateien (12 Videos, drei Fotos, vier Audiodateien und eine Untertiteldatei) öffneten wir beide Bearbeitungen erneut und prüften die Exporte in der App. Skripte prüften einzelne Frames, die Dauer jedes Exports und die Wellenformen der vier Soundeffekte."
     },
     "rev:concat:method[4][0]": {
       "h": "db8412b3060d",
@@ -161,8 +161,8 @@
       "t": "Unter Linux haben wir die Steuerelemente für Titel, Sticker und Masken mit dem veröffentlichten Quellcode von Concat abgeglichen. Concat bestätigte das Speichern einer Vorlage."
     },
     "rev:concat:method[7][0]": {
-      "h": "e81cf97b51ac",
-      "t": "Außerdem haben wir unter Linux ein unverschlüsseltes CapCut-Projektformat importiert, das mit einem Skript und pycapcut erstellt wurde. Wir haben es nie in CapCut geöffnet. Ein bearbeiteter Titel darin war nach dem erneuten Öffnen in Concat noch vorhanden. Den Austausch von MP4-Dateien haben wir nicht bewertet."
+      "h": "e94ce92511b4",
+      "t": "Wir importierten außerdem ein unverschlüsseltes CapCut-Projekt im CapCut-Format, das von einem Skript mit pycapcut unter Linux erstellt wurde (fünf Aufnahmen, zwei Soundclips und sechs Textblöcke). Wir öffneten es nie in CapCut. Ein bearbeiteter Titel darin überlebte das erneute Öffnen in Concat, und wir haben den MP4-Austausch nicht bewertet."
     },
     "rev:concat:method[8][0]": {
       "h": "a0d2347b6305",
@@ -269,24 +269,24 @@
       "t": "Einseitiger Import"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "2e7cb355610b",
-      "t": "Unser einfaches Projekt wurde mit allen drei Clips in der richtigen Reihenfolge geöffnet. Nach dem Löschen des mittleren Clips blieb jedoch eine Lücke. Bei einem größeren Projekt, das wir zuvor nie in CapCut geöffnet hatten, wurden die fünf Aufnahmen, zwei Audioclips und sechs Textblöcke übernommen."
+      "h": "d19c9e057089",
+      "t": "Ein einfacher CapCut-Schnitt kann mit seinen Clips in Reihenfolge öffnen, obwohl das Löschen eines mittleren Clips in unserer Timeline eine Lücke hinterließ. Wir haben komplexe oder verschlüsselte CapCut-Projekte nicht getestet."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
       "t": "20 von 20"
     },
     "rev:concat:compat.table.row[1].c[1]": {
-      "h": "b51cb26431dc",
-      "t": "Die Bearbeitungen an 12 Videos, drei Fotos, vier Audiodateien und einer Untertiteldatei waren nach dem erneuten Öffnen und in den exportierten MP4-Dateien noch vorhanden. Die Videos hatten keine verwendbare Audiospur. **Prüfen Sie die Synchronität mit Ihrem eigenen Material.**"
+      "h": "cd98950e23d3",
+      "t": "Änderungen an allen 20 Video-, Foto-, Audio- und Untertiteldateien überlebten das erneute Öffnen und den MP4-Export. Die Testclips hatten kein nutzbares Audio, **prüfen Sie also die Synchronität mit Ihrem eigenen Material**."
     },
     "rev:concat:compat.table.row[2].c[0]": {
       "h": "bffc39ae5c8b",
       "t": "Einmal funktioniert"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "87287a065ef8",
-      "t": "Ein kurzes Concat-Video ließ sich in CapCut öffnen. Nach einem Schnitt und einer Lautstärkeänderung in CapCut öffnete Concat es wieder. Im Video-Exportfenster von Concat gibt es keine Option für eine separate Untertiteldatei, deshalb importierten wir unsere eigene Datei in CapCut."
+      "h": "beccbbbf8fe8",
+      "t": "Gerenderte MP4s können zwischen Concat und CapCut hin- und hergeschickt werden. Der Videoexport enthält keine separate Untertiteldatei. Exportieren Sie Ihre SRT daher separat."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -313,8 +313,8 @@
       "t": "Was passiert mit Ihrem Schnitt, wenn Sie die Geschwindigkeit eines Clips ändern?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "bd8ae05d0af2",
-      "t": "**Die Untertitel folgen der Stimme, aber Lücken müssen Sie eventuell selbst schließen.** Als wir eine Erzählung schneller und langsamer abspielten, verschoben sich die Untertitel passend dazu. Wir haben die Zeitangaben nicht nach Gehör überprüft.\n\nWenn ein Clip kürzer wird, rückt der nächste nicht nach. Bei einem unserer Clips blieb dahinter eine leere Lücke. Sie müssten den nächsten Clip also an die richtige Stelle ziehen."
+      "h": "85805b9b6d5c",
+      "t": "**Untertitel können mit Geschwindigkeitsänderungen Schritt halten, obwohl wir das Timing nicht nach Gehör geprüft haben.** Das Ändern der Geschwindigkeit eines Voiceovers verschob seine Untertitel zusammen mit dem Audio in unserer Bearbeitung.\n\n**Erwarten Sie, Lücken selbst zu schließen.** Das Verkürzen eines Clips kann eine leere Lücke vor dem nächsten hinterlassen, sodass Sie ihn möglicherweise an seine Stelle ziehen müssen."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "Können Sie ein Video für TikTok und YouTube erstellen?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "d9af1f6ad2d4",
-      "t": "**Ja, aber rechnen Sie damit, jede Aufnahme einzeln neu auszurichten.** In einem Breitbildvideo haben vertikale Clips seitlich schwarze Balken, wenn Sie sie nicht vergrößern. Sie können innerhalb einer Aufnahme auch zoomen und schwenken, damit das Motiv im Bild bleibt.\n\nWir haben nur eine vertikale Version exportiert, die aus animierten Fotos bestand. Testen Sie daher vor dem Wechsel eine Aufnahme von Ihrem eigenen Smartphone."
+      "h": "544d16d580ce",
+      "t": "**Ja, aber erwarten Sie, ihn Aufnahme für Aufnahme neu zu rahmen.** Weite und vertikale Clips müssen vergrößert oder mit Keyframe-Zoom und -Schwenk vergrößert werden, um schwarze Balken zu vermeiden und das Motiv im Bild zu halten.\n\nWir haben noch kein echtes Telefonmaterial oder eine breite Version exportiert. Testen Sie also eine Aufnahme von Ihrem eigenen Telefon, bevor Sie wechseln."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -353,8 +353,8 @@
       "t": "Können Sie in Concat ein Bild über Ihr Video legen?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "a1f0e1d3d173",
-      "t": "**Ja, für ein einfaches Inset.** Eine Maske kann ein Foto auf einen Kreis zuschneiden und es über die Aufnahme legen. Unseres blieb an Ort und Stelle, nachdem wir das Projekt erneut öffneten. Wir haben es nicht mit einem zweiten Video ausprobiert, etwa einer Webcam-Aufnahme.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund ersetzt.** Es entfernte den größten Teil eines blauen Himmels, aber Schlieren blieben um die Starttürme. Wir testeten weder eine echte Green Screen noch ihren automatischen Ausschnitt für Personen."
+      "h": "ac601e3bd43c",
+      "t": "**Ja, für ein einfaches Foto-Inset.** Unsere kreisförmige Maske blieb nach dem erneuten Öffnen an Ort und Stelle, obwohl wir das Überlagern eines zweiten Videos, etwa einer Webcam, nicht ausprobiert haben.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund bereinigt.** Color Keying hinterließ in unserem Test Streifen entlang der Kanten an einem unebenen Himmel, und wir haben weder einen echten Green Screen noch ein automatisches Freistellen von Personen ausprobiert."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -497,12 +497,12 @@
       "t": "CapCut gibt es für iPhone und Android. Concat hat eine Android-Version, aber die Entwicklung der iPhone-Versionen wurde eingestellt."
     },
     "rev:concat:note:watermark": {
-      "h": "07231c758841",
-      "t": "Laut CapCut kann ein kostenloser Web-Export in 4K ein Wasserzeichen enthalten. Bei einem Film, den wir auf einem Mac mit den Standardeinstellungen aus Concat exportiert haben, war am Anfang, in der Mitte und am Ende kein Wasserzeichen zu sehen. Einen 4K-Export haben wir dafür nicht geprüft."
+      "h": "6945f63675cd",
+      "t": "CapCut sagt, ein kostenloser 4K-Webexport kann ein Wasserzeichen tragen. Unser Standard-Export von Concat hatte kein Wasserzeichen, obwohl wir 4K nicht geprüft haben."
     },
     "rev:concat:note:exchange": {
-      "h": "d1892e518358",
-      "t": "Concat öffnete unser einfaches CapCut-Projekt mit allen drei Clips in der richtigen Reihenfolge. Wir fanden keine Möglichkeit, eine bearbeitbare Zeitleiste zurück an CapCut zu senden."
+      "h": "29df4b4af11e",
+      "t": "Concat kann einen einfachen CapCut-Schnitt mit seinen Clips in Reihenfolge öffnen, aber wir fanden keine Möglichkeit, eine bearbeitbare Timeline an CapCut zurückzusenden."
     },
     "rev:concat:note:srt": {
       "h": "2442a43181a3",

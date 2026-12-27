@@ -101,24 +101,20 @@
       "t": "Super Productivity est une liste de tâches gratuite avec **un minuteur pour chaque tâche et un planning pour chaque journée**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "2e33db863653",
-      "t": "La liste du jour en Super Productivity avec trois tâches inventées. Le pointeur coche la première tâche pour qu'elle passe aux tâches terminées, puis la décoche pour revenir à Aujourd'hui."
-    },
-    "alt:todoist:app:super-productivity.slides[0].clip.alt": {
-      "h": "2e33db863653",
-      "t": "La liste du jour en Super Productivity avec trois tâches inventées. Le pointeur coche la première tâche pour qu'elle passe aux tâches terminées, puis la décoche pour revenir à Aujourd'hui."
+      "h": "1363c0a1559b",
+      "t": "Écran Today de Super Productivity dans l’application web : le minuteur tourne sur Sketch the garden layout, avec 1m passé sur une estimation de 30m, et Working today indique 1m dans l’en-tête"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Trois tâches inventées dans la vue Aujourd'hui de Super Productivity. L'ouverture du panneau de détails du rapport de champ Brouillon définit sa priorité sur Élevée, puis la redéfinit sur Aucune et ferme le panneau."
+      "h": "2e33db863653",
+      "t": "La liste du jour en Super Productivity avec trois tâches inventées. Le pointeur coche la première tâche pour qu'elle passe aux tâches terminées, puis la décoche pour revenir à Aujourd'hui."
     },
     "alt:todoist:app:super-productivity.slides[1].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Trois tâches inventées dans la vue Aujourd'hui de Super Productivity. L'ouverture du panneau de détails du rapport de champ Brouillon définit sa priorité sur Élevée, puis la redéfinit sur Aucune et ferme le panneau."
+      "h": "2e33db863653",
+      "t": "La liste du jour en Super Productivity avec trois tâches inventées. Le pointeur coche la première tâche pour qu'elle passe aux tâches terminées, puis la décoche pour revenir à Aujourd'hui."
     },
     "alt:todoist:app:super-productivity.slides[2].alt": {
-      "h": "61cafe0a8937",
-      "t": "Les tâches d'aujourd'hui en Super Productivity, chacune avec un projet et une estimation de temps, et l'estimation pour toute la journée au-dessus d'elles"
+      "h": "2efc2f6f80d4",
+      "t": "Trois tâches inventées dans la vue Aujourd'hui de Super Productivity. L'ouverture du panneau de détails du rapport de champ Brouillon définit sa priorité sur Élevée, puis la redéfinit sur Aucune et ferme le panneau."
     },
     "alt:todoist:app:super-productivity.slides[3].alt": {
       "h": "16cf894a8e7a",
@@ -213,20 +209,20 @@
       "t": "Vikunja est une application de tâches gratuite pour **des projets partagés que vous pouvez héberger sur votre propre serveur**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
+      "h": "eb537961d095",
+      "t": "Le formulaire de partage par lien de Vikunja, avec le menu Permission ouvert sur Read only, avec Read & write et Admin également proposés, et un champ de mot de passe facultatif vide"
+    },
+    "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja avec les tâches d'exposition sous forme de cartes sur un tableau"
     },
-    "alt:todoist:app:vikunja.slides[1].alt": {
+    "alt:todoist:app:vikunja.slides[2].alt": {
       "h": "e0b62e15486c",
       "t": "Vikunja avec les tâches d'exposition sous forme de liste"
     },
-    "alt:todoist:app:vikunja.slides[2].alt": {
+    "alt:todoist:app:vikunja.slides[3].alt": {
       "h": "f0ac7fa97c24",
       "t": "Vikunja avec dix tâches d'exposition sous forme de barres sur une chronologie du 21 au 30 décembre"
-    },
-    "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "e01ddd65537d",
-      "t": "Vikunja avec les tâches d'exposition dans un tableau"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -321,8 +317,8 @@
       "t": "Puis-je apporter mes projets et tâches Todoist ?"
     },
     "alt:todoist:compat.body": {
-      "h": "13b492114729",
-      "t": "**Commencez par déplacer un projet et comparez-le à l’original.** Aucune des deux applications n’a été testée avec un vrai compte Todoist.\n\nLors de notre petit test CSV, Vikunja a supprimé la date et la récurrence d’une tâche prévue « tous les vendredis », sans avertissement."
+      "h": "8eceeada0311",
+      "t": "**Déplacez d’abord un projet et comparez-le à l’original.** Aucune des deux applications n’a été testée avec un vrai compte Todoist.\n\nUn import CSV dans Vikunja peut faire disparaître à la fois la date et la répétition d’une tâche échéant « every Friday » sans avertissement."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +361,8 @@
       "t": "Les colonnes décident du résultat"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "81b7699cbc76",
-      "t": "Sur votre propre serveur, l’option Todoist est désactivée par défaut. Avec les choix de colonnes CSV propres à Vikunja, **les tâches seraient importées sans titre ni date**."
+      "h": "ffc348d2cc49",
+      "t": "Sur votre propre serveur, l’option Todoist démarre désactivée. Pour les fichiers CSV, mappez les colonnes vous-même ou **les tâches peuvent arriver sans titre et sans dates**."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -641,8 +637,8 @@
       "t": "Boutique d’applications Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity ouvre et recharge un gros projet sensiblement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans les deux ; Todoist limite les projets à 300 tâches ouvertes, donc il ne figure pas dans ces chronométrages."
     },
     "orig:todoist:perf.scope": {
       "h": "d647cce2abdc",
@@ -673,20 +669,28 @@
       "t": "Médiane de trois séries · 26 décembre 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity ouvre et recharge un gros projet sensiblement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans les deux ; Todoist limite les projets à 300 tâches ouvertes, donc il ne figure pas dans ces chronométrages."
     },
     "cmp:todoist:trial.method": {
       "h": "3b5113428ef2",
       "t": "Nous avons ouvert et rechargé un projet contenant 3 000 tâches fictives et recherché huit d’entre elles dans Chrome en mode headless sur le même Mac, avec le serveur de Vikunja exécuté sur ce Mac. Nous avons utilisé Super Productivity 20.3.2 et Vikunja 2.9.1. Nous avons effectué trois séries en alternant l’application lancée en premier. Nous avons chronométré chaque recherche depuis la dernière frappe jusqu’à l’apparition de la bonne tâche et la réponse de la page. Nous avons additionné les huit temps d’attente, en accordant un dixième de seconde par recherche avant de déduire des points. Vikunja affichait 50 tâches à la fois. Super Productivity a dessiné toutes les 3 000 lignes. Nous avons retenu la première image restée inchangée. En comptant à partir du moment où les titres étaient lisibles, Vikunja obtenait 59 points au lieu de 70, ce qui reste un C. Ces temps excluent le démarrage des applications et n’indiquent pas le délai de réponse d’un serveur distant."
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "9dfa0ed4353e",
-      "t": "Nous avons ouvert et rechargé un projet contenant 3 000 tâches fictives et recherché huit d’entre elles dans Chrome en mode headless sur le même Mac, avec le serveur de Vikunja exécuté sur ce Mac."
+      "h": "786372f98d67",
+      "t": "Chronométré sur un projet de 3 000 tâches (ouverture, rechargement et recherche), avec le serveur de Vikunja en local."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "9dfa0ed4353e",
-      "t": "Nous avons ouvert et rechargé un projet contenant 3 000 tâches fictives et recherché huit d’entre elles dans Chrome en mode headless sur le même Mac, avec le serveur de Vikunja exécuté sur ce Mac."
+      "h": "786372f98d67",
+      "t": "Chronométré sur un projet de 3 000 tâches (ouverture, rechargement et recherche), avec le serveur de Vikunja en local."
+    },
+    "alt:todoist:app:super-productivity.slides[2].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Trois tâches inventées dans la vue Aujourd'hui de Super Productivity. L'ouverture du panneau de détails du rapport de champ Brouillon définit sa priorité sur Élevée, puis la redéfinit sur Aucune et ferme le panneau."
+    },
+    "alt:todoist:app:vikunja.slides[4].alt": {
+      "h": "e01ddd65537d",
+      "t": "Vikunja avec les tâches d'exposition dans un tableau"
     }
   }
 }

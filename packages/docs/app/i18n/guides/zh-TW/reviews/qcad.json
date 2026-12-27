@@ -29,8 +29,8 @@
       "t": "TR 會啟動矩形選取，而不是修剪線條。修剪請使用 Trim 工具，畫圓請用 C2，繪製平行線請用 LP。"
     },
     "rev:qcad:snag": {
-      "h": "488695340884",
-      "t": "游標停在指令框時，按 Ctrl+Z 並沒有移除線條。點回圖面後，我們才成功復原。"
+      "h": "3fc8b26d571c",
+      "t": "按 Ctrl+Z 之前請先點回圖面。游標在命令框中時，此快捷鍵沒有復原我們最後一次的圖面變更。"
     },
     "rev:qcad:comparison": {
       "h": "5697d03daef4",
@@ -77,8 +77,8 @@
       "t": "**製作零件清單前，請先確認符號附帶的值。**我們的 DXF 保留了這些值，但它們與圖塊的連結已遺失。"
     },
     "rev:qcad:v.bad[2]": {
-      "h": "4be08e4478fc",
-      "t": "**保留原始圖紙。**儲存並重新開啟 DXF 後，兩個圖紙空間中的平面圖影像都消失了。圖紙視埠需要 Professional 版。"
+      "h": "49d3a1ba459f",
+      "t": "**請保留原始圖頁。** 我們已儲存 DXF 中的兩張圖頁都遺失了平面圖圖片。"
     },
     "rev:qcad:win.alt": {
       "h": "f0f7287d8f08",
@@ -93,12 +93,12 @@
       "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選定玻璃圖層"
     },
     "rev:qcad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft 開啟大型圖面並縮放至適合畫面最快。**LibreCAD 移動整張平面圖最快。**\n\n如果您常常需要重新定位大型圖面，這點就很重要。在 LibreCAD 中移動約需四秒，在 CADCraft 中約需七秒，在 QCAD Community 中則將近兩分鐘。"
+      "h": "136165ff7771",
+      "t": "CADCraft 開啟我們的大型平面圖並使其配合畫面最快。**LibreCAD 移動整張圖面最快**，而 QCAD Community 讓我們等了將近兩分鐘。"
     },
     "rev:qcad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft 開啟大型圖面並縮放至適合畫面最快。**LibreCAD 移動整張平面圖最快。**\n\n如果您常常需要重新定位大型圖面，這點就很重要。在 LibreCAD 中移動約需四秒，在 CADCraft 中約需七秒，在 QCAD Community 中則將近兩分鐘。"
+      "h": "136165ff7771",
+      "t": "CADCraft 開啟我們的大型平面圖並使其配合畫面最快。**LibreCAD 移動整張圖面最快**，而 QCAD Community 讓我們等了將近兩分鐘。"
     },
     "rev:qcad:perfText.scope": {
       "h": "5fb123218d91",
@@ -129,60 +129,60 @@
       "t": "移動全部物件"
     },
     "rev:qcad:method[0][0]": {
+      "h": "4ad508650dcd",
+      "t": "在 DWG 功能檢查中，我們至少嘗試了三個 R14 檔案各兩次。沒有一個能在 QCAD Community 中開啟。"
+    },
+    "rev:qcad:method[1][0]": {
+      "h": "266248aa5f89",
+      "t": "將自動儲存設定為一分鐘後，我們在強制關閉 QCAD 後救回了未儲存的插入內容，並另存了一份新副本。"
+    },
+    "rev:qcad:method[2][0]": {
       "h": "c43d58d5599a",
       "t": "我們建築板上的五個屬性都保留在儲存後的 DXF 中，但與圖塊的連結已遺失。"
     },
-    "rev:qcad:method[1][0]": {
+    "rev:qcad:method[3][0]": {
       "h": "8977ea487304",
       "t": "在我們的平面圖圖片中，我們把玻璃部分改成青色，讓它和牆面更容易區分。我們測試了圖層、圖塊、鎖點、填充、圓形複製、紙張空間和檔案交換。"
     },
-    "rev:qcad:method[2][0]": {
+    "rev:qcad:method[4][0]": {
       "h": "116831437162",
       "t": "在一份比例為 1:50 的 A3 PDF 中，預期 272 mm 的 13.6 m 跨距量得 272.1 mm。我們沒有實際列印在紙上。"
     },
-    "rev:qcad:method[3][0]": {
+    "rev:qcad:method[5][0]": {
       "h": "d92684813dc8",
       "t": "其他功能資訊來自 QCAD 的功能清單和公開原始碼，以及 Autodesk 的說明文件。"
     },
-    "rev:qcad:method[4][0]": {
+    "rev:qcad:method[6][0]": {
       "h": "64a1f5be22f2",
       "t": "在第一組 20 張圖面中，我們修改了 18 份 DXF 的顏色或圖層，並在 QCAD 中重新開啟 R15 副本。所有副本都保留了修改。"
     },
-    "rev:qcad:method[5][0]": {
+    "rev:qcad:method[7][0]": {
       "h": "3f296123c972",
       "t": "我們比較了畫面，並用指令碼檢查圖面資料。"
     },
-    "rev:qcad:method[6][0]": {
+    "rev:qcad:method[8][0]": {
       "h": "f9a1ecc8b05f",
       "t": "一個檔案遺失了圖塊屬性的連結。兩份 DWG 都各自失敗了兩次。"
     },
-    "rev:qcad:method[7][0]": {
+    "rev:qcad:method[9][0]": {
       "h": "b5bb09735c2f",
       "t": "在相容性測試中，圖面必須先在 QCAD 中顯示正確，再於 AutoCAD 中只套用我們的修改後仍然正確。應用程式新增或移除的未使用項目，例如空圖層或多餘的線型，也算是變更。"
     },
-    "rev:qcad:method[8][0]": {
+    "rev:qcad:method[10][0]": {
       "h": "bd093708c9ec",
       "t": "QCAD Community 開啟了 20 份公開圖面中的 18 份，但無法開啟兩份 DWG，而且 20 份圖面都未通過測試。AutoCAD 無法開啟 QCAD 儲存的其中一份副本。"
     },
-    "rev:qcad:method[9][0]": {
-      "h": "bdc171e35f01",
-      "t": "其中 12 份圖面在兩個應用程式中都顯示正確。QCAD Community 在 14 份副本中新增了空白頁籤，包含上述 12 份；在它儲存的 18 份副本中，有 17 份新增了未使用的線型。"
+    "rev:qcad:method[11][0]": {
+      "h": "291f9a0c0b19",
+      "t": "QCAD Community 在它儲存的 18 份副本中有 14 份加上了空白圖頁分頁，在 17 份中加上未使用的線型。兩款應用程式中看起來都正確的 12 張圖面全都帶有這兩項變更。"
     },
-    "rev:qcad:method[10][0]": {
+    "rev:qcad:method[12][0]": {
       "h": "2897d3d2e509",
       "t": "AutoCAD 是其自有格式的參考標準，因此我們沒有另外測試。整體評分中，AutoCAD 以滿分計算。"
     },
-    "rev:qcad:method[11][0]": {
+    "rev:qcad:method[13][0]": {
       "h": "d39937f04d71",
       "t": "功能評分將 QCAD Community 與 AutoCAD 的專業工具比較，並讓每個項目占相同比重。有五個項目各得半分，因為 QCAD 將這些功能列在 Professional 版中：DWG 檔案、沿路徑複製、尺寸樣式、圖紙視埠和連結圖面。"
-    },
-    "rev:qcad:method[12][0]": {
-      "h": "86e538899a2d",
-      "t": "Community 版不包含這些功能。此評分不代表 QCAD Community 處理簡單 2D 圖面的能力。"
-    },
-    "rev:qcad:method[13][0]": {
-      "h": "87882379c172",
-      "t": "引用中提到 QCAD 的使用者沒有說明自己使用哪個版本。最後更新於 2026 年 12 月。"
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -217,8 +217,8 @@
       "t": "免費版本沒有匯入器"
     },
     "rev:qcad:compat.table.row[0].c[1]": {
-      "h": "df6c81e4c093",
-      "t": "請對方提供 DXF 副本。Community 版無法開啟任何 R14 DWG，即使再試一次也不行。QCAD 將 DWG 支援列在 Professional 版中。"
+      "h": "82f060a1affe",
+      "t": "即使是較舊的圖面也請索取 DXF。我們的 R14 檔案無法在 Community 中開啟，而且 QCAD 將 DWG 支援列在 Professional 之下。"
     },
     "rev:qcad:compat.table.row[1].c[0]": {
       "h": "f53197346051",
@@ -233,8 +233,8 @@
       "t": "0/20 份完全相同的副本"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "7b899d057431",
-      "t": "QCAD 開啟了 20 份公開圖面中的 18 份，另外兩份是 DWG。在其中 12 份圖面中，兩款應用程式顯示的圖面內容都正確。**AutoCAD 無法開啟 QCAD 儲存的一份複本**。QCAD 在 14 份複本中加入空白頁籤，並在 17 份中加入未使用的線型。"
+      "h": "5344ee452a3d",
+      "t": "**請確認收件人能開啟檔案。** AutoCAD 無法開啟一份副本，而且即使是看起來正確的圖面，也多了空白圖頁分頁和未使用的線型。"
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
@@ -345,8 +345,8 @@
       "t": "拉伸零件時，尺寸標註會跟著移動嗎？"
     },
     "rev:qcad:qa[2][1]": {
-      "h": "8491725bb478",
-      "t": "**拉伸零件時，請選取尺寸標註的點。**將這些點納入選取範圍後，兩個測量值都會更新。我們沒有確認它們是否會自行跟著編輯移動。"
+      "h": "d323b1b5e231",
+      "t": "**拉伸零件時請連尺寸點一起包含。** 我們零件上的兩個測量值都這樣更新了，但我們沒有檢查它們是否會自行跟隨編輯。"
     },
     "rev:qcad:qa[2][2]": {
       "h": "2deb46f0973a",
@@ -369,8 +369,8 @@
       "t": "程式當機後可以復原圖面嗎？"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "5a60b323fe04",
-      "t": "**重新開啟原始圖面，查看是否出現復原提示。**將自動儲存設為一分鐘後，我們強制關閉 QCAD，成功復原未儲存的插入內容，並另存了一份新檔。"
+      "h": "5a0c8e9160e7",
+      "t": "**重新開啟原始圖面，並留意復原提示。** 將救回的圖面另存為新副本，以保留原始檔。"
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",
@@ -433,8 +433,8 @@
       "t": "QCAD 論壇，2026 年，版本未註明"
     },
     "rev:qcad:note:dwg-files": {
-      "h": "df6c81e4c093",
-      "t": "請對方提供 DXF 檔。Community 無法開啟任何 R14 DWG，即使再試一次也不行。QCAD 將 DWG 支援列為 Professional 功能。"
+      "h": "82f060a1affe",
+      "t": "即使是較舊的圖面也請索取 DXF。我們的 R14 檔案無法在 Community 中開啟，而且 QCAD 將 DWG 支援列在 Professional 之下。"
     },
     "rev:qcad:note:hatches": {
       "h": "601c8478576c",
@@ -493,8 +493,8 @@
       "t": "QCAD Community 可以繪製平行線，但旋轉其中一條線時，不會讓線條維持平行。"
     },
     "rev:qcad:note:sheet-layouts": {
-      "h": "4c49c2f68276",
-      "t": "QCAD 將圖紙視埠列為 Professional 功能。我們填入的兩個紙張空間，重新開啟後都是空白的。"
+      "h": "799c37efadd8",
+      "t": "QCAD 將圖頁視口保留給 Professional。我們已儲存 DXF 中的兩張圖頁都遺失了平面圖圖片。"
     },
     "rev:qcad:note:linked-drawings": {
       "h": "07aa5c9aac14",
@@ -579,6 +579,14 @@
     "rev:qcad:slides[1].credit.text": {
       "h": "70bf126df001",
       "t": "QCAD"
+    },
+    "rev:qcad:method[14][0]": {
+      "h": "86e538899a2d",
+      "t": "Community 版不包含這些功能。此評分不代表 QCAD Community 處理簡單 2D 圖面的能力。"
+    },
+    "rev:qcad:method[15][0]": {
+      "h": "87882379c172",
+      "t": "引用中提到 QCAD 的使用者沒有說明自己使用哪個版本。最後更新於 2026 年 12 月。"
     }
   }
 }

@@ -29,12 +29,12 @@
       "t": "在這兩款應用程式中，**膠片條位於相片下方，滑桿位於右側**。Mac 版仍處於 alpha 階段，所以請為任何無法重拍的內容保留一份第二備份。"
     },
     "rev:lightcraft:result": {
-      "h": "591a5a54cff0",
-      "t": "在 Mac 上，我們的星級評定在重新啟動後仍然保留，並留在匯出的 JPEG 中。"
+      "h": "62ba512381bd",
+      "t": "重新啟動後，星級評分可能會保留在匯出的 JPEG 中（我們的保留了）。"
     },
     "rev:lightcraft:snag": {
-      "h": "b69f3987a657",
-      "t": "我們在那張 JPEG 中找不到 Pick 標記，因此如果要寄送精選清單，請使用星級評分。"
+      "h": "8d114d55e9bf",
+      "t": "「精選」標記可能不會帶入匯出的 JPEG（我們的沒有帶入），因此若要寄出精選清單，請使用星級。"
     },
     "rev:lightcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**請將 RAW 色彩與 Lightroom 比較。** LightCraft 會根據內嵌的 JPEG 估算許多相機的色彩，因此即使滑桿設定相同，呈現的影像也可能不同。"
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "2702f6a212dd",
-      "t": "**請檢查自動遮色片選取的範圍。**選取天空時包含了部分山景，而選取主體時則抓到照片中央一塊柔焦區域。"
+      "h": "0abe113c9024",
+      "t": "**套用自動遮罩前，請先查核它們。** 天空和主體在沒有 AI 模型的情況下，遵循簡單的規則，因此它們可能會溢入背景，或錯過主體（我們的天空遮罩把山一起選進去了）。"
     },
     "rev:lightcraft:v.bad[3]": {
       "h": "17caa44036f0",
@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片格狀檢視中有金魚草、馬特洪峰和海岸燈塔。馬特洪峰放大顯示在一排小圖上方，接著畫面回到格狀檢視。"
     },
     "rev:lightcraft:perf": {
-      "h": "63b2390185d8",
-      "t": "**Lightroom Classic 在交付工作上最省時間。**將整批照片匯出為原尺寸 JPEG，在 Lightroom Classic 約需八秒，在 darktable 約需兩倍時間，在 RawTherapee 則超過一分鐘。\n\n即使套用我們針對匯出當機問題的修正，LightCraft 仍花了約六分半鐘。開發者提供的版本沒有這項修正。\n\n整理照片時，darktable 和 RawTherapee 幾乎立刻顯示照片，不過 RawTherapee 只會開啟資料夾。LightCraft 比 Lightroom Classic 更早顯示第一批完整縮圖，而 darktable 提亮整批照片的速度最快。"
+      "h": "31f6622c87a1",
+      "t": "**Lightroom Classic 匯出完成拍攝的速度最快，darktable 緊隨其後。** RawTherapee 明顯更慢，即使 LightCraft 有其製造商自身發行版缺少的當機修復，它仍可能需要數分鐘。\n\n開啟新資料夾時，darktable 和 RawTherapee 感覺幾乎立即完成，darktable 使一批照片變亮最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "7efc2aa46403",
@@ -129,8 +129,8 @@
       "t": "LightCraft 0.23.0 的開發者確認，在 Adobe 清單中的 1,446 種相機型號裡，有 557 種的檔案受到支援。"
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "dfd8cc4ec574",
-      "t": "我們在 0.23.0 網頁版中檢查了目錄匯入和 RAW 匯出。針對另一批 20 張大型照片，我們嘗試匯出五次：一次在 M4 Mac mini（macOS 27.2）上以可見視窗執行，其餘四次則在背景執行。"
+      "h": "51d7f8fb1e13",
+      "t": "我們在 0.23.0 網頁版中查核了目錄匯入和 RAW 匯出。全部五張最高 42 百萬像素的單張 RAW 照片都以全尺寸匯出，而從 45 至 60 百萬像素的全部四張（來自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV）都當機了，沒有任何訊息。12 和 20 張最高 30 百萬像素照片的批次成功匯出，一批 14 張較小照片的批次兩次都成功。含有 42 百萬像素照片的批次在 8 次嘗試中有 6 次當機。在另一項 20 張大型 RAW 照片的批次測試中，五次嘗試都沒有產生檔案（一次在一台執行 macOS 27.2 的 M4 Mac mini 可見視窗中執行，四次在隱藏狀態下執行）。"
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
@@ -181,24 +181,24 @@
       "t": "完整尺寸，最高 42 MP"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "b0544db24c77",
-      "t": "五張最高 42 百萬像素的照片都能個別以全尺寸匯出。**四張 45 至 60 百萬像素的照片全都讓應用程式無預警當機**。這些照片來自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV。"
+      "h": "787f34ef27d0",
+      "t": "最高 42 百萬像素的單張 RAW 照片以全尺寸匯出。**45 至 60 百萬像素的照片會在沒有警告的情況下讓應用程式當機**，導致沒有匯出的檔案。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
       "t": "包含 42 MP 照片的 8 個批次中，有 6 個當機"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "68d5b80aa111",
-      "t": "照片不超過 30 百萬像素時，12 張和 20 張的批次都能順利匯出。另一批 14 張較小的照片成功匯出兩次，但另一批 20 張大型 RAW 照片在五次嘗試中**都沒有產生任何檔案**。"
+      "h": "52db2d47df4d",
+      "t": "較小的 RAW 批次（最高 30 百萬像素）匯出順利。**含有 42 百萬像素或更大照片的批次會反覆當機，且不產生任何檔案**，因此請先測試一個小批次。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "a66e6bcca978",
       "t": "桌面版支援資訊有記載，但尚未測試"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "aad423be4c75",
-      "t": "桌面應用程式支援這兩種格式，但我們無法在此處提供的版本中選取預設集檔案。如果您的預設集需要個別描述檔，請檢查色彩。"
+      "h": "85c11ac31429",
+      "t": "桌面應用程式有文件記載預設匯入（我們在那裡沒有測試），而此處提供的版本中，預設選取器無法開啟。若某個預設需要獨立的 Adobe 設定檔案，請查核顏色。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -213,8 +213,8 @@
       "t": "LightCraft 會將相似的照片分組並找出模糊照片，但無法偵測閉上的眼睛。請檢查團體照中每個人的臉。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "c6c603655a59",
-      "t": "如果您希望評分能隨 JPEG 一起保存，請使用星級評分。我們的星級評分在匯出後仍保留，但 Pick 標記沒有。"
+      "h": "74321863edf4",
+      "t": "若你希望評分隨 JPEG 一起傳遞，請使用星級。匯出時可能會捨棄「精選」標記（星級保留了下來，「精選」標記被捨棄了）。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "6dbc35e35014",
@@ -249,8 +249,8 @@
       "t": "可以在 LightCraft 中修整照片的局部嗎？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "6f40c79f151a",
-      "t": "**你可以在不讓地面變暗的情況下，把天空變暗。**紅色覆蓋層顯示漸層淡出的位置。\n\n套用自動遮罩前，請先檢查。我們選取湖面上方的天空時，LightCraft 的網頁版把一部分山也包含進去了。\n\nLightroom 可以選取某個人的頭髮或皮膚。在 LightCraft 中，你得手動在這些區域上塗抹，拍攝一整場下來要花不少時間。"
+      "h": "509eb9c3dd8a",
+      "t": "**你可以讓天空變暗，而不讓地面也變暗。** 紅色覆蓋層顯示漸層消失的位置。\n\n套用自動遮罩前，請先查核它們。天空和主體在沒有 AI 模型的情況下，遵循簡單的規則，因此天空遮罩可能會溢入附近的山丘或建築物中（我們的那張把部分山區選了進去）。\n\nLightroom 可以選取一個人的頭髮或皮膚。在 LightCraft 裡，你必須手動在那些區域上塗抹，這在整次拍攝中會花費時間。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -581,24 +581,24 @@
       "t": "未測試"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "631937bede50",
-      "t": "LightCraft 支援大多數 Canon、Nikon、Sony、Fujifilm 和 Panasonic 檔案。在 Mac 版 LightCraft 0.23.0 中，我們成功開啟 Canon RAW 照片。對於壓縮的 Olympus 和 OM System 檔案、Nikon High Efficiency 檔案，以及部分未壓縮的 Nikon 檔案，LightCraft 只會開啟 JPEG 預覽。正式拍攝前，請先確認您的相機是否相容。在 0.23.0 網頁版中，5 張不超過 42 百萬像素的單張照片都能以原尺寸匯出；但在 8 次批次匯出中，有 6 次因包含一張 42 百萬像素照片而當機，4 張 45 到 60 百萬像素照片也都在單張匯出時當機。重新開啟後，我們的編輯內容都還在。"
+      "h": "4a5a376c73db",
+      "t": "LightCraft 支援大多數 Canon、Nikon、Sony、Fujifilm 和 Panasonic 檔案。對於壓縮的 Olympus 和 OM System 檔案、Nikon 高效率檔案，以及某些未壓縮的 Nikon 檔案，LightCraft 只開啟 JPEG 預覽，因此在搬移整次拍攝前，請查核你的相機。在網頁應用程式中，最高 42 百萬像素的單張 RAW 匯出成功，而單張 45 百萬像素以上的檔案，以及含有 42 百萬像素照片的批次，都會反覆當機（編輯在重新開啟後保留了下來）。"
     },
     "rev:lightcraft:note:import-photos": {
       "h": "6ea6b512e215",
       "t": "兩款應用程式都能從檔案夾或記憶卡匯入一場拍攝的照片。LightCraft 也能直接整理原位置的檔案，但我們尚未測試這裡提供的版本。"
     },
     "rev:lightcraft:note:light-and-color": {
-      "h": "22d4f7645af2",
-      "t": "兩款應用程式都能調整曝光、對比、亮部、陰影和飽和度。我們在 Mac 版調整了曝光、亮部、陰影和自然飽和度，也在 LightCraft 0.23.0 網頁版中，逐張提高 9 張 RAW 照片的曝光。"
+      "h": "a813f4e38453",
+      "t": "兩款應用程式都能調整整張照片的曝光、對比、高光、陰影和飽和度。"
     },
     "rev:lightcraft:note:white-balance": {
-      "h": "24928d0346f7",
-      "t": "在 Lightroom 和 LightCraft 中，您可以調整色溫和色調，也可以用滴管選取中性色點。色溫滑桿是在 0.22.0 網頁版中測試的，並非 0.23.0。"
+      "h": "c6fa7e013311",
+      "t": "在 Lightroom 和 LightCraft 中，你可以變更色溫和色調，或用吸管選取一個中性點。"
     },
     "rev:lightcraft:note:hand-drawn-masks": {
-      "h": "2278d6ec0f5d",
-      "t": "Adobe Lightroom 和 LightCraft 都有筆刷、用於天空的線性漸層，以及用於臉部或光線的圓形漸層。我們在兩款 Mac 應用程式和 LightCraft 網頁版中都測試了線性漸層。"
+      "h": "c35e029dccf3",
+      "t": "Adobe Lightroom 和 LightCraft 都有畫筆、用於天空的直線漸層，和用於臉部或光線的圓形漸層。"
     },
     "rev:lightcraft:note:straighten": {
       "h": "57ee3a1355ad",
@@ -609,8 +609,8 @@
       "t": "LightCraft 桌面版可以匯入這些檔案，但無法讀取 Adobe 自家的色彩描述檔。依賴這些檔案前，請先測試幾個。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "d6d2ae043a86",
-      "t": "兩款應用程式都能調整 JPEG 尺寸和畫質。LightCraft 0.23.0 網頁版將 5 張不超過 42 百萬像素的單張 RAW 照片都以原尺寸匯出。包含一張 42 百萬像素照片的批次匯出，8 次中有 6 次當機；4 張 45 到 60 百萬像素照片的單張匯出也全都當機。"
+      "h": "e755797ef1c4",
+      "t": "兩款應用程式都能調整 JPEG 的大小並調整其畫質。LightCraft 的網頁應用程式以全尺寸匯出了最高 42 百萬像素的單張 RAW 照片，但單張 45 百萬像素以上的匯出會當機，含有 42 百萬像素照片的批次也會反覆當機。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -641,8 +641,8 @@
       "t": "LightCraft 會用照片附近的內容填補選取區域，適合去除灰塵和小污點。Lightroom 也能生成新的細節來填補較大的空缺。"
     },
     "rev:lightcraft:note:select-sky-or-subject": {
-      "h": "eed717a9a3b2",
-      "t": "對大多數照片來說，LightCraft 的 Sky 和 Subject 按鈕會依照簡單規則運作，不會使用 AI 模型。在網頁版中處理一張湖景照片時，天空選取範圍也包含了山脈。桌面版也能選取您點選或描述的內容，但您得先自行取得並設定大型 AI 模型。"
+      "h": "be04b07a384b",
+      "t": "對於大多數照片，LightCraft 的「天空」和「主體」按鈕遵循簡單的規則，而不是使用 AI 模型，因此天空遮罩可能會溢入附近的山丘或建築物中（我們的那張把部分山區選了進去）。它的桌面應用程式還能選取你點擊或描述的內容，但你必須先自行取得並設定一個大型 AI 模型。"
     },
     "rev:lightcraft:note:select-parts-of-a-person": {
       "h": "294d1931c6ab",

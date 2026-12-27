@@ -397,8 +397,8 @@
       "t": "für die Arbeit im Terminal mit den Modellen von Google"
     },
     "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code und Codex CLI lagen gleichauf. Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode, bei der Suche lagen alle drei dicht beieinander. Skriptgesteuerte Antworten berücksichtigen nicht die Zeit, die ein KI-Modell zum Nachdenken braucht."
+      "h": "c56e173c146f",
+      "t": "Claude Code und Codex CLI fühlten sich beim Lesen ganzer Projekte gleich schnell an und waren dort beide schneller als OpenCode. Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "0625af1a6a5a",
-      "t": "**Claude Code und Codex CLI lagen gleichauf.** Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode. Bei der Suche lagen alle drei eng beieinander. Bei den skriptgesteuerten Antworten ist die Denkzeit des KI-Modells nicht eingerechnet."
+      "h": "751bf1269150",
+      "t": "**Claude Code und Codex CLI fühlten sich beim Lesen ganzer Projekte gleich schnell an und waren dort beide schneller als OpenCode.** Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus."
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

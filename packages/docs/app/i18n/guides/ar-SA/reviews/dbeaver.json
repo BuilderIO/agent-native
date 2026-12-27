@@ -101,8 +101,8 @@
       "t": "جدول عبّارات افتراضي في DBeaver. يُبقي استعلام على الصفوف التي تحتوي bikes_left فيها على 3 أو أكثر. ويعرض استعلام ثانٍ كل العبّارات مجددًا."
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**كان DataGrip أسرع في التصفّح، وكان DBeaver أسرع في التصدير.** عرض DataGrip نتيجة كبيرة من PostgreSQL قبل DBeaver بنحو 19 ثانية. وأنهى DBeaver تصدير CSV كبيرًا قبل DataGrip بنحو 16 ثانية."
+      "h": "ae0bf58c1424",
+      "t": "**كان DataGrip أسرع للتصفح، وDBeaver للتصدير.** عرض DataGrip نتيجة PostgreSQL كبيرة أبكر. وأنهى DBeaver تصدير CSV الكبير أبكر."
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "تم فتح 10 من أصل 10"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "فتح DBeaver جميع الملفات العشرة في علامات تبويب المحرر. لم نتصل بقاعدة بيانات ولم نشغل استعلامات SQL."
+      "h": "9bc41cac1b4a",
+      "t": "فتح DBeaver الملفات العشرة كلها. لم نتصل بقاعدة بيانات ولم نشغل SQL."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

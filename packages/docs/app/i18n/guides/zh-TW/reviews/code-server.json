@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。移至第 6 行的 plan 函式並摺疊後，第 7 行的函式內容會收起來。展開後第 7 行重新顯示，接著游標返回第 1 行。"
     },
     "rev:code-server:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code 在大型檔案中最快完成「全部取代」。**排序超過一百萬行時，Zed 快了好幾秒，在同時編輯時也領先。Agent-Native 內的 VS Code (OSS) 三項都花最久時間。"
+      "h": "9a4eb835f530",
+      "t": "**在大型檔案上，VS Code 全文取代文字最快。Zed 排序和同時編輯多處最快。** Agent-Native 內的 VS Code（OSS）在三項工作中都是最慢的。"
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -133,8 +133,8 @@
       "t": "**您的專案檔案可以照常使用，**但有些擴充功能可能會缺少。"
     },
     "rev:code-server:compat.table.caption": {
-      "h": "97d6ebf2e1ad",
-      "t": "我們計算了 Open VSX 中的項目數量，沒有測試這些擴充功能能否在 Agent-Native 版本中運作。"
+      "h": "9445172249ec",
+      "t": "在 Open VSX 上列出並不代表擴充功能在這裡能運作；我們沒有測試它們。"
     },
     "rev:code-server:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "列出 50 款中的 36 款"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "569826c28793",
-      "t": "我們檢查的 VS Code 安裝量最高的 50 個擴充功能中，Open VSX 列出了 36 個（包括 GitLens、Prettier 和 ESLint）。**Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 都沒有列出。**"
+      "h": "a8aaef35b207",
+      "t": "**最常安裝的 50 個 VS Code 擴充功能中，只有 36 個列在 Open VSX 中。** Pylance、Live Share、Remote SSH、Dev Containers 和 Microsoft C#/C++ 都缺席，因此切換前請在那裡查核你自己的擴充功能。"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

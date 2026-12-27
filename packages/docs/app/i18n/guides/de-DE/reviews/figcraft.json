@@ -117,8 +117,8 @@
       "t": "Ein Rechteck in FigCraft wechselt von scharfen zu abgerundeten Ecken und wieder zurück, während sich der Eckenradius ändert."
     },
     "rev:figcraft:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft war bei allen drei Aufgaben am schnellsten.** Das Öffnen des Designs dauerte in FigCraft 1.6 Sekunden, in Agent-Native Design 8.6 Sekunden und in OpenPencil 12.7 Sekunden.\n\nDas Kopieren von 70 Objekten dauerte in FigCraft 0.6 Sekunden, in OpenPencil 4.5 Sekunden und in Agent-Native Design 21.8 Sekunden, das wir selbst entwickeln. Der PNG-Export lag enger beieinander, zwischen 1.3 und 2 Sekunden.\n\nDesign hatte alle 70 Kopien bereits gespeichert, als es mit dem Zeichnen fertig war. Das manuelle Speichern danach dauerte weitere 7.5 Sekunden in FigCraft und 14.2 Sekunden in OpenPencil, einschließlich unserer Auswahl im Speicherfenster."
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft fühlte sich bei einem großen Design deutlich schneller an**, besonders beim Öffnen einer schweren Datei oder beim gleichzeitigen Duplizieren von Dutzenden Objekten. OpenPencil brauchte länger zum Öffnen, und Agent-Native Design (das wir herstellen) pausierte beim Duplizieren am längsten.\n\n**Der Export eines großen PNG fühlte sich in allen drei schnell an**, mit wenig Unterschied zwischen ihnen. Agent-Native Design speichert Änderungen während des Zeichnens, während FigCraft und OpenPencil speichern, wenn Sie es tun."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -205,16 +205,16 @@
       "t": "19 von 21 importiert"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "174627493d7b",
-      "t": "Alle sechs Designs, die wir beim Öffnen vergleichen konnten, sahen anders aus. Die anderen 13 Importe konnten wir nicht beurteilen, und **zwei weitere Dateien ließen FigCraft beim Import abstürzen**."
+      "h": "72671867afa3",
+      "t": "**Komplexe Figma-Dateien können FigCraft beim Import zum Absturz bringen** (zwei von 21 taten es), und die Importe, die wir vergleichen konnten, sahen beim Öffnen alle anders aus."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
-      "h": "896d8da2bd0d",
-      "t": "5 von 19 entsprachen bis auf unsere Änderung dem Original"
+      "h": "f3c9df0c9897",
+      "t": "5 von 19 stimmten abgesehen von der Änderung überein"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "Unsere Überschrift blieb bearbeitbar und wurde in allen 19 Kopien genau so angezeigt, wie wir sie geschrieben hatten. Beim Export **fehlen Kommentare, Entwicklernotizen, Maße und Musterfüllungen**."
+      "h": "5c94c20dc9fd",
+      "t": "Bearbeiteter Text blieb in jeder Kopie intakt und bearbeitbar, obwohl sich die meisten Layouts visuell verschoben. Der Export **lässt Kommentare, Entwicklerhinweise, Maße und Musterfüllungen aus**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -269,8 +269,8 @@
       "t": "Können Sie eine Schaltfläche überall aktualisieren, wo sie vorkommt?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "0f8eb3d5825d",
-      "t": "**Ändern Sie eine Schaltfläche, werden ihre verknüpften Kopien in der gesamten Datei aktualisiert.** Wir haben die Hauptschaltfläche von Weiß auf Orange geändert, und alle vier Produktkarten übernahmen die neue Farbe."
+      "h": "656ca2019b4e",
+      "t": "**Ändern Sie einen Button, und seine verknüpften Kopien aktualisieren sich in der ganzen Datei.** Wenn Sie die Haupt-Schaltfläche unten von Weiß auf Orange ändern, aktualisieren sich alle vier Produktkarten auf einmal."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "661f6548211e",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Wir haben das auf einer in FigCraft erstellten Seite ausprobiert. Wenn du ein Layout aus Figma übernimmst, prüfe es in jeder Breite, die du verwenden möchtest."
+      "h": "90f0c2a7295d",
+      "t": "Wir haben den Umbruch in einem aus Figma importierten Layout nicht getestet. Prüfen Sie importierte Seiten daher bei jeder Breite, die Sie verwenden möchten."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

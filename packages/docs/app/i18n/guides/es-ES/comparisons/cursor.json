@@ -861,12 +861,12 @@
       "t": "Aún sin probar"
     },
     "cmp:cursor:speed[Zed]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) y Zed obtuvieron sus calificaciones de velocidad en nuestra prueba con VS Code. Cursor no participó en esa prueba."
+      "h": "97b21173b8e6",
+      "t": "Las notas de velocidad de VS Code (OSS) y Zed proceden de nuestra prueba con archivos grandes frente a VS Code. Cursor no se cronometró allí."
     },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "9b7b145d06a4",
-      "t": "VS Code (OSS) y Zed obtuvieron sus calificaciones de velocidad en nuestra prueba con VS Code. Cursor no participó en esa prueba."
+      "h": "97b21173b8e6",
+      "t": "Las notas de velocidad de VS Code (OSS) y Zed proceden de nuestra prueba con archivos grandes frente a VS Code. Cursor no se cronometró allí."
     }
   }
 }

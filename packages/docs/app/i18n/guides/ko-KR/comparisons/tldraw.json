@@ -137,8 +137,8 @@
       "t": "Excalidraw에서 선택한 둥근 상자 둘. 파란 획 표본 클릭으로 둘 다 윤곽이 파랗게 되고 검정 클릭으로 돌아갑니다."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
-      "h": "5c243b90f27d",
-      "t": "**화살표를 다시 연결하지 않고 순서도를 재배열할 수 있습니다.** 순서도에서 가운데 상자를 옮기자 화살표 둘 다 붙어 남았습니다."
+      "h": "f05d36298e70",
+      "t": "**화살표를 다시 연결하지 않고 흐름도를 재배열할 수 있습니다.** 상자를 새 위치로 끌면 연결된 화살표가 따라옵니다."
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
       "h": "0dba0d971e21",
@@ -157,8 +157,8 @@
       "t": "**레이블의 서식 옵션은 더 적습니다.** tldraw에서는 레이블 안에 굵은 글씨, 목록, 링크를 넣을 수 있지만 Excalidraw에서는 단어 하나만 굵게 표시할 수 없습니다."
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
-      "h": "81a02870916b",
-      "t": "**기존 보드는 tldraw에서 계속 편집하세요.** 보드를 Excalidraw에 붙여 넣자 상자와 화살표를 잃었습니다."
+      "h": "2973a36b12ab",
+      "t": "**기존 보드는 tldraw에서 계속 편집하세요.** tldraw 보드를 Excalidraw에 붙여 넣으면 상자와 화살표가 사라지고 일반 텍스트만 남습니다."
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
       "h": "17507e468d6e",
@@ -349,16 +349,16 @@
       "t": "도형 사라짐"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "6cd521271077",
-      "t": "tldraw에서 붙여 넣은 보드 20개가 모두 **일반 텍스트로만 가져와졌습니다**. Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
+      "h": "7fde2178a9a5",
+      "t": "tldraw 보드를 붙여 넣으면 **일반 텍스트만 넘어옵니다**(붙여 넣은 보드 20개 중 도형을 유지한 것은 없었습니다). Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "tldraw 파일을 열 수 없음"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "dd38f26627b9",
-      "t": "AFFiNE의 가져오기 메뉴에는 **tldraw가 없고**, .tldr 파일을 Markdown 가져오기로 불러오려 해도 문서가 생성되지 않았습니다."
+      "h": "fa896e54f4c8",
+      "t": "AFFiNE의 가져오기 메뉴에는 **tldraw가 없습니다**. .tldr 파일을 가져와도 문서가 만들어지지 않습니다."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -369,8 +369,8 @@
       "t": "tldraw 대안 비교"
     },
     "orig:tldraw:perf.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw와 Excalidraw 모두 빠르게 느껴졌습니다.** 어느 작업도 3분의 1초를 넘게 걸리지 않았습니다. 삭제된 그림 560개를 복원하는 데 tldraw는 0.31초, Excalidraw는 0.08초가 걸렸습니다. 이 차이만으로 tldraw는 등급이 한 단계 뒤처졌습니다. AFFiNE는 그림을 복원하는 데 3.5초, 이동하는 데 7초, 그룹으로 묶는 데 12.1초가 걸렸습니다."
+      "h": "e82f50511ed2",
+      "t": "**tldraw와 Excalidraw 모두 즉각적으로 느껴졌으며** 모든 작업을 1/3초 이하에 마쳤지만, Excalidraw의 빠른 실행 취소 덕분에 등급이 한 단계 앞섰습니다. AFFiNE는 같은 보드에서 눈에 띄게 뒤처졌고 편집당 몇 초가 걸렸습니다."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -593,8 +593,8 @@
       "t": "3회 라운드 중앙값 · 2026년 12월 26일"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw와 Excalidraw 모두 빠르게 느껴졌습니다.** 어느 작업도 3분의 1초를 넘게 걸리지 않았습니다. 삭제된 그림 560개를 복원하는 데 tldraw는 0.31초, Excalidraw는 0.08초가 걸렸습니다. 이 차이만으로 tldraw는 등급이 한 단계 뒤처졌습니다. AFFiNE는 그림을 복원하는 데 3.5초, 이동하는 데 7초, 그룹으로 묶는 데 12.1초가 걸렸습니다."
+      "h": "e82f50511ed2",
+      "t": "**tldraw와 Excalidraw 모두 즉각적으로 느껴졌으며** 모든 작업을 1/3초 이하에 마쳤지만, Excalidraw의 빠른 실행 취소 덕분에 등급이 한 단계 앞섰습니다. AFFiNE는 같은 보드에서 눈에 띄게 뒤처졌고 편집당 몇 초가 걸렸습니다."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

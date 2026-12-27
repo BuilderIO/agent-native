@@ -101,8 +101,8 @@
       "t": "DBeaver 中的虛構渡輪資料表。第一個查詢只保留 bikes_left 欄位值為 3 或以上的資料列。第二個查詢則顯示所有渡輪。"
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**瀏覽資料時 DataGrip 較快，匯出時 DBeaver 較快。**DataGrip 顯示大型 PostgreSQL 查詢結果的速度快了約 19 秒。DBeaver 匯出大型 CSV 的速度快了約 16 秒。"
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip 瀏覽較快，DBeaver 匯出較快。** DataGrip 較早顯示出一份大型 PostgreSQL 結果。DBeaver 較早完成了大型 CSV 匯出。"
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10 個檔案全數開啟"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaver 在編輯器分頁中開啟了全部 10 個檔案。我們並未連線至資料庫或執行這些 SQL。"
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver 開啟了全部十個檔案。我們沒有連線到資料庫，也沒有執行 SQL。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

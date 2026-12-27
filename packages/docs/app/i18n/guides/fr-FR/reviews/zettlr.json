@@ -69,8 +69,8 @@
       "t": "**Des chapitres séparés deviennent un seul document.** Regroupez-les dans un projet, choisissez leur ordre et enregistrez-les tous dans un seul fichier."
     },
     "rev:zettlr:v.good[2]": {
-      "h": "9f9c087c3f99",
-      "t": "**Nos modifications de titres n’ont pas touché au reste du texte.** Sous Linux, les fichiers enregistrés ont conservé chaque mot, même si leur apparence à l’écran avait changé."
+      "h": "0820c2a56fd7",
+      "t": "**Nos modifications de titres ont laissé le reste du texte intact.** Les fichiers enregistrés ont conservé chaque mot, même lorsqu'ils semblaient différents à l'écran (testé sous Linux)."
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -249,8 +249,8 @@
       "t": "Zettlr peut-il réunir des chapitres dans un seul document ?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "a98f9e1b7bbd",
-      "t": "**Des chapitres dans des fichiers séparés deviennent un seul livre.** Choisissez les fichiers et leur ordre dans un projet.\n\nVous pouvez exclure les notes et les brouillons antérieurs, même s’ils se trouvent dans le même dossier. Si vous renommez un chapitre ou en ajoutez un, mettez la liste à jour vous-même.\n\nNous avons examiné la fenêtre d’export sur un Mac, mais nous n’avons pas exporté de livre terminé. Les utilisateurs de Typora ont demandé un moyen de combiner des fichiers, et leur demande est toujours en attente."
+      "h": "5afecb1bb77f",
+      "t": "**Les chapitres dans des fichiers séparés deviennent un livre.** Choisissez les fichiers et leur ordre dans un projet.\n\nVous pouvez laisser de côté notes et brouillons antérieurs même s'ils sont dans le même dossier. Si vous renommez un chapitre ou en ajoutez un, mettez la liste à jour vous-même.\n\nNous n'en avons pas exporté de livre terminé, essayez donc un chapitre dans la fenêtre d'export avant de vous y fier. Les utilisateurs de Typora ont demandé un moyen de combiner des fichiers, et la demande est toujours ouverte."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -265,8 +265,8 @@
       "t": "Que dois-je configurer avant de commencer un long brouillon ?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "f5838b2125a9",
-      "t": "**Activez d’abord l’enregistrement automatique.** Il est désactivé par défaut et, deux fois sous Linux, nous avons perdu une nouvelle phrase en forçant la fermeture de Zettlr.\n\nIl n’a jamais planté de lui-même pendant notre test sous Linux. Un utilisateur Mac a signalé neuf plantages avec les versions 4.7 et 4.8, dont certains moins de 15 minutes après l’ouverture de l’application.\n\nLes deux derniers, en octobre 2026, sont survenus pendant la rédaction d’un chapitre contenant environ 300 images. Le signalement est toujours ouvert.\n\n**Essayez un chapitre dans le format que vous allez envoyer.** Une page web, un document Word ou un PDF simple ne nécessite aucun logiciel supplémentaire.\n\nPour obtenir un PDF mis en page comme un article imprimé, vous aurez généralement besoin d’un programme gratuit appelé LaTeX."
+      "h": "311a1c02edcc",
+      "t": "**Activez d'abord l'enregistrement automatique.** Il est désactivé au départ, et sous Linux, nous avons perdu deux fois une phrase nouvellement écrite en forçant la fermeture de Zettlr.\n\nIl n'a pas planté de lui-même pendant nos tests. Un utilisateur sur Mac a signalé neuf plantages dans les versions 4.7 et 4.8, dont certains dans les 15 minutes suivant l'ouverture de l'application.\n\nLes deux derniers, en octobre 2026, sont survenus pendant l'écriture d'un chapitre comportant environ 300 images. Ce signalement est toujours ouvert.\n\n**Essayez un chapitre dans le format que vous allez soumettre.** Une page web, un document Word ou un PDF simple ne nécessite aucun logiciel supplémentaire.\n\nPour un PDF mis en page comme un article imprimé, il vous faudra généralement un programme gratuit appelé LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",

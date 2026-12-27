@@ -125,12 +125,12 @@
       "t": "Open WebUI est une application de discussion que vous exécutez vous-même, avec un modèle sur votre ordinateur ou un modèle que vous payez un fournisseur pour exécuter."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Une discussion dans Open WebUI avec une question sur Python et une réponse avec deux blocs de code, et des discussions antérieures listées à gauche"
+      "h": "12c057196ac9",
+      "t": "Une discussion Open WebUI issue de notre test hors ligne, avec une image du télescope James Webb jointe au-dessus de l’invite et la réponse étiquetée galerie du modèle en dessous"
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "Un exemple de réponse que nous avons écrite."
+      "h": "cb33b7966cd3",
+      "t": "Notre test (Open WebUI 0.14.3, hors ligne) : une image de télescope jointe au-dessus de l’invite, avec une réponse étiquetée galerie."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**Les projets gardent les fichiers ensemble.** Jan vous permet de téléverser des documents dans un projet une fois, chaque discussion peut donc poser des questions sur les mêmes fichiers."
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**La recherche web peut mettre le modèle de démarrage à court de place.** Avec la recherche activée, le propre modèle de Jan est tombé à court de place les deux fois sur un Mac de 16 GB et n’a jamais répondu ; avec la recherche désactivée, la même question a fonctionné."
+      "h": "ddbd94ddcb09",
+      "t": "**La recherche web peut épuiser l’espace du modèle de démarrage.** Sur un Mac de 16 GB, activer la recherche web a empêché le modèle de démarrage de Jan de répondre du tout, alors désactivez la recherche si les réponses échouent."
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**Le modèle de démarrage se trompe sur les faits.** Avec la recherche désactivée, un plan de trois jours pour Lisbonne incluait la gare São Bento, qui se trouve à Porto."
+      "h": "2c9fdba6da22",
+      "t": "**Le modèle de démarrage se trompe sur les faits.** Sans recherche web, il a placé la gare São Bento de Porto dans un itinéraire à Lisbonne."
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "Pour importer des conversations ChatGPT dans Gemini, vous devez avoir un compte Google personnel et avoir au moins 18 ans. **L’importation n’est actuellement pas disponible dans l’EEE, en Suisse ni au Royaume-Uni**. Pour les nouvelles discussions, joignez les fichiers séparément."
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Image Open WebUI : un exemple de réponse que nous avons écrite."
+      "h": "108b1ede46fb",
+      "t": "Image Open WebUI : notre test hors ligne de la version 0.14.3 ; l’image jointe est celle des Cosmic Cliffs de la NASA (NASA, ESA, CSA et STScI)."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",

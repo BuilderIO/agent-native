@@ -153,8 +153,8 @@
       "t": "12 sur 19 semblaient corrects dans les deux applications"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "d5fdd31d9c28",
-      "t": "Les 19 ont tous conservé la modification et 18 semblaient corrects au retour dans PowerPoint. La note compte aussi l’apparence des mêmes cinq diapositives par deck dans l’éditeur web de DeckCraft."
+      "h": "21dafe30a82f",
+      "t": "Chaque fichier a conservé votre modification, et 18 sur 19 semblaient corrects une fois rouverts dans PowerPoint. Certaines diapositives peuvent sembler différentes dans DeckCraft lui-même, alors vérifiez les deux avant d'envoyer."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "c0a3d0212a5c",

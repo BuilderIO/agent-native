@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) で開いた TypeScript ファイル。6 行目の plan 関数に移動して折りたたむと、7 行目の関数本体が非表示になります。展開すると 7 行目が再び表示され、その後カーソルが 1 行目に戻ります。"
     },
     "rev:code-server:perf": {
-      "h": "32cbd392755e",
-      "t": "**大きなファイルでは、VS Code が「すべて置換」を最初に完了しました。** 100万行を超えるファイルの並べ替えでは Zed のほうが数秒早く、同時編集でも先行しました。Agent-Native 内の VS Code (OSS) は、3つの作業すべてで最も時間がかかりました。"
+      "h": "9a4eb835f530",
+      "t": "**大きなファイルでは、テキストを一括置換するのが VS Code が最速でした。並べ替えと複数箇所の一括編集は Zed が最速でした。** Agent-Native 内の VS Code (OSS) は 3 つの作業すべてで最も遅かったです。"
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -133,8 +133,8 @@
       "t": "**プロジェクトファイルはそのまま使えますが、** 一部の拡張機能がない場合があります。"
     },
     "rev:code-server:compat.table.caption": {
-      "h": "97d6ebf2e1ad",
-      "t": "Open VSX の掲載数を数えました。Agent-Native 版で拡張機能が動くかどうかはテストしていません。"
+      "h": "9445172249ec",
+      "t": "Open VSX に掲載されていることは拡張機能がここで動作することを意味せず、当社はそれらをテストしていません。"
     },
     "rev:code-server:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "50 個中 36 個が掲載"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "569826c28793",
-      "t": "確認した、インストール数が多い VS Code 拡張機能50個のうち、36個が Open VSX にありました（GitLens、Prettier、ESLint など）。**Pylance、Live Share、Remote SSH、Dev Containers、Microsoft C#/C++ はありませんでした。**"
+      "h": "a8aaef35b207",
+      "t": "**最もインストールされている VS Code 拡張機能 50 件中、Open VSX に掲載されているのは 36 件のみです。** Pylance、Live Share、Remote SSH、Dev Containers、Microsoft C#/C++ が不足しています。そのため切り替える前に、ご自身の拡張機能がそこにあるか確認してください。"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",

@@ -81,8 +81,8 @@
       "t": "**Prüfen Sie das Design in Figma, bevor Sie es freigeben.** Dateien, die in OpenPencil anders aussahen, sahen in Figma oft wieder richtig aus."
     },
     "rev:openpencil:v.bad[2]": {
-      "h": "d64ee0e8e0ae",
-      "t": "**Bilder können verschwinden oder ihre Farbe verlieren.** In einem Design sahen wir zwei graue Kästen und ein fehlendes Figma-Logo. In einem anderen waren fünf Radfahrer schwarze Silhouetten, während FigCraft farbige Trikots zeigte."
+      "h": "fc3eb113b37c",
+      "t": "**Bilder können verschwinden oder Farbe verlieren.** Importierte Bilder können zu grauen Kästen werden, eingebettete Logos verlieren oder zu schwarzen Silhouetten abflachen."
     },
     "rev:openpencil:v.bad[3]": {
       "h": "643f6375dcd1",
@@ -97,8 +97,8 @@
       "t": "Eine fiktive Weekend-Fährkarte in OpenPencil. Wenn man das orangefarbene Boarding-Badge auswählt und auf das Plus neben Fill klickt, wird eine graue Füllung hinzugefügt, die das Orange überdeckt. Rückgängig im Menü Bearbeiten bringt das Orange zurück."
     },
     "rev:openpencil:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft war bei allen drei Aufgaben am schnellsten.** Das Öffnen des Designs dauerte in FigCraft 1.6 Sekunden, in Agent-Native Design 8.6 Sekunden und in OpenPencil 12.7 Sekunden.\n\nDas Kopieren von 70 Objekten dauerte in FigCraft 0.6 Sekunden, in OpenPencil 4.5 Sekunden und in Agent-Native Design 21.8 Sekunden, das wir selbst entwickeln. Der PNG-Export lag enger beieinander, zwischen 1.3 und 2 Sekunden.\n\nDesign hatte alle 70 Kopien bereits gespeichert, als es mit dem Zeichnen fertig war. Das manuelle Speichern danach dauerte weitere 7.5 Sekunden in FigCraft und 14.2 Sekunden in OpenPencil, einschließlich unserer Auswahl im Speicherfenster."
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft fühlte sich bei einem großen Design deutlich schneller an**, besonders beim Öffnen einer schweren Datei oder beim gleichzeitigen Duplizieren von Dutzenden Objekten. OpenPencil brauchte länger zum Öffnen, und Agent-Native Design (das wir herstellen) pausierte beim Duplizieren am längsten.\n\n**Der Export eines großen PNG fühlte sich in allen drei schnell an**, mit wenig Unterschied zwischen ihnen. Agent-Native Design speichert Änderungen während des Zeichnens, während FigCraft und OpenPencil speichern, wenn Sie es tun."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -113,8 +113,8 @@
       "t": "Figma öffnete alle 20 Kopien ohne Reparatur und behielt jede bearbeitete Überschrift exakt, an Ort und Stelle und editierbar bei. Abgesehen von dieser Änderung stimmten 19 der 20 Ansichten in Figma mit dem Original überein."
     },
     "rev:openpencil:method[3][0]": {
-      "h": "09f8fef44808",
-      "t": "Alle 11 Designs, die wir beim Öffnen in OpenPencil beurteilen konnten, sahen anders aus. Diese und die Zeitüberschreitung zählen daher als Fehlschläge. Die übrigen neun haben wir ausgeschlossen, weil wir nicht prüfen konnten, wie sie beim ersten Öffnen in OpenPencil aussahen."
+      "h": "fc6524979a76",
+      "t": "Alle 11 Designs, die wir beim Öffnen in OpenPencil beurteilen konnten, sahen anders aus. Diese und das Zeitlimit zählen daher als Fehler. Zum Beispiel zeigte ein Design zwei graue Kästen und ein fehlendes Figma-Logo, und ein anderes verwandelte fünf farbige Radfahrer in schwarze Silhouetten. Die anderen neun schlossen wir aus, weil wir nicht prüfen konnten, wie sie ursprünglich in OpenPencil aussahen."
     },
     "rev:openpencil:method[4][0]": {
       "h": "002e364471a3",
@@ -189,8 +189,8 @@
       "t": "19 von 20 stimmten in Figma überein"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "8f286b965fc4",
-      "t": "Figma öffnete alle 20 Kopien aus der Mac-App, und **19 stimmten bis auf unsere Bearbeitung überein**. Alle 11 Designs, die wir beim Öffnen beurteilen konnten, sahen in OpenPencil anders aus, und ein weiteres Design lief in der Linux-App in ein Timeout."
+      "h": "c2e47da98fd2",
+      "t": "Figma öffnete alle 20 Kopien sauber erneut, und **19 stimmten abgesehen von der Änderung überein**. Dateien sehen in OpenPencil selbst oft anders aus, und ein großes Design kann unter Linux in ein Zeitlimit laufen."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "Kann man Text in einer Figma-Datei ändern?"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "c8f12ccc67ee",
-      "t": "**OpenPencil eignet sich gut für schnelle Textänderungen.** Als wir die Kopien in Figma öffneten, konnten wir weiterhin jede geänderte Überschrift bearbeiten."
+      "h": "f4ac1bb4b1d8",
+      "t": "**OpenPencil eignet sich gut für schnelle Wortänderungen.** Textänderungen bleiben bearbeitbar, wenn die Datei zu Figma zurückkehrt."
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4b6ad681cc43",
-      "t": "Prüfen Sie das fertige Layout in Figma, da Dateien in OpenPencil anders aussehen können. In diesem IT-Wallet-Design meldete OpenPencil fünf fehlende oder ersetzte Schriftarten, genug, um Zeilenumbrüche zu verändern."
+      "h": "4d1493af8f17",
+      "t": "Prüfen Sie das endgültige Layout in Figma, denn Dateien können in OpenPencil anders aussehen. Fehlende oder ersetzte Schriften (fünf in der Abbildung unten) können Zeilenumbrüche verschieben."
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -281,8 +281,8 @@
       "t": "**Figma beschriftet den Abstand zwischen Elementen und den Innenabstand.** OpenPencil verwendet für beides Symbole. Während der Eingewöhnung kann Sie das ausbremsen."
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "70d960d28e9b",
-      "t": "Beide Abbildungen zeigen einen Abstand von null. Wir haben nicht geprüft, ob eine Änderung dieser Werte zum gleichen Layout führt."
+      "h": "3908ac710daf",
+      "t": "Wir haben nicht geprüft, ob das Ändern von Abständen in beiden Apps dasselbe Layout ergibt."
     },
     "rev:openpencil:story:spacing.b[2].img[0].alt": {
       "h": "8b1c8c6a051e",
@@ -313,12 +313,12 @@
       "t": "Welche Typografie-Einstellungen kann ein Entwickler ablesen?"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
-      "h": "29587cba43a4",
-      "t": "**Entwickler können die Typografie-Einstellungen in beiden Apps ablesen.** Beide zeigen dieselbe 40 Pixel große Überschrift, eine Zeilenhöhe von 48 Pixeln und Dunkelgrau."
+      "h": "30129f12b941",
+      "t": "**Ein Entwickler kann dieselbe Schriftgröße, Zeilenhöhe und Farbe in beiden Apps prüfen.**"
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "0c86bb622012",
-      "t": "Figma zeigt CSS, wobei hier die letzte Zeile abgeschnitten ist. OpenPencil zeigt Design JSX."
+      "h": "5b26f922b7d1",
+      "t": "Figma zeigt diese Werte als CSS, während OpenPencil Design JSX zeigt."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",

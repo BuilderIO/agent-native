@@ -21,12 +21,12 @@
       "t": "¿Qué le resultará familiar de Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "6b7903f64d6c",
-      "t": "**Tus hábitos básicos de edición te servirán.** El clip de origen y tu edición aparecen uno junto al otro, encima de la línea de tiempo, como en Premiere, y las teclas que usas para recortar, como Q y W, son las mismas. Los ajustes de efectos de un clip se abren en una pestaña junto a su origen, como se muestra aquí.\n\n**Encontrarás rápido la toma que buscas.** En la app para Mac, saltar a otro momento de una edición en HD tardó menos de una décima de segundo. No hemos medido cuánto tardan las instalaciones de la edición web Get."
+      "h": "f0f86ebe0451",
+      "t": "**Tus hábitos básicos de montaje se trasladan.** El clip fuente y tu edición aparecen uno junto al otro encima de la línea de tiempo, como en Premiere, y las teclas que usas para recortar, como Q y W, son las mismas. Los ajustes de efectos de un clip se abren en una pestaña junto a su origen, como se muestra aquí.\n\n**No esperarás mucho para encontrar una toma.** En la app para Mac apenas esperas la imagen mientras saltas por una edición HD. No hemos cronometrado la edición web que instala Get."
     },
     "rev:filmcraft:result": {
-      "h": "81ee074ff09e",
-      "t": "**Reserva tiempo para volver a intentar una exportación en 4K.** FilmCraft se detuvo dos veces mientras trabajábamos con clips en 4K: una al avanzar por la línea de tiempo y otra al final de una exportación, que no dejó ningún archivo. En el segundo intento funcionó, pero no dejes tu única exportación para justo antes de una fecha límite."
+      "h": "e1614bb8b606",
+      "t": "**Deja tiempo para reintentar una exportación 4K.** FilmCraft puede detenerse mientras trabajas con clips 4K, y una de nuestras exportaciones terminó sin dejar ningún archivo. Volver a intentarlo nos funcionó, pero no inicies tu única exportación justo antes de una fecha límite."
     },
     "rev:filmcraft:snag": {
       "h": "b08cdd5f8b4e",
@@ -137,8 +137,8 @@
       "t": "FilmCraft puede importar subtítulos SRT y guardarlos en otro archivo SRT. En la versión web, los archivos MP4 y MOV exportados conservaron tanto los subtítulos como el sonido."
     },
     "rev:filmcraft:method[10][0]": {
-      "h": "2bc9651169f6",
-      "t": "Las dos interrupciones en 4K ocurrieron en la versión web de FilmCraft 0.21.1, en un MacBook M5 Pro con 48 GB de memoria y macOS 27.2. Los ocho avances por la línea de tiempo funcionaron en una sesión nueva, y otra exportación H.264 con la misma configuración se completó correctamente."
+      "h": "9710caa47f5d",
+      "t": "FilmCraft se detuvo dos veces con clips 4K, una mientras saltábamos por la línea de tiempo y otra al final de una exportación H.264 que no dejó ningún archivo. Ambas fueron en la edición web de FilmCraft 0.21.1, en un MacBook Pro M5 con 48 GB de memoria y macOS 27.2. Los ocho saltos por la línea de tiempo funcionaron en una sesión nueva, y otra exportación H.264 con los mismos ajustes tuvo éxito."
     },
     "rev:filmcraft:method[11][0]": {
       "h": "cf5589292236",
@@ -149,32 +149,32 @@
       "t": "Creamos los proyectos de la imagen con la herramienta de línea de comandos de FilmCraft y los abrimos en la aplicación para Mac. Usamos esa herramienta para ampliar y recolocar las imágenes de la aurora."
     },
     "rev:filmcraft:method[13][0]": {
-      "h": "58a3c02b08db",
-      "t": "La herramienta también abrió un cortometraje exportado desde Kdenlive como OpenTimelineIO e interpretó tres transiciones no reconocidas como fundidos. Por separado, la usamos para exportar una edición de FilmCraft como XML de Final Cut Pro 7 y AAF, y volver a abrir ambos archivos."
+      "h": "34a34a344170",
+      "t": "La herramienta también abrió una película corta exportada desde Kdenlive como OpenTimelineIO y trató tres transiciones no reconocidas como fundidos cruzados. El material y la música llegaron bien, faltaban los títulos, y Kdenlive había omitido los ajustes de color del archivo."
     },
     "rev:filmcraft:method[14][0]": {
+      "h": "1a51fc93fe0e",
+      "t": "Por separado, la usamos para exportar una edición de FilmCraft como Final Cut Pro 7 XML y AAF y volver a abrir ambos archivos. El título faltaba en ambos. XML conservó los cortes, las disoluciones, el cambio de velocidad, el zoom, el nivel de música y los ajustes básicos de color, mientras que AAF también perdió el cambio de velocidad, el zoom y los ajustes de color."
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "807321ec529f",
+      "t": "En la app para Mac, saltar a otro momento de una edición HD llevó menos de una décima de segundo."
+    },
+    "rev:filmcraft:method[16][0]": {
       "h": "4e1ccba7d1c6",
       "t": "Abrimos 11 archivos FCPXML publicados en la edición web. Apple indica que se puede exportar en FCPXML de la versión 1.13 a la 1.15, y FilmCraft 0.21.1 admite de la 1.9 a la 1.11."
     },
-    "rev:filmcraft:method[15][0]": {
+    "rev:filmcraft:method[17][0]": {
       "h": "2bdb54667bad",
       "t": "Comprobamos las demás funciones de FilmCraft en sus espacios de trabajo y en su documentación de la versión 0.21.1, incluidos sus límites con los subtítulos, los plugins y los formatos de cámara."
-    },
-    "rev:filmcraft:method[16][0]": {
-      "h": "792422c29820",
-      "t": "En Premiere Pro 27.0.1 probamos subtítulos, archivos SRT, controles de color, fotogramas clave, una máscara en un fotograma y la importación de líneas de tiempo. Comprobamos los demás controles en los menús y la documentación."
-    },
-    "rev:filmcraft:method[17][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la puntuación máxima."
     },
     "rev:filmcraft:compat.heading": {
       "h": "2c3e66bee86d",
       "t": "¿Puedo traer mis proyectos de Premiere Pro?"
     },
     "rev:filmcraft:compat.body": {
-      "h": "7cf3ca97cf05",
-      "t": "**Comprueba dónde empieza cada toma de reemplazo.** El comando From Bin de FilmCraft puede colocar un clip desde el principio en lugar de desde el corte. Match Frame lo coloca correctamente una vez que ajustas la posición.\n\n**Guarda una película de referencia junto al metraje original.** Un título desapareció cuando FilmCraft guardó una edición como Final Cut Pro 7 XML o AAF y volvió a abrirla. XML conservó los cortes, los fundidos, el cambio de velocidad, el zoom, el nivel de la música y los ajustes básicos de color. AAF también perdió el cambio de velocidad, el zoom y los ajustes de color.\n\n**Comprueba los títulos, las transiciones y el color si vienes de Kdenlive.** En la única película que probamos, se conservaron el metraje y la música, pero faltaban los títulos y tres transiciones se convirtieron en fundidos cruzados. Kdenlive ya había omitido los ajustes de color."
+      "h": "c584f9cded63",
+      "t": "**Comprueba dónde empieza cada toma sustituida.** El comando From Bin de FilmCraft puede iniciar un clip desde su principio en lugar de desde tu corte. Match Frame lo hace bien una vez que ajustas la posición.\n\n**Guarda una película de referencia junto al material original.** Los títulos pueden desaparecer cuando FilmCraft guarda una edición como Final Cut Pro 7 XML o AAF. Elige XML si puedes, porque AAF también puede eliminar cambios de velocidad, zooms y color.\n\n**Comprueba los títulos, las transiciones y el color si vienes de Kdenlive.** El material y la música pueden llegar sin sus títulos ni su color, y algunas transiciones pueden convertirse en fundidos cruzados."
     },
     "rev:filmcraft:compat.evidence": {
       "h": "f45c18b9eaf6",
@@ -209,8 +209,8 @@
       "t": "0 de 12 intactas"
     },
     "rev:filmcraft:compat.table.row[1].c[1]": {
-      "h": "decc109f9fcf",
-      "t": "Se abrieron las 12 líneas de tiempo, pero FilmCraft **no pudo vincular el metraje**, así que faltaban todos los planos."
+      "h": "fada77b0a733",
+      "t": "Los cortes llegan, pero **en la nuestra faltaba cada toma**. Planifica sustituirlas a mano."
     },
     "rev:filmcraft:compat.table.row[2].c[0]": {
       "h": "2b4c8c6d38db",
@@ -229,24 +229,24 @@
       "t": "**No es una opción para seguir trabajando en el proyecto.** FilmCraft no puede abrir un proyecto de Premiere y ninguna de las líneas de tiempo que exportamos desde Premiere se abrió correctamente."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "1ef9de0ab292",
-      "t": "Los cortes se importaron, pero los clips seguían sin aparecer incluso después de indicarle a FilmCraft dónde encontrarlos. En este caso, el clip se reproduce a la izquierda, pero el montaje no puede usarlo."
+      "h": "e383a0cdefd4",
+      "t": "Recibes los cortes sin las imágenes, e indicar a FilmCraft dónde encontrar el material no recuperó las nuestras. En este, el clip se reproduce a la izquierda, pero la edición no puede usarlo."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
       "t": "**Puedes reemplazar cada plano a mano.** Puede servir para un vídeo corto, pero es mucho trabajo para uno largo."
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
-      "h": "37df63d84ec9",
-      "t": "**Envía una película terminada, no un proyecto editable.** Al guardar un montaje en FilmCraft en "
+      "h": "0e3d07f0e46c",
+      "t": "**Envía una película terminada, no un proyecto editable.** Los títulos pueden desaparecer cuando FilmCraft guarda una edición en "
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
       "h": "c3758296247b",
       "t": "los formatos que pueden abrir otros editores"
     },
     "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
-      "h": "363f9f3cf1d5",
-      "t": " y volver a abrirlo, había desaparecido un título."
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
       "h": "1488e28a45e0",
@@ -273,8 +273,8 @@
       "t": "¿Puede FilmCraft subtitular una entrevista?"
     },
     "rev:filmcraft:story:captions.body": {
-      "h": "2fe205651f49",
-      "t": "**Sí, pero necesitas proporcionarle el texto.** Escríbelo o importa un archivo SRT, y podrás guardar las correcciones y sus tiempos en uno nuevo.\n\nPremiere Pro puede transcribir la entrevista, lo que ahorra mucho tiempo al escribir si es larga. Aun así, tuvimos que corregir algunas palabras.\n\n**Comprueba los ajustes de subtítulos después de cambiar de formato.** Puede volver a None aunque la vista previa siga mostrando el texto."
+      "h": "6c8d79d27524",
+      "t": "**Sí, pero necesita las palabras de ti.** Escríbelas o importa un archivo SRT, y podrás guardar tus correcciones y su sincronización como uno nuevo.\n\nPremiere Pro puede transcribir la entrevista, lo que ahorra mucho tecleo en una larga. Deja tiempo para corregir algunas palabras.\n\n**Comprueba el ajuste de subtítulos después de cambiar de formato.** Puede restablecerse a None mientras la vista previa sigue mostrando las palabras."
     },
     "rev:filmcraft:story:captions.img[0].alt": {
       "h": "c206ff8cb947",
@@ -631,6 +631,14 @@
     "hl:filmcraft[1].source": {
       "h": "703348293bad",
       "t": "ProVideo Coalition, 2026"
+    },
+    "rev:filmcraft:method[18][0]": {
+      "h": "792422c29820",
+      "t": "En Premiere Pro 27.0.1 probamos subtítulos, archivos SRT, controles de color, fotogramas clave, una máscara en un fotograma y la importación de líneas de tiempo. Comprobamos los demás controles en los menús y la documentación."
+    },
+    "rev:filmcraft:method[19][0]": {
+      "h": "f362275f2191",
+      "t": "Premiere Pro es la referencia de su propio formato, así que no lo probamos por separado. En General, cuenta como la máxima puntuación."
     }
   }
 }

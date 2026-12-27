@@ -613,12 +613,12 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw solo importa sesiones anteriores desde otra instalación de OpenClaw a través de su pasarela en ejecución, así que no pudimos probar el traslado de chats sobre recetas en esta ronda."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 leyó los nombres, las descripciones y las instrucciones de 10 de 10 archivos de skills locales en cada una de tres ejecuciones. Escribimos los archivos nosotros mismos, así que no hay nota. No ejecutamos las skills ni transferimos chats desde Manus."
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "Aún no se puede probar"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "Hermes Agent solo importa sesiones anteriores de Claude Code o Codex, así que no pudimos probar el traslado de chats sobre recetas."
+      "h": "b822b288833b",
+      "t": "Hermes Agent 0.23.5 leyó los nombres, las descripciones y las instrucciones de 10 de 10 archivos de skills locales en cada una de tres ejecuciones. Escribimos los archivos nosotros mismos, así que no hay nota. No ejecutamos las skills ni transferimos chats desde Manus."
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",

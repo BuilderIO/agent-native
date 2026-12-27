@@ -137,8 +137,8 @@
       "t": "Zwei ausgewählte abgerundete Boxen in Excalidraw. Ein Klick auf das blaue Strich-Farbfeld färbt beide Umrisse blau, dann macht ein Klick auf Schwarz sie wieder schwarz."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
-      "h": "5c243b90f27d",
-      "t": "**Sie können ein Flussdiagramm neu anordnen, ohne die Pfeile neu zu verbinden.** Als wir die mittlere Box in einem Flussdiagramm verschoben, blieben beide Pfeile angehängt."
+      "h": "f05d36298e70",
+      "t": "**Sie können ein Flussdiagramm neu anordnen, ohne die Pfeile neu zu verbinden.** Ziehen Sie eine Box an eine neue Stelle, und ihre angehängten Pfeile folgen."
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
       "h": "0dba0d971e21",
@@ -157,8 +157,8 @@
       "t": "**Für Beschriftungen gibt es weniger Formatierungsoptionen.** tldraw unterstützt Fettdruck, Listen und Links innerhalb einer Beschriftung. In Excalidraw lässt sich kein einzelnes Wort fett darstellen."
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
-      "h": "81a02870916b",
-      "t": "**Bearbeiten Sie bestehende Boards in tldraw weiter.** Wir verloren die Boxen und Pfeile, als wir die Boards in Excalidraw einfügten."
+      "h": "2973a36b12ab",
+      "t": "**Bearbeiten Sie bestehende Boards weiter in tldraw.** Ein tldraw-Board in Excalidraw einzufügen lässt die Boxen und Pfeile fallen und hinterlässt nur Klartext."
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
       "h": "17507e468d6e",
@@ -349,16 +349,16 @@
       "t": "Formen verloren"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "6cd521271077",
-      "t": "Alle 20 aus tldraw eingefügten Boards kamen **nur als reiner Text** an. Sie müssen die Kästen und Pfeile in Excalidraw neu zeichnen."
+      "h": "7fde2178a9a5",
+      "t": "Ein tldraw-Board einzufügen **bringt nur Klartext mit** (keines unserer 20 eingefügten Boards behielt Formen). Sie müssen die Boxen und Pfeile in Excalidraw neu zeichnen."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "tldraw-Dateien lassen sich nicht öffnen"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "dd38f26627b9",
-      "t": "Im Import-Menü von AFFiNE **wird tldraw nicht aufgeführt**. Der Versuch, eine .tldr-Datei über den Markdown-Import zu laden, schlug fehl, ohne ein Dokument zu erstellen."
+      "h": "fa896e54f4c8",
+      "t": "Das Importmenü von AFFiNE **führt tldraw nicht auf**, und der Import einer .tldr-Datei erstellt kein Dokument."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -369,8 +369,8 @@
       "t": "Alternativen zu tldraw im Vergleich"
     },
     "orig:tldraw:perf.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw und Excalidraw fühlten sich beide schnell an.** Keine der beiden Apps brauchte für irgendeine Aufgabe mehr als ein Drittel einer Sekunde. Das Wiederherstellen von 560 gelöschten Bildern dauerte in tldraw 0.31 Sekunden und in Excalidraw 0.08 Sekunden. Allein dieser Unterschied brachte tldraw um eine Note nach hinten. AFFiNE brauchte 3.5 Sekunden, um die Bilder wiederherzustellen, 7 Sekunden, um sie zu verschieben, und 12.1 Sekunden, um sie zu gruppieren."
+      "h": "e82f50511ed2",
+      "t": "**tldraw und Excalidraw fühlten sich beide augenblicklich an**, sie erledigten jede Aufgabe in einem Drittel einer Sekunde oder weniger, obwohl Excalidraws schnelleres Undo es eine Note voraus brachte. AFFiNE lag auf demselben Board spürbar dahinter und brauchte mehrere Sekunden pro Bearbeitung."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -593,8 +593,8 @@
       "t": "Median aus drei Durchgängen · 26. Dezember 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw und Excalidraw fühlten sich beide schnell an.** Keine der beiden Apps brauchte für irgendeine Aufgabe mehr als ein Drittel einer Sekunde. Das Wiederherstellen von 560 gelöschten Bildern dauerte in tldraw 0.31 Sekunden und in Excalidraw 0.08 Sekunden. Allein dieser Unterschied brachte tldraw um eine Note nach hinten. AFFiNE brauchte 3.5 Sekunden, um die Bilder wiederherzustellen, 7 Sekunden, um sie zu verschieben, und 12.1 Sekunden, um sie zu gruppieren."
+      "h": "e82f50511ed2",
+      "t": "**tldraw und Excalidraw fühlten sich beide augenblicklich an**, sie erledigten jede Aufgabe in einem Drittel einer Sekunde oder weniger, obwohl Excalidraws schnelleres Undo es eine Note voraus brachte. AFFiNE lag auf demselben Board spürbar dahinter und brauchte mehrere Sekunden pro Bearbeitung."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

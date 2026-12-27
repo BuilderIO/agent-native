@@ -33,8 +33,8 @@
       "t": "Quand la liste de tâches a besoin d’échéances, un tableau vous offre une vue calendrier et un endroit où noter chaque tâche."
     },
     "rev:appflowy:snag": {
-      "h": "6f67e5cb1857",
-      "t": "Si vous avez besoin d’une chronologie ou de formulaires, prévoyez de vous connecter. Nous n’avons pas pu utiliser l’un ou l’autre sans compte, et dans le cloud d’AppFlowy, une chronologie nécessite aussi Pro."
+      "h": "18e6da30c845",
+      "t": "Si vous avez besoin d'une timeline ou de formulaires, prévoyez de vous connecter. Ni l'un ni l'autre n'est utilisable déconnecté, et dans le cloud d'AppFlowy, une timeline nécessite aussi Pro."
     },
     "rev:appflowy:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**Déterminez qui doit avoir accès avant de changer d’outil.** L’offre gratuite de Notion autorise dix invités, tandis que l’offre cloud gratuite d’AppFlowy est réservée à une personne.\n\nLe serveur gratuit distinct d’AppFlowy autorise jusqu’à trois invités, mais il ne fonctionne pas avec les applications de bureau ou mobiles."
     },
     "rev:appflowy:takeaway": {
-      "h": "c50b563ab81d",
-      "t": "**Choisissez AppFlowy si vous travaillez principalement seul et souhaitez garder vos pages, tableaux et calendriers sur votre propre ordinateur.** Vous pouvez commencer hors ligne sans compte.\n\nVérifiez d’abord les dates et les images dans un projet. Sur un Mac réglé sur l’heure du Pacifique (États-Unis), les dates de nos fichiers CSV étaient décalées d’un jour plus tôt, et les pages ont perdu leur mise en forme lors du retour vers Notion.\n\nGardez Notion si votre équipe utilise déjà des bases de données partagées et définit les autorisations page par page."
+      "h": "7d5a07ddfcd9",
+      "t": "**Choisissez AppFlowy si vous travaillez surtout seul et voulez garder vos pages, tableaux et calendriers sur votre propre ordinateur.** Vous pouvez démarrer hors ligne sans compte.\n\nVérifiez d'abord les dates et les images dans un projet, et ouvrez une page exportée dans Notion avant de vous engager.\n\nRestez avec Notion si votre équipe partage déjà des bases de données et définit des permissions page par page."
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
@@ -73,12 +73,12 @@
       "t": "**Vous pouvez enregistrer des pages au format PDF, HTML ou Markdown et des tableaux au format CSV.** Le mod Export Markdown enregistre un dossier de pages à la fois, mais conservez des copies séparées des pièces jointes, des discussions et des bases de données."
     },
     "rev:appflowy:v.bad[0]": {
-      "h": "0d2d1f41a930",
-      "t": "**Testez un petit projet avant de changer d’outil.** Sur un Mac réglé sur l’heure du Pacifique des États-Unis, toutes les dates de nos fichiers CSV importés ont été décalées d’un jour en arrière. Les images stockées à côté des pages Markdown ne se sont pas chargées avant que nous indiquions le chemin d’accès complet de chaque fichier."
+      "h": "82cd004e15c6",
+      "t": "**Essayez un petit projet avant de basculer.** Les dates CSV importées peuvent atterrir un jour trop tôt. Les images stockées à côté des pages Markdown ne se chargeront pas avant que vous donniez le chemin complet de chaque fichier."
     },
     "rev:appflowy:v.bad[1]": {
-      "h": "9406a98e4733",
-      "t": "**Vérifiez la mise en forme si vous revenez à Notion.** Nos modifications ont été conservées, mais les titres, citations et tableaux sont devenus du texte brut avec des marques de mise en forme visibles."
+      "h": "046892cdde00",
+      "t": "**Vérifiez la mise en forme si vous revenez à Notion.** Vos modifications survivent, mais les titres, citations et tableaux deviennent du texte brut avec des marques de mise en forme visibles."
     },
     "rev:appflowy:v.bad[2]": {
       "h": "2aafd90388e2",
@@ -89,8 +89,8 @@
       "t": "**Vous avez besoin d’une deuxième copie de vos contenus importants.** En juin 2026, une personne utilisant Linux a indiqué qu’AppFlowy était « complètement inutilisable » après une mise à jour, et que la réinstallation n’avait rien résolu. Exportez toute page que vous ne pourriez pas remplacer."
     },
     "rev:appflowy:v.bad[4]": {
-      "h": "16cb2514abf2",
-      "t": "**Vous devrez peut-être scinder les pages longues.** AppFlowy a refusé un guide Markdown de 1.4 MB avec le message « This request isn’t valid. » Il a accepté le même guide en trois parties."
+      "h": "c8ad8810a97a",
+      "t": "**Les pages longues peuvent ne pas s'importer du tout.** AppFlowy peut rejeter une longue page Markdown : un guide de 1.4 MB a reçu « This request isn't valid. ». Divisez-le en fichiers plus petits et il s'importera."
     },
     "rev:appflowy:win.alt": {
       "h": "6d5ed1a7534c",
@@ -109,8 +109,8 @@
       "t": "La fenêtre d’import d’AppFlowy avec deux choix, Text & Markdown et CSV"
     },
     "rev:appflowy:perf": {
-      "h": "51f63282ac1b",
-      "t": "**AppFlowy a ouvert une page d’environ 90,000 mots en à peu près un tiers de seconde.** AFFiNE a mis près de six secondes. L’importation puis l’ouverture d’une page de cette longueur ont pris 1.5 seconde dans AppFlowy et 7.4 dans AFFiNE. AFFiNE a été plus rapide pour aller à la fin d’une page, en 0.6 seconde contre 1.3. Nous avons choisi des pages très longues pour que les écarts soient assez importants à mesurer. Notion n’a pas été inclus dans ce test, ces temps ne permettent donc pas de le comparer."
+      "h": "464c390ee8af",
+      "t": "**AppFlowy ouvre une très longue page nettement plus vite qu'AFFiNE**, et son import est aussi plus rapide. AFFiNE saute à la fin d'une longue page plus vite. Notion n'a pas été chronométré ici, cela ne dit donc rien de sa comparaison."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
@@ -141,8 +141,8 @@
       "t": "Peut-on importer ses pages Notion dans AppFlowy ?"
     },
     "rev:appflowy:compat.body": {
-      "h": "37ccad36d2c8",
-      "t": "**Pour en garder une copie locale, exportez les fichiers Markdown et CSV depuis Notion**, décompressez le téléchargement et importez séparément les pages et les tableaux. Lors de notre test, les dates étaient toujours décalées d’un jour en arrière après un nouvel export du tableau. Vérifiez donc les échéances avant de migrer un calendrier en cours."
+      "h": "85c71db23894",
+      "t": "**Pour une copie locale, exportez Markdown et CSV depuis Notion**, décompressez le téléchargement et importez les pages et tableaux séparément. Réexporter le tableau ne corrige pas les dates décalées, vérifiez donc les échéances avant de déplacer un planning actif."
     },
     "rev:appflowy:compat.evidence": {
       "h": "f4d8162b1f86",
@@ -173,24 +173,24 @@
       "t": "S’ouvre ; images manquantes"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "fd252403a4a9",
-      "t": "**Indiquez le chemin d’accès complet de chaque image**. Nos images locales sont restées sur « Loading image… » jusqu’à ce que nous le fassions."
+      "h": "3e6586006212",
+      "t": "**Donnez à chaque image son chemin de fichier complet**. Les images locales restent sur « Loading image… » jusqu'à ce que vous le fassiez."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "Importé ; dates décalées"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "c2d94c5bed41",
-      "t": "Vérifiez les dates limites. Sur un Mac réglé sur l’heure du Pacifique (États-Unis), **le 4 mars est devenu le 3 mars**. Les formules arrivent sous forme de résultats, vous devrez donc les recréer."
+      "h": "a8403c7e08e9",
+      "t": "Vérifiez les échéances. Les dates importées peuvent atterrir un jour trop tôt en heure du Pacifique US : **le 4 mars devient le 3 mars**. Les formules arrivent comme des résultats, vous devrez donc les reconstruire."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
       "t": "0 page sur 12 s’affichait correctement"
     },
     "rev:appflowy:compat.table.row[2].c[1]": {
-      "h": "ac7ae4c7c0e7",
-      "t": "Les 12 pages ont conservé nos modifications, mais Notion affichait ##, > et | à la place des sous-titres, citations et tableaux."
+      "h": "0af92a40316a",
+      "t": "Les 12 pages ont conservé leurs modifications, mais Notion affiche ##, > et | à la place des sous-titres, citations et tableaux."
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
       "h": "53e01425f846",
@@ -205,8 +205,8 @@
       "t": "Mes dates et mes images seront-elles conservées ?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "2ddb61812fa2",
-      "t": "**Vérifiez les échéances par rapport au calendrier d’origine.** Sur un Mac réglé sur l’heure du Pacifique des États-Unis, chaque date CSV importée a été décalée d’un jour plus tôt, et réexporter le tableau n’a pas corrigé le problème.\n\n**Conservez les images d’origine.** AppFlowy ne trouvait pas les fichiers placés à côté de nos pages Markdown tant que nous ne fournissions pas leur chemin complet."
+      "h": "dce56b38e50f",
+      "t": "**Vérifiez les échéances par rapport au calendrier original.** Les dates CSV importées peuvent décaler d'un jour trop tôt, et réexporter ne les corrige pas.\n\n**Gardez les images originales.** AppFlowy ne trouve pas les fichiers stockés à côté des pages Markdown avant que vous fournissiez leurs chemins complets."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",

@@ -101,8 +101,8 @@
       "t": "Brave 中一页虚构的 Harbor 野餐笔记。页面向下滚动，掠过彩色卡片后停顿片刻，再滚回顶部。"
     },
     "rev:brave:perf": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen 绘制一页缩略图的速度是 Chrome 和 Brave 的 3 倍多**。它也最先完成了长篇手册和大型表格。尽管评级不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+      "h": "a56643c261a0",
+      "t": "**Zen 绘制一页缩略图的速度比 Chrome 或 Brave 快得多**，长手册和大表格也是它最先完成。Chrome 和 Brave 在三项任务上都相差无几。"
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

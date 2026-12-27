@@ -329,8 +329,8 @@
       "t": "Puis-je continuer à travailler sur mes sessions Audition ?"
     },
     "alt:audition:compat.body": {
-      "h": "c412be77547d",
-      "t": "**Les modifications de volume apportées à de courts fichiers WAV mono ont été conservées au retour dans Audition avec les deux applications**, même si Audacity a ajouté un léger bruit et que SoundCraft a enregistré les fichiers 16-bit au format 24-bit. Gardez la session Audition elle-même si vous avez encore besoin de modifier les coupes multipistes, les fondus ou les effets."
+      "h": "7671b96b3c29",
+      "t": "**Gardez la session Audition elle-même chaque fois que vous avez encore besoin de coupes, de fondus ou d'effets multitrack modifiables.** De simples modifications de volume WAV peuvent revenir dans Audition depuis l'une ou l'autre application, avec les petites modifications de fichier notées dans le tableau."
     },
     "alt:audition:compat.evidence": {
       "h": "1de01eda638f",
@@ -365,8 +365,8 @@
       "t": "Non testé"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "9eb68e4a61e5",
-      "t": "Les modifications étaient intactes dans les 20 courts enregistrements mono. Audacity a aussi ajouté **un bruit très faible en dehors de la partie modifiée**, trop léger pour être visible dans l’affichage normal d’Audition."
+      "h": "00cb26d6d465",
+      "t": "Les courtes modifications WAV mono sont revenues intactes, même si Audacity peut ajouter **un bruit très faible en dehors de la partie modifiée**, trop petit pour être visible dans l'affichage normal d'Audition."
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -377,8 +377,8 @@
       "t": "Non testé"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "5e029720ee8a",
-      "t": "Les modifications étaient intactes dans les 20 courts enregistrements mono. SoundCraft enregistre les fichiers 16 bits au format 24 bits, les copies sont donc plus volumineuses. Vérifiez la durée des longs enregistrements : un fichier de près de deux heures **a perdu ses 22 dernières minutes à l’importation** lorsque les fréquences d’échantillonnage ne correspondaient pas."
+      "h": "1b1d61505c2f",
+      "t": "Les courtes modifications WAV mono sont revenues intactes, même si SoundCraft enregistre les fichiers 16-bit en 24-bit, si bien que les copies sont plus grosses. Vérifiez la longueur des longs enregistrements : le nôtre **a perdu ses 22 dernières minutes à l'import** lorsque les fréquences d'échantillonnage ne correspondaient pas."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
@@ -413,8 +413,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu’un long enregistrement est prêt à être exporté.** Atténuer les pics d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans les deux applications et environ 49 secondes dans SoundCraft. Vous sentirez cette attente à chaque nouvel export.\n\nL’ouverture d’un long enregistrement et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois applications. Ces tâches ne permettent donc pas de les départager. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "c162f16bf8b6",
+      "t": "**Audition et Audacity vous font attendre moins lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes sont assez rapides dans les trois pour ne pas décider. Les autres tâches d'édition et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -501,8 +501,8 @@
       "t": "SoundCraft ouvre les fichiers MP3, mais ne peut pas en enregistrer. Exportez au format WAV, puis convertissez le fichier en MP3 dans Audacity."
     },
     "cmp:audition:row:spectral-selection.note": {
-      "h": "796c9925ab69",
-      "t": "Dans Audition et Audacity, nous avons sélectionné un bip par son emplacement temporel et sa fréquence. Nous n’avons pas testé sa suppression. SoundCraft permet de sélectionner une plage temporelle sur plusieurs pistes."
+      "h": "a4e7c9d81353",
+      "t": "Audition et Audacity permettent tous deux de sélectionner un bip par temps et fréquence, même si nous n'avons pas essayé de le retirer. SoundCraft sélectionne une plage de temps sur plusieurs pistes."
     },
     "cmp:audition:row:sibilance.note": {
       "h": "12feab4ab49a",
@@ -569,8 +569,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre quand un long enregistrement est prêt à être exporté.** Limiter les pics d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans chacune de ces applications, contre environ 49 secondes dans SoundCraft. Vous sentirez cette attente à chaque nouvelle exportation.\n\nL’ouverture d’un long enregistrement et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois applications. Ces tâches ne permettent donc pas de les départager. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "c162f16bf8b6",
+      "t": "**Audition et Audacity vous font attendre moins lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure ne prend que quelques secondes dans l'un comme dans l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes sont assez rapides dans les trois pour ne pas décider. Les autres tâches d'édition et les effets n'ont pas été chronométrés."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",

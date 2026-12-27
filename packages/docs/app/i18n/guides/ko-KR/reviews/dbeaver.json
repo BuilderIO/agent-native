@@ -101,8 +101,8 @@
       "t": "DBeaver에서 만든 예시 페리 테이블입니다. 한 쿼리는 bikes_left 열의 값이 3 이상인 행만 남깁니다. 두 번째 쿼리는 모든 페리를 표시합니다."
     },
     "rev:dbeaver:perf": {
-      "h": "6b332f63fff5",
-      "t": "**데이터 탐색은 DataGrip이 더 빨랐고, 내보내기는 DBeaver가 더 빨랐습니다.** DataGrip은 대용량 PostgreSQL 결과를 약 19초 먼저 표시했습니다. DBeaver는 대용량 CSV 내보내기를 약 16초 먼저 완료했습니다."
+      "h": "ae0bf58c1424",
+      "t": "**DataGrip은 탐색에서 더 빠르고, DBeaver는 내보내기에서 더 빨랐습니다.** DataGrip이 큰 PostgreSQL 결과를 더 빨리 표시했습니다. DBeaver가 큰 CSV 내보내기를 더 빨리 마쳤습니다."
     },
     "rev:dbeaver:method[0][0]": {
       "h": "2260fb37924a",
@@ -149,8 +149,8 @@
       "t": "10개 중 10개 열림"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "DBeaver가 10개 파일을 모두 편집기 탭에서 열었습니다. 데이터베이스에 연결하거나 SQL을 실행하지는 않았습니다."
+      "h": "9bc41cac1b4a",
+      "t": "DBeaver는 파일 열 개 모두를 열었습니다. 데이터베이스에 연결하거나 SQL을 실행하지는 않았습니다."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "e872bdd3db14",

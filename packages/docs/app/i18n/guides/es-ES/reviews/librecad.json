@@ -29,8 +29,8 @@
       "t": "Escriba “tm” para recortar una línea. El conocido “tr” inicia un círculo.\n\nEn el árbol de capas, oculte los muebles para ver el plano o bloquee una sección para seleccionar lo que hay debajo."
     },
     "rev:librecad:snag": {
-      "h": "ef09c4424baa",
-      "t": "Ajusta la cota a los dos puntos finales antes de añadirla. A ojo, obtuvimos 111 para una sección que medía 110 al seleccionar los puntos finales."
+      "h": "0a31ae605739",
+      "t": "Haz clic en ambos extremos con el ajuste activado antes de añadir una cota. Colocarla a ojo hizo que nuestra pieza pareciera más larga de lo que era."
     },
     "rev:librecad:comparison": {
       "h": "5697d03daef4",
@@ -65,8 +65,8 @@
       "t": "**Mantén la coherencia entre símbolos repetidos.** Las copias de un mismo bloque se actualizan a la vez, incluso después de cerrar y volver a abrir el dibujo."
     },
     "rev:librecad:v.good[2]": {
-      "h": "6388893324b8",
-      "t": "**Imprime un plano a escala.** En un dibujo en milímetros, una distancia conocida del PDF a escala 1:50 coincidió con la longitud esperada con un margen de un milímetro."
+      "h": "61344bbf28bf",
+      "t": "**Exporta un plano a escala.** Nuestro PDF a 1:50 conservó el tramo medido con precisión al milímetro más cercano."
     },
     "rev:librecad:v.bad[0]": {
       "h": "cb9b1607c06c",
@@ -93,12 +93,12 @@
       "t": "Una casa de tres dormitorios con habitaciones etiquetadas y una cochera en LibreCAD, con el acristalamiento resaltado en el Árbol de capas"
     },
     "rev:librecad:perf": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft fue el más rápido al abrir un dibujo grande y ajustarlo a la pantalla. **LibreCAD fue el más rápido al mover el plano completo.**\n\nEsto importa si suele cambiar de sitio dibujos grandes. La operación tardó unos cuatro segundos en LibreCAD, siete en CADCraft y casi dos minutos en QCAD Community."
+      "h": "136165ff7771",
+      "t": "CADCraft fue la más rápida al abrir nuestro plano grande y ajustarlo en pantalla. **LibreCAD movió el dibujo entero más rápido**, mientras que QCAD Community nos hizo esperar casi dos minutos."
     },
     "rev:librecad:perfText.summary": {
-      "h": "cc57d1195ccc",
-      "t": "CADCraft fue el más rápido al abrir un dibujo grande y ajustarlo a la pantalla. **LibreCAD fue el más rápido al mover el plano completo.**\n\nEsto importa si suele cambiar de sitio dibujos grandes. La operación tardó unos cuatro segundos en LibreCAD, siete en CADCraft y casi dos minutos en QCAD Community."
+      "h": "136165ff7771",
+      "t": "CADCraft fue la más rápida al abrir nuestro plano grande y ajustarlo en pantalla. **LibreCAD movió el dibujo entero más rápido**, mientras que QCAD Community nos hizo esperar casi dos minutos."
     },
     "rev:librecad:perfText.scope": {
       "h": "5fb123218d91",
@@ -129,76 +129,76 @@
       "t": "Mover todo"
     },
     "rev:librecad:method[0][0]": {
+      "h": "2fc3d0cc1432",
+      "t": "Un tramo midió 111 a ojo y 110 con el ajuste a extremos. En la comprobación de estiramiento, la cota cambió de 37 a 47."
+    },
+    "rev:librecad:method[1][0]": {
+      "h": "6d68b98e6ea1",
+      "t": "Después de forzar el cierre de LibreCAD, el archivo guardado automáticamente todavía contenía el último círculo que dibujamos."
+    },
+    "rev:librecad:method[2][0]": {
       "h": "293e3158d67b",
       "t": "Un script encontró geometría, pero ningún elemento de texto en las exportaciones CAM/SVG simple."
     },
-    "rev:librecad:method[1][0]": {
+    "rev:librecad:method[3][0]": {
       "h": "abd46d02fda6",
       "t": "Un script preparó nuestros propios dibujos iniciales. Hicimos los cambios con las herramientas de dibujo, incluidos los ajustes, las capas, los bloques, los sombreados y las copias circulares."
     },
-    "rev:librecad:method[2][0]": {
+    "rev:librecad:method[4][0]": {
       "h": "538dea068d44",
       "t": "La documentación de Autodesk describe las funciones de AutoCAD. Para los demás detalles, consultamos la documentación de LibreCAD y su código fuente público."
     },
-    "rev:librecad:method[3][0]": {
+    "rev:librecad:method[5][0]": {
       "h": "f83d2124bac5",
       "t": "En nuestro primer conjunto de 20 dibujos, añadimos una capa a cada DXF que pudimos abrir y, después, una nota a una copia nueva de cada uno. Los 18 DXF legibles conservaron la nota."
     },
-    "rev:librecad:method[4][0]": {
+    "rev:librecad:method[6][0]": {
       "h": "bb3573df3209",
       "t": "Cuatro tenían problemas con las letras o la composición. Otros seis archivos incluían la casa de tres dormitorios."
     },
-    "rev:librecad:method[5][0]": {
+    "rev:librecad:method[7][0]": {
       "h": "9f6422b41f2f",
       "t": "Probamos dos dibujos R14 y uno de cada año: 2007, 2013 y 2018. No se abrió ninguno de los cinco DWG."
     },
-    "rev:librecad:method[6][0]": {
+    "rev:librecad:method[8][0]": {
       "h": "da68c4d14bdc",
       "t": "Probamos cada uno al menos dos veces. Revisamos los dibujos reabiertos en LibreCAD y usamos scripts para comprobar las notas, los objetos y las composiciones."
     },
-    "rev:librecad:method[7][0]": {
+    "rev:librecad:method[9][0]": {
       "h": "733c764c69e2",
       "t": "Para evaluar la compatibilidad, usamos 20 dibujos públicos. El dibujo tenía que verse bien en LibreCAD y también en AutoCAD."
     },
-    "rev:librecad:method[8][0]": {
+    "rev:librecad:method[10][0]": {
       "h": "707e3a2f688e",
-      "t": "Solo contamos las copias que conservaron nuestro cambio sin ningún otro. Los elementos sin usar que una aplicación añade o elimina, como una capa vacía o un tipo de línea sobrante, cuentan como cambios."
+      "t": "Solo contamos las copias que conservaron nuestra edición sin ningún otro cambio. Las entradas sin usar que una aplicación añade o elimina, como una capa vacía o un tipo de línea adicional, cuentan como cambios."
     },
-    "rev:librecad:method[9][0]": {
+    "rev:librecad:method[11][0]": {
       "h": "5d06b52a5dff",
       "t": "LibreCAD añadió tipos de línea sin usar a las 18 copias que guardó y no pudo abrir los dos DWG, así que ninguno de los 20 superó la prueba. AutoCAD no pudo abrir una de las copias guardadas por LibreCAD."
     },
-    "rev:librecad:method[10][0]": {
+    "rev:librecad:method[12][0]": {
       "h": "b83b15645637",
       "t": "En 12, el dibujo en sí se veía bien en ambas aplicaciones. LibreCAD también cambió las unidades en tres de esos 12 y perdió las pestañas de página en cuatro de las 18 copias."
     },
-    "rev:librecad:method[11][0]": {
+    "rev:librecad:method[13][0]": {
       "h": "84373b8fd8a6",
       "t": "Al abrir por primera vez otros dos, solo se veía una esquina, así que no pudimos valorar su aspecto."
     },
-    "rev:librecad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD es la referencia para su propio formato, así que no lo probamos por separado. En General, cuenta con la máxima puntuación."
-    },
-    "rev:librecad:method[13][0]": {
-      "h": "dd6a4beb1130",
-      "t": "Para comprobar la escala 1:50, un script midió un tramo de 13.5 m como 270.065 mm en el PDF A3; la medida esperada era 270 mm."
-    },
     "rev:librecad:method[14][0]": {
-      "h": "2a09f942a6e1",
-      "t": "La nota de Funciones compara LibreCAD con las herramientas profesionales de AutoCAD y da el mismo peso a cada apartado. No evalúa lo bien que LibreCAD maneja un dibujo 2D sencillo."
+      "h": "2897d3d2e509",
+      "t": "AutoCAD es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la máxima puntuación."
     },
     "rev:librecad:method[15][0]": {
-      "h": "c336dee94253",
-      "t": "Los comentarios citados aquí proceden de Hacker News. Última actualización: diciembre de 2026."
+      "h": "de3f6ea5727b",
+      "t": "El dibujo usaba milímetros. A 1:50, un script midió un tramo de 13.5 m a 270.065 mm en el PDF A3, frente a los 270 mm esperados."
     },
     "rev:librecad:compat.heading": {
       "h": "f1e9c9a94ca1",
       "t": "Abrir dibujos de AutoCAD y devolverlos"
     },
     "rev:librecad:compat.body": {
-      "h": "46b667cfc66c",
-      "t": "**Comprueba la copia devuelta comparándola con el PDF:** nombres de las hojas, unidades, cotas y texto. LibreCAD nos avisó de que la compatibilidad con DWG es incompleta."
+      "h": "5ca1b66e7257",
+      "t": "**Compara las cotas y el texto con el PDF.** LibreCAD nos advirtió de la compatibilidad incompleta con DWG."
     },
     "rev:librecad:compat.evidence": {
       "h": "51d83cbdef06",
@@ -225,24 +225,24 @@
       "t": "0 de 5 abiertos"
     },
     "rev:librecad:compat.table.row[0].c[1]": {
-      "h": "db468e62b958",
-      "t": "Pida archivos DXF incluso para dibujos antiguos. Probamos cada uno de los cinco archivos DWG al menos dos veces. **No se abrió ninguno**, incluidos los dos archivos R14."
+      "h": "ddbc988d1e81",
+      "t": "**Pide DXF incluso para dibujos antiguos.** Ninguno de nuestros archivos R14 se abrió."
     },
     "rev:librecad:compat.table.row[1].c[0]": {
       "h": "734233f14d7d",
       "t": "0 de 20 copias exactas"
     },
     "rev:librecad:compat.table.row[1].c[1]": {
-      "h": "2ff928d4df88",
-      "t": "LibreCAD abrió 18 de los 20 dibujos públicos. Los otros dos eran DWG. En 12, el dibujo se veía bien tanto en LibreCAD como en AutoCAD, pero ninguna copia contenía solo nuestro cambio. LibreCAD añadió tipos de línea sin uso a todas las copias, cambió las unidades en tres de esas 12 y perdió las pestañas de página en cuatro copias. AutoCAD no pudo abrir una copia."
+      "h": "1fea730c1c1b",
+      "t": "**Comprueba las unidades y las pestañas de página antes de enviar un DXF.** Tres dibujos que se veían bien cambiaron de unidades, cuatro copias perdieron pestañas y AutoCAD no pudo abrir una copia."
     },
     "rev:librecad:compat.table.row[2].c[0]": {
       "h": "1a838798cc2c",
       "t": "Se pueden perder hojas"
     },
     "rev:librecad:compat.table.row[2].c[1]": {
-      "h": "df04de6d554e",
-      "t": "Guarde un PDF de cada lámina. La casa seguía ahí cuando volvimos a abrir nuestro dibujo, pero **un diseño vacío sustituyó a las dos láminas con nombre**."
+      "h": "7007bafa5a97",
+      "t": "**Guarda un PDF de cada hoja.** Nuestro plano sobrevivió, pero un diseño vacío sustituyó a ambas hojas con nombre."
     },
     "rev:librecad:story:repeated-symbols.heading": {
       "h": "0c0c68b21a88",
@@ -265,8 +265,8 @@
       "t": "¿Una pieza conserva su forma al estirarla?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "bfabb3f1f665",
-      "t": "**Compruebe la forma aunque la medida parezca correcta.** Al estirar una pieza, incluya los puntos de cota.\n\nNuestra cota cambió de 37 a 47, pero los hombros cuadrados se convirtieron en pendientes. No pudimos confirmar que las cotas sigan automáticamente los cambios."
+      "h": "6e8a8e66305a",
+      "t": "**Comprueba la forma aunque la cota se vea bien.** Incluye los puntos de cota al estirar una pieza.\n\nLos hombros cuadrados de nuestra pieza se convirtieron en pendientes aunque la cota se actualizó. No pudimos confirmar que las cotas sigan las ediciones automáticamente."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
@@ -281,8 +281,8 @@
       "t": "¿Puedo exportar un plano a escala?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "2f338c011313",
-      "t": "**Sí, para una sola hoja.** La escala del PDF exportado fue precisa cuando las unidades del dibujo eran correctas.\n\nUna confusión entre metros y milímetros puede parecer convincente en la vista previa. Para una copia en papel, imprima a tamaño real y compruebe con una regla una longitud conocida.\n\nSolo comprobamos el PDF."
+      "h": "e2f8c9a82e62",
+      "t": "**Sí, para una sola hoja.** Comprueba primero las unidades del dibujo, porque una confusión entre metros y milímetros puede parecer convincente en la vista previa.\n\nSolo comprobamos la escala en el PDF. Para una copia en papel, imprime a tamaño real y comprueba una longitud conocida con una regla."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -345,8 +345,8 @@
       "t": "¿Cómo puedo mantener libre el hueco al sombrear un anillo?"
     },
     "rev:librecad:qa[2][1]": {
-      "h": "12118a285af1",
-      "t": "**Seleccione los dos círculos antes de iniciar el sombreado.** Los huecos quedaron libres al volver a abrir el archivo con los dos rellenos que probamos: un color sólido y un patrón diagonal."
+      "h": "ee33bcee9a42",
+      "t": "**Selecciona ambos círculos antes de iniciar Hatch.** Los agujeros de nuestro dibujo guardado se mantuvieron despejados con rellenos sólidos y diagonales."
     },
     "rev:librecad:qa[2][2]": {
       "h": "764ac5975d34",
@@ -357,8 +357,8 @@
       "t": "¿Puedo recuperar los cambios sin guardar en LibreCAD?"
     },
     "rev:librecad:qa[3][1]": {
-      "h": "bfbdba3b0422",
-      "t": "**Si LibreCAD se cierra inesperadamente, busque junto al archivo original otro cuyo nombre empiece por #.** Abra ese archivo guardado automáticamente y guarde una copia nueva. Así recuperamos el último círculo después de forzar el cierre de la app."
+      "h": "56b95a2e4706",
+      "t": "**Busca junto al original un nombre de archivo que empiece por #.** Abre ese archivo guardado automáticamente y guarda una copia nueva."
     },
     "rev:librecad:qa[3][2]": {
       "h": "88685ae92e90",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2021"
     },
     "rev:librecad:note:dwg-files": {
-      "h": "d02e6f087203",
-      "t": "LibreCAD tiene un importador básico de DWG, pero no pudimos abrir ninguno de los cinco archivos que probamos. Intentamos abrir cada uno al menos dos veces."
+      "h": "1231b7212de5",
+      "t": "El importador básico de DWG de LibreCAD no pudo abrir ninguno de nuestros cinco archivos. Pide DXF en su lugar."
     },
     "rev:librecad:note:hatches": {
       "h": "075bc4a0f37e",
@@ -583,6 +583,14 @@
     "rev:librecad:slides[1].credit.text": {
       "h": "7b8bbbfa72ce",
       "t": "contribuyentes de floorplan-suite"
+    },
+    "rev:librecad:method[16][0]": {
+      "h": "2a09f942a6e1",
+      "t": "La nota de Funciones compara LibreCAD con las herramientas profesionales de AutoCAD y da el mismo peso a cada apartado. No evalúa lo bien que LibreCAD maneja un dibujo 2D sencillo."
+    },
+    "rev:librecad:method[17][0]": {
+      "h": "c336dee94253",
+      "t": "Los comentarios citados aquí proceden de Hacker News. Última actualización: diciembre de 2026."
     }
   }
 }

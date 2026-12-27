@@ -397,8 +397,8 @@
       "t": "適合在終端機中使用 Google 的模型"
     },
     "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code 和 Codex CLI 的表現不相上下。讀取 200 個檔案時，兩者都比 OpenCode 快約 19 秒；不過三者的搜尋速度相近。腳本回覆不包含 AI 模型思考所花的時間。"
+      "h": "c56e173c146f",
+      "t": "Claude Code 與 Codex CLI 讀取整個專案的感覺勢均力敵，兩者在此都比 OpenCode 快。三款軟體的搜尋速度相近。腳本回覆不包含真實模型的思考時間。"
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
@@ -613,8 +613,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "0625af1a6a5a",
-      "t": "**Claude Code 和 Codex CLI 不分上下。**讀取 200 個檔案時，兩者都比 OpenCode 快了約 19 秒；但三者的搜尋速度都差不多。腳本產生的回覆不包含 AI 模型思考所花的時間。"
+      "h": "751bf1269150",
+      "t": "**Claude Code 與 Codex CLI 讀取整個專案的感覺勢均力敵，兩者在這方面都比 OpenCode 快。** 三款軟體的搜尋速度相近。腳本回覆不包含真實模型的思考時間。"
     },
     "cmp:claude-code:trial.method": {
       "h": "2f46078e5005",

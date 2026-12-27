@@ -33,8 +33,8 @@
       "t": "**플러그인과 액션을 실행할 수 있습니다.** Photoshop용 패널은 PhotoCraft에서 열리지 않으며, 지원하지 않는 단계에 이르면 액션이 멈출 수 있습니다."
     },
     "alt:photoshop:orig.rev.good[3]": {
-      "h": "df4dbbe79f9a",
-      "t": "**작은 브러시로 빠르게 그어도 선이 따라옵니다.** 같은 마우스 움직임으로 Photoshop에서는 매끄러운 곡선을 그렸지만, PhotoCraft Mac 앱에서는 짧고 곧은 선이 그려졌습니다."
+      "h": "82dce215abdc",
+      "t": "**작은 브러시가 빠른 획을 따라갑니다.** 촘촘한 루프는 Photoshop에서는 부드럽게, PhotoCraft에서는 각지게 나왔습니다."
     },
     "alt:photoshop:orig.rev.bad[0]": {
       "h": "3464952d9f89",
@@ -129,16 +129,16 @@
       "t": "**Photoshop을 사용해 본 분이라면 패널과 단축키가 익숙하실 거예요.** PhotoCraft는 계정이나 구독 없이 Mac, Windows, Linux에서 오프라인으로 사용할 수 있습니다."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "115505b9e07e",
-      "t": "**팀원이 Photoshop에서 작업을 이어갈 수 있습니다.** 포스터의 도시 이름을 바꾸고 PSD로 저장했더니 Photoshop에서도 글꼴, 크기, 자간이 그대로 유지된 텍스트를 편집할 수 있었습니다."
+      "h": "af10d0c5479e",
+      "t": "**팀원이 Photoshop에서 이어서 작업할 수 있습니다.** 포스터의 새 도시 이름은 글꼴, 크기, 간격이 그대로 유지된 채 PSD에서 편집 가능했습니다."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**사진을 오려내지 않고 두 장을 합쳐 보세요.** Screen 혼합 모드를 사용하면 Normal로 다시 전환할 때까지 산과 해안 사진에 등대와 해안선이 비쳐 보입니다."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "fa95b2fcfc25",
-      "t": "**나중에 오려낸 부분을 다듬을 수 있습니다.** 프로젝트를 다시 연 뒤에도 같은 마스크에 다시 칠할 수 있었습니다."
+      "h": "8a990b9b4974",
+      "t": "**누끼를 나중에 다듬을 수 있습니다.** 저장한 프로젝트의 마스크는 다시 열어도 여전히 편집할 수 있었습니다."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "cb445aa97342",
@@ -149,8 +149,8 @@
       "t": "**전환하기 전에 사용하는 브러시를 시험해 보세요.** 작고 단단한 브러시로 빠르게 그었더니 선이 짧고 곧은 조각으로 끊겼습니다."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
-      "h": "0c696d278fa2",
-      "t": "**섬세한 가장자리는 직접 마무리해야 할 수 있습니다.** 한 번 클릭했을 때 올빼미 주변에 배경이 많이 남았지만, Photoshop은 깃털을 깔끔하게 살렸습니다."
+      "h": "a2f1520a5e0c",
+      "t": "**세밀한 가장자리는 손으로 마무리해야 합니다.** PhotoCraft는 부엉이 깃털 주변 배경을 많이 남겼고, Photoshop은 깔끔한 누끼를 만들었습니다."
     },
     "alt:photoshop:app:photocraft.rev.q[0].text": {
       "h": "0d2117d7eff4",
@@ -273,12 +273,12 @@
       "t": "**요청한 기능이 실제로 추가됩니다.** GitHub에서 자르기와 레이어 PSD 내보내기 기능을 모두 요청했고, 지금은 둘 다 앱에 포함되어 있습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "9de4b2b8c704",
-      "t": "**색상과 줄 끝을 확인하세요.** Compositor 2.1.1에서는 허블 사진의 일부가 노랗게 변했고 도시 이름의 마지막 글자가 잘렸습니다."
+      "h": "cb68bf3afeba",
+      "t": "**인쇄 전에 색상과 글자를 확인하세요.** 허블 사진에서는 녹색 그림자가 노란색으로 바뀌었고, 도시 이름에서는 마지막 글자가 사라졌습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
-      "h": "bb8d8e5aaaca",
-      "t": "**수정할 때는 원본 프로젝트를 보관하세요.** 내보낸 PSD에서는 조정 내용이 사라지거나 도형이 픽셀로 바뀔 수 있으며, Compositor 1.9.5에서 만든 포스터 제목은 다시 입력해야 했습니다."
+      "h": "6e75c6260eec",
+      "t": "**수정을 위해 원본 프로젝트를 보관하세요.** 내보낸 PSD는 조정값을 잃고 도형이나 텍스트를 픽셀로 바꿀 수 있어, 제목을 다시 입력해야 할 수도 있습니다."
     },
     "alt:photoshop:app:compositor.rev.bad[2]": {
       "h": "7f47506fb417",
@@ -385,8 +385,8 @@
       "t": "**Photoshop 자동화 기능이 있는지 먼저 확인하세요.** GIMP에서 Photoshop 액션이나 패널을 테스트하지 못했습니다."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "e4f2537f4a4e",
-      "t": "**원본 PSD를 보관하세요.** 가져온 레이어와 마스크는 유지되었지만 Curves 레이어는 비어 있었고, 가져온 텍스트와 새로 내보낸 텍스트는 모두 픽셀로 변했습니다."
+      "h": "26edf95486a7",
+      "t": "**원본 PSD를 보관하세요.** 레이어와 마스크는 유지됐지만 Curves 레이어는 비어 있었고, 가져오기와 내보내기 모두 텍스트가 픽셀이 됐습니다."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",
@@ -457,8 +457,8 @@
       "t": "그리기와 디지털 페인팅을 하려는 경우"
     },
     "orig:photoshop:perf.summary": {
-      "h": "ab4735a165b3",
-      "t": "Mac에서 **전체 크기 PNG 내보내기 시간을 가장 많이 줄여준 것은 Compositor였습니다.** PNG 한 장에 Compositor는 약 1.6초, PhotoCraft는 3.3초가 걸렸습니다.\n\n레이어가 있는 PSD를 열고 다시 저장하는 작업은 차이가 더 작았습니다. Compositor가 각 작업에서 PhotoCraft보다 0.5초 미만으로 앞섰습니다."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 절반 정도에 전체 크기 PNG를 내보냈습니다.** 레이어가 있는 PSD를 열고 저장하는 시간은 양쪽 모두 차이가 반초 미만이었습니다."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
@@ -653,8 +653,8 @@
       "t": "보고가 너무 적음"
     },
     "cmp:photoshop:trial.summary": {
-      "h": "ab4735a165b3",
-      "t": "Mac에서 **전체 크기 PNG 내보내기 시간을 가장 많이 줄여준 것은 Compositor였습니다.** PNG 한 장에 Compositor는 약 1.6초, PhotoCraft는 3.3초가 걸렸습니다.\n\n레이어가 있는 PSD를 열고 다시 저장하는 작업은 차이가 더 작았습니다. Compositor가 각 작업에서 PhotoCraft보다 0.5초 미만으로 앞섰습니다."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 절반 정도에 전체 크기 PNG를 내보냈습니다.** 레이어가 있는 PSD를 열고 저장하는 시간은 양쪽 모두 차이가 반초 미만이었습니다."
     },
     "cmp:photoshop:trial.method": {
       "h": "6d8f76062226",
@@ -665,20 +665,20 @@
       "t": "Mac에서 Compositor와 PhotoCraft"
     },
     "cmp:photoshop:trial.gn[Compositor]": {
-      "h": "f912486ba18a",
-      "t": "Mac에서 Compositor와 PhotoCraft 웹 버전을 비교해 시간을 측정했습니다. 이 테스트에는 Photoshop이 포함되지 않았습니다."
+      "h": "45144e553b05",
+      "t": "이 Mac 결과는 브라우저에서 Compositor와 PhotoCraft를 비교한 것입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
     },
     "cmp:photoshop:trial.gn[PhotoCraft]": {
-      "h": "f912486ba18a",
-      "t": "Mac에서 Compositor와 PhotoCraft 웹 버전을 비교해 시간을 측정했습니다. 이 테스트에는 Photoshop이 포함되지 않았습니다."
+      "h": "45144e553b05",
+      "t": "이 Mac 결과는 브라우저에서 Compositor와 PhotoCraft를 비교한 것입니다. Photoshop은 이 테스트에 포함되지 않았습니다."
     },
     "cmp:photoshop:add[0].metric": {
       "h": "c97e9d7f75cd",
       "t": "Linux에서 GIMP와 PhotoCraft"
     },
     "cmp:photoshop:add[0].summary": {
-      "h": "269ff2de5918",
-      "t": "**GIMP가 Linux에서 세 가지 작업 모두 더 빨랐습니다.** 레이어가 있는 파일을 자주 저장한다면 가장 큰 차이는 PSD를 쓰는 데서 나타났습니다. GIMP는 약 9초, PhotoCraft는 19초가 걸렸습니다.\n\n두 앱 모두 PNG와 PSD에서 이미지를 그대로 유지했습니다. 이는 단순한 이미지 레이어였으므로 이후 텍스트나 효과를 편집하는 것에 대해서는 아무것도 말해주지 않습니다."
+      "h": "7994cc12ea75",
+      "t": "**Linux에서는 세 작업 모두 GIMP가 더 빨랐습니다.** 가장 큰 절감은 레이어가 있는 PSD를 쓸 때였으며 PhotoCraft보다 대략 절반이 걸렸습니다.\n\n양쪽 모두 PNG와 PSD에서 이미지를 보존했습니다. 레이어가 단순 이미지였으므로 텍스트나 효과가 편집 가능하게 유지되는지는 알 수 없습니다."
     },
     "cmp:photoshop:add[0].method": {
       "h": "e227e061788d",

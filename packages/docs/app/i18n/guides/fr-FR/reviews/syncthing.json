@@ -105,8 +105,8 @@
       "t": "Ignore Patterns pour le dossier Earth from Above, avec /Archive et *.tmp sur des lignes distinctes"
     },
     "rev:syncthing:perf": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing a transféré 400 petits fichiers vers le second dossier en environ 12 secondes, contre 44 secondes pour Nextcloud. L’ajout d’un fichier de 1 GiB a pris environ 16 secondes avec Syncthing et 42 secondes avec Nextcloud.\n\nModifier seulement 8 MiB au milieu de ce fichier a pris presque autant de temps que de l’envoyer en entier. Nous avons attendu 16 secondes avec Syncthing et 41 secondes avec Nextcloud."
+      "h": "b371377cac72",
+      "t": "Syncthing a déplacé 400 petits fichiers vers un second dossier beaucoup plus vite que Nextcloud, et un fichier de 1 GiB est arrivé en bien moins de la moitié du temps. Modifier une petite partie de ce fichier prenait presque autant de temps que tout envoyer dans les deux cas, les petites modifications ne font donc pas gagner beaucoup de temps."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -217,24 +217,24 @@
       "t": "Les modifications et une suppression ont été transmises"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "414322addf78",
-      "t": "Deux modifications apportées à une légende et la suppression d’un fichier JPEG ont atteint la deuxième copie sur un Mac. Les ordinateurs distincts n’ont pas été testés."
+      "h": "0deb146c1810",
+      "t": "Les modifications d'une légende et d'un JPEG supprimé ont atteint l'autre copie. Des ordinateurs distincts n'ont pas été testés."
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
       "t": "Absent de l’autre copie"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "5e3739c164ff",
-      "t": "Un dossier en réception seule peut recevoir des modifications sans renvoyer les modifications locales. **Un nouveau brouillon ajouté sur un Mac manquait toujours à l’autre copie onze secondes plus tard sur le même Mac.**"
+      "h": "f5772b500b39",
+      "t": "Un dossier en réception seule peut recevoir des changements sans renvoyer les modifications locales. **Un nouveau brouillon manquait toujours à l'autre copie onze secondes plus tard.**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "La gestion des versions doit être activée au préalable"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "7a55a8a0e794",
-      "t": "Activez la gestion des versions pour chaque dossier sur l’appareil qui reçoit les fichiers. Elle ne conservera pas ses propres fichiers supprimés.\n\nSyncthing a affiché une ancienne copie du JPEG supprimé. **Nous n’avons pas essayé de la restaurer.**"
+      "h": "8716b1f83940",
+      "t": "Activez le versionnage pour chaque dossier sur l'appareil récepteur. Il n'enregistrera pas ses propres suppressions.\n\nSyncthing a listé une ancienne copie du JPEG supprimé, mais **sa restauration n'a pas été essayée**."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",

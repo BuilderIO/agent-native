@@ -397,8 +397,8 @@
       "t": "**大型結構圖會變得擁擠。**使用者表示，瀏覽許多資料表很困難，左側邊欄也容易變得雜亂。"
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**匯入後請檢查檢視表是否遺漏。**drawDB 匯入了我們 PostgreSQL 檔案中的兩個資料表，卻沒有提示就漏掉了檢視表。另一位 SQLite 使用者也回報檢視表遺漏。"
+      "h": "2e58a4406f59",
+      "t": "**匯入後請檢查是否缺少檢視表。** drawDB 可能匯入資料表，卻不警告就漏掉檢視表。一名 SQLite 使用者回報相同情況。"
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "Lucidchart 的 **SQL 匯出不包含關聯**，因此請保留圖表，以便重新連結資料表。我們使用各檔案對應的資料庫類型開啟 10 個已發布的範例資料庫 SQL 檔案中的 5 個（只測試開啟）。其他 5 個都因語法錯誤而無法開啟，錯誤常出現在 CREATE TABLE 之後的陳述式。我們沒有測試 Lucidchart 產生的 SQL 匯出檔。也請檢查是否有檢視表遺漏。匯入後，有個 PostgreSQL 檔案中的檢視表沒有匯入。"
+      "h": "19f55dde8d98",
+      "t": "Lucidchart 的 **SQL 匯出會省略關係**，所以請保留圖表以便重新連結資料表。我們在此開啟了 10 份已發布的範例資料庫 SQL 檔案中的 5 份（只測試開啟）。其餘五份都以語法錯誤停下，常常出在 CREATE TABLE 以外的敘述。未測試任何 Lucidchart 製作的 SQL 匯出。也請檢查是否缺少檢視表。一份 PostgreSQL 檔案的檢視表在匯入後被漏掉。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

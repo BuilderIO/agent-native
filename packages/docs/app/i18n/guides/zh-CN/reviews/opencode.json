@@ -93,8 +93,8 @@
       "t": "OpenCode 桌面应用，左侧显示通过的测试和摘要，右侧显示两个已修改的文件"
     },
     "rev:opencode:perf": {
-      "h": "a5f5664685fb",
-      "t": "**在读取和编辑许多文件时，OpenCode 感觉更慢，比 Claude Code 或 Codex CLI 多花了约九秒；三者的搜索速度则相近。** 这些计时使用的是脚本回复，因此实际模型的思考时间还要另算。"
+      "h": "fe05b9af1f0c",
+      "t": "**OpenCode 在读取和编辑大量文件时感觉比 Claude Code 和 Codex CLI 慢。三款的搜索耗时接近。** 这些计时不含真实模型思考的时间。"
     },
     "rev:opencode:method[0][0]": {
       "h": "25f02d7c3f2d",

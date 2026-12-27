@@ -97,8 +97,8 @@
       "t": "El paso de redimensionado de ComfyUI junto a la foto más pequeña de la mariposa"
     },
     "rev:comfyui:perf": {
-      "h": "76e28c65c12a",
-      "t": "**Reserva al menos un minuto por imagen en cualquiera de las dos apps, en un Mac como el nuestro.** InvokeAI creó la primera imagen unos 13 segundos antes que ComfyUI, pero editar una imagen existente llevó más o menos lo mismo en ambas.\n\nMedimos el tiempo de generación y edición de imágenes, no la rapidez de respuesta de los controles. La comparación excluye Midjourney y la copia modificada de ComfyUI que instala Get."
+      "h": "b6f219792521",
+      "t": "**Calcula al menos un minuto por imagen en cualquiera de las dos apps en un Mac de 16 GB.** InvokeAI es ligeramente más rápida en la primera imagen tras iniciar la app, mientras que editar una imagen existente lleva aproximadamente el mismo tiempo en ambas."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -373,8 +373,8 @@
       "t": "Guarda la foto original, los modelos y los complementos junto al PNG, ya que el flujo de trabajo solo indica a ComfyUI qué archivos debe usar. Elimina los metadatos de las copias que compartas si quieres mantener privados tus textos y ajustes."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "0a1b1ee01fe1",
-      "t": "Revisa los resultados antes de publicarlos, porque un recorte cuadrado que funcione para unos zapatos podría cortar las asas de un bolso. En nuestra prueba de tiempo, generar cuatro imágenes seguidas en un Mac de 16 GB tardó más de seis minutos y medio, así que ten en cuenta la velocidad de tu equipo."
+      "h": "34fd907e8ed9",
+      "t": "Comprueba los resultados antes de publicarlos, porque un recorte cuadrado que funciona para unos zapatos puede cortar las asas de un bolso. En un Mac de 16 GB, generar cuatro imágenes seguidas puede llevar más de seis minutos, así que planifica según la velocidad de tu hardware."
     },
     "rev:comfyui:story:one-area.b[1].t[0]": {
       "h": "77485442d6f3",

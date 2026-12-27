@@ -329,8 +329,8 @@
       "t": "队友还能继续编辑我的 SOLIDWORKS 零件吗？"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**用 STEP 文件保存形状；如果颜色很重要，请发送工程图。** 我们在 FreeCAD 中给两个零件的边缘添加圆角后，它们都丢失了颜色。\n\n我们还没有检查 SOLIDWORKS 导出后零件名称是否会保留。"
+      "h": "e110a2c4bf1d",
+      "t": "**形状用 STEP，颜色重要时请发送图纸。** 在 FreeCAD 中对导入的 STEP 零件做边倒圆可能丢掉面颜色（有两个零件丢了）。\n\n我们尚未检查零件名称在 SOLIDWORKS 导出后是否保留。"
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -385,8 +385,8 @@
       "t": "STEP 形状，没有草图"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "424e8d28abc8",
-      "t": "在跨六种格式的单独检查中，**20 个文件中 17 个在脚本于 Linux 上的 FreeCAD 中保存并重新打开后保持了形状**。两个 IGES 文件都以曲面形式打开，所以我们无法把它们当作实体零件编辑。"
+      "h": "c221dd9e02a7",
+      "t": "在六种 CAD 和网格格式中，**20个文件里有17个保存后又在 FreeCAD 中重开仍保留形状**。IGES 文件可能导入为表面而不是可编辑实体。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -421,8 +421,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**与 FreeCAD 相比，SolidCraft 用起来很快**，尤其是在打开大型模型时。在 SolidCraft 中，我们大约一秒就能看到整个模型，而 FreeCAD 用了八秒。\n\nSolidCraft 导出模型也只用了大约一半的时间。FreeCAD 调整模型尺寸快了半秒，不过在这项操作中崩溃过一次。\n\n我们在 Mac 上测试了一个大型模型。我们没有计时 SOLIDWORKS，它只能在 Windows 上运行。"
+      "h": "c5a1f6fb5075",
+      "t": "**打开和导出沉重的 STEP 装配时，SolidCraft 的感觉比 FreeCAD 灵敏得多。** 缩放整个模型时 FreeCAD 可能稍快一点，但请先保存，因为我们缩放时它崩溃过一次。\n\n这里没有对 SOLIDWORKS 计时，因为它只能在 Windows 上运行，在其他机型上速度可能不同。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -681,8 +681,8 @@
       "t": "Hacker News，2025，谈的是 1.0 版本"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**与 FreeCAD 相比，SolidCraft 用起来很快**，尤其是在打开大型模型时。在 SolidCraft 中，我们大约一秒就能看到整个模型，而 FreeCAD 用了八秒。\n\nSolidCraft 导出模型也只用了大约一半的时间。FreeCAD 调整模型尺寸快了半秒，不过在这项操作中崩溃过一次。\n\n我们在 Mac 上测试了一个大型模型。我们没有计时 SOLIDWORKS，它只能在 Windows 上运行。"
+      "h": "c5a1f6fb5075",
+      "t": "**打开和导出沉重的 STEP 装配时，SolidCraft 的感觉比 FreeCAD 灵敏得多。** 缩放整个模型时 FreeCAD 可能稍快一点，但请先保存，因为我们缩放时它崩溃过一次。\n\n这里没有对 SOLIDWORKS 计时，因为它只能在 Windows 上运行，在其他机型上速度可能不同。"
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",

@@ -85,8 +85,8 @@
       "t": "Um episódio narrado no Audacity 4, com uma faixa colorida para o narrador, o tema, a música de fundo e a música de encerramento"
     },
     "rev:audacity:perf": {
-      "h": "66a9a48f2774",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Ajustar os picos de uma gravação de meia hora e salvá-la levou cerca de sete segundos em cada um deles e cerca de 49 segundos no SoundCraft, uma espera que você vai sentir toda vez que exportar de novo.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas levou alguns segundos nos três, então isso não ajuda a decidir. Esses foram os únicos trabalhos que cronometramos."
+      "h": "c162f16bf8b6",
+      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora leva apenas alguns segundos em qualquer um deles, contra quase um minuto no SoundCraft, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas é rápido o suficiente nos três para não decidir a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -141,8 +141,8 @@
       "t": "Guarde a sessão original do Audition para futuras edições, pois os cortes e efeitos não continuarão editáveis no Audacity."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "45d38e91b527",
-      "t": "Os 20 arquivos eram gravações mono de cinco segundos, editadas no Linux. Conferimos como ficaram no Audition, mas não como soam."
+      "h": "49a374fbc8c6",
+      "t": "Testado em arquivos WAV mono curtos. Verificamos como as formas de onda apareciam no Audition, não como soavam."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "20 de 20 aprovados"
     },
     "rev:audacity:compat.table.row[1].c[1]": {
-      "h": "037a2591e5ca",
-      "t": "As edições estavam intactas quando o Audition abriu os 20 arquivos WAV mono curtos. O Audacity também adicionou um ruído muito baixo fora do segundo editado, pequeno demais para aparecer na visualização normal do Audition."
+      "h": "ea7b2842e030",
+      "t": "Edições curtas em WAV mono voltaram intactas no Audition, embora o Audacity possa adicionar um ruído muito fraco fora da parte editada, pequeno demais para ver na exibição normal do Audition."
     },
     "rev:audacity:compat.table.row[2].c[0]": {
       "h": "95437deb43c9",
@@ -229,8 +229,8 @@
       "t": "Dá para remover um bipe sem cortar as palavras ao redor?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
-      "h": "26ec906e8db9",
-      "t": "**Você pode selecionar um som pela altura e pelo momento em que aparece**, então não precisa cortar o trecho inteiro para remover um bipe isolado. Fizemos essa seleção no Audacity e no Audition."
+      "h": "09823281cf50",
+      "t": "**Você pode selecionar um som pela altura e também pelo tempo**, então um bipe perdido não precisa custar o momento inteiro. Tanto o Audacity quanto o Audition permitem delimitar um tom dessa forma."
     },
     "rev:audacity:story:beep.b[1].img[0].alt": {
       "h": "1fdfc29859d5",
@@ -345,8 +345,8 @@
       "t": "Os dois aprendem o ruído a partir de um momento silencioso e depois o removem do restante."
     },
     "rev:audacity:note:spectral-selection": {
-      "h": "1cbf89127402",
-      "t": "Selecionamos um bipe pelo tempo e pela frequência nos dois apps. Não tentamos removê-lo."
+      "h": "e077ecc753dc",
+      "t": "Os dois apps permitem selecionar um bipe por tempo e frequência; não tentamos removê-lo."
     },
     "rev:audacity:note:multitrack": {
       "h": "46915439c07f",

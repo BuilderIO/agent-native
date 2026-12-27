@@ -573,8 +573,8 @@
       "t": "适用于基于相同开源核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code 在大型文件上最先完成了“全部替换”。** 对超过一百万行进行排序时，Zed 快了几秒，同时也最擅长处理同时编辑。Agent-Native 中的 VS Code (OSS) 在这三项任务中都耗时最长。"
+      "h": "9a4eb835f530",
+      "t": "**在大文件上，VS Code 全局替换文本最快。Zed 排序和同时编辑多处最快。** Agent-Native 里的 VS Code (OSS) 三项工作都是最慢的。"
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -925,8 +925,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code 在大型文件上最先完成了全部替换。**对超过一百万行进行排序时，Zed 快了好几秒，同时编辑也领先。Agent-Native 中的 VS Code (OSS) 在这三项上都耗时最长。"
+      "h": "9a4eb835f530",
+      "t": "**在大文件上，VS Code 全局替换文本最快。Zed 排序和同时编辑多处最快。** Agent-Native 里的 VS Code (OSS) 三项工作都是最慢的。"
     },
     "cmp:vs-code:trial.method": {
       "h": "d2f2bfdb1b07",

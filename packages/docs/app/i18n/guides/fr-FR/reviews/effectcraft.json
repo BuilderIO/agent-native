@@ -65,16 +65,16 @@
       "t": "**Vous pouvez l’utiliser quand After Effects n’est pas une option.** Il s’ouvre dans un navigateur et fonctionne sous Linux, même si une personne sous Linux a dû attendre après chaque glissement. Une autre personne l’a choisi parce que sa version de macOS est trop ancienne pour la dernière version d’After Effects."
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "3cda1709c38e",
-      "t": "**Un titre peut conserver son arrière-plan transparent.** Un titre ProRes 4444 que nous avons exporté en ligne de commande est resté transparent par-dessus un autre clip."
+      "h": "76bb61878aec",
+      "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans l'édition que Get installe."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "8115433bcee0",
-      "t": "**L'exportation MP4 nous a déçus.** Chaque exportation H.264 que nous avons essayée dans l'édition installée avec Get a échoué sans produire de vidéo. ProRes a fonctionné, prévoyez donc en conséquence."
+      "h": "099b87de96bd",
+      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans l'édition que Get installe ; ProRes a fonctionné, prévoyez donc en conséquence."
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "82a1866f458b",
-      "t": "**Vos projets After Effects ne sont pas transférés correctement.** Après avoir reconnecté leurs vidéos et enregistré, nos projets avaient perdu des calques ou affichaient des barres de couleur dans After Effects. EffectCraft ne peut pas non plus exécuter les plug-ins After Effects ni charger les préréglages .ffx."
+      "h": "a0649cde7dc2",
+      "t": "**Votre travail After Effects ne bascule pas proprement.** Relier les rushes et enregistrer a, dans nos projets, soit supprimé des calques vidéo, soit laissé des barres de couleur de retour dans After Effects, et les plugins After Effects et les presets .ffx ne fonctionnent pas."
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -189,8 +189,8 @@
       "t": "0 sur 20 intacts"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "5a9a8f499c03",
-      "t": "Les vidéos restent introuvables tant que vous ne sélectionnez pas à nouveau chaque clip. Après l’avoir fait et enregistré, **8 des 20 projets avaient perdu leurs calques vidéo**."
+      "h": "023d1263f8f5",
+      "t": "Les clips manquants doivent être choisis à nouveau avant l'enregistrement. **Huit de nos 20 projets ont perdu des calques vidéo à l'enregistrement.**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
@@ -205,16 +205,16 @@
       "t": "Les vidéos s’affichent dans les 20 projets"
     },
     "rev:effectcraft:compat.table.row[3].c[1]": {
-      "h": "84f949af8c40",
-      "t": "Après avoir modifié uniquement un titre et une image clé, After Effects affichait toujours les vidéos. Ouvrez la copie enregistrée sur l’ordinateur où After Effects trouve les clips d’origine."
+      "h": "ff207f7f90d0",
+      "t": "Une petite modification de titre ou d'image clé peut conserver les rushes intacts si vous sautez le nouvel adressage. Ouvrez la copie enregistrée sur l'ordinateur où After Effects retrouve les clips d'origine."
     },
     "rev:effectcraft:story:back-to-after-effects.heading": {
       "h": "e8a107d3c96a",
       "t": "Peut-on renvoyer un projet dans After Effects ?"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "c52351862752",
-      "t": "**Pas en toute sécurité s'il contient de la vidéo.** Après avoir reconnecté les clips manquants et enregistré, aucun de nos projets de test n'est ressorti intact. Certains ont perdu des calques vidéo. Les autres ont affiché des barres de couleur dans After Effects là où la vidéo devait se trouver."
+      "h": "430fc638e5a2",
+      "t": "**Pas en toute sécurité s'il contient de la vidéo.** Reconnecter les clips manquants et enregistrer a, dans nos projets, soit supprimé des calques vidéo, soit laissé After Effects afficher des barres de couleur."
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
       "h": "ca3f97f08ded",
@@ -417,8 +417,8 @@
       "t": "EffectCraft inclut un incrustateur sur fond vert."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "464d1d5eba12",
-      "t": "EffectCraft propose l’export H.264 MP4, mais nos trois essais ont échoué dans l’édition que vous installez avec Get."
+      "h": "0744239f19e8",
+      "t": "L'export MP4 H.264 a échoué à chaque essai dans l'édition que Get installe."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -485,8 +485,8 @@
       "t": "Augmentation de la taille d'un calque de titre fictif Harbor Nights dans EffectCraft, de 72px à 92px."
     },
     "rev:effectcraft:perf": {
-      "h": "14f9768ed222",
-      "t": "**Attendez-vous à une longue attente lors du rendu dans EffectCraft.** Douze secondes de vidéo 1080p lui ont pris environ 91 secondes, contre moins de neuf dans After Effects.\n\nLes prévisualisations sont plus proches. Préparer 300 images pour une lecture fluide a pris environ 13 secondes contre neuf, et afficher huit images en pleine résolution a pris environ trois secondes contre une.\n\nNous avons chronométré l'édition web d'EffectCraft dans Chrome avec un projet composé de rectangles en mouvement, un projet avec de la vidéo, du texte ou des effets peut donc se comporter différemment."
+      "h": "96d503c6ebb0",
+      "t": "**Attendez-vous à des rendus beaucoup plus lents dans EffectCraft.** Le rendu prenait environ dix fois plus de temps qu'After Effects, tandis que construire et parcourir les aperçus restait plus proche.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",

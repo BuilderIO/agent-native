@@ -33,8 +33,8 @@
       "t": "Mover elementos por un cartel resulta muy parecido a Photoshop, y es fácil localizar las capas en el panel. Use Import en lugar de Open Project para abrir un archivo PSD."
     },
     "rev:compositor:snag": {
-      "h": "d3905bd668a3",
-      "t": "Compositor le avisa cuando convierte los objetos inteligentes en capas de imagen normales, así que cambiar un logotipo en varias maquetas pasa a ser una tarea manual. PhotoCraft conservó los objetos inteligentes en las dos muestras pequeñas que probamos."
+      "h": "53d43ce69290",
+      "t": "Compositor te avisa cuando convierte Smart Objects en capas de imagen normales, así que sustituir un logotipo en varias maquetas se vuelve un trabajo manual."
     },
     "rev:compositor:proof": {
       "h": "2c87233075bb",
@@ -73,8 +73,8 @@
       "t": "**Quitó más fondo que PhotoCraft.** Photoshop conservó más plumas finas y vaporosas del búho."
     },
     "rev:compositor:v.bad[0]": {
-      "h": "6f7e5d17ddc3",
-      "t": "**Revise los colores y las letras después de importar.** Vimos sombras verdes volverse amarillas y una ciudad perder su última letra, tanto en pantalla como en la imagen exportada."
+      "h": "a8958bdf870b",
+      "t": "**Comprueba también la imagen exportada, además del lienzo.** Las sombras verdes se volvieron amarillas y un nombre de ciudad perdió su última letra en ambos lugares."
     },
     "rev:compositor:v.bad[1]": {
       "h": "7bfa3e358531",
@@ -101,36 +101,32 @@
       "t": "Compositor con el sol desplazado a la izquierda, detrás de la costa de Riviera"
     },
     "rev:compositor:perf": {
-      "h": "ab4735a165b3",
-      "t": "**Compositor ahorró más tiempo en las exportaciones PNG a tamaño completo** en el Mac. Un PNG tardó unos 1.6 segundos en Compositor y 3.3 en PhotoCraft.\n\nAbrir el PSD por capas y volver a guardarlo estuvo más reñido. Compositor terminó cada tarea menos de medio segundo antes que PhotoCraft."
+      "h": "0e1ad4bacdb3",
+      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad de tiempo** que PhotoCraft en el mismo Mac. Para abrir y guardar un PSD por capas, la diferencia fue de menos de medio segundo en ambos sentidos."
     },
     "rev:compositor:method[0][0]": {
       "h": "1c48a9b2eb7d",
       "t": "Photoshop es la referencia para su propio formato, así que no lo probamos por separado. En General, obtiene la puntuación máxima."
     },
     "rev:compositor:method[1][0]": {
-      "h": "946026c6b0b6",
-      "t": "Usamos Compositor 2.1.1 para los PSD de muestra y sus copias guardadas, los recortes, la eliminación de objetos, la foto del espacio y el nombre de la ciudad. Nuestra copia funcionó sin conexión, con las comprobaciones de actualizaciones y el acceso a los ajustes de ChatGPT y Claude desactivados. También intentamos abrir 10 archivos publicados de Pixelmator Pro (.pxd) en Compositor 2.1.1 en un Mac con chip de Apple; no se abrió ninguno. Usamos la versión 1.9.5 sin esas limitaciones para mover el sol, devolver el cartel a Photoshop y volver a abrir un proyecto guardado."
+      "h": "642d5e7ac61a",
+      "t": "PhotoCraft conservó los Smart Objects en ambas muestras pequeñas que probamos."
     },
     "rev:compositor:method[2][0]": {
+      "h": "9752c70f88af",
+      "t": "Usamos Compositor 2.1.1 para los PSD de muestra y sus copias guardadas, los recortes, la eliminación de objetos, la foto espacial y el nombre de la ciudad. Nuestra copia funcionó sin conexión, con las comprobaciones de actualización y el acceso a los ajustes de ChatGPT y Claude desactivados."
+    },
+    "rev:compositor:method[3][0]": {
+      "h": "44d4b72758e9",
+      "t": "También intentamos abrir 10 archivos de Pixelmator Pro (.pxd) publicados en Compositor 2.1.1 en un Mac con Apple silicon; ninguno se abrió. Usamos la versión 1.9.5 sin esas limitaciones para mover el sol, enviar el póster de vuelta a Photoshop y volver a abrir un proyecto guardado."
+    },
+    "rev:compositor:method[4][0]": {
       "h": "50bcea770e22",
       "t": "Usamos plantillas gratuitas de Photoshop de dos sitios de diseño con la versión web de PhotoCraft 0.24.6 y Compositor 1.9.5. Comparamos el aspecto de cada plantilla en la app y en Photoshop. Después, hicimos una edición en la app, guardamos un PSD y lo comparamos en Photoshop con la misma edición hecha allí. Un script comprobó que cada edición estuviera presente. Dos revisores de IA compararon las imágenes sin saber qué app había usado cada una. Cuando no coincidían, decidía un tercero. Pensábamos usar 20 plantillas, pero solo 19 cumplían los requisitos de la prueba. Una descarga superaba nuestro límite habitual de 100 MB. Tras descartar otras, subimos el límite a 250 MB para incluirla. Principales problemas de las plantillas que fallaron en Compositor: textura, luz o sombreado ausentes o más planos (7) y colores claramente distintos (2)."
     },
-    "rev:compositor:method[3][0]": {
+    "rev:compositor:method[5][0]": {
       "h": "13bf3a279762",
       "t": "Los archivos de muestra pequeños no cuentan para la nota. Compositor abrió 23 de los 26 PSD de muestra. Excluimos los tres archivos de 32 bits que no pudo abrir y una mesa de trabajo. De los 22 que comparamos, diez se veían bien en Compositor. Añadimos una capa vacía a esos diez y exportamos los PSD. Un script los volvió a abrir en Photoshop. Nueve seguían viéndose bien con la edición aplicada, aunque cinco eran menos editables. Permitimos una diferencia de hasta ocho niveles por canal de color, en una escala de 0 a 255."
-    },
-    "rev:compositor:method[4][0]": {
-      "h": "cc1f058044a1",
-      "t": "Mantuvimos los ajustes predeterminados para el recorte y la eliminación de objetos. También probamos Advanced para el recorte. No cuentan para la nota de funciones. "
-    },
-    "rev:compositor:method[4][1]": {
-      "h": "4aa70c3663f9",
-      "t": "Pasos y resultados"
-    },
-    "rev:compositor:method[5][0]": {
-      "h": "959e3228a011",
-      "t": "Imagen de Photoshop: el título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
     },
     "rev:compositor:compat.heading": {
       "h": "b3f2789b3fa8",
@@ -169,8 +165,8 @@
       "t": "10 de 19 aprobadas"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "ff3413f9a6fd",
-      "t": "Diez de las 19 plantillas se veían bien tanto en Compositor como al volver a abrirlas en Photoshop, con nuestra edición intacta. **Siete perdieron textura o sombreado** y dos cambiaron de color."
+      "h": "1bc9faf5a370",
+      "t": "**Comprueba la textura y el sombreado** antes de enviar un diseño de vuelta a Photoshop. Siete plantillas perdieron textura o sombreado y dos cambiaron de color."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
@@ -185,8 +181,8 @@
       "t": "9 de 10 se veían bien"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "db41207192a8",
-      "t": "Nueve de las diez copias seguían viéndose bien en Photoshop después de añadir una capa vacía, pero cinco de esas nueve eran más difíciles de editar. En otro póster, Compositor **convirtió el texto en píxeles**."
+      "h": "ddaeb00b6d86",
+      "t": "Cinco de las nueve copias que se veían bien en Photoshop eran más difíciles de editar, aunque solo habíamos añadido una capa vacía. En un póster aparte, Compositor **convirtió el texto en píxeles**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
@@ -201,8 +197,8 @@
       "t": "Rechazó los 10 que probamos"
     },
     "rev:compositor:compat.table.row[4].c[1]": {
-      "h": "e272a76f2fd2",
-      "t": "Compositor no incluye PXD entre los formatos compatibles y no pudo leer ninguno de los 10 archivos que probamos. **Exporte primero un PNG o PSD** desde Pixelmator Pro."
+      "h": "99037ace405a",
+      "t": "**Exporta primero un PNG o un PSD** desde Pixelmator Pro. Compositor no es compatible con archivos PXD."
     },
     "rev:compositor:story:daily-editing.heading": {
       "h": "28dffc89b9c5",
@@ -265,8 +261,8 @@
       "t": "¿Debería conectar ChatGPT o Claude?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "bd3a795dd68a",
-      "t": "**Solo necesita conectar la cuenta si quiere que un asistente edite el proyecto abierto.** Revisamos el código del servidor MCP de Compositor para inspeccionar y editar capas, sin conectar ChatGPT ni Claude."
+      "h": "a933b2de6d28",
+      "t": "**Conecta un asistente solo si quieres que trabaje en el proyecto abierto.** El código de Compositor admite inspeccionar y editar capas, pero no hemos probado ninguna de las dos cosas con ChatGPT ni con Claude."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -297,8 +293,8 @@
       "t": "¿Puede eliminar un objeto de una foto?"
     },
     "rev:compositor:story:removing-objects.b[0].t[0]": {
-      "h": "bd5d211fecda",
-      "t": "**Es fácil eliminar pequeñas distracciones.** Dos estrellas brillantes desaparecieron limpiamente sobre una nebulosa suave."
+      "h": "8feb682a9c1f",
+      "t": "**Los objetos pequeños sobre un fondo suave son más fáciles de eliminar.** Ambas estrellas brillantes desaparecieron limpiamente de nuestra foto de nebulosa."
     },
     "rev:compositor:story:removing-objects.b[1].t[0]": {
       "h": "7012530331dc",
@@ -453,8 +449,8 @@
       "t": "**Revise la última letra de cada línea antes de publicar.** Compositor mostró NICE como NIC y LYON como LYO, tanto en pantalla como en la exportación, incluso con la fuente instalada.\n\nPhotoshop y PhotoCraft mostraron las dos palabras completas. Pruebe primero PhotoCraft para carteles con mucho texto."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "6e1fa292a121",
-      "t": "Al ampliar el cuadro de texto apareció la letra que faltaba, pero tuvimos que volver a centrar la palabra. Es una solución rápida para un póster y lenta para una serie."
+      "h": "17d840f49763",
+      "t": "Deja espacio extra para el rótulo. Ensanchar nuestro cuadro de texto recuperó la última letra, pero tuvimos que volver a centrar la palabra."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
@@ -699,6 +695,18 @@
     "hl:compositor[1].source": {
       "h": "91939820d0f7",
       "t": "OSXDaily, 2026"
+    },
+    "rev:compositor:method[6][0]": {
+      "h": "cc1f058044a1",
+      "t": "Mantuvimos los ajustes predeterminados para el recorte y la eliminación de objetos. También probamos Advanced para el recorte. No cuentan para la nota de funciones. "
+    },
+    "rev:compositor:method[6][1]": {
+      "h": "4aa70c3663f9",
+      "t": "Pasos y resultados"
+    },
+    "rev:compositor:method[7][0]": {
+      "h": "959e3228a011",
+      "t": "Imagen de Photoshop: El título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
     }
   }
 }

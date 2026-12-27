@@ -329,8 +329,8 @@
       "t": "Um colega ainda consegue editar minha peça do SOLIDWORKS?"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**Use STEP para a forma e envie um desenho se as cores forem importantes.** Duas peças perderam as cores quando arredondamos as bordas no FreeCAD.\n\nNão verificamos se os nomes das peças são preservados ao exportar do SOLIDWORKS."
+      "h": "e110a2c4bf1d",
+      "t": "**Use STEP para a forma e envie um desenho se as cores importam.** Arredondar bordas em uma peça STEP importada no FreeCAD pode descartar cores de faces (duas peças perderam as delas).\n\nNão conferimos se os nomes das peças sobrevivem a uma exportação do SOLIDWORKS."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -385,8 +385,8 @@
       "t": "Forma STEP, sem esboços"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "424e8d28abc8",
-      "t": "Em uma verificação separada em seis formatos, **17 de 20 arquivos mantiveram sua forma** depois que um script os salvou e reabriu no FreeCAD no Linux. Ambos os arquivos IGES abriram como superfícies, então não conseguimos editá-los como peças sólidas."
+      "h": "c221dd9e02a7",
+      "t": "Em seis formatos CAD e de malha, **17 de 20 arquivos mantiveram sua forma** depois de salvos e reabertos no FreeCAD. Arquivos IGES podem importar como superfícies em vez de sólidos editáveis."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -421,8 +421,8 @@
       "t": "Requer o plano Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que funciona no Windows."
+      "h": "c5a1f6fb5075",
+      "t": "**O SolidCraft parece bem mais ágil que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD pode parecer um pouco mais rápido ao escalar o modelo inteiro, mas salve primeiro porque o nosso travou uma vez ao redimensionar.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -681,8 +681,8 @@
       "t": "Hacker News, 2025, sobre a versão 1.0"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**O SolidCraft pareceu rápido em comparação com o FreeCAD**, especialmente ao abrir nosso modelo grande. Conseguimos ver o modelo inteiro em cerca de um segundo no SolidCraft, contra oito segundos no FreeCAD.\n\nO SolidCraft também exportou o modelo em cerca de metade do tempo. O FreeCAD redimensionou o modelo meio segundo mais rápido, embora tenha travado uma vez durante essa tarefa.\n\nTestamos um modelo grande em um Mac. Não cronometramos o SOLIDWORKS, que funciona no Windows."
+      "h": "c5a1f6fb5075",
+      "t": "**O SolidCraft parece bem mais ágil que o FreeCAD** ao abrir e exportar um conjunto STEP pesado. O FreeCAD pode parecer um pouco mais rápido ao escalar o modelo inteiro, mas salve primeiro porque o nosso travou uma vez ao redimensionar.\n\nO SOLIDWORKS não é cronometrado aqui porque só roda no Windows, e as velocidades podem diferir em outros modelos."
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",

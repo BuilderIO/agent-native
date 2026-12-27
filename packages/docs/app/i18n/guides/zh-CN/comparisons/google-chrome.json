@@ -525,8 +525,8 @@
       "t": "Google Chrome 顶部有五个标签页，其中三个归在蓝色的“Winter trip”标签组中，页面显示一篇虚构的 Larkhollow Journal 文章，配有海岸灯塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen 生成一页缩略图的速度比 Chrome 和 Brave 快了三倍多**。它打开长手册和大表格也最快。尽管等级不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+      "h": "a56643c261a0",
+      "t": "**Zen 绘制缩略图页面比 Chrome 或 Brave 快得多**，长手册和大表格也是它最先完成。Chrome 和 Brave 在三项工作中都很接近。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen 绘制缩略图页面的速度比 Chrome 和 Brave 快三倍以上**。它也最先完成了长手册和大表格的绘制。尽管三者评分不同，Chrome 和 Brave 在这三项测试中的表现都很接近。"
+      "h": "a56643c261a0",
+      "t": "**Zen 绘制缩略图页面比 Chrome 或 Brave 快得多**，长手册和大表格也是它最先完成。Chrome 和 Brave 在三项工作中都很接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "1bd078dc1e7d",
@@ -729,8 +729,8 @@
       "t": "Firefox 的评分来自另一次与 Brave、Zen 和 Chromium 进行的 Linux 测试。Brave 和 Zen 保留 Mac 测试评分。"
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "cba37f190cc5",
-      "t": "Firefox 在我们单独进行的 Linux 测试中获得了 A 级。三项任务的中位耗时都只比 Zen 多 51 毫秒以内。这里列出 Brave、Zen 和 Chromium 的 Linux 耗时供参考。Chrome、Brave 和 Zen 保留 Mac 测试评分。"
+      "h": "5a8a86ccb52d",
+      "t": "在 Linux 上，Firefox 在三项工作中都与 Zen 接近。Brave 和 Chromium 每项都更慢。Chrome、Brave 和 Zen 保留上面的 Mac 等级。"
     },
     "cmp:google-chrome:add[0].method": {
       "h": "d0d8aef890d4",
