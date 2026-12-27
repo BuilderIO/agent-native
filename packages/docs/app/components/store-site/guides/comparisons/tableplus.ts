@@ -394,13 +394,13 @@ export const tableplus: GuideData = {
     ],
     [
       "Who should stay with TablePlus?",
-      "**Stay if you’ve already paid and it suits you.** A one-time desktop license doesn’t run out. Stay, too, if you rely on its live boards. If it’s the iPhone app you’d miss, TablePro has a free one. And if two tabs are enough, the free version costs nothing for as long as you need it.",
+      "**Stay if you’ve already paid and it suits you**, or if you rely on its live dashboards. A one-time desktop license doesn’t run out, and two tabs stay free indefinitely.\n\nIf it’s the iPhone app you’d miss, TablePro also has a free one.",
       "TablePlus licenses",
       "https://tableplus.com/docs/utilities/licensing",
     ],
   ],
   takeaway:
-    "If you’ve outgrown the two tabs in free TablePlus, DBeaver Community and DbGate Community both let you keep two tables and a query open for free. Switch to DBeaver if you need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards.",
+    "**Switch to DBeaver if you’ve outgrown free TablePlus’s two tabs** and want the most depth, including visual PostgreSQL query plans.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus if you’ve already paid and it suits you**, or if you use its iPhone app or rely on its live dashboards.",
   method:
     "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community.",
 };

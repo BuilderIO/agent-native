@@ -152,12 +152,12 @@ export const conductor: GuideData = {
     ],
   },
   gridIntro:
-    "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer.\n\nPro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now.\n\nNeither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on.\n\nIf you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies.",
+    "**The main loss is Conductor Cloud**, which runs agents on a hosted computer on paid plans and lets Pro users share workspaces (live teamwork requires an invite-only Team plan).\n\nNeither T3 Code nor Emdash hosts cloud computers, so both need a machine of your own that stays on. On your own machine, T3 Code covers nearly everything for free and Emdash matches Conductor’s automatic separate copies.",
   feedback: [
     {
       name: "Conductor",
-      love: "“A beautiful clean UI, great UX and just an overall smooth experience,” writes one person, who calls it “a huge productivity boost”. For another, the automatic copy of the project for each agent is “the killer feature”.",
-      miss: "Openness and stability. “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”.",
+      love: "**Smooth UI and automatic worktrees.** “A beautiful clean UI, great UX and just an overall smooth experience,” writes one person, who calls it “a huge productivity boost”. For another, the automatic copy of the project for each agent is “the killer feature”.",
+      miss: "**Openness and stability.** “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”.",
       quotes: [
         {
           text: "a huge productivity boost",
@@ -187,8 +187,8 @@ export const conductor: GuideData = {
     },
     {
       name: "T3 Code",
-      love: "The way it handles many tasks. One person says “it’s so nice to be able to settle/snooze threads”. A “hardcore user of Conductor for a while” now calls T3 Code “excellent”.",
-      miss: "One person who switched misses how easily Conductor cleans up finished work and still opens a separate editor “just to jump to definitions”. Bugs and slowdowns come up in T3 Code’s public issue list. One person found it “too buggy” in a short trial, and others object that usage reporting is on by default.",
+      love: "**Managing many tasks at once.** One person says “it’s so nice to be able to settle/snooze threads”. A “hardcore user of Conductor for a while” now calls T3 Code “excellent”.",
+      miss: "**Cleanup, code navigation and early bugs.** One person who switched misses how easily Conductor cleans up finished work and still opens a separate editor “just to jump to definitions”. One person found it “too buggy” in a short trial, and others object that usage reporting is on by default.",
       quotes: [
         {
           text: "it's so nice to be able to settle/snooze threads",
@@ -221,37 +221,37 @@ export const conductor: GuideData = {
   questions: [
     [
       "Is Conductor shutting down?",
-      "No. In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close.",
+      "**No.** In November 2026 it said it was joining Meta and would close its cloud service, then on November 13 announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close.",
       "Conductor’s changelog",
       "https://www.conductor.build/changelog/0.94.2-conductor-is-back",
     ],
     [
       "Can I use my Claude or ChatGPT plan with T3 Code or Emdash?",
-      "Yes. T3 Code runs the Claude Code or Codex you’ve already signed in to. Emdash finds the agents installed on your machine and runs them on your own plans too.",
+      "**Yes.** T3 Code runs the Claude Code or Codex you’ve already signed in to, and Emdash finds the agents installed on your machine and runs them on your own plans too.",
       "Claude in T3 Code",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-claude.md",
     ],
     [
       "Is Emdash free?",
-      "Yes. The desktop app is free and open source, and you can start without an Emdash account. Agent subscriptions are billed separately. Its maker’s team and cloud product is separate and is on a waitlist.",
+      "**Yes.** The desktop app is free and open source, and you can start without an Emdash account. Agent subscriptions are billed separately, and its maker’s team and cloud product is on a waitlist.",
       "Emdash’s license",
       "https://github.com/generalaction/emdash/blob/v1.2.24/LICENSE.md",
     ],
     [
       "Do any of these apps include AI models?",
-      "Emdash and T3 Code don’t. Conductor includes one free Meta model for work on your Mac, and otherwise uses your own plans.",
+      "**Only Conductor includes one.** Emdash and T3 Code use your own plans, while Conductor includes one free Meta model for work on your Mac.",
       "Conductor’s changelog",
       "https://www.conductor.build/changelog",
     ],
     [
       "Will agents ask before changing things?",
-      "Not always. T3 Code lets them run freely by default, and you can choose a stricter mode. Conductor can ask before some actions, but its agents have the same access to your Mac that you do, so important files need backups.",
+      "**Not always.** T3 Code lets them run freely by default, though you can choose a stricter mode. Conductor can ask before some actions, but its agents have the same access to your Mac that you do, so important files need backups.",
       "T3 Code’s permission modes",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/permission-modes.md",
     ],
     [
       "Does my code go to T3 Code’s servers?",
-      "Its makers say no. Your code goes from your computer to the company whose agent you use.",
+      "**Its makers say no.** Your code goes from your computer to the company whose agent you use.",
       "T3 Code’s common questions",
       "https://github.com/pingdotgg/t3code/blob/main/docs/user/faq.md",
     ],

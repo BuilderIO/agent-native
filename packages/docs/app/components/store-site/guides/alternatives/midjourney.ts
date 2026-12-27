@@ -44,7 +44,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Chikorita asked for an English castle on a hill at sunset, surrounded by forest. Midjourney chose the architecture and lighting.",
+        "**Describe a scene in plain words and let Midjourney fill in the style.** There’s no model to download, though it can miss small details in your prompt.",
       good: [
         "**You can show it what you mean.** If “old-fashioned” keeps giving you the wrong decade, try a reference picture from the right one.",
         "**It can get a presentation moving.** One person saved hours on slide illustrations, even after touching them up in Photoshop.",
@@ -60,6 +60,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           kind: "good",
           text: "I still use Midjourney, because all of these major players are so bad at stylistic and creative work.",
+          emphasis: "I still use Midjourney",
           source: "Hacker News, 2025",
           url: "https://news.ycombinator.com/item?id=46292074",
         },
@@ -80,6 +81,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         {
           kind: "bad",
           text: "I've only been using Midjourney but the other models you showcase really do adhere much better to the details of the prompt.",
+          emphasis: "other models you showcase really do adhere much better",
           source: "Hacker News, 2026",
           url: "https://news.ycombinator.com/item?id=46807122",
         },
@@ -87,7 +89,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I use a picture as a starting point in Midjourney?",
-          a: "Give Midjourney a reference picture and describe the scene. Expect details to change because it uses the picture as inspiration.",
+          a: "**Yes, as inspiration rather than an exact copy.** Give Midjourney a reference picture and describe the scene, and expect details to change.",
           sources: [
             [
               "Using reference pictures",
@@ -97,7 +99,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         {
           q: "Can I make a Midjourney picture larger?",
-          a: "Yes, Midjourney offers creative upscaling. Compare the two versions before sending one to print.",
+          a: "**Yes, with creative upscaling.** Compare the two versions before sending one to print.",
           sources: [
             [
               "Midjourney’s upscalers",
@@ -107,7 +109,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         },
         {
           q: "How can I give a series of pictures a similar look?",
-          a: "Rank pictures to build a personal style profile. Apply that profile to each prompt in the series.",
+          a: "**Rank pictures to build a personal style profile.** Apply that profile to each prompt in the series.",
           sources: [
             [
               "Midjourney personalization",
@@ -156,7 +158,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I run the same steps on many pictures at once?",
-            a: "Yes. A workflow can repeat the same group of steps for every item in a collection, such as every image a detector finds, or try several starting numbers one item at a time.",
+            a: "**Yes, through workflow loop nodes.** A workflow can repeat the same steps for every item in a collection or try several starting numbers one by one.",
             sources: [
               [
                 "InvokeAI on loop nodes in workflows",
@@ -166,7 +168,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Do I need an account for InvokeAI?",
-            a: "InvokeAI 7 normally asks you to create a local administrator account, then sign in with a username or email and a password. Email is optional, and its makers describe how to return to single-user mode.",
+            a: "**InvokeAI normally asks for a local administrator account**, with an optional email. Its makers describe how to return to single-user mode.",
             sources: [
               [
                 "InvokeAI installation",
@@ -180,7 +182,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Where do a picture’s settings go when I save it?",
-            a: "The file includes your prompt and settings when you download it. Recall all can restore them, so check what you’re sharing before sending the picture.",
+            a: "**Your prompt and settings travel inside the downloaded file.** Recall all can restore them, so check what’s attached before sharing a picture.",
             sources: [
               [
                 "InvokeAI on recalling settings from a picture",
@@ -190,7 +192,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can InvokeAI make a picture larger?",
-            a: "Yes, Upscale enlarges the picture with a dedicated model. Refine can then add detail based on your prompt.",
+            a: "**Yes, Upscale enlarges the picture with a dedicated model.** Refine can then add detail based on your prompt.",
             sources: [
               [
                 "InvokeAI upscaling",
@@ -270,7 +272,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I need an NVIDIA graphics card for ComfyUI?",
-            a: "Some AMD and Intel cards also work. On a Mac, ComfyUI Desktop requires an Apple chip and at least 8 GB of memory, with 16 GB recommended and more for larger models.",
+            a: "**No, some AMD and Intel cards also work.** On a Mac, ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended and more for larger models.",
             sources: [
               [
                 "ComfyUI’s requirements",
@@ -284,7 +286,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I copy someone else’s ComfyUI recipe?",
-            a: "Drop the PNG onto the canvas to recover any workflow stored inside. If nothing appears, ask for the workflow file and make sure you also have the required models and add-ons.",
+            a: "**Drop the PNG onto the canvas to load any saved workflow.** If nothing appears, ask for the workflow file and check that you have the required models and add-ons.",
             sources: [
               [
                 "ComfyUI’s workflow guide",
@@ -294,7 +296,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can ComfyUI make videos?",
-            a: "Yes, but video models need time and memory. One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro.",
+            a: "**Yes, though video models need heavy time and memory.** One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro.",
             sources: [
               [
                 "Making a clip from a photo",
@@ -349,14 +351,14 @@ export const midjourneyAlternatives: AlternativesGuide = {
               status: "partial",
               text: "PNG can carry its recipe (documentation)",
             },
-            "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. You’ll still need the models and add-ons it uses.",
+            "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. **You’ll still need the models and add-ons it uses.**",
           ],
         },
       ],
       caption:
         "A finished Midjourney picture doesn’t contain a workflow to edit and send back.",
     },
-    body: "Keep the prompt as well as the picture. If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
+    body: "**Keep the prompt as well as the picture.** If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it.",
     evidence: {
       label: "How ComfyUI saves a workflow",
       href: "https://docs.comfy.org/basic-concepts/workflow",
