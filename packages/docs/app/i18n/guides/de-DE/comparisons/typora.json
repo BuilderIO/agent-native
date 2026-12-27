@@ -125,8 +125,8 @@
       "t": "**MarkText kommt Typoras live formatierter Seite am nächsten und ist kostenlos**, aber wegen eines Fehlers beim Speichern von Tabellen unter Linux und einer möglichen Startblockade auf dem Mac sollten Sie zuerst mit Kopien arbeiten."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "500f15d1384b",
-      "t": "**Sie können zur Markdown-Quelle wechseln.** Die meisten Formatierungszeichen verschwinden beim Tippen. Sieht eine Tabelle falsch aus, wechseln Sie vor dem Speichern zur Quellansicht."
+      "h": "9f454be4e15b",
+      "t": "**Sie können zum Markdown-Quelltext wechseln.** Die meisten Formatierungszeichen verschwinden während des Tippens. Nehmen Sie bei einer breiten Tabelle Ihre Bearbeitung zuerst in der Quellansicht (Ctrl+E) vor und arbeiten Sie an einer Kopie."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",

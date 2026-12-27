@@ -129,16 +129,12 @@
       "t": "Ghostty 是免費的開放原始碼終端機，**開啟後直接進入您的 shell，沒有帳號或 AI 介面**。"
     },
     "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
-    },
-    "alt:warp:app:ghostty.slides[0].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
       "h": "3bcf96409152",
       "t": "Ghostty 搜尋 reftable 的框，有四個符合項中一個以橘色挑出，其餘是黃色"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -731,6 +727,10 @@
     "cmp:warp:fb[1].q[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters，2026"
+    },
+    "alt:warp:app:ghostty.slides[1].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
     }
   }
 }

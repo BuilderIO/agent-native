@@ -181,12 +181,12 @@
       "t": "OpenClaw は自分で実行するオープンソースのアシスタントで、**繰り返し行うちょっとした作業や、自分で編集できるメモリファイル向けに作られています**。"
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "左側に未払い請求書についてのチャット、右側にグラフと顧客一覧のダッシュボードが表示されたOpenClaw"
+      "h": "52395d45a112",
+      "t": "毎週の望遠鏡ニュースを届ける OpenClaw の自動化。月曜の午前にチャットへ送るスケジュールで有効になっていますが、まだアクティビティはありません"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "VictoriaとVancouverの料金を比較する表と、後から運賃の値下がりを知らせる通知が表示されたOpenClawのチャット"
+      "h": "a14abee8aca8",
+      "t": "左側に未払い請求書についてのチャット、右側にグラフと顧客一覧のダッシュボードが表示されたOpenClaw"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, 2026年3月"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "VictoriaとVancouverの料金を比較する表と、後から運賃の値下がりを知らせる通知が表示されたOpenClawのチャット"
     }
   }
 }

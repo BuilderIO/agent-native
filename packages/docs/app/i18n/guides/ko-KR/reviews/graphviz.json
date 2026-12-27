@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "와이어프레임과 앱 디자인을 만드는 경우"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Graphviz Online의 3월 업데이트를 확인했습니다. 나머지 열한 달의 웹 편집기 업데이트는 확인할 수 없었습니다."
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업 방식이 다릅니다."

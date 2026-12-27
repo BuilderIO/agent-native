@@ -129,16 +129,12 @@
       "t": "Ghostty 是一款免费开源终端，**打开后直接进入 shell，没有账户要求或 AI 界面**。"
     },
     "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列着 harbor 文件和三项通过的检查。窗口分成两半，右边是新提示符。接着右边关了。"
-    },
-    "alt:warp:app:ghostty.slides[0].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列着 harbor 文件和三项通过的检查。窗口分成两半，右边是新提示符。接着右边关了。"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
       "h": "3bcf96409152",
       "t": "Ghostty 有个搜 reftable 的搜索框，四个匹配里一个橙色标出，其余黄色。"
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty 列着 harbor 文件和三项通过的检查。窗口分成两半，右边是新提示符。接着右边关了。"
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -731,6 +727,10 @@
     "cmp:warp:fb[1].q[4].source": {
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
+    },
+    "alt:warp:app:ghostty.slides[1].clip.alt": {
+      "h": "6bc431f42149",
+      "t": "Ghostty 列着 harbor 文件和三项通过的检查。窗口分成两半，右边是新提示符。接着右边关了。"
     }
   }
 }

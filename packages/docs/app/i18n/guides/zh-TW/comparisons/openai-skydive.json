@@ -274,8 +274,8 @@
       "t": "Opensky README"
     },
     "alt:openai-skydive:app:deskdive.intro": {
-      "h": "d66b36bba9df",
-      "t": "DeskDive 是免費的開源桌面控制工具，適用於 Linux、Mac 和 Windows。它透過 MCP 為你已在用的程式代理，或本機 Ollama 模型，提供桌面上的眼睛和手。它自己的語音路線需要雲端金鑰，所以本機路線只有文字。"
+      "h": "01f10d6a35db",
+      "t": "DeskDive 是一款免費、開源的桌面控制工具，適用於 Linux、Mac 與 Windows。它能讓你已在使用的程式代理，或本機 Ollama 模型，透過 MCP 擁有桌面視野與操作能力。若要使用語音輸入，你需要連接一項語音服務。"
     },
     "alt:openai-skydive:app:deskdive.slides[0].alt": {
       "h": "ff9a1c3ea0a1",
@@ -302,16 +302,16 @@
       "t": "**Guide 模式只會指。** 製作方表示，除非你切換模式，Guide 模式只會在畫面上標示目標，不會按一下，浮動 HUD 也會在截圖中隱藏。我們在 Dec 26, 2026 於 Linux 上看到標示部分有運作：DeskDive 在畫面上替星期五可頌的儲存格貼了標籤，沒有按一下，也沒有改變儲存格。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[0]": {
-      "h": "47eb4b5d2133",
-      "t": "**這裡沒有語音應用程式。** DeskDive 是手部的那一層：你仍需要已連接的代理應用程式來對話，任何語音都會透過那個代理，而不是 DeskDive 自己。"
+      "h": "fc863493501e",
+      "t": "**語音功能需要額外設定。**你可以在電腦上執行 whisper.cpp 等語音服務，無需雲端金鑰，或連接雲端服務供應商。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[1]": {
       "h": "1118038d4e75",
       "t": "**這是開發人員工具。** 設定是指把 DeskDive 註冊到代理 CLI，或用設定接線 MCP，不是打開應用程式開口說話。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[2]": {
-      "h": "e3438d063cbf",
-      "t": "**在我們的 Linux 本機測試中，從未發生編輯。** Dec 26, 2026 用 DeskDive 的本機 Ollama 大腦時，第一輪那台機器上沒有任何模型回合完成，所以每個打字步驟都在行動前停下，表格從未改變。在顯示卡上模型呼叫完成了，但仍沒有產出答案，也沒有編輯，畫面停在 Running，Escape 也沒有停下執行。語音沒有測試：這個二進位檔的語音路線需要雲端金鑰，這次測試沒有用。雲端供應商和已登入的程式代理也沒有測試。"
+      "h": "f0d2b4c7697b",
+      "t": "**在我們的本機 Linux 測試中，沒有任何編輯發生。**2026 年 12 月 26 日，在 DeskDive 的本機 Ollama 大腦運作下，該機器第一輪沒有任何模型回應完成，因此每一步輸入都在執行前停住，工作表從未變更。在配備顯示卡的機器上，模型呼叫可以完成，但仍未產生答案或編輯，畫面停留在 Running，Escape 也無法停止執行。我們未測試語音、雲端服務供應商或已登入的程式代理。"
     },
     "alt:openai-skydive:app:deskdive.rev.q[0].text": {
       "h": "2ae2a07d3852",
@@ -326,8 +326,8 @@
       "t": "除了 DeskDive，我還需要什麼？"
     },
     "alt:openai-skydive:app:deskdive.rev.qa[0].a": {
-      "h": "4232d7cd9afc",
-      "t": "需要一個驅動它的代理：製作方列出的程式代理之一（Claude Code、Codex、OpenCode、Cursor、Antigravity 或 GitHub Copilot CLI）透過 MCP 連接、DeskDive 會啟動的已安裝代理 CLI，或在 loopback 上的本機 Ollama 模型。沒有這些東西，DeskDive 自己不會對話。DeskDive 自己的語音路線需要雲端金鑰，所以本機路線下仍未測試。"
+      "h": "46216f9b14df",
+      "t": "要驅動它的代理：廠商列出的程式代理之一（Claude Code、Codex、OpenCode、Cursor、Antigravity 或 GitHub Copilot CLI，透過 MCP 連接）、DeskDive 可啟動的已安裝代理 CLI，或在本機 loopback 上執行的 Ollama 模型。缺少以上任何一項，DeskDive 本身不會對話。若要本機語音輸入，請連接 whisper.cpp 等獨立轉錄服務。"
     },
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[0]": {
       "h": "f04647c15c9e",
@@ -542,20 +542,20 @@
       "t": "2026 年 12 月 26 日，我們在租用的 Linux 機器上測試每個免費選項（有些步驟失敗後重試，記錄有註明每一次嘗試），用同一張虛構的 Harbor Bakery 試算表，在 LibreOffice Calc 中，走它免金鑰的本機途徑：Freefall 用本機視覺模型打字，Opensky 用它建議的本機模型和合成語音檔，DeskDive 用本機 Ollama 大腦和打字的提示，LocalDive 先用最小的（tiny）模式打字，再用它建議的平衡模式在 NVIDIA L4 卡上打字（兩次都是 6 步中 0 步；點錯了單價儲存格，即使重試已存的試算表也沒有變）。所有執行都用 Linux x86_64 版本：Freefall 0.3.2 (Freefall-linux-x86_64.AppImage)、Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage，開發者官方的 Linux AppImage)、DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz)，以及 LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl，先 tiny 後 balanced 模式)。執行步驟在網路關閉下運行，失敗步驟會停止並記錄，沒有用到帳號、付費金鑰或真正的麥克風。Skydive 本身沒有執行：它需要付費的 ChatGPT 方案，所以它的各列來自 OpenAI 的公告和價格頁面，於 2026 年 12 月 26 日閱讀。第一輪用的是沒有顯示卡的小型本機模型，這限制了它對託管模型或 Mac 和 Windows 的證明力。LocalDive 的中斷、交回和復原步驟在兩輪中都無法展示。第二輪在租用的 Linux 機器上用 NVIDIA L4 顯示卡和每個應用程式建議或推薦的本機模型執行，並開啟輔助使用功能：Opensky 的合成語音讀回正確，Escape 停下了它（滑鼠沒有），但它點錯儲存格，輸入到星期一的 muffins 裡（1830 最後存到那裡），之後要它復原時，它假裝宣稱已完成兩項不在已存試算表中的變更；DeskDive 完成的模型呼叫沒有產生回答，也沒有編輯，Escape 也沒有停下它；Freefall 的模型在 Linux 背景模式下每次都在第一個指令被拒絕，這對 Mac 上的 Freefall 說明力有限；LocalDive 的平衡模式還是選了單價儲存格，它的口說請求也被聽錯，並以澄清問題回答而不是行動。一個試算表、一個 Linux 設定，而且只有本機模型：付費雲端模型、Mac 和 Windows 沒有測試，它們的表現可能好得多。"
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "3b21c68ae2d6",
-      "t": "OpenAI 描述在 Mac 和 Windows 上跟 Skydive 說話；我們沒有執行過它。Freefall 的 Linux 版本沒有語音輸入，DeskDive 的語音需要雲端金鑰，所以這裡兩者都沒有用語音測試。Opensky 聽到了我們預錄的語音，在顯示卡上也用語音正確讀回星期五的數量。LocalDive 的語音可以離線運行，但兩次口說請求都聽錯了，並以問題回答而不是行動。"
+      "h": "26226ea2c543",
+      "t": "OpenAI 表示 Skydive 支援 Mac 與 Windows 的語音輸入。我們尚未執行 Skydive。DeskDive 需要獨立的語音服務，該服務可在本機執行。我們在 DeskDive 與 Freefall 中使用輸入，其中 Freefall 的 Linux 版本沒有語音輸入。Opensky 在配備顯示卡的機器上正確讀回週五的數量。LocalDive 在離線狀態下執行，但兩個請求都聽錯，並提出問題而非執行操作。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "8bbe3e111ae0",
-      "t": "OpenAI 說 Skydive 常常在你還沒說完就開始行動；我們沒有執行過它。我們的 Linux 測試沒有任何東西顯示應用程式在句子中途開始。我們的語音是預錄的完整句子，無法顯示那種行為，而且 Freefall 是打字的，因為它的 Linux 版本沒有語音輸入。"
+      "h": "fcca89cc5824",
+      "t": "OpenAI 表示 Skydive 常在你尚未說完時就開始執行。我們尚未執行它。Freefall 的命令列工具可從部分轉錄文字開始執行。DeskDive 與 LocalDive 會等到最終轉錄文字才開始任務。我們無法確認 Opensky 何時開始。我們的 Linux 測試使用輸入的請求或預錄句子，因此無法呈現這一點。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
       "t": "我們在 Linux 上用本機模型要求每個免費應用程式改一張虛構試算表中的一個數字，結果沒有一個正確改到要求的儲存格。Opensky 改錯了儲存格，後來還宣稱已成功完成不在已存試算表中的變更。LocalDive 用 tiny 和 balanced 兩種模型都完成了 6 個打字步驟中的 0 個。Freefall 在 Linux 背景模式下不會編輯，DeskDive 從來沒有編輯過儲存格；它唯一看得見的成功是把儲存格標亮。"
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "66e04045de63",
-      "t": "OpenAI 列出停止按鈕、按兩次 Escape、啟動快捷鍵，或移動滑鼠；我們沒有執行過它。在 Linux 上，Escape 停下了一個執行中的 Opensky，但移動滑鼠沒有。移動滑鼠和 Escape 都沒有停下 Freefall 或 LocalDive 的執行（停止訊號有一次停下了 Freefall），DeskDive 則沒有展示出任何停止方式。"
+      "h": "3231d7f6a1b5",
+      "t": "OpenAI 列出停止按鈕、連按兩次 Escape、啟動快捷鍵或移動滑鼠。我們尚未執行 Skydive。DeskDive 文件記載有語音停止指令，LocalDive 列出 Stop 按鈕，但我們在 Linux 上都無法示範停止操作。Escape 停止了 Opensky。停止訊號曾成功停止 Freefall 一次。滑鼠移動並未停止 Opensky、Freefall 或 LocalDive，Escape 也未停止 Freefall 或 LocalDive。"
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "dab31facc5e2",
@@ -712,6 +712,10 @@
     "cmp:openai-skydive:link[5]": {
       "h": "5f47b0a117e2",
       "t": "GitHub 上的 LocalDive"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
+      "h": "51eabd3ee4eb",
+      "t": "DeskDive 語音設定"
     }
   }
 }

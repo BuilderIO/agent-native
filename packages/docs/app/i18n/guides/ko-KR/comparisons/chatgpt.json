@@ -733,12 +733,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Jan 개발자는 이전 채팅을 가져오는 방법을 제공하지 않으므로 레시피 채팅을 Jan으로 옮기는 테스트를 할 수 없었습니다."
+      "h": "cd7a4fa83da1",
+      "t": "Jan 0.8.8은 Mac에서 새 프로젝트 세 개에 각각 들어 있는 파일 10개의 텍스트를 모두 인덱싱했습니다. 파일은 직접 작성했기 때문에 등급은 없습니다. 파일에 관한 답변은 테스트하지 않았고 ChatGPT에서 과거 채팅을 가져오지도 않았습니다."
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",

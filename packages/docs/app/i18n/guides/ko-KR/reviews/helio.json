@@ -101,8 +101,8 @@
       "t": "Mac에서 Helio로 내보낸 16개 음표 멜로디의 음높이, 시작 시간, 길이가 모두 작성한 내용과 일치했습니다. 각 음표의 MIDI 벨로시티는 96에서 95로 낮아졌습니다."
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "Helio 3.18의 소스 코드를 확인했습니다. 파일 열기 대화상자는 .helio 및 MIDI 파일을 지원하며, 코드에는 Live Set 로더가 없습니다. Mac에서 Helio 3.18을 빌드했지만 테스트에 사용할 검증된 빈 Live Set은 없었습니다."
+      "h": "53704dfd55fb",
+      "t": "Mac의 Helio 3.18에서는 Open a project에서 빈 Ableton Live 9.1.5 Set을 선택했습니다. Helio는 프로젝트를 추가하지 않고 Studio로 돌아왔습니다. 같은 명령으로 음표 두 개짜리 MIDI 파일은 열렸습니다. Helio 코드에서는 Live Set 리더를 찾지 못했습니다."
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -417,14 +417,6 @@
       "t": "로그인된 사본이 없어 Ableton Live는 시간을 측정하지 않았습니다."
     },
     "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Helio에서 테스트할 수 있는 검증된 빈 Live Set이나 Live에서 내보낸 MIDI 파일이 없었습니다."
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },

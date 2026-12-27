@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "ワイヤーフレームやアプリのデザインをお探しの方に"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Graphviz Online の 3 月の更新を確認しました。他の 11 か月の Web エディタの更新は確認できませんでした。"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online はテキストから図を自動配置しますが、ビジュアルエディターでは図形を配置します。そのため、ラベルを変更する手順は異なります。"

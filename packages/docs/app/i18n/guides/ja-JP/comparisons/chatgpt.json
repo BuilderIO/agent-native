@@ -733,12 +733,12 @@
       "t": "まだテストできません"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Janの開発元は過去のチャットをインポートする方法を提供していないため、レシピのチャットをJanに移行できるかテストできませんでした。"
+      "h": "cd7a4fa83da1",
+      "t": "Jan 0.8.8 は Mac 上の新しいプロジェクト 3 件それぞれについて、10 ファイルすべてのテキストをインデックス化しました。ファイルは私たちが作成したものなので、評価はありません。ファイル内容に関する回答や、ChatGPT からの過去のチャットのインポートはテストしていません。"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",

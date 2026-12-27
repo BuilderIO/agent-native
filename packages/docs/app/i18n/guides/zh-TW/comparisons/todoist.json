@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja 以表格呈現展覽任務"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "「勾勒花園布局」至今已花費 1 分鐘，而估計時間為 30 分鐘。"
     }
   }
 }

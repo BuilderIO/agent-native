@@ -274,8 +274,8 @@
       "t": "Opensky README"
     },
     "alt:openai-skydive:app:deskdive.intro": {
-      "h": "d66b36bba9df",
-      "t": "DeskDive es una herramienta gratuita y de código abierto de control de escritorio para Linux, Mac y Windows. Da ojos y manos en tu escritorio, vía MCP, a un agente de programación que ya uses o a un modelo local de Ollama. Su propia ruta de voz necesita una clave en la nube, así que la ruta local es solo de texto."
+      "h": "01f10d6a35db",
+      "t": "DeskDive es una herramienta gratuita y de código abierto para controlar el escritorio en Linux, Mac y Windows. Da a un agente de programación que ya utilizas, o a un modelo local de Ollama, ojos y manos en tu escritorio mediante MCP. Para introducir voz, necesitas conectar un servicio de reconocimiento de voz."
     },
     "alt:openai-skydive:app:deskdive.slides[0].alt": {
       "h": "ff9a1c3ea0a1",
@@ -302,16 +302,16 @@
       "t": "**El modo Guide solo señala.** El fabricante dice que el modo Guide resalta objetivos en pantalla sin hacer clic a menos que cambies de modo, y que el HUD flotante se oculta en las capturas. Vimos que la mitad del resaltado funcionó en Linux el 26 de diciembre de 2026: DeskDive etiquetó la celda de los croissants del viernes en pantalla sin clic y sin cambio de celda."
     },
     "alt:openai-skydive:app:deskdive.rev.bad[0]": {
-      "h": "47eb4b5d2133",
-      "t": "**Aquí no hay app de voz.** DeskDive es la capa de manos: sigues necesitando una app de agente conectada para conversar, y cualquier voz vendría a través de ese agente, no de DeskDive mismo."
+      "h": "fc863493501e",
+      "t": "**La voz requiere una configuración adicional.** Puedes ejecutar un servicio de voz como whisper.cpp en tu ordenador sin una clave en la nube, o conectarte a un proveedor en la nube."
     },
     "alt:openai-skydive:app:deskdive.rev.bad[1]": {
       "h": "1118038d4e75",
       "t": "**Es una herramienta para desarrolladores.** La configuración significa registrar DeskDive en una CLI de agente o conectar MCP por configuración, no abrir una app y hablar."
     },
     "alt:openai-skydive:app:deskdive.rev.bad[2]": {
-      "h": "e3438d063cbf",
-      "t": "**En nuestra prueba local en Linux, nunca ocurrió ninguna edición.** Con el cerebro Ollama local de DeskDive el 26 de diciembre de 2026, ningún turno del modelo se completó en esa máquina en esa primera ronda, así que cada paso escrito se detuvo antes de actuar y la hoja nunca cambió. En una tarjeta gráfica las llamadas al modelo se completaron, pero aun así no produjeron respuesta ni edición, la pantalla se quedó en Running y Escape no detuvo la ejecución. La voz no se probó: la ruta de voz del binario necesita una clave en la nube, que esta prueba no usa. Los proveedores en la nube y los agentes de programación con sesión iniciada tampoco se probaron."
+      "h": "f0d2b4c7697b",
+      "t": "**En nuestra prueba local en Linux, nunca se produjo ninguna edición.** Con el cerebro local de Ollama de DeskDive el 26 de diciembre de 2026, ningún turno del modelo se completó en esa máquina en esa primera ronda, así que cada paso escrito se detenía antes de actuar y la hoja nunca cambiaba. Con una tarjeta gráfica las llamadas al modelo sí se completaban, pero seguían sin producir respuesta ni edición, la pantalla se quedaba en Running y Escape no detenía la ejecución. No probamos la voz, los proveedores en la nube ni los agentes de programación con sesión iniciada."
     },
     "alt:openai-skydive:app:deskdive.rev.q[0].text": {
       "h": "2ae2a07d3852",
@@ -326,8 +326,8 @@
       "t": "¿Qué necesito todavía además de DeskDive?"
     },
     "alt:openai-skydive:app:deskdive.rev.qa[0].a": {
-      "h": "4232d7cd9afc",
-      "t": "Un agente que lo controle: uno de los agentes de programación que incluye el fabricante (Claude Code, Codex, OpenCode, Cursor, Antigravity o GitHub Copilot CLI) conectado vía MCP, una CLI de agente instalada que DeskDive lance o un modelo local de Ollama en loopback. Sin uno de esos, DeskDive por sí solo no conversa. La propia ruta de voz de DeskDive necesita una clave en la nube, así que se queda sin probar en la ruta local."
+      "h": "46216f9b14df",
+      "t": "Un agente para controlarlo: uno de los agentes de programación que enumera el fabricante (Claude Code, Codex, OpenCode, Cursor, Antigravity o GitHub Copilot CLI) conectado mediante MCP, una CLI de agente instalada que DeskDive inicia, o un modelo local de Ollama en loopback. Sin uno de esos, DeskDive por sí solo no conversa. Para la entrada de voz local, conecta un servicio de transcripción independiente como whisper.cpp."
     },
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[0]": {
       "h": "f04647c15c9e",
@@ -542,20 +542,20 @@
       "t": "El 26 de diciembre de 2026 probamos cada opción gratuita en una máquina Linux alquilada (algunos pasos se reintentaron tras un fallo, y los registros anotan cada intento) con la misma hoja de cálculo inventada Harbor Bakery en LibreOffice Calc, en su ruta local sin claves: Freefall escribió con un modelo de visión local, Opensky con su modelo local sugerido y un archivo de voz sintético, DeskDive con un cerebro Ollama local y peticiones escritas, y LocalDive escribió primero con su perfil más pequeño (tiny) y después con su perfil equilibrado recomendado en una tarjeta NVIDIA L4 (0 de 6 pasos en ambos casos; clic en la celda de precio unitario equivocada, hoja guardada sin cambios incluso en un reintento). Todas las ejecuciones usaron compilaciones Linux x86_64: Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, la AppImage oficial de Linux de su creador), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), y LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, perfiles tiny y luego balanced). Los pasos de actuación se ejecutaron sin internet, los pasos fallidos se detuvieron y se registraron, y no se usó ninguna cuenta, clave de pago ni micrófono real. Skydive en sí no se ejecutó: necesita un plan de ChatGPT de pago, así que sus filas proceden del anuncio y la página de precios de OpenAI, leídos el 26 de diciembre de 2026. La primera ronda usó modelos locales pequeños sin tarjeta gráfica, lo que limita lo que prueba sobre modelos alojados o sobre Mac y Windows. Los pasos de interrupción, devolución y deshacer de LocalDive no pudieron demostrarse en ninguna de las dos rondas. Una segunda ronda se ejecutó en una máquina Linux alquilada con una tarjeta gráfica NVIDIA L4 y el modelo local sugerido o recomendado de cada app, con la accesibilidad activada: la lectura por voz sintética de Opensky fue correcta y Escape la detuvo (el ratón no), pero hizo clic en celdas equivocadas, escribió en «Monday muffins» en su lugar (1830 acabó guardado allí), y cuando más tarde se le pidió deshacer afirmó falsamente que dos cambios se habían completado cuando no estaban en la hoja guardada; las llamadas completadas al modelo de DeskDive no produjeron respuesta ni edición, y Escape no la detuvo; el modelo de Freefall fue rechazado en modo en segundo plano de Linux en su primer comando cada vez, lo que dice poco de Freefall en un Mac; el perfil equilibrado de LocalDive seguía eligiendo celdas de precio unitario, y sus peticiones habladas se oyeron mal y se respondieron con una pregunta aclaratoria en lugar de actuar. Una hoja de cálculo, una configuración de Linux y solo modelos locales: los modelos de pago en la nube, Mac y Windows no se probaron, y pueden hacerlo mucho mejor."
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "3b21c68ae2d6",
-      "t": "OpenAI describe hablar con Skydive en Mac y Windows; no lo hemos ejecutado. La compilación de Linux de Freefall no tiene entrada de voz, y la voz de DeskDive necesita una clave en la nube, así que ninguna de las dos se probó por voz aquí. Opensky oyó nuestro discurso pregrabado y, en una tarjeta gráfica, leyó correctamente por voz la cantidad del viernes. El discurso de LocalDive se ejecutó sin conexión pero oyó mal ambas peticiones habladas y preguntó en lugar de actuar."
+      "h": "26226ea2c543",
+      "t": "OpenAI describe la entrada de voz en Mac y Windows. No hemos ejecutado Skydive. DeskDive necesita un servicio de voz aparte, que puede ejecutarse en local. Escribimos en DeskDive y en Freefall, cuya versión para Linux no tenía entrada de voz. Opensky leyó correctamente la cantidad del viernes con una tarjeta gráfica. LocalDive funcionó sin conexión, pero entendió mal ambas solicitudes y hizo una pregunta en lugar de actuar."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "8bbe3e111ae0",
-      "t": "OpenAI dice que Skydive suele empezar a actuar antes de que termines de hablar; no lo hemos ejecutado. Nada en nuestras pruebas en Linux muestra una app que empiece a mitad de una frase. Nuestro discurso fueron frases terminadas pregrabadas, que no pueden mostrar eso, y Freefall se escribió porque su compilación de Linux no tiene entrada de voz."
+      "h": "fcca89cc5824",
+      "t": "OpenAI afirma que Skydive suele empezar antes de que termines de hablar. No lo hemos ejecutado. La herramienta de línea de comandos de Freefall puede empezar a partir de una transcripción parcial. DeskDive y LocalDive esperan a la transcripción final para iniciar una tarea. No pudimos confirmar cuándo empieza Opensky. Nuestras pruebas en Linux utilizaron solicitudes escritas o frases pregrabadas, así que no pudieron mostrar esto."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
       "t": "Pedimos a cada app gratuita en Linux, con un modelo local, que cambiara un número en una hoja de cálculo inventada, y ninguna cambió correctamente la celda solicitada. Opensky cambió la celda equivocada y más tarde afirmó haber tenido éxito en cambios que no estaban en la hoja guardada. LocalDive completó 0 de 6 pasos escritos tanto con su modelo tiny como con el equilibrado. Freefall no editaba en modo en segundo plano de Linux, y DeskDive nunca editó una celda; su único éxito visible fue resaltar la celda."
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "66e04045de63",
-      "t": "OpenAI enumera un botón de detener, Escape dos veces, el atajo de inicio o mover el ratón; no lo hemos ejecutado. En Linux, Escape detuvo un Opensky en ejecución, pero mover el ratón no. Los movimientos del ratón y Escape no detuvieron una ejecución de Freefall o LocalDive (una señal de detención sí detuvo Freefall una vez), y no se demostró ninguna detención para DeskDive."
+      "h": "3231d7f6a1b5",
+      "t": "OpenAI enumera un botón de parada, dos pulsaciones de Escape, el atajo de inicio o mover el ratón. No hemos ejecutado Skydive. DeskDive documenta un comando de voz para detener y LocalDive enumera un botón Stop, pero no pudimos demostrar una parada en ninguno de los dos en Linux. Escape detuvo Opensky. Una señal de parada detuvo Freefall una vez. Mover el ratón no detuvo Opensky, Freefall ni LocalDive, y Escape no detuvo Freefall ni LocalDive."
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "dab31facc5e2",
@@ -712,6 +712,10 @@
     "cmp:openai-skydive:link[5]": {
       "h": "5f47b0a117e2",
       "t": "LocalDive en GitHub"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
+      "h": "51eabd3ee4eb",
+      "t": "Ajustes de voz de DeskDive"
     }
   }
 }

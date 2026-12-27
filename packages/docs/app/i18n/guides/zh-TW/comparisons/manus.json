@@ -181,12 +181,12 @@
       "t": "OpenClaw 是一款由您自行執行的開放原始碼助理，**專為簡單的定期瑣事和可自行編輯的記憶檔案打造**。"
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 畫面左側是逾期帳單的聊天內容，右側則是包含圖表和客戶清單的儀表板"
+      "h": "52395d45a112",
+      "t": "OpenClaw 每週望遠鏡新聞自動化，排程在週一早上執行並傳送到聊天，目前尚未有活動"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "OpenClaw 聊天畫面中有一張比較維多利亞和溫哥華費用的表格，後續還出現票價下降的提醒"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 畫面左側是逾期帳單的聊天內容，右側則是包含圖表和客戶清單的儀表板"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky，2026 年 3 月"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw 聊天畫面中有一張比較維多利亞和溫哥華費用的表格，後續還出現票價下降的提醒"
     }
   }
 }
