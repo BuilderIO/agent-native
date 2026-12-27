@@ -1,3 +1,4 @@
+import { cursorTrial } from "../cursor-performance";
 import { vsCodeTrial } from "../vs-code-performance";
 import type { GuideData } from "./types";
 
@@ -436,7 +437,15 @@ export const vsCode: GuideData = {
       ],
     },
   ],
-  trial: vsCodeTrial,
+  trial: cursorTrial,
+  additionalTrials: [
+    {
+      ...vsCodeTrial,
+      graded: true,
+      apart: true,
+      metric: "VS Code, VS Code (OSS) and Zed on December 24",
+    },
+  ],
   questions: [
     [
       "Isn’t VS Code already open source?",

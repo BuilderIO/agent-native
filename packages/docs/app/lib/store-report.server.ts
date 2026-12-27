@@ -362,10 +362,10 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
         note: "Typora wasn't in this test.",
       };
   }
-  if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
+  if (slug === "cursor" && name === "VS Code (OSS)")
     return {
       source: "vs-code",
-      note: "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
+      note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {

@@ -1761,11 +1761,11 @@ it("gives the same reason for a missing Overall in its panel as under the table"
 it.each([
   [
     "cursor",
-    "zed",
+    "code-server",
     "vs-code",
-    "B",
-    // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
+    "D",
+    // oracle-change: Only VS Code (OSS) still uses the December 24 test.
+    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
   ],
   [
     "google-sheets",
@@ -1786,7 +1786,10 @@ it.each([
     const score = page.rows.find((item) => item.id === id);
     const original = guideScores(tested).rows.find((item) => item.id === id);
     assert(score && original && score.performance !== null);
-    expect(page.originalScores.performance).toBeNull();
+    // oracle-change: Cursor joined the three-editor trial on December 27.
+    expect(page.originalScores.performance?.toFixed(2) ?? null).toBe(
+      slug === "cursor" ? "15.22" : null,
+    );
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);

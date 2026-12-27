@@ -90,6 +90,7 @@
     }
   ],
   "speedGrades": [
+    "cursor",
     "powerpoint",
     "google-docs",
     "conductor",

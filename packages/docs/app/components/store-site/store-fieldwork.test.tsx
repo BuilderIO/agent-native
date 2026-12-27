@@ -1178,16 +1178,37 @@ it("grades local terminal jobs in the guide and T3 Code review", () => {
   expect(reviewReport(review).score.performance).toBe(100);
 });
 
-it("shows five rounds of Cursor and Microsoft VS Code without grades", () => {
-  const trial = storeFieldwork("en-US", "cursor")?.trial;
-  assert(trial);
-  expect(
-    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
-  ).toEqual([
-    [5, 5, 5],
-    [5, 5, 5],
-  ]);
-  expect(speedScores(["VS Code", "Cursor"], trial)).toEqual([null, null]);
+// oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
+it("grades the same three editors on both guides and keeps the original OSS result", () => {
+  for (const slug of ["cursor", "vs-code"]) {
+    const guide = alternatives.find((g) => g.slug === slug);
+    assert(guide);
+    const { fieldwork, rows } = guideScores(guide);
+    const trial = fieldwork?.trial;
+    assert(trial);
+    expect(
+      trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+    ).toEqual([
+      [5, 5, 3],
+      [5, 5, 3],
+      [3, 3, 3],
+    ]);
+    const scores = speedScores(["VS Code", "Cursor", "Zed"], trial);
+    expect(scores.map((r) => r?.score.toFixed(2))).toEqual([
+      "15.48",
+      "15.22",
+      "100.00",
+    ]);
+    expect(scores.map((r) => r?.range)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
+    expect(rows.find((row) => row.app === "Zed")?.performance).toBe(100);
+    expect(
+      rows.find((row) => row.app === "VS Code (OSS)")?.performance,
+    ).toBeCloseTo(15.73, 2);
+  }
 });
 
 // oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.

@@ -420,18 +420,15 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "This separate test doesn’t count toward Overall or the rankings.",
   );
-  expect(guideText).toContain(
-    "This score is a weighted average of its other grades.",
-  );
-  // oracle-change: A new test with larger files and all three editors replaces the one from December 23. The page rounds the scores to one decimal.
+  // oracle-change: The December 27 comparison grades all three editors. The December 24 trial still grades the OSS edition.
+  expect(guideText).toContain("VS Code, VS Code (OSS) and Zed on December 24");
   expect(code).toContain(
-    'aria-label="Visual Studio Code · Performance · D · 43.2/100"',
+    'aria-label="Visual Studio Code · Performance · D · 15.5/100"',
   );
-  // oracle-change: The underlying scores are 43.24, 15.73 and 87.93 before the page rounds them to one decimal.
   const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
   if (!vsGuide) throw new Error("Missing comparison: vs-code");
   expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
-    "43.24",
+    "15.48",
   );
   expect(
     ["VS Code (OSS)", "Zed"].map((app) =>
@@ -439,9 +436,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         .rows.find((r) => r.app === app)
         ?.performance?.toFixed(2),
     ),
-  ).toEqual(["15.73", "87.93"]);
-  // oracle-change: Zed keeps its B whichever round is left out, so the grade is no longer called borderline.
-  expect(code).toContain('aria-label="Zed · Performance · B · 87.9/100"');
+  ).toEqual(["15.73", "100.00"]);
+  // oracle-change: Zed keeps its A whichever round is left out, so the grade is no longer called borderline.
+  expect(code).toContain('aria-label="Zed · Performance · A · 100/100"');
   expect(code).not.toContain("This grade is borderline.");
   // oracle-change: VS Code (OSS) has its first speed grade, a D.
   expect(code).toContain(
@@ -450,12 +447,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
-  // oracle-change: Cursor now has a save grade, leaving only speed out of its Overall.
+  // oracle-change: Cursor now has a speed grade from the same jobs as Zed and VS Code.
+  expect(code).toContain('aria-label="Cursor · Performance · D · 15.2/100"');
   expect(code).toContain(
-    "Performance isn’t graded. This score is a weighted average of its other grades.",
-  );
-  expect(code).toContain(
-    "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
+    "Cursor took 2.5 seconds to sort 800,000 lines and save.",
   );
   expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
   expect(code).toContain("10 of 10 projects, save fidelity only");
