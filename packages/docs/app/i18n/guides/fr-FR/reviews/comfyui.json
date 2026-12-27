@@ -113,8 +113,8 @@
       "t": "Nous n’avons pas souscrit d’abonnement Midjourney et n’avons pas testé la précision avec laquelle chaque application suit une consigne ou une image de référence."
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "Images ComfyUI : aucun modèle d’IA utilisé."
+      "h": "227230db2e38",
+      "t": "Images ComfyUI : les étapes du papillon redimensionnent une vraie photo sans modèle d'IA, et le bus dans le désert a été repeint en local avec l'inpainting SD 1.5 dans ComfyUI."
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -368,10 +368,6 @@
       "h": "5c7d183062a4",
       "t": "Redimensionner un catalogue de photos produits est simple. Recadrer demande davantage d’attention. Le même recadrage carré qui cadre bien une paire de chaussures peut couper les anses d’un sac à main."
     },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "Les utilisateurs chargent aussi des fichiers de style appelés LoRAs pour conserver une apparence cohérente dans une bande dessinée, ou restaurent de vieilles photos argentiques avant de les finaliser dans Photoshop ou Lightroom. Nous n’avons pas testé nous-mêmes la retouche par masque ni le contrôle par image de référence."
-    },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "De quel matériel avez-vous besoin pour créer des images ou des vidéos ?"
@@ -515,6 +511,30 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "Vous pouvez aussi exporter un workflow au format JSON pour le partager ou suivre ses modifications."
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "Photo originale du désert représentant un bus rouillé devant une montagne sous un ciel dégagé, avant modification"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "La même photo du désert après que l'inpainting ComfyUI a repeint uniquement le bus masqué en bus rouge rouille intact, le ciel, la montagne et le désert restant inchangés"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "Canvas ComfyUI en direct montrant les huit zones reliées du workflow d'inpainting du bus masqué, du chargement de la photo et du checkpoint au sampler jusqu'à l'aperçu du résultat enregistré"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "8213fcd814eb",
+      "t": "Les utilisateurs chargent aussi des fichiers de style appelés LoRAs pour garder un rendu cohérent d'une bande dessinée à l'autre, ou restaurer de vieilles photos argentiques avant de les finir dans Photoshop ou Lightroom. Nous avons testé l'inpainting en local en peignant par-dessus un bus dans une photo du désert et en lançant l'inpainting SD 1.5 dans ComfyUI, qui a repeint le bus masqué en bus rouge rouille intact, tandis que le ciel, la montagne et le désert restaient inchangés. Nous n'avons pas testé nous-mêmes le contrôle de référence."
     }
   }
 }

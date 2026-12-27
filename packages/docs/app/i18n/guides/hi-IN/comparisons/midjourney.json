@@ -465,8 +465,8 @@
       "t": "Midjourney तस्वीरें: पुराने संस्करण से बनाई गईं।"
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "ComfyUI तस्वीरें: आकार बदली एक असली तस्वीर और फिर से खोली सहेजी तस्वीर, कोई AI model इस्तेमाल नहीं किया।"
+      "h": "55d0a544d4c3",
+      "t": "ComfyUI तस्वीरें: बिना किसी AI model के एक असली photo को resize किया और एक save की हुई तस्वीर को फिर से खोला गया, साथ ही SD 1.5 inpainting से एक desert bus को स्थानीय रूप से फिर से रंगा गया।"
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",
