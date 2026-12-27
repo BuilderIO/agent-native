@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode** bietet kostenlose Modelle und eine Auswahl an Anbietern. **Codex CLI** kann mit einem unterstützten ChatGPT-Tarif, API-Guthaben oder einem lokalen Modell verwendet werden."
+      "h": "aa2d8d427eca",
+      "t": "Claude Code bindet Sie an die Modelle und das Abo von Anthropic. **Kann eine kostenlose Alternative mit freier Modellwahl dieselben Programmieraufgaben erledigen?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Codex-CLI-Bilder: Frühere Versuche schlugen fehl, und einer beschädigte den Code."
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code ist in Claude Pro für $20 im Monat oder $200 im Jahr sowie in den Abos für $100 und $200 enthalten. Bei API-Konten wird nach Nutzung abgerechnet. Stand: Dezember 2026."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Alternativen zu Claude Code ansehen"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code mit einer TypeScript-Datei in der Mitte und einer Claude-Code-Konversation rechts, in der eine Testdatei geschrieben wurde"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "Claude Code in einem Terminal mit einer Sitzung, die Eingaben benötigt, einer laufenden und zwei abgeschlossenen Sitzungen"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "für die Arbeit im Terminal mit den Modellen von Google"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code und Codex CLI lagen gleichauf. Beide waren beim Lesen von 200 Dateien etwa 19 Sekunden schneller als OpenCode, bei der Suche lagen alle drei dicht beieinander. Skriptgesteuerte Antworten berücksichtigen nicht die Zeit, die ein KI-Modell zum Nachdenken braucht."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "Die reine Laufzeit der Apps bei drei skriptgesteuerten Terminalaufgaben, jeweils in drei Durchläufen. Es lief kein KI-Modell."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "Am 25. Dezember 2026 haben wir Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 nacheinander im Terminal auf demselben Mac mini mit M4-Chip, 10 Kernen und 16 GB getestet. Darauf lief macOS 26.6.2. Jede App durchlief drei Runden, keine wurde ausgeschlossen. Jede App las 40 TypeScript-Dateien aus VS Code vollständig ein, fügte in jeder eine „and contributors“-Angabe zur Copyright-Zeile hinzu und führte git diff --stat aus, um die Änderungen zusammenzufassen. Bei zwei weiteren Aufgaben las jede App 200 andere VS-Code-Dateien vollständig und einzeln ein und suchte den Quellcode von Git in fünf Paketen mit je 20 Begriffen nach denselben 100 Begriffen. Wir prüften die Suchergebnisse anhand von 1,066 erwarteten Treffern. Diese Pakete sind größer als die meisten einzelnen Programmieraufträge. Für jeden Durchlauf verwendeten wir ein neues Profil und eine frische Projektkopie. Die Zeitmessung begann mit dem Drücken der Eingabetaste und endete mit der letzten Antwort. Ein Server auf demselben Mac schickte skriptgesteuerte Antworten. Die Wartezeit jeder App auf diese Antworten zogen wir ab. Wir deaktivierten den automatischen Download der Plugin-Liste von Claude Code, da jeder Durchlauf mit einem neuen Profil begann. Aufgaben, die bei allen Apps weniger als eine Sekunde dauern, lassen wir aus. Jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist, erhält die volle Punktzahl. Dabei zählt nur die zusätzliche Wartezeit darüber hinaus."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "Wir haben weder das Starten der Apps noch das Eingeben der Eingabeaufforderung gemessen. Mit einem echten KI-Modell müssen Sie außerdem auf dessen Antworten warten. Wir haben nicht gemessen, wie viel Zeit Sie bei einer echten Programmieraufgabe sparen würden. Dieser Test sagt nichts darüber aus, wie schnell oder wie gut die Antworten eines Modells sind. Wir haben Codex CLI nach den beiden anderen Apps gemessen und anschließend alle drei Bewertungen neu berechnet. Dadurch sank Claude Codes Bewertung von 100 auf 99."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "Lassen sich alle Änderungen in einer umfangreichen Bearbeitung rückgängig machen?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**Erstellen Sie einen Commit, bevor Sie eine umfangreiche Bearbeitung übergeben.** OpenCode zufolge benötigt die Rückgängig-Funktion Git und überspringt ignorierte Dateien sowie neue Dateien über 2 MB. Anthropic zufolge kann Claude Code Änderungen übersehen, die nur durch Shell-Befehle vorgenommen wurden, sowie die meisten Bearbeitungen durch Hilfsagenten."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "Änderungen an einer Datei in OpenCodes Terminal-App, entfernte Zeilen rot, hinzugefügte Zeilen grün und darunter fünf erfolgreiche Tests"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Codes Desktop-App zeigt Änderungen Datei für Datei an, entfernte Zeilen rot und hinzugefügte Zeilen grün"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCodes Desktop-App"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Codes Desktop-App"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "So funktioniert das Rückgängigmachen in OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "So funktioniert das Rückgängigmachen in Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCodes eigene Abbildung"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Codes eigene Abbildung"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**Alle drei Apps unterstützen Projektanweisungen, Berechtigungen, Skills und Helferagenten.** Claude Code und OpenCode beschreiben, welche Änderungen sich rückgängig machen lassen. Codex CLI kann Dateiänderungen nicht rückgängig machen. OpenCode unterstützt mehr Modellanbieter. Anthropic kann geplante Aufgaben von Claude Code ausführen, während Ihr Computer ausgeschaltet ist. Codex CLI kann eine Sitzung auf Codex Cloud starten."
+      "h": "c5268cc69851",
+      "t": "**Alle drei Apps unterstützen Projektanweisungen, Berechtigungen, Skills und Hilfsagenten.** Claude Code und OpenCode beschreiben Einschränkungen beim Rückgängigmachen. Codex CLI bietet keine Rückgängig-Funktion für Dateiänderungen.\n\nOpenCode unterstützt mehr Modellanbieter. Anthropic kann geplante Aufgaben von Claude Code ausführen, während Ihr Computer ausgeschaltet ist. Codex CLI kann eine Sitzung auf Codex Cloud öffnen."
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",

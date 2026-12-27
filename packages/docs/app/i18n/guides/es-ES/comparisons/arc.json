@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "589bc693873f",
-      "t": "Arc ya no abre sitios web en Mac ni en PC con Windows, pero puede que aún tengas años de pestañas en tu ordenador. ¿Pueden **Zen** o **Brave** recuperar tu forma de trabajar?"
+      "h": "54dd603d7d6f",
+      "t": "Arc ya no abre sitios web en Mac ni en PC con Windows, pero puede que tengas años de pestañas guardadas en el ordenador. **¿Pueden Zen o Brave recuperar tu forma de trabajar?**"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "La Biblioteca de Arc con Descargas seleccionadas y Easels, Espacios y Boosts en la barra lateral"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "312e80f30f1d",
-      "t": "**La barra lateral que se organizaba sola y los espacios de Arc son lo que la gente echa de menos. Con las apps cerradas, ahora toca sacar las pestañas.**"
+      "h": "a4b9cf39f32e",
+      "t": "**Lo que más echa de menos la gente son la barra lateral que se organiza sola y los espacios de Arc**. Con las apps cerradas, ahora toca sacar las pestañas."
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -165,8 +165,8 @@
       "t": "Una página ficticia de Harbor Home en Zen, con las pestañas en una barra lateral a la izquierda. La página se desplaza hacia abajo por notas numeradas, se detiene y vuelve a la parte superior."
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "293d103534f6",
-      "t": "**Zen es lo más parecido a Arc que todavía puedes instalar, siempre que puedas prescindir de tus extensiones de Chrome.**"
+      "h": "2c4b17eac71a",
+      "t": "**Zen es lo más parecido a Arc que todavía puedes instalar**, siempre que puedas prescindir de tus extensiones de Chrome."
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
@@ -293,8 +293,8 @@
       "t": "Brave con las opciones avanzadas de Shields abiertas sobre la página local de Larkhollow Journal, con controles para rastreadores y anuncios, mejoras de HTTPS, scripts, huella digital y cookies de terceros"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "26f7996529f2",
-      "t": "**Brave es la mejor opción si no puede renunciar a una extensión de Chrome o quiere usar el mismo navegador en el móvil, pero tendrá que volver a crear sus espacios a mano.**"
+      "h": "0354630ad93c",
+      "t": "**Brave es la mejor opción si no puedes renunciar a una extensión de Chrome o quieres el mismo navegador en el móvil**, pero tendrás que volver a crear tus espacios a mano."
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -443,6 +443,58 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "El panel Shields de Brave muestra 0 elementos bloqueados porque esta es nuestra propia página de prueba."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc era gratis. The Browser Company afirma que dejó de funcionar en Mac y Windows el 22 de diciembre de 2026."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Las mejores alternativas a Arc"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "La biblioteca de Arc con Descargas seleccionado y Easels, Spaces y Boosts en la barra lateral"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "La biblioteca de Arc con Descargas seleccionado y Easels, Spaces y Boosts en la barra lateral"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "del creador de Arc, para importar espacios y contraseñas"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen generó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó primero la guía larga y la tabla grande. Chrome y Brave quedaron cerca en las tres pruebas, pese a sus distintas notas."
+    },
+    "orig:arc:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Tres tareas, tres rondas cada una en un Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras propias páginas de prueba, guardadas en ese Mac, con perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por sí solo un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante las pruebas. Estaba fuera de las tres ventanas del navegador. Repetimos una ronda porque había un actualizador de software en ejecución. Comprobamos del mismo modo si había actualizadores en ejecución en los tres navegadores. En Chrome y Brave también comprobamos si cambiaba el propio registro del actualizador. No hicimos esa segunda comprobación en Zen. Cronometramos estos navegadores dos veces. Solo usamos la segunda ronda, porque en la primera Zen abrió las páginas en ventanas pequeñas y un consejo tapaba parte de la página."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Los tiempos no incluyen iniciar un navegador, cargar sitios web ni cambiar de pestaña. Una ronda se interrumpió después de Chrome porque había un actualizador de software en ejecución. No contamos ese tiempo y repetimos toda la ronda."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Ver todos los tiempos de los navegadores"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir una guía"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Buscar y ordenar"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Dibujar miniaturas"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",

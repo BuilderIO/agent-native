@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "e003a049f853",
-      "t": "**Memos es ideal para notas breves que organiza con etiquetas**, mientras que AFFiNE convierte una página en una pizarra para planificar un proyecto. Siga usando Apple Notes si escanea recibos, escribe a mano o comparte listas familiares."
+      "h": "72923c56e3b6",
+      "t": "Tus Notas de Apple pueden guardar años de escaneos, bocetos y listas compartidas. **¿Qué puedes llevarte contigo** si te pasas a una libreta gratuita que controlas tú?"
     },
     "alt:apple-notes:overview": {
       "h": "950b98862ec1",
@@ -312,13 +312,49 @@
       "h": "698f6a0605ce",
       "t": "Memos espera un archivo ZIP creado por Memos. Para unas pocas Apple Notes, elige Editar > Copiar como Markdown en un Mac y pega el texto en un nuevo memo. No lo hemos probado. Conserva tus propias copias de los adjuntos."
     },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "Notas de Apple es gratis con todos los Mac, iPhone y iPad. **El almacenamiento adicional de iCloud cuesta más.** Comprobado en diciembre de 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Ver alternativas a Notas de Apple"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Notas de Apple en un Mac con una lista de comprobación en la que hay dos elementos marcados, encima de una foto de un faro"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Notas de Apple con #coast y #packing seleccionados y dos notas coincidentes, Friday at the shore y Saturday picnic"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Notas de Apple abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue la más rápida al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Notas de Apple y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Notas de Apple y 1.86 en AFFiNE. Es posible que las notas más cortas se perciban mucho más similares."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "Tiempos medianos para una nota de unas 176,000 palabras, tres rondas por app · 26 de diciembre de 2026"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "Medimos Notas de Apple 4.13, AFFiNE 0.27.4 y Memos 26.11.3 el 26 de diciembre de 2026, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada app recibió la misma guía Markdown ficticia de unas 176,000 palabras. Ejecutamos cada tarea tres veces, rotamos el orden de las apps y usamos el tiempo intermedio. La primera décima de segundo por detrás de la app más rápida no resta puntos. Hicimos las capturas seguidas. La diferencia mediana fue de 19 milisegundos para Notas de Apple, 22 para AFFiNE y 28 para Memos."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "Pegamos el texto en una nota vacía y esperamos a que apareciera la última línea. Notas de Apple mantuvo los símbolos Markdown como texto. AFFiNE convirtió el texto en bloques con formato. Memos mostró listas y casillas en su editor antes de que hiciéramos clic en Guardar. Guardar quedó fuera del cronómetro. Para abrir la nota guardada, hicimos clic en ella en la lista y esperamos a que apareciera la primera pantalla de texto. Para la búsqueda, escribimos una palabra que aparecía una sola vez, en la última línea. Tras unas primeras pruebas sin cronometrar, decidimos esperar a que aparecieran tanto la línea como una coincidencia confirmada. Nos detuvimos en la primera captura correcta que permaneció estable durante 0.2 segundos, sin contar esa espera. Notas de Apple guardó las notas en el Mac. Memos se ejecutó en el mismo Mac con Chrome 159.0.8154.113. Un administrador aumentó el límite por nota de 8 a 1,024 KiB para que cupiera nuestra guía de 933 KiB. Memos no permite buscar dentro de una nota, así que usamos la búsqueda de Chrome. AFFiNE se ejecutó sin conexión detrás de un proxy que rechazaba las conexiones. Se bloqueó cada vez que lo cerramos sin conexión, una vez terminado el cronometraje. Volvimos a abrir cada guía guardada y vimos la primera y la última línea. No encontramos trabajo perdido."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada prueba"
+    },
     "cmp:apple-notes:gridIntro": {
       "h": "901beb181dd0",
       "t": "Memos organiza las notas breves con etiquetas. **Apple Notes puede escanear documentos en papel directamente en una nota**, mientras que AFFiNE le permite hacer bocetos junto a lo que escribe."
     },
     "cmp:apple-notes:takeaway": {
-      "h": "52ddc2ef440a",
-      "t": "Elija Memos para notas breves en un servidor que controle. Elija AFFiNE si sus notas se convierten en proyectos o también trabaja en Windows o Android.\n\n**Siga usando Apple Notes para escanear, grabar y escribir a mano en un mismo sitio.** Si le preocupa cambiar de app más adelante, exporte las notas importantes como Markdown varias veces al año."
+      "h": "fd3cccd2431a",
+      "t": "Elige Memos para notas cortas que organizas con etiquetas en un servidor que controlas. Elige AFFiNE si quieres una pizarra para planificar proyectos o también trabajas en Windows o Android.\n\n**Conserva Notas de Apple para las listas familiares compartidas, escanear, grabar y escribir a mano.** Si te preocupa cambiarte más adelante, exporta las notas importantes como Markdown unas cuantas veces al año."
     },
     "cmp:apple-notes:method": {
       "h": "6d4a7cb20c83",
@@ -448,6 +484,26 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "cmp:apple-notes:trial.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Notas de Apple abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue la más rápida al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Notas de Apple y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Notas de Apple y 1.86 en AFFiNE. Es posible que las notas más cortas se perciban mucho más similares."
+    },
+    "cmp:apple-notes:trial.method": {
+      "h": "0ec73e72b143",
+      "t": "Medimos Notas de Apple 4.13, AFFiNE 0.27.4 y Memos 26.11.3 el 26 de diciembre de 2026, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada app recibió la misma guía Markdown ficticia de unas 176,000 palabras. Ejecutamos cada tarea tres veces, rotamos el orden de las apps y usamos el tiempo intermedio. La primera décima de segundo por detrás de la app más rápida no resta puntos. Hicimos las capturas seguidas. La diferencia mediana fue de 19 milisegundos para Notas de Apple, 22 para AFFiNE y 28 para Memos. Pegamos el texto en una nota vacía y esperamos a que apareciera la última línea. Notas de Apple mantuvo los símbolos Markdown como texto. AFFiNE convirtió el texto en bloques con formato. Memos mostró listas y casillas en su editor antes de que hiciéramos clic en Guardar. Guardar quedó fuera del cronómetro. Para abrir la nota guardada, hicimos clic en ella en la lista y esperamos a que apareciera la primera pantalla de texto. Para la búsqueda, escribimos una palabra que aparecía una sola vez, en la última línea. Tras unas primeras pruebas sin cronometrar, decidimos esperar a que aparecieran tanto la línea como una coincidencia confirmada. Nos detuvimos en la primera captura correcta que permaneció estable durante 0.2 segundos, sin contar esa espera. Notas de Apple guardó las notas en el Mac. Memos se ejecutó en el mismo Mac con Chrome 159.0.8154.113. Un administrador aumentó el límite por nota de 8 a 1,024 KiB para que cupiera nuestra guía de 933 KiB. Memos no permite buscar dentro de una nota, así que usamos la búsqueda de Chrome. AFFiNE se ejecutó sin conexión detrás de un proxy que rechazaba las conexiones. Se bloqueó cada vez que lo cerramos sin conexión, una vez terminado el cronometraje. Volvimos a abrir cada guía guardada y vimos la primera y la última línea. No encontramos trabajo perdido."
+    },
+    "cmp:apple-notes:trial.gn[Apple Notes]": {
+      "h": "3f637c8467e9",
+      "t": "Notas de Apple obtuvo 75.6, justo por encima de los 75 necesarios para una B. Una diferencia de unas centésimas de segundo podría bajarla a una C."
+    },
+    "cmp:apple-notes:trial.gn[Memos]": {
+      "h": "f64cd0f306dc",
+      "t": "Medimos el tiempo de pegado antes de Guardar y usamos la búsqueda de Chrome dentro de la nota."
+    },
+    "cmp:apple-notes:trial.gn[AFFiNE]": {
+      "h": "dcac4ba62de5",
+      "t": "AFFiNE convirtió unas 176,000 palabras en bloques con formato. Se bloqueó cada vez que lo cerramos sin conexión. No encontramos trabajo perdido al volver a abrir las notas."
+    },
     "cmp:apple-notes:qa[0][0]": {
       "h": "7f2f5078ac25",
       "t": "¿Seguirán estando mis notas en el teléfono?"
@@ -539,22 +595,6 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "gr:alternatives/apple-notes:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "No hemos puesto nota de velocidad a Apple Notes y Memos. En una prueba con 10,000 notas, no encontramos tres tareas lo bastante largas para cronometrarlas con justicia."
-    },
-    "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
-    "gr:alternatives/apple-notes:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "No hemos puesto nota de velocidad a Apple Notes y Memos. En una prueba con 10,000 notas, no encontramos tres tareas lo bastante largas para cronometrarlas con justicia."
-    },
-    "gr:alternatives/apple-notes:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "251a3dc2d2e2",
-      "t": "Si dejas Cursor, ¿puedes conservar tu agente de código y los atajos que usas a diario? Comparamos Cursor, ahora llamado Grok Build, con dos editores gratuitos y de código abierto, **VS Code (OSS)** y **Zed**."
+      "h": "914d43079785",
+      "t": "Si deja Cursor, **¿puede conservar su agente de programación y los atajos que usa cada día?** Comparamos Cursor, ahora llamado Grok Build, con dos editores gratuitos y de código abierto: VS Code (OSS) y Zed."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",
@@ -25,8 +25,8 @@
       "t": "Revisando los cambios de un agente en Cursor."
     },
     "alt:cursor:orig.rev.intro": {
-      "h": "f30dd5de8c56",
-      "t": "**Las sugerencias de Tab de Cursor son lo más difícil de sustituir, y el principal inconveniente es una factura que puede superar la cuota mensual.**"
+      "h": "93d260338750",
+      "t": "**Las sugerencias de Tab de Cursor son lo más difícil de sustituir**, y su principal inconveniente es que la factura puede superar el coste mensual."
     },
     "alt:cursor:orig.rev.good[0]": {
       "h": "3dc624770b68",
@@ -133,8 +133,8 @@
       "t": "**VS Code (OSS) comparte las raíces de VS Code de Cursor.** En la versión de Agent-Native, los mods te dejan cambiar el diseño o mover las pestañas al lateral."
     },
     "alt:cursor:app:code-server.rev.intro": {
-      "h": "ce37e8bac4f4",
-      "t": "**VS Code (OSS) es el cambio más fácil para tus manos y tus extensiones, pero planea añadir tus propias herramientas de IA en lugar de esperar las de Cursor.**"
+      "h": "de35fd2ec8f1",
+      "t": "**VS Code (OSS) es la opción más fácil para conservar sus hábitos y extensiones**, pero tendrá que añadir sus propias herramientas de IA en vez de esperar que incluya las de Cursor."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
       "h": "05a5d296bcb5",
@@ -253,8 +253,8 @@
       "t": "Un conflicto de fusión en Zed."
     },
     "alt:cursor:app:zed.rev.intro": {
-      "h": "e2059b005806",
-      "t": "**Zed es la mejor opción si ya pagas Claude Code o Codex y quieres un editor rápido alrededor, pero si dependes de Tab de Cursor, puedes echarlo de menos.**"
+      "h": "09f24306159d",
+      "t": "**Zed es mejor opción si ya paga Claude Code o Codex y quiere un editor rápido para usarlos**, pero puede echar de menos Tab de Cursor si depende de esa función."
     },
     "alt:cursor:app:zed.rev.good[0]": {
       "h": "7d97d6da6575",
@@ -404,9 +404,97 @@
       "h": "361ae7465fb0",
       "t": "El catálogo de Zed es propio, y las extensiones no pueden añadir paneles personalizados, así que algunas extensiones de VS Code ni siquiera pueden reconstruirse para él."
     },
+    "orig:cursor:plans": {
+      "h": "40f902672f8b",
+      "t": "Cursor tiene un plan gratuito con límites. En los nuevos planes individuales, los agentes en la nube cuestan desde $30 al mes con Premium. Los modelos de terceros en el agente de Cursor tienen un coste adicional. Consultado en diciembre de 2026."
+    },
+    "orig:cursor:guideLink": {
+      "h": "eb9c4c28917c",
+      "t": "Comparativa de alternativas a Cursor"
+    },
+    "orig:cursor:slides[0].alt": {
+      "h": "22c6bc7eccec",
+      "t": "Cursor con una lista de agentes, un chat y los archivos modificados."
+    },
+    "orig:cursor:slides[1].alt": {
+      "h": "a79ec9e507c6",
+      "t": "Un archivo de código abierto en Cursor."
+    },
+    "orig:cursor:slides[2].alt": {
+      "h": "55b2fc7d50cb",
+      "t": "Revisión de los cambios de un agente en Cursor."
+    },
+    "orig:cursor:ch[0].fit": {
+      "h": "57478d024f27",
+      "t": "si sobre todo quiere el agente, en una aplicación de escritorio o en su terminal"
+    },
+    "orig:cursor:st:agents.heading": {
+      "h": "279b44d2ab4b",
+      "t": "Agentes"
+    },
+    "orig:cursor:st:agents.body": {
+      "h": "5f1ef74ed1e7",
+      "t": "Cursor reúne sus agentes, el chat y los cambios en una ventana. Zed mantiene abiertos los agentes y el código a la vez."
+    },
+    "orig:cursor:st:agents.img[0].alt": {
+      "h": "da49ed6e773f",
+      "t": "Agentes en Cursor."
+    },
+    "orig:cursor:st:agents.img[1].alt": {
+      "h": "62009340a0ed",
+      "t": "Agentes en Zed."
+    },
+    "orig:cursor:st:agents.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:agents.credit[1]": {
+      "h": "a90e4dc68558",
+      "t": "Zed"
+    },
+    "orig:cursor:st:reviewing-changes.heading": {
+      "h": "5c07a12954c0",
+      "t": "Revisión de cambios"
+    },
+    "orig:cursor:st:reviewing-changes.body": {
+      "h": "62ba3e02fb96",
+      "t": "Cursor muestra los cambios debajo del botón de confirmación. Zed agrupa los cambios del README y del archivo TypeScript en una vista con desplazamiento."
+    },
+    "orig:cursor:st:reviewing-changes.img[0].alt": {
+      "h": "6e38d4647aec",
+      "t": "Revisión de cambios en Cursor."
+    },
+    "orig:cursor:st:reviewing-changes.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Revisión de cambios en Zed."
+    },
+    "orig:cursor:st:reviewing-changes.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
+    "orig:cursor:st:writing-code.heading": {
+      "h": "b11d78ed4924",
+      "t": "Escribir código"
+    },
+    "orig:cursor:st:writing-code.body": {
+      "h": "a08e3e5c9c48",
+      "t": "El editor de Cursor se parece mucho a VS Code, pero tiene menos elementos alrededor."
+    },
+    "orig:cursor:st:writing-code.img[0].alt": {
+      "h": "736fa70a0be3",
+      "t": "Un archivo de código en Cursor."
+    },
+    "orig:cursor:st:writing-code.img[1].alt": {
+      "h": "de2f5eb929c4",
+      "t": "Un archivo de código en Zed."
+    },
+    "orig:cursor:st:writing-code.credit[0]": {
+      "h": "2c014f8f8986",
+      "t": "Cursor"
+    },
     "cmp:cursor:gridIntro": {
-      "h": "44c80848e80e",
-      "t": "**Cursor te permite hacer clic en una parte de una página y pedir a su agente que la cambie.** Sus sugerencias de Tab son una razón por la que algunas personas se quedan. **Zed te permite elegir un agente**, pero hace menos por los cuadernos y las pruebas. Para VS Code (OSS), Get instala code-server 4.150.0 dentro de Agent-Native. No pudimos confirmar si incluye Copilot."
+      "h": "01baed81e8a9",
+      "t": "**Cursor le permite hacer clic en una parte de una página y pedir a su agente que la cambie.** Sus sugerencias de Tab son una razón por la que algunas personas siguen usándolo.\n\n**Zed le permite elegir un agente**, pero ofrece menos funciones para los cuadernos y las pruebas. No pudimos confirmar si VS Code (OSS) incluye Copilot."
     },
     "cmp:cursor:takeaway": {
       "h": "4369f4935b2e",

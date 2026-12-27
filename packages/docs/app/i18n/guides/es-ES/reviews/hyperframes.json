@@ -53,8 +53,8 @@
       "t": "HyperFrames convierte una página web en un vídeo terminado, así que puede volver a renderizar la misma plantilla animada con palabras o cifras nuevas. Sigue usando After Effects para la composición y los proyectos .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "9e49e4c11a63",
-      "t": "HyperFrames convierte páginas web en vídeos terminados. **Elíjalo si crea una y otra vez el mismo tipo de vídeo**, como un gráfico semanal o una introducción personal, y quiere obtener una versión nueva con solo cambiar las palabras o las cifras.\n\nPuede escribir la página o describírsela a un agente de IA. Si da forma a cada plano a mano en una línea de tiempo o trabaja con clave de croma, siga con After Effects."
+      "h": "d21e6627f65a",
+      "t": "HyperFrames crea vídeos a partir de páginas web en lugar de capas y fotogramas clave. El gráfico de la semana que viene podría actualizarse rápidamente cambiando las cifras, pero **¿cuánto control sobre la edición manual cedería para conseguirlo?**"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -367,22 +367,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "Un gráfico de las horas de luz en After Effects, con el Editor de gráficos abierto debajo"
-    },
-    "hl:hyperframes[0].text": {
-      "h": "a9f0580528c3",
-      "t": "Después hizo falta pulirlo mucho, pero el comienzo fue el 80% que necesitaba para que esto pareciera posible."
-    },
-    "hl:hyperframes[0].source": {
-      "h": "ecacd9ea577e",
-      "t": "Hacker News, 2026, sobre un vídeo para su propia aplicación"
-    },
-    "hl:hyperframes[1].text": {
-      "h": "48c85652167a",
-      "t": "…editar en la línea de tiempo es desesperadamente lento, y aun así sigue siendo útil para pequeñas ediciones, como sabes."
-    },
-    "hl:hyperframes[1].source": {
-      "h": "c96148755742",
-      "t": "GitHub, 2026, sobre Linux"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",

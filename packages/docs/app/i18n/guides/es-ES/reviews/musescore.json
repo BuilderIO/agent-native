@@ -41,16 +41,16 @@
       "t": "**Puedes escribir para una orquesta completa y exportar gratis las partes de los músicos.** La versión gratuita de Sibelius tiene un límite de ocho pentagramas.\n\nSibelius Ultimate ofrece una ventaja al imprimir: puede colocar los saltos de página en los silencios.\n\nEn MuseScore Studio, el mod Check page turns te indica dónde mirar, y tú mueves los saltos."
     },
     "rev:musescore:takeaway": {
-      "h": "18a5de9c5364",
-      "t": "**Elige MuseScore Studio si das clases, haces arreglos para un grupo escolar, parroquial o comunitario, o estás empezando algo nuevo.** Tendrás todo lo necesario para repartir las partes.\n\n**Quédate con Sibelius si una editorial o un copista espera archivos de Sibelius**, si dependes de su diseño automático de página o si se acerca un concierto y las partes ya están en los atriles. Si tienes muchas partituras antiguas, conserva ambos programas durante un tiempo y pasa cada obra cuando vuelvas a necesitarla."
+      "h": "d3c7aa3022ff",
+      "t": "**Elige MuseScore Studio si das clases, haces arreglos para un colegio, una iglesia o un grupo comunitario, o vas a empezar algo nuevo.** Las particellas enlazadas y la impresión no cuestan nada, sea cual sea el tamaño.\n\nPara pasar una partitura de Sibelius, necesitarás exportarla a MusicXML desde una edición de pago de Sibelius.\n\n**Quédate con Sibelius si una editorial o un copista espera archivos de Sibelius**, si dependes de su maquetación automática de página o si se acerca un concierto y las particellas ya están en los atriles. Si tienes un montón de partituras antiguas, conserva ambos programas durante un tiempo y ve pasando cada obra cuando vuelvas a necesitarla."
     },
     "rev:musescore:desc": {
       "h": "32b526e76d3f",
       "t": "MuseScore Studio permite escribir partituras completas con partes vinculadas, imprimirlas y exportarlas gratis, incluso para orquestas. Descubra cómo trasladar una partitura de Sibelius y qué revisar antes de imprimir."
     },
     "rev:musescore:v.intro": {
-      "h": "1cbc403b71aa",
-      "t": "MuseScore Studio es una app gratuita para escribir partituras, desde una canción hasta una partitura orquestal completa. **Es una buena opción si das clases, haces arreglos o escribes para un grupo**, porque las partes vinculadas y la impresión no cuestan nada, sea cual sea el tamaño.\n\nQuédate con Sibelius si una editorial espera sus archivos o necesitas que coloque los pasos de página por ti. Para importar una partitura de Sibelius, necesitarás exportarla como MusicXML desde una edición de pago."
+      "h": "0aa5b2cf345e",
+      "t": "MuseScore Studio es una aplicación gratuita para escribir partituras, desde una sola canción hasta una partitura orquestal completa. Antes de dejar Sibelius, averigua **qué pasaría con tus partituras antiguas y con los cambios de página en los que confían tus músicos**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -391,22 +391,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "t": "Indicaciones “sempre” y “pp” superpuestas en MuseScore Studio"
-    },
-    "hl:musescore[0].text": {
-      "h": "0b88937225ce",
-      "t": "Me he planteado usar Lilypond, pero me gusta mucho la función de reproducción automática de Musescore, además de que no hay demora entre colocar las notas y ver el resultado."
-    },
-    "hl:musescore[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:musescore[1].text": {
-      "h": "daa4698185e5",
-      "t": "…muse score es increíblemente estricto para asegurarse de que haya exactamente el número de notas y duraciones en cada compás."
-    },
-    "hl:musescore[1].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
     },
     "gr:reviews/musescore:Sibelius:Development.s": {
       "h": "6d6b93637c29",

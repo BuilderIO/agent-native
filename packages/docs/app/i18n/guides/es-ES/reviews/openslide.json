@@ -41,8 +41,8 @@
       "t": "**Elija cómo quiere trabajar antes de empezar.** Un desarrollador puede trabajar con los archivos fuente de Open Slide usando un agente de programación, mientras que quien quiera revisar una presentación de PowerPoint existente necesitará PowerPoint u otra app que pueda abrirla.\n\nLa guía de Open Slide describe las transiciones y la vista del presentador. En la versión de terminal, los comentarios sirven para dar instrucciones a su agente, así que no funcionan como los hilos de revisión de PowerPoint."
     },
     "rev:openslide:takeaway": {
-      "h": "8212355fc38a",
-      "t": "**Elija la versión de Agent-Native** para empezar con una presentación de ejemplo y hacer los cambios usted mismo. **Elija la versión de terminal** para que Claude Code o Codex prepare un primer borrador.\n\nSiga usando PowerPoint si la mayoría de sus proyectos empiezan con un archivo PPTX."
+      "h": "c9a4f93dcbf5",
+      "t": "**Elija la versión de Agent-Native** para empezar con una presentación de ejemplo y hacer cambios usted mismo. **Elija la versión de terminal** para que Claude Code o Codex redacte una primera versión.\n\nSiga usando PowerPoint si la mayoría de sus trabajos parten de un archivo PPTX. Open Slide puede exportar texto editable, pero los usuarios comentan que se pierden las animaciones y que las tablas son difíciles de editar."
     },
     "rev:openslide:feedback": {
       "h": "16c5757702c5",
@@ -53,8 +53,8 @@
       "t": "Open Slide crea nuevas presentaciones panorámicas, ya sea a mano en Agent-Native o con Claude Code y Codex desde un terminal, sin importar archivos de PowerPoint (.pptx) existentes."
     },
     "rev:openslide:v.intro": {
-      "h": "e508c0917208",
-      "t": "**Open Slide es un editor de presentaciones gratuito para quienes están creando una charla panorámica desde cero.** Puede diseñar las diapositivas a mano o preparar un borrador con un agente de programación, pero necesitará otro editor para las presentaciones de PowerPoint existentes."
+      "h": "c193c221e6c6",
+      "t": "Open Slide es un editor de presentaciones gratuito que le permite crear una presentación a mano o con un agente de programación. **¿Cuánto puede editar un compañero en PowerPoint** cuando le envía las diapositivas?"
     },
     "rev:openslide:v.good[0]": {
       "h": "6a84707135b5",

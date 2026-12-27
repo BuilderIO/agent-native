@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "c90db42ad74f",
-      "t": "ChatGPT incluye un modelo listo para responder a tu primera pregunta. Open WebUI cubre casi todo lo de nuestra tabla, con **un servidor que configurar y un modelo al que conectarse**.\n\nJan es una aplicación de escritorio normal que descargas y abres, con un modelo que se ejecuta en tu propio ordenador."
+      "h": "1969fc855654",
+      "t": "ChatGPT viene con un modelo listo para responder a su primera pregunta. Con Jan o Open WebUI, usted elige el modelo y **puede que su propio ordenador tenga que hacer el trabajo**."
     },
     "alt:chatgpt:overview": {
-      "h": "86dbb8a12792",
-      "t": "OpenAI incluye la búsqueda web y la generación de imágenes entre las herramientas integradas de ChatGPT. Open WebUI puede hacer ambas cosas cuando las configuras, y también puede comparar las respuestas de dos modelos una al lado de la otra.\n\nLos proyectos de Jan permiten que todos los chats que contienen consulten los mismos archivos."
+      "h": "e7de0c28406c",
+      "t": "OpenAI incluye la búsqueda web y la generación de imágenes entre las herramientas integradas de ChatGPT. Open WebUI puede hacer ambas cosas cuando las configura y también puede comparar las respuestas de dos modelos en paralelo. Primero necesita un servidor donde ejecutarse y un modelo conectado.\n\nLos proyectos de Jan permiten que todos los chats de un proyecto consulten los mismos archivos."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -21,8 +21,8 @@
       "t": "Una conversación de ChatGPT con un paisaje alienígena generado y, debajo de él, una playa tropical hecha desde una segunda petición"
     },
     "alt:chatgpt:orig.rev.intro": {
-      "h": "a74bf7f272f3",
-      "t": "Con ChatGPT puedes traducir una foto o crear una imagen sin configurar un modelo ni un servidor."
+      "h": "3f6ad29bfb67",
+      "t": "Con ChatGPT, puede traducir una foto o crear una imagen **sin configurar un modelo ni un servidor**."
     },
     "alt:chatgpt:orig.rev.good[0]": {
       "h": "347d5d5b344d",
@@ -133,8 +133,8 @@
       "t": "Una respuesta de ejemplo que escribimos."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
-      "h": "61d3e766f4bf",
-      "t": "**Open WebUI encaja con un hogar o un equipo pequeño que quiere una app de chat compartida y tiene a alguien dispuesto a cuidarla.**"
+      "h": "a84c6d3eecf5",
+      "t": "**Open WebUI es ideal para un hogar o un equipo pequeño que quiera una aplicación de chat compartida**, y cuente con alguien dispuesto a mantenerla."
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
@@ -233,8 +233,8 @@
       "t": "«Encaja» es la marca propia de Jan para nuestro Mac con 16 GB de memoria."
     },
     "alt:chatgpt:app:jan.rev.intro": {
-      "h": "c2cb77c94621",
-      "t": "**Jan es la forma más fácil de mantener tus chats en tu propio ordenador, siempre que puedas vivir con un modelo pequeño que a veces se equivoca en los datos.**"
+      "h": "f54e56a16629",
+      "t": "Jan es **la forma más sencilla de guardar sus chats en su propio ordenador**, siempre que pueda conformarse con un modelo pequeño que a veces se equivoca con los datos."
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
@@ -305,8 +305,8 @@
       "t": "Gemini es el asistente de Google en un navegador o app, con los modelos de Google detrás de él. Todavía no hemos probado Gemini."
     },
     "alt:chatgpt:app:gemini.rev.intro": {
-      "h": "77dee5cfd28b",
-      "t": "**Gemini te encaja si ya usas las apps de Google y quieres un asistente sin nada que configurar.**"
+      "h": "9d6dbb250743",
+      "t": "Gemini es ideal si ya usa las aplicaciones de Google y quiere **un asistente que no requiera configuración**."
     },
     "alt:chatgpt:app:gemini.rev.good[0]": {
       "h": "358f0c5485fd",
@@ -439,6 +439,26 @@
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",
       "t": "Imagen de Open WebUI: una respuesta de ejemplo que escribimos."
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT es gratis con límites. En EE. UU., Go cuesta $8 al mes y puede mostrar anuncios. Plus cuesta $20 y Pro empieza en $100 al mes. Datos comprobados en diciembre de 2026."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "Ver alternativas a ChatGPT"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "Una conversación de ChatGPT con una foto de un menú en español, una petición para traducirlo y los primeros platos en inglés"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "Una conversación de ChatGPT con un paisaje alienígena generado y, debajo, una playa tropical creada a partir de una segunda petición"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "para alojar una aplicación de chat para un grupo, con muchas empresas de modelos en un mismo lugar"
     },
     "cmp:chatgpt:gridIntro": {
       "h": "664b871b91df",

@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:qcad:tradeoff": {
-      "h": "97a2a1a006db",
-      "t": "**Die kostenlose Edition eignet sich am besten für einzelne Zeichnungen.** Sie können Kanten trimmen, einen Ring schraffieren und Kopien um einen Mittelpunkt drehen. QCAD führt Verweise auf andere Zeichnungen, benannte Bemaßungsstile und Blattansichtsfenster unter Professional auf. Wenn Ihr Plan auf verknüpften Dateien beruht, bitten Sie um eine eigenständige Kopie. Viele der fehlenden Funktionen in der Liste sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Tabellen und Projekte mit vielen Blättern. Bei einem Grundriss oder einem flachen Bauteil sollten Sie zuerst Ebenen, Blöcke, Fangfunktionen und DXF prüfen."
+      "h": "e10e70c212b1",
+      "t": "**Mit der kostenlosen Version arbeiten Sie am besten an einer einzelnen Zeichnung.** Sie können Kanten kürzen, einen Ring schraffieren und Kopien um einen Mittelpunkt drehen.\n\nQCAD führt Verweise auf andere Zeichnungen, benannte Bemaßungsstile und Ansichtsfenster für Blätter unter Professional auf. Wenn Sie auf verknüpfte Dateien angewiesen sind, bitten Sie um eine eigenständige Kopie.\n\nViele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Tabellen und Projekte mit vielen Blättern. Für einen Grundriss oder ein flaches Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangmodi und DXF ansehen."
     },
     "rev:qcad:takeaway": {
-      "h": "6fc7dee7986e",
-      "t": "**Verwenden Sie QCAD Community für eigenständige DXF-Zeichnungen und einseitige PDFs.** Sie können Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDie Bewertung für Funktionen spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Plansätzen. Für einen einfachen 2D-Plan können Sie darauf verzichten.\n\n**Behalten Sie AutoCAD für Aufträge, die als DWG zurückkommen müssen.** Wenn Symbole Teilenummern enthalten oder die Zeichnung mehrere Layouts hat, prüfen Sie beides in der empfangenden App, bevor Sie sich für einen Wechsel entscheiden."
+      "h": "6fa355f90b72",
+      "t": "**Verwenden Sie QCAD Community für eigenständige DXF-Zeichnungen und PDFs mit einem Blatt.** Sie können Koordinaten eingeben, Details wiederholen und den Maßstab selbst festlegen.\n\nDWG-Unterstützung und Verknüpfungen zu anderen Zeichnungen entfallen nach Ablauf der Professional-Testversion.\n\nDie Bewertung der Funktionen spiegelt den Vergleich mit AutoCAD wider, einschließlich 3D-Modellierung und Plansätzen. Bei einem einfachen 2D-Plan können Sie darauf verzichten.\n\n**Behalten Sie AutoCAD für Aufträge, die als DWG zurückkommen müssen.** Wenn Symbole Teilenummern enthalten oder die Zeichnung mehrere Layouts hat, prüfen Sie beides in der Ziel-App, bevor Sie wechseln."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -53,8 +53,8 @@
       "t": "QCAD Community ist eine kostenlose 2D-Zeichen-App für DXF-Zeichnungen und maßstabsgetreue PDFs. Behalten Sie AutoCAD, wenn Kunden DWG-Dateien oder bearbeitbare Blattlayouts benötigen."
     },
     "rev:qcad:v.intro": {
-      "h": "d235f51bd5bc",
-      "t": "**QCAD Community ist eine kostenlose 2D-Zeichen-App für präzise DXF-Pläne und einseitige PDFs.** Wenn Sie DWG-Dateien oder verknüpfte Zeichnungen benötigen, enthält die Professional-Testversion Werkzeuge, die nach Ablauf nicht mehr verfügbar sind."
+      "h": "f30699e7b9fd",
+      "t": "Mit QCAD können Sie präzise 2D-Pläne zeichnen und maßstabsgetreu drucken. **Welche Werkzeuge können Sie nach Ablauf der Professional-Testversion kostenlos weiterverwenden**?"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -517,8 +517,8 @@
       "t": "QCAD Community kann Zeichnungen über die Befehlszeile zusammenführen, bietet aber kein Werkzeug, das die Unterschiede hervorhebt."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk gibt für AutoCAD einen Preis von $2,095 pro Jahr oder $260 pro Monat für einen US-Arbeitsplatz an, mit einer 15-tägigen Testversion. Stand: Dezember 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD kostet **$2,095 pro Jahr oder $260 pro Monat** für einen US-Arbeitsplatz, mit einer 15-tägigen Testversion. Stand: Dezember 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

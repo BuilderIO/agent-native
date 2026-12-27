@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Ghostty 1.4.0 · Mac und Linux"
     },
     "rev:ghostty:intro": {
-      "h": "9b40fcd663db",
-      "t": "Ghostty bietet Tabs, geteilte Fensterbereiche und Suche direkt beim Öffnen des Terminals. Dafür fehlen die Hilfen von Warp: keine Rahmen um Befehle, keine teilbaren Links und Einstellungen, die Sie durch Bearbeiten einer Textdatei ändern."
+      "h": "ecb16f7c4561",
+      "t": "Ghostty ist ein kostenloses Terminal, das direkt mit Ihrer Shell startet und Tabs, Bereiche und eine Suchfunktion bietet. Den Rest überlässt es Ihnen. **Ob sich das angenehm oder spartanisch anfühlt, hängt davon ab, wie viel Warp Ihnen heute abnimmt.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -41,8 +41,8 @@
       "t": "Funktionen: Kann Ghostty Warp ersetzen?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "db1809ab45b4",
-      "t": "Ghostty deckt die tägliche Terminalarbeit ab, mit Tabs, Bereichen, Suche und Themes. **Dafür fehlt die Hilfe beim Schreiben von Befehlen.** In Ghostty können Sie in einen Befehl klicken, um die Einfügemarke zu verschieben, wenn Ihre Shell das unterstützt. Alles Weitere übernimmt die Shell.\n\nAuf dem Mac kann ein Mod aus einer Beschreibung einen Befehl schreiben. Dafür müssen Sie Ghostty allerdings selbst kompilieren."
+      "h": "e3f8bea796f9",
+      "t": "Ghostty deckt die alltägliche Terminal-Arbeit ab und bietet Tabs, Bereiche, eine Suchfunktion und Designs. **Was Ihnen fehlt, ist Hilfe beim eigentlichen Befehl.** In Ghostty können Sie innerhalb eines Befehls klicken, um die Position zu ändern, wenn Ihre Shell das unterstützt. Den Rest übernimmt die Shell.\n\nAuf einem Mac kann ein Mod anhand einer Beschreibung einen Befehl schreiben. Dafür müssen Sie Ghostty jedoch selbst erstellen. Befehle werden nicht eingerahmt, und es gibt keine Links zum Teilen."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -531,46 +531,6 @@
     "orig:warp:st:ghostty-output.credit[6]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:ghostty[0].text": {
-      "h": "03ae59fca62f",
-      "t": "Ich verbringe den Großteil meines Tages in Terminals. Ghostty fühlt sich einfach schnell, aufgeräumt und angenehm unaufdringlich an."
-    },
-    "hl:ghostty[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[1].text": {
-      "h": "e8c0856de87e",
-      "t": "Gerade nachgesehen: Die Konfigurationsdatei für mein täglich genutztes Terminal-Setup hat 3 Zeilen."
-    },
-    "hl:ghostty[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[2].text": {
-      "h": "57d6ee6172fb",
-      "t": "Ich werde Ghostty wahrscheinlich nicht mehr nutzen, weil es unter Linux zu oft abstürzt"
-    },
-    "hl:ghostty[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[3].text": {
-      "h": "d0b4082617e1",
-      "t": "Ich musste Ghostty wegen des Speicherlecks aufgeben."
-    },
-    "hl:ghostty[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[4].text": {
-      "h": "af608a4c0a1e",
-      "t": "Der globale Shortcut für das Quick Terminal funktioniert plötzlich nicht mehr. Erst wenn ich Ghostty fokussiere, geht er wieder. (Auf einem Mac)"
-    },
-    "hl:ghostty[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/ghostty:Ghostty:Compatibility.s": {
       "h": "841e5105af22",

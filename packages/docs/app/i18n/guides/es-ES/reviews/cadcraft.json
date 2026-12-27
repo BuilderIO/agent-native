@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "13801ab32b2c",
-      "t": "**Un plano y un conjunto de planos son trabajos distintos.** CADCraft admite vistas a escala en planos individuales, pero no tiene el Sheet Set Manager de AutoCAD para organizar planos de varios dibujos ni eTransmit para recopilar archivos vinculados. Las notas de DWG, tablas vinculadas y dibujos vinculados incluyen la app de escritorio de CADCraft; la edición web no puede adjuntar dibujos vinculados."
+      "h": "cacd721dc002",
+      "t": "**Siga con AutoCAD si gestiona planos en varias hojas.** CADCraft admite vistas a escala en hojas individuales, pero carece del Administrador de conjuntos de hojas y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLas puntuaciones de DWG, tablas vinculadas y dibujos vinculados incluyen la aplicación de escritorio de CADCraft. La versión web no permite adjuntar dibujos vinculados."
     },
     "rev:cadcraft:takeaway": {
-      "h": "b602a1e806bc",
-      "t": "**Plantéate usar CADCraft para planos 2D personales que no necesites devolver a AutoCAD.** Pide archivos DXF si partes del dibujo de otra persona. Guarda con frecuencia y conserva una copia de seguridad.\n\n**Sigue usando AutoCAD para los DWG de clientes, el modelado 3D o los conjuntos de hojas con varios dibujos.** CADCraft tiene limitaciones en la compatibilidad con Visual LISP y no puede importar los estilos de trazado binarios de AutoCAD."
+      "h": "9ef531d704e2",
+      "t": "**Considere CADCraft para planos 2D personales que no necesite volver a abrir en AutoCAD.** Pida un DXF para editarlo y envíe un PDF si el destinatario solo necesita imprimirlo.\n\nLa versión inicial que instala Agent-Native no puede abrir DWG ni adjuntar dibujos vinculados. No hay guardado automático, así que guarde a menudo y conserve una copia de seguridad.\n\n**Siga con AutoCAD para DWG de clientes, modelado 3D o conjuntos de hojas con varios dibujos.** CADCraft tiene limitaciones de compatibilidad con Visual LISP y no puede importar los estilos de trazado binarios de AutoCAD."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -53,20 +53,20 @@
       "t": "La app web gratuita de CADCraft sirve para planos DXF que no vayan a volver a AutoCAD. Mantenga AutoCAD si sus clientes necesitan recibir dibujos editables, modelos 3D o conjuntos de planos vinculados."
     },
     "rev:cadcraft:v.intro": {
-      "h": "86b99370ba87",
-      "t": "**CADCraft es una aplicación de dibujo gratuita y de código abierto para crear planos 2D que puedes compartir como DXF o PDF.** La primera edición web que instala Agent-Native no admite DWG, dibujos vinculados ni guardado automático, así que conserva AutoCAD para el trabajo con clientes que dependa de esas funciones."
+      "h": "659d6e85bae3",
+      "t": "CADCraft es una aplicación gratuita para dibujar planos 2D. Si un cliente le envía un dibujo para revisarlo, **¿puede devolvérselo en un formato que todavía pueda editar?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
       "t": "**Deja despejados los recortes al sombrear un panel.** El sombreado siguió siendo editable al volver a abrir el DXF y se imprimió en negro sin rellenar los huecos."
     },
     "rev:cadcraft:v.good[1]": {
-      "h": "af23637cba05",
-      "t": "**Puede alinear las paredes con precisión.** La documentación de CADCraft incluye referencias a puntos finales, puntos medios e intersecciones de líneas."
+      "h": "6ba203f1a828",
+      "t": "**Las paredes pueden quedar alineadas con precisión.** Ajuste a extremos, puntos medios e intersecciones de líneas."
     },
     "rev:cadcraft:v.good[2]": {
-      "h": "0016fe9f142b",
-      "t": "**Puede preparar un dibujo a escala.** La documentación de CADCraft describe vistas de plano que lo permiten mientras el modelo se mantiene a tamaño real."
+      "h": "3fab73eff0db",
+      "t": "**Puede preparar un dibujo a escala.** Cambie la escala de la vista en la hoja y mantenga el modelo a tamaño completo."
     },
     "rev:cadcraft:v.bad[0]": {
       "h": "aa2c6b72ebc7",
@@ -205,8 +205,8 @@
       "t": "DXF 2000 a 2018"
     },
     "rev:cadcraft:compat.table.row[2].c[1]": {
-      "h": "6415bcf5fb64",
-      "t": "La documentación de CADCraft indica que no puede guardar en R12. También advierte que las líneas separadas que conectan varias flechas con una nota pueden fusionarse."
+      "h": "b926ab81af39",
+      "t": "CADCraft no puede guardar en R12. Las líneas separadas que conectan varias flechas con una nota pueden fusionarse."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
       "h": "9382d6a72f8f",
@@ -469,8 +469,8 @@
       "t": "AutoCAD compara el espacio modelo; CADCraft compara la pestaña actual, así que revisa cada presentación por separado."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk ofrece AutoCAD por $2,095 al año o $260 al mes para una licencia en EE. UU., con una prueba de 15 días. Consultado en diciembre de 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD cuesta **$2,095 al año o $260 al mes** para una licencia individual en EE. UU., con una prueba de 15 días. Consultado en diciembre de 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

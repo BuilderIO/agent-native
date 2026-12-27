@@ -228,6 +228,42 @@
       "h": "25c23df5bcad",
       "t": "Bilder von Agent-Native Mail: gezeigt mit unseren Mods Priorität-Postfach und Offene Fragen."
     },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail ist mit 15 GB Speicherplatz kostenlos. Der Speicherplatz wird mit Google Drive und Google Fotos geteilt. 100 GB kosten $1.99 pro Monat. Für die Arbeit kostet Google Workspace ab $7 pro Person und Monat bei jährlicher Abrechnung. US-Preise, geprüft im Dezember 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "Kostenlose Gmail-Alternativen ansehen"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Googles Illustration des Gmail-Fensters zum Verfassen einer Nachricht, in dem gerade eine Nachricht geschrieben wird"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "für ein neues Postfach mit einer neuen Adresse"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "Wenn Sie Ihre Gmail-Adresse weiterverwenden möchten, öffnen Thunderbird und Agent-Native Mail Ihren bestehenden Posteingang."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "Der kostenlose Tarif umfasst eine Adresse und erlaubt 150 Nachrichten pro Tag. Der Speicherplatz beginnt bei 500 MB und kann auf 1 GB steigen, wenn Sie die Einrichtungsschritte für Mail abschließen."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Protons Tarifdetails"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "für kostenpflichtige E-Mails ohne Werbung"
+    },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
       "t": "**Probieren Sie zuerst Thunderbird aus, wenn Sie eine kostenlose Desktop-App für Ihr Gmail-Konto möchten.** Sie funktioniert offline und führt mehrere Konten zusammen.\n\n**Probieren Sie Agent-Native Mail aus, wenn Sie eine andere Webansicht desselben Posteingangs möchten.** Bleiben Sie bei Gmail, wenn Sie auf die Smartphone-Apps angewiesen sind."
@@ -441,14 +477,6 @@
       "t": "Wir haben diese beiden nicht zeitlich gemessen, weil wir kein Test-Postfach mit genug E-Mails für einen fairen Vergleich haben."
     },
     "gr:alternatives/gmail:Gmail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.s": {
-      "h": "5e22f8c4f504",
-      "t": "Wir haben Thunderbird nicht zeitlich gemessen, weil wir kein Test-Postfach mit denselben E-Mails in allen Apps haben."
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },

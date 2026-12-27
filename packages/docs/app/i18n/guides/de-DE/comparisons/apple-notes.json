@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "e003a049f853",
-      "t": "**Memos eignet sich für kurze Notizen, die Sie mit Tags organisieren**, während AFFiNE eine Seite für die Projektplanung in ein Whiteboard verwandelt. Behalten Sie Apple Notes, wenn Sie Belege scannen, handschriftlich schreiben oder Familienlisten teilen."
+      "h": "72923c56e3b6",
+      "t": "In deinen Apple Notizen können sich jahrelange Scans, Skizzen und geteilte Listen angesammelt haben. **Was kannst du mitnehmen**, wenn du zu einem kostenlosen Notizbuch wechselst, das du selbst kontrollierst?"
     },
     "alt:apple-notes:overview": {
       "h": "950b98862ec1",
@@ -312,13 +312,49 @@
       "h": "698f6a0605ce",
       "t": "Memos erwartet eine von Memos erstellte ZIP-Datei. Für ein paar Apple Notes wählen Sie auf einem Mac Bearbeiten > Als Markdown kopieren und fügen den Text in ein neues Memo ein. Wir haben dies nicht getestet. Behalten Sie Ihre eigenen Kopien der Anhänge."
     },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "Apple Notizen ist auf jedem Mac, iPhone und iPad kostenlos dabei. **Zusätzlicher iCloud-Speicher kostet extra.** Geprüft im Dezember 2026."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Alternativen zu Apple Notizen ansehen"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Apple Notizen auf einem Mac mit einer Checkliste, bei der zwei Punkte über einem Leuchtturmfoto abgehakt sind"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notizen mit ausgewählten Tags #coast und #packing sowie zwei passenden Notizen: Freitag am Strand und Picknick am Samstag"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notizen öffnete eine Notiz mit etwa 176,000 Wörtern in 0.14 Sekunden.** Memos brauchte 0.79 Sekunden, AFFiNE 18.3. Memos fügte den Text mit 0.40 Sekunden am schnellsten ein, noch vor dem Speichern. Apple Notizen brauchte 1.17 Sekunden und AFFiNE 4 Minuten 51 Sekunden. Ein Wort zu finden dauerte in Memos mit der Suche von Chrome 0.13 Sekunden, in Apple Notizen 0.19 und in AFFiNE 1.86. Bei kürzeren Notizen können die Unterschiede viel kleiner ausfallen."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "Medianzeiten für eine Notiz mit etwa 176,000 Wörtern, drei Durchläufe pro App · 26. Dezember 2026"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "Wir haben Apple Notizen 4.13, AFFiNE 0.27.4 und Memos 26.11.3 am 26. Dezember 2026 auf demselben Mac mini gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jede App erhielt denselben eigens erstellten Markdown-Leitfaden mit etwa 176,000 Wörtern. Wir haben jeden Vorgang dreimal ausgeführt, die Reihenfolge der Apps gewechselt und den mittleren Wert verwendet. Die ersten 0.1 Sekunden hinter der schnellsten App kosten keine Punkte. Wir haben die Bilder direkt nacheinander aufgenommen. Der mediane Abstand zwischen den Aufnahmen betrug bei Apple Notizen 19 Millisekunden, bei AFFiNE 22 und bei Memos 28."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "Wir fügten den Text in eine leere Notiz ein und warteten, bis die letzte Zeile erschien. Apple Notizen behielt die Markdown-Zeichen als Text bei. AFFiNE wandelte den Text in formatierte Blöcke um. Memos zeigte Listen und Kontrollkästchen im Editor an, bevor wir auf Save klickten. Das Speichern wurde nicht mitgemessen. Zum Öffnen der gespeicherten Notiz klickten wir in der Liste darauf und warteten, bis die erste Textseite erschien. Für die Suche gaben wir ein Wort ein, das nur einmal vorkam, in der letzten Zeile. Nach ersten Versuchen ohne Zeitmessung warteten wir darauf, dass sowohl die Zeile als auch ein bestätigter Treffer zu sehen waren. Wir stoppten bei der ersten korrekten Aufnahme, die 0.2 Sekunden lang unverändert blieb, und zogen diese Wartezeit ab. Apple Notizen speicherte die Notizen auf dem Mac. Memos lief auf demselben Mac in Chrome 159.0.8154.113. Ein Administrator erhöhte das Limit pro Memo von 8 auf 1,024 KiB, damit unser 933-KiB-Leitfaden hineinpasste. Memos bietet keine Suche innerhalb einer Notiz, deshalb verwendeten wir die Suche von Chrome. AFFiNE lief offline hinter einem Proxy, der Verbindungen ablehnte. Nach Ende der Zeitmessung stürzte AFFiNE jedes Mal ab, wenn wir es offline beendeten. Wir öffneten jeden gespeicherten Leitfaden erneut und prüften die erste und letzte Zeile. Wir stellten keinen Datenverlust fest."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen und alle Durchläufe"
+    },
     "cmp:apple-notes:gridIntro": {
       "h": "901beb181dd0",
       "t": "Memos organisiert kurze Notizen mit Tags. **Apple Notes kann Papier direkt in eine Notiz scannen**, während AFFiNE Ihnen Platz bietet, neben Ihren Texten Skizzen anzufertigen."
     },
     "cmp:apple-notes:takeaway": {
-      "h": "52ddc2ef440a",
-      "t": "Wählen Sie Memos für kurze Notizen auf einem Server, den Sie selbst verwalten. Wählen Sie AFFiNE, wenn aus Ihren Notizen Projekte werden oder Sie auch mit Windows oder Android arbeiten.\n\n**Behalten Sie Apple Notes, wenn Sie Scans, Aufnahmen und handschriftliche Notizen an einem Ort nutzen möchten.** Falls Sie sich Sorgen um einen späteren Umzug machen, exportieren Sie wichtige Notizen mehrmals im Jahr als Markdown."
+      "h": "fd3cccd2431a",
+      "t": "Wähle Memos für kurze Notizen, die du mit Tags auf einem selbst kontrollierten Server organisierst. Wähle AFFiNE, wenn du ein Whiteboard für die Projektplanung möchtest oder auch mit Windows oder Android arbeitest.\n\n**Behalte Apple Notizen für geteilte Familienlisten, Scans, Aufnahmen und Handschrift.** Wenn du dir wegen eines späteren Wechsels Gedanken machst, exportiere wichtige Notizen ein paarmal im Jahr als Markdown."
     },
     "cmp:apple-notes:method": {
       "h": "6d4a7cb20c83",
@@ -448,6 +484,26 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "cmp:apple-notes:trial.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notizen öffnete eine Notiz mit etwa 176,000 Wörtern in 0.14 Sekunden.** Memos brauchte 0.79 Sekunden, AFFiNE 18.3. Memos fügte den Text mit 0.40 Sekunden am schnellsten ein, noch vor dem Speichern. Apple Notizen brauchte 1.17 Sekunden und AFFiNE 4 Minuten 51 Sekunden. Ein Wort zu finden dauerte in Memos mit der Suche von Chrome 0.13 Sekunden, in Apple Notizen 0.19 und in AFFiNE 1.86. Bei kürzeren Notizen können die Unterschiede viel kleiner ausfallen."
+    },
+    "cmp:apple-notes:trial.method": {
+      "h": "0ec73e72b143",
+      "t": "Wir haben Apple Notizen 4.13, AFFiNE 0.27.4 und Memos 26.11.3 am 26. Dezember 2026 auf demselben Mac mini gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jede App erhielt denselben eigens erstellten Markdown-Leitfaden mit etwa 176,000 Wörtern. Wir haben jeden Vorgang dreimal ausgeführt, die Reihenfolge der Apps gewechselt und den mittleren Wert verwendet. Die ersten 0.1 Sekunden hinter der schnellsten App kosten keine Punkte. Wir haben die Bilder direkt nacheinander aufgenommen. Der mediane Abstand zwischen den Aufnahmen betrug bei Apple Notizen 19 Millisekunden, bei AFFiNE 22 und bei Memos 28. Wir fügten den Text in eine leere Notiz ein und warteten, bis die letzte Zeile erschien. Apple Notizen behielt die Markdown-Zeichen als Text bei. AFFiNE wandelte den Text in formatierte Blöcke um. Memos zeigte Listen und Kontrollkästchen im Editor an, bevor wir auf Save klickten. Das Speichern wurde nicht mitgemessen. Zum Öffnen der gespeicherten Notiz klickten wir in der Liste darauf und warteten, bis die erste Textseite erschien. Für die Suche gaben wir ein Wort ein, das nur einmal vorkam, in der letzten Zeile. Nach ersten Versuchen ohne Zeitmessung warteten wir darauf, dass sowohl die Zeile als auch ein bestätigter Treffer zu sehen waren. Wir stoppten bei der ersten korrekten Aufnahme, die 0.2 Sekunden lang unverändert blieb, und zogen diese Wartezeit ab. Apple Notizen speicherte die Notizen auf dem Mac. Memos lief auf demselben Mac in Chrome 159.0.8154.113. Ein Administrator erhöhte das Limit pro Memo von 8 auf 1,024 KiB, damit unser 933-KiB-Leitfaden hineinpasste. Memos bietet keine Suche innerhalb einer Notiz, deshalb verwendeten wir die Suche von Chrome. AFFiNE lief offline hinter einem Proxy, der Verbindungen ablehnte. Nach Ende der Zeitmessung stürzte AFFiNE jedes Mal ab, wenn wir es offline beendeten. Wir öffneten jeden gespeicherten Leitfaden erneut und prüften die erste und letzte Zeile. Wir stellten keinen Datenverlust fest."
+    },
+    "cmp:apple-notes:trial.gn[Apple Notes]": {
+      "h": "3f637c8467e9",
+      "t": "Apple Notizen erreichte 75.6 Punkte und lag damit knapp über den 75 Punkten für eine B-Note. Schon eine Abweichung von wenigen Hundertstelsekunden könnte die Note auf C senken."
+    },
+    "cmp:apple-notes:trial.gn[Memos]": {
+      "h": "f64cd0f306dc",
+      "t": "Wir haben das Einfügen vor dem Speichern gemessen und für die Suche im Memo Chrome verwendet."
+    },
+    "cmp:apple-notes:trial.gn[AFFiNE]": {
+      "h": "dcac4ba62de5",
+      "t": "AFFiNE wandelte etwa 176,000 Wörter in formatierte Blöcke um. Jedes Mal, wenn wir es offline beendeten, stürzte es ab. Beim erneuten Öffnen der Notizen stellten wir keinen Datenverlust fest."
+    },
     "cmp:apple-notes:qa[0][0]": {
       "h": "7f2f5078ac25",
       "t": "Sind meine Notizen weiterhin auf meinem Handy?"
@@ -539,22 +595,6 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/apple-notes:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "Wir haben Apple Notes und Memos nicht nach Geschwindigkeit bewertet. In einem Probelauf mit 10,000 Notizen fanden wir keine drei Aufgaben, die lang genug für eine faire Zeitmessung waren."
-    },
-    "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:alternatives/apple-notes:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "Wir haben Apple Notes und Memos nicht nach Geschwindigkeit bewertet. In einem Probelauf mit 10,000 Notizen fanden wir keine drei Aufgaben, die lang genug für eine faire Zeitmessung waren."
-    },
-    "gr:alternatives/apple-notes:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     }
   }
 }

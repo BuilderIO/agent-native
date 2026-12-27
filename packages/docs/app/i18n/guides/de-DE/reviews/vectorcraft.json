@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · VectorCraft 0.25.3, Webversion Get-Installationen"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Illustrator-Nutzer erkennen die Werkzeuge, Bedienfelder und Pathfinder-Steuerelemente wieder. Schwieriger ist es, jemandem eine Zeichnung zu schicken, die sich in Illustrator noch bearbeiten lässt."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft ist eine kostenlose Zeichen-App für Logos, Icons und Schriftzüge. **Wie viel von der Zeichnung bleibt bearbeitbar**, wenn ein Kunde sie in Illustrator öffnet?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -57,8 +57,8 @@
       "t": "VectorCraft ist eine kostenlose Open-Source-Zeichen-App mit dem Layout, den Werkzeugen und Tastenkürzeln von Illustrator für Logos, Symbole, Poster und Karten. Laut den Entwicklern öffnet die App viele .ai-Dateien, aber Ebenen und Live-Effekte bleiben beim Zurückspeichern als .ai möglicherweise nicht erhalten."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "VectorCraft ist eine kostenlose Zeichen-App für Logos, Icons, Poster und Karten. **Wähle sie, wenn du eine PDF- oder SVG-Datei abgeben kannst**, und behalte Illustrator, wenn Kunden bearbeitbare .ai-Dateien erwarten."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft ist eine kostenlose Zeichen-App für Logos, Icons und Schriftzüge. **Wie viel von der Zeichnung bleibt bearbeitbar**, wenn ein Kunde sie in Illustrator öffnet?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -375,30 +375,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 zeigt den nachgezeichneten Schmetterling mit einer braunen Fläche auf dem oberen Flügel"
-    },
-    "hl:vectorcraft[0].text": {
-      "h": "bae440e98ad3",
-      "t": "Über ein Jahrzehnt lang habe ich nach einer Illustrator-Alternative gesucht. Muskelgedächtnis und bestimmte Arbeitsabläufe gaben den Ausschlag. VectorCraft kommt dem Original extrem nahe."
-    },
-    "hl:vectorcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[1].text": {
-      "h": "50597c75d37c",
-      "t": "Es ist kaum vorstellbar, jemals wieder Inkscape zu verwenden, seit ich VectorCraft ausprobiert habe."
-    },
-    "hl:vectorcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[2].text": {
-      "h": "6d5ec5c868f2",
-      "t": "Die Unterstützung variabler Schriftarten ist einfach schlecht. Derzeit gibt es keine Schieberegler."
-    },
-    "hl:vectorcraft[2].source": {
-      "h": "0e606e5ba20f",
-      "t": "Signs101, 2026"
     }
   }
 }

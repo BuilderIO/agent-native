@@ -53,8 +53,8 @@
       "t": "WordCraft ist ein kostenloses Textverarbeitungsprogramm mit den Registerkarten, Formatvorlagen und Korrekturwerkzeugen von Word. Es eignet sich für Dokumente, die Sie selbst schreiben und bearbeiten. Word-Makros laufen darin nicht, und Sie können nicht gleichzeitig mit anderen daran arbeiten."
     },
     "rev:wordcraft:v.intro": {
-      "h": "118133187155",
-      "t": "**WordCraft ist ein kostenloses Schreibprogramm für alle, die selbst Briefe und Berichte verfassen.** Wer Word kennt, findet sich mit den Werkzeugen schnell zurecht. Bevor Sie ein fertiges Dokument weitergeben, sollten Sie jedoch das Layout prüfen."
+      "h": "c7243f003f00",
+      "t": "WordCraft ist eine kostenlose Textverarbeitung mit den vertrauten Word-Registerkarten. Wenn ein Bericht Tabellen und Bilder enthält, **stimmen die Seitenzahlen dann noch**, wenn ein Kollege ihn in Word öffnet?"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "793ff3470a98",
@@ -735,30 +735,6 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:wordcraft[0].text": {
-      "h": "3c068a6a74db",
-      "t": "ist bei mir nicht abgestürzt und hat schon 90 % der Funktionen an Bord."
-    },
-    "hl:wordcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[1].text": {
-      "h": "3d9ddc5c7ead",
-      "t": "…als ich einen Text in eine Überschrift geändert habe, ist es auf meinem MacBook mit M4 einfach abgestürzt, nachdem es 3 Minuten lang SEHR langsam und nicht mehr reagierbar war."
-    },
-    "hl:wordcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:wordcraft[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft hat den Abstand nach Absätzen nicht erkannt und ich konnte „Abstand nach Absatz entfernen“ nicht verwenden. In Word hat es funktioniert."
-    },
-    "hl:wordcraft[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     }
   }
 }

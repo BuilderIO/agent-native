@@ -53,8 +53,8 @@
       "t": "FilmCraft ist ein kostenloses Videoschnittprogramm mit einer Timeline im Stil von Premiere. Hier erfahren Sie, wie es mit bestehenden Schnittprojekten, SRT-Untertiteln und 4K-Exporten umgeht."
     },
     "rev:filmcraft:v.intro": {
-      "h": "5d47fa652516",
-      "t": "FilmCraft ist ein kostenloser Videoeditor für alle, die sich bereits mit Premiere Pro auskennen. Entscheide dich dafür, wenn du **neue Videos selbst fertigstellen möchtest**, aber nicht für Premiere-Projekte, an denen du noch arbeiten musst, denn diese lassen sich nicht öffnen."
+      "h": "1502d51156d3",
+      "t": "FilmCraft bringt Bedienfelder und Werkzeuge für Feinschliff, die Sie aus Premiere Pro kennen, in einen kostenlosen Editor. Die Orientierung ist einfach, aber **was passiert mit den Bearbeitungen, die Sie bereits begonnen haben?**"
     },
     "rev:filmcraft:v.good[0]": {
       "h": "6daaae64db10",
@@ -584,25 +584,9 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
-    "hl:filmcraft[0].text": {
-      "h": "59e0fe01512f",
-      "t": "Ich verwende filmcraft für den Videoschnitt und hatte bisher keine Probleme."
-    },
-    "hl:filmcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:filmcraft[1].text": {
-      "h": "f9af7c0eca67",
-      "t": "So sehr ich es auch versucht habe, ich konnte FilmCraft nicht dazu bringen, die Medien neu zu verknüpfen, obwohl das Dialogfeld „Relink“ sehr vertraut aussah."
-    },
-    "hl:filmcraft[1].source": {
-      "h": "703348293bad",
-      "t": "ProVideo Coalition, 2026"
-    },
     "gr:reviews/filmcraft:FilmCraft:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Wir konnten keinen fairen Geschwindigkeitstest von Premiere Pro und FilmCraft abschließen. Wir haben nur zwei kleine Schritte gemessen, für eine Bewertung sind jedoch drei gemeinsame Aufgaben nötig."
+      "h": "76f45682a1f9",
+      "t": "Wir haben die Geschwindigkeit von FilmCraft in unserem [CapCut-Vergleich](/apps/alternatives/capcut/#performance) bewertet."
     },
     "gr:reviews/filmcraft:FilmCraft:Performance.st": {
       "h": "f83d298e6751",
@@ -617,12 +601,12 @@
       "t": "Keine öffentlichen Angaben"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "782e86679fa1",
-      "t": "Wir konnten keinen fairen Geschwindigkeitstest von Premiere Pro und FilmCraft abschließen. Wir haben nur zwei kleine Schritte gemessen, für eine Bewertung sind jedoch drei gemeinsame Aufgaben nötig."
+      "h": "3c9499cd5b83",
+      "t": "Wir haben in Premiere Pro nur zwei kleine Schritte gemessen, für eine Bewertung sind jedoch drei gemeinsame Aufgaben erforderlich."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     }
   }
 }

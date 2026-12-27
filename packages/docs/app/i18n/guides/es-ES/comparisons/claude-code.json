@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode** ofrece modelos gratuitos y varios proveedores entre los que elegir. **Codex CLI** puede usar un plan compatible de ChatGPT, crédito de API o un modelo local."
+      "h": "aa2d8d427eca",
+      "t": "Claude Code te vincula a los modelos y la suscripción de Anthropic. **¿Puede una alternativa gratuita en la que tú eliges el modelo hacer los mismos trabajos de programación?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Imágenes de Codex CLI: los intentos anteriores fallaron y uno estropeó el código."
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code está incluido en Claude Pro por $20 al mes o $200 al año, y en los planes de $100 y $200. Las cuentas de API pagan según el uso. Comprobado en diciembre de 2026."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Ver alternativas a Claude Code"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "VS Code con un archivo TypeScript en el centro y una conversación de Claude Code a la derecha que ha creado un archivo de pruebas"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "Claude Code en un terminal: una sesión necesita que intervengas, otra está trabajando y dos han terminado"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "para trabajar en el terminal con los modelos de Google"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code y Codex CLI quedaron prácticamente empatados. Ambos ahorraron unos 19 segundos frente a OpenCode al leer 200 archivos, pero las búsquedas estuvieron muy igualadas entre los tres. Las respuestas programadas no incluyen el tiempo que tarda un modelo de IA en pensar."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "El tiempo que tardaron las propias apps en tres tareas programadas en el terminal, con tres rondas cada una. No se ejecutó ningún modelo de IA."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "El 25 de diciembre de 2026 ejecutamos Codex CLI 0.180.0, Claude Code 2.1.355 y OpenCode 2.6.7 en un terminal, uno tras otro, en el mismo Mac mini con chip M4, 10 núcleos y 16 GB, con macOS 26.6.2. Cada app completó tres rondas y no descartamos ninguna. Cada app leyó íntegramente 40 archivos TypeScript de VS Code, añadió “and contributors” a una línea de copyright de cada uno y ejecutó git diff --stat para resumir los cambios. En otras dos tareas, cada app leyó íntegramente otros 200 archivos de VS Code, de uno en uno, y buscó las mismas 100 frases en el código fuente de Git, en cinco lotes de 20. Comprobamos las búsquedas frente a 1,066 coincidencias esperadas. Estos lotes son más grandes que la mayoría de las solicitudes de programación individuales. Cada ronda usó un perfil nuevo y una copia nueva del proyecto. El cronómetro empezó al pulsar Return y se detuvo al terminar la última respuesta. Un servidor en ese mismo Mac envió respuestas programadas. Restamos el tiempo que cada app pasó esperando esas respuestas. Desactivamos la descarga automática de la lista de plugins de Claude Code, porque cada ronda empezaba con un perfil nuevo. Omitimos las tareas que duran menos de un segundo en todas las apps y damos la puntuación completa a cualquier app que quede a una décima de segundo o menos de la más rápida; solo contamos la espera adicional."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "No medimos el tiempo de inicio de las apps ni el que se tarda en escribir la solicitud. Con un modelo de IA real, también hay que esperar sus respuestas. No hemos medido cuánto tiempo ahorrarías en un trabajo de programación real. Esta prueba no dice nada sobre la rapidez ni la calidad de las respuestas de un modelo. Medimos Codex CLI después de las otras dos apps y volvimos a calcular las notas de las tres. Eso hizo que Claude Code pasara de 100 a 99."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y todas las ejecuciones"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "¿Puedes deshacer todos los cambios de una edición grande?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**Haz un commit antes de delegar una edición grande.** OpenCode dice que su función para deshacer necesita Git y omite los archivos ignorados y los archivos nuevos de más de 2 MB. Anthropic dice que Claude Code puede pasar por alto los cambios realizados solo con comandos de shell y la mayoría de las ediciones de los agentes auxiliares."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "Cambios en un archivo en la app de terminal de OpenCode, con las líneas eliminadas en rojo, las añadidas en verde y cinco pruebas aprobadas debajo"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "La app de escritorio de Claude Code muestra los cambios archivo por archivo, con las líneas eliminadas en rojo y las añadidas en verde"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fuentes: "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "La app de escritorio de OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "La app de escritorio de Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "Cómo funciona la función para deshacer en OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Cómo funciona la función para deshacer en Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "Imagen de OpenCode"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Imagen de Claude Code"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**Las tres aplicaciones admiten instrucciones de proyecto, permisos, habilidades y agentes auxiliares.** Claude Code y OpenCode describen los límites de lo que se puede deshacer, y Codex CLI no permite deshacer cambios en archivos. OpenCode admite más proveedores de modelos. Anthropic puede ejecutar las tareas programadas de Claude Code con el ordenador apagado, y Codex CLI puede abrir una sesión en Codex Cloud."
+      "h": "c5268cc69851",
+      "t": "**Las tres apps admiten instrucciones para proyectos, permisos, habilidades y agentes auxiliares.** Claude Code y OpenCode describen límites sobre lo que pueden deshacer, y Codex CLI no permite deshacer ediciones de archivos.\n\nOpenCode admite más proveedores de modelos. Anthropic puede ejecutar las tareas programadas de Claude Code aunque el ordenador esté apagado, y Codex CLI puede abrir una sesión en Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",

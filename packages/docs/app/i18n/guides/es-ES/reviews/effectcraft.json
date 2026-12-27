@@ -41,8 +41,8 @@
       "t": "La documentación de EffectCraft incluye seguimiento, incrustación, cámaras 3D, expresiones y cientos de efectos.\n\n**Lo que no puede hacer es ejecutar los complementos o ajustes preestablecidos .ffx que hayas recopilado.** Si tu estilo característico depende de alguno, tendrás que recrearlo a mano."
     },
     "rev:effectcraft:takeaway": {
-      "h": "8029402fc4dd",
-      "t": "**Elige EffectCraft si haces gráficos para tu propio canal o empresa y lo que te molesta es la suscripción.** Quédate con After Effects si los clientes te envían proyectos, si tu estilo depende de un complemento de pago o si entregar tarde te haría perder un cliente.\n\nLos propios creadores de EffectCraft lo llaman una versión alfa y todavía no lo recomiendan para trabajos de clientes."
+      "h": "45c5a176c837",
+      "t": "**Elige EffectCraft si creas gráficos para tu propio canal o empresa y lo que te molesta es la suscripción.** Sigue con After Effects si los clientes te envían proyectos, si un plug-in de pago forma parte de tu estilo o si entregar tarde te haría perder al cliente.\n\nLos proyectos no se pueden volver a abrir en After Effects de forma segura. Los propios creadores de EffectCraft lo califican de versión alfa y todavía no lo recomiendan para trabajos de clientes."
     },
     "rev:effectcraft:feedback": {
       "h": "1ea277c3805d",
@@ -53,8 +53,8 @@
       "t": "EffectCraft te ofrece capas, fotogramas clave y un Editor de gráficos gratis. Descubre cómo gestiona los títulos y las exportaciones con transparencia."
     },
     "rev:effectcraft:v.intro": {
-      "h": "95617b53eadc",
-      "t": "EffectCraft es una app gratuita para crear **títulos animados y gráficos en movimiento**, con una interfaz muy similar a After Effects. Úsela para sus propios vídeos, pero siga usando After Effects para trabajos de clientes, porque EffectCraft aún está en fase alfa y los proyectos no se pueden volver a abrir con seguridad."
+      "h": "4c9a6aba1158",
+      "t": "EffectCraft es una aplicación gratuita para crear títulos animados y gráficos en movimiento, con una interfaz muy parecida a After Effects. Antes de cancelar una suscripción para usarla, fíjate en **qué pasa con tus proyectos antiguos y con un vídeo que tienes que entregar mañana**."
     },
     "rev:effectcraft:v.good[0]": {
       "h": "5692c3223b81",
@@ -468,22 +468,6 @@
       "h": "8e04af012eb0",
       "t": "Un gráfico de horas de luz diurna en After Effects, con el Editor de gráficos abierto debajo"
     },
-    "hl:effectcraft[0].text": {
-      "h": "c4a16d672246",
-      "t": "EffectCraft ha sido un cambio radical para quienes trabajamos con versiones antiguas de macOS y no podemos ejecutar versiones más recientes de After Effects."
-    },
-    "hl:effectcraft[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
-    "hl:effectcraft[1].text": {
-      "h": "f97aabf4c088",
-      "t": "Al renderizar con la GPU, el uso de VRAM aumenta con cada fotograma renderizado y no se libera."
-    },
-    "hl:effectcraft[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
-    },
     "gr:reviews/effectcraft:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",
       "t": "La lista pública de funciones de Adobe fecha las actualizaciones de After Effects en enero, abril, junio y septiembre de 2026, pero se modificó por última vez en septiembre, así que no podemos contabilizar todo el año."
@@ -493,16 +477,16 @@
       "t": "Sin registro público"
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects y EffectCraft renderizaron de forma distinta el mismo proyecto de 209 capas en los ocho fotogramas que comprobamos, así que no sería justo comparar su velocidad."
+      "h": "2653c63cc1bc",
+      "t": "After Effects y EffectCraft mostraron de la misma manera nuestro proyecto de prueba de 69 capas en los ocho fotogramas que revisamos. Aún no hemos terminado de medir los tiempos, así que todavía no hay una nota de velocidad."
     },
     "gr:reviews/effectcraft:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Sin comparar"
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects y EffectCraft renderizaron de forma distinta el mismo proyecto de 209 capas en los ocho fotogramas que comprobamos, así que no sería justo comparar su velocidad."
+      "h": "2653c63cc1bc",
+      "t": "After Effects y EffectCraft mostraron de la misma manera nuestro proyecto de prueba de 69 capas en los ocho fotogramas que revisamos. Aún no hemos terminado de medir los tiempos, así que todavía no hay una nota de velocidad."
     },
     "gr:reviews/effectcraft:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

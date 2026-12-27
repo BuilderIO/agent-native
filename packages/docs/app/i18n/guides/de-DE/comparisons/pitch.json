@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pitch:lead": {
-      "h": "ac8e5f012e9e",
-      "t": "Wählen Sie DeckCraft, wenn Sie PowerPoint-Dateien bearbeiten möchten, oder **Open Slide, um einen neuen Vortrag auf Ihrer eigenen Website zu veröffentlichen**. Bleiben Sie bei Pitch, wenn mehrere Personen gleichzeitig bearbeiten müssen oder Sie wissen möchten, welche Folien ein Kunde gelesen hat."
+      "h": "779d648501ac",
+      "t": "Ihr Team kann Tage damit verbringen, eine Präsentation zu verfeinern, bevor ein Kunde sie zu Gesicht bekommt. Sobald Sie den Link versenden, möchten Sie vielleicht wissen, **welche Folien sich der Kunde tatsächlich angesehen hat**."
     },
     "alt:pitch:overview": {
       "h": "2715cdfa8eb9",
@@ -396,13 +396,77 @@
       "h": "d2cff8144ba1",
       "t": "Bild von Open Slide: unsere Agent-Native-Version."
     },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch ist **für bis zu fünf Personen kostenlos** und bietet unbegrenzt viele Präsentationen. Plus kostet $13 pro Monat für eine Person. Team kostet $19 und Business $25 pro Monat und Person. Alle Tarife werden jährlich bezahlt. Die detaillierte Anzeigeverfolgung gibt es ab Team. Die Preise unterscheiden sich je nach Land und wurden im Dezember 2026 geprüft."
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "Alternativen zu Pitch im Vergleich"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Eine NASA-Galaxienfolie in Pitch für Mac, mit Miniaturansichten links"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Eine NASA-Galaxienfolie in Pitch für Mac, mit Miniaturansichten links und einigen Werkzeugen rund um die Folie."
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Der Titel der Galaxienfolie ist in Pitch ausgewählt, mit einer kleinen Textsymbolleiste darüber."
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "für kostenlose Live-Bearbeitung mit allen"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "für Entwickler, die Folien lieber in Markdown schreiben"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "für ausgefeilte Vorträge auf Mac, iPhone oder iPad"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "Passen meine Überschriften weiterhin?"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**Prüfen Sie schmale Überschriften in Originalgröße.** DeckCraft für Mac verwendet installierte Schriftarten. Ein Nutzer berichtete jedoch von Problemen mit einer arabischen Schriftart.\n\nDeckCraft weist darauf hin, dass der Web-Editor arabische oder hebräische Buchstaben möglicherweise als Kästchen darstellt."
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "Die NASA-Präsentation als Raster mit Miniaturansichten in DeckCraft"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA und STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "Eine Schriftart, die nicht erkannt wird"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "Web-Schriftarten und Sprachunterstützung von DeckCraft"
+    },
     "cmp:pitch:gridIntro": {
       "h": "8e929c999fb0",
       "t": "**In Pitch können mehrere Personen gleichzeitig eine Präsentation bearbeiten.** DeckCraft kann eine vorhandene PowerPoint-Datei öffnen, während Sie mit Open Slide einen neuen Vortrag auf Ihrer eigenen Website veröffentlichen können."
     },
     "cmp:pitch:takeaway": {
-      "h": "037c91c081d8",
-      "t": "**Bleiben Sie bei Pitch, wenn Sie live bearbeiten oder Kunden nachverfolgen möchten.** DeckCraft erfasst keine Besuche, und wir konnten nicht bestätigen, ob Open Slide das tut.\n\nWählen Sie DeckCraft, wenn Sie PowerPoint-Dateien kostenlos bearbeiten und verschicken möchten. Open Slide eignet sich für neue Präsentationen, die Sie mit einem Coding-Agenten entwerfen und auf Ihrer eigenen Website veröffentlichen möchten.\n\nWenn Ihnen vor allem der Preis wichtig ist, probieren Sie zuerst den kostenlosen Tarif von Pitch aus."
+      "h": "4fefabfe0963",
+      "t": "**Bleiben Sie bei Pitch, wenn Sie Folien live bearbeiten oder sehen möchten, welche Folien ein Kunde angesehen hat.** Die detaillierte Verfolgung erfordert Team oder einen höheren Tarif.\n\nDeckCraft erfasst keine Besuche, und wir konnten nicht bestätigen, ob Open Slide das tut.\n\nWählen Sie DeckCraft, wenn Sie PowerPoint-Dateien kostenlos bearbeiten und versenden möchten. Open Slide eignet sich für neue Präsentationen, die Sie mit einem Coding-Agent entwerfen und auf Ihrer eigenen Website veröffentlichen möchten.\n\nWenn Ihnen vor allem der Preis wichtig ist, probieren Sie zuerst den kostenlosen Tarif von Pitch aus."
     },
     "cmp:pitch:method": {
       "h": "45f27e0a6ae7",

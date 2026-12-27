@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Wir haben die Webversion 0.22.0 ausprobiert, die Get installiert, sowie DesignCrafts Kommandozeilen-Tool in Version 0.23.0."
     },
     "rev:designcraft:intro": {
-      "h": "4e95ed912807",
-      "t": "DesignCraft bietet Ihnen vertraute Werkzeuge, um Text und Bilder über mehrere Seiten hinweg anzuordnen. Wie gut es InDesign ersetzen kann, hängt davon ab, wer das fertige Layout bearbeiten muss."
+      "h": "54fb79ff4f48",
+      "t": "Mit DesignCraft können Sie eine Zeitschrift oder einen Newsletter mit verknüpften Textrahmen und Formatvorlagen gestalten. **Passt der Text noch**, wenn ein anderer Designer das Layout in InDesign erneut öffnet?"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -49,16 +49,16 @@
       "t": "**Wählen Sie DesignCraft, wenn Sie das Layout selbst verwalten und ein PDF liefern.** Besonders praktisch ist die App für einen regelmäßig erscheinenden Newsletter, bei dem Sie die Typografie wiederverwenden und jede Ausgabe schnell Korrektur lesen können.\n\n**Verwenden Sie InDesign weiterhin für die gemeinsame Produktion.** So vermeiden Sie, Layouts nach einer Übergabe reparieren zu müssen, und Ihr Team kann dasselbe Dokument über einen Link prüfen."
     },
     "rev:designcraft:activity": {
-      "h": "71909e09bd62",
-      "t": "DesignCraft ist noch **zu neu, um das Tempo seiner Veröffentlichungen** anhand eines einzigen vollständigen Monats zu beurteilen."
+      "h": "5706bcdf48a9",
+      "t": "DesignCraft hat im November ein Update veröffentlicht, **dem einzigen vollen Monat hinter seinem A**. Es ist noch zu früh, um zu wissen, ob weiterhin jeden Monat Updates erscheinen."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft ist eine kostenlose Alternative zu InDesign für Newsletter, Zeitschriften und Bücher. Die App eignet sich besonders gut für die Veröffentlichung von PDFs, doch bearbeitbare Layouts lassen sich schwieriger teilen."
     },
     "rev:designcraft:v.intro": {
-      "h": "f1497ea07ddc",
-      "t": "Mit DesignCraft können Sie einem ganzen Magazin ganz einfach ein einheitliches Erscheinungsbild geben, von den Überschriften bis zum Textumbruch um Fotos. **Es eignet sich gut, wenn Sie das PDF selbst veröffentlichen**, ist aber eine riskante Wahl, wenn ein Kunde die Datei weiter in InDesign bearbeiten muss."
+      "h": "54fb79ff4f48",
+      "t": "Mit DesignCraft können Sie eine Zeitschrift oder einen Newsletter mit verknüpften Textrahmen und Formatvorlagen gestalten. **Passt der Text noch**, wenn ein anderer Designer das Layout in InDesign erneut öffnet?"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",

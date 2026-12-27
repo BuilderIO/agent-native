@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "2a096fd63156",
-      "t": "**Mit tldraw und Excalidraw können Sie kostenlos direkt im Browser skizzieren.** Welche App besser passt, hängt davon ab, wie Sie Zeichnungen organisieren und was Sie später ändern möchten."
+      "h": "025064249516",
+      "t": "Eine schnelle Skizze kann zu einem Projekt mit vielen Seiten voller Zeichnungen und Notizen werden. Wenn Sie von tldraw wechseln, **können Sie die Zeichnungen zusammen aufbewahren und weiterhin bearbeiten?**"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
       "t": "In tldraw können Sie mehrere Seiten in einer Zeichnung sammeln. In Excalidraw lässt sich ein getipptes Flussdiagramm in verschiebbare Kästchen umwandeln. AFFiNE hält Zeichnung und Notizen gemeinsam in einem Dokument."
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "t": "tldraw ist ein kostenloses Whiteboard, mit dem Sie mehrere Seiten in einer Zeichnung behalten können."
+      "h": "50f6878bda0a",
+      "t": "tldraw ist ein kostenloses Whiteboard, mit dem Sie **mehrere Seiten in einer Zeichnung zusammen aufbewahren** können."
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "t": "**Sie können mit dem Zeichnen beginnen, bevor Sie sich anmelden.**"
+      "h": "835201cfcd0e",
+      "t": "Sie können **mit dem Zeichnen beginnen, bevor Sie sich anmelden**."
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -117,8 +117,8 @@
       "t": "tldraw zu seiner Desktop-App"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "t": "Excalidraw ist ein kostenloses Whiteboard, auf dem Sie ohne Benutzerkonto gemeinsam skizzieren können. Bestehende Boards bleiben in tldraw, da Excalidraw dessen Dateien nicht öffnen kann."
+      "h": "2046a2ea3447",
+      "t": "Excalidraw ist ein kostenloses Whiteboard, mit dem Sie **ohne Konten gemeinsam skizzieren** können. Bewahren Sie vorhandene Boards in tldraw auf, da Excalidraw dessen Dateien nicht öffnen kann."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "Excalidraws Projektseite"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "t": "Mit AFFiNE können Sie Notizen und Skizzen kostenlos zusammen aufbewahren. Wechseln Sie im selben Dokument zwischen einer Seite und einem Whiteboard."
+      "h": "e153fab74eff",
+      "t": "Mit AFFiNE können Sie **Notizen und Skizzen zusammen aufbewahren**, kostenlos. Wechseln Sie im selben Dokument zwischen einer Seite und einem Whiteboard."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -359,6 +359,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "t": "Die Importliste von AFFiNE enthält Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx und Snapshot, aber keinen Eintrag für tldraw. Wir haben eine .tldr-Board-Datei in einem lokalen Workspace über den Markdown-Import geöffnet. Das schlug mit „No file selected“ fehl, und es wurde kein neues Dokument angelegt."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw führt seine Whiteboards für Web und Desktop als **kostenlos** auf. Das kostenlose Konto bietet zusätzlich Kommentare und eine Liste gespeicherter Boards. Entwickler, die das Toolkit in einem Live-Produkt verwenden, benötigen eine Lizenz. Stand: Dezember 2026."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "Alternativen zu tldraw im Vergleich"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "t": "**Die Geschwindigkeit dürfte kaum ausschlaggebend dafür sein, welchen Editor Sie bevorzugen.** Excalidraw öffnete große Sitzpläne etwas schneller, während tldraw beim Verschieben der Plätze und Rückgängigmachen der Verschiebung schneller war. Beide erhielten die Note A."
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "Median der Gesamtzeit für acht Sitzpläne in drei Durchläufen · 26. Dezember 2026"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "t": "Wir haben tldraw 5.7.0 und Excalidraw 0.18.1 in separate lokale Testseiten eingebunden. Beide liefen offline in Chrome 159.0.8154.113 im Headless-Modus auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Jeder Durchlauf umfasste acht verschiedene Sitzpläne mit jeweils 3,240 Plätzen. Der größte Unterschied zeigte sich beim Verschieben der Plätze: im Durchschnitt etwa 72 Millisekunden pro Sitzplan. Vor dem Test hatten wir vereinbart, Abweichungen von bis zu 100 Millisekunden pro Aktion als gleichwertig zu werten, also bis zu 800 Millisekunden bei acht Aktionen. Für jeden Vorgang addierten wir die acht Wartezeiten und nahmen den mittleren Gesamtwert aus drei Durchläufen."
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "t": "Wir starteten die Zeitmessung, sobald wir den Sitzplan öffneten, mit dem Ziehen der ausgewählten Plätze begannen oder Undo drückten. Wir stoppten, sobald der gesamte Sitzplan an seinem Platz war und die Seite wieder reagierte. Hänger von mehr als einer Sekunde, die innerhalb der folgenden zwei Sekunden begannen, wurden mitgezählt. Eine zweite KI-Prüfung bewertete alle 144 finalen Bilder, ohne App-Namen oder Zeiten zu sehen, und fand keine Fehler. Diese Ergebnisse zeigen nicht, wie schnell die Websites laden oder wie sich das Zeichnen von Hand oder die Zusammenarbeit anfühlt."
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "Sitzpläne öffnen"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "Plätze verschieben"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "Verschiebungen rückgängig machen"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",

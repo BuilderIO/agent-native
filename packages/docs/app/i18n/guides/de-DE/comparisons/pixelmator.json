@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "5f15ecf3ae2c",
-      "t": "**Wählen Sie Compositor für schnelle Fotobearbeitungen auf einem neueren Mac** oder PhotoCraft für Poster mit bearbeitbarem Text. Behalten Sie Pixelmator Pro, wenn Sie Ihre Projekte später wieder öffnen müssen."
+      "h": "ce96010c52a3",
+      "t": "Ein kostenloser Editor könnte für dein nächstes Poster oder eine Fotoretusche reichen. **Was passiert mit den Projekten, die du bereits in Pixelmator Pro gespeichert hast?**"
     },
     "alt:pixelmator:overview": {
       "h": "c22116e08e81",
@@ -129,8 +129,8 @@
       "t": "Compositor ist **von den beiden am ehesten eine einfache Mac-App**. Die Optionen über der Arbeitsfläche ändern sich je nach Werkzeug. So gibt es nur wenige Bereiche, die Sie durchsuchen müssen."
     },
     "alt:pixelmator:app:compositor.good": {
-      "h": "968ce8bbbdd3",
-      "t": "Laut Compositor bleiben Text und Bilder in den Projekten neben Masken und Farbanpassungen bearbeitbar. Außerdem werden Hintergrundentfernung, Warp und RAW-Steuerungen aufgeführt."
+      "h": "af6fa8848bc7",
+      "t": "Compositor-Projekte behalten Text und Bilder neben Masken und Farbkorrekturen bearbeitbar. Außerdem gibt es Hintergrundentfernung, Warp und RAW-Regler."
     },
     "alt:pixelmator:app:compositor.bad": {
       "h": "83711303f1a5",
@@ -153,12 +153,12 @@
       "t": "**Es gibt kaum etwas zu lernen.** Die Optionen über der Arbeitsfläche ändern sich je nach Werkzeug. Sie müssen also nicht erst Bereiche durchsuchen."
     },
     "alt:pixelmator:app:compositor.rev.good[1]": {
-      "h": "f4565069fc9f",
-      "t": "**Sie können eine Ebene kostenlos verformen.** Im Compositor-Leitfaden wird Warp aufgeführt."
+      "h": "b203936b491e",
+      "t": "Mit Warp kannst du **eine Ebene kostenlos verbiegen**."
     },
     "alt:pixelmator:app:compositor.rev.good[2]": {
-      "h": "133a4ddf8e87",
-      "t": "**Für RAW-Fotos gibt es eigene Steuerelemente.** Laut Anbieter können Sie Licht und Farbe anpassen, bevor das Foto in Ihr Design kommt."
+      "h": "699683f56f4c",
+      "t": "**RAW-Fotos haben eigene Regler.** Du kannst Licht und Farbe anpassen, bevor das Foto in dein Design kommt."
     },
     "alt:pixelmator:app:compositor.rev.bad[0]": {
       "h": "8d51d9aabeb3",
@@ -169,8 +169,8 @@
       "t": "**Prüfen Sie Farben und Zeilenenden in Photoshop-Dateien.** Ein Nebel wurde gelb, und wir mussten ein Textfeld verbreitern, damit der letzte Buchstabe eines Wortes sichtbar wurde."
     },
     "alt:pixelmator:app:compositor.rev.bad[2]": {
-      "h": "9096b482c59e",
-      "t": "**Für Logo-Arbeiten ist die Auswahl begrenzt.** Im Compositor-Leitfaden werden Rechtecke, Ellipsen und Linien aufgeführt, aber kein Zeichenstift-Werkzeug zum Zeichnen eigener Formen."
+      "h": "4cb9823d00cd",
+      "t": "**Bei der Logo-Erstellung gibt es Einschränkungen.** Compositor bietet Rechtecke, Ellipsen und Linien, aber wir konnten kein Zeichenstift-Werkzeug für eigene Formen bestätigen."
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
       "h": "946d81c4af0e",
@@ -241,8 +241,8 @@
       "t": "In **der Mac-App von PhotoCraft** haben wir den Stadtnamen auf einem Poster geändert und eine PSD-Datei gespeichert. Der Text ließ sich in Photoshop weiterhin bearbeiten."
     },
     "alt:pixelmator:app:photocraft.good": {
-      "h": "f0471f13dee2",
-      "t": "In der Dokumentation von PhotoCraft wird erklärt, wie Sie für den Druck in CMYK bearbeiten und aufgezeichnete Schritte auf einen Bildordner anwenden. **Außerdem werden ein Zeichenstift-Werkzeug für Logos und eine Version für ältere Intel-Macs aufgeführt.**"
+      "h": "51d6ad701494",
+      "t": "PhotoCraft kann für den Druck in CMYK bearbeiten und aufgezeichnete Schritte auf einen Bildordner anwenden. Außerdem gibt es ein Zeichenstift-Werkzeug für Logos und **läuft auf älteren Intel-Macs**."
     },
     "alt:pixelmator:app:photocraft.bad": {
       "h": "0a2bfcad98d6",
@@ -269,8 +269,8 @@
       "t": "**Sie können bearbeitbaren Text zurück an Photoshop senden.** Wir haben in PhotoCraft einen Stadtnamen geändert und konnten ihn anschließend in der PSD in Photoshop weiterbearbeiten."
     },
     "alt:pixelmator:app:photocraft.rev.good[1]": {
-      "h": "63dd3184739e",
-      "t": "**Die Dokumentation behandelt CMYK-Druck und das Aufzeichnen von Schritten, die für einen Ordner ausgeführt werden sollen.** Manche Photoshop-Aktionen werden nicht vollständig geladen."
+      "h": "577895e58689",
+      "t": "Du kannst **für den Druck in CMYK bearbeiten** und Schritte aufzeichnen, die auf einen Ordner angewendet werden. Einige Photoshop-Aktionen werden möglicherweise nicht vollständig geladen."
     },
     "alt:pixelmator:app:photocraft.rev.good[2]": {
       "h": "78f85ac9bd91",
@@ -393,8 +393,8 @@
       "t": "16 von 19 bestanden (Web-Version)"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "d90b92dffe34",
-      "t": "Die Web-App von PhotoCraft (0.24.6) konnte unsere 10 PXD-Dateien nicht lesen. PSDs haben wir separat in dieser App geprüft, den bearbeitbaren Postertext auf dem Mac."
+      "h": "145d28c3f3bc",
+      "t": "PhotoCraft konnte keine unserer 10 PXD-Dateien lesen. Wir haben die PSD-Vorlagen getrennt von dem Poster geprüft, das wir auf dem Mac bearbeitet haben."
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -408,13 +408,97 @@
       "h": "37edf03c6c73",
       "t": "Die Clips zu Schwarzweiß und Helligkeit zeigen die Web-Version von PhotoCraft."
     },
+    "orig:pixelmator:plans": {
+      "h": "ef4aa840f60f",
+      "t": "Du kannst **Pixelmator Pro für Mac einmalig für $49.99 kaufen** oder Apple Creator Studio für $12.99 im Monat oder $129 im Jahr abonnieren. Die Abo-App enthält Warp.\n\nApple hat Version 3.8 der einmalig zu bezahlenden Mac-App im April 2026 veröffentlicht. Wir haben Version 5.0 der Abo-App getestet.\n\nUS-Preise geprüft im Dezember 2026."
+    },
+    "orig:pixelmator:guideLink": {
+      "h": "272bc10d70d7",
+      "t": "Kostenlose Alternativen zu Pixelmator Pro vergleichen"
+    },
+    "orig:pixelmator:win.alt": {
+      "h": "fef2ff91350a",
+      "t": "Das Deep-Sky-Poster in Pixelmator Pro 5.0 aus Apple Creator Studio, mit sieben links aufgeführten Ebenen und den Anordnen-Reglern rechts"
+    },
+    "orig:pixelmator:slides[0].alt": {
+      "h": "fef2ff91350a",
+      "t": "Das Deep-Sky-Poster in Pixelmator Pro 5.0 aus Apple Creator Studio, mit sieben links aufgeführten Ebenen und den Anordnen-Reglern rechts"
+    },
+    "orig:pixelmator:slides[1].alt": {
+      "h": "0a96db170fb3",
+      "t": "Eine Schleiereule in Pixelmator Pro 5.0 mit entferntem Hintergrund und einem Schachbrettmuster hinter den Federn"
+    },
+    "orig:pixelmator:slides[2].alt": {
+      "h": "1ed4a12b8115",
+      "t": "Das Deep-Sky-Poster in Pixelmator Pro 5.0 mit geöffnetem Kurvendiagramm unter zwei Reihen mit Farblooks"
+    },
+    "orig:pixelmator:slides[3].alt": {
+      "h": "bd4c4bbf9aed",
+      "t": "Der ausgewählte Deep-Sky-Titel in Pixelmator Pro 5.0 mit Schriftart, Größe und Zeilenhöhe rechts"
+    },
+    "orig:pixelmator:slides[4].alt": {
+      "h": "70e4f8b796c5",
+      "t": "Ein Schmetterlingsfoto in Pixelmator Pro 5.0 mit geöffneten Reglern für Farbton, Sättigung und Dynamik rechts"
+    },
+    "orig:pixelmator:ch[0].fit": {
+      "h": "dd2d5c52cc55",
+      "t": "für einen etablierten kostenlosen Editor auf Mac, Windows oder Linux"
+    },
+    "orig:pixelmator:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "zum Zeichnen und digitalen Malen"
+    },
+    "orig:pixelmator:ch[2].fit": {
+      "h": "d840f4a07d5e",
+      "t": "für eine schnelle PSD-Bearbeitung im Browser"
+    },
+    "orig:pixelmator:perf.summary": {
+      "h": "cde7d36c0ea7",
+      "t": "**Pixelmator Pro öffnete und skalierte unsere große PSD schneller**, sodass du weniger warten musst, bevor du mit der Bearbeitung loslegen kannst. Compositor sparte beim PNG-Export etwa eine Sekunde.\n\nWir haben eine ältere Compositor-Version gemessen als die, die wir für die meisten Funktionsprüfungen verwendet haben. PhotoCraft war in diesem Vergleich nicht dabei."
+    },
+    "orig:pixelmator:perf.scope": {
+      "h": "2b4574c24087",
+      "t": "Medianzeiten für drei Aufgaben mit einem großen Bild mit zwei Ebenen, jeweils drei Durchläufe · 25. Dezember 2026"
+    },
+    "orig:pixelmator:perf.method": {
+      "h": "f38db23f8cb5",
+      "t": "Wir haben jede App am 25. Dezember 2026 auf einem eigenen Mac mini desselben Modells gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Wir haben Pixelmator Pro 5.0 aus dem App Store und Compositor 1.9.5 in einer separaten Testkopie verwendet. Compositor 2.1.1, die Version für die meisten Prüfungen auf dieser Seite, haben wir nicht gemessen. Jede App hat jede Aufgabe dreimal ausgeführt, gewertet wurde die mittlere Zeit. Die Zeitmessung endet, sobald sich das Bild nicht mehr verändert oder die Datei fertig ist. Für jede Aufgabe werden jeder App eine Zehntelsekunde ohne Abzug zugestanden. Eine Aufgabe wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger gebraucht hat. Das Bild haben wir selbst erstellt: eine PSD mit 10,240 × 7,680 Pixeln und zwei Ebenen. Beim Öffnen und Skalieren klicken wir auf die andere Ebene, um zu prüfen, ob die App wieder reagiert. Beim Export messen wir ab dem ersten Klick, bis das PNG vollständig geschrieben ist. Die Eingabe eines Speicherorts zählt nicht, ebenso wenig das Starten der App. Vor der gemessenen Öffnung hatte die App dieses Bild und ein zweites bereits geöffnet. Wir haben jedes Ergebnis geprüft: Das PNG musste sich in jedem Pixel vom Original unterscheiden, und das kleinere Bild musste die richtige Größe und beide Ebenen haben. PhotoCraft war bei diesem Test nicht dabei."
+    },
+    "orig:pixelmator:perf.limits": {
+      "h": "9c8e24979493",
+      "t": "Die Apps liefen auf zwei Macs, und das Schreiben auf die Festplatte war auf Compositors Mac etwa 5% langsamer. Wenn man die Zeiten beider Apps um 5% schneller oder langsamer ansetzt, ändert sich keine Note. Für jede Aufgabe rechnen wir eine Zehntelsekunde an. Würde jede einzelne Klickzeit statt der Zeit pro Aufgabe gewertet, bekäme Compositor ein A und Pixelmator Pro bliebe bei B. Wären Pixelmator Pros Bilder tatsächlich 0.06 Sekunden später fertig geworden als gemessen, bekäme Compositor ein A. Beim Skalieren haben wir in beiden Apps Nearest Neighbor gewählt. Pixelmator Pro verwendet normalerweise Bilinear, und wir haben diese Einstellung vor jedem Durchlauf wiederhergestellt. Die Auswahl der Methode wird bei keiner App mitgezählt. Nachdem das Bild fertig war, haben wir vor dem Klick auf die andere Ebene zwei Sekunden gewartet. Diese Pause zählt nicht. Compositor zeigt unten rechts ein kleines „Working...“-Symbol. Es lag außerhalb des beobachteten Bereichs, daher wartet unsere Zeitmessung nicht, bis es verschwindet. Compositors PNG hat einen vierten Transparenzkanal, Pixelmator Pros nicht. Jeder Pixel in beiden Bildern ist vollständig deckend."
+    },
+    "orig:pixelmator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.heading": {
+      "h": "9c998db04391",
+      "t": "Wird eine schnelle Kurve glatt?"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.body": {
+      "h": "48a742f8d760",
+      "t": "**Die Pinselgröße machte in PhotoCraft für Mac einen Unterschied.** Mit einem breiten, weichen Pinsel entstand ein glatter Strich. Mit einem kleinen, harten Pinsel zerfiel eine schnelle Schleife in kurze gerade Linien. Wir haben eine Maus verwendet, daher sagt das nichts darüber aus, wie sich ein Stift verhält."
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.img[0].alt": {
+      "h": "893b52e96699",
+      "t": "Dieselben Schleifen mit sichtbaren Ecken über einer ebenso weichen Wellenlinie in PhotoCraft"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.img[1].alt": {
+      "h": "d41af8499c65",
+      "t": "Nahaufnahme der PhotoCraft-Schleifen aus kurzen geraden Abschnitten"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.credit[0]": {
+      "h": "4dabf5d903d5",
+      "t": "Eine Maus oder ein Stift, der mehr Positionen übermittelt, kann glattere Kurven zeichnen."
+    },
     "cmp:pixelmator:gridIntro": {
-      "h": "2d928867283c",
-      "t": "Alle drei eignen sich für alltägliche Aufgaben: Ebenen, Masken, Text, Farbänderungen und das Speichern als PNG. **Nur Pixelmator Pro bietet Vorlagen zum direkten Verwenden** und in der Abo-Version eine KI-Vergrößerung. PhotoCraft bearbeitet CMYK-Dateien direkt und ist hier die einzige App mit offiziellen Versionen für Windows und Linux."
+      "h": "8712b70f97a7",
+      "t": "**Nur Pixelmator Pro bietet fertige Vorlagen** und in der Abo-Version eine KI-Vergrößerung. Alle drei Programme unterstützen Ebenen, Masken, Text, Farbänderungen und den PNG-Export.\n\nPhotoCraft bearbeitet CMYK-Dateien direkt und ist hier das einzige Programm mit offiziellen Windows- und Linux-Versionen."
     },
     "cmp:pixelmator:takeaway": {
-      "h": "479f7e7fa227",
-      "t": "**Behalten Sie Pixelmator Pro, wenn Sie es bereits besitzen** und es seinen Zweck erfüllt. Sie haben einmal dafür bezahlt, und keine der beiden kostenlosen Apps bietet die fertigen Vorlagen. Wenn Sie es nur für Warp verwenden möchten, führen Compositor und PhotoCraft beide eine kostenlose Version auf.\n\nWählen Sie Compositor für einfache Poster, Cover und Retuschen. Es hat weniger Bedienfelder, die Sie kennenlernen müssen als PhotoCraft. Sie benötigen jedoch einen Mac mit Apple-Chip und macOS 26 oder neuer. Bewahren Sie das Compositor-Projekt auf, denn beim Speichern als PSD wird Text in Pixel umgewandelt.\n\nWählen Sie PhotoCraft, wenn Sie Photoshop-Dateien austauschen oder auch Windows oder Linux verwenden. Bei einem Poster, das wir in der Mac-App von PhotoCraft bearbeitet haben, blieb der neue Text in Photoshop bearbeitbar. Prüfen Sie auch Freistellungen genau. Die Mac-App ließ Hintergrund um die Federn einer Eule zurück. Da sich die App noch in einer frühen Alpha-Version befindet, sollten Sie Sicherungskopien behalten."
+      "h": "1d92ad8d4217",
+      "t": "**Behalte Pixelmator Pro, um deine Projekte erneut zu öffnen.** Keiner der beiden kostenlosen Editoren hat unsere PXD-Dateien geöffnet oder bietet die fertigen Vorlagen von Pixelmator Pro.\n\nWenn du bereits einmal bezahlt hast und die App alles kann, was du brauchst, behalte sie. Für Warp bieten beide kostenlosen Apps eine Alternative.\n\nWähle Compositor für schnelle Retuschen, Poster und Titelbilder auf einem Apple-Silicon-Mac mit macOS 26 oder neuer. Es gibt weniger Bedienfelder, die du kennenlernen musst. Bewahre aber das Originalprojekt auf, denn Text wird in einer PSD in Pixel umgewandelt.\n\nWähle PhotoCraft, wenn du Photoshop-Dateien austauschst oder auch Windows oder Linux verwendest. Auf einem Poster, das wir in der Mac-App von PhotoCraft bearbeitet haben, blieb der neue Text in Photoshop bearbeitbar.\n\nPrüfe Freisteller genau, denn die Mac-App ließ Hintergrund um die Federn einer Eule stehen. PhotoCraft befindet sich noch in der frühen Alpha-Phase, sichere daher deine Dateien."
     },
     "cmp:pixelmator:method": {
       "h": "be909e1bc326",
@@ -577,8 +661,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "a86d2c99cf52",
-      "t": "**Pixelmator Pro öffnete und skalierte unsere große PSD schneller**, sodass Sie weniger warten müssen, bevor Sie mit der Bearbeitung beginnen können. Beim PNG-Export war Compositor etwa eine Sekunde schneller.\n\nWir haben Compositor 1.9.5 gemessen, eine ältere Version als die, die wir für die meisten Funktionsprüfungen verwendet haben. PhotoCraft war in diesem Vergleich nicht enthalten."
+      "h": "cde7d36c0ea7",
+      "t": "**Pixelmator Pro öffnete und skalierte unsere große PSD schneller**, sodass du weniger warten musst, bevor du mit der Bearbeitung loslegen kannst. Compositor sparte beim PNG-Export etwa eine Sekunde.\n\nWir haben eine ältere Compositor-Version gemessen als die, die wir für die meisten Funktionsprüfungen verwendet haben. PhotoCraft war in diesem Vergleich nicht dabei."
     },
     "cmp:pixelmator:trial.method": {
       "h": "1492a20215df",

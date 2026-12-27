@@ -45,8 +45,8 @@
       "t": "**Auf dem Papier deckt Shotcut die meisten einfachen Schnittaufgaben ab:** Untertitel, Farbräder, Bildstabilisierung, animierte Zooms und Lautstärkemesser.\n\n**Bei größeren Projekten zeigen sich die Lücken.** Es gibt keinen Multicam-Schnitt, und Personen lassen sich ohne Greenscreen nicht freistellen.\n\nJede Spur hat einen Lautstärkeregler, aber wir haben keine Möglichkeit gefunden, die damit vorgenommenen Änderungen aufzuzeichnen. Für die Farbkorrektur gibt es Farbräder und Scopes, aber Kurven stehen noch auf der Aufgabenliste der Entwickler."
     },
     "rev:shotcut:takeaway": {
-      "h": "9a216f0dac5c",
-      "t": "**Wählen Sie Shotcut, wenn Sie Ihre Videos von Anfang bis Ende selbst erstellen.** Es eignet sich gut für Tutorials, Videos mit sprechenden Personen, Schulprojekte und Familienfilme.\n\nErstellen Sie ein kurzes Video damit, sehen Sie sich den gesamten Export an und kündigen Sie erst danach etwas.\n\n**Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte schicken**, wenn Sie mit mehreren Kameras filmen oder wenn Ihre Titel und Grafiken aus After Effects stammen.\n\n**Bleiben Sie bei Final Cut Pro, wenn Sie auf dessen magnetische Zeitleiste**, Multicam-Funktion oder Videosuche angewiesen sind. Wenn Sie einen kostenlosen Editor mit Multicam suchen, beschreibt das Handbuch von Kdenlive, wie man während der Wiedergabe zwischen Blickwinkeln wechselt. Wir haben es jedoch nicht ausprobiert."
+      "h": "43fe32e8e27f",
+      "t": "**Wählen Sie Shotcut, wenn Sie Ihre Videos von Anfang bis Ende selbst erstellen.** Es eignet sich gut für Tutorials, Videos mit direkter Ansprache, Schulprojekte und Familienfilme.\n\nErstellen Sie damit ein kurzes Video, sehen Sie sich den gesamten Export an und kündigen Sie erst danach etwas.\n\n**Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte schicken**, wenn Sie mit mehreren Kameras filmen oder wenn Ihre Titel und Grafiken aus After Effects stammen. Shotcut kann keine Premiere-Projekte öffnen.\n\n**Bleiben Sie bei Final Cut Pro, wenn Sie auf dessen magnetische Timeline**, die Multicam-Funktion oder die Suche nach Aufnahmen angewiesen sind. Wenn Sie einen kostenlosen Editor mit Multicam suchen, beschreibt das Handbuch von Kdenlive, wie Sie während der Wiedergabe zwischen Blickwinkeln wechseln. Wir haben es jedoch nicht ausprobiert."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -57,8 +57,8 @@
       "t": "Shotcut eignet sich für alle, die eigene Tutorials, Talking-Head-Videos und Familienfilme erstellen. Bleiben Sie bei Premiere Pro, wenn andere Ihnen Projekte dafür schicken oder Sie mit mehreren Kameras arbeiten."
     },
     "rev:shotcut:v.intro": {
-      "h": "0ec9893c4088",
-      "t": "Shotcut ist ein kostenloser Editor für **Tutorials, Videos mit sprechenden Personen und Familienfilme, die Sie selbst fertigstellen**. Behalten Sie Premiere Pro, wenn andere Ihnen Projekte schicken oder Sie mit mehreren Kameras filmen."
+      "h": "219b75a6d891",
+      "t": "Shotcut ist ein kostenloser Videoeditor, bei dem einige Funktionen fehlen, für die Sie bei Premiere Pro bezahlen. **Würden Sie etwas davon vermissen?** Bei einem langen Projekt, einer zweiten Kamera oder einem Titel, der einer Person folgt, würden Sie es herausfinden."
     },
     "rev:shotcut:v.good[0]": {
       "h": "665d6c037cfc",
@@ -663,38 +663,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "hl:shotcut[0].text": {
-      "h": "977b5d63b7e2",
-      "t": "Es lief nicht nur vollkommen stabil, sondern bot bei 1080p60fps auch ein hervorragendes Schnitt-Erlebnis."
-    },
-    "hl:shotcut[0].source": {
-      "h": "1ec0851f71cc",
-      "t": "Linux-App-Store, April 2026"
-    },
-    "hl:shotcut[1].text": {
-      "h": "8141cd6a6215",
-      "t": "Wenn Sie versuchen, einen Clip mit Text oder einem Effekt abzuspielen, wird das Bild unscharf, der Ton verzerrt und die Wiedergabe ruckelt. So wird das Abspielen zur Geduldsprobe."
-    },
-    "hl:shotcut[1].source": {
-      "h": "1ec0851f71cc",
-      "t": "Linux-App-Store, April 2026"
-    },
-    "hl:shotcut[2].text": {
-      "h": "934da52ea031",
-      "t": "Shotcut lief gut auf meinem Macbook Pro von 2014"
-    },
-    "hl:shotcut[2].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
-    },
-    "hl:shotcut[3].text": {
-      "h": "2db9ffb04aa8",
-      "t": "Häufiges Einfrieren und Abstürze!"
-    },
-    "hl:shotcut[3].source": {
-      "h": "7d4eb243f324",
-      "t": "Linux-App-Store, Mai 2026"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

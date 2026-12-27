@@ -41,8 +41,8 @@
       "t": "**Ensaya cualquier diapositiva que se construya paso a paso.** La documentación de DeckCraft solo incluye algunos de los efectos de animación de PowerPoint.\n\nLa guía de DeckCraft describe un servidor MCP que permite a un agente de programación editar diapositivas. Sigue usando PowerPoint si automatizas cambios con macros, porque DeckCraft no puede abrir presentaciones .pptm."
     },
     "rev:deckcraft:takeaway": {
-      "h": "d6e194bb2946",
-      "t": "**Elige DeckCraft si escribes tus propias presentaciones** y puedes ensayar en el ordenador que vas a usar. Para usar la tipografía de una empresa, utiliza la aplicación de escritorio con la fuente instalada.\n\n**Sigue usando PowerPoint para vídeos, animaciones complejas o gráficos que un compañero tenga que actualizar.** Un ensayo te permite comprobar si se reproduce el vídeo.\n\nNo te dirá si la hoja de cálculo que hay detrás de un gráfico sigue ahí."
+      "h": "805a1cd09698",
+      "t": "**Elija DeckCraft si escribe sus propias presentaciones** y puede ensayarlas en el ordenador que vaya a usar. Para utilizar una tipografía de empresa, use la aplicación de escritorio con la fuente instalada, ya que la versión web no puede usar las fuentes de su ordenador.\n\n**Conserve PowerPoint para vídeos, animaciones complejas o gráficos que un compañero tenga que actualizar.**\n\nUn ensayo le permite comprobar si el vídeo se reproduce. No le indica si la hoja de cálculo que hay detrás de un gráfico sigue disponible."
     },
     "rev:deckcraft:feedback": {
       "h": "e6627c3c88ed",
@@ -53,8 +53,8 @@
       "t": "DeckCraft es un editor gratuito y de código abierto para presentaciones que escribes tú, con pestañas, miniaturas y notas del presentador en los lugares habituales de PowerPoint. Los vídeos y las animaciones complejas requieren ensayos, y la versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "d8c9b406338f",
-      "t": "**DeckCraft es un editor de diapositivas gratuito para quienes escriben y presentan sus propias charlas.** Abre archivos de PowerPoint con herramientas conocidas, pero las fuentes personalizadas y las animaciones complejas pueden cambiar el aspecto de una presentación."
+      "h": "f884b7ce5010",
+      "t": "DeckCraft reúne herramientas de PowerPoint conocidas en un editor de diapositivas gratuito. ¿**Se conservarán las fuentes personalizadas y las animaciones** de una presentación de empresa en el ordenador desde el que la presente?"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

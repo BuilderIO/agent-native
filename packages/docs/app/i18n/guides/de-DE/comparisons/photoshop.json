@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "71ded0d30a51",
-      "t": "**Wählen Sie PhotoCraft für vertraute Ebenen und Tastenkürzel**, Compositor für schnelle Bearbeitungen auf dem Mac oder GIMP für Filter und Skripte. Behalten Sie Photoshop, wenn für einen Kunden alle Teile einer PSD-Datei bearbeitbar bleiben müssen."
+      "h": "0a3645beb1e9",
+      "t": "Ihr Kunde möchte ein Wort auf einem Poster ändern. **Sind Schrift, Effekte und Ebenen noch bearbeitbar**, wenn Sie die PSD-Datei an Photoshop zurückgeben?"
     },
     "alt:photoshop:overview": {
       "h": "18b1729dff6a",
@@ -125,16 +125,16 @@
       "t": "**PhotoCraft kommt Photoshop am nächsten**, aber diese frühe Version unterstützt keine Photoshop-Plug-ins. Entwickler können Dateien untersuchen und Ebenen über MCP mit PhotoCrafts separater Kommandozeilen-App exportieren."
     },
     "alt:photoshop:app:photocraft.rev.intro": {
-      "h": "f11d0f3499b9",
-      "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** Mit „Get“ wird die Web-App installiert, aber wir haben die Mac-App für Postertext, Pinsel, Freisteller und Masken verwendet."
+      "h": "e2e9c0eef14d",
+      "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** Wir haben Postertext, Pinsel, Freisteller und Masken auf dem Mac ausprobiert."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
       "h": "115505b9e07e",
       "t": "**Ein Teammitglied kann in Photoshop weiterarbeiten.** Wir haben den Stadtnamen auf einem Poster geändert und eine PSD-Datei gespeichert. Photoshop konnte den Text weiterhin bearbeiten, Schriftart, Größe und Abstände blieben erhalten."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
-      "h": "fa2bfb2dc3cc",
-      "t": "**Es gibt keine Rechnung und Sie brauchen kein Konto.** PhotoCraft läuft auf Mac, Windows und Linux. Laut Dokumentation funktioniert es auch offline."
+      "h": "1a3d5d3bf6d5",
+      "t": "**Es gibt keine Rechnung und kein Konto.** Die App läuft auf Mac, Windows und Linux und funktioniert offline."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
       "h": "fa95b2fcfc25",
@@ -193,8 +193,8 @@
       "t": "Kann ich meine Photoshop-Pinsel in PhotoCraft übernehmen?"
     },
     "alt:photoshop:app:photocraft.rev.qa[0].a": {
-      "h": "8dedd8f710ef",
-      "t": "Laut PhotoCraft-Dokumentation können Sie eine ABR-Datei über „Import Brushes“ im Pinsel-Bedienfeld laden. Wir haben die Striche nicht verglichen, probieren Sie also zuerst Ihre Lieblingspinsel aus."
+      "h": "0941e0bed831",
+      "t": "Sie können eine ABR-Datei mit „Import Brushes“ im Bedienfeld „Brushes“ laden. Wir haben die Pinselstriche nicht verglichen, probieren Sie also zuerst Ihre Favoriten aus."
     },
     "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
       "h": "5d1da77c6790",
@@ -261,8 +261,8 @@
       "t": "Compositor ist kostenlos und wird von einer Person gepflegt."
     },
     "alt:photoshop:app:compositor.rev.good[0]": {
-      "h": "bd5ced333a7f",
-      "t": "**Weniger Bedienfelder lassen mehr Platz für das Bild.** Laut Compositor funktionieren viele Photoshop-Tastenkürzel weiterhin, und mit ⌘F finden Sie Werkzeuge und Befehle nach Namen."
+      "h": "dc762a0ab207",
+      "t": "**Weniger Bedienfelder lassen mehr Platz für das Bild.** Viele Photoshop-Tastenkürzel funktionieren auch hier, und mit ⌘F finden Sie Werkzeuge und Befehle anhand ihres Namens."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
       "h": "847840362146",
@@ -428,9 +428,205 @@
       "h": "4c5ca9c8d695",
       "t": "PhotoCraft-Bild: die Webversion."
     },
+    "orig:photoshop:plans": {
+      "h": "873860921376",
+      "t": "Ein Wechsel des Editors **spart Ihnen nichts**, wenn Sie für Lightroom weiterhin den Adobe Photography-Plan nutzen. Der US-Plan umfasst Photoshop und Lightroom für $19.99 pro Monat, monatlich abgerechnet bei jährlicher Vertragsbindung.\n\nPreise im Dezember 2026 geprüft."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Kostenlose Photoshop-Alternativen vergleichen"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Dasselbe Foto eines Alpensees in Photoshop geöffnet"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Ein Sonnenuntergang in Photoshop mit geöffneten Kurven-Eigenschaften"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Riviera-Poster mit denselben Ebenen in Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "zum Bearbeiten im Browser, ohne etwas zu installieren"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "zum Zeichnen und digitalen Malen"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Compositor war bei allen drei Aufgaben auf einem Mac schneller**, mit dem deutlichsten Unterschied beim Export einer PNG-Datei in voller Größe (etwa 1.6 Sekunden gegenüber 3.3 in PhotoCraft). Beim Öffnen der 604 MB großen PSD-Datei lag der Unterschied näher beieinander (etwa 2.6 Sekunden gegenüber 3.1), beim Speichern der PSD mit Ebenen noch näher (etwa 3.9 Sekunden gegenüber 4.2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter einer B (75). Nehmen Sie den Buchstabenunterschied also nicht zu wichtig. In Compositor war noch eine schwache Spur des geöffneten Dialogfensters zu sehen, als unser Timer das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte daher um bis zu etwa 53 ms zu kurz sein, und PhotoCraft könnte dann eine B bekommen. Beide Editoren ließen jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Rasterebenen unverändert. Es waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir noch nicht gemessen. Bei den Probeläufen konnten wir nicht bestätigen, dass sein Fenster im Vordergrund war, deshalb haben die Zeitmessungen noch nicht begonnen."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "Medianzeiten für drei Aufgaben mit einer 604 MB großen PSD-Datei mit drei Ebenen, jeweils drei Durchläufe · 26. Dezember 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (build 91) als Mac-App und PhotoCraft 0.24.6 im Web in Google Chrome 159.0.8154.113 auf demselben Mac mini getestet (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, Display mit 1920 × 1080). Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die wir für einige Funktionsprüfungen auf dieser Seite verwendet haben, haben wir nicht gemessen. Nach den Probeläufen führte jede App drei gewertete Durchläufe mit einer synthetischen, unkomprimierten RGB-PSD-Datei mit 8192 × 6144 Pixeln (604 MB) und drei deckenden 8-Bit-Rasterebenen aus. Für jede Aufgabe zählt die mittlere Zeit. Vor jedem PhotoCraft-Durchlauf setzten wir das Fenster „Folder“ auf denselben Ausgangszustand zurück. Die Messung des Öffnens begann mit der Bestätigung der Datei im Dateiauswahldialog und endete nach dem letzten sichtbaren Neuzeichnen der Arbeitsfläche und einem Klick auf die mittlere Ebene, um die Reaktion des Editors zu prüfen. Dazu gehörte auch PhotoCrafts Speicherbestätigungsdialog. In Compositor war noch eine schwache Spur des geöffneten Dialogfensters zu sehen, als unser Timer das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte daher um bis zu etwa 53 ms zu kurz sein, und PhotoCraft könnte dann eine B bekommen. Beim PNG-Export und beim Speichern der PSD mit Ebenen lief die Zeitmessung vom Befehl bis zur letzten Dateiänderung. Die Eingabe des Speicherorts und die fünfsekündige Stabilitätsprüfung waren ausgeschlossen. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten angesehen haben, und jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Ebenen verifiziert. Photoshop haben wir noch nicht gemessen. Bei den Probeläufen konnten wir nicht bestätigen, dass sein Fenster im Vordergrund war, deshalb haben die Zeitmessungen noch nicht begonnen."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "Wir haben eine Datei mit drei Ebenen auf einem Mac getestet. Gemessen haben wir die Webversion von PhotoCraft und die Mac-App von Compositor. Photoshop war nicht Teil dieses Tests."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen: alle Durchläufe"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "Wie genau stimmen die Farben überein?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Alle drei Mac-Apps behielten die 12 Ebenen in diesem Hubble-Foto bei. Nur zwei bewahrten die Farben. Photoshop gab das Original exakt wieder, und PhotoCrafts Version war kaum davon zu unterscheiden. Compositor färbte den Nebel gelb. Jeder Pixel in der PNG-Datei hatte einen Blauwert von null."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Grüne und goldene Wolken im Käfernebel, in Photoshop identisch mit dem Original"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Dieselben grünen Schatten und goldenen Lichter in PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Die Wolken und Schatten werden in Compositor gelb"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Beide Farbtests ansehen"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Lässt sich eine Photoshop-Vorlage weiterbearbeiten?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Ein Reiseplakat sollte sich leicht wiederverwenden lassen: Stadt ändern, Design beibehalten. Als wir in den Mac-Apps Nizza durch Lyon ersetzten, exportierten Photoshop und PhotoCraft den vollständigen Namen. Compositors PNG endete bei LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Auch in Photoshop kann eine fehlende Schriftart das Layout verändern. Hier war Arial Bold für alle drei Apps auf demselben Mac installiert. PhotoCrafts PSD-Datei behielt den Namen bearbeitbar in Photoshop. Compositor 1.9.5 machte daraus ein Bild, einschließlich des fehlenden Buchstabens."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera-Reiseplakat mit NICE über dem Datum, unter den Hügeln und der untergehenden Sonne"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Bearbeitbares Poster herunterladen (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON in Photoshop mittig über dem Datum"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Alle vier Buchstaben von LYON über dem Datum in PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "In Compositor erscheint über dem Datum nur LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Originalschrift und Exporte vergleichen"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Ebenen und Smart Objects"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Wenn ein Kunde nächste Woche ein Produktfoto austauschen möchte, bleibt mit einem Smart Object das Original im Layout verfügbar. In den zwei kleinen Beispieldateien mit Smart Objects behielt PhotoCraft sie als Smart Objects bei. Compositor wandelte sie in gewöhnliche Bildebenen um. Sie können die Bilder weiterhin verschieben, verlieren aber die Verknüpfung zu den Originalen."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Dateiergebnisse ansehen"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "Bei welchem Freisteller bleiben die feinen Federn erhalten?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop erhielt die zarten Federn um das Gesicht der Eule mit einem Klick. **PhotoCraft ließ einen großen Teil des Hintergrunds stehen.** Ein Rahmen um die Eule half, schnitt aber feine Federn ab. Compositor entfernte fast den gesamten Hintergrund, ließ jedoch einen schmalen Rand und einen Fleck zwischen den Ohrfedern stehen. Getestet wurden die Mac-Apps PhotoCraft 0.24.6 und Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "In Photoshop sauber freigestellte Eule, mit Ebenenmaske im Bedienfeld „Properties“"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "Dieselbe Eule in PhotoCraft nach einem Klick, der größte Teil des Hintergrunds ist noch vorhanden"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "Dieselbe Eule in PhotoCraft nach dem Ziehen eines Rahmens um sie, mit Hintergrund hinter dem Kopf und zwischen den Ohren"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Dieselbe Eule in Compositor freigestellt, mit einem Hintergrundfleck zwischen den Federn des linken Ohrs"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "Wie viel Arbeit bleibt nach dem Entfernen eines großen Objekts?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "8b5ce7ca9384",
+      "t": "**Sehen Sie sich den Hügel hinter dem Bus an.** Die Wüste in Photoshop wirkt größtenteils glaubwürdig. Compositor schnitt den Hügel scharf ab und verwischte den Himmel. PhotoCraft wiederholte Felsstrukturen und ließ eine Kontur zurück, die noch bereinigt werden muss. Kleine helle Sterne vor einem weichen Hintergrund wurden in allen drei Mac-Apps sauber entfernt."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Ein verlassener Bus in der Wüste, in Compositor mit dem Lasso umrandet"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Der Bus in Photoshop durch Wüstenboden ersetzt"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Der Bus in Compositor durch Wüstenboden ersetzt, mit scharf abgeschnittenem Hügel und einem blassen, verwischten Himmelsfleck"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "Der Bus in PhotoCraft mit grob wiederholten Felsstrukturen überdeckt"
+    },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "Wir haben die Zeitmessung für diese Apps noch nicht abgeschlossen."
+      "h": "d0cc62867682",
+      "t": "Photoshop haben wir noch nicht gemessen. Bei den Probeläufen konnten wir nicht bestätigen, dass sein Fenster im Vordergrund war, deshalb haben die Zeitmessungen noch nicht begonnen."
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
@@ -443,14 +639,6 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
-    },
-    "gr:alternatives/photoshop:PhotoCraft:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "Wir haben die Zeitmessung für diese Apps noch nicht abgeschlossen."
-    },
-    "gr:alternatives/photoshop:PhotoCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft y LibreOffice Calc son adecuados para las hojas de cálculo que guardas en tu ordenador.** Sigue con Google Sheets si necesitas presupuestos compartidos, actualizaciones en directo de otros archivos o que un equipo pueda deshacer cambios."
+      "h": "bf543fae3f5d",
+      "t": "Su equipo comparte un presupuesto que obtiene los precios de otra hoja de cálculo. Si lo saca de Google Sheets, **¿seguirán actualizándose los números para todos**?"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Plantilla de Excel: Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "**No paga por Google Sheets en casa**."
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "Compare alternativas a Google Sheets"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "¿Puedo fiarme de una búsqueda de precios?"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**GridCraft y Excel devolvieron el mismo precio con XLOOKUP en una lista pequeña.** Comparamos las apps para Mac, así que compruebe algunos precios en su propia descarga antes de usarla para hacer pedidos."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "Una fórmula XLOOKUP en GridCraft que encuentra el precio de un brazo para monitor en una lista breve"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "La misma fórmula XLOOKUP en Microsoft Excel, con el mismo resultado"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Fuente: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "Lista de funciones de GridCraft"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "Las cuatro apps permiten usar fórmulas, ordenar y filtrar. Si trabajas en equipo, **Google Sheets muestra los cambios mientras escribes.** LibreOffice Calc combina las ediciones cuando guardas un archivo compartido."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "Prueba GridCraft o Calc si eres la única persona que gestiona el archivo. **Sigue con Sheets para conservar los enlaces compartidos, los permisos y el historial de versiones.**"
+      "h": "0d5c5f7fccd2",
+      "t": "Pruebe GridCraft o LibreOffice Calc para gestionar una hoja de cálculo en su propio ordenador. **Quédese con Google Sheets para compartir enlaces, permisos e historial de versiones.**\n\nMantenga un presupuesto compartido en Sheets si depende de IMPORTRANGE para actualizar precios o totales desde otro archivo."
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",

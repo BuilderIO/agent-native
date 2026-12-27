@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "589bc693873f",
-      "t": "Arc öffnet auf Mac oder Windows keine Websites mehr, aber vielleicht haben Sie noch Jahre an Tabs auf Ihrem Computer. Können **Zen** oder **Brave** Ihre gewohnte Arbeitsweise zurückbringen?"
+      "h": "54dd603d7d6f",
+      "t": "Arc öffnet auf Mac- oder Windows-PCs keine Websites mehr, aber vielleicht haben Sie noch jahrelange Tabs auf Ihrem Computer. **Können Zen oder Brave Ihre gewohnte Arbeitsweise zurückbringen?**"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "Arcs Library mit ausgewählten Downloads und Easels, Spaces und Boosts in der Seitenleiste"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "312e80f30f1d",
-      "t": "**Arcs selbst aufräumende Seitenleiste und Spaces fehlen vielen. Da die Apps eingestellt sind, geht es jetzt darum, Ihre Tabs herauszuholen.**"
+      "h": "a4b9cf39f32e",
+      "t": "**Am meisten vermissen viele die selbst aufgeräumte Seitenleiste und die Spaces von Arc**. Da die Apps eingestellt sind, geht es jetzt darum, Ihre Tabs herauszuholen."
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -165,8 +165,8 @@
       "t": "Eine erfundene Harbor-Home-Seite in Zen mit Tabs in einer Seitenleiste links. Die Seite scrollt an nummerierten Notizen vorbei nach unten, hält kurz an und kehrt dann nach oben zurück."
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "293d103534f6",
-      "t": "**Zen kommt Arc am nächsten und lässt sich noch installieren, solange Sie auf Ihre Chrome-Erweiterungen verzichten können.**"
+      "h": "2c4b17eac71a",
+      "t": "**Zen kommt Arc am nächsten und lässt sich noch installieren**, sofern Sie auf Ihre Chrome-Erweiterungen verzichten können."
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
@@ -293,8 +293,8 @@
       "t": "Brave mit geöffneten erweiterten Optionen von Shields über der lokalen Seite von Larkhollow Journal. Zu sehen sind Einstellungen für Tracker und Anzeigen, HTTPS-Upgrades, Skripte, Fingerprinting und Cookies von Drittanbietern"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "26f7996529f2",
-      "t": "**Brave ist die bessere Wahl, wenn Sie auf eine Chrome-Erweiterung angewiesen sind oder denselben Browser auf Ihrem Smartphone nutzen möchten. Ihre Arbeitsbereiche müssen Sie allerdings manuell neu einrichten.**"
+      "h": "0354630ad93c",
+      "t": "**Brave ist die bessere Wahl, wenn Sie nicht auf eine Chrome-Erweiterung verzichten können oder denselben Browser auf Ihrem Smartphone nutzen möchten**. Ihre Spaces müssen Sie allerdings von Hand neu erstellen."
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -443,6 +443,58 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "Im Shields-Bereich von Brave werden 0 blockierte Elemente angezeigt, weil es sich um unsere eigene Testseite handelt."
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc war kostenlos. The Browser Company teilt mit, dass die Entwicklung für Mac und Windows am 22. Dezember 2026 eingestellt wurde."
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Die besten Arc-Alternativen"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Arcs Bibliothek mit ausgewählten Downloads und Easels, Spaces und Boosts in der Seitenleiste"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Arcs Bibliothek mit ausgewählten Downloads und Easels, Spaces und Boosts in der Seitenleiste"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "vom Hersteller von Arc, zum Importieren von Spaces und Passwörtern"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen erstellte eine Seite mit Vorschaubildern mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle öffnete Zen zuerst. Bei allen drei Aufgaben lagen Chrome und Brave nah beieinander, trotz ihrer unterschiedlichen Bewertungen."
+    },
+    "orig:arc:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Drei Aufgaben, je drei Durchläufe auf einem Mac mini."
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die anderen beiden, aber der getestete Bereich war in allen drei Browsern gleich groß und vollständig sichtbar. Direkt vor und nach jeder Aufgabe prüften wir, dass nichts den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten automatisch einen Entwicklermodus. Für unsere Testseite haben wir ihn ausgeschaltet. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er lag außerhalb aller drei Browserfenster. Einen Durchlauf haben wir wiederholt, weil ein Software-Update lief. Wir haben bei allen drei Browsern auf dieselbe Weise nach laufenden Updates gesucht. Bei Chrome und Brave haben wir zusätzlich geprüft, ob sich das Protokoll des Updates selbst geändert hatte. Diese zweite Prüfung gab es bei Zen nicht. Wir haben die Zeiten dieser Browser zweimal gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen im ersten die Seiten in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Die Zeiten umfassen weder das Starten eines Browsers noch das Laden von Websites oder den Wechsel zwischen Tabs. Ein Durchlauf wurde nach Chrome beendet, weil ein Software-Update lief. Dessen Zeit rechnen wir nicht mit ein und haben den gesamten Durchlauf wiederholt."
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Alle Browserzeiten ansehen"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Ein Handbuch öffnen"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Suchen und sortieren"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Vorschaubilder zeichnen"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",

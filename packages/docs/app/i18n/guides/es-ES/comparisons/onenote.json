@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "48373d21c35f",
-      "t": "**NoteCraft es ideal para quienes quieren organizar los blocs de OneNote por secciones en carpetas de las que puedan hacer copias de seguridad.** Prueba AFFiNE para empezar un proyecto nuevo con bocetos y texto, o sigue con OneNote si compartes blocs o dependes de trazos precisos con el lápiz."
+      "h": "c022baf2d02f",
+      "t": "Un subrayado en una diapositiva de clase puede señalar una sola palabra. Si traslada sus blocs de notas de OneNote a otra aplicación, **¿se mantendrán en su sitio las marcas del lápiz**?"
     },
     "alt:onenote:overview": {
       "h": "a3b47bcdb58d",
@@ -368,13 +368,25 @@
       "h": "24896010701e",
       "t": "AFFiNE no tiene blocs divididos en secciones. Pruébalo con una copia, y espera reconstruir el orden con carpetas, etiquetas y enlaces."
     },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "t": "**OneNote para la web es gratis con una cuenta de Microsoft.** Comprobado en diciembre de 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Ver alternativas a Microsoft OneNote"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote para Mac con notas manuscritas alrededor de un diagrama de un colibrí"
+    },
     "cmp:onenote:gridIntro": {
       "h": "a4db40791f55",
       "t": "NoteCraft puede importar blocs de OneNote, pero **las imágenes y los trazos del lápiz pueden cambiar al transferirlos**. AFFiNE califica su importación de OneNote como experimental."
     },
     "cmp:onenote:takeaway": {
-      "h": "45269439bac0",
-      "t": "Elige la aplicación de escritorio de NoteCraft para abrir blocs antiguos y guardar las páginas como archivos. **Conserva los originales hasta que confíes en la copia.**\n\nElige AFFiNE para un proyecto nuevo que combine escritura y bocetos. Sigue con OneNote si necesitas escribir a mano o compartir blocs.\n\nConsulta con tu centro de estudios o empresa antes de hacer una copia de un bloc que les pertenezca."
+      "h": "4a6ee144c929",
+      "t": "Elija la aplicación de escritorio de NoteCraft para abrir blocs de notas antiguos y guardar las páginas en carpetas de las que pueda hacer copias de seguridad. **Conserve los originales hasta que confíe en la copia.**\n\nElija AFFiNE para un proyecto nuevo que combine texto y bocetos. Mantenga OneNote para los blocs de notas compartidos o si las marcas del lápiz deben quedarse exactamente donde las puso.\n\nConsulte con su centro educativo o su empresa antes de llevarse una copia de un bloc de notas que les pertenezca."
     },
     "cmp:onenote:method": {
       "h": "720cbf47a36e",

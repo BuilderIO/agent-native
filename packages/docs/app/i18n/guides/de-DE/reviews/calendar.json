@@ -5,8 +5,8 @@
       "t": "Agent-Native Calendar im Test 2027: Lohnt sich die Ergänzung zu Google Calendar?"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "Geprüft im Dezember 2026"
+      "h": "b82c9a8604dc",
+      "t": "Überprüft im Dezember 2026. Die neuere Webversion, getrennt von der Open-Source-Version."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar ist eine kostenlose App, die mit Ihrem Google Calendar funktioniert. Erfahren Sie, für wen sie geeignet ist, worauf sie zugreifen und was sie speichern kann und wann Google Calendar bereits ausreicht."
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**Wenn Sie nur einen Buchungslink brauchen, starten Sie mit Google Calendar.** Bei kostenlosen privaten Konten ist bereits eine Buchungsseite dabei.\n\nAgent-Native Calendar lohnt sich, wenn Sie Ihrem bestehenden Kalender zusätzliche Tools wie Focus Blocks hinzufügen möchten. Diese kostenlose Alpha-App stammt von uns.\n\nWir haben die neuere Webversion geprüft, getrennt von der Open-Source-Version."
+      "h": "cbe9e0d73eac",
+      "t": "Agent-Native Calendar, das wir entwickeln, funktioniert mit deinem vorhandenen Google Calendar und bietet zusätzliche Tools wie Focus Blocks. Google stellt dir bereits eine kostenlose Buchungsseite zur Verfügung. **Was würde eine zweite Kalender-App lohnenswert machen?**"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
@@ -69,8 +69,12 @@
       "t": "**Googles App funktioniert weiterhin parallel dazu.** Behalten Sie sie mit aktivierten Benachrichtigungen auf Ihrem Smartphone, damit Sie Ihre Hinweise erhalten."
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**Es ist eine kostenlose Alpha-Version.** Teste sie mit Terminen, deren Verlust dich nicht stören würde."
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
-      "t": "**Prüfen Sie vor kostenpflichtigen Buchungen die Details.** Wir konnten nicht bestätigen, ob Sie mit Agent-Native Calendar Zahlungen annehmen oder Gästen eigene Fragen stellen können."
+      "t": "**Prüfe es, bevor du kostenpflichtige Buchungen annimmst.** Wir konnten nicht bestätigen, ob du mit Agent-Native Calendar Zahlungen entgegennehmen oder Gästen eigene Fragen stellen kannst."
     },
     "rev:calendar:win.alt": {
       "h": "f00538e19e98",

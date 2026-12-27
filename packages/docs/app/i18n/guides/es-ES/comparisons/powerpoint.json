@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "21221a6672c1",
-      "t": "Prueba DeckCraft para actualizar una presentación de PowerPoint existente, Google Slides para editar en equipo u Open Slide para crear un borrador nuevo con un agente de programación. **Quédate con PowerPoint si tu presentación depende de vídeos o animaciones complejas.**"
+      "h": "b73153c11997",
+      "t": "Tu próxima presentación empieza con el PowerPoint del año pasado. Antes de cambiar de editor, necesitas saber **qué vídeos y animaciones seguirán reproduciéndose**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -488,13 +488,53 @@
       "h": "d2cff8144ba1",
       "t": "Imagen de Open Slide: nuestra versión de Agent-Native."
     },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal incluye PowerPoint de escritorio por $9.99 al mes o $99.99 al año. **PowerPoint en la web es gratis.** Comprobado en diciembre de 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "Compara alternativas a PowerPoint"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Una diapositiva de una galaxia de la NASA abierta en PowerPoint para Mac, con la cinta en la parte superior y las miniaturas a la izquierda"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Una diapositiva de una galaxia de una presentación de la NASA en PowerPoint para Mac, con la cinta en la parte superior, las miniaturas a la izquierda y las notas debajo."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "La portada de la presentación de la NASA en PowerPoint para Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "El título de la diapositiva de la galaxia seleccionado en PowerPoint para Mac, con la fuente visible en la cinta."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Las 31 diapositivas de la presentación de la NASA en una cuadrícula en PowerPoint para Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "La pestaña Transiciones de PowerPoint para Mac con Desvanecer seleccionado para la diapositiva de la galaxia."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "para una suite ofimática gratuita completa que abre archivos de PowerPoint"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "para presentaciones cuidadas en un Mac, iPhone o iPad"
+    },
     "cmp:powerpoint:gridIntro": {
       "h": "077e1532dfd4",
       "t": "DeckCraft conserva las herramientas conocidas de PowerPoint, mientras que Google Slides permite que el equipo trabaje en un mismo archivo. Las valoraciones de funciones de Google se basan en sus páginas de ayuda.\n\n**Open Slide no tiene importador de PowerPoint.** Empieza con una presentación en blanco o con diapositivas que tu agente de programación genere como código."
     },
     "cmp:powerpoint:takeaway": {
-      "h": "7537bcda038d",
-      "t": "Quédate con PowerPoint si dependes de los vídeos. Para presentaciones ocasionales, prueba primero la versión web gratuita.\n\n**Elige DeckCraft para editar presentaciones existentes en tu ordenador.** Ensaya antes, porque algunas diapositivas perdieron símbolos o cambiaron de diseño.\n\nElige Google Slides para un borrador compartido. Comprueba los gráficos y vídeos incrustados antes de cambiarte.\n\nElige Open Slide para una presentación nueva si ya usas un agente de programación y no necesitas importar diapositivas antiguas."
+      "h": "c85396617e66",
+      "t": "Quédate con PowerPoint si dependes de los vídeos o de animaciones complejas. Para presentaciones ocasionales, prueba primero la versión web gratuita.\n\n**Elige DeckCraft para editar presentaciones existentes en tu propio ordenador.** Ensaya antes, porque algunas diapositivas perdieron símbolos o cambiaron de diseño.\n\nElige Google Slides para un borrador compartido. Comprueba los gráficos y vídeos incrustados antes de cambiarte.\n\nElige Open Slide para una presentación nueva si ya usas un agente de programación y no necesitas importar diapositivas antiguas."
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

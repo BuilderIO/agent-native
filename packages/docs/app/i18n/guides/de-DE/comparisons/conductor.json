@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "52dcf5ed2111",
-      "t": "**Conductor** erstellt für jede Programmieraufgabe eine separate Kopie Ihres Projekts. **Emdash** erledigt das automatisch und kostenlos auf Mac, Windows und Linux, und **T3 Code** bietet separate Worktrees als Option. Um mit geschlossenem Laptop weiterzuarbeiten, benötigen Sie den kostenpflichtigen Cloud-Tarif von Conductor; **die kostenlosen Apps benötigen einen eigenen Computer, der eingeschaltet bleibt**."
+      "h": "8741affdf2f6",
+      "t": "Mehrere Coding-Agenten bedeuten mehrere Projektkopien, die Sie im Blick behalten müssen. **Kann eine kostenlose App jeder Aufgabe eine eigene Kopie geben, oder lohnt sich das reibungslose Mac-Setup den Preis?**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -21,8 +21,8 @@
       "t": "Ein Checkout-Design in Conductor, mit einem Kommentar zu einem Schritt und einem Bereich zum Veröffentlichen eines Links"
     },
     "alt:conductor:orig.rev.intro": {
-      "h": "440287523e68",
-      "t": "**Conductor bietet die reibungsloseste Mac-Einrichtung, um mehrere Agent-Worktrees bis zum zusammengeführten Pull Request zu verwalten. Cloud-Ausführungen kosten jedoch extra, und Nutzer haben von Abstürzen und Neustarts berichtet.**"
+      "h": "30817896c440",
+      "t": "**Conductor bietet das reibungsloseste Mac-Setup, um mehrere Agent-Worktrees bis zum zusammengeführten Pull Request zu verwalten**, allerdings kosten Cloud-Läufe extra, und Nutzer haben von Abstürzen und Neustarts berichtet."
     },
     "alt:conductor:orig.rev.good[0]": {
       "h": "3b6f40beaf4b",
@@ -137,8 +137,8 @@
       "t": "T3 Code auf einem iPad mit Unterhaltungen aus mehreren Projekten links und einer Aufgabenübersicht rechts"
     },
     "alt:conductor:app:t3.rev.intro": {
-      "h": "57bcba688226",
-      "t": "**T3 Code eignet sich für Entwickler, die einen kostenlosen Posteingang für Desktop und Smartphone möchten. Die App befindet sich jedoch noch in der Beta und benötigt einen Computer, der eingeschaltet bleibt.**"
+      "h": "0efe7dc43065",
+      "t": "**T3 Code eignet sich für Entwickler, die einen kostenlosen gemeinsamen Posteingang auf Desktop und Smartphone möchten**, ist allerdings noch in der Beta und benötigt einen Computer, der eingeschaltet bleibt."
     },
     "alt:conductor:app:t3.rev.good[0]": {
       "h": "447082e8da03",
@@ -249,8 +249,8 @@
       "t": "Wir haben die Änderungen von Hand vorgenommen, ohne KI-Agenten."
     },
     "alt:conductor:app:emdash.rev.intro": {
-      "h": "ca5487dc87f6",
-      "t": "**Emdash ist die ähnlichste kostenlose Alternative zu Conductor mit separaten Arbeitsbereichen pro Aufgabe auf Mac, Windows und Linux, sofern Sie jeweils nur an einem Repository arbeiten und keine Smartphone-App benötigen.**"
+      "h": "ac08ebaff167",
+      "t": "**Emdash ist die ähnlichste kostenlose Alternative zu Conductor mit eigenen Arbeitsbereichen pro Aufgabe auf Mac, Windows und Linux**, solange Sie jeweils nur an einem Repository arbeiten und keine Smartphone-App benötigen."
     },
     "alt:conductor:app:emdash.rev.good[0]": {
       "h": "1323b3963468",
@@ -376,9 +376,37 @@
       "h": "23147733862c",
       "t": "Emdash-Aufgabenliste: Wir haben die Änderungen von Hand vorgenommen, ohne KI-Agenten."
     },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "Conductor ist auf Ihrem Mac kostenlos. Sie nutzen dafür Ihre eigenen Tarife oder Schlüssel für jeden Agenten. Für Conductor Cloud ist ein kostenpflichtiger Tarif nötig, und auf den öffentlichen Seiten steht kein Preis. Geprüft im Dezember 2026."
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "Alternativen zu Conductor ansehen"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductor-Fenster mit einer Liste von Arbeitsbereichen, einer abgeschlossenen Anfrage im Chat und einem grünen Balken mit „Bereit zum Zusammenführen“"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Ein Checkout-Design in Conductor mit einem Kommentar zu einem Schritt und einem Bereich zum Veröffentlichen eines Links"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "t": "für eine weitere Open-Source-App, die Coding-Agenten parallel ausführt"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "t": "für Agenten in einem Mac-Terminal mit vertikalen Tabs"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "t": "für die Verwaltung mehrerer Agenten direkt im Terminal"
+    },
     "cmp:conductor:gridIntro": {
-      "h": "c4c701d144ba",
-      "t": "**Am meisten fehlt Conductor Cloud.** Mit einem Pro-Abo arbeiten Ihre Agenten auf einem gehosteten Rechner. Pro-Nutzer können einen Arbeitsbereich miteinander teilen. Live-Zusammenarbeit erfordert ein Team-Abo, das derzeit nur auf Einladung verfügbar ist. Weder T3 Code noch Emdash führt Agenten für Sie auf einem gehosteten Rechner aus. Beide benötigen einen eigenen Rechner, der eingeschaltet bleibt. Wenn Sie Agenten nur auf Ihren eigenen Rechnern ausführen, bietet T3 Code kostenlos fast alles, und Emdash entspricht Conductors automatischen separaten Kopien."
+      "h": "3552b9f45830",
+      "t": "**Der größte Nachteil ist Conductor Cloud.** Mit einem Pro-Tarif arbeiten Ihre Agenten auf einem gehosteten Computer.\n\nPro-Nutzer können einen Arbeitsbereich miteinander teilen. Für die Zusammenarbeit in Echtzeit ist ein Team-Tarif nötig, der derzeit nur auf Einladung verfügbar ist.\n\nWeder T3 Code noch Emdash führt Agenten für Sie auf einem gehosteten Computer aus. Beide benötigen einen eigenen Rechner, der eingeschaltet bleibt.\n\nWenn Sie Agenten nur auf Ihren eigenen Rechnern ausführen, bietet T3 Code kostenlos fast alles, und Emdash entspricht mit seinen automatischen, separaten Kopien den Funktionen von Conductor."
     },
     "cmp:conductor:takeaway": {
       "h": "b031cad29071",
@@ -621,8 +649,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "Wir haben T3 Code und Emdash noch nicht miteinander verglichen."
+      "h": "8980e52f8422",
+      "t": "Wir haben T3 Code und Emdash noch nicht miteinander verglichen. Unsere Testläufe wurden wegen Fehlern in den Testanweisungen abgebrochen, nicht wegen eines Problems mit einer der Apps."
     },
     "gr:alternatives/conductor:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
@@ -637,8 +665,8 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "Wir haben T3 Code und Emdash noch nicht miteinander verglichen."
+      "h": "8980e52f8422",
+      "t": "Wir haben T3 Code und Emdash noch nicht miteinander verglichen. Unsere Testläufe wurden wegen Fehlern in den Testanweisungen abgebrochen, nicht wegen eines Problems mit einer der Apps."
     },
     "gr:alternatives/conductor:Emdash:Performance.st": {
       "h": "51e3a01219f2",
