@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail，左侧是合成对话列表和 Add Split 按钮，右侧是打开的一个对话，使用可选的 Split Reading Pane mod"
     },
     "rev:mail:perf": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail 用 1.08 秒显示了收件箱的前十行。Agent-Native Mail 用了 17.92 秒。Mail 在显示搜索结果和打开有 44 条消息的对话方面更快。"
+      "h": "bbb771f17ecd",
+      "t": "修复 Agent-Native Mail 并在 12 月 27 日重新测试后，收件箱前十行在 1.52 秒内出现，从 17.92 秒下降。Gmail 用了 1.04 秒。Mail 在 2.00 秒内打开了包含 44 条消息的对话，Gmail 用了 2.15 秒。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

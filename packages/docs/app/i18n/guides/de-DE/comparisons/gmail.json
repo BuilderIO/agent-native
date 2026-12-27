@@ -477,44 +477,44 @@
       "t": "Ein nicht gesendeter Gmail-Entwurf mit einer Agenda für einen Design-Workshop"
     },
     "orig:gmail:perf.summary": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail zeigte die ersten zehn Posteingangszeilen in 1,08 Sekunden. Agent-Native Mail brauchte 17,92 Sekunden. Mail war schneller darin, ein Suchergebnis anzuzeigen und eine Unterhaltung mit 44 Nachrichten zu öffnen."
+      "h": "bbb771f17ecd",
+      "t": "Nachdem wir Agent-Native Mail behoben und am 27. Dezember erneut getestet hatten, erschienen die ersten zehn Posteingangszeilen in 1,52 Sekunden, gegenüber 17,92 Sekunden zuvor. Gmail brauchte 1,04 Sekunden. Mail öffnete die Unterhaltung mit 44 Nachrichten in 2,00 Sekunden und Gmail in 2,15 Sekunden."
     },
     "orig:gmail:perf.method": {
-      "h": "bab855aeeb66",
-      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach mit etwa 200 Unterhaltungen auf einem M4 Mac in Chrome 159 geöffnet. Jede Aufgabe begann mit einem Klick in einem neuen Tab. Wir warteten auf zehn lesbare Posteingangszeilen, einen passenden Thread, der nach einer Betreffsuche sichtbar war, oder die neueste Nachricht in einem Thread mit 44 Nachrichten. Die Suchzeiten von Agent-Native Mail beinhalten das Auswählen eines passenden Vorschlags, um das Overlay zu schließen, wenn es erschien, und das Warten auf ein unverdecktes Ergebnis. Die Zeiten von Gmail beinhalten das Aufklappen der Nachricht, wenn nötig. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir wechselten uns ab, welche App zuerst startete, und nahmen die mittlere Zeit aus drei Durchgängen."
+      "h": "c7aa8e43fcc7",
+      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach in beiden gehosteten Apps auf einem M4 Mac in Chrome 159 verwendet. Wir haben in einem neuen Tab auf einen Link geklickt und auf zehn lesbare Posteingangszeilen, ein unverdecktes Ergebnis einer Betreffsuche oder die neueste Nachricht in einer Unterhaltung mit 44 Nachrichten gewartet. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir haben das Auswählen eines passenden Vorschlags in Mail und das Aufklappen gekürzter Inhalte in Gmail bei Bedarf mitgezählt. Wir haben uns abgewechselt, welche App zuerst startete. Bei jeder Aufgabe variierte mindestens eine App um mehr als 15 %, sodass wir zwei weitere Durchgänge hinzugefügt und die Mitte aller fünf verwendet haben."
     },
     "orig:gmail:perf.limits": {
-      "h": "7e24639eea48",
-      "t": "Beide Apps nutzten das Netzwerk. Die Zeiten umfassen die Server und können zwischengespeicherte Ergebnisse widerspiegeln. Die Verbindung erreichte 782 Mbps Download und 798 Mbps Upload. Die Suchzeiten variierten in Gmail um 32,4 % und in Mail um 19,5 %. In einem früheren Durchgang verbarg ein Suchmenü in Mail das Ergebnis. Ein Versuch dauerte 36,746 Sekunden und ein anderer lief in eine Zeitüberschreitung. Wir wiederholten den gesamten Suchtest und wählten den passenden Vorschlag aus, um den Thread zu sehen."
+      "h": "8514fba5f848",
+      "t": "Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B."
     },
     "cmp:gmail:trial.summary": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail zeigte die ersten zehn Posteingangszeilen in 1,08 Sekunden. Agent-Native Mail brauchte 17,92 Sekunden. Mail war schneller darin, ein Suchergebnis anzuzeigen und eine Unterhaltung mit 44 Nachrichten zu öffnen."
+      "h": "bbb771f17ecd",
+      "t": "Nachdem wir Agent-Native Mail behoben und am 27. Dezember erneut getestet hatten, erschienen die ersten zehn Posteingangszeilen in 1,52 Sekunden, gegenüber 17,92 Sekunden zuvor. Gmail brauchte 1,04 Sekunden. Mail öffnete die Unterhaltung mit 44 Nachrichten in 2,00 Sekunden und Gmail in 2,15 Sekunden."
     },
     "cmp:gmail:trial.method": {
-      "h": "cb33cf5b79f0",
-      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach mit etwa 200 Unterhaltungen auf einem M4 Mac in Chrome 159 geöffnet. Jede Aufgabe begann mit einem Klick in einem neuen Tab. Wir warteten auf zehn lesbare Posteingangszeilen, einen passenden Thread, der nach einer Betreffsuche sichtbar war, oder die neueste Nachricht in einem Thread mit 44 Nachrichten. Die Suchzeiten von Agent-Native Mail beinhalten das Auswählen eines passenden Vorschlags, um das Overlay zu schließen, wenn es erschien, und das Warten auf ein unverdecktes Ergebnis. Die Zeiten von Gmail beinhalten das Aufklappen der Nachricht, wenn nötig. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir wechselten uns ab, welche App zuerst startete, und nahmen die mittlere Zeit aus drei Durchgängen. Beide Apps nutzten das Netzwerk. Die Zeiten umfassen die Server und können zwischengespeicherte Ergebnisse widerspiegeln. Die Verbindung erreichte 782 Mbps Download und 798 Mbps Upload. Die Suchzeiten variierten in Gmail um 32,4 % und in Mail um 19,5 %. In einem früheren Durchgang verbarg ein Suchmenü in Mail das Ergebnis. Ein Versuch dauerte 36,746 Sekunden und ein anderer lief in eine Zeitüberschreitung. Wir wiederholten den gesamten Suchtest und wählten den passenden Vorschlag aus, um den Thread zu sehen."
+      "h": "f06ff4209288",
+      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach in beiden gehosteten Apps auf einem M4 Mac in Chrome 159 verwendet. Wir haben in einem neuen Tab auf einen Link geklickt und auf zehn lesbare Posteingangszeilen, ein unverdecktes Ergebnis einer Betreffsuche oder die neueste Nachricht in einer Unterhaltung mit 44 Nachrichten gewartet. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir haben das Auswählen eines passenden Vorschlags in Mail und das Aufklappen gekürzter Inhalte in Gmail bei Bedarf mitgezählt. Wir haben uns abgewechselt, welche App zuerst startete. Bei jeder Aufgabe variierte mindestens eine App um mehr als 15 %, sodass wir zwei weitere Durchgänge hinzugefügt und die Mitte aller fünf verwendet haben. Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B."
     },
     "cmp:gmail:trial.gn[Gmail]": {
-      "h": "4a127eff0936",
-      "t": "Gmail zeigte den Posteingang zuerst. Seine Betreffsuchzeiten variierten um 32,4 %."
+      "h": "32e01f230420",
+      "t": "Gmail öffnete den Posteingang zuerst. Seine Suchzeiten variierten um 80,3 %."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "9e07c3c73077",
-      "t": "Mail brauchte fast 18 Sekunden, um den Posteingang anzuzeigen. Die Suchzeiten variierten um 19,5 %. Wir wiederholten den Suchtest, nachdem das Menü das Ergebnis verdeckt hatte."
+      "h": "4d7b4fa60d88",
+      "t": "Nach der Behebung öffnete Mail den Posteingang in 1,52 Sekunden. Seine Zeiten für diese Aufgabe variierten um 55,5 %. Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich Noten von B bis A."
     },
     "orig:gmail:perf.scope": {
-      "h": "d63962c323e7",
-      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "93b186a58030",
+      "t": "Median aus fünf Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:gmail:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, alle Durchläufe"
     },
     "cmp:gmail:trial.scope": {
-      "h": "d63962c323e7",
-      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "93b186a58030",
+      "t": "Median aus fünf Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     }
   }
 }

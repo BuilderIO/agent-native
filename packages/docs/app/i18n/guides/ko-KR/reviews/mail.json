@@ -409,8 +409,8 @@
       "t": "왼쪽에 합성 대화 목록과 Add Split 버튼이 있고 오른쪽에 열린 스레드가 있는, 선택 사항인 Split Reading Pane 모드를 사용한 Agent-Native Mail"
     },
     "rev:mail:perf": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail은 첫 번째 받은 편지함 행 열 개를 1.08초 만에 표시했습니다. Agent-Native Mail은 17.92초가 걸렸습니다. Mail은 검색 결과를 표시하고 메시지 44개로 이루어진 대화를 여는 데는 더 빨랐습니다."
+      "h": "bbb771f17ecd",
+      "t": "Agent-Native Mail을 수정하고 12월 27일에 다시 테스트한 뒤에는 첫 번째 받은 편지함 행 열 개가 1.52초 만에 나타났으며, 17.92초에서 줄어들었습니다. Gmail은 1.04초가 걸렸습니다. Mail은 메시지 44개가 든 대화를 2.00초 만에 열었고 Gmail은 2.15초가 걸렸습니다."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
