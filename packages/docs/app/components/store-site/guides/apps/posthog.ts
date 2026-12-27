@@ -196,6 +196,8 @@ export const posthog: AppGuide = {
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":
       "Amplitude shows errors inside a recording and lets you chart them. PostHog also groups them into issues you can assign and resolve.",
+    "user-activity":
+      "Both open one person and list their events. Amplitude groups them by session, newest first. PostHog also lets you search and filter them.",
     "source-code":
       "Most of PostHog is MIT licensed. Its enterprise features have a separate, proprietary license.",
     "self-hosting":
