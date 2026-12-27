@@ -89,12 +89,12 @@
       "t": "La nébuleuse Bug dans PhotoCraft avec le réglage rouge masqué"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -217,12 +217,12 @@
       "t": "Voir les 26 résultats"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "Les traits de pinceau sont-ils lisses ?"
+      "h": "1f60b98faff2",
+      "t": "À quel point les courbes dessinées à la souris sont-elles fluides ?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Les gros pinceaux doux donnaient des traits lisses, mais les courbes rapides avec un petit pinceau dur sortaient anguleuses.** Nous avons utilisé uniquement une souris."
+      "h": "318bf1b437c8",
+      "t": "Les gros pinceaux doux nous ont donné des traits fluides. **Les courbes rapides au petit pinceau dur sont sorties anguleuses.** Nous n’avons utilisé que la souris."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "Peut-il supprimer un objet d’une photo ?"
+      "h": "99914add5936",
+      "t": "PhotoCraft comble-t-il bien le vide après la suppression d’un objet ?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -529,20 +529,20 @@
       "t": "pour dessiner et peindre en numérique"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor a été plus rapide sur les trois tâches sur un Mac**, avec l’écart le plus net lors de l’exportation d’un PNG en pleine résolution (environ 1.6 seconde contre 3.3 dans PhotoCraft). L’ouverture du PSD de 604 MB était plus serrée (environ 2.6 secondes contre 3.1), et l’enregistrement du PSD avec ses calques l’était encore davantage (environ 3.9 secondes contre 4.2).\n\nPhotoCraft a obtenu 74.66, juste en dessous d’un B (75) : ne donnez donc pas trop d’importance à cet écart de note. Dans Compositor, une légère trace de la boîte de dialogue d’ouverture s’estompait encore lorsque notre chronomètre a indiqué que l’image était prête. Le temps d’ouverture pourrait être sous-estimé d’environ 53 ms au maximum ; PhotoCraft pourrait alors obtenir un B.\n\nLes deux éditeurs ont préservé chaque pixel du PNG, de l’aperçu PSD et des trois calques matriciels. Il s’agissait de simples calques d’image : ce test ne dit donc rien sur la possibilité de garder le texte, les masques ou les effets modifiables.\n\nNous n’avons pas encore terminé le chronométrage de Photoshop pour cette comparaison."
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop a été le plus rapide sur les trois tâches** lors d'un test sur Mac contre GIMP et PhotoCraft. Dans un autre test avec un fichier plus volumineux, Compositor a exporté un PNG en environ la moitié du temps de PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "Temps médians pour trois tâches avec un PSD de 604 MB à trois calques · trois essais chacune · 26 décembre 2026"
+      "h": "1f70bee3c045",
+      "t": "Deux tests sur Mac et un test sous Linux, avec trois tâches chacun · 26 et 27 décembre 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "Le 26 décembre 2026, nous avons testé Compositor 1.9.5 (build 91) en application Mac et PhotoCraft 0.24.6 sur le Web dans Google Chrome 159.0.8154.113, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications ont fonctionné hors ligne, chacune dans une session distincte sur le même Mac, sans alternance. Nous n’avons pas chronométré Compositor 2.1.1, la version utilisée pour certaines vérifications de fonctionnalités sur cette page. Après un entraînement, chaque application a effectué trois passages chronométrés sur un PSD synthétique non compressé de 8192 × 6144 RGB (604 MB), composé de trois calques matriciels opaques de 8 bits. Pour chaque tâche, nous avons retenu le temps intermédiaire. Avant chaque passage dans PhotoCraft, nous avons remis la fenêtre Folder dans le même état initial. Pour l’ouverture, le chronométrage a commencé à la confirmation du fichier dans le sélecteur et s’est terminé après le dernier rafraîchissement visible de la zone de travail et un clic sur le calque du milieu pour vérifier que l’éditeur répondait ; il comprend la demande de confirmation de mémoire de PhotoCraft. Dans Compositor, une légère trace de la boîte de dialogue d’ouverture s’estompait encore lorsque notre chronomètre a indiqué que l’image était prête. Le temps d’ouverture pourrait être sous-estimé d’environ 53 ms au maximum ; PhotoCraft pourrait alors obtenir un B. Pour l’exportation PNG et l’enregistrement du PSD avec ses calques, le chronométrage a commencé à la commande et s’est arrêté à la dernière modification du fichier ; la saisie du chemin et le contrôle de stabilité de cinq secondes sont exclus. Nous avons examiné nous-mêmes chaque image terminée avant de consulter les temps et vérifié chaque pixel du PNG, de l’aperçu PSD et des trois calques. Nous n’avons pas encore terminé le chronométrage de Photoshop pour cette comparaison."
+      "h": "379077ebf2a4",
+      "t": "Le 26 décembre 2026, nous avons exécuté Compositor 1.9.5 (build 91) en tant qu'application Mac et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur le même Mac mini (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications ont tourné hors ligne dans des sessions séparées sur le même Mac, sans alternance. Nous n'avons pas chronométré Compositor 2.1.1, la version utilisée pour certains contrôles de fonctionnalités sur cette page. Après entraînement, chaque application a effectué trois séries comptées sur un PSD RVB synthétique non compressé de 8192 × 6144 (604 Mo) avec trois calques raster opaques 8 bits, et le temps médian compte pour chaque tâche. Nous avons remis la fenêtre Dossier dans le même état initial avant chaque série de PhotoCraft. L'ouverture allait de la confirmation du fichier dans le sélecteur jusqu'au dernier redessin visible du canevas et à un clic sur le calque du milieu pour confirmer la réponse de l'éditeur, y compris l'invite de confirmation mémoire de PhotoCraft. PhotoCraft a obtenu 74,66, juste en dessous du seuil B de 75. Dans Compositor, une légère trace de la boîte de dialogue d'ouverture s'estompait encore lorsque notre chronomètre a considéré l'image comme prête. Son temps d'ouverture peut être trop court d'environ 53 ms au maximum, et la note de PhotoCraft pourrait alors être un B. L'export PNG et l'enregistrement du PSD avec calques ont été mesurés de la commande jusqu'à la dernière modification du fichier, hors la saisie du chemin et le contrôle de stabilité de cinq secondes. Nous avons inspecté nous-mêmes chaque image finale avant d'ouvrir les temps et vérifié chaque pixel du PNG, de l'aperçu PSD et des trois calques. Il s'agissait de simples calques d'image, donc le test ne dit rien sur la conservation du texte, des masques ou des effets modifiables. Nous avons chronométré Photoshop dans un test distinct avec GIMP et PhotoCraft, présenté ci-dessous."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Nous avons testé un fichier à trois calques sur un Mac. Nous avons chronométré l’édition web de PhotoCraft et l’application Mac de Compositor. Photoshop ne faisait pas partie du test."
+      "h": "3c5549e0e04b",
+      "t": "Un script a exécuté les tâches de Photoshop, donc ses temps ne tiennent pas compte des menus et des boîtes de dialogue. Nous n'avons pas chronométré Photoshop face à Compositor. Les fichiers ne contenaient que de simples calques d'image."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -708,14 +708,6 @@
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "Nous n'avons pas encore de temps exploitables pour Photoshop concernant l'ouverture d'un gros PSD, l'exportation d'un PNG et l'enregistrement d'un PSD avec calques. Ses fenêtres d'enregistrement n'indiquaient pas à notre chronomètre où le fichier serait enregistré, nous l'avons donc modifié et sommes encore en train de le tester."
-    },
-    "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "hl:photocraft[0].text": {
       "h": "0e6a6dd56e5a",
       "t": "…J’ai téléchargé PhotoCraft… et je ne suis pas revenu en arrière. C’est gratuit, c’est familier et cela fait tout ce dont j’ai besoin."
@@ -741,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "Dans l'édition web de PhotoCraft, faire glisser Object Selection autour du même hibou a conservé l'œil et le bec, mais a manqué les deux touffes auriculaires et le corps ; l'ajout d'un masque de calque masque le reste."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "Dans l'édition web de PhotoCraft, Object Selection a conservé l'œil et le bec du hibou, mais a manqué les deux touffes auriculaires et le corps. Un masque de calque masque le reste, puis Undo restaure la photo."
+      "h": "e896984049a5",
+      "t": "Dans l’édition web de PhotoCraft, la sélection d’objet a conservé l’œil et le bec du hibou, mais a manqué les deux touffes d’oreilles et le corps. L’application d’un masque de calque masque tout ce qui se trouve en dehors de cette sélection."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

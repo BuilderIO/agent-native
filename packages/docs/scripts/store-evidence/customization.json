@@ -788,5 +788,15 @@
     "level": "settings",
     "note": "Turn on AI apps in Settings to let another assistant read your meetings. It’s off by default, and a second setting lets the assistant make changes.",
     "url": "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md"
+  },
+  "Google Drive": {
+    "level": "extensions",
+    "note": "Use the Google Drive API to automate file uploads and sharing.",
+    "url": "https://developers.google.com/workspace/drive/api/guides/about-sdk"
+  },
+  "Loom": {
+    "level": "settings",
+    "note": "Connect Loom to tools such as Slack and Jira through its integrations.",
+    "url": "https://www.loom.com/integrations"
   }
 }

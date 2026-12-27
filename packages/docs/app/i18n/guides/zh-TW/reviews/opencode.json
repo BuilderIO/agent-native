@@ -173,8 +173,8 @@
       "t": "預期情況"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "有文件說明，尚未測試"
+      "h": "39187566135a",
+      "t": "沒有 AGENTS.md 時讀取"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",
@@ -257,24 +257,16 @@
       "t": "一位開發者使用本機模型的體驗"
     },
     "rev:opencode:story:models.credit[10]": {
-      "h": "d03502c43d74",
-      "t": "，"
-    },
-    "rev:opencode:story:models.credit[11]": {
-      "h": "bb5da23f0127",
-      "t": "OpenCode 官方圖片"
-    },
-    "rev:opencode:story:models.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
     "rev:opencode:story:several.heading": {
-      "h": "317c808f777a",
-      "t": "OpenCode 可以同時處理多個工作嗎？"
+      "h": "7e0cbf4bb8f3",
+      "t": "我要如何同時追蹤好幾個程式任務？"
     },
     "rev:opencode:story:several.b[0].t[0]": {
-      "h": "0595da1aadf0",
-      "t": "**可以，但 Claude Code 也做得到，所以這不是換用的理由。** OpenCode 桌面應用程式會在側邊列出工作，或是為每項工作開啟一個分頁。Claude Code 的終端機檢視會依工作是否需要回覆來分組，方便您一次查看多項同時完成的工作。"
+      "h": "38cb61c5167c",
+      "t": "**OpenCode 桌面應用程式會為每個任務提供一個側邊欄項目或獨立分頁。**Claude Code 的終端機檢視會依「需要回覆與否」來分組，當好幾個任務同時完成時，這會很有幫助。"
     },
     "rev:opencode:story:several.b[1].img[0].alt": {
       "h": "a2009b18eb84",
@@ -341,8 +333,8 @@
       "t": "保留變更前可以先檢查嗎？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**可以，這兩款桌面應用程式在這方面很相似。**兩家開發商都表示，應用程式會在聊天旁顯示變更過的檔案，讓您在程式碼行上留言請代理工具修正，也內建瀏覽器。"
+      "h": "dcaf3955fd25",
+      "t": "**您可以針對想讓代理修正的確切程式行留言。**兩家業者都表示，他們的桌面應用程式會在聊天旁顯示已變更的檔案，並內建瀏覽器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",

@@ -89,12 +89,12 @@
       "t": "La Nebulosa del Bicho en PhotoCraft con el ajuste rojo oculto"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Una escena portuaria ficticia abierta en PhotoCraft con una capa de ajuste de Brillo y contraste. Al arrastrar Brillo de 0 a 64, la imagen se aclara; al devolverlo a 0, recupera el aspecto inicial."
+      "h": "c9601c587c8c",
+      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Una escena portuaria ficticia abierta en PhotoCraft con una capa de ajuste de Brillo y contraste. Al arrastrar Brillo de 0 a 64, la imagen se aclara; al devolverlo a 0, recupera el aspecto inicial."
+      "h": "c9601c587c8c",
+      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -217,12 +217,12 @@
       "t": "Ver los 26 resultados"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "¿Los trazos de pincel son suaves?"
+      "h": "1f60b98faff2",
+      "t": "¿Qué tan suaves salen las curvas dibujadas con un ratón?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Los pinceles grandes y suaves nos dieron trazos uniformes, pero las curvas rápidas con un pincel pequeño y duro salieron angulosas.** Solo usamos un ratón."
+      "h": "318bf1b437c8",
+      "t": "Los pinceles grandes y suaves dejaron trazos lisos. **Las curvas rápidas con un pincel pequeño y duro salieron angulosas.** Usamos solo un ratón."
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "¿Puede eliminar un objeto de una foto?"
+      "h": "99914add5936",
+      "t": "¿Qué tan bien rellena PhotoCraft el hueco al eliminar un objeto?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -529,20 +529,20 @@
       "t": "para dibujar y pintar digitalmente"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor fue más rápido en las tres tareas en un Mac**, con la mayor diferencia al exportar un PNG a tamaño completo (aprox. 1.6 segundos frente a 3.3 en PhotoCraft). La apertura del PSD de 604 MB estuvo más reñida (aprox. 2.6 segundos frente a 3.1), y guardar el PSD con capas lo estuvo aún más (aprox. 3.9 segundos frente a 4.2).\n\nPhotoCraft obtuvo 74.66, justo por debajo de una B (75), así que no dé demasiada importancia a la diferencia entre las letras. En Compositor, aún se estaba desvaneciendo un leve rastro del cuadro de diálogo de apertura cuando el temporizador indicó que la imagen estaba lista. El tiempo de apertura podría ser hasta unos 53 ms menor de lo real, y en ese caso PhotoCraft podría obtener una B.\n\nAmbos editores conservaron intactos todos los píxeles del PNG, la vista previa del PSD y las tres capas rasterizadas. Eran capas de imagen sencillas, así que la prueba no indica si el texto, las máscaras o los efectos se pueden seguir editando.\n\nAún no hemos terminado de medir Photoshop para esta comparación."
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop fue el más rápido en las tres tareas** en una prueba en Mac frente a GIMP y PhotoCraft. En una prueba separada con un archivo más grande, Compositor exportó un PNG en aproximadamente la mitad del tiempo que tardó PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "Tiempos medianos de tres tareas con un PSD de tres capas y 604 MB, tres rondas cada una · 26 de diciembre de 2026"
+      "h": "1f70bee3c045",
+      "t": "Dos pruebas en Mac y una en Linux, con tres tareas cada una · 26 y 27 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "El 26 de diciembre de 2026, probamos Compositor 1.9.5 (build 91) como app para Mac y PhotoCraft 0.24.6 en la web con Google Chrome 159.0.8154.113, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas apps funcionaron sin conexión en sesiones separadas en el mismo Mac, sin alternarlas. Aún no hemos medido Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, ejecutamos tres rondas cronometradas en cada app con un PSD sintético sin comprimir de 8192 × 6144 RGB (604 MB), con tres capas rasterizadas opacas de 8 bits, y usamos el tiempo intermedio de cada tarea. Antes de cada ronda de PhotoCraft, dejamos la ventana Folder en el mismo estado inicial. Para medir la apertura, contamos desde que confirmamos el archivo en el selector hasta que terminó de redibujarse el lienzo y pulsamos la capa central para confirmar que el editor respondía; se incluyó el aviso de confirmación de memoria de PhotoCraft. En Compositor, aún se estaba desvaneciendo un leve rastro del cuadro de diálogo de apertura cuando el temporizador indicó que la imagen estaba lista. El tiempo de apertura podría ser hasta unos 53 ms menor de lo real, y en ese caso PhotoCraft podría obtener una B. Para la exportación a PNG y el guardado del PSD con capas, contamos desde que iniciamos el comando hasta que terminó el último cambio en el archivo, sin incluir la introducción de la ruta ni la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada antes de consultar los tiempos y verificamos todos los píxeles del PNG, la vista previa del PSD y las tres capas. Aún no hemos terminado de medir Photoshop para esta comparación."
+      "h": "379077ebf2a4",
+      "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Cronometramos Photoshop en una prueba separada con GIMP y PhotoCraft, que se muestra a continuación."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Probamos un archivo de tres capas en un Mac. Cronometramos la edición web de PhotoCraft y la aplicación para Mac de Compositor. Photoshop no formó parte de esta prueba."
+      "h": "3c5549e0e04b",
+      "t": "Un script ejecutó las tareas de Photoshop, así que sus tiempos no incluyen menús ni diálogos. No hemos cronometrado Photoshop frente a Compositor. Los archivos tenían solo capas de imagen simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -708,14 +708,6 @@
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "Todavía no tenemos tiempos utilizables de Photoshop para abrir un PSD grande, exportar un PNG y guardar un PSD con capas. Sus ventanas de Guardar no indicaron a nuestro temporizador dónde iría el archivo, así que cambiamos el temporizador y seguimos probándolo."
-    },
-    "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "hl:photocraft[0].text": {
       "h": "0e6a6dd56e5a",
       "t": "…Descargué PhotoCraft… y no he mirado atrás. Es gratis, es familiar y hace todo lo que necesito."
@@ -741,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "En la edición web de PhotoCraft, al arrastrar Object Selection alrededor del mismo búho se conservaban el ojo y el pico, pero se perdían ambos mechones de las orejas y el cuerpo; añadir una máscara de capa oculta el resto."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "En la edición web de PhotoCraft, Object Selection conservó el ojo y el pico del búho, pero perdió ambos mechones de las orejas y el cuerpo. Una máscara de capa oculta el resto y, después, Undo restaura la foto."
+      "h": "e896984049a5",
+      "t": "En la edición web de PhotoCraft, Selección de objeto conservó el ojo y el pico del búho, pero perdió ambas orejas puntiagudas y el cuerpo. Al aplicar una máscara de capa, se oculta todo lo que queda fuera de esa selección."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

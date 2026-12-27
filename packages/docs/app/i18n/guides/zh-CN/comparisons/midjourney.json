@@ -465,8 +465,8 @@
       "t": "Midjourney 图片：用较旧版本制作。"
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "ComfyUI 图片：一张真实照片被缩放，一张保存的图片重新打开，没有用到 AI 模型。"
+      "h": "55d0a544d4c3",
+      "t": "ComfyUI 图片: 一张真实照片的缩放和一张已保存图片在没有 AI 模型的情况下重新打开, 以及用 SD 1.5 局部重绘在本地重绘的沙漠公共汽车。"
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",

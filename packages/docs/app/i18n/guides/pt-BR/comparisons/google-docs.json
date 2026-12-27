@@ -1036,14 +1036,6 @@
       "h": "b3f39a11a93e",
       "t": "O que o Google Docs inclui"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "Nossa ferramenta de tempo não suportava o GenOffice Docs para as três tarefas do teste do Word ilustrado. Em um [teste separado em um documento de 2,400 páginas](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), o GenOffice Docs obteve um D e o LibreOffice Writer um A."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
       "t": "Em nosso primeiro teste, não pudemos dizer se as diferenças vinham dos apps ou de fontes substitutas. O segundo teste parou durante a configuração, antes que pudéssemos conferir as fontes ou pontuar qualquer arquivo."
@@ -1052,25 +1044,45 @@
       "h": "f83d298e6751",
       "t": "Não avaliada"
     },
-    "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "36f321eeb748",
-      "t": "Não encontramos uma maneira justa de cronometrar esses apps para compará-los. O Google Docs funciona com os servidores do Google, então nossos tempos também mediriam, em parte, a conexão com a internet."
-    },
-    "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não foi possível testar"
-    },
     "cmp:google-docs:speed[LibreOffice Writer]": {
       "h": "47d9630aac39",
       "t": "O LibreOffice Writer recebeu sua nota de velocidade em nosso teste com o Microsoft Word. O Google Docs não participou desse teste."
     },
     "cmp:google-docs:speed[WordCraft]": {
-      "h": "7961b418f9b0",
-      "t": "O WordCraft recebeu sua nota de velocidade em nosso teste com o Microsoft Word. O Google Docs não participou desse teste."
+      "h": "dd6baf3570e0",
+      "t": "Esta nota de velocidade vem do nosso teste com o Microsoft Word, ao lado do LibreOffice Writer e do ONLYOFFICE. Em nosso teste separado contra o Google Docs, o WordCraft tirou um A."
     },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "O ONLYOFFICE Document Editor recebeu sua nota de velocidade em nosso teste com o Microsoft Word. O Google Docs não participou desse teste."
+    },
+    "cmp:google-docs:speed[GenOffice Docs]": {
+      "h": "4ce2a595e7ee",
+      "t": "O Google Docs não participou desse teste. Em um Mac, comparamos o GenOffice Docs com o LibreOffice Writer ao abrir, editar, salvar e substituir texto em um documento de 2,400 páginas."
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "f4cdfabb3f76",
+      "t": "Três rodadas para substituir e baixar e cinco para desfazer · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "c6f9151fb55a",
+      "t": "Editando e baixando um arquivo do Word com 116,000 palavras"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "34c3ff405765",
+      "t": "**Substituir uma palavra 3,599 vezes levou meio segundo no WordCraft e 15 segundos no Google Docs.** Desfazer levou 0.36 segundos no WordCraft e 21 no Google Docs. Baixar um arquivo do Word foi mais próximo, com 0.69 e 1.13 segundos."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "bafe624143de",
+      "t": "27 de dezembro de 2026 · Usamos o mesmo arquivo do Word nos dois apps, com 3,600 parágrafos curtos, cerca de 116,000 palavras e sem imagens. O Google Docs o abriu como um arquivo do Word, sem convertê-lo para o seu próprio formato. Não testamos um documento no formato do Google. Os dois apps rodaram no Chrome 159.0.8154.113 em um Mac com chip M4, 16 GB de memória e macOS 27.2. O Google Docs funcionou online. O WordCraft web 0.21.0 rodou a partir de uma cópia nesse Mac.\n\nSubstituímos “glacier” por “icefield” e medimos do clique em Substituir tudo até a última alteração no documento. Para desfazer, medimos a partir do atalho de teclado. Depois contamos as palavras em um arquivo exportado após cada rodada.\n\nOs downloads não eram o mesmo trabalho. O Google devolveu o arquivo do Word original sem alterações. O WordCraft precisava escrever um arquivo novo depois de uma edição que tínhamos desfeito, e seu tempo inclui isso. Iniciamos o salvamento do WordCraft com um comando em vez de um clique. Primeiro medimos o download do WordCraft depois de um salvamento sem medição, em 0.09 segundos ou menos, e não usamos esses tempos. Medimos de novo cerca de 20 minutos depois do último download do Google.\n\nUsamos o tempo do meio para cada trabalho. O Google Docs foi primeiro nas rodadas 1, 3 e 4, e o WordCraft nas rodadas 2 e 5. Adicionamos duas rodadas para desfazer porque os três primeiros tempos do Google variaram de 20.7 a 29.9 segundos. Os cinco variaram de 14.4 a 29.9. Os tempos do Google incluem seus servidores e nossa conexão, que mediu cerca de 750 Mbps antes do teste.\n\nDeixamos de fora ir até o fim e ampliar todo o texto porque os dois apps terminaram em menos de um segundo. Tentamos um arquivo com o dobro do tamanho, mas o Google Docs não o abriu."
+    },
+    "cmp:google-docs:trial.gn[Google Docs]": {
+      "h": "5dcdc3083a38",
+      "t": "Medimos o Google Docs contra o WordCraft no Chrome na substituição de uma palavra 3,599 vezes, ao desfazê-la e ao baixar um arquivo do Word. O Google Docs funcionou online e o WordCraft rodou no Mac. As outras notas aqui vêm dos nossos testes com o Word, então não podem ser comparadas diretamente com este."
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "O WordCraft tirou um A neste teste contra o Google Docs. A tabela mostra sua nota do nosso teste com o Microsoft Word."
     }
   }
 }

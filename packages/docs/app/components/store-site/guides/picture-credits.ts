@@ -25,6 +25,26 @@ function note(text: PictureNote, ...files: string[]) {
 }
 
 credit(
+  [
+    {
+      text: "Open-o-Meter · REMODEL, Danish Design Centre",
+      href: "https://raw.githubusercontent.com/RE-MODEL/Phase-3-Visualising-user-journeys/28d46105aa85227b9598ced6d08ef26e20ea5108/3.2%20Open-o-Meter.indd",
+      license: {
+        name: "CC BY-SA 4.0",
+        href: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
+    },
+    {
+      text: "Original Open-o-meter · Jérémy Bonvoisin et al.",
+      license: {
+        name: "CC BY 4.0",
+        href: "https://creativecommons.org/licenses/by/4.0/",
+      },
+    },
+  ],
+  "/store-preview/guides/indesign/open-o-meter.png",
+);
+credit(
   {
     text: "Hannes Röst",
     href: "https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg",
@@ -137,6 +157,27 @@ credit(
   { text: "CapCut", href: "https://www.capcut.com/" },
   "/store-preview/guides/capcut/captions-capcut-by-capcut.webp",
   "/store-preview/guides/capcut/editor-capcut-by-capcut.webp",
+);
+credit(
+  works.desertBus,
+  "/store-preview/guides/comfyui/comfyui-masked-before.webp",
+);
+credit(
+  [
+    works.desertBus,
+    {
+      text: "Bus repainted with local ComfyUI SD 1.5 inpainting on an M4 Mac",
+      href: "https://www.comfy.org/",
+    },
+  ],
+  "/store-preview/guides/comfyui/comfyui-masked-after.webp",
+);
+credit(
+  {
+    text: "ComfyUI inpainting workflow run locally on an M4 Mac",
+    href: "https://www.comfy.org/",
+  },
+  "/store-preview/guides/comfyui/comfyui-ui-workflow.webp",
 );
 credit(
   { text: "Conductor", href: "https://www.conductor.build/" },
@@ -339,6 +380,8 @@ credit(
   "/store-preview/guides/squoosh/squoosh-quality-clip.webp",
   "/store-preview/apps/notecraft-clip.mp4",
   "/store-preview/apps/notecraft-clip.webp",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4",
+  "/store-preview/guides/photocraft/photocraft-brightness-clip.webp",
 );
 credit(
   {
@@ -720,6 +763,8 @@ note(
   "/store-preview/mods/super-productivity-quick-capture-result.webp",
   "/store-preview/apps/materialcraft-clip.mp4",
   "/store-preview/apps/materialcraft-clip.webp",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.mp4",
+  "/store-preview/guides/materialcraft/materialcraft-textured-3d.webp",
   "/store-preview/mods/super-productivity-freshstart.mp4",
   "/store-preview/mods/super-productivity-freshstart-result.webp",
   "/store-preview/apps/storybook-clip.mp4",

@@ -334,7 +334,9 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   const alternativesRows = guideScores(guide).rows;
   expect(performance(alternativesRows, "Zettlr")).toBeCloseTo(90.39, 1);
   expect(letter(alternativesRows, "Zettlr")).toBe("A");
-  expect(performance(alternativesRows, "MarkText")).toBeNull();
+  // oracle-change: The Typora guide now links to MarkText’s Linux test against Zettlr.
+  expect(performance(alternativesRows, "MarkText")).toBeCloseTo(48.42, 2);
+  expect(letter(alternativesRows, "MarkText")).toBe("D");
   const zettlrReview = reviews.find(({ id }) => id === "zettlr");
   assert.isDefined(zettlrReview);
   const zettlrRows = guideScores(guide, zettlrReview).rows;
@@ -347,12 +349,21 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   expect(letterGrade(macScores[0]?.score ?? 0)).toBe("D");
   const marktextReview = reviews.find(({ id }) => id === "marktext");
   assert.isDefined(marktextReview);
-  const marktextRows = guideScores(guide, marktextReview).rows;
+  const { rows: marktextRows, originalScores: typora } = guideScores(
+    guide,
+    marktextReview,
+  );
   expect(performance(marktextRows, "MarkText")).toBeCloseTo(48.42, 1);
   expect(letter(marktextRows, "MarkText")).toBe("D");
   expect(performance(marktextRows, "Zettlr")).toBeCloseTo(34.4, 1);
   expect(letter(marktextRows, "Zettlr")).toBe("D");
-  expect(performance(marktextRows, "Typora")).toBeNull();
+  // oracle-change: MarkText retains the Linux trial. Typora links to its December 26 Mac trial with Zettlr.
+  expect(typora.performance).toBe(macScores[0]?.score);
+  expect(typora.performanceHref).toBe(guide.path + "#performance");
+  expect(typora.performanceNote).toContain("December 26, 2026");
+  expect(typora.performanceNote).toContain(
+    "MarkText wasn't in that test, so don't compare the two letters.",
+  );
   const docsGuide = alternatives.find(({ slug }) => slug === "google-docs");
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
@@ -386,8 +397,8 @@ it("reviews an app from its guide's own feature list when the original has no co
 
 // oracle-change: Compositor has timings, so the review without any gets its own check.
 it("shows no timings on a review without performance text", () => {
-  // oracle-change: Immich now has measured times. Calendar still has no performance test.
-  const review = reviews.find(({ id }) => id === "calendar");
+  // oracle-change: Calendar now has measured times. Concat has no performance text.
+  const review = reviews.find(({ id }) => id === "concat");
   assert.isDefined(review);
   expect(review.performance).toBeUndefined();
   expect(reviewReport(review).trials).toEqual([]);

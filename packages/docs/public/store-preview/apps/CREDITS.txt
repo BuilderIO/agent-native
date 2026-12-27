@@ -2486,6 +2486,12 @@ Local captures of ComfyUI 0.49.0 running small sample workflows without a model:
 Photo of a butterfly by Wilfredo Rodríguez (Wilfredor), CC0. Preview resized and cropped.
 https://commons.wikimedia.org/wiki/File:Chlosyne_lacinia.jpg
 
+ComfyUI masked bus edit (comfyui-masked-before.webp, comfyui-masked-after.webp and comfyui-ui-workflow.webp)
+Genuine local ComfyUI inpainting on an Apple M4 Mac with the SD 1.5 inpainting checkpoint (sd-v1-5-inpainting.ckpt), seed 122527, 24 steps, cfg 7.0, euler sampler, denoise 0.85, run in 21.1 seconds. The prompt asked for bright teal paint; the model rendered an intact rust-red bus instead, with some window glass reading teal. Sky, mountain and desert outside the painted mask stayed unchanged. The workflow picture is the live ComfyUI canvas with all eight boxes wired, from Load Checkpoint and Load Image through VAE Encode for Inpainting, KSampler and VAE Decode to Save Image.
+Photo of an abandoned bus in the desert by Pablo Garcia Saldana, CC0.
+https://commons.wikimedia.org/wiki/File:Abandoned_bus_in_San_Pedro_de_Atacama_(Unsplash).jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
 Pictures of Ghostty in the Ghostty review, taken by us on Dec 25, 2026
   /store-preview/guides/warp/ghostty-config-lookup.webp, ghostty-quick-terminal.webp
   Ghostty 1.4.0 (MIT, https://github.com/ghostty-org/ghostty). Made-up config and project files.
@@ -2538,6 +2544,8 @@ helio.webp: Captured from the verified official Apple silicon Helio.app scale pi
   with the Custom scale mod enabled (Studio Blues scale in Documents/Helio/scales.json).
 helio-2.webp: Captured from Helio.app after applying Studio Blues to a synthetic piano
   roll project and reopening it from the isolated Agent-Native profile.
+helio-versions.webp: Captured from Helio.app Versions page (guides/ableton-live) showing a
+  branching revision tree in a built-in demo project we made.
 Helio icon extracted at 256px from Contents/Resources/Icon.icns of helio-3.18.dmg.
 
 Audacity 4.0.2, https://github.com/audacity/audacity (GPL-3.0-only)
@@ -2831,7 +2839,7 @@ openpencil-clip.mp4
 openpencil-clip.webp
 openpencil-clip-640.webp
 openpencil-clip-960.webp
-  Recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made using OpenPencil’s bundled Inter font (no missing-font banner). One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. Captured as stepped pointer drag frames and encoded at 30 fps.
+  Recorded in the official OpenPencil (MIT) web build on a made-up Summit Pass card we made. The coral EARLY ACCESS badge is dragged right and back to its starting place. We captured it frame by frame and sped it up.
 
 markmap-clip.mp4
 markmap-clip.webp
@@ -2853,11 +2861,15 @@ code-server-fold-clip-960.webp
 
 syncthing-clip.mp4
 syncthing-clip.webp
-  Recorded in Syncthing 2.2.0 (MPL-2.0) with a made-up Harbor notes folder, in a separate setup from our two-copy test. We added the pointer.
+  Recorded in Syncthing 2.2.0 (MPL-2.0) on Studio Mac with a made-up Studio Archive folder we made. The folder card expands to show its details, then collapses back. We captured it frame by frame and sped it up.
 
 openslide-notes-clip.mp4
 openslide-notes-clip.webp
   Speaker-notes clip recorded in Open Slide (MIT), Agent-Native version. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
+
+Clip of painting in TextureCraft, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/texturecraft-review/texturecraft-paint-clip.mp4, texturecraft-paint-clip.webp
+  Recorded in the TextureCraft 0.7.3 Mac app (MIT, https://github.com/storytold/texturecraft) on a plain ball we made.
 
 Clip of adding a column in drawDB. The poster is the clip's first frame.
   /store-preview/guides/drawdb/drawdb-edit-clip.mp4, drawdb-edit-clip.webp
@@ -2865,7 +2877,7 @@ Clip of adding a column in drawDB. The poster is the clip's first frame.
 
 openpencil-badge-clip.mp4
 openpencil-badge-clip.webp
-  Badge-fill clip recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We added the pointer and trimmed pauses between clicks.
+  Badge-fill clip recorded in the official OpenPencil (MIT) web build on a made-up Summit Pass card we made. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral. We captured it frame by frame and sped it up.
 
 Clips of zooming in SoundCraft, rounding corners in FigCraft and changing exposure in LightCraft. Each poster is the clip's first frame.
   /store-preview/guides/audition/soundcraft-zoom-clip.mp4, soundcraft-zoom-clip.webp
@@ -2881,7 +2893,7 @@ actual-budget-clip.webp
 
 Clips of adjusting brightness in PhotoCraft and resizing in Squoosh. Each poster is the clip's first frame.
   /store-preview/guides/photocraft/photocraft-brightness-clip.mp4, photocraft-brightness-clip.webp
-  Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition, on a made-up harbor-photo.png sample image. We added the pointer and smoothed the playback.
+  Brightness-slider clip recorded in PhotoCraft (MIT or Apache-2.0), web edition. Photo: Heceta Head Lighthouse by Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011630340/ (no known restrictions). The Color & Tone Brightness slider is dragged from 0% to +69%, then back to 0%. We captured it frame by frame and sped it up.
   /store-preview/guides/squoosh/squoosh-resize-clip.mp4, squoosh-resize-clip.webp
   Resize clip recorded in our own build of Squoosh (Apache-2.0) with our mods in it, on a made-up harbor-photo.png sample image. Two mods show in the panel: Crop and Limit size. We added the pointer, trimmed pauses and smoothed the playback.
 
@@ -2913,7 +2925,7 @@ musescore-clip.mp4
 musescore-clip.webp
 musescore-clip-640.webp
 musescore-clip-960.webp
-  Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing an invented Harbor Prelude Study piano score; trimmed static pauses.
+  Recorded in MuseScore Studio 4.7.8 (GPL-3.0-only) playing a made-up four-staff String Quartet in G score we wrote. The blue playhead sweeps across the bars, then returns to the start. We trimmed static pauses.
 
 /store-preview/guides/google-chrome/brave-tabs.webp
   Captured in Brave 1.101.68 with Larkhollow Journal, a fictional magazine we built for the browser comparison and served locally.
@@ -2979,7 +2991,7 @@ plannotator-clip.mp4
 plannotator-clip.webp
 plannotator-clip-640.webp
 plannotator-clip-960.webp
-  Recorded in Plannotator 0.29.29 (MIT or Apache-2.0), with a made-up ferry rollout plan. Nothing was sent. We added the pointer.
+  Recorded in Plannotator 0.29.58 (MIT or Apache-2.0) with a made-up Regional CDN Failover Plan we wrote. Selecting "three consecutive failed checks" adds a comment card in the Annotations panel, then the comment is deleted. Nothing was sent. We captured it frame by frame and sped it up.
 
 opencut-clip.mp4
 opencut-clip.webp
@@ -3108,6 +3120,11 @@ Clip of PdfCraft, recorded by us on Dec 26, 2026. The poster is the clip's first
   Recorded in PdfCraft 0.23.2 (MIT or Apache-2.0) web edition running OCR compare on an invented image-only page, where Run OCR reads "Harbor ferry at nine" and boxes its four words. We captured it frame by frame, sped it up and added the pointer.
   https://github.com/storytold/pdfcraft
 
+Clip of MaterialCraft, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
+  /store-preview/guides/materialcraft/materialcraft-textured-3d.mp4, materialcraft-textured-3d.webp
+  Recorded in MaterialCraft 0.5.0 web edition on the Atomic sample graph, changing the rounded cube to metallic copper and tilting the 3D preview before returning to the white finish. We captured it frame by frame and sped it up.
+  https://github.com/storytold/materialcraft
+
 outlook-alternatives/mailcraft-inbox-clip.mp4
 outlook-alternatives/mailcraft-inbox-clip.webp
   Recorded in MailCraft 0.17.1 (MIT or Apache-2.0) web edition scrolling the built-in demo inbox. We captured it frame by frame, sped it up and added the pointer. The poster is the clip's first frame.
@@ -3120,6 +3137,9 @@ audacity/audacity-noise-reduction-clip.webp
 finder/rustyfiles-zip-clip.mp4
 finder/rustyfiles-zip-clip.webp
   Recorded in RustyFiles 1.3.3 (MIT) on macOS browsing inside an invented FieldKit.zip archive without extracting it. We captured it frame by frame and sped it up. The poster is the clip's first frame.
+
+/store-preview/guides/illustrator/lake-poster-illustrator.webp
+  Adobe Illustrator 31.0.1 on macOS, Dec 27, 2026. We made the lake poster for this screenshot. The 40 × 30 px profile image in the toolbar was obscured for privacy. Converted to lossless WebP at the original 1540 × 950 px.
 
 /store-preview/guides/finder/finder-gallery.webp
   Finder in gallery view captured on our own Mac in a test folder (Print selections) with invented pictures, Dec 27, 2026. No personal files shown.
@@ -3263,3 +3283,15 @@ guides/shotcut/export-shotcut.webp
 guides/designcraft/pdf-before-page.webp
 guides/designcraft/designcraft-import-loss.webp
   Captured by us on Dec 27, 2026. Connected Interaction Kit, id-studiolab (TU Delft IDE), 2024 kit booklet, unmodified: page 3 (Contents) of 2024_Kit_Booklet(RGB_Digital_Publishing).pdf and 2024_Kit_Booklet(Digital).idml opened in DesignCraft web edition without the booklet's fonts installed. Source: https://github.com/id-studiolab/Connected-Interaction-Kit/tree/eda4ce2ccef51cf8a8af51dd42bef8ac5e501739/production_files/2026_edition/booklet . License: CERN-OHL-S 2.0 (https://github.com/id-studiolab/Connected-Interaction-Kit/blob/eda4ce2ccef51cf8a8af51dd42bef8ac5e501739/LICENSE).
+
+guides/indesign/open-o-meter.png
+  Open-o-Meter worksheet by REMODEL, Danish Design Centre, CC BY-SA 4.0.
+  Full page exported from the original InDesign file, uncropped and unedited.
+  https://raw.githubusercontent.com/RE-MODEL/Phase-3-Visualising-user-journeys/28d46105aa85227b9598ced6d08ef26e20ea5108/3.2%20Open-o-Meter.indd
+  https://creativecommons.org/licenses/by-sa/4.0/
+  Based on the original Open-o-meter by Jérémy Bonvoisin et al., Open!/Technische Universität Berlin, CC BY 4.0.
+  https://creativecommons.org/licenses/by/4.0/
+
+guides/loom-alternatives/cap-harbor-export.webp
+  Cap 0.7.1 on macOS (https://cap.so/), Export window only.
+  Our recording of a fictional Harbor Market page recreated locally in Safari.

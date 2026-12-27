@@ -301,12 +301,12 @@
       "t": "我們測試的 20 則筆記沒有一則完整匯入，而且**AFFiNE 有一則甚至完全沒有建立文件**。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
-      "h": "b2adb9b14518",
-      "t": "未找到直接匯入方式"
+      "h": "4674a8b5827f",
+      "t": "僅支援 Memos 自己的 ZIP"
     },
     "alt:apple-notes:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "尚未試用"
+      "h": "075ad3b15e0d",
+      "t": "找不到匯出到 Apple 備忘錄的功能"
     },
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "c2f1a10099c3",

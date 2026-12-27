@@ -269,12 +269,12 @@
       "t": "ボタンを、表示されているすべての場所でまとめて更新できますか？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "656ca2019b4e",
-      "t": "**1つのボタンを変更すると、リンクされたコピーがファイル全体で更新されます。** 下のメインボタンを白からオレンジに変えると、4枚の商品カードすべてが一度に更新されます。"
+      "h": "f35ef054653c",
+      "t": "メインのボタンを白からオレンジに変えました。**商品カード4枚すべてに一度に変更が反映されました。**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "661f6548211e",
-      "t": "**複数のファイルで共有するボタンには、Figma のチームライブラリを選びましょう。** ここでは、リンクしたコピーを1つのデザイン内で更新できますが、その変更をほかのファイルに公開することはできません。"
+      "h": "7d92cff03ded",
+      "t": "FigCraft はそれらのコピーを1つのファイル内でのみ同期します。Figma のチームライブラリなら、変更を他のファイルに公開できます。"
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -539,14 +539,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計測方法とすべての実行結果"
-    },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "インターネット接続なしでFigCraft、OpenPencil、Agent-Native Designを測りました。Figmaはファイルをオンラインで保存するため、その時間にはサーバーとあなたの接続が含まれます。"
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

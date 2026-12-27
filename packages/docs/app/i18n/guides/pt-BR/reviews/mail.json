@@ -381,36 +381,36 @@
       "t": "Posso pesquisar várias contas Gmail ao mesmo tempo?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Sim. A busca em várias contas é o principal fluxo de trabalho que o app web do Gmail não oferece para você.** Conecte mais de uma conta do Gmail e uma única caixa de entrada mostrará as conversas delas juntas, em vez de obrigar você a trocar de guias.\n\nUma única busca abrange todas as contas conectadas com os termos de busca conhecidos do Gmail, como from: e is:unread. O projeto Mail documenta isso, e testamos a busca com apenas uma conta."
+      "h": "a7b729e791a7",
+      "t": "**A documentação do Mail diz que uma única busca abrange todas as contas Gmail conectadas.** Você pode restringir os resultados com filtros do Gmail como from: e is:unread.\n\nUma busca por assunto encontrou a conversa certa na única caixa de entrada que conectamos. Ainda não testamos uma busca em duas contas."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Como funcionam a leitura, a resposta e o encerramento de conversas?"
+      "h": "fc40a42d19cd",
+      "t": "Posso limpar minha caixa de entrada sem usar o mouse?"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**Você pode ler, responder, adiar e arquivar sem precisar alcançar o mouse.** Sua resposta fica logo abaixo do histórico de mensagens, E marca uma conversa como concluída e H define um lembrete.\n\nO sinalizador da lista de verificação que aponta uma pergunta sem resposta nesta conversa inventada vem do mod opcional Unanswered questions. Não testamos em correio real."
+      "h": "61d177212764",
+      "t": "**Aperte E para marcar uma conversa como concluída ou H para definir um lembrete.** Você pode ler, responder, adiar e arquivar pelo teclado, com o rascunho logo abaixo da conversa.\n\nA lista de verificação ao lado do rascunho vem do mod opcional Unanswered questions. Ele sinaliza uma pergunta sem resposta nesta conversa de exemplo."
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Uma conversa sintética aberta no Agent-Native Mail com um rascunho de resposta, controles Send later e Remind me, dicas de teclado na parte inferior, e o mod opcional Unanswered questions sinalizando uma pergunta sem resposta"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Posso dividir minha caixa de entrada, automatizar a organização ou ler ao lado da lista?"
+      "h": "3a2a46e82433",
+      "t": "Como organizo os e-mails recebidos em abas?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**Você pode criar suas próprias abas de caixa de entrada e descrever regras de organização em palavras simples.** O Add Split cria uma aba para um tópico ou pessoa, e as regras podem rotular, arquivar, destacar com estrela ou excluir o correio recebido.\n\nO Gmail já tem um painel de leitura nas configurações de Caixa de entrada dele. O Agent-Native Mail adiciona um por meio do mod opcional Split Reading Pane mostrado aqui, que não experimentamos."
+      "h": "0bf6eee7f6c0",
+      "t": "**Escolha Add Split para dar a uma pessoa ou a um tópico sua própria guia de caixa de entrada.** Você também pode descrever uma regra em palavras simples para rotular, arquivar, destacar com estrela ou enviar para a lixeira as mensagens recebidas.\n\nO painel de leitura à direita é separado. Ele vem do mod opcional Split Reading Pane. O Gmail inclui um painel de leitura nas configurações da caixa de entrada."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",
       "t": "Agent-Native Mail com uma lista sintética de conversas e o botão Add Split à esquerda e uma conversa aberta à direita, usando o mod opcional Split Reading Pane"
     },
     "rev:mail:perf": {
-      "h": "f5b6b65e62cc",
-      "t": "O Gmail mostrou as dez primeiras linhas da caixa de entrada em 1.08 segundos. O Agent-Native Mail levou 17.92 segundos. O Mail foi mais rápido para mostrar um resultado de busca e abrir uma conversa de 44 mensagens."
+      "h": "bbb771f17ecd",
+      "t": "Depois que corrigimos o Agent-Native Mail e o testamos de novo em 27 de dezembro, as dez primeiras linhas da caixa de entrada apareceram em 1.52 segundos, abaixo dos 17.92 segundos anteriores. O Gmail levou 1.04 segundos. O Mail abriu a conversa de 44 mensagens em 2.00 segundos, e o Gmail em 2.15."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

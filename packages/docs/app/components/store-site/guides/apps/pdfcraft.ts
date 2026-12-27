@@ -155,7 +155,7 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "pages",
-      heading: "Can PdfCraft combine, split and rearrange pages?",
+      heading: "Can I put pages from several PDFs in the order I want?",
       body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath:** the pages look the same, but in our split book a title disappeared from searchable text and a hyphen changed.",
       images: [
         {
@@ -205,8 +205,8 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "edit-text",
-      heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**If you have the original document, edit it there and make a fresh PDF.** A small text edit can disturb the page around it: replacing one word shifted bullets and indents on a page, even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      heading: "Can I fix a typo without disturbing the layout?",
+      body: "**Replacing one word shifted the bullets and indents on our page**, even though the font stayed the same. If you have the original document, edit it there and make a fresh PDF.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",

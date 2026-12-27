@@ -169,8 +169,8 @@
       "t": "La importación no conserva las secciones protegidas con contraseña ni las fechas originales de las páginas."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "No encontramos ninguna"
+      "h": "3397774f9fef",
+      "t": "No se encontró forma de volver"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "El informe sobre los problemas con la palma y el botón del bolígrafo"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "¿Puede NoteCraft volver a encontrar mis notas?"
+      "h": "43fed2711ea2",
+      "t": "¿Puedo buscar en varias páginas sin perder mi sitio?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",

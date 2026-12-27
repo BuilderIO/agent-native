@@ -1,7 +1,10 @@
 import type { Trial } from "../store-fieldwork";
 
 const recordingNote =
-  "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Hosted Clips would take longer. Loom used its online service, and its start time includes the countdown.";
+  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Its main grade comes from editing against Cap.";
+
+const localRecordingNote =
+  "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Loom used its online service, and its start time includes the countdown.";
 
 const summary =
   "Cap exported a 20-second video in 1.55 seconds and Clips took 12.93 seconds. Both made a new video. Clips made the smaller file, 6.3 MB against 18.5 MB. Importing a two-minute video took just under ten seconds in both apps.";
@@ -76,24 +79,89 @@ export const videoTrial = {
 } satisfies Trial;
 
 const recordingSummary =
-  "Clips started recording in 3.4 seconds and Loom in 5.0. After we stopped, the recording played in 2.1 seconds in Clips and 5.4 seconds in Loom.";
+  "Clips started recording a little sooner, in 4.5 seconds against Loom’s 4.9. Loom played the recording sooner after we stopped (5.7 seconds against 6.9) and reopened it in half the time (1.8 seconds against 3.6).";
 
 export const recordingTrial: Trial = {
   apart: true,
   graded: true,
   fullGroup: true,
   platform: "mac",
-  scope: "Browser recording · Three rounds on one Mac · December 27, 2026",
+  scope: "Online recording · Five rounds on one Mac · December 27, 2026",
   summary: recordingSummary,
   method:
-    "We recorded the same animated sample report in Chrome 159 on a 16 GB M4 Mac running macOS 26.6.2, without a camera or microphone. We timed from Share until recording started, from Stop until the first moving frame, and from reopening in a new tab until playback. We alternated which app went first. The middle of three runs counts. Times varied by less than 13%. We used only free-plan features during Loom’s automatic trial.",
+    "We used both online services in Chrome 159 on a 16 GB M4 Mac running macOS 27.3 with 650 Mbps upload. We recorded the same tab without audio or camera. Loom gave us an automatic trial and we used only free-plan features. We timed Share through the countdown to recording, Stop through upload and processing to the first moving frame, and reopening in a new tab until playback. We alternated which app went first. After three rounds Loom scored 97.5 (A) and Clips 72.1 (C). We added two rounds because times varied. Loom’s stop times varied by 22.7%. For Clips the spread was 33.5% for starting, 17.0% for stopping and 72.0% for reopening (3.1 to 5.6 seconds). Leaving out one round at a time gives Clips 73.6 to 77.1, crossing the boundary between C and B. We used the middle time from all five rounds for each job.",
   gradeNotes: {
     Loom: recordingNote,
     "Agent-Native Clips":
       "The main table uses the separate video editing test against Cap.",
   },
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#both-services-online-december-27-2026",
+  images: [],
+  runs: [
+    {
+      app: "Loom",
+      tasks: [
+        {
+          task: "Start recording",
+          ms: [4925.395292, 4830.609, 4925.513458, 4929.358542, 4943.913417],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Stop and play the recording",
+          ms: [5928.437458, 4983.998583, 6273.629583, 5286.03725, 5687.383458],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Reopen the recording",
+          ms: [1752.145, 1769.49425, 1821.853041, 1816.472584, 1678.914709],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+    {
+      app: "Agent-Native Clips",
+      tasks: [
+        {
+          task: "Start recording",
+          ms: [4963.816458, 4460.878458, 4463.150542, 4471.926167, 5957.063917],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Stop and play the recording",
+          ms: [6776.729, 7418.494334, 7545.478458, 6367.028875, 6915.5185],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Reopen the recording",
+          ms: [4049.699458, 5637.668792, 3516.96075, 3568.804167, 3067.915667],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
+  ],
+};
+
+const localRecordingSummary =
+  "Clips started recording in 3.4 seconds and Loom in 5.0. After we stopped, the recording played in 2.1 seconds in Clips and 5.4 seconds in Loom.";
+
+export const localRecordingTrial: Trial = {
+  apart: true,
+  graded: true,
+  fullGroup: true,
+  platform: "mac",
+  scope:
+    "Local Clips against online Loom · Three rounds on one Mac · December 27, 2026",
+  summary: localRecordingSummary,
+  method:
+    "We recorded the same animated sample report in Chrome 159 on a 16 GB M4 Mac running macOS 26.6.2, without a camera or microphone. We timed from Share until recording started, from Stop until the first moving frame, and from reopening in a new tab until playback. We alternated which app went first. The middle of three runs counts. Times varied by less than 13%. We used only free-plan features during Loom’s automatic trial.",
+  gradeNotes: {
+    Loom: localRecordingNote,
+    "Agent-Native Clips":
+      "The main table uses the separate video editing test against Cap.",
+  },
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#local-clips-and-online-loom-december-27-2026",
   images: [],
   runs: [
     {

@@ -5,20 +5,33 @@ import { cleanup, renderHook, waitFor } from "@testing-library/react";
 import { act, createElement, type PropsWithChildren } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-const { callAction, callActionWithRetry, mutateSyncAction, useActionMutation } =
-  vi.hoisted(() => ({
-    callAction: vi.fn(),
-    callActionWithRetry: vi.fn(),
-    mutateSyncAction: vi.fn(),
-    useActionMutation: vi.fn(() => ({ mutateAsync: mutateSyncAction })),
-  }));
+const {
+  callAction,
+  callActionWithRetry,
+  currentActionQueryCacheBinding,
+  mutateSyncAction,
+  recordActionQueryBrowserPersist,
+  useActionMutation,
+  useActionQueryCanFetch,
+} = vi.hoisted(() => ({
+  callAction: vi.fn(),
+  callActionWithRetry: vi.fn(),
+  currentActionQueryCacheBinding: vi.fn<() => object | undefined>(
+    () => undefined,
+  ),
+  mutateSyncAction: vi.fn(),
+  recordActionQueryBrowserPersist: vi.fn(),
+  useActionMutation: vi.fn(() => ({ mutateAsync: mutateSyncAction })),
+  useActionQueryCanFetch: vi.fn(() => true),
+}));
 
 vi.mock("@agent-native/core/client/hooks", () => ({
   callAction,
   callActionWithRetry,
-  currentActionQueryCacheBinding: () => undefined,
-  recordActionQueryBrowserPersist: () => {},
+  currentActionQueryCacheBinding,
+  recordActionQueryBrowserPersist,
   useActionMutation,
+  useActionQueryCanFetch,
 }));
 
 import type {
@@ -31,6 +44,8 @@ import {
   invalidateInboxThreads,
   inboxSyncRefetchInterval,
   inboxSyncQueryKey,
+  INBOX_THREADS_QUERY_KEY,
+  moveDefaultInboxTabQuery,
   refreshInboxNow,
   useInboxSyncPoller,
   useInboxThreads,
@@ -193,8 +208,11 @@ afterEach(() => {
   cleanup();
   callAction.mockReset();
   callActionWithRetry.mockReset();
+  currentActionQueryCacheBinding.mockReset().mockReturnValue(undefined);
   mutateSyncAction.mockReset();
+  recordActionQueryBrowserPersist.mockReset();
   useActionMutation.mockClear();
+  useActionQueryCanFetch.mockReset().mockReturnValue(true);
 });
 
 function thread(id: string, threadId: string): InboxThreadItem {
@@ -773,5 +791,113 @@ describe("useInboxSyncPoller account discovery", () => {
     hook.unmount();
     queryClient.clear();
     clock.mockRestore();
+  });
+});
+
+describe("useInboxThreads first-load cache binding and non-blocking rows", () => {
+  it("waits for the query-cache binding, persists both default and resolved tab keys, and avoids a duplicate fetch on tab normalization", async () => {
+    const binding = { user: "owner@example.com" };
+    let bindingReady = false;
+    useActionQueryCanFetch.mockImplementation(() => bindingReady);
+    currentActionQueryCacheBinding.mockImplementation(() =>
+      bindingReady ? binding : undefined,
+    );
+    const fakeResponse = new Response("{}", {
+      headers: { "X-Agent-Native-Browser-Persist": "allow" },
+    });
+    callActionWithRetry.mockImplementation(async (_name, _params, opts) => {
+      opts?.onResponse?.(fakeResponse);
+      return { ...response(), tabPreviews: {} };
+    });
+
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const wrapper = ({ children }: PropsWithChildren) =>
+      createElement(QueryClientProvider, { client: queryClient }, children);
+    const initialInput: ListInboxThreadsInput = {
+      tab: undefined,
+      limit: 50,
+      offset: 0,
+      includePreviews: false,
+    };
+    const hook = renderHook(
+      ({ input }: { input: ListInboxThreadsInput }) => useInboxThreads(input),
+      { initialProps: { input: initialInput }, wrapper },
+    );
+
+    expect(callActionWithRetry).not.toHaveBeenCalled();
+
+    bindingReady = true;
+    act(() => hook.rerender({ input: initialInput }));
+
+    await waitFor(() =>
+      expect(hook.result.current.data?.items[0]?.id).toBe("important-message"),
+    );
+    expect(callActionWithRetry).toHaveBeenCalledTimes(1);
+    expect(recordActionQueryBrowserPersist).toHaveBeenCalledWith(
+      expect.objectContaining({
+        queryKey: ["action", "list-inbox-threads", initialInput],
+      }),
+      fakeResponse,
+      binding,
+    );
+    // Before redirect, only the single default key is cached.
+    expect(
+      queryClient.getQueriesData({ queryKey: INBOX_THREADS_QUERY_KEY }),
+    ).toHaveLength(1);
+
+    const resolvedInput: ListInboxThreadsInput = {
+      ...initialInput,
+      tab: "important",
+    };
+    act(() => {
+      moveDefaultInboxTabQuery(queryClient, initialInput, "important");
+      hook.rerender({ input: resolvedInput });
+    });
+    expect(recordActionQueryBrowserPersist).toHaveBeenCalledWith(
+      expect.objectContaining({
+        queryKey: ["action", "list-inbox-threads", resolvedInput],
+      }),
+      fakeResponse,
+      binding,
+    );
+    expect(hook.result.current.data?.items[0]?.id).toBe("important-message");
+    expect(callActionWithRetry).toHaveBeenCalledTimes(1);
+    expect(
+      queryClient.getQueriesData({ queryKey: INBOX_THREADS_QUERY_KEY }),
+    ).toHaveLength(1);
+
+    hook.unmount();
+    queryClient.clear();
+  });
+
+  it("returns first-page rows immediately while background sync-inbox is still pending", async () => {
+    callActionWithRetry.mockResolvedValue({ ...response(), tabPreviews: {} });
+    mutateSyncAction.mockImplementation(() => new Promise(() => {}));
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    });
+    const wrapper = ({ children }: PropsWithChildren) =>
+      createElement(QueryClientProvider, { client: queryClient }, children);
+    const input: ListInboxThreadsInput = {
+      tab: "important",
+      limit: 50,
+      offset: 0,
+      includePreviews: false,
+    };
+    const syncHook = renderHook(() => useInboxSyncPoller(), { wrapper });
+    const listHook = renderHook(() => useInboxThreads(input), { wrapper });
+
+    await waitFor(() =>
+      expect(listHook.result.current.data?.items[0]?.id).toBe(
+        "important-message",
+      ),
+    );
+    expect(syncHook.result.current.data).toBeUndefined();
+
+    syncHook.unmount();
+    listHook.unmount();
+    queryClient.clear();
   });
 });

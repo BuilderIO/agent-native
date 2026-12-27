@@ -409,24 +409,24 @@
       "t": "沒有列出 TablePlus 匯入"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "此處未檢查"
+      "h": "59c11a68e9ea",
+      "t": "未列出 TablePlus 查詢匯入"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "重新設定連線，或從 CSV 匯入詳細資料。"
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "此處未檢查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 匯入"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "此處未檢查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 匯入"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "我們沒有確認 DbGate 是否能匯入其中任何一項，因此**請預留時間重新設定**。"
+      "h": "38e6860a2de8",
+      "t": "DbGate 未列出 TablePlus 匯入，因此請**預留時間重新設定兩者**。"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

@@ -845,8 +845,8 @@
       "t": "2026年12月22日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 0.20.0、LibreOffice 26.8.3。ワークブックは120,000行で、数式は約600,000個です。スクリプトを使ってMacアプリでの操作をすべて実行しました。各アプリに操作が届くまでの時間は計測時間から除いています。最速のアプリとの差が0.1秒以内であれば、満点とします。このわずかな差を許容するルールは、今回の計測後に決めました。このルールがなければ、ExcelはD、LibreOffice CalcはCになります。GridCraftはDのままです。各操作の前後に最前面のアプリを確認し、操作の途中では確認していません。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "5fc4ee17e9d7",
-      "t": "GridCraft for Mac の時間を計測しました。Get からインストールするのは Web 版で、こちらは計測していません。"
+      "h": "c9865b807970",
+      "t": "GridCraft for Mac の時間を計測しました。Get からインストールされるのはウェブ版で、Google Sheets とは別に計測しました。"
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",
@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "Google Sheets のガイドを読む"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "GenOffice Sheets と Excel の計測はできませんでした。12月22日には、当社のワークブックを再計算できず、並べ替えも PivotTable の更新も拒否したためです。[別の Linux テスト](#performance) では、より軽い3つの作業で LibreOffice Calc に対して B を獲得しました。"
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価対象外"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets の無料版は Excel ファイルを開いたり保存したりできないため、Excel と同じ作業はできません。"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "2026年12月26日、1台の Linux コンピューターで3回実施"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "各アプリの起動とワークブックを開く時間も計測しましたが、各アプリが独自のウィンドウサイズで開くため、評価には含まれません。他の5つの作業では、すべてのウィンドウを同じサイズにしました。12月23日までは、開く時間も含まれていました。これを外すと Excel のスコアは63.9から58.4に、GridCraft は34.3から29.0に、LibreOffice Calc は75.7から77.0に変わりました。文字評価は変わりませんでした。"
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Mac では、ワークブックと CSV を開くこと、120,000行での貼り付けと保存について、GenOffice Sheets と GridCraft を比較しました。"
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "Linux の Chrome で、25,000行の貼り付け、フィル、再計算を GridCraft と比較して計測しました。Excel ファイルは使いませんでした。タイマーは最大で0.35秒遅れて止まる可能性があり、その差で評価が変わるほどでした。"
     }
   }
 }

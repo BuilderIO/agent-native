@@ -193,20 +193,20 @@
       "t": "Todas as 12 páginas mantiveram nossas edições, mas o Notion mostrou ##, > e | no lugar de subtítulos, citações e tabelas."
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
-      "h": "53e01425f846",
-      "t": "Importação na nuvem documentada"
+      "h": "c24028fb4c66",
+      "t": "Pela nuvem do AppFlowy"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
       "h": "8d160d1e0668",
       "t": "Você pode importar um espaço de trabalho inteiro pela nuvem do AppFlowy. Não testamos essa opção."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "Minhas datas e imagens serão mantidas?"
+      "h": "80932961c129",
+      "t": "O AppFlowy vai manter minhas datas e imagens quando eu importar notas?"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**Datas de CSV importadas recuaram um dia no fuso US Pacific**, e exportar a tabela novamente não as corrigiu.\n\n**Imagens armazenadas ao lado de páginas Markdown não carregaram sem caminhos completos de arquivo** nos nossos arquivos."
+      "h": "5bbd36bb367c",
+      "t": "Com nosso computador no horário do Pacífico dos EUA, **as datas no CSV importado voltaram um dia.** Exportar a tabela de novo manteve as datas erradas.\n\nO AppFlowy mostrou “Carregando imagem…” no lugar de uma imagem armazenada ao lado de uma página Markdown. Nossas imagens precisavam de caminhos de arquivo completos para carregar."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "AppFlowy com uma página importada que mostra “Loading image…” no lugar de uma gravura"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "Você consegue exportar seu trabalho do AppFlowy?"
+      "h": "42f184a0c414",
+      "t": "O que muda quando eu levo as páginas de volta para o Notion?"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**Sim, mas espere reformar páginas no Notion.** Edições podem voltar em arquivos ZIP de Markdown exportado (todas as 12 nossas voltaram), embora o Notion possa mostrar marcas brutas como ## em vez de subtítulos.\n\nNão experimentamos importar os arquivos descompactados separadamente. Para uma cópia para leitura, salve uma página como PDF ou HTML e uma tabela como PDF ou CSV.\n\nExportações Markdown colocam imagens em uma pasta companheira. O mod Export Markdown salva um workspace como pastas aninhadas, mas ignora anexos, conversas e bancos de dados."
+      "h": "e65699befebf",
+      "t": "**Todas as 12 páginas mantiveram nossas edições, mas nenhuma manteve a formatação.** Quando importamos os arquivos ZIP Markdown no Notion, alguns subtítulos apareceram como texto simples com ## na frente.\n\nNão tentamos importar os arquivos descompactados separadamente. Para uma cópia para leitura, salve uma página como PDF ou HTML e uma tabela como PDF ou CSV.\n\nExportações Markdown colocam as imagens em uma pasta companheira. O mod Export Markdown salva um workspace como pastas aninhadas, mas pula anexos, conversas e bancos de dados."
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",

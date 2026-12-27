@@ -89,12 +89,12 @@
       "t": "**競合した編集の整理には手間がかかります。** 同期前に2台のデバイスで同じメモを変更すると、手作業で整理が必要なコピーが2つできることがあります。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "Mac 上の Syncthing 2.2.0 で、Harbor notes というサンプルフォルダが表示され、開くと詳細が表示されたあと、Syncthing から削除されます。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac での Syncthing 2.2.0 です。Studio Archive フォルダーのカードが展開して詳細を表示し、その後折りたたまれて元に戻ります。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "Mac 上の Syncthing 2.2.0 で、Harbor notes というサンプルフォルダが表示され、開くと詳細が表示されたあと、Syncthing から削除されます。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac での Syncthing 2.2.0 です。Studio Archive フォルダーのカードが展開して詳細を表示し、その後折りたたまれて元に戻ります。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",
@@ -241,8 +241,8 @@
       "t": "ノートパソコンがスリープ中でも同期できますか？"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**2台のパソコンは、同時にオンラインである必要があります。** ノートパソコンがスリープ中にデスクトップで写真を編集した場合、ノートパソコンが写真を受け取れるまでデスクトップの電源を入れたままにします。"
+      "h": "a9cfccb01743",
+      "t": "**直接転送するには、両方のコンピューターが同時にオンラインである必要があります。** ノートパソコンがスリープしている間にデスクトップで写真を編集したら、ノートパソコンが写真を受け取れるまでデスクトップを起動したままにしてください。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +317,16 @@
       "t": "一方のコピーから変更が送られないようにできますか？"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**はい。受信専用フォルダなら、他のパソコンからの更新を受け取りながら、ローカルの編集内容が広がるのを防げます。** 一方のコピーに追加した下書きは、11秒後ももう一方に反映されていませんでした。"
+      "h": "3fcd7c02434e",
+      "t": "受信専用フォルダーは、他のコンピューターからの更新を受け付けますが、編集内容はローカルに留めます。同じ Mac で動作する2つのコピーのうち1つに下書きを追加しました。11 秒後、もう一方のコピーにはまだその下書きがありませんでした。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "受信のみモードの Earth from Above。ローカルで追加した項目が1つあり、もう一方のデバイスとして Studio Mac が表示されている"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "そのコピーにファイルを追加することはできます。Syncthing はそれを他のデバイスに送信せず、ローカルでの追加として扱います。"
+      "h": "05aa4d718b6f",
+      "t": "Syncthing はその下書きをローカルの追加としてマークしました。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",

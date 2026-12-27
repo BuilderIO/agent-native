@@ -94,8 +94,8 @@ export const posthog: AppGuide = {
     {
       kind: "images",
       id: "funnels",
-      heading: "Can PostHog show me where people give up?",
-      body: "**Yes, and you can go from the drop-off to a recording of what happened.** PostHog links a funnel, such as product view to cart to checkout, to session recordings of the people who left. In PostHog's own homepage-to-signup chart (sample data), 403 people viewed the homepage, 42 reached the signup page and 21 signed up, so the biggest drop is visible before anyone opens a recording.\n\nThat saves an engineer from guessing which page to look at.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday.",
+      heading: "Where do people drop out of signup?",
+      body: "**The biggest drop in PostHog’s sample funnel comes before the signup form.** Of 403 homepage visitors, 42 reached the signup page and 21 signed up.\n\nFrom that first drop, you can open recordings of visits that ended before signup and see what people clicked on the homepage.\n\n**Don’t expect your numbers to match Amplitude’s at first.** PostHog ignores steps completed after the chart’s end date, so a Friday signup that converts on Saturday drops out of a chart ending Friday.",
       images: [
         {
           label: "PostHog",
@@ -151,8 +151,8 @@ export const posthog: AppGuide = {
     {
       kind: "images",
       id: "session-replay",
-      heading: "Can PostHog show me what went wrong?",
-      body: "**Yes, and PostHog plays the visit back with its clicks marked on the timeline.** The recordings list sits beside the playback, and the orange timeline shows where clicks happened, so you can jump to a moment instead of watching the whole visit.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nThe picture shows PostHog's own session replay screen, running locally on made-up demo data: a file-manager visit at 00:04 of 00:11, with the cursor on a file it opened. It illustrates the screen, not a real customer.",
+      heading: "Can I jump to the click that went wrong?",
+      body: "**PostHog marks clicks on the orange timeline.** Select a recording from the list beside the player and jump straight to a click.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nWe ran PostHog locally with sample data. Four seconds into this eleven-second visit, the pointer is on the file the visitor opened.",
       images: [
         {
           label: "PostHog",

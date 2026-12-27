@@ -189,12 +189,12 @@
       "t": "输入或粘贴列表，然后从菜单中选择一种布局。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "我们的文件无法打开"
+      "h": "a1e073465097",
+      "t": "我们的 DOT 文件导入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle 只支持 DOT 语言的一部分。我们试过的一个没有 Omni 账户的 DOT 文件打不开，而且我们说不清原因。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签；此前在没有 Omni 账户的情况下尝试时，有一个文件无法打开。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Graphviz Online 左侧是航空路线列表，右侧是根据同一列表绘制的城市环形图"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Graphviz Online 中的同一组城市布局成松散的网络，相连的城市彼此靠近"
+      "h": "06f42e70904f",
+      "t": "在 Graphviz Online 里平移查看航空路线网络，路线列表仍保持在视野内"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "你可以在 Engine 菜单中切换布局，而无需编辑 DOT 列表。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**如果您需要查看连接关系，请避开 Patchwork。**它显示了城市，却漏掉了所有路线。"
+      "h": "5882e73761d2",
+      "t": "**Patchwork 保留了全部 18 座城市，却丢掉了全部 51 条路线。**我们试的其他七种布局都显示了每条连线。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "。"
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online 能画出清晰的流程图吗？"
+      "h": "b11317fa6a98",
+      "t": "如果流程图的箭头压到了标签怎么办？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**线条可能穿过标题，或绕很长的远路。** 在手动编辑器里亲手摆放方框，团队之间交接流程图时能更清楚。"
+      "h": "9cd9450e4f4b",
+      "t": "**你没法把箭头拖开。**Graphviz Online 会替你布线，有时会穿过标题，或者在团队之间绕一大圈长路。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -543,14 +543,6 @@
     "orig:omnigraffle:ch[2].fit": {
       "h": "6f24b2e49e8a",
       "t": "适合制作线框图和应用设计的用户"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 根据文本布局图表，而可视化编辑器通过摆放图形来制作图表，因此修改标签的操作有所不同。"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
     },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",

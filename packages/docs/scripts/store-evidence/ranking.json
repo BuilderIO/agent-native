@@ -90,6 +90,12 @@
     }
   ],
   "speedGrades": [
+    "google-calendar",
+    "cursor",
+    "powerpoint",
+    "google-docs",
+    "conductor",
+    "manus",
     "gmail",
     "loom",
     "chatgpt",

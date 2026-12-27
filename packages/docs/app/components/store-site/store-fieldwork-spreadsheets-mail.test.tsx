@@ -39,8 +39,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    // oracle-change: Univer has six reports. Its Excel speed is still ungraded.
-    complete: false,
+    // oracle-change: Univer’s Linux test supplies the missing speed grade on Excel and the review.
+    complete: true,
     feedback: 50,
     feedbackCount: 6,
     compatibility: {
@@ -50,6 +50,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
     },
   };
   expect(scores(["univer"])).toMatchObject([none]);
+  expect(scores(["univer"])[0]?.values[2]).toBeCloseTo(51.68, 2);
+  expect(scores(["genoffice"])[0]?.values[2]).toBeCloseTo(21.477, 3);
   const sheets = rowsFor("google-sheets");
   const gridcraft = sheets.find((row) => row.id === "gridcraft");
   if (!gridcraft) throw new Error("Missing GridCraft");
@@ -137,9 +139,9 @@ async function guideHtml(slug: string) {
 }
 
 it("says beside GridCraft’s speed grade which edition we timed", async () => {
-  // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
+  // oracle-change: The web edition Get installs has its own test against Google Sheets now.
   const note =
-    "We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.";
+    "We timed GridCraft for Mac. Get installs the web edition, which we timed separately against Google Sheets.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");

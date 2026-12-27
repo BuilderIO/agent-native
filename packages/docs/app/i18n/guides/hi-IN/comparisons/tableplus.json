@@ -409,24 +409,24 @@
       "t": "कोई TablePlus आयात सूचीबद्ध नहीं"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "यहाँ जाँचा नहीं गया"
+      "h": "59c11a68e9ea",
+      "t": "TablePlus क्वेरी इम्पोर्ट सूचीबद्ध नहीं"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "कनेक्शन फिर से सेट करें, या CSV से विवरण आयात करें।"
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "यहाँ जाँचा नहीं गया"
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus इम्पोर्ट सूचीबद्ध नहीं"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "यहाँ जाँचा नहीं गया"
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus इम्पोर्ट सूचीबद्ध नहीं"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "हमने यह नहीं जाँचा कि DbGate इनमें से किसी को ला सकता है या नहीं, इसलिए **उन्हें फिर से सेट अप करने के लिए समय रखें**।"
+      "h": "38e6860a2de8",
+      "t": "DbGate में TablePlus इम्पोर्ट सूचीबद्ध नहीं है, इसलिए **दोनों को दोबारा सेट करने का समय रखें**।"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

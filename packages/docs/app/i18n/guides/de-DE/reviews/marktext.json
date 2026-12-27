@@ -177,8 +177,8 @@
       "t": "Ihr Typora-Design bleibt zurück. Wählen Sie stattdessen ein MarkText-Design."
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "Kann MarkText Tabellen ohne die Zeichen bearbeiten?"
+      "h": "436d7c29a170",
+      "t": "Kann ich eine Tabelle bearbeiten, ohne Markdown zu tippen?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "Der Wunsch nach Seitenzahlen"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "Sind meine Dateien in MarkText sicher?"
+      "h": "a9fde1774948",
+      "t": "Kann ich nicht gespeicherte Bearbeitungen verlieren, wenn ich MarkText schließe?"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",
@@ -451,14 +451,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
-    },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora war bei diesem Test nicht dabei. Wir haben MarkText und Zettlr unter Linux in jeweils drei Durchgängen gemessen, und MarkText exportierte HTML und PDF deutlich schneller."
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",

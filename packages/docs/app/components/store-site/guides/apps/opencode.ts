@@ -91,10 +91,10 @@ export const opencode: AppGuide = {
           images: [
             {
               label: "OpenCode",
-              src: "/store-preview/guides/claude-code/opencode-model-picker-crop.webp",
+              src: "/store-preview/guides/claude-code/opencode-model-picker-crop2.webp",
               alt: "OpenCode’s model picker open, listing local Ollama models beside hosted OpenCode Free models",
-              width: 570,
-              height: 460,
+              width: 488,
+              height: 370,
             },
           ],
         },
@@ -135,22 +135,17 @@ export const opencode: AppGuide = {
           text: "One developer’s experience with a local model",
           href: "https://news.ycombinator.com/item?id=50786377",
         },
-        ", ",
-        {
-          text: "OpenCode’s own picture",
-          href: "https://opencode.ai/",
-        },
         ".",
       ],
     },
     {
       kind: "story",
       id: "several",
-      heading: "Can OpenCode work on several jobs at once?",
+      heading: "How do I keep track of several coding jobs at once?",
       blocks: [
         {
           text: [
-            "**Yes, but Claude Code can do it too, so it isn’t a reason to switch.** OpenCode’s desktop app lists jobs down the side or gives each one a tab. Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
+            "**OpenCode’s desktop app gives each job a sidebar entry or its own tab.** Claude Code’s terminal view groups them by which ones need an answer, which helps when several finish at once.",
           ],
         },
         {
@@ -215,7 +210,7 @@ export const opencode: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and the two desktop apps are alike here.** Both makers say their apps show changed files beside the chat, let you comment on a line for the agent to fix, and include a browser.",
+            "**You can comment on the exact line you want the agent to fix.** Both makers say their desktop apps show changed files beside the chat and include a browser.",
           ],
         },
         {
@@ -300,7 +295,11 @@ export const opencode: AppGuide = {
         {
           app: "Project files, CLAUDE.md & .claude skills",
           cells: [
-            { status: "unknown", text: "Documented, untested" },
+            {
+              status: "partial",
+              text: "Read when there’s no AGENTS.md",
+              source: "https://opencode.ai/docs/rules/",
+            },
             "**OpenCode says it reads CLAUDE.md** unless AGENTS.md is in the same folder, and can find skills in your .claude folder.",
           ],
         },

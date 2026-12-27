@@ -1760,11 +1760,11 @@ it("gives the same reason for a missing Overall in its panel as under the table"
 it.each([
   [
     "cursor",
-    "zed",
+    "code-server",
     "vs-code",
-    "B",
-    // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
+    "D",
+    // oracle-change: Only VS Code (OSS) still uses the December 24 test.
+    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
   ],
   [
     "google-sheets",
@@ -1772,7 +1772,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.",
+    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. We timed GridCraft for Mac. Get installs the web edition, which we timed separately against Google Sheets.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1785,7 +1785,11 @@ it.each([
     const score = page.rows.find((item) => item.id === id);
     const original = guideScores(tested).rows.find((item) => item.id === id);
     assert(score && original && score.performance !== null);
-    expect(page.originalScores.performance).toBeNull();
+    // oracle-change: Cursor joined the three-editor trial on December 27.
+    // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
+    expect(page.originalScores.performance?.toFixed(2)).toBe(
+      slug === "cursor" ? "15.22" : "71.12",
+    );
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -1891,15 +1895,16 @@ it("shows localized grade labels with the original first", async () => {
   expect(rows[0]?.textContent).not.toContain(products[1]?.name ?? "");
 });
 
+// oracle-change: Loom now has a Customization answer, so the gap uses a name with none.
 it("says Unverified, without a grade or a link, when we have no Customization answer", async () => {
-  expect(options.Loom).toBeUndefined();
+  expect(options["DeskDive"]).toBeUndefined();
   for (const [locale, label] of [
     ["en-US", "Unverified"],
     ["fr-FR", "Non vérifié"],
   ] as const) {
     const view = render(
       <GradeTable
-        products={["Loom", "Cap"].map((name) =>
+        products={["DeskDive", "Cap"].map((name) =>
           originalGrades(name, name, "", undefined, "reports"),
         )}
       />,
@@ -1911,9 +1916,9 @@ it("says Unverified, without a grade or a link, when we have no Customization an
         .getByRole("rowheader", { name })
         .closest("tr")
         ?.querySelector("td:last-child");
-    expect(last("Loom")?.textContent).toBe(label);
-    expect(last("Loom")?.querySelector("a")).toBeNull();
-    expect(last("Loom")?.innerHTML).not.toMatch(/emerald|amber|rose/);
+    expect(last("DeskDive")?.textContent).toBe(label);
+    expect(last("DeskDive")?.querySelector("a")).toBeNull();
+    expect(last("DeskDive")?.innerHTML).not.toMatch(/emerald|amber|rose/);
     expect(last("Cap")?.textContent).not.toBe(label);
     view.unmount();
   }
@@ -1949,6 +1954,11 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: The OSS edition retains its separate December 24 test.
+    "vs-code":
+      "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
+    "ableton-live":
+      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
     // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
     "dbdiagram-io":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with ChartDB.",
@@ -1956,12 +1966,15 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
+    // oracle-change: The Figma viewing result is distinct from the three editing grades.
+    figma:
+      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
     chatgpt:
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
-    loom: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in both tests; its grade comes from the one with Cap.",
+    loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Cap.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":
@@ -1970,13 +1983,19 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
-      "The table uses the Acrobat test. We show ONLYOFFICE’s speed grade only in the separate test against PdfCraft.",
+      "ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     excel:
-      "The table compares apps on a Mac. GenOffice Sheets and LibreOffice Calc also have separate Linux grades under Performance. Calc’s grade here comes from the Mac test.",
-    // oracle-change: Univer was graded against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Excel (Mac) grades, so the note names both Mac tests and the Linux one.
+      "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
+    // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
+    // oracle-change: Sibelius First now has a separate Mac test.
+    sibelius:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
+    // oracle-change: Vikunja now uses the network trial against Todoist.
+    todoist:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     "google-sheets":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
     indesign:
@@ -1984,13 +2003,17 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     autocad:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. LibreCAD and QCAD Community were tested on Linux, AutoCAD and CADCraft on a Mac. CADCraft ran in both, and its grade comes from the Mac.",
     // oracle-change: Lucidchart has no note. Graphviz Online and Mermaid Live Editor show their grades only under Performance.
+    // oracle-change: PowerPoint and Google Slides are now graded in separate tests.
+    powerpoint:
+      "PowerPoint’s grade comes from timing it against DeckCraft’s Mac app. We graded Google Slides separately, against DeckCraft’s web edition on a 465-slide deck. The two grades can’t be compared directly.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Firefox was tested on Linux, Google Chrome, Brave and Zen on a Mac. Brave and Zen ran in both, and their grades come from the Mac.",
     datagrip:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
+    // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     photoshop:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. GIMP was tested on Linux, Compositor and PhotoCraft on a Mac. PhotoCraft ran in both, and its grade comes from the Mac.",
+      "Photoshop’s speed grade comes from a separate Mac test, where GIMP and PhotoCraft each got a C. GIMP’s grade here comes from a Linux test, and PhotoCraft’s from the Mac test against Compositor.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {
@@ -2035,6 +2058,15 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Super Productivity keeps its December 26 grade.
+    "super-productivity":
+      "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: Both editors have a grade from separate Zettlr trials.
+    marktext:
+      "MarkText and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
+    "code-server":
+      "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",
     hyperframes:
       "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
@@ -2163,4 +2195,17 @@ it("never says a graded app has no speed grade on any comparison or review panel
     expect(panel?.text).toContain("separate test");
     expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
   }
+});
+
+it("counts the ten native CapCut projects for Concat alone", () => {
+  const guide = alternatives.find((g) => g.slug === "capcut");
+  assert(guide);
+  const row = guideScores(guide).rows.find((r) => r.app === "Concat");
+  assert(row);
+  const scored = guideScore(row);
+  expect(scored.compatibility).toMatchObject({ passed: 7, total: 10 });
+  expect(appValues(scored).cells[1]?.value).toBe(70);
+  expect(letterGrade(70)).toBe("C");
+  expect(scored.counted).toContain("Compatibility");
+  expect(fileGrade("capcut", "Shotcut")?.total).toBe(2);
 });

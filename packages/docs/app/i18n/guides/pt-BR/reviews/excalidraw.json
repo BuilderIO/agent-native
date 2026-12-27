@@ -169,16 +169,16 @@
       "t": "A versão gratuita dá conta de uma reunião de equipe?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**O Excalidraw é mais fácil para fazer um esboço rápido com convidados.** Eles podem entrar pelo link e desenhar sem uma conta."
+      "h": "981a4fd6258e",
+      "t": "**Convidados podem entrar por link e desenhar sem uma conta.** Segundo o Excalidraw, as sessões compartilhadas são criptografadas de ponta a ponta."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "Não verificamos se os convidados podem voltar mais tarde para editar o mesmo desenho. O Miro oferece edição por visitantes a partir do Starter, e as ferramentas pagas para workshops poupam você de controlar o tempo e contar votos manualmente."
+      "h": "f626bba9dd3f",
+      "t": "O Miro oferece edição de visitantes a partir do Starter. Suas ferramentas pagas de workshop permitem executar um temporizador e coletar votos."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "O Excalidraw informa que as sessões compartilhadas são criptografadas de ponta a ponta. Não testamos uma sessão compartilhada."
+      "h": "a281768e64d7",
+      "t": "Não testamos uma sessão ao vivo nem verificamos se os convidados podem voltar mais tarde para continuar editando."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +189,16 @@
       "t": "Dá para transformar um plano escrito em um diagrama editável?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**Sim, no caso de um fluxograma Mermaid simples.** Neste plano de evento, você pode mover e renomear a etapa de reservar o salão sem redesenhar as setas."
+      "h": "9a26943baec5",
+      "t": "**O Excalidraw transforma um fluxograma Mermaid simples em formas editáveis.** Quando movemos a caixa “Solicitar acesso”, a seta “Não” a acompanha."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "Para uma apresentação, você pode finalizar o diagrama na tela. Para um diagrama que fica em um documento, mantenha o texto Mermaid como cópia principal."
+      "h": "9f55d946fd0e",
+      "t": "Para uma apresentação, você pode terminar o diagrama na tela. Se a sua equipe mantém o diagrama em um documento, edite antes o texto Mermaid lá."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "Se você mudar o plano, atualize esse texto e converta-o novamente, porque edições no canvas não voltam para a fonte Mermaid (alterar um rótulo na biblioteca de conversão do Excalidraw deixou o nosso inalterado)."
+      "h": "3121853408aa",
+      "t": "Edições na tela não atualizam a fonte Mermaid. Quando mudamos um rótulo na biblioteca de conversão do Excalidraw, o texto original permaneceu o mesmo."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +225,8 @@
       "t": "**Um esboço convida a dar feedback sobre um design inacabado.** Uma pessoa que usa o Excalidraw diz que o visual “deixa claro que os designs são rascunhos, não plantas”."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "Para uma entrega final, você pode endireitar as linhas e escolher uma fonte simples. Não é possível colocar uma palavra em negrito dentro de um rótulo, então coloque o prazo em uma caixa própria se quiser destacá-lo."
+      "h": "a63f1aed9e9d",
+      "t": "Aqui, a primeira pergunta para um cliente é quem deve cuidar de uma interrupção. Para uma entrega final, você pode endireitar as linhas e escolher uma fonte simples. Não é possível deixar uma palavra em negrito dentro de um rótulo, então dê a um prazo a própria caixa se ele precisar se destacar."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +241,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "É fácil reorganizar um fluxograma?"
+      "h": "d1d0ead5cbb1",
+      "t": "As setas continuam conectadas quando você move uma etapa?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**Mova uma etapa em um fluxograma sem reconectar as setas.** O Miro é mais adequado se a equipe também precisa acompanhar no quadro as tarefas que surgirem."
+      "h": "2ce3f5429059",
+      "t": "Mova a caixa Triage para cima e **as duas setas a acompanham.** Os links para File report e Ship fix permanecem intactos. O Miro é uma escolha melhor se a equipe também precisa acompanhar as tarefas resultantes no quadro."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -551,6 +551,14 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Um fluxograma de triagem de bugs em três etapas no Excalidraw depois de arrastar a caixa Triage para cima, com as setas de File report e para Ship fix ainda conectadas"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "Um chamado de suporte vai para o engenheiro de plantão durante uma interrupção e para a fila de suporte nos demais casos. Os dois caminhos terminam com uma resposta ao cliente."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "quem responde a um chamado de suporte durante uma interrupção"
     }
   }
 }

@@ -436,14 +436,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "6390bc643520",
-      "t": "我們沒有測量這些應用程式的速度。Superhuman 需要付費方案。"
-    },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
       "h": "bbe21f821464",
       "t": "尚無公開評論。"
@@ -563,6 +555,10 @@
     "alt:superhuman:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Thunderbird 片段：這是我們錄製的虛構 Orders 資料夾，沒有真實郵件。"
+    },
+    "cmp:superhuman:speed[Agent-Native Mail]": {
+      "h": "8577b4ba11c3",
+      "t": "在一台配有約 200 封對話的 M4 Mac 的 Chrome 中，我們針對 Gmail 計時了收件匣、搜尋和一封有 44 則訊息的討論串。Superhuman 不在此次測試中。"
     }
   }
 }

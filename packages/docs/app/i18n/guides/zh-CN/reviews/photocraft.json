@@ -89,12 +89,12 @@
       "t": "PhotoCraft 中隐藏了红色调整效果的 Bug Nebula"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -217,12 +217,12 @@
       "t": "查看全部 26 项结果"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "笔刷笔画平滑吗？"
+      "h": "1f60b98faff2",
+      "t": "用鼠标画出的曲线有多平滑？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**大号柔边笔刷画出的笔触很顺滑，但用小号硬笔刷快速画曲线时，转折会显得生硬。** 我们只用了鼠标。"
+      "h": "318bf1b437c8",
+      "t": "大号柔边画笔能画出平滑的笔触。**用小号硬边画笔快速画曲线时，线条会显得生硬有棱角。**我们全程只用了鼠标。"
     },
     "rev:photocraft:story:brush-strokes.credit[0]": {
       "h": "4dabf5d903d5",
@@ -261,8 +261,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "可以从照片中移除物体吗？"
+      "h": "99914add5936",
+      "t": "删除对象后，PhotoCraft 填充空白的效果有多好？"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -529,20 +529,20 @@
       "t": "适合绘图和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**在 Mac 上，Compositor 完成这三项任务都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，PhotoCraft 约 3.3 秒）。打开 604 MB 的 PSD 时差距较小（约 2.6 秒，PhotoCraft 约 3.1 秒），保存分层 PSD 时差距更小（约 3.9 秒，PhotoCraft 约 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必过分解读评级上的差距。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三层栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop 在三项任务中都最快**，这是在 Mac 上与 GIMP 和 PhotoCraft 进行测试得出的结果。在另一项使用更大文件的单独测试中，Compositor 导出一张 PNG 的时间约为 PhotoCraft 所用时间的一半。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "三个任务各测三轮，每轮使用一个 604 MB、三图层 PSD，报告中位耗时 · 2026 年 12 月 26 日"
+      "h": "1f70bee3c045",
+      "t": "两次 Mac 测试和一次 Linux 测试，每次包含三项任务 · 2026 年 12 月 26 日和 27 日"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上，将 Compositor 1.9.5（build 91）作为 Mac 应用运行，并在 Google Chrome 159.0.8154.113 中运行网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分别离线运行，没有交替测试。我们尚未计时 Compositor 2.1.1，也就是本页面部分功能检查所用的版本。经过练习后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB）进行了三轮正式测试，该文件包含三个不透明的 8 位栅格图层；每项任务取中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设为相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘结束，并点击中间图层确认编辑器有响应；其中也包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器将图像判定为已就绪时，打开对话框的淡淡残影还在消退。因此，它的打开时间可能最多短了约 53 ms，PhotoCraft 的评级也可能达到 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改结束，不包括输入路径和五秒稳定性检查。我们亲自检查了每张完成的图像，然后才查看计时结果，并验证了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没有完成 Photoshop 的计时，暂时无法纳入这次比较。"
+      "h": "379077ebf2a4",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示器）上运行了 Mac 应用 Compositor 1.9.5（build 91）以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用在同一台 Mac 上分不同会话离线运行，并未交替进行。我们尚未对本页面部分功能检查所使用的 Compositor 2.1.1 进行计时。练习之后，每款应用针对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB，包含三个不透明的 8 位栅格图层）各运行了三轮计入成绩的测试，每项任务取中间值。在每轮 PhotoCraft 测试前，我们都将文件夹窗口恢复到相同的初始状态。打开耗时从在选择器中确认文件开始，直到画布最后一次可见重绘，并点击中间图层以确认编辑器响应为止，其中包括 PhotoCraft 的内存确认提示。PhotoCraft 得分为 74.66，略低于 75 分的 B 档门槛。在 Compositor 中，当我们的计时器判定图片已就绪时，打开对话框的痕迹仍在淡淡消退。其打开时间可能最多偏短约 53 ms，届时 PhotoCraft 的评分可能会达到 B。PNG 导出和分层 PSD 保存从执行命令开始计时，直到文件最后一次变化为止，不含路径输入和五秒稳定性检查。在查看耗时数据前，我们亲自检查了每一张生成的图片，并逐像素核对了 PNG、PSD 预览图以及全部三个图层。这些都是简单的图像图层，因此该测试不能说明文本、蒙版或效果的可编辑性如何保留。我们在与 GIMP 和 PhotoCraft 的单独测试中对 Photoshop 进行了计时，结果见下文。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "我们在 Mac 上测试了一个三图层文件，为 PhotoCraft 测试的是网页版，为 Compositor 测试的是 Mac 应用。Photoshop 不在本次测试范围内。"
+      "h": "3c5549e0e04b",
+      "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。我们尚未对 Photoshop 与 Compositor 进行计时对比。这些文件只有简单的图像图层。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -708,14 +708,6 @@
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "我们目前还没有 Photoshop 打开大型 PSD、导出 PNG 以及保存分层 PSD 的可用耗时数据。其保存窗口未向我们的计时器提供文件保存位置，因此我们修改了计时器并仍在测试中。"
-    },
-    "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "hl:photocraft[0].text": {
       "h": "0e6a6dd56e5a",
       "t": "……我下载了 PhotoCraft……然后就再也没有回头。它免费、很熟悉，而且能做我需要的一切。"
@@ -741,12 +733,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "在 PhotoCraft 的网页版中，围绕同一只猫头鹰拖动 Object Selection 后，保留了眼睛和喙，但漏掉了两簇耳羽和身体；添加图层蒙版可以隐藏其余部分。"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "在 PhotoCraft 的网页版中，Object Selection 保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。图层蒙版可以隐藏其余部分，然后 Undo 可以恢复照片。"
+      "h": "e896984049a5",
+      "t": "在 PhotoCraft 网页版中，对象选择保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。加上图层蒙版后，选区之外的所有内容都会被隐藏。"
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",

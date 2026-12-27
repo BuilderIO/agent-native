@@ -261,12 +261,12 @@
       "t": "OpenPencil con la portada del álbum seleccionada junto a las pantallas de biblioteca y ajustes del reproductor de música Lumen"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. Seleccionar la insignia naranja de Embarque y pulsar el más junto a Relleno añade un relleno gris que cubre el naranja. Deshacer en el menú Editar devuelve el naranja."
+      "h": "48e74ea314de",
+      "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
+      "h": "212912dea7d4",
+      "t": "La tarjeta Summit Pass en OpenPencil. La insignia coral EARLY ACCESS se arrastra hacia la derecha y luego de vuelta a su posición inicial."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -477,8 +477,8 @@
       "t": "Sin guardado de archivo de Figma"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "Enlaces de pantalla, sin probar"
+      "h": "fced4aeeb424",
+      "t": "Los enlaces entre pantallas no funcionan"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -541,8 +541,8 @@
       "t": "El 26 de diciembre de 2026 ejecutamos FigCraft 0.20.0 y Agent-Native Design (a1d352b14d74) localmente en Chrome 159 y OpenPencil 0.18.0 como aplicación para Mac. Los tres se ejecutaron sin conexión en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Añadimos por separado el componente de navegador que Design necesita para exportar PNG. Los tiempos no incluyen cargar la aplicación web.\n\nEra un solo diseño con 9,704 capas y 36 imágenes. Los archivos pequeños pueden resultar mucho más parecidos. Usamos el intermedio de tres tiempos para cada tarea y permitimos una décima de segundo por tarea. Figma no formó parte de esta prueba.\n\nLa apertura fue desde entregar el archivo hasta que se pudieron ver los 70 objetos visibles. Incluimos la espera para Ajustar en Design, cerrar el informe de importación en FigCraft y ocultar los paneles en OpenPencil. Las imágenes de FigCraft aparecieron con hasta 0.84 segundos de diferencia durante la apertura. Contar el final más temprano posible dejó las tres notas sin cambios.\n\nPara copiar, eliminamos primero cinco objetos ocultos y desbloqueamos el resto. Cronometramos Cmd+D hasta que las copias estuvieron dibujadas y utilizables, y luego comprobamos los archivos guardados. Design movió la vista, dejando algunas copias fuera de pantalla. Cuando reabrimos el tablero al 2% de zoom, algunos objetos se veían en blanco hasta que seleccionamos los 140. En dos pruebas locales anteriores, Design compilación 7b3da0bac267 guardó solo 58 y 57 de 70 copias. La compilación nueva guardó las 70 siempre. Design ya había guardado las 70 copias cuando terminó de dibujarlas; guardar a mano después tardó otros 7.5 segundos en FigCraft y 14.2 en OpenPencil, incluidas nuestras elecciones en la ventana de guardado.\n\nPara exportar, añadimos la espera para la ventana de exportación y la espera para el PNG terminado. OpenPencil informó de cinco caras de fuente ausentes o sustituidas. FigCraft aproximó algunos estilos de línea y filtros y no dibujó dos pequeños brillos fuera del marco exportado."
     },
     "orig:figma:perf.limits": {
-      "h": "eef2ac39e4b0",
-      "t": "Probamos un diseño en un Mac. FigCraft y Agent-Native Design funcionaron localmente en Chrome, y OpenPencil como aplicación para Mac. No cronometramos Figma."
+      "h": "15537813d92d",
+      "t": "Probamos un diseño en un Mac. FigCraft y Agent-Native Design se ejecutaron localmente en Chrome, y OpenPencil se ejecutó como app de Mac. La prueba separada de Figma cubre solo la visualización."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -784,14 +784,6 @@
       "h": "a1854e1350e4",
       "t": "Pocos informes"
     },
-    "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Cronometramos FigCraft, OpenPencil y Agent-Native Design sin conexión a internet. Figma guarda sus archivos en línea, así que su tiempo incluiría sus servidores y tu conexión."
-    },
-    "gr:alternatives/figma:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "Texto seleccionado bajo el encabezado en el diseño de IT-Wallet en OpenPencil, que advierte de que cinco familias tipográficas no están disponibles o han sido sustituidas"
@@ -801,8 +793,8 @@
       "t": "Espaciado de diseño automático ajustado en una maqueta inventada de una tarjeta de ferry en FigCraft."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de ferry de fin de semana en OpenPencil. Seleccionar la insignia naranja de Embarque y pulsar el más junto a Relleno añade un relleno gris que cubre el naranja. Deshacer en el menú Editar devuelve el naranja."
+      "h": "48e74ea314de",
+      "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -813,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Una tarjeta inventada de ferri de fin de semana en OpenPencil. La insignia naranja Boarding y su etiqueta se arrastran a la derecha más allá del botón Book seats, y luego de vuelta a su lugar inicial."
+      "h": "212912dea7d4",
+      "t": "La tarjeta Summit Pass en OpenPencil. La insignia coral EARLY ACCESS se arrastra hacia la derecha y luego de vuelta a su posición inicial."
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",
@@ -827,6 +819,26 @@
     "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
+    },
+    "cmp:figma:add[0].scope": {
+      "h": "df4e1ff1bc75",
+      "t": "Solo visualización · Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:figma:add[0].summary": {
+      "h": "108ae2d22962",
+      "t": "FigCraft abrió el mismo diseño de 59 páginas en 1.92 segundos frente a los 4.80 de Figma. Figma se ejecutó sin sesión iniciada en su vista previa en línea de la Community, por lo que la apertura incluyó la espera de red. FigCraft se ejecutó en el propio Mac de prueba. Medimos solo la visualización."
+    },
+    "cmp:figma:add[0].method": {
+      "h": "e0b79434f549",
+      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Abrimos el USWDS Design Kit Beta con la caché del navegador desactivada. En FigCraft 0.20.0 soltamos el archivo local y descartamos el informe de importación. Cambiamos entre cuatro páginas correspondientes 20 veces y acercamos y alejamos la vista cinco veces en las mismas muestras de color. Contamos cada espera hasta que el lienzo se actualizó. Las aplicaciones ajustan las páginas de manera distinta. El cambio de página en FigCraft varió un 36% entre rondas. Conservamos las tres."
+    },
+    "cmp:figma:add[0].gn[Figma]": {
+      "h": "c3d079113b73",
+      "t": "Cronometramos la visualización del mismo archivo de 59 páginas en la vista previa en línea sin sesión iniciada de Figma y en FigCraft en el Mac de prueba. El tiempo de apertura de Figma incluye la red. No cronometramos la edición en Figma."
+    },
+    "cmp:figma:add[0].gn[FigCraft]": {
+      "h": "9d04688ddc8a",
+      "t": "FigCraft conserva su nota de la prueba de edición separada."
     }
   }
 }

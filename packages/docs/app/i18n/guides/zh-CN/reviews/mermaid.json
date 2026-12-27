@@ -221,20 +221,20 @@
       "t": "添加步骤时，无需手动移动后面的消息。您可以为步骤编号、添加备注，或用简短文字展示两种可能的结果。"
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Mermaid 能画出整齐的流程图吗？"
+      "h": "4299d7fd8b1b",
+      "t": "团队给流程图加一步时，会发生什么？"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**为每个团队设置单独泳道，就能清楚显示每个决策由谁接手。** 如果您需要自行摆放每个方框，Lucidchart 能提供更多控制。"
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid 会在你编辑文本时重新排布各个框。**在这份航班延误计划里，不同泳道展示运营、机组和乘客在每个决策点的遭遇。"
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Mermaid Live Editor 中的航班延误方案，左侧是文本，右侧分别为运营团队、机组人员和乘客设置了泳道"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "添加步骤后，Mermaid 会自动为它腾出空间。"
+      "h": "d41a706dd1fc",
+      "t": "如果你需要自己定位每个框，Lucidchart 给你更多控制。"
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

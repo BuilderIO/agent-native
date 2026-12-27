@@ -863,6 +863,14 @@
     "alt:google-chrome:app:firefox.slides[2].alt": {
       "h": "0110f1751c41",
       "t": "Firefox unter macOS, geöffnet auf der Apollo-11-Seite der NASA, mit dem Tab Apollo 11 und der Adressleiste nasa.gov über den Missionsfakten und einem Foto von Buzz Aldrin auf dem Mond, der der aufgestellten US-Flagge zugewandt steht"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
     }
   }
 }

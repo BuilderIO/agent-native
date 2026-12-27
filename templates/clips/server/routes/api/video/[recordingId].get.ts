@@ -271,8 +271,12 @@ export default defineEventHandler(async (event: H3Event) => {
     return refused.body;
   }
 
-  const session = await getSession(event).catch(() => null);
-  const orgCtx = await getOrgContext(event).catch(() => null);
+  const [session, orgCtx] = await Promise.all([
+    // coercion-ok: unreadable session falls back to anonymous/grant access check below
+    getSession(event).catch(() => null),
+    // coercion-ok: missing org context falls back to session orgId below
+    getOrgContext(event).catch(() => null),
+  ]);
   // A Content grant names the reader in place of the browser's own session.
   const granted = contentGrant.status === "granted";
   const orgId = granted
@@ -524,22 +528,43 @@ export default defineEventHandler(async (event: H3Event) => {
       const readBlob = () =>
         // coercion-ok: unchanged playback fallback; an unreadable blob is treated like a missing one and served from videoUrl below
         readAppState(`recording-blob-${recordingId}`).catch(() => null);
-      const blob = copy
-        ? null
+      const sourceUrl = rec.videoUrl ?? "";
+      const hasRemoteSourceUrl =
+        Boolean(sourceUrl) &&
+        !sourceUrl.startsWith("/") &&
+        !isRecursiveVideoRouteUrl(sourceUrl, recordingId);
+      const readPersistedMedia = () =>
+        getDb()
+          .select({
+            videoUrl: schema.recordings.videoUrl,
+            editsJson: schema.recordings.editsJson,
+            storageMode: schema.recordings.storageMode,
+          })
+          .from(schema.recordings)
+          .where(eq(schema.recordings.id, recordingId))
+          .limit(1)
+          .then(
+            (rows) => ({ ok: true as const, row: rows[0] }),
+            (error) => ({ ok: false as const, error }),
+          );
+      const blobPromise = copy
+        ? Promise.resolve(null)
         : download
-          ? await runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
+          ? runWithRequestContext<Awaited<ReturnType<typeof readBlob>>>(
               {
                 userEmail: download.recording.ownerEmail,
                 orgId: download.recording.organizationId,
               },
               readBlob,
             )
-          : await readBlob();
+          : readBlob();
+      const persistedMediaPromise =
+        !copy && hasRemoteSourceUrl ? readPersistedMedia() : null;
+      const blob = await blobPromise;
       const b64 = typeof blob?.data === "string" ? blob.data : null;
       const rangeHeader = getRequestHeader(event, "range");
 
       if (!b64) {
-        const sourceUrl = rec.videoUrl ?? "";
         if (!sourceUrl) {
           setResponseStatus(event, 404);
           return { error: "Blob not found" };
@@ -554,16 +579,12 @@ export default defineEventHandler(async (event: H3Event) => {
 
         let upstream: Response | { error: string; status: number };
         try {
-          const db = getDb();
-          const [persistedMedia] = await db
-            .select({
-              videoUrl: schema.recordings.videoUrl,
-              editsJson: schema.recordings.editsJson,
-              storageMode: schema.recordings.storageMode,
-            })
-            .from(schema.recordings)
-            .where(eq(schema.recordings.id, recordingId))
-            .limit(1);
+          const persistedMediaResult = await (persistedMediaPromise ??
+            readPersistedMedia());
+          if (!persistedMediaResult.ok) {
+            throw persistedMediaResult.error;
+          }
+          const persistedMedia = persistedMediaResult.row;
           const allowLegacyObjectKey = allowsLegacyS3ObjectForPersistedMedia({
             requestedUrl: sourceUrl,
             persistedUrl: persistedMedia?.videoUrl,

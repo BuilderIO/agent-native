@@ -285,6 +285,37 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
+  if (slug === "superhuman" && name === "Agent-Native Mail")
+    return {
+      source: "gmail",
+      replacesSourceNote: true,
+      note: "We timed the inbox, search and a 44-message thread against Gmail in Chrome on an M4 Mac with about 200 conversations. Superhuman wasn’t in this test.",
+    };
+  if (slug === "pixelmator" && name === "PhotoCraft")
+    return {
+      source: "photoshop",
+      replacesSourceNote: true,
+      note: "We timed opening, PNG export and PSD saving against Compositor on an M4 Mac with a 604 MB layered PSD. PhotoCraft couldn’t open the larger file we used for Pixelmator Pro, so we didn’t time them directly.",
+    };
+  if (slug === "google-docs" && name === "GenOffice Docs")
+    return { source: "word", note: "Google Docs wasn’t in this test." };
+  if (slug === "excel" && name === "Univer Sheets")
+    return {
+      source: "google-sheets",
+      note: "We timed pasting, filling and recalculating 25,000 rows against GridCraft in Chrome on Linux. We didn’t use Excel files. The timer could stop up to 0.35 seconds late, enough to change the grade.",
+    };
+  if (
+    slug === "typora" &&
+    name === "MarkText" &&
+    reviewId !== "marktext" &&
+    reviews.some(({ id }) => id === "marktext")
+  )
+    return {
+      source: "marktext",
+      href: "/apps/reviews/marktext/#performance",
+      replacesSourceNote: true,
+      note: "We timed cutting and saving a 1.8 MB book and exporting HTML and PDF against Zettlr on Linux. Typora wasn’t in this test.",
+    };
   if (
     (slug === "omnigraffle" && name === "Graphviz Online") ||
     ((slug === "lucidchart" || slug === "miro") &&
@@ -325,20 +356,20 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       };
     if (name === "Typora")
       return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        note: "Typora wasn't in this test.",
+        source: "typora",
+        replacesSourceNote: true,
+        note: "December 26, 2026 · From a separate test against Zettlr. MarkText wasn't in that test, so don't compare the two letters.",
       };
   }
-  if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
+  if (slug === "cursor" && name === "VS Code (OSS)")
     return {
       source: "vs-code",
-      note: "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
+      note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {
       source: "word",
-      note: "WordCraft got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
+      note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
     };
   if (slug === "google-docs" && name === "LibreOffice Writer")
     return {
@@ -393,7 +424,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if (slug === "powerpoint" && name === "DeckCraft")
     return {
       source: "pitch",
-      note: "This speed letter covers DeckCraft’s web edition against Pitch and Open Slide (not PowerPoint, and not DeckCraft for Mac).",
+      note: "This speed letter covers DeckCraft’s web edition, the one Agent-Native installs, against Pitch and Open Slide. In our separate test against PowerPoint, DeckCraft’s Mac app earned a B.",
     };
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
@@ -411,7 +442,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   )
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.`,
+      note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
     };
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))
@@ -441,10 +472,21 @@ function seatingChartSpeed(original?: string) {
   };
 }
 
+function speedParticipants(fieldwork: Parameters<typeof trialNames>[0]) {
+  return [
+    ...new Set([
+      ...trialNames(fieldwork),
+      ...(fieldwork?.additionalTrials ?? []).flatMap((t) =>
+        t.graded && t.fullGroup ? t.runs.map((r) => r.app) : [],
+      ),
+    ]),
+  ];
+}
+
 function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
   const source = storeFieldwork("en-US", slug);
-  const names = trialNames(source);
+  const names = speedParticipants(source);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[
     names.indexOf(name)
   ];
@@ -467,16 +509,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const trial = fieldwork?.trial;
   // Use the complete timed group even on a page comparing only some of it.
   const participants = trial?.fullGroup
-    ? [
-        ...new Set([
-          ...trialNames(fieldwork),
-          ...(fieldwork?.additionalTrials ?? []).flatMap((extra) =>
-            extra.graded && extra.fullGroup
-              ? extra.runs.map(({ app }) => app)
-              : [],
-          ),
-        ]),
-      ]
+    ? speedParticipants(fieldwork)
     : grid.apps;
   const speeds =
     speedGraded.has(guide.slug) && !(review && trial?.pairedGradeNotice)

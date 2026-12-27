@@ -60,6 +60,7 @@ import {
   isRecordingSharePath,
   isStandalonePublicPath,
 } from "@/lib/public-ssr-paths";
+import { getClipsRecordingBootstrapScriptBody } from "@/lib/recording-player-bootstrap";
 
 import {
   BUILDER_SIGNUP_EXPERIMENT_ID,
@@ -112,6 +113,8 @@ export function shouldRevalidate({
 
 const THEME_INIT_SCRIPT_SELECTOR = "script[data-agent-native-theme-init]";
 const LOCALE_INIT_SCRIPT_SELECTOR = "script[data-agent-native-locale-init]";
+const RECORDING_BOOTSTRAP_SCRIPT_SELECTOR =
+  "script[data-clips-recording-bootstrap]";
 
 function getHydrationStableThemeInitScript() {
   if (typeof document !== "undefined") {
@@ -135,7 +138,18 @@ function getHydrationStableLocaleInitScript(
   return getLocaleInitScript(options);
 }
 
+function getHydrationStableRecordingBootstrapScript() {
+  if (typeof document !== "undefined") {
+    const existing = document.querySelector<HTMLScriptElement>(
+      RECORDING_BOOTSTRAP_SCRIPT_SELECTOR,
+    );
+    if (existing?.innerHTML) return existing.innerHTML;
+  }
+  return getClipsRecordingBootstrapScriptBody();
+}
+
 const THEME_INIT_SCRIPT = getHydrationStableThemeInitScript();
+const RECORDING_BOOTSTRAP_SCRIPT = getHydrationStableRecordingBootstrapScript();
 
 const DEFAULT_LOADER_DATA: RootLoaderData = {
   locale: "en-US",
@@ -164,6 +178,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+        />
+        <script
+          data-clips-recording-bootstrap="1"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: RECORDING_BOOTSTRAP_SCRIPT }}
         />
         <script
           data-agent-native-theme-init

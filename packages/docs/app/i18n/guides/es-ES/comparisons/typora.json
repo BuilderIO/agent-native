@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Historial de versiones de Typora"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "Cronometramos MarkText solo frente a Zettlr, en Linux, tres rondas cada una. Consulta [nuestra prueba de MarkText y Zettlr en Linux](/apps/reviews/marktext/#performance)."
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Sin probar"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "En un Mac, **Zettlr fue más rápido al cortar casi todo un libro y al guardarlo como PDF, y Typora fue más rápido al guardarlo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr."
@@ -667,6 +659,30 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
+    },
+    "cmp:typora:add[0].metric": {
+      "h": "48b62f6a425a",
+      "t": "Typora y Zettlr con el mismo libro en Markdown"
+    },
+    "cmp:typora:add[0].summary": {
+      "h": "4dafdb78355a",
+      "t": "En una prueba independiente de tres rondas, Zettlr cortó y guardó el libro más rápido. Typora terminó antes la exportación a HTML. Cuando pegamos al final del todo, Typora eliminó un salto de línea y el “# ” que marcaba un encabezado. Sustituimos esa tarea en ambas apps por pegar sobre una selección. Las calificaciones principales siguen usando la prueba de seis rondas."
+    },
+    "cmp:typora:add[0].method": {
+      "h": "78c428afbf61",
+      "t": "Usamos Typora 1.14.18 y Zettlr 4.11.1 en un Mac con el mismo libro de 1,828,228 bytes. La copia de Zettlr también tenía una línea marcadora. Typora fue primero en las rondas uno y tres. Conservamos los resultados de corte y sustituimos la tarea breve de apertura por la exportación a HTML. Ambas apps tuvieron la misma pausa antes de Guardar, 250 ms después de cortar y 300 ms después de pegar. Para el HTML cronometramos desde la confirmación final y comprobamos el final del archivo. Cada medición incluía una espera fija de un segundo para asegurarnos de que la app había terminado. La restamos en ambas apps. Las comprobaciones de archivo distaron unos 12 ms entre sí."
+    },
+    "cmp:typora:add[0].scope": {
+      "h": "da91f3222bcc",
+      "t": "Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "Cronometramos el corte y el guardado de un libro de 1.8 MB y la exportación a HTML y PDF frente a Zettlr en Linux. Typora no estaba en esta prueba."
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "26 de diciembre de 2026 · De una prueba independiente frente a Zettlr. MarkText no estuvo en esa prueba, así que no compares las dos calificaciones."
     }
   }
 }

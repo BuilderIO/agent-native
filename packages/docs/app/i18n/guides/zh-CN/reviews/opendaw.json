@@ -77,8 +77,8 @@
       "t": "**大型歌曲可能会运行缓慢。**在网站上修改或导出一首非常复杂的歌曲，等待时间长到会打断工作。"
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**歌曲变大后请预期会出现停顿。** 在 openDAW 网站上一首非常密集的歌曲中，把所有音符移到新调性花了几秒，保存音频花了近半分钟。\n\n图表把它与一款免费音符编辑器 Helio 放在一起，Helio 每项任务都不到一秒完成。较小的歌曲可能感觉更快，但我们没有对其计时。\n\n我们没有对 Ableton Live 或通过 Get 安装的版本计时。"
+      "h": "347ff8350ff0",
+      "t": "**歌曲变大后请预期会出现停顿。**在 openDAW 网站上一首非常密集的歌曲中，把每个音符移到新调性花了几秒，保存音频花了近半分钟。\n\n图表将它与 Helio 并排展示，Helio 是一款免费音符编辑器，每一项这样的任务都在一秒内完成。较小的歌曲可能感觉更快，但我们没有对它计时。\n\n我们把网站版单独与 Ableton Live 在 Mac 上进行了计时，共 16 条音轨。这里的评级来自在 Linux 上与 Helio 的测试。"
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -133,12 +133,12 @@
       "t": "openDAW 改用 WebCLAP 插件，这类插件专为浏览器打造。"
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "可以保存"
+      "h": "fa3b60f24ea3",
+      "t": "在第二台 Mac 上重新打开"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "您可以在网站版或通过 Get 安装的版本中保存项目。我们尚未确认它能否在另一台 Mac 上连同音色一起打开。"
+      "h": "820a528f47c0",
+      "t": "在网站版上，全部 16 条音频轨道在第二台 Mac 上正常播放。我们没有测试在版本之间转移。"
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "编辑旋律容易吗？"
+      "h": "645d5448076a",
+      "t": "不重新录一遍，我能修正错音吗？"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**发现错音后，你可以直接修正，不必重新演奏整段。** 每个音符的音高、时值和力度都可以单独调整。"
+      "h": "c169d514bfd6",
+      "t": "**在音符编辑器中，您可以修改单个音符的音高、时值或响度。**旋律的其他部分保持不变。"
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "这只适用于由音符组成的声部。录制的人声或吉他属于音频，你可以裁剪或移动它，但无法更改其中的音符。"
+      "h": "2132ec5834a6",
+      "t": "录制的人声或吉他通常是一整段音频。您可以裁剪或移动它，但无法用这种方式编辑单个音符。"
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -193,12 +193,12 @@
       "t": "**将其保存为项目包 (.odb)。**音符仍可编辑，您可以在网站版或通过 Get 安装的版本中保存。"
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "如果没有项目包，两个版本会各自保存一份副本，因此你在一个版本中开始制作的歌曲不会出现在另一个版本中。"
+      "h": "23cf48daf4e8",
+      "t": "在第二台 Mac 上，我们在全新的浏览器配置中通过 openDAW 网站打开了这个文件包。**全部 16 条音频轨道都能播放，立体声 WAV 导出与第一台 Mac 的文件逐字节一致。**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "我们还没有检查打包文件在另一台电脑上打开时声音是否完整。"
+      "h": "3baa23d3aad9",
+      "t": "网站版和您通过 Get 安装的版本各自维护独立的资料库。我们还没有尝试在它们之间移动文件包。"
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Helio 菜单中的五种琶音模式，从 Alberti 到 Up and down，旁边是其中一种模式生成的音符"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "由于我们没有已登录的 Ableton Live 副本，因此没有对它计时。"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂无法测试"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

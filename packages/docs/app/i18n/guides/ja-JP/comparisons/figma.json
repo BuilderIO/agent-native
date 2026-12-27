@@ -261,12 +261,12 @@
       "t": "選択されたアルバムカバーと並んで、Lumen ミュージックプレイヤーのライブラリ画面と設定画面が表示された OpenPencil"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジの塗りつぶしが、カラーピッカーでロイヤルブルー #4AB7FF までドラッグされ、その後コーラル色に戻されます。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジが右へドラッグされ、その後元の位置に戻されます。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -477,8 +477,8 @@
       "t": "Figma ファイルの保存なし"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "画面リンク、未テスト"
+      "h": "fced4aeeb424",
+      "t": "画面リンクは動作しません"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -541,8 +541,8 @@
       "t": "2026年12月26日に、FigCraft 0.20.0とAgent-Native Design（a1d352b14d74）をChrome 159のローカルで、OpenPencil 0.18.0をMacアプリとして実行しました。3つすべてが同じMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）でオフラインで動作しました。DesignがPNG書き出しに必要とするブラウザ コンポーネントは別途追加しました。時間にはWebアプリの読み込みは含まれていません。\n\nこれはレイヤー9,704件と画像36件のデザイン1件でした。小さなファイルでは差はかなり小さく感じられるかもしれません。各作業では3回の時間の中間値を用い、作業ごとに0.1秒を許容しました。Figmaはこのテストには含まれていません。\n\n開く処理はファイルの引き渡しから、表示可能なオブジェクト70件すべてが見えるまでを計りました。DesignでのFitの待ち時間、FigCraftでのインポート レポートを閉じること、OpenPencilでのパネルを隠すことを含めました。開いている間にFigCraftの画像表示は最大0.84秒ずれていました。可能な最も早い終了で数えても、3つの評価は変わりませんでした。\n\nコピーについては、まず隠れたオブジェクト5件を削除し、残りのロックを解除しました。Cmd+Dからコピーが描画され使用可能になるまでを計測し、その後保存ファイルを目視確認しました。Designは表示を移動し、一部のコピーを画面外に残しました。ボードを2%ズームで再読み込みすると、140件すべてを選ぶまで一部のオブジェクトが空白に見えました。以前のローカル テスト2件では、Designビルド7b3da0bac267はコピー70件中58件および57件しか保存しませんでした。新しいビルドは毎回70件すべてを保存しました。Designは描画を終えた時点で既にコピー70件すべてを保存していました。後から手作業で保存するのに、FigCraftでさらに7.5秒、OpenPencilで14.2秒かかりました。保存ウィンドウでの私たちの選択も含みます。\n\n書き出しについては、書き出しウィンドウの待ち時間と完成したPNGの待ち時間を加えました。OpenPencilは不足または代替されたフォント フェイスが5件あることを報告しました。FigCraftは一部の線スタイルとフィルタを近似し、書き出したフレーム外の小さな発光2件を描画しませんでした。"
     },
     "orig:figma:perf.limits": {
-      "h": "eef2ac39e4b0",
-      "t": "Macで1つのデザインをテストしました。FigCraftとAgent-Native DesignはChromeでローカルに実行し、OpenPencilはMacアプリとして実行しました。Figmaは測っていません。"
+      "h": "15537813d92d",
+      "t": "Macで1つのデザインをテストしました。FigCraftとAgent-Native DesignはChromeでローカルに実行し、OpenPencilはMacアプリとして実行しました。Figmaの別テストは閲覧のみを対象としています。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -784,14 +784,6 @@
       "h": "a1854e1350e4",
       "t": "レポート不足"
     },
-    "gr:alternatives/figma:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "インターネット接続なしでFigCraft、OpenPencil、Agent-Native Designを測りました。Figmaはファイルをオンラインで保存するため、その時間にはサーバーとあなたの接続が含まれます。"
-    },
-    "gr:alternatives/figma:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "OpenPencil の IT-Wallet デザインで、見出しの下のテキストが選択されており、5 つのフォントフェイスが利用できないか置き換えられていると警告しています"
@@ -801,8 +793,8 @@
       "t": "架空のフェリーカードのモックで FigCraft の自動レイアウトの間隔を調整したところ。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジの塗りつぶしが、カラーピッカーでロイヤルブルー #4AB7FF までドラッグされ、その後コーラル色に戻されます。"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -813,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil の Summit Pass カードです。コーラル色の EARLY ACCESS バッジが右へドラッグされ、その後元の位置に戻されます。"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",
@@ -827,6 +819,26 @@
     "alt:figma:app:openpencil.slides[4].credit.text": {
       "h": "261c3ed0efc9",
       "t": "Designers Italia"
+    },
+    "cmp:figma:add[0].scope": {
+      "h": "df4e1ff1bc75",
+      "t": "閲覧のみ · 1台のMacで3ラウンド · 2026年12月27日"
+    },
+    "cmp:figma:add[0].summary": {
+      "h": "108ae2d22962",
+      "t": "FigCraftは同じ59ページのデザインを1.92秒で開きました。Figmaは4.80秒でした。FigmaはオンラインプレビューのCommunityでサインアウトした状態で実行されたため、開く時間にはネットワークの待ち時間が含まれていました。FigCraftはテストMac自体で実行されました。計測したのは閲覧のみです。"
+    },
+    "cmp:figma:add[0].method": {
+      "h": "e0b79434f549",
+      "t": "メモリ16 GBのM4 MacでChrome 159を使用しました。ブラウザキャッシュをオフにしてUSWDS Design Kit Betaを開きました。FigCraft 0.20.0では、ローカルファイルをドロップし、インポートレポートを閉じました。対応する4つのページ間を20回切り替え、同じカラースウォッチでズームインとズームアウトを5回行いました。キャンバスが更新されるまでの待ち時間を毎回計測しました。ページのフィット方法はアプリごとに異なります。FigCraftのページ切り替えはラウンド間で36%のばらつきがありました。3ラウンドすべてを保持しました。"
+    },
+    "cmp:figma:add[0].gn[Figma]": {
+      "h": "c3d079113b73",
+      "t": "同じ59ページのファイルを、Figmaのサインアウトしたオンラインプレビューと、テストMac上のFigCraftで閲覧する時間を計測しました。Figmaの開く時間にはネットワークの待ち時間が含まれます。Figmaでの編集時間は計測していません。"
+    },
+    "cmp:figma:add[0].gn[FigCraft]": {
+      "h": "9d04688ddc8a",
+      "t": "FigCraftは別の編集テストでのグレードを維持しています。"
     }
   }
 }

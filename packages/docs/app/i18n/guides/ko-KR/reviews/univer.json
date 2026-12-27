@@ -161,8 +161,8 @@
       "t": "개발자가 저장 기능을 추가하기 전까지 Univer Sheets에는 아무것도 저장되지 않습니다. 고객이 사용하기 전에 **변경 사항을 저장할 위치를 정하세요**."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "견적 도구를 만들 수 있나요?"
+      "h": "b91e1d95022a",
+      "t": "고객이 제 웹사이트에서 주문 금액을 계산할 수 있나요?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer는 판매 보고서에 유용한가요?"
+      "h": "ab324347d7dd",
+      "t": "특정 지역의 매출을 구성하는 주문이 어떤 것인지 볼 수 있나요?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -503,14 +503,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "GridCraft 웹 버전의 같은 피벗 테이블이며, 총합계는 $147,567입니다."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 무료 버전은 Excel 파일을 열거나 저장할 수 없어 Excel과 같은 작업을 할 수 없습니다."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",

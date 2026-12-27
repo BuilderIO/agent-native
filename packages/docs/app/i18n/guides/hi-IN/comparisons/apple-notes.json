@@ -301,12 +301,12 @@
       "t": "जाँचे गए 20 नोट्स में से एक भी सही-सलामत नहीं आया, और **एक नोट के लिए AFFiNE ने कोई दस्तावेज़ बनाया ही नहीं**।"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
-      "h": "b2adb9b14518",
-      "t": "कोई सीधा आयात नहीं मिला"
+      "h": "4674a8b5827f",
+      "t": "केवल Memos का अपना ZIP"
     },
     "alt:apple-notes:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "आज़माया नहीं गया"
+      "h": "075ad3b15e0d",
+      "t": "Apple Notes में एक्सपोर्ट नहीं मिला"
     },
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "c2f1a10099c3",

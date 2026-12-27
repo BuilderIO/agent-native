@@ -85,8 +85,8 @@
       "t": "Helio 音符編輯器中的四個不同顏色聲部，上方標示 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 仍然反應迅速。** 開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\n在同一首歌曲上，openDAW 需要等待。移動所有音符花了幾秒，儲存音訊將近半分鐘，因此大型編曲可能會遇到停頓。較小的歌曲可能會更快，但我們沒有計時。\n\n我們測量的是 openDAW 網站的速度，不是 Get 安裝的版本。我們沒有測量 Ableton Live。"
+      "h": "46054e8734b3",
+      "t": "**即使歌曲非常密集，Helio 依然反應迅速。**開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\nopenDAW 處理同一首歌曲時需要等待。移動所有音符花了好幾秒，儲存音訊則將近半分鐘，因此大型編曲會遇到停頓。較小的歌曲可能會感覺更快，但我們沒有計時。\n\n我們計時的是 openDAW 網站版，不是透過 Get 安裝的版本。我們另外在配備 16 條音軌的 Mac 上測試了 Ableton Live。"
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -161,8 +161,8 @@
       "t": "Helio 能幫我用不熟悉的音階寫曲子嗎？"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**可以。Helio 會標亮音階中的音符列，**讓您更容易看出不符合音階的音符。\n\n曲子可以在中途改變音階，標亮的音符列也會跟著改變。Custom scale 模組會新增 Studio Blues，這個音階可以自行編輯。在影片片段中，選擇 C Phrygian 並按下 Apply 時，Morning Tune 會從 C Ionian 變為 C Phrygian，因此另一組音符列會被點亮。接著 Undo 會恢復 C Ionian。這個內建更改與仍在其旁邊的 Studio Blues 是分開的。\n\n更改音階後，請再聽一次這段樂句，因為有些音符可能會移動。"
+      "h": "b46c27359b80",
+      "t": "**Helio 會點亮您音階中的列。**位在較深列上的音符會立刻顯眼起來。\n\n點亮的列會隨著一首曲子裡的音階變化而改變。從 C Ionian 切換到 C Phrygian 時，點亮的列也會跟著您一起變。\n\nHelio 會自行處理這些音階。可選的 Custom scale mod 則加上這裡顯示、可編輯的 Studio Blues 音階。\n\n改變音階也可能會移動音符，所以同一段旋律聽起來可能不同。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio 能把和弦轉成琶音嗎？"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**可以，但 Ableton Live 比較容易上手。** Live 內建琶音器。\n\nHelio 需要先有一個音型，您可以用自己的音符製作，也可以使用我們的 Arpeggio patterns 模組取得；這裡展示的模組有五種音型可選。和弦至少需要三個音符，而且可以復原。"
+      "h": "c9c63aed6a9a",
+      "t": "**Helio 需要一種模式，才能把和弦拆成個別音符。** Ableton Live 內建現成的琶音器。\n\n從你自己的音符建立模式，或從 Arpeggio patterns 模組選五種模式之一。你的和弦至少需要三個音符，按復原即可還原。"
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
@@ -189,12 +189,12 @@
       "t": "可以回到較早的版本嗎？"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**可以。** 專案內可以儲存版本，因此嘗試新想法不會遺失舊版本，也不需要在資料夾裡堆滿副本。「Versions」頁面在左側逐軌列出專案變更，右側則有從 Project start 開始的修訂樹。\n\n編輯過的旋律在結束並重新開啟後仍保持儲存狀態。"
+      "h": "1c0f74da0798",
+      "t": "**Helio 將版本保存在專案內部，並可從任何較早的時間點分支。**嘗試新點子不意味著要失去舊點子，或存滿一資料夾的副本。\n\n在右側的 Revision 樹中，Base arrangement 分支出 Alternate ending 和 Strings variation。一段經編輯的旋律在退出再重新打開後仍保持已儲存的狀態。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio 的 Versions 頁面，左側為 Project changes 清單，右側為顯示 Project start 的 Revision tree"
+      "h": "b7e2eec9ac38",
+      "t": "Helio 的 Versions 頁面，左側是空白的 Project changes 面板，右側是 Revision 樹，其中 Base arrangement 分支出 Alternate ending 和 Strings variation，後者位於 Project start 之上"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -411,14 +411,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Helio 選單中的五種琶音模式，從 Alberti 到 Up and down，旁邊顯示其中一種模式產生的音符"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "我們沒有為 Ableton Live 計時，因為我們沒有已登入的版本。"
-    },
-    "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
     },
     "rev:helio:note:cut-clips": {
       "h": "17d64408c1fe",

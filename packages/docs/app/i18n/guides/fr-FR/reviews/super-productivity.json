@@ -137,20 +137,20 @@
       "t": "Cela concerne les répétitions en anglais. Nous ne l’avons pas vérifié avec un compte Todoist."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "Non testé"
+      "h": "80259beac1fb",
+      "t": "Indiqué dans son guide d’import"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "866dda2052a8",
       "t": "Nous n’avons pas transféré de compte réel. La liste des éléments transférés provient du guide de Super Productivity."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "L’application vous empêchera-t-elle de trop planifier ?"
+      "h": "400d67bba585",
+      "t": "Puis-je savoir quand j’ai trop planifié pour une journée ?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**C’est possible, à condition d’estimer le travail.** Si vous avez neuf heures de tâches dans une journée de huit heures, mieux vaut en reporter une à demain."
+      "h": "44dcf287fb60",
+      "t": "**Seules les tâches avec des estimations de durée comptent dans le total de votre journée.** Si la liste totalise neuf heures et que vous en avez huit, vous pouvez voir combien reporter à demain."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -169,8 +169,8 @@
       "t": "Est-ce utile si vous facturez à l’heure ?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**Oui, c’est là qu’il a un avantage sur Todoist.** Le minuteur est intégré, les tâches et les heures restent donc au même endroit. Dans l’application web, notre tâche de test affichait 1m passé pour une estimation de 30m, tandis que Working today indiquait aussi 1m."
+      "h": "5839c15cd9cb",
+      "t": "**Le minuteur intégré montre le temps passé sur chaque tâche.** Sur l’application web, notre tâche de test affichait 1m passées sur une estimation de 30m, alors que Working today affichait aussi 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -300,21 +300,13 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu le tester avec les mêmes 3 000 tâches."
-    },
-    "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "Gère-t-il bien les sessions de concentration, les raccourcis et les outils de suivi des tickets ?"
+      "h": "75113b9a3418",
+      "t": "Puis-je planifier une journée autour de problèmes de Jira ou GitHub ?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity intègre des sessions de concentration et des liens vers les outils de suivi des tickets, mais la saisie rapide des dates est plus stricte que dans Todoist.** Activez "
+      "h": "c97f5441741d",
+      "t": "**Vous pouvez amener des problèmes dans votre liste de tâches et les travailler en sessions chronométrées.** Activez "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +337,8 @@
       "t": ", et des utilisateurs indiquent pouvoir enregistrer le temps passé directement dans Jira tout en conservant leurs données sur leur propre ordinateur."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**À savoir :** la synchronisation entre appareils nécessite une configuration manuelle via Dropbox, WebDAV ou un serveur local. Un utilisateur a perdu la possibilité de modifier ses tâches après avoir synchronisé un fichier via Nextcloud. Un autre a signalé des plantages lorsqu’il réduit l’application en mode concentration."
+      "h": "7be3d8b9b020",
+      "t": "La synchronisation entre appareils demande une configuration manuelle via Dropbox, WebDAV ou un serveur local. Un utilisateur a perdu la possibilité de modifier des tâches après avoir synchronisé un fichier via Nextcloud. Un autre a signalé des plantages en réduisant l’app pendant le mode concentration."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",
@@ -441,20 +433,20 @@
       "t": "**Super Productivity ouvre et recharge un gros projet nettement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans l'un comme dans l'autre ; Todoist plafonne les projets à 300 tâches ouvertes, il n'apparaît donc pas dans ces chronométrages."
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+      "h": "c2120d57689d",
+      "t": "**Vikunja a importé 300 tâches en environ 1 seconde. Todoist a pris environ 8 secondes.** Todoist a été plus rapide pour ouvrir un projet et faire défiler jusqu’à la fin, ainsi que pour terminer 250 tâches à la fois."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "Médiane de trois séries · 26 décembre 2026"
+      "h": "bc23906f083f",
+      "t": "Cinq séries par tâche · Mac et web · 27 décembre 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "Nous avons ouvert et rechargé un projet contenant 3 000 tâches fictives et recherché huit d’entre elles dans Chrome en mode headless sur le même Mac, avec le serveur de Vikunja exécuté sur ce Mac. Nous avons utilisé Super Productivity 20.3.2 et Vikunja 2.9.1. Nous avons effectué trois séries en alternant l’application lancée en premier. Nous avons chronométré chaque recherche depuis la dernière frappe jusqu’à l’apparition de la bonne tâche et la réponse de la page. Nous avons additionné les huit temps d’attente, en accordant un dixième de seconde par recherche avant de déduire des points."
+      "h": "e613e99e8769",
+      "t": "Nous avons utilisé Chrome 159 sur un Mac et importé les mêmes 300 tâches depuis un fichier CSV dans un nouveau projet dans chaque application. Todoist tournait sur ses propres serveurs. Nous avons exécuté Vikunja 2.9.1 sur un Mac mini M4 distinct via une connexion Internet privée, avec 300 tâches par page au lieu des 50 habituelles. Nous avons inclus le temps de connexion. Une petite requête a pris environ 0.19 secondes pour Todoist et 0.21 pour Vikunja. Un autre serveur ou une autre connexion pourrait changer les résultats. Les applications ont pris chacune leur tour pour commencer. Après chaque série, nous avons rechargé et vérifié les 300 tâches, leurs dates et les 250 qui étaient terminées."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja affichait 50 tâches à la fois. Super Productivity a dessiné toutes les 3 000 lignes. Nous avons retenu la première image restée inchangée. En comptant à partir du moment où les titres étaient lisibles, Vikunja obtenait 59 points au lieu de 70, ce qui reste un C. Ces temps excluent le démarrage des applications et n’indiquent pas le délai de réponse d’un serveur distant."
+      "h": "9b9d0d04233b",
+      "t": "Nous avons ajouté deux séries parce que certains temps ont varié de plus de 15 %. Les trois premières seules donnaient à Todoist un D et à Vikunja un B. Avec les cinq, les deux ont obtenu un C. Retirer une série à la fois donnait à Todoist 49.28 à 50.38 (D à C) et à Vikunja 73.30 à 74.82 (toujours C). Nous avons laissé au moins 15 minutes entre les séries de Todoist après qu’il a rejeté une requête antérieure pour envoi excessif.\n\nDans un contrôle distinct en trois séries avec Vikunja sur le même Mac que Chrome, l’import a pris 3.0 secondes, l’ouverture et le défilement 0.6, et la fin de 250 tâches 1.2. Vikunja vérifie immédiatement si l’import est terminé, puis toutes les trois secondes. Sur le même Mac, cette première vérification semble être arrivée trop tôt, alors l’import a attendu la deuxième. Sur le serveur distant, la première vérification l’a déjà trouvé terminé. Ces temps locaux ne comptent pas pour les notes."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",

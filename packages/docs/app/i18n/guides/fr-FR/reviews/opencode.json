@@ -173,8 +173,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "Documenté, non testé"
+      "h": "39187566135a",
+      "t": "Lu en l’absence d’AGENTS.md"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",
@@ -257,24 +257,16 @@
       "t": "L’expérience d’un développeur avec un modèle local"
     },
     "rev:opencode:story:models.credit[10]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:opencode:story:models.credit[11]": {
-      "h": "bb5da23f0127",
-      "t": "Le point de vue d’OpenCode"
-    },
-    "rev:opencode:story:models.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
     "rev:opencode:story:several.heading": {
-      "h": "317c808f777a",
-      "t": "OpenCode peut-il gérer plusieurs tâches à la fois ?"
+      "h": "7e0cbf4bb8f3",
+      "t": "Comment suivre plusieurs tâches de programmation à la fois ?"
     },
     "rev:opencode:story:several.b[0].t[0]": {
-      "h": "0595da1aadf0",
-      "t": "**Oui, mais Claude Code le peut aussi. Ce n’est donc pas une raison de changer d’outil.** L’application de bureau d’OpenCode affiche les tâches sur le côté ou dans un onglet chacune. La vue terminal de Claude Code les regroupe selon qu’elles attendent une réponse, ce qui est pratique quand plusieurs se terminent en même temps."
+      "h": "38cb61c5167c",
+      "t": "**L’application de bureau d’OpenCode donne à chaque tâche une entrée dans la barre latérale ou son propre onglet.** La vue terminal de Claude Code les regroupe selon celles qui ont besoin d’une réponse, ce qui aide quand plusieurs se terminent en même temps."
     },
     "rev:opencode:story:several.b[1].img[0].alt": {
       "h": "a2009b18eb84",
@@ -341,8 +333,8 @@
       "t": "Peut-on vérifier les modifications avant de les conserver ?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**Oui, et les deux applications de bureau fonctionnent de la même façon sur ce point.** Les deux éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour demander à l’agent de la corriger et incluent un navigateur."
+      "h": "dcaf3955fd25",
+      "t": "**Vous pouvez commenter la ligne exacte que vous voulez que l’agent corrige.** Les deux fabricants disent que leurs applications de bureau montrent les fichiers modifiés à côté de la discussion et incluent un navigateur."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",

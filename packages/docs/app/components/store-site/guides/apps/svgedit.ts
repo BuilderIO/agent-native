@@ -146,8 +146,8 @@ export const svgedit: AppGuide = {
     {
       kind: "images",
       id: "recolor-icon",
-      heading: "Can SVG-Edit recolor an icon?",
-      body: "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it so individual pieces stay selectable, then click a shape and pick a color from the strip.\n\nIf you need to update the same solid color across a whole icon in Agent-Native, the optional Select matching paint mod selects every unlocked shape using that exact fill or stroke.",
+      heading: "Can I recolor just one part of an icon?",
+      body: "**Open the SVG directly to keep its pieces selectable.** Here you can select just the front tent and pick a color from the strip below. Importing the drawing can leave you unable to select the tent on its own.\n\nIf you need to update the same solid color across a whole icon in Agent-Native, the optional Select matching paint mod selects every unlocked shape using that exact fill or stroke.",
       images: [
         {
           label: "SVG-Edit",
@@ -198,16 +198,16 @@ export const svgedit: AppGuide = {
     {
       kind: "story",
       id: "limits-and-print",
-      heading: "Where does SVG-Edit stop for logos and print?",
+      heading: "Can I send a logo to a printer as a vector PDF?",
       blocks: [
         {
           text: [
-            "**Use SVG-Edit for single-canvas web fixes, not full brand or print jobs.** It can’t combine or cut shapes from one another, trace photos into vectors, reuse text styles or hold several artboards in one file.",
+            "**SVG-Edit flattens the artwork into pixels when it exports a PDF.** A printer can’t edit those shapes as vectors.",
           ],
         },
         {
           text: [
-            "Its PDF export wraps a flat pixel image instead of editable vectors, with no PDF/X or ink-separation preview for printers. On Linux, our test browser also blocked SVG-Edit’s Save As window.",
+            "There’s no PDF/X export or ink-separation preview. Logo design has limits too. You can’t combine or cut shapes from one another, trace photos into vectors, reuse text styles or keep several artboards in one file. On Linux, our test browser also blocked SVG-Edit’s Save As window.",
           ],
         },
       ],

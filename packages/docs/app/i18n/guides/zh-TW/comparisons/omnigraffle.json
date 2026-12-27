@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的所有內容"
     },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 會根據文字排列圖表，視覺化編輯器則是放置形狀，因此修改標籤時需要進行不同的操作。"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前還無法測試"
-    },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "t": "它看起來也很不專業，所以如果你需要製作面向客戶的圖表，就會得用好幾種工具。"
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "b26494ebe49e",
       "t": "我們在 Linux 上測時比較 Graphviz Online 與 Mermaid Live Editor。OmniGraffle 未參與此測試。"
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "每項工作三輪 · 2026 年 12 月 27 日"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "在 Mac 上比較 OmniGraffle 與 Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "e8fde60de8c1",
+      "t": "Excalidraw 只花 0.92 秒就開啟了這張有 2,400 個形狀的圖稿。OmniGraffle 光是顯示視窗就花了 9.80 秒。複製和刪除 10,000 個形狀，在 OmniGraffle 中都花了超過 10 秒，在 Excalidraw 中則不到一秒。"
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026 年 12 月 27 日 · 我們在同一台執行 macOS 26.6.2 的 Mac 上，測試了 OmniGraffle 7.26.1 與 Chrome 159 中的 Excalidraw。離線前，我們先載入了 Excalidraw。我們使用各應用程式本身的格式製作相同的圖稿。兩個應用程式都已在執行中。由於我們無法錄製 OmniGraffle 的畫面，因此開啟計時在它的視窗出現時結束。對於 Excalidraw，我們則等到圖稿出現為止。這讓 OmniGraffle 享有先行一步的優勢。先前的一次測試中包含了啟動 OmniGraffle 的時間，因此我們重新測試了開啟作業。\n\n計時開始前，我們先選取全部 10,000 個形狀。我們從按下按鍵開始計時，直到形狀達到 20,000 個或畫布變空為止。我們檢查了 OmniGraffle 的選取狀態與 Excalidraw 的畫布。計時工具都已在執行，因此計時不包含指令碼啟動與等待時間。由於在 OmniGraffle 的練習測試中，僅按一個按鍵移動選取範圍會逾時，因此我們在第一輪開始前，將 Move 改為 Delete。由於兩個應用程式開始寫入檔案的時機不同，分別處於儲存對話框的不同階段，因此我們取消了 PNG 匯出測試。我們輪流讓不同應用程式先執行，並保留全部三輪的結果。Excalidraw 的 Delete 時間介於 144 至 191 ms 之間，差距為中位數的 32.4%。47 ms 的差異在我們 100 ms 的容許範圍內。"
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "51921ebf8714",
+      "t": "我們在 Mac 上將 OmniGraffle 與 Excalidraw 進行計時比較。開啟計時在 OmniGraffle 的視窗出現時停止。Graphviz Online 則在 Linux 上另外計時。"
     }
   }
 }

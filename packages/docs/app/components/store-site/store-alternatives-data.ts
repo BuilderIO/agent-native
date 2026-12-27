@@ -153,7 +153,10 @@ function buildComparisons() {
 export const alternatives = buildComparisons();
 
 export function guideApps(guide: Comparison, locale: string) {
-  return guide.apps.length || locale === "en-US" || "href" in guide.cover
+  return guide.apps.length ||
+    locale === "en-US" ||
+    "href" in guide.cover ||
+    alternativesGuide(guide.slug)?.outside?.length
     ? guide.apps
     : [guide.cover];
 }
@@ -174,7 +177,7 @@ export function guideAppNames(
   orders: PageOrders,
 ) {
   const outside =
-    locale === "en-US" || "href" in guide.cover
+    locale === "en-US" || "href" in guide.cover || !guide.apps.length
       ? (alternativesGuide(guide.slug)?.outside ?? [])
       : [];
   return inPageOrder(

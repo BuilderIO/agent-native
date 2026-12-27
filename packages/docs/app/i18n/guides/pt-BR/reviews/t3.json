@@ -165,12 +165,12 @@
       "t": "O T3 Code pode dar a cada tarefa uma cópia própria do projeto?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "22988d4b343c",
-      "t": "**Sim, mas você precisa pedir.** O Conductor cria automaticamente uma cópia para cada tarefa."
+      "h": "9f859d440d0a",
+      "t": "**Escolha Nova worktree para dar a uma tarefa a própria cópia.** O Conductor faz isso automaticamente."
     },
     "rev:t3:story:copies.b[1].t[0]": {
-      "h": "a14b874a6dee",
-      "t": "**O T3 Code começa na cópia que você já tem**, então dois agentes podem acabar alterando os mesmos arquivos. Antes de enviar a segunda tarefa, escolha New worktree abaixo da caixa de mensagem ou defina essa opção como padrão do projeto."
+      "h": "22e858933566",
+      "t": "**O checkout atual compartilha os arquivos que você já está editando.** Esse é o padrão, então dois agentes podem alterar os mesmos arquivos. Troque a configuração abaixo da caixa de mensagem antes de começar a segunda tarefa, ou defina Nova worktree como padrão do projeto."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "78e54a997079",
@@ -213,8 +213,8 @@
       "t": "É possível enviar uma solicitação para vários modelos?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "5f410d0f28cf",
-      "t": "**Sim. Em um projeto Git, escolha vários modelos com Shift-clique no seletor de modelos de uma nova conversa.** Cada modelo trabalha no mesmo comando em uma conversa própria e em uma cópia própria do projeto. Depois, você compara os resultados."
+      "h": "8dc809536d65",
+      "t": "**Cada modelo recebe o mesmo prompt e uma cópia separada do projeto.** Em um projeto Git, inicie uma thread e clique com Shift em vários modelos no seletor. As respostas deles chegam em threads separadas para você comparar."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -448,14 +448,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "26e3de8e843b",
-      "t": "Não conseguimos fazer um conjunto de etapas funcionar da mesma maneira no T3 Code e no Emdash, então não temos tempos para comparar."
-    },
-    "gr:reviews/t3:T3 Code:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "O Conductor inclui os agentes. O T3 Code pode instalar o Claude Code e o Codex para você. Você adiciona o OpenCode por conta própria."
@@ -531,6 +523,30 @@
     "hl:t3[3].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
+    },
+    "rev:t3:perf": {
+      "h": "a616ff16229d",
+      "t": "O T3 Code imprimiu quatro milhões de linhas em 1.20 segundos e o Emdash levou 2.29 segundos. O T3 Code também reabriu o projeto mais cedo."
+    },
+    "rev:t3:perfText.summary": {
+      "h": "a616ff16229d",
+      "t": "O T3 Code imprimiu quatro milhões de linhas em 1.20 segundos e o Emdash levou 2.29 segundos. O T3 Code também reabriu o projeto mais cedo."
+    },
+    "rev:t3:perfText.scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "rev:t3:perfText.method": {
+      "h": "f71dbc963d25",
+      "t": "Usamos o T3 Code Beta 0.1.17 e o Emdash 1.2.24 com um projeto Git local de exemplo em um Mac M4 com 16 GB de memória e macOS 26.6.2. Deixamos a rede ligada, mas não fizemos chamadas a modelos nem pushes. Somamos 12 ciclos, do clique para abrir um terminal até o novo prompt receber o foco e do fechamento até o prompt original voltar a receber o foco, incluindo a confirmação do T3 Code. Cronometramos a impressão de um arquivo de 88 MB, do Enter até a última linha e um prompt novo. Depois de sair, cronometramos cada abertura até o nome do projeto aparecer e o controle do terminal ficar utilizável. O Emdash restaura o terminal automaticamente. No T3 Code, você clica para abri-lo. Verificamos o prompt depois de cronometrar. O T3 Code foi primeiro nas rodadas ímpares. Adicionamos as rodadas quatro e cinco porque um terminal levou 1.05 segundos para abrir na rodada dois, elevando o total dessa rodada a 2.15 segundos. Mantivemos as cinco rodadas, incluindo a variação de 91.7% nessa tarefa."
+    },
+    "rev:t3:perfText.limits": {
+      "h": "25154db89870",
+      "t": "Testamos o trabalho no terminal local contra o Emdash. O Conductor não entrou no teste e não cronometramos respostas de IA."
+    },
+    "rev:t3:perfText.evidence": {
+      "h": "b766b5aaa688",
+      "t": "Como cronometramos os terminais e cada execução"
     }
   }
 }

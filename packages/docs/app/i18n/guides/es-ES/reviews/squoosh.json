@@ -157,12 +157,12 @@
       "t": "**JPEG no puede conservar un fondo transparente.** Activar Reduce palette recorta los colores y puede provocar bandas en los bordes suaves."
     },
     "rev:squoosh:story:quality.heading": {
-      "h": "1e5ec8d296b9",
-      "t": "¿Cuánto detalle puedes conservar?"
+      "h": "ab6784cb875c",
+      "t": "¿Qué tan pequeño puede quedar un JPEG antes de verse en bloques?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "e7f9ae2a0302",
-      "t": "**Para cuando los bordes finos empiecen a perder definición.** En la foto del faro, bajar la calidad JPEG de 75 a 11 redujo el archivo de 374 kB a 48.8 kB, pero la imagen quedó pixelada."
+      "h": "78e74bcb1411",
+      "t": "**Con calidad 11, la foto del faro bajó de 50 kB y los bordes se rompieron.** Al bajar el control de JPEG de 75 a 11, el archivo pasó de 374 kB a 48,8 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
@@ -193,8 +193,8 @@
       "t": "El mod opcional Compress multiple images de Agent-Native guarda un conjunto de archivos JPEG en un solo ZIP o por separado, sin modificar los originales. Exporta los logotipos transparentes de uno en uno o prueba MAZANOKE para procesar gratis lotes de archivos WebP y PNG en local."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "Dos fotos de montaña en Squoosh con el mod Compress multiple images, cada una con su nuevo tamaño, y un botón para guardar todos los archivos JPEG"
+      "h": "784f2a2678d5",
+      "t": "Página principal de Squoosh, tres fotos insertadas, la hoja de procesamiento por lotes comprimiéndolas de 2.06 MB a 558 kB y quedándose en los resultados, y luego volviendo a la página principal."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": " mod. "
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Archivo de Carol M. Highsmith, Biblioteca del Congreso"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "OxiPNG puede quedarse bloqueado con una foto muy grande. En nuestra prueba, al cambiar a Browser PNG, terminó en unos dos segundos, aunque conserva todos los colores y genera un archivo mucho más grande."
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "¿Puedes comparar formatos o conseguir un tamaño de archivo exacto?"
+      "h": "49939036c9bf",
+      "t": "¿Puedo mantener una foto por debajo de un límite de subida?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**Carga la misma foto en ambos lados para comparar MozJPEG, WebP, AVIF o JPEG XL beta.** Antes de descargar, verás el ahorro en bytes y los detalles finos uno al lado del otro."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "Con una foto muy grande, espera a que Squoosh termine de cargarla antes de cambiar a WebP. De lo contrario, puede que no se genere ningún archivo ni aparezca ningún aviso. Si usas JPEG XL, guarda una copia JPEG. Si un teléfono da un error de memoria con AVIF, conserva los originales."
+      "h": "c0ce31c5c16d",
+      "t": "**El mod opcional Limit size ajusta la calidad para que el archivo quede por debajo del límite que fijes.** Con un límite de 200 KB, la foto del desierto quedó en 193 KB. El mod funciona con MozJPEG, WebP con pérdida y AVIF."
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "Como Squoosh restablece los ajustes con cada archivo, Agent-Native ofrece mods opcionales para repetir exportaciones: Limit size ajusta MozJPEG, WebP con pérdida o AVIF para que no superen un límite en KB; Compression recipes parte de ajustes predefinidos como Web hero o Social JPG; y Crop freely te permite recortar antes de comparar codificadores."
+      "h": "b5bf8a40700d",
+      "t": "Sin el mod, coloca la misma foto en ambos lados y ajusta la calidad a mano. Compara los tamaños de archivo y amplía la imagen para ver qué formato conserva más detalle. Squoosh también ofrece JPEG XL en versión beta."
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP sin pérdida, nativo"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "En Squoosh, una foto de un autobús viejo en el desierto con un límite de 200 KB baja a calidad 10 y 193 kB, y luego vuelve a sus ajustes anteriores."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "con el mod Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "En una foto grande, cambiar a WebP antes de que termine de cargarse puede dejarte sin archivo y sin aviso. Algunos teléfonos se quedan sin memoria al codificar AVIF."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

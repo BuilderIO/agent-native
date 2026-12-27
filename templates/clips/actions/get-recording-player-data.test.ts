@@ -1098,4 +1098,84 @@ describe("get-recording-player-data for agents reading a YouTube clip", () => {
     expect(result.comments[0]).toMatchObject({ content: "", attachments });
     expect(result.comments[0]).not.toHaveProperty("transcriptContext");
   });
+
+  it("runs post-access player metadata queries in parallel instead of sequentially", async () => {
+    mockResolveAccess.mockResolvedValue({
+      role: "owner",
+      resource: {
+        id: "rec-parallel",
+        ownerEmail: "owner@example.com",
+        visibility: "private",
+        password: null,
+        expiresAt: null,
+        status: "ready",
+        enableComments: true,
+        chaptersJson: "[]",
+        sourceAppName: null,
+        sourceWindowTitle: null,
+        videoUrl: "https://storage.example.com/rec-parallel.webm",
+      },
+    });
+
+    let resolveTranscript!: (rows: unknown[]) => void;
+    let queriesStartedBeforeTranscriptSettled = 0;
+    let transcriptSettled = false;
+    let selectIndex = 0;
+
+    mockPlayerQuery.build = () => {
+      const idx = selectIndex++;
+      type MockSelectChain = {
+        from: () => MockSelectChain;
+        where: () => MockSelectChain;
+        orderBy: () => Promise<unknown[]>;
+        limit: () => Promise<unknown[]>;
+      };
+      const q: MockSelectChain = {
+        from: () => q,
+        where: () => q,
+        orderBy: () => {
+          if (!transcriptSettled) queriesStartedBeforeTranscriptSettled++;
+          return Promise.resolve([]);
+        },
+        limit: () => {
+          if (idx === 0) {
+            return new Promise<unknown[]>((resolve) => {
+              resolveTranscript = (rows) => {
+                transcriptSettled = true;
+                resolve(rows);
+              };
+            });
+          }
+          if (!transcriptSettled) queriesStartedBeforeTranscriptSettled++;
+          return Promise.resolve([]);
+        },
+      };
+      return q;
+    };
+
+    const runPromise = action.run({ recordingId: "rec-parallel" });
+    await vi.waitFor(() => {
+      expect(resolveTranscript).toBeDefined();
+      expect(queriesStartedBeforeTranscriptSettled).toBeGreaterThanOrEqual(4);
+    });
+    resolveTranscript([]);
+
+    const result = await runPromise;
+    expect(result.recording.videoUrl).toBe("/api/video/rec-1");
+  });
+
+  it("blocks unauthorized private clip access before running metadata queries or resolving video URL", async () => {
+    mockResolveAccess.mockResolvedValue(null);
+    mockPlayerQuery.build = () => {
+      throw new Error(
+        "should not query recording tables when access is denied",
+      );
+    };
+
+    await expect(
+      action.run({ recordingId: "rec-private-denied" }),
+    ).rejects.toThrow("No access to recording rec-private-denied");
+    expect(mockResolvePlayerVideoUrl).not.toHaveBeenCalled();
+    expect(mockComments).not.toHaveBeenCalled();
+  });
 });

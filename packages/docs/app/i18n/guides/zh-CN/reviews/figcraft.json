@@ -269,12 +269,12 @@
       "t": "能否一次更新按钮在所有位置的显示？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "656ca2019b4e",
-      "t": "**改动一个按钮，其关联副本会在整个文件中同步更新。**把下方主按钮从白色改为橙色，四个产品卡片会同时更新。"
+      "h": "f35ef054653c",
+      "t": "我们把主按钮从白色改成橙色。**四张产品卡片同时都更新了。**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "661f6548211e",
-      "t": "**如果要在多个文件中共用一个按钮，请选择 Figma 的团队素材库。** 在这里，链接副本会在同一个设计中更新，但您无法将更改发布到其他文件。"
+      "h": "7d92cff03ded",
+      "t": "FigCraft 只在一个文件内让这些副本保持同步。Figma 的团队库则可以把更改发布到其他文件中。"
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -539,14 +539,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法和每次测试结果"
-    },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "我们在无网络连接的情况下为 FigCraft、OpenPencil 和 Agent-Native Design 计时。Figma 在线保存文件，所以它的耗时会包含其服务器和你的连接时间。"
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

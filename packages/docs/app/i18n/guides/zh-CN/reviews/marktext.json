@@ -177,8 +177,8 @@
       "t": "您的 Typora 主题不会带过来。请改选 MarkText 主题。"
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "MarkText 可以不显示符号来编辑表格吗？"
+      "h": "436d7c29a170",
+      "t": "我能不输入 Markdown 就编辑表格吗？"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "关于页码的功能请求"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "我的文件在 MarkText 中安全吗？"
+      "h": "a9fde1774948",
+      "t": "关闭 MarkText 时，我会丢掉没保存的编辑吗？"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",
@@ -451,14 +451,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中设置项目"
-    },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora 未参与本次测试。我们在 Linux 上测试了 MarkText 和 Zettlr，各三轮，MarkText 导出 HTML 和 PDF 的速度快得多。"
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",

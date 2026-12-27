@@ -85,8 +85,8 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio는 편집하는 동안에도 속도를 유지합니다.** 긴 악보를 열고 조옮김하는 작업이 모두 거의 즉시 느껴집니다.\n\n아래 차트에서 LilyPond(무료 텍스트 기반 악보 제작 프로그램)는 변경할 때마다 모든 페이지를 다시 계산하므로 긴 악보에서는 눈에 띄게 멈춥니다. 짧은 곡은 더 빠르게 느껴질 수 있지만 저희는 측정하지 않았고, Sibelius도 측정하지 않았습니다."
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김했습니다. 별도의 Mac 테스트에서는 1,920마디 조옮김에 25.92초가 걸렸습니다. 표에서는 MuseScore Studio에 Linux 결과를 사용합니다."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "유료 Ultimate 버전입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio는 편집 작업을 빠르게 따라와요.** 긴 악보를 약 1초 만에 열었고, 곡 전체의 조를 약 3분의 1초 만에 바꿨어요.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산해요. 같은 악보에서 새 조가 표시되기까지 10초 넘게 걸렸기 때문에, 수정 사항을 확인할 때마다 잠시 기다려야 해요.\n\n짧은 곡은 더 빠를 수 있지만, 시간을 재지는 않았어요. Sibelius도 시간을 재지 않았어요."
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio에서 서로 겹친 sempre와 pp 표시"
     },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "설정에서 체험판이 활성화되지 않아 Sibelius는 시간을 재지 못했어요."
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
       "t": "먼저 시도해 본 뒤 글쎄요, 상용 제품을 써 보자고 생각했습니다. 틀림없이 더 나을 거잖아요, 그렇죠? 하지만 제 필요에 대해서는 MuseScore가 실제로 더 마음에 들어 돌아왔습니다"
@@ -445,12 +437,12 @@
       "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio로 앙상블 악보를 쓰고 파트를 나누어 내보낼 수 있습니까?"
+      "h": "9d57d1b15a04",
+      "t": "같은 악보에서 연주자마다 파트 사본을 줄 수 있나요?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**네, 연결된 파트와 전체 내보내기가 무료로 포함되어 있습니다.** 음표 길이는 상단 도구 모음에 셈여림과 아티큘레이션 팔레트 옆에 있으며, 오프닝 클립에서는 재생이 마디별로 악보를 따라갑니다.\n\n각 연주자는 연결된 파트 탭을 받고, Export 대화 상자에서는 메인 악보나 개별 파트를 PDF, 오디오, MIDI, MusicXML로 선택할 수 있습니다."
+      "h": "c0bb5caaef14",
+      "t": "**각 연주자의 파트는 전체 악보와 연결된 상태를 유지합니다.** 작성하면서 도구 모음이 음 길이를 설정하고, 팔레트가 다이내믹과 아티큘레이션을 더하고, 재생은 악보를 마디 단위로 따라갑니다.\n\n연주자 탭을 열면 그 연주자의 음악만 볼 수 있습니다. 전체 악보나 개별 파트를 PDF, 오디오, MIDI, MusicXML로 무료로 내보낼 수 있습니다."
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

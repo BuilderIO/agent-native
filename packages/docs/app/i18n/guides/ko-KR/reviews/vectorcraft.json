@@ -189,24 +189,24 @@
       "t": "고객이 로고를 보기만 하거나 인쇄하면 된다면 PDF를 보내세요. 편집 가능한 .ai 파일을 원한다면 Illustrator에서 작업하세요."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "사용 중인 펜 태블릿이 작동하나요?"
+      "h": "d63cdb6b2e3e",
+      "t": "VectorCraft에서 펜 압력은 얼마나 신뢰할 만한가요?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**드로잉 태블릿에는 열린 버그 보고가 있습니다.** VectorCraft 버그 트래커의 사람들은 클릭 누락과 압력을 무시하는 선을 보고하지만, Linux 사용자 한 명은 업데이트로 해결됐다고 말합니다."
+      "h": "03eb9ca5801b",
+      "t": "**세게 누를수록 선에 차이가 없어진다고 보고한 태블릿 사용자가 있습니다.** VectorCraft의 버그 트래커에도 클릭이 먹히지 않았다는 보고가 있습니다. Linux 사용자 한 명은 업데이트로 문제가 해결됐다고 말합니다."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "저희는 태블릿을 직접 테스트하지 않았습니다. 사용자는 Mac에서 레이어 스택 단축키를 다시 매핑하는 문제와 envelope distortion 후 제어점이 멈추는 문제도 보고하고 있습니다."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "이미지 트레이스는 쓸 만한가요?"
+      "h": "1ad1cccb0056",
+      "t": "트레이싱한 이미지는 원본과 얼마나 가깝게 일치하나요?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**트레이싱은 충실한 복제보다 양식화된 아트워크에서 더 잘 작동합니다.** 색상이 바뀌고 가는 디테일이 얼룩져 보일 수 있는데, 이 나비에서 주황이 갈색으로 바뀐 것처럼 말입니다.\n\nExpand를 쓰면 개별 도형의 색을 다시 정할 수 있지만, 복잡한 사진에서는 느립니다. VectorCraft는 너비가 1,500픽셀을 넘지 않는 이미지로 시작할 것을 권장합니다."
+      "h": "bda581d18317",
+      "t": "**나비의 주황색이 트레이싱 후 갈색으로 변했습니다.** 가는 디테일은 얼룩져 보일 수도 있습니다. 그래서 트레이싱은 충실한 복사본보다는 스타일화된 일러스트의 출발점으로 더 적합합니다.\n\nExpand를 사용하면 도형마다 색을 다시 칠할 수 있지만, 복잡한 사진에서는 느립니다. VectorCraft는 너비가 1,500픽셀을 넘지 않는 이미지로 시작할 것을 권장합니다."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "Agent-Native에는 내보내기 전에 아이콘을 다듬는 데 도움이 되는 읽기 전용 모드 두 가지가 있습니다. Compare gaps는 도형이 한 행이나 열에 놓일 때 어색한 간격을 표시하고, Flag fractional edges는 내보내기 배율에서 가장자리가 정수 픽셀 사이에 놓이는 도형의 윤곽을 표시합니다."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "타이포그래피, 인쇄용 파일, 자동화는 어떻게 처리하나요?"
+      "h": "6441423ad246",
+      "t": "디자인을 인쇄용으로 준비할 수 있을까요?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",
@@ -455,6 +455,10 @@
     "hl:vectorcraft[2].source": {
       "h": "0e606e5ba20f",
       "t": "Signs101, 2026"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "산속 호수 포스터에서 돛단배를 선택하고 레이어 패널을 연 Adobe Illustrator 화면"
     }
   }
 }

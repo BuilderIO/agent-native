@@ -568,6 +568,22 @@
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",
       "t": "**書き出した字幕は音声の一部しかカバーしないことがあります。** Ribbon で 10.7 秒のクリップをインポートしたところ、OpenWhispr 1.12.8 は最初の 3 秒しかカバーしない単一の SRT キャプションを書き出しました。"
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "録音3件、各3回 · Mac · 2026年12月27日"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "音声入力を止めてからテキストが表示されるまでの時間"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "fc48a34a1427",
+      "t": "Handy は録音を停止してから0.4秒未満で最終テキストを表示しました。これらの評価は速度のみを測ります。3回のガーデンテストすべてで、OpenWhispr は「overlooking the water」ではなく「overlooking theoking the water」と書きました。Wispr Flow にはサインインできなかったため、ここには時間も評価もありません。"
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "211ef8dfb718",
+      "t": "同じ合成英語録音3件を、1台の Mac で48 kHzの仮想マイク経由で再生しました。Handy 0.10.3 と Hex 3.9.1 は Parakeet Unified English を使いました。OpenWhispr 1.12.8 はクリーンアップをオフにして Ribbon 1 を使いました。停止キーを離したときに計測を開始し、空のテキストフィールドに最終テキストが表示された最初の画面フレームで停止しました。直前のフレームも確認しました。各アプリは1回ずつ最初に実行しました。各録音では3回のうち中央の時間を使いました。録音時間は2.822秒、64.364秒、66.365秒でした。録音時間は含まれません。"
     }
   }
 }

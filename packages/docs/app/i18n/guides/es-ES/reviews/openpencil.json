@@ -93,8 +93,8 @@
       "t": "Texto seleccionado bajo el encabezado en IT-Wallet. OpenPencil advierte que cinco estilos tipográficos no están disponibles o han sido sustituidos."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de ferry Weekend en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill se añade un relleno gris que cubre el naranja. Deshacer en el menú Edición devuelve el naranja."
+      "h": "48e74ea314de",
+      "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "¿Puede gestionar un sistema de diseño en OpenPencil?"
+      "h": "3aa5aa3c7811",
+      "t": "¿Puedo reutilizar componentes de Figma en todo un equipo?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**Reutilizar un componente es más fácil que gestionar una biblioteca de equipo.** El encabezado de IT-Wallet tiene opciones de Color, Navegación y Estado del usuario, pero siguen aplicándose las mismas cinco advertencias sobre fuentes."
+      "h": "1bb7794d5827",
+      "t": "**Puedes reutilizar un componente importado, pero OpenPencil no puede conectarse a las bibliotecas de equipo de Figma.** El encabezado de IT-Wallet sigue ofreciendo las opciones Color, Navigation y User Status, junto con avisos sobre cinco fuentes."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "Puedes reutilizar estilos, pero no crear estilos de texto ni de color nuevos. Sigue con Figma para publicar un cambio en varios archivos, porque OpenPencil no puede conectarse a las bibliotecas compartidas de Figma."
+      "h": "f5f1f0c4b737",
+      "t": "Puedes aplicar estilos existentes, pero no puedes crear estilos de texto ni de color nuevos. Para compartir componentes entre archivos, publica una biblioteca de OpenPencil o mantén en Figma la biblioteca existente del equipo."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -516,21 +516,13 @@
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada ronda"
     },
-    "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Cronometramos FigCraft, OpenPencil y Agent-Native Design sin conexión a internet. Figma guarda sus archivos en línea, así que su tiempo incluiría sus servidores y tu conexión."
-    },
-    "gr:reviews/openpencil:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",
       "t": "IT-Wallet de Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Una tarjeta inventada de ferry Weekend en OpenPencil. Al seleccionar la insignia naranja Boarding y hacer clic en el signo más junto a Fill se añade un relleno gris que cubre el naranja. Deshacer en el menú Edición devuelve el naranja."
+      "h": "48e74ea314de",
+      "t": "La tarjeta Summit Pass en OpenPencil. El relleno coral de la insignia EARLY ACCESS se arrastra en el selector de color hasta el azul royal #4AB7FF y luego se deshace de vuelta al coral."
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",
@@ -573,12 +565,12 @@
       "t": "¿Vuelve intacto un archivo editado a Figma?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**Los archivos que se ven distintos dentro de OpenPencil a menudo vuelven a verse bien en Figma.** Figma abrió nuestras 20 copias guardadas con los encabezados aún editables, y 19 coincidían con el original aparte de la edición."
+      "h": "fc7ee1ad00cf",
+      "t": "**Un diseño puede verse mal en OpenPencil y aun así volver intacto a Figma.** Figma reabrió las 20 copias con títulos editables. En 19, solo nuestra edición cambió el diseño."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "La vista propia de OpenPencil es su punto débil. Los 11 diseños que pudimos valorar se veían distintos al abrirlos, con problemas como cuadros grises, un logotipo ausente y ciclistas convertidos en siluetas negras."
+      "h": "32379b140531",
+      "t": "Los 11 diseños que pudimos comprobar en OpenPencil se veían distintos allí. En uno desapareció un logotipo y en otro cinco ciclistas se convirtieron en siluetas negras."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

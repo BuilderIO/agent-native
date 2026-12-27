@@ -145,8 +145,8 @@
       "t": "O que esperar"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "725227d5a45d",
+      "t": "Copia o MP4 público"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "Reproduz o vídeo do Loom em vez de copiá-lo, então **você não pode editá-lo no Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "d185bfd77c91",
+      "t": "Importa transcrições públicas"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,12 +173,12 @@
       "t": "Posso cortar um erro do começo ou do fim?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Sim, e, ao contrário do Loom, cortar vídeos é grátis.** Os trechos cortados ficam em cinza na linha do tempo, para que você possa recuperá-los."
+      "h": "01ecedfde501",
+      "t": "Recortar é gratuito no Clips, diferente do Loom. As partes cortadas ficam na linha do tempo em cinza, para você trazê-las de volta."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**O corte só altera o que é reproduzido.** Os trechos cortados continuam no arquivo original. Se eles mostrarem algo privado, exporte o vídeo editado, confira e compartilhe uma nova cópia enviada."
+      "h": "379ba13d87a5",
+      "t": "**Recortar deixa a gravação original no arquivo.** Se você cortar algo privado, exporte o vídeo editado, confira-o e compartilhe apenas o novo envio."
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -209,12 +209,12 @@
       "t": "As opções de compartilhamento no Agent-Native Clips, configuradas para qualquer pessoa com o link, com uma opção para senha"
     },
     "rev:clips:story:comments.heading": {
-      "h": "babda53c3f4c",
-      "t": "As pessoas podem comentar em um momento específico do meu vídeo?"
+      "h": "679b17f7fee6",
+      "t": "Um revisor consegue apontar para um momento na gravação?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "86b856cf2627",
-      "t": "**Sim. Cada comentário fica vinculado ao momento correspondente da gravação**, então ninguém precisa explicar de que trecho está falando."
+      "h": "0cc58e1f9716",
+      "t": "**Cada comentário está ligado a um ponto na linha do tempo.** Um revisor pode sinalizar um erro sem precisar anotar o horário."
     },
     "rev:clips:story:comments.b[1].t[0]": {
       "h": "9eddce7efb28",

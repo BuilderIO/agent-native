@@ -249,12 +249,12 @@
       "t": "**初期アルファ段階の PhotoCraft ではクラッシュが報告されています。** Mac では切り抜きの手直しが必要で、AI 拡大ツールはありません。"
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft で架空の港の画像を開き、明るさ・コントラストの調整レイヤーを適用しています。「Brightness」を 0 から 64 にドラッグすると画像が明るくなり、0 に戻すと元の状態に戻ります。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft で架空の港の画像を開き、明るさ・コントラストの調整レイヤーを適用しています。「Brightness」を 0 から 64 にドラッグすると画像が明るくなり、0 に戻すと元の状態に戻ります。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft の Heceta Head 灯台の写真です。Color & Tone の Brightness スライダーが 0% から +69% までドラッグされ、その後 0% に戻されます。"
     },
     "alt:pixelmator:app:photocraft.slides[1].alt": {
       "h": "69afae2c877d",
@@ -728,14 +728,6 @@
       "h": "ee8612879576",
       "t": "Lightroomの無料代替アプリを比較する"
     },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "91092744a816",
-      "t": "PhotoCraft のウェブ版はこの比較の大きな PSD を開けませんでした。テスト Mac で有料プランを求めたため、小さい604 MB PSD で Pixelmator Pro を計測できませんでした。[そのファイルでの別途テスト](/apps/reviews/photocraft/#performance) では PhotoCraft が C を、Compositor が A を獲得しました。"
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
-    },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",
       "t": "**Pixelmator Pro は写真編集、切り抜き、ポスターのテンプレートを1つのアプリにまとめています**。Mac 用アプリを買い切りで購入するか、Apple Creator Studio で利用できます。"
@@ -755,6 +747,10 @@
     "cmp:pixelmator:fb[2].q[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub、2026"
+    },
+    "cmp:pixelmator:speed[PhotoCraft]": {
+      "h": "d555a19bb504",
+      "t": "604 MB のレイヤー付き PSD を使って、M4 Mac で開くこと、PNG への書き出し、PSD の保存を Compositor と比較して計測しました。PhotoCraft は Pixelmator Pro に使ったより大きなファイルを開けなかったため、直接比較して計測することはしませんでした。"
     }
   }
 }

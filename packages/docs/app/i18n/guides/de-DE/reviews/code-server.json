@@ -101,8 +101,8 @@
       "t": "Eine TypeScript-Datei in VS Code (OSS). Die Funktion plan in Zeile 6 wird ausgewählt und eingeklappt. Dadurch wird der Funktionsrumpf in Zeile 7 ausgeblendet. Beim Ausklappen wird Zeile 7 wieder angezeigt. Anschließend springt der Cursor zurück zu Zeile 1."
     },
     "rev:code-server:perf": {
-      "h": "9a4eb835f530",
-      "t": "**Bei großen Dateien war VS Code am schnellsten, um Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim Bearbeiten vieler Stellen gleichzeitig.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
+      "h": "35a9bd4969f5",
+      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** Cursor sortierte etwas schneller als VS Code. VS Code war beim Umwandeln von Text in Großbuchstaben und beim Entfernen doppelter Zeilen etwas schneller."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -153,8 +153,8 @@
       "t": "Beide Editoren öffnen dieselben lokalen Ordner und Git-Repositories, ohne Projektdateien umzuwandeln."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Dokumentiert, nicht getestet"
+      "h": "5cbea556ec71",
+      "t": "Kopierte Einstellungen funktionierten"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",
@@ -173,12 +173,12 @@
       "t": "Funktionieren VS-Code-Erweiterungen in VS Code (OSS)?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**Das ist der wahrscheinlichste Grund, bei VS Code zu bleiben.** VS Code (OSS) bezieht Erweiterungen von Open VSX, einem separaten Katalog von Microsofts Marketplace. Dort finden Sie viele beliebte Erweiterungen, darunter GitLens, Prettier und ESLint."
+      "h": "0193ce8d5f95",
+      "t": "**Wir fanden 36 der 50 häufigsten VS Code-Erweiterungen in Open VSX.** Das ist der Katalog, den VS Code (OSS) verwendet. Dazu gehörten GitLens, Prettier und ESLint."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, die C#- und C++-Tools von Microsoft, Live Share und Remote SSH waren nicht dabei. Wenn deine Arbeit von einem dieser Tools abhängt, kann das ausschlaggebend sein."
+      "h": "62d6655f2266",
+      "t": "Pylance, die C#- und C++-Werkzeuge von Microsoft, Live Share und Remote SSH waren nicht dabei. Wenn Sie auf eines davon angewiesen sind, bedeutet ein Wechsel, einen Ersatz zu finden."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "Kannst du deine VS-Code-Tastenkürzel behalten?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Laut Coder können Sie Ihre VS-Code-Tastenkürzel übernehmen, sollten aber prüfen, welche davon funktionieren.** Wenn Sie den Editor selbst hosten, fängt Ihr Browser einige Tastenkürzel ab, zum Beispiel das zum Schließen eines Tabs."
+      "h": "ca438a3e30dc",
+      "t": "**Sie können Ihre VS Code-Tastenkürzel kopieren, so Coder.** In einer selbst gehosteten Sitzung kann der Browser ein Tastenkürzel dennoch abfangen und einen Browsertab schließen, wenn Sie eigentlich eine Datei schließen wollten."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +405,12 @@
       "t": "Wenn nur wenige Dateien geöffnet sind, reichen die normalen Tabs aus."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Wenn Sie das Fenster teilen, wird die Liste nach Seiten gruppiert. So sehen Sie, welche Datei wo ist. Sie können die Liste auch durchsuchen."
+      "h": "26871aab060a",
+      "t": "Wenn Sie das Fenster teilen, ist die Liste nach Seite gruppiert, sodass Sie erkennen können, wo welche Datei liegt. Geben Sie .test ein, um die Liste auf Dateien wie cart.test.ts und tax.test.ts einzugrenzen."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) mit dem Mod Vertical Tabs, der sechs geöffnete Dateien in zwei Gruppen neben dem Code auflistet"
+      "h": "90f65f2740f3",
+      "t": "Fünf erfundene TypeScript-Dateien sind in VS Code (OSS) geöffnet. Wenn Sie .test in der Tabs-Seitenleiste eingeben, grenzt sich die Liste auf cart.test.ts und tax.test.ts ein. Bei geleertem Filter öffnet ein Klick auf cart.test.ts diese Datei, dann kommt der Datei-Explorer zurück."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -701,20 +701,20 @@
       "t": "für eine Desktop-App, die auf demselben offenen Kern basiert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code war bei „Replace All“ in großen Dateien zuerst fertig.** Zed sparte beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+      "h": "35a9bd4969f5",
+      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** Cursor sortierte etwas schneller als VS Code. VS Code war beim Umwandeln von Text in Großbuchstaben und beim Entfernen doppelter Zeilen etwas schneller."
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "Drei Aufgaben, jeweils fünf Durchläufe auf einem Mac mini."
+      "h": "e4190445263b",
+      "t": "Drei bis fünf Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "24. Dezember 2026 · VS Code (OSS) lief in Agent-Native, wo der Store es installiert, und nicht als eigenständige Desktop-App. Wir verwendeten erfundene Textdateien mit etwa 47 und 95 MB. Die Ergebnisse sagen nichts über den Alltag mit kleinen Dateien aus. Wir haben weder das Starten der Apps noch das Öffnen von Dateien, Tippen, Erweiterungen oder Projekte mit vielen Dateien gemessen. Die Tests liefen auf einem Mac mini mit M4, 16 GB und macOS 26.6.2. Verwendet wurden VS Code 1.151.1, Zed 1.33.0 und VS Code (OSS), also code-server 4.150.0 in Agent-Native 0.2.2050. Alle waren abgemeldet, mit neuen Profilen, ohne zusätzliche Erweiterungen und mit deaktivierter KI und deaktivierten Updates. Es gab fünf Durchläufe, wobei die Apps abwechselnd zuerst an der Reihe waren. Jeder Durchlauf begann mit dem ersten Tastendruck und endete, sobald die fertige Datei auf dem Laufwerk gespeichert war. Ein Skript drückte die Tasten. Dieser Test ersetzt unsere früheren Bewertungen von VS Code und Zed vom 23. Dezember."
+      "h": "461b6db7311f",
+      "t": "27. Dezember 2026 · Wir haben Microsoft VS Code 1.151.1, Cursor (jetzt Grok Build) 3.36.4 und Zed 1.33.0 auf einem M4 Mac mini mit 16 GB Speicher und macOS 26.6.2 getestet. Wir haben frische Profile verwendet, uns abgemeldet und selbst erstellte Textdateien mit 27 und 49 MB verwendet. Wir haben jede gespeicherte Datei mit dem erwarteten Ergebnis abgeglichen. Wir haben Startzeit, das Öffnen von Dateien, das Tippen, KI oder Projekte mit vielen Dateien nicht gemessen. Kleine Dateien können andere Ergebnisse liefern.\n\nIn VS Code und Cursor hat eine Erweiterung jeden Befehl bis zur Meldung der App gestoppt, dass die Datei gespeichert wurde. Zed konnte sie nicht ausführen, daher haben wir von kurz vor dem Tastaturkürzel bis zur letzten Dateiänderung auf dem Datenträger gestoppt. Beim Sortieren und bei der Großschreibung wechselten sich VS Code und Cursor damit ab, wer zuerst startete. Wir haben bei beiden Aufgaben die geplanten drei Runden um zwei Runden erweitert, weil Cursors Zeiten für die Großschreibung um mehr als 15 % schwankten. Zed führte diese Aufgaben später am selben Tag aus. Wir haben Zed vor jeder Aufgabe neu gestartet und die anderen einmal pro Runde. Die Wiederholung beider Aufgaben mit einem Neustart vor jeder Runde änderte die Zeiten um höchstens 13,4 %, bei der Großschreibung in VS Code. Wir konnten in Zed bei der großen Datei keine nachfolgenden Leerzeichen entfernen, daher haben wir uns für diese Aufgabe vor der Zeitmessung für das Entfernen von Duplikaten entschieden. Alle drei wechselten sich damit ab, wer zuerst startete. Der Test vom 24. Dezember verwendete andere Dateien und Aufgaben, daher sind seine Zeiten nicht direkt vergleichbar."
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "VS Code (OSS) öffnet und speichert Dateien über einen kleinen lokalen Server. Die beiden anderen Editoren greifen direkt auf die Datei zu. Die gemessenen Zeiten für VS Code (OSS) beinhalten diesen Vorgang und die Arbeit von Agent-Native. VS Code (OSS) verwendet code-server 4.150.0, das nicht dieselbe Version wie VS Code 1.151.1 ist. Die App-Fenster waren gleich groß, aber der Textbereich nicht. In Agent-Native war er deutlich schmaler. Wir haben nicht gemessen, ob sich das auf die Zeit auswirkt. Für große Dateien haben wir bei beiden VS-Code-Versionen das Limit erhöht und allen drei Editoren für die Aufgaben dieselben Tastenkürzel zugewiesen. Vor den Aufgaben in jeder App klickten wir einmal in den Textbereich. Ohne diesen Klick übernahm VS Code (OSS) die Tastatureingaben nach dem App-Wechsel nicht wieder. Die Bewertung lässt zusätzlich zur besten Zeit 0,1 Sekunden pro Aufgabe zu, damit sehr kleine Abstände nicht zählen. Würden wir stattdessen 0,1 Sekunden pro Tastendruck zulassen, käme VS Code auf 50,0 (C), VS Code (OSS) auf 19,2 (D) und Zed auf 92,7 (A). Die Reihenfolge bliebe gleich."
+      "h": "f08301dd1ff0",
+      "t": "VS Code (OSS) hat seine Geschwindigkeitsbewertung aus unserem Test vom 24. Dezember. Er war nicht in dem Test mit Cursor enthalten."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -851,14 +851,6 @@
     "gr:reviews/code-server:Visual Studio Code:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
-    },
-    "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Wir haben Cursor nicht gestoppt, seit er zu Grok Build wurde."
-    },
-    "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",

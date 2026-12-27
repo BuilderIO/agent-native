@@ -193,20 +193,20 @@
       "t": "**匯入的 STEP 組件一開始會鎖在一起。** 它們沒有草圖或組合關係就到來了，所以請使用 Unlock Contents，並在零件應該滑動或轉動的位置加上接頭。"
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "列印前可以查看零件內部嗎？"
+      "h": "0b2edb30ff4f",
+      "t": "我該如何判斷孔是否完全貫通？"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**可以，剖面視圖能讓您檢視零件的切面。** 這個軸承板上的斜線，標示出切面穿過實體材料的位置。"
+      "h": "dc3052de5789",
+      "t": "**剖面檢視會切過零件。** 在這塊軸承板上，條紋標示實體材料。若孔沒有完全貫通，底部會留下一條材料。"
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "SolidCraft 中軸承板的剖面，切面上有斜線"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "使用剖切功能確認孔的深度。若要確認螺栓是否合適，也請檢查直徑。"
+      "h": "48fa75266948",
+      "t": "對螺栓來說，深度只是問題的一半。它的直徑也必須符合孔的尺寸。"
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",

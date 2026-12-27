@@ -169,8 +169,8 @@
       "t": "Nem as seções protegidas por senha nem as datas originais das páginas são mantidas na importação."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "Nenhuma encontrada"
+      "h": "3397774f9fef",
+      "t": "Nenhum caminho de volta encontrado"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "O relato sobre problemas com a palma da mão e o botão da caneta"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "O NoteCraft consegue encontrar minhas anotações de novo?"
+      "h": "43fed2711ea2",
+      "t": "Posso pesquisar entre páginas sem perder meu lugar?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",

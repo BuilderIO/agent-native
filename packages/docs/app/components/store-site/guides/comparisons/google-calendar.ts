@@ -1,7 +1,9 @@
+import { calendarTrial } from "../calendar-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googleCalendar: GuideData = {
+  trial: calendarTrial,
   slug: "google-calendar",
   grid: {
     apps: ["Google Calendar", "Agent-Native Calendar", "Thunderbird"],

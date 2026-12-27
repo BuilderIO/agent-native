@@ -565,12 +565,12 @@
       "t": "如何从 CapCut 保存字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "5d5aab46dfc0",
-      "t": "只有 Concat 能打开 CapCut 项目，而且只能单向打开为不带效果和转场的基础粗剪。"
+      "h": "7d7ce03cffe2",
+      "t": "只有 Concat 打开了我们的 CapCut 项目。10 个中有 7 个保留了我们检查的全部内容。"
     },
     "alt:capcut:compat.table.caption": {
-      "h": "89173d93a6b9",
-      "t": "Concat 在我们四个简单的 CapCut 项目中保留了每个项目的两处剪辑。它对其中三个没有音轨的项目提示了音频缺失。我们没有找到 10 个附带原始媒体的已发布项目。四个项目不足以评级。我们没有测试加密项目。"
+      "h": "e5cecd7ddea4",
+      "t": "我们找不到 10 个附带原始媒体、且允许我们复用的已发布 CapCut 项目。我们用自己合成的素材、声音和音乐在 CapCut 10.0.0 中制作了 10 个项目。在 Concat 0.2.14 中打开之前，我们固定了文件和检查项。删除中间片段、保存并重新打开后，10 个项目全部打开且保留了我们的编辑。其中 7 个通过了全部检查。两个可编辑标题变小且变粗了，一个硬切取代了 Right Flick 转场。我们没有测试把项目发回 CapCut。"
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -585,8 +585,8 @@
       "t": "预期效果"
     },
     "alt:capcut:compat.table.row[0].c[0]": {
-      "h": "5a724bcba229",
-      "t": "打开了我们全部 4 个项目"
+      "h": "6ca5b8742a3f",
+      "t": "10 项中有 7 项通过"
     },
     "alt:capcut:compat.table.row[0].c[1]": {
       "h": "178a301c5690",
@@ -609,8 +609,8 @@
       "t": "Kdenlive 无法将 CapCut 项目作为时间线导入；未完成的剪辑必须用源片段重新搭建。"
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "没有文档记载的导入方式"
+      "h": "492f6c0d727a",
+      "t": "未列出 CapCut 导入"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",
@@ -709,8 +709,8 @@
       "t": "**如果你在 iPhone 上剪辑，或围绕其手机模板制作视频，请继续使用 CapCut。** 付费 Pro 工具可以在剪辑时添加，但会阻止导出，直到将其移除或升级。\n\n**制作带字幕的短视频可以换用 Concat。** 它在你的设备上把语音变成带样式的标题，不过它仍是测试版，发布历史较短。\n\n**采访类视频、需要镜头间颜色一致时，可以选择 Kdenlive。** 评论者提到它起初有学习门槛，自动字幕需要 Python 和语音模型。\n\n**在较旧的笔记本上做基础剪辑，可以选择 Shotcut。** 一些评论者报告添加文本后卡顿，偶有冻结或崩溃。\n\n**如果你熟悉 Premiere Pro 布局并制作短视频，可以选择 FilmCraft。** 目前不要指望它处理其他编辑器的时间线，因为片段和标题可能丢失。"
     },
     "cmp:capcut:method": {
-      "h": "db367acee5e8",
-      "t": "本次比较使用了 CapCut 的文档和用户报告。CapCut 的图片是 CapCut 自己的，取自其 Mac App Store 页面。\n\n我们裁掉了图片中的标题，没有把它们与当前版本核对。在 Mac 上，我们在 Concat 0.2.14、Kdenlive 26.12、Shotcut 26.11.15 和独立版 FilmCraft 0.21.1 Mac 应用中打开了同样的 3 个项目。\n\n这些项目由脚本构建，使用了 Concat 的助手连接和 FilmCraft 的命令行工具。我们在窗口中检查了竖屏构图和交叉淡化。\n\nConcat、Kdenlive、Shotcut 和 FilmCraft 中显示的字幕来自 Tears of Steel。我们没有比较语音识别的准确率。\n\n在 Mac 上，Concat 的画廊显示“No templates yet”，并提供了把项目保存为模板的选项。我们在 Concat 的 Adjust 面板中看到了色轮和曲线，没有找到示波器。\n\n在 Kdenlive 中我们看到了色轮和示波器，还有降噪和防抖工具。我们也检查了 FilmCraft 的模板，并在其 Mac 应用中编辑了一个 SRT 字幕。\n\n在 Linux 上做的一项单独检查（Debian 13.7）中，我们使用 Concat 0.2.14 的窗口转录了合成旁白、导入和导出字幕、为裁切添加动画、添加溶解效果并导出竖屏视频。我们把 Hero 变速曲线应用于旁白，把 Montage 应用于视频。\n\n我们试了在蓝天上使用色键，并开启了降噪，但无法收听音频。Concat 在 Linux 上确认模板保存成功。\n\n我们没有尝试重新使用它。\n\n在 Linux 上，我们把一个圆环放在一个移动的辣椒上方。辣椒移动时，圆环保持不动。\n\n我们检查了标题、贴纸和蒙版控件以及已发布的源代码。追踪改变了字距。\n\n我们找到了手动位置关键帧，没有找到自动主体追踪。\n\n一个使用 pycapcut 的脚本生成了一个未加密的 CapCut 格式项目。我们从未在 CapCut 中打开过它。\n\n在 Linux 上的 Concat 中，我们打开项目文件夹，修改了标题大小，保存并重新打开了编辑内容。我们没有找到把可编辑时间线导出回 CapCut 的方法。\n\n我们试了一个带有独立字幕文件的 MP4。我们没有试加密项目，也没有把结果与 CapCut 中的原片比较。\n\n我们在 Mac 上于 Concat 0.2.14 中打开了一个 CapCut 10.0.0 项目文件夹。3 段片段全部按顺序出现，剪切点在 6 秒和 12 秒处。\n\n我们删除了中间片段并保存。这在 18 秒的时间线上留下了一个 6 秒的空缺。\n\n编辑之后我们没有重新打开它，也没有测试把它发回 CapCut。\n\n我们还在 Mac 上的 CapCut 10.0.0 中制作了 3 个 6 秒项目。Concat 0.2.14 在这 3 个项目中都保留了片段顺序，剪切点都在 1 秒和 3 秒处。删除中间片段并保存后，每次都留下了一个 2 秒的空缺。Concat 对每个项目都报告了音频解码错误。这些片段没有音轨。\n\n在同一台运行 macOS 26.6.2 的 M4 Mac 上，我们在 Kdenlive 26.12.0 和 FilmCraft 网页版 0.21.1 中试用了那个三片段项目。我们检查了两个应用的导入器，都没有找到对 CapCut 项目的支持。\n\n文件夹、项目文件和 ZIP 副本都无法作为时间线打开：Kdenlive 把项目文件放进了素材箱，成了一个没有时长的片段，FilmCraft 则以未知格式为由拒绝了它。两个应用都可以单独打开视频片段。\n\n在 Mac 上，我们在 Shotcut 26.11.15 中试了两个 CapCut 项目，一个在 Mac 上保存，一个在 Windows 上保存。它们都不能从 Open File 窗口打开，也不能拖到时间线上打开。\n\nGet 会安装 FilmCraft 0.21.1 的网页版。我们在 Chrome 159.0.8154.113（macOS 26.6.2）中运行了它，而不是在桌面应用中。\n\n我们还用脚本构建了 20 条 Premiere 时间线，从 Premiere Pro 导出了前 12 条，并在 FilmCraft 网页版和 Kdenlive 中测试了它们。在 FilmCraft 中没有一条能正确打开：时间线打开了，但片段一直缺失，即使我们使用 FilmCraft 的 Locate 命令去查找它们也一样。\n\n对于 Kdenlive，我们在每条时间线打开后立刻把它与 Premiere 的画面比较。其中 9 条已经看起来不对，所以判定失败，我们没有再在 Premiere 中打开它们。\n\n在其余时间线中，我们在 Mac 上的 Kdenlive 窗口里移动了一个剪切点，导出时间线后又在 Premiere 中打开。如果在那里能看到任何其他变化，就算失败。\n\n只能在文件内部发现的差异不算。我们用 AI 模型比较了画面。\n\n我们把 Kdenlive 的 3 个文件带回 Premiere。Kdenlive 文件中的片段位置不起作用，在制作它们的 Mac 上也不行，所以我们不得不重新为 Premiere 指定片段位置。\n\n我们没有把这一点算作失败。这是在 Kdenlive 26.12.0 中用我们的 12 条时间线测试 OpenTimelineIO 的导入和导出。\n\n我们从 Premiere 导出的 12 条时间线，在 Kdenlive 中稍作编辑后，没有一条能正确回来。Kdenlive 打开时其中 9 条已经看起来不对，另外 3 条回到 Premiere 后才失败，那里它们的镜头变小了。\n\n我们给 FilmCraft 在时间线交换上打了半分。在 Mac 上的脚本检查中，我们导入了一个自己制作的 8 秒 OpenTimelineIO 文件。\n\nFilmCraft 保留了 4 秒处的剪切点，但无法关联两个片段，即使我们先加载了它们也一样。在这次检查中我们没有测试与 Premiere 之间的往返。\n\nFilmCraft 可以导入 SRT 字幕并把它们保存为单独的 SRT 文件。在网页版中，导出的 MP4 和 MOV 同时保留了字幕和声音。\n\n在 Concat、Kdenlive 和 Shotcut 中，我们检查了这部 34.8 秒旅行影片开头、中间和结尾的水印。我们还使用 FilmCraft 的命令行工具打开了 Kdenlive 的一个 OpenTimelineIO 文件，并把我们的编辑保存为 XML 和 AAF 后重新打开。Kdenlive 文件打开时标题为空，3 个转场变成了交叉淡化，没有任何色彩调整，重新打开 XML 和 AAF 文件后标题丢失了；我们还没有试过反方向的操作。\n\nFilmCraft 的片段和图片展示的是 Mac 应用，我们还在那里把字幕烧录进了无声的 MP4 和 MOV 导出文件。降噪、绿幕、变速、字幕文件和免费 720p 导出这些检查用的是网页版 0.21.1。在那里，一个设置为在 8 秒内从 100% 慢到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放了。\n\n我们把 CapCut、Shotcut、Kdenlive 和 FilmCraft 的计时与这些功能检查分开进行。除非某一行描述的是单独检查，其他功能说法都来自所链接的文档。\n\n关于 Development，我们统计了 2025 年 12 月至 2026 年 11 月期间有带日期的公开发布的月份。Concat 有记录在案的完整月份是 3 个，FilmCraft 有 1 个。\n\n我们无法核实 CapCut 桌面版的发布日期。Kdenlive 没有代码变更图表，因为我们从 GitHub 读取的公开副本是镜像。"
+      "h": "fe3c3fe01434",
+      "t": "本次比较使用了 CapCut 的文档和用户报告。CapCut 的图片是 CapCut 自己的，取自其 Mac App Store 页面。\n\n我们裁掉了图片中的标题，没有把它们与当前版本核对。在 Mac 上，我们在 Concat 0.2.14、Kdenlive 26.12、Shotcut 26.11.15 和独立版 FilmCraft 0.21.1 Mac 应用中打开了同样的 3 个项目。\n\n这些项目由脚本构建，使用了 Concat 的助手连接和 FilmCraft 的命令行工具。我们在窗口中检查了竖屏构图和交叉淡化。\n\nConcat、Kdenlive、Shotcut 和 FilmCraft 中显示的字幕来自 Tears of Steel。我们没有比较语音识别的准确率。\n\n在 Mac 上，Concat 的画廊显示“No templates yet”，并提供了把项目保存为模板的选项。我们在 Concat 的 Adjust 面板中看到了色轮和曲线，没有找到示波器。\n\n在 Kdenlive 中我们看到了色轮和示波器，还有降噪和防抖工具。我们也检查了 FilmCraft 的模板，并在其 Mac 应用中编辑了一个 SRT 字幕。\n\n在 Linux 上做的一项单独检查（Debian 13.7）中，我们使用 Concat 0.2.14 的窗口转录了合成旁白、导入和导出字幕、为裁切添加动画、添加溶解效果并导出竖屏视频。我们把 Hero 变速曲线应用于旁白，把 Montage 应用于视频。\n\n我们试了在蓝天上使用色键，并开启了降噪，但无法收听音频。Concat 在 Linux 上确认模板保存成功。\n\n我们没有尝试重新使用它。\n\n在 Linux 上，我们把一个圆环放在一个移动的辣椒上方。辣椒移动时，圆环保持不动。\n\n我们检查了标题、贴纸和蒙版控件以及已发布的源代码。追踪改变了字距。\n\n我们找到了手动位置关键帧，没有找到自动主体追踪。\n\n兼容性评分只使用我们 12 月 27 日在 CapCut 中制作的 10 个项目。后面是更早的试用记录。\n\n一个使用 pycapcut 的脚本生成了一个未加密的 CapCut 格式项目。我们从未在 CapCut 中打开过它。\n\n在 Linux 上的 Concat 中，我们打开项目文件夹，修改了标题大小，保存并重新打开了编辑内容。我们没有找到把可编辑时间线导出回 CapCut 的方法。\n\n我们试了一个带有独立字幕文件的 MP4。我们没有试加密项目，也没有把结果与 CapCut 中的原片比较。\n\n我们在 Mac 上于 Concat 0.2.14 中打开了一个 CapCut 10.0.0 项目文件夹。3 段片段全部按顺序出现，剪切点在 6 秒和 12 秒处。\n\n我们删除了中间片段并保存。这在 18 秒的时间线上留下了一个 6 秒的空缺。\n\n编辑之后我们没有重新打开它，也没有测试把它发回 CapCut。\n\n我们还在 Mac 上的 CapCut 10.0.0 中制作了 3 个 6 秒项目。Concat 0.2.14 在这 3 个项目中都保留了片段顺序，剪切点都在 1 秒和 3 秒处。删除中间片段并保存后，每次都留下了一个 2 秒的空缺。Concat 对每个项目都报告了音频解码错误。这些片段没有音轨。\n\n在同一台运行 macOS 26.6.2 的 M4 Mac 上，我们在 Kdenlive 26.12.0 和 FilmCraft 网页版 0.21.1 中试用了那个三片段项目。我们检查了两个应用的导入器，都没有找到对 CapCut 项目的支持。\n\n文件夹、项目文件和 ZIP 副本都无法作为时间线打开：Kdenlive 把项目文件放进了素材箱，成了一个没有时长的片段，FilmCraft 则以未知格式为由拒绝了它。两个应用都可以单独打开视频片段。\n\n在 Mac 上，我们在 Shotcut 26.11.15 中试了两个 CapCut 项目，一个在 Mac 上保存，一个在 Windows 上保存。它们都不能从 Open File 窗口打开，也不能拖到时间线上打开。\n\nGet 会安装 FilmCraft 0.21.1 的网页版。我们在 Chrome 159.0.8154.113（macOS 26.6.2）中运行了它，而不是在桌面应用中。\n\n我们还用脚本构建了 20 条 Premiere 时间线，从 Premiere Pro 导出了前 12 条，并在 FilmCraft 网页版和 Kdenlive 中测试了它们。在 FilmCraft 中没有一条能正确打开：时间线打开了，但片段一直缺失，即使我们使用 FilmCraft 的 Locate 命令去查找它们也一样。\n\n对于 Kdenlive，我们在每条时间线打开后立刻把它与 Premiere 的画面比较。其中 9 条已经看起来不对，所以判定失败，我们没有再在 Premiere 中打开它们。\n\n在其余时间线中，我们在 Mac 上的 Kdenlive 窗口里移动了一个剪切点，导出时间线后又在 Premiere 中打开。如果在那里能看到任何其他变化，就算失败。\n\n只能在文件内部发现的差异不算。我们用 AI 模型比较了画面。\n\n我们把 Kdenlive 的 3 个文件带回 Premiere。Kdenlive 文件中的片段位置不起作用，在制作它们的 Mac 上也不行，所以我们不得不重新为 Premiere 指定片段位置。\n\n我们没有把这一点算作失败。这是在 Kdenlive 26.12.0 中用我们的 12 条时间线测试 OpenTimelineIO 的导入和导出。\n\n我们从 Premiere 导出的 12 条时间线，在 Kdenlive 中稍作编辑后，没有一条能正确回来。Kdenlive 打开时其中 9 条已经看起来不对，另外 3 条回到 Premiere 后才失败，那里它们的镜头变小了。\n\n我们给 FilmCraft 在时间线交换上打了半分。在 Mac 上的脚本检查中，我们导入了一个自己制作的 8 秒 OpenTimelineIO 文件。\n\nFilmCraft 保留了 4 秒处的剪切点，但无法关联两个片段，即使我们先加载了它们也一样。在这次检查中我们没有测试与 Premiere 之间的往返。\n\nFilmCraft 可以导入 SRT 字幕并把它们保存为单独的 SRT 文件。在网页版中，导出的 MP4 和 MOV 同时保留了字幕和声音。\n\n在 Concat、Kdenlive 和 Shotcut 中，我们检查了这部 34.8 秒旅行影片开头、中间和结尾的水印。我们还使用 FilmCraft 的命令行工具打开了 Kdenlive 的一个 OpenTimelineIO 文件，并把我们的编辑保存为 XML 和 AAF 后重新打开。Kdenlive 文件打开时标题为空，3 个转场变成了交叉淡化，没有任何色彩调整，重新打开 XML 和 AAF 文件后标题丢失了；我们还没有试过反方向的操作。\n\nFilmCraft 的片段和图片展示的是 Mac 应用，我们还在那里把字幕烧录进了无声的 MP4 和 MOV 导出文件。降噪、绿幕、变速、字幕文件和免费 720p 导出这些检查用的是网页版 0.21.1。在那里，一个设置为在 8 秒内从 100% 慢到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放了。\n\n我们把 CapCut、Shotcut、Kdenlive 和 FilmCraft 的计时与这些功能检查分开进行。除非某一行描述的是单独检查，其他功能说法都来自所链接的文档。\n\n关于 Development，我们统计了 2025 年 12 月至 2026 年 11 月期间有带日期的公开发布的月份。Concat 有记录在案的完整月份是 3 个，FilmCraft 有 1 个。\n\n我们无法核实 CapCut 桌面版的发布日期。Kdenlive 没有代码变更图表，因为我们从 GitHub 读取的公开副本是镜像。"
     },
     "cmp:capcut:row:captions.note": {
       "h": "d6629a92457a",
@@ -777,8 +777,8 @@
       "t": "CapCut 只在桌面版和网页版导入 SRT 文件，FilmCraft 则导入字幕并另存为新的 SRT 文件。Concat 可以导入、重新定时和导出 SRT 文件，不过超出最后一个镜头的行在导出时会切到黑屏播放。"
     },
     "cmp:capcut:row:exchange.note": {
-      "h": "31daabadf69d",
-      "t": "两款视频工具的开发者表示，CapCut 无法打开其他编辑器的时间线，也无法导出自己的时间线。Concat 打开了一份简单的 CapCut 项目，片段顺序正确，但我们没有找到将其发送回 CapCut 的方法。Shotcut 可以导出剪辑列表，Kdenlive 可以打开和保存 OpenTimelineIO。我们导出的 12 条 Premiere 时间线，没有一条能通过 Kdenlive 或 FilmCraft 完整保留。"
+      "h": "8940106a78d7",
+      "t": "两款视频工具的开发者表示，CapCut 无法打开其他编辑器的时间线，也无法导出自己的时间线。Concat 打开了我们全部 10 个 CapCut 项目，但两个标题发生了变化，一个转场消失了。Shotcut 可以导出剪辑列表，Kdenlive 可以打开和保存 OpenTimelineIO。我们导出的 12 条 Premiere 时间线，没有一条能通过 Kdenlive 或 FilmCraft 完整保留。"
     },
     "cmp:capcut:fb[0].love": {
       "h": "08c0783fff5e",
@@ -961,8 +961,8 @@
       "t": "我可以在其他编辑器中打开 CapCut 项目吗？"
     },
     "cmp:capcut:qa[2][1]": {
-      "h": "460e1b75455c",
-      "t": "**只有 Concat 可以，而且只能导入基础粗剪。** 选择“打开项目”，然后选中项目文件夹本身。\n\n效果、滤镜、转场、贴纸、关键帧和蒙版都会被省略，我们也没有找到传回可编辑时间线的方法。"
+      "h": "748c001bf254",
+      "t": "**只有 Concat 可以。** 我们 10 个项目中有 7 个通过了全部检查。请选择“打开项目”（Open project），并选择项目文件夹本身。\n\n效果、滤镜、转场、贴纸、关键帧和蒙版都会被省略，我们也没有找到把可编辑时间线传回去的方法。"
     },
     "cmp:capcut:qa[2][2]": {
       "h": "ca3f34db12d3",
@@ -999,14 +999,6 @@
     "gr:alternatives/capcut:CapCut:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "a1e58a13cb01",
-      "t": "Concat 打开了我们在 CapCut 中制作的全部四个简单项目。我们没有找到十个附带媒体的已发布项目。四个项目不足以评级。"
-    },
-    "gr:alternatives/capcut:Concat:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

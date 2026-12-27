@@ -189,24 +189,24 @@
       "t": "Envía un PDF si el cliente solo necesita ver o imprimir el logotipo. Si espera un archivo .ai editable, haz el trabajo en Illustrator."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "¿Funcionará tu tableta gráfica?"
+      "h": "d63cdb6b2e3e",
+      "t": "¿Qué tan fiable es la presión del lápiz en VectorCraft?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**Las tabletas de dibujo tienen informes de errores abiertos.** En el registro de errores de VectorCraft se informan de clics perdidos y líneas que ignoran la presión, aunque un usuario de Linux dice que una actualización lo solucionó en su caso."
+      "h": "03eb9ca5801b",
+      "t": "**Algunos usuarios de tabletas dicen que presionar más fuerte no cambia la línea.** El rastreador de errores de VectorCraft también tiene informes de clics perdidos. Un usuario de Linux dice que una actualización solucionó su problema."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "Nosotros no hemos probado una tableta. Los usuarios también informan de que hay que reasignar los atajos de apilamiento de capas en Mac y de que los puntos de control se bloquean tras la distorsión de envolvente."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "¿El trazado de imágenes da un resultado suficientemente bueno?"
+      "h": "1ad1cccb0056",
+      "t": "¿Qué tan fiel es una imagen trazada respecto al original?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**El trazado funciona mejor con ilustraciones estilizadas que con una copia fiel.** Los colores pueden desplazarse y los detalles finos pueden verse moteados, como en esta mariposa, donde el naranja se volvió marrón.\n\nExpand te permite recolorear formas individuales, pero eso es lento en una foto cargada. VectorCraft recomienda empezar con una imagen de no más de 1.500 píxeles de ancho."
+      "h": "bda581d18317",
+      "t": "**El naranja de la mariposa se volvió marrón tras el trazado.** Los detalles finos también pueden verse moteados. Por eso el trazado es un mejor punto de partida para una ilustración estilizada que para una copia fiel.\n\nExpand te permite recolorear formas individuales, pero es lento con una foto con mucho detalle. VectorCraft recomienda empezar con una imagen de no más de 1.500 píxeles de ancho."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "En Agent-Native, dos mods de solo lectura ayudan a pulir los iconos antes de exportarlos: Compare gaps marca el espacio irregular en una fila o columna de formas, y Flag fractional edges perfila las formas cuyos bordes quedan entre píxeles enteros a la escala de exportación."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "¿Cómo funciona con la tipografía, los archivos de impresión y la automatización?"
+      "h": "6441423ad246",
+      "t": "¿Puedo preparar un diseño para imprimir?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",
@@ -455,6 +455,10 @@
     "hl:vectorcraft[2].source": {
       "h": "0e606e5ba20f",
       "t": "Signs101, 2026"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator con un velero seleccionado en un póster de un lago de montaña y el panel de capas abierto"
     }
   }
 }

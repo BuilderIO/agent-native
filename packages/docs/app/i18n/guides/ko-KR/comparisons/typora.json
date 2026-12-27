@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Typora 릴리스 기록"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "Linux에서 라운드 세 번씩 Zettlr과만 MarkText를 측정했습니다. [Linux에서 당사 MarkText와 Zettlr 테스트](/apps/reviews/marktext/#performance)를 참조하세요."
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "Mac에서는 **Zettlr이 책 거의 전체를 잘라 내고 PDF로 저장하는 속도가 더 빨랐고, Typora는 웹 페이지로 저장하는 속도가 더 빨랐습니다.** 자르기에는 Typora가 약 1.86초, Zettlr이 0.24초가 걸렸습니다. PDF는 Typora가 약 6.2초, Zettlr이 3.7초, 웹 페이지(HTML)는 Typora가 약 1.9초, Zettlr이 2.8초가 걸렸습니다."
@@ -667,6 +659,30 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "가상의 Mountain Lakes 노트를 대상으로 mountain을 검색하는 Zettlr. 결과 목록에는 챕터 전반의 일치 항목이 표시되고, 하나를 선택하면 해당 챕터의 일치 위치가 열립니다."
+    },
+    "cmp:typora:add[0].metric": {
+      "h": "48b62f6a425a",
+      "t": "같은 Markdown 책을 사용한 Typora와 Zettlr"
+    },
+    "cmp:typora:add[0].summary": {
+      "h": "4dafdb78355a",
+      "t": "세 라운드로 진행한 별도의 테스트에서는 Zettlr이 책을 더 빨리 잘라 내고 저장했습니다. Typora는 HTML 내보내기를 더 빨리 마쳤습니다. 맨 끝에 붙여넣었을 때 Typora는 줄바꿈과 제목을 표시하는 “# ”를 빠뜨렸습니다. 그래서 두 앱 모두에서 해당 작업을 선택 영역 위에 붙여넣기로 교체했습니다. 주요 등급은 여전히 여섯 라운드 테스트를 기준으로 합니다."
+    },
+    "cmp:typora:add[0].method": {
+      "h": "78c428afbf61",
+      "t": "동일한 1,828,228 바이트 책으로 Mac에서 Typora 1.14.18과 Zettlr 4.11.1을 사용했습니다. Zettlr 복사본에는 표시 줄도 있었습니다. 1라운드와 3라운드에서는 Typora가 먼저 갔습니다. 자르기 결과는 그대로 유지하고 짧은 열기 작업은 HTML 내보내기로 교체했습니다. 두 앱 모두 Save 전에 같은 일시 정지가 있었습니다. 자른 뒤 250 ms, 붙여넣은 뒤 300 ms였습니다. HTML은 마지막 확인부터 시간을 측정하고 파일의 끝을 검사했습니다. 각 측정에는 앱이 끝났는지 확실하게 하기 위한 고정 1초 대기가 포함됐습니다. 그 시간은 두 앱 모두에서 뺐습니다. 파일 검사는 약 12 ms 차이가 났습니다."
+    },
+    "cmp:typora:add[0].scope": {
+      "h": "da91f3222bcc",
+      "t": "한 대의 Mac에서 세 차례 테스트 · 2026년 12월 27일"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "Linux에서 Zettlr과 비교해 1.8 MB 책을 자르고 저장하고 HTML과 PDF로 내보내는 시간을 측정했습니다. Typora는 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "2026년 12월 26일 · Zettlr와 진행한 별도 테스트 결과입니다. MarkText는 그 테스트에 포함되지 않았으므로 두 등급을 비교하지 마세요."
     }
   }
 }

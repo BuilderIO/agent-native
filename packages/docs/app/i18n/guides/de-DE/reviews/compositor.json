@@ -201,16 +201,16 @@
       "t": "**Compositor kann keine PXD-Dateien öffnen.** Pixelmator Pro kann stattdessen ein PNG oder eine PSD exportieren."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "Was funktioniert gut für Poster, und wo gibt es noch Schwächen?"
+      "h": "3dfb237b5140",
+      "t": "Kann ich ein Poster mit mehreren Ebenen weiter bearbeiten?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor eignet sich für Grafiken mit Ebenen auf dem Mac, die Sie im eigenen .comp-Format speichern.** Überschriften, Ebenen und Masken bleiben bearbeitbar, wenn Sie ein Projekt erneut öffnen. In unserem Geschwindigkeitstest auf dem Mac öffnete und exportierte Compositor eine große Datei mit Ebenen schneller als PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "Im Fehler-Tracker berichten Nutzer von Problemen im Alltag: Änderungen an Schriftgröße oder Laufweite betrafen eine ganze Textebene statt nur die ausgewählten Wörter, Tastenkürzel funktionierten auf nicht englischen Tastaturen nicht, und das Aufheben einer Auswahl oder der Wechsel zwischen aktiven Ebenen sorgte für Schwierigkeiten."
+      "h": "0fb133acc3d5",
+      "t": "Nutzer im Bug-Tracker berichten, dass das Ändern von Schriftgröße oder Zeichenabstand manchmal die ganze Ebene veränderte, wenn sie nur wenige Wörter ausgewählt hatten. Andere hatten Schwierigkeiten, eine Auswahl aufzuheben, Ebenen zu wechseln oder Tastenkürzel auf nicht-englischen Tastaturen zu verwenden."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "Sollten Sie ChatGPT oder Claude verbinden?"
+      "h": "8f4852c6f8a1",
+      "t": "Können ChatGPT oder Claude die Ebenen in meinem Projekt bearbeiten?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**Verbinden Sie einen Assistenten nur, wenn er am geöffneten Projekt arbeiten soll.** Der Code von Compositor unterstützt das Untersuchen und Bearbeiten von Layern, aber wir haben beides weder mit ChatGPT noch mit Claude versucht."
+      "h": "350bb4a74ca6",
+      "t": "Die Mac-App von Compositor enthält Code, mit dem ein Assistent Ebenen über MCP prüfen und bearbeiten kann, wir haben dies jedoch weder mit ChatGPT noch mit Claude ausprobiert. **Die Agent-Native-Version deaktiviert die MCP-Automatisierung.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "Alle anderen Funktionen in diesem Test können Sie nutzen, ohne eine der beiden Apps zu verbinden. In der Version aus dem Agent-Native Store ist die MCP-Automatisierung ausgeschaltet und es wird ein privater Einstellungsordner verwendet. macOS kann aber weiterhin kürzlich verwendete Dateien mit anderen Compositor-Kopien teilen."
+      "h": "c494bb2e1e11",
+      "t": "Alles andere in dieser Bewertung können Sie erledigen, ohne eines der beiden zu verbinden. Die Agent-Native-Version verwendet einen privaten Einstellungsordner, allerdings kann macOS die zuletzt verwendeten Dateien weiterhin mit anderen Kopien von Compositor teilen."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**Alle 12 Ebenen überlebten, aber die Farben änderten sich.** In unserem Nebelfoto wurden grüne Schatten senfgelb und der Export enthielt kein Blau.\n\nCompositor warnte uns, dass Anpassungen anders aussehen könnten."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "Wird Ihre Schrift vollständig angezeigt?"
+      "h": "656caf8e5e06",
+      "t": "Passt die Beschriftung auf meinem Poster?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -485,20 +485,20 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor war auf dem Mac bei allen drei Aufgaben schneller**, am deutlichsten beim Export einer PNG-Datei in voller Größe (etwa 1,6 Sekunden gegenüber 3,3 bei PhotoCraft). Beim Öffnen der 604 MB großen PSD war der Abstand geringer (etwa 2,6 Sekunden gegenüber 3,1), beim Speichern der PSD mit Ebenen noch kleiner (etwa 3,9 Sekunden gegenüber 4,2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter der B-Note (75). Der kleine Notenunterschied ist also nicht besonders aussagekräftig. Bei Compositor war noch ein schwacher Rest des Öffnen-Dialogs zu sehen, als unsere Zeitmessung das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B-Note erreichen.\n\nBeide Editoren ließen jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Rasterebenen unverändert. Es waren einfache Bildebenen. Der Test sagt daher nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben.\n\nWir haben die Zeitmessung für Photoshop in diesem Vergleich noch nicht abgeschlossen."
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten** in einem Mac-Test gegen GIMP und PhotoCraft. In einem separaten Test mit einer größeren Datei exportierte Compositor ein PNG in etwa der Hälfte der Zeit, die PhotoCraft brauchte."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "Medianzeiten für drei Aufgaben mit einer 604 MB großen PSD-Datei mit drei Ebenen, je drei Durchläufe · 26. Dezember 2026"
+      "h": "1f70bee3c045",
+      "t": "Zwei Mac-Tests und ein Linux-Test, mit je drei Aufgaben · 26. und 27. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "Am 26. Dezember 2026 führten wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 im Webbrowser Google Chrome 159.0.8154.113 auf demselben Mac mini aus (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, Display mit 1920 × 1080 Pixeln). Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die für einige Funktionsprüfungen auf dieser Seite verwendete Version, haben wir nicht zeitlich gemessen. Nach Übungsdurchläufen führte jede App drei gewertete Durchläufe mit einer synthetischen, unkomprimierten RGB-PSD-Datei mit 8192 × 6144 Pixeln (604 MB) und drei deckenden 8-Bit-Rasterebenen aus. Für jede Aufgabe zählt der mittlere Messwert. Vor jeder PhotoCraft-Runde versetzten wir das Ordnerfenster in denselben Ausgangszustand. Die Messung des Öffnens begann mit der Bestätigung der Datei im Dateiauswahldialog und endete nach der letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um die Reaktion des Editors zu prüfen. Dazu zählte auch PhotoCrafts Speicherbestätigungsdialog. Bei Compositor war noch ein schwacher Rest des Öffnen-Dialogs zu sehen, als unsere Zeitmessung das Bild als bereit erfasste. Die gemessene Öffnungszeit könnte bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B-Note erreichen. PNG-Export und PSD-Speicherung mit Ebenen wurden vom Auslösen des Befehls bis zur letzten Dateiänderung gemessen. Die Eingabe des Pfads und die fünfsekündige Stabilitätsprüfung waren ausgenommen. Wir prüften jedes fertige Bild selbst, bevor wir die Zeiten aufriefen, und verifizierten jedes Pixel in der PNG-Datei, der PSD-Vorschau und allen drei Ebenen. Wir haben die Zeitmessung für Photoshop in diesem Vergleich noch nicht abgeschlossen."
+      "h": "379077ebf2a4",
+      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt die mittlere Zeit. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des geöffneten Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir in einem separaten Test mit GIMP und PhotoCraft gemessen, der unten gezeigt wird."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Wir haben eine Datei mit drei Ebenen auf einem Mac getestet. Dabei haben wir die Webversion von PhotoCraft und die Mac-App Compositor gemessen. Photoshop war nicht Teil dieses Tests."
+      "h": "3c5549e0e04b",
+      "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir haben Photoshop nicht gegen Compositor gemessen. Die Dateien enthielten nur einfache Bildebenen."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -663,14 +663,6 @@
     "orig:photoshop:st:compositor-removing-objects.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "Wir haben noch keine verwertbaren Photoshop-Zeiten für das Öffnen einer großen PSD, den Export einer PNG und das Speichern einer PSD mit Ebenen. Die Speichern-Dialoge haben unserem Timer nicht mitgeteilt, wo die Datei gespeichert wird, daher haben wir den Timer angepasst und testen ihn noch."
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "hl:compositor[0].text": {
       "h": "624937724c76",

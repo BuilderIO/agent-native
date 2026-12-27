@@ -461,8 +461,8 @@
       "t": "没有办法"
     },
     "alt:powerpoint:compat.table.row[1].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "1a481abafebe",
+      "t": "不支持导入 PowerPoint"
     },
     "alt:powerpoint:compat.table.row[1].c[2]": {
       "h": "5f62b32e42ed",
@@ -473,8 +473,8 @@
       "t": "11 个文件中有 11 个成功打开"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "cdc09e2489fe",
+      "t": "Google 列出了 .ppt"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
       "h": "77b48ddd3b4d",
@@ -765,36 +765,60 @@
       "t": "未评分"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "我们没有在 Google Slides 中打开这些 PowerPoint 文件，因为它需要 Google 账号。"
+      "h": "59e9078f4689",
+      "t": "我们只对一份演示文稿进行了计时。我们尚未检查一组 PowerPoint 文件在 Google Slides 中编辑和保存后保留得如何。"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "我们没能找到公平比较 Google Slides 与此处其他应用速度的方法。它需要连接 Google 的服务器，因此我们的耗时也会受到网络连接影响。"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "我们没有给 PowerPoint 的速度评分。在一次试运行中，三项任务里有两项太快，无法可靠计时。"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "284ae50d4fd7",
-      "t": "这个速度评级比较的是 DeckCraft 网页版与 Pitch 和 Open Slide（不是 PowerPoint，也不是 DeckCraft Mac 版）。DeckCraft 的 D 接近 C。如果我们的计时器在 Open Slide 的开头和每次图片切换处都停早了 57 ms，而在 DeckCraft 中没有，DeckCraft 就会得 C。"
+      "h": "1b265848939d",
+      "t": "这个速度评级针对的是 DeckCraft 的网页版，也就是 Agent-Native 安装的版本，并与 Pitch 和 Open Slide 进行比较。在我们单独与 PowerPoint 的测试中，DeckCraft 的 Mac 应用得到了 B。DeckCraft 的 D 距离 C 不远。如果我们的计时器在打开时和 Open Slide 的每次图片切换时都提前 57 ms 停止，但 DeckCraft 没有这样，DeckCraft 就会得到 C。"
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "这个速度评级来自 Open Slide 与 Pitch 和 DeckCraft 的计时对比，不是 PowerPoint。在更严格的计数下接近 C。"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "保存 3 轮，打开和复制 5 轮 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "2c152ec6a536",
+      "t": "**DeckCraft 复制 31 张幻灯片用了 0.57 秒，PowerPoint 用了 1.74 秒。** PowerPoint 保存文件用了 0.65 秒，DeckCraft 用了 1.31 秒。两款应用打开都用了大约 3 秒。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f38f6bb75cf7",
+      "t": "2026 年 12 月 27 日 · 我们在一台装有 M4 Max 的 Mac 上使用了 PowerPoint for Mac 16.118 和 DeckCraft 的 Mac 应用 0.20.0。两款应用都打开了同一份 66 MB 演示文稿的新副本，其中有 31 张幻灯片，而且我们轮流让不同的应用先开始。每项任务我们都采用中间的时长。\n\n打开在第一张幻灯片和幻灯片列表完全绘制出来时结束。我们从保存下来的录屏中读取这一时刻，因为 DeckCraft 的更新提示和 PowerPoint 的欢迎小贴士有时会在之后改变屏幕。在第 11 轮中，提示与完成绘制的幻灯片同时出现，所以 DeckCraft 的计时包括了它。复制在 PowerPoint 中按 Command-D 开始，在 DeckCraft 中点击 Duplicate Selected Slides 开始，并在幻灯片列表不再变化时结束。保存时，我们在整个演示文稿中更改了一个词，按下 Command-S 后等待文件完成。\n\n这台 Mac 上还有其他任务在运行。我们计划只有在每项任务开始前处理器至少有一半空闲时，才计入该轮。为此我们舍弃了第 8 轮和第 9 轮，第 6 轮也不完整。我们为打开和复制各运行了 5 轮，因为它们的时长相差超过 15%。即使 DeckCraft 开始前这台 Mac 比我们的上限更忙，我们仍保留了复制的第 13 轮。没有它，两款应用的评级也不变。我们还尝试了在整个演示文稿中替换一个词，但两款应用都在 0.4 秒内完成，太快了，无法评级。"
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "我们在同一台 Mac 上，将打开和导出一份有 465 张幻灯片的演示文稿与 DeckCraft 进行了计时对比。Google Slides 在线运行，DeckCraft 在本地运行。PowerPoint 不在此次测试范围内。"
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "4718d879e4be",
+      "t": "我们测试了 PowerPoint for Mac 与 DeckCraft for Mac 在打开、复制和保存一份 31 张幻灯片的演示文稿时的耗时。"
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "ec81eab1dd48",
+      "t": "我们测试了 DeckCraft 的 Mac 应用与 PowerPoint for Mac 的耗时。Agent-Native 安装的是网页版。"
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "打开和导出一份 465 张幻灯片的演示文稿"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "打开操作三轮，每次导出五轮 · Mac · 2026年12月27日"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides 用 19 秒生成了 PDF。DeckCraft 用了三分多钟，但在保存 PowerPoint 文件时只用了 0.18 秒，而 Google 用了 6.11 秒。"
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "我们在同一台 Mac 上的 Chrome 159 中打开了同一份有 465 张幻灯片的 PowerPoint 演示文稿的新副本。Google Slides 在线运行，DeckCraft web 0.20.0 在本地运行。Google 在计时前转换了文件，丢失了 310 个幻灯片编号。DeckCraft 替换了字体。当最后一张幻灯片及其徽标出现且其缩略图被选中时，我们停止计时。对于导出，我们计时到下载完成为止。我们在第一轮重试了 Google 生成的占位 PDF。全部 20 次已完成的导出都有 465 页或 465 张幻灯片，并且与每个应用导入的文本一致。我们轮换了哪个应用先运行，从 Google 开始。我们进行了三轮，并因为时间变化超过 15%，为两种导出各增加了两轮。Google 的 PowerPoint 下载包括了网络等待时间，范围为 5.1 秒至 9.1 秒。该下载的范围除以中位数的比例为 65.4%，Google 的 PDF 为 23.3%，DeckCraft 的 PowerPoint 文件为 15.2%。"
     }
   }
 }

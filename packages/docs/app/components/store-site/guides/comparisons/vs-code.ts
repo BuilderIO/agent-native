@@ -1,3 +1,4 @@
+import { cursorTrial } from "../cursor-performance";
 import { vsCodeTrial } from "../vs-code-performance";
 import type { GuideData } from "./types";
 
@@ -436,7 +437,24 @@ export const vsCode: GuideData = {
       ],
     },
   ],
-  trial: vsCodeTrial,
+  trial: {
+    ...cursorTrial,
+    separateGradeSources: {
+      shared: "VS Code",
+      other: "Cursor",
+      extra: "VS Code (OSS)",
+      sentence:
+        "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
+    },
+  },
+  additionalTrials: [
+    {
+      ...vsCodeTrial,
+      graded: true,
+      apart: true,
+      metric: "VS Code, VS Code (OSS) and Zed on December 24",
+    },
+  ],
   questions: [
     [
       "Isn’t VS Code already open source?",

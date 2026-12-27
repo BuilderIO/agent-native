@@ -157,12 +157,12 @@
       "t": "Selecionar a pasta de imagens restaurou as imagens ausentes, mas o DesignCraft as incorporou ao arquivo. As imagens EPS continuaram ausentes."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "Como o DesignCraft lida com um artigo longo?"
+      "h": "3a30a1b7efc0",
+      "t": "O texto se ajusta quando eu movo uma imagem?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Você pode mover uma imagem mesmo depois de diagramar o artigo.** Veja as colunas se estreitarem de um lado da pintura e ocuparem o espaço que ela deixa livre."
+      "h": "4ef76f12a95b",
+      "t": "**As colunas se refluem quando você move a pintura.** As linhas encurtam do lado para o qual ela se move e preenchem o espaço que ela deixou para trás."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Arquivos .indd importados perderam texto.** A ferramenta de importação separada do DesignCraft abriu os quatro que experimentamos, e todos perderam texto."
+      "h": "deb83454920a",
+      "t": "A ferramenta separada de importação do DesignCraft abriu os quatro arquivos .indd que testamos. **Todos os arquivos perderam texto.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "O DesignCraft também descarta notas finais sem aviso, e não consegue salvar de volta para .indd."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "É fácil mudar o estilo de um layout?"
+      "h": "aba0aba645bb",
+      "t": "Posso mudar todos os títulos de um boletim de uma só vez?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -393,12 +393,12 @@
       "t": "Compare a alternativa gratuita ao InDesign"
     },
     "orig:indesign:win.alt": {
-      "h": "d07c8f27b90e",
-      "t": "Uma página com círculos e quadrados coloridos no InDesign, com um quadrado selecionado e suas configurações à direita"
+      "h": "65fb5a69c25a",
+      "t": "A folha de trabalho Open-o-Meter feita no InDesign, com dez perguntas em vermelho e uma escala que vai de totalmente fechado a totalmente aberto"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "d07c8f27b90e",
-      "t": "Uma página com círculos e quadrados coloridos no InDesign, com um quadrado selecionado e suas configurações à direita"
+      "h": "65fb5a69c25a",
+      "t": "A folha de trabalho Open-o-Meter feita no InDesign, com dez perguntas em vermelho e uma escala que vai de totalmente fechado a totalmente aberto"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",

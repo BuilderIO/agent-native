@@ -173,8 +173,8 @@
       "t": "Qué puedes esperar"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "Documentado, sin probar"
+      "h": "39187566135a",
+      "t": "Se lee si no hay AGENTS.md"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",
@@ -257,24 +257,16 @@
       "t": "La experiencia de un desarrollador con un modelo local"
     },
     "rev:opencode:story:models.credit[10]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:opencode:story:models.credit[11]": {
-      "h": "bb5da23f0127",
-      "t": "La propia imagen de OpenCode"
-    },
-    "rev:opencode:story:models.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
     "rev:opencode:story:several.heading": {
-      "h": "317c808f777a",
-      "t": "¿Puede OpenCode trabajar en varios proyectos a la vez?"
+      "h": "7e0cbf4bb8f3",
+      "t": "¿Cómo sigo la pista de varias tareas de programación a la vez?"
     },
     "rev:opencode:story:several.b[0].t[0]": {
-      "h": "0595da1aadf0",
-      "t": "**Sí, pero Claude Code también puede hacerlo, así que no es motivo para cambiarte.** La aplicación de escritorio de OpenCode muestra los proyectos en una lista lateral o asigna una pestaña a cada uno. La vista de terminal de Claude Code los agrupa según si necesitan una respuesta, están en curso o han terminado, lo que ayuda cuando varios finalizan a la vez."
+      "h": "38cb61c5167c",
+      "t": "**La app de escritorio de OpenCode da a cada tarea una entrada en la barra lateral o su propia pestaña.** La vista de terminal de Claude Code las agrupa según cuáles necesitan una respuesta, lo que ayuda cuando varias terminan a la vez."
     },
     "rev:opencode:story:several.b[1].img[0].alt": {
       "h": "a2009b18eb84",
@@ -341,8 +333,8 @@
       "t": "¿Puedes revisar los cambios antes de conservarlos?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**Sí, y las dos aplicaciones de escritorio son parecidas en este aspecto.** Ambos fabricantes dicen que sus aplicaciones muestran los archivos modificados junto al chat, te permiten comentar una línea para que el agente la corrija e incluyen un navegador."
+      "h": "dcaf3955fd25",
+      "t": "**Puedes comentar en la línea exacta que quieres que el agente corrija.** Ambos fabricantes dicen que sus apps de escritorio muestran los archivos cambiados junto al chat e incluyen un navegador."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",

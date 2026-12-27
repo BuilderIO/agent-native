@@ -193,20 +193,20 @@
       "t": "**Montagens STEP importadas começam travadas juntas.** Elas chegam sem esboços ou mates, então use Unlock Contents e adicione juntas onde as peças devem deslizar ou girar."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "Posso ver o interior de uma peça antes de imprimi-la?"
+      "h": "0b2edb30ff4f",
+      "t": "Como sei se um furo atravessa a peça por completo?"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**Sim, uma vista em corte permite inspecionar uma fatia da peça.** As linhas nesta placa de rolamento mostram onde o corte atravessa o material sólido."
+      "h": "dc3052de5789",
+      "t": "**Uma vista em corte atravessa a peça.** Nesta placa de rolamento, as listras marcam o material sólido. Um furo que para no meio deixa uma faixa de material no fundo."
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "Um corte em uma placa de rolamento no SolidCraft, com linhas diagonais nas faces cortadas"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "Use o corte para conferir até onde vai um furo. Para saber se um parafuso cabe, confira também o diâmetro."
+      "h": "48fa75266948",
+      "t": "A profundidade é só metade da pergunta para um parafuso. O diâmetro dele também precisa caber no furo."
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",

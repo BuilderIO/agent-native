@@ -245,12 +245,12 @@
       "t": "텍스트를 덮은 주석에 관한 리뷰어의 보고서"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "페이지 번호를 믿어도 되나요?"
+      "h": "ec85b025df44",
+      "t": "표가 Word에서와 같은 페이지에 머무르나요?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**동료가 페이지를 알려 줬다면 표 제목으로 찾아보세요.** 페이지 수가 같아도 표가 다음 페이지로 넘어갈 수 있어요."
+      "h": "4fed5c9ee31d",
+      "t": "**페이지 수는 같아도 표가 다음 페이지로 넘어갈 수 있습니다.** 동료가 Word의 특정 페이지를 알려준다면, 표 제목을 기준으로 찾는 편이 더 낫습니다."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "셀을 합치고, 행을 정렬하고, 제목을 반복할 수 있습니다. 사용자는 **열 너비 이동과 테이블 스타일 변경 어려움을** 보고했습니다.\n\n넓은 사진이 텍스트 두 열 위에 자리할 수 있습니다. WordCraft는 이미지 주변 텍스트 줄바꿈을 안내하지만, Word 차트는 표시만 할 수 있고 편집할 수는 없습니다."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "표 도구가 위에 열린 WordCraft의 여행 날짜 표."
+      "h": "2fe90dec664f",
+      "t": "WordCraft에서 철도 일정표의 도착 열 너비 넓히기"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

@@ -425,16 +425,16 @@
       "t": "連線方面，請匯入 DataGrip 專案資料夾，並**另外提供密碼和 SSH 金鑰**。產生符合綱要的指令碼或比較完整資料表需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL 檔案能開啟；連線未知"
+      "h": "f02a9ee342da",
+      "t": "可開啟 SQL 檔案；不能匯入連線"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "比對是 Premium 功能"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "我們尚未檢查 DbGate 是否能匯入 DataGrip 連線。請備好伺服器位址、使用者名稱和密碼。"
+      "h": "96f91651caaa",
+      "t": "DbGate 未列出 DataGrip 匯入。請備妥伺服器位址、使用者名稱和密碼。"
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

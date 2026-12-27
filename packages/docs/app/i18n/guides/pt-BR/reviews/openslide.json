@@ -173,16 +173,16 @@
       "t": "Como os agentes conferem seus slides"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "Como funciona na hora de apresentar?"
+      "h": "0a84b1c43d1e",
+      "t": "Posso manter os tópicos da fala fora dos slides?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**As anotações do apresentador ajudam você a explicar um slide sem deixá-lo carregado.** Se for compartilhar a apresentação depois, inclua no slide detalhes importantes, como datas, para que as pessoas possam encontrá-los sem você."
+      "h": "6c2fef0cdd41",
+      "t": "**A vista do apresentador permite ler as notas do orador sem colocá-las no slide.** Se você compartilhar a apresentação depois, mantenha informações essenciais, como datas, no slide, para que os leitores encontrem sem a sua ajuda."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "Faça um ensaio antes de uma videochamada. Uma pessoa que apresentou relatou que sair do modo de tela cheia encerrou a apresentação e sugeriu usar o modo do apresentador em uma janela."
+      "h": "df7de34b7461",
+      "t": "Um apresentador relatou que sair da tela cheia encerrou a palestra. Ele sugeriu abrir o modo de apresentador em uma janela para videochamadas."
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,8 +209,8 @@
       "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "O que posso enviar a um cliente?"
+      "h": "ad0d45fdb6ed",
+      "t": "O que um cliente pode ver ou editar depois da exportação?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",

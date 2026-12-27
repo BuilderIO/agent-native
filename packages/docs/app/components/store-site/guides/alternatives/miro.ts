@@ -31,7 +31,7 @@ export const miroAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Both grades cover opening the same 10 published flowcharts in the .mmd format Miro exports for Mermaid diagrams. We didn’t export them from Miro or test the return trip.",
+        "We opened the same 10 published Mermaid flowcharts in both apps. They use the .mmd format Miro exports. We didn’t export them from Miro or test a return trip.",
     },
     body: "**Whole Miro boards don’t transfer as editable files.** Neither Excalidraw nor Mermaid Live Editor imports a Miro board, so new live drawings start from scratch there.",
     evidence: {

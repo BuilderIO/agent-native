@@ -269,12 +269,12 @@
       "t": "Können Sie eine Schaltfläche überall aktualisieren, wo sie vorkommt?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "656ca2019b4e",
-      "t": "**Ändern Sie einen Button, und seine verknüpften Kopien aktualisieren sich in der ganzen Datei.** Wenn Sie die Haupt-Schaltfläche unten von Weiß auf Orange ändern, aktualisieren sich alle vier Produktkarten auf einmal."
+      "h": "f35ef054653c",
+      "t": "Wir haben die Haupt-Schaltfläche von Weiß zu Orange geändert. **Alle vier Produktkarten haben die Änderung sofort übernommen.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "661f6548211e",
-      "t": "**Für eine Schaltfläche, die in mehreren Dateien verwendet wird, wählen Sie die Team-Bibliotheken von Figma.** Hier werden verknüpfte Kopien innerhalb eines Designs aktualisiert, aber Sie können die Änderung nicht für andere Dateien veröffentlichen."
+      "h": "7d92cff03ded",
+      "t": "FigCraft hält diese Kopien nur innerhalb einer Datei synchron. Die Team-Bibliotheken von Figma lassen dich die Änderung in andere Dateien veröffentlichen."
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -539,14 +539,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir die Zeiten gemessen und alle Durchläufe"
-    },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "Wir haben FigCraft, OpenPencil und Agent-Native Design ohne Internetverbindung gestoppt. Figma speichert seine Dateien online, daher würden seine Zeit seine Server und Ihre Verbindung umfassen."
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

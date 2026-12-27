@@ -269,12 +269,12 @@
       "t": "可以一次更新所有出現的按鈕嗎？"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "656ca2019b4e",
-      "t": "**更改一個按鈕，其連結副本會在整個檔案中同步更新。** 將下方主按鈕從白色切換為橘色，會一次更新全部四張產品卡片。"
+      "h": "f35ef054653c",
+      "t": "我們把主要按鈕從白色改成橘色。**四張產品卡片同時套用了變更。**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "661f6548211e",
-      "t": "**若要在多個檔案中共用按鈕，請選擇 Figma 的團隊元件庫。**在這裡，連結的副本會在同一個設計中更新，但無法將變更發布到其他檔案。"
+      "h": "7d92cff03ded",
+      "t": "FigCraft 只會在同一個檔案內讓這些副本保持同步。Figma 的團隊程式庫可以讓你把變更發佈到其他檔案。"
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -539,14 +539,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "計時方式和每次測試結果"
-    },
-    "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "75492a9ac3b9",
-      "t": "我們在沒有網際網路連線的情況下計時測量了 FigCraft、OpenPencil 和 Agent-Native Design。Figma 將檔案儲存在線上，因此其時間會包含其伺服器和你的連線時間。"
-    },
-    "gr:reviews/figcraft:Figma:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

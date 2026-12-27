@@ -317,8 +317,8 @@
       "t": "Puede que su empresa aún tenga que autorizar otra app de correo, y **la cuenta del trabajo debe poder enviar mensajes, no solo recibirlos**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "2a97b62fa263",
-      "t": "No probado por nosotros; los creadores dicen que la app de escritorio lo importa"
+      "h": "1a8478716764",
+      "t": "App de escritorio, según sus creadores"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",

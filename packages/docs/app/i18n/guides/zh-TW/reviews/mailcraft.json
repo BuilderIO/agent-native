@@ -145,48 +145,44 @@
       "t": "現有的瀏覽器版使用者會保留他們的瀏覽器信箱和模組原樣不動。儲存開啟中的草稿並結束 Mac 版之後，**Bring my mail** 會把你已儲存的瀏覽器信箱（包括已儲存的草稿）複製到 Mac 版，每個信箱上限 32 MB；先前的原生副本仍可切換。"
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "開發者表示支援匯入"
+      "h": "7b6532014ad5",
+      "t": "據開發者表示"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft 表示，桌面應用程式可以從 Outlook .pst 檔案匯入郵件、聯絡人、行事曆項目和工作，並將資料保存在您的電腦上。附註和日誌項目會保留，但目前還沒有畫面可供查看；MailCraft 也無法再匯出 .pst 檔案。"
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "開發者表示支援"
+      "h": "7b6532014ad5",
+      "t": "據開發者表示"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",
       "t": "你會得到郵件、行事曆和邀請，附有忙閒檢查、Teams 連結和回覆追蹤。你的雇主可能需要先允許外部應用程式。"
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "我能把舊的 Outlook 封存或瀏覽器信箱搬過來嗎？"
+      "h": "89a79287683f",
+      "t": "我能在 MailCraft 中開啟舊的 Outlook 封存檔嗎？"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "96a947de480d",
-      "t": "**在桌面應用程式中，Outlook .pst 封存會以一份獨立的本機副本匯入。** MailCraft 無法開啟 .ost 檔案，也無法儲存新的 .pst，而且我們尚未測試這項匯入，所以請保留原始封存。\n\n**在 Mac 上，從瀏覽器版升級會讓你的瀏覽器信箱和模組保持完整。** 請儲存開啟中的草稿並結束 Mac 版，然後選擇 **Bring my mail** 複製每個信箱最高 32 MB 的資料。"
+      "h": "5efec1a050ea",
+      "t": "**匯入 Outlook 的 .pst 封存檔需要使用桌面應用程式。** 瀏覽器版在我們選擇檔案之前就已停下來。\n\nMailCraft 表示，桌面應用程式會另外建立一份本機副本。它無法開啟 .ost 檔案，也無法儲存新的 .pst。我們尚未測試桌面版匯入功能。"
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "合成資料上的 MailCraft 匯入視窗，提供選項讓舊的 Outlook .pst 檔案郵件和行事曆決定要放到哪裡"
     },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "請使用桌面應用程式匯入自己的資料。"
-    },
     "rev:mailcraft:story:meetings.heading": {
-      "h": "c7c3a416ccfd",
-      "t": "我可以用它管理會議嗎？"
+      "h": "999f21557c00",
+      "t": "哪些帳戶可以寄出會議邀請？"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "dbd4297d0e65",
-      "t": "**這取決於您用來寄送邀請的地址。**使用 Microsoft 365 公司帳戶時，桌面應用程式可以查看同事的空閒時間、邀請他們、加入 Teams 連結並追蹤回覆。"
+      "h": "671f2678bed5",
+      "t": "**請使用 Microsoft 365 工作帳號來處理邀請和 Teams 連結。** MailCraft 表示，其桌面應用程式可以確認同事何時有空，並追蹤他們的回覆。"
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "這個應用程式會在寄出更新或取消通知前先詢問。我們尚未試過這個功能。"
+      "h": "4a10c9aca173",
+      "t": "MailCraft 表示，它會在傳送更新或取消通知之前先徵求您的同意。我們自己尚未寄送過邀請。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -441,12 +437,12 @@
       "t": "內建示範收件匣，不是真的信箱。"
     },
     "rev:mailcraft:story:daily-triage.heading": {
-      "h": "a6dfb8bfd4f0",
-      "t": "與 Outlook 相比，日常分流如何運作？"
+      "h": "13afc82c03df",
+      "t": "我的 Outlook 收件匣有多少部分會讓我覺得熟悉？"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "43fcc7b5feeb",
-      "t": "**經典的三窗格分流延續得很乾淨，想要更多空間時可以用單列功能區。** 你可以釘選、標記或用顏色編碼訊息，並在 All Inboxes 下合併多個帳號。\n\n**自動分類比 Outlook 需要更多手動設定。** Gmail 帳號保留 Gmail 的 Promotions 和 Social 分組，其他帳號的規則則要靠你對寄件者按右鍵來建立。"
+      "h": "46640f3440e4",
+      "t": "MailCraft 保留了 Outlook 的三窗格版面，並提供單列功能區，讓郵件有更多顯示空間。您可以釘選、旗標標記或以顏色標示郵件，並在「全部收件匣」下整合多個帳號。\n\n**Gmail 保留了「促銷內容」和「社交網路」群組。** 對於其他帳號，請在寄件者上按右鍵，建立您自己的排序規則。"
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

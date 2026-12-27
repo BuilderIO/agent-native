@@ -209,16 +209,16 @@
       "t": "丸みのある面に施した、釉薬仕上げの緑のタイル"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "角の仕上がりはどう見えますか？"
+      "h": "1eb999edae62",
+      "t": "3D オブジェクト上で素材の光沢感はどう見えるか確認できますか？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**3D プレビューにより、縁に沿った輝きを判断しやすい。** キューブが回転すると、ハイライトが角を移動し、表面の光沢の強さが分かる。"
+      "h": "c9477262ba6d",
+      "t": "**キューブを回して、光がどこで反射するか確認してください。** ハイライトが角を横切って動き、光沢の判断が平面ビューよりしやすくなります。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "平面表示の方がタイリングの繰り返しに気づきやすいのに対し、3Dプレビューは最終的なシーンのライティングではなく、独自のライティングを使います。"
+      "h": "07a7b0786156",
+      "t": "パターンの繰り返し箇所を見つけるには平面ビューの方が適しています。3D プレビューには独自の照明があるため、仕上がりが実際のシーンとは異なる見え方をすることがあります。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Stones across が 11、Surface grain が 0.55、Gap width が 2.50 に設定された、グラフの隣にある平坦なプレビューと円柱上の石壁"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft の Atomic サンプルグラフと Rounded cube の 3D プレビュー。Base Color を銅色に設定し Metalness を 1 に上げると、白い立方体がドット状の凹凸を持つ光沢のある金属銅に変わり、角に沿ったハイライトを捉えるように 3D ビューが傾いた後、設定が元の白い仕上げに戻ります。"
     }
   }
 }

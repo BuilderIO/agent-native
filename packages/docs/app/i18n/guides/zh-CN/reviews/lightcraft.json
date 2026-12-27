@@ -201,20 +201,20 @@
       "t": "桌面应用文档说明支持导入预设（我们没有在桌面版测试），而这里提供的版本中预设选择器打不开。LightCraft 读取不了 Adobe 单独的颜色配置文件，所以依赖这类配置文件的预设可能看起来不同，或没有可见效果。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "LightCraft 适合挑选最佳照片吗？"
+      "h": "70a720a71b30",
+      "t": "我能比较相似照片之间的对焦吗？"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**可以，尤其适合比较对焦效果。** 在 Mac 版 LightCraft 中，两张照片会像在 Lightroom 中一样同步缩放，更容易发现失焦的照片。"
+      "h": "ce2607e0c16a",
+      "t": "**在 LightCraft for Mac 里，两张照片会同步缩放**，Lightroom 里也是这样。你可以把同一细节并排比较，看哪一张更清晰。"
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
       "t": "LightCraft 能把相似照片分组，并找出模糊照片，但检测不出合影里闭着的眼睛。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "如果你希望评级随 JPEG 一起走，请用星级。导出时可能丢掉“挑选”（Pick）标记（我们的丢了，星级保留了）。"
+      "h": "d60a14f3101f",
+      "t": "**星标比旗标保留得更好。** 将元数据显示为“全部”时，导出的 JPEG 保留了全部 5 颗星，但丢失了精选旗标。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -241,8 +241,8 @@
       "t": "可以在 LightCraft 中只修整照片的一部分吗？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**不用压暗地面也能压暗天空。**红色叠加层显示渐变淡出的位置，下面的短片展示了线性渐变如何压暗海岸天空。\n\nSky 和 Subject 遵循简单规则，不使用 AI 模型，所以天空蒙版可能会溢出到附近的山丘或建筑（我们那张把部分山脉也包含进去了）。\n\nLightroom 可以选中一个人的头发或皮肤。在 LightCraft 中，你得手动刷过那些区域，这对整个拍摄过程来说会花不少时间。"
+      "h": "3a29d6beb192",
+      "t": "**你可以把天空调暗，而不让地面变暗。**红色覆盖层显示渐变淡出的位置，视频则展示了线性渐变如何加深海岸线的天空。\n\n天空和主体都遵循简单规则，不用 AI 模型，所以天空蒙版可能会溢到附近的山丘或建筑上（我们的就包含了部分山地）。\n\nLightroom 可以选中某个人的头发或皮肤。在 LightCraft 里，你得手动刷过这些区域，拍一整套照片下来要花不少时间。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -717,32 +717,12 @@
       "t": "LightCraft 打开了其内置示例风景 LC01347。将 Exposure 滑块从 0.00 拖到 +2.34 会使图像变亮，并将直方图向右移动；双击该滑块则会将 Exposure 重置为 0.00。"
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "LightCraft 中 RAW 编辑和导出的结果如何？"
+      "h": "3f8e15c259bf",
+      "t": "我的 RAW 照片会和在 Lightroom 里看起来一样吗？"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**在同一张 RAW 照片上匹配 Lightroom 的滑杆，仍可能得到不同的外观。**对于一张石楠荒原的 Canon RAW 照片，在 Exposure、Highlights、Shadows 和 Vibrance 设置完全相同的情况下，Mac 版 LightCraft 生成的日出比 Lightroom 更冷、更平。"
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**大尺寸 RAW 导出导致网页版崩溃。**最高 42 兆像素的单张照片和最高 30 兆像素的批次都以全尺寸导出，但 45 到 60 兆像素的四个文件全部崩溃，八个含 42 兆像素照片的批次中有六个也崩溃了。"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "Mac 版 LightCraft 中，Exposure 为 0.5、Highlights 为 -60、Shadows 为 40、Vibrance 为 20 时的日出时分多雾的紫色石楠原"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW，相同滑杆"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "Adobe Lightroom 中，Exposure 为 +0.50、Highlights 为 -60、Shadows 为 +40、Vibrance 为 +20 时，相同的日出时分多雾的紫色石楠原"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW，相同滑杆"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft Mac 版让日出照片的色彩更冷，对比度也比 Lightroom 更低。** 两款应用都用了同一张 Canon RAW 照片，并设置了相同的曝光、高光、阴影和鲜艳度。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "LightCraft 中海边的白色灯塔、木屋和被风吹斜的树。渐变从照片上方向下移动，将天空到栅栏的区域逐渐压暗，然后再向上移动。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**在网页版中，导出大型 RAW 文件时应用可能会崩溃。** 我们单独导出的 5 张高达 42 megapixels 的照片都以全尺寸成功导出。4 张 45 到 60 megapixels 的照片全部导致应用崩溃，但重新打开后，编辑内容都还在。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "高达 30 megapixels 的照片批量处理没有问题。但只要批次里有一张 42 megapixels 的照片，8 次导出里就有 6 次崩溃。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Mac 版 LightCraft 中，Exposure 为 0.5、Highlights 为 -60、Shadows 为 40、Vibrance 为 20 时的日出时分多雾的紫色石楠原"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同滑杆"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroom 中，Exposure 为 +0.50、Highlights 为 -60、Shadows 为 +40、Vibrance 为 +20 时，相同的日出时分多雾的紫色石楠原"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同滑杆"
     }
   }
 }

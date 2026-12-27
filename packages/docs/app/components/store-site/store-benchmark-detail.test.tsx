@@ -420,18 +420,17 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(guideText).toContain(
     "This separate test doesn’t count toward Overall or the rankings.",
   );
+  // oracle-change: The December 27 comparison grades all three editors. The December 24 trial still grades the OSS edition.
   expect(guideText).toContain(
-    "This score is a weighted average of its other grades.",
+    "December 24, 2026 · VS Code (OSS) ran inside Agent-Native",
   );
-  // oracle-change: A new test with larger files and all three editors replaces the one from December 23. The page rounds the scores to one decimal.
   expect(code).toContain(
-    'aria-label="Visual Studio Code · Performance · D · 43.2/100"',
+    'aria-label="Visual Studio Code · Performance · D · 15.5/100"',
   );
-  // oracle-change: The underlying scores are 43.24, 15.73 and 87.93 before the page rounds them to one decimal.
   const vsGuide = alternatives.find(({ slug }) => slug === "vs-code");
   if (!vsGuide) throw new Error("Missing comparison: vs-code");
   expect(guideScores(vsGuide).originalScores.performance?.toFixed(2)).toBe(
-    "43.24",
+    "15.48",
   );
   expect(
     ["VS Code (OSS)", "Zed"].map((app) =>
@@ -439,9 +438,9 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         .rows.find((r) => r.app === app)
         ?.performance?.toFixed(2),
     ),
-  ).toEqual(["15.73", "87.93"]);
-  // oracle-change: Zed keeps its B whichever round is left out, so the grade is no longer called borderline.
-  expect(code).toContain('aria-label="Zed · Performance · B · 87.9/100"');
+  ).toEqual(["15.73", "100.00"]);
+  // oracle-change: Zed keeps its A whichever round is left out, so the grade is no longer called borderline.
+  expect(code).toContain('aria-label="Zed · Performance · A · 100/100"');
   expect(code).not.toContain("This grade is borderline.");
   // oracle-change: VS Code (OSS) has its first speed grade, a D.
   expect(code).toContain(
@@ -450,11 +449,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
-  // oracle-change: Cursor now has a save grade, leaving only speed out of its Overall.
+  // oracle-change: Cursor now has a speed grade from the same jobs as Zed and VS Code.
+  expect(code).toContain('aria-label="Cursor · Performance · D · 15.2/100"');
   expect(code).toContain(
-    "Performance isn’t graded. This score is a weighted average of its other grades.",
+    "Cursor took 2.5 seconds to sort 800,000 lines and save.",
   );
-  expect(code).toContain("We haven’t timed Cursor since it became Grok Build.");
   expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
   expect(code).toContain("10 of 10 projects, save fidelity only");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
@@ -467,10 +466,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
     [photo, "Adobe Photoshop"],
   ]) {
     expect(html).toContain('id="option-original"');
-    // oracle-change: The VS Code guide now has a Performance column for all three editors. Photoshop still has none.
-    expect(html?.includes(original + " · Performance")).toBe(
-      original === "Visual Studio Code",
-    );
+    // oracle-change: Photoshop now has a speed grade from its Mac test with GIMP and PhotoCraft, like VS Code.
+    expect(html).toContain(original + " · Performance");
     // oracle-change: Photoshop has a feedback letter now, like VS Code.
     expect(html).toContain(original + " User feedback ");
     expect(html).toContain(original + " · User feedback · ");

@@ -169,12 +169,12 @@
       "t": "La mayoría de los fallos afectaron a los colores o las sombras. Uno de los dibujos ya se veía mal antes de editarlo."
     },
     "rev:svgedit:story:recolor-icon.heading": {
-      "h": "9470431e392e",
-      "t": "¿Puede SVG-Edit cambiar el color de un icono?"
+      "h": "e9098bdda753",
+      "t": "¿Puedo recolorear solo una parte de un icono?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "6b2f9121d7ba",
-      "t": "**Sí, y es una buena opción para cambiar rápidamente un color.** Abre el SVG directamente en vez de importarlo para que cada pieza siga siendo seleccionable. Después, haz clic en una forma y elige un color de la tira.\n\nSi necesitas aplicar el mismo color uniforme a todo un icono en Agent-Native, el mod opcional Select matching paint selecciona todas las formas desbloqueadas que usan exactamente ese relleno o trazo."
+      "h": "b9d0d8559854",
+      "t": "**Abre el SVG directamente para mantener sus piezas seleccionables.** Aquí puedes seleccionar solo la tienda delantera y elegir un color de la franja inferior. Importar el dibujo puede hacer que no puedas seleccionar la tienda por sí sola.\n\nSi necesitas actualizar el mismo color sólido en todo un icono en Agent-Native, el mod opcional Select matching paint selecciona todas las formas desbloqueadas con ese relleno o trazo exacto."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -357,16 +357,16 @@
       "t": "En el registro de errores de SVG-Edit, los usuarios también informan de que las ilustraciones importadas se rompen o de que los puntos de control se desplazan tras desagrupar, y de que los tiradores de curva se mueven al hacer zoom en Linux."
     },
     "rev:svgedit:story:limits-and-print.heading": {
-      "h": "881b3d3da2dd",
-      "t": "¿Qué limitaciones tiene SVG-Edit para logotipos e impresión?"
+      "h": "9fce867b781a",
+      "t": "¿Puedo enviar un logotipo a imprenta como PDF vectorial?"
     },
     "rev:svgedit:story:limits-and-print.b[0].t[0]": {
-      "h": "9568412624c1",
-      "t": "**Usa SVG-Edit para retoques web en un solo lienzo, no para trabajos completos de marca o impresión.** No puede combinar unas formas con otras ni recortarlas entre sí, calcar fotos para convertirlas en vectores, reutilizar estilos de texto ni mantener varias mesas de trabajo en un mismo archivo."
+      "h": "36a960848770",
+      "t": "**SVG-Edit aplana el diseño en píxeles al exportar un PDF.** Una imprenta no puede editar esas formas como vectores."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "b79bdb85acca",
-      "t": "Al exportar a PDF, incluye una imagen plana de píxeles en vez de vectores editables y no ofrece compatibilidad con PDF/X ni vista previa de separación de tintas para imprenta. En nuestra prueba, el navegador de Linux también bloqueó la ventana Guardar como de SVG-Edit."
+      "h": "74a71e2ad69a",
+      "t": "No hay exportación a PDF/X ni vista previa de separación de tinta. El diseño de logotipos también tiene límites. No puedes combinar formas entre sí ni recortar unas de otras, trazar fotos para convertirlas en vectores, reutilizar estilos de texto ni conservar varias mesas de trabajo en un solo archivo. En Linux, nuestro navegador de prueba también bloqueó la ventana Guardar como de SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",
@@ -411,6 +411,10 @@
     "hl:svgedit[2].source": {
       "h": "b790d9018dc6",
       "t": "LightBurn Software Forum, 2023"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator con un velero seleccionado en un póster de un lago de montaña y el panel de capas abierto"
     }
   }
 }

@@ -157,8 +157,8 @@
       "t": "**Das Tempo ist nicht festgelegt.** openDAW dokumentiert eine Tempoautomatisierung, mit der Sie einen Refrain beschleunigen oder ein Ende verlangsamen können."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**Ihre Songs lassen sich nicht zwischen den Editionen übertragen.** Die Webseite und die über Get installierte Edition speichern getrennte Kopien. Sie können einen Song als .odb-Bundle speichern. Wir haben allerdings nicht geprüft, ob es sich samt Klängen auf einem anderen Mac öffnen lässt."
+      "h": "7cefab597573",
+      "t": "**Die Website und die Edition, die Sie mit Get installieren, führen getrennte Bibliotheken.** Um ein Projekt zwischen Macs zu verschieben, speichern Sie ein .odb Bündel. Auf der Website wurden alle 16 Audiospuren auf einem zweiten Mac abgespielt. Wir haben noch nicht versucht, ein Bündel zwischen den Editionen zu verschieben."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Vier Teile in verschiedenen Farben im Noteneditor von Helio, mit A Dorian und A Ionian oben benannt"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "Helios Versions-Seite, mit einer Liste geänderter Tracks links und dem Projektstart rechts"
+      "h": "af176c75635a",
+      "t": "Helios Seite „Versions“ mit einem Revisionsbaum, in dem sich Base arrangement in Alternate ending verzweigt und Strings variation über Project start liegt"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",
@@ -413,8 +413,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, sie alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei openDAW mussten wir bei demselben Song warten. Jede Note zu verschieben dauerte mehrere Sekunden, und das Audio zu speichern fast eine halbe Minute. Bei großen Arrangements sollten Sie also mit Pausen rechnen. Kleinere Songs könnten schneller sein, aber wir haben keinen gemessen.\n\nWir haben die Website von openDAW gemessen, nicht die Edition, die Get installiert. Ableton Live haben wir nicht gemessen."
+      "h": "46054e8734b3",
+      "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, sie alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei openDAW mussten wir bei demselben Song warten. Alle Noten zu verschieben dauerte mehrere Sekunden, und das Audio zu speichern fast eine halbe Minute. Bei einem großen Arrangement sollten Sie also mit Pausen rechnen. Kleinere Songs könnten schneller wirken, aber wir haben keinen solchen gemessen.\n\nWir haben die Website von openDAW gemessen, nicht die Edition, die Get installiert. Ableton Live haben wir separat auf einem Mac mit 16 Audiospuren getestet."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -425,8 +425,8 @@
       "t": "Wir haben Helio 3.18 (den nativen Linux-Desktop-Build aus dem offiziellen GitHub-Release 3.18) und openDAW Studio (Webversion fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) am 26. Dezember 2026 auf demselben Ubuntu-24.04-Linux-Rechner getestet (8 Kerne, 32 GB Arbeitsspeicher, keine Grafikkarte). Helio gab Audio über einen lokalen JACK-Dummyserver mit 48 kHz wieder. Beide Apps arbeiteten mit derselben selbst erstellten CC0-MIDI-Datei im Format 0 (24,000 Noten als 2,000 Zwölf-Noten-Akkorde bei 120 BPM angeordnet, 125 Sekunden lang) und derselben selbst erstellten 3-KB-CC0-SoundFont mit Sinuswelle, die vor Beginn der Zeitmessung in den integrierten SoundFont-Player jeder App geladen wurde. Jede App führte alle drei Aufgaben dreimal in wechselnder Reihenfolge aus, jeweils nur eine App mit einem frischen Profil geöffnet. Gewertet wurde jeweils die mittlere Zeit. Für jede Aufgabe werden einer App 0.1 Sekunden ohne Abzug gutgeschrieben. Eine Aufgabe wird nur gewertet, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Importieren lief die Zeit ab der Bestätigung der MIDI-Datei bis sich das Klavier-Rollfenster zwei Sekunden lang nicht mehr veränderte. In openDAW umfasst die erste Aufgabe auch das Öffnen des Noteneditors. Dadurch kommt zur Wartezeit beim Import in die Timeline auch die Wartezeit nach dem Doppelklick auf den Regionskopf hinzu, bis der Noteneditor geöffnet ist. Beim Transponieren wurde in beiden Apps die Wartezeit für Ctrl+A und die für die Pfeiltaste nach oben gemessen, bis sich das Klavier-Rollfenster zwei Sekunden lang nicht mehr veränderte. Beim Exportieren wurde in beiden Apps die Audiosynthese und das Schreiben der 24 MB großen WAV-Datei auf die Festplatte gemessen, ohne die Navigation im Dateidialog einzurechnen: in Helio ab dem Klick auf Render, bis sich die WAV-Datei nicht mehr veränderte; in openDAW ab dem Klick auf Export bis die Schaltfläche Save erschien, plus ab dem Drücken von Return im Speichern-Fenster bis sich die WAV-Datei nicht mehr veränderte."
     },
     "orig:ableton-live:perf.limits": {
-      "h": "386080a5dfef",
-      "t": "Wir haben auf Linux ohne Grafikkarte getestet. Helio verwendet auf Desktop-Betriebssystemen standardmäßig Software-Rendering. Die Timeline, das Klavier-Rollfenster, die MIDI-Bearbeitung und der Offline-WAV-Mixdown von openDAW laufen auf einer 2D-Canvas und mit CPU-Audio statt mit WebGL2. Ableton Live wurde nicht gemessen. Mit der standardmäßigen SoundFont-Lautstärke von Helio wurde ein lauteres Audio exportiert als mit openDAW, und es gab mehr Übersteuerungen. Dieser Test deckt nur drei Aufgaben mit MIDI und SoundFont auf einer synthetischen Partitur ab. Live-Aufnahmen, Audio-Warping, VST-Plug-ins und das Mischen mehrerer Spuren wurden nicht gemessen."
+      "h": "42ba20ca5569",
+      "t": "Wir haben auf Linux ohne Grafikkarte getestet. Helio verwendet auf Desktop-Betriebssystemen standardmäßig Software-Rendering, und die Timeline, das Klavier-Rollfenster, die MIDI-Bearbeitung und der Offline-WAV-Mixdown von openDAW laufen auf 2D-Canvas und CPU-Audio statt auf WebGL2. Ableton Live war nicht Teil dieses Linux-Tests. Mit der standardmäßigen SoundFont-Verstärkung von Helio wurde ein lauterer Song exportiert als mit der von openDAW, mit stärkerem Clipping. Dieser Test umfasst nur drei MIDI- und SoundFont-Aufgaben auf einer synthetischen Partitur; Live-Aufnahmen, Audio-Warping, VST-Plug-ins und Mehrspur-Mixing wurden nicht gemessen."
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -581,16 +581,16 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio bleibt auch bei einem sehr umfangreichen Song schnell.** Die Noten zu öffnen, alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei openDAW mussten wir mit demselben Song warten. Das Verschieben aller Noten dauerte mehrere Sekunden, das Speichern des Audios fast eine halbe Minute. Bei einem großen Arrangement müssen Sie also mit Pausen rechnen. Kleinere Songs könnten schneller sein, wir haben jedoch keinen gemessen.\n\nWir haben die Website von openDAW gemessen, nicht die Version, die Get installiert. Ableton Live haben wir nicht gemessen."
+      "h": "46054e8734b3",
+      "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, sie alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei openDAW mussten wir bei demselben Song warten. Alle Noten zu verschieben dauerte mehrere Sekunden, und das Audio zu speichern fast eine halbe Minute. Bei einem großen Arrangement sollten Sie also mit Pausen rechnen. Kleinere Songs könnten schneller wirken, aber wir haben keinen solchen gemessen.\n\nWir haben die Website von openDAW gemessen, nicht die Edition, die Get installiert. Ableton Live haben wir separat auf einem Mac mit 16 Audiospuren getestet."
     },
     "cmp:ableton-live:trial.method": {
-      "h": "94d90012f7b9",
-      "t": "Wir haben Helio 3.18 (den nativen Linux-Desktop-Build aus dem offiziellen GitHub-Release 3.18) und openDAW Studio (Web-Release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) am 26. Dezember 2026 auf demselben Ubuntu-24.04-Linux-Computer gemessen (8 Kerne, 32 GB Arbeitsspeicher, keine Grafikkarte). Helio hat Audio über einen lokalen Dummy-JACK-Server mit 48 kHz gerendert. Beide Apps verwendeten dieselbe selbst erstellte CC0-MIDI-Datei im Format 0 (24.000 Noten als 2.000 Akkorde mit je zwölf Noten bei 120 BPM, 125 Sekunden lang) und dieselbe selbst erstellte CC0-SoundFont mit Sinuswelle und 3 KB, die vor Beginn der Messung in den integrierten SoundFont-Player der jeweiligen App geladen wurde. Jede App führte alle drei Aufgaben dreimal in wechselnder Reihenfolge aus. Dabei war jeweils nur eine App geöffnet und es wurde ein frisches Profil verwendet. Gewertet wurde die mittlere Zeit. Für jede Aufgabe erhält eine App ohne Abzug eine Zehntelsekunde. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigte. Beim Importieren wurde ab der Bestätigung der MIDI-Datei gemessen, bis sich das Klavier-Roll-Fenster zwei Sekunden lang nicht mehr veränderte. In openDAW umfasst die erste Aufgabe auch das Öffnen des Noten-Editors. Dadurch zählt sowohl die Wartezeit für den Import in die Zeitleiste als auch die Wartezeit nach dem Doppelklick auf die Regionsüberschrift zum Öffnen des Noten-Editors. Beim Transponieren wurde in beiden Apps ab dem Drücken von Ctrl+A und anschließend der Pfeiltaste nach oben gemessen, bis sich das Klavier-Roll-Fenster zwei Sekunden lang nicht mehr veränderte. Beim Exportieren wurde die Audiosynthese und das Schreiben der 24-MB-WAV-Datei auf die Festplatte gemessen, ohne die Navigation im Dateidialog einzubeziehen: in Helio vom Klick auf Render, bis sich die WAV-Datei nicht mehr veränderte; in openDAW vom Klick auf Export, bis die Schaltfläche Save erschien, sowie ab dem Drücken von Return im Speicherfenster, bis sich die WAV-Datei nicht mehr veränderte. Wir haben unter Linux ohne Grafikkarte getestet. Helio verwendet auf Desktop-Betriebssystemen standardmäßig Software-Rendering. Die Zeitleiste, das Klavier-Roll-Fenster, die MIDI-Bearbeitung und der Offline-WAV-Mixdown von openDAW laufen auf 2D-Canvas und CPU-Audio statt auf WebGL2. Ableton Live wurde nicht gemessen. Mit der standardmäßigen SoundFont-Verstärkung von Helio wurde ein lauteres Audio mit stärkerem Clipping exportiert als mit openDAW. Dieser Test umfasst nur drei Aufgaben mit MIDI und SoundFont anhand einer synthetischen Partitur. Live-Aufnahmen, Audio-Warping, VST-Plug-ins und Mehrspur-Mixing wurden nicht gemessen."
+      "h": "063da2621fb9",
+      "t": "Wir haben Helio 3.18 (den nativen Linux-Desktop-Build aus dem offiziellen GitHub-Release 3.18) und openDAW Studio (Web-Release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) am 26. Dezember 2026 auf demselben Ubuntu 24.04 Linux-Rechner gemessen (8 Kerne, 32 GB Arbeitsspeicher, keine Grafikkarte). Helio hat Audio über einen lokalen Dummy-JACK-Server mit 48 kHz gerendert. Beide Apps arbeiteten mit derselben selbst erstellten CC0-MIDI-Datei im Format 0 (24,000 Noten, angeordnet als 2,000 Akkorde mit je zwölf Noten bei 120 BPM, 125 Sekunden lang) und derselben selbst erstellten 3 KB großen CC0-SoundFont mit Sinuswelle, die vor Beginn der Zeitmessung in den integrierten SoundFont-Player jeder App geladen wurde. Jede App führte alle drei Aufgaben dreimal in wechselnder Reihenfolge aus, wobei jeweils nur eine App mit einem frischen Profil geöffnet war, und gewertet wurde die mittlere Zeit. Jede App erhält pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Beim Importieren lief die Zeit ab der Bestätigung der MIDI-Datei, bis sich das Klavier-Roll-Fenster zwei Sekunden lang nicht mehr veränderte; in openDAW umfasst die erste Aufgabe auch das Öffnen des Noten-Editors, sodass sowohl die Wartezeit beim Import in die Zeitleiste als auch die Wartezeit nach dem Doppelklick auf die Regionsüberschrift zum Öffnen des Noten-Editors hinzukommen. Beim Transponieren wurde in beiden Apps die Wartezeit für Ctrl+A und die Wartezeit für die Pfeiltaste nach oben hinzugezählt, bis sich das Klavier-Roll-Fenster zwei Sekunden lang nicht mehr veränderte. Beim Exportieren wurde in beiden Apps die Audiosynthese und das Schreiben der 24 MB großen WAV-Datei auf die Festplatte gemessen, ohne die Navigation im Dateidialog einzurechnen: in Helio vom Klick auf Render, bis sich die WAV-Datei nicht mehr veränderte; in openDAW vom Klick auf Export, bis die Schaltfläche Save erschien, sowie ab dem Drücken von Return im Speicherfenster, bis sich die WAV-Datei nicht mehr veränderte. Wir haben auf Linux ohne Grafikkarte getestet. Helio verwendet auf Desktop-Betriebssystemen standardmäßig Software-Rendering, und die Zeitleiste, das Klavier-Roll-Fenster, die MIDI-Bearbeitung und der Offline-WAV-Mixdown von openDAW laufen auf 2D-Canvas und CPU-Audio statt auf WebGL2. Ableton Live war nicht Teil dieses Linux-Tests. Mit der standardmäßigen SoundFont-Verstärkung von Helio wurde ein lauterer Song exportiert als mit der von openDAW, mit stärkerem Clipping. Dieser Test umfasst nur drei MIDI- und SoundFont-Aufgaben auf einer synthetischen Partitur; Live-Aufnahmen, Audio-Warping, VST-Plug-ins und Mehrspur-Mixing wurden nicht gemessen."
     },
     "cmp:ableton-live:trial.gn[Ableton Live]": {
-      "h": "b89f13cf6a1a",
-      "t": "Wir haben Ableton Live nicht gemessen, weil wir keine angemeldete Kopie haben."
+      "h": "13ad4ae46aca",
+      "t": "Wir haben Ableton Live gegen openDAW auf einem Mac mit 16 Audiospuren gemessen. openDAW behält seine Bewertung aus dem MIDI-Test gegen Helio unter Linux."
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
       "h": "d2e332b477d8",
@@ -664,17 +664,25 @@
       "h": "e6e02cb6eae6",
       "t": "In openDAW aufnehmen"
     },
-    "gr:alternatives/ableton-live:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Wir haben Ableton Live nicht gemessen, weil wir keine angemeldete Kopie haben."
-    },
-    "gr:alternatives/ableton-live:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live ist hier die einzige App, die Audioaufnahme, Take-Comping und VST-Plug-ins in einem Studio vereint.** Mit allen drei Apps können Sie Noten bearbeiten, Automationen einzeichnen und einen fertigen Mix exportieren.\n\nopenDAW bietet das Auslösen von Loops und Audio-Warping im Browser. Aufnahmen funktionieren allerdings nur auf der Webseite, und VSTs werden nicht geladen. Helio läuft auf einem Telefon und unterstützt VSTs auf einem Computer, arbeitet aber mit MIDI-Noten statt Audioaufnahmen."
+    },
+    "cmp:ableton-live:add[0].scope": {
+      "h": "1ff7ae4e5b1c",
+      "t": "Drei Importe, drei Exporte und fünf Wiederöffnungen · Mac · 27. Dezember 2026"
+    },
+    "cmp:ableton-live:add[0].metric": {
+      "h": "ebe41be132cf",
+      "t": "Mischen von 16 Audiospuren auf einem Mac"
+    },
+    "cmp:ableton-live:add[0].summary": {
+      "h": "1b802525fb7f",
+      "t": "Ableton Live war bereit, alle 16 Spuren in 2.05 Sekunden abzuspielen. openDAW brauchte 5.51 Sekunden. Live war auch mit dem WAV-Export und dem Wiederöffnen der gespeicherten Session schneller fertig."
+    },
+    "cmp:ableton-live:add[0].method": {
+      "h": "32a6d101bc00",
+      "t": "Auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 haben wir 16 synthetische Stereo-WAV-Dateien mit jeweils 90 Sekunden in die Desktop-Testversion von Ableton Live 12 Suite und in openDAW in Chrome 159 importiert. openDAW erhielt dieselben Dateien in einem unkomprimierten ZIP. Wir stoppten, als alle Spuren an Ort und Stelle und abspielbereit waren. Das Drücken der Leertaste unmittelbar danach startete in jeder Runde die Wiedergabe. Live analysierte danach noch etwa 11 Sekunden weiter. Wir haben nicht gemessen, wann seine Wellenformen erschienen. Wir haben jeden Stereo-Mix bis zur letzten Änderung an der vollständigen WAV-Datei auf der Festplatte gemessen, ohne die Zeit für die Eingabe des Pfads einzurechnen. Wir haben die Dateien mit 44.1 kHz und 16-bit nach der Messung geprüft. Wir haben Import und Export für beide Apps wiederholt, weil die ersten Messungen an unterschiedlichen Punkten stoppten. Für diese Aufgaben haben wir die drei neuen Runden verwendet und die fünf ursprünglichen Runden für das Wiederöffnen der jeweils eigenen gespeicherten Session jeder App behalten. Die Zeiten zum Wiederöffnen von Live lagen zwischen 0.82 und 1.01 Sekunden. Wir wechselten ab, welche App zuerst an der Reihe war."
     }
   }
 }

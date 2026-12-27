@@ -181,8 +181,8 @@
       "t": "Funktioniert Zettlr mit Zotero?"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "d64777f88e4c",
-      "t": "**Ja, und das ist ein guter Grund, Zettlr für eine Abschlussarbeit zu wählen.** Geben Sie @ und einen Teil eines Namens ein, um ein Buch aufzurufen. Drücken Sie dann die Tabulatortaste, um es hinzuzufügen.\n\nDie zitierten Bücher werden neben Ihrer Seite aufgelistet. Beim Export erscheint das fertige Literaturverzeichnis im Stil Ihrer Hochschule oder Zeitschrift. Typora hat keine eigene Zotero-Verknüpfung.\n\n**Zotero muss zuerst eingerichtet werden.** Speichern Sie Ihre Bibliothek in einer Datei. Ein kostenloses Zotero-Add-on namens Better BibTeX kann diese Datei auf dem neuesten Stand halten, wenn Sie „Keep updated“ auswählen.\n\nWir haben die Vorschläge mit einer kleinen Buchdatei unter Linux ausprobiert, jedoch nicht mit Zotero selbst. Die Zitate sehen beim Schreiben gleich aus. Exportieren Sie daher frühzeitig eine Seite, um den Stil zu prüfen."
+      "h": "71621f741cee",
+      "t": "**Sie können ein Buch aus Ihrer Zotero-Bibliothek zitieren, ohne Ihren Entwurf zu verlassen.** Tippen Sie @ und einen Teil eines Namens, um ein Buch aufzurufen, und drücken Sie dann Tab, um es hinzuzufügen.\n\nDie von Ihnen zitierten Bücher werden neben Ihrer Seite aufgelistet, und die fertige Liste erscheint in dem Stil Ihrer Schule oder Zeitschrift, wenn Sie exportieren. Typora hat keine eigene Zotero-Verknüpfung.\n\n**Zotero braucht zuerst etwas Einrichtung.** Sie speichern Ihre Bibliothek in einer Datei, und ein kostenloses Zotero-Add-on namens Better BibTeX kann diese Datei aktuell halten, wenn Sie „Keep updated“ wählen.\n\nWir haben die Vorschläge mit einer kleinen Buchdatei unter Linux ausprobiert, nicht mit Zotero selbst, und Zitate sehen beim Schreiben gleich aus. Exportieren Sie daher früh eine Seite, um den Stil zu prüfen."
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -245,8 +245,8 @@
       "t": "Kann Zettlr Kapitel zu einem Dokument zusammenfügen?"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "b9343b28fcd9",
-      "t": "**Kapitel in separaten Dateien werden zu einem Buch.** Wähle die Dateien und ihre Reihenfolge in einem Projekt.\n\nDu kannst Notizen und frühere Entwürfe weglassen, selbst wenn sie im selben Ordner sind. Wenn du ein Kapitel umbenennst oder eines hinzufügst, aktualisiere die Liste selbst.\n\nWir haben daraus noch kein fertiges Buch exportiert. Nutzer von Typora haben um eine Möglichkeit gebeten, Dateien zu verbinden, und der Wunsch ist noch offen."
+      "h": "c0624fc38520",
+      "t": "**Mit einem Projekt können Sie wählen, welche Kapitel in welcher Reihenfolge enthalten sind.** Jedes Kapitel kann in seiner eigenen Datei bleiben.\n\nSie können Notizen und frühere Entwürfe weglassen, selbst wenn sie im selben Ordner liegen. Wenn Sie ein Kapitel umbenennen oder hinzufügen, aktualisieren Sie die Liste selbst.\n\nWir haben daraus noch kein fertiges Buch exportiert. Typora-Nutzer haben um eine Möglichkeit gebeten, Dateien zu kombinieren, und die Anfrage ist noch offen."
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",

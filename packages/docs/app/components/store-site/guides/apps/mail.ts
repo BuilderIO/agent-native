@@ -132,14 +132,14 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Yes. Multi-account search is the main workflow Gmail’s web app doesn’t give you.** Connect more than one Gmail account and one inbox shows their conversations together instead of making you switch tabs.\n\nA single search covers every connected account with the search terms you know from Gmail, such as from: and is:unread. The Mail project documents this, and we tested search with only one account.",
+      body: "**Mail’s documentation says one search covers every connected Gmail account.** You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected. We haven’t tested a search across two accounts.",
       images: [],
     },
     {
       kind: "images",
       id: "keyboard-triage",
-      heading: "How does reading, replying and clearing threads work?",
-      body: "**You can read, reply, snooze and archive without reaching for the mouse.** Your reply sits right below the message history, E marks a thread done and H sets a reminder.\n\nThe checklist flagging a missed question in this made-up thread comes from the optional Unanswered questions mod. We haven’t tested it on real mail.",
+      heading: "Can I clear my inbox without using the mouse?",
+      body: "**Press E to mark a thread done or H to set a reminder.** You can read, reply, snooze and archive from the keyboard, with your draft right below the conversation.\n\nThe checklist beside the draft comes from the optional Unanswered questions mod. It flags one missed question in this sample thread.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
@@ -153,9 +153,8 @@ export const mail: AppGuide = {
     {
       kind: "images",
       id: "splits-and-rules",
-      heading:
-        "Can I split my inbox, automate sorting or read beside the list?",
-      body: "**You can build your own inbox tabs and describe sorting rules in plain words.** Add Split creates a tab for a topic or person, and rules can label, archive, star or trash incoming mail.\n\nGmail already has a reading pane in its Inbox settings. Agent-Native Mail adds one through the optional Split Reading Pane mod shown here, which we haven’t tried.",
+      heading: "How can I sort incoming mail into tabs?",
+      body: "**Choose Add Split to give a person or topic its own inbox tab.** You can also describe a rule in plain words to label, archive, star or trash incoming messages.\n\nThe reading pane on the right is separate. It comes from the optional Split Reading Pane mod. Gmail includes a reading pane in its Inbox settings.",
       images: [
         {
           label: "Agent-Native Mail with the Split Reading Pane mod",

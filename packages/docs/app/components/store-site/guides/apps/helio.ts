@@ -116,7 +116,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "scales",
       heading: "Can Helio help me write in a scale I don’t know?",
-      body: "**Yes. Helio lights up the rows that belong to your scale**, so it’s easier to spot a note that doesn’t fit.\n\nA tune can change scale partway through, and the lighter rows change with it. The Custom scale mod adds Studio Blues, a scale you can edit yourself. In the clip, Morning Tune goes from C Ionian to C Phrygian when C Phrygian is chosen and Apply is pressed, so a different set of rows lights up. Undo then brings C Ionian back. That built-in change is separate from the Studio Blues still beside it.\n\nListen through the passage again after changing its scale, because some notes can move.",
+      body: "**Helio lights up the rows in your scale.** A note on a darker row stands out immediately.\n\nThe highlighted rows follow scale changes within a tune. Switch from C Ionian to C Phrygian and the highlighted rows change with you.\n\nHelio handles those scales on its own. The Custom scale mod adds Studio Blues, the editable scale shown here.\n\nChanging the scale can also move notes, so the same passage may sound different.",
       images: [
         {
           label: "Helio, its example tune",
@@ -134,7 +134,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "arpeggios",
       heading: "Can Helio turn chords into arpeggios?",
-      body: "**Yes, but Ableton Live is easier to start with.** Live’s arpeggiator comes with the app.\n\nHelio needs a pattern first, which you make from your own notes or get from our Arpeggio patterns mod, shown here with five to choose from. Your chord needs at least three notes, and undo brings it back.",
+      body: "**Helio needs a pattern before it can break a chord into individual notes.** Ableton Live comes with an arpeggiator ready to use.\n\nMake a pattern from your own notes or choose one of the five in the Arpeggio patterns mod. Your chord needs at least three notes, and undo brings it back.",
       images: [
         {
           label: "Helio with the Arpeggio patterns mod",
@@ -147,14 +147,14 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Can you go back to an earlier version?",
-      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies. The Versions page lists the project changes on the left, track by track, with a revision tree on the right that begins at Project start.\n\nAn edited melody stayed saved across a quit and reopen.",
+      body: "**Helio saves versions inside the project and branches from any earlier point.** Trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nIn the Revision tree on the right, Base arrangement splits into Alternate ending and Strings variation. An edited melody stayed saved across a quit and reopen.",
       images: [
         {
           label: "Helio Versions page",
-          src: "/store-preview/guides/ableton-live/helio-versions.webp",
-          alt: "Helio’s Versions page with a Project changes list on the left and a Revision tree showing Project start on the right",
-          width: 3200,
-          height: 2000,
+          src: "/store-preview/guides/ableton-live/helio-versions.webp?v=f8442c49af",
+          alt: "Helio’s Versions page with an empty Project changes pane on the left and a Revision tree on the right where Base arrangement branches into Alternate ending and Strings variation above Project start",
+          width: 1280,
+          height: 800,
         },
       ],
     },

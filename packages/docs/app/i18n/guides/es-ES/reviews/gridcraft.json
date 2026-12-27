@@ -201,12 +201,12 @@
       "t": "GridCraft indica que los gráficos, las imágenes y los comentarios no se conservan."
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "¿Funcionan tus fórmulas en GridCraft?"
+      "h": "fbd5e27fbaaf",
+      "t": "¿Qué fórmulas de Excel puedo usar en GridCraft?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**XLOOKUP encontró el mismo precio en ambas aplicaciones** en una lista corta de precios."
+      "h": "9c93b21abfe3",
+      "t": "GridCraft indica que funcionan "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "La misma fórmula XLOOKUP en Microsoft Excel, con el mismo resultado"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft indica que funcionan "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "505 de las 523 funciones de Excel"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": ", incluidas SUM, IF, COUNTIF, FILTER, UNIQUE y LET."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "GridCraft también incluye Relleno rápido para completar una columna y Buscar objetivo para calcular el valor necesario para obtener un resultado. La mayoría de las carencias tienen que ver con datos externos, como STOCKHISTORY y WEBSERVICE. Python en Excel tampoco funciona."
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**Las fechas y las comas decimales pueden interpretarse mal.** Un usuario informó de que GridCraft "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "ignoraba la configuración regional"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "sin avisar."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "En ese informe, GridCraft interpretó 107,689 en alemán como un número mil veces mayor y entendió 1/4 como el 4 de enero en lugar del 1 de abril. Los nombres de las fórmulas deben estar en inglés, así que escribe SUM aunque suelas usar SUMME."
     },
@@ -285,16 +265,16 @@
       "t": "La herramienta de línea de comandos de GridCraft conservó el código de macros en seis archivos .xlsm editables. No hemos verificado que las macros sigan funcionando en Excel ni que la app de escritorio las conserve."
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "¿Puede GridCraft crear tablas dinámicas?"
+      "h": "8d883765936d",
+      "t": "¿Puedo agrupar las ventas por mes en una tabla dinámica?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**Sí, pero las fechas pueden acabar en los totales.** GridCraft añadió primero nuestras fechas como cantidades en lugar de agrupar las ventas por mes."
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft sumó al principio nuestras fechas como si fueran cifras de ventas.** Tuvimos que mover las fechas a grupos mensuales."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel agrupó las fechas automáticamente. Agruparlas por mes en GridCraft nos dio los mismos totales en Mac."
+      "h": "8cb8756e42ea",
+      "t": "Excel agrupó las fechas automáticamente. Ambas aplicaciones para Mac nos dieron después los mismos totales."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +293,8 @@
       "t": "no pudo arrastrar el campo de fecha"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "a su sitio. Reserva tiempo para configurar la agrupación antes de la fecha límite."
+      "h": "e335dd95e026",
+      "t": " a su sitio."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +345,8 @@
       "t": "**Siga usando Excel para las importaciones que repite cada mes.** GridCraft no tiene Power Query. Para una tarea puntual, los mods opcionales de Agent-Native pueden comparar dos hojas o convertir columnas mensuales en filas para una tabla dinámica."
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "¿Están listos los gráficos para los clientes?"
+      "h": "3418d27bf91c",
+      "t": "¿Puedo dar a dos gráficos la misma escala?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " como funcionales, incluidas SUM, IF, COUNTIF, FILTER, UNIQUE y LET. **XLOOKUP devolvió el mismo precio para un brazo de monitor en ambas aplicaciones.**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "505 de las 523 funciones de Excel"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "ignoraba la configuración regional"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": "sin avisar."
     }
   }
 }

@@ -85,16 +85,12 @@
       "t": "**Datas que se repetem têm limites e podem sumir na importação de CSV.** O Vikunja não consegue repetir em uma regra como a primeira terça-feira do mês, e nossa importação de CSV descartou “toda sexta-feira” sem data, sem repetição e sem aviso."
     },
     "rev:vikunja:win.alt": {
-      "h": "79d03d9025f0",
-      "t": "Vikunja com dez tarefas de exposição em um quadro, nas colunas To-Do, Doing e Done"
+      "h": "afd151bd0c89",
+      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
     },
     "rev:vikunja:slides[0].alt": {
       "h": "182a178ea164",
       "t": "Vikunja com tarefas de exposição em uma lista, cada uma com uma etiqueta colorida e uma data de vencimento"
-    },
-    "rev:vikunja:slides[1].alt": {
-      "h": "afd151bd0c89",
-      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
     },
     "rev:vikunja:compat.heading": {
       "h": "9109ddbdaa80",
@@ -125,8 +121,8 @@
       "t": "O que esperar"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "b7c8508f860a",
-      "t": "Não conectado neste teste"
+      "h": "80259beac1fb",
+      "t": "Consta no guia de importação"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
       "h": "53ba0515e2c3",
@@ -141,12 +137,12 @@
       "t": "Defina você mesmo as colunas de título e data de vencimento (no nosso CSV de duas linhas, deixar a prioridade sem mapeamento trouxe os dois nomes e a data simples, enquanto um rótulo como @Rooms permaneceu no título). **Datas repetidas como “toda sexta-feira” podem chegar sem data, sem repetição e sem aviso**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
-      "h": "9a3f2bf6abb9",
-      "t": "Posso compartilhar um projeto no Vikunja?"
+      "h": "8ca830222fe8",
+      "t": "Posso compartilhar um projeto sem fazer todo mundo se cadastrar?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "08bd07536b8e",
-      "t": "**Sim, mas o compartilhamento gratuito do Todoist pode já ser suficiente.** O Todoist permite até cinco pessoas em cada um de cinco projetos pessoais, com cinco projetos de equipe além disso.\n\nO Vikunja faz sentido quando você supera isso, ou quer as tarefas no seu próprio servidor, onde compartilhar é gratuito para qualquer número de pessoas.\n\nVocê pode compartilhar com uma pessoa, com uma equipe ou por um link que funciona sem uma conta. Cada compartilhamento pode ser definido como somente leitura ou editável, e você pode excluir um compartilhamento de usuário ou de link diretamente do painel para encerrar o acesso.\n\n**A hospedagem paga divide o compartilhamento por plano.** O plano de €4 compartilha apenas por link, enquanto compartilhar entre contas começa em €10 por mês para até cinco pessoas."
+      "h": "69fa354c4157",
+      "t": "**Qualquer pessoa com um link de compartilhamento pode abrir o projeto sem uma conta.** Você decide se ela pode editar tarefas ou apenas lê-las.\n\nO Todoist permite até cinco pessoas em cada um de cinco projetos pessoais gratuitos, com cinco projetos de equipe por cima. Se você executa o Vikunja no seu próprio servidor, pode compartilhar gratuitamente com qualquer número de pessoas.\n\nVocê também pode dar a uma pessoa ou equipe acesso de leitura ou edição. Para parar de compartilhar com um usuário ou desativar um link, remova-o no painel de compartilhamento.\n\nNa hospedagem paga do Vikunja, o plano de €4 compartilha só por link. O compartilhamento entre contas começa em €10 por mês para até cinco pessoas."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "f2a338d041e6",
@@ -165,8 +161,8 @@
       "t": "Vikunja pode mostrar minhas tarefas em uma linha do tempo?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "9ad3594401b8",
-      "t": "**Sim, e você não precisa pagar por isso.** Todo projeto pode ser uma lista, um quadro, uma tabela ou uma linha do tempo, e você alterna entre eles com um clique.\n\nNa linha do tempo, chamada Gantt no Vikunja, cada tarefa é uma barra que vai do início ao fim. Você pode arrastar a barra para alterar as datas.\n\nSe você se organiza por semanas e meses, vale saber que o Vikunja não tem calendário. O Todoist tem, mas apenas nos planos pagos."
+      "h": "e83cf22dfe71",
+      "t": "**Todo projeto inclui uma linha do tempo gratuita.** Um clique alterna entre linha do tempo, lista, quadro e tabela.\n\nNa linha do tempo, chamada de Gantt no Vikunja, cada tarefa é uma barra do seu início ao seu fim. Você pode arrastar uma barra para mudar suas datas.\n\nSe você pensa em semanas e meses, note que não há calendário dentro do Vikunja. O Todoist tem um, mas só nos planos pagos."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -388,14 +384,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos testá-lo com as mesmas 3.000 tarefas."
-    },
-    "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
       "t": "Não avaliamos este item. O Vikunja pode importar tarefas do Todoist, mas o guia não menciona uma opção de exportação que o Todoist possa abrir."
@@ -405,24 +393,24 @@
       "t": "Não testado"
     },
     "rev:vikunja:perf": {
-      "h": "5ee0cabc9493",
-      "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, buscar parece igualmente rápido nos dois; o Todoist limita projetos a 300 tarefas abertas, então não está nestes tempos."
+      "h": "c2120d57689d",
+      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**O Super Productivity abriu o projeto em 1,2 segundo, em comparação com 2,8 no Vikunja.** Recarregar levou cerca de 2 segundos no Super Productivity e 2,8 no Vikunja. Depois que o projeto foi aberto, as oito buscas levaram cerca de 1,8 segundo no total em qualquer um dos aplicativos. O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos incluí-lo."
+      "h": "c2120d57689d",
+      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
+      "h": "bc23906f083f",
+      "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos."
+      "h": "e613e99e8769",
+      "t": "Usamos o Chrome 159 em um Mac e importamos as mesmas 300 tarefas de um arquivo CSV para um projeto novo em cada app. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um Mac mini M4 separado, por uma conexão privada à internet, com 300 tarefas por página em vez das habituais 50. Incluímos o tempo de conexão. Uma solicitação pequena levou cerca de 0.19 segundos no Todoist e 0.21 no Vikunja. Outro servidor ou outra conexão pode mudar os resultados. Os apps se revezaram ao sair na frente. Depois de cada rodada, recarregamos e conferimos todas as 300 tarefas, suas datas e quais 250 estavam concluídas."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
+      "h": "9b9d0d04233b",
+      "t": "Adicionamos duas rodadas porque alguns tempos variaram mais de 15%. Só as três primeiras deram um D ao Todoist e um B ao Vikunja. Com as cinco, os dois ganharam um C. Deixar uma rodada de fora por vez deu ao Todoist 49.28 a 50.38 (D a C) e ao Vikunja 73.30 a 74.82 (sempre C). Deixamos pelo menos 15 minutos entre as rodadas do Todoist depois que ele rejeitou uma solicitação anterior por excesso de envios.\n\nEm uma checagem separada de três rodadas com o Vikunja no mesmo Mac do Chrome, importar levou 3.0 segundos, abrir e rolar 0.6, e concluir 250 tarefas 1.2. O Vikunja verifica imediatamente se a importação terminou, depois a cada três segundos. No mesmo Mac, essa primeira verificação parece ter vindo cedo demais, então a importação esperou a segunda. No servidor remoto, a primeira verificação já a encontrou concluída. Esses tempos locais não contam para as notas."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",

@@ -161,8 +161,8 @@
       "t": "Univer Sheets 在開發人員加入儲存功能前，不會儲存任何內容。**請在客戶使用前決定變更的儲存位置。**"
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "我可以建立報價工具嗎？"
+      "h": "b91e1d95022a",
+      "t": "客戶能在我的網站上為訂單估價嗎？"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "。"
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer 適合用於銷售報表嗎？"
+      "h": "ab324347d7dd",
+      "t": "我能看出某個地區的銷售額由哪些訂單組成嗎？"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -503,14 +503,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "GridCraft 網頁版中的同一張樞紐分析表，總計同樣為 $147,567"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 免費版無法開啟或儲存 Excel 檔案，因此無法完成與 Excel 相同的工作。"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",

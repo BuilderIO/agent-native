@@ -237,8 +237,8 @@
       "t": "¿Puedo seguir trabajando en un proyecto de CapCut en Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "f8f78335444b",
-      "t": "**Solo el corte básico llega al otro lado.** Los efectos, filtros, transiciones, stickers, fotogramas clave y máscaras se quedan atrás, y no encontramos forma de enviar una línea de tiempo editable de vuelta a CapCut.\n\n**Selecciona la carpeta individual del proyecto.** Elegir su carpeta padre da un error."
+      "h": "e9a0baac79b5",
+      "t": "**Revisa la línea de tiempo importada.** Los efectos, filtros, transiciones, stickers, fotogramas clave y máscaras se quedan atrás, y no encontramos forma de enviar una línea de tiempo editable de vuelta a CapCut.\n\n**Selecciona la carpeta individual del proyecto.** Elegir su carpeta padre da un error."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -253,8 +253,8 @@
       "t": "Un vídeo terminado puede pasar de una aplicación a otra, pero no encontramos una forma de enviar una línea de tiempo editable de vuelta a CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "325199fd8787",
-      "t": "No pudimos encontrar 10 proyectos de CapCut publicados con sus medios originales. Nuestros cuatro proyectos son demasiado pocos para una nota. Concat abrió nuestra edición de 18 segundos y los tres proyectos de seis segundos con ambos cortes en su sitio. Mostró un aviso de audio para cada proyecto silencioso. Los clips no tenían pistas de audio. No hemos probado proyectos cifrados o complejos, metraje vertical de teléfono, metraje de cámara 4K ni HDR."
+      "h": "e5cecd7ddea4",
+      "t": "No pudimos encontrar 10 proyectos de CapCut publicados con sus medios originales y con permiso para reutilizarlos. Hicimos 10 en CapCut 10.0.0 con nuestras propias imágenes, sonido y música sintéticos. Fijamos los archivos y las comprobaciones antes de abrirlos en Concat 0.2.14. Los 10 se abrieron y conservaron nuestra edición después de borrar el clip del medio, guardar y volver a abrir. Siete superaron todas las comprobaciones. Dos títulos editables se volvieron más pequeños y más gruesos, y un corte seco sustituyó la transición Right Flick. No probamos a enviar los proyectos de vuelta a CapCut."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -269,8 +269,8 @@
       "t": "Importación en un solo sentido"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "d19c9e057089",
-      "t": "Un corte sencillo de CapCut puede abrirse con sus clips en orden, aunque eliminar un clip del medio dejó un hueco en nuestra línea de tiempo. No hemos probado proyectos de CapCut complejos ni cifrados."
+      "h": "077e8a7d5cf7",
+      "t": "Los cortes, los cambios de velocidad, la música y la imagen en imagen sobrevivieron. Revisa los títulos y las transiciones antes de exportar."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -293,8 +293,8 @@
       "t": "¿Cuánto trabajo cuesta corregir los subtítulos automáticos?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Poco, si Concat se equivoca con la misma palabra en todo el texto.** Reemplazar todo corrige todas las apariciones a la vez.\n\nTambién puedes hacer los subtítulos más grandes o poner una franja oscura detrás. Dales estilo en el panel Text, porque crear un estilo nuevo en el panel de generación de subtítulos no cambia los que ya tienes."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige un error repetido de una sola pasada.** Si Concat escribe mal un nombre en todo el video, solo necesitas corregirlo una vez.\n\nTambién puedes hacerlos más grandes o poner una franja oscura detrás. Dales estilo en el Text panel, porque un estilo nuevo en el panel de generación de subtítulos no cambia los subtítulos que ya tienes."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "¿Qué pasa con la edición cuando cambias la velocidad de un clip?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Los subtítulos pueden seguir los cambios de velocidad, aunque no hemos comprobado la sincronización de oído.** Cambiar la velocidad de una voz en off desplazó sus subtítulos junto con el audio en nuestra edición.\n\n**Espera cerrar los huecos tú mismo.** Acortar un clip puede dejar un hueco vacío antes del siguiente, así que puede que tengas que arrastrarlo hasta su sitio."
+      "h": "ba1d90d53939",
+      "t": "Cuando cambiamos la velocidad de una voz en off, sus subtítulos se movieron con el audio en la línea de tiempo. No hemos comprobado el tiempo a oído.\n\n**Acelerar un clip puede dejar un hueco antes del siguiente.** Puede que tengas que arrastrar el clip siguiente de vuelta a su sitio."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -579,14 +579,6 @@
     "gr:reviews/concat:CapCut:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
-    },
-    "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "a1e58a13cb01",
-      "t": "Concat abrió los cuatro proyectos sencillos que hicimos en CapCut. No pudimos encontrar diez proyectos publicados con sus medios. Cuatro proyectos son demasiado pocos para una nota."
-    },
-    "gr:reviews/concat:Concat:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
     },
     "gr:reviews/concat:Concat:Performance.s": {
       "h": "50630e63673a",

@@ -161,8 +161,8 @@
       "t": "O que esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, mas não testado aqui"
+      "h": "ccb81b2fd66c",
+      "t": "O código do Zen os importa"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Salve também a lista de links na tela do Arc sem sessão iniciada e confira se consegue entrar nos sites de que precisa."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, mas não testado aqui"
+      "h": "47645f0e523f",
+      "t": "O Zen lista a importação"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",
       "t": "Segundo o Zen, ele importa favoritos e histórico do Chrome. As extensões do Chrome não são transferidas, então procure versões para Firefox."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Ele consegue separar trabalho e vida pessoal?"
+      "h": "d64623df827e",
+      "t": "Posso manter sessão iniciada em duas contas no mesmo site?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Ele reproduz Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**A Netflix não reproduzia no Mac nem no Windows na versão que analisamos.** O Zen diz que uma versão posterior corrige o vídeo protegido, e não testamos essa correção."
+      "h": "f0df19cfb462",
+      "t": "**O Netflix não tocou no Mac nem no Windows na versão que revisamos.**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "A correção não foi testada, então o vídeo protegido ainda pode falhar."
+      "h": "f7b2de51033c",
+      "t": "O Zen diz que uma versão posterior corrige o vídeo protegido. Não testamos essa correção."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Os links podem abrir no espaço certo?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Os links de trabalho podem abrir junto com suas abas de trabalho.** O Zen descreve o envio de um endereço da web escolhido para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "4d3623191d61",
+      "t": "**O Zen pode enviar links correspondentes para um espaço escolhido.** Por exemplo, um link para o site da sua empresa poderia abrir junto com suas abas de trabalho, muito parecido com o Air Traffic Control no Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Você escolhe parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Você escolhe parte de um endereço web e o espaço onde os links correspondentes devem abrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",
@@ -623,6 +623,14 @@
     "rev:zen:slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
     }
   }
 }

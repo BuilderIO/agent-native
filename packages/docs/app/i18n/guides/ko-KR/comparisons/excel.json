@@ -845,8 +845,8 @@
       "t": "2026년 12월 22일 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0, LibreOffice 26.8.3. 통합 문서에는 120,000개의 행과 약 600,000개의 수식이 있습니다. 스크립트로 Mac 앱의 모든 명령을 실행했습니다. 측정 시간에는 명령이 각 앱에 전달되는 시간이 포함되지 않습니다. 가장 빠른 앱과 0.1초 이내로 차이가 나는 앱은 만점을 받습니다. 이 테스트를 마친 뒤 작은 차이에 이 규칙을 적용하기로 했습니다. 이 규칙이 없으면 Excel은 D, LibreOffice Calc는 C를 받게 됩니다. GridCraft는 여전히 D입니다. 각 단계의 전후에 맨 앞에 표시된 앱을 확인했고, 단계가 진행되는 동안에는 확인하지 않았습니다."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "5fc4ee17e9d7",
-      "t": "GridCraft for Mac의 시간을 측정했습니다. Get으로 설치되는 웹 버전은 측정하지 않았습니다."
+      "h": "c9865b807970",
+      "t": "Mac용 GridCraft를 측정했습니다. Get으로 설치되는 버전은 웹 에디션이며, Google Sheets와 비교한 측정은 별도로 진행했습니다."
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",
@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "Google Sheets 가이드 읽기"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "GenOffice Sheets를 Excel과 비교해 측정할 수 없었습니다. 12월 22일 GenOffice Sheets는 워크북을 다시 계산하지 않았고 정렬이나 PivotTable 새로 고침을 거부했습니다. [별도의 Linux 테스트](#performance)에서 LibreOffice Calc를 상대로 더 가벼운 작업 3개에서 B 등급을 받았습니다."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Univer Sheets 무료 버전은 Excel 파일을 열거나 저장할 수 없어 Excel과 같은 작업을 할 수 없어요."
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "2026년 12월 26일, 한 대의 Linux 컴퓨터에서 세 차례 측정"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "각 앱 시작과 워크북 열기도 측정했지만 이 시간은 등급에 들어가지 않아요. 앱마다 창 크기가 달랐기 때문이에요. 다른 다섯 작업에서는 모든 창 크기가 같았어요. 12월 23일까지는 열기 시간도 셈에 들어갔어요. 빼니 Excel 점수는 63.9에서 58.4로, GridCraft는 34.3에서 29.0으로, LibreOffice Calc는 75.7에서 77.0으로 바뀌었어요. 글자 등급은 바뀌지 않았어요."
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Mac에서 통합 문서와 CSV를 열고 120,000행으로 붙여넣고 저장하는 작업으로 GenOffice Sheets와 GridCraft를 비교했습니다."
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "Linux의 Chrome에서 GridCraft와 비교해 25,000행을 붙여넣고 채우고 다시 계산하는 시간을 측정했습니다. Excel 파일은 사용하지 않았습니다. 타이머가 최대 0.35초 늦게 멈출 수 있어 등급이 바뀔 정도였습니다."
     }
   }
 }

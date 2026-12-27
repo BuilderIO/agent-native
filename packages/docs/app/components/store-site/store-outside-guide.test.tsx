@@ -43,6 +43,47 @@ async function comparisonPage(slug: string, locale?: string) {
   return { page, html };
 }
 
+it("uses the translated gallery description for a clip-only opening", async () => {
+  const { html, page } = await comparisonPage("todoist", "de-de");
+  const alt = page.stage2?.words?.apps["super-productivity"]?.slides?.[1]?.alt;
+  assert(alt);
+  expect(alt).toContain("Die heutige Liste");
+  expect(html.split("<table")[0]).toContain(alt);
+});
+
+it("shows the Lumen cover first in the German Figma guide", async () => {
+  const { html } = await comparisonPage("figma", "de-de");
+  const section = html
+    .split('id="option-openpencil"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(
+    section.match(/\ssrc="(\/store-preview\/apps\/[^"]+)"/)?.[1],
+  ).toContain("/store-preview/apps/openpencil.webp");
+});
+
+it.each([
+  ["loom", "cap"],
+  ["todoist", "vikunja"],
+])("shows the translated %s window controls and gallery", async (slug, id) => {
+  const { html, page } = await comparisonPage(slug, "de-de");
+  const slides = page.stage2?.words?.apps[id]?.slides;
+  const first = slides?.at(0);
+  const second = slides?.at(1);
+  assert(first && second);
+  expect(html.split("<table")[0]).toContain('aria-pressed="false"');
+  const section = html
+    .split('id="option-' + id + '"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(section).toContain(second.src);
+  expect(section).toContain('aria-pressed="false"');
+  expect(first.alt).not.toBe(
+    alternativesGuide(slug)?.apps[id]?.slides?.[0]?.alt,
+  );
+  expect(section).toContain(first.alt);
+});
+
 it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
@@ -105,20 +146,23 @@ it("shows a guide whose alternatives are all outside the Store without Store par
   expect(anchors.filter((id) => !html.includes('id="' + id + '"'))).toEqual([]);
 });
 
-it("keeps the listed app on other languages", async () => {
+// oracle-change: translated Typora guides use the same two outside editors as English.
+it("keeps the Typora roster and listing links consistent in French", async () => {
   const { html } = await comparisonPage("typora", "fr-fr");
-  expect(html).toContain("StackEdit");
+  expect(html).not.toContain("StackEdit");
+  expect(html).toContain('id="option-marktext"');
+  expect(html).toContain('id="option-zettlr"');
   const names = (locale: string) =>
     alternativesForApp("stackedit", locale).map(({ name }) => name);
   expect(names("en-US")).toEqual([]);
-  expect(names("fr-FR")).toContain("Typora");
+  expect(names("fr-FR")).toEqual([]);
   expect(listingGuides("stackedit", "en-US").readingPath).toBe(
     "/apps/reviews/stackedit/",
   );
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert.isDefined(guide);
   expect(guideAppNames(guide, "en-US", {})).toBe("MarkText, Zettlr");
-  expect(guideAppNames(guide, "fr-FR", {})).toBe("StackEdit");
+  expect(guideAppNames(guide, "fr-FR", {})).toBe("MarkText, Zettlr");
 });
 
 it("names every app a guide covers, in page order", () => {
@@ -335,4 +379,23 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   };
   expect(compatibility()).toBe("—Not graded");
   expect(compatibility("Lapce defines this format.")).toBe("Not graded");
+});
+
+it("shows the dictation comparison separately from Wispr Flow", async () => {
+  const { html } = await comparisonPage("wispr-flow", "en-us");
+  expect(html).toContain("Time from stopping dictation to seeing the text");
+  expect(html).toContain("overlooking theoking the water");
+  expect(html).toContain("46.6");
+  expect(html).toContain("24.6");
+  expect(html).not.toContain('id="score-wispr-flow"');
+});
+
+it("reports bakery task completions separately from the Linux spreadsheet test", async () => {
+  const { html } = await comparisonPage("openai-skydive");
+  expect(html).toContain(
+    "Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0",
+  );
+  expect(html).toContain("Skydive finished all nine attempts");
+  expect(html).toContain("skydive-bakery/README.md");
+  expect(html).not.toContain("We haven’t run Skydive");
 });

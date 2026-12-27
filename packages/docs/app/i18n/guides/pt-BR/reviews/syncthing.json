@@ -89,12 +89,12 @@
       "t": "**Alterações conflitantes dão trabalho.** Se você alterar a mesma nota em dois dispositivos antes da sincronização, talvez tenha duas cópias para conciliar manualmente."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "No Syncthing 2.2.0 em um Mac, uma pasta de exemplo chamada Harbor notes aparece, é aberta para mostrar seus detalhes e depois é removida do Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 no Studio Mac. O cartão da pasta Studio Archive se expande para mostrar seus detalhes e depois se recolhe."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "No Syncthing 2.2.0 em um Mac, uma pasta de exemplo chamada Harbor notes aparece, é aberta para mostrar seus detalhes e depois é removida do Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 no Studio Mac. O cartão da pasta Studio Archive se expande para mostrar seus detalhes e depois se recolhe."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",
@@ -241,8 +241,8 @@
       "t": "Ele mantém os arquivos sincronizados quando meu laptop está em repouso?"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**Os dois computadores precisam estar online ao mesmo tempo.** Se você editar uma foto no computador de mesa enquanto o laptop estiver em suspensão, mantenha o computador ligado até que o laptop possa receber a foto."
+      "h": "a9cfccb01743",
+      "t": "**Para uma transferência direta, os dois computadores precisam estar online ao mesmo tempo.** Se você editar uma foto no desktop enquanto o laptop está dormindo, mantenha o desktop ligado até o laptop conseguir pegar a foto."
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +317,16 @@
       "t": "Posso impedir que uma cópia envie alterações de volta?"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**Sim. Uma pasta configurada para apenas receber impede que suas edições locais se espalhem e ainda recebe atualizações dos outros computadores.** Um rascunho adicionado em uma cópia ainda não aparecia na outra onze segundos depois."
+      "h": "3fcd7c02434e",
+      "t": "Uma pasta somente de recebimento aceita atualizações dos seus outros computadores, mas mantém suas edições locais. Adicionamos um rascunho a uma de duas cópias rodando no mesmo Mac. Onze segundos depois, a outra cópia ainda não o tinha."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "Earth from Above no modo Receive Only, com uma adição local e Studio Mac listado como o outro dispositivo"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "Você ainda pode adicionar um arquivo a essa cópia. O Syncthing o marca como uma adição local em vez de enviá-lo aos outros dispositivos."
+      "h": "05aa4d718b6f",
+      "t": "O Syncthing marcou o rascunho como uma adição local."
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",

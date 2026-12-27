@@ -177,8 +177,8 @@
       "t": "आपकी Typora थीम साथ नहीं आती। इसके बजाय MarkText की थीम चुनें।"
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "क्या MarkText चिह्न दिखाए बिना टेबल एडिट कर सकता है?"
+      "h": "436d7c29a170",
+      "t": "क्या मैं Markdown टाइप किए बिना कोई टेबल संपादित कर सकता हूँ?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "पेज नंबर की माँग"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "क्या MarkText में मेरी फ़ाइलें सुरक्षित रहेंगी?"
+      "h": "a9fde1774948",
+      "t": "क्या MarkText बंद करते समय मैं बिना सहेजे संपादन खो सकता हूँ?"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",
@@ -451,14 +451,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Zettlr में प्रोजेक्ट सेट अप करने का तरीका"
-    },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora इस टेस्ट में शामिल नहीं था। हमने Linux पर MarkText और Zettlr का समय मापा, प्रत्येक के तीन राउंड, और MarkText ने HTML और PDF को काफी तेज़ी से एक्सपोर्ट किया।"
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया गया"
     },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",

@@ -74,10 +74,10 @@ export const loomAlternatives: AlternativesGuide = {
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
         },
         {
-          src: "/store-preview/guides/loom-alternatives/cap-export.webp",
-          width: 1275,
-          height: 825,
-          alt: "Cap’s Export window on Linux with a color test pattern and MP4, 1080p, 30 FPS and Maximum quality selected for a file export",
+          src: "/store-preview/guides/loom-alternatives/cap-harbor-export.webp",
+          width: 1920,
+          height: 957,
+          alt: "Cap’s Export window on Mac shows a Harbor Market recording ready to save as an MP4 at 1080p and 30 frames per second",
         },
       ],
       review: {
@@ -225,7 +225,11 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Cap",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Importer on Cap Pro",
+              source: "https://cap.so/docs/migrating-to-cap",
+            },
             "Your computer or Cap Cloud",
             "Cap lists a Loom importer on Cap Pro for single videos and larger migrations and tells you to keep Loom until each import is checked complete. **The free plan is for personal use only.**",
           ],
@@ -233,7 +237,12 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Agent-Native Clips",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "partial",
+              text: "Public videos with an MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Storage you connect",
             "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and **can’t be edited in Clips**. Loom’s free Starter plan includes no downloads.",
           ],

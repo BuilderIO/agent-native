@@ -214,13 +214,21 @@ it("keeps maker windows out of sharing tags and article images", () => {
   }
 });
 
-it("captions the ComfyUI resize step in French", async () => {
+// oracle-change: French now uses the review’s resize close-up above the guide’s reopened workflow.
+it("describes the ComfyUI resize step and captions the reopened picture in French", async () => {
   const { html } = await guide("midjourney", "fr-fr");
   const section = part(html, "option-comfyui");
-  expect(heading(html)).toContain("/store-preview/apps/comfyui-butterfly.webp");
-  expect(section).toContain("/store-preview/apps/comfyui-butterfly-2.webp");
-  expect(section).toContain("ComfyUI redimensionne une photo de papillon");
-  expect(section).toContain("Aucun modèle n’est utilisé.");
+  expect(heading(html)).toContain(
+    "/store-preview/apps/comfyui-butterfly-2.webp",
+  );
+  expect(heading(html)).toContain(
+    "Étape de redimensionnement de ComfyUI à côté de la photo plus petite du papillon",
+  );
+  expect(section).toContain("/store-preview/apps/comfyui-reopened.webp");
+  expect(section).toContain(
+    "Une image enregistrée rouverte. Aucun modèle d’IA utilisé.",
+  );
+  expect(section).not.toContain("No AI model used.");
   expect(section).not.toContain("No model is used.");
 });
 

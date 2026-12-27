@@ -1,4 +1,5 @@
 import type { Trial } from "../store-fieldwork";
+import { cursorTrial } from "./cursor-performance";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const times =
@@ -82,14 +83,10 @@ export const vsCodeTrial: Trial = {
 };
 
 export const vsCodePerformance = {
-  summary: times,
-  scope: "Three jobs, five rounds each on one Mac mini.",
-  method: "December 24, 2026 · " + tested + " " + method,
-  limits,
+  summary: cursorTrial.summary,
+  scope: cursorTrial.scope,
+  method: cursorTrial.method,
+  limits:
+    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
   evidence: "How we score speed",
-  shortLabels: {
-    "Replace 390,000 matches and save": "Replace 390,000",
-    "Sort 1,560,000 lines and save": "Sort 1,560,000 lines",
-    "Change 10,000 matches at once and save": "Change 10,000 at once",
-  },
 };

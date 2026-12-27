@@ -1,3 +1,4 @@
+import { clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -106,6 +107,7 @@ export const arcAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
         },
+        clipSlide(zenScroll),
       ],
       review: {
         intro:
@@ -295,8 +297,16 @@ export const arcAlternatives: AlternativesGuide = {
         {
           app: "Zen",
           cells: [
-            { status: "unknown", text: "Described by Zen, not tried" },
-            { status: "unknown", text: "In its import code, not tried" },
+            {
+              status: "verified",
+              text: "Zen lists the import",
+              source: "https://zen-browser.app/release-notes/",
+            },
+            {
+              status: "verified",
+              text: "In Zen’s import code",
+              source: "https://zen-browser.app/release-notes/",
+            },
             "Zen’s release notes and code describe importing spaces, pinned tabs, folders and tab names. **Unpinned tabs are skipped**, and Arc’s list of links covers them.",
           ],
         },
@@ -304,7 +314,12 @@ export const arcAlternatives: AlternativesGuide = {
           app: "Brave",
           cells: [
             { status: "missing", text: "Spaces aren’t imported" },
-            { status: "unknown", text: "Not confirmed" },
+            {
+              status: "missing",
+              text: "No Arc import in its code",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Open the pages you need from Arc’s list of links and put them into tab groups yourself. **The list leaves passwords out.** You can install your Chrome extensions again from the same store.",
           ],
         },

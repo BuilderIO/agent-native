@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard と Pro の全機能"
     },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online はテキストから図を配置しますが、ビジュアルエディターでは図形を配置するため、ラベルを変更する作業も異なります。"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだ評価できません"
-    },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "t": "見た目もかなりプロらしさに欠けるので、顧客向けの図を書くことがあると、ツールが分散してしまいます。"
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "b26494ebe49e",
       "t": "LinuxでGraphviz OnlineとMermaid Live Editorの時間を計測しました。OmniGraffleはこのテストには含まれていませんでした。"
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "1つの作業につき3ラウンド · 2026年12月27日"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "Mac での OmniGraffle と Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "e8fde60de8c1",
+      "t": "Excalidraw は2,400個の図形がある図を0.92秒で開きました。OmniGraffle はウィンドウを表示するだけで9.80秒かかりました。10,000個の図形を複製する操作と削除する操作はそれぞれ、OmniGraffle では10秒以上かかりましたが、Excalidraw では1秒未満でした。"
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026年12月27日 · macOS 26.6.2 を搭載した1台の Mac で、OmniGraffle 7.26.1 と Chrome 159 上の Excalidraw を実行しました。Excalidraw はオフラインになる前に読み込みました。同じ図を、各アプリ独自の形式で作成しました。どちらのアプリもすでに起動していました。OmniGraffle は画面を記録できなかったため、ウィンドウが表示された時点で「開く」操作の計測を終了しました。Excalidraw では、図が表示されるまで待機しました。これにより OmniGraffle が有利な条件になります。以前のテストには OmniGraffle の起動も含まれていたため、「開く」操作をやり直しました。\n\n計測開始前に、10,000個すべての図形を選択しました。キーを押してから図形が20,000個になるか、キャンバスが空になるまでを計測しました。OmniGraffle の選択状態と Excalidraw のキャンバスを確認しました。計測ツールはすでに起動していたため、計測時間にはスクリプトの起動や待機時間は含まれていません。OmniGraffle での練習では、キー1回で選択範囲を移動する操作がタイムアウトしたため、1ラウンド目の前に「移動」を「削除」に置き換えました。アプリによって保存ダイアログの異なる段階で書き出しが始まったため、PNG 書き出しは取りやめました。先に実行するアプリを交互に入れ替え、3ラウンドすべてを保持しました。Excalidraw の削除時間は144 ms から191 ms の範囲で、中央値に対するばらつきは32.4% でした。47 ms の差は、許容範囲である100 ms 以内でした。"
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "51921ebf8714",
+      "t": "Mac で OmniGraffle と Excalidraw を計測しました。「開く」操作は OmniGraffle のウィンドウが表示された時点で終了しました。Graphviz Online は Linux で別々に計測しました。"
     }
   }
 }

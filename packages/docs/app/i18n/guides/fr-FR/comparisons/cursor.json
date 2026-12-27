@@ -836,14 +836,6 @@
       "h": "5f1009f86533",
       "t": "Aucun enregistrement public"
     },
-    "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "4693b95c5b1d",
-      "t": "Nous n’avons pas chronométré Cursor depuis qu’il est devenu Grok Build."
-    },
-    "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
       "t": "Nous n'avons pas pu confirmer si la version installée par Get inclut Copilot ou prend en charge les notebooks, le débogage et les tests."
@@ -860,13 +852,25 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour l'instant"
     },
-    "cmp:cursor:speed[Zed]": {
-      "h": "97b21173b8e6",
-      "t": "Les notes de vitesse de VS Code (OSS) et de Zed viennent de notre test sur gros fichier face à VS Code. Cursor n’y a pas été chronométré."
-    },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "97b21173b8e6",
-      "t": "Les notes de vitesse de VS Code (OSS) et de Zed viennent de notre test sur gros fichier face à VS Code. Cursor n’y a pas été chronométré."
+      "h": "f08301dd1ff0",
+      "t": "VS Code (OSS) tient sa note de rapidité de notre test du 24 décembre. Il ne participait pas au test avec Cursor."
+    },
+    "cmp:cursor:trial.scope": {
+      "h": "e4190445263b",
+      "t": "Trois à cinq tours par tâche · Mac · 27 décembre 2026"
+    },
+    "cmp:cursor:trial.summary": {
+      "h": "35a9bd4969f5",
+      "t": "**Zed a été nettement plus rapide sur les trois tâches impliquant de gros fichiers.** Cursor a trié légèrement plus vite que VS Code. VS Code a été légèrement plus rapide pour passer le texte en majuscules et supprimer les lignes en double."
+    },
+    "cmp:cursor:trial.method": {
+      "h": "461b6db7311f",
+      "t": "27 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (aujourd'hui Grok Build) 3.36.4 et Zed 1.33.0 sur un seul M4 Mac mini doté de 16 GB de mémoire sous macOS 26.6.2. Nous avons utilisé des profils neufs, sans connexion, et des fichiers texte fictifs de 27 et 49 MB. Nous avons vérifié chaque fichier enregistré par rapport au résultat attendu. Nous n'avons mesuré ni le démarrage, ni l'ouverture des fichiers, ni la frappe, ni l'IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner des résultats différents.\n\nDans VS Code et Cursor, une extension chronométrait chaque commande jusqu'à ce que l'application signale l'enregistrement du fichier. Zed ne pouvait pas l'exécuter, nous avons donc chronométré depuis juste avant le raccourci clavier jusqu'à la dernière modification du fichier sur le disque. VS Code et Cursor se sont relayés pour commencer en premier sur le tri et le passage en majuscules. Nous avons ajouté deux tours aux trois prévus pour les deux tâches, car les temps de passage en majuscules de Cursor variaient de plus de 15%. Zed a exécuté ces tâches plus tard dans la journée. Nous redémarrions Zed avant chaque tâche et les autres une fois par tour. En revérifiant les deux tâches avec un redémarrage avant chacune, les temps ont varié d'au plus 13.4%, pour le passage en majuscules dans VS Code. Nous n'avons pas pu supprimer les espaces en fin de ligne dans Zed sur le gros fichier, nous avons donc choisi la suppression des doublons avant de chronométrer cette tâche. Les trois se sont relayés pour commencer en premier. Le test du 24 décembre utilisait des fichiers et des tâches différents, ses temps ne sont donc pas directement comparables."
+    },
+    "cmp:cursor:trial.gn[Cursor]": {
+      "h": "094c211b181d",
+      "t": "Cursor a mis 2.5 secondes pour trier 800,000 lignes et enregistrer. Zed a mis 0.2. VS Code a été à peu près aussi lent que Cursor sur les trois tâches impliquant de gros fichiers."
     }
   }
 }

@@ -245,12 +245,12 @@
       "t": "Relatório de um revisor com comentários cobrindo o texto"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "Posso confiar nos números das páginas?"
+      "h": "ec85b025df44",
+      "t": "Uma tabela vai ficar na mesma página que no Word?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Procure uma tabela pelo título se um colega indicar uma página.** Mesmo quando o total de páginas corresponde, uma tabela pode passar para a página seguinte."
+      "h": "4fed5c9ee31d",
+      "t": "**Uma tabela pode passar para a página seguinte mesmo quando a contagem de páginas coincide.** Se um colega indicar uma página no Word, o título da tabela é uma referência melhor."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "Você pode mesclar células, ordenar linhas e repetir títulos. Usuários relataram **larguras de coluna se deslocando e dificuldade para mudar estilos de tabela**.\n\nUma foto larga pode ficar acima de duas colunas de texto. O WordCraft lista quebra de texto ao redor de imagens, mas só consegue exibir um gráfico do Word, não editá-lo."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "Uma tabela de datas de viagem no WordCraft, com as ferramentas de tabela abertas acima dela."
+      "h": "2fe90dec664f",
+      "t": "Alargando a coluna de destino em um itinerário de trem no WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

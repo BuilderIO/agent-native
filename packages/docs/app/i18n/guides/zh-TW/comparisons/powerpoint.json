@@ -461,8 +461,8 @@
       "t": "沒有找到方法"
     },
     "alt:powerpoint:compat.table.row[1].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "1a481abafebe",
+      "t": "不支援匯入 PowerPoint"
     },
     "alt:powerpoint:compat.table.row[1].c[2]": {
       "h": "5f62b32e42ed",
@@ -473,8 +473,8 @@
       "t": "11 個檔案中有 11 個成功開啟"
     },
     "alt:powerpoint:compat.table.row[2].c[1]": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "cdc09e2489fe",
+      "t": "Google 列出了 .ppt"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
       "h": "77b48ddd3b4d",
@@ -765,36 +765,60 @@
       "t": "未評級"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
-      "h": "4f4bec59348b",
-      "t": "我們沒有在 Google Slides 中開啟 PowerPoint 檔案，而 Google Slides 需要 Google 帳戶。"
+      "h": "59e9078f4689",
+      "t": "我們只計時了一份簡報。我們尚未檢查一組 PowerPoint 檔案在 Google Slides 中編輯和儲存後能保留多少內容。"
     },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.s": {
-      "h": "7c40b94ad1b9",
-      "t": "我們找不到公平比較 Google Slides 與這裡其他應用程式速度的方法。它需要連線至 Google 伺服器，因此測得的時間有一部分會反映網路連線速度。"
-    },
-    "gr:alternatives/powerpoint:Google Slides:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "我們尚未評定 PowerPoint 的速度。試跑時，三項工作中有兩項太快，無法可靠計時。"
-    },
-    "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "284ae50d4fd7",
-      "t": "此速度等第涵蓋 DeckCraft 網頁版對 Pitch 和 Open Slide（不是 PowerPoint，也不是 Mac 版 DeckCraft）。DeckCraft 的 D 接近 C。若計時器在 Open Slide 的開場和每次換圖時都提早 57 ms 停止、但在 DeckCraft 不會，DeckCraft 就會得到 C。"
+      "h": "1b265848939d",
+      "t": "這封速度評級涵蓋 DeckCraft 的網頁版，也就是 Agent-Native 安裝的版本，與 Pitch 和 Open Slide 的比較。在我們另一次與 PowerPoint 的測試中，DeckCraft 的 Mac 應用程式獲得 B 級等第。DeckCraft 的 D 級等第接近 C 級等第。如果我們的計時器在開啟時和 Open Slide 每次圖片切換時都提早 57 ms 停止，但 DeckCraft 沒有，DeckCraft 就會得到 C 級等第。"
     },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "此速度等第來自 Open Slide 對 Pitch 和 DeckCraft 的計時，不是 PowerPoint。依更嚴格計算，接近 C。"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "儲存三輪，開啟與複製各五輪 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "2c152ec6a536",
+      "t": "**DeckCraft 在 0.57 秒內複製了 31 張投影片，PowerPoint 花了 1.74 秒。** PowerPoint 儲存檔案用了 0.65 秒，DeckCraft 則用了 1.31 秒。兩者在開啟上都花了約三秒。"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "f38f6bb75cf7",
+      "t": "2026 年 12 月 27 日 · 我們在一台配備 M4 Max 的 Mac 上，使用 Mac 版 PowerPoint 16.118 和 DeckCraft 的 Mac 應用程式 0.20.0 進行測試。兩者都開啟同一份含 31 張投影片的 66 MB 簡報全新副本，並輪流讓不同應用程式先行。每項工作的時間都採用中間值。\n\n開啟在第一張投影片和投影片清單完全繪製完成時結束。我們從已儲存的螢幕錄影讀取該時間點，因為 DeckCraft 的更新通知和 PowerPoint 的歡迎提示有時會在稍後改變畫面。在第 11 輪中，通知與完成的投影片同時出現，因此 DeckCraft 的時間包含通知。複製在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中以按一下 Duplicate Selected Slides 開始，並在投影片清單停止變化時結束。儲存時，我們更改了整份簡報中的一個字詞，按下 Command-S，等待檔案完成。\n\n這台 Mac 上同時有其他工作在執行。我們原先打算只在每項工作開始前處理器至少有一半時間閒置時，才計入該輪。基於此原因，我們刪除了第 8 輪和第 9 輪，而第 6 輪資料不完整。開啟與複製各進行了五輪，因為兩者的時間差異超過 15%。即使在 DeckCraft 輪到執行複製前，這台 Mac 的忙碌程度已超過我們的上限，我們仍保留了第 13 輪的複製結果。沒有這一輪，兩者的等級也維持不變。我們也嘗試在整份簡報中取代一個字詞，但兩個應用程式都在 0.4 秒內完成，快到無法評級。"
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "2ba6c04f4a8d",
+      "t": "我們在一台 Mac 上，針對 DeckCraft 計時開啟和匯出這份 465 張投影片的簡報。Google Slides 在線上執行，DeckCraft 則在本機執行。PowerPoint 不在此次測試範圍內。"
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "4718d879e4be",
+      "t": "我們測量了 Mac 版 PowerPoint 與 DeckCraft for Mac 在開啟、複製和儲存一份 31 張投影片簡報時的時間。"
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "ec81eab1dd48",
+      "t": "我們測量了 DeckCraft 的 Mac 應用程式與 Mac 版 PowerPoint 的時間。Agent-Native 安裝的是網頁版。"
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "開啟和匯出一份 465 張投影片的簡報"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "開啟三輪，每項匯出五輪 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "9e1c262ba2cb",
+      "t": "Google Slides 在 19 秒內製作了 PDF。DeckCraft 花了超過三分鐘，但在儲存 PowerPoint 檔案時只花了 0.18 秒，Google 則花了 6.11 秒。"
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "我們在一台 Mac 的 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。全部 20 次已完成的匯出都有 465 頁或 465 張投影片，且文字與每款應用程式匯入的內容一致。我們交替安排先使用哪款應用程式，從 Google 開始。我們進行了三輪測試，並因時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%，DeckCraft 的 PowerPoint 檔案則為 15.2%。"
     }
   }
 }

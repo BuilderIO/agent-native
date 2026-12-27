@@ -75,7 +75,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "correct-captions",
       heading: "How much work is it to fix automatic captions?",
-      body: "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
+      body: "**Replace all corrects a repeated mistake in one pass.** If Concat misspells a name throughout the video, you only need to fix it once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
       images: [
         {
           label: "Concat, corrected words",
@@ -94,7 +94,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "speed-curves",
       heading: "What happens to your edit when you change a clip’s speed?",
-      body: "**Captions can keep up with speed changes, though we haven’t checked the timing by ear.** Changing a voiceover’s speed shifted its captions along with the audio in our edit.\n\n**Expect to close gaps yourself.** Shortening a clip can leave an empty gap before the next one, so you may have to drag it into place.",
+      body: "When we changed the speed of a voiceover, its captions moved with the audio on the timeline. We haven’t checked the timing by ear.\n\n**Speeding up a clip can leave a gap before the next one.** You may have to drag the next clip back into place.",
       images: [
         {
           label: "Concat, voiceover",
@@ -155,7 +155,7 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "A simple CapCut cut can open with its clips in order, though deleting a middle clip left a gap in our timeline. We haven’t tested complex or encrypted CapCut projects.",
+            "Cuts, speed changes, music and picture-in-picture survived. Check titles and transitions before you export.",
           ],
         },
         {
@@ -174,9 +174,9 @@ export const concat: AppGuide = {
         },
       ],
       caption:
-        "We couldn’t find 10 published CapCut projects with their original media. Our four projects are too few for a grade. Concat opened our 18-second edit and all three six-second projects with both cuts in place. It showed an audio warning for each silent project. The clips had no audio tracks. We haven’t tried encrypted or complex projects, vertical phone footage, 4K camera footage or HDR.",
+        "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
-    body: "**Only the basic cut comes across.** Effects, filters, transitions, stickers, keyframes and masks stay behind, and we found no way to send an editable timeline back to CapCut.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
+    body: "**Check the imported timeline.** Effects, filters, transitions, stickers, keyframes and masks stay behind, and we found no way to send an editable timeline back to CapCut.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",

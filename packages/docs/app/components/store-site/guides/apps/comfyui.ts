@@ -80,7 +80,11 @@ export const comfyui: AppGuide = {
         {
           app: "ComfyUI PNG with workflow",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "verified",
+              text: "ComfyUI documents it",
+              source: "https://docs.comfy.org/basic-concepts/workflow",
+            },
             "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
           ],
         },
@@ -117,7 +121,9 @@ export const comfyui: AppGuide = {
     ],
   ],
   credits: [
-    { text: "ComfyUI pictures: no AI model used." },
+    {
+      text: "ComfyUI pictures: the butterfly steps resize a real photo with no AI model, and the desert bus was repainted locally with SD 1.5 inpainting in ComfyUI.",
+    },
     { text: "Midjourney pictures: made with an older version." },
   ],
   original: "midjourney",
@@ -126,7 +132,7 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "boxes",
-      heading: "How do you change a workflow?",
+      heading: "Can you change one step without rebuilding the workflow?",
       blocks: [
         {
           text: [
@@ -197,16 +203,16 @@ export const comfyui: AppGuide = {
     {
       kind: "story",
       id: "many-pictures",
-      heading: "Can you edit a folder of photos at once?",
+      heading: "Can you apply the same edit to a folder of photos?",
       blocks: [
         {
           text: [
-            "**Export the workflow as JSON and automate it through ComfyUI’s API.** Midjourney’s terms don’t allow automated input, so ComfyUI fits better when dozens of shots need the same framing or resize.",
+            "**Batch edits take some programming.** Export the workflow as JSON, then use ComfyUI’s API to run it on each photo. Midjourney’s terms rule out automated input.",
           ],
         },
         {
           text: [
-            "A square crop that suits shoes can cut the handles off a handbag. On a 16 GB Mac, generating four images in a row can take over six minutes.",
+            "Resizing a catalog of product photos is straightforward. Cropping needs more care. The same square crop that frames a pair of shoes can cut the handles off a handbag.",
           ],
         },
       ],
@@ -222,8 +228,39 @@ export const comfyui: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Before",
+              detail: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-masked-before.webp?v=6aaff005a1",
+              alt: "Original desert photo of a rusted bus in front of a mountain under a clear sky, before editing",
+              width: 1280,
+              height: 800,
+            },
+            {
+              label: "After",
+              detail: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-masked-after.webp?v=1f204b97fe",
+              alt: "The same desert photo after ComfyUI inpainting repainted only the masked bus as an intact rust-red bus, with the sky, mountain and desert unchanged",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
+          images: [
+            {
+              label: "ComfyUI",
+              src: "/store-preview/guides/comfyui/comfyui-ui-workflow.webp?v=2791397990",
+              alt: "Live ComfyUI canvas showing all eight wired boxes of the masked bus inpainting workflow, from loading the photo and checkpoint through the sampler to the saved result preview",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
+        {
           text: [
-            "Users also load style files called LoRAs to keep a consistent look across a comic, or restore old film photos before finishing them in Photoshop or Lightroom. We haven’t tested inpainting or reference control ourselves.",
+            "Users also load style files called LoRAs to keep a consistent look across a comic, or restore old film photos before finishing them in Photoshop or Lightroom. We tested inpainting locally by painting over a bus in a desert photo and running SD 1.5 inpainting in ComfyUI, which repainted the masked bus as an intact rust-red bus while the sky, mountain and desert stayed unchanged. We have not tested reference control ourselves.",
           ],
         },
       ],
@@ -235,7 +272,7 @@ export const comfyui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Plan on a minute or more per image on a 16 GB Mac, and much longer for video.** ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended, and larger models need more.",
+            "**Generating four images in a row can take over six minutes on a 16 GB Mac.** ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended, and larger models need more.",
           ],
         },
         {

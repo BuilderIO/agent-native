@@ -409,24 +409,24 @@
       "t": "没有列出 TablePlus 导入"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "这里未检查"
+      "h": "59c11a68e9ea",
+      "t": "未列出 TablePlus 查询导入"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "重新设置连接，或从 CSV 导入详情。"
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "这里未检查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 导入"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "这里未检查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 导入"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "我们没有检查 DbGate 能否导入其中任何一项，因此**请预留时间重新设置**。"
+      "h": "38e6860a2de8",
+      "t": "DbGate 未列出 TablePlus 导入，因此请**预留时间重新设置两者**。"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

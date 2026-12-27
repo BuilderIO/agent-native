@@ -157,8 +157,8 @@
       "t": "**速度不会被锁定。** openDAW 支持速度自动化，可以加快副歌或放慢结尾。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**你的歌曲不会在不同版本之间同步。** 网站和通过 Get 安装的版本各自保存独立副本。不过，你可以将歌曲保存为 .odb bundle；我们还没有确认它能否在另一台 Mac 上连同音色一起打开。"
+      "h": "7cefab597573",
+      "t": "**网站版和您通过 Get 安装的版本各自维护独立的资料库。**要在 Mac 之间移动项目，请保存为 .odb 文件包。在网站版上，全部 16 条音频轨道在第二台 Mac 上正常播放。我们还没有尝试在版本之间移动文件包。"
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
@@ -237,8 +237,8 @@
       "t": "Helio 音符编辑器里不同颜色的四个部分，上方标着 A Dorian 和 A Ionian"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "Helio 的 Versions 页，左侧是改过的轨道列表，右侧是项目的开头"
+      "h": "af176c75635a",
+      "t": "Helio 的版本页面, 其中有一个 Revision 树, Base arrangement 分支为 Alternate ending, 而 Strings variation 位于 Project start 上方"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",
@@ -413,8 +413,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商标，该公司与本指南无关。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常复杂，Helio 也能保持流畅。**打开音符、将它们全部移调到新调，以及保存完成的音频，每项操作都在一秒内完成。\n\n在同一首歌曲上，openDAW 需要等待。移动所有音符花了几秒，保存音频则将近半分钟，因此大型编曲中可能会遇到停顿。较短的歌曲可能会更快，但我们没有计时。\n\n我们计时的是 openDAW 网站，而不是通过 Get 安装的版本。我们没有给 Ableton Live 计时。"
+      "h": "46054e8734b3",
+      "t": "**即使歌曲非常密集，Helio 也能保持快速。**打开音符、把所有音符移到新调性，以及保存完成的音频，每一项都在一秒内完成。\n\n同一首歌在 openDAW 上让我们等了很久。移动每个音符花了几秒，保存音频花了近半分钟，所以在大型编曲中请预期会出现停顿。较小的歌曲可能感觉更快，但我们没有对它计时。\n\n我们计时的是 openDAW 网站，而不是通过 Get 安装的版本。我们另外在 Mac 上测试了 Ableton Live，共 16 条音轨。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -425,8 +425,8 @@
       "t": "2026 年 12 月 26 日，我们在同一台 Ubuntu 24.04 Linux 电脑（8 核、32 GB 内存、无显卡）上，对 Helio 3.18（官方 GitHub 3.18 版本中的原生 Linux 桌面版）和 openDAW Studio（Chrome for Testing 159.0.8154.112 中的网页版本 fd15acfc-48b9-4f13-b96c-326309ab7083）进行了计时。Helio 通过本地 48 kHz 虚拟 JACK 服务器渲染音频。两款应用使用相同的自制 CC0 Format 0 MIDI 文件（24,000 个音符，编排为 2,000 个十二音和弦，速度为 120 BPM，时长 125 秒），以及相同的自制 3 KB CC0 正弦波 SoundFont；计时开始前，我们将 SoundFont 加载到每款应用内置的 SoundFont 播放器中。每款应用按交替顺序运行三项任务各三次，每次只打开一款应用并使用全新配置，取中间一次的时间。每项任务每款应用都有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或更久时，该任务才计入。导入任务从确认 MIDI 文件开始计时，直到钢琴卷帘窗停止变化两秒；在 openDAW 中，第一项任务包括打开音符编辑器，因此计入将文件导入时间线的等待时间，以及双击片段标题栏打开音符编辑器后的等待时间。移调任务在两款应用中都计入按下 Ctrl+A 和向上箭头后的等待时间，直到钢琴卷帘窗停止变化两秒。导出任务计时音频合成以及将 24 MB WAV 文件写入磁盘的时间，不计文件对话框中的操作：在 Helio 中，从点击 Render 计时到 WAV 文件停止变化；在 openDAW 中，从点击 Export 计时到 Save 按钮出现，再加上在保存窗口按 Return 后直到 WAV 文件停止变化的时间。"
     },
     "orig:ableton-live:perf.limits": {
-      "h": "386080a5dfef",
-      "t": "我们在没有显卡的 Linux 电脑上进行了测试。Helio 在桌面操作系统上默认使用软件渲染；openDAW 的时间线、钢琴卷帘窗、MIDI 编辑和离线 WAV 混音都使用 2D 画布和 CPU 音频，而非 WebGL2。我们没有给 Ableton Live 计时。Helio 的默认 SoundFont 增益导出的歌曲比 openDAW 更响，削波也更多。本测试只涵盖一份合成乐谱上的三项 MIDI 和 SoundFont 任务；现场录音、音频变速、VST 插件和多音轨混音均未计时。"
+      "h": "42ba20ca5569",
+      "t": "我们在没有显卡的 Linux 上进行了测试。Helio 在桌面操作系统上默认使用软件渲染，openDAW 的时间线、钢琴卷帘、MIDI 编辑和离线 WAV 混音则运行在 2D canvas 和 CPU 音频上，而不是 WebGL2。Ableton Live 不在这次 Linux 测试范围内。Helio 默认的 SoundFont 增益导出的歌曲比 openDAW 的更响，削波也更多。这项测试只涵盖同一份合成谱面上的三项 MIDI 和 SoundFont 任务；现场录音、音频拉伸、VST 插件和多轨混音没有计时。"
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -581,16 +581,16 @@
       "t": "GitHub，2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 仍然运行迅速。**打开音符、将它们全部移调到新调，以及保存完成后的音频，每项操作都在一秒内完成。\n\n处理同一首歌时，openDAW 需要等待。移动所有音符用了几秒，保存音频用了将近半分钟，因此大型编曲可能会出现停顿。较小的歌曲可能更快，但我们没有计时。\n\n我们计时的是 openDAW 网站版，而不是 Get 安装的版本。我们没有为 Ableton Live 计时。"
+      "h": "46054e8734b3",
+      "t": "**即使歌曲非常密集，Helio 也能保持快速。**打开音符、把所有音符移到新调性，以及保存完成的音频，每一项都在一秒内完成。\n\n同一首歌在 openDAW 上让我们等了很久。移动每个音符花了几秒，保存音频花了近半分钟，所以在大型编曲中请预期会出现停顿。较小的歌曲可能感觉更快，但我们没有对它计时。\n\n我们计时的是 openDAW 网站，而不是通过 Get 安装的版本。我们另外在 Mac 上测试了 Ableton Live，共 16 条音轨。"
     },
     "cmp:ableton-live:trial.method": {
-      "h": "94d90012f7b9",
-      "t": "我们于 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 电脑上（8 核、32 GB 内存、无显卡）对 Helio 3.18（官方 GitHub 3.18 版本中的原生 Linux 桌面构建）和 openDAW Studio（Chrome for Testing 159.0.8154.112 中的网页版本 fd15acfc-48b9-4f13-b96c-326309ab7083）进行了计时。Helio 通过本地 48 kHz 虚拟 JACK 服务器渲染音频。两款应用都使用同一份自行制作的 CC0 Format 0 MIDI 文件（24,000 个音符，编排为 2,000 个十二音和弦，速度为 120 BPM，时长 125 秒），以及同一份自行制作的 3 KB CC0 正弦波 SoundFont。计时开始前，我们将 SoundFont 加载到每款应用内置的 SoundFont 播放器中。每款应用按交替顺序各运行三项任务三次，每次只打开一款应用并使用全新配置，取中间值作为结果。每项任务用时在十分之一秒以内不扣分，且只有至少一款应用用时达到一秒或以上时才计入。导入计时从确认 MIDI 文件开始，到钢琴卷帘窗停止变化两秒为止；在 openDAW 中，第一项任务包含打开音符编辑器的时间，因此会计入将 MIDI 导入时间线的等待时间，以及双击区域标题后打开音符编辑器的等待时间。移调计时包括在两款应用中按 Ctrl+A 和按向上箭头的等待时间，直到钢琴卷帘窗停止变化两秒为止。导出计时包括音频合成和将 24 MB WAV 文件写入磁盘的时间，不包括文件对话框导航：在 Helio 中，从点击 Render 开始，到 WAV 文件停止变化为止；在 openDAW 中，从点击 Export 开始，到 Save 按钮出现为止，再加上在保存窗口按 Return 后直到 WAV 文件停止变化的时间。测试在没有显卡的 Linux 系统上进行。Helio 在桌面操作系统上默认使用软件渲染；openDAW 的时间线、钢琴卷帘窗、MIDI 编辑和离线 WAV 混音都使用 2D 画布和 CPU 音频，而不是 WebGL2。我们没有为 Ableton Live 计时。Helio 默认的 SoundFont 增益导出的歌曲音量比 openDAW 更高，削波也更多。本测试只涵盖合成乐谱中的三项 MIDI 和 SoundFont 任务；我们没有为现场录音、音频变速、VST 插件和多轨混音计时。"
+      "h": "063da2621fb9",
+      "t": "我们在 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 机器（8 核、32 GB 内存、无显卡）上，对 Helio 3.18（官方 GitHub 3.18 发布中的 Linux 原生桌面版本）和 openDAW Studio（在 Chrome for Testing 159.0.8154.112 中运行的网页发布版 fd15acfc-48b9-4f13-b96c-326309ab7083）进行了计时。Helio 通过本地 48 kHz 虚拟 JACK 服务器渲染音频。两个应用使用同一个自制 CC0 Format 0 MIDI 文件（24,000 个音符，排列成 2,000 个十二音符和弦，120 BPM，长 125 秒）和同一个自制 3 KB CC0 正弦波 SoundFont，在计时开始前将其加载到每个应用内置的 SoundFont 播放器中。每个应用以交替顺序各运行三项任务三遍，每次只打开一个应用并使用全新配置文件，取中间的那次耗时。每项任务每个应用有十分之一秒不扣分，且只有至少一个应用耗时一秒或以上时，这项任务才计入评分。导入的计时从确认 MIDI 文件开始，到钢琴卷帘停止变化两秒为止；在 openDAW 中，第一项任务还包括打开音符编辑器，因此这里加上了导入到时间线的等待时间，以及双击区域标题打开音符编辑器后的等待时间。移调时，两个应用都加上 Ctrl+A 的等待时间和按上方向键的等待时间，直到钢琴卷帘停止变化两秒为止。导出时，两个应用都计时音频合成和把 24 MB WAV 文件写入磁盘的时间，不计在文件对话框中导航的时间：在 Helio 中，从点击 Render 开始，到 WAV 文件停止变化为止；在 openDAW 中，从点击 Export 开始，到 Save 按钮出现为止，再加上在保存窗口中按 Return 后，到 WAV 文件停止变化为止。我们在没有显卡的 Linux 上进行了测试。Helio 在桌面操作系统上默认使用软件渲染，openDAW 的时间线、钢琴卷帘、MIDI 编辑和离线 WAV 混音则运行在 2D canvas 和 CPU 音频上，而不是 WebGL2。Ableton Live 不在这次 Linux 测试范围内。Helio 默认的 SoundFont 增益导出的歌曲比 openDAW 的更响，削波也更多。这项测试只涵盖同一份合成谱面上的三项 MIDI 和 SoundFont 任务；现场录音、音频拉伸、VST 插件和多轨混音没有计时。"
     },
     "cmp:ableton-live:trial.gn[Ableton Live]": {
-      "h": "b89f13cf6a1a",
-      "t": "我们没有为 Ableton Live 计时，因为没有已登录的副本。"
+      "h": "13ad4ae46aca",
+      "t": "我们在 Mac 上对 Ableton Live 和 openDAW 进行了计时，共 16 条音轨。openDAW 的评级沿用它在 Linux 上与 Helio 进行 MIDI 测试时的评级。"
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
       "h": "d2e332b477d8",
@@ -664,17 +664,25 @@
       "h": "e6e02cb6eae6",
       "t": "在 openDAW 里录音"
     },
-    "gr:alternatives/ableton-live:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "我们没有为 Ableton Live 计时，因为没有已登录的副本。"
-    },
-    "gr:alternatives/ableton-live:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**这里面只有 Ableton Live 能在一个工作室中同时支持录音、合并多次录音和 VST 插件。**三款应用都可以编辑音符、绘制自动化曲线并导出成品混音。\n\nopenDAW 将循环触发和音频变速功能带到了浏览器中，不过录音只能在其网站上进行，而且不支持加载 VST。Helio 可以在手机上运行，也能在电脑上托管 VST，但它处理的是 MIDI 音符，而不是录音。"
+    },
+    "cmp:ableton-live:add[0].scope": {
+      "h": "1ff7ae4e5b1c",
+      "t": "三次导入、三次导出和五次重新打开 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:ableton-live:add[0].metric": {
+      "h": "ebe41be132cf",
+      "t": "在 Mac 上混音 16 条音轨"
+    },
+    "cmp:ableton-live:add[0].summary": {
+      "h": "1b802525fb7f",
+      "t": "Ableton Live 在 2.05 秒内就准备好播放全部 16 条音轨。openDAW 花了 5.51 秒。Live 的 WAV 导出也更早完成，重新打开已保存会话也更早。"
+    },
+    "cmp:ableton-live:add[0].method": {
+      "h": "32a6d101bc00",
+      "t": "在一台装有 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 上，我们把 16 个合成的立体声 WAV 文件（每个 90 秒）导入 Ableton Live 12 Suite 桌面试用版和 Chrome 159 中的 openDAW。openDAW 接收的是同一批文件，打包在未压缩的 ZIP 里。我们在所有音轨就位并准备好播放时停止计时。紧接着按空格键后，每一轮都开始了播放。Live 此后又继续分析了约 11 秒。我们没有测量它的波形何时出现。我们对每份立体声混音的计时从开始算起，一直到磁盘上 WAV 文件完整且不再变化为止，不计输入路径所花的时间。我们在计时结束后检查了这些 44.1 kHz、16 位的文件。我们为两个应用都重复了导入和导出，因为第一轮的计时在不同节点停止。我们用新增的三轮来计算这两项任务，沿用原来的五轮来计算重新打开每个应用自己保存的会话。Live 的重新打开时间在 0.82 秒到 1.01 秒之间。我们交替决定哪个应用先运行。"
     }
   }
 }

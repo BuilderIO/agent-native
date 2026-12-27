@@ -177,8 +177,8 @@
       "t": "Typora 테마는 가져오지 않습니다. MarkText 테마를 선택하세요."
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "기호 없이 MarkText에서 표를 편집할 수 있나요?"
+      "h": "436d7c29a170",
+      "t": "Markdown을 입력하지 않고 테이블을 편집할 수 있나요?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "페이지 번호 기능 요청"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "MarkText에서 파일을 안전하게 사용할 수 있나요?"
+      "h": "a9fde1774948",
+      "t": "MarkText를 닫을 때 저장하지 않은 편집을 잃을 수 있나요?"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",
@@ -451,14 +451,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Zettlr에서 프로젝트 설정하는 방법"
-    },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora는 이번 테스트에 포함되지 않았습니다. Linux에서 MarkText와 Zettlr를 각 3라운드씩 측정했으며, MarkText가 HTML과 PDF를 훨씬 더 빠르게 내보냈습니다."
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",

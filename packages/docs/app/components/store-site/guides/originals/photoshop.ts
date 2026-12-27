@@ -1,4 +1,4 @@
-import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
+import { photoshopPerformance } from "../photoshop-performance";
 import type { OriginalGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -7,7 +7,7 @@ export const photoshop: OriginalGuide = {
   slug: "photoshop",
   name: "Photoshop",
   icon: "/store-preview/brands/photoshop.png",
-  performance: photocraftCompositorPerformance,
+  performance: photoshopPerformance,
   window: {
     src: "/store-preview/samples/lake-photoshop-window.webp",
     width: 3110,

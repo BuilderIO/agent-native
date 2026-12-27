@@ -157,12 +157,12 @@
       "t": "画像のフォルダを指定すると不足していた画像は復元されましたが、DesignCraft は画像をファイルに埋め込みました。EPS 画像は見つからないままでした。"
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraftで長い記事をどのくらい扱えますか？"
+      "h": "3a30a1b7efc0",
+      "t": "絵を移動すると、テキストはどのように折り返されますか？"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**記事をレイアウトした後でも画像を移動できます。** 絵の片側で段組みが狭まり、空いたスペースを埋める様子を確認できます。"
+      "h": "4ef76f12a95b",
+      "t": "**絵を移動すると、カラムのレイアウトが再調整されます。** 絵が移動した側では行が短くなり、絵が去った側の空白を埋めます。"
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "古いInDesignのレイアウトを再利用できますか？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**インポートした .indd ファイルではテキストが失われました。** DesignCraft 専用のインポートツールは試した4件すべてを開きましたが、いずれもテキストが落ちていました。"
+      "h": "deb83454920a",
+      "t": "DesignCraft の別途提供されているインポートツールで試した .indd ファイル 4 件すべてを開けました。**すべてのファイルでテキストが失われました。**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft は警告なしに脚注も削除します。また、.indd 形式で保存し直すことはできません。"
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "レイアウトのスタイル変更は簡単ですか？"
+      "h": "aba0aba645bb",
+      "t": "ニュースレターの見出しをすべて一度に変更できますか？"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -393,12 +393,12 @@
       "t": "無料の InDesign 代替アプリを比較"
     },
     "orig:indesign:win.alt": {
-      "h": "d07c8f27b90e",
-      "t": "InDesign 上の色付きの円と四角形が並ぶページ。四角形を1つ選択し、右側に設定が表示されています"
+      "h": "65fb5a69c25a",
+      "t": "InDesign で作成された Open-o-Meter ワークシート。赤い文字の 10 個の質問と、完全に閉じた状態から完全に開いた状態までのスケールが表示されている"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "d07c8f27b90e",
-      "t": "InDesign 上の色付きの円と四角形が並ぶページ。四角形を1つ選択し、右側に設定が表示されています"
+      "h": "65fb5a69c25a",
+      "t": "InDesign で作成された Open-o-Meter ワークシート。赤い文字の 10 個の質問と、完全に閉じた状態から完全に開いた状態までのスケールが表示されている"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",

@@ -4533,7 +4533,7 @@ const enUS = {
     lightroomClassicGrade:
       "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. darktable was quickest at brightening the photos, and Lightroom Classic at exporting them. Lightroom Classic took the longest to show a new folder, RawTherapee the longest to brighten the photos, and LightCraft by far the longest to export them.",
     designAppsTimed:
-      "We timed FigCraft, OpenPencil and our own Agent-Native Design on one design with 9,704 layers. Smaller files may feel much closer. We ran both web apps locally, so their times exclude loading the apps. We didn’t time Figma.",
+      "We timed FigCraft, OpenPencil and our own Agent-Native Design on one design with 9,704 layers. Smaller files may feel much closer. We ran both web apps locally, so their times exclude loading the apps.",
     taskAppsTimed:
       "We timed Super Productivity and Vikunja in Chrome on the same Mac with 3,000 tasks. Todoist limits each project to 300 open tasks.",
     whiteboardAppsTimed:

@@ -169,12 +169,12 @@
       "t": "La plupart des problèmes concernaient les couleurs ou les ombrages. Un dessin semblait déjà incorrect avant même que nous le modifiions."
     },
     "rev:svgedit:story:recolor-icon.heading": {
-      "h": "9470431e392e",
-      "t": "SVG-Edit peut-il recolorer une icône ?"
+      "h": "e9098bdda753",
+      "t": "Puis-je recolorer une seule partie d’une icône ?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "6b2f9121d7ba",
-      "t": "**Oui, et c’est un bon choix pour changer rapidement une couleur.** Ouvrez directement le SVG au lieu de l’importer afin que chaque élément reste sélectionnable, puis cliquez sur une forme et choisissez une couleur dans la bande.\n\nSi vous devez appliquer la même couleur unie à toute une icône dans Agent-Native, le mod facultatif Select matching paint sélectionne toutes les formes déverrouillées qui utilisent exactement le même remplissage ou contour."
+      "h": "b9d0d8559854",
+      "t": "**Ouvrez le SVG directement pour garder ses éléments sélectionnables.** Ici, vous pouvez sélectionner juste la tente avant et choisir une couleur dans la bande ci-dessous. Importer le dessin peut vous empêcher de sélectionner la tente seule.\n\nSi vous devez mettre à jour la même couleur unie sur toute une icône dans Agent-Native, le mod facultatif Select matching paint sélectionne chaque forme déverrouillée utilisant exactement ce remplissage ou ce trait."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -357,16 +357,16 @@
       "t": "Sur le suivi de bugs de SVG-Edit, les utilisateurs signalent aussi des illustrations importées qui se cassent ou des points de contrôle qui dérivent après dissociation, et des poignées de courbe qui se déplacent pendant le zoom sous Linux."
     },
     "rev:svgedit:story:limits-and-print.heading": {
-      "h": "881b3d3da2dd",
-      "t": "Quelles sont les limites de SVG-Edit pour les logos et l’impression ?"
+      "h": "9fce867b781a",
+      "t": "Puis-je envoyer un logo à un imprimeur en PDF vectoriel ?"
     },
     "rev:svgedit:story:limits-and-print.b[0].t[0]": {
-      "h": "9568412624c1",
-      "t": "**Utilisez SVG-Edit pour de petites retouches Web sur un seul canevas, pas pour des projets complets de marque ou d’impression.** Il ne permet pas de combiner ou de découper des formes les unes dans les autres, de vectoriser des photos, de réutiliser des styles de texte ni de réunir plusieurs plans de travail dans un même fichier."
+      "h": "36a960848770",
+      "t": "**SVG-Edit aplatit l’illustration en pixels lorsqu’il exporte un PDF.** Un imprimeur ne peut pas modifier ces formes comme des vecteurs."
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "b79bdb85acca",
-      "t": "Son export PDF intègre une image pixelisée aplatie plutôt que des vecteurs modifiables. Il ne propose ni PDF/X ni aperçu de séparation des encres pour l’impression. Sous Linux, notre navigateur de test a également bloqué la fenêtre Enregistrer sous de SVG-Edit."
+      "h": "74a71e2ad69a",
+      "t": "Il n’y a ni export PDF/X ni aperçu de la séparation des encres. La conception de logo a aussi ses limites. Vous ne pouvez ni combiner ni découper des formes les unes dans les autres, ni tracer des photos en vecteurs, ni réutiliser des styles de texte, ni conserver plusieurs plans de travail dans un seul fichier. Sur Linux, notre navigateur de test a aussi bloqué la fenêtre Enregistrer sous de SVG-Edit."
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",
@@ -411,6 +411,10 @@
     "hl:svgedit[2].source": {
       "h": "b790d9018dc6",
       "t": "LightBurn Software Forum, 2023"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator avec un voilier sélectionné sur une affiche d’un lac de montagne et le panneau Calques ouvert"
     }
   }
 }

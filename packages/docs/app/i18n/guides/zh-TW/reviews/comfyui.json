@@ -113,8 +113,8 @@
       "t": "我們沒有購買 Midjourney 方案，也沒有測試任一款應用程式遵循提示或參考圖片的程度。"
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "ComfyUI 圖片：未使用 AI 模型。"
+      "h": "227230db2e38",
+      "t": "ComfyUI 的圖片：蝴蝶那幾步是以無 AI 模型的方式縮放一張真實照片，而沙漠巴士則是在 ComfyUI 中以 SD 1.5 融圖（inpainting）在本地重繪的。"
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -161,8 +161,8 @@
       "t": "您可以從 Midjourney 下載的圖片開始新的編輯，但其中**沒有可重新開啟的 ComfyUI 工作流程**。"
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文件有說明，未經測試"
+      "h": "3920b9304ed7",
+      "t": "ComfyUI 文件中有說明"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",
@@ -177,8 +177,8 @@
       "t": "不需要模型也能執行範例。提供模型檔案後，就能根據文字生成圖片。"
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "如何更改工作流程？"
+      "h": "7e5a60af8668",
+      "t": "我能改動工作流程中的一步，而不用重建整個流程嗎？"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,12 +201,12 @@
       "t": "**是的，將 ComfyUI PNG 拖到畫布上就能還原工作流程**，前提是中繼資料仍保留在檔案中。有位使用者表示，只要將文件中的截圖拖進編輯器，就能載入完整的版面配置。我們將已儲存的 PNG 放到空白畫布上，六個方框全都帶著原有設定回來了，結果方框會保持空白，直到執行 Run 為止。"
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "可以一次編輯整個資料夾的照片嗎？"
+      "h": "f3d97cefe0d2",
+      "t": "我能對整個資料夾的照片套用同一項編輯嗎？"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**將工作流程匯出為 JSON，再透過 ComfyUI 的 API 自動處理。**Midjourney 的條款不允許自動輸入，因此需要讓數十張圖片使用相同構圖或尺寸時，ComfyUI 更合適。"
+      "h": "104e53dfc943",
+      "t": "**批次編輯需要寫一點程式。** 將工作流程匯出為 JSON，再用 ComfyUI 的 API 對每張照片執行。Midjourney 的條款排除了自動化輸入。"
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -365,20 +365,16 @@
       "t": "儲存的 PNG 只保存工作流程圖，不保存它指向的來源照片、模型或附加元件。如果你想讓提示和設定保持隱私，請從分享的副本中移除中繼資料。"
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "適合鞋子的方形裁切可能會切掉手提包的提把。在 16 GB 的 Mac 上，連續產生四張圖片可能要超過六分鐘。"
-    },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "使用者也會載入稱為 LoRA 的風格檔案，讓漫畫保持一致的風格，或修復老底片照片，再用 Photoshop 或 Lightroom 完成編輯。我們尚未親自測試局部重繪或參考控制功能。"
+      "h": "5c7d183062a4",
+      "t": "調整一整批產品照片的大小很直接。裁切則需要更仔細。同一種方形裁切能框住一雙鞋，也可能把手提包的提把裁掉。"
     },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "生成圖片或影片需要什麼硬體？"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**使用 16 GB 的 Mac，生成每張圖片至少要預留一分鐘，影片則需要更久。**ComfyUI Desktop 需要 Apple 晶片和至少 8 GB 記憶體，建議使用 16 GB；較大的模型需要更多記憶體。"
+      "h": "c24f4e9bb00c",
+      "t": "**連續生成四張圖片，在 16 GB 的 Mac 上可能要超過六分鐘。** ComfyUI Desktop 需要 Apple silicon 和至少 8 GB 記憶體，建議 16 GB，較大的模型則需要更多。"
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",
@@ -515,6 +511,30 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "您也可以將工作流程匯出為 JSON，以便分享或追蹤變更。"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "編輯前的原始沙漠照片：藍天之下，一輛生鏽的巴士停在山前"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "同一張沙漠照片經 ComfyUI 融圖（inpainting）處理後，只將被遮罩的巴士重繪成一輛完好的鏽紅色巴士，天空、山和沙漠保持不變"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "即時 ComfyUI 畫布，顯示被遮罩巴士融圖工作流程的全部八個接線方塊，從載入照片和檢查點（checkpoint）開始，經過取樣器，直到已存結果的預覽"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "8213fcd814eb",
+      "t": "使用者也會載入稱為 LoRAs 的風格檔案，讓一本漫畫保持一致的風格，或在以 Photoshop 或 Lightroom 完成舊的底片相片修復之前先行還原。我們在本地測試了融圖（inpainting）：在沙漠照片中塗掉一輛巴士，並在 ComfyUI 中執行 SD 1.5 融圖（inpainting），它將被遮罩的巴士重繪成一輛完好的鏽紅色巴士，天空、山和沙漠保持不變。我們尚未親自測試參考控制功能。"
     }
   }
 }

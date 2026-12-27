@@ -365,12 +365,12 @@
       "t": "Noch nicht testbar"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Funktioniert Memos gut auf Windows, Linux und Smartphones?"
+      "h": "9c9c592614d2",
+      "t": "Kann ich dieselben Notizen auf meinem Telefon und Computer öffnen?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**Ja, Memos läuft in jedem Browser auf Windows, Linux, Mac oder einem Smartphone, solange das Gerät deinen Server erreichen kann.** Apple Notes hat keine App für Windows oder Linux und ist dort auf iCloud.com im Browser angewiesen."
+      "h": "c6f4f593ba35",
+      "t": "**Die Agent-Native-Edition behält Ihre Notizen auf einem Mac.** Wenn Sie Ihren eigenen Memos-Server betreiben, können Sie Ihre Notizen in einem Browser auf jedem Telefon oder Computer öffnen, der ihn erreichen kann."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " für den Offline-Zugriff auf dem Smartphone oder greifen über ein privates VPN wie Tailscale oder WireGuard auf ihren Server zu."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**Der Haken:** Memos speichert Änderungen nicht automatisch. Wenn du das Speichern vergisst, können Änderungen verloren gehen. Außerdem kann das Scrollen durch jahrelange Notizen in einem einzigen Feed langsam wirken. Die Agent-Native-Version speichert alle Notizen in einer lokalen SQLite-Datei auf einem einzelnen Mac, ohne Netzwerkserver."
+      "h": "74fcc1b36800",
+      "t": "Memos speichert Bearbeitungen nicht automatisch, sodass Sie Änderungen verlieren können, wenn Sie das Speichern vergessen. Das Durchscrollen von Jahren an Notizen in einem Feed kann sich ebenfalls langsam anfühlen."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",

@@ -229,8 +229,8 @@
       "t": "PdfCraft 的开发者提醒，**导出为 Word 会丢失版面**，所以您需要整理一下结果。"
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "PdfCraft 能合并、拆分和调整页面顺序吗？"
+      "h": "b7d1d6e82bf8",
+      "t": "我能按自己想要的顺序排列来自多个 PDF 的页面吗？"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",
@@ -277,12 +277,12 @@
       "t": "PdfCraft 的表单和签名功能缺口列表"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "PdfCraft 能编辑 PDF 中的文本吗？"
+      "h": "84f609931eab",
+      "t": "不扰乱版式，我能修正一个错别字吗？"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**如果你有原始文档，请在原件中编辑，然后重新生成 PDF。**小小的文字修改就可能扰动周围的页面：替换一个词后，一页上的项目符号和缩进发生了偏移，尽管字体保持不变。\n\n在 Mac 上，方框标出了可编辑的文字。PdfCraft 只使用你电脑上已安装的开放授权字体，所以替换后的文字看起来可能不同。"
+      "h": "1ced940e4bf7",
+      "t": "**替换了一个单词后，我们页面上的项目符号和缩进都发生了移动**，尽管字体保持不变。如果您有原始文档，请在原始文档中编辑，再重新生成一份 PDF。\n\n在 Mac 上，方框标出了您可以编辑的文字。PdfCraft 只使用您电脑上安装的开放授权字体，因此替换后的文字外观可能有所不同。"
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",

@@ -162,7 +162,7 @@
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "インポート対象リストに未掲載"
+      "t": "読み込み対象の一覧にありません"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -341,12 +341,12 @@
       "t": "Hacker News、2025年"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver で日常的なクエリを処理できますか？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver は大量のクエリ結果をどう処理しますか？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**SQL エディターを離れずに結果を確認できます。** 入力中に、テーブル名やカラム名の候補が表示されます。\n\n**大量の結果は、読み込む前に絞り込みましょう。** 行数の上限を引き上げたところ、DBeaver は PostgreSQL と SQLite の両方で一時停止しましたが、その後自動的に復旧しました。"
+      "h": "3906a8dc4984",
+      "t": "**SQL エディターを離れずに結果を読めます。** DBeaver は入力中にテーブル名やカラム名を提案できます。\n\n**結果が大きくなると、エディターが固まるようになりました。** 行の上限を上げたところ、PostgreSQL と SQLite の両方で DBeaver が止まり、その後勝手に回復しました。先にクエリを絞り込むと、読み込む量を減らせます。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",

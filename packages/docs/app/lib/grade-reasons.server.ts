@@ -6,25 +6,12 @@ export const gradeReasons: Partial<
   Record<string, Record<string, GradeReasons>>
 > = {
   "alternatives/ableton-live": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {},
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {},
     PdfCraft: {},
-    "ONLYOFFICE Document Editor": {
-      Performance: {
-        sentence:
-          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade. In a [separate test of three other PDF jobs](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/onlyoffice-pdfcraft/README.md), ONLYOFFICE got a C and PdfCraft an A.",
-        status: "Not graded",
-      },
-    },
+    "ONLYOFFICE Document Editor": {},
   },
   "alternatives/after-effects": {
     "Adobe After Effects": {},
@@ -124,13 +111,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Concat: {
-      Compatibility: {
-        sentence:
-          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
-        status: "Not graded",
-      },
-    },
   },
   "alternatives/chatgpt": {
     ChatGPT: {
@@ -185,20 +165,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "T3 Code": {
-      Performance: {
-        sentence:
-          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
-        status: "Not tested",
-      },
-    },
-    Emdash: {
-      Performance: {
-        sentence:
-          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/cursor": {
     Cursor: {
@@ -211,10 +177,6 @@ export const gradeReasons: Partial<
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
-      },
-      Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
       },
     },
     "VS Code (OSS)": {
@@ -281,33 +243,14 @@ export const gradeReasons: Partial<
     "Google Drive": {},
   },
   "alternatives/excel": {
-    "GenOffice Sheets": {
-      Performance: {
-        sentence:
-          "We couldn’t time GenOffice Sheets against Excel. On December 22, it didn’t recalculate our workbook and refused to sort or refresh its PivotTable. It earned a B against LibreOffice Calc on three lighter jobs in the [separate Linux test](#performance).",
-        status: "Not graded",
-      },
-    },
-    "Univer Sheets": {
-      Performance: {
-        sentence:
-          "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
-        status: "Not tested",
-      },
-    },
+    "GenOffice Sheets": {},
+    "Univer Sheets": {},
   },
   "alternatives/figma": {
     "Agent-Native Design": {
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
-      },
-    },
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
       },
     },
   },
@@ -391,11 +334,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -409,17 +347,11 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
+          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
         status: "Not tested",
       },
     },
-    Thunderbird: {
-      Performance: {
-        sentence:
-          "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
-        status: "Not tested",
-      },
-    },
+    Thunderbird: {},
   },
   "alternatives/google-chrome": {
     Brave: {
@@ -445,23 +377,12 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/google-docs": {
-    "GenOffice Docs": {
-      Performance: {
-        sentence:
-          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
-        status: "Not graded",
-      },
-    },
+    "GenOffice Docs": {},
     "Google Docs": {
       Compatibility: {
         sentence:
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
       },
     },
     "LibreOffice Writer": {},
@@ -483,11 +404,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
       },
     },
     "Univer Sheets": {},
@@ -631,24 +547,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
+          "Manus required sign-in, so we couldn’t include it in the local command test.",
         status: "Can't test yet",
       },
     },
-    OpenClaw: {
-      Performance: {
-        sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    "Hermes Agent": {
-      Performance: {
-        sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
-        status: "Not tested",
-      },
-    },
+    OpenClaw: {},
+    "Hermes Agent": {},
   },
   "alternatives/midjourney": {
     ComfyUI: {
@@ -710,13 +614,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "alternatives/onenote": {
     "Microsoft OneNote": {
@@ -761,13 +659,7 @@ export const gradeReasons: Partial<
     Thunderbird: {},
   },
   "alternatives/photoshop": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "alternatives/pitch": {
@@ -788,13 +680,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/pixelmator": {
     Compositor: {},
-    PhotoCraft: {
-      Performance: {
-        sentence:
-          "PhotoCraft’s web edition couldn’t open the large PSD in this comparison. We couldn’t time Pixelmator Pro with a smaller 604 MB PSD because it asked for a paid plan on our test Mac. In a [separate test with that file](/apps/reviews/photocraft/#performance), PhotoCraft earned a C and Compositor an A.",
-        status: "Not graded",
-      },
-    },
+    PhotoCraft: {},
   },
   "alternatives/powerpoint": {
     DeckCraft: {
@@ -806,33 +692,16 @@ export const gradeReasons: Partial<
     "Google Slides": {
       Compatibility: {
         sentence:
-          "We didn’t open the PowerPoint files in Google Slides, which needs a Google account.",
-        status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
+          "We timed one presentation. We haven’t checked how well a set of PowerPoint files survives editing and saving in Google Slides.",
+        status: "Not tested",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
     "Open Slide": {},
   },
   "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "alternatives/solidworks": {
     FreeCAD: {
@@ -914,10 +783,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -990,11 +855,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
-        status: "Not tested",
-      },
     },
     Vikunja: {
       Compatibility: {
@@ -1005,13 +865,7 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/typora": {
-    MarkText: {
-      Performance: {
-        sentence:
-          "We timed MarkText only against Zettlr, on Linux, three rounds each. See [our MarkText and Zettlr test on Linux](/apps/reviews/marktext/#performance).",
-        status: "Not tested",
-      },
-    },
+    MarkText: {},
   },
   "alternatives/vs-code": {
     Cursor: {
@@ -1019,10 +873,6 @@ export const gradeReasons: Partial<
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
-      },
-      Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
       },
     },
     "VS Code (OSS)": {
@@ -1063,13 +913,7 @@ export const gradeReasons: Partial<
     iTerm2: {},
   },
   "alternatives/word": {
-    "GenOffice Docs": {
-      Performance: {
-        sentence:
-          "Our timing tool didn’t support GenOffice Docs for the three jobs in the illustrated Word test. In a [separate test on a 2,400-page document](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md), GenOffice Docs earned a D and LibreOffice Writer an A.",
-        status: "Not graded",
-      },
-    },
+    "GenOffice Docs": {},
     "LibreOffice Writer": {},
     "ONLYOFFICE Document Editor": {},
     WordCraft: {},
@@ -1133,11 +977,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -1151,7 +990,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
+          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
         status: "Not tested",
       },
     },
@@ -1191,12 +1030,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Cursor: {
-      Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
-      },
-    },
+    Cursor: {},
   },
   "reviews/comfyui": {
     ComfyUI: {
@@ -1220,13 +1054,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/compositor": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "reviews/concat": {
@@ -1238,11 +1066,6 @@ export const gradeReasons: Partial<
       },
     },
     Concat: {
-      Compatibility: {
-        sentence:
-          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
@@ -1273,13 +1096,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
   },
   "reviews/designcraft": {
     DesignCraft: {
@@ -1317,15 +1134,7 @@ export const gradeReasons: Partial<
     },
     "Mermaid Live Editor": {},
   },
-  "reviews/figcraft": {
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/figcraft": {},
   "reviews/filmcraft": {
     FilmCraft: {
       Performance: {
@@ -1369,23 +1178,9 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
-  "reviews/helio": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
-  },
+  "reviews/helio": {},
   "reviews/hyperframes": {
     "Adobe After Effects": {},
     HyperFrames: {
@@ -1486,15 +1281,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/marktext": {
-    Typora: {
-      Performance: {
-        sentence:
-          "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/marktext": { Typora: {} },
   "reviews/materialcraft": {
     MaterialCraft: {
       Development: {
@@ -1549,13 +1336,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {},
   },
   "reviews/musescore": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "reviews/notecraft": {
     "Microsoft OneNote": {
@@ -1606,24 +1387,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
+          "Manus required sign-in, so we couldn’t include it in the local command test.",
         status: "Can't test yet",
       },
     },
-    OpenClaw: {
-      Performance: {
-        sentence:
-          "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    "Hermes Agent": {
-      Performance: {
-        sentence:
-          "Manus and Hermes Agent can take different steps each time they tackle a task, and how long they take also depends on the AI model used.",
-        status: "Not tested",
-      },
-    },
+    OpenClaw: {},
+    "Hermes Agent": {},
   },
   "reviews/opencode": {
     "Claude Code": {
@@ -1642,24 +1411,9 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/opendaw": {
-    "Ableton Live": {
-      Performance: {
-        sentence:
-          "We didn’t time Ableton Live because we don’t have a signed-in copy.",
-        status: "Can't test yet",
-      },
-    },
     openDAW: {},
   },
-  "reviews/openpencil": {
-    Figma: {
-      Performance: {
-        sentence:
-          "We timed FigCraft, OpenPencil and Agent-Native Design without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/openpencil": {},
   "reviews/openslide": {
     "Microsoft PowerPoint": {
       Performance: {
@@ -1675,13 +1429,7 @@ export const gradeReasons: Partial<
     PdfCraft: {},
   },
   "reviews/photocraft": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
   },
   "reviews/posthog": {
     Amplitude: {
@@ -1765,11 +1513,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
-        status: "Not tested",
-      },
     },
   },
   "reviews/svgedit": {
@@ -1810,13 +1553,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "T3 Code": {
-      Performance: {
-        sentence:
-          "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
-        status: "Not tested",
-      },
-    },
   },
   "reviews/texturecraft": {
     "Substance 3D Painter": {
@@ -1834,13 +1570,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/univer": {
-    "Univer Sheets": {
-      Performance: {
-        sentence:
-          "The free version of Univer Sheets can’t open or save an Excel file, so it can’t do the same jobs as Excel.",
-        status: "Not tested",
-      },
-    },
+    "Univer Sheets": {},
   },
   "reviews/vectorcraft": {
     VectorCraft: {},
@@ -1850,11 +1580,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
         status: "Not tested",
       },
     },
@@ -1877,12 +1602,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Cursor: {
-      Performance: {
-        sentence: "We haven’t timed Cursor since it became Grok Build.",
-        status: "Not tested",
-      },
-    },
+    Cursor: {},
   },
   "reviews/zen": {
     Arc: {

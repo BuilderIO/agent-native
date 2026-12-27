@@ -1,4 +1,5 @@
 import { browserPerformance } from "../browser-performance";
+import { clipSlide, zenScroll } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -32,6 +33,7 @@ export const zen: AppGuide = {
       height: 1360,
       credit: [works.blueMarble, works.earthrise],
     },
+    clipSlide(zenScroll),
   ],
   hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
@@ -70,7 +72,12 @@ export const zen: AppGuide = {
         {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
+            {
+              status: "verified",
+              text: "Zen’s code imports them",
+              source:
+                "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenMigrationUtils.sys.mjs",
+            },
             "Zen’s code and release notes describe this import. **Choose “All profiles” if you used more than one.**\n\nWe couldn’t try the import ourselves.",
           ],
         },
@@ -84,7 +91,11 @@ export const zen: AppGuide = {
         {
           app: "Chrome bookmarks and history",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
+            {
+              status: "verified",
+              text: "Zen lists the import",
+              source: "https://zen-browser.app/release-notes/",
+            },
             "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions.",
           ],
         },
@@ -127,7 +138,7 @@ export const zen: AppGuide = {
     {
       kind: "story",
       id: "can-it-keep-work-and-home-apart",
-      heading: "Can it keep work and home apart?",
+      heading: "Can I stay signed in to two accounts on the same site?",
       blocks: [
         {
           text: [
@@ -199,12 +210,12 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.** Zen says a later release fixes protected video, and we haven’t tested that fix.",
+            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.**",
           ],
         },
         {
           text: [
-            "The fix hasn’t been tested, so protected video may still fail.",
+            "Zen says a later release fixes protected video. We haven’t tested that fix.",
           ],
         },
       ],
@@ -216,7 +227,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Work links can open with your work tabs.** Zen describes sending a chosen web address to a chosen space, much like Air Traffic Control in Arc.",
+            "**Zen can send matching links to a chosen space.** For example, a link to your company’s site could open alongside your work tabs, much like Air Traffic Control in Arc.",
           ],
         },
         {
@@ -233,7 +244,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.",
+            "You choose part of a web address and the space where matching links should open.",
           ],
         },
         {
@@ -270,9 +281,9 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               detail: "Glance",
-              src: "/store-preview/guides/arc/zen-glance.webp",
+              src: "/store-preview/guides/arc/zen-glance.webp?v=558a96016d",
               alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
-              width: 1440,
+              width: 1185,
               height: 900,
             },
           ],

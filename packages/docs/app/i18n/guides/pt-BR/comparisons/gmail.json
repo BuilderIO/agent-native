@@ -477,44 +477,44 @@
       "t": "Um rascunho não enviado no Gmail com uma pauta para um workshop de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "f5b6b65e62cc",
-      "t": "O Gmail mostrou as dez primeiras linhas da caixa de entrada em 1.08 segundos. O Agent-Native Mail levou 17.92 segundos. O Mail foi mais rápido para mostrar um resultado de busca e abrir uma conversa de 44 mensagens."
+      "h": "bbb771f17ecd",
+      "t": "Depois que corrigimos o Agent-Native Mail e o testamos de novo em 27 de dezembro, as dez primeiras linhas da caixa de entrada apareceram em 1.52 segundos, abaixo dos 17.92 segundos anteriores. O Gmail levou 1.04 segundos. O Mail abriu a conversa de 44 mensagens em 2.00 segundos, e o Gmail em 2.15."
     },
     "orig:gmail:perf.method": {
-      "h": "bab855aeeb66",
-      "t": "Em 27 de dezembro de 2026, abrimos a mesma caixa de teste conectada, com cerca de 200 conversas, em um Mac M4 no Chrome 159. Cada tarefa começou com um clique em uma nova guia. Aguardamos dez linhas legíveis da caixa de entrada, uma conversa correspondente visível após uma busca por assunto, ou a mensagem mais recente em uma conversa de 44 mensagens. Os tempos de busca do Agent-Native Mail incluem selecionar uma sugestão correspondente para fechar a sobreposição quando ela aparecia e aguardar um resultado sem obstrução. Os tempos do Gmail incluem expandir a mensagem quando necessário. Cada resultado precisava permanecer visível por dois quadros. Alternamos qual app ia primeiro e pegamos o tempo do meio de três rodadas."
+      "h": "c7aa8e43fcc7",
+      "t": "Em 27 de dezembro de 2026, usamos a mesma caixa de teste conectada nos dois apps hospedados em um Mac M4 no Chrome 159. Clicamos em um link em uma nova guia e aguardamos dez linhas legíveis da caixa de entrada, um resultado de busca por assunto sem obstrução ou a mensagem mais recente em uma conversa de 44 mensagens. Cada resultado precisava permanecer visível por dois quadros. Contamos a seleção de uma sugestão correspondente no Mail e a expansão do conteúdo cortado no Gmail quando necessário. Alternamos qual app ia primeiro. Pelo menos um app variou mais de 15% em cada tarefa, então adicionamos duas rodadas e usamos o valor do meio das cinco."
     },
     "orig:gmail:perf.limits": {
-      "h": "7e24639eea48",
-      "t": "Os dois apps usaram a rede. Os tempos incluem os servidores e podem refletir resultados em cache. A conexão mediu 782 Mbps de download e 798 Mbps de upload. Os tempos de busca variaram 32.4% no Gmail e 19.5% no Mail. Em um conjunto anterior, um menu de busca escondeu o resultado no Mail. Uma tentativa levou 36.746 segundos e outra expirou. Repetimos todo o teste de busca, selecionando a sugestão correspondente para ver a conversa."
+      "h": "8514fba5f848",
+      "t": "Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "f5b6b65e62cc",
-      "t": "O Gmail mostrou as dez primeiras linhas da caixa de entrada em 1.08 segundos. O Agent-Native Mail levou 17.92 segundos. O Mail foi mais rápido para mostrar um resultado de busca e abrir uma conversa de 44 mensagens."
+      "h": "bbb771f17ecd",
+      "t": "Depois que corrigimos o Agent-Native Mail e o testamos de novo em 27 de dezembro, as dez primeiras linhas da caixa de entrada apareceram em 1.52 segundos, abaixo dos 17.92 segundos anteriores. O Gmail levou 1.04 segundos. O Mail abriu a conversa de 44 mensagens em 2.00 segundos, e o Gmail em 2.15."
     },
     "cmp:gmail:trial.method": {
-      "h": "cb33cf5b79f0",
-      "t": "Em 27 de dezembro de 2026, abrimos a mesma caixa de teste conectada, com cerca de 200 conversas, em um Mac M4 no Chrome 159. Cada tarefa começou com um clique em uma nova guia. Aguardamos dez linhas legíveis da caixa de entrada, uma conversa correspondente visível após uma busca por assunto, ou a mensagem mais recente em uma conversa de 44 mensagens. Os tempos de busca do Agent-Native Mail incluem selecionar uma sugestão correspondente para fechar a sobreposição quando ela aparecia e aguardar um resultado sem obstrução. Os tempos do Gmail incluem expandir a mensagem quando necessário. Cada resultado precisava permanecer visível por dois quadros. Alternamos qual app ia primeiro e pegamos o tempo do meio de três rodadas. Os dois apps usaram a rede. Os tempos incluem os servidores e podem refletir resultados em cache. A conexão mediu 782 Mbps de download e 798 Mbps de upload. Os tempos de busca variaram 32.4% no Gmail e 19.5% no Mail. Em um conjunto anterior, um menu de busca escondeu o resultado no Mail. Uma tentativa levou 36.746 segundos e outra expirou. Repetimos todo o teste de busca, selecionando a sugestão correspondente para ver a conversa."
+      "h": "f06ff4209288",
+      "t": "Em 27 de dezembro de 2026, usamos a mesma caixa de teste conectada nos dois apps hospedados em um Mac M4 no Chrome 159. Clicamos em um link em uma nova guia e aguardamos dez linhas legíveis da caixa de entrada, um resultado de busca por assunto sem obstrução ou a mensagem mais recente em uma conversa de 44 mensagens. Cada resultado precisava permanecer visível por dois quadros. Contamos a seleção de uma sugestão correspondente no Mail e a expansão do conteúdo cortado no Gmail quando necessário. Alternamos qual app ia primeiro. Pelo menos um app variou mais de 15% em cada tarefa, então adicionamos duas rodadas e usamos o valor do meio das cinco. Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos."
     },
     "cmp:gmail:trial.gn[Gmail]": {
-      "h": "4a127eff0936",
-      "t": "O Gmail mostrou a caixa de entrada primeiro. Seus tempos de busca por assunto variaram 32.4%."
+      "h": "32e01f230420",
+      "t": "O Gmail abriu a caixa de entrada primeiro. Os tempos de busca dele variaram 80.3%."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "9e07c3c73077",
-      "t": "O Mail levou quase 18 segundos para mostrar a caixa de entrada. Os tempos de busca variaram 19.5%. Repetimos o teste de busca depois que o menu escondeu o resultado."
+      "h": "4d7b4fa60d88",
+      "t": "Depois da correção, o Mail abriu a caixa de entrada em 1.52 segundos. Os tempos dele nessa tarefa variaram 55.5%. Retirar uma rodada de cada vez resultou em notas de B a A."
     },
     "orig:gmail:perf.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "93b186a58030",
+      "t": "Mediana de cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "orig:gmail:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e todos os resultados"
     },
     "cmp:gmail:trial.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "93b186a58030",
+      "t": "Mediana de cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
     }
   }
 }

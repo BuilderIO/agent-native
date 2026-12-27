@@ -109,22 +109,14 @@
       "t": "RustyFiles, un dossier de photos de la NASA affichées en grand"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, dans un ZIP sans le décompresser"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "Navigation dans l’archive fictive FieldKit.zip avec RustyFiles 1.3.3, sans extraction. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "Navigation dans l’archive fictive FieldKit.zip avec RustyFiles 1.3.3, sans extraction. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles, chaque nouveau nom avant toute modification"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles, ce qui prend le plus de place"
     },
@@ -233,8 +225,8 @@
       "t": "deux dossiers côte à côte"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**Oui, et c’est la meilleure raison de l’ajouter à un Mac.** Activez le second volet pour voir où va un fichier avant de le déplacer, sans avoir à placer deux fenêtres Finder côte à côte. Faites-le glisser ou envoyez-le de l’autre côté depuis le menu."
+      "h": "4a11b0d53038",
+      "t": "**Deux volets affichent la source et la destination côte à côte.** Vous voyez où va un fichier sans aligner deux fenêtres Finder. Glissez-le de l’autre côté, ou envoyez-le dans l’autre volet depuis le menu."
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "Puis-je consulter le contenu d’un ZIP sans le décompresser ?"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, consulter le contenu d’un ZIP sans le décompresser"
+      "h": "7f710a36dd42",
+      "t": "Ouverture d’un ZIP dans RustyFiles et exploration des dossiers qu’il contient sans extraire les fichiers"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "les éléments qui prennent le plus de place"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**Oui, pour repérer rapidement un gros dossier.** RustyFiles représente le contenu d’un dossier par des blocs. Le plus gros bloc correspond à l’élément qui occupe le plus d’espace."
+      "h": "01a975cc4110",
+      "t": "RustyFiles représente le contenu d’un dossier sous forme de blocs. Le plus gros bloc occupe le plus de place."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**Ne vous fiez pas tout de suite au total.** Les dossiers qu’il ne peut pas ouvrir ne sont pas comptés. Vérifiez donc le nombre de dossiers ignorés avant de décider quoi supprimer."
+      "h": "68d76b8930f7",
+      "t": "**Le total exclut les dossiers que RustyFiles ne peut pas ouvrir.** Le nombre de dossiers ignorés vous indique combien de dossiers manquent dans cette vue."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": ". Les rapports concernent aussi les anciennes versions."
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
     }
   }
 }

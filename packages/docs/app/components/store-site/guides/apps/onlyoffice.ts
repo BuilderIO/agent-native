@@ -191,8 +191,8 @@ export const onlyoffice: AppGuide = {
     {
       kind: "images",
       id: "writing-together",
-      heading: "Can a team write together?",
-      body: "**Yes, if your team has a shared place for documents.** ONLYOFFICE describes editing live or exchanging changes on save through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves.",
+      heading: "Can two people edit the same draft at once?",
+      body: "According to ONLYOFFICE, **you can edit together live or share changes each time you save.** Both options need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves.",
       images: [],
       credit: [
         "The happy year is from ",
@@ -212,7 +212,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**A book-wide replacement and a refreshed contents list came out right.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      body: "**We could replace text across a book and update its table of contents correctly.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
       images: [
         {
           label: "ONLYOFFICE: a paper",

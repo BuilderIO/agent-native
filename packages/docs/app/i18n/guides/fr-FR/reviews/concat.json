@@ -237,8 +237,8 @@
       "t": "Puis-je continuer à travailler sur un projet CapCut dans Concat ?"
     },
     "rev:concat:compat.body": {
-      "h": "f8f78335444b",
-      "t": "**Seule la coupe de base passe.** Les effets, les filtres, les transitions, les autocollants, les images clés et les masques restent derrière, et nous n'avons trouvé aucun moyen de renvoyer une timeline modifiable à CapCut.\n\n**Sélectionnez le dossier du projet individuel.** Choisir son dossier parent donne une erreur."
+      "h": "e9a0baac79b5",
+      "t": "**Vérifiez la timeline importée.** Les effets, les filtres, les transitions, les autocollants, les images clés et les masques restent derrière, et nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable à CapCut.\n\n**Sélectionnez le dossier du projet individuel.** Choisir son dossier parent donne une erreur."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -253,8 +253,8 @@
       "t": "Une vidéo terminée peut passer d’une application à l’autre, mais nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable dans CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "325199fd8787",
-      "t": "Nous n’avons pas trouvé 10 projets CapCut publiés avec leurs médias originaux. Nos quatre projets sont trop peu pour une note. Concat a ouvert notre montage de 18 secondes et les trois projets de six secondes avec les deux coupes en place. Il a affiché un avertissement audio pour chaque projet silencieux. Les clips n’avaient pas de pistes audio. Nous n’avons pas essayé de projets chiffrés ni complexes, de séquences téléphoniques verticales, de séquences d’appareil photo en 4K ni de HDR."
+      "h": "e5cecd7ddea4",
+      "t": "Nous n’avons pas trouvé 10 projets CapCut publiés avec leurs médias originaux et l’autorisation de les réutiliser. Nous en avons créé 10 dans CapCut 10.0.0 avec nos propres séquences, sons et musiques synthétiques. Nous avons fixé les fichiers et les contrôles avant de les ouvrir dans Concat 0.2.14. Les 10 se sont ouverts et ont conservé notre montage après la suppression du clip du milieu, l’enregistrement et la réouverture. Sept ont réussi tous les contrôles. Deux titres modifiables sont devenus plus petits et plus gras, et une coupe nette a remplacé la transition Right Flick. Nous n’avons pas testé le renvoi des projets vers CapCut."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -269,8 +269,8 @@
       "t": "Importation à sens unique"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "d19c9e057089",
-      "t": "Une coupe CapCut simple peut s'ouvrir avec ses clips dans l'ordre, même si supprimer un clip du milieu a laissé un trou dans notre timeline. Nous n'avons pas testé les projets CapCut complexes ou chiffrés."
+      "h": "077e8a7d5cf7",
+      "t": "Les coupes, les changements de vitesse, la musique et l’image dans l’image ont survécu. Vérifiez les titres et les transitions avant d’exporter."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -293,8 +293,8 @@
       "t": "Combien de travail faut-il pour corriger les sous-titres automatiques ?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Pas grand-chose si Concat se trompe sur le même mot partout.** Remplacer tout corrige toutes les occurrences d’un coup.\n\nVous pouvez aussi agrandir le texte ou ajouter une bande sombre derrière. Modifiez son style dans le panneau Text, car un nouveau style dans le panneau de génération des sous-titres ne change pas ceux que vous avez déjà."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige une erreur répétée en un seul passage.** Si Concat orthographie mal un nom dans toute la vidéo, vous n’avez à le corriger qu’une fois.\n\nVous pouvez aussi les agrandir ou placer une bande sombre derrière. Mettez-les en forme dans le panneau Text, car un nouveau style dans le panneau de génération de sous-titres ne modifie pas les sous-titres existants."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "Que devient votre montage quand vous modifiez la vitesse d’un clip ?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Les légendes peuvent suivre les changements de vitesse, même si nous n'avons pas vérifié le timing à l'oreille.** Changer la vitesse d'une voix off a décalé ses légendes avec l'audio dans notre montage.\n\n**Attendez-vous à fermer les trous vous-même.** Raccourcir un clip peut laisser un trou vide avant le suivant, vous devrez donc peut-être le glisser en place."
+      "h": "ba1d90d53939",
+      "t": "Lorsque nous avons changé la vitesse d’une voix off, ses sous-titres se sont déplacés avec l’audio sur la timeline. Nous n’avons pas vérifié le timing à l’oreille.\n\n**Accélérer un clip peut laisser un vide avant le suivant.** Vous devrez peut-être ramener le clip suivant à sa place en le glissant."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -579,14 +579,6 @@
     "gr:reviews/concat:CapCut:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "a1e58a13cb01",
-      "t": "Concat a ouvert les quatre projets simples que nous avons créés dans CapCut. Nous n’avons pas trouvé dix projets publiés avec leurs médias. Quatre projets sont trop peu pour une note."
-    },
-    "gr:reviews/concat:Concat:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
     },
     "gr:reviews/concat:Concat:Performance.s": {
       "h": "50630e63673a",

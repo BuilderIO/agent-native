@@ -373,42 +373,40 @@ export default defineEventHandler(async (event) => {
     );
   }
 
-  const [transcript] = await db
-    .select()
-    .from(schema.recordingTranscripts)
-    .where(eq(schema.recordingTranscripts.recordingId, recordingId))
-    .limit(1);
-
-  const comments =
-    rec.enableComments || viewerIsOwner
-      ? await listRecordingComments(recordingId, {
-          role: viewerAccess?.role ?? "viewer",
-          visibility: rec.visibility === "public" ? "public" : null,
-          userEmail: session?.email ?? null,
-        })
-      : [];
-  const hydratedComments = await hydrateCommentAuthorNames(comments);
-
-  const reactions = rec.enableReactions
-    ? await db
+  const [transcriptRows, hydratedComments, reactions, ctas, copy] =
+    await Promise.all([
+      db
         .select()
-        .from(schema.recordingReactions)
-        .where(eq(schema.recordingReactions.recordingId, recordingId))
-        .orderBy(asc(schema.recordingReactions.createdAt))
-    : [];
-
-  const ctas = await db
-    .select()
-    .from(schema.recordingCtas)
-    .where(eq(schema.recordingCtas.recordingId, recordingId))
-    .orderBy(asc(schema.recordingCtas.createdAt));
-
-  const copy = await playerCopy(
-    recordingId,
-    rec.editsJson,
-    canViewWhileRedacting(viewerAccess?.role),
-    rec.ownerEmail,
-  );
+        .from(schema.recordingTranscripts)
+        .where(eq(schema.recordingTranscripts.recordingId, recordingId))
+        .limit(1),
+      rec.enableComments || viewerIsOwner
+        ? listRecordingComments(recordingId, {
+            role: viewerAccess?.role ?? "viewer",
+            visibility: rec.visibility === "public" ? "public" : null,
+            userEmail: session?.email ?? null,
+          }).then((comments) => hydrateCommentAuthorNames(comments))
+        : hydrateCommentAuthorNames([]),
+      rec.enableReactions
+        ? db
+            .select()
+            .from(schema.recordingReactions)
+            .where(eq(schema.recordingReactions.recordingId, recordingId))
+            .orderBy(asc(schema.recordingReactions.createdAt))
+        : Promise.resolve([]),
+      db
+        .select()
+        .from(schema.recordingCtas)
+        .where(eq(schema.recordingCtas.recordingId, recordingId))
+        .orderBy(asc(schema.recordingCtas.createdAt)),
+      playerCopy(
+        recordingId,
+        rec.editsJson,
+        canViewWhileRedacting(viewerAccess?.role),
+        rec.ownerEmail,
+      ),
+    ]);
+  const [transcript] = transcriptRows;
   if (copy.blocked) {
     setResponseStatus(event, 409);
     return {
@@ -500,7 +498,13 @@ export default defineEventHandler(async (event) => {
 
   setResponseHeader(event, "Referrer-Policy", "no-referrer");
   const transcriptPresentation = resolveTranscriptPresentation(transcript);
-  const [verificationPending, seekableRepairPending] = await Promise.all([
+  const [
+    verificationPending,
+    seekableRepairPending,
+    viewCount,
+    agentViewCount,
+    explicitShare,
+  ] = await Promise.all([
     isMediaVerificationPending({
       ownerEmail: rec.ownerEmail,
       recordingId,
@@ -512,11 +516,18 @@ export default defineEventHandler(async (event) => {
       recordingStatus: rec.status,
       videoUrl: rec.videoUrl,
     }),
-  ]);
-
-  const [viewCount, agentViewCount] = await Promise.all([
     countRecordingViews(recordingId),
     countRecordingAgentViews(recordingId),
+    Boolean(session?.email) && viewerAccess
+      ? hasExplicitRecordingShare({
+          recordingId,
+          role: viewerAccess.role as RecordingPageAccessRole,
+          visibility: rec.visibility as RecordingVisibility,
+          hasPassword: Boolean(rec.password),
+          userEmail: session?.email ?? null,
+          orgId: session?.orgId ?? null,
+        })
+      : Promise.resolve(false),
   ]);
 
   const viewerRole =
@@ -527,14 +538,7 @@ export default defineEventHandler(async (event) => {
           role: viewerAccess.role as RecordingPageAccessRole,
           visibility: rec.visibility as RecordingVisibility,
           hasPassword: Boolean(rec.password),
-          hasExplicitShare: await hasExplicitRecordingShare({
-            recordingId,
-            role: viewerAccess.role as RecordingPageAccessRole,
-            visibility: rec.visibility as RecordingVisibility,
-            hasPassword: Boolean(rec.password),
-            userEmail: session?.email ?? null,
-            orgId: session?.orgId ?? null,
-          }),
+          hasExplicitShare: explicitShare,
         })
       : false;
 

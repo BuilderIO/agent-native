@@ -628,14 +628,6 @@
       "h": "db20c231ef01",
       "t": "Typora のリリース履歴"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "2e47387a4838",
-      "t": "MarkText は Linux で Zettlr に対してのみ、各3ラウンドで計測しました。[Linux での MarkText と Zettlr テスト](/apps/reviews/marktext/#performance) を参照してください。"
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "cmp:typora:trial.summary": {
       "h": "7d098ddfad5e",
       "t": "Macでは、**ほぼ書籍1冊分の切り取りとPDFとして保存する処理はZettlrが速く、Webページとして保存する処理はTyporaが速くなりました。** 切り取りはTyporaで約1.86秒、Zettlrで0.24秒でした。PDFはTyporaで約6.2秒、Zettlrで3.7秒、Webページ（HTML）はTyporaで約1.9秒、Zettlrで2.8秒でした。"
@@ -667,6 +659,30 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr が架空の Mountain Lakes ノートを「mountain」で検索している様子。結果にはすべてのチャプターにわたる一致箇所が一覧表示され、1 件を選ぶとそのチャプターが一致箇所で開きます。"
+    },
+    "cmp:typora:add[0].metric": {
+      "h": "48b62f6a425a",
+      "t": "同じ Markdown 書籍を使った Typora と Zettlr"
+    },
+    "cmp:typora:add[0].summary": {
+      "h": "4dafdb78355a",
+      "t": "別の3ラウンドのテストでは、書籍の切り取りと保存はZettlrの方が速くなりました。HTMLの書き出しはTyporaの方が早く終了しました。末尾に貼り付けたときに、Typoraでは改行と見出しを示す「# 」が失われました。その作業は両アプリとも、選択範囲を上書きする貼り付けに置き換えました。メインの評価は引き続き、6ラウンドのテストに基づいています。"
+    },
+    "cmp:typora:add[0].method": {
+      "h": "78c428afbf61",
+      "t": "同じ 1,828,228 バイトの書籍がある Mac で Typora 1.14.18 と Zettlr 4.11.1 を計測しました。Zettlr のコピーにはマーカー行もありました。第 1 ラウンドと第 3 ラウンドでは Typora が先行しました。切り取りの結果は保持し、短い開く操作は HTML 書き出しに置き換えました。両アプリとも保存前のポーズは同じで、切り取り後は 250 ms、貼り付け後は 300 ms でした。HTML では最終確認から計測し、ファイルの末尾を確認しました。各計測には、アプリの終了を確認するための固定の 1 秒の待ち時間が含まれていました。その時間を両アプリから差し引きました。ファイル確認の間隔は約 12 ms でした。"
+    },
+    "cmp:typora:add[0].scope": {
+      "h": "da91f3222bcc",
+      "t": "Mac 1 台で 3 ラウンド · 2026年12月27日"
+    },
+    "cmp:typora:speed[MarkText]": {
+      "h": "2bd4d96556e3",
+      "t": "Linux では、1.8 MB の書籍を切り取って保存することと、HTML および PDF を書き出すことを、Zettlr と比較して計測しました。Typora はこのテストには含まれていませんでした。"
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "2026年12月26日 · Zettlr との別テストによる結果です。MarkText はそのテストに含まれていないため、2つの評価は比較しないでください。"
     }
   }
 }

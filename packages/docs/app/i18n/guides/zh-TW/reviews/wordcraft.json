@@ -245,12 +245,12 @@
       "t": "一位審閱者關於留言涵蓋文字的報告"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "頁碼準確嗎？"
+      "h": "ec85b025df44",
+      "t": "表格會留在和 Word 相同的頁面上嗎？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**同事若告訴您頁碼，請改用表格標題查找。** 即使頁數相同，表格也可能移到下一頁。"
+      "h": "4fed5c9ee31d",
+      "t": "**即使頁數相同，表格仍可能移到下一頁。** 若同事在 Word 中告訴你某個頁面，用表格標題當導引會更準確。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "你可以合併儲存格、排序列並重複標題。使用者回報**欄寬移位，以及難以變更表格樣式**。\n\n寬照片可以放在兩欄文字上方。WordCraft 列出了圖片周圍的文字繞排，但它只能顯示 Word 圖表，無法編輯。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "WordCraft 中的旅行日期表格，上方開著表格工具。"
+      "h": "2fe90dec664f",
+      "t": "在 WordCraft 的鐵路行程表中加寬目的地欄位"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

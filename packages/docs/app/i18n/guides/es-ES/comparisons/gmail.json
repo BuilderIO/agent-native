@@ -477,44 +477,44 @@
       "t": "Un borrador de Gmail sin enviar con el programa de un taller de diseño"
     },
     "orig:gmail:perf.summary": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail mostró las primeras diez filas de la bandeja de entrada en 1.08 segundos. Agent-Native Mail tardó 17.92 segundos. Mail fue más rápida en mostrar un resultado de búsqueda y abrir una conversación de 44 mensajes."
+      "h": "bbb771f17ecd",
+      "t": "Después de corregir Agent-Native Mail y volver a probarlo el 27 de diciembre, las primeras diez filas de la bandeja de entrada aparecieron en 1.52 segundos, frente a los 17.92 segundos anteriores. Gmail tardó 1.04 segundos. Mail abrió la conversación de 44 mensajes en 2.00 segundos y Gmail en 2.15."
     },
     "orig:gmail:perf.method": {
-      "h": "bab855aeeb66",
-      "t": "El 27 de diciembre de 2026 abrimos el mismo buzón de prueba con sesión iniciada y unas 200 conversaciones en un Mac M4 en Chrome 159. Cada tarea empezó con un clic en una pestaña nueva. Esperamos diez filas legibles de la bandeja de entrada, un hilo coincidente visible tras una búsqueda por asunto, o el mensaje más reciente en un hilo de 44 mensajes. Los tiempos de búsqueda de Agent-Native Mail incluyen seleccionar una sugerencia coincidente para cerrar la superposición cuando aparecía y esperar un resultado sin obstrucciones. Los tiempos de Gmail incluyen expandir el mensaje cuando es necesario. Cada resultado tenía que permanecer visible durante dos fotogramas. Alternamos qué aplicación iba primero y tomamos el tiempo intermedio de tres rondas."
+      "h": "c7aa8e43fcc7",
+      "t": "El 27 de diciembre de 2026 usamos el mismo buzón de prueba con sesión iniciada en ambas aplicaciones alojadas, en un Mac M4 en Chrome 159. Hicimos clic en un enlace en una pestaña nueva y esperamos diez filas legibles de la bandeja de entrada, un resultado de búsqueda por asunto sin obstrucciones o el mensaje más reciente en una conversación de 44 mensajes. Cada resultado tenía que permanecer visible durante dos fotogramas. Contamos la selección de una sugerencia coincidente en Mail y la expansión del contenido recortado en Gmail cuando era necesario. Alternamos qué aplicación iba primero. Al menos una aplicación varió más de un 15% en cada tarea, así que añadimos dos rondas y usamos el valor intermedio de las cinco rondas."
     },
     "orig:gmail:perf.limits": {
-      "h": "7e24639eea48",
-      "t": "Ambas aplicaciones usaron la red. Los tiempos incluyen los servidores y pueden reflejar resultados en caché. La conexión midió 782 Mbps de bajada y 798 Mbps de subida. Los tiempos de búsqueda variaron un 32.4% en Gmail y un 19.5% en Mail. En una serie anterior, un menú de búsqueda ocultó el resultado en Mail. Un intento tardó 36.746 segundos y otro agotó el tiempo de espera. Repetimos toda la prueba de búsqueda, seleccionando la sugerencia coincidente para ver el hilo."
+      "h": "8514fba5f848",
+      "t": "Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail mostró las primeras diez filas de la bandeja de entrada en 1.08 segundos. Agent-Native Mail tardó 17.92 segundos. Mail fue más rápida en mostrar un resultado de búsqueda y abrir una conversación de 44 mensajes."
+      "h": "bbb771f17ecd",
+      "t": "Después de corregir Agent-Native Mail y volver a probarlo el 27 de diciembre, las primeras diez filas de la bandeja de entrada aparecieron en 1.52 segundos, frente a los 17.92 segundos anteriores. Gmail tardó 1.04 segundos. Mail abrió la conversación de 44 mensajes en 2.00 segundos y Gmail en 2.15."
     },
     "cmp:gmail:trial.method": {
-      "h": "cb33cf5b79f0",
-      "t": "El 27 de diciembre de 2026 abrimos el mismo buzón de prueba con sesión iniciada y unas 200 conversaciones en un Mac M4 en Chrome 159. Cada tarea empezó con un clic en una pestaña nueva. Esperamos diez filas legibles de la bandeja de entrada, un hilo coincidente visible tras una búsqueda por asunto, o el mensaje más reciente en un hilo de 44 mensajes. Los tiempos de búsqueda de Agent-Native Mail incluyen seleccionar una sugerencia coincidente para cerrar la superposición cuando aparecía y esperar un resultado sin obstrucciones. Los tiempos de Gmail incluyen expandir el mensaje cuando es necesario. Cada resultado tenía que permanecer visible durante dos fotogramas. Alternamos qué aplicación iba primero y tomamos el tiempo intermedio de tres rondas. Ambas aplicaciones usaron la red. Los tiempos incluyen los servidores y pueden reflejar resultados en caché. La conexión midió 782 Mbps de bajada y 798 Mbps de subida. Los tiempos de búsqueda variaron un 32.4% en Gmail y un 19.5% en Mail. En una serie anterior, un menú de búsqueda ocultó el resultado en Mail. Un intento tardó 36.746 segundos y otro agotó el tiempo de espera. Repetimos toda la prueba de búsqueda, seleccionando la sugerencia coincidente para ver el hilo."
+      "h": "f06ff4209288",
+      "t": "El 27 de diciembre de 2026 usamos el mismo buzón de prueba con sesión iniciada en ambas aplicaciones alojadas, en un Mac M4 en Chrome 159. Hicimos clic en un enlace en una pestaña nueva y esperamos diez filas legibles de la bandeja de entrada, un resultado de búsqueda por asunto sin obstrucciones o el mensaje más reciente en una conversación de 44 mensajes. Cada resultado tenía que permanecer visible durante dos fotogramas. Contamos la selección de una sugerencia coincidente en Mail y la expansión del contenido recortado en Gmail cuando era necesario. Alternamos qué aplicación iba primero. Al menos una aplicación varió más de un 15% en cada tarea, así que añadimos dos rondas y usamos el valor intermedio de las cinco rondas. Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos."
     },
     "cmp:gmail:trial.gn[Gmail]": {
-      "h": "4a127eff0936",
-      "t": "Gmail mostró primero la bandeja de entrada. Sus tiempos de búsqueda por asunto variaron un 32.4%."
+      "h": "32e01f230420",
+      "t": "Gmail abrió primero la bandeja de entrada. Sus tiempos de búsqueda variaron un 80.3%."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "9e07c3c73077",
-      "t": "Mail tardó casi 18 segundos en mostrar la bandeja de entrada. Los tiempos de búsqueda variaron un 19.5%. Repitimos la prueba de búsqueda después de que el menú ocultara el resultado."
+      "h": "4d7b4fa60d88",
+      "t": "Después de la corrección, Mail abrió la bandeja de entrada en 1.52 segundos. Sus tiempos para esa tarea variaron un 55.5%. Si omitíamos una ronda cada vez, las notas iban de B a A."
     },
     "orig:gmail:perf.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "93b186a58030",
+      "t": "Mediana de cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "orig:gmail:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada prueba"
     },
     "cmp:gmail:trial.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "93b186a58030",
+      "t": "Mediana de cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     }
   }
 }

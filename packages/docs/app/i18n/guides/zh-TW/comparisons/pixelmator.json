@@ -249,12 +249,12 @@
       "t": "**使用者回報 PhotoCraft 發生當機，且該軟體仍處於早期 alpha 階段。** 在 Mac 上進行去背時需要清理，且沒有 AI 放大工具。"
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 開啟一張虛構的港口場景，並加入「Brightness and Contrast」調整圖層。將「Brightness」從 0 拉到 64，圖片會變亮；再拉回 0，就會恢復原樣。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 燈塔照片。色彩與色調的亮度滑桿從 0% 拖曳到 +69%，然後回到 0%。"
     },
     "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 開啟一張虛構的港口場景，並加入「Brightness and Contrast」調整圖層。將「Brightness」從 0 拉到 64，圖片會變亮；再拉回 0，就會恢復原樣。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 燈塔照片。色彩與色調的亮度滑桿從 0% 拖曳到 +69%，然後回到 0%。"
     },
     "alt:pixelmator:app:photocraft.slides[1].alt": {
       "h": "69afae2c877d",
@@ -728,14 +728,6 @@
       "h": "ee8612879576",
       "t": "比較免費的 Lightroom 替代品"
     },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.s": {
-      "h": "91092744a816",
-      "t": "PhotoCraft 的網頁版無法開啟這次比較中的大型 PSD。因為它在我們的測試 Mac 上要求付費方案，我們無法用一個較小的 604 MB PSD 對 Pixelmator Pro 計時。在[那個檔案的獨立測試](/apps/reviews/photocraft/#performance)中，PhotoCraft 得到 C，Compositor 得到 A。"
-    },
-    "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "alt:pixelmator:orig.rev.intro": {
       "h": "edecaeb65dec",
       "t": "**Pixelmator Pro 在一款 Mac 應用程式中結合照片編輯、去背和海報範本**，可以一次買斷，也能透過 Apple Creator Studio 訂閱。"
@@ -755,6 +747,10 @@
     "cmp:pixelmator:fb[2].q[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
+    },
+    "cmp:pixelmator:speed[PhotoCraft]": {
+      "h": "d555a19bb504",
+      "t": "在一台 M4 Mac 上，我們針對 Compositor 計時了使用一份 604 MB 分層 PSD 開啟檔案、匯出 PNG 和儲存 PSD。PhotoCraft 無法開啟我們用於 Pixelmator Pro 的較大檔案，因此我們沒有直接為它們計時。"
     }
   }
 }

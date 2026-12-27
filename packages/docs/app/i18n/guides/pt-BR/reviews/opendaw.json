@@ -77,8 +77,8 @@
       "t": "**Músicas grandes podem ficar lentas.** Alterar ou exportar uma música muito densa no site demorou o bastante para interromper o trabalho."
     },
     "rev:opendaw:perf": {
-      "h": "29a9d368a242",
-      "t": "**Espere pausas quando uma música ficar grande.** Em uma música muito densa no site do openDAW, mover todas as notas para uma nova tonalidade levou vários segundos e salvar o áudio levou quase meio minuto.\n\nO gráfico mostra isso ao lado do Helio, um editor de notas gratuito que fez cada uma dessas tarefas em menos de um segundo. Músicas menores podem parecer mais rápidas, mas não cronometramos uma.\n\nNão cronometramos o Ableton Live nem a edição que você instala com Get."
+      "h": "347ff8350ff0",
+      "t": "**Espere pausas quando uma música ficar grande.** Em uma música muito densa no site do openDAW, mover todas as notas para uma nova tonalidade levou vários segundos e salvar o áudio levou quase meio minuto.\n\nO gráfico mostra isso ao lado do Helio, um editor de notas gratuito que fez cada uma dessas tarefas em menos de um segundo. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site contra o Ableton Live separadamente em um Mac com 16 faixas de áudio. A nota aqui vem do teste no Linux contra o Helio."
     },
     "rev:opendaw:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -133,12 +133,12 @@
       "t": "Em vez disso, o openDAW usa plug-ins WebCLAP, feitos para navegadores."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "Pode ser salvo"
+      "h": "fa3b60f24ea3",
+      "t": "Reaberto em um segundo Mac"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "Você pode salvar um projeto pelo site ou pela edição que instala com Get. Não verificamos se ele abre com os sons em outro Mac."
+      "h": "820a528f47c0",
+      "t": "No site, as 16 faixas de áudio foram reproduzidas no segundo Mac. Não testamos uma transferência entre edições."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "É fácil editar uma melodia?"
+      "h": "645d5448076a",
+      "t": "Posso corrigir uma nota errada sem gravar outra tomada?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Você pode corrigir uma nota errada sem tocar a parte inteira de novo.** É possível alterar separadamente a altura, o tempo e o volume de cada nota."
+      "h": "c169d514bfd6",
+      "t": "**No editor de notas, você pode mudar a altura, a duração ou o volume de uma nota.** O restante da melodia fica no lugar."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Isso só funciona com partes feitas de notas. Uma voz ou guitarra gravada é áudio, então você pode cortar ou mover o trecho, mas não alterar as notas."
+      "h": "2132ec5834a6",
+      "t": "Uma parte vocal ou de guitarra gravada é um único trecho de áudio. Você pode recortá-lo ou movê-lo, mas não consegue editar notas individuais desse jeito."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -193,12 +193,12 @@
       "t": "**Salve como um pacote de projeto (.odb).** As notas continuam editáveis, e você pode fazer isso no site ou na edição que instala com Get."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "Sem um pacote, as duas edições mantêm cópias separadas. Assim, uma música iniciada em uma não aparece na outra."
+      "h": "23cf48daf4e8",
+      "t": "Em um segundo Mac, abrimos o pacote em um perfil de navegador novo no site openDAW. **Todas as 16 faixas de áudio foram reproduzidas, e a exportação estéreo em WAV correspondeu ao arquivo do primeiro Mac byte por byte.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "Não verificamos se um pacote abre com seus sons em outro computador."
+      "h": "3baa23d3aad9",
+      "t": "O site e a edição que você instala com o Get mantêm bibliotecas separadas. Ainda não tentamos mover um pacote entre eles."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -435,14 +435,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinco padrões de arpejo em um menu do Helio, de Alberti a Up and down, ao lado das notas criadas por um deles"
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.s": {
-      "h": "b89f13cf6a1a",
-      "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
-    },
-    "gr:reviews/opendaw:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
     },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",

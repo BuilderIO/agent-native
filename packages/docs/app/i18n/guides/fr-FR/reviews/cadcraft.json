@@ -233,12 +233,12 @@
       "t": "Comment vérifier la taille d’un trou sans indication ?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**Sélectionnez le cercle pour lire son diamètre.** Propriétés affiche le rayon et le diamètre."
+      "h": "dd74acb0f387",
+      "t": "Sélectionnez le cercle et ouvrez Properties pour voir son rayon et son diamètre."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "Sur une plaque distincte à deux évents, le trou de gauche mesurait 98 unités de dessin. Cela signifie 98 mm seulement si le dessin utilise les millimètres."
+      "h": "da2184807814",
+      "t": "Le trou gauche de notre plaque à deux évents mesurait 98 unités de large. **Cela fait 98 mm uniquement si le dessin utilise des millimètres.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",

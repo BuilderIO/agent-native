@@ -245,12 +245,12 @@
       "t": "El informe de comentarios de un revisor cubriendo el texto"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "¿Puedo fiarme de los números de página?"
+      "h": "ec85b025df44",
+      "t": "¿Una tabla permanecerá en la misma página que en Word?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Busca una tabla por su título si un compañero te indica una página.** Aunque coincida el número de páginas, una tabla puede pasar a la página siguiente."
+      "h": "4fed5c9ee31d",
+      "t": "**Una tabla puede pasar a la página siguiente aunque el número de páginas coincida.** Si un compañero te señala una página en Word, el título de la tabla es una mejor guía."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,8 +265,8 @@
       "t": "Puedes fusionar celdas, ordenar filas y repetir encabezados. Los usuarios informaron de **anchos de columna que cambiaban y problemas al cambiar estilos de tabla**.\n\nUna foto ancha puede estar encima de dos columnas de texto. WordCraft incluye el ajuste de texto alrededor de imágenes, pero solo puede mostrar un gráfico de Word, no editarlo."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "Una tabla con fechas de viaje en WordCraft, con las herramientas de tabla abiertas encima."
+      "h": "2fe90dec664f",
+      "t": "Ensanchamiento de la columna de destino en un itinerario ferroviario en WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
       "h": "3d804dca5c21",

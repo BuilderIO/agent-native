@@ -605,28 +605,12 @@
       "t": "테스트하지 않음"
     },
     "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus는 클라우드에서 실행되고 OpenClaw는 사용자가 선택한 컴퓨터와 제공한 모델로 실행됩니다. 따라서 소요 시간은 앱이 아니라 컴퓨터와 모델의 성능을 나타내게 됩니다."
+      "h": "d278293de18f",
+      "t": "Manus는 로그인이 필요해서 로컬 명령어 테스트에 포함할 수 없었습니다."
     },
     "gr:alternatives/manus:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus는 클라우드에서 실행되고 OpenClaw는 사용자가 선택한 컴퓨터와 제공한 모델로 실행됩니다. 따라서 소요 시간은 앱이 아니라 컴퓨터와 모델의 성능을 나타내게 됩니다."
-    },
-    "gr:alternatives/manus:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus와 Hermes Agent는 작업을 처리할 때마다 서로 다른 단계를 밟을 수 있으며, 걸리는 시간도 사용하는 AI 모델에 따라 달라집니다."
-    },
-    "gr:alternatives/manus:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
@@ -655,6 +639,42 @@
     "alt:manus:app:openclaw.slides[2].alt": {
       "h": "90cd7585fb80",
       "t": "Victoria와 Vancouver의 비용을 비교하는 표가 있는 OpenClaw 채팅과 이후 운임이 내렸다는 알림"
+    },
+    "orig:manus:perf.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent는 스킬을 나열하고 도움말을 여는 데 더 빨랐습니다. OpenClaw는 긴 대화의 마지막 메시지로 돌아오는 데 더 빨랐습니다. 저희는 AI 모델에 답을 묻지 않고 로컬 명령어만 측정했습니다."
+    },
+    "orig:manus:perf.scope": {
+      "h": "433120d6f232",
+      "t": "Mac 한 대에서 작업별 세 라운드 중앙값 · 2026년 12월 27일"
+    },
+    "orig:manus:perf.method": {
+      "h": "6592355cf3ef",
+      "t": "저희는 OpenClaw 2026.12.22와 Hermes Agent 0.23.5의 시간을 측정했습니다. 두 앱 모두 로컬 테스트 스킬 하나를 나열하고, 실행 후 /help 결과를 표시한 뒤 메시지 4,800개로 저장된 대화를 다시 열었습니다. OpenClaw는 로컬 게이트웨이를 사용했습니다. Hermes는 모델이 실행되지 않은 로컬 주소를 가리켰습니다. 저희는 명령어를 실행하는 순간 각 타이머를 시작했습니다. 목록이 끝나거나, 도움말이 나타나거나, 마지막 메시지가 보일 때 타이머를 멈췄습니다. 스킬 목록에서는 첫 번째 라운드에 OpenClaw가 먼저였고, 두 번째와 세 번째 라운드에서는 Hermes가 먼저였습니다. 실행하고 대화를 다시 여는 라운드에서는 OpenClaw가 항상 먼저였습니다. Hermes는 두 작업 모두 첫 번째 라운드가 두 번째나 세 번째 라운드보다 두 배 넘게 걸렸습니다. 범위를 중앙값으로 나눈 비율은 Hermes를 실행하고 도움말을 표시하는 경우 132%, Hermes에서 대화를 다시 여는 경우 151%, OpenClaw에서 대화를 다시 여는 경우 32%였습니다. Hermes의 스킬 목록 변동률은 18%였습니다."
+    },
+    "orig:manus:perf.limits": {
+      "h": "d705b95089c7",
+      "t": "저희는 로컬 명령어만 측정했습니다. 어떤 AI 모델도 답을 생성하지 않았고, Manus는 로그인이 필요했습니다."
+    },
+    "orig:manus:perf.evidence": {
+      "h": "6e0238b889c7",
+      "t": "명령어 시간을 측정한 방법과 앱별 9회 실행 전체 결과"
+    },
+    "cmp:manus:trial.scope": {
+      "h": "433120d6f232",
+      "t": "Mac 한 대에서 작업별 세 라운드 중앙값 · 2026년 12월 27일"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent는 스킬을 나열하고 도움말을 여는 데 더 빨랐습니다. OpenClaw는 긴 대화의 마지막 메시지로 돌아오는 데 더 빨랐습니다. 저희는 AI 모델에 답을 묻지 않고 로컬 명령어만 측정했습니다."
+    },
+    "cmp:manus:trial.method": {
+      "h": "6592355cf3ef",
+      "t": "저희는 OpenClaw 2026.12.22와 Hermes Agent 0.23.5의 시간을 측정했습니다. 두 앱 모두 로컬 테스트 스킬 하나를 나열하고, 실행 후 /help 결과를 표시한 뒤 메시지 4,800개로 저장된 대화를 다시 열었습니다. OpenClaw는 로컬 게이트웨이를 사용했습니다. Hermes는 모델이 실행되지 않은 로컬 주소를 가리켰습니다. 저희는 명령어를 실행하는 순간 각 타이머를 시작했습니다. 목록이 끝나거나, 도움말이 나타나거나, 마지막 메시지가 보일 때 타이머를 멈췄습니다. 스킬 목록에서는 첫 번째 라운드에 OpenClaw가 먼저였고, 두 번째와 세 번째 라운드에서는 Hermes가 먼저였습니다. 실행하고 대화를 다시 여는 라운드에서는 OpenClaw가 항상 먼저였습니다. Hermes는 두 작업 모두 첫 번째 라운드가 두 번째나 세 번째 라운드보다 두 배 넘게 걸렸습니다. 범위를 중앙값으로 나눈 비율은 Hermes를 실행하고 도움말을 표시하는 경우 132%, Hermes에서 대화를 다시 여는 경우 151%, OpenClaw에서 대화를 다시 여는 경우 32%였습니다. Hermes의 스킬 목록 변동률은 18%였습니다."
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "4ff5deb98fb8",
+      "t": "Manus는 로그인이 필요했습니다. 저희는 OpenClaw와 Hermes Agent의 로컬 명령어 소요 시간만 측정했습니다."
     }
   }
 }

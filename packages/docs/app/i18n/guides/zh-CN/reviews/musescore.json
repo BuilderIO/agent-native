@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio 跟得上你的编辑节奏。**打开和移调一首长乐谱都感觉几乎瞬间完成。\n\n下图中，LilyPond（一个免费的基于文本的制谱工具）每次修改后都会重算每一页，在长乐谱上造成明显停顿。较短的作品可能感觉更快，不过我们没有计时，也没有为 Sibelius 计时。"
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio 在 Linux 上用 0.33 秒转调了 240 小节。在一次单独的 Mac 测试中, 转调 1,920 小节用了 25.92 秒。表格对 MuseScore Studio 使用 Linux 结果。"
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南无关。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 编辑响应很快。**它大约一秒就打开了长篇乐谱，约三分之一秒就改好了整首曲子的调性。\n\nLilyPond 每次修改后都会重新计算所有页面。处理同一份乐谱时，新调性花了十多秒才显示出来，因此每次检查修改结果时都要等一会儿。\n\n较短的曲子可能更快，但我们没有计时。我们也没有测试 Sibelius。"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio 在 Linux 上用 0.33 秒转调了 240 小节, 而 Frescobaldi 用了 13.47 秒。我们在 Mac 上用一份长得多的乐谱单独测试了 Sibelius First。"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio 中重叠的 sempre 和 pp 记号"
     },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "我们无法测试 Sibelius，因为试用版在我们的环境中无法激活。"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
       "t": "我先试了它，然后说，好吧，让我试试商业产品，它们肯定更好，对吧？但对我的需求来说，我实际上更喜欢 MuseScore，又回到了它。"
@@ -445,12 +437,12 @@
       "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio 能编写乐谱、拆分分谱并导出合奏乐谱吗？"
+      "h": "9d57d1b15a04",
+      "t": "我能从同一份总谱给每位演奏者分发乐谱吗？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**可以，而且关联分谱和完整导出功能都免费包含。** 音符时值沿顶部工具栏排列，旁边是力度和演奏法面板，开场片段中播放会逐小节跟随乐谱。\n\n每位演奏者都有一个关联的分谱标签页，Export 对话框让你可以选择将总谱或各个分谱导出为 PDF、音频、MIDI 或 MusicXML。"
+      "h": "c0bb5caaef14",
+      "t": "**每位演奏者的乐谱都与完整总谱保持关联。**您写作时，工具栏设定音符时值，面板添加力度记号和演奏法标记，播放会逐小节跟随总谱。\n\n打开某位演奏者的标签页，即可只看其乐谱。您可以免费导出完整总谱或单独乐谱为 PDF、音频、MIDI 或 MusicXML。"
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",

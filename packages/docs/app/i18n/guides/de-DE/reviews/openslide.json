@@ -173,16 +173,16 @@
       "t": "So prüfen Agenten ihre Folien"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "Wie gut eignet es sich zum Präsentieren?"
+      "h": "0a84b1c43d1e",
+      "t": "Kann ich Stichpunkte von den Folien fernhalten?"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**Mit Sprechernotizen können Sie eine Folie erklären, ohne sie zu überladen.** Wenn Sie die Präsentation später teilen, gehören wichtige Details wie Termine auf die Folie, damit andere sie auch ohne Sie finden."
+      "h": "6c2fef0cdd41",
+      "t": "**Die Referentenansicht lässt dich deine Sprechernotizen lesen, ohne sie auf die Folie zu setzen.** Wenn du das Deck später teilst, behalte Wichtiges wie Daten auf der Folie, damit Leser sie auch ohne dich finden."
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "Machen Sie vor einem Videoanruf eine Probe. Eine vortragende Person berichtete, dass das Verlassen des Vollbildmodus den Vortrag beendete, und empfahl, den Referentenmodus in einem Fenster zu verwenden."
+      "h": "df7de34b7461",
+      "t": "Ein Referent berichtete, dass das Verlassen des Vollbildmodus den Vortrag beendet hat. Er schlug vor, den Referentenmodus für Videoanrufe in einem Fenster zu öffnen."
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,8 +209,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "Was kann ich an einen Kunden schicken?"
+      "h": "ad0d45fdb6ed",
+      "t": "Was kann ein Kunde nach dem Export sehen oder bearbeiten?"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",

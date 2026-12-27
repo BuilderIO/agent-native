@@ -1036,14 +1036,6 @@
       "h": "b3f39a11a93e",
       "t": "ما يتضمنه Google Docs"
     },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.s": {
-      "h": "a1726b606be0",
-      "t": "لم يدعم أداة التوقيت لدينا GenOffice Docs في المهام الثلاث في اختبار Word الموضح. في [اختبار منفصل على مستند من 2,400 صفحة](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/genoffice-writer/README.md)، حصل GenOffice Docs على درجة D وحصل LibreOffice Writer على درجة A."
-    },
-    "gr:alternatives/google-docs:GenOffice Docs:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "لم يتم التقييم"
-    },
     "gr:alternatives/google-docs:Google Docs:Compatibility.s": {
       "h": "81dca15370a6",
       "t": "في اختبارنا الأول، لم نستطع معرفة ما إذا جاءت الاختلافات من التطبيقات أو من خطوط بديلة. توقف الاختبار الثاني أثناء الإعداد، قبل أن نستطيع التحقق من الخطوط أو تقييم أي ملفات."
@@ -1052,25 +1044,45 @@
       "h": "f83d298e6751",
       "t": "غير مُقيّم"
     },
-    "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "36f321eeb748",
-      "t": "لم نتمكن من إيجاد طريقة عادلة لقياس وقت هذه التطبيقات ومقارنتها. يعمل Google Docs مع خوادم Google، لذا ستتأثر نتائجنا جزئيًا بسرعة اتصال الإنترنت."
-    },
-    "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "يتعذّر الاختبار حاليًا"
-    },
     "cmp:google-docs:speed[LibreOffice Writer]": {
       "h": "47d9630aac39",
       "t": "حصل LibreOffice Writer على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
     },
     "cmp:google-docs:speed[WordCraft]": {
-      "h": "7961b418f9b0",
-      "t": "حصل WordCraft على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
+      "h": "dd6baf3570e0",
+      "t": "تأتي درجة السرعة هذه من اختبارنا مع Microsoft Word، إلى جانب LibreOffice Writer وONLYOFFICE. وفي اختبارنا المنفصل مقابل Google Docs، نال WordCraft درجة A."
     },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
       "t": "حصل ONLYOFFICE Document Editor على درجة السرعة الخاصة به في اختبارنا مع Microsoft Word. لم يكن Google Docs مشاركاً في ذلك الاختبار."
+    },
+    "cmp:google-docs:speed[GenOffice Docs]": {
+      "h": "4ce2a595e7ee",
+      "t": "لم يكن Google Docs مشاركًا في هذا الاختبار. على جهاز Mac، قارنا GenOffice Docs بـ LibreOffice Writer في فتح مستند من 2,400 صفحة وتحريره وحفظه واستبدال النص فيه."
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "f4cdfabb3f76",
+      "t": "ثلاث جولات للاستبدال والتنزيل وخمس جولات للتراجع · Mac · 27 ديسمبر 2026"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "c6f9151fb55a",
+      "t": "تحرير وتنزيل ملف Word من 116,000 كلمة"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "34c3ff405765",
+      "t": "**استغرق استبدال كلمة 3,599 مرة نصف ثانية في WordCraft و15 ثانية في Google Docs.** واستغرق التراجع عنها 0.36 ثانية في WordCraft و21 ثانية في Google Docs. وكان تنزيل ملف Word متقاربًا أكثر، إذ استغرق 0.69 و1.13 ثانية."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "bafe624143de",
+      "t": "27 ديسمبر 2026 · استخدمنا ملف Word نفسه في كلا التطبيقين، ويضم 3,600 فقرة قصيرة ونحو 116,000 كلمة ودون أي صور. وفتح Google Docs الملف كملف Word، دون تحويله إلى تنسيقه الخاص. ولم نختبر مستندًا بتنسيق Google الخاص. وعمل كلا التطبيقين في Chrome 159.0.8154.113 على جهاز Mac واحد بشريحة M4 وذاكرة 16 GB ونظام macOS 27.2. وعمل Google Docs عبر الإنترنت. وشُغّل WordCraft web 0.21.0 من نسخة على ذلك الجهاز.\n\nاستبدلنا «glacier» بـ«icefield» وقسنا الوقت من النقر على استبدال الكل إلى آخر تغيير في المستند. وللتراجع، قسنا الوقت من اختصار لوحة المفاتيح. ثم عددنا الكلمات في ملف مُصدَّر بعد كل تشغيل.\n\nلم تكن مهام التنزيل العمل نفسه. أعاد Google ملف Word الأصلي كما هو دون تغيير. وكان على WordCraft كتابة ملف جديد بعد تحرير كنا قد تراجعنا عنه، ووقته يشمل ذلك. وبدأنا حفظ WordCraft بأمر بدلًا من نقرة. وقسنا أولًا تنزيل WordCraft بعد حفظ غير مُقاس، في 0.09 ثانية أو أقل، ولم نستخدم تلك الأوقات. وقسنا التنزيل مجددًا بعد نحو 20 دقيقة من آخر تنزيل في Google.\n\nاستخدمنا الوقت الأوسط لكل مهمة. وتقدّم Google Docs في الجولات 1 و3 و4، وتقدّم WordCraft في الجولتين 2 و5. وأضفنا جولتين للتراجع لأن أول ثلاث مرات في Google تراوحت بين 20.7 و29.9 ثانية. وتراوحت الجولات الخمس كلها بين 14.4 و29.9. وتشمل أوقات Google خوادمه واتصالنا، الذي قاس نحو 750 Mbps قبل الاختبار.\n\nوتركنا الانتقال إلى النهاية وتكبير النص كله لأن كلا التطبيقين أنهيا المهمتين في أقل من ثانية. وجرّبنا ملفًا أطول بمرتين، لكن Google Docs لم يفتحه."
+    },
+    "cmp:google-docs:trial.gn[Google Docs]": {
+      "h": "5dcdc3083a38",
+      "t": "قسنا Google Docs مقابل WordCraft في Chrome في استبدال كلمة 3,599 مرة والتراجع عنها وتنزيل ملف Word. وعمل Google Docs عبر الإنترنت وعمل WordCraft على جهاز Mac. وتأتي الدرجات الأخرى هنا من اختباراتنا مع Word، لذا لا يمكن مقارنتها مباشرة بهذا الاختبار."
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "نال WordCraft درجة A في هذا الاختبار مقابل Google Docs. ويُظهر الجدول درجته من اختبارنا مع Microsoft Word."
     }
   }
 }

@@ -221,20 +221,20 @@
       "t": "Ajoutez une étape sans déplacer à la main les messages qui suivent. Vous pouvez numéroter les étapes, ajouter des notes ou présenter deux résultats possibles avec une courte ligne de texte pour chacun."
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Mermaid peut-il créer un organigramme clair ?"
+      "h": "4299d7fd8b1b",
+      "t": "Que se passe-t-il quand une équipe ajoute une étape à un flowchart ?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**Des couloirs distincts pour chaque équipe indiquent clairement qui prend le relais à chaque décision.** Lucidchart offre plus de contrôle si vous devez placer chaque boîte vous-même."
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid réorganise les boîtes au fur et à mesure que vous modifiez le texte.** Dans ce plan de retard de vol, des couloirs distincts montrent ce qui arrive aux opérations, à l’équipage et aux passagers à chaque décision."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Le plan pour le vol en retard dans Mermaid Live Editor, avec son texte à gauche et une voie pour les opérations, l’équipage et les passagers à droite"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "Ajoutez une étape et Mermaid lui fait de la place."
+      "h": "d41a706dd1fc",
+      "t": "Lucidchart vous donne plus de contrôle si vous devez placer chaque boîte vous-même."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",

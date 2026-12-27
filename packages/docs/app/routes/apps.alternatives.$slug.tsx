@@ -14,9 +14,13 @@ import {
 import {
   alternativesGuide,
   originalGuide,
+  reviewFor,
 } from "../components/store-site/guides";
 import { searchTitles } from "../components/store-site/search-titles";
-import { StoreAlternatives } from "../components/store-site/store-alternatives";
+import {
+  StoreAlternatives,
+  type ComparisonMedia,
+} from "../components/store-site/store-alternatives";
 import {
   alternatives,
   alternativesPath,
@@ -32,8 +36,10 @@ import {
 } from "../lib/comparison-bundle.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
 import { gradeReasons } from "../lib/grade-reasons.server";
+import { walkAppGuide } from "../lib/guides-i18n-walk";
 import {
   applyComparisonBundle,
+  resolveUnit,
   loadGuideI18n,
 } from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
@@ -63,6 +69,7 @@ export async function loader({
       ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
       : {};
   let stage2: {
+    media?: Record<string, ComparisonMedia>;
     words: ReturnType<typeof alternativesGuide>;
     original: ReturnType<typeof originalGuide>;
     questions?: ReturnType<typeof questionsFor>;
@@ -85,7 +92,27 @@ export async function loader({
     });
     if (applied) {
       localizedRowNotes = applied.cmp?.speedNotes;
+      // Some windows and gallery slides belong to the app review, which has its own catalog.
+      const media: Record<string, ComparisonMedia> = {};
+      for (const { id } of [...guide.apps, ...(applied.alt.outside ?? [])]) {
+        const review = reviewFor(id);
+        if (!review) continue;
+        const { original, window, opensWithClip, pairs, slides } = review;
+        const catalog = loadGuideI18n(locale, "review", id);
+        media[id] = walkAppGuide(
+          {
+            id,
+            original,
+            slides,
+            ...(window ? { window } : {}),
+            ...(opensWithClip !== undefined ? { opensWithClip } : {}),
+            ...(pairs ? { pairs } : {}),
+          },
+          (key, source) => resolveUnit(catalog, key, source) ?? source,
+        );
+      }
       stage2 = {
+        media,
         words: applied.alt,
         original: applied.orig,
         ...(applied.cmp?.questions ? { questions: applied.cmp.questions } : {}),

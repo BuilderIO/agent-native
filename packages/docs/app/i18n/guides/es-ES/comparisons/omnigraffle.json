@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "Todo lo que hay en OmniGraffle Standard y Pro"
     },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online organiza diagramas a partir de texto, mientras que los editores visuales colocan formas, así que cambiar una etiqueta requiere un trabajo distinto."
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "t": "Además, tiene un aspecto muy poco profesional, así que si tienes que crear diagramas para clientes, acabas usando varias herramientas."
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "b26494ebe49e",
       "t": "Cronometramos Graphviz Online frente a Mermaid Live Editor en Linux. OmniGraffle no formaba parte de esta prueba."
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "Tres rondas por tarea · 27 de diciembre de 2026"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "OmniGraffle y Excalidraw en un Mac"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "e8fde60de8c1",
+      "t": "Excalidraw abrió el dibujo de 2,400 formas en 0.92 segundos. OmniGraffle tardó 9.80 segundos solo en mostrar su ventana. Duplicar y eliminar 10,000 formas llevó en cada caso más de 10 segundos en OmniGraffle y menos de un segundo en Excalidraw."
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "27 de diciembre de 2026 · Ejecutamos OmniGraffle 7.26.1 y Excalidraw en Chrome 159 en un Mac con macOS 26.6.2. Cargamos Excalidraw antes de desconectarnos. Creamos los mismos dibujos en el formato propio de cada app. Ambas apps ya estaban en ejecución. La apertura terminó cuando apareció la ventana de OmniGraffle porque no pudimos grabar su pantalla. En Excalidraw, esperamos a que apareciera el dibujo. Eso da ventaja a OmniGraffle. Repetimos la apertura después de que una prueba anterior incluyera el inicio de OmniGraffle.\n\nSeleccionamos las 10,000 formas antes de poner en marcha el cronómetro. Medimos el tiempo desde la pulsación de la tecla hasta que hubo 20,000 formas o el lienzo quedó vacío. Comprobamos el estado de selección de OmniGraffle y el lienzo de Excalidraw. Las herramientas de medición ya estaban en ejecución, así que los cronómetros excluyen el inicio de los scripts y las esperas. Sustituimos Move por Delete antes de la primera ronda porque mover la selección con una sola pulsación de tecla agotaba el tiempo en la práctica con OmniGraffle. Descartamos la exportación a PNG porque las apps empezaban a escribir en fases distintas del diálogo de guardado. Alternamos qué app iba primero y conservamos las tres rondas. Los tiempos de Delete en Excalidraw oscilaron entre 144 y 191 ms, una dispersión del 32.4% de la mediana. La diferencia de 47 ms estaba dentro de nuestro margen permitido de 100 ms."
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "51921ebf8714",
+      "t": "Comparamos OmniGraffle con Excalidraw en un Mac. La apertura se detuvo cuando apareció la ventana de OmniGraffle. Graphviz Online se midió por separado en Linux."
     }
   }
 }

@@ -177,8 +177,8 @@
       "t": "Qué esperar"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "Transferencia sin probar"
+      "h": "1229dbd0e5c8",
+      "t": "No se indica importación de sesiones"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",
@@ -213,8 +213,8 @@
       "t": "¿Puede SoundCraft bajar la música mientras se oye una voz?"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**Sí, y puedes ver todos los fundidos del programa a la vez.** El volumen de la música aparece como una línea, y al mover un punto de esa línea, se mueve el fundido.\n\n**Quita la selección antes de exportar el programa entero.** Si sigue seleccionado un clip, SoundCraft exporta solo ese clip."
+      "h": "d5a7e987e56e",
+      "t": "**Dibujas el fundido en la pista de música.** Baja la línea de volumen donde entra la voz y vuelve a subirla después de la última palabra. Mover un punto desplaza el fundido.\n\n**Borra tu selección antes de exportar el programa completo.** Si un clip sigue seleccionado, SoundCraft exporta solo ese clip."
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "¿Puede SoundCraft ajustar el volumen de un pódcast al nivel adecuado?"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**Sí, aunque la sonoridad solo aparece tras exportar.** Pon el maximizador en la pista máster y baja su umbral para subir el nivel.\n\nComo no hay lectura de sonoridad en vivo mientras mezclas, acertar un objetivo implica exportar una vez y ajustar si hace falta."
+      "h": "e38ea0d8a544",
+      "t": "**Subimos nuestra mezcla del podcast de −21.5 a −16 LUFS.** Bajar el umbral del maximizador de la pista máster eleva el nivel.\n\nSoundCraft solo muestra la lectura de sonoridad después de exportar, así que cada ajuste necesita otra exportación para comprobarlo."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "¿Puede SoundCraft manejar una grabación larga?"
+      "h": "4223a29c5efe",
+      "t": "¿Por qué desapareció el final de una grabación larga?"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**Sí, si la sesión coincide con la frecuencia de muestreo de la grabación.** Cuando las frecuencias no coinciden, el final puede desaparecer sin avisar: nuestra grabación de casi dos horas perdió los últimos 22 minutos en la sesión de 48 kHz de abajo.\n\nAjustar la sesión a la frecuencia de 44.1 kHz de la grabación antes de importar trajo la grabación completa."
+      "h": "7600af8c2346",
+      "t": "**Una discrepancia en la frecuencia de muestreo nos costó los últimos 22 minutos.** SoundCraft no avisó cuando importamos una grabación de casi dos horas a 44.1 kHz en una sesión a 48 kHz.\n\nAjustar la sesión a la frecuencia de 44.1 kHz de la grabación antes de importar trajo la grabación completa."
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

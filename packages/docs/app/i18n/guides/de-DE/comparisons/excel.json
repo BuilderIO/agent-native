@@ -845,8 +845,8 @@
       "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120,000 Zeilen und etwa 600,000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste war, erhält die volle Punktzahl. Diese Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "5fc4ee17e9d7",
-      "t": "Wir haben GridCraft für Mac gemessen. Get installiert die Webversion, deren Geschwindigkeit wir nicht gemessen haben."
+      "h": "c9865b807970",
+      "t": "Wir haben GridCraft für Mac getestet. Über Get wird die Web-Edition installiert, die wir separat gegen Google Sheets getestet haben."
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",
@@ -960,22 +960,6 @@
       "h": "a396f0d83273",
       "t": "Den Google-Sheets-Guide lesen"
     },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.s": {
-      "h": "03a05db8ee33",
-      "t": "Wir konnten GenOffice Sheets nicht gegen Excel messen. Am 22. Dezember hat es unsere Arbeitsmappe nicht neu berechnet und die Sortierung sowie die Aktualisierung der PivotTable verweigert. Gegenüber LibreOffice Calc erhielt es eine B bei drei leichteren Aufgaben im [separaten Linux-Test](#performance)."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "Die kostenlose Version von Univer Sheets kann keine Excel-Datei öffnen oder speichern, kann also nicht dieselben Aufgaben wie Excel ausführen."
-    },
-    "gr:alternatives/excel:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",
       "t": "Drei Durchgänge auf einem Linux-Computer, 26. Dezember 2026"
@@ -1035,6 +1019,14 @@
     "cmp:excel:add[2].method": {
       "h": "251d558a2375",
       "t": "Wir haben auch das Starten jeder App und das Öffnen der Arbeitsmappe zeitlich gemessen, aber diese Zeiten zählen nicht für die Note, weil jede App in ihrer eigenen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben hatten alle Fenster dieselbe Größe. Bis zum 23. Dezember zählten die Öffnungszeiten. Ihr Weglassen änderte Excels Punktzahl von 63.9 auf 58.4, die von GridCraft von 34.3 auf 29.0 und die von LibreOffice Calc von 75.7 auf 77.0. Kein Buchstabe änderte sich."
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Auf einem Mac haben wir GenOffice Sheets mit GridCraft beim Öffnen einer Arbeitsmappe und einer CSV, beim Einfügen und Speichern mit 120,000 Zeilen verglichen."
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "Wir haben das Einfügen, Ausfüllen und Neuberechnen von 25,000 Zeilen gegen GridCraft in Chrome unter Linux gemessen. Wir haben keine Excel-Dateien verwendet. Der Timer konnte bis zu 0.35 Sekunden zu spät stoppen, genug, um die Note zu ändern."
     }
   }
 }

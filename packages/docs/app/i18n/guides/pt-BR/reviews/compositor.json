@@ -201,16 +201,16 @@
       "t": "**O Compositor não consegue abrir arquivos PXD.** O Pixelmator Pro pode exportar um PNG ou PSD."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "O que funciona bem para pôsteres e onde estão os problemas?"
+      "h": "3dfb237b5140",
+      "t": "Posso continuar editando um cartaz em camadas?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**O Compositor é adequado para artes em camadas no Mac que você mantém no formato .comp.** Títulos, camadas e máscaras continuam editáveis quando você reabre um projeto. No nosso teste de tempo no Mac, ele abriu e exportou um arquivo grande em camadas mais rápido que o PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "No rastreador de bugs, usuários relatam problemas do dia a dia: mudar o tamanho ou o espaçamento das letras afetava toda a camada de texto, em vez de só as palavras selecionadas; os atalhos falhavam em teclados que não eram em inglês; e limpar uma seleção ou trocar as camadas ativas causava confusão."
+      "h": "0fb133acc3d5",
+      "t": "Usuários no rastreador de bugs dizem que alterar o tamanho da fonte ou o espaçamento entre letras às vezes mudava a camada inteira quando eles selecionavam apenas algumas palavras. Outros tiveram dificuldade para limpar uma seleção, trocar de camada ou usar atalhos em teclados que não são em inglês."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "Vale a pena conectar o ChatGPT ou o Claude?"
+      "h": "8f4852c6f8a1",
+      "t": "O ChatGPT ou o Claude podem editar as camadas do meu projeto?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**Conecte um assistente só se você quer que ele trabalhe no projeto aberto.** O código do Compositor suporta inspecionar e editar camadas, mas não tentamos nenhum dos dois com ChatGPT ou Claude."
+      "h": "350bb4a74ca6",
+      "t": "O app para Mac do Compositor tem um código que permite a um assistente inspecionar e editar camadas pelo MCP, embora ainda não tenhamos testado isso com o ChatGPT ou o Claude. **A versão do Agent-Native desativa a automação por MCP.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "Você pode fazer todo o resto desta avaliação sem conectar nenhum dos dois. A cópia do Agent-Native Store desativa a automação MCP e usa uma pasta de configurações privada, embora o macOS ainda possa compartilhar arquivos recentes com outras cópias do Compositor."
+      "h": "c494bb2e1e11",
+      "t": "Você pode fazer todo o resto desta avaliação sem conectar nenhum dos dois. A versão do Agent-Native usa uma pasta privada de configurações, embora o macOS ainda possa compartilhar arquivos recentes com outras cópias do Compositor."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**Todas as 12 camadas sobreviveram, mas as cores mudaram.** Na nossa foto de nebulosa, sombras verdes ficaram amarelo mostarda e a exportação não continha azul.\n\nO Compositor nos avisou que os ajustes podiam parecer diferentes."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "As letras vão aparecer corretamente?"
+      "h": "656caf8e5e06",
+      "t": "As letras do meu cartaz vão caber?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -485,20 +485,20 @@
       "t": "para desenhar e fazer pintura digital"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**O Compositor foi mais rápido nas três tarefas no Mac**, com a maior diferença na exportação de um PNG em tamanho real (cerca de 1,6 segundo contra 3,3 no PhotoCraft). A abertura do PSD de 604 MB teve uma diferença menor (cerca de 2,6 segundos contra 3,1), e a gravação do PSD em camadas teve uma diferença ainda menor (cerca de 3,9 segundos contra 4,2).\n\nO PhotoCraft recebeu nota 74,66, um pouco abaixo de B (75), então não dê muita importância à diferença entre as letras. No Compositor, um leve vestígio da janela de abertura ainda estava desaparecendo quando o cronômetro marcou a imagem como pronta. O tempo de abertura pode ter sido até cerca de 53 ms menor do que deveria, e a nota do PhotoCraft poderia então ser B.\n\nOs dois editores mantiveram intactos todos os pixels do PNG, da prévia do PSD e das três camadas rasterizadas. Eram camadas de imagem simples, então o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis.\n\nAinda não terminamos de cronometrar o Photoshop para esta comparação."
+      "h": "ac10cb3106e2",
+      "t": "**O Photoshop foi o mais rápido nas três tarefas** em um teste no Mac contra o GIMP e o PhotoCraft. Em um teste separado com um arquivo maior, o Compositor exportou um PNG em cerca de metade do tempo que o PhotoCraft levou."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "Tempos medianos de três tarefas com um PSD de três camadas e 604 MB, três rodadas cada · 26 de dezembro de 2026"
+      "h": "1f70bee3c045",
+      "t": "Dois testes no Mac e um no Linux, três tarefas cada · 26 e 27 de dezembro de 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "Em 26 de dezembro de 2026, usamos o Compositor 1.9.5 (build 91) como aplicativo para Mac e o PhotoCraft 0.24.6 na Web pelo Google Chrome 159.0.8154.113, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2, tela de 1920 × 1080). Os dois aplicativos funcionaram offline em sessões separadas no mesmo Mac, sem alternar entre eles. Ainda não cronometramos o Compositor 2.1.1, a versão usada em algumas verificações de recursos nesta página. Depois de praticar, executamos três rodadas cronometradas em cada aplicativo usando um PSD sintético sem compressão, de 8192 × 6144 RGB (604 MB), com três camadas rasterizadas opacas de 8 bits. Para cada tarefa, consideramos o tempo intermediário. Antes de cada rodada no PhotoCraft, deixamos a janela Folder no mesmo estado inicial. Para medir a abertura, começamos ao confirmar o arquivo no seletor e paramos após o último redesenho visível da tela, seguido de um clique na camada do meio para confirmar que o editor respondia. Isso incluiu a solicitação de confirmação de memória do PhotoCraft. No Compositor, um leve vestígio da janela de abertura ainda estava desaparecendo quando o cronômetro marcou a imagem como pronta. O tempo de abertura pode ter sido até cerca de 53 ms menor do que deveria, e a nota do PhotoCraft poderia então ser B. Para a exportação de PNG e o salvamento do PSD em camadas, começamos no comando e paramos após a última alteração no arquivo. Não incluímos a inserção do caminho nem a verificação de estabilidade de cinco segundos. Inspecionamos cada imagem final antes de consultar os tempos e verificamos todos os pixels do PNG, da prévia do PSD e das três camadas. Ainda não terminamos de cronometrar o Photoshop para esta comparação."
+      "h": "379077ebf2a4",
+      "t": "Em 26 de dezembro de 2026, executamos o Compositor 1.9.5 (compilação 91) como um app para Mac e o PhotoCraft 0.24.6 para web no Google Chrome 159.0.8154.113 no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2, tela 1920 × 1080). Ambos os apps rodaram offline em sessões separadas no mesmo Mac, sem alternar. Ainda não cronometramos o Compositor 2.1.1, a versão usada para algumas verificações de recursos nesta página. Após a prática, cada app executou três rodadas contadas em um PSD RGB sintético não compactado de 8192 × 6144 (604 MB) com três camadas raster opacas de 8 bits, e o tempo mediano conta para cada tarefa. Definimos a janela Folder para o mesmo estado inicial antes de cada rodada do PhotoCraft. A abertura começou desde a confirmação do arquivo no seletor até o último redesenho visível da tela e um clique na camada do meio para confirmar que o editor respondeu, incluindo o aviso de confirmação de memória do PhotoCraft. O PhotoCraft marcou 74,66, logo abaixo do limite de 75 para B. No Compositor, um leve traço da caixa de diálogo de abertura ainda estava desaparecendo quando nosso cronômetro contou a imagem como pronta. Seu tempo de abertura pode ser até cerca de 53 ms menor, e a nota do PhotoCraft poderia então ser B. A exportação de PNG e o salvamento de PSD em camadas ocorreram do comando até a última alteração do arquivo, excluindo a entrada do caminho e a verificação de estabilidade de cinco segundos. Inspecionamos cada imagem finalizada pessoalmente antes de abrir os tempos e verificamos cada pixel no PNG, na pré-visualização do PSD e em todas as três camadas. Eram camadas de imagem simples, portanto o teste não diz nada sobre manter texto, máscaras ou efeitos editáveis. Cronometramos o Photoshop em um teste separado com o GIMP e o PhotoCraft, mostrado abaixo."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Testamos um arquivo de três camadas em um Mac. Cronometramos a edição web do PhotoCraft e o aplicativo do Compositor para Mac. O Photoshop não fez parte deste teste."
+      "h": "3c5549e0e04b",
+      "t": "Um script executou as tarefas do Photoshop, portanto seus tempos excluem menus e caixas de diálogo. Ainda não cronometramos o Photoshop contra o Compositor. Os arquivos tinham apenas camadas de imagem simples."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -663,14 +663,6 @@
     "orig:photoshop:st:compositor-removing-objects.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "Ainda não temos tempos utilizáveis do Photoshop para abrir um PSD grande, exportar um PNG e salvar um PSD em camadas. Suas janelas de Salvar não informaram ao nosso cronômetro onde o arquivo seria salvo, então alteramos o cronômetro e ainda estamos testando."
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "hl:compositor[0].text": {
       "h": "624937724c76",

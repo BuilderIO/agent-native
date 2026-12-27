@@ -161,8 +161,8 @@
       "t": "Univer Sheets no guarda nada hasta que un desarrollador añade esa función. **Decide dónde se guardan los cambios** antes de que tus clientes lo usen."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "¿Puedo crear una herramienta para presupuestos?"
+      "h": "b91e1d95022a",
+      "t": "¿Pueden los clientes calcular el precio de un pedido en mi web?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "¿Es útil Univer para los informes de ventas?"
+      "h": "ab324347d7dd",
+      "t": "¿Puedo ver qué pedidos componen las ventas de una región?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -503,14 +503,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "La misma tabla dinámica en la versión web de GridCraft, con el mismo total general de $147,567"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "La versión gratuita de Univer Sheets no puede abrir ni guardar archivos de Excel, así que no puede realizar las mismas tareas que Excel."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
     },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",

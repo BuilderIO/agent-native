@@ -177,8 +177,8 @@
       "t": "क्या मैं लाइव प्रस्तुति के लिए DeckCraft पर भरोसा कर सकता हूँ?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**इफ़ेक्ट DeckCraft में अलग दिख सकते हैं, और स्पीकर नोट दर्शक डिस्प्ले तक पहुँच सकते हैं।** दोनों ऐप इफ़ेक्ट को स्लाइडों के बीच Transitions टैब पर डालते हैं, लेकिन कुछ इफ़ेक्ट DeckCraft में अलग दिखते हैं।\n\nDeckCraft स्पीकर नोट्स को अलग विंडो में खोलता है। इसे अपनी स्क्रीन पर रखें, क्योंकि एक प्रस्तुतकर्ता ने नोट्स दर्शक डिस्प्ले पर भी देखे।\n\nDeckCraft 64 एनिमेशन इफ़ेक्ट सूचीबद्ध करता है और WMV वीडियो का समर्थन नहीं करता है। उपयोगकर्ताओं ने Touch Bar वाले MacBook Pro पर क्रैश और Linux पर न शुरू होने वाले वीडियो की रिपोर्ट की।"
+      "h": "e28bdbc07153",
+      "t": "**एक प्रस्तुतकर्ता ने अपने श्रोता डिस्प्ले पर अपने स्पीकर नोट्स देखे।** DeckCraft नोट्स को अलग विंडो में खोलता है, इसलिए स्क्रीन साझा करते समय उसका स्थान मायने रखता है।\n\nआपको स्लाइड संक्रमण PowerPoint जैसी ही टैब पर मिलेंगे, लेकिन कुछ DeckCraft में अलग दिखते हैं।\n\nDeckCraft 64 एनीमेशन प्रभाव सूचीबद्ध करता है और WMV वीडियो का समर्थन नहीं करता। उपयोगकर्ताओं ने Touch Bar वाले MacBook Pro पर क्रैश और Linux पर न शुरू होने वाले वीडियो की सूचना दी।"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,8 +233,8 @@
       "t": "वीडियो और प्रस्तुतकर्ता दृश्य"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "क्या मेरी PowerPoint स्लाइडें DeckCraft में वैसी ही दिखेंगी?"
+      "h": "7c18f7133c10",
+      "t": "क्या मेरी PowerPoint हेडिंग फिर भी समा जाएँगी?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
       "h": "ea908dbaf678",
@@ -269,8 +269,8 @@
       "t": "DeckCraft के वेब फ़ॉन्ट और भाषा समर्थन"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "क्या मैं DeckCraft में स्लाइड, तस्वीरें और टेक्स्ट दोबारा इस्तेमाल कर सकता हूँ?"
+      "h": "37bd714e1f36",
+      "t": "मौजूदा डेक का मैं कितना हिस्सा फिर से इस्तेमाल कर सकता हूँ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
       "h": "b15edb8486be",
@@ -469,14 +469,6 @@
       "t": "19 फ़ाइलों के नतीजे स्पष्ट थे।"
     },
     "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "ग्रेड नहीं दिया गया"
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "हमने PowerPoint की गति को ग्रेड नहीं दिया। परीक्षण में तीन में से दो काम इतने जल्दी पूरे हुए कि उनका समय भरोसेमंद ढंग से मापना संभव नहीं था।"
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
     },

@@ -301,12 +301,12 @@
       "t": "我们测试的 20 条笔记没有一条完整导入，**其中一条在 AFFiNE 中甚至没有创建文档**。"
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
-      "h": "b2adb9b14518",
-      "t": "没找到直接导入"
+      "h": "4674a8b5827f",
+      "t": "仅支持 Memos 自己的 ZIP"
     },
     "alt:apple-notes:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未试"
+      "h": "075ad3b15e0d",
+      "t": "未找到导出到 Apple 备忘录的功能"
     },
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "c2f1a10099c3",

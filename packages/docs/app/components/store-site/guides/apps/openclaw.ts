@@ -1,7 +1,9 @@
+import { manusPerformance } from "../manus-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const openclaw: AppGuide = {
+  performance: manusPerformance.summary,
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
@@ -124,11 +126,11 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "research",
-      heading: "Can OpenClaw research something for you?",
+      heading: "Can OpenClaw compare travel costs and track fares?",
       blocks: [
         {
           text: [
-            "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares.",
+            "**OpenClaw can keep watching fares after it compares two trips.** Its documentation shows a cost comparison for Victoria and Vancouver followed by an alert when prices drop.",
           ],
         },
         {
@@ -325,7 +327,7 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "skills",
-      heading: "Can you teach OpenClaw something new?",
+      heading: "Can I reuse a Manus skill in OpenClaw?",
       blocks: [
         {
           text: [

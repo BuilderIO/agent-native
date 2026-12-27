@@ -436,14 +436,6 @@
       "h": "6cd49c0652e4",
       "t": "لا يمكن اختباره بعد"
     },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.s": {
-      "h": "6390bc643520",
-      "t": "لم نقس زمن أداء هذه التطبيقات. ويتطلب Superhuman باقة مدفوعة."
-    },
-    "gr:alternatives/superhuman:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يتم اختباره بعد"
-    },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
       "h": "bbe21f821464",
       "t": "لا مراجعات عمومية بعد."
@@ -563,6 +555,10 @@
     "alt:superhuman:cred[1].text": {
       "h": "661dff04b06f",
       "t": "مقطع Thunderbird: تسجيلنا لمجلد Orders مختلق - لا توجد رسائل حقيقية."
+    },
+    "cmp:superhuman:speed[Agent-Native Mail]": {
+      "h": "8577b4ba11c3",
+      "t": "قسنا زمن صندوق الوارد والبحث وسلسلة من 44 رسالة مقابل Gmail في Chrome على جهاز M4 Mac مع نحو 200 محادثة. ولم يكن Superhuman ضمن هذا الاختبار."
     }
   }
 }

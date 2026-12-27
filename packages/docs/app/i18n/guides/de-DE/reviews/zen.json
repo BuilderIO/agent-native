@@ -161,8 +161,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Dokumentiert, hier nicht ausprobiert"
+      "h": "ccb81b2fd66c",
+      "t": "Zens Code importiert sie"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Speichern Sie auch die Linkliste auf dem abgemeldeten Bildschirm von Arc und prüfen Sie, ob Sie sich bei den benötigten Websites anmelden können."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Dokumentiert, hier nicht ausprobiert"
+      "h": "47645f0e523f",
+      "t": "Zen führt den Import auf"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",
       "t": "Laut Zen werden Lesezeichen und Verlauf aus Chrome importiert. Chrome-Erweiterungen werden nicht übernommen. Suchen Sie daher nach Firefox-Versionen."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Kann ich Arbeit und Privates getrennt halten?"
+      "h": "d64623df827e",
+      "t": "Kann ich auf derselben Website in zwei Konten eingeloggt bleiben?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix spielte in der von uns geprüften Version auf Mac oder Windows nicht.** Zen sagt, eine spätere Version behebe geschütztes Video, und wir haben diese Korrektur nicht getestet."
+      "h": "f0df19cfb462",
+      "t": "**Netflix ließ sich auf Mac oder Windows in der von uns getesteten Version nicht abspielen.**"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "Der Fix wurde nicht getestet, daher kann es weiterhin vorkommen, dass geschützte Videos nicht laufen."
+      "h": "f7b2de51033c",
+      "t": "Zen sagt, dass eine spätere Version geschütztes Video repariert. Wir haben diese Reparatur nicht getestet."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Können Links im passenden Space geöffnet werden?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Arbeitslinks können zusammen mit Ihren Arbeitstabs geöffnet werden.** Zen beschreibt, wie sich eine ausgewählte Webadresse an einen ausgewählten Arbeitsbereich senden lässt, ähnlich wie mit Air Traffic Control in Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen kann passende Links an einen gewählten Bereich senden.** Zum Beispiel könnte ein Link zu der Website deiner Firma neben deinen Arbeitstabs geöffnet werden, ähnlich wie Air Traffic Control in Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Sie wählen einen Teil einer Webadresse und den Bereich aus, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Sie wählen einen Teil einer Webadresse und den Bereich, in dem passende Links geöffnet werden sollen."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",
@@ -623,6 +623,14 @@
     "rev:zen:slides[0].credit[1]": {
       "h": "23a3bd8b5611",
       "t": "NASA/Bill Anders"
+    },
+    "rev:zen:slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+    },
+    "rev:zen:slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
     }
   }
 }

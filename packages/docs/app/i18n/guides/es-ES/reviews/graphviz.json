@@ -189,12 +189,12 @@
       "t": "Escribe o pega la lista y luego elige una distribución en el menú."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Nuestro archivo no se abrió"
+      "h": "a1e073465097",
+      "t": "Nuestro archivo DOT se importó"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle indica soporte solo para parte del lenguaje DOT. El único archivo DOT que probamos sin una cuenta Omni no se abrió, y no pudimos saber por qué."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle indica que admite solo parte del lenguaje DOT. OmniGraffle 7.26.1 importó nuestro archivo DOT con sus etiquetas; en un intento anterior sin cuenta de Omni, uno no se abrió."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Una lista de rutas aéreas a la izquierda y las mismas rutas dibujadas como un círculo de ciudades a la derecha en Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Las mismas ciudades en Graphviz Online como una red dispersa, con las ciudades conectadas cerca unas de otras"
+      "h": "06f42e70904f",
+      "t": "Desplazamiento por la red de rutas aéreas en Graphviz Online mientras la lista de rutas permanece a la vista"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Puedes cambiar entre diseños desde el menú Engine sin editar la lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Evite Patchwork si necesita ver las conexiones.** Mostró las ciudades, pero omitió todas las rutas."
+      "h": "5882e73761d2",
+      "t": "**Patchwork conservó las 18 ciudades, pero perdió las 51 rutas.** Los otros siete diseños que probamos mostraron todas las conexiones."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "¿Puede Graphviz Online dibujar un buen diagrama de flujo?"
+      "h": "b11317fa6a98",
+      "t": "¿Qué pasa si una flecha de un diagrama de flujo cruza una etiqueta?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Las líneas pueden cruzar un encabezado o dar un rodeo largo.** Colocar las cajas a mano en un editor manual puede hacer más clara la entrega de un diagrama de flujo entre equipos."
+      "h": "9cd9450e4f4b",
+      "t": "**No puedes arrastrar una flecha para apartarla.** Graphviz Online traza las líneas por ti, a veces sobre un título o en un rodeo largo entre equipos."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -543,14 +543,6 @@
     "orig:omnigraffle:ch[2].fit": {
       "h": "6f24b2e49e8a",
       "t": "para crear wireframes y diseños de apps"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online organiza los diagramas a partir de texto, mientras que los editores visuales permiten colocar formas. Por eso, cambiar una etiqueta requiere un proceso distinto."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
     },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",

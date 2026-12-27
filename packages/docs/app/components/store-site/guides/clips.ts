@@ -253,11 +253,11 @@ export const memosExplore: StudyClip = {
 };
 
 export const openpencilCard: StudyClip = {
-  src: "/store-preview/apps/openpencil-clip.mp4?v=2ab7108c8b",
-  poster: "/store-preview/apps/openpencil-clip.webp?v=7b78c6fb3c",
+  src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
+  poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",
   width: 1280,
   height: 800,
-  alt: "A made-up Weekend ferry card in OpenPencil. The orange Boarding badge and its label are dragged to the right past the Book seats button, then back to their starting place.",
+  alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge is dragged to the right, then back to its starting place.",
 };
 
 export const markmapTree: StudyClip = {
@@ -358,11 +358,11 @@ export const superProductivityPlanDay: StudyClip = {
 };
 
 export const syncthingFolder: StudyClip = {
-  src: "/store-preview/apps/syncthing-clip.mp4?v=407a52c8ca",
-  poster: "/store-preview/apps/syncthing-clip.webp?v=dd578f4b04",
+  src: "/store-preview/apps/syncthing-clip.mp4?v=9f847013c3",
+  poster: "/store-preview/apps/syncthing-clip.webp?v=747cf7f4b2",
   width: 1280,
   height: 800,
-  alt: "In Syncthing 2.2.0 on a Mac, a sample folder called Harbor notes appears, opens to show its details, then is removed from Syncthing.",
+  alt: "Syncthing 2.2.0 on Studio Mac. The Studio Archive folder card expands to show its details, then collapses back.",
 };
 
 export const drawdbEdit: StudyClip = {
@@ -418,11 +418,11 @@ export const lightcraftExposure: StudyClip = {
 };
 
 export const openpencilBadge: StudyClip = {
-  src: "/store-preview/apps/openpencil-badge-clip.mp4?v=8ac1f3c183",
-  poster: "/store-preview/apps/openpencil-badge-clip.webp?v=299aee0d81",
+  src: "/store-preview/apps/openpencil-badge-clip.mp4?v=8ee280ba9a",
+  poster: "/store-preview/apps/openpencil-badge-clip.webp?v=931de016b5",
   width: 1280,
   height: 800,
-  alt: "A made-up Weekend ferry card in OpenPencil. Selecting the orange Boarding badge and clicking the plus beside Fill adds a gray fill that covers the orange. Undo in the Edit menu brings the orange back.",
+  alt: "The Summit Pass card in OpenPencil. The coral EARLY ACCESS badge fill is dragged in the color picker to royal blue #4AB7FF, then undone back to coral.",
 };
 
 export const actualBudgetRegister: StudyClip = {
@@ -434,12 +434,12 @@ export const actualBudgetRegister: StudyClip = {
 };
 
 export const photocraftBrightness: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4?v=aed66d08cf",
+  src: "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4?v=7ecf2a92cd",
   poster:
-    "/store-preview/guides/photocraft/photocraft-brightness-clip.webp?v=7ef3a084bc",
+    "/store-preview/guides/photocraft/photocraft-brightness-clip.webp?v=394993bf52",
   width: 1280,
   height: 800,
-  alt: "A made-up harbor scene open in PhotoCraft with a Brightness and Contrast adjustment layer. Dragging Brightness from 0 to 64 lightens the image, then dragging it back to 0 restores the start.",
+  alt: "The Heceta Head lighthouse photo in PhotoCraft. The Color & Tone Brightness slider is dragged from 0% to +69%, then back to 0%.",
 };
 
 export const squooshResize: StudyClip = {
@@ -459,11 +459,11 @@ export const ghosttySplit: StudyClip = {
 };
 
 export const musescorePlay: StudyClip = {
-  src: "/store-preview/apps/musescore-clip.mp4?v=b560362bfa",
-  poster: "/store-preview/apps/musescore-clip.webp?v=a7777a14bc",
+  src: "/store-preview/apps/musescore-clip.mp4?v=b92029c369",
+  poster: "/store-preview/apps/musescore-clip.webp?v=c02619e9d6",
   width: 1280,
   height: 800,
-  alt: "A piano score called Harbor Prelude Study in MuseScore Studio. A blue line moves through the first bars as it plays, then playback goes back to the start.",
+  alt: "The four-staff String Quartet in G score in MuseScore Studio. The blue playhead sweeps across the bars, then returns to the start.",
 };
 
 export const zedEdit: StudyClip = {
@@ -523,11 +523,11 @@ export const opendawPlay: StudyClip = {
 };
 
 export const plannotatorComment: StudyClip = {
-  src: "/store-preview/apps/plannotator-clip.mp4?v=d57a0d8f99",
-  poster: "/store-preview/apps/plannotator-clip.webp?v=8fa1c91da9",
+  src: "/store-preview/apps/plannotator-clip.mp4?v=088f437c1a",
+  poster: "/store-preview/apps/plannotator-clip.webp?v=316c9232ba",
   width: 1280,
   height: 800,
-  alt: "A made-up Harbor ferry rollout plan in Plannotator. Selecting a phrase adds a comment card in the Annotations panel on the right, then the annotation is deleted.",
+  alt: 'The Regional CDN Failover Plan in Plannotator. Selecting "three consecutive failed checks" adds a comment card in the Annotations panel, then the comment is deleted.',
 };
 
 export const opencutTimeline: StudyClip = {
@@ -552,6 +552,15 @@ export const materialcraftAtomic: StudyClip = {
   width: 1280,
   height: 800,
   alt: "The built-in Atomic node graph in MaterialCraft with the 3D Rounded cube and 2D preview open. Dragging in the 3D view rotates the shaded cube, then dragging back restores the starting angle.",
+};
+
+export const materialcraftFinish: StudyClip = {
+  src: "/store-preview/guides/materialcraft/materialcraft-textured-3d.mp4?v=b63f3acc77",
+  poster:
+    "/store-preview/guides/materialcraft/materialcraft-textured-3d.webp?v=692526f1a9",
+  width: 1280,
+  height: 800,
+  alt: "The Atomic sample graph and Rounded cube 3D preview in MaterialCraft. Setting Base Color to copper and raising Metalness to 1 turns the white cube into glossy metallic copper with dotted relief, the 3D view tilts to catch highlights along the corners, and then the settings return to the white finish.",
 };
 
 export const mermaidTickets: StudyClip = {
@@ -666,7 +675,7 @@ export const shotcutTracking: StudyClip = {
     "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=5676b53345",
   width: 1280,
   height: 800,
-  alt: "Shotcut tracking a point on an invented ferry-survey clip across the preview.",
+  alt: "Shotcut tracks a moving red shape against an illustrated mountain landscape.",
 };
 
 export const shotcutVertical: StudyClip = {
@@ -675,7 +684,7 @@ export const shotcutVertical: StudyClip = {
     "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=dff60f8d02",
   width: 1280,
   height: 800,
-  alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
+  alt: "Shotcut plays a vertical video of the northern lights with a title over the sky.",
 };
 
 export const qcadMove: StudyClip = {
@@ -708,7 +717,7 @@ export const ghosttySearchClip: StudyClip = {
   poster: "/store-preview/guides/ghostty/ghostty-search-clip.webp?v=4f4f17eea5",
   width: 1280,
   height: 800,
-  alt: "Ghostty terminal running an invented ferry log search.",
+  alt: "Ghostty steps through search results in terminal output.",
 };
 
 export const kdenliveCaptions: StudyClip = {
@@ -1048,4 +1057,13 @@ export const librecadIsland: StudyClip = {
   width: 1280,
   height: 800,
   alt: "LibreCAD floor plan of a made-up studio. Window Zoom boxes the kitchen island, showing its 2410 dimension, then Auto Zoom returns to the full plan.",
+};
+
+export const texturecraftPaint: StudyClip = {
+  src: "/store-preview/guides/texturecraft-review/texturecraft-paint-clip.mp4?v=ac7ff8bf1a",
+  poster:
+    "/store-preview/guides/texturecraft-review/texturecraft-paint-clip.webp?v=68869ef912",
+  width: 1280,
+  height: 768,
+  alt: "TextureCraft with a plain white ball on the left and its blank flat texture on the right. The pointer paints one wide dark-red stroke across the ball, which also appears on the flat texture, then the stroke is undone.",
 };

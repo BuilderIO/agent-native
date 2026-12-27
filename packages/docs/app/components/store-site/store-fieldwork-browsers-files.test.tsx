@@ -222,15 +222,24 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const review = reviewFor("clips");
   assert(guide && review);
   const comparison = guideScores(guide);
-  // oracle-change: Loom now has its own recording trial. Cap still sets the editing grades.
-  expect(comparison.originalScores.performance).toBeCloseTo(52.02202, 4);
-  const recording = storeFieldwork("en-US", "loom")?.additionalTrials?.find(
-    (t) => t.apart,
-  );
-  assert(recording);
-  expect(speedScores(["Loom", "Agent-Native Clips"], recording)[1]?.score).toBe(
-    100,
-  );
+  // oracle-change: both services ran online for five rounds. Keep local recording and editing separate.
+  expect(comparison.originalScores.performance).toBeCloseTo(97.54745, 4);
+  const recordings =
+    storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
+    [];
+  expect(recordings).toHaveLength(2);
+  const [recording, local] = recordings;
+  assert.isDefined(recording);
+  assert.isDefined(local);
+  const apps = ["Loom", "Agent-Native Clips"];
+  const hosted = speedScores(apps, recording);
+  expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
+  expect(hosted[1]?.score).toBeCloseTo(75.96607, 4);
+  expect(hosted[1]?.range?.[0]).toBeCloseTo(73.59676, 4);
+  expect(hosted[1]?.range?.[1]).toBeCloseTo(77.13678, 4);
+  const localScores = speedScores(apps, local);
+  expect(localScores[0]?.score).toBeCloseTo(52.02202, 4);
+  expect(localScores[1]?.score).toBe(100);
   expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
@@ -247,11 +256,18 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   const review = reviewFor("mail");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeCloseTo(87.7591, 4);
+  // oracle-change: The December 27 hosted retest includes five rounds after the inbox fix.
+  expect(comparison.originalScores.performance).toBeCloseTo(99.2502, 4);
+  const [, mail] = speedScores(
+    ["Gmail", "Agent-Native Mail"],
+    comparison.fieldwork?.trial,
+  );
+  expect(mail?.range?.[0]).toBeCloseTo(86.9865, 4);
+  expect(mail?.range?.[1]).toBeCloseTo(90.7661, 4);
   expect(
     comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
   ).toBeCloseTo(12.86843, 4);
-  expect(reviewReport(review).score.performance).toBeCloseTo(40.4141, 4);
+  expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 
 it("shows each separate spreadsheet pair with its own scores", () => {
@@ -303,4 +319,26 @@ it("keeps composer scores separate from opening saved chats", () => {
     53.8,
     1,
   );
+});
+
+// oracle-change: All launch and resume rounds were repeated after the backup stopped.
+it("grades local commands separately from Manus and AI answers", () => {
+  const data = storeFieldwork("en-US", "manus");
+  assert(data?.trial);
+  const scores = speedScores(["Manus", "OpenClaw", "Hermes Agent"], data.trial);
+  expect(scores[0]?.score ?? null).toBeNull();
+  expect(scores[1]?.score).toBeCloseTo(67.483982, 3);
+  expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
+  const guide = alternatives.find(({ slug }) => slug === "manus");
+  const review = reviewFor("openclaw");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  expect(comparison.originalScores.performance).toBeNull();
+  expect(
+    comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
+  ).toBeCloseTo(67.483982, 3);
+  expect(
+    comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
+  ).toBeCloseTo(82.501517, 3);
+  expect(reviewReport(review).score.performance).toBeCloseTo(67.483982, 3);
 });

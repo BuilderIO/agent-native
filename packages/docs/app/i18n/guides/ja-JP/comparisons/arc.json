@@ -393,12 +393,12 @@
       "t": "引き継ぎ内容"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Zen の説明に記載。未検証"
+      "h": "47645f0e523f",
+      "t": "Zen が読み込みを案内"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "インポートコードに記載。未検証"
+      "h": "8f64302e6e24",
+      "t": "Zen の読み込みコードにあります"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "スペースはインポートされません"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "未確認"
+      "h": "142581f8e8ee",
+      "t": "コードに Arc の読み込みはありません"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",
@@ -799,6 +799,14 @@
     "cmp:arc:fb[2].q[2].source": {
       "h": "da41a55ad764",
       "t": "Mastodon, 2026"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
     }
   }
 }

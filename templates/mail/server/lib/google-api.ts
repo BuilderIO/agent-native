@@ -412,7 +412,11 @@ export function gmailListMessages(
 
 export function gmailListThreads(
   accessToken: string,
-  params: { q?: string; maxResults?: number; pageToken?: string } = {},
+  params: {
+    q?: string;
+    maxResults?: number;
+    pageToken?: string | undefined;
+  } = {},
   lane: GmailQuotaLane = "interactive",
 ) {
   return googleFetch(
@@ -728,6 +732,7 @@ export interface GmailBatchResult {
 
 const GMAIL_BATCH_URL = "https://gmail.googleapis.com/batch/gmail/v1";
 const MAX_PARTS_PER_GMAIL_BATCH_REQUEST = 10;
+const MAX_CONCURRENT_GMAIL_BATCH_REQUESTS = 2;
 
 async function gmailBatchGet(
   accessToken: string,
@@ -767,16 +772,39 @@ async function gmailBatchGet(
     lane,
   );
 
-  const results: GmailBatchResult[] = [];
-  for (let i = 0; i < ids.length; i += MAX_PARTS_PER_GMAIL_BATCH_REQUEST) {
-    if (i > 0) await assertGmailTokenNotCoolingDown(accessToken);
-    const part = await sendGmailBatch(
-      accessToken,
-      ids.slice(i, i + MAX_PARTS_PER_GMAIL_BATCH_REQUEST),
-      buildPath,
-      signal,
+  // Send the first 10-part batch alone so a 429 cooldown or 401 token failure
+  // aborts immediately before fanning out remaining waves.
+  const firstBatch = ids.slice(0, MAX_PARTS_PER_GMAIL_BATCH_REQUEST);
+  const results: GmailBatchResult[] = await sendGmailBatch(
+    accessToken,
+    firstBatch,
+    buildPath,
+    signal,
+  );
+  const remainingBatches: string[][] = [];
+  for (
+    let i = MAX_PARTS_PER_GMAIL_BATCH_REQUEST;
+    i < ids.length;
+    i += MAX_PARTS_PER_GMAIL_BATCH_REQUEST
+  ) {
+    remainingBatches.push(ids.slice(i, i + MAX_PARTS_PER_GMAIL_BATCH_REQUEST));
+  }
+  for (
+    let i = 0;
+    i < remainingBatches.length;
+    i += MAX_CONCURRENT_GMAIL_BATCH_REQUESTS
+  ) {
+    await assertGmailTokenNotCoolingDown(accessToken);
+    const wave = remainingBatches.slice(
+      i,
+      i + MAX_CONCURRENT_GMAIL_BATCH_REQUESTS,
     );
-    results.push(...part);
+    const waveParts = await Promise.all(
+      wave.map((chunk) =>
+        sendGmailBatch(accessToken, chunk, buildPath, signal),
+      ),
+    );
+    for (const part of waveParts) results.push(...part);
   }
   await markGmailQuotaSuccessAfterResponse(
     accessToken,

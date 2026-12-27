@@ -157,12 +157,12 @@
       "t": "**계정을 다시 연결하고 예약 작업을 다시 설정해야 합니다.** Agent-Native 버전에서는 예약 작업과 채팅 앱이 꺼져 있습니다."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw가 대신 조사해 줄 수 있나요?"
+      "h": "587f38c777dc",
+      "t": "OpenClaw이 여행 비용을 비교하고 요금을 추적할 수 있나요?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**정보를 모으는 데는 쓸 수 있지만, 보기 좋게 보여 주는 데는 Manus가 더 낫습니다.** OpenClaw 문서의 한 예시는 두 도시를 방문하는 비용을 비교한 뒤 요금을 추적합니다."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw은 두 여행을 비교한 뒤에도 요금을 계속 지켜볼 수 있습니다.** 문서에는 Victoria와 Vancouver의 비용 비교에 이어 가격이 떨어졌을 때 알림을 받는 예시가 나옵니다."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "OpenClaw에 새로운 내용을 가르칠 수 있나요?"
+      "h": "76910e9367d4",
+      "t": "Manus 스킬을 OpenClaw에서 재사용할 수 있나요?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",
@@ -445,28 +445,12 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus는 클라우드에서 실행되지만 OpenClaw는 사용자가 선택한 컴퓨터에서 사용자가 제공한 모델로 실행됩니다. 따라서 소요 시간을 측정하면 앱이 아니라 컴퓨터와 모델의 성능을 측정하게 됩니다."
+      "h": "d278293de18f",
+      "t": "Manus는 로그인이 필요해서 로컬 명령어 테스트에 포함할 수 없었습니다."
     },
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus는 클라우드에서 실행되고 OpenClaw는 사용자가 선택한 컴퓨터에서 사용자가 제공한 모델로 실행되므로, 측정 시간에는 앱이 아니라 컴퓨터와 모델의 성능이 반영됩니다."
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus와 Hermes Agent는 작업을 수행할 때마다 다른 단계를 거칠 수 있으며, 소요 시간도 사용하는 AI 모델에 따라 달라집니다."
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -695,6 +679,10 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "Agent default, Read only, Ask me, Auto-review, Full access 선택지가 있는 OpenClaw 권한 메뉴"
+    },
+    "rev:openclaw:perf": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent는 스킬을 나열하고 도움말을 여는 데 더 빨랐습니다. OpenClaw는 긴 대화의 마지막 메시지로 돌아오는 데 더 빨랐습니다. 저희는 AI 모델에 답을 묻지 않고 로컬 명령어만 측정했습니다."
     }
   }
 }

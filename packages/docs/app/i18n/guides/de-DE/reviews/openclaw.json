@@ -157,12 +157,12 @@
       "t": "**Verbinden Sie Konten erneut und richten Sie Zeitpläne wieder ein**; die Agent-Native-Version deaktiviert Zeitpläne und Chat-Apps."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "Kann OpenClaw für Sie recherchieren?"
+      "h": "587f38c777dc",
+      "t": "Kann OpenClaw Reisekosten vergleichen und Flugpreise verfolgen?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**Fakten kann es zusammentragen, doch für deren Präsentation eignet sich Manus besser.** Ein Beispiel in der OpenClaw-Dokumentation vergleicht die Kosten für einen Besuch in zwei Städten und verfolgt anschließend die Flugpreise."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw kann Flugpreise weiterhin beobachten, nachdem es zwei Reisen verglichen hat.** Seine Dokumentation zeigt einen Kostenvergleich für Victoria und Vancouver, gefolgt von einer Benachrichtigung, wenn die Preise sinken."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "Können Sie OpenClaw etwas Neues beibringen?"
+      "h": "76910e9367d4",
+      "t": "Kann ich eine Manus-Skill in OpenClaw wiederverwenden?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",
@@ -445,28 +445,12 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus läuft in der Cloud, während OpenClaw auf einem Computer Ihrer Wahl mit einem von Ihnen bereitgestellten Modell läuft. Eine Zeitmessung würde daher den Computer und das Modell erfassen, nicht die App."
+      "h": "d278293de18f",
+      "t": "Manus erforderte eine Anmeldung, sodass wir es nicht in den Test der lokalen Befehle aufnehmen konnten."
     },
     "gr:reviews/openclaw:Manus:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.s": {
-      "h": "0c259b1045f5",
-      "t": "Manus läuft in der Cloud, während OpenClaw auf einem Computer Ihrer Wahl mit einem von Ihnen bereitgestellten Modell läuft. Eine Zeitmessung würde daher den Computer und das Modell erfassen, nicht die App."
-    },
-    "gr:reviews/openclaw:OpenClaw:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.s": {
-      "h": "b99d0ea80cb5",
-      "t": "Manus und Hermes Agent können bei derselben Aufgabe jedes Mal unterschiedliche Schritte ausführen. Wie lange sie brauchen, hängt außerdem vom verwendeten KI-Modell ab."
-    },
-    "gr:reviews/openclaw:Hermes Agent:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -695,6 +679,10 @@
     "rev:openclaw:story:permissions.b[1].img[0].alt": {
       "h": "e66b8c6dd726",
       "t": "OpenClaw-Berechtigungsmenü mit den Optionen Agent default, Read only, Ask me, Auto-review und Full access"
+    },
+    "rev:openclaw:perf": {
+      "h": "9183e173fa67",
+      "t": "Hermes Agent listete Skills schneller auf und öffnete die Hilfe schneller. OpenClaw kehrte schneller zur letzten Nachricht in einem langen Gespräch zurück. Wir haben lokale Befehle gemessen, ohne ein KI-Modell um eine Antwort zu bitten."
     }
   }
 }

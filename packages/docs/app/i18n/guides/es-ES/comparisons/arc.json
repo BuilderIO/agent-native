@@ -393,12 +393,12 @@
       "t": "Qué puede esperar"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Según la descripción de Zen, sin probarlo"
+      "h": "47645f0e523f",
+      "t": "Zen anuncia la importación"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "Según el código de importación, sin probarlo"
+      "h": "8f64302e6e24",
+      "t": "En el código de importación de Zen"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "No se importan los espacios"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Sin confirmar"
+      "h": "142581f8e8ee",
+      "t": "Sin importación de Arc en su código"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",
@@ -799,6 +799,14 @@
     "cmp:arc:fb[2].q[2].source": {
       "h": "da41a55ad764",
       "t": "Mastodon, 2026"
+    },
+    "alt:arc:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
+    },
+    "alt:arc:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
     }
   }
 }

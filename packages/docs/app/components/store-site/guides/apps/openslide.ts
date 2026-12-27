@@ -120,16 +120,16 @@ export const openslide: AppGuide = {
     {
       kind: "story",
       id: "speaker-notes",
-      heading: "How well does it work for presenting?",
+      heading: "Can I keep talking points off the slides?",
       blocks: [
         {
           text: [
-            "**Speaker notes let you explain a slide without crowding it.** If you’ll share the deck later, put key details like dates on the slide so readers can find them without you.",
+            "**Presenter view lets you read speaker notes without putting them on the slide.** If you share the deck later, keep essentials like dates on the slide so readers can find them without you.",
           ],
         },
         {
           text: [
-            "Rehearse before a video call. One presenter reported that leaving full screen ended the talk and suggested using presenter mode in a window.",
+            "One presenter reported that leaving full screen ended the talk. They suggested opening presenter mode in a window for video calls.",
           ],
         },
       ],
@@ -162,7 +162,7 @@ export const openslide: AppGuide = {
     {
       kind: "story",
       id: "share-the-deck",
-      heading: "What can I send a client?",
+      heading: "What can a client view or edit after export?",
       blocks: [
         {
           text: [

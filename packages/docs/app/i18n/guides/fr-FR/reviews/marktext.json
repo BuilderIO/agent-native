@@ -177,8 +177,8 @@
       "t": "Votre thème Typora n’est pas transféré. Choisissez plutôt un thème MarkText."
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "MarkText permet-il de modifier des tableaux sans afficher les symboles ?"
+      "h": "436d7c29a170",
+      "t": "Puis-je modifier un tableau sans taper du Markdown ?"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -229,8 +229,8 @@
       "t": "La demande de numéros de page"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "Mes fichiers seront-ils en sécurité dans MarkText ?"
+      "h": "a9fde1774948",
+      "t": "Puis-je perdre des modifications non enregistrées en fermant MarkText ?"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",
@@ -451,14 +451,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Comment configurer un projet dans Zettlr"
-    },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora ne faisait pas partie de ce test. Nous avons chronométré MarkText et Zettlr sous Linux, trois séries chacun, et MarkText a exporté le HTML et le PDF beaucoup plus vite."
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",

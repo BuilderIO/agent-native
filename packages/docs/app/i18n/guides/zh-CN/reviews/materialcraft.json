@@ -209,16 +209,16 @@
       "t": "圆角表面上的绿色釉面瓷砖"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "转角处的表面效果会怎样？"
+      "h": "1eb999edae62",
+      "t": "我能看到某种材质在 3D 物体上有多亮面吗？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**3D 预览让你很容易判断边缘的光泽。** 立方体转动时，高光会扫过各个角落，展示表面有多光亮。"
+      "h": "c9477262ba6d",
+      "t": "**转动立方体，看看它在哪里反射光线。**高光会沿着边角移动，比在平面视图中更容易判断光泽度。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "平面视图更便于发现平铺重复，而 3D 预览使用的是它自己的灯光，不是你最终场景的灯光。"
+      "h": "07a7b0786156",
+      "t": "平面视图更适合找出图案的重复位置。3D 预览有自己的光照，因此最终效果在您的场景里看起来可能不同。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "圆柱体上的石墙，以及旁边图中的平面预览，Stones across 设为 11，Surface grain 设为 0.55，Gap width 设为 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft 中的 Atomic 示例节点图和 Rounded cube 的 3D 预览。将 Base Color 设为铜色并将 Metalness 调至 1 后，白色立方体会变成带有圆点浮雕的光泽金属铜，3D 视图倾斜以展现边角高光，随后设置恢复为白色表面。"
     }
   }
 }

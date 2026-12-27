@@ -237,8 +237,8 @@
       "t": "Posso continuar trabalhando em um projeto do CapCut no Concat?"
     },
     "rev:concat:compat.body": {
-      "h": "f8f78335444b",
-      "t": "**Apenas o corte básico é transferido.** Efeitos, filtros, transições, stickers, keyframes e máscaras ficam para trás, e não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut.\n\n**Selecione a pasta individual do projeto.** Escolher a pasta pai gera um erro."
+      "h": "e9a0baac79b5",
+      "t": "**Confira a linha do tempo importada.** Efeitos, filtros, transições, stickers, keyframes e máscaras ficam para trás, e não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut.\n\n**Selecione a pasta individual do projeto.** Escolher a pasta pai gera um erro."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -253,8 +253,8 @@
       "t": "Um vídeo finalizado pode passar de um aplicativo para o outro, mas não encontramos uma forma de enviar uma linha do tempo editável de volta ao CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "325199fd8787",
-      "t": "Não conseguimos encontrar 10 projetos publicados do CapCut com sua mídia original. Nossos quatro projetos são poucos demais para uma nota. O Concat abriu nossa edição de 18 segundos e todos os três projetos de seis segundos com os dois cortes no lugar. Ele mostrou um aviso de áudio para cada projeto silencioso. Os clipes não tinham trilhas de áudio. Não experimentamos projetos criptografados ou complexos, filmagens verticais de celular, filmagens de câmera em 4K ou HDR."
+      "h": "e5cecd7ddea4",
+      "t": "Não conseguimos encontrar 10 projetos publicados do CapCut com sua mídia original e permissão para reutilizá-los. Fizemos 10 no CapCut 10.0.0 com nossa própria filmagem sintética, som e música. Definimos os arquivos e as verificações antes de abri-los no Concat 0.2.14. Todos os 10 abriram e mantiveram nossa edição depois que excluímos o clipe do meio, salvamos e reabrimos. Sete passaram em todas as verificações. Dois títulos editáveis ficaram menores e mais pesados, e um corte seco substituiu a transição Right Flick. Não testamos enviar os projetos de volta ao CapCut."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -269,8 +269,8 @@
       "t": "Importação de mão única"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "d19c9e057089",
-      "t": "Um corte simples do CapCut pode abrir com seus clipes em ordem, embora excluir um clipe do meio tenha deixado uma lacuna na nossa linha do tempo. Não testamos projetos CapCut complexos ou criptografados."
+      "h": "077e8a7d5cf7",
+      "t": "Cortes, mudanças de velocidade, música e picture-in-picture sobreviveram. Confira os títulos e as transições antes de exportar."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -293,8 +293,8 @@
       "t": "Dá muito trabalho corrigir as legendas automáticas?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Não muito, se o Concat errar a mesma palavra em todos os casos.** Substituir tudo corrige cada ocorrência de uma vez.\n\nVocê também pode aumentar o tamanho ou colocar uma faixa escura atrás das legendas. Aplique o estilo no painel Text, porque criar um novo estilo no painel de geração de legendas não altera as legendas que você já tem."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige um erro repetido em uma única passada.** Se o Concat errar a grafia de um nome ao longo do vídeo, você só precisa corrigi-lo uma vez.\n\nVocê também pode aumentá-las ou colocar uma faixa escura atrás delas. Estilize-as no painel Text, porque um novo estilo no painel de geração de legendas não muda legendas que você já tem."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "O que acontece com a edição quando você altera a velocidade de um clipe?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**As legendas podem acompanhar mudanças de velocidade, embora não tenhamos conferido o ritmo de ouvido.** Mudar a velocidade de uma narração deslocou suas legendas junto com o áudio na nossa edição.\n\n**Espere fechar lacunas por conta própria.** Encurtar um clipe pode deixar uma lacuna vazia antes do próximo, então você pode precisar arrastá-lo até o lugar."
+      "h": "ba1d90d53939",
+      "t": "Quando mudamos a velocidade de uma narração, suas legendas se moveram com o áudio na linha do tempo. Não conferimos a duração de ouvido.\n\n**Acelerar um clipe pode deixar um espaço antes do próximo.** Talvez você precise arrastar o clipe seguinte de volta ao seu lugar."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -579,14 +579,6 @@
     "gr:reviews/concat:CapCut:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "a1e58a13cb01",
-      "t": "O Concat abriu todos os quatro projetos simples que fizemos no CapCut. Não conseguimos encontrar dez projetos publicados com sua mídia. Quatro projetos são poucos demais para uma nota."
-    },
-    "gr:reviews/concat:Concat:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
     },
     "gr:reviews/concat:Concat:Performance.s": {
       "h": "50630e63673a",

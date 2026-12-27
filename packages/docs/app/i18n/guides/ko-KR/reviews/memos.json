@@ -365,12 +365,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos는 Windows, Linux, 휴대폰에서 잘 작동하나요?"
+      "h": "9c9c592614d2",
+      "t": "같은 노트를 휴대폰과 컴퓨터에서 열 수 있나요?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**기기가 서버에 접속할 수 있다면 Windows, Linux, Mac 또는 휴대폰의 브라우저에서 모두 사용할 수 있습니다.** Apple Notes는 Windows나 Linux용 앱이 없으며 브라우저에서 iCloud.com을 이용해야 합니다."
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 에디션은 노트를 Mac 한 대에 보관합니다.** 직접 Memos 서버를 실행한다면 연결할 수 있는 모든 휴대폰이나 컴퓨터의 브라우저에서 노트를 열 수 있습니다."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": "를 함께 사용하거나 Tailscale 또는 WireGuard 같은 비공개 VPN으로 서버에 접속합니다."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**단점:** Memos는 수정 내용을 자동 저장하지 않아 저장을 잊으면 변경 사항을 잃을 수 있고, 피드 하나에서 몇 년 치 메모를 스크롤하다 보면 느리게 느껴질 수 있습니다. Agent-Native 버전은 네트워크 서버 없이 한 대의 Mac에 있는 로컬 SQLite 파일 하나에 모든 메모를 저장합니다."
+      "h": "74fcc1b36800",
+      "t": "Memos는 편집 내용을 자동으로 저장하지 않으므로 저장하는 것을 잊으면 변경 사항을 잃을 수 있습니다. 한 피드에서 수년간의 노트를 스크롤하는 것도 느리게 느껴질 수 있습니다."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",

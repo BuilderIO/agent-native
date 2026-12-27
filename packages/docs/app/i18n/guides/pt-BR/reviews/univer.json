@@ -161,8 +161,8 @@
       "t": "O Univer Sheets não armazena nada até que um desenvolvedor adicione esse recurso. **Decida onde as alterações serão salvas** antes que os clientes usem o aplicativo."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "Posso criar uma ferramenta de orçamento?"
+      "h": "b91e1d95022a",
+      "t": "Os clientes podem precificar um pedido no meu site?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "O Univer é útil para relatórios de vendas?"
+      "h": "ab324347d7dd",
+      "t": "Posso ver quais pedidos compõem as vendas de uma região?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -503,14 +503,6 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "A mesma Tabela Dinâmica na versão web do GridCraft, com o mesmo total geral de $147,567"
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.s": {
-      "h": "0b55850977f4",
-      "t": "A versão gratuita do Univer Sheets não consegue abrir nem salvar um arquivo do Excel, então não pode fazer as mesmas tarefas que o Excel."
-    },
-    "gr:reviews/univer:Univer Sheets:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "rev:univer:note:print-sheet": {
       "h": "e0fdd4f4ba2d",

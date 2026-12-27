@@ -201,16 +201,16 @@
       "t": "**Compositor 無法開啟 PXD 檔案。** Pixelmator Pro 可以改為匯出 PNG 或 PSD。"
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "製作海報時有哪些好用之處，又有哪些不順手的地方？"
+      "h": "3dfb237b5140",
+      "t": "我還能繼續編輯分層海報嗎？"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**如果你製作分層 Mac 圖像，並以 Compositor 自有的 .comp 格式儲存，Compositor 就很適合你。** 重新開啟專案時，標題、圖層和遮色片都能繼續編輯；在我們的 Mac 計時測試中，開啟和匯出大型分層檔案的速度也比 PhotoCraft 快。"
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "在錯誤追蹤頁面上，使用者回報了一些日常使用時遇到的問題：變更字體大小或字距會影響整個文字圖層，而非只影響選取的文字；非英文鍵盤上的快捷鍵無法使用；清除選取範圍或切換作用中圖層時也容易讓人卡住。"
+      "h": "0fb133acc3d5",
+      "t": "錯誤追蹤系統上的使用者表示，只選取幾個字時，變更字型大小或字距有時會改動整個圖層。其他人也提到清除選取、切換圖層，或在非英文鍵盤上使用快捷鍵都很麻煩。"
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "要連接 ChatGPT 或 Claude 嗎？"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT 或 Claude 能編輯我專案中的圖層嗎？"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**僅在你希望助理處理開啟的專案時，才連接助理。** Compositor 的程式碼支援檢視和編輯圖層，但我們還沒有用 ChatGPT 或 Claude 嘗試這兩者。"
+      "h": "350bb4a74ca6",
+      "t": "Compositor 的 Mac 應用程式含有程式碼，可讓助理透過 MCP 檢視和編輯圖層，但我們還沒有用 ChatGPT 或 Claude 試過。**Agent-Native 版本已停用 MCP 自動化功能。**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "使用這些權限。"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "這篇評測中的其他操作都不需要連接任一個 AI 服務商。Agent-Native Store 版本會關閉 MCP 自動化功能，並使用私有設定資料夾，不過 macOS 仍可能與其他 Compositor 版本分享最近使用的檔案。"
+      "h": "c494bb2e1e11",
+      "t": "您不用連接這兩者，也能完成本篇評測中的其他所有操作。Agent-Native 版本使用專用的設定資料夾，不過 macOS 仍可能與其他 Compositor 複本共用最近使用的檔案。"
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**12 個圖層全部保留下來了，但顏色改變了。** 在我們的星雲照片中，綠色陰影變成芥末黃，匯出的檔案裡也沒有藍色。\n\nCompositor 有警告我們，調整後的顏色可能看起來不一樣。"
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "文字能完整顯示嗎？"
+      "h": "656caf8e5e06",
+      "t": "我的海報上的字會放得下嗎？"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -485,20 +485,20 @@
       "t": "適合繪圖和數位繪畫"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**在 Mac 上，Compositor 做完這三項工作都比較快**，匯出完整尺寸 PNG 時差距最明顯（約 1.6 秒，PhotoCraft 則為 3.3 秒）。開啟 604 MB PSD 的時間較接近（約 2.6 秒，PhotoCraft 為 3.1 秒），儲存分層 PSD 的時間差距更小（約 3.9 秒，PhotoCraft 為 4.2 秒）。\n\nPhotoCraft 得分為 74.66，略低於 B（75），所以不必太在意字母評級的差距。Compositor 開啟檔案時，計時器判定圖片已就緒後，開啟對話框的淡淡殘影才完全消失。它的開啟時間可能少算了最多約 53 ms，而 PhotoCraft 的評級可能因此達到 B。\n\n兩款編輯器都完整保留了 PNG、PSD 預覽和全部三個點陣圖層中的每個像素。這些都是簡單的影像圖層，因此測試結果無法說明文字、遮色片或效果是否仍可編輯。\n\n我們還沒完成 Photoshop 的這項比較計時。"
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop 在三項工作上都是最快的**，這是與 GIMP 和 PhotoCraft 在 Mac 上進行的測試結果。在另一項使用較大檔案的測試中，Compositor 匯出 PNG 的用時約為 PhotoCraft 的一半。"
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "使用一個 604 MB 三圖層 PSD 進行三項工作，每項各測三輪的中位時間 · 2026 年 12 月 26 日"
+      "h": "1f70bee3c045",
+      "t": "兩項 Mac 測試和一項 Linux 測試，每項各有三項工作 · 2026 年 12 月 26 日和 27 日"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "2026 年 12 月 26 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2、1920 × 1080 顯示器）上，將 Compositor 1.9.5（build 91）作為 Mac 應用程式執行，並在 Google Chrome 159.0.8154.113 中使用網頁版 PhotoCraft 0.24.6。兩款應用程式分別在同一台 Mac 上離線執行，並非交替執行。我們還沒測量 Compositor 2.1.1 的時間；本頁部分功能檢查使用的就是這個版本。練習後，每款應用程式都對一個合成的未壓縮 8192 × 6144 RGB PSD（604 MB）進行三次計時。檔案包含三個不透明的 8 位元點陣圖層，各項工作都採用中間的那次時間。每次測試 PhotoCraft 前，我們都將 Folder 視窗設為相同的起始狀態。開啟檔案的計時從在檔案選擇器中確認檔案開始，到畫布最後一次可見的重繪完成，再點選中間圖層確認編輯器有回應為止；其中也包含 PhotoCraft 的記憶體確認提示。在 Compositor 中，計時器判定圖片已就緒後，開啟對話框的淡淡殘影才完全消失。它的開啟時間可能少算了最多約 53 ms，而 PhotoCraft 的評級可能因此達到 B。PNG 匯出和分層 PSD 儲存的計時，從執行指令開始，到檔案最後一次變更為止，不包含輸入路徑和五秒穩定性檢查。我們親自檢查了每張完成的圖片，之後才查看計時結果，並確認 PNG、PSD 預覽和全部三個圖層中的每個像素都完整無缺。我們還沒完成 Photoshop 的這項比較計時。"
+      "h": "379077ebf2a4",
+      "t": "2026 年 12 月 26 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2、1920 × 1080 顯示器）上，於獨立工作階段中離線執行 Mac 應用程式 Compositor 1.9.5（build 91）與 Google Chrome 159.0.8154.113 中的網頁版 PhotoCraft 0.24.6，兩者未交替執行。我們尚未測試本頁面部分功能檢查所使用的 Compositor 2.1.1 耗時。練習之後，每款應用程式針對一個合成的無壓縮 8192 × 6144 RGB PSD（604 MB，包含三個不透明的 8-bit 點陣圖層）各執行三輪計時測試，每項作業取中間的時間。每次 PhotoCraft 測試前，我們都會將 Folder 視窗重設為相同的起始狀態。開啟計時從在檔案選擇器中確認檔案開始，直到最後一次可見的畫布重繪與點擊中間圖層確認編輯器有回應，並包含 PhotoCraft 的記憶體確認提示。PhotoCraft 得分為 74.66，略低於 B 級門檻 75 分。在 Compositor 中，開啟對話框的淡痕在計時器判定圖片已就緒時仍在消退；其開啟時間最多可能因此偏短約 53 ms，若是如此，PhotoCraft 的評等就可能達到 B 級。PNG 匯出與分層 PSD 儲存從下達指令開始計時，直到檔案最後一次變更為止，不包含路徑輸入與五秒穩定性檢查。我們在檢視時間數據前親自檢查了每一張完成的圖片，並核對了 PNG、PSD 預覽與所有三個圖層中的每一個像素。由於這些是一般影像圖層，此測試無法說明文字、遮色片或效果是否能維持可編輯性。Photoshop 是在下方顯示的另一項與 GIMP 和 PhotoCraft 進行的測試中計時。"
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "我們在 Mac 上測試了一個三圖層檔案，並計時比較網頁版 PhotoCraft 和 Mac 應用程式 Compositor。這次測試沒有包含 Photoshop。"
+      "h": "3c5549e0e04b",
+      "t": "Photoshop 的工作是由指令碼執行的，因此其時間不包含選單和對話框。我們尚未將 Photoshop 與 Compositor 進行計時比較。這些檔案只有一般影像圖層。"
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -663,14 +663,6 @@
     "orig:photoshop:st:compositor-removing-objects.credit[2]": {
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "我們目前還沒有 Photoshop 開啟大型 PSD、匯出 PNG 與儲存分層 PSD 的可用耗時數據。其儲存視窗未向我們的計時器提供檔案儲存位置，因此我們修改了計時器並仍在測試中。"
-    },
-    "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "hl:compositor[0].text": {
       "h": "624937724c76",

@@ -201,20 +201,20 @@
       "t": "Der Preset-Import ist für die Desktop-App dokumentiert (wir haben ihn dort nicht getestet), während sich die Preset-Auswahl in der hier angebotenen Version nicht öffnen ließ. LightCraft kann Adobes separate Farbprofildateien nicht lesen, sodass Presets, die von einem solchen Profil abhängen, anders aussehen oder keine sichtbare Wirkung haben können."
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "Eignet sich LightCraft, um die besten Aufnahmen auszuwählen?"
+      "h": "70a720a71b30",
+      "t": "Kann ich die Fokussierung zwischen ähnlichen Aufnahmen vergleichen?"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**Ja, besonders zum Vergleichen des Fokus.** In LightCraft für Mac werden zwei Fotos gemeinsam gezoomt, genau wie in Lightroom. So lässt sich ein unscharfes Foto leichter erkennen."
+      "h": "ce2607e0c16a",
+      "t": "**In LightCraft für Mac zoomen zwei Fotos gemeinsam**, genau wie in Lightroom. Sie können dasselbe Detail nebeneinander vergleichen, um zu sehen, welcher Rahmen schärfer ist."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
       "t": "LightCraft gruppiert ähnliche Aufnahmen und erkennt Unschärfe, kann aber keine geschlossenen Augen in Gruppenporträts erkennen."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "Verwenden Sie Sterne, wenn eine Bewertung mit einem JPEG reisen soll. Eine Pick-Markierung kann beim Export fallen gelassen werden (bei uns geschah das, während Sterne blieben)."
+      "h": "d60a14f3101f",
+      "t": "**Sterne übertragen sich besser als Pick-Markierungen.** Mit Metadata auf All behielt das exportierte JPEG alle fünf Sterne, verlor aber die Pick-Markierung."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -241,8 +241,8 @@
       "t": "Kannst du in LightCraft einen Teil eines Fotos bearbeiten?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**Du kannst den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf ausläuft, und der Clip unten zeigt einen linearen Verlauf, der einen Küstenhimmel abdunkelt.\n\nSky und Subject folgen einfachen Regeln ohne KI-Modell, sodass eine Himmelsmaske in nahe Hügel oder Gebäude auslaufen kann (unsere Maske erfasste einen Teil der Berge).\n\nLightroom kann Haare oder Haut einer Person auswählen. In LightCraft würdest du diese Bereiche von Hand übermalen, was bei einer ganzen Fotoserie Zeit kostet."
+      "h": "3a29d6beb192",
+      "t": "**Sie können den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf verblasst, und der Clip zeigt einen linearen Verlauf, der den Himmel an der Küste abdunkelt.\n\nHimmel und Motiv folgen einfachen Regeln ohne ein KI-Modell, sodass eine Himmelsmaske in benachbarte Hügel oder Gebäude überlaufen kann (bei uns erfasste sie einen Teil der Berge).\n\nLightroom kann die Haare oder Haut einer Person auswählen. In LightCraft würden Sie diese Bereiche von Hand übermalen, was bei einem ganzen Shooting Zeit kostet."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -717,32 +717,12 @@
       "t": "LightCraft mit seiner integrierten LC01347-Beispiellandschaft geöffnet. Das Ziehen des Exposure-Reglers von 0.00 auf +2.34 hellt das Bild auf und verschiebt das Histogramm nach rechts, dann setzt ein Doppelklick auf den Regler Exposure auf 0.00 zurück."
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "Wie fallen RAW-Bearbeitungen und Exporte in LightCraft aus?"
+      "h": "3f8e15c259bf",
+      "t": "Werden meine RAW-Fotos genauso aussehen wie in Lightroom?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**Wenn du die Regler von Lightroom auf demselben RAW-Foto nachstellst, kann das Ergebnis trotzdem anders aussehen.** Mit identischen Einstellungen für Exposure, Highlights, Shadows und Vibrance bei einer Canon-RAW-Aufnahme der Heide erzeugte LightCraft für Mac einen kühleren, flacheren Sonnenaufgang als Lightroom."
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**Große RAW-Exporte ließen die Web-Edition abstürzen.** Einzelne Fotos mit bis zu 42 Megapixeln und Stapel mit bis zu 30 Megapixeln kamen in voller Größe heraus, aber alle vier Dateien von 45 bis 60 Megapixeln und sechs von acht Stapeln mit einem Foto mit 42 Megapixeln stürzten ab."
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "Eine neblige violette Heide bei Sonnenaufgang in LightCraft für Mac mit Exposure bei 0,5, Highlights bei -60, Shadows bei 40 und Vibrance bei 20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW, dieselben Regler"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "Dieselbe neblige violette Heide in Adobe Lightroom mit Exposure bei +0,50, Highlights bei -60, Shadows bei +40 und Vibrance bei +20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW, dieselben Regler"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft für Mac gab dem Sonnenaufgang kühlere Farben und weniger Kontrast als Lightroom.** Beide Apps begannen mit demselben Canon-RAW-Foto und denselben Einstellungen für Belichtung, Lichter, Schatten und Lebendigkeit."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "Ein weißer Leuchtturm, ein Holzhaus und ein windgepeitschter Baum am Meer in LightCraft. Ein Farbverlauf bewegt sich über das Foto nach unten und dunkelt es vom Himmel bis zum Zaun ab, dann bewegt er sich wieder nach oben."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**In der Web-Edition können große RAW-Dateien beim Export die App zum Absturz bringen.** Alle fünf einzelnen Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert. Alle vier Fotos von 45 bis 60 Megapixeln ließen die App abstürzen, aber die Bearbeitungen waren noch da, als wir sie erneut öffneten."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Stapel von Fotos bis zu 30 Megapixeln funktionierten. Mit einem Foto mit 42 Megapixeln im Stapel stürzten sechs von acht Exporten ab."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Eine neblige violette Heide bei Sonnenaufgang in LightCraft für Mac mit Exposure bei 0,5, Highlights bei -60, Shadows bei 40 und Vibrance bei 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, dieselben Regler"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Dieselbe neblige violette Heide in Adobe Lightroom mit Exposure bei +0,50, Highlights bei -60, Shadows bei +40 und Vibrance bei +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, dieselben Regler"
     }
   }
 }
