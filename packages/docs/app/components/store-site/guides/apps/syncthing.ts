@@ -14,7 +14,7 @@ export const syncthing: AppGuide = {
   intro:
     "Syncthing keeps folders in step across your own computers, directly between them. That costs nothing, until **you need a file while every computer is off**.",
   edition: "Syncthing 2.2.0 on Mac, speed tested on Linux · December 2026",
-  choice: "A free, open-source way to keep your own devices in step",
+  choice: "A free Dropbox alternative for keeping your own devices in step",
   reason:
     "Syncthing keeps folders in sync across your own computers. Unlike Dropbox, it doesn’t give you a link you can send to a client.",
   slides: [
