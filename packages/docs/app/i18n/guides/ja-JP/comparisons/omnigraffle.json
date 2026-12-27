@@ -137,12 +137,12 @@
       "t": "Excalidraw は、同僚とスケッチを共有できる無料のホワイトボードです。同僚は**アカウントを作成せずにブラウザーから参加できます**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "b73d1aee06a2",
-      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "b73d1aee06a2",
-      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",

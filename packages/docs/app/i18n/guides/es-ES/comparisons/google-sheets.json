@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "Confirmamos actualizaciones de Google Sheets en la web en nueve meses. Los anuncios de Google no nos dicen cuándo terminó cada despliegue."
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "No encontramos una forma justa de medir el tiempo de estas apps y compararlas. Google Sheets funciona con los servidores de Google, así que nuestros tiempos medirían en parte la conexión a internet."
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "La calificación de velocidad de GridCraft procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba. Cronometramos GridCraft para Mac. Get instala la edición web, que no hemos cronometrado."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "Tabla dinámica de LibreOffice Calc: suma de Margin por Region para cada producto en nuestro libro Margin"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "Una tabla dinámica de Calc: margen por región para cada producto."
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "Imagen de la tabla dinámica de LibreOffice Calc: la tabla dinámica de nuestro libro de pruebas en Calc, diciembre de 2026, recortada a la ventana de Calc desde una captura de pantalla más grande."
     }
   }
 }

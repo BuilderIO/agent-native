@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "Marcações de sempre e pp sobrepostas no MuseScore Studio"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "O Scoring Notes registra atualizações do Sibelius em oito dos 12 meses que verificamos, mas não conseguimos descartar a possibilidade de um pequeno patch nos outros quatro, então não há nota."
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "Não conseguimos cronometrar o Sibelius porque a versão de avaliação não foi ativada na nossa configuração."

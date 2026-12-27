@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude funktioniert nur mit einem angemeldeten Online-Konto. Deshalb haben wir es nicht mit PostHog verglichen."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "Wir konnten die 10 Erfahrungsberichte zu Amplitude, die für eine Bewertung des Nutzer-Feedbacks erforderlich sind, nicht verifizieren."
@@ -469,8 +461,8 @@
       "t": "Beide öffnen eine Person und listen ihre Ereignisse auf. Amplitude gruppiert sie nach Sitzung, beginnend mit der neuesten. In PostHog können Sie außerdem suchen und filtern."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami zeigte die Seitenzählungen früher, aber wir warteten etwa 91 Sekunden auf seinen Anmelde-Funnel.** PostHog öffnete denselben Funnel in 1.2 Sekunden erneut. Das zählt, wenn Sie regelmäßig prüfen, wo Menschen bei der Anmeldung abspringen.\n\nPostHog nutzte ein gespeichertes Ergebnis wieder. Umami berechnete den Funnel erneut. Wir timeten selbstgehostete Versionen mit 78,750 erfundenen Seitenaufrufen. Wir konnten Amplitude nicht timen, weil wir keinen Zugang zu einem Konto hatten."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud hat die Trend- und Retention-Berichte in jeweils etwa 1.8 Sekunden geöffnet. Amplitude brauchte dafür jeweils etwa 3.3 Sekunden. Der dreistufige Trichter dauerte in Amplitude etwa 1.5 Sekunden und in PostHog Cloud 1.8 Sekunden."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

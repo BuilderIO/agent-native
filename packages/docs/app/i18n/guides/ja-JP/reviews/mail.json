@@ -324,14 +324,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/mail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "Web版Gmailのアップデートを5か月で確認しました。Googleの発表からは、すべての展開がいつ完了したかは分かりません。"
-    },
-    "gr:reviews/mail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:reviews/mail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native MailはGmailアカウント内のメールを開くため、どちらのアプリもGoogleのサーバーに依存します。また、公平に計測できるだけのメール数が入ったテスト用メールボックスもありませんでした。"

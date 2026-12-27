@@ -124,7 +124,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         "Kdenlive gets you off the Mac, but **you give up the Magnetic Timeline**: titles and music won’t follow a shot unless you group them with it first. It’s free, from KDE, for Mac, Windows and Linux.",
       slides: [
         {
-          src: "/store-preview/guides/final-cut-pro/main-kdenlive.webp",
+          src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
           alt: "Kdenlive open with the Arctic Norway travel film",
           credit: works.fjords,
         },

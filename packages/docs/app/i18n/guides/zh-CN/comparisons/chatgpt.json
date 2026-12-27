@@ -125,12 +125,8 @@
       "t": "Open WebUI 是你自己运行的聊天应用，模型在你的电脑上，或由你付费让服务商运行。"
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "我们的离线测试中，一个 Open WebUI 聊天界面，提示词上方附着一张詹姆斯·韦伯望远镜图片，下方是模型的画廊标签回答。"
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "我们的测试（Open WebUI 0.14.3，离线）：提示词上方附着一张望远镜图片，以画廊标签作答。"
+      "h": "ce1985862b1a",
+      "t": "Open WebUI 的一条回答，打开了「Suggest a change」菜单，显示 Try Again、Add Details 和 More Concise"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",

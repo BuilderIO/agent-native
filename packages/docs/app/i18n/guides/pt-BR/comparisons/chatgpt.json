@@ -125,12 +125,8 @@
       "t": "O Open WebUI é um app de conversa que você roda por conta própria, com um modelo no seu computador ou um que você paga um provedor para rodar."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "Um bate-papo do Open WebUI em nosso teste offline, com uma imagem do telescópio James Webb anexada acima do prompt e a resposta com o rótulo de galeria do modelo abaixo"
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "Nosso teste (Open WebUI 0.14.3, offline): uma imagem de telescópio anexada acima do prompt, respondida com um rótulo de galeria."
+      "h": "ce1985862b1a",
+      "t": "Uma resposta do Open WebUI com o menu Suggest a change aberto, mostrando Try Again, Add Details e More Concise"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",

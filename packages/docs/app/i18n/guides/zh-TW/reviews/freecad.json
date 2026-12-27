@@ -588,14 +588,6 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "截至 2026 年 11 月的十二個月中，我們在五個月份找到 SOLIDWORKS 更新紀錄：2 月、4 月、7 月、9 月和 11 月。其餘七個月的更新情況無法確認，因此不予評分。"
-    },
-    "gr:reviews/freecad:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:reviews/freecad:SOLIDWORKS:Performance.s": {
       "h": "5da366f0cba4",
       "t": "SOLIDWORKS 只支援 Windows，因此我們無法在與 FreeCAD 相同的 Mac 上為它計時。"

@@ -93,8 +93,8 @@
       "t": "Une image fictive harbor-photo.png ouverte dans Squoosh. Activez Resize et changez Width de 640 à 320 : Height passe à 240 et la sortie diminue de 3.83 kB à 1.91 kB. Désactivez ensuite Resize pour retrouver les réglages de départ."
     },
     "rev:squoosh:perf": {
-      "h": "e289faadb537",
-      "t": "MAZANOKE a enregistré chaque JPEG en environ 1,1 à 1,2 seconde. Squoosh a pris 2,7 à 3,3 secondes et TinyPNG 25 à 30 secondes, envoi, traitement sur serveur et téléchargement compris. TinyPNG a produit les plus petits fichiers et MAZANOKE les plus volumineux."
+      "h": "a81386010fe7",
+      "t": "**MAZANOKE est plus rapide pour le WebP, tandis que le Browser PNG de Squoosh est bien plus rapide pour les grands PNG.** Squoosh conserve chaque pixel, tandis que MAZANOKE réduit les couleurs et produit un fichier trois fois plus petit.\n\nEssayez Browser PNG si OxiPNG se bloque sur une grande image (c'est ce qui nous est arrivé). L'export PNG lent a fait baisser la note de MAZANOKE, et nous avons chronométré TinyPNG séparément sur des JPEG."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -587,6 +587,14 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP sans perte, natif"
+    },
+    "gr:reviews/squoosh:TinyPNG:Performance.s": {
+      "h": "ce920a9ef6ec",
+      "t": "Nous avons chronométré la compression de JPEG par TinyPNG en trois tailles. C'est un seul type de tâche, et une note de vitesse requiert trois tâches différentes."
+    },
+    "gr:reviews/squoosh:TinyPNG:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
     }
   }
 }

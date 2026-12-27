@@ -89,12 +89,12 @@
       "t": "**Miro の元データは残しておく。** ボードを引き続き編集する必要がある場合は Miro に残し、次のスケッチを Excalidraw で始めましょう。"
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "Excalidraw に入力した Mermaid テキストが、イベント計画用のフローチャートになります。「会場を予約する」ボックスを移動し、「会場を確保する」に名前を変更しても、矢印は接続されたままです。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "Excalidraw に入力した Mermaid テキストが、イベント計画用のフローチャートになります。「会場を予約する」ボックスを移動し、「会場を確保する」に名前を変更しても、矢印は接続されたままです。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "Excalidraw に入力した Mermaid テキストが、イベント計画用のフローチャートになります。「会場を予約する」ボックスを移動し、「会場を確保する」に名前を変更しても、矢印は接続されたままです。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

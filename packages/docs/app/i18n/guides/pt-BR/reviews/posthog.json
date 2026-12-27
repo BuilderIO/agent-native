@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "O Amplitude só funciona em uma conta online com login, então não cronometramos o uso em comparação com o PostHog."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não foi possível testar"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "Não conseguimos verificar as 10 opiniões diretas sobre o Amplitude necessárias para dar uma nota de feedback dos usuários."
@@ -469,8 +461,8 @@
       "t": "Ambos abrem o perfil de uma pessoa e listam os eventos dela. O Amplitude os agrupa por sessão, começando pelos mais recentes. O PostHog também permite pesquisar e filtrar os eventos."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**O Umami mostrou as contagens de páginas mais cedo, mas esperamos cerca de 91 segundos pelo funil de cadastro dele.** O PostHog reabriu o mesmo funil em 1.2 segundos. Isso importa se você verifica regularmente onde as pessoas saem durante o cadastro.\n\nO PostHog reutilizou um resultado salvo. O Umami calculou o funil de novo. Cronometramos versões auto-hospedadas com 78,750 visualizações de página inventadas. Não conseguimos cronometrar o Amplitude porque não tínhamos acesso a uma conta."
+      "h": "9a2cd42072f0",
+      "t": "O PostHog Cloud abriu os relatórios de tendência e de retenção em cerca de 1.8 segundos cada. O Amplitude levou cerca de 3.3 segundos em cada um. O funil de três etapas levou cerca de 1.5 segundos no Amplitude e 1.8 segundos no PostHog Cloud."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

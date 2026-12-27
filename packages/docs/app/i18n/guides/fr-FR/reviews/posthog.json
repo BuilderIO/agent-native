@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude ne fonctionne qu’avec un compte en ligne auquel vous êtes connecté. Nous ne l’avons donc pas comparé à PostHog en matière de rapidité."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "Nous n’avons pas pu vérifier les 10 avis de première main sur Amplitude nécessaires pour attribuer une note aux avis des utilisateurs."
@@ -469,8 +461,8 @@
       "t": "Les deux permettent d’ouvrir le profil d’une personne et d’afficher ses événements. Amplitude les regroupe par session, du plus récent au plus ancien. PostHog permet aussi de les rechercher et de les filtrer."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami a montré les nombres de pages plus tôt, mais nous avons attendu environ 91 secondes pour son tunnel d’inscription.** PostHog a rouvert le même tunnel en 1.2 seconde. Cela compte si vous vérifiez régulièrement où les gens abandonnent pendant l’inscription.\n\nPostHog a réutilisé un résultat enregistré. Umami a recalculé le tunnel. Nous avons chronométré des versions auto-hébergées avec 78,750 vues de pages inventées. Nous n’avons pas pu chronométrer Amplitude parce que nous n’avions pas accès à un compte."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

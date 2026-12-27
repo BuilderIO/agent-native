@@ -556,14 +556,6 @@
       "h": "b0f73bb1ab83",
       "t": "FreeCAD का सिमुलेशन, जिसमें टूल पॉकेट के ऊपर उठा हुआ है और कोनों में पतली पट्टियाँ दिखती हैं"
     },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "नवंबर 2026 तक के बारह महीनों में से पाँच महीनों में हमें तारीख़ वाले SOLIDWORKS अपडेट मिले: फरवरी, अप्रैल, जुलाई, सितंबर और नवंबर। बाकी सात महीनों की पुष्टि नहीं कर पाए, इसलिए कोई ग्रेड नहीं दिया गया।"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",
       "t": "SOLIDWORKS केवल Windows पर चलता है, इसलिए हम इसे उसी Mac पर समय लेकर नहीं जाँच सकते जिस पर SolidCraft को जाँचा था।"

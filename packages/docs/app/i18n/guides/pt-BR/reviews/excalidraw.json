@@ -89,12 +89,12 @@
       "t": "**Mantenha seus quadros originais no Miro.** Se ainda precisar alterar um quadro, deixe-o no Miro e faça seu próximo rascunho no Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "O texto Mermaid inserido no Excalidraw vira um fluxograma para planejar um evento. A caixa Book the hall é movida e renomeada para Reserve the hall, e as setas continuam conectadas."
+      "h": "c17b522a4a40",
+      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "O texto Mermaid inserido no Excalidraw vira um fluxograma para planejar um evento. A caixa Book the hall é movida e renomeada para Reserve the hall, e as setas continuam conectadas."
+      "h": "c17b522a4a40",
+      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
     },
     "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "O texto Mermaid inserido no Excalidraw vira um fluxograma para planejar um evento. A caixa Book the hall é movida e renomeada para Reserve the hall, e as setas continuam conectadas."
+      "h": "c17b522a4a40",
+      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

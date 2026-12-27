@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude 只能在登入的線上帳戶中使用，因此我們尚未與 PostHog 進行速度測試。"
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "我們找不到 Amplitude 所需的 10 則第一手意見，因此無法評定使用者回饋等級。"
@@ -469,8 +461,8 @@
       "t": "兩者都會開啟個別使用者的資料並列出他們的事件。Amplitude 會依工作階段分組，並按時間由新到舊排列。PostHog 也能搜尋和篩選事件。"
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami 提早顯示頁面計數，但我們等了其註冊漏斗約 91 秒。**PostHog 在 1.2 秒內重新開啟了同樣的漏斗。如果你經常檢查人們在註冊時在哪裡離開，這一點很重要。\n\nPostHog 重用了已儲存的結果。Umami 重新計算漏斗。我們以 78,750 次虛構頁面瀏覽計時自行託管版本。由於沒有帳號存取權，我們無法為 Amplitude 計時。"
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud 開啟趨勢與留存報表各約需 1.8 秒。Amplitude 各約需 3.3 秒。三步驟漏斗在 Amplitude 花了約 1.5 秒，在 PostHog Cloud 花了約 1.8 秒。"
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

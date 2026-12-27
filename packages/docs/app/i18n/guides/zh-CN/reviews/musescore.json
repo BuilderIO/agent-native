@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "MuseScore Studio 中重叠的 sempre 和 pp 记号"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes 记录了我们检查的 12 个月中有 8 个月发布了 Sibelius 更新，但无法排除其余 4 个月发布过小补丁，因此不评分。"
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "我们无法测试 Sibelius，因为试用版在我们的环境中无法激活。"

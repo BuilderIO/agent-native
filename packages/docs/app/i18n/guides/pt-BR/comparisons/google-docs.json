@@ -1052,14 +1052,6 @@
       "h": "f83d298e6751",
       "t": "Não avaliada"
     },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "de5a015624cc",
-      "t": "Confirmamos atualizações do Google Docs na web em sete meses. Os anúncios do Google não nos dizem quando cada rollout terminou."
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",
       "t": "Não encontramos uma maneira justa de cronometrar esses apps para compará-los. O Google Docs funciona com os servidores do Google, então nossos tempos também mediriam, em parte, a conexão com a internet."

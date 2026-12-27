@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 obtuvo una B y LibreOffice Calc 24.2.7 de Ubuntu obtuvo una A. Dejamos fuera las fórmulas y las tablas dinámicas porque el 22 de diciembre GenOffice no recalculó el libro de Excel y se negó a ordenarlo o a actualizar su tabla dinámica."
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "LibreOffice Calc con nuestro libro Margin después del cambio del tipo de cambio a 1,1: las fórmulas Total margin y Visible net se han recalculado"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "Calc después de que el tipo de cambio cambiara a 1,1, con los totales recalculados."
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "Imagen del recálculo en LibreOffice Calc: nuestro libro de pruebas en Calc, diciembre de 2026, recortado a la ventana de Calc desde una captura de pantalla más grande."
     }
   }
 }

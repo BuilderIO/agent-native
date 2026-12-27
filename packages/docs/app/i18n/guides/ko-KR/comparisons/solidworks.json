@@ -764,14 +764,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "2026년 11월까지 12개월 중 5개월에 날짜가 명시된 SOLIDWORKS 업데이트를 확인했습니다. 해당 월은 2월, 4월, 7월, 9월, 11월입니다. 나머지 7개월은 확인하지 못해 등급을 매기지 않았습니다."
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개된 기록 없음"
-    },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
       "t": "SOLIDWORKS는 Windows에서만 실행되므로 FreeCAD 및 SolidCraft와 같은 Mac에서 시간을 측정할 수 없습니다."

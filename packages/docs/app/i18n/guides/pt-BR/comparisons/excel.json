@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "LibreOffice Calc com nossa pasta de trabalho Margin após a mudança da taxa de câmbio para 1.1: as fórmulas Total margin e Visible net foram recalculadas"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "Calc após a mudança da taxa de câmbio para 1.1, com os totais recalculados."
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "Imagem do recálculo no LibreOffice Calc: nossa pasta de trabalho de teste no Calc, dezembro de 2026, recortada para a janela do Calc a partir de uma captura de tela maior."
     }
   }
 }

@@ -89,12 +89,12 @@
       "t": "**Behalten Sie Ihre Miro-Originale.** Wenn Sie ein Board weiterhin ändern müssen, lassen Sie es in Miro und beginnen Sie Ihre nächste Skizze in Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "In Excalidraw eingegebener Mermaid-Text wird zu einem Flussdiagramm für die Eventplanung. Das Feld Book the hall wird verschoben und in Reserve the hall umbenannt. Die Pfeile bleiben dabei verbunden."
+      "h": "c17b522a4a40",
+      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "In Excalidraw eingegebener Mermaid-Text wird zu einem Flussdiagramm für die Eventplanung. Das Feld Book the hall wird verschoben und in Reserve the hall umbenannt. Die Pfeile bleiben dabei verbunden."
+      "h": "c17b522a4a40",
+      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
     },
     "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "In Excalidraw eingegebener Mermaid-Text wird zum Flussdiagramm für die Planung einer Veranstaltung. Das Kästchen Book the hall wird verschoben und in Reserve the hall umbenannt. Die Pfeile bleiben daran befestigt."
+      "h": "c17b522a4a40",
+      "t": "In einem aus Mermaid erstellten Flussdiagramm bewegt sich das Feld Request access nach unten, und sein Pfeil No folgt ihm. Über Undo kehrt das Feld an seine ursprüngliche Position zurück."
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius：连音线指南"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes 记录了我们所查 12 个月中有 8 个月发布了 Sibelius 更新，但无法排除其余四个月发布过小型补丁的可能，因此不给评分。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "我们的试用环境无法激活 Sibelius，因此没能为它计时。"

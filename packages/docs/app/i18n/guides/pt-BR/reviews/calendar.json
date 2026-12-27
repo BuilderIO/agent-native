@@ -264,14 +264,6 @@
       "h": "f83d298e6751",
       "t": "Não avaliado"
     },
-    "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "Confirmamos atualizações do Google Calendar na web em sete meses. Os anúncios do Google não informam quando cada implantação foi concluída."
-    },
-    "gr:reviews/calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "Preparamos um teste com 5,000 eventos inventados para os dois apps, mas ele parou no Google Calendar antes de conseguirmos cronometrar a primeira tarefa. Portanto, ainda não temos tempos para comparar."

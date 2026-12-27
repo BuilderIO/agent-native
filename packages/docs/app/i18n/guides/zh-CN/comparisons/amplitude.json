@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude 只能通过登录后的在线账户使用，因此我们没有将它与 PostHog 进行速度对比。"
-    },
-    "gr:alternatives/amplitude:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "我们无法核实 Amplitude 的 10 条一手评价，因此无法为其评定用户反馈分数。"
@@ -657,16 +649,16 @@
       "t": "Umami 图片：虚构家具店的示例数据。"
     },
     "orig:amplitude:perf.summary": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami 更早显示了页面计数，但我们等它的注册漏斗等了约 91 秒。** PostHog 在 1.2 秒内重新打开了同一漏斗。如果你定期检查人们在注册期间在哪一步离开，这一点就很重要。\n\nPostHog 复用了一个保存的结果。Umami 重新计算了漏斗。我们对带有 78,750 次虚构页面浏览的自托管版本进行了计时。我们无法给 Amplitude 计时，因为我们没有账户访问权限。"
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
     },
     "orig:amplitude:perf.scope": {
-      "h": "13fb39e56416",
-      "t": "三轮的中位等待时间 · 2026 年 12 月 26 日"
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "orig:amplitude:perf.method": {
-      "h": "554c803572fc",
-      "t": "我们在一个离线的 Linux 服务器上运行了 PostHog build 91bf421c 和 Umami 3.5.1，该服务器有 16 个虚拟 CPU 核和 61 GiB 内存。我们使用了没有可见窗口的 Chromium 156。这些结果不测量云服务。\n\n我们打开了一张 90 天页面浏览表格，改了八次开始日期，并打开了一个三步注册漏斗。Umami 在表格和八次改动上更快。我们把八次等待加总，不计选择日期的时间。Umami 在屏幕上对漏斗计数取了整。我们在报告响应中核对了确切总数。\n\n在第一次测试中，一次日期改动在两款应用中都不到一秒。这样只剩下两项任务计入。我们为第二次测试选择了八次改动，并重新对三项任务计时。一位看不到时间的 AI 审阅者发现，我们的计时器在 Umami 的表格准备好后，还在等一个下载图标。我们重新检查了每份录像，并在报告完成时停止。\n\n我们还测量了每份报告的三次全新计算。PostHog 表格用了 218 ms，八个时间范围用了 2.31 秒，漏斗用了 296 ms。Umami 用了 426 ms、2.76 秒和 90.56 秒。我们点击了已打开的 PostHog 报告中的 Refresh，并在 Umami 中打开了一个新页面，所以只有 Umami 的时间包含加载页面的时间。这些单独检查不计入评级。"
+      "h": "a6872b8fcbf1",
+      "t": "我们在两个服务中都加载了相同的 16,060 条虚拟事件，涉及 4,200 名用户。我们在已预热且已登录的 Chrome 159 浏览器中（运行于 M4 Mac 上）点击了已保存报告的链接，并计时预期结果和图表出现的耗时。这些时间包含网络和服务器处理的时间。我们的连接速度测得下行 763 Mbps、上行 810 Mbps。时间波动很大。其中一份 PostHog 留存报告耗时 15 秒。我们保留了该结果，并采用三次运行的中间值。我们替换了之前一组数据，因为测试期间另一个应用被打开了。两组数据给出的字母评分相同。第一轮测试期间可能同时进行了一次约 576 KB 的本地文件传输，但那份慢报告出现在第三轮。"
     },
     "orig:amplitude:perf.limits": {
       "h": "9ea3338ecaf7",
@@ -677,18 +669,42 @@
       "t": "我们如何计时，以及每次运行的结果"
     },
     "cmp:amplitude:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "d42dcc712ce8",
+      "t": "我们在两个服务中都加载了相同的 16,060 条虚拟事件，涉及 4,200 名用户。我们在已预热且已登录的 Chrome 159 浏览器中（运行于 M4 Mac 上）点击了已保存报告的链接，并计时预期结果和图表出现的耗时。这些时间包含网络和服务器处理的时间。我们的连接速度测得下行 763 Mbps、上行 810 Mbps。时间波动很大。其中一份 PostHog 留存报告耗时 15 秒。我们保留了该结果，并采用三次运行的中间值。我们替换了之前一组数据，因为测试期间另一个应用被打开了。两组数据给出的字母评分相同。第一轮测试期间可能同时进行了一次约 576 KB 的本地文件传输，但那份慢报告出现在第三轮。任一服务都可能复用已保存的结果。只有 Amplitude 和 PostHog Cloud 参与了这项测试。我们另外在 Linux 上单独测试了自托管的 PostHog 和 Umami。"
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "4aef42267541",
+      "t": "此评分针对 PostHog Cloud 与 Amplitude 的对比。自托管测试使用的报告不同。"
+    },
+    "cmp:amplitude:trial.gn[Amplitude]": {
+      "h": "b79dafc5a539",
+      "t": "我们在已登录状态下打开已保存的报告。这些时间包含网络和服务器处理的时间。"
+    },
+    "cmp:amplitude:trial.gn[Umami]": {
+      "h": "273a6884dcd6",
+      "t": "我们在 Linux 上测试了 Umami 与自托管 PostHog 的对比，与云端测试分开进行。"
+    },
+    "cmp:amplitude:add[0].scope": {
       "h": "13fb39e56416",
       "t": "三轮的中位等待时间 · 2026 年 12 月 26 日"
     },
-    "cmp:amplitude:trial.summary": {
+    "cmp:amplitude:add[0].summary": {
       "h": "df4adbd0eccf",
       "t": "**Umami 更早显示了页面计数，但我们等它的注册漏斗等了约 91 秒。** PostHog 在 1.2 秒内重新打开了同一漏斗。如果你定期检查人们在注册期间在哪一步离开，这一点就很重要。\n\nPostHog 复用了一个保存的结果。Umami 重新计算了漏斗。我们对带有 78,750 次虚构页面浏览的自托管版本进行了计时。我们无法给 Amplitude 计时，因为我们没有账户访问权限。"
     },
-    "cmp:amplitude:trial.method": {
+    "cmp:amplitude:add[0].method": {
       "h": "554c803572fc",
       "t": "我们在一个离线的 Linux 服务器上运行了 PostHog build 91bf421c 和 Umami 3.5.1，该服务器有 16 个虚拟 CPU 核和 61 GiB 内存。我们使用了没有可见窗口的 Chromium 156。这些结果不测量云服务。\n\n我们打开了一张 90 天页面浏览表格，改了八次开始日期，并打开了一个三步注册漏斗。Umami 在表格和八次改动上更快。我们把八次等待加总，不计选择日期的时间。Umami 在屏幕上对漏斗计数取了整。我们在报告响应中核对了确切总数。\n\n在第一次测试中，一次日期改动在两款应用中都不到一秒。这样只剩下两项任务计入。我们为第二次测试选择了八次改动，并重新对三项任务计时。一位看不到时间的 AI 审阅者发现，我们的计时器在 Umami 的表格准备好后，还在等一个下载图标。我们重新检查了每份录像，并在报告完成时停止。\n\n我们还测量了每份报告的三次全新计算。PostHog 表格用了 218 ms，八个时间范围用了 2.31 秒，漏斗用了 296 ms。Umami 用了 426 ms、2.76 秒和 90.56 秒。我们点击了已打开的 PostHog 报告中的 Refresh，并在 Umami 中打开了一个新页面，所以只有 Umami 的时间包含加载页面的时间。这些单独检查不计入评级。"
     },
-    "cmp:amplitude:trial.gn[PostHog]": {
+    "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "我们对自托管 PostHog 进行了计时。Store 连接到 PostHog Cloud。"
     }

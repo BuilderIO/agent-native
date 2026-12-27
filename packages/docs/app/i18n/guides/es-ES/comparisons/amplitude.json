@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/amplitude:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude solo funciona con una cuenta en línea con sesión iniciada, así que no la hemos cronometrado frente a PostHog."
-    },
-    "gr:alternatives/amplitude:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "gr:alternatives/amplitude:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "No pudimos verificar las 10 opiniones de primera mano sobre Amplitude necesarias para puntuar las opiniones de los usuarios."
@@ -657,16 +649,16 @@
       "t": "Imágenes de Umami: datos de ejemplo de una tienda de muebles ficticia."
     },
     "orig:amplitude:perf.summary": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami mostró los recuentos de páginas antes, pero esperamos unos 91 segundos su embudo de registro.** PostHog volvió a abrir el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde abandona la gente durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autoalojadas con 78,750 páginas vistas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
     },
     "orig:amplitude:perf.scope": {
-      "h": "13fb39e56416",
-      "t": "Espera mediana en tres rondas · 26 de diciembre de 2026"
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "orig:amplitude:perf.method": {
-      "h": "554c803572fc",
-      "t": "Ejecutamos PostHog compilación 91bf421c y Umami 3.5.1 en un servidor Linux sin conexión con 16 núcleos de CPU virtual y 61 GiB de memoria. Usamos Chromium 156 sin ventana visible. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos la fecha de inicio ocho veces y abrimos un embudo de registro de tres pasos. Umami fue más rápida en la tabla y en los ocho cambios. Sumamos las ocho esperas, excluyendo el tiempo empleado en elegir fechas. Umami redondeó sus recuentos del embudo en pantalla. Comprobamos los totales exactos en la respuesta del informe.\n\nEn la primera prueba, un cambio de fecha tardó menos de un segundo en ambas apps. Eso dejó solo dos tareas contables. Elegimos ocho cambios para la segunda prueba y cronometramos de nuevo las tres tareas. Un revisor de IA que no podía ver los tiempos detectó que nuestro temporizador esperaba un icono de descarga después de que la tabla de Umami estuviera lista. Revisamos cada grabación de nuevo y nos detuvimos en el informe terminado.\n\nTambién medimos tres cálculos nuevos para cada informe. PostHog tardó 218 ms en la tabla, 2.31 segundos en los ocho rangos y 296 ms en el embudo. Umami tardó 426 ms, 2.76 segundos y 90.56 segundos. Hicimos clic en Refresh en un informe abierto de PostHog y abrimos una página nueva en Umami, así que solo los tiempos de Umami incluyen cargar la página. Estas comprobaciones separadas no cuentan para las notas."
+      "h": "a6872b8fcbf1",
+      "t": "Cargamos los mismos 16.060 eventos inventados para 4.200 usuarios en ambos servicios. En un navegador Chrome 159 en un Mac M4 ya abierto y con la sesión iniciada, hicimos clic en un enlace a un informe guardado y medimos cuánto tardaban en aparecer los resultados y el gráfico esperados. Los tiempos incluyen la red y el trabajo del servidor. Nuestra conexión midió 763 Mbps de bajada y 810 Mbps de subida. Los tiempos variaron mucho. Un informe de retención de PostHog tardó 15 segundos. Lo mantuvimos y usamos el tiempo intermedio de las tres ejecuciones. Reemplazamos una serie anterior porque otra aplicación se abrió durante esa serie. Ambas dieron las mismas letras. Una transferencia local de un archivo de unos 576 KB pudo solaparse con la primera ronda, pero el informe lento estaba en la tercera."
     },
     "orig:amplitude:perf.limits": {
       "h": "9ea3338ecaf7",
@@ -677,18 +669,42 @@
       "t": "Cómo lo cronometramos, y cada ejecución"
     },
     "cmp:amplitude:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "d42dcc712ce8",
+      "t": "Cargamos los mismos 16.060 eventos inventados para 4.200 usuarios en ambos servicios. En un navegador Chrome 159 en un Mac M4 ya abierto y con la sesión iniciada, hicimos clic en un enlace a un informe guardado y medimos cuánto tardaban en aparecer los resultados y el gráfico esperados. Los tiempos incluyen la red y el trabajo del servidor. Nuestra conexión midió 763 Mbps de bajada y 810 Mbps de subida. Los tiempos variaron mucho. Un informe de retención de PostHog tardó 15 segundos. Lo mantuvimos y usamos el tiempo intermedio de las tres ejecuciones. Reemplazamos una serie anterior porque otra aplicación se abrió durante esa serie. Ambas dieron las mismas letras. Una transferencia local de un archivo de unos 576 KB pudo solaparse con la primera ronda, pero el informe lento estaba en la tercera. Cualquiera de los servicios puede reutilizar resultados guardados. Solo Amplitude y PostHog Cloud hicieron esta prueba. Medimos PostHog autohospedado y Umami por separado en Linux."
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "4aef42267541",
+      "t": "Esta nota es para PostHog Cloud frente a Amplitude. La prueba autohospedada usó informes distintos."
+    },
+    "cmp:amplitude:trial.gn[Amplitude]": {
+      "h": "b79dafc5a539",
+      "t": "Abrimos informes guardados con la sesión iniciada. Los tiempos incluyen la red y el trabajo del servidor."
+    },
+    "cmp:amplitude:trial.gn[Umami]": {
+      "h": "273a6884dcd6",
+      "t": "Medimos Umami frente a PostHog autohospedado en Linux, por separado de la prueba en la nube."
+    },
+    "cmp:amplitude:add[0].scope": {
       "h": "13fb39e56416",
       "t": "Espera mediana en tres rondas · 26 de diciembre de 2026"
     },
-    "cmp:amplitude:trial.summary": {
+    "cmp:amplitude:add[0].summary": {
       "h": "df4adbd0eccf",
       "t": "**Umami mostró los recuentos de páginas antes, pero esperamos unos 91 segundos su embudo de registro.** PostHog volvió a abrir el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde abandona la gente durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autoalojadas con 78,750 páginas vistas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
     },
-    "cmp:amplitude:trial.method": {
+    "cmp:amplitude:add[0].method": {
       "h": "554c803572fc",
       "t": "Ejecutamos PostHog compilación 91bf421c y Umami 3.5.1 en un servidor Linux sin conexión con 16 núcleos de CPU virtual y 61 GiB de memoria. Usamos Chromium 156 sin ventana visible. Estos resultados no miden los servicios en la nube.\n\nAbrimos una tabla de páginas vistas de 90 días, cambiamos la fecha de inicio ocho veces y abrimos un embudo de registro de tres pasos. Umami fue más rápida en la tabla y en los ocho cambios. Sumamos las ocho esperas, excluyendo el tiempo empleado en elegir fechas. Umami redondeó sus recuentos del embudo en pantalla. Comprobamos los totales exactos en la respuesta del informe.\n\nEn la primera prueba, un cambio de fecha tardó menos de un segundo en ambas apps. Eso dejó solo dos tareas contables. Elegimos ocho cambios para la segunda prueba y cronometramos de nuevo las tres tareas. Un revisor de IA que no podía ver los tiempos detectó que nuestro temporizador esperaba un icono de descarga después de que la tabla de Umami estuviera lista. Revisamos cada grabación de nuevo y nos detuvimos en el informe terminado.\n\nTambién medimos tres cálculos nuevos para cada informe. PostHog tardó 218 ms en la tabla, 2.31 segundos en los ocho rangos y 296 ms en el embudo. Umami tardó 426 ms, 2.76 segundos y 90.56 segundos. Hicimos clic en Refresh en un informe abierto de PostHog y abrimos una página nueva en Umami, así que solo los tiempos de Umami incluyen cargar la página. Estas comprobaciones separadas no cuentan para las notas."
     },
-    "cmp:amplitude:trial.gn[PostHog]": {
+    "cmp:amplitude:add[0].gn[PostHog]": {
       "h": "ddd5eb50fc5a",
       "t": "Cronometramos PostHog autoalojado. La Store se conecta a PostHog Cloud."
     }
