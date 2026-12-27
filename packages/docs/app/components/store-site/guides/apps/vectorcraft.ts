@@ -223,7 +223,7 @@ export const vectorcraft: AppGuide = {
     {
       kind: "story",
       id: "print-and-type",
-      heading: "How does it handle typography, print files and automation?",
+      heading: "Can I prepare a design for print?",
       blocks: [
         {
           text: [

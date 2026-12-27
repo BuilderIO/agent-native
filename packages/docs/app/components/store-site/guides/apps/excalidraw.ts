@@ -99,17 +99,17 @@ export const excalidraw: AppGuide = {
       blocks: [
         {
           text: [
-            "**Excalidraw is easier for a quick sketch with guests.** They can join by link and draw without an account.",
+            "**Guests can join by link and draw without an account.** Excalidraw says it encrypts shared sessions end to end.",
           ],
         },
         {
           text: [
-            "We haven’t checked whether guests can return later to edit the same drawing. Miro lists visitor editing from Starter up, and its paid workshop tools save you from keeping time and counting votes by hand.",
+            "Miro offers visitor editing from Starter up. Its paid workshop tools let you run a timer and collect votes.",
           ],
         },
         {
           text: [
-            "Excalidraw says shared sessions are encrypted end to end. We haven’t tried a shared session ourselves.",
+            "We haven’t tried a live session or checked whether guests can return later to keep editing.",
           ],
         },
         {

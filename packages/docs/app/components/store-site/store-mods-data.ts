@@ -10,6 +10,7 @@ import {
   withdrawnMods,
 } from "./store-content";
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
+import { squooshBatch, squooshLimit, verticalTabs } from "./workflow-clips";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -258,16 +259,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "In TextureCraft, Check seams lists four places where a brick texture doesn’t match at its top and bottom edges and circles them on the flat view. With the Normal map chosen, it reports a clean wrap. Then the window closes.",
     },
   },
-  "squoosh-batch-compression": {
-    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=56e3c84188",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/squoosh-batch-compression-result.webp?v=6313cb90b4",
-      alt: "Squoosh landing page, three photos dropped in, batch sheet compressing them from 2.06 MB to 558 kB and holding on the results, then closing back to the landing page.",
-    },
-  },
+  "squoosh-batch-compression": squooshBatch,
   "squoosh-crop-freely": {
     src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
     width: 1280,
@@ -278,15 +270,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
     },
   },
-  "squoosh-limit-size": {
-    src: "/store-preview/mods/squoosh-limit-size.mp4?v=e5f7097063",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=9ae4292812",
-      alt: "In Squoosh, a photo of an old bus in the desert with a 200 KB limit drops to quality 10 and 193 kB, then returns to its earlier settings.",
-    },
-  },
+  "squoosh-limit-size": squooshLimit,
   "vectorcraft-flag-fractional-edges": {
     src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
     width: 1280,
@@ -506,16 +490,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up TypeScript file open in VS Code (OSS). Selecting lines 24 to 27 and pressing Ctrl+K opens a question box labeled @welcome.ts:24-27 above the highlighted function, then Escape closes it.",
     },
   },
-  "code-server-vertical-tabs": {
-    src: "/store-preview/mods/code-server-vertical-tabs.mp4?v=1a3735ecd8",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/code-server-vertical-tabs-result.webp?v=be5a12baf1",
-      alt: "Five made-up TypeScript files open in VS Code (OSS). Typing .test in the Tabs sidebar narrows the list to cart.test.ts and tax.test.ts. With the filter cleared, clicking cart.test.ts opens that file, then the file explorer comes back.",
-    },
-  },
+  "code-server-vertical-tabs": verticalTabs,
   "mailcraft-split-inbox": {
     src: "/store-preview/mods/mailcraft-split-inbox.mp4?v=a263fa8d75",
     width: 1280,

@@ -235,7 +235,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.",
+            "You choose part of a web address and the space where matching links should open.",
           ],
         },
         {
