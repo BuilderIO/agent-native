@@ -255,7 +255,7 @@ export const outlookAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "We haven’t tried MailCraft’s desktop .pst import. The Agent-Native version opens a sample inbox; importing your own .pst needs the desktop app.",
+        "We haven’t tried MailCraft’s desktop .pst import. The browser edition opens a sample inbox; importing your own .pst needs the desktop app.",
     },
     body: "**Mail on a server moves itself.** When you connect a Microsoft 365 or Gmail account, that mail comes down on its own, so a .pst file only matters for mail stored on your computer.",
     evidence: {
