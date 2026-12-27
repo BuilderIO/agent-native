@@ -533,11 +533,13 @@ it("shows only the app gallery without a second column when hideOriginalGallery 
     request: new Request(siteUrl + found.path),
   });
   assert("score" in report);
+  const { questions, ...props } = report;
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter initialEntries={[found.path]}>
         <StoreReview
-          {...report}
+          {...props}
+          {...(questions && { questions })}
           review={{ ...report.review, hideOriginalGallery: true }}
         />
       </MemoryRouter>
