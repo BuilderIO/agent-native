@@ -652,14 +652,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a page in the notebook tree or a paragraph on the page and choose Show backlinks.",
   },
   "notecraft-find-broken-links": {
-    intro:
-      "**Find links to missing notebook pages** before you share your notes.",
+    intro: "Before sharing your notes, **find local links that won’t open**.",
     points: [
-      "You can check one page or section, a notebook or all open notebooks and jump to a link that needs repair.",
-      "The scan doesn’t create pages or check external websites.",
+      "NoteCraft flags missing targets and links that point outside your notebooks. It skips web links.",
+      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages.",
     ],
     howTo:
-      "Open notebook search, choose the area to check and select Find broken links.",
+      "Open notebook search, choose how much to check, from one page to all open notebooks, and select Find broken links.",
   },
   "opendesign-comments": {
     intro:
