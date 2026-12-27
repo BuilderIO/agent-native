@@ -269,26 +269,22 @@
       "t": "WordCraft에서 철도 일정표의 도착 열 너비 넓히기"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
+      "h": "1dc1f8524447",
+      "t": "표 문제에 관한 공개 보고서는 다음을 포함합니다 "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": ". 표 관련 문제는 공개된 보고서에 나와 있습니다: "
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "표 스타일"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
       "t": " 및 "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
       "t": "열 너비"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },

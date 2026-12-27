@@ -137,8 +137,8 @@
       "t": "Wir haben die Funktionen von EffectCraft anhand der Dokumentation und des Quellcodes geprüft. Die H.264-Exporte haben wir in der Web-Edition (0.26.0) auf M4 Mac minis ausprobiert: einmal von Hand unter macOS 26.6.2 und zweimal per Skript unter 27.0.1."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Mit dem Kommandozeilenprogramm für Mac, Version 0.27.0, haben wir einen transparenten ProRes-4444-Titel exportiert und ihn mit FFmpeg über einem anderen Clip geprüft. Beim Rendern eines einminütigen Films in 1080p über die CPU benötigte das Programm in der Spitze etwa 8 GB Speicher. GPU-Rendering in der Desktop-App haben wir nicht gemessen."
+      "h": "0ba78dbd829a",
+      "t": "Wir haben einen dreisekündigen ProRes 4444-Titel mit dem Mac-Befehlszeilentool der Version 0.27.0 exportiert. Wir haben ein Frame über einem Video in FFmpeg geprüft. Der Hintergrund schien durch den halbtransparenten Balken hindurch und blieb in klaren Bereichen unverändert. Das Rendern eines einminütigen 1080p-Films auf der CPU mit diesem Tool verbrauchte in der Spitze etwa 8 GB Arbeitsspeicher. GPU-Rendering in der Desktop-App haben wir nicht gemessen."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -325,8 +325,8 @@
       "t": "**Um den Titel in einem anderen Videoschnittprogramm einzufügen, speichern Sie ihn als ProRes 4444.** Dabei bleibt der Hintergrund durchsichtig."
     },
     "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Das hat beim Export über die Befehlszeile funktioniert. In der Version, die Sie mit Get installieren, haben wir es nicht ausprobiert."
+      "h": "ab5ba9efe2f5",
+      "t": "Das darunterliegende Video schien in unserem Titel durch einen transluzenten Balken hindurch. Wir haben von der Befehlszeile exportiert und die Clips in FFmpeg kombiniert. In der Edition, die Sie mit „Get“ installieren, haben wir dies nicht ausprobiert."
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",

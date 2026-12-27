@@ -465,8 +465,8 @@
       "t": "Midjourney-Bilder: erstellt mit einer älteren Version."
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "ComfyUI-Bilder: ein echtes Foto in der Größe verändert und ein gespeichertes Bild erneut geöffnet, kein KI-Modell verwendet."
+      "h": "55d0a544d4c3",
+      "t": "ComfyUI-Bilder: ein echtes Foto in geänderter Größe und ein gespeichertes Bild, das ohne KI-Modell erneut geöffnet wurde, plus ein Wüstenbus, der lokal mit SD 1.5 Inpainting neu bemalt wurde."
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",

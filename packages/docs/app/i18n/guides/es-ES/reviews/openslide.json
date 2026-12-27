@@ -45,8 +45,8 @@
       "t": "**Elija la versión de Agent-Native** para empezar con una presentación de ejemplo y hacer cambios usted mismo. **Elija la versión de terminal** para que Claude Code o Codex redacte una primera versión.\n\nSiga usando PowerPoint si la mayoría de sus trabajos parten de un archivo PPTX. Open Slide puede exportar texto editable, pero los usuarios comentan que se pierden las animaciones y que las tablas son difíciles de editar."
     },
     "rev:openslide:feedback": {
-      "h": "16c5757702c5",
-      "t": "Las notas de Open Slide abarcan funciones, compatibilidad y desarrollo. La nota de funciones concede crédito parcial a las tareas con limitaciones o que necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión de Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. Probamos a importar un archivo de PowerPoint en la versión de Agent-Native. También fijamos un comentario en nuestra propia diapositiva de ejemplo en una compilación local de la versión de Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos las demás funciones con la documentación de los creadores y el código de Open Slide. No pedimos a un agente que escribiera diapositivas, así que lo que contamos al respecto procede de la documentación de Open Slide y de sus usuarios. Para Desarrollo, contamos cuántos de los últimos 12 meses completos tuvieron una versión fechada, empezando por el primer mes completo después del lanzamiento en el caso de las aplicaciones más recientes. Las citas proceden de la lista pública de incidencias de Open Slide, donde la gente acude cuando algo falla, y no afectan a las notas."
+      "h": "dc19383ff66c",
+      "t": "Las notas de Open Slide cubren funciones, compatibilidad y desarrollo. La nota de funciones da crédito parcial por tareas que tienen límites o necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Probamos importar un archivo de PowerPoint en la versión Agent-Native. También fijamos un comentario a nuestra propia diapositiva de muestra en una compilación local de la versión Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos el resto de funciones con la documentación de los creadores y el código de Open Slide. Claude Code siguió la guía de escritura de diapositivas instalada por Open Slide 2.6.0 con CLI 2.0.1. Inspeccionamos el archivo de PowerPoint exportado por separado de la prueba de tres diapositivas. No utilizamos el panel de agente integrado. Para Desarrollo, contamos cuántos de los últimos 12 meses completos tuvieron una versión con fecha, empezando por el primer mes completo tras el lanzamiento en el caso de las aplicaciones más recientes. Las citas proceden de la lista pública de incidencias de Open Slide, a donde va la gente cuando algo se rompe, y no afectan a ninguna nota."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -153,8 +153,8 @@
       "t": "¿Cuánto diseño puedo dejar en manos de la IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "8ef7a276de4a",
-      "t": "**Un agente puede redactar diapositivas y revisar el diseño a partir de una solicitud en lenguaje sencillo.** Con Claude Code o Codex con sesión iniciada desde la terminal, puedes pedir una portada más cálida, como se muestra aquí.\n\nNo hemos probado a generar diapositivas así. Un agente que no puede abrir un navegador no puede inspeccionar el diseño para comprobar el ajuste."
+      "h": "b02e44dc3ee4",
+      "t": "**Claude Code escribió seis diapositivas que se abrieron todas en Open Slide.** El primer borrador ocultaba las viñetas y los números de lista, así que revisamos los estilos una vez para hacerlos aparecer de nuevo.\n\nEl archivo de PowerPoint conservó texto editable y notas del orador en las seis diapositivas. El gráfico se convirtió en una imagen, y la tabla se dividió en cuadros separados.\n\nUsamos la guía de escritura de Open Slide en el terminal. La imagen muestra el panel de agente integrado en una versión anterior, que no probamos."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",

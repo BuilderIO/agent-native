@@ -113,8 +113,8 @@
       "t": "हमने Midjourney का प्लान नहीं खरीदा और यह नहीं जाँचा कि दोनों में से कोई ऐप प्रॉम्प्ट या संदर्भ तस्वीर का कितनी बारीकी से पालन करता है।"
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "ComfyUI की तस्वीरें: कोई AI मॉडल इस्तेमाल नहीं किया गया।"
+      "h": "227230db2e38",
+      "t": "ComfyUI तस्वीरें: butterfly वाले चरण बिना किसी AI model के एक असली photo को resize करते हैं, और desert bus को ComfyUI में SD 1.5 inpainting से स्थानीय रूप से फिर से रंगा गया था।"
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -368,10 +368,6 @@
       "h": "5c7d183062a4",
       "t": "उत्पाद फ़ोटो की सूची का आकार बदलना सरल है। क्रॉपिंग में अधिक सावधानी की आवश्यकता है। वही वर्गाकार क्रॉप जो जूते की जोड़ी को फ्रेम करता है, हैंडबैग के हैंडल काट सकता है।"
     },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "उपयोगकर्ता कॉमिक में एक जैसा लुक बनाए रखने के लिए LoRAs नाम की स्टाइल फ़ाइलें भी लोड करते हैं, या पुरानी फ़िल्म फ़ोटो को Photoshop या Lightroom में पूरा करने से पहले सुधारते हैं। हमने खुद इनपेंटिंग या रेफ़रेंस कंट्रोल नहीं आज़माया है।"
-    },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "तस्वीरों या वीडियो के लिए किस हार्डवेयर की ज़रूरत है?"
@@ -515,6 +511,30 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "आप वर्कफ़्लो को साझा करने या बदलावों पर नज़र रखने के लिए JSON के रूप में भी एक्सपोर्ट कर सकते हैं।"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "संपादन से पहले, साफ़ आकाश के नीचे पहाड़ के सामने खड़ी एक जंग लगी bus की मूल desert photo"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "वही desert photo, ComfyUI inpainting के बाद, जिसमें केवल masked bus को एक साबुत जंग-लाल bus के रूप में फिर से रंगा गया, आकाश, पहाड़ और desert अपरिवर्तित रहे"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "लाइव ComfyUI canvas जिसमें masked bus inpainting workflow के सभी आठ wired boxes दिख रहे हैं, photo और checkpoint लोड करने से लेकर sampler तक और save किए गए परिणाम के preview तक"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "8213fcd814eb",
+      "t": "उपयोगकर्ता LoRAs नामक style फ़ाइलें भी लोड करते हैं ताकि किसी comic में एक सुसंगत रूप बनाए रखा जा सके, या Photoshop या Lightroom में समाप्त करने से पहले पुरानी film photos को बहाल किया जा सके। हमने desert photo में एक bus पर रंग करके और ComfyUI में SD 1.5 inpainting चलाकर स्थानीय रूप से inpainting का परीक्षण किया, जिसने masked bus को एक साबुत जंग-लाल bus के रूप में फिर से रंगा जबकि आकाश, पहाड़ और desert अपरिवर्तित रहे। हमने स्वयं reference control का परीक्षण नहीं किया है।"
     }
   }
 }

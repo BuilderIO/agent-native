@@ -85,8 +85,8 @@
       "t": "A primeira página da Grosse Fuge de Beethoven para quarteto de cordas aberta no MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**O MuseScore Studio acompanha você enquanto você edita.** Abrir e transpor uma partitura longa parecem quase instantâneos.\n\nNo gráfico abaixo, o LilyPond (um gravador gratuito baseado em texto) recalcula cada página depois de cada mudança, causando uma pausa perceptível em uma partitura longa. Peças mais curtas podem parecer mais rápidas, embora não tenhamos cronometrado uma, e não cronometramos o Sibelius."
+      "h": "371d700d91c6",
+      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux. Em um teste separado em um Mac, transpor 1,920 compassos levou 25.92 segundos. A tabela usa o resultado do Linux para o MuseScore Studio."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem relação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**O MuseScore Studio acompanha você enquanto edita.** Ele abriu uma partitura longa em cerca de um segundo e mudou o tom da peça inteira em cerca de um terço de segundo.\n\nO LilyPond recalcula todas as páginas depois de cada alteração. Com a mesma partitura, o novo tom levou mais de dez segundos para aparecer. Então, espere uma pausa sempre que quiser conferir uma correção.\n\nPeças mais curtas podem ser processadas mais rápido, mas não cronometramos nenhuma. Também não cronometramos o Sibelius."
+      "h": "d5e2dc977e14",
+      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. Medimos o Sibelius First separadamente em um Mac com uma partitura muito mais longa."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -415,14 +415,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "t": "Marcações de sempre e pp sobrepostas no MuseScore Studio"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "Não conseguimos cronometrar o Sibelius porque a versão de avaliação não foi ativada na nossa configuração."
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",

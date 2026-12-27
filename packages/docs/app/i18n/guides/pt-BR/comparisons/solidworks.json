@@ -125,8 +125,8 @@
       "t": "**Redimensione uma peça a partir do esboço.** O SolidCraft explica como a alteração de uma dimensão atualiza os recursos que dependem dela."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**Use seu próprio fatiador.** O SolidCraft oferece suporte à exportação em STL e 3MF, mas não testamos essas exportações."
+      "h": "eeba4f555365",
+      "t": "**Use seu próprio slicer.** A ferramenta de linha de comando do SolidCraft para Mac exportou uma placa de dois furos como STL, com as dimensões corretas. O SolidCraft também lista exportação 3MF. Não tentamos o 3MF nem imprimimos a peça."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

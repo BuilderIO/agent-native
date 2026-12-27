@@ -189,12 +189,12 @@
       "t": "هل يمكنك الرجوع إلى إصدار سابق؟"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**نعم. يمكنك حفظ الإصدارات داخل مشروع**، لذا فإن تجربة فكرة جديدة لا تعني فقدان القديمة أو الاحتفاظ بمجلد مليء بالنسخ. تسرد صفحة Versions تغييرات المشروع على اليسار، مسارًا بمسار، مع شجرة مراجعات على اليمين تبدأ من Project start.\n\nظل لحن تم تحريره محفوظًا بعد الإغلاق وإعادة الفتح."
+      "h": "1c0f74da0798",
+      "t": "**يحفظ Helio الإصدارات داخل المشروع ويتفرع من أي نقطة سابقة.** إن تجربة فكرة جديدة لا تعني فقدان القديمة أو الاحتفاظ بمجلد مليء بالنسخ.\n\nفي شجرة Revision على اليمين، ينقسم Base arrangement إلى Alternate ending و Strings variation. وبقيت لحن محرر محفوظًا عبر الإنهاء وإعادة الفتح."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "صفحة Versions في Helio مع قائمة Project changes على اليسار وRevision tree على اليمين يعرض Project start"
+      "h": "b7e2eec9ac38",
+      "t": "صفحة Versions في Helio مع جزء تغييرات Project فارغ على اليسار وشجرة Revision على اليمين حيث يتفرع Base arrangement إلى Alternate ending و Strings variation فوق Project start"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

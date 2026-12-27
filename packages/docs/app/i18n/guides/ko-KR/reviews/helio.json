@@ -189,12 +189,12 @@
       "t": "이전 버전으로 돌아갈 수 있나요?"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**네. 프로젝트 안에서 버전을 저장할 수 있습니다**. 그래서 새 아이디어를 시도해도 이전 버전을 잃거나 사본이 가득한 폴더를 보관할 필요가 없습니다. Versions 페이지는 왼쪽에 프로젝트 변경 내용을 트랙별로 나열하고, 오른쪽에는 Project start에서 시작하는 수정 트리가 있습니다.\n\n편집한 멜로디는 종료 후 다시 열어도 저장된 상태로 남았습니다."
+      "h": "1c0f74da0798",
+      "t": "**Helio는 버전을 프로젝트 안에 저장하고 이전 어느 지점에서도 분기할 수 있습니다.** 새 아이디어를 시도해도 옛 아이디어를 잃거나 사본으로 가득 찬 폴더를 유지할 필요가 없습니다.\n\n오른쪽 Revision tree에서 Base arrangement가 Alternate ending와 Strings variation으로 갈라집니다. 편집한 멜로디는 종료 후 다시 열어도 저장된 상태로 남아 있었습니다."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "왼쪽에 Project changes 목록이 있고 오른쪽에 Project start를 보여 주는 Revision tree가 있는 Helio의 Versions 페이지"
+      "h": "b7e2eec9ac38",
+      "t": "왼쪽에 빈 Project changes 창이 있고 오른쪽에 Base arrangement에서 Alternate ending과 Strings variation으로 분기하며 Project start 위에 있는 Revision tree가 있는 Helio의 Versions 페이지"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

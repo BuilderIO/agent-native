@@ -329,8 +329,8 @@
       "t": "पेड Ultimate एडिशन। Sibelius, Avid का ट्रेडमार्क है। Avid का इस गाइड से कोई संबंध नहीं है।"
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio आपके एडिट करते समय आपके साथ चलता है।** लंबा score खोलना और transposing दोनों लगभग तुरंत लगते हैं।\n\nLilyPond हर बदलाव के बाद हर पेज फिर से गिनता है, इसलिए लंबे score पर एडिट जाँचते समय हर बार काफ़ी देर की उम्मीद रखें। छोटी रचनाएँ तेज़ लग सकती हैं, हालाँकि हमने किसी एक का समय नहीं मापा, और हमने Sibelius का समय नहीं मापा।"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया, जबकि Frescobaldi में 13.47 seconds लगे। हमने Sibelius First को अलग से Mac पर, बहुत लंबे score के साथ समय मापा।"
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -465,8 +465,8 @@
       "t": "**वे अधिक चिकनी नोट एंट्री मिस करते हैं।**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio आपके एडिट करते समय आपके साथ चलता है।** लंबा score खोलना और transposing दोनों लगभग तुरंत लगते हैं।\n\nLilyPond हर बदलाव के बाद हर पेज फिर से गिनता है, इसलिए लंबे score पर एडिट जाँचते समय हर बार काफ़ी देर की उम्मीद रखें। छोटी रचनाएँ तेज़ लग सकती हैं, हालाँकि हमने किसी एक का समय नहीं मापा, और हमने Sibelius का समय नहीं मापा।"
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio ने Linux पर 240 bars को 0.33 seconds में transpose किया, जबकि Frescobaldi में 13.47 seconds लगे। हमने Sibelius First को अलग से Mac पर, बहुत लंबे score के साथ समय मापा।"
     },
     "cmp:sibelius:trial.method": {
       "h": "ea528d36eca6",
@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: स्लर मार्गदर्शिका"
     },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "हम Sibelius का समय नहीं माप सके, क्योंकि हमारे सेटअप में ट्रायल सक्रिय नहीं हुआ।"
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परखा नहीं गया"
-    },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
       "t": "**तीनों में मुख्य नोटेशन, लिंक किए गए पार्ट्स और PDF एक्सपोर्ट की सुविधा है**, लेकिन Sibelius में PDF, ऑडियो, MIDI और MusicXML एक्सपोर्ट के लिए पेड एडिशन चाहिए।\n\nMuseScore Studio और LilyPond में मुफ़्त में आठ स्टेव की सीमा नहीं है, लेकिन इनमें से कोई भी Sibelius की मूल फ़ाइल सीधे नहीं खोल सकता।"
@@ -635,6 +627,26 @@
     "alt:sibelius:app:musescore.rev.clip.alt": {
       "h": "f5674e63a97a",
       "t": "MuseScore Studio में G में चार-स्टाफ़ String Quartet स्कोर। नीला प्लेहेड बारों पर आगे बढ़ता है, फिर शुरुआत पर लौट आता है।"
+    },
+    "cmp:sibelius:trial.gn[Sibelius First]": {
+      "h": "864defdae758",
+      "t": "हमने Mac पर मुफ़्त Sibelius First का समय मापा। MuseScore Studio को अलग Linux test से मिला उसका grade ही बरकरार है।"
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "27 दिसंबर, 2026 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "Mac पर 1,920-bar score को edit करना"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "61b748941340",
+      "t": "MuseScore Studio ने score को 1.94 seconds में खोला, जबकि Sibelius First ने 10.01 seconds लिए। Sibelius First ने इसे 2.52 seconds में transpose किया, जबकि MuseScore Studio को 25.92 seconds लगे। इस test में Sibelius First को C और MuseScore Studio को D मिला।"
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "21a437174394",
+      "t": "हमने एक ही M4 Mac पर मुफ़्त Sibelius First 26.11 और MuseScore Studio 4.7.8 का परीक्षण किया, यह क्रम बदल-बदलकर कि पहले कौन चलेगा। हमने हर काम का समय आख़िरी दिखने वाले बदलाव तक मापा और तैयार score की जाँच की। हमारे चार-staff MusicXML score में 1,920 bars और 61,440 notes थे, जो ज़्यादातर scores से कहीं लंबे हैं। छोटे टुकड़ों पर अंतर आमतौर पर कम होगा। हमने Sibelius के पूर्ण संस्करण का समय नहीं मापा। व्यवहार में MuseScore ने notes को 2.2 seconds में paste कर दिया। हमने जब रोका तब भी Sibelius First 5.5 minutes के बाद काम करता रहा। हमने paste की जगह हर note में staccato जोड़ना रखा। किसी भी grade में paste शामिल नहीं है, जिससे Sibelius First को मदद मिलती है।"
     }
   }
 }

@@ -113,8 +113,8 @@
       "t": "我们没有购买 Midjourney 套餐，也没有测试两款应用遵循提示词或参考图片的准确程度。"
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "ComfyUI 图片：未使用 AI 模型。"
+      "h": "227230db2e38",
+      "t": "ComfyUI 图片: 蝴蝶步骤是在没有 AI 模型的情况下缩放一张真实照片, 沙漠公共汽车则是在 ComfyUI 中用 SD 1.5 局部重绘在本地重绘的。"
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -368,10 +368,6 @@
       "h": "5c7d183062a4",
       "t": "批量调整产品照片的尺寸并不难。裁剪则需要更仔细。同样是方形裁剪，框住一双鞋的构图，可能会把手提包的提手剪掉。"
     },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "用户还会加载称为 LoRA 的风格文件，让漫画中的画风保持一致；也有人先修复老胶片照片，再用 Photoshop 或 Lightroom 完成处理。我们还没有亲自测试局部重绘或参考控制。"
-    },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "生成图片或视频需要什么硬件？"
@@ -515,6 +511,30 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "您也可以将工作流导出为 JSON，以便于分享或跟踪变更。"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "编辑前的原始沙漠照片: 一辆生锈的公共汽车位于清晰天空下的山前"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "同一张沙漠照片在 ComfyUI 局部重绘后: 仅把遮罩的公共汽车重绘为一辆完整的铁锈红公共汽车, 天空、山脉和沙漠保持不变"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "实时 ComfyUI 画布, 显示遮罩公共汽车局部重绘工作流的全部八个连线框, 从加载照片和检查点, 经过采样器, 到保存的结果预览"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "8213fcd814eb",
+      "t": "用户还会加载名为 LoRA 的样式文件, 以便在一部漫画中保持一致的外观, 或在用 Photoshop 或 Lightroom 完成处理之前修复老胶片照片。我们在本地测试了局部重绘: 涂抹掉一张沙漠照片中的公共汽车, 然后在 ComfyUI 中运行 SD 1.5 局部重绘, 由它把遮罩的公共汽车重绘为一辆完整的铁锈红公共汽车, 而天空、山脉和沙漠保持不变。我们还没有亲自测试参考控制。"
     }
   }
 }

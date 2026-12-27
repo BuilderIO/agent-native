@@ -85,8 +85,8 @@
       "t": "Die erste Seite von Beethovens Großer Fuge für Streichquartett in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio hält mit Ihnen Schritt, während Sie bearbeiten.** Das Öffnen und Transponieren einer langen Partitur fühlt sich beide nahezu sofort an.\n\nIm Diagramm unten berechnet LilyPond (ein kostenloser textbasierter Notensatz) nach jeder Änderung jede Seite neu, was bei einer langen Partitur eine spürbare Pause verursacht. Kürzere Stücke können sich schneller anfühlen, obwohl wir kein solches gestoppt haben, und wir haben Sibelius nicht gestoppt."
+      "h": "371d700d91c6",
+      "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux. In einem separaten Mac-Test dauerte das Transponieren von 1,920 Takten 25.92 Sekunden. Die Tabelle verwendet für MuseScore Studio das Linux-Ergebnis."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -381,8 +381,8 @@
       "t": "Die kostenpflichtige Ultimate-Version. Sibelius ist eine Marke von Avid, das mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio hält beim Bearbeiten mit Ihnen Schritt.** Eine lange Partitur wurde in etwa einer Sekunde geöffnet, und die Tonart des ganzen Stücks wurde in etwa einem Drittel einer Sekunde geändert.\n\nLilyPond berechnet nach einer Änderung jede Seite neu. Bei derselben Partitur dauerte es mehr als zehn Sekunden, bis die neue Tonart erschien. Rechnen Sie also mit einer Pause, wenn Sie eine Korrektur prüfen möchten.\n\nKürzere Stücke gehen vielleicht schneller, aber wir haben keins gemessen. Sibelius haben wir nicht gemessen."
+      "h": "d5e2dc977e14",
+      "t": "MuseScore Studio transponierte 240 Takte in 0.33 Sekunden unter Linux, verglichen mit 13.47 Sekunden in Frescobaldi. Wir haben Sibelius First separat auf einem Mac mit einer deutlich längeren Partitur gemessen."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -415,14 +415,6 @@
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
       "t": "Überlappende sempre- und pp-Angaben in MuseScore Studio"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "Wir konnten Sibelius nicht messen, weil sich die Testversion in unserer Einrichtung nicht aktivieren ließ."
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
     },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
