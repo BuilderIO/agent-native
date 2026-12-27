@@ -197,6 +197,20 @@ export const manusAlternatives: AlternativesGuide = {
             url: "https://news.ycombinator.com/item?id=50376410",
           },
           {
+            kind: "good",
+            emphasis: "I have been pretty happy about it",
+            text: "I have been using OpenClaw bot for about a month now, and I have been pretty happy about it.",
+            source: "Bluesky, March 2026",
+            url: "https://bsky.app/profile/shayonpal.com/post/3mgnnyfl24s2z",
+          },
+          {
+            kind: "bad",
+            emphasis: "the fight against the model is exhausting",
+            text: "Sometimes the fight against the model is exhausting in openclaw. The main model you choose is a balance of intelligence and cost. Which is a good balance most of the time, till it is not.",
+            source: "Bluesky, March 2026",
+            url: "https://bsky.app/profile/sandipb.net/post/3mgoizo6nrm2z",
+          },
+          {
             kind: "bad",
             emphasis: "it costs me ~$500",
             text: "well, I still want to use it but the first day i tried openclaw + opus, it costs me ~$500...",

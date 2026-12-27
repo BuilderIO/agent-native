@@ -214,6 +214,12 @@ export const conductor: GuideData = {
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50385453",
         },
+        {
+          text: "I installed it on my laptop, setup the t3 connect tunnel from my phone and I can run multiple agents/threads on my laptop from anywhere.",
+          emphasis: "run multiple agents/threads on my laptop from anywhere",
+          source: "Bluesky, 2026",
+          href: "https://bsky.app/profile/skatterbrainz.bsky.social/post/3n4r7m74qqc2w",
+        },
       ],
     },
     { name: "Emdash" },
