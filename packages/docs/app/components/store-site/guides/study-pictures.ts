@@ -137,16 +137,18 @@ export function reviewPictures(review: AppGuide) {
       review.pairs ? [review.pairs.slides[0]] : review.slides,
       more.get("app")?.filter(({ src }) => src !== under),
     ),
-    original: withStudyPictures(
-      review.pairs
-        ? [review.pairs.slides[1]]
-        : [...original.slides].sort(
-            (a, b) =>
-              Number(b.src === review.originalLead) -
-              Number(a.src === review.originalLead),
-          ),
-      more.get("original"),
-    ),
+    original: review.hideOriginalGallery
+      ? []
+      : withStudyPictures(
+          review.pairs
+            ? [review.pairs.slides[1]]
+            : [...original.slides].sort(
+                (a, b) =>
+                  Number(b.src === review.originalLead) -
+                  Number(a.src === review.originalLead),
+              ),
+          more.get("original"),
+        ),
   };
 }
 
