@@ -7,6 +7,12 @@ export const googleChrome: OriginalGuide = {
   slug: "google-chrome",
   name: "Google Chrome",
   icon: "/store-preview/brands/google-chrome.png",
+  window: {
+    src: "/store-preview/guides/google-chrome/chrome-tabs.webp",
+    alt: "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo",
+    width: 1440,
+    height: 900,
+  },
   slides: [
     {
       src: "/store-preview/guides/google-chrome/chrome-tabs.webp",
