@@ -9,7 +9,7 @@ export const svgedit: AppGuide = {
   path: "/apps/reviews/svgedit/",
   title: "SVG-Edit review: A quick, free fix for SVG files in 2027",
   intro:
-    "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
+    "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
   description:
     "SVG-Edit makes quick work of changing an icon or logo. See where it falls short for original illustrations, Illustrator files and print.",
   edition: "Reviewed December 2026",
@@ -33,7 +33,7 @@ export const svgedit: AppGuide = {
   ],
   verdict: {
     intro:
-      "SVG-Edit lets you change an icon in your browser or edit its code directly. Even a small repair can mean **preserving every curve and shadow** around the part you change.",
+      "When you fix one color or label in a drawing, will the rest **keep every curve, font and shadow** when it returns to Illustrator or goes to a developer?",
     good: [
       "**Recolor a single shape.** Open the SVG directly so you can change one part without touching the rest.",
       "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result.",
