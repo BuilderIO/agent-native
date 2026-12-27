@@ -154,7 +154,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Compare the same tree edge in both photos at 100%. Each photo gets its own marks over up to about 8% of the frame, so more amber doesn’t mean a sharper shot. “No sharp edges found” means no edge met the threshold.",
+      "Because each photo is judged against its own sharpest edges, even a soft take can light up with amber. Use the marks to find the same tree edge in both shots, then zoom to 100% to judge which one is truly crisp.",
   },
   "opendaw-strip-silence": {
     intro:
@@ -293,7 +293,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
     heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
+      "In a checkout row, “Annual membership” gets longer while “$120” stays the same. If the two overlap, give the price its own column and leave room for the label to wrap.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",

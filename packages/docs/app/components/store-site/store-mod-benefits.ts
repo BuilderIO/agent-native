@@ -305,10 +305,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "lightcraft-focus-peaking": {
     intro: "See **where to zoom in** to check the focus of a photo.",
     points: [
-      "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
-      "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
+      "Amber marks pick out sharp edges in the Loupe preview and follow your pan and zoom without changing the photo or exports.",
+      "If a flat or very soft shot has no strong edges, a label tells you no sharp edges were found.",
     ],
-    howTo: "In the Loupe, choose View → Loupe Overlay → Focus Peaking.",
+    howTo:
+      "In the Loupe, choose View → Loupe Overlay → Focus Peaking. Press Escape to turn the overlay off.",
   },
   "lightcraft-blink-compare": {
     intro:
@@ -1468,11 +1469,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-stress-test-text": {
     intro:
-      "**See whether your layout survives longer translated labels**, using a temporary copy stretched by about 35% with accented text.",
+      "**Spot labels that might get cut off** before you send a design for translation.",
     points: [
-      "You put accented, longer text (about 35% longer) onto a temporary copy of your frame, so clipped buttons, extra wrapped lines and spacing shifts show up before real translations arrive.",
-      "Only the copy changes, so the comparison stays out of saved files, exports and undo history.",
-      "Press Escape or use the same command to dismiss it, and editing the document or switching pages clears it too.",
+      "OpenPencil places a temporary copy beside your frame. It accents and repeats letters to make the text about 35% longer.",
+      "Compare the two frames for clipped button labels, extra lines and shifts in spacing.",
+      "The copy stays out of saved files, exports and undo history.",
+      "Press Escape or run the command again to dismiss the copy. Editing the design or switching pages also clears it.",
     ],
     howTo:
       "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",
@@ -2070,25 +2072,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "texturecraft-check-seams": {
     intro:
-      "**Rank the worst wrap seams in a texture before it tiles visibly**. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
+      "**Rank the worst wrap seams in a texture before it tiles visibly**, by comparing opposite channel edges against nearby interior gradients.",
     points: [
-      "You see seams ranked worst first, with where each one sits and how bad its jump is compared with the nearby gradient, so you fix the worst wrap first.",
-      "You click a row to highlight the matching edge pair on the 2D UV view.",
-      "You see up to 8 hotspots for the active set channel, and press Esc to clear all markers.",
+      "Each ranked seam shows where the jump sits and how steep it is, so you can fix the most visible break first.",
+      "Click any row to highlight the matching edge pair on the 2D UV view (up to 8 hotspots per channel).",
+      "The check is read-only and leaves your project unchanged; pressing Esc clears every marker.",
     ],
     howTo:
-      "Open a project, then choose Viewport → Check Seams and switch channels. Click a ranked row to jump to its markers, and press Esc to close.",
+      "With a project open, choose Viewport → Check Seams and switch channels to inspect each map.",
   },
   "texturecraft-budget-maps": {
     intro:
-      "**Estimate delivery graphics memory for every texture set and channel before you ship**. Compare full and half resolution under different pixel formats, with or without mip levels.",
+      "**Estimate delivery graphics memory for every texture set and channel before you ship**, comparing full and half resolution side by side.",
     points: [
-      "You see totals by set and channel, including non-square and UDIM tile sets.",
-      "You switch BC7/BC5/BC4, 8-bit, 16-bit float, or each channel's storage format, and toggle the exact mip chain to 1x1.",
-      "Compare against an optional memory budget cap. Figures are estimates and the project is unchanged.",
+      "Totals cover every texture set and channel, including non-square and UDIM tile sets.",
+      "Switch between GPU compressed (BC7/BC5/BC4), 8-bit, 16-bit float or each channel’s storage format, and include or skip the mip chain down to 1×1.",
+      "Check totals against an optional memory budget cap. Figures are estimates and leave your project unchanged.",
     ],
     howTo:
-      "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close.",
+      "With a project open, choose File → Budget Maps, then click Copy budget if you need the breakdown or press Esc to close.",
   },
   "pireel-import-captions": {
     intro:
