@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審閱 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "20267da31f2b",
-      "t": "LightCraft 是免費的編輯器，可在一台電腦上整理和處理一組拍攝照片。從 Lightroom 換過來，**色彩一致性和全尺寸匯出**會是考驗。"
+      "h": "c7115694f7b2",
+      "t": "把一組照片從 Lightroom 搬出來，不只是要能開啟 RAW 檔案。您還需要**一致的色彩和原尺寸匯出檔**交給客戶。"
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -57,8 +57,8 @@
       "t": "LightCraft 的版面和 Lightroom 很熟悉。我們測試的網頁版在匯出大型 RAW 檔時會當機，因此目前暫停提供 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "20267da31f2b",
-      "t": "LightCraft 是免費的編輯器，可在一台電腦上整理和處理一組拍攝照片。從 Lightroom 換過來，**色彩一致性和全尺寸匯出**會是考驗。"
+      "h": "c7115694f7b2",
+      "t": "把一組照片從 Lightroom 搬出來，不只是要能開啟 RAW 檔案。您還需要**一致的色彩和原尺寸匯出檔**交給客戶。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

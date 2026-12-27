@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "c25f705af3c9",
-      "t": "**哪一款更方便在資料夾之間整理檔案，不必來回切換更多視窗？** 在 Finder 中，您得切換分頁或並排開啟兩個視窗，才能看到另一個資料夾；RustyFiles 和 muCommander 則會在同一個視窗中顯示兩個資料夾。"
+      "h": "b40ae3195ba9",
+      "t": "在 Finder 中整理資料夾時，得切換分頁或把兩個視窗並排。**雙窗格檔案管理程式能不能讓操作更快，同時保有 Finder 與 Mac 的整合？**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder、RustyFiles 和 muCommander 都能處理你既有的資料夾。**RustyFiles 和 muCommander 也能像瀏覽資料夾一樣瀏覽 ZIP**，不必先解壓縮。"
     },
     "alt:finder:orig.intro": {
-      "h": "279da0fc6f0c",
-      "t": "**Finder 仍是與 Mac 整合度最高的檔案管理工具**，但要在兩個資料夾之間整理檔案，就得來回切換視窗。"
+      "h": "0ab7f89e321b",
+      "t": "每台 Mac 都內建 Finder，並直接整合 **iCloud、AirDrop、Quick Look 和 Smart Folders**。"
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",

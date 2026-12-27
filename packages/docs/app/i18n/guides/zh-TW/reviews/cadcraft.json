@@ -53,8 +53,8 @@
       "t": "CADCraft 的免費網頁版適合不需要再用 AutoCAD 開啟的 DXF 圖面。如果客戶需要可編輯的圖面、3D 模型或跨多個檔案的圖紙集，請繼續使用 AutoCAD。"
     },
     "rev:cadcraft:v.intro": {
-      "h": "f6cd1bcccf80",
-      "t": "CADCraft 可讓您按比例繪製平面圖，並免費列印。如果客戶傳來 AutoCAD 圖面，**回傳時還能保留哪些內容？**"
+      "h": "0a5434ab3885",
+      "t": "客戶傳來一份 AutoCAD 圖檔，要您做一個小修改。**您傳回檔案後，他們還能編輯嗎？**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
