@@ -984,14 +984,6 @@
       "h": "51e3a01219f2",
       "t": "जाँच नहीं की"
     },
-    "gr:alternatives/lucidchart:Lucidchart:Development.s": {
-      "h": "685125390abc",
-      "t": "रिलीज़ नोट्स में Lucid के कई ऐप शामिल हैं, इसलिए हम यह सत्यापित नहीं कर सके कि किन महीनों में Lucidchart को अपडेट मिला।"
-    },
-    "gr:alternatives/lucidchart:Lucidchart:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
       "h": "6e07ce0cc0f1",
       "t": "हमने draw.io और Excalidraw को लोकल कॉपी पर ऑफ़लाइन चलाकर समय मापा। Lucidchart ऑनलाइन चलता है और इसके लिए अकाउंट चाहिए, इसलिए वह टेस्ट में शामिल नहीं था।"

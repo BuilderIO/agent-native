@@ -483,6 +483,10 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未评分"
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft 中一页 Coastal light 杂志页面，包含灯塔照片、横跨各栏的文本框轮廓，以及右侧的 Paragraph Styles 面板。"
     }
   }
 }

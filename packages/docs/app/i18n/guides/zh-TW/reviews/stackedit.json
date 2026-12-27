@@ -364,14 +364,6 @@
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 設定專案"
     },
-    "gr:reviews/stackedit:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora 在 2026 年 4 月發布 1.13 版，並於 7 月發布 1.14 版，但其版本清單中有些更新沒有標註日期。"
-    },
-    "gr:reviews/stackedit:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "rev:stackedit:speed": {
       "h": "1919390e6960",
       "t": "我們在 Mac 上測試了 StackEdit 與 Zettlr 的速度。Typora 未參與此項測試。"

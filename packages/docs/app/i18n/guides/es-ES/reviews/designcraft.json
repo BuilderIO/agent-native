@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "DesignCraft es compatible con sus propios scripts y asistentes de IA. Los complementos y scripts de InDesign no funcionan allí."
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "Una página de revista Coastal light en DesignCraft con una foto de un faro, marcos de texto con contorno en las columnas y el panel Paragraph Styles a la derecha"
     }
   }
 }

@@ -764,14 +764,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/midjourney:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "웹에서 Midjourney가 4월, 6월, 7월에 바뀐 것을 확인했습니다. 다른 아홉 달은 확인할 수 없었습니다."
-    },
-    "gr:alternatives/midjourney:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/midjourney:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "Midjourney는 자기 서버에서 그림을 만들고 ComfyUI는 보통 컴퓨터를 쓰므로 타이밍은 주로 기계를 비교하게 될 거예요."

@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Typora が動作する場所"
     },
-    "gr:alternatives/typora:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora は2026年4月にバージョン1.13を、7月に1.14を公開しましたが、その一覧では一部のアップデートに日付がありません。"
-    },
-    "gr:alternatives/typora:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "3つとも、入力中にMarkdownを整形し、画像をそのまま貼り付けられ、一般的なファイルを自分のフォルダに保存できます。**長文や引用を含む執筆ではZettlrが優れています。** 複数章の書き出し、Wordへの書き出し機能、Zoteroの引用機能が組み込まれています。\n\nMarkTextは無料でTyporaのようなすっきりした1ページ表示を使えますが、MacでのAppleの確認を受けておらず、Wordファイルの作成には追加設定が必要です。"

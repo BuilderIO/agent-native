@@ -460,14 +460,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/marktext:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora a publié la version 1.13 en avril 2026 et la version 1.14 en juillet, mais sa liste ne date pas certaines mises à jour."
-    },
-    "gr:reviews/marktext:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune trace publique"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "Sous Linux, **Zettlr a été le plus rapide pour couper le livre et l'enregistrer, tandis que MarkText a exporté le HTML et le PDF le plus vite.** Zettlr a coupé et enregistré en environ 0,3 seconde contre environ 3,6 dans MarkText. MarkText a exporté le HTML en moins d'une demi-seconde contre environ 4,6 dans Zettlr, et le PDF en environ 1,8 seconde contre environ 5,7 dans Zettlr. Dans les deux exports, chaque application a conservé chaque lettre du livre ; après l'opération de coupe, seule la dernière ligne du livre est restée, comme prévu."

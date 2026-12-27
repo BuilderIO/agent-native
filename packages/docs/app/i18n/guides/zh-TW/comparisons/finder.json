@@ -329,12 +329,12 @@
       "t": "Finder 最佳替代工具"
     },
     "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder 列表顯示 Run1 資料夾中的 Sample1 和 Sample1 copy"
+      "h": "d009cc90b973",
+      "t": "Finder 畫廊檢視畫面開啟了「Print selections」中的 Pine ridge 照片，下方有資訊面板和一列三張選取項目的縮圖"
     },
     "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder 列表顯示 Run1 資料夾中的 Sample1 和 Sample1 copy"
+      "h": "d009cc90b973",
+      "t": "Finder 畫廊檢視畫面開啟了「Print selections」中的 Pine ridge 照片，下方有資訊面板和一列三張選取項目的縮圖"
     },
     "orig:finder:ch[0].fit": {
       "h": "03ff28c4b748",
@@ -592,14 +592,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/finder:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "我們確認 Finder 在三個月內推出更新，在另外五個月中沒有更新。對於其餘四個月，我們無法判斷 Finder 是否有更動。"
-    },
-    "gr:alternatives/finder:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:alternatives/finder:RustyFiles:Compatibility.s": {
       "h": "7ca8c1f83565",
       "t": "三者都處理你的既有檔案。最愛、快捷鍵與設定搬過去有多好，我們沒有測試。"
@@ -639,6 +631,18 @@
     "cmp:finder:fb[1].miss": {
       "h": "0c0724995826",
       "t": "**拖放功能偶爾不穩。**一位 Windows 11 使用者表示，從檔案或資料夾開始拖曳時，偶爾會失敗。"
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "Finder 畫廊檢視畫面開啟了「Print selections」中的 Pine ridge 照片，下方有資訊面板和一列三張選取項目的縮圖"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "兩個 Finder 視窗並排：左邊是「Coast Field Guide」的資料夾和照片，右邊是「Print selections」的畫廊檢視畫面"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "兩個 Finder 視窗並排：左邊是「Coast Field Guide」的資料夾和照片，右邊是「Print selections」的畫廊檢視畫面"
     }
   }
 }

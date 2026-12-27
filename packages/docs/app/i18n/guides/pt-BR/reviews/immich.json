@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/immich:Google Photos:Development.s": {
-      "h": "d9a62324b4c7",
-      "t": "As datas de lançamento para dispositivos móveis não indicam quando o Google Fotos mudou na web, e não conseguimos confirmar um histórico completo da versão web."
-    },
-    "gr:reviews/immich:Google Photos:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:reviews/immich:Google Photos:Performance.s": {
       "h": "7965026c5cf9",
       "t": "O Google Photos mantém sua biblioteca nos servidores do Google, então nossos tempos mediriam em parte esses servidores e sua conexão. Também não tínhamos uma biblioteca de fotos correspondente nele."

@@ -364,14 +364,6 @@
       "h": "fe8e421e0918",
       "t": "Como configurar um projeto no Zettlr"
     },
-    "gr:reviews/stackedit:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "O Typora publicou a versão 1.13 em abril de 2026 e a 1.14 em julho, mas a lista deixa algumas atualizações sem data."
-    },
-    "gr:reviews/stackedit:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "rev:stackedit:speed": {
       "h": "1919390e6960",
       "t": "Cronometramos o StackEdit contra o Zettlr em um Mac. O Typora não participou deste teste."

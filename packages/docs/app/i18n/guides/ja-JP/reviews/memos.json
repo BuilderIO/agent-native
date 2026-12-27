@@ -348,14 +348,6 @@
       "h": "f83d298e6751",
       "t": "未評価"
     },
-    "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "ff4365ad3c3d",
-      "t": "Mac で Apple Notes のアップデートを2件確認しましたが、残りの5か月で Notes が変わったかどうかは分かりませんでした。"
-    },
-    "gr:reviews/memos:Apple Notes:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:reviews/memos:Apple Notes:Features.s": {
       "h": "d5db78109041",
       "t": "公平に評価するのに十分な機能を確認できませんでした。"
@@ -536,7 +528,11 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "bd7d73fe481c",
+      "t": "架空の「Weekend camping pack list」チェックリストの上に「Share this memo」ダイアログが重なって表示されている Memos の画面。有効期限の選択肢として Never、1 day、7 days、30 days が表示され、「Create new link」ボタンがあります。"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Memosのユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。家族がリストを読むだけなら、リンクでの共有が便利です。有効期限は1日、1週間、1か月後に設定できます。"
     }

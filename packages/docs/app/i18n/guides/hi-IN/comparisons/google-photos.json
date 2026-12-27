@@ -708,14 +708,6 @@
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
     },
-    "gr:alternatives/google-photos:Google Photos:Development.s": {
-      "h": "d9a62324b4c7",
-      "t": "मोबाइल रिलीज़ तिथियाँ हमें नहीं बतातीं कि Google Photos वेब पर कब बदला, और हम पूरा वेब इतिहास सत्यापित नहीं कर सके।"
-    },
-    "gr:alternatives/google-photos:Google Photos:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
       "h": "7965026c5cf9",
       "t": "Google Photos आपकी लाइब्रेरी को Google के सर्वरों पर रखता है, इसलिए हमारे समय आंशिक रूप से उन सर्वरों और आपके कनेक्शन को ही मापते। हमारे पास इसमें कोई मेल खाती फोटो लाइब्रेरी भी नहीं थी।"

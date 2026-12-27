@@ -460,14 +460,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/marktext:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora 在 2026 年 4 月发布了 1.13 版，7 月发布了 1.14 版，但其更新列表中有些更新没有标注日期。"
-    },
-    "gr:reviews/marktext:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "在 Linux 上，**Zettlr 剪切整本书并保存的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 剪切并保存耗时约 0.3 秒，MarkText 约为 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约为 4.6 秒；导出 PDF 约 1.8 秒，Zettlr 约为 5.7 秒。两次导出中，两款应用都完整保留了书中的每一个字母；剪切任务完成后，按预期仅保留了全书的最后一行。"

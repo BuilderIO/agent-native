@@ -348,14 +348,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
     },
-    "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "ff4365ad3c3d",
-      "t": "أكّدنا تحديثين لـ Apple Notes على Mac، لكننا لم نتمكن من معرفة ما إذا كان Notes تغيّر في خمسة أشهر أخرى."
-    },
-    "gr:reviews/memos:Apple Notes:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل علني"
-    },
     "gr:reviews/memos:Apple Notes:Features.s": {
       "h": "d5db78109041",
       "t": "لم نتمكن من التأكد من ميزات كافية لمنحه تقييمًا منصفًا."
@@ -536,7 +528,11 @@
       "h": "8bdfbd742036",
       "t": "GitHub، 2026"
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "bd7d73fe481c",
+      "t": "Memos يعرض حوار Share this memo فوق قائمة تحقق خيالية بعنوان Weekend camping pack list، مع خيارات انتهاء Never و1 يوم و7 أيام و30 يوماً وزر Create new link"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "ذكر أحد مستخدمي Memos أن الأشخاص الذين شارك معهم قائمة المهام لم يتمكنوا من تحديد العناصر المنجزة. يكون الرابط خيارًا أفضل عندما تحتاج عائلتك إلى قراءة القائمة فقط. ويمكنك ضبط انتهاء صلاحيته بعد يوم أو أسبوع أو شهر."
     }

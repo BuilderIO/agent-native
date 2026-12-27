@@ -340,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "未经测试"
     },
-    "gr:reviews/comfyui:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "我们在网页版确认了 Midjourney 在 4 月、6 月和 7 月有变化。其余九个月我们无法核实。"
-    },
-    "gr:reviews/comfyui:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:reviews/comfyui:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "Midjourney 在自己的服务器上生成图片，而 ComfyUI 通常使用您的电脑，因此计时结果主要反映的是设备差异。"

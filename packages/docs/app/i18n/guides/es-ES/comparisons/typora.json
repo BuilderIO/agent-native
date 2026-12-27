@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Dónde funciona Typora"
     },
-    "gr:alternatives/typora:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora publicó la versión 1.13 en abril de 2026 y la 1.14 en julio, pero su lista deja algunas actualizaciones sin fecha."
-    },
-    "gr:alternatives/typora:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "Las tres aplicaciones dan formato a Markdown mientras escribe, permiten pegar imágenes directamente y guardan archivos normales en sus propias carpetas. **Zettlr destaca para textos largos o con citas**, con exportación de varios capítulos, exportación a Word integrada y citas de Zotero.\n\nMarkText ofrece gratis la misma página única y limpia que Typora, aunque no tiene la comprobación de Apple para Mac y requiere una configuración adicional para los archivos de Word."

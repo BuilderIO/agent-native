@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "DesignCraft는 자체 스크립트와 AI 도우미를 지원합니다. InDesign 플러그인과 스크립트는 여기서 실행되지 않습니다."
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft에서 Coastal light 잡지 페이지를 보여주며 등대 사진과 열을 가로지르는 윤곽선 텍스트 상자, 오른쪽의 Paragraph Styles 패널이 보입니다"
     }
   }
 }

@@ -329,12 +329,12 @@
       "t": "Finder의 추천 대안"
     },
     "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Run1 폴더의 Sample1 및 Sample1 copy가 목록 보기로 표시된 Finder"
+      "h": "d009cc90b973",
+      "t": "갤러리 보기의 Finder가 Print selections의 Pine ridge 사진을 열고 있으며, 아래에는 정보 창과 선택 항목 세 개의 필름스트립이 보입니다"
     },
     "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Run1 폴더의 Sample1 및 Sample1 copy가 목록 보기로 표시된 Finder"
+      "h": "d009cc90b973",
+      "t": "갤러리 보기의 Finder가 Print selections의 Pine ridge 사진을 열고 있으며, 아래에는 정보 창과 선택 항목 세 개의 필름스트립이 보입니다"
     },
     "orig:finder:ch[0].fit": {
       "h": "03ff28c4b748",
@@ -592,14 +592,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/finder:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "세 달 동안 Finder 업데이트를 확인했고, 다른 다섯 달 동안은 업데이트가 없었습니다. 나머지 네 달에 Finder가 바뀌었는지는 알 수 없었습니다."
-    },
-    "gr:alternatives/finder:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/finder:RustyFiles:Compatibility.s": {
       "h": "7ca8c1f83565",
       "t": "세 앱 모두 기존 파일과 함께 작동합니다. 즐겨찾기, 단축키, 설정이 얼마나 잘 넘어오는지는 테스트하지 않았습니다."
@@ -639,6 +631,18 @@
     "cmp:finder:fb[1].miss": {
       "h": "0c0724995826",
       "t": "**안정적인 드래그 앤 드롭.** Windows 11 사용자 한 명은 파일이나 폴더를 드래그하기 시작해도 가끔 반응하지 않는다고 했어요."
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "갤러리 보기의 Finder가 Print selections의 Pine ridge 사진을 열고 있으며, 아래에는 정보 창과 선택 항목 세 개의 필름스트립이 보입니다"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "나란히 놓인 Finder 창 두 개: 왼쪽에는 Coast Field Guide 폴더와 사진, 오른쪽에는 Print selections의 갤러리 보기가 보입니다"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "나란히 놓인 Finder 창 두 개: 왼쪽에는 Coast Field Guide 폴더와 사진, 오른쪽에는 Print selections의 갤러리 보기가 보입니다"
     }
   }
 }

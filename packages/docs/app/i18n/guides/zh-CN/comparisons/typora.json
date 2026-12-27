@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Typora 能在哪里运行"
     },
-    "gr:alternatives/typora:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora 在 2026 年 4 月发布了 1.13 版，7 月发布 1.14 版，但其列表里有些更新没标日期。"
-    },
-    "gr:alternatives/typora:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "三款应用都能在输入时格式化 Markdown、直接粘贴图片，并将普通文件保存在自己的文件夹中。**处理长篇或带引用的内容时，Zettlr 更出色**，支持导出多章节内容、内置 Word 导出功能和 Zotero 引用。\n\nMarkText 免费提供了与 Typora 一样简洁的单页界面，不过它没有通过 Apple 的 Mac 检查，保存 Word 文件也需要额外设置。"

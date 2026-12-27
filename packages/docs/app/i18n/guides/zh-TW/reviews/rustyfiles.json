@@ -508,14 +508,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "我們確認 Finder 在 3 個月有更新，另外 5 個月沒有更新。剩下的 4 個月，我們無法判斷 Finder 是否有變更。"
-    },
-    "gr:reviews/rustyfiles:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
       "h": "c310d0e5efa2",
       "t": "兩款都能處理您現有的檔案。我們尚未測試最愛項目、快捷鍵和設定能否順利轉移。"
