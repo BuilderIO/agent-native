@@ -90,20 +90,30 @@ export const mail: AppGuide = {
     "Builder.io makes Agent-Native Mail and runs this site. Too many features in the table are still unknown, so its features aren’t graded yet.\n\nThe pictures show how the Split Reading Pane and Priority Inbox mods change the inbox. We haven’t tried those mods. We grade our own apps by the same rules as the others. Gmail’s feature descriptions come from Google’s help pages. The close-up of the Unanswered questions mod is cropped from our own picture and shows invented mail.",
   original: "gmail",
   notes: {
-    accounts: "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. Agent-Native Mail joins several Gmail accounts in one inbox.",
-    "search-mail": "Gmail searches by sender, by subject line and by words inside messages. Agent-Native Mail searches across every connected inbox with one query.",
-    "attach-files": "In Gmail you attach files when composing, and you can download attachments you receive. Agent-Native Mail attaches files while you write, and lets you download what you receive.",
-    "reading-pane": "In Gmail, turn on the reading pane in the Inbox settings. In Agent-Native Mail, there’s the Split Reading Pane mod. A published picture shows it, but we haven’t tried it.",
-    labels: "Agent-Native Mail keeps your Gmail labels and adds labels of its own, each with its own tab.",
+    accounts:
+      "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. Agent-Native Mail joins several Gmail accounts in one inbox.",
+    "search-mail":
+      "Gmail searches by sender, by subject line and by words inside messages. Agent-Native Mail searches across every connected inbox with one query.",
+    "attach-files":
+      "In Gmail you attach files when composing, and you can download attachments you receive. Agent-Native Mail attaches files while you write, and lets you download what you receive.",
+    "reading-pane":
+      "In Gmail, turn on the reading pane in the Inbox settings. In Agent-Native Mail, there’s the Split Reading Pane mod. A published picture shows it, but we haven’t tried it.",
+    labels:
+      "Agent-Native Mail keeps your Gmail labels and adds labels of its own, each with its own tab.",
     tabs: "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own.",
-    rules: "Gmail uses filters. Agent-Native Mail sorts mail with rules you describe in plain words, including labelling and archiving.",
+    rules:
+      "Gmail uses filters. Agent-Native Mail sorts mail with rules you describe in plain words, including labelling and archiving.",
     snooze: "Agent-Native Mail snoozes a message until a time you pick.",
     "send-later": "Agent-Native Mail sends later at a time you pick.",
-    offline: "Gmail works offline in Chrome once you turn it on. Agent-Native Mail needs a connection. We found no offline mode in it.",
-    summaries: "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask.",
-    shortcuts: "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard.",
+    offline:
+      "Gmail works offline in Chrome once you turn it on. Agent-Native Mail needs a connection. We found no offline mode in it.",
+    summaries:
+      "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask.",
+    shortcuts:
+      "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard.",
     share: "Agent-Native Mail can copy a link to a conversation.",
-    phone: "Gmail has its own Android and iPhone apps. Agent-Native Mail has no phone app of its own.",
+    phone:
+      "Gmail has its own Android and iPhone apps. Agent-Native Mail has no phone app of its own.",
     address: "Our Mail page says you can keep using your Gmail account.",
   },
   studies: {},
