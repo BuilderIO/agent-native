@@ -37,6 +37,10 @@ export const onlyoffice: AppGuide = {
     alt: "A report about Yosemite in ONLYOFFICE, with short tabs and large style samples above the page.",
   },
   slides: [
+    {
+      src: "/store-preview/guides/onlyoffice/contract-onlyoffice.webp",
+      alt: "Two reviewers’ comments on the left of a photography contract in ONLYOFFICE.",
+    },
     clipSlide(onlyofficeContents),
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
