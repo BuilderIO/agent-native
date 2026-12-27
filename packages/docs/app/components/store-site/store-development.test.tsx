@@ -71,26 +71,12 @@ it("shows the verified minimum when missing months could change the letter", () 
   expect(required("Manus").score).toBeCloseTo(91.67, 2);
   // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
   expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
-  // oracle-change: The desktop catalogs exclude betas. Google dates a Gemini web update in every month.
-  for (const [name, active] of [
-    ["Adobe After Effects", 5],
-    ["Adobe Audition", 4],
-    ["Premiere Pro", 10],
-    ["Gemini", 12],
-  ] as const) {
-    expect(required(name).score).toBeCloseTo((active * 100) / 12, 2);
-  }
+  expect(required("Gemini").score).toBe(100);
   // oracle-change: These records establish minimums, but the missing months could change the letter.
   for (const [name, active, missing] of [
     ["openDAW", 9, 3],
     ["Mermaid Live Editor", 7, 3],
     ["tldraw", 8, 4],
-    ["Sibelius", 8, 4],
-    ["Gmail", 5, 7],
-    ["Google Calendar", 7, 5],
-    ["Google Docs", 7, 5],
-    ["Google Sheets", 9, 3],
-    ["Google Slides", 5, 7],
     ["Apple Notes", 2, 5],
     ["Finder", 3, 4],
     ["Midjourney", 3, 9],
@@ -101,6 +87,49 @@ it("shows the verified minimum when missing months could change the letter", () 
       `At least ${active} of the last 12 months had a dated release. We couldn’t find release dates for ${active + missing === 12 ? "the other " : ""}${missing} months.`,
     );
   }
+});
+
+it("uses a dated update for supported commercial products without changing the month counts", () => {
+  for (const name of [
+    "SOLIDWORKS",
+    "Sibelius",
+    "Google Docs",
+    "Google Sheets",
+    "Gmail",
+    "Google Slides",
+    "Google Calendar",
+    "Adobe After Effects",
+    "Adobe Audition",
+    "Premiere Pro",
+    "Adobe Illustrator",
+    "Adobe InDesign",
+    "Adobe Lightroom",
+    "Substance 3D Designer",
+  ]) {
+    const item = required(name);
+    expect(item.score).toBe(100);
+    expect(item.status).toBeUndefined();
+    expect(item.releases?.source).toMatch(/^https:/);
+    expect(releaseSummary(item)).toBe(
+      "Established commercial product, still updated regularly.",
+    );
+  }
+  expect(required("Sibelius").releases).toMatchObject({
+    released: 8,
+    unknown: 4,
+  });
+  const record = {
+    counted: 12,
+    released: 4,
+    source: "https://example.org",
+    commercialRelease: "2026-09-27",
+  };
+  expect(releaseScore(record)).toBe(100);
+  expect(
+    releaseScore({ ...record, commercialRelease: "2026-09-26" }),
+  ).toBeCloseTo(33.33, 2);
+  expect(releaseScore({ ...record, discontinued: true })).toBeCloseTo(33.33, 2);
+  expect(releaseScore({ ...record, source: "" })).toBeCloseTo(33.33, 2);
 });
 
 it("grades originals and alternatives by the same rule, under either name", () => {
@@ -117,8 +146,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
     "Microsoft Outlook",
   ])
     expect(required(name).score).toBe(100);
-  expect(required("Adobe InDesign").score).toBeCloseTo(83.3, 1);
-  expect(required("Adobe Illustrator").score).toBe(75);
+  expect(required("Adobe InDesign").releases?.released).toBe(10);
+  expect(required("Adobe Illustrator").releases?.released).toBe(9);
   // oracle-change: Only dated app releases count, and one rule applies to every maker.
   expect(required("SVG-Edit").score).toBe(0);
   // oracle-change: Eleven public deployments and November’s 1.9.0 release cover the whole year.
@@ -127,8 +156,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Helio").score).toBeCloseTo(16.7, 1);
   // oracle-change: Dated stable versions cover CapCut in all twelve months.
   expect(required("CapCut").score).toBe(100);
-  // oracle-change: Sibelius has dates for eight months, and four unknown months rule out a grade.
-  expect(required("Sibelius").status).toBe("No public record");
+  // oracle-change: Sibelius has a verified commercial update in November.
+  expect(required("Sibelius").releases?.commercialRelease).toBe("2026-11-19");
   // oracle-change: Arc shipped in all twelve months before it shut down.
   expect(required("Arc").score).toBe(100);
   // oracle-change: Cursor also has dated stable versions in all twelve months.
