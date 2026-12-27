@@ -105,7 +105,7 @@ export const marktext: AppGuide = {
       images: [
         {
           label: "MarkText, two tables in a passage report",
-          src: "/store-preview/guides/marktext/ctable-marktext.webp",
+          src: "/store-preview/guides/marktext/tables-marktext.webp",
           alt: "MarkText showing two tables in a passage report, with no Markdown symbols",
         },
       ],
