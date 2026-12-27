@@ -678,7 +678,7 @@
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
       "h": "609e7a39a5ce",
-      "t": "**Alle zehn Beispielchats behielten ihre Titel, beide Nachrichten und wer was gesagt hat.** Die Nachrichten blieben in der Reihenfolge. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und sie unter Linux importiert."
+      "t": "**In allen zehn Beispielchats blieben der Titel und beide Nachrichten erhalten.** Die Reihenfolge stimmte, und es war klar, wer was gesagt hatte. Wir haben die Beispiele im Dateiformat von ChatGPT erstellt und unter Linux importiert."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
       "h": "d1c2dcf4077c",

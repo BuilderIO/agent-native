@@ -678,7 +678,7 @@
     },
     "rev:open-webui:story:bring-chats.b[0].t[0]": {
       "h": "609e7a39a5ce",
-      "t": "**Les dix exemples de discussions ont tous conservé leurs titres, leurs deux messages et qui a dit quoi.** Les messages sont restés dans l’ordre. Nous avons créé les exemples au format de fichier de ChatGPT et les avons importés sous Linux."
+      "t": "**Les dix discussions ont conservé leur titre et leurs deux messages.** Les messages sont restés dans le bon ordre et chacun était attribué au bon interlocuteur. Nous avons créé ces exemples au format de fichier de ChatGPT et les avons importés sous Linux."
     },
     "rev:open-webui:story:bring-chats.b[1].t[0]": {
       "h": "d1c2dcf4077c",
