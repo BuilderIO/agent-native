@@ -219,7 +219,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document.",
+            "**StackEdit lists both, but check the first copy before relying on sync.** Open Synchronize to see which accounts you can add. We didn’t connect an account or test a transfer.",
           ],
         },
         {
