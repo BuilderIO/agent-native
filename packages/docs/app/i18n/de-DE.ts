@@ -1615,6 +1615,12 @@ const deDE = {
       "Wir haben zwei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
     mobileReports:
       "{{mobile}} von {{total}} Berichten beziehen sich auf die App für iPhone und iPad.",
+    newerOnComputer:
+      "Die Berichte zu iPhone und iPad sind die älteren. Die neueren betreffen meist die Nutzung am Computer oder im Web.",
+    macLaunch:
+      "Zwei der negativen Berichte stammen von Leuten, deren Mac die App nicht öffnen konnte (macOS Sequoia).",
+    alternativeToSince2023:
+      "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
     noneFound:
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     designSearch:

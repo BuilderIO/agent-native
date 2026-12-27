@@ -326,6 +326,22 @@ it("flags iPhone and iPad reviews at one fifth of the counted reports", async ()
   expect(note(7)).toBeUndefined();
 });
 
+it("says where later, launch-failure and dated reports come from", async () => {
+  const { currentReports, feedbackMarkdown, feedbackSummary, reportNotes } =
+    await import("./store-community-data");
+  for (const [name, note] of [
+    ["Gemini", "newerOnComputer"],
+    ["Google Slides", "newerOnComputer"],
+    ["Google Drive", "newerOnComputer"],
+    ["Compositor", "macLaunch"],
+    ["muCommander", "alternativeToSince2023"],
+  ] as const) {
+    const reports = currentReports({ name, love: "", miss: "", sources: [] });
+    expect(feedbackSummary(reports).note).toBe(note);
+    expect(feedbackMarkdown(reports)).toContain(reportNotes[note]);
+  }
+});
+
 it("names phone app reviews for what they are and grades every app by one rule", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");

@@ -1627,6 +1627,12 @@ const frFR = {
       "Nous avons trouvé deux témoignages directs récents, trop peu pour attribuer une note.",
     mobileReports:
       "Sur ces {{total}} avis, {{mobile}} concernent l’application pour iPhone et iPad.",
+    newerOnComputer:
+      "Les avis sur iPhone et iPad sont les plus anciens. Les plus récents portent surtout sur l’utilisation sur ordinateur ou sur le Web.",
+    macLaunch:
+      "Deux des avis négatifs viennent de personnes dont le Mac n’a pas pu l’ouvrir (macOS Sequoia).",
+    alternativeToSince2023:
+      "Ses avis sur AlternativeTo datent de 2023 ou après.",
     noneFound:
       "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
     designSearch:

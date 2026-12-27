@@ -1565,6 +1565,11 @@ const enUS = {
     twoRecent: "We found two recent firsthand reports, too few for a grade.",
     mobileReports:
       "{{mobile}} of these {{total}} reports are about the iPhone and iPad app.",
+    newerOnComputer:
+      "The iPhone and iPad reports are the earlier ones. The newer ones are mostly about using it on a computer or the web.",
+    macLaunch:
+      "Two of the negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
+    alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
     noneFound: "We found no firsthand reports to grade.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",

@@ -2427,6 +2427,1381 @@
     ["Umami", "Hacker News", "48537309", "positive", "skip", "skip"],
     ["Umami", "Hacker News", "48966534", "mixed", "positive", "positive"],
     ["Umami", "Hacker News", "48968828", "positive", "positive", "positive"],
-    ["Umami", "Hacker News", "49105320", "positive", "positive", "positive"]
+    ["Umami", "Hacker News", "49105320", "positive", "positive", "positive"],
+    [
+      "Gemini",
+      "AlternativeTo",
+      "2026-04-28",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Gemini",
+      "AlternativeTo",
+      "2026-05-20",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "AlternativeTo",
+      "2026-08-10",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Gemini", "AlternativeTo", "2026-08-18", "mixed", "positive", "mixed"],
+    [
+      "Gemini",
+      "AlternativeTo",
+      "2026-10-15",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Gemini",
+      "AlternativeTo",
+      "2026-12-18",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Gemini",
+      "AlternativeTo",
+      "2026-12-20",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Gemini", "Hacker News", "50443662", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50437179", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50474057", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50549633", "negative", "mixed", "mixed"],
+    ["Gemini", "Hacker News", "50556359", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50570892", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50638869", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50638729", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50660684", "positive", "positive", "positive"],
+    ["Gemini", "Hacker News", "50694707", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50734269", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50814060", "positive", "positive", "positive"],
+    ["Gemini", "Hacker News", "50811205", "positive", "positive", "positive"],
+    ["Gemini", "Hacker News", "50871599", "mixed", "mixed", "mixed"],
+    ["Gemini", "Hacker News", "50896260", "positive", "positive", "positive"],
+    ["Gemini", "Hacker News", "50894616", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50908031", "positive", "skip", "skip"],
+    ["Gemini", "Hacker News", "50958720", "mixed", "mixed", "mixed"],
+    ["Gemini", "Hacker News", "50956667", "negative", "mixed", "mixed"],
+    ["Gemini", "Hacker News", "50954190", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "50960585", "negative", "negative", "negative"],
+    ["Gemini", "Hacker News", "51004107", "positive", "mixed", "mixed"],
+    ["Gemini", "Hacker News", "51006277", "positive", "mixed", "mixed"],
+    ["Gemini", "Hacker News", "51007132", "positive", "mixed", "mixed"],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b24a4164c1527d324060a66",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b24db4de4bf4fa907cf7ded",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2b0bfe732ca9a0e1e2968f",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2525c9e295bf2460d582bb",
+      "negative",
+      "skip",
+      "skip"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2492a102382781be53e9a2",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b26b27d69f7904528eba563",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b25fabd0f0b3469f24d04e5",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2f0cec1d0f4e53459a7bb6",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2c6258a667f952bc926eaa",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2b1be47b45c265ef667eef",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2b0f9a12f791ec5d5bd3b8",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2ab0d0d1f67bee670def30",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2aa5de2da33183b27845b5",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2a7aeb208e5ed35797d152",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2b6bd5ce2fc0ae7cd99bca",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2d44e575b32e9e4b8504f7",
+      "mixed",
+      "positive",
+      "mixed"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2e7e1074163f84959f526c",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b3018fe72014b441824443b",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Gemini",
+      "Trustpilot",
+      "6b2f3ad4932f268a8144431c",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Bluesky",
+      "3n3mnvgwutc2e",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Bluesky",
+      "3n4uqag2x5s2v",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Bluesky",
+      "3n5mix2gaa22u",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "37947312",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "38655568",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "39296594",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "39426150",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40684180",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40805579",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40804262",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Google Slides", "Hacker News", "40804220", "mixed", "mixed", "mixed"],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40804056",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40811244",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40806870",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "40806767",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "41721583",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "42832190",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "43522586",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "44149831",
+      "mixed",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "44304230",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Google Slides", "Hacker News", "44822079", "positive", "skip", "skip"],
+    ["Google Slides", "Hacker News", "45842066", "positive", "skip", "skip"],
+    [
+      "Google Slides",
+      "Hacker News",
+      "46192453",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "47025530",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "48454792",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Hacker News",
+      "49992871",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Lemmy",
+      "lemmy.world/3782998",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Lemmy",
+      "ttrpg.network/3494841",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Lemmy",
+      "sh.itjust.works/18740342",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Lemmy",
+      "programming.dev/19734836",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Mastodon",
+      "116549020760363647",
+      "positive",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "Google Slides",
+      "Trustpilot",
+      "2023-04-27",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Trustpilot",
+      "2024-09-26",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Slides",
+      "Trustpilot",
+      "2024-12-21",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Slides",
+      "Trustpilot",
+      "2025-11-21",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2024-07-09",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2024-08-11",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2025-01-24",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2026-04-16",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2026-08-18",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2026-10-21",
+      "mixed",
+      "positive",
+      "mixed"
+    ],
+    [
+      "Google Drive",
+      "AlternativeTo",
+      "2026-10-29",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Bluesky",
+      "3n5hxdd4wcs2u",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "46985540",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "47498914",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Google Drive", "Hacker News", "47649539", "negative", "skip", "skip"],
+    ["Google Drive", "Hacker News", "47713546", "negative", "skip", "skip"],
+    ["Google Drive", "Hacker News", "47818980", "positive", "skip", "skip"],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48132015",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48287430",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48287027",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48283600",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48289983",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48782487",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "48914295",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Google Drive", "Hacker News", "49415415", "mixed", "skip", "skip"],
+    [
+      "Google Drive",
+      "Hacker News",
+      "50541500",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "50834964",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "50898110",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "50958493",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "50983651",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Hacker News",
+      "51046201",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Google Drive",
+      "Lemmy",
+      "lemmy.world/26857828",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Lemmy",
+      "lemmy.world/27615361",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Lemmy",
+      "piefed.blahaj.zone/7396025",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Lemmy",
+      "lemmy.world/27575476",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Lemmy", "lemmy.world/27565140", "positive", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Lemmy",
+      "lemmy.today/28905580",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Lemmy", "lemmy.world/27559711", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "Lemmy",
+      "lemmy.dbzer0.com/30178917",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Lemmy",
+      "lemmy.world/27547199",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "Lemmy",
+      "lemmy.world/27538173",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Firefox",
+      "Lemmy",
+      "piefed.zip/8625065",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "Hacker News", "51046259", "mixed", "mixed", "mixed"],
+    ["Firefox", "Hacker News", "50989375", "negative", "negative", "negative"],
+    ["Firefox", "Hacker News", "50989313", "negative", "mixed", "mixed"],
+    ["Firefox", "Hacker News", "50846972", "negative", "negative", "negative"],
+    ["Firefox", "Hacker News", "50846511", "negative", "negative", "negative"],
+    ["Firefox", "Hacker News", "50715953", "positive", "positive", "positive"],
+    ["Firefox", "Hacker News", "50691593", "mixed", "negative", "negative"],
+    ["Firefox", "Hacker News", "50691530", "negative", "negative", "negative"],
+    ["Firefox", "Hacker News", "50667939", "negative", "negative", "negative"],
+    ["Firefox", "Hacker News", "50658589", "positive", "positive", "positive"],
+    [
+      "Firefox",
+      "AlternativeTo",
+      "2026-12-18",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "AlternativeTo",
+      "2026-12-15",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "AlternativeTo",
+      "2026-12-14",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "AlternativeTo",
+      "2026-11-16",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Firefox",
+      "AlternativeTo",
+      "2026-11-13",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Firefox", "AlternativeTo", "2026-02-28", "mixed", "mixed", "mixed"],
+    [
+      "Firefox",
+      "AlternativeTo",
+      "2025-03-05",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["GIMP", "Hacker News", "51023524", "negative", "negative", "negative"],
+    ["GIMP", "Hacker News", "51021951", "positive", "positive", "positive"],
+    ["GIMP", "Hacker News", "51021915", "negative", "negative", "negative"],
+    ["GIMP", "Hacker News", "51018903", "positive", "positive", "positive"],
+    ["GIMP", "Hacker News", "50841797", "mixed", "positive", "positive"],
+    ["GIMP", "Hacker News", "50796937", "negative", "negative", "negative"],
+    ["GIMP", "Hacker News", "50703153", "negative", "negative", "negative"],
+    ["GIMP", "Hacker News", "50575581", "positive", "positive", "positive"],
+    ["GIMP", "Lemmy", "lemmy.zip/31115010", "negative", "negative", "negative"],
+    ["GIMP", "Lemmy", "lemmy.zip/31101502", "positive", "positive", "positive"],
+    ["GIMP", "Lemmy", "lemmy.world/27519743", "mixed", "negative", "negative"],
+    ["GIMP", "Lemmy", "lemmy.ca/27306703", "positive", "positive", "positive"],
+    ["GIMP", "Lemmy", "piefed.ca/7578040", "negative", "negative", "negative"],
+    ["GIMP", "Lemmy", "lemmy.dbzer0.com/29998327", "negative", "skip", "skip"],
+    ["GIMP", "Lemmy", "feddit.uk/29579699", "positive", "positive", "positive"],
+    [
+      "GIMP",
+      "Lemmy",
+      "piefed.social/14041576",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Lemmy",
+      "piefed.social/14034359",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "GIMP",
+      "Lemmy",
+      "lemmy.world/27133450",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Inkscape", "Hacker News", "51025806", "negative", "negative", "negative"],
+    ["Inkscape", "Hacker News", "51021915", "negative", "negative", "negative"],
+    ["Inkscape", "Hacker News", "51021218", "positive", "positive", "positive"],
+    ["Inkscape", "Hacker News", "50654537", "negative", "negative", "negative"],
+    ["Inkscape", "Hacker News", "50392517", "negative", "negative", "negative"],
+    ["Inkscape", "Hacker News", "50012274", "positive", "positive", "positive"],
+    ["Inkscape", "Hacker News", "49960010", "positive", "skip", "skip"],
+    ["Inkscape", "Hacker News", "49959674", "negative", "negative", "negative"],
+    [
+      "Inkscape",
+      "Lemmy",
+      "lemmy.ca/27306703",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Lemmy",
+      "quokk.au/7289794",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Inkscape", "Lemmy", "lemmy.ca/26222336", "mixed", "mixed", "mixed"],
+    [
+      "Inkscape",
+      "Lemmy",
+      "pawb.social/25192762",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Inkscape",
+      "Lemmy",
+      "discuss.tchncs.de/29152426",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Inkscape", "Lemmy", "lemmy.world/26413315", "mixed", "mixed", "mixed"],
+    [
+      "Inkscape",
+      "Lemmy",
+      "sopuli.xyz/25803134",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Lemmy",
+      "lemmy.zip/28994875",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Lemmy",
+      "slrpnk.net/24483469",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Inkscape",
+      "Lemmy",
+      "pawb.social/24411772",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["draw.io", "Hacker News", "49863184", "positive", "positive", "positive"],
+    ["draw.io", "Hacker News", "49156103", "mixed", "negative", "negative"],
+    ["draw.io", "Hacker News", "49013205", "positive", "skip", "skip"],
+    ["draw.io", "Hacker News", "48567946", "negative", "negative", "negative"],
+    ["draw.io", "Hacker News", "47790925", "positive", "positive", "positive"],
+    ["draw.io", "Hacker News", "47571786", "positive", "positive", "positive"],
+    [
+      "draw.io",
+      "Lemmy",
+      "sh.itjust.works/29532464",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "draw.io",
+      "Lemmy",
+      "feddit.org/15036826",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "draw.io",
+      "Lemmy",
+      "programming.dev/25133330",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "draw.io",
+      "Lemmy",
+      "lemmy.world/20779809",
+      "mixed",
+      "positive",
+      "positive"
+    ],
+    [
+      "draw.io",
+      "Lemmy",
+      "lemmy.world/10780387",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "draw.io",
+      "Lemmy",
+      "reddrefuge.com/1202217",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "draw.io",
+      "Lemmy",
+      "sh.itjust.works/4578820",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["draw.io", "Lemmy", "lemmy.ml/4974009", "mixed", "mixed", "mixed"],
+    [
+      "draw.io",
+      "Mastodon",
+      "117643608376183785",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "draw.io",
+      "Mastodon",
+      "116403795280531176",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Scribus", "Hacker News", "50992164", "positive", "positive", "positive"],
+    ["Scribus", "Hacker News", "48133861", "positive", "positive", "positive"],
+    ["Scribus", "Hacker News", "44534301", "positive", "positive", "positive"],
+    ["Scribus", "Hacker News", "43264326", "mixed", "mixed", "mixed"],
+    ["Scribus", "Hacker News", "47654418", "negative", "negative", "negative"],
+    ["Scribus", "Hacker News", "44529334", "negative", "negative", "negative"],
+    ["Scribus", "Hacker News", "43237735", "negative", "negative", "negative"],
+    ["Scribus", "Hacker News", "40199394", "negative", "negative", "negative"],
+    ["Scribus", "Hacker News", "39206760", "negative", "negative", "negative"],
+    [
+      "Scribus",
+      "Lemmy",
+      "lemmy.ml/28738742",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Scribus",
+      "Lemmy",
+      "piefed.world/6664853",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Scribus",
+      "Lemmy",
+      "piefed.social/11041247",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Scribus", "Lemmy", "lemmy.ca/21268030", "mixed", "mixed", "mixed"],
+    ["Scribus", "Lemmy", "lemmy.world/20725271", "mixed", "mixed", "mixed"],
+    [
+      "Scribus",
+      "Lemmy",
+      "discuss.tchncs.de/18101765",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Scribus", "Lemmy", "lemm.ee/19956607", "mixed", "negative", "mixed"],
+    [
+      "Scribus",
+      "Lemmy",
+      "programming.dev/15312459",
+      "mixed",
+      "negative",
+      "mixed"
+    ],
+    [
+      "Scribus",
+      "AlternativeTo",
+      "2026-08-05",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Scribus",
+      "AlternativeTo",
+      "2025-08-06",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Scribus",
+      "AlternativeTo",
+      "2025-04-06",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Ente Photos",
+      "Hacker News",
+      "50959699",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Hacker News",
+      "50438257",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Hacker News",
+      "48770317",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Ente Photos",
+      "Hacker News",
+      "47826348",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Lemmy",
+      "discuss.tchncs.de/23463453",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Lemmy",
+      "belgae.social/977455",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Lemmy",
+      "lemmy.zip/16428117",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Lemmy",
+      "programming.dev/12588086",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Lemmy",
+      "discuss.tchncs.de/10343097",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Lemmy",
+      "lemmy.dbzer0.com/9795820",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Mastodon",
+      "116156366022239495",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "Mastodon",
+      "115714846998074065",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "Ente Photos",
+      "Mastodon",
+      "115336583286733441",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "AlternativeTo",
+      "2026-11-04",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "AlternativeTo",
+      "2026-10-31",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "AlternativeTo",
+      "2026-10-20",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "AlternativeTo",
+      "2026-09-15",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Ente Photos",
+      "AlternativeTo",
+      "2025-08-25",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "InvokeAI",
+      "Lemmy",
+      "reddthat.com/18074085",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "InvokeAI",
+      "Lemmy",
+      "lemm.ee/5375625",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "InvokeAI",
+      "Lemmy",
+      "lemm.ee/4129920",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["InvokeAI", "AlternativeTo", "2024-07-17", "mixed", "mixed", "mixed"],
+    [
+      "LilyPond and Frescobaldi",
+      "Hacker News",
+      "48835683",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Hacker News",
+      "46356038",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Hacker News",
+      "41374168",
+      "mixed",
+      "mixed",
+      "mixed"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Lemmy",
+      "lemmy.ml/25064352",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Lemmy",
+      "lemmy.world/22902298",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Lemmy",
+      "lemmy.world/18587496",
+      "mixed",
+      "negative",
+      "negative"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Lemmy",
+      "lemmy.ml/15600311",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Lemmy",
+      "lemm.ee/16923112",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Mastodon",
+      "117468435533093167",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "LilyPond and Frescobaldi",
+      "Mastodon",
+      "117458303868863170",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["Umami", "Hacker News", "50725507", "negative", "skip", "skip"],
+    ["Umami", "Hacker News", "48979776", "positive", "positive", "positive"],
+    [
+      "Umami",
+      "Lemmy",
+      "programming.dev/23514030",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Umami",
+      "Mastodon",
+      "117076570228779530",
+      "negative",
+      "negative",
+      "negative"
+    ],
+    ["Umami", "AlternativeTo", "2026-12-15", "mixed", "negative", "mixed"],
+    [
+      "Umami",
+      "AlternativeTo",
+      "2025-07-11",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    [
+      "Umami",
+      "AlternativeTo",
+      "2024-11-30",
+      "positive",
+      "positive",
+      "positive"
+    ],
+    ["ChartDB", "Hacker News", "44973318", "positive", "mixed", "mixed"],
+    ["ChartDB", "Lemmy", "lemmy.today/14018147", "mixed", "mixed", "mixed"],
+    [
+      "ChartDB",
+      "Mastodon",
+      "113978141947716392",
+      "negative",
+      "mixed",
+      "negative"
+    ],
+    [
+      "muCommander",
+      "AlternativeTo",
+      "2023-03-05",
+      "positive",
+      "positive",
+      "positive"
+    ]
   ]
 }

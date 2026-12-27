@@ -131,6 +131,8 @@ export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   href?: string | undefined;
   /** We looked for reports, so none means that we found none. */
   searched?: boolean;
+  /** A caveat about where or how these reports were written. */
+  note?: string;
 };
 
 export function isRecounted(name: string): name is keyof typeof recounts {
@@ -143,6 +145,17 @@ function triple(counts: number[], name: string) {
     throw new Error("Incomplete community counts for " + name);
   return counts;
 }
+
+// English for the guides. The interface translates the same keys.
+export const reportNotes = {
+  newerOnComputer:
+    "The iPhone and iPad reports are the earlier ones. The newer ones are mostly about using it on a computer or the web.",
+  macLaunch:
+    "Two of the negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
+  alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
+};
+export const reportNote = (note: string | undefined) =>
+  note && note in reportNotes ? (note as keyof typeof reportNotes) : undefined;
 
 export const feedbackMeaning =
   "These reports describe individual experiences. They don’t represent everyone who uses the app.";
@@ -230,6 +243,7 @@ export function feedbackSummary({
   sources,
   bugReports,
   searched,
+  note,
 }: Reports) {
   const counts = [0, 1, 2].map((i) =>
     sources.reduce((sum, source) => sum + (source.counts[i] ?? 0), 0),
@@ -248,6 +262,7 @@ export function feedbackSummary({
       unscored: undefined,
       phoneNote: undefined,
       mobile: undefined,
+      note: undefined,
     } as const;
   const mobile = sources
     .find(({ label }) => label === "Apple App Store (iPhone and iPad)")
@@ -281,6 +296,7 @@ export function feedbackSummary({
     unscored,
     phoneNote,
     mobile,
+    note: reportNote(note),
   } as const;
 }
 
@@ -301,7 +317,7 @@ export function feedbackMarkdown({
     [feedbackLabels.love, love],
     [feedbackLabels.miss, miss],
   ].flatMap(([label, body]) => (body ? [`**${label}**\n\n${body}`] : []));
-  const { counts, text, unscored, phoneNote, finding } =
+  const { counts, text, unscored, phoneNote, finding, note } =
     feedbackSummary(reports);
   const { score, count } = benchmarkFeedback(reports.sources);
   const names = reports.sources
@@ -324,6 +340,7 @@ export function feedbackMarkdown({
       ? [finding ? enUS.feedback[finding] : countedReports(count)]
       : []),
     ...(phoneNote ? [phoneNote] : []),
+    ...(note ? [reportNotes[note]] : []),
     ...(topics.length ? topics : takeaway ? [takeaway] : []),
     ...quotes.map(({ text, source, href }) =>
       quoteMarkdown(text, source, href),
