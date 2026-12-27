@@ -409,12 +409,12 @@
       "t": "选择 Window → Workspace → Essentials，返回停靠面板的布局。"
     },
     "mod:figcraft-original-tabs:intro": {
-      "h": "7d635b1c1324",
-      "t": "在比较设计稿时，**在独立标签页之间切换**。"
+      "h": "4eb504528e16",
+      "t": "**在不关闭任何文件的情况下切换设计方案。** 在一个标签页中打开参考文件，同时在另一个标签页中完善新版本。"
     },
     "mod:figcraft-original-tabs:points.0": {
-      "h": "e6c8aa76b8d6",
-      "t": "每个标签页都会显示文件名。你可以在制作另一个设计时保持参考文件打开。"
+      "h": "d3bbfb7005ca",
+      "t": "文件名会显示在标签页上，因此即使设计外观相似，您也能区分各个版本。"
     },
     "mod:figcraft-original-tabs:howTo": {
       "h": "b36a0cb97073",
@@ -565,8 +565,8 @@
       "t": "打开 Export image 并启用 Include grid。"
     },
     "mod:excalidraw-highlight-words:intro": {
-      "h": "ce5d2e6462cd",
-      "t": "用黄色**高亮“Friday”**，并将整句话保留在同一个文本框中。"
+      "h": "bb490f9bf551",
+      "t": "**突出显示句子的一部分**，无需将其拆分为单独的文本框。截止日期或决定事项可以醒目显示，而整条备注仍可编辑。"
     },
     "mod:excalidraw-highlight-words:points.0": {
       "h": "4d51bdb9db17",
@@ -2217,8 +2217,8 @@
       "t": "您可以先把看起来最清晰的预览排在前面，再恢复原来的顺序。"
     },
     "mod:immich-rank-sharpness:points.1": {
-      "h": "02398730fea5",
-      "t": "排序依据是缩略图，因此删除照片前请先在原图中检查细节。"
+      "h": "cd106200cea9",
+      "t": "Immich 会比较缩略图。排名接近的两张照片在全尺寸下仍可能在细节上不同。"
     },
     "mod:immich-rank-sharpness:howTo": {
       "h": "37f2a9d80fe8",
@@ -2313,8 +2313,8 @@
       "t": "选择 Copy chapters，检查时间戳，然后复制列表。"
     },
     "mod:clips-loop-selection:intro": {
-      "h": "aff9289bfdaf",
-      "t": "**重听一段难懂的语音**时，无需每次都拖动播放头回到开头。"
+      "h": "e69f4cb93b19",
+      "t": "**反复播放一句难懂的语音**，无需每次都拖动播放头返回。转录文本可让您通过选择词语（而非时间戳）来设置循环的起止点。"
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2413,8 +2413,8 @@
       "t": "从电子表格中复制区域，然后粘贴到 StackEdit 编辑器中。"
     },
     "mod:stackedit-check-anchors:intro": {
-      "h": "f64218b51dcc",
-      "t": "找出重命名标题后**失效的链接**。"
+      "h": "1cc6fc63000d",
+      "t": "**重命名标题后查找失效链接。** StackEdit 会一起检查文档中的章节链接，您无需逐个手动跟进。"
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2429,8 +2429,8 @@
       "t": "在预览中右键点击指向某个部分的链接，然后选择 Check anchors。"
     },
     "mod:mermaid-rename-node:intro": {
-      "h": "c3d1440e6d9b",
-      "t": "**只有在查看所有将要更改的行之后**，才重命名流程图节点 ID。"
+      "h": "8ca83eef950d",
+      "t": "**在整个图表中重命名流程图节点。** 预览引用其 ID 的行，以便在编辑代码前查看哪些连接会改变。"
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2553,8 +2553,8 @@
       "t": "选择一个具有纯色填充或描边的形状，然后从主菜单或画布上下文菜单中选择 Select matching paint。"
     },
     "mod:graphviz-trace-branch:intro": {
-      "h": "ac7a72c49583",
-      "t": "**查看所选节点永远无法到达哪些已渲染节点**，无需改写 DOT 源代码。"
+      "h": "ecfd7fab6a8a",
+      "t": "**查看分支的去向。** Graphviz 会弱化从所选节点无法到达的图表部分，同时保持您的 DOT 源代码不变。"
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2565,12 +2565,12 @@
       "t": "右键点击任意已渲染节点并选择 Trace branch，它永远无法到达的节点会变暗。按 Escape 清除。"
     },
     "mod:graphviz-shortest-route:intro": {
-      "h": "8852fddc1ab6",
-      "t": "**查看两个节点之间边数最少的路径**，该路径会在已渲染的图中高亮显示。"
+      "h": "8ad917e58f5e",
+      "t": "**查找两个节点之间的最少步数。** Graphviz 会在图表中突出显示路线，您可以沿着它穿过复杂的连接。"
     },
     "mod:graphviz-shortest-route:points.0": {
-      "h": "15a5e044dc12",
-      "t": "横幅会列出该路径及其经过的边数。"
+      "h": "ec19aabf6d49",
+      "t": "横幅按顺序列出节点，并计算它们之间的边数。它衡量的是连接数，而不是屏幕上的距离。"
     },
     "mod:graphviz-shortest-route:howTo": {
       "h": "ce0c4c0e8b8d",
@@ -3691,6 +3691,38 @@
     "mod:wordcraft-find-repeats:points.2": {
       "h": "cbaf7d335f75",
       "t": "检查不会进行任何修改。修订文档后可再次运行。"
+    },
+    "mod:brave-ask-my-tabs:intro": {
+      "h": "26086c234eb9",
+      "t": "**就多个标签页提出一个问题。** Brave 将相关文本和链接汇集到一条消息中，您可以在分享前编辑该消息。"
+    },
+    "mod:brave-ask-my-tabs:points.0": {
+      "h": "bd8f40312ef3",
+      "t": "仅读取您选择的标签页。每段摘录都附有其页面标题和链接。"
+    },
+    "mod:brave-ask-my-tabs:points.1": {
+      "h": "14bcab96a7e4",
+      "t": "如果页面发生更改或无法读取，消息会列出跳过的标签页并说明原因。"
+    },
+    "mod:brave-ask-my-tabs:howTo": {
+      "h": "36e78415124c",
+      "t": "选择 Compare selected tabs，挑选页面并输入您的问题。选择 Edit message，在将文本复制到聊天前先查看。"
+    },
+    "mod:svgedit-merge-shades:intro": {
+      "h": "0e909f8b8a7e",
+      "t": "**将几乎相同的填充色合并为一种颜色。** SVG-Edit 将相似的纯色分组，您无需逐个选择图形即可简化调色板。"
+    },
+    "mod:svgedit-merge-shades:points.0": {
+      "h": "1bf6504b3870",
+      "t": "预览可让您保留有意留下的差异，例如按钮悬停状态的较深色调。"
+    },
+    "mod:svgedit-merge-shades:points.1": {
+      "h": "9abf737128b1",
+      "t": "Escape 可取消预览。合并后，一次 Undo 即可恢复所有原始色调。"
+    },
+    "mod:svgedit-merge-shades:howTo": {
+      "h": "0528567dc3ca",
+      "t": "从 SVG-Edit 菜单中选择 Merge shades。取消选择您希望保持独立的分组，然后选择 Merge。"
     }
   }
 }

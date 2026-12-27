@@ -409,12 +409,12 @@
       "t": "도킹된 레이아웃으로 돌아가려면 Window → Workspace → Essentials를 선택하세요."
     },
     "mod:figcraft-original-tabs:intro": {
-      "h": "7d635b1c1324",
-      "t": "디자인을 비교하면서 **별도 탭으로 오가며 전환**하세요."
+      "h": "4eb504528e16",
+      "t": "**두 파일을 모두 닫지 않고 디자인 사이를 전환하세요.** 한 탭에 참조 자료를 열어 둔 채 다른 탭에서 새 버전을 다듬을 수 있습니다."
     },
     "mod:figcraft-original-tabs:points.0": {
-      "h": "e6c8aa76b8d6",
-      "t": "각 탭에 파일 이름이 표시됩니다. 다른 디자인을 작업하면서 참고 파일을 열어 둘 수 있습니다."
+      "h": "d3bbfb7005ca",
+      "t": "탭에 파일 이름이 표시되므로 디자인이 비슷해 보여도 버전을 구분할 수 있습니다."
     },
     "mod:figcraft-original-tabs:howTo": {
       "h": "b36a0cb97073",
@@ -565,8 +565,8 @@
       "t": "Export image를 열고 Include grid를 켜세요."
     },
     "mod:excalidraw-highlight-words:intro": {
-      "h": "ce5d2e6462cd",
-      "t": "문장 전체를 하나의 텍스트 상자에 유지한 채 노란색으로 **“Friday”를 강조 표시**하세요."
+      "h": "bb490f9bf551",
+      "t": "**문장의 일부를 강조 표시**하면 별도 텍스트 상자로 나누지 않아도 됩니다. 마감일이나 결정을 돋보이게 하면서 메모 전체는 편집 가능하게 유지할 수 있습니다."
     },
     "mod:excalidraw-highlight-words:points.0": {
       "h": "4d51bdb9db17",
@@ -2217,8 +2217,8 @@
       "t": "가장 선명해 보이는 미리보기를 앞에 배치한 다음 원래 순서로 되돌릴 수 있습니다."
     },
     "mod:immich-rank-sharpness:points.1": {
-      "h": "02398730fea5",
-      "t": "순위는 썸네일을 기준으로 매겨지므로 삭제하기 전에 전체 사진에서 세부 사항을 확인하세요."
+      "h": "cd106200cea9",
+      "t": "Immich는 썸네일을 비교합니다. 순위가 가까운 사진 두 장도 전체 크기에서는 세밀한 부분이 다를 수 있습니다."
     },
     "mod:immich-rank-sharpness:howTo": {
       "h": "37f2a9d80fe8",
@@ -2313,8 +2313,8 @@
       "t": "Copy chapters를 선택하고 타임스탬프를 확인한 다음 목록을 복사하세요."
     },
     "mod:clips-loop-selection:intro": {
-      "h": "aff9289bfdaf",
-      "t": "재생 헤드를 매번 되돌리지 않고 **까다로운 대사를 다시 들어보세요**."
+      "h": "e69f4cb93b19",
+      "t": "**말하기 어려운 한 문장을 반복 재생**하려면 재생 헤드를 매번 뒤로 끌 필요가 없습니다. 트랜스크립트에서는 타임스탬프 대신 단어를 선택해 반복 구간의 양쪽 끝을 설정할 수 있습니다."
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2413,8 +2413,8 @@
       "t": "표 계산 프로그램에서 범위를 복사해 StackEdit 편집기에 붙여넣으세요."
     },
     "mod:stackedit-check-anchors:intro": {
-      "h": "f64218b51dcc",
-      "t": "제목을 바꾼 뒤 **작동하지 않게 된 링크를 찾아보세요**."
+      "h": "1cc6fc63000d",
+      "t": "**제목 이름을 바꾼 뒤 깨진 링크를 찾으세요.** StackEdit는 문서의 섹션 링크를 함께 확인하므로 하나씩 직접 따라갈 필요가 없습니다."
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2429,8 +2429,8 @@
       "t": "미리보기에서 섹션 링크를 마우스 오른쪽 버튼으로 클릭하고 Check anchors를 선택하세요."
     },
     "mod:mermaid-rename-node:intro": {
-      "h": "c3d1440e6d9b",
-      "t": "**변경되는 모든 줄을 확인한 후에만** 순서도 노드 ID를 바꾸세요."
+      "h": "8ca83eef950d",
+      "t": "**다이어그램 전체에서 흐름도 노드의 이름을 바꾸세요.** 코드를 편집하기 전에 어떤 연결이 바뀔지 볼 수 있도록 해당 ID를 참조하는 줄을 미리 보세요."
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2553,8 +2553,8 @@
       "t": "단색 채우기나 선이 있는 도형을 선택한 다음 기본 메뉴나 캔버스 컨텍스트 메뉴에서 Select matching paint를 선택하세요."
     },
     "mod:graphviz-trace-branch:intro": {
-      "h": "ac7a72c49583",
-      "t": "DOT 소스를 다시 쓰지 않고 **선택한 노드에서 절대로 도달할 수 없는 렌더링된 노드를 확인하세요**."
+      "h": "ecfd7fab6a8a",
+      "t": "**가지가 어디로 이어지는지 확인하세요.** Graphviz는 선택한 노드에서 도달할 수 없는 다이어그램 부분을 흐리게 표시하고 DOT 소스는 그대로 둡니다."
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2565,12 +2565,12 @@
       "t": "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭하고 Trace branch를 선택하면 도달할 수 없는 노드가 흐려집니다. 지우려면 Escape를 누르세요."
     },
     "mod:graphviz-shortest-route:intro": {
-      "h": "8852fddc1ab6",
-      "t": "렌더링된 그래프에서 **두 노드 사이의 간선 수가 가장 적은 경로를 강조 표시**해 확인하세요."
+      "h": "8ad917e58f5e",
+      "t": "**두 노드 사이의 가장 적은 단계 수를 찾으세요.** Graphviz는 다이어그램에서 경로를 강조 표시하므로 복잡하게 얽힌 연결 속에서도 경로를 따라갈 수 있습니다."
     },
     "mod:graphviz-shortest-route:points.0": {
-      "h": "15a5e044dc12",
-      "t": "경로와 사용하는 간선 수가 배너에 표시됩니다."
+      "h": "ec19aabf6d49",
+      "t": "배너는 노드를 순서대로 나열하고 노드 사이의 간선 수를 셉니다. 화면상의 거리가 아니라 연결을 측정합니다."
     },
     "mod:graphviz-shortest-route:howTo": {
       "h": "ce0c4c0e8b8d",
@@ -3691,6 +3691,38 @@
     "mod:wordcraft-find-repeats:points.2": {
       "h": "cbaf7d335f75",
       "t": "이 검사는 문서를 수정하지 않습니다. 문서를 고친 뒤 다시 실행하세요."
+    },
+    "mod:brave-ask-my-tabs:intro": {
+      "h": "26086c234eb9",
+      "t": "**여러 탭에 대해 하나의 질문을 하세요.** Brave는 관련 텍스트와 링크를 모아 공유 전에 편집할 수 있는 메시지로 만들어 줍니다."
+    },
+    "mod:brave-ask-my-tabs:points.0": {
+      "h": "bd8f40312ef3",
+      "t": "선택한 탭만 읽습니다. 각 발췌에는 페이지 제목과 링크가 함께 표시됩니다."
+    },
+    "mod:brave-ask-my-tabs:points.1": {
+      "h": "14bcab96a7e4",
+      "t": "페이지가 변경되었거나 읽을 수 없는 경우, 메시지에 건너뛴 탭과 그 이유가 표시됩니다."
+    },
+    "mod:brave-ask-my-tabs:howTo": {
+      "h": "36e78415124c",
+      "t": "Compare selected tabs를 선택하고 페이지를 고른 뒤 질문을 입력하세요. 텍스트를 채팅에 복사하기 전에 검토하려면 Edit message를 선택하세요."
+    },
+    "mod:svgedit-merge-shades:intro": {
+      "h": "0e909f8b8a7e",
+      "t": "**거의 동일한 채우기를 하나의 색으로 바꾸세요.** SVG-Edit는 비슷한 단색을 그룹화하므로 도형을 하나씩 선택하지 않고도 팔레트를 단순화할 수 있습니다."
+    },
+    "mod:svgedit-merge-shades:points.0": {
+      "h": "1bf6504b3870",
+      "t": "미리 보기에서는 버튼의 호버 상태에 더 어두운 색조를 쓰는 것처럼 의도한 차이를 유지할 수 있습니다."
+    },
+    "mod:svgedit-merge-shades:points.1": {
+      "h": "9abf737128b1",
+      "t": "Escape를 누르면 미리 보기가 취소됩니다. 병합 후에는 Undo 한 번으로 원래 색조를 모두 복원할 수 있습니다."
+    },
+    "mod:svgedit-merge-shades:howTo": {
+      "h": "0528567dc3ca",
+      "t": "SVG-Edit 메뉴에서 Merge shades를 선택하세요. 분리해 두고 싶은 그룹의 선택을 해제하고 Merge를 선택하세요."
     }
   }
 }
