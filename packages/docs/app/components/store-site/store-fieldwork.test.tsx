@@ -1596,6 +1596,11 @@ it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grade
   expect(scores[1]).toBeCloseTo(55.22, 2);
   expect(scores[2]).toBeCloseTo(54.88, 2);
   expect(originalScores.performance).toBe(100);
+  for (const id of ["compositor", "photocraft"]) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    expect(reviewReport(review).originalScores.performance).toBe(100);
+  }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("GIMP")).toBeCloseTo(100, 2);

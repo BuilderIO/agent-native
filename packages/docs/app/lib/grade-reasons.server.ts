@@ -691,13 +691,7 @@ export const gradeReasons: Partial<
     Thunderbird: {},
   },
   "alternatives/photoshop": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "alternatives/pitch": {
@@ -1119,13 +1113,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/compositor": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "reviews/concat": {
@@ -1520,13 +1508,7 @@ export const gradeReasons: Partial<
     PdfCraft: {},
   },
   "reviews/photocraft": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
   },
   "reviews/posthog": {
     Amplitude: {

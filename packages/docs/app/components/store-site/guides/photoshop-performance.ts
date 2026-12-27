@@ -1,6 +1,9 @@
 import type { Trial } from "../store-fieldwork";
 import { photocraftCompositorPerformance } from "./photocraft-compositor-performance";
 
+const summary =
+  "**Photoshop was fastest on all three jobs.** It wrote the PNG in 0.6 seconds, against 1.4 in GIMP and 2.0 in PhotoCraft. GIMP and PhotoCraft opened the file in about the same time. PhotoCraft resized faster than GIMP.";
+
 export const photoshopMacTrial: Trial = {
   platform: "mac",
   graded: true,
@@ -8,8 +11,7 @@ export const photoshopMacTrial: Trial = {
   fullGroup: true,
   metric: "Photoshop, GIMP and PhotoCraft on a Mac",
   scope: "Three to five rounds on one Mac · December 27, 2026",
-  summary:
-    "**Photoshop was fastest on all three jobs.** It wrote the PNG in 0.6 seconds, against 1.4 in GIMP and 2.0 in PhotoCraft. GIMP and PhotoCraft opened the file in about the same time. PhotoCraft resized faster than GIMP.",
+  summary,
   method:
     "On December 27, 2026, we ran Photoshop 2027 (28.1.0), GIMP 3.2.8 and PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113 on one M4 Mac mini with 16 GB of memory and macOS 26.6.2. All three used the same 7,680 × 5,760 PSD with two layers. After practice, we ran three rounds of all jobs, then two more of the PNG export and resize because some of those times varied by more than 15%. We changed the order each time, and the middle time counts for each job. We timed opening from handing over the file until the picture appeared. For PhotoCraft that includes its memory warning. A script confirmed the warning, and about 0.43 seconds of each opening was our timer waiting to do so. The PNG clock stopped at the last change to the file. We had planned to time Photoshop’s PNG until its script returned (median 1.15 seconds). After seeing the results we switched to the finished file (0.59 seconds), because that’s how we timed GIMP and PhotoCraft. Its opening and resizing times end when the script returned after telling Photoshop to redraw, and we didn’t check on screen that the picture had appeared by then. GIMP and PhotoCraft end when the picture stopped changing. An empty Photoshop script took about 0.08 seconds, which we left in its times. GIMP’s resizes ranged from 3.14 to 3.65 seconds, with a median of 3.20, and we don’t know why they varied that much. None of this changes a grade. Every PNG matched the original pixel for pixel, and every resized picture kept both layers at 3,840 × 2,880.",
   source:
