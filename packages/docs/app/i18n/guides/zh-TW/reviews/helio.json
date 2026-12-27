@@ -133,8 +133,8 @@
       "t": "預期狀況"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "2bc8e8952d2f",
-      "t": "尚未用 Live 匯出的檔案測試"
+      "h": "ffeb54aa6d7e",
+      "t": "依其程式碼可匯入 MIDI"
     },
     "rev:helio:compat.table.row[0].c[1]": {
       "h": "56afd6cf1d66",

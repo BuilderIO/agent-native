@@ -145,8 +145,8 @@
       "t": "Univer 将 **Excel 导入和导出列为商业版功能**，价格每月 $99 起。我们尚未试用商业版。"
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "未检查粘贴的单元格"
+      "h": "deba899946cd",
+      "t": "按其代码内置粘贴功能"
     },
     "rev:univer:compat.table.row[1].c[1]": {
       "h": "c089192987fa",

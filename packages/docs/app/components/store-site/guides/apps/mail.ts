@@ -68,7 +68,12 @@ export const mail: AppGuide = {
         {
           app: "Gmail account",
           cells: [
-            { status: "unknown", text: "Listed, not tested" },
+            {
+              status: "verified",
+              text: "Signs in with Google",
+              source:
+                "https://github.com/BuilderIO/agent-native/tree/main/templates/mail",
+            },
             "Our listing says you can use the Gmail account you already have. **You can keep using Gmail beside it**.",
           ],
         },
