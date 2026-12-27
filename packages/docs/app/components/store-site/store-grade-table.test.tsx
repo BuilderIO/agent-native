@@ -1717,7 +1717,7 @@ it.each([
     "vs-code",
     "B",
     // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "VS Code (OSS) and Zed got their speed letters in our test with VS Code. Cursor wasn’t in that test.",
+    "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there, so it has no speed grade here.",
   ],
   [
     "google-sheets",
