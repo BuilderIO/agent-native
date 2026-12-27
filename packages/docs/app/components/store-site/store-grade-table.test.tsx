@@ -2058,6 +2058,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: The new Lucidchart test is separate from the Linux flowchart trial.
+    mermaid:
+      "Mermaid Live Editor and Lucidchart were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: Super Productivity keeps its December 26 grade.
     "super-productivity":
       "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",

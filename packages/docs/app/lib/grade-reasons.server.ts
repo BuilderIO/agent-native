@@ -529,11 +529,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
-        status: "Not tested",
-      },
     },
     "Mermaid Live Editor": {},
     drawDB: {},
@@ -1326,11 +1321,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
       },
     },
     "Mermaid Live Editor": {},

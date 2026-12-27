@@ -309,6 +309,12 @@ it("fails instead of guessing which round a time is from", () => {
     })),
   };
   expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
+  expect(() =>
+    speedScores(names, {
+      ...mixed,
+      extendedTasks: ["Job 0", "Job 1", "Job 2"],
+    }),
+  ).toThrow("Apps ran different rounds");
 });
 
 it("scores an app from its own session, and shows times without a grade", () => {
