@@ -836,14 +836,6 @@
       "h": "5f1009f86533",
       "t": "Sin registro público"
     },
-    "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "2e9bdaaf987f",
-      "t": "Cursor y VS Code tardaron aproximadamente lo mismo en tres tareas con archivos grandes. Todavía no hay ninguna nota porque Zed aún no ha terminado la misma prueba."
-    },
-    "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sin nota"
-    },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
       "t": "No pudimos confirmar si la versión que instala Get incluye Copilot o admite cuadernos, depuración y pruebas."
@@ -860,25 +852,25 @@
       "h": "6cd49c0652e4",
       "t": "Aún sin probar"
     },
-    "cmp:cursor:speed[Zed]": {
-      "h": "5afa3dcd0586",
-      "t": "Las notas de velocidad de VS Code (OSS) y Zed proceden de nuestra prueba del 24 de diciembre frente a VS Code. Cursor no estaba en esa prueba."
-    },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "5afa3dcd0586",
-      "t": "Las notas de velocidad de VS Code (OSS) y Zed proceden de nuestra prueba del 24 de diciembre frente a VS Code. Cursor no estaba en esa prueba."
+      "h": "f08301dd1ff0",
+      "t": "VS Code (OSS) tiene su nota de velocidad de nuestra prueba del 24 de diciembre. No participó en la prueba con Cursor."
     },
     "cmp:cursor:trial.scope": {
-      "h": "d2a466439f03",
-      "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "e4190445263b",
+      "t": "Tres a cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "5092fe16e37c",
-      "t": "Cursor y VS Code estuvieron muy igualados en tres archivos grandes. Cursor ordenó un poco más rápido. VS Code fue un poco más rápido al cambiar el texto a mayúsculas y eliminar los espacios sobrantes."
+      "h": "35a9bd4969f5",
+      "t": "**Zed fue mucho más rápido en las tres tareas con archivos grandes.** Cursor ordenó ligeramente más rápido que VS Code. VS Code fue ligeramente más rápido al pasar el texto a mayúsculas y al eliminar líneas duplicadas."
     },
     "cmp:cursor:trial.method": {
-      "h": "1b243ea371a0",
-      "t": "Usamos VS Code 1.151.1 de Microsoft y Cursor, ahora llamado Grok Build 3.36.4, sin sesión iniciada y con perfiles nuevos en un Mac mini M4 con 16 GB de memoria y macOS 26.6.2. Usamos archivos de texto inventados de 27, 49 y 42 MB. La misma extensión en cada editor ejecutó cada comando directamente y lo cronometró hasta que el archivo se guardó. Comprobamos los 30 archivos guardados. Esta prueba deja fuera el inicio, la apertura de archivos, la escritura, la IA y los proyectos con muchos archivos. Alternamos qué app iba primero. Planeamos tres rondas y añadimos dos después de que los tiempos de Cursor al pasar a mayúsculas variaran más de un 15%. No damos ninguna nota en esta prueba porque Zed ordenó mucho más rápido que VS Code el 24 de diciembre y todavía no ha terminado estas tareas. Esa prueba anterior usó archivos y tareas distintos, así que los tiempos no son directamente comparables."
+      "h": "461b6db7311f",
+      "t": "27 de diciembre de 2026 · Probamos Microsoft VS Code 1.151.1, Cursor (ahora Grok Build) 3.36.4 y Zed 1.33.0 en un Mac mini M4 con 16 GB de memoria y macOS 26.6.2. Usamos perfiles nuevos, sin iniciar sesión, y archivos de texto inventados de 27 y 49 MB. Comprobamos cada archivo guardado frente al resultado esperado. No medimos el arranque, la apertura de archivos, la escritura, la IA ni los proyectos con muchos archivos. Los archivos pequeños pueden dar resultados diferentes.\n\nEn VS Code y Cursor, una extensión cronometró cada comando hasta que la aplicación informó de que el archivo se había guardado. Zed no pudo ejecutarla, así que cronometramos desde justo antes del atajo de teclado hasta el último cambio del archivo en disco. VS Code y Cursor se turnaron para empezar primero en la ordenación y en las mayúsculas. Añadimos dos rondas a las tres previstas en ambas tareas porque los tiempos en mayúsculas de Cursor variaron más de un 15 %. Zed ejecutó esas tareas más tarde ese mismo día. Reiniciamos Zed antes de cada tarea y los demás una vez por ronda. Volver a comprobar ambas tareas reiniciando antes de cada una cambió los tiempos como máximo un 13.4 %, en el caso de las mayúsculas en VS Code. No pudimos eliminar los espacios finales en Zed en el archivo grande, así que elegimos la eliminación de duplicados antes de cronometrar esa tarea. Los tres se turnaron para empezar primero. La prueba del 24 de diciembre utilizó archivos y tareas diferentes, así que sus tiempos no son directamente comparables."
+    },
+    "cmp:cursor:trial.gn[Cursor]": {
+      "h": "094c211b181d",
+      "t": "Cursor tardó 2.5 segundos en ordenar 800,000 líneas y guardar. Zed tardó 0.2. VS Code fue aproximadamente tan lento como Cursor en las tres tareas con archivos grandes."
     }
   }
 }
