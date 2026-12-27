@@ -24,13 +24,13 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         src: "/store-preview/guides/ableton-live/ableton-live-main.webp",
         alt: "Session View in Ableton Live 12, with a grid of colored clips above a chain of devices",
         caption:
-          "Ableton and Live are trademarks of Ableton AG, which has no connection to this guide.",
+          "Session View: a grid of clips you can trigger live above a track’s instruments and effects.",
         source: "https://www.ableton.com/en/press/",
       },
     ],
     review: {
       intro:
-        "Live combines a timeline and a loop grid with recording and VST plug-ins in one studio you can buy outright, rather than rent.",
+        "**Live combines a timeline, a loop grid, recording and VST plug-ins** in one studio you can buy outright rather than rent.",
       good: [
         "**Arrangement can wait until the parts click.** In Session View you can fire off a new bass line while the drums keep playing, and one group says they leave the song’s order until mixdown.",
         "**Take comping is built in.** Live has tools for piecing a vocal or performance together from several recordings.",
@@ -103,14 +103,14 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       slides: [clipSlide(opendawPlay)],
       review: {
         intro:
-          "openDAW is the closer free match if you launch clips in Live and mix on a timeline. Use its website if you want to record or work with someone else, because the edition you install with Get needs developer tools and leaves both out.",
+          "**openDAW is the closer free match** if you launch clips in Live and mix on a timeline. Use its website to record or work with someone else, because the edition Get installs needs developer tools and leaves both out.",
         good: [
           "**Its built-in sounds are a real starting point.** One user praised its instruments, especially the physical modelling synthesis, so you can build a drum pattern and bass line without hunting for extras.",
           "**You can sketch and mix in the same project.** Launch clips until the parts work together, arrange them on the timeline and save the mix as audio.",
-          "**Tempo isn’t locked.** Its manual covers tempo automation to speed up a chorus or slow down an ending.",
+          "**Tempo isn’t locked.** openDAW documents tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**Your songs don’t follow you between editions.** The website and the edition you install with Get keep separate copies. You can save a song as an .odb bundle, but we haven’t checked whether it opens with its sounds on another Mac.",
+          "**Your songs don’t follow you between editions.** The website and the edition you install with Get keep separate copies. You can save a song as an .odb bundle, though we haven’t checked whether it opens with its sounds on another Mac.",
           "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
           "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],
@@ -123,8 +123,9 @@ export const abletonLiveAlternatives: AlternativesGuide = {
             kind: "good",
           },
           {
-            text: "I'd need that for it to be useful.",
-            source: "Hacker News, 2025, on VST plug-ins",
+            text: "It's a neat idea although I don't see anything indicating it supports VST and I'm not sure if it is even possible in a browser app. I'd need that for it to be useful.",
+            emphasis: "I don't see anything indicating it supports VST",
+            source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=45271311",
             kind: "bad",
           },
@@ -175,7 +176,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Helio is a focused MIDI sketchpad for writing melodies and chords, not a full recording studio.",
+          "**Helio is a focused MIDI sketchpad** for writing melodies and chords, not a full recording studio.",
         good: [
           "**Trying a risky chorus is painless.** Helio keeps a version history inside the project, so you can save a section, try another ending and go back if the first was better.",
           "**Ideas can start away from your desk.** One musician likes sketching on the go, and you can export the notes as MIDI to finish in another studio.",
@@ -251,7 +252,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
     heading: "Can I finish my Live projects in another app?",
     table: {
       takeaway:
-        "Keep the Live Set until exported audio and MIDI line up bar for bar.",
+        "Keep the Live Set **until exported audio and MIDI line up bar for bar**.",
       columns: ["Live Set (.als)", "Exported audio or MIDI", "What to expect"],
       rows: [
         {
@@ -267,7 +268,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "No .als loader in its code" },
             { status: "partial", text: "MIDI for parts to rewrite" },
-            "Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, export audio and use it in an app such as openDAW.",
+            "Export the part as MIDI to rewrite the notes in Helio. To keep the synth’s sound, **export audio for a timeline app such as openDAW**.",
           ],
         },
       ],
