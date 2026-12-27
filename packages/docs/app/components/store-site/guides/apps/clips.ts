@@ -245,17 +245,6 @@ export const clips: AppGuide = {
             "Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
           ],
         },
-        {
-          images: [
-            {
-              label: "Agent-Native Clips",
-              src: "/store-preview/guides/loom-alternatives/clips-recording.png",
-              alt: "A checkout walkthrough playing in Agent-Native Clips, with a list of chapters below the video and two comments beside it",
-              width: 2880,
-              height: 1800,
-            },
-          ],
-        },
       ],
     },
   ],
