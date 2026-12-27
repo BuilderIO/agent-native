@@ -1,4 +1,3 @@
-import sharedOffice from "../../../../scripts/store-evidence/fieldwork/office/shared.json";
 import type { Trial } from "../store-fieldwork";
 
 const paste = "Paste 25,000 rows of text into a blank sheet";
@@ -96,93 +95,72 @@ export const univerCalcLinuxTrial: Trial = {
   ],
 };
 
-const selectionSummary =
-  "**Selecting a block of cells took about the same time in both editors.** That tells you little about how quickly formulas update.";
-
 export const googleSheetsTrial: Trial = {
+  fullGroup: true,
+  platform: "mac",
   separateGradeSources: {
     shared: "GridCraft",
     other: "Excel",
     extra: "Univer Sheets",
     sentence:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
   },
-  metric: "Selecting cells in Google Sheets and Univer Sheets",
+  metric: "Recalculating, pasting and sorting a 120,000-row workbook",
   scope:
-    "Google Sheets moved to A28 in **13.65 ms** and the local Agent-Native version of Univer Sheets took **23.8 ms**. Selecting 30 names took about 25 ms in Google Sheets and 22 ms in Univer. These small differences cover selection only.",
-  summary: selectionSummary,
+    "Five rounds for recalculating and three for pasting and sorting · Mac · December 27, 2026",
+  gradeNotes: {
+    "Google Sheets":
+      "We timed Google Sheets against GridCraft’s web edition in Chrome on recalculating, pasting and sorting a 120,000-row Excel workbook. Google Sheets worked online and GridCraft ran on the Mac.",
+    GridCraft:
+      "GridCraft’s web edition earned a C in this test against Google Sheets. The table shows its Mac app’s grade from our Excel test.",
+  },
+  summary:
+    "**GridCraft recalculated 120,000 rows in 2.1 seconds, and Google Sheets took 6.2.** Google Sheets was faster at the other two jobs. It pasted 60,000 rows in 2.1 seconds against 3, and sorted the workbook in 2.3 seconds against 5.5.",
   method:
-    "December 21, 2026 · M4 Max · Chrome 159.0.8154.113. We opened Google’s public class list in view-only mode and loaded the same 186 cells in the Agent-Native version of Univer Sheets 1.6.3 in Chrome. After warmup we alternated six pairs per task. From A1 we timed Enter after typing A28 in the name box. From A2 we timed Command-Shift-Down. We stopped after two frames with the expected address and grid focus, then checked the highlighted rows and copied text. All 24 checks passed. Both editors selected the same 30 names in order. Google Sheets and Univer Sheets Core also produced the same eight totals in a separate formula check. December 19, 2026 · Google Sheets in Chrome on an M4 and Univer Sheets Core 1.6.3 on an M5 Pro. Both tests started with a paste. Sheets copied 54 cells for verification, while Univer read the totals directly. Different machines, scripted delays and background load rule out comparing these formula times. We didn’t test workbook import or export. On December 20, six additional pairs in Univer Sheets 1.6.3 on an M2 Pro timed a scripted paste and a formula update until the canvas received the expected values. Totals rose by 80 on all 12 sheets. In a separate test on the shared M5 Pro, Univer ran alongside an audio editor. We verified pasted cells, formula results and undo at both table sizes.",
-  source: "office/README.md",
+    "December 27, 2026 · We used the same Excel workbook in both apps, with 120,000 rows, 12 columns and formulas in five of them. Google Sheets opened it as an Excel file, without converting it to its own format. We didn’t test a sheet in Google’s format. Both apps ran in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. Google Sheets worked online. GridCraft web 0.20.0 ran from a copy on that Mac.\n\nFor recalculating, we changed one exchange rate. We pasted 60,000 rows into a new sheet and sorted all 120,000 by three columns. We used clicks and keys in Google Sheets, but a script gave GridCraft its commands directly, so GridCraft’s times leave out menus. We stopped at the last large change in the cells and checked every result.\n\nWe used the middle time for each job. Google Sheets went first in rounds 1, 3 and 4, and GridCraft in rounds 2 and 5. We added two rounds for recalculating because Google’s first three times ranged from 5.6 to 12.4 seconds. We don’t know why one took 12.4. Google’s times include its servers and our connection, which measured about 800 Mbps after round 3.\n\nGoogle Sheets once sorted by the wrong columns because our setup had failed, so we left that time out and repeated the sort. We planned to time a filter too, but it failed twice in practice and we timed pasting instead. With a 30,000-row workbook, GridCraft finished in under a second, so we chose the larger one.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-sheets-gridcraft/README.md",
+  images: [],
   runs: [
     {
       app: "Google Sheets",
       tasks: [
         {
-          task: "Go to cell A28",
-          ms: [11.3, 13.6, 14.2, 13.3, 13.7, 18],
-          rounds: [1, 2, 3, 4, 5, 6],
+          task: "Recalculate after changing one rate",
+          ms: [5569, 6154, 12406, 7274, 5838],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Select A2 through A31",
-          ms: [26.2, 23.1, 24.2, 28, 19.9, 25.3],
-          rounds: [1, 2, 3, 4, 5, 6],
+          task: "Paste 60,000 rows",
+          ms: [2051, 2026, 2078],
+          rounds: [1, 2, 3],
         },
         {
-          task: "Paste, fill eight totals and verify 54 copied cells",
-          attempts: 4,
-          ms: [2662, 2682, 2664, 2662],
-          rounds: [1, 2, 3, 4],
+          task: "Sort by three columns",
+          ms: [2339, 2246, 2261],
+          rounds: [1, 2, 3],
         },
       ],
     },
     {
-      app: "Univer Sheets",
-      tasks: [
-        { task: "Go to cell A28", ms: [32.1, 18, 23.5, 24.1, 18.6, 33.1] },
-        {
-          task: "Select A2 through A31",
-          ms: [28.7, 28.3, 20.3, 19.3, 17.1, 24.4],
-          rounds: [1, 2, 3, 4, 5, 6],
-        },
-      ],
-    },
-    {
-      app: "Univer Sheets Core",
+      app: "GridCraft",
       tasks: [
         {
-          task: "Paste the table and fill eight totals",
-          attempts: 4,
-          ms: [758, 755, 802, 827],
-          rounds: [1, 2, 3, 4],
+          task: "Recalculate after changing one rate",
+          ms: [2084, 2126, 2118, 2089, 2114],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Paste 24 rows",
-          ms: [66.1, 65.2, 69.4, 60.9, 62.9, 64.9],
-          rounds: [1, 2, 3, 4, 5, 6],
-          attempts: 6,
+          task: "Paste 60,000 rows",
+          ms: [2995, 3260, 2980],
+          rounds: [1, 2, 3],
         },
         {
-          task: "Edit and recalculate 24 rows",
-          ms: [71.5, 65.5, 74.9, 61.4, 63.0, 63.6],
-          rounds: [1, 2, 3, 4, 5, 6],
-          attempts: 6,
+          task: "Sort by three columns",
+          ms: [5381, 5729, 5493],
+          rounds: [1, 2, 3],
         },
-        {
-          task: "Paste 960 rows",
-          ms: [118.8, 118.5, 121.0, 121.9, 123.1, 119.7],
-          rounds: [1, 2, 3, 4, 5, 6],
-          attempts: 6,
-        },
-        {
-          task: "Edit and recalculate 960 rows",
-          ms: [70.2, 70.9, 72.7, 65.5, 68.9, 67.8],
-          rounds: [1, 2, 3, 4, 5, 6],
-          attempts: 6,
-        },
-        ...sharedOffice.univer,
       ],
     },
   ],
-  images: [],
 };

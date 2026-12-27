@@ -606,11 +606,15 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
 it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
   const guide = alternatives.find((page) => page.slug === "google-sheets");
   assert(guide);
-  const { rows, fieldwork } = guideScores(guide);
+  const { rows, originalScores, fieldwork } = guideScores(guide);
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Univer Sheets")).toBeCloseTo(51.68, 2);
-  expect(speed("Google Sheets")).toBeUndefined();
+  // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
+  const scores = speedScores(["Google Sheets", "GridCraft"], fieldwork?.trial);
+  expect(scores[0]?.score).toBeCloseTo(71.12, 2);
+  expect(scores[1]?.score).toBeCloseTo(67.58, 2);
+  expect(originalScores.performance).toBe(scores[0]?.score);
   const excelGuide = alternatives.find((page) => page.slug === "excel");
   assert(excelGuide);
   expect(speed("GridCraft")).toBe(
