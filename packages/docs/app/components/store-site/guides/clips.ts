@@ -1058,3 +1058,12 @@ export const texturecraftPaint: StudyClip = {
   height: 768,
   alt: "TextureCraft with a plain white ball on the left and its blank flat texture on the right. The pointer paints one wide dark-red stroke across the ball, which also appears on the flat texture, then the stroke is undone.",
 };
+
+export const effectcraftArctic: StudyClip = {
+  src: "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4?v=12ce631fe3",
+  poster:
+    "/store-preview/guides/after-effects/effectcraft-arctic-clip.webp?v=7503d04629",
+  width: 1280,
+  height: 800,
+  alt: "A film about Arctic Norway open in EffectCraft. The words Arctic Norway arrive letter by letter over a snowy river, a smaller line fades in below, and then the playhead returns to the start.",
+};

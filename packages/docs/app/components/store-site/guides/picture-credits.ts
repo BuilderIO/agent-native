@@ -564,6 +564,7 @@ credit(
 credit(
   works.fjords,
   "/store-preview/apps/hyperframes-clip.mp4",
+  "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
   "/store-preview/guides/kdenlive/main-kdenlive.webp",
 );
 credit(
@@ -684,6 +685,8 @@ note(
   "/store-preview/guides/powerpoint/edit-deckcraft-clip.webp",
   "/store-preview/guides/powerpoint/transitions-deckcraft-clip.mp4",
   "/store-preview/guides/powerpoint/transitions-deckcraft-clip.webp",
+  "/store-preview/guides/after-effects/effectcraft-arctic-clip.mp4",
+  "/store-preview/guides/after-effects/effectcraft-arctic-clip.webp",
   "/store-preview/guides/after-effects/effectcraft-graph-clip.mp4",
   "/store-preview/guides/after-effects/effectcraft-graph-clip.webp",
   "/store-preview/guides/effectcraft-review/effectcraft-title-clip.mp4",
