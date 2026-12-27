@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · aplicación web Squoosh"
     },
     "rev:squoosh:intro": {
-      "h": "2d6cdc5c3569",
-      "t": "Al igual que TinyPNG, Squoosh permite arrastrar una imagen al navegador. La diferencia es que puedes ver cómo quedará el archivo más pequeño antes de guardarlo."
+      "h": "ed720687c3e6",
+      "t": "Squoosh comprime imágenes en el navegador y muestra el original junto al resultado. **¿Cuánto puedes reducir una foto** antes de que empiecen a desaparecer los detalles más finos?"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -57,8 +57,8 @@
       "t": "Squoosh le permite reducir el tamaño de una foto en el navegador y ver cuánto detalle pierde antes de guardarla. TinyPNG admite hasta 20 imágenes por sesión gratuita."
     },
     "rev:squoosh:v.intro": {
-      "h": "3b535ef128bc",
-      "t": "Squoosh es una herramienta gratuita para el navegador que reduce el tamaño de las imágenes de sitios web. **Elígela si quieres revisar una foto con detalle** o usa TinyPNG para comprimir un catálogo sin tener que elegir los ajustes de cada imagen."
+      "h": "ed720687c3e6",
+      "t": "Squoosh comprime imágenes en el navegador y muestra el original junto al resultado. **¿Cuánto puedes reducir una foto** antes de que empiecen a desaparecer los detalles más finos?"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -361,8 +361,8 @@
       "t": "Hacker News, 2025"
     },
     "orig:tinypng:plans": {
-      "h": "93148311a36b",
-      "t": "El sitio web gratuito de TinyPNG admite hasta 20 imágenes por sesión, de hasta 5 MB cada una, e incluye tres conversiones de formato. Web Pro cuesta $3.25 al mes y Web Ultra, $12.42 al mes. Ambos se pagan anualmente. Consultado en diciembre de 2026."
+      "h": "cb1cef0f6381",
+      "t": "La web gratuita de TinyPNG admite **hasta 20 imágenes por sesión, de hasta 5 MB cada una**, e incluye tres conversiones de formato.\n\nWeb Pro cuesta $3.25 al mes y Web Ultra, $12.42 al mes. Ambas suscripciones se pagan anualmente. Consultado en diciembre de 2026."
     },
     "orig:tinypng:guideLink": {
       "h": "3b3fe13070f7",
@@ -387,30 +387,6 @@
     "orig:tinypng:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo cronometramos y todas las ejecuciones"
-    },
-    "hl:squoosh[0].text": {
-      "h": "347604a87c15",
-      "t": "La opción predeterminada, MozJPEG con una calidad del 75%, redujo el tamaño de la imagen a menos de la mitad, hasta 2.24MB, sin una pérdida de calidad aparente, ni siquiera con un gran aumento."
-    },
-    "hl:squoosh[0].source": {
-      "h": "26b65dbf458d",
-      "t": "Hacker News, 2019"
-    },
-    "hl:squoosh[1].text": {
-      "h": "e8c69a5f97e5",
-      "t": "¡Me encanta squoosh! Es una de las pocas PWA que he instalado y que realmente uso con regularidad."
-    },
-    "hl:squoosh[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:squoosh[2].text": {
-      "h": "bd565eac4631",
-      "t": "Desde que se marcharon de Google, el proyecto CLI quedó abandonado y parece que la aplicación web también."
-    },
-    "hl:squoosh[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/squoosh:Squoosh:Compatibility.s": {
       "h": "069b234fa1df",

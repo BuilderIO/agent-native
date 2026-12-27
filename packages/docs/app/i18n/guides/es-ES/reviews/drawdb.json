@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:drawdb:tradeoff": {
-      "h": "24538bfa34ed",
-      "t": "**¿Quién tiene que editar el diagrama con usted?** Según dbdiagram.io, una persona suscrita a Personal Pro puede invitar hasta cuatro editores gratuitos a un diagrama, por $8 al mes con facturación anual. Dos editores de drawDB Team Pro cuestan $28 al mes con un plan anual. Si guarda el diseño junto al código, dbdiagram.io también ofrece una extensión para VS Code."
+      "h": "b6b2ec0c1402",
+      "t": "**Dos editores pagan menos con dbdiagram.io.** Por $8 al mes con facturación anual, una persona suscrita a Personal Pro puede invitar a un máximo de cuatro editores gratuitos a un diagrama.\n\nDos editores de drawDB Team Pro cuestan $28 al mes con un plan anual. Si mantiene el diseño junto con el código, dbdiagram.io también ofrece una extensión para VS Code."
     },
     "rev:drawdb:takeaway": {
-      "h": "e8653ceec531",
-      "t": "**Pásese a drawDB si diseña bases de datos por su cuenta** y prefiere trabajar sin cuenta. Guarde un archivo del proyecto mientras trabaja.\n\n**Siga con dbdiagram.io si edita con compañeros** o usa su extensión para VS Code. Antes de trasladar un diseño compartido, compruebe los enlaces y las notas en una copia."
+      "h": "eca1df826209",
+      "t": "**Cámbiese a drawDB si diseña bases de datos por su cuenta** y prefiere trabajar sin cuenta. Guarde el archivo del proyecto mientras trabaja.\n\n**Quédese con dbdiagram.io si edita con colegas** o usa su extensión para VS Code. Una suscripción a Personal Pro incluye editores invitados, mientras que para que dos personas editen juntas en drawDB hacen falta dos licencias de Team Pro.\n\nAntes de trasladar un diseño compartido, compruebe los enlaces y las notas en una copia."
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -53,8 +53,8 @@
       "t": "drawDB es un diseñador de bases de datos gratuito y de código abierto que puede usar en el navegador sin crear una cuenta. Los diagramas gratuitos se guardan en un solo navegador y la edición en directo con otras personas tiene un coste adicional."
     },
     "rev:drawdb:v.intro": {
-      "h": "2d320a5d4d83",
-      "t": "**drawDB es una herramienta gratuita para diseñar bases de datos, pensada para quienes quieren esbozar tablas o escribir DBML sin tener una cuenta.** Para editar en directo con un compañero, compare dos licencias Team Pro de drawDB con un plan Personal Pro de dbdiagram.io que incluya editores invitados."
+      "h": "321dc1af3336",
+      "t": "En drawDB puede diseñar una base de datos dibujando tablas o escribiendo DBML. **¿Qué cambia cuando un colega necesita editar el diagrama con usted?**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -213,8 +213,8 @@
       "t": "¿Es más fácil usar drawDB con el ratón o con código?"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "11e5627f7a5d",
-      "t": "**El diagrama junto al texto DBML permite ver dónde encaja una tabla nueva sin dibujarla dos veces.** En el editor web, escribimos una tabla de tripulación y la vinculamos a la tabla de vuelos."
+      "h": "b30284d6a60d",
+      "t": "**Escriba una tabla una vez en DBML y aparecerá en el diagrama.** En el editor web, escribimos una tabla de tripulación y la vinculamos a la tabla de vuelos."
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
@@ -421,8 +421,8 @@
       "t": "Hacker News, 2025"
     },
     "orig:dbdiagram-io:plans": {
-      "h": "47bae4b76e62",
-      "t": "dbdiagram.io es **gratis para diez diagramas**, con un editor, diagramas privados y cualquier número de usuarios con permiso de visualización. Con pago anual, Personal Pro cuesta $8 al mes. Incluye diagramas ilimitados, historial de versiones, enlaces protegidos con contraseña y edición con algunas otras personas. Team cuesta $75 al mes para tres editores con facturación anual. Estudiantes, docentes e investigadores pueden obtener Personal Pro gratis durante un año. Precios comprobados en diciembre de 2026."
+      "h": "e5d79c6c2bfc",
+      "t": "dbdiagram.io es **gratis para diez diagramas**, con un editor, diagramas privados y tantos espectadores como quiera.\n\nCon pago anual, Personal Pro cuesta $8 al mes. Incluye diagramas ilimitados, historial de versiones, enlaces protegidos con contraseña y edición con algunas personas más.\n\nTeam cuesta $75 al mes para tres editores con facturación anual. Estudiantes, docentes e investigadores pueden obtener Personal Pro gratis durante un año.\n\nPrecios comprobados en diciembre de 2026."
     },
     "orig:dbdiagram-io:guideLink": {
       "h": "dc93e4743069",

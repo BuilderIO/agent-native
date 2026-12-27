@@ -41,8 +41,8 @@
       "t": "**Elige Mermaid Live Editor cuando importe más el orden de los pasos que la posición de cada cuadro.** Lucidchart incluye colaboración en tiempo real, diseño manual y exportación a PDF, opciones útiles si varias personas tienen que preparar un diagrama para imprimir."
     },
     "rev:mermaid:takeaway": {
-      "h": "ea365b51d858",
-      "t": "**Pásese a Mermaid Live Editor para secuencias, diagramas de bases de datos y diagramas de flujo pequeños que cambian a menudo.** Guarde el texto junto con su proyecto para que la siguiente persona pueda actualizarlo.\n\n**Siga con Lucidchart si necesita colocar formas a mano, intercambiar archivos de Visio o editar en equipo.**"
+      "h": "b9a3edc95b14",
+      "t": "**Cámbiate a Mermaid Live Editor para crear secuencias, diagramas de bases de datos y diagramas de flujo pequeños que cambian a menudo.** Edita el texto y el diagrama se reorganiza solo.\n\nGuarda el texto con tu proyecto y envía un enlace nuevo después de cada cambio. Un enlace compartido es una instantánea.\n\n**Quédate con Lucidchart si necesitas colocar formas a mano, intercambiar archivos de Visio o editar en equipo.**"
     },
     "rev:mermaid:feedback": {
       "h": "681871a2794f",
@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor convierte texto en diagramas de secuencia, diagramas de flujo y diagramas de bases de datos que se reorganizan mientras escribes. Descubre cuándo sigue siendo mejor organizar los elementos a mano."
     },
     "rev:mermaid:v.intro": {
-      "h": "ee70a8eb2600",
-      "t": "**Elija Mermaid Live Editor para diagramas que cambian a menudo.** Edite el texto y el diagrama se reorganizará automáticamente, pero no podrá arrastrar los cuadros libremente y un enlace compartido es una captura del diagrama."
+      "h": "4bc9856ec821",
+      "t": "Mermaid Live Editor convierte texto en diagramas. Si un proceso cambia cada semana, **el tiempo que dedicas a reorganizar los cuadros** puede importar más que dibujar la primera versión."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -517,8 +517,8 @@
       "t": "Mermaid Live Editor usa la licencia MIT."
     },
     "orig:lucidchart:plans": {
-      "h": "6cb25b758301",
-      "t": "El plan gratuito de Lucidchart le permite editar tres diagramas."
+      "h": "6983b5378e41",
+      "t": "El plan gratuito de Lucidchart te permite **editar tres diagramas**."
     },
     "orig:lucidchart:guideLink": {
       "h": "41918947e2aa",

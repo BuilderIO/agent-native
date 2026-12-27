@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "8b3084162872",
-      "t": "**After Effects ist weiterhin die richtige App, wenn Kundinnen und Kunden Ihnen Projektdateien schicken oder Ihr Look von Plug-ins abhängt.** Für Titel und Grafiken, die Sie selbst erstellen, bietet EffectCraft kostenlos eine vertraute Zeitleiste. HyperFrames erstellt Videos aus Webseiten, die ein KI-Agent schreiben kann."
+      "h": "fe81662a6e6b",
+      "t": "After Effects berechnet Ihnen auch zwischen Aufträgen weiterhin Gebühren. EffectCraft und HyperFrames sind kostenlos und funktionieren auf ganz unterschiedliche Weise. **Ihre alten Projekte, Plug-ins und jahrelangen Gewohnheiten** können Sie möglicherweise nicht alle mitnehmen."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -356,9 +356,29 @@
       "h": "138701221b80",
       "t": "HyperFrames verarbeitet Video, Bilder, Audio und Schriftarten. Rendern Sie fertige Aufnahmen zuerst in After Effects oder erstellen Sie die Animation neu. Eine mit Bodymovin exportierte Animation haben wir nicht getestet."
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects ist Teil eines Adobe-Abos, entweder einzeln oder zusammen mit den übrigen Adobe-Apps. Sie können es nicht dauerhaft kaufen. Auf der Adobe-Seite mit den Tarifen finden Sie den aktuellen Preis."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "Alle Alternativen zu After Effects ansehen"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Ein Film über die Arktis in Norwegen ist in After Effects geöffnet. Links sind die Effektsteuerungen zu sehen, der Titel liegt über einem verschneiten Fluss und unten sind die Ebenen angeordnet"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Ein Diagramm der Tageslichtstunden in After Effects, darunter ist der Graph-Editor geöffnet"
+    },
     "cmp:after-effects:takeaway": {
-      "h": "9672002e3dc2",
-      "t": "Wählen Sie EffectCraft, wenn Sie Titel, Bauchbinden und Grafiken mit mehreren Ebenen für Ihren eigenen Kanal oder Ihr Unternehmen erstellen und die monatlichen Kosten leid sind. Beginnen Sie mit etwas Neuem und lassen Sie ein Projekt mit knappem Abgabetermin dort, wo es ist.\n\nWählen Sie HyperFrames, wenn Sie dasselbe Video immer wieder mit neuen Wörtern oder Zahlen erstellen oder bereits mit einem Coding-Agent arbeiten.\n\n**Bleiben Sie bei After Effects, wenn Kunden Ihnen .aep-Dateien schicken, Ihr Look von kostenpflichtigen Plug-ins abhängt** oder eine verspätete Lieferung mehr kostet als das Abo."
+      "h": "d3324abb628c",
+      "t": "Wählen Sie EffectCraft, wenn Sie Titel, Bauchbinden und mehrschichtige Grafiken für Ihren eigenen Kanal oder Ihr Unternehmen erstellen und keine monatlichen Gebühren mehr dafür zahlen möchten. Beginnen Sie mit etwas Neuem und lassen Sie ein Projekt mit knappem Abgabetermin unangetastet.\n\nWählen Sie HyperFrames, wenn Sie immer wieder dasselbe Video mit neuen Wörtern oder Zahlen erstellen oder bereits mit einem Coding-Agent arbeiten.\n\n**Bleiben Sie bei After Effects, wenn Kunden Ihnen .aep-Dateien schicken, Ihr Look von kostenpflichtigen Plug-ins abhängt** oder eine verspätete Lieferung mehr kostet als das Abo. Keine der beiden kostenlosen Apps unterstützt After-Effects-Plug-ins oder kann verlässlich ein Kundenprojekt fertigstellen."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -557,16 +577,16 @@
       "t": "Keine öffentlichen Angaben"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects und EffectCraft haben dasselbe Projekt mit 209 Ebenen in allen acht geprüften Einzelbildern unterschiedlich gerendert. Ein Geschwindigkeitsvergleich wäre daher nicht fair."
+      "h": "2653c63cc1bc",
+      "t": "After Effects und EffectCraft haben unser Testprojekt mit 69 Ebenen in allen acht geprüften Frames gleich dargestellt. Wir haben die Zeitmessungen noch nicht abgeschlossen, daher gibt es noch keine Geschwindigkeitsbewertung."
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "Nicht verglichen"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After Effects und EffectCraft haben dasselbe Projekt mit 209 Ebenen in allen acht geprüften Einzelbildern unterschiedlich gerendert. Ein Geschwindigkeitsvergleich wäre daher nicht fair."
+      "h": "2653c63cc1bc",
+      "t": "After Effects und EffectCraft haben unser Testprojekt mit 69 Ebenen in allen acht geprüften Frames gleich dargestellt. Wir haben die Zeitmessungen noch nicht abgeschlossen, daher gibt es noch keine Geschwindigkeitsbewertung."
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

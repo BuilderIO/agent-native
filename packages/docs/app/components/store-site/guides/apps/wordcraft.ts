@@ -70,8 +70,7 @@ export const wordcraft: AppGuide = {
     heading: "What does WordCraft keep when you save a Word file?",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "Check page breaks before you print or share a document.",
+      takeaway: "Check page breaks before you print or share a document.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -300,8 +299,7 @@ export const wordcraft: AppGuide = {
       "Word has built-in dictation. In WordCraft, you can try your computer’s dictation tools.",
     "document-translation": "Word can translate a document. WordCraft can’t.",
     "runs-on-linux": "WordCraft offers a Linux desktop app.",
-    citations:
-      "WordCraft lists APA, MLA, Chicago and IEEE citation styles.",
+    citations: "WordCraft lists APA, MLA, Chicago and IEEE citation styles.",
     "tracked-changes": "Both let you accept or reject each change in a draft.",
     comments: "Both show comments beside the text.",
     styles: "Change a heading style once to update every heading that uses it.",

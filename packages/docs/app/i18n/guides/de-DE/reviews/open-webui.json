@@ -57,8 +57,8 @@
       "t": "Open WebUI führt lokale oder gehostete KI-Modelle in einer kostenlosen Chat-Oberfläche aus, die Sie selbst kontrollieren. Dafür verzichten Sie auf die integrierte Suche, Bildwerkzeuge und das Hosting von ChatGPT und erhalten freie Modellwahl und Offline-Nutzung."
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "Mit Open WebUI bestimmen Sie, welches Modell hinter Ihren Chats steckt. **Die App ist kostenlos, aber Sie stellen die Modelle bereit und kümmern sich um die Einrichtung**, statt alles OpenAI zu überlassen."
+      "h": "4eaa6123e8ff",
+      "t": "Open WebUI ist eine kostenlose Chat-App, bei der Sie das Modell auswählen, das Ihre Antworten erstellt, statt alles OpenAI zu überlassen. So bestimmen Sie selbst **den Computer, auf dem die App läuft, das Modell, das Sie wählen, und alle damit verbundenen Kosten**."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "zum Hosten einer Chat-App für eine Gruppe, mit vielen Modellanbietern an einem Ort"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "Ich nutze Open WebUI schon eine Weile und bin begeistert. Es ist eine bessere ChatGPT-Oberfläche als ChatGPT selbst!"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "Es bietet einen tollen Funktionsumfang, gute Unterstützung für MCPs und lässt sich einfach einrichten und warten."
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "Mein Teenager interessiert sich nicht besonders für KI. Wenn die Neugier aber doch mal da ist, kann er ein eigenes Konto in unserem Heimnetzwerk nutzen."
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "Ich nutze Open WebUI oft, aber in einigen Bereichen gibt es noch Schwächen (Benutzeroberfläche, riesige Docker-Images). Die Ausrichtung auf Kommerzialisierung motiviert mich auch nicht, etwas beizutragen."
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

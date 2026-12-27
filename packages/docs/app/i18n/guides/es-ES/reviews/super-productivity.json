@@ -41,16 +41,16 @@
       "t": "Super Productivity añade **un temporizador, un plan diario y recordatorios gratis**. Todoist se sincroniza cuando inicia sesión y le permite asignar tareas a otras personas."
     },
     "rev:super-productivity:takeaway": {
-      "h": "fc74cd7588a9",
-      "t": "**Cámbiate a Super Productivity si cobras por horas, sueles llenar demasiado tus días o trabajas casi siempre en un solo ordenador.** Sigue con Todoist si añades tareas desde el móvil durante todo el día o compartes proyectos con otras personas."
+      "h": "39d0ea306699",
+      "t": "**Cámbiese a Super Productivity si factura por horas, llena demasiado sus días de tareas o trabaja casi siempre en un mismo ordenador.** Quédese con Todoist si añade tareas desde el móvil durante todo el día o comparte proyectos con otras personas.\n\nTodoist requiere menos esfuerzo si solo necesita fechas límite."
     },
     "rev:super-productivity:desc": {
       "h": "dd4c39d76f1d",
       "t": "Super Productivity es una lista de tareas gratuita con temporizador y planificador diario que suma las estimaciones de tiempo, pensada para quienes planifican el trabajo por horas. Es adecuada para una persona en un solo ordenador; Todoist encaja mejor si añade tareas desde el móvil durante todo el día o comparte proyectos."
     },
     "rev:super-productivity:v.intro": {
-      "h": "4b6c46faf3dd",
-      "t": "**Super Productivity es ideal para quienes terminan el día preguntándose adónde se han ido las horas.** Su guía describe un temporizador para cada tarea, para que pueda comparar el tiempo previsto con el tiempo dedicado.\n\nTodoist requiere menos esfuerzo si solo necesita fechas límite."
+      "h": "35ccdd34c4cd",
+      "t": "Super Productivity añade un temporizador y un plan diario a cada tarea, para que pueda comparar el tiempo previsto con el tiempo dedicado. **¿Le compensa dedicar más esfuerzo a analizar su día a cambio de una simple lista de fechas límite?**"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "18e793df6b64",
@@ -295,30 +295,6 @@
     "orig:todoist:ifLink": {
       "h": "1f630e382176",
       "t": "Ver Todoist en su sitio web"
-    },
-    "hl:super-productivity[0].text": {
-      "h": "c16c57cdf797",
-      "t": "Me facilita mucho el seguimiento del tiempo y la planificación del día."
-    },
-    "hl:super-productivity[0].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Tienda de aplicaciones de Linux, 2026"
-    },
-    "hl:super-productivity[1].text": {
-      "h": "8eb8abd96e88",
-      "t": "Lo uso como herramienta ligera de gestión de proyectos para organizarme y centrarme en el trabajo con distintos clientes y proyectos."
-    },
-    "hl:super-productivity[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Tienda de aplicaciones de Linux, 2026"
-    },
-    "hl:super-productivity[2].text": {
-      "h": "5334d4ef9eea",
-      "t": "Cuando está activado el modo de concentración, minimizar la aplicación hace que se bloquee y se oculte."
-    },
-    "hl:super-productivity[2].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Tienda de aplicaciones de Linux, 2026"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
       "h": "902a9a736dfb",

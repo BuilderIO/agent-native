@@ -41,24 +41,24 @@
       "t": "Funciones"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "e5a96e7430bb",
-      "t": "**Fíjese bien en lo que necesita comparar.** La guía de DBeaver indica que Community puede mostrar las diferencias entre dos esquemas. Generar un script para igualarlos o comprobar si las tablas contienen las mismas filas requiere Enterprise o Ultimate. JetBrains documenta ambas herramientas en DataGrip."
+      "h": "7a0edddae977",
+      "t": "**DBeaver Community compara esquemas gratis.** Para generar un script que los haga coincidir o comprobar si dos tablas contienen las mismas filas, necesita Enterprise o Ultimate.\n\nDataGrip incluye ambas herramientas."
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
       "t": "**Pásese a DBeaver Community** si necesita más de dos pestañas para las consultas y ediciones del día a día, o quiere una forma gratuita de explorar bases de datos en el trabajo.\n\n**Quédese con DataGrip** si suele cambiar el nombre de columnas en varias consultas o comparar tablas completas. Es gratuito para uso no comercial.\n\n**Quédese con TablePlus** si le gusta su diseño más sencillo o suele convertir los resultados de las consultas en gráficos."
     },
     "rev:dbeaver:feedback": {
-      "h": "b5e1e12001f2",
-      "t": "Esta reseña trata sobre DBeaver Community para Mac."
+      "h": "b5144e354819",
+      "t": "Esta reseña trata sobre DBeaver Community para Mac. Consultamos la documentación de sus creadores sobre la importación de proyectos, las herramientas de comparación, las sugerencias de SQL, la configuración de la barra de herramientas y el chat con IA."
     },
     "rev:dbeaver:desc": {
       "h": "1d4d89ebaefd",
       "t": "DBeaver Community es un editor SQL gratuito que reúne varias bases de datos en una sola ventana. Dibuja relaciones entre tablas y muestra las ediciones como SQL antes de ejecutarlas. Cambiar el nombre de una columna en varias consultas requiere cuidado, y los gráficos de resultados de consultas son una función de pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "2d372174c394",
-      "t": "**DBeaver Community es una aplicación de bases de datos gratuita para escribir SQL, explorar tablas y revisar cambios en el trabajo.** DataGrip te ayuda más cuando renombras columnas en varias consultas, y TablePlus muestra gráficos junto a los resultados."
+      "h": "0be19a03fa00",
+      "t": "DBeaver Community es un editor de bases de datos gratuito. Al editar una fila o cambiar el nombre de una columna, **¿puede ver qué cambiará antes de guardar?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -125,8 +125,8 @@
       "t": "¿Puedo importar mis conexiones de bases de datos?"
     },
     "rev:dbeaver:compat.body": {
-      "h": "22f0feae289c",
-      "t": "La guía de DBeaver indica que puede **importar un proyecto de DataGrip desde su carpeta de proyecto**."
+      "h": "ec0c5152bdc0",
+      "t": "Conserve la carpeta del proyecto para **importar su proyecto de DataGrip a DBeaver**."
     },
     "rev:dbeaver:compat.evidence": {
       "h": "e5783224508d",
@@ -213,8 +213,8 @@
       "t": "¿Puedo despejar la interfaz de DBeaver?"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "58646df7eba5",
-      "t": "**Sí. Puede ocultar los botones de la barra de herramientas que no use.** La guía de DBeaver indica dónde encontrar Customize Perspective en el menú Window."
+      "h": "c4ba60e48e9a",
+      "t": "**Sí. Puede ocultar los botones de la barra de herramientas que no use.** Elija Customize Perspective en el menú Window."
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -225,8 +225,8 @@
       "t": "¿DBeaver puede escribir SQL por mí?"
     },
     "rev:dbeaver:qa[4][1]": {
-      "h": "30431ff06d67",
-      "t": "**Sí, si conecta un servicio de IA o un modelo local.** La guía de DBeaver menciona OpenAI, GitHub Copilot y Ollama como opciones para convertir una pregunta en SQL."
+      "h": "028128933078",
+      "t": "**Sí, si conecta un servicio de IA o un modelo local.** OpenAI, GitHub Copilot y Ollama son opciones para convertir una pregunta en SQL."
     },
     "rev:dbeaver:qa[4][2]": {
       "h": "73c89f0891d6",
@@ -349,8 +349,8 @@
       "t": "¿Puede DBeaver gestionar las consultas del día a día?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "f1a2f034aa98",
-      "t": "**Puedes leer los resultados sin salir del editor SQL**, y la guía de DBeaver explica cómo obtener sugerencias de nombres de tablas y columnas mientras escribes.\n\n**Filtra los resultados grandes antes de cargarlos.** Al subir el límite de filas, DBeaver se pausó tanto con PostgreSQL como con SQLite y luego se recuperó por sí solo."
+      "h": "676dedc7388d",
+      "t": "**Puede leer los resultados sin salir del editor SQL**. DBeaver puede sugerir nombres de tablas y columnas mientras escribe.\n\n**Filtre los resultados grandes antes de cargarlos.** Al aumentar el límite de filas, DBeaver se pausó tanto en PostgreSQL como en SQLite y luego se recuperó por sí solo."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -501,8 +501,8 @@
       "t": ". Son dos consultas distintas, así que no compares las cifras."
     },
     "orig:datagrip:plans": {
-      "h": "7857affc0efc",
-      "t": "DataGrip es **gratis para uso no comercial**. Para uso comercial, una suscripción individual cuesta $109 el primer año, $87 el segundo y $65 al año a partir de entonces, o $10.90 al mes. JetBrains anunció nuevos precios a partir del 1 de febrero de 2027. Precios comprobados en diciembre de 2026."
+      "h": "cab65bc1a2f0",
+      "t": "DataGrip es **gratis para uso no comercial**. Para uso comercial, una suscripción individual cuesta $109 el primer año, $87 el segundo y $65 al año a partir de entonces, o $10.90 al mes.\n\nJetBrains anunció nuevos precios a partir del 1 de febrero de 2027. Precios consultados en diciembre de 2026."
     },
     "orig:datagrip:guideLink": {
       "h": "2a2e35c569ee",
@@ -747,46 +747,6 @@
     "orig:datagrip:st:slow-query.credit[2]": {
       "h": "e5dcffe836b6",
       "t": "MIT"
-    },
-    "hl:dbeaver[0].text": {
-      "h": "9bcf86b83e30",
-      "t": "Con una sesión de DuckDB en DBeaver, puedo seleccionar, proyectar y combinar directamente los archivos del disco como si fueran tablas. Ahorra muchísimo tiempo y complicaciones"
-    },
-    "hl:dbeaver[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:dbeaver[1].text": {
-      "h": "2175fe278c1e",
-      "t": "DBeaver puede mostrar un diagrama de relaciones entre tablas. Es el principal motivo por el que lo he usado."
-    },
-    "hl:dbeaver[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:dbeaver[2].text": {
-      "h": "6bad4233cc9c",
-      "t": "Tiene todas las funciones que se te ocurran y, además, están bastante bien organizadas."
-    },
-    "hl:dbeaver[2].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:dbeaver[3].text": {
-      "h": "ec525f810602",
-      "t": "…simplemente llegar a los datos me obliga a profundizar 3-4 niveles en un árbol y resulta bastante molesto…"
-    },
-    "hl:dbeaver[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:dbeaver[4].text": {
-      "h": "f11b7d214504",
-      "t": "Usé DBeaver durante unos años, hasta que me cansé de dedicarle el 50% de los recursos de mi equipo. Entonces me pasé a TablePlus y estoy bastante contento."
-    },
-    "hl:dbeaver[4].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/dbeaver:DBeaver:Compatibility.s": {
       "h": "fa8ef19e4319",

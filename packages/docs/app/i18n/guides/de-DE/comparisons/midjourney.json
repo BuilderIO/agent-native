@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "ed227ea342d3",
-      "t": "**Wählen Sie InvokeAI, um Bilder anhand einer Eingabe zu erstellen und zu retuschieren**, oder ComfyUI, um eine Abfolge von Bearbeitungsschritten wiederzuverwenden. Bei beiden können Sie lokal arbeiten, wenn Sie das Modell und ausreichend Rechenleistung bereitstellen."
+      "h": "c75f5ea2709b",
+      "t": "Midjourney macht aus wenigen Wörtern eine neue Illustration. Eine ganze Serie auf dem eigenen Computer zu erstellen, bedeutet, herauszufinden, **wie sich der Look** in jedem Bild wiederholen lässt."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -177,8 +177,8 @@
       "t": "InvokeAI Leinwand mit einem blauen Wasserkocher und einer weißen Schüssel mit Zitronen auf einem Holztisch, zwei Inpaint-Masken in der Layer-Liste und einer Schaltfläche Annehmen in den Layer"
     },
     "alt:midjourney:app:invokeai.rev.intro": {
-      "h": "01216abef9ed",
-      "t": "**Es liest sich mehr wie ein auszufüllendes Formular als wie ein zu verdrahtendes Diagramm.**"
+      "h": "bc41d5c6e916",
+      "t": "Mit InvokeAI können Sie **mit einem Formular starten**, ohne ein Diagramm aus Schritten zu verbinden."
     },
     "alt:midjourney:app:invokeai.rev.good[0]": {
       "h": "7d3a185a43dd",
@@ -468,13 +468,73 @@
       "h": "8bd5127b2432",
       "t": "ComfyUI-Bild: kein KI-Modell verwendet."
     },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "Der Basic-Tarif von Midjourney kostet $10 pro Monat oder $96 bei jährlicher Zahlung."
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "Die kostenlose Midjourney-Alternative im Vergleich"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "Fertiges Midjourney-Bild einer Stadt am Fluss mit Glaskuppeln und hängenden Gärten"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "Fertiges Midjourney-Bild einer Stadt am Fluss mit Glaskuppeln und hängenden Gärten"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "Fertiges Midjourney-Bild einer Burg auf einem bewaldeten Hügel bei Sonnenuntergang"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "Mit einer älteren Version erstellt."
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "Fertiges Midjourney-Bild eines flauschigen weißen Bärenjungen im Schnee"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "Mit einer älteren Version erstellt."
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "76e28c65c12a",
+      "t": "**Planen Sie bei beiden Apps auf einem Mac wie unserem mindestens eine Minute pro Bild ein.** InvokeAI erzeugte das erste Bild etwa 13 Sekunden schneller als ComfyUI. Das Bearbeiten eines vorhandenen Bildes dauerte in beiden Apps ungefähr gleich lang.\n\nWir haben die Bildgenerierung und Bearbeitungen gemessen, nicht die Reaktionszeit der Steuerelemente. Der Vergleich schließt Midjourney und die modifizierte ComfyUI-Kopie aus, die Get installiert."
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "Medianzeiten für drei Aufgaben mit je drei Durchläufen · 25. Dezember 2026"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "fe56da5b6f44",
+      "t": "Wir haben InvokeAI 7.0.1 und ComfyUI am 25. Dezember 2026 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Für ComfyUI haben wir den öffentlichen Originalcode des Herstellers vom 16. Dezember 2026 verwendet. Dieser bezeichnet sich als Version 0.49.0 und ist nicht die modifizierte Kopie, die unser Get-Button installiert. Beide Apps verwendeten dieselbe Modelldatei (Juggernaut XL v9), denselben Prompt, eine Größe von 1024 x 1024 und 20 Schritte für jedes neue Bild. Die Bearbeitung eines Bildes umfasste bei beiden 12 Schritte. Wir haben die Anfragen direkt an die jeweilige App gesendet. InvokeAI brauchte 95 Sekunden für das erste Bild und anschließend etwa 6½ Minuten für vier weitere. ComfyUI brauchte dafür 6¾ Minuten. Die Bearbeitung eines Bildes dauerte bei beiden etwa eine Minute. Jede App führte jede Aufgabe dreimal abwechselnd aus. Als Ergebnis zählt jeweils die mittlere Zeit. Keine Aufgabe wich zwischen den Durchläufen um mehr als 2% ab. Jede App erhält pro Aufgabe ein Zehntel einer Sekunde, ohne Abzug."
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "a6b22cd56b5d",
+      "t": "Die Zeit für das erste Bild läuft ab dem Absenden der Anfrage bis zum fertigen Bild auf der Festplatte, einschließlich des Ladens des Modells. Das Öffnen der App wird nicht gemessen. Vier weitere Bilder bedeutet, dass vier neue Bilder nacheinander erstellt werden, bis die letzte Datei fertig ist. Bei der Bildbearbeitung wird eine neue Version eines bestimmten Bildes erstellt, bis die Datei fertig ist. In beiden Apps wurde dasselbe Eingabebild bearbeitet. Die Bilder der beiden Apps sind nicht identisch, obwohl die Einstellungen gleich sind. Wir haben ihre Qualität nicht bewertet. InvokeAI zeigt während der Arbeit immer kleine Vorschauen an. Deshalb haben wir in ComfyUI dieselbe Art von Vorschau aktiviert. Vor jedem Start haben wir die gesamte Modelldatei einmal gelesen, damit keine App davon profitierte, dass die andere sie bereits verwendet hatte. Jedes Bild erhielt einen neuen Seed, damit keine App ein früheres Bild wiederverwenden konnte. Der Prompt war derselbe, und die jeweilige appinterne Wiederverwendung früherer Schritte blieb aktiviert. Das Protokoll von ComfyUI zeigt, dass es den bereits gelesenen Prompt wiederverwendet hat. Aus den Aufzeichnungen von InvokeAI geht nicht hervor, ob die App das ebenfalls getan hat. Während des Tests war das Fenster von InvokeAI geöffnet, ComfyUI lief ohne Fenster. Wir haben nicht gemessen, wie viel das ausmacht. Alle übrigen Einstellungen blieben auf den jeweiligen Standardwerten. InvokeAI lief im Einzelbenutzermodus, ohne Konto."
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
     "cmp:midjourney:gridIntro": {
-      "h": "faa2ab46c2c2",
-      "t": "Alle drei Tools erstellen Bilder aus Text und bearbeiten Teile davon. **Midjourney muss nicht lokal eingerichtet werden.** InvokeAI erleichtert den Einstieg auf Ihrem eigenen Computer, während Sie in ComfyUI dieselben Schritte für ein weiteres Bild wiederverwenden können."
+      "h": "04535f86e43a",
+      "t": "**Midjourney erfordert keine lokale Einrichtung.** Alle drei Apps erstellen Bilder aus Text und bearbeiten Bildbereiche.\n\nInvokeAI bietet auf dem eigenen Computer einen einfacheren Einstieg. Mit ComfyUI können Sie dieselben Schritte für ein weiteres Bild wiederverwenden."
     },
     "cmp:midjourney:takeaway": {
-      "h": "024b98fdac9f",
-      "t": "Behalten Sie Midjourney, wenn Sie Looks für ein Buchcover ausprobieren oder eine Illustration für eine Folie brauchen. Sie können mit einem Satz beginnen und die Modelleinnrichtung Midjourney überlassen.\n\nWählen Sie InvokeAI, wenn Sie Bilder auf Ihrem eigenen Computer erstellen möchten, ohne zuerst Kästen zu verdrahten. Sein Generate-Panel ist ein Formular, seine Canvas korrigiert einen Teil nach dem anderen, und sein Model Manager installiert ein Startmodell für Sie. Rechnen Sie mit einem Download von mehreren Gigabyte und 16 GB Arbeitsspeicher oder mehr auf einem Mac.\n\nWählen Sie ComfyUI, wenn Sie ein Geschäft voller Produktfotos haben, die dieselbe Behandlung brauchen, oder einen Kunden, dessen Bilder auf Ihrem Computer bleiben müssen, und Sie möchten, dass jeder Schritt als Rezept gespeichert wird, das Sie ändern und erneut ausführen können.\n\n**Bevor Sie kündigen, bauen Sie ein Bild nach, das Sie wirklich verwenden.** Versuchen Sie es mit dem Modell, das Sie behalten würden, auf dem Computer, den Sie täglich verwenden werden, in InvokeAI oder ComfyUI."
+      "h": "22ce72f50c17",
+      "t": "**Behalten Sie Midjourney für schnelle Ideen**, etwa für ein Buchcover oder eine Illustration für eine Folie. Sie können mit einem Satz starten und die Einrichtung des Modells Midjourney überlassen.\n\nWählen Sie InvokeAI, wenn Sie ein Bild aus einem Prompt erstellen und es schrittweise nachbearbeiten möchten. Das Generate-Panel ist ein Formular, und der Model Manager kann ein Einstiegsmodell für Sie installieren.\n\nWählen Sie ComfyUI für einen Katalog von Produktfotos, die alle gleich bearbeitet werden müssen. Sie können die Schritte speichern, ändern und erneut ausführen.\n\nBeide Alternativen können Kundenbilder auf Ihrem Computer speichern, wenn Sie ein lokales Modell und genügend Rechenleistung bereitstellen. Bei InvokeAI sollten Sie mit einem Download von mehreren Gigabyte und mindestens 16 GB Arbeitsspeicher auf einem Mac rechnen.\n\nBevor Sie kündigen, erstellen Sie ein Bild, das Sie wirklich verwenden, noch einmal mit dem Modell und Computer, die Sie behalten möchten."
     },
     "cmp:midjourney:method": {
       "h": "6b91aaf2ad9f",

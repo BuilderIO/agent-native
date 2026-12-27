@@ -2,15 +2,15 @@
   "units": {
     "alt:solidworks:lead": {
       "h": "a467593a1dcc",
-      "t": "SolidCraft 和 FreeCAD 都能免費設計零件。要修改 SOLIDWORKS 組合件、列印原型或加工最終零件，**哪一款更適合你的工作室**？"
+      "t": "SolidCraft 和 FreeCAD 都能免費用來設計零件。當您需要修改 SOLIDWORKS 組合件、列印原型，或加工出最終零件時，**哪一款更適合您的工作室**？"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
       "t": "STEP 副本會保留形狀，但不會保留設計歷程。SolidCraft 適合要列印的零件，FreeCAD 則還能製作工廠圖面和加工路徑。"
     },
     "alt:solidworks:orig.intro": {
-      "h": "efe5090f8e90",
-      "t": "SOLIDWORKS Design Standard 可將零件連結到組合件和工廠使用的工程圖。"
+      "h": "6370285ff658",
+      "t": "SOLIDWORKS Design Standard **會將零件連結到組合件**，以及工廠會用到的工程圖。"
     },
     "alt:solidworks:orig.slides[0].alt": {
       "h": "ac0833fe0ed3",
@@ -25,8 +25,8 @@
       "t": "需要 Premium 方案。"
     },
     "alt:solidworks:orig.rev.intro": {
-      "h": "6c728802533a",
-      "t": "對使用相容商用版本的供應商而言，SOLIDWORKS 能完整保留零件的草圖樹和組合件配合關係，但僅限 Windows 的桌面授權價格不低。"
+      "h": "c015e3c2cde0",
+      "t": "SOLIDWORKS **會保留零件的草圖樹和組合件配合關係**，方便使用相容商用版本的供應商接手，不過它僅適用於 Windows 的桌面授權價格不低。"
     },
     "alt:solidworks:orig.rev.good[0]": {
       "h": "c460173903f7",
@@ -61,20 +61,20 @@
       "t": "Hacker News，2026"
     },
     "alt:solidworks:orig.rev.q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "我用 FreeCAD 和 solidworks 做過一些業餘用途的東西。Solidworks 製作複雜度相近的零件，花的時間大概只有四分之一。"
+      "h": "e844461cbb16",
+      "t": "如果您需要將形狀展開，以便用 CNC 切割，SolidWorks 會非常方便。"
     },
     "alt:solidworks:orig.rev.q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
+      "h": "eb1185922011",
+      "t": "Graphic Design Forum，2026 年 3 月 14 日"
     },
     "alt:solidworks:orig.rev.q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "Solidworks 當機害我遺失工作內容，或是和同事一起處理檔案版本，真的很煩人。"
+      "h": "81aeaa222978",
+      "t": "Solidworks 是一套非常難學的 CAD 系統。"
     },
     "alt:solidworks:orig.rev.q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "alt:solidworks:orig.rev.link": {
       "h": "2862330ad1ac",
@@ -105,8 +105,8 @@
       "t": "SOLIDWORKS 方案"
     },
     "alt:solidworks:app:solidcraft.intro": {
-      "h": "2ac0e3ca637e",
-      "t": "SolidCraft 是免費的開放原始碼建模工具，您可以在瀏覽器中查看先前的編輯歷程。"
+      "h": "d65e11ae0ab5",
+      "t": "SolidCraft 是免費的開源建模工具，並提供**可回頭查看的編輯時間軸**，可在瀏覽器中使用。"
     },
     "alt:solidworks:app:solidcraft.slides[0].alt": {
       "h": "bc379eb6efb9",
@@ -161,12 +161,12 @@
       "t": "Hacker News，2026"
     },
     "alt:solidworks:app:solidcraft.rev.q[1].text": {
-      "h": "55f15056e6ba",
-      "t": "SolidCraft 對我的用途來說真是救星，主要用來製作家中問題的 3D 列印解決方案。"
+      "h": "4afb8e3a20a1",
+      "t": "大多數 CAD 程式都不容易編輯 STL 檔案，但 SolidCraft 的轉換選項是我用過第一個讓這件事變得比較容易的工具。"
     },
     "alt:solidworks:app:solidcraft.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking，2026 年 11 月 29 日"
     },
     "alt:solidworks:app:solidcraft.rev.q[2].text": {
       "h": "65f706c1050f",
@@ -201,8 +201,8 @@
       "t": "SolidCraft 的列印選項"
     },
     "alt:solidworks:app:freecad.intro": {
-      "h": "702afa585e8c",
-      "t": "FreeCAD 是免費的開放原始碼桌面應用程式，可將設計從草圖一路做到 CNC 刀具路徑。"
+      "h": "6e3feb1b32f2",
+      "t": "FreeCAD 是免費的開源桌面應用程式，可將設計**從草圖一路做到 CNC 刀具路徑**。"
     },
     "alt:solidworks:app:freecad.slides[0].alt": {
       "h": "8d13b0673c98",
@@ -369,8 +369,8 @@
       "t": "自己的時間軸，剛性匯入"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "6f4f03e971eb",
-      "t": "它的檔案指南沒有列出原生 SOLIDWORKS 讀取器。匯入的組立件一開始是固定的，直到您解除固定並加入接合。"
+      "h": "592e3384d0ea",
+      "t": "它的檔案指南沒有列出原生 SOLIDWORKS 讀取器。**匯入的組合件一開始是固定的**，直到您解除鎖定並加入接合。"
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -381,8 +381,8 @@
       "t": "20 個檔案中有 17 個通過"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "d7777ff00e4c",
-      "t": "在 Linux 上，指令碼於 FreeCAD 中儲存並重新開啟 20 個、共六種格式的檔案後，有 17 個通過幾何檢查。兩個 IGES 檔案都以曲面開啟，因此我們無法將它們當作實體零件編輯。"
+      "h": "ff2ab8e5e6c9",
+      "t": "我們用指令碼在 Linux 上的 FreeCAD 中儲存並重新開啟六種格式的 20 個檔案，**其中 17 個通過幾何檢查**。兩個 IGES 檔案都以曲面開啟，因此我們無法將它們當成實體零件編輯。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -395,6 +395,94 @@
     "alt:solidworks:cred[2].text": {
       "h": "bb0bb6d998f9",
       "t": "FreeCAD 圖片：使用免費的 SheetMetal 外掛。"
+    },
+    "orig:solidworks:plans": {
+      "h": "544ff8d54128",
+      "t": "**商用 SOLIDWORKS 的 Design Standard 方案，美國單一使用者每年起價 $2,820**，未含當地稅金。\n\nProfessional 方案每年 $3,456，增加逼真渲染功能。Premium 方案每年 $4,716，增加電纜佈線功能。\n\n個人專案可選 SOLIDWORKS for Makers，每年 $48。商用 SOLIDWORKS 無法開啟 Makers 原生檔案。\n\n價格查詢日期：2026 年 12 月。"
+    },
+    "orig:solidworks:guideLink": {
+      "h": "41705c39216b",
+      "t": "查看 SOLIDWORKS 免費替代方案"
+    },
+    "orig:solidworks:slides[0].alt": {
+      "h": "ac0833fe0ed3",
+      "t": "SOLIDWORKS 中的機台控制面板，藍色選取了小型緊固件"
+    },
+    "orig:solidworks:slides[1].alt": {
+      "h": "2c4408c6be0e",
+      "t": "SOLIDWORKS 中可透視的電子設備外殼，電纜已佈線其中"
+    },
+    "orig:solidworks:slides[1].caption": {
+      "h": "fbb2498de6a7",
+      "t": "需要 Premium 方案。"
+    },
+    "orig:solidworks:perf.summary": {
+      "h": "0aa6b1dbffed",
+      "t": "**相較於 FreeCAD，SolidCraft 用起來很快**，尤其是開啟大型模型時。在 SolidCraft 中，我們大約一秒就能看到完整模型；FreeCAD 則要八秒。\n\nSolidCraft 匯出模型也大約快了一倍。FreeCAD 調整模型大小快了半秒，不過在這項工作中當機過一次。\n\n我們在 Mac 上測試了一個大型模型。尚未測試 SOLIDWORKS 的速度；它只能在 Windows 上執行。"
+    },
+    "orig:solidworks:perf.scope": {
+      "h": "a691251ea6ff",
+      "t": "一個含 4,000 個零件的模型，三項工作各執行三輪後的中位數時間 · 2026 年 12 月 25 日"
+    },
+    "orig:solidworks:perf.method": {
+      "h": "9a01649e6e0b",
+      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，使用同一個檔案測試 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 應用程式。每款應用程式都將每項工作執行三次，以中間那次的時間計算。畫面停止變化或檔案完成時，計時就停止。每款應用程式每項工作都有 0.1 秒的寬限時間，不會因此扣分。另一位檢查者在不知道時間的情況下檢視測試畫面。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是由我們自己的指令碼製作的 32.6 MB STEP 檔案，內含 4,000 個相同的鑽孔板件。開啟時間從匯入視窗中最後一次點擊開始，直到完整模型顯示為止。放大時間會加總每次點擊或按鍵後的等待時間：直到放大的預覽出現，以及按下 OK 之後。在 FreeCAD 中，也包含確認原點後等待縮放欄位出現的時間。匯出時間從點擊 Save 開始，直到檔案完整寫入為止。FreeCAD 放大模型大約快了半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 花了 1.4 秒。我們尚未測試 SOLIDWORKS 的速度。"
+    },
+    "orig:solidworks:perf.limits": {
+      "h": "549e344e3655",
+      "t": "FreeCAD 在四次計時測試中當機過一次，發生在放大模型的第二步。我們不知道當機原因，測試指令碼可能也有影響。我們排除了那次測試並重跑該輪，只計入重跑結果。在更早一次未計時的測試中，FreeCAD 也曾在我們按下 OK 縮放模型時當機。另外，在其他未計時的測試中，我們正常結束 FreeCAD 後，macOS 曾顯示「FreeCAD quit unexpectedly」。在我們先匯出檔案的情況下，當機時檔案已經完成。SolidCraft 在匯出視窗開啟期間、計時開始前，已經完成部分匯出工作。將這部分工作加到兩款應用程式後，各項分數和每項工作的最快應用程式都不變（FreeCAD 45.6，SolidCraft 97.5）。如果只加到其中一款應用程式，FreeCAD 的分數會是 40.8 到 47.4，仍然是 D。在 FreeCAD 測試的兩個步驟中，檢查者比我們的計時器更早看到完成畫面：開啟時早了 0.46 秒，放大模型時早了 0.16 秒。扣除這些時間後，FreeCAD 得分 43.3，SolidCraft 得分 96.4，等第都不變。SolidCraft 在開啟視窗等待時，持續使用約一個處理器核心的 14%。在計入測試前，我們已提高兩款應用程式這類背景工作的限制。放大後模型的位置不同：FreeCAD 以原點為中心縮放，SolidCraft 則以模型中心為基準。模型大小相同。計分前我們另有十二次測試已停止或擱置，沒有一次是因為應用程式出錯。"
+    },
+    "orig:solidworks:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:solidworks:st:resize-a-part.heading": {
+      "h": "fdd8c7bf05ff",
+      "t": "能不能只改一個尺寸就調整零件，而不必重新畫孔？"
+    },
+    "orig:solidworks:st:resize-a-part.body": {
+      "h": "56e8f549eab2",
+      "t": "在 Linux 上的 FreeCAD 可以，只要將厚度連結到試算表儲存格。**設定為 14、16 和 22 mm 時，載具的凹槽和兩個螺紋孔都維持在原位**，不過每次設定尺寸時仍要編輯儲存格參照。SolidCraft 的建模指南說明，可以透過草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
+    },
+    "orig:solidworks:st:resize-a-part.img[0].alt": {
+      "h": "6467d3256200",
+      "t": "FreeCAD 的草圖以紅色標示板件的寬度和深度"
+    },
+    "orig:solidworks:st:resize-a-part.img[1].alt": {
+      "h": "d127ddca0c68",
+      "t": "載具放在 FreeCAD 試算表旁，已選取 22 mm 的儲存格"
+    },
+    "orig:solidworks:st:resize-a-part.img[2].alt": {
+      "h": "c49a0feb9c31",
+      "t": "FreeCAD 中，孔內螺旋螺紋的近距離畫面"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
+      "h": "63fed8b55d21",
+      "t": "將工程圖送到工廠前，應該檢查哪些項目？"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.body": {
+      "h": "87841f775c1f",
+      "t": "我們的 FreeCAD 工程圖在 PDF 中保留了全部四個視圖和六個尺寸。送出前請**檢查標題欄中的範例材料和公差值**。我們的圖面仍需要補上孔位標註和凹槽深度。在另一個支架上，我們檢查了兩個零件是否重疊。藍色月牙形區域標示它們在該位置會互相碰撞的地方。我們沒有測試完整的移動範圍。"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
+      "h": "26d391c79fd1",
+      "t": "FreeCAD 中的 A3 圖紙，顯示載具的四個視圖和六個尺寸"
+    },
+    "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
+      "h": "85074ccb3de7",
+      "t": "FreeCAD 中，中央孔旁的藍色月牙形區域標出重疊的材料"
+    },
+    "orig:solidworks:st:milling-simulation.heading": {
+      "h": "4121ea486599",
+      "t": "切割金屬前，能不能先檢查 CNC 刀具會留下什麼？"
+    },
+    "orig:solidworks:st:milling-simulation.body": {
+      "h": "4be7ffc76f85",
+      "t": "**虛擬刀具在角落留下了兩條薄片。**FreeCAD 讓我們能在切割金屬前發現它們。GRBL 程式涵蓋凹槽和外緣，螺紋孔則留給另一道工序。FreeCAD 提醒我們找不到機台。我們沒有確認切割設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發路線圖中。"
+    },
+    "orig:solidworks:st:milling-simulation.img[0].alt": {
+      "h": "b0f73bb1ab83",
+      "t": "FreeCAD 的模擬畫面，刀具抬在凹槽上方，角落留有狹窄條帶"
     },
     "cmp:solidworks:gridIntro": {
       "h": "6f286b1123b2",
@@ -501,20 +589,20 @@
       "t": "Hacker News，2026"
     },
     "cmp:solidworks:fb[0].q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "我平常做些興趣專案時，FreeCAD 和 solidworks 都用過。要做出複雜度相近的零件，Solidworks 大概只需要四分之一的時間。"
+      "h": "e844461cbb16",
+      "t": "如果您需要將形狀展開，以便用 CNC 切割，SolidWorks 會非常方便。"
     },
     "cmp:solidworks:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
+      "h": "eb1185922011",
+      "t": "Graphic Design Forum，2026 年 3 月 14 日"
     },
     "cmp:solidworks:fb[0].q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "Solidworks 當機害我丟了工作成果，或是和同事一起弄檔案版本，真的很煩。"
+      "h": "81aeaa222978",
+      "t": "Solidworks 是一套非常難學的 CAD 系統。"
     },
     "cmp:solidworks:fb[0].q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News，2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking，2026 年 3 月 13 日"
     },
     "cmp:solidworks:fb[1].love": {
       "h": "449d767da81c",
@@ -533,12 +621,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:solidworks:fb[1].q[1].text": {
-      "h": "55f15056e6ba",
-      "t": "SolidCraft 對我的使用需求來說真是救星，主要是用來做家中各種問題的 3D 列印解決方案。"
+      "h": "4afb8e3a20a1",
+      "t": "大多數 CAD 程式都不容易編輯 STL 檔案，但 SolidCraft 的轉換選項是我用過第一個讓這件事變得比較容易的工具。"
     },
     "cmp:solidworks:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking，2026 年 11 月 29 日"
     },
     "cmp:solidworks:fb[1].q[2].text": {
       "h": "65f706c1050f",
@@ -589,8 +677,8 @@
       "t": "Hacker News，2025，談 1.0 版"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "1871b17d10b2",
-      "t": "**開啟大型模型時，SolidCraft 節省最多時間。**整個模型大約一秒就顯示完成，FreeCAD 則花了八秒。\n\nSolidCraft 也比較快完成匯出；FreeCAD 調整大小的速度較快，但在那個操作過程中當機了一次。\n\n如果您經常收到供應商提供的大型模型，可以多看重開啟速度。我們只測了一個大型模型，因此別假設單一支架也能省下相同時間。"
+      "h": "0aa6b1dbffed",
+      "t": "**相較於 FreeCAD，SolidCraft 用起來很快**，尤其是開啟大型模型時。在 SolidCraft 中，我們大約一秒就能看到完整模型；FreeCAD 則要八秒。\n\nSolidCraft 匯出模型也大約快了一倍。FreeCAD 調整模型大小快了半秒，不過在這項工作中當機過一次。\n\n我們在 Mac 上測試了一個大型模型。尚未測試 SOLIDWORKS 的速度；它只能在 Windows 上執行。"
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
@@ -600,13 +688,13 @@
       "h": "9026c8614ae5",
       "t": "SOLIDWORKS 只能在 Windows 上執行，因此我們無法在和 FreeCAD、SolidCraft 相同的 Mac 上測它。"
     },
-    "cmp:solidworks:trial.gn[SolidCraft]": {
+    "cmp:solidworks:trial.dn[SolidCraft]": {
       "h": "5472ff3f4917",
-      "t": "我們在 Mac 上測試了 SolidCraft 0.71.0。本頁大多數其他檢查則參考其 0.69.1 版文件。"
+      "t": "我們在 Mac 上測試了 SolidCraft 0.71.0。此頁面上的其他大多數檢查結果，來自其 0.69.1 版文件。"
     },
-    "cmp:solidworks:trial.gn[FreeCAD]": {
+    "cmp:solidworks:trial.dn[FreeCAD]": {
       "h": "c050f1eca372",
-      "t": "我們在 Mac 上測試了 FreeCAD 26.3.0。本頁大多數其他檢查則使用 Linux 上的 26.3.0 版。"
+      "t": "我們在 Mac 上測試了 FreeCAD 26.3.0。此頁面上的其他大多數檢查，使用的是 Linux 上的 26.3.0。"
     },
     "cmp:solidworks:qa[0][0]": {
       "h": "d2de72eaa270",
@@ -677,8 +765,8 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "我們無法開啟 SOLIDWORKS 服務套件行事曆，也找不到其他完整列出更新日期的清單。"
+      "h": "a14ce57ca7fb",
+      "t": "截至 2026 年 11 月的十二個月中，我們在其中五個月找到有日期的 SOLIDWORKS 更新：2 月、4 月、7 月、9 月和 11 月。其他七個月的更新日期無法確認，因此不評分。"
     },
     "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",

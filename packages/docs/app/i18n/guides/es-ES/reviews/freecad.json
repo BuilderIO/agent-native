@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:freecad:tradeoff": {
-      "h": "907c8e6847d8",
-      "t": "**FreeCAD permite llevar un diseño nuevo mucho más allá del boceto.** Puedes crear articulaciones móviles, dibujar la pieza y planificar cortes de fresado. SOLIDWORKS incluye documentación sobre fresado básico con una suscripción. Para el trabajo ya hecho, la diferencia más importante es si puedes volver al boceto que colocó un orificio en el sitio equivocado."
+      "h": "d28e8dcf2349",
+      "t": "**FreeCAD puede llevar un diseño nuevo mucho más allá del boceto.** Puede crear articulaciones móviles, dibujar la pieza y planificar cortes de fresado.\n\nSOLIDWORKS documenta el fresado básico con una suscripción. Para un trabajo ya empezado, la mayor diferencia está en si puede volver al boceto que colocó un agujero en el lugar equivocado."
     },
     "rev:freecad:takeaway": {
       "h": "5158b517a3b5",
@@ -53,8 +53,8 @@
       "t": "FreeCAD es una aplicación CAD gratuita y de código abierto para diseñar piezas, ensamblajes y trabajos de fresado. Abrir una pieza de SOLIDWORKS de un cliente es más complicado, así que pide primero un archivo STEP."
     },
     "rev:freecad:v.intro": {
-      "h": "09d1604586ab",
-      "t": "**FreeCAD es una aplicación gratuita de diseño 3D para quienes quieren modelar piezas, comprobar si encajan y planificar cortes de fresado en un mismo lugar.** Si un proveedor espera que edites un croquis de SOLIDWORKS, pregúntale si puede aceptar un modelo STEP."
+      "h": "c0b05999cb5d",
+      "t": "FreeCAD combina diseño 3D y herramientas de fresado en una aplicación gratuita. Cuando un proveedor le pide que mueva un agujero, importa **cuánto del boceto original puede editar**."
     },
     "rev:freecad:v.good[0]": {
       "h": "f0267045b825",
@@ -121,8 +121,8 @@
       "t": "Un soporte gris con dos orificios en FreeCAD. La vista gira de una perspectiva en ángulo a otra desde arriba y luego vuelve."
     },
     "rev:freecad:perf": {
-      "h": "1871b17d10b2",
-      "t": "**SolidCraft fue la aplicación que más tiempo ahorró al abrir un modelo grande.** El modelo completo apareció en aproximadamente un segundo, frente a los ocho segundos de FreeCAD.\n\nSolidCraft también exportó antes, mientras que FreeCAD terminó de cambiar el tamaño antes, pero se cerró inesperadamente una vez durante esa tarea.\n\nDa más importancia a la velocidad de apertura si recibes a menudo modelos grandes de proveedores. Medimos un solo modelo grande, así que no des por hecho que ahorrarás lo mismo con un único soporte."
+      "h": "0aa6b1dbffed",
+      "t": "**SolidCraft nos pareció rápido en comparación con FreeCAD**, sobre todo al abrir nuestro modelo grande. Pudimos ver el modelo completo en aproximadamente un segundo en SolidCraft, frente a los ocho segundos que tardó FreeCAD.\n\nSolidCraft también exportó el modelo en aproximadamente la mitad de tiempo. FreeCAD lo redimensionó medio segundo más rápido, aunque se bloqueó una vez durante esa tarea.\n\nProbamos un modelo grande en un Mac. No hemos medido el tiempo de SOLIDWORKS, que funciona en Windows."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -197,16 +197,16 @@
       "t": "Rechazó los 10 archivos probados; solo apertura"
     },
     "rev:freecad:compat.table.row[0].c[1]": {
-      "h": "fae3a31ea07f",
-      "t": "Pide una copia STEP. Ninguna de nuestras piezas nativas se abrió y no probamos un ensamblaje nativo."
+      "h": "4001b9f8e0b6",
+      "t": "**Pida una copia en STEP.** No se abrió ninguna de nuestras piezas nativas y no probamos ningún ensamblaje nativo."
     },
     "rev:freecad:compat.table.row[1].c[0]": {
       "h": "bec9d8cd1e0b",
       "t": "Editable, pero los colores pueden cambiar"
     },
     "rev:freecad:compat.table.row[1].c[1]": {
-      "h": "8833168c605b",
-      "t": "Indica los acabados en un plano. De las tres piezas STEP que volvimos a abrir después de redondear sus bordes en FreeCAD, una bocina de motor perdió el acabado dorado y un inserto de rodamiento se volvió gris. No probamos la transferencia de bocetos ni de relaciones de ensamblaje."
+      "h": "b11614d38cad",
+      "t": "**Especifique los acabados en un dibujo.** De las tres piezas STEP que volvimos a abrir después de redondear sus bordes en FreeCAD, una bocina de motor perdió su acabado dorado y un inserto de rodamiento se volvió gris. No probamos la transferencia de bocetos ni de relaciones de posición de ensamblajes."
     },
     "rev:freecad:compat.table.row[2].c[0]": {
       "h": "22e9e3d9b980",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:freecad:rep:fb[0].q[1].text": {
-      "h": "a94a23fbd538",
-      "t": "Es muy frustrante que Solidworks se bloquee y pierda mi trabajo, o tener que lidiar con las versiones de los archivos con mis compañeros."
+      "h": "81aeaa222978",
+      "t": "Solidworks es un sistema CAD extremadamente difícil de aprender."
     },
     "rev:freecad:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking, 13 de marzo de 2026"
     },
     "rev:freecad:rep:fb[1].love": {
       "h": "b62fe34bac69",
@@ -493,8 +493,8 @@
       "t": "Abrimos un archivo 3MF en FreeCAD y movimos la malla. Un script comprobó la geometría. No revisamos los ajustes del laminador ni imprimimos la pieza."
     },
     "orig:solidworks:plans": {
-      "h": "e318d0d9ae2e",
-      "t": "SOLIDWORKS ofrece Design Standard por 2,820 $ al año para un usuario de EE. UU., antes de impuestos locales. Professional añade renderizado fotorrealista por 3,456 $ al año. Premium añade el trazado de cables por 4,716 $ al año. Para proyectos personales, SOLIDWORKS for Makers cuesta 48 $ al año. SOLIDWORKS comercial no puede abrir archivos nativos de Makers. Comprobado en diciembre de 2026."
+      "h": "544ff8d54128",
+      "t": "**SOLIDWORKS comercial cuesta desde $2,820 al año** para un usuario de EE. UU. con Design Standard, antes de impuestos locales.\n\nProfessional añade renderizado fotorrealista por $3,456 al año. Premium añade enrutamiento de cables por $4,716 al año.\n\nPara proyectos personales, SOLIDWORKS for Makers cuesta $48 al año. SOLIDWORKS comercial no puede abrir archivos nativos de Makers.\n\nPrecios comprobados en diciembre de 2026."
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
@@ -513,8 +513,8 @@
       "t": "Necesita el plan Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "1871b17d10b2",
-      "t": "**SolidCraft fue la aplicación que más tiempo ahorró al abrir un modelo grande.** El modelo completo apareció en aproximadamente un segundo, frente a los ocho segundos de FreeCAD.\n\nSolidCraft también exportó antes, mientras que FreeCAD terminó de cambiar el tamaño antes, pero se cerró inesperadamente una vez durante esa tarea.\n\nDa más importancia a la velocidad de apertura si recibes a menudo modelos grandes de proveedores. Medimos un solo modelo grande, así que no des por hecho que ahorrarás lo mismo con un único soporte."
+      "h": "0aa6b1dbffed",
+      "t": "**SolidCraft nos pareció rápido en comparación con FreeCAD**, sobre todo al abrir nuestro modelo grande. Pudimos ver el modelo completo en aproximadamente un segundo en SolidCraft, frente a los ocho segundos que tardó FreeCAD.\n\nSolidCraft también exportó el modelo en aproximadamente la mitad de tiempo. FreeCAD lo redimensionó medio segundo más rápido, aunque se bloqueó una vez durante esa tarea.\n\nProbamos un modelo grande en un Mac. No hemos medido el tiempo de SOLIDWORKS, que funciona en Windows."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -589,8 +589,8 @@
       "t": "Aún no se puede probar"
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "No pudimos abrir el calendario de paquetes de servicio de SOLIDWORKS y no encontramos otra lista completa con las fechas de sus actualizaciones."
+      "h": "a14ce57ca7fb",
+      "t": "Encontramos actualizaciones de SOLIDWORKS con fecha en cinco de los doce meses hasta noviembre de 2026: febrero, abril, julio, septiembre y noviembre. No pudimos confirmar las otras siete, así que no hay nota."
     },
     "gr:reviews/freecad:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "249f53566b91",
-      "t": "Probiere AppFlowy für ein persönliches Projekt mit Tabellen, Boards und Fristen aus oder AFFiNE für Notizen und Skizzen auf einer Seite. **Mit AppFlowy und AFFiNE kannst du ohne Konto loslegen**, aber behalte Notion für gemeinsame Arbeit, die vollständig zurückübertragen werden muss."
+      "h": "344168bc4785",
+      "t": "Ein Notion-Arbeitsbereich kann jahrelange Projektnotizen und die Fristen von morgen enthalten. **Wie viel davon können Sie mitnehmen**, wenn Sie zu einer App auf Ihrem eigenen Computer wechseln?"
     },
     "alt:notion:overview": {
       "h": "74d11932787a",
@@ -336,13 +336,69 @@
       "h": "a3cc3e2bdb90",
       "t": "Auf allen drei Seiten mit einer Datenbank fehlte diese. Unser Test-Mac war offline, aber die Tabellen waren in der importierten Datei enthalten. AFFiNE kennzeichnet den Notion-Import als experimentell."
     },
+    "orig:notion:plans": {
+      "h": "a069b9de89f0",
+      "t": "**Notion hat einen kostenlosen Tarif.** Bei jährlicher Abrechnung kostet Plus $10 pro Person im Monat und Business $20. Stand: Dezember 2026."
+    },
+    "orig:notion:guideLink": {
+      "h": "d03699d14626",
+      "t": "Notion-Alternativen ansehen"
+    },
+    "orig:notion:win.alt": {
+      "h": "60bad08db572",
+      "t": "Notion mit geöffnetem Marketingkalender und einer Kampagnenseite daneben"
+    },
+    "orig:notion:slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "Notion mit geöffnetem Marketingkalender und einer Kampagnenseite daneben"
+    },
+    "orig:notion:ch[0].fit": {
+      "h": "d2d095605af8",
+      "t": "für verknüpfte Notizen in Markdown-Dateien, wenn Ihnen Open Source nicht wichtig ist"
+    },
+    "orig:notion:perf.summary": {
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy öffnete eine Seite mit etwa 90,000 Wörtern in ungefähr einem Drittel einer Sekunde.** AFFiNE brauchte fast sechs. Eine so lange Seite zu importieren und zu öffnen dauerte bei AppFlowy 1.5 Sekunden und bei AFFiNE 7.4. AFFiNE sprang schneller ans Ende einer Seite: in 0.6 Sekunden gegenüber 1.3. Wir haben sehr lange Seiten gewählt, damit sich die Unterschiede gut messen lassen. Notion war bei diesem Test nicht dabei. Die Zeiten zeigen also nicht, wie es im Vergleich abschneidet."
+    },
+    "orig:notion:perf.scope": {
+      "h": "08331165f49d",
+      "t": "Medianzeiten für drei Aufgaben mit sehr langen Seiten, jeweils fünf Durchläufe · 26. Dezember 2026"
+    },
+    "orig:notion:perf.method": {
+      "h": "22df519074b5",
+      "t": "Wir haben AppFlowy 0.15.3 und AFFiNE 0.27.4 am 26. Dezember 2026 auf demselben Mac mini gemessen (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2). Beide Apps verwendeten dieselben drei eigens erstellten Markdown-Dateien mit jeweils etwa 90,000 Wörtern und rund 475 KB. Bei keiner der Apps haben wir uns angemeldet. Jede App erledigte jede Aufgabe fünfmal, die Apps wechselten sich beim Start ab, und gewertet wurde die mittlere Zeit. Jeder Durchlauf begann mit einer frischen Kopie desselben vorbereiteten Arbeitsbereichs. Jede App erhält pro Aufgabe einen Zehntelpunkt, ohne Abzug."
+    },
+    "orig:notion:perf.limits": {
+      "h": "3a0ff1750d9b",
+      "t": "Eine Aufgabe ist beendet, sobald das Ergebnis auf dem Bildschirm erscheint und die Seite für die nächsten 0.2 Sekunden stillsteht. Diese Zeit wird nicht mitgezählt. Keine der beiden Apps öffnet eine importierte Seite automatisch. Deshalb besteht der Import aus zwei Teilen: von der Bestätigung der Datei bis zum möglichen Öffnen der Seite und dann vom Klick bis zur angezeigten Seite. Die Zeit, die unser Skript zwischen den beiden Teilen brauchte, wird nicht gezählt. Bei AppFlowy endet der erste Teil, sobald sich das Importfenster schließt. Die Meldung „Import completed“ bleibt noch etwa zweieinhalb Sekunden auf dem Bildschirm. Würden wir diese Zeit mitzählen, blieben beide Noten gleich. Um ans Ende zu springen, reicht ein Druck auf die Taste End. Das ist die einzige Aufgabe, bei der AFFiNE schneller war. Dadurch bekommt AppFlowy keine A-Note. Wir haben auch gemessen, wie lange es dauert, ein Wort auf einer langen Seite zu finden. Die mittleren Zeiten lagen bei 0.78 Sekunden für AppFlowy und knapp unter einer Sekunde für AFFiNE. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde braucht. Deshalb haben wir sie weggelassen. Mit dieser Aufgabe blieben beide Noten gleich. Bei einer einzelnen Prüfung außerhalb dieses Tests öffnete AFFiNE eine Seite mit etwa 10,000 Wörtern in ungefähr 0.4 Sekunden. Alltägliche Notizen könnten sich also deutlich ähnlicher anfühlen. Beide Apps liefen ohne Internetverbindung hinter einem lokalen Proxy, der alle Verbindungen blockierte. Für AppFlowy haben wir zusätzlich die Netzwerksperre des Mac verwendet. In dieser Offline-Umgebung stürzte AFFiNE jedes Mal ab, wenn wir die App beendeten. Das geschah nach der Zeitmessung. Als wir nach einem solchen Absturz eine Seite erneut öffneten, waren die erste Überschrift und die letzte Zeile noch vorhanden. Wir wissen nicht, ob das bei einer normalen Verbindung ebenfalls passiert. AppFlowy wurde ordnungsgemäß beendet."
+    },
+    "orig:notion:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "e53346a53763",
+      "t": "Was passiert mit Datumsangaben und Bildern?"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
+      "h": "bc6021549218",
+      "t": "**Prüfen Sie eine Frist, bevor Sie Ihren Kalender verschieben.** In der US-Pazifik-Zeitzone zeigte AppFlowy ein Darlehen mit Fälligkeit am 4. März als am 3. März fällig an. Dieses Datum blieb auch beim Export erhalten.\n\n**Behalten Sie die Bilddateien.** Bilder, die neben Markdown-Seiten gespeichert waren, blieben bei „Loading image…“, bis wir ihre vollständigen Pfade angegeben hatten."
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "t": "AppFlowy mit einer Darlehenstabelle. The Great Wave ist am 3. März fällig, in unserer Datei steht der 4. März"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "t": "AppFlowy mit einer importierten Seite, auf der anstelle eines Drucks „Loading image…“ steht"
+    },
     "cmp:notion:gridIntro": {
       "h": "7a51012a7b0d",
       "t": "**AppFlowy kann dieselbe Tabelle als Board oder Kalender anzeigen.** AFFiNE bietet hinter jeder Seite ein Whiteboard."
     },
     "cmp:notion:takeaway": {
-      "h": "c9a7a69a830d",
-      "t": "Wechsle zu AppFlowy, wenn du Notions Mischung aus Seiten und Datenbanken auf deinem eigenen Computer nutzen möchtest und hauptsächlich allein am Schreibtisch arbeitest.\n\nWechsle zu AFFiNE, wenn du genauso viel mit Skizzen und Boards wie mit Dokumenten arbeitest oder einige von euch Inhalte teilen möchten, ohne für jede Person zu zahlen. Plane, mit neuen Seiten anzufangen, denn beim Import aus Notion gingen bei unseren Seiten Überschriften und Aufzählungen verloren.\n\n**Bleib bei Notion, wenn andere auf deinen Arbeitsbereich angewiesen sind.** Gemeinsame Datenbanken, Berechtigungen und Kommentare wären das Erste, was dir fehlen würde. Wenn du allein arbeitest und deine Notizen gern online aufbewahrst, kannst du den kostenlosen Notion-Tarif weiter nutzen."
+      "h": "d14c3bd74ece",
+      "t": "Probieren Sie AppFlowy für ein persönliches Projekt mit Seiten, Boards und Kalendern auf Ihrem eigenen Computer aus. Bei AppFlowy und AFFiNE können Sie ohne Konto loslegen.\n\nWechseln Sie zu AFFiNE, wenn Sie ebenso gern mit Skizzen und Boards wie mit Dokumenten arbeiten oder wenn einige von Ihnen Inhalte teilen möchten, ohne für jede Person zu bezahlen. Beginnen Sie am besten mit neuen Seiten, denn beim Import aus Notion gingen bei uns Überschriften und Aufzählungslisten verloren.\n\n**Bleiben Sie bei Notion, wenn andere auf Ihren Arbeitsbereich angewiesen sind.** Gemeinsame Datenbanken, Berechtigungen und Kommentare würden Ihnen als Erstes fehlen. Keine der beiden Alternativen übernahm unsere Seiten vollständig aus Notion. Wenn Sie allein arbeiten und Ihre Notizen gern online aufbewahren, können Sie beim kostenlosen Notion-Tarif bleiben."
     },
     "cmp:notion:method": {
       "h": "a9578418516a",

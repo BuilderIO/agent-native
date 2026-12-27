@@ -53,8 +53,8 @@
       "t": "HyperFrames verwandelt eine Webseite in ein fertiges Video. So lässt sich dieselbe animierte Vorlage mit neuen Wörtern oder Zahlen erneut rendern. Für Compositing und .aep-Projekte bleibt After Effects die richtige Wahl."
     },
     "rev:hyperframes:v.intro": {
-      "h": "9e49e4c11a63",
-      "t": "HyperFrames macht aus Webseiten fertige Videos. **Wählen Sie es, wenn Sie immer wieder dieselbe Art von Video erstellen**, etwa ein wöchentliches Diagramm oder ein persönliches Intro, und eine neue Version einfach durch Ändern der Wörter oder Zahlen erstellen möchten.\n\nSie schreiben die Webseite selbst oder beschreiben sie einem KI-Agenten. Wenn Sie jede Einstellung von Hand auf einer Zeitleiste gestalten oder mit Greenscreen arbeiten, bleiben Sie bei After Effects."
+      "h": "d21e6627f65a",
+      "t": "HyperFrames erstellt Videos aus Webseiten statt aus Ebenen und Keyframes. Das Diagramm für nächste Woche ließe sich schnell durch neue Zahlen aktualisieren, aber **wie viel manuelle Bearbeitung würden Sie dafür aufgeben?**"
     },
     "rev:hyperframes:v.good[0]": {
       "h": "6bb52864095d",
@@ -367,22 +367,6 @@
     "orig:after-effects:slides[1].alt": {
       "h": "8e04af012eb0",
       "t": "Ein Diagramm zu den Tageslichtstunden in After Effects, darunter ist der Graph Editor geöffnet"
-    },
-    "hl:hyperframes[0].text": {
-      "h": "a9f0580528c3",
-      "t": "Danach war noch viel Feinschliff nötig, aber der Anfang war die 80%, die ich brauchte, damit sich das Ganze machbar anfühlte."
-    },
-    "hl:hyperframes[0].source": {
-      "h": "ecacd9ea577e",
-      "t": "Hacker News, 2026, über ein Video für die eigene App"
-    },
-    "hl:hyperframes[1].text": {
-      "h": "48c85652167a",
-      "t": "…das Bearbeiten in der Timeline ist quälend langsam, und für kleine Änderungen ist es trotzdem nützlich, wie Sie wissen."
-    },
-    "hl:hyperframes[1].source": {
-      "h": "c96148755742",
-      "t": "GitHub, 2026, über Linux"
     },
     "gr:reviews/hyperframes:Adobe After Effects:Development.s": {
       "h": "6fd4aec0e81c",

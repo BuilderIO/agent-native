@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 · SVG-Edit 7.5.0"
     },
     "rev:svgedit:intro": {
-      "h": "b8f28bd4d923",
-      "t": "Si usas Illustrator para corregir de vez en cuando el icono de una web, reconocerás las herramientas de selección y la paleta de colores. SVG-Edit también te permite editar el marcado que usará un desarrollador."
+      "h": "4048b5438a5b",
+      "t": "SVG-Edit te permite cambiar un icono en el navegador o editar su código directamente. Incluso una pequeña reparación puede implicar **conservar cada curva y sombra** alrededor de la parte que cambias."
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -57,8 +57,8 @@
       "t": "Con SVG-Edit puedes cambiar rápidamente un icono o un logotipo. Descubre sus limitaciones para crear ilustraciones, trabajar con archivos de Illustrator e imprimir."
     },
     "rev:svgedit:v.intro": {
-      "h": "abb1b9a662b4",
-      "t": "SVG-Edit es un editor gratuito en el navegador para reparar iconos, logotipos y diagramas. **Úsalo para cambiar un color, ajustar una curva o corregir una errata**, y elige una aplicación de dibujo más completa para crear un logotipo desde cero."
+      "h": "4048b5438a5b",
+      "t": "SVG-Edit te permite cambiar un icono en el navegador o editar su código directamente. Incluso una pequeña reparación puede implicar **conservar cada curva y sombra** alrededor de la parte que cambias."
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",
@@ -335,30 +335,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 muestra la mariposa vectorizada con una forma marrón en la parte superior del ala"
-    },
-    "hl:svgedit[0].text": {
-      "h": "0c17bd058aec",
-      "t": "Es un proyecto antiguo, pero me funciona bastante bien cuando necesito dibujar algo en SVG (no muy a menudo)."
-    },
-    "hl:svgedit[0].source": {
-      "h": "c867eaca3eaa",
-      "t": "Hacker News, 2015"
-    },
-    "hl:svgedit[1].text": {
-      "h": "d2928634b18a",
-      "t": "Herramienta online muy práctica para dibujar vectores."
-    },
-    "hl:svgedit[1].source": {
-      "h": "e4294e3af75c",
-      "t": "Hacker News, 2013"
-    },
-    "hl:svgedit[2].text": {
-      "h": "b5723f06a676",
-      "t": "…la interfaz de SVG Edit no es muy fácil de usar."
-    },
-    "hl:svgedit[2].source": {
-      "h": "b790d9018dc6",
-      "t": "LightBurn Software Forum, 2023"
     },
     "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
       "h": "efd76d68fb17",

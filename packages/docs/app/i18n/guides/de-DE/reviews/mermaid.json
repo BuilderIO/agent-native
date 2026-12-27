@@ -41,8 +41,8 @@
       "t": "**Wählen Sie Mermaid Live Editor, wenn die Reihenfolge der Schritte wichtiger ist als die Position der einzelnen Kästchen.** Lucidchart bietet laut eigener Beschreibung Zusammenarbeit in Echtzeit, manuelles Layout und PDF-Export. Das ist hilfreich, wenn mehrere Personen ein Diagramm für den Druck vorbereiten."
     },
     "rev:mermaid:takeaway": {
-      "h": "ea365b51d858",
-      "t": "**Wechseln Sie zu Mermaid Live Editor für Sequenzdiagramme, Datenbankdiagramme und kleine Flussdiagramme, die sich häufig ändern.** Bewahren Sie den Text bei Ihrem Projekt auf, damit die nächste Person ihn aktualisieren kann.\n\n**Bleiben Sie bei Lucidchart, wenn Sie Formen von Hand anordnen, Visio-Dateien austauschen oder gemeinsam bearbeiten müssen.**"
+      "h": "b9a3edc95b14",
+      "t": "**Wechseln Sie zu Mermaid Live Editor für Sequenzdiagramme, Datenbankdiagramme und kleine Flussdiagramme, die sich häufig ändern.** Bearbeiten Sie den Text, und das Diagramm ordnet sich selbst neu an.\n\nBewahren Sie den Text bei Ihrem Projekt auf und senden Sie nach jeder Änderung einen neuen Link. Ein geteilter Link ist eine Momentaufnahme.\n\n**Bleiben Sie bei Lucidchart, wenn Sie Formen von Hand anordnen, Visio-Dateien austauschen oder gemeinsam bearbeiten müssen.**"
     },
     "rev:mermaid:feedback": {
       "h": "681871a2794f",
@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor wandelt Text in Sequenzdiagramme, Flussdiagramme und Datenbankdiagramme um, die sich beim Tippen automatisch neu anordnen. Erfahren Sie, wann ein manuelles Layout weiterhin besser ist."
     },
     "rev:mermaid:v.intro": {
-      "h": "ee70a8eb2600",
-      "t": "**Wählen Sie Mermaid Live Editor für Diagramme, die sich häufig ändern.** Bearbeiten Sie den Text, und das Diagramm ordnet sich selbst neu an. Sie können die Kästchen jedoch nicht frei verschieben, und ein geteilter Link ist eine Momentaufnahme."
+      "h": "4bc9856ec821",
+      "t": "Mermaid Live Editor wandelt Text in Diagramme um. Wenn sich ein Prozess jede Woche ändert, kann **die Zeit, die Sie mit dem Neuanordnen von Kästchen verbringen**, wichtiger sein als das Zeichnen der ersten Version."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -517,8 +517,8 @@
       "t": "Mermaid Live Editor steht unter der MIT-Lizenz."
     },
     "orig:lucidchart:plans": {
-      "h": "6cb25b758301",
-      "t": "Im kostenlosen Tarif von Lucidchart können Sie drei Diagramme bearbeiten."
+      "h": "6983b5378e41",
+      "t": "Mit dem kostenlosen Tarif von Lucidchart können Sie **drei Diagramme bearbeiten**."
     },
     "orig:lucidchart:guideLink": {
       "h": "41918947e2aa",

@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows und Linux"
     },
     "rev:t3:intro": {
-      "h": "2e7abc3da21b",
-      "t": "T3 Code ist ein kostenloser, quelloffener Posteingang für Coding-Agenten auf Mac, Windows und Linux, mit Apps fürs Smartphone. Er eignet sich für alle, die mehrere Agenten-Aufgaben gleichzeitig bearbeiten und die Aufgabe mit dem nächsten Klärungsbedarf oben sehen möchten. Eine gehostete Version gibt es nicht. Wenn Ihr Computer ausgeschaltet ist, halten auch die Agenten an, anders als bei Conductor Cloud."
+      "h": "1241838f7065",
+      "t": "T3 Code ist ein kostenloser Posteingang für Coding-Agenten. Mit den Smartphone-Apps können Sie auch unterwegs nach dem Rechten sehen. **Was hält die Arbeit am Laufen, wenn Sie den Laptop zuklappen?**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -436,38 +436,6 @@
       "h": "b95d019c7781",
       "t": "für die Verwaltung mehrerer Agents direkt im Terminal"
     },
-    "hl:t3[0].text": {
-      "h": "ec8c8ff8e9eb",
-      "t": "Ich liebe T3 Code. Funktioniert wie ein leerer Posteingang: Laufende Threads werden ausgeblendet, bis Claude eine Eingabe braucht oder fertig ist."
-    },
-    "hl:t3[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[1].text": {
-      "h": "f778c07dd576",
-      "t": "Ich nutze T3 Code. Ich verwende Conductor schon seit einer Weile intensiv, aber T3 ist ausgezeichnet."
-    },
-    "hl:t3[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[2].text": {
-      "h": "a9564cbd662d",
-      "t": "Ich habe T3 Code ganz kurz ausprobiert, fand es aber zu fehlerhaft und es fehlten Funktionen, die ich von Claude Code Desktop kannte."
-    },
-    "hl:t3[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[3].text": {
-      "h": "4dda8053e375",
-      "t": "Mit Conductor lassen sich Arbeitsbäume nach dem Archivieren von Workspaces ganz einfach aufräumen. Die Nebenchats in T3Code fühlen sich einfach nicht so gut an wie die Tabs in einem Workspace in T3Code."
-    },
-    "hl:t3[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/t3:Conductor:Compatibility.s": {
       "h": "997f8e6be7d5",
       "t": "Ohne ein Conductor-Konto konnten wir nicht prüfen, welche Anweisungen, früheren Sitzungen und Einstellungen übernommen wurden."
@@ -485,8 +453,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "Wir haben T3 Code und Emdash noch nicht miteinander zeitlich verglichen."
+      "h": "8980e52f8422",
+      "t": "Wir haben T3 Code und Emdash noch nicht direkt miteinander verglichen. Unsere Testläufe wurden wegen Fehlern in den Testanweisungen abgebrochen, nicht wegen eines Problems in einer der Apps."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

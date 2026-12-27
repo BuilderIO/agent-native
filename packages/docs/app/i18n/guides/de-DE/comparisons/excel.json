@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "4a423ebd9156",
-      "t": "Probieren Sie GridCraft für eine vertraute Tabellenkalkulation oder **LibreOffice Calc für den größten Umfang an Excel-Funktionen**. Bleiben Sie bei Excel, wenn Sie gemeinsam an einer Arbeitsmappe arbeiten, Makros ausführen oder Power-Query-Berichte aktualisieren."
+      "h": "db5c1c8ff66d",
+      "t": "Ihr Monatsbericht übernimmt Verkaufszahlen und führt vor dem Versand an eine Kollegin oder einen Kollegen ein Makro aus. Was Sie der Wechsel weg von Excel tatsächlich kostet, hängt davon ab, **wie viel dieser Arbeit Sie von Hand erledigen müssten**."
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -552,13 +552,129 @@
       "h": "ca0584aff9a2",
       "t": "Excel-Vorlage: Microsoft"
     },
+    "orig:excel:plans": {
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal kostet $9.99 pro Monat oder $99.99 pro Jahr. **Excel im Web ist kostenlos.** Stand: Dezember 2026."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Excel-Alternativen vergleichen"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Ein Verkaufs-Dashboard mit drei Diagrammen und Datenbalken in Microsoft Excel"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsofts Vorlage „Project Planner“ in Microsoft Excel"
+    },
+    "orig:excel:perf.summary": {
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nAuch beim Ändern eines Satzes oder Filtern der Liste war Calc schneller fertig. Beim Speichern der Arbeitsmappe und Aktualisieren einer PivotTable war Excel am schnellsten."
+    },
+    "orig:excel:perf.scope": {
+      "h": "4f06e3783db3",
+      "t": "Wir haben Excel, LibreOffice Calc und GridCraft auf demselben M4 Max gemessen."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "Fünf Aufgaben fließen in die Bewertung ein: Neuberechnung, Filtern, Sortieren, Aktualisieren einer PivotTable und Speichern. Für jede Aufgabe nehmen wir das mittlere Ergebnis aus mindestens drei Durchläufen und vergleichen es mit dem Ergebnis der schnellsten App. Aufgaben, die bei allen Apps weniger als eine Sekunde dauern, lassen wir aus. Apps, die höchstens eine Zehntelsekunde langsamer als die schnellste sind, erhalten die volle Punktzahl. Gewertet wird nur die zusätzliche Wartezeit darüber hinaus. Die Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir bilden den geometrischen Mittelwert der fünf Verhältnisse und berechnen daraus die Punktzahl als 100 geteilt durch diesen Wert. Eine niedrige Punktzahl bedeutet also, dass die App hier langsamer als die schnellste war, nicht, dass sie langsam zu bedienen ist. Wir haben auch gemessen, wie lange das Starten jeder App und das Öffnen der Arbeitsmappe dauern. Diese Zeiten zählen jedoch nicht zur Bewertung, weil jede App in einer anderen Fenstergröße geöffnet wurde. Bei den anderen fünf Aufgaben waren alle Fenster gleich groß. Bis zum 23. Dezember zählten die Öffnungszeiten mit. Ohne sie sank Excels Punktzahl von 63.9 auf 58.4, GridCrafts von 34.3 auf 29.0 und die von LibreOffice Calc stieg von 75.7 auf 77.0. Keine Note änderte sich. Skripte führten alle Befehle aus: bei Excel über AppleScript aus einem anderen Programm, bei LibreOffice Calc über ein darin laufendes Makro und bei GridCraft über den eigenen Steuerungsport. Jeder Weg hat eine eigene Verzögerung. Deshalb haben wir einen Befehl gemessen, der nur eine Zelle auswählt, und diese Zeit abgezogen: 0.07 Sekunden bei Excel, 0.05 bei LibreOffice Calc und 0.04 bei GridCraft. Beim Speichern zogen wir die Zeit bis zur Rückkehr des Befehls ab: 0.03 Sekunden bei Excel und fast nichts bei den beiden anderen. Außerdem haben wir den Satz durch Eingabe geändert. In jeder App lag der Median höchstens 12% vom Skriptwert entfernt. Die anderen Aufgaben haben wir nicht auf diese Weise überprüft."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "Vor den Messungen zum Starten und Öffnen der Arbeitsmappe war jede App geschlossen. Diese Aufgabe endet, sobald die erste Zellenansicht vollständig angezeigt wird und die App eine Frage zur letzten Zeile beantworten kann. Bei der PivotTable endet die Messung, sobald die fertige Tabelle auf dem Bildschirm zu sehen ist. Für beide haben wir gespeicherte Bildschirmbilder verwendet, weil sich Excels Bildlaufleiste und macOS-Mitteilungen nach Abschluss der Arbeit immer wieder änderten. Beim Vergleich bleiben kaum sichtbare Unterschiede, der Streifen mit Excels Bildlaufleiste und der Bildschirmbereich für Mitteilungen unberücksichtigt. Neuberechnung, Filtern und Sortieren enden mit der letzten Änderung in den Zellen. Speichern endet, sobald der Befehl zurückgekehrt ist und sich die Datei nicht mehr ändert. Für Starten und Öffnen gab es vier Durchläufe, für die PivotTable drei, alle am Abend. Für die anderen Aufgaben gab es fünf: vier am Nachmittag und einen am Abend. Einige Zeiten schwankten stark. Excel berechnete im besten Fall in 0.48 Sekunden neu, im schlechtesten in 0.85. LibreOffice Calc erhält seine B-Note mit etwa zwei Punkten Vorsprung, und keine Note ändert sich, wenn wir einen einzelnen Durchlauf weglassen. Wir haben eine sehr große Arbeitsmappe auf einem Mac getestet. Bei kleineren Dateien kann der Unterschied daher gering sein. Excel lief mit deaktiviertem AutoSave und geladenem Acrobat-Add-in von Adobe. Wir haben nicht gemessen, ob das Add-in Excel verlangsamt. Die Dateikompatibilität haben wir mit einer neueren Version von LibreOffice geprüft, 26.8.4. Nach jedem Schritt haben wir die aktive App überprüft, aber nicht dazwischen."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "Testdetails und Messwerte"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "Starten und Öffnen (ohne Bewertung)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "Neuberechnen"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "Filtern"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "Sortieren"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "Speichern"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Sieht Ihre Excel-Arbeitsmappe noch genauso aus?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "698fd15d8c7e",
+      "t": "**Prüfen Sie die Arbeitsmappe, bei der die Formatierung am wichtigsten ist.** In Microsofts „Project Planner“ behielt Calc die Fortschrittsbalken bei, füllte aber die gestreiften Balken aus.\n\nGenOffice Sheets behielt die Zahlen bei, verlor aber alle Balken, und die Auswahl für den Zeitraum wurde schwarz. Die meisten Kopien, die mit dem Befehlszeilentool gespeichert wurden, sahen in Excel richtig aus. Öffnen Sie die Datei dort also erneut, bevor Sie annehmen, dass die Formatierung verloren ist."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "Dieselbe Datei in GenOffice Sheets, mit den Aufgabennummern, aber ohne Balken und mit einem schwarzen Feld anstelle des Zeitraums"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "Vorlage: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "Stimmen Ihre Diagramme noch?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "1a0264b31cae",
+      "t": "**Das Dashboard behielt seine Balken-, Linien- und Kreisdiagramme in GenOffice Sheets.** Auch die Schattierung hinter den Summen blieb erhalten, aber die kleinen Trendlinien wurden flach dargestellt. So war der Fortschritt jeder Region nicht mehr zu erkennen.\n\n**Bei weniger gebräuchlichen Diagrammen sollten Sie genauer hinsehen.** Ein Pareto-Diagramm blieb in Calc und GenOffice Sheets leer, und ein Trichterdiagramm wurde in Calc schräg dargestellt.\n\nLaut GridCraft können Sie keine Fehlerbalken hinzufügen und nicht festlegen, wo eine Achse beginnt und endet."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Quellen: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "welche Funktionen GenOffice Sheets unterstützt"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " und "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCrafts Diagrammdokumentation"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "Können Sie weiterhin eine PivotTable erstellen?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "7336d9f16cfa",
+      "t": "**GridCraft kam auf dem Mac bei den Verkaufszahlen nach Region und Monat auf dieselben Summen wie Excel.** Das Bild zeigt den Web-Editor, den Get installiert.\n\nExcel gruppierte die Datumsangaben automatisch. Verschieben Sie in GridCraft das Datum in „Columns“ und wählen Sie „Group by Months“.\n\n**Öffnen Sie die Kopie erneut, bevor Sie sie weitergeben.** Unsere PivotTable auf dem Mac behielt in Excel die Zahlen bei, verlor aber die Dollarzeichen.\n\nCalc aktualisierte in unserem Geschwindigkeitstest eine PivotTable. Eine in GenOffice Sheets haben wir noch nicht ausprobiert. Univers kostenloser Quick pivot Mod erstellt eine einmalige Zusammenfassung."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Eine PivotTable in Excel mit den Verkaufssummen nach Region und Monat und einer Gesamtsumme von $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "Dieselbe PivotTable in der Webversion von GridCraft mit derselben Gesamtsumme von $147,567"
+    },
     "cmp:excel:gridIntro": {
       "h": "cec3d1202305",
       "t": "Für den Alltag decken vier der fünf Apps die Grundlagen ab: Formeln, Filter, Excel-Dateien und einfache Diagramme. **Excel liegt vorn, wenn Sie Makros, Power Query oder eine Arbeitsmappe für mehrere Personen benötigen.**"
     },
     "cmp:excel:takeaway": {
-      "h": "2410e7227497",
-      "t": "Beginnen Sie mit LibreOffice Calc für Tabellen, die Sie selbst verwalten. Wählen Sie GridCraft, wenn Ihnen vertraute Bedienelemente wichtiger sind.\n\n**Bleiben Sie bei Excel für gemeinsam genutzte Arbeitsmappen, Makros und Power Query.** Eine Kopie, die in einem anderen Editor richtig aussieht, kann sich trotzdem verändern, wenn ein Kollege sie in Excel öffnet."
+      "h": "f58394a024cc",
+      "t": "Für Tabellen, die Sie selbst verwalten, deckt LibreOffice Calc die meisten Excel-Funktionen auf unserer Liste ab. Wählen Sie GridCraft, wenn Ihnen vertraute Bedienelemente wichtiger sind.\n\n**Behalten Sie Excel für gemeinsam genutzte Arbeitsmappen, Makros und Power Query.** Eine Kopie, die in einem anderen Editor richtig aussieht, kann sich trotzdem ändern, wenn eine Kollegin oder ein Kollege sie in Excel öffnet."
     },
     "cmp:excel:method": {
       "h": "232b5db9d11c",
