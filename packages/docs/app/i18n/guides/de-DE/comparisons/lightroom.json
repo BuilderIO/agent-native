@@ -509,8 +509,8 @@
       "t": "**Ziehen Sie zuerst einen abgeschlossenen Fototermin um** und behalten Sie die Lightroom-Bibliothek, bis die Kopien übereinstimmen."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "Das Lesen von Katalog und XMP stammt aus der Dokumentation der Hersteller und wurde nicht getestet. Die RAW-Ergebnisse sind praktisch. Einige Nikon-, Olympus- und OM-System-Dateien öffnen sich in LightCraft nur als Vorschauen."
+      "h": "12287c6962b9",
+      "t": "Wir haben RAW-Dateien geöffnet, aber den Import von Katalogen oder XMP nicht getestet. LightCraft zeigt einige Dateien von Nikon, Olympus und OM System nur als Vorschau an."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -541,24 +541,24 @@
       "t": "Desktop importiert Classic-Kataloge"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "Große Dateien lassen die Web-Ausgabe abstürzen"
+      "h": "ff2a53a068aa",
+      "t": "Große RAW-Exporte ließen die Web-App abstürzen"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
       "h": "2231e90d98dc",
       "t": "Intelligente Sammlungen werden zu gewöhnlichen Alben. Alle fünf Einzelfotos mit bis zu 42 MP wurden in voller Größe exportiert. **Alle vier mit 45 bis 60 MP brachten die Web-App zum Absturz**, ebenso 6 von 8 Stapelverarbeitungen mit einem 42-MP-Foto."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "Katalogübertragung unbekannt"
+      "h": "fadeeb627d97",
+      "t": "Kein bestätigter Katalogimport"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20 von 20 geöffnet"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee öffnete 20 RAW-Fotos aus einem Ordner, übertrug die Belichtungskorrektur und exportierte alle 20 als JPEGs in voller Größe. Die Übernahme von Katalogen und Bearbeitungen wurde nicht getestet."
+      "h": "540614a1f0cd",
+      "t": "RawTherapee öffnete 20 RAW-Fotos aus einem Ordner und **exportierte alle 20 nach einer Belichtungsänderung als JPEGs in voller Größe**. Wir haben nicht ausprobiert, einen Katalog oder Bearbeitungen zu übertragen."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",

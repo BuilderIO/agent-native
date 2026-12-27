@@ -476,6 +476,50 @@
       "h": "058c7e8ff5dd",
       "t": "OpenCodes eigenständiger Server"
     },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "Claude Code liest CLAUDE.md oder, in einem Projekt ohne CLAUDE.md, AGENTS.md. OpenCode liest beide Arten und verwendet AGENTS.md, wenn ein Ordner beide enthält."
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "Die Regeln funktionieren unterschiedlich. In OpenCode gilt die letzte passende Regel."
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "Claude Code kann keine Datei rückgängig machen, die nur durch einen Shell-Befehl geändert wurde, und auch die meisten Änderungen von Helfer-Agenten nicht. OpenCode benötigt ein Git-Projekt und überspringt ignorierte Dateien sowie neue Dateien über 2 MB."
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "Claude Code kann über ein Gateway auf andere Modelle zugreifen, aber Anthropic unterstützt das nicht. OpenCode funktioniert mit mehr als 200 Anbietern und mit Modellen auf Ihrem eigenen Computer."
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "OpenCode findet die Skills auch in Ihrem .claude-Ordner."
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "OpenCode kann jedem Helfer ein eigenes Modell zuweisen."
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "Claude Code führt Ihre Skripte über Hooks aus. OpenCode verwendet Plugins."
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "Geplante Cloud-Aufgaben laufen auf der Infrastruktur von Anthropic, während Ihr Computer ausgeschaltet ist. Desktop-Zeitpläne und /loop benötigen Ihren Rechner. Anthropic bezeichnet die Cloud-Aufgaben als Research Preview. In OpenCode können geplante Jobs bei ausgeschaltetem Computer laufen, wenn Sie einen separaten, ständig verfügbaren OpenCode-Server einrichten und betreiben."
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "Claude Code funktioniert über die Claude-App für Smartphones. OpenCode hat eine eigene App für iPhone und Android."
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "Beide verbinden sich mit MCP-Servern, also zusätzlichen Tools, die der Agent aufrufen kann."
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "Beide haben Desktop-Apps, sodass Sie auch außerhalb des Terminals arbeiten können."
+    },
     "orig:claude-code:plans": {
       "h": "97cec41bb633",
       "t": "Claude Code ist in Claude Pro für $20 pro Monat oder $200 pro Jahr sowie in den Tarifen für $100 und $200 enthalten. API-Konten zahlen nach Nutzung. Geprüft im Dezember 2026."

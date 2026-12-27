@@ -25,8 +25,8 @@
       "t": "Ein Steinmaterial in Substance 3D Designer, gezeigt als verbundene Blöcke, auf einem Zylinder und als flaches Bild"
     },
     "alt:substance-3d-designer:orig.rev.intro": {
-      "h": "38f168d1059c",
-      "t": "In Substance 3D Designer malen Sie nie eine Ziegelwand. Sie verbinden Bausteine: Einer erstellt das Ziegelmuster, ein anderer splittert die Kanten ab, ein weiterer fügt Schmutz hinzu. **Ändern Sie einen Baustein am Anfang, wird alles danach entsprechend angepasst.** Wenn es funktioniert, ist das toll. Bei einem großen Geflecht aus Linien kann es aber verwirrend werden."
+      "h": "292d039ecfa6",
+      "t": "Substance 3D Designer erstellt Materialien aus verbundenen Blöcken statt aus Pinselstrichen. **Wenn Sie einen Schritt am Anfang ändern, wird alles danach aktualisiert.** Komplexe Graphen erfordern Disziplin, damit sie übersichtlich bleiben."
     },
     "alt:substance-3d-designer:orig.rev.good[0]": {
       "h": "3eeadb1421af",
@@ -43,6 +43,22 @@
     "alt:substance-3d-designer:orig.rev.bad[1]": {
       "h": "8886fef55514",
       "t": "**Adobe verkauft es nur als Teil eines Abonnements.** Steam verkauft immer noch eine einmalige Version."
+    },
+    "alt:substance-3d-designer:orig.rev.q[0].text": {
+      "h": "ee8558797768",
+      "t": "Ich habe mit Substance Designer ein bisschen Texturen erstellt und mochte den Ansatz sehr. In letzter Zeit habe ich nur keine solche 3D-Arbeit mehr gemacht."
+    },
+    "alt:substance-3d-designer:orig.rev.q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News, 4. Juli 2021"
+    },
+    "alt:substance-3d-designer:orig.rev.q[1].text": {
+      "h": "9ac24506dd10",
+      "t": "Ehrlich gesagt braucht es SEHR viel Aufwand, um in SD komplexe Materialien zu erstellen."
+    },
+    "alt:substance-3d-designer:orig.rev.q[1].source": {
+      "h": "d558ec2c8ab0",
+      "t": "Blender Artists, 2017"
     },
     "alt:substance-3d-designer:orig.rev.link": {
       "h": "042f127294dc",
@@ -185,12 +201,12 @@
       "t": "Bewahren Sie eine Sicherungskopie Ihrer Designer-Projekte auf. Selbst eine Datei, die sich öffnen lässt, kann Ihre Änderungen beim Zurückübertragen verlieren."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
-      "h": "b96a7da7e5c5",
-      "t": "**Ihre Gewohnheiten übertragen sich.** Seine Dokumentation beschreibt dieselbe Art zu arbeiten: Suchen Sie mit der Leertaste nach einem Block, verbinden Sie ihn und passen Sie ihn in einem Panel rechts an."
+      "h": "5ee48c1623d9",
+      "t": "**Ihre Gewohnheiten lassen sich übertragen.** MaterialCraft beschreibt denselben Arbeitsablauf: Mit der Leertaste nach einem Block suchen, ihn verbinden und im rechten Bereich anpassen."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
-      "h": "dcff7a95d87a",
-      "t": "**Beginnen Sie mit einem Bibliotheksmuster.** Die meisten wurden bei unserem Befehlszeilentest gerendert, aber einige scheiterten, als wir ein detailliertes Bild anforderten."
+      "h": "583646539698",
+      "t": "**Beginnen Sie mit einem Muster aus der Bibliothek.** Die meisten Muster wurden sauber gerendert, einige schlugen jedoch fehl, als wir ein detaillierteres Bild anforderten."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.good[2]": {
       "h": "1eead798c37a",
@@ -261,8 +277,8 @@
       "t": "Adobe zu SBSAR-Dateien"
     },
     "alt:substance-3d-designer:compat.table.takeaway": {
-      "h": "5b26ec09dbab",
-      "t": "Nehmen Sie eine Kopie mit in die neue App und zurück, bevor Sie eine Bibliothek verschieben."
+      "h": "130a4d9cedab",
+      "t": "**Testen Sie eine einzelne Kopie erst in der neuen App und dann wieder in der alten**, bevor Sie eine Bibliothek übertragen."
     },
     "alt:substance-3d-designer:compat.table.col[0]": {
       "h": "d10f2545fa08",
@@ -297,8 +313,8 @@
       "t": "7 von 12 behielten unsere Änderung"
     },
     "alt:substance-3d-designer:compat.table.row[1].c[2]": {
-      "h": "74272f81b8c1",
-      "t": "Die Webversion von MaterialCraft öffnete alle 12 Projekte. Sieben Kopien ließen sich in Designer ohne Reparaturen erneut öffnen und enthielten unsere Änderung weiterhin. Beide KI-Leser waren sich einig, dass vier dieser sieben richtig aussahen. Bei den übrigen fünf Projekten, alles Metalle, die aus denselben Bausteinen erstellt wurden, **ging unsere Änderung verloren**, ebenso die Verbindungen zwischen den Bausteinen. Die Entwickler von MaterialCraft versprechen nicht, dass jede Änderung übertragen wird."
+      "h": "a61e2f7c586b",
+      "t": "Alle 12 Projekte ließen sich in der Web-Edition von MaterialCraft öffnen. Sieben wurden in Designer mit unserer Änderung wieder geöffnet (bei vier sah das Ergebnis in unserer Prüfung richtig aus). Bei den übrigen fünf, alles Metalle aus denselben Blöcken, **ging unsere Änderung verloren, ebenso die Verbindungen zwischen den Blöcken**."
     },
     "alt:substance-3d-designer:compat.table.row[2].c[0]": {
       "h": "6a3d19ed8004",
@@ -349,12 +365,12 @@
       "t": "MaterialCraft bietet die meisten alltäglichen Werkzeuge und eine große Bibliothek. **Die SBSAR-Dateien von Designer übertragen Ihre Schieberegler in andere Apps.** Material Maker bietet ebenfalls die meisten Werkzeuge zum Erstellen, aber SBS gehört nicht zu den dort aufgeführten Projekttypen."
     },
     "cmp:substance-3d-designer:takeaway": {
-      "h": "2b8af604ba3b",
-      "t": "Bleiben Sie bei Substance 3D Designer, wenn andere Ihre Materialien anpassen oder Sie auf dessen Bibliothek angewiesen sind. Exportieren Sie eine SBSAR-Datei, damit ein Teammitglied das Material in Painter anpassen kann.\n\nSehen Sie sich Material Maker an, wenn Sie Materialien für Spiele oder eigene 3D-Arbeiten erstellen und keine Designer-Projekte übernehmen müssen. Die App exportiert für Unity, Unreal und Godot. Probieren Sie zunächst ein kleines Projekt aus. Unter Linux stürzte Material Maker einmal ab, lief bei einem erneuten Versuch aber problemlos. Die aus Blender exportierten Bilder ließen sich öffnen.\n\nProbieren Sie MaterialCraft aus, wenn Sie **Materialien von Grund auf in einem Layout wie in Designer erstellen** möchten und nur die fertigen Bilder benötigen."
+      "h": "ec4f7eb0a757",
+      "t": "**Bleiben Sie bei Substance 3D Designer, wenn andere Personen Ihre Materialien in Painter über SBSAR-Dateien anpassen** oder Sie auf die Bibliothek angewiesen sind.\n\n**Sehen Sie sich Material Maker an, wenn Sie Materialien für Spiele erstellen** (Unity, Unreal oder Godot) und keine Designer-Projekte mitbringen müssen. Testen Sie zuerst ein kleines Projekt, denn unter Linux ist die App einmal abgestürzt und lief erst beim zweiten Versuch.\n\n**Probieren Sie MaterialCraft aus, wenn Sie Materialien in einem ähnlichen Layout wie in Designer erstellen möchten** und Ihnen die fertigen Bilder genügen."
     },
     "cmp:substance-3d-designer:method": {
-      "h": "07f0f9681e6f",
-      "t": "Die Funktionen von Substance 3D Designer haben wir der Dokumentation von Adobe entnommen. SBS ist das eigene Format von Designer, daher bewerten wir die Kompatibilität mit 100. Die Kompatibilität haben wir nicht separat getestet.\n\nGet installiert die Webversion von MaterialCraft. Für die Kachel- und Bildexporte haben wir die Mac-App und das Befehlszeilenprogramm verwendet. Außerdem haben wir die Dokumentation und den Quellcode der Entwickler geprüft.\n\nWir haben 12 Designer-Projekte in der Webversion von MaterialCraft (0.5.0) und in Designer 16.1.2 getestet, beides auf dem Mac. Alle 12 wurden von anderen erstellt und veröffentlicht. Fünf davon sind Metalle, die mit denselben sechs Blöcken und unterschiedlichen Werten erstellt wurden.\n\nWir haben jedes Projekt innerhalb von 15 Minuten in MaterialCraft geöffnet, einen Wert geändert, als SBS gespeichert und die Kopie in Designer neben dem Original mit derselben Änderung geöffnet. Im Verlauf des Tests haben wir ein Zeitlimit von 30 Minuten für die Neuberechnung nach der Änderung festgelegt.\n\nZwei Projekte haben wir ein zweites Mal getestet, weil der erste Versuch ohne Ergebnis endete. Es zählt nur der zweite Versuch. Alle 12 ließen sich in MaterialCraft öffnen. 7 der 12 gespeicherten Kopien ließen sich in Designer mit übernommener Änderung und ohne Reparatur öffnen, und 4 dieser 7 sahen für beide unserer KI-Auswerter richtig aus. Zwei der 7, ein Stein und ein Rost, zeigten feinere Details als die Originale. MaterialCraft speichert eine Bildgröße von 1024 px in der Kopie. Für die Originale war keine Größe festgelegt, daher zeigt Designer sie mit 256 px an. Bei der letzten Datei, einer Reihe Holzbretter, waren sich die Auswerter uneinig. Die übrigen fünf Kopien sind die Metalle. Sie ließen sich in Designer öffnen, jedoch ohne die Verbindungen zwischen ihren Blöcken, und unsere Änderung war dort nicht übernommen. In MaterialCraft waren ihre Glanz- und Spiegelungsbilder schwarz, obwohl die Originale in Designer Farben zeigen. Wir haben nicht bewertet, wie die anderen sieben in MaterialCraft aussahen, weil wir die beiden Apps nicht auf dieselbe Bildgröße und dasselbe 3D-Licht eingestellt hatten. Das war unser Fehler, und nachdem wir die Antworten der Auswerter gesehen hatten, haben wir diesen Vergleich weggelassen.\n\nAuf einem Mac hat MaterialCrafts Befehlszeilenprogramm 163 von 180 Mustern, Rauschtexturen und Materialien mit 1024 Pixeln gerendert. Die übrigen 17, darunter Dirt 4, schlugen fehl.\n\nWir haben Material Maker 1.8 unter Linux und auf einem Mac geprüft. Alle sechs Bilder aus dem Blender-Export ließen sich öffnen. Unter Linux haben wir verbundene Blöcke, die Bibliothek, die 3D-Vorschau, SVG-Grafiken, Exporte, die Veröffentlichung von SBSAR-Dateien und anpassbare Materialien geprüft.\n\nAuf dem Mac haben wir nach Diagramm-Lesezeichen gesucht. Wir haben dort auch versucht, eine SBS-Datei zu öffnen, die wir selbst mit MaterialCraft erstellt hatten. Sie ließ sich nicht öffnen. Der Code von Material Maker lädt nur die beiden eigenen Projektdatentypen. Daher beträgt die Kompatibilitätsbewertung 0. In jeder Zeile steht, was wir getestet haben. Die übrigen Angaben stammen aus der Dokumentation und dem Quellcode.\n\nWir berechnen die Funktionsbewertung zweimal: zuerst ohne unbekannte Werte und dann mit unbekannten Werten, die als fehlend zählen. Stimmen die Buchstabennoten überein, verwenden wir die niedrigere Bewertung. Wir vergeben keine Note, wenn die Buchstabennoten voneinander abweichen oder mehr als eine von fünf Funktionen unbekannt ist.\n\nWir haben MaterialCraft und Material Maker unter Linux mit einer NVIDIA L4 GPU am selben Materialgraphen mit 4096 Pixeln gemessen. Für Substance 3D Designer ist eine Adobe-Anmeldung erforderlich, daher war es nicht Teil dieses Linux-Tests."
+      "h": "329cbb6756b7",
+      "t": "Die Funktionen von Substance 3D Designer haben wir der Adobe-Dokumentation entnommen. SBS ist das eigene Format von Designer, deshalb bewerten wir die Kompatibilität mit 100. Die Kompatibilität haben wir nicht separat getestet.\n\nBei Get wird die Web-Edition von MaterialCraft installiert. Für die Prüfungen zu Kacheln, Bildexport und FX-Map haben wir die Mac-App und das Befehlszeilenwerkzeug verwendet. Außerdem haben wir die Dokumentation und den Quellcode der Anbieter geprüft.\n\nWir haben 12 Designer-Projekte in der Web-Edition von MaterialCraft (0.5.0) und in Designer 16.1.2 ausprobiert, beides auf dem Mac. Alle 12 wurden von anderen erstellt und veröffentlicht. Fünf davon sind Metalle aus denselben sechs Blöcken mit unterschiedlichen Werten.\n\nWir haben jedes Projekt in MaterialCraft innerhalb von 15 Minuten geöffnet, einen Wert geändert, als SBS gespeichert und die Kopie in Designer neben dem Original mit derselben Änderung geöffnet. Zwischendurch haben wir für die Neuberechnung nach der Änderung ein Limit von 30 Minuten festgelegt.\n\nZwei Projekte haben wir ein zweites Mal ausprobiert, weil der erste Versuch ohne Ergebnis endete. Es zählt jeweils nur der zweite Versuch. Alle 12 ließen sich in MaterialCraft öffnen. 7 der 12 gespeicherten Kopien ließen sich in Designer mit übernommener Änderung und ohne Reparatur öffnen. Bei 4 dieser 7 sah das Ergebnis für beide unserer KI-Prüfer richtig aus (zwei KI-Modelle beurteilten die gespeicherten Kopien, keine Person). Zwei der 7, ein Stein und ein Rost, zeigten feinere Details als die Originale. MaterialCraft speichert in der Kopie eine Bildgröße von 1024 px. Bei diesen Originalen war keine Größe festgelegt, deshalb rendert Designer sie mit 256 px. Bei der letzten Kopie, einem Satz Holzbretter, waren sich die Prüfer uneinig. Die übrigen fünf Kopien sind die Metalle. Sie ließen sich in Designer ohne die Verbindungen zwischen ihren Blöcken öffnen, und unsere Änderung war dort nicht übernommen. In MaterialCraft waren ihre Specular- und Gloss-Bilder schwarz, obwohl die Originale in Designer Farben zeigen. Wir haben nicht bewertet, wie die anderen sieben in MaterialCraft aussahen, weil wir die beiden Apps nicht auf dieselbe Bildgröße und dasselbe 3D-Licht eingestellt hatten. Das war unser Fehler. Nachdem wir die Antworten der Prüfer gesehen hatten, ließen wir diesen Vergleich weg.\n\nAuf einem Mac hat MaterialCrafts Befehlszeilenwerkzeug 163 von 180 Mustern, Rauschtexturen und Materialien mit 1024 Pixeln gerendert. Die übrigen 17 schlugen fehl, darunter Dirt 4.\n\nWir haben Material Maker 1.8 unter Linux und auf einem Mac geprüft. Alle sechs Bilder aus dem Blender-Export ließen sich öffnen. Unter Linux haben wir verbundene Blöcke, die Bibliothek, die 3D-Vorschau, SVG-Grafiken, Exporte, die SBSAR-Veröffentlichung und anpassbare Materialien geprüft.\n\nAuf dem Mac haben wir nach Graph-Lesezeichen gesucht. Außerdem haben wir dort versucht, eine SBS-Datei zu öffnen, die wir selbst mit MaterialCraft erstellt hatten. Es wurde nichts geöffnet. Der Code von Material Maker lädt nur die beiden eigenen Projektdatenformate. Deshalb liegt der Kompatibilitätswert bei 0. In jeder Zeile steht, was wir ausprobiert haben. Die übrigen Angaben stammen aus der Dokumentation und dem Quellcode.\n\nWir berechnen den Funktionswert zweimal: zuerst ohne unbekannte Angaben und dann mit unbekannten Angaben als nicht erfüllt. Stimmen die Buchstaben überein, verwenden wir den niedrigeren Wert. Wir vergeben keine Note, wenn die Buchstaben abweichen oder mehr als jede fünfte Funktion unbekannt ist.\n\nWir haben MaterialCraft und Material Maker unter Linux mit derselben Materialgraph-Datei mit 4096 Pixeln und einer NVIDIA L4 GPU gemessen. Substance 3D Designer erfordert eine Adobe-Anmeldung und war daher nicht Teil dieses Linux-Tests."
     },
     "cmp:substance-3d-designer:row:connected-blocks.note": {
       "h": "e60dfcbba702",
@@ -365,12 +381,12 @@
       "t": "Alle drei zeigen das Material während der Arbeit auf einem Modell. Das erneute Öffnen eines Material-Maker-Projekts unter Linux färbte das Modell rosa, während das flache Bild richtig blieb. Wir wissen nicht warum."
     },
     "cmp:substance-3d-designer:row:sbs-projects.note": {
-      "h": "55da65490828",
-      "t": "Alle 12 in der Web-Edition von MaterialCraft ausprobierten Designer-Projekte öffneten sich dort. Von den gespeicherten Kopien öffneten sich 7 erneut in Designer mit der Änderung an Ort und Stelle und ohne Reparatur, und 4 von diesen 7 sahen für beide zur Beurteilung verwendeten KI-Leser richtig aus. Die Hersteller von MaterialCraft versprechen nicht, dass jede Änderung zurückgehen kann, behalten Sie also das Original und arbeiten Sie an einer Kopie. SBS ist keiner der von Material Maker aufgeführten Projekttypen."
+      "h": "3a424f117192",
+      "t": "Alle 12 Designer-Projekte, die wir in der Web-Edition von MaterialCraft ausprobiert haben, ließen sich dort öffnen. Von den gespeicherten Kopien ließen sich 7 mit übernommener Änderung und ohne Reparatur wieder in Designer öffnen. Bei 4 sah das Ergebnis in unserer Prüfung richtig aus. Die Anbieter von MaterialCraft versprechen nicht, dass sich jede Änderung zurückübertragen lässt. Bewahren Sie deshalb das Original auf und arbeiten Sie mit einer Kopie. SBS gehört nicht zu den Projekttypen, die Material Maker aufführt."
     },
     "cmp:substance-3d-designer:row:ready-made-blocks.note": {
-      "h": "54d175ba12c2",
-      "t": "MaterialCraft hat eine große Bibliothek. Von seinen 180 Mustern, Rauschen und fertigen Materialien funktionierten 163 mit seinem Befehlszeilen-Tool auf einem Mac bei 1024 Pixeln. Die anderen 17 nicht. Wir änderten das Ziegelmuster in Material Maker unter Linux."
+      "h": "eea2da0ace02",
+      "t": "MaterialCraft bietet eine große Bibliothek. Von 180 Mustern, Rauschtexturen und fertigen Materialien wurden 163 auf einem Mac mit 1024 Pixeln sauber gerendert, 17 schlugen fehl. Unter Linux haben wir das Ziegelmuster in Material Maker geändert."
     },
     "cmp:substance-3d-designer:row:image-export.note": {
       "h": "d4fa60aa6745",
@@ -417,8 +433,8 @@
       "t": "Packen Sie mehrere Masken in ein Bild."
     },
     "cmp:substance-3d-designer:row:fx-maps.note": {
-      "h": "5313970beeef",
-      "t": "Streuen und wiederholen Sie Formen nach Regel. Wir verwendeten zwei FX-Maps mit dem Befehlszeilen-Tool von MaterialCraft. Material Maker kann ein Bild verwenden, um Ort, Größe und Winkel jeder Kopie zu variieren, aber wir konnten keine Regeln bestätigen, die gesondert für jede Kopie laufen."
+      "h": "a0eef525b686",
+      "t": "Formen nach Regeln verteilen und wiederholen. Wir haben zwei FX-Maps in MaterialCraft ausgeführt. Material Maker kann ein Bild verwenden, um Position, Größe und Winkel jeder Kopie zu variieren. Regeln, die für jede Kopie separat ausgeführt werden, konnten wir jedoch nicht bestätigen."
     },
     "cmp:substance-3d-designer:row:pixel-functions.note": {
       "h": "7b791a4c96d1",
@@ -428,21 +444,33 @@
       "h": "76022eae9f61",
       "t": "Berechnen Sie einen einzelnen Wert und verwenden Sie ihn überall. Die meisten Dezimalzahl-Felder in Material Maker akzeptieren Formeln. Wir konnten keinen Weg bestätigen, ein berechnetes Ergebnis im ganzen Projekt zu teilen."
     },
+    "cmp:substance-3d-designer:fb[0].love": {
+      "h": "6987dcf7bf44",
+      "t": "Künstler, die Designer verwenden, schätzen **den Ansatz, Materialien mit Knoten aufzubauen**."
+    },
     "cmp:substance-3d-designer:fb[0].miss": {
-      "h": "3797274f2eb0",
-      "t": "Ein Künstler sagt, komplexe Materialien bräuchten viel Aufwand zu erstellen."
+      "h": "933b86c9e325",
+      "t": "Ein Künstler sagt, dass **die Erstellung komplexer Materialien viel Aufwand erfordert**."
     },
     "cmp:substance-3d-designer:fb[0].q[0].text": {
-      "h": "9ac24506dd10",
-      "t": "Ehrlich gesagt braucht es VIEL Aufwand, um komplexe Materialien in SD zu erstellen."
+      "h": "ee8558797768",
+      "t": "Ich habe mit Substance Designer ein bisschen Texturen erstellt und mochte den Ansatz sehr. In letzter Zeit habe ich nur keine solche 3D-Arbeit mehr gemacht."
     },
     "cmp:substance-3d-designer:fb[0].q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News, 4. Juli 2021"
+    },
+    "cmp:substance-3d-designer:fb[0].q[1].text": {
+      "h": "9ac24506dd10",
+      "t": "Ehrlich gesagt braucht es SEHR viel Aufwand, um in SD komplexe Materialien zu erstellen."
+    },
+    "cmp:substance-3d-designer:fb[0].q[1].source": {
       "h": "d558ec2c8ab0",
       "t": "Blender Artists, 2017"
     },
     "cmp:substance-3d-designer:fb[1].miss": {
-      "h": "383304c40a91",
-      "t": "Eine Person berichtete, manche Bibliotheks-Rauschen scheiterten bei höheren Skalen."
+      "h": "b767c567f307",
+      "t": "**Einige Rauschtexturen aus der Bibliothek schlagen bei höheren Skalierungen fehl**, berichtet ein Nutzer."
     },
     "cmp:substance-3d-designer:fb[1].q[0].text": {
       "h": "b2b0894225b4",
@@ -477,8 +505,8 @@
       "t": "Kann jemand anderes das von mir erstellte Material anpassen?"
     },
     "cmp:substance-3d-designer:qa[0][1]": {
-      "h": "9db6fb5307d2",
-      "t": "**Wenn Ihr Team mit SBSAR-Dateien arbeitet, bleiben Sie bei Designer.** Es veröffentlicht eine Datei nur mit den von Ihnen gewählten Steuerelementen. Material Maker exportiert fertige Bilder. Einer seiner Materialtypen exportiert auch einen Live-Shader für Godot, Unity und Unreal, aber Ihre eigenen Regler werden in den Godot- und Unity-Versionen zu festen Werten. MaterialCraft hat sein eigenes Format, und seine Hersteller sagen, das halte die Regler in der Desktop-App von TextureCraft am Arbeiten, wenn beide Apps installiert sind."
+      "h": "9d1dd9eece2d",
+      "t": "**Wenn Ihr Team mit SBSAR-Dateien arbeitet, bleiben Sie bei Designer.** Damit können Sie eine Datei veröffentlichen, die nur die von Ihnen ausgewählten Regler enthält.\n\nMaterial Maker exportiert fertige Bilder (und Live-Shader, deren eigene Regler in Godot und Unity festgelegt werden). Bei MaterialCraft funktionieren die Regler nur dann weiter, wenn TextureCraft und die Desktop-App von MaterialCraft installiert sind."
     },
     "cmp:substance-3d-designer:qa[0][2]": {
       "h": "2606bd6df946",
@@ -489,8 +517,8 @@
       "t": "Welche kostenlose App kommt Designer am nächsten?"
     },
     "cmp:substance-3d-designer:qa[1][1]": {
-      "h": "8771aa7fcbb4",
-      "t": "MaterialCraft sieht am nächsten aus und nennt SBS-Import. Material Maker arbeitet auf derselben Idee und gibt es länger."
+      "h": "81e62bd23477",
+      "t": "**MaterialCraft kommt dem am nächsten und führt den SBS-Import auf.** Material Maker nutzt denselben Knotenansatz und ist schon länger auf dem Markt."
     },
     "cmp:substance-3d-designer:qa[1][2]": {
       "h": "180621b9b135",
@@ -501,8 +529,8 @@
       "t": "Kann ich eine SBSAR in einer kostenlosen App bearbeiten?"
     },
     "cmp:substance-3d-designer:qa[2][1]": {
-      "h": "dca08ee3758c",
-      "t": "Eine SBSAR hält nur die vom Autor gewählten Steuerelemente. Bitten Sie um das ursprüngliche SBS-Projekt, um das Muster selbst zu ändern."
+      "h": "7e57600596b9",
+      "t": "**Nein. Bitten Sie um das ursprüngliche SBS-Projekt**, wenn Sie das Muster selbst ändern müssen. Eine SBSAR-Datei zeigt nur die Regler, die der Autor freigegeben hat."
     },
     "cmp:substance-3d-designer:qa[2][2]": {
       "h": "681317bd2c7b",
@@ -513,8 +541,8 @@
       "t": "Kann ich diese Materialien in Blender verwenden?"
     },
     "cmp:substance-3d-designer:qa[3][1]": {
-      "h": "7f9e8c86fbc4",
-      "t": "Ja. Exportieren Sie die Bilder und verbinden Sie sie im Shader-Editor von Blender."
+      "h": "de42f9bbfd16",
+      "t": "**Ja.** Exportieren Sie die fertigen Bilder und verbinden Sie sie im Shader-Editor von Blender."
     },
     "cmp:substance-3d-designer:qa[3][2]": {
       "h": "ec8ac4da4ba2",
@@ -525,8 +553,8 @@
       "t": "Brauche ich Painter sowie Designer?"
     },
     "cmp:substance-3d-designer:qa[4][1]": {
-      "h": "064d1a836ee2",
-      "t": "Nur wenn Sie von Hand auf Modelle malen möchten. Die $59.99 Substance 3D Collection von Adobe umfasst beide, und der $24.99 Indie-Plan bei Steam tut das ebenfalls."
+      "h": "7c59958fca4c",
+      "t": "**Nur wenn Sie von Hand auf Modelle malen möchten.** Adobes $59.99 Substance 3D Collection enthält beide Apps, ebenso der $24.99 Indie-Plan auf Steam."
     },
     "cmp:substance-3d-designer:qa[4][2]": {
       "h": "114020d3688e",
@@ -537,8 +565,8 @@
       "t": "Warum verlor mein MaterialCraft-Projekt seine Bilder auf einem anderen Computer?"
     },
     "cmp:substance-3d-designer:qa[5][1]": {
-      "h": "0fd535463bf8",
-      "t": "Ein SBS-Projekt behält seine Bilder in einem separaten „resources“-Ordner daneben. Senden Sie die SBS-Datei und diesen Ordner zusammen, oder speichern Sie stattdessen ein MCRAFT-Projekt, das alles in eine Datei packt."
+      "h": "e4c5c1c3c98a",
+      "t": "**Senden Sie die SBS-Datei zusammen mit ihrem Ordner „resources“**, oder speichern Sie stattdessen ein MCRAFT-Projekt. Darin ist alles in einer Datei enthalten."
     },
     "cmp:substance-3d-designer:qa[5][2]": {
       "h": "180621b9b135",

@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "Beide ermöglichen das Sortieren und Filtern, ohne SQL schreiben zu müssen. Sortieren Sie in DataGrip über die Pfeile in der Kopfzeile. Über das Menü Filter by einer Zelle können Sie die ganze Tabelle durchsuchen. Der Filter in der Kopfzeile durchsucht nur geladene Zeilen. In unserem Beispiel waren das 500."
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGrip und DBeaver schlagen beide Tabellen, Spalten und Schlüsselwörter vor."
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "In beiden können Sie den SQL-Code hinter einer Zelländerung vor dem Speichern prüfen."
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGrip und DBeaver bieten beide einen manuellen Modus. Änderungen bleiben darin offen, bis Sie sie übernehmen oder zurücksetzen."
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGrip und DBeaver können eine Verbindung auf schreibgeschützt setzen. DBeaver kann außerdem vor jeder Änderung nachfragen."
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGrip und DBeaver verbinden sich mit allen sechs. Bei DBeaver ist das kostenlos."
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGrip und DBeaver können beide eine CSV-Datei in eine Tabelle laden."
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGrip und DBeaver können beide eine Tabelle oder ein Abfrageergebnis exportieren."
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGrip zeigt Ihnen, wo der alte Name vorkommt, bevor diese Verweise aktualisiert werden. Das Umbenennen eines Alias in einem gespeicherten Skript ist bei DBeaver weiterhin eine offene Anfrage."
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGrip und DBeaver können beide die passenden Spalten eines Joins anhand der Verknüpfungen zwischen Ihren Tabellen eintragen."
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGrip und DBeaver stellen Ihre Tabellen und die Verknüpfungen zwischen ihnen grafisch dar. Beide können die Grafik auch exportieren."
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGrip und DBeaver zeigen beide einen Baum mit den Kosten. DataGrip kann zusätzlich ein Diagramm zeichnen. Im kostenlosen DBeaver fehlen Abfragepläne für einige Datenbanken, darunter SQL Server und ClickHouse."
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "Für den Vergleich ganzer Tabellen benötigen Sie DBeaver Enterprise oder Ultimate. Im kostenlosen DBeaver vergleicht der Mod Compare results zwei geöffnete Ergebnisse und berücksichtigt dabei nur die bereits geladenen Zeilen."
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGrip und DBeaver zeigen beide die Unterschiede an. DataGrip erstellt außerdem das Skript, mit dem sie angeglichen werden. Bei DBeaver gibt es diese Funktion nur in Enterprise und Ultimate."
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "Diagramme für Abfrageergebnisse gibt es in DBeaver ab der kostenpflichtigen Lite-Edition."
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGrip und DBeaver speichern beide eine Tabelle oder ein Abfrageergebnis als Excel-Datei. Bei DBeaver ist das kostenlos."
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGrip und DBeaver können beide Daten zwischen zwei Verbindungen kopieren."
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGrip und DBeaver greifen beide über einen SSH-Tunnel auf eine private Datenbank zu."
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGrip unterstützt PostgreSQL und MySQL und verwendet deren eigene Backup-Tools. DBeaver hat eine eigene Liste unterstützter Datenbanken."
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "Im kostenlosen DBeaver benötigen Sie für Git eine Erweiterung. In DataGrip ist Git integriert."
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "Für DataGrip gibt es dazu seit Langem eine offene Anfrage. In DBeaver ist die Funktion ab Lite verfügbar."
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGrip und DBeaver unterstützen beide Plug-ins. Die Plug-ins für DBeaver stammen aus der Eclipse-Welt."
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGrip hat keinen integrierten Abfrageplaner. DBeaver bietet den Planer nur in Enterprise und Ultimate."
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "Der Assistent von DataGrip ist ein Plug-in. Sie benötigen dafür einen JetBrains-AI-Tarif, einen eigenen KI-Schlüssel oder ein Modell auf Ihrem Computer. Der Chat im kostenlosen DBeaver funktioniert mit OpenAI, GitHub Copilot oder einem Modell auf Ihrem Computer über Ollama."
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGrip kann einem Agenten wie Claude Code die Arbeit darüber ermöglichen. Im kostenlosen DBeaver geht das über DataDam, einen Onlinedienst, bei dem Sie sich anmelden. Die Nutzung auf Ihrem eigenen Computer ist kostenpflichtig."
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaver unterstützt MongoDB ab Lite."
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGrip verbindet sich mit beiden und bietet grundlegende Unterstützung. Im kostenlosen DBeaver sind beide aufgeführt."
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGrip hat keinen PostgreSQL-Debugger. Im kostenlosen DBeaver benötigen Sie dafür eine Erweiterung, und auch Ihr Server braucht eine."
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "Kann DBeaver alltägliche Abfragen bewältigen?"

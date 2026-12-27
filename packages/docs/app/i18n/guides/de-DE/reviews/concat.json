@@ -65,8 +65,8 @@
       "t": "**Sie können ein Video fertigstellen, ohne etwas zu bezahlen.** Sie brauchen kein Konto, und unser Export hatte kein Wasserzeichen (4K haben wir nicht geprüft). In CapCut können manche Untertiteloptionen beim Export eine Pro-Aufforderung auslösen."
     },
     "rev:concat:v.good[2]": {
-      "h": "35b63c79413a",
-      "t": "**Wenn Sie eine Datei verschieben, müssen Sie den Schnitt nicht neu aufbauen.** Concat markiert die Clips, die ein verschobenes Video verwenden. Wenn Sie es einmal suchen, werden alle Verknüpfungen wiederhergestellt."
+      "h": "4c3ef6532c0e",
+      "t": "**Eine Datei zu verschieben bedeutet nicht, dass Sie den Schnitt neu erstellen müssen.** Concat markiert die Clips, die ein verschobenes Video verwenden. Wenn Sie es einmal neu zuordnen, werden alle Verknüpfungen wiederhergestellt. Nach dem Speichern und erneuten Öffnen waren sie weiterhin verbunden."
     },
     "rev:concat:v.bad[0]": {
       "h": "e98ac0558df3",
@@ -237,8 +237,8 @@
       "t": "Kann ich ein CapCut-Projekt in Concat weiterbearbeiten?"
     },
     "rev:concat:compat.body": {
-      "h": "91cb8984ea0f",
-      "t": "**Bewahren Sie das ursprüngliche CapCut-Projekt auf.** Wahrscheinlich wird nur der einfache Schnitt übernommen.\n\nEffekte, Filter, Übergänge, Sticker, Keyframes und Masken bleiben zurück. Alle drei Clips aus unserem einfachen Projekt kamen in der richtigen Reihenfolge an. Nach dem Löschen des mittleren Clips blieb jedoch eine Lücke in der Timeline.\n\n**Wählen Sie den Ordner des einzelnen Projekts aus.** Wenn Sie den übergeordneten Ordner auswählen, erscheint ein Fehler."
+      "h": "3ae7a25f7e5b",
+      "t": "**Behalten Sie das ursprüngliche CapCut-Projekt.** Wahrscheinlich wird nur der einfache Schnitt übernommen. Effekte, Filter, Übergänge, Sticker, Keyframes und Masken bleiben zurück.\n\n**Wählen Sie den Ordner des einzelnen Projekts aus.** Wenn Sie den übergeordneten Ordner auswählen, erscheint eine Fehlermeldung."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -269,8 +269,8 @@
       "t": "Einseitiger Import"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "f14d98f8e360",
-      "t": "Unser einfaches Projekt wurde mit allen drei Clips in der richtigen Reihenfolge geöffnet. In einem größeren Projekt, das wir nie in CapCut geöffnet hatten, wurden die fünf Aufnahmen, zwei Soundclips und sechs Textblöcke übernommen."
+      "h": "2e7cb355610b",
+      "t": "Unser einfaches Projekt wurde mit allen drei Clips in der richtigen Reihenfolge geöffnet. Nach dem Löschen des mittleren Clips blieb jedoch eine Lücke. Bei einem größeren Projekt, das wir zuvor nie in CapCut geöffnet hatten, wurden die fünf Aufnahmen, zwei Audioclips und sechs Textblöcke übernommen."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -293,8 +293,8 @@
       "t": "Wie viel Arbeit ist es, automatische Untertitel zu korrigieren?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "ca71c59fc6bb",
-      "t": "**Nicht viel, wenn Concat dasselbe Wort immer wieder falsch erkennt.** Mit „Alle ersetzen“ korrigieren Sie alle Vorkommen auf einmal. Sie können die korrigierten Untertitel als SRT-Datei für eine andere App speichern.\n\nSie können sie auch vergrößern oder einen dunklen Streifen dahinterlegen. Gestalten Sie sie im Textfenster, denn ein neuer Stil im Fenster zur Untertitelerstellung ändert bereits vorhandene Untertitel nicht."
+      "h": "2f7d61dc17ad",
+      "t": "**Nicht viel, wenn Concat dasselbe Wort überall falsch versteht.** Mit Replace all korrigieren Sie alle Vorkommen auf einmal.\n\nSie können die Untertitel auch vergrößern oder einen dunklen Streifen dahinterlegen. Gestalten Sie sie im Text-Bedienfeld. Ein neuer Stil im Bedienfeld zur Untertitelgenerierung ändert bereits vorhandene Untertitel nicht."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "Was passiert mit Ihrem Schnitt, wenn Sie die Geschwindigkeit eines Clips ändern?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "a0c758bffc08",
-      "t": "**Die Untertitel bleiben mit der Stimme synchron, aber Lücken müssen Sie eventuell selbst schließen.** Als wir eine Sprachaufnahme schneller und langsamer abspielten, passten sich die Untertitel an.\n\nWir haben die Zeitabstimmung nicht nach Gehör geprüft.\n\nWenn ein Clip kürzer wird, rückt der nächste nicht nach. Hinter einem unserer Clips blieb eine leere Lücke, sodass Sie den nächsten Clip an die richtige Stelle ziehen müssten."
+      "h": "bd8ae05d0af2",
+      "t": "**Die Untertitel folgen der Stimme, aber Lücken müssen Sie eventuell selbst schließen.** Als wir eine Erzählung schneller und langsamer abspielten, verschoben sich die Untertitel passend dazu. Wir haben die Zeitangaben nicht nach Gehör überprüft.\n\nWenn ein Clip kürzer wird, rückt der nächste nicht nach. Bei einem unserer Clips blieb dahinter eine leere Lücke. Sie müssten den nächsten Clip also an die richtige Stelle ziehen."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -333,8 +333,8 @@
       "t": "Können Sie ein Video für TikTok und YouTube erstellen?"
     },
     "rev:concat:story:vertical-video.body": {
-      "h": "3c80667cc1be",
-      "t": "**Ja, aber Sie müssen jede Aufnahme einzeln neu zuschneiden.** In einem Querformatvideo haben vertikale Clips schwarze Balken an den Seiten, sofern Sie sie nicht vergrößern.\n\nSie können innerhalb einer Aufnahme zoomen und schwenken, damit das Motiv im Bild bleibt.\n\nWir haben nur eine vertikale Version exportiert, die aus animierten Fotos bestand. Testen Sie daher eine Aufnahme von Ihrem eigenen Handy, bevor Sie wechseln."
+      "h": "d9af1f6ad2d4",
+      "t": "**Ja, aber rechnen Sie damit, jede Aufnahme einzeln neu auszurichten.** In einem Breitbildvideo haben vertikale Clips seitlich schwarze Balken, wenn Sie sie nicht vergrößern. Sie können innerhalb einer Aufnahme auch zoomen und schwenken, damit das Motiv im Bild bleibt.\n\nWir haben nur eine vertikale Version exportiert, die aus animierten Fotos bestand. Testen Sie daher vor dem Wechsel eine Aufnahme von Ihrem eigenen Smartphone."
     },
     "rev:concat:story:vertical-video.img[0].alt": {
       "h": "f5648d129376",
@@ -381,8 +381,8 @@
       "t": "Kann Concat Videos offline untertiteln?"
     },
     "rev:concat:qa[1][1]": {
-      "h": "862d84a25e1d",
-      "t": "**Ja, sobald Sie ein Sprachmodell heruntergeladen haben.** Concat hat bei einer klaren Computerstimme zwei Wörter falsch verstanden. Prüfen Sie Namen und ähnlich klingende Wörter vor der Veröffentlichung."
+      "h": "19678f86050d",
+      "t": "**Ja, sobald Sie ein Sprachmodell heruntergeladen haben.** Danach bleibt das Audio auf Ihrem Gerät. Prüfen Sie Namen und ähnlich klingende Wörter, bevor Sie etwas veröffentlichen."
     },
     "rev:concat:qa[1][2]": {
       "h": "bc672dce0bfd",
@@ -401,28 +401,16 @@
       "t": "Concat-Anleitung für vertikale Videos"
     },
     "rev:concat:qa[3][0]": {
-      "h": "1bc24589a117",
-      "t": "Gehen meine Concat-Bearbeitungen verloren, wenn ich das Videomaterial verschiebe?"
-    },
-    "rev:concat:qa[3][1]": {
-      "h": "66b80325eaae",
-      "t": "**Ja, solange Sie die verschobene Datei noch haben.** Verweisen Sie Concat einmal auf ein verschobenes Video, und alle Clips, die es verwenden, sind wieder verfügbar. Die Verknüpfungen waren nach dem Speichern und erneuten Öffnen des Projekts noch vorhanden."
-    },
-    "rev:concat:qa[3][2]": {
-      "h": "bcd353905d54",
-      "t": "So haben wir das Verschieben von Videomaterial ausprobiert"
-    },
-    "rev:concat:qa[4][0]": {
       "h": "4c6cdc53bbb9",
       "t": "Läuft Concat auf meinem Smartphone oder Computer?"
     },
-    "rev:concat:qa[4][1]": {
+    "rev:concat:qa[3][1]": {
       "h": "370704e9fd24",
-      "t": "**Ja, außer auf einem iPhone.** Concat gibt es für Windows, Mac, Linux und Android, derzeit aber nicht für iPhone."
+      "t": "**Ja, außer auf dem iPhone.** Concat gibt es für Windows, Mac, Linux und Android, aber derzeit nicht für iPhone."
     },
-    "rev:concat:qa[4][2]": {
+    "rev:concat:qa[3][2]": {
       "h": "284a6c61cab8",
-      "t": "Concat-Systemanforderungen"
+      "t": "Systemanforderungen für Concat"
     },
     "rev:concat:rep:fb[0].love": {
       "h": "ba885aa28d7b",

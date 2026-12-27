@@ -97,8 +97,8 @@
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von Excel für Mac auf."
     },
     "rev:univer:method[3][0]": {
-      "h": "3d205bef6aba",
-      "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Smartphone-Problem aus einem öffentlichen Fehlerbericht und die Angaben zum Speichern in der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. In einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellen haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Anbieters zusammengestellt und alle Menüs geöffnet. Nichts darin kann eine Excel-Datei öffnen oder speichern. Wir haben es in zwei Durchläufen geprüft, weil beim ersten vier kleine Pfeile fehlten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie über Get installieren, hat vier weitere kostenlose Bereiche. Dort haben wir keine Excel-Dateien ausprobiert, aber den vom Anbieter veröffentlichten Code für dieselbe Version durchsucht und keine Möglichkeit gefunden, Excel-Dateien zu öffnen oder zu speichern."
+      "h": "e76a1ad53945",
+      "t": "Wir haben die Funktionsliste, Preise und Dokumentation von Univer für die Open-Source-Edition und die kostenpflichtigen Tools geprüft. Die Details zu Quick pivot stammen aus den Notizen des Mods, das Problem mit dem Telefon aus einem öffentlichen Fehlerbericht und die Speicherweise der Agent-Native-Version aus deren Eintrag. Ein Skript nutzte die kostenlose Version von Univer Sheets, 1.6.3, im Browser. An einer erfundenen Liste mit 24 Verkäufen gab es neun Formeln ein, sortierte die Liste und löschte gefilterte Zeilen. Es öffnete einen Kommentar und gab einen Entwurf ein, veröffentlichte ihn aber nicht. Außerdem änderte es eine Zahl in einem Beispielangebot auf einer von uns erstellten Webseite. Die kostenpflichtige Version und große Tabellen haben wir nicht getestet. In der Agent-Native-Version haben wir am 24. Dezember Datums- und Währungsformate, eine Füllfarbe und einen Rahmen ausprobiert. Wir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen des Herstellers zusammengestellt und jedes Menü geöffnet. Nichts darin öffnet oder speichert eine Excel-Datei. Wir haben die Menüs zweimal geprüft, auch die vier Pfeile, die wir beim ersten Mal übersehen hatten. Tastenkombinationen, Seitenleisten und das Ablegen einer Datei auf dem Tabellenblatt haben wir nicht ausprobiert. Die Version, die Sie mit Get installieren, enthält vier weitere kostenlose Teile. Excel-Dateien haben wir darin nicht ausprobiert, aber den vom Hersteller veröffentlichten Code für dieselbe Version durchsucht. Dort fanden wir ebenfalls keine Möglichkeit, Excel-Dateien zu öffnen oder zu speichern."
     },
     "rev:univer:method[4][0]": {
       "h": "d4654af9e80b",
@@ -355,6 +355,54 @@
     "rev:univer:rep:fb[0].q[0].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
+    },
+    "rev:univer:note:print-sheet": {
+      "h": "e0fdd4f4ba2d",
+      "t": "In Excel können Sie den Bereich, die Ausrichtung und die Skalierung auswählen. Zum Drucken in Univer Sheets ist ein kostenpflichtiger Tarif erforderlich."
+    },
+    "rev:univer:note:csv": {
+      "h": "cb0a2871502a",
+      "t": "Excel öffnet CSV-Dateien in bearbeitbaren Spalten. In der Store-Version von Univer Sheets haben wir keinen Menübefehl zum Öffnen einer CSV-Datei gefunden. Das Hineinziehen einer Datei haben wir nicht ausprobiert."
+    },
+    "rev:univer:note:tables": {
+      "h": "712d960bb28e",
+      "t": "In Excel können Sie eine Ergebniszeile hinzufügen. Univer Sheets fügt Filterschaltflächen, aber keine Ergebniszeile hinzu. Auch durch Eingaben direkt unter der Tabelle wurde diese nicht erweitert."
+    },
+    "rev:univer:note:split-column": {
+      "h": "e50fe3dd05d0",
+      "t": "In Excel können Sie eine Namensspalte in einem Schritt aufteilen. In der kostenlosen Webversion von Univer teilte TEXTSPLIT einen Namen auf zwei Zellen auf. In der Store-Version konnten wir das nicht bestätigen und fanden dort auch keinen Menübefehl dafür. Der kostenlose Mod Split rows verteilt Elemente auf einzelne Zeilen."
+    },
+    "rev:univer:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "In beiden Apps können Sie Zahlen, Datumsangaben und Währungen formatieren sowie Zellenfarben und Rahmen festlegen."
+    },
+    "rev:univer:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "In beiden Apps können Sie beim Scrollen die Kopfzeile und die erste Spalte sichtbar halten."
+    },
+    "rev:univer:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "In beiden Apps können Sie Tabellenblätter hinzufügen, verschieben und kopieren. Eine Formel auf einem Blatt kann Werte von einem anderen Blatt auslesen."
+    },
+    "rev:univer:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "In beiden Apps lässt sich die Farbe einer Zelle ändern, wenn ihr Wert einen festgelegten Grenzwert überschreitet."
+    },
+    "rev:univer:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "Beide Apps können in einer anderen Liste nach einer exakten Übereinstimmung suchen, zum Beispiel nach dem Preis eines Produkts."
+    },
+    "rev:univer:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "Beide bieten SUMIFS, COUNTIFS und AVERAGEIFS für Berechnungen mit mehreren Bedingungen."
+    },
+    "rev:univer:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "In beiden Apps können Sie Eingaben auf eine Liste oder einen Zahlenbereich beschränken."
+    },
+    "rev:univer:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "In beiden Apps können Sie einem Bereich einen Namen geben und diesen Namen anschließend in Formeln verwenden."
     },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",

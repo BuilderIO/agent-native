@@ -133,52 +133,60 @@
       "t": "Adobes Tarife"
     },
     "alt:premiere-pro:app:kdenlive.intro": {
-      "h": "a48f29c69a5c",
-      "t": "Kdenlive ist **ein kostenloser Editor für große Projekte, die Sie neu beginnen**, etwa ein Interview oder einen Dokumentarfilm. Das Handbuch behandelt den Schnitt mit mehreren Kameras und leichtere Kopien großer Clips. Unsere Premiere-Projekte konnte Kdenlive allerdings nicht öffnen."
+      "h": "390b1ac2f7f3",
+      "t": "Kdenlive ist **ein kostenloser Editor für große Projekte, die Sie neu beginnen**, etwa ein Interview oder eine Dokumentation. Sie können mit leichteren Kopien großer Clips schneiden, aber unsere Premiere-Projekte ließen sich damit nicht öffnen."
     },
     "alt:premiere-pro:app:kdenlive.slides[0].alt": {
-      "h": "c66df5e9f252",
-      "t": "Kdenlive mit dem Reisefilm über die Arktis in Norwegen geöffnet"
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
+    "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive auf einem Mac mit einem Sonnenuntergangsclip und einem Leuchtturmclip auf zwei Videospuren. Der Abspielkopf bewegt sich entlang der Zeitleiste, während sich der Lichtstrahl des Leuchtturms in der Vorschau dreht, anhält und dann an seinen Ausgangspunkt zurückkehrt."
     },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "Kdenlive mit den Farbwerkzeugen neben einem zugefrorenen Wasserfall"
+      "h": "c66df5e9f252",
+      "t": "Kdenlive mit geöffnetem Reisefilm über die Arktis in Norwegen"
     },
     "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].alt": {
-      "h": "0cb422e6bed7",
-      "t": "Kdenlive mit Untertiteln zu einer Szene aus Tears of Steel"
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive mit den Farbwerkzeugen neben einem gefrorenen Wasserfall"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "t": "Kdenlive mit geöffnetem Audiomixer"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive mit Untertiteln zu einer Szene aus Tears of Steel"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive mit geöffnetem Audiomixer"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[1]": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
-      "h": "4e608ab3c265",
-      "t": "Kdenlive ist für lange Projekte gedacht, die Sie selbst fertigstellen. Verschachtelte Sequenzen und Scopes sind Premiere-Editoren vertraut."
+      "h": "be3004a0acec",
+      "t": "Kdenlive ist für **lange Projekte gemacht, die Sie selbst fertigstellen**, mit verschachtelten Sequenzen und Scopes, die Premiere-Nutzern vertraut sein dürften."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[0]": {
-      "h": "ca0ac37b9476",
-      "t": "**Das Handbuch behandelt den Schnitt mit mehreren Kameras und Proxys.** Es beschreibt, wie Sie während der Wiedergabe zwischen Kameras wechseln und mit leichteren Kopien großer Clips arbeiten. Beides haben wir nicht ausprobiert."
+      "h": "b984da70232e",
+      "t": "**Interviews mit zwei Kameras haben ein eigenes Werkzeug.** Sie können während der Wiedergabe zwischen den Blickwinkeln wechseln und mit leichteren Kopien großer Clips arbeiten. Beides haben wir nicht ausprobiert."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
       "h": "89dd70fbf3a7",
@@ -293,20 +301,24 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:filmcraft.rev.intro": {
-      "h": "c2dc0baa6c92",
-      "t": "FilmCraft fühlt sich von den drei Programmen am ehesten wie Premiere an, obwohl die Entwickler es noch als Alpha bezeichnen."
+      "h": "5042cf2f4615",
+      "t": "FilmCraft **fühlt sich von den drei Programmen am ehesten wie Premiere an**, wird von den Entwicklern aber weiterhin als Alpha bezeichnet."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
+      "h": "6e56ea59436b",
+      "t": "**Ziehen Sie den Abspielkopf entlang der Zeitleiste, und das Bild folgt.** In der Mac-App dauerte der Sprung zu einer anderen Stelle weniger als eine Zehntelsekunde. Die Webversion, die Get installiert, haben wir nicht zeitlich gemessen."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
       "t": "**Schneiden Sie mit der Tastatur.** Q und W führen Ripple-Schnitte aus, und ein Monitor zeigt beide Seiten des Schnitts."
     },
-    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
-      "h": "5040a14c1633",
-      "t": "**Musik kann unter einer Stimme liegen.** Der Mixer zeichnet Faderbewegungen während der Wiedergabe auf, sodass Sie sie später anpassen können. Wir haben keinen Mix aufgenommen."
-    },
     "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+      "h": "5040a14c1633",
+      "t": "**Musik kann unter einer Stimme liegen.** Der Mixer zeichnet während der Wiedergabe Faderbewegungen auf, sodass Sie sie später anpassen können. Einen Mix haben wir nicht aufgenommen."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[3]": {
       "h": "9dbd6af5f5aa",
-      "t": "**Sie können Untertitel fest ins Bild einbrennen.** FilmCraft-Exporte als MP4 und MOV enthielten sowohl den Text als auch den Ton."
+      "t": "**Sie können Untertitel ins Bild einbrennen.** Bei den MP4- und MOV-Exporten von FilmCraft blieben sowohl der Text als auch der Ton erhalten."
     },
     "alt:premiere-pro:app:filmcraft.rev.bad[0]": {
       "h": "78d9cedcc34b",
@@ -405,12 +417,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:shotcut.rev.intro": {
-      "h": "3c00c4cb140f",
-      "t": "Shotcut eignet sich für neue Projekte statt für ältere, denn unsere Premiere-Projekte und eine bearbeitbare Timeline ließen sich damit nicht importieren."
+      "h": "f9da9bb276c2",
+      "t": "Shotcut eignet sich **für neue statt für alte Projekte**, denn unsere Premiere-Projekte und eine bearbeitbare Zeitleiste ließen sich damit nicht übernehmen."
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "9a73536d6e0d",
-      "t": "**Gemischtes Filmmaterial lässt sich ohne Import direkt verwenden.** Shotcut unterstützt viele Audio- und Videoformate, und Sie können unterschiedliche Größen und Bildraten in einer Timeline mischen."
+      "h": "6b0d2def8125",
+      "t": "**Gemischtes Videomaterial lässt sich ohne Importieren verwenden.** Shotcut unterstützt viele Audio- und Videoformate, und Sie können auf einer Zeitleiste verschiedene Größen und Bildraten mischen."
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
@@ -501,8 +513,8 @@
       "t": "Lassen sich Ihre Premiere-Projekte öffnen?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "e41ba1c5a0ed",
-      "t": "**Keiner der kostenlosen Editoren hier kann einen laufenden Premiere-Schnitt übernehmen.** Mit Kdenlive und FilmCraft können Sie über eine exportierte Timeline einen Teil des Schnitts übernehmen. Shotcut setzt bei einem fertigen Film an.\n\nAuch Titel sind in FilmCraft anfällig. Als Formate werden Final Cut Pro 7 XML, AAF und OpenTimelineIO aufgeführt.\n\nDer Titel verschwand, als FilmCraft einen eigenen Schnitt als XML oder AAF speicherte und wieder öffnete. Bei AAF gingen außerdem die Geschwindigkeitsänderung, der Zoom und die Farbanpassungen verloren."
+      "h": "b0bf1c8ff9d1",
+      "t": "**Keiner der kostenlosen Editoren hier kann eine laufende Premiere-Bearbeitung übernehmen.** Mit Kdenlive und FilmCraft kommen Sie über eine exportierte Zeitleiste ein Stück weit, Shotcut setzt bei einem fertigen Film an.\n\nAuch Titel sind in FilmCraft empfindlich. Einer verschwand, als FilmCraft die eigene Bearbeitung als XML oder AAF speicherte und wieder öffnete. Bei AAF gingen außerdem die Geschwindigkeitsänderung, der Zoom und die Farbanpassungen verloren."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
@@ -652,9 +664,13 @@
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
     },
+    "cmp:premiere-pro:gridIntro": {
+      "h": "c6e986e70a90",
+      "t": "**Wenn Sie mit mehreren Kameras filmen, können Sie Shotcut gleich ausschließen.** Wir fanden darin kein Werkzeug für Multikamera-Aufnahmen, die anderen drei Programme haben eines.\n\nBei Untertiteln ist es umgekehrt. Shotcut kann sie in der App aus Sprache erstellen, bei Kdenlive brauchen Sie zuerst Python und bei FilmCraft müssen Sie den Text selbst eingeben."
+    },
     "cmp:premiere-pro:takeaway": {
-      "h": "0822dd28cda2",
-      "t": "Behalten Sie Premiere Pro, wenn ein Kunde ein bearbeitbares Premiere-Projekt zurückerwartet oder Sie Grafiken weiterhin in After Effects überarbeiten. Keines der drei kostenlosen Schnittprogramme hat unsere Premiere-Projekte geöffnet. Wechseln Sie daher zwischen Projekten und nicht mitten in den Überarbeitungen für einen Kunden.\n\n**Wählen Sie Kdenlive für ein neues Interview oder einen Dokumentarfilm, den Sie selbst fertigstellen.** Die Farbräder sind direkt neben den Scopes angeordnet, und das Handbuch erklärt, wie Sie mit leichteren Kopien Ihres Videomaterials schneiden.\n\nPlanen Sie Zeit für die Einrichtung der Spracherkennung ein.\n\nProbieren Sie FilmCraft aus, wenn Sie mit dem Layout von Premiere vertraut sind und kurze Videos erstellen. Prüfen Sie einen vollständigen Export mit Ihrem eigenen Videomaterial, bevor Sie sich bei einer Deadline darauf verlassen.\n\nWählen Sie Shotcut für einen unkomplizierten Schnitt mit gemischtem Videomaterial. Die Dokumentation erklärt, wie Sie verschiedene Bildraten und Größen auf einer Timeline kombinieren.\n\nPlanen Sie die Abgabe eines fertigen Videos ein."
+      "h": "a21d223f496a",
+      "t": "**Behalten Sie Premiere Pro, wenn ein Kunde ein bearbeitbares Projekt zurückerwartet** oder Sie Grafiken weiterhin in After Effects überarbeiten. Wenn Sie wechseln, tun Sie das zwischen Projekten und nicht mitten in den Änderungswünschen eines Kunden.\n\n**Wählen Sie Kdenlive für ein neues Interview oder eine Dokumentation, die Sie selbst fertigstellen.** Sie können die Farben mit Farbrädern und Scopes nebeneinander abstimmen, sollten aber Zeit für die Einrichtung der Spracherkennung einplanen.\n\n**Probieren Sie FilmCraft aus, wenn Sie die Oberfläche von Premiere kennen und kurze Videos erstellen.** Prüfen Sie einen vollständigen Export mit eigenem Material, bevor Sie sich bei einem Abgabetermin darauf verlassen.\n\n**Wählen Sie Shotcut für einen unkomplizierten Schnitt mit gemischtem Material.** Planen Sie, ein fertiges Video abzugeben, denn die Schnittliste eignet sich kaum zur Übergabe."
     },
     "cmp:premiere-pro:method": {
       "h": "7b357fdb6fbe",
@@ -783,6 +799,10 @@
     "cmp:premiere-pro:fb[2].love": {
       "h": "d9d86a00a138",
       "t": "Eine Person sagt, dass sie beim Videoschnitt damit **keine Probleme** hatte."
+    },
+    "cmp:premiere-pro:fb[2].miss": {
+      "h": "92ebba701391",
+      "t": "Ein weiterer Grund ist, bei DaVinci Resolve Studio zu bleiben: FilmCraft **ist noch nicht so weit entwickelt** wie die Schwester-App Photocraft."
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",

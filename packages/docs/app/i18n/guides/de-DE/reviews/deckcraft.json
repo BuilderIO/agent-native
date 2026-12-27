@@ -384,6 +384,22 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "Beide ermöglichen es Ihnen, Bilder und Diagramme hinzuzufügen. In PowerPoint für Mac wurden die Diagramme aktualisiert, als wir die Zahlen änderten. DeckCraft unterstützt die Bearbeitung der zugrunde liegenden Daten nur teilweise."
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "Beide können Farben, Schriftarten und Layouts für eine ganze Präsentation über ein Design oder einen Folienmaster festlegen."
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "In beiden können Sie Text in Formen eingeben, Formen ausrichten und festlegen, welche im Vordergrund liegt."
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "In beiden können Sie eine Tabelle einfügen und ihre Zellen direkt auf der Folie bearbeiten."
+    },
     "rev:deckcraft:note:editable-pptx-files": {
       "h": "fde81b151fe7",
       "t": "DeckCraft öffnet und speichert PPTX-Dateien. Arbeiten Sie mit einer Kopie, wenn Sie Änderungen zurücksenden müssen."

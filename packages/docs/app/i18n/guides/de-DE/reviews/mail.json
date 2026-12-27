@@ -61,8 +61,8 @@
       "t": "**Du kannst deine Adresse behalten.** Auf unserer Mail-Seite steht, dass du dein bestehendes Gmail-Konto verwenden kannst."
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "t": "**Du kannst mit der Tastatur arbeiten.** Laut unserem Eintrag kannst du mit der Tastatur durch Unterhaltungen navigieren und den Gesprächsverlauf beim Antworten sehen."
+      "h": "0d2fbfad038b",
+      "t": "**Sie können mit der Tastatur arbeiten.** Wechseln Sie mit j und k oder den Pfeiltasten zwischen Unterhaltungen und sehen Sie den Verlauf, während Sie antworten."
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "Erkennt die App eine Frage, auf die ich vergessen habe zu antworten?"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "t": "**Der Mod Unanswered questions soll Lücken in einem Entwurf erkennen.** Stell dir vor, jemand fragt, wie viel ein Auftrag kostet, wann er fertig ist und wer ihn freigibt.\n\nDu nennst einen Preis und ein Datum.\n\nDie Antwort auf die letzte Frage, nämlich einen Namen, fehlt.\n\nUnser veröffentlichtes Beispiel zeigt, wie der Mod auf eine unbeantwortete Frage hinweist. Wir haben ihn nicht mit echten E-Mails getestet. Vergleiche deshalb eine wichtige Antwort vor dem Senden mit der ursprünglichen Nachricht."
+      "h": "00194a38c1e4",
+      "t": "**Der Mod „Unanswered questions“ soll Lücken in einem Entwurf aufdecken.** Stellen Sie sich vor, jemand fragt, wie viel ein Auftrag kostet, wann er fertig ist und wer ihn freigibt.\n\nSie nennen einen Preis und einen Termin. Die fehlende Antwort ist ein Name. In unserem veröffentlichten Beispiel weist der Mod auf diese unbeantwortete Frage hin.\n\nWir haben ihn nicht mit echten E-Mails getestet. Vergleichen Sie daher wichtige Antworten vor dem Senden mit der ursprünglichen Nachricht."
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "Kann ich E-Mails neben der Liste lesen?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "t": "**Ja, Gmail kann das bereits.** Aktiviere den Lesebereich in den Posteingangseinstellungen von Gmail, wenn dir das genügt.\n\nIn unserem veröffentlichten Beispiel zeigt der optionale Mod Split Reading Pane den Posteingang von Agent-Native Mail links und eine Unterhaltung rechts. Absender und Betreff stehen in der Liste auf zwei kurzen Zeilen.\n\nWir haben den Mod nicht ausprobiert."
+      "h": "8c5436908ee9",
+      "t": "**Ja, und Gmail kann das bereits.** Aktivieren Sie den Lesebereich in den Posteingangseinstellungen von Gmail, wenn das alles ist, was Sie brauchen.\n\nDer optionale Mod „Split Reading Pane“ lässt den Posteingang links und öffnet eine Unterhaltung rechts. Absender und Betreff stehen in der Liste auf zwei kurzen Zeilen. Wir haben den Mod nicht ausprobiert."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -267,6 +267,66 @@
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
       "t": "Agent-Native Mail"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "In der Gmail-App für Smartphones gibt es die Ansicht „Alle Posteingänge“. Am Computer wechseln Sie zwischen Konten. Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang zusammen."
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "t": "Gmail sucht nach Absender, Betreff und Wörtern in Nachrichten. Agent-Native Mail durchsucht alle verbundenen Posteingänge mit einer einzigen Suchanfrage."
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "In Gmail fügen Sie beim Verfassen Dateien an und können empfangene Anhänge herunterladen. In Agent-Native Mail fügen Sie Dateien beim Schreiben an und können empfangene Anhänge herunterladen."
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "Aktivieren Sie in Gmail den Lesebereich in den Posteingangseinstellungen. In Agent-Native Mail gibt es dafür den Mod „Split Reading Pane“. Ein veröffentlichtes Bild zeigt ihn, aber wir haben ihn nicht ausprobiert."
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail behält Ihre Gmail-Labels bei und fügt eigene Labels hinzu, jedes mit einem eigenen Tab."
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail hat vorgegebene Tabs wie „Promotions“ und „Social“. Agent-Native Mail bietet eine Schaltfläche „Add Split“, mit der Sie eigene erstellen können."
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail verwendet Filter. Agent-Native Mail sortiert E-Mails mit Regeln, die Sie in einfachen Worten beschreiben, darunter Regeln zum Labeln und Archivieren."
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail stellt eine Nachricht bis zu einem von Ihnen gewählten Zeitpunkt zurück."
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail sendet Nachrichten zu einem von Ihnen gewählten Zeitpunkt später."
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "Gmail funktioniert in Chrome offline, sobald Sie die Funktion aktivieren. Agent-Native Mail benötigt eine Verbindung. Wir haben darin keinen Offline-Modus gefunden."
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "Gmail fasst lange Unterhaltungen in unterstützten Sprachen kostenlos zusammen, wenn intelligente Funktionen aktiviert sind. Agent-Native Mail fasst eine Unterhaltung auf Ihre Anfrage hin zusammen."
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Viele Gmail-Tastenkürzel sind zunächst deaktiviert. Aktivieren Sie sie in den Einstellungen. In Agent-Native Mail wechseln Sie mit j und k oder den Pfeiltasten zwischen Unterhaltungen."
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail kann einen Link zu einer Unterhaltung kopieren."
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail hat eigene Apps für Android und iPhone. Agent-Native Mail hat keine eigene Smartphone-App."
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "Auf unserer Mail-Seite steht, dass Sie Ihr Gmail-Konto weiterhin verwenden können."
     },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",

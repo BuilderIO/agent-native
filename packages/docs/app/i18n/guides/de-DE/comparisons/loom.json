@@ -13,8 +13,8 @@
       "t": "Loom nimmt Bildschirm und Kamera auf, **speichert das Video und erstellt einen Link zum Teilen**."
     },
     "alt:loom:orig.rev.intro": {
-      "h": "431e5deacf97",
-      "t": "Mit Loom können Sie jemandem eine Änderung auf Ihrem Bildschirm erklären. Die Person kann sich das Video ansehen, wann es ihr passt, und genau an der betreffenden Stelle einen Kommentar hinterlassen."
+      "h": "b56c02939a35",
+      "t": "Mit Loom können Sie jemandem eine Änderung auf Ihrem Bildschirm erklären. **Senden Sie den Link, wenn Sie fertig sind**, und andere können genau an der gemeinten Stelle kommentieren."
     },
     "alt:loom:orig.rev.good[0]": {
       "h": "4a708fb22bf9",
@@ -85,16 +85,16 @@
       "t": "Editor von Cap mit einer Aufnahme der Webseite eines Markts, Werkzeugen links, Stileinstellungen rechts und einer Zeitleiste darunter"
     },
     "alt:loom:app:cap.rev.intro": {
-      "h": "634275d9b14d",
-      "t": "Bei jeder Aufnahme können Sie in Cap wählen. Im Studio-Modus bleibt das Video auf Ihrem Computer, bis Sie es exportieren oder teilen. Im Sofort-Modus wird es während der Aufnahme hochgeladen, sodass der Link bereitsteht, sobald Sie fertig sind."
+      "h": "f375e5824223",
+      "t": "**Cap lässt Sie bei jeder Aufnahme wählen.** Im Studio-Modus bleibt das Video auf Ihrem Computer, bis Sie es exportieren oder teilen. Im Sofort-Modus wird es während der Aufnahme hochgeladen, sodass der Link bereitsteht, wenn Sie fertig sind."
     },
     "alt:loom:app:cap.rev.good[0]": {
       "h": "e3effcfd2595",
       "t": "**Kostenlos schneiden und aufräumen.** Der kostenlose Studio-Editor bietet Schneiden, Teilen, Unschärfemasken und das Entfernen von Füllwörtern. Laut Cap gibt es bei lokalen Aufnahmen keine Zeitbegrenzung."
     },
     "alt:loom:app:cap.rev.good[1]": {
-      "h": "07e7e0ef6c07",
-      "t": "**Die App läuft auf den meisten Computern.** Es gibt Apps für Mac, Windows und Linux sowie eine Chrome-Erweiterung, die im Browser aufnimmt. Wir haben keine Smartphone-App zum Herunterladen gefunden."
+      "h": "332674822363",
+      "t": "**Die App läuft auf Mac, Windows, Linux und Chrome.** Wir haben keine App zum Herunterladen für Smartphones gefunden."
     },
     "alt:loom:app:cap.rev.good[2]": {
       "h": "c5b2dd05111a",
@@ -169,8 +169,8 @@
       "t": "Editor von Agent-Native Clips mit den ersten und letzten Teilen einer Aufnahme auf der Zeitleiste grau markiert"
     },
     "alt:loom:app:clips.rev.intro": {
-      "h": "c37770e99dd7",
-      "t": "Clips funktioniert ähnlich wie Loom. Für jede Aufnahme gibt es eine eigene Seite, auf der andere das Video ansehen und kommentieren können. Der Unterschied: Sie verbinden den Speicher selbst. In der Dokumentation wird daher kein Limit von 25 Videos genannt."
+      "h": "3b8214dea57b",
+      "t": "**Clips funktioniert ähnlich wie Loom**: Für jede Aufnahme gibt es eine eigene Seite, auf der andere das Video ansehen und kommentieren können. Da Sie Ihren eigenen Speicher verbinden, gibt es keine feste Obergrenze von 25 Videos."
     },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
@@ -188,37 +188,65 @@
       "h": "abfbc5aa4445",
       "t": "**Neue Aufnahmen sind standardmäßig öffentlich.** Alle, die den Link haben, können sie ansehen, sofern Sie oder ein Admin die Einstellung nicht ändern. Prüfen Sie das, bevor Sie den Link verschicken."
     },
+    "alt:loom:app:clips.rev.q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "Auf clips.agent-native.com schlägt die Wiedergabe bei jedem Clip in meinem Arbeitsbereich fehl. Dieser nutzt eigenen S3-Speicher (workspace S3_* keys)."
+    },
+    "alt:loom:app:clips.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
     "alt:loom:app:clips.rev.qa[0].q": {
+      "h": "67fee0f73d21",
+      "t": "Sind Schneiden und Passwörter in Clips kostenlos, und wer kann neue Aufnahmen sehen?"
+    },
+    "alt:loom:app:clips.rev.qa[0].a": {
+      "h": "699b994f165f",
+      "t": "**Schneidefunktion und Passwortschutz für geteilte Videos sind im Open-Source-Code enthalten, ohne kostenpflichtige Stufe.** Neue Aufnahmen sind standardmäßig öffentlich, damit ein kopierter Link sofort funktioniert, sofern Sie oder ein Administrator die Einstellung nicht ändern."
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[0]": {
+      "h": "be754e07453d",
+      "t": "Clips-Schneidefunktion"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[1]": {
+      "h": "ad5a81bebe42",
+      "t": "Clips-Passwortverwaltung"
+    },
+    "alt:loom:app:clips.rev.qa[0].sources[2]": {
+      "h": "8d1c7f370388",
+      "t": "Standardmäßige Sichtbarkeit von Clips-Aufnahmen"
+    },
+    "alt:loom:app:clips.rev.qa[1].q": {
       "h": "3db9fc98c1c3",
       "t": "Wie kann ich feststellen, ob ich eine eigene Kopie eines Loom-Videos habe?"
     },
-    "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "5648d83a2b74",
-      "t": "**Wenn der Clips-Editor nicht angezeigt wird, lässt sich das Video weiterhin über Loom abspielen.** Behalten Sie in diesem Fall das Original in Loom.\n\nWir haben selbst keinen Import ausprobiert."
-    },
-    "alt:loom:app:clips.rev.qa[0].sources[0]": {
-      "h": "e78fa5ed74e6",
-      "t": "So importiert Clips Videos aus Loom"
-    },
-    "alt:loom:app:clips.rev.qa[0].sources[1]": {
-      "h": "fdd9502d1e3b",
-      "t": "Dokumentation von Clips"
-    },
-    "alt:loom:app:clips.rev.qa[1].q": {
-      "h": "7669e292fa9a",
-      "t": "Kann ich Clips auf meinem eigenen Server betreiben?"
-    },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "0f14d0388d8f",
-      "t": "**Ja.** Clips ist Open Source.\n\nSie benötigen einen Server, auf dem es läuft, und einen Speicherort für Ihre Aufnahmen."
+      "h": "5648d83a2b74",
+      "t": "**Wenn der Clips-Editor nicht angezeigt wird, wird das Video weiterhin über Loom abgespielt.** Bewahren Sie in diesem Fall das Original in Loom auf.\n\nWir haben den Import selbst nicht ausprobiert."
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
-      "h": "ede4619d81d0",
-      "t": "Lizenz von Agent-Native"
+      "h": "e78fa5ed74e6",
+      "t": "So importiert Clips Videos aus Loom"
     },
     "alt:loom:app:clips.rev.qa[1].sources[1]": {
       "h": "fdd9502d1e3b",
       "t": "Dokumentation von Clips"
+    },
+    "alt:loom:app:clips.rev.qa[2].q": {
+      "h": "7669e292fa9a",
+      "t": "Kann ich Clips auf meinem eigenen Server betreiben?"
+    },
+    "alt:loom:app:clips.rev.qa[2].a": {
+      "h": "0f14d0388d8f",
+      "t": "**Ja.** Clips ist Open Source.\n\nSie benötigen einen Server für den Betrieb und einen Speicherort für Ihre Aufnahmen."
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[0]": {
+      "h": "ede4619d81d0",
+      "t": "Lizenz von Agent-Native"
+    },
+    "alt:loom:app:clips.rev.qa[2].sources[1]": {
+      "h": "fdd9502d1e3b",
+      "t": "Clips-Dokumentation"
     },
     "alt:loom:out:cap.action": {
       "h": "413271925b5c",
@@ -237,8 +265,8 @@
       "t": "Anleitung von Cap zum Wechsel von Loom"
     },
     "alt:loom:compat.table.takeaway": {
-      "h": "d28d208bb376",
-      "t": "Bewahren Sie das Original in Loom auf, bis Sie die Kopie geprüft haben."
+      "h": "768d47253ae0",
+      "t": "Bewahren Sie das Original in Loom auf, **bis Sie die Kopie geprüft haben**."
     },
     "alt:loom:compat.table.caption": {
       "h": "428a621674e1",
@@ -265,8 +293,8 @@
       "t": "Ihr Computer oder Cap Cloud"
     },
     "alt:loom:compat.table.row[0].c[2]": {
-      "h": "3958dfab8972",
-      "t": "Cap führt einen Loom-Importer in Cap Pro für einzelne Videos und größere Migrationen auf und empfiehlt, Loom so lange zu behalten, bis Sie den Abschluss jedes Imports geprüft haben. Der kostenlose Tarif ist nur für den persönlichen Gebrauch vorgesehen."
+      "h": "6a5a7091b28a",
+      "t": "Cap bietet in Cap Pro einen Loom-Importer für einzelne Videos und größere Migrationen an und empfiehlt, Loom so lange zu behalten, bis Sie den Abschluss jedes Imports überprüft haben. **Der kostenlose Tarif ist nur für den persönlichen Gebrauch vorgesehen.**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
       "h": "51e3a01219f2",
@@ -300,9 +328,13 @@
       "h": "1955102a41cf",
       "t": "für die Erstellung von Lektionen und Tutorials"
     },
+    "cmp:loom:gridIntro": {
+      "h": "547584a3fe39",
+      "t": "**Loom vereint Speicher, Smartphone-Aufnahmen und Transkripte an einem Ort.** Mit Agent-Native Clips und Cap können Sie kostenlos Videos in der Zeitleiste schneiden. Clips verlangt allerdings, dass Sie Ihren eigenen Speicher verbinden, und Caps kostenloser Tarif ist nur für den persönlichen Gebrauch vorgesehen.\n\nWenn Sie mit dem Smartphone aufnehmen, bleiben Sie bei Loom. Keine der beiden kostenlosen Optionen bietet einen Smartphone-Bildschirmrekorder zum Herunterladen."
+    },
     "cmp:loom:takeaway": {
-      "h": "d0ccbb5c6060",
-      "t": "Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten. Probieren Sie Agent-Native Clips aus, wenn Sie die Grenze von 25 Videos bei Loom erreicht haben oder nicht fürs Zuschneiden bezahlen möchten. Die App ist allerdings in der Beta, und Sie müssen den Speicher selbst verbinden.\n\n**Bleiben Sie bei Loom, wenn Sie mit Ihrem Smartphone aufnehmen oder möchten, dass Loom sich um Ihre Videos kümmert.**\n\nDer kostenlose Cap-Tarif ist für die persönliche Nutzung gedacht. Für Arbeitsaufnahmen gilt daher die kostenpflichtige Desktop-Lizenz von Cap oder Cap Pro."
+      "h": "b458d1b696ca",
+      "t": "**Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten.** Der kostenlose Tarif ist für den persönlichen Gebrauch vorgesehen. Für Aufnahmen bei der Arbeit benötigen Sie daher eine kostenpflichtige Desktop-Lizenz oder Cap Pro.\n\n**Probieren Sie Agent-Native Clips aus, wenn Sie das Limit von 25 Videos bei Loom erreicht haben oder fürs Schneiden nichts bezahlen möchten.** Clips ist noch in der Beta-Phase, und Sie müssen den Speicher selbst verbinden.\n\n**Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen** oder möchten, dass Loom sich um Ihre Videos kümmert."
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",
@@ -463,6 +495,18 @@
     "cmp:loom:qa[5][2]": {
       "h": "edbd686195c8",
       "t": "Aufnahmemöglichkeiten auf einem Smartphone in Clips"
+    },
+    "cmp:loom:link[0]": {
+      "h": "5bc89c00fc65",
+      "t": "Clips-Schneidefunktion im Code"
+    },
+    "cmp:loom:link[1]": {
+      "h": "82987e692502",
+      "t": "Clips-Passwortschutz für geteilte Videos"
+    },
+    "cmp:loom:link[2]": {
+      "h": "8d1c7f370388",
+      "t": "Standardmäßige Sichtbarkeit von Clips-Aufnahmen"
     },
     "gr:alternatives/loom:Agent-Native Clips:Performance.s": {
       "h": "d23e26e34b9e",

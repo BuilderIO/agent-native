@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "Mods für EffectCraft"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Beide Apps können Position, Skalierung, Drehung und Deckkraft mit Keyframes animieren."
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft liest .aep- und .aepx-Projekte ein und weist vor dem Öffnen auf nicht unterstützte Inhalte hin."

@@ -177,16 +177,16 @@
       "t": "WordCraft eignet sich für Berichte mit nummerierten Abbildungen, Fußnoten und Literaturverzeichnis. Get installiert den Web-Editor. Damit konnten wir eine Word-Datei speichern, aber kein PDF exportieren."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "cd1e2a6a2817",
-      "t": "**Sie erhalten die Seitenwerkzeuge von Word, ohne zu bezahlen.** Seine Dokumentation nennt nummerierte Bildunterschriften, eine Liste der Abbildungen und Klauseln, die Sie bei jeder Nummer neu starten können. Das ist die Art von Endbearbeitung, wegen der Menschen Docs verlassen."
+      "h": "1658fbc91e03",
+      "t": "**Sie können Abbildungen und Klauseln automatisch nummerieren.** WordCraft kann aus nummerierten Beschriftungen ein Abbildungsverzeichnis erstellen und die Nummerierung von Klauseln bei einer von Ihnen gewählten Zahl neu beginnen."
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "t": "**Sie können einen Entwurf allein prüfen.** WordCraft zeigt nachverfolgte Bearbeitungen in verschiedenen Farben und setzt Kommentare in den Rand. Speichern Sie eine separate Kopie für jede Bearbeitungsrunde."
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "ee40d36bf1ba",
-      "t": "**Sie können eine Bibliografie erstellen.** Die Dokumentation von WordCraft nennt Zitationsstile einschließlich APA und MLA. Sie beschreibt auch, wie man eine Zotero-Bibliothek verwendet."
+      "h": "f583e7567ff5",
+      "t": "**Sie können aus einer Zotero-Bibliothek ein Literaturverzeichnis erstellen.** WordCraft führt Zitierstile wie APA und MLA auf."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -601,8 +601,8 @@
       "t": "Jede annehmen oder ablehnen"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "c702ae7f19ae",
-      "t": "Die Webversion speicherte ein kurzes Dokument als .docx, aber **beim Versuch, dasselbe Dokument als PDF zu exportieren, passierte nichts**."
+      "h": "d24b92a753da",
+      "t": "Ein kurzes Dokument wurde im Webeditor als .docx gespeichert, aber **beim PDF-Export wurde keine Datei erstellt**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

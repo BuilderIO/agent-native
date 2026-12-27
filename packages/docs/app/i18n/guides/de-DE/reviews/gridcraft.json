@@ -588,6 +588,54 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:gridcraft:note:print-sheet": {
+      "h": "8e512f16b964",
+      "t": "In Excel können Sie Bereich, Ausrichtung und Skalierung auswählen. In Chrome konnten wir mit GridCraft eine Auswahl drucken, das Querformat verwenden und ein Blatt auf eine Seite anpassen. In Agent-Native Desktop bewirkte ein Druck auf „Print“ nichts."
+    },
+    "rev:gridcraft:note:csv": {
+      "h": "19677e747083",
+      "t": "Beide öffnen CSV-Dateien in bearbeitbaren Spalten. GridCraft erkennt Trennzeichen und Textkodierung automatisch. Prüfen Sie daher, ob Spalten und Zeichen korrekt angezeigt werden."
+    },
+    "rev:gridcraft:note:tables": {
+      "h": "2d2f7b40f16c",
+      "t": "Beide können eine Summenzeile hinzufügen. In GridCraft wurde die Tabelle durch eine direkte Eingabe darunter nicht um die neue Zeile erweitert."
+    },
+    "rev:gridcraft:note:split-column": {
+      "h": "17f0d7fe7d2a",
+      "t": "Beide können eine Spalte mit vollständigen Namen in einem Schritt in Vor- und Nachnamen aufteilen."
+    },
+    "rev:gridcraft:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "Beide können Zahlen, Datumsangaben und Währungen formatieren sowie Zellfarben und Rahmen festlegen."
+    },
+    "rev:gridcraft:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "Bei beiden können Sie die Kopfzeile und die erste Spalte beim Scrollen im Blick behalten."
+    },
+    "rev:gridcraft:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "In beiden Apps können Sie Tabellenblätter hinzufügen, verschieben und kopieren. Eine Formel auf einem Blatt kann Werte aus einem anderen lesen."
+    },
+    "rev:gridcraft:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "Beide können die Farbe einer Zelle ändern, wenn ihr Wert einen von Ihnen festgelegten Grenzwert überschreitet."
+    },
+    "rev:gridcraft:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "Beide können in einer anderen Liste nach einer exakten Übereinstimmung suchen, zum Beispiel nach dem Preis eines Produkts."
+    },
+    "rev:gridcraft:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "Beide bieten SUMIFS, COUNTIFS und AVERAGEIFS für Berechnungen mit mehreren Bedingungen."
+    },
+    "rev:gridcraft:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "Beide können Eingaben auf eine Liste oder einen Zahlenbereich beschränken."
+    },
+    "rev:gridcraft:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "In beiden Apps können Sie einem Bereich einmal einen Namen geben und diesen Namen dann in Formeln verwenden."
+    },
     "rev:gridcraft:note:excel-macros": {
       "h": "39b48ddb8eeb",
       "t": "GridCraft kann Excel-Makros nicht ausführen. Beim Speichern unseres Rechners als .xlsx wurden sie entfernt."

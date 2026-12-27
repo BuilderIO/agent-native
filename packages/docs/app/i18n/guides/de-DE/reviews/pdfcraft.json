@@ -472,6 +472,58 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "t": "PdfCrafts Befehlszeilentool behielt Antworten in drei gängigen Formularfeldern bei. Einen älteren Formulartyp, den manche Regierungen verwenden, unterstützt es nur teilweise. In Acrobat Pro blieben Textfeld, Kontrollkästchen und Listenauswahl in einem Formular nach dem Speichern und erneuten Öffnen bearbeitbar."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "t": "PdfCrafts Befehlszeilentool ersetzte ein Wort, aber auf einer Seite verschoben sich Aufzählungszeichen und Einzüge. Eine signierte Datei lehnte es zur Bearbeitung ab. Die Entwickler weisen darauf hin, dass die Textbearbeitung eingeschränkt ist. In Acrobat Pro blieben nach dem erneuten Öffnen bei einer Änderung um ein Wort die Zeilenumbrüche gleich. Spalten, Tabellen und Scans haben wir nicht ausprobiert."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "Eine mit PdfCrafts Befehlszeilentool hinzugefügte Notiz und Hervorhebung wurden auch in einem anderen PDF-Reader angezeigt."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "t": "PdfCraft wendet Seitenänderungen beim Speichern an. Der Webeditor lädt eine Kopie herunter. Das Befehlszeilentool überschreibt das Original, sofern Sie keinen neuen Dateinamen angeben."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "PdfCrafts Befehlszeilentool erstellte für jede Datei ein eigenes Lesezeichen und behielt die ursprünglichen Lesezeichen darunter bei."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft kann eine einzelne PDF-Datei oder mehrere ausgewählte PDFs auf Ihrem Computer lesen."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "Rechnen Sie damit, das Layout nach dem Export aus PdfCraft in Word nachzubearbeiten. Bei einem einfachen zweiseitigen Export aus Acrobat Pro blieb der Text bearbeitbar, und Zeilenumbrüche sowie nummerierte Liste blieben erhalten. Der fette Titel verschob sich in die Kopfzeile, zusammen mit automatisch eingefügten Seitenzahlen. Das Dokument enthielt keine Spalten, Tabellen, Bilder oder Scans."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "Scannen Sie zuerst in einer separaten App und öffnen Sie die PDF-Datei dann in PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat markiert Wörter, bei denen es unsicher ist. PdfCraft hebt sie nur hervor, wenn Sie Tesseract, ein kostenloses Texterkennungsprogramm, installieren."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft zeigt beide Versionen nebeneinander, fasst Änderungen an Bildern, Kommentaren und Formatierungen aber zusammen."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "Die integrierte Texterkennung von PdfCraft erkennt Akzente nicht zuverlässig. Prüfen Sie daher Namen wie José. Wenn Sie Tesseract, ein kostenloses Texterkennungsprogramm, installieren, kommen weitere Sprachen hinzu."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "t": "Verwenden Sie PdfCraft nicht für Scans, Fotos und vertrauliche Angaben. Das sichtbare Wort verschwand, aber die Mac-App löschte auch das Foto dahinter. Das Kommandozeilenprogramm ließ das Wort in verborgenen Bildbeschreibungen stehen. Acrobat behielt das Foto. Bei aktivierter Bereinigung entfernte es das verborgene Wort, wandelte aber die meisten Seiten in Bilder ohne auswählbaren Text um. Bei deaktivierter Bereinigung blieb das verborgene Wort erhalten."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft kann keinen Zeitstempelserver bitten, den Zeitpunkt Ihrer Unterschrift zu bestätigen."
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "t": "PdfCraft unterstützt auf dem Mac getippte und zertifikatsbasierte Signaturen über die Befehlszeile. Die Entwickler führen außerdem gezeichnete Signaturen auf."
