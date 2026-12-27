@@ -18,6 +18,7 @@ export const terminalTrial = {
       tasks: [
         {
           task: "Open and close a terminal 12 times",
+          actions: 24,
           ms: [1131.546668, 2145.7855, 1132.023379, 1123.545916, 1108.197915],
           rounds: [1, 2, 3, 4, 5],
         },
@@ -41,6 +42,7 @@ export const terminalTrial = {
       tasks: [
         {
           task: "Open and close a terminal 12 times",
+          actions: 24,
           ms: [1296.111627, 1329.337912, 1331.889164, 1279.566749, 1294.101084],
           rounds: [1, 2, 3, 4, 5],
         },
