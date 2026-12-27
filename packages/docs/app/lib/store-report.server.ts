@@ -326,14 +326,14 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "omnigraffle",
       replacesSourceNote: true,
-      note: `We timed Graphviz Online against Mermaid Live Editor on Linux. ${original} wasn’t in this test.`,
+      note: `The Linux results compare Graphviz Online with Mermaid Live Editor. ${original} wasn’t in this test.`,
     };
   }
   if (name === "StackEdit" && reviewId === "stackedit")
     return {
       source: "stackedit",
       href: "/apps/reviews/stackedit/#performance",
-      note: "We timed StackEdit against Zettlr on a Mac. Typora wasn’t in this test.",
+      note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
   if (slug === "typora" && reviewId === "marktext") {
     if (name === "MarkText")
@@ -341,7 +341,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
         source: "marktext",
         href: "/apps/reviews/marktext/#performance",
         replacesSourceNote: true,
-        note: "We timed MarkText against Zettlr on Linux, three rounds each. Typora wasn't in this test.",
+        note: "MarkText’s speed grade compares it with Zettlr on Linux. Typora wasn't in this test.",
       };
     if (name === "Zettlr")
       return {

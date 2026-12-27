@@ -806,7 +806,7 @@ it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its 
   );
   assert(source && source.performance !== null);
   const macApp =
-    "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
+    "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.";
   expect(source.performanceNote).toBe(macApp + concatWindowNote);
   const finalCut = alternatives.find((page) => page.slug === "final-cut-pro");
   assert(finalCut);

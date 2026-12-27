@@ -9,7 +9,7 @@ const method =
 export const stackeditPerformance = {
   summary,
   scope:
-    "We timed StackEdit against Zettlr on a Mac. Typora wasn’t in this test.",
+    "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
   method,
   limits:
     "We tested a 250,000-character document with 294 tables. Shorter notes may feel different.",
