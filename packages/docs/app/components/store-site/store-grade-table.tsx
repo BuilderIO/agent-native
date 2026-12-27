@@ -332,12 +332,12 @@ export function GradeTable({
 // and hide the shadow where it ends.
 const cover = "var(--b-bg-page) 40%, transparent) ";
 const shade =
-  "color-mix(in srgb, var(--b-text-primary) 22%, transparent), transparent) ";
+  "color-mix(in srgb, var(--b-text-primary) 34%, transparent), transparent) ";
 const moreColumns = [
   `linear-gradient(to left, ${cover}right / 48px 100% no-repeat local`,
   `linear-gradient(to right, ${cover}left / 48px 100% no-repeat local`,
-  `linear-gradient(to left, ${shade}right / 16px 100% no-repeat scroll`,
-  `linear-gradient(to right, ${shade}left / 16px 100% no-repeat scroll`,
+  `linear-gradient(to left, ${shade}right / 24px 100% no-repeat scroll`,
+  `linear-gradient(to right, ${shade}left / 24px 100% no-repeat scroll`,
 ].join(", ");
 
 // On a phone the app and its overall grade fit side by side, and the rest scrolls.
