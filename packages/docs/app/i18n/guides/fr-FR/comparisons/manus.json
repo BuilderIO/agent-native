@@ -613,12 +613,12 @@
       "t": "Impossible à tester pour le moment"
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw importe les sessions passées uniquement depuis une autre installation d’OpenClaw, via sa passerelle en cours d’exécution. Nous n’avons donc pas pu tester le transfert de conversations de recettes dans le cadre de cet essai."
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 a lu les noms, descriptions et instructions dans 10 fichiers de compétences locaux sur 10 à chacun des trois essais. Nous avons écrit les fichiers nous-mêmes, donc il n’y a pas de note. Nous n’avons ni exécuté les compétences ni transféré de discussions depuis Manus."
     },
     "gr:alternatives/manus:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/manus:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",
@@ -629,12 +629,12 @@
       "t": "Impossible à tester pour le moment"
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.s": {
-      "h": "1af6adff0803",
-      "t": "Hermes Agent importe les sessions passées uniquement depuis Claude Code ou Codex. Nous n’avons donc pas pu tester le transfert de conversations de recettes."
+      "h": "b822b288833b",
+      "t": "Hermes Agent 0.23.5 a lu les noms, descriptions et instructions dans 10 fichiers de compétences locaux sur 10 à chacun des trois essais. Nous avons écrit les fichiers nous-mêmes, donc il n’y a pas de note. Nous n’avons ni exécuté les compétences ni transféré de discussions depuis Manus."
     },
     "gr:alternatives/manus:Hermes Agent:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:alternatives/manus:Hermes Agent:Performance.s": {
       "h": "b99d0ea80cb5",

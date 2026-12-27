@@ -397,8 +397,8 @@
       "t": "**大型架构容易变得拥挤。**用户表示，浏览大量表格很困难，左侧边栏也会变得杂乱。"
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**导入后请检查视图是否缺失。**drawDB 导入了 PostgreSQL 文件中的两张表，却没有任何提示地漏掉了视图。一位 SQLite 用户也报告说视图缺失。"
+      "h": "2e58a4406f59",
+      "t": "**导入后请检查有没有缺失的视图。** drawDB 可能会导入表却把视图漏掉，还不给警告。一位 SQLite 用户报告了同样的问题。"
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "可以读取 SQL 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "Lucidchart 的 **SQL 导出会遗漏关系**，因此请保留图表，以便重新连接表。我们在这里打开了 10 个已发布的示例数据库 SQL 文件中的 5 个；每个文件都选择了对应的数据库类型（仅打开）。另外 5 个因语法错误而无法打开，错误通常出现在 CREATE TABLE 之后的语句中。我们没有测试 Lucidchart 生成的 SQL 导出。也请检查是否缺少视图。导入后，一个 PostgreSQL 文件中的视图没有保留下来。"
+      "h": "19f55dde8d98",
+      "t": "Lucidchart 的 **SQL 导出会漏掉关系**，所以请保留原图以便重新连接各表。我们在这里打开了 10 个公布的示例数据库 SQL 文件中的 5 个（只算打开）。其余五个因为语法错误停住了，常常是在 CREATE TABLE 之外的语句上。我们没有测试过 Lucidchart 导出的 SQL。另外请检查缺失的视图。一个 PostgreSQL 文件的视图在导入后被漏掉了。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

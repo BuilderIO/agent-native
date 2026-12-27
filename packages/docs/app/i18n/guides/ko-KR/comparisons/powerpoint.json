@@ -149,8 +149,8 @@
       "t": "**발표 자체가 약점이에요.** 시작되지 않는 영상, 슬라이드 넘기기를 멈추는 스페이스바, 공유 화면에 보이는 개인정보가 보고됐어요. 발표할 컴퓨터에서 리허설하세요."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "f6df8749bc15",
-      "t": "**발표 전에 제목과 기호를 확인하세요.** DeckCraft 웹 편집기에서는 일부 텍스트가 한 줄 더 내려갔고, 일부 기호는 빈 상자로 표시됐습니다."
+      "h": "eac361cbe0ee",
+      "t": "**발표 전에 제목과 기호를 확인하세요.** 웹 편집기에서는 일부 텍스트가 한 줄 더 넘어가고 일부 기호가 빈 상자로 표시됐으므로, 발표 컴퓨터에서 리허설하세요."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -353,8 +353,8 @@
       "t": "Open Slide 이슈 467"
     },
     "alt:powerpoint:app:google-slides.intro": {
-      "h": "e2e128cf0c30",
-      "t": "**Google Slides에서는 팀이 브라우저에서 하나의 프레젠테이션을 함께 편집할 수 있습니다.** 테스트한 모든 PowerPoint 파일이 열렸지만, 레이아웃이나 편집 내용을 PowerPoint로 다시 보냈을 때의 모습은 확인하지 않았습니다."
+      "h": "5777047f1538",
+      "t": "**Google Slides는 팀이 브라우저에서 하나의 프레젠테이션을 편집하게 해 줍니다.** 시도한 모든 PowerPoint 파일을 열었지만 레이아웃과 왕복 편집은 확인하지 않았으므로, 충실한 이전을 위해 의존하지 마세요."
     },
     "alt:powerpoint:app:google-slides.rev.intro": {
       "h": "28cfe085b11d",
@@ -417,8 +417,8 @@
       "t": "PowerPoint 덱이 열릴까요?"
     },
     "alt:powerpoint:compat.body": {
-      "h": "5690ca035e68",
-      "t": "**발표 전에 자료를 열어 줄바꿈과 기호를 확인하세요.** DeckCraft에서 파일이 열렸지만 일부 슬라이드는 다르게 보였고, Open Slide에서는 PowerPoint 자료를 가져올 수 없습니다.\n\nGoogle Slides에서는 파일마다 별도 자료로 열렸습니다. 마지막 슬라이드까지 이동할 수 있는지만 확인했으므로, 등급은 레이아웃이나 PowerPoint에서 편집한 내용이 어떻게 보이는지를 반영하지 않습니다."
+      "h": "869d567785c8",
+      "t": "**발표 전에 PowerPoint에서 DeckCraft가 저장한 사본을 확인하세요.** 일부 슬라이드는 연 뒤 다르게 보였고, Open Slide는 PowerPoint 덱을 전혀 가져올 수 없습니다.\n\n**Google Slides는 모든 파일을 열었지만 레이아웃은 등급을 매기지 않았습니다.** 마지막 슬라이드에 도달했는지만 확인했으므로, 슬라이드가 어떻게 보이는지나 편집이 PowerPoint로 어떻게 돌아오는지는 등급이 말해 주지 않습니다."
     },
     "alt:powerpoint:compat.evidence": {
       "h": "bbb33b2f76dc",
@@ -453,8 +453,8 @@
       "t": "열리지만 잃는 것이 있음"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "aa595b4ffd0f",
-      "t": "DeckCraft 웹 편집기에서 확인한 슬라이드 기준으로 프레젠테이션 19개 중 12개가 제대로 보였습니다. PowerPoint에서 다시 열어 보니 19개 모두 수정 내용이 저장됐고, 18개가 제대로 표시됐습니다. DeckCraft에서 오래된 .ppt 파일을 열면 **애니메이션, 소리, 동영상이 사라집니다.**"
+      "h": "b6e878009f9e",
+      "t": "**대부분의 덱은 어딘가 바뀐 상태로 돌아옵니다.** DeckCraft에서는 19개 중 12개가 올바르게 보였습니다. PowerPoint로 돌아오면 모든 파일이 편집을 유지했고 18개가 올바르게 보였으므로, 보내기 전에 사본을 확인하세요. 오래된 .ppt 파일은 DeckCraft에서 **애니메이션, 소리, 동영상을 잃습니다**."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -817,8 +817,8 @@
       "t": "DeckCraft 웹 에디션은 Pitch 및 Open Slide와의 테스트에서 이 속도 등급을 받았습니다. 그 테스트에는 PowerPoint가 포함되지 않았고, 이 등급은 Mac용 DeckCraft를 포함하지 않습니다. DeckCraft의 D 등급은 C 등급에 가깝습니다. 타이머가 Open Slide의 열기와 모든 사진 변경 시점에서 57ms 너무 일찍 멈췄지만 DeckCraft에서는 그렇지 않았다면 DeckCraft는 C 등급을 받았을 것입니다."
     },
     "cmp:powerpoint:speed[Open Slide]": {
-      "h": "0cb16adf0536",
-      "t": "Open Slide는 Pitch 및 DeckCraft와의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 PowerPoint가 포함되지 않았습니다. 사전에 계획한 검사가 있었다면 Open Slide는 C 등급을 받았을 것입니다. 그 검사는 일부 대기 시간보다 더 많은 시간을 빼앗기 때문에 제외했습니다."
+      "h": "6ec4c29db8c1",
+      "t": "Open Slide는 Pitch와 DeckCraft와 함께한 테스트에서 속도 등급을 받았습니다. PowerPoint는 그 테스트에 없었습니다. 더 엄격한 계산에서는 C에 가깝습니다."
     }
   }
 }

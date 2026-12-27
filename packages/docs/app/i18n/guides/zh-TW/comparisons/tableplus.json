@@ -477,8 +477,8 @@
       "t": "適合在 Windows 上編輯 MySQL 資料表，移至下一列時會儲存變更"
     },
     "orig:tableplus:perf.summary": {
-      "h": "5cda56d6802d",
-      "t": "**TablePlus 讓瀏覽大型 MySQL 查詢結果快得多。**資料列不到一秒就顯示出來，DBeaver 則花了約 21 秒。\n\n匯出大型 CSV 檔時，DBeaver 反而較快，約提早 22 秒完成。"
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus 瀏覽大型 MySQL 結果快得多。** 資料列不到一秒就出現，DBeaver 則花了遠多得多的時間。\n\n大型 CSV 匯出時優勢轉到 DBeaver，它較早完成。"
     },
     "orig:tableplus:perf.scope": {
       "h": "088c1656440c",
@@ -845,16 +845,16 @@
       "t": "Hacker News, 2025"
     },
     "cmp:tableplus:trial.summary": {
-      "h": "5cda56d6802d",
-      "t": "**使用 TablePlus 瀏覽大型 MySQL 查詢結果快得多。**資料列不到一秒就顯示出來，DBeaver 則花了約 21 秒。\n\n匯出大型 CSV 檔案時，結果正好相反，DBeaver 快了約 22 秒。"
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus 瀏覽大型 MySQL 結果快得多。** 資料列不到一秒就出現，DBeaver 則花了遠多得多的時間。\n\n大型 CSV 匯出時優勢轉到 DBeaver，它較早完成。"
     },
     "cmp:tableplus:trial.method": {
       "h": "2497bb486b07",
       "t": "2026 年 12 月 24 日 · 我們在同一個 MySQL 8.4.9 資料庫上，為四項工作計時：執行聯結、載入 50,000 列、把 2,000,000 列匯出為 CSV，以及列出 5,000 張表。我們沒有計時啟動應用程式、輸入查詢、編輯資料或其他資料庫的時間。TablePlus 27.6.0（免費版）和 DBeaver 26.3.1 在一部搭載 M2 Pro、16 GB、macOS 26.5.2 的 MacBook Pro 上執行。三輪，輪流先開始。每次計時從我們的點擊或按鍵起算，直到結果出現在螢幕上；匯出則到檔案完成為止。TablePlus 在免費版中執行，允許兩個分頁。我們在測試前關閉了它的自動更新。TablePlus 沒有列數限制，DBeaver 設為最多載入 50,000 列。列出 5,000 張表這項工作之前，兩款應用程式都已連線到資料庫。選擇匯出選項與輸入檔名不在計時時間內。那讓 TablePlus 每次匯出少算約 9 秒，DBeaver 約 14 秒，包含我們自己的檢查。匯出以檔案完成為止，不以應用程式顯示訊息為準。兩個檔案大小相差約 2%，因為 DBeaver 會在日期和欄位名稱周圍加引號。兩者都有正確的 2,000,000 列。在第 2 輪與第 3 輪中，我們檢查圖片中的遮蓋物遮住了 DBeaver 結果的一小部分，第一位圖片讀者對兩張圖片無法決定。第二位讀者接受了它們，正如我們的規則允許。在實務上，TablePlus 一項工作結束附近的圖片間隔太遠。我們重跑了那項工作的練習，沒有重跑計數輪次。一步驟中我們只檢查一次。"
     },
     "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "aee596e9ecf0",
-      "t": "DBeaver 的速度評級來自我們與 DataGrip 的 PostgreSQL 測試。TablePlus 旁邊的時間來自 MySQL。"
+      "h": "154d9fde0a87",
+      "t": "DBeaver 的速度評級來自 PostgreSQL，不是這些 MySQL 時間。"
     },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
@@ -953,8 +953,8 @@
       "t": "DBeaver 中以樹狀結構顯示的查詢計畫，每個步驟都列有成本。"
     },
     "cmp:tableplus:speed[DbGate]": {
-      "h": "32da4ce4c3ab",
-      "t": "DbGate 的速度評級來自我們與 DataGrip 的測試。TablePlus 未包含在該測試中。"
+      "h": "7a35ec20d099",
+      "t": "DbGate 的速度評等來自它與 DataGrip 比較的測試，不是 TablePlus。"
     }
   }
 }

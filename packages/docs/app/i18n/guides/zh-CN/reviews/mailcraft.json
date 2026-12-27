@@ -97,8 +97,8 @@
       "t": "MailCraft 日历中一周的虚构会议"
     },
     "rev:mailcraft:perf": {
-      "h": "37bb48823a12",
-      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序用了半秒，而 Thunderbird 大约用了 2.6 秒。查找某位发件人的邮件用了 0.3 秒，而 Thunderbird 大约用了 2.7 秒。\n\nThunderbird 在一秒多后显示了第一批结果，但列表还在不断变化。我们的计时会持续到列表停止变化。\n\n在普通邮箱中，差距可能会小一些。我们没有测试 Outlook。"
+      "h": "14c460a61ef6",
+      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用在三项任务上都更快。**在该应用中排序和查找邮件不到一秒，而 Thunderbird 需要数秒。\n\nThunderbird 的列表在结果首次出现后还可能变化一秒以上。普通邮箱中的差距可能更小。我们没有为 Outlook 计时。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "00a72c0ebb89",

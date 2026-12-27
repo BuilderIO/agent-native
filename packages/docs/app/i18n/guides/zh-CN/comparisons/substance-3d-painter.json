@@ -101,8 +101,8 @@
       "t": "TextureCraft 渲染的一台复古相机，黑色皮革、缎面金属和 棕褐色背带"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
-      "h": "dd4e185485f3",
-      "t": "**磨损效果可以沿着边缘分布。**在一个相机模型上，TextureCraft 的边缘磨损生成器让镜头边缘露出了金属。"
+      "h": "5d0c54f03812",
+      "t": "**磨损可以沿边缘走。** 请烘焙模型，让边缘磨损生成器沿尖锐边缘露出金属，而不必手工画每道划痕。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
       "h": "19bea17948c5",
@@ -113,8 +113,8 @@
       "t": "**智能体可以为多个道具重复应用同一种效果。**TextureCraft 将烘焙贴图、添加图层、绘制和导出列为智能体可执行的任务。我们没有使用智能体就完成了摄像机。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
-      "h": "c49b1e427a11",
-      "t": "**如果模型打不开，请试试 File > New Project。**在 Mac 上，有个 OBJ 文件无法直接在 TextureCraft 中打开，用这个方法就能打开。"
+      "h": "42fff7b6d2ba",
+      "t": "**如果 OBJ 文件不能直接打开，请试试“文件”（File）>“新建项目”（New Project）。** 直接打开模型失败时，这样做管用。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
       "h": "a9855e976d14",
@@ -193,8 +193,8 @@
       "t": "**纹理瓦片共用一个分辨率。** 你没法只给某个瓦片提高分辨率，让脸部的细节比角色其余部分更多。"
     },
     "alt:substance-3d-painter:app:armorpaint.rev.bad[1]": {
-      "h": "ba35f7d1d3d4",
-      "t": "**制作边缘磨损效果还要多一步。**在 ArmorPaint 中，要让鞋子的边缘变亮，我们先烘焙了表面贴图，再将它用作蒙版。"
+      "h": "eef940b770eb",
+      "t": "**边缘磨损要多一步。** 请烘焙一张表面贴图并把它用作遮罩，而不是挑选内置的磨损生成器。"
     },
     "alt:substance-3d-painter:app:armorpaint.rev.q[0].text": {
       "h": "a52b9e6f4275",
@@ -401,8 +401,8 @@
       "t": "Substance 3D Painter 中一台绿色绘画机器和几罐颜料，左侧显示材质，右侧显示图层"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "be6f7b96f4ea",
-      "t": "ArmorPaint **总体用时最短**：打开雕刻模型用了 1.7 秒，烘焙 4K 着色贴图用了 2.6 秒。导出三张 4K 游戏纹理时，TextureCraft 最快（2.1 秒；ArmorPaint 用时 2.6 秒，Material Maker 用时 6.4 秒）。烘焙方面，TextureCraft 用时 5.7 秒，Material Maker 用时 25 秒。\n\nArmorPaint 加入对比前，TextureCraft 的评级是 A，因为评分会将每款应用在每项任务中的用时与最快成绩进行比较。我们没有测试 Substance 3D Painter 的用时，因为它需要登录 Adobe 账号。"
+      "h": "dcc713ed1754",
+      "t": "**ArmorPaint 整体感觉最快**，尤其在打开精细模型和烘焙4K贴图时。TextureCraft 导出成品4K游戏纹理稍快，而 Material Maker 在烘焙上远远落后。\n\n这里没有对 Substance 3D Painter 计时，在更重的多瓦片项目上速度可能不同。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "8b2c72547a14",
@@ -445,8 +445,8 @@
       "t": "**如果您需要与团队共享项目，或需要完成旧项目，请继续使用 Substance 3D Painter。**这些替代应用都无法打开我们的 SPP 项目。\n\n**如果您能接受早期版本，可以试试 TextureCraft，用熟悉的图层和蒙版绘制新道具。**请保留工作副本，因为它的文件格式可能还会变化。\n\n**如果您更愿意一次性付费购买 1.0 以上版本的应用，可以看看 ArmorPaint；**如果您喜欢构建材质，且只是偶尔绘画，**可以选择 Material Maker。**"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "fd5df6cca723",
-      "t": "我们在 Mac 上又检查了四种工具，包括贴图烘焙和边缘磨损，因此 Material Maker 的功能等级评为 D。\n\nSubstance 3D Painter 的功能信息来自 Adobe 文档。Painter 是 SPP 文件的参考应用。\n\n我们在 Linux 上用 TextureCraft 的 0.7.3 命令行工具、从源代码构建的 ArmorPaint（标签 26.11）和 Material Maker 1.8，试用了相同的 12 个已发布项目。没有一个能打开这些项目。\n\n我们没有在 TextureCraft 网页版中测试 SPP 文件。Get 会安装 TextureCraft 网页版（0.7.3）。\n\n我们使用 TextureCraft 0.7.4 的命令行工具导入一个相机模型，为它烘焙贴图，添加带遮罩和边缘磨损效果的皮革、金属和玻璃，然后进行渲染。这涵盖了 16 项中的 4 项：图层和遮罩、边缘磨损材质、从模型烘焙贴图，以及逼真预览。其余 12 项来自开发者文档和源代码。我们还在 Mac 应用中打开了最终相机模型。对于 OBJ 变通方案，我们在 Mac 上使用了 TextureCraft 0.7.3。TextureCraft 0.7.3 的发行说明新增了 Mac 和 Linux 的压感支持，并停用了一个疑似导致 Windows 启动崩溃的内存检查；该崩溃问题曾出现在 0.7.0 到 0.7.2 版本。关于包含四块大型纹理瓦片的项目超过 1 GB 的用户报告来自 TextureCraft 0.3。\n\nArmorPaint 于 2026 年达到 1.0。我们在 Linux 上从源代码构建了 ArmorPaint 1.1，并试用了它的图层、遮罩、烘焙、导出和纹理瓦片功能。我们没有购买这款 $19 应用。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。在 Linux 上，我们试用了遮罩、填充平面布局中的一个部分，以及让图像弯曲贴合表面。在 Mac 上，我们检查了烘焙、边缘磨损、工作室颜色设置和逼真预览。它的 Load 窗口和项目读取器只接受 .ptex 和 .mmpp 文件。每一行都会说明我们试过什么，其余信息来自各应用的手册和源代码。\n\n我们会计算两次功能评分：先跳过未知项，再将未知项计为缺失。如果两次等级字母一致，就采用较低的分数。如果等级字母不同，或超过五分之一的功能未知，我们就不给等级。功能等级涵盖 16 项工具：完全支持计 1 分，部分支持计 0.5 分，每项权重相同。我们没有将直接在模型上绘画纳入功能表，因为无法在 Substance 3D Painter 中试用。我们在 Linux 上用相同的 65,536 三角面网格和 4K 任务对 TextureCraft 0.7.4 和 Material Maker 1.8 进行了计时（五轮），并对我们自行构建且没有修改代码的 Linux 版 ArmorPaint 1.1（标签 26.11）进行了计时（三轮；在另一台同类型的 Linux 机器上复核，Material Maker 的结果误差在 0.7% 以内）。测试使用 NVIDIA L4 GPU；Substance 3D Painter 需要登录 Adobe 账号，因此没有参加这次 Linux 测试。相机模型为 Rajil Jose Macatangay 创作、来自 Poly Haven 的 Camera 01。最后更新于 2026 年 12 月。"
+      "h": "a5c11e40902c",
+      "t": "在 Mac 上又检查了四个工具（包括贴图烘焙和边缘磨损）之后，我们把 Material Maker 的功能评级定为 D。\n\nSubstance 3D Painter 的功能取自 Adobe 的文档。Painter 是 SPP 文件的参照标准。\n\n我们在 Linux 上用 TextureCraft 0.7.3 命令行工具、按标签26.11从源代码构建的 ArmorPaint 和 Material Maker 1.8 试了同样的12个已发布项目。没有一个能打开。\n\n我们在 TextureCraft 网页版中没有测试 SPP 文件。Get 安装的是 TextureCraft 网页版（0.7.3）。\n\n我们用 TextureCraft 0.7.4 以命令行工具导入相机模型、烘焙它，用带遮罩和边缘磨损的方式加上皮革、金属和玻璃，再渲染它。这覆盖了16行中的四行：图层和遮罩、边缘磨损的材质、从模型烘焙贴图、逼真预览。其余12行来自其厂商的文档和源代码。我们还在 Mac 应用中打开了成品相机。我们在 Mac 上用 TextureCraft 0.7.3 试了 OBJ 变通办法。TextureCraft 0.7.3 的发布说明增加了 Mac 和 Linux 的数位笔压感支持，并禁用了一项在 Windows 启动崩溃报告中被怀疑的内存检查，那些报告涉及0.7.0到0.7.2版。一个用户报告称项目用四个大纹理块超过1 GB，那来自 TextureCraft 0.3。\n\nArmorPaint 在2026年达到了1.0。我们在 Linux 上从源代码构建了 ArmorPaint 1.1，试了它的图层、遮罩、烘焙、鞋子上由烘焙贴图得到的边缘磨损、导出和纹理瓦片。我们没有购买19美元那款应用。\n\n我们在 Linux 和 Mac 上检查了 Material Maker 1.8。在 Linux 上我们试了遮罩、填充平面布局中的一块，以及让图片弯曲贴合表面。在 Mac 上我们检查了烘焙、边缘磨损、工作室颜色设置和逼真预览。它的“加载”（Load）窗口和项目读取器只接受 .ptex 和 .mmpp 文件。每一行都说明我们试了什么，其余来自各应用的手册和源代码。\n\n我们算两次功能得分，先跳过未知项，再把未知项算作缺失。如果两次字母评级一致，我们采用较低的得分。如果字母不一致，或未知功能超过五分之一，我们不给评级。功能评级涵盖16个工具：完整支持计1分，部分支持计半分，每个工具权重相同。我们把直接在模型上绘画排除在功能表之外，因为我们在 Substance 3D Painter 里试不了它。我们在同一个65,536三角网格和4K任务上用 NVIDIA L4 GPU 对 TextureCraft 0.7.4 和 Material Maker 1.8（五轮）计时，还对按标签26.11无代码改动的 ArmorPaint 1.1 自行构建的 Linux 版本（在同类型第二台 Linux 机器上三轮，已在 Material Maker 上验证误差在0.7%以内）计时；Substance 3D Painter 需要 Adobe 登录，因此未参加这项 Linux 测试。相机是 Rajil Jose Macatangay 的 Camera 01，来自 Poly Haven。最后更新于2026年12月。"
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
@@ -469,8 +469,8 @@
       "t": "Adobe 的文档列出了笔刷大小和流量的压感控制。TextureCraft 的发行说明列出了 Mac 和 Linux 支持，但其指南仍将桌面浏览器列为不支持。ArmorPaint 和 Material Maker 可以用压感控制大小、不透明度和硬度。我们还没有试过数位笔。"
     },
     "cmp:substance-3d-painter:row:smart-materials.note": {
-      "h": "da57a78ffa42",
-      "t": "Adobe 的文档列出了 Metal Edge Wear 生成器。TextureCraft 使用边缘磨损遮罩，让相机镜头周围露出镍金属。Linux 版 ArmorPaint 通过把烘焙贴图用作遮罩，做出了明亮的边缘，这是一种变通方法。Mac 版 Material Maker 只有通过手动制作遮罩并在应用外连接，才能做出磨损边缘。"
+      "h": "2ea794a5ff1c",
+      "t": "Adobe 文档记载了一个 Metal Edge Wear 生成器。TextureCraft 的边缘磨损遮罩可以沿尖锐边缘露出金属。ArmorPaint 通过把烘焙贴图用作遮罩来获得亮边缘，这是一个变通办法。Material Maker 需要在应用之外手工制作并连接遮罩。"
     },
     "cmp:substance-3d-painter:row:udim-tiles.note": {
       "h": "123963d2ba69",
@@ -517,8 +517,8 @@
       "t": "**早期版本仍有不够成熟的地方。**一位用户觉得一些关键笔刷控件很难找到，另一位用户则遇到 Windows 启动崩溃；后续更新移除了一个疑似相关的内存检查。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "be6f7b96f4ea",
-      "t": "ArmorPaint **总体用时最短**：打开雕刻模型用了 1.7 秒，烘焙 4K 着色贴图用了 2.6 秒。导出三张 4K 游戏纹理时，TextureCraft 最快（2.1 秒；ArmorPaint 用时 2.6 秒，Material Maker 用时 6.4 秒）。烘焙方面，TextureCraft 用时 5.7 秒，Material Maker 用时 25 秒。\n\nArmorPaint 加入对比前，TextureCraft 的评级是 A，因为评分会将每款应用在每项任务中的用时与最快成绩进行比较。我们没有测试 Substance 3D Painter 的用时，因为它需要登录 Adobe 账号。"
+      "h": "dcc713ed1754",
+      "t": "**ArmorPaint 整体感觉最快**，尤其在打开精细模型和烘焙4K贴图时。TextureCraft 导出成品4K游戏纹理稍快，而 Material Maker 在烘焙上远远落后。\n\n这里没有对 Substance 3D Painter 计时，在更重的多瓦片项目上速度可能不同。"
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "c9c19e2ac5b5",
@@ -527,18 +527,6 @@
     "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
       "h": "bcda0781e9ec",
       "t": "我们没有为 Substance 3D Painter 计时。它需要登录 Adobe 账号，因此未纳入我们的 Linux 测试。"
-    },
-    "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
-      "h": "094fa801eac8",
-      "t": "我们使用公开源码自行构建 ArmorPaint，未修改代码，并在同类型的第二台机器上使用 Vulkan 和 NVIDIA L4 显卡原生运行 Linux，计时三轮（通过 Material Maker 核对，差异在 0.7% 以内）。打开用时包括启动应用；进行 GPU 烘焙时，我们先选择输出文件夹，再点击 Bake，并将 Radius 设为 0.36（3.6 个世界单位）。"
-    },
-    "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
-      "h": "984b7bd182b7",
-      "t": "我们在 Linux 上使用 Vulkan 和 NVIDIA L4 显卡原生运行 TextureCraft 并计时。打开用时包括启动应用；烘焙用时包括导出 8 位 4096 像素环境光遮蔽 PNG。"
-    },
-    "cmp:substance-3d-painter:trial.gn[Material Maker]": {
-      "h": "4364204ee8a3",
-      "t": "我们在 Linux 上使用 Vulkan 和 NVIDIA L4 显卡原生运行 Material Maker 并计时。它从连接了烘焙后 4K 环境光遮蔽贴图的材质编辑器中导出三张 4K Unreal 贴图，因为它的绘画项目导出分辨率固定为 128x128。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",

@@ -137,16 +137,16 @@
       "t": "Kein Importer gefunden"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "16232c2d3092",
-      "t": "**Planen Sie ein, vorhandene Folien neu aufzubauen.** Als wir eine PowerPoint-Datei in Agent-Native zogen, wurde eine Kopie heruntergeladen, ohne Folien hinzuzufügen. Im Code von Open Slide haben wir keinen Importer gefunden."
+      "h": "15a768b2b2fd",
+      "t": "**Open Slide kann eine PowerPoint-Präsentation nicht importieren.** Wenn man eine hineinzieht, wird nur eine Kopie heruntergeladen und keine Folien hinzugefügt. Planen Sie also, vorhandene Folien neu zu erstellen."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "Nur Text geprüft"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "235894947aba",
-      "t": "**Alle neun Textfelder blieben** auf drei Folien in PowerPoint für Mac bearbeitbar. Das sagt wenig über komplexe Layouts, Tabellen oder Animationen aus."
+      "h": "8ef181c2f643",
+      "t": "**Textfelder bleiben bearbeitbar, aber komplexe Folien sind ungetestet.** Neun Textfelder blieben in PowerPoint auf drei Folien bearbeitbar. Das sagt wenig über komplexe Layouts, Tabellen oder Animationen aus."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -217,8 +217,8 @@
       "t": "**Zum Ansehen können Sie eine Webseite oder ein PDF schicken.** Der Open-Slide-Leitfaden empfiehlt Chrome zum Erstellen des PDFs, da Safari das nicht kann."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "0a102bdf7339",
-      "t": "**Wenn die Präsentation in PowerPoint bearbeitet werden soll, prüfen Sie die Datei vor der Übergabe.** Unsere Textfolien ließen sich mit bearbeitbarem Text öffnen. Tabellen und Animationen haben wir jedoch nicht geprüft."
+      "h": "7a58d0232135",
+      "t": "**Prüfen Sie die Datei für die Bearbeitung in PowerPoint, bevor Sie sie übergeben.** Textfolien öffneten sich mit bearbeitbarem Text, aber Tabellen und Animationen wurden nicht geprüft."
     },
     "rev:openslide:story:share-the-deck.b[2].t[0]": {
       "h": "57ca394b6d31",

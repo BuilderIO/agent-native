@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "Cronometramos Helio e openDAW Studio no Linux sem placa de vídeo, usando o mesmo SoundFont. A maioria das nossas outras verificações do Helio foi em um Mac. Abrir o editor de notas conta na primeira tarefa do openDAW."
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "Cronometramos Helio e openDAW Studio no Linux sem placa de vídeo, usando o mesmo SoundFont. A maioria das nossas outras verificações do Helio foi em um Mac. Abrir o editor de notas conta na primeira tarefa do openDAW."
+      "h": "d2e332b477d8",
+      "t": "Abrir o editor de notas conta na primeira tarefa do openDAW."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Nosso teste de velocidade no Linux e as verificações de recursos no Mac usaram o Helio 3.18."
+      "h": "3ce9ad58af9c",
+      "t": "Cronometramos o Helio 3.18 no Linux sem placa de vídeo, usando o mesmo SoundFont do openDAW. A maioria das nossas outras verificações do Helio foi em um Mac."
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "Cronometramos o openDAW Studio no Chrome for Testing 159.0.8154.112."
+      "h": "544c7b22d1f5",
+      "t": "Cronometramos o openDAW Studio no Chrome for Testing 159.0.8154.112 no Linux sem placa de vídeo, usando o mesmo SoundFont do Helio."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",

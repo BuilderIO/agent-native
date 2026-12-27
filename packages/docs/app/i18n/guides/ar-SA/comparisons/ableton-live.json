@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "لم نقس أداء Ableton Live لأنه لا تتوفر لدينا نسخة مسجّل الدخول إليها."
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "قسنا Helio وopenDAW Studio على Linux دون بطاقة رسوميات، باستخدام SoundFont نفسه. وكانت معظم فحوص Helio الأخرى لدينا على جهاز Mac. ويُحتسب فتح محرر النوتات ضمن عمل openDAW الأول."
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "قسنا Helio وopenDAW Studio على Linux دون بطاقة رسوميات، باستخدام SoundFont نفسه. وكانت معظم فحوص Helio الأخرى لدينا على جهاز Mac. ويُحتسب فتح محرر النوتات ضمن عمل openDAW الأول."
+      "h": "d2e332b477d8",
+      "t": "يُحتسب فتح محرر النوتات في المهمة الأولى لـ openDAW."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "استخدمنا Helio 3.18 في اختبار السرعة على Linux وفحوص الميزات على Mac."
+      "h": "3ce9ad58af9c",
+      "t": "قسنا توقيت Helio 3.18 على Linux دون بطاقة رسوميات، باستخدام خط الصوت SoundFont نفسه الخاص بـ openDAW. وكانت معظم فحوص Helio الأخرى على Mac."
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "قِسنا أداء openDAW Studio في Chrome for Testing 159.0.8154.112."
+      "h": "544c7b22d1f5",
+      "t": "قسنا توقيت openDAW Studio في Chrome for Testing 159.0.8154.112 على Linux دون بطاقة رسوميات، باستخدام خط الصوت SoundFont نفسه الخاص بـ Helio."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",

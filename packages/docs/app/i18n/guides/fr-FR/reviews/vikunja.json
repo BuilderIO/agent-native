@@ -81,8 +81,8 @@
       "t": "**Les applications mobiles ne sont pas prêtes.** Android propose une version de test et l’application iPhone n’est pas encore sortie. Si votre liste de tâches est sur votre téléphone, gardez Todoist."
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "f44a6dfa3ea8",
-      "t": "**Vérifiez vos dates.** Vikunja ne permet pas de répéter une tâche selon une règle comme le premier mardi du mois. Un fichier CSV de deux lignes au format Todoist a été importé avec la règle « tous les vendredis », mais sans date, sans répétition et sans avertissement."
+      "h": "3a817a034034",
+      "t": "**Vérifiez vos dates.** Il ne peut pas répéter selon une règle comme le premier mardi du mois, et un import CSV peut supprimer des règles de récurrence comme « every Friday » sans date, sans répétition et sans avertissement."
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -101,8 +101,8 @@
       "t": "Puis-je transférer mes tâches Todoist vers Vikunja ?"
     },
     "rev:vikunja:compat.body": {
-      "h": "975f8964c393",
-      "t": "**Vous devez définir les colonnes vous-même : avec les options proposées par Vikunja, un fichier au format Todoist donnerait deux tâches urgentes sans titre ni date** (créé pour le test, et non enregistré depuis Todoist)."
+      "h": "f5d3e4cabe7d",
+      "t": "**Définissez vous-même les colonnes lors de l'import d'un CSV au style Todoist.** Le mappage par défaut de Vikunja peut transformer des lignes en tâches urgentes sans titre et sans dates, et nous n'avons pas testé un fichier exporté directement depuis Todoist."
     },
     "rev:vikunja:compat.evidence": {
       "h": "0f008dec05a6",
@@ -137,8 +137,8 @@
       "t": "Fonctionne après l’association des colonnes"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "cddb6aa7b40c",
-      "t": "Avec les colonnes du titre et de la date d’échéance configurées, et sans colonne de priorité, les deux noms et la date simple ont été importés. Une étiquette écrite sous la forme @Rooms est restée dans le titre de la tâche, et **une tâche avec une échéance « every Friday » a été importée sans date, sans répétition et sans avertissement**."
+      "h": "c277457fa38a",
+      "t": "Mappez vous-même les colonnes de titre et de date d'échéance (en laissant la priorité non mappée) pour que les noms et les dates simples s'importent proprement. Les étiquettes dans le titre restent comme du texte brut, et **les dates récurrentes comme « every Friday » peuvent arriver sans date, sans répétition et sans avertissement**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
@@ -405,8 +405,8 @@
       "t": "Non testé"
     },
     "rev:vikunja:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity ouvre et recharge un gros projet nettement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans l'un comme dans l'autre ; Todoist plafonne les projets à 300 tâches ouvertes, il n'apparaît donc pas dans ces chronométrages."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

@@ -137,16 +137,16 @@
       "t": "Aucun importateur trouvé"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "16232c2d3092",
-      "t": "**Prévoyez de recréer les diapositives existantes.** Faire glisser un fichier PowerPoint dans Agent-Native a téléchargé une copie sans ajouter de diapositives. Nous n’avons trouvé aucun outil d’importation dans le code d’Open Slide."
+      "h": "15a768b2b2fd",
+      "t": "**Open Slide ne peut pas importer un diaporama PowerPoint.** Le glisser-déposer d'un fichier ne fait que télécharger une copie sans ajouter de diapositives, alors prévoyez de reconstruire les diapositives existantes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "Seul le texte a été vérifié"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "235894947aba",
-      "t": "**Les neuf zones de texte sont restées modifiables** sur trois diapositives dans PowerPoint pour Mac. Cela ne nous apprend pas grand-chose sur les mises en page complexes, les tableaux ou les animations."
+      "h": "8ef181c2f643",
+      "t": "**Les zones de texte restent modifiables, mais les diapositives complexes n'ont pas été testées.** Neuf zones de texte sont restées modifiables sur trois diapositives dans PowerPoint. Cela nous en dit peu sur les mises en page complexes, les tableaux ou les animations."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -217,8 +217,8 @@
       "t": "**Pour la consultation, envoyez une page Web ou un PDF.** Le guide d’Open Slide recommande Chrome pour créer le PDF, car Safari ne le permet pas."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "0a102bdf7339",
-      "t": "**Pour permettre la modification dans PowerPoint, vérifiez le fichier avant de le transmettre.** Nos diapositives contenant du texte se sont ouvertes avec du texte modifiable, mais nous n’avons pas vérifié les tableaux ni les animations."
+      "h": "7a58d0232135",
+      "t": "**Pour modifier dans PowerPoint, vérifiez le fichier avant de le remettre.** Les diapositives de texte se sont ouvertes avec un texte modifiable, mais les tableaux et les animations n'ont pas été vérifiés."
     },
     "rev:openslide:story:share-the-deck.b[2].t[0]": {
       "h": "57ca394b6d31",

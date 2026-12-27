@@ -137,8 +137,8 @@
       "t": "Deux cases arrondies sélectionnées dans Excalidraw. Cliquer sur l'échantillon de trait bleu rend les deux contours bleus, puis cliquer sur noir les ramène."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
-      "h": "5c243b90f27d",
-      "t": "**Vous pouvez réorganiser un organigramme sans reconnecter les flèches.** Lorsque nous avons déplacé la case du milieu dans un organigramme, les deux flèches sont restées attachées."
+      "h": "f05d36298e70",
+      "t": "**Vous pouvez réorganiser un organigramme sans reconnecter les flèches.** Glissez une boîte vers un nouvel emplacement et ses flèches attachées suivront."
     },
     "alt:tldraw:app:excalidraw.rev.good[1]": {
       "h": "0dba0d971e21",
@@ -157,8 +157,8 @@
       "t": "**Les étiquettes proposent moins d’options de mise en forme.** tldraw permet d’utiliser du texte en gras, des listes et des liens dans une étiquette, tandis qu’Excalidraw ne permet pas de mettre un seul mot en gras."
     },
     "alt:tldraw:app:excalidraw.rev.bad[2]": {
-      "h": "81a02870916b",
-      "t": "**Continuez à modifier les tableaux existants dans tldraw.** Nous avons perdu les cases et les flèches lorsque nous avons collé les tableaux dans Excalidraw."
+      "h": "2973a36b12ab",
+      "t": "**Continuez de modifier les tableaux existants dans tldraw.** Coller un tableau tldraw dans Excalidraw fait disparaître les boîtes et les flèches, ne laissant que du texte brut."
     },
     "alt:tldraw:app:excalidraw.rev.q[0].text": {
       "h": "17507e468d6e",
@@ -349,16 +349,16 @@
       "t": "Formes perdues"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "6cd521271077",
-      "t": "Les 20 tableaux que nous avons copiés depuis tldraw **sont arrivés sous forme de texte brut uniquement**. Vous devrez redessiner les cases et les flèches dans Excalidraw."
+      "h": "7fde2178a9a5",
+      "t": "Coller un tableau tldraw **ne fait passer que du texte brut** (aucun de nos 20 tableaux collés n’a conservé ses formes). Vous devrez redessiner les boîtes et les flèches dans Excalidraw."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
       "t": "Impossible d’ouvrir les fichiers tldraw"
     },
     "alt:tldraw:compat.table.row[1].c[1]": {
-      "h": "dd38f26627b9",
-      "t": "Le menu Import d’AFFiNE **ne propose pas tldraw**, et l’import d’un fichier .tldr via l’option Markdown a échoué sans créer de document."
+      "h": "fa896e54f4c8",
+      "t": "Le menu Import d’AFFiNE **ne liste pas tldraw**, et importer un fichier .tldr ne crée aucun document."
     },
     "orig:tldraw:plans": {
       "h": "50dac0b4cb0e",
@@ -369,8 +369,8 @@
       "t": "Comparer les alternatives à tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw et Excalidraw ont toutes deux semblé rapides.** Aucune n'a pris plus d'un tiers de seconde pour une tâche. Restaurer 560 images supprimées a pris 0,31 seconde dans tldraw et 0,08 dans Excalidraw. Cet écart seul a relégué tldraw un cran derrière. AFFiNE a mis 3,5 secondes à restaurer les images, 7 secondes à les déplacer et 12,1 secondes à les regrouper."
+      "h": "e82f50511ed2",
+      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés**, terminant chaque tâche en un tiers de seconde ou moins, même si l’annulation plus rapide d’Excalidraw lui a donné une note d’avance. AFFiNE était sensiblement en retard sur le même tableau, prenant plusieurs secondes par retouche."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -593,8 +593,8 @@
       "t": "Médiane de trois séries · 26 décembre 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "919e9cc05505",
-      "t": "**tldraw et Excalidraw ont toutes deux semblé rapides.** Aucune n'a pris plus d'un tiers de seconde pour une tâche. Restaurer 560 images supprimées a pris 0,31 seconde dans tldraw et 0,08 dans Excalidraw. Cet écart seul a relégué tldraw un cran derrière. AFFiNE a mis 3,5 secondes à restaurer les images, 7 secondes à les déplacer et 12,1 secondes à les regrouper."
+      "h": "e82f50511ed2",
+      "t": "**tldraw et Excalidraw ont tous deux semblé instantanés**, terminant chaque tâche en un tiers de seconde ou moins, même si l’annulation plus rapide d’Excalidraw lui a donné une note d’avance. AFFiNE était sensiblement en retard sur le même tableau, prenant plusieurs secondes par retouche."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

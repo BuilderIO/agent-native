@@ -493,8 +493,8 @@
       "t": "**Möglicherweise ersetzt die App nicht Gmail auf Ihrem Smartphone.** Wir konnten eine Smartphone-App, E-Mails ohne Internetverbindung oder mehrere Konten in einer Liste nicht bestätigen."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "f6add060af12",
-      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Wir haben MailCraft und Thunderbird unter Linux gemessen, nur gegeneinander, mit 100.000 fiktiven Nachrichten in einem lokalen Ordner. Wir haben die Desktop-App von MailCraft gemessen, nicht die Webedition, die Get installiert. Die Suche von Thunderbird war sein Quick Filter. Wenn nur bis zum ersten Erscheinen der Ergebnisse gezählt würde, würde Thunderbird weiterhin ein D erhalten."
+      "h": "e9a55cb8c91f",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Gemessen unter Linux in einem lokalen Ordner mit 100,000 erfundenen Nachrichten; Outlook wurde nicht gemessen. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Thunderbirds Suche war sein Quick Filter. Thunderbird würde bis zu den ersten Ergebnissen weiterhin ein D erhalten."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

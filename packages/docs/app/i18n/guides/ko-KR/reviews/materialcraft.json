@@ -81,8 +81,8 @@
       "t": "Mac의 MaterialCraft에서 연결된 블록과 둥근 큐브 위에 표시된 유약 처리 녹색 타일"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker에서는 텍스처를 한 번에 조금씩 더 쉽게 조정할 수 있습니다.** Material Maker에서 Levels 조정은 1초도 걸리지 않았지만, MaterialCraft에서는 거의 9초 걸렸습니다.\n\nMaterial Maker에서는 프로젝트를 더 빨리 열고 텍스처도 더 빨리 내보냈습니다. 재질 하나를 측정했으며, Adobe 로그인이 필요해 Designer는 비교에 포함하지 못했습니다."
+      "h": "8efadeb4a751",
+      "t": "**Material Maker는 소재를 한 번에 하나씩 조정할 때 훨씬 더 경쾌하게 느껴집니다.** 거기서는 레벨을 조정하면 거의 즉시 업데이트되지만, MaterialCraft는 거의 9초 동안 멈출 수 있습니다.\n\nMaterial Maker는 프로젝트를 열고 완성한 텍스처를 내보내는 데도 더 빠릅니다. Substance 3D Designer는 여기 포함되지 않았고, 결과는 다른 그래프에서는 달라질 수 있습니다."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "예상되는 결과"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "12개 중 7개는 변경 사항 유지, 4개는 제대로 표시"
+      "h": "ee47f39c9b20",
+      "t": "12개 중 7개는 편집이 유지됐고, 4개는 제대로 보였습니다"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "12개 모두 MaterialCraft에서 열렸지만, **5개는 다시 가져오는 과정에서 수정 사항이 사라졌습니다**. 이 5개는 같은 블록으로 만든 금속이었습니다. 7개는 별도 수정 없이 Designer로 돌아왔고, AI 판독기 두 곳 모두 그중 4개가 제대로 보인다고 평가했습니다."
+      "h": "e6911fc0f6d9",
+      "t": "프로젝트 12개가 모두 열렸지만, **5개는 Designer로 돌아오는 과정에서 편집과 블록 연결을 잃었습니다**. 7개는 온전히 돌아왔고, 4개는 원래 모습과 일치했습니다."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft는 프로젝트에 저장된 글꼴을 사용하지만, 글꼴을 추가하는 명령은 없습니다. 글꼴이 없으면 보통 알림 없이 Liberation Mono로 대체됩니다."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "복사본으로 작업하세요. 12개 프로젝트 모두 MaterialCraft에서 열렸지만, 그중 7개만 별도 수정 없이 Designer에서 수정 사항을 유지했습니다. AI 판독기 두 곳 모두 그중 4개가 제대로 보인다고 평가했습니다."
+      "h": "4f118f5c28d6",
+      "t": "사본에서 작업하세요. 프로젝트 12개가 모두 열렸고, 7개는 편집이 온전히 유지된 채 Designer로 돌아왔으며, 4개는 원래 모습과 일치했습니다."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

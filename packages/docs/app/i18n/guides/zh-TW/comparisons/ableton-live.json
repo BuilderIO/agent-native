@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "我們沒有替 Ableton Live 計時，因為沒有已登入的版本可用。"
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "我們在 Linux 上沒有顯示卡、用同一個 SoundFont 計時了 Helio 和 openDAW Studio。我們其他大部分的 Helio 檢查都是在 Mac 上。開啟音符編輯器算在 openDAW 的第一項工作中。"
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "我們在 Linux 上沒有顯示卡、用同一個 SoundFont 計時了 Helio 和 openDAW Studio。我們其他大部分的 Helio 檢查都是在 Mac 上。開啟音符編輯器算在 openDAW 的第一項工作中。"
+      "h": "d2e332b477d8",
+      "t": "開啟音符編輯器計入 openDAW 的第一項工作。"
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Linux 速度測試和 Mac 功能檢查都使用 Helio 3.18。"
+      "h": "3ce9ad58af9c",
+      "t": "我們在沒有顯示卡的 Linux 上為 Helio 3.18 計時，使用與 openDAW 相同的 SoundFont。我們對 Helio 的其他大多數查核都是在 Mac 上進行的。"
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "我們在 Chrome for Testing 159.0.8154.112 中測試 openDAW Studio。"
+      "h": "544c7b22d1f5",
+      "t": "我們在沒有顯示卡的 Linux 上、Chrome for Testing 159.0.8154.112 中為 openDAW Studio 計時，使用與 Helio 相同的 SoundFont。"
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",

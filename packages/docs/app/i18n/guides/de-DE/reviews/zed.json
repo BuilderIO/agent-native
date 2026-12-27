@@ -89,8 +89,8 @@
       "t": "Zed mit geöffnetem Terminplanungsprojekt, dem Code aus round-robin.ts in der Mitte und den Projektdateien rechts"
     },
     "rev:zed:perf": {
-      "h": "32cbd392755e",
-      "t": "**VS Code war bei großen Dateien mit „Replace All“ zuerst fertig.** Zed brauchte beim Sortieren von mehr als einer Million Zeilen mehrere Sekunden weniger und lag auch bei gleichzeitigen Änderungen vorn. VS Code (OSS) in Agent-Native brauchte bei allen drei Aufgaben am längsten."
+      "h": "9a4eb835f530",
+      "t": "**Bei großen Dateien war VS Code am schnellsten, um Text überall zu ersetzen. Zed war am schnellsten beim Sortieren und beim Bearbeiten vieler Stellen gleichzeitig.** VS Code (OSS) in Agent-Native war bei allen drei Aufgaben am langsamsten."
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -117,8 +117,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "2d1f2baff257",
-      "t": "**Ihre Projektdateien bleiben in Zed nutzbar.** Die Änderungen stimmten fast genau mit den Originalen überein; eine Datei erhielt einen Zeilenumbruch am Ende."
+      "h": "271cf4dc5b7e",
+      "t": "**Ihre Projektdateien bleiben in Zed nutzbar.** Eine kleine Bearbeitung kommt sauber zurück, abgesehen von einer Datei, die einen abschließenden Zeilenumbruch erhielt."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",

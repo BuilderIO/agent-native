@@ -353,16 +353,16 @@
       "t": "适合将小型公司的邮件从 Microsoft 迁出"
     },
     "orig:outlook:perf.summary": {
-      "h": "37bb48823a12",
-      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序耗时半秒，而 Thunderbird 约为 2.6 秒。查找某位发件人的邮件耗时 0.3 秒，而 Thunderbird 约为 2.7 秒。\n\nThunderbird 在一秒多后显示了首批结果，但列表仍在变化。我们的计时会持续到列表停止变化。\n\n普通邮箱中的差距可能更小。我们没有测试 Outlook 的用时。"
+      "h": "14c460a61ef6",
+      "t": "**在装有100,000封邮件的文件夹中，MailCraft 的桌面应用处理三项任务都最快。** 在该应用中排序和查找邮件不到一秒，而在 Thunderbird 中要数秒。\n\nThunderbird 的列表在结果首次出现后仍可能继续变化一秒多。在普通邮箱中，差距可能更小。我们没有对 Outlook 计时。"
     },
     "orig:outlook:perf.scope": {
       "h": "6c442352092a",
       "t": "邮件列表停止变化前的中位用时，每项各测三轮 · 2026 年 12 月 26 日"
     },
     "orig:outlook:perf.method": {
-      "h": "6e45700557e9",
-      "t": "2026 年 12 月 26 日，我们在同一台 Linux 虚拟电脑（8 个处理器核心、Ubuntu 24.04、无实体屏幕）上运行了 MailCraft 0.19.0 和 Thunderbird 162.0。两款应用都使用了相同的 100,000 封虚构邮件，没有连接账户或邮件服务器。我们测试的是 MailCraft 桌面应用，而不是通过 Get 安装的网页版。每款应用轮流完成每项任务三次，并取中间值。每项任务允许用时 0.1 秒，且不扣分。"
+      "h": "da0690034455",
+      "t": "2026年12月26日，我们在同一台 Linux 虚拟电脑上运行 MailCraft 0.19.0 和 Thunderbird 162.0（8个处理器核心，Ubuntu 24.04，无物理显示器）。两者都装有相同的100,000封虚构邮件，没有账号也没有邮件服务器。我们对 MailCraft 的桌面应用计时，而不是浏览器版或 Mac 版。每款应用每项任务轮流做三次，取中间的那次耗时。每款应用每项任务有0.1秒不扣分。"
     },
     "orig:outlook:perf.limits": {
       "h": "05f6cf6861a4",
@@ -505,20 +505,20 @@
       "t": "邮件列表停止变化前的中位用时，每项各测三轮 · 2026 年 12 月 26 日"
     },
     "cmp:outlook:trial.summary": {
-      "h": "37bb48823a12",
-      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 桌面应用完成这三项任务都更快。**按发件人排序耗时半秒，而 Thunderbird 约为 2.6 秒。查找某位发件人的邮件耗时 0.3 秒，而 Thunderbird 约为 2.7 秒。\n\nThunderbird 在一秒多后显示了首批结果，但列表仍在变化。我们的计时会持续到列表停止变化。\n\n普通邮箱中的差距可能更小。我们没有测试 Outlook 的用时。"
+      "h": "14c460a61ef6",
+      "t": "**在装有100,000封邮件的文件夹中，MailCraft 的桌面应用处理三项任务都最快。** 在该应用中排序和查找邮件不到一秒，而在 Thunderbird 中要数秒。\n\nThunderbird 的列表在结果首次出现后仍可能继续变化一秒多。在普通邮箱中，差距可能更小。我们没有对 Outlook 计时。"
     },
     "cmp:outlook:trial.method": {
-      "h": "2e9e989acb0e",
-      "t": "2026 年 12 月 26 日，我们在同一台 Linux 虚拟电脑（8 个处理器核心、Ubuntu 24.04、无实体屏幕）上运行了 MailCraft 0.19.0 和 Thunderbird 162.0。两款应用都使用了相同的 100,000 封虚构邮件，没有连接账户或邮件服务器。我们测试的是 MailCraft 桌面应用，而不是通过 Get 安装的网页版。每款应用轮流完成每项任务三次，并取中间值。每项任务允许用时 0.1 秒，且不扣分。MailCraft 自行导入了邮件。对于 Thunderbird，我们将邮件文件放进一个空订阅源条目对应的本地文件夹。Thunderbird 的完整搜索不支持这类文件夹，因此我们使用了 Quick Filter，它会搜索当前打开的文件夹。每次计时从最后一次点击或粘贴开始，直到邮件列表停止变化。看到一次 Thunderbird 的用时后，我们增加了这条规则。只计算结果首次出现前的时间，字母等级也相同。我们根据间隔 0.05 秒拍摄的画面进行测量，因此 MailCraft 打开文件夹用时 0.05 秒，只表示它在下一张画面出现时已经准备就绪。我们没有在 Mac 或 Windows 上测试这两款应用，也没有连接实际账户或在下载邮件时进行测试。"
+      "h": "ff59d8ab70d2",
+      "t": "2026年12月26日，我们在同一台 Linux 虚拟电脑上运行 MailCraft 0.19.0 和 Thunderbird 162.0（8个处理器核心，Ubuntu 24.04，无物理显示器）。两者都装有相同的100,000封虚构邮件，没有账号也没有邮件服务器。我们对 MailCraft 的桌面应用计时，而不是浏览器版或 Mac 版。每款应用每项任务轮流做三次，取中间的那次耗时。每款应用每项任务有0.1秒不扣分。MailCraft 自己导入了这些邮件。对于 Thunderbird，我们把邮件文件放入一个空订阅源条目所属的本地文件夹。其全文搜索不覆盖这类文件夹，因此我们用了搜索当前打开文件夹的“快速筛选”（Quick Filter）。每次计时都从最后一次点击或粘贴开始，直到邮件列表停止变化为止。我们在看到一次 Thunderbird 的耗时后才增加了这条规则。只计算到结果首次出现时，评级不变。我们根据每隔0.05秒拍摄的画面测量，因此 MailCraft 打开文件夹的0.05秒只表示它到下一帧画面时已经就绪。我们没有在 Mac 或 Windows 上测试这两款应用，也没有在真实账号下或下载邮件时测试。"
     },
     "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "cac83bd421fe",
-      "t": "我们在 Linux 上只把 MailCraft 和 Thunderbird 彼此对比计时，用的是本地文件夹中 100,000 封虚构邮件。我们计时的是 MailCraft 的桌面应用，不是 Get 安装的网页版。Thunderbird 的搜索是它的 Quick Filter。如果只计到结果首次出现，Thunderbird 仍然会得到 D 级。"
+      "h": "d0ecb862b883",
+      "t": "在 Linux 上的本地文件夹中计时，其中有100,000封虚构邮件；Outlook 未计时。计时针对的是 MailCraft 的桌面应用，而不是浏览器版或 Mac 版。Thunderbird 的搜索用的是其“快速筛选”（Quick Filter）。即便只计算到首次结果，Thunderbird 的评级仍然是 D。"
     },
     "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "cac83bd421fe",
-      "t": "我们在 Linux 上只把 MailCraft 和 Thunderbird 彼此对比计时，用的是本地文件夹中 100,000 封虚构邮件。我们计时的是 MailCraft 的桌面应用，不是 Get 安装的网页版。Thunderbird 的搜索是它的 Quick Filter。如果只计到结果首次出现，Thunderbird 仍然会得到 D 级。"
+      "h": "d0ecb862b883",
+      "t": "在 Linux 上的本地文件夹中计时，其中有100,000封虚构邮件；Outlook 未计时。计时针对的是 MailCraft 的桌面应用，而不是浏览器版或 Mac 版。Thunderbird 的搜索用的是其“快速筛选”（Quick Filter）。即便只计算到首次结果，Thunderbird 的评级仍然是 D。"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",

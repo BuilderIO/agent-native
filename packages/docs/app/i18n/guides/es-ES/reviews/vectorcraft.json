@@ -101,16 +101,16 @@
       "t": "Colaboradores de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "5451df834ad6",
-      "t": "Illustrator y VectorCraft abrieron nuestro mapa detallado en unos 3.5 segundos, aproximadamente un segundo antes que SVG-Edit. En un logotipo sencillo, quizá notes menos diferencia.\n\n**Guardar un SVG fue rápido en las tres aplicaciones.** VectorCraft terminó primero y hasta la más lenta tardó menos de 2.5 segundos."
+      "h": "d16caa7e82ba",
+      "t": "**Illustrator y VectorCraft abrieron un mapa detallado aproximadamente al mismo ritmo**, con SVG-Edit un segundo por detrás aproximadamente. En un logotipo sencillo apenas notarás la diferencia.\n\n**Guardar como SVG se sintió rápido en los tres**, con VectorCraft un poco por delante."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "4b9fcecc5b6f",
       "t": "Illustrator es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la puntuación máxima."
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "59db946fb315",
-      "t": "Probamos Image Trace con 16 colores y Expand en una imagen de una mariposa de 2,000 píxeles de ancho con VectorCraft 0.25.3 para la web. En un SVG, movimos un punto con Direct Selection y la curva contigua se movió con él. En Separations Preview, pudimos ver solo la tinta cian en tonos de gris. No imprimimos el dibujo. La información sobre la compatibilidad con .ai procede de la documentación de quienes crean la aplicación. No hemos probado la malla de degradado ni varias mesas de trabajo en un mismo archivo."
+      "h": "662ae0ae1f37",
+      "t": "Probamos Image Trace con 16 colores y Expand en una imagen de mariposa de 2.000 píxeles de ancho en VectorCraft 0.25.3 para la web. En un SVG, movimos un punto con Direct Selection y la curva adyacente se movió con él. En Separations Preview, pudimos ver solo la tinta cian en tonos de gris. No imprimimos el dibujo. Nuestra información sobre el soporte de .ai procede de la documentación de los fabricantes, y leímos el código fuente del servidor MCP sin ejecutarlo. No hemos probado gradient mesh ni varias mesas de trabajo en un solo archivo."
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -165,12 +165,12 @@
       "t": "**Las capas y los efectos dinámicos pueden cambiar** al guardar como .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
-      "h": "1a2ddaaf5ce7",
-      "t": "11 de 20 superaron nuestra prueba"
+      "h": "ce9f1a9cf898",
+      "t": "11 de 20 aprobados"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "8f6fb113e737",
-      "t": "Compruebe si aparecen **cuadros rosas detrás del texto** y líneas finas sobre zonas sólidas en los mapas. Fueron los problemas más habituales en los ocho dibujos que fallaron. No pudimos evaluar uno de los 20."
+      "h": "c323d4dc3797",
+      "t": "Comprueba si hay **cuadros rosas detrás del texto** y líneas finas sobre zonas sólidas en mapas, los dos problemas más comunes."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
@@ -205,8 +205,8 @@
       "t": "¿El trazado de imágenes da un resultado suficientemente bueno?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "91c02a39009e",
-      "t": "**El trazado funciona mejor con ilustraciones estilizadas que para hacer una copia fiel.** El naranja de nuestra mariposa se volvió marrón y los detalles finos quedaron moteados.\n\nExpand te permite cambiar el color de las formas por separado, pero hacerlo lleva tiempo en una foto con muchos detalles. VectorCraft recomienda empezar con una imagen de no más de 1,500 píxeles de ancho."
+      "h": "2bd6de1c8f2e",
+      "t": "**El trazado funciona mejor con ilustraciones estilizadas que con una copia fiel.** Los colores pueden desplazarse y los detalles finos pueden verse moteados, como en esta mariposa, donde el naranja se volvió marrón.\n\nExpand te permite recolorear formas individuales, pero eso es lento en una foto cargada. VectorCraft recomienda empezar con una imagen de no más de 1.500 píxeles de ancho."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -217,8 +217,8 @@
       "t": "¿Puede un desarrollador automatizar un dibujo?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "3b65bf9bf555",
-      "t": "**Un asistente de IA puede dibujar e inspeccionar ilustraciones** mediante el servidor MCP de la aplicación de línea de comandos independiente de VectorCraft. Revisamos el código sin ejecutar el servidor."
+      "h": "a7056cef50f5",
+      "t": "**Un asistente de IA puede dibujar e inspeccionar ilustraciones** mediante el servidor MCP en la app de línea de comandos separada de VectorCraft. No hemos ejecutado el servidor nosotros mismos."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -393,8 +393,8 @@
       "t": "**VectorCraft incluye las funciones básicas de impresión en papel, pero pruebe la tipografía y los PDF antes de comprometerse con un trabajo.** Admite la exportación PDF/X, estilos de texto reutilizables y Separations Preview, donde vimos la tinta cian por separado sin imprimir."
     },
     "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
-      "h": "92b77b71e483",
-      "t": "Los usuarios comentan que faltan los controles deslizantes de fuentes variables, que al pegar texto con estilo de Illustrator se divide en líneas separadas y que los trazos quedan irregulares en los PDF exportados. En nuestra prueba de ida y vuelta con SVG, las fuentes que faltaban también generaron recuadros rosas detrás del texto."
+      "h": "a7c02290009b",
+      "t": "Los usuarios informan de controles deslizantes de fuentes variables ausentes, texto de Illustrator con estilo dividido en líneas separadas al pegar, y transiciones de trazo irregulares que pasan a los PDF exportados. Las fuentes ausentes en un SVG importado también pueden dejar cuadros rosas detrás del texto."
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
       "h": "43f542e7f991",
@@ -405,8 +405,8 @@
       "t": "servidor MCP"
     },
     "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
-      "h": "4e98c30f9400",
-      "t": " para dibujar e inspeccionar diseños. Revisamos ese código sin ejecutar el servidor."
+      "h": "d33fa3bfc242",
+      "t": " para dibujar e inspeccionar ilustraciones. No hemos ejecutado el servidor nosotros mismos."
     },
     "rev:vectorcraft:note:export-artwork": {
       "h": "b36c0211a3fc",

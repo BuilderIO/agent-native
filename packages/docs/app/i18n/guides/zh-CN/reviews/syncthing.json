@@ -105,8 +105,8 @@
       "t": "Earth from Above 文件夹的忽略规则，/Archive 和 *.tmp 分列两行"
     },
     "rev:syncthing:perf": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 将 400 个小文件同步到第二个文件夹用了约 12 秒，而 Nextcloud 用了 44 秒。添加一个 1 GiB 文件，Syncthing 用了约 16 秒，Nextcloud 用了 42 秒。\n\n只修改该文件中间的 8 MiB，耗时几乎和发送整个文件一样长。Syncthing 用了 16 秒，Nextcloud 用了 41 秒。"
+      "h": "b371377cac72",
+      "t": "Syncthing 将 400 个小文件复制到第二个文件夹的速度比 Nextcloud 快得多，一个 1 GiB 文件传输耗时也远不到对方的一半。在两个应用中，修改该文件的一小部分几乎和发送全部内容一样慢，所以小修改省不了多少时间。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -217,24 +217,24 @@
       "t": "编辑和删除操作都已同步"
     },
     "rev:syncthing:compat.table.row[1].c[1]": {
-      "h": "414322addf78",
-      "t": "在一台 Mac 上，对说明文字的两次编辑和删除一个 JPEG 都同步到了第二个副本。我们没有测试两台不同的电脑。"
+      "h": "0deb146c1810",
+      "t": "一处说明文字的修改和一张已删除的 JPEG 都传播到了另一份副本。未在多台计算机上测试。"
     },
     "rev:syncthing:compat.table.row[2].c[0]": {
       "h": "7bba6ab20633",
       "t": "没有同步到另一个副本"
     },
     "rev:syncthing:compat.table.row[2].c[1]": {
-      "h": "5e3739c164ff",
-      "t": "只接收文件夹可以接收更改，但不会把本地编辑内容发回去。**在同一台 Mac 上，一份新草稿添加到一台 Mac 后，11 秒后另一份副本中仍然没有。**"
+      "h": "f5772b500b39",
+      "t": "仅接收文件夹可以接收更改，而不回传本地修改。**十一秒后，一份新草稿在另一份副本中仍然缺失。**"
     },
     "rev:syncthing:compat.table.row[3].c[0]": {
       "h": "8f39e7d7882e",
       "t": "必须提前开启版本控制"
     },
     "rev:syncthing:compat.table.row[3].c[1]": {
-      "h": "7a55a8a0e794",
-      "t": "在接收设备上为每个文件夹开启版本控制。它无法保留自己删除的文件。\n\nSyncthing 列出了已删除 JPEG 的旧副本。**我们没有尝试恢复它。**"
+      "h": "8716b1f83940",
+      "t": "请在接收设备上为每个文件夹开启版本控制。它不会保存自己的删除。\n\nSyncthing 列出了那张已删除 JPEG 的较旧副本，但**我们没有尝试恢复它**。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
       "h": "4bb78a869825",

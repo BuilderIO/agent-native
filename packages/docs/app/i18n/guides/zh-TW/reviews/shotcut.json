@@ -73,8 +73,8 @@
       "t": "**您的 Premiere Pro 專案無法開啟。**我們也找不到匯入 Premiere 可編輯時間軸的方法。轉換前，請先完成在 Premiere 中已經開始的工作。"
     },
     "rev:shotcut:v.bad[1]": {
-      "h": "0b54754b98c7",
-      "t": "**結束程式前請先關閉專案。** 專案仍開啟時，我們每次結束 Shotcut 都會當機；雖然工作有儲存，但先關閉專案再結束就從未當機。其他人的回報不一，有人常遇到凍結，也有人使用穩定，所以請經常儲存。"
+      "h": "b05f193de06f",
+      "t": "**結束前請先關閉專案。** 我們每次在專案開啟時結束，Shotcut 都會當機，不過已儲存的作品完整無缺。其他人回報的問題從頻繁凍結到完全沒有問題都有，所以請勤加儲存。"
     },
     "rev:shotcut:v.bad[2]": {
       "h": "2b4b56e0d496",
@@ -101,8 +101,8 @@
       "t": "Premiere Pro 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目中獲得滿分。"
     },
     "rev:shotcut:method[1][0]": {
-      "h": "526d41ea926a",
-      "t": "我們在 Mac 上的 Shotcut 視窗中開啟了三個已完成的專案，並查看其選單、工具和濾鏡。我們沒有親手用它剪輯完整影片。我們在 Linux 上用 Shotcut 26.11.15 測試了七種檔案，並在 Windows 上再次測試 Final Cut Pro 7 XML。透過 Open File 開啟時，該檔案無法使用，因為 "
+      "h": "4ca5efd418ee",
+      "t": "我們在 Mac 上的 Shotcut 視窗中開啟了三個已完成的專案，並瀏覽其選單、工具和濾鏡。我們還沒有在其中手動剪輯過整部影片。我們在 Linux 上的 Shotcut 26.11.15 中試了三個公開的 Premiere 專案，以及其他四種格式各一個檔案，並在 Windows 上再次試了 Final Cut Pro 7 XML。Open File 會拒絕該檔案，因為"
     },
     "rev:shotcut:method[1][1]": {
       "h": "641fff4fb3e5",
@@ -197,16 +197,16 @@
       "t": "Linux 不支援"
     },
     "rev:shotcut:compat.table.row[0].c[1]": {
-      "h": "f7a47e772ed4",
-      "t": "Shotcut 無法匯入這些專案，而且我們試過的公開範例專案都無法開啟。"
+      "h": "e10366f1afff",
+      "t": "Shotcut 無法匯入它們。搬移之前，請先完成已開始的專案。"
     },
     "rev:shotcut:compat.table.row[1].c[0]": {
       "h": "e348a0880736",
       "t": "沒有一個能以可編輯專案的形式開啟"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "7d174ee91a41",
-      "t": "我們各試了一個，Shotcut 都無法將它們當成剪輯開啟。EDL 和 OpenTimelineIO 匯入功能正在規劃中。目前，**請預計只能帶入影片素材和完成的影片**。"
+      "h": "6775c13f553c",
+      "t": "你的剪輯無法帶過去。EDL 和 OpenTimelineIO 匯入功能正在規劃中。目前**請預期只能帶走影片素材和完成品影片**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
@@ -397,8 +397,8 @@
       "t": "，讓 Shotcut 分析片段，再將移動資料載入文字濾鏡。"
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "792f26dd7f7c",
-      "t": "只需要追蹤一次：相同的移動軌跡也能用來引導遮罩或您疊加的圖片。我們追蹤過一段片段，但還沒試過附加文字。"
+      "h": "f81f9152c5f2",
+      "t": "你只需要追蹤一次：同一段移動也能引導遮罩或你放在上層的圖片。我們還沒有嘗試附加文字。"
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",

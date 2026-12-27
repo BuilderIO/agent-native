@@ -97,12 +97,12 @@
       "t": "DesignCraft 中的範例雜誌封面。打開 Pages 面板會切換到跨兩頁的文章版面，再返回封面。"
     },
     "rev:designcraft:perf": {
-      "h": "4d4e7318c253",
-      "t": "**寄送校樣時，DesignCraft 最能節省時間。**我們大約 2.5 秒就能匯出整本書的新 PDF；InDesign 則接近 15 秒。\n\nDesignCraft 開啟 IDML 檔案也比較快。處理小幅修正時，差距就沒那麼明顯，兩款應用程式替換整本書中的一個詞都大約需要一秒。"
+      "h": "0629665e660a",
+      "t": "**寄出校樣時，DesignCraft 最省時間。** 匯出一本完整書籍的 PDF，感覺約比 InDesign 快六倍。\n\nDesignCraft 開啟一本長書也明顯更快，整本書的尋找與取代在兩款中都感覺很快。"
     },
     "rev:designcraft:method[0][0]": {
-      "h": "54203e1ae415",
-      "t": "網頁版使用的是 DesignCraft 0.22.0，也就是此處提供的版本。我們另外使用 0.23.0 命令列工具測試 .indd 匯入和 PDF/X。"
+      "h": "334dc1d7d2fa",
+      "t": "我們使用此處提供的網頁版 DesignCraft 0.22.0。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。"
     },
     "rev:designcraft:method[1][0]": {
       "h": "9a54990ef9e8",
@@ -117,8 +117,8 @@
       "t": "可以把 DesignCraft 的作品交回 InDesign 嗎？"
     },
     "rev:designcraft:compat.body": {
-      "h": "d5ac6b808d6c",
-      "t": "**您可以交付可編輯的副本，但無法儲存成 InDesign .indd 檔案。**DesignCraft 會匯出 IDML，InDesign 可以開啟這種格式。\n\n如果版面必須完全一致，請繼續在 InDesign 中編輯。即使色彩數值相同，仍有 3 個版面回來時顏色不同。"
+      "h": "298c21f2cac9",
+      "t": "**你可以寄出可編輯的副本，但無法儲存 InDesign 的 .indd 檔案。** DesignCraft 匯出 IDML，InDesign 可以開啟它。\n\n如果版面必須完全相符，請繼續在 InDesign 中編輯。即使顏色值相同，傳回來時顏色也可能偏掉。"
     },
     "rev:designcraft:compat.evidence": {
       "h": "c42683ae1a25",
@@ -145,8 +145,8 @@
       "t": "16 種中有 5 種通過"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "676290aa33c1",
-      "t": "顏色改變，文字換行位置不同，**有兩個版面遺失了首頁**。其中一個檔案每次開啟都會讓 InDesign 當機。"
+      "h": "85d422b015cb",
+      "t": "顏色偏掉了，斷行移位了，**兩個版面遺失了第一頁**，一個匯出的檔案在開啟時讓 InDesign 當機。"
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -181,12 +181,12 @@
       "t": "我可以重複使用舊的 InDesign 版面嗎？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "61832dc67b2e",
-      "t": "**請預期需要修補遺失的文字。**4 個 .indd 檔案都能透過 DesignCraft 的獨立匯入工具開啟，但每個檔案都遺失了部分文字。"
+      "h": "c557f8e3788c",
+      "t": "**請預期需要修復遺失的文字。** DesignCraft 的獨立匯入工具可以開啟 .indd 檔案，但我們嘗試的每一個都遺失了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "c44eb3e9ccb7",
-      "t": "缺少原始字型時，某張傳單有 24 處文字無法放入。即使字型和圖片都正確，一本 28 頁的小冊子仍有 3 個框架會截掉文字。"
+      "h": "bca7b9802a8e",
+      "t": "缺失的字型會造成文字大範圍溢位，即使安裝了原始字型和圖片，文字框仍可能截斷文字。"
     },
     "rev:designcraft:story:open-indd.b[2].t[0]": {
       "h": "fc7d9cac4066",

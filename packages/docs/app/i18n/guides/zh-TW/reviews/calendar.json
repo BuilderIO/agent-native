@@ -29,8 +29,8 @@
       "t": "連結 Google 帳戶後，這款應用程式就能存取您的行事曆。如果帳戶屬於雇主或學校，請先詢問對方，因為他們可能會封鎖外部應用程式，也可能對誰能查看您的會議有所規定。"
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "如果您每週都有重複會議，請繼續使用 Google Calendar。Agent-Native Calendar 拒絕了所有含有重複活動的範例檔案，並引導我們改用 Google Calendar。"
+      "h": "a066593aaf8e",
+      "t": "如果你的一週包含重複會議，請備好 Google Calendar。Agent-Native Calendar **會拒絕包含重複活動的行事曆檔案**，並改為引導你使用 Google Calendar。"
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendar 的一週行程畫面，底部列出三個建議的專注時段"
     },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "除了測試匯入六個行事曆檔案（四個含重複事件的檔案遭拒，兩個不含重複事件的檔案成功匯入）之外，我們對 Agent-Native Calendar 的介紹都來自其介紹頁、已發布的圖片和開源範本程式碼。我們尚未實際測試預約頁面、同步回 Google Calendar、外部行事曆來源或模組。"
+      "h": "0714a37aa031",
+      "t": "我們對 Agent-Native Calendar 的描述來自其上架資訊、公開圖片和開源範本程式碼，但測試部分除外：六個行事曆檔案（四個包含重複活動的遭到拒絕，兩個不含重複活動的被接受），以及透過匯入讀取器測試的 12 個不同 ICS 檔案（四個來自 Mozilla，八個來自 icalendar 函式庫；三個完全重複的檔案只計算一次；21 個活動保留了標題；儲存到帳戶未測試）。它的預約頁面、同步回寫、外部摘要和模組，我們尚未實際測試。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -349,16 +349,16 @@
       "t": "2 個範例檔案中有 2 個"
     },
     "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "我們測試的兩個單一活動範例檔案都成功匯入，沒有錯誤。"
+      "h": "901a18e0e520",
+      "t": "單一活動的 .ics 檔案可以順利匯入。"
     },
     "rev:calendar:compat.table.row[3].c[0]": {
       "h": "ec3692fd396c",
       "t": "4 個範例檔案中有 0 個"
     },
     "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "Agent-Native Calendar **拒絕了所有含重複事件的範例檔案**，並指引我們改用 Google Calendar 匯入。"
+      "h": "962b3f9e3e5d",
+      "t": "Agent-Native Calendar **會拒絕包含重複活動的檔案**，並改為引導你在 Google Calendar 中匯入。"
     },
     "rev:calendar:story:shortcuts-and-booking-links.heading": {
       "h": "f68ee15ec914",

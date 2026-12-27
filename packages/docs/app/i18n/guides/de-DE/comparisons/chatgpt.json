@@ -125,12 +125,12 @@
       "t": "Open WebUI ist eine Chat-App, die Sie selbst betreiben, mit einem Modell auf Ihrem Computer oder einem, dessen Betrieb Sie bei einem Anbieter bezahlen."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "78ea72120206",
-      "t": "Ein Chat in Open WebUI mit einer Frage zu Python und einer Antwort mit zwei Codeblöcken, und frühere Chats links aufgelistet"
+      "h": "12c057196ac9",
+      "t": "Ein Open WebUI-Chat in unserem Offline-Test mit einem Bild des James-Webb-Teleskops über der Eingabeaufforderung und darunter die Antwort des Modells mit seiner Galerie-Beschriftung"
     },
     "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "1f38afea4e96",
-      "t": "Eine von uns geschriebene Beispielantwort."
+      "h": "cb33b7966cd3",
+      "t": "Unser Test (Open WebUI 0.14.3, offline): Ein Teleskopbild über der Eingabeaufforderung angehängt, beantwortet mit einer Galerie-Beschriftung."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -249,12 +249,12 @@
       "t": "**Projekte halten Dateien zusammen.** Jan lässt Sie Dokumente einmal in ein Projekt hochladen, sodass jeder Chat darin nach denselben Dateien fragen kann."
     },
     "alt:chatgpt:app:jan.rev.bad[0]": {
-      "h": "a39a7a75110b",
-      "t": "**Websuche kann dem Startermodell den Platz ausgehen lassen.** Mit eingeschalteter Suche ging Jans eigenem Modell auf einem 16 GB Mac beide Male der Platz aus und es antwortete nie; mit ausgeschalteter Suche funktionierte dieselbe Frage."
+      "h": "ddbd94ddcb09",
+      "t": "**Die Websuche kann dem Starter-Modell den Raum ausgehen lassen.** Auf einem 16 GB Mac verhinderte das Einschalten der Websuche, dass das Starter-Modell von Jan überhaupt antwortete, schalten Sie die Suche also aus, wenn Antworten ausbleiben."
     },
     "alt:chatgpt:app:jan.rev.bad[1]": {
-      "h": "7af1bd7122c4",
-      "t": "**Das Startermodell bekommt Fakten falsch.** Ohne Suche enthielt ein Drei-Tage-Plan für Lissabon den Bahnhof São Bento, der in Porto liegt."
+      "h": "2c9fdba6da22",
+      "t": "**Das Starter-Modell liegt bei Fakten daneben.** Ohne Websuche platzierte es den Bahnhof São Bento von Porto in einer Reiseroute für Lissabon."
     },
     "alt:chatgpt:app:jan.rev.bad[2]": {
       "h": "74d38bdfd857",
@@ -437,8 +437,8 @@
       "t": "Um ChatGPT-Unterhaltungen in Gemini zu importieren, benötigen Sie ein privates Google-Konto und müssen mindestens 18 Jahre alt sein. **Der Import ist derzeit im EWR, in der Schweiz und im Vereinigten Königreich nicht verfügbar**. Fügen Sie Dateien bei neuen Chats separat hinzu."
     },
     "alt:chatgpt:cred[0].text": {
-      "h": "0efdc7dfa3d5",
-      "t": "Open-WebUI-Bild: eine von uns geschriebene Beispielantwort."
+      "h": "108b1ede46fb",
+      "t": "Bild zu Open WebUI: unser Offline-Test von Version 0.14.3; das angehängte Bild sind NASAs Cosmic Cliffs (NASA, ESA, CSA und STScI)."
     },
     "orig:chatgpt:plans": {
       "h": "91a4a5147187",

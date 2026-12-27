@@ -85,8 +85,8 @@
       "t": "Die erste Seite von Beethovens Großer Fuge für Streichquartett in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "036e81867409",
-      "t": "**MuseScore Studio hält mit Ihnen Schritt, während Sie bearbeiten.** Es öffnete eine Partitur mit 240 Takten in etwa einer Sekunde und änderte die Tonart des gesamten Stücks in etwa einem Drittel einer Sekunde.\n\nDas Diagramm zeigt es neben LilyPond, einem kostenlosen Programm, bei dem Sie die Musik als Text tippen. LilyPond berechnet jede Seite nach einer Änderung erneut, sodass die neue Tonart mehr als zehn Sekunden brauchte, um zu erscheinen.\n\nKürzere Stücke können schneller sein, aber wir haben keines getimt. Wir haben Sibelius nicht getimt."
+      "h": "4868c23f907c",
+      "t": "**MuseScore Studio hält mit Ihnen Schritt, während Sie bearbeiten.** Das Öffnen und Transponieren einer langen Partitur fühlt sich beide nahezu sofort an.\n\nIm Diagramm unten berechnet LilyPond (ein kostenloser textbasierter Notensatz) nach jeder Änderung jede Seite neu, was bei einer langen Partitur eine spürbare Pause verursacht. Kürzere Stücke können sich schneller anfühlen, obwohl wir kein solches gestoppt haben, und wir haben Sibelius nicht gestoppt."
     },
     "rev:musescore:method[0][0]": {
       "h": "cc9d49790e90",
@@ -157,8 +157,8 @@
       "t": "8 von 12 Partituren stimmten überein"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "6b54b925368a",
-      "t": "Bei einer Datei gingen ein paar Wörter verloren, und **drei ließen sich nur öffnen, wenn wir die Warnungen ignorierten**. Dabei wurden einige Notenlängen geändert. Vergleichen Sie Noten und Liedtext vor der Probe mit dem Original."
+      "h": "eb846cefbba9",
+      "t": "Einige importierte Partituren können Text verlieren oder erfordern, **Partiturwarnungen zu ignorieren**, was Notenlängen verändern kann. Vergleichen Sie Noten und Text vor der Probe mit dem Original."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -173,8 +173,8 @@
       "t": "Kann MuseScore Studio Partituren aus anderen Apps öffnen?"
     },
     "rev:musescore:story:opening-an-imported-score.body": {
-      "h": "72c50a676997",
-      "t": "**Ja, über MusicXML, aber prüfen Sie das Ergebnis sorgfältig.** Bögen und Dynamikangaben wurden in dem von uns importierten Beethoven-Quartett übernommen, doch das Wort „sempre“ landete direkt auf „pp“.\n\nDiese Partitur wurde mit einer älteren MuseScore-Version erstellt. Ein Sibelius-Export kann daher andere Probleme mit sich bringen.\n\nJeder Spieler erhält ein eigenes Stimmen-Dokument: Das dritte Bild zeigt die Violoncello-Stimme des importierten Beethoven-Quartetts, mit einem Tab für jeden der vier Spieler. **Prüfen Sie die Angaben in jeder Spielerstimme vor dem Drucken in Originalgröße.**"
+      "h": "6259554cc8f2",
+      "t": "**Ja, über MusicXML, aber korrigieren Sie das Ergebnis.** Im Beethoven-Quartett unten kamen Bindebögen und Dynamik mit, während „sempre“ auf „pp“ landete.\n\nDiese Partitur stammte aus einer früheren MuseScore-Version, sodass ein Sibelius-Export sich anders verhalten kann. Jeder Spieler erhält dennoch seine eigene verknüpfte Parts-Seite, wie im Cello-Part unten; **prüfen Sie Markierungen in jedem Part in voller Größe, bevor Sie drucken.**"
     },
     "rev:musescore:story:opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",

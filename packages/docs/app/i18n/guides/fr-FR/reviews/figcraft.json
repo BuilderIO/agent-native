@@ -117,8 +117,8 @@
       "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
     },
     "rev:figcraft:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft a été le plus rapide sur les trois tâches.** L'ouverture du design a pris 1,6 seconde dans FigCraft, 8,6 dans Agent-Native Design et 12,7 dans OpenPencil.\n\nLa copie de 70 objets a pris 0,6 seconde dans FigCraft, 4,5 dans OpenPencil et 21,8 dans Agent-Native Design, que nous réalisons. L'exportation d'un PNG a été plus serrée, entre 1,3 et 2 secondes.\n\nDesign avait déjà enregistré les 70 copies lorsqu'il a terminé de les dessiner. L'enregistrement manuel ensuite a pris 7,5 secondes supplémentaires dans FigCraft et 14,2 dans OpenPencil, y compris nos choix dans la fenêtre d'enregistrement."
+      "h": "1d3d3bcddf69",
+      "t": "**FigCraft semblait nettement plus rapide sur un grand design**, surtout à l'ouverture d'un fichier lourd ou à la duplication de dizaines d'objets à la fois. OpenPencil mettait plus longtemps à s'ouvrir, et Agent-Native Design (que nous créons) marquait la plus longue pause pendant la duplication.\n\n**Exporter un grand PNG semblait rapide dans les trois**, avec peu de différence entre eux. Agent-Native Design enregistre les changements au fur et à mesure du dessin, tandis que FigCraft et OpenPencil enregistrent quand vous le faites."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -205,16 +205,16 @@
       "t": "19 fichiers importés sur 21"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "174627493d7b",
-      "t": "Les six créations que nous avons pu comparer à l’ouverture semblaient toutes différentes. Nous n’avons pas pu évaluer les 13 autres importations, et **deux fichiers supplémentaires ont fait planter FigCraft à l’importation**."
+      "h": "72671867afa3",
+      "t": "**Les fichiers Figma complexes peuvent faire planter FigCraft à l'import** (deux sur 21 l'ont fait), et les imports que nous avons pu comparer semblaient tous différents à l'ouverture."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
-      "h": "896d8da2bd0d",
-      "t": "5 correspondances sur 19, à part notre modification"
+      "h": "f3c9df0c9897",
+      "t": "5 sur 19 correspondaient hormis la modification"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "Notre titre est resté modifiable et identique à l’original dans les 19 copies. L’export **ne comprend pas les commentaires, les notes pour les développeurs, les mesures ni les motifs de remplissage**."
+      "h": "5c94c20dc9fd",
+      "t": "Le texte modifié est resté intact et modifiable dans chaque copie, même si la plupart des mises en page ont glissé visuellement. L'export **omet les commentaires, les notes pour développeurs, les mesures et les remplissages par motifs**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -269,8 +269,8 @@
       "t": "Pouvez-vous modifier un bouton partout où il apparaît ?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "0f8eb3d5825d",
-      "t": "**Modifiez un bouton et ses copies liées se mettent à jour dans tout le fichier.** Nous avons changé la couleur du bouton principal, du blanc à l’orange, et les quatre cartes de produits ont repris cette nouvelle couleur."
+      "h": "656ca2019b4e",
+      "t": "**Modifiez un bouton et ses copies liées se mettent à jour dans tout le fichier.** Passer le bouton principal ci-dessous du blanc à l'orange met à jour les quatre cartes produit en une fois."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "661f6548211e",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Nous avons essayé cela sur une page créée dans FigCraft. Si vous importez une mise en page depuis Figma, vérifiez-la à chaque largeur que vous prévoyez d'utiliser."
+      "h": "90f0c2a7295d",
+      "t": "Nous n'avons pas testé le retour à la ligne sur une mise en page importée depuis Figma, alors vérifiez les pages importées à chaque largeur prévue."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

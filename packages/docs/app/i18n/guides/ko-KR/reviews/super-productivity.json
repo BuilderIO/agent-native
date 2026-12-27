@@ -437,8 +437,8 @@
       "t": "각 앱에서 작업에 우선순위를 지정할 수 있습니다. Todoist에는 네 단계가 있고, Super Productivity에는 높음, 보통, 낮음이 있습니다."
     },
     "rev:super-productivity:perf": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity는 프로젝트를 1.2초 만에 열었고, Vikunja는 2.8초가 걸렸습니다.** 다시 불러오기는 Super Productivity에서 약 2초, Vikunja에서 2.8초가 걸렸습니다. 프로젝트가 열린 뒤 여덟 번의 검색은 두 앱 모두 총 약 1.8초가 걸렸습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한하므로 포함할 수 없었습니다."
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity가 큰 프로젝트를 열고 다시 불러오는 속도가 Vikunja보다 눈에 띄게 더 빠릅니다.** 프로젝트가 열리면 검색은 양쪽 모두 동등하게 빠르게 느껴집니다. Todoist는 프로젝트를 열린 작업 300개로 제한하므로 이 시간 측정에는 포함되지 않았습니다."
     },
     "orig:todoist:perf.summary": {
       "h": "d2a9df8ac372",

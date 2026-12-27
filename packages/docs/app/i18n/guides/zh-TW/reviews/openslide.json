@@ -137,16 +137,16 @@
       "t": "找不到匯入工具"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "16232c2d3092",
-      "t": "**請預留時間重建現有投影片。** 將 PowerPoint 檔拖曳到 Agent-Native 後，只會下載一份副本，沒有新增任何投影片。我們在 Open Slide 的程式碼中沒有找到匯入功能。"
+      "h": "15a768b2b2fd",
+      "t": "**Open Slide 無法匯入 PowerPoint 簡報。** 將簡報拖進去只會下載一份副本，不會新增任何投影片，所以請預先規劃重建現有的投影片。"
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "僅檢查文字"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "235894947aba",
-      "t": "**在 Mac 版 PowerPoint 中，三張投影片上的九個文字方塊都能繼續編輯。** 這項結果無法說明複雜版面、表格或動畫的情況。"
+      "h": "8ef181c2f643",
+      "t": "**文字方塊仍可編輯，但複雜投影片尚未測試。** 在 PowerPoint 中，三張投影片上的九個文字方塊都仍可編輯。這對複雜版面、表格或動畫的了解有限。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
@@ -217,8 +217,8 @@
       "t": "**若要讓對方檢視，請傳送網頁或 PDF。**Open Slide 的指南建議使用 Chrome 製作 PDF，因為 Safari 無法製作。"
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "0a102bdf7339",
-      "t": "**如果要讓對方用 PowerPoint 編輯，交付前請先檢查檔案。**我們的文字投影片在 PowerPoint 中開啟後，文字仍可編輯，但我們沒有檢查表格或動畫。"
+      "h": "7a58d0232135",
+      "t": "**若要在 PowerPoint 中編輯，請先檢查檔案再交出。** 文字投影片開啟後文字仍可編輯，但表格和動畫沒有檢查。"
     },
     "rev:openslide:story:share-the-deck.b[2].t[0]": {
       "h": "57ca394b6d31",

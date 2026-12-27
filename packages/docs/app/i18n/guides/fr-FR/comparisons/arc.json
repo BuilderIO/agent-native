@@ -465,8 +465,8 @@
       "t": "du créateur d’Arc, pour importer les espaces et les mots de passe"
     },
     "orig:arc:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen a affiché une page de miniatures plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tâches, malgré leurs notes différentes."
+      "h": "a56643c261a0",
+      "t": "**Zen a dessiné une page de miniatures bien plus vite que Chrome ou Brave**, et a aussi terminé le long manuel et le gros tableau en premier. Chrome et Brave étaient proches sur les trois tâches."
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -645,20 +645,20 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen a affiché une page de miniatures plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tests, malgré leurs notes différentes."
+      "h": "a56643c261a0",
+      "t": "**Zen a dessiné une page de miniatures bien plus vite que Chrome ou Brave**, et a aussi terminé le long manuel et le gros tableau en premier. Chrome et Brave étaient proches sur les trois tâches."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
       "t": "23 décembre 2026 · Nous avons effectué ces tests sur un Mac mini avec une puce M4, 16 Go de mémoire et macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 et Zen 1.27.1b ont ouvert nos propres pages de test, enregistrées sur ce Mac, dans de nouveaux profils déconnectés. Chaque navigateur utilisait un onglet normal. La fenêtre de Zen était plus petite que les deux autres, mais la zone testée avait la même taille et était entièrement visible dans les trois. Juste avant et après chaque tâche, nous avons vérifié que rien ne masquait la zone de la fenêtre mesurée. Zen active automatiquement un mode développeur pour les pages enregistrées sur le Mac. Nous l’avons désactivé pour notre page de test. Une notification de macOS était probablement affichée pendant les tests. Elle se trouvait en dehors des fenêtres des trois navigateurs. Nous avons recommencé une série de tests parce qu’un programme de mise à jour était en cours d’exécution. Nous avons vérifié de la même manière si des programmes de mise à jour étaient en cours d’exécution dans les trois navigateurs. Pour Chrome et Brave, nous avons aussi vérifié si le journal du programme de mise à jour avait changé. Nous n’avons pas effectué cette deuxième vérification pour Zen. Nous avons chronométré ces navigateurs deux fois. Nous n’utilisons que le deuxième passage, car lors du premier, Zen a ouvert les pages dans de petites fenêtres et une info-bulle en masquait une partie."
     },
     "cmp:arc:trial.gn[Zen]": {
-      "h": "0ecaab76f49a",
-      "t": "Nous avons chronométré Chrome, Brave et Zen et les avons comparés entre eux. Arc ne faisait pas partie de ce test, donc les notes n’indiquent pas comment ils se comparent à Arc."
+      "h": "edd768a3ad5f",
+      "t": "Arc n’a pas été chronométré ici, donc ces notes ne disent pas comment ils se comparent à Arc."
     },
     "cmp:arc:trial.gn[Brave]": {
-      "h": "0ecaab76f49a",
-      "t": "Nous avons chronométré Chrome, Brave et Zen et les avons comparés entre eux. Arc ne faisait pas partie de ce test, donc les notes n’indiquent pas comment ils se comparent à Arc."
+      "h": "edd768a3ad5f",
+      "t": "Arc n’a pas été chronométré ici, donc ces notes ne disent pas comment ils se comparent à Arc."
     },
     "cmp:arc:qa[0][0]": {
       "h": "131ffde6f024",
@@ -677,8 +677,8 @@
       "t": "Mes espaces seront-ils vraiment transférés ?"
     },
     "cmp:arc:qa[1][1]": {
-      "h": "255d46eb11eb",
-      "t": "Zen indique pouvoir les importer depuis une copie d’Arc installée, avec les onglets épinglés, les dossiers et les onglets renommés. Nous n’avons pas pu essayer, car Arc avait déjà fermé. **Les onglets que vous n’aviez pas épinglés ne sont pas transférés** : récupérez-les dans la liste de liens. Les dossiers de plus de cinq niveaux sont aplatis, et les favoris deviennent des Essentials, la rangée de sites qui reste en haut dans Zen.\n\nL’outil d’importation pour Mac de Brave ne transfère pas les espaces Arc. Recréez donc chaque projet sous forme de groupe d’onglets à partir de la liste de liens d’Arc. Prévoyez un peu de temps. C’est une bonne occasion de laisser de vieux onglets de côté."
+      "h": "087f66457143",
+      "t": "Zen dit pouvoir les importer depuis une copie installée d’Arc, avec les onglets épinglés, les dossiers et les onglets renommés. Cet import n’a pas été essayé, car Arc était déjà fermé. **Les onglets que vous n’aviez pas épinglés restent derrière**, alors récupérez-les depuis la liste de liens. Les dossiers de plus de cinq niveaux de profondeur sont aplatis, et les Favorites deviennent Essentials, la rangée de sites de Zen qui restent en haut.\n\nL’importateur Mac de Brave ne fait pas passer les espaces Arc, alors reconstruisez chaque projet comme un groupe d’onglets depuis la liste de liens d’Arc. Prévoyez du temps. C’est un bon moment pour laisser partir de vieux onglets."
     },
     "cmp:arc:qa[1][2]": {
       "h": "61f1cb5a313e",

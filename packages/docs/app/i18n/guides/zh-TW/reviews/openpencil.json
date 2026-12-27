@@ -81,8 +81,8 @@
       "t": "**定稿前請在 Figma 檢查設計。**在 OpenPencil 中看起來不同的檔案，重新用 Figma 開啟後通常就恢復正常。"
     },
     "rev:openpencil:v.bad[2]": {
-      "h": "d64ee0e8e0ae",
-      "t": "**圖片可能消失或失去色彩。**我們在一個設計中看到兩個灰色方塊和一個消失的 Figma 標誌；另一個設計中，FigCraft 顯示穿著彩色上衣的五位自行車騎士，OpenPencil 卻顯示成黑色剪影。"
+      "h": "fc3eb113b37c",
+      "t": "**圖片可能會消失或失去色彩。** 匯入的圖片可能變成灰色方塊、遺失內嵌標誌，或被壓成黑色剪影。"
     },
     "rev:openpencil:v.bad[3]": {
       "h": "643f6375dcd1",
@@ -97,8 +97,8 @@
       "t": "OpenPencil 中自製的 Weekend ferry 卡片。選取橘色 Boarding 徽章並點擊「填滿」旁的加號，會新增一個覆蓋橘色的灰色填滿。點擊「編輯」選單中的「復原」即可恢復橘色。"
     },
     "rev:openpencil:perf": {
-      "h": "6799b1c35d63",
-      "t": "**FigCraft 在三項作業中都是最快的。** 在 FigCraft 中開啟設計花了 1.6 秒，Agent-Native Design 花了 8.6 秒，OpenPencil 花了 12.7 秒。\n\n複製 70 個物件在 FigCraft 中花了 0.6 秒，在 OpenPencil 中花了 4.5 秒，在我們製作的 Agent-Native Design 中花了 21.8 秒。匯出 PNG 的差距較小，介於 1.3 秒到 2 秒之間。\n\nDesign 在畫完副本時就已經儲存了全部 70 個副本。之後手動儲存還需要額外 7.5 秒（FigCraft）和 14.2 秒（OpenPencil），這裡包含我們在儲存視窗中的選擇。"
+      "h": "1d3d3bcddf69",
+      "t": "**處理大型設計時，FigCraft 明顯比較快**，尤其是在開啟大型檔案或一次複製數十個物件時。OpenPencil 開啟時間較長，而 Agent-Native Design（我們的產品）在複製時停頓最久。\n\n**三者匯出大型 PNG 都感覺很快**，彼此差距不大。Agent-Native Design 會在繪製時自動儲存變更，而 FigCraft 和 OpenPencil 則在你操作時才儲存。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -113,8 +113,8 @@
       "t": "Figma 開啟了全部 20 份副本，無需修復，且每個編輯過的標題都完整保留在原處，也能編輯。除了這項編輯之外，20 個檢視結果中有 19 個在 Figma 中與原稿相符。"
     },
     "rev:openpencil:method[3][0]": {
-      "h": "09f8fef44808",
-      "t": "我們能判斷的 11 個設計稿在 OpenPencil 中開啟後看起來都不一樣，因此這些檔案和逾時的檔案都算失敗。其餘九個無法檢查在 OpenPencil 中初次開啟時的樣貌，因此不列入評估。"
+      "h": "fc6524979a76",
+      "t": "我們能在 OpenPencil 中判斷開啟外觀的 11 份設計，外觀全部不同，所以這些和逾時都算失敗。例如，一份設計出現兩個灰色方塊和遺失的 Figma 標誌，另一份則把五名彩色騎自行車者變成了黑色剪影。其他九份已排除，因為我們無法檢查它們在 OpenPencil 中的最初外觀。"
     },
     "rev:openpencil:method[4][0]": {
       "h": "002e364471a3",
@@ -189,8 +189,8 @@
       "t": "20 份中有 19 份在 Figma 中相符"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "8f286b965fc4",
-      "t": "Figma 開啟了來自 Mac 應用程式的所有 20 個複本，且**除了我們的編輯外，有 19 個完全相符**。在 OpenPencil 中可判斷的 11 個開啟設計看起來都不同，另有一個設計在 Linux 應用程式中逾時。"
+      "h": "c2e47da98fd2",
+      "t": "Figma 順利重新開啟全部 20 份副本，而且**19 份除了編輯外都吻合**。檔案在 OpenPencil 本身內通常看起來不同，大型設計在 Linux 上可能逾時。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -213,12 +213,12 @@
       "t": "可以修改 Figma 檔案中的文字嗎？"
     },
     "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
-      "h": "c8f12ccc67ee",
-      "t": "**OpenPencil 很適合快速修改文案。**我們用 Figma 開啟副本時，仍能編輯每一個已變更的標題。"
+      "h": "f4ac1bb4b1d8",
+      "t": "**OpenPencil 適合快速修改文字。** 檔案回到 Figma 後，文字編輯仍可保持可編輯。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
-      "h": "4b6ad681cc43",
-      "t": "由於檔案在 OpenPencil 中可能看起來不同，請在 Figma 檢查最終版面。在這個 IT-Wallet 設計中，OpenPencil 標示出五個遺失或被替換的字型，足以改變換行位置。"
+      "h": "4d1493af8f17",
+      "t": "請在 Figma 中檢查最終版面，因為檔案在 OpenPencil 中可能看起來不同。字體遺失或被替代（下方畫面中有五處）可能會改變換行位置。"
     },
     "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
       "h": "8def77b8f98f",
@@ -281,8 +281,8 @@
       "t": "**Figma 會標示項目之間的間距，以及項目周圍的內距。**OpenPencil 兩者都使用圖示，剛開始使用時可能會比較慢上手。"
     },
     "rev:openpencil:story:spacing.b[1].t[0]": {
-      "h": "70d960d28e9b",
-      "t": "兩張圖片都顯示間距為零。我們尚未確認變更這些數值後，是否會產生相同的版面配置。"
+      "h": "3908ac710daf",
+      "t": "我們還沒有檢查更改間距值是否會在兩個應用程式中產生相同的版面。"
     },
     "rev:openpencil:story:spacing.b[2].img[0].alt": {
       "h": "8b1c8c6a051e",
@@ -313,12 +313,12 @@
       "t": "開發人員可以讀取哪些文字設定？"
     },
     "rev:openpencil:story:developer-handoff.b[0].t[0]": {
-      "h": "29587cba43a4",
-      "t": "**開發人員可以在任一應用程式中查看文字設定。**兩者都顯示相同的標題設定：40 像素、行高 48 像素，以及深灰色。"
+      "h": "30129f12b941",
+      "t": "**開發者可以在任一應用程式中檢查相同的字型大小、行高和顏色。**"
     },
     "rev:openpencil:story:developer-handoff.b[1].t[0]": {
-      "h": "0c86bb622012",
-      "t": "Figma 顯示 CSS，但這裡最後一行被截掉了。OpenPencil 顯示 Design JSX。"
+      "h": "5b26f922b7d1",
+      "t": "Figma 以 CSS 顯示這些值，而 OpenPencil 顯示 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "953be25eb75b",

@@ -65,16 +65,16 @@
       "t": "**在無法使用 After Effects 的情況下，您可以改用它。**它能在瀏覽器中開啟，也能在 Linux 上執行，不過有位 Linux 使用者表示，每次拖曳都得等候。另一位使用者則因為自己的 macOS 版本太舊，無法安裝最新版 After Effects，於是改用 EffectCraft。"
     },
     "rev:effectcraft:v.good[2]": {
-      "h": "3cda1709c38e",
-      "t": "**標題可以保留透明背景。**我們從命令列匯出的 ProRes 4444 標題，疊在另一段影片上時背景仍是透明的。"
+      "h": "76bb61878aec",
+      "t": "**標題可以保留透明背景。** 從命令列匯出的 ProRes 4444 能在其他片段上方保持透明，不過我們還沒有在 Get 安裝的版本中試過。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "8115433bcee0",
-      "t": "**MP4 匯出讓我們失望了。**在透過 Get 安裝的版本中，我們嘗試的每次 H.264 匯出皆失敗，無法產生影片。ProRes 可以正常運作，因此請據此規劃工作流程。"
+      "h": "099b87de96bd",
+      "t": "**MP4 匯出失敗。** 在 Get 安裝的版本中，我們每次嘗試匯出 H.264 都失敗；ProRes 可以運作，請依此規劃。"
     },
     "rev:effectcraft:v.bad[1]": {
-      "h": "82a1866f458b",
-      "t": "**你的 After Effects 專案無法完整轉移。**重新連結影片並儲存後，我們的專案在 After Effects 中有些圖層不見了，有些則顯示彩條。EffectCraft 也無法執行 After Effects 外掛程式或載入 .ffx 預設。"
+      "h": "a0649cde7dc2",
+      "t": "**你的 After Effects 作品無法乾淨地搬移過去。** 在我們的專案中，重新連結影片並儲存時，要不是遺失影片圖層，就是回到 After Effects 後留下色條，而且 After Effects 外掛和 .ffx 預設集無法運作。"
     },
     "rev:effectcraft:v.bad[2]": {
       "h": "cbbe80914aef",
@@ -189,8 +189,8 @@
       "t": "20 個中有 0 個保持不變"
     },
     "rev:effectcraft:compat.table.row[1].c[1]": {
-      "h": "5a9a8f499c03",
-      "t": "影片會持續缺失，直到您重新選取每個片段。我們重新選取並儲存後，**20 個專案中有 8 個遺失了影片圖層**。"
+      "h": "023d1263f8f5",
+      "t": "儲存前必須重新選取遺失的片段。**我們的 20 個專案中有八個在儲存時遺失了影片圖層。**"
     },
     "rev:effectcraft:compat.table.row[2].c[0]": {
       "h": "4313794497c3",
@@ -205,16 +205,16 @@
       "t": "20 個專案的影片都能顯示"
     },
     "rev:effectcraft:compat.table.row[3].c[1]": {
-      "h": "84f949af8c40",
-      "t": "只變更標題和一個關鍵影格後，After Effects 仍能顯示影片。請在 After Effects 能找到原始影片素材的電腦上開啟儲存的副本。"
+      "h": "ff207f7f90d0",
+      "t": "如果略過重新連結，小幅的標題或關鍵影格編輯可以保留影片完整無缺。請在 After Effects 能找到原始片段的電腦上開啟已儲存的副本。"
     },
     "rev:effectcraft:story:back-to-after-effects.heading": {
       "h": "e8a107d3c96a",
       "t": "可以把專案傳回 After Effects 嗎？"
     },
     "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
-      "h": "c52351862752",
-      "t": "**如果專案內含影片，便無法安全轉回。**在我們重新連結遺失的片段並儲存後，沒有任何一個測試專案能完整保留。部分專案遺失了視訊圖層，其餘在 After Effects 中原本應顯示影片的地方則變成了色條。"
+      "h": "430fc638e5a2",
+      "t": "**如果裡面有影片，搬回去並不安全。** 在我們的專案中，重新連接遺失的片段並儲存時，要不是遺失影片圖層，就是讓 After Effects 顯示色條。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
       "h": "ca3f97f08ded",
@@ -417,8 +417,8 @@
       "t": "EffectCraft 內建綠幕去背工具。"
     },
     "rev:effectcraft:note:mp4": {
-      "h": "464d1d5eba12",
-      "t": "EffectCraft 提供 H.264 MP4 匯出，但我們在透過 Get 安裝的版本中測試三次，全都失敗。"
+      "h": "0744239f19e8",
+      "t": "在 Get 安裝的版本中，我們每次嘗試匯出 H.264 MP4 都失敗。"
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -485,8 +485,8 @@
       "t": "在 EffectCraft 中將虛構的 Harbor Nights 標題圖層大小從 72px 放大至 92px。"
     },
     "rev:effectcraft:perf": {
-      "h": "14f9768ed222",
-      "t": "**在 EffectCraft 中算圖請做好久等的準備。**一段 12 秒的 1080p 影片花了約 91 秒，而 After Effects 不到 9 秒。\n\n預覽速度則較為接近。準備好 300 格以進行流暢播放花了約 13 秒（After Effects 為 9 秒），以全解析度顯示 8 格畫面花了約 3 秒（After Effects 為 1 秒）。\n\n我們是在 Chrome 中使用一個由移動矩形組成的專案來計時 EffectCraft 網頁版，因此包含影片、文字或特效的專案表現可能會有所不同。"
+      "h": "96d503c6ebb0",
+      "t": "**請預期 EffectCraft 的渲染慢得多。** 渲染大約需要 After Effects 的十倍時間，而建立和逐步瀏覽預覽的速度則較接近。\n\n這些計時使用的是純形狀動畫，所以包含影片、文字或效果的專案表現可能不同。"
     },
     "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
       "h": "183b8faec48e",

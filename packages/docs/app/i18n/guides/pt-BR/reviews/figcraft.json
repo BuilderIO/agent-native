@@ -117,8 +117,8 @@
       "t": "Um retângulo no FigCraft passa de cantos retos para cantos arredondados e volta a ter cantos retos conforme o raio dos cantos muda."
     },
     "rev:figcraft:perf": {
-      "h": "6799b1c35d63",
-      "t": "**O FigCraft foi o mais rápido nas três tarefas.** Abrir o design levou 1.6 segundos no FigCraft, 8.6 no Agent-Native Design e 12.7 no OpenPencil.\n\nCopiar 70 objetos levou 0.6 segundos no FigCraft, 4.5 no OpenPencil e 21.8 no Agent-Native Design, que nós fazemos. Exportar um PNG foi mais próximo, de 1.3 a 2 segundos.\n\nO Design já tinha salvado todas as 70 cópias quando terminou de desenhá-las. Salvar manualmente depois levou mais 7.5 segundos no FigCraft e 14.2 no OpenPencil, incluindo nossas escolhas na janela de salvar."
+      "h": "1d3d3bcddf69",
+      "t": "**O FigCraft pareceu visivelmente mais rápido em um design grande**, especialmente ao abrir um arquivo pesado ou duplicar dezenas de objetos de uma vez. O OpenPencil demorou mais para abrir, e o Agent-Native Design (que nós criamos) pausou por mais tempo ao duplicar.\n\n**Exportar um PNG grande pareceu rápido nos três**, com pouca diferença entre eles. O Agent-Native Design salva as mudanças enquanto você desenha, enquanto o FigCraft e o OpenPencil salvam quando você salva."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -205,16 +205,16 @@
       "t": "19 de 21 importados"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "174627493d7b",
-      "t": "Os seis designs que conseguimos comparar ao abrir eram diferentes. Não pudemos avaliar as outras 13 importações, e **mais dois arquivos fizeram o FigCraft travar durante a importação**."
+      "h": "72671867afa3",
+      "t": "**Arquivos complexos do Figma podem travar o FigCraft na importação** (dois de 21 travaram), e as importações que pudemos comparar ficaram todas diferentes ao abrir."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
-      "h": "896d8da2bd0d",
-      "t": "5 de 19 corresponderam, além da nossa edição"
+      "h": "f3c9df0c9897",
+      "t": "5 de 19 coincidiram, além da edição"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "Nosso título continuou editável e foi exibido exatamente como escrevemos em todas as 19 cópias. A exportação **não inclui comentários, notas para desenvolvedores, medidas nem preenchimentos com padrões**."
+      "h": "5c94c20dc9fd",
+      "t": "O texto editado permaneceu intacto e editável em todas as cópias, embora a maioria dos layouts tenha mudado visualmente. A exportação **omite comentários, notas do desenvolvedor, medidas e preenchimentos de padrão**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
       "h": "b8fc38ebd99f",
@@ -269,8 +269,8 @@
       "t": "Você pode atualizar um botão em todos os lugares onde ele aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "0f8eb3d5825d",
-      "t": "**Altere um botão e as cópias vinculadas a ele serão atualizadas em todo o arquivo.** Mudamos o botão principal de branco para laranja, e os quatro cards de produtos receberam a nova cor."
+      "h": "656ca2019b4e",
+      "t": "**Altere um botão e suas cópias vinculadas serão atualizadas em todo o arquivo.** Mudar o botão principal abaixo de branco para laranja atualiza os quatro cartões de produto de uma vez."
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "661f6548211e",
@@ -557,8 +557,8 @@
       "t": "FigCraft"
     },
     "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
-      "h": "e1ed71a82982",
-      "t": "Testamos isso em uma página criada no FigCraft. Se você estiver trazendo um layout do Figma, confira-o em cada largura que pretende usar."
+      "h": "90f0c2a7295d",
+      "t": "Não testamos a quebra de texto em um layout importado do Figma, então confira as páginas importadas em cada largura que você pretende usar."
     },
     "hl:figcraft[0].text": {
       "h": "1b2cfd173f24",

@@ -565,8 +565,8 @@
       "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft 和 LibreOffice Calc 在不到三秒内完成了工作簿排序。**Excel 将近用了十秒。\n\n更改费率或筛选列表时，Calc 也最先完成。保存工作簿和刷新数据透视表时，Excel 速度最快。"
+      "h": "db43eeb5f8e6",
+      "t": "**GridCraft 和 Calc 把大排序的等待从 Excel 里将近十秒砍到了三秒以内。** Calc 重算和筛选也是最快的。\n\nExcel 保存工作簿和刷新数据透视表最快。"
     },
     "orig:excel:perf.scope": {
       "h": "4f06e3783db3",
@@ -837,8 +837,8 @@
       "t": "一个大型工作簿上的五项日常任务"
     },
     "cmp:excel:trial.summary": {
-      "h": "6fdca6166752",
-      "t": "**GridCraft 和 LibreOffice Calc 在不到三秒内完成了工作簿排序。Excel 接近十秒。**\n\nExcel 的重新计算和筛选速度快于 GridCraft，不过两项任务都是 Calc 最快。Excel 保存工作簿和刷新数据透视表的速度最快。"
+      "h": "32d13500f6cb",
+      "t": "**大工作簿排序在 GridCraft 和 Calc 里比在 Excel 里快得多。** 重算和筛选方面，Calc 领先 Excel，Excel 胜过 GridCraft。\n\nExcel 保存工作簿和刷新数据透视表最快。"
     },
     "cmp:excel:trial.method": {
       "h": "c865a38e07a9",
@@ -857,8 +857,8 @@
       "t": "在 Linux 上打开、搜索和保存"
     },
     "cmp:excel:add[0].summary": {
-      "h": "22f5e2a50801",
-      "t": "**Calc 在 0.597 秒内找到了全部 120 个匹配项，而 GenOffice Sheets 用了 1.424 秒。** GenOffice 保存副本的速度更快，只用了 2.047 秒，Calc 则用了 2.423 秒。\n\n打开包含 120,000 行数据的工作簿并跳转到最后一个单元格，在 GenOffice 中耗时 1.623 秒，在 Calc 中耗时 1.573 秒。我们没有测试公式和 PivotTable，因为 12 月 22 日，GenOffice 没有重新计算 Excel 测试工作簿，也拒绝对其排序或刷新其中的 PivotTable。\n\n在 Linux 上，GenOffice Sheets 0.15.893 获评 B 级，Ubuntu 上较旧的 LibreOffice Calc 24.2.7 获评 A 级。这些评级仅适用于这三个任务中的对应版本，不能与表格中的 Mac 评级进行比较。"
+      "h": "ad6dfbdfac1f",
+      "t": "**在 Linux 上，Calc 找到每个匹配结果所用时间还不到 GenOffice Sheets 的一半。** GenOffice 保存副本略快一些，两款打开工作簿用时大约一样。\n\nLinux 等级只涵盖这三项任务，与 Mac 等级不可比。在 Excel 测试工作簿上，GenOffice 无法重算、排序或刷新数据透视表。"
     },
     "cmp:excel:add[0].method": {
       "h": "0cf24f9e2ade",
@@ -1015,6 +1015,10 @@
     "orig:excel:slides[1].alt": {
       "h": "2de4cbce5949",
       "t": "XLOOKUP 在 Excel 中找到了显示器支架的 95 美元价格。"
+    },
+    "cmp:excel:add[0].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893 得到了 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到了 A。我们排除了公式和数据透视表，因为 12月22日 GenOffice 没有重算那个 Excel 工作簿，还拒绝对它排序或刷新它的数据透视表。"
     }
   }
 }

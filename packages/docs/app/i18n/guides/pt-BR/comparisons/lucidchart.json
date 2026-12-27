@@ -397,8 +397,8 @@
       "t": "**Esquemas grandes ficam cheios.** Usuários dizem que é difícil navegar por muitas tabelas e que a barra lateral esquerda fica desorganizada."
     },
     "alt:lucidchart:app:drawdb.rev.bad[2]": {
-      "h": "be8d58e6c78e",
-      "t": "**Confira se faltam visualizações após a importação.** O drawDB importou as duas tabelas do nosso arquivo PostgreSQL, mas deixou de fora a visualização sem avisar. Um usuário de SQLite também relatou que visualizações estavam faltando."
+      "h": "2e58a4406f59",
+      "t": "**Confira se há views faltando após a importação.** O drawDB pode importar as tabelas e deixar a view de fora sem aviso. Um usuário de SQLite relatou o mesmo."
     },
     "alt:lucidchart:app:drawdb.rev.q[0].text": {
       "h": "e16782555c1c",
@@ -597,8 +597,8 @@
       "t": "Lê arquivos SQL"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "A **exportação de SQL do Lucidchart omite relacionamentos**, então mantenha o diagrama para reconectar as tabelas. Abrimos 5 dos 10 arquivos SQL de bancos de dados de exemplo publicados, escolhendo o tipo de banco correspondente a cada arquivo (apenas para abrir). Os outros cinco deram erro de sintaxe, geralmente em instruções além de CREATE TABLE. Não testamos nenhuma exportação de SQL feita pelo Lucidchart. Verifique também se há visualizações ausentes. Uma visualização de um arquivo PostgreSQL foi deixada de fora após a importação."
+      "h": "19f55dde8d98",
+      "t": "A **exportação SQL do Lucidchart omite relacionamentos**, então guarde o diagrama para religar as tabelas. Abrimos 5 de 10 arquivos SQL publicados de bancos de amostra aqui (apenas abertura). Os outros cinco pararam com um erro de sintaxe, frequentemente em instruções além de CREATE TABLE. Nenhuma exportação SQL feita pelo Lucidchart foi testada. Confira também se há views faltando. A view de um arquivo PostgreSQL foi deixada de fora após a importação."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",

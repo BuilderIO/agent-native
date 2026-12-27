@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中连接的模块，以及圆角立方体上的绿色釉面瓷砖"
     },
     "rev:materialcraft:perf": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker 更方便逐步微调纹理。**在 Material Maker 中调整 Levels 只花了不到一秒，而在 MaterialCraft 中将近九秒。\n\nMaterial Maker 打开项目和导出纹理也更快。我们只测了一种材质，没能把 Designer 纳入测试，因为它需要登录 Adobe 账号。"
+      "h": "8efadeb4a751",
+      "t": "**逐项调整材质时，Material Maker 的感觉灵敏得多。**在该应用中调整电平几乎立即更新，而 MaterialCraft 可能停顿近九秒。\n\nMaterial Maker 打开项目和导出成品纹理也更快。此处不包含 Substance 3D Designer，其他图的结果可能不同。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -177,12 +177,12 @@
       "t": "预期情况"
     },
     "rev:materialcraft:compat.table.row[0].c[0]": {
-      "h": "a645794e7947",
-      "t": "12 个项目中有 7 个保留了我们的更改，4 个显示正常"
+      "h": "ee47f39c9b20",
+      "t": "12 份中 7 份保留了修改，4 份外观正确"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "12 个项目都能在 MaterialCraft 中打开，但**其中五个在返回时丢失了我们的编辑内容**。这五个都是用相同模块构建的金属材质。七个项目无需修复即可返回 Designer，两个 AI 评审者都认为其中四个看起来没问题。"
+      "h": "e6911fc0f6d9",
+      "t": "全部 12 个项目都能打开，但**其中五个在返回 Designer 的途中丢失了修改和图块连接。**七个完整返回，四个与原貌一致。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -333,8 +333,8 @@
       "t": "MaterialCraft 使用随项目保存的字体，但没有添加字体的命令。如果找不到字体，通常会自动替换为 Liberation Mono，且不发出提示。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "请使用副本进行操作。12 个项目都能在 MaterialCraft 中打开，但只有七个无需修复即可在 Designer 中保留我们的编辑内容。两个 AI 评审者都认为其中四个看起来没问题。"
+      "h": "4f118f5c28d6",
+      "t": "请在副本上工作。全部 12 个项目都能打开，7 个带着完好的修改返回 Designer，4 个与原貌一致。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",

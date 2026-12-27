@@ -341,8 +341,8 @@
       "t": "适用于需要双栏视图的付费 Mac 文件管理器"
     },
     "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您经常压缩包含普通文件的大型文件夹，RustyFiles 显然更合适：它大约需要 3 秒，而 Finder 和 muCommander 都超过了 20 秒。**如果 ZIP 必须保留关联文件或程序的可用性，请使用其他工具。**Finder 解压速度最快，复制速度也只比 RustyFiles 慢几秒。muCommander 复制文件夹约用了 24 秒，而 Finder 用了 13 秒。它的解压时间约为 Finder 的两倍。我们用包含 86,602 个文件的文件夹进行了测试，因此您在处理类似文件夹时会感受到这种差异。"
+      "h": "bc52b0469833",
+      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 如果 ZIP 需要保持链接文件或程序可用，请换个工具。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的感觉会接近得多。"
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -493,8 +493,8 @@
       "t": "GitHub，2026 年，Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您经常把包含普通文件的大型文件夹压缩成 ZIP，RustyFiles 显然更合适：它大约用 3 秒，而 Finder 和 muCommander 都超过 20 秒。**如果 ZIP 中的链接文件或程序必须保持可用，请使用其他工具。**Finder 解压最快，复制速度只比 RustyFiles 慢几秒。muCommander 复制文件夹约用了 24 秒，而 Finder 用了 13 秒。它的解压时间约为 Finder 的两倍。我们的测试文件夹有 86,602 个文件，因此处理这类文件夹时，您会明显感受到差异。"
+      "h": "bc52b0469833",
+      "t": "**压缩大文件夹是 RustyFiles 拉开差距的地方，Finder 解压最快。** 如果 ZIP 需要保持链接文件或程序可用，请换个工具。muCommander 在复制和解压上更慢。这些计时针对一个非常大的文件夹，较小的感觉会接近得多。"
     },
     "cmp:finder:trial.method": {
       "h": "9badfbbaf347",

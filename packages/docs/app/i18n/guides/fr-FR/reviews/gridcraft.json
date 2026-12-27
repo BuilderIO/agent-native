@@ -101,12 +101,12 @@
       "t": "XLOOKUP trouve le prix de $95 d’un support de moniteur dans GridCraft pour Mac."
     },
     "rev:gridcraft:perf": {
-      "h": "3b7812ace01b",
-      "t": "**GridCraft a trié un grand classeur en moins de trois secondes, tandis qu’Excel a mis près de dix secondes.** Excel nous a fait moins attendre quand nous avons modifié un taux, filtré une liste, actualisé un tableau croisé dynamique ou enregistré le fichier."
+      "h": "f64aeca9bfe2",
+      "t": "**GridCraft a été plus rapide pour les tris importants.** Excel a été plus rapide pour recalculer après un changement de taux, filtrer la liste, actualiser un PivotTable et enregistrer le classeur."
     },
     "rev:gridcraft:method[0][0]": {
-      "h": "576c42297c54",
-      "t": "Nous avons modifié et enregistré 20 classeurs dans l’éditeur web de GridCraft. Les 20 ont tous conservé notre modification, 11 semblaient corrects au retour dans Excel et six semblaient corrects dans les deux applications. Dans un contrôle séparé sur un Mac, nous avons groupé manuellement 180 ventes par mois. Le PivotTable a égalé le total d’Excel de $147,567. Rouvert dans Excel, il a conservé les chiffres mais perdu les signes dollar."
+      "h": "3731d9f9c021",
+      "t": "Nous avons modifié et enregistré 20 classeurs dans l'éditeur web de GridCraft. Les 20 ont conservé notre modification, 11 semblaient corrects une fois rouverts dans Excel et six semblaient corrects dans les deux applications. Dans une vérification distincte sur un Mac, nous avons regroupé manuellement 180 ventes par mois après que GridCraft a d'abord additionné les dates comme des montants. Le PivotTable correspondait au total d'Excel de $147,567. Rouvert dans Excel, il a conservé les chiffres mais perdu les signes dollar."
     },
     "rev:gridcraft:method[1][0]": {
       "h": "e88c776dff37",
@@ -173,16 +173,16 @@
       "t": "6 sur 20 intacts"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "9eaca521e9fd",
-      "t": "Les 20 classeurs ont tous conservé notre modification. Onze semblaient corrects au retour dans Excel, mais **seuls six semblaient corrects dans les deux applications**."
+      "h": "4e3706b5f00a",
+      "t": "**Une modification peut survivre même si la mise en page change.** Les 20 ont conservé la modification, mais seuls 11 semblaient corrects dans Excel et six dans les deux applications."
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "Dépend du format de fichier"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "42ad092ad188",
-      "t": "Enregistrer notre calculateur en .xlsx **a supprimé ses macros**. Gardez le fichier .xlsm d’origine même si vous ne changez qu’une cellule."
+      "h": "22bb658a1958",
+      "t": "**Conservez le fichier .xlsm d'origine.** Enregistrer au format .xlsx peut supprimer ses macros même si vous ne modifiez qu'une cellule."
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
@@ -269,16 +269,16 @@
       "t": "."
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e65810c61d82",
-      "t": "L’enregistrement de notre calculatrice ici a créé une copie "
+      "h": "22a3e6435026",
+      "t": "Conservez le fichier .xlsm d'origine. Enregistrer notre calculateur au format "
     },
     "rev:gridcraft:story:macros.b[1].t[1]": {
       "h": "5103585525ce",
       "t": ".xlsx"
     },
     "rev:gridcraft:story:macros.b[1].t[2]": {
-      "h": "14cc392c2309",
-      "t": " sans ses macros. Conservez le fichier .xlsm d’origine."
+      "h": "e140c191f6e6",
+      "t": " a supprimé ses macros."
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
       "h": "204ecb577b2a",
@@ -289,12 +289,12 @@
       "t": "GridCraft peut-il créer des tableaux croisés dynamiques ?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "34e5bf809a73",
-      "t": "**Oui, mais vous devrez peut-être grouper les dates à la main.** Nos totaux de ventes mensuels ont égalé ceux d’Excel une fois cela fait."
+      "h": "62e36c6c0280",
+      "t": "**Oui, mais vérifiez comment GridCraft regroupe les dates.** Il peut les additionner comme des montants au lieu de regrouper les ventes par mois."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "aef5c858f6b4",
-      "t": "Excel a automatiquement regroupé les ventes par mois. GridCraft a d’abord ajouté les dates comme s’il s’agissait de montants."
+      "h": "6275b74c7a81",
+      "t": "Excel a regroupé les dates automatiquement. Les regrouper par mois dans GridCraft nous a donné les mêmes totaux sur Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
@@ -341,8 +341,8 @@
       "t": ". Vous ne pouvez pas ajouter de segments ni d’éléments calculés à un tableau croisé dynamique, ni le filtrer par valeur."
     },
     "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "79990ee170ae",
-      "t": "**Vérifiez les totaux et la mise en forme au retour dans Excel.** Les totaux étaient corrects, mais les signes dollar avaient disparu."
+      "h": "9c6a487b89a1",
+      "t": "**Vérifiez la mise en forme monétaire de retour dans Excel.** Notre PivotTable a conservé les totaux mais perdu les signes dollar."
     },
     "rev:gridcraft:story:pivottables.b[7].t[0]": {
       "h": "c5388903b2b6",
@@ -405,24 +405,24 @@
       "t": "."
     },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "9f227da0a974",
-      "t": "La taille du fichier ne suffit pas à savoir s’il s’ouvrira. Une personne a ouvert une feuille contenant "
+      "h": "1f4469c1dbf9",
+      "t": "**Une seule grande feuille peut empêcher tout le classeur de s'ouvrir.** Une personne a ouvert une feuille avec "
     },
     "rev:gridcraft:story:big-files.b[1].t[1]": {
       "h": "be7fa91a1e40",
       "t": "8.4 millions de cellules remplies"
     },
     "rev:gridcraft:story:big-files.b[1].t[2]": {
-      "h": "3333acb86904",
-      "t": ", tandis qu’un classeur de 74 MB a atteint la "
+      "h": "0d1319a64baa",
+      "t": ", mais un autre classeur s'est heurté à la "
     },
     "rev:gridcraft:story:big-files.b[1].t[3]": {
       "h": "40caef2f118c",
       "t": "limite de taille"
     },
     "rev:gridcraft:story:big-files.b[1].t[4]": {
-      "h": "7d77f961fea8",
-      "t": " parce qu’une feuille dépassait 512 MB une fois décompressée."
+      "h": "a115bace35d5",
+      "t": " lorsqu'une seule feuille a dépassé 512 MB."
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",

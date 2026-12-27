@@ -453,12 +453,12 @@
       "t": "目前无法测试"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.s": {
-      "h": "47af779912ed",
-      "t": "OpenClaw 只能通过正在运行的网关从另一套 OpenClaw 配置中导入过往会话，因此本轮无法测试将食谱聊天记录迁入其中。"
+      "h": "eb69c6b95a4d",
+      "t": "OpenClaw 2026.12.21 在三轮运行里每轮都读到了10个本地技能文件中的10个的名称、说明和指令。这些文件是我们自己写的，因此没有评级。我们没有运行这些技能，也没有从 Manus 转移聊天记录。"
     },
     "gr:reviews/openclaw:OpenClaw:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:reviews/openclaw:OpenClaw:Performance.s": {
       "h": "0c259b1045f5",

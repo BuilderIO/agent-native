@@ -25,8 +25,8 @@
       "t": "**Mit zwei Ansichten behalten Sie beide Ordner im Blick**, während Sie Dateien sortieren. In Tabs können Sie auch weitere Ordner geöffnet lassen."
     },
     "rev:rustyfiles:result": {
-      "h": "c5ee8dac97b5",
-      "t": "Die Farbmarkierungen des Finders wurden in der Seitenleiste von RustyFiles angezeigt."
+      "h": "e15e38baa860",
+      "t": "Die Farbetiketten des Finders werden in RustyFiles angezeigt."
     },
     "rev:rustyfiles:snag": {
       "h": "40b76d40ebbb",
@@ -129,8 +129,8 @@
       "t": "RustyFiles: anzeigen, was den meisten Speicherplatz belegt"
     },
     "rev:rustyfiles:perf": {
-      "h": "a4a82cac0ab3",
-      "t": "Wenn Sie häufig große Ordner mit gewöhnlichen Dateien zippen, ist RustyFiles klar die beste Wahl: etwa 3 Sekunden, während Finder und muCommander mehr als 20 brauchten. **Verwenden Sie ein anderes Tool, wenn im ZIP verknüpfte Dateien erhalten bleiben oder Programme weiterhin funktionieren müssen.** Finder entpackt am schnellsten und liegt beim Kopieren nur wenige Sekunden hinter RustyFiles. muCommander brauchte etwa 24 Sekunden, um den Ordner zu kopieren, Finder dagegen 13. Beim Entpacken dauerte es etwa doppelt so lange. Wir haben mit einem Ordner aus 86,602 Dateien getestet. Bei einer solchen Menge fällt der Unterschied auf."
+      "h": "bc52b0469833",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und der Finder ist beim Entpacken am schnellsten.** Verwenden Sie ein anderes Werkzeug, wenn das ZIP verknüpfte Dateien oder funktionierende Programme bewahren muss. muCommander ist beim Kopieren und Entpacken langsamer. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich daher näher anfühlen."
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
@@ -237,8 +237,8 @@
       "t": "Verknüpfte Dateien fehlen"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "5f67b03c18ce",
-      "t": "RustyFiles ließ eine verknüpfte Datei ohne Warnung aus. Ein Programm im selben ZIP lief nach dem Entpacken nicht.\n\nDie von Agent-Native installierte Version enthält denselben Code, der Verknüpfungen auslässt."
+      "h": "b9177fb0f2b4",
+      "t": "RustyFiles ließ eine verknüpfte Datei ohne Warnung aus, und ein Programm in derselben ZIP-Datei lief nach dem Entpacken nicht.\n\nDie Version, die Agent-Native installiert, macht dasselbe."
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -289,8 +289,8 @@
       "t": "**Ja, so können Sie einen großen Download prüfen, bevor Sie ihn entpacken.** Doppelklicken Sie auf eine ZIP-Datei und durchsuchen Sie sie wie einen Ordner. Sie können auch einzelne Dateien herauskopieren."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "cdccebc9f35a",
-      "t": "**Verwenden Sie ein anderes Tool, um eine App oder ein Codeprojekt zu verpacken.** In einem ZIP, das wir mit RustyFiles erstellt haben, fehlte ohne Warnung eine verknüpfte Datei. Ein Programm im Archiv lief nach dem Entpacken nicht."
+      "h": "ff6bf156581a",
+      "t": "**Verwenden Sie ein anderes Werkzeug, um eine App oder ein Codeprojekt zu packen.** Eine in RustyFiles erstellte ZIP-Datei kann eine verknüpfte Datei ohne Warnung auslassen. Ein Programm im Archiv lief nach dem Entpacken nicht."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
       "h": "04ed03f7103f",

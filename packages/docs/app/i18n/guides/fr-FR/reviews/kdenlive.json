@@ -25,8 +25,8 @@
       "t": "**Comme Premiere Pro, Kdenlive propose des espaces de travail distincts selon les tâches.** Dans un même projet, vous pouvez passer du tri des séquences au montage, au mixage audio et à l’étalonnage des couleurs."
     },
     "rev:kdenlive:result": {
-      "h": "ce44f8993e47",
-      "t": "**Les outils que vous utilisez toute la journée sont là :** raccords ripple et slip, fondus enchaînés, mouvements animés et séquences que vous pouvez imbriquer dans d'autres séquences.\n\nPour couper entre les caméras, vous cliquez sur une image ou appuyez sur un chiffre pendant la lecture. Nous ne l'avons pas encore testé nous-mêmes.\n\nSe déplacer dans un long montage demande de la patience. Dans un projet de dix minutes sur notre Mac, chaque saut prenait plus d'une demi-seconde."
+      "h": "27c550b760c3",
+      "t": "**Les outils que vous utilisez toute la journée sont là :** les coupes ripple et slip, les fondus enchaînés, les mouvements animés et les séquences plaçables dans d'autres séquences.\n\nPour couper entre caméras, vous cliquez sur une image ou appuyez sur un chiffre pendant la lecture des rushes. Nous ne l'avons pas essayé nous-mêmes.\n\nNaviguer dans un montage long demande de la patience. Il peut y avoir une pause notable avant chaque nouvelle image."
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -161,8 +161,8 @@
       "t": "Ce n’était pas le cas : en indiquant les clips dès le départ, les images étaient identiques."
     },
     "rev:kdenlive:method[15][0]": {
-      "h": "9b9d16cb1016",
-      "t": "Pour l’exemple OpenTimelineIO, nous avons utilisé un film de 35 secondes. Nous l’avons enregistré depuis Kdenlive 26.12 au format OpenTimelineIO, puis ouvert avec l’outil en ligne de commande de FilmCraft 0.21.1, sans sa fenêtre."
+      "h": "142e631b9299",
+      "t": "Pour l'exemple OpenTimelineIO, nous avons utilisé un film de 35 secondes. Nous l'avons enregistré depuis Kdenlive 26.12 au format OpenTimelineIO et ouvert avec l'outil en ligne de commande de FilmCraft 0.21.1, sans sa fenêtre. Trois transitions sont devenues des fondus enchaînés, et Kdenlive avait omis les ajustements de couleur du fichier."
     },
     "rev:kdenlive:method[16][0]": {
       "h": "ef02d567ba8d",
@@ -181,12 +181,12 @@
       "t": "L’export d’un film de cinq minutes a pris 99 secondes dans Kdenlive et 43 dans Final Cut Pro."
     },
     "rev:kdenlive:method[18][0]": {
-      "h": "6c4dc1049c9c",
-      "t": "Nous avons essayé notre projet de test FCPXML 1.13 dans Kdenlive 26.12.0 avec les commandes « Ouvrir », l’import OpenTimelineIO, « Ajouter un clip » et le glisser-déposer. Le manuel indique que la commande « Ouvrir » sert aux projets .kdenlive et que l’import OpenTimelineIO est une option distincte."
+      "h": "6c803d4cdfe4",
+      "t": "Dans un projet de dix minutes sur un Mac mini, chaque saut le long de la timeline prenait plus d'une demi-seconde."
     },
     "rev:kdenlive:method[19][0]": {
-      "h": "385c0fcd048d",
-      "t": "Les rapports de plantage viennent de publications et d’avis accessibles au public. Nous n’avons pas reproduit ces problèmes."
+      "h": "6c4dc1049c9c",
+      "t": "Nous avons essayé notre projet de test FCPXML 1.13 dans Kdenlive 26.12.0 avec les commandes « Ouvrir », l’import OpenTimelineIO, « Ajouter un clip » et le glisser-déposer. Le manuel indique que la commande « Ouvrir » sert aux projets .kdenlive et que l’import OpenTimelineIO est une option distincte."
     },
     "rev:kdenlive:compat.heading": {
       "h": "fe8f109548d9",
@@ -221,8 +221,8 @@
       "t": "Non pris en charge sur Mac"
     },
     "rev:kdenlive:compat.table.row[0].c[1]": {
-      "h": "36cf5dbc62ba",
-      "t": "Kdenlive a refusé les projets que nous avons essayés. Commencez par exporter une timeline depuis Premiere."
+      "h": "5411a06ec704",
+      "t": "Le nôtre ne s'est pas ouvert. Exportez d'abord une timeline depuis Premiere, et prévoyez de la réparer."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
       "h": "b7d31ce7540c",
@@ -237,24 +237,24 @@
       "t": "Ne s’ouvre pas"
     },
     "rev:kdenlive:compat.table.row[2].c[1]": {
-      "h": "21c991baf88a",
-      "t": "Kdenlive n’a ouvert notre projet de test avec aucune des méthodes essayées. Partez des vidéos d’origine ou d’un film terminé."
+      "h": "927a9be8d49b",
+      "t": "Le nôtre ne s'est pas ouvert. Partez des rushes d'origine ou d'un film terminé."
     },
     "rev:kdenlive:compat.table.row[3].c[0]": {
       "h": "13c94cdae329",
       "t": "0 sur 12 intactes"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "f555e27b5510",
-      "t": "Sur les neuf projets ouverts, **il manquait un titre, un fondu**, ou une image avait la mauvaise taille ou était mal placée. Les trois autres sont revenus dans Premiere avec des plans plus petits après une petite modification dans Kdenlive."
+      "h": "318a6f52b3ca",
+      "t": "Prévoyez des réparations. **Un titre ou un fondu peut disparaître**, et les plans peuvent se retrouver à la mauvaise taille, parfois seulement une fois le montage revenu dans Premiere."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "Titres et couleur perdus"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "d44f23c0693b",
-      "t": "Dans le court métrage que nous avons essayé, les clips et la musique étaient en place et trois transitions étaient devenues des fondus enchaînés. **Les titres étaient vides**, et Kdenlive avait omis les réglages de couleur."
+      "h": "5b855fd3df79",
+      "t": "Le nôtre a conservé ses clips et sa musique, mais **les titres étaient vides** et la couleur avait disparu. Certaines transitions sont aussi devenues des fondus enchaînés, alors envoyez aussi un film terminé."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -285,8 +285,8 @@
       "t": "**Vous voyez chaque sous-titre aligné sur la vidéo.** Sélectionnez-en un pour afficher son texte et son minutage à côté de la timeline, prêts à être corrigés."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "f6cf5a2e8ca7",
-      "t": "**Sur Mac, prévoyez de chercher vous-même comment le configurer.** Vous avez besoin de Python et d’un modèle de reconnaissance vocale, et les étapes d’installation de Python dans Kdenlive ne concernent que Windows et Linux. Premiere Pro a transcrit notre extrait, mais nous avons dû corriger certains mots."
+      "h": "eb059481030a",
+      "t": "**Sur un Mac, prévoyez de chercher la configuration vous-même.** Vous avez besoin de Python et d'un modèle vocal, et les étapes Python de Kdenlive ne couvrent que Windows et Linux. Premiere Pro peut aussi transcrire la parole, même s'il faudra corriger certains mots."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -647,6 +647,10 @@
     "rev:kdenlive:slides[3].clip.alt": {
       "h": "ec97d2b47e80",
       "t": "Kdenlive sur Mac, avec un clip de coucher de soleil et un clip de phare sur deux pistes vidéo. La tête de lecture avance sur la timeline tandis que le faisceau du phare pivote dans l’aperçu, s’arrête, puis revient à son point de départ."
+    },
+    "rev:kdenlive:method[20][0]": {
+      "h": "385c0fcd048d",
+      "t": "Les rapports de plantage viennent de publications et d’avis accessibles au public. Nous n’avons pas reproduit ces problèmes."
     }
   }
 }

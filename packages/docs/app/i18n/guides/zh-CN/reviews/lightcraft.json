@@ -29,12 +29,12 @@
       "t": "在两款应用中，**胶片条位于照片下方，滑块位于右侧**。Mac 应用仍处于 alpha 阶段，因此任何无法重拍的内容都请保留第二份副本。"
     },
     "rev:lightcraft:result": {
-      "h": "591a5a54cff0",
-      "t": "在 Mac 上，我们的星级评分在重启后得以保留，并出现在导出的 JPEG 中。"
+      "h": "62ba512381bd",
+      "t": "重启后，星级评定仍可能保留在导出的 JPEG 中（我们的保留了）。"
     },
     "rev:lightcraft:snag": {
-      "h": "b69f3987a657",
-      "t": "我们没能在该 JPEG 中找到 Pick 标记，因此如果要发送精选列表，请使用星级评分。"
+      "h": "8d114d55e9bf",
+      "t": "“挑选”（Pick）标记可能不会带入导出的 JPEG（我们的没有），因此发送精选集时请用星级。"
     },
     "rev:lightcraft:comparison": {
       "h": "5697d03daef4",
@@ -81,8 +81,8 @@
       "t": "**请将 RAW 照片的色彩与 Lightroom 对照检查。**LightCraft 会根据嵌入的 JPEG 估算许多相机拍摄的照片色彩，因此即使滑块设置相同，成片也可能不同。"
     },
     "rev:lightcraft:v.bad[2]": {
-      "h": "2702f6a212dd",
-      "t": "**请检查自动蒙版的选区。** 选择天空时包含了部分山体，选择主体时则选中了照片中央一块模糊区域。"
+      "h": "0abe113c9024",
+      "t": "**保留自动遮罩前请核对。** Sky（天空）和 Subject（主体）遵循没有 AI 模型的简单规则，因此可能溢入背景或漏掉主体（我们的把山脉拉进了天空遮罩）。"
     },
     "rev:lightcraft:v.bad[3]": {
       "h": "17caa44036f0",
@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片网格中有金鱼草、马特洪峰和海岸灯塔。马特洪峰照片放大显示在下方一排小图上方，随后返回网格视图。"
     },
     "rev:lightcraft:perf": {
-      "h": "63b2390185d8",
-      "t": "**Lightroom Classic 在交付环节节省的时间最多。** 将拍摄作品导出为全尺寸 JPEG，在 Lightroom Classic 中约需八秒，在 darktable 中约需两倍时间，在 RawTherapee 中则超过一分钟。\n\n即使使用了修复导出崩溃问题的补丁，LightCraft 仍耗时约六分半钟。开发者提供的版本没有这个补丁。\n\n整理照片时，darktable 和 RawTherapee 几乎立即显示照片，不过 RawTherapee 只是打开了文件夹。LightCraft 比 Lightroom Classic 更早显示完整的第一组缩略图，而 darktable 批量提亮照片的速度最快。"
+      "h": "31f6622c87a1",
+      "t": "**导出成片整套照片最快的是 Lightroom Classic，darktable 紧随其后。** RawTherapee 明显更慢，LightCraft 即便有其厂商发布版没有的崩溃修复，也可能需要数分钟。\n\n对于打开新文件夹，darktable 和 RawTherapee 感觉几乎瞬间完成，darktable 提亮一批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "7efc2aa46403",
@@ -129,8 +129,8 @@
       "t": "对于 LightCraft 0.23.0，开发者确认其支持 Adobe 列表中 1,446 款相机型号里的 557 款。"
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "dfd8cc4ec574",
-      "t": "我们在 0.23.0 网页版中检查了目录导入和 RAW 导出。另取 20 张大尺寸照片进行五次测试：一次在搭载 macOS 27.2 的 M4 Mac mini 上以可见窗口运行，四次在后台运行。"
+      "h": "51d7f8fb1e13",
+      "t": "我们检查了0.23.0网页版里的目录导入和 RAW 导出。五张最高42兆像素的单独 RAW 照片都以全尺寸导出，而四张45到60兆像素的照片（来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV）全部无提示崩溃。最高30兆像素的12张和20张照片组成的批次导出了，一批14张小照片两次都成功。带42兆像素照片的批次在8次中有6次崩溃。在20张大 RAW 照片的另一批测试中，五次尝试都没有生成文件（一次在 macOS 27.2 的 M4 Mac mini 可见窗口里跑，四次隐藏运行）。"
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
@@ -181,24 +181,24 @@
       "t": "最大支持 42 MP 全尺寸导出"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "b0544db24c77",
-      "t": "五张不超过 42 megapixels 的照片均可单独以完整尺寸导出。**四张 45 到 60 megapixels 的照片都导致**应用崩溃，且没有任何提示。它们分别来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV。"
+      "h": "787f34ef27d0",
+      "t": "最高42兆像素的单张 RAW 照片以全尺寸导出。**45到60兆像素的照片会无警告让应用崩溃**，不留下任何导出文件。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
       "t": "包含 42 MP 照片的批次中，8 批有 6 批崩溃"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "68d5b80aa111",
-      "t": "不超过 30 megapixels 的照片，批量导出 12 张和 20 张都能成功。一批 14 张较小的照片连续两次成功导出，但另一批 20 张大型 RAW 照片**尝试五次都没有生成任何文件**。"
+      "h": "52db2d47df4d",
+      "t": "较小的 RAW 批次（最高30兆像素）导出干净。**包含42兆像素或更大照片的批次会反复崩溃且不生成文件**，因此请先试一个小批次。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "a66e6bcca978",
       "t": "桌面版支持情况有文档说明，尚未测试"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "aad423be4c75",
-      "t": "桌面应用支持这两种格式，但我们无法在此处的版本中选择预设文件。如果您的预设需要单独配置文件，请检查色彩效果。"
+      "h": "85c11ac31429",
+      "t": "预设导入有桌面应用的文档说明（我们还没有在那里测试过），而这里提供的版本里预设选择器打不开。如果某个预设需要单独的 Adobe 配置文件，请核对颜色。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -213,8 +213,8 @@
       "t": "LightCraft 可以将相似照片归组并识别模糊照片，但无法检测闭上的眼睛。拍摄多人合照时，请检查每个人的脸。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "c6c603655a59",
-      "t": "如果希望评分随 JPEG 一起保存，请使用星级评分。我们的星级评分在导出后仍然保留，但 Pick 标记没有保留。"
+      "h": "74321863edf4",
+      "t": "如果你希望评级随 JPEG 一起走，请用星级。导出时可能丢掉“挑选”（Pick）标记（我们的丢了，星级保留了）。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "6dbc35e35014",
@@ -249,8 +249,8 @@
       "t": "可以在 LightCraft 中只修整照片的一部分吗？"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "6f40c79f151a",
-      "t": "**无需让地面变暗即可压暗天空。** 红色叠加层显示渐变淡出的位置。\n\n应用自动蒙版前请先检查。在我们从湖面上选定天空时，LightCraft 网页应用包含了一部分山峦。\n\nLightroom 可以选择某个人的头发或皮肤。在 LightCraft 中，你需要手动在这些区域涂抹，处理整个拍摄素材会耗时更久。"
+      "h": "509eb9c3dd8a",
+      "t": "**你可以压暗天空而不压暗地面。** 红色叠加层显示渐变在哪里淡出。\n\n应用自动遮罩前请核对。Sky（天空）和 Subject（主体）遵循没有 AI 模型的简单规则，因此天空遮罩可能溢入附近的山丘或建筑（我们的把一部分山脉包了进去）。\n\nLightroom 能选择一个人的头发或皮肤。在 LightCraft 里你得亲手在这些区域涂抹，对整套照片来说要花时间。"
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -581,24 +581,24 @@
       "t": "未测试"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "631937bede50",
-      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。LightCraft 0.23.0 for Mac 能打开我们的 Canon RAW 照片。对于经过压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，LightCraft 只能打开 JPEG 预览。转移拍摄素材前，请先检查您的相机。在 0.23.0 网页版中，五张单独的照片（最高 42 megapixels）都能按原尺寸导出；但包含一张 42-megapixel 照片的批次中有 6 of 8 次导出失败，45 到 60 megapixels 的四次单张导出也全部失败。重新打开后，我们的编辑内容仍然保留。"
+      "h": "4a5a376c73db",
+      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。对于压缩的 Olympus 和 OM System 文件、Nikon 高效格式文件和某些未压缩的 Nikon 文件，LightCraft 只打开 JPEG 预览，因此搬运整套照片前请核对你的相机。在网页应用里，最高42兆像素的单张 RAW 导出成功了，而单张45兆像素以上的文件和包含42兆像素照片的批次反复崩溃（编辑在重新打开后保留了）。"
     },
     "rev:lightcraft:note:import-photos": {
       "h": "6ea6b512e215",
       "t": "两款应用都可以从文件夹或存储卡导入一次拍摄的照片。LightCraft 还可以直接为原位置的文件建立目录，但我们尚未检查这里提供的版本是否支持此功能。"
     },
     "rev:lightcraft:note:light-and-color": {
-      "h": "22d4f7645af2",
-      "t": "两款应用都可以调整曝光、对比度、高光、阴影和饱和度。我们在 Mac 上调整了曝光、高光、阴影和鲜艳度；还在 LightCraft 0.23.0 网页版中，逐张提高了九张 RAW 照片的曝光。"
+      "h": "a813f4e38453",
+      "t": "两个应用都让你调整整张照片的曝光、对比度、高光、阴影和饱和度。"
     },
     "rev:lightcraft:note:white-balance": {
-      "h": "24928d0346f7",
-      "t": "在 Lightroom 和 LightCraft 中，您可以调整色温和色调，也可以用吸管选取中性色点。我们在 0.22.0 网页版中试用了 Temp 滑块，没有在 0.23.0 中测试。"
+      "h": "c6fa7e013311",
+      "t": "在 Lightroom 和 LightCraft 里，你可以改色温和色调，也可以用吸管选取中性点。"
     },
     "rev:lightcraft:note:hand-drawn-masks": {
-      "h": "2278d6ec0f5d",
-      "t": "Adobe Lightroom 和 LightCraft 都有画笔、用于天空的直线渐变，以及用于人脸或光线的圆形渐变。我们在两款 Mac 应用和 LightCraft 网页版中试用了直线渐变。"
+      "h": "c35e029dccf3",
+      "t": "Adobe Lightroom 和 LightCraft 都有画笔、用于天空的直线渐变和用于面部或光线的圆形渐变。"
     },
     "rev:lightcraft:note:straighten": {
       "h": "57ee3a1355ad",
@@ -609,8 +609,8 @@
       "t": "LightCraft 桌面应用可以导入这些文件，但无法读取 Adobe 自有的色彩配置文件。依赖这些文件之前，请先检查几个样本。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "d6d2ae043a86",
-      "t": "两款应用都可以调整 JPEG 的尺寸和画质。LightCraft 0.23.0 网页版将五张单独的 RAW 照片（最高 42 megapixels）都按原尺寸导出。包含一张 42-megapixel 照片的批次，8 次尝试中有 6 次失败；45 到 60 megapixels 的四次单张导出也全部失败。"
+      "h": "e755797ef1c4",
+      "t": "两个应用都能调整 JPEG 大小和画质。LightCraft 网页应用以全尺寸导出了最高42兆像素的单张 RAW 照片，但在45兆像素以上单张导出时崩溃，在包含42兆像素照片的批次上反复崩溃。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -641,8 +641,8 @@
       "t": "LightCraft 会用照片附近的内容填补选定区域，适合清除灰尘和小瑕疵。Lightroom 还可以生成新细节来填补较大的区域。"
     },
     "rev:lightcraft:note:select-sky-or-subject": {
-      "h": "eed717a9a3b2",
-      "t": "对于大多数照片，LightCraft 的 Sky 和 Subject 按钮采用简单规则处理，不使用 AI 模型。在网页版中处理一张湖景照片时，天空选择区域也包含了山脉。LightCraft 桌面应用还可以选择您点击或描述的对象，但您得先自行获取并设置一个大型 AI 模型。"
+      "h": "be04b07a384b",
+      "t": "对于大多数照片，LightCraft 的 Sky（天空）和 Subject（主体）按钮遵循简单规则，而不是使用 AI 模型，因此天空遮罩可能溢入附近的山丘或建筑（我们的把一部分山脉包了进去）。它的桌面应用也能选择你点击或描述的内容，但你要先自己获取并安装一个大型 AI 模型。"
     },
     "rev:lightcraft:note:select-parts-of-a-person": {
       "h": "294d1931c6ab",

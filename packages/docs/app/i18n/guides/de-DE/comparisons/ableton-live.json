@@ -592,21 +592,17 @@
       "h": "b89f13cf6a1a",
       "t": "Wir haben Ableton Live nicht gemessen, weil wir keine angemeldete Kopie haben."
     },
-    "cmp:ableton-live:trial.gn[Helio]": {
-      "h": "5e97c32044c8",
-      "t": "Wir haben Helio und openDAW Studio unter Linux ohne Grafikkarte gestoppt, mit derselben SoundFont. Die meisten unserer anderen Helio-Prüfungen waren auf einem Mac. Das Öffnen des Noteneditors zählt in der ersten Aufgabe von openDAW."
-    },
     "cmp:ableton-live:trial.gn[openDAW]": {
-      "h": "5e97c32044c8",
-      "t": "Wir haben Helio und openDAW Studio unter Linux ohne Grafikkarte gestoppt, mit derselben SoundFont. Die meisten unserer anderen Helio-Prüfungen waren auf einem Mac. Das Öffnen des Noteneditors zählt in der ersten Aufgabe von openDAW."
+      "h": "d2e332b477d8",
+      "t": "Das Öffnen des Noten-Editors zählt zur ersten Aufgabe von openDAW."
     },
     "cmp:ableton-live:trial.dn[Helio]": {
-      "h": "e8f1a1898619",
-      "t": "Für unseren Linux-Geschwindigkeitstest und die Funktionsprüfungen auf dem Mac haben wir jeweils Helio 3.18 verwendet."
+      "h": "3ce9ad58af9c",
+      "t": "Wir maßen Helio 3.18 unter Linux ohne Grafikkarte mit derselben SoundFont wie openDAW. Die meisten unserer anderen Helio-Prüfungen liefen auf einem Mac."
     },
     "cmp:ableton-live:trial.dn[openDAW]": {
-      "h": "91cd97c56211",
-      "t": "Wir haben openDAW Studio in Chrome for Testing 159.0.8154.112 gemessen."
+      "h": "544c7b22d1f5",
+      "t": "Wir maßen openDAW Studio in Chrome for Testing 159.0.8154.112 unter Linux ohne Grafikkarte mit derselben SoundFont wie Helio."
     },
     "cmp:ableton-live:qa[0][0]": {
       "h": "2772f3d4c382",

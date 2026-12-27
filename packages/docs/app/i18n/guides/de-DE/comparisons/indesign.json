@@ -345,8 +345,8 @@
       "t": "**Bewahre neben dem Layout ein PDF aus InDesign auf**, unabhängig davon, in welcher App du es öffnest."
     },
     "alt:indesign:compat.table.caption": {
-      "h": "0c86c64aa02f",
-      "t": "Wir bewerteten 16 von 20 IDML-Layouts nach der Bearbeitung in DesignCraft und der Rückgabe an InDesign. Bei Scribus prüften wir eine separate Auswahl von 20 Dateien nur beim Öffnen."
+      "h": "9c3a44249aa8",
+      "t": "DesignCraft zählt Layouts, die in InDesign bearbeitet und erneut geöffnet wurden; Scribus zählt nur das Öffnen, da es IDML nicht speichern kann."
     },
     "alt:indesign:compat.table.col[0]": {
       "h": "dd5442e4a641",
@@ -417,8 +417,8 @@
       "t": "Eine Seite mit farbigen Kreisen und Quadraten in InDesign, ein Quadrat ist ausgewählt und seine Einstellungen sind rechts zu sehen"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Proofs verschicken.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen fiel der Unterschied weniger ins Gewicht: Beide Apps brauchten etwa eine Sekunde, um ein Wort im ganzen Buch zu ersetzen."
+      "h": "0629665e660a",
+      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Korrekturexemplare versenden.** Ein komplettes Buch als PDF zu exportieren fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete auch ein langes Buch spürbar schneller, während ein buchweites Suchen-und-Ersetzen in beiden schnell wirkte."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -437,8 +437,8 @@
       "t": "So haben wir gemessen und alle Durchläufe"
     },
     "cmp:indesign:gridIntro": {
-      "h": "3311c2f95e7d",
-      "t": "**InDesign ist bei langen Büchern, großen Tabellen und Team-Reviews überlegen.** Alle drei Apps decken die üblichen Layoutaufgaben ab.\n\nBei .indd-Dateien und PDF/X haben wir nur das separate Kommandozeilen-Tool von DesignCraft geprüft."
+      "h": "49cd2da6c288",
+      "t": "**InDesign liegt bei langen Büchern, großen Tabellen und Teamüberprüfungen vorn.** Alle drei decken alltägliche Layoutarbeit ab.\n\nFür DesignCraft wurden .indd-Import und PDF/X in der Version, die Get installiert, nicht getestet, nur in seinem separaten Befehlszeilentool."
     },
     "cmp:indesign:takeaway": {
       "h": "588421388731",
@@ -545,16 +545,16 @@
       "t": "Hacker News, 2026"
     },
     "cmp:indesign:trial.summary": {
-      "h": "4d4e7318c253",
-      "t": "**Mit DesignCraft sparst du beim Versand von Proofs am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete die IDML-Datei ebenfalls schneller. Bei kleinen Korrekturen fiel der Unterschied weniger ins Gewicht: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
+      "h": "0629665e660a",
+      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Korrekturexemplare versenden.** Ein komplettes Buch als PDF zu exportieren fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete auch ein langes Buch spürbar schneller, während ein buchweites Suchen-und-Ersetzen in beiden schnell wirkte."
     },
     "cmp:indesign:trial.method": {
       "h": "84466bd0322f",
       "t": "Am 25. Dezember 2026 haben wir jede App auf einem eigenen Mac mini desselben Modells (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2) gemessen. Wir verwendeten Adobe InDesign 2027 (22.0.1.10) und DesignCraft 0.22.0 in Google Chrome 159 mit einem leeren Profil. Jede App führte jede Aufgabe dreimal aus; gewertet wird die mittlere Zeit. Die Zeitmessung endet, sobald sich das Bild nicht mehr ändert oder die Datei fertig ist. Für jede Aufgabe werden jeder App 0.1 Sekunden ohne Abzug angerechnet. Eine Aufgabe wird nur gewertet, wenn mindestens eine App dafür eine Sekunde oder länger benötigte. Das Buch ist eine 69.8 MB große IDML-Datei mit eingebetteten Bildern, erstellt aus einer 28-seitigen Broschüre, die viermal wiederholt wurde. Beim Öffnen messen wir ab dem ersten Klick auf File > Open, bis die erste Seite vollständig angezeigt wird. Beim Ersetzen messen wir ab dem ersten Klick auf Edit > Find/Change, bis die App 52 Ersetzungen meldet, das Fenster geschlossen ist und sich die Seite nicht mehr ändert. Beim Exportieren messen wir ab dem ersten Klick auf File > Export, bis das PDF des Buchs mit dem ersetzten Wort vollständig geschrieben ist. Das Starten der Apps wurde nicht gemessen. InDesign erfordert zwei zusätzliche Klicks, die mitgezählt werden: OK nach dem Ersetzen (etwa 0.24 Sekunden) und Continue to Export im Fenster Check Document (etwa 0.9 Sekunden). Ohne diese Klicks erreicht InDesign 38.1, weiterhin die Note D. Die Apps liefen auf zwei Macs. Werden die Zeiten einer der beiden Apps um 5 % schneller oder langsamer, ändert sich keine Note. Wir haben jedes PDF geprüft: 112 Seiten, alle 52 ersetzten Beschriftungen, Texte, Schriftarten und Bilder. Die Bilder wurden komprimiert, aber nicht verkleinert, und das PDF war nicht getaggt. Beide Apps hatten vor Beginn der Zeitmessung bereits einmal eine 28-seitige Datei geöffnet."
     },
     "cmp:indesign:add[0].summary": {
-      "h": "06f3e6df8327",
-      "t": "**Mit DesignCraft geht das wiederholte Prüfen von Proofs auch unter Linux schneller.** Ein illustriertes Buch wurde in DesignCraft in etwa 2 Sekunden und in Scribus in 14 Sekunden als PDF exportiert.\n\nDesignCraft öffnete das Buch ebenfalls schneller und brauchte etwa halb so lang, um ein Wort im gesamten Text zu ersetzen."
+      "h": "102b8f3b8bd6",
+      "t": "**DesignCraft beschleunigt auch wiederholte Korrekturen unter Linux.** Ein illustriertes Buch als PDF zu exportieren fühlte sich mehrmals schneller an als in Scribus.\n\nDesignCraft öffnete das Buch außerdem schneller und halbierte ungefähr das buchweite Suchen-und-Ersetzen."
     },
     "cmp:indesign:add[0].method": {
       "h": "6609e6a2d979",

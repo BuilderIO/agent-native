@@ -329,8 +329,8 @@
       "t": "チームメイトは引き続き SOLIDWORKS の部品を編集できますか？"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**形状には STEP を使い、色が重要なら図面も送ってください。** FreeCAD で 2 つの部品のエッジを丸めたところ、色が失われました。\n\nSOLIDWORKS からエクスポートしたときに部品名が保たれるかは確認していません。"
+      "h": "e110a2c4bf1d",
+      "t": "**形状には STEP を使用し、色が重要な場合は図面も送ってください。** FreeCAD でインポートした STEP 部品の辺を丸めると、面の色が落ちることがあります（2 部品が失いました）。\n\n部品名が SOLIDWORKS エクスポートを生き残るかどうかは確認していません。"
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -385,8 +385,8 @@
       "t": "STEP 形状、スケッチなし"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "424e8d28abc8",
-      "t": "6形式にわたる別途確認では、スクリプトが Linux の FreeCAD で保存して開き直した後、**20ファイル中17ファイルが形状を保持しました**。IGES ファイル2件はどちらも面として開けたため、ソリッド部品として編集できませんでした。"
+      "h": "c221dd9e02a7",
+      "t": "6 種の CAD とメッシュ形式にわたって、FreeCAD で保存して開き直した後も **20 ファイル中 17 件が形状を保持しました**。IGES ファイルは編集可能なソリッドではなくサーフェスとしてインポートされることがあります。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -421,8 +421,8 @@
       "t": "Premium プランが必要です。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft は FreeCAD より軽快に感じました**。特に大きなモデルを開くときに差がありました。SolidCraft ではモデル全体が約1秒で表示されましたが、FreeCAD では8秒かかりました。\n\nSolidCraft はモデルの書き出しも約半分の時間で完了しました。FreeCAD はサイズ変更が0.5秒早かったものの、その作業中に一度クラッシュしました。\n\nMac で大きなモデルを1つテストしました。Windows で動作する SOLIDWORKS の所要時間は測っていません。"
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft は重い STEP アセンブリを開くときとエクスポートするとき、FreeCAD よりはるかに俊敏に感じられます。** FreeCAD はモデル全体を拡大縮小するときやや速く感じられることがありますが、当社の場合リサイズ中に一度クラッシュしたため、まず保存してください。\n\nSOLIDWORKS は Windows でのみ動作するためここでは計測しておらず、速度は他のモデルで異なる場合があります。"
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -681,8 +681,8 @@
       "t": "Hacker News、2025年、バージョン1.0について"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**SolidCraft は FreeCAD より軽快に感じました**。特に大きなモデルを開くときに差がありました。SolidCraft ではモデル全体が約1秒で表示されましたが、FreeCAD では8秒かかりました。\n\nSolidCraft はモデルの書き出しも約半分の時間で完了しました。FreeCAD はサイズ変更が0.5秒早かったものの、その作業中に一度クラッシュしました。\n\nMac で大きなモデルを1つテストしました。Windows で動作する SOLIDWORKS の所要時間は測っていません。"
+      "h": "c5a1f6fb5075",
+      "t": "**SolidCraft は重い STEP アセンブリを開くときとエクスポートするとき、FreeCAD よりはるかに俊敏に感じられます。** FreeCAD はモデル全体を拡大縮小するときやや速く感じられることがありますが、当社の場合リサイズ中に一度クラッシュしたため、まず保存してください。\n\nSOLIDWORKS は Windows でのみ動作するためここでは計測しておらず、速度は他のモデルで異なる場合があります。"
     },
     "cmp:solidworks:trial.method": {
       "h": "94da5623872d",
