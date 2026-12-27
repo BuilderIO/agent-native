@@ -42,8 +42,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
   ],
   drawdb: [
-    "Plan a database schema without writing boilerplate by hand. **Draw tables on a canvas or start with the SQL that creates them**.",
-    "For an online shop, link each order to a customer, then add a table for the items in each order. Inspect the SQL that drawDB generates to see how the tables fit together.",
+    "You can **turn an existing SQL schema into a diagram** or start with an empty canvas. A line between two tables shows how their records relate.",
+    "In a botanical garden database, you can trace a plant to its bed and then to its glasshouse. Check imported diagrams carefully because our PostgreSQL tables came through without their view.",
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
@@ -53,8 +53,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Protected streaming sites had trouble playing video in Zen. Newer versions include a fix, which we haven’t tested.",
   ],
   dbeaver: [
-    "**Work with several databases in one window.** Browse tables, run SQL queries and move data between PostgreSQL, MySQL, SQLite and other engines.",
-    "To find a customer’s orders, follow the line between the two tables in the diagram to see which columns to join. If you spot a mistake in a row, you can preview the SQL for your edit before saving it.",
+    "You can **work with PostgreSQL, MySQL and SQLite in one window**. DBeaver shows the results below your SQL, so you can change a filter and see which rows still match.",
+    "For example, a ferry operator could list only departures with at least three bike spaces left. If a row needs correcting, you can preview the SQL for your edit before saving it.",
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
   audacity: [
@@ -167,8 +167,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Save before you close the tab. There’s no autosave.",
   ],
   graphviz: [
-    "Graphviz Online **maps connections automatically**, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
-    "To map a software release, connect the build step to the tests and the tests to the release. If two sets of tests can run in parallel, give each its own arrow from the build step.",
+    "With Graphviz Online, you can **compare layouts without retyping a single connection**. A circle makes it easy to follow routes from one city, while a network brings connected cities closer together.",
+    "To show which tests can run in parallel, give each one its own arrow from the build step. Graphviz places the boxes and arrows for you, but you can’t drag a label out of the way.",
     "Keep a copy of your DOT text. Fix any error before reloading or you can lose your latest changes without warning.",
   ],
   materialcraft: [
@@ -177,8 +177,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Anyone can open the project in a browser without an account. The version here can’t export an SBSAR file for use in other apps.",
   ],
   mermaid: [
-    "Mermaid Live Editor **turns text into diagrams** for documentation. Write the steps in a flowchart or the messages in a sequence diagram, and the editor lays them out as you type.",
-    "In a password reset diagram, you can add a step for an expired link and the editor makes room for it. You can download a PNG or SVG without an account.",
+    "With Mermaid Live Editor, you can **revise a flowchart without moving boxes by hand**. Add a path for urgent tickets to a support workflow and the editor makes room for it.",
+    "You can download a PNG or SVG without an account. A shared link shows a snapshot, so send a fresh link after each change.",
     "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
@@ -349,6 +349,26 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  dbeaver: [
+    "Follow links between tables to see which columns to join",
+    "Get table and column suggestions as you type",
+    "Sort and filter rows without writing SQL",
+  ],
+  drawdb: [
+    "Group related tables by color",
+    "Arrange linked tables in layers",
+    "Hide link labels before exporting a PNG",
+  ],
+  graphviz: [
+    "Group related steps into labeled clusters",
+    "Show direction with arrows or use plain lines",
+    "Download a PNG or SVG",
+  ],
+  mermaid: [
+    "Number the messages in a sequence diagram",
+    "Show relationships between database tables",
+    "Group steps into lanes for each team",
+  ],
   excalidraw: [
     "Freehand drawing, shapes and text on an infinite canvas",
     "Arrows that stay attached when you move a shape",

@@ -574,13 +574,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list you can filter.** For example, turn January and February sales columns into rows with a month and an amount.",
+      "**Turn a wide table into a list you can filter.** With three months of figures for two regions, you get six rows, one for each region and month.",
     points: [
-      "You can keep a product name beside every amount and name the two new columns Month and Sales.",
-      "The list opens on a new sheet. One undo removes it and leaves the original intact.",
+      "You can rename the new columns from Attribute and Value to Month and Sales.",
+      "The original sheet stays intact. One Undo removes the new sheet.",
     ],
     howTo:
-      "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
+      "Select the April through June columns and choose Data → Unpivot Columns. Leave Region checked to keep it beside each amount.",
   },
   "jspaint-mirror-brush": {
     intro: "Draw **both wings of a butterfly** with one brush stroke.",
@@ -1044,11 +1044,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Ask your assistant about the pages you choose, and **see exactly what will be shared before anything is sent**.",
     points: [
-      "Pick the tabs that matter instead of sharing your whole browsing session.",
-      "Edit what goes to the assistant before you send it.",
+      "Only checked tabs are read, and URL query parameters are stripped from links.",
+      "Nothing sends on its own: you edit the message, copy it and paste it into your chat.",
     ],
     howTo:
-      "Choose Ask across tabs, pick the pages to ask about, review exactly what will be shared, then send.",
+      "Choose Ask across tabs, check the tabs you want, click Edit message and copy it into chat.",
   },
   "zen-link-scrolling": {
     intro:
@@ -1084,10 +1084,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Give one site its own reading style**, with a type size and contrast that stay saved for that site.",
     points: [
-      "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
+      "Other sites stay unchanged, and Reset returns the current site to its original look.",
     ],
     howTo:
-      "Choose Site reading styles and save a type size and contrast setting for that site.",
+      "Choose Site reading styles, adjust the page and click Save for site.",
   },
   "appflowy-assistant": {
     intro:
@@ -1191,13 +1191,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "helio-custom-scale": {
     intro:
-      "**Add a scale of your own to Helio’s scale picker**, starting from an editable blues scale.",
+      "**Add a scale of your own to Helio’s scale picker**, starting from Studio Blues.",
     points: [
-      "You can tune the starting blues scale into the scale you actually need.",
+      "Give it your own name and step pattern to match the music you write.",
       "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
-      "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
+      "Turn on Custom scale, then customize the scale and reopen Helio from the Store to see your changes in the picker.",
   },
   "syncthing-sync-help": {
     intro:
@@ -1482,11 +1482,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-preview-breakpoints": {
     intro:
-      "**Compare one auto-layout frame at phone**, tablet and desktop widths side by side, before a button wraps or stacks badly.",
+      "Compare phone, tablet and desktop layouts side by side to **spot awkward line breaks and clipped buttons**.",
     points: [
-      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules, so wraps and bad stacking at each width show up before you ship.",
-      "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
-      "It needs one selected auto-layout frame; press Escape to return to editing.",
+      "Each preview uses your current text, fonts and layout rules at 390, 768 or 1,280 pixels wide.",
+      "On a small screen, scroll sideways to see all three previews.",
+      "Previewing leaves your file, exports and undo history unchanged.",
     ],
     howTo:
       "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
@@ -1511,7 +1511,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Undo and redo in the editor update the preview too.",
     ],
     howTo:
-      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right.",
+      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette.",
   },
   "vscode-agent-workbench": {
     intro:
@@ -1667,14 +1667,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-agent-mentions": {
     intro:
-      "**Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread**. Nothing changes until you choose Apply, and Undo reverses it.",
+      "Ask Claude or ChatGPT about a layer and **get a reply in the same comment thread**. You can undo any edit you apply.",
     points: [
-      "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion.",
-      "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named.",
-      "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider.",
+      "A suggestion can replace text, move the layer or adjust auto layout spacing. Locked layers and other layers you can’t edit won’t get suggestions.",
+      "Only posting a mention sends your comment, recent replies and details of the pinned layer to the assistant.",
+      "@ChatGPT uses your Codex connection. @Agent uses a named agent or the first available connected assistant.",
     ],
     howTo:
-      "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change.",
+      "Pin a comment to a layer, type @ to choose an assistant and post your request. If the reply includes an edit, the layer stays unchanged until you choose Apply.",
   },
   "openpencil-export-sets": {
     intro:
@@ -1926,22 +1926,22 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Pin the current values of loaded number tiles**, refresh the dashboard, and see a signed change badge on each tile. The baseline stays in this dashboard view only and is never saved to the shared dashboard.",
     points: [
       "Only loaded number tiles with numeric results are pinned. Charts and tiles loaded later stay unchanged.",
-      "Each badge shows the change since pinning. Hover shows the pinned value.",
+      "Hover a badge to see the pinned value.",
       "Changing filters, variables or dates, closing the view, or choosing Clear baseline removes it.",
     ],
     howTo:
-      "Wait for the number tiles to load, then choose Customize → Pin baseline, or Edit → Pin baseline when the Edit menu is visible. Refresh to compare, and choose Clear baseline to remove it.",
+      "Wait for the number tiles to load, then choose Customize → Pin baseline (or Edit → Pin baseline) and refresh to compare.",
   },
   "posthog-rotate-dashboards": {
     intro:
       "**Rotate through several dashboards in fullscreen on a shared screen**, each for 30 seconds, 60 seconds or 2 minutes. Each dashboard keeps its own filters, and the rotation lasts only for this session.",
     points: [
-      "Pick at least two dashboards from the current project. The current dashboard is selected first.",
+      "Needs at least two dashboards from the current project; the current one starts selected.",
       "Dashboards appear in selection order and repeat until you stop.",
       "Press Escape or exit fullscreen to stop on the dashboard you are viewing.",
     ],
     howTo:
-      "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation.",
+      "In the Edit menu, choose Fullscreen → Rotate dashboards (or open Fullscreen in the standard header), pick the dashboards and interval, and click Start rotation.",
   },
   "drawdb-copy-join": {
     intro:
