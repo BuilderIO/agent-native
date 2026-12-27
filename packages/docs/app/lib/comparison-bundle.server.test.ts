@@ -157,19 +157,19 @@ it("hides a review speed grade when its comparison note is stale", async () => {
 });
 
 it("explains the untimed app and links to the original test in each language", async () => {
-  for (const [id, slug] of [
-    ["univer", "excel"],
-    ["hyperframes", "after-effects"],
-  ] as const) {
-    for (const locale of DOCS_LOCALES) {
-      if (locale === "en-US") continue;
-      const segment = locale.toLowerCase();
-      const page = await loadLocalizedReview(segment, id);
-      assert(page && "translatedSpeedNotes" in page);
-      expect(page.translatedSpeedNotes[0]).toContain(page.review.name + ": ");
-      expect(page.originalSpeedHref).toBe(
-        "/" + segment + "/apps/alternatives/" + slug + "/#performance",
-      );
-    }
+  for (const locale of DOCS_LOCALES) {
+    if (locale === "en-US") continue;
+    const segment = locale.toLowerCase();
+    const page = await loadLocalizedReview(segment, "univer");
+    assert(page && "translatedSpeedNotes" in page);
+    expect(page.score.performance).toBeNull();
+    expect(page.translatedSpeedNotes[0]).toContain(page.review.name + ": ");
+    expect(page.originalSpeedHref).toBe(
+      "/" + segment + "/apps/alternatives/excel/#performance",
+    );
+    const rendered = await loadLocalizedReview(segment, "hyperframes");
+    assert(rendered);
+    expect(rendered.score.performance).toBeCloseTo(60.08, 2);
+    expect(rendered.score.performanceNote).toBeTruthy();
   }
 });
