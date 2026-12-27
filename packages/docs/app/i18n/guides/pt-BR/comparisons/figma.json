@@ -829,8 +829,8 @@
       "t": "O FigCraft abriu o mesmo design de 59 páginas em 1,92 segundos contra 4,80 segundos do Figma. O Figma rodou sem login na prévia online da Community, então a abertura incluiu a espera pela rede. O FigCraft rodou no próprio Mac de teste. Medimos apenas a visualização."
     },
     "cmp:figma:add[0].method": {
-      "h": "e0b79434f549",
-      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Abrimos o USWDS Design Kit Beta com o cache do navegador desligado. No FigCraft 0.20.0, soltamos o arquivo local e dispensamos o relatório de importação. Alternamos entre quatro páginas correspondentes 20 vezes e ampliamos e reduzimos o zoom cinco vezes nas mesmas amostras de cor. Contamos cada espera até a tela atualizar. Os apps ajustaram as páginas de formas diferentes. A alternância de páginas do FigCraft variou 36% entre as rodadas. Mantivemos as três."
+      "h": "7cf2d4129ffa",
+      "t": "Usamos o Chrome 159 em um Mac M4 com 16 GB de memória. Abrimos o USWDS Design Kit Beta com o cache do navegador desativado. No FigCraft 0.20.0, inserimos o arquivo local e dispensamos o relatório de importação. Alternamos entre quatro páginas correspondentes 20 vezes e aumentamos e diminuímos o zoom cinco vezes nas mesmas amostras de cor. Cronometramos 20 trocas de página e 10 ações de zoom até a tela ser atualizada. O Figma obteve 74.89, logo abaixo de um B. Excluir uma rodada por vez resultou em 74.28 a 75.31, um C ou um B. Os aplicativos ajustaram as páginas de formas diferentes. A troca de página no FigCraft variou 36% entre as rodadas. Mantivemos todos os três."
     },
     "cmp:figma:add[0].gn[Figma]": {
       "h": "c3d079113b73",

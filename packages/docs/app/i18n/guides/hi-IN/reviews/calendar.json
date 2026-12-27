@@ -256,14 +256,6 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया गया"
     },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "हमने Agent-Native Calendar और Thunderbird का समय स्थानीय रूप से मापा। हमने Google Calendar के साथ अलग से कोई परीक्षण पूरा नहीं किया है।"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की गई"
-    },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "आप क्या साथ रखेंगे"

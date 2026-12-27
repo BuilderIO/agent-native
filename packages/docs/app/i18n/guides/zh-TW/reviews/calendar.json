@@ -256,14 +256,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "我們在本機對 Agent-Native Calendar 和 Thunderbird 進行計時。我們尚未完成與 Google Calendar 的獨立測試。"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "您現有的工具"
