@@ -498,11 +498,6 @@ export const gradeReasons: Partial<
           "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
@@ -555,11 +550,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
-      },
-      Development: {
-        sentence:
-          "We confirmed Google Calendar updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -617,11 +607,6 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "We confirmed Google Docs updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
@@ -657,11 +642,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We confirmed Google Sheets updates on the web in nine months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1124,11 +1104,6 @@ export const gradeReasons: Partial<
           "We didn’t open the PowerPoint files in Google Slides, which needs a Google account.",
         status: "Can't test yet",
       },
-      Development: {
-        sentence:
-          "We confirmed Google Slides updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t find a fair way to time Google Slides against the other apps here. It works with Google’s servers, so our times would partly measure the internet connection.",
@@ -1153,11 +1128,6 @@ export const gradeReasons: Partial<
   "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
     Sibelius: {
-      Development: {
-        sentence:
-          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
@@ -1174,11 +1144,6 @@ export const gradeReasons: Partial<
       },
     },
     SOLIDWORKS: {
-      Development: {
-        sentence:
-          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
@@ -1522,11 +1487,6 @@ export const gradeReasons: Partial<
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "We confirmed Google Calendar updates on the web in seven months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
@@ -1780,11 +1740,6 @@ export const gradeReasons: Partial<
       },
     },
     SOLIDWORKS: {
-      Development: {
-        sentence:
-          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
@@ -1931,11 +1886,6 @@ export const gradeReasons: Partial<
           "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
@@ -2059,11 +2009,6 @@ export const gradeReasons: Partial<
   },
   "reviews/musescore": {
     Sibelius: {
-      Development: {
-        sentence:
-          "Scoring Notes dates Sibelius updates in eight of the 12 months we checked, but we couldn’t rule out a small patch in the other four, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
@@ -2272,11 +2217,6 @@ export const gradeReasons: Partial<
   },
   "reviews/solidcraft": {
     SOLIDWORKS: {
-      Development: {
-        sentence:
-          "We found dated SOLIDWORKS updates in five of the twelve months through November 2026: February, April, July, September and November. We couldn’t confirm the other seven, so there’s no grade.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",

@@ -10,31 +10,39 @@
     "released": 12
   },
   "Adobe After Effects": {
-    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AEFT.json",
-    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "secondSource": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AEFT.json",
     "counted": 12,
-    "released": 5
+    "released": 5,
+    "commercialRelease": "2026-12-07"
   },
   "Adobe Audition": {
-    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AUDT.json",
-    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "secondSource": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/AUDT.json",
     "counted": 12,
-    "released": 4
+    "released": 4,
+    "commercialRelease": "2026-12-07"
   },
   "Adobe Illustrator": {
-    "source": "https://helpx.adobe.com/illustrator/release-notes.html",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-12-08",
+    "secondSource": "https://helpx.adobe.com/illustrator/release-notes.html"
   },
   "Adobe InDesign": {
-    "source": "https://helpx.adobe.com/indesign/release-notes.html",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-08",
+    "secondSource": "https://helpx.adobe.com/indesign/release-notes.html"
   },
   "Adobe Lightroom": {
-    "source": "https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id1451544217?mt=12",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 9
+    "released": 9,
+    "commercialRelease": "2026-12-04",
+    "secondSource": "https://apps.apple.com/us/app/adobe-lightroom-photo-editor/id1451544217?mt=12"
   },
   "AFFiNE": {
     "source": "https://github.com/toeverything/AFFiNE/releases",
@@ -328,18 +336,20 @@
     "released": 5
   },
   "Gmail": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Gmail",
+    "source": "https://workspaceupdates.googleblog.com/2026/11/expanding-gemini-in-gmail-to-more-Google-Workspace-users.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 5,
-    "unknown": 7
+    "unknown": 7,
+    "commercialRelease": "2026-11-10"
   },
   "Google Calendar": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Calendar",
+    "source": "https://workspaceupdates.googleblog.com/2026/09/view-up-to-three-time-zones-in-google-Calendar-on-the-web.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 7,
-    "unknown": 5
+    "unknown": 5,
+    "commercialRelease": "2026-10-19"
   },
   "Google Chrome": {
     "source": "https://chromereleases.googleblog.com/",
@@ -347,11 +357,12 @@
     "released": 12
   },
   "Google Docs": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Docs",
+    "source": "https://workspaceupdates.googleblog.com/2026/11/review-edits-across-microsoft-word-docx-and-Google-Docs-files.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 7,
-    "unknown": 5
+    "unknown": 5,
+    "commercialRelease": "2026-11-16"
   },
   "Google Drive": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/g/google-drive.rb",
@@ -365,18 +376,20 @@
     "unknown": 12
   },
   "Google Sheets": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Sheets",
+    "source": "https://workspaceupdates.googleblog.com/2026/10/create-box-and-whisker-charts-in-google-sheets.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 9,
-    "unknown": 3
+    "unknown": 3,
+    "commercialRelease": "2026-11-06"
   },
   "Google Slides": {
-    "source": "https://knowledge.workspace.google.com/admin/releases/whats-new",
-    "secondSource": "https://workspaceupdates.googleblog.com/feeds/posts/default/-/Google%20Slides",
+    "source": "https://workspaceupdates.googleblog.com/2026/11/quickly-confirm-system-applied-classification-labels-in-Google-Drive-Docs-Sheets-and-Slides.html",
+    "secondSource": "https://knowledge.workspace.google.com/admin/releases/whats-new",
     "counted": 12,
     "released": 5,
-    "unknown": 7
+    "unknown": 7,
+    "commercialRelease": "2026-11-09"
   },
   "Graphviz Online": {
     "source": "https://api.github.com/repos/dreampuf/GraphvizOnline/deployments?environment=github-pages&per_page=100",
@@ -671,10 +684,11 @@
     "released": 12
   },
   "Premiere Pro": {
-    "source": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/PPRO.json",
-    "secondSource": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
+    "secondSource": "https://github.com/ThioJoe/Adobe-Apps-Version-History/blob/main/data/PPRO.json",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-07"
   },
   "QCAD Community": {
     "source": "https://qcad.org/en/changelog/",
@@ -704,10 +718,12 @@
     "released": 8
   },
   "Sibelius": {
-    "source": "https://www.scoringnotes.com/tag/sibelius/",
+    "source": "https://www.scoringnotes.com/news/sibelius-2026-11/",
     "counted": 12,
     "released": 8,
-    "unknown": 4
+    "unknown": 4,
+    "commercialRelease": "2026-11-19",
+    "secondSource": "https://www.scoringnotes.com/tag/sibelius/"
   },
   "SolidCraft": {
     "source": "https://github.com/tangency-labs/solidcraft/releases",
@@ -717,10 +733,12 @@
     "released": 1
   },
   "SOLIDWORKS": {
-    "source": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365",
+    "source": "https://converge.design/solidworks-sp-5-4-now-available/",
     "counted": 12,
     "released": 5,
-    "unknown": 7
+    "unknown": 7,
+    "commercialRelease": "2026-12-07",
+    "secondSource": "https://www.solidworks.com/sw/support/CustomerBulletins.html?atime=365"
   },
   "SoundCraft": {
     "source": "https://github.com/storytold/soundcraft/releases",
@@ -740,9 +758,11 @@
     "released": 0
   },
   "Substance 3D Designer": {
-    "source": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes",
+    "source": "https://github.com/cocopuff2u/AOFA/blob/master/latest_adobe_files/adobe_version_history.json",
     "counted": 12,
-    "released": 10
+    "released": 10,
+    "commercialRelease": "2026-12-18",
+    "secondSource": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes"
   },
   "Substance 3D Painter": {
     "source": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes",
