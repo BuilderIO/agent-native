@@ -432,6 +432,30 @@
       "h": "6c28bd25fb65",
       "t": "Hacker News, 2023"
     },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox: Basic में 30 दिन। Syncthing: इसे चालू करना होता है, और यह सिर्फ़ दूसरे डिवाइस से आए बदलाव सेव करता है।"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox: फ़ोल्डर लिंक को सिर्फ़ पढ़ने, देखने और डाउनलोड करने के लिए बनाया जा सकता है। Syncthing: अपने फ़ोल्डर को Send Only पर सेट करें, ताकि जुड़े हुए डिवाइस के बदलाव आपकी कॉपी में न आएँ।"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing: नियमों की सूची के साथ।"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: दूसरे डेवलपर ने बनाया है।"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing: दूसरे डेवलपर ने बनाया है।"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox: Dropbox जिस Mac वर्शन की सलाह देता है, उसमें यह सुविधा नहीं है। Syncthing: कंप्यूटर सीधे एक-दूसरे के साथ सिंक होते हैं।"
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "t": "Dropbox के Basic प्लान में 2 GB मुफ़्त मिलता है। एक व्यक्ति के लिए Plus में 2 TB शामिल है, जिसकी सामान्य US कीमत महीने के $11.99 या सालाना बिल करने पर महीने के $9.99 है। दिसंबर 2026 में जाँचा गया।"

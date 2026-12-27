@@ -340,6 +340,118 @@
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
     },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "दोनों में SQL लिखे बिना डेटा को क्रम में लगाया और फ़िल्टर किया जा सकता है। DataGrip में क्रम लगाने के लिए हेडर के तीरों का इस्तेमाल करें और पूरी टेबल में खोजने के लिए किसी सेल का Filter by मेनू खोलें। हेडर फ़िल्टर सिर्फ़ लोड हुई पंक्तियों में खोजता है। हमारे उदाहरण में 500 पंक्तियाँ लोड हुई थीं।"
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGrip और DBeaver दोनों टेबल, कॉलम और कीवर्ड सुझाते हैं।"
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "दोनों में सेव करने से पहले सेल में किए बदलाव के पीछे की SQL देखी जा सकती है।"
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGrip और DBeaver दोनों में मैन्युअल मोड है। इसमें बदलाव तब तक खुले रहते हैं, जब तक आप उन्हें कमिट या रोल बैक न करें।"
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGrip और DBeaver दोनों में कनेक्शन को रीड-ओनली बनाया जा सकता है। DBeaver हर बदलाव से पहले पूछ भी सकता है।"
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGrip और DBeaver दोनों इन सभी छह से कनेक्ट होते हैं। DBeaver में यह मुफ़्त है।"
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGrip और DBeaver दोनों CSV को टेबल में लोड कर सकते हैं।"
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGrip और DBeaver दोनों टेबल या क्वेरी के नतीजे एक्सपोर्ट कर सकते हैं।"
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGrip पुराने नाम के संदर्भ अपडेट करने से पहले दिखाता है कि वह नाम कहाँ-कहाँ आता है। DBeaver में सेव की गई स्क्रिप्ट में हर जगह एलियास का नाम बदलने की सुविधा अभी भी माँग के रूप में दर्ज है।"
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGrip और DBeaver दोनों आपकी टेबल के बीच के लिंक से जॉइन के मेल खाते कॉलम लिख सकते हैं।"
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGrip और DBeaver दोनों आपकी टेबल और उनके बीच के लिंक का चित्र बनाते हैं, और दोनों उस चित्र को एक्सपोर्ट कर सकते हैं।"
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGrip और DBeaver दोनों लागत के साथ ट्री दिखाते हैं, और DataGrip डायग्राम भी बना सकता है। मुफ़्त DBeaver में कुछ डेटाबेस के प्लान शामिल नहीं हैं, जैसे SQL Server और ClickHouse।"
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "पूरी टेबल की तुलना करने के लिए DBeaver Enterprise या Ultimate चाहिए। मुफ़्त DBeaver में Compare results मॉड दो खुले नतीजों की तुलना करता है और सिर्फ़ पहले से लोड हुई पंक्तियों का इस्तेमाल करता है।"
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGrip और DBeaver दोनों अंतर दिखाते हैं। DataGrip उन्हें बराबर करने वाली स्क्रिप्ट भी लिखता है। DBeaver में यह सुविधा Enterprise और Ultimate के लिए है।"
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "DBeaver में क्वेरी के नतीजों के चार्ट उसकी पेड Lite एडिशन से शुरू होते हैं।"
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGrip और DBeaver दोनों टेबल या क्वेरी के नतीजे Excel फ़ाइल के रूप में सेव कर सकते हैं। DBeaver में यह मुफ़्त है।"
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGrip और DBeaver दोनों दो कनेक्शन के बीच कॉपी कर सकते हैं।"
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGrip और DBeaver दोनों SSH टनल के ज़रिए निजी डेटाबेस तक पहुँच सकते हैं।"
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGrip PostgreSQL और MySQL को उनके अपने बैकअप टूल से सपोर्ट करता है। DBeaver में सपोर्ट किए गए डेटाबेस की अपनी सूची है।"
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "मुफ़्त DBeaver में Git के लिए एक्सटेंशन चाहिए। DataGrip में यह पहले से शामिल है।"
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "DataGrip के लिए यह सुविधा लंबे समय से माँगी जा रही है। DBeaver में यह Lite और उससे ऊपर की एडिशन में है।"
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGrip और DBeaver दोनों प्लग-इन स्वीकार करते हैं। DBeaver के प्लग-इन Eclipse समुदाय से आते हैं।"
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGrip में क्वेरी के लिए बिल्ट-इन शेड्यूलर नहीं है। DBeaver में शेड्यूलर Enterprise और Ultimate के लिए है।"
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "DataGrip का असिस्टेंट एक प्लग-इन है। इसके लिए JetBrains AI प्लान, आपकी अपनी AI key या आपके कंप्यूटर पर चलने वाला मॉडल चाहिए। मुफ़्त DBeaver की चैट OpenAI, GitHub Copilot या Ollama के ज़रिए आपके कंप्यूटर पर चलने वाले मॉडल के साथ काम करती है।"
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGrip में Claude Code जैसे एजेंट को काम करने दिया जा सकता है। मुफ़्त DBeaver में यह DataDam के ज़रिए होता है। यह ऑनलाइन सेवा है, जिसमें साइन इन करना पड़ता है। इसे अपने कंप्यूटर पर चलाने के लिए पेड सुविधा चाहिए।"
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaver Lite और उससे ऊपर की एडिशन में MongoDB से कनेक्ट होता है।"
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGrip दोनों से बुनियादी सपोर्ट के साथ कनेक्ट होता है। मुफ़्त DBeaver में दोनों सूचीबद्ध हैं।"
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGrip में PostgreSQL डीबगर नहीं है। मुफ़्त DBeaver में एक्सटेंशन चाहिए, और आपके सर्वर में भी एक एक्सटेंशन होना चाहिए।"
+    },
     "rev:dbeaver:st:everyday-query.heading": {
       "h": "12aaa773da4a",
       "t": "क्या DBeaver रोज़मर्रा की क्वेरी संभाल सकता है?"

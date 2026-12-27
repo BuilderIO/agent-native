@@ -404,6 +404,10 @@
       "h": "d5c038e7fce2",
       "t": "EffectCraft के लिए मॉड"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "दोनों में पोज़िशन, स्केल, रोटेशन और ओपैसिटी के कीफ़्रेम बनाए जा सकते हैं।"
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "t": "EffectCraft .aep और .aepx प्रोजेक्ट्स पढ़ता है और उन्हें खोलने से पहले बताता है कि वह किन चीज़ों को संभाल नहीं सकता।"
