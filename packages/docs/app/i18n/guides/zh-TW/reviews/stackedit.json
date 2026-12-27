@@ -361,20 +361,20 @@
       "t": "適合用來整理連結筆記，如果您不在意是否為開源軟體"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 刪減書籍並儲存的速度最快，MarkText 匯出 HTML 和 PDF 的速度最快。**Zettlr 刪減並儲存約需 0.3 秒，MarkText 約需 3.6 秒。MarkText 匯出 HTML 不到半秒，Zettlr 約需 4.6 秒；匯出 PDF 約需 1.8 秒，Zettlr 約需 5.7 秒。兩款應用程式匯出的內容都保留了書中每個字母；刪減作業完成後，依照預期只留下書籍的最後一行。"
+      "h": "cec9c8690a37",
+      "t": "在 Mac 上，**Zettlr 在剪下幾乎整本書以及將其儲存為 PDF 時較快，而 Typora 在儲存為網頁時較快。** 剪下操作在 Typora 約花費 1.86 秒，在 Zettlr 為 0.24 秒。匯出 PDF 在 Typora 約花費 6.2 秒，在 Zettlr 為 3.7 秒；匯出網頁（HTML）則在 Typora 約為 1.9 秒，Zettlr 為 2.8 秒。兩款應用程式在兩種匯出格式中都完整保留了書中的每一個字母。"
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "在 Linux 上測試 MarkText 和 Zettlr，各進行三輪。這次測試未包含 Typora。"
+      "h": "741bb8d2cbe8",
+      "t": "在 Mac 上測試 Typora 與 Zettlr，各六輪。MarkText 未參與此項測試。"
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "2026 年 12 月 26 日，我們在一台 Linux 電腦（Ubuntu 24.04、8 個虛擬 CPU、16 GB 記憶體）上為 MarkText 0.24.0 和 Zettlr 4.11.1 計時。兩者都使用官方 Linux 版本，無須帳戶或登入。Zettlr 使用內建的 Pandoc，MarkText 則需要額外安裝一個系統程式庫才能啟動。我們在兩個應用程式中使用同一本 Markdown 書籍，也就是加入兩行文字的 Moby-Dick，檔案大小為 1,828,228 位元組；每個應用程式各測三輪，每輪交替先啟動的應用程式。每項工作以中間時間計算，另加每項工作 0.1 秒且不扣除；只有至少有一個應用程式耗時一秒以上的工作才列入計算。剪下測試會選取全部內容，但保留最後一行 End，接著剪下並儲存；兩個應用程式在剪下和儲存按鍵之間都固定停頓 230 毫秒；扣除這段停頓後，兩者輸入的文字相同。HTML 匯出使用各應用程式內建的 HTML 匯出功能；PDF 則使用 Zettlr 的 Simple PDF 設定檔和 MarkText 的 PDF 匯出功能。匯出計時從最後一次點擊開始。接著再等一秒，確認完成的檔案已停止變動，並從每次匯出時間扣除這一秒。我們在點擊後 0.3 秒首次檢查檔案是否出現，因此較短的匯出時間仍會至少顯示這個數字；所以 MarkText 的 HTML 匯出時間可能比顯示的更短。我們將每個匯出檔案的內容與原書逐一比對：包括 Pandoc 產生的清單編號在內，每個字母都必須依序相同。"
+      "h": "15c2a61813ae",
+      "t": "2026 年 12 月 26 日，我們在一台配備 Apple M4 晶片、16 GB 記憶體並執行 macOS 26.6.2 的 Mac mini 上，測試了 Typora 1.14.18 與 Zettlr 4.11.1 的速度。我們在兩款應用程式中使用相同的 Markdown 書籍，即《白鯨記》（Moby-Dick）全文加上兩行文字（共 1,828,228 位元組），以及用於剪下作業的最後一行 End，各進行六輪測試，每款應用程式各有三輪先執行。每項作業取中間值計分，每項作業有十分之一秒的緩衝不扣分，且只有當至少一款應用程式耗時一秒以上（即使排除任一單輪測試亦然）時，該項作業才納入計分。剪下作業會選取除最後一行 End 之外的所有內容，然後剪下並儲存，兩款應用程式在剪下與儲存按鍵之間皆固定暫停 230 毫秒；該暫停時間包含在兩者的剪下時間內，若扣除該時間，Typora 將得 34.7 分，評級仍為 D。HTML 匯出採用各應用程式內建的 HTML 匯出功能，PDF 匯出則使用 Typora 的 PDF 匯出與 Zettlr 的 Simple PDF 設定檔。每次匯出從最後一次點擊開始計時，並在成品檔案完整且正確時停止。我們比對了每個匯出檔案的內容與原書：檢查每個字母的順序，包含 Zettlr 的 HTML 寫成清單編號的章節數字。在前三輪測試中，macOS 的通知服務在背景處於啟用狀態；我們沒有看到任何通知蓋過應用程式視窗，但我們是在每項作業前後檢查，而非作業進行期間。我們也反覆為相同的小型作業計時，以觀察這台 Mac 的穩定度。第一次檢查時時間波動為 5.1%，略高於我們 5% 的上限；第二次檢查則為 4.5%。若單一應用程式的時間變動 5.1%，Zettlr 的評級可能會變為 B。若兩款應用程式的時間同時朝相反方向變動該幅度，Typora 則可能獲得 C。"
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "只對 MarkText 和 Zettlr 在 Linux 上計時。Typora 未納入這次測試，因此這裡沒有速度評分。"
+      "h": "9b2514c40996",
+      "t": "此測試僅在 Mac 上針對 Typora 與 Zettlr 進行計時。MarkText 未參與此項測試，因此在此沒有速度評級。測試範圍涵蓋單台 Mac 上使用上述兩個指定版本處理一本長篇純文字 Markdown 書籍，且採用 Zettlr 的 Simple PDF 設定檔而非 LaTeX 編譯。圖片較多的書籍或 LaTeX PDF 可能會得出不同的結果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -419,6 +419,74 @@
     "gr:reviews/stackedit:Typora:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評分"
+    },
+    "rev:stackedit:speed": {
+      "h": "1919390e6960",
+      "t": "我們在 Mac 上測試了 StackEdit 與 Zettlr 的速度。Typora 未參與此項測試。"
+    },
+    "rev:stackedit:perf": {
+      "h": "7a5aadbd63d0",
+      "t": "**Zettlr 在三項編輯操作中皆較快完成。** 貼上文件在 StackEdit 花了 1.53 秒，在 Zettlr 花了 0.23 秒。取代 5,881 處文字在 StackEdit 花了 2.95 秒，在 Zettlr 花了 0.41 秒。復原該變更則分別花了 2.07 秒與 0.36 秒。StackEdit 的時間包含更新文字旁格式化預覽的時間。"
+    },
+    "rev:stackedit:perfText.summary": {
+      "h": "7a5aadbd63d0",
+      "t": "**Zettlr 在三項編輯操作中皆較快完成。** 貼上文件在 StackEdit 花了 1.53 秒，在 Zettlr 花了 0.23 秒。取代 5,881 處文字在 StackEdit 花了 2.95 秒，在 Zettlr 花了 0.41 秒。復原該變更則分別花了 2.07 秒與 0.36 秒。StackEdit 的時間包含更新文字旁格式化預覽的時間。"
+    },
+    "rev:stackedit:perfText.scope": {
+      "h": "1919390e6960",
+      "t": "我們在 Mac 上測試了 StackEdit 與 Zettlr 的速度。Typora 未參與此項測試。"
+    },
+    "rev:stackedit:perfText.method": {
+      "h": "31e2169a89e2",
+      "t": "2026 年 12 月 26 日，我們在同一台 Mac 上於 Chrome 中執行 StackEdit，並以桌面應用程式執行 Zettlr 4.11.1。我們在登出狀態下載入 StackEdit，並在編輯前斷開網路。腳本將同一份 Markdown 文件貼入各自空白的編輯器中。我們將所有出現的 Draft 取代為 Final，然後復原該變更。我們從編輯開始計時直到格式化文字更新完成，並在事後檢查整份文件。我們進行了三輪測試，輪流讓其中一款編輯器先執行，取中間值作為最終成績。"
+    },
+    "rev:stackedit:perfText.limits": {
+      "h": "a37d3f89f2ff",
+      "t": "我們測試的是一份包含 294 個表格、共 250,000 字元的文件。較短的筆記實際感受可能會有所不同。"
+    },
+    "rev:stackedit:perfText.evidence": {
+      "h": "3cb9c51f4618",
+      "t": "我們如何為編輯操作計時並檢查結果"
+    },
+    "hl:stackedit[0].text": {
+      "h": "c9338d31988f",
+      "t": "StackEdit 已經完全取代我所有的 Markdown 筆記寫作。這是一款極佳的免費小型 PWA，保持簡單並能把事情做好。"
+    },
+    "hl:stackedit[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:stackedit[1].text": {
+      "h": "6275e1b5d7a0",
+      "t": "……以瀏覽器為基礎、易於使用，且能輕鬆與 git 儲存庫同步。我用它來記錄 D&D 跑團筆記，而且它們會自動轉換成 GitHub Pages。"
+    },
+    "hl:stackedit[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[2].text": {
+      "h": "50d8bf44ac50",
+      "t": "我超愛 StackEdit，它可以同步到 Google Drive，支援 Markdown、多資料夾以及資料夾內的子資料夾。"
+    },
+    "hl:stackedit[2].source": {
+      "h": "79d55aa63f58",
+      "t": "Hacker News, 2018"
+    },
+    "hl:stackedit[3].text": {
+      "h": "e074792642c6",
+      "t": "……因為在手機上編輯時遇到 Bug 所以停用了。而且過去兩年它基本上處於被棄置的狀態……"
+    },
+    "hl:stackedit[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[4].text": {
+      "h": "80495703bae9",
+      "t": "已經不再開發了，我遇到了很多 Bug。"
+    },
+    "hl:stackedit[4].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
     }
   }
 }

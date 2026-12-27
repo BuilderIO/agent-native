@@ -199,8 +199,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
-        status: "Not compared",
+          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
@@ -307,11 +307,6 @@ export const gradeReasons: Partial<
       },
     },
     Emdash: {
-      Compatibility: {
-        sentence:
-          "We couldn’t select the project folders in Emdash because the Mac’s file picker required an extra permission to control it.",
-        status: "Not tested",
-      },
       Performance: {
         sentence:
           "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare.",
@@ -1202,7 +1197,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
@@ -1832,7 +1827,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },
@@ -1852,7 +1847,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "CapCut has a speed grade in our CapCut comparison. Concat wasn’t in that test, and we haven’t finished testing it, so we don’t compare their speed here yet.",
+          "CapCut has a speed grade in our CapCut comparison. We’ll compare the two here after two more rounds with Concat, because its times varied too much in the first three.",
         status: "Not compared",
       },
     },
@@ -1864,8 +1859,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Concat opens our ten-minute test edit and jumps to all eight points we check. We haven’t finished testing its import and export, so there’s no speed grade yet.",
-        status: "Not compared",
+          "In our first three rounds, Concat’s times for opening a project and importing clips varied too much. We’re running two more rounds before we grade its speed.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
@@ -2545,7 +2540,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t finished timing Photoshop for this comparison yet.",
+          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
         status: "Not tested",
       },
     },

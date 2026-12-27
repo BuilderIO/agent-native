@@ -389,8 +389,8 @@
       "t": "**Elige la app de escritorio de NoteCraft para abrir cuadernos antiguos** y guardar páginas en carpetas de las que puedas hacer copias de seguridad. Conserva los originales hasta que confíes en la copia.\n\n**Elige AFFiNE para empezar de cero** con una mezcla de escritura y bocetos. Quédate con OneNote para cuadernos compartidos o cuando los trazos del lápiz deban permanecer exactamente donde los pusiste.\n\nConsulta con tu centro educativo o empresa antes de llevarte una copia de un cuaderno que les pertenezca."
     },
     "cmp:onenote:method": {
-      "h": "25d52b164dd9",
-      "t": "El menú File funcionó en la versión web 0.0.42 de NoteCraft, pero se bloqueó en la versión 0.0.34 de Agent-Native Desktop.\n\nConsultamos guías universitarias y documentación sobre la importación de cuadernos de OneNote. No pudimos confirmar si se puede iniciar la versión actual sin una cuenta.\n\nNoteCraft obtiene una C en Funciones. En Agent-Native Desktop, NoteCraft 0.0.34 dio un error al intentar exportar desde Send Page, así que no pudimos sacar un cuaderno. La edición que ofrecemos tampoco incluye grabación de audio ni bloqueo de secciones.\n\nHomebrew muestra una nueva versión de OneNote para Mac en cada uno de los 12 meses que comprobamos.\n\nLa nota de Desarrollo de AFFiNE bajó de C a D al excluir las versiones preliminares, las actualizaciones para móviles y los números de versión sin notas de publicación.\n\nUsamos NoteCraft 0.0.42 en un Mac con notas propias. También ejecutamos su herramienta de importación con cinco cuadernos reales de asignaturas que estudiantes habían compartido públicamente, y abrimos uno de los cinco en NoteCraft. Como esos cuadernos pertenecen a otras personas, no los mostramos. Para AFFiNE usamos el código y la documentación publicados de la versión 0.27.4. Creamos el tablero y la página de AFFiNE que aparecen en las imágenes en la versión 0.27.4 para Mac. El 24 de diciembre de 2026, probamos NoteCraft 0.0.34 en Agent-Native Desktop 0.2.2099 en un Mac. Cerramos y volvimos a abrir la app, hicimos clic en File e intentamos exportar un cuaderno. No iniciamos sesión en OneNote. No incluimos en la tabla de funciones la organización de notas en cuadernos y secciones, porque no pudimos comprobarla en OneNote. La imagen de OneNote es de Microsoft.\n\nCada opinión es una persona describiendo su propia experiencia. Las fuentes de las opiniones de los usuarios de cada app aparecen junto a sus reseñas. La puntuación cuenta los comentarios positivos como uno y los sentimientos mixtos como medio, así que 100 indicaría que todo el mundo la recomienda. Una app solo recibe una nota cuando tenemos 10 opiniones sobre ella; las listas de errores nunca cuentan, porque la gente acude a ellas cuando algo falla.\n\nLa exposición de las imágenes es un plan de muestra. Las estampas son obras auténticas de Katsushika Hokusai, procedentes de la colección Open Access de The Met."
+      "h": "669c426202f7",
+      "t": "El menú Archivo funcionó en la versión web 0.0.42 de NoteCraft, pero se congeló en la 0.0.34 en Agent-Native Desktop.\n\nUsamos guías universitarias y documentación para importar blocs de notas de OneNote. No teníamos OneNote instalado y no pudimos leer las páginas de ayuda propias de Microsoft, así que dejamos sin verificar si la versión actual arranca sin una cuenta.\n\nNoteCraft obtiene una C en Funciones. En Agent-Native Desktop, NoteCraft 0.0.34 dio un error al intentar exportar desde Enviar página, así que no pudimos sacar un bloc de notas. La edición que ofrecemos tampoco tiene grabación de audio ni bloqueos de sección.\n\nHomebrew lista una nueva versión de OneNote para Mac en cada uno de los 12 meses que comprobamos.\n\nLa nota de Desarrollo de AFFiNE bajó de C a D después de que excluyéramos vistas previas, actualizaciones móviles y números de versión sin notas de lanzamiento.\n\nUsamos NoteCraft 0.0.42 en un Mac con notas nuestras. También ejecutamos su herramienta de importación en cinco blocs de notas de cursos reales que los estudiantes habían compartido públicamente, y abrimos uno de los cinco en NoteCraft. Como esos blocs de notas pertenecen a otras personas, no los mostramos. Para AFFiNE usamos su código y documentación publicados de la versión 0.27.4. Hicimos nosotros mismos el tablero y la página de AFFiNE de las imágenes, en la versión 0.27.4 en un Mac. El 24 de diciembre de 2026 probamos NoteCraft 0.0.34 en Agent-Native Desktop 0.2.2099 en un Mac. Lo cerramos y volvimos a abrir, hicimos clic en Archivo e intentamos exportar un bloc de notas. No iniciamos sesión en OneNote. Dejamos fuera de la tabla de funciones la clasificación de notas en blocs y secciones, porque no pudimos comprobarla en OneNote. La imagen de OneNote es de la propia Microsoft.\n\nCada informe es una persona describiendo su propio uso. Las fuentes de opinión de los usuarios de cada aplicación se listan junto a sus informes. La puntuación cuenta los elogios como uno y las opiniones mixtas como la mitad, de modo que 100 significaría elogios de todo el mundo. Una aplicación solo recibe nota cuando tenemos 10 informes sobre ella, y las listas de informes de errores nunca cuentan, porque la gente va allí cuando algo falla.\n\nLa exposición de nuestras imágenes es un plano de muestra. Las estampas son obras reales de Katsushika Hokusai, de la colección Open Access del Met."
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -413,8 +413,8 @@
       "t": "La app de escritorio de NoteCraft graba sonido, pero la versión de Agent-Native no puede. AFFiNE graba reuniones, solo en un Mac."
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "d8cefc6e3d21",
-      "t": "La app de escritorio de OneNote puede convertir los trazos del lápiz en texto escrito. NoteCraft requiere configurar primero su lector de texto, diseñado para texto impreso, así que es de esperar que cometa errores. No lo hemos probado. No pudimos confirmar que AFFiNE convierta la escritura a mano en texto escrito en sus menús, documentación ni código público."
+      "h": "ef84c285f10b",
+      "t": "La aplicación de escritorio de OneNote puede convertir trazos de lápiz en texto escrito. NoteCraft necesita configurar primero su lector de texto, y está pensado para texto impreso, así que es de esperar que haya errores. No lo hemos probado. La barra de herramientas de pincel de la pizarra de AFFiNE solo cambia el grosor y el color del trazo, y convertir trazos a texto sin formato da como resultado \"Brush Stroke\" sin leer la escritura a mano."
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
@@ -449,8 +449,8 @@
       "t": "OneNote para Windows permite guardar un bloc de notas en el ordenador. Esa opción no está disponible en Mac. La app de escritorio propia de NoteCraft guarda cada página en una carpeta del ordenador. En Agent-Native Desktop, NoteCraft conserva tus notas en el Mac entre cada inicio, dentro de la app."
     },
     "cmp:onenote:row:no-account.note": {
-      "h": "d0a346e81a5d",
-      "t": "Encontramos instrucciones para iniciar una edición antigua de Windows sin iniciar sesión, pero no pudimos confirmarlo para la versión actual."
+      "h": "1a8024dd0b23",
+      "t": "Encontramos una guía de 2021 para iniciar una edición anterior de Windows sin iniciar sesión, pero no teníamos OneNote instalado para comprobar la versión actual y no pudimos leer las páginas de ayuda propias de Microsoft para confirmar si eso sigue funcionando."
     },
     "cmp:onenote:row:linux.note": {
       "h": "011f48840d69",
@@ -585,24 +585,24 @@
       "t": "No probado"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "No lo hemos cronometrado, porque no tenemos el mismo bloc configurado en cada app."
+      "h": "0521e4c9d91f",
+      "t": "No iniciamos sesión en OneNote, así que no teníamos ningún bloc de notas allí para cronometrar."
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
+      "h": "51e3a01219f2",
+      "t": "No probado"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "Pegamos en NoteCraft, en un Mac, una guía de unas 176,000 palabras. Se pegó todo el texto, pero la página se quedó arriba, así que nuestro cronómetro no podía detectar cuándo había terminado el pegado."
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft guardó toda nuestra nota de 176.271 palabras, pero al copiarla como texto sin formato, faltaban las 1.332 palabras de sus tablas. Eso dejó solo dos tareas para comparar, y una nota de velocidad necesita tres."
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
+      "h": "f83d298e6751",
+      "t": "Sin nota"
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.s": {
-      "h": "566b62c448fb",
-      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para calificar las opiniones de los usuarios de NoteCraft."
+      "h": "1e63d9eb63dd",
+      "t": "No encontramos informes recientes de primera mano sobre NoteCraft. Una nota necesita 10."
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",

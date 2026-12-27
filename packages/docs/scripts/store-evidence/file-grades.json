@@ -696,6 +696,13 @@
         "total": 10,
         "label": "Projects that kept the exact edit",
         "detail": "T3 Code 0.1.18 saved the exact edit in all 10 published npm projects. We used its Files editor in Chromium on Ubuntu 24.04 to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
+      },
+      "Emdash": {
+        "method": "save",
+        "passed": 10,
+        "total": 10,
+        "label": "Projects that kept the exact edit",
+        "detail": "Emdash 1.2.26 on macOS 27.2 saved the exact edit in all 10 published npm projects. We opened the projects together in a local repository and used Emdash’s Files editor to add “Example ” at the start of each package description. We checked all 74 files and found no other changes. We didn’t use an AI agent or reopen the projects in another editor."
       }
     }
   },

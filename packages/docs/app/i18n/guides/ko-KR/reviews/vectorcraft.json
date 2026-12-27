@@ -181,8 +181,8 @@
       "t": "**단순한 도형으로 로고를 만들고 각 요소를 계속 조정할 수 있습니다.** Pathfinder로 도형을 합치거나 다른 도형에서 잘라내기 전까지 요소가 분리된 상태로 유지됩니다. SVG-Edit에서는 할 수 없는 작업입니다."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "기하학적인 산과 해 모양 로고를 선택하고 아트보드 옆에 Pathfinder 패널을 연 VectorCraft 0.25.3"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3에서 기하학적 산 로고를 200%로 확대한 화면으로, 노란색 태양과 초록색 능선이 두 개의 별도 개체로 선택되어 있고 오른쪽에 Pathfinder 도구가 표시되어 있습니다"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": "가 포함되어 있습니다. 서버를 실행하지 않고 코드를 확인했습니다."
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft는 SVG, PNG, PDF로 내보냅니다. Illustrator는 SVG와 PDF로 내보내며, Illustrator의 PNG 내보내기는 확인하지 못했습니다."
+      "h": "b36c0211a3fc",
+      "t": "두 앱 모두 SVG, PNG, PDF 파일을 저장할 수 있습니다."
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "두 앱 모두 표면에 부드럽게 색을 섞는 그라디언트 메쉬를 지원합니다. VectorCraft의 그라디언트 메쉬는 직접 테스트하지 않았습니다."
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "VectorCraft 0.25.3에서 Pathfinder Minus Front로 초록색 능선에서 태양을 잘라내어 하나의 패인 패스로 만든 동일한 산 로고"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Illustrator 대안을 찾는 데 10년 넘게 보냈습니다. 손에 익은 감각과 특정 워크플로가 결국 발목을 잡곤 했죠. VectorCraft는 정말 거의 다 왔습니다."
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "VectorCraft를 써본 뒤로는 Inkscape를 다시 사용하는 모습을 상상하기 어렵네요."
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "가변 폰트 처리가 정말 별로입니다. 현재 슬라이더 컨트롤이 없습니다."
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }

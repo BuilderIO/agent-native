@@ -181,8 +181,8 @@
       "t": "**Puede crear un logotipo con formas sencillas y seguir ajustando sus elementos.** Los elementos permanecen separados hasta que usa Pathfinder para unirlos o recortar uno de otro, algo que SVG-Edit no puede hacer."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3 con un logotipo geométrico de montaña y sol seleccionado y el panel Pathfinder abierto junto al tablero de trabajo"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 con zoom al 200 % sobre un logotipo geométrico de montaña, con el sol amarillo y la cresta verde seleccionados como dos objetos independientes y las herramientas de Buscatrazos mostradas a la derecha"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": " para dibujar e inspeccionar diseños. Revisamos ese código sin ejecutar el servidor."
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft exporta SVG, PNG y PDF. Illustrator exporta SVG y PDF; no hemos confirmado que Illustrator permita exportar PNG."
+      "h": "b36c0211a3fc",
+      "t": "Ambas aplicaciones pueden guardar archivos SVG, PNG y PDF."
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "Ambos admiten mallas de degradado para mezclar colores suavemente sobre una superficie. No hemos probado personalmente la malla de degradado en VectorCraft."
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "El mismo logotipo de montaña en VectorCraft 0.25.3 después de que la opción Menos frente de Buscatrazos recorte el sol de la cresta verde en un único trazado con muesca"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Pasé más de una década buscando una alternativa a Illustrator. La memoria muscular y ciertos flujos de trabajo concretos acabaron ganando. VectorCraft se acerca muchísimo."
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "Es muy difícil imaginar volver a usar Inkscape después de haber probado VectorCraft."
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "El manejo de las fuentes variables es pésimo. Actualmente no hay controles deslizantes."
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }
