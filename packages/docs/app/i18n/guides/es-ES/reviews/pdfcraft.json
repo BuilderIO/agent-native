@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 · PdfCraft 0.23.2 para Mac, su herramienta de línea de comandos y su versión web"
     },
     "rev:pdfcraft:choice": {
-      "h": "f98efc0e80dd",
-      "t": "Una alternativa gratuita a Adobe Acrobat para editar PDF"
+      "h": "01b692a07a81",
+      "t": "Un editor de PDF gratuito que recuerda a Acrobat"
     },
     "rev:pdfcraft:reason": {
       "h": "7013e9bf3a5f",
@@ -33,12 +33,12 @@
       "t": "Algunas herramientas aparecen como “Ready” y otras están atenuadas. Que un botón le resulte familiar no significa que la función esté disponible."
     },
     "rev:pdfcraft:comparison": {
-      "h": "de70d2f3109f",
-      "t": "¿Qué herramientas de Acrobat perdería?"
+      "h": "a29d70e0a4bc",
+      "t": "Funciones: ¿puede PdfCraft sustituir a Acrobat?"
     },
     "rev:pdfcraft:tradeoff": {
-      "h": "4f75ef7e7ae8",
-      "t": "**Conserve Acrobat para añadir sellos de tiempo de confianza a las firmas.** PdfCraft permite leer, comentar y reorganizar páginas, pero necesitará otra aplicación para escanear documentos en papel."
+      "h": "eeae212024fa",
+      "t": "PdfCraft permite leer, comentar y reorganizar páginas, **pero no puede añadir una marca de tiempo de firma de confianza** como Acrobat ni escanear directamente desde un escáner de papel sin una app aparte."
     },
     "rev:pdfcraft:takeaway": {
       "h": "d467a0732346",
@@ -53,32 +53,32 @@
       "t": "PdfCraft es un editor de PDF gratuito para combinar archivos, reorganizar páginas y rellenar formularios. En nuestra prueba, cambiar una palabra desplazó el diseño y, al ocultar texto, este siguió ahí."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "e7024fa510b2",
-      "t": "Si oculta el nombre de un cliente en un PDF, **¿alguien podría encontrarlo todavía en el archivo**?"
+      "h": "5977d1e925ac",
+      "t": "PdfCraft es un editor gratuito para combinar PDF y rellenar formularios. Si oculta un nombre con un recuadro negro, **¿puede alguien seguir encontrándolo en el archivo**?"
     },
     "rev:pdfcraft:v.good[0]": {
-      "h": "c331458b2852",
-      "t": "**Localice una página por su miniatura.** Puede detectar una página escaneada al revés o duplicada en un documento largo sin abrir cada página."
+      "h": "7df1cbe888ac",
+      "t": "**Las miniaturas de las páginas facilitan la navegación por documentos PDF largos.** Al combinar archivos con la herramienta de línea de comandos, cada uno recibe un marcador con sus marcadores originales debajo."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "4083dad738aa",
-      "t": "**Rellene formularios corrientes.** Tres formularios conservaron las respuestas en otro lector después de guardarlos desde la línea de comandos. Compruébelos en Acrobat si es el programa que usa el destinatario."
+      "h": "34991d41067b",
+      "t": "**Puede rellenar formularios normales.** Las respuestas guardadas con la herramienta de línea de comandos aparecieron en otro lector, pero compruébelas en Acrobat si el destinatario usa ese programa."
     },
     "rev:pdfcraft:v.good[2]": {
-      "h": "6bdfd55e31c7",
-      "t": "**Trabaje sin conexión y sin una cuenta.** La aplicación de escritorio funciona en Mac, Windows y Linux, y sus creadores afirman que no recopila datos de uso."
+      "h": "900918efc807",
+      "t": "**La app de escritorio funciona sin conexión.** No necesita una cuenta y sus creadores afirman que no recopilan datos de uso. Hay versiones para Mac, Windows y Linux."
     },
     "rev:pdfcraft:v.good[3]": {
-      "h": "9f49f7f06f43",
-      "t": "**El editor web guarda una copia.** Busca en Descargas el PDF editado. Tu original se queda donde lo dejaste."
+      "h": "bed4e0408191",
+      "t": "**La versión que instala Get deja intacto el original.** Save guarda una copia en Downloads."
     },
     "rev:pdfcraft:v.bad[0]": {
-      "h": "d469ddca5b66",
-      "t": "**No confíe en PdfCraft para ocultar información sensible.** Un nombre tapado puede seguir apareciendo en la descripción de una imagen, que un lector de pantalla lee en voz alta. En Mac, una acción para ocultar información borró la foto que había detrás de la palabra."
+      "h": "24b98188d08c",
+      "t": "**No confíe en ella para ocultar información confidencial.** Al tapar una etiqueta en la app para Mac, se borró la foto que había detrás; en cambio, la herramienta de línea de comandos dejó la palabra en descripciones ocultas que los lectores de pantalla pueden leer."
     },
     "rev:pdfcraft:v.bad[1]": {
-      "h": "f5b73cbcffa6",
-      "t": "**Cambiar una palabra puede desplazar una lista entera.** Revise las viñetas y las sangrías después de editar el texto. PdfCraft también advierte que al exportar a Word se pierde el diseño."
+      "h": "c5b956adabe1",
+      "t": "**Una pequeña edición puede desplazar el diseño.** Al sustituir una palabra con la herramienta de línea de comandos, se movieron las viñetas y las sangrías de la página. Sus creadores también advierten que la exportación a Word pierde el diseño."
     },
     "rev:pdfcraft:v.bad[2]": {
       "h": "459b8a6e62b9",
@@ -89,48 +89,48 @@
       "t": "**Compruebe el tamaño del papel y el color.** Algunos usuarios han informado de que se usa A3 en lugar de A4 y de que las páginas salen en color aunque esté seleccionada la escala de grises."
     },
     "rev:pdfcraft:v.bad[4]": {
-      "h": "c68db2299255",
-      "t": "**Asigne un nombre de archivo nuevo a la herramienta de línea de comandos.** De forma predeterminada, sobrescribe el original, como ocurrió cuando guardamos sin poner un nombre nuevo."
+      "h": "af3bd532ee4b",
+      "t": "**Asigne un nombre de archivo nuevo a la herramienta de línea de comandos.** De forma predeterminada, sobrescribe el original, como ocurrió cuando guardamos sin indicar un nombre nuevo."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
       "t": "Páginas de una guía de viaje en PdfCraft, con herramientas a la izquierda y una página seleccionada entre las miniaturas del centro"
     },
     "rev:pdfcraft:slides[0].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "Earth at Night de la NASA abierto en PdfCraft, con una lista de herramientas a la izquierda, pliegos de dos páginas en el centro y marcadores a la derecha"
+      "h": "021490284b6d",
+      "t": "Vista Organize pages de PdfCraft con un PDF ficticio de tres páginas. Al pulsar el botón de rotación debajo de la página dos, esta gira en el sentido de las agujas del reloj en cuatro cuartos de vuelta hasta quedar derecha."
     },
     "rev:pdfcraft:slides[0].clip.alt": {
       "h": "021490284b6d",
       "t": "Vista Organize pages de PdfCraft con un PDF ficticio de tres páginas. Al pulsar el botón de rotación debajo de la página dos, esta gira en el sentido de las agujas del reloj en cuatro cuartos de vuelta hasta quedar derecha."
     },
     "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "La vista Organizar páginas de PdfCraft con un PDF inventado de tres páginas. Al hacer clic en el botón de rotar bajo la página dos, gira en sentido horario cuatro cuartos de vuelta hasta quedar derecha."
+      "h": "6454c9a4c2ff",
+      "t": "Vista Organize pages de PdfCraft con un PDF ficticio de dos páginas. Al pulsar la miniatura de la página 2, esta queda seleccionada y Pages selected cambia de 1 a 2; después, al pulsar la página 1, vuelve a seleccionarse esa página."
     },
     "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "La vista Organizar páginas de PdfCraft con un PDF inventado de tres páginas. Al hacer clic en el botón de rotar bajo la página dos, gira en sentido horario cuatro cuartos de vuelta hasta quedar derecha."
+      "h": "6454c9a4c2ff",
+      "t": "Vista Organize pages de PdfCraft con un PDF ficticio de dos páginas. Al pulsar la miniatura de la página 2, esta queda seleccionada y Pages selected cambia de 1 a 2; después, al pulsar la página 1, vuelve a seleccionarse esa página."
     },
     "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "La vista Organizar páginas de PdfCraft con un PDF inventado de dos páginas. Al hacer clic en la miniatura de la página 2 se selecciona y cambia Páginas seleccionadas de 1 a 2; luego al hacer clic en la página 1 vuelve a seleccionarse esa página."
+      "h": "4636059a8485",
+      "t": "Vista de corrección de texto de PdfCraft con una página ficticia que solo contiene una imagen. Al ejecutar OCR, lee la línea Harbor ferry at nine y dibuja un recuadro alrededor de cada una de sus cuatro palabras."
     },
     "rev:pdfcraft:slides[2].caption": {
       "h": "0f07397b7d54",
       "t": "La página es ficticia."
     },
     "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "La vista Organizar páginas de PdfCraft con un PDF inventado de dos páginas. Al hacer clic en la miniatura de la página 2 se selecciona y cambia Páginas seleccionadas de 1 a 2; luego al hacer clic en la página 1 vuelve a seleccionarse esa página."
+      "h": "4636059a8485",
+      "t": "Vista de corrección de texto de PdfCraft con una página ficticia que solo contiene una imagen. Al ejecutar OCR, lee la línea Harbor ferry at nine y dibuja un recuadro alrededor de cada una de sus cuatro palabras."
     },
     "rev:pdfcraft:slides[2].clip.caption": {
       "h": "0f07397b7d54",
       "t": "La página es ficticia."
     },
     "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "La vista de corrección de texto de PdfCraft con una página inventada que es solo una imagen. Al ejecutar OCR lee la línea Harbor ferry at nine y dibuja un recuadro alrededor de cada una de sus cuatro palabras."
+      "h": "9998b5e8c7fc",
+      "t": "Earth at Night de NASA abierto en PdfCraft, con una lista de herramientas a la izquierda, páginas dobles en el centro y marcadores a la derecha"
     },
     "rev:pdfcraft:slides[3].credit.text": {
       "h": "06552eff6885",
@@ -169,8 +169,8 @@
       "t": "Get instala la edición web. Comprobamos Save con PdfCraft 0.23.2 en Agent-Native Desktop 0.2.2099 y comparamos la interfaz en las apps para Mac."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "13ca2f14b8f1",
-      "t": "Nuestros 23 PDF incluían tres originales y 20 creados a partir de presentaciones publicadas. Por separado, dividimos un libro en diez archivos y rellenamos tres formularios desde la línea de comandos en Mac. Comprobamos las respuestas en MuPDF, no en Acrobat."
+      "h": "0a690eb74880",
+      "t": "Nuestros 23 PDF incluían tres originales y 20 creados a partir de presentaciones publicadas. Por separado, dividimos un libro en diez archivos y comprobamos las respuestas de tres formularios en MuPDF, no en Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "587805e33202",
@@ -197,8 +197,8 @@
       "t": "¿Qué cambia al guardar un PDF en PdfCraft?"
     },
     "rev:pdfcraft:compat.body": {
-      "h": "664c34cb15a0",
-      "t": "**Compruebe la copia guardada en su lector habitual.** La nota del archivo solo evalúa la rotación y la eliminación de páginas. No indica si un formulario conservó las respuestas o si un nombre desapareció de todas partes."
+      "h": "674bfb3de2ee",
+      "t": "**Compruebe la copia guardada en su lector habitual.** La nota del archivo solo evalúa el giro y la eliminación de páginas."
     },
     "rev:pdfcraft:compat.evidence": {
       "h": "9fdb26421f37",
@@ -209,8 +209,8 @@
       "t": "Qué aporta"
     },
     "rev:pdfcraft:compat.table.takeaway": {
-      "h": "134607ffe3d2",
-      "t": "Conserve los originales firmados. Compruebe por separado los formularios, las ediciones de texto y la información oculta antes de compartir una copia."
+      "h": "e28a2730cc24",
+      "t": "Revise visualmente las páginas guardadas después de editarlas, conserve intactos los originales firmados y compruebe por separado las ediciones de texto, los formularios y la ocultación de información."
     },
     "rev:pdfcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -225,32 +225,32 @@
       "t": "10 de 23 se veían bien"
     },
     "rev:pdfcraft:compat.table.row[0].c[1]": {
-      "h": "5b43e510ab1e",
-      "t": "Los 23 PDF conservaron la primera página rotada y la segunda eliminada. Revisamos 91 de 886 páginas. Seis archivos mostraron diferencias y siete estuvieron demasiado reñidos como para decidir."
+      "h": "c3f1e4510036",
+      "t": "Los 23 PDF conservaron la primera página girada y la segunda eliminada. De 91 páginas de un total de 886, 10 archivos se veían bien, seis mostraban diferencias y en siete el resultado no fue concluyente."
     },
     "rev:pdfcraft:compat.table.row[1].c[0]": {
       "h": "d9c19d970804",
       "t": "Certificación invalidada"
     },
     "rev:pdfcraft:compat.table.row[1].c[1]": {
-      "h": "da786e7b1512",
-      "t": "Haga los cambios antes de que alguien firme. Después de editar una página desde la línea de comandos en un PDF certificado, **Acrobat marcó la certificación como no válida**."
+      "h": "26f4fc9cc5f0",
+      "t": "Haga los cambios en las páginas antes de que alguien firme. Al cambiar las páginas de un PDF certificado con la herramienta de línea de comandos, Acrobat marcó la certificación como no válida."
     },
     "rev:pdfcraft:compat.table.row[2].c[0]": {
       "h": "c195ff7084a2",
       "t": "Pierde el diseño"
     },
     "rev:pdfcraft:compat.table.row[2].c[1]": {
-      "h": "31c82c140653",
-      "t": "Los creadores de PdfCraft advierten que **al exportar a Word se pierde el diseño**, así que tendrá que retocar el resultado."
+      "h": "9cbe1fd818ee",
+      "t": "Los creadores de PdfCraft advierten que la exportación a Word pierde el diseño, así que tendrá que retocar el resultado."
     },
     "rev:pdfcraft:story:pages.heading": {
       "h": "92a3b3c9533b",
       "t": "¿Puede PdfCraft combinar, dividir y reorganizar páginas?"
     },
     "rev:pdfcraft:story:pages.body": {
-      "h": "1d65ccb02601",
-      "t": "**La vista en miniatura facilita detectar una página fuera de orden.** Todas las copias web conservaron la rotación y la eliminación de páginas, aunque algunas páginas se veían distintas.\n\nCuando combinas archivos desde la línea de comandos, cada uno recibe un marcador con sus marcadores originales debajo. Cuando dividimos un libro, las páginas tenían el mismo aspecto, pero un título desapareció del texto buscable y un guion cambió.\n\nBusca un encabezado y copia un fragmento antes de distribuir los capítulos."
+      "h": "b06f9ecb77ce",
+      "t": "**Las miniaturas permiten detectar fácilmente una página fuera de orden.** Al combinar PDF con la herramienta de línea de comandos, los marcadores facilitan encontrar cada documento.\n\nEl revisor de XDA considera que Organize pages es “probablemente una de las herramientas que más uso”. Nuestras copias web conservaron ambos cambios de página, pero algunas se veían distintas y en otras no pudimos llegar a una conclusión.\n\n**Compruebe el texto si otras personas van a buscarlo o copiarlo.** Al dividir un libro con la herramienta de línea de comandos, las páginas se veían igual, pero desapareció un título del texto subyacente y cambió un guion."
     },
     "rev:pdfcraft:story:pages.img[0].alt": {
       "h": "7b65abc66796",
@@ -261,16 +261,16 @@
       "t": "Vista Organize pages de Acrobat Pro con miniaturas del mismo libro y una página seleccionada"
     },
     "rev:pdfcraft:story:pages.credit[0]": {
-      "h": "b245d9910006",
-      "t": "PdfCraft al organizar páginas"
+      "h": "5ec7049ca8a3",
+      "t": "Análisis de PdfCraft de XDA"
     },
     "rev:pdfcraft:story:pages.credit[1]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:pdfcraft:story:pages.credit[2]": {
-      "h": "06552eff6885",
-      "t": "NASA"
+      "h": "b245d9910006",
+      "t": "PdfCraft al organizar páginas"
     },
     "rev:pdfcraft:story:pages.credit[3]": {
       "h": "a137f17a19a0",
@@ -285,8 +285,8 @@
       "t": "¿Puede PdfCraft rellenar y firmar un formulario?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "f6c3603b2521",
-      "t": "**Comprueba el formulario guardado en el lector que use tu destinatario.** Nuestras respuestas eran visibles en MuPDF, pero no las comprobamos en Acrobat. PdfCraft advierte de que algunos formularios gubernamentales antiguos tienen soporte limitado.\n\nPuedes escribir una firma y una fecha, como se muestra aquí. No puedes añadir una marca de tiempo de confianza para demostrar cuándo firmaste."
+      "h": "9688fbaa74b7",
+      "t": "**Sí, para formularios normales.** MuPDF mostró las respuestas que guardamos con la herramienta de línea de comandos, pero no las comprobamos en Acrobat.\n\nLos creadores de PdfCraft advierten de que la compatibilidad con algunos formularios gubernamentales antiguos es limitada. Puede escribir una firma y una fecha, pero PdfCraft no puede añadir una marca de tiempo de confianza que confirme cuándo firmó."
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -305,8 +305,8 @@
       "t": "¿Puede PdfCraft editar el texto de un PDF?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "f1282021b785",
-      "t": "**Si tienes el documento original, edítalo allí y genera un PDF nuevo.** Cambiar una sola palabra desplazó viñetas y sangrías en una página aunque la fuente siguió siendo la misma.\n\nEn Mac, unos recuadros marcan el texto que puedes editar. PdfCraft solo usa fuentes con licencia abierta instaladas en tu ordenador, así que el reemplazo puede verse distinto."
+      "h": "d2229689f975",
+      "t": "**Si tiene el documento original, edítelo allí y cree un PDF nuevo.** Al reemplazar una sola palabra con la herramienta de línea de comandos de PdfCraft, las viñetas y las sangrías se desplazaron en una página, aunque la fuente seguía siendo la misma.\n\nEn PdfCraft para Mac, unos recuadros muestran qué texto puede editar. La app solo usa fuentes con licencia abierta instaladas en el ordenador, así que el texto nuevo puede tener un aspecto distinto."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -341,8 +341,8 @@
       "t": "¿Puede PdfCraft ocultar información privada?"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "86783eccb615",
-      "t": "**Use otra herramienta para ocultar información sensible.** En Mac, al tapar una palabra en un libro de la NASA se borró la foto entera que había detrás. Acrobat Pro conservó la foto, pero eliminó palabras cercanas en otras páginas.\n\nLa palabra también seguía apareciendo fuera de la página. PdfCraft avisó de que aún estaba en los marcadores, e incluso la limpieza desde la línea de comandos la dejó en descripciones ocultas de imágenes.\n\nLa limpieza predeterminada de Acrobat Pro eliminó la palabra de todos los lugares que comprobamos, pero la mayoría de las páginas perdió el texto seleccionable."
+      "h": "b861d0f91989",
+      "t": "**No confíe en PdfCraft para eliminar información confidencial.** Al tapar una palabra en un libro de la NASA con PdfCraft para Mac, se borró toda la foto que había detrás.\n\nAcrobat Pro conservó la foto, pero eliminó palabras cercanas en otras páginas.\n\n**La palabra también puede permanecer donde no se ve.** La app para Mac nos avisó de que seguía en los marcadores.\n\nPermaneció en descripciones ocultas de imágenes incluso después de usar la herramienta de línea de comandos para eliminar la información oculta.\n\nLa limpieza predeterminada de Acrobat Pro la borró de todos los lugares que comprobamos, pero la mayoría de las páginas perdieron el texto seleccionable."
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -381,8 +381,8 @@
       "t": "¿Es seguro usar PdfCraft con documentos privados?"
     },
     "rev:pdfcraft:qa[1][1]": {
-      "h": "21efbd494ef0",
-      "t": "**Trabajar sin conexión no hace que la información oculta desaparezca de forma permanente.** Los creadores de PdfCraft afirman que la aplicación de escritorio no recopila datos de uso. El texto oculto sobrevivió al proceso, así que no confíe en esta herramienta para eliminar datos privados antes de compartir un archivo."
+      "h": "e5223a5c8a55",
+      "t": "**La app de escritorio funciona localmente y sus creadores dicen que no recopila datos de uso.** Sin embargo, en nuestras pruebas, el texto oculto siguió intacto, así que no conviene confiar en PdfCraft para eliminar información confidencial antes de compartir documentos."
     },
     "rev:pdfcraft:qa[1][2]": {
       "h": "057a240dcad4",
@@ -393,8 +393,8 @@
       "t": "¿Puede PdfCraft leer un documento escaneado?"
     },
     "rev:pdfcraft:qa[2][1]": {
-      "h": "f2dfab9836dd",
-      "t": "**El texto impreso en inglés y nítido puede reconocerse y buscarse.** PdfCraft reconoció unas 95 de cada 100 palabras en escaneos simulados procesados desde la línea de comandos.\n\nCompruebe los nombres y los números antes de copiarlos. Las tildes pueden aparecer como signos de interrogación."
+      "h": "0e2382a1c961",
+      "t": "**Puede hacer que un texto impreso en inglés y limpio se pueda buscar.** La herramienta de línea de comandos reconoció unas 95 de cada 100 palabras en nuestros escaneos simulados.\n\nCompruebe los nombres y los números antes de copiarlos. Los acentos pueden aparecer como signos de interrogación."
     },
     "rev:pdfcraft:qa[2][2]": {
       "h": "ac87d36371cc",
@@ -417,8 +417,8 @@
       "t": "¿Funciona PdfCraft en Windows y Linux?"
     },
     "rev:pdfcraft:qa[4][1]": {
-      "h": "a13a4cf2fb5b",
-      "t": "**Sí, y también hay una aplicación para Mac.** Nuestros resultados son de Mac. Varias quejas sobre la impresión procedían de usuarios de Windows."
+      "h": "92cce2a04a52",
+      "t": "**Sí, además de en Mac.** Lo probamos en un Mac. Varias de las quejas sobre la impresión vienen de Windows."
     },
     "rev:pdfcraft:qa[4][2]": {
       "h": "74d7a3749087",
@@ -441,12 +441,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:pdfcraft:rep:fb[0].q[1].text": {
-      "h": "f4542893f0fa",
-      "t": "es como adobe acrobat, pero es gratis, de código abierto y funciona en linux"
+      "h": "f6e616835cce",
+      "t": "Y pdfCraft es muchísimo mejor que todos los sitios de PDF de internet."
     },
     "rev:pdfcraft:rep:fb[0].q[1].source": {
-      "h": "3b4cf2f27654",
-      "t": "Opiniones en tiendas de aplicaciones de Linux, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "rev:pdfcraft:rep:fb[0].q[2].text": {
       "h": "1d1c4f6d65e2",
@@ -473,8 +473,8 @@
       "t": "GitHub, 2026"
     },
     "rev:pdfcraft:note:sign-documents": {
-      "h": "b2dcbf885f94",
-      "t": "PdfCraft admite firmas escritas y con certificado desde la línea de comandos en Mac. Sus creadores también listan firmas dibujadas. No pudimos firmar el PDF en Acrobat Pro porque crear un ID digital requería una contraseña, que no introdujimos."
+      "h": "6ad735c0b522",
+      "t": "Usamos la herramienta de línea de comandos de PdfCraft en un Mac para firmas escritas y con certificado. Su documentación también menciona las dibujadas."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -563,74 +563,6 @@
     "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
       "h": "f624ec9eb981",
       "t": "El problema abierto de PdfCraft sobre las imágenes"
-    },
-    "rev:pdfcraft:note:fill-forms": {
-      "h": "cefc18710e6f",
-      "t": "La herramienta de línea de comandos de PdfCraft conservó las respuestas en tres formularios normales. Solo es parcialmente compatible con un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla y la selección de lista de un formulario siguieron siendo editables tras guardar y volver a abrir."
-    },
-    "rev:pdfcraft:note:edit-text": {
-      "h": "820f24996fe9",
-      "t": "La herramienta de línea de comandos de PdfCraft reemplazó una palabra, pero las viñetas y sangrías se desplazaron en una página. Se negó a editar un archivo firmado. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra mantuvo los mismos saltos de línea tras volver a abrir. No probamos columnas, tablas ni escaneos."
-    },
-    "rev:pdfcraft:note:review-comments": {
-      "h": "f47430769771",
-      "t": "Una nota y un resaltado añadidos con la herramienta de línea de comandos de PdfCraft aparecieron en otro lector de PDF."
-    },
-    "rev:pdfcraft:note:organize-pages": {
-      "h": "8ad6486fb29b",
-      "t": "PdfCraft aplica los cambios de página al guardar. El editor web descarga una copia. La herramienta de línea de comandos sobrescribe el original a menos que le des un nombre de archivo nuevo."
-    },
-    "rev:pdfcraft:note:combine-pdfs": {
-      "h": "97c840dbaa9b",
-      "t": "La herramienta de línea de comandos de PdfCraft dio a cada archivo su propio marcador y mantuvo los marcadores originales debajo."
-    },
-    "rev:pdfcraft:note:searchable-scans": {
-      "h": "c0e24fc720f8",
-      "t": "PdfCraft puede leer un PDF o varios PDF seleccionados en tu ordenador."
-    },
-    "rev:pdfcraft:note:word-export": {
-      "h": "36e3bcd04b5a",
-      "t": "Cuenta con tener que reparar el diseño en Word después de exportar desde PdfCraft. En una exportación sencilla de dos páginas desde Acrobat Pro, el texto siguió siendo editable y se conservaron los saltos de línea y la lista numerada. El título en negrita pasó al encabezado de página con numeración automática. El documento no tenía columnas, tablas, imágenes ni escaneos."
-    },
-    "rev:pdfcraft:note:direct-scanning": {
-      "h": "f1eb4e54e686",
-      "t": "Escanea primero en otra aplicación y luego abre el PDF en PdfCraft."
-    },
-    "rev:pdfcraft:note:ocr-corrections": {
-      "h": "a3ed9990147e",
-      "t": "Acrobat marca las palabras de las que duda. PdfCraft solo las resalta si instalas Tesseract, un lector de texto gratuito."
-    },
-    "rev:pdfcraft:note:compare-versions": {
-      "h": "d1f6fc1f0d19",
-      "t": "PdfCraft muestra ambas versiones una junto a la otra, pero agrupa los cambios en imágenes, comentarios y formato."
-    },
-    "rev:pdfcraft:note:accented-text-recognition": {
-      "h": "4faefec9e133",
-      "t": "El lector integrado de PdfCraft pasa por alto las tildes, así que revisa nombres como José. Instalar Tesseract, un lector de texto gratuito, añade más idiomas."
-    },
-    "rev:pdfcraft:note:permanent-redaction": {
-      "h": "b3387ae161b3",
-      "t": "Evita PdfCraft para escaneos, fotos y datos sensibles. La palabra visible desapareció, pero la aplicación de Mac también borró la foto que había detrás. La herramienta de línea de comandos dejó la palabra en descripciones ocultas de la imagen. Acrobat conservó la foto. Con la limpieza activada, eliminó la palabra oculta pero convirtió la mayoría de las páginas en imágenes sin texto seleccionable. Con la limpieza desactivada, la palabra oculta permaneció."
-    },
-    "rev:pdfcraft:note:trusted-timestamps": {
-      "h": "a7d10919ffe7",
-      "t": "PdfCraft no puede consultar un servidor de sellado de tiempo para verificar cuándo firmaste."
-    },
-    "rev:pdfcraft:slides[0].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "La página es inventada."
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "La vista de corrección de texto de PdfCraft con una página inventada que es solo una imagen. Al ejecutar OCR lee la línea Harbor ferry at nine y dibuja un recuadro alrededor de cada una de sus cuatro palabras."
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "La página es inventada."
     }
   }
 }

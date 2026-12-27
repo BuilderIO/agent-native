@@ -13,10 +13,10 @@ export const t3CodeHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "I installed it on my laptop, setup the t3 connect tunnel from my phone and I can run multiple agents/threads on my laptop from anywhere.",
-    emphasis: "run multiple agents/threads on my laptop from anywhere",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/skatterbrainz.bsky.social/post/3n4r7m74qqc2w",
+    text: "T3 Code here, I've been a hardcore user of Conductor for a while but T3 is excellent.",
+    emphasis: "T3 is excellent",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=50370254",
   },
   {
     kind: "bad",
@@ -27,9 +27,9 @@ export const t3CodeHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "migrated out from T3Code, it's super technically advanced and polished, but the whole thread/pr based workflow isn't really me, i was fighting it a lot",
-    emphasis: "the whole thread/pr based workflow isn't really me",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/agbocsardi.com/post/3n5duo3oask2d",
+    text: "Conductor makes it so easy to clean up work trees after archiving workspaces. Side chats in T3Code just don't feel as great as the tabs in a workspace in T3Code.",
+    emphasis: "Side chats in T3Code just don't feel as great",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=50477897",
   },
 ];

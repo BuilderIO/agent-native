@@ -13,10 +13,10 @@ export const zedHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "Been daily-driving Zed since the Linux release after years of Neovim - it's that good.",
-    emphasis: "daily-driving Zed since the Linux release after years of Neovim",
-    source: "Flathub, 2026",
-    url: "https://flathub.org/apps/dev.zed.Zed",
+    text: 'I switched from VSCode to Zed and clicked the "disable AI" button so gd fast. Bliss.',
+    emphasis: "so gd fast. Bliss.",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=46499642",
   },
   {
     kind: "good",
@@ -34,10 +34,10 @@ export const zedHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "Breaks every update especially remote.",
-    emphasis: "Breaks every update especially remote",
-    source: "Flathub, 2026",
-    url: "https://flathub.org/apps/dev.zed.Zed",
+    text: "I really like Zed, and I want to use it but I keep going back to VSCode when I need to be productive on my code instead of messing with my editor.",
+    emphasis: "keep going back to VSCode",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=46588830",
   },
   {
     kind: "bad",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "Bevor Sie eine Spalte umbenennen, zeigt DataGrip, welche Abfragen sie verwenden. **Markiert ein kostenloser Ersatz dieselben Abfragen**, bevor Sie die Änderung vornehmen?"
+      "h": "0e05c9488a24",
+      "t": "Eine Spalte umzubenennen dauert nur Sekunden. **Kann Ihnen ein kostenloser SQL-Editor vor der Änderung zeigen, welche Abfragen dadurch möglicherweise nicht mehr funktionieren?**"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
@@ -77,12 +77,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:datagrip:orig.rev.q[2].text": {
-      "h": "0040abf4995d",
-      "t": "Funktioniert gut unter Ubuntu und macht bei meinen vielen SQL-Aufgaben richtig Freude."
+      "h": "7ca20947c3fd",
+      "t": "Ich liebe DataGrip immer noch sehr, aber es ist die letzte ihrer IDEs, die ich benutze, nachdem ich zehn Jahre lang ein Webstorm- und IntelliJ-Fan war."
     },
     "alt:datagrip:orig.rev.q[2].source": {
-      "h": "3b4cf2f27654",
-      "t": "Bewertungen im Linux-App-Store, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:datagrip:orig.rev.q[3].text": {
       "h": "db2d0973ea3a",
@@ -421,8 +421,8 @@
       "t": "Struktur kostenlos gelistet"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "Importieren Sie den DataGrip-Projektordner („File“, dann „Import“); **Passwörter und SSH-Schlüssel müssen separat übertragen werden**. Für den Abgleich von Skripten und den Vergleich ganzer Tabellen benötigen Sie Enterprise oder Ultimate."
+      "h": "024fd47be0c3",
+      "t": "Importieren Sie den DataGrip-Projektordner (File, dann Import); Passwörter und SSH-Schlüssel kommen separat. Passendes Skript und Vergleich ganzer Tabellen brauchen Enterprise oder Ultimate."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",

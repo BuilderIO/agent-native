@@ -13,10 +13,10 @@ export const zenHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "Works phenomenal on my older machine (surprisingly). At first I turned my nose up at all of the mods, but now that I've tried some I'm hooked.",
-    emphasis: "Works phenomenal on my older machine",
-    source: "Flathub, 2026",
-    url: "https://flathub.org/apps/app.zen_browser.zen",
+    text: "Zen is my favorite browser experience by far, and I've been using the web since Netscape in 1994.",
+    emphasis: "Zen is my favorite browser experience by far",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=49515282",
   },
   {
     kind: "good",
@@ -34,9 +34,9 @@ export const zenHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "Zen has a really nice ui and lots of QOL features, but unfortunately there's some issues with it not using hardware decoding, and missing support for codecs on fedora (where regular firefox seems to get them fine) This causes it to lag like crazy on some websites.",
-    emphasis: "lag like crazy on some websites",
-    source: "Flathub, 2026",
-    url: "https://flathub.org/apps/app.zen_browser.zen",
+    text: "I've been trying zen browser as an alternative but many features are missing.",
+    emphasis: "many features are missing",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=50202021",
   },
 ];

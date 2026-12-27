@@ -14,7 +14,7 @@ export const audacity: AppGuide = {
     "Audacity suits people who record and clean up speech and want to stop paying. Keep Audition if you process files by the folder or trade sessions.",
   edition:
     "December 2026 · Audacity 4.0.2 for Mac, Windows and Linux · The Agent-Native version requires a Mac with Apple silicon",
-  choice: "A free Adobe Audition alternative for voice recordings",
+  choice: "A free audio editor for recording, cleaning up and cutting speech",
   reason:
     "Audacity handles recording, cleaning up steady noise and exporting MP3s for free. Keep a backup of any Audacity 3 project before opening it in version 4.",
   window: {
@@ -23,16 +23,7 @@ export const audacity: AppGuide = {
     height: 1380,
     alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/audacity/main-audacity.webp",
-      alt: "A narrated episode in Audacity 4, with a colored track each for the narrator, theme, underscore and closing music",
-      credit: works.macleod,
-      width: 2200,
-      height: 1380,
-    },
-    clipSlide(audacityNoiseReduction),
-  ],
+  slides: [clipSlide(audacityNoiseReduction)],
   verdict: {
     intro:
       "Audacity takes a rough voice recording, hushes the fan behind it and hands you an MP3. If you’re paying for Audition every month, **could it handle your longest show and your noisiest recording?**",
@@ -54,7 +45,7 @@ export const audacity: AppGuide = {
   snag: "**Version 4 converts an older project into a copy that version 3 can’t open.** Finish any project you need to share with a version 3 user before moving it to version 4.",
   comparison: "Features",
   tradeoff:
-    "**Audacity covers the cleaning and cutting that most voice work needs.** Audition is still the better place for a big batch or a complicated mix. It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet.",
+    "**Audacity covers the cleaning and cutting that most voice work needs.**\n\n**Audition is still the better place for a big batch or a complicated mix.** It can run the same set of effects over a folder of files, and Audacity 4 has no macros yet.\n\nIt also has no mixer window, so you balance tracks one at a time beside the timeline.",
   performance: auditionPerformance.summary,
   compatibility: {
     heading: "Can I open my Audition sessions in Audacity?",
@@ -96,7 +87,7 @@ export const audacity: AppGuide = {
     },
   },
   takeaway:
-    "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel.\n\n**Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it.\n\n**Already happy in Audacity 3? There’s no rush.** Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
+    "**Choose Audacity if you record people talking and want to stop paying for Audition.** Clean and cut one real episode in it before you cancel.\n\n**Stay with Audition if you process files by the folder**, build long shows from many tracks in a full mixer, or trade sessions with other people who use it. Already happy in Audacity 3?\n\nThere’s no rush. Version 4.1 is on its way and brings macros back, though you’ll have to rebuild your own.",
   method: [
     [
       "The 20 recordings are five-second excerpts from a public collection made for sound recognition research. All 20 recordings we edited opened in Audition with the edits intact.",
@@ -166,7 +157,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a track for the voice and one for each piece of music.** In the episode pictured under “How does Audacity feel next to Adobe Audition?”, the narrator, theme, background and closing music each have a color.",
+            "**Yes, with a track for the voice and one for each piece of music.** In the episode pictured near the top of this page, the narrator, theme, background and closing music each have a color.",
           ],
         },
         {
@@ -176,7 +167,12 @@ export const audacity: AppGuide = {
         },
         {
           text: [
-            "**There’s no mixer window**, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+            "**There’s no mixer window**, so you set the volume and effects one track at a time. That’s fine for an interview.",
+          ],
+        },
+        {
+          text: [
+            "For a show with twenty tracks, Audition is easier to manage.",
           ],
         },
       ],
@@ -209,7 +205,12 @@ export const audacity: AppGuide = {
               text: "Spectral Delete tool",
               href: "https://www.audacityteam.org/manual/effects/spectral-tools/spectral-delete",
             },
-            " takes the sound out. We haven’t tried that step. If a beep covers part of a word at the same pitch, you may lose some of the word too.",
+            " takes the sound out. We haven’t tried that step.",
+          ],
+        },
+        {
+          text: [
+            "If a beep covers part of a word at the same pitch, you may lose some of the word too.",
           ],
         },
       ],

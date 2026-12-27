@@ -5,12 +5,12 @@
       "t": "OpenPencil 리뷰 2027: Figma를 대체할 수 있을까요?"
     },
     "rev:openpencil:edition": {
-      "h": "72f2560678de",
-      "t": "2026년 12월 검토"
+      "h": "c4815e2d0f82",
+      "t": "2026년 12월 · OpenPencil 0.18.0 데스크톱 앱에서 파일을 확인했습니다. Get을 선택하면 Agent-Native 안에 웹 버전이 설치됩니다."
     },
     "rev:openpencil:intro": {
-      "h": "268ac90efe6d",
-      "t": "제목만 바꾸면 됩니다. 파일을 Figma로 다시 가져갈 때 **다른 무엇이 바뀔까요**?"
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil을 사용하면 계정 없이 로컬 Figma 파일을 편집할 수 있습니다. 제목을 바꾸면 파일을 Figma로 다시 가져갔을 때 **또 어떤 점이 달라지나요?**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -29,8 +29,8 @@
       "t": "**왼쪽의 레이어와 오른쪽의 선택 설정은 익숙하게 느껴질 거예요.** 기존 스타일을 재사용하고 색상과 크기의 변수를 설정할 수 있지만, 새 텍스트 스타일이나 색상 스타일은 만들 수 없어요."
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "제목을 선택하면 글자 크기, 줄 높이, 색상을 확인할 수 있습니다. Figma에서 CSS를 보여 주는 곳에 OpenPencil은 Design JSX를 표시합니다."
+      "h": "bbba2aaca188",
+      "t": "OpenPencil 문서에는 HTML, React, Vue용 코드 내보내기가 안내되어 있습니다."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -41,8 +41,8 @@
       "t": "기능"
     },
     "rev:openpencil:tradeoff": {
-      "h": "526c019af43f",
-      "t": "**화면을 연결해 프로토타입을 만들 수 없습니다.** 여기서 자동 레이아웃, 컴포넌트, 변수를 사용할 수 있지만 실시간 룸과 호스팅 라이브러리는 사용할 수 없습니다."
+      "h": "7b5d17a09034",
+      "t": "자동 레이아웃, 컴포넌트, 변수는 문서에 안내되어 있지만 **화면 간 프로토타입 링크는 아직 지원하지 않습니다.** Agent-Native 버전에는 라이브 룸과 호스팅 라이브러리도 없습니다."
     },
     "rev:openpencil:takeaway": {
       "h": "30ec72cf568c",
@@ -57,8 +57,8 @@
       "t": "OpenPencil에서는 로컬 Figma 파일을 무료로 편집할 수 있어요. 디자인을 수정할 때 어떻게 작동하는지, 프로토타입, 플러그인, 팀 라이브러리가 없으면 어떤 점이 아쉬운지 알아보세요."
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "제목만 바꾸면 됩니다. 파일을 Figma로 다시 가져갈 때 **다른 무엇이 바뀔까요**?"
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil을 사용하면 계정 없이 로컬 Figma 파일을 편집할 수 있습니다. 제목을 바꾸면 파일을 Figma로 다시 가져갔을 때 **또 어떤 점이 달라지나요?**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -69,8 +69,8 @@
       "t": "**오프라인으로 작업할 수 있습니다.** 로그인하지 않아도 로컬 디자인을 편집할 수 있습니다."
     },
     "rev:openpencil:v.good[2]": {
-      "h": "851757b04a4d",
-      "t": "**AI는 선택 사항입니다.** 유료 서비스 키를 사용하거나 데스크톱 앱을 ChatGPT에 연결할 수 있습니다. 둘 다 직접 사용해 보지는 않았습니다."
+      "h": "f02c1a7063d4",
+      "t": "**AI는 선택 사항이에요.** OpenPencil에는 유료 서비스 키와 ChatGPT 데스크톱 연결 옵션이 있지만, 어느 쪽도 사용해 보지는 않았어요."
     },
     "rev:openpencil:v.bad[0]": {
       "h": "de9dfadb5c0e",
@@ -109,8 +109,8 @@
       "t": "Figma는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점으로 계산합니다."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Get을 선택하면 웹 앱이 설치됩니다. OpenPencil 0.18.0 데스크톱 앱에서 디자인 21개를 사용해 보고 Mac에 사본 20개를 저장했습니다. Linux에서 디자인 하나는 시간 초과가 발생해 다시 시도한 결과는 집계하지 않았습니다."
+      "h": "b57c335eb446",
+      "t": "OpenPencil 0.18.0 데스크톱 앱에서 디자인 21개를 열어 보고 Mac에 사본 20개를 저장했습니다. 디자인 하나는 Linux에서 시간 초과가 발생해 재시도 결과를 계산에 포함하지 않았습니다."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -165,8 +165,8 @@
       "t": "팀원이 Figma에서 파일을 이어서 작업할 수 있나요?"
     },
     "rev:openpencil:compat.body": {
-      "h": "38701674b697",
-      "t": "**복잡한 디자인에서는 색상, 텍스트, 컴포넌트 일부가 바뀔 수 있습니다.** 직접 수정하지 않은 경우에도 마찬가지입니다."
+      "h": "931185351562",
+      "t": "OpenPencil 가이드에 따르면 복잡한 디자인에서는 수정하지 않았더라도 **색상, 텍스트, 구성 요소의 일부가 바뀔 수 있어요**."
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -193,24 +193,24 @@
       "t": "Figma에서 20개 중 19개 일치"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "Figma에서 Mac의 OpenPencil 사본 20개를 모두 열었고, 그중 19개는 수정한 부분을 제외하면 원본과 일치했습니다. 열었을 때 판단할 수 있었던 디자인 11개는 모두 OpenPencil에서 다르게 보였고, Linux 앱에서는 디자인 하나가 시간 초과되었습니다."
+      "h": "c68932f9666b",
+      "t": "Figma는 Mac의 OpenPencil 0.18.0에서 만든 사본 20개를 모두 열었으며, 그중 19개는 수정한 부분을 제외하고 원본과 일치했습니다. OpenPencil에서 열었을 때 상태를 확인할 수 있었던 디자인 11개는 모두 다르게 보였고, Linux 앱에서는 디자인 하나가 시간 초과되었습니다."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
       "t": "스타일은 유지되지만 라이브러리는 연결되지 않습니다"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "9e309525727e",
-      "t": "기존 스타일은 계속 사용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 팀 전체에 변경 사항을 적용하려면 Figma를 계속 사용하세요. OpenPencil은 **Figma의 공유 라이브러리에 연결할 수 없습니다**."
+      "h": "855051e2baf1",
+      "t": "OpenPencil 가이드에 따르면 기존 스타일은 계속 작동하지만, 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 팀 전체에 업데이트를 적용하려면 Figma를 사용하세요. OpenPencil은 **Figma의 공유 라이브러리에 연결할 수 없습니다**."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "t": "지원되지 않음"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "dc6d0870f7fd",
-      "t": "**Figma 플러그인은 설치할 수 없습니다.** 코딩을 할 줄 안다면 간단한 Figma 스크립트를 실행할 수 있습니다."
+      "h": "d2189e03d7f0",
+      "t": "**Figma 플러그인은 설치할 수 없습니다**. 대신 코딩할 줄 아는 사람은 간단한 Figma 스크립트를 실행할 수 있습니다."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -253,8 +253,8 @@
       "t": "**구성 요소를 재사용하는 일은 팀 라이브러리를 운영하는 것보다 쉬워요.** IT-Wallet 헤더에는 Color, Navigation, User Status 옵션이 있지만, 앞서 언급한 다섯 가지 글꼴 경고는 그대로 적용돼요."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "스타일은 재사용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 파일 전체에 변경 사항을 적용하려면 Figma를 계속 사용하세요. OpenPencil은 Figma의 공유 라이브러리에 연결할 수 없습니다."
+      "h": "8549fe492fd1",
+      "t": "OpenPencil에서는 스타일을 재사용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없다고 안내해요. 여러 파일에 변경 사항을 적용하려면 Figma를 계속 사용하세요. OpenPencil은 Figma의 공유 라이브러리에 연결할 수 없어요."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -325,8 +325,8 @@
       "t": "Figma에서는 CSS를 보여 주지만, 여기서는 마지막 줄이 잘려 있어요. OpenPencil에서는 Design JSX를 보여 줘요."
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
-      "h": "953be25eb75b",
-      "t": "레이아웃 전체의 치수를 확인하려면 Figma의 검사 보기에서 더 많은 정보를 확인할 수 있으며, 전체 Dev Mode를 사용하려면 Dev 또는 Full 시트가 필요합니다. OpenPencil에서는 HTML, React, Vue로 내보낼 수 있지만, 내보낸 코드를 재사용해 보지는 않았습니다."
+      "h": "46c4c16e81c9",
+      "t": "레이아웃 전체의 치수를 확인하려면 Figma의 검사 화면이 더 완성도 높습니다. 전체 Dev Mode를 사용하려면 Dev 또는 Full 좌석이 필요합니다. OpenPencil은 HTML, React, Vue 내보내기를 안내하지만, 해당 코드를 다시 사용해 보지는 않았습니다."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "08ffd4965008",
@@ -409,8 +409,8 @@
       "t": "OpenPencil에서 어떤 형식으로 내보낼 수 있나요?"
     },
     "rev:openpencil:qa[4][1]": {
-      "h": "659ac0497004",
-      "t": "**PNG, JPG, WebP, SVG, PDF, PowerPoint**로 내보낼 수 있습니다."
+      "h": "e632d4f0d160",
+      "t": "**PNG, JPG, WebP, SVG, PDF, PowerPoint** 형식으로 내보낼 수 있다고 문서에 안내되어 있습니다."
     },
     "rev:openpencil:qa[4][2]": {
       "h": "b40423d89f28",
@@ -445,8 +445,8 @@
       "t": "다른 사람과 함께 파일을 편집할 수 있나요?"
     },
     "rev:openpencil:qa[7][1]": {
-      "h": "39678d98e559",
-      "t": "**여기서는 실시간 룸을 사용할 수 없습니다.** OpenPencil 자체 앱에서는 파일을 가진 사람이 온라인 상태라면 링크가 있는 누구나 계정 없이 편집할 수 있습니다."
+      "h": "d4502527390b",
+      "t": "**Agent-Native 에디션에는 실시간 협업 룸이 없습니다.** 원래 앱에서는 파일을 가진 사람이 온라인 상태인 동안 링크가 있는 사람은 누구나 계정 없이 편집할 수 있다고 OpenPencil에서 안내합니다."
     },
     "rev:openpencil:qa[7][2]": {
       "h": "6e731bd2749a",
@@ -493,8 +493,8 @@
       "t": "OpenPencil은 로컬 Figma 파일을 바로 사용할 수 있습니다. 원본을 보관하려면 Save As를 사용하세요."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "복잡한 디자인은 다시 보내기 전에 Figma에서 확인하세요."
+      "h": "5ac60adaa5e4",
+      "t": "OpenPencil 가이드에서는 디자인을 다시 보내기 전에 Figma에서 복잡한 디자인을 확인하라고 안내합니다."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

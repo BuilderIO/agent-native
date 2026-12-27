@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "Que deviennent **les vidéos et les animations de vos anciennes diapositives PowerPoint** lorsque vous faites votre prochaine présentation dans une autre application ?"
+      "h": "b73153c11997",
+      "t": "Votre prochaine présentation commence avec le fichier PowerPoint de l’an dernier. Avant de changer d’éditeur, vous devez savoir **quelles vidéos et animations continueront de fonctionner**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -149,8 +149,8 @@
       "t": "**La présentation elle-même est le point faible.** Des personnes ont signalé une vidéo qui ne démarre pas, une barre d’espace qui cesse d’avancer les diapositives, et des notes privées visibles sur un écran partagé. Répétez sur l’ordinateur que vous utiliserez pour présenter."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "f6df8749bc15",
-      "t": "**Vérifiez les titres et les symboles avant votre présentation.** Dans l’éditeur web de DeckCraft, certains textes passaient sur une ligne supplémentaire et certains symboles s’affichaient sous forme de cases vides."
+      "h": "1b61a6ff4c4e",
+      "t": "**Attendez-vous à corriger certaines diapositives.** Lorsque des jeux publiés ont échoué dans l’édition web, les fautes habituelles étaient du texte qui passait sur une ligne supplémentaire et des symboles affichés comme des boîtes vides."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -261,8 +261,8 @@
       "t": "Open Slide a le plus de sens si vous travaillez déjà avec Claude Code ou Codex, et son côté IA a besoin de la version terminal, pas de celle que Get installe."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "310e9975be2b",
-      "t": "**Vous pouvez transmettre une liste de modifications en une seule fois.** Dans la version en terminal, ajoutez des notes aux diapositives à modifier et votre agent pourra les traiter ensemble."
+      "h": "654b6e26317c",
+      "t": "**Vous pouvez remettre une liste de modifications à la fois.** La documentation d’Open Slide indique que dans la version terminal, vous épinglez des notes aux diapositives et votre agent les traite ensemble."
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",
@@ -453,8 +453,8 @@
       "t": "S’ouvre, avec des pertes"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "aa595b4ffd0f",
-      "t": "Dans l’éditeur web de DeckCraft, 12 présentations sur 19 s’affichaient correctement sur les diapositives vérifiées. De retour dans PowerPoint, les 19 ont conservé notre modification et 18 s’affichaient correctement. Dans DeckCraft, les anciens fichiers .ppt **perdent les animations, le son et la vidéo**."
+      "h": "1599a3a40123",
+      "t": "Dans l’édition web de DeckCraft 0.20.0, 12 présentations sur 19 s’affichaient correctement sur les diapositives que nous avons vérifiées. De retour dans PowerPoint, les 19 ont conservé nos modifications et 18 s’affichaient correctement. Dans DeckCraft, les anciens fichiers .ppt **perdent les animations, le son et les vidéos**."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

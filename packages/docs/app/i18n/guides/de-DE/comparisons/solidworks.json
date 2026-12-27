@@ -125,16 +125,16 @@
       "t": "SolidCraft eignet sich für Teile, die Sie von Grund auf für den 3D-Druck entwerfen. Frühere Änderungen können Sie im Browser ansehen, der integrierte KI-Chat benötigt jedoch die Desktop-App."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "448b3a79dc33",
-      "t": "**Ändern Sie ein Teil anhand seiner Skizze.** SolidCraft erklärt, wie eine Änderung der Maße die davon abhängigen Funktionen aktualisiert."
+      "h": "5c21df16bf63",
+      "t": "**Ändern Sie die Größe eines Teils anhand seiner Skizze.** Laut SolidCraft-Anleitung aktualisiert eine geänderte Bemaßung die davon abhängigen Features."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**Verwenden Sie Ihren eigenen Slicer.** SolidCraft unterstützt STL- und 3MF-Exporte. Wir haben diese Exporte jedoch nicht selbst getestet."
+      "h": "04f114c0d7ff",
+      "t": "**Übertragen Sie ein Teil in Ihren Slicer.** SolidCraft nennt den Export in STL und 3MF. Mehrere Nutzer berichten, dass sie damit Teile zum Drucken erstellen."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "14738d7cc72d",
-      "t": "**Bewahren Sie eine Kopie auf Ihrem Mac auf.** Als wir das heruntergeladene Design erneut öffneten, war der Volumenkörper intakt."
+      "h": "784328aa2b20",
+      "t": "**Entwürfe werden über Agent-Native lokal gespeichert.** In Agent-Native auf einem Mac speichert ⌘S den Entwurf in SolidCraft. Mit File > Download design wird eine .sc-Datei gespeichert, die sich mit intaktem Volumenkörper wieder öffnen ließ."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -253,16 +253,12 @@
       "t": "**Bitten Sie um eine STEP-Kopie, bevor Sie den Zugriff auf SOLIDWORKS verlieren.** Beide kostenlosen Apps öffneten unsere STEP-Datei, aber keine unserer nativen Dateien."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "dc6df0a9916e",
-      "t": "**Prüfen Sie abgerundete Kanten nach einer Größenänderung.** Unsere Motorhalterung behielt ihre neue Größe, aber eine abgerundete Kante verlor ihre Referenz."
+      "h": "cf0de65d62ea",
+      "t": "**Bearbeitungen und Add-ons können weiterhin Probleme machen.** Unter Linux ging beim Skalieren einer Motorhalterung eine Referenz auf eine abgerundete Kante verloren, eine andere Datei schlug bei der Migration fehl und das kostenlose SheetMetal-Add-on musste manuell installiert werden."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
-      "h": "6bf8862cc3ce",
-      "t": "**Ältere Dateien lassen sich möglicherweise nur schwer erneut öffnen.** Ein Teil ließ sich nicht konvertieren, bevor wir es bearbeiten konnten."
-    },
-    "alt:solidworks:app:freecad.rev.bad[3]": {
-      "h": "b8c52c8afb23",
-      "t": "**Manche Nutzer bevorzugen das Arbeiten mit SOLIDWORKS.** Eine Person fand FreeCAD weniger ausgereift, eine andere berichtete von gelegentlichen Abstürzen."
+      "h": "a37193a42125",
+      "t": "**Manche Nutzer bevorzugen das Gefühl von SOLIDWORKS.** Ein Nutzer berichtet von zufälligen Abstürzen in Version 1.0, ein anderer bevorzugt den Feinschliff und das Bediengefühl von SOLIDWORKS."
     },
     "alt:solidworks:app:freecad.rev.q[0].text": {
       "h": "ba1512427da1",
@@ -329,8 +325,8 @@
       "t": "Kann ein Teammitglied mein SOLIDWORKS-Teil weiterhin bearbeiten?"
     },
     "alt:solidworks:compat.body": {
-      "h": "71070a4c90cb",
-      "t": "**Verwenden Sie STEP für die Form und schicken Sie eine Zeichnung mit, wenn die Farben wichtig sind.** Zwei Teile verloren ihre Farben, als wir ihre Kanten in FreeCAD abrundeten.\n\nWir haben nicht geprüft, ob die Teilenamen bei einem SOLIDWORKS-Export erhalten bleiben."
+      "h": "a128ecbe0fd4",
+      "t": "**Verwenden Sie STEP für die Form und schicken Sie eine Zeichnung mit, wenn Farben wichtig sind.** Bei zwei Teilen gingen Farben verloren, als wir in FreeCAD ihre Kanten verrundeten.\n\nFreeCAD zeigte die Namen der Teile einer Roboterhand an. Die Datei stammte von Open CASCADE. Verlassen Sie sich daher nicht darauf, dass die Namen einen SOLIDWORKS-Export überstehen."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -361,8 +357,8 @@
       "t": "Skizzenbaum intakt"
     },
     "alt:solidworks:compat.table.row[0].c[2]": {
-      "h": "d4b6d22ded26",
-      "t": "Sie können die ursprünglichen Skizzen überarbeiten, die Passform der Teile zueinander ändern und in der Konstruktionshistorie zurückgehen."
+      "h": "e468172b29f4",
+      "t": "Standard kostet in den USA laut Preisangabe $2,820 pro Jahr."
     },
     "alt:solidworks:compat.table.row[1].c[0]": {
       "h": "d507ff1cc00a",
@@ -373,8 +369,8 @@
       "t": "Eigene Zeitleiste, starre Importe"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "e58c3583f877",
-      "t": "**Importierte Baugruppen sind zunächst starr.** Entsperren Sie die Teile und fügen Sie dort Gelenke hinzu, wo Sie Bewegung benötigen."
+      "h": "592e3384d0ea",
+      "t": "Laut dem Dateileitfaden gibt es keinen nativen SOLIDWORKS-Reader. **Importierte Baugruppen sind zunächst starr**, bis Sie sie entsperren und Gelenke hinzufügen."
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -385,8 +381,8 @@
       "t": "17 von 20 Dateien bestanden"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "63872686bee4",
-      "t": "**17 von 20 Dateien behielten ihre Form**, als wir sie unter Linux in FreeCAD speicherten und erneut öffneten. Beide IGES-Dateien wurden als Oberflächen geöffnet, daher konnten wir sie nicht als Volumenteile bearbeiten."
+      "h": "ff2ab8e5e6c9",
+      "t": "Nachdem ein Skript unter Linux in FreeCAD 20 Dateien in sechs Formaten gespeichert und erneut geöffnet hatte, **bestanden 17 die Geometrieprüfungen**. Beide IGES-Dateien wurden als Flächen geöffnet, daher konnten wir sie nicht als Volumenkörper bearbeiten."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -489,12 +485,12 @@
       "t": "FreeCAD-Simulation mit angehobenem Werkzeug über der Tasche und schmalen Streifen in den Ecken"
     },
     "cmp:solidworks:gridIntro": {
-      "h": "5f8f3f24c941",
-      "t": "**SolidCraft deckt die Grundlagen ab, um ein Teil für den 3D-Druck zu entwerfen.** Mit FreeCAD können Sie außerdem Fräsarbeiten planen.\n\nBewahren Sie die ursprünglichen SOLIDWORKS-Dateien auf, wenn Sie Skizzen oder Verknüpfungen in Baugruppen bearbeiten müssen. Bei einer STEP-Kopie gehen beides verloren."
+      "h": "6f286b1123b2",
+      "t": "Die größten Unterschiede zeigen sich nach dem Zeichnen eines Teils. Im Dateihandbuch von SolidCraft sind zwei Formate für den 3D-Druck aufgeführt: STL und 3MF. **Mit FreeCAD unter Linux können Sie außerdem Schnitte für eine Fräse planen.** Wenn die nächste Person Ihre ursprünglichen SOLIDWORKS-Skizzen oder Verknüpfungen benötigt, werden diese beim STEP-Export nicht übernommen. Produkt-Renderings erfordern Professional oder Premium und zählen daher einen halben Punkt."
     },
     "cmp:solidworks:takeaway": {
-      "h": "fa26dd8e6037",
-      "t": "**Bleiben Sie bei SOLIDWORKS, wenn Kunden eine bearbeitbare Baugruppe zurückerhalten müssen.** Sie können auch eine Skizze ändern und diese Änderung in Ihren bestehenden Konstruktionen übernehmen.\n\n**Probieren Sie SolidCraft für neue Teile aus, die Sie im 3D-Druck fertigen möchten.** Beginnen Sie mit einem vertrauten Teil und prüfen Sie seine Maße in Ihrem Slicer.\n\n**Probieren Sie FreeCAD aus, wenn Sie ein Teil modellieren und die Bearbeitung in einer kostenlosen Desktop-App planen möchten.** Testen Sie Ihre Blechkonfiguration, bevor Sie ein flaches Abwicklungsmodell zusagen."
+      "h": "5bc20752be5a",
+      "t": "Bleiben Sie bei SOLIDWORKS, wenn ein Kunde eine bearbeitbare SOLIDWORKS-Baugruppe zurückerwartet oder eine Änderung an einer Skizze auch in Ihren bestehenden Konstruktionen übernommen werden muss.\n\nProbieren Sie SolidCraft für neue Teile aus, die Sie im 3D-Druck fertigen. Beginnen Sie mit einem Teil, dessen Maße Sie kennen, und vergleichen Sie die Zeichnung mit den benötigten Maßen.\n\n**Probieren Sie FreeCAD aus, wenn Sie ein Teil modellieren und die Bearbeitung in einer kostenlosen Desktop-App planen möchten.** Testen Sie Ihre Blechkonfiguration, bevor Sie ein abgewickeltes Muster zusagen."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -641,8 +637,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[2].love": {
-      "h": "4367d4e3b0eb",
-      "t": "Zwei Nutzer fanden, dass FreeCAD einfacher zu bedienen geworden oder beim Bearbeiten zuverlässiger war."
+      "h": "ba342ced969b",
+      "t": "Zwei Nutzer fanden FreeCAD nach Version 1.0 einfacher zu bedienen oder zuverlässiger beim Bearbeiten."
     },
     "cmp:solidworks:fb[2].miss": {
       "h": "54d4c03ffd44",

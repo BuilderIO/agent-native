@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:posthog:tradeoff": {
-      "h": "7a3c7a63cf96",
-      "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen speichern, die auf dem Verhalten von Personen basieren, etwa wenn jemand die Registrierungsseite besucht, die Anmeldung aber nicht abschließt. Bei Amplitude können gespeicherte Gruppen im Plus-Tarif angelegt werden.\n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern einen kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht die gewünschte Nutzerreise zeigt."
+      "h": "ea84906a94ad",
+      "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Mit dem kostenlosen Tarif von PostHog können Sie Gruppen anhand des Verhaltens von Personen speichern, zum Beispiel wenn sie die Registrierungsseite besuchen, ohne die Anmeldung abzuschließen. Bei Amplitude sind gespeicherte Gruppen im Plus-Tarif verfügbar.\n\nDer kostenlose Tarif von PostHog bietet grundlegende Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern den kostenpflichtigen Tarif. Prüfen Sie daher, ob die grundlegende Ansicht die gewünschte Customer Journey zeigt. Wenn Sie von Amplitude wechseln, müssen Sie Ihre gespeicherten Diagramme und Dashboards neu erstellen."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -85,8 +85,8 @@
       "t": "Können Sie Ihre Amplitude-Daten zu PostHog übertragen?"
     },
     "rev:posthog:compat.body": {
-      "h": "2256d6d3e7e1",
-      "t": "**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
+      "h": "7aab3ea48625",
+      "t": "**Betreiben Sie beide Dienste zunächst parallel, bevor Sie die Gesamtwerte vergleichen.** Laut dem Leitfaden von PostHog werden Bots standardmäßig herausgefiltert, bei Amplitude jedoch nicht. Daher können die Besucherzahlen voneinander abweichen."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -97,8 +97,8 @@
       "t": "Was Sie übertragen"
     },
     "rev:posthog:compat.table.takeaway": {
-      "h": "0c8c7c386406",
-      "t": "**Für die Übernahme vergangener Ereignisse benötigen Sie einen kostenpflichtigen PostHog-Tarif.** Auch dann müssen Sie Diagramme, Dashboards und gespeicherte Gruppen neu erstellen."
+      "h": "6bd7c6828549",
+      "t": "Für die Übertragung früherer Ereignisse benötigen Sie einen kostenpflichtigen PostHog-Tarif. Auch dann müssen Sie Diagramme, Dashboards und gespeicherte Gruppen neu erstellen."
     },
     "rev:posthog:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -113,8 +113,8 @@
       "t": "Kostenpflichtiger Tarif erforderlich"
     },
     "rev:posthog:compat.table.row[0].c[1]": {
-      "h": "c6ec6306094a",
-      "t": "**PostHog gibt an, dass der Import selbst kostenlos ist** und jeweils bis zu ein Jahr abdeckt. Für große Projekte kann ein manueller Export erforderlich sein."
+      "h": "14b4187fe8c0",
+      "t": "Laut PostHogs Migrationsanleitung ist der Import selbst kostenlos und deckt jeweils bis zu ein Jahr ab. Bei großen Projekten kann ein manueller Export nötig sein."
     },
     "rev:posthog:compat.table.row[1].c[0]": {
       "h": "5a57ad10221b",
@@ -141,28 +141,28 @@
       "t": "Kann PostHog eine Änderung testen, bevor sie für alle verfügbar ist?"
     },
     "rev:posthog:story:experiments.b[0].t[0]": {
-      "h": "74d30bd6d50f",
-      "t": "**Ja, und der kostenlose Tarif von PostHog ist der einfachere Einstieg.** Mit einem Feature-Flag wird eine Änderung nur einigen Besuchern angezeigt. PostHog zeigt "
+      "h": "a13302be1542",
+      "t": "**Ja. Der kostenlose Tarif von PostHog eignet sich dafür besonders gut.** Mit einem Feature-Flag wird eine Änderung nur einigen Besuchern angezeigt, und "
     },
     "rev:posthog:story:experiments.b[0].t[1]": {
-      "h": "1a3f70d23790",
-      "t": "wie Sie die Ergebnisse vergleichen"
+      "h": "15f6fbedb8f8",
+      "t": "PostHogs Anleitung zu Experimenten"
     },
     "rev:posthog:story:experiments.b[0].t[2]": {
-      "h": "2a9091db5a8c",
-      "t": ". Das kostenlose Kontingent umfasst eine Million Flag-Anfragen pro Monat."
+      "h": "4f9994adbffa",
+      "t": "zeigt, wie Sie die Ergebnisse vergleichen. Das kostenlose Kontingent von PostHog umfasst eine Million Feature-Flag-Aufrufe pro Monat."
     },
     "rev:posthog:story:experiments.b[1].t[0]": {
-      "h": "28cd981cc66a",
-      "t": "Bei Amplitude ist im Free- und Plus-Tarif jeweils ein Experiment gleichzeitig aktiv. Die "
+      "h": "d0c26d07ccb0",
+      "t": "Bei Amplitude ist im kostenlosen Tarif und im Plus-Tarif jeweils ein aktives Experiment gleichzeitig möglich. Die Anleitung zu Experimentergebnissen und die "
     },
     "rev:posthog:story:experiments.b[1].t[1]": {
       "h": "154baa9f9bc7",
       "t": "Preisseite"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "e0dc1e4a840e",
-      "t": " bietet das Ergebnisdiagramm nur in Growth und Enterprise. Prüfen Sie vor dem Wechsel eines Tests, welche Ergebnisse Sie sehen können."
+      "h": "a96572c6846b",
+      "t": "zeigen das Ergebnisdiagramm nur im Growth- und Enterprise-Tarif. Prüfen Sie vor dem Wechsel eines Tests, welche Ergebnisse Sie sehen können."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "46f3f42f759a",
@@ -289,8 +289,8 @@
       "t": "Ein Unternehmen brachte **das ganze Team dazu, Amplitude zu nutzen**, von der Entwicklung bis zum Design. Ein anderer Nutzer schätzte den großzügigen kostenlosen Tarif."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Eine Person fand den **Preissprung** hoch. Eine andere stellte fest, dass Teilsuchen nach Namen keine Ergebnisse lieferten, obwohl passende Treffer vorhanden waren."
+      "h": "fd3ba4e0c4f5",
+      "t": "Ein Nutzer fand den **Preissprung** heftig. Ein anderer versuchte tagelang, ein brauchbares Diagramm zu erstellen."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -309,12 +309,12 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:rep:fb[0].q[2].text": {
-      "h": "e432079b8562",
-      "t": "Teil- oder Präfixsuchen (z. B. nach Vornamen oder E-Mail-Präfix) liefern keine Ergebnisse, obwohl passende Nutzer vorhanden sind."
+      "h": "1df8de8e4d12",
+      "t": "Ich habe buchstäblich tagelang mit Amplitude verbracht, um ein brauchbares Diagramm zu erstellen, statt an meinem Produkt zu arbeiten"
     },
     "rev:posthog:rep:fb[0].q[2].source": {
-      "h": "bf8530c280ec",
-      "t": "Amplitude-Community, 2026, zur Personensuche"
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
     },
     "rev:posthog:rep:fb[1].love": {
       "h": "7d66d288fc23",
@@ -443,46 +443,6 @@
     "gr:reviews/posthog:Umami:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
-    },
-    "rev:posthog:note:event-charts": {
-      "h": "367b8654bfad",
-      "t": "Amplitude und PostHog zeigen, wie oft ein Ereignis im Zeitverlauf auftritt, und schlüsseln es nach einer Eigenschaft auf. Im kostenlosen Tarif von Amplitude können Sie bis zu zehn Diagramme speichern."
-    },
-    "rev:posthog:note:dashboards": {
-      "h": "2fb1bca3bbfa",
-      "t": "Amplitude und PostHog fassen mehrere Diagramme auf einer Seite zusammen, die Sie mit Teammitgliedern teilen können. In Amplitude brauchen Sie für öffentliche Links für Personen ohne Konto den Tarif Startups, Growth oder Enterprise."
-    },
-    "rev:posthog:note:conversion-funnels": {
-      "h": "381f1548a3c7",
-      "t": "Achten Sie darauf, dass die Reihenfolge der Schritte und der Zeitraum übereinstimmen, bevor Sie Raten vergleichen."
-    },
-    "rev:posthog:note:retention-windows": {
-      "h": "a282f23f707f",
-      "t": "Amplitude und PostHog bieten beide Retentionsdiagramme."
-    },
-    "rev:posthog:note:export-data": {
-      "h": "9ccff5256072",
-      "t": "Amplitude und PostHog exportieren die Zahlen eines Diagramms als CSV-Datei."
-    },
-    "rev:posthog:note:user-paths": {
-      "h": "b648f4f336ae",
-      "t": "Amplitude nennt diese Funktion Journeys. Im kostenlosen Tarif von PostHog gibt es einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, sind nur im kostenpflichtigen Tarif verfügbar."
-    },
-    "rev:posthog:note:session-replay": {
-      "h": "896ce8b91572",
-      "t": "Keine der Apps kann einen Besuch wiedergeben, der stattfand, bevor Sie die Aufzeichnung aktiviert haben."
-    },
-    "rev:posthog:note:feature-flags": {
-      "h": "e748f6df5688",
-      "t": "Amplitude und PostHog bieten Feature-Flags auch in ihren kostenlosen Tarifen."
-    },
-    "rev:posthog:note:replay-masking": {
-      "h": "7f5511f36779",
-      "t": "Prüfen Sie Text und Formularfelder getrennt, bevor Sie ein Formular aufzeichnen. PostHog und Amplitude maskieren standardmäßig, was Personen in Formulare eingeben. Anderer Text auf der Seite kann weiterhin sichtbar sein."
-    },
-    "rev:posthog:note:user-activity": {
-      "h": "065220b7dd90",
-      "t": "Beide öffnen eine Person und listen ihre Ereignisse auf. Amplitude gruppiert sie nach Sitzung, beginnend mit der neuesten. In PostHog können Sie außerdem suchen und filtern."
     }
   }
 }

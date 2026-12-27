@@ -13,17 +13,16 @@ export const graphviz: AppGuide = {
   id: "graphviz",
   name: "Graphviz Online",
   path: "/apps/reviews/graphviz/",
-  title:
-    "Graphviz Online review 2027: A free OmniGraffle alternative for network diagrams",
+  title: "Graphviz Online review: Can it replace OmniGraffle?",
   description:
     "Graphviz Online is a free page that arranges a map of connections from a typed list. Floor plans, wireframes and hand-placed labels are where OmniGraffle differs.",
   edition: "December 2026 · Graphviz Online in a browser",
-  choice: "A free OmniGraffle alternative for network diagrams",
+  choice: "A free, open-source page that arranges a map of connections for you",
   reason:
     "Type the connections as a list and the layout is drawn for you. Moving a label or routing a line by hand is where the typed list stops helping.",
   verdict: {
     intro:
-      "A map of airline routes can turn into a tangle of lines. The challenge is **following one route across the map** when Graphviz chooses where each city goes.",
+      "Give Graphviz Online a list of connections and it draws the network for you. The tricky part is **keeping every route readable** as the lines multiply.",
     good: [
       "**Try several layouts without retyping a route.** A circle makes each city’s routes easier to trace, while a network groups neighboring cities.",
       "**Your list can come from somewhere else.** If the names are already in a spreadsheet, you add arrows, quotation marks and a line above and below the list. One researcher has a statistics program write the text.",
@@ -44,16 +43,16 @@ export const graphviz: AppGuide = {
     alt: "A list of airline routes on the left and the same routes drawn as a circle of cities on the right in Graphviz Online",
   },
   slides: [
-    {
-      src: "/store-preview/guides/graphviz-review/flowchart-graphviz.webp",
-      alt: "A late flight plan in Graphviz Online, with groups for operations, crew and passengers",
-    },
     clipSlide(graphvizLayout),
     clipSlide(graphvizEdit),
     clipSlide(graphvizNetwork),
     {
       src: "/store-preview/guides/graphviz-review/spread-graphviz.webp",
       alt: "The same cities in Graphviz Online, spaced out so that no two circles touch",
+    },
+    {
+      src: "/store-preview/guides/graphviz-review/flowchart-graphviz.webp",
+      alt: "A late flight plan in Graphviz Online, with groups for operations, crew and passengers",
     },
     clipSlide(graphvizFormat),
     clipSlide(graphvizCircle),
@@ -67,11 +66,11 @@ export const graphviz: AppGuide = {
   tradeoff:
     "**Automatic layout gets you further with a route map than with a floor plan.** Graphviz Online can group connected cities. For precise placement of walls and doors, OmniGraffle offers rulers, layers and several canvases in one file.",
   compatibility: {
-    heading: "Can I move diagrams between Graphviz Online and OmniGraffle?",
+    heading: "Can I move a diagram into OmniGraffle?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Graphviz Online couldn’t open either OmniGraffle drawing we tried. Both gave a syntax error because the editor expects DOT text.",
+        "Keep the DOT file, and try a small diagram in OmniGraffle before moving the whole map.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -97,7 +96,7 @@ export const graphviz: AppGuide = {
         },
       ],
     },
-    body: "OmniGraffle doesn’t list DOT as an export format. Going the other way, **try a small DOT file in OmniGraffle** before moving the whole map.",
+    body: "**Graphviz Online can’t open OmniGraffle drawings.** Both files we tried gave a syntax error. OmniGraffle doesn’t list DOT as an export format.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",
@@ -406,10 +405,10 @@ export const graphviz: AppGuide = {
           href: "https://news.ycombinator.com/item?id=23476991",
         },
         {
-          emphasis: "I use it for quick diagrams all the time",
-          text: "Thanks for your work on this tool, I use it for quick diagrams all the time.",
-          source: "GitHub, 2024",
-          href: "https://github.com/dreampuf/GraphvizOnline/issues/43",
+          emphasis: "sketch out graphs quickly",
+          text: "Also I use this tool to sketch out graphs quickly",
+          source: "Hacker News, 2022",
+          href: "https://news.ycombinator.com/item?id=31240755",
         },
       ],
     },

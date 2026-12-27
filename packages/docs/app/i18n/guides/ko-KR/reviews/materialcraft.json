@@ -13,8 +13,8 @@
       "t": "무료 오픈 소스 Substance 3D Designer 대안"
     },
     "rev:materialcraft:reason": {
-      "h": "9380e77eb1ab",
-      "t": "**표면을 한 번 만들고 슬라이더로 바꿔 보세요.** 프로젝트를 공유받은 사람은 계정 없이 브라우저에서 열 수 있습니다."
+      "h": "730c7bc53372",
+      "t": "**표면을 한 번 만든 다음 슬라이더로 바꿔 보세요.** Get을 선택하면 MaterialCraft 웹 버전이 설치되며, 누구나 계정 없이 브라우저에서 프로젝트를 열 수 있습니다."
     },
     "rev:materialcraft:headline": {
       "h": "5ff3b2d1aa32",
@@ -45,16 +45,16 @@
       "t": "**게임이나 장면에 완성된 이미지가 필요하다면 MaterialCraft를 선택하세요.** 이미 Designer를 사용하고 있다면, 먼저 가장 중요한 프로젝트의 복사본을 열고 다시 저장해 보세요.\n\n**고객이 조정 가능한 SBSAR 파일을 필요로 한다면 Designer를 계속 사용하세요.** 촉박한 일정에도 Designer가 더 안전합니다. 패턴을 단순화하거나 크기를 줄여도 렌더링 오류가 해결되지 않을 수 있기 때문입니다."
     },
     "rev:materialcraft:feedback": {
-      "h": "5a622464285f",
-      "t": "Designer를 사용하면 머티리얼을 공유한 뒤에도 더 세밀하게 조정할 수 있습니다. 다른 앱에서도 계속 작동하는 슬라이더를 포함해 아래 18개 도구를 비교해 보세요."
+      "h": "20894346976c",
+      "t": "기능 등급은 Designer와 MaterialCraft의 동일한 18개 도구를 비교합니다. Get을 선택하면 MaterialCraft 웹 버전을 설치할 수 있습니다."
     },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
       "t": "MaterialCraft는 슬라이더로 조정할 수 있는 블록을 연결해 반복되는 3D 재질을 만들고 완성된 이미지를 렌더링합니다. 다른 앱으로 넘길 수 없는 부분을 확인해 보세요."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "팀원이 돌담은 마음에 들어 하지만 틈을 더 좁히고 싶어 합니다. **직접 간격을 조정할 수 있을까요**, 아니면 텍스처 세트를 다시 보내야 할까요?"
+      "h": "d4a7882485b2",
+      "t": "게임 아티스트는 MaterialCraft에서 표면을 만들고 슬라이더로 다양하게 조정할 수 있습니다. **작업을 넘긴 뒤에도 팀원이 마감 처리를 조정할 수 있을까요?**"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -181,8 +181,8 @@
       "t": "12개 중 7개는 변경 사항 유지, 4개는 제대로 표시"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "12개 모두 MaterialCraft에서 열렸지만, **5개는 다시 가져오는 과정에서 수정 사항이 사라졌습니다**. 이 5개는 같은 블록으로 만든 금속이었습니다. 7개는 별도 수정 없이 Designer로 돌아왔고, AI 판독기 두 곳 모두 그중 4개가 제대로 보인다고 평가했습니다."
+      "h": "5d209a68e744",
+      "t": "12개 프로젝트 모두 MaterialCraft 웹 버전에서 열렸습니다. 복사본 7개는 Designer에서 수정 없이 다시 열렸고 변경 사항도 유지됐습니다. 두 AI 판독기 모두 그중 4개가 제대로 표시된다고 평가했습니다. 변경 사항이 사라진 5개는 같은 블록으로 만든 금속 재질이었습니다."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -233,8 +233,8 @@
       "t": "**MaterialCraft 프로젝트를 공유하면 팀원들이 계정 없이 브라우저에서 조정할 수 있습니다.** TextureCraft에서 슬라이더를 사용하려면 두 데스크톱 앱을 모두 설치해야 합니다."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "d2fc98073e7d",
-      "t": "팀원이 패턴을 다시 만들지 않고도 벽을 더 거칠게 보이게 하거나 간격을 바꿀 수 있습니다. 슬라이더 3개로 벽에 놓이는 돌의 개수, 표면 결, 돌 사이 간격을 조절합니다."
+      "h": "4745a9399f15",
+      "t": "이 돌벽은 프로젝트를 공유하면 좋은 이유를 보여 줍니다. 슬라이더 3개로 팀원이 벽의 돌 개수, 표면 결, 돌 사이 간격을 조정할 수 있습니다."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft는 프로젝트에 저장된 글꼴을 사용하지만, 글꼴을 추가하는 명령은 없습니다. 글꼴이 없으면 보통 알림 없이 Liberation Mono로 대체됩니다."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "복사본으로 작업하세요. 12개 프로젝트 모두 MaterialCraft에서 열렸지만, 그중 7개만 별도 수정 없이 Designer에서 수정 사항을 유지했습니다. AI 판독기 두 곳 모두 그중 4개가 제대로 보인다고 평가했습니다."
+      "h": "94101ad8a3da",
+      "t": "MaterialCraft 웹 버전에서 Designer 프로젝트 12개를 테스트했습니다. 12개 모두 MaterialCraft에서 열렸고, 복사본 12개 중 7개는 변경 사항이 반영된 상태로 복구 없이 Designer에서 열렸습니다. 그 7개 중 4개는 AI 판독기 2개 모두에서 제대로 보였습니다. MaterialCraft 제작사는 모든 변경 사항을 되돌릴 수 있다고 보장하지 않으므로 원본은 보관하고 복사본에서 작업하세요."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Designer의 슬라이더는 Substance 3D Painter에서 작동합니다. 두 앱을 모두 설치하면 MaterialCraft의 슬라이더는 TextureCraft 데스크톱 앱에서 작동합니다. 웹 버전에서는 슬라이더가 표시만 됩니다."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "1024픽셀 해상도에서 Mac 라이브러리 항목 180개 중 163개가 렌더링되었습니다. 머티리얼을 만들기 전에 필요한 항목이 렌더링되는지 확인하세요."
+      "h": "488a4285ac7a",
+      "t": "Mac에서 MaterialCraft 명령줄 도구를 사용했을 때 라이브러리 항목 180개 중 163개가 1024픽셀에서 작동했습니다. 나머지 17개는 작동하지 않았습니다."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**Outlook छोड़ने की सोच रहे हैं: क्या Thunderbird या MailCraft आपके काम के ईमेल और पुराने Outlook आर्काइव संभाल सकते हैं?** Thunderbird एक मुफ़्त ईमेल और कैलेंडर ऐप है, जिसमें आप एक साथ कई खाते इस्तेमाल कर सकते हैं। MailCraft में क्लासिक Outlook के फ़ोल्डर, रीडिंग पेन और रिबन वापस मिलते हैं।"
+      "h": "ce9e6520a445",
+      "t": "Thunderbird कई खातों के लिए एक साथ इस्तेमाल किया जा सकने वाला मुफ़्त मेल और कैलेंडर ऐप है। MailCraft क्लासिक Outlook के फ़ोल्डर, रीडिंग पेन और रिबन वापस लाता है।\n\n**क्या Thunderbird या MailCraft आपके काम के मेल और पुराने Outlook आर्काइव संभाल सकते हैं?**"
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -617,8 +617,8 @@
       "t": "अभी परीक्षण नहीं हो सकता"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "हमने Outlook का समय नहीं मापा है। हमारा ईमेल परीक्षण Linux पर चला था, और Microsoft अपना डेस्कटॉप Outlook ऐप Windows और Mac के लिए बनाता है।"
+      "h": "ada522ea7df9",
+      "t": "हमने Outlook का समय नहीं मापा। हमारे मेल परीक्षण में बिना किसी खाते के काल्पनिक संदेश इस्तेमाल किए गए।"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

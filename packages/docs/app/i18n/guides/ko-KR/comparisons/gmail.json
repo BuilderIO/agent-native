@@ -185,8 +185,8 @@
       "t": "**Gmail 필터가 계속 실행될 것입니다.** Google이 들어오는 메일에 필터를 적용합니다. Agent-Native Mail로 테스트하지 않았으니 연결한 뒤에 직접 확인해 보세요."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "0d2fbfad038b",
-      "t": "**키보드로 작업할 수 있어요.** j와 k 또는 화살표 키로 대화 사이를 이동하고, 답장하면서 스레드를 볼 수 있어요."
+      "h": "70738c709809",
+      "t": "**키보드로 작업할 수 있습니다.** 저희 목록에 따르면 키보드로 대화를 이동하고 답장하면서 스레드를 볼 수 있습니다."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -227,42 +227,6 @@
     "alt:gmail:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 사진: Priority Inbox와 답변하지 않은 질문 모드와 함께 보여 줍니다."
-    },
-    "orig:gmail:plans": {
-      "h": "d1ad841e7c71",
-      "t": "Gmail은 Google Drive 및 Google Photos와 공유하는 15 GB 저장용량을 무료로 제공합니다. 100 GB는 월 $1.99입니다. 업무용 Google Workspace는 1인당 월 $7부터 시작하며, 연간 청구됩니다. 미국 가격이며 2026년 12월에 확인했습니다."
-    },
-    "orig:gmail:guideLink": {
-      "h": "88db2fcfc664",
-      "t": "무료 Gmail 대안 보기"
-    },
-    "orig:gmail:slides[0].alt": {
-      "h": "948dadb090a2",
-      "t": "메시지를 작성 중인 Gmail 편지쓰기 창을 보여 주는 Google의 일러스트"
-    },
-    "orig:gmail:ch[0].fit": {
-      "h": "edc5b7b278c2",
-      "t": "새 주소로 새 메일함을 만들 때"
-    },
-    "orig:gmail:ch[0].cmp": {
-      "h": "5fb15128907e",
-      "t": "Gmail 주소를 계속 사용하려면 Thunderbird와 Agent-Native Mail에서 기존 받은편지함을 열 수 있습니다."
-    },
-    "orig:gmail:ch[0].free": {
-      "h": "16bea21c0e71",
-      "t": "무료 요금제에서는 주소 하나를 사용할 수 있으며 하루에 메시지 150개를 보낼 수 있습니다. 저장용량은 500 MB부터 시작하며 Mail 설정 단계를 완료하면 1 GB까지 늘어납니다."
-    },
-    "orig:gmail:ch[0].chk": {
-      "h": "7c05274264fb",
-      "t": "2026년 12월"
-    },
-    "orig:gmail:ch[0].src": {
-      "h": "37961931c4a7",
-      "t": "Proton 요금제 세부 정보"
-    },
-    "orig:gmail:ch[1].fit": {
-      "h": "66d8e1089bea",
-      "t": "광고 없는 유료 메일을 원할 때"
     },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
@@ -317,8 +281,8 @@
       "t": "Gmail은 스마트 기능을 켜면 지원되는 언어로 긴 대화를 무료로 요약합니다. Agent-Native Mail은 요청하면 대화를 요약합니다. Thunderbird에서는 기본으로 제공되는 텍스트 요약을 찾지 못했습니다. Message Summary 창에는 선택한 메시지 목록만 표시됩니다."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "c9784d4671d8",
-      "t": "Gmail 단축키는 설정에서 켜기 전까지 대부분 꺼져 있어요. Agent-Native Mail에서는 j와 k 또는 화살표 키로 대화 사이를 이동할 수 있어요. Thunderbird 앱 메뉴에는 Keyboard Shortcuts가 있어요."
+      "h": "09a707bb526c",
+      "t": "Gmail 단축키 중 상당수는 설정에서 켜기 전까지 꺼져 있습니다. 저희 목록에 따르면 키보드로 받은편지함을 둘러볼 수 있습니다. Thunderbird는 앱 메뉴에 키보드 단축키를 나열합니다."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -480,6 +444,14 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
+    "gr:alternatives/gmail:Thunderbird:Performance.s": {
+      "h": "5e22f8c4f504",
+      "t": "모든 앱에 같은 메일이 있는 테스트 사서함이 없어 Thunderbird 시간은 재지 않았습니다."
+    },
+    "gr:alternatives/gmail:Thunderbird:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
     "gr:alternatives/gmail:Thunderbird:User feedback.s": {
       "h": "91f8ff25b070",
       "t": "Thunderbird의 사용자 피드백 등급을 산정하는 데 필요한 실제 사용 의견 10건을 확인하지 못했습니다."
@@ -487,10 +459,6 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
-    },
-    "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**휴대폰의 Gmail 앱을 완전히 대체하지 못할 수도 있어요.** 휴대폰 앱, 오프라인 메일 또는 여러 계정을 한 목록에서 볼 수 있는지 확인하지 않았어요."
     }
   }
 }

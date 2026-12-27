@@ -185,8 +185,8 @@
       "t": "**Tus filtros de Gmail deberían seguir funcionando.** Google los aplica al correo entrante. No los hemos probado con Agent-Native Mail, así que comprueba los tuyos después de conectarte."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "0d2fbfad038b",
-      "t": "**Puedes trabajar con el teclado.** Muévete entre conversaciones con j y k o con las teclas de flecha, y consulta el hilo mientras respondes."
+      "h": "70738c709809",
+      "t": "**Puedes trabajar con el teclado.** Nuestra ficha dice que puedes moverte entre conversaciones con el teclado y ver el hilo mientras respondes."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -317,8 +317,8 @@
       "t": "Gmail resume gratis las conversaciones largas en los idiomas compatibles, cuando las funciones inteligentes están activadas. Agent-Native Mail resume una conversación cuando se lo pide. No encontramos resúmenes escritos integrados en Thunderbird. Su panel Message Summary solo enumera los mensajes seleccionados."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "c9784d4671d8",
-      "t": "Muchos atajos de Gmail están desactivados hasta que los actives en Configuración. En Agent-Native Mail, j y k o las teclas de flecha permiten moverse entre conversaciones. Thunderbird incluye Atajos de teclado en el menú de la app."
+      "h": "09a707bb526c",
+      "t": "Muchos atajos de Gmail están desactivados hasta que los activas en Ajustes. Nuestra ficha dice que puedes recorrer tu bandeja de entrada con el teclado. Thunderbird enumera los atajos de teclado en el menú de la app."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -487,10 +487,6 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Pocos informes"
-    },
-    "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**Puede que no sustituya a la app de Gmail de tu teléfono.** No hemos confirmado que haya una app para el teléfono, correo sin conexión o varias cuentas en una sola lista."
     }
   }
 }

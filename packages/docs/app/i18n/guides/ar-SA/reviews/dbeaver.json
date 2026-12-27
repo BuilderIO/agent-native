@@ -8,6 +8,10 @@
       "h": "5b8f82afd649",
       "t": "تم الاختبار في ديسمبر 2026"
     },
+    "rev:dbeaver:intro": {
+      "h": "9b15c151d8ba",
+      "t": "يتّسع DBeaver Community لجدولين والاستعلام الذي يربط بينهما. وهذا يزيد تبويبًا واحدًا على الحد المتاح في TablePlus المجاني. إذا كنت تنتقل من DataGrip، فماذا يحدث عندما تحتاج إلى تغيير اسم عمود في عدة استعلامات؟"
+    },
     "rev:dbeaver:choice": {
       "h": "eb14abe23100",
       "t": "بديل مجاني ومفتوح المصدر لـ DataGrip وTablePlus"
@@ -37,8 +41,8 @@
       "t": "الميزات"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "0c564ae4d491",
-      "t": "**يوضّح DBeaver Community الاختلافات بين مخططَي قاعدة البيانات.** لإنشاء SQL الذي يجعلهما متطابقين، تحتاج إلى Enterprise أو Ultimate.\n\nيمكن لهذين الإصدارين أيضًا التحقق مما إذا كان جدولان يحتويان على الصفوف نفسها. يتضمن DataGrip الأداتين."
+      "h": "7a0edddae977",
+      "t": "**يقارن DBeaver Community المخططات مجانًا.** لإنشاء نص برمجي يجعلها متطابقة أو للتحقق مما إذا كان جدولان يحتويان على الصفوف نفسها، ستحتاج إلى Enterprise أو Ultimate.\n\nيتضمن DataGrip الأداتين."
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
@@ -53,8 +57,8 @@
       "t": "DBeaver Community محرر SQL مجاني يجمع عدة قواعد بيانات في نافذة واحدة. يرسم روابط بين الجداول ويعرض التعديلات بصيغة SQL قبل تنفيذها. يتطلب تغيير اسم عمود في عدة استعلامات بعض الحذر، كما أن رسوم نتائج الاستعلامات ميزة مدفوعة."
     },
     "rev:dbeaver:v.intro": {
-      "h": "90634b1adca6",
-      "t": "لقد غيّرت خلية واحدة في قاعدة بيانات مباشرة. قبل الحفظ، **هل يمكنك التحقق من SQL الذي سينفذه DBeaver؟**"
+      "h": "0be19a03fa00",
+      "t": "DBeaver Community محرر قواعد بيانات مجاني. بدءًا من تعديل صف وحتى إعادة تسمية عمود، **هل يمكنك رؤية التغييرات قبل الحفظ؟**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -105,24 +109,24 @@
       "t": "**كان DataGrip أسرع في التصفّح، وكان DBeaver أسرع في التصدير.** عرض DataGrip نتيجة كبيرة من PostgreSQL قبل DBeaver بنحو 19 ثانية. وأنهى DBeaver تصدير CSV كبيرًا قبل DataGrip بنحو 16 ثانية."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "فتحنا 10 ملفات SQL منشورة في DBeaver Community 26.3.1 على Linux وفحصنا علامات تبويب المحرر وسجل فتح الملفات."
+      "h": "569d8151eb0f",
+      "t": "تحققنا من طريقة عرض الإصدار 26.3.1 لـ 50,000 صف بعد رفع الحد من 200. وقسنا فترة انتظار واحدة مع PostgreSQL وفترتي انتظار مع SQLite.\n\nاستغرق الانتظار نحو 20 ثانية مع PostgreSQL ونحو ثماني ثوانٍ مع SQLite."
     },
     "rev:dbeaver:method[1][0]": {
-      "h": "569d8151eb0f",
-      "t": "فحصنا كيفية عرض الإصدار 26.3.1 لـ 50,000 صف بعد رفع الحد من 200. قسنا توقفاً واحداً مع PostgreSQL وتوقفين مع SQLite.\n\nكانت فترات الانتظار حوالي 20 ثانية مع PostgreSQL وحوالي ثماني ثوانٍ مع SQLite."
+      "h": "af662a5db26c",
+      "t": "تستخدم مقارنة الميزات DataGrip مرجعًا. وتأتي معظم آراء المستخدمين عن DBeaver من Hacker News."
     },
     "rev:dbeaver:method[2][0]": {
-      "h": "af662a5db26c",
-      "t": "تستخدم مقارنة الميزات DataGrip كمرجع. وتأتي معظم آراء مستخدمي DBeaver من Hacker News."
+      "h": "4a2958369d36",
+      "t": "تُحتسب نصف نقطة لصالح DBeaver Community عن كل ميزة لا تتوفر إلا في إصدار مدفوع من DBeaver."
     },
     "rev:dbeaver:compat.heading": {
-      "h": "e5932ece5e4e",
-      "t": "هل يمكنني نقل ملفات SQL واتصالاتي؟"
+      "h": "ccd7053c9a42",
+      "t": "هل يمكنني نقل اتصالات قواعد البيانات؟"
     },
     "rev:dbeaver:compat.body": {
-      "h": "052f23e01385",
-      "t": "**احتفظ بمجلد مشروع DataGrip الخاص بك** إذا كنت تريد استيراد اتصالاته."
+      "h": "ec0c5152bdc0",
+      "t": "احتفظ بمجلد المشروع حتى تتمكن من **استيراد مشروع DataGrip إلى DBeaver**."
     },
     "rev:dbeaver:compat.evidence": {
       "h": "e5783224508d",
@@ -133,8 +137,8 @@
       "t": "ما الذي تنقله"
     },
     "rev:dbeaver:compat.table.takeaway": {
-      "h": "b68f886ba9bc",
-      "t": "التقدير يغطي فتح ملفات SQL فقط. يمكنك الاستمرار في استخدام تطبيقك الحالي أثناء إعداد الاتصالات في DBeaver."
+      "h": "131e030bb62d",
+      "t": "تبقى بياناتك في قاعدة البيانات، لذا يمكن تشغيل DBeaver إلى جانب تطبيقك الحالي إلى أن تُعدّ الاتصالات."
     },
     "rev:dbeaver:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,28 +149,28 @@
       "t": "ما الذي تتوقعه"
     },
     "rev:dbeaver:compat.table.row[0].c[0]": {
-      "h": "b79c23205215",
-      "t": "تم فتح 10 من أصل 10"
+      "h": "e872bdd3db14",
+      "t": "مدرج في دليل الاستيراد من DBeaver"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "07f913ad1dcc",
-      "t": "فتح DBeaver جميع الملفات العشرة في علامات تبويب المحرر. لم نتصل بقاعدة بيانات ولم نشغل استعلامات SQL."
+      "h": "f44c15460015",
+      "t": "يتناول الدليل الاتصالات. ستحتاج إلى **إدخال كلمات المرور ومفاتيح SSH بشكل منفصل**. لم نجرّب الاستيراد."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "مدرج في دليل الاستيراد الخاص بـ DBeaver"
-    },
-    "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "f44c15460015",
-      "t": "يغطي الدليل الاتصالات. ستحتاج إلى **توفير كلمات المرور ومفاتيح SSH بشكل منفصل**. لم نجرب الاستيراد بعد."
-    },
-    "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
       "t": "غير مدرج في قائمة الاستيراد"
     },
-    "rev:dbeaver:compat.table.row[2].c[1]": {
+    "rev:dbeaver:compat.table.row[1].c[1]": {
       "h": "ad7154e5d23e",
-      "t": "خطط لإعداد تلك الاتصالات مرة أخرى في DBeaver."
+      "t": "خطّط لإعداد تلك الاتصالات مجددًا في DBeaver."
+    },
+    "rev:dbeaver:compat.table.row[2].c[0]": {
+      "h": "3c906fe83e60",
+      "t": "لم نعثر على قائمة بالاستعلامات المتأثرة"
+    },
+    "rev:dbeaver:compat.table.row[2].c[1]": {
+      "h": "14ad532811cc",
+      "t": "**ابحث بنفسك عن الاسم القديم في استعلامات SQL المحفوظة لديك**."
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -197,8 +201,8 @@
       "t": "هل يناسب DBeaver ملفات SQLite وDuckDB؟"
     },
     "rev:dbeaver:qa[2][1]": {
-      "h": "76251a853cab",
-      "t": "**يفتح DBeaver Community الملفين.** ربط أحد المستخدمين ملفات CSV وExcel عبر DuckDB، بينما اضطر مستخدم آخر إلى تحديث اتصال SQLite لرؤية التغييرات."
+      "h": "9533b81912b2",
+      "t": "**يفتح DBeaver Community كلا النوعين.** يصف أحد المستخدمين الاتصال بـ DuckDB لربط ملفات CSV وExcel باستخدام SQL. وبالنسبة إلى SQLite، يذكر أحد المستخدمين أنه اضطر إلى تحديث الاتصال لرؤية التغييرات."
     },
     "rev:dbeaver:qa[2][2]": {
       "h": "c5e90b0c1539",
@@ -209,8 +213,8 @@
       "t": "هل يمكنني تقليل ازدحام DBeaver؟"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "4c0ab9dc7e23",
-      "t": "**أخفِ أزرار شريط الأدوات التي لا تستخدمها.** اختر Customize Perspective من قائمة Window."
+      "h": "c4ba60e48e9a",
+      "t": "**نعم. يمكنك إخفاء أزرار شريط الأدوات التي لا تستخدمها.** اختر Customize Perspective من قائمة Window."
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -345,8 +349,8 @@
       "t": "هل يستطيع DBeaver التعامل مع الاستعلامات اليومية؟"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**يمكنك قراءة النتائج دون مغادرة محرر SQL.** يستطيع DBeaver اقتراح أسماء الجداول والأعمدة أثناء الكتابة.\n\n**صفِّ النتائج الكبيرة قبل تحميلها.** عندما رفعنا حد الصفوف، توقف DBeaver مؤقتًا مع PostgreSQL وSQLite، ثم استعاد عمله تلقائيًا."
+      "h": "676dedc7388d",
+      "t": "**يمكنك قراءة النتائج من دون مغادرة محرر SQL**. يستطيع DBeaver اقتراح أسماء الجداول والأعمدة أثناء الكتابة.\n\n**صفِّ النتائج الكبيرة قبل تحميلها.** عندما رفعنا حد الصفوف، توقّف DBeaver مؤقتًا مع PostgreSQL وSQLite، ثم استعاد عمله تلقائيًا."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -381,8 +385,8 @@
       "t": "هل يمكنني التحقق من تعديل قاعدة بيانات قبل نشره؟"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "b21233577cd8",
-      "t": "**يمكنك قراءة SQL الذي ينتج عن تغيير خلية قبل حفظه.** كما يحتفظ DataGrip وTablePlus بتعديلات الجداول إلى أن ترسلها.\n\nتحقّق من نوع الاتصال قبل تعديل البيانات المباشرة. يعرض DBeaver وسيلتي حماية لاتصالات Production. يميّزها باللون الأحمر ويطلب منك تأكيد التغييرات.\n\nيقول أحد الأشخاص الذين يعملون بهذه الطريقة: «توقفت نوعًا ما عن ارتكاب أخطاء لا يمكن تداركها»."
+      "h": "c8d5df8d8eba",
+      "t": "**يمكنك قراءة SQL الخاص بخلية معدّلة قبل حفظها.** كما يحتفظ DataGrip وTablePlus بتعديلات الجدول إلى أن ترسلها.\n\nتحقق من نوع الاتصال قبل تعديل البيانات المباشرة. يذكر دليل DBeaver أن إعداد Production يميّز الاتصال باللون الأحمر ويطلب منك تأكيد التغييرات.\n\nويقول أحد الأشخاص الذين يعملون بهذه الطريقة: «توقفت تقريبًا عن ارتكاب أخطاء يتعذر إصلاحها»."
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -469,8 +473,8 @@
       "t": "هل يستطيع DBeaver توضيح سبب بطء الاستعلام؟"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "af8135e51732",
-      "t": "**يعرض DBeaver الخطوات التي يتوقع PostgreSQL أن تكون الأعلى تكلفة.** هذه تقديرات، لذا توضح لك الخطة أين ينبغي أن تتحرى.\n\nيعرض DataGrip شجرة مشابهة، بينما لا يزال طلب إظهار خطة استعلام مرئية مفتوحًا في TablePlus. يقتصر عرض خطط SQL Server وClickHouse في DBeaver على الإصدارات المدفوعة."
+      "h": "9450098a25cc",
+      "t": "**يعرض DBeaver الخطوات التي يتوقع PostgreSQL أن تكون الأعلى تكلفة.** هذه تقديرات، لذا تساعدك الخطة على تحديد المواضع التي تستحق البحث.\n\nيعرض DataGrip شجرة مشابهة، بينما لا يزال المخطط المرئي للاستعلام طلبًا مفتوحًا في TablePlus. يذكر دليل DBeaver أن خطط SQL Server وClickHouse تتطلب إصدارًا مدفوعًا."
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",
@@ -759,170 +763,6 @@
     "gr:reviews/dbeaver:DataGrip:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "rev:dbeaver:note:browse-tables": {
-      "h": "acb0ac66ab29",
-      "t": "يتيح لك كلاهما الفرز والتصفية دون كتابة SQL. في DataGrip، استخدم الأسهم في الرأس للفرز وقائمة Filter by الخاصة بالخلية للبحث في الجدول بأكمله. تبحث تصفية الرأس في الصفوف المحملة فقط، وهو ما كان يعني 500 في مثالنا."
-    },
-    "rev:dbeaver:note:completion": {
-      "h": "b6bcf05c51b3",
-      "t": "يقترح كل من DataGrip و DBeaver الجداول والأعمدة والكلمات المفتاحية."
-    },
-    "rev:dbeaver:note:pending-edits": {
-      "h": "3034fb9a1b63",
-      "t": "يتيح لك كلاهما فحص استعلام SQL وراء تعديل الخلية قبل حفظه."
-    },
-    "rev:dbeaver:note:manual-commit": {
-      "h": "1d9a70f2fed9",
-      "t": "يمتلك كل من DataGrip و DBeaver وضعاً يدوياً يبقي التغييرات مفتوحة حتى تعتمدها أو تتراجع عنها."
-    },
-    "rev:dbeaver:note:protect-production": {
-      "h": "d915b7d6a4b0",
-      "t": "يمكن لكل من DataGrip و DBeaver جعل الاتصال للقراءة فقط. كما يمكن لـ DBeaver السؤال قبل كل تغيير."
-    },
-    "rev:dbeaver:note:common-databases": {
-      "h": "7ac50790ea04",
-      "t": "يتصل كل من DataGrip و DBeaver بجميع قواعد البيانات الست. ويفعل DBeaver ذلك مجاناً."
-    },
-    "rev:dbeaver:note:import-csv": {
-      "h": "b9284d0704af",
-      "t": "يقوم كل من DataGrip و DBeaver بتحميل ملف CSV إلى جدول."
-    },
-    "rev:dbeaver:note:export-text": {
-      "h": "f3aae4c231c7",
-      "t": "يقوم كل من DataGrip و DBeaver بتصدير جدول أو نتيجة استعلام."
-    },
-    "rev:dbeaver:note:safe-rename": {
-      "h": "0112bbf8dd3f",
-      "t": "يعرض لك DataGrip أماكن ظهور الاسم القديم قبل تحديث تلك المراجع. ولا تزال إعادة تسمية اسم مستعار عبر نص برمجي محفوظ طلباً مفتوحاً في DBeaver."
-    },
-    "rev:dbeaver:note:join-completion": {
-      "h": "16b4e3c89a18",
-      "t": "يمكن لكل من DataGrip و DBeaver كتابة الأعمدة المطابقة للربط من الروابط الموجودة بين جداولك."
-    },
-    "rev:dbeaver:note:diagrams": {
-      "h": "5ee8dcf3cb57",
-      "t": "يرسم كل من DataGrip و DBeaver جداولك والروابط بينها، ويمكن لكليهما تصدير الصورة."
-    },
-    "rev:dbeaver:note:query-plans": {
-      "h": "134904a32522",
-      "t": "يعرض كل من DataGrip و DBeaver شجرة بالتكاليف، ويمكن لـ DataGrip رسم مخطط أيضاً. يستثني DBeaver المجاني الخطط لبعض قواعد البيانات، بما في ذلك SQL Server و ClickHouse."
-    },
-    "rev:dbeaver:note:compare-data": {
-      "h": "067e928f3f83",
-      "t": "تتطلب مقارنة الجداول الكاملة DBeaver Enterprise أو Ultimate. أما في DBeaver المجاني، فيغطي تعديل Compare results نتيجتين مفتوحتين، باستخدام الصفوف المحملة بالفعل فقط."
-    },
-    "rev:dbeaver:note:compare-structure": {
-      "h": "56ac37be3cf0",
-      "t": "يسرد كل من DataGrip و DBeaver الاختلافات. كما يكتب DataGrip النص البرمجي الذي يجعلهما متطابقين، وهو ما يحتفظ به DBeaver لإصداري Enterprise و Ultimate."
-    },
-    "rev:dbeaver:note:result-charts": {
-      "h": "1afddbe398d7",
-      "t": "تبدأ مخططات DBeaver لنتائج الاستعلامات من إصداره المدفوع Lite."
-    },
-    "rev:dbeaver:note:export-excel": {
-      "h": "8152e9a7f4c5",
-      "t": "يحفظ كل من DataGrip و DBeaver جدولاً أو نتيجة استعلام كملف Excel، ويفعل DBeaver ذلك مجاناً."
-    },
-    "rev:dbeaver:note:copy-tables": {
-      "h": "be9c0a007971",
-      "t": "يمكن لكل من DataGrip و DBeaver النسخ بين اتصالين."
-    },
-    "rev:dbeaver:note:ssh": {
-      "h": "aba12f702bac",
-      "t": "يصل كل من DataGrip و DBeaver إلى قاعدة بيانات خاصة عبر نفق SSH."
-    },
-    "rev:dbeaver:note:backups": {
-      "h": "e925c1ab6306",
-      "t": "يغطي DataGrip قواعد بيانات PostgreSQL و MySQL باستخدام أدوات النسخ الاحتياطي الخاصة بها. ولدى DBeaver قائمته الخاصة من قواعد البيانات المدعومة."
-    },
-    "rev:dbeaver:note:git": {
-      "h": "330777a82173",
-      "t": "يحتاج DBeaver المجاني إلى إضافة لـ Git. أما DataGrip فلديه مدمجاً."
-    },
-    "rev:dbeaver:note:visual-query-builder": {
-      "h": "34042c3a50fb",
-      "t": "إنه طلب قديم لـ DataGrip. ولدى DBeaver واحد في إصدار Lite والإصدارات الأعلى."
-    },
-    "rev:dbeaver:note:plugins": {
-      "h": "82db2d35b362",
-      "t": "يقبل كل من DataGrip و DBeaver الإضافات. وتأتي إضافات DBeaver من عالم Eclipse."
-    },
-    "rev:dbeaver:note:scheduled-tasks": {
-      "h": "0ff8dc24d53e",
-      "t": "لا يحتوي DataGrip على مجدول مدمج للاستعلامات. ويحتفظ DBeaver بمجدوله لإصداري Enterprise و Ultimate."
-    },
-    "rev:dbeaver:note:ai-chat": {
-      "h": "5d08a73a81fa",
-      "t": "مساعد DataGrip عبارة عن إضافة تحتاج إلى خطة JetBrains AI، أو مفتاح الذكاء الاصطناعي الخاص بك، أو نموذج على جهازك. وتعمل دردشة DBeaver المجاني مع OpenAI أو GitHub Copilot أو نموذج على جهازك عبر Ollama."
-    },
-    "rev:dbeaver:note:coding-agents": {
-      "h": "05ca72cd1b46",
-      "t": "يمكن لـ DataGrip السماح لوكيل مثل Claude Code بالعمل من خلاله. ويفعل DBeaver المجاني ذلك عبر DataDam، وهي خدمة عبر الإنترنت تسجل الدخول إليها. أما القيام بذلك على جهازك الخاص فهو ميزة مدفوعة."
-    },
-    "rev:dbeaver:note:mongodb": {
-      "h": "ca6ff08934a6",
-      "t": "يتصل DBeaver بـ MongoDB في إصدار Lite والإصدارات الأعلى."
-    },
-    "rev:dbeaver:note:less-common-databases": {
-      "h": "8b01b3d8e6cc",
-      "t": "يتصل DataGrip بكليهما بدعم أساسي. ويدرج DBeaver المجاني كليهما."
-    },
-    "rev:dbeaver:note:postgres-debugger": {
-      "h": "f50c2e0a200c",
-      "t": "لا يحتوي DataGrip على مصحح أخطاء لـ PostgreSQL. ويحتاج DBeaver المجاني إلى إضافة، ويحتاج خادمك إلى إضافة أيضاً."
-    },
-    "rev:dbeaver:method[3][0]": {
-      "h": "4a2958369d36",
-      "t": "كل ميزة متوفرة فقط في إصدار مدفوع من DBeaver تمنح نصف نقطة لـ DBeaver Community."
-    },
-    "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "لم يتم العثور على قائمة بالاستعلامات المتأثرة"
-    },
-    "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**ابحث في استعلامات SQL المحفوظة عن الاسم القديم** بنفسك."
-    },
-    "hl:dbeaver[0].text": {
-      "h": "9bcf86b83e30",
-      "t": "مع جلسة duckdb في dbeaver، يمكنني حرفياً تحديد وإسقاط وربط الملفات على القرص كما لو كانت جداول. إنه يوفر الكثير من الوقت والعناء"
-    },
-    "hl:dbeaver[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:dbeaver[1].text": {
-      "h": "2175fe278c1e",
-      "t": "يمكن لـ DBeaver عرض مخطط علاقات بين الجداول. إنه السبب الرئيسي الذي جعلني أستخدمه على الإطلاق."
-    },
-    "hl:dbeaver[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:dbeaver[2].text": {
-      "h": "6bad4233cc9c",
-      "t": "يحتوي على كل ميزة يمكن أن تفكر فيها، ومنظمة بشكل جيد للغاية أيضاً."
-    },
-    "hl:dbeaver[2].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:dbeaver[3].text": {
-      "h": "ec525f810602",
-      "t": "…مجرد الوصول إلى البيانات يجعلني أتعمق 3-4 مستويات في شجرة، وهذا مزعج للغاية…"
-    },
-    "hl:dbeaver[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:dbeaver[4].text": {
-      "h": "f11b7d214504",
-      "t": "استخدمت DBeaver لبضع سنوات حتى سئمت من منحه 50% من موارد جهازي، ثم انتقلت إلى TablePlus وأنا سعيد جداً بذلك."
-    },
-    "hl:dbeaver[4].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     }
   }
 }

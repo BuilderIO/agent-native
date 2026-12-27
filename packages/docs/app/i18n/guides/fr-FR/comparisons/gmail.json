@@ -185,8 +185,8 @@
       "t": "**Vos filtres Gmail devraient continuer de fonctionner.** Google les applique aux messages entrants. Nous ne les avons pas testés avec Agent-Native Mail, alors vérifiez les vôtres après la connexion."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "0d2fbfad038b",
-      "t": "**Vous pouvez tout faire au clavier.** Parcourez les conversations avec j et k ou les touches fléchées, et consultez le fil pendant que vous répondez."
+      "h": "70738c709809",
+      "t": "**Vous pouvez travailler au clavier.** Notre fiche indique que vous pouvez parcourir les conversations au clavier et voir le fil en répondant."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -317,8 +317,8 @@
       "t": "Gmail résume gratuitement les longues conversations dans les langues prises en charge, lorsque les fonctionnalités intelligentes sont activées. Agent-Native Mail résume une conversation à votre demande. Nous n’avons trouvé aucun résumé écrit intégré dans Thunderbird. Son volet Message Summary liste uniquement les messages que vous avez sélectionnés."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "c9784d4671d8",
-      "t": "De nombreux raccourcis Gmail sont désactivés jusqu’à ce que vous les activiez dans Paramètres. Dans Agent-Native Mail, j et k ou les touches fléchées permettent de parcourir les conversations. Thunderbird affiche Raccourcis clavier dans son menu d’application."
+      "h": "09a707bb526c",
+      "t": "De nombreux raccourcis Gmail sont désactivés tant que vous ne les activez pas dans les Paramètres. Notre fiche indique que vous pouvez parcourir votre boîte de réception au clavier. Thunderbird liste les Raccourcis clavier dans son menu d'application."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -487,10 +487,6 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu d'avis"
-    },
-    "alt:gmail:app:mail.rev.bad[1]": {
-      "h": "9ef6f9cfcc00",
-      "t": "**Elle ne remplacera peut-être pas l’application Gmail sur votre téléphone.** Nous n’avons pas confirmé l’existence d’une application pour téléphone, du courrier hors connexion ou d’une liste regroupant plusieurs comptes."
     }
   }
 }

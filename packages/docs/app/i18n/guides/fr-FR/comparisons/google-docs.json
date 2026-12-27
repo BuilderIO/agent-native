@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "ba8a96b3d400",
-      "t": "Si votre équipe quitte Google Docs, quels éditeurs gratuits vous permettent de **rédiger ensemble et de maîtriser le rendu du rapport à l’impression** ?"
+      "h": "8e7336e4a8bd",
+      "t": "Un rapport peut commencer comme un brouillon partagé et se terminer sous la forme d’un PDF soigneusement mis en page. Quels éditeurs gratuits vous permettent de **rédiger à plusieurs tout en gardant le contrôle sur la page imprimée** ?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -177,16 +177,16 @@
       "t": "WordCraft convient à un rapport avec des figures numérotées, des notes de bas de page et une bibliographie. Get installe l’éditeur web, avec lequel nous avons pu enregistrer un fichier Word, mais pas exporter un PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "1658fbc91e03",
-      "t": "**Vous pouvez numéroter automatiquement les figures et les clauses.** WordCraft peut créer une liste de figures à partir de légendes numérotées et reprendre la numérotation des clauses à partir du numéro de votre choix."
+      "h": "cd1e2a6a2817",
+      "t": "**Vous obtenez les outils de page de Word sans payer.** Sa documentation mentionne des légendes numérotées, une liste de figures et des clauses que vous pouvez redémarrer à n’importe quel numéro. C’est le genre de finitions pour lesquelles les gens quittent Docs."
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "t": "**Vous pouvez relire un brouillon seul.** WordCraft affiche les modifications suivies en différentes couleurs et place les commentaires dans la marge. Enregistrez une copie séparée pour chaque série de modifications."
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "f583e7567ff5",
-      "t": "**Vous pouvez créer une bibliographie à partir d’une bibliothèque Zotero.** WordCraft propose des styles de citation comme APA et MLA."
+      "h": "ee40d36bf1ba",
+      "t": "**Vous pouvez construire une bibliographie.** La documentation de WordCraft mentionne des styles de citation dont APA et MLA. Elle décrit aussi comment utiliser une bibliothèque Zotero."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -229,8 +229,8 @@
       "t": "Que se passe-t-il si WordCraft plante pendant que j’écris ?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**Conservez une sauvegarde distincte de vos brouillons importants.** L’application de bureau WordCraft enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans la version Web."
+      "h": "4a726e96c492",
+      "t": "La documentation de WordCraft indique que l’application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans l’édition web. Gardez une sauvegarde séparée des brouillons importants."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "Acceptez ou rejetez chacun"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "d24b92a753da",
-      "t": "Un court document enregistré au format .docx dans l’éditeur web, mais **l’exportation en PDF n’a créé aucun fichier**."
+      "h": "c702ae7f19ae",
+      "t": "La version web a enregistré un court document au format .docx, mais **n’a rien fait lorsque nous avons essayé d’exporter ce même document en PDF**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

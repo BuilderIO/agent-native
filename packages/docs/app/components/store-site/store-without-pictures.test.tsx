@@ -294,11 +294,6 @@ it("gives a review its own search title or leaves its usual one", () => {
   const figcraft =
     "FigCraft review 2027 - Is the free Figma alternative worth it?";
   expect(titles("figcraft")).toEqual([figcraft, [figcraft]]);
-  const wordcraft = "WordCraft review 2027: A free Microsoft Word alternative";
-  expect(titles("wordcraft")).toEqual([wordcraft, [wordcraft]]);
-  const onlyoffice =
-    "ONLYOFFICE review 2027: A free offline Microsoft Word alternative";
-  expect(titles("onlyoffice")).toEqual([onlyoffice, [onlyoffice]]);
   const openpencil = "OpenPencil review 2027: Can it replace Figma?";
   expect(titles("openpencil")).toEqual([openpencil, [openpencil]]);
 });

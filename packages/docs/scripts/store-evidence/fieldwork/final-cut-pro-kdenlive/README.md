@@ -27,7 +27,7 @@ For each job, an app gets full credit up to the fastest median plus a tenth of a
 ## What each job is
 
 - **Open:** from the first command until the finished ten-minute edit has stopped changing on screen. The app was already running with another project.
-- **Eight jumps:** one click each near 1:30, 7:30, 3:30, 9:30, 2:30, 8:30, 4:30 and 6:30 on the timeline. Each wait ends at the first frame of the final picture.
+- **Eight jumps:** one click each at 1:30, 7:30, 3:30, 9:30, 2:30, 8:30, 4:30 and 6:30 on the timeline. Each wait ends at the first frame of the final picture. Both apps showed the same eight frames in every round.
 - **Export:** a separate one-minute edit in H.264, 1080p at 25 frames a second. The clock runs until the last change to the finished file. We checked every file.
 
 ## What to know about the comparison

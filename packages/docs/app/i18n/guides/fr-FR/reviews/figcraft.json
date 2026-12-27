@@ -5,12 +5,12 @@
       "t": "Avis sur FigCraft 2027 : peut-il remplacer Figma ?"
     },
     "rev:figcraft:edition": {
-      "h": "28a5b0b0c715",
-      "t": "Vérifié en décembre 2026 · Alpha"
+      "h": "7e475123c125",
+      "t": "Testé en décembre 2026 · Édition web de FigCraft 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Votre équipe change la couleur d’un bouton utilisé dans une douzaine de créations. **Chaque copie sera-t-elle mise à jour**, même dans un autre fichier ?"
+      "h": "0057b32632cc",
+      "t": "FigCraft vous permet de concevoir des sites web et de créer gratuitement des prototypes interactifs hors ligne. Le défi se présente lorsqu’une équipe a besoin que **le même bouton reste synchronisé entre les fichiers**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
     },
     "rev:figcraft:v.intro": {
-      "h": "139f8388c29a",
-      "t": "Votre équipe change la couleur d’un bouton utilisé dans une douzaine de créations. **Chaque copie sera-t-elle mise à jour**, même dans un autre fichier ?"
+      "h": "0057b32632cc",
+      "t": "FigCraft vous permet de concevoir des sites web et de créer gratuitement des prototypes interactifs hors ligne. Le défi se présente lorsqu’une équipe a besoin que **le même bouton reste synchronisé entre les fichiers**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -73,8 +73,8 @@
       "t": "**Commencez sans compte.** Vos créations sont de simples fichiers sur votre ordinateur."
     },
     "rev:figcraft:v.bad[0]": {
-      "h": "0573ea0b5c60",
-      "t": "**Une copie Figma peut perdre une partie du design.** Des icônes peuvent disparaître, et l’export Figma de FigCraft ne comprend pas les commentaires, les mesures, les notes pour les développeurs ni les motifs de remplissage."
+      "h": "b410c554a081",
+      "t": "**Une copie Figma peut perdre une partie du design.** Des icônes peuvent disparaître, et FigCraft indique que son export Figma exclut les commentaires, les mesures, les notes pour les développeurs et les remplissages à motif."
     },
     "rev:figcraft:v.bad[1]": {
       "h": "33953078468c",
@@ -213,16 +213,16 @@
       "t": "5 correspondances sur 19, à part notre modification"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "Notre titre est resté modifiable et identique à l’original dans les 19 copies. L’export **ne comprend pas les commentaires, les notes pour les développeurs, les mesures ni les motifs de remplissage**."
+      "h": "607f0783f5f9",
+      "t": "Notre titre est resté modifiable et s’affichait exactement comme nous l’avions écrit dans les 19 copies. FigCraft indique qu’il **ne prend pas en charge les commentaires, les notes de développement, les mesures et les motifs de remplissage**."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
-      "h": "b8fc38ebd99f",
-      "t": "Plus simple que dans Figma"
+      "h": "0dd41d0c03e7",
+      "t": "Mentionné dans le guide de FigCraft"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "19e53ba9b967",
-      "t": "Les prototypes exportés ne comprennent ni le défilement ni les superpositions. Nous ne l’avons pas essayé."
+      "h": "67cbe52b03d0",
+      "t": "Le guide indique que le défilement et les superpositions sont exclus de la version exportée. Nous ne l’avons pas testé."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -341,8 +341,8 @@
       "t": "**FigCraft convient pour vérifier l’ordre de vos écrans.** Reliez un bouton à l’écran qu’il doit ouvrir, puis lancez le parcours pour repérer une étape manquante avant le début du développement."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "20138b5ee994",
-      "t": "C’est un choix moins adapté pour un prototype que vous envoyez à quelqu’un. Gardez Figma si un client doit pouvoir tester le défilement ou les superpositions, car FigCraft ne les inclut pas dans l’export."
+      "h": "50e1248576f2",
+      "t": "C’est un choix moins adapté pour un prototype que vous envoyez à quelqu’un d’autre. FigCraft indique que la version exportée ne comprend ni défilement ni superpositions. Gardez donc Figma si un client doit pouvoir les essayer."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -393,8 +393,8 @@
       "t": "Quels formats puis-je exporter depuis FigCraft ?"
     },
     "rev:figcraft:qa[3][1]": {
-      "h": "b29a08cdb459",
-      "t": "**Vous pouvez exporter en PNG, JPG, WebP, SVG et PDF.** Le texte des PDF reste sélectionnable, et les SVG peuvent convertir le texte en formes si le destinataire ne dispose pas de la police."
+      "h": "c4cf433c7e55",
+      "t": "**FigCraft indique prendre en charge PNG, JPG, WebP, SVG et PDF.** Dans les PDF, le texte reste sélectionnable. Les fichiers SVG peuvent convertir le texte en formes si le destinataire ne possède pas la police."
     },
     "rev:figcraft:qa[3][2]": {
       "h": "c9c49a7d521a",
@@ -425,8 +425,8 @@
       "t": "Ce que FigCraft conserve dans un fichier Figma"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "0995645c0960",
-      "t": "Reliez des écrans dans FigCraft pour parcourir un prototype. La version exportée ne comprend ni le défilement ni les superpositions."
+      "h": "38f9febf6ed7",
+      "t": "Le guide de FigCraft explique comment relier des écrans et lancer un prototype. La version exportée ne comprend ni défilement ni superpositions."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
@@ -437,12 +437,12 @@
       "t": "FigCraft prend en charge les bibliothèques via un serveur d’équipe. La version installée avec Get bloque cette connexion, et nous n’avons pas pu joindre de fichier de bibliothèque local."
     },
     "rev:figcraft:note:live-editing": {
-      "h": "3c927b554c26",
-      "t": "Vous ne pouvez pas héberger de session en direct ici ni vous connecter à un serveur d’équipe externe."
+      "h": "fd0c1661bce8",
+      "t": "FigCraft indique que son application web ne peut pas héberger de session en direct. La version installée avec Get bloque également les connexions aux serveurs d’équipe externes."
     },
     "rev:figcraft:note:version-history": {
-      "h": "1375fa44742a",
-      "t": "Vous pouvez nommer les versions précédentes et les conserver dans le même fichier FigCraft."
+      "h": "7245e190c35c",
+      "t": "FigCraft indique que les versions nommées sont conservées dans ses propres fichiers."
     },
     "rev:figcraft:note:handoff": {
       "h": "8c44853fdf7d",
@@ -465,8 +465,8 @@
       "t": "FigCraft peut importer un fichier Figma local. Gardez l’original pour pouvoir comparer les deux designs."
     },
     "rev:figcraft:note:save-figma": {
-      "h": "4961cf27bbcc",
-      "t": "L’export Figma de FigCraft ne comprend pas les commentaires, les notes pour les développeurs, les mesures ni les motifs de remplissage."
+      "h": "0dad648fc72a",
+      "t": "D’après la documentation de FigCraft, son export vers Figma ne comprend ni commentaires, ni notes destinées aux développeurs, ni mesures, ni remplissages à motifs."
     },
     "rev:figcraft:note:components": {
       "h": "65ec11eab954",
@@ -477,8 +477,8 @@
       "t": "Les deux outils peuvent redimensionner et espacer un design en fonction de l’évolution de son contenu."
     },
     "rev:figcraft:note:comments": {
-      "h": "79c3ca06bbde",
-      "t": "Vous pouvez épingler un commentaire à un endroit du design, comme dans Figma."
+      "h": "8fc36f155c3d",
+      "t": "La documentation de FigCraft indique que vous pouvez épingler un commentaire à un endroit du design, comme dans Figma."
     },
     "rev:figcraft:note:shape-tools": {
       "h": "45187050f701",

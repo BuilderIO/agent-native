@@ -4,9 +4,33 @@
       "h": "a79714bd6092",
       "t": "Agent-Native Calendar 評測 2027：值得加入 Google Calendar 嗎？"
     },
+    "rev:calendar:desc": {
+      "h": "3bee13f96d9a",
+      "t": "Agent-Native Calendar 是一款可搭配您現有 Google Calendar 使用的免費應用程式。了解它適合哪些人、能讀取和保留哪些資料，以及什麼時候 Google Calendar 就已經夠用。"
+    },
     "rev:calendar:edition": {
-      "h": "7291beb6b33b",
-      "t": "2026 年 12 月評測。涵蓋可在網頁或 Agent-Native Desktop 開啟的新版本，與開源範本分開。"
+      "h": "e02841abb056",
+      "t": "評測日期：2026 年 12 月 · Alpha 版 · 網頁版"
+    },
+    "rev:calendar:v.intro": {
+      "h": "5cf57a2ce5bb",
+      "t": "**如果您只需要預約連結，先從 Google Calendar 開始。**免費個人帳戶已包含一個預約頁面。\n\n試用 Agent-Native Calendar 的理由，是在您現有的行程中加入 Focus Blocks 等工具。這款 Alpha 應用程式由我們免費提供。\n\n我們評測的是較新的網頁版，它也能在 Agent-Native Desktop 中開啟，並且與開源版本分開。"
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "8a4d12d2d804",
+      "t": "**保留您的 Google Calendar。**這款應用程式可搭配您現有的日曆使用，因此不必搬移資料。它的設計會將您的變更存回 Google，但我們尚未親自確認。"
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "578367d44b64",
+      "t": "**根據應用程式介紹，您可以讓訪客選擇預約時段。**我們尚未測試預約頁面。"
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "d187e3bb1412",
+      "t": "**Google 的應用程式仍可搭配使用。**手機上保留 Google Calendar，並開啟通知來接收提醒。"
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "66238042b524",
+      "t": "**接受付費預約前請先確認。**我們無法確認 Agent-Native Calendar 是否能收款，或讓您向訪客提出自訂問題。"
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -15,6 +39,10 @@
     "rev:calendar:reason": {
       "h": "b1e9de2d4485",
       "t": "Agent-Native Calendar 適合喜歡提早試用新工具的 Google Calendar 使用者。**您可以試用，不必改用新的日曆。**如果其他人仰賴您的預約安排，現在先繼續使用 Google Calendar。"
+    },
+    "rev:calendar:win.alt": {
+      "h": "f00538e19e98",
+      "t": "Agent-Native Calendar 的一週行程畫面，底部列出三個建議的專注時段"
     },
     "rev:calendar:headline": {
       "h": "9852ea4602ec",
@@ -25,64 +53,32 @@
       "t": "週檢視格線使用彩色區塊，外觀和 Google Calendar 相似。**下方顯示的建議時段來自 Focus Blocks**，這是一個可選用的模組。"
     },
     "rev:calendar:result": {
-      "h": "173ce84fffb8",
-      "t": "連結 Google 帳戶後，這款應用程式就能存取您的行事曆。如果帳戶屬於雇主或學校，請先詢問對方，因為他們可能會封鎖外部應用程式，也可能對誰能查看您的會議有所規定。"
+      "h": "2e8bad9faf74",
+      "t": "連結 Google 帳戶後，應用程式就能存取您的日曆。如果您的日曆屬於公司或學校，請先詢問管理者，因為他們可能會封鎖外部應用程式，也可能對誰能查看您的會議有所規定。"
     },
     "rev:calendar:snag": {
-      "h": "ef15446f1859",
-      "t": "如果您每週都有重複會議，請繼續使用 Google Calendar。Agent-Native Calendar 拒絕了所有含有重複活動的範例檔案，並引導我們改用 Google Calendar。"
+      "h": "357efb29e576",
+      "t": "如果您每週有固定重複的會議，請備妥 Google Calendar。Agent-Native Calendar 拒絕了四個含有重複事件的範例檔案，並引導我們改用 Google Calendar。"
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:calendar:tradeoff": {
-      "h": "3fd4d5ee70f1",
-      "t": "**Agent-Native Calendar 的程式碼包含可自訂問題的預約頁面、多個行事曆的衝突檢查、訪客提醒郵件和工作地點，但我們尚未實際測試這些功能。**我們沒有找到付款選項、工作清單或手機應用程式。\n\nGoogle Calendar 為每個個人帳戶提供一個免費預約頁面；多個行事曆的衝突檢查、提醒和 Stripe 付款則包含在符合資格的付費方案中。工作地點和專注時間則需要符合資格的 Google Workspace 工作或學校方案。"
+      "h": "b22cee3cffc3",
+      "t": "**Google 允許您在訪客預約時向他們提問。**我們無法確認 Agent-Native Calendar 是否提供這個選項或收款功能。Google 的部分符合資格付費方案可跨多個日曆檢查行程、傳送提醒和收款。工作地點和專注時間則需要符合資格的公司或學校 Google Workspace 帳戶。"
     },
     "rev:calendar:takeaway": {
-      "h": "e9907a8618f6",
-      "t": "**如果您已經在使用 Google Calendar、喜歡試用新工具，而且有備用的 Google 帳戶可以測試，不妨試試 Agent-Native Calendar。** 請先用您不介意遺失或與其他公司分享的活動開始測試。\n\n**如果您接受客戶預約、收取預約費用、仰賴手機應用程式，或主要用來管理家庭行事曆，請繼續使用 Google Calendar。** 它的免費預約頁面是較穩妥的起點。\n\n部分付費方案提供提醒功能，其中一些方案也支援付款。"
+      "h": "aab8a7b57f47",
+      "t": "**如果您已在使用 Google Calendar、喜歡試用新工具，而且有多餘的 Google 帳戶可供測試，可以試試 Agent-Native Calendar。**先從不介意遺失或分享給其他公司的事件開始。\n\n**如果您接受客戶預約、為約診收費、仰賴手機應用程式，或主要用來安排家庭行程，請繼續使用 Google Calendar。**免費預約頁面是比較安心的起點。部分付費方案會加入提醒功能，其中有些也包含收款功能。"
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
       "t": "Builder.io 製作了 Agent-Native Calendar，也經營這個網站。我們依照與其他應用程式相同的標準評分自家應用程式。每款應用程式的使用者回饋來源都列在其評測中。"
     },
-    "rev:calendar:desc": {
-      "h": "3bee13f96d9a",
-      "t": "Agent-Native Calendar 是一款可搭配您現有 Google Calendar 使用的免費應用程式。了解它適合哪些人、能讀取和保留哪些資料，以及什麼時候 Google Calendar 就已經夠用。"
-    },
-    "rev:calendar:v.intro": {
-      "h": "ecf142ba6cda",
-      "t": "Google 已提供免費預約頁面和手機應用程式，**還有什麼理由值得再開啟第二個日曆**？我們將 Agent-Native Calendar 做成免費 alpha 版，並加入預約擴充功能和 Focus Blocks 等可選模組。"
-    },
-    "rev:calendar:v.good[0]": {
-      "h": "8a4d12d2d804",
-      "t": "**保留您的 Google Calendar。**這款應用程式可搭配您現有的日曆使用，因此不必搬移資料。它的設計會將您的變更存回 Google，但我們尚未親自確認。"
-    },
-    "rev:calendar:v.good[1]": {
-      "h": "b01f8190cec7",
-      "t": "**訪客可以在預訂頁面選擇自己的時段。**我們尚未測試。"
-    },
-    "rev:calendar:v.good[2]": {
-      "h": "d187e3bb1412",
-      "t": "**Google 的應用程式仍可搭配使用。**手機上保留 Google Calendar，並開啟通知來接收提醒。"
-    },
-    "rev:calendar:v.bad[0]": {
-      "h": "09ff9c869025",
-      "t": "**目前是免費 alpha 版。**請用您不介意遺失的活動來測試。"
-    },
-    "rev:calendar:v.bad[1]": {
-      "h": "fff168e57b37",
-      "t": "**不支援收款、工作清單或手機應用程式。**若您需要付費客戶預約、工作清單和手機提醒，請繼續使用 Google Calendar。"
-    },
-    "rev:calendar:win.alt": {
-      "h": "f00538e19e98",
-      "t": "Agent-Native Calendar 的一週行程畫面，底部列出三個建議的專注時段"
-    },
     "rev:calendar:method[0][0]": {
-      "h": "813d00745ec4",
-      "t": "除了測試匯入六個行事曆檔案（四個含重複事件的檔案遭拒，兩個不含重複事件的檔案成功匯入）之外，我們對 Agent-Native Calendar 的介紹都來自其介紹頁、已發布的圖片和開源範本程式碼。我們尚未實際測試預約頁面、同步回 Google Calendar、外部行事曆來源或模組。"
+      "h": "11859dd9c403",
+      "t": "除了測試匯入日曆檔案之外，我們對 Agent-Native Calendar 的介紹都來自它的應用程式介紹和公開圖片。我們尚未試用這些模組。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -97,8 +93,8 @@
       "t": "我可以匯入 Outlook 或 iCloud 日曆嗎？"
     },
     "rev:calendar:compat.body": {
-      "h": "08ab3dcd0c87",
-      "t": "**如果您會整合多個行程，請在手機上保留 Google Calendar。**Google Calendar 手機應用程式可以顯示 Outlook 和 iCloud 行事曆，也能讓您在其中新增活動；網頁連結則只適用於公開或可分享的行事曆來源。\n\n請勿只為了在其他應用程式中查看私人行事曆，就將它設為公開。我們尚未實際測試 Agent-Native Calendar 的外部 ICS 行事曆來源。"
+      "h": "93a8e414c78a",
+      "t": "**如果您要合併行程，請在手機上保留 Google Calendar。**它的手機應用程式可以顯示 Outlook 和 iCloud 日曆，也能讓您在其中新增事件。\n\n網頁版只接受公開連結。請勿公開私人日曆。\n\n我們無法確認 Agent-Native Calendar 是否支援 Google 以外的日曆。\n\n匯入檔案是另一回事。Agent-Native Calendar 接受了兩個不含重複事件的檔案。\n\n它拒絕了所有四個含有重複事件的檔案，並引導我們改用 Google Calendar 匯入。"
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",
@@ -149,8 +145,8 @@
       "t": "Agent-Native Calendar 免費嗎？"
     },
     "rev:calendar:qa[0][1]": {
-      "h": "e5ed15a8b013",
-      "t": "**這款應用程式本身是免費的。** Agent-Native 沒有付費方案；它的助理需要 AI 帳戶，可能會產生費用；您支付給 Google 的費用則維持不變。"
+      "h": "3062a5155eb4",
+      "t": "**應用程式本身免費。**Agent-Native 沒有付費方案。使用它的助理功能需要 AI 帳戶，可能需要付費。您原本支付給 Google 的費用不變。"
     },
     "rev:calendar:qa[0][2]": {
       "h": "ad484a46b9c7",
@@ -161,8 +157,8 @@
       "t": "我必須停止使用 Google Calendar 嗎？"
     },
     "rev:calendar:qa[1][1]": {
-      "h": "5de90042b17c",
-      "t": "**不會，我們會繼續使用它。**Agent-Native Calendar 可搭配您 Google 帳戶中的活動使用，但沒有自己的手機應用程式，因此請在手機上保留 Google Calendar 來接收提醒。"
+      "h": "3dcd3b0f8774",
+      "t": "**不用，而且我們會繼續使用。**Agent-Native Calendar 可搭配您 Google 帳戶中的事件使用。我們尚未確認它是否有手機應用程式，因此請在手機上保留 Google Calendar。"
     },
     "rev:calendar:qa[1][2]": {
       "h": "9b21447b0e9e",
@@ -173,8 +169,8 @@
       "t": "Agent-Native Calendar 能讀取和保留哪些資料？"
     },
     "rev:calendar:qa[2][1]": {
-      "h": "4daa3c7d8562",
-      "t": "**我們的隱私權政策指出，Calendar 應用程式會讀取您的行事曆清單、活動詳細資料和忙碌狀態，但沒有說明適用於哪個版本。** 資料不會出售、用於廣告或訓練通用 AI 模型，但服務供應商可能會分享資料，已刪除的資料也可能留存在備份中，因此請只連結可以分享的活動。"
+      "h": "6b3e008b1095",
+      "t": "**我們的隱私權政策指出，Calendar 應用程式會讀取您的日曆清單、事件詳細資料和忙碌／空閒時間**（未說明適用哪個版本）。資料不會出售、用於廣告或用來訓練通用 AI 模型，但可能會分享給基礎架構服務供應商，已刪除的資料也可能在備份中保留一段時間。請勿連結包含您不便分享之事件的 Google 帳戶。"
     },
     "rev:calendar:qa[2][2]": {
       "h": "3b497187f026",
@@ -209,8 +205,8 @@
       "t": "這篇評測介紹的是哪個版本？"
     },
     "rev:calendar:qa[5][1]": {
-      "h": "7f0a7a566370",
-      "t": "**是較新的版本，可在網頁或 Agent-Native 桌面應用程式中開啟。**它與開源範本分開。"
+      "h": "31d07cecf832",
+      "t": "**較新的版本，可在網頁或 Agent-Native 桌面應用程式中開啟。**它與開源版本分開。"
     },
     "rev:calendar:qa[5][2]": {
       "h": "287dbc516d01",
@@ -315,210 +311,6 @@
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
-    },
-    "rev:calendar:compat.table.rowLabel": {
-      "h": "910d55dffc5e",
-      "t": "您現有的工具"
-    },
-    "rev:calendar:compat.table.takeaway": {
-      "h": "4b94911b5d5c",
-      "t": "若要匯入含重複事件的 .ics 檔案，或在手機上編輯 Outlook 或 iCloud 行事曆，請繼續使用 Google Calendar。"
-    },
-    "rev:calendar:compat.table.col[0]": {
-      "h": "6e7d50e84f47",
-      "t": "結果"
-    },
-    "rev:calendar:compat.table.col[1]": {
-      "h": "7ef84dcd839c",
-      "t": "使用前須知"
-    },
-    "rev:calendar:compat.table.row[0].c[0]": {
-      "h": "78bc40451cbe",
-      "t": "與 Google 同步"
-    },
-    "rev:calendar:compat.table.row[0].c[1]": {
-      "h": "6ef9ec443649",
-      "t": "您的活動會保留在 Google Calendar，**不必搬移任何資料**。我們尚未實際測試雙向同步。"
-    },
-    "rev:calendar:compat.table.row[1].c[0]": {
-      "h": "fb701d270fa6",
-      "t": "唯讀分享連結"
-    },
-    "rev:calendar:compat.table.row[1].c[1]": {
-      "h": "f6a53404a212",
-      "t": "Agent-Native Calendar 的程式碼可透過可分享的 ICS 連結新增外部行事曆，方式與網頁版 Google Calendar 類似。若要直接編輯 Outlook 或 iCloud 活動，**請在手機上保留 Google Calendar**。"
-    },
-    "rev:calendar:compat.table.row[2].c[0]": {
-      "h": "02af1d620cc2",
-      "t": "2 個範例檔案中有 2 個"
-    },
-    "rev:calendar:compat.table.row[2].c[1]": {
-      "h": "4ec0cb9a23a9",
-      "t": "我們測試的兩個單一活動範例檔案都成功匯入，沒有錯誤。"
-    },
-    "rev:calendar:compat.table.row[3].c[0]": {
-      "h": "ec3692fd396c",
-      "t": "4 個範例檔案中有 0 個"
-    },
-    "rev:calendar:compat.table.row[3].c[1]": {
-      "h": "e6a6fe43754d",
-      "t": "Agent-Native Calendar **拒絕了所有含重複事件的範例檔案**，並指引我們改用 Google Calendar 匯入。"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.heading": {
-      "h": "f68ee15ec914",
-      "t": "它為日常排程和預約連結帶來哪些功能？"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[0].t[0]": {
-      "h": "3fe8d73e8a68",
-      "t": "**它的鍵盤快捷鍵與 Google Calendar 相同，預約功能的程式碼也涵蓋了 Google 付費方案才提供的功能。**按 D、W 或 M 切換日、週和月檢視，按 J 或 K 前往下一段或上一段，按 T 前往今天，按 C 新增活動，按 P 查看團隊成員的行事曆，按 / 或 ⌘K 開啟命令列。"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[0]": {
-      "h": "1ec4066b807b",
-      "t": "在開源範本程式碼中，預約連結支援"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[1]": {
-      "h": "62cc7cecabca",
-      "t": "多種時長選項、自訂問題、必須加入的共同主持人，以及訪客提醒郵件"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[2]": {
-      "h": "865ed4ed838c",
-      "t": "，此外也支援"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[3]": {
-      "h": "ed802b3afe7e",
-      "t": "單次使用連結"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[4]": {
-      "h": "36e28514b89c",
-      "t": "，預約一次後就會失效，以及"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[5]": {
-      "h": "b6d54dadbecd",
-      "t": "Zoom 和 Google Meet 連結"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[6]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:calendar:story:shortcuts-and-booking-links.b[2].t[0]": {
-      "h": "18af1364b3d0",
-      "t": "我們尚未實際測試這些預約、提醒或同步功能，也沒有找到收款功能或工作清單。請先用備用帳戶試用，再用 Google Calendar 安排客戶預約。"
-    },
-    "rev:calendar:qa[6][0]": {
-      "h": "eb358b919efd",
-      "t": "可以在 Agent-Native Calendar 加入缺少的工具嗎？"
-    },
-    "rev:calendar:qa[6][1]": {
-      "h": "712b6520eec6",
-      "t": "**Conflict Preview、Focus Blocks 和 Meeting Briefs 都是可直接使用的模組。**它們會標示重疊的活動並提供替代時段、建議空檔 60 到 120 分鐘的專注時間草稿，並準備私人會議簡報，但我們尚未實際測試這些功能。"
-    },
-    "rev:calendar:qa[6][2]": {
-      "h": "545a1701f224",
-      "t": "模組介紹"
-    },
-    "rev:calendar:rep:fb[0].love": {
-      "h": "96d404f055ce",
-      "t": "**分享行事曆。**一位使用者表示，共用 Google Calendar「比以前用的好太多了」。另一位表示，他們家「靠 Google calendar 安排行程」，用來管理學校和運動活動。"
-    },
-    "rev:calendar:rep:fb[0].miss": {
-      "h": "28e3b42efd1d",
-      "t": "**與 Outlook 同步，以及跨時區旅行。**一位使用者表示，透過 HTTP 同步 Outlook 和 Google Calendar「完全不可靠」。另一位在外地安排活動時遇到「兩次行程重複安排的慘劇」。"
-    },
-    "rev:calendar:rep:fb[0].q[0].text": {
-      "h": "70a5693832da",
-      "t": "我們現在使用共用的 Google calendar，比以前的做法好太多了。"
-    },
-    "rev:calendar:rep:fb[0].q[0].source": {
-      "h": "aa5374dcd3d6",
-      "t": "Hacker News，2025 年 4 月"
-    },
-    "rev:calendar:rep:fb[0].q[1].text": {
-      "h": "ecf040a81866",
-      "t": "我們家靠 Google calendar 安排行程。很感謝現在有一所學校和大多數運動聯盟提供可訂閱的行事曆，內容會自動更新。"
-    },
-    "rev:calendar:rep:fb[0].q[1].source": {
-      "h": "0e44c3355aad",
-      "t": "Bluesky，2024 年 9 月"
-    },
-    "rev:calendar:rep:fb[0].q[2].text": {
-      "h": "99c49f67f166",
-      "t": "我工作用 Outlook、家裡用 Google Calendar，透過 HTTP 同步完全不可靠。"
-    },
-    "rev:calendar:rep:fb[0].q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025 年"
-    },
-    "rev:calendar:rep:fb[0].q[3].text": {
-      "h": "50c6fac3d33c",
-      "t": "這週我才發現，人在外地時最好不要安排事情，因為我的 Google calendar 會用度假地的時區顯示家裡的行程。已經有兩次行程撞期的慘劇了。唉。"
-    },
-    "rev:calendar:rep:fb[0].q[3].source": {
-      "h": "e0ae582c0a44",
-      "t": "Bluesky，2023 年 9 月"
-    },
-    "rev:calendar:note:views": {
-      "h": "2926463350be",
-      "t": "Google Calendar 提供這三種檢視方式。Agent-Native Calendar 有日、週和月檢視。"
-    },
-    "rev:calendar:note:create-events": {
-      "h": "184f5abb995a",
-      "t": "在 Google Calendar 中，您可以用電子郵件地址邀請任何人，對方應該會收到新的邀請郵件。Agent-Native Calendar 也能讓您透過電子郵件地址邀請訪客。"
-    },
-    "rev:calendar:note:other-calendars": {
-      "h": "7782d58747cb",
-      "t": "Google Calendar 手機應用程式可以顯示這些行事曆，也能在其中新增活動。在電腦上，您只能透過連結新增行事曆，而且該行事曆必須是公開的。Agent-Native Calendar 可透過可分享的連結新增其他行事曆，包括 iCloud 和 Outlook 連結。"
-    },
-    "rev:calendar:note:google-events": {
-      "h": "88404281b6bd",
-      "t": "我們的介紹頁指出，Agent-Native Calendar 可以將變更同步到 Google Calendar。活動仍會保留在 Google Calendar。"
-    },
-    "rev:calendar:note:find-time": {
-      "h": "54f054e77ed2",
-      "t": "Google Calendar 可以比對訪客與您分享的行程。Agent-Native Calendar 會從您連結的行事曆中找出可用時段。"
-    },
-    "rev:calendar:note:search-events": {
-      "h": "09ca9df8ebd0",
-      "t": "Google Calendar 搜尋會依照搜尋字詞找出過去和未來的活動。Agent-Native Calendar 則可透過命令列搜尋您的活動。"
-    },
-    "rev:calendar:note:time-zones": {
-      "h": "f28acf1989dc",
-      "t": "Google Calendar 會依照您當地的時區顯示活動。Agent-Native Calendar 允許您設定行事曆時區，也能清除設定，恢復自動時區。"
-    },
-    "rev:calendar:note:tasks": {
-      "h": "a519cd240e61",
-      "t": "Google Calendar 可讓您在活動旁管理工作。我們沒有在 Agent-Native Calendar 中找到工作清單。"
-    },
-    "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "免費的 Google 個人帳戶可建立一個預約頁面，但 Workspace Frontline 和 Essentials 不包含預約頁面。我們的介紹頁指出，訪客可以在 Agent-Native Calendar 中從您的可預約時段裡選擇時間；我們尚未測試其預約頁面。"
-    },
-    "rev:calendar:note:conflicts": {
-      "h": "6c7af021a0a2",
-      "t": "Google Calendar 在部分方案中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會在尋找預約時段時檢查您連結的行事曆。"
-    },
-    "rev:calendar:note:location": {
-      "h": "eecec90ff701",
-      "t": "Google 在部分 Workspace 方案中提供工作地點功能，例如 Business Standard 和 Education。免費個人帳戶沒有此功能。Agent-Native Calendar 也有工作地點功能。"
-    },
-    "rev:calendar:note:focus": {
-      "h": "c6e620966f81",
-      "t": "Google 在部分工作和學校方案中提供專注時間功能，例如 Workspace Business Standard，可代您婉拒會議。我們發布的圖片顯示，Focus Blocks 模組會在 Agent-Native Calendar 中建議空檔。我們尚未試用此模組。"
-    },
-    "rev:calendar:note:guest-reminders": {
-      "h": "aeb97a66c57b",
-      "t": "Google 在部分方案中提供這些提醒功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會寄送提醒郵件給預約者。"
-    },
-    "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar 的預約頁面也能提出自訂問題。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。"
-    },
-    "rev:calendar:note:payments": {
-      "h": "51db7d381423",
-      "t": "Google Calendar 在部分 Workspace 方案中可收款，例如 Business Standard，但 Google One 不支援。我們沒有在 Agent-Native Calendar 中找到付款選項。"
-    },
-    "rev:calendar:note:phone": {
-      "h": "828778ab747c",
-      "t": "Google Calendar 有 iPhone 和 Android 應用程式。Agent-Native Calendar 沒有自己的手機應用程式。請在手機上保留 Google Calendar 來接收提醒。"
     }
   }
 }

@@ -1,5 +1,6 @@
 import type { AlternativesGuide } from "../types";
 
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wisprFlowAlternatives: AlternativesGuide = {
   slug: "wispr-flow",
   lead: "Thinking of leaving Wispr Flow: would you rather keep cloud dictation and pay monthly, or **run dictation on your own computer for free**? Hex, Handy and OpenWhispr take that trade three different ways.",
@@ -30,9 +31,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         {
           q: "Does Wispr Flow work offline?",
           a: "**No.** Wispr says transcription always occurs in the cloud, whether or not you allow your data to improve its models.",
-          sources: [
-            ["Wispr Flow data controls", "https://wisprflow.ai/data-controls"],
-          ],
+          sources: [["Wispr Flow data controls", "https://wisprflow.ai/data-controls"]],
         },
         {
           q: "Is Wispr Flow open source?",
@@ -49,15 +48,17 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       slides: [],
       review: {
         intro:
-          "**Hex is the cleanup-and-vocabulary pick for local dictation.** Its maker says the first run downloads one speech model, and after that nothing leaves your machine. Output can run through steps you choose, such as word replacements, built-in cleanups or your own scripts.",
+          "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, kept the correction and the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
         good: [
-          "**Your voice stays on your computer.** Hex transcribes on your device and pastes into whatever app you are in, for Mac, Windows and Linux.",
-          "**You teach it your names.** A vocabulary list of names is read by its speech models, and output steps can differ by app or website.",
-          "**You can paste the last dictation again.** Hex lists a shortcut for pasting the last dictation a second time.",
+          "**It pasted at your cursor in both targets.** In our Linux test, text landed in a blank document and an unsent message draft, in one paste when you release the shortcut, and your clipboard kept its earlier contents afterwards.",
+          "**It removed the filler words.** \"Um\" and \"you know\" did not reach the document, the spoken correction stayed as spoken, and \"one thousand two hundred forty dollars\" became $1,240.",
+          "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
         ],
         bad: [
-          "**The first run downloads a model.** Hex downloads one speech model the first time it runs. On an English system its maker names Parakeet Unified English.",
-          "**There is no phone app.** Hex is for Mac, Windows and Linux.",
+          "**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of \"Prior\" in every try. Adding Priya Nair to its vocabulary list did not change the retest. Some words also got odd capitals.",
+          "**A spoken new paragraph stays words.** \"New paragraph\" was typed out instead of starting a new paragraph.",
+          "**The first run downloads 731 MB without asking.** Hex downloaded Parakeet Unified English on first start, about 12 seconds on a fast connection that day, 734 MB with its detection and cleanup files.",
+          "**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version \"Linux beta\".",
         ],
         questions: [
           {
@@ -67,7 +68,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           },
           {
             q: "Does Hex work offline?",
-            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept Tuesday at 10, Maya's Friday budget, April 15 and the $500 total, with numbers and dates reformatted. We haven't tested its window or live dictation. In file tests with our invented passages on the same Mac, Hex kept Priya, Thursday, $1,240 and the 36 views printout, but a spoken new-paragraph instruction stayed as comma text and filler words stayed in the second passage.",
+            a: "**Yes, after the first run.** Its maker says it downloads a speech model on first run and transcribes on your machine from then on. Separately, on a rented Mac on December 26, 2026, Hex 3.9.1's command-line tool transcribed a made-up recording offline and kept Tuesday at 10, Maya's Friday budget, April 15 and the $500 total, with numbers and dates reformatted. We haven't tested its Mac window. In file tests with our invented passages on the same Mac, Hex kept Priya, Thursday, $1,240 and the 36 views printout, but a spoken new-paragraph instruction stayed as comma text and filler words stayed in the second passage. On Linux with synthetic speech through a virtual microphone, the same passage came out word for word the same with the network cut.",
             sources: [["Hex on GitHub", "https://github.com/anomalyco/hex"]],
           },
         ],
@@ -122,22 +123,12 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           {
             q: "Is OpenWhispr free?",
             a: "**Yes for the open-source app.** OpenWhispr 1.12.8 (December 24, 2026) is MIT-licensed on GitHub, with about 14,000 stars when we checked on December 26, 2026. Cloud providers charge for their own minutes.",
-            sources: [
-              [
-                "OpenWhispr on GitHub",
-                "https://github.com/OpenWhispr/openwhispr",
-              ],
-            ],
+            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
           },
           {
             q: "Does OpenWhispr work offline?",
             a: "**Yes, with local models.** Its maker says local transcription means your audio never leaves your device. Cloud processing is a separate, optional choice.",
-            sources: [
-              [
-                "OpenWhispr on GitHub",
-                "https://github.com/OpenWhispr/openwhispr",
-              ],
-            ],
+            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
           },
         ],
       },

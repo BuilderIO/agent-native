@@ -1,4 +1,4 @@
-import { clipSlide, kdenliveCaptions, kdenlivePlay } from "../clips";
+import { clipSlide, kdenlivePlay, kdenliveCaptions } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -12,7 +12,8 @@ export const kdenlive: AppGuide = {
     "Kdenlive is a free video editor with color wheels, scopes and captions. See what happens to a Premiere timeline when you open it there.",
   edition:
     "December 2026 · Kdenlive 26.12 · Seen on a Mac, also for Windows and Linux",
-  choice: "A free, open-source Adobe Premiere Pro alternative",
+  choice:
+    "A free, open-source Premiere Pro alternative for videos you finish yourself",
   reason:
     "Kdenlive gives you color wheels, scopes and captions without a subscription, on Mac, Windows and Linux. Some editors report crashes, so keep a second copy of your project.",
   window: {
@@ -22,15 +23,22 @@ export const kdenlive: AppGuide = {
     alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
   },
   slides: [
+    clipSlide(kdenliveCaptions),
+    clipSlide(kdenlivePlay),
     {
-      src: "/store-preview/guides/kdenlive/main-kdenlive.webp",
-      alt: "A travel film open in Kdenlive, with its clips at the top left, a snowy fjord in the preview, and titles, footage and music on the timeline",
+      src: "/store-preview/guides/premiere-pro/color-kdenlive.webp",
+      alt: "Kdenlive with its color tools beside a frozen waterfall",
       credit: works.fjords,
       width: 3200,
       height: 2000,
     },
-    clipSlide(kdenliveCaptions),
-    clipSlide(kdenlivePlay),
+    {
+      src: "/store-preview/guides/premiere-pro/captions-kdenlive.webp",
+      alt: "Kdenlive with captions on a scene from Tears of Steel",
+      credit: works.tearsOfSteel,
+      width: 3200,
+      height: 2000,
+    },
     {
       src: "/store-preview/guides/premiere-pro/audio-kdenlive.webp",
       alt: "Kdenlive with its audio mixer open",
@@ -56,11 +64,11 @@ export const kdenlive: AppGuide = {
   headline: "How does Kdenlive feel next to Premiere Pro?",
   body: "**Like Premiere Pro, Kdenlive has separate workspaces for different jobs.** You can move from sorting footage to cutting, mixing sound and grading color within the same project.",
   result:
-    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.\n\nJumping around a long edit takes patience. In a ten-minute project on our Mac, each jump took more than half a second.",
+    "**The tools you reach for all day are here:** ripple and slip trims, crossfades, animated movement, and sequences you can place inside other sequences.\n\nTo cut between cameras, you click a picture or press a number while the footage plays. We haven’t tried that ourselves.",
   snag: "**Older tutorials can send you to the wrong place**, because Kdenlive reorganized its menus in December 2025. Look for one made since then.\n\nIf you’re coming from Final Cut Pro, remember that titles and music won’t follow a shot unless you group them with it first.",
   comparison: "Features",
   tradeoff:
-    "**On paper, Kdenlive matches Premiere Pro on most of the everyday list**, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**Sound is where you’ll notice gaps.** The mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
+    "**On paper, Kdenlive matches Premiere Pro on most of the everyday list**, including multicam, proxies and steadying a shaky shot. Captions made from speech and cutting out a person are there too, but you have to set them up first.\n\n**The gaps show up when other people are involved.** Kdenlive wouldn’t open our Premiere Pro projects.\n\nIts mixer lets you set each track’s volume, but we found no way to record fader moves. Kdenlive can set a mix to the broadcast loudness standard, though we found no loudness meter to check it.",
   notes: {
     prproj:
       "Kdenlive refused the three Premiere Pro projects we tried on a Mac.",
@@ -255,7 +263,12 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**It depends whom you ask, so keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
+            "**Keep a backup you can open.** One editor has made documentaries in Kdenlive for seven years.",
+          ],
+        },
+        {
+          text: [
+            "Another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
           ],
         },
         {
@@ -265,7 +278,12 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Don’t rely on autosave alone.** We haven’t tested crash recovery. Save often, and copy the project to another drive when you stop for the day.",
+            "**Don’t rely on autosave alone.** We haven’t tested crash recovery.",
+          ],
+        },
+        {
+          text: [
+            "Save often, and copy the project to another drive when you stop for the day.",
           ],
         },
       ],
@@ -321,7 +339,12 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip. We haven’t tried it, so test it on your own footage before you plan a shoot around it.",
+            "**Yes, with a tool called Object Mask.** You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip.",
+          ],
+        },
+        {
+          text: [
+            "We haven’t tried it, so test it on your own footage before you plan a shoot around it.",
           ],
         },
         {

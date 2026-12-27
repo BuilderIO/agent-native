@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor wandelt Text in Sequenzdiagramme, Flussdiagramme und Datenbankdiagramme um, die sich beim Tippen automatisch neu anordnen. Erfahren Sie, wann ein manuelles Layout weiterhin besser ist."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "Wenn Sie in der Mitte eines Flussdiagramms einen Schritt einfügen, müssen vielleicht auch die Pfeile drumherum verschoben werden. **Wie viel Umordnung können Sie Mermaid überlassen?**"
+      "h": "4bc9856ec821",
+      "t": "Mermaid Live Editor wandelt Text in Diagramme um. Wenn sich ein Prozess jede Woche ändert, kann **die Zeit, die Sie mit dem Neuanordnen von Kästchen verbringen**, wichtiger sein als das Zeichnen der ersten Version."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -157,8 +157,8 @@
       "t": "Kann ich Diagramme nach Lucidchart und von dort weg übertragen?"
     },
     "rev:mermaid:compat.body": {
-      "h": "d8ccde314389",
-      "t": "**Speichern Sie neben dem Bild auch den Mermaid-Text**, damit die nächste Person ihn aktualisieren kann. Einen PDF-Export gibt es nicht. Senden Sie daher eine PNG-Datei, wenn eine Kollegin oder ein Kollege die SVG-Datei nicht öffnen kann."
+      "h": "c8909ba77d93",
+      "t": "**Speichern Sie neben dem Bild auch den Mermaid-Text**, damit die nächste Person das Diagramm aktualisieren kann. Es gibt keinen PDF-Export. Senden Sie eine PNG-Datei, wenn ein Kollege die SVG-Datei nicht öffnen kann."
     },
     "rev:mermaid:compat.evidence": {
       "h": "0526692fcc5d",
@@ -193,24 +193,24 @@
       "t": "Über Lucid MCP, nicht getestet"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "90aee3934345",
-      "t": "Im Exportmenü von Lucidchart wird Mermaid nicht aufgeführt. Der MCP-Server von Lucid kann ein vorhandenes Diagramm als Mermaid-Code exportieren, den Sie als .mmd speichern können. Wir haben diesen Weg jedoch nicht genutzt und daher **nicht überprüft, was erhalten bleibt**. Der erste Schritt funktioniert: Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir mit „Open MMD file“ geöffnet haben, wurden in diesem Editor dargestellt."
+      "h": "1bc77f36e275",
+      "t": "Im Exportmenü von Lucidchart wird Mermaid nicht aufgeführt. Der MCP-Server von Lucid kann ein vorhandenes Diagramm als Mermaid-Code exportieren, den Sie als .mmd speichern können. Wir haben diesen Weg nicht genutzt und daher nicht überprüft, was dabei erhalten bleibt. Der erste Schritt funktioniert: Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir mit „Open MMD file“ geöffnet haben, wurden in diesem Editor dargestellt."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
       "h": "c72ec2682ba5",
       "t": "Momentaufnahme beim Teilen"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "d68512ff1642",
-      "t": "In den Hinweisen zum Teilen des Editors steht, dass **ein Link das Diagramm so zeigt, wie es zum Zeitpunkt des Teilens war**."
+      "h": "fcdf012a4d2f",
+      "t": "Laut den Freigabehinweisen des Editors enthält der Link das Diagramm so, wie es beim Teilen aussah."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
       "t": "Kann Mermaid zeigen, wer was wann macht?"
     },
     "rev:mermaid:story:sequence.b[0].t[0]": {
-      "h": "a4e4836d5959",
-      "t": "**Jede Übergabe erscheint in der Reihenfolge, in der Sie sie schreiben.** Wenn sich ein Flug verspätet, zeigt das Diagramm, wer die Arbeitszeiten der Crew prüft und wer die Passagiere informiert."
+      "h": "69cc2f54ab98",
+      "t": "**Mit Mermaid lassen sich Abläufe leicht nachvollziehen, weil Ereignisse in der Reihenfolge erscheinen, in der Sie sie schreiben.** Wenn ein Flug Verspätung hat, zeigt das Diagramm, wer die Arbeitszeiten der Crew prüft und wer die Passagiere informiert."
     },
     "rev:mermaid:story:sequence.b[1].img[0].alt": {
       "h": "adae04593c3e",
@@ -241,8 +241,8 @@
       "t": "Kann Mermaid ein Datenbankdiagramm erstellen?"
     },
     "rev:mermaid:story:database.b[0].t[0]": {
-      "h": "92169c17de2e",
-      "t": "**Mermaid eignet sich gut, wenn Sie die Tabellen, Schlüssel und Verknüpfungen in Text beschreiben können.** Lucidchart kann das Diagramm direkt aus der Datenbank erstellen."
+      "h": "2b1a1014512f",
+      "t": "**Mermaid eignet sich gut, wenn Sie Tabellen, Schlüssel und Verknüpfungen in Text beschreiben können.** Wenn das Diagramm direkt aus der Datenbank erstellt werden soll, dokumentiert Lucidchart eine direkte Möglichkeit dafür."
     },
     "rev:mermaid:story:database.b[1].img[0].alt": {
       "h": "4f2e203e3a1a",
@@ -353,8 +353,8 @@
       "t": "Ist mein Diagramm privat?"
     },
     "rev:mermaid:qa[3][1]": {
-      "h": "d9bd8eb17591",
-      "t": "**Alle, die die Seitenadresse haben, können Ihr Diagramm lesen.** Der Editor speichert es in Ihrem Browser und direkt in der Adresse.\n\nBei der KI-Reparatur und einigen Exportoptionen wird Ihr Diagramm an andere Dienste gesendet. Zeigen Sie auf eine Schaltfläche, um das vor der Nutzung zu prüfen."
+      "h": "7cd5e1f7d8fe",
+      "t": "**Es bleibt laut Hinweis des Editors in Ihrem Browser und in der Adresse der Seite.** Jede Person mit dieser Adresse kann das Diagramm lesen. Einige Export-Schaltflächen und die KI-Reparatur senden es an andere Dienste. Die Seite kennzeichnet diese, wenn Sie mit dem Mauszeiger darauf zeigen."
     },
     "rev:mermaid:qa[3][2]": {
       "h": "1e2894035a6d",

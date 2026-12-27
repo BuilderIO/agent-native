@@ -128,15 +128,6 @@ export const filmcraftDesktop: StudyClip = {
   alt: "FilmCraft 0.21.1 for Mac with its built-in Demo Project. Dragging the playhead moves the preview from an ocean sunset to an aurora, then back to the sunset.",
 };
 
-export const filmcraftTrim: StudyClip = {
-  src: "/store-preview/guides/filmcraft/filmcraft-trim-clip.mp4?v=c3874f683e",
-  poster:
-    "/store-preview/guides/filmcraft/filmcraft-trim-clip.webp?v=1040c3e32e",
-  width: 1280,
-  height: 800,
-  alt: "FilmCraft with its built-in Demo Project open on a timeline. A smooth wipe shows the Neon_Loop shot selected with its properties open on the right and trimmed shorter from the right edge across video track V1 and audio track A1.",
-};
-
 export const stackeditNotes: StudyClip = {
   src: "/store-preview/apps/stackedit-clip.mp4?v=6e43c3dc7a",
   poster: "/store-preview/apps/stackedit-clip.webp?v=e5ca5be137",

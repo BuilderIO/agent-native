@@ -16,7 +16,7 @@ export const qcad: AppGuide = {
     "QCAD Community suits 2D work you can deliver as a DXF drawing or a scaled PDF. If a client needs an editable DWG or a set of linked sheets, keep AutoCAD for that job.",
   verdict: {
     intro:
-      "The QCAD Professional trial is over, but your drawing is only half finished. **Which tools can you keep using for free?**",
+      "QCAD lets you draw precise 2D plans and print them to scale. **Which tools can you keep using for free** when the Professional trial ends?",
     good: [
       "**Draft from measurements.** Enter lengths and angles directly instead of lining up each corner by eye.",
       "**Keep repeated details consistent.** A single change to a block updates every copy of that block.",
@@ -189,7 +189,7 @@ export const qcad: AppGuide = {
       "Community doesn’t include them. The grade doesn’t rate how well QCAD Community handles a simple 2D drawing.",
     ],
     [
-      "The people quoted about QCAD didn’t say which edition they used. Last updated December 2026.",
+      "The two people quoted about QCAD didn’t say which edition they used. Last updated December 2026.",
     ],
   ],
   original: "autocad",
@@ -290,7 +290,7 @@ export const qcad: AppGuide = {
     {
       name: "QCAD Community",
       love: "One QCAD user likes **how much you can do by typing**. Another found it straightforward. Neither named the edition.",
-      miss: "The same user who liked the price missed **3D modeling**. An architect coming from other CAD software found **the workflow unfamiliar**.",
+      miss: "The same user who liked the price missed **3D modeling**.",
       quotes: [
         {
           emphasis: "love about qcad is how keyboard-driven it is",
@@ -303,12 +303,6 @@ export const qcad: AppGuide = {
           text: "But qcad is very straight forward to use, runs on Linux, and is affordable. Unfortunately no 3D",
           source: "Hacker News, 2026, edition unspecified",
           href: "https://news.ycombinator.com/item?id=48807841",
-        },
-        {
-          emphasis: "I need to click on the command line in order to type",
-          text: "However, I noticed it has many differencies to its workflow compared to common commercial CAD drafting software, like AutoCAD. For example, I need to click on the command line in order to type",
-          source: "QCAD forum, 2026, edition unspecified",
-          href: "https://forum.qcad.org/t/qcad-as-a-familiar-2d-drafting-environment/11591/1",
         },
       ],
     },

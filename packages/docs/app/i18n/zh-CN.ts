@@ -778,8 +778,9 @@ const zhCN = {
       "svgedit-merge-shades":
         "预览相近的填充色，选择要合并的色调，所有更改都可以一次撤销。",
       "graphviz-trace-branch":
-        "无需改写 DOT 源码，即可查看从所选节点无法到达的节点。",
-      "graphviz-shortest-route": "查看两个节点之间经过的边数最少的路径。",
+        "右键点击任意已渲染节点即可调暗不可达节点，无需改写 DOT 源码。按 Escape 键清除。",
+      "graphviz-shortest-route":
+        "右键点击起始节点，再点击目标节点，即可高亮显示边数最少的路线。",
       "jsoncrack-create-patch":
         "比较 JSON 的两个版本，并将更改复制或下载为补丁。",
       "jsoncrack-find-outliers":
@@ -949,7 +950,7 @@ const zhCN = {
       "openpencil-merge-shades":
         "将图标集中相似的填充和描边统一为每组中最常见的色调。",
       "openpencil-simulate-colorblindness":
-        "预览色觉不同的人可能看到的设计效果。",
+        "查看图表中哪些红线和绿线会变得无法区分，无需更改任何填充。",
       "openslide-print-handouts":
         "在每个 PDF 页面上放置三张幻灯片，旁边留出带横线的笔记区。",
       "pdfcraft-find-duplicates":
@@ -1390,6 +1391,9 @@ const zhCN = {
       "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     threeRecent: "我们只找到三条近期的亲身使用体验，不足以评分。",
+    fiveRecent: "我们只找到五条近期的亲身使用体验，不足以评分。",
+    graphvizSearch:
+      "我们找到了关于 Graphviz 的评价，但没有找到近期亲自使用这款网页编辑器的用户反馈。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
     noReports: "此样本中没有计入任何反馈。",
@@ -4199,7 +4203,7 @@ const zhCN = {
   },
   speed: {
     imageShrinkersTimed:
-      "我们用一张 5100 万像素的照片测试了 Squoosh 和 MAZANOKE 的速度，PNG 这一项决定了两款应用的速度评分。Squoosh 用了约 2 秒，MAZANOKE 用了约 1 分 45 秒，但 Squoosh 保留每一个像素，而 MAZANOKE 会减少颜色数量。如果不算这一项，Squoosh 会得 C，MAZANOKE 会得 A。我们测试的是 squoosh.app，而不是点击我们的“获取”按钮后安装的略有改动的版本。TinyPNG 没有参加这项测试。",
+      "我们用一张 5100 万像素的照片测试了 Squoosh 和 MAZANOKE 的速度，PNG 这一项决定了两款应用的速度评分。Squoosh 用了约 2 秒，MAZANOKE 用了约 1 分 45 秒，但 Squoosh 保留每一个像素，而 MAZANOKE 会减少颜色数量。如果不算这一项，Squoosh 会得 C，MAZANOKE 会得 A，MAZANOKE 的“总体”评分也会是 C，而不是 D。我们测试的是 squoosh.app，而不是点击我们的“获取”按钮后安装的略有改动的版本。TinyPNG 没有参加这项测试。",
     pictureAppsTimed:
       "InvokeAI 和 ComfyUI 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用同一个模型。即便如此，两款应用生成每张图片都至少用了一分钟。我们测试的 ComfyUI 来自其开发者 2026 年 12 月 16 日的公开代码，而不是点击我们的“获取”按钮后安装的修改版。Midjourney 没有参加这项测试。",
     separateTests:

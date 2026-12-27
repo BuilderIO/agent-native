@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code prende você aos modelos e à assinatura da Anthropic. **Uma alternativa gratuita, que permite escolher seu próprio modelo, consegue fazer os mesmos trabalhos de programação?**"
+      "h": "9702678d71be",
+      "t": "**OpenCode** oferece modelos gratuitos e a opção de escolher provedores. **Codex CLI** pode usar um plano compatível do ChatGPT, créditos de API ou um modelo local."
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
       "t": "**Os três editam seu projeto, executam os testes e mostram o que mudou sem sair da conversa.** Claude Code faz isso ao lado do seu arquivo no VS Code, e OpenCode, no aplicativo para desktop. Codex CLI funciona em um terminal, e seus criadores dizem que você também pode continuar no aplicativo para desktop ou no Codex Cloud."
     },
     "alt:claude-code:orig.intro": {
-      "h": "bd837983a393",
-      "t": "**O Claude Code é o agente de programação da Anthropic para modelos Claude.** Você pode usá-lo com um plano Claude pago, a partir do Pro, ou pagar pelo uso da API."
+      "h": "7ca9666a61e1",
+      "t": "Claude Code é o agente de programação da Anthropic para modelos Claude. Você pode usá-lo com um plano pago do Claude, a partir do Pro, ou pagar pelo uso da API."
     },
     "alt:claude-code:orig.slides[0].alt": {
       "h": "ee6e11ac2cda",
@@ -21,8 +21,8 @@
       "t": "Claude Code em um terminal, com uma sessão aguardando uma resposta, uma em andamento e duas concluídas"
     },
     "alt:claude-code:orig.rev.intro": {
-      "h": "43efdb793d9c",
-      "t": "**Quando várias tarefas estão em andamento, as perguntas que precisam de resposta ficam agrupadas.** A visualização de terminal do Claude Code as reúne em um só lugar."
+      "h": "430172c5aa50",
+      "t": "Quando vários trabalhos estão em andamento, pode ser fácil não perceber aquele que precisa de uma resposta. A visualização do terminal do Claude Code reúne essas perguntas."
     },
     "alt:claude-code:orig.rev.good[0]": {
       "h": "3e391bab178c",
@@ -93,8 +93,8 @@
       "t": "Claude Code pode pedir sua autorização antes de editar um arquivo?"
     },
     "alt:claude-code:orig.rev.qa[0].a": {
-      "h": "2196d2660811",
-      "t": "**Sim.** A Anthropic diz para pressionar Shift+Tab até ver Manual. O Claude Code pedirá confirmação antes da maioria das edições, dos comandos e das solicitações na web."
+      "h": "87f03381b3b6",
+      "t": "Sim. A Anthropic diz para pressionar Shift+Tab até aparecer Manual. Claude Code pedirá sua autorização antes da maioria das edições, comandos e solicitações da web."
     },
     "alt:claude-code:orig.rev.qa[0].sources[0]": {
       "h": "fa5d5ecc4af1",
@@ -105,8 +105,8 @@
       "t": "Por que estão cobrando de você se já paga por um plano?"
     },
     "alt:claude-code:orig.rev.qa[1].a": {
-      "h": "7cdb5d28be8e",
-      "t": "**O tipo de login define a cobrança.** A Anthropic diz que uma chave de API salva pode gerar uma cobrança separada, e os créditos de uso pagos permitem trabalhar além do limite do seu plano."
+      "h": "c3c753de0a63",
+      "t": "A forma de entrar determina a cobrança: a Anthropic diz que uma chave de API salva pode gerar uma cobrança separada, e os créditos de uso pago permitem continuar trabalhando depois do limite do plano."
     },
     "alt:claude-code:orig.rev.qa[1].sources[0]": {
       "h": "214f80dd4e9b",
@@ -121,16 +121,16 @@
       "t": "Você precisa parar quando atinge o limite?"
     },
     "alt:claude-code:orig.rev.qa[2].a": {
-      "h": "f100631fc494",
-      "t": "**Você pode esperar até seu limite de uso ser renovado.** A Anthropic também permite comprar uso extra ou mudar para um plano maior."
+      "h": "23dba806d6ab",
+      "t": "Você pode esperar seu limite de uso ser renovado. A Anthropic também permite comprar uso adicional ou mudar para um plano maior."
     },
     "alt:claude-code:orig.rev.qa[2].sources[0]": {
       "h": "8fa7812aa025",
       "t": "Limites de uso do Claude"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "0b19bd39515a",
-      "t": "**O OpenCode permite trocar de modelo sem sair do projeto.**"
+      "h": "831784a04475",
+      "t": "OpenCode permite trocar de modelo sem sair do projeto."
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -141,8 +141,8 @@
       "t": "Aplicativo para desktop OpenCode, com uma solicitação de modo escuro concluída à esquerda e o novo código à direita"
     },
     "alt:claude-code:app:opencode.rev.intro": {
-      "h": "549d370f0882",
-      "t": "**Você pode continuar trabalhando no mesmo projeto ao trocar de modelo.** Uma pessoa desenvolvedora troca de modelo de acordo com a tarefa e os limites de cada plano."
+      "h": "e5f855c969e4",
+      "t": "Você pode continuar trabalhando no mesmo projeto ao trocar de modelo. Um desenvolvedor escolhe modelos diferentes conforme a tarefa e os limites de cada plano."
     },
     "alt:claude-code:app:opencode.rev.good[0]": {
       "h": "4475acb5b29c",
@@ -153,8 +153,8 @@
       "t": "**Você pode usar um modelo no seu próprio computador.** Um desenvolvedor relata que usa OpenCode com Ollama para isso. Experimente uma tarefa que você conhece bem antes de confiar um trabalho maior a um modelo novo."
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
-      "h": "9346041ed610",
-      "t": "**Você pode manter as instruções do projeto.** O OpenCode diz que normalmente lê CLAUDE.md se a pasta não tiver AGENTS.md. O modo Claude Agent dele ignora essas instruções do Claude Code."
+      "h": "07c94d57881d",
+      "t": "**Você pode manter instruções para o projeto.** O guia do OpenCode diz que, normalmente, ele lê CLAUDE.md se a pasta não tiver AGENTS.md. O modo Claude Agent dele ignora essas instruções do Claude Code."
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
       "h": "ec0765e76646",
@@ -165,8 +165,8 @@
       "t": "**Modelos gratuitos têm termos diferentes.** OpenCode lista como cada provedor pode usar o que você envia. Confira os termos antes de abrir o projeto de um cliente."
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
-      "h": "cc9ebac0e135",
-      "t": "**Tarefas durante a noite precisam de um computador ligado.** O OpenCode explica como executar o servidor em outra máquina. Você precisa cuidar dessa máquina por conta própria."
+      "h": "fb4be3aeda9e",
+      "t": "**Trabalhos durante a noite precisam de um computador ligado.** A documentação e o código do OpenCode mostram como executar o servidor em outra máquina. Você precisa cuidar dessa máquina por conta própria."
     },
     "alt:claude-code:app:opencode.rev.q[0].text": {
       "h": "7e4c9a4bf4d4",
@@ -205,8 +205,8 @@
       "t": "Você pode usar seu plano do ChatGPT no OpenCode?"
     },
     "alt:claude-code:app:opencode.rev.qa[0].a": {
-      "h": "6de04b9bf614",
-      "t": "**O OpenCode lista ChatGPT Plus e Pro como opções de login.** Você pode usar os modelos incluídos no seu plano sem configurar uma cobrança de API separada."
+      "h": "27a60d5602c0",
+      "t": "OpenCode lista ChatGPT Plus e Pro como opções de login. Você pode usar os modelos incluídos no seu plano sem configurar uma cobrança separada de API."
     },
     "alt:claude-code:app:opencode.rev.qa[0].sources[0]": {
       "h": "adb7ba9de145",
@@ -217,8 +217,8 @@
       "t": "Você pode configurar OpenCode para pedir autorização antes de editar arquivos?"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "6630c04f808a",
-      "t": "**Sim.** O OpenCode diz que você pode exigir aprovação para edições e comandos separadamente. Confira a ordem das regras, porque a última regra correspondente prevalece."
+      "h": "10acfba509c3",
+      "t": "Sim. O guia do OpenCode diz que você pode exigir aprovação para edições e comandos separadamente. Confira a ordem das regras, pois vale a última que corresponder."
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -229,8 +229,8 @@
       "t": "OpenCode pode executar um trabalho agendado com meu laptop fechado?"
     },
     "alt:claude-code:app:opencode.rev.qa[2].a": {
-      "h": "e4f113c2c5f9",
-      "t": "**Sim.** O OpenCode explica como executar o servidor em outro computador com acesso ao seu projeto. Peça ao agente nesse computador para agendar a tarefa e use /automation para gerenciá-la."
+      "h": "4a51f558850e",
+      "t": "Sim. A documentação e o código do OpenCode mostram como executar o servidor em outro computador com acesso ao seu projeto. Peça ao agente nessa máquina para agendar o trabalho e use /automation para gerenciá-lo."
     },
     "alt:claude-code:app:opencode.rev.qa[2].sources[0]": {
       "h": "058c7e8ff5dd",
@@ -249,8 +249,8 @@
       "t": "Codex CLI no terminal com uma solicitação para testar uma função de moeda, oito testes aprovados e uma resposta curta"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "66261a8c2ebe",
-      "t": "O Codex CLI executou oito testes aprovados em uma função de moeda."
+      "h": "eeccffb2c86f",
+      "t": "As tentativas anteriores falharam, e uma delas quebrou o código."
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
       "h": "2a4b9877dd11",
@@ -261,8 +261,8 @@
       "t": "A alteração ainda não foi aplicada."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "27ab4c136eed",
-      "t": "**Os criadores dizem que o Codex CLI é executado localmente no seu computador.** Você faz login com o ChatGPT ou uma chave de API para usar os modelos da OpenAI, ou o direciona a um servidor de modelos no seu próprio computador."
+      "h": "4907582c5ecf",
+      "t": "Segundo seus criadores, o Codex CLI roda localmente no computador. Você pode entrar com o ChatGPT ou uma chave de API para usar os modelos da OpenAI, ou conectá-lo a um servidor de modelos no seu próprio computador."
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -277,8 +277,8 @@
       "t": "**Parte dos controles conhecidos continua disponível.** Ele lê as instruções do projeto em AGENTS.md, permite escolher configurações de aprovação e sandbox e mostra skills, agentes auxiliares, ferramentas conectadas, hooks e plugins no terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "e5154504d3b6",
-      "t": "**Não há como desfazer edições de arquivos.** Pressionar Esc duas vezes volta uma etapa no chat, mas não restaura os arquivos. Em nosso teste com um modelo local pequeno, as primeiras tentativas falharam e uma delas quebrou o código antes de os testes passarem. Por isso, mantenha seu trabalho no Git e leia cada alteração antes de aceitá-la."
+      "h": "b159d31c68d5",
+      "t": "**Não há como desfazer alterações em arquivos.** Pressionar Esc duas vezes volta uma etapa no chat, mas não restaura os arquivos. Para recuperar alterações em arquivos, use o Git."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -305,8 +305,8 @@
       "t": "O Codex CLI consegue executar uma tarefa com o computador desligado?"
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].a": {
-      "h": "32664a6142e6",
-      "t": "**Uma sessão na nuvem pode continuar.** Os criadores dizem que a opção de nuvem abre a sessão no Codex Cloud. Uma sessão no seu próprio computador ainda precisa que ele fique ligado."
+      "h": "3717dce24aec",
+      "t": "Uma sessão na nuvem consegue. Segundo seus criadores, a opção na nuvem abre a sessão no Codex Cloud. Uma sessão no seu próprio computador ainda precisa que ele fique ligado."
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].sources[0]": {
       "h": "ae4d29907e1d",
@@ -329,8 +329,8 @@
       "t": "Modos de permissão do Claude Code"
     },
     "alt:claude-code:compat.table.takeaway": {
-      "h": "fc575e696510",
-      "t": "**Leve as instruções em AGENTS.md sempre que puder** e use o Git para desfazer alterações."
+      "h": "63a3c0f56cee",
+      "t": "Leve as instruções em AGENTS.md quando possível e use o Git para desfazer alterações."
     },
     "alt:claude-code:compat.table.caption": {
       "h": "9fd529a051f7",
@@ -357,8 +357,8 @@
       "t": "Para desfazer alterações, é preciso ter um projeto Git"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "9efc7f6faa15",
-      "t": "O OpenCode usa AGENTS.md se uma pasta tiver os dois arquivos, e o modo Claude Agent ignora as instruções do Claude Code. A função de desfazer ignora arquivos excluídos e **arquivos novos com mais de 2 MB**."
+      "h": "bf44c4610e2a",
+      "t": "O OpenCode usa AGENTS.md se uma pasta tiver os dois arquivos, e o modo Claude Agent ignora as instruções do Claude Code. A opção de desfazer ignora arquivos excluídos pelo Git e arquivos novos com mais de 2 MB."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",
@@ -376,117 +376,9 @@
       "h": "033f7d52de60",
       "t": "Imagens do Codex CLI: as tentativas anteriores falharam, e uma delas quebrou o código."
     },
-    "orig:claude-code:plans": {
-      "h": "97cec41bb633",
-      "t": "Claude Code está incluído no Claude Pro, por $20 por mês ou $200 por ano, e nos planos de $100 e $200. Contas de API pagam conforme o uso. Verificado em dezembro de 2026."
-    },
-    "orig:claude-code:guideLink": {
-      "h": "ae756f08eeef",
-      "t": "Veja alternativas ao Claude Code"
-    },
-    "orig:claude-code:slides[0].alt": {
-      "h": "ee6e11ac2cda",
-      "t": "VS Code com um arquivo TypeScript no centro e uma conversa do Claude Code à direita, que criou um arquivo de teste"
-    },
-    "orig:claude-code:slides[1].alt": {
-      "h": "0d598f781cf4",
-      "t": "Claude Code em um terminal, com uma sessão aguardando entrada, uma em andamento e duas concluídas"
-    },
-    "orig:claude-code:ch[0].fit": {
-      "h": "9d248eeb598a",
-      "t": "para trabalhar no terminal com os modelos do Google"
-    },
-    "orig:claude-code:perf.summary": {
-      "h": "65570e41819f",
-      "t": "Claude Code e Codex CLI ficaram praticamente empatados. Ambos economizaram cerca de 19 segundos em relação ao OpenCode ao ler 200 arquivos, mas as buscas tiveram resultados próximos nos três apps. Respostas roteirizadas não incluem o tempo que um modelo de IA leva para pensar."
-    },
-    "orig:claude-code:perf.scope": {
-      "h": "5894715ae997",
-      "t": "Tempo de execução dos próprios apps em três tarefas roteirizadas no terminal, com três rodadas cada. Nenhum modelo de IA foi executado."
-    },
-    "orig:claude-code:perf.method": {
-      "h": "b2ccb821d580",
-      "t": "Em 25 de dezembro de 2026, executamos Codex CLI 0.180.0, Claude Code 2.1.355 e OpenCode 2.6.7 em um terminal, um após o outro, no mesmo Mac mini com chip M4, 10 núcleos e 16 GB, com macOS 26.6.2. Cada app foi executado em três rodadas, sem descartar nenhuma. Cada app leu por completo 40 arquivos TypeScript do VS Code, adicionou “and contributors” a uma linha de direitos autorais em cada arquivo e executou git diff --stat para somar as alterações. Em outras duas tarefas, cada app leu por completo outros 200 arquivos do VS Code, um por vez, e pesquisou o código-fonte do Git pelas mesmas 100 frases, em cinco lotes de 20. Conferimos os resultados das buscas com base em 1,066 ocorrências esperadas. Esses lotes são maiores que a maioria dos pedidos individuais de programação. Cada rodada usou um perfil novo e uma cópia nova do projeto. O cronômetro começou ao pressionar Return e parou ao fim da última resposta. Um servidor no mesmo Mac enviou respostas roteirizadas. Descontamos o tempo que cada app passou esperando por essas respostas. Desativamos o download automático da lista de plugins do Claude Code, pois cada rodada começava com um perfil novo. Ignoramos tarefas que levam menos de um segundo em todos os apps e damos pontuação máxima a qualquer app que fique a até um décimo de segundo do mais rápido, contando apenas a espera excedente."
-    },
-    "orig:claude-code:perf.limits": {
-      "h": "ad81603d335f",
-      "t": "Não cronometramos a inicialização dos apps nem a digitação do comando. Com um modelo de IA real, você também espera pelas respostas dele. Não medimos quanto tempo você economizaria em um trabalho de programação real. Este teste não diz nada sobre a velocidade ou a qualidade das respostas de um modelo. Cronometramos o Codex CLI depois dos outros dois e recalculamos as notas dos três. Com isso, Claude Code passou de 100 para 99."
-    },
-    "orig:claude-code:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "Como cronometramos e todas as execuções"
-    },
-    "orig:claude-code:st:opencode-review.heading": {
-      "h": "a0fb374d4194",
-      "t": "É possível desfazer todas as alterações em uma edição grande?"
-    },
-    "orig:claude-code:st:opencode-review.body": {
-      "h": "e4e044560c2c",
-      "t": "**Faça um commit antes de passar uma edição grande adiante.** O OpenCode informa que a função de desfazer precisa do Git e ignora arquivos excluídos e arquivos novos com mais de 2 MB. A Anthropic informa que Claude Code pode não detectar alterações feitas somente por comandos do shell e a maioria das edições feitas por agentes auxiliares."
-    },
-    "orig:claude-code:st:opencode-review.img[0].alt": {
-      "h": "814fb8bcc426",
-      "t": "Alterações em um arquivo no app de terminal do OpenCode, com linhas removidas em vermelho, linhas adicionadas em verde e cinco testes aprovados abaixo"
-    },
-    "orig:claude-code:st:opencode-review.img[1].alt": {
-      "h": "8704cfe5a79a",
-      "t": "App de desktop do Claude Code mostrando alterações arquivo por arquivo, com linhas removidas em vermelho e linhas adicionadas em verde"
-    },
-    "orig:claude-code:st:opencode-review.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "Fontes: "
-    },
-    "orig:claude-code:st:opencode-review.credit[1]": {
-      "h": "028a2feaf329",
-      "t": "app de desktop do OpenCode"
-    },
-    "orig:claude-code:st:opencode-review.credit[2]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[3]": {
-      "h": "258c6f07722e",
-      "t": "app de desktop do Claude Code"
-    },
-    "orig:claude-code:st:opencode-review.credit[4]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[5]": {
-      "h": "9b27d0109b7e",
-      "t": "Como funciona a função de desfazer no OpenCode"
-    },
-    "orig:claude-code:st:opencode-review.credit[6]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[7]": {
-      "h": "b120bbb47af2",
-      "t": "Como funciona a função de desfazer no Claude Code"
-    },
-    "orig:claude-code:st:opencode-review.credit[8]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[9]": {
-      "h": "bb5da23f0127",
-      "t": "imagem do próprio OpenCode"
-    },
-    "orig:claude-code:st:opencode-review.credit[10]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:claude-code:st:opencode-review.credit[11]": {
-      "h": "12e24fd410f1",
-      "t": "imagem do próprio Claude Code"
-    },
-    "orig:claude-code:st:opencode-review.credit[12]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "cmp:claude-code:gridIntro": {
-      "h": "c5268cc69851",
-      "t": "**Os três apps oferecem suporte a instruções de projeto, permissões, habilidades e agentes auxiliares.** Claude Code e OpenCode descrevem limites para o que é possível desfazer, e o Codex CLI não tem uma função para desfazer edições de arquivos.\n\nOpenCode oferece suporte a mais provedores de modelos. A Anthropic pode executar as tarefas agendadas do Claude Code mesmo com o computador desligado, e o Codex CLI pode abrir uma sessão no Codex Cloud."
+      "h": "a482a60503e3",
+      "t": "**Os três aplicativos oferecem instruções de projeto, permissões, skills e agentes auxiliares.** Claude Code e OpenCode explicam os limites do que é possível desfazer, e o Codex CLI não tem como desfazer alterações em arquivos. O OpenCode oferece suporte a mais provedores de modelos. A Anthropic pode executar as tarefas agendadas do Claude Code com o computador desligado, e o Codex CLI pode abrir uma sessão no Codex Cloud."
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",
@@ -625,8 +517,8 @@
       "t": "O OpenCode é mesmo gratuito?"
     },
     "cmp:claude-code:qa[0][1]": {
-      "h": "34101754548a",
-      "t": "**Sim, o app é.** Você paga apenas pelos modelos que escolher, e alguns deles também são gratuitos."
+      "h": "e8da38943578",
+      "t": "O aplicativo é. Você paga apenas pelos modelos que escolher, e alguns deles também são gratuitos."
     },
     "cmp:claude-code:qa[0][2]": {
       "h": "8b75519c5f1e",
@@ -637,8 +529,8 @@
       "t": "Posso usar meu plano do Claude no OpenCode?"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "defd24281f83",
-      "t": "**Sim.** O OpenCode diz para instalar o Claude Code e fazer login primeiro. O modo Claude Agent dele executa o Claude Code no seu computador, mas ignora suas configurações do Claude Code, CLAUDE.md, hooks, skills, servidores MCP e memória."
+      "h": "ede81bc6a971",
+      "t": "Sim. O guia do OpenCode diz para instalar o Claude Code e entrar na conta primeiro. O modo Claude Agent executa o Claude Code no seu computador, mas ignora suas configurações do Claude Code, CLAUDE.md, hooks, skills, servidores MCP e memória."
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -649,8 +541,8 @@
       "t": "Preciso reescrever meu CLAUDE.md?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "35c71303cb0a",
-      "t": "**Normalmente, você pode manter as instruções.** O OpenCode diz que AGENTS.md tem prioridade quando os dois arquivos estão na mesma pasta. Se você usar o Claude Agent, ele ignora as instruções do Claude Code."
+      "h": "9cde8879df45",
+      "t": "Normalmente, você pode mantê-lo. O guia do OpenCode diz que AGENTS.md tem prioridade quando os dois arquivos estão na mesma pasta. Se você usar o Claude Agent, ele ignora suas instruções do Claude Code."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -661,8 +553,8 @@
       "t": "Meu código fica no meu computador?"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fd3991e0a03c",
-      "t": "**O OpenCode permite executar um modelo localmente.** Se você usar um modelo hospedado, o provedor receberá o código enviado. Confira as ferramentas conectadas separadamente antes de usá-las com código privado."
+      "h": "fc49d5ec6cba",
+      "t": "O OpenCode permite executar um modelo localmente. Se você usar um modelo hospedado, o provedor recebe o código que você enviar. Confira separadamente as ferramentas conectadas antes de usá-las com código privado."
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -673,8 +565,8 @@
       "t": "Funciona no Windows?"
     },
     "cmp:claude-code:qa[4][1]": {
-      "h": "2292344a8a3b",
-      "t": "**Os três fazem isso**, no terminal e como app para desktop."
+      "h": "ae3ad3dcf6fa",
+      "t": "Os três funcionam no terminal e como aplicativos de desktop."
     },
     "cmp:claude-code:qa[4][2]": {
       "h": "41bfff3aa2ce",
@@ -685,8 +577,8 @@
       "t": "Posso usar o Codex CLI sem uma conta da OpenAI?"
     },
     "cmp:claude-code:qa[5][1]": {
-      "h": "84f93dcaafd2",
-      "t": "**Sim, com um modelo no seu próprio computador.** Os criadores do Codex CLI dizem que --oss usa um servidor local do Ollama ou LM Studio, que você inicia por conta própria. Os modelos da OpenAI ainda exigem login do ChatGPT ou uma chave de API."
+      "h": "d5bf9212821b",
+      "t": "Sim, com um modelo no seu próprio computador. Os criadores do Codex CLI dizem que --oss usa um servidor local do Ollama ou do LM Studio, que você inicia por conta própria. Os modelos da OpenAI ainda exigem login no ChatGPT ou uma chave de API."
     },
     "cmp:claude-code:qa[5][2]": {
       "h": "4f874d72b9c7",
@@ -697,8 +589,8 @@
       "t": "O Codex CLI vai ler meu CLAUDE.md?"
     },
     "cmp:claude-code:qa[6][1]": {
-      "h": "7cd90fa95e5b",
-      "t": "**Não por padrão.** Ele lê as instruções de projeto em AGENTS.md. Adicione CLAUDE.md à configuração de nomes de arquivo alternativos se quiser que ele seja lido quando AGENTS.md estiver ausente."
+      "h": "d3785b786c27",
+      "t": "Não por padrão. Ele lê as instruções de projeto em AGENTS.md. Adicione CLAUDE.md à configuração de nomes de arquivos alternativos para que ele seja lido quando AGENTS.md não existir."
     },
     "cmp:claude-code:qa[6][2]": {
       "h": "74898c4e6b75",
@@ -709,8 +601,8 @@
       "t": "Dá para manter a configuração do projeto?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "bf77f399d6f0",
-      "t": "**O OpenCode normalmente encontra skills na sua pasta .claude.** **Confira as permissões separadamente.** O OpenCode diz que a última regra correspondente prevalece. Se você se conectar pelo Claude Agent, também precisará considerar as configurações e skills que esse modo ignora."
+      "h": "0212fc6db6da",
+      "t": "Normalmente, o OpenCode encontra skills na sua pasta .claude. **Confira as permissões separadamente.** O guia do OpenCode diz que a última regra correspondente prevalece. Se você se conectar pelo Claude Agent, também precisará levar em conta as configurações e skills que esse modo ignora."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

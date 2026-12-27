@@ -4,65 +4,29 @@
       "h": "b0f10a1ea5a8",
       "t": "Audacity 評測：2027 年值得用來取代 Audition 的免費軟體嗎？"
     },
-    "rev:audacity:edition": {
-      "h": "c93231461f5f",
-      "t": "2026 年 12 月 · Audacity 4.0.2，適用於 Mac、Windows 和 Linux · Agent-Native 版本需要配備 Apple 晶片的 Mac"
-    },
-    "rev:audacity:choice": {
-      "h": "4759a02edfdd",
-      "t": "免費錄音、清理和剪輯人聲的音訊編輯器"
-    },
-    "rev:audacity:reason": {
-      "h": "640a19c01bab",
-      "t": "Audacity 可免費錄音、降低持續噪音，並匯出 MP3。將任何 Audacity 3 專案開啟於第 4 版之前，請先備份。"
-    },
-    "rev:audacity:headline": {
-      "h": "f39783fc2043",
-      "t": "Audacity 用起來和 Adobe Audition 有什麼不同？"
-    },
-    "rev:audacity:body": {
-      "h": "c3cc7bcd0c12",
-      "t": "**Podcast、旁白和訪談的日常工作都能延續使用。**您可以錄製人聲、降低持續的背景噪音、直接在音訊片段上把配樂音量調低到旁白之下，然後匯出 MP3。\n\n最大的變化是沒有混音器視窗。第 4 版也換了新外觀，有人覺得波形顏色不太習慣。"
-    },
-    "rev:audacity:result": {
-      "h": "98a7d24480ca",
-      "t": "在任一應用程式中，**您都可以在頻譜圖上找到突出的音調並選取它**。Audacity 也有刪除音調的工具，但我們還沒試過；如果噪音和人聲的音高相同，仍可能讓某個字聽不清楚。"
-    },
-    "rev:audacity:snag": {
-      "h": "b436585880d7",
-      "t": "**版本 4 會將舊版專案轉換成副本，而版本 3 無法開啟這個副本。**如果要和使用版本 3 的人分享專案，請先完成需要分享的專案，再升級到版本 4。"
-    },
-    "rev:audacity:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:audacity:tradeoff": {
-      "h": "5722535e67d2",
-      "t": "**Audacity 能處理大多數人聲工作的降噪和剪輯需求。**\n\n**如果要處理大量檔案或複雜混音，Audition 仍是更好的選擇。**它可以對資料夾中的一批檔案套用相同的效果，而 Audacity 4 目前還沒有巨集功能。\n\nAudacity 也沒有混音器視窗，因此您必須在時間軸旁逐一調整音軌。"
-    },
-    "rev:audacity:takeaway": {
-      "h": "e63e6449e77a",
-      "t": "**如果您會錄製談話內容，並想停止支付 Audition 的費用，可以選 Audacity。**取消訂閱前，先用它清理並剪輯一集實際節目。\n\n**如果您會按資料夾批次處理檔案**、在完整混音器中用多條音軌製作長節目，或需要和其他 Audition 使用者交換工作階段，請繼續使用 Audition。您已經很習慣 Audacity 3 了嗎？\n\n不必急著換。4.1 版即將推出，並會帶回巨集功能，不過您需要重新建立自己的巨集。"
-    },
     "rev:audacity:desc": {
       "h": "b4d2ab3e24c3",
       "t": "如果您會錄製和清理人聲，並想省下訂閱費，Audacity 很適合。若您會批次處理資料夾中的檔案，或需要交換專案，請繼續使用 Audition。"
     },
+    "rev:audacity:edition": {
+      "h": "c93231461f5f",
+      "t": "2026 年 12 月 · Audacity 4.0.2，適用於 Mac、Windows 和 Linux · Agent-Native 版本需要配備 Apple 晶片的 Mac"
+    },
     "rev:audacity:v.intro": {
-      "h": "1e6f2b06dabb",
-      "t": "Audacity 可以處理粗糙的人聲錄音，降低背後風扇的聲音，再輸出 MP3。如果您每個月都付費使用 Audition，**它能處理您最長的節目和雜音最多的錄音嗎？**"
+      "h": "e92b19216df9",
+      "t": "Audacity 會將錄音顯示成一條長波形，您可以像剪輯和移動膠卷一樣，剪切、滑動和修整片段。它適合錄製、清理並輸出一到兩人的人聲。第 4 版更改了外觀，有位使用者不太習慣新的波形顏色。"
     },
     "rev:audacity:v.good[0]": {
-      "h": "90dc46e799c5",
-      "t": "**您可以降低持續不斷的噪音。**只要提供 Audacity 幾秒鐘單獨的風扇聲或磁帶嘶嘶聲，它就能用這些聲音來清理錄音的其他部分。"
+      "h": "bfb81fcfe2d0",
+      "t": "**您可以降低持續的背景噪音。**選取幾秒沒有說話聲、只有風扇聲或磁帶嘶聲的片段，降噪濾鏡就會利用這份音訊特徵來清理音軌其餘部分（有文件說明，未測試）。"
     },
     "rev:audacity:v.good[1]": {
       "h": "a6c35ac35fd2",
       "t": "**您的合作對象都能使用。**Audacity 可在 Windows、Mac 和 Linux 上免費使用，因此共同主持人或整個班級都能使用同一套程式，不必有人付費購買 Audition。"
     },
     "rev:audacity:v.good[2]": {
-      "h": "a764b85d6916",
-      "t": "**您可以一起移動多個音訊片段。**訪談和底下的配樂需要同時移動時，這個功能很方便。"
+      "h": "ab970bd73904",
+      "t": "**您可以一起移動多個片段。**第 4 版支援選取並修整片段群組，方便您一起移動訪談和背景音樂。"
     },
     "rev:audacity:v.bad[0]": {
       "h": "c24ce05a8549",
@@ -73,8 +37,16 @@
       "t": "**沒有混音器視窗。**每條音軌都有自己的音量和效果。製作訪談節目已經足夠，但如果節目有二十條音軌，Audition 會更合適。"
     },
     "rev:audacity:v.bad[2]": {
-      "h": "f04caf53c482",
-      "t": "**使用者仍回報當機和工作成果遺失的問題。**Audacity 會在錄音時儲存，但目前當機後還無法自行復原專案。無法重錄的內容，請匯出成 WAV 備份。"
+      "h": "ce13fb65e3f8",
+      "t": "**使用者仍回報程式當機和工作遺失。**Audacity 4.0.2 恢復了錄音時自動儲存的功能，但當機後自動復原目前只在 4.1 測試版提供。無法重做的內容，請匯出成 WAV 備份。"
+    },
+    "rev:audacity:choice": {
+      "h": "4759a02edfdd",
+      "t": "免費錄音、清理和剪輯人聲的音訊編輯器"
+    },
+    "rev:audacity:reason": {
+      "h": "640a19c01bab",
+      "t": "Audacity 可免費錄音、降低持續噪音，並匯出 MP3。將任何 Audacity 3 專案開啟於第 4 版之前，請先備份。"
     },
     "rev:audacity:win.alt": {
       "h": "8b090cb3aba5",
@@ -96,33 +68,45 @@
       "h": "85bbe9e64092",
       "t": "合成測試音訊。已剪去停頓；播放速度快於即時。"
     },
+    "rev:audacity:headline": {
+      "h": "f39783fc2043",
+      "t": "Audacity 用起來和 Adobe Audition 有什麼不同？"
+    },
+    "rev:audacity:body": {
+      "h": "d4a21ff99b49",
+      "t": "**Audacity 涵蓋 Podcast、配音和訪談所需的核心流程：**錄製人聲、降低持續噪音、直接在片段上調低旁白下方的背景音樂音量，並匯出 MP3。"
+    },
+    "rev:audacity:result": {
+      "h": "e4d98cd57bed",
+      "t": "兩款應用程式都能讓您在頻譜圖中找出並選取多餘的音調。Audacity 也內建 Spectral Delete 工具（未測試），但如果噪音和人聲在相同音高重疊，仍可能讓字詞聽不清楚。"
+    },
+    "rev:audacity:snag": {
+      "h": "0135ca452338",
+      "t": "第 4 版會將舊專案轉換成副本，而第 3 版無法開啟這份副本。若需要與使用第 3 版的人分享專案，請先完成專案，再移至第 4 版。"
+    },
+    "rev:audacity:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:audacity:tradeoff": {
+      "h": "9555333c8a05",
+      "t": "Audacity 涵蓋大多數人聲工作所需的清理和剪輯功能。**處理大量檔案或複雜混音時，Audition 仍然更合適。**它可以對資料夾中的檔案執行同一組效果，而 Audacity 4 目前還沒有巨集。Audacity 4 也沒有混音器視窗，因此您只能在時間軸旁逐條音軌調整音量。"
+    },
+    "rev:audacity:takeaway": {
+      "h": "83f903e12500",
+      "t": "**如果您會錄製談話內容，並想停止支付 Audition 費用，請選 Audacity。**取消訂閱前，先用它清理並剪輯一集完整節目。**如果您會批次處理資料夾中的檔案**、使用完整混音器以多條音軌製作長節目，或需要與其他使用者交換專案，請繼續使用 Audition。已經習慣 Audacity 3？不用急著換。4.1 即將推出並會加入巨集，但您得重新建立自己的巨集。"
+    },
     "rev:audacity:perf": {
-      "h": "66a9a48f2774",
-      "t": "**長錄音準備好匯出時，Audition 和 Audacity 的等待時間較短。**在半小時的錄音中調整峰值並儲存，兩者都約需七秒，SoundCraft 則約需 49 秒。每次重新匯出都會感受到這段等待。\n\n在三款應用程式中，開啟長錄音並混合十幾條短音軌都只花幾秒，因此這些工作不太能區分它們。這是我們計時的僅有兩項工作。"
+      "h": "d405afa48f46",
+      "t": "在 SoundCraft 中限制並匯出半小時錄音時，請預期需要較長時間：約 49 秒；Audition 和 Audacity 都約需 7 秒。在 Audition 中開啟半小時錄音約需 2.5 秒，在 SoundCraft 中約需 2.8 秒，在 Audacity 中約需 3.2 秒。在 Audacity 中混合 12 條兩分鐘音軌約需 2.8 秒，在 Audition 中約需 3.2 秒，在 SoundCraft 中約需 4.7 秒。"
     },
     "rev:audacity:method[0][0]": {
-      "h": "e5e4098b2a26",
-      "t": "這 20 段錄音是從一個用於聲音辨識研究的公開資料集中截取的五秒片段。我們編輯的 20 段錄音在 Audition 中都能正常開啟，編輯內容也完整保留。"
+      "h": "a1193554d096",
+      "t": "這 20 段錄音是從一個為聲音辨識研究建立的公開資料集擷取的五秒片段。我們編輯的 20 段錄音，在 Audition 中開啟時編輯內容都完整保留。在 Linux 上，我們使用 Audacity 4.0.2 將 20 段五秒單聲道錄音各自的一秒音量降低 3 dB，然後在 Audition 中開啟匯出的 WAV 副本。"
     },
     "rev:audacity:method[1][0]": {
-      "h": "067ea157bd8a",
-      "t": "在 Linux 上，我們使用 Audacity 4.0.2，將 20 段五秒單聲道錄音中的一秒音量降低 3 dB，然後在 Audition 中開啟 WAV 副本。"
-    },
-    "rev:audacity:method[2][0]": {
-      "h": "09466659e4b0",
-      "t": "在 Audition 中，我們也對相同的 20 段錄音做了相同的修改：降低 3 dB、儲存為 WAV，然後關閉並重新開啟。20 段錄音中，20 段都正常開啟。"
-    },
-    "rev:audacity:method[3][0]": {
-      "h": "902de8782583",
-      "t": "每個檔案中，編輯的一秒以外都沒有變化，且 20 段的編輯幅度都測得 3 dB。這只測試了一種短單聲道錄音的編輯方式，不能代表多軌專案、效果、立體聲或長檔案的表現。"
-    },
-    "rev:audacity:method[4][0]": {
-      "h": "660ce7e08ff0",
-      "t": "AI 模型判讀的是波形圖片，不是聲音，也沒有人聆聽這些檔案。其中一個檔案獲得三票中的兩票，判定為通過。Audacity 加上的微弱噪音，在用 SoundCraft 以相同方式編輯的副本中沒有出現。"
-    },
-    "rev:audacity:method[5][0]": {
-      "h": "73a7fab832d6",
-      "t": "降噪和嗶聲圖片顯示的是 Mac 版 Audacity 4.0.2。"
+      "h": "4a94a8442762",
+      "t": "在 Audition 中，我們對同樣的 20 段錄音做了相同的調整：將其中 1 秒降低 3 dB，存成 WAV，關閉後再重新開啟。20 段中有 20 段都正確還原。每個檔案中，編輯秒數以外的部分都沒有變動，而且 20 段錄音的調整幅度都是 3 dB。這只測試了短版單聲道錄音的一種編輯方式，無法說明多軌專案、效果、立體聲或長檔案的情況。AI 模型評估的是波形圖片，不是聲音，也沒有人實際聽過這些檔案。有 1 個檔案以 3 票中的 2 票通過。"
     },
     "rev:audacity:cred[0].text": {
       "h": "cba01306d651",
@@ -137,8 +121,8 @@
       "t": "我可以在 Audacity 中開啟 Audition 專案嗎？"
     },
     "rev:audacity:compat.body": {
-      "h": "4141d830a1a1",
-      "t": "**將匯出的 Audition 音軌放到新 Audacity 專案的開頭**，就能讓它們對齊。"
+      "h": "44815b9598c5",
+      "t": "**將匯出的 Audition 音軌放在新 Audacity 專案的開頭**，就能對齊音軌。我們以相同方式在 SoundCraft 編輯的副本中，沒有出現 Audacity 加入的微弱噪音。"
     },
     "rev:audacity:compat.evidence": {
       "h": "0318f19e95bb",
@@ -153,8 +137,8 @@
       "t": "請保留原始 Audition 專案，以便日後編輯，因為剪輯和效果無法在 Audacity 中繼續編輯。"
     },
     "rev:audacity:compat.table.caption": {
-      "h": "45d38e91b527",
-      "t": "這 20 個檔案是五秒鐘的單聲道錄音，使用 Linux 編輯。我們檢查的是它們在 Audition 中的顯示情況，不是聽起來的效果。"
+      "h": "d206563c9db7",
+      "t": "這些結果涵蓋在 Linux 上使用 Audacity 4.0.2 編輯的 20 個五秒單聲道 WAV 檔案。我們檢查的是它們在 Audition 中的顯示情況，而非聽起來如何。"
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -185,28 +169,40 @@
       "t": "可在第 4 版開啟（單向）"
     },
     "rev:audacity:compat.table.row[2].c[1]": {
-      "h": "b0dc74202022",
-      "t": "第 4 版會**建立一份第 3 版無法開啟的副本**，目前也還沒有時間軌或 MIDI 軌。"
+      "h": "08ba3f5fb75b",
+      "t": "第 4 版會建立第 3 版無法開啟的副本，目前也還沒有時間軌或 MIDI 軌。"
+    },
+    "rev:audacity:story:voice-and-music.heading": {
+      "h": "d5ed35a14027",
+      "t": "可以在 Audacity 中混合人聲和音樂嗎？"
+    },
+    "rev:audacity:story:voice-and-music.b[0].t[0]": {
+      "h": "fdea99724e77",
+      "t": "可以。人聲使用一條音軌，每段音樂各自使用一條。在本頁上方的節目範例中，旁白、主題音樂、背景音樂和結尾音樂各有自己的音軌和顏色。**您可以直接在音樂片段上調低人聲下方的音樂音量**，並在說話聲停止時再調高。"
+    },
+    "rev:audacity:story:voice-and-music.b[1].t[0]": {
+      "h": "ef0541312179",
+      "t": "Audacity 4 沒有混音器視窗，因此您要逐條音軌設定音量和效果。製作訪談已經足夠。如果節目有二十條音軌，Audition 會更容易管理。"
     },
     "rev:audacity:story:steady-noise.heading": {
       "h": "2b7a91685078",
       "t": "Audacity 可以清理有雜音的錄音嗎？"
     },
     "rev:audacity:story:steady-noise.b[0].t[0]": {
-      "h": "0f2f4a381704",
-      "t": "**可以，只要噪音是持續不斷的，例如風扇聲或嗡嗡聲。**它會從沒有人說話的片段辨識噪音，再從錄音的其他部分移除。"
+      "h": "4c07972d4c45",
+      "t": "**Audacity 提供免費工具，可處理風扇聲或嗡嗡聲等持續噪音。**它會從沒有人說話的一段音訊學習噪音，再從其他部分移除。您可以先聆聽它準備移除的聲音，確認沒有把人聲一起消掉。"
     },
-    "rev:audacity:story:steady-noise.b[1].t[0]": {
-      "h": "fc578c20b71c",
-      "t": "您可以先聆聽即將移除的聲音，留意是否連人聲也一起被削掉。"
-    },
-    "rev:audacity:story:steady-noise.b[2].img[0].alt": {
+    "rev:audacity:story:steady-noise.b[1].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Audacity 的降噪視窗，包含學習噪音的按鈕，以及調整降噪程度的滑桿"
+      "t": "Audacity 的降噪視窗，包含用來學習噪音的按鈕，以及調整移除程度的滑桿"
     },
-    "rev:audacity:story:steady-noise.b[3].t[0]": {
-      "h": "b259b02e4d25",
-      "t": "**Audition 的運作方式也相同。**我們還沒有比較這兩款應用程式的降噪效果。"
+    "rev:audacity:story:steady-noise.b[1].img[0].detail": {
+      "h": "0416f3ae2693",
+      "t": "Mac 版 4.0.2"
+    },
+    "rev:audacity:story:steady-noise.b[2].t[0]": {
+      "h": "68bcb10e9d42",
+      "t": "Audition 的操作方式相同。資料來源為 Audacity 使用指南。我們沒有比較兩款應用程式的降噪效果。"
     },
     "rev:audacity:story:steady-noise.credit[0]": {
       "h": "c707ee4ecc24",
@@ -220,26 +216,6 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
-    "rev:audacity:story:voice-and-music.heading": {
-      "h": "d5ed35a14027",
-      "t": "可以在 Audacity 中混合人聲和音樂嗎？"
-    },
-    "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "15c3688e3036",
-      "t": "**可以，為人聲和每段音樂各建立一條音軌即可。**在本頁面上方附近的節目範例中，旁白、主題音樂、背景音樂和結尾音樂各自有不同顏色。"
-    },
-    "rev:audacity:story:voice-and-music.b[1].t[0]": {
-      "h": "0cd1f8e9545e",
-      "t": "**您可以直接在片段上調低人聲下方的音樂音量**，並在人聲停止時再把音量調高。"
-    },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "9de35ab54b76",
-      "t": "**沒有混音器視窗**，所以您必須逐一調整各音軌的音量和效果。處理訪談時，這樣就足夠了。"
-    },
-    "rev:audacity:story:voice-and-music.b[3].t[0]": {
-      "h": "1454dac2b045",
-      "t": "如果節目有二十條音軌，Audition 會比較容易管理。"
-    },
     "rev:audacity:story:beep.heading": {
       "h": "a9b88a627273",
       "t": "可以移除嗶聲，又不剪掉前後的字詞嗎？"
@@ -252,29 +228,33 @@
       "h": "1fdfc29859d5",
       "t": "Audacity 頻譜圖中的五個嗶聲以亮色直條呈現，並已選取第三個"
     },
+    "rev:audacity:story:beep.b[1].img[0].detail": {
+      "h": "0416f3ae2693",
+      "t": "Mac 版 4.0.2"
+    },
     "rev:audacity:story:beep.b[2].t[0]": {
-      "h": "5b074918b93b",
-      "t": "Audacity 的"
+      "h": "68cb3c1dae66",
+      "t": "Audacity 使用指南介紹了可移除該聲音的 Spectral Delete 工具。我們沒有測試這個步驟。如果嗶聲和字詞的一部分在相同音高重疊，您可能也會失去部分字詞。"
     },
-    "rev:audacity:story:beep.b[2].t[1]": {
-      "h": "fc9376b4c24b",
-      "t": "頻譜刪除工具"
+    "rev:audacity:story:beep.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "來源："
     },
-    "rev:audacity:story:beep.b[2].t[2]": {
-      "h": "91eade7e5311",
-      "t": "可以移除聲音。我們還沒試過這個步驟。"
+    "rev:audacity:story:beep.credit[1]": {
+      "h": "7ae0ffcbc5c5",
+      "t": "Audacity 的頻譜刪除"
     },
-    "rev:audacity:story:beep.b[3].t[0]": {
-      "h": "45c688c702ed",
-      "t": "如果嗶聲和某個字的音高相同，並蓋住了部分字音，您也可能會失去部分語音。"
+    "rev:audacity:story:beep.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
       "t": "Audacity 能柔化刺耳的 S 音嗎？"
     },
     "rev:audacity:story:sibilance.body": {
-      "h": "7df46f7e0b9b",
-      "t": "**可以，使用「應用程式與模組」中的 Tame sibilance 模組即可。**有些人聲和麥克風會讓每個 S 音都發出刺耳的嘶聲。\n\n這個模組只會在刺耳的高頻突然升高時降低它們，保留人聲的其他部分。\n\n**如圖所示，模組一開始會以最大強度運作，因此套用前請先調低 Reduction**，並聽聽效果。這個模組可在 Agent-Native 版 Audacity 中執行，需使用配備 Apple 晶片的 Mac，而且只能開啟其資料夾內的檔案。\n\nAudition 已內建去齒音器。"
+      "h": "771d917cff89",
+      "t": "**可以，使用「應用程式與模組」中的 Tame sibilance 模組。**有些人的聲音和麥克風會讓每個 S 音都發出嘶嘶聲。這個模組只會在刺耳的高頻突然升高時降低它們，保留聲音的其他部分。**如圖所示，模組一開始會以最大強度運作，因此套用前請調低 Reduction**，再聽聽效果。這個模組可在 Agent-Native 版本的 Audacity 中使用，該版本需要配備 Apple 晶片的 Mac，而且只能開啟自己資料夾中的檔案。Audition 內建 de-esser。"
     },
     "rev:audacity:story:sibilance.img[0].alt": {
       "h": "dcc78f07e86d",
@@ -285,8 +265,8 @@
       "t": "Audacity 能用麥克風或舊錄音帶錄音嗎？"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "404995e1d72c",
-      "t": "**可以。**Audacity 可以使用電腦辨識的任何麥克風錄音；您也可以透過電腦的音訊輸入或 USB 音訊轉接器將磁帶數位化。\n\n如果要錄音，請從 Audacity 官方網站下載；我們還沒測試 Agent-Native 版本的麥克風錄音功能。"
+      "h": "df03eafff285",
+      "t": "可以。Audacity 能使用電腦辨識的任何麥克風錄音；您也可以透過電腦的音訊輸入或 USB 音訊轉接器將錄音帶數位化。若要錄音，請從 Audacity 官方網站下載；我們尚未確認 Agent-Native 版本能否錄音。"
     },
     "rev:audacity:qa[0][2]": {
       "h": "8331dfc80bcb",
@@ -297,8 +277,8 @@
       "t": "Audacity 能確保我的錄音安全嗎？"
     },
     "rev:audacity:qa[1][1]": {
-      "h": "ca5275160ba1",
-      "t": "**大致可以，但別只依賴自動儲存。**請先更新到 4.0.2，因為這個版本恢復了錄音時的自動儲存功能。\n\n當機後的自動復原功能目前只有 4.1 測試版具備。使用者仍回報會當機和遺失工作內容，因此停止錄音後請立即儲存；無法重錄的內容也請匯出成 WAV，並播放確認。"
+      "h": "2e70f835a6a3",
+      "t": "大致可以，但別只依賴它。請先更新到 4.0.2，因為這個版本恢復了錄音時自動儲存的功能。目前只有測試版 4.1 有當機後自動復原功能。仍有人回報當機和工作遺失，因此停止錄音後請立即儲存，再將無法重錄的內容匯出為 WAV，並播放確認。"
     },
     "rev:audacity:qa[1][2]": {
       "h": "f0eed38ad345",
@@ -309,8 +289,8 @@
       "t": "Audacity 能在不改變聲音的情況下調整速度嗎？"
     },
     "rev:audacity:qa[2][1]": {
-      "h": "1b561436478c",
-      "t": "**可以。**您可以在時間軸上拉伸片段，或輸入確切的速度百分比，同時讓音高保持獨立。\n\nAudacity 4.0 無法只為了聆聽而加快檔案播放速度；這項功能會在 4.1 中恢復。"
+      "h": "d9eada13514a",
+      "t": "可以。您可以在時間軸上拉伸音訊片段，或輸入精確的速度百分比，同時讓音高保持不變。Audacity 4.0 不能只為了聆聽而加快播放速度；這項功能會在 4.1 中恢復。"
     },
     "rev:audacity:qa[2][2]": {
       "h": "2cc0389905a9",
@@ -321,8 +301,8 @@
       "t": "我該從「應用程式與模組」取得 Audacity，還是從官方網站下載？"
     },
     "rev:audacity:qa[3][1]": {
-      "h": "1bc2e51e3830",
-      "t": "**如果您想錄音、檔案已經在電腦上、使用 Windows 或 Linux，或想安裝自己的外掛，請從 Audacity 官方網站下載。**Agent-Native 版本適用於搭載 Apple 晶片的 Mac，並加入了我們的模組。\n\n它與 Mac 上的其他內容隔離，因此無法開啟專屬資料夾以外的檔案、載入外部外掛或將檔案儲存到雲端。我們還沒測試它的錄音功能。"
+      "h": "748d813b14a6",
+      "t": "如果您想錄音、錄音已經存在電腦上、使用 Windows 或 Linux，或想安裝自己的外掛程式，請從官方網站下載。Agent-Native 版本適用於配備 Apple 晶片的 Mac，並附有我們的模組。它與 Mac 其他部分隔離，因此無法開啟自己資料夾以外的檔案、載入外部外掛程式或儲存到雲端。我們尚未確認它能否錄音。"
     },
     "rev:audacity:qa[3][2]": {
       "h": "5d4d69fa9cf3",
@@ -336,29 +316,13 @@
       "h": "dd9aa0857f6e",
       "t": "**一位前測試版使用者對訂閱制提出質疑。**2022 年時，他們仍在使用 CS6。"
     },
-    "rev:audacity:rep:fb[0].q[0].text": {
-      "h": "31f0963e126d",
-      "t": "Audition 比 audacity 適合我多了，但我做的音訊工作完全沒有繁重到需要每年花幾百美元訂閱。"
-    },
-    "rev:audacity:rep:fb[0].q[0].source": {
-      "h": "6e6c66a79c4a",
-      "t": "Hacker News，2023 年 12 月 18 日"
-    },
     "rev:audacity:rep:fb[1].love": {
       "h": "1d65dd1526f7",
       "t": "**大家喜歡它能快速剪輯。**有人會在大型軟體匯出後，用 Audacity 做簡單編輯。也有人覺得它比 REAPER 更適合處理人聲片段。"
     },
     "rev:audacity:rep:fb[1].miss": {
-      "h": "39afb5870ee7",
-      "t": "**他們懷念能夠放心使用它的日子。**有人回報錄音遺失，Audacity 4 也讓一些原本滿意 3 版的使用者卻步。也有人一直覺得 Audacity 不太好用。"
-    },
-    "rev:audacity:rep:fb[1].q[0].text": {
-      "h": "9c8adfd7bd9b",
-      "t": "後來我用 Audacity 把糟糕的錄音修成還算能用的音效，放進我正在製作的電玩遊戲裡。"
-    },
-    "rev:audacity:rep:fb[1].q[0].source": {
-      "h": "2838749a0961",
-      "t": "Hacker News，2024 年 11 月 27 日"
+      "h": "03637090166b",
+      "t": "**他們懷念以前能放心使用它的日子。**有人回報錄音遺失。版本 4 讓一些原本滿意版本 3 的人卻步。也有人一直覺得 Audacity 不好上手。"
     },
     "rev:audacity:note:noise-reduction": {
       "h": "df9015402b71",
@@ -373,8 +337,8 @@
       "t": "Audacity 4 沒有混音器視窗。每個音軌都有自己的音量和效果。"
     },
     "rev:audacity:note:recording": {
-      "h": "630d5f8f5fc5",
-      "t": "標準版應用程式可以使用麥克風錄音。我們還沒測試 Agent-Native 版本的錄音功能。"
+      "h": "388fe32b1c36",
+      "t": "標準版應用程式有麥克風錄音的說明；我們尚未確認 Agent-Native 版本能否錄音。"
     },
     "rev:audacity:note:wav-mix": {
       "h": "5068b08859e7",
@@ -421,20 +385,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**長錄音準備好匯出時，Audition 和 Audacity 的等待時間較短。**在半小時的錄音中調整峰值並儲存，兩者都約需七秒，SoundCraft 則約需 49 秒。每次重新匯出都會感受到這段等待。\n\n在三款應用程式中，開啟長錄音並混合十幾條短音軌都只花幾秒，因此這些工作不太能區分它們。這是我們計時的僅有兩項工作。"
+      "h": "d405afa48f46",
+      "t": "在 SoundCraft 中限制音量並匯出半小時錄音時，請預期等待較久：約 49 秒；Audition 和 Audacity 都約需七秒。開啟半小時錄音，Audition 約需 2.5 秒，SoundCraft 需 2.8 秒，Audacity 需 3.2 秒。混合 12 段兩分鐘音軌，Audacity 約需 2.8 秒，Audition 需 3.2 秒，SoundCraft 需 4.7 秒。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
       "t": "三項工作各進行五輪後的中位時間，使用一段半小時錄音和十二段短音軌 · 2026 年 12 月 25 至 26 日"
     },
     "orig:audition:perf.method": {
-      "h": "5d050d6866f1",
-      "t": "我們在三台相同型號的 Mac mini 上為應用程式計時（M4、16 GB 記憶體、macOS 26.6.2）：Adobe Audition 27.0.1、Audacity 4.0.2，以及在 Chrome 中執行的 SoundCraft 0.21.0，每台機器執行一款應用程式。每款應用程式都將每項工作執行五次，並採用中間值。主要圖表使用計時器為三款應用程式各自判定的完成時間，當畫面停止變化或檔案完成時停止計時。每項工作每款應用程式可獲得 0.1 秒寬限，只有至少一款應用程式耗時一秒以上的工作才會納入計分。我們加總每款應用程式的等待時間。開啟工作的計時從第一次點選 File 選單開始，到完整波形顯示並可回應兩次點擊為止。限制峰值工作的計時從選取整段錄音開始，經過限制器和匯出視窗，到新的 WAV 檔案完整寫入為止。混音工作的計時從第一次點選 File 選單開始，到新檔案完整寫入為止。不計匯入和對齊音軌的時間，也不計輸入文字或移動指標的時間。錄音是一個 30 分鐘、518 MB、48 kHz、24-bit 的立體聲 WAV 檔案。混音使用 12 個各 35 MB 的立體聲 WAV 檔案。"
+      "h": "8a33e6697b18",
+      "t": "我們在三台相同型號的 Mac mini 上計時（M4、16 GB 記憶體、macOS 26.6.2）：Adobe Audition 27.0.1、Audacity 4.0.2，以及在 Chrome 中執行的 SoundCraft 0.21.0，每台機器執行一個應用程式。每款應用程式都將每項工作執行五次，取中間那次的時間。主要數據使用計時器對三款應用程式採用的結束點，也就是畫面停止變化或檔案完成時。每款應用程式每項工作可有十分之一秒的寬限，不扣分；只有至少一款應用程式需要一秒以上的工作才會列入計算。另一位讀者在不知道時間的情況下檢查畫面，確認計時器停止的位置。我們將應用程式等待的時間加總。開啟時間從第一次點選 File 選單開始，到整個波形顯示完成為止，共點選兩次。限制音量的計時從選取整段錄音開始，經過 limiter 和匯出視窗，到新 WAV 檔案完全寫入為止。混音的計時從第一次點選 File 選單開始，到新檔案完全寫入為止。不計匯入和排列音軌的時間，也不計輸入文字或移動指標的時間。錄音是一個立體聲 WAV 檔案，長 30 分鐘、518 MB、48 kHz、24 位元。混音使用 12 個立體聲 WAV 檔案，每個 35 MB。"
     },
     "orig:audition:perf.limits": {
-      "h": "721341ea8c79",
-      "t": "Audition 和 Audacity 在限制峰值工作上的時間只差 0.03 秒（6.93 秒和 6.95 秒），因此我們不會判定哪款應用程式較快。如果任何一台機器的速度快或慢 5%，Audacity 的分數會落在 87.2（B）到 95.9（A）之間；Audition 仍為 A（92.1 到 100），SoundCraft 則仍為 D（39.2 到 47.4）。三款應用程式的限制器都事先設為 −6 dB。SoundCraft 將錄音匯入空白工作階段；Audition 和 Audacity 則直接開啟錄音。評分時，SoundCraft 的限制峰值和混音工作各加上 0.11 秒。它的進度指示在儲存視窗出現前稍早完成，而我們的計時器會監看該指示。表格列出測得的時間。SoundCraft 的 D 主要來自限制峰值工作；若不計這項工作，分數會是 75.5，也就是 B。"
+      "h": "0a6ec6e6be20",
+      "t": "主要數據使用計時器對三款應用程式採用的結束點。若改用經確認的 macOS 開啟和儲存視窗例外作為第二組數據，每項工作的字母評等和最快的應用程式都相同（Audition 97.7，A；Audacity 94.1，A；SoundCraft 43.3，D）。Audacity 的限制音量和混音步驟無法檢查這項例外，因此使用計時器的結束點。Audition 和 Audacity 在限制音量的時間相差不到 0.03 秒（6.93 秒和 6.95 秒），因此我們不判定哪款較快。如果任一台機器快或慢 5%，Audacity 的分數會介於 87.2（B）和 95.9（A），Audition 仍為 A（92.1 到 100），SoundCraft 仍為 D（39.2 到 47.4）。去掉任一輪，三款應用程式的字母評等都不變。測試 Audition 時，我們的指令碼在每輪中回答了畫面上的快速確認問題，沒有開啟圖片；之後我們依像素數將每輪畫面與練習結果比對，並請獨立讀者檢查五輪的完成畫面和儲存步驟，沒有任何失誤。Audition 在第 5 輪開啟需 5.38 秒、混音需 6.51 秒，在第 1 輪限制音量需 8.96 秒；評分採用中間時間。三款應用程式事先都將 limiter 設為 −6 dB。SoundCraft 將錄音匯入空白工作階段；Audition 和 Audacity 則直接開啟錄音。SoundCraft 的限制音量和混音工作各加上 0.11 秒再評分。它的進度圖示會比儲存視窗稍早完成，計時器則監看該圖示。我們在第一次練習前就決定採用這種做法。表格列出實測時間。SoundCraft 得到 D，主要是因為限制音量工作；若不計這項工作，它會得到 75.5 分，也就是 B。計入評分的輪次開始前，有一輪 Audacity 測試被剔除：我們自行檢查輸出資料夾時，在輸入內容前就停止了測試。Audition 和 SoundCraft 沒有剔除任何輪次，三款應用程式在計入評分的輪次中都沒有當機。"
     },
     "orig:audition:perf.evidence": {
       "h": "807d499e54d6",
@@ -471,18 +435,6 @@
     "gr:reviews/audacity:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
-    },
-    "rev:audacity:note:cut-clips": {
-      "h": "578a71944aa8",
-      "t": "兩者都能剪下、修剪並移動錄影片段。"
-    },
-    "rev:audacity:note:fades": {
-      "h": "c51bcfdc5946",
-      "t": "兩者都能淡入淡出片段，也能在兩段片段交接處加入交叉淡化。"
-    },
-    "rev:audacity:note:loudness": {
-      "h": "4ead3e5f8da2",
-      "t": "Audition 可一次調整多段片段的音量，使其一致。Audacity 則會將您選取的音訊調整到一個音量目標，因此必須逐段匹配。"
     }
   }
 }

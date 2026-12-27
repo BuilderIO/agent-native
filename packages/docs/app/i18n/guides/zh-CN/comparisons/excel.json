@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "您的月度销售报告依赖 Excel 宏。如果换用免费的电子表格软件，**宏还能运行吗**，还是需要重新制作？"
+      "h": "4a423ebd9156",
+      "t": "想用熟悉的电子表格，可以试试 GridCraft；想要最全面的 Excel 功能，可以试试 **LibreOffice Calc**。如果您需要共享实时工作簿、运行宏或刷新 Power Query 报告，请继续使用 Excel。"
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -225,20 +225,20 @@
       "t": "**Excel 用户会熟悉功能区、公式栏和工作表标签。**通过 Get 安装的版本在本地运行，保存时会下载一份副本。"
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "3e145777bacd",
-      "t": "**你可以按地区或月份汇总销售额。**我们在 Mac 版 GridCraft 中创建的数据透视表，汇总结果与 Excel 一致。GridCraft 还列出了快速填充和预测工作表功能。"
+      "h": "30c6d39e3bc5",
+      "t": "**它远不止基本功能。** 我们在 GridCraft Mac 应用里做的数据透视表合计与 Excel 一致。GridCraft 的文档还列出了 Flash Fill 和 Forecast Sheet。"
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**缺什么就能补什么。** 选一个现成的模组，或者描述你想要的改动，让智能体帮你做出来。"
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "7fa84a2923b4",
-      "t": "**请在 Excel 中检查图片和数据透视表字段。**20 个工作簿都保留了我们的编辑内容，但只有 6 个在两个应用中的显示都正常。有位用户打开包含图片的工作簿时看到了修复提示。"
+      "h": "251757a471d8",
+      "t": "**请在 Excel 中检查图片和数据透视表字段。**大多数文件在往返转换后都未能保留原样，还有一位用户在打开含图片的工作簿时看到了修复提示。"
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "616b88f02b0c",
-      "t": "**删除行之前请清除筛选条件。**否则隐藏的行也可能被删除。有位用户还遇到过 GridCraft 关闭时未提示保存，导致工作内容丢失。"
+      "h": "5389fd269812",
+      "t": "**有些已报告的缺陷可能让你丢掉工作成果。** 开着筛选删除行时，隐藏行也会被一起删除，所以先清除筛选。有人在 GridCraft 关闭时没有被提示保存，丢掉了工作成果。"
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -249,12 +249,12 @@
       "t": "**没有 Excel 宏、Power Query，也不能实时协作编辑。** 如果你的团队要在一个文件里一起工作，这款应用不合适。"
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
-      "h": "783e323325be",
-      "t": "应用速度很快，比 LibreOffice 好得多"
+      "h": "9b484f1bab27",
+      "t": "我用过 GridCraft，它完全满足我的需求，效果好得惊人。"
     },
     "alt:excel:app:gridcraft.rev.q[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Linux 应用商店评价，2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -265,12 +265,12 @@
       "t": "GitHub, 2026, 关于 CSV 文件"
     },
     "alt:excel:app:gridcraft.rev.q[2].text": {
-      "h": "c603babde309",
-      "t": "Ubuntu 26.04。应用打开后显示黑屏，然后……就没有然后了。"
+      "h": "c42d0fcd565b",
+      "t": "……我系统里有近 2000 种字体，但 GridCraft 列不出来。字体选择器里只能看到默认的那几种字体。"
     },
     "alt:excel:app:gridcraft.rev.q[2].source": {
-      "h": "3b4cf2f27654",
-      "t": "Linux 应用商店评价，2026"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[3].text": {
       "h": "c33d8bf821f3",
@@ -317,8 +317,8 @@
       "t": "哪些 Excel 功能在 GridCraft 保存后保不住？"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "dc64e87bed46",
-      "t": "**如果使用切片器或时间线，请先复制一份再操作。**GridCraft 保存文件时会移除这两项。它还可能移除部分色阶、图标集、数据条设置和图表设置。\n\n有些文件会保留 Power Pivot 数据，但您无法在 GridCraft 中编辑或刷新这些数据。"
+      "h": "cdbea468d35a",
+      "t": "其文档说，保存时会丢掉切片器和时间线，一些颜色刻度、图标集和数据条设置也会丢。有些文件里的 Power Pivot 数据会保留，但你无法编辑或刷新。图表也可能失去一些设置。如果某个工作簿依赖这些功能，请在副本上操作。"
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -333,8 +333,8 @@
       "t": "GridCraft 能打开旧的 XLS 文件和带密码的文件吗？"
     },
     "alt:excel:app:gridcraft.rev.qa[3].a": {
-      "h": "c4b5e36505f8",
-      "t": "**保存后的副本会丢失密码。**您可以输入密码打开受保护的 XLSX 文件，但需要重新为副本设置保护。\n\n较旧的 XLS 文件打开时不会包含图表、图片或批注，保存时会转为 XLSX。"
+      "h": "5e2157235c0a",
+      "t": "根据其文档，两者都可以，但有限制。旧的 XLS 文件打开后没有图表、图片和批注，保存时变成 XLSX。带密码的 XLSX 文件输入密码后可以打开，但保存后的副本不会再有密码。"
     },
     "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -405,8 +405,8 @@
       "t": "GenOffice Sheets 的图表和 Excel 的有多接近？"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "178db0b342b3",
-      "t": "**你可以在 Excel 中编辑普通图表。**这些图表在 GenOffice Sheets 中的外观可能会改变，第二坐标轴、趋势线或 3D 效果也可能缺失。我们的帕累托图表显示为空白。"
+      "h": "7b00661a306e",
+      "t": "常用图表会保存成真正的 Excel 图表。其文档说它们不会和 Excel 完全一致，屏幕上可能会缺少第二坐标轴、趋势线和 3D 效果。在我们的测试中，一张帕累托图一直空白。"
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",
@@ -552,129 +552,13 @@
       "h": "ca0584aff9a2",
       "t": "Excel 模板：Microsoft"
     },
-    "orig:excel:plans": {
-      "h": "20a08142575a",
-      "t": "Microsoft 365 Personal 的价格为每月 $9.99，或每年 $99.99。**Excel 网页版免费。**信息核实于 2026 年 12 月。"
-    },
-    "orig:excel:guideLink": {
-      "h": "66c77e2f27a5",
-      "t": "比较 Excel 替代品"
-    },
-    "orig:excel:win.alt": {
-      "h": "43e8eb2d0bd8",
-      "t": "Microsoft Excel 中打开的销售仪表板，包含三个图表和数据条"
-    },
-    "orig:excel:slides[0].alt": {
-      "h": "715fb0dbb876",
-      "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
-    },
-    "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft 和 LibreOffice Calc 在不到三秒内完成了工作簿排序。**Excel 将近用了十秒。\n\n更改费率或筛选列表时，Calc 也最先完成。保存工作簿和刷新数据透视表时，Excel 速度最快。"
-    },
-    "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "我们在同一台 M4 Max 上为 Excel、LibreOffice Calc 和 GridCraft 计时。"
-    },
-    "orig:excel:perf.method": {
-      "h": "55ea758c12af",
-      "t": "五项操作计入评分：重新计算、筛选、排序、刷新数据透视表和保存。每项操作至少运行三次，取中间结果，再与最快应用的用时比较。若某项操作在所有应用中都不到一秒，我们就不计入评分；用时距最快结果不到十分之一秒的应用可得满分，超过的部分只按额外等待时间计算。我们是在完成这些测试后确定小幅差异的处理规则的。若不采用这条规则，Excel 会得 D，LibreOffice Calc 会得 C。GridCraft 仍会得 D。我们用几何平均值计算五项操作的比率，再用 100 除以该值。因此，低分表示该应用比本次测试中最快的应用慢，并不代表它用起来很慢。我们也测了启动每款应用并打开工作簿的用时，但这些用时不计入评分，因为各应用打开时的窗口大小不同。其余五项操作的窗口大小都相同。直到 12 月 23 日，启动和打开的用时还计入评分。剔除后，Excel 的分数从 63.9 降至 58.4，GridCraft 从 34.3 降至 29.0，LibreOffice Calc 从 75.7 升至 77.0。字母等级都没有变化。脚本负责执行所有命令：通过另一个程序中的 AppleScript 控制 Excel，通过 LibreOffice Calc 内运行的宏控制 Calc，并通过 GridCraft 自带的控制端口控制 GridCraft。每种方式都有自己的延迟，因此我们测量了只选择单元格的命令，并将这段时间扣除：Excel 为 0.07 秒，LibreOffice Calc 为 0.05 秒，GridCraft 为 0.04 秒。保存时，我们扣除了该命令返回前的用时：Excel 为 0.03 秒，另外两款几乎为零。我们还通过手动输入来更改费率。所有应用的中位用时都在脚本操作结果的 12% 以内。其他操作我们没有用这种方式检查。"
-    },
-    "orig:excel:perf.limits": {
-      "h": "a1bb2db03642",
-      "t": "测量启动并打开工作簿的用时时，每款应用都已关闭。任务在单元格的首屏显示完毕，且应用能够回答有关最后一行的问题时结束。数据透视表任务在完整表格显示时结束。两项任务都使用保存的屏幕截图，因为 Excel 的滚动条和 macOS 通知会在操作完成后继续改变屏幕。比较时不考虑肉眼难以察觉的差异、Excel 滚动条出现的区域，以及通知显示的屏幕区域。重新计算、筛选和排序在单元格中的最后一次变化发生时结束。保存任务在命令返回且文件停止变化时结束。启动和打开运行了四次，数据透视表运行了三次，均在晚上进行。其他操作各运行五次：四次在下午，一次在晚上。有些用时差异很大。Excel 重新计算最快用时 0.48 秒，最慢用时 0.85 秒。LibreOffice Calc 的 B 级评分只高出约两分；去掉任意一轮测试，等级都不会变化。我们只在一台 Mac 上测试了一个超大工作簿，因此较小的文件可能看不出明显差异。Excel 测试时关闭了自动保存，并加载了 Adobe 的 Acrobat 加载项；我们没有测量该加载项是否会拖慢 Excel。我们使用较新的 LibreOffice 26.8.4 测试了文件兼容性。每个步骤前后我们都确认了当前使用的应用，但没有在步骤进行期间检查。"
-    },
-    "orig:excel:perf.evidence": {
-      "h": "97e9f32ec85e",
-      "t": "测试详情和测量结果"
-    },
-    "orig:excel:perf.short[af5abd4a9845]": {
-      "h": "bcad85e7033f",
-      "t": "启动并打开（不计分）"
-    },
-    "orig:excel:perf.short[d55cafa9ee32]": {
-      "h": "071b97585777",
-      "t": "重新计算"
-    },
-    "orig:excel:perf.short[9c6136bf73b2]": {
-      "h": "638e249f4a15",
-      "t": "筛选"
-    },
-    "orig:excel:perf.short[19c9fa319d6c]": {
-      "h": "bec69036aa27",
-      "t": "排序"
-    },
-    "orig:excel:perf.short[a49b05cacda1]": {
-      "h": "623d606d5a83",
-      "t": "数据透视表"
-    },
-    "orig:excel:perf.short[f12cc7f317d6]": {
-      "h": "1509f561f241",
-      "t": "保存"
-    },
-    "orig:excel:st:project-planner.heading": {
-      "h": "a188a7e19d18",
-      "t": "Excel 工作簿显示效果会一样吗？"
-    },
-    "orig:excel:st:project-planner.body": {
-      "h": "698fd15d8c7e",
-      "t": "**检查最依赖格式的工作簿。**在 Microsoft 的 Project Planner 模板中，Calc 保留了进度条，但把带条纹的部分填满了。\n\nGenOffice Sheets 保留了数字，却丢失了所有进度条，时间段选择器也变成了黑色。用它的命令行工具保存的大多数副本在 Excel 中看起来都正常，因此在确认格式丢失前，请先在 Excel 中重新打开文件。"
-    },
-    "orig:excel:st:project-planner.img[0].alt": {
-      "h": "bd913c8b50ae",
-      "t": "GenOffice Sheets 中的同一文件：任务编号仍在，但进度条消失了，时间段原本所在的位置变成了黑框"
-    },
-    "orig:excel:st:project-planner.credit[0]": {
-      "h": "021cd4f27a23",
-      "t": "模板：Microsoft"
-    },
-    "orig:excel:st:sales-dashboard.heading": {
-      "h": "c8531357a7dc",
-      "t": "图表还能正常显示吗？"
-    },
-    "orig:excel:st:sales-dashboard.body": {
-      "h": "1a0264b31cae",
-      "t": "**GenOffice Sheets 保留了仪表板中的条形图、折线图和饼图。**总计数字后面的底纹也保留了，但细小的趋势线变成了平线，各地区的进度因此无法显示。\n\n**不常见的图表需要仔细检查。**帕累托图在 Calc 和 GenOffice Sheets 中都显示为空白，漏斗图在 Calc 中则变成了倾斜的形状。\n\nGridCraft 表示，您无法添加误差线，也无法设置坐标轴的起点和终点。"
-    },
-    "orig:excel:st:sales-dashboard.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "来源："
-    },
-    "orig:excel:st:sales-dashboard.credit[1]": {
-      "h": "b7a55aaab484",
-      "t": "GenOffice Sheets 支持的功能"
-    },
-    "orig:excel:st:sales-dashboard.credit[2]": {
-      "h": "6201111b83a0",
-      "t": "和"
-    },
-    "orig:excel:st:sales-dashboard.credit[3]": {
-      "h": "c4a6000a1c30",
-      "t": "GridCraft 图表文档"
-    },
-    "orig:excel:st:pivottable-totals.heading": {
-      "h": "adcac699d696",
-      "t": "还能创建数据透视表吗？"
-    },
-    "orig:excel:st:pivottable-totals.body": {
-      "h": "7336d9f16cfa",
-      "t": "**在 Mac 上，GridCraft 按地区和月份汇总的销售额与 Excel 一致。**图中展示的是 Get 安装的网页版编辑器。\n\nExcel 会自动对日期分组。在 GridCraft 中，将日期移到“列”，然后选择按月份分组。\n\n**分享前请重新打开副本。**我们在 Mac 上测试的数据透视表，在 Excel 中仍保留数字，但货币符号丢失了。\n\nCalc 在速度测试中刷新了数据透视表；我们还没有在 GenOffice Sheets 中测试过。Univer 的免费 Quick pivot 模组可以生成一次性汇总。"
-    },
-    "orig:excel:st:pivottable-totals.img[0].alt": {
-      "h": "0503b3f38118",
-      "t": "Excel 中按地区和月份汇总销售额的数据透视表，总计为 $147,567"
-    },
-    "orig:excel:st:pivottable-totals.img[1].alt": {
-      "h": "645992b16433",
-      "t": "GridCraft 网页版中的同一数据透视表，总计同样为 $147,567"
-    },
     "cmp:excel:gridIntro": {
       "h": "cec3d1202305",
       "t": "日常使用方面，五款应用中有四款涵盖了基本功能：公式、筛选器、Excel 文件和常见图表。**如果您需要宏、Power Query 或多人共同编辑一个工作簿，Excel 更胜一筹。**"
     },
     "cmp:excel:takeaway": {
-      "h": "f58394a024cc",
-      "t": "如果您自行管理电子表格，LibreOffice Calc 支持我们清单中最多的 Excel 功能。如果您更看重熟悉的操作方式，可以选择 GridCraft。\n\n**共享工作簿、宏和 Power Query 仍建议使用 Excel。**即使文件在其他编辑器中看起来正常，同事用 Excel 打开时也可能发生变化。"
+      "h": "2410e7227497",
+      "t": "如果您主要自己管理电子表格，可以从 LibreOffice Calc 开始。如果您更看重熟悉的操作方式，可以选择 GridCraft。\n\n**共享工作簿、宏和 Power Query 请继续使用 Excel。**副本在其他编辑器中看起来正常，仍可能在同事用 Excel 打开时发生变化。"
     },
     "cmp:excel:method": {
       "h": "232b5db9d11c",
@@ -801,12 +685,12 @@
       "t": "**还缺少的 Excel 功能**，以及列表里不出现的字体。有人丢了工作成果，或者文件发回 Excel 时单元格变黑了。"
     },
     "cmp:excel:fb[2].q[0].text": {
-      "h": "783e323325be",
-      "t": "应用速度很快，比 LibreOffice 好得多"
+      "h": "9b484f1bab27",
+      "t": "我用过 GridCraft，它完全满足我的需求，效果好得惊人。"
     },
     "cmp:excel:fb[2].q[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Linux 应用商店评价，2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "cmp:excel:fb[3].love": {
       "h": "1df9afb86861",

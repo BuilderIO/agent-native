@@ -9,8 +9,8 @@
       "t": "評測日期：2026 年 12 月 · GridCraft 0.20.0 · 與 Mac 版 Microsoft Excel 比較"
     },
     "rev:gridcraft:intro": {
-      "h": "8b133ce783fa",
-      "t": "同事在 Excel 中開啟您的銷售報告時，**總計和格式還會一致嗎？**"
+      "h": "de23c16e1501",
+      "t": "GridCraft 提供熟悉的試算表，而且免費。如果您要把活頁簿傳給使用 Excel 的人，對方開啟您的檔案時會看到什麼？"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -25,20 +25,20 @@
       "t": "GridCraft 沿用 Excel 的版面並可儲存 Excel 檔案，因此不太需要重新學習。這款應用程式還很新，無法執行 Excel 巨集、重新整理 Power Query，也不支援兩人同時編輯。"
     },
     "rev:gridcraft:headline": {
-      "h": "4e4215929582",
-      "t": "從 Excel 換到 GridCraft 會覺得熟悉嗎？"
+      "h": "a0cfd06d96b2",
+      "t": "您熟悉的 Excel 操作方式，有多少能沿用到 GridCraft？"
     },
     "rev:gridcraft:body": {
       "h": "b6992d02f528",
       "t": "**熟悉 Excel 的使用者會認得功能區、公式列和工作表索引標籤。**檔案會留在您的電腦上，不會使用 Copilot 或 OneDrive。"
     },
     "rev:gridcraft:result": {
-      "h": "2ec70d73683f",
-      "t": "您可能會先注意到，本來應該顯示銷售數字的欄位裡，出現了一整欄的 # 號。"
+      "h": "8824ba2bbe20",
+      "t": "功能區在公式列上方，工作表標籤則在底部。開啟格式精心編排的報告時，才會發現其中的差異。"
     },
     "rev:gridcraft:snag": {
-      "h": "ca66aa4a1ac5",
-      "t": "即使已安裝原本的字型，GridCraft 也可能改用較寬的字型。請先加寬欄位，再修改數值。"
+      "h": "cb2085aa489c",
+      "t": "您可能會先注意到字型。GridCraft 常會改用替代字型，讓文字變寬，狹窄的欄位甚至會顯示一排 #。試著先加寬欄位，再修改內容。字型清單也可能找不到您已安裝的字型。"
     },
     "rev:gridcraft:comparison": {
       "h": "5697d03daef4",
@@ -49,36 +49,36 @@
       "t": "**GridCraft 提供公式、篩選器、圖表和樞紐分析表，適合自行管理活頁簿。**如果您每週會用 Power Query 更新資料、與同事即時共同編輯，或執行 Excel 巨集，請繼續使用 Excel。"
     },
     "rev:gridcraft:takeaway": {
-      "h": "7e37ce624e12",
-      "t": "**如果您自行管理試算表，可以選擇 GridCraft。** 請先用最大活頁簿的副本試試，並在 Excel 中確認數字和版面是否正確。\n\n如果同事會用 Power Query 重新整理資料、執行巨集，或一起編輯同一個檔案，**請繼續使用 Excel 處理共用報表**。LibreOffice Calc 支援部分 Excel 巨集，但 GridCraft 的版面更接近 Excel。"
+      "h": "f0aa5e258a80",
+      "t": "**如果您會自行管理試算表，可以選擇 GridCraft。**試著用您最大的活頁簿副本，並在 Excel 中檢查數字和版面。\n\n**如果同事會更新查詢、執行巨集或一起編輯同一個檔案，請保留 Excel 來處理共用報表。**LibreOffice Calc 支援部分 Excel 巨集，但 GridCraft 的版面更接近 Excel。"
     },
     "rev:gridcraft:feedback": {
       "h": "cf585d6ccc5b",
       "t": "GridCraft 的使用者回饋來源列在相關報告中。我們不計入錯誤回報和開發者自己的 Reddit 社群，因為這兩種來源的觀點都較偏向單一立場。"
     },
     "rev:gridcraft:activity": {
-      "h": "6e9d2131b70f",
-      "t": "GridCraft 於 2026 年 10 月首次推出。在重要工作進行到一半時更新之前，請先**查看版本資訊**。"
+      "h": "71400438f7ec",
+      "t": "GridCraft 首次發布於 2026 年 10 月。若要在重要工作進行期間更新，請先查看版本資訊。"
     },
     "rev:gridcraft:desc": {
       "h": "c3a6bae4d909",
       "t": "GridCraft 是免費的開源試算表，版面和 XLSX 檔案都與 Excel 相似。巨集、Power Query 和共用活頁簿則是 Excel 不同之處。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "8b133ce783fa",
-      "t": "同事在 Excel 中開啟您的銷售報告時，**總計和格式還會一致嗎？**"
+      "h": "fe8a28568b43",
+      "t": "**GridCraft 是免費的試算表編輯器，適合自行管理預算、銷售清單和報表的人。**如果您熟悉 Excel，用起來會覺得順手；但處理共用活頁簿、巨集和自動匯入資料時，請保留 Excel。"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
       "t": "**您可以馬上開始使用。** 工作表標籤、名稱方塊和公式列都在 Excel 熟悉的位置，因此您大多能沿用原本的使用方式。"
     },
     "rev:gridcraft:v.good[1]": {
-      "h": "483a4862c783",
-      "t": "**依地區和月份彙整銷售額。** 我們在 Mac 上建立的樞紐分析表，總計與 Excel 相符。"
+      "h": "19a9689f5ede",
+      "t": "**您可以依地區和月份彙整銷售額。** GridCraft Mac 應用程式中的樞紐分析表，總計與 Excel 相同。文件也列出 Flash Fill，可協助填完欄位；Goal Seek 則可從目標答案反推所需數值。"
     },
     "rev:gridcraft:v.good[2]": {
-      "h": "b17f4ade7323",
-      "t": "**開啟 Excel 檔案時不必轉換。** 在這裡儲存後，請到 Downloads 尋找新的 XLSX 副本。"
+      "h": "b49342ac4333",
+      "t": "**不需要轉換檔案。**GridCraft 可以開啟和儲存 XLSX 檔案，而從 Get 安裝的版本會在您儲存時下載一份副本。"
     },
     "rev:gridcraft:v.good[3]": {
       "h": "a13307270dd8",
@@ -89,8 +89,8 @@
       "t": "**刪除篩選後的資料列可能會讓資料消失。** GridCraft 的開發者表示，隱藏的資料列也會一起刪除。篩選器開啟時，請勿刪除資料列。"
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "2f7d44b086c1",
-      "t": "**請在 Excel 中檢查儲存的副本。** 大多數活頁簿的外觀都有變化或遺失了編輯內容；還有一位使用者即使選了 Save As，也無法儲存 CSV 檔案。"
+      "h": "89d0ba08dcd6",
+      "t": "**請保留原始檔，並在 Excel 中檢查格式。**我們測試的檔案大多無法順利往返轉存，還有一位使用者回報，即使使用 Save As 也無法儲存。"
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
@@ -105,8 +105,8 @@
       "t": "GridCraft 網頁版顯示一份虛構的月份與行程表。選取儲存格 A1 和 B1，並在 Fill Color 中選擇黃色，就會標示標題列。接著選擇 No Fill 即可清除底色。"
     },
     "rev:gridcraft:perf": {
-      "h": "3b7812ace01b",
-      "t": "**GridCraft 在不到三秒內就完成大型活頁簿的排序，Excel 則花了將近十秒。**變更費率、篩選清單、重新整理樞紐分析表或儲存檔案時，Excel 等待的時間較短。"
+      "h": "0e34fb652e48",
+      "t": "**GridCraft 在不到三秒內就整理好大型活頁簿，Excel 則花了將近十秒。**如果您常修改費率、篩選清單或更新樞紐分析表，使用 Excel 時每次修改都比較不用等。"
     },
     "rev:gridcraft:method[0][0]": {
       "h": "13b98939eddd",
@@ -117,8 +117,8 @@
       "t": "命令列工具保留了 6 個可編輯 .xlsm 檔案中的巨集；第 7 個檔案的工作表受到保護，因此工具無法處理。網頁編輯器將一個計算器儲存為不含巨集的 .xlsx 檔案。"
     },
     "rev:gridcraft:method[2][0]": {
-      "h": "15d8b58e2cb7",
-      "t": "大小回報提到一個 74 MB 的檔案因為其中一個工作表解壓後超過 512 MB 而遭拒，一個 100 MB 的檔案成功開啟，以及一個有 8.4 million 個已填入儲存格的工作表成功開啟。樞紐分析表圖片、日期欄位回報和篩選列回報都與 GridCraft 0.20.0 有關。圖片顯示的是網頁版編輯器。我們在 Mac App 中檢查了總計。"
+      "h": "f7ea2ceb7370",
+      "t": "大小回報提到：一個 74 MB 的檔案因其中一張工作表解壓縮後超過 512 MB 而遭拒、一個 100 MB 的檔案成功開啟，以及一張填有 8.4 million 個儲存格的工作表成功開啟。日期欄位和篩選列的回報與 GridCraft 0.20.0 有關。"
     },
     "rev:gridcraft:method[3][0]": {
       "h": "aa002ef2757e",
@@ -137,8 +137,8 @@
       "t": "一組包含 663 個活頁簿的檔案"
     },
     "rev:gridcraft:method[5][2]": {
-      "h": "7310ad88eb3c",
-      "t": "透過 GridCraft 命令列工具的早期版本 0.5.0。Excel 無法開啟部分已儲存的副本。報告指出，0.6.1 版修正了其中一些問題。我們在 Excel 和 GridCraft 的 Mac 應用程式中建立了相同的樞紐分析表和 XLOOKUP。我們使用 GridCraft 的命令列工具，檢查已儲存的檔案是否保留巨集。我們尚未使用 Flash Fill 或 Goal Seek。篩選選單中的排序和刪除篩選列問題、即時編輯、Power Query 以及桌面應用程式問題，均來自 GridCraft 的文件和公開報告，連結列在各區段旁。"
+      "h": "ec2cfd26b6be",
+      "t": "透過 GridCraft 命令列工具的早期版本 0.5.0。有些儲存的副本無法在 Excel 中開啟。回報指出，0.6.1 版修正了其中一些問題。我們在 Excel 和 GridCraft Mac app 中建立了相同的 PivotTable 和 XLOOKUP。我們使用 GridCraft 命令列工具確認儲存的檔案是否保留巨集。我們沒有使用 Flash Fill 或 Goal Seek。篩選選單中的排序和刪除篩選列問題、即時編輯、Power Query 以及桌面應用程式問題，均來自 GridCraft 文件和公開回報，連結列在各區段旁。速度測試使用的是 GridCraft Mac app，而非「應用程式與模組」中的網頁版。"
     },
     "rev:gridcraft:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -149,8 +149,8 @@
       "t": "GridCraft 和 Excel 可以共用相同的檔案嗎？"
     },
     "rev:gridcraft:compat.body": {
-      "h": "71e197b5386b",
-      "t": "**傳送檔案前，請在 Excel 中檢查圖片和篩選條件。** 有位使用者的活頁簿含有圖片，開啟時出現修復提示。\n\nGridCraft 表示，儲存時會移除交叉分析篩選器和時間表。另一項獨立研究也發現，Excel 無法開啟部分由早期命令列版本儲存的檔案。"
+      "h": "bd4be72d2e4d",
+      "t": "有人回報，含有圖片的活頁簿在 Excel 中出現修復提示。另一位使用者測試時，Excel 無法開啟部分由 GridCraft 命令列工具早期版本儲存的檔案。\n\nGridCraft 的說明文件指出，儲存時會移除交叉分析篩選器和時間表。"
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -177,40 +177,40 @@
       "t": "20 份中有 6 份完整保留"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "5dfdf349e652",
-      "t": "只有六個活頁簿保留了編輯內容，且在兩個 App 中看起來都正確。Mac 上另存的一個樞紐分析表在 Excel 中保留了總計，但遺失了貨幣符號。"
+      "h": "e0c4d7a4171f",
+      "t": "網頁版的 6 份副本保留了我們的編輯，並且在兩個應用程式中看起來都正常。我們在 Mac 應用程式中儲存的樞紐分析表，用 Excel 開啟時總計正確，但美元符號不見了。"
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "視檔案格式而定"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "17f02a939a78",
-      "t": "將一個計算器檔案儲存為 .xlsx 時，**巨集遺失了**。使用獨立命令列工具編輯的六個 .xlsm 檔案則都保留了巨集。"
+      "h": "7ad4d1dcff91",
+      "t": "若要執行巨集，請繼續使用 Excel。網頁版將一份計算工具另存為 .xlsx 時，巨集不見了。命令列工具則保留了我們能編輯的 6 份 .xlsm 檔案中的所有巨集。"
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
       "t": "可開啟；儲存時會失去保護"
     },
     "rev:gridcraft:compat.table.row[2].c[1]": {
-      "h": "cdeefaefb4e5",
-      "t": "GridCraft 表示，您可以使用密碼開啟檔案，但**儲存的副本會失去密碼保護**。分享前，請在 Excel 中重新設定密碼。"
+      "h": "a888061a0258",
+      "t": "GridCraft 文件指出，活頁簿可連同密碼一起開啟，但儲存後的副本會失去密碼保護。分享私人內容前，請先在 Excel 中重新設定密碼。"
     },
     "rev:gridcraft:compat.table.row[3].c[0]": {
       "h": "e51bc6bfa42d",
       "t": "可開啟但會遺失內容，並儲存為 XLSX"
     },
     "rev:gridcraft:compat.table.row[3].c[1]": {
-      "h": "fe497a4dbaf2",
-      "t": "GridCraft 表示，圖表、圖片和註解不會帶過來。"
+      "h": "3b2bd341374e",
+      "t": "GridCraft 文件指出，圖表、圖片和註解不會保留。"
     },
     "rev:gridcraft:story:formulas.heading": {
       "h": "62eff5abe43b",
       "t": "您的公式在 GridCraft 中能正常運作嗎？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "838fc74304f7",
-      "t": "在 Mac 版 GridCraft 的短價格清單中，**XLOOKUP 找到的價格與 Excel 相同**。"
+      "h": "409dd76d5ac3",
+      "t": "**在我們的小型價格清單中，GridCraft 的 Mac 應用程式和 Excel 的 XLOOKUP 都傳回相同的價格。**"
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -225,164 +225,124 @@
       "t": "Microsoft Excel 中的相同 XLOOKUP 公式，結果也相同"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft 列出 "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "Excel 523 個函數中的 505 個"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": "可正常使用，包括 SUM、IF、COUNTIF、FILTER、UNIQUE 和 LET。"
+      "h": "331fc3170f11",
+      "t": "GridCraft 的說明文件列出 Excel 的 523 個函數中，有 505 個可使用，包括 SUM、IF、COUNTIF、FILTER、UNIQUE 和 LET。"
     },
     "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "GridCraft 也列出可自動填完欄位的 Flash Fill，以及可從結果反推的 Goal Seek。大多數缺少的函數都與外部資料有關，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也無法執行這些函數。"
+      "h": "2ad649141c82",
+      "t": "大多數缺少的功能都與外部資料有關，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也無法執行這些功能。"
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "2cf819de7ae9",
-      "t": "**在確認總計前，請先檢查日期和小數逗號。** 有位使用者回報，GridCraft "
-    },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "忽略了地區設定"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "，而且沒有顯示警告。"
+      "h": "9999a9ded380",
+      "t": "**請檢查以文字格式儲存的數字和日期。**有人回報，GridCraft 未提示就忽略了地區設定。"
     },
     "rev:gridcraft:story:formulas.b[5].t[0]": {
-      "h": "5234c2877741",
-      "t": "該報告指出，GridCraft 將德文格式的 107,689 讀成大了一千倍的數字，並把 1/4 當成 1 月 4 日，而不是 4 月 1 日。公式名稱必須使用英文，因此即使您平常用 SUMME，也請輸入 SUM。"
+      "h": "a798c7c81d5f",
+      "t": "在該報告中，GridCraft 將德國格式的小數 107,689 讀成大了一千倍的數字，並將 1/4 解讀為 1 月 4 日，而不是 4 月 1 日。公式名稱僅支援英文，因此即使您平常輸入 SUMME，也請使用 SUM。"
     },
-    "rev:gridcraft:story:macros.heading": {
-      "h": "1c29db2033e6",
-      "t": "我的 Excel 巨集還能正常運作嗎？"
+    "rev:gridcraft:story:formulas.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
     },
-    "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "c6471a904d87",
-      "t": "**GridCraft 無法執行 Excel 巨集。** 它提供了自己的"
+    "rev:gridcraft:story:formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft 的函數清單"
     },
-    "rev:gridcraft:story:macros.b[0].t[1]": {
-      "h": "65fd9c93826b",
-      "t": "簡易巨集錄製器"
+    "rev:gridcraft:story:formulas.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
     },
-    "rev:gridcraft:story:macros.b[0].t[2]": {
-      "h": "dcae6737083b",
+    "rev:gridcraft:story:formulas.credit[3]": {
+      "h": "1501c9b5a177",
+      "t": "歐洲數字與日期的相關報告"
+    },
+    "rev:gridcraft:story:formulas.credit[4]": {
+      "h": "cdb4ee2aea69",
       "t": "。"
-    },
-    "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e65810c61d82",
-      "t": "將我們的計算器檔案儲存在這裡，會產生一份 "
-    },
-    "rev:gridcraft:story:macros.b[1].t[1]": {
-      "h": "5103585525ce",
-      "t": ".xlsx 副本"
-    },
-    "rev:gridcraft:story:macros.b[1].t[2]": {
-      "h": "14cc392c2309",
-      "t": "，但不含巨集。請保留原始的 .xlsm 檔案。"
-    },
-    "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "43cc1450c937",
-      "t": "使用 GridCraft 命令列工具自動編輯時，六個活頁簿都保留了巨集，但受保護的工作表無法處理。我們沒有檢查這些巨集在 Excel 中是否仍可執行，也沒有確認 GridCraft 桌面 App 是否能保留它們。"
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft 可以建立樞紐分析表嗎？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "6e92bf8fde24",
-      "t": "**可以，但請檢查 GridCraft 如何彙整日期。** 我們在 Mac 上手動依日期分組後，銷售總計就與 Excel 相符。"
+      "h": "d63a3e0041d6",
+      "t": "**GridCraft 可以按月份和地區拆分銷售資料。**我們在 Mac 上核對總額，圖片則顯示網頁版的版面。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "aef5c858f6b4",
-      "t": "Excel 會自動按月份彙整銷售額。GridCraft 一開始卻把日期當成金額加入。"
+      "h": "4f1adba29c60",
+      "t": "GridCraft 的總額與 Excel 相同，但我們必須手動群組日期。Excel 會自動群組日期，GridCraft 一開始卻把日期當成金額加總。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
       "t": "GridCraft 網頁版的樞紐分析表，按地區和月份加總銷售額，旁邊顯示欄位清單"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
-      "h": "b836dd101247",
-      "t": "網頁版版面"
+      "h": "2895305bfa2a",
+      "t": "網頁版 0.20.0"
     },
     "rev:gridcraft:story:pivottables.b[3].t[0]": {
-      "h": "08d151a31154",
-      "t": "有位使用者"
-    },
-    "rev:gridcraft:story:pivottables.b[3].t[1]": {
-      "h": "f4f71e527a52",
-      "t": "無法拖曳日期欄位"
-    },
-    "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "到指定位置。若有期限，請預留時間設定分組方式。"
+      "h": "78389c5b36f8",
+      "t": "另一份報告指出，拖曳日期欄位無法運作，因此請預留時間檢查表格如何群組銷售資料。"
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
       "t": "Microsoft Excel 顯示我們在 Mac 比較中使用的 180 筆銷售資料，按地區和月份彙整"
     },
     "rev:gridcraft:story:pivottables.b[5].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft 列出 "
+      "h": "b3e9d71ef19f",
+      "t": "GridCraft 的說明文件列出計算欄位和樞紐分析圖表，但**樞紐分析表不支援交叉分析篩選器、計算項目或值篩選。**"
     },
-    "rev:gridcraft:story:pivottables.b[5].t[1]": {
-      "h": "4cc939cc801b",
-      "t": "計算欄位"
+    "rev:gridcraft:story:pivottables.b[6].t[0]": {
+      "h": "4e45d5460b57",
+      "t": "**請在 Excel 中再次檢查檔案。**我們在 GridCraft 的 Mac 應用程式中儲存的樞紐分析表保留了正確數字，但遺失了美元符號。"
     },
-    "rev:gridcraft:story:pivottables.b[5].t[2]": {
+    "rev:gridcraft:story:pivottables.b[7].t[0]": {
+      "h": "67ce0982915f",
+      "t": "在 Excel 中更新「相異計數」後，它會變成一般的「計數」。即使底層資料沒有變動，總數也可能增加。"
+    },
+    "rev:gridcraft:story:pivottables.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:gridcraft:story:pivottables.credit[1]": {
+      "h": "ccfadd78b3be",
+      "t": "樞紐分析表的功能"
+    },
+    "rev:gridcraft:story:pivottables.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:gridcraft:story:pivottables.credit[3]": {
+      "h": "8ffec86c9136",
+      "t": "樞紐分析圖"
+    },
+    "rev:gridcraft:story:pivottables.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:gridcraft:story:pivottables.credit[5]": {
+      "h": "40d111f6881a",
+      "t": "已知問題"
+    },
+    "rev:gridcraft:story:pivottables.credit[6]": {
       "h": "6201111b83a0",
       "t": "和"
     },
-    "rev:gridcraft:story:pivottables.b[5].t[3]": {
-      "h": "904369448307",
-      "t": "樞紐分析圖"
+    "rev:gridcraft:story:pivottables.credit[7]": {
+      "h": "506d284d929c",
+      "t": "相異計數程式碼"
     },
-    "rev:gridcraft:story:pivottables.b[5].t[4]": {
-      "h": "1dd5a506df2d",
-      "t": "。您無法在樞紐分析表中新增交叉分析篩選器或計算項目，也無法依值篩選。"
-    },
-    "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "ec1b31835807",
-      "t": "**請在 Excel 中再次檢查總計和格式。** 我們在 Mac 版 GridCraft 建立的樞紐分析表保留了數字，但遺失了貨幣符號。"
-    },
-    "rev:gridcraft:story:pivottables.b[7].t[0]": {
-      "h": "c5388903b2b6",
-      "t": "在 Excel 中重新整理"
-    },
-    "rev:gridcraft:story:pivottables.b[7].t[1]": {
-      "h": "da0434dad6e1",
-      "t": "相異計數"
-    },
-    "rev:gridcraft:story:pivottables.b[7].t[2]": {
-      "h": "c5819f7c9326",
-      "t": "會將它變成一般計數。即使來源資料沒有變動，總計也可能增加。"
-    },
-    "rev:gridcraft:story:compare-and-reshape.heading": {
-      "h": "63d8df8e1ba9",
-      "t": "我可以重新整理每月報表嗎？"
-    },
-    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
-      "h": "adb273c77cab",
-      "t": "**每月都要重複匯入資料的話，請繼續使用 Excel。**GridCraft 沒有 Power Query。若是一次性的工作，可以選用 Agent-Native 模組來比較兩張工作表，或將每月欄轉成列，以建立樞紐分析表。"
+    "rev:gridcraft:story:pivottables.credit[8]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "圖表可以直接提供給客戶嗎？"
+      "h": "f87f018c7ba8",
+      "t": "可以用 GridCraft 為客戶製作圖表嗎？"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
-      "h": "64101fdbc845",
-      "t": "**如果圖表比例很重要，請在 Excel 中完成客戶用圖表。** GridCraft 可以處理日常使用的直條圖、折線圖和圓餅圖，也列出"
-    },
-    "rev:gridcraft:story:charts.b[0].t[1]": {
-      "h": "c51f3ffd43d0",
-      "t": "矩形式樹狀圖、漏斗圖和瀑布圖"
-    },
-    "rev:gridcraft:story:charts.b[0].t[2]": {
-      "h": "5d8dd6573731",
-      "t": "。"
+      "h": "d6e9329536ef",
+      "t": "**適合處理自己的數據，但客戶圖表請在 Excel 中完成。**日常使用的直條圖、折線圖和圓餅圖都能正常運作，GridCraft 的說明文件也列出樹狀圖、漏斗圖和瀑布圖。"
     },
     "rev:gridcraft:story:charts.b[1].t[0]": {
       "h": "f5f02c3cd3a9",
@@ -392,41 +352,101 @@
       "h": "6257e6dd4f2c",
       "t": "GridCraft 中虛構的「季度銷售儀表板」，包含地區表格、資料橫條、迷你圖、直條圖和圓餅圖"
     },
-    "rev:gridcraft:story:big-files.heading": {
-      "h": "c1b2e08ca1aa",
-      "t": "GridCraft 能處理大型活頁簿嗎？"
+    "rev:gridcraft:story:charts.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "來源："
     },
-    "rev:gridcraft:story:big-files.b[0].t[0]": {
-      "h": "700a5e54d2fb",
-      "t": "**切換前，請先試用最大的活頁簿。** GridCraft 提醒，含有大量公式或大型工作表的檔案可能會"
+    "rev:gridcraft:story:charts.credit[1]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft 圖表說明文件"
     },
-    "rev:gridcraft:story:big-files.b[0].t[1]": {
-      "h": "335088a11863",
-      "t": "花好幾分鐘才能開啟，也可能無法載入"
-    },
-    "rev:gridcraft:story:big-files.b[0].t[2]": {
+    "rev:gridcraft:story:charts.credit[2]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
+    "rev:gridcraft:story:macros.heading": {
+      "h": "b4cdeb851749",
+      "t": "Excel 巨集在 GridCraft 中會怎麼樣？"
+    },
+    "rev:gridcraft:story:macros.b[0].t[0]": {
+      "h": "93ff7cb10315",
+      "t": "**如果您仰賴 Excel 巨集，請繼續使用 Excel。**GridCraft 的說明文件指出，它可以錄製自己的簡單巨集，但無法執行 Excel 巨集。"
+    },
+    "rev:gridcraft:story:macros.b[1].t[0]": {
+      "h": "e4c26578e077",
+      "t": "請保留原始檔。網頁版將我們的巨集計算器儲存為不含巨集的 .xlsx 檔案。"
+    },
+    "rev:gridcraft:story:macros.b[2].t[0]": {
+      "h": "8911ff0af55f",
+      "t": "命令列工具保留了可編輯檔案中的巨集，但遇到受保護的工作表就無法處理。我們沒有檢查巨集是否仍能在 Excel 中執行，也沒有確認桌面編輯器是否會保留巨集。"
+    },
+    "rev:gridcraft:story:macros.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:gridcraft:story:macros.credit[1]": {
+      "h": "49c71de71f13",
+      "t": "GridCraft 支援的檔案格式"
+    },
+    "rev:gridcraft:story:macros.credit[2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:gridcraft:story:macros.credit[3]": {
+      "h": "b967f55ad207",
+      "t": "自有巨集"
+    },
+    "rev:gridcraft:story:macros.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:big-files.heading": {
+      "h": "d269ae6fb67e",
+      "t": "GridCraft 能開啟非常大的活頁簿嗎？"
+    },
+    "rev:gridcraft:story:big-files.b[0].t[0]": {
+      "h": "34b6f812cc8f",
+      "t": "**切換前請先試用您最大的活頁簿。**GridCraft 的開發者提醒，大型或公式繁多的檔案可能需要幾分鐘才能開啟，也可能無法開啟。"
+    },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "9f227da0a974",
-      "t": "只看檔案大小，無法判斷檔案是否能開啟。有位使用者成功開啟含有"
+      "h": "1bd5b8ff6b46",
+      "t": "只看檔案大小，無法判斷檔案能否開啟。即使活頁簿較小，解壓縮後的單一工作表仍可能超過 GridCraft 的限制。"
     },
-    "rev:gridcraft:story:big-files.b[1].t[1]": {
-      "h": "be7fa91a1e40",
-      "t": "8.4 million 個已填入儲存格"
+    "rev:gridcraft:story:big-files.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
     },
-    "rev:gridcraft:story:big-files.b[1].t[2]": {
-      "h": "3333acb86904",
-      "t": "的工作表；另一個 74 MB 的活頁簿則因為其中一個工作表解壓縮後超過 512 MB，碰到"
+    "rev:gridcraft:story:big-files.credit[1]": {
+      "h": "ea2ef654f714",
+      "t": "有 8.4-million-cell 的活頁簿"
     },
-    "rev:gridcraft:story:big-files.b[1].t[3]": {
-      "h": "40caef2f118c",
+    "rev:gridcraft:story:big-files.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:gridcraft:story:big-files.credit[3]": {
+      "h": "52d0aae50cb5",
       "t": "大小限制"
     },
-    "rev:gridcraft:story:big-files.b[1].t[4]": {
-      "h": "7d77f961fea8",
-      "t": "，因為其中一個工作表解壓後超過 512 MB。"
+    "rev:gridcraft:story:big-files.credit[4]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:gridcraft:story:big-files.credit[5]": {
+      "h": "40d111f6881a",
+      "t": "已知問題"
+    },
+    "rev:gridcraft:story:big-files.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.heading": {
+      "h": "1a16d22ee7f8",
+      "t": "GridCraft 能取代每月報表的 Power Query 嗎？"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[0].t[0]": {
+      "h": "adb273c77cab",
+      "t": "**每月都要重複匯入資料的話，請繼續使用 Excel。**GridCraft 沒有 Power Query。若是一次性的工作，可以選用 Agent-Native 模組來比較兩張工作表，或將每月欄轉成列，以建立樞紐分析表。"
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -437,16 +457,16 @@
       "t": "**請先清除篩選器。**GridCraft 的開發者表示，它也會刪除您所選列之間的隱藏列。Excel 則會保留這些列。如果您從 GridCraft 的篩選器選單排序，請事後檢查順序。有時排序並未生效。"
     },
     "rev:gridcraft:qa[0][2]": {
-      "h": "4e0612daa54e",
-      "t": "篩選和排序的已知問題"
+      "h": "f5469cc93b09",
+      "t": "GridCraft 0.20.0 版的已知問題"
     },
     "rev:gridcraft:qa[1][0]": {
       "h": "74e2fcff6c4a",
       "t": "GridCraft 會把代碼轉成日期嗎？"
     },
     "rev:gridcraft:qa[1][1]": {
-      "h": "758d4eeb104b",
-      "t": "**可以，開頭的零也可能消失。** 在這裡輸入 1-2 會變成日期，00123 的開頭零會消失，而 MAR1 會保留為文字。\n\n輸入時在前面加上單引號，可以避免 1-2 和 00123 改變。開啟 CSV 時，這兩個代碼又會改變。"
+      "h": "f92007afcce6",
+      "t": "**有時會。**我們在網頁編輯器中輸入代碼時，1-2 變成日期，MAR1 保持文字格式，而 00123 的前導零消失。在前面加上單引號，則能讓 1-2 和 00123 按照輸入內容保留。開啟含有相同代碼的 CSV 檔案時，GridCraft 又改動了 1-2 和 00123。"
     },
     "rev:gridcraft:qa[1][2]": {
       "h": "ca0525df069c",
@@ -469,8 +489,8 @@
       "t": "GridCraft 能開啟受密碼保護的舊版 XLS 檔案嗎？"
     },
     "rev:gridcraft:qa[3][1]": {
-      "h": "8bbfa6168413",
-      "t": "**可以，但儲存的副本會失去密碼保護。** 分享私人內容前，請在 Excel 中重新設定密碼。\n\nGridCraft 表示，舊版 XLS 檔案開啟時不會帶入圖表、圖片或註解。儲存的副本會是 XLSX。"
+      "h": "0f4ebb011366",
+      "t": "**可以，但儲存後的副本會有所不同。**GridCraft 的說明文件表示，您可以輸入密碼開啟活頁簿，但儲存的副本會失去密碼保護。分享私人內容前，請在 Excel 中重新加上密碼。GridCraft 的說明文件指出，舊版 XLS 檔案開啟後會失去圖表、圖片和註解，並以 XLSX 格式儲存。"
     },
     "rev:gridcraft:qa[3][2]": {
       "h": "1ab0aa3479d6",
@@ -481,8 +501,8 @@
       "t": "GridCraft 當機時會遺失工作嗎？"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "9c168171cf44",
-      "t": "**另存一份 XLSX 副本，並檢查「下載項目」。** 十月時，有人因 GridCraft 未詢問就關閉而遺失了工作。我們尚未確認當機後能復原哪些內容。"
+      "h": "3f18f3daae22",
+      "t": "**有可能。**請先儲存一份 XLSX 副本。在 GridCraft 網頁版中，請到下載項目確認檔案是否已儲存。十月時，有人因 GridCraft 未經詢問就關閉而遺失工作。我們尚未測試當機後能復原哪些內容，所以請及早且經常儲存。"
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -493,8 +513,8 @@
       "t": "可以用 GridCraft 列印試算表嗎？"
     },
     "rev:gridcraft:qa[5][1]": {
-      "h": "f80ad0321f88",
-      "t": "**在 Chrome 中按「列印」會開啟對話框，但在 Agent-Native Desktop 中沒有任何反應。** 兩者使用的 GridCraft 版本相同。"
+      "h": "090e4cf81f93",
+      "t": "**列印功能依版本而異。**我們在 Agent-Native Desktop 中按下 Print 時，沒有任何反應。同一個網頁版則會在 Chrome 中開啟列印視窗。"
     },
     "rev:gridcraft:qa[5][2]": {
       "h": "4d78504ace44",
@@ -589,8 +609,8 @@
       "t": "Hacker News，2025"
     },
     "rev:gridcraft:note:excel-macros": {
-      "h": "39b48ddb8eeb",
-      "t": "GridCraft 無法執行 Excel 巨集。將我們的計算器儲存為 .xlsx 後，巨集就不見了。"
+      "h": "4f8f19abb559",
+      "t": "GridCraft 無法執行 Excel 巨集。它的命令列工具會保留我們編輯檔案中的巨集。"
     },
     "rev:gridcraft:note:importing-and-cleaning-data-on-repeat": {
       "h": "ca971824075a",
@@ -605,8 +625,8 @@
       "t": "我們在 GridCraft 的 Mac 應用程式中建立的樞紐分析表，總計和 Excel 相符。將儲存的副本用 Excel 開啟時，數字正確，但美元符號不見了。"
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
-      "h": "0a2432b049d0",
-      "t": "兩者都能製作一般圖表。GridCraft 沒有列出新增誤差線或設定座標軸端點的選項。"
+      "h": "e8791e00a7d4",
+      "t": "兩款應用程式都能製作一般圖表。GridCraft 的說明文件指出，無法新增誤差線或設定座標軸範圍。"
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
       "h": "ac3152377b00",
@@ -621,8 +641,8 @@
       "t": "兩款應用程式都能計算日常會用到的公式。在 GridCraft 的 Mac 應用程式和 Excel 中，XLOOKUP 找到的價格相同。"
     },
     "orig:excel:plans": {
-      "h": "20a08142575a",
-      "t": "Microsoft 365 Personal 每月 $9.99，或每年 $99.99。**Excel 網頁版免費。**資料查核於 2026 年 12 月。"
+      "h": "ccd46cd776d7",
+      "t": "Microsoft 365 Personal 每月 $9.99，或每年 $99.99。Excel 網頁版可免費使用。資料查核日期：2026 年 12 月。"
     },
     "orig:excel:guideLink": {
       "h": "66c77e2f27a5",
@@ -637,12 +657,12 @@
       "t": "在 Microsoft Excel 中開啟的 Microsoft Project Planner 範本"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft 和 LibreOffice Calc 都在不到三秒內完成活頁簿排序。**Excel 花了將近十秒。\n\n變更費率或篩選清單時，Calc 也最快完成。儲存活頁簿和重新整理樞紐分析表則是 Excel 最快。"
+      "h": "f17d1ffae2ff",
+      "t": "LibreOffice Calc 在重新計算、篩選和排序方面領先。Excel 儲存活頁簿和重新整理樞紐分析表的速度最快。在 Excel 中排序將近花了十秒，Calc 和 GridCraft for Mac 都不到三秒。"
     },
     "orig:excel:perf.scope": {
-      "h": "4f06e3783db3",
-      "t": "我們在同一台 M4 Max 上測量 Excel、LibreOffice Calc 和 GridCraft 的速度。"
+      "h": "b665c5e04e7b",
+      "t": "在一台 M4 Max 上，使用 Mac 應用程式測試重新計算、篩選、排序、重新整理樞紐分析表，以及儲存大型活頁簿，並據此評分。我們計時了 Excel、LibreOffice Calc 和 GridCraft 的 Mac 應用程式。Agent-Native 會安裝 GridCraft 網頁版。"
     },
     "orig:excel:perf.method": {
       "h": "55ea758c12af",
@@ -685,8 +705,8 @@
       "t": "你的 Excel 活頁簿看起來會一樣嗎？"
     },
     "orig:excel:st:project-planner.body": {
-      "h": "698fd15d8c7e",
-      "t": "**請檢查最依賴格式設定的活頁簿。**在 Microsoft 的 Project Planner 中，Calc 保留了進度條，但把有條紋的進度條填滿了。\n\nGenOffice Sheets 保留了數字，但所有進度條都不見了，期間選取器也變成黑色。使用其命令列工具儲存的大多數副本，在 Excel 中看起來都正常；因此，別急著認定格式已經消失，請先在 Excel 中重新開啟檔案。"
+      "h": "4791c0793b02",
+      "t": "**先試試版面設計最複雜的活頁簿。** 我們在 LibreOffice Calc 和 GenOffice Sheets 中開啟了 Microsoft 自家的 Project Planner 範本。Calc 保留了顯示各項任務進度的彩色長條，但把條紋長條填滿了，就像本頁的評測畫面所示。GenOffice Sheets 保留了數字，所有長條卻都不見了。選取期間的方框變成一片黑色。\n\n**畫面上看起來不對的檔案，底層資料可能仍然正常。** 我們用 GenOffice 的命令列工具編輯了 20 個活頁簿，大多數儲存後的副本在 Excel 中看起來都正常。先用 Excel 開啟副本，再決定格式是否真的不見了。"
     },
     "orig:excel:st:project-planner.img[0].alt": {
       "h": "bd913c8b50ae",
@@ -701,8 +721,8 @@
       "t": "你的圖表還會正確嗎？"
     },
     "orig:excel:st:sales-dashboard.body": {
-      "h": "1a0264b31cae",
-      "t": "**GenOffice Sheets 保留了儀表板中的長條圖、折線圖和圓餅圖。**總計數字後方的底色也保留了，但細小的趨勢線變成平線，無法看出各區域的進度。\n\n**較少見的圖表需要仔細檢查。**Pareto 圖在 Calc 和 GenOffice Sheets 中都呈現空白，漏斗圖在 Calc 中則變成斜的。\n\nGridCraft 表示，您無法新增誤差線，也無法設定座標軸的起點和終點。"
+      "h": "3cabdb29f36e",
+      "t": "**一般圖表在 GenOffice Sheets 中顯示正常。** 比較本頁 Excel 和 GenOffice 的評測畫面，就能看到銷售儀表板。它保留了長條圖、折線圖、圓餅圖，以及總計數字後方的底色。不過請看最後一欄。小型走勢圖是一條平線，因此看不出各地區全年有哪些變化。\n\n**較少見的圖表要仔細檢查。** Pareto 圖在 LibreOffice Calc 和 GenOffice Sheets 中都維持空白，漏斗圖在 Calc 中則變成傾斜的形狀。GridCraft 的說明文件指出，無法新增誤差線或設定座標軸的起點和終點。"
     },
     "orig:excel:st:sales-dashboard.credit[0]": {
       "h": "949b2bad4e06",
@@ -725,8 +745,8 @@
       "t": "還能建立樞紐分析表嗎？"
     },
     "orig:excel:st:pivottable-totals.body": {
-      "h": "7336d9f16cfa",
-      "t": "**在 Mac 上，GridCraft 的各區域和月份銷售總額與 Excel 相符。**圖片顯示的是透過 Get 安裝的網頁編輯器。\n\nExcel 會自動將日期分組。在 GridCraft 中，請將日期移至 Columns，然後選擇 Group by Months。\n\n**分享前請重新開啟副本。**我們的 Mac 樞紐分析表在 Excel 中保留了數字，但遺失了美元符號。\n\nCalc 在我們的速度測試中重新整理了樞紐分析表；我們尚未在 GenOffice Sheets 中測試過。Univer 的免費 Quick pivot 模組可建立一次性的摘要。"
+      "h": "82d1dc0ebc35",
+      "t": "**可以，而且 GridCraft 的 Mac 應用程式算出的總計精確到美元，和 Excel 相符。** 我們在兩款應用程式中，依地區和月份彙總了同一份銷售清單。Excel 自動將日期分組為月份。在 GridCraft 中，你需要把日期移到 Columns，再自行選擇 Group by Months。圖片顯示的是 GridCraft 網頁版 0.20.0，也是 Agent-Native 安裝的版本。\n\n**若要把副本交回 Excel 使用，請檢查一下。** 我們在 GridCraft 的 Mac 應用程式中儲存的樞紐分析表，用 Excel 開啟時數字正確，但美元符號不見了。LibreOffice Calc 也有樞紐分析表，而且在我們的速度測試中重新整理了一個。我們還沒在 GenOffice Sheets 中試過樞紐分析表。Univer Sheets 可透過免費模組製作一次性的彙總表。"
     },
     "orig:excel:st:pivottable-totals.img[0].alt": {
       "h": "0503b3f38118",
@@ -736,53 +756,29 @@
       "h": "645992b16433",
       "t": "GridCraft 網頁版中的同一個樞紐分析表，總計同樣為 $147,567"
     },
-    "rev:gridcraft:note:print-sheet": {
-      "h": "8e512f16b964",
-      "t": "Excel 可讓您選擇範圍、方向和縮放比例。在 Chrome 中，GridCraft 可以列印選取範圍、使用橫向版面，並將工作表縮放至一頁。Agent-Native Desktop 中按下 Print 沒有反應。"
+    "hl:gridcraft[0].text": {
+      "h": "783e323325be",
+      "t": "應用程式速度非常快，比 LibreOffice 好很多"
     },
-    "rev:gridcraft:note:csv": {
-      "h": "19677e747083",
-      "t": "兩者都能以可編輯的欄位開啟 CSV 檔案。GridCraft 會猜測分隔符號和文字編碼，請確認欄位和字元顯示正確。"
+    "hl:gridcraft[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
     },
-    "rev:gridcraft:note:tables": {
-      "h": "2d2f7b40f16c",
-      "t": "兩者都能新增總計列。在 GridCraft 中，直接在表格下方輸入文字並不會將新列納入表格。"
+    "hl:gridcraft[1].text": {
+      "h": "c603babde309",
+      "t": "Ubuntu 26.04。應用程式開啟後畫面一片黑，接著……就沒下文了。"
     },
-    "rev:gridcraft:note:split-column": {
-      "h": "17f0d7fe7d2a",
-      "t": "兩者都能一次將全名欄拆分成名字和姓氏。"
+    "hl:gridcraft[1].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
     },
-    "rev:gridcraft:note:format-cells": {
-      "h": "72685f06b238",
-      "t": "兩者都能設定數字、日期和貨幣格式，也能設定儲存格顏色和框線。"
+    "hl:gridcraft[2].text": {
+      "h": "ba6509e88d7f",
+      "t": "我確實注意到瀏覽較大型試算表時稍微有些延遲，尤其是在選取儲存格時。"
     },
-    "rev:gridcraft:note:freeze-panes": {
-      "h": "f287a3a38c06",
-      "t": "兩者都能在捲動時固定顯示標題列和第一欄。"
-    },
-    "rev:gridcraft:note:several-sheets": {
-      "h": "6849c5b8e55f",
-      "t": "兩款應用程式都能新增、移動和複製工作表。某個工作表中的公式也能讀取另一個工作表的值。"
-    },
-    "rev:gridcraft:note:conditional-formatting": {
-      "h": "5a15b99008e0",
-      "t": "兩者都能在儲存格數值超過您設定的上限時變更顏色。"
-    },
-    "rev:gridcraft:note:lookups": {
-      "h": "eb8eb4ed745f",
-      "t": "兩者都能在另一份清單中尋找完全相符的項目，例如某項產品的價格。"
-    },
-    "rev:gridcraft:note:conditional-totals": {
-      "h": "00a4839e43dd",
-      "t": "兩者都提供 SUMIFS、COUNTIFS 和 AVERAGEIFS，可用多個條件進行計算。"
-    },
-    "rev:gridcraft:note:dropdowns": {
-      "h": "114593abde35",
-      "t": "兩者都能限制輸入內容，只允許清單中的項目或指定數字範圍。"
-    },
-    "rev:gridcraft:note:named-ranges": {
-      "h": "a5c61d010d00",
-      "t": "兩款應用程式都能讓您為範圍命名，之後在公式中使用這個名稱。"
+    "hl:gridcraft[2].source": {
+      "h": "2c40a23d08c2",
+      "t": "MakeUseOf, 2026"
     }
   }
 }

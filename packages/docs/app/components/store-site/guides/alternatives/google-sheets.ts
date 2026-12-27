@@ -11,6 +11,9 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   slug: "google-sheets",
   credits: [
     {
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
+    },
+    {
       text: "Excel template: Microsoft",
     },
   ],
@@ -149,7 +152,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will Google formulas still update?",
-            a: "**Rewrite formulas that need to stay current.** QUERY kept the old result after a value changed, and GridCraft warns that IMPORTRANGE can do the same.\n\nCheck FILTER and SORT too: filtering on two conditions gave a wrong total, and sorting from high to low returned an error.",
+            a: "**Rewrite formulas that need to stay current.** GridCraft’s command-line tool kept the old QUERY result after a value changed. GridCraft warns that IMPORTRANGE can do the same.\n\nCheck FILTER and SORT too. Filtering on two conditions gave a wrong total, and sorting from high to low returned an error.",
             sources: [
               [
                 "GridCraft on files from Google Sheets",
@@ -199,7 +202,8 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
-          caption: "The version in Apps & Mods looks a little different.",
+          caption:
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },
@@ -338,8 +342,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "What survives a download?",
     table: {
-      takeaway:
-        "**Check the copy’s totals** before deleting the Google original.",
+      takeaway: "Check the copy's totals before deleting the Google original.",
       columns: ["Excel download", "Live sharing", "What to expect"],
       rows: [
         {
@@ -368,7 +371,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Neither file grade measures a Google Sheets download: GridCraft’s grade covers opening 10 published Excel workbooks (8 passed), and Calc’s covers 20 Excel workbooks (7 passed).",
+        "GridCraft’s command-line tool opened 8 of 10 published Excel workbooks correctly. We checked opening only. Get installs the web edition. In a separate test, 7 of 20 Excel workbooks looked right in Calc and back in Excel with our edit intact. Neither file grade measures a Google Sheets download.",
     },
     body: "**Move a personal sheet only after you’ve checked the totals.** An Excel download leaves sharing, version history and Apps Script macros with Google.\n\nOur file grades come from Excel workbooks, so they can’t tell you whether your Google Sheets formulas will survive.",
     evidence: {

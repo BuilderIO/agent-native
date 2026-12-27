@@ -202,12 +202,6 @@ export const audition: GuideData = {
           source: "Hacker News, 2025, before Audacity 4",
           href: "https://news.ycombinator.com/item?id=44500040",
         },
-        {
-          text: "I am extremely disappointed with Audacity 4.0 and have decided to stop using this version because its numerous problems make even basic audio editing unnecessarily difficult.",
-          emphasis: "decided to stop using this version",
-          source: "Audacity Forum, 2026",
-          href: "https://forum.audacityteam.org/t/audacity-4-0-is-unusable-for-serious-audio-editing-multiple-critical-usability-problems/154788/1",
-        },
       ],
     },
     {

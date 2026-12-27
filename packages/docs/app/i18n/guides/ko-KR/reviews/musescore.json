@@ -21,16 +21,16 @@
       "t": "Sibelius를 사용해 봤다면 MuseScore Studio는 어떻게 느껴질까요?"
     },
     "rev:musescore:body": {
-      "h": "82fa1cc4e2fa",
-      "t": "**건반 단축키는 다시 익숙해지는 데 시간이 좀 걸려요.** Sibelius에서처럼 4를 눌러 4분음을 입력하면 MuseScore Studio에서는 8분음이 입력됩니다.\n\n4분음은 5에 있어요. 불편하다면 키를 다시 지정할 수 있습니다."
+      "h": "4018f21b7064",
+      "t": "**키보드 단축키는 다시 익숙해지는 데 시간이 걸려요.**\n\n**Sibelius에서처럼 4를 누르면 4분음표가 입력될 거라고 생각하실 수 있지만, MuseScore Studio에서는 8분음표가 입력돼요.** 4분음표는 5에 지정돼 있어요.\n\n불편하다면 키를 다시 지정할 수 있어요."
     },
     "rev:musescore:result": {
-      "h": "09a729d7ce49",
-      "t": "**연주자마다 전체 악보와 연결된 파트가 별도 탭에 표시됩니다.** 인쇄하기 전에 해당 탭에서 확인하세요.\n\n전체 악보에서 페이지 넘김이 적절해 보여도 첼로 파트의 페이지 넘김이 적절하다는 뜻은 아닙니다."
+      "h": "4fc9b384a438",
+      "t": "각 연주자 파트는 전체 악보와 연결된 별도 탭에 표시돼요. 인쇄하기 전에 해당 탭에서 확인하세요.\n\n전체 악보에서 페이지 넘김이 괜찮아 보여도 첼로 파트의 페이지 넘김은 다를 수 있어요."
     },
     "rev:musescore:snag": {
-      "h": "289f3905353f",
-      "t": "**가져온 악보를 인쇄하기 전에 표현 기호를 확대해 확인하세요.** 단어나 셈여림 기호가 서로 겹칠 수 있는데, 페이지 전체를 보고 있으면 놓치기 쉽습니다."
+      "h": "32a02bb22a7d",
+      "t": "가져온 악보를 인쇄하기 전에 표현 기호를 확대해서 확인하세요. 텍스트와 셈여림표가 겹칠 수 있어 전체 페이지를 보는 동안에는 놓치기 쉽습니다."
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -49,8 +49,8 @@
       "t": "MuseScore Studio에서는 인쇄하거나 무료로 내보낼 수 있는 전체 악보와 연결된 파트를 오케스트라 편성까지 작성할 수 있습니다. Sibelius 악보를 옮기는 방법과 인쇄 전에 확인할 사항을 알아보세요."
     },
     "rev:musescore:v.intro": {
-      "h": "7246e88e8739",
-      "t": "MuseScore Studio에서는 곡을 입력하고, 들어 보고, 연주자마다 파트를 출력할 수 있습니다. Sibelius를 떠나기 전에 **기존 악보와 연주자들이 익숙하게 의지하는 페이지 넘김이 어떻게 될지** 알아보세요."
+      "h": "0aa5b2cf345e",
+      "t": "MuseScore Studio는 한 곡부터 전체 오케스트라 악보까지 만들 수 있는 무료 악보 작성 앱입니다. Sibelius를 떠나기 전에 **기존 악보와 연주자들이 의지하는 페이지 넘김이 어떻게 달라질지** 확인해 보세요."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -149,8 +149,8 @@
       "t": "직접 열 수 없음"
     },
     "rev:musescore:compat.table.row[0].c[1]": {
-      "h": "5af2f014dc82",
-      "t": "먼저 Sibelius Artist 또는 Ultimate에서 MusicXML을 내보내세요. 무료 버전인 Sibelius First에서는 내보낼 수 없습니다."
+      "h": "7438e7e23dbe",
+      "t": "먼저 Sibelius Artist 또는 Ultimate에서 MusicXML로 내보내세요. Avid에 따르면 무료 버전인 Sibelius First에서는 내보낼 수 없어요."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -189,8 +189,8 @@
       "t": "MuseScore Studio에서 잘못된 페이지 넘김을 수정할 수 있나요?"
     },
     "rev:musescore:story:page-turns.body": {
-      "h": "4ba7d59d4c8d",
-      "t": "**모드로 페이지 넘김 위치를 찾을 수는 있지만, 위치를 옮기는 건 직접 해야 합니다.** 전체 악보만 확인하지 말고 연주자별 파트에서 Check page turns를 실행하세요.\n\n표시된 페이지 넘김 위치로 이동해 더 긴 쉼표가 있는 곳으로 옮기세요. Sibelius Ultimate에서는 쉼표를 찾아 페이지 넘김 위치를 자동으로 지정할 수 있습니다."
+      "h": "8ae28f73ce70",
+      "t": "**모드로 찾을 수 있지만 페이지 나누기는 직접 옮겨야 해요.** 전체 악보만 확인하지 말고 각 연주자의 개별 파트에서 Check page turns를 실행하세요.\n\n표시된 페이지 넘김 위치로 이동한 다음, 더 긴 쉼표가 있는 곳으로 페이지 나누기를 옮기세요. Avid에 따르면 Sibelius Ultimate는 쉼표를 찾아 페이지 나누기를 자동으로 배치할 수 있어요."
     },
     "rev:musescore:story:page-turns.img[0].alt": {
       "h": "467a86addeb2",
@@ -289,8 +289,8 @@
       "t": "Hacker News, 2022년 2월 26일"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**유료 프로그램 대신 사용하기에 충분할 수 있습니다.** 한 사용자는 상용 프로그램을 써 본 뒤 MuseScore로 돌아왔습니다."
+      "h": "d11d161fd04f",
+      "t": "**입력하는 음을 바로 들어볼 수 있습니다.** 한 음악가는 즉시 재생되는 점과 음표가 악보에 빠르게 표시되는 점을 좋게 평가했습니다."
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,30 +303,6 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
-    },
-    "rev:musescore:note:midi-entry": {
-      "h": "a1a7637082d4",
-      "t": "MuseScore Studio에서는 음을 하나씩 입력하거나 연주하면서 입력할 수 있습니다. Sibelius에서는 연주하며 입력하는 기능을 Flexi-time이라고 합니다."
-    },
-    "rev:musescore:note:chords-and-lyrics": {
-      "h": "e27795c8882d",
-      "t": "두 프로그램 모두 선택한 음표에 코드 기호와 가사를 붙이며, 해당 음표에 그대로 유지됩니다."
-    },
-    "rev:musescore:note:playing-marks": {
-      "h": "83af127cb28e",
-      "t": "두 프로그램 모두 음표에 셈여림표, 이음줄, 아티큘레이션을 추가할 수 있습니다. Sibelius에서는 음표를 선택하고 텍스트 스타일, 단축키 또는 키패드를 사용할 수 있습니다."
-    },
-    "rev:musescore:note:breaks": {
-      "h": "8517959e7d09",
-      "t": "쉼표 뒤에 페이지 나누기를 넣어 어려운 부분에서 페이지를 넘기지 않도록 하세요."
-    },
-    "rev:musescore:note:repeats": {
-      "h": "3bbb0c5b3e6d",
-      "t": "두 프로그램 모두 반복 마디선, 1·2번 끝맺음, 리허설 마크를 추가할 수 있습니다."
-    },
-    "rev:musescore:note:transpose": {
-      "h": "3f958178e677",
-      "t": "Sibelius에서는 선택 영역이나 악보 전체를 조성 또는 음정 기준으로 이조할 수 있습니다. MuseScore Studio에서는 선택 영역을 이조할 수 있으며, 선택한 부분이 없으면 악보 전체를 이조합니다."
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

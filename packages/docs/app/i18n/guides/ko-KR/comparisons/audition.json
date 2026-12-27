@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "000728fb6c0a",
-      "t": "**잡음이 있는 녹음을 살리면서 Audition을 취소할 수 있을까요?** Audacity와 SoundCraft는 무료지만, 기존 세션과 플러그인, 일괄 작업을 모두 옮겨야 합니다."
+      "h": "e2c059188718",
+      "t": "**Audacity와 SoundCraft를 함께 사용하면 Adobe Audition의 많은 기능을 무료로 대체할 수 있습니다.** 다만 어느 쪽도 Audition의 두 가지 작업을 혼자서 모두 해내지는 못합니다. Audacity로 목소리를 다듬고 SoundCraft로 음악과 트랙을 믹싱할 수 있습니다. Audition에서 프로젝트를 옮기려면 트랙마다 별도의 WAV 파일로 내보내세요."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -45,16 +45,16 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:orig.rev.intro": {
-      "h": "798a617c0cd3",
-      "t": "**Audition은 스펙트럼 복구와 전체 멀티트랙 믹서를 한 앱에서 제공합니다.** 도구를 바꾸지 않고도 나쁜 소리를 고치고 에피소드의 균형을 맞출 수 있습니다."
+      "h": "f30c091c16a3",
+      "t": "Audition은 스펙트럼 복구와 전체 멀티트랙 믹서를 한 앱에 담아, 도구를 바꾸지 않고도 거슬리는 소리를 고치고 에피소드의 음량을 조절할 수 있습니다."
     },
     "alt:audition:orig.rev.good[0]": {
       "h": "d3d08cbb1ba1",
       "t": "**세밀한 복구 도구를 믹서 바로 옆에서 쓸 수 있습니다.** 스펙트럼 보기에서 단어 전체를 자르지 않고 음성 아래의 삐 소리 하나만 사각형으로 선택한 다음 바로 멀티트랙 보기로 전환할 수 있습니다."
     },
     "alt:audition:orig.rev.good[1]": {
-      "h": "9a387f052894",
-      "t": "**반복적인 정리 작업은 일괄 처리할 수 있습니다.** Adobe의 일괄 도구는 녹음 파일이 들어 있는 폴더 전체에 같은 편집을 적용할 수 있는데, Audacity 4에는 이 기능이 없습니다."
+      "h": "df08fd9132db",
+      "t": "**반복적인 정리 작업은 일괄 처리할 수 있습니다.** Adobe의 일괄 처리 도구를 사용하면 폴더 안의 녹음 파일 전체에 같은 편집을 적용할 수 있습니다. Audacity 4.0에는 이 기능이 없습니다."
     },
     "alt:audition:orig.rev.bad[0]": {
       "h": "a306df71cc7f",
@@ -113,8 +113,8 @@
       "t": "Audition에서처럼 Audacity의 스펙트로그램에서도 음성과 삐 소리를 따로 선택할 수 있습니다. **Audacity 4에서는 여러 클립을 선택해 함께 옮기고, 자르고, 늘릴 수 있어** 프로그램 전체를 편집할 때 유용합니다."
     },
     "alt:audition:app:audacity.bad": {
-      "h": "9de3abb367e4",
-      "t": "**Audacity를 새로 디자인하면서 일부 도구가 빠졌습니다.** Audacity 4에는 일괄 매크로, 믹서 패널, MIDI 트랙이 없으므로 업그레이드 전에 매주 폴더를 처리하는 작업 흐름을 확인하세요. Agent-Native 버전에는 외부 플러그인도 없습니다."
+      "h": "fcd881f674ab",
+      "t": "**Audacity의 대대적인 재설계로 일부 기능이 빠졌습니다.** 버전 4.0에는 일괄 처리 매크로, 믹서 패널, MIDI 트랙이 없습니다. 매주 폴더의 파일을 처리한다면 업그레이드 전에 작업 방식을 확인하세요. Agent-Native 버전에서는 외부 플러그인도 사용할 수 없습니다."
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -133,24 +133,24 @@
       "t": "Audacity에서 짧고 가상의 음을 만든 트랙입니다. 확대된 파형을 따라 재생 헤드가 움직이고 레벨 미터가 올라갑니다. 재생이 멈춘 뒤 처음으로 돌아갑니다."
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "ddba946d58f5",
-      "t": "**Audacity는 음성을 녹음하고 다듬는 데 쓸 수 있는 무료 앱입니다.** 믹서 창이 없으므로 트랙이 많은 프로그램은 Audition이나 SoundCraft에서 더 편하게 작업할 수 있습니다."
+      "h": "4ea81fad4282",
+      "t": "Audacity는 음성을 녹음하고 다듬기 좋은 무료 앱입니다. 믹서 창이 없으므로 트랙이 많은 프로그램은 Audition이나 SoundCraft에서 편집하기가 더 쉽습니다."
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
       "t": "**일상적인 음성 편집을 간편하게 할 수 있습니다.** REAPER 사용자 한 명은 번거로움 없이 음성 클립을 녹음할 수 있어 Audacity를 계속 사용합니다. 음량 선을 조절해 말소리 아래로 음악을 낮출 수도 있습니다."
     },
     "alt:audition:app:audacity.rev.good[1]": {
-      "h": "0bca5ed9f887",
-      "t": "**일정하게 나는 잡음은 무료로 줄일 수 있습니다.** Audacity에서는 배경 잡음만 있는 구간을 샘플링해 녹음의 나머지 부분을 정리하는 방법을 안내합니다."
+      "h": "67ac6e2f8c08",
+      "t": "**일정하게 깔리는 잡음을 무료로 줄일 수 있습니다.** 설명서에서 배경 잡음 구간을 샘플링한 뒤 녹음의 나머지 부분을 정리하는 방법을 안내합니다."
     },
     "alt:audition:app:audacity.rev.good[2]": {
       "h": "0567e1b32143",
       "t": "**여러 플랫폼 간에 작업을 원활하게 이어 갈 수 있습니다.** 한 오랜 사용자는 Mac, Windows, Linux에서 모두 사용합니다."
     },
     "alt:audition:app:audacity.rev.bad[0]": {
-      "h": "80dbacaa2c26",
-      "t": "**Audacity 4에는 버전 3의 도구 일부가 없습니다.** Audacity 4에는 일괄 매크로, 믹서 패널, MIDI 트랙이 없고, 한 교사는 테이프 방식의 속도 조절 기능을 찾지 못했습니다. 이런 기능을 작업 흐름에 사용한다면 버전 3을 유지하세요."
+      "h": "08a60aa69bf8",
+      "t": "**버전 4.0에는 버전 3의 일부 도구가 없습니다.** 4.0에는 일괄 처리 매크로, 믹서 패널, MIDI 트랙이 없습니다. 한 교사는 테이프 방식의 속도 변경 기능도 찾지 못했습니다. 기존 작업 방식에 따라 당분간 버전 3이 필요할 수 있습니다."
     },
     "alt:audition:app:audacity.rev.bad[1]": {
       "h": "79aa2c8b8823",
@@ -205,8 +205,8 @@
       "t": "SoundCraft의 각 트랙에는 효과를 연결할 수 있으며 컴프레서, 리미터, 디에서, 리버브가 포함되어 있습니다. 내보내기할 때마다 프로그램의 최종 음량을 알려 주고, **소프트웨어 악기도 내레이션과 함께 연주할 수 있습니다.**"
     },
     "alt:audition:app:soundcraft.bad": {
-      "h": "d3eb2849f26b",
-      "t": "**먼저 다른 곳에서 녹음하세요.** Get으로 설치하는 버전은 마이크를 사용할 수 없고, SoundCraft에는 일정한 쉿소리의 특성을 학습해 제거하는 기능이 없습니다. 믹스 내보내기를 하면 모노 녹음도 더 조용한 스테레오 파일로 바뀌었습니다."
+      "h": "4156b16c42cc",
+      "t": "**먼저 다른 앱에서 녹음하세요.** Get으로 설치되는 버전은 마이크를 사용할 수 없으며, SoundCraft에는 일정하게 깔리는 잡음을 학습해 제거하는 기능이 없습니다. 믹스를 내보내면 모노 녹음이 더 조용한 스테레오 파일로 바뀌기도 했습니다."
     },
     "alt:audition:app:soundcraft.slides[0].alt": {
       "h": "8880404a6b22",
@@ -245,24 +245,24 @@
       "t": "SoundCraft에서 직접 만든 6초짜리 톤 녹음 전체가 보이도록 확대해 보세요."
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "a9694af72133",
-      "t": "**SoundCraft는 프로그램과 노래를 위한 무료 멀티트랙 믹서입니다.** 녹음이 이미 깔끔할 때 사용하세요. 녹음과 정리는 다른 곳에서 하고 원본을 보관하세요. 제작사에서 아직 프리알파 버전이라고 안내하고 있습니다."
+      "h": "760f6862b40f",
+      "t": "SoundCraft는 이미 깨끗하게 녹음된 공연과 노래를 위한 무료 멀티트랙 믹서입니다. 녹음과 정리는 다른 곳에서 하고 원본은 보관하세요. 개발자들도 아직 프리알파 버전이라고 안내하고 있습니다."
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
       "t": "**전체 믹스와 개별 스템의 품질이 잘 유지됩니다.** 맥시마이저를 사용해 음성과 음악이 섞인 믹스의 음량을 원하는 수준까지 높였습니다. 음성과 음악을 따로 저장한 파일도 작업 전 믹스와 일치했습니다."
     },
     "alt:audition:app:soundcraft.rev.good[1]": {
-      "h": "60980d2ef8de",
-      "t": "**믹서로 전체 프로그램을 작업할 수 있습니다.** 각 트랙에 효과 체인을 적용할 수 있고, SoundCraft는 공유 리버브 센드와 그룹 페이더를 제공합니다."
+      "h": "f3bd155a0601",
+      "t": "**전체 공연에 필요한 믹서 기능을 문서에서 설명합니다.** 트랙 이펙트 체인, 공유 리버브 센드, 그룹 페이더에 관한 설명이 있습니다."
     },
     "alt:audition:app:soundcraft.rev.good[2]": {
       "h": "67d194b6693a",
       "t": "**AI 에이전트로 조작할 수 있습니다.** 한 오디오 엔지니어는 실제 작업에서 MCP 연결이 매끄럽게 작동했다고 전했습니다."
     },
     "alt:audition:app:soundcraft.rev.bad[0]": {
-      "h": "8ada905bdf19",
-      "t": "**먼저 다른 곳에서 녹음하세요.** Get으로 설치하는 버전은 마이크를 사용할 수 없습니다. SoundCraft 공식 사이트에서 받은 데스크톱 버전은 사용할 수 있습니다."
+      "h": "7f13cb1591ad",
+      "t": "**먼저 다른 곳에서 녹음하세요.** Get으로 설치되는 버전은 마이크를 사용할 수 없습니다. SoundCraft 공식 사이트의 데스크톱 버전은 녹음할 수 있습니다."
     },
     "alt:audition:app:soundcraft.rev.bad[1]": {
       "h": "90826c92524f",
@@ -285,12 +285,12 @@
       "t": "GitHub, 2026, AI 에이전트와 함께 사용한 경험"
     },
     "alt:audition:app:soundcraft.rev.q[1].text": {
-      "h": "b55feda43c1b",
-      "t": "Reaper와 약간 비슷해 보이지만, Soundcraft는 사용성과 일관성 면에서 Reaper에 한참 못 미칩니다"
+      "h": "0dbe5ec83937",
+      "t": "저에게는 직관적인 부분이 하나도 없습니다."
     },
     "alt:audition:app:soundcraft.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "013c2e196c1a",
+      "t": "GitHub, 2026, Audacity 사용자 의견"
     },
     "alt:audition:app:soundcraft.rev.q[2].text": {
       "h": "bab96c3d0f25",
@@ -337,8 +337,8 @@
       "t": "Audition에서 내보내기"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "2d3ca1c11cec",
-      "t": "트랙별로 WAV를 내보내고 **레퍼런스 믹스와 타이밍을 확인하세요**."
+      "h": "45d906db0c51",
+      "t": "각 트랙을 WAV로 내보낸 다음 기준 믹스와 타이밍을 확인하세요."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -365,8 +365,8 @@
       "t": "테스트하지 않음"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "9eb68e4a61e5",
-      "t": "짧은 모노 녹음 20개 모두에서 편집 내용이 그대로 유지됐습니다. Audacity는 **편집한 부분 바깥에 아주 희미한 잡음도 추가했지만**, Audition의 일반 화면에서는 보이지 않을 정도로 작았습니다."
+      "h": "4203294a6b46",
+      "t": "짧은 모노 녹음 20개 모두 편집 내용이 그대로 유지됐습니다. Audacity는 편집한 부분 바깥에 아주 희미한 노이즈도 더했지만, Audition의 일반 보기에서는 확인하기 어려울 정도였습니다."
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -377,88 +377,16 @@
       "t": "테스트하지 않음"
     },
     "alt:audition:compat.table.row[1].c[2]": {
-      "h": "5e029720ee8a",
-      "t": "20개의 짧은 모노 녹음 모두 편집 내용이 그대로 유지됐습니다. SoundCraft는 16비트 녹음을 24비트 파일로 저장하므로 사본의 용량이 더 큽니다. 긴 녹음은 길이를 확인하세요. 샘플레이트가 맞지 않으면 거의 두 시간짜리 녹음의 **마지막 22분이 가져오기 중 사라졌습니다**."
+      "h": "25e8a9d0ec5d",
+      "t": "짧은 모노 녹음 20개 모두 편집 내용이 그대로 유지됐습니다. SoundCraft는 16비트 녹음을 24비트 파일로 저장하므로 파일 크기가 커집니다. 샘플 레이트가 맞지 않으면 거의 2시간짜리 녹음의 마지막 22분이 가져오기 과정에서 사라질 수 있으니 긴 녹음의 길이를 확인하세요."
     },
     "alt:audition:cred[0].text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "orig:audition:plans": {
-      "h": "9153fc28e867",
-      "t": "Audition은 Adobe 구독에 포함되어 있으며, 단독으로 또는 다른 Adobe 앱과 함께 이용할 수 있습니다. 영구 라이선스는 구매할 수 없습니다. 현재 가격은 Adobe의 요금제 페이지에서 확인하세요."
-    },
-    "orig:audition:guideLink": {
-      "h": "6fdfaea49b33",
-      "t": "Audition의 모든 대안 보기"
-    },
-    "orig:audition:slides[0].alt": {
-      "h": "f395cf94894f",
-      "t": "Audition의 멀티트랙 보기에서 내레이션 클립이 한 트랙에, 음악이 다른 세 트랙에 있는 내레이션 에피소드"
-    },
-    "orig:audition:slides[0].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "orig:audition:slides[1].alt": {
-      "h": "a2ab6a725072",
-      "t": "Audition에서 음성 녹음의 스펙트럼 보기를 열고 밝은 막대 두 개 중 하나를 선택한 화면"
-    },
-    "orig:audition:slides[2].alt": {
-      "h": "1a4209a4241d",
-      "t": "에피소드를 재생하는 Audition 믹서 화면. 내레이터의 미터는 높고 음악의 미터는 낮습니다"
-    },
-    "orig:audition:slides[2].credit.text": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**긴 녹음을 내보낼 때 Audition과 Audacity에서는 기다리는 시간이 더 짧습니다.** 30분짜리 녹음의 피크를 낮추고 저장하는 데 두 앱에서는 약 7초, SoundCraft에서는 약 49초가 걸렸습니다. 내보내기를 다시 할 때마다 체감할 만큼 차이가 납니다.\n\n긴 녹음을 열고 짧은 트랙 12개를 믹싱하는 데는 세 앱 모두 몇 초가 걸렸으므로, 이 작업으로 앱의 우열을 가릴 수는 없습니다. 시간을 잰 작업은 이 두 가지뿐입니다."
-    },
-    "orig:audition:perf.scope": {
-      "h": "171f83ad8584",
-      "t": "30분짜리 녹음 1개와 짧은 트랙 12개로 작업 3가지를 각각 5회 진행한 중앙값 · 2026년 12월 25~26일"
-    },
-    "orig:audition:perf.method": {
-      "h": "5d050d6866f1",
-      "t": "같은 모델의 Mac mini 세 대(M4, 메모리 16 GB, macOS 26.6.2)에서 앱을 측정했습니다. Adobe Audition 27.0.1, Audacity 4.0.2, Chrome의 SoundCraft 0.21.0을 각각 한 대씩 사용했습니다. 각 앱에서 작업을 5회씩 진행하고 중앙값을 사용했습니다. 주요 수치는 세 앱 모두에서 타이머 자체의 종료 시점을 기준으로 합니다. 화면 변화가 멈추거나 파일 저장이 끝난 시점에 측정을 멈췄습니다. 각 앱은 작업별로 0.1초를 감점 없이 받으며, 앱 하나 이상에서 1초 이상 걸린 작업만 점수에 반영합니다. 앱별 대기 시간을 합산합니다. 열기 작업은 File 메뉴를 처음 클릭한 순간부터 전체 파형이 표시될 때까지 측정하며 클릭은 두 번입니다. 제한 작업은 녹음 전체를 선택한 뒤 리미터와 내보내기 창을 거쳐 새 WAV 파일이 완전히 저장될 때까지 측정합니다. 믹싱 작업은 File 메뉴를 처음 클릭한 순간부터 새 파일이 완전히 저장될 때까지 측정합니다. 트랙 가져오기와 정렬, 텍스트 입력과 포인터 이동 시간은 측정에 포함하지 않습니다. 녹음은 길이 30분, 용량 518 MB, 48 kHz, 24비트의 스테레오 WAV 파일 하나입니다. 믹스에는 각각 35 MB인 스테레오 WAV 파일 12개를 사용합니다."
-    },
-    "orig:audition:perf.limits": {
-      "h": "721341ea8c79",
-      "t": "제한 작업에서 Audition과 Audacity의 차이는 0.03초(6.93초 대 6.95초)뿐이므로 어느 앱이 더 빠르다고 말하지 않습니다. 기기 한 대가 5% 더 빠르거나 느렸다면 Audacity 점수는 87.2(B)에서 95.9(A) 사이로 달라집니다. Audition은 A(92.1~100), SoundCraft는 D(39.2~47.4)를 유지합니다. 세 앱 모두 리미터는 미리 −6 dB로 설정했습니다. SoundCraft는 빈 세션에 녹음을 가져왔고, Audition과 Audacity는 녹음을 바로 열었습니다. SoundCraft는 제한 작업과 믹싱 작업 점수에 0.11초를 더합니다. 진행 표시가 저장 창보다 약간 먼저 사라지며, 타이머는 그 표시를 기준으로 작동합니다. 표에는 측정한 시간을 표시합니다. SoundCraft의 D 등급은 대부분 제한 작업에서 비롯됩니다. 이 작업을 빼면 75.5점으로 B를 받습니다."
-    },
-    "orig:audition:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "측정 방법과 모든 실행 기록"
-    },
-    "orig:audition:st:soundcraft-music-under-voice.heading": {
-      "h": "af2f04872760",
-      "t": "음악 소리를 내레이션보다 작게 유지하려면 어떻게 하나요?"
-    },
-    "orig:audition:st:soundcraft-music-under-voice.body": {
-      "h": "fcaee2a2cf0f",
-      "t": "흰색 선은 내레이션이 나오는 동안 음악 소리가 작아지는 구간을 보여 줍니다. **SoundCraft에서 점을 움직여 페이드를 조절하세요.**"
-    },
-    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
-      "h": "2cbea8efae76",
-      "t": "SoundCraft에서 두 음악 트랙의 볼륨 선이 내레이터 음성 아래로 낮아지는 모습"
-    },
-    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
     "cmp:audition:takeaway": {
-      "h": "3f858606c675",
-      "t": "**음성을 녹음하고 다듬는다면 Audacity를 선택하세요**: 팟캐스트, 내레이션, 강의, 인터뷰에 적합합니다. 이런 작업은 대부분 Audition 없이도 충분히 할 수 있습니다.\n\n**녹음이 이미 깔끔하고 음악과 제대로 믹싱하고 싶다면 SoundCraft를 선택하세요.**\n\n**까다로운 녹음을 복원하는 일을 하거나**, 특정 플러그인에 의존하거나, Adobe 앱을 사용하는 팀과 프로젝트를 주고받는다면 Audition을 계속 사용하세요. 두 무료 앱 중 어느 것도 Audition의 두 가지 작업을 혼자서 모두 해내지는 못합니다.\n\nAudition에서 프로젝트를 옮기려면 트랙마다 별도의 WAV 파일로 내보내세요."
+      "h": "fd647af98835",
+      "t": "**음성을 녹음하고 정리한다면 Audacity를 선택하세요**. 팟캐스트, 내레이션, 강의, 인터뷰 작업에 적합합니다. 이런 작업 대부분은 Audition 없이도 할 수 있습니다.\n\n녹음이 이미 깨끗하고 음악과 제대로 믹스하고 싶다면 SoundCraft를 선택하세요.\n\n까다로운 녹음을 복구하는 일을 하거나 특정 플러그인에 의존하거나 Adobe 앱을 사용하는 팀과 프로젝트를 주고받는다면 Audition을 계속 사용하세요."
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",
@@ -593,8 +521,8 @@
       "t": "Audacity로 목소리를 해치지 않고 팬 소음을 없앨 수 있나요?"
     },
     "cmp:audition:qa[1][1]": {
-      "h": "0540990fa44c",
-      "t": "**일정하게 나는 팬 소음은 가장 쉽게 처리할 수 있습니다.** Audacity에서는 팬 소리만 있는 구간에서 잡음 프로필을 가져오는 방법을 안내합니다.\n\n필터가 제거할 소리를 들어 보세요. 말소리가 들리면 강도를 낮추세요."
+      "h": "0ea4cc01247d",
+      "t": "**일정하게 나는 팬 소음은 제거하기 가장 좋습니다.** Audacity 가이드에서는 팬 소리만 들리는 구간에서 노이즈 프로필을 만들도록 안내합니다.\n\n필터가 제거할 소리를 들어 보세요. 말소리까지 들린다면 강도를 낮추세요."
     },
     "cmp:audition:qa[1][2]": {
       "h": "4b6629ba6249",
@@ -605,8 +533,8 @@
       "t": "VST 플러그인을 사용할 수 있나요?"
     },
     "cmp:audition:qa[2][1]": {
-      "h": "54cc81712370",
-      "t": "**공식 사이트에서 받은 Audacity는 VST3를 지원합니다.** Agent-Native 버전의 Audacity에는 외부 플러그인이 포함되어 있지 않습니다.\n\nSoundCraft 데스크톱 앱도 VST3를 실행할 수 있을 것 같습니다. SoundCraft 두 버전 모두에서 플러그인을 테스트해 보지는 않았습니다."
+      "h": "d784667c6628",
+      "t": "**공식 사이트에서 받은 Audacity는 VST3를 지원합니다.** Agent-Native 버전의 Audacity에는 외부 플러그인이 포함되지 않습니다.\n\nSoundCraft는 데스크톱 앱에서 VST3를 지원한다고 안내합니다. Get으로 설치되는 버전에서는 플러그인을 시험해 보지 않았습니다."
     },
     "cmp:audition:qa[2][2]": {
       "h": "08f4c670bc1d",
@@ -643,10 +571,6 @@
     "gr:alternatives/audition:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "공개 기록 없음"
-    },
-    "cmp:audition:gridIntro": {
-      "h": "e1ece926be71",
-      "t": "**무료 편집기 어느 쪽도 Audition의 두 가지 역할을 혼자서 모두 대신할 수는 없습니다.** Audacity는 녹음, 스펙트럼 선택, 일정한 잡음 제거를 지원하고, SoundCraft는 센드, 버스, 기본 제공 디에서가 있는 더 완성도 높은 믹싱 콘솔을 제공합니다.\n\n폴더 전체에 적용하는 일괄 매크로나 다른 스튜디오로 보내는 OMF 작업이 필요하다면, 여기 소개된 앱 중 두 기능을 모두 제공하는 것은 Audition뿐입니다."
     }
   }
 }

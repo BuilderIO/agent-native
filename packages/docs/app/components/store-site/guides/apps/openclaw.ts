@@ -5,16 +5,16 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  title: "OpenClaw review 2027: A free Manus alternative",
+  title: "OpenClaw review: Should you run your own assistant in 2027?",
   description:
     "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",
   edition: "Documentation reviewed December 2026",
-  choice: "A free Manus alternative you run yourself",
+  choice: "A free assistant you run yourself",
   reason:
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. The Agent-Native edition turns both features off.",
   verdict: {
     intro:
-      "If you want an assistant to have a report waiting every morning, think about **what happens while your laptop is asleep**. Running OpenClaw yourself also puts you in charge of model bills, permissions and which edition includes schedules.",
+      "OpenClaw is a free assistant that runs on your own computer, with a model you choose. If you want a report waiting every morning, think about **what happens while your laptop is asleep**.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",
@@ -42,11 +42,10 @@ export const openclaw: AppGuide = {
       height: 980,
     },
   ],
-  hideOriginalGallery: true,
   headline: "What does the finished work look like?",
   body: "**OpenClaw can keep the result beside the conversation.** In its invoice example, you can check the customer list and chart against what you asked for.",
   result:
-    "Manus also keeps finished files alongside the task, and gives you an editor to change slides and websites yourself.",
+    "Manus shows a finished video alongside the files it made. For slides and websites, it also gives you an editor to make changes yourself.",
   snag: "We couldn’t find a similar editor in OpenClaw’s documentation. If you often make the final changes by hand, Manus is the better fit.",
   comparison: "Features: can OpenClaw replace Manus?",
   tradeoff:
@@ -91,7 +90,7 @@ export const openclaw: AppGuide = {
   takeaway:
     "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
-    "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
+    "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog.",
   activity:
     "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
   method: [

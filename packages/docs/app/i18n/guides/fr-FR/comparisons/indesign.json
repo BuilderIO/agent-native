@@ -233,8 +233,8 @@
       "t": "DesignCraft 0.22.0 montrant une mise en page de notes de terrain en deux colonnes avec le panneau Paragraph Styles ouvert à côté de la page"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "7fb1b2c82f2d",
-      "t": "Si vous avez l’habitude d’InDesign, vous reconnaîtrez les blocs de texte et les styles de paragraphe. Dans la version disponible ici, nous avons essayé IDML, mais nous n’avons pas ouvert de fichier .indd."
+      "h": "b13bb5510caf",
+      "t": "Si vous connaissez InDesign, vous reconnaîtrez les blocs de texte et les styles de paragraphe. Get installe l’application web, dans laquelle nous avons essayé IDML, mais pas les fichiers .indd."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "Quand j'insère des images et du texte, l'application commence à se bloquer et déplacer des boîtes est littéralement impossible."
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (pas compté)"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "sur mon portable, j'utilise Debian 13, et j'utilise toujours FontBase comme gestionnaire de polices. Je ne vois aucune police installée dans Craft Design, mais je les vois dans Vector et Photo."
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (pas compté)"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "Seulement son propre format .sla"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "c076e9cc18f1",
-      "t": "Sur 20 mises en page IDML, **19 ont nécessité des réparations ou se sont ouvertes vides**. Quinze utilisaient les mauvaises polices alors qu’elles étaient installées, quatre ont rendu les formes rouges et une s’est ouverte vide."
+      "h": "7cbf25292700",
+      "t": "Sur 20 mises en page IDML, 15 utilisaient des polices incorrectes alors qu’elles étaient installées, quatre ont affiché des formes rouges et une s’est ouverte vide. Au total, 19 ont nécessité des corrections ou étaient vides."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

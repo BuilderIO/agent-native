@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "daa525b6adaa",
-      "t": "哪些免费的 OmniGraffle 替代应用支持您**手动放置每一条线**？哪些可以帮您自动布局网络？"
+      "h": "e0bc194462e5",
+      "t": "**需要精确定位和分层绘图时，请保留 OmniGraffle。** Excalidraw 适合协作绘制草图，而 Graphviz Online 可根据连接关系的文本列表自动排布网络图。"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
       "t": "Excalidraw 允许访客无需账号即可绘图，但无法打开 OmniGraffle 文件。Graphviz Online 使用 DOT 文本；我们没有在 OmniGraffle 中找到 DOT 导出功能。"
     },
     "alt:omnigraffle:orig.intro": {
-      "h": "c8408187efcf",
-      "t": "OmniGraffle 适合**需要精确定位的图表和平面图**。它仅支持 Apple 设备。"
+      "h": "873d4e65b098",
+      "t": "OmniGraffle 是一款适用于 Mac、iPhone 和 iPad 的精确绘图应用，可用于制作图表、线框图和规划图。"
     },
     "alt:omnigraffle:orig.slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -25,12 +25,12 @@
       "t": "OmniGraffle 的侧边栏，显示单位、比例、网格和自动布局设置，旁边是一个标志"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "231a1acda812",
-      "t": "对于重视**精准度、规模和精致度**的 Mac 用户，OmniGraffle 是合适的选择。"
+      "h": "c74c00d05186",
+      "t": "对于重视精度、比例和精致效果的 Mac 用户来说，OmniGraffle 是合适的选择。不过，这里的功能信息来自 Omni 的网页和用户反馈；我们对 DOT 导入功能做了单独检查。"
     },
     "alt:omnigraffle:orig.rev.good[0]": {
-      "h": "3122959cba0b",
-      "t": "**内置按比例绘图和图层功能。**Omni 表示，你可以设置真实世界的绘图比例，并在画布上将标签放在单独的图层中。"
+      "h": "b79fe07790ec",
+      "t": "**内置比例绘图和图层功能。** Omni 的文档介绍了如何设置真实比例，并在画布上将标签放到单独的图层中。"
     },
     "alt:omnigraffle:orig.rev.good[1]": {
       "h": "834cd42f57b8",
@@ -105,8 +105,8 @@
       "t": "OmniGraffle 能在我的旧款 Mac 上运行吗？"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "93623f87199a",
-      "t": "你需要在 Mac 上使用 macOS 14 或更新版本，或在 iPhone、iPad 上使用 16 或更新版本。付费前可以试用 14 天。"
+      "h": "1bcacf74ed12",
+      "t": "这取决于你的 macOS 版本。你需要 macOS 14 或更新版本。iPhone 或 iPad 需要 16 或更新版本。付款前可以试用 14 天。"
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -133,8 +133,8 @@
       "t": "Omni 的退款政策"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "d24b6ffe02d2",
-      "t": "Excalidraw 是一款免费白板，可与同事一起绘图。他们可以**在浏览器中加入，无需创建账号**。"
+      "h": "24ce551b48f8",
+      "t": "Excalidraw 是一款免费的在线白板，适合与同事一起绘制草图。他们无需创建账号，即可通过浏览器加入。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -181,12 +181,12 @@
       "t": "Hacker News，2024"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
-      "h": "17507e468d6e",
-      "t": "我经常在不同的数字白板之间切换，也常发现 Excalidraw 是我随手就能用的选择。"
+      "h": "ff4f76df0892",
+      "t": "对我来说，它真的几乎完美。"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
-      "h": "cd83a769da65",
-      "t": "TidBITS Talk，2025 年"
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
       "h": "9e1a29021a2f",
@@ -209,8 +209,8 @@
       "t": "我可以在 Excalidraw 中保存自己的图形以便重复使用吗？"
     },
     "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
-      "h": "90df5ed194e0",
-      "t": "可以。Excalidraw 表示，你可以将一组形状保存到素材库，在另一张图中重复使用；免费方案下，这些内容会保存在浏览器中。"
+      "h": "f6bccf431881",
+      "t": "可以。Excalidraw 的文档介绍了如何将一组图形保存到个人图形库，并在其他绘图中重复使用。免费编辑器会将图形库存储在浏览器中。"
     },
     "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
       "h": "6ee2e474d15e",
@@ -249,8 +249,8 @@
       "t": "Excalidraw 的套餐"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "9496652514fc",
-      "t": "Graphviz Online **可以根据连接列表免费生成网络图**。它适合用文本描述的图表，尤其适合已经有电子表格的情况。"
+      "h": "4f5e425064a2",
+      "t": "Graphviz Online 可以根据连接列表免费自动排列网络图。它适合用文本描述的图表，尤其是您已经有电子表格的情况。"
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -341,8 +341,8 @@
       "t": "我可以用 Graphviz Online 画流程图吗？"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
-      "h": "b328fa5d2e8d",
-      "t": "可以，不过我们画的一些线绕了很远的路。需要让别人跟着步骤理解时，Excalidraw 更合适。"
+      "h": "d356a1407512",
+      "t": "可以，但它不是最佳选择。我们的图表清晰易读，不过有几条线绕了很远。需要让人跟着步骤操作时，Excalidraw 更合适。"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
       "h": "2e0afc9d9399",
@@ -353,8 +353,8 @@
       "t": "Graphviz Online 会分享什么？"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
-      "h": "621b97eef3b6",
-      "t": "页面地址可能包含整张图；点击 Share 后，文本会通过两个外部服务来缩短链接。要绘制私人地图，请将页面地址和 DOT 文件保留在团队内部。"
+      "h": "956c28949d9b",
+      "t": "页面地址可能包含整个图表。Graphviz Online 的代码显示，点击 Share 会通过两个外部服务缩短链接。对于私密地图，请将地址和 DOT 文件保留在团队内部。"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
       "h": "1155b29f28d0",
@@ -373,8 +373,8 @@
       "t": "Excalidraw 的迁移工具套餐"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "5bbc63995d30",
-      "t": "**如果图还需要修改，就保留 OmniGraffle 文件**；迁移时要做好重新绘制的准备。"
+      "h": "9dee90e0c05b",
+      "t": "如果绘图仍需修改，请保留 OmniGraffle 文件，并把迁移视为重新绘制。"
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "060a4ccde0f7",
@@ -401,8 +401,8 @@
       "t": "我们的 SVG 以单张图片的形式打开"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
-      "h": "3eebd3a6af4f",
-      "t": "您需要**重新绘制想要单独编辑的形状**。"
+      "h": "3443119ecade",
+      "t": "您需要重新绘制想要单独编辑的形状。"
     },
     "alt:omnigraffle:compat.table.row[1].c[0]": {
       "h": "d9b725c7982c",
@@ -413,56 +413,20 @@
       "t": "仅接受 DOT 文本"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "你无法在 Graphviz Online 中拖动方框，因此需要编辑 DOT 文本或切换布局。OmniGraffle 标注支持部分 DOT 导入，**但我们试用的文件无法打开**。"
-    },
-    "orig:omnigraffle:plans": {
-      "h": "ba3c0e34b721",
-      "t": "**您可以一次性购买 Mac 版 OmniGraffle**，Standard 版售价 $149.99，Pro 版售价 $249.99。升级可享折扣。\n\niPhone 和 iPad 版应用单独出售，一次性购买价格为 $59.99 或 $119.99。订阅价格为每年 $129.99，包含 Mac、iPhone 和 iPad 上的 Pro 版。\n\n提供 14 天免费试用。信息核实于 2026 年 12 月。"
-    },
-    "orig:omnigraffle:guideLink": {
-      "h": "094f20970b23",
-      "t": "查看 OmniGraffle 替代品"
-    },
-    "orig:omnigraffle:win.alt": {
-      "h": "1c7a8f8c8453",
-      "t": "开发者展示的 OmniGraffle 截图，其中有大型彩色流程图"
-    },
-    "orig:omnigraffle:slides[0].alt": {
-      "h": "0e1eff41ca3c",
-      "t": "OmniGraffle 中的大型彩色流程图，边缘带有标尺"
-    },
-    "orig:omnigraffle:slides[1].alt": {
-      "h": "38f74afdc9c7",
-      "t": "在 OmniGraffle 中绘制的三个手机屏幕，左侧显示画布和图层列表"
-    },
-    "orig:omnigraffle:slides[2].alt": {
-      "h": "45d744b69ca9",
-      "t": "OmniGraffle 的侧边栏，显示单位、比例、网格和自动布局设置，旁边有一个徽标"
-    },
-    "orig:omnigraffle:ch[0].fit": {
-      "h": "22cdd368ddb1",
-      "t": "适合想要免费应用、正式图形且能在任何电脑上使用的用户"
-    },
-    "orig:omnigraffle:ch[1].fit": {
-      "h": "e9268445620c",
-      "t": "适合需要全团队共同编辑正式图表的用户"
-    },
-    "orig:omnigraffle:ch[2].fit": {
-      "h": "6f24b2e49e8a",
-      "t": "适合制作线框图和应用设计"
+      "h": "6de4e544c153",
+      "t": "在 Graphviz Online 中无法拖动方框。您可以修改 DOT 文本或尝试其他布局。OmniGraffle 标注了对 DOT 的部分支持，但我们在未登录的情况下尝试的那个文件无法打开。"
     },
     "cmp:omnigraffle:gridIntro": {
-      "h": "8daac10a1db0",
-      "t": "**按比例绘制时，请继续使用 OmniGraffle。**Excalidraw 可以手动调整草图布局，而 Graphviz Online 会自动处理布局。"
+      "h": "4c1aca148f1b",
+      "t": "**绘制按比例缩放的图时，请继续使用 OmniGraffle。**Excalidraw 让您可以手动调整草图布局。Graphviz Online 会自动处理布局。"
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "54dc1ac594f4",
-      "t": "**需要快速绘制流程图或粗略线框图，或者同事不全在 Mac 上时，切换到 Excalidraw。**\n\n**如果你主要绘制连接关系**，例如系统、路线或家谱，并且不介意输入文字，就切换到 Graphviz Online。\n\n**如果你按比例绘图**或需要在不同图层上精确摆放内容，就继续使用 OmniGraffle。这个页面上的其他应用都无法与它相比。"
+      "h": "a6ef466e60ae",
+      "t": "如果您用 OmniGraffle 快速绘制流程图和粗略线框图，或同事不全都使用 Mac，可以切换到 Excalidraw。\n\n如果您主要绘制系统、路线或家谱等连接关系，并且不介意打字，可以切换到 Graphviz Online。\n\n**如果您按比例绘图，或在意每条线的连接方式，请继续使用 OmniGraffle。**本页介绍的其他工具都无法与它相比。"
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle 是其自有格式的参考标准，因此我们没有单独测试它。在总体评分中按满分计算。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
+      "h": "d7df39fd7b30",
+      "t": "OmniGraffle 是其自身文件格式的参照，因此我们没有单独测试。它在总体评分中按满分计算。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还尝试了两份 OmniGraffle 文件，以及一份由他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 拒绝了两份文件，SVG 则以一张扁平图片的形式打开。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器（ecaf161a）。其代码会将您输入的文本发送给 DOT 解析器。我们输入了两份公开 .graffle 文件的完整文本，两者都在第一行出现语法错误。每次尝试前后，DOT 图表都能正常使用。关于 OmniGraffle 的其他信息均来自其自有页面和使用者。我们在未登录的情况下尝试用它打开一个 DOT 文件，但没有成功。其图片由 Omni Group 提供，展示的是该公司自己的图表。OmniGraffle 是 Omni Group 的商标。路线数据来自 Postgres Professional 的 Airlines 示例数据库。引文链接到原帖。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -589,32 +553,32 @@
       "t": "**有人希望给客户看的图表更精致。**也有人想要更轻松地整理绘图、加粗文字，以及更听话的箭头。"
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
-      "h": "17507e468d6e",
-      "t": "我经常在不同的数字白板之间切换，Excalidraw 通常是我快速上手时首选的工具。"
+      "h": "f9f1c28a823a",
+      "t": "无需登录，所以我在远程求职面试中经常用它。"
     },
     "cmp:omnigraffle:fb[1].q[0].source": {
-      "h": "cd83a769da65",
-      "t": "TidBITS Talk，2025"
-    },
-    "cmp:omnigraffle:fb[1].q[1].text": {
-      "h": "f9f1c28a823a",
-      "t": "无需登录，所以我经常用它进行远程求职面试。"
-    },
-    "cmp:omnigraffle:fb[1].q[1].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News，2023"
     },
-    "cmp:omnigraffle:fb[1].q[2].text": {
+    "cmp:omnigraffle:fb[1].q[1].text": {
       "h": "bca7e4bb8847",
-      "t": "在 excalidraw 里，我对够用的设计就很满意了。"
+      "t": "用 excalidraw，我可以接受够用就好的设计。"
     },
-    "cmp:omnigraffle:fb[1].q[2].source": {
+    "cmp:omnigraffle:fb[1].q[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
-    "cmp:omnigraffle:fb[1].q[3].text": {
+    "cmp:omnigraffle:fb[1].q[2].text": {
       "h": "0cf117bb5964",
       "t": "我经常用 excalidraw，但管理不同的绘图很麻烦。"
+    },
+    "cmp:omnigraffle:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:omnigraffle:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "它看起来也很不专业，所以如果要制作面向客户的图表，就得使用不同的工具。"
     },
     "cmp:omnigraffle:fb[1].q[3].source": {
       "h": "dd17cd69c905",
@@ -661,8 +625,8 @@
       "t": "我可以在免费应用中打开 OmniGraffle 文件吗？"
     },
     "cmp:omnigraffle:qa[1][1]": {
-      "h": "08d9b735a410",
-      "t": "**不，保留原图。**Excalidraw 无法打开 OmniGraffle 文件；从 OmniGraffle Pro 导出的 SVG 导入后，也只是一张扁平图片。\n\nGraphviz Online 接受 DOT 连接列表，而不是 OmniGraffle 文件，因此你需要重新绘制图表。"
+      "h": "36203791cd50",
+      "t": "请保留原始绘图。OmniGraffle 支持导出 PDF，Pro 还支持导出 SVG。Excalidraw 无法打开 OmniGraffle 文件；从 OmniGraffle 保存的 SVG 导入后会变成一张平面图片。Graphviz Online 需要 DOT 格式的连接列表，因此您得重新创建图表。"
     },
     "cmp:omnigraffle:qa[1][2]": {
       "h": "e65b6c1b26c4",
@@ -767,14 +731,6 @@
     "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "cmp:omnigraffle:fb[1].q[4].text": {
-      "h": "80c2dff53313",
-      "t": "它看起来也很不专业，所以如果你需要制作面向客户的图表，就得在多个工具之间来回切换。"
-    },
-    "cmp:omnigraffle:fb[1].q[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
     }
   }
 }

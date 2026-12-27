@@ -99,7 +99,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "**PhotoCraft feels closest to Photoshop** and works offline without an account, but this early release can’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
+        "**PhotoCraft feels closest to Photoshop**, but this early release doesn’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
       review: {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
@@ -298,10 +298,10 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. Our results cover GIMP 3.2.2 on Linux only.",
+        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**.",
       review: {
         intro:
-          "**Give yourself time to learn GIMP** if you’re used to Photoshop.",
+          "**Give yourself time to learn GIMP** if you’re used to Photoshop. Our results cover GIMP 3.2.2 on Linux only.",
         good: [
           "**No subscription is required.** This community project is free under the GPL and offers Linux, Windows and Mac versions.",
           "**Masks and filters stay editable in GIMP’s own format.** After reopening the file, we could still paint on the mask and hide, reorder or change the filters.",

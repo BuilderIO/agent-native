@@ -189,7 +189,7 @@ export const datagripAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "How easy is the move from DataGrip to DBeaver?",
-            a: "**Keep your DataGrip project folder.** DBeaver documents how to import connections from it. You’ll need to supply passwords and SSH keys separately.",
+            a: "**Easy for connections, as long as you have your passwords.** Choose File, then Import, and select your DataGrip project folder. Passwords and SSH keys don’t come across, so have those handy.",
             sources: [
               [
                 "DBeaver on importing connections",
@@ -309,7 +309,7 @@ export const datagripAlternatives: AlternativesGuide = {
     heading: "Can DBeaver or DbGate open my DataGrip work?",
     table: {
       takeaway:
-        "DBeaver and DbGate each opened all 10 published SQL files. The file grades cover opening those files, not running queries or moving connections.",
+        "Your data stays in your database; what changes is connection handling and which compare features are free.",
       columns: [
         "Connections and SQL files",
         "Schema and data compare",
@@ -327,12 +327,9 @@ export const datagripAlternatives: AlternativesGuide = {
         {
           app: "DBeaver",
           cells: [
-            {
-              status: "verified",
-              text: "SQL opened, import documented",
-            },
+            { status: "verified", text: "Both open" },
             { status: "partial", text: "Structure listed free" },
-            "For connections, import the DataGrip project folder and **supply passwords and SSH keys separately**. Generating a script to match schemas or comparing whole tables requires Enterprise or Ultimate.",
+            "Import the DataGrip project folder (File, then Import); **passwords and SSH keys come separately**. Matching script and whole-table data compare need Enterprise or Ultimate.",
           ],
         },
         {

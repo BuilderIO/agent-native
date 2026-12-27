@@ -5,20 +5,20 @@
       "t": "LightCraft レビュー：2027年、Lightroom の代わりになる？"
     },
     "rev:lightcraft:edition": {
-      "h": "28a5b0b0c715",
-      "t": "2026年12月レビュー · Alpha"
+      "h": "7d2cefcb230d",
+      "t": "2026年12月 · Web 版と Mac アプリのバージョン 0.22.0、0.23.0 を試しました。"
     },
     "rev:lightcraft:intro": {
-      "h": "c7115694f7b2",
-      "t": "Lightroomから撮影データを移すには、RAWファイルを開くだけでは足りません。クライアントに渡すには、**色味をそろえ、元のサイズで書き出すこと**も必要です。"
+      "h": "20267da31f2b",
+      "t": "LightCraft は、1台のパソコンで撮影した写真を整理・現像できる無料の編集アプリです。Lightroom から乗り換えると、**色の一貫性とフルサイズでの書き出し**が課題になります。"
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
       "t": "Lightroomの無料オープンソース代替アプリ"
     },
     "rev:lightcraft:reason": {
-      "h": "c6c20c43c0d7",
-      "t": "LightCraftはLightroomによく似た使い方ができ、写真を自分のパソコンに保存でき、無料です。多くのカメラでRAWの色を推定するため、Lightroomとは写真の色が異なる場合があります。"
+      "h": "39a649d61bea",
+      "t": "LightCraft は Lightroom とよく似た使い方ができ、写真は自分のパソコンに保存され、料金もかかりません。開発元によると、多くのカメラの RAW の色を推定するため、Lightroom とは写真の見た目が異なることがあります。"
     },
     "rev:lightcraft:headline": {
       "h": "254fb6981b14",
@@ -41,8 +41,8 @@
       "t": "機能"
     },
     "rev:lightcraft:tradeoff": {
-      "h": "2df9cd9e78b9",
-      "t": "**スマートフォンでの編集、クラウド同期、共有ウェブアルバムが必要ならLightroomを選びましょう。** LightCraftでは1台のパソコンで撮影データを管理するため、共有には別の方法が必要です。"
+      "h": "4872391e64d6",
+      "t": "**スマートフォンでの編集、クラウド同期、共有ウェブアルバムが必要ならLightroomを選びましょう。** 機能の評価はLightCraftのデスクトップアプリを対象にしています。ウェブアプリでは一部の機能しか確認していないためです。"
     },
     "rev:lightcraft:takeaway": {
       "h": "3c2fb23467d2",
@@ -57,28 +57,28 @@
       "t": "LightCraft のレイアウトは Lightroom によく似ています。テストした Web 版では大きな RAW ファイルの書き出し時にクラッシュしたため、現在 Get を一時停止しています。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "c7115694f7b2",
-      "t": "Lightroomから撮影データを移すには、RAWファイルを開くだけでは足りません。クライアントに渡すには、**色味をそろえ、元のサイズで書き出すこと**も必要です。"
+      "h": "20267da31f2b",
+      "t": "LightCraft は、1台のパソコンで撮影した写真を整理・現像できる無料の編集アプリです。Lightroom から乗り換えると、**色の一貫性とフルサイズでの書き出し**が課題になります。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
       "t": "**ピントを比べても、見ている場所を見失いません。** Macでは一方の写真を拡大するともう一方も同じように拡大され、同じ画面で選んだ写真に評価を付けられます。"
     },
     "rev:lightcraft:v.good[1]": {
-      "h": "6d7e1f375b9a",
-      "t": "**デスクトップアプリはLightroomのプリセットに対応しています。** 特にプリセットに別のプロファイルが必要な場合は、適用後に色を確認してください。"
+      "h": "bc25613c8b0b",
+      "t": "**開発元によると、デスクトップアプリはLightroomのプリセットを読み込めます。** 特に、別のプロファイルが必要なプリセットでは、読み込み後に色を確認しましょう。"
     },
     "rev:lightcraft:v.good[2]": {
-      "h": "0eef2fcc1151",
-      "t": "**オリジナル写真はそのまま残ります。** デスクトップアプリは編集内容をパソコンに別ファイルとして保存します。"
+      "h": "0a46269af543",
+      "t": "**オリジナル写真は元の場所に残ります。**開発元によると、デスクトップアプリは編集内容をパソコン上の別ファイルに保存します。"
     },
     "rev:lightcraft:v.bad[0]": {
       "h": "f4f75632b461",
       "t": "大きな RAW ファイルの書き出しで**アプリが予告なくクラッシュした**ため、Get の提供を一時停止しています。編集内容は失われず、小さなバッチなら処理できました。"
     },
     "rev:lightcraft:v.bad[1]": {
-      "h": "33a204a98ac2",
-      "t": "**RAWの色をLightroomと比べて確認してください。** LightCraftは多くのカメラで埋め込みJPEGをもとに色を推定するため、スライダーの設定を同じにしても写真の見た目が異なることがあります。"
+      "h": "56a802829521",
+      "t": "**RAWの色をLightroomと比べて確認しましょう。** 開発元によると、LightCraftは多くのカメラで埋め込みJPEGを使って色を推定するため、スライダーの設定が同じでも写真の見た目が異なることがあります。"
     },
     "rev:lightcraft:v.bad[2]": {
       "h": "2702f6a212dd",
@@ -129,26 +129,22 @@
       "t": "**納品までの時間が最も短かったのはLightroom Classicです。** 撮影データをフルサイズのJPEGとして書き出すと、Lightroom Classicでは約8秒、darktableではその2倍、RawTherapeeでは1分以上かかりました。\n\n書き出しのクラッシュを防ぐ修正を適用しても、LightCraftは約6分半かかりました。開発元が公開しているバージョンには、この修正がありません。\n\n整理では、darktableとRawTherapeeは写真をほぼすぐに表示しました。ただし、RawTherapeeで開いたのはフォルダだけです。サムネイル一式が最初に表示されたのはLightroom ClassicよりLightCraftのほうが早く、バッチを明るくする処理はdarktableが最速でした。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "7efc2aa46403",
-      "t": "ウェブ版とMacアプリを使い、バージョン0.22.0と0.23.0を確認しました。機能の評価はデスクトップアプリを対象としています。ウェブ版では一部の機能のみ確認しました。デスクトップ版のカタログとプリセットへの対応は、ドキュメントに基づいています。プリセットのプロファイルに関する制限は0.23.0に適用されます。"
+      "h": "0e307fce8693",
+      "t": "LightCraft 0.23.0では、開発元がAdobeのリストにある1,446機種のうち557機種のファイルを確認しています。"
     },
     "rev:lightcraft:method[1][0]": {
-      "h": "0e307fce8693",
-      "t": "LightCraft 0.23.0では、開発元がAdobeのリストにある1,446機種のうち557機種のファイルを検証済みです。"
+      "h": "dfd8cc4ec574",
+      "t": "0.23.0のウェブ版で、カタログの読み込みとRAWの書き出しを確認しました。大きな写真20枚を使った別のバッチでは5回試し、M4 Mac mini（macOS 27.2）上で画面に表示して実行できたのは1回、非表示で実行されたのは4回でした。"
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "dfd8cc4ec574",
-      "t": "0.23.0のウェブ版で、カタログの読み込みとRAWの書き出しを確認しました。大きな写真20枚を使った別の一括処理は5回試し、M4 Mac mini（macOS 27.2）で1回は画面に表示した状態、4回は非表示の状態で実行しました。"
+      "h": "ee21f6f4bf0b",
+      "t": "Mac版LightCraft 0.23.0で、CanonのRAW写真を開けました。Lightroom 10.1とMac版LightCraft 0.23.0で写真を比較し、空を暗くしました。各アプリでグラデーションを別々に配置したため、2枚の写真で効果がかかる範囲は少し異なります。LightroomとMac版LightCraft 0.22.0で評価とフラグを確認しました。LightCraftのウェブ版ではSkyとSubjectを試しました。湖の写真の空にグラデーションを描き、Exposureを+2.34に設定しました。オーロラのJPEGでは、Noise Reductionを58に設定しました。"
     },
     "rev:lightcraft:method[3][0]": {
-      "h": "ee21f6f4bf0b",
-      "t": "Mac版LightCraft 0.23.0で、CanonのRAW写真を開けました。Lightroom 10.1とMac版LightCraft 0.23.0で写真を比べ、空を暗くしました。グラデーションは各アプリで別々に配置したため、2枚の写真では対象範囲が少し異なります。LightroomとMac版LightCraft 0.22.0で、評価とフラグを確認しました。LightCraftのウェブ版では「Sky」と「Subject」を試しました。湖の写真の空にグラデーションを描き、「Exposure」を+2.34に設定しました。オーロラのJPEGでは、「Noise Reduction」を58に設定しました。"
-    },
-    "rev:lightcraft:method[4][0]": {
       "h": "5c54986fb86f",
-      "t": "星評価については、Mac版LightCraft 0.22.0から「Metadata」を「All」にしてJPEGを書き出しました。5つ星はEXIFとXMPに記録されていました。Pickフラグはどちらにも見つからず、そのJPEGをLightroomで開いてもいません。"
+      "t": "星評価を確認するため、Mac版LightCraft 0.22.0からMetadataをAllに設定してJPEGを書き出しました。5つ星はEXIFとXMPに記録されていました。どちらにもPickフラグは見つからず、そのJPEGをLightroomで開いてはいません。 "
     },
-    "rev:lightcraft:method[4][1]": {
+    "rev:lightcraft:method[3][1]": {
       "h": "6a91b2367555",
       "t": "JPEGの確認方法"
     },
@@ -161,20 +157,20 @@
       "t": "RAW 写真は LightCraft で思いどおりの色になりますか？"
     },
     "rev:lightcraft:compat.body": {
-      "h": "e795fe003d29",
-      "t": "**クライアントが一貫した見た目を求める場合は、色を調整し直す時間を確保してください。** 同じスライダー設定でも、CanonのRAW写真はLightCraftとLightroomで見た目が異なりました。\n\n乗り換える前に、お使いのカメラがLightCraftに対応しているか確認してください。一部のNikon、Olympus、OM Systemのファイルはプレビューとしてしか開けず、フルサイズのRAWを編集できません。"
+      "h": "10611d43a43d",
+      "t": "**クライアントが一貫した仕上がりを求める場合は、色を調整し直す時間を見込んでおきましょう。** CanonのRAW写真では、同じスライダー設定でもLightCraftとLightroomで見た目が異なりました。\n\n乗り換える前に、LightCraftが使っているカメラに対応しているか確認しましょう。開発元によると、一部のNikon、Olympus、OM Systemのファイルはプレビューとしてしか開けず、RAW全体を編集できません。"
     },
     "rev:lightcraft:compat.evidence": {
-      "h": "cf68d6ec810e",
-      "t": "対応カメラとRAWの制限"
+      "h": "6a7992a3fd0a",
+      "t": "RAW ファイルについて開発元が案内している内容"
     },
     "rev:lightcraft:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "用意するもの"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "2ca909ef4f4d",
-      "t": "一括処理を始める前に、RAW写真を1枚、フルサイズで書き出してみてください。以下の書き出し結果は、ここで提供されているバージョンを対象としています。"
+      "h": "f4150ccb4af8",
+      "t": "まず自分の RAW 写真を1枚ずつ書き出してみて、色合いに納得するまでは Lightroom の編集内容を残しておきましょう。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +185,8 @@
       "t": "最大42 MPならフルサイズ"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "b0544db24c77",
-      "t": "42メガピクセル以下の写真5枚は、すべて個別にフルサイズで書き出せました。**45〜60メガピクセルの4枚はすべて、警告なしにアプリがクラッシュしました。** 写真はNikon D850、Canon EOS R5、Fujifilm GFX 50R、Sony a7R IVで撮影しました。"
+      "h": "32d32a9ca07f",
+      "t": "LightCraft のウェブ版 0.23.0 では、最大 42 メガピクセルの写真5枚はすべて、1枚ずつフルサイズで書き出せました。45〜60 メガピクセルの写真4枚はすべて、**アプリが予告なくクラッシュしました**。写真は Nikon D850、Canon EOS R5、Fujifilm GFX 50R、Sony a7R IV で撮影したものです。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
@@ -201,12 +197,12 @@
       "t": "写真がすべて30メガピクセル以下なら、12枚と20枚のバッチは処理できました。小さめの写真14枚のバッチは2回とも処理できましたが、大きな RAW 写真20枚の別のバッチでは、**5回試してもファイルが1つも作成されませんでした**。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "a66e6bcca978",
-      "t": "デスクトップ版の対応はドキュメントで確認、未検証"
+      "h": "60288ffb87d5",
+      "t": "開発元の説明によると、デスクトップアプリで読み込み可能"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "aad423be4c75",
-      "t": "デスクトップアプリはどちらの形式にも対応していますが、今回のバージョンではプリセットファイルを選択できませんでした。プリセットに別のプロファイルが必要な場合は、色を確認してください。"
+      "h": "fd86e20b11d8",
+      "t": "開発元はデスクトップアプリで両方の形式に対応すると案内しています。Web 版では「Import Profiles & Presets」を選んでもファイル選択画面が開きませんでした。特にプリセットに別のプロファイルが必要な場合は、読み込み後に色合いを確認してください。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -217,8 +213,8 @@
       "t": "**はい。特にピントの比較に便利です。** Mac版LightCraftでは、Lightroomと同じように2枚の写真を一緒に拡大できるため、ピントの甘い写真を見つけやすくなります。"
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
-      "h": "ec4a631b1f4a",
-      "t": "LightCraftは似た写真をグループ化し、ブレを検出しますが、目を閉じた人は検出できません。集合写真では、顔をひとりずつ確認してください。"
+      "h": "0ba405847f8b",
+      "t": "開発元によると、LightCraftは似た写真をまとめたり、ブレを見つけたりできますが、目を閉じている人は検出できません。集合写真では、顔をひとつずつ確認しましょう。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
       "h": "c6c603655a59",
@@ -317,8 +313,8 @@
       "t": "開発者は写真の書き出しを自動化できますか？"
     },
     "rev:lightcraft:qa[0][1]": {
-      "h": "af62d87945e1",
-      "t": "**LightCraftの別のコマンドラインアプリにあるMCPサーバーを使うと、AIアシスタントで写真の現像と書き出しができます。** サーバーは実行せず、コードを確認しました。"
+      "h": "00f18fa59cc1",
+      "t": "LightCraftの独立したコマンドラインアプリではMCPサーバーを実行でき、AIアシスタントがウィンドウを開かずに写真を現像して書き出せます。サーバーは実行せず、コードを確認しました。"
     },
     "rev:lightcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -329,8 +325,8 @@
       "t": "LightCraftは本当に無料ですか？"
     },
     "rev:lightcraft:qa[1][1]": {
-      "h": "fc8d173b9dd9",
-      "t": "LightCraftはオープンソースで、**サブスクリプションは不要です。** 開発元は、AI画像や動画を作成するための有料プランを任意で提供しています。"
+      "h": "96ad92a67998",
+      "t": "はい。LightCraftはオープンソースで、サブスクリプションも必要ありません。開発元は、AI画像や動画を作成するためのオプションプランを販売しています。"
     },
     "rev:lightcraft:qa[1][2]": {
       "h": "88cc977aa506",
@@ -341,8 +337,8 @@
       "t": "Lightroom ClassicのライブラリをLightCraftに移行できますか？"
     },
     "rev:lightcraft:qa[2][1]": {
-      "h": "afc840f3ec3b",
-      "t": "**編集内容の見た目が変わることがあり、スマートコレクションは通常のアルバムになります。** デスクトップアプリはカタログを変更せずに読み込み、評価、フラグ、キーワード、コレクション、対応する編集内容を引き継ぎます。\n\nウェブアプリにはカタログを読み込む機能がありません。"
+      "h": "8ff7f2f091c9",
+      "t": "LightCraftのデスクトップガイドによると、カタログを変更せずに読み込み、評価、フラグ、キーワード、コレクション、対応する編集内容を引き継げます。**編集結果の見た目は異なることがあります**。スマートコレクションは通常のアルバムになります。\n\nウェブアプリにはカタログを読み込むコマンドがありません。"
     },
     "rev:lightcraft:qa[2][2]": {
       "h": "3b2e358c1e54",
@@ -353,8 +349,8 @@
       "t": "LightroomのプリセットはLightCraftで使えますか？"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "1fd20665fe0b",
-      "t": "**別のプロファイルが必要なプリセットは、効果が見えない場合があります。** デスクトップアプリはLightroomのプリセットを読み込み、Adobe Colorを独自のバージョンに置き換えます。\n\nウェブアプリでは、「Import Profiles & Presets」を選んでもファイル選択画面が開きませんでした。"
+      "h": "e910c2e5209a",
+      "t": "開発元によると、デスクトップアプリはLightroomのプリセットを読み込み、Adobe Colorを独自のバージョンに置き換えます。**別のプロファイルが必要なプリセットは、0.23.0では見た目に変化がない場合があります。**\n\nウェブアプリでは、「Import Profiles & Presets」を選んでもファイル選択画面が開きませんでした。"
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -365,20 +361,20 @@
       "t": "LightCraftでPixelmator Proを置き換えられますか？"
     },
     "rev:lightcraft:qa[4][1]": {
-      "h": "a50e6099e421",
-      "t": "写真の整理と現像に限って使いましょう。レイヤーや編集可能なテキストに対応しておらず、Photoshopファイルは統合された画像として開くため、ポスター、コラージュ、切り抜きにはPixelmator Proを**使い続けましょう。**"
+      "h": "f6fd42b313fb",
+      "t": "写真の整理と現像に限れば可能です。**ポスター、コラージュ、切り抜きにはPixelmator Proを使い続けましょう。** LightCraftにはレイヤーと編集可能なテキストがなく、ドキュメントによるとPhotoshopファイルは1枚の画像として開かれます。"
     },
     "rev:lightcraft:qa[4][2]": {
       "h": "ef16e4557728",
       "t": "LightCraftとPixelmator Pro"
     },
     "rev:lightcraft:qa[5][0]": {
-      "h": "0c15338f88e1",
-      "t": "LightCraftのMac版が必要なのはどんなときですか？"
+      "h": "9ef90f8245d1",
+      "t": "LightCraftのウェブ版とMacアプリの違いは何ですか？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Lightroomのカタログを引き継ぐにはMacアプリを使ってください。** ウェブアプリではカタログを読み込めず、プリセットファイルも選択できませんでした。大きなRAWの書き出しも繰り返しクラッシュしました。\n\nヒースの写真はMacアプリで撮影しました。"
+      "h": "356610f9edf0",
+      "t": "Lightroomのカタログを引き継ぎたい場合は、LightCraftの開発元からMacアプリをダウンロードしましょう。ウェブアプリではカタログを読み込めず、プリセットファイルも選択できませんでした。また、大きなRAWを書き出すと何度もクラッシュしました。\n\nヒースの写真はMacアプリで撮影したものです。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -441,12 +437,12 @@
       "t": "Hacker News、2026年"
     },
     "rev:lightcraft:rep:fb[1].q[2].text": {
-      "h": "ffdb036ffaa3",
-      "t": "マスク機能にはまだ改善の余地があります。背景の自動マスクはLightroomに比べるとかなり未成熟で、AIに接続しないと使えない機能もありますが、私は接続しませんでした。"
+      "h": "86bfc202cfee",
+      "t": "マスキングを試すまではLightCraftは良さそうだと思っていました。かなりひどかったです。"
     },
     "rev:lightcraft:rep:fb[1].q[2].source": {
-      "h": "66ed94fbf1cf",
-      "t": "Cameraderie、2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
     },
     "orig:lightroom:plans": {
       "h": "d91560664240",
@@ -587,126 +583,6 @@
     "gr:reviews/lightcraft:LightCraft:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "rev:lightcraft:note:open-raw-photos": {
-      "h": "631937bede50",
-      "t": "LightCraft は、Canon、Nikon、Sony、Fujifilm、Panasonic のほとんどのファイルに対応しています。Mac 版 LightCraft 0.23.0 では、Canon の RAW 写真を開けました。圧縮形式の Olympus と OM System のファイル、Nikon High Efficiency ファイル、一部の非圧縮 Nikon ファイルは、JPEG プレビューのみ開きます。撮影を移す前に、お使いのカメラで確認してください。Web 版 0.23.0 では、最大 42 メガピクセルの写真を1枚ずつ5枚書き出し、すべてフルサイズで保存できました。一方、42 メガピクセルの写真を含むバッチは8回中6回、45～60メガピクセルの写真を1枚ずつ書き出す操作は4回すべてクラッシュしました。編集内容は、開き直しても残っていました。"
-    },
-    "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "どちらのアプリも、フォルダやカードから写真を読み込めます。LightCraft ではファイルを移動せずにカタログ化することもできますが、ここで利用できるバージョンでは確認していません。"
-    },
-    "rev:lightcraft:note:light-and-color": {
-      "h": "22d4f7645af2",
-      "t": "どちらのアプリでも、露出、コントラスト、ハイライト、シャドウ、彩度を調整できます。Mac では露出、ハイライト、シャドウ、自然な彩度を調整しました。Web 版 LightCraft 0.23.0 では、9枚の RAW 写真それぞれの露出を上げました。"
-    },
-    "rev:lightcraft:note:white-balance": {
-      "h": "24928d0346f7",
-      "t": "Lightroom と LightCraft では、色温度と色かぶりを調整したり、スポイトでニュートラルな色を選んだりできます。「Temp」スライダーは Web 版 0.22.0 で試しており、0.23.0 では確認していません。"
-    },
-    "rev:lightcraft:note:hand-drawn-masks": {
-      "h": "2278d6ec0f5d",
-      "t": "Adobe Lightroom と LightCraft には、ブラシ、空向けの直線グラデーション、顔や光向けの円形グラデーションがあります。直線グラデーションは両方の Mac アプリと LightCraft の Web 版で試しました。"
-    },
-    "rev:lightcraft:note:straighten": {
-      "h": "57ee3a1355ad",
-      "t": "Adobe Lightroom と LightCraft には、切り抜き機能と傾いた壁を補正するスライダーがあります。LightCraft の自動水平補正は、実際の建物ではうまく補正できないことがあるため、スライダーでの調整が必要な場合があります。"
-    },
-    "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "d4d261fadb9f",
-      "t": "LightCraft のデスクトップアプリでは読み込めますが、Adobe 独自のカラープロファイルファイルは読み取れません。使う前にいくつか確認してください。"
-    },
-    "rev:lightcraft:note:export-photo": {
-      "h": "d6d2ae043a86",
-      "t": "どちらのアプリでも、JPEG のサイズと画質を調整できます。Web 版 LightCraft 0.23.0 では、最大 42 メガピクセルの RAW 写真を1枚ずつ5枚書き出し、すべてフルサイズで保存できました。42 メガピクセルの写真を含むバッチは8回中6回クラッシュし、45～60メガピクセルの写真を1枚ずつ書き出す操作も4回すべてクラッシュしました。"
-    },
-    "rev:lightcraft:note:ratings-and-flags": {
-      "h": "79a58c93c374",
-      "t": "どちらのアプリでも、お気に入りに評価を付けたり、不要な写真を除外したりできます。Mac では、一部のキーボードショートカットが異なります。"
-    },
-    "rev:lightcraft:note:compare-two-photos": {
-      "h": "4b7eba78a390",
-      "t": "Lightroom と Mac 版 LightCraft では、2枚の写真を連動して拡大し、ピントを比較できます。"
-    },
-    "rev:lightcraft:note:copy-edits": {
-      "h": "2da5529b7c31",
-      "t": "写真を1枚調整してから、その設定をほかの写真に貼り付けられます。"
-    },
-    "rev:lightcraft:note:albums": {
-      "h": "061598ee7f4e",
-      "t": "Adobe Lightroom と LightCraft では、評価やカメラなどの条件を使って、アルバムに写真を自動で追加できます。"
-    },
-    "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom では、日付、キーワード、カメラの機種で絞り込めます。LightCraft のデスクトップ版には「Keywords」と「By Date」の表示がありますが、Web アプリでは確認していません。"
-    },
-    "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft のデスクトップアプリには、ほとんどのカメラの RAW ファイルをワンクリックでノイズ除去する機能があります。ただし、Fujifilm X-Trans ファイルと JPEG には対応していません。モデルを追加しない限り、AI モデルは使いません。Lightroom と LightCraft には、自分で調整するノイズ除去スライダーもあります。"
-    },
-    "rev:lightcraft:note:remove-objects": {
-      "h": "f2ad300692c8",
-      "t": "LightCraft は写真の近くの部分を使って傷を埋めるため、ほこりや小さな汚れの補正に向いています。Lightroom では、より大きな隙間を埋めるために、新しいディテールを生成することもできます。"
-    },
-    "rev:lightcraft:note:select-sky-or-subject": {
-      "h": "eed717a9a3b2",
-      "t": "ほとんどの写真では、LightCraft の「Sky」と「Subject」ボタンは AI モデルを使わず、シンプルなルールで選択します。Web 版で湖の写真を試したところ、空の選択範囲に山も含まれました。デスクトップアプリでは、クリックした対象や説明した内容に基づく選択もできますが、先に大きな AI モデルを自分で入手して設定する必要があります。"
-    },
-    "rev:lightcraft:note:select-parts-of-a-person": {
-      "h": "294d1931c6ab",
-      "t": "Lightroom は人物を検出し、調整する人を選べます。LightCraft では、その部分を手動でブラシ選択します。"
-    },
-    "rev:lightcraft:note:merge-photos": {
-      "h": "638e41221ecf",
-      "t": "LightCraft ではパノラマの作成と HDR 用の露出合成ができますが、合成した写真にはワンクリックのノイズ除去を使えません。ノイズ除去スライダーを使ってください。JPEG に露出時間の情報がない場合、合成後もカメラによる明るさの変更が残ります。"
-    },
-    "rev:lightcraft:note:help-picking-the-best": {
-      "h": "27725dfbe3b7",
-      "t": "Adobe Lightroom と LightCraft は、似た写真をまとめたり、ピンぼけを見つけたりできます。LightCraft は、目を閉じている人を判別できません。"
-    },
-    "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "LightCraft のデスクトップアプリで顔を検出して名前を提案するには、追加のダウンロードが必要です。"
-    },
-    "rev:lightcraft:note:move-a-classic-catalog": {
-      "h": "affd8b942756",
-      "t": "Lightroom では、スマートコレクション、フォルダ構成、編集履歴が引き継がれます。LightCraft のデスクトップアプリでは、スマートコレクションは通常のアルバムに変換され、編集済み写真の見た目が変わることがあります。ここで利用できるバージョンでは、Lightroom のカタログを読み込めません。"
-    },
-    "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "Adobe から購入すると付属する Lightroom Classic では、直接印刷できます。LightCraft のデスクトップアプリではページをレイアウトして PDF に保存し、印刷できます。"
-    },
-    "rev:lightcraft:note:enlarge-with-ai": {
-      "h": "499cb6d39184",
-      "t": "Lightroom の「Super Resolution」は、写真の幅と高さをそれぞれ2倍にします。LightCraft に同等の機能はありません。"
-    },
-    "rev:lightcraft:note:shoot-while-connected": {
-      "h": "b89e008311e9",
-      "t": "Lightroom では、撮影した写真をそのままパソコンに保存できます。LightCraft では、後からカードを読み込みます。"
-    },
-    "rev:lightcraft:note:edit-video": {
-      "h": "1849e0c34124",
-      "t": "LightCraft では動画クリップを一覧表示できますが、再生や編集はできません。"
-    },
-    "rev:lightcraft:note:use-without-an-account": {
-      "h": "547c215bb2a6",
-      "t": "Lightroom は無料期間の終了後に Adobe のプランが必要です。LightCraft ではサインインを求められません。"
-    },
-    "rev:lightcraft:note:linux": {
-      "h": "3b65c0f137cf",
-      "t": "Adobe Lightroom と LightCraft は、どちらも Mac と Windows で動作します。LightCraft には Linux 版もあります。"
-    },
-    "rev:lightcraft:note:share-web-galleries": {
-      "h": "a84fe5fa8c22",
-      "t": "Lightroom では、アルバムへのリンクを友人やクライアントに共有できます。LightCraft では写真を書き出して、別の方法で共有します。"
-    },
-    "rev:lightcraft:note:cloud-sync": {
-      "h": "55f61caed9f2",
-      "t": "Lightroom はオリジナルをオンラインに保存し、どのデバイスからでも表示できます。LightCraft のライブラリは1台のパソコンに保存されるため、ご自身でバックアップが必要です。"
-    },
-    "rev:lightcraft:note:edit-on-a-phone": {
-      "h": "1d0009be8ba5",
-      "t": "Lightroom には iPhone、iPad、Android 向けのアプリがあります。LightCraft はパソコン向けです。"
     }
   }
 }

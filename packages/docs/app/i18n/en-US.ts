@@ -841,9 +841,9 @@ const enUS = {
       "svgedit-merge-shades":
         "Preview similar fill colors, choose which shades to merge and undo all the changes at once.",
       "graphviz-trace-branch":
-        "See which nodes a chosen node can never reach, without rewriting your DOT source.",
+        "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
       "graphviz-shortest-route":
-        "See the route with the fewest edges between two nodes.",
+        "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
       "jsoncrack-create-patch":
         "Compare two versions of your JSON and copy or download the changes as a patch.",
       "jsoncrack-find-outliers":
@@ -1042,7 +1042,7 @@ const enUS = {
       "openpencil-merge-shades":
         "Match similar fills and strokes across a set of icons using the most common shade in each group.",
       "openpencil-simulate-colorblindness":
-        "Preview your design as people with different color vision may see it.",
+        "See which red and green chart lines become indistinguishable without changing a single fill.",
       "openslide-print-handouts":
         "Put three slides beside ruled note space on each PDF page.",
       "pdfcraft-find-duplicates":
@@ -1391,8 +1391,7 @@ const enUS = {
       brave: "Block ads and trackers for faster, more private browsing.",
       univer: "Sort lists and calculate totals on your Mac.",
       mailspring: "Read mail from several accounts in one fast inbox.",
-      "code-server":
-        "Edit local projects in the open-source version of VS Code.",
+      "code-server": "Open-source VS Code that runs in your browser.",
       zed: "A high-performance, open-source code editor.",
       ghostty: "A fast, GPU-accelerated terminal with a native interface.",
       openclaw: "An open-source AI assistant on your own computer.",
@@ -1521,6 +1520,9 @@ const enUS = {
     noneFound: "We found no firsthand reports to grade.",
     threeRecent:
       "We found three recent firsthand reports, too few for a grade.",
+    fiveRecent: "We found five recent firsthand reports, too few for a grade.",
+    graphvizSearch:
+      "We found reports about Graphviz, but none from recent users describing their experience with this web editor.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
     noReports: "No reports counted in this sample.",
@@ -4413,7 +4415,7 @@ const enUS = {
   },
   speed: {
     imageShrinkersTimed:
-      "We timed Squoosh and MAZANOKE with a 51-megapixel photo, and the PNG job decides both speed grades. Squoosh took about 2 seconds and MAZANOKE about 1 minute 45 seconds, but Squoosh keeps every pixel, while MAZANOKE reduces the colors. Without that job, Squoosh would get a C and MAZANOKE an A. We timed squoosh.app, not the slightly changed copy that Get installs. TinyPNG wasn’t in that test.",
+      "We timed Squoosh and MAZANOKE with a 51-megapixel photo, and the PNG job decides both speed grades. Squoosh took about 2 seconds and MAZANOKE about 1 minute 45 seconds, but Squoosh keeps every pixel, while MAZANOKE reduces the colors. Without that job, Squoosh would get a C and MAZANOKE an A, and MAZANOKE’s Overall would be a C instead of a D. We timed squoosh.app, not the slightly changed copy that Get installs. TinyPNG wasn’t in that test.",
     pictureAppsTimed:
       "Our speed grades for InvokeAI and ComfyUI compare those two apps only, with the same model on the same Mac. Each picture still took at least a minute in both. We timed ComfyUI’s own public code from Dec 16, 2026, not the modified copy that Get installs. Midjourney wasn’t in that test.",
     separateTests:

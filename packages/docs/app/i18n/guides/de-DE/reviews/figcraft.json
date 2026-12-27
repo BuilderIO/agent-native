@@ -5,12 +5,12 @@
       "t": "FigCraft im Test 2027: Kann es Figma ersetzen?"
     },
     "rev:figcraft:edition": {
-      "h": "28a5b0b0c715",
-      "t": "Überprüft im Dezember 2026 · Alpha"
+      "h": "7e475123c125",
+      "t": "Getestet im Dezember 2026 · FigCraft-Webversion 0.20.0 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Ihr Team ändert die Farbe eines Buttons, der in einem Dutzend Designs verwendet wird. **Wird jede Kopie aktualisiert**, auch in einer anderen Datei?"
+      "h": "0057b32632cc",
+      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und klickbare Prototypen erstellen. Schwierig wird es, wenn ein Team **denselben Button über mehrere Dateien hinweg synchron halten muss**."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft ist eine kostenlose Open-Source-Design-App, die offline funktioniert. Sie bietet Zeichenwerkzeuge, Prototypen und die Übergabe an Entwickler. Beim Export einer Figma-Datei können jedoch Notizen und Musterfüllungen verloren gehen."
     },
     "rev:figcraft:v.intro": {
-      "h": "139f8388c29a",
-      "t": "Ihr Team ändert die Farbe eines Buttons, der in einem Dutzend Designs verwendet wird. **Wird jede Kopie aktualisiert**, auch in einer anderen Datei?"
+      "h": "0057b32632cc",
+      "t": "Mit FigCraft können Sie kostenlos und offline Websites gestalten und klickbare Prototypen erstellen. Schwierig wird es, wenn ein Team **denselben Button über mehrere Dateien hinweg synchron halten muss**."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -73,8 +73,8 @@
       "t": "**Legen Sie ohne Konto los.** Ihre Designs sind gewöhnliche Dateien auf Ihrem eigenen Computer."
     },
     "rev:figcraft:v.bad[0]": {
-      "h": "0573ea0b5c60",
-      "t": "**Bei einer Figma-Kopie kann ein Teil des Designs verloren gehen.** Symbole können verschwinden, und beim Figma-Export aus FigCraft fehlen Kommentare, Maße, Entwicklernotizen und Musterfüllungen."
+      "h": "b410c554a081",
+      "t": "**Beim Export einer Figma-Datei können Teile des Designs verloren gehen.** Symbole können verschwinden. FigCraft zufolge fehlen beim Figma-Export außerdem Kommentare, Maße, Entwicklernnotizen und Musterfüllungen."
     },
     "rev:figcraft:v.bad[1]": {
       "h": "33953078468c",
@@ -205,24 +205,24 @@
       "t": "19 von 21 importiert"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "174627493d7b",
-      "t": "Alle sechs Designs, die wir beim Öffnen vergleichen konnten, sahen anders aus. Die anderen 13 Importe konnten wir nicht beurteilen, und **zwei weitere Dateien ließen FigCraft beim Import abstürzen**."
+      "h": "738ce3b1d095",
+      "t": "Alle sechs Designs, die wir beim Öffnen vergleichen konnten, sahen anders aus. Die übrigen 13 Importe konnten wir nicht beurteilen, und zwei weitere Dateien ließen FigCraft beim Import abstürzen."
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "896d8da2bd0d",
       "t": "5 von 19 entsprachen bis auf unsere Änderung dem Original"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "6b87fd510704",
-      "t": "Unsere Überschrift blieb bearbeitbar und wurde in allen 19 Kopien genau so angezeigt, wie wir sie geschrieben hatten. Beim Export **fehlen Kommentare, Entwicklernotizen, Maße und Musterfüllungen**."
+      "h": "afe4ccf8ddfb",
+      "t": "Unsere Überschrift blieb in allen 19 Kopien bearbeitbar und entsprach genau unserem Text. Laut FigCraft werden Kommentare, Entwicklernotizen, Maße und Musterfüllungen nicht übernommen."
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
-      "h": "b8fc38ebd99f",
-      "t": "Einfacher als in Figma"
+      "h": "0dd41d0c03e7",
+      "t": "Im FigCraft-Leitfaden aufgeführt"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "19e53ba9b967",
-      "t": "Exportierte Prototypen enthalten kein Scrollen und keine Overlays. Wir haben es nicht ausprobiert."
+      "h": "67cbe52b03d0",
+      "t": "Laut Leitfaden fehlen der exportierten Version Scrollen und Overlays. Wir haben das nicht ausprobiert."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -341,8 +341,8 @@
       "t": "**FigCraft eignet sich gut, um die Reihenfolge Ihrer Bildschirme zu prüfen.** Verknüpfen Sie eine Schaltfläche mit dem Bildschirm, den sie öffnen soll, und spielen Sie den Ablauf ab. So finden Sie fehlende Schritte, bevor die Entwicklung beginnt."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "20138b5ee994",
-      "t": "Für einen Prototyp, den Sie an jemand anderen schicken, ist es weniger geeignet. Bleiben Sie bei Figma, wenn ein Kunde Scrollen oder Overlays ausprobieren soll, denn beides fehlt im FigCraft-Export."
+      "h": "50e1248576f2",
+      "t": "Für einen Prototyp, den Sie an andere senden, eignet es sich weniger. Laut FigCraft fehlen im exportierten Prototyp Scrollen und Overlays. Bleiben Sie bei Figma, wenn Kundinnen oder Kunden diese ausprobieren müssen."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -393,8 +393,8 @@
       "t": "Welche Formate kann ich aus FigCraft exportieren?"
     },
     "rev:figcraft:qa[3][1]": {
-      "h": "b29a08cdb459",
-      "t": "**Sie können PNG, JPG, WebP, SVG und PDF exportieren.** PDFs behalten auswählbaren Text bei. In SVGs lässt sich Text in Formen umwandeln, falls dem Empfänger die Schriftart fehlt."
+      "h": "c4cf433c7e55",
+      "t": "**FigCraft führt PNG, JPG, WebP, SVG und PDF auf.** In PDFs bleibt Text auswählbar. SVGs können Text in Formen umwandeln, falls dem Empfänger die Schrift fehlt."
     },
     "rev:figcraft:qa[3][2]": {
       "h": "c9c49a7d521a",
@@ -425,8 +425,8 @@
       "t": "Was FigCraft in einer Figma-Datei beibehält"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "0995645c0960",
-      "t": "Verknüpfen Sie Bildschirme in FigCraft, um einen Prototyp durchzuspielen. In der exportierten Version fehlen Scrollen und Overlays."
+      "h": "38f9febf6ed7",
+      "t": "Die Anleitung von FigCraft beschreibt, wie Sie Bildschirme verknüpfen und einen Prototyp abspielen. In der exportierten Version fehlen Scrollen und Overlays."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
@@ -437,12 +437,12 @@
       "t": "FigCraft unterstützt Bibliotheken über einen Team-Server. Die über Get installierte Version blockiert diese Verbindung, und wir konnten keine lokale Bibliotheksdatei einbinden."
     },
     "rev:figcraft:note:live-editing": {
-      "h": "3c927b554c26",
-      "t": "Sie können hier keine Live-Sitzung hosten und keine Verbindung zu einem externen Teamserver herstellen."
+      "h": "fd0c1661bce8",
+      "t": "Laut FigCraft kann die Web-App keine Live-Sitzung hosten. Die über Get installierte Version blockiert außerdem Verbindungen zu externen Team-Servern."
     },
     "rev:figcraft:note:version-history": {
-      "h": "1375fa44742a",
-      "t": "Sie können frühere Versionen benennen und in derselben FigCraft-Datei behalten."
+      "h": "7245e190c35c",
+      "t": "Laut FigCraft speichert die App benannte Versionen in ihren eigenen Dateien."
     },
     "rev:figcraft:note:handoff": {
       "h": "8c44853fdf7d",
@@ -465,8 +465,8 @@
       "t": "FigCraft kann eine lokale Figma-Datei importieren. Bewahren Sie das Original auf, damit Sie das Design daneben prüfen können."
     },
     "rev:figcraft:note:save-figma": {
-      "h": "4961cf27bbcc",
-      "t": "Beim Figma-Export aus FigCraft fehlen Kommentare, Entwicklernotizen, Maße und Musterfüllungen."
+      "h": "0dad648fc72a",
+      "t": "Laut Dokumentation von FigCraft fehlen beim Figma-Export Kommentare, Entwicklernotizen, Maße und Musterfüllungen."
     },
     "rev:figcraft:note:components": {
       "h": "65ec11eab954",
@@ -477,8 +477,8 @@
       "t": "Beide können ein Design verkleinern und Abstände anpassen, wenn sich der Inhalt ändert."
     },
     "rev:figcraft:note:comments": {
-      "h": "79c3ca06bbde",
-      "t": "Sie können einen Kommentar wie in Figma an einer Stelle im Design anheften."
+      "h": "8fc36f155c3d",
+      "t": "Laut Dokumentation von FigCraft können Sie einen Kommentar wie in Figma an einer Stelle im Design anheften."
     },
     "rev:figcraft:note:shape-tools": {
       "h": "45187050f701",

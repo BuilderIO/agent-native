@@ -5,12 +5,12 @@
       "t": "AppFlowy im Test: Geht Notion auch ohne Cloud?"
     },
     "rev:appflowy:edition": {
-      "h": "8334c556e206",
-      "t": "Geprüft im Dezember 2026 · Mac, ohne Konto (auch für Windows, Linux, iPhone, iPad, Android und im Web verfügbar)"
+      "h": "04ec6a7399fe",
+      "t": "Getestet im Dezember 2026 · AppFlowy 0.15.3 auf einem Mac, ohne Konto (läuft auch auf Windows, Linux, iPhone, iPad, Android und im Browser)"
     },
     "rev:appflowy:intro": {
-      "h": "0deda29acced",
-      "t": "Können Sie ein Projekt aus Notion heraus verschieben, **ohne Fristen zu verlegen oder Bilder in Ihren Notizen zu verlieren**?"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy vereint Notizen, Boards und Kalender in einem kostenlosen Workspace. Bei einem Projekt, das bereits in Notion läuft, **ist selbst eine Verschiebung einer Frist um einen Tag wichtig**."
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -41,8 +41,8 @@
       "t": "Funktionen"
     },
     "rev:appflowy:tradeoff": {
-      "h": "7b7fc98f6417",
-      "t": "**Legen Sie vor dem Wechsel fest, wer Zugriff braucht.** Im kostenlosen Tarif von Notion sind zehn Gäste erlaubt, während der kostenlose Cloud-Tarif von AppFlowy für eine Person gedacht ist.\n\nDer separate kostenlose Server von AppFlowy erlaubt bis zu drei Gäste, funktioniert aber nicht mit den Desktop- oder Mobil-Apps."
+      "h": "f8e80b7611b2",
+      "t": "**Legen Sie vor dem Umzug fest, wer Zugriff benötigt.** Im kostenlosen Notion-Tarif können Sie bis zu zehn Gäste einladen.\n\nDer kostenlose Cloud-Tarif von AppFlowy ist für eine Person gedacht.\n\nDer separate kostenlose Server erlaubt bis zu drei Gäste, funktioniert aber nicht mit den Desktop- oder Mobil-Apps."
     },
     "rev:appflowy:takeaway": {
       "h": "c50b563ab81d",
@@ -53,8 +53,8 @@
       "t": "AppFlowy ist passend, wenn Ihnen die Arbeitsweise von Notion gefällt, Sie Ihre Notizen aber auf dem eigenen Computer speichern möchten. Bleiben Sie bei Notion, wenn andere auf Ihren Workspace angewiesen sind."
     },
     "rev:appflowy:v.intro": {
-      "h": "0deda29acced",
-      "t": "Können Sie ein Projekt aus Notion heraus verschieben, **ohne Fristen zu verlegen oder Bilder in Ihren Notizen zu verlieren**?"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy vereint Notizen, Boards und Kalender in einem kostenlosen Workspace. Bei einem Projekt, das bereits in Notion läuft, **ist selbst eine Verschiebung einer Frist um einen Tag wichtig**."
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -65,8 +65,8 @@
       "t": "**Eine Liste kann als Tabelle, Board und Kalender angezeigt werden.** Eine Änderung an einer Aufgabe erscheint in allen drei Ansichten."
     },
     "rev:appflowy:v.good[2]": {
-      "h": "0ec9ddd2249b",
-      "t": "**Aus einer CSV-Datei kann eine brauchbare Aufgabenliste werden.** AppFlowy erkennt Beträge, Kontrollkästchen und Links und macht aus wiederholten Wörtern farbige Tags. Formeln müssen Sie neu erstellen, da nur die Ergebnisse übernommen werden."
+      "h": "1a00e46ac5a8",
+      "t": "**AppFlowy erkennt mehr als nur Text.** Beim CSV-Import werden Beträge, Kontrollkästchen und Weblinks erkannt. Wiederkehrende Wörter werden zu farbigen Tags. Formeln werden jedoch als einfache Ergebnisse übernommen, die Sie neu erstellen müssen."
     },
     "rev:appflowy:v.good[3]": {
       "h": "d0b445995692",
@@ -157,8 +157,8 @@
       "t": "Was Sie mitnehmen"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "72ea76943630",
-      "t": "**Testen Sie zuerst ein kleines Projekt.** Prüfen Sie Fristen und Bilder in AppFlowy und öffnen Sie dann eine exportierte Seite in Notion, um zu sehen, ob die Formatierung erhalten bleibt."
+      "h": "b80db96edae7",
+      "t": "Testen Sie zuerst ein kleines Projekt. Prüfen Sie Termine und Bilder in AppFlowy und öffnen Sie anschließend eine exportierte Seite in Notion, um zu sehen, ob die Formatierung erhalten bleibt."
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -177,16 +177,16 @@
       "t": "Wird geöffnet; Bilder fehlen"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "fd252403a4a9",
-      "t": "**Geben Sie für jedes Bild den vollständigen Dateipfad an.** Unsere lokalen Bilder blieben auf „Loading image…“, bis wir das getan hatten."
+      "h": "97c9466de7ee",
+      "t": "Geben Sie den vollständigen Dateipfad jedes Bildes an. Unsere lokalen Bilder blieben bei „Loading image…“, bis wir das taten."
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "Wird importiert; Datumsangaben verschoben"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "c2d94c5bed41",
-      "t": "Prüfen Sie die Fristen. Auf einem Mac mit US-Pazifikzeit wurde **aus dem 4. März der 3. März**. Formeln werden als Ergebnisse übernommen, Sie müssen sie also neu erstellen."
+      "h": "9cb375eef2d9",
+      "t": "Prüfen Sie die Termine. Auf einem Mac mit US-Pacific-Zeitzone wurde aus dem 4. März der 3. März. Formeln werden als Ergebnisse übernommen und müssen neu erstellt werden."
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
@@ -201,8 +201,8 @@
       "t": "Cloud-Import dokumentiert"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
-      "h": "8d160d1e0668",
-      "t": "Sie können einen ganzen Arbeitsbereich über die AppFlowy-Cloud importieren. Wir haben diese Option nicht ausprobiert."
+      "h": "ad9eabff11fc",
+      "t": "Die AppFlowy-Anleitung beschreibt einen separaten Cloud-Import. Wir haben ihn nicht getestet."
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
       "h": "6cfe0445cb29",
@@ -241,8 +241,8 @@
       "t": "Eignet sich AppFlowy für die Projektplanung?"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "962f361de44d",
-      "t": "**Sie sehen, was überfällig ist und woran noch gearbeitet wird.** Verschieben Sie eine Aufgabe auf der Pinnwand oder ändern Sie ihr Datum im Kalender. In beiden Fällen bearbeiten Sie dieselbe Zeile.\n\nBeide Ansichten funktionieren ohne Konto. Für eine Zeitleiste benötigen Sie Pro in der AppFlowy-Cloud."
+      "h": "590dcaf96e6b",
+      "t": "**Es eignet sich gut, um Fortschritt und Termine gemeinsam im Blick zu behalten.** Das Board gruppiert Aufgaben nach Status, während der Kalender zeigt, wann sie fällig sind.\n\nBeide Ansichten verwenden dieselbe Zeile. Sie müssen sie also nur einmal aktualisieren.\n\nWir konnten beide ohne Konto nutzen. Eine Zeitleiste ist eine separate Ansicht, für die in AppFlowys Cloud Pro erforderlich ist."
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -305,8 +305,8 @@
       "t": "Unterstützt AppFlowy Formeln und verknüpfte Tabellen?"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c60a2611d1b4",
-      "t": "AppFlowy bietet sowohl Formeln als auch verknüpfte Tabellen. Wir haben beides nicht ausprobiert."
+      "h": "4ee18ef91983",
+      "t": "AppFlowy führt sowohl Formeln als auch verknüpfte Tabellen auf. Wir haben beides nicht ausprobiert."
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
@@ -439,10 +439,6 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "rev:appflowy:note:format-pages": {
-      "h": "9972eb490b37",
-      "t": "Beide unterstützen Überschriften, Listen, Kontrollkästchen und Bilder. Die von uns verwendeten Notion-Seiten enthielten alle vier Elemente."
     }
   }
 }

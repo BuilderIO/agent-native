@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "967c7b2b3ad6",
-      "t": "다른 앱으로 다음 발표를 할 때 기존 PowerPoint 슬라이드의 **동영상과 애니메이션은 어떻게 되나요?**"
+      "h": "21221a6672c1",
+      "t": "기존 PowerPoint 발표 자료를 수정하려면 DeckCraft를, 팀과 함께 편집하려면 Google Slides를, 코딩 에이전트로 새 슬라이드 자료를 만들려면 Open Slide를 사용해 보세요. **동영상이나 복잡한 애니메이션에 의존하는 발표 자료라면 PowerPoint를 계속 사용하세요.**"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -149,8 +149,8 @@
       "t": "**발표 자체가 약점이에요.** 시작되지 않는 영상, 슬라이드 넘기기를 멈추는 스페이스바, 공유 화면에 보이는 개인정보가 보고됐어요. 발표할 컴퓨터에서 리허설하세요."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "f6df8749bc15",
-      "t": "**발표 전에 제목과 기호를 확인하세요.** DeckCraft 웹 편집기에서는 일부 텍스트가 한 줄 더 내려갔고, 일부 기호는 빈 상자로 표시됐습니다."
+      "h": "1b61a6ff4c4e",
+      "t": "**일부 슬라이드를 고칠 거예요.** 웹 에디션에서 공개 덱이 실패했을 때 흔한 결함은 텍스트가 한 줄 더 감기는 것과 기호가 빈 상자로 표시되는 것이었어요."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -165,16 +165,16 @@
       "t": "전환이 끊겨 보이고 지연되며 기대보다 덜 유동적이에요."
     },
     "alt:powerpoint:app:deckcraft.rev.q[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].text": {
       "h": "47824299be04",
       "t": "대학교 강사 프레젠테이션을 보여 주고 싶었는데 DeckCraft에서는 올바르게 표시되지 않고 MS PowerPoint에서는 완벽해요."
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
       "h": "18be10b366af",
@@ -261,8 +261,8 @@
       "t": "Open Slide는 Claude Code나 Codex를 이미 써서 작업할 때 가장 말이 되고, AI 면은 Get 설치 버전이 아니라 터미널 버전이 필요해요."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "310e9975be2b",
-      "t": "**수정할 내용을 한 번에 목록으로 전달할 수 있습니다.** 터미널 버전에서는 변경하려는 슬라이드에 메모를 달아 두면 에이전트가 함께 수정할 수 있습니다."
+      "h": "654b6e26317c",
+      "t": "**편집 목록을 한 번에 넘길 수 있어요.** Open Slide 문서는 터미널 버전에서 슬라이드에 노트를 고정하면 에이전트가 함께 처리한다고 해요."
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",
@@ -289,16 +289,16 @@
       "t": "현재 내보내기는 시각적으로 괜찮지만 .pptx 생성 뒤 표를 편집하기 어렵게 만들어요…"
     },
     "alt:powerpoint:app:openslide.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
     },
     "alt:powerpoint:app:openslide.rev.q[1].text": {
       "h": "0a7b1ee5b419",
       "t": "같은 자체 호스팅 Open Slide 인스턴스에서 여러 사람이 덱을 검토하면 누가 어떤 댓글을 남겼는지 알기 어려워요."
     },
     "alt:powerpoint:app:openslide.rev.q[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (수치에 미포함)"
     },
     "alt:powerpoint:app:openslide.rev.qa[0].q": {
       "h": "017394ee1fb4",
@@ -453,8 +453,8 @@
       "t": "열리지만 잃는 것이 있음"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "aa595b4ffd0f",
-      "t": "DeckCraft 웹 편집기에서 확인한 슬라이드 기준으로 프레젠테이션 19개 중 12개가 제대로 보였습니다. PowerPoint에서 다시 열어 보니 19개 모두 수정 내용이 저장됐고, 18개가 제대로 표시됐습니다. DeckCraft에서 오래된 .ppt 파일을 열면 **애니메이션, 소리, 동영상이 사라집니다.**"
+      "h": "c8e26b00adac",
+      "t": "DeckCraft 웹 에디션 0.20.0에서는 덱 19개 중 12개가 확인한 슬라이드에서 올바르게 보였어요. PowerPoint로 돌아가면 19개 모두 저희 편집을 유지했고 18개가 올바르게 보였어요. 오래된 .ppt 파일은 DeckCraft에서 애니메이션, 소리, 영상을 잃어요."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -477,8 +477,8 @@
       "t": "테스트하지 않음"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "77b48ddd3b4d",
-      "t": "Google에 따르면 편집 내용은 원본 Office 파일에 다시 저장되지만, **삽입된 차트와 동영상은 그림으로 바뀌고**, SmartArt는 Drawing으로 바뀌며 매크로는 작동하지 않습니다."
+      "h": "cc7304a774bb",
+      "t": "Google에 따르면 편집 내용은 원본 Office 파일에 저장되고, 삽입된 차트와 동영상은 그림으로 바뀌며, SmartArt는 Drawing으로 바뀌고 매크로는 작동하지 않습니다."
     },
     "alt:powerpoint:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -488,53 +488,13 @@
       "h": "d2cff8144ba1",
       "t": "Open Slide 이미지: Agent-Native 버전에서 만든 자료입니다."
     },
-    "orig:powerpoint:plans": {
-      "h": "5a9830b3be3d",
-      "t": "Microsoft 365 Personal에는 데스크톱 PowerPoint가 포함되며 월 $9.99 또는 연 $99.99입니다. **PowerPoint 웹 버전은 무료입니다.** 2026년 12월 확인."
-    },
-    "orig:powerpoint:guideLink": {
-      "h": "e8e7e11f0674",
-      "t": "PowerPoint 대안 비교"
-    },
-    "orig:powerpoint:win.alt": {
-      "h": "b7723ea2a5a1",
-      "t": "PowerPoint for Mac에서 열린 NASA 은하 슬라이드. 위쪽에는 리본 메뉴가 있고 왼쪽에는 축소판이 보입니다"
-    },
-    "orig:powerpoint:slides[0].alt": {
-      "h": "5e31bd86f758",
-      "t": "PowerPoint for Mac의 NASA 발표 자료에 있는 은하 슬라이드. 위쪽에는 리본 메뉴, 왼쪽에는 축소판, 아래에는 메모가 보입니다."
-    },
-    "orig:powerpoint:slides[1].alt": {
-      "h": "f3082d8f3f45",
-      "t": "PowerPoint for Mac에 표시된 NASA 발표 자료의 표지."
-    },
-    "orig:powerpoint:slides[2].alt": {
-      "h": "38fa750a84e7",
-      "t": "PowerPoint for Mac에서 선택한 은하 슬라이드의 제목과 리본 메뉴에 표시된 글꼴."
-    },
-    "orig:powerpoint:slides[3].alt": {
-      "h": "236c9d34aea2",
-      "t": "PowerPoint for Mac에서 격자 형태로 표시된 NASA 자료의 슬라이드 31장 전체."
-    },
-    "orig:powerpoint:slides[4].alt": {
-      "h": "9a03c3f63006",
-      "t": "PowerPoint for Mac의 전환 탭에서 은하 슬라이드에 페이드 효과를 선택한 모습."
-    },
-    "orig:powerpoint:ch[0].fit": {
-      "h": "32201c4810e2",
-      "t": "PowerPoint 파일을 여는 무료 오피스 제품군 전체가 필요할 때"
-    },
-    "orig:powerpoint:ch[1].fit": {
-      "h": "42f8dbcb7451",
-      "t": "Mac, iPhone 또는 iPad에서 완성도 높은 발표 자료를 만들 때"
-    },
     "cmp:powerpoint:gridIntro": {
       "h": "077e1532dfd4",
       "t": "DeckCraft는 익숙한 PowerPoint 도구를 그대로 제공하고, Google Slides에서는 팀이 하나의 파일에서 함께 작업할 수 있습니다. Google의 기능 등급은 도움말 페이지를 바탕으로 했습니다.\n\n**Open Slide에는 PowerPoint 가져오기 기능이 없습니다.** 빈 자료로 시작하거나 코딩 에이전트가 코드로 작성한 슬라이드를 사용하세요."
     },
     "cmp:powerpoint:takeaway": {
-      "h": "c85396617e66",
-      "t": "동영상이나 복잡한 애니메이션을 사용한다면 PowerPoint를 계속 사용하세요. 가끔 발표한다면 먼저 무료 웹 버전을 사용해 보세요.\n\n**내 컴퓨터에서 기존 발표 자료를 편집한다면 DeckCraft를 선택하세요.** 일부 슬라이드에서 기호가 사라지거나 레이아웃이 바뀌었으니 먼저 리허설하세요.\n\n공동으로 초안을 작성한다면 Google Slides를 선택하세요. 전환하기 전에 삽입된 차트와 동영상을 확인하세요.\n\n새 발표 자료를 만들고 코딩 에이전트를 이미 사용하며 예전 슬라이드를 가져올 필요가 없다면 Open Slide를 선택하세요."
+      "h": "7537bcda038d",
+      "t": "동영상에 의존한다면 PowerPoint를 계속 사용하세요. 가끔 발표 자료를 만든다면 먼저 무료 웹 버전을 사용해 보세요.\n\n**컴퓨터에서 기존 발표 자료를 편집한다면 DeckCraft를 선택하세요.** 일부 슬라이드에서 기호가 사라지거나 레이아웃이 바뀌었으므로 먼저 발표 연습을 해 보세요.\n\n공동으로 초안을 만들려면 Google Slides를 선택하세요. 전환하기 전에 삽입된 차트와 동영상을 확인하세요.\n\n코딩 에이전트를 이미 사용하고 있고 기존 슬라이드를 가져올 필요가 없다면 새 발표 자료에 Open Slide를 선택하세요."
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

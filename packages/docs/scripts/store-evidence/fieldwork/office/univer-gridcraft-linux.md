@@ -2,8 +2,6 @@
 
 December 26, 2026. Univer Sheets 1.7.0 (the free edition) and GridCraft 0.20.0, timed in Chrome for Testing 159.0.8154.112 on the same Linux computer (8 cores, 32 GB of memory), one app at a time in a visible browser window with a new empty profile. The free Univer Sheets cannot open or save Excel files, so it cannot join the Excel test. This test times the same three jobs in both apps instead. GridCraft keeps the speed grade from that Excel test on the guide page.
 
-Both apps ran in Chrome without its sandbox and without shared memory in /dev/shm, so a normal Linux desktop may give different times. Our test script started one Chrome for both apps and set four switches: `--no-sandbox`, `--disable-dev-shm-usage`, `--ozone-platform=wayland` (the display type) and `--window-size=1600,900`. Playwright, the tool that ran the script, also adds its own standard switches. This comes from the script. We didn't save Chrome's full start command during the counted rounds.
-
 ## Jobs and data
 
 All jobs use 25,000 data rows. Each app did each job four times, alternating between apps, and every round counted.

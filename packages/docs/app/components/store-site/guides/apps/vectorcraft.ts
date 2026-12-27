@@ -10,11 +10,11 @@ export const vectorcraft: AppGuide = {
   path: "/apps/reviews/vectorcraft/",
   title: "VectorCraft review: Can it replace Illustrator in 2027?",
   intro:
-    "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
+    "VectorCraft is a free drawing app for logos, icons and lettering. **How much of the drawing stays editable** when a client opens it in Illustrator?",
   description:
     "VectorCraft is a free, open-source drawing app with Illustrator’s layout, tools and shortcuts for logos, icons, posters and maps. Its makers say it opens many .ai files, but layers and live effects may not survive saving back to .ai.",
   edition: "Reviewed December 2026 · Alpha",
-  choice: "A free, open-source alternative to Adobe Illustrator",
+  choice: "A free, open-source alternative to Illustrator",
   reason:
     "VectorCraft puts the tools, panels and shortcuts where an Illustrator user expects them, and it opens many .ai files.",
   window: {
@@ -35,7 +35,7 @@ export const vectorcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "After you build a logo or poster here, **how much of the drawing stays editable** when a client opens it in Illustrator, and is an alpha steady enough for paid work?",
+      "VectorCraft is a free drawing app for logos, icons and lettering. **How much of the drawing stays editable** when a client opens it in Illustrator?",
     good: [
       "**Try a copy of your .ai file first.** VectorCraft says it opens many Illustrator files, though we haven’t tested that.",
       "**You can trace a photo into editable shapes.** Its makers also list gradient mesh and multiple artboards.",
@@ -66,7 +66,8 @@ export const vectorcraft: AppGuide = {
       "Use Image Trace, then choose Expand to edit individual shapes.",
     "text-styles-you-can-reuse":
       "Change a text style once to update every heading that uses it.",
-    "export-artwork": "Both apps can save SVG, PNG and PDF files.",
+    "export-artwork":
+      "VectorCraft exports SVG, PNG and PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
     "see-each-ink-before-printing":
       "Both preview individual inks before printing. In VectorCraft’s Separations Preview, cyan appears in shades of gray; we haven’t printed from it.",
     "pdf-x-files-for-printers":
@@ -159,20 +160,11 @@ export const vectorcraft: AppGuide = {
         {
           images: [
             {
-              label: "Separate shapes",
-              detail: "VectorCraft",
-              src: "/store-preview/guides/illustrator/vectorcraft-logo-before.webp?v=5d62a8b59f",
-              alt: "VectorCraft 0.25.3 zoomed to 200% on a geometric mountain logo with the yellow sun and green ridge selected as two separate objects and the Pathfinder tools shown on the right",
-              width: 1280,
-              height: 800,
-            },
-            {
-              label: "After Pathfinder",
-              detail: "VectorCraft",
-              src: "/store-preview/guides/illustrator/vectorcraft-logo-after.webp?v=69a5cdc145",
-              alt: "The same mountain logo in VectorCraft 0.25.3 after Pathfinder Minus Front cuts the sun out of the green ridge into a single notched path",
-              width: 1280,
-              height: 800,
+              label: "VectorCraft",
+              src: "/store-preview/guides/illustrator/vectorcraft-logo.webp",
+              alt: "VectorCraft 0.25.3 with a geometric mountain-and-sun logo selected and the Pathfinder panel open beside the artboard",
+              width: 1440,
+              height: 900,
             },
           ],
         },

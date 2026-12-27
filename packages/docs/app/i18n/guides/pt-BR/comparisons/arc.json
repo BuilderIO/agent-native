@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "54dd603d7d6f",
-      "t": "O Arc não abre mais sites em um Mac ou PC com Windows, mas você pode ter anos de abas no computador. **O Zen ou o Brave podem trazer de volta o jeito como você trabalhava?**"
+      "h": "589bc693873f",
+      "t": "O Arc não abre mais sites em um Mac ou PC com Windows, mas talvez você ainda tenha anos de abas no computador. O **Zen** ou o **Brave** podem trazer de volta o jeito como você trabalhava?"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "a4b9cf39f32e",
-      "t": "**A barra lateral que se organiza sozinha e os espaços do Arc são o que as pessoas sentem falta**, e, com os apps desativados, agora é hora de tirar suas abas de lá."
+      "h": "312e80f30f1d",
+      "t": "**A barra lateral que se organizava sozinha e os espaços do Arc são o que as pessoas sentem falta. Com os aplicativos desativados, agora o importante é tirar suas abas de lá.**"
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -133,8 +133,8 @@
       "t": "Página de despedida do Arc"
     },
     "alt:arc:app:zen.intro": {
-      "h": "853f0bc8bbc7",
-      "t": "Um navegador de código aberto baseado no Firefox, com **barra lateral, espaços e prévias de links** que usuários do Arc vão reconhecer."
+      "h": "427ff51c69de",
+      "t": "Um navegador de código aberto baseado no Firefox, com barra lateral, espaços e prévias de links que os usuários do Arc vão reconhecer."
     },
     "alt:arc:app:zen.good": {
       "h": "ce90a2bcaae1",
@@ -165,16 +165,16 @@
       "t": "Uma página inicial fictícia do Harbor Home no Zen, com as abas em uma barra lateral à esquerda. A página rola para baixo por notas numeradas, faz uma pausa e depois volta ao topo."
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "2c4b17eac71a",
-      "t": "**O Zen é o mais parecido com o Arc que você ainda pode instalar**, desde que consiga ficar sem suas extensões do Chrome."
+      "h": "293d103534f6",
+      "t": "**O Zen é o mais parecido com o Arc que você ainda pode instalar, desde que consiga ficar sem suas extensões do Chrome.**"
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
       "t": "**Suas abas fixadas podem acompanhar você.** As notas de versão e o código do Zen descrevem uma importação de espaços, abas fixadas, pastas e nomes de abas, embora não tenhamos conseguido testá-la."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "785411d6fadc",
-      "t": "**Os links continuam indo para onde devem.** As notas de lançamento do Zen descrevem como enviar um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "d1f40e73c8c8",
+      "t": "**Os links ainda vão para o lugar certo.** As notas de versão do Zen explicam como direcionar um site para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc. O exemplo é da versão 1.28b do Zen, posterior à versão 1.27.1b que avaliamos."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -269,8 +269,8 @@
       "t": "FAQ do Zen sobre sincronização"
     },
     "alt:arc:app:brave.intro": {
-      "h": "77edab24be71",
-      "t": "Um navegador de código aberto com o mesmo mecanismo do Arc e do Chrome, com **bloqueio de anúncios e extensões do Chrome integrados**."
+      "h": "9ca472970945",
+      "t": "Um navegador de código aberto com o mesmo mecanismo do Arc e do Chrome e bloqueio de anúncios integrado."
     },
     "alt:arc:app:brave.good": {
       "h": "4eb82e8b043a",
@@ -293,8 +293,8 @@
       "t": "Brave com as opções avançadas do Shields abertas sobre a página local do Larkhollow Journal, mostrando controles para rastreadores e anúncios, atualizações para HTTPS, scripts, impressão digital do navegador e cookies de terceiros"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "0354630ad93c",
-      "t": "**O Brave é a melhor opção se você não pode abrir mão de uma extensão do Chrome ou quer o mesmo navegador no celular**, mas você terá que recriar seus espaços manualmente."
+      "h": "26f7996529f2",
+      "t": "**O Brave é a melhor opção se você não pode abrir mão de uma extensão do Chrome ou quer usar o mesmo navegador no celular, mas vai precisar recriar seus espaços manualmente.**"
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -397,8 +397,8 @@
       "t": "Código de migração do Zen"
     },
     "alt:arc:compat.table.takeaway": {
-      "h": "21e69318fc35",
-      "t": "Salve a lista de links do Arc antes de trocar e **confira os logins antes de remover o Arc**."
+      "h": "aa509eb2df24",
+      "t": "Salve a lista de links do Arc antes de trocar e confira os logins antes de remover o Arc."
     },
     "alt:arc:compat.table.col[0]": {
       "h": "0fa3af097843",
@@ -421,8 +421,8 @@
       "t": "Está no código de importação, não testado"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "f7f7cf79cc65",
-      "t": "As notas de lançamento e o código do Zen descrevem a importação de espaços, abas fixadas, pastas e nomes de abas. **As abas não fixadas são ignoradas**, e a lista de links do Arc inclui essas abas."
+      "h": "6aa11924c0fd",
+      "t": "As notas de versão e o código do Zen descrevem a importação de espaços, abas fixadas, pastas e nomes de abas. As abas não fixadas são ignoradas, e a lista de links do Arc ajuda a encontrá-las."
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",
@@ -433,8 +433,8 @@
       "t": "Não confirmado"
     },
     "alt:arc:compat.table.row[1].c[2]": {
-      "h": "169962a28a3f",
-      "t": "Abra na lista de links do Arc as páginas de que precisa e coloque-as manualmente em grupos de abas. **A lista não inclui senhas.** Você pode instalar novamente suas extensões do Chrome na mesma loja."
+      "h": "136be1465d58",
+      "t": "Abra as páginas de que precisa pela lista de links do Arc e coloque-as em grupos de abas manualmente. A lista não inclui senhas. Você pode instalar novamente suas extensões do Chrome pela mesma loja."
     },
     "alt:arc:cred[0].text": {
       "h": "3d804dca5c21",
@@ -444,69 +444,17 @@
       "h": "2a3cf956b3d0",
       "t": "O painel Shields do Brave mostra 0 itens bloqueados porque esta é nossa própria página de teste."
     },
-    "orig:arc:plans": {
-      "h": "6e8f8ca7b2cd",
-      "t": "O Arc era gratuito. A The Browser Company diz que ele parou de funcionar no Mac e no Windows em 22 de dezembro de 2026."
-    },
-    "orig:arc:guideLink": {
-      "h": "4fca86b0a46e",
-      "t": "Melhores alternativas ao Arc"
-    },
-    "orig:arc:win.alt": {
-      "h": "e56aea1988b0",
-      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
-    },
-    "orig:arc:slides[0].alt": {
-      "h": "e56aea1988b0",
-      "t": "Biblioteca do Arc com Downloads selecionado e Easels, Spaces e Boosts na barra lateral"
-    },
-    "orig:arc:ch[0].fit": {
-      "h": "5528e7cc7757",
-      "t": "da criadora do Arc, para importar espaços e senhas"
-    },
-    "orig:arc:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**O Zen exibiu uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nos três testes, apesar das diferenças entre eles."
-    },
-    "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Três tarefas, três rodadas cada em um Mac mini."
-    },
-    "orig:arc:perf.method": {
-      "h": "1bd078dc1e7d",
-      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac mini com M4, 16 GB e macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 e Zen 1.27.1b abriram nossas próprias páginas de teste, armazenadas nesse Mac, em novos perfis sem login. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a parte testada tinha o mesmo tamanho e estava totalmente visível nos três navegadores. Logo antes e depois de cada tarefa, verificamos se algo cobria a parte da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. Provavelmente havia um aviso do macOS na tela durante os testes. Ele estava fora das três janelas dos navegadores. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. No Chrome e no Brave, também verificamos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda rodada, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
-    },
-    "orig:arc:perf.limits": {
-      "h": "c100211f37ed",
-      "t": "Os tempos não incluem iniciar um navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque havia um atualizador de software em execução. Não contamos esse tempo e repetimos a rodada inteira."
-    },
-    "orig:arc:perf.evidence": {
-      "h": "a6ed926ec758",
-      "t": "Veja todos os tempos dos navegadores"
-    },
-    "orig:arc:perf.short[037c963c4bac]": {
-      "h": "057e2f9a3e04",
-      "t": "Abrir um manual"
-    },
-    "orig:arc:perf.short[fabe42ebd372]": {
-      "h": "b6543be924e4",
-      "t": "Pesquisar e classificar"
-    },
-    "orig:arc:perf.short[0ef479e0d8e9]": {
-      "h": "cfcfb09e5a4e",
-      "t": "Desenhar miniaturas"
-    },
     "cmp:arc:gridIntro": {
-      "h": "d6dc75230ee3",
-      "t": "**O Zen é mais parecido com o Arc**, com espaços, pastas de abas, prévias de links e importação do Arc.\n\nO Brave mantém as extensões do Chrome e os apps para celular funcionando, mas você precisa recriar seus espaços como grupos de abas e perde o arquivamento automático de abas."
+      "h": "014e91e6ce88",
+      "t": "**O Zen se parece mais com o Arc.** O Brave aceita extensões do Chrome e tem aplicativos para celular."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Escolha o Zen primeiro** se os espaços, as abas fixadas e as prévias de links eram o motivo de você usar o Arc.\n\n**Escolha o Brave** se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\n**Escolha o Dia** se quiser trazer senhas e extensões do Arc e preferir continuar com a mesma empresa."
+      "h": "e3b1a11e7023",
+      "t": "Escolha o Zen se os espaços eram o motivo de você usar o Arc. **É o primeiro que recomendamos experimentar.**\n\nEscolha o Brave se você depende de uma extensão do Chrome ou quer usar o mesmo navegador no celular.\n\nEscolha o Dia se quiser trazer senhas e extensões do Arc e preferir continuar com a mesma empresa."
     },
     "cmp:arc:method": {
-      "h": "5be7b1a37c4f",
-      "t": "Última atualização: dezembro de 2026. A tabela de recursos abrange Arc, Zen e Brave. As respostas vêm dos sites dos fabricantes, da documentação, das notas de lançamento e do código público, além de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 em 23 de dezembro de 2026 para verificar abas antigas, prévias de links e a abertura de links em um espaço escolhido. Também testamos o Glance do Zen 1.27.1b em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. As regras de roteamento entre espaços do Zen e a correção para vídeos protegidos vêm das notas de lançamento da versão 1.28b, posterior à versão 1.27.1b que avaliamos. Todas as informações sobre o encerramento do Arc vêm do site do fabricante, consultado no dia em que ele foi encerrado. Não pudemos usar o Arc nem testar a importação para o Zen, porque o Arc já havia sido encerrado. Excluímos favoritos e sincronização entre computadores da tabela de recursos, pois não pudemos verificá-los no Arc. O que o Zen importa vem das notas de lançamento e do código-fonte. A lista representa o que alguns usuários do Arc querem, como trazer os espaços do Arc, por isso estas notas diferem das da nossa página sobre o Chrome. A resposta sobre vídeos do Zen vale para Mac e Windows. A resposta negativa do Brave sobre espaços do Arc vem do código de importação para Mac na versão 1.101.67. Um dos 13 recursos acima ainda é desconhecido para o Brave e conta como zero até sabermos."
+      "h": "e8be60c7d0dd",
+      "t": "Última atualização: dezembro de 2026. A tabela de recursos compara Arc, Zen e Brave. As respostas vêm dos sites dos desenvolvedores, da documentação, das notas de versão, do código público e de relatos publicados sobre o Arc. Testamos o Brave 1.101.68 em 23 de dezembro de 2026 para conferir abas antigas, prévias de links e a abertura de links em um espaço escolhido. Também testamos o Glance do Zen na versão 1.27.1b em 23 de dezembro de 2026: Shift-clique abriu nosso link de teste sobre a página. Todas as informações sobre o encerramento do Arc vêm do site do desenvolvedor, consultado no dia em que o navegador foi encerrado. Não foi possível usar o Arc nem testar a importação para o Zen, porque o Arc já havia sido encerrado. Deixamos favoritos e sincronização entre computadores fora da tabela de recursos porque não foi possível conferi-los no Arc. As informações sobre o que o Zen importa vêm das notas de versão e do código-fonte. A lista reflete o que alguns usuários do Arc procuram, como a transferência dos espaços do Arc, então estas notas diferem das da nossa página sobre o Chrome. A resposta em vídeo sobre o Zen vale para Mac e Windows. A resposta negativa do Brave sobre os espaços do Arc vem do código de importação para Mac da versão 1.101.67. Um dos 13 recursos acima ainda não foi confirmado para o Brave e conta como zero até sabermos mais."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -549,8 +497,8 @@
       "t": "Zen: também são chamados de Boosts. Brave: com uma extensão."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "248f8854efd6",
-      "t": "O Zen diz que sua versão de prévia mais recente reproduz vídeos protegidos, algo que não testamos. O Brave diz que pede autorização antes de instalar o Widevine, componente usado pela Netflix para vídeos protegidos. Não conseguimos confirmar isso para o Arc."
+      "h": "939586de33a7",
+      "t": "O Zen diz que a versão 1.28b reproduz vídeos protegidos. Não testamos. O Brave diz que pede confirmação antes de instalar o Widevine, componente usado pela Netflix para vídeos protegidos. Não conseguimos confirmar isso no Arc."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -689,8 +637,8 @@
       "t": "E o Dia?"
     },
     "cmp:arc:qa[2][1]": {
-      "h": "9b74eb38c014",
-      "t": "**O Dia é o navegador que o fabricante do Arc criou para substituí-lo.** A The Browser Company diz que o Dia pode importar senhas, histórico, espaços, pastas, abas fixadas e extensões, convertendo espaços em perfis. É gratuito sem os recursos de IA, tem planos pagos a partir de $10 por mês e não é de código aberto, por isso não recebe nota aqui."
+      "h": "81bb859806e5",
+      "t": "O Dia é o navegador que a empresa responsável pelo Arc criou para substituí-lo. A The Browser Company diz que o Dia pode importar senhas, histórico, espaços, pastas, abas fixadas e extensões, no Mac e no Windows. Nele, seus espaços viram perfis. É grátis sem os recursos de IA, e os planos pagos começam em $10 por mês. Como não é de código aberto, não recebe nota aqui."
     },
     "cmp:arc:qa[2][2]": {
       "h": "b47bdeea7e86",
@@ -701,8 +649,8 @@
       "t": "Ainda posso usar o Arc?"
     },
     "cmp:arc:qa[3][1]": {
-      "h": "9900edb94077",
-      "t": "**Não.** Ele parou de funcionar no Mac e no Windows em 22 de dezembro de 2026, e as contas foram encerradas. O Arc Search ainda funciona no iPhone como navegador básico, enquanto a versão para Android saiu da Play Store (exporte as abas abertas pelas configurações se ainda tiver o app)."
+      "h": "fd2096aa42df",
+      "t": "Não. Ele parou de funcionar no Mac e no Windows em 22 de dezembro de 2026, e as contas foram encerradas. O Arc Search ainda funciona no iPhone como um navegador básico. A versão para Android saiu da Play Store. Se você ainda tem o aplicativo, exporte as abas abertas nas configurações."
     },
     "cmp:arc:qa[3][2]": {
       "h": "cd8666522215",
@@ -713,8 +661,8 @@
       "t": "Ainda consigo recuperar minhas abas?"
     },
     "cmp:arc:qa[4][1]": {
-      "h": "c932b9a415c9",
-      "t": "**Sim, se o Arc ainda estiver instalado.** Importe para o Zen ou Dia e depois abra o Arc e exporte também a lista de links."
+      "h": "c461bf271979",
+      "t": "Sim, se o Arc ainda estiver instalado. Importe para o Zen ou Dia, depois abra o Arc e exporte também a lista de links."
     },
     "cmp:arc:qa[4][2]": {
       "h": "cd8666522215",
@@ -725,8 +673,8 @@
       "t": "O Zen é feito pelas mesmas pessoas que criaram o Arc?"
     },
     "cmp:arc:qa[5][1]": {
-      "h": "102cc078398a",
-      "t": "**Não.** É um projeto independente de código aberto baseado no Firefox. O Dia vem do fabricante do Arc."
+      "h": "e6cbb7bb3c18",
+      "t": "Não. É um projeto independente de código aberto baseado no Firefox. O Dia é da empresa responsável pelo Arc."
     },
     "cmp:arc:qa[5][2]": {
       "h": "9390977bb7e4",
@@ -737,8 +685,8 @@
       "t": "O Zen também vai ser encerrado?"
     },
     "cmp:arc:qa[6][1]": {
-      "h": "51c1a459e294",
-      "t": "**Ninguém pode garantir que isso não vá acontecer**, mas o código-fonte é público, então outras pessoas poderiam dar continuidade ao projeto, algo que nunca foi possível com o Arc."
+      "h": "e1d390ea000e",
+      "t": "Ninguém pode garantir que isso não vai acontecer. Mas o código-fonte é público, então outras pessoas poderiam dar continuidade ao projeto, algo que nunca foi possível com o Arc."
     },
     "cmp:arc:qa[6][2]": {
       "h": "9390977bb7e4",
@@ -749,8 +697,8 @@
       "t": "O que substitui os Boosts?"
     },
     "cmp:arc:qa[7][1]": {
-      "h": "31730b8a1736",
-      "t": "**O Zen tem um recurso próprio chamado Boosts** para mudar a aparência de um site. Prepare-se para recriar os seus, pois Boosts não aparece na lista do que o Zen importa do Arc."
+      "h": "31f53ec8f1e1",
+      "t": "As notas de versão do Zen descrevem um recurso próprio chamado Boosts, que permite mudar a aparência de um site. Prepare-se para recriar os seus, pois eles não estão na lista de itens que o Zen importa do Arc."
     },
     "cmp:arc:qa[7][2]": {
       "h": "61f1cb5a313e",

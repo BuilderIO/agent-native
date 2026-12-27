@@ -12,7 +12,7 @@ export const opencode: AppGuide = {
     "OpenCode is a free coding agent that lets you bring your own AI provider, local or hosted. **What do you gain by choosing the model yourself, and what setup lands on you?**",
   verdict: {
     intro:
-      "**Can OpenCode pick up your Claude Code project, instructions and all?** Check your project instructions before you give it a job. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
+      "**Model choice is the best reason to switch to OpenCode.** Before you give it a job, check your project instructions. If a folder has both CLAUDE.md and AGENTS.md, Claude Code gives CLAUDE.md priority.\n\nOpenCode gives AGENTS.md priority.",
     good: [
       "**You can assign different models to different jobs.** Each helper can run its own model, whereas Claude Code centers on Claude models unless routed through a gateway.",
       "**You can start without paying.** Free models are included, and you can also connect an existing ChatGPT Plus or Pro plan.",
@@ -47,7 +47,6 @@ export const opencode: AppGuide = {
     },
   ],
   originalLead: "/store-preview/guides/claude-code/claude-code-editor.webp",
-  hideOriginalGallery: true,
   headline: "How does OpenCode look next to Claude Code?",
   body: "**OpenCode’s desktop app puts the files it changed beside the test results.** Claude Code can work inside VS Code, where a new test appears beside the original function.",
   result:

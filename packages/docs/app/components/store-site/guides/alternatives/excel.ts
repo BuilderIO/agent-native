@@ -10,7 +10,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
-  credits: [{ text: "Excel template: Microsoft" }],
+  credits: [
+    {
+      text: "Univer Sheets picture: our test page. The version in Apps & Mods looks a little different.",
+    },
+    { text: "Excel template: Microsoft" },
+  ],
   lead: "Your monthly sales report runs on an Excel macro. If you switch to a free spreadsheet, **will the macro still run** or will you have to rebuild it?",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
@@ -42,7 +47,6 @@ export const excelAlternatives: AlternativesGuide = {
           text: "I myself use it for low-stakes tasks such as personal budgeting and quick analysis to validate my assumptions on tabular data.",
           source: "Hacker News, 2023",
           url: "https://news.ycombinator.com/item?id=37452416",
-          emphasis: "personal budgeting and quick analysis",
         },
         {
           kind: "bad",
@@ -284,12 +288,12 @@ export const excelAlternatives: AlternativesGuide = {
         intro:
           "GenOffice Sheets pairs a familiar Excel layout with an AI assistant. It’s only months old, so keep a backup.",
         good: [
-          "**Macros stay intact when saved**, though GenOffice Sheets can’t run them.",
+          "**Its command-line tool kept the macros** in the files we saved. GenOffice Sheets can’t run them.",
           "**It’s careful with codes in a CSV file.** 1-2 stayed as it was, and 00123 kept its zeros. Typing them is different: 1-2 becomes a date and 00123 loses its zeros.",
         ],
         bad: [
-          "**Check the copy in Excel.** Most saved copies looked right back in Excel, though fewer than half looked right in GenOffice Sheets itself.",
-          "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets, though the colors stayed in the saved copies.",
+          "**Check the copy in Excel.** Most copies saved with GenOffice’s command-line tool looked right back in Excel, but fewer than half looked right in GenOffice Sheets itself.",
+          "**A designed workbook can be hard to read on screen.** In some templates, black areas hid the text in GenOffice Sheets. The colors stayed in the copies we saved with its command-line tool.",
           "**It can’t run macros, refresh Power Query or let several people edit at once.** In December 2026 its team said live editing together wasn’t on the roadmap.",
         ],
         quotes: [
@@ -353,7 +357,8 @@ export const excelAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/workflows/office-univer.webp",
           alt: "Univer Sheets with a table of bird counts for eight places and a formula that adds up each row",
-          caption: "The version in Apps & Mods looks a little different.",
+          caption:
+            "Our test page. The version in Apps & Mods looks a little different.",
           width: 1440,
           height: 915,
         },
@@ -396,8 +401,6 @@ export const excelAlternatives: AlternativesGuide = {
   compatibility: {
     heading: "Do Excel files survive the round trip?",
     table: {
-      takeaway:
-        "**Check the saved copy in Excel before sending it**, because even a one-cell edit resaves the whole workbook.",
       columns: [
         "Opens in Excel, edit kept",
         "Copy looks right in Excel",
@@ -414,7 +417,7 @@ export const excelAlternatives: AlternativesGuide = {
       ],
       caption: "We finished 20 workbooks in each app.",
     },
-    body: "Univer lists Excel import and export as paid features, so it isn’t in this table.",
+    body: "**Check the saved copy in Excel before sending it.** Even a one-cell edit means saving the whole workbook.\n\nWe reopened copies saved by GridCraft’s web edition, a script in LibreOffice Calc and GenOffice Sheets’ command-line tool. We didn’t test saving from the GenOffice Sheets window.\n\nUniver lists Excel import and export as paid features.",
     evidence: {
       label: "What Univer’s paid version adds",
       href: "https://univer.ai/pricing/",

@@ -17,7 +17,7 @@ export const materialcraft: AppGuide = {
     "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
-      "Your teammate likes the stone wall but wants narrower gaps. **Can they adjust the spacing themselves**, or do you need to send another set of textures?",
+      "Game artists can build a surface in MaterialCraft and vary it with sliders. **Can a teammate still adjust the finish** once it leaves your hands?",
     good: [
       "**You don’t have to build every part yourself.** MaterialCraft comes with a big library of ready-made parts to connect and adjust.",
       "**A slider can change a whole wall.** Make the stones smaller and the pattern updates on the model.",
@@ -34,12 +34,7 @@ export const materialcraft: AppGuide = {
     height: 1350,
     alt: "Connected blocks and a glazed green tile on a rounded cube in MaterialCraft on Mac",
   },
-  slides: [
-    {
-      src: "/store-preview/guides/materialcraft/stone-wall-materialcraft.webp",
-      alt: "Stone wall on a cylinder and in a flat preview beside the graph, with Stones across set to 11, Surface grain to 0.55 and Gap width to 2.50",
-    },
-  ],
+  slides: [],
   headline: "Will MaterialCraft feel familiar after Designer?",
   body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:

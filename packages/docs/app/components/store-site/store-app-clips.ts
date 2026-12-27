@@ -3,7 +3,7 @@ import {
   appflowyCrew,
   dbeaverFerries,
   actualBudgetRegister,
-  cadcraftPlan,
+  cadcraftMenu,
   marimoGarden,
   materialcraftAtomic,
   mermaidTickets,
@@ -234,7 +234,7 @@ const clips: Record<string, AppClip> = {
   storybook: storybookThemes,
   marimo: marimoGarden,
   pixelorama: pixeloramaHeart,
-  cadcraft: cadcraftPlan,
+  cadcraft: cadcraftMenu,
 };
 
 export function appClip(app: Pick<App, "id">): AppClip | undefined {

@@ -354,8 +354,8 @@ it.each([
   { rounds: [0, 1, 2, 3], problem: "Missing round numbers" },
   { rounds: [1, 2, 3, null], problem: "Missing round numbers" },
   { rounds: [1, 2, 3, "4"], problem: "Missing round numbers" },
-  { rounds: [1, 2], problem: "Needs three to six rounds" },
-  { rounds: [1, 2, 3, 4, 5, 6, 7], problem: "Needs three to six rounds" },
+  { rounds: [1, 2], problem: "Needs three to five rounds" },
+  { rounds: [1, 2, 3, 4, 5, 6], problem: "Needs three to five rounds" },
 ])("stops at rounds $rounds, even in a quick job", ({ rounds, problem }) => {
   const trial = trialOf([pair(1, 1), pair(1, 1), pair(1, 1), pair(0.3, 0.3)]);
   const broken = JSON.parse(JSON.stringify(trial)) as Trial;
@@ -381,19 +381,6 @@ it("stops when one app is missing a round or lists a job twice", () => {
   ).toThrow("Apps ran different rounds: Job 0");
   expect(change((all) => [...all, ...all.slice(0, 1)])).toThrow(
     "Unclear task name: Job 0",
-  );
-});
-
-it("accepts six rounds, and stops at seven", () => {
-  const six = pair([1, 1, 1, 1, 1, 1], [1.1, 1.2, 1.25, 1.3, 1.35, 1.4]);
-  const graded = speedScores(names, trialOf([six, six, six]));
-  expect(graded[1]?.score).toBeGreaterThan(0);
-  const seven = pair(
-    [1, 1, 1, 1, 1, 1, 1],
-    [1.1, 1.2, 1.25, 1.3, 1.35, 1.4, 1.5],
-  );
-  expect(() => speedScores(names, trialOf([seven, seven, seven]))).toThrow(
-    "Needs three to six rounds: Job 0",
   );
 });
 

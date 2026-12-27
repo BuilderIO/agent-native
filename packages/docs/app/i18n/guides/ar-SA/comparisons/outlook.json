@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**هل تفكر في ترك Outlook؟ هل يستطيع Thunderbird أو MailCraft التعامل مع بريد العمل وأرشيف Outlook القديم؟** Thunderbird تطبيق مجاني للبريد والتقويم، ويدعم استخدام عدة حسابات في الوقت نفسه. يعيد MailCraft تصميم المجلدات ولوحة القراءة والشريط إلى هيئة Outlook الكلاسيكي."
+      "h": "ce9e6520a445",
+      "t": "Thunderbird تطبيق مجاني للبريد والتقويم، ويدعم عدة حسابات في الوقت نفسه. يعيد MailCraft المجلدات ولوحة القراءة والشريط المألوف في Outlook الكلاسيكي.\n\n**هل يمكن لـ Thunderbird أو MailCraft التعامل مع بريد العمل وأرشيفات Outlook القديمة؟**"
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -617,8 +617,8 @@
       "t": "لا يمكن اختباره بعد"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "لم نقس وقت Outlook. أجرينا اختبار البريد على Linux، وتوفّر Microsoft تطبيق Outlook لسطح المكتب على Windows وMac."
+      "h": "ada522ea7df9",
+      "t": "لم نقس وقت Outlook. استخدم اختبار البريد رسائل وهمية من دون حساب."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

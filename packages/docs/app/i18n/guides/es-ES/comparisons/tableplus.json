@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "bd42328a2737",
-      "t": "Dos tablas y la consulta que las une ocupan tres pestañas. **¿Puede una alternativa gratuita a TablePlus mantener las tres abiertas** sin abarrotar la pantalla?"
+      "h": "2c9b525d1943",
+      "t": "Dos tablas y la consulta que las combina ocupan tres pestañas. Para quien está acostumbrado a TablePlus, el reto es **mantener las tres abiertas gratis** sin abarrotar la pantalla."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -37,12 +37,12 @@
       "t": "**TablePlus es la opción más ordenada para hacer cambios rápidos y ver gráficos en directo**, aunque la edición gratuita se limita a dos pestañas, dos ventanas y dos filtros avanzados."
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "6b97054346f7",
-      "t": "**Los pequeños cambios no requieren SQL.** Cambia una celda de la tabla y TablePlus la resalta hasta que confirmes los cambios. Además, TablePlus indica que puedes revisar primero el SQL."
+      "h": "06305fb34570",
+      "t": "**Los cambios pequeños no necesitan SQL.** Cambia una celda en la tabla y TablePlus la resalta hasta que confirmas. Su guía también muestra cómo revisar primero el SQL."
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "a52b3a4f7260",
-      "t": "**Puedes convertir un resultado en un gráfico.** En Mac, TablePlus crea gráficos de los resultados de una consulta dentro de la app, y permite combinar gráficos y tablas en un panel en tiempo real."
+      "h": "e1540e223360",
+      "t": "**Puedes convertir un resultado en un gráfico.** En un Mac, TablePlus puede graficar el resultado de una consulta directamente en la app, y su guía también explica cómo juntar gráficos y tablas en un panel en directo."
     },
     "alt:tableplus:orig.rev.good[2]": {
       "h": "57bf3b329b58",
@@ -153,24 +153,24 @@
       "t": "DBeaver Community es una opción gratuita y de código abierto para **mantener abiertas a la vez consultas y tablas relacionadas**. Si la lista de tablas le parece demasiado llena, DBeaver recomienda la vista Simple."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
-      "h": "303db7330aa7",
-      "t": "Una tabla de ferris ficticia en DBeaver. Una consulta conserva solo las filas con 3 o más en la columna bikes_left. Una segunda consulta muestra todos los ferris."
+      "h": "2f3552a6d774",
+      "t": "La misma consulta de ingresos de aerolíneas y sus resultados en DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[1].alt": {
-      "h": "2f3552a6d774",
-      "t": "La misma consulta de ingresos de una aerolínea y sus resultados en DBeaver."
+      "h": "9fcdf009850a",
+      "t": "La base de datos de la aerolínea dibujada como diagrama en DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[2].alt": {
-      "h": "9fcdf009850a",
-      "t": "La base de datos de la aerolínea representada como un diagrama en DBeaver."
+      "h": "7fef52dee7ce",
+      "t": "Un estado de vuelo cambiado y resaltado en el editor de tablas de DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[3].alt": {
-      "h": "7fef52dee7ce",
-      "t": "Un estado de vuelo modificado, resaltado en el editor de tablas de DBeaver."
+      "h": "b2f6be2e463d",
+      "t": "Una ventana en DBeaver que muestra el SQL de un cambio pendiente."
     },
     "alt:tableplus:app:dbeaver.slides[4].alt": {
-      "h": "b2f6be2e463d",
-      "t": "Una ventana de DBeaver que muestra el SQL de un cambio pendiente."
+      "h": "92b9c0aebd29",
+      "t": "Un plan de consulta mostrado como árbol con costes en DBeaver."
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
       "h": "efed7f401978",
@@ -181,16 +181,16 @@
       "t": "**Puedes mantener abierto el trabajo relacionado.** Deja las tablas a ambos lados de una unión en sus propias pestañas mientras revisas el resultado en una tercera."
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "ef851d607954",
-      "t": "**Puedes seguir paso a paso una consulta de PostgreSQL.** DBeaver muestra el plan como un árbol con un coste estimado junto a cada paso, aunque los planes de SQL Server requieren una edición de pago."
+      "h": "2d786002a3f5",
+      "t": "**Puedes seguir una consulta de PostgreSQL paso a paso.** DBeaver muestra el plan como un árbol, con un coste estimado junto a cada paso. Su guía enumera los planes de SQL Server como función de pago."
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "a37dce83d11d",
-      "t": "**Puedes revisar los cambios antes de guardarlos.** Igual que en TablePlus, las celdas modificadas permanecen resaltadas, y DBeaver te permite leer el SQL antes de guardar."
+      "h": "2860d69acf15",
+      "t": "**Sigue pudiendo revisar tus cambios.** Como en TablePlus, una celda cambiada queda resaltada. DBeaver te deja leer el SQL antes de guardar."
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "bc4817c7ba7b",
-      "t": "**Hay más elementos por los que navegar.** Puede que tengas que abrir varias ramas del árbol para llegar a una tabla, aunque DBeaver recomienda la vista Simple para mostrar una lista más corta."
+      "h": "04be33289753",
+      "t": "**Hay más por lo que navegar.** Puede que tengas que abrir varias ramas del árbol para llegar a una tabla. La guía de DBeaver recomienda Simple view para una lista más corta."
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -253,8 +253,8 @@
       "t": "¿Puedes hacer DBeaver menos cargado?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "86cf8bb35d2d",
-      "t": "**Sí, aunque no será tan sencillo como TablePlus.** DBeaver recomienda la vista Simple para acortar el árbol de bases de datos, y puedes ocultar los botones de la barra de herramientas por separado."
+      "h": "2e7fc03b82f9",
+      "t": "**Sí, aunque no será tan minimalista como TablePlus.** La guía de DBeaver recomienda la vista Simple para acortar el árbol de bases de datos de cada conexión. También puede ocultar botones de la barra de herramientas por separado."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -297,8 +297,8 @@
       "t": "**DbGate Community es la opción que necesita si quiere usar MongoDB o Redis gratis en el trabajo**, aunque los gráficos de resultados y las comparaciones de bases de datos cuestan aparte y no hay un panel en directo."
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "637bbfcb9987",
-      "t": "**MongoDB y Redis son gratis.** La edición gratuita de DbGate incluye MongoDB, Redis, Firebird y DuckDB, mientras que DBeaver reserva MongoDB y Redis para los planes de pago."
+      "h": "4533683e4d91",
+      "t": "**MongoDB y Redis son gratis.** DbGate enumera MongoDB, Redis, Firebird y DuckDB entre sus bases de datos compatibles sin marca Premium, así que MongoDB y Redis son gratis aquí donde DBeaver los reserva para ediciones de pago."
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -325,8 +325,8 @@
       "t": "¿Qué deja fuera DbGate gratis?"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "fe1ef235f9c4",
-      "t": "**Gráficos, paneles en tiempo real y comparaciones de bases de datos.** DbGate Community tiene licencia GPL-3.0 y es gratis para cualquier uso, pero los gráficos de resultados, la comparación de bases de datos y el asistente de IA requieren Premium. No hay paneles en tiempo real."
+      "h": "a9a31c626367",
+      "t": "**Gráficos, paneles en directo y comparaciones de bases de datos.** DbGate Community es GPL-3.0 y gratis para cualquier uso, según su creador, pero los gráficos de resultados, la comparación de bases de datos y el asistente de IA necesitan Premium, y DbGate no tiene panel en directo. TablePlus mantiene su ventaja en gráficos."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -385,8 +385,8 @@
       "t": "DBeaver sobre importar conexiones"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "262579d43320",
-      "t": "**Cuenta con volver a configurar tus conexiones.** Tus datos permanecen en la base de datos."
+      "h": "ccbe76fe5840",
+      "t": "Plantéate volver a configurar tus conexiones. Tus datos se quedan en la base de datos."
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -425,8 +425,8 @@
       "t": "No comprobado aquí"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "No comprobamos si DbGate puede importarlas, así que **reserve tiempo para configurarlas de nuevo**."
+      "h": "6273ff1091a2",
+      "t": "No comprobamos si DbGate puede traerlos, así que deja tiempo para volver a configurarlos."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
@@ -661,12 +661,12 @@
       "t": "**Conserve TablePlus para los paneles en tiempo real.** Las dos alternativas gratuitas permiten previsualizar los cambios, pero sus gráficos son de pago."
     },
     "cmp:tableplus:takeaway": {
-      "h": "bfae99b378ea",
-      "t": "**Cámbiate a DBeaver si las dos pestañas de la versión gratuita de TablePlus se te han quedado cortas** y quieres la mayor profundidad, incluidos los planes visuales de consultas de PostgreSQL.\n\n**Cámbiate a DbGate si quieres MongoDB, Redis y un diagrama gratis en una sola app** y no necesitas la app para iPhone ni paneles en tiempo real.\n\n**Quédate con TablePlus si ya lo has pagado y te va bien**, o si usas su app para iPhone o dependes de sus paneles en tiempo real."
+      "h": "b2de72038036",
+      "t": "Si las dos pestañas de la versión gratuita de TablePlus ya se te quedan cortas, DBeaver Community y DbGate Community te permiten tener dos tablas y una consulta abiertas gratis. Cámbiate a DBeaver si necesitas más opciones.\n\n**Cámbiate a DbGate si quieres MongoDB, Redis y un diagrama gratis en una sola app** y no necesitas la app para iPhone ni paneles en tiempo real.\n\nQuédate con TablePlus si ya lo has pagado y te va bien, o si usas su app para iPhone o dependes de sus paneles."
     },
     "cmp:tableplus:method": {
-      "h": "89f6bc1702d4",
-      "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community. Los detalles sobre funciones no probadas, precios, licencias y bases de datos compatibles proceden de la documentación, las páginas de precios y el código fuente público de cada app, incluido DbGate 7.4.0."
+      "h": "4a2958369d36",
+      "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -921,8 +921,8 @@
       "t": "¿Quién debería seguir usando TablePlus?"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "e089f085acef",
-      "t": "**Quédate si ya lo has pagado y te va bien**, o si dependes de sus paneles en tiempo real. La licencia de escritorio de pago único no caduca, y las dos pestañas siguen siendo gratis para siempre.\n\nSi echas de menos la app para iPhone, TablePro también tiene una gratis."
+      "h": "d3bd15e67032",
+      "t": "**Sigue usándolo si ya lo has pagado y te va bien.** La licencia de escritorio de pago único no caduca. También te conviene seguir si dependes de sus paneles en tiempo real. Si echarías de menos la app para iPhone, TablePro tiene una gratuita. Y si dos pestañas te bastan, la versión gratuita no cuesta nada durante todo el tiempo que la necesites."
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",
@@ -943,14 +943,6 @@
     "gr:alternatives/tableplus:DbGate:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Demasiados pocos informes"
-    },
-    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
-      "h": "303db7330aa7",
-      "t": "Una tabla de ferris ficticia en DBeaver. Una consulta conserva solo las filas con 3 o más en la columna bikes_left. Una segunda consulta muestra todos los ferris."
-    },
-    "alt:tableplus:app:dbeaver.slides[5].alt": {
-      "h": "92b9c0aebd29",
-      "t": "Un plan de consulta mostrado como árbol con costes en DBeaver."
     }
   }
 }

@@ -829,9 +829,9 @@ const koKR = {
       "svgedit-merge-shades":
         "비슷한 채우기 색상을 미리 보고 합칠 색상을 선택하세요. 모든 변경 사항을 한 번에 되돌릴 수 있습니다.",
       "graphviz-trace-branch":
-        "DOT 소스를 수정하지 않고 선택한 노드에서 도달할 수 없는 노드를 확인하세요.",
+        "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭해 DOT 소스를 수정하지 않고 도달할 수 없는 노드를 흐리게 표시합니다. Escape 키로 해제합니다.",
       "graphviz-shortest-route":
-        "두 노드 사이에서 간선 수가 가장 적은 경로를 확인하세요.",
+        "시작 노드를 마우스 오른쪽 버튼으로 클릭하고 목적지를 클릭하면 간선이 가장 적은 경로가 강조됩니다.",
       "jsoncrack-create-patch":
         "JSON의 두 버전을 비교하고 변경 사항을 패치로 복사하거나 다운로드하세요.",
       "jsoncrack-find-outliers":
@@ -1031,7 +1031,7 @@ const koKR = {
       "openpencil-merge-shades":
         "아이콘 세트에서 비슷한 채우기와 선을 각 그룹에서 가장 많이 쓰인 색조로 맞추세요.",
       "openpencil-simulate-colorblindness":
-        "색을 다르게 인식하는 사람에게 디자인이 어떻게 보일지 미리 확인하세요.",
+        "채우기를 하나도 바꾸지 않고 차트의 어떤 빨간색 선과 녹색 선이 구분되지 않는지 확인하세요.",
       "openslide-print-handouts":
         "PDF 페이지마다 슬라이드 세 장을 줄이 그어진 메모 공간과 나란히 배치하세요.",
       "pdfcraft-find-duplicates":
@@ -1515,6 +1515,10 @@ const koKR = {
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     threeRecent:
       "최근 직접 사용한 후기가 세 건뿐이라 등급을 매기기에 부족했습니다.",
+    fiveRecent:
+      "최근 직접 사용한 후기가 다섯 건뿐이라 등급을 매기기에 부족했습니다.",
+    graphvizSearch:
+      "Graphviz에 대한 의견은 있었지만 이 웹 편집기를 직접 사용한 최근 후기는 찾지 못했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
     noReports: "이 표본에서 집계된 후기가 없습니다.",
@@ -4394,7 +4398,7 @@ const koKR = {
   },
   speed: {
     imageShrinkersTimed:
-      "Squoosh와 MAZANOKE의 속도는 5,100만 화소 사진으로 측정했으며, PNG 작업이 두 앱의 속도 등급을 결정했습니다. Squoosh는 약 2초, MAZANOKE는 약 1분 45초가 걸렸지만, Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. 이 작업을 빼면 Squoosh는 C, MAZANOKE는 A가 됩니다. 측정한 것은 squoosh.app이며, 저희 ‘받기’ 버튼으로 설치되는 조금 수정된 버전이 아닙니다. TinyPNG는 이 테스트에 포함되지 않았습니다.",
+      "Squoosh와 MAZANOKE의 속도는 5,100만 화소 사진으로 측정했으며, PNG 작업이 두 앱의 속도 등급을 결정했습니다. Squoosh는 약 2초, MAZANOKE는 약 1분 45초가 걸렸지만, Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. 이 작업을 빼면 Squoosh는 C, MAZANOKE는 A가 되고, MAZANOKE의 종합 등급도 D가 아니라 C가 됩니다. 측정한 것은 squoosh.app이며, 저희 ‘받기’ 버튼으로 설치되는 조금 수정된 버전이 아닙니다. TinyPNG는 이 테스트에 포함되지 않았습니다.",
     pictureAppsTimed:
       "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. 측정한 것은 개발사가 공개한 2026년 12월 16일 자 코드의 ComfyUI이며, 저희 ‘받기’ 버튼으로 설치되는 수정된 버전이 아닙니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
     separateTests:

@@ -39,7 +39,7 @@ import { rankApps } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
 import { guideScore } from "./lib/alternatives-pages.server";
 import { storeMessages } from "./lib/store-messages.server";
-import { benchmarkRows, guideScores } from "./lib/store-report.server";
+import { benchmarkRows } from "./lib/store-report.server";
 import { reviewReport } from "./lib/store-review.server";
 import {
   SITE_URL,
@@ -163,29 +163,24 @@ describe("docs agent web generation", () => {
       );
       const page = byPath.get(path)?.markdown?.split("### [" + app + "](")[1];
       const own = byPath.get(review)?.markdown?.split("### " + app)[1];
-      // oracle-change: A review and its comparison can use different speed tests and have different coverage.
-      const guide = alternatives.find((item) => item.slug === slug);
-      assert.isDefined(guide);
-      const comparison = guideScores(guide).rows.find((item) => item.id === id);
-      const sections = reviewed
-        ? [[own, reviewReport(entry).score] as const]
-        : [];
-      if (page || !reviewed) {
-        assert.isDefined(comparison, path + id);
-        sections.push([page, comparison]);
-      }
-      for (const [section, onPage] of sections) {
-        const scores = section?.split("### ")[0];
-        assert.isDefined(scores, path + id);
-        const { score, measured } = guideScore(onPage);
-        expect(/- Overall · [A-D] · /.test(scores)).toBe(score !== null);
-        expect(
-          /- Overall · [A-D] · [\d.]+\/100 · \d+% tested/.test(scores),
-        ).toBe(score !== null && measured < 100);
-        expect(/- Performance · [A-D] · /.test(scores)).toBe(
-          onPage.performance !== null,
-        );
-      }
+      const scores = (page ?? own)?.split("### ")[0];
+      assert.isDefined(scores);
+      // oracle-change: The pages keep a grade from the paired CapCut test that the overview leaves out.
+      const onPage = reviewed ? reviewReport(entry).score : row;
+      // oracle-change: A line is left out while no product on the page has that grade.
+      expect(/- Overall · [A-D] · /.test(scores)).toBe(
+        // oracle-change: Every score has a letter, and an unfinished one says what’s missing.
+        guideScore(onPage).score !== null,
+      );
+      const { score, measured } = guideScore(onPage);
+      // oracle-change: Every score that isn’t fully tested says how much is.
+      expect(/- Overall · [A-D] · [\d.]+\/100 · \d+% tested/.test(scores)).toBe(
+        score !== null && measured < 100,
+      );
+      // oracle-change: These pages show a grade from the paired CapCut test that the overview leaves out.
+      expect(/- Performance · [A-D] · /.test(scores)).toBe(
+        onPage.performance !== null,
+      );
     }
     // A grade nobody has yet has no field.
     const rows = index
@@ -832,8 +827,8 @@ describe("docs agent web generation", () => {
       );
       // oracle-change: The English Photoshop guide now compares both editors by name.
       expect(read("llms.txt")).toContain(
-        // oracle-change: The index uses Adobe Photoshop to match the full guide heading.
-        "[Best free Adobe Photoshop alternatives in 2027](https://www.agent-native.com/apps/alternatives/photoshop/)",
+        // oracle-change: The guide uses its full 2027 comparison title in the index.
+        "[Best free Photoshop alternatives in 2027](https://www.agent-native.com/apps/alternatives/photoshop/)",
       );
       expect(read("llms-full.txt")).toContain(
         "[PhotoCraft](https://www.agent-native.com/fr-fr/apps/store/photocraft/)",

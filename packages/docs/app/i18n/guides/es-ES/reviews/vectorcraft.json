@@ -5,20 +5,20 @@
       "t": "Reseña de VectorCraft: ¿puede sustituir a Illustrator en 2027?"
     },
     "rev:vectorcraft:edition": {
-      "h": "28a5b0b0c715",
-      "t": "Revisado en diciembre de 2026 · Alpha"
+      "h": "dd942fcc3764",
+      "t": "Probado en diciembre de 2026 · VectorCraft 0.25.3, versión web Get instala"
     },
     "rev:vectorcraft:intro": {
-      "h": "2a5e6e08b105",
-      "t": "Después de crear aquí un logotipo o un cartel, **¿cuánto del dibujo seguirá siendo editable** cuando el cliente lo abra en Illustrator? ¿Y será una versión alfa lo bastante estable para un trabajo remunerado?"
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft es una aplicación de dibujo gratuita para crear logotipos, iconos y letras. **¿Qué parte del dibujo sigue siendo editable** cuando un cliente lo abre en Illustrator?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
       "t": "Una alternativa gratuita y de código abierto a Illustrator"
     },
     "rev:vectorcraft:reason": {
-      "h": "8c46760ee75d",
-      "t": "VectorCraft coloca las herramientas, los paneles y los atajos donde los espera quien usa Illustrator, y abre muchos archivos .ai."
+      "h": "edc406476de6",
+      "t": "VectorCraft coloca las herramientas, los paneles y los atajos donde los espera quien usa Illustrator, y sus creadores dicen que abre muchos archivos .ai."
     },
     "rev:vectorcraft:headline": {
       "h": "5b7d87f5d9e4",
@@ -41,12 +41,12 @@
       "t": "Funciones"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "5089817520f6",
-      "t": "**Puede dibujar una colección completa de logotipos en un solo archivo** con varias mesas de trabajo, malla de degradado y vectorización de imágenes. VectorCraft no tiene enlaces para que los clientes revisen el trabajo y no puede dibujar a partir de una descripción escrita."
+      "h": "ff82464df246",
+      "t": "VectorCraft sirve para crear logotipos, iconos, carteles y mapas, con malla de degradado, trazado de imágenes y varias mesas de trabajo en un mismo archivo. **No tiene enlaces de revisión para clientes** y no puede dibujar a partir de una descripción escrita."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "7dc56ad27839",
-      "t": "**Elija VectorCraft para crear sus propios logotipos, iconos y carteles si puede entregar un PDF o SVG.** Sus herramientas y atajos son similares a los de Illustrator, y alcanzó la misma velocidad de apertura que Illustrator con un mapa grande, además de guardar los SVG más rápido.\n\n**Siga usando Illustrator para trabajar con archivos .ai editables, controles de fuentes variables o el uso diario de una tableta.** VectorCraft aún está en fase alfa, así que guarde copias de seguridad y revise cada PDF o SVG exportado antes de entregarlo.\n\nSi busca un editor SVG gratuito y consolidado que admita varias páginas, Inkscape es otra opción."
+      "h": "f1cde19bcfdb",
+      "t": "**Elige VectorCraft para crear tus propias ilustraciones si puedes entregar un PDF o SVG.** Conserva Illustrator para los archivos .ai editables o para el trabajo diario con tableta."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -57,8 +57,8 @@
       "t": "VectorCraft es una aplicación de dibujo gratuita y de código abierto, con una distribución, herramientas y atajos similares a los de Illustrator para crear logotipos, iconos, carteles y mapas. Sus creadores dicen que abre muchos archivos .ai, pero puede que las capas y los efectos dinámicos no se conserven al volver a guardar en .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "2a5e6e08b105",
-      "t": "Después de crear aquí un logotipo o un cartel, **¿cuánto del dibujo seguirá siendo editable** cuando el cliente lo abra en Illustrator? ¿Y será una versión alfa lo bastante estable para un trabajo remunerado?"
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft es una aplicación de dibujo gratuita para crear logotipos, iconos y letras. **¿Qué parte del dibujo sigue siendo editable** cuando un cliente lo abre en Illustrator?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -85,12 +85,12 @@
       "t": "Un dibujo de un velero en VectorCraft, con puntos de ancla en la vela verde y paneles a la derecha"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "43334330dc47",
-      "t": "Summit.svg en VectorCraft muestra crestas montañosas superpuestas y un sol alineado con el punto medio de destino, con cada trazado vectorial conservado en el panel Layers."
+      "h": "e1191e6d5ceb",
+      "t": "Dibujo de un logotipo en VectorCraft con sus trazados conservados durante la edición."
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "43334330dc47",
-      "t": "Summit.svg en VectorCraft muestra crestas montañosas superpuestas y un sol alineado con el punto medio de destino, con cada trazado vectorial conservado en el panel Layers."
+      "h": "e1191e6d5ceb",
+      "t": "Dibujo de un logotipo en VectorCraft con sus trazados conservados durante la edición."
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -153,32 +153,32 @@
       "t": "Abre muchos, según sus creadores"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "207f270b481d",
-      "t": "VectorCraft abre archivos .ai, pero algunos pinceles y efectos se convierten en formas simples."
+      "h": "96ec99c4c581",
+      "t": "Los creadores de VectorCraft dicen que abre archivos .ai, pero algunos pinceles y efectos se convierten en formas simples."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
       "t": "Las capas y los efectos pueden cambiar"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "124dbb1335b6",
-      "t": "**Las capas y los efectos dinámicos pueden cambiar** al guardar como .ai."
+      "h": "d1d1ad133a1b",
+      "t": "Los creadores de VectorCraft advierten de que las capas y los efectos dinámicos pueden cambiar al guardar en .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "11 de 20 superaron nuestra prueba"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "8f6fb113e737",
-      "t": "Compruebe si aparecen **cuadros rosas detrás del texto** y líneas finas sobre zonas sólidas en los mapas. Fueron los problemas más habituales en los ocho dibujos que fallaron. No pudimos evaluar uno de los 20."
+      "h": "5f8b0d8c03c8",
+      "t": "Comprueba si aparecen recuadros rosas detrás del texto y líneas finas sobre zonas de color uniforme en los mapas. Fueron los problemas más frecuentes en los ocho dibujos que fallaron. No pudimos evaluar uno de los 20."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "¿Puedes crear un logotipo a partir de formas simples?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Puede crear un logotipo con formas sencillas y seguir ajustando sus elementos.** Los elementos permanecen separados hasta que usa Pathfinder para unirlos o recortar uno de otro, algo que SVG-Edit no puede hacer."
+      "h": "eb059b8c8052",
+      "t": "**VectorCraft es la mejor opción para crear un logotipo desde cero con formas.** Las piezas se mantienen separadas hasta que usas Pathfinder para unirlas o recortar una con otra, algo que SVG-Edit no puede hacer."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "5a6d68dae916",
@@ -197,8 +197,8 @@
       "t": "**Prueba la tableta antes de trasladar un trabajo de rotulación o ilustración.** En el registro de errores de VectorCraft, hay usuarios que mencionan clics que no se registran y líneas que no responden a la presión, aunque un usuario de Linux dice que una actualización lo solucionó."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "f1192d094d41",
-      "t": "No hemos probado una tableta. Los usuarios también comentan que han tenido que reasignar los atajos para apilar capas en Mac y que los puntos de control se bloquean después de una distorsión de envolvente, así que pruebe primero sus atajos habituales con un dibujo sencillo."
+      "h": "89e15bb19bcf",
+      "t": "No hemos probado una tableta. Para logotipos hechos con ratón, esto importa mucho menos."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -217,8 +217,8 @@
       "t": "¿Puede un desarrollador automatizar un dibujo?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "3b65bf9bf555",
-      "t": "**Un asistente de IA puede dibujar e inspeccionar ilustraciones** mediante el servidor MCP de la aplicación de línea de comandos independiente de VectorCraft. Revisamos el código sin ejecutar el servidor."
+      "h": "1719418492f2",
+      "t": "La aplicación de línea de comandos independiente de VectorCraft incluye un servidor MCP para que un asistente de IA pueda dibujar e inspeccionar ilustraciones. Revisamos el código sin ejecutar el servidor."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -229,8 +229,8 @@
       "t": "¿Puede VectorCraft abrir mis archivos .ai?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "c18bd8eecb07",
-      "t": "**Se abren muchos archivos .ai, pero conserve los originales.** Algunos pinceles y efectos se convierten en formas simples."
+      "h": "b35a67c201b8",
+      "t": "Quienes crean VectorCraft indican que es compatible con .ai. Algunos pinceles y efectos se convierten en formas simples, así que conserva los originales."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "¿Puedo enviar un archivo de VectorCraft a alguien que use Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "c225350aa71a",
-      "t": "**Envíe un PDF para verlo o imprimirlo**, o compruebe un SVG en Illustrator antes de enviarlo para que lo editen. VectorCraft también guarda archivos .ai, pero pueden perderse capas y efectos."
+      "h": "9499fe401c1e",
+      "t": "Envía un PDF para verlo o imprimirlo, o comprueba un SVG en Illustrator antes de enviarlo para que lo editen. VectorCraft también guarda archivos .ai, pero se pueden perder capas y efectos."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "¿Está listo VectorCraft para trabajos remunerados?"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e752b62efc43",
-      "t": "**Empiece con una tarea sencilla que pueda entregar como SVG, PNG o PDF.** VectorCraft aún está en fase alpha, así que guarde copias de seguridad y compruebe el archivo final."
+      "h": "e5630171a58f",
+      "t": "Puede servir para trabajos sencillos en los que entregues un SVG, PNG o PDF. Quienes crean la aplicación aún la consideran una versión inicial, así que guarda copias de seguridad y comprueba el archivo final."
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -265,8 +265,8 @@
       "t": "¿Funciona en un iPad?"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "ecd5f45b442c",
-      "t": "**VectorCraft no tiene app para iPad.** Funciona en ordenadores y en navegadores de escritorio."
+      "h": "d6481b03a250",
+      "t": "A diferencia de Illustrator, VectorCraft no tiene aplicación para iPad. Funciona en ordenadores y en navegadores de escritorio."
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -277,28 +277,28 @@
       "t": "¿Y qué hay de Inkscape?"
     },
     "rev:vectorcraft:qa[5][1]": {
-      "h": "b0cb5e4b6ad9",
-      "t": "**Inkscape es otra opción gratuita para dibujar en SVG.** También permite diseños de varias páginas."
+      "h": "c73c4b226436",
+      "t": "Es una opción gratuita y conocida, con una larga trayectoria y su propia forma de hacer las cosas. Esta guía trata sobre las aplicaciones que puedes obtener y cambiar en Apps & Mods."
     },
     "rev:vectorcraft:qa[5][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "319df4038150",
-      "t": "VectorCraft abre muchos archivos .ai. Algunos pinceles y efectos se convierten en formas simples."
+      "h": "ed5f097da851",
+      "t": "Los creadores de VectorCraft dicen que abre muchos archivos .ai. Algunos pinceles y efectos se convierten en formas simples."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
-      "h": "5d4dc2fd6f0e",
-      "t": "Las capas y los efectos dinámicos pueden cambiar al guardar como .ai."
+      "h": "d1d1ad133a1b",
+      "t": "Los creadores de VectorCraft advierten de que las capas y los efectos dinámicos pueden cambiar al guardar como .ai."
     },
     "rev:vectorcraft:note:combine-and-cut-shapes": {
       "h": "2a47e9916fdb",
       "t": "Use Pathfinder para unir formas o recortar una con otra."
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "b3e36dd165eb",
-      "t": "Puede mantener varias mesas de trabajo en un mismo documento."
+      "h": "70f00dcb3536",
+      "t": "Los creadores de VectorCraft indican que admite varias mesas de trabajo en un mismo documento."
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",
@@ -375,50 +375,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 con la mariposa calcada y una zona marrón en la parte superior del ala"
-    },
-    "rev:vectorcraft:v.bad[2]": {
-      "h": "60c6c45a7dea",
-      "t": "**Tenga en cuenta que la fase alfa puede presentar problemas con el texto y las exportaciones.** Los usuarios comentan que faltan los controles deslizantes de fuentes variables, que el texto de Illustrator pegado se divide en líneas, que los trazos quedan irregulares en los PDF y que aparecen recuadros rosas detrás de las fuentes que faltan en los SVG."
-    },
-    "rev:vectorcraft:story:logo.b[3].t[0]": {
-      "h": "89c5d3a22e64",
-      "t": "En Agent-Native, dos mods de solo lectura ayudan a pulir los iconos antes de exportarlos: Compare gaps marca el espacio irregular en una fila o columna de formas, y Flag fractional edges perfila las formas cuyos bordes quedan entre píxeles enteros a la escala de exportación."
-    },
-    "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "¿Cómo funciona con la tipografía, los archivos de impresión y la automatización?"
-    },
-    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
-      "h": "a83ec4f5efc1",
-      "t": "**VectorCraft incluye las funciones básicas de impresión en papel, pero pruebe la tipografía y los PDF antes de comprometerse con un trabajo.** Admite la exportación PDF/X, estilos de texto reutilizables y Separations Preview, donde vimos la tinta cian por separado sin imprimir."
-    },
-    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
-      "h": "92b77b71e483",
-      "t": "Los usuarios comentan que faltan los controles deslizantes de fuentes variables, que al pegar texto con estilo de Illustrator se divide en líneas separadas y que los trazos quedan irregulares en los PDF exportados. En nuestra prueba de ida y vuelta con SVG, las fuentes que faltaban también generaron recuadros rosas detrás del texto."
-    },
-    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
-      "h": "43f542e7f991",
-      "t": "Para flujos de trabajo de desarrollo o con IA, la aplicación de línea de comandos independiente de VectorCraft incluye un "
-    },
-    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
-      "h": "d938c8168e3a",
-      "t": "servidor MCP"
-    },
-    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
-      "h": "4e98c30f9400",
-      "t": " para dibujar e inspeccionar diseños. Revisamos ese código sin ejecutar el servidor."
-    },
-    "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft exporta SVG, PNG y PDF. Illustrator exporta SVG y PDF; no hemos confirmado que Illustrator permita exportar PNG."
-    },
-    "rev:vectorcraft:note:see-each-ink-before-printing": {
-      "h": "d5fe24ae63a8",
-      "t": "Ambos permiten previsualizar tintas individuales antes de imprimir. En Separations Preview de VectorCraft, el cian aparece en tonos de gris; no hemos imprimido desde la aplicación."
-    },
-    "rev:vectorcraft:note:gradient-mesh": {
-      "h": "2085c4a12dd5",
-      "t": "Ambos admiten mallas de degradado para mezclar colores suavemente sobre una superficie. No hemos probado personalmente la malla de degradado en VectorCraft."
     }
   }
 }

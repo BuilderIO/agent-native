@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "96464d57e16a",
-      "t": "**Denken Sie darüber nach, ChatGPT zu verlassen? Möchten Sie lieber ein Modell auf Ihrem eigenen Computer ausführen oder eines verwenden, das beim Öffnen der App sofort bereit ist?** Jan ist eine Desktop-App, die Sie herunterladen und öffnen können. Das Modell läuft lokal. Bei Open WebUI können Sie das Modell ebenfalls auswählen, sobald Sie einen Server eingerichtet und ein Modell verbunden haben."
+      "h": "1969fc855654",
+      "t": "ChatGPT ist mit einem Modell ausgestattet, das Ihre erste Frage beantworten kann. Bei Jan oder Open WebUI wählen Sie das Modell selbst aus, und **Ihr eigener Computer muss möglicherweise die Denkarbeit übernehmen**."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -409,8 +409,8 @@
       "t": "conversations.json importieren"
     },
     "alt:chatgpt:compat.table.row[0].c[2]": {
-      "h": "13621b6514bd",
-      "t": "Entpacken Sie Ihren ChatGPT-Export und importieren Sie die darin enthaltene Datei conversations.json. **Speichern Sie Bilder und Anhänge separat**. In der Agent-Native-Version ist die Dokumentsuche nicht enthalten."
+      "h": "972639a28fa6",
+      "t": "Entpacken Sie Ihren ChatGPT-Export und importieren Sie die darin enthaltene conversations.json. Speichern Sie Bilder und Anhänge gesondert. Die Agent-Native-Version lässt die Dokumentensuche aus."
     },
     "alt:chatgpt:compat.table.row[1].c[0]": {
       "h": "a8a50594e06f",
@@ -433,8 +433,8 @@
       "t": "Chats von anderen Plattformen importieren"
     },
     "alt:chatgpt:compat.table.row[2].c[2]": {
-      "h": "8b380b37b255",
-      "t": "Um ChatGPT-Unterhaltungen in Gemini zu importieren, benötigen Sie ein privates Google-Konto und müssen mindestens 18 Jahre alt sein. **Der Import ist derzeit im EWR, in der Schweiz und im Vereinigten Königreich nicht verfügbar**. Fügen Sie Dateien bei neuen Chats separat hinzu."
+      "h": "19f4d6143381",
+      "t": "Um ChatGPT-Konversationen in Gemini zu importieren, brauchen Sie ein persönliches Google-Konto und müssen mindestens 18 sein. Der Import ist derzeit im EWR, in der Schweiz oder im Vereinigten Königreich nicht verfügbar. Hängen Sie Dateien für neue Chats gesondert an."
     },
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",

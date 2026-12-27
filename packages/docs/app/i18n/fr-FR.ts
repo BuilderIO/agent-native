@@ -846,9 +846,9 @@ const frFR = {
       "svgedit-merge-shades":
         "Prévisualisez les couleurs de remplissage proches, choisissez les nuances à fusionner et annulez le tout en une fois.",
       "graphviz-trace-branch":
-        "Repérez les nœuds inaccessibles depuis le nœud choisi sans modifier le code DOT.",
+        "Faites un clic droit sur un nœud rendu pour atténuer les nœuds inaccessibles sans réécrire votre source DOT. Appuyez sur Échap pour effacer.",
       "graphviz-shortest-route":
-        "Repérez le chemin qui comporte le moins d’arêtes entre deux nœuds.",
+        "Faites un clic droit sur un nœud de départ, cliquez sur une destination et voyez le trajet avec le moins d’arêtes mis en évidence.",
       "jsoncrack-create-patch":
         "Comparez deux versions de votre JSON et copiez ou téléchargez les changements sous forme de patch.",
       "jsoncrack-find-outliers":
@@ -1054,7 +1054,7 @@ const frFR = {
       "openpencil-merge-shades":
         "Uniformisez les remplissages et contours similaires dans un jeu d’icônes avec la teinte la plus courante de chaque groupe.",
       "openpencil-simulate-colorblindness":
-        "Découvrez comment des personnes qui perçoivent les couleurs différemment pourraient voir votre création.",
+        "Voyez quelles lignes rouges et vertes d’un graphique deviennent indiscernables, sans changer un seul remplissage.",
       "openslide-print-handouts":
         "Placez trois diapositives à côté d’un espace ligné pour les notes sur chaque page du PDF.",
       "pdfcraft-find-duplicates":
@@ -1583,6 +1583,10 @@ const frFR = {
       "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
     threeRecent:
       "Nous avons trouvé trois témoignages directs récents, trop peu pour attribuer une note.",
+    fiveRecent:
+      "Nous avons trouvé cinq témoignages directs récents, trop peu pour attribuer une note.",
+    graphvizSearch:
+      "Nous avons trouvé des avis sur Graphviz, mais aucun témoignage direct récent sur cet éditeur web.",
     designSearch:
       "Nous n’avons trouvé aucun témoignage direct récent de personnes extérieures à l’équipe Agent-Native.",
     noReports: "Aucun avis comptabilisé dans cet échantillon.",
@@ -4524,7 +4528,7 @@ const frFR = {
   },
   speed: {
     imageShrinkersTimed:
-      "Nous avons chronométré Squoosh et MAZANOKE avec une photo de 51 mégapixels, et la tâche PNG décide des deux notes de vitesse. Squoosh a mis environ 2 secondes et MAZANOKE environ 1 minute 45 secondes, mais Squoosh conserve chaque pixel, alors que MAZANOKE réduit les couleurs. Sans cette tâche, Squoosh aurait un C et MAZANOKE un A. Nous avons chronométré squoosh.app, et non la copie légèrement modifiée qu’installe notre bouton Obtenir. TinyPNG ne faisait pas partie de ce test.",
+      "Nous avons chronométré Squoosh et MAZANOKE avec une photo de 51 mégapixels, et la tâche PNG décide des deux notes de vitesse. Squoosh a mis environ 2 secondes et MAZANOKE environ 1 minute 45 secondes, mais Squoosh conserve chaque pixel, alors que MAZANOKE réduit les couleurs. Sans cette tâche, Squoosh aurait un C et MAZANOKE un A, et la note Global de MAZANOKE serait un C au lieu d’un D. Nous avons chronométré squoosh.app, et non la copie légèrement modifiée qu’installe notre bouton Obtenir. TinyPNG ne faisait pas partie de ce test.",
     pictureAppsTimed:
       "Nos notes de vitesse pour InvokeAI et ComfyUI comparent uniquement ces deux applications, avec le même modèle sur le même Mac. Chaque image a tout de même pris au moins une minute dans les deux. Nous avons chronométré ComfyUI à partir du code public de son éditeur daté du 16 décembre 2026, et non la copie modifiée qu’installe notre bouton Obtenir. Midjourney ne faisait pas partie de ce test.",
     separateTests:

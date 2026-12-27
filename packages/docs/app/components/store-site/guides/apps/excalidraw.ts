@@ -20,7 +20,7 @@ export const excalidraw: AppGuide = {
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "When today’s whiteboard session ends, **how do you keep the sketch editable** so your team can pick up where it left off next week?",
+      "Excalidraw gives your guests a shared whiteboard to sketch on. When the meeting ends, **how do you keep the drawing editable** for next week?",
     good: [
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
@@ -47,8 +47,6 @@ export const excalidraw: AppGuide = {
     heading: "Can a teammate pick up your Excalidraw drawing?",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "The grade covers only opening Mermaid flowcharts. You can bring over a flowchart from Miro, but you can’t import a whole board.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -59,10 +57,10 @@ export const excalidraw: AppGuide = {
           ],
         },
         {
-          app: "Mermaid flowcharts (.mmd)",
+          app: "Miro board files",
           cells: [
-            { status: "verified", text: "10 of 10 opened" },
-            "Paste the text into Excalidraw’s Mermaid tool to get editable boxes and arrows. We used published files in the format Miro exports and didn’t test the return trip.",
+            { status: "verified", text: "Opens Miro .mmd flowcharts" },
+            "Miro exports a Mermaid diagram as a .mmd file. Paste its text into Excalidraw’s Mermaid tool and Insert gives editable boxes and arrows. All 10 published .mmd flowcharts we tried opened this way. Opening only: there’s still no way to import a general Miro board.",
           ],
         },
         {

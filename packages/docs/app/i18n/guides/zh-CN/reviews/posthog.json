@@ -4,17 +4,49 @@
       "h": "33e334bf3442",
       "t": "PostHog 评测：它能取代 Amplitude 吗？"
     },
+    "rev:posthog:desc": {
+      "h": "4702869fd8d3",
+      "t": "PostHog 可以帮助工程师从注册量图表追踪到一次录制的访问，并将错误指派给队友。"
+    },
     "rev:posthog:edition": {
       "h": "5c8213bc34a7",
       "t": "评测日期：2026年12月 · PostHog Cloud · 文档和用户反馈"
+    },
+    "rev:posthog:v.intro": {
+      "h": "096df9171853",
+      "t": "**如果关注注册数据的人也负责修复注册表单，PostHog 就很适合。**PostHog 和 Amplitude 都支持从漏斗跳转到录制内容。PostHog 还会把错误归类到问题中，供团队指派处理。 \n\n如果你正从 Amplitude 迁移，请预留时间重新创建仪表板。"
+    },
+    "rev:posthog:v.good[0]": {
+      "h": "9fc986502a5a",
+      "t": "**你可以把错误指派给工程师。**两项服务都支持从漏斗跳转到会话录制，PostHog 还会把错误归类到可指派的问题中。"
+    },
+    "rev:posthog:v.good[1]": {
+      "h": "5f719260bdbd",
+      "t": "**你可以不绑定银行卡就开始使用。**达到免费额度后，数据采集会停止，且不会产生意外账单（但在额度恢复前，新事件会被丢弃）。"
+    },
+    "rev:posthog:v.good[2]": {
+      "h": "eb321e996ff6",
+      "t": "**大部分代码采用 MIT 许可证。**如果数据必须留在自己的服务器上，你可以自行托管 PostHog，但部分企业功能不包含在内。"
+    },
+    "rev:posthog:v.bad[0]": {
+      "h": "fd75c4d63ccc",
+      "t": "**简单的仪表板背后藏着很长的菜单。**图表和问卷、功能开关及错误跟踪等工具放在一起。如果你只需要查看访客数量，要熟悉的功能可能太多了。"
+    },
+    "rev:posthog:v.bad[1]": {
+      "h": "e13a3659470a",
+      "t": "**自行托管就意味着你要负责管理。**你需要安装、更新，并在出问题时修复，因为 PostHog 不为自行托管的版本提供付费支持。有些功能也无法使用，例如按客户公司对数据进行分组。 \n\nPostHog 建议大多数公司使用其托管服务，并表示如果没有大量额外工作，自行托管的版本很难应对超过几十万条事件。"
+    },
+    "rev:posthog:v.bad[2]": {
+      "h": "fd637012182e",
+      "t": "**迁移历史数据需要的不只是免费账户。**PostHog 要求使用付费方案才能导入 Amplitude 事件，尽管导入本身免费。你还需要重新创建已保存的图表和仪表板。"
     },
     "rev:posthog:choice": {
       "h": "116a38119d08",
       "t": "面向工程团队的开源为主的 Amplitude 替代方案"
     },
     "rev:posthog:reason": {
-      "h": "a11a6d5495ff",
-      "t": "PostHog 是面向工程团队的分析服务，集图表、会话录制、错误跟踪和功能标记于一处。它适合需要排查注册流程问题的团队，因为漏斗中的某一步可以直接链接到某位用户离开的录制内容。从 Amplitude 切换过来，意味着要重新创建已保存的图表和仪表板。"
+      "h": "ba8d94436685",
+      "t": "PostHog 将会话录制、错误和功能开关与图表放在一起。如果你从 Amplitude 迁移，请预留时间重新创建团队常用的仪表板。"
     },
     "rev:posthog:headline": {
       "h": "30084cdfbc10",
@@ -37,56 +69,24 @@
       "t": "功能"
     },
     "rev:posthog:tradeoff": {
-      "h": "7a3c7a63cf96",
-      "t": "**想清楚您要跟踪哪些人。**PostHog 的免费套餐允许您根据用户行为保存用户群组，例如访问了注册页面但没有完成注册的用户。Amplitude 的 Plus 套餐提供已保存的用户群组。\n\nPostHog 的免费套餐提供基本路径分析。类似页面归组等高级路径功能需要付费套餐，因此请确认基本视图能否展示您想查看的用户旅程。"
+      "h": "fef795d6b612",
+      "t": "**想想你要跟踪哪些用户。**PostHog 免费方案支持根据用户行为保存用户群组，例如访问注册页面但没有完成注册。Amplitude 则在 Plus 方案中提供已保存的用户群组。 \n\nPostHog 免费方案提供基础路径分析。类似页面分组等高级路径功能需要付费方案，所以请确认基础视图能否展示你想了解的用户旅程。"
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**如果工程师会排查注册流程中的问题，就选择 PostHog。** 他们可以查看录制内容、分配错误，并通过功能标记尝试修复。\n\n切换之前，请根据与已识别用户相关联的事件占比估算费用。\n\n**如果团队已经依赖 Amplitude 的仪表板，而且免费套餐够用，就继续使用 Amplitude。** 您可以免费录制更多访问，而且不用重新创建那些图表。"
+      "h": "d09b1e08f46a",
+      "t": "**如果工程师会调查注册流程中的问题，可以选择 PostHog。**他们可以查看会话录制、指派错误，并通过功能开关测试修复方案。切换前，请根据与已识别用户关联的事件占比估算费用。  \n\n**如果团队已经依赖 Amplitude 的仪表板，且免费方案满足需求，就继续使用 Amplitude。**你可以免费录制更多访问，也不必重新创建那些图表。"
     },
     "rev:posthog:feedback": {
-      "h": "e783d2ab1f00",
-      "t": "我们参考了 PostHog Cloud 和 Amplitude 的官方文档，了解其功能、价格和迁移限制。漏斗和结账示例图由 Amplitude 发布。\n\n用户反馈不包括错误跟踪工具。最后更新于 2026 年 12 月。"
-    },
-    "rev:posthog:desc": {
-      "h": "4702869fd8d3",
-      "t": "PostHog 可以帮助工程师从注册量图表追踪到一次录制的访问，并将错误指派给队友。"
-    },
-    "rev:posthog:v.intro": {
-      "h": "db603d75daf6",
-      "t": "PostHog 将产品分析、会话录制、错误跟踪和功能标记整合在一起。**注册量下降时，它能否让您从图表直接查看某位用户离开的录制会话？**"
-    },
-    "rev:posthog:v.good[0]": {
-      "h": "9fc986502a5a",
-      "t": "**你可以把错误指派给工程师。**两项服务都支持从漏斗跳转到会话录制，PostHog 还会把错误归类到可指派的问题中。"
-    },
-    "rev:posthog:v.good[1]": {
-      "h": "5f719260bdbd",
-      "t": "**你可以不绑定银行卡就开始使用。**达到免费额度后，数据采集会停止，且不会产生意外账单（但在额度恢复前，新事件会被丢弃）。"
-    },
-    "rev:posthog:v.good[2]": {
-      "h": "eb321e996ff6",
-      "t": "**大部分代码采用 MIT 许可证。**如果数据必须留在自己的服务器上，你可以自行托管 PostHog，但部分企业功能不包含在内。"
-    },
-    "rev:posthog:v.bad[0]": {
-      "h": "fd75c4d63ccc",
-      "t": "**简单的仪表板背后藏着很长的菜单。**图表和问卷、功能开关及错误跟踪等工具放在一起。如果你只需要查看访客数量，要熟悉的功能可能太多了。"
-    },
-    "rev:posthog:v.bad[1]": {
-      "h": "8d64412b25f9",
-      "t": "**自行托管意味着您要负责管理。** 您需要安装、更新，并在出问题时进行修复，因为 PostHog 不为自行托管的版本提供付费支持。此外，自行托管版本也缺少部分功能，例如按客户公司对数据分组。\n\nPostHog 建议大多数公司使用其托管服务，并表示如果没有大量额外工作，自行托管版本不太可能处理超过几十万条事件。"
-    },
-    "rev:posthog:v.bad[2]": {
-      "h": "fd637012182e",
-      "t": "**迁移历史数据需要的不只是免费账户。**PostHog 要求使用付费方案才能导入 Amplitude 事件，尽管导入本身免费。你还需要重新创建已保存的图表和仪表板。"
+      "h": "fd39e88690c3",
+      "t": "我们参考了 PostHog Cloud 和 Amplitude 官方文档，了解功能、价格和迁移限制。漏斗和结账流程示意图由 Amplitude 发布。 \n\n用户反馈不包括错误跟踪器中的内容。最后更新于2026年12月。"
     },
     "rev:posthog:compat.heading": {
       "h": "8626329c97a6",
       "t": "可以把 Amplitude 的历史数据迁移到 PostHog 吗？"
     },
     "rev:posthog:compat.body": {
-      "h": "2256d6d3e7e1",
-      "t": "**比较总数前，请先并行运行两项服务。**PostHog 表示它默认会过滤机器人流量，而 Amplitude 不会，因此访客数可能不同。"
+      "h": "cc7ee3a8e90d",
+      "t": "比较总数前，先让两项服务并行运行。PostHog 的指南称其默认会过滤机器人，而 Amplitude 不会，因此访客数量可能不同。"
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -97,8 +97,8 @@
       "t": "迁移内容"
     },
     "rev:posthog:compat.table.takeaway": {
-      "h": "0c8c7c386406",
-      "t": "**您需要付费版 PostHog 才能导入过去的事件。**即便如此，您仍需重新创建图表、仪表板和已保存的用户群组。"
+      "h": "6bd7c6828549",
+      "t": "迁移历史事件需要 PostHog 付费方案。即使完成迁移，你仍需重新创建图表、仪表板和已保存的用户群组。"
     },
     "rev:posthog:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -113,8 +113,8 @@
       "t": "需要付费方案"
     },
     "rev:posthog:compat.table.row[0].c[1]": {
-      "h": "c6ec6306094a",
-      "t": "**PostHog 表示导入本身免费**，且每次最多涵盖一年的数据。大型项目可能需要手动导出。"
+      "h": "14b4187fe8c0",
+      "t": "PostHog 迁移指南称，导入本身免费，每次最多可导入一年的数据。大型项目可能需要手动导出。"
     },
     "rev:posthog:compat.table.row[1].c[0]": {
       "h": "5a57ad10221b",
@@ -129,72 +129,60 @@
       "t": "PostHog 能显示用户在哪一步放弃吗？"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "9602585cbac9",
-      "t": "**可以，而且您可以从流失点跳转到相关录制内容，查看发生了什么。** PostHog 会将漏斗（例如浏览产品、加入购物车、结账）与流失用户的会话录制关联起来。\n\n这样工程师就不必猜测该查看哪个页面。\n\n**刚开始时，数据可能与 Amplitude 不一致。** PostHog 不会统计图表结束日期之后完成的步骤，因此周五注册、周六转化的用户不会出现在结束日期为周五的图表中。有人报告注册量下降之前，请先检查日期范围。"
+      "h": "e45c0ab4d0c8",
+      "t": "**可以，你还能从用户流失处查看当时发生了什么。**PostHog 会将漏斗（例如浏览产品、加入购物车、结账）与离开用户的会话录制关联起来。这样工程师就不用猜测该查看哪个页面。  \n\n**刚开始时，数据不一定和 Amplitude 一致。**PostHog 不会计入图表结束日期之后完成的步骤，因此周五注册、周六转化的用户不会出现在截至周五的图表中。有人报告注册量下降前，请先检查日期范围。"
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "a9f5c4554728",
       "t": "Amplitude 展示的转化漏斗示意图，从欢迎页面到升级页面。"
-    },
-    "rev:posthog:story:experiments.heading": {
-      "h": "ef58d47ad43e",
-      "t": "PostHog 能在向所有人推出更改前先测试吗？"
-    },
-    "rev:posthog:story:experiments.b[0].t[0]": {
-      "h": "74d30bd6d50f",
-      "t": "**可以，PostHog 的免费套餐更适合入门。**功能标记可以只向部分访客展示更改，PostHog 还会展示 "
-    },
-    "rev:posthog:story:experiments.b[0].t[1]": {
-      "h": "1a3f70d23790",
-      "t": "如何比较结果"
-    },
-    "rev:posthog:story:experiments.b[0].t[2]": {
-      "h": "2a9091db5a8c",
-      "t": "。其免费额度每月涵盖一百万次功能标记请求。"
-    },
-    "rev:posthog:story:experiments.b[1].t[0]": {
-      "h": "28cd981cc66a",
-      "t": "Amplitude 的 Free 和 Plus 套餐列出一次只能运行一个实验。其 "
-    },
-    "rev:posthog:story:experiments.b[1].t[1]": {
-      "h": "154baa9f9bc7",
-      "t": "价格页面"
-    },
-    "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "e0dc1e4a840e",
-      "t": " 仅在 Growth 和 Enterprise 套餐中提供结果图表。迁移测试前，请确认您能看到哪些结果。"
-    },
-    "rev:posthog:story:experiments.b[2].t[0]": {
-      "h": "46f3f42f759a",
-      "t": "下方图片是 PostHog 自带的结果页面，使用本地运行的虚构示例数据：原版结账流程的转化率为 25.00%，单步结账变体为 32.95%，快捷结账变体为 29.55%。这些数字仅用于展示页面，并非真实购物者的数据。"
-    },
-    "rev:posthog:story:experiments.b[3].img[0].alt": {
-      "h": "63c43b2b368f",
-      "t": "PostHog 实验结果，标题为 Checkout layouts（示例数据），比较原版结账流程（完成率 25.00%）、单步结账变体（32.95%）和快捷结账变体（29.55%）"
-    },
-    "rev:posthog:story:experiments.b[3].img[0].detail": {
-      "h": "fdc93ed38984",
-      "t": "实验结果（示例数据）"
     },
     "rev:posthog:story:session-replay.heading": {
       "h": "c283cfc4df55",
       "t": "PostHog 能显示哪里出了问题吗？"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "ee256c0d9b32",
-      "t": "**可以，但请先确认它会记录哪些内容，再对客户启用。** 录制内容旁边会显示按时间排列的事件列表，您可以查看用户在错误发生前做了什么。\n\nPostHog 和 Amplitude 默认都会遮盖用户在表单中输入的内容，但页面上的其他文字仍可能显示。\n\n请先在使用虚构数据的测试页面上试用。"
+      "h": "9d8938ba6553",
+      "t": "**可以，但请先确认会录制哪些内容，再对客户启用。**录制内容旁边会显示带时间标记的事件列表，你可以看到用户在出错前做了什么。PostHog 和 Amplitude 默认都会遮盖用户在表单中输入的内容，但页面上的其他文字仍可能显示。 \n\n先用虚构数据在测试页面上试用。"
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "302749f4e56e",
       "t": "Amplitude 展示的结账录制内容及带时间标记的事件列表。"
+    },
+    "rev:posthog:story:experiments.heading": {
+      "h": "ef58d47ad43e",
+      "t": "PostHog 能在向所有人推出更改前先测试吗？"
+    },
+    "rev:posthog:story:experiments.b[0].t[0]": {
+      "h": "a13302be1542",
+      "t": "**可以，而且 PostHog 的免费方案更适合入门。**功能开关可以只向部分访客展示更改，"
+    },
+    "rev:posthog:story:experiments.b[0].t[1]": {
+      "h": "15f6fbedb8f8",
+      "t": "PostHog 的实验指南"
+    },
+    "rev:posthog:story:experiments.b[0].t[2]": {
+      "h": "4f9994adbffa",
+      "t": "介绍了如何比较结果。PostHog 免费额度每月包含一百万次功能开关请求。"
+    },
+    "rev:posthog:story:experiments.b[1].t[0]": {
+      "h": "d0c26d07ccb0",
+      "t": "Amplitude 的 Free 和 Plus 方案每次只支持一个正在进行的实验。其实验结果指南和"
+    },
+    "rev:posthog:story:experiments.b[1].t[1]": {
+      "h": "154baa9f9bc7",
+      "t": "价格页面"
+    },
+    "rev:posthog:story:experiments.b[1].t[2]": {
+      "h": "a96572c6846b",
+      "t": "显示，只有 Growth 和 Enterprise 方案提供结果图表。迁移测试前，请确认你能看到哪些结果。"
     },
     "rev:posthog:qa[0][0]": {
       "h": "659c9e3bff82",
       "t": "超过 PostHog 免费额度后会怎样？"
     },
     "rev:posthog:qa[0][1]": {
-      "h": "3b4d10dd3ed3",
-      "t": "**不添加银行卡时，PostHog 会停止收集数据，也不会向您收费。** 添加银行卡后，超出额度的用量会产生费用。对于支持设置账单上限的产品，请设置上限。\n\nPostHog 表示，延长日志保留时间的费用无法设置上限。短暂宽限期结束后，超出上限的数据会永久丢失。"
+      "h": "6165c5b5e913",
+      "t": "**不绑定银行卡时，PostHog 会停止采集数据，也不会向你收费。**绑定银行卡后，超额使用会产生费用。对于支持设置账单上限的产品，请设置上限。 \n\nPostHog 表示，延长日志保留时间的费用无法设定上限。宽限期结束后，超出限额的数据会永久丢失。"
     },
     "rev:posthog:qa[0][2]": {
       "h": "8ef98396f473",
@@ -205,8 +193,8 @@
       "t": "PostHog 会比 Amplitude 便宜吗？"
     },
     "rev:posthog:qa[1][1]": {
-      "h": "fa064d28e0b4",
-      "t": "**查看与某个人关联的事件数量。** 每月 5 million 个事件时，按 PostHog 公布的费率计算，如果全部是匿名事件，费用约为 $153；如果全部是已识别事件，费用约为 $560。服务器事件默认计为已识别事件。\n\nAmplitude 列出的同等事件量费用为每月 $281，按年计费则为每月 $225。"
+      "h": "b603acec1b0f",
+      "t": "**查看与某个人关联的事件数量。** 每月 5 million 个事件，按 PostHog 公布的费率计算，如果全部是匿名事件，费用约为 $153；如果全部是已识别事件，费用约为 $560。服务器事件默认计为已识别事件。\n\nAmplitude 列出的相同事件量价格为每月 $281，按年付费则为每月 $225。"
     },
     "rev:posthog:qa[1][2]": {
       "h": "3c4c5396b77a",
@@ -217,8 +205,8 @@
       "t": "PostHog 会保留我的数据多久？"
     },
     "rev:posthog:qa[2][1]": {
-      "h": "db1843d311af",
-      "t": "**免费套餐提供一年的事件数据和最多 30 天的录制内容。** 按用量付费可将期限延长至两年和最多 90 天。Amplitude 免费套餐也提供一年的数据和一个月的录制内容，但只能保存 10 个图表。\n\n它的 Plus 套餐不限制图表数量。"
+      "h": "33354fb5ed05",
+      "t": "**免费方案保留一年的事件数据，录制内容最长保留 30 天。**按量付费后，事件数据保留时间延长至两年，录制内容最长保留 90 天。Amplitude 免费方案同样提供一年数据和一个月录制内容，但只能保存 10 个图表。 \n\nPlus 方案没有图表数量限制。"
     },
     "rev:posthog:qa[2][2]": {
       "h": "6597005dd802",
@@ -253,8 +241,8 @@
       "t": "PostHog 的 AI 能回答有关我的数据的问题吗？"
     },
     "rev:posthog:qa[5][1]": {
-      "h": "7ff5f1643577",
-      "t": "**可以，在 PostHog Cloud 上**，前提是管理员已启用 PostHog AI。它可以根据自然语言问题创建图表、编写 SQL 并查找录制内容，每月提供 500 个免费额度，超出部分每个额度收费 1¢。\n\n自行托管版本不提供此功能。Amplitude 在所有套餐中都包含 AI 智能体，包括 Free 套餐。"
+      "h": "24190c7c3b99",
+      "t": "**是的，PostHog Cloud 可以使用**，前提是管理员启用了 PostHog AI。它可以根据简单的英文问题制作图表、编写 SQL 并查找录屏；每月提供 500 个免费积分，超出部分每个积分收费 1¢。\n\n自托管版本不提供此功能。Amplitude 的所有套餐（包括 Free）都包含 AI 代理。"
     },
     "rev:posthog:qa[5][2]": {
       "h": "919f89cc46e5",
@@ -265,8 +253,8 @@
       "t": "PostHog 会用我的数据训练 AI 吗？"
     },
     "rev:posthog:qa[6][1]": {
-      "h": "26862b36a5da",
-      "t": "**在其美国服务器上，除非您选择退出，否则数据可能会被使用。** 管理员可以在组织设置中关闭此选项。欧盟服务器默认关闭。\n\nPostHog 表示会先将这些数据匿名化，也不会让其他公司用这些数据训练模型。其 AI 功能会将您的数据传给 Anthropic、OpenAI 和 Google，管理员可以关闭这些功能。\n\nAmplitude 表示不会使用您的数据训练生成式 AI 或供多个客户共用的模型。"
+      "h": "36df72881eb0",
+      "t": "**在美国服务器上会，除非您选择退出。**管理员可以在组织设置中关闭此功能。在欧盟服务器上，此功能默认关闭。\n\nPostHog 表示会先将这些数据匿名化，也不会允许其他公司用这些数据训练模型。它的 AI 功能会将您的数据传给 Anthropic、OpenAI 和 Google，管理员可以关闭这些功能。\n\nAmplitude 表示不会使用您的数据来训练生成式 AI 或客户共用的模型。"
     },
     "rev:posthog:qa[6][2]": {
       "h": "024931c345f1",
@@ -289,8 +277,8 @@
       "t": "有家公司让**整个团队都用上了 Amplitude**，从工程师到设计师都是如此。另一位用户喜欢它慷慨的免费套餐。"
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "有人觉得**价格涨幅**很大。还有人发现，即使有匹配项，按姓名部分搜索也会返回无结果。"
+      "h": "fd3ba4e0c4f5",
+      "t": "一位用户觉得**价格涨幅**很大。另一位用户花了好几天才做出有用的图表。"
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -309,12 +297,12 @@
       "t": "Hacker News，2023"
     },
     "rev:posthog:rep:fb[0].q[2].text": {
-      "h": "e432079b8562",
-      "t": "部分名称或前缀搜索（例如名字或电子邮件前缀）会返回无结果，即使存在匹配用户也是如此。"
+      "h": "1df8de8e4d12",
+      "t": "我在 Amplitude 上花了好几天，想做出一张有用的图表，结果都没能专心做自己的产品。"
     },
     "rev:posthog:rep:fb[0].q[2].source": {
-      "h": "bf8530c280ec",
-      "t": "Amplitude 社区，2026 年，关于查找用户"
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
     },
     "rev:posthog:rep:fb[1].love": {
       "h": "7d66d288fc23",
@@ -404,6 +392,38 @@
       "h": "a9f5c4554728",
       "t": "我可以问它产品相关的问题，让它细分和分析数据等。它很擅长梳理我的事件数据、进行分析、制作仪表板等。"
     },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "Hacker News，2026"
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "Hacker News，2024"
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "Hacker News，2025"
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "Hacker News，2026"
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
     "gr:reviews/posthog:Amplitude:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "未测试"
@@ -428,61 +448,29 @@
       "h": "a1854e1350e4",
       "t": "我们还没有测试这些工具之间迁移历史事件、图表和设置的效果。"
     },
+    "gr:reviews/posthog:PostHog:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "未测试"
+    },
+    "gr:reviews/posthog:PostHog:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Amplitude 只能通过已登录的在线账号使用，因此我们还没有将它与 PostHog 进行计时比较。"
+    },
     "gr:reviews/posthog:PostHog:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "我们在 Linux 上测试了 PostHog 和 Umami 的速度。只有两项任务耗时足够长，可以纳入统计。评定速度等级需要三项任务。"
+      "h": "7f80c4798cba",
+      "t": "暂时无法测试"
     },
     "gr:reviews/posthog:PostHog:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
+      "h": "6cd49c0652e4",
+      "t": "Amplitude 只能通过已登录的在线账号使用，因此我们还没有将 Umami 与它进行计时比较。"
     },
     "gr:reviews/posthog:Umami:Performance.s": {
-      "h": "4378f62292c3",
-      "t": "我们在 Linux 上测试了 PostHog 和 Umami 的速度。只有两项任务耗时足够长，可以纳入统计。评定速度等级需要三项任务。"
+      "h": "7ee2e2e4d64b",
+      "t": "未测试"
     },
     "gr:reviews/posthog:Umami:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评级"
-    },
-    "rev:posthog:note:event-charts": {
-      "h": "367b8654bfad",
-      "t": "Amplitude 和 PostHog 都可以按时间绘制事件发生频率，并按某个属性拆分数据。Amplitude 的免费方案最多可保存十个图表。"
-    },
-    "rev:posthog:note:dashboards": {
-      "h": "2fb1bca3bbfa",
-      "t": "Amplitude 和 PostHog 都可以将多个图表放在一个页面上，方便与团队成员分享。在 Amplitude 中，没有账号的人需要通过公开链接查看内容，而公开链接需要 Startups、Growth 或 Enterprise 方案。"
-    },
-    "rev:posthog:note:conversion-funnels": {
-      "h": "381f1548a3c7",
-      "t": "比较转化率前，请先确保步骤顺序和时间范围一致。"
-    },
-    "rev:posthog:note:retention-windows": {
-      "h": "a282f23f707f",
-      "t": "Amplitude 和 PostHog 都有留存图表。"
-    },
-    "rev:posthog:note:export-data": {
-      "h": "9ccff5256072",
-      "t": "Amplitude 和 PostHog 都可以将图表数据导出为 CSV 文件。"
-    },
-    "rev:posthog:note:user-paths": {
-      "h": "b648f4f336ae",
-      "t": "Amplitude 将此功能称为 Journeys。PostHog 的免费方案提供基本路径分析。高级路径功能（例如将相似页面分组）需要付费方案。"
-    },
-    "rev:posthog:note:session-replay": {
-      "h": "896ce8b91572",
-      "t": "在开启录制之前，没有任何应用可以回放访问记录。"
-    },
-    "rev:posthog:note:feature-flags": {
-      "h": "e748f6df5688",
-      "t": "Amplitude 和 PostHog 的免费方案都包含功能标记。"
-    },
-    "rev:posthog:note:replay-masking": {
-      "h": "7f5511f36779",
-      "t": "填写表单前，请分别检查文本字段和其他表单字段。PostHog 和 Amplitude 默认会遮蔽用户在表单中输入的内容，但页面上的其他文字仍可能显示。"
-    },
-    "rev:posthog:note:user-activity": {
-      "h": "065220b7dd90",
-      "t": "两者都会打开某位用户的页面并列出其事件。Amplitude 按会话分组，最新的排在最前面。PostHog 还支持搜索和筛选。"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     }
   }
 }

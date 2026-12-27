@@ -5,8 +5,8 @@
       "t": "Eine Kollegin oder ein Kollege bittet Sie, eine Klausel auf Seite 12 eines Vertrags zu prüfen. Wenn Sie ihn in einer kostenlosen Word-Alternative öffnen, **bedeutet Seite 12 für Sie beide dann noch dasselbe**?"
     },
     "alt:word:overview": {
-      "h": "c47e34e68b6f",
-      "t": "**Prüfen Sie nachverfolgte Änderungen, Fußnoten und Seitenumbrüche in dem Editor, den Ihre Leser verwenden.** Alle vier Alternativen sind kostenlos für Mac, Windows und Linux.\n\nWordCraft bietet vertraute Registerkarten, während Sie in LibreOffice Writer einen langen Bericht über die Seitenleiste verwalten können. In ONLYOFFICE kann ein Team dieselbe Online-Kopie bearbeiten. Laut GenOffice kann der Assistent Änderungen als nachverfolgte Änderungen anzeigen."
+      "h": "c34e8b659a8e",
+      "t": "Mit der Seitenleiste von LibreOffice Writer können Sie einen langen Bericht gut verwalten. WordCraft bietet vertraute Registerkarten und Formatvorlagen. In ONLYOFFICE kann ein Team online an derselben Datei arbeiten. Laut den Entwicklern kann GenOffice Docs Änderungen eines KI-Assistenten als nachverfolgte Änderungen anzeigen. Alle vier Programme sind kostenlos für Mac, Windows und Linux erhältlich. **Prüfen Sie nachverfolgte Änderungen, Fußnoten und Seitenumbrüche in dem Editor, den Ihre Leser verwenden.**"
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**Das Layout bleibt oft ähnlich.** Von den vier Editoren behielt WordCraft beim PDF-Export am häufigsten die ursprüngliche Wortposition bei."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "7808abed8b18",
-      "t": "**Die Änderungen jeder prüfenden Person haben eine eigene Farbe.** Kommentare stehen neben dem Text. Dateien, die mit dem Kommandozeilenwerkzeug von WordCraft gespeichert wurden, enthielten die nachverfolgten Änderungen weiterhin. Wir haben diese Kopien jedoch nicht in Word geöffnet."
+      "h": "88d6c2484629",
+      "t": "**Änderungsmarkierungen bleiben sichtbar.** WordCraft zeigt die Änderungen jeder Person in einer anderen Farbe an, Kommentare stehen neben dem Text. Wir fanden nachverfolgte Änderungen auch in den Dateien, die das Befehlszeilenwerkzeug gespeichert hatte."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -213,20 +213,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "2664d17eb383",
-      "t": "Ich kann über ibus-unikey, m17n kein Vietnamesisch eingeben"
+      "h": "50aedac4521f",
+      "t": "Wordcraft hat den Abstand nach Absätzen nicht erkannt, und ich konnte „Remove spacing after paragraph“ nicht verwenden. In Word hat es funktioniert."
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "3b4cf2f27654",
-      "t": "Bewertungen im Linux-App-Store, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "Was passiert, wenn WordCraft während des Schreibens abstürzt?"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "2138a13b8a34",
-      "t": "**Bewahren Sie wichtige Entwürfe zusätzlich als separate Sicherung auf.** Die Desktop-App von WordCraft speichert Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der Webversion nicht geprüft."
+      "h": "4a726e96c492",
+      "t": "Laut der Dokumentation von WordCraft speichert die Desktop-App Wiederherstellungskopien, außer bei passwortgeschützten Dateien. Wir haben die Wiederherstellung in der Web-Version nicht geprüft. Erstellen Sie für wichtige Entwürfe ein separates Backup."
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -293,8 +293,8 @@
       "t": "**Auch bei mehreren hundert Seiten bewährt es sich.** Eine Person hat darin eine ganze Dissertation geschrieben, und eine andere findet es angenehm, dort einen Roman zu verfassen. Ändern Sie eine Überschriftenvorlage, übernehmen alle Kapitel die Änderung."
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "fddd1d611ad8",
-      "t": "**Einige Word-Makros können in Writer ausgeführt werden.** Möglicherweise müssen Sie sie vorher bearbeiten. WordCraft und ONLYOFFICE können keine Word-Makros ausführen."
+      "h": "6d29ae98f457",
+      "t": "**Einige Word-Makros lassen sich ausführen.** Laut der LibreOffice-Hilfe müssen Sie sie möglicherweise zuerst bearbeiten. WordCraft und ONLYOFFICE können keine Word-Makros ausführen."
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**Prüfen Sie Bildunterschriften und Kommentare.** In einigen aus ONLYOFFICE gespeicherten Dokumenten liefen Wörter in Bildunterschriften zusammen, und bei einigen ausgeblendeten Kommentaren ging der Seitenverweis verloren."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e8311d8bd952",
-      "t": "**Für den Seriendruck brauchen Sie ein Online-Dokument.** Sie können eine Namensliste nicht mit einem Brief zusammenführen, der auf Ihrem Computer gespeichert ist. Makros, die für Word geschrieben wurden, müssen ebenfalls neu geschrieben werden."
+      "h": "e21c92621afd",
+      "t": "**Für den Seriendruck wird ein Online-Dokument benötigt.** Laut der ONLYOFFICE-Hilfe können Sie eine Namensliste nicht in einen Brief übernehmen, der auf Ihrem Computer gespeichert ist. Auch für Word geschriebene Makros müssen neu geschrieben werden."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "GenOffice Docs ist ein Textverarbeitungsprogramm mit einem Assistenten neben der Seite. Die Entwickler sagen, Sie können ihn bitten, einen Abschnitt umzuschreiben, oder das Fenster schließen und wie in Word schreiben."
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "380b75689162",
-      "t": "**Sie können eine KI-Überarbeitung prüfen, bevor Sie sie übernehmen.** Laut GenOffice markiert der Assistent seine Änderungen, wenn „Track Changes“ aktiviert ist. So können Sie jede einzelne annehmen oder ablehnen."
+      "h": "494ef3b1ac4f",
+      "t": "**Sie behalten die Kontrolle über die KI.** Die Entwickler sagen, dass die Änderungen der KI bei aktivierter Änderungsverfolgung als nachverfolgte Änderungen angezeigt werden. So können Sie die passenden übernehmen und den Rest verwerfen."
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",
@@ -625,8 +625,8 @@
       "t": "15 von 22"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "bb58e7ff8ec3",
-      "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die **Fußnoten bei 8 statt bei 1**."
+      "h": "2fd1b761e033",
+      "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die Fußnoten bei 8 statt bei 1."
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -637,8 +637,8 @@
       "t": "18 von 22"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "13b3bf1ad76c",
-      "t": "In einigen anderen Dateien, die im Desktop-Fenster gespeichert wurden, verloren **ausgeblendete Kommentare ihre Verknüpfung mit der Seite** und Wörter liefen in Bildunterschriften zusammen."
+      "h": "ef533f7b084f",
+      "t": "In einigen anderen Dateien, die über das Desktop-Fenster gespeichert wurden, verloren ausgeblendete Kommentare ihre Verknüpfung mit der Seite, und Wörter liefen in Bildunterschriften zusammen."
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -649,8 +649,8 @@
       "t": "18 von 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "091505c2096d",
-      "t": "In einem separaten Dokument mit aktivierter Änderungsverfolgung wurde **eine neue Änderung als gewöhnlicher Text gespeichert**. In mehreren PDFs der Vereinten Nationen fehlte der Briefkopf."
+      "h": "e24e55c803fb",
+      "t": "In einem separaten Dokument mit aktivierter Änderungsverfolgung wurde eine neue Änderung als gewöhnlicher Text gespeichert. Bei mehreren PDFs der Vereinten Nationen fehlte der Briefkopf."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",

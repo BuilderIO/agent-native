@@ -34,13 +34,13 @@ export const clips: AppGuide = {
   },
   slides: [],
   headline: "Does Agent-Native Clips feel like Loom?",
-  body: "**You record your screen, stop and send a link**, just as in Loom. Each recording has its own page where people can react or leave a comment at a particular moment in the video.",
+  body: "As in Loom, **you record your screen, stop and send a link.**\n\n**Each recording has its own page** where people can react or leave a comment at a particular moment in the video.",
   result:
     "**You can trim and split recordings on the timeline for free.** Storage and AI features can cost extra.",
-  snag: "**You have to switch the editor on first**, because it’s still a preview.",
+  snag: "**Keep Loom for phone demos.** We found no Clips phone app for recording your screen.",
   comparison: "Features",
   tradeoff:
-    "**Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\n**Loom stores your videos for you** and writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
+    "Loom stores your videos for you.\n\n**Clips lets you trim recordings and add passwords for free.** Its free Chrome extension can include browser logs in bug reports. Loom charges for those features.\n\nLoom writes transcripts on every plan. Clips tries to transcribe on your device first and can use AI credits as a backup.",
   compatibility: {
     heading: "Can I move my Loom videos to Agent-Native Clips?",
     table: {
@@ -107,7 +107,6 @@ export const clips: AppGuide = {
   reports: [
     {
       name: "Agent-Native Clips",
-      miss: "**Playback from your own storage failed for one person.** This is a bug report on GitHub, now closed, and we don’t count those as reviews.",
       quotes: [
         {
           text: "On clips.agent-native.com, playback fails for every clip in my workspace, which uses bring-your-own S3 storage (workspace S3_* keys).",
@@ -161,6 +160,7 @@ export const clips: AppGuide = {
             "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
           ],
         },
+        { text: ["The editor is still a preview that you have to switch on."] },
         {
           images: [
             {
@@ -186,9 +186,10 @@ export const clips: AppGuide = {
         },
         {
           text: [
-            "Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it. If you can, hide private details before you record.",
+            "Burning it in makes a new video and deletes the original for good, so check that the box covers every address first. Watch the finished video before you share it.",
           ],
         },
+        { text: ["If you can, hide private details before you record."] },
         {
           images: [
             {

@@ -9,12 +9,12 @@
       "t": "Super Productivity는 매일 타이머와 계획을 제공하고, 작업은 내 기기에 보관합니다. Vikunja에서는 다른 사람과 프로젝트를 공유할 수 있습니다.\n\n두 앱 모두 Todoist 가져오기 기능을 제공하지만, 실제 계정으로 옮겨 보지는 않았습니다. 가져온 뒤 날짜, 반복 설정, 라벨을 확인하세요."
     },
     "alt:todoist:orig.intro": {
-      "h": "4f0866e2d21c",
-      "t": "Todoist는 평범한 문장을 입력하면 **날짜가 이미 설정된 반복 작업으로 바꿔 줍니다.**"
+      "h": "64ea71131212",
+      "t": "Todoist는 입력한 문장을 날짜가 있는 할 일로 바꾸는 할 일 목록입니다."
     },
     "alt:todoist:orig.rev.intro": {
-      "h": "a1c9946f5cbf",
-      "t": "Todoist는 문장을 입력해 만드는 간단한 할 일 목록입니다. “매주 금요일에 화초에 물 주기”라고 쓰면 **날짜가 이미 설정된 반복 작업**이 만들어집니다.\n\n그러면 오늘 보기에서 모든 프로젝트의 마감 작업을 모아 보여 주므로 내일까지 나머지는 신경 쓰지 않아도 됩니다."
+      "h": "104fa3facfb1",
+      "t": "Todoist는 문장을 입력해 사용하는 간단한 목록입니다. “매주 금요일마다 화초에 물 주기”라고 입력하면 날짜가 설정된 반복 작업이 만들어집니다.\n\n그러면 Today 보기에서 모든 프로젝트의 마감 작업을 모아 보여 주므로, 내일까지 나머지는 신경 쓰지 않아도 됩니다."
     },
     "alt:todoist:orig.rev.good[0]": {
       "h": "4cfd12212ec5",
@@ -97,8 +97,8 @@
       "t": "Todoist 도움말 페이지"
     },
     "alt:todoist:app:super-productivity.intro": {
-      "h": "0a5794efbc1f",
-      "t": "Super Productivity는 **모든 작업에 타이머가 있고 하루별 계획을 세울 수 있는** 무료 할 일 목록 앱입니다."
+      "h": "03d430a22aa9",
+      "t": "Super Productivity는 모든 할 일에 타이머와 하루 계획을 갖춘 무료 할 일 목록입니다."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
       "h": "2e33db863653",
@@ -129,16 +129,16 @@
       "t": "Super Productivity는 스톱워치가 포함된 할 일 목록입니다. 각 작업에 걸릴 시간을 예상하고, 시작할 때 타이머를 켜면 작업하는 동안 시간을 기록합니다.\n\n하루가 끝나면 완료한 작업 목록과 함께 **시간을 어디에 썼는지 기록**도 확인할 수 있습니다."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
-      "h": "c14c27033d24",
-      "t": "**오늘 할 일을 하루 안에 끝낼 수 있는지 확인할 수 있습니다.** Super Productivity에 따르면 플래너가 날짜별 예상 시간을 합산합니다."
+      "h": "cecb5f8d49d8",
+      "t": "**하루 일이 들어갈지 볼 수 있습니다.** Super Productivity 가이드는 플래너가 하루마다 추정을 합산한다고 말합니다."
     },
     "alt:todoist:app:super-productivity.rev.good[1]": {
       "h": "f21dd871653a",
       "t": "**전부 무료로, 계정 없이 얻습니다.** 반복 할 일, 리마인더, 타이머, 집중 세션은 유료 요금제에 묶여 있지 않습니다. 그런 요금제가 없습니다."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "9c971819333d",
-      "t": "**Todoist 프로젝트를 가져올 수 있습니다.** Super Productivity에 따르면 가져오기 기능으로 진행 중인 작업, 하위 작업, 레이블, 마감일을 목록을 바꾸지 않고 가져옵니다. Todoist 설정 키가 필요하며 CSV 파일은 읽을 수 없습니다."
+      "h": "c950e49d1d7c",
+      "t": "**Todoist 프로젝트를 가져올 수 있습니다.** 가이드에 따르면 가져오기 기능은 미완료 작업, 하위 작업, 라벨, 마감일을 가져옵니다. 가져올 프로젝트를 선택할 수 있고 기존 항목은 변경되지 않습니다. Todoist 설정 키가 필요하며 CSV 파일은 읽을 수 없습니다."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -209,8 +209,8 @@
       "t": "Super Productivity 가이드"
     },
     "alt:todoist:app:vikunja.intro": {
-      "h": "b309e8485760",
-      "t": "Vikunja는 **자체 서버에서 운영할 수 있는 공유 프로젝트**를 위한 무료 작업 관리 앱입니다."
+      "h": "3f2589de2e1b",
+      "t": "Vikunja는 한 사람이나 팀 전체용 무료 할 일 앱으로, 자신의 서버에서 실행할 수 있습니다."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
       "h": "588e66a7e159",
@@ -277,8 +277,8 @@
       "t": "Vikunja가 제 Todoist 계정을 가져올 수 있나요?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "88e93c2b241a",
-      "t": "가능합니다. 다만 자체 서버에서는 Todoist 옵션이 기본적으로 꺼져 있으며, 서버 관리자가 Todoist 개발자 사이트에서 받은 키로 활성화해야 합니다. Vikunja는 CSV 파일도 가져옵니다. 먼저 제목과 마감일 열을 설정하세요. 그렇지 않으면 작업에 제목과 날짜가 표시되지 않습니다."
+      "h": "c737310d9153",
+      "t": "네, 하지만 자체 서버에서는 Todoist 가져오기 기능이 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist 개발자 사이트에서 키를 받아 기능을 켜야 합니다. Vikunja 가이드에는 CSV 가져오기도 안내되어 있습니다. 먼저 제목과 마감일 열을 지정하지 않으면 작업이 제목과 날짜 없이 가져와집니다."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -321,8 +321,8 @@
       "t": "Todoist 프로젝트와 할 일을 가져갈 수 있나요?"
     },
     "alt:todoist:compat.body": {
-      "h": "13b492114729",
-      "t": "**먼저 프로젝트 하나를 옮겨 원본과 비교해 보세요.** 두 앱 모두 실제 Todoist 계정으로 테스트하지 않았습니다.\n\n간단한 CSV 테스트에서 Vikunja는 “매주 금요일” 마감 작업의 날짜와 반복 설정을 알림 없이 누락했습니다."
+      "h": "7f7b7b9732ee",
+      "t": "**먼저 프로젝트 하나를 옮겨 원본과 비교해 보세요.** 두 앱 모두 실제 Todoist 계정으로 테스트하지 않았습니다.\n\nTodoist 형식으로 만든 두 행짜리 CSV 파일로 Vikunja 가져오기를 시험했더니, “매주 금요일” 마감 작업의 날짜와 반복 설정이 경고 없이 사라졌습니다."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -353,8 +353,8 @@
       "t": "CSV 파일을 읽을 수 없음"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "e4ddd9e548e1",
-      "t": "Super Productivity에 따르면 진행 중인 작업, 레이블, 마감일을 가져올 수 있습니다. **섹션, 알림, 첨부 파일은 가져오지 않습니다.**"
+      "h": "d9de4bc2b8d3",
+      "t": "가이드에 따르면 열린 할 일, 레이블, 마감일이 넘어옵니다. 섹션, 리마인더, 첨부 파일은 남습니다."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,20 +365,8 @@
       "t": "열이 결과를 정합니다"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "81b7699cbc76",
-      "t": "자체 서버에서는 Todoist 옵션이 기본적으로 꺼져 있습니다. Vikunja의 CSV 열 선택 기능을 사용하면 **작업 제목과 날짜가 없는 상태로 가져오게 됩니다**."
-    },
-    "orig:todoist:plans": {
-      "h": "a02571f881b4",
-      "t": "Todoist는 개인 프로젝트 5개와 팀 프로젝트 5개까지 무료로 사용할 수 있습니다. Pro는 연간 결제 시 월 $5, 월별 결제 시 월 $7입니다. Business는 연간 결제 시 1인당 월 $8, 월별 결제 시 1인당 월 $10입니다. 세금은 별도입니다. 모든 요금제에서 프로젝트당 진행 중인 작업을 300개까지 저장할 수 있습니다. 2026년 12월 확인."
-    },
-    "orig:todoist:guideLink": {
-      "h": "1dba09cef9f6",
-      "t": "Todoist 대안 보기"
-    },
-    "orig:todoist:ifLink": {
-      "h": "1f630e382176",
-      "t": "Todoist 웹사이트 보기"
+      "h": "f52fd1353624",
+      "t": "자신의 서버에서는 Todoist 옵션이 꺼진 채로 시작합니다. Vikunja 자체 CSV 열 선택으로는 할 일이 제목 없이 날짜 없이 도착했을 것입니다."
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
@@ -525,8 +513,8 @@
       "t": "Todoist는 무료인가요?"
     },
     "cmp:todoist:qa[0][1]": {
-      "h": "17fc304af23e",
-      "t": "**네, 제한이 있습니다.** 무료 요금제에는 개인 프로젝트 5개와 팀 프로젝트 5개가 포함되며, 모든 요금제에서 각 프로젝트의 진행 중인 작업은 최대 300개입니다. Pro는 연간 결제 시 월 $5입니다."
+      "h": "9c8276b0583d",
+      "t": "네, 제한이 있습니다. 무료 요금제에서는 개인 프로젝트 5개와 팀 프로젝트 5개를 만들 수 있습니다. 각 프로젝트에는 미완료 작업을 300개까지 담을 수 있으며, 이 한도는 모든 Todoist 요금제에서 같습니다. Pro는 연간 결제 시 월 $5입니다."
     },
     "cmp:todoist:qa[0][2]": {
       "h": "b768f0d84f7c",
@@ -537,8 +525,8 @@
       "t": "가장 좋은 무료 Todoist 대안은 무엇인가요?"
     },
     "cmp:todoist:qa[1][1]": {
-      "h": "27d13945ecee",
-      "t": "서버를 운영할 수 있다면 **혼자 계획을 세울 때는 Super Productivity, 공유 프로젝트에는 Vikunja**를 선택하세요."
+      "h": "ba8e42445ff0",
+      "t": "혼자 쓴다면 Super Productivity를 추천합니다. 프로젝트를 공유하고 서버를 운영할 수 있다면 Vikunja가 좋습니다."
     },
     "cmp:todoist:qa[1][2]": {
       "h": "5fc713926fcf",
@@ -549,8 +537,8 @@
       "t": "Todoist에서 작업을 옮길 수 있나요?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "584ea12d486b",
-      "t": "**네, 두 앱 모두 Todoist 가져오기 기능을 제공합니다.** Super Productivity는 Todoist 설정에서 받은 키가 필요하고 CSV 파일은 읽을 수 없습니다. 그래도 기록용으로 프로젝트를 각각 CSV로 저장할 수 있습니다."
+      "h": "91983f260b9f",
+      "t": "네. Super Productivity와 Vikunja 모두 작업을 직접 가져올 수 있습니다. Super Productivity에서는 Todoist 설정에서 키를 받아야 합니다. 가져오기 기능은 CSV 파일을 읽을 수 없지만, 각 프로젝트를 CSV 파일로 저장해 기록으로 보관할 수 있습니다."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -561,8 +549,8 @@
       "t": "Super Productivity는 iPhone에서 사용할 수 있나요?"
     },
     "cmp:todoist:qa[3][1]": {
-      "h": "313325ce6530",
-      "t": "**네, Android에서도 가능합니다.** 각 기기에서 동기화를 설정하면 됩니다. Agent-Native 버전은 한 컴퓨터에 작업을 저장하며 동기화하지 않습니다."
+      "h": "54f67d3ba97c",
+      "t": "네, Android에서도 사용할 수 있습니다. 어디서든 같은 작업을 보려면 각 기기에서 동기화를 설정하세요. Agent-Native 버전은 설치한 컴퓨터에 작업을 저장하며 동기화되지 않습니다."
     },
     "cmp:todoist:qa[3][2]": {
       "h": "2e500c4d8cdf",
@@ -573,20 +561,20 @@
       "t": "Todoist는 오픈 소스인가요?"
     },
     "cmp:todoist:qa[4][1]": {
-      "h": "c8afef89b0dc",
-      "t": "**아니요.** Super Productivity와 Vikunja는 오픈 소스입니다."
+      "h": "3df826f30aaa",
+      "t": "아니요. Super Productivity와 Vikunja는 오픈 소스입니다."
     },
     "cmp:todoist:qa[4][2]": {
       "h": "94fe81705a67",
       "t": "Todoist와 Vikunja 비교"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
+      "h": "902a9a736dfb",
+      "t": "이 앱들을 측정하지 않았습니다."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미정"
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -597,12 +585,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
+      "h": "902a9a736dfb",
+      "t": "이 앱들을 측정하지 않았습니다."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미정"
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -613,40 +601,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
+      "h": "902a9a736dfb",
+      "t": "이 앱들을 측정하지 않았습니다."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 미정"
-    },
-    "cmp:todoist:gridIntro": {
-      "h": "abbb697e5b60",
-      "t": "세 앱 모두 작업을 프로젝트, 하위 작업, 보드로 정리합니다. Todoist는 **일상적인 문장으로 반복 날짜를 설정하는 기능과 휴대폰 앱**에서 앞서고, Super Productivity에는 시간 추적 기능과 일일 플래너가 내장되어 있습니다.\n\nVikunja는 공유 프로젝트와 자체 호스팅을 지원하지만 내장 캘린더와 iPhone 앱은 없습니다."
-    },
-    "cmp:todoist:fb[2].love": {
-      "h": "5014a4a6a90d",
-      "t": "**공유 목록을 집에서 직접 운영하기.** 한 사용자는 Vikunja를 자체 호스팅으로 옮긴 뒤 다시 돌아볼 필요가 없었다고 합니다."
-    },
-    "cmp:todoist:fb[2].miss": {
-      "h": "e35f9666b721",
-      "t": "**키보드 조작.** Vikunja를 로컬에서 사용하는 한 사용자는 인터페이스를 키보드 중심으로 더 많이 조작할 수 있으면 좋겠다고 했습니다."
-    },
-    "cmp:todoist:fb[2].q[0].text": {
-      "h": "c358c90413c3",
-      "t": "몇 년 전에 Vikunja를 “자체 호스팅”으로 옮겼는데, 그 뒤로는 별로 돌아보지 않았어요."
-    },
-    "cmp:todoist:fb[2].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "cmp:todoist:fb[2].q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "저도 Vikunja를 로컬에서 개인적으로 쓰고 있는데, 사용 경험이 그리 좋지 않고 키보드 중심으로 조작할 수 없어서 조금 아쉽습니다."
-    },
-    "cmp:todoist:fb[2].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "2026년 12월 Linux에서 테스트했습니다. Mac에서는 실행하지 않았습니다"
     },
     "rev:marktext:intro": {
-      "h": "c802f1f3b73d",
-      "t": "MarkText는 Typora와 비슷하게 작동하는 무료 Markdown 편집기로, **깔끔한 페이지에서 글을 쓰면서 비용을 내고 싶지 않은** 분들을 위한 앱입니다. 4년간 업데이트가 없다가 다시 업데이트되고 있습니다."
+      "h": "9ba4c1a8ea64",
+      "t": "MarkText는 Typora와 비슷한 무료 Markdown 편집기로, 비용을 들이지 않고 깔끔한 화면에서 글을 쓰고 싶은 분에게 잘 맞습니다. 4년간의 공백 이후 다시 업데이트되고 있습니다."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -57,8 +57,8 @@
       "t": "MarkText는 Typora처럼 작성하는 곳에서 바로 서식을 적용하는 무료 오픈 소스 Markdown 편집기입니다. 간단한 메모에 적합하지만 저장 전에 표를 확인하세요. Mac용 다운로드는 Mac 보안 검사에서 거부됩니다."
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**내 메모를 열기 전에, 넓은 표를 어떻게 보여 주는지 먼저 확인해 보세요.** MarkText는 글을 쓰는 동안 Markdown을 완성된 페이지처럼 보여 줍니다."
+      "h": "37d23c5e6805",
+      "t": "MarkText는 무료이며, Typora처럼 글을 쓰는 동안 Markdown을 완성된 페이지 형태로 보여 줍니다. 직접 작성한 노트를 열기 전에 **넓은 표를 어떻게 처리하는지 확인해 보세요**."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -185,8 +185,8 @@
       "t": "**직접 만든 표는 가능합니다. 붙여넣은 표는 제한이 있습니다.** 표 크기를 정한 다음 Markdown 기호 없이 셀에 바로 입력할 수 있고, 행과 열을 드래그해 순서를 바꿀 수도 있습니다.\n\n탭으로 구분된 텍스트를 붙여넣으면 한 셀에 들어갈 수 있으니, 붙여넣은 표를 사용하기 전에 확인하세요. Typora에서도 표 크기를 정하고 셀에 입력할 수 있으므로 표 때문에 앱을 바꿀 필요는 없습니다."
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "4370243a0f26",
-      "t": "Markdown 기호 없이 보고서에 있는 두 표를 보여 주는 MarkText 화면"
+      "h": "541b4f938d6c",
+      "t": "인쇄물 표를 기호 없이 표시하는 Typora"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +197,8 @@
       "t": "MarkText에서 메모 폴더 전체를 관리할 수 있나요?"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "0ac8b7533115",
-      "t": "**폴더를 열면 파일들이 페이지 옆에 표시되어 한 번에 모두 검색할 수 있습니다.** 검색 결과를 클릭하면 해당 파일이 열립니다.\n\n파일은 탭으로 열리며, 최신 버전에서는 한 창에 폴더를 여러 개 추가할 수 있습니다. Typora와 마찬가지로 [[note name]] 형식으로 작성한 메모 사이에 링크를 만들 수는 없습니다. 두 앱에서 모두 수년째 요청이 이어지고 있으니, 서로 연결되는 메모를 원한다면 Zettlr를 살펴보세요."
+      "h": "700edd34dc99",
+      "t": "**폴더를 열면 파일이 페이지 옆에 표시되어 한꺼번에 검색할 수 있습니다.** 검색 결과를 클릭하면 해당 파일이 열립니다.\n\n파일은 탭으로 열리며, 최신 버전에서는 한 창에 폴더를 여러 개 추가할 수 있습니다.\n\nTypora처럼 [[note name]] 형식으로 작성하는 메모 간 링크는 지원하지 않습니다. 두 앱 모두 몇 년째 사용자 요청이 이어지고 있으니, 서로 연결되는 메모를 원한다면 Zettlr를 살펴보세요."
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +213,8 @@
       "t": "MarkText에서 PDF나 Word 문서로 저장할 수 있나요?"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "81e7c264f9e2",
-      "t": "**MarkText에는 PDF 내보내기 기능이 있습니다. Word 파일을 다루려면 별도 프로그램이 필요합니다.** PDF나 웹 페이지로 내보낼 때는 세 가지 스타일과 용지 크기, 여백, 머리글, 바닥글 설정을 사용할 수 있습니다.\n\nMarkText와 Typora 모두 Word 파일을 만들 때 Pandoc이라는 무료 도우미 프로그램을 사용하며, 두 앱의 내보내기 기능은 테스트하지 않았습니다. **페이지 번호가 필요하다면 Typora를 선택하세요.**\n\nMarkText의 페이지 번호 기능 요청은 아직 해결되지 않았습니다. Linux에서 웹 페이지를 저장했을 때 그림 링크 하나가 여전히 내 컴퓨터를 가리켰으므로, 게시하기 전에 링크를 확인하세요."
+      "h": "326663d8acc3",
+      "t": "**MarkText 가이드에는 PDF 내보내기가 안내되어 있습니다. Word 파일에는 별도 프로그램이 필요합니다.**\n\nPDF나 웹 페이지로 내보낼 때는 용지 크기, 여백, 머리글과 바닥글을 포함한 세 가지 스타일과 설정을 가이드에서 설명합니다. MarkText와 Typora 모두 Word 파일을 만들 때 Pandoc이라는 무료 보조 프로그램을 사용합니다. 두 앱의 내보내기 기능은 테스트하지 않았습니다.\n\n**페이지 번호가 필요하다면 Typora를 선택하세요.** Typora의 내보내기 가이드에는 페이지 번호를 추가하는 방법이 나와 있습니다.\n\nMarkText에 페이지 번호를 요청한 글은 아직 해결되지 않았습니다. Linux에서 웹 페이지로 저장했을 때 이미지 링크 하나가 여전히 내 컴퓨터를 가리켰으므로, 게시하기 전에 링크를 확인하세요."
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +313,20 @@
       "t": "GitHub의 MarkText"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "12cba7792bb2",
-      "t": "**MarkText 사용 후기.** 한 사용자는 Git과 동기화되는 폴더에서 메모를 작성하며 매일 사용합니다."
+      "h": "55b82afb0ae3",
+      "t": "**MarkText에서 글쓰기.** VS Code와 MarkText를 번갈아 쓰는 한 사용자는 MarkText가 제 역할을 완벽하게 한다고 말합니다."
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "2021년에 한 사용자는 MarkText가 “버그가 꽤 많다”고 했으며 데이터를 잃었다고 말했습니다. 아무도 업데이트하지 않는다는 예전 불만은 더 이상 사실이 아닙니다."
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "857efd17d06e",
-      "t": "MarkText 0.21.1은 정말 큰 발전이네요. 감사합니다! Git과 동기화되는 Markdown 파일 폴더에서 메모를 작성할 때 매일 사용하고 있습니다."
+      "h": "375ee4c74466",
+      "t": "VS Code와 MarkText를 번갈아 사용합니다. 제 역할을 완벽하게 해냅니다."
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025년"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",
@@ -337,8 +337,8 @@
       "t": "Hacker News, 2021년"
     },
     "rev:marktext:note:mac-check": {
-      "h": "f0f32b8beb83",
-      "t": "Mac 자체 명령줄 검사에서 Typora는 승인되고 MarkText는 거부되었습니다. MarkText의 Mac 빌드에는 서명이 없습니다."
+      "h": "a84b0ebeae12",
+      "t": "Mac의 자체 명령줄 검사에서 Typora는 승인되고 MarkText는 거부되었습니다. MarkText 릴리스 노트에는 Mac 빌드가 서명되지 않았다고 나와 있습니다."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkText는 PlantUML 한 종류를 웹 서버로 보내 그림으로 변환합니다. 서버를 선택할 수 있습니다."
     },
     "rev:marktext:note:themes": {
-      "h": "e77593449800",
-      "t": "MarkText에는 테마 33개가 등록되어 있습니다."
+      "h": "2d6f9869e158",
+      "t": "MarkText 안내서에는 테마 33개가 나와 있습니다."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

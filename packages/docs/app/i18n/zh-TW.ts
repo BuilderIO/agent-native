@@ -782,8 +782,9 @@ const messages = {
       "svgedit-merge-shades":
         "預覽相近的填色，選擇要合併的色調，所有變更都能一次復原。",
       "graphviz-trace-branch":
-        "不必改寫 DOT 原始碼，就能查看從所選節點無法抵達的節點。",
-      "graphviz-shortest-route": "查看兩個節點之間經過的邊數最少的路徑。",
+        "右鍵點選任意已渲染節點即可調暗不可達節點，無需改寫 DOT 源碼。按 Escape 鍵清除。",
+      "graphviz-shortest-route":
+        "在起始節點上按右鍵，再點選目標節點，即可醒目顯示邊數最少的路線。",
       "jsoncrack-create-patch":
         "比較 JSON 的兩個版本，並將變更複製或下載為修補檔。",
       "jsoncrack-find-outliers":
@@ -955,7 +956,7 @@ const messages = {
       "openpencil-merge-shades":
         "將圖示集中相似的填滿和描邊統一為每組中最常見的色調。",
       "openpencil-simulate-colorblindness":
-        "預覽色覺不同的人可能看到的設計效果。",
+        "查看圖表中哪些紅線和綠線會變得無法區分，不必更改任何填滿。",
       "openslide-print-handouts":
         "在每個 PDF 頁面上放置三張投影片，旁邊留出有橫線的筆記區。",
       "pdfcraft-find-duplicates":
@@ -1403,6 +1404,9 @@ const messages = {
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
     noneFound: "我們沒有找到可供評分的親身使用心得。",
     threeRecent: "我們只找到三則近期的親身使用心得，不足以評分。",
+    fiveRecent: "我們只找到五則近期的親身使用心得，不足以評分。",
+    graphvizSearch:
+      "我們找到了關於 Graphviz 的評價，但沒有找到近期親自使用這款網頁編輯器的使用者心得。",
     designSearch:
       "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
     noReports: "此樣本中沒有計入任何使用者貼文。",
@@ -4214,7 +4218,7 @@ const messages = {
   },
   speed: {
     imageShrinkersTimed:
-      "我們用一張 5100 萬像素的相片測試了 Squoosh 和 MAZANOKE 的速度，PNG 這一項決定了兩款應用程式的速度評分。Squoosh 花了約 2 秒，MAZANOKE 花了約 1 分 45 秒，但 Squoosh 保留每一個像素，而 MAZANOKE 會減少顏色數量。如果不算這一項，Squoosh 會得 C，MAZANOKE 會得 A。我們測試的是 squoosh.app，而不是點選我們的「取得」按鈕後安裝的略有改動的版本。TinyPNG 沒有參加這項測試。",
+      "我們用一張 5100 萬像素的相片測試了 Squoosh 和 MAZANOKE 的速度，PNG 這一項決定了兩款應用程式的速度評分。Squoosh 花了約 2 秒，MAZANOKE 花了約 1 分 45 秒，但 Squoosh 保留每一個像素，而 MAZANOKE 會減少顏色數量。如果不算這一項，Squoosh 會得 C，MAZANOKE 會得 A，MAZANOKE 的「整體」評分也會是 C，而不是 D。我們測試的是 squoosh.app，而不是點選我們的「取得」按鈕後安裝的略有改動的版本。TinyPNG 沒有參加這項測試。",
     pictureAppsTimed:
       "InvokeAI 和 ComfyUI 的速度評分只比較這兩款應用程式，測試時在同一台 Mac 上使用同一個模型。即便如此，兩款應用程式產生每張圖片都至少花了一分鐘。我們測試的 ComfyUI 來自其開發者 2026 年 12 月 16 日的公開程式碼，而不是點選我們的「取得」按鈕後安裝的修改版。Midjourney 沒有參加這項測試。",
     separateTests:

@@ -6,7 +6,6 @@ const gimpSummary =
 export const gimpTrial: Trial = {
   platform: "linux",
   graded: true,
-  fullGroup: true,
   timesOnly: ["PhotoCraft"],
   metric: "GIMP and PhotoCraft on Linux",
   summary: gimpSummary,

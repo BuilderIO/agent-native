@@ -21,24 +21,24 @@
       "t": "Wie viel von meinem AutoCAD-Zeichenablauf kann ich weiterhin nutzen?"
     },
     "rev:cadcraft:body": {
-      "h": "fabf858554f8",
-      "t": "**Sie können weiterhin Befehle eingeben und in voller Größe zeichnen.** Sie können einen Plan auch in Ebenen organisieren, aber die App hier benötigt DXF-Dateien statt DWG-Dateien."
+      "h": "9cf2d14336bd",
+      "t": "**Sie können weiterhin Befehle eingeben, in Originalgröße zeichnen und einen Plan in Ebenen organisieren.** Die größte Änderung betrifft den Austausch von Zeichnungen, denn die Webversion benötigt DXF statt DWG."
     },
     "rev:cadcraft:result": {
       "h": "29d06b0780eb",
       "t": "CADCraft bietet DXF 2000 bis 2018 als Speicheroptionen an. Wenn die Werkstatt R12 benötigt, brauchen Sie daher ein anderes Tool. Bitten Sie für jedes Blatt um eine PDF, damit Sie Maßstab und Platzierung der Beschriftungen prüfen können."
     },
     "rev:cadcraft:snag": {
-      "h": "ca84d16e43f8",
-      "t": "**Prüfen Sie Notizen, die auf mehrere Stellen verweisen.** Getrennte Pfeile, die zur selben Notiz führen, können zusammengeführt werden."
+      "h": "76a591b2e907",
+      "t": "**Prüfen Sie Beschriftungen, die auf mehrere Stellen verweisen.** Laut CADCraft-Dokumentation können separate Pfeile, die auf dieselbe Beschriftung zeigen, zusammengeführt werden."
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Funktionen"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "610cc8f57ce3",
-      "t": "**Behalten Sie AutoCAD, wenn Sie Pläne über mehrere Zeichnungen hinweg verwalten.** CADCraft unterstützt maßstabsgetreue Ansichten auf einzelnen Plänen, bietet aber weder den Sheet Set Manager von AutoCAD noch eTransmit zum Sammeln verknüpfter Dateien.\n\nDie Bewertungen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen berücksichtigen CADCrafts Desktop-App. Die App hier kann keine verknüpften Zeichnungen einfügen."
+      "h": "cacd721dc002",
+      "t": "**Behalten Sie AutoCAD, wenn Sie Blattsätze über mehrere Zeichnungen hinweg verwalten.** CADCraft unterstützt skalierte Ansichten auf einzelnen Blättern, aber es fehlen der Sheet Set Manager und eTransmit von AutoCAD, um verknüpfte Dateien zusammenzustellen.\n\nDie Bewertungen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen berücksichtigen die Desktop-App von CADCraft. In der Webversion lassen sich keine verknüpften Zeichnungen anhängen."
     },
     "rev:cadcraft:takeaway": {
       "h": "9ef531d704e2",
@@ -53,8 +53,8 @@
       "t": "CADCrafts kostenlose Web-App eignet sich für DXF-Pläne, die nicht zurück in AutoCAD müssen. Behalten Sie AutoCAD, wenn Kundinnen und Kunden bearbeitbare Zeichnungen zurückbrauchen, 3D-Modelle oder verknüpfte Plansätze benötigen."
     },
     "rev:cadcraft:v.intro": {
-      "h": "0a5434ab3885",
-      "t": "Ein Kunde schickt Ihnen eine AutoCAD-Zeichnung, die Sie geringfügig ändern sollen. **Kann der Kunde sie noch bearbeiten**, wenn Sie sie zurückschicken?"
+      "h": "659d6e85bae3",
+      "t": "CADCraft ist eine kostenlose App zum Zeichnen von 2D-Plänen. Wenn ein Kunde Ihnen eine Zeichnung zur Überarbeitung schickt, **können Sie sie in einem Format zurücksenden, das der Kunde weiter bearbeiten kann?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
@@ -173,8 +173,8 @@
       "t": "Bewahren Sie die ursprüngliche DWG auf. Bitten Sie Kolleginnen und Kollegen, eine DXF-Beispieldatei, eine Bearbeitung und alle Layout-Tabs in AutoCAD zu prüfen, bevor Sie sich darauf verlassen."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "d4dfcd7e0820",
-      "t": "Wir haben 18 DXFs und zwei DWGs in der App hier geprüft. Für den separaten Download haben wir die Desktop-Dokumentation verwendet."
+      "h": "b2ab9ddd2c53",
+      "t": "Für den Datei-Rundlauftest haben wir CADCraft Web 0.21.0 mit 20 öffentlichen Zeichnungen verwendet (18 DXF, 2 DWG). Hinweise zur Desktop-App stammen aus der Dokumentation zu 0.22.1."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -185,20 +185,20 @@
       "t": "Was Sie erwarten können"
     },
     "rev:cadcraft:compat.table.row[0].c[0]": {
-      "h": "f3a167bda4eb",
-      "t": "Keine der beiden DWGs ließ sich hier öffnen"
+      "h": "0da0cf103706",
+      "t": "0 von 2 in der Web-Version"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
-      "h": "95810682fa88",
-      "t": "**CADCraft lehnte DWGs ab** und schlug DXF vor. Laut CADCraft kann die Desktop-App DWGs lesen, beim Speichern können jedoch Objekte verloren gehen."
+      "h": "c9a2905d61e3",
+      "t": "CADCraft lehnte DWGs ab und schlug DXF vor. Laut CADCraft kann die Desktop-App DWGs lesen, beim Speichern können jedoch Objekte verloren gehen."
     },
     "rev:cadcraft:compat.table.row[1].c[0]": {
       "h": "a64bbacd8c75",
       "t": "0 von 20 bestanden"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "dc400c074566",
-      "t": "CADCraft öffnete alle 18 DXFs und keine der beiden DWGs. Vierzehn Zeichnungen sahen in beiden Apps richtig aus. Trotzdem erhielten 17 Kopien eine leere Ebene. In einer Zeichnung waren zwei Linien unter den Bohrhinweisen verkürzt. **AutoCAD konnte eine gespeicherte Kopie nicht öffnen**."
+      "h": "0e2fe64ecc7a",
+      "t": "CADCraft öffnete alle 18 DXFs und keine der beiden DWGs. Vierzehn Zeichnungen sahen in beiden Apps korrekt aus. Trotzdem erhielt 17 Kopien eine leere Ebene. Bei einer Zeichnung wurden zwei Linien unter den Bohrhinweisen verkürzt. AutoCAD konnte eine gespeicherte Kopie nicht öffnen."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -209,12 +209,12 @@
       "t": "CADCraft kann nicht im R12-Format speichern. Separate Linien, die mehrere Pfeile mit einem Hinweis verbinden, können zusammengeführt werden."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
-      "h": "d73bbbbedc87",
-      "t": "Hier keine verknüpfte Zeichnung"
+      "h": "9382d6a72f8f",
+      "t": "In der Web-Version nicht verfügbar"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "33352d1c6b70",
-      "t": "Die DXF wurde in einem anderen Tab geöffnet, statt im Plan zu erscheinen. Die Desktop-App unterstützt Verknüpfungen, merkt sich aber nach dem Schließen der Datei nicht, welche davon Sie entladen hatten."
+      "h": "8c471aa1d5d4",
+      "t": "Bei unserem Web-Test öffnete der Versuch, eine DXF zu verknüpfen, einen separaten Tab ohne Referenz. Laut CADCraft-Dokumentation sind Verknüpfungen auf dem Desktop möglich. Beim Schließen der Datei vergisst die App jedoch, welche Verknüpfungen Sie entladen haben."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -261,16 +261,16 @@
       "t": "Ein kleiner Studiogrundriss in CADCraft mit Maßen und der daneben angezeigten Ebenenliste"
     },
     "rev:cadcraft:story:floor-plan.b[2].t[0]": {
-      "h": "5a1f6c14d213",
-      "t": "Bitten Sie den Architekten um eine DXF mit integriertem Hintergrund. Hier können Sie keine separate Hintergrundzeichnung einfügen."
+      "h": "8b5048fc9493",
+      "t": "Wenn der Architekt eine separate Zeichnung als verknüpften Hintergrund schickt, lässt sie sich in der Web-Version nicht einbinden. Bitten Sie um eine einzelne DXF-Datei mit eingebettetem Hintergrund."
     },
     "rev:cadcraft:qa[0][0]": {
       "h": "323c019a25fd",
       "t": "Speichert CADCraft meine Arbeit automatisch?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "e114ced4c406",
-      "t": "**Speichern Sie eine DXF, bevor Sie den Tab schließen.** Automatisches Speichern von DXFs gibt es nur in der separaten Desktop-App."
+      "h": "49a11d66711c",
+      "t": "**Die Web-Version speichert nicht automatisch.** Speichern Sie Ihre DXF-Datei während der Arbeit und prüfen Sie vor dem Schließen des Tabs, ob die Datei auf Ihrem Computer liegt. Nur die Desktop-App zeigt automatische DXF-Speicherungen an."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -281,8 +281,8 @@
       "t": "Läuft CADCraft unter Linux?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "c07668b808d2",
-      "t": "**Sie können CADCraft für Linux herunterladen.** Wenn Sie stattdessen im Browser arbeiten, bitten Sie bei jeder erhaltenen DWG um eine DXF-Kopie."
+      "h": "4802e42050a4",
+      "t": "**Ja.** Desktop-Versionen für Linux sind verfügbar. Wenn Sie stattdessen im Browser arbeiten, bitten Sie für jede DWG, die Sie erhalten, um eine DXF-Kopie."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -305,8 +305,8 @@
       "t": "Was bedeutet Pre-Alpha bei CADCraft?"
     },
     "rev:cadcraft:qa[3][1]": {
-      "h": "c691b1f6646a",
-      "t": "**Die Entwickler raten weiterhin davon ab, die App für Kundenaufträge zu verwenden.** Zu den noch offenen Aufgaben zählen das sichere Öffnen und Speichern von DWGs."
+      "h": "da8483a0d0d6",
+      "t": "**Die Entwickler halten die App noch nicht für den Einsatz bei echter Arbeit bereit.** Sie führen öffentlich auf, was zuerst behoben werden muss. Das sichere Öffnen und Speichern von DWG-Dateien steht auf dieser Liste."
     },
     "rev:cadcraft:qa[3][2]": {
       "h": "17bbb49ca38b",
@@ -389,8 +389,8 @@
       "t": "GitHub, 2026, zum Herauszoomen"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Keine der beiden DWGs ließ sich hier öffnen. Die Desktop-App unterstützt DWG, beim Speichern können jedoch Objekte verloren gehen."
+      "h": "8c1610b5d963",
+      "t": "Die Webversion hat unsere DWGs abgelehnt. CADCraft dokumentiert DWG-Unterstützung für die Desktop-Version, aber beim Zurückspeichern als DWG können Objekte verschwinden."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

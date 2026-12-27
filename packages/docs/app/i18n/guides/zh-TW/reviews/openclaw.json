@@ -4,9 +4,41 @@
       "h": "13f7ce8431c4",
       "t": "OpenClaw 評測：2027 年該自己架設助理嗎？"
     },
+    "rev:openclaw:desc": {
+      "h": "371fec7b3272",
+      "t": "OpenClaw 會在您管理的電腦上執行 AI 助理，您選擇的版本會決定它能否依排程工作。"
+    },
     "rev:openclaw:edition": {
       "h": "4e8b174e218c",
       "t": "文件檢視日期：2026 年 12 月"
+    },
+    "rev:openclaw:v.intro": {
+      "h": "02a9f51f7f72",
+      "t": "**需要定期執行的工作，請選擇 OpenClaw 自家的下載版本。**您在 Agent-Native 取得的版本會停用排程和聊天應用程式。\n\n無論選擇哪個版本，您都能選擇模型、支付任何使用費用，並決定助理可以存取哪些內容。Manus 會替您管理電腦。"
+    },
+    "rev:openclaw:v.good[0]": {
+      "h": "0b5ad8bb01c5",
+      "t": "**完整版可以將更新傳送到聊天應用程式。**OpenClaw 文件說明了與 WhatsApp、iMessage 和 Discord 的連線方式。"
+    },
+    "rev:openclaw:v.good[1]": {
+      "h": "83442c2e0078",
+      "t": "**您可以選擇模型的執行位置。**OpenClaw 指南涵蓋在自己電腦上執行的模型，以及由服務商代為託管的模型。"
+    },
+    "rev:openclaw:v.good[2]": {
+      "h": "45f59c2c2ca2",
+      "t": "**您可以查看並編輯它的記憶。**OpenClaw 會將筆記保存在您掌控的檔案中，因此您可以用版本控制追蹤變更。"
+    },
+    "rev:openclaw:v.bad[0]": {
+      "h": "8bc4e7a6ba61",
+      "t": "**「Ask me」仍允許編輯工作資料夾中的檔案。**文件記載的行為允許它修改工作資料夾中的檔案，而排程工作需要另外進行權限檢查。"
+    },
+    "rev:openclaw:v.bad[1]": {
+      "h": "f2c369c8f737",
+      "t": "**您要負責維護電腦和更新。**排程工作需要一台持續開機的電腦。一位已放棄使用的使用者表示：「每次更新都有東西壞掉。」"
+    },
+    "rev:openclaw:v.bad[2]": {
+      "h": "eca4f1ad92ce",
+      "t": "**最後的潤飾要由您自行完成。**Manus 提供螢幕上的投影片和網站編輯器，而我們在 OpenClaw 文件中找不到同類型的視覺化編輯器。"
     },
     "rev:openclaw:choice": {
       "h": "b316594cb25f",
@@ -15,6 +47,14 @@
     "rev:openclaw:reason": {
       "h": "0ae887527ab7",
       "t": "OpenClaw 自家的下載版本可以依排程執行工作，並將結果傳送到聊天應用程式。Agent-Native 版本會停用這兩項功能。"
+    },
+    "rev:openclaw:win.alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
+    },
+    "rev:openclaw:slides[0].alt": {
+      "h": "a14abee8aca8",
+      "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
     },
     "rev:openclaw:headline": {
       "h": "c61323bdc6e5",
@@ -37,12 +77,12 @@
       "t": "功能：OpenClaw 能取代 Manus 嗎？"
     },
     "rev:openclaw:tradeoff": {
-      "h": "0af0e8dbda34",
-      "t": "**透過 Get 安裝的版本會關閉排程和聊天應用程式；OpenClaw 自行提供的下載版本則包含這兩項功能。** Manus 的文件說明了如何在應用程式中編輯投影片和網站，但 OpenClaw 的指南中沒有提到類似的編輯器。"
+      "h": "dbca968a1c79",
+      "t": "透過 Get 安裝的版本會停用排程和聊天應用程式，而 OpenClaw 自家的下載版本則包含這兩項功能。Manus 的文件也展示了如何在應用程式中編輯投影片和網站，但我們在 OpenClaw 指南中找不到類似的編輯器。"
     },
     "rev:openclaw:takeaway": {
-      "h": "bc9de631cc84",
-      "t": "**如果您想自行管理定期工作，請選擇完整版本的 OpenClaw。**先試用一項例行工作，確認費用後再新增其他工作。\n\n**如果您需要在筆電休眠時繼續執行工作，而且沒有其他電腦可以保持開機，請繼續使用 Manus。**Manus 會在雲端執行這些工作。"
+      "h": "a257cb997928",
+      "t": "**如果您想自行管理定期工作，請選擇 OpenClaw 完整版。**先試用一項例行工作，確認費用後再增加其他工作。**如果您需要在筆電進入睡眠時工作仍能繼續，而且沒有其他電腦可保持開機，請繼續使用 Manus。**它的指南說明了任務如何在雲端執行。"
     },
     "rev:openclaw:feedback": {
       "h": "c82eea3608d0",
@@ -51,50 +91,6 @@
     "rev:openclaw:activity": {
       "h": "3f78e3363905",
       "t": "**從 2026 年 6 月到 11 月，OpenClaw 的公開程式碼每月變更超過 7,000 次。**圖表包含對原始專案所做的自動化變更。「開發」評分計算有標註日期的版本發佈月份。"
-    },
-    "rev:openclaw:desc": {
-      "h": "371fec7b3272",
-      "t": "OpenClaw 會在您管理的電腦上執行 AI 助理，您選擇的版本會決定它能否依排程工作。"
-    },
-    "rev:openclaw:v.intro": {
-      "h": "fa548ce36e1f",
-      "t": "如果您希望助理每天早上都有報告可看，請想想**筆電進入睡眠時會發生什麼事**。自行執行 OpenClaw，也代表您要負責模型費用、權限，以及哪些版本包含排程功能。"
-    },
-    "rev:openclaw:v.good[0]": {
-      "h": "0b5ad8bb01c5",
-      "t": "**完整版可以將更新傳送到聊天應用程式。**OpenClaw 文件說明了與 WhatsApp、iMessage 和 Discord 的連線方式。"
-    },
-    "rev:openclaw:v.good[1]": {
-      "h": "b89af00ab0f0",
-      "t": "**您可以選擇模型的執行位置。**模型可以在您自己的電腦上執行，也可以在您選擇的服務商處執行。"
-    },
-    "rev:openclaw:v.good[2]": {
-      "h": "45f59c2c2ca2",
-      "t": "**您可以查看並編輯它的記憶。**OpenClaw 會將筆記保存在您掌控的檔案中，因此您可以用版本控制追蹤變更。"
-    },
-    "rev:openclaw:v.bad[0]": {
-      "h": "2ada48748ff8",
-      "t": "**這裡的版本功能有所精簡。**Agent-Native 版本關閉了排程和聊天應用程式。模型使用費由您支付，也由您決定助理可以存取哪些內容。"
-    },
-    "rev:openclaw:v.bad[1]": {
-      "h": "ce18ab5235ce",
-      "t": "**「詢問我」仍允許編輯工作資料夾中的檔案。**它可以修改其中的檔案，而排程工作需要另外進行權限檢查。"
-    },
-    "rev:openclaw:v.bad[2]": {
-      "h": "f2c369c8f737",
-      "t": "**您需要維護電腦並安裝更新。**排程工作需要電腦保持開機；一位已停止使用的使用者表示：「每次更新都會有東西出問題。」"
-    },
-    "rev:openclaw:v.bad[3]": {
-      "h": "eca4f1ad92ce",
-      "t": "**您需要自行完成最後的調整。**Manus 內建可在畫面上編輯投影片和網站的工具，而我們在 OpenClaw 的文件中沒有找到相當的視覺化編輯器。"
-    },
-    "rev:openclaw:win.alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
-    },
-    "rev:openclaw:slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw 畫面：左側是逾期發票的聊天內容，右側是包含圖表和客戶清單的儀表板"
     },
     "rev:openclaw:method[0][0]": {
       "h": "468ae623f73c",
@@ -113,8 +109,8 @@
       "t": "可以把 Manus 的工作成果帶過來嗎？"
     },
     "rev:openclaw:compat.body": {
-      "h": "575d1fd338a3",
-      "t": "**啟用前請先檢查權限並閱讀任何第三方技能**，並在轉移其他工作前，先測試一項定期工作。"
+      "h": "b03da252de09",
+      "t": "啟用前請確認權限並閱讀任何第三方技能，先測試一項定期工作，再移轉其他工作。"
     },
     "rev:openclaw:compat.evidence": {
       "h": "5c208aef75eb",
@@ -157,30 +153,26 @@
       "t": "必須重新設定"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "0aa5fa2dbb79",
-      "t": "**請重新連結帳戶並再次設定排程**；Agent-Native 版本會關閉排程和聊天應用程式。"
+      "h": "8de8d1964c77",
+      "t": "重新連結帳戶並再次設定排程；Agent-Native 版本會停用排程和聊天應用程式。"
     },
     "rev:openclaw:story:research.heading": {
       "h": "6ff2876045f4",
       "t": "OpenClaw 能幫您研究資料嗎？"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**它可以收集資料，但 Manus 更擅長呈現資料。**OpenClaw 文件中的一個範例會比較前往兩座城市的費用，接著追蹤票價。"
+      "h": "a331f8102993",
+      "t": "**它可以蒐集資料，但 Manus 更適合呈現資料。**OpenClaw 文件中的一個範例比較了前往兩座城市的費用，接著追蹤票價。Manus 指南展示了如何在應用程式中編輯投影片，而我們在 OpenClaw 指南中找不到類似的編輯器。"
     },
-    "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "56a8fd8ab9f3",
-      "t": "Manus 內建可在畫面上編輯投影片和網站的工具；我們在 OpenClaw 中沒有找到相當的視覺化編輯器。"
-    },
-    "rev:openclaw:story:research.b[2].img[0].alt": {
+    "rev:openclaw:story:research.b[1].img[0].alt": {
       "h": "90cd7585fb80",
-      "t": "OpenClaw 聊天中有一個表格，比較維多利亞和溫哥華的費用，之後還會在票價下降時發出通知"
+      "t": "OpenClaw 聊天畫面：表格比較維多利亞和溫哥華的費用，之後通知票價已下降"
+    },
+    "rev:openclaw:story:research.b[2].t[0]": {
+      "h": "d1fddd5b386f",
+      "t": "如果您想在聊天應用程式中收到後續票價通知，您需要 OpenClaw 自家的下載版本，以及一台持續開機的電腦。"
     },
     "rev:openclaw:story:research.b[3].t[0]": {
-      "h": "d1fddd5b386f",
-      "t": "如果您想在聊天應用程式中收到後續票價通知，就需要 OpenClaw 自行提供的下載版本，以及一台保持開機的電腦。"
-    },
-    "rev:openclaw:story:research.b[4].t[0]": {
       "h": "813e21fa8f13",
       "t": "品質取決於您連接的模型。預訂前請自行確認價格。"
     },
@@ -205,8 +197,8 @@
       "t": "。"
     },
     "rev:openclaw:story:schedules.heading": {
-      "h": "7c6c7de8c905",
-      "t": "它能自動執行每週工作嗎？"
+      "h": "8d16e9eaf43b",
+      "t": "OpenClaw 能每週自動執行工作嗎？"
     },
     "rev:openclaw:story:schedules.b[0].t[0]": {
       "h": "2d2f4721cb5f",
@@ -261,16 +253,8 @@
       "t": "使用 Full access 時，助理可以變更檔案並執行指令，不必先詢問。**選擇「Read only」，即可限制檔案工具只能讀取，不能編輯。**"
     },
     "rev:openclaw:story:permissions.b[1].t[0]": {
-      "h": "015a8f7e7083",
-      "t": "**「詢問我」仍允許進行部分變更。**它可以編輯工作資料夾中的檔案，也可以執行您先前已允許的指令。"
-    },
-    "rev:openclaw:story:permissions.b[2].t[0]": {
-      "h": "c3438ddd3881",
-      "t": "請另外檢查排程工作。有位使用者表示，助理在幾分鐘內就把行銷預算花在購買假追蹤者上。"
-    },
-    "rev:openclaw:story:permissions.b[3].t[0]": {
-      "h": "714ea77ed8f0",
-      "t": "我們無法確認當時啟用了哪些權限。"
+      "h": "f6d8630fb828",
+      "t": "**即使選擇「Ask me」，仍允許進行部分變更。**OpenClaw 的指南指出，它可以編輯工作資料夾中的檔案，也能執行您先前允許的指令。排程工作則需要另外檢查。有位使用者表示，助理在幾分鐘內就把行銷預算花在假粉絲上。我們無法確認當時啟用了哪些權限。"
     },
     "rev:openclaw:story:permissions.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,24 +289,20 @@
       "t": "可以教 OpenClaw 新東西嗎？"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
-      "h": "3963bc248715",
-      "t": "**可以，如果您習慣在文字檔中撰寫指示。**OpenClaw 和 Manus 的文件都提到名為 SKILL.md 的檔案。"
+      "h": "f46c5ba45d68",
+      "t": "**可以，只要您不介意在文字檔中撰寫指示。**OpenClaw 和 Manus 都有說明一種名為 SKILL.md 的檔案。先從簡單的指示開始就很適合。如果某個步驟會呼叫只有 Manus 才有的工具，就需要改寫那個步驟。"
     },
-    "rev:openclaw:story:skills.b[1].t[0]": {
-      "h": "8df0f64c295c",
-      "t": "簡單的指示很適合做為起點。如果某個步驟會呼叫只有 Manus 才有的工具，您就需要改寫它。"
-    },
-    "rev:openclaw:story:skills.b[2].img[0].alt": {
+    "rev:openclaw:story:skills.b[1].img[0].alt": {
       "h": "e620d33fb7e1",
-      "t": "Manus 技能頁面，選單中提供「Build with Manus」、「Upload a skill」、「Add from official」和「Import from GitHub」"
+      "t": "Manus Skills 頁面，選單中提供 Build with Manus、Upload a skill、Add from official 和 Import from GitHub"
+    },
+    "rev:openclaw:story:skills.b[2].t[0]": {
+      "h": "2958d85eec79",
+      "t": "您也可以用描述需求的方式，讓 Manus 建立技能。如果您從沒寫過這類指示，這樣會更容易上手。"
     },
     "rev:openclaw:story:skills.b[3].t[0]": {
-      "h": "2958d85eec79",
-      "t": "使用 Manus 時，您也可以透過描述需求來建立技能；如果您從未寫過這類指示，這樣會更容易上手。"
-    },
-    "rev:openclaw:story:skills.b[4].t[0]": {
       "h": "4cbc5c30c92d",
-      "t": "任何人都可以發布技能。OpenClaw 自己的建議是，啟用前先閱讀別人寫的技能。"
+      "t": "任何人都可以發布技能。OpenClaw 官方建議，啟用別人的技能之前，先閱讀內容。"
     },
     "rev:openclaw:story:skills.credit[0]": {
       "h": "949b2bad4e06",
@@ -349,8 +329,8 @@
       "t": "OpenClaw 安全嗎？"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "67defb40448a",
-      "t": "**請使用另一台電腦或使用者帳戶，並只提供它需要的檔案。**文件指出，在該聊天中選擇「Read only」會禁止編輯檔案和執行命令；排程工作則需要另外檢查。"
+      "h": "0db937a009f1",
+      "t": "請使用另一台電腦或另一個使用者帳戶，並只提供它需要的檔案。「Read only」據說會在該對話中禁止編輯檔案和執行指令；排程工作則需要另外檢查。"
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",
@@ -361,8 +341,8 @@
       "t": "OpenClaw 要付費嗎？"
     },
     "rev:openclaw:qa[1][1]": {
-      "h": "d6d6a5a713a1",
-      "t": "**應用程式免費，但使用代管模型可能會產生費用。**有人表示，設定花了約 $10，之後做簡單小事每週約花 25¢；另一人則表示第一天就花了約 $500。建議先試做一項工作，並在建立排程前確認帳單。"
+      "h": "df1d1038b5a9",
+      "t": "這款應用程式免費。代管模型可能會按使用量收費。有人表示，花約 $10 設定後，處理簡單任務每週約花 25¢。也有人表示，第一天就花了約 $500。先試一項任務，並在設定排程前查看帳單。"
     },
     "rev:openclaw:qa[1][2]": {
       "h": "1936ea27ee84",
@@ -373,8 +353,8 @@
       "t": "OpenClaw 能在 Windows 上執行嗎？"
     },
     "rev:openclaw:qa[2][1]": {
-      "h": "c89c238660a5",
-      "t": "**可以，也支援 Mac 和 Linux。**"
+      "h": "3c44f32141e0",
+      "t": "可以，也能在 Mac 和 Linux 上執行。"
     },
     "rev:openclaw:qa[2][2]": {
       "h": "94c548706ca2",
@@ -385,8 +365,8 @@
       "t": "電腦進入睡眠時，OpenClaw 還能運作嗎？"
     },
     "rev:openclaw:qa[3][1]": {
-      "h": "d01aa92166b5",
-      "t": "**不行。**請在會持續開機的電腦或租用的伺服器上執行。"
+      "h": "f563751a48da",
+      "t": "不行。請在持續開機的電腦或租用的伺服器上執行。"
     },
     "rev:openclaw:qa[3][2]": {
       "h": "624a8a419ac1",
@@ -444,6 +424,38 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
+    "hl:openclaw[0].text": {
+      "h": "925ec93ae9ad",
+      "t": "它在我們的 WhatsApp 群組裡發布了每日行程，還處理了我最討厭做的所有「瑣事」，像是負責安排「朋友團」旅行時要做的那些事。"
+    },
+    "hl:openclaw[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:openclaw[1].text": {
+      "h": "2ea6dfc9f9f5",
+      "t": "基本上，它就是我每天透過 WhatsApp 使用的主要 LLM。不過，記憶不會被鎖在特定供應商那裡，而是存在版本控制系統中，我可以讀取和編輯。"
+    },
+    "hl:openclaw[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:openclaw[2].text": {
+      "h": "a91a7a94e5c6",
+      "t": "我曾用 OpenClaw 做過一次客製化市場研究任務，執行得非常順利。"
+    },
+    "hl:openclaw[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:openclaw[3].text": {
+      "h": "e619becf9268",
+      "t": "嗯，我還是想用它，但我第一次試用 openclaw + opus 的那天，就花了我約 $500……"
+    },
+    "hl:openclaw[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
     "gr:reviews/openclaw:Manus:Compatibility.s": {
       "h": "81cd52d8fc8c",
       "t": "我們尚未測試過去的任務、指示和設定能否順利轉移到這些助理。"
@@ -491,178 +503,6 @@
     "gr:reviews/openclaw:Hermes Agent:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "rev:openclaw:story:browser-and-models.heading": {
-      "h": "f4b023e651ba",
-      "t": "OpenClaw 可以使用您瀏覽器的登入狀態或本機模型嗎？"
-    },
-    "rev:openclaw:story:browser-and-models.b[0].t[0]": {
-      "h": "8d8d7431039b",
-      "t": "**可以。預設會使用自己的瀏覽器設定檔，也讓您選擇本機或代管模型。**您也可以"
-    },
-    "rev:openclaw:story:browser-and-models.b[0].t[1]": {
-      "h": "e26aa8482dbf",
-      "t": "透過兩種方式連接自己的 Chrome"
-    },
-    "rev:openclaw:story:browser-and-models.b[0].t[2]": {
-      "h": "6a3be044ca73",
-      "t": "，但只有其中一種會在每次工作階段開始前詢問；Manus 的瀏覽器擴充功能則每次都會詢問。"
-    },
-    "rev:openclaw:story:browser-and-models.b[1].t[0]": {
-      "h": "2cc6304713fb",
-      "t": "在模型方面，使用者表示速度和成本之間取捨很大。筆電若沒有合適的設定，本機模型可能會很慢；即使提示很短，頂尖代管模型也可能很快耗掉大量 token。"
-    },
-    "rev:openclaw:story:browser-and-models.b[2].t[0]": {
-      "h": "bccb540b1612",
-      "t": "Agent-Native 版本會將閘道限制在 loopback，並使用 token 驗證；狀態會存在自己的資料夾，不會動到現有的 OpenClaw 設定。排程、聊天頻道、hooks、Tailscale 和自動更新也都已停用。"
-    },
-    "rev:openclaw:story:browser-and-models.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "來源："
-    },
-    "rev:openclaw:story:browser-and-models.credit[1]": {
-      "h": "fb15251283c6",
-      "t": "OpenClaw 瀏覽器設定檔"
-    },
-    "rev:openclaw:story:browser-and-models.credit[2]": {
-      "h": "d03502c43d74",
-      "t": "、"
-    },
-    "rev:openclaw:story:browser-and-models.credit[3]": {
-      "h": "74acbf5bf35b",
-      "t": "Agent-Native OpenClaw 本機啟動設定"
-    },
-    "rev:openclaw:story:browser-and-models.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
-    "rev:openclaw:qa[4][0]": {
-      "h": "5d31f229ee8e",
-      "t": "可以在 OpenClaw 加入缺少的工具嗎？"
-    },
-    "rev:openclaw:qa[4][1]": {
-      "h": "0941dc7b7b7f",
-      "t": "**「Check before sending」和「Copy a handoff」這兩個模組已可直接使用。**「Check before sending」會暫停符合高風險 shell、git、憑證或發布模式的提示；「Copy a handoff」則會建立可編輯的摘要，內容包括您的第一個請求和最近兩輪對話，並遮蔽系統辨識出的機密資訊。"
-    },
-    "rev:openclaw:qa[4][2]": {
-      "h": "545a1701f224",
-      "t": "什麼是模組"
-    },
-    "rev:openclaw:rep:fb[0].love": {
-      "h": "81b8721e058e",
-      "t": "探索想法和深入研究。有人稱它是「更出色的研究代理」。"
-    },
-    "rev:openclaw:rep:fb[0].miss": {
-      "h": "4cafc9b9ff12",
-      "t": "點數成本難以預測，結論也不一致。有人表示「最後變得很貴」，另一人則覺得它的研究結論「有時至少可以說很奇怪」。"
-    },
-    "rev:openclaw:rep:fb[0].q[0].text": {
-      "h": "282e671dd024",
-      "t": "它是更出色的研究代理。拿來做其他用途是在浪費它的長處。"
-    },
-    "rev:openclaw:rep:fb[0].q[0].source": {
-      "h": "71c8ab518231",
-      "t": "Bluesky，2026 年 5 月"
-    },
-    "rev:openclaw:rep:fb[0].q[1].text": {
-      "h": "d2e17031e4ae",
-      "t": "Manus 當然在這上面包了一層，還加了某種 token 系統，但最後變得很貴"
-    },
-    "rev:openclaw:rep:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "rev:openclaw:rep:fb[0].q[2].text": {
-      "h": "89b8baed7576",
-      "t": "Manus 做了研究，但它的結論……有時至少可以說很奇怪。"
-    },
-    "rev:openclaw:rep:fb[0].q[2].source": {
-      "h": "e0d9042b83aa",
-      "t": "Bluesky，2026 年 3 月"
-    },
-    "rev:openclaw:rep:fb[1].love": {
-      "h": "4bc6bfec95b0",
-      "t": "日常小事，以及由自己掌握的記憶。有人用它管理待辦清單和練習詞彙，「每週大約花 25¢」；另一人則表示，使用一個月後「相當滿意」。\n\n還有人喜歡把它的記憶放在版本控制中，方便查看和編輯。"
-    },
-    "rev:openclaw:rep:fb[1].miss": {
-      "h": "21831bc79ab1",
-      "t": "可靠性、折騰設定和 token 消耗。有人表示「只要交給它真正的工作，它似乎就會出問題」，另一人則說，平衡模型成本和智慧程度「讓人筋疲力盡」。\n\n談到第一天就用掉昂貴模型，有人表示「花了我大約 $500」。"
-    },
-    "rev:openclaw:rep:fb[1].q[0].text": {
-      "h": "4107fe4e7e36",
-      "t": "現在每週大約花 25¢"
-    },
-    "rev:openclaw:rep:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "rev:openclaw:rep:fb[1].q[1].text": {
-      "h": "4566d9f1579d",
-      "t": "我用了 OpenClaw bot 大約一個月，目前相當滿意。"
-    },
-    "rev:openclaw:rep:fb[1].q[1].source": {
-      "h": "e0d9042b83aa",
-      "t": "Bluesky，2026 年 3 月"
-    },
-    "rev:openclaw:rep:fb[1].q[2].text": {
-      "h": "8acc02fc683e",
-      "t": "在 openclaw 裡，有時候要跟模型周旋，真的讓人筋疲力盡。你選的主要模型要在智慧程度和成本之間取得平衡。大多時候還算平衡，直到某天不再平衡。"
-    },
-    "rev:openclaw:rep:fb[1].q[2].source": {
-      "h": "e0d9042b83aa",
-      "t": "Bluesky，2026 年 3 月"
-    },
-    "rev:openclaw:rep:fb[1].q[3].text": {
-      "h": "29eb125bf29a",
-      "t": "花了我大約 $500"
-    },
-    "rev:openclaw:rep:fb[1].q[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "rev:openclaw:note:research-many": {
-      "h": "ea83c4e9de62",
-      "t": "兩款應用程式都能把大型工作分配給多個助手。"
-    },
-    "rev:openclaw:note:mcp": {
-      "h": "49d336e49a9d",
-      "t": "兩款應用程式都能透過 MCP 連接外部工具。MCP 是用來連接工具的共通標準。"
-    },
-    "rev:openclaw:note:local-files": {
-      "h": "b38f8ca7fb27",
-      "t": "Manus 需要搭配桌面應用程式才能做到這點。OpenClaw 可以處理您電腦上的檔案。"
-    },
-    "rev:openclaw:note:signed-in-sites": {
-      "h": "f251a5247373",
-      "t": "Manus 使用瀏覽器擴充功能，並會在每個工作階段開始前請您核准。OpenClaw 可以透過兩種方式使用自己的 Chrome，只有其中一種會先詢問。"
-    },
-    "rev:openclaw:note:slides-websites": {
-      "h": "dcd872a81872",
-      "t": "OpenClaw 可以寫入檔案，但沒有可視化的檔案編輯器。"
-    },
-    "rev:openclaw:note:schedules": {
-      "h": "aa6394a92766",
-      "t": "Manus 免費方案允許設定兩個排程。從 OpenClaw 自家網站取得的版本可以執行排程工作。Agent-Native 版本已停用排程。"
-    },
-    "rev:openclaw:note:chat-apps": {
-      "h": "8bba2d950602",
-      "t": "Manus 可以透過 Telegram、Slack 和電子郵件接收請求。從 OpenClaw 自家網站取得的版本可以透過聊天應用程式接收請求。Agent-Native 版本的 OpenClaw 已停用聊天應用程式。"
-    },
-    "rev:openclaw:note:laptop-closed": {
-      "h": "3b10c7b603a1",
-      "t": "OpenClaw 需要持續開機的裝置。請在伺服器或另一台電腦上執行。"
-    },
-    "rev:openclaw:note:separate-browser": {
-      "h": "d6ca60ecfa60",
-      "t": "Manus 會在自己的雲端電腦上瀏覽網頁。OpenClaw 則使用自己的瀏覽器設定檔。"
-    },
-    "rev:openclaw:note:skills": {
-      "h": "0ebfb8e4fb39",
-      "t": "Manus 和 OpenClaw 都以相同的開放格式儲存技能。若技能依賴 Manus 工具，就需要修改。"
-    },
-    "rev:openclaw:note:other-models": {
-      "h": "2425a6749981",
-      "t": "在 Manus 中，您可以加入自己的開發者金鑰，目前仍處於 beta。在 OpenClaw 中，您可以自行選擇模型。"
     }
   }
 }

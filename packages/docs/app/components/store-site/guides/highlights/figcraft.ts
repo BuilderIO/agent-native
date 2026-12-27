@@ -6,10 +6,10 @@ import type { ReviewQuote } from "../types";
 export const figcraftHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "Ive been using Figcraft for a couple months now and its largely replaced Figma.",
-    emphasis: "largely replaced Figma",
-    source: "Bluesky, 2026",
-    url: "https://bsky.app/profile/realtechtalk.bsky.social/post/3n54pjqdaz22w",
+    text: "Most of my time so far spent in this tool was reaching for my regular tools and finding them where Figma keeps them.",
+    emphasis: "finding them where Figma keeps them",
+    source: "XDA Developers, 2026",
+    url: "https://www.xda-developers.com/ditched-figma-for-free-open-source-clone/",
   },
   {
     kind: "bad",

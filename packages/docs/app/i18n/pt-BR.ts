@@ -841,9 +841,9 @@ const ptBR = {
       "svgedit-merge-shades":
         "Confira as cores de preenchimento parecidas, escolha quais tons combinar e desfaça tudo de uma só vez.",
       "graphviz-trace-branch":
-        "Veja quais nós são inacessíveis a partir do nó escolhido sem alterar o código DOT.",
+        "Clique com o botão direito em qualquer nó renderizado para esmaecer nós inalcançáveis sem reescrever o código DOT. Pressione Escape para limpar.",
       "graphviz-shortest-route":
-        "Veja o caminho com menos arestas entre dois nós.",
+        "Clique com o botão direito em um nó inicial, clique em um destino e veja destacada a rota com menos arestas.",
       "jsoncrack-create-patch":
         "Compare duas versões do seu JSON e copie ou baixe as mudanças como um patch.",
       "jsoncrack-find-outliers":
@@ -1046,7 +1046,7 @@ const ptBR = {
       "openpencil-merge-shades":
         "Iguale preenchimentos e traços semelhantes em um conjunto de ícones usando o tom mais comum de cada grupo.",
       "openpencil-simulate-colorblindness":
-        "Veja como pessoas que percebem as cores de formas diferentes podem enxergar seu design.",
+        "Veja quais linhas vermelhas e verdes de um gráfico ficam indistinguíveis sem mudar nenhum preenchimento.",
       "openslide-print-handouts":
         "Coloque três slides ao lado de um espaço pautado para anotações em cada página do PDF.",
       "pdfcraft-find-duplicates":
@@ -1556,6 +1556,10 @@ const ptBR = {
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
     threeRecent:
       "Encontramos três relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    fiveRecent:
+      "Encontramos cinco relatos recentes em primeira mão, insuficientes para dar uma nota.",
+    graphvizSearch:
+      "Encontramos relatos sobre o Graphviz, mas nenhum relato recente de quem usou este editor na web.",
     designSearch:
       "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
     noReports: "Nenhum relato contado nesta amostra.",
@@ -4472,7 +4476,7 @@ const ptBR = {
   },
   speed: {
     imageShrinkersTimed:
-      "Cronometramos o Squoosh e o MAZANOKE com uma foto de 51 megapixels, e a tarefa de PNG decide as duas notas de velocidade. O Squoosh levou cerca de 2 segundos e o MAZANOKE cerca de 1 minuto e 45 segundos, mas o Squoosh mantém cada pixel, enquanto o MAZANOKE reduz as cores. Sem essa tarefa, o Squoosh teria um C e o MAZANOKE um A. Cronometramos o squoosh.app, não a cópia levemente modificada que o nosso botão Obter instala. O TinyPNG não participou desse teste.",
+      "Cronometramos o Squoosh e o MAZANOKE com uma foto de 51 megapixels, e a tarefa de PNG decide as duas notas de velocidade. O Squoosh levou cerca de 2 segundos e o MAZANOKE cerca de 1 minuto e 45 segundos, mas o Squoosh mantém cada pixel, enquanto o MAZANOKE reduz as cores. Sem essa tarefa, o Squoosh teria um C e o MAZANOKE um A, e a nota em Geral do MAZANOKE seria um C em vez de um D. Cronometramos o squoosh.app, não a cópia levemente modificada que o nosso botão Obter instala. O TinyPNG não participou desse teste.",
     pictureAppsTimed:
       "Nossas notas de velocidade do InvokeAI e do ComfyUI comparam apenas esses dois aplicativos, com o mesmo modelo no mesmo Mac. Mesmo assim, cada imagem levou pelo menos um minuto nos dois. Cronometramos o ComfyUI a partir do código público do próprio criador, de 16 de dezembro de 2026, não a cópia modificada que o nosso botão Obter instala. O Midjourney não participou desse teste.",
     separateTests:

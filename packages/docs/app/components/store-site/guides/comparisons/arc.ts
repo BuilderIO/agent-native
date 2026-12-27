@@ -136,7 +136,7 @@ export const arc: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
         values: ["unknown", "verified", "verified"],
-        note: "Zen says its newer preview release plays protected video, which we haven’t tested. Brave says it asks before installing Widevine, the component Netflix uses for protected video. Whether Arc played Netflix and other protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+        note: "Zen says its newer preview release plays protected video, which we haven’t tested. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc.",
         sources: [
           "",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",
@@ -205,12 +205,6 @@ export const arc: GuideData = {
           href: "https://news.ycombinator.com/item?id=50201028",
         },
         {
-          text: "Works phenomenal on my older machine (surprisingly). At first I turned my nose up at all of the mods, but now that I've tried some I'm hooked.",
-          emphasis: "Works phenomenal on my older machine",
-          source: "Flathub, 2026",
-          href: "https://flathub.org/apps/app.zen_browser.zen",
-        },
-        {
           text: "I like the UX, even more than Arc in many places. But it is just too slow for me on an M1 Max",
           emphasis: "it is just too slow for me",
           source: "Hacker News, 2025",
@@ -240,12 +234,6 @@ export const arc: GuideData = {
           emphasis: "disabling most of their own features",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=45374768",
-        },
-        {
-          text: "I've been using Brave Browser for personal use since maybe 2019, and just this week finally got annoyed by how slow it has become and have moved to Firefox.",
-          emphasis: "got annoyed by how slow it has become",
-          source: "Mastodon, 2026",
-          href: "https://mstdn.party/@zed/117405235511233951",
         },
       ],
     },

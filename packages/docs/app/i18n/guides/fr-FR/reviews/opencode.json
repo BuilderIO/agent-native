@@ -57,8 +57,8 @@
       "t": "OpenCode vous permet de passer d’un modèle d’IA local à un modèle hébergé, dans le terminal ou l’application de bureau. Vérifiez les instructions de projet qu’il lit avant de quitter Claude Code."
     },
     "rev:opencode:v.intro": {
-      "h": "0f18fa721b4f",
-      "t": "**OpenCode peut-il reprendre votre projet Claude Code, instructions comprises ?** Vérifiez les instructions de votre projet avant de lui confier une tâche. Si un dossier contient à la fois CLAUDE.md et AGENTS.md, Claude Code donne la priorité à CLAUDE.md.\n\nOpenCode donne la priorité à AGENTS.md."
+      "h": "35e814571c86",
+      "t": "**Le choix du modèle est la meilleure raison de passer à OpenCode.** Avant de lui confier une tâche, vérifiez les instructions de votre projet. Si un dossier contient à la fois CLAUDE.md et AGENTS.md, Claude Code donne la priorité à CLAUDE.md.\n\nOpenCode donne la priorité à AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -161,8 +161,8 @@
       "t": "Ce que vous apportez"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "ae5795b1409d",
-      "t": "**OpenCode indique qu’il lit généralement CLAUDE.md** lorsqu’il n’y a pas de fichier AGENTS.md dans le même dossier. Connectez-vous via le mode Claude Agent et il ignore complètement CLAUDE.md."
+      "h": "74c04abcc480",
+      "t": "En règle générale, OpenCode lit CLAUDE.md si le même dossier ne contient pas de fichier AGENTS.md. Si vous vous connectez avec le mode Claude Agent, il ignore complètement CLAUDE.md."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "Documenté, non testé"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "62c8889c6c84",
-      "t": "**OpenCode indique qu’il lit CLAUDE.md** sauf si AGENTS.md se trouve dans le même dossier, et qu’il peut trouver des compétences dans votre dossier .claude."
+      "h": "583f821d09b4",
+      "t": "Le guide d’OpenCode indique qu’il lit CLAUDE.md (sauf si AGENTS.md se trouve dans le même dossier) et qu’il peut trouver des compétences dans votre dossier .claude."
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "Ignore la configuration de Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "0cffe0fb7b8a",
-      "t": "**OpenCode indique qu’après la connexion, Claude Agent lance Claude Code**, mais ignore vos paramètres, CLAUDE.md, les hooks, les compétences, la mémoire et les serveurs MCP."
+      "h": "7726091eec09",
+      "t": "Le guide d’OpenCode indique que Claude Agent lance Claude Code après la connexion, mais ignore vos paramètres Claude Code, CLAUDE.md, hooks, compétences, mémoire et serveurs MCP."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "Nécessite de laisser un ordinateur allumé"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "0d82f8a41c5a",
-      "t": "**OpenCode recommande de lancer son serveur sur un ordinateur qui reste allumé** pour les tâches de nuit. Anthropic exécute les tâches cloud de Claude Code pour vous."
+      "h": "fbce9a23b626",
+      "t": "Le guide d’OpenCode explique comment faire tourner son serveur sur un ordinateur qui reste allumé. Anthropic exécute pour vous les tâches cloud de Claude Code."
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,8 +341,8 @@
       "t": "Peut-on vérifier les modifications avant de les conserver ?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "f97fa2e6d93a",
-      "t": "**Oui, et les deux applications de bureau fonctionnent de la même façon sur ce point.** Les deux éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour demander à l’agent de la corriger et incluent un navigateur."
+      "h": "873a628b153c",
+      "t": "Oui, et les deux applications de bureau se ressemblent sur ce point. Les éditeurs indiquent que leurs applications affichent les fichiers modifiés à côté de la conversation, permettent de commenter une ligne pour demander à l’agent de la corriger et intègrent un navigateur."
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",
@@ -457,8 +457,8 @@
       "t": "OpenCode fonctionne-t-il dans VS Code ?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "650e702f234d",
-      "t": "**OpenCode propose un panneau de conversation pour VS Code, actuellement en bêta.** Vérifiez qu’il prend en charge votre façon de travailler avant de changer d’outil."
+      "h": "01e443030c72",
+      "t": "La fiche de l’extension OpenCode décrit un panneau de chat pour VS Code. Elle est en bêta : vérifiez qu’elle convient à votre façon de travailler avant de changer d’outil."
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",
@@ -599,50 +599,6 @@
     "gr:reviews/opencode:OpenCode:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "rev:opencode:note:project-instructions": {
-      "h": "8c425f26d863",
-      "t": "Claude Code lit CLAUDE.md ou, dans un projet sans CLAUDE.md, AGENTS.md. OpenCode lit les deux types de fichiers et utilise AGENTS.md si un dossier contient les deux."
-    },
-    "rev:opencode:note:permissions": {
-      "h": "2f7da3397026",
-      "t": "Les règles fonctionnent différemment. Dans OpenCode, la dernière règle correspondante l’emporte."
-    },
-    "rev:opencode:note:undo": {
-      "h": "5f8aea7b6fce",
-      "t": "Claude Code ne peut pas annuler les modifications d’un fichier effectuées uniquement par une commande shell, ni la plupart des modifications apportées par des agents auxiliaires. OpenCode nécessite un projet Git et ignore les fichiers exclus ainsi que les nouveaux fichiers de plus de 2 MB."
-    },
-    "rev:opencode:note:model-choice": {
-      "h": "7746b746b247",
-      "t": "Claude Code peut accéder à d’autres modèles via une passerelle, mais Anthropic ne prend pas cette configuration en charge. OpenCode fonctionne avec plus de 200 fournisseurs et avec des modèles installés sur votre ordinateur."
-    },
-    "rev:opencode:note:skills": {
-      "h": "e637acdc4dac",
-      "t": "OpenCode trouve aussi les compétences dans votre dossier .claude."
-    },
-    "rev:opencode:note:helper-agents": {
-      "h": "85051ed77b21",
-      "t": "OpenCode peut attribuer un modèle différent à chaque agent auxiliaire."
-    },
-    "rev:opencode:note:scripts-plugins": {
-      "h": "10a313d5b5af",
-      "t": "Claude Code exécute vos scripts à l’aide de hooks. OpenCode utilise des plugins."
-    },
-    "rev:opencode:note:scheduled-cloud": {
-      "h": "20dfbd405c75",
-      "t": "Les tâches planifiées dans le cloud s’exécutent sur l’infrastructure d’Anthropic lorsque votre ordinateur est éteint. Les tâches planifiées sur le bureau et /loop nécessitent votre ordinateur. Anthropic qualifie les tâches cloud de version de recherche préliminaire. Dans OpenCode, les tâches planifiées peuvent s’exécuter lorsque votre ordinateur est éteint si vous configurez et entretenez un serveur OpenCode distinct qui reste allumé."
-    },
-    "rev:opencode:note:phone": {
-      "h": "9a00f7dbbb26",
-      "t": "Claude Code fonctionne depuis l’application Claude pour téléphone. OpenCode a ses propres applications iPhone et Android."
-    },
-    "rev:opencode:note:mcp": {
-      "h": "df041dece89a",
-      "t": "Les deux se connectent à des serveurs MCP, des outils supplémentaires que l’agent peut utiliser."
-    },
-    "rev:opencode:note:desktop-app": {
-      "h": "f75e4c2bf7f0",
-      "t": "Les deux proposent des applications de bureau pour travailler aussi en dehors du terminal."
     }
   }
 }

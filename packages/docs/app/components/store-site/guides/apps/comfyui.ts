@@ -8,11 +8,11 @@ export const comfyui: AppGuide = {
   path: "/apps/reviews/comfyui/",
   title: "ComfyUI review: Is it worth leaving Midjourney for in 2027?",
   intro:
-    "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
+    "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?",
   description:
     "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?",
   edition: "Reviewed December 2026",
-  choice: "A free Midjourney alternative for local AI image generation",
+  choice: "A free, open-source picture maker that runs on your own computer",
   reason:
     "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe.",
   window: {
@@ -21,7 +21,6 @@ export const comfyui: AppGuide = {
     height: 1800,
     alt: "ComfyUI’s resize step beside the smaller butterfly photo",
   },
-  hideOriginalGallery: true,
   slides: [
     {
       src: "/store-preview/apps/comfyui-butterfly-2.webp",
@@ -63,7 +62,7 @@ export const comfyui: AppGuide = {
     "run-a-job-on-many-files-by-itself":
       "ComfyUI workflows export as JSON and can be automated through its API. Midjourney’s terms don’t allow automated input.",
     "works-on-any-computer":
-      "We couldn’t verify which computers can run Midjourney because the help pages we checked list no browser or system requirements. ComfyUI Desktop requires an Apple chip and at least 8 GB of memory on a Mac, with 16 GB recommended.",
+      "The Midjourney help pages we checked don’t say which computers or browsers its website supports. ComfyUI Desktop requires an Apple chip and at least 8 GB of memory on a Mac, with 16 GB recommended.",
     "work-offline":
       "With models downloaded to your computer, ComfyUI works offline. Midjourney renders on its own servers and requires an internet connection.",
   },
@@ -286,7 +285,7 @@ export const comfyui: AppGuide = {
   ],
   verdict: {
     intro:
-      "Once the first product shot looks right, how much setup goes into **repeating the same edit across a catalog**? And can your hardware keep up once you supply the AI models yourself?",
+      "ComfyUI lets you connect the steps that turn a prompt into a picture. Once the first product shot looks right, how much work goes into **repeating the edit across a catalog**?",
     good: [
       "**You can bring your own style.** One user made a comic with a model trained on their own drawings.",
       "**Use one workflow for a whole catalog.** Set the framing or resize once, export the workflow as JSON and automate the rest through ComfyUI’s API.",

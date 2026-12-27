@@ -4,53 +4,17 @@
       "h": "14cd706263d4",
       "t": "Helio 評測：2027 年免費又自在的音樂創作空間"
     },
-    "rev:helio:edition": {
-      "h": "97d95cf1cd1b",
-      "t": "測試於 2026 年 12 月 · Mac 版 Helio 3.18"
-    },
-    "rev:helio:choice": {
-      "h": "ca2a16317713",
-      "t": "免費又清靜的旋律與和弦創作應用程式"
-    },
-    "rev:helio:reason": {
-      "h": "cabb79d3a9ba",
-      "t": "Helio 將旋律和低音放在同一個網格上，並點亮音階中的音符。人聲與吉他的錄音則要在其他地方處理。"
-    },
-    "rev:helio:headline": {
-      "h": "04a2ac7f773b",
-      "t": "Helio 和 Ableton Live 有什麼不同？"
-    },
-    "rev:helio:body": {
-      "h": "4bfa84f3be58",
-      "t": "**工作方式會很不一樣。** 所有聲部都會顯示在同一個大型音符網格上，各自使用不同顏色，讓您看出旋律如何搭配低音。\n\n錄音、混音或在舞台上觸發片段，請使用其他應用程式。"
-    },
-    "rev:helio:result": {
-      "h": "4f0e27f93edc",
-      "t": "**您可以在這裡寫旋律，再用其他應用程式完成。**我們將一小段旋律匯出為 MIDI，音高和節奏都保留了，不過每個音符的音量稍微小了一點。\n\n我們還沒有在其他應用程式中開啟這個檔案。"
-    },
-    "rev:helio:snag": {
-      "h": "19984d24c4f7",
-      "t": "**同一個音符在兩種編輯器中可能有不同名稱。**Helio 將 MIDI 音符 72 稱為 C5，因此轉調前請先比對 MIDI 數字。"
-    },
-    "rev:helio:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:helio:tradeoff": {
-      "h": "11623673a574",
-      "t": "**您可以在 Helio 裡反覆播放一段樂句，同時繼續編輯。** Live 則能讓您在演奏時觸發不同組的片段。\n\n如果您在桌前嘗試新的結尾，Helio 的版本記錄也能保留舊版本。"
-    },
-    "rev:helio:takeaway": {
-      "h": "077e7589e80a",
-      "t": "**如果您習慣用旋律和和弦來思考，想找個安靜的地方整理想法**，使用 Linux，或想試試從未彈過的音階，可以選擇 Helio。錄製人聲或吉他、混音歌曲則需要使用其他應用程式。\n\nHelio 免費，您可以免費搭配 Ableton Live 使用。\n\n**若要錄製音訊、現場演出或混音，請繼續使用 Ableton Live。**如果您想免費製作節拍並使用內建音色，openDAW 是更好的選擇。"
-    },
     "rev:helio:desc": {
       "h": "2bed4b41d73a",
       "t": "Helio 是一款免費應用程式，可在同一個音符網格上編寫旋律與和弦。錄製人聲或吉他，以及混音，都要在另一款應用程式中進行。"
     },
+    "rev:helio:edition": {
+      "h": "97d95cf1cd1b",
+      "t": "測試於 2026 年 12 月 · Mac 版 Helio 3.18"
+    },
     "rev:helio:v.intro": {
-      "h": "f527c49db754",
-      "t": "在 Helio 中指定音階後，音符會在一大片網格上亮起，方便您構思旋律並聽出走向。它的功能遠少於 Ableton Live。**這能幫您完成曲子，還是會讓您寫到一半就卡住？**"
+      "h": "a5281615efce",
+      "t": "Helio 更像是作曲家的筆記本，而不是錄音室。您可以一邊寫，一邊看出各個聲部如何搭配。錄製人聲或吉他，以及將它們與曲子混音，請使用另一款應用程式。"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -76,6 +40,14 @@
       "h": "3e16f0cbfdec",
       "t": "**決定使用前，先確認您的樂器相容。**有位音樂人回報，Vital 合成器的 VST 版本會讓 Helio 當機。"
     },
+    "rev:helio:choice": {
+      "h": "ca2a16317713",
+      "t": "免費又清靜的旋律與和弦創作應用程式"
+    },
+    "rev:helio:reason": {
+      "h": "cabb79d3a9ba",
+      "t": "Helio 將旋律和低音放在同一個網格上，並點亮音階中的音符。人聲與吉他的錄音則要在其他地方處理。"
+    },
     "rev:helio:win.alt": {
       "h": "4581436f383a",
       "t": "Helio 的範例曲子，在大型音符網格上以四種顏色呈現不同聲部，並在每個段落上方標示音階"
@@ -84,9 +56,37 @@
       "h": "b3583e79aa76",
       "t": "Helio 音符編輯器中的四個不同顏色聲部，上方標示 A Dorian 和 A Ionian"
     },
+    "rev:helio:headline": {
+      "h": "6420aaab0e8c",
+      "t": "Helio 可以取代 Ableton Live 嗎？"
+    },
+    "rev:helio:body": {
+      "h": "89b687b839c9",
+      "t": "**Helio 讓您看出旋律如何與低音搭配。**每個聲部在同一個網格上都有自己的顏色。錄製音訊、混音或在舞台上觸發片段，請使用另一款應用程式。"
+    },
+    "rev:helio:result": {
+      "h": "ed1492b27786",
+      "t": "將旋律匯出為 MIDI，再用另一款應用程式完成。在 Mac 上匯出的 16 音符旋律中，每個音高、開始時間和音符長度都與我們寫下的內容一致。每個音符的 MIDI 力度從 96 變成 95。我們尚未在另一款應用程式中開啟這個檔案。"
+    },
+    "rev:helio:snag": {
+      "h": "31d6569f8216",
+      "t": "同一個音符在兩款編輯器中可能有不同名稱。Helio 將 MIDI 音符 72 稱為 C5，因此移調前請先比對 MIDI 數字。"
+    },
+    "rev:helio:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:helio:tradeoff": {
+      "h": "2c07ec762484",
+      "t": "**Helio 可以在您編寫樂段時重複播放。**Live 讓您在演奏時觸發不同的片段組合。如果您在桌前嘗試新的結尾，Helio 的版本記錄也能保留舊版。"
+    },
+    "rev:helio:takeaway": {
+      "h": "58c3911ca4d4",
+      "t": "**如果您習慣用旋律和和弦思考，並想找個安靜的地方慢慢琢磨，**如果您使用 Linux，或想探索從未演奏過的音階，可以選擇 Helio。它是免費的，也可以和 Ableton Live 一起使用，完全不用花錢。**如果您要錄製音訊、現場演出或混音，請繼續使用 Ableton Live。**如果您想免費製作節奏並使用內建音色，openDAW 是更好的選擇。"
+    },
     "rev:helio:perf": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 仍然反應迅速。** 開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\n在同一首歌曲上，openDAW 需要等待。移動所有音符花了幾秒，儲存音訊將近半分鐘，因此大型編曲可能會遇到停頓。較小的歌曲可能會更快，但我們沒有計時。\n\n我們測量的是 openDAW 網站的速度，不是 Get 安裝的版本。我們沒有測量 Ableton Live。"
+      "h": "8882351fc835",
+      "t": "Helio 在 0.2 秒內匯入了我們有 24,000 個音符的 MIDI 曲子；openDAW 則用了 3.7 秒，其中包含開啟音符編輯器的時間。在 Helio 中全選 24,000 個音符並上移一個半音，用了 0.3 秒；在 openDAW 中則用了 8.2 秒。使用相同的 SoundFont，將這首 125 秒的曲子匯出為 16-bit、48 kHz 立體聲 WAV，Helio 用了 0.6 秒，openDAW 用了 26.8 秒。我們在沒有顯示卡的 Linux 系統上測試。這次未測試 Ableton Live，因為我們沒有已登入的版本。"
     },
     "rev:helio:method[0][0]": {
       "h": "8e84ecfc1894",
@@ -95,14 +95,6 @@
     "rev:helio:method[1][0]": {
       "h": "0b23ec5b15ad",
       "t": "Helio 沒有開發評分，因為我們無法核實變更清單中各版本的發行日期。"
-    },
-    "rev:helio:method[2][0]": {
-      "h": "99d0438fc099",
-      "t": "我們在 Mac 上將 Helio 的一段 16 個音符的旋律匯出後，所有音高、起始時間和音符長度都與原先編寫的一樣。每個音符的 MIDI 力度從 96 降到 95。"
-    },
-    "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "我們閱讀了 Helio 3.18 的原始碼：開啟對話框支援 .helio 和 MIDI 檔案，程式碼中沒有 Live Set 的載入器。我們在 Mac 上建置了 Helio 3.18，但沒有經過驗證的空白 Live Set 可供測試。"
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -141,28 +133,28 @@
       "t": "Helio 可開啟 MIDI 檔案，因此請在 Live 中將片段匯出為 MIDI。"
     },
     "rev:helio:compat.table.row[1].c[0]": {
-      "h": "74e8477e28e0",
-      "t": "不支援"
+      "h": "ac55aeba9dea",
+      "t": "程式碼中沒有 .als 載入器"
     },
     "rev:helio:compat.table.row[1].c[1]": {
-      "h": "6505143bbd14",
-      "t": "Helio 可以開啟自己的專案和 MIDI 檔案。**錄音、樂器和效果器請保留在 Live Set 中。**"
+      "h": "074255e980a5",
+      "t": "我們查看了 Helio 3.18 的原始碼：開啟對話框可讀取 .helio 和 MIDI 檔案，程式碼中沒有 Live Set 載入器。我們在 Mac 上編譯了 Helio 3.18，但沒有已確認為空的 Live Set 可供測試。請保留 Live Set，以存放您的錄音、樂器和效果。"
     },
     "rev:helio:compat.table.row[2].c[0]": {
       "h": "4351aedb968f",
       "t": "音高保留；力度略有變化"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "0cb5602974f2",
-      "t": "匯出一小段旋律時，音高和節奏都有保留。每個音符的音量稍微小了一點。"
+      "h": "c069ef97fcbf",
+      "t": "在 Mac 上測試一段短旋律時，匯出後音高和時間都維持不變。每個音符的力度從 96 變成 95。"
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
       "t": "Helio 能幫我用不熟悉的音階寫曲子嗎？"
     },
     "rev:helio:story:scales.body": {
-      "h": "65f440d2aefe",
-      "t": "**可以。Helio 會標亮音階中的音符列，**讓您更容易看出不符合音階的音符。\n\n曲子可以在中途改變音階，標亮的音符列也會跟著改變。Custom scale 模組會新增 Studio Blues，這個音階可以自行編輯。\n\n更改音階後，請再聽一次這段樂句，因為有些音符可能會移動。"
+      "h": "9127a871475c",
+      "t": "**可以。Helio 會點亮音階中包含的音符列**，讓您更容易發現不合適的音符。曲子可以在中途改變音階，點亮的音符列也會隨之改變。Custom scale 模組會加入 Studio Blues，這是一種可以自行編輯的音階。更改音階後，請重新聆聽整個段落，因為有些音符可能會移動。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,20 +169,20 @@
       "t": "Helio 能把和弦轉成琶音嗎？"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**可以，但 Ableton Live 比較容易上手。** Live 內建琶音器。\n\nHelio 需要先有一個音型，您可以用自己的音符製作，也可以使用我們的 Arpeggio patterns 模組取得；這裡展示的模組有五種音型可選。和弦至少需要三個音符，而且可以復原。"
+      "h": "1c08b8f96c1b",
+      "t": "**可以，但用 Ableton Live 會更容易上手。**Live 內建琶音器。Helio 則需要先有琶音型，您可以用自己的音符建立，或使用我們的 Arpeggio patterns 模組取得；這裡展示了五種可選型態。和弦至少要有三個音符，而且可以復原操作。"
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Helio 選單中的五種琶音型，從 Alberti 到 Up and down，旁邊顯示其中一種產生的音符"
     },
     "rev:helio:story:saving.heading": {
-      "h": "026f79af802b",
-      "t": "可以回到較早的版本嗎？"
+      "h": "0392d9aa4921",
+      "t": "在 Helio 中創作的內容安全嗎？"
     },
     "rev:helio:story:saving.body": {
-      "h": "868998ba471f",
-      "t": "**可以。您可以在專案中儲存不同版本**，嘗試新想法時就不必擔心舊版本不見，也不用留下一整個資料夾的副本。\n\n目前的工作也會保留。我們修改旋律並退出 Helio 後，再次開啟時仍看得到修改內容。\n\n也請將專案備份到其他地方。"
+      "h": "8c815059da28",
+      "t": "**我們在 Mac 上結束 Helio 並重新開啟後，編輯過的旋律仍然存在。**您也可以在專案中儲存不同版本，試新點子時不必擔心失去舊版，也不用留下一整個資料夾的副本。也請將專案備份到其他地方。"
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "787e7380f3fc",
@@ -201,8 +193,8 @@
       "t": "Helio 真的是免費的嗎？"
     },
     "rev:helio:qa[0][1]": {
-      "h": "8e4dc8388e93",
-      "t": "**可以。**Helio 免費且為開放原始碼。\n\nAbleton Live Intro 一般售價為 $99，最多可使用 16 個音軌。"
+      "h": "429bd3aa309f",
+      "t": "是。Helio 免費且開放原始碼。Ableton Live Intro 通常售價 $99，最多可使用 16 個音軌。"
     },
     "rev:helio:qa[0][2]": {
       "h": "616de3ffaca3",
@@ -213,8 +205,8 @@
       "t": "Helio 可以使用我的 VST 外掛嗎？"
     },
     "rev:helio:qa[1][1]": {
-      "h": "8a41666c52bf",
-      "t": "**在電腦上可以。**整首作品搬過去前，先試試您常用的樂器。\n\n有位音樂人回報，Vital 的 VST 版本會讓 Helio 當機。"
+      "h": "561781eec8f3",
+      "t": "在電腦上可以。移動整首曲子前，請先測試您依賴的樂器。有位音樂人回報，Vital 的 VST 版本會讓 Helio 當機。"
     },
     "rev:helio:qa[1][2]": {
       "h": "1c97ac5be326",
@@ -225,8 +217,8 @@
       "t": "Helio 可以匯出完成的曲子嗎？"
     },
     "rev:helio:qa[2][1]": {
-      "h": "8a03f7ce19c3",
-      "t": "**可以匯出為 WAV、FLAC 或 OGG**；如果打算在其他地方完成，也可以匯出為 MIDI。我們自己還沒從 Helio 匯出過音訊，分享前請先聽完整個檔案。"
+      "h": "38bfe965bca7",
+      "t": "可以匯出為 WAV、FLAC 或 OGG；如果您要在其他地方完成，也可以匯出為 MIDI。我們還沒有親自從 Helio 匯出音訊，因此分享前請聽過完整檔案。"
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -237,8 +229,8 @@
       "t": "我可以用 Helio 在手機上寫曲子嗎？"
     },
     "rev:helio:qa[3][1]": {
-      "h": "bea01ab93534",
-      "t": "**可以。**Helio 有 iPhone、iPad 和 Android 版本。\n\n更換裝置時，您需要自行移動檔案。"
+      "h": "7c20df0ccaad",
+      "t": "可以。Helio 有 iPhone、iPad 和 Android 版本。換裝置時，您需要自行移動檔案。"
     },
     "rev:helio:qa[3][2]": {
       "h": "1565c5abb206",
@@ -249,16 +241,16 @@
       "t": "Helio 能搭配 MIDI 鍵盤使用嗎？"
     },
     "rev:helio:qa[4][1]": {
-      "h": "7253ae3e022a",
-      "t": "**可以。**在音訊設定中選擇您的鍵盤，然後按 F12 錄音。我們還沒試過。\n\n這會錄下您彈奏的音符。若要錄下鍵盤本身發出的聲音，請使用錄音工具。"
+      "h": "06c04a50ef89",
+      "t": "可以。Helio 的指南說明，請在音訊設定中選擇鍵盤，然後按 F12 錄音。這會錄下您彈奏的音符。若要錄下鍵盤本身的聲音，請使用錄音工具。"
     },
     "rev:helio:qa[4][2]": {
       "h": "9aa5024fdad1",
       "t": "Helio 指南"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "0323b3d9b751",
-      "t": "**有一個團體改變了寫歌的方式。**他們在 Session View 中嘗試想法，等到混音時才決定歌曲順序。另一位音樂人則喜歡它的簡單易用。"
+      "h": "49bca77b56cc",
+      "t": "**有一個團體改變了寫歌的方式。**他們會在 Session View 中嘗試不同想法，等到混音時才決定歌曲順序。"
     },
     "rev:helio:rep:fb[0].miss": {
       "h": "98e3f98ff03b",
@@ -279,14 +271,6 @@
     "rev:helio:rep:fb[0].q[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
-    },
-    "rev:helio:rep:fb[0].q[2].text": {
-      "h": "45ab05e0eb0a",
-      "t": "我最近買了 Akai MPK Mini IV，這讓我開始使用 Ableton。我很喜歡它簡單易用。"
-    },
-    "rev:helio:rep:fb[0].q[2].source": {
-      "h": "6590e8673cb9",
-      "t": "HomeRecording，2026"
     },
     "rev:helio:rep:fb[1].love": {
       "h": "a996785ba9cc",
@@ -357,8 +341,8 @@
       "t": "Helio 有 Linux 版本。Ableton 提供 Mac 和 Windows 版 Live。"
     },
     "rev:helio:note:phone": {
-      "h": "5d7a46eca228",
-      "t": "Helio 有 iPhone、iPad 和 Android 版本。Get 安裝的是 Mac 版。"
+      "h": "5a21ccf5965f",
+      "t": "Helio 有 iPhone、iPad 和 Android 版本。Agent-Native 版本適用於 Mac。"
     },
     "rev:helio:note:arpeggios": {
       "h": "0cb0483f09eb",
@@ -381,20 +365,20 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商標；Ableton AG 與本指南無關。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 仍然反應迅速。** 開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\n在同一首歌曲上，openDAW 需要等待。移動所有音符花了幾秒，儲存音訊將近半分鐘，因此大型編曲可能會遇到停頓。較小的歌曲可能會更快，但我們沒有計時。\n\n我們測量的是 openDAW 網站的速度，不是 Get 安裝的版本。我們沒有測量 Ableton Live。"
+      "h": "8882351fc835",
+      "t": "我們匯入一首有 24,000 個音符的 MIDI 歌曲，Helio 花了 0.2 秒，openDAW 花了 3.7 秒，這也包含開啟音符編輯器的時間。在 Helio 中全選 24,000 個音符並上移一個半音，花了 0.3 秒；在 openDAW 中則花了 8.2 秒。使用相同的 SoundFont 將這首 125 秒的歌曲輸出為 16 位元、48 kHz 立體聲 WAV，Helio 花了 0.6 秒，openDAW 花了 26.8 秒。我們在沒有顯示卡的 Linux 系統上測試。這次沒有測 Ableton Live，因為我們沒有已登入的版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
       "t": "三項 MIDI 和 WAV 工作的中位時間，每項進行三輪 · 2026 年 12 月 26 日"
     },
     "orig:ableton-live:perf.method": {
-      "h": "dd7686f4156c",
-      "t": "我們在 2026 年 12 月 26 日，於同一台 Ubuntu 24.04 Linux 電腦（8 核心、32 GB 記憶體、沒有顯示卡）上測量 Helio 3.18（官方 GitHub 3.18 版本的原生 Linux 桌面版）和 openDAW Studio（Chrome for Testing 159.0.8154.112 中的網頁版本 fd15acfc-48b9-4f13-b96c-326309ab7083）。Helio 透過本機 48 kHz 虛擬 JACK 伺服器輸出音訊。兩個應用程式都使用同一個自行製作的 CC0 Format 0 MIDI 檔案（24,000 個音符，編排成 2,000 個十二音和弦，速度為 120 BPM，長 125 秒），以及同一個自行製作的 3 KB CC0 正弦波 SoundFont；SoundFont 在計時開始前載入每個應用程式內建的 SoundFont 播放器。每個應用程式以交替順序執行三項工作各三次，一次只開啟一個應用程式，並使用全新設定檔，採計中間值。每項工作會扣除十分之一秒；只有至少一個應用程式需要一秒或更久的工作才計入。匯入時間從確認 MIDI 檔案開始，直到鋼琴捲動編輯器停止變動兩秒為止；在 openDAW 中，第一項工作包含開啟音符編輯器，因此會計入匯入到時間軸的等待時間，以及按兩下區域標題後開啟音符編輯器的等待時間。移調時間則從按下 Ctrl+A 和 Up arrow 開始，直到兩個應用程式中的鋼琴捲動編輯器停止變動兩秒為止。匯出時間測量音訊合成並將 24 MB WAV 檔案寫入磁碟的時間，不計入檔案對話框中的操作時間：在 Helio 中，從點選 Render 開始，直到 WAV 檔案停止變動為止；在 openDAW 中，從點選 Export 開始，直到 Save 按鈕出現，再從儲存視窗中按下 Return 開始，直到 WAV 檔案停止變動為止。"
+      "h": "73aac1b1351c",
+      "t": "我們在 2026 年 12 月 26 日，於同一台 Ubuntu 24.04 Linux 電腦上測試 Helio 3.18（官方 GitHub 3.18 版本的原生 Linux 桌面版）和 openDAW Studio（Chrome for Testing 159.0.8154.112 中的網頁版本 fd15acfc-48b9-4f13-b96c-326309ab7083）。電腦配備 8 核心、32 GB 記憶體，沒有顯示卡。Helio 透過本機 48 kHz 虛擬 JACK 伺服器輸出音訊。兩個應用程式都使用同一個自行製作的 CC0 Format 0 MIDI 檔案（24,000 個音符，編排為 2,000 個十二音和弦，速度為 120 BPM，長度 125 秒），以及同一個自行製作的 3 KB CC0 正弦波 SoundFont。計時開始前，我們將 SoundFont 載入各應用程式內建的 SoundFont 播放器。每個應用程式依交替順序將三項工作各執行三次，每次只開啟一個應用程式，並使用全新設定檔，計算中間那次的時間。每項工作每個應用程式可有 0.1 秒的寬限時間，只有至少一個應用程式耗時 1 秒以上的工作才計入。匯入時間從確認 MIDI 檔案開始，直到鋼琴卷軸停止變動兩秒為止；在 openDAW 中，這包含匯入到時間軸的等待時間，以及連按兩下區段標題以開啟音符編輯器後的等待時間。移調時，兩個應用程式都會計入按下 Ctrl+A 和向上鍵後的等待時間，直到鋼琴卷軸停止變動兩秒為止。輸出 WAV 時，兩個應用程式都會計算音訊合成及將 24 MB WAV 檔案寫入磁碟的時間，不計入檔案對話框的操作時間：Helio 從按下 Render 開始，直到 WAV 檔案停止變動為止；openDAW 則計算按下 Export 到 Save 按鈕出現的時間，再加上在儲存視窗按下 Return 到 WAV 檔案停止變動的時間。"
     },
     "orig:ableton-live:perf.limits": {
-      "h": "386080a5dfef",
-      "t": "我們在沒有顯示卡的 Linux 電腦上測試。Helio 在桌面作業系統上預設使用軟體繪圖；openDAW 的時間軸、鋼琴捲動編輯器、MIDI 編輯和離線 WAV 混音，則使用 2D 畫布和 CPU 音訊，而非 WebGL2。沒有測量 Ableton Live。Helio 預設的 SoundFont 增益匯出的歌曲比 openDAW 大聲，也有較多削波。這項測試只涵蓋一份合成樂譜上的三項 MIDI 和 SoundFont 工作；沒有測量現場錄音、音訊變速、VST 外掛程式和多軌混音。"
+      "h": "a7f61670edb9",
+      "t": "我們在沒有顯示卡的 Linux 系統上測試。Helio 在桌面作業系統上預設使用軟體繪圖；openDAW 的時間軸、鋼琴卷軸、MIDI 編輯和離線 WAV 混音輸出，使用 2D 畫布和 CPU 音訊，而非 WebGL2。這次沒有為 Ableton Live 計時，因為我們沒有已登入的版本。每輪結束後，我們都會檢查輸出的 WAV（16 位元、48 kHz 立體聲 PCM，長度 125 秒），並輸出檢查用 MIDI 檔案，確認全部 24,000 個音符都上移了一個半音，且時間位置完整。檢查全部 1,999 個密集和弦及 12 音頻譜後，確認兩個應用程式都沒有漏掉音符；Helio 的預設 SoundFont 增益比 openDAW 大聲（RMS 為 -6.67 dBFS，峰值樣本削波率為 5.97%；openDAW 的 RMS 為 -9.04 dBFS，削波率為 0.35%）。一位獨立的 AI 評讀者在看不到任何時間數據的情況下，判讀了全部 24 張隨機排序的測試結束畫面，並通過全部 18 項檢查點；評讀者指出，openDAW 的鋼琴卷軸只顯示部分音高範圍，而音高欄位本身無法證明移調結果（已透過輸出的 MIDI 檢查檔確認）。另一個獨立 AI 代理根據原始每輪檔案重新計算分數和逐輪排除範圍。任意排除一輪後，Helio 都維持 A（100 到 100），openDAW 都維持 D（4.5 到 4.8），且 Helio 三項工作都較快。這次測試只涵蓋三項 MIDI 和 SoundFont 工作，使用一份合成樂譜；未計時即時錄音、音訊變速、VST 外掛和多音軌混音。"
     },
     "orig:ableton-live:perf.evidence": {
       "h": "807d499e54d6",
@@ -412,6 +396,38 @@
       "h": "976852e40adb",
       "t": "Helio 選單中的五種琶音模式，從 Alberti 到 Up and down，旁邊顯示其中一種模式產生的音符"
     },
+    "hl:helio[0].text": {
+      "h": "285936d831de",
+      "t": "我得說，目前我最喜歡的功能是和弦建議輪盤（不知道這種介面有沒有名稱）。"
+    },
+    "hl:helio[0].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News，2017"
+    },
+    "hl:helio[1].text": {
+      "h": "40fb4d6ae3b2",
+      "t": "我真的很喜歡這個應用程式的介面。操作起來非常流暢，外觀也很棒。"
+    },
+    "hl:helio[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "hl:helio[2].text": {
+      "h": "cebc42bc5828",
+      "t": "即使有這麼多冷門功能，像降 E 音這樣的音名還是沒有，只有升 D 音。"
+    },
+    "hl:helio[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "hl:helio[3].text": {
+      "h": "8fd8a95db4bf",
+      "t": "雖然功能看起來相當完整，也很精緻，但 Android 版用起來有點惱人。"
+    },
+    "hl:helio[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
     "gr:reviews/helio:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",
       "t": "我們沒有為 Ableton Live 計時，因為我們沒有已登入的版本。"
@@ -427,10 +443,6 @@
     "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
-    },
-    "rev:helio:note:cut-clips": {
-      "h": "17d64408c1fe",
-      "t": "Ableton Live 可讓您在時間軸上分割、修剪和移動音訊。Helio 處理的是音符，不是錄音。"
     }
   }
 }

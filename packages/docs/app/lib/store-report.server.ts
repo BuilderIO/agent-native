@@ -279,29 +279,7 @@ function feedbackSource(
 }
 
 // Recompute from the complete source test, including its other participants.
-function sharedSpeed(slug: string, name: string, reviewId?: string) {
-  if (slug === "typora" && reviewId === "marktext") {
-    if (name === "MarkText")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        replacesSourceNote: true,
-        note: "We timed MarkText against Zettlr on Linux, three rounds each. Typora wasn't in this test.",
-      };
-    if (name === "Zettlr")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        replacesSourceNote: true,
-        note: "We timed Zettlr against MarkText on Linux, three rounds each, using the Pandoc it comes with. Typora wasn't in this test.",
-      };
-    if (name === "Typora")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        note: "Typora wasn't in this test.",
-      };
-  }
+function sharedSpeed(slug: string, name: string) {
   if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
     return {
       source: "vs-code",
@@ -446,7 +424,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const timed = trial?.timedAs?.[name] ?? name;
-    const shared = sharedSpeed(guide.slug, name, review?.id);
+    const shared = sharedSpeed(guide.slug, name);
     const from = shared && sourceSpeed(shared.source, name);
     const result = shared ? from?.result : speeds[participants.indexOf(timed)];
     const sourceNote = shared?.replacesSourceNote ? undefined : from?.note;
@@ -460,9 +438,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     return {
       ...(result &&
         shared?.note && {
-          performanceHref:
-            (shared as { href?: string }).href ??
-            alternativesPath + shared.source + "/#performance",
+          performanceHref: alternativesPath + shared.source + "/#performance",
         }),
       performance: result?.score ?? null,
       ...(result?.range && { performanceRange: result.range }),
@@ -638,14 +614,10 @@ export function localizedSpeed<
     performanceHref?: string;
   },
 >(row: T, paired = false, translatedNote?: string) {
-  const hidden = () => ({
-    ...withoutSpeed(row),
-    overallPerformance: row.performance,
-  });
-  if (paired) return hidden();
+  if (paired) return withoutSpeed(row);
   if (!row.performanceNote) return row;
   if (!translatedNote || translatedNote === row.performanceNote)
-    return hidden();
+    return withoutSpeed(row);
   return { ...row, performanceNote: translatedNote };
 }
 

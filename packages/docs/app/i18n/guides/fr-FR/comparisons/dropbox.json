@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "cd1703bacba7",
-      "t": "**Une application gratuite peut-elle remplacer Dropbox sans perdre vos liens de partage ni votre copie en ligne ?** Avec Syncthing, vos ordinateurs s’échangent les fichiers directement et doivent être connectés en même temps."
+      "h": "19f568c2516f",
+      "t": "Enregistrez une photo dans Dropbox et vous pourrez l’ouvrir où que vous soyez ou envoyer un lien à un client. Les applications gratuites peuvent aussi synchroniser vos fichiers, **mais il faut que quelqu’un maintienne la copie en ligne.**"
     },
     "alt:dropbox:overview": {
-      "h": "b6464aff823a",
-      "t": "**Où seront vos photos quand votre ordinateur portable sera éteint ?** Dropbox conserve une copie en ligne après leur importation. Nextcloud en conserve une sur votre serveur, chez vous ou chez un hébergeur. Syncthing transmet les modifications directement entre vos appareils. Un autre appareil doit donc avoir une copie avant que vous l’éteigniez."
+      "h": "7cff3a0b7a54",
+      "t": "**Où seront vos photos quand votre portable est éteint ?** Dropbox garde une copie en ligne après leur téléversement. Nextcloud garde la sienne sur votre serveur, à la maison ou chez un hébergeur. La documentation de Syncthing indique que vos appareils échangent des fichiers entre eux, un autre appareil a donc besoin d'une copie avant votre extinction."
     },
     "alt:dropbox:orig.intro": {
-      "h": "d16cc973b72d",
-      "t": "**Dropbox conserve une copie en ligne**, pour que vous puissiez accéder à vos fichiers même lorsque vos ordinateurs sont éteints."
+      "h": "c91ae3e694de",
+      "t": "Dropbox garde une copie en ligne pour que vous puissiez atteindre vos fichiers même quand vos ordinateurs sont éteints."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",
@@ -129,8 +129,8 @@
       "t": "Dropbox sur l'accès hors ligne"
     },
     "alt:dropbox:app:nextcloud.intro": {
-      "h": "db64442c1841",
-      "t": "**Nextcloud est un logiciel libre et gratuit pour votre propre stockage en ligne**, avec des applications pour votre ordinateur et votre téléphone. Vous gérez le serveur vous-même ou payez une entreprise pour le faire."
+      "h": "c83c12a68efd",
+      "t": "Nextcloud est un logiciel gratuit et open source pour votre propre stockage en ligne, avec des applications pour votre ordinateur et votre téléphone. Vous exploitez le serveur vous-même ou payez une entreprise pour l'exploiter."
     },
     "alt:dropbox:app:nextcloud.slides[0].alt": {
       "h": "983c2886ef18",
@@ -173,8 +173,8 @@
       "t": "**Sa configuration prend plus de travail que Dropbox.** Quelqu'un doit installer le serveur, le garder à jour et le sauvegarder. C'est vous, ou l'hébergeur que vous payez."
     },
     "alt:dropbox:app:nextcloud.rev.bad[2]": {
-      "h": "6e0edc5a69f0",
-      "t": "**La synchronisation bidirectionnelle sur Android n’est pas terminée.** Nextcloud indique que son application Android ne peut pas encore maintenir complètement un dossier à jour dans les deux sens."
+      "h": "150db88b261b",
+      "t": "**La synchronisation bidirectionnelle Android n'est pas terminée.** Le manuel de Nextcloud indique que son application Android ne peut pas encore garder entièrement un dossier assorti dans les deux sens."
     },
     "alt:dropbox:app:nextcloud.rev.qa[0].q": {
       "h": "ad4d36dabdea",
@@ -221,8 +221,8 @@
       "t": "Nextcloud sur le contrôle de versions"
     },
     "alt:dropbox:app:syncthing.intro": {
-      "h": "3ea4d840e082",
-      "t": "**Syncthing est une application libre et gratuite** qui synchronise les dossiers sur les appareils que vous choisissez."
+      "h": "dae8eb741103",
+      "t": "Syncthing est une application gratuite et open source qui garde les dossiers synchronisés sur les appareils que vous choisissez."
     },
     "alt:dropbox:app:syncthing.good": {
       "h": "701734c360af",
@@ -313,8 +313,8 @@
       "t": "Syncthing peut-il remplacer votre sauvegarde ?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "f8223b73e2cc",
-      "t": "**Non, et une erreur peut se propager : une suppression peut toucher vos autres appareils.** Il n’existe pas de restauration de 30 jours comme avec Dropbox tant que vous n’activez pas l’historique des versions pour chaque dossier. Faites aussi une sauvegarde séparée."
+      "h": "c993cbbbb8d8",
+      "t": "**Non, et une erreur peut se propager.** **Une suppression peut se répercuter sur vos autres appareils**, et vous ne bénéficiez pas d’une restauration comme celle de 30 jours de Dropbox tant que vous n’activez pas la gestion des versions de fichiers pour chaque dossier. Gardez aussi une sauvegarde distincte."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -329,8 +329,8 @@
       "t": "Quel contrôle obtenez-vous sur ce qui se synchronise où ?"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "b5245539afd0",
-      "t": "**De nombreuses options, dossier par dossier.** Vous choisissez les appareils qui reçoivent chaque dossier, et un fichier .stignore permet d’ignorer certains fichiers dans un dossier. Un dossier en réception seule reçoit les mises à jour sans renvoyer vos modifications. **Un nouveau brouillon ajouté sur un Mac manquait encore à l’autre copie onze secondes plus tard sur le même Mac.** En revanche, vous ne pouvez pas voir un fichier dans Finder et le télécharger seulement à son ouverture, comme avec les fichiers en ligne uniquement de Dropbox."
+      "h": "4e66da232e95",
+      "t": "**Beaucoup de possibilités, dossier par dossier.** Vous choisissez les appareils qui reçoivent chaque dossier, et un fichier .stignore permet d’ignorer certains fichiers dans un dossier. Un dossier en réception seule reçoit les mises à jour sans renvoyer vos modifications. Avec deux copies de Syncthing sur un même Mac, notre nouveau brouillon n’était toujours pas visible dans l’autre copie onze secondes plus tard. En revanche, vous ne pouvez pas voir un fichier dans Finder et le télécharger uniquement à son ouverture, comme avec les fichiers disponibles en ligne uniquement de Dropbox."
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "Dropbox sur les fichiers en ligne seule"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "b9e64a19a359",
-      "t": "**Google Drive est le service de stockage de fichiers en ligne de Google**, dans le même compte Google que Gmail et Google Photos. Les fichiers importés sont revenus inchangés, y compris ceux d’un sous-dossier."
+      "h": "e93560b27cba",
+      "t": "Google Drive est le service de stockage en ligne de Google pour les fichiers, associé au même compte Google que Gmail et Google Photos. Les fichiers que nous avons envoyés sont revenus sans modification, y compris ceux d’un sous-dossier."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -429,8 +429,8 @@
       "t": "Nextcloud sur les partages par lien public"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "65db4efde8b5",
-      "t": "**Aucun ne remplace une sauvegarde séparée.** Configurez-en une le jour même où vous déménagez vos fichiers."
+      "h": "6efee05e9e40",
+      "t": "Aucun d'eux ne remplace une sauvegarde séparée, configurez-en donc une le jour même de votre déplacement."
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -477,8 +477,8 @@
       "t": "Corbeille et versions"
     },
     "alt:dropbox:compat.table.row[2].c[2]": {
-      "h": "4142dc5a1e69",
-      "t": "Vous gérez le serveur chez vous ou payez un hébergeur. Les liens publics ne nécessitent pas de compte. Nextcloud indique que la synchronisation bidirectionnelle sur Android ne peut pas encore maintenir complètement un dossier à jour."
+      "h": "2f153c2a7a04",
+      "t": "Vous exploitez le serveur à la maison ou payez un hébergeur. Les liens publics n'exigent aucun compte. Le manuel de Nextcloud indique que la synchronisation bidirectionnelle Android ne peut pas encore garder entièrement un dossier assorti."
     },
     "alt:dropbox:compat.table.row[3].c[0]": {
       "h": "2afc7a33b385",
@@ -489,8 +489,8 @@
       "t": "30 jours dans la corbeille"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "cd15cb4549de",
-      "t": "Les fichiers en streaming comptent quand même dans votre espace Google si vous en êtes propriétaire. Les fichiers supprimés restent dans la corbeille pendant 30 jours, puis sont définitivement supprimés. Restaurez-les depuis la corbeille avant cette échéance. **Les 17 fichiers d’une archive ZIP téléchargée ont conservé leur nom, leur emplacement et leur contenu.**"
+      "h": "dd61197b1d1a",
+      "t": "Les fichiers diffusés en continu comptent toujours dans votre espace de stockage Google si vous en êtes propriétaire. Les fichiers supprimés restent dans la corbeille pendant 30 jours, puis sont supprimés définitivement. Restaurez-les depuis la corbeille avant cette échéance. Quand nous avons téléchargé notre dossier de test au format ZIP, les 17 fichiers ont conservé leur nom, leur emplacement et leur contenu."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

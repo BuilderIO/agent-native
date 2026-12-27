@@ -12,7 +12,7 @@ export type EditorChoice = {
   sources: readonly { label: string; url: string }[];
 };
 
-export const photoshopTitle = "Best free Adobe Photoshop alternatives in 2027";
+export const photoshopTitle = "Best free Photoshop alternatives in 2027"; // i18n-ignore: English editorial edition only.
 
 const choices: Partial<Record<string, EditorChoice>> = {
   ...creativeChoices,

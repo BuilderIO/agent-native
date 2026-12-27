@@ -2,7 +2,7 @@
   "units": {
     "app:opendesign:overview": {
       "h": "b06314c0ff2f",
-      "t": "Revise um protótipo em uma versão local do OpenDesign e deixe perguntas em elementos específicos."
+      "t": "Revise um protótipo em uma compilação local do OpenDesign e deixe perguntas em elementos específicos."
     },
     "app:opendesign:features.0": {
       "h": "08b248c9b039",
@@ -10,15 +10,15 @@
     },
     "app:opendesign:features.1": {
       "h": "13e2ba87b71c",
-      "t": "Fixe comentários nos elementos"
+      "t": "Fixe comentários em elementos"
     },
     "app:opendesign:features.2": {
       "h": "3a6037b7a57a",
-      "t": "Explore modelos de design"
+      "t": "Navegue por modelos de design"
     },
     "app:pireel:overview": {
       "h": "c44350bbb1c5",
-      "t": "Corte e organize clipes em uma linha do tempo, adicione legendas manualmente ao primeiro clipe de vídeo e exporte um MP4. Esta versão não tem IA hospedada nem transcrição automática."
+      "t": "Apare e organize clipes em uma linha do tempo, adicione legendas manualmente ao primeiro clipe de vídeo e exporte um MP4. Esta compilação não tem IA hospedada nem transcrição automática."
     },
     "app:pireel:features.0": {
       "h": "017f2ccea45d",
@@ -33,8 +33,8 @@
       "t": "Exporte um MP4"
     },
     "app:presenton:overview": {
-      "h": "56c907692ca7",
-      "t": "O Presenton é um editor de slides para palestras que começam com um roteiro. Crie os slides por conta própria ou configure um modelo de IA para ajudar."
+      "h": "80c90d480144",
+      "t": "Crie slides manualmente ou use um modelo que você configura nesta compilação local do Presenton."
     },
     "app:presenton:features.0": {
       "h": "670f81b5033d",
@@ -42,15 +42,15 @@
     },
     "app:presenton:features.1": {
       "h": "c6ed191c18ee",
-      "t": "Altere os layouts"
+      "t": "Mude os layouts"
     },
     "app:presenton:features.2": {
       "h": "83e252c4f199",
-      "t": "Revise o roteiro"
+      "t": "Revise o esboço"
     },
     "app:audacity:overview": {
       "h": "1305a234d075",
-      "t": "Grave e edite áudio multifaixa offline em um Mac com chip da Apple. Esta edição não inclui plug-ins externos nem compartilhamento na nuvem."
+      "t": "Grave e edite áudio multipista offline em um Mac com chip Apple. Esta edição mantém plug-ins externos e compartilhamento na nuvem desativados."
     },
     "app:audacity:features.0": {
       "h": "3d925b3ca5d9",
@@ -58,7 +58,7 @@
     },
     "app:audacity:features.1": {
       "h": "2c76640ccf0d",
-      "t": "Corte clipes na forma de onda"
+      "t": "Apare clipes na forma de onda"
     },
     "app:audacity:features.2": {
       "h": "9737dced0a21",
@@ -66,7 +66,7 @@
     },
     "app:chrome-devtools:overview": {
       "h": "8e0b5a703a4c",
-      "t": "Inspecione uma página local ao lado do Chromium DevTools em uma sessão separada. Seu perfil pessoal do navegador permanece separado."
+      "t": "Inspecione uma página local ao lado do Chromium DevTools em uma sessão separada. Seu perfil pessoal do navegador fica separado."
     },
     "app:chrome-devtools:features.0": {
       "h": "10abb61f94f7",
@@ -74,15 +74,15 @@
     },
     "app:chrome-devtools:features.1": {
       "h": "583f37c20a28",
-      "t": "Leia mensagens do console e solicitações de rede"
+      "t": "Leia mensagens do console e requisições de rede"
     },
     "app:chrome-devtools:features.2": {
       "h": "4e23311f4a99",
-      "t": "Confira layouts responsivos em larguras predefinidas"
+      "t": "Verifique layouts responsivos em larguras predefinidas"
     },
     "app:codeedit:overview": {
       "h": "3cc3069ed902",
-      "t": "Edite um projeto em um editor nativo do Swift em um Mac com chip da Apple. Outras cópias do CodeEdit podem compartilhar projetos recentes e algumas preferências do macOS."
+      "t": "Edite um projeto em um editor Swift nativo em um Mac com chip Apple. Outras cópias do CodeEdit podem compartilhar projetos recentes e algumas preferências do macOS."
     },
     "app:codeedit:features.0": {
       "h": "97000dfad128",
@@ -97,8 +97,8 @@
       "t": "Execute comandos no terminal integrado"
     },
     "app:compositor:overview": {
-      "h": "4d96e6df51f4",
-      "t": "Crie pôsteres e capas em camadas numa tela com zoom em um Mac com chip da Apple e macOS 26 ou posterior. Arquivos recentes podem aparecer em outras cópias do Compositor."
+      "h": "afcadc8a9193",
+      "t": "Organize imagens em uma tela ampliável em um Mac com chip Apple rodando macOS 26 ou posterior. Arquivos recentes podem aparecer em outras cópias do Compositor."
     },
     "app:compositor:features.0": {
       "h": "9daf765fac5c",
@@ -106,15 +106,15 @@
     },
     "app:compositor:features.1": {
       "h": "5ad9c12b66a6",
-      "t": "Aumente o zoom para trabalhar nos detalhes"
+      "t": "Amplie para trabalhar nos detalhes"
     },
     "app:compositor:features.2": {
       "h": "eb333ef82f0e",
-      "t": "Mantenha a tela inteira à vista com o Navegador integrado"
+      "t": "Mantenha toda a tela à vista com o Navigator integrado"
     },
     "app:helio:overview": {
       "h": "6861c1c3d104",
-      "t": "Crie melodias e organize partes MIDI em um piano roll em um Mac com chip da Apple. Acompanhe os destaques da escala enquanto compõe."
+      "t": "Esboce melodias e organize partes MIDI em um piano roll em um Mac com chip Apple. Siga os destaques de escala enquanto compõe."
     },
     "app:helio:features.0": {
       "h": "99bcd582617d",
@@ -126,15 +126,15 @@
     },
     "app:helio:features.2": {
       "h": "e2c1533ebe70",
-      "t": "Revise versões anteriores de uma composição"
+      "t": "Retome versões anteriores de uma composição"
     },
     "app:immich:overview": {
-      "h": "2d5c1592b2f7",
-      "t": "Organize fotos e vídeos em um computador Linux com Docker e processador Intel ou AMD de 64 bits. Escolha a versão completa do servidor para fazer backup do celular."
+      "h": "2f139f68f46a",
+      "t": "Navegue por uma biblioteca privada de fotos e vídeos no Linux x64. O Immich mantém a biblioteca neste computador."
     },
     "app:immich:features.0": {
       "h": "7b425a4bb45c",
-      "t": "Explore fotos em uma linha do tempo"
+      "t": "Navegue por fotos em uma linha do tempo"
     },
     "app:immich:features.1": {
       "h": "6f58934fdf5b",
@@ -142,15 +142,15 @@
     },
     "app:immich:features.2": {
       "h": "02b6899f64e1",
-      "t": "Marque favoritos para encontrar com facilidade"
+      "t": "Marque favoritos para acesso fácil"
     },
     "app:lapce:overview": {
       "h": "0b6f8cedda11",
-      "t": "Escreva código em um editor Rust com suporte a servidor de linguagem em um Mac com chip da Apple. Ative os controles do Vim para navegar sem tirar as mãos do teclado."
+      "t": "Escreva código em um editor Rust com suporte a servidor de linguagem em um Mac com chip Apple. Ative os controles Vim para navegar sem tirar as mãos do teclado."
     },
     "app:lapce:features.0": {
       "h": "c87b2ad9d94f",
-      "t": "Navegue pelos arquivos em um espaço de trabalho"
+      "t": "Navegue por arquivos em um espaço de trabalho"
     },
     "app:lapce:features.1": {
       "h": "dd0cde7cd23d",
@@ -162,7 +162,7 @@
     },
     "app:musescore:overview": {
       "h": "619f42b93a50",
-      "t": "Escreva partituras e ouça o resultado em um Mac com chip da Apple. Comece uma partitura para um único instrumento ou organize partes para um conjunto."
+      "t": "Escreva partituras e ouça o resultado em um Mac com chip Apple. Comece uma partitura para um único instrumento ou organize partes para um conjunto."
     },
     "app:musescore:features.0": {
       "h": "02170e99fe4c",
@@ -170,7 +170,7 @@
     },
     "app:musescore:features.1": {
       "h": "b2b1afab25bd",
-      "t": "Escreva cifras e tablaturas de violão"
+      "t": "Escreva lead sheets e tablaturas de guitarra"
     },
     "app:musescore:features.2": {
       "h": "889bed179925",
@@ -178,7 +178,7 @@
     },
     "app:opendaw:overview": {
       "h": "a82309ad8001",
-      "t": "Organize áudio e MIDI em um estúdio multifaixa. Esta primeira versão é para desenvolvedores que já têm Node.js e uma toolchain nightly do Rust configurados para compilar o aplicativo."
+      "t": "Organize áudio e MIDI em um estúdio multipista. Esta primeira compilação é para desenvolvedores que já têm o Node.js e uma toolchain Rust nightly configurados para compilá-la."
     },
     "app:opendaw:features.0": {
       "h": "0400c7250e98",
@@ -190,51 +190,51 @@
     },
     "app:opendaw:features.2": {
       "h": "1e37e0d2b9c5",
-      "t": "Corte trechos silenciosos com Strip silence"
+      "t": "Apare trechos silenciosos com Strip silence"
     },
     "app:rustyfiles:overview": {
       "h": "b55ceaf41641",
-      "t": "Explore arquivos em blocos ou listas em um Mac com chip da Apple e macOS 26 ou posterior. O compartilhamento por proximidade e a organização automática estão desativados."
+      "t": "Navegue por arquivos em blocos ou listas em um Mac com chip Apple rodando macOS 26 ou posterior. O compartilhamento por proximidade e a organização automática estão desativados."
     },
     "app:rustyfiles:features.0": {
       "h": "19d0e79f23af",
-      "t": "Alterne entre pastas usando a barra de caminho"
+      "t": "Pule entre pastas usando a barra de caminho"
     },
     "app:rustyfiles:features.1": {
       "h": "f72b44214975",
-      "t": "Explore fotos e vídeos em blocos"
+      "t": "Navegue por fotos e vídeos como blocos"
     },
     "app:rustyfiles:features.2": {
       "h": "ef15cb7c02eb",
-      "t": "Use uma janela opaca para aumentar o contraste"
+      "t": "Use uma janela sólida para maior contraste"
     },
     "app:storybook:overview": {
       "h": "ec890ced8722",
-      "t": "Abra um Storybook local em execução ao lado do seu agente de código. Digite o endereço local para inspecionar as histórias dos componentes em uma aba isolada."
+      "t": "Abra um Storybook local em execução ao lado do seu agente de codificação. Digite o endereço local para inspecionar suas histórias de componentes em uma guia isolada."
     },
     "app:storybook:features.0": {
       "h": "79eb1bcf3fe0",
-      "t": "Explore histórias de componentes individuais"
+      "t": "Navegue por histórias de componentes individuais"
     },
     "app:storybook:features.1": {
       "h": "a71926bd6731",
-      "t": "Altere props usando controles interativos"
+      "t": "Mude props usando controles interativos"
     },
     "app:storybook:features.2": {
       "h": "30bd243c7337",
-      "t": "Confira componentes em diferentes larguras de janela"
+      "t": "Verifique componentes em diferentes larguras de viewport"
     },
     "app:design:overview": {
       "h": "fb6d7f12a0eb",
-      "t": "O Agent-Native Design é uma alternativa de código aberto ao Figma para criar aplicativos em uma tela infinita. Comece com um prompt, uma referência visual ou uma página HTML e compare ideias lado a lado antes de escolher uma."
+      "t": "O Agent-Native Design é uma alternativa de código aberto ao Figma para criar apps em uma tela infinita. Comece a partir de um prompt, de uma referência visual ou de uma página HTML e depois compare ideias lado a lado antes de se decidir por uma."
     },
     "app:design:features.0": {
       "h": "9a8342fa6a7b",
-      "t": "Crie aplicativos em uma tela infinita"
+      "t": "Crie apps em uma tela infinita"
     },
     "app:design:features.1": {
       "h": "5aebbab55924",
-      "t": "Comece com um prompt, uma referência ou uma página HTML"
+      "t": "Comece a partir de um prompt, de uma referência ou de uma página HTML"
     },
     "app:design:features.2": {
       "h": "7f21063c4508",
@@ -242,15 +242,15 @@
     },
     "app:design:features.3": {
       "h": "639c4948bd92",
-      "t": "Refine seu aplicativo no canvas ou no chat"
+      "t": "Refine seu app na tela ou no chat"
     },
     "app:design:features.4": {
       "h": "b4f74748bc89",
-      "t": "Peça ao seu agente para alterar qualquer parte do editor"
+      "t": "Peça ao seu agente para mudar qualquer parte do editor"
     },
     "app:clips:overview": {
       "h": "ed2e4bde73e2",
-      "t": "Agent-Native Clips é uma alternativa de código aberto ao Loom para gravar tutoriais, demonstrações e feedback. Explique algo na tela uma vez e envie aos colegas um link que eles podem assistir quando for conveniente."
+      "t": "O Agent-Native Clips é uma alternativa de código aberto ao Loom para gravar demonstrações, apresentações e feedbacks. Explique algo na tela uma vez e depois envie aos colegas um link que eles podem assistir quando for conveniente."
     },
     "app:clips:features.0": {
       "h": "22aba20face6",
@@ -258,15 +258,15 @@
     },
     "app:clips:features.1": {
       "h": "13615f93c6d5",
-      "t": "Compartilhe um clipe por link para os colegas assistirem"
+      "t": "Compartilhe um clipe como um link que os colegas podem assistir"
     },
     "app:clips:features.2": {
       "h": "bbd9795ebc52",
-      "t": "Pesquise na transcrição para encontrar um trecho"
+      "t": "Pesquise na transcrição para encontrar um momento"
     },
     "app:clips:features.3": {
       "h": "3dbbdbdee85f",
-      "t": "Vá direto ao trecho de que precisa sem assistir tudo de novo"
+      "t": "Pule para o trecho de que você precisa sem repetir tudo"
     },
     "app:clips:features.4": {
       "h": "9fcb6cff19b7",
@@ -274,23 +274,23 @@
     },
     "app:mail:overview": {
       "h": "c426659241d1",
-      "t": "Agent-Native Mail é uma alternativa gratuita ao Superhuman para ler conversas, responder e fazer acompanhamentos. As mensagens que precisam de atenção aparecem primeiro, facilitando a organização de uma caixa de entrada cheia."
+      "t": "O Agent-Native Mail é uma alternativa gratuita ao Superhuman para ler conversas, responder e fazer follow-up. As mensagens que precisam de atenção vêm para o topo, então uma caixa de entrada cheia fica mais fácil de limpar."
     },
     "app:mail:features.0": {
       "h": "301a305eb80c",
-      "t": "Leia conversas com as respostas ao lado do histórico"
+      "t": "Leia conversas com as respostas junto ao histórico"
     },
     "app:mail:features.1": {
       "h": "4cf08bfb7088",
-      "t": "Traga para o início as mensagens que precisam de atenção"
+      "t": "Traga para o topo as mensagens que precisam de atenção"
     },
     "app:mail:features.2": {
       "h": "1045c0a09be3",
-      "t": "Percorra a fila usando o teclado"
+      "t": "Trabalhe em uma fila usando o teclado"
     },
     "app:mail:features.3": {
       "h": "b053ae34c7f8",
-      "t": "Vá direto a uma conversa específica"
+      "t": "Vá direto para uma conversa específica"
     },
     "app:mail:features.4": {
       "h": "bedaff27df26",
@@ -298,31 +298,31 @@
     },
     "app:calendar:overview": {
       "h": "9885f3ac3f5a",
-      "t": "Agent-Native Calendar é uma alternativa gratuita ao Google Calendar para planejar sua semana e compartilhar sua disponibilidade. Veja como as reuniões se encaixam e deixe os convidados escolherem um horário entre aqueles em que você pode receber agendamentos."
+      "t": "O Agent-Native Calendar é uma alternativa gratuita ao Google Calendar para planejar sua semana e compartilhar sua disponibilidade. Veja como as reuniões se encaixam e depois deixe os convidados escolherem um horário entre suas horas disponíveis para agendamento."
     },
     "app:calendar:features.0": {
       "h": "d318befc9fe2",
-      "t": "Veja sua agenda e seus convites em um só lugar"
+      "t": "Veja sua agenda e convites em um só lugar"
     },
     "app:calendar:features.1": {
       "h": "9c9deadbbd42",
-      "t": "Encontre um horário que funcione para você e seus colegas"
+      "t": "Encontre horários que funcionam com os colegas"
     },
     "app:calendar:features.2": {
       "h": "d5961973adbb",
-      "t": "Deixe os convidados escolherem entre os horários em que você pode receber agendamentos"
+      "t": "Deixe os convidados escolherem entre suas horas disponíveis para agendamento"
     },
     "app:calendar:features.3": {
       "h": "5ce117c45061",
-      "t": "Conecte o Google Calendar para manter as alterações sincronizadas"
+      "t": "Conecte o Google Calendar para manter as mudanças sincronizadas"
     },
     "app:calendar:features.4": {
       "h": "ec3100ab1276",
-      "t": "Confira como sua semana se organiza"
+      "t": "Revise como sua semana se encaixa"
     },
     "app:appflowy:overview": {
-      "h": "2c1f3c01aa93",
-      "t": "AppFlowy é um espaço de trabalho gratuito e de código aberto para quem quer páginas e quadros de projetos no estilo do Notion no próprio computador. Você pode começar sem uma conta ou um servidor."
+      "h": "725e282d06be",
+      "t": "O AppFlowy é uma alternativa gratuita e de código aberto ao Notion para manter notas, documentos e bancos de dados no seu próprio Mac. Nenhuma conta ou servidor é necessário, então tudo o que você escreve fica privado no seu computador."
     },
     "app:appflowy:features.0": {
       "h": "f36acbbe4bee",
@@ -334,27 +334,27 @@
     },
     "app:appflowy:features.2": {
       "h": "27766bcfe4c8",
-      "t": "Trabalhe sem uma conta ou um servidor"
+      "t": "Trabalhe sem conta nem servidor"
     },
     "app:appflowy:features.3": {
       "h": "b25790e067c7",
-      "t": "Mantenha seu conteúdo privado no computador"
+      "t": "Mantenha seu conteúdo privado no seu computador"
     },
     "app:appflowy:features.4": {
       "h": "30334d57f6ca",
-      "t": "Crie uma edição privada a partir de código aberto"
+      "t": "Crie uma edição privada a partir do código aberto"
     },
     "app:memos:overview": {
-      "h": "0d0c542acc19",
-      "t": "Memos é um caderno gratuito e de código aberto para notas rápidas, listas e fotos. Tags e pesquisa ajudam a organizar coleções pessoais, enquanto o Apple Notes é mais indicado para listas compartilhadas."
+      "h": "a12e10738cdf",
+      "t": "O Memos é uma alternativa de código aberto ao Apple Notes para capturar ideias rápidas. Escreva uma nota em uma ou duas linhas, marque-a com tag e encontre-a de novo depois com a busca, tudo guardado privadamente no seu Mac."
     },
     "app:memos:features.0": {
       "h": "fba0cca6d35c",
-      "t": "Registre uma nota em uma ou duas linhas"
+      "t": "Capture uma nota em uma ou duas linhas"
     },
     "app:memos:features.1": {
       "h": "ec8eb77e086a",
-      "t": "Adicione tags às notas com #tópicos"
+      "t": "Marque notas com #topics"
     },
     "app:memos:features.2": {
       "h": "954653055148",
@@ -362,19 +362,19 @@
     },
     "app:memos:features.3": {
       "h": "c15ed9dd4b3b",
-      "t": "Encontre qualquer nota novamente usando a pesquisa"
+      "t": "Encontre qualquer nota de novo com a busca"
     },
     "app:memos:features.4": {
       "h": "22d7c24fcaa7",
-      "t": "Mantenha as notas em um banco de dados local e privado"
+      "t": "Mantenha as notas em um banco de dados local privado"
     },
     "app:open-webui:overview": {
       "h": "b05ed8de205a",
-      "t": "O Open WebUI permite conversar com um modelo executado no seu Mac ou se conectar a um provedor. Se você usar um modelo remoto, suas mensagens serão enviadas a esse provedor. O código é público, mas um grupo com mais de 50 pessoas em qualquer período de 30 dias precisa manter o nome e o logotipo, a menos que obtenha permissão por escrito ou compre uma licença."
+      "t": "O Open WebUI permite conversar com um modelo no seu Mac ou conectar a um provedor. Se você usar um modelo remoto, suas mensagens vão para esse provedor. O código é público, mas um grupo com mais de 50 pessoas em qualquer período de 30 dias precisa manter o nome e o logo, a menos que obtenha permissão por escrito ou compre uma licença."
     },
     "app:open-webui:features.0": {
       "h": "890aeb58b992",
-      "t": "Converse com um modelo que você mesmo executa"
+      "t": "Converse com um modelo que você executa por conta própria"
     },
     "app:open-webui:features.1": {
       "h": "5e787a8fb910",
@@ -382,15 +382,15 @@
     },
     "app:open-webui:features.2": {
       "h": "49c4fe237896",
-      "t": "Mantenha as conversas em um banco de dados local e privado"
+      "t": "Mantenha as conversas em um banco de dados local privado"
     },
     "app:open-webui:features.3": {
       "h": "f7297045594a",
-      "t": "Salve prompts e notas para consultar depois"
+      "t": "Salve prompts e notas para depois"
     },
     "app:zen:overview": {
       "h": "28355fbc9341",
-      "t": "Zen Browser é uma alternativa gratuita e de código aberto ao Arc, baseada no Firefox. Mantenha um espaço de trabalho separado para cada projeto e abra uma referência ao lado do seu rascunho sem perder o ponto onde parou."
+      "t": "O Zen Browser é uma alternativa gratuita e de código aberto ao Arc, construída sobre o Firefox. Mantenha um espaço de trabalho separado para cada projeto e abra uma referência ao lado do seu rascunho sem perder o seu lugar."
     },
     "app:zen:features.0": {
       "h": "eec06deda9fb",
@@ -402,7 +402,7 @@
     },
     "app:zen:features.2": {
       "h": "bdc6b5555039",
-      "t": "Dê uma olhada em um link com o Glance"
+      "t": "Espie um link com o Glance"
     },
     "app:zen:features.3": {
       "h": "30a04d2d382e",
@@ -410,11 +410,11 @@
     },
     "app:zen:features.4": {
       "h": "e2e94c343224",
-      "t": "Alterne entre projetos em um só navegador"
+      "t": "Mova-se entre projetos em um único navegador"
     },
     "app:syncthing:overview": {
       "h": "e0c6579c75b9",
-      "t": "Syncthing é uma alternativa gratuita e de código aberto ao Dropbox que mantém pastas sincronizadas entre seus próprios dispositivos. Não há nuvem intermediária, e nada é compartilhado até você adicionar uma pasta e um dispositivo."
+      "t": "O Syncthing é uma alternativa gratuita e de código aberto ao Dropbox que mantém pastas sincronizadas entre seus próprios dispositivos. Não há nuvem no meio, e nada é compartilhado até que você mesmo adicione uma pasta e um dispositivo."
     },
     "app:syncthing:features.0": {
       "h": "ba93ef2a8678",
@@ -426,7 +426,7 @@
     },
     "app:syncthing:features.2": {
       "h": "afaca64394e0",
-      "t": "Dispense a nuvem e mantenha os arquivos nos seus computadores"
+      "t": "Pule a nuvem e mantenha os arquivos nas suas máquinas"
     },
     "app:syncthing:features.3": {
       "h": "4914023663b4",
@@ -434,19 +434,19 @@
     },
     "app:syncthing:features.4": {
       "h": "46349b226149",
-      "t": "Mantenha os ajustes de cada Mac na pasta do próprio aplicativo"
+      "t": "Mantenha as configurações de cada Mac em sua própria pasta do app"
     },
     "app:openslide:overview": {
-      "h": "bfe157f4d9f6",
-      "t": "Open Slide é um editor de apresentações gratuito e de código aberto para novas palestras. Edite no canvas aqui ou use a edição de terminal para criar rascunhos de slides com um agente de programação."
+      "h": "b2835c485973",
+      "t": "O Open Slide é uma alternativa gratuita e de código aberto ao Pitch para criar apresentações como código. Escreva um slide como componente React ou edite-o na tela e depois avance pela sua apresentação em modo de apresentação."
     },
     "app:openslide:features.0": {
-      "h": "a3632ec3f987",
-      "t": "Organize textos e formas em um slide"
+      "h": "f7b20149d6fe",
+      "t": "Escreva um slide como componente React"
     },
     "app:openslide:features.1": {
       "h": "d3b776fa8463",
-      "t": "Edite slides diretamente no canvas"
+      "t": "Edite slides diretamente na tela"
     },
     "app:openslide:features.2": {
       "h": "2e861f16431c",
@@ -458,27 +458,27 @@
     },
     "app:openslide:features.4": {
       "h": "63f982c3d9d3",
-      "t": "Percorra sua apresentação no modo de apresentação"
+      "t": "Avance pela sua apresentação em modo de apresentação"
     },
     "app:super-productivity:overview": {
       "h": "428dbf9666c5",
-      "t": "Super Productivity é uma alternativa gratuita e de código aberto ao Todoist que combina lista de tarefas, controle de tempo e planejador diário. Suas tarefas ficam no armazenamento local do navegador, e não é necessária uma conta."
+      "t": "O Super Productivity é uma alternativa gratuita e de código aberto ao Todoist que combina lista de tarefas, controle de tempo e planejador diário. Suas tarefas ficam no armazenamento local do navegador e nenhuma conta é necessária."
     },
     "app:super-productivity:features.0": {
       "h": "389df886129b",
-      "t": "Organize tarefas em vários projetos"
+      "t": "Organize tarefas entre projetos"
     },
     "app:super-productivity:features.1": {
       "h": "e5293f6c96fb",
-      "t": "Acompanhe o tempo gasto em cada tarefa"
+      "t": "Registre o tempo gasto em cada tarefa"
     },
     "app:super-productivity:features.2": {
       "h": "a191c248889c",
-      "t": "Planeje seu dia com um organizador"
+      "t": "Bloqueie seu dia com um planejador"
     },
     "app:super-productivity:features.3": {
       "h": "7b0deb1b720e",
-      "t": "Mantenha tarefas no armazenamento local sem precisar de uma conta"
+      "t": "Mantenha as tarefas no armazenamento local sem conta"
     },
     "app:super-productivity:features.4": {
       "h": "d3d842688e59",
@@ -486,11 +486,11 @@
     },
     "app:actual-budget:overview": {
       "h": "3db930b452d2",
-      "t": "Planeje cada mês em um orçamento que fica no seu computador. Importe um arquivo do YNAB ou comece do zero. Esta edição funciona sem conta e bloqueia conexões com bancos e sincronização."
+      "t": "Planeje cada mês em um orçamento que fica no seu computador. Importe um arquivo do YNAB ou comece do zero. Esta edição funciona sem conta e bloqueia conexões bancárias e sincronização."
     },
     "app:actual-budget:features.0": {
       "h": "65e0b2fcb687",
-      "t": "Planeje cada mês com o método de orçamento por envelopes"
+      "t": "Planeje cada mês com orçamento por envelopes"
     },
     "app:actual-budget:features.1": {
       "h": "fa777f012200",
@@ -506,7 +506,7 @@
     },
     "app:stackedit:overview": {
       "h": "e1c8fa09fd67",
-      "t": "StackEdit é uma alternativa gratuita e de código aberto ao Typora para escrever em Markdown no navegador. Escreva um artigo, README ou conjunto de anotações enquanto a página formatada aparece ao lado do texto."
+      "t": "O StackEdit é uma alternativa gratuita e de código aberto ao Typora para escrever em Markdown no navegador. Rascunhe um artigo, README ou conjunto de notas enquanto a página formatada aparece ao lado do seu texto."
     },
     "app:stackedit:features.0": {
       "h": "64c7ccaeae4f",
@@ -514,15 +514,15 @@
     },
     "app:stackedit:features.1": {
       "h": "31d6427a72ee",
-      "t": "Veja uma prévia da página formatada ao lado do rascunho"
+      "t": "Visualize a página formatada ao lado do seu rascunho"
     },
     "app:stackedit:features.2": {
       "h": "c965208c3b6b",
-      "t": "Escreva artigos, READMEs e anotações no navegador"
+      "t": "Rascunhe artigos, READMEs e notas no navegador"
     },
     "app:brave:overview": {
       "h": "d941dfc35f0c",
-      "t": "Brave Browser é uma alternativa gratuita e de código aberto ao Google Chrome que bloqueia anúncios e rastreadores por padrão. As páginas carregam sem excesso de elementos, e você pode ajustar a proteção de cada site."
+      "t": "O Brave Browser é uma alternativa gratuita e de código aberto ao Google Chrome que bloqueia anúncios e rastreadores por padrão. As páginas carregam sem a poluição visual, e você pode ajustar a proteção para qualquer site individual."
     },
     "app:brave:features.0": {
       "h": "b9d3c2ac7eee",
@@ -542,7 +542,7 @@
     },
     "app:readest:overview": {
       "h": "220a15496a33",
-      "t": "Readest é uma alternativa gratuita e de código aberto ao Kindle para ler livros no seu dispositivo. Ajuste a visualização de leitura como preferir, acompanhe o sumário e faça anotações durante a leitura."
+      "t": "O Readest é uma alternativa gratuita e de código aberto ao Kindle para ler livros do seu próprio dispositivo. Ajuste a visualização de leitura ao seu gosto, depois siga o sumário e faça anotações ao longo do caminho."
     },
     "app:readest:features.0": {
       "h": "53e2029761a8",
@@ -550,23 +550,23 @@
     },
     "app:readest:features.1": {
       "h": "2cbbc37cb87c",
-      "t": "Ajuste a visualização de leitura como preferir"
+      "t": "Ajuste a visualização de leitura ao seu gosto"
     },
     "app:readest:features.2": {
       "h": "1364c008f8b6",
-      "t": "Acompanhe o sumário"
+      "t": "Siga o sumário"
     },
     "app:readest:features.3": {
       "h": "dff1c1913c6b",
-      "t": "Marque um trecho durante a leitura"
+      "t": "Marque um trecho enquanto lê"
     },
     "app:readest:features.4": {
       "h": "e285c4a7a26c",
-      "t": "Reveja suas anotações e marcações"
+      "t": "Retome suas notas e destaques"
     },
     "app:pdfcraft:overview": {
-      "h": "232547adf04c",
-      "t": "PdfCraft é um editor de PDF gratuito e de código aberto para revisar rascunhos e combinar arquivos. Use outra ferramenta para remover informações confidenciais, pois o texto pode continuar oculto no arquivo."
+      "h": "6eff4ff23ff0",
+      "t": "O PdfCraft é uma alternativa gratuita e de código aberto ao Adobe Acrobat para revisar PDFs e montar arquivos para compartilhar. Marque um rascunho ou combine vários documentos em um único pacote sem voltar aos apps que os criaram."
     },
     "app:pdfcraft:features.0": {
       "h": "e47831fe6020",
@@ -574,43 +574,43 @@
     },
     "app:pdfcraft:features.1": {
       "h": "cd06eeb6c5d2",
-      "t": "Adicione comentários a um rascunho"
+      "t": "Marque um rascunho com comentários"
     },
     "app:pdfcraft:features.2": {
       "h": "9f1ebf53bfc9",
-      "t": "Reúna feedback ao lado dos trechos relevantes"
+      "t": "Colete feedback ao lado dos trechos relevantes"
     },
     "app:pdfcraft:features.3": {
       "h": "3a61571ffea5",
-      "t": "Combine vários documentos em um único conjunto"
+      "t": "Combine vários documentos em um único pacote"
     },
     "app:pdfcraft:features.4": {
-      "h": "37ba0f185ec9",
-      "t": "Gire páginas de lado e exclua páginas em branco"
+      "h": "09cd892a8c59",
+      "t": "Instale mods gratuitos ou peça mudanças ao seu agente"
     },
     "app:notecraft:overview": {
-      "h": "f371b447d910",
-      "t": "NoteCraft é um caderno gratuito e de código aberto para combinar anotações digitadas e esboços. Suas caixas de texto móveis são familiares para quem usa OneNote, mas mantenha um backup, pois a exportação do caderno pode falhar."
+      "h": "f57dc5c6c813",
+      "t": "O NoteCraft é uma alternativa gratuita e de código aberto ao Microsoft OneNote para esboçar ao lado das suas notas. Ele mantém suas notas dentro do app no seu computador. Mantenha uma segunda cópia de tudo o que for importante."
     },
     "app:notecraft:features.0": {
       "h": "b3be6e29a320",
-      "t": "Reúna anotações, esboços e referências em uma página"
+      "t": "Mantenha notas, esboços e referências em uma só página"
     },
     "app:notecraft:features.1": {
       "h": "edac58063b6b",
-      "t": "Coloque um diagrama ao lado das anotações da reunião"
+      "t": "Coloque um diagrama ao lado das notas da reunião"
     },
     "app:notecraft:features.2": {
       "h": "9b1f0fbd0328",
-      "t": "Adicione uma etiqueta a um parágrafo ou crie uma tarefa"
+      "t": "Marque um parágrafo com tag ou adicione uma tarefa"
     },
     "app:wordcraft:overview": {
-      "h": "3633dab93cd4",
-      "t": "WordCraft é um editor de texto gratuito e de código aberto para quem escreve por conta própria e quer a faixa de opções familiar do Word e o controle de alterações. Para trabalhar com outra pessoa, será preciso trocar rascunhos."
+      "h": "3daed92a07d4",
+      "t": "O WordCraft é uma alternativa gratuita e de código aberto ao Microsoft Word para cartas, ensaios, relatórios e documentos mais longos. Controles de faixa de opções familiares e suporte a documentos do Word facilitam retomar um projeto existente."
     },
     "app:wordcraft:features.0": {
       "h": "750a71534993",
-      "t": "Escreva cartas, redações e relatórios"
+      "t": "Escreva cartas, ensaios e relatórios"
     },
     "app:wordcraft:features.1": {
       "h": "2d6ff7926cbc",
@@ -618,19 +618,19 @@
     },
     "app:wordcraft:features.2": {
       "h": "f77bf5c01a40",
-      "t": "Revise o texto com o controle de alterações"
+      "t": "Trabalhe nas revisões com controle de alterações"
     },
     "app:wordcraft:features.3": {
       "h": "2636fb0ff510",
-      "t": "Use os controles familiares da faixa de opções"
+      "t": "Use controles familiares da faixa de opções"
     },
     "app:wordcraft:features.4": {
       "h": "a0823ec7e02a",
-      "t": "Abra e continue trabalhando em documentos do Word"
+      "t": "Abra e continue documentos do Word"
     },
     "app:gridcraft:overview": {
-      "h": "c1a2e0b3f303",
-      "t": "GridCraft é um editor de planilhas gratuito e de código aberto para orçamentos pessoais e relatórios de vendas. Ele abre pastas de trabalho do Excel com ferramentas familiares para fórmulas e gráficos, mas não executa macros do Excel."
+      "h": "4ad50a2bd5e9",
+      "t": "O GridCraft é uma alternativa gratuita e de código aberto ao Microsoft Excel para organizar dados e calcular resultados. Crie um orçamento ou compare vendas entre meses, com fórmulas e gráficos ligados às células por trás deles."
     },
     "app:gridcraft:features.0": {
       "h": "c140203c65f3",
@@ -642,7 +642,7 @@
     },
     "app:gridcraft:features.2": {
       "h": "a4599b24b25b",
-      "t": "Crie gráficos vinculados às células"
+      "t": "Crie gráficos conectados às suas células"
     },
     "app:gridcraft:features.3": {
       "h": "fe167d6ea5a5",
@@ -653,12 +653,12 @@
       "t": "Transforme uma tabela em um painel"
     },
     "app:univer:overview": {
-      "h": "d4fcc50b57fd",
-      "t": "Univer Sheets é uma planilha gratuita e de código aberto para listas e cálculos que você mantém em um Mac. Inclui fórmulas e filtros, mas arquivos do Excel e gráficos exigem ferramentas pagas."
+      "h": "7f0574c81665",
+      "t": "O Univer Sheets é uma planilha gratuita e de código aberto com fórmulas, formatação, filtros, ordenação e comentários, enquanto gráficos, tabelas dinâmicas, impressão e colaboração ao vivo são complementos pagos. Cada edição concluída é salva no seu Mac, embora a importação e exportação de arquivos do Excel não estejam incluídas."
     },
     "app:univer:features.0": {
       "h": "17373bc4c2ce",
-      "t": "Faça cálculos com fórmulas"
+      "t": "Calcule com fórmulas"
     },
     "app:univer:features.1": {
       "h": "39e3d668c154",
@@ -666,27 +666,27 @@
     },
     "app:univer:features.2": {
       "h": "7163036fec92",
-      "t": "Filtre e classifique linhas"
+      "t": "Filtre e ordene linhas"
     },
     "app:univer:features.3": {
-      "h": "718a97ae55cc",
-      "t": "Compare valores com barras coloridas"
+      "h": "d7c4efcf288c",
+      "t": "Pergunte a @Claude ou @ChatGPT sobre uma célula em um comentário"
     },
     "app:univer:features.4": {
       "h": "70894c16b816",
       "t": "Salve cada edição concluída no seu Mac"
     },
     "app:deckcraft:overview": {
-      "h": "adb7db13f164",
-      "t": "DeckCraft é um editor de apresentações gratuito e de código aberto para palestras e aulas. Ele abre apresentações do PowerPoint, mas confira o layout antes de apresentar se usar fontes personalizadas."
+      "h": "3dd6e821802f",
+      "t": "O DeckCraft é uma alternativa gratuita e de código aberto ao Microsoft PowerPoint para criar e apresentar conjuntos de slides. Apresente uma ideia, ensine uma lição ou guie uma equipe pelos resultados com slides que se mantêm consistentes."
     },
     "app:deckcraft:features.0": {
       "h": "26923cb1ae27",
-      "t": "Crie apresentações para propostas e aulas"
+      "t": "Crie conjuntos de slides para pitches e lições"
     },
     "app:deckcraft:features.1": {
       "h": "d2e4207d437d",
-      "t": "Combine texto, imagens e dados nos slides"
+      "t": "Combine texto, imagens e dados em slides"
     },
     "app:deckcraft:features.2": {
       "h": "42d6692a8028",
@@ -694,63 +694,63 @@
     },
     "app:deckcraft:features.3": {
       "h": "d1edbb092235",
-      "t": "Reutilize layouts em uma apresentação"
+      "t": "Reutilize layouts em toda a apresentação"
     },
     "app:deckcraft:features.4": {
       "h": "f4162727b391",
-      "t": "Apresente seu trabalho pelo aplicativo"
+      "t": "Apresente sua apresentação a partir do app"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "O MailCraft abre com exemplos de e-mails, compromissos, contatos e tarefas, e você pode importar e-mails salvos como arquivos .eml ou .mbox. Esta versão não se conecta a uma conta ativa do Gmail ou Outlook. O aplicativo de desktop separado do MailCraft pode se conectar."
+      "h": "87de7541e44d",
+      "t": "Esta demonstração offline do MailCraft permite explorar e-mails, compromissos, contatos e tarefas com mensagens de exemplo. Você não pode conectar sua caixa de entrada do Outlook aqui."
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",
-      "t": "Navegue pelas mensagens em pastas e em um painel de leitura familiar"
+      "t": "Navegue por mensagens em um painel familiar de pastas e leitura"
     },
     "app:mailcraft:features.1": {
       "h": "09c8091e2db0",
-      "t": "Mantenha compromissos, contatos e tarefas em uma janela"
+      "t": "Mantenha compromissos, contatos e tarefas em uma só janela"
     },
     "app:mailcraft:features.2": {
       "h": "e0efa634fc02",
-      "t": "Percorra uma caixa de entrada movimentada com uma lista de mensagens"
+      "t": "Avance por uma caixa de entrada cheia com uma lista de mensagens"
     },
     "app:mailcraft:features.3": {
       "h": "134caa84e0cb",
       "t": "Mantenha a conversa atual à vista"
     },
     "app:mailcraft:features.4": {
-      "h": "f797ba36c86e",
-      "t": "Teste o layout com emails de exemplo ou importe arquivos .eml e .mbox salvos"
+      "h": "fe34f7085345",
+      "t": "Explore o layout com uma caixa de entrada de exemplo"
     },
     "app:mailspring:overview": {
       "h": "cd646dbbe230",
-      "t": "O Mailspring é uma alternativa gratuita e de código aberto ao Spark para ler e enviar emails no Mac. Ele mantém suas mensagens no seu computador, sincroniza várias contas por IMAP e exibe as conversas em tópicos."
+      "t": "O Mailspring é uma alternativa gratuita e de código aberto ao Spark para ler e enviar e-mails no seu Mac. Ele mantém seus e-mails no seu próprio computador, sincroniza várias contas via IMAP e mostra conversas como threads."
     },
     "app:mailspring:features.0": {
       "h": "5bf53b6bbfb7",
-      "t": "Sincronize várias contas de email por IMAP"
+      "t": "Sincronize várias contas de e-mail via IMAP"
     },
     "app:mailspring:features.1": {
       "h": "4bd4915680db",
-      "t": "Leia mensagens agrupadas em tópicos de conversa"
+      "t": "Leia mensagens agrupadas como threads de conversa"
     },
     "app:mailspring:features.2": {
       "h": "7f9d99fd6bc4",
-      "t": "Organize sua caixa de entrada usando atalhos de teclado"
+      "t": "Trabalhe na sua caixa de entrada com atalhos de teclado"
     },
     "app:mailspring:features.3": {
       "h": "e3afd35019e0",
-      "t": "Mantenha seus emails armazenados no seu computador"
+      "t": "Mantenha seus e-mails guardados no seu próprio computador"
     },
     "app:code-server:overview": {
       "h": "f2e62daeae91",
-      "t": "O VS Code (OSS) abre dentro do Agent-Native com configurações e extensões próprias. Personalize o editor de código aberto com mods, de abas verticais a um novo layout. Abra uma pasta local, execute comandos e confira alterações no Git em uma única janela."
+      "t": "O VS Code (OSS) abre dentro do Agent-Native com suas próprias configurações e extensões. Personalize o editor de código aberto com mods, de abas verticais a um novo layout. Abra uma pasta local, execute comandos e revise mudanças do Git em uma só janela."
     },
     "app:code-server:features.0": {
       "h": "3a101f808758",
-      "t": "Navegue pelos arquivos do projeto em uma árvore de arquivos familiar"
+      "t": "Navegue por arquivos do projeto em uma árvore de arquivos familiar"
     },
     "app:code-server:features.1": {
       "h": "7104621c605f",
@@ -758,7 +758,7 @@
     },
     "app:code-server:features.2": {
       "h": "226f81603a63",
-      "t": "Confira e faça commit de alterações com as ferramentas do Git"
+      "t": "Revise e faça commit de mudanças com ferramentas do Git"
     },
     "app:code-server:features.3": {
       "h": "59632a055703",
@@ -766,27 +766,27 @@
     },
     "app:code-server:features.4": {
       "h": "68465b41ae58",
-      "t": "Confira as edições propostas por @Claude ou @ChatGPT com comentários do Route"
+      "t": "Revise edições propostas de @Claude ou @ChatGPT com comentários Route"
     },
     "app:zed:overview": {
       "h": "a43750afe1af",
-      "t": "O Zed é uma alternativa gratuita e de código aberto ao Cursor, agora chamado Grok Build, para escrever código em um editor nativo e rápido. Criado em Rust com renderização acelerada por GPU, ele abre em sua própria janela sem mexer nas suas configurações pessoais do Zed."
+      "t": "O Zed é uma alternativa gratuita e de código aberto ao Cursor, agora chamado Grok Build, para escrever código em um editor rápido e nativo. Construído em Rust com renderização acelerada por GPU, ele abre em sua própria janela sem tocar nas suas configurações pessoais do Zed."
     },
     "app:zed:features.0": {
       "h": "3895064a8b46",
-      "t": "Edite código em vários arquivos com visualizações de múltiplos buffers"
+      "t": "Edite código entre arquivos em visualizações multibuffer"
     },
     "app:zed:features.1": {
       "h": "d086df8a12da",
-      "t": "Use a integração com Git e terminal"
+      "t": "Use suporte integrado a Git e terminal"
     },
     "app:zed:features.2": {
       "h": "cb15b910ada3",
-      "t": "Execute em Macs com Apple silicon e renderização acelerada por GPU"
+      "t": "Execute em chip Apple com renderização acelerada por GPU"
     },
     "app:zed:features.3": {
       "h": "7cb9522e1359",
-      "t": "Mantenha intactas sua instalação pessoal do Zed e suas configurações"
+      "t": "Mantenha sua instalação e configurações pessoais do Zed intactas"
     },
     "app:zed:features.4": {
       "h": "b29dcfc4ed3b",
@@ -794,7 +794,7 @@
     },
     "app:ghostty:overview": {
       "h": "8e5004c6f310",
-      "t": "O Ghostty é uma alternativa gratuita e de código aberto ao Warp para trabalhar em um terminal nativo e rápido do macOS. Ele oferece painéis divididos e abas, e roda em sua própria janela com uma configuração isolada."
+      "t": "O Ghostty é uma alternativa gratuita e de código aberto ao Warp para trabalhar em um terminal macOS rápido e nativo. Ele suporta divisões e abas e roda em sua própria janela com uma configuração isolada."
     },
     "app:ghostty:features.0": {
       "h": "c5a803f52687",
@@ -802,15 +802,15 @@
     },
     "app:ghostty:features.1": {
       "h": "f58e57c17bd5",
-      "t": "Abra várias abas em uma janela"
+      "t": "Abra várias abas em uma só janela"
     },
     "app:ghostty:features.2": {
       "h": "4d74b1fac497",
-      "t": "Renderize texto com fluidez usando aceleração por GPU"
+      "t": "Renderize texto com suavidade com aceleração por GPU"
     },
     "app:ghostty:features.3": {
       "h": "a3daf149be4b",
-      "t": "Mantenha intactas suas configurações pessoais do Ghostty"
+      "t": "Mantenha suas configurações pessoais do Ghostty intactas"
     },
     "app:ghostty:features.4": {
       "h": "708e4386d30b",
@@ -818,7 +818,7 @@
     },
     "app:opencode:overview": {
       "h": "c7e8d43b9f27",
-      "t": "O OpenCode é uma alternativa gratuita e de código aberto ao Claude Code para trabalhar com um agente de programação com IA. Conecte seu próprio provedor de IA, indique um projeto e confira o trabalho do agente em sessões."
+      "t": "O OpenCode é uma alternativa gratuita e de código aberto ao Claude Code para trabalhar com um agente de codificação por IA. Conecte seu próprio provedor de IA, aponte-o para um projeto e revise o trabalho dele em sessões."
     },
     "app:opencode:features.0": {
       "h": "433073ce573e",
@@ -826,7 +826,7 @@
     },
     "app:opencode:features.1": {
       "h": "f2cf11b7782f",
-      "t": "Indique uma pasta de projeto para o agente"
+      "t": "Aponte o agente para uma pasta de projeto"
     },
     "app:opencode:features.2": {
       "h": "438d4f098345",
@@ -834,11 +834,11 @@
     },
     "app:opencode:features.3": {
       "h": "6016eff3ff1e",
-      "t": "Confira o que o agente fez em cada sessão"
+      "t": "Revise o que o agente fez em cada sessão"
     },
     "app:opencode:features.4": {
       "h": "b3dc21c5a2c9",
-      "t": "Execute o aplicativo web publicado do OpenCode no seu Mac"
+      "t": "Execute o app web publicado do OpenCode no seu Mac"
     },
     "app:openclaw:overview": {
       "h": "2120a483bcfb",
@@ -846,11 +846,11 @@
     },
     "app:openclaw:features.0": {
       "h": "ba0b955f1779",
-      "t": "Converse com agentes na interface de controle"
+      "t": "Converse com agentes na Control UI"
     },
     "app:openclaw:features.1": {
       "h": "44538e100322",
-      "t": "Acompanhe as execuções de ferramentas enquanto os agentes trabalham"
+      "t": "Inspecione execuções de ferramentas enquanto os agentes trabalham"
     },
     "app:openclaw:features.2": {
       "h": "b60e44fd10a6",
@@ -862,11 +862,11 @@
     },
     "app:t3:overview": {
       "h": "3c7166dffd97",
-      "t": "O T3 Code é uma alternativa gratuita e de código aberto ao Conductor para trabalhar com agentes de programação com IA. Ele reúne agentes, arquivos do projeto e Git em um único espaço de trabalho, para você conferir cada alteração ao lado da conversa."
+      "t": "O T3 Code é uma alternativa gratuita e de código aberto ao Conductor para trabalhar com agentes de codificação por IA. Ele reúne agentes, arquivos do projeto e Git em um só espaço de trabalho, então você pode revisar cada mudança ao lado da conversa."
     },
     "app:t3:features.0": {
       "h": "bbf8b724af31",
-      "t": "Descreva uma alteração e deixe um agente implementá-la"
+      "t": "Descreva uma mudança e deixe um agente fazê-la"
     },
     "app:t3:features.1": {
       "h": "1f507c1615a9",
@@ -874,11 +874,11 @@
     },
     "app:t3:features.2": {
       "h": "5c056beec34f",
-      "t": "Confira os resultados ao lado da conversa"
+      "t": "Revise resultados ao lado da conversa"
     },
     "app:t3:features.3": {
       "h": "0e04e22fae67",
-      "t": "Navegue pelos arquivos do projeto no mesmo espaço de trabalho"
+      "t": "Navegue por arquivos do projeto no mesmo espaço de trabalho"
     },
     "app:t3:features.4": {
       "h": "8c31f013dc06",
@@ -886,7 +886,7 @@
     },
     "app:drawdb:overview": {
       "h": "d765c90f3137",
-      "t": "O drawDB é uma alternativa gratuita e de código aberto ao dbdiagram.io para projetar bancos de dados em uma tela. Você pode conferir o SQL gerado, e seus diagramas ficam neste perfil do Desktop, sem precisar de uma conta."
+      "t": "O drawDB é uma alternativa gratuita e de código aberto ao dbdiagram.io para projetar um banco de dados em uma tela. Você pode inspecionar o SQL que ele produz, e seus diagramas ficam neste perfil Desktop sem conta."
     },
     "app:drawdb:features.0": {
       "h": "c9fd508385ea",
@@ -894,27 +894,27 @@
     },
     "app:drawdb:features.1": {
       "h": "171fe2df3594",
-      "t": "Confira o SQL gerado pelo seu diagrama"
+      "t": "Inspecione o SQL que seu diagrama produz"
     },
     "app:drawdb:features.2": {
       "h": "9d817ac1ca1a",
-      "t": "Edite diagramas localmente sem fazer login"
+      "t": "Edite diagramas localmente sem entrar"
     },
     "app:drawdb:features.3": {
       "h": "1c16f1365be6",
-      "t": "Mantenha diagramas no seu perfil do Desktop"
+      "t": "Mantenha os diagramas no seu perfil Desktop"
     },
     "app:plannotator:overview": {
       "h": "842182c4b682",
-      "t": "O Plannotator ajuda você a revisar um plano antes do início do trabalho. Leia uma proposta, revise o texto e anexe perguntas aos trechos que precisam de uma decisão."
+      "t": "O Plannotator ajuda você a revisar um plano antes que o trabalho comece. Leia uma proposta, revise a redação e anexe perguntas aos trechos que precisam de uma decisão."
     },
     "app:plannotator:features.0": {
       "h": "cbc089d37956",
-      "t": "Revise um plano antes do início do trabalho"
+      "t": "Revise um plano antes que o trabalho comece"
     },
     "app:plannotator:features.1": {
       "h": "ca8bc72fa60f",
-      "t": "Revise uma proposta em um editor de Markdown"
+      "t": "Revise uma proposta em um editor Markdown"
     },
     "app:plannotator:features.2": {
       "h": "0d809b44cc13",
@@ -930,7 +930,7 @@
     },
     "app:jsoncrack:overview": {
       "h": "9e6db6b31eef",
-      "t": "O JSON Crack ajuda você a visualizar respostas JSON. Ele transforma um arquivo longo e aninhado em um diagrama, para você ver como os registros se relacionam."
+      "t": "O JSON Crack ajuda você a visualizar respostas JSON. Ele transforma um arquivo longo e aninhado em um diagrama, para você ver como os registros se encaixam."
     },
     "app:jsoncrack:features.0": {
       "h": "8c240873e52d",
@@ -938,7 +938,7 @@
     },
     "app:jsoncrack:features.1": {
       "h": "afe22068d284",
-      "t": "Veja rapidamente como os registros se relacionam"
+      "t": "Veja como os registros se encaixam de relance"
     },
     "app:jsoncrack:features.2": {
       "h": "cb3bfa899a15",
@@ -950,23 +950,23 @@
     },
     "app:jsoncrack:features.4": {
       "h": "8d00ccd53573",
-      "t": "Explique estruturas de dados para seus colegas de equipe"
+      "t": "Explique estruturas de dados aos colegas"
     },
     "app:marimo:overview": {
       "h": "c3ab7485882a",
-      "t": "O marimo é uma alternativa gratuita e de código aberto ao Hex para escrever Python em um notebook no navegador. Quando você altera uma célula, as células que dependem dela são atualizadas, mantendo os resultados sincronizados com o código."
+      "t": "O marimo é uma alternativa gratuita e de código aberto ao Hex para escrever Python em um notebook no navegador. Mude uma célula e as células que dela dependem são atualizadas, então os resultados ficam em sincronia com o seu código."
     },
     "app:marimo:features.0": {
       "h": "ea8f076eb7c5",
-      "t": "Escreva Python em um ambiente de testes no navegador"
+      "t": "Escreva Python em um playground no navegador"
     },
     "app:marimo:features.1": {
       "h": "17a750ab9564",
-      "t": "Atualize as células dependentes quando uma delas mudar"
+      "t": "Atualize células dependentes quando uma muda"
     },
     "app:marimo:features.2": {
       "h": "c490f69f3fd5",
-      "t": "Execute pacotes compatíveis com WebAssembly na aba"
+      "t": "Execute pacotes compatíveis com WebAssembly na guia"
     },
     "app:marimo:features.3": {
       "h": "e6e9d2a37cb0",
@@ -974,11 +974,11 @@
     },
     "app:dbeaver:overview": {
       "h": "f907e51f50f9",
-      "t": "DBeaver é uma alternativa gratuita e de código aberto ao TablePlus para consultar tabelas, escrever SQL e mover dados. Uma única janela funciona com PostgreSQL, MySQL, SQLite e muitos outros bancos de dados. Ele abre com seu próprio espaço de trabalho, sem mexer nas conexões existentes do DBeaver."
+      "t": "O DBeaver é uma alternativa gratuita e de código aberto ao TablePlus para navegar por tabelas, escrever SQL e mover dados. Uma só janela trabalha com PostgreSQL, MySQL, SQLite e muitos outros bancos de dados. Ele abre com seu próprio espaço de trabalho, então suas conexões existentes do DBeaver não são tocadas."
     },
     "app:dbeaver:features.0": {
       "h": "b14d21153599",
-      "t": "Consulte tabelas no PostgreSQL, MySQL e SQLite"
+      "t": "Navegue por tabelas no PostgreSQL, MySQL e SQLite"
     },
     "app:dbeaver:features.1": {
       "h": "7aac9860c5f0",
@@ -990,43 +990,43 @@
     },
     "app:dbeaver:features.3": {
       "h": "3b1475aa3450",
-      "t": "Mantenha intactas as conexões existentes do DBeaver"
+      "t": "Mantenha as conexões existentes do DBeaver intactas"
     },
     "app:dbeaver:features.4": {
       "h": "6816d2cd2678",
-      "t": "Envie o SQL selecionado a um assistente de sua escolha"
+      "t": "Envie o SQL selecionado para um assistente de sua escolha"
     },
     "app:posthog:overview": {
       "h": "c8d1a32a4e27",
-      "t": "PostHog é uma alternativa gratuita ao Amplitude para ver como as pessoas usam seu produto por meio de painéis e funis. Ele se conecta ao seu projeto no PostHog Cloud, então você precisa ter uma conta PostHog. A maior parte do PostHog é de código aberto. Os recursos corporativos no Cloud não são."
+      "t": "O PostHog é uma alternativa gratuita ao Amplitude para ver como as pessoas usam seu produto por meio de painéis e funis. Ele se conecta ao seu próprio projeto no PostHog Cloud, então você precisa de uma conta no PostHog. A maior parte do PostHog é de código aberto. Os recursos empresariais na nuvem não são."
     },
     "app:posthog:features.0": {
       "h": "90b04a869a00",
-      "t": "Analise o uso do produto em painéis"
+      "t": "Revise o uso do produto em painéis"
     },
     "app:posthog:features.1": {
       "h": "d5460af27b96",
-      "t": "Analise os funis etapa por etapa"
+      "t": "Analise funis passo a passo"
     },
     "app:posthog:features.2": {
       "h": "bd5b22b650dd",
-      "t": "Explore insights de sessões"
+      "t": "Explore insights de sessão"
     },
     "app:posthog:features.3": {
       "h": "52870c660ba0",
-      "t": "Conecte-se ao seu projeto no PostHog Cloud"
+      "t": "Conecte ao seu próprio projeto no PostHog Cloud"
     },
     "app:posthog:features.4": {
       "h": "8c9f441b2f2f",
-      "t": "Personalize esta janela sem alterar seu projeto no PostHog"
+      "t": "Personalize esta janela sem mudar seu projeto no PostHog"
     },
     "app:mermaid:overview": {
       "h": "43cb2b8777a1",
-      "t": "Mermaid Live Editor é uma alternativa gratuita e de código aberto ao Lucidchart para transformar textos curtos em diagramas. Descreva como as partes se relacionam e o Mermaid organiza o layout conforme o diagrama muda."
+      "t": "O Mermaid Live Editor é uma alternativa gratuita e de código aberto ao Lucidchart para transformar texto curto em diagramas. Descreva como as partes se relacionam e o Mermaid cuida do layout conforme o diagrama muda."
     },
     "app:mermaid:features.0": {
       "h": "35fcfa101a5e",
-      "t": "Descreva um diagrama com um texto curto"
+      "t": "Descreva um diagrama em texto curto"
     },
     "app:mermaid:features.1": {
       "h": "76b5a1c9cb7f",
@@ -1038,11 +1038,11 @@
     },
     "app:mermaid:features.3": {
       "h": "92293313bb61",
-      "t": "Explique softwares, processos e cronogramas"
+      "t": "Explique software, processos e cronogramas"
     },
     "app:graphviz:overview": {
       "h": "470475b7105f",
-      "t": "Graphviz Online é uma alternativa gratuita e de código aberto ao OmniGraffle para criar diagramas a partir de uma lista de conexões. Descreva no DOT o que se conecta a quê, e o Graphviz posiciona as formas e desenha as linhas."
+      "t": "O Graphviz Online é uma alternativa gratuita e de código aberto ao OmniGraffle para desenhar diagramas a partir de uma lista de conexões. Descreva o que se liga a quê em DOT e o Graphviz posiciona as formas e desenha as linhas."
     },
     "app:graphviz:features.0": {
       "h": "c505aa9039b6",
@@ -1054,43 +1054,43 @@
     },
     "app:graphviz:features.2": {
       "h": "ef1bc8e990d7",
-      "t": "Explore as dependências entre as partes de um sistema"
+      "t": "Explore dependências entre partes de um sistema"
     },
     "app:graphviz:features.3": {
       "h": "69883d01aa5d",
-      "t": "Crie diagramas de organizações e redes"
+      "t": "Mapeie organizações e redes"
     },
     "app:graphviz:features.4": {
       "h": "7a53090dcc9f",
-      "t": "Evite organizar grafos grandes manualmente"
+      "t": "Pule a organização manual de grafos grandes"
     },
     "app:markmap:overview": {
       "h": "fe466ead766a",
-      "t": "Markmap é uma alternativa gratuita e de código aberto ao MindMeister para transformar um esquema em Markdown em um mapa mental. Os títulos viram ramificações, para você ver como as ideias se conectam sem posicionar cada rótulo manualmente."
+      "t": "O Markmap é uma alternativa gratuita e de código aberto ao MindMeister para transformar um esboço em Markdown em um mapa mental. Os títulos viram ramos, então você vê como as ideias se encaixam sem posicionar cada rótulo manualmente."
     },
     "app:markmap:features.0": {
       "h": "f543734ca9c3",
-      "t": "Transforme um esquema em Markdown em um mapa mental"
+      "t": "Transforme um esboço em Markdown em um mapa mental"
     },
     "app:markmap:features.1": {
       "h": "b7b867d35c24",
-      "t": "Crie ramificações a partir dos títulos"
+      "t": "Faça ramos crescerem a partir dos seus títulos"
     },
     "app:markmap:features.2": {
       "h": "8a2695ec1587",
-      "t": "Mantenha as anotações ligadas ao tópico certo"
+      "t": "Mantenha as notas conectadas ao tópico certo"
     },
     "app:markmap:features.3": {
       "h": "291b66f025de",
-      "t": "Explore o mapa de forma interativa"
+      "t": "Explore o mapa interativamente"
     },
     "app:markmap:features.4": {
       "h": "0416b8c2f1c9",
-      "t": "Evite desenhar e posicionar rótulos manualmente"
+      "t": "Pule o desenho e o posicionamento manual de rótulos"
     },
     "app:worldmonitor:overview": {
       "h": "97695ca65445",
-      "t": "World Monitor ajuda você a acompanhar notícias e acontecimentos globais em um mapa ao vivo. Ele reúne notícias, previsão do tempo e dados econômicos em um único painel, para você ver onde os acontecimentos ocorrem."
+      "t": "O World Monitor ajuda você a acompanhar notícias e eventos globais em um mapa ao vivo. Ele reúne reportagens, clima e dados econômicos em um único painel, para você ver onde os eventos acontecem."
     },
     "app:worldmonitor:features.0": {
       "h": "17cbe604fa14",
@@ -1098,23 +1098,23 @@
     },
     "app:worldmonitor:features.1": {
       "h": "4d409a8525bf",
-      "t": "Veja a previsão do tempo junto com os acontecimentos pelo mundo"
+      "t": "Veja o clima ao lado dos eventos mundiais"
     },
     "app:worldmonitor:features.2": {
       "h": "fbbd5e93327d",
-      "t": "Consulte dados econômicos em um único painel"
+      "t": "Confira dados econômicos em um único painel"
     },
     "app:worldmonitor:features.3": {
       "h": "adaf9ca5feb5",
-      "t": "Relacione os acontecimentos à região ao redor"
+      "t": "Relacione eventos à região ao redor"
     },
     "app:worldmonitor:features.4": {
       "h": "92c990726a12",
-      "t": "Espere que as configurações sejam redefinidas ao fechar o aplicativo"
+      "t": "Espere que as configurações sejam redefinidas ao fechar"
     },
     "app:excalidraw:overview": {
       "h": "fa263240abcd",
-      "t": "Excalidraw é uma alternativa gratuita e de código aberto ao Miro para esboçar ideias em conjunto em um quadro branco. O estilo desenhado à mão faz os planos iniciais parecerem rascunhos, ajudando as pessoas a se concentrarem na ideia enquanto ainda é fácil fazer mudanças."
+      "t": "O Excalidraw é uma alternativa gratuita e de código aberto ao Miro para esboçar ideias junto em um quadro branco. Seu estilo desenhado à mão mantém os planos iniciais com cara de rascunho, então as pessoas focam na ideia enquanto ela ainda é fácil de mudar."
     },
     "app:excalidraw:features.0": {
       "h": "e101f437a850",
@@ -1122,31 +1122,31 @@
     },
     "app:excalidraw:features.1": {
       "h": "c085a7e87ce3",
-      "t": "Desenhe em estilo feito à mão"
+      "t": "Desenhe em um estilo à mão"
     },
     "app:excalidraw:features.2": {
       "h": "568696cdab39",
-      "t": "Planeje uma oficina em grupo"
+      "t": "Planeje um workshop com um grupo"
     },
     "app:excalidraw:features.3": {
       "h": "0598d6b20002",
-      "t": "Faça um esboço rápido de um wireframe"
+      "t": "Monte rapidamente um wireframe"
     },
     "app:excalidraw:features.4": {
       "h": "0f4d29e6c9d8",
       "t": "Mapeie como um sistema funciona"
     },
     "app:figcraft:overview": {
-      "h": "9de6fcdff725",
-      "t": "FigCraft é uma alternativa gratuita e de código aberto ao Figma para quem cria sites e aplicativos por conta própria. Você pode trabalhar offline e conectar telas em um protótipo clicável, mas uma equipe que edita em conjunto e ao vivo vai precisar do Figma."
+      "h": "83df269ba7e5",
+      "t": "O FigCraft é uma alternativa gratuita e de código aberto ao Figma para projetar sites e apps. Organize as telas lado a lado e depois transforme-as em um protótipo clicável para testar uma jornada como o cadastro antes que qualquer código seja escrito."
     },
     "app:figcraft:features.0": {
       "h": "34df655668dc",
-      "t": "Crie sites e telas de aplicativos"
+      "t": "Projete sites e telas de apps"
     },
     "app:figcraft:features.1": {
       "h": "4250d3a61eb0",
-      "t": "Organize telas lado a lado"
+      "t": "Organize as telas lado a lado"
     },
     "app:figcraft:features.2": {
       "h": "a448541e45de",
@@ -1154,11 +1154,11 @@
     },
     "app:figcraft:features.3": {
       "h": "85fc247e740e",
-      "t": "Experimente jornadas como criar uma conta ou finalizar uma compra"
+      "t": "Teste jornadas como cadastro ou finalização de compra"
     },
     "app:photocraft:overview": {
-      "h": "8e5c05bfff3f",
-      "t": "PhotoCraft é uma alternativa gratuita e de código aberto ao Photoshop para quem retoca fotos ou cria pôsteres. As camadas mantêm textos e ilustrações editáveis, mas você vai precisar do Photoshop se depender dos plug-ins dele."
+      "h": "15acb6c6d145",
+      "t": "O PhotoCraft é uma alternativa gratuita e de código aberto ao Adobe Photoshop para editar fotos, combinar imagens e criar gráficos. As camadas permitem mudar uma parte da imagem mantendo o restante intacto."
     },
     "app:photocraft:features.0": {
       "h": "f35193c4d3ad",
@@ -1174,15 +1174,15 @@
     },
     "app:photocraft:features.3": {
       "h": "49e603deba92",
-      "t": "Trabalhe com camadas para alterar uma parte"
+      "t": "Trabalhe em camadas para mudar uma parte"
     },
     "app:photocraft:features.4": {
       "h": "67b5bc9dba2c",
-      "t": "Crie imagens do zero"
+      "t": "Crie gráficos do zero"
     },
     "app:openpencil:overview": {
-      "h": "0d82c13305f6",
-      "t": "OpenPencil é um editor gratuito e de código aberto para fazer alterações rápidas em um arquivo local do Figma. Você pode experimentar layouts com componentes reutilizáveis e tokens de design, mas vai precisar do Figma para usar bibliotecas compartilhadas pela equipe."
+      "h": "6e8a005e5726",
+      "t": "O OpenPencil é uma alternativa gratuita e de código aberto ao Figma para abrir um arquivo do Figma, desmontar um componente e tentar um layout diferente. Ele oferece frames, componentes reutilizáveis e tokens de design em uma tela local."
     },
     "app:openpencil:features.0": {
       "h": "eb2852ea62fb",
@@ -1190,7 +1190,7 @@
     },
     "app:openpencil:features.1": {
       "h": "f55ae590ff93",
-      "t": "Crie usando quadros e componentes reutilizáveis"
+      "t": "Crie com frames e componentes reutilizáveis"
     },
     "app:openpencil:features.2": {
       "h": "0c0bb6e3cb66",
@@ -1198,15 +1198,15 @@
     },
     "app:openpencil:features.3": {
       "h": "1a9f87fa650e",
-      "t": "Desmonte um componente para experimentar layouts"
+      "t": "Desmonte um componente para testar layouts"
     },
     "app:openpencil:features.4": {
       "h": "d456673162c0",
-      "t": "Pergunte ao @Claude sobre um detalhe nos comentários"
+      "t": "Pergunte a @Claude sobre um detalhe nos comentários"
     },
     "app:sculta:overview": {
       "h": "aa69b4afd844",
-      "t": "Sculta é uma alternativa gratuita e de código aberto ao Autodesk Fusion para descrever ou programar uma peça e vê-la ganhar forma em 3D. Ele cria sólidos estanques diretamente no navegador, para que você confira as dimensões e as vistas antes de exportar."
+      "t": "O Sculta é uma alternativa gratuita e de código aberto ao Autodesk Fusion para descrever ou programar uma peça e vê-la ganhar forma em 3D. Ele constrói sólidos estanques no navegador, então você pode conferir dimensões e vistas antes de exportar."
     },
     "app:sculta:features.0": {
       "h": "8996916fb91a",
@@ -1214,7 +1214,7 @@
     },
     "app:sculta:features.1": {
       "h": "8de68c23b60a",
-      "t": "Crie sólidos estanques direto no navegador"
+      "t": "Construa sólidos estanques direto no navegador"
     },
     "app:sculta:features.2": {
       "h": "053902774c5b",
@@ -1229,44 +1229,44 @@
       "t": "Exporte arquivos .stl, .3mf e .step para impressão e CAD"
     },
     "app:comfyui:overview": {
-      "h": "bae0fcac2acc",
-      "t": "ComfyUI é uma ferramenta de código aberto para gerar imagens e repetir edições em uma série. Conecte as etapas em uma tela e use seus próprios modelos para trabalhar localmente."
+      "h": "261d11be4371",
+      "t": "O ComfyUI é uma alternativa de código aberto ao Midjourney para criar fluxos de trabalho de imagem ligando nós em uma tela. Você escolhe os arquivos de modelo e pode ver o resultado no seu Mac."
     },
     "app:comfyui:features.0": {
       "h": "fd36070d87ef",
-      "t": "Monte fluxos de trabalho de imagem conectando nós em uma tela"
+      "t": "Crie fluxos de trabalho de imagem ligando nós em uma tela"
     },
     "app:comfyui:features.1": {
       "h": "83c11c1a5c6e",
-      "t": "Pressione Run no fluxo de trabalho inicial, que não precisa de modelo"
+      "t": "Pressione Run no fluxo inicial que não precisa de modelo"
     },
     "app:comfyui:features.2": {
       "h": "ee6c3908f653",
-      "t": "Gere imagens a partir de texto usando seus próprios arquivos de modelo"
+      "t": "Gere imagens a partir de texto com seus próprios arquivos de modelo"
     },
     "app:comfyui:features.3": {
       "h": "77457d17b248",
-      "t": "Edite fotos com fluxos de trabalho criados por você"
+      "t": "Edite fotos com fluxos de trabalho que você projeta"
     },
     "app:comfyui:features.4": {
       "h": "efc11b29691f",
       "t": "Veja o resultado de cada execução no seu Mac"
     },
     "app:squoosh:overview": {
-      "h": "976fe44b6f5a",
-      "t": "Squoosh é uma ferramenta gratuita e de código aberto para navegador, feita para quem quer imagens menores sem perder detalhes. Compare as duas versões antes de salvar, uma imagem por vez."
+      "h": "862b45a87587",
+      "t": "O Squoosh é uma alternativa gratuita e de código aberto ao TinyPNG para deixar arquivos de imagem menores mantendo o controle sobre a aparência. Compare o original com o resultado comprimido em uma só vista, o que ajuda quando o tamanho do arquivo afeta a velocidade de carregamento de um site."
     },
     "app:squoosh:features.0": {
       "h": "c70f71f06c39",
-      "t": "Comprima imagens sem perder o controle da qualidade"
+      "t": "Comprima imagens mantendo o controle da qualidade"
     },
     "app:squoosh:features.1": {
       "h": "2362867a4c49",
-      "t": "Compare lado a lado a imagem original e o resultado comprimido"
+      "t": "Compare o original e o resultado comprimido lado a lado"
     },
     "app:squoosh:features.2": {
       "h": "bca9c5e9ad22",
-      "t": "Adicione várias imagens e compare os tamanhos"
+      "t": "Solte várias imagens e compare seus tamanhos"
     },
     "app:squoosh:features.3": {
       "h": "b45df492c2a9",
@@ -1274,19 +1274,19 @@
     },
     "app:squoosh:features.4": {
       "h": "5b1dd1a76002",
-      "t": "Prepare fotos e elementos gráficos para sites mais rápidos"
+      "t": "Prepare fotos e gráficos para sites mais rápidos"
     },
     "app:pixelorama:overview": {
       "h": "b1eb142826a5",
-      "t": "Pixelorama é uma alternativa gratuita e de código aberto ao Aseprite para desenhar pixel art e animar quadro a quadro. Crie um personagem pequeno ou uma paisagem inteira e teste o movimento na linha do tempo."
+      "t": "O Pixelorama é uma alternativa gratuita e de código aberto ao Aseprite para desenhar pixel art e animá-la quadro a quadro. Crie um personagem pequeno ou uma paisagem inteira e depois teste o movimento na linha do tempo."
     },
     "app:pixelorama:features.0": {
       "h": "9e4720a5dd9c",
-      "t": "Desenhe personagens e paisagens com um pincel de pixels"
+      "t": "Desenhe personagens e paisagens com um pincel de pixel"
     },
     "app:pixelorama:features.1": {
       "h": "5552cdc61c44",
-      "t": "Separe os planos de fundo dos objetos em movimento usando camadas"
+      "t": "Separe fundos de objetos em movimento em camadas"
     },
     "app:pixelorama:features.2": {
       "h": "ccb997bc3a5a",
@@ -1294,15 +1294,15 @@
     },
     "app:pixelorama:features.3": {
       "h": "d41347393b14",
-      "t": "Crie sprites e pixel art para jogos"
+      "t": "Faça sprites e pixel art para jogos"
     },
     "app:pixelorama:features.4": {
       "h": "6f08ec7f51b5",
-      "t": "Salve uma cópia do seu trabalho antes de fechar a aba"
+      "t": "Salve uma cópia do seu trabalho antes de fechar a guia"
     },
     "app:svgedit:overview": {
-      "h": "dbca7c82cc86",
-      "t": "SVG-Edit é um editor gratuito e de código aberto para navegador, ideal para fazer alterações rápidas em ícones e diagramas SVG. Edite formas individuais ou o código por trás delas e mantenha os contornos nítidos em qualquer tamanho."
+      "h": "83e60eed901f",
+      "t": "O SVG-Edit é uma alternativa gratuita e de código aberto ao Adobe Illustrator para desenhar ícones, diagramas e ilustrações no navegador. Ele trabalha diretamente com SVG, então sua arte fica nítida de um pequeno ícone de barra de ferramentas a uma grande tela."
     },
     "app:svgedit:features.0": {
       "h": "7870f78c1ba9",
@@ -1314,7 +1314,7 @@
     },
     "app:svgedit:features.2": {
       "h": "9f0b89828a5e",
-      "t": "Crie uma arte nova sem escrever código"
+      "t": "Crie artes novas sem escrever nenhum código"
     },
     "app:svgedit:features.3": {
       "h": "ee9c76bc0528",
@@ -1322,19 +1322,19 @@
     },
     "app:jspaint:overview": {
       "h": "ad6cdd8f662e",
-      "t": "JS Paint traz para o navegador a sensação familiar do clássico Microsoft Paint. Comece logo um esboço rápido ou uma edição simples de imagem com uma pequena caixa de ferramentas e uma paleta visível."
+      "t": "O JS Paint traz a sensação familiar do clássico Microsoft Paint para o navegador. Comece um esboço rápido ou uma edição de imagem simples na hora, com uma pequena caixa de ferramentas e uma paleta visível."
     },
     "app:jspaint:features.0": {
       "h": "ac25fc8888df",
-      "t": "Faça esboços rápidos com uma caixa de ferramentas pequena e familiar"
+      "t": "Esboce rapidamente com uma pequena caixa de ferramentas familiar"
     },
     "app:jspaint:features.1": {
       "h": "dff0697b0107",
-      "t": "Desenhe pixel art com o mouse ou a tela sensível ao toque"
+      "t": "Desenhe pixel art com mouse ou tela sensível ao toque"
     },
     "app:jspaint:features.2": {
       "h": "f616d4685746",
-      "t": "Escolha cores em uma paleta visível"
+      "t": "Escolha cores de uma paleta visível"
     },
     "app:jspaint:features.3": {
       "h": "4392ccddfe11",
@@ -1342,15 +1342,15 @@
     },
     "app:jspaint:features.4": {
       "h": "ec8c1174f993",
-      "t": "Comece a desenhar no navegador sem configurar nada"
+      "t": "Comece a desenhar no navegador sem nada para configurar"
     },
     "app:vectorcraft:overview": {
-      "h": "db801efde61f",
-      "t": "VectorCraft é um aplicativo de desenho gratuito e de código aberto para designers que criam logotipos, ícones e letras. Suas curvas editáveis permanecem nítidas em qualquer tamanho, mas confira os arquivos do Illustrator com camadas antes de devolvê-los."
+      "h": "a0c28ec625ec",
+      "t": "O VectorCraft é uma alternativa gratuita e de código aberto ao Adobe Illustrator para desenhar logos, ícones, lettering e artes que ficam nítidas em qualquer tamanho. Construa cada desenho a partir de linhas e formas editáveis em vez de pixels individuais."
     },
     "app:vectorcraft:features.0": {
       "h": "e26d4400008a",
-      "t": "Desenhe logotipos, ícones e letras com formas editáveis"
+      "t": "Desenhe logos, ícones e lettering a partir de formas editáveis"
     },
     "app:vectorcraft:features.1": {
       "h": "da4c3316f14c",
@@ -1358,63 +1358,63 @@
     },
     "app:vectorcraft:features.2": {
       "h": "b2e60efd97ca",
-      "t": "Redimensione um design de cartão de visita a fachada de loja"
+      "t": "Escale um design de um cartão de visita a uma fachada"
     },
     "app:vectorcraft:features.3": {
       "h": "ce78c1683081",
-      "t": "Crie artes que permaneçam nítidas em qualquer tamanho"
+      "t": "Crie artes que ficam nítidas em qualquer tamanho"
     },
     "app:lightcraft:overview": {
       "h": "8d22a1a8d449",
-      "t": "LightCraft é uma alternativa gratuita e de código aberto ao Lightroom para organizar uma sessão de fotos e editar imagens sem alterar os originais. Aumente o zoom em dois quadros ao mesmo tempo ou alterne entre eles com o mod opcional Blink Compare para ver qual está mais nítido. Você pode salvar suas escolhas em uma folha de contatos PDF com nomes de arquivo, pronta para impressão.\n\nPara arquivos RAW ou um catálogo do Lightroom Classic, use o LightCraft independente. As Smart Collections se tornam álbuns comuns, que deixam de ser atualizados automaticamente. Pausamos o Get depois que a versão web travou repetidamente ao exportar arquivos RAW grandes."
+      "t": "O LightCraft é uma alternativa gratuita e de código aberto ao Lightroom para organizar um ensaio e editar fotos sem mudar os originais. Amplie dois quadros juntos ou alterne entre eles com o mod opcional Blink Compare para ver qual está mais nítido. Você pode salvar suas escolhas como uma plancha de contato em PDF com nomes de arquivo, pronta para imprimir.\n\nPara arquivos RAW ou um catálogo do Lightroom Classic, use o LightCraft standalone. As Smart Collections viram álbuns comuns que não se atualizam mais automaticamente. Pausamos o Get depois que a edição web travou repetidamente em exportações grandes de RAW."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",
-      "t": "Importe uma sessão de fotos inteira para uma coleção"
+      "t": "Importe um ensaio inteiro para uma só coleção"
     },
     "app:lightcraft:features.1": {
       "h": "2baf51fbcde3",
-      "t": "Escolha os melhores quadros de uma série"
+      "t": "Escolha os quadros mais fortes de uma série"
     },
     "app:lightcraft:features.2": {
       "h": "0a32269838a9",
-      "t": "Dê um visual consistente a uma série"
+      "t": "Dê a uma série uma aparência consistente"
     },
     "app:lightcraft:features.3": {
       "h": "a1c1303dc308",
-      "t": "Ajuste fotos individuais depois de aplicar um visual"
+      "t": "Ajuste fotos individuais depois de aplicar uma aparência"
     },
     "app:designcraft:overview": {
-      "h": "eb4ab7540540",
-      "t": "DesignCraft é uma alternativa gratuita e de código aberto ao InDesign para diagramar livros, revistas e relatórios. Funciona melhor quando você pode enviar um PDF e continuar editando no DesignCraft."
+      "h": "4d781b7e84c7",
+      "t": "O DesignCraft é uma alternativa gratuita e de código aberto ao Adobe InDesign para diagramar livros, revistas e relatórios com muitas páginas. O texto flui por colunas e passa para a página seguinte conforme sua história muda de tamanho."
     },
     "app:designcraft:features.0": {
       "h": "14cf0ca44fdd",
-      "t": "Diagrame livros, revistas e relatórios"
+      "t": "Diagramar livros, revistas e relatórios"
     },
     "app:designcraft:features.1": {
       "h": "1852aee99fb0",
-      "t": "Posicione texto e imagens com precisão nas páginas"
+      "t": "Posicione texto e imagens em layouts precisos de página"
     },
     "app:designcraft:features.2": {
       "h": "8a00e52d875d",
-      "t": "Faça o texto fluir pelas colunas e seguir para a próxima página"
+      "t": "Faça o texto fluir por colunas e passar para a página seguinte"
     },
     "app:designcraft:features.3": {
       "h": "115e80305039",
-      "t": "Revise uma história conforme o tamanho do texto muda"
+      "t": "Revise uma história conforme seu tamanho muda"
     },
     "app:designcraft:features.4": {
       "h": "b7ef70b645ab",
-      "t": "Crie publicações com muitas páginas"
+      "t": "Projete publicações com muitas páginas"
     },
     "app:cadcraft:overview": {
       "h": "5dc37df36347",
-      "t": "CADCraft é uma alternativa gratuita e de código aberto ao AutoCAD para desenhar projetos 2D precisos, como plantas baixas e detalhes técnicos. A geometria é definida por dimensões e coordenadas, para que o desenho mostre exatamente como algo deve ser construído."
+      "t": "O CADCraft é uma alternativa gratuita e de código aberto ao AutoCAD para desenhar desenhos 2D precisos como plantas baixas e detalhes técnicos. A geometria é definida por dimensões e coordenadas, então um desenho mostra exatamente como algo deve ser construído."
     },
     "app:cadcraft:features.0": {
       "h": "8dd0443c205d",
-      "t": "Desenhe plantas baixas, detalhes técnicos e layouts cotados"
+      "t": "Desenhe plantas baixas, detalhes técnicos e layouts medidos"
     },
     "app:cadcraft:features.1": {
       "h": "9e758dabfc20",
@@ -1426,11 +1426,11 @@
     },
     "app:cadcraft:features.3": {
       "h": "2c89a55b10fd",
-      "t": "Mostre como algo deve ser construído"
+      "t": "Comunique como algo deve ser construído"
     },
     "app:texturecraft:overview": {
       "h": "0293044bfd90",
-      "t": "TextureCraft é uma alternativa gratuita e de código aberto ao Substance 3D Painter para pintar diretamente em modelos 3D. Dê um aspecto realista a objetos, personagens e cenários de jogos, de uma borda polida a um painel desgastado."
+      "t": "O TextureCraft é uma alternativa gratuita e de código aberto ao Substance 3D Painter para pintar diretamente em modelos 3D. Faça adereços de jogo, personagens e cenários parecerem reais, de uma borda polida a um painel arranhado."
     },
     "app:texturecraft:features.0": {
       "h": "0c17809225a1",
@@ -1438,19 +1438,19 @@
     },
     "app:texturecraft:features.1": {
       "h": "b046a3c14938",
-      "t": "Crie texturas para objetos, personagens e cenários digitais de jogos"
+      "t": "Texturize adereços de jogo, personagens e cenários digitais"
     },
     "app:texturecraft:features.2": {
       "h": "5391bd89d38a",
-      "t": "Mostre como a luz se reflete em superfícies polidas ou desgastadas"
+      "t": "Mostre como a luz pega superfícies polidas ou arranhadas"
     },
     "app:texturecraft:features.3": {
       "h": "99c0c20e6eb3",
-      "t": "Comece com um modelo e defina sua aparência"
+      "t": "Comece de um modelo e construa sua aparência"
     },
     "app:materialcraft:overview": {
       "h": "4a250794d253",
-      "t": "MaterialCraft é uma alternativa gratuita e de código aberto ao Substance 3D Designer para criar materiais digitais, como madeira, pedra, tecido e metal. Altere a receita para obter novas variações sem repintar a textura."
+      "t": "O MaterialCraft é uma alternativa gratuita e de código aberto ao Substance 3D Designer para criar materiais digitais como madeira, pedra, tecido e metal. Mude a receita para obter novas variações sem repintar a textura."
     },
     "app:materialcraft:features.0": {
       "h": "db9450d3cd5f",
@@ -1458,119 +1458,119 @@
     },
     "app:materialcraft:features.1": {
       "h": "934aafa9b05c",
-      "t": "Combine padrões e efeitos em uma superfície"
+      "t": "Conecte padrões e efeitos em uma superfície"
     },
     "app:materialcraft:features.2": {
       "h": "0b8fbf4f6da1",
-      "t": "Altere a receita para criar variações"
+      "t": "Mude a receita para criar variações"
     },
     "app:materialcraft:features.3": {
       "h": "8e601cab0b0d",
-      "t": "Crie pisos com ladrilhos bem acabados ou calçadas desgastadas"
+      "t": "Faça ladrilhos limpos ou pavimento desgastado"
     },
     "app:materialcraft:features.4": {
       "h": "fc808cf12d37",
-      "t": "Evite repintar a textura para cada variação"
+      "t": "Evite repintar a textura a cada variação"
     },
     "app:solidcraft:overview": {
       "h": "671d44062930",
-      "t": "SolidCraft é uma alternativa gratuita e de código aberto ao SOLIDWORKS para projetar peças mecânicas e objetos que você pretende construir. O modelo guarda as etapas do projeto, então, quando você altera uma dimensão, todos os recursos que dependem dela são atualizados."
+      "t": "O SolidCraft é uma alternativa gratuita e de código aberto ao SOLIDWORKS para projetar peças mecânicas e objetos que você planeja construir. O modelo lembra seus passos de design, então mudar uma dimensão atualiza todos os recursos que dela dependem."
     },
     "app:solidcraft:features.0": {
       "h": "7c3d80a4631f",
-      "t": "Comece com um desenho cotado e transforme-o em um sólido"
+      "t": "Comece de um desenho medido e transforme-o em um sólido"
     },
     "app:solidcraft:features.1": {
       "h": "8594c7d6745d",
-      "t": "Refine o formato das peças mecânicas"
+      "t": "Refine a forma de peças mecânicas"
     },
     "app:solidcraft:features.2": {
       "h": "f55c3d9fe74d",
-      "t": "Altere uma dimensão e atualize os recursos dependentes"
+      "t": "Mude uma dimensão e atualize os recursos dependentes"
     },
     "app:solidcraft:features.3": {
       "h": "b0091db454b2",
-      "t": "Projete objetos que você pretende construir"
+      "t": "Projete objetos que você planeja construir"
     },
     "app:solidcraft:features.4": {
       "h": "993f062788fd",
-      "t": "Mantenha as etapas do projeto registradas no modelo"
+      "t": "Mantenha os passos de design guardados no modelo"
     },
     "app:fontcraft:overview": {
       "h": "9b8109f2a72f",
-      "t": "FontCraft ajuda você a organizar as fontes escolhidas para marcas, publicações e produtos digitais. Reúna suas pastas de fontes em uma biblioteca visual e compare como diferentes famílias exibem as mesmas palavras."
+      "t": "O FontCraft ajuda você a gerenciar as fontes escolhidas para marcas, publicações e produtos digitais. Traga suas pastas de fontes para uma biblioteca visual única e compare como as famílias compõem as mesmas palavras."
     },
     "app:fontcraft:features.0": {
       "h": "a3f898f7c810",
-      "t": "Reúna suas pastas de fontes em uma biblioteca visual"
+      "t": "Traga suas pastas de fontes para uma biblioteca visual única"
     },
     "app:fontcraft:features.1": {
       "h": "a9fd70c96280",
-      "t": "Compare como diferentes famílias exibem as mesmas palavras"
+      "t": "Compare como famílias diferentes compõem as mesmas palavras"
     },
     "app:fontcraft:features.2": {
       "h": "bde516192f55",
-      "t": "Salve uma lista de fontes para cada projeto"
+      "t": "Salve uma seleção curta de fontes para cada projeto"
     },
     "app:fontcraft:features.3": {
       "h": "2c9181e43bca",
-      "t": "Explore fontes para marcas e publicações"
+      "t": "Navegue por tipografia para marcas e publicações"
     },
     "app:stencilcraft:overview": {
       "h": "497e6c09b2e5",
-      "t": "StencilCraft é uma alternativa gratuita e de código aberto ao Cricut Design Space para transformar letras, logotipos e ilustrações em estênceis que não se desfazem ao serem cortados. Prepare cada projeto para uma cortadora a laser, de vinil ou de lâmina."
+      "t": "O StencilCraft é uma alternativa gratuita e de código aberto ao Cricut Design Space para transformar lettering, logos e ilustrações em estênceis que se mantêm unidos ao cortar. Prepare cada design para um cortador a laser, vinil ou lâmina."
     },
     "app:stencilcraft:features.0": {
       "h": "29cd5d7ff341",
-      "t": "Transforme letras, logotipos e ilustrações em estênceis"
+      "t": "Transforme lettering, logos e arte em estênceis"
     },
     "app:stencilcraft:features.1": {
       "h": "361e352b2623",
-      "t": "Confira se o estêncil não se desfaz ao ser cortado"
+      "t": "Confira se um estêncil se mantém unido ao cortar"
     },
     "app:stencilcraft:features.2": {
       "h": "36699fcb21be",
-      "t": "Planeje projetos para folhas físicas"
+      "t": "Planeje designs para folhas físicas"
     },
     "app:stencilcraft:features.3": {
       "h": "c25fe1f05651",
-      "t": "Prepare arquivos para uma cortadora a laser, de vinil ou de lâmina"
+      "t": "Prepare arquivos para um cortador a laser, vinil ou lâmina"
     },
     "app:hyperframes:overview": {
       "h": "51d1e3603965",
-      "t": "HyperFrames é uma alternativa gratuita e de código aberto ao Adobe After Effects para criar vídeos com tecnologias da web. Combine filmagens, áudio e legendas com elementos gráficos feitos em HTML, CSS e JavaScript para demonstrações de produtos e vídeos explicativos animados."
+      "t": "O HyperFrames é uma alternativa gratuita e de código aberto ao Adobe After Effects para vídeos criados com tecnologia web. Combine filmagens, som e legendas com gráficos feitos em HTML, CSS e JavaScript para demos de produto e vídeos explicativos animados."
     },
     "app:hyperframes:features.0": {
       "h": "13373892065f",
-      "t": "Combine filmagens, áudio e legendas em um único vídeo"
+      "t": "Combine filmagens, som e legendas em um só vídeo"
     },
     "app:hyperframes:features.1": {
       "h": "eb192104edf8",
-      "t": "Crie elementos gráficos com HTML, CSS e JavaScript"
+      "t": "Crie gráficos com HTML, CSS e JavaScript"
     },
     "app:hyperframes:features.2": {
       "h": "b128fa97a6aa",
-      "t": "Crie demonstrações de produtos e vídeos explicativos animados"
+      "t": "Crie demos de produto e vídeos explicativos animados"
     },
     "app:hyperframes:features.3": {
       "h": "c698e66d980f",
-      "t": "Crie vídeos com dados que mudam"
+      "t": "Controle vídeos com dados em mudança"
     },
     "app:filmcraft:overview": {
       "h": "2876592540f6",
-      "t": "FilmCraft é uma alternativa gratuita e de código aberto ao Final Cut Pro para transformar filmagens brutas em uma história pronta. A linha do tempo com várias faixas permite combinar uma entrevista com imagens de apoio, música e legendas."
+      "t": "O FilmCraft é uma alternativa gratuita e de código aberto ao Final Cut Pro para transformar filmagens brutas em uma história finalizada. Sua linha do tempo multipista dá espaço para combinar uma entrevista com filmagens de apoio, música e legendas."
     },
     "app:filmcraft:features.0": {
       "h": "a43dfc53c27d",
-      "t": "Organize os planos em uma linha do tempo com várias faixas"
+      "t": "Organize tomadas em uma linha do tempo multipista"
     },
     "app:filmcraft:features.1": {
       "h": "c66de3922523",
-      "t": "Alterne entre cenas em um único projeto"
+      "t": "Corte entre cenas em um único projeto"
     },
     "app:filmcraft:features.2": {
       "h": "f09e2adf23e9",
-      "t": "Misture o áudio com as filmagens"
+      "t": "Mixe o som ao lado das suas filmagens"
     },
     "app:filmcraft:features.3": {
       "h": "a44de4a87b29",
@@ -1578,59 +1578,59 @@
     },
     "app:filmcraft:features.4": {
       "h": "82ebb4130d22",
-      "t": "Combine entrevistas com imagens de apoio e música"
+      "t": "Combine entrevistas com filmagens de apoio e música"
     },
     "app:soundcraft:overview": {
       "h": "9124f78e6981",
-      "t": "SoundCraft é uma alternativa gratuita e de código aberto ao Adobe Audition para mixar áudio em várias faixas. Grave sua voz em outro aplicativo, depois importe a gravação e equilibre-a com a música em uma faixa separada."
+      "t": "O SoundCraft é uma alternativa gratuita e de código aberto ao Adobe Audition para mixar áudio multipista. Grave sua voz em outro app, importe a tomada e equilibre-a com a música em uma faixa separada."
     },
     "app:soundcraft:features.0": {
       "h": "8a49acef37da",
-      "t": "Automatize o volume da faixa durante a reprodução da mixagem"
+      "t": "Automatize o volume da faixa conforme a mixagem toca"
     },
     "app:soundcraft:features.1": {
       "h": "2ad685b91570",
-      "t": "Organize gravações junto com instrumentos virtuais"
+      "t": "Organize gravações ao lado de instrumentos de software"
     },
     "app:soundcraft:features.2": {
       "h": "852d5126c853",
-      "t": "Misture tudo em uma faixa pronta"
+      "t": "Mixe tudo em uma faixa finalizada"
     },
     "app:soundcraft:features.3": {
       "h": "cce8b9fea0fd",
-      "t": "Revise uma parte sem gravar o restante de novo"
+      "t": "Revise uma parte sem regravar o resto"
     },
     "app:soundcraft:features.4": {
       "h": "fe21a81a8ec2",
-      "t": "Mantenha cada voz e instrumento em uma faixa separada"
+      "t": "Mantenha cada voz e instrumento separados"
     },
     "app:opencut:overview": {
       "h": "c2e153cb2f46",
-      "t": "OpenCut Classic é uma alternativa gratuita e de código aberto ao CapCut para criar vídeos curtos com clipes, imagens e áudio no navegador. Monte um primeiro corte direto na linha do tempo e sincronize a imagem com uma trilha sonora."
+      "t": "O OpenCut Classic é uma alternativa gratuita e de código aberto ao CapCut para fazer vídeos curtos a partir de clipes, imagens e áudio no navegador. Monte um corte bruto direto na linha do tempo e combine a imagem com uma trilha sonora."
     },
     "app:opencut:features.0": {
       "h": "36547878b214",
-      "t": "Crie vídeos curtos com clipes, imagens e áudio"
+      "t": "Faça vídeos curtos a partir de clipes, imagens e áudio"
     },
     "app:opencut:features.1": {
       "h": "4da15350764a",
-      "t": "Monte um primeiro corte na linha do tempo"
+      "t": "Monte um corte bruto em uma linha do tempo"
     },
     "app:opencut:features.2": {
       "h": "dc3509186ef9",
-      "t": "Adicione títulos ao vídeo"
+      "t": "Adicione títulos ao seu vídeo"
     },
     "app:opencut:features.3": {
       "h": "b2e3d67dfb07",
-      "t": "Sincronize a imagem com uma trilha sonora"
+      "t": "Combine a imagem com uma trilha sonora"
     },
     "app:opencut:features.4": {
       "h": "c91b408f7b52",
-      "t": "Edite no navegador sem instalar nada"
+      "t": "Edite no navegador sem nada para instalar"
     },
     "app:effectcraft:overview": {
       "h": "dd159d2ec12f",
-      "t": "EffectCraft é uma alternativa gratuita e de código aberto ao Adobe After Effects para criar títulos animados, vídeos explicativos e cenas compostas por várias imagens. As composições reúnem vídeo, ilustrações e texto em camadas que você controla ao longo do tempo."
+      "t": "O EffectCraft é uma alternativa gratuita e de código aberto ao Adobe After Effects para títulos animados, vídeos explicativos e tomadas criadas a partir de várias imagens. As composições reúnem vídeo, arte e texto em camadas que você controla ao longo do tempo."
     },
     "app:effectcraft:features.0": {
       "h": "df95e4d60055",
@@ -1638,11 +1638,11 @@
     },
     "app:effectcraft:features.1": {
       "h": "a59f820083c9",
-      "t": "Combine vídeo, ilustrações, texto e efeitos em camadas"
+      "t": "Combine vídeo, arte, texto e efeitos em camadas"
     },
     "app:effectcraft:features.2": {
       "h": "b2e5c44ee7c5",
-      "t": "Controle o movimento de cada camada ao longo do tempo"
+      "t": "Controle como cada camada se move ao longo do tempo"
     },
     "app:effectcraft:features.3": {
       "h": "8fc4a9ab9e44",
@@ -1650,19 +1650,19 @@
     },
     "app:effectcraft:features.4": {
       "h": "1ea4b672b582",
-      "t": "Componha cenas com várias imagens"
+      "t": "Componha tomadas a partir de várias imagens"
     },
     "app:loopcraft:overview": {
       "h": "f75ccda0a5f2",
-      "t": "LoopCraft é uma alternativa gratuita e de código aberto ao Ableton Live para criar músicas com batidas, melodias e loops. Comece com um padrão curto, adicione instrumentos em camadas e altere o ritmo ou a harmonia enquanto o restante continua tocando."
+      "t": "O LoopCraft é uma alternativa gratuita e de código aberto ao Ableton Live para criar músicas a partir de batidas, melodias e loops. Comece com um padrão curto, coloque instrumentos sobre ele e mude o ritmo ou a harmonia enquanto o restante continua tocando."
     },
     "app:loopcraft:features.0": {
       "h": "fa997f58e9e6",
-      "t": "Comece uma música com uma batida ou um loop curto"
+      "t": "Comece uma música a partir de uma batida ou loop curto"
     },
     "app:loopcraft:features.1": {
       "h": "ba2316309bfb",
-      "t": "Adicione instrumentos em camadas ao seu padrão"
+      "t": "Coloque instrumentos sobre seu padrão em camadas"
     },
     "app:loopcraft:features.2": {
       "h": "edbbac0e6dd2",
@@ -1670,23 +1670,23 @@
     },
     "app:loopcraft:features.3": {
       "h": "5762b5683cae",
-      "t": "Altere o ritmo ou a harmonia enquanto ouve"
+      "t": "Mude o ritmo ou a harmonia enquanto ouve"
     },
     "app:loopcraft:features.4": {
       "h": "b8678b5c7efe",
-      "t": "Crie músicas com batidas e melodias"
+      "t": "Crie músicas a partir de batidas e melodias"
     },
     "app:anicraft:overview": {
       "h": "c5b5257adaa9",
-      "t": "AniCraft é uma alternativa gratuita e de código aberto ao Adobe Animate para criar desenhos animados em 2D, personagens e gráficos em movimento. Desenhe com ferramentas vetoriais e dê vida às ilustrações em uma linha do tempo, quadro a quadro ou entre poses-chave."
+      "t": "O AniCraft é uma alternativa gratuita e de código aberto ao Adobe Animate para fazer desenhos animados 2D, personagens e gráficos em movimento. Desenhe com ferramentas vetoriais e dê vida à arte em uma linha do tempo, quadro a quadro ou entre poses-chave."
     },
     "app:anicraft:features.0": {
       "h": "d6374ef26bb4",
-      "t": "Desenhe personagens e cenários com ferramentas vetoriais"
+      "t": "Desenhe personagens e cenas com ferramentas vetoriais"
     },
     "app:anicraft:features.1": {
       "h": "e259a3e834e3",
-      "t": "Organize a arte em uma área de trabalho"
+      "t": "Organize artes em um palco"
     },
     "app:anicraft:features.2": {
       "h": "c6f1a874029f",
@@ -1694,7 +1694,7 @@
     },
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
-      "t": "Crie movimentos automaticamente entre poses-chave"
+      "t": "Crie movimento entre poses-chave automaticamente"
     }
   }
 }

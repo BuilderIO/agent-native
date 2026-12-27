@@ -11,10 +11,10 @@ export const appflowy: AppGuide = {
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
   intro:
-    "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
+    "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
   edition:
     "Reviewed December 2026 · Mac, without an account (also available on Windows, Linux, iPhone, iPad, Android and the web)",
-  choice: "A free, open-source Notion alternative for notes and projects",
+  choice: "A free, open-source workspace much like Notion",
   reason:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. **Its tables turn into boards and calendars, as Notion’s do.**",
   window: {
@@ -24,10 +24,6 @@ export const appflowy: AppGuide = {
     alt: "AppFlowy with eight Hokusai prints in a table, with colored tags for room and status",
   },
   slides: [
-    {
-      src: "/store-preview/guides/notion/calendar-appflowy.webp",
-      alt: "Exhibition tasks by date on AppFlowy’s calendar.",
-    },
     {
       src: "/store-preview/guides/notion/plan-appflowy.webp",
       alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
@@ -41,7 +37,7 @@ export const appflowy: AppGuide = {
   originalLead: "/store-preview/guides/notion/official-notion.webp",
   verdict: {
     intro:
-      "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
+      "AppFlowy brings notes, boards and calendars together in a free workspace. For a project already under way in Notion, **even a one-day shift in a deadline matters**.",
     good: [
       "**You can start without signing up.** AppFlowy opens to a page where you can mix text, pictures, checklists and tables. Used this way it’s free, and it keeps working when you’re offline.",
       "**One list can be a table, a board and a calendar.** A change to a task appears in all three views.",
@@ -57,7 +53,7 @@ export const appflowy: AppGuide = {
     ],
   },
   headline: "How does AppFlowy feel next to Notion?",
-  body: "**You can plan a project on a calendar in either app.** Here AppFlowy shows exhibition dates and Notion shows a marketing campaign.\n\nFor the details, nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion.",
+  body: "**A project can start as a page of notes.** Nest a page for each part of the work and put a checklist beside a picture, just as you would in Notion.",
   result:
     "When the checklist needs deadlines, a table gives you a calendar view as well as a place to record each task.",
   snag: "If you need a timeline or forms, plan on signing in. We couldn’t use either without an account, and in AppFlowy’s cloud a timeline also requires Pro.",

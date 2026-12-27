@@ -5,16 +5,16 @@
       "t": "NoteCraft 리뷰: OneNote를 대체할 수 있을까요?"
     },
     "rev:notecraft:edition": {
-      "h": "7636bba034b8",
-      "t": "2026년 12월 검토 · Mac (Windows와 Linux에서도 사용할 수 있으며, Android 테스트 버전도 제공됩니다)"
+      "h": "ec8d5f8dc84d",
+      "t": "2026년 12월 테스트 · Mac에서 NoteCraft 0.0.42 사용 (Windows와 Linux에서도 실행되며 Android 테스트 버전도 있음)"
     },
     "rev:notecraft:intro": {
       "h": "da72f21762ab",
       "t": "NoteCraft에서는 노트 페이지 어디에나 텍스트, 사진, 스케치를 배치할 수 있습니다. **앱 밖에서도 읽을 수 있는 사본을 보관할 수 있나요**?"
     },
     "rev:notecraft:choice": {
-      "h": "3116c5574e6c",
-      "t": "무료 오픈소스 Microsoft OneNote 대안"
+      "h": "aafafb1f0acb",
+      "t": "OneNote와 비슷한 무료 오픈 소스 노트 앱"
     },
     "rev:notecraft:reason": {
       "h": "97637a842a15",
@@ -33,8 +33,8 @@
       "t": "Mac에서는 색상으로 섹션을 구분합니다. 검색 결과는 열린 페이지 옆에 표시되어 여러 노트북에서 주제를 이어서 살펴볼 수 있습니다."
     },
     "rev:notecraft:snag": {
-      "h": "cfc2d13a45fa",
-      "t": "Agent-Native 외부에도 백업해 두세요. 노트북을 내보낼 수 없었고, File 메뉴가 멈췄으며, 페이지나 섹션을 삭제하면 휴지통 오류가 표시됐습니다. 최신 웹 버전에서는 File 메뉴가 작동했습니다."
+      "h": "f1ea697d54bb",
+      "t": "Agent-Native에서 NoteCraft를 사용한다면 사본을 하나 더 보관하세요. File 메뉴가 멈췄고, 노트북 내보내기에 실패했으며, 페이지나 섹션을 삭제할 때 휴지통 오류가 발생했습니다."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -97,32 +97,32 @@
       "t": "한 페이지에 호쿠사이 판화 두 점, 입력한 노트, 빨간 펜으로 쓴 “더 높이 걸기”가 있는 NoteCraft"
     },
     "rev:notecraft:slides[0].alt": {
-      "h": "102422f4a771",
-      "t": "NoteCraft에서 호쿠사이 판화 옆에 손글씨 화살표와 메모가 적혀 있는 화면"
+      "h": "cb40366ef979",
+      "t": "가상의 페리 출항 작업이 적힌 NoteCraft 체크리스트."
     },
     "rev:notecraft:slides[0].clip.alt": {
       "h": "cb40366ef979",
       "t": "가상의 페리 출항 작업이 적힌 NoteCraft 체크리스트."
     },
     "rev:notecraft:slides[1].alt": {
-      "h": "cb40366ef979",
-      "t": "가상으로 만든 페리 출항 작업이 담긴 NoteCraft 체크리스트"
+      "h": "85041ae6079e",
+      "t": "체크리스트, 호쿠사이의 큰 파도, 판화 표가 있는 NoteCraft"
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "파일 등급 평가를 위해 Linux에서 NoteCraft 0.0.44의 명령줄 가져오기 도구가 공개 테스트 모음에 있는 .one 섹션 9개와 .onepkg 전자필기장 패키지 1개에서 추출한 텍스트를 확인했습니다. 10개 모두 통과했습니다. 사본을 OneNote로 다시 보내지는 않았습니다."
+      "h": "55dcd0265d3a",
+      "t": "웹 버전 0.0.42에서는 File 메뉴가 작동했습니다. Agent-Native Desktop 0.2.2099에서는 File을 열 때 NoteCraft 0.0.34가 멈췄고, Send Page에서는 내보내기 오류가 발생했습니다."
     },
     "rev:notecraft:method[1][0]": {
-      "h": "7b83a35117ec",
-      "t": "별도의 Mac 점검에서는 수업용 전자필기장 5개 중 2개에 각각 1,000장 이상의 이미지가 들어 있었습니다. 한 전자필기장의 두 페이지에서 펜 위치를 확인했습니다."
+      "h": "95b2a67b849d",
+      "t": "OneNote 노트북 가져오기에 관한 대학 안내 자료와 문서를 참고했습니다. 현재 버전을 계정 없이 시작할 수 있는지는 확인하지 못했습니다."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "55dcd0265d3a",
-      "t": "웹 버전 0.0.42에서는 File 메뉴가 정상 작동했습니다. Agent-Native Desktop 0.2.2099의 NoteCraft 0.0.34에서는 File을 열 때 멈췄고 Send Page에서는 내보내기 오류가 발생했습니다."
+      "h": "167830bcaf85",
+      "t": "확인한 12개월 모두 Homebrew에 Mac용 OneNote의 새 버전이 등록되어 있습니다."
     },
     "rev:notecraft:method[3][0]": {
-      "h": "95b2a67b849d",
-      "t": "OneNote 전자필기장 가져오기는 대학 안내서와 공식 문서를 참고했습니다. 현재 버전을 계정 없이 시작할 수 있는지는 확인하지 못했습니다."
+      "h": "ae8e694cd403",
+      "t": "다른 파일 형식은 "
     },
     "rev:notecraft:method[3][1]": {
       "h": "e9ef3b8c4c4c",
@@ -133,8 +133,8 @@
       "t": "을 참고하세요."
     },
     "rev:notecraft:method[4][0]": {
-      "h": "167830bcaf85",
-      "t": "Homebrew에는 우리가 확인한 12개월 동안 매달 새로운 OneNote for Mac 버전이 올라와 있었습니다."
+      "h": "348e87f7b6f5",
+      "t": "2026년 12월, Mac에서 NoteCraft 0.0.42와 직접 작성한 메모를 사용했습니다. 학생들이 공개적으로 공유한 수업 노트북 5개에 가져오기 도구를 실행하고, 그중 하나를 NoteCraft에서 열어 봤습니다. 2026년 12월 24일에는 Mac의 Agent-Native Desktop 0.2.2099에서 NoteCraft 0.0.34를 사용해 봤습니다. 앱을 종료한 뒤 다시 열고 File을 클릭한 다음 노트북 내보내기를 시도했습니다. OneNote에는 로그인하지 않았습니다."
     },
     "rev:notecraft:compat.heading": {
       "h": "71e076d9887b",
@@ -153,8 +153,8 @@
       "t": "가져오는 내용"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "295e3cc969c0",
-      "t": "**A 등급은 가져온 텍스트만 평가한 결과입니다.** Linux에서 10개 파일 모두 이 점검을 통과했습니다. 원본을 치우기 전에 이미지와 손글씨는 따로 확인하세요."
+      "h": "ef6a825ea637",
+      "t": "가져온 노트북을 믿고 사용하기 전에 중요한 페이지를 확인하세요. 특히 그림과 손글씨를 살펴보세요."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5개 중 5개 변환"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "c6b01fd8ac3c",
-      "t": "별도의 점검에서 Mac 가져오기 도구는 전자필기장 5개 중 2개에서 **누락된 이미지 또는 파일**을 표시했습니다. 한 전자필기장에서 살펴본 두 페이지 모두 펜 자국이 두 줄 정도 위로 밀려 있었습니다."
+      "h": "029708ba6d49",
+      "t": "가져온 후 사진과 펜 표시를 확인하세요. Mac 도구는 노트 5개 중 2개에서 **사진 또는 파일 누락**을 표시했습니다. 노트 2개에는 각각 사진이 1,000장 넘게 있었습니다. Mac 앱에서 노트 하나를 열었습니다. 확인한 두 페이지 모두에서 펜 표시가 약 두 줄 위에 있었습니다."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -189,12 +189,12 @@
       "t": "**편집 가능한 노트를 OneNote로 다시 보내는 방법은 찾지 못했습니다**. NoteCraft Mac 데스크톱 앱은 각 페이지를 로컬 폴더에 저장합니다."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
-      "h": "4d7d8d0fbc16",
-      "t": "이미지 옆에 메모를 놓을 수 있나요?"
+      "h": "4bff04b83c06",
+      "t": "도면에 스케치하고 이름을 붙일 수 있나요?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "b720e56801ca",
-      "t": "**이미지를 움직이지 않고도 레이블만 옮길 수 있습니다.** 덕분에 한 판화 아래에는 캡션을, 다른 판화 옆에는 메모를 배치할 수 있습니다.\n\nAgent-Native에서는 앱을 다시 시작한 뒤에도 입력한 메모가 놓아둔 자리에 그대로 남아 있었습니다."
+      "h": "2a7d1ff54299",
+      "t": "**도면이 바뀌어도 이름표와 그림을 각각 옮길 수 있습니다.** Agent-Native에서 NoteCraft를 다시 시작해도 입력한 메모는 제자리에 남았습니다."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft에서 노트를 다시 찾을 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "ea046034c364",
-      "t": "**검색 결과는 열려 있는 페이지 옆에 그대로 유지됩니다.** 처음부터 다시 검색하지 않고도 결과 사이를 오갈 수 있습니다. 검색어가 포함된 모든 페이지가 목록에 나타났습니다.\n\nNoteCraft 제작자에 따르면 추가 설정을 하면 이미지 안의 라틴 문자 인쇄물도 검색할 수 있다고 합니다. 이 기능은 직접 시도해 보지 않았습니다."
+      "h": "948adebc5666",
+      "t": "**검색한 단어가 포함된 모든 페이지를 찾았습니다.** 결과가 열린 페이지 옆에 표시되어 처음부터 다시 검색하지 않고도 여러 항목을 확인할 수 있습니다.\n\nNoteCraft에 따르면 설정을 마치면 그림 안의 라틴 문자로 된 인쇄된 글자도 읽을 수 있습니다. 이 기능은 아직 사용해 보지 않았습니다."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -345,52 +345,28 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "OneNote에 로그인하지 않아 속도를 측정할 전자필기장이 없었습니다."
+      "h": "d449fa7bcba4",
+      "t": "각 앱에 동일한 노트북을 설정해 두지 않아 시간을 측정하지 않았습니다."
     },
     "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트 안 함"
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "약 176,000단어 분량의 가이드를 Mac의 NoteCraft에 붙여넣었습니다. 텍스트는 모두 들어갔지만 페이지가 맨 위에 그대로 있어서 붙여넣기가 언제 끝났는지 타이머로 확인할 수 없었습니다."
+      "h": "4056fd6d012b",
+      "t": "Linux에서 90,000단어 메모를 NoteCraft와 AFFiNE에 붙여 넣어 봤지만, 두 앱에서 공정하게 시간을 재며 비교할 수 있는 작업 세 가지는 아직 찾지 못했습니다."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
-      "h": "1e63d9eb63dd",
-      "t": "NoteCraft에 대한 최근 직접 사용 후기를 찾지 못했습니다. 등급을 매기려면 10건이 필요합니다."
+      "h": "566b62c448fb",
+      "t": "NoteCraft의 사용자 피드백 등급을 매기는 데 필요한 직접 작성한 의견 10개를 확인하지 못했습니다."
     },
     "gr:reviews/notecraft:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "의견이 너무 적음"
-    },
-    "rev:notecraft:slides[1].clip.alt": {
-      "h": "cb40366ef979",
-      "t": "가상으로 만든 페리 출항 작업이 담긴 NoteCraft 체크리스트"
-    },
-    "rev:notecraft:slides[2].alt": {
-      "h": "85041ae6079e",
-      "t": "체크리스트, 호쿠사이의 가나가와 해변의 큰 파도, 판화 표가 함께 있는 NoteCraft 화면"
-    },
-    "rev:notecraft:method[5][0]": {
-      "h": "ae8e694cd403",
-      "t": "다른 파일 형식은 "
-    },
-    "rev:notecraft:method[5][1]": {
-      "h": "e9ef3b8c4c4c",
-      "t": "NoteCraft에서 내보낼 수 있는 형식"
-    },
-    "rev:notecraft:method[5][2]": {
-      "h": "cdb4ee2aea69",
-      "t": "을 참고하세요."
-    },
-    "rev:notecraft:method[6][0]": {
-      "h": "348e87f7b6f5",
-      "t": "2026년 12월 Mac에서 직접 작성한 메모로 NoteCraft 0.0.42를 사용했습니다. 또한 학생들이 공개적으로 공유한 수업용 전자필기장 5개에 가져오기 도구를 실행해 보고 그중 하나를 NoteCraft에서 열었습니다. 2026년 12월 24일에는 Mac의 Agent-Native Desktop 0.2.2099에서 NoteCraft 0.0.34를 테스트했습니다. 앱을 종료했다가 다시 열고, File을 클릭한 뒤 전자필기장 내보내기를 시도했습니다. OneNote에는 로그인하지 않았습니다."
     }
   }
 }

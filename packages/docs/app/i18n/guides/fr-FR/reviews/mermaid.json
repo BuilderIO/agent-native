@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor transforme du texte en diagrammes de séquence, organigrammes et diagrammes de base de données qui se réorganisent à mesure que vous écrivez. Découvrez dans quels cas la mise en page manuelle reste préférable."
     },
     "rev:mermaid:v.intro": {
-      "h": "0aab623ac335",
-      "t": "L’ajout d’une étape au milieu d’un organigramme peut obliger à déplacer les flèches alentour. **Jusqu’où pouvez-vous laisser Mermaid réorganiser le diagramme ?**"
+      "h": "4bc9856ec821",
+      "t": "Mermaid Live Editor transforme du texte en diagrammes. Quand un processus change chaque semaine, **le temps passé à réorganiser les cases** peut compter davantage que la création de la première version."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -157,8 +157,8 @@
       "t": "Puis-je transférer des diagrammes vers Lucidchart et depuis Lucidchart ?"
     },
     "rev:mermaid:compat.body": {
-      "h": "d8ccde314389",
-      "t": "**Enregistrez le texte Mermaid en plus de l’image**, afin que la personne suivante puisse le modifier. L’export PDF n’est pas disponible : envoyez un PNG si un collègue ne peut pas ouvrir le SVG."
+      "h": "c8909ba77d93",
+      "t": "**Enregistrez le texte Mermaid ainsi que l’image**, pour que la personne suivante puisse le mettre à jour. L’export au format PDF n’est pas disponible ; envoyez un PNG si un collègue ne peut pas ouvrir le SVG."
     },
     "rev:mermaid:compat.evidence": {
       "h": "0526692fcc5d",
@@ -209,8 +209,8 @@
       "t": "Mermaid peut-il montrer qui fait quoi, et quand ?"
     },
     "rev:mermaid:story:sequence.b[0].t[0]": {
-      "h": "a4e4836d5959",
-      "t": "**Chaque transmission apparaît dans l’ordre où vous l’écrivez.** Quand un vol est retardé, le diagramme indique qui vérifie les heures de travail de l’équipage et qui informe les passagers."
+      "h": "69cc2f54ab98",
+      "t": "**Mermaid facilite le suivi des transmissions, car les événements apparaissent dans l’ordre où vous les écrivez.** Quand un vol a du retard, le diagramme indique qui vérifie les heures de service de l’équipage et qui informe les passagers."
     },
     "rev:mermaid:story:sequence.b[1].img[0].alt": {
       "h": "adae04593c3e",
@@ -241,8 +241,8 @@
       "t": "Mermaid peut-il créer un diagramme de base de données ?"
     },
     "rev:mermaid:story:database.b[0].t[0]": {
-      "h": "92169c17de2e",
-      "t": "**Mermaid fonctionne bien quand vous pouvez décrire les tables, les clés et les liens en texte.** Lucidchart peut créer le diagramme directement à partir de la base de données."
+      "h": "2b1a1014512f",
+      "t": "**Mermaid convient bien lorsque vous pouvez décrire les tables, les clés et les liens en texte.** Si vous avez besoin de créer le diagramme à partir de la base de données elle-même, Lucidchart décrit une méthode directe pour le faire."
     },
     "rev:mermaid:story:database.b[1].img[0].alt": {
       "h": "4f2e203e3a1a",
@@ -353,8 +353,8 @@
       "t": "Mon diagramme est-il privé ?"
     },
     "rev:mermaid:qa[3][1]": {
-      "h": "d9bd8eb17591",
-      "t": "**Toute personne disposant de l’adresse de la page peut lire votre diagramme.** L’éditeur l’enregistre dans votre navigateur et dans l’adresse elle-même.\n\nLa réparation par l’IA et certaines options d’export envoient votre diagramme à d’autres services. Survolez un bouton pour vérifier avant de l’utiliser."
+      "h": "7cd5e1f7d8fe",
+      "t": "**Il reste dans votre navigateur et dans l’adresse de la page**, selon l’avis de l’éditeur. Toute personne qui possède cette adresse peut lire le diagramme. Certains boutons d’exportation et la réparation par IA envoient le diagramme à d’autres services ; la page les signale lorsque vous les survolez."
     },
     "rev:mermaid:qa[3][2]": {
       "h": "1e2894035a6d",

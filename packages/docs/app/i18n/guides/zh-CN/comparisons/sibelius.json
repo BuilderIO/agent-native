@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius 免费使用，直到乐谱需要超过八个五线谱。如果您改用 MuseScore Studio 或 LilyPond，**以前的乐谱还能打开吗，演奏者还能获得方便操作的翻页提示吗？**"
+      "h": "bac526e4d145",
+      "t": "**对于大多数从 Sibelius 转来的用户，MuseScore Studio 是免费的选择。**您仍然可以在乐谱页面上点击或弹奏音符，每位演奏者也仍然有一份与总谱关联的分谱。如果您更喜欢输入音乐，并且最在意打印出来的页面效果，LilyPond 会更适合您。"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -17,12 +17,12 @@
       "t": "Sibelius Ultimate 打开了一首双吉他谱，Notations 工具下显示音符和六线谱"
     },
     "alt:sibelius:orig.slides[0].caption": {
-      "h": "3a0dd86b3da5",
-      "t": "付费 Ultimate 版本显示一份双吉他乐谱，同时包含标准记谱法和吉他六线谱。"
+      "h": "7d42e899bc6f",
+      "t": "付费的 Ultimate 版。Sibelius 是 Avid 的商标，与本指南无关联。"
     },
     "alt:sibelius:orig.rev.intro": {
-      "h": "3c3908fe3260",
-      "t": "**修改乐谱中的一个音符，所有关联分谱都会同步更新。**Sibelius Ultimate 对分谱外观的控制最为丰富。"
+      "h": "eb94e297bcf9",
+      "t": "如果指挥在音乐会当天上午想改东西，你可以在总谱里改，再检查受影响的分谱。Sibelius Ultimate 对这些分谱控制最强。"
     },
     "alt:sibelius:orig.rev.good[0]": {
       "h": "30e85dfebe65",
@@ -101,16 +101,16 @@
       "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "dd5fd3f30c9e",
-      "t": "**MuseScore Studio 适合教师、编曲者和社区团体使用**，因为每个人都能免费打开乐谱。您只需编写一次，每位演奏者都能获得与主谱关联的分谱。"
+      "h": "390057f5b54a",
+      "t": "MuseScore Studio 适合教师、编曲者和社区团体，因为所有人都能免费打开乐谱。您只需编写一次，每位演奏者就能获得一份与总谱关联的分谱。"
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
       "h": "6c8198835648",
       "t": "**总谱中的修改会同步到分谱。**每位演奏者的分谱都在单独的标签页中打开，并与总谱关联。以弦乐四重奏为例，您可以直接切换到大提琴分谱，查看那位演奏者会拿到什么。"
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
-      "h": "8bcb18d9850c",
-      "t": "**您可以一次性分发所有分谱。**MuseScore Studio 的文档说明，无需订阅即可将每份分谱分别导出为 PDF。"
+      "h": "a82f60b7ffb4",
+      "t": "**分谱可以一次发齐。** MuseScore 手册讲解了如何不订阅就把每份分谱导出成单独的 PDF。"
     },
     "alt:sibelius:app:musescore.rev.good[2]": {
       "h": "d80dfbc5b62c",
@@ -181,8 +181,8 @@
       "t": "Frescobaldi 里左边是 Chopin《C 小调前奏曲》的 LilyPond 文字，右边是成品的一页钢琴谱"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "08becc960840",
-      "t": "**LilyPond 适合喜欢用文本工作的用户**，也适合需要多次修改同一作品的情况。您用字母和文字输入音符，LilyPond 会将它们排版成印刷乐谱。"
+      "h": "13d7e9e125bd",
+      "t": "LilyPond 适合喜欢用文本工作、会多次修改同一首作品的人。您用字母和文字输入音符，再由 LilyPond 将它们排成打印页面。"
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
       "h": "3db2b2645f14",
@@ -253,8 +253,8 @@
       "t": "MuseScore Studio 的 MusicXML 指南"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "付费版 Sibelius 到期前，请**导出 MusicXML 和 PDF 参考文件**，并先用一份真实乐谱进行测试。"
+      "h": "cdb946a8e75c",
+      "t": "付费 Sibelius 版本到期前，先导出 MusicXML 和一份 PDF 参照，并先用一份真谱测试。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -277,8 +277,8 @@
       "t": "Ultimate 里分谱全控制"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "da601b1f4784",
-      "t": "**First 无法导出 MusicXML**；Artist 和 Ultimate 可以。Avid 自己的页面对于免费版是否能编辑分谱，说法不一。"
+      "h": "763b526cf7c1",
+      "t": "First 不能导出 MusicXML，Artist 和 Ultimate 可以。Avid 自己的页面对免费版能否编辑分谱说法不一致。"
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -289,8 +289,8 @@
       "t": "标签页里关联的分谱"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "ca9a554536df",
-      "t": "从 Sibelius 导出的乐谱大多保留了分谱、音符和歌词。有一份丢了几个词，**还有三份只有忽略警告才能打开**，而且部分音符时值发生了变化。请对照打印件检查音符、歌词和翻页位置。"
+      "h": "156ffadce363",
+      "t": "从 Sibelius 导出的乐谱大多保留了分谱、音符和歌词。有一份丢了几个词，另有三份只有忽略警告后才能打开，而且部分音符时值发生了变化。请对照打印件检查音符、歌词和翻页位置。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -301,8 +301,8 @@
       "t": "一份文件供所有分谱"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "39a31b1a0cc6",
-      "t": "20 份 MusicXML 乐谱中，1 份导出正确，**15 份有错误，4 份无法显示页面**。"
+      "h": "05f31aa276b6",
+      "t": "20 份 MusicXML 谱子里，1 份出来是对的，15 份有错，4 份没有页面。"
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",
@@ -312,61 +312,9 @@
       "h": "fe6cd8d8370b",
       "t": "Sibelius 是 Avid 的商标，本指南与 Avid 无关。"
     },
-    "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "Sibelius First 可免费用于最多八个谱表的乐谱。编辑更大的乐谱需要付费版本，当前价格请查看 Avid 官方页面。价格核查于 2026 年 12 月。"
-    },
-    "orig:sibelius:guideLink": {
-      "h": "dd0235db5035",
-      "t": "查看免费的 Sibelius 替代方案"
-    },
-    "orig:sibelius:slides[0].alt": {
-      "h": "188dcc5afcc9",
-      "t": "打开了双吉他乐谱的 Sibelius Ultimate，显示音符和六线谱，并列出 Notations 工具"
-    },
-    "orig:sibelius:slides[0].caption": {
-      "h": "7d42e899bc6f",
-      "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
-    },
-    "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio 编辑时响应迅速。**它大约一秒就打开了长乐谱，并在大约三分之一秒内更改了整首曲子的调性。\n\nLilyPond 每次修改后都会重新计算所有页面。使用同一份乐谱，更改调性后等待了十多秒才显示结果，因此每次检查修改都要等一会儿。\n\n较短的曲子可能会更快，但我们没有计时。我们也没有为 Sibelius 计时。"
-    },
-    "orig:sibelius:perf.scope": {
-      "h": "03bc245795bc",
-      "t": "三项任务各进行三轮的中位时间 · 2026 年 12 月 26 日"
-    },
-    "orig:sibelius:perf.method": {
-      "h": "5e039434bd14",
-      "t": "2026 年 12 月 26 日，我们在同一台 Linux 电脑（8 核）上测试了 MuseScore Studio 4.7.8 和 LilyPond 2.24.3（搭配 Frescobaldi 3.3.0）。每款应用各运行三轮，交替决定哪款先运行；先进行不计时的练习轮次，然后取中间值。每款应用每项任务可获 0.1 秒的宽限，不扣分；只有至少一款应用耗时达到一秒的任务才计入。打开任务从确认输入开始计时（在 Frescobaldi 的 MusicXML 导入中点 Run，在 MuseScore Studio 的打开对话框中按 Return），到屏幕录制中首次显示完整页面且之后两秒保持不变为止；这两秒不计入时间。转调任务从两款应用转调对话框中的 OK 开始计时，到相同的屏幕终点为止；在 Frescobaldi 中，重写后额外点击的 Engrave 也计入时间。导出为 MIDI 的任务从最后一次点击开始计时，直到导出的文件不再变化。我们检查了每轮完成后的页面，也确认每个 MIDI 文件都包含相同的 7,680 个转调后音符。"
-    },
-    "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "在 Frescobaldi 中转调时，必须再点击一次 Engrave 才会显示新页面，这次点击计入计时任务。两款应用的前两项任务都进行了屏幕录制，这让 Frescobaldi 的制谱速度慢了约 6%；如果没有这项影响，它的评分会是 6.1，仍为 D。"
-    },
-    "orig:sibelius:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "计时方法和每轮结果"
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
-      "h": "18655a7998ac",
-      "t": "打印分谱前需要检查什么？"
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**放大检查歌词和力度记号。**MusicXML 导入 MuseScore Studio 后，连线和力度记号都保留了，但“sempre”与“pp”重叠了。这份乐谱来自较早版本的 MuseScore。我们还没有测试过 Sibelius 导出的乐谱。"
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
-      "h": "f4e97a075eba",
-      "t": "MuseScore Studio 中的《大赋格》第一页"
-    },
-    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
-      "h": "b09095de626c",
-      "t": "MuseScore Studio 中重叠的 sempre 和 pp 记号"
-    },
     "cmp:sibelius:takeaway": {
-      "h": "172d21387b20",
-      "t": "**如果您是教师、为学校或社区团体编曲，或者需要编写超过八行谱表的作品并且不想付费，可以选择 MuseScore Studio。**从头开始创作新作品是最简单的入门方式。\n\n**如果您愿意将音乐作为文本输入，而且最看重印刷乐谱效果，可以搭配 Frescobaldi 使用 LilyPond。**它更适合创作新乐谱，而不是处理旧乐谱，因为我们导入的大多数乐谱都需要修复。\n\n**如果出版商、抄谱员或乐团需要 Sibelius 文件，或者您的分谱已经进入排练，请继续使用 Sibelius。**两款免费应用都无法打开 Sibelius 文件。\n\n在仍有付费版本时，请继续保留 Sibelius，并及时将旧乐谱导出为 MusicXML。如果您的版本支持，也请保存 PDF。"
+      "h": "746987e87684",
+      "t": "**如果您教课、为学校或社区团体编曲，或要创作超过八行谱表的乐谱**，而且不想付费，请选择 MuseScore Studio。从这里开始写新作品是最简单的方式。\n\n如果您愿意把音乐作为文本输入、反复修改同一个文件，并且最在意总谱和分谱打印出来的效果，请选择 LilyPond 和 Frescobaldi。它与在 Sibelius 中点击输入音符的方式截然不同，并非外观相似的替代品。\n\n它更适合新乐谱，不太适合旧乐谱，因为我们导入的大多数乐谱都需要修复。\n\n如果出版商、抄谱员或乐团需要 Sibelius 文件，或者您的分谱已经确认并进入排练，请继续使用 Sibelius。\n\n如果您有一批旧乐谱，可以暂时保留 Sibelius。在还能使用付费版时，逐份导出为 MusicXML；如果您的版本支持，也请同时导出 PDF。"
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -433,20 +381,20 @@
       "t": "Sibelius First 可以编辑最多八行谱表的乐谱。MuseScore Studio 和 LilyPond 没有此类限制。"
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**作曲者很看重它处理大幅改写的能力。**一位用户在四部音乐剧的排练中使用了它，另一位用户觉得它比 Finale 更容易用。"
+      "h": "f037aed5b27d",
+      "t": "**一位音乐家发现 Sibelius 更好用**，在 Finale 里工作多年之后。"
     },
     "cmp:sibelius:fb[0].miss": {
       "h": "e0fcea4e6131",
       "t": "**搬谱子可能很难。** 一位音乐家报告说，在 Sibelius 和 MuseScore 之间双向交换 MusicXML 文件都出过麻烦。"
     },
     "cmp:sibelius:fb[0].q[0].text": {
-      "h": "3a1c2e3948c8",
-      "t": "在那些紧张的排练日程中，使用 Sibelius 的体验非常棒。"
+      "h": "c9cdbcfa8b2c",
+      "t": "我发现 Sibelius 好用得多。"
     },
     "cmp:sibelius:fb[0].q[0].source": {
-      "h": "dc94b2db56bc",
-      "t": "Conrad Askland，2021 年，谈四部音乐剧"
+      "h": "1cb2662a0b17",
+      "t": "Hacker News，2024，在 Finale 用了多年之后"
     },
     "cmp:sibelius:fb[0].q[1].text": {
       "h": "cd3bb0203a23",
@@ -472,9 +420,9 @@
       "h": "ea528d36eca6",
       "t": "我们于 2026 年 12 月 26 日在同一台 Linux 电脑（8 核）上，对 MuseScore Studio 4.7.8 和 LilyPond 2.24.3 搭配 Frescobaldi 3.3.0 进行了计时。每款应用各运行三轮，在不计时的练习轮次后交替安排先后顺序，取中间值作为成绩。每款应用每项任务有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或以上的任务才计入。打开任务从确认输入开始计时（Frescobaldi 的 MusicXML 导入中点击 Run，MuseScore Studio 的打开对话框中按 Return），到录屏中首次出现完成页面并保持两秒不变为止；这两秒不计入时间。移调任务从两个应用的移调对话框中点击 OK 开始，计时到相同的屏幕终点；在 Frescobaldi 中，重写完成后额外点击 Engrave 也计入时间。导出 MIDI 从最后一次点击开始计时，直到导出的文件不再变化。我们检查了每一轮完成后的页面，并确认每个 MIDI 文件都包含相同的 7,680 个移调后音符。使用 Frescobaldi 移调后，还需要再点击一次 Engrave 才会显示新页面，这次点击计入计时任务。两款应用的前两项任务都进行了屏幕录制，导致 Frescobaldi 的排版速度约慢了 6%；如果没有这一影响，它的得分会是 6.1，仍为 D。"
     },
-    "cmp:sibelius:trial.dn[LilyPond and Frescobaldi]": {
+    "cmp:sibelius:trial.gn[LilyPond and Frescobaldi]": {
       "h": "ffb9620ccf73",
-      "t": "我们的速度测试使用了 LilyPond 2.24.3。本页的 MusicXML 文件检查使用了 LilyPond 2.24.4。"
+      "t": "速度测试使用的是 LilyPond 2.24.3。本页的 MusicXML 文件测试使用的是 LilyPond 2.24.4。"
     },
     "cmp:sibelius:qa[0][0]": {
       "h": "853f7590866f",
@@ -603,10 +551,6 @@
     "gr:alternatives/sibelius:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
-    },
-    "cmp:sibelius:gridIntro": {
-      "h": "1a41b1d10985",
-      "t": "**三款应用都支持核心记谱功能、关联分谱和 PDF 导出**，不过 Sibelius 只在付费版本中提供 PDF、音频、MIDI 和 MusicXML 导出。\n\nMuseScore Studio 和 LilyPond 的免费版本都没有八行谱表限制，但两者都无法直接打开 Sibelius 原生文件。"
     }
   }
 }

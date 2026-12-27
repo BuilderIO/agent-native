@@ -175,8 +175,8 @@ const deadOnTranslatedPages = new Set([
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
 const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
-const besideEdge =
-  " min-[360px]:max-[460px]:min-w-min min-[360px]:max-[460px]:max-w-12 min-[360px]:max-[460px]:wrap-normal";
+// The third column runs past the edge of a phone, so “Can’t test yet” takes two lines there.
+const besideEdge = " min-[360px]:max-[460px]:max-w-12";
 const plain =
   "text-xs leading-snug whitespace-normal wrap-anywhere text-[var(--b-text-secondary)]";
 

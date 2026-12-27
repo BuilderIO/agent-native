@@ -1,4 +1,4 @@
-import { clipSlide, filmcraftTrim } from "../clips";
+import { clipSlide, filmcraftDesktop } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -225,7 +225,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       intro:
         "FilmCraft is a free, track-based editor laid out like Premiere Pro. **It reads some Final Cut Pro XML but skips titles**, and its makers still call it an alpha.",
       slides: [
-        clipSlide(filmcraftTrim),
+        clipSlide(filmcraftDesktop),
         {
           src: "/store-preview/guides/final-cut-pro/color-filmcraft.webp",
           alt: "FilmCraft with its color tools beside a frozen waterfall",

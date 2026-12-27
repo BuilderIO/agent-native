@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "b40ae3195ba9",
-      "t": "在 Finder 中整理資料夾時，得切換分頁或把兩個視窗並排。**雙窗格檔案管理程式能不能讓操作更快，同時保有 Finder 與 Mac 的整合？**"
+      "h": "933dad821e71",
+      "t": "在 Finder 整理照片時，你可以切換分頁，或把兩個視窗並排，看另一個資料夾裡已有什麼。**RustyFiles 和 muCommander 都把兩個資料夾放在同一個視窗。** 哪個更符合你的工作？"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder、RustyFiles 和 muCommander 都能處理你既有的資料夾。**RustyFiles 和 muCommander 也能像瀏覽資料夾一樣瀏覽 ZIP**，不必先解壓縮。"
     },
     "alt:finder:orig.intro": {
-      "h": "0ab7f89e321b",
-      "t": "每台 Mac 都內建 Finder，並直接整合 **iCloud、AirDrop、Quick Look 和 Smart Folders**。"
+      "h": "9a1466d62eea",
+      "t": "**Finder 仍是 Mac 上整合最深的檔案管理員，但在兩個資料夾之間整理，意味著要周旋於視窗之間。**"
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",
@@ -25,12 +25,12 @@
       "t": "列表檢視的 Finder，Run1 資料夾裡有 Sample1 與 Sample1 副本"
     },
     "alt:finder:orig.rev.intro": {
-      "h": "279da0fc6f0c",
-      "t": "**Finder 仍是與 Mac 整合度最高的檔案管理工具**，但要在兩個資料夾之間整理檔案，就得來回切換視窗。"
+      "h": "9a1466d62eea",
+      "t": "**Finder 仍是 Mac 上整合最深的檔案管理員，但在兩個資料夾之間整理，意味著要周旋於視窗之間。**"
     },
     "alt:finder:orig.rev.good[0]": {
-      "h": "a511f86027b5",
-      "t": "**不必開啟檔案也能預覽。**選取任意檔案並按下 Space，就能用 Quick Look 預覽。"
+      "h": "abdfa940c093",
+      "t": "**你不用開啟就能看。** Apple 的快速檢視指南表示，選取檔案並按空白鍵就能預覽。"
     },
     "alt:finder:orig.rev.good[1]": {
       "h": "21db38a7cc16",
@@ -101,8 +101,8 @@
       "t": "Apple 談開啟 ZIP 檔案"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "5784d4e77d06",
-      "t": "RustyFiles 是免費的開源檔案管理工具，提供**單一視窗顯示兩個資料夾、瀏覽 ZIP 和批次重新命名**功能。"
+      "h": "aaa41af4844b",
+      "t": "**RustyFiles 更適合整理與重新命名大量檔案，但它的 Mac 應用程式仍是測試版，請檢查它複製的內容。**"
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -141,8 +141,8 @@
       "t": "RustyFiles 以縮圖顯示 NASA 照片"
     },
     "alt:finder:app:rustyfiles.rev.intro": {
-      "h": "1a9e86bac3f8",
-      "t": "**整理和重新命名大量檔案時，RustyFiles 更值得選擇**，但它的 Mac app 仍處於 beta 階段，請確認它會複製哪些內容。"
+      "h": "aaa41af4844b",
+      "t": "**RustyFiles 更適合整理與重新命名大量檔案，但它的 Mac 應用程式仍是測試版，請檢查它複製的內容。**"
     },
     "alt:finder:app:rustyfiles.rev.good[0]": {
       "h": "f61af9480c33",
@@ -205,8 +205,8 @@
       "t": "RustyFiles 會自己更新嗎？"
     },
     "alt:finder:app:rustyfiles.rev.qa[1].a": {
-      "h": "2b4e9e6b1856",
-      "t": "**不是 Agent-Native 版本。**RustyFiles 表示，其 Mac 下載版會檢查更新，但 Agent-Native 版本會關閉自動檢查，因此請到 Apps & Mods 查看是否有新版。"
+      "h": "74b336f73aa4",
+      "t": "**Agent-Native 版本不會。** RustyFiles 指南表示 Mac 下載版會檢查更新，但 Agent-Native 版本關閉自動檢查，請到「應用程式與模組」（舊版稱為 Store）找新版。"
     },
     "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
       "h": "fab8f7a1b718",
@@ -229,8 +229,8 @@
       "t": "重新命名程式碼"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "ebb1b3bbb108",
-      "t": "muCommander 是免費的開源雙窗格檔案管理工具，內建**資料夾比對和伺服器連線**功能。"
+      "h": "9ee2833f95b9",
+      "t": "**muCommander 適合整天在資料夾與伺服器之間搬檔案的人，前提是他們願意重學幾個 Finder 習慣。**"
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -241,8 +241,8 @@
       "t": "muCommander 左邊是照片資料夾，右邊是 Night Sky.zip 裡的三張照片"
     },
     "alt:finder:app:mucommander.rev.intro": {
-      "h": "cd24e34157a9",
-      "t": "**如果您整天都在資料夾和伺服器之間搬移檔案，muCommander 很適合您**，只要您願意重新熟悉幾個 Finder 的使用習慣。"
+      "h": "9ee2833f95b9",
+      "t": "**muCommander 適合整天在資料夾與伺服器之間搬檔案的人，前提是他們願意重學幾個 Finder 習慣。**"
     },
     "alt:finder:app:mucommander.rev.good[0]": {
       "h": "3d93135f599a",
@@ -324,53 +324,13 @@
       "h": "5c1edfd0340e",
       "t": "RustyFiles 照片：NASA。Cosmic Cliffs：NASA、ESA、CSA 與 STScI"
     },
-    "orig:finder:plans": {
-      "h": "f55277071a8e",
-      "t": "每台 Mac 都內建 Finder，不必購買。"
-    },
-    "orig:finder:guideLink": {
-      "h": "996c61a205da",
-      "t": "Finder 最佳替代工具"
-    },
-    "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder 列表顯示 Run1 資料夾中的 Sample1 和 Sample1 copy"
-    },
-    "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder 列表顯示 Run1 資料夾中的 Sample1 和 Sample1 copy"
-    },
-    "orig:finder:ch[0].fit": {
-      "h": "03ff28c4b748",
-      "t": "適合想找付費 Mac 雙窗格檔案管理工具的人"
-    },
-    "orig:finder:perf.summary": {
-      "h": "a4a82cac0ab3",
-      "t": "如果您常將大型的一般檔案資料夾壓縮成 ZIP，RustyFiles 是明確的首選：它大約花 3 秒，Finder 和 muCommander 則花了 20 秒以上。**如果 ZIP 必須保留連結檔案或程式的運作功能，請改用其他工具。** Finder 解壓縮最快，複製速度只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則花了 13 秒；解壓縮也約慢了一倍。我們使用包含 86,602 個檔案的資料夾測試，因此在這種情況下會感受到差異。"
-    },
-    "orig:finder:perf.scope": {
-      "h": "ea8021da0b41",
-      "t": "Finder 和 RustyFiles 各測試五輪，muCommander 測試三輪 · 2026 年 12 月 24 日和 25 日"
-    },
-    "orig:finder:perf.method": {
-      "h": "6d3bfc96727d",
-      "t": "2026 年 12 月 24 日和 25 日 · 我們在 12 月 24 日測試 macOS 26.6.2 上的 Finder 和 RustyFiles 1.3.0，各跑 5 輪；並在 12 月 25 日測試 muCommander 1.6.2，跑 3 輪。測試使用配備 10 核心和 16 GB 記憶體的 M4 Mac mini。腳本會點擊操作控制項。我們從放開滑鼠按鍵開始計時，直到最後一個檔案寫入完成。我們在一台 Mac mini 上測試 Finder 和 RustyFiles，並在另一台同型號的 Mac mini 上測試 muCommander，測試分別在連續兩天進行，三台測試裝置都使用 macOS 26.6.2。之後我們在第二台同型號的 Mac 上重測 Finder，發現每項工作都快了 5% 到 9%。Finder 的評分接近門檻：若排除第 2 輪或第 4 輪，評級就會從 C 變成 D；排除單輪後的分數介於 49.1 到 54.5。即使 Finder 的時間相差 20%，另外兩款應用程式的評級也不會改變。我們使用 Mac 內建的 zip 指令建立 ZIP 檔。對 muCommander，我們用相同內容重新打包，時間戳記則不同。資料夾內容是 Linux 6.12 的原始碼，共有 86,602 個檔案，分布在 5,758 個資料夾中，大小為 1.48 GB。這個資料夾的小檔案數量遠多於大多數人一次傳輸的檔案。複製時，我們將資料夾拖到空白的第二個磁碟映像檔，並從放開資料夾時開始計時。壓縮時，我們從 Finder 的 Compress 指令、RustyFiles 的 Compress to ZIP，或 muCommander 的 Pack 按鈕開始計時。解壓縮時，我們從 Finder 的 Open、RustyFiles 的 Extract smartly，或 muCommander 的 Unpack 按鈕開始計時。計時在最後一個檔案寫入時結束。設定、瀏覽選單和檢查完成的檔案都不計入時間。三項測試期間都會檢查視窗，但我們沒有記錄檢查花了多少時間。由於其他程式使用的處理器時間不一，我們重做了 Finder 和 RustyFiles 的第一次解壓縮測試。第 1、3 和 5 輪由 Finder 先測。第 1 輪測試 Finder 時，其他程式使用了 Mac 17.2% 的處理器；測試 RustyFiles 時則為 4.0%。RustyFiles 的 5 次壓縮時間介於 2.6 到 5.9 秒。我們不清楚原因。第 1 和第 2 輪中，兩款應用程式的解壓縮時間也都比後續輪次長。第一次解壓縮的結果，我們採用兩款應用程式重測後的數據。每項顯示的時間都是採用輪次中的中位數。"
-    },
-    "orig:finder:perf.limits": {
-      "h": "9a25af558830",
-      "t": "我們檢查了檔名、大小、內容和可執行標記，沒有比較日期、其他權限或延伸屬性。Finder 已經在執行。RustyFiles 每輪都重新啟動，未登入帳號、使用預設設定，並關閉更新檢查。Finder 的解壓縮時間包含啟動 Archive Utility。RustyFiles 解壓縮前還需要多操作一個選單步驟。兩款 app 的選單操作都不列入計時。在另一項檢查中，我們嘗試在 muCommander 複製 10 個檔案，但每次都在中途停止；原因不明，因此沒有為它評分。"
-    },
-    "orig:finder:perf.evidence": {
-      "h": "de8f07005af5",
-      "t": "查看所有計時結果"
-    },
     "cmp:finder:gridIntro": {
-      "h": "24ab6d28976e",
-      "t": "三款工具都能處理日常的複製、移動和重新命名。**RustyFiles 和 muCommander 能並排顯示兩個資料夾，也能直接開啟 ZIP 檔而不解壓縮**；Finder 則最能整合 iCloud、AirDrop 和 Mac 的其他功能。"
+      "h": "fe3188815c8d",
+      "t": "三者都能做日常工作。**RustyFiles 更適合一次處理大量檔案。muCommander 更適合在兩個資料夾之間搬檔案和連伺服器。Finder 與 iCloud 和你 Mac 的其餘部分整合得最好。**"
     },
     "cmp:finder:takeaway": {
-      "h": "fb590f7beef9",
-      "t": "**如果 Finder 已符合你的需求、你主要使用 iCloud，或 Mac 執行的 macOS 版本早於 macOS 26，請繼續使用 Finder。**\n\n**如果你常整理照片、交付專案，或經常在兩個資料夾間作業，可以在 Finder 旁加裝 RustyFiles。**請保留備份，並在 Mac 應用程式處於 beta 階段時檢查檔案副本。\n\n**如果你每天都在不同資料夾間搬移檔案、比對資料夾或連線到伺服器，可以加裝 muCommander。**它不在 Apps & Mods 中。\n\n如果你想用歷史較久的 Mac 應用程式取得雙窗格功能，也不介意付費，可以看看 ForkLift。它不在 Apps & Mods 中，而且我們沒有為它評分。"
+      "h": "5b01223a60a1",
+      "t": "哪個最好取決於你怎麼用檔案。\n\n若 Finder 能滿足你的需求、你住在 iCloud 裡，或你的 Mac 比 macOS 26 舊，留在 Finder。\n\n若你整理照片、交付專案，或常在兩個資料夾之間工作，加上 RustyFiles。**是加上它，不要改用它。**\n\n若你整天在資料夾之間搬檔案或連伺服器，加上 muCommander。**比較兩個資料夾是內建的。** 它不在應用程式與模組裡。\n\n若你想要歷史更久的 Mac 應用程式雙窗格，又不介意付費，看看 ForkLift。它不在應用程式與模組裡，我們也沒有評級。"
     },
     "cmp:finder:method": {
       "h": "e3e3c7282269",
@@ -525,8 +485,8 @@
       "t": "RustyFiles 安全嗎？"
     },
     "cmp:finder:qa[1][1]": {
-      "h": "7b9184c51b62",
-      "t": "**可以，只要從官方來源下載。**它的原始碼公開，也不需要帳戶。請只從 Apps & Mods、rustyfiles.com 或其 GitHub 頁面下載，因為開發者提醒，rustyfiles.org 提供的副本藏有加密貨幣挖礦程式。"
+      "h": "a69cddf7b4cd",
+      "t": "它的原始碼公開，不需要帳戶。只從「應用程式與模組」、rustyfiles.com、它的 GitHub 頁面，或其 GitHub 頁面列出的其他來源下載。開發者警告，rustyfiles.org 會發放一份藏有加密貨幣挖礦程式的副本。"
     },
     "cmp:finder:qa[1][2]": {
       "h": "5b3be13b29bd",
@@ -537,8 +497,8 @@
       "t": "RustyFiles 會取代 Finder 嗎？"
     },
     "cmp:finder:qa[2][1]": {
-      "h": "9df822b3f80e",
-      "t": "**不完全是。**RustyFiles 會在 Finder 旁以自己的視窗開啟，而且目前只有 Windows 版提供桌面環境。"
+      "h": "a6e34445a1db",
+      "t": "不會完全取代。RustyFiles 在自己的視窗並排 Finder 開啟，它的桌面版本目前只有 Windows 有。"
     },
     "cmp:finder:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -549,8 +509,8 @@
       "t": "我的標籤和資料夾會維持一樣嗎？"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "3a4c78611b9a",
-      "t": "**可以。**Finder 和 RustyFiles 顯示相同的檔案和標籤，不需要匯入或移動任何內容。muCommander 的程式碼顯示它可以複製現有的 Mac 顏色標籤，但你仍需在 Finder 中設定標籤。"
+      "h": "a982898d2404",
+      "t": "會。Finder 與 RustyFiles 顯示相同檔案與相同標籤，沒有任何東西被匯入或移動。muCommander 程式碼顯示它能複製既有的 Mac 色彩標籤。你在 Finder 設定它們。"
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",
@@ -561,8 +521,8 @@
       "t": "我能在解壓縮前看 ZIP 裡面嗎？"
     },
     "cmp:finder:qa[4][1]": {
-      "h": "68653ea66404",
-      "t": "**可以，RustyFiles 和 muCommander 都支援。**按兩下 ZIP 檔，就能像瀏覽資料夾一樣查看內容。"
+      "h": "74c5fc60a4c9",
+      "t": "可以，在 RustyFiles 和 muCommander。雙擊 ZIP，像資料夾一樣瀏覽。"
     },
     "cmp:finder:qa[4][2]": {
       "h": "c91df2b7c053",
@@ -573,8 +533,8 @@
       "t": "我能從 RustyFiles 使用 AirDrop 嗎？"
     },
     "cmp:finder:qa[5][1]": {
-      "h": "afd51bda621a",
-      "t": "**Apps & Mods 中的版本不支援，**因為附近分享功能已關閉。在開發者提供的 Mac 下載版中，對檔案按右鍵後，「Send with Ferry」底下會顯示 AirDrop。我們沒有用它傳送檔案。"
+      "h": "a4d5557191dd",
+      "t": "不能從關閉附近分享的「應用程式與模組」副本。在開發者自己的 Mac 下載版，右鍵點檔案時 AirDrop 會出現在「Send with Ferry」底下。我們沒有實際用它傳檔案。"
     },
     "cmp:finder:qa[5][2]": {
       "h": "6e36aea99143",
@@ -585,8 +545,8 @@
       "t": "RustyFiles 能在舊 Mac 上運作嗎？"
     },
     "cmp:finder:qa[6][1]": {
-      "h": "8039b1feca0c",
-      "t": "**不行，需要 macOS 26 或更新版本。**"
+      "h": "51ce5bae9bc4",
+      "t": "它需要 macOS 26 或以上。"
     },
     "cmp:finder:qa[6][2]": {
       "h": "c91df2b7c053",
@@ -639,14 +599,6 @@
     "gr:alternatives/finder:muCommander:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
-    },
-    "cmp:finder:fb[1].love": {
-      "h": "e26e9db5a299",
-      "t": "**快速顯示照片縮圖。**一位 Windows 使用者表示，瀏覽大型照片資料夾時，縮圖幾乎立即顯示。"
-    },
-    "cmp:finder:fb[1].miss": {
-      "h": "0c0724995826",
-      "t": "**拖放功能偶爾不穩。**一位 Windows 11 使用者表示，從檔案或資料夾開始拖曳時，偶爾會失敗。"
     }
   }
 }

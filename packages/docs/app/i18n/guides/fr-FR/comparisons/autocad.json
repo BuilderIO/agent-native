@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Si vous passez d’AutoCAD, **pouvez-vous renvoyer un dessin modifié** en conservant ses cotes, ses unités et ses mises en page ?"
+      "h": "fbd53ea78d5d",
+      "t": "Un client vous envoie un dessin et vous demande de déplacer un mur. Le véritable test pour une application de dessin gratuite, c’est de **renvoyer le dessin avec tout le reste intact**."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -429,8 +429,8 @@
       "t": "Les fichiers de l’essai QCAD s’ouvrent-ils dans Community ?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "ede60b2cbebe",
-      "t": "**La version d’essai inclut l’importateur DWG de Professional.** QCAD Community ne l’inclut pas. Community a ouvert certains fichiers DXF 2018, mais ne pouvait enregistrer qu’au format DXF 2000 (R15). Gardez l’original si vous avez besoin d’un format plus récent."
+      "h": "b973a35cd444",
+      "t": "**Non.** L’essai comprend l’importateur DWG de Professional. Community a ouvert certains fichiers DXF 2018, mais ne pouvait enregistrer qu’au format DXF 2000 (R15). Gardez l’original si vous avez besoin d’un format plus récent."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "Puis-je renvoyer le dessin à quelqu’un qui utilise AutoCAD ?"
     },
     "alt:autocad:compat.body": {
-      "h": "0a61915b7c73",
-      "t": "**Gardez le DWG original.** Si votre client accepte le DXF, envoyez une copie avec une seule modification. Demandez-lui de l’ouvrir dans AutoCAD, de changer de présentation et de vérifier les dessins liés.\n\nL’application CADCraft disponible ici nécessite le format DXF. Ses créateurs précisent que l’application de bureau distincte peut perdre des objets lors de l’enregistrement en DWG. Un utilisateur a signalé qu’un DWG enregistré par CADCraft s’ouvrait dans AutoCAD, mais qu’il ne pouvait changer de présentation qu’une seule fois."
+      "h": "a12492aa45c0",
+      "t": "**Gardez le DWG original.** Si DXF est acceptable, envoyez une copie avec une modification et demandez au destinataire de l’ouvrir dans AutoCAD, d’essayer de changer votre modification, de changer de présentation et de vérifier les dessins liés. La version Agent-Native de CADCraft a besoin de DXF, et ses créateurs avertissent que l’application de bureau séparée peut perdre des objets lors de l’enregistrement DWG. Un utilisateur a signalé qu’un DWG enregistré par CADCraft s’ouvrait dans AutoCAD mais ne lui permettait de changer de présentation qu’une seule fois."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",

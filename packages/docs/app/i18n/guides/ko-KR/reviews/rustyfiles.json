@@ -37,8 +37,8 @@
       "t": "기능"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "6c3931900d1e",
-      "t": "**ZIP에서 파일을 찾을 때 RustyFiles를 사용하면 한 단계를 줄일 수 있습니다.** Finder에서 ZIP을 열면 압축 파일 전체를 풉니다. RustyFiles에서는 먼저 내용을 둘러볼 수 있습니다.\n\n기존 스마트 폴더도 열 수 있습니다. Mac 버전은 아직 베타이며, RustyFiles로 만든 ZIP에 연결된 파일이 빠질 수 있으니 원본을 삭제하기 전에 제대로 들어갔는지 확인하세요."
+      "h": "9f4fd96a2d03",
+      "t": "**ZIP 파일에서 원하는 파일을 찾을 때 RustyFiles를 사용하면 한 단계를 줄일 수 있습니다.** Finder에서는 ZIP 파일을 열면 압축 파일 전체가 풀립니다. RustyFiles에서는 먼저 파일을 둘러볼 수 있습니다.\n\n공개된 코드에서는 기존 Smart Folders도 열 수 있음을 확인할 수 있습니다. Mac 버전은 아직 베타이며, RustyFiles에서 만든 ZIP 파일에는 연결된 파일이 빠질 수 있으니 원본을 삭제하기 전에 결과물을 확인하세요."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -49,8 +49,8 @@
       "t": "RustyFiles는 Mac에서 두 폴더를 나란히 보여 주고 ZIP 파일을 풀기 전에 살펴볼 수 있게 해 줍니다. 다만 RustyFiles로 만든 ZIP에는 연결된 파일이 빠질 수 있습니다."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "a4bc04be2513",
-      "t": "**RustyFiles가 대량 사진 촬영본을 정리하고 ZIP 파일 안을 들여다보는 일을 Finder 창 여러 개를 오가는 것보다 쉽게 만들어 줄까요?**"
+      "h": "3959266e1752",
+      "t": "RustyFiles는 두 개의 창을 나란히 보여 주는 무료 파일 관리자입니다. **Finder 창을 여러 개 띄워 두는 것보다 대량의 사진을 정리하고 ZIP 파일 내용을 살펴보는 일을 더 쉽게 해 줄까요?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -73,8 +73,8 @@
       "t": "**옮길 것도, 결제할 것도 없습니다.** Finder와 같은 폴더와 색상 태그를 보여 주므로 언제든 Finder로 돌아갈 수 있습니다. 무료이며 계정도 필요하지 않습니다."
     },
     "rev:rustyfiles:v.bad[0]": {
-      "h": "d319d2557b77",
-      "t": "**RustyFiles에서 만든 ZIP에 연결된 파일이 경고 없이 빠졌습니다.** 이런 링크는 다른 파일이나 폴더를 가리킵니다. 링크가 없으면 앱이나 코드 프로젝트가 작동하지 않을 수 있습니다.\n\n파일이 누락되거나 작업이 중간에 멈추는 다른 경우도 공개된 보고서에 나와 있습니다. 대량 복사 후에는 원본을 삭제하기 전에 대상 위치의 파일을 확인하세요."
+      "h": "12340fd33273",
+      "t": "**RustyFiles로 만든 ZIP에서 연결된 파일이 빠졌지만, 알림은 없었습니다.** 이런 링크는 다른 파일이나 폴더를 가리킵니다. 링크가 없으면 앱이나 코드 프로젝트가 제대로 작동하지 않을 수 있습니다.\n\n열려 있는 버그 보고서에는 파일이 누락되거나 작업이 중간에 멈추는 다른 사례도 나와 있습니다. 대량 복사 후에는 원본을 삭제하기 전에 대상 위치의 파일을 확인하세요."
     },
     "rev:rustyfiles:v.bad[1]": {
       "h": "bdc47343946f",
@@ -213,8 +213,8 @@
       "t": "준비할 항목"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "d4d2cdc55023",
-      "t": "**원본을 삭제하기 전에 제대로 들어갔는지 확인하세요.**"
+      "h": "97d09cffd62c",
+      "t": "원본을 삭제하기 전에 파일이 제대로 도착했는지 확인하세요."
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -285,8 +285,8 @@
       "t": "압축을 풀지 않고 ZIP 내부 보기"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
-      "h": "f5c5e6115a1b",
-      "t": "**네, 큰 다운로드 파일을 풀기 전에 확인할 수 있습니다.** ZIP을 두 번 클릭해 폴더처럼 내용을 살펴보세요. 파일 하나만 따로 복사할 수도 있습니다."
+      "h": "a2f922dd5e03",
+      "t": "**압축을 풀기 전에 큰 다운로드 파일을 확인할 수 있습니다.** ZIP을 두 번 클릭하면 폴더처럼 안을 둘러볼 수 있습니다. RustyFiles의 공개 코드에 따르면 파일 하나만 꺼낼 수도 있습니다."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
       "h": "cdccebc9f35a",
@@ -333,16 +333,16 @@
       "t": "**큰 폴더 하나를 빠르게 찾는 데 유용합니다.** RustyFiles는 폴더 안의 내용을 사각형 블록으로 보여 주며, 가장 큰 블록이 공간을 가장 많이 차지합니다."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**합계가 정확하다고 바로 믿지 마세요.** 열 수 없는 폴더는 합계에서 빠지므로, 삭제할 항목을 정하기 전에 건너뛴 폴더 수를 확인하세요."
+      "h": "769d7ed127a6",
+      "t": "**표시된 총량을 바로 믿지는 마세요.** RustyFiles의 공개 코드에 따르면 열 수 없는 폴더는 건너뛰므로, 무엇을 삭제할지 결정하기 전에 건너뛴 폴더 수를 확인하세요."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
       "t": "RustyFiles는 안전한가요?"
     },
     "rev:rustyfiles:qa[0][1]": {
-      "h": "2bcc14b6de4e",
-      "t": "**소스가 공개되어 있고 계정도 필요하지 않습니다.** Mac 버전은 베타이므로 백업을 보관하세요.\n\nApps & Mods, rustyfiles.com, GitHub 페이지 또는 GitHub 페이지에 안내된 다른 출처에서만 다운로드하세요. 개발자는 rustyfiles.org에서 숨겨진 암호화폐 채굴기가 포함된 파일을 배포한다고 경고합니다."
+      "h": "c9e1a2a9a898",
+      "t": "소스 코드가 공개되어 있고 계정도 필요하지 않습니다. Mac 버전은 베타이므로 백업을 보관하세요.\n\nApps & Mods, rustyfiles.com, GitHub 페이지 또는 GitHub 페이지에 나열된 다른 출처에서만 다운로드하세요. 제작자는 rustyfiles.org에서 숨겨진 암호화폐 채굴기가 포함된 복사본을 배포한다고 경고합니다."
     },
     "rev:rustyfiles:qa[0][2]": {
       "h": "5b3be13b29bd",
@@ -353,8 +353,8 @@
       "t": "어떻게 설치하나요?"
     },
     "rev:rustyfiles:qa[1][1]": {
-      "h": "163fe2cc4838",
-      "t": "**Apps & Mods(이전 버전에서는 Store)에서 받거나, 다른 Mac 앱처럼 Applications로 드래그하세요.** RustyFiles에 따르면 Mac용 다운로드는 업데이트를 확인합니다.\n\nAgent-Native 버전에서는 업데이트 확인 기능이 꺼져 있습니다."
+      "h": "c6900942ba0d",
+      "t": "Apps & Mods(이전 버전에서는 Store)에서 받거나, 다운로드한 파일을 열고 다른 Mac 앱처럼 Applications로 드래그하세요. RustyFiles 안내에 따르면 Mac용 다운로드는 업데이트를 확인합니다.\n\nAgent-Native 버전에서는 업데이트 확인이 꺼져 있습니다."
     },
     "rev:rustyfiles:qa[1][2]": {
       "h": "75f061af1310",
@@ -365,8 +365,8 @@
       "t": "Finder를 계속 사용할 수 있나요?"
     },
     "rev:rustyfiles:qa[2][1]": {
-      "h": "c87f1d329102",
-      "t": "**네. 두 앱 모두 같은 폴더와 색상 태그를 표시합니다.** 따로 가져올 필요가 없습니다."
+      "h": "cf65a42e02e6",
+      "t": "네. 두 앱 모두 같은 폴더와 색상 태그를 표시합니다. 아무것도 가져올 필요가 없습니다."
     },
     "rev:rustyfiles:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -377,8 +377,8 @@
       "t": "구형 Mac에서도 RustyFiles를 사용할 수 있나요?"
     },
     "rev:rustyfiles:qa[3][1]": {
-      "h": "9958f2386578",
-      "t": "**macOS 26 이상이 필요합니다.** Agent-Native는 Apple silicon이 탑재된 Mac에서 RustyFiles를 제공합니다."
+      "h": "3daf3069543c",
+      "t": "macOS 26 이상이 필요합니다. Agent-Native는 Apple silicon이 탑재된 Mac에서 RustyFiles를 제공합니다."
     },
     "rev:rustyfiles:qa[3][2]": {
       "h": "5ea563a13662",
@@ -389,8 +389,8 @@
       "t": "Windows에서도 작동하나요?"
     },
     "rev:rustyfiles:qa[4][1]": {
-      "h": "9bbab9aaec63",
-      "t": "**네, Windows 버전도 있습니다.** 이 페이지에서는 Mac 버전을 다룹니다."
+      "h": "c6e325e4932c",
+      "t": "네. Windows 버전도 있습니다. 이 페이지에서는 Mac 버전을 다룹니다."
     },
     "rev:rustyfiles:qa[4][2]": {
       "h": "c91df2b7c053",
@@ -531,46 +531,6 @@
     "gr:reviews/rustyfiles:RustyFiles:Development.st": {
       "h": "18fdd549b2ed",
       "t": "신규"
-    },
-    "rev:rustyfiles:note:search-files": {
-      "h": "3ca69d7ce25d",
-      "t": "Finder는 파일 이름과 파일 안의 단어로 파일을 찾습니다. RustyFiles는 파일 안의 단어가 아니라 파일 이름을 검색합니다."
-    },
-    "rev:rustyfiles:note:make-and-open-zip-files": {
-      "h": "bf3c3d204584",
-      "t": "Finder: ZIP 파일을 만들고 열 수 있습니다. RustyFiles: ZIP 파일을 만들 때 연결된 파일은 포함하지 않습니다."
-    },
-    "rev:rustyfiles:note:color-tags": {
-      "h": "5531c1b3c674",
-      "t": "RustyFiles: 같은 단축키를 사용합니다."
-    },
-    "rev:rustyfiles:note:rename-many-files-at-once": {
-      "h": "097ea37cf835",
-      "t": "RustyFiles: 충돌이 있으면 알려 줍니다."
-    },
-    "rev:rustyfiles:note:airdrop": {
-      "h": "c628820c8ab4",
-      "t": "RustyFiles: Agent-Native 버전에서는 근거리 공유가 꺼져 있습니다. 제작사 웹사이트에서 받은 Mac 버전에는 AirDrop이 있습니다."
-    },
-    "rev:rustyfiles:note:smart-folders": {
-      "h": "adf41c6cab11",
-      "t": "RustyFiles: Finder에서 만든 스마트 폴더를 엽니다."
-    },
-    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
-      "h": "b2dbe0bc5eb5",
-      "t": "RustyFiles: Windows 버전에서만 가능합니다."
-    },
-    "rev:rustyfiles:note:see-whats-filling-your-disk": {
-      "h": "a17e4acbdd13",
-      "t": "Finder: Calculate all sizes를 켜면 폴더 크기를 표시하고 크기순으로 정렬할 수 있습니다. RustyFiles는 모든 파일과 폴더가 차지하는 공간을 합산합니다."
-    },
-    "rev:rustyfiles:note:compare-two-folders": {
-      "h": "120dc34b52b3",
-      "t": "RustyFiles에서는 Compare folders 모드가 필요합니다."
-    },
-    "rev:rustyfiles:note:copy-move-delete": {
-      "h": "cb2234eda360",
-      "t": "두 앱 모두 파일을 복사하고, 이동하고, 이름을 바꾸고, 삭제할 수 있으며 삭제한 파일은 휴지통으로 이동합니다. RustyFiles에서는 두 패널 사이에서 작업합니다."
     }
   }
 }

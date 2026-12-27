@@ -37,7 +37,9 @@ export function guideTitle(
   fallback: string,
 ) {
   return locale === "en-US"
-    ? "Best free " + guide.name + " alternatives in 2027"
+    ? "Best free " +
+        guide.name.replace(/^(Adobe|Microsoft) /, "") +
+        " alternatives in 2027" // i18n-ignore: English editorial edition only.
     : fallback;
 }
 

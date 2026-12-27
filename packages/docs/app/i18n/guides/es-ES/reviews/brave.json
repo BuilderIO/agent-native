@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:brave:tradeoff": {
-      "h": "845b342f8901",
-      "t": "**La mayor diferencia está en lo que ocurre antes de instalar un bloqueador de anuncios.** Chrome solo filtra los anuncios más intrusivos, mientras que Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros."
+      "h": "96f89f9758e1",
+      "t": "**La mayor diferencia está en lo que ocurre antes de instalar un bloqueador de anuncios.** Chrome filtra los anuncios más intrusivos. Brave afirma que Shields bloquea de forma predeterminada los anuncios y rastreadores de terceros. Las pestañas y contraseñas se sincronizan mediante Brave en cada dispositivo, no a través de tu cuenta de Google, así que instala Brave también en el móvil si quieres compartirlas."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -57,8 +57,8 @@
       "t": "Brave es ideal para quienes usan Chrome y quieren bloquear anuncios de serie y acceder a Chrome Web Store. Quédate con Chrome si dependes de Google para sincronizar tus dispositivos."
     },
     "rev:brave:v.intro": {
-      "h": "3181c3a434ba",
-      "t": "Antes de convertirlo en tu navegador predeterminado, **¿puedes retomar en el móvil donde lo dejaste en el ordenador?**"
+      "h": "9a171ff0ff3b",
+      "t": "Brave se parece mucho a Chrome y ya tiene activado el bloqueo de anuncios. Antes de convertirlo en tu navegador predeterminado, **¿puedes retomar en el móvil lo que estabas haciendo en el ordenador**?"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -69,8 +69,8 @@
       "t": "**También puedes usar uBlock Origin completo.** Chrome ya no lo ejecuta, mientras que Brave conserva su propia copia en los ajustes de extensiones para ofrecer un control más preciso, además de Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "c805999c46a0",
-      "t": "**Puedes importar tus marcadores.** Brave afirma que los importa desde Chrome. Mantén los dos navegadores mientras compruebas los sitios que necesitas."
+      "h": "cb266c26f7c8",
+      "t": "**Puedes importar tus marcadores.** La documentación de Brave explica cómo importarlos desde Chrome. Mantén los dos navegadores mientras compruebas los sitios que usas habitualmente."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -153,8 +153,8 @@
       "t": "Tu cuenta de Google no trasladará tus contraseñas ni tus pestañas a Brave, así que tenlo en cuenta antes de cambiarte."
     },
     "rev:brave:compat.table.caption": {
-      "h": "7490d038f7ea",
-      "t": "No probamos a trasladar un perfil de Chrome."
+      "h": "fc2e13ed3652",
+      "t": "Basado en la documentación de Brave y Google Chrome; no probamos a trasladar un perfil de Chrome."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Importación documentada"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "9dd9086ef9c6",
-      "t": "**Brave afirma que importa los marcadores de Chrome.** No probamos a importarlos."
+      "h": "5c693c8c0f11",
+      "t": "La documentación de Brave indica que importa los marcadores de Chrome; no probamos la importación."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -185,8 +185,8 @@
       "t": "Exportar desde Chrome"
     },
     "rev:brave:compat.table.row[2].c[1]": {
-      "h": "a38a0a81d4cf",
-      "t": "Google explica cómo exportar las contraseñas de Chrome. **Cualquiera que abra el archivo puede leerlas, así que elimínalo cuando hayas terminado.**"
+      "h": "4794c96a9eac",
+      "t": "La guía de Google explica cómo exportar contraseñas desde Chrome. Cualquiera que abra el archivo puede leerlas, así que elimínalo cuando termines."
     },
     "rev:brave:compat.table.row[3].c[0]": {
       "h": "74e8477e28e0",
@@ -201,12 +201,12 @@
       "t": "¿Puedo traerlo todo de Chrome?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**Puedes trasladar tus marcadores y extensiones.** Brave afirma que importa los marcadores de Chrome y permite instalar extensiones desde Chrome Web Store."
+      "h": "704f0429bf6a",
+      "t": "No todo. La documentación de Brave explica cómo importar marcadores e instalar extensiones desde Chrome Web Store."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
-      "h": "749371180074",
-      "t": "**Tu cuenta de Google no mantendrá sincronizados los dos navegadores.** Para compartir pestañas y contraseñas con tu teléfono, instala Brave allí y vincula tus dispositivos con un código de sincronización privado."
+      "h": "fc07e3b73c56",
+      "t": "**Tu cuenta de Google no mantendrá sincronizados los dos navegadores**. Para compartir pestañas y contraseñas con tu teléfono, instala Brave allí y vincula tus dispositivos con un código de sincronización privado."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
@@ -261,8 +261,8 @@
       "t": "¿Tengo que usar las funciones de criptomonedas?"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
-      "h": "30605395428d",
-      "t": "**Brave afirma que su cartera y su programa de recompensas permanecen desactivados hasta que los actives.**"
+      "h": "f4b6861fbb1d",
+      "t": "No. Brave afirma que su monedero y su programa de recompensas permanecen desactivados hasta que los actives."
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
       "h": "cb34d10fc239",
@@ -317,8 +317,8 @@
       "t": "¿Brave se sincroniza a través de Google?"
     },
     "rev:brave:qa[0][1]": {
-      "h": "208e8aed4921",
-      "t": "**No, Brave sincroniza a su manera.** Vincula los dispositivos con un código privado para sincronizar marcadores, contraseñas y pestañas abiertas, en lugar de usar una cuenta de Google."
+      "h": "cfd7c3f61cde",
+      "t": "No. Brave usa su propia sincronización para los marcadores, las contraseñas y las pestañas abiertas. Vincula los dispositivos con un código privado en lugar de una cuenta de Google."
     },
     "rev:brave:qa[0][2]": {
       "h": "be1c23558fab",
@@ -329,8 +329,8 @@
       "t": "¿Cómo puedo mover las contraseñas guardadas en Chrome?"
     },
     "rev:brave:qa[1][1]": {
-      "h": "576b0570ad37",
-      "t": "**Expórtalas desde Chrome, impórtalas en Brave y luego elimina el archivo.** Cualquiera que abra un archivo de contraseñas en texto sin formato puede leer todas las contraseñas que contiene."
+      "h": "06bf2ae5f64a",
+      "t": "Exporte las contraseñas guardadas desde el Gestor de contraseñas de Chrome como un archivo de texto sin formato, impórtelas en Brave y elimine el archivo enseguida, ya que cualquiera que lo abra podrá leer todas las contraseñas."
     },
     "rev:brave:qa[1][2]": {
       "h": "a732a82b4c33",
@@ -341,8 +341,8 @@
       "t": "¿Qué anuncios bloquea Brave?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "0a1caf5a5191",
-      "t": "**Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros.** No desaparecen todos los anuncios: un usuario dejó Brave por los anuncios de su página de inicio."
+      "h": "ef7c4b4570e8",
+      "t": "Brave afirma que Shields bloquea por defecto los anuncios y rastreadores de terceros. No desaparecen todos los anuncios: un usuario dejó Brave por los anuncios de su página de inicio."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -353,8 +353,8 @@
       "t": "¿Funcionarán mis extensiones de Chrome?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "e19eb8d22830",
-      "t": "**Brave afirma que puedes instalar extensiones desde Chrome Web Store.** No probamos extensiones concretas. Comprueba las que usas para trabajar, especialmente tu gestor de contraseñas."
+      "h": "04c2f6bb8118",
+      "t": "**Según Brave, puede instalarlas desde Chrome Web Store.** No probamos extensiones concretas. Compruebe las que usa para trabajar, sobre todo su gestor de contraseñas."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
@@ -365,8 +365,8 @@
       "t": "¿Funciona Netflix?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**Brave te pide que instales Widevine para ver vídeos protegidos.** No probamos la reproducción con una cuenta de Netflix."
+      "h": "f13d4ea3627c",
+      "t": "Brave le pide instalar Widevine, el complemento que necesitan los vídeos protegidos. No probamos la reproducción con una cuenta de Netflix."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -377,8 +377,8 @@
       "t": "**Lo poco que tienen que pensar en ello.**"
     },
     "rev:brave:rep:fb[0].miss": {
-      "h": "dae81dbae291",
-      "t": "**Menos anuncios e interrupciones.** Una persona se fue por los anuncios de la pantalla de inicio. Otra se pasó a Firefox cuando empezó a ir lento."
+      "h": "b948cf04d165",
+      "t": "**Menos anuncios e interrupciones.** Una persona se fue por los anuncios de la pantalla de bienvenida. Otra se encontró con más comprobaciones para demostrar que era humana."
     },
     "rev:brave:rep:fb[0].q[0].text": {
       "h": "897ae0565cdf",
@@ -436,29 +436,9 @@
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "rev:brave:note:translate": {
-      "h": "dba28ca62172",
-      "t": "Chrome y Brave traducen páginas enteras sin necesidad de extensiones."
-    },
-    "rev:brave:note:profiles": {
-      "h": "ee3d1aa1ffdb",
-      "t": "Chrome permite que cada perfil tenga sus propios marcadores, contraseñas y extensiones. Brave ofrece lo mismo."
-    },
-    "rev:brave:note:tab-groups": {
-      "h": "f6a48833acc5",
-      "t": "Chrome y Brave los llaman grupos de pestañas."
-    },
-    "rev:brave:note:reading-list": {
-      "h": "24dd67cf4e2a",
-      "t": "Chrome y Brave tienen una lista de lectura independiente para guardar páginas y leerlas más tarde."
-    },
-    "rev:brave:note:private-windows": {
-      "h": "48a667389124",
-      "t": "Brave: con una ventana de Tor opcional."
-    },
     "rev:brave:note:chrome-web-store-extensions": {
-      "h": "5a26d8657cfa",
-      "t": "Brave afirma que puedes instalar extensiones desde Chrome Web Store."
+      "h": "544ec56dffdd",
+      "t": "Brave permite instalar extensiones desde Chrome Web Store."
     },
     "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
       "h": "d36aeeda95f6",

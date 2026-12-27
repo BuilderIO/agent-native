@@ -18,12 +18,6 @@ export const excel: OriginalGuide = {
       width: 1600,
       height: 1000,
     },
-    {
-      src: "/store-preview/guides/gridcraft/formula-excel.webp",
-      alt: "XLOOKUP finds the $95 price of a monitor arm in Excel.",
-      width: 2000,
-      height: 780,
-    },
   ],
   plans:
     "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. **Excel on the web is free.** Checked December 2026.",

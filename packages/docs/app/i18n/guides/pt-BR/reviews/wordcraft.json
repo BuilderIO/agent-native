@@ -1,16 +1,16 @@
 {
   "units": {
     "rev:wordcraft:title": {
-      "h": "0a273f063806",
-      "t": "Análise do WordCraft em 2027: Uma alternativa gratuita ao Microsoft Word"
+      "h": "4bd2644d5c16",
+      "t": "Análise do WordCraft: ele pode substituir o Microsoft Word ou o Google Docs?"
     },
     "rev:wordcraft:edition": {
       "h": "cdb6cd4004c6",
       "t": "Análise feita em dezembro de 2026 · WordCraft 0.21.0 em um Mac · Com relatórios, contratos e arquivos do Word publicados"
     },
     "rev:wordcraft:choice": {
-      "h": "545a2927c11a",
-      "t": "Uma alternativa gratuita ao Microsoft Word"
+      "h": "9e0aa1e40c87",
+      "t": "Um processador de texto gratuito com guias conhecidas do Word"
     },
     "rev:wordcraft:reason": {
       "h": "a74ffdd2399b",
@@ -21,8 +21,8 @@
       "t": "O WordCraft parece com o Microsoft Word?"
     },
     "rev:wordcraft:body": {
-      "h": "213443fa3344",
-      "t": "**A lista de títulos e os comentários nas margens vão parecer familiares para quem já usa o Word.** Se você vem do Google Docs, espere encontrar mais botões e um arquivo separado para cada rascunho."
+      "h": "f920311e3934",
+      "t": "Quem usa o Word vai reconhecer os comentários nas margens e a lista de títulos. **Se você vem do Google Docs, espere encontrar mais botões e um arquivo separado para cada versão do documento.**"
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:wordcraft:tradeoff": {
-      "h": "4f11585b45b0",
-      "t": "**O app de desktop do WordCraft permite revisar alterações offline.** Segundo o WordCraft, você também precisa desse app para comparar rascunhos quando alguém se esquece de controlar as alterações.\n\nContinue usando o Word para automações. O WordCraft diz que preserva as macros do Word, mas só executa as próprias."
+      "h": "9c4e892ffc76",
+      "t": "**Você pode revisar alterações offline e comparar rascunhos no aplicativo para desktop**, segundo o WordCraft.\n\nSe você automatiza tarefas no Word, mantenha uma cópia nele. O WordCraft diz que preserva as macros do Word, mas executa apenas as próprias macros."
     },
     "rev:wordcraft:takeaway": {
       "h": "578587c8710f",
@@ -53,20 +53,20 @@
       "t": "O WordCraft é um processador de texto gratuito com guias, estilos e ferramentas de revisão do Word, para documentos que você escreve e edita por conta própria. Ele não executa macros do Word nem permite editar documentos ao vivo com colegas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "dcb555325b3b",
-      "t": "Se um relatório tiver tabelas e imagens, **a numeração das páginas ainda vai bater** quando um colega abri-lo no Word?"
+      "h": "118133187155",
+      "t": "**O WordCraft é um editor de texto gratuito para quem escreve cartas e relatórios por conta própria.** As ferramentas são familiares para quem vem do Word, mas você precisará conferir a formatação antes de compartilhar o documento final."
     },
     "rev:wordcraft:v.good[0]": {
-      "h": "ce9bb7a76d4a",
-      "t": "**As ferramentas do Word estão onde você espera encontrá-las.** Procure as notas de rodapé em Referências, as alterações controladas em Revisão e as equações em Inserir."
+      "h": "793ff3470a98",
+      "t": "**Seus hábitos no Word continuam funcionando.** As notas de rodapé ficam em References, as alterações controladas ficam em Review e as equações ficam em Insert, como você esperaria. Quem usa o Google Docs tem mais a aprender, porque há muito mais botões."
     },
     "rev:wordcraft:v.good[1]": {
-      "h": "b829b6368ac6",
-      "t": "**Veja quem alterou cada trecho.** Cada revisor recebe uma cor, e você pode aceitar ou rejeitar as alterações uma por uma."
+      "h": "70439b4fb0f0",
+      "t": "**A maioria dos documentos manteve o mesmo número de páginas** quando comparamos PDFs gerados pela ferramenta de linha de comando do WordCraft com os PDFs dos autores feitos no Word. Ainda assim, uma tabela pode mudar de página."
     },
     "rev:wordcraft:v.good[2]": {
-      "h": "3db52bb62ca8",
-      "t": "**Organize uma tese por capítulo.** O WordCraft cria um sumário a partir dos títulos e informa que aceita citações do Zotero."
+      "h": "9c79731218cb",
+      "t": "**Você pode organizar uma tese por capítulo.** O WordCraft cria um índice a partir dos títulos. A documentação lista citações APA e MLA e suporte ao Zotero. Experimente com um capítulo antes de migrar a tese inteira."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "4cd5409c6f55",
@@ -193,20 +193,20 @@
       "t": "O que o WordCraft mantém ao salvar um arquivo do Word?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "2c3448ce03ac",
-      "t": "**Confira as fontes depois de mudar um tema.** O WordCraft substituiu as fontes do tema por fontes fixas, então a tipografia antiga pode permanecer.\n\nEm uma verificação separada, os arquivos salvos pela linha de comando ainda continham o texto, os comentários, as notas de rodapé, as tabelas e as alterações controladas. Não abrimos essas cópias no Word."
+      "h": "24234df83b57",
+      "t": "**Encontramos o texto, os comentários, as notas de rodapé, as tabelas e as alterações controladas nos arquivos salvos pela ferramenta de linha de comando do WordCraft.** Não abrimos esses arquivos no Word.\n\nIsso não garante a mesma formatação.\n\nO WordCraft substituiu as fontes do tema por fontes fixas. Por isso, se você mudar o tema depois, a fonte antiga pode continuar no documento."
     },
     "rev:wordcraft:compat.evidence": {
-      "h": "dcc34b85bee8",
-      "t": "Limites de edição e exportação"
+      "h": "d5e1eb1794d6",
+      "t": "Lista do próprio WordCraft com o que ainda não consegue fazer"
     },
     "rev:wordcraft:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "O que você adiciona"
     },
     "rev:wordcraft:compat.table.takeaway": {
-      "h": "6c804b53a764",
-      "t": "Confira as quebras de página antes de imprimir ou compartilhar um documento."
+      "h": "609ea0244dc0",
+      "t": "Confira as quebras de página antes de imprimir ou compartilhar um arquivo salvo pelo WordCraft."
     },
     "rev:wordcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,32 +221,44 @@
       "t": "9 de 12 ficaram corretos"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "a3b14dd26f85",
-      "t": "Em um dos três documentos que ficaram diferentes, uma tabela perdeu o preenchimento preto. Os títulos brancos voltaram como texto preto em fundo branco."
+      "h": "b660d1d3fde5",
+      "t": "Depois de uma pequena edição na versão web do WordCraft, nove dos 12 documentos do GOV.UK continuaram corretos ao serem abertos no Word. Em um dos que não ficaram corretos, uma tabela perdeu o sombreamento preto, e os títulos brancos ficaram pretos sobre fundo branco."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
       "t": "Por meio de uma cópia baixada do Word"
     },
     "rev:wordcraft:compat.table.row[1].c[1]": {
-      "h": "08034964daf3",
-      "t": "Primeiro, baixe uma cópia do Word. **Os links de compartilhamento e o histórico de versões continuam no original** no Google Docs."
+      "h": "31b216275cd0",
+      "t": "Baixe primeiro uma cópia do Word. Os links de compartilhamento e o histórico de versões continuam no documento original do Google Docs."
     },
     "rev:wordcraft:compat.table.row[2].c[0]": {
       "h": "d2237c849cdb",
       "t": "44 páginas viraram 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "2d7125b265a0",
-      "t": "Um orçamento de 44 páginas das Nações Unidas **passou a ter 53 páginas** em um PDF criado pela linha de comando no Mac. Confira as referências de página em tabelas longas."
+      "h": "43c3ebaaa627",
+      "t": "Um orçamento de 44 páginas das Nações Unidas passou a ter 53 páginas quando a ferramenta de linha de comando do WordCraft para Mac gerou o PDF. Confira as referências aos números das páginas."
+    },
+    "rev:wordcraft:story:word-files.heading": {
+      "h": "a38c24ae6639",
+      "t": "O WordCraft consegue abrir arquivos do Word sem alterar o layout?"
+    },
+    "rev:wordcraft:story:word-files.b[0].t[0]": {
+      "h": "bb279ba821c1",
+      "t": "**Abra a cópia salva no Word antes de enviá-la.** Na nossa verificação do editor web, a maioria dos arquivos voltou a ter a aparência correta no Word, mas apenas uma minoria ficou correta nos dois aplicativos."
+    },
+    "rev:wordcraft:story:word-files.b[1].t[0]": {
+      "h": "f35a2e762da1",
+      "t": "Confira principalmente o sombreamento das tabelas e as quebras de página. Ao criar PDFs com as ferramentas de linha de comando, tabelas longas aumentaram um orçamento de 44 para 53 páginas no WordCraft, enquanto o ONLYOFFICE manteve o documento com 44 páginas."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "t": "O WordCraft consegue lidar com comentários e alterações controladas?"
     },
     "rev:wordcraft:story:reviewing.body": {
-      "h": "06bcb65672f8",
-      "t": "**Os revisores podem se alternar para marcar um rascunho.** Você pode ver as alterações de cada pessoa em uma cor diferente e aceitá-las ou rejeitá-las uma por uma.\n\nEm uma página cheia, um revisor viu os comentários cobrirem o texto e não conseguiu identificar a que trecho pertenciam.\n\nPara trabalhar no mesmo arquivo ao mesmo tempo, use o Word ou o Google Docs. No WordCraft, é preciso usar o app de desktop para comparar alterações que não foram controladas."
+      "h": "dbeb6624c412",
+      "t": "**Sim, para um contrato ou uma redação com alguns revisores.** As alterações de cada pessoa recebem uma cor própria, e você pode aceitar ou rejeitar cada uma.\n\nDocumentos com muitas anotações são mais difíceis de revisar: um revisor relatou que os comentários cobriam o texto, dificultando saber a que trecho cada observação se referia.\n\n**Os revisores precisam trabalhar um de cada vez.** No Word ou no Google Docs, eles podem trabalhar juntos no mesmo arquivo.\n\nO WordCraft permite compartilhar cópias e diz que você precisa do aplicativo para desktop para comparar dois rascunhos caso alguém tenha esquecido de controlar as alterações."
     },
     "rev:wordcraft:story:reviewing.img[0].alt": {
       "h": "b670e409c68a",
@@ -264,25 +276,13 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "Posso confiar nos números das páginas?"
-    },
-    "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Procure uma tabela pelo título se um colega indicar uma página.** Mesmo quando o total de páginas corresponde, uma tabela pode passar para a página seguinte."
-    },
-    "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f09a3c8c7885",
-      "t": "A maioria dos documentos editados aqui parecia correta quando reaberta no Word, mas apenas uma minoria ficou correta nos dois apps. Em uma comparação separada de PDFs feita pela linha de comando, as tabelas longas aumentaram um orçamento de 44 para 53 páginas no WordCraft, enquanto o ONLYOFFICE o manteve com 44."
-    },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
       "t": "O WordCraft consegue organizar imagens e tabelas?"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "9c25e0775fc1",
-      "t": "**Teste uma página com sua tabela mais complexa.** Você pode mesclar células, classificar linhas e repetir títulos, mas usuários relataram dificuldades para manter a largura das colunas e mudar os estilos das tabelas.\n\nUma foto larga pode ficar acima de duas colunas de texto. O WordCraft informa que permite ajustar o texto ao redor de imagens, mas só consegue exibir um gráfico do Word, sem editá-lo.\n\nSe você cria folhetos ou formulários, refaça uma página que usa com frequência antes de trocar."
+      "h": "ebc210e9cf19",
+      "t": "**O WordCraft dá conta de um relatório ou boletim informativo, mas tabelas complexas precisam de uma revisão cuidadosa.** Você pode mesclar células, classificar linhas e repetir o cabeçalho de uma tabela em cada página.\n\nVocê pode colocar uma foto larga acima de duas colunas de texto.\n\nA documentação do WordCraft explica como ajustar o texto ao redor de uma imagem e diz que **você pode visualizar um gráfico do Word, mas não editá-lo**. Usuários relataram dificuldade para mudar estilos de tabela e manter a largura das colunas.\n\nSe a maior parte do seu trabalho envolve folhetos ou formulários, monte uma página completa no WordCraft antes de cancelar qualquer serviço."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -317,8 +317,8 @@
       "t": "O WordCraft dá conta de uma tese ou de um relatório longo?"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "f7e40ac888b4",
-      "t": "**Teste seu capítulo mais longo antes de transferir uma tese.** O WordCraft cria um sumário a partir dos títulos, numera notas de rodapé e legendas e configura equações.\n\nConfira primeiro seu gerenciador de referências. O WordCraft informa que aceita Zotero e citações nos estilos APA, MLA, Chicago e IEEE, mas não é compatível com EndNote nem Mendeley.\n\nInclua suas figuras ao testar um capítulo. Um usuário não conseguiu abrir um livro cheio de ilustrações."
+      "h": "f00ae3cadd70",
+      "t": "**Ele tem as ferramentas, mas não transfira uma tese quase pronta.** O WordCraft cria um sumário com base nos títulos, numera notas de rodapé e legendas e formata equações.\n\nA documentação lista os estilos de citação APA, MLA, Chicago e IEEE.\n\n**Confira primeiro seu gerenciador de referências.** O WordCraft diz que funciona com o Zotero, mas não com o EndNote nem com o Mendeley.\n\nO tamanho do arquivo também importa: um usuário relatou que não conseguiu abrir um livro cheio de figuras por ser grande demais.\n\nTeste seu capítulo mais longo com as figuras no lugar antes de decidir."
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -361,8 +361,8 @@
       "t": "O WordCraft é seguro para documentos importantes?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "447f3b1769a3",
-      "t": "**Mantenha uma cópia separada dos trabalhos importantes.** O WordCraft diz que o app de desktop salva cópias de recuperação, exceto para arquivos protegidos por senha. Não verificamos a recuperação na versão que você instala aqui."
+      "h": "4c373978ef58",
+      "t": "**Mantenha uma cópia separada dos trabalhos importantes.** Segundo a documentação do WordCraft, o aplicativo para desktop salva cópias de recuperação, exceto para arquivos protegidos por senha. A recuperação na versão web instalada pelo Get não foi verificada."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -385,8 +385,8 @@
       "t": "O WordCraft consegue fazer mala direta?"
     },
     "rev:wordcraft:qa[3][1]": {
-      "h": "34722eb694fb",
-      "t": "**Você pode preparar cartas, envelopes e etiquetas.** O WordCraft informa que planilhas, arquivos CSV e listas digitadas podem ser usados como fontes de nomes.\n\nNão é possível importar contatos do Outlook nem enviar as cartas mescladas por e-mail."
+      "h": "89ce5abb47b0",
+      "t": "**Sim, para cartas, envelopes e etiquetas.** A documentação do WordCraft diz que ele usa nomes de uma planilha, de um arquivo CSV ou de uma lista digitada por você. Ele não consegue usar contatos do Outlook nem enviar os resultados por e-mail."
     },
     "rev:wordcraft:qa[3][2]": {
       "h": "cb611cce7906",
@@ -409,8 +409,8 @@
       "t": "A IA pode me ajudar a escrever no WordCraft?"
     },
     "rev:wordcraft:qa[5][1]": {
-      "h": "037eb6751327",
-      "t": "**O WordCraft não tem um assistente de escrita integrado.** Ele informa que é possível conectar um agente externo, enquanto o Google Docs oferece o Gemini em planos elegíveis."
+      "h": "7d079ac0cf4f",
+      "t": "**O WordCraft não tem um assistente de escrita integrado.** A documentação explica como conectar um agente de IA externo. O Google Docs oferece o Gemini nos planos elegíveis."
     },
     "rev:wordcraft:qa[5][2]": {
       "h": "914cb2031548",
@@ -505,16 +505,16 @@
       "t": "No Word, várias pessoas podem digitar no mesmo documento compartilhado. No WordCraft, vocês editam cópias, uma pessoa por vez."
     },
     "rev:wordcraft:note:existing-word-macros": {
-      "h": "94e622b46348",
-      "t": "O WordCraft diz que mantém as macros VBA do Word no arquivo. Você ainda precisa do Word para desktop para executá-las."
+      "h": "83452b0a66c9",
+      "t": "A versão para desktop do Word executa macros VBA. Segundo a documentação do WordCraft, elas são mantidas no arquivo, mas só as macros próprias dele podem ser executadas."
     },
     "rev:wordcraft:note:mail-merge": {
       "h": "f13cbd77259a",
       "t": "O WordCraft pode criar cartas personalizadas. Você vai precisar do Word para enviar as cartas mescladas por e-mail."
     },
     "rev:wordcraft:note:ai-writing-help": {
-      "h": "db9a5f1ec8bd",
-      "t": "O WordCraft informa que é possível conectar um agente externo, mas não oferece um assistente de escrita integrado."
+      "h": "023344700265",
+      "t": "O WordCraft não tem assistente de escrita integrado. A documentação explica como conectar um assistente externo."
     },
     "rev:wordcraft:note:spelling-and-grammar": {
       "h": "09b2961edccc",
@@ -529,12 +529,12 @@
       "t": "O Word pode traduzir um documento. O WordCraft não."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "8ab88f305408",
-      "t": "O WordCraft oferece um app para desktop Linux. Não conseguimos confirmar se a Microsoft oferece uma versão atual do Word para Linux."
+      "h": "2f560599a733",
+      "t": "O WordCraft oferece um aplicativo para desktop Linux."
     },
     "rev:wordcraft:note:citations": {
-      "h": "1994bb62b69f",
-      "t": "O WordCraft informa que oferece os estilos de citação APA, MLA, Chicago e IEEE."
+      "h": "125ea23bcb29",
+      "t": "A documentação do WordCraft lista os estilos de citação APA, MLA, Chicago e IEEE."
     },
     "rev:wordcraft:note:tracked-changes": {
       "h": "c98f5cef2aaa",
@@ -589,12 +589,12 @@
       "t": "As versões para desktop do Word e do WordCraft permitem escrever offline."
     },
     "rev:wordcraft:note:pdf-export": {
-      "h": "1dbeaabe92a4",
-      "t": "Salvar uma cópia do Word funcionou aqui, mas Export to PDF não gerou nenhum arquivo. O app do WordCraft para Mac exportou um documento curto para PDF."
+      "h": "299962c3b867",
+      "t": "No nosso teste, o aplicativo do WordCraft para Mac exportou um documento curto para PDF. Na versão web, a exportação para PDF não fez nada, embora salvar como .docx tenha funcionado."
     },
     "orig:word:plans": {
-      "h": "5a5d338cf0bc",
-      "t": "O Microsoft 365 Personal inclui o Word para desktop e custa $9.99 por mês ou $99.99 por ano para uma pessoa nos EUA. **O Word para a Web é gratuito com uma conta Microsoft.**"
+      "h": "20e10c7368c2",
+      "t": "O Microsoft 365 Personal inclui o Word para desktop e custa $9.99 por mês ou $99.99 por ano para uma pessoa nos EUA. O Word para a web é gratuito com uma conta Microsoft."
     },
     "orig:word:guideLink": {
       "h": "a150695a46d6",
@@ -657,8 +657,8 @@
       "t": "Seus arquivos do Word vão ficar iguais?"
     },
     "orig:word:st:word-file-layout.body": {
-      "h": "48004e70d1fd",
-      "t": "**Confira onde as páginas terminam.** O WordCraft foi o que mais manteve as palavras próximas das posições originais nos PDFs que comparamos com o Word.\n\nO LibreOffice Writer moveu a primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam o papel timbrado, então confira também a primeira página.\n\n**Mantenha o original ao trocar edições.** Em um documento salvo pelo Writer, as notas de rodapé começaram no número 8 em vez de 1.\n\nEm alguns arquivos do ONLYOFFICE, os comentários ocultos perderam os vínculos com a página, e as palavras ficaram juntas nas legendas das imagens."
+      "h": "7b6054fa911a",
+      "t": "**Confira onde as páginas quebram.** Comparamos PDFs criados a partir dos mesmos documentos em cada editor com os originais do Word. O WordCraft manteve as palavras mais próximas das posições originais com maior frequência. Neste caso, o LibreOffice Writer levou a primeira linha para a página anterior em um documento. Alguns PDFs do GenOffice Docs perderam o papel timbrado, então confira a primeira página de uma carta.\n\n**Uma cópia editada pode ficar diferente quando volta para o Word.** Em um documento editado e salvo no LibreOffice Writer, as notas de rodapé começaram em 8, em vez de 1. Nos arquivos salvos pelo ONLYOFFICE, às vezes os comentários ocultos perderam os links para a página, e as palavras ficaram grudadas nas legendas das imagens. Guarde o original se precisar trocar edições com outras pessoas."
     },
     "orig:word:st:word-file-layout.img[0].alt": {
       "h": "e36c846bb8da",
@@ -736,13 +736,29 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "rev:wordcraft:note:word-files": {
-      "h": "99224435edcc",
-      "t": "Ambos podem abrir, editar e salvar arquivos .docx."
+    "hl:wordcraft[0].text": {
+      "h": "3c068a6a74db",
+      "t": "não travou comigo e já tem 90% dos recursos."
     },
-    "rev:wordcraft:note:print": {
-      "h": "ee7f8a78391a",
-      "t": "No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. No Agent-Native Desktop, pressionar Print não fez nada. O Word ofereceu a opção de escolher o intervalo de páginas, mas não imprimimos por ele."
+    "hl:wordcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[1].text": {
+      "h": "3d9ddc5c7ead",
+      "t": "…ao mudar um texto para título, o app simplesmente travou no meu MacBook M4, depois de ficar MUITO lento e sem responder por 3 minutos."
+    },
+    "hl:wordcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:wordcraft[2].text": {
+      "h": "50aedac4521f",
+      "t": "O Wordcraft não detectou o espaçamento após os parágrafos, então não consegui usar \"Remove spacing after paragraph\", embora funcionasse no Word."
+    },
+    "hl:wordcraft[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

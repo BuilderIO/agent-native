@@ -33,7 +33,6 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 
 - Open reviews and comparisons with a teaser. Name the work the reader wants to do and highlight the question or tradeoff that makes the choice interesting. Save the answer and recommendation for the body and verdict. Keep the subtitle from giving away the answer, too. On listings, say what the app or mod does and who it suits. One unusual example or a lone warning isn’t an introduction.
 - Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
-- When a review covers a free alternative to a specific product, name that product in the search title and H1. Use the full name a reader would search for and save individual controls for the body.
 - Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
 - In performance text, say what feels fast or slow and what that means for someone’s work. Keep file sizes, page counts, rounds and machines in the timings or method. Say so when an app was slower, failed or wasn’t timed.
 - Call an app by its name. Mention a version, edition or platform only where it changes what the reader should choose, and record the rest in the method. Never let a result from one edition pass for another’s.

@@ -177,7 +177,7 @@ export function partialReleaseNote(record?: Releases) {
   const { counted, released, unknown } = record;
   const missing =
     released + unknown === counted && unknown > 1 ? "the other " : "";
-  return `At least ${released} of the last ${counted} months had a dated release. We couldn’t find release dates for ${missing}${unknown} ${unknown === 1 ? "month" : "months"}.`;
+  return `At least ${released} of the last ${counted} months had updates. We couldn’t find records for ${missing}${unknown} ${unknown === 1 ? "month" : "months"}.`;
 }
 
 export function releaseMonths(project: ProductDevelopment | undefined) {

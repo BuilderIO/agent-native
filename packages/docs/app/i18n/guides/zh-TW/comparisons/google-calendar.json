@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "a80a46659d0d",
-      "t": "**想再開一個日曆應用程式嗎？您能得到哪些 Google Calendar 尚未提供的功能？** Google Calendar 讓其他人能預約與您會面的時間。Thunderbird 是免費的日曆應用程式，可在電腦上顯示您的 Google 行程；我們開發的 Agent-Native Calendar 也能搭配相同的日曆使用。"
+      "h": "26f3d15255c4",
+      "t": "Google Calendar 已經可以讓別人預約你的時間。Thunderbird 是免費的行事曆應用程式，可以在電腦上顯示你的 Google 活動。\n\n我們製作了 Agent-Native Calendar，也能搭配相同的行事曆使用。**多開一個應用程式有什麼好處？什麼時候用 Google Calendar 就夠了？**"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,16 +189,16 @@
       "t": "我們製作了 Agent-Native Calendar，本文介紹的是它的**新版網頁應用程式，與開源版本分開**。"
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "d7388aa5a584",
-      "t": "**保留你的 Google Calendar。**你所做的變更會與它同步。"
+      "h": "cbdc0218d61c",
+      "t": "**保留你的 Google Calendar。**我們的產品頁面表示，變更會與它同步。"
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**你的家人不必做任何變更。**分享設定在 Google Calendar 中管理，因此共用行事曆仍會保持共用。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**邀請對象可以自行選擇時間。**他們可以從 Agent-Native Calendar 中選擇你開放預約的時段。"
+      "h": "0c2eca2c132c",
+      "t": "**訪客可以選擇時間。**我們的產品頁面表示，訪客可以從你的可預約時段中選擇。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -240,34 +240,6 @@
       "h": "851a3db30e64",
       "t": "Agent-Native Calendar 圖片：畫面搭配我們的 Focus Blocks 模組顯示。"
     },
-    "orig:google-calendar:plans": {
-      "h": "15b4aa275724",
-      "t": "Google Calendar 隨 Google 帳戶免費提供，並包含一個可供預約的頁面，且只會比對一個日曆。Google Workspace Business Starter 也有相同限制，而 Frontline 和 Essentials 方案不提供預約頁面。若要比對多個日曆、傳送提醒和收款，需使用 Business Standard，年繳每人每月 $14，月繳每人每月 $16.80。Google One Premium 和 Google AI Pro 包含前兩項功能，但不包含收款。美國價格，查詢日期為 2026 年 12 月。"
-    },
-    "orig:google-calendar:guideLink": {
-      "h": "d640bd05ac45",
-      "t": "查看免費的 Google Calendar 替代方案"
-    },
-    "orig:google-calendar:slides[0].alt": {
-      "h": "3f11da797e05",
-      "t": "Google 示意如何在 Google Calendar 設定可預約時段"
-    },
-    "orig:google-calendar:slides[1].alt": {
-      "h": "a8932c400b60",
-      "t": "Google 示意如何分享 Google Calendar 預約頁面"
-    },
-    "orig:google-calendar:ch[0].fit": {
-      "h": "d411e8f5b507",
-      "t": "適合需要加密日曆的人"
-    },
-    "orig:google-calendar:ch[1].fit": {
-      "h": "81ab162b772b",
-      "t": "適合需要可收款預約頁面的人"
-    },
-    "orig:google-calendar:ch[2].fit": {
-      "h": "951e121b603f",
-      "t": "適合想整合 Google、Outlook 和 iCloud 日曆的人"
-    },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
       "t": "如果您想找一款免費的桌面日曆來管理 Google 活動，**建議先試試 Thunderbird**。如果您對 Agent-Native Calendar 的模組感興趣，而且 Google 帳戶裡沒有重要資料，也可以試用看看。若客戶會預約您、您會收取預約費用，或您習慣用手機安排行程，建議繼續使用 Google Calendar。"
@@ -289,8 +261,8 @@
       "t": "Google Calendar 手機應用程式可顯示這些日曆，也能在其中新增活動。在電腦上，您只能透過連結新增日曆，而且日曆必須是公開的。Agent-Native Calendar 可透過可分享的連結新增其他日曆，包括 iCloud 和 Outlook 連結。Thunderbird 可新增使用 CalDAV（常見的日曆標準）的日曆，以及透過連結分享的日曆。"
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "95560c98fed7",
-      "t": "Agent-Native Calendar 可以與 Google Calendar 同步變更。Thunderbird 不需安裝附加元件，就能顯示和修改你的 Google 行程。行程仍會保留在 Google Calendar 中。"
+      "h": "8ead3f91a5c6",
+      "t": "我們的應用程式列表指出，Agent-Native Calendar 可以與 Google Calendar 同步變更。Thunderbird 不必安裝外掛程式，就能顯示及修改您的 Google 活動。活動仍會保留在 Google Calendar 中。"
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +281,8 @@
       "t": "Google Calendar 可讓您將工作事項和活動放在一起管理。Thunderbird 在日曆旁提供工作事項清單。工作事項可存放在支援此功能的日曆中。我們在 Agent-Native Calendar 中沒有找到工作事項清單。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "免費的個人 Google 帳戶可以建立一個預約頁面，但 Workspace Frontline 和 Essentials 不包含這項功能。邀請對象可以從 Agent-Native Calendar 中選擇你開放預約的時段。Thunderbird 桌面版日曆沒有預約頁面。其開發者另有獨立的 Appointment 服務，可建立預約頁面，但需要登入 Thunderbird 帳戶。"
+      "h": "645507984144",
+      "t": "免費的個人 Google 帳戶可使用一個預約頁面，但 Workspace Frontline 和 Essentials 不包含預約頁面。我們的應用程式列表指出，Agent-Native Calendar 可讓訪客從您開放預約的時段中選擇。Thunderbird 桌面日曆沒有預約頁面。其開發者另行提供的 Appointment 服務可建立預約頁面，並要求您使用 Thunderbird 帳戶登入。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +353,8 @@
       "t": "我的 Google Calendar 活動會轉移過去嗎？"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "20fc6d6a2370",
-      "t": "你可以保留 Google Calendar。Agent-Native Calendar 會與它同步變更。"
+      "h": "347f806312ba",
+      "t": "您可以繼續使用 Google Calendar。我們的應用程式列表指出，Agent-Native Calendar 會與 Google Calendar 同步變更。"
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +365,8 @@
       "t": "Agent-Native Calendar 是免費的 Calendly 替代方案嗎？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "邀請對象可以從你開放預約的時段中選擇。免費的個人 Google 帳戶已包含一個預約頁面，可以先從這裡開始使用。"
+      "h": "774483c9317b",
+      "t": "我們的應用程式列表指出，訪客可從您開放預約的時段中選擇。免費的個人 Google 帳戶已包含一個預約頁面，建議您先使用這項功能。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

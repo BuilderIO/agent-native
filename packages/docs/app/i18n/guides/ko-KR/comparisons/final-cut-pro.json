@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:final-cut-pro:lead": {
-      "h": "59f3bfd2973d",
-      "t": "Final Cut Pro는 영화를 재배치할 때 샷과 제목, 음악을 함께 유지해 줍니다. Kdenlive, FilmCraft, Shotcut은 무료지만, **그렇게 만든 프로젝트를 두고 다른 편집기로 옮기면 어떻게 될까요?**"
+      "h": "e76cac21cd15",
+      "t": "Kdenlive, FilmCraft, Shotcut은 새 작업에 사용할 수 있는 무료 편집기지만, **Final Cut Pro 편집본을 그대로 여는 데 성공한 앱은 없습니다**. 타임라인에서 클립, 타이틀, 음악이 함께 움직이는 방식을 중요하게 여긴다면 Final Cut Pro를 계속 사용하세요."
     },
     "alt:final-cut-pro:overview": {
-      "h": "dfed82d3d9bc",
-      "t": "Kdenlive는 긴 프로젝트에 적합하고 멀티캠 도구가 있어요. Shotcut은 간단한 단일 카메라 편집에 적합하고 FilmCraft는 Premiere Pro의 레이아웃을 선호하는 사람에게 알맞아요. 세 앱 모두 트랙을 따로 사용하므로 **작업을 확정하기 전에 장면을 옮길 때 음악과 제목도 함께 이동하는지 확인하세요**."
+      "h": "6f74fb370da8",
+      "t": "Kdenlive는 어떤 컴퓨터에서든 긴 프로젝트를 편집하기 좋고, 설명서에는 멀티카메라 편집 방법도 나와 있습니다. Shotcut은 간단한 단일 카메라 편집에, FilmCraft는 Premiere Pro의 레이아웃을 선호하는 분에게 잘 맞습니다. 세 앱 모두 트랙을 따로 사용하므로 **계속 사용하기로 결정하기 전에 장면을 옮길 때 음악과 타이틀도 함께 움직이는지 확인하세요**."
     },
     "alt:final-cut-pro:orig.intro": {
       "h": "91840665ea41",
@@ -53,12 +53,12 @@
       "t": "Apple의 Magnetic Timeline은 기본적으로 샷을 재배치할 때 생기는 빈틈을 자동으로 닫습니다. **인터뷰 클립을 옮기면서 연결된 컷어웨이 장면과 사운드도 한 번에 함께 가져올 수 있습니다.**"
     },
     "alt:final-cut-pro:orig.rev.good[0]": {
-      "h": "149420565aad",
-      "t": "**장면을 설명해 검색하세요.** Apple silicon이 탑재된 Mac에서는 화면에 나오는 동작이나 대사의 문구로 검색할 수 있습니다. Visual Search는 미국 영어만 지원합니다."
+      "h": "11d6f93e4ef3",
+      "t": "**장면을 설명해 샷을 찾으세요.** Apple에 따르면 Apple Silicon Mac에서는 영상 속 동작이나 대사에 나온 문구를 검색할 수 있지만, Visual Search는 미국 영어만 지원한다고 안내하고 있습니다."
     },
     "alt:final-cut-pro:orig.rev.good[1]": {
-      "h": "badddd8393e0",
-      "t": "**같은 위치에서 다른 장면을 비교하세요.** 오디션 기능을 사용하면 타임라인의 같은 위치에서 여러 장면을 비교할 수 있습니다."
+      "h": "51ea8319a5e4",
+      "t": "**다른 테이크를 같은 위치에서 비교하세요.** Apple 가이드에서는 Auditions를 사용해 타임라인의 같은 위치에서 여러 샷을 비교하는 방법을 소개합니다."
     },
     "alt:final-cut-pro:orig.rev.good[2]": {
       "h": "2b4ddabe68b0",
@@ -77,12 +77,12 @@
       "t": "**일부 추가 기능은 구독이 필요합니다.** Final Cut Pro를 구매했더라도 MotionVFX 라이브러리는 Creator Studio 구독자만 사용할 수 있습니다."
     },
     "alt:final-cut-pro:orig.rev.q[0].text": {
-      "h": "e2863c338989",
-      "t": "FCP는 편집이 더 빠르고 쉽습니다. Apple이 하드웨어에 맞게 설계해 성능도 더 좋습니다."
+      "h": "4db40f9ec3c1",
+      "t": "FCP는 편집 속도가 훨씬 빠르고 처음부터 끝까지 작업 흐름이 더 매끄럽습니다"
     },
     "alt:final-cut-pro:orig.rev.q[0].source": {
-      "h": "f1b9c95dd8d8",
-      "t": "DVXuser, 2025"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:final-cut-pro:orig.rev.q[1].text": {
       "h": "26aa2e9d6e23",
@@ -109,8 +109,8 @@
       "t": "음악은 그대로 두고 샷만 옮길 수 있나요?"
     },
     "alt:final-cut-pro:orig.rev.qa[0].a": {
-      "h": "da1eedec86ba",
-      "t": "**네.** 기본 스토리라인에서 장면을 옮길 때 grave accent 키를 누르고 있으면 연결된 클립이 제자리에 유지됩니다."
+      "h": "26a4415dd2d7",
+      "t": "네. Apple 릴리스 노트에 따르면 기본 스토리라인에서 샷을 옮길 때 grave accent 키를 누르면 연결된 클립은 제자리에 유지됩니다."
     },
     "alt:final-cut-pro:orig.rev.qa[0].sources[0]": {
       "h": "8e7a5bba96c3",
@@ -121,8 +121,8 @@
       "t": "Final Cut Pro에서 영어 외의 언어로 자막을 만들 수 있나요?"
     },
     "alt:final-cut-pro:orig.rev.qa[1].a": {
-      "h": "6db076e58180",
-      "t": "**네.** Final Cut Pro 13에는 자막과 대본 검색을 위한 언어가 23개 추가되었습니다.\n\n시작하기 전에 인터뷰의 언어를 확인하세요."
+      "h": "e6c71f7fd7c7",
+      "t": "네. Apple 릴리스 노트에 따르면 Final Cut Pro 13에서는 자막과 대본 검색에 23개 언어가 추가됐습니다.\n\n시작하기 전에 인터뷰의 언어를 확인하세요."
     },
     "alt:final-cut-pro:orig.rev.qa[1].sources[0]": {
       "h": "8e7a5bba96c3",
@@ -165,24 +165,24 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:kdenlive.rev.intro": {
-      "h": "febb12b7a08b",
-      "t": "**인터뷰가 재생되는 동안 앵글을 전환하고** 전체 장면을 하나의 클립으로 만들어 긴 편집에 사용할 수 있습니다. 직접 해 보지는 않았습니다."
+      "h": "e0a2b471a2b5",
+      "t": "Kdenlive 설명서에는 인터뷰 재생 중 **각도를 전환하는 방법**과 긴 편집 작업을 위해 장면 전체를 클립 하나로 만드는 방법이 나와 있습니다. 이는 설명서에 따른 내용이며, 저희 편집 확인 결과는 아닙니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
-      "h": "513946876440",
-      "t": "**복사하지 않고 장면을 재사용하세요.** 중첩된 시퀀스를 변경하면 사용한 모든 위치에 변경 사항이 적용됩니다."
+      "h": "061817796763",
+      "t": "**복사하지 않고 장면을 재사용하세요.** Kdenlive 설명서에 따르면 중첩 시퀀스를 수정하면 사용한 모든 위치에 변경 사항이 반영됩니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
-      "h": "3c7aa88c2d5b",
-      "t": "**색상과 밝기를 함께 확인하세요.** 색상 휠이 스코프 옆에 있어 패널을 바꾸지 않고도 레벨을 확인할 수 있어요."
+      "h": "accbd4d571d7",
+      "t": "**색상과 밝기를 함께 확인하세요.** 프로젝트에서 Kdenlive 색상 휠은 스코프 옆에 표시되어 패널을 전환하지 않고도 레벨을 확인할 수 있습니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[0]": {
-      "h": "087d2ec679fc",
-      "t": "**장면을 옮기기 전에 클립을 그룹으로 묶으세요.** 샷을 제목과 음악이 포함된 그룹에 넣으면 장면을 옮겨도 위치가 그대로 맞아요. 그룹으로 묶지 않으면 제목과 음악은 제자리에 남아요."
+      "h": "77ace3bef2af",
+      "t": "**장면을 옮기기 전에 클립을 그룹으로 묶으세요.** Kdenlive 설명서에는 샷을 타이틀 및 음악과 그룹으로 묶으면 샷을 옮길 때도 위치가 맞게 유지되는 방법이 나와 있습니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "5de220e935b1",
-      "t": "**설정에 시간이 걸릴 수 있습니다.** Kdenlive에서 음성을 자막으로 만들거나 인물을 배경에서 분리하려면 Python과 추가 다운로드가 필요합니다."
+      "h": "31877ce70e45",
+      "t": "**설정 시간을 고려하세요.** Kdenlive 설명서에 따르면 음성을 자막으로 변환하거나 인물을 배경에서 분리하려면 Python과 추가 다운로드가 필요합니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -193,12 +193,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[1].text": {
-      "h": "c94c2a300795",
-      "t": "Linux에서 Kdenlive는 대체로 괜찮지만, 가장 기본적인 효과만 추가해도 미리보기 창에서 탐색하거나 일반 재생을 할 때 슬라이드쇼처럼 끊깁니다."
+      "h": "5817a276a493",
+      "t": "계속 충돌해서 일상적으로 사용하기에는 너무 불편합니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "656119471872",
+      "t": "Hacker News, 2026, 이전 버전에 대한 의견"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[2].text": {
       "h": "a036a74f00c1",
@@ -213,8 +213,8 @@
       "t": "Kdenlive에서 카메라 두 대의 영상을 어떻게 맞추나요?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[0].a": {
-      "h": "e3d485879b45",
-      "t": "**녹음된 소리로 동기화하거나 타임코드에 맞춰 클립을 배치하세요.** 카메라를 전환하기 전에 각 앵글을 별도의 트랙에 두세요."
+      "h": "73a6dd2dc7d6",
+      "t": "Kdenlive 설명서에서는 녹음된 오디오를 기준으로 카메라 영상을 맞추거나 타임코드에 따라 클립을 배치하는 방법을 안내합니다. 카메라를 전환하기 전에 각 앵글을 별도 트랙에 놓으세요."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[0].sources[0]": {
       "h": "14e080ff588a",
@@ -225,8 +225,8 @@
       "t": "러프 컷을 클립 하나로 만들고 계속 편집할 수 있나요?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "26720c07bde2",
-      "t": "**네.** 클립을 선택하고 Create Sequence from Selection을 선택하세요.\n\n새 시퀀스를 두 번 클릭하면 안의 장면을 편집할 수 있습니다."
+      "h": "9046930c185b",
+      "t": "네. Kdenlive 설명서에 따르면 클립을 선택한 다음 Create Sequence from Selection을 선택하면 됩니다.\n\n새 시퀀스를 두 번 클릭하면 안에 있는 샷을 편집할 수 있습니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "7ec2992639f2",
@@ -241,8 +241,8 @@
       "t": "Mac에서 자동 자막을 설정할 수 있나요?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**Mac에서의 설정 방법은 확인하지 못했습니다.** Kdenlive는 Windows와 Linux용 Python 설치 안내만 제공합니다.\n\n이미 자막이 있다면 자막 편집기에서 SRT 파일을 열 수 있습니다."
+      "h": "e75d256b0b4e",
+      "t": "Kdenlive 설치 안내에는 Windows와 Linux에서 Python을 설치하는 방법이 나와 있습니다. Mac 설정 방법은 확인할 수 없었습니다.\n\n자막이 이미 있다면 자막 편집기에서 SRT 파일을 사용할 수 있습니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -289,28 +289,28 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:filmcraft.rev.intro": {
-      "h": "aa24dce05c2d",
-      "t": "세 앱 중 **Final Cut Pro XML (FCPXML)을 주고받는 방법**을 안내하는 앱은 FilmCraft뿐이에요. 안내된 버전은 Apple이 내보내기용으로 제공하는 버전보다 오래됐어요."
+      "h": "004d1725bb19",
+      "t": "이 세 가지 중 FilmCraft만 **Final Cut Pro XML(FCPXML) 읽기 및 쓰기**를 문서로 안내합니다. 안내된 버전은 Apple에서 내보내기용으로 제공하는 버전보다 오래됐습니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "6e56ea59436b",
-      "t": "**타임라인을 드래그하면 화면도 따라 움직여요.** Mac 앱에서는 다른 시점으로 이동하는 데 10분의 1초도 걸리지 않았어요. 웹 버전 Get 설치 시간은 측정하지 않았어요."
+      "h": "5bad2f8ad8de",
+      "t": "**장면 안에서 각도를 전환하세요.** FilmCraft는 멀티캠 편집을 지원한다고 안내합니다. 중첩 시퀀스를 사용하면 장면 전체를 하나의 클립처럼 재사용할 수 있습니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
-      "h": "93e3a0f72e73",
-      "t": "**장면 안에서 각도를 바꿔 보세요.** FilmCraft에는 멀티캠 제어 기능이 있고, 중첩 시퀀스를 사용하면 장면 전체를 하나의 클립으로 다시 쓸 수 있어요. 카메라 간 전환은 테스트하지 않았어요."
+      "h": "b7d34faafe32",
+      "t": "**보면서 믹스를 녹음하세요.** FilmCraft 설명서에 따르면 믹서는 재생 중 페이더 조작을 녹음할 수 있습니다. 나중에 타임라인에서 음량 변화를 조정할 수 있습니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
-      "h": "1049bb84c8e4",
-      "t": "**편집 내용 일부를 다시 구성할 계획을 세우세요.** FilmCraft는 FCPXML을 읽을 때 제목, 별도의 오디오 클립, 멀티캠 클립, 동기화된 클립을 건너뛰어요."
+      "h": "a210fd4aa89f",
+      "t": "**편집 일부를 다시 만들어야 할 수 있습니다.** FilmCraft의 가져오기 코드는 FCPXML의 타이틀, 별도 오디오 클립, 멀티캠 클립, 동기화된 클립을 건너뜁니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
       "h": "993aa9369e42",
       "t": "**점진적인 슬로우 모션을 확인하세요.** 클립이 점점 느려지도록 설정했을 때 FilmCraft는 미리보기와 내보낸 파일 모두에서 정상 속도로 재생했습니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
-      "h": "8a086efa49c8",
-      "t": "**자막 파일을 가져오세요.** FilmCraft에서는 음성 인식이 꺼져 있습니다. 대신 SRT 파일을 가져온 다음 자막을 새 파일로 저장할 수 있습니다."
+      "h": "28ee02aabb1a",
+      "t": "**자막을 가져오세요.** FilmCraft 문서에 따르면 음성 인식은 꺼져 있습니다. 대신 SRT 파일을 가져온 다음 자막을 새 파일로 저장할 수 있습니다."
     },
     "alt:final-cut-pro:app:filmcraft.rev.q[0].text": {
       "h": "21b0c0b6b232",
@@ -341,8 +341,8 @@
       "t": "Final Cut Pro에서 만든 타이틀을 FilmCraft가 그대로 보존하나요?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].a": {
-      "h": "b34f79992c05",
-      "t": "**다시 만들어야 할 수 있습니다.** FilmCraft의 FCPXML 가져오기 기능은 타이틀을 건너뜁니다.\n\nFilmCraft에서 편집 내용을 FCPXML로 내보낸 뒤 다시 열었을 때 타이틀이 사라졌습니다. 참고할 수 있도록 완성된 영상을 보관하세요."
+      "h": "b2df86dd8153",
+      "t": "다시 만들 계획을 세우세요. FilmCraft의 FCPXML 가져오기 기능은 타이틀을 건너뜁니다.\n\nFilmCraft에서 편집본을 FCPXML로 내보낸 뒤 다시 열었을 때 타이틀이 사라졌습니다. 참고할 수 있도록 완성된 영상을 보관하세요."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[0].sources[0]": {
       "h": "e086ada2f134",
@@ -353,8 +353,8 @@
       "t": "카메라 원본을 FilmCraft에서 사용할 수 있나요?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].a": {
-      "h": "f9f5fc6659f3",
-      "t": "**먼저 녹화 형식을 확인하세요.** FilmCraft는 ProRes를 지원하지만 ProRes RAW, BRAW 및 다른 카메라 RAW 형식은 지원하지 않습니다.\n\n원본을 보관하고 촬영본을 옮기기 전에 짧은 클립을 변환해 보세요."
+      "h": "8db5d75f32a8",
+      "t": "먼저 녹화 형식을 확인하세요. FilmCraft는 ProRes를 지원한다고 안내하지만 ProRes RAW, BRAW 및 다른 카메라 RAW 형식은 미지원 목록에 있습니다.\n\n촬영 작업을 옮기기 전에 원본을 보관하고 짧은 클립을 변환해 보세요."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[0]": {
       "h": "8027ecd92ae7",
@@ -369,8 +369,8 @@
       "t": "FilmCraft에서 Audio Units를 사용할 수 있나요?"
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[2].a": {
-      "h": "f2827c9ab48c",
-      "t": "**아니요. VST3도 지원하지 않습니다.** 같은 소리가 필요하다면 해당 효과를 적용한 믹스를 저장하세요."
+      "h": "6354bcdb47b7",
+      "t": "FilmCraft는 Audio Units와 VST3를 지원하지 않는다고 안내합니다. 같은 사운드가 필요하다면 해당 효과를 적용한 믹스를 저장하세요."
     },
     "alt:final-cut-pro:app:filmcraft.rev.qa[2].sources[0]": {
       "h": "899463c9453b",
@@ -413,28 +413,28 @@
       "t": "European Space Agency"
     },
     "alt:final-cut-pro:app:shotcut.rev.intro": {
-      "h": "04ef5438317d",
-      "t": "영상의 해상도와 프레임 레이트가 제각각이라면 Shotcut을 사용해 보세요. 별도의 가져오기 단계 없이 **한 타임라인에서 다양한 해상도와 프레임 레이트를 섞어 편집할 수 있습니다.**"
+      "h": "1197060f5f3f",
+      "t": "영상마다 사양이 다르다면 Shotcut을 사용해 보세요. 기능 목록에 따르면 별도의 가져오기 단계 없이 **한 타임라인에서 해상도와 프레임 속도를 섞어 사용할 수 있습니다.**"
     },
     "alt:final-cut-pro:app:shotcut.rev.good[0]": {
-      "h": "81de2c04fb71",
-      "t": "**음성으로 자막을 만드세요.** Speech to Text 창에서 음성 모델을 바로 다운로드할 수 있습니다. 직접 사용해 보지는 않았습니다."
+      "h": "2196dfc89153",
+      "t": "**음성에서 자막을 만드세요.** Shotcut 릴리스 노트에 따르면 Speech to Text 창에서 바로 음성 모델을 다운로드할 수 있습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
-      "h": "b1b00b43d1a2",
-      "t": "**작은 복사본으로 편집하세요.** 원본 영상을 이동하며 보는 속도가 느리다면 Shotcut에서 프록시라고 하는 저해상도 복사본으로 바꿀 수 있어요. 테스트하지 않았어요."
+      "h": "0be70dad7040",
+      "t": "**저해상도 사본으로 편집하세요.** Shotcut은 프록시라는 저해상도 사본을 지원한다고 안내합니다. 원본 영상을 넘길 때 느리다면 프록시를 사용할 수 있습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
-      "h": "2e2b5bbc21a0",
-      "t": "**제목과 효과에 시간을 들이세요.** 텍스트와 크기 조절 기능은 Filters 아래에 있어요. Final Cut Pro를 사용했던 한 사용자는 미리 만들어진 효과가 없다고 아쉬워했어요."
+      "h": "e84f58ec98d2",
+      "t": "**타이틀과 효과에 시간을 넉넉히 잡으세요.** Shotcut은 Filters에서 텍스트와 크기 조정 기능을 제공합니다. Final Cut Pro를 쓰던 한 사용자는 미리 만들어진 효과가 아쉽다고 했습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
       "h": "af5f102efcd5",
       "t": "**내보내기에 시간을 넉넉히 잡으세요.** Shotcut은 5분짜리 영상을 내보내는 데 186초가 걸렸으며, Kdenlive보다 거의 두 배 오래 걸렸습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
-      "h": "23c079159660",
-      "t": "**카메라 전환을 직접 계획하세요.** Shotcut은 소리를 기준으로 클립을 맞출 수 있지만, 앱이나 기능 목록에서 멀티캠 전환 도구를 찾지 못했어요."
+      "h": "9cc331590752",
+      "t": "**카메라 컷은 직접 계획하세요.** Shotcut은 오디오 정렬을 지원한다고 안내하지만, 앱이나 기능 목록에서 멀티캠 전환 기능은 찾지 못했습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
       "h": "934da52ea031",
@@ -465,8 +465,8 @@
       "t": "기존 Shotcut 프로젝트를 새 프로젝트 안에서 열 수 있나요?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
-      "h": "e141fb8512f6",
-      "t": "**네, 클립으로 만들 수 있습니다.** 오프닝 시퀀스를 재사용하는 방법입니다. 직접 해 보지는 않았습니다.\n\n선택 영역을 현재 위치에서 하나의 클립으로 바꾸는 방법은 찾지 못했습니다."
+      "h": "f537a7c7bfe4",
+      "t": "Shotcut은 저장된 프로젝트를 클립으로 불러오는 기능을 안내합니다. 이 방법으로 인트로 시퀀스를 재사용할 수 있습니다.\n\n선택 영역을 그 자리에서 하나의 클립으로 만드는 방법은 찾지 못했습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
       "h": "d10c37850622",
@@ -477,8 +477,8 @@
       "t": "가로로 긴 인터뷰 영상을 세로형 숏폼에 맞게 자를 수 있나요?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].a": {
-      "h": "cac8afa78d9c",
-      "t": "**네, Reframe 필터를 사용하면 됩니다.** 출력 전체를 잘라내는 방식입니다. 키프레임이나 추적으로 잘라낼 위치를 옮길 수 있지만 크기는 고정됩니다.\n\n각 컷 뒤에 구도를 확인하세요. Linear 10-bit GPU/CPU 처리 모드에서는 Reframe을 사용할 수 없습니다."
+      "h": "790a14887c60",
+      "t": "Shotcut에 따르면 Reframe 필터는 출력 전체를 자릅니다. 키프레임이나 트래킹으로 자르기 영역을 이동할 수 있지만 크기는 고정됩니다.\n\n컷마다 구도를 확인하세요. Linear 10-bit GPU/CPU processing mode에서는 Reframe을 사용할 수 없습니다."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[1].sources[0]": {
       "h": "a955f76c37cf",
@@ -489,8 +489,8 @@
       "t": "오래된 Mac에서도 Shotcut을 사용할 수 있나요?"
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[2].a": {
-      "h": "a144cf8d17cd",
-      "t": "**macOS 12 이상이라면 네.** 이전 시스템용 구버전도 있으니 다운로드를 선택하기 전에 macOS 버전을 확인하세요."
+      "h": "59a4e8507b04",
+      "t": "현재 다운로드 버전의 Shotcut은 macOS 12 이상을 지원하며, 이전 시스템용으로 구버전도 제공합니다. 다운로드할 버전을 선택하기 전에 macOS 버전을 확인하세요."
     },
     "alt:final-cut-pro:app:shotcut.rev.qa[2].sources[0]": {
       "h": "1b5091353396",
@@ -557,8 +557,8 @@
       "t": "1.9~1.11 버전이 명시되어 있습니다"
     },
     "alt:final-cut-pro:compat.table.row[1].c[2]": {
-      "h": "b68f8b4461cc",
-      "t": "Apple은 1.13부터 1.15까지 내보내기를 지원하므로 문서에 나온 버전끼리는 호환되지 않습니다. **제목, 별도 오디오, 멀티캠, 동기화된 클립은 가져오지 않습니다.**"
+      "h": "fc32f22ba383",
+      "t": "Apple은 1.13~1.15를 내보내므로 문서에 명시된 버전은 서로 호환되지 않습니다. 가져올 때 타이틀, 개별 오디오, 멀티캠, 동기화된 클립은 건너뜁니다."
     },
     "alt:final-cut-pro:compat.table.row[2].c[0]": {
       "h": "c6ff6f6bf1ca",
@@ -588,105 +588,29 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "orig:final-cut-pro:plans": {
-      "h": "821919c7aba9",
-      "t": "Apple은 미국에서 Final Cut Pro Mac 버전을 $299.99에 판매합니다. Apple Creator Studio에는 30일 무료 체험 후 월 $12.99 또는 연 $129에 포함됩니다. 2026년 12월 확인."
-    },
-    "orig:final-cut-pro:guideLink": {
-      "h": "5d5d8363562e",
-      "t": "2027년 최고의 무료 Final Cut Pro 대안"
-    },
-    "orig:final-cut-pro:slides[0].alt": {
-      "h": "52875132da71",
-      "t": "북극 노르웨이 여행 영상이 열린 Final Cut Pro"
-    },
-    "orig:final-cut-pro:slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "orig:final-cut-pro:slides[1].alt": {
-      "h": "216ca9af8bf0",
-      "t": "얼어붙은 폭포 장면 옆에 색상 도구가 열린 Final Cut Pro"
-    },
-    "orig:final-cut-pro:slides[1].credit.text": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "orig:final-cut-pro:slides[2].alt": {
-      "h": "a943024579b1",
-      "t": "Tears of Steel 장면에 자막이 표시된 Final Cut Pro"
-    },
-    "orig:final-cut-pro:slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "t": "(CC) Blender Foundation"
-    },
-    "orig:final-cut-pro:slides[3].alt": {
-      "h": "7fce85c02a68",
-      "t": "음악 트랙을 선택하고 음량 조절을 연 Final Cut Pro"
-    },
-    "orig:final-cut-pro:slides[3].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "orig:final-cut-pro:slides[3].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
-    },
-    "orig:final-cut-pro:ch[0].fit": {
-      "h": "2b8471cbe88a",
-      "t": "Concat 제작진에 따르면, 켜서 사용할 수 있는 마그네틱 타임라인이 필요할 때"
-    },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "Linux에서 전체 기능을 갖춘 편집기가 필요할 때"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "영상을 다시 인코딩하지 않고 녹화본을 자르고 싶을 때"
-    },
-    "orig:final-cut-pro:perf.summary": {
-      "h": "de61a5dd8863",
-      "t": "**내보내기가 끝나길 자주 기다린다면 Final Cut Pro를 선택하세요.** 1분짜리 영상은 약 9초 만에 끝났고 Kdenlive는 14초가 걸렸습니다. 5분짜리 영상에서는 차이가 더 컸습니다.\n\n두 앱 모두 타임라인을 이동할 때는 기다릴 일이 거의 없습니다. 이 작업은 Kdenlive가 조금 더 빨랐고, 두 앱 모두 10분짜리 프로젝트를 여는 데 약 5초가 걸렸습니다."
-    },
-    "orig:final-cut-pro:perf.scope": {
-      "h": "ec32621fadc7",
-      "t": "작업 3개의 중앙값. Final Cut Pro는 5회, Kdenlive는 3회 측정 · 2026년 12월 25일과 26일"
-    },
-    "orig:final-cut-pro:perf.method": {
-      "h": "5e75d331c676",
-      "t": "2026년 12월 25일에 Final Cut Pro 13.0.1을, 12월 26일에 Kdenlive 26.12.0을 같은 MacBook Pro 모델(M5 Pro, 18코어, 메모리 48 GB, macOS 27.2)에서 측정했습니다. Final Cut Pro는 5회, Kdenlive는 3회 측정했고 중앙값을 사용했습니다. 각 앱은 작업마다 0.1초, 이동 작업은 이동 1회마다 0.1초를 감점 없이 받습니다. 두 앱 중 하나라도 1초 이상 걸린 작업만 점수에 반영합니다. 프로젝트 열기 시간은 앱이 이미 실행 중인 상태에서 첫 명령을 내린 순간부터 10분 편집이 끝나고 화면에서 더 이상 바뀌지 않을 때까지 측정했습니다. 이동 시간은 두 앱에서 타임라인의 같은 여덟 지점을 클릭하고, 각 지점에서 최종 화면이 나타날 때까지 기다린 시간을 합산했습니다. 내보내기는 1080p, 초당 25프레임, H.264로 만든 별도의 1분 편집본입니다. 완성된 파일이 마지막으로 바뀐 시점에 측정을 끝냈습니다. 편집본에는 4K 클립과 제목, 음악을 사용했습니다."
-    },
-    "orig:final-cut-pro:perf.limits": {
-      "h": "54331e3e62fd",
-      "t": "두 앱은 서로 다른 날 실행했습니다. Kdenlive는 전원에 연결해 실행했습니다. Final Cut Pro의 전원 연결 여부는 기록하지 않았습니다. Final Cut Pro는 프로젝트 열기 시간이 가장 크게 달라져 4.5초에서 6.8초 사이였습니다. 이동 작업 중 Final Cut Pro의 영상 크기는 597 x 336포인트였고, Kdenlive는 420 x 236포인트였습니다. Final Cut Pro는 데이터 전송률을 자동으로 정하는 더 빠른 단일 패스 H.264 설정으로 내보냈습니다. Kdenlive는 평균 20 Mb/s의 Apple 하드웨어 인코더로 내보냈습니다. 내보낸 파일은 모두 확인했지만 영상 품질은 비교하지 않았습니다."
-    },
-    "orig:final-cut-pro:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "측정 방법과 전체 기록"
-    },
     "cmp:final-cut-pro:gridIntro": {
       "h": "9a05aabf265e",
       "t": "Apple의 Magnetic Timeline에서는 연결된 클립이 기본적으로 장면과 함께 이동합니다. 트랙 기반 편집기 세 곳에서는 장면을 재배치하기 전에 **장면과 함께 무엇이 이동하는지 확인하세요**. 네 앱 모두 SRT 자막을 지원하므로 편집 방식을 바꾸더라도 자막 파일을 가져올 수 있습니다."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "6fc5c09868be",
-      "t": "**기존 라이브러리를 수정해야 하거나 장면과 함께 연결된 클립이 이동하는 방식을 중요하게 여긴다면 Final Cut Pro를 계속 사용하세요.** 무료 편집기 중 Final Cut Pro 편집 내용을 그대로 연 앱은 없었어요. 새 편집기에서 전체 프로젝트를 확인할 때까지 Mac에서 기존 편집본에 계속 접근할 수 있게 해 두세요.\n\n**Windows 또는 Linux에서 여러 카메라로 촬영한다면 Kdenlive를 살펴보세요.** 재생 중 각도를 전환할 수 있지만 테스트하지 않았어요.\n\n**자막이 있는 단일 카메라 편집에는 Shotcut을 선택하세요.** SRT 파일을 가져오거나 앱에서 음성 모델을 다운로드할 수 있지만, 이 기능은 테스트하지 않았어요.\n\n**Premiere Pro 레이아웃에 익숙하다면 짧은 편집본의 복사본으로 FilmCraft를 사용해 보세요.** 제작사는 이를 알파 버전이라고 설명하며, Final Cut Pro에서 파일을 열어 보지는 않았어요."
+      "h": "4f21c94f6ea2",
+      "t": "**기존 라이브러리를 수정해야 하거나** 연결된 클립이 장면과 함께 이동하는 방식에 의존한다면 Final Cut Pro를 계속 사용하세요. 새 편집기에서 프로젝트 전체를 확인할 때까지 Mac을 사용할 수 있도록 준비해 두세요.\n\nWindows 또는 Linux에서 여러 카메라로 촬영한다면 Kdenlive의 멀티캠 도구를 직접 확인해 보세요. 설명서에는 재생 중에 여러 각도를 전환하는 방법이 나와 있지만, 저희는 사용해 보지 않았습니다.\n\nXML을 시험해 보고 싶다면 짧은 편집본을 복사해 FilmCraft에서 열어 보세요. 제작사는 알파 버전이라고 안내하며, Final Cut Pro로 다시 가져오는 과정은 확인하지 않았습니다.\n\n자막이 있는 단일 카메라 편집에는 Shotcut을 선택하세요. 자막이 이미 있다면 Shotcut에서 SRT 가져오기를 지원합니다.\n\n자동 자막 기능은 릴리스 노트에 음성 모델 다운로더가 설명되어 있지만, 저희는 사용해 보지 않았습니다."
     },
     "cmp:final-cut-pro:method": {
-      "h": "75add6519a11",
-      "t": "FilmCraft 0.21.1 웹 버전에서 8초 동안 속도가 100%에서 25%로 느려지도록 설정한 클립은 미리보기와 내보낸 MOV 모두에서 정상 속도로 재생됐습니다. 같은 버전에서 자막 두 개를 가져와 새 SRT 파일에 모두 저장했습니다. FCPXML 파일 11개도 읽었습니다.\n\nFilmCraft 클립과 이미지는 Mac 앱을 보여 줍니다.\n\n같은 스크립트로 만든 프로젝트를 Mac에서 Kdenlive, 독립 실행형 FilmCraft Mac 앱, Shotcut으로 열었습니다. 자막은 영상에서 가져왔습니다.\n\nKdenlive의 컬러 휠과 스코프를 함께 확인했습니다. FilmCraft와 Shotcut에서는 스코프를 확인하고 문서에서 컬러 휠을 확인했습니다.\n\n빠진 기능이 있는지 세 편집기의 메뉴와 도구도 살펴봤습니다. Get을 선택하면 FilmCraft 0.21.1 웹 버전이 설치됩니다.\n\nmacOS 26.6.2에서 Chrome 159.0.8154.113으로 데스크톱 앱 외부에서 실행했습니다. FilmCraft는 SRT 자막을 가져와 별도의 SRT 파일로 저장할 수 있습니다.\n\n웹 버전에서 내보낸 MP4와 MOV에는 자막과 소리가 모두 유지됐습니다. 나머지 기능 확인은 제작진의 문서와 공개 소스 코드를 참고했습니다.\n\nFilmCraft의 명령줄 도구로 FilmCraft 편집본 하나를 FCPXML로 내보낸 뒤 FilmCraft에서 다시 열었습니다. Final Cut Pro 13.0.1은 속도 테스트와 같은 편집본의 이미지 캡처에만 사용했으며, Final Cut Pro 프로젝트를 FilmCraft에서 열어 보지는 않았습니다.\n\nShotcut이나 Kdenlive의 음성 인식, Kdenlive의 인물 제거도 사용해 보지 않았습니다. Final Cut Pro는 자체 포맷의 기준이므로 별도로 테스트하지 않았습니다.\n\n종합 점수에서는 만점으로 계산합니다. 공개 FCPXML 샘플 파일 하나를 Linux의 Shotcut 26.11.15에서 열어 보았지만 열리지 않았습니다.\n\nKdenlive 26.12.0에서 자체 FCPXML 1.13 테스트 프로젝트를 Open, OpenTimelineIO 가져오기, Add Clip, 드래그 앤 드롭 방식으로 열어 보았지만 모두 실패했습니다. Kdenlive 매뉴얼에는 .kdenlive 프로젝트를 여는 Open과 별도의 선택 항목인 OpenTimelineIO 가져오기가 나와 있습니다.\n\nFinal Cut Pro의 기능 정보는 Apple에서, 사용자 의견은 링크된 보고서에서 가져왔습니다. GitHub에서 확인한 공개 사본은 미러이므로 Kdenlive에는 코드 변경 내역 차트가 없습니다.\n\n2026년 12월 24일에는 Final Cut Pro와 Kdenlive의 공정한 속도 테스트를 마칠 수 없었습니다. 측정 결과를 확인하기 전에 측정 세트 세 개를 폐기했습니다.\n\n이후 다음 세트를 준비하던 중 Kdenlive가 두 번째로 종료됐습니다. 저희 기준에 따르면 측정 라운드 전에 두 번 종료되면 속도 등급을 매기지 않습니다.\n\nKdenlive는 12월 24일 세 번 종료됐지만 측정 작업 중에는 한 번도 종료되지 않았습니다. 첫 번째 종료는 이미 폐기한 세트의 정리 중에 발생했고, 내보내기 사전 설정 창이 열려 있었습니다.\n\n세트가 이미 끝난 뒤였으므로 이 종료는 제한 횟수에 포함하지 않습니다. 두 번째는 새 세트를 준비하고 첫 테스트 프로젝트를 여는 중에 발생했습니다.\n\n세 번째는 프로젝트를 열지 않은 상태에서 테스트 프로젝트 폴더를 입력하려고 Open 창을 열어 둔 중에 발생했습니다. Shotcut은 같은 날 준비 중 두 번 종료됐습니다. 두 번 모두 첫 프로젝트를 연 상태에서 두 번째 테스트 프로젝트를 열 때 발생했습니다.\n\n두 앱이 왜 종료됐는지는 알 수 없습니다. 테스트 도구가 앱 창을 외부에서 읽으므로 이것이 원인이었을 가능성도 배제할 수 없습니다.\n\n위에 나온 12월 22일 내보내기 및 열기 시간은 별도로 완료한 테스트 결과이며 그대로 유효합니다. 2026년 12월."
+      "h": "803d26a869a6",
+      "t": "FilmCraft 0.21.1 웹 버전에서 8초 동안 속도가 100%에서 25%로 느려지도록 설정한 클립이 미리보기와 내보낸 MOV 파일 모두에서 정상 속도로 재생됐습니다. 같은 버전에서 자막 두 개를 가져와 새 SRT 파일에 모두 저장했습니다. FCPXML 파일 11개도 읽었습니다.\n\nFilmCraft 클립과 사진은 Mac 앱을 보여 줍니다.\n\n스크립트로 만든 동일한 프로젝트를 Mac에서 Kdenlive, 독립 실행형 FilmCraft Mac 앱, Shotcut으로 열었습니다. 자막은 영상에서 가져왔습니다.\n\nKdenlive의 컬러 휠과 스코프를 함께 확인했습니다. FilmCraft와 Shotcut에서는 스코프를 확인하고 설명서에서 컬러 휠을 살펴봤습니다.\n\n누락된 기능이 있는지 세 편집기의 메뉴와 도구도 살펴봤습니다. Get을 누르면 FilmCraft 0.21.1 웹 버전이 설치됩니다.\n\nmacOS 26.6.2의 Chrome 159.0.8154.113에서 데스크톱 앱 외부로 실행했습니다. FilmCraft는 SRT 자막을 가져와 별도의 SRT 파일로 저장할 수 있습니다.\n\n웹 버전에서 내보낸 MP4와 MOV에는 자막과 소리가 모두 유지됐습니다. 나머지 기능 확인은 제작사 설명서와 공개 소스 코드를 참고했습니다.\n\nFilmCraft의 명령줄 도구로 FilmCraft 편집본 하나를 FCPXML로 내보낸 다음 FilmCraft에서 다시 열었습니다. Final Cut Pro 13.0.1은 속도 테스트와 동일한 편집본 사진 촬영에만 사용했으며, Final Cut Pro 프로젝트를 FilmCraft에서 열어 보지는 않았습니다.\n\nShotcut이나 Kdenlive의 음성 인식, Kdenlive에서 인물을 잘라내는 기능도 사용해 보지 않았습니다. Final Cut Pro는 자체 포맷의 기준이므로 별도로 테스트하지 않았습니다.\n\n종합 항목에서는 만점을 받았습니다. Linux의 Shotcut 26.11.15에서 공개 FCPXML 샘플 파일 하나를 시험했지만 열리지 않았습니다.\n\nKdenlive 26.12.0에서 Open, OpenTimelineIO 가져오기, Add Clip, 드래그 앤 드롭을 사용해 자체 FCPXML 1.13 테스트 프로젝트를 열어 보았지만, 어떤 방법으로도 열리지 않았습니다. Kdenlive 설명서에는 Open은 .kdenlive 프로젝트용이고 OpenTimelineIO 가져오기는 별도 선택 항목이라고 나와 있습니다.\n\nFinal Cut Pro 기능 세부 정보는 Apple에서, 사용자 의견은 링크된 보고서에서 확인했습니다. GitHub에서 확인한 공개 사본은 미러이므로 Kdenlive에는 코드 변경 내역 차트가 없습니다.\n\n2026년 12월 24일에는 Final Cut Pro와 Kdenlive의 공정한 속도 테스트를 마치지 못했습니다. 시간을 확인하기 전에 세 차례의 테스트 결과를 모두 폐기했습니다.\n\n이후 다음 테스트를 준비하던 중 Kdenlive가 두 번째로 종료됐습니다. 저희 기준에 따르면 시간 측정 라운드 전에 두 번 종료되면 속도 등급을 매기지 않습니다.\n\nKdenlive는 2026년 12월 24일에 세 번 종료됐으며, 시간 측정 작업 중에는 종료되지 않았습니다. 첫 번째는 폐기한 테스트를 정리하던 중이었고 내보내기 프리셋 창이 열려 있었습니다.\n\n테스트가 이미 끝난 뒤였으므로 첫 번째 종료는 한도에 포함하지 않습니다. 두 번째는 새 테스트를 준비하며 첫 테스트 프로젝트를 열던 중이었습니다.\n\n세 번째는 프로젝트를 열지 않은 상태에서 테스트 프로젝트 폴더를 입력하려고 Open 창을 열어 둔 중이었습니다. Shotcut은 같은 날 준비 과정에서 두 번 종료됐습니다. 두 번 모두 첫 번째 테스트 프로젝트가 열린 상태에서 두 번째 테스트 프로젝트를 열던 중이었습니다.\n\n두 앱이 왜 종료됐는지는 알 수 없습니다. 저희 테스트 도구는 외부에서 앱 창을 읽으므로, 이것이 원인이었을 가능성도 배제할 수 없습니다.\n\nFilmCraft는 속도 등급을 받지 못했습니다. 테스트를 준비하던 중 웹 버전이 4K 파일에서 두 번 작동을 멈췄습니다.\n\n위에 나온 2026년 12월 22일 내보내기 및 열기 시간은 별도로 완료한 테스트 결과이며 그대로 유효합니다. 2026년 12월."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
-      "h": "ec1e9e337b08",
-      "t": "Final Cut Pro에서는 기본 설정에 따라 빈 공간이 닫히고 연결된 클립이 장면과 함께 움직입니다. 트랙 기반 편집기 세 곳에서는 이 두 기능을 함께 제공하는 방법을 찾지 못했습니다."
+      "h": "730779d89114",
+      "t": "Apple에 따르면 기본적으로 간격이 닫히고 연결된 클립은 장면과 함께 이동합니다. 트랙 기반 편집기 세 곳에서는 이 두 기능을 함께 제공하는 방법을 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:multicam.note": {
       "h": "ff6c5511aa27",
       "t": "Shotcut에서는 멀티캠 도구를 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive는 Python과 음성 모델이 필요하며, Mac용 Python 설치 안내는 없습니다. Shotcut에는 앱 내 모델 다운로드 기능이 있습니다. FilmCraft에서는 음성 인식이 꺼져 있습니다."
+      "h": "caa1ac39ec60",
+      "t": "Kdenlive 설명서에는 Python과 음성 모델이 필요하다고 나와 있지만, Mac에 Python을 설치하는 방법은 안내하지 않습니다. Shotcut 릴리스 노트에는 앱 내 모델 다운로더가 설명되어 있습니다. FilmCraft는 음성 인식 기능이 꺼져 있다고 안내합니다."
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
@@ -697,8 +621,8 @@
       "t": "FilmCraft의 컨트롤 목록에는 마스크 추적이 있습니다. 움직이는 물체에 타이틀이나 사진을 연결하는 방법은 확인하지 못했습니다."
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive는 Python과 별도의 모델이 필요합니다. Shotcut에서는 자동 피사체 분리 기능을 찾지 못했고 FilmCraft에는 오브젝트 마스킹 기능이 없습니다."
+      "h": "d1e87a1c9760",
+      "t": "Kdenlive 설명서에는 Python과 별도 모델이 필요하다고 나와 있습니다. Shotcut의 필터와 기능 목록에서는 자동 피사체 잘라내기를 찾지 못했습니다. FilmCraft는 개체 마스킹이 아직 없다고 안내합니다."
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -729,12 +653,12 @@
       "t": "한 개발자는 생성한 파일이 Final Cut Pro가 기대하는 형식과 맞지 않아 **XML을 가져올 때 앱이 충돌했다**고 전했습니다."
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
-      "h": "e2863c338989",
-      "t": "FCP는 편집이 더 빠르고 쉽습니다. Apple이 하드웨어에 맞춰 설계해 성능도 더 좋습니다."
+      "h": "4db40f9ec3c1",
+      "t": "FCP는 편집 속도가 훨씬 빠르고 처음부터 끝까지 작업 흐름이 더 매끄럽습니다"
     },
     "cmp:final-cut-pro:fb[0].q[0].source": {
-      "h": "f1b9c95dd8d8",
-      "t": "DVXuser, 2025"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "cmp:final-cut-pro:fb[0].q[1].text": {
       "h": "26aa2e9d6e23",
@@ -789,8 +713,8 @@
       "t": "Premiere를 사용하다 옮긴 한 편집자는 **익숙한 컨트롤**을 반겼습니다. 다른 사용자는 FilmCraft 명령줄 도구로 휴대폰 영상에서 제품 영상을 만들었습니다."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "ProVideo Coalition 리뷰어는 **누락된 미디어를 다시 연결하지 못했어요**."
+      "h": "9fa5c439c20c",
+      "t": "ProVideo Coalition 리뷰어는 누락된 미디어를 다시 연결하지 못했습니다."
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -893,8 +817,8 @@
       "t": "자석식 타임라인을 지원하는 무료 편집기가 있나요?"
     },
     "cmp:final-cut-pro:qa[0][1]": {
-      "h": "088271c41d08",
-      "t": "**Concat에는 선택 기능이 있지만** 직접 사용해 보지는 않았습니다. Kdenlive, FilmCraft, Shotcut에서는 Final Cut Pro의 자동 빈 공간 닫기와 연결된 클립 조합에 해당하는 기능을 찾지 못했습니다."
+      "h": "1803a73606e2",
+      "t": "Concat 제작사는 자석식 타임라인을 선택 기능으로 제공한다고 안내합니다. Kdenlive, FilmCraft, Shotcut에서는 간격을 자동으로 닫고 연결된 클립을 사용하는 Final Cut Pro의 조합 기능에 해당하는 것을 찾지 못했습니다."
     },
     "cmp:final-cut-pro:qa[0][2]": {
       "h": "4d27b8b2be5c",
@@ -929,8 +853,8 @@
       "t": "Windows에서 Final Cut Pro 라이브러리를 열 수 있나요?"
     },
     "cmp:final-cut-pro:qa[3][1]": {
-      "h": "2ec470f2cf90",
-      "t": "**직접 옮길 수는 없습니다.** 이 세 편집기의 Windows 버전에서 가능한 방법을 문서로 확인하지 못했습니다.\n\nMac을 사용할 수 있을 때 라이브러리와 원본 영상을 백업한 뒤 완성된 영상, 자막, XML을 내보내세요."
+      "h": "487dd4d62031",
+      "t": "세 편집기의 Windows 버전에서 라이브러리를 직접 여는 방법은 문서화된 내용으로 찾지 못했습니다. Mac을 사용할 수 있을 때 라이브러리와 원본 영상을 백업한 다음 완성된 영상, 자막, XML을 내보내세요."
     },
     "cmp:final-cut-pro:qa[3][2]": {
       "h": "5dbe03b88d55",
@@ -941,8 +865,8 @@
       "t": "Final Cut Pro가 이제 구독형인가요?"
     },
     "cmp:final-cut-pro:qa[4][1]": {
-      "h": "3f1cb3ee3cf0",
-      "t": "**꼭 필요할 때만 구독하면 됩니다.** Apple은 Mac 앱을 미국에서 $299.99에 판매하고 있습니다. Apple Creator Studio에 가입하면 월 $12.99 또는 연 $129에 사용할 수도 있습니다. Apple은 구독자 전용 추가 항목으로 MotionVFX를 안내합니다."
+      "h": "12440a8d156c",
+      "t": "Apple은 미국에서 Mac 앱을 여전히 $299.99에 판매합니다. Apple Creator Studio에 포함된 앱으로도 사용할 수 있으며, 요금은 월 $12.99 또는 연 $129입니다. Apple은 MotionVFX를 구독자 전용 추가 기능으로 안내합니다."
     },
     "cmp:final-cut-pro:qa[4][2]": {
       "h": "7d473e807dcb",
@@ -953,8 +877,8 @@
       "t": "YouTube 인터뷰에는 어떤 편집기를 써야 하나요?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "b84c03f8e22e",
-      "t": "**여러 카메라에는 Kdenlive, 빠른 자막 작업에는 Shotcut을 사용하세요.** Kdenlive에서는 재생 중 앵글을 전환할 수 있고, Shotcut에서는 앱 안에서 음성 인식 모델을 다운로드할 수 있습니다.\n\n둘 다 직접 사용해 보지는 않았으니, 하나를 선택하기 전에 짧은 클립으로 인터뷰를 편집해 보세요."
+      "h": "1fc1affdb911",
+      "t": "Kdenlive 설명서에는 재생 중 카메라 각도를 전환하는 방법이 나와 있고, Shotcut 릴리스 노트에는 음성 인식 다운로더가 내장되어 있다고 설명되어 있습니다. 둘 다 직접 사용해 보지는 않았으니, 하나를 선택하기 전에 짧은 클립으로 직접 인터뷰를 테스트해 보세요."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",
@@ -965,16 +889,20 @@
       "t": "편집 가능한 컷을 Final Cut Pro 편집자에게 보낼 수 있나요?"
     },
     "cmp:final-cut-pro:qa[6][1]": {
-      "h": "80a968abff41",
-      "t": "**먼저 짧은 장면으로 함께 시험해 보세요.** FilmCraft에서는 FCPXML을 내보낼 수 있지만, 내보낸 파일을 Final Cut Pro에서 열어 보지는 않았습니다. 전체 프로젝트를 맡기기 전에 다른 편집자에게 컷을 수정해 달라고 하고, 완성된 영상과 타이틀, 사운드, 타이밍을 비교해 확인하세요."
+      "h": "aae1a69ed74e",
+      "t": "먼저 짧은 장면으로 함께 테스트해 보세요. FilmCraft는 FCPXML 내보내기를 안내하지만, 내보낸 파일을 Final Cut Pro에서 열어 보지는 않았습니다. 전체 프로젝트를 맡기기 전에 상대 편집자에게 컷을 수정해 달라고 요청하고, 완성된 영상과 비교해 제목, 사운드, 타이밍을 확인하세요."
     },
     "cmp:final-cut-pro:qa[6][2]": {
       "h": "acde47d10de8",
       "t": "FilmCraft의 교환 형식"
     },
-    "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
-      "h": "0a462e9669c3",
-      "t": "**영상을 보면서 믹스를 녹음하세요.** 믹서는 재생 중 페이더 조작을 녹음할 수 있고, 이후 타임라인에서 조정할 수 있어요. 믹스 녹음은 테스트하지 않았어요."
+    "gr:alternatives/final-cut-pro:FilmCraft:Performance.s": {
+      "h": "a5b983c60f1a",
+      "t": "FilmCraft에는 속도 등급이 없습니다. 테스트를 준비하는 동안 웹 버전이 4K 파일에서 두 번 작동을 멈췄습니다."
+    },
+    "gr:alternatives/final-cut-pro:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     }
   }
 }

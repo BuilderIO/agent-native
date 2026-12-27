@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "3c42387a46fb",
-      "t": "Si vous exportez un schéma depuis dbdiagram.io, **que deviennent les liens entre les tables** lorsque vous le modifiez puis le réimportez ?"
+      "h": "af8343127b49",
+      "t": "Un diagramme de base de données peut sembler complet alors qu’une clé manque. Avant de quitter dbdiagram.io, vous voudrez savoir **quels liens résistent à une modification**."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -229,8 +229,8 @@
       "t": "Dans quelle mesure drawDB gère-t-il les grands diagrammes ?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "b1bb9db00d2b",
-      "t": "**Les grands diagrammes peuvent mettre du temps à répondre.** Lors de notre test avec 2,000 tables, la page a cessé de réagir pendant environ 24 secondes après un rechargement.\n\nEssayez une disposition en couches et masquez les noms des liens pour alléger l’affichage. Regroupez les tables liées dans un domaine afin de pouvoir les masquer toutes en même temps."
+      "h": "82cda1148069",
+      "t": "**Les grandes listes de tableaux peuvent être encombrées, même si les options de mise en page sont utiles.** Essayez une mise en page en couches et masquez les noms des liens dans le menu Affichage. Pour vous concentrer sur une partie d'une base de données, rassemblez les tables associées dans un domaine et masquez la zone dans son ensemble. Lors de notre test avec les 2,000 tables, sa page a cessé de réagir pendant environ 24 secondes après un rechargement."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -321,8 +321,8 @@
       "t": "Pouvez-vous modifier un diagramme dans drawDB ou ChartDB et le ramener à dbdiagram.io ?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "87a25144fbe6",
-      "t": "**Après avoir déplacé un fichier DBML, vérifiez les valeurs par défaut et les index des colonnes.** Dans l’application drawDB que vous obtenez ici, une valeur par défaut textuelle a été conservée, mais une chaîne vide utilisée comme valeur par défaut a disparu.\n\nAprès un changement de nom, deux exports drawDB utilisaient encore l’ancien nom de colonne dans un index. Le code d’export DBML de drawDB inclut les notes des tables et des colonnes, mais omet les zones et les notes autocollantes."
+      "h": "496b4fb39b24",
+      "t": "**Vérifiez les valeurs par défaut des colonnes et les index après avoir déplacé un fichier DBML.** Les installations Get de l'édition drawDB ont conservé une valeur par défaut contenant du texte dans notre exemple, mais ont supprimé une chaîne vide utilisée par défaut. Après un changement de nom, deux exportations drawDB utilisaient toujours l'ancien nom de colonne dans un index. Le code d'exportation DBML de drawDB inclut des notes de tableau et de colonne, mais laisse de côté les zones et les notes autocollantes."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",

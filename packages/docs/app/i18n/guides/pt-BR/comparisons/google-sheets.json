@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "bf543fae3f5d",
-      "t": "Sua equipe divide um orçamento que busca preços em outra planilha. Se você deixar de usar o Google Sheets, **os números continuarão sendo atualizados para todos**?"
+      "h": "1bfdeca4eef2",
+      "t": "**GridCraft e LibreOffice Calc são boas opções para planilhas que você mantém no seu próprio computador.** Continue com o Google Sheets se precisar de orçamentos compartilhados, atualizações em tempo real de outros arquivos ou de uma equipe que precise desfazer alterações."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -145,24 +145,24 @@
       "t": "Uma Tabela Dinâmica na edição web do GridCraft, com vendas fictícias de quatro regiões. Mover Month de Rows para Columns transforma a lista longa em uma tabela pequena, com uma coluna por mês; depois, Month volta para Rows."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "24baa51ef261",
-      "t": "**Confira os totais que dependem das fórmulas do Google.** Os resultados das fórmulas abaixo se aplicam à ferramenta de linha de comando do GridCraft com uma pasta de trabalho baseada em um download do Google Sheets."
+      "h": "b98c614d3fcc",
+      "t": "Uma lista de vendas ou um orçamento pode funcionar bem como arquivo separado. Confira os totais que dependem das fórmulas do Google antes de usá-los."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**Seus arquivos ficam com você.** São arquivos comuns do Excel no seu próprio computador, então você pode copiá-los, fazer backup ou abri-los no Excel sem depender de uma conta."
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "252b7c8c8083",
-      "t": "**Totais simples ainda podem ser atualizados.** SUM e um FILTER com uma condição foram recalculados corretamente."
+      "h": "0a300a07e9bd",
+      "t": "**Fórmulas simples podem continuar funcionando.** Em uma pasta de trabalho baseada em um download do Google Sheets, a ferramenta de linha de comando do GridCraft recalculou corretamente SUM e um FILTER com uma condição."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**Você pode resumir as vendas por região ou mês.** O aplicativo separado do GridCraft para Mac mostrou os mesmos totais de Tabela Dinâmica que o Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "97d2c6da0916",
-      "t": "**Um total pode parecer certo e ainda assim estar errado.** QUERY manteve um resultado antigo sem avisar, e um FILTER com duas condições retornou o total incorreto."
+      "h": "b76951fc07dc",
+      "t": "**Um total pode parecer certo e ainda assim estar errado.** A ferramenta de linha de comando do GridCraft manteve um resultado antigo de QUERY sem avisar e retornou o total errado para um FILTER com duas condições."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -173,12 +173,12 @@
       "t": "**Não há histórico de versões para recuperar alterações.** Salve uma cópia antes de fazer grandes mudanças para ter como voltar atrás."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "783e323325be",
-      "t": "Aplicativo muito rápido, bem melhor que o LibreOffice"
+      "h": "9b484f1bab27",
+      "t": "Usei o GridCraft e funcionou muito bem para o que eu precisava."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Avaliações da loja de aplicativos do Linux, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -193,8 +193,8 @@
       "t": "As fórmulas do Google continuarão sendo atualizadas?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "a112ae112214",
-      "t": "**Reescreva as fórmulas que precisam estar sempre atualizadas.** A ferramenta de linha de comando do GridCraft manteve o resultado antigo da QUERY depois que um valor mudou. O GridCraft avisa que o IMPORTRANGE pode fazer o mesmo.\n\nConfira também FILTER e SORT. Filtrar por duas condições deu um total incorreto, e ordenar do maior para o menor gerou um erro."
+      "h": "58cb0ad10281",
+      "t": "**Reescreva as fórmulas que precisam continuar atualizadas.** A ferramenta de linha de comando do GridCraft manteve o resultado antigo de QUERY depois que um valor mudou, e o GridCraft diz que o mesmo deve acontecer com IMPORTRANGE.\n\n**Confira FILTER e SORT também.** A filtragem por duas condições deu um total errado, e a classificação do maior para o menor retornou um erro."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -225,8 +225,8 @@
       "t": "O GridCraft executa minhas macros do Google Sheets?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "342781ff02dd",
-      "t": "**Você precisará gravar as macros novamente.** O Google Sheets usa o Apps Script, que é executado nos servidores do Google. O GridCraft pode gravar e reproduzir as próprias macros."
+      "h": "f09520e53663",
+      "t": "Não. As macros do Google Sheets são escritas em Apps Script, que é executado nos servidores do Google. Segundo a documentação, o GridCraft pode gravar e reproduzir as próprias macros, então você precisaria gravá-las novamente."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "Sem edição ao vivo"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "f6b2ad3fe9ac",
-      "t": "Reescreva as fórmulas que precisam ser atualizadas. QUERY, ARRAYFORMULA e SPLIT mantiveram os resultados antigos depois que um valor mudou. FILTER com duas condições **mostrou um total incorreto sem avisar**. SORT retornou um erro ao ordenar do maior para o menor."
+      "h": "918faa1453a9",
+      "t": "Reescreva as fórmulas que precisam ser atualizadas. QUERY, ARRAYFORMULA e SPLIT mantiveram os resultados antigos depois que um valor mudou. FILTER com duas condições deu um total incorreto sem avisar. SORT exibiu um erro ao classificar do maior para o menor."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "Arquivo compartilhado, alterações salvas"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "843c443beda2",
-      "t": "No Google Sheets, baixe sua planilha como um arquivo do Microsoft Excel e abra o arquivo .xlsx no Calc. **O compartilhamento, o histórico de versões e o Apps Script continuam no original do Google**, então confira os totais e uma cópia salva."
+      "h": "d65294150c3f",
+      "t": "No Google Sheets, baixe sua planilha como um arquivo do Microsoft Excel e depois abra o arquivo .xlsx no Calc. O compartilhamento, o histórico de versões e o Apps Script continuam no original do Google, então confira os totais e uma cópia salva."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,49 +496,13 @@
       "h": "ca0584aff9a2",
       "t": "Modelo do Excel: Microsoft"
     },
-    "orig:google-sheets:plans": {
-      "h": "23ff96ea8310",
-      "t": "Você **não paga pelo Google Sheets em casa**."
-    },
-    "orig:google-sheets:guideLink": {
-      "h": "d828e1b292c5",
-      "t": "Compare alternativas ao Google Sheets"
-    },
-    "orig:google-sheets:st:gridcraft-formulas.heading": {
-      "h": "80d3ab605b17",
-      "t": "Posso confiar na busca de preços?"
-    },
-    "orig:google-sheets:st:gridcraft-formulas.body": {
-      "h": "2bd1d5bb057b",
-      "t": "**GridCraft e Excel retornaram o mesmo preço com XLOOKUP em uma lista pequena.** Comparamos os aplicativos para Mac, então confira alguns preços no seu próprio arquivo baixado antes de usá-lo para fazer pedidos."
-    },
-    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
-      "h": "c5526e476491",
-      "t": "Uma fórmula XLOOKUP no GridCraft encontra o preço de um suporte para monitor em uma lista curta"
-    },
-    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
-      "h": "6f2d0662ca73",
-      "t": "A mesma fórmula XLOOKUP no Microsoft Excel, com a mesma resposta"
-    },
-    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "Fonte: "
-    },
-    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
-      "h": "1172f0e1e957",
-      "t": "Lista de funções do GridCraft"
-    },
-    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "Os quatro lidam com fórmulas, classificação e filtros. Se vocês trabalham em equipe, **o Google Sheets mostra as alterações enquanto você digita.** O LibreOffice Calc combina as edições quando você salva um arquivo compartilhado."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "0d5c5f7fccd2",
-      "t": "Experimente o GridCraft ou o LibreOffice Calc para uma planilha que você gerencia no seu próprio computador. **Continue usando o Google Sheets para links compartilhados, permissões e histórico de versões.**\n\nMantenha um orçamento compartilhado no Sheets se ele depender de IMPORTRANGE para atualizar preços ou totais de outro arquivo."
+      "h": "2cbbe36a334f",
+      "t": "Experimente o GridCraft ou o Calc se você gerencia o arquivo sozinho. **Continue com o Sheets para compartilhar links, permissões e histórico de versões.**"
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -633,12 +597,12 @@
       "t": "**Recursos do Excel que ainda não estão disponíveis** e fontes que não aparecem na lista. Algumas pessoas dizem que arquivos grandes ficam lentos ou congelam a janela. Uma pessoa perdeu trabalho."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "783e323325be",
-      "t": "Aplicativo muito rápido, bem melhor que o LibreOffice"
+      "h": "9b484f1bab27",
+      "t": "Usei o gridcraft e funcionou muito bem para o que eu precisava."
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Avaliações da loja de aplicativos do Linux, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

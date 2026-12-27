@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "Si se cambia desde AutoCAD, **¿puede enviar un dibujo editado de vuelta** con sus dimensiones, unidades y diseños de hoja intactos?"
+      "h": "fbd53ea78d5d",
+      "t": "Un cliente le envía un dibujo y le pide que mueva una pared. La verdadera prueba para una app de dibujo técnico gratuita es **devolver el dibujo con todo lo demás intacto**."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -429,8 +429,8 @@
       "t": "¿Se abrirán en Community los archivos de la versión de prueba de QCAD?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "ede60b2cbebe",
-      "t": "**La versión de prueba incluye el importador DWG de Professional.** QCAD Community no lo incluye. Community abrió algunos archivos DXF 2018, pero solo pudo guardar en DXF 2000 (R15). Conserva el original si necesitas un formato más reciente."
+      "h": "b973a35cd444",
+      "t": "**No.** La versión de prueba incluye el importador DWG de Professional. Community abrió algunos archivos DXF 2018, pero solo podía guardar en DXF 2000 (R15). Conserva el original si necesitas un formato más reciente."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "¿Puedo devolver el dibujo a alguien que usa AutoCAD?"
     },
     "alt:autocad:compat.body": {
-      "h": "0a61915b7c73",
-      "t": "**Conserva el DWG original.** Si tu cliente acepta DXF, envíale una copia con un cambio. Pídele que la edite en AutoCAD, cambie de presentación y compruebe los dibujos vinculados.\n\nLa aplicación CADCraft que obtienes aquí requiere DXF. Sus creadores advierten que la aplicación de escritorio independiente puede perder objetos al guardar en DWG. Un usuario comentó que un DWG guardado con CADCraft se abrió en AutoCAD, pero solo le permitió cambiar de presentación una vez."
+      "h": "a12492aa45c0",
+      "t": "**Conserva el DWG original.** Si DXF es aceptable, envía una copia con una edición y pide a quien la recibe que la abra en AutoCAD, pruebe a cambiar tu edición, cambie de diseños y compruebe los dibujos vinculados. La versión de Agent-Native de CADCraft necesita DXF, y sus creadores advierten de que la app de escritorio separada puede perder objetos al guardar DWG. Una persona informó de que un DWG guardado por CADCraft se abrió en AutoCAD pero solo dejó cambiar de diseños una vez."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",
@@ -517,8 +517,8 @@
       "t": "Abrió 18 de 20 dibujos"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "a28d1fd14311",
-      "t": "Catorce dibujos se veían bien en ambas apps, pero ninguno volvió con solo nuestra edición. CADCraft añadió una capa vacía a 17 copias. **Dos líneas debajo de las notas de perforación quedaron cortas** en un dibujo. AutoCAD no pudo abrir una copia guardada."
+      "h": "98343d4cad27",
+      "t": "Catorce dibujos se veían bien en ambas apps, pero ninguno volvió solo con nuestra edición. CADCraft añadió una capa vacía a 17 copias. Dos líneas bajo las notas de taladro quedaron cortadas en un dibujo. AutoCAD no pudo abrir una copia guardada."
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
@@ -529,8 +529,8 @@
       "t": "Abrió 18 de 20 dibujos"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "3629a7adcd60",
-      "t": "Ninguno volvió con solo nuestra edición. De los 12 dibujos que se veían bien en ambas apps, **tres cambiaron de unidades**. Todas las copias guardadas incorporaron tipos de línea sin usar, cuatro perdieron las pestañas de página y AutoCAD no pudo abrir una."
+      "h": "231980470abe",
+      "t": "Ninguno volvió solo con nuestra edición. De los 12 dibujos que se veían bien en ambas apps, tres cambiaron de unidades. Cada copia guardada ganó tipos de línea sin usar, cuatro perdieron pestañas de página y AutoCAD no pudo abrir una."
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",

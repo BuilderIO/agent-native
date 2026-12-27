@@ -621,8 +621,8 @@ function OverallPanel({
       weightOf[label] !== undefined &&
       !(label === "Compatibility" && product.cells[1]?.fileResult?.separate),
   );
-  const weights = counted.map(({ label, value, hiddenPerformance }) =>
-    value === null && !hiddenPerformance ? 0 : (weightOf[label] ?? 0),
+  const weights = counted.map(({ label, value }) =>
+    value === null ? 0 : (weightOf[label] ?? 0),
   );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
@@ -635,38 +635,20 @@ function OverallPanel({
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
           {counted.map(
-            (
-              {
-                label,
-                value,
-                standard,
-                reason,
-                sample,
-                fileResult,
-                hiddenPerformance,
-              },
-              i,
-            ) => (
+            ({ label, value, standard, reason, sample, fileResult }, i) => (
               <tr key={label}>
                 <th scope="row" className="py-1 text-start font-normal">
                   {english ? label : t(columnTextKeys[label] ?? label)}
                 </th>
                 <td className="py-1 text-end">
-                  {(value !== null || hiddenPerformance) &&
+                  {value !== null &&
                     t(pending ? "grades.scoreWeight" : "grades.gradeWeight", {
                       n: Math.round((100 * (weights[i] ?? 0)) / sum),
                     })}
                 </td>
                 <td className="py-1 ps-3 text-end">
                   {value === null ? (
-                    gradeText(
-                      {
-                        value,
-                        reason,
-                        hiddenPerformance,
-                      },
-                      textCopy,
-                    )
+                    gradeText({ value, reason }, textCopy)
                   ) : (
                     <Grade
                       value={value}
@@ -730,7 +712,6 @@ export function gradePanels({
           {
             label: gradeColumns.at(i + 1) ?? "",
             value: cell.value ?? null,
-            hiddenPerformance: cell.hiddenPerformance,
             reason: cell.reason,
             standard: cell.standard,
             range: cell.range,

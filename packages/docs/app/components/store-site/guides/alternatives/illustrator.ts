@@ -328,13 +328,13 @@ export const illustratorAlternatives: AlternativesGuide = {
         {
           app: "Inkscape",
           cells: [
-            { status: "partial", text: "11 of 12 opened in Inkscape 1.2.2" },
+            { status: "partial", text: "11 of 12 .ai files opened" },
             { status: "missing", text: "No .ai in Save As list" },
             {
               status: "partial",
               text: "The SVG kept our edit in Inkscape",
             },
-            "All 11 files with a PDF copy opened, but an older PostScript file didn’t. In a separate check with Inkscape 1.4.3, **only the map with PDF artwork appeared**. We didn’t check the edited SVG back in Illustrator.",
+            "Inkscape opened all 11 files containing a PDF copy but rejected an older PostScript file. We haven’t repeated this in the newer version or checked the edited SVG back in Illustrator.",
           ],
         },
       ],

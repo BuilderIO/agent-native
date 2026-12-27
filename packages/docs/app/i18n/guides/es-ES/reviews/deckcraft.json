@@ -13,48 +13,48 @@
       "t": "Una alternativa gratuita y de código abierto a PowerPoint"
     },
     "rev:deckcraft:reason": {
-      "h": "34e5ffbf01e2",
-      "t": "DeckCraft coloca las pestañas y las notas del presentador donde esperan encontrarlas quienes usan PowerPoint. **Ensaye con sus propias diapositivas**, porque las fuentes y las animaciones pueden cambiar."
+      "h": "5f857641f884",
+      "t": "DeckCraft para Mac coloca las pestañas y las notas del presentador donde las esperan los usuarios de PowerPoint. **Comprueba primero tus fuentes.** La versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:headline": {
-      "h": "41d12b489e98",
-      "t": "¿Se sentirán como en casa quienes usan PowerPoint?"
+      "h": "7c9489c58624",
+      "t": "¿Qué tal es DeckCraft si ya conoces PowerPoint?"
     },
     "rev:deckcraft:body": {
-      "h": "01a420b4ac25",
-      "t": "**El clasificador de diapositivas y el panel de notas funcionan de forma muy parecida a los de PowerPoint.** Arrastre una diapositiva hasta su sitio y luego haga clic en su título para reescribirlo."
+      "h": "32bfb945a6a6",
+      "t": "**Puedes trabajar en toda la presentación o en una diapositiva cada vez.** Al igual que en PowerPoint, usa el clasificador de diapositivas para ordenar el argumento y, después, haz clic en un título de una diapositiva para reescribirlo."
     },
     "rev:deckcraft:result": {
       "h": "4de137bf3d89",
       "t": "Si estás acortando una presentación para ajustarte al tiempo, puedes ocultar una diapositiva sin borrarla. Deja la explicación más larga en las notas de debajo."
     },
     "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "Compruebe el diseño en el ordenador desde el que vaya a presentar. Algunas diapositivas se veían distintas aquí, aunque los cambios sí aparecían al abrirlas en PowerPoint."
+      "h": "3951816ccdea",
+      "t": "Ensaya con la versión desde la que harás la presentación. Todas las presentaciones conservaron nuestros cambios al volver a PowerPoint, pero algunas diapositivas se veían distintas en el editor web."
     },
     "rev:deckcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**Ensaye las diapositivas que se van mostrando paso a paso.** DeckCraft solo es compatible con algunas animaciones de PowerPoint.\n\nDeckCraft incluye un servidor MCP que permite a un agente de programación editar diapositivas. Para las macros de PowerPoint, seguirá necesitando PowerPoint, ya que DeckCraft no puede abrir archivos .pptm."
+      "h": "1212aaacbff6",
+      "t": "**Ensaya cualquier diapositiva que se construya paso a paso.** La documentación de DeckCraft solo incluye algunos de los efectos de animación de PowerPoint.\n\nLa guía de DeckCraft describe un servidor MCP que permite a un agente de programación editar diapositivas. Sigue usando PowerPoint si automatizas cambios con macros, porque DeckCraft no puede abrir presentaciones .pptm."
     },
     "rev:deckcraft:takeaway": {
-      "h": "485ef25e7b56",
-      "t": "**Elija DeckCraft para las presentaciones que prepare usted mismo** si puede ensayar en el ordenador desde el que vaya a presentar. Si necesita una fuente corporativa, use la app para Mac con la fuente instalada.\n\n**Siga usando PowerPoint para vídeos, animaciones complejas o gráficos que tenga que actualizar un compañero.** Al ensayar podrá comprobar si se reproduce un vídeo, pero no si siguen estando los datos del gráfico."
+      "h": "805a1cd09698",
+      "t": "**Elija DeckCraft si escribe sus propias presentaciones** y puede ensayarlas en el ordenador que vaya a usar. Para utilizar una tipografía de empresa, use la aplicación de escritorio con la fuente instalada, ya que la versión web no puede usar las fuentes de su ordenador.\n\n**Conserve PowerPoint para vídeos, animaciones complejas o gráficos que un compañero tenga que actualizar.**\n\nUn ensayo le permite comprobar si el vídeo se reproduce. No le indica si la hoja de cálculo que hay detrás de un gráfico sigue disponible."
     },
     "rev:deckcraft:feedback": {
-      "h": "615e661943df",
-      "t": "Los problemas citados aquí proceden de incidencias de GitHub y describen dificultades que encontraron algunos usuarios. No cuentan para la nota de opiniones de los usuarios."
+      "h": "e6627c3c88ed",
+      "t": "La mayoría de las opiniones de los usuarios sobre DeckCraft proceden de su sistema de seguimiento de problemas, donde la gente informa cuando algo falla. Las citas de GitHub que se muestran aquí no se incluyen en el recuento de opiniones de los usuarios."
     },
     "rev:deckcraft:desc": {
       "h": "04cc0bda0961",
       "t": "DeckCraft es un editor gratuito y de código abierto para presentaciones que escribes tú, con pestañas, miniaturas y notas del presentador en los lugares habituales de PowerPoint. Los vídeos y las animaciones complejas requieren ensayos, y la versión web no puede usar las fuentes instaladas en tu ordenador."
     },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "¿Su presentación de PowerPoint **conservará las fuentes personalizadas y las animaciones** cuando la muestre en DeckCraft?"
+      "h": "f884b7ce5010",
+      "t": "DeckCraft reúne herramientas de PowerPoint conocidas en un editor de diapositivas gratuito. ¿**Se conservarán las fuentes personalizadas y las animaciones** de una presentación de empresa en el ordenador desde el que la presente?"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -65,12 +65,12 @@
       "t": "**Tienes las notas del presentador a mano.** Están justo debajo de la diapositiva mientras escribes, así que puedes pasar una explicación larga fuera de la pantalla."
     },
     "rev:deckcraft:v.good[2]": {
-      "h": "212ebd1a767f",
-      "t": "**Puede trabajar sin cuenta ni suscripción.** La app de escritorio funciona sin conexión en Mac, Windows y Linux. No incluye un asistente de IA."
+      "h": "32add595bd5f",
+      "t": "**No hace falta registrarse.** No necesitas una cuenta ni una suscripción, no incluye un asistente de IA y la app de escritorio funciona sin conexión en Mac, Windows y Linux."
     },
     "rev:deckcraft:v.bad[0]": {
-      "h": "b8bd65ba52ae",
-      "t": "**Las fuentes corporativas pueden cambiar.** La versión que instala aquí no puede usar las fuentes de su ordenador. DeckCraft para Mac sí puede."
+      "h": "c6dbc5441b5b",
+      "t": "**Comprueba qué fuentes necesitas.** Get instala la versión web, así que, si necesitas una fuente instalada en el ordenador, usa la aplicación de escritorio."
     },
     "rev:deckcraft:v.bad[1]": {
       "h": "cdfb3c8c5c5d",
@@ -128,10 +128,6 @@
       "h": "6930125afdf6",
       "t": "¿Qué debería comprobar antes de devolver una presentación?"
     },
-    "rev:deckcraft:compat.body": {
-      "h": "0179455dd769",
-      "t": "**Pida a su compañero que cambie un número del gráfico.** Un gráfico puede seguir pareciendo correcto aunque haya perdido la hoja de cálculo que permite actualizarlo."
-    },
     "rev:deckcraft:compat.evidence": {
       "h": "23ca45dc6421",
       "t": "Pruebas de DeckCraft con libros incrustados"
@@ -141,8 +137,8 @@
       "t": "Lo que aportas"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "Conserve el original hasta que su compañero confirme que aún puede editar los datos del gráfico."
+      "h": "bdac0fb27183",
+      "t": "Antes de devolver la presentación, asegúrate de que la siguiente persona pueda seguir editando los datos del gráfico. Conserva el original hasta que te lo confirme."
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,32 +153,32 @@
       "t": "12 de 19 archivos se veían bien"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "4085844008bd",
-      "t": "Revisamos cinco diapositivas por presentación. Las 19 presentaciones conservaron nuestro cambio al abrirse en PowerPoint y 18 se veían bien allí."
+      "h": "ca70d386fb6b",
+      "t": "Comprobamos cinco diapositivas de cada presentación en la versión web de DeckCraft. Al volver a PowerPoint, las 19 presentaciones conservaron nuestra edición y 18 se veían bien."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "0b44a98dd0f8",
       "t": "Pruebas de DeckCraft: se pueden perder datos"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "92b2ec67fec7",
-      "t": "Al editar el gráfico se puede **eliminar el libro de Excel que lo contiene**, y los datos dejan de poder editarse."
+      "h": "08ce51fb919c",
+      "t": "Al editar el gráfico se puede eliminar el libro de Excel que hay detrás, así que los datos dejan de ser editables."
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "t": "Se abre, pero se pierden elementos"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "307af0b1dd60",
-      "t": "**Se pueden perder animaciones y enlaces**. Antes, convierta los elementos importantes en PowerPoint."
+      "h": "e5980c581da7",
+      "t": "Se pueden perder animaciones y enlaces. Convierte los elementos importantes en PowerPoint primero."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",
       "t": "¿Puedo confiar en DeckCraft para una presentación en directo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "ea1975355531",
-      "t": "**Ensaye con la pantalla del público conectada.** DeckCraft abre sus notas en una ventana aparte, pero un presentador vio que esa ventana también aparecía en la pantalla compartida.\n\nPase las notas a su propia pantalla y compruebe qué ve el público. Puede preparar transiciones sencillas de forma parecida a como lo haría en PowerPoint.\n\nDeckCraft incluye 64 efectos de animación y no admite vídeos WMV. Algunos usuarios informaron de un cierre inesperado en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux."
+      "h": "2dc8a5dcdcdf",
+      "t": "**Para una charla sencilla, sí. Ensaya en el ordenador de presentación si dependes de vídeos o animaciones.** Los controles de transición conocidos facilitan planificar cómo da paso una diapositiva a la siguiente.\n\nLa documentación de DeckCraft incluye 64 efectos de animación y descarta los vídeos WMV. Algunos usuarios han informado de un cierre inesperado en un MacBook Pro con Touch Bar y de un vídeo que no arrancaba en Linux.\n\n**Comprueba lo que ve el público.** Un presentador compartió sus notas por error cuando las dos ventanas aparecieron en la misma pantalla.\n\nMueve las notas a tu propia pantalla antes de empezar."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -241,8 +237,8 @@
       "t": "¿Mis diapositivas de PowerPoint se verán igual en DeckCraft?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Una fuente distinta puede hacer que un título pase a una segunda línea.** El clasificador de diapositivas ayuda a detectar títulos demasiado largos, pero amplíe la vista para comprobar las etiquetas pequeñas.\n\nDeckCraft advierte de que las letras árabes o hebreas pueden aparecer como cuadros. En Mac, la app de escritorio independiente usa las fuentes instaladas, aunque un usuario siguió teniendo problemas con una fuente árabe."
+      "h": "d2de60d942d5",
+      "t": "**La versión web puede cambiar el diseño, sobre todo si la presentación usa fuentes personalizadas.** Los títulos demasiado apretados se ven en el clasificador de diapositivas, pero las etiquetas pequeñas requieren una revisión más detenida.\n\nLas instalaciones de la versión web con Get no pueden usar las fuentes de tu ordenador, y la documentación de DeckCraft advierte que puede mostrar recuadros en lugar de letras árabes o hebreas.\n\nDeckCraft para Mac usa las fuentes instaladas, aunque un usuario informó de problemas con una fuente árabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -277,8 +273,8 @@
       "t": "¿Puedo reutilizar diapositivas, imágenes y texto en DeckCraft?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**No puede copiar diapositivas ni formas entre dos ventanas de DeckCraft.** Si no aparece una imagen pegada, use el botón Picture. Algunos usuarios informaron de este problema en varios sistemas.\n\nPara pegar texto desde otra app, pruebe el atajo de teclado. Según algunos usuarios, el botón Paste y la opción Paste del menú contextual pueden borrar el texto seleccionado sin insertar el nuevo.\n\nSi ocurre, pulse Deshacer. No hemos probado por nuestra cuenta a pegar desde otras apps."
+      "h": "23ecef28a176",
+      "t": "**Es más fácil revisar un título que montar una presentación nueva a partir de diapositivas antiguas.** Para pegar texto desde otra aplicación, es más seguro usar el atajo de teclado que el botón Paste o la opción Paste del menú contextual.\n\nAlgunos usuarios dicen que ambas opciones pueden borrar el texto seleccionado sin insertar lo que copiaron de otra aplicación.\n\nSi ocurre, pulsa Undo.\n\nNo se pueden copiar diapositivas ni formas entre dos ventanas de DeckCraft. Sigue abierta una incidencia sobre imágenes copiadas que no aparecen en varios sistemas, así que, si te pasa, usa el botón Picture.\n\nNo hemos probado por nuestra cuenta a pegar desde otras aplicaciones."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -491,22 +487,6 @@
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
-    },
-    "rev:deckcraft:note:pictures-and-charts": {
-      "h": "0cacb717c7c9",
-      "t": "Ambas permiten añadir imágenes y gráficos. En PowerPoint para Mac, al cambiar los números se actualizó el gráfico. DeckCraft solo permite editar parcialmente los datos subyacentes."
-    },
-    "rev:deckcraft:note:themes": {
-      "h": "9a98cd4c6b9c",
-      "t": "Ambas permiten aplicar colores, fuentes y diseños a toda una presentación mediante un tema o un patrón de diapositivas."
-    },
-    "rev:deckcraft:note:shapes": {
-      "h": "41fab018db41",
-      "t": "Ambas permiten escribir dentro de formas, alinearlas y elegir cuál queda delante."
-    },
-    "rev:deckcraft:note:tables": {
-      "h": "20f5fdd98d9f",
-      "t": "Ambas permiten insertar una tabla y editar sus celdas directamente en la diapositiva."
     }
   }
 }

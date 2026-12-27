@@ -1,44 +1,44 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "3d48a82eea24",
-      "t": "고객이 Lucidchart에서 만든 다이어그램을 계속 편집하고 싶어 합니다. **전체를 다시 그리지 않고 무료 편집기로 옮길 수 있을까요?**"
+      "h": "d752135c8237",
+      "t": "**유료 Visio 내보내기를 쓰거나 다시 만들기 어려운 다이어그램이라면 Lucidchart를 유지하세요.** 새 작업에는 그리는 방식에 맞는 무료 편집기를 선택하세요."
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
       "t": "함께 스케치할 때는 Excalidraw가 잘 맞고, 코드로 추적할 수 있는 텍스트를 다이어그램으로 바꾸려면 Mermaid Live Editor가 좋습니다. 데이터베이스 테이블에는 drawDB를, 고객에게 보낼 정식 다이어그램에는 draw.io를 선택하세요."
     },
     "alt:lucidchart:orig.intro": {
-      "h": "79cd20d336ea",
-      "t": "Lucidchart는 브라우저에서 팀이 **정식 도형을 사용하고 실시간으로 편집**할 수 있게 해 줍니다. Visio로 내보내려면 유료 요금제가 필요합니다."
+      "h": "fbc0c9dfda71",
+      "t": "Lucidchart는 거의 모든 종류의 완성도 높은 다이어그램을 만들 수 있는 팀용 웹 앱입니다."
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "208d8f497f95",
-      "t": "Lucidchart는 **정식 아이콘 팩과 팀 실시간 편집** 기능을 갖춘 세련된 종합 도구입니다. 다만 여기서 언급하는 내용은 모두 Lucid의 자체 페이지와 사용자 의견을 바탕으로 합니다."
+      "h": "33b8950fdd71",
+      "t": "Lucidchart는 정식 아이콘 팩과 실시간 팀 편집 기능을 갖춘 균형 잡힌 편집기입니다. 다만 여기서 언급한 내용은 모두 Lucid의 자체 페이지와 사용자 의견을 바탕으로 했습니다."
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
       "t": "**완성도 높은 아이콘을 바로 끌어다 놓을 수 있습니다.** Lucidchart에는 순서도와 클라우드 시스템용 라이브러리가 있으며, 한 사용자는 기본 AWS 아이콘을 칭찬합니다. 일부 라이브러리는 유료 요금제가 필요합니다."
     },
     "alt:lucidchart:orig.rev.good[1]": {
-      "h": "392b5e94b650",
-      "t": "**데이터로 다이어그램을 만들 수 있습니다.** 무료 요금제에서도 스프레드시트를 조직도로 바꾸거나 데이터베이스 구조를 표로 가져올 수 있습니다."
+      "h": "d684fa7529a4",
+      "t": "**데이터로 다이어그램을 만들 수 있습니다.** Lucid의 안내에 따르면 무료 요금제에서도 스프레드시트를 조직도에 가져오거나 데이터베이스 구조를 읽어 테이블로 만들 수 있습니다."
     },
     "alt:lucidchart:orig.rev.good[2]": {
-      "h": "b6a136ce81da",
-      "t": "**팀원들이 정확한 단계에 댓글을 남길 수 있습니다.** 팀원들이 함께 편집하는 동안 검토자는 수정이 필요한 도형에 댓글을 고정할 수 있습니다."
+      "h": "bcfaa9a87474",
+      "t": "**팀원들이 특정 단계에 댓글을 남길 수 있습니다.** Lucid의 안내에는 실시간 편집과 도형에 고정하는 댓글 기능이 소개되어 있어 정식 검토에 적합합니다."
     },
     "alt:lucidchart:orig.rev.bad[0]": {
       "h": "22bf4c692b9c",
       "t": "**무료 요금제에서는 편집 가능한 다이어그램이 세 개로 제한**되어 있어 자주 사용하려면 유료 요금제가 필요합니다."
     },
     "alt:lucidchart:orig.rev.bad[1]": {
-      "h": "26d77b19b622",
-      "t": "**버전 기록은 추가 비용이 듭니다.** Team 요금제 이상이 필요합니다."
+      "h": "983ff7e0b82a",
+      "t": "**버전 기록은 추가 비용이 듭니다.** Lucid의 요금제 표에는 Team 요금제부터 제공된다고 나와 있습니다."
     },
     "alt:lucidchart:orig.rev.bad[2]": {
-      "h": "33c3d53fff01",
-      "t": "**오프라인 작업은 미리 준비해야 합니다.** 연결을 끊기 전에 다이어그램을 열고 탭을 계속 열어 두세요. 오프라인에서는 다른 다이어그램을 열 수 없습니다."
+      "h": "739b93e11bab",
+      "t": "**오프라인 작업에는 준비가 필요합니다.** Lucid에 따르면 연결을 끊기 전에 다이어그램을 열고 해당 탭을 계속 열어 두어야 합니다. 오프라인에서는 다른 다이어그램을 열 수 없습니다."
     },
     "alt:lucidchart:orig.rev.q[0].text": {
       "h": "0d2c2c42fee0",
@@ -113,8 +113,8 @@
       "t": "Lucidchart에 관한 Lucid 안내"
     },
     "alt:lucidchart:app:excalidraw.intro": {
-      "h": "d194db1d7614",
-      "t": "Excalidraw는 함께 **프로세스를 스케치할 수 있는** 무료 브라우저 화이트보드입니다."
+      "h": "6308c2b6548a",
+      "t": "Excalidraw는 함께 프로세스를 스케치할 수 있는 무료 브라우저 화이트보드입니다."
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -169,12 +169,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].text": {
-      "h": "17507e468d6e",
-      "t": "저는 디지털 보드를 여러 가지 번갈아 쓰는 편인데, Excalidraw는 빠르게 쓰기 좋은 도구라 자주 찾습니다."
+      "h": "bca7e4bb8847",
+      "t": "Excalidraw에서는 충분히 괜찮은 디자인으로 만족할 수 있어요."
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].source": {
-      "h": "cd83a769da65",
-      "t": "TidBITS Talk, 2025"
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     },
     "alt:lucidchart:app:excalidraw.rev.q[2].text": {
       "h": "8e545af6db08",
@@ -233,8 +233,8 @@
       "t": "Excalidraw 요금제"
     },
     "alt:lucidchart:app:mermaid.intro": {
-      "h": "0a3dd2e030ff",
-      "t": "Mermaid Live Editor는 **자주 업데이트하는 다이어그램**에 적합합니다. 텍스트를 편집하면 무료 편집기가 그림을 알아서 다시 배치합니다."
+      "h": "d34fa0a3dae2",
+      "t": "자주 업데이트하는 다이어그램에는 Mermaid Live Editor가 잘 맞습니다. 텍스트를 수정하면 무료 편집기가 그림을 자동으로 재배치합니다."
     },
     "alt:lucidchart:app:mermaid.slides[0].alt": {
       "h": "004050f73a27",
@@ -345,8 +345,8 @@
       "t": "Lucid 요금제"
     },
     "alt:lucidchart:app:drawdb.intro": {
-      "h": "d9a8f882cd51",
-      "t": "drawDB를 선택하면 **데이터베이스 테이블을 배치하고 SQL을 무료로 생성**할 수 있습니다."
+      "h": "d53ce33f24c1",
+      "t": "데이터베이스 테이블을 배치하고 SQL을 무료로 생성하려면 drawDB를 선택하세요."
     },
     "alt:lucidchart:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -457,8 +457,8 @@
       "t": "drawDB 요금 및 자주 묻는 질문"
     },
     "alt:lucidchart:app:drawio.intro": {
-      "h": "3d2c3b1f8440",
-      "t": "draw.io는 정식 다이어그램에 쓸 수 있는 **무료 템플릿과 도형 라이브러리**를 제공합니다. Lucidchart에서 작업물을 가져온다면 VSDX 사본으로 시도해 보세요."
+      "h": "6b60041bebba",
+      "t": "정식 다이어그램을 만들 때는 draw.io의 무료 템플릿과 도형 라이브러리를 사용해 보세요. Lucidchart에서 작업물을 가져온다면 VSDX 사본을 사용해 보세요."
     },
     "alt:lucidchart:app:drawio.rev.intro": {
       "h": "7a4f955f77ac",
@@ -537,8 +537,8 @@
       "t": "Lucidchart 다이어그램을 열 수 있나요?"
     },
     "alt:lucidchart:compat.body": {
-      "h": "51f47e967583",
-      "t": "**옮긴 뒤에는 일부를 다시 손봐야 할 수 있습니다.** 다이어그램을 draw.io에 붙여넣어 볼 수는 있지만, 이 방법은 테스트하지 않았습니다.\n\nLucidchart는 draw.io 파일을 가져올 수 있지만, 편집하거나 Mermaid 다이어그램을 다시 가져오려면 유료 요금제가 필요합니다. Lucidchart가 나열한 Mermaid 다이어그램 유형 11개에는 스윔레인이 없습니다."
+      "h": "bfa74c35412d",
+      "t": "**옮긴 뒤 손볼 부분이 생길 수 있습니다.** draw.io에서는 다이어그램을 복사해 붙여넣어 볼 수 있습니다. 반대로 Lucidchart는 draw.io 파일을 가져올 수 있지만, 편집하려면 유료 요금제가 필요합니다. Mermaid로 되돌릴 때도 유료 요금제가 필요하며, Lucidchart에 나열된 Mermaid 유형 11개에는 스윔레인이 포함되지 않습니다."
     },
     "alt:lucidchart:compat.evidence": {
       "h": "4ef987618562",
@@ -597,8 +597,8 @@
       "t": "SQL 파일 읽기 가능"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "478385f6bc91",
-      "t": "Lucidchart의 **SQL 내보내기에서는 관계가 빠지므로**, 테이블을 다시 연결할 수 있도록 다이어그램을 보관하세요. 여기서는 공개된 샘플 데이터베이스 SQL 파일 10개 중 5개를 열어 보았습니다. 각 파일에 맞는 데이터베이스 유형을 선택하고 열기만 했습니다. 나머지 5개는 구문 오류로 중단됐으며, 대개 CREATE TABLE 이후의 문에서 오류가 났습니다. Lucidchart에서 만든 SQL 내보내기 파일은 테스트하지 않았습니다. 뷰가 빠졌는지도 확인하세요. PostgreSQL 파일을 가져온 뒤 뷰 하나가 누락됐습니다."
+      "h": "a2b2b2887828",
+      "t": "Lucidchart의 SQL 내보내기에는 관계 정보가 빠지므로, 테이블을 다시 연결할 수 있도록 다이어그램을 보관하세요. 여기서 공개 샘플 데이터베이스 SQL 파일 10개 중 5개를 열었습니다. 열기만 테스트했으며, 각 파일에 맞는 데이터베이스 유형을 선택했습니다. 나머지 5개는 구문 오류로 열리지 않았고, 대개 CREATE TABLE 이후의 구문에서 멈췄습니다. Lucidchart에서 만든 SQL 내보내기 파일은 테스트하지 않았습니다. 누락된 뷰도 확인하세요. PostgreSQL 파일의 뷰 하나는 가져온 뒤 누락되었습니다."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,64 +609,16 @@
       "t": "확인하지 않음"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "b07513f8abfc",
-      "t": "VSDX 파일은 10개 모두 열렸지만, draw.io가 두 파일에서 일반 아포스트로피를 프라임 기호로 바꿨습니다. 별도 테스트에서는 **오래된 VDX 파일 10개 중 0개가 열렸습니다**. 복사 및 붙여넣기나 JSON은 테스트하지 않았습니다."
-    },
-    "orig:lucidchart:plans": {
-      "h": "6983b5378e41",
-      "t": "Lucidchart의 무료 요금제에서는 **다이어그램 3개를 편집**할 수 있습니다."
-    },
-    "orig:lucidchart:guideLink": {
-      "h": "41918947e2aa",
-      "t": "Lucidchart 대안 보기"
-    },
-    "orig:lucidchart:ch[0].fit": {
-      "h": "2323f7304df6",
-      "t": "Visio 파일을 매일 주고받는 사무실용"
-    },
-    "orig:lucidchart:ch[1].fit": {
-      "h": "da34e12f32ef",
-      "t": "Mac에서 정밀한 그림을 그릴 때"
-    },
-    "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "세 가지 작업 모두 Excalidraw가 더 빨랐습니다. 큰 좌석 배치도를 다시 정리할 때는 **실행 취소가 가장 큰 차이를 만들었습니다**. Excalidraw에서는 차트당 약 0.17초, draw.io에서는 0.37초가 걸렸습니다."
-    },
-    "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "세 차례 진행한 좌석 배치도 8개의 중앙값 · 2026년 12월 26일"
-    },
-    "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "2026년 12월 26일, 테스트 페이지에서 draw.io 웹 편집기 전체 버전 33.0.9와 Excalidraw 0.18.1의 로컬 사본을 오프라인으로 실행했습니다. CPU 코어 10개, 메모리 16 GB, macOS 26.6.2를 갖춘 M4 Mac mini 한 대에서 헤드리스 Chrome 159.0.8154.113을 사용했습니다. 각 편집기를 먼저 실행하는 순서는 번갈아 바꿨습니다. 표시된 시간은 세 차례 측정한 총 시간의 중간값이며, 매 차례 좌석 배치도 8개를 포함합니다. 차트당 최대 100 ms 차이는 같은 것으로 계산해, 실행 취소 시간에서만 draw.io가 점수를 잃었습니다."
-    },
-    "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "좌석 3,240개가 있는 차트에서 Excalidraw는 차트를 약 31 ms 더 빨리 열었고 좌석 전체를 약 49 ms 더 빨리 옮겼습니다. 첫 번째 차례에서 Excalidraw의 실행 취소 두 번은 각각 약 0.4초가 걸렸습니다. 두 측정값 모두 그대로 포함했습니다. 각 작업은 완성된 차트가 표시되고 페이지가 다시 반응할 때까지 시간을 쟀습니다. 드래그 시간을 재기 전에 좌석을 선택했습니다. 차트를 열 때는 편집한 draw.io 차트를 나갈지 묻는 Chrome의 확인 창이 포함됩니다. 별도 확인에서 자동으로 응답하는 데 창마다 약 11 ms가 걸렸고 등급에는 영향을 주지 않았습니다. Lucidchart는 이 테스트에 포함하지 않았습니다. 이 결과는 호스팅 서비스, draw.io 데스크톱 앱, 텍스트와 연결선이 있는 다이어그램에는 적용되지 않습니다."
-    },
-    "orig:lucidchart:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "측정 방법과 모든 실행 결과"
-    },
-    "orig:lucidchart:perf.short[21baa1cbaa90]": {
-      "h": "c3bb856d1407",
-      "t": "차트 열기"
-    },
-    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
-      "h": "e0a96b785ba2",
-      "t": "좌석 이동"
-    },
-    "orig:lucidchart:perf.short[1743c037e0b3]": {
-      "h": "f99e7d13c81a",
-      "t": "이동 실행 취소"
+      "h": "84f2c1cc5113",
+      "t": "VSDX 파일 10개가 모두 열렸지만, draw.io에서 두 파일의 일반 아포스트로피가 프라임 기호로 바뀌었습니다. 별도 테스트에서는 더 오래된 VDX 파일 10개 중 0개가 열렸습니다. 복사해 붙여넣기와 JSON은 테스트하지 않았습니다."
     },
     "cmp:lucidchart:gridIntro": {
       "h": "cc82b211b3bf",
       "t": "**다이어그램을 다시 보낼 방법을 확인하세요.** Lucidchart에서는 유료 요금제로 Visio 내보내기를 사용할 수 있습니다. draw.io에서는 Atlassian 에디션이 있어야 내보낼 수 있습니다."
     },
     "cmp:lucidchart:takeaway": {
-      "h": "9308646866c9",
-      "t": "다이어그램을 대화에서 시작하고 세련된 표현보다 속도가 중요하다면 Excalidraw로 전환하세요.\n\n다이어그램을 문서나 코드에 넣고 자주 바꾼다면 Mermaid Live Editor로 전환하세요.\n\n주로 데이터베이스를 설계한다면 drawDB로 전환하세요.\n\n템플릿을 사용해 정식 다이어그램을 만든다면 draw.io를 선택하세요. 공유하기 전에 가져온 레이블을 확인하세요.\n\n**팀에서 정식 다이어그램 라이브러리를 공유하거나**, 클라우드 및 비즈니스 아이콘이 필요하거나, Visio 파일을 주고받는다면 Lucidchart를 계속 사용하세요. Visio로 내보내려면 유료 요금제가 필요합니다.\n\n다시 만들 여력이 없다면 원본을 보관하세요."
+      "h": "ab992391d735",
+      "t": "다이어그램이 대화에서 시작되고 다듬기보다 속도가 중요하다면 Excalidraw로 전환하세요.\n\n다이어그램을 문서나 코드에 넣고 자주 수정한다면 Mermaid Live Editor로 전환하세요.\n\n데이터베이스 설계가 주된 작업이라면 drawDB로 전환하세요.\n\n템플릿으로 정식 다이어그램을 만든다면 draw.io를 선택하세요. 공유하기 전에 가져온 레이블을 확인하세요.\n\n**팀에서 정식 다이어그램 라이브러리를 공유하거나**, 클라우드 및 비즈니스 아이콘이 필요하거나 Visio 파일을 주고받는다면 Lucidchart를 계속 사용하세요."
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",

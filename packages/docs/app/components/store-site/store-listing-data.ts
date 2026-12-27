@@ -48,9 +48,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "Make layered posters and covers on a zoomable canvas on an Apple silicon Mac with macOS 26 or later. Recent files can appear in other copies of Compositor.",
     features: [
-      "Hide part of a layer with a mask",
-      "Zoom in close and find your place with the Navigator",
-      "Export a PNG to share",
+      "Compose images in layers",
+      "Zoom in for detail work",
+      "Keep the whole canvas in view with the built-in Navigator",
     ],
   },
   helio: {
@@ -278,8 +278,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "Brave Browser is a free, open-source alternative to Google Chrome that blocks ads and trackers by default. Pages load without the clutter, and you can adjust protection for any individual site.",
     features: [
-      "Import bookmarks from Chrome",
-      "Choose which sites can use third-party cookies",
+      "Block ads and trackers by default",
+      "Adjust Shields for an individual site",
       "Ask Leo to summarize a long article",
       "Browse the web with a Chromium-based engine",
     ],
@@ -521,9 +521,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
-      "Track active users over time",
-      "Compare trial signups by device",
-      "See which signup step loses the most people",
+      "Review product usage on dashboards",
+      "Analyze funnels step by step",
+      "Explore session insights",
       "Connect to your own PostHog Cloud project",
       "Customize this window without changing your PostHog project",
     ],
@@ -729,9 +729,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "CADCraft is a free, open-source alternative to AutoCAD for drafting precise 2D drawings such as floor plans and technical details. Geometry is defined by dimensions and coordinates, so a drawing shows exactly how something should be built.",
     features: [
-      "Place walls and holes by their coordinates",
-      "Snap lines to endpoints and intersections",
-      "Keep furniture on a separate layer",
+      "Draft floor plans, technical details and measured layouts",
+      "Define geometry with exact dimensions and coordinates",
+      "Create precise 2D drawings for architecture and engineering",
       "Communicate how something should be built",
     ],
   },
@@ -740,10 +740,10 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
     features: [
-      "Drop a material on a model to create a fill layer",
-      "Paint on the flat texture and see the stroke on the model",
-      "Adjust roughness to change how a surface catches light",
-      "Export color and roughness maps",
+      "Paint directly on the surface of a 3D model",
+      "Texture game props, characters and digital sets",
+      "Show how light catches polished or scuffed surfaces",
+      "Start from a model and build up its look",
     ],
   },
   materialcraft: {
@@ -763,11 +763,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
-      "Give a flat sketch thickness to make a solid",
-      "Round the corners of a mounting plate",
-      "Keep several sizes of one part in a single design",
-      "Inspect the inside of a part in a section view",
-      "Model the spiral of a screw thread",
+      "Start from a measured drawing and make it a solid",
+      "Refine the shape of mechanical parts",
+      "Change a dimension and update dependent features",
+      "Design objects you plan to build",
+      "Keep the design steps stored in the model",
     ],
   },
   fontcraft: {

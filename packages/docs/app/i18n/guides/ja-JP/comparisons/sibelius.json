@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "497d629c3612",
-      "t": "Sibelius は、スコアの五線が8段を超えるまでは無料です。MuseScore Studio や LilyPond に乗り換えた場合、**以前のスコアを開けますか？演奏者が無理なく譜めくりできる状態を保てますか？**"
+      "h": "7ba73b941a7f",
+      "t": "Sibeliusは、譜表が8段を超えるまでは無料で使えます。MuseScore StudioとLilyPondにはそのような制限はありませんが、**乗り換えると、これまでの楽譜や演奏者用のパート譜、ページめくりに影響が出る可能性があります**。"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -17,12 +17,12 @@
       "t": "Sibelius Ultimate でギター2本の楽譜を開いた画面。「Notations」ツールの下に音符とタブ譜が表示されています"
     },
     "alt:sibelius:orig.slides[0].caption": {
-      "h": "3a0dd86b3da5",
-      "t": "有料の Ultimate 版で、標準記譜法とタブ譜を使った2本のギターのスコアを表示しています。"
+      "h": "7d42e899bc6f",
+      "t": "有料版の Ultimate です。Sibelius は Avid の商標です。Avid はこのガイドとは関係ありません。"
     },
     "alt:sibelius:orig.rev.intro": {
-      "h": "3c3908fe3260",
-      "t": "**スコアの音符を変更すると、リンクされたパートすべてに反映されます。** パートの見た目を細かく調整するなら、Sibelius Ultimate が最も自由度の高い選択肢です。"
+      "h": "eb94e297bcf9",
+      "t": "コンサート当日の朝に指揮者から変更を求められても、総譜を修正し、影響するパートを確認できます。Sibelius Ultimate なら、パートを最も細かく調整できます。"
     },
     "alt:sibelius:orig.rev.good[0]": {
       "h": "30e85dfebe65",
@@ -101,16 +101,16 @@
       "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "dd5fd3f30c9e",
-      "t": "**MuseScore Studio は、教師、編曲者、地域のグループに向いています**。誰でも料金を払わずにスコアを開けます。1度書けば、各演奏者がリンクされた自分のパートを使えます。"
+      "h": "390057f5b54a",
+      "t": "MuseScore Studio は、誰でも無料で楽譜を開けるため、教師や編曲者、地域の音楽団体に向いています。楽譜を一度作れば、各奏者に連動したパートを用意できます。"
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
       "h": "6c8198835648",
       "t": "**総譜の変更は各パートにも反映されます。**各奏者のパートは総譜と連動し、それぞれ別のタブで開きます。弦楽四重奏なら、チェロのタブに切り替えるだけで、その奏者に渡る譜面を確認できます。"
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
-      "h": "8bcb18d9850c",
-      "t": "**パートをまとめて配布できます。** MuseScore Studio では、サブスクリプションなしで各パートを個別の PDF として書き出せると案内しています。"
+      "h": "a82f60b7ffb4",
+      "t": "**各パートをまとめて配布できます。**MuseScore のハンドブックでは、サブスクリプションなしで各パートを個別の PDF として書き出す方法を説明しています。"
     },
     "alt:sibelius:app:musescore.rev.good[2]": {
       "h": "d80dfbc5b62c",
@@ -181,8 +181,8 @@
       "t": "左側の Frescobaldi に LilyPond のテキストで入力したショパンの前奏曲 ハ短調、右側に完成した1ページのピアノ譜"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "08becc960840",
-      "t": "**LilyPond は、テキストでの作業が好きで、同じ曲を何度も手直しする人に向いています。** 音符を文字や単語で入力すると、LilyPond が印刷用の楽譜に仕上げます。"
+      "h": "13d7e9e125bd",
+      "t": "LilyPond は、テキストでの作業が好きで、同じ曲を何度も改訂する人に向いています。音符を文字や単語で入力すると、LilyPond が印刷用の楽譜に仕上げます。"
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
       "h": "3db2b2645f14",
@@ -253,8 +253,8 @@
       "t": "MuseScore StudioのMusicXMLガイド"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "92ee93fa58a1",
-      "t": "有料の Sibelius エディションの期限が切れる前に、**MusicXML と参照用 PDF を書き出し**、まず実際のスコア1つで試してください。"
+      "h": "cdb946a8e75c",
+      "t": "有料版の期限が切れる前にMusicXMLと参照用PDFを書き出し、まず実際の楽譜を1つ試してください。"
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -277,8 +277,8 @@
       "t": "Ultimateではパートを細かく操作できます"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "da601b1f4784",
-      "t": "**First では MusicXML を書き出せません**。Artist と Ultimate では書き出せます。パートを編集できるかどうかについては、Avid の公式ページの説明が一致していません。"
+      "h": "763b526cf7c1",
+      "t": "FirstはMusicXMLを書き出せません。ArtistとUltimateでは書き出せます。無料版でパートを編集できるかどうかについては、Avidの公式ページの説明が一致していません。"
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -365,8 +365,8 @@
       "t": "MuseScore Studioで重なった「sempre」と「pp」の記号"
     },
     "cmp:sibelius:takeaway": {
-      "h": "172d21387b20",
-      "t": "**8段を超える楽譜を有料で作りたくない方や、学校や地域の団体で教えたり、編曲したりする方には MuseScore Studio がおすすめです。** 新しい曲を作るなら、まず使ってみるのがいちばん簡単です。\n\n**音楽をテキストで入力することに抵抗がなく、印刷した楽譜の仕上がりを重視する方には、Frescobaldi と LilyPond がおすすめです。** 古い楽譜より、新しく作る楽譜に向いています。移行した楽譜の多くは修正が必要でした。\n\n**出版社や写譜者、アンサンブルが Sibelius ファイルを求める場合や、パートがすでにリハーサルで使われている場合は、Sibelius を使い続けましょう。** 無料アプリでは Sibelius ファイルを開けません。\n\n有料版を使えるうちに、古い楽譜を MusicXML に書き出しておきましょう。お使いのエディションで可能なら、PDF も保存してください。"
+      "h": "12f9aa221094",
+      "t": "**8段を超える譜表の作品を、教えるため、学校や地域のグループ向けに編曲するため、または作曲するために使い、料金を払いたくないならMuseScore Studioを選びましょう。** 新しい曲から始めると、スムーズに使えます。\n\n音楽をテキストで入力し、1つのファイルを何度も修正することに抵抗がなく、印刷した楽譜やパート譜の見た目を重視するなら、FrescobaldiとLilyPondを選びましょう。Sibeliusのように音符をクリックして入力するのとは大きく異なります。\n\n乗り換えた楽譜の多くに修正が必要だったため、古い楽譜より新しい楽譜に向いています。\n\n出版社、写譜者、アンサンブルがSibeliusのファイルを必要としている場合や、パート譜の承認が済み、リハーサルが始まっている場合は、Sibeliusを使い続けましょう。どちらの無料アプリもSibeliusのファイルは開けません。\n\n古い楽譜がたくさんあるなら、しばらくSibeliusを使い続けましょう。有料版が使えるうちに、それぞれの楽譜をMusicXMLに書き出してください。お使いのエディションで可能なら、PDFにも書き出しておきましょう。"
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -433,20 +433,20 @@
       "t": "Sibelius Firstでは8段までの楽譜を編集できます。MuseScore StudioとLilyPondには段数の制限がありません。"
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "ac21dc75a8df",
-      "t": "**大きな書き直しにも対応できる点が、作曲家から評価されています。** 4本のミュージカルのリハーサルで使った人や、Finale より使いやすいと感じた人もいました。"
+      "h": "f037aed5b27d",
+      "t": "**ある演奏家は、Finaleを長年使った後ではSibeliusのほうが使いやすいと感じました。**"
     },
     "cmp:sibelius:fb[0].miss": {
       "h": "e0fcea4e6131",
       "t": "**楽譜の移行は難しいことがあります。**ある演奏家は、SibeliusとMuseScoreの間でMusicXMLファイルを双方向にやり取りするのに苦労したと話しています。"
     },
     "cmp:sibelius:fb[0].q[0].text": {
-      "h": "3a1c2e3948c8",
-      "t": "厳しいリハーサル日程の中で、Sibelius はとても使いやすかったです。"
+      "h": "c9cdbcfa8b2c",
+      "t": "Sibeliusのほうがずっと使いやすいと感じました"
     },
     "cmp:sibelius:fb[0].q[0].source": {
-      "h": "dc94b2db56bc",
-      "t": "Conrad Askland、2021年、4本のミュージカルについて"
+      "h": "1cb2662a0b17",
+      "t": "Hacker News、2024年、Finaleを長年使った後"
     },
     "cmp:sibelius:fb[0].q[1].text": {
       "h": "cd3bb0203a23",
@@ -603,10 +603,6 @@
     "gr:alternatives/sibelius:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "cmp:sibelius:gridIntro": {
-      "h": "1a41b1d10985",
-      "t": "**3つとも基本的な記譜、パートの連携、PDF 書き出しに対応しています**が、Sibelius で PDF、オーディオ、MIDI、MusicXML を書き出すには有料版が必要です。\n\nMuseScore Studio と LilyPond は無料で8段の制限がなく、どちらも Sibelius の専用ファイルを直接開くことはできません。"
     }
   }
 }

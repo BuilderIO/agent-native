@@ -24,7 +24,7 @@ export const acrobat: GuideData = {
         id: "sign-documents",
         name: "Sign a document",
         values: ["unknown", "verified", "partial"],
-        note: "PdfCraft can add a signature or sign with a certificate. A test certificate signature we made with its command-line tool was intact in another program, but other people’s PDF readers don’t trust a certificate you make yourself. We couldn’t sign the PDF in Acrobat Pro because creating a digital ID required a password, which we didn’t enter. ONLYOFFICE inserts a signature you draw, type or upload as a picture. For ONLYOFFICE, we found no maker page about signing a PDF with a certificate.",
+        note: "PdfCraft can add a signature or sign with a certificate. A test certificate signature we made with its command-line tool was intact in another program, but other people’s PDF readers don’t trust a certificate you make yourself. We didn’t finish testing signing in Acrobat Pro, so we don’t say how it does there. ONLYOFFICE inserts a signature you draw, type or upload as a picture. For ONLYOFFICE, we found no maker page about signing a PDF with a certificate.",
         sources: [
           "",
           "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",

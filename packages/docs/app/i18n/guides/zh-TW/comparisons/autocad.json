@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "3fd8c7739f15",
-      "t": "如果您從 AutoCAD 換過來，**能把編輯過的圖面傳回去，同時保留尺寸、單位和圖紙配置嗎？**"
+      "h": "77a0a73693ef",
+      "t": "**如果客戶需要可編輯的 DWG 檔，請繼續使用 AutoCAD。** CADCraft、LibreCAD 和 QCAD Community 都能開啟 DXF 圖面，但除了我們編輯過的內容之外，沒有任何一款能讓圖面保持原樣。"
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
       "t": "CADCraft 網頁版無法開啟 DWG，也無法附加連結圖面，不過文件指出桌面版兩者都能處理。在 Linux 上，LibreCAD 和 QCAD Community 都無法開啟我們測試的 DWG，而且儲存 DXF 時都遺失了圖紙內容。"
     },
     "alt:autocad:orig.intro": {
-      "h": "2b850be078db",
-      "t": "若需要**編輯 DWG、連結圖面，以及跨多個檔案的圖紙集**，請繼續使用 AutoCAD。"
+      "h": "e18f16ec3c2b",
+      "t": "若要處理可編輯的 DWG、連結圖面，以及分散在多個檔案中的圖紙，請繼續使用 AutoCAD。"
     },
     "alt:autocad:orig.good": {
       "h": "017c4cd09fe0",
@@ -25,8 +25,8 @@
       "t": "Mac 版 AutoCAD 中的辦公平面圖，整排桌子，選定的綠椅，和重複形狀面板"
     },
     "alt:autocad:orig.rev.intro": {
-      "h": "4a5e6b289994",
-      "t": "如果您已經熟悉快捷鍵，就能**不用打開選單，直接開始畫線或修剪牆面**。"
+      "h": "599de25ae27a",
+      "t": "若你已熟悉快速鍵，你能不用找選單就開始一條線或修剪一面牆。"
     },
     "alt:autocad:orig.rev.good[0]": {
       "h": "017c4cd09fe0",
@@ -109,8 +109,8 @@
       "t": "QCAD 格式"
     },
     "alt:autocad:app:cadcraft.intro": {
-      "h": "e12954959c78",
-      "t": "CADCraft 適合**獨立的 DXF 平面圖**。您會認出圖面下方的命令列，以及右側的 Properties 面板。"
+      "h": "aae619e0c9d5",
+      "t": "CADCraft 適合單獨的 DXF 平面圖。您會看到圖面下方的命令列，以及右側的 Properties 面板。"
     },
     "alt:autocad:app:cadcraft.good": {
       "h": "5b9ff742ed07",
@@ -233,8 +233,8 @@
       "t": "CADCraft 的存檔警告"
     },
     "alt:autocad:app:librecad.intro": {
-      "h": "05e331117852",
-      "t": "LibreCAD 是免費的 2D 製圖應用程式，適合製作**可用 DXF 交換的平面圖**。"
+      "h": "00afb298d8a7",
+      "t": "LibreCAD 是免費 2D 繪圖應用程式，計畫可以 DXF 交換。"
     },
     "alt:autocad:app:librecad.good": {
       "h": "146a83d7ac0b",
@@ -349,8 +349,8 @@
       "t": "LibreCAD 常見問題"
     },
     "alt:autocad:app:qcad.intro": {
-      "h": "fe5d8eb65dc7",
-      "t": "如果您能交付 DXF 2000 檔案，QCAD Community 適合**以鍵盤操作的 2D 製圖**。"
+      "h": "a20a3cbf42f1",
+      "t": "如果您可以交付 DXF 2000 檔案，QCAD Community 適合用鍵盤操作來繪製 2D 圖面。"
     },
     "alt:autocad:app:qcad.good": {
       "h": "0cc6cfd69cec",
@@ -429,8 +429,8 @@
       "t": "QCAD 試用版中的檔案能在 Community 開啟嗎？"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "ede60b2cbebe",
-      "t": "**試用版包含 Professional 的 DWG 匯入工具。**QCAD Community 沒有這項功能。Community 能開啟部分 DXF 2018 檔案，但只能存成 DXF 2000 (R15)。如果您需要較新的格式，請保留原始檔。"
+      "h": "b973a35cd444",
+      "t": "**不能。** 試用版包含 Professional 的 DWG 匯入工具。Community 能開啟部分 DXF 2018 檔案，但只能儲存為 DXF 2000 (R15)。如果您需要較新的格式，請保留原始檔案。"
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -481,8 +481,8 @@
       "t": "我能把圖傳回使用 AutoCAD 的人嗎？"
     },
     "alt:autocad:compat.body": {
-      "h": "0a61915b7c73",
-      "t": "**請保留原始 DWG 檔。**如果客戶接受 DXF，請複製一份並修改一處，再請客戶用 AutoCAD 編輯、切換配置並檢查連結的圖面。\n\n這裡提供的 CADCraft 應用程式需要使用 DXF。開發者提醒，另一款獨立桌面應用程式儲存 DWG 時可能會遺失物件。有位使用者回報，CADCraft 儲存的 DWG 能在 AutoCAD 中開啟，但只能切換配置一次。"
+      "h": "a12492aa45c0",
+      "t": "**保留原始 DWG。**若 DXF 可以接受，請傳一份只做一處修改的副本，請收件者在 AutoCAD 中開啟它，試著改你的修改、切換版面並檢查連結圖。CADCraft 的 Agent-Native 版需要 DXF，製作者警告獨立桌面應用程式在存 DWG 時可能遺失物件。一位使用者回報，CADCraft 存的 DWG 在 AutoCAD 中開啟，但只能切換版面一次。"
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",
@@ -517,8 +517,8 @@
       "t": "20 份圖中有 18 份開啟"
     },
     "alt:autocad:compat.table.row[0].c[2]": {
-      "h": "a28d1fd14311",
-      "t": "14 張圖在兩個應用程式中看起來都正確，但沒有任何一張只帶著我們的修改傳回來。CADCraft 在 17 份副本中加入了空白圖層。有一張圖的**鑽孔註記下方兩條線被截短**。AutoCAD 無法開啟其中一份儲存的副本。"
+      "h": "98343d4cad27",
+      "t": "十四份圖在兩款應用程式中看起來正確，但沒有一份只帶著我們的修改回來。CADCraft 給 17 個副本加了一個空圖層。一份圖中鑽孔註解下方兩條線被截短。AutoCAD 無法開啟一個已存副本。"
     },
     "alt:autocad:compat.table.row[1].c[0]": {
       "h": "15bf4a1d94b3",
@@ -529,8 +529,8 @@
       "t": "20 份圖中有 18 份開啟"
     },
     "alt:autocad:compat.table.row[1].c[2]": {
-      "h": "3629a7adcd60",
-      "t": "沒有任何一張只帶著我們的修改傳回來。在兩個應用程式中看起來都正確的 12 張圖裡，**有三張的單位變了**。每份儲存的副本都多了未使用的線型，其中四份少了頁籤，而且 AutoCAD 無法開啟其中一份。"
+      "h": "231980470abe",
+      "t": "沒有一份只帶著我們的修改回來。在兩款應用程式中看起來正確的 12 份圖中，三份改變了單位。每個已存副本都多了未用線型，四個遺失了頁面分頁，AutoCAD 無法開啟一個。"
     },
     "alt:autocad:compat.table.row[2].c[0]": {
       "h": "15bf4a1d94b3",
@@ -544,65 +544,13 @@
       "h": "08d534af8a92",
       "t": "十二份圖在兩款應用程式中看起來正確，但沒有一份只帶著我們的修改回來。QCAD 儲存的 18 個副本中，14 個多了空頁面分頁，17 個多了未用線型。AutoCAD 無法開啟一個副本。"
     },
-    "orig:autocad:plans": {
-      "h": "c61dafb50eab",
-      "t": "在美國，AutoCAD 單一使用者授權**每年 $2,095 或每月 $260**，並提供 15 天試用期。資料查核於 December 2026。"
-    },
-    "orig:autocad:guideLink": {
-      "h": "3f41a83d8f70",
-      "t": "查看免費的 AutoCAD 替代方案"
-    },
-    "orig:autocad:slides[0].alt": {
-      "h": "9e414883459a",
-      "t": "AutoCAD for Mac 中的辦公室樓層平面圖，排列著多排辦公桌；綠色椅子已選取，旁邊有一組重複圖形的色盤"
-    },
-    "orig:autocad:perf.summary": {
-      "h": "b3f0aa9540ea",
-      "t": "**移動整張圖面時，CADCraft 最省時間。**以我們這種大型平面圖來說，大約等兩秒就好，AutoCAD 則要等 11 秒。\n\nCADCraft 縮小檢視和製作 PDF 也比較快。它開啟檔案稍快一些，不過兩個應用程式都夠快，幾乎感覺不出差別。"
-    },
-    "orig:autocad:perf.scope": {
-      "h": "7c0e18e3d3fc",
-      "t": "同一張含有 300,000 個物件的圖面中，四項工作的中位時間；各測三輪 · December 25, 2026"
-    },
-    "orig:autocad:perf.method": {
-      "h": "cb00ee5391cf",
-      "t": "我們在 December 25, 2026 使用同一台 MacBook Pro（M5 Pro、48 GB 記憶體、macOS 27.2）測試兩個應用程式：AutoCAD 2027（26.0.119.246，試用版）以及測試版 Chrome 中使用空白設定檔的 CADCraft 0.21.0。圖面是 28.8 MB 的 DXF 檔案，包含 300,000 條線、圓、弧和封閉框線，分布在六個圖層上，由我們自行撰寫的程式產生。每個應用程式各執行每項工作三次，取中間值計算。等畫面停止變動或檔案完成寫入時，計時便停止。每項工作若在十分之一秒內完成，就不扣分；只有至少一個應用程式花了一秒以上的工作才列入計分。另一位檢查者在不知道時間的情況下查看畫面，確認計時停止的位置。開啟時間從在檔案視窗按下 Open 開始，直到整張圖面完全顯示為止。縮小檢視時間從點一下縮放至全部圖面的指令開始，直到畫面停止變動為止。移動時，我們加總每個操作後的等待時間：全選、選擇 Move、點一下起點，再點一下目標位置。PDF 顯示移動後的圖面；計時從最後一次點擊或按下 Return 開始，直到檔案完整寫入為止。我們也將移動後的圖面儲存為 DXF。兩個應用程式都不到一秒，因此不列入計分。"
-    },
-    "orig:autocad:perf.limits": {
-      "h": "02e232df93a4",
-      "t": "AutoCAD 移動時的長時間等待發生在點選起點之後：約佔 11 秒中的 9 秒。全選時，AutoCAD 花了約半秒，CADCraft 則花了一秒。我們不清楚為什麼點選起點要花這麼久。第一次練習時，AutoCAD 的工具列按鈕會在圖面上方顯示提示框，因此我們從選單選擇 Move。打開選單不到千分之一秒，不計入後 AutoCAD 的評等也相同。縮小檢視時，AutoCAD 會滑動到新檢視位置，這佔了 1.2 秒中的大部分時間。CADCraft 則一步到位。我們保留了原本的設定。即使滑動時間完全不計，AutoCAD 仍會得到 D。CADCraft 開啟後沒有顯示完整圖面，還需要再點一下才能讓圖面符合螢幕大小；這次點擊也計入時間。AutoCAD 則一次顯示完整圖面。第 2 輪移動的各步驟之間，CADCraft 持續運作了 1.9 秒。即使把這 1.9 秒算入第 2 輪，中位時間和兩者的評等也不會改變。CADCraft 第 2 輪開始前 30 秒內，這台 Mac 上有另一個程式移除了檔案。其他程式的負載都在我們的限制內，因此該輪仍計入。兩個應用程式開啟圖面時，我們自己的檢查程式也有部分時間在執行：AutoCAD 約 8%，CADCraft 約 5%。扣除這些時間後，評等仍相同。沒有任何一輪被排除，也沒有任何一個應用程式在計分輪次中當機。這些字母評等只比較這兩個應用程式。AutoCAD 三輪縮放測試開始時，畫面都放大在我們預定測試區域正上方的部分。我們沒有測量這是否會影響時間。視窗清單只在每輪測試開始時記錄，測試期間沒有持續記錄。"
-    },
-    "orig:autocad:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "計時方式與每次測試結果"
-    },
-    "orig:autocad:perf.short[e282ff9a505c]": {
-      "h": "ed12b0a84a6e",
-      "t": "開啟含有 300,000 個物件的圖面"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.heading": {
-      "h": "40b12433c04e",
-      "t": "修改尺寸後，這個部分還合得上嗎？"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.body": {
-      "h": "41b6fed6cbdd",
-      "t": "**除了數字，也要檢查外框。**我們第一次在 LibreCAD 拉伸時，舊尺寸仍留在原處。接著尺寸從 37 改成 47，但直立邊線變成了斜線。選取要拉伸的部分時，也要選到用來定義尺寸的點。"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
-      "h": "ff59c1498ae5",
-      "t": "LibreCAD 右側的區段有一個直立階梯，尺寸標示為 37"
-    },
-    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
-      "h": "bdcb1f29f260",
-      "t": "LibreCAD 中的區段現在標示為 47；原本方正的階梯兩側變成斜邊"
-    },
     "cmp:autocad:gridIntro": {
       "h": "3fbfa3b97d67",
       "t": "請先確認檔案格式。**Agent-Native 中的 CADCraft 無法開啟 DWG 或載入連結圖面。** DWG、連結表格和連結圖面的評分包含桌面版。QCAD Community 在五項需要 QCAD Professional 的工具上各得一半分數，涵蓋 DWG 檔案、沿路徑複製、標註樣式、圖紙視埠和連結圖面。這些項目是以 AutoCAD 的專業工具評估所有應用程式。若只畫簡單的 2D 平面圖，請優先查看圖層、圖塊、鎖點和 DXF。"
     },
     "cmp:autocad:takeaway": {
-      "h": "1815748794c2",
-      "t": "**如果客戶需要可編輯的 DWG，請繼續使用 AutoCAD**；如果您會製作 3D 模型，或需要管理跨圖面的圖紙，也建議繼續使用。三款免費應用程式都能開啟 DXF 圖面，但沒有任何一款能只帶著我們的修改傳回圖面。\n\n如果您要製作不必傳回 AutoCAD 的個人 2D 平面圖，可以試試 CADCraft。從瀏覽器匯入時使用 DXF 檔案；這款網頁應用程式沒有自動儲存功能，因此請記得經常儲存。\n\n如果您要處理單張 DXF 圖紙，可以試試 LibreCAD，尤其適合重複使用符號或需要按比例輸出 PDF 的情況。請保留原始配置的副本。\n\n如果您的團隊接受 DXF 2000，可以試試 QCAD Community，用鍵盤繪圖。若收到較新版本的圖面，請保留原始檔，並在儲存後檢查圖紙。"
+      "h": "6569c99c3e5e",
+      "t": "**如果客戶預期收到可編輯的 DWG、您會製作 3D 模型，或需要管理跨圖面的圖紙，請繼續使用 AutoCAD。**\n\n如果是個人 2D 平面圖，而且不需要回到 AutoCAD 編輯，可以試試 CADCraft。從瀏覽器使用時，請以 DXF 檔案開啟；網頁版沒有自動儲存功能，因此請經常儲存。\n\n如果要處理單張 DXF 圖紙，尤其是會重複使用圖塊或需要依比例輸出 PDF，可以試試 LibreCAD。請保留原始配置的副本。\n\n如果團隊接受 DXF 2000，可以試試 QCAD Community 來用鍵盤繪圖。收到較新的圖面時請保留原始檔案，並在儲存後檢查圖紙。"
     },
     "cmp:autocad:method": {
       "h": "86964f78a108",

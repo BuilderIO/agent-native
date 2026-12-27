@@ -1442,7 +1442,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   );
   const options = inPageOrder(
     guide.slug,
-    [...apps, ...((words ?? alternativesGuide(guide.slug))?.outside ?? [])],
+    [...apps, ...((english && words?.outside) || [])],
     page.orders,
   ).map((app) =>
     appGrades(
@@ -1451,9 +1451,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       scores.find(({ id }) => id === app.id),
       page.fieldwork,
       "reports-" + app.id,
-      english || apps.some((item) => item.id === app.id)
-        ? "#option-" + app.id
-        : undefined,
+      "#option-" + app.id,
     ),
   );
   // The tables keep the original first, to compare against.

@@ -150,7 +150,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
-          "**Check page breaks before printing.** Long tables added nine pages to a United Nations budget in WordCraft’s PDF.",
+          "**Check page breaks before printing.** Long tables added nine pages to a United Nations budget in the PDF from WordCraft’s command-line tool.",
           "**You lose both of Docs’s safety nets.** Two people can’t type in one document, and there’s no version history to go back to. Save dated copies.",
         ],
         quotes: [
@@ -420,13 +420,13 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro:
           "GenOffice Docs’ makers say you can ask its assistant to rewrite a section. It’s a desktop app, so your documents are files on your computer and not links.",
         good: [
-          "**The AI’s edits arrive like a colleague’s.** GenOffice says that with Track Changes on, edits show up as tracked changes, much like suggestions in Docs, so you accept the good ones and reject the rest.",
-          "**You pick whose AI it is.** GenOffice says you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a local model. In Docs, it’s Gemini.",
-          "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account; only an online assistant sends text out.",
+          "**The AI’s edits arrive like a colleague’s.** Its makers say that with Track Changes on, they show up as tracked changes, much like suggestions in Docs. You accept the good ones and throw out the rest.",
+          "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer. In Docs, it’s Gemini.",
+          "**You can work offline.** GenOffice’s makers say you can close the assistant and edit files on your computer without an account. An online assistant needs access to the text it works on.",
         ],
         bad: [
-          "**Check the letterhead before sending a PDF.** Several United Nations documents lost their letterhead or special first page when exported to PDF.",
-          "**A reviewer could miss scripted edits.** When a script made the edit, GenOffice Docs saved it as ordinary text even with tracking on. We haven’t checked typing in the window.",
+          "**Check the letterhead before sending a PDF.** Several United Nations documents lost their letterhead or special first page when converted with GenOffice’s command-line tool.",
+          "**A reviewer could miss your changes.** GenOffice’s command-line tool saved a new edit as ordinary text even with tracking on.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -467,7 +467,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
     heading: "Can I take my drafts with me?",
     table: {
       takeaway:
-        "**Download the document as a Word file** and check the copy before deleting the Google original.",
+        "Download the document as a Word file and check the copy before deleting the Google original.",
       columns: ["Word file (.docx)", "Tracked changes", "What to expect"],
       rows: [
         {
@@ -499,12 +499,12 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "partial", text: "Can miss new edits" },
-            "You can accept or reject tracked changes, but **when a script made a new edit it was saved as ordinary text even with tracking on**. We haven’t checked typing in the window.",
+            "You can accept or reject tracked changes. The command-line tool **saved a new edit as ordinary text even with tracking on**.",
           ],
         },
       ],
       caption:
-        "PDF page counts come from 22 published Word files (GenOffice finished 21). Get installs WordCraft’s web edition, which wasn’t in that count.",
+        "The counts come from 22 published Word files converted with each app’s command-line tool: GenOffice Docs finished 21, and the others finished all 22. Get installs WordCraft’s web edition, which was not part of that count.",
     },
     body: "**Settle comments and suggestions first.** We haven’t tested how well they carry over in a download.",
     evidence: {

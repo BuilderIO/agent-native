@@ -16,6 +16,7 @@ export const powerpointAlternatives: AlternativesGuide = {
       text: "Galaxy pictures: NASA and STScI",
       href: "https://svs.gsfc.nasa.gov/14175",
     },
+    { text: "Open Slide picture: our Agent-Native version." },
   ],
   lead: "What happens to **the videos and animations in your old PowerPoint slides** when you give your next talk from a different app?",
   overview:
@@ -355,7 +356,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     heading: "Will your PowerPoint decks open?",
     table: {
       takeaway:
-        "**Keep your PowerPoint originals** until DeckCraft’s copy has been opened and checked.",
+        "Keep your PowerPoint originals until DeckCraft’s copy has been opened and checked.",
       columns: ["PowerPoint file (.pptx)", "Old .ppt file", "What to expect"],
       rows: [
         {
@@ -384,7 +385,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check of 26 decks, speaker notes matched in all 26 and words in 25.",
+        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate comparison with its command-line tool, the words matched in 25 of 26 decks and speaker notes matched in all 26. All 1,108 animations remained, but the files stored some of them differently in five decks.",
     },
     body: "**Open the deck and check line breaks and symbols before presenting.** DeckCraft opened our files, but some slides looked different, and Open Slide can’t import a PowerPoint deck.\n\nGoogle Slides opened every file in a separate set. We checked only that we could reach the last slide, so the grade says nothing about layout or how edits look back in PowerPoint.",
     evidence: {

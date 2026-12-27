@@ -5,12 +5,12 @@
       "t": "Reseña de OpenPencil 2027: ¿puede sustituir a Figma?"
     },
     "rev:openpencil:edition": {
-      "h": "72f2560678de",
-      "t": "Revisado en diciembre de 2026"
+      "h": "c4815e2d0f82",
+      "t": "Diciembre de 2026 · Comprobaciones de archivos en la aplicación de escritorio OpenPencil 0.18.0. Get instala una versión web dentro de Agent-Native."
     },
     "rev:openpencil:intro": {
-      "h": "268ac90efe6d",
-      "t": "Solo necesita cambiar un encabezado. **¿Qué más cambia** cuando el archivo vuelve a Figma?"
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil te permite editar un archivo local de Figma sin tener una cuenta. Si cambias un encabezado, **¿qué más cambia cuando el archivo vuelve a Figma?**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -29,8 +29,8 @@
       "t": "**Las capas de la izquierda y los ajustes de selección de la derecha te resultarán familiares.** Puedes reutilizar estilos existentes y definir variables para colores y tamaños, pero no puedes crear estilos nuevos de texto o color."
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "Selecciona un encabezado para ver su tamaño, interlineado y color. OpenPencil muestra Design JSX donde Figma muestra CSS."
+      "h": "bbba2aaca188",
+      "t": "La documentación de OpenPencil incluye la exportación de código para HTML, React y Vue."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:openpencil:tradeoff": {
-      "h": "526c019af43f",
-      "t": "**No puedes vincular pantallas en un prototipo.** Puedes usar auto layout, componentes y variables, pero las salas en directo y las bibliotecas alojadas no están disponibles."
+      "h": "7b5d17a09034",
+      "t": "La documentación incluye el diseño automático, los componentes y las variables, **pero todavía no se admiten enlaces entre pantallas de un prototipo.** La versión de Agent-Native tampoco incluye salas en directo ni bibliotecas alojadas."
     },
     "rev:openpencil:takeaway": {
       "h": "30ec72cf568c",
@@ -57,8 +57,8 @@
       "t": "OpenPencil te permite editar gratis archivos locales de Figma. Descubre cómo gestiona los cambios de diseño y qué echarás en falta de los prototipos, los plugins y las bibliotecas de equipo."
     },
     "rev:openpencil:v.intro": {
-      "h": "268ac90efe6d",
-      "t": "Solo necesita cambiar un encabezado. **¿Qué más cambia** cuando el archivo vuelve a Figma?"
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil te permite editar un archivo local de Figma sin tener una cuenta. Si cambias un encabezado, **¿qué más cambia cuando el archivo vuelve a Figma?**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -69,8 +69,8 @@
       "t": "**Puede trabajar sin conexión.** Puede editar diseños locales sin iniciar sesión."
     },
     "rev:openpencil:v.good[2]": {
-      "h": "851757b04a4d",
-      "t": "**La IA es opcional.** Puedes usar una clave de un servicio de pago o conectar la aplicación de escritorio a ChatGPT. No hemos probado ninguna de las dos opciones."
+      "h": "f02c1a7063d4",
+      "t": "**La IA es opcional.** OpenPencil ofrece claves de servicios de pago y una conexión de escritorio con ChatGPT. No probamos ninguna de las dos opciones."
     },
     "rev:openpencil:v.bad[0]": {
       "h": "de9dfadb5c0e",
@@ -109,8 +109,8 @@
       "t": "Figma es la referencia para su propio formato, así que no lo probamos por separado. En la nota General, cuenta como puntuación máxima."
     },
     "rev:openpencil:method[1][0]": {
-      "h": "dbf546845db8",
-      "t": "Get instala la aplicación web. Probamos 21 diseños en la aplicación de escritorio OpenPencil 0.18.0 y guardamos 20 copias en el Mac. Un diseño agotó el tiempo de espera en Linux y no contamos su repetición."
+      "h": "b57c335eb446",
+      "t": "Probamos 21 diseños en la aplicación de escritorio OpenPencil 0.18.0 y guardamos 20 copias en el Mac. Un diseño agotó el tiempo de espera en Linux y no contamos el nuevo intento."
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -165,8 +165,8 @@
       "t": "¿Puede un compañero abrir el archivo en Figma?"
     },
     "rev:openpencil:compat.body": {
-      "h": "38701674b697",
-      "t": "**Los colores, el texto y algunas partes de los componentes pueden cambiar** en diseños complejos aunque no los hayas editado."
+      "h": "931185351562",
+      "t": "La guía de OpenPencil advierte que **los colores, el texto y algunas partes de los componentes pueden cambiar** en diseños complejos, aunque no los hayas editado."
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -193,24 +193,24 @@
       "t": "19 de 20 coincidían en Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "Figma abrió las 20 copias de OpenPencil en el Mac y 19 coincidían salvo por nuestra edición. Los 11 diseños que pudimos evaluar al abrirlos se veían diferentes en OpenPencil, y otro diseño agotó el tiempo de espera en la aplicación de Linux."
+      "h": "c68932f9666b",
+      "t": "Figma abrió las 20 copias de OpenPencil 0.18.0 en el Mac y 19 coincidían con el original, salvo por nuestra edición. Los 11 diseños que pudimos evaluar al abrirlos se veían distintos en OpenPencil, y otro diseño agotó el tiempo de espera en la aplicación de Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
       "t": "Los estilos se conservan, las bibliotecas no se conectan"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "9e309525727e",
-      "t": "Los estilos existentes siguen funcionando, pero no puedes crear estilos de texto ni de color nuevos. Para aplicar cambios en todo un equipo, sigue con Figma porque OpenPencil **no puede conectarse a las bibliotecas compartidas de Figma**."
+      "h": "cdfa16814d73",
+      "t": "La guía de OpenPencil indica que los estilos existentes siguen funcionando, pero no se pueden crear estilos nuevos de texto ni de color. Para aplicar cambios a todo el equipo, siga usando Figma, ya que OpenPencil no puede conectarse a sus bibliotecas compartidas."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "t": "No compatible"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "dc6d0870f7fd",
-      "t": "**No puedes instalar los plugins de Figma.** Quien sepa programar puede ejecutar pequeños scripts de Figma."
+      "h": "01cc560fc55a",
+      "t": "No puede instalar los plugins de Figma; alguien que sepa programar puede ejecutar pequeños scripts de Figma en su lugar."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -253,8 +253,8 @@
       "t": "**Reutilizar un componente es más fácil que gestionar una biblioteca de equipo.** El encabezado de IT-Wallet tiene opciones de Color, Navegación y Estado del usuario, pero siguen aplicándose las mismas cinco advertencias sobre fuentes."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "Puedes reutilizar estilos, pero no crear estilos de texto ni de color nuevos. Sigue con Figma para publicar un cambio en varios archivos, porque OpenPencil no puede conectarse a las bibliotecas compartidas de Figma."
+      "h": "8549fe492fd1",
+      "t": "OpenPencil dice que puedes reutilizar estilos, pero no crear estilos nuevos de texto o color. Sigue con Figma para aplicar un cambio en varios archivos, ya que OpenPencil no se puede conectar a las bibliotecas compartidas de Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -325,8 +325,8 @@
       "t": "Figma muestra CSS, aunque aquí se corta la última línea. OpenPencil muestra Design JSX."
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
-      "h": "953be25eb75b",
-      "t": "Para medir un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere una licencia Dev o Full. OpenPencil permite exportar a HTML, React y Vue, pero no hemos probado si se puede reutilizar ese código."
+      "h": "46c4c16e81c9",
+      "t": "Para consultar medidas en todo un diseño, Figma ofrece una vista de inspección más completa, y el modo Dev completo requiere un asiento Dev o Full. OpenPencil documenta la exportación a HTML, React y Vue, pero no hemos probado a reutilizar ese código."
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "08ffd4965008",
@@ -409,8 +409,8 @@
       "t": "¿Qué puedo exportar desde OpenPencil?"
     },
     "rev:openpencil:qa[4][1]": {
-      "h": "659ac0497004",
-      "t": "Puedes exportar **PNG, JPG, WebP, SVG, PDF y PowerPoint**."
+      "h": "e632d4f0d160",
+      "t": "**PNG, JPG, WebP, SVG, PDF y PowerPoint**, según su documentación."
     },
     "rev:openpencil:qa[4][2]": {
       "h": "b40423d89f28",
@@ -445,8 +445,8 @@
       "t": "¿Puede otra persona editar un archivo conmigo?"
     },
     "rev:openpencil:qa[7][1]": {
-      "h": "39678d98e559",
-      "t": "**Las salas en directo no están disponibles aquí.** En la aplicación de OpenPencil, cualquiera que tenga el enlace puede editar sin una cuenta mientras alguien con el archivo siga conectado."
+      "h": "d4502527390b",
+      "t": "**La edición Agent-Native no incluye salas en directo.** En la aplicación original, OpenPencil indica que cualquier persona con el enlace puede editar sin tener una cuenta mientras alguien con el archivo siga conectado."
     },
     "rev:openpencil:qa[7][2]": {
       "h": "6e731bd2749a",
@@ -493,8 +493,8 @@
       "t": "OpenPencil funciona directamente con archivos locales de Figma. Use Guardar como para conservar el original."
     },
     "rev:openpencil:note:save-figma": {
-      "h": "8addeb8e626b",
-      "t": "Revisa los diseños complejos en Figma antes de enviarlos de vuelta."
+      "h": "5ac60adaa5e4",
+      "t": "La guía de OpenPencil recomienda revisar los diseños complejos en Figma antes de enviarlos de vuelta."
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",

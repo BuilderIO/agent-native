@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "d4acbe92a6ed",
-      "t": "Manus erledigt Rechercheaufgaben in der Cloud, während Ihr Laptop geschlossen ist. Wenn Sie zu einem Open-Source-Assistenten wechseln, den Sie selbst betreiben, **kann er nach Zeitplan weiterarbeiten, ohne dass Manus-Guthaben anfällt?**"
+      "h": "82fd755ea604",
+      "t": "Manus sagt, dass es im Hintergrund an einer Recherche weiterarbeiten kann, während Ihr Laptop geschlossen ist. Hermes Agent und OpenClaw laufen auf einem Computer Ihrer Wahl. **Sie entscheiden, welcher Rechner eingeschaltet bleibt**."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
       "t": "Manus ist die gehostete Option: Es arbeitet in einem Cloud-Browser, Sie können zuschauen oder übernehmen und die Folien vor dem Herunterladen bearbeiten. Hermes Agent und OpenClaw laufen auf einem Computer Ihrer Wahl. Aufgaben nach Zeitplan werden daher nur ausgeführt, solange dieser Rechner eingeschaltet ist.\n\nIm Alltag kommt es darauf an, wer den Rechner am Laufen hält, wer für das Modell bezahlt und wie viel Einrichtung Sie selbst übernehmen."
     },
     "alt:manus:orig.intro": {
-      "h": "d7ffc49db094",
-      "t": "Manus erledigt Rechercheaufgaben auf einem Cloud-Computer, sodass **Aufgaben weiterlaufen, nachdem Sie Ihren Laptop geschlossen haben**."
+      "h": "55e3d517734e",
+      "t": "Manus ist ein gehosteter Assistent. Die Anleitung zeigt, wie es einen Auftrag plant und auf einem Cloud-Computer bearbeitet."
     },
     "alt:manus:orig.slides[0].alt": {
       "h": "76317f1cf4f5",
@@ -97,8 +97,8 @@
       "t": "Manus zu PowerPoint-Dateien"
     },
     "alt:manus:app:hermes-agent.intro": {
-      "h": "795f1812d6aa",
-      "t": "Hermes Agent ist ein Open-Source-Assistent, den Sie selbst betreiben. Die Entwickler sagen, er **führt lokale Modelle ohne Konto oder kostenpflichtigen Schlüssel aus**."
+      "h": "3a70524bdead",
+      "t": "Hermes Agent ist ein Open-Source-Assistent, den Sie selbst ausführen. Laut den Entwicklern kann er ein Modell auf Ihrem eigenen Computer ausführen, ohne dass Sie zuvor ein Konto einrichten oder einen kostenpflichtigen Schlüssel besorgen müssen."
     },
     "alt:manus:app:hermes-agent.slides[0].alt": {
       "h": "7ecb3a4558fb",
@@ -177,8 +177,8 @@
       "t": "Hermes Agent zur Browserautomatisierung"
     },
     "alt:manus:app:openclaw.intro": {
-      "h": "2ee3515c987b",
-      "t": "OpenClaw ist ein Open-Source-Assistent, den Sie selbst betreiben, **entwickelt für kleine, regelmäßig anfallende Aufgaben und Ihre eigenen bearbeitbaren Speicherdateien**."
+      "h": "51e1a7d917a6",
+      "t": "OpenClaw ist ein Open-Source-Assistent, den Sie selbst ausführen. In der Dokumentation wird WhatsApp als eine der Chat-Apps aufgeführt, die von der Vollversion unterstützt werden."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
       "h": "a14abee8aca8",
@@ -209,8 +209,8 @@
       "t": "**Modellkosten können schnell steigen.** Der erste Versuch einer Person mit einem Spitzenmodell kostete etwa $500. Legen Sie vorher ein Ausgabenlimit fest."
     },
     "alt:manus:app:openclaw.rev.bad[1]": {
-      "h": "980ba2f5772e",
-      "t": "**Prüfen Sie die Berechtigungen, bevor Sie loslegen.** OpenClaw weist darauf hin, dass die App selbst bei „Ask me“ Dateien im Arbeitsordner ändern kann."
+      "h": "333429f9f846",
+      "t": "**Prüfen Sie vor dem Start die Berechtigungen.** Laut der OpenClaw-Anleitung darf es auch bei der Einstellung „Ask me“ Dateien in seinem Arbeitsordner ändern."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
       "h": "95b76e63fe87",
@@ -321,8 +321,8 @@
       "t": "Nur auf einem Gerät, das eingeschaltet bleibt"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "3b3c9fbcc80f",
-      "t": "Zugangsdaten und Bot-Tokens werden nur übernommen, wenn Sie das auswählen. **Zeitpläne und Chat-Aufträge werden angehalten, wenn der Host in den Ruhezustand wechselt**."
+      "h": "2bb3a991f559",
+      "t": "Schlüssel und Bot-Tokens werden nur übernommen, wenn du das auswählst. Geplante Aufgaben und Chat-Aufträge stoppen, wenn der Host in den Ruhezustand geht."
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,8 @@
       "t": "Nur auf einem Gerät, das eingeschaltet bleibt"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "686f0defd823",
-      "t": "Die Vollversion verbindet sich mit Chat-Apps und Zeitplänen; **in der Agent-Native-Version fehlen diese Funktionen**."
+      "h": "eed0b118d041",
+      "t": "Die vollständige Version verbindet sich mit Chat-Apps und unterstützt Zeitpläne. In der Agent-Native-Version fehlen diese Funktionen."
     },
     "orig:manus:plans": {
       "h": "7c7afcb99033",
@@ -449,12 +449,12 @@
       "t": "Manus läuft in der Cloud. Wir konnten nicht bestätigen, ob es ein Modell auf deinem eigenen Computer verwenden kann."
     },
     "cmp:manus:fb[0].love": {
-      "h": "6552cb359474",
-      "t": "**Ideen erkunden und Berichte erstellen.** Eine Person nutzte es dafür „for months“."
+      "h": "921313c7f15e",
+      "t": "Ideen erkunden und Berichte erstellen. Eine Person nutzte es dafür „monatelang“."
     },
     "cmp:manus:fb[0].miss": {
-      "h": "249197009f09",
-      "t": "**Ein niedrigerer Preis.** Eine Person sagt, dass es „ends up being expensive“."
+      "h": "afda06865f21",
+      "t": "Ein niedrigerer Preis. Eine Person sagt, es „wird am Ende teuer“."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -473,12 +473,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "e4e00879b075",
-      "t": "**Kleine tägliche Aufgaben und ein eigener Speicher.** Eine Person nutzt es für To-do-Listen und chinesischen Wortschatz. Nun „now it uses about 25¢ per week“.\n\nEine andere Person nutzt es auf einem alten MacBook für wöchentliche Zusammenfassungen und mag, dass man „send one message from my phone and it does something probably productive“."
+      "h": "04817b7a3843",
+      "t": "Kleine Alltagsaufgaben und ein eigener Speicher. Eine Person nutzt es für To-do-Listen und chinesischen Wortschatz und sagt: „Jetzt kostet es etwa 25¢ pro Woche“.\n\nEine andere Person lässt es für wöchentliche Zusammenfassungen auf einem alten MacBook laufen und mag, dass man „eine Nachricht vom Handy schickt und es etwas wahrscheinlich Produktives erledigt“."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "0428196ecdc6",
-      "t": "**Zuverlässigkeit und Zurückhaltung.** Eine Person, die sowohl damit als auch mit Hermes, einem ähnlichen Agenten, aufgehört hat, sagt: „it seems to fall apart when you give it any real work“.\n\nÜber den ersten Tag mit einem teuren Modell sagt eine andere Person: „it costs me ~$500“."
+      "h": "763de9dd0200",
+      "t": "Zuverlässigkeit und Zurückhaltung. Eine Person, die sowohl damit als auch mit Hermes, einem ähnlichen Agenten, aufgehört hat, sagt: „Es scheint auseinanderzufallen, sobald man ihm echte Arbeit gibt“.\n\nÜber den ersten Tag mit einem teuren Modell sagt eine andere Person: „Das kostet mich ~$500“."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -517,8 +517,8 @@
       "t": "Ist OpenClaw wirklich kostenlos?"
     },
     "cmp:manus:qa[0][1]": {
-      "h": "e90fc58280b6",
-      "t": "**Die App ist kostenlos.** Ein gehostetes Modell kann nach Nutzung abrechnen. Wenn Sie ein Modell auf Ihrem eigenen Computer ausführen, fällt diese Gebühr nicht an."
+      "h": "02bd1e07dd14",
+      "t": "Die App ist kostenlos. Bei einem gehosteten Modell können nutzungsabhängige Kosten anfallen. Wenn du ein Modell auf deinem eigenen Computer ausführst, vermeidest du diese Kosten."
     },
     "cmp:manus:qa[0][2]": {
       "h": "94c548706ca2",
@@ -529,8 +529,8 @@
       "t": "Ist es sicher, OpenClaw Zugriff auf meine E-Mails zu geben?"
     },
     "cmp:manus:qa[1][1]": {
-      "h": "590646f7e437",
-      "t": "**Seien Sie vorsichtig.** Eine Webseite oder Nachricht kann Anweisungen enthalten, die eine KI täuschen sollen. Beginnen Sie mit einem separaten Konto, in dem nichts Wichtiges gespeichert ist, und geben Sie der App keine Möglichkeit, Zahlungen zu tätigen."
+      "h": "534cab9beb0e",
+      "t": "Sei vorsichtig. Eine Webseite oder Nachricht kann Anweisungen enthalten, die eine KI täuschen sollen. Beginne mit einem separaten Konto, in dem nichts Wichtiges liegt, und gib OpenClaw keine Möglichkeit, Zahlungen vorzunehmen."
     },
     "cmp:manus:qa[1][2]": {
       "h": "6acd1f1ad09b",
@@ -541,8 +541,8 @@
       "t": "Ist es sicher, Hermes Agent Zugriff auf meinen Computer zu geben?"
     },
     "cmp:manus:qa[2][1]": {
-      "h": "35ebf4b2790a",
-      "t": "**Lassen Sie die Bestätigung von Befehlen aktiviert.** Hermes Agent kann Befehle ausführen und Dateien bearbeiten, und eine Webseite oder Nachricht könnte die App täuschen. Beschränken Sie den Zugriff auf die Dateien, die für die Aufgabe benötigt werden."
+      "h": "8af066532828",
+      "t": "Hermes Agent kann Befehle ausführen und Dateien bearbeiten. Eine Seite oder Nachricht könnte den Agenten dazu verleiten, etwas zu tun, worum Sie nicht gebeten haben. Lassen Sie Befehle weiterhin bestätigen und beschränken Sie den Zugriff auf die Dateien, die für die Aufgabe benötigt werden."
     },
     "cmp:manus:qa[2][2]": {
       "h": "97141e35a878",
@@ -553,8 +553,8 @@
       "t": "Kann OpenClaw arbeiten, wenn mein Laptop im Ruhezustand ist?"
     },
     "cmp:manus:qa[3][1]": {
-      "h": "9aeacdf83652",
-      "t": "**Nicht auf diesem Laptop.** Betreiben Sie die App auf einem Computer oder Server, der eingeschaltet bleibt."
+      "h": "5f974c6bdee1",
+      "t": "Nicht auf diesem Laptop. Führen Sie es auf einem Computer oder Server aus, der eingeschaltet bleibt."
     },
     "cmp:manus:qa[3][2]": {
       "h": "624a8a419ac1",
@@ -565,8 +565,8 @@
       "t": "Verwendet OpenClaw meine Chrome-Anmeldedaten?"
     },
     "cmp:manus:qa[4][1]": {
-      "h": "460bd3bcc1e0",
-      "t": "**Nur, wenn Sie das selbst auswählen.** Standardmäßig verwendet die App einen eigenen, separaten Browser. Wenn Sie über die Erweiterung Ihr eigenes Chrome verbinden, fragt sie nicht jedes Mal nach."
+      "h": "7867be307a3b",
+      "t": "Nur wenn Sie das auswählen. Standardmäßig verwendet OpenClaw einen eigenen, separaten Browser. Wenn Sie Ihr eigenes Chrome über die Erweiterung verbinden, werden Sie nicht jedes Mal gefragt."
     },
     "cmp:manus:qa[4][2]": {
       "h": "fb15251283c6",
@@ -577,8 +577,8 @@
       "t": "Gehört Manus noch Meta?"
     },
     "cmp:manus:qa[5][1]": {
-      "h": "a66a53a2cf35",
-      "t": "**Nein.** Manus bestätigte am September 1, 2026, dass das Unternehmen wieder unabhängig ist."
+      "h": "6a44a605a4a9",
+      "t": "Nein. Manus bestätigte am 1. September 2026, dass es wieder ein unabhängiges Unternehmen ist."
     },
     "cmp:manus:qa[5][2]": {
       "h": "3d9552bea55a",

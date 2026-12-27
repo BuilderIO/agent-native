@@ -5,12 +5,12 @@
       "t": "Reseña de DesignCraft: ¿puede sustituir a InDesign en 2027?"
     },
     "rev:designcraft:edition": {
-      "h": "418c0de89d39",
-      "t": "Revisado en diciembre de 2026 · Prealfa"
+      "h": "9963bb0c69ff",
+      "t": "Diciembre de 2026 · Probamos la versión web 0.22.0 que instala Get y la herramienta de línea de comandos 0.23.0 de DesignCraft."
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Un artículo de revista encaja justo en su última columna. **¿Seguirá cabiendo todo el artículo** cuando otro diseñador vuelva a abrir la maquetación en InDesign?"
+      "h": "54fb79ff4f48",
+      "t": "DesignCraft le permite maquetar una revista o un boletín con marcos de texto enlazados y estilos. **¿Seguirá cabiendo el texto** cuando otro diseñador vuelva a abrir la maquetación en InDesign?"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -33,8 +33,8 @@
       "t": "Es fácil incorporar un cambio de última hora a una doble página. Vincula las columnas, añade un párrafo al principio y las últimas líneas pasarán solas a la columna siguiente."
     },
     "rev:designcraft:snag": {
-      "h": "07ec953fb9d1",
-      "t": "**Los libros requieren más atención.** Vincule los marcos a mano si tiene un número fijo de páginas. Puede ser difícil eliminar las páginas que DesignCraft añade automáticamente."
+      "h": "6c170ad33783",
+      "t": "**Los libros requieren más cuidado.** Quienes crean DesignCraft advierten de que puede añadir páginas que luego cuesta eliminar, así que vincula los marcos a mano si necesitas un número fijo de páginas."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
@@ -57,8 +57,8 @@
       "t": "DesignCraft es una alternativa gratuita a InDesign para boletines, revistas y libros. Destaca al publicar un PDF, pero compartir maquetaciones editables es más complicado."
     },
     "rev:designcraft:v.intro": {
-      "h": "ec7c8b677616",
-      "t": "Un artículo de revista encaja justo en su última columna. **¿Seguirá cabiendo todo el artículo** cuando otro diseñador vuelva a abrir la maquetación en InDesign?"
+      "h": "54fb79ff4f48",
+      "t": "DesignCraft le permite maquetar una revista o un boletín con marcos de texto enlazados y estilos. **¿Seguirá cabiendo el texto** cuando otro diseñador vuelva a abrir la maquetación en InDesign?"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -101,16 +101,12 @@
       "t": "**DesignCraft ahorra más tiempo al enviar pruebas.** Pudimos exportar un PDF nuevo de todo el libro en unos 2.5 segundos, frente a casi 15 segundos en InDesign.\n\nDesignCraft también abrió el archivo IDML más rápido. La diferencia fue menor para las correcciones pequeñas: ambas apps tardaron alrededor de un segundo en sustituir una palabra en todo el libro."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "54203e1ae415",
-      "t": "Usamos DesignCraft 0.22.0 para la web, la versión disponible aquí. Comprobamos la importación de .indd y PDF/X con la herramienta independiente de línea de comandos 0.23.0."
+      "h": "9a54990ef9e8",
+      "t": "InDesign es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la puntuación máxima."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign es la referencia de su propio formato, así que no lo probamos por separado. Cuenta como la puntuación máxima en General."
-    },
-    "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
-      "t": "Pudimos comparar 16 de 20 diseños IDML. Tres no permitían una comparación justa y excluimos uno antes de las pruebas.\n\nCambiamos el texto una vez en DesignCraft, guardamos el diseño como IDML y lo volvimos a abrir en InDesign mediante un script. Comparamos todas las páginas exportadas con la copia que InDesign volvió a abrir, permitiendo solo el cambio previsto.\n\nUsamos una comparación automatizada y dos modelos de IA. Una tercera revisión resolvió los desacuerdos, en dos ocasiones con un modelo de los dos primeros.\n\nCinco diseños superaron la prueba, cuatro del mismo proyecto. Ninguno de los nueve diseños con imágenes vinculadas la superó, aunque las imágenes no siempre fueron la causa.\n\nTres diseños cambiaron de color y perdieron sus perfiles de color, pero no pudimos determinar la causa. Dos perdieron las páginas iniciales y dos dividieron las líneas de otra manera.\n\nOtros diseños perdieron cursivas o espaciado entre párrafos, o desplazaron un marco o una imagen. Un archivo hizo que InDesign se bloqueara en ambos intentos."
+      "t": "Pudimos comparar 16 de 20 maquetaciones IDML. Tres no permitían una comparación justa y excluimos una antes de las pruebas.\n\nCambiamos el texto una vez en DesignCraft, guardamos la maquetación como IDML y la volvimos a abrir en InDesign mediante un script. Comparamos cada página exportada con la copia reabierta por el propio InDesign y solo permitimos el cambio previsto.\n\nUsamos una comparación automatizada y dos modelos de IA. Una tercera lectura resolvió los desacuerdos, dos veces con un modelo del primer par.\n\nCinco maquetaciones superaron la prueba, cuatro del mismo proyecto. Ninguna de las nueve maquetaciones con imágenes vinculadas la superó, aunque las imágenes no siempre fueron la causa.\n\nTres maquetaciones cambiaron de color y perdieron sus perfiles de color, pero no pudimos determinar la causa. Dos perdieron páginas iniciales y otras dos distribuyeron las líneas de forma distinta.\n\nEn otras maquetaciones se perdieron cursivas o espacios entre párrafos, o se movió un marco o una imagen. Una hizo que InDesign se bloqueara en ambos intentos."
     },
     "rev:designcraft:compat.heading": {
       "h": "784d5bc876a8",
@@ -145,8 +141,8 @@
       "t": "Se aprobaron 5 de 16"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "676290aa33c1",
-      "t": "Los colores cambiaron, el texto se dividió en líneas distintas y **dos diseños perdieron su primera página**. Un archivo hizo que InDesign se bloqueara cada vez que lo abrimos."
+      "h": "7381954a9c14",
+      "t": "Los colores cambiaron, el texto se repartió en líneas distintas y dos maquetaciones perdieron su primera página. Un archivo hizo que InDesign se bloqueara cada vez que lo abrimos."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -181,8 +177,8 @@
       "t": "¿Puedo reutilizar un diseño antiguo de InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "61832dc67b2e",
-      "t": "**Prepárese para reparar texto que falte.** Los cuatro archivos .indd se abrieron en la herramienta de importación independiente de DesignCraft, pero todos perdieron algo de texto."
+      "h": "cda6b25ffcff",
+      "t": "**Puedes recuperar una maquetación antigua, pero tendrás que reparar el texto.** La herramienta independiente de línea de comandos de DesignCraft abrió los cuatro archivos .indd que probamos y en todos se perdió algo de texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "c44eb3e9ccb7",
@@ -261,8 +257,8 @@
       "t": "¿DesignCraft es realmente gratis?"
     },
     "rev:designcraft:qa[1][1]": {
-      "h": "21ff264932a4",
-      "t": "**No hay suscripción ni servidor de licencias.** DesignCraft es de código abierto e indica que no registra el uso."
+      "h": "67bd36e24b5c",
+      "t": "Sí. Es de código abierto, sin suscripción, servidor de licencias ni seguimiento del uso."
     },
     "rev:designcraft:qa[1][2]": {
       "h": "a77f23e794ec",
@@ -285,8 +281,8 @@
       "t": "¿Puedo abrir mis maquetaciones antiguas en DesignCraft después de cancelar InDesign?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "4d2203cd20fd",
-      "t": "**Guarde copias en PDF antes de cancelar** para detectar texto que falte o saltos de línea modificados. La herramienta de importación independiente puede leer archivos .indd sin tener InDesign instalado, pero no hemos probado a abrirlos en la aplicación disponible aquí."
+      "h": "f3d0516717d4",
+      "t": "La herramienta independiente de línea de comandos puede leer archivos .indd sin tener InDesign instalado. **Guarda copias en PDF antes de cancelar** para detectar texto que falte o cambios en los saltos de línea."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -297,8 +293,8 @@
       "t": "¿Por qué las fuentes se ven mal en DesignCraft?"
     },
     "rev:designcraft:qa[4][1]": {
-      "h": "bb078ffc8e8c",
-      "t": "**DesignCraft sustituye las fuentes que faltan por otras.** Instale las fuentes originales y elija Reload Fonts en el menú Type, o guarde el diseño empaquetado junto a su carpeta Document fonts."
+      "h": "22264ff1e1cf",
+      "t": "DesignCraft sustituye la fuente por otra si no encuentra la original. Instala las fuentes originales y elige Reload Fonts en el menú Type, o guarda la maquetación empaquetada junto a su carpeta Document fonts."
     },
     "rev:designcraft:qa[4][2]": {
       "h": "239a2504a9b7",
@@ -321,8 +317,8 @@
       "t": "¿Puede DesignCraft crear formularios PDF para rellenar?"
     },
     "rev:designcraft:qa[6][1]": {
-      "h": "6e1cf96c0bfa",
-      "t": "**Exporte un PDF normal** para incluir campos rellenables, casillas y firmas. Los archivos PDF/X no admiten formularios interactivos."
+      "h": "c1e6646b6852",
+      "t": "Sí. Exporta un PDF normal para incluir campos rellenables, casillas y firmas, ya que los archivos PDF/X no admiten formularios interactivos."
     },
     "rev:designcraft:qa[6][2]": {
       "h": "b43547e8d22e",
@@ -431,58 +427,6 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
-    },
-    "rev:designcraft:note:open-indd-files": {
-      "h": "7525bfb6deb9",
-      "t": "DesignCraft convierte los archivos de InDesign al abrirlos y elimina las notas finales sin avisar. Los cuatro archivos que abrimos perdieron texto y a tres les faltaban fuentes."
-    },
-    "rev:designcraft:note:paragraph-and-character-styles": {
-      "h": "177a87bb8e9f",
-      "t": "Al cambiar un estilo en DesignCraft, se actualiza el texto que lo usa. Ambas apps indican que permiten dar formato al texto que coincide con un patrón, como todos los precios."
-    },
-    "rev:designcraft:note:parent-pages": {
-      "h": "b1519ff20cb7",
-      "t": "Coloca los números de página y los elementos gráficos repetidos en una página principal para actualizar todas las páginas que la usan."
-    },
-    "rev:designcraft:note:tables": {
-      "h": "15204838629a",
-      "t": "DesignCraft gestiona encabezados, celdas combinadas y tablas que ocupan varias páginas. Le faltan algunas opciones de tablas de InDesign."
-    },
-    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
-      "h": "5c7571b74a89",
-      "t": "InDesign y DesignCraft muestran las fuentes y las imágenes que faltan, así como el texto que no cabe, y permiten reunirlo todo en una carpeta."
-    },
-    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
-      "h": "9597bfdcee49",
-      "t": "DesignCraft tiene un diccionario ortográfico en inglés. Para otros idiomas necesitas instalar un diccionario, y la separación silábica está disponible en unos dos docenas de idiomas."
-    },
-    "rev:designcraft:note:save-indd-files": {
-      "h": "e6f4e02bf599",
-      "t": "DesignCraft no puede guardar archivos .indd. Exporta a IDML para enviar el diseño de vuelta a InDesign."
-    },
-    "rev:designcraft:note:share-a-link-for-comments": {
-      "h": "8c728da17c1f",
-      "t": "InDesign permite recopilar comentarios mediante un enlace web. Con DesignCraft, envía un PDF."
-    },
-    "rev:designcraft:note:see-each-ink-before-printing": {
-      "h": "04fca9f73b20",
-      "t": "En ambas apps puedes previsualizar una tinta cada vez, incluidos los colores directos."
-    },
-    "rev:designcraft:note:epub-books": {
-      "h": "8c3ae2c1a4f1",
-      "t": "Ambas apps exportan a EPUB. En DesignCraft, los dos capítulos aparecieron en el índice cuando marcamos los encabezados como h1, activamos Split Document y los dividimos por etiquetas de exportación. En DesignCraft, las páginas fijas se convierten en imágenes, así que comprueba el orden de lectura por separado."
-    },
-    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft puede unir capítulos en un libro y crear un único índice. No puede crear un solo índice alfabético para todo el libro."
-    },
-    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
-      "h": "a2c6ce0a77f2",
-      "t": "Ambas apps llaman a esta función Data Merge. Aquí no puedes elegir una hoja de cálculo, así que usa InDesign o la app de escritorio independiente de DesignCraft para preparar un envío postal."
-    },
-    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
-      "h": "2b589968304b",
-      "t": "DesignCraft es compatible con sus propios scripts y asistentes de IA. Los complementos y scripts de InDesign no funcionan allí."
     }
   }
 }

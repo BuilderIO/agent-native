@@ -229,11 +229,6 @@
     "note": "FreeCAD’s code is public, so you can change it and build your own copy.",
     "url": "https://github.com/FreeCAD/FreeCAD"
   },
-  "Gemini": {
-    "level": "settings",
-    "note": "If you’re over 18 and signed in to a personal Google Account, you can save instructions as skills and reuse them in Gemini chats.",
-    "url": "https://support.google.com/gemini/answer/18560919"
-  },
   "Ghostty": {
     "level": "source",
     "note": "Modify the native macOS interface to change how terminal tabs and splits work.",

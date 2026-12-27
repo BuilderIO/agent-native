@@ -13,8 +13,8 @@
       "t": "Una alternativa gratuita y de código abierto a Substance 3D Designer"
     },
     "rev:materialcraft:reason": {
-      "h": "9380e77eb1ab",
-      "t": "**Cree una superficie una vez y modifíquela con controles deslizantes.** Cualquiera con quien comparta el proyecto puede abrirlo en un navegador sin tener una cuenta."
+      "h": "730c7bc53372",
+      "t": "**Crea una superficie una vez y cámbiala con controles deslizantes.** Get instala la edición web de MaterialCraft, y cualquiera puede abrir tu proyecto en un navegador sin tener cuenta."
     },
     "rev:materialcraft:headline": {
       "h": "5ff3b2d1aa32",
@@ -45,16 +45,16 @@
       "t": "**Elige MaterialCraft si tu juego o escena necesita imágenes terminadas.** Si ya usas Designer, prueba primero a abrir y volver a guardar copias de tus proyectos más importantes.\n\n**Sigue con Designer si los clientes necesitan archivos SBSAR ajustables.** También es más seguro cuando tienes un plazo ajustado, ya que simplificar un patrón o reducir su tamaño no siempre soluciona un error de renderizado."
     },
     "rev:materialcraft:feedback": {
-      "h": "5a622464285f",
-      "t": "Designer le da más control sobre lo que ocurre después de compartir un material. Compare las 18 herramientas de abajo, incluido qué controles deslizantes siguen funcionando en otra app."
+      "h": "20894346976c",
+      "t": "La nota de funciones compara Designer y MaterialCraft con las mismas 18 herramientas. Get instala la edición web de MaterialCraft."
     },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
       "t": "MaterialCraft crea materiales 3D repetibles a partir de bloques que puedes ajustar con controles deslizantes y renderiza las imágenes finales. Descubre qué no puedes pasar a otra app."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "A su compañero de equipo le gusta el muro de piedra, pero quiere juntas más estrechas. **¿Puede ajustar el espaciado por su cuenta** o tiene que enviarle otro conjunto de texturas?"
+      "h": "d4a7882485b2",
+      "t": "Los artistas de videojuegos pueden crear una superficie en MaterialCraft y modificarla con controles deslizantes. **¿Puede un compañero seguir ajustando el acabado** cuando ya no está en tus manos?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -181,16 +181,16 @@
       "t": "7 de 12 conservaron nuestro cambio; 4 se veían bien"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "Las 12 se abrieron en MaterialCraft, pero **cinco perdieron nuestra edición al volver**. Esas cinco eran metales creados a partir de los mismos bloques. Siete volvieron a Designer sin necesidad de repararlas, y los dos lectores de IA coincidieron en que cuatro de esas siete tenían buen aspecto."
+      "h": "5d209a68e744",
+      "t": "Los 12 proyectos se abrieron en la edición web de MaterialCraft. Siete copias volvieron a abrirse en Designer sin reparaciones y conservaron nuestro cambio. Ambos lectores de IA coincidieron en que cuatro de esas siete se veían bien. Las cinco que perdieron nuestro cambio eran metales creados con los mismos bloques."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
       "t": "No se puede abrir"
     },
     "rev:materialcraft:compat.table.row[1].c[1]": {
-      "h": "42c47c0c8e02",
-      "t": "MaterialCraft no puede abrir un SBSAR ni crear uno para Painter o el complemento Substance de un motor de videojuegos. Si solo tiene un SBSAR publicado, **pida el proyecto SBS** para poder editar los bloques."
+      "h": "b2d325c53565",
+      "t": "MaterialCraft no puede abrir un SBSAR ni crear uno para Painter o para el complemento Substance de un motor de videojuegos. Si solo tienes un SBSAR publicado, pide el proyecto SBS para poder editar los bloques."
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
       "h": "27338a62a6c7",
@@ -233,8 +233,8 @@
       "t": "**Comparte el proyecto de MaterialCraft para que tus compañeros puedan ajustarlo en un navegador sin tener una cuenta.** Para usar sus controles deslizantes en TextureCraft, necesitan tener instaladas ambas aplicaciones de escritorio."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "d2fc98073e7d",
-      "t": "Un compañero de equipo puede hacer que la pared parezca más rugosa o cambiar el espaciado sin tener que reconstruir el patrón. Tres de sus controles deslizantes permiten controlar el número de piedras a lo ancho de la pared, el grano de la superficie y el espacio entre las piedras."
+      "h": "4745a9399f15",
+      "t": "Esta pared de piedra muestra por qué quizá quiera compartir el proyecto. Tres de sus controles deslizantes permiten que un compañero ajuste cuántas piedras hay a lo ancho de la pared, el grano de la superficie y el espacio entre las piedras."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft usa una fuente guardada con el proyecto, pero no tiene ningún comando para añadir fuentes. Si falta la fuente, normalmente la sustituye por Liberation Mono sin avisar."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "Trabaje con una copia. Los 12 proyectos se abrieron en MaterialCraft, pero solo siete conservaron nuestra edición en Designer sin necesidad de repararlos. Los dos lectores de IA coincidieron en que cuatro de esas siete tenían buen aspecto."
+      "h": "94101ad8a3da",
+      "t": "Probamos 12 proyectos de Designer en la versión web de MaterialCraft. Los 12 se abrieron en MaterialCraft; 7 de las 12 copias guardadas se abrieron en Designer con nuestro cambio aplicado y sin necesidad de repararlas, y 4 de esas 7 se veían bien para nuestros dos lectores de IA. Los creadores de MaterialCraft no garantizan que pueda deshacer todos los cambios, así que conserve el original y trabaje en una copia."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Los controles deslizantes de Designer funcionan en Substance 3D Painter. Los de MaterialCraft funcionan en la aplicación de escritorio de TextureCraft si tienes ambas aplicaciones instaladas. La edición web solo los muestra."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "A 1024 píxeles, se renderizaron 163 de los 180 elementos de la biblioteca en Mac. Compruebe los que necesite antes de crear un material basado en ellos."
+      "h": "488a4285ac7a",
+      "t": "Con la herramienta de línea de comandos de MaterialCraft en un Mac, funcionaron 163 de los 180 elementos de la biblioteca a 1024 píxeles. Los otros 17 no funcionaron."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

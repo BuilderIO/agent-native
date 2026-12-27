@@ -173,8 +173,8 @@
       "t": "**ボードごとにファイルを保存しましょう。** Excalidrawの無料版では、ブラウザーに描画を一つ保存できますが、データを消去すると失われることがあります。ExcalidrawではPlusでオンラインフォルダを利用できます。"
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "abc72bf47e67",
-      "t": "**Paste table mod を使うと、スプレッドシートのセルを Agent-Native で編集可能なテーブルにできます。** Excalidraw 自体では、テーブル機能はまだロードマップに掲載されています。Mod を使わない場合、担当者や締め切りの管理には別の場所が必要です。"
+      "h": "9658df54ea8a",
+      "t": "**表を使うにはModが必要です。** Excalidraw自体のロードマップには表が掲載されています。Agent-Native版では、Paste table Modを使うと、コピーした表計算シートのセルを編集可能な表にできます。使わない場合は、担当者と期限の一覧を別の場所に保存しましょう。"
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

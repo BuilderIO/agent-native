@@ -9,12 +9,8 @@
       "t": "2026年12月在 Linux 上测试。未在 Mac 上打开"
     },
     "rev:marktext:intro": {
-      "h": "c802f1f3b73d",
-      "t": "MarkText 是一款免费 Markdown 编辑器，使用体验与 Typora 很相似，适合想要**那种简洁页面的写作体验，又不想付费**的人。经过四年的停更后，它又开始更新了。"
-    },
-    "rev:marktext:speed": {
-      "h": "ee97513ca36b",
-      "t": "在 Linux 上与 Zettlr 计时比较，每款应用各测试三轮。本次测试未包含 Typora。"
+      "h": "9ba4c1a8ea64",
+      "t": "MarkText 是一款免费的 Markdown 编辑器，使用方式与 Typora 很相似，适合想要简洁页面写作体验但不想付费的用户。经历了四年空档后，它又开始更新了。"
     },
     "rev:marktext:choice": {
       "h": "609e85a59fc8",
@@ -45,8 +41,8 @@
       "t": "功能"
     },
     "rev:marktext:tradeoff": {
-      "h": "eddd05d701c4",
-      "t": "MarkText 免费，提供 Typora 式的写作体验，而且**可以在一个窗口中打开多个文件夹**，但 Mac 的检查拒绝了它的下载，却接受了 Typora。\n\nMarkText 有时还会更改编辑区域以外的文本或间距。"
+      "h": "983e7611dd9d",
+      "t": "MarkText 完全免费，提供与 Typora 相似的写作方式，还能在一个窗口中打开多个文件夹，但 Mac 的检查拒绝了它的下载，却接受了 Typora。\n\nMarkText 有时还会更改你编辑区域以外的文字或间距。"
     },
     "rev:marktext:takeaway": {
       "h": "018f54fbd7bb",
@@ -57,8 +53,8 @@
       "t": "MarkText 是一款免费的开源 Markdown 编辑器，能像 Typora 一样直接排版文字。它适合记简单的笔记，但保存前请检查表格；Mac 检查会拒绝它的下载。"
     },
     "rev:marktext:v.intro": {
-      "h": "b908acb0375a",
-      "t": "**在打开自己的笔记之前，先看看它处理宽表格的效果。**MarkText 会在您写作时将 Markdown 显示为排版完成的页面。"
+      "h": "69b1590acc2c",
+      "t": "**如果你主要写简单的笔记，MarkText 与 Typora 很接近。** 如果文件里有宽表格，请先用副本试试。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -91,10 +87,6 @@
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",
       "t": "MarkText 显示了一个讲光能传播多远的章节中的两个方程式"
-    },
-    "rev:marktext:perf": {
-      "h": "ddb9c1c1f7bd",
-      "t": "**MarkText 将整本书导出为 HTML 用时不到半秒，导出为 PDF 约 1.8 秒；但剪切整本书并保存约用时 3.6 秒。**Zettlr 导出 HTML 约用时 4.6 秒，导出 PDF 约用时 5.7 秒，剪切并保存约用时 0.3 秒。我们在 Linux 上为这两款应用计时；本次测试未包含 Typora。"
     },
     "rev:marktext:method[0][0]": {
       "h": "dd0593447d19",
@@ -165,8 +157,8 @@
       "t": "保存时多出的单元格丢失"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "0d3d5b505b5c",
-      "t": "更改标题后保存，**标题宽度以外的行中多出的单元格就被永久删除了**；撤销也无法恢复。"
+      "h": "221858d7d932",
+      "t": "更改标题后保存，会永久删除那些内容比表头更宽的行中的多余单元格；撤销也无法恢复。"
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -185,8 +177,8 @@
       "t": "**自己创建的表格可以，粘贴进来的表格则不太行。** 您可以选择表格尺寸并直接在单元格中输入，无需显示 Markdown 符号，还可以拖动行和列调整顺序。\n\n粘贴的制表符分隔文本可能会落在一个单元格里，因此请先检查粘贴的表格再使用。Typora 也支持选择表格尺寸并在单元格中输入，所以表格并不是切换应用的理由。"
     },
     "rev:marktext:story:tables-in-marktext.img[0].alt": {
-      "h": "4370243a0f26",
-      "t": "MarkText 显示一份段落报告中的两个表格，没有 Markdown 符号"
+      "h": "541b4f938d6c",
+      "t": "Typora 显示一个印刷品表格，没有显示符号"
     },
     "rev:marktext:story:tables-in-marktext.credit[0]": {
       "h": "51cb56d0f985",
@@ -197,8 +189,8 @@
       "t": "我可以在 MarkText 中管理整个笔记文件夹吗？"
     },
     "rev:marktext:story:folders-in-marktext.body": {
-      "h": "0ac8b7533115",
-      "t": "**打开一个文件夹，里面的文件就会显示在页面旁边，可以一次性搜索。**点击匹配项即可打开对应文件。\n\n文件会在标签页中打开，最新版还支持在一个窗口中添加多个文件夹。和 Typora 一样，它不支持用 [[note name]] 形式编写的笔记间链接。多年来，用户一直在这两款应用中请求添加此功能。如果您需要笔记之间互相链接，可以看看 Zettlr。"
+      "h": "700edd34dc99",
+      "t": "**打开一个文件夹，文件就会显示在页面旁边，您可以一次搜索整个文件夹。** 点击匹配结果即可打开对应文件。\n\n文件会在标签页中打开，最新版还支持在同一个窗口中添加多个文件夹。\n\n和 Typora 一样，它不支持用 [[note name]] 格式编写笔记之间的链接。多年来，用户一直在两款应用中提出这个需求。如果您需要互相链接的笔记，可以看看 Zettlr。"
     },
     "rev:marktext:story:folders-in-marktext.credit[0]": {
       "h": "a3e52a22bfcb",
@@ -213,8 +205,8 @@
       "t": "MarkText 能保存为 PDF 或 Word 文档吗？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "81e7c264f9e2",
-      "t": "**MarkText 列出了 PDF 导出功能。导出 Word 文件需要额外安装一个程序。**导出 PDF 或网页时，您可以选择三种样式，还能设置纸张大小、页边距、页眉和页脚。\n\nMarkText 和 Typora 都使用名为 Pandoc 的免费辅助程序导出 Word 文件，我们还没有测试这两款应用的导出效果。**如果您需要页码，请选择 Typora。**\n\nMarkText 的页码功能请求仍未解决。我们在 Linux 上保存网页时，有一张图片的链接仍指向自己的电脑，因此发布前请检查链接。"
+      "h": "326663d8acc3",
+      "t": "**MarkText 的指南列出了 PDF 导出功能。导出 Word 文件需要额外的程序。**\n\n要导出 PDF 或网页，指南介绍了三种样式，以及纸张大小、页边距、页眉和页脚的设置。MarkText 和 Typora 都使用名为 Pandoc 的免费辅助程序来导出 Word 文件，我们没有测试这两种导出功能。\n\n**如果需要页码，请选择 Typora。** 它的导出指南介绍了如何添加页码。\n\nMarkText 添加页码的功能请求仍未解决。在 Linux 上保存网页时，有一张图片的链接仍指向我们自己的电脑，因此发布前请检查链接。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -313,20 +305,20 @@
       "t": "GitHub 上的 MarkText"
     },
     "rev:marktext:rep:fb[0].love": {
-      "h": "12cba7792bb2",
-      "t": "**在 MarkText 中写作。**有位用户每天都用它在与 Git 同步的文件夹中记笔记。"
+      "h": "55b82afb0ae3",
+      "t": "**在 MarkText 中写作。**一位在 VS Code 和 MarkText 之间切换使用的人说，它完全满足需求。"
     },
     "rev:marktext:rep:fb[0].miss": {
       "h": "d9e1b4d33618",
       "t": "2021 年，有人称 MarkText“问题不少”，并表示自己的数据丢失了。过去关于没人维护它的抱怨，现在已经不再成立。"
     },
     "rev:marktext:rep:fb[0].q[0].text": {
-      "h": "857efd17d06e",
-      "t": "MarkText 0.21.1 进步很大，谢谢！我每天都用它在与 Git 同步的 Markdown 文件夹中记笔记。"
+      "h": "375ee4c74466",
+      "t": "我在 VS Code 和 MarkText 之间切换使用。它完全满足需求。"
     },
     "rev:marktext:rep:fb[0].q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
     },
     "rev:marktext:rep:fb[0].q[1].text": {
       "h": "f4decbe04d70",
@@ -337,8 +329,8 @@
       "t": "Hacker News，2021 年"
     },
     "rev:marktext:note:mac-check": {
-      "h": "f0f32b8beb83",
-      "t": "Mac 自带的命令行检查通过了 Typora，但拒绝了 MarkText。它的 Mac 版本未经签名。"
+      "h": "a84b0ebeae12",
+      "t": "Mac 自带的命令行检查接受了 Typora，却拒绝了 MarkText。MarkText 的发布说明称 Mac 版本未经签名。"
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +373,8 @@
       "t": "MarkText 会将一种图表 PlantUML 发送到网络服务器进行绘制。你可以选择服务器。"
     },
     "rev:marktext:note:themes": {
-      "h": "e77593449800",
-      "t": "MarkText 列出了 33 款主题。"
+      "h": "2d6f9869e158",
+      "t": "MarkText 的指南列出了 33 款主题。"
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",
@@ -416,26 +408,6 @@
       "h": "0334991a353c",
       "t": "适合整理双向链接笔记，前提是你不在意它是否开源"
     },
-    "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 裁剪和保存整本书的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 裁剪并保存约需 0.3 秒，MarkText 则约需 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约需 4.6 秒；导出 PDF 时，MarkText 约需 1.8 秒，Zettlr 约需 5.7 秒。两款应用导出的内容都保留了书中的每个字母；裁剪完成后，只剩下书的最后一行，符合预期。"
-    },
-    "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "在 Linux 上测试 MarkText 和 Zettlr，各计时三轮。本次测试未包含 Typora。"
-    },
-    "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "2026年12月26日，我们在一台 Linux 电脑上（Ubuntu 24.04、8 个虚拟 CPU、16 GB 内存）为 MarkText 0.24.0 和 Zettlr 4.11.1 计时。两款应用都运行官方 Linux 版本，无需账户或登录。Zettlr 使用自带的 Pandoc，MarkText 则需要额外安装一个系统库才能启动。我们在两款应用中使用同一本 Markdown 书籍，也就是《白鲸》的文本，并额外添加了两行，共 1,828,228 字节；每款应用各测试三轮，每轮交替决定先启动哪款应用。每项操作取中间用时；每项操作按十分之一秒计时，不扣除时间。只有至少一款应用用时达到一秒的操作才计入。剪切操作会选中除最后一行 End 以外的全部内容，然后剪切并保存；两款应用的剪切和保存按键之间都固定暂停 230 ms，扣除这段暂停后，按键操作相同。HTML 导出使用各应用自带的 HTML 导出功能；PDF 导出使用 Zettlr 的 Simple PDF 配置和 MarkText 的 PDF 导出功能。每次导出从最后一次点击开始计时。随后再等待一秒，确认生成的文件已停止变化，并从每次导出用时中扣除这一秒。计时器会在点击后 0.3 秒首次检查文件是否出现，因此用时更短的导出仍会显示至少这个时长；所以 MarkText 的 HTML 导出实际可能比显示的用时更短。我们逐一检查了每个导出文件的内容是否与书籍一致：所有文字都按顺序保留，包括 Pandoc 写成列表编号的章节数字。"
-    },
-    "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "计时比较只涉及 Linux 上的 MarkText 和 Zettlr。本次测试未包含 Typora，因此这里没有它的速度评分。"
-    },
-    "orig:typora:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "计时方法和每次运行记录"
-    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "t": "可以把多个章节导出为一个文档吗？"
@@ -452,9 +424,17 @@
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中设置项目"
     },
+    "gr:reviews/marktext:MarkText:Performance.s": {
+      "h": "8f4e771be97e",
+      "t": "MarkText 的发行说明称，Mac 下载未签名；Mac 自带的命令行检查也拒绝了它，因此我们没有计时。"
+    },
+    "gr:reviews/marktext:MarkText:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
     "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "我们没有为 Typora 计时评分。我们曾用一本 1.8 MB 的书籍做过一次检查，在每条命令执行约 1.25 秒后查看结果。到那时，两款编辑器都已插入文本，并在整本书中替换了一个词。Zettlr 也已剪切全部文本，而 Typora 仍在处理这一步。Typora 无法打开我们的 3.7 MB 文件。"
+      "h": "8f4e771be97e",
+      "t": "MarkText 的发行说明称，Mac 下载未签名；Mac 自带的命令行检查也拒绝了它，因此我们没有计时。"
     },
     "gr:reviews/marktext:Typora:Performance.st": {
       "h": "51e3a01219f2",

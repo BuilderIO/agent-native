@@ -133,8 +133,8 @@
       "t": "La page d’adieu d’Arc"
     },
     "alt:arc:app:zen.intro": {
-      "h": "853f0bc8bbc7",
-      "t": "Un navigateur open source basé sur Firefox, avec **une barre latérale, des espaces et des aperçus de liens** que les utilisateurs d’Arc reconnaîtront."
+      "h": "427ff51c69de",
+      "t": "Un navigateur open source basé sur Firefox, avec une barre latérale, des espaces et des aperçus de liens que les utilisateurs d’Arc reconnaîtront."
     },
     "alt:arc:app:zen.good": {
       "h": "ce90a2bcaae1",
@@ -173,8 +173,8 @@
       "t": "**Vous pouvez emporter vos onglets épinglés.** Les notes de version et le code de Zen décrivent une importation des espaces, onglets épinglés, dossiers et noms d’onglets, mais nous n’avons pas pu l’essayer nous-mêmes."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "785411d6fadc",
-      "t": "**Les liens restent associés au bon espace.** Les notes de publication de Zen expliquent comment envoyer un site vers un espace choisi, un peu comme avec Air Traffic Control d’Arc."
+      "h": "d1f40e73c8c8",
+      "t": "**Les liens vont toujours au bon endroit.** Les notes de version de Zen expliquent comment envoyer un site vers l’espace de votre choix, comme avec Air Traffic Control d’Arc. L’exemple vient de Zen 1.28b, une version ultérieure à la 1.27.1b que nous avons testée."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -269,8 +269,8 @@
       "t": "FAQ de Zen sur la synchronisation"
     },
     "alt:arc:app:brave.intro": {
-      "h": "77edab24be71",
-      "t": "Un navigateur open source basé sur le même moteur qu’Arc et Chrome, avec **un bloqueur de publicités et les extensions Chrome intégrés**."
+      "h": "9ca472970945",
+      "t": "Un navigateur open source basé sur le même moteur qu’Arc et Chrome, avec un bloqueur de publicités intégré."
     },
     "alt:arc:app:brave.good": {
       "h": "4eb82e8b043a",
@@ -397,8 +397,8 @@
       "t": "Code de migration de Zen"
     },
     "alt:arc:compat.table.takeaway": {
-      "h": "21e69318fc35",
-      "t": "Enregistrez votre liste de liens Arc avant de changer de navigateur et **vérifiez vos connexions avant de supprimer Arc**."
+      "h": "aa509eb2df24",
+      "t": "Enregistrez la liste de liens d’Arc avant de changer de navigateur et vérifiez vos connexions avant de supprimer Arc."
     },
     "alt:arc:compat.table.col[0]": {
       "h": "0fa3af097843",
@@ -433,8 +433,8 @@
       "t": "Non confirmé"
     },
     "alt:arc:compat.table.row[1].c[2]": {
-      "h": "169962a28a3f",
-      "t": "Ouvrez les pages nécessaires depuis votre liste de liens Arc et placez-les vous-même dans des groupes d’onglets. **La liste ne contient pas les mots de passe.** Vous pouvez réinstaller vos extensions Chrome depuis la même boutique."
+      "h": "136be1465d58",
+      "t": "Ouvrez les pages dont vous avez besoin depuis la liste de liens d’Arc et regroupez-les vous-même en groupes d’onglets. La liste n’inclut pas les mots de passe. Vous pouvez réinstaller vos extensions Chrome depuis le même magasin."
     },
     "alt:arc:cred[0].text": {
       "h": "3d804dca5c21",
@@ -497,16 +497,16 @@
       "t": "Dessiner des miniatures"
     },
     "cmp:arc:gridIntro": {
-      "h": "d6dc75230ee3",
-      "t": "**Zen ressemble davantage à Arc**, avec ses espaces, ses dossiers d’onglets, ses aperçus de liens et l’importation depuis Arc.\n\nBrave conserve les extensions Chrome et les applications mobiles, mais vous devrez recréer vos espaces sous forme de groupes d’onglets et perdrez l’archivage automatique des onglets."
+      "h": "014e91e6ce88",
+      "t": "**Zen ressemble davantage à Arc.** Brave prend en charge les extensions Chrome et propose des applications pour téléphone."
     },
     "cmp:arc:takeaway": {
-      "h": "90bffc1a4668",
-      "t": "**Choisissez Zen en premier** si vous utilisiez Arc pour ses espaces, ses onglets épinglés et ses aperçus de liens.\n\n**Choisissez Brave** si vous dépendez d’une extension Chrome ou si vous voulez utiliser le même navigateur sur votre téléphone.\n\n**Choisissez Dia** si vous voulez transférer vos mots de passe et extensions depuis Arc et préférez rester chez la même entreprise."
+      "h": "e3b1a11e7023",
+      "t": "Choisissez Zen si les espaces étaient la raison pour laquelle vous utilisiez Arc. **C’est celui que nous essaierions en premier.**\n\nChoisissez Brave si vous dépendez d’une extension Chrome ou si vous voulez le même navigateur sur votre téléphone.\n\nChoisissez Dia si vous voulez récupérer vos mots de passe et extensions depuis Arc et préférez rester chez la même entreprise."
     },
     "cmp:arc:method": {
-      "h": "5be7b1a37c4f",
-      "t": "Dernière mise à jour : décembre 2026. Le tableau des fonctionnalités couvre Arc, Zen et Brave. Les informations proviennent des sites Web des éditeurs, de leur documentation, de leurs notes de publication, de leur code public et d’articles publiés sur Arc. Nous avons testé nous-mêmes Brave 1.101.68 le 23 décembre 2026 pour vérifier les anciens onglets, les aperçus de liens et l’ouverture de liens dans un espace choisi. Nous avons testé nous-mêmes Glance de Zen dans Zen 1.27.1b le 23 décembre 2026 : un clic avec Shift a ouvert notre lien de test par-dessus la page. Les règles d’acheminement vers les espaces de Zen et la correction concernant les vidéos protégées proviennent de ses notes de publication de la version 1.28b, publiée après la version 1.27.1b que nous avons examinée. Toutes les informations sur la fermeture d’Arc proviennent du site de son éditeur, consulté le jour de la fermeture. Nous n’avons pas pu utiliser Arc ni essayer l’importation dans Zen, car Arc était déjà fermé. Nous avons exclu les signets et la synchronisation entre ordinateurs du tableau des fonctionnalités, car nous n’avons pas pu les vérifier dans Arc. Les éléments importés par Zen sont décrits dans ses notes de publication et son code source. La liste reflète les souhaits de certains utilisateurs d’Arc, comme le transfert des espaces Arc, donc ces notes diffèrent de celles de notre page Chrome. La réponse de Zen sur les vidéos concerne Mac et Windows. La réponse négative de Brave concernant les espaces Arc provient du code d’importation Mac de la version 1.101.67. L’une des 13 fonctionnalités ci-dessus reste inconnue pour Brave et compte comme zéro tant que nous n’en savons pas plus."
+      "h": "e8be60c7d0dd",
+      "t": "Dernière mise à jour : décembre 2026. Le tableau des fonctionnalités compare Arc, Zen et Brave. Les réponses proviennent des sites des éditeurs, de leur documentation, de leurs notes de version et de leur code public, ainsi que d’articles publiés sur Arc. Nous avons testé nous-mêmes Brave 1.101.68 le 23 décembre 2026 pour les anciens onglets, les aperçus de liens et l’ouverture de liens dans un espace choisi. Nous avons essayé Glance de Zen dans Zen 1.27.1b le 23 décembre 2026 : Maj-clic a ouvert notre lien de test par-dessus la page. Toutes les informations sur la fermeture d’Arc proviennent du site de son éditeur, consulté le jour de sa fermeture. Nous n’avons pas pu utiliser Arc ni essayer l’importation dans Zen, car Arc avait déjà fermé. Nous avons exclu les favoris et la synchronisation entre ordinateurs du tableau des fonctionnalités, car nous n’avons pas pu les vérifier dans Arc. Les informations sur ce que Zen importe proviennent de ses notes de version et de son code source. La liste reflète ce que souhaitent certains utilisateurs d’Arc, comme récupérer leurs espaces Arc ; ces notes diffèrent donc de celles de notre page consacrée à Chrome. La réponse vidéo de Zen concerne Mac et Windows. La réponse négative de Brave pour les espaces Arc provient du code d’importation sur Mac de la version 1.101.67. L’une des 13 fonctionnalités ci-dessus reste inconnue pour Brave et compte pour zéro tant que nous n’en savons pas plus."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -549,8 +549,8 @@
       "t": "Zen : cela s’appelle aussi Boosts. Brave : avec une extension."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "248f8854efd6",
-      "t": "Zen indique que sa version préliminaire plus récente lit les vidéos protégées, mais nous ne l’avons pas testée. Brave indique qu’il demande confirmation avant d’installer Widevine, le composant utilisé par Netflix pour les vidéos protégées. Nous n’avons pas pu le confirmer pour Arc."
+      "h": "939586de33a7",
+      "t": "Zen indique que la version 1.28b lit les vidéos protégées. Nous ne l’avons pas testée. Brave indique qu’il demande votre accord avant d’installer Widevine, le composant utilisé par Netflix pour les vidéos protégées. Nous n’avons pas pu le confirmer pour Arc."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -689,8 +689,8 @@
       "t": "Et Dia ?"
     },
     "cmp:arc:qa[2][1]": {
-      "h": "9b74eb38c014",
-      "t": "**Dia est le navigateur créé par l’éditeur d’Arc pour le remplacer.** The Browser Company indique que Dia peut importer les mots de passe, l’historique, les espaces, les dossiers, les onglets épinglés et les extensions, en transformant les espaces en profils. Il est gratuit sans ses fonctionnalités d’IA, avec des forfaits payants à partir de $10 par mois. Il n’est pas open source et n’est donc pas noté ici."
+      "h": "81bb859806e5",
+      "t": "Dia est le navigateur conçu par l’éditeur d’Arc pour le remplacer. The Browser Company indique que Dia peut importer les mots de passe, l’historique, les espaces, les dossiers, les onglets épinglés et les extensions, sur Mac et Windows. Vos espaces y deviennent des profils. Il est gratuit sans ses fonctionnalités d’IA, et les forfaits payants commencent à $10 par mois. Il n’est pas open source, donc il n’est pas noté ici."
     },
     "cmp:arc:qa[2][2]": {
       "h": "b47bdeea7e86",
@@ -701,8 +701,8 @@
       "t": "Puis-je encore utiliser Arc ?"
     },
     "cmp:arc:qa[3][1]": {
-      "h": "9900edb94077",
-      "t": "**Non.** Arc a cessé de fonctionner sur Mac et Windows le 22 décembre 2026, et les comptes sont fermés. Arc Search fonctionne toujours sur iPhone comme navigateur de base, tandis que la version Android a été retirée du Play Store (exportez les onglets ouverts depuis ses paramètres si vous l’avez encore)."
+      "h": "fd2096aa42df",
+      "t": "Non. Il a cessé de fonctionner sur Mac et Windows le 22 décembre 2026, et les comptes sont fermés. Arc Search fonctionne toujours sur iPhone comme navigateur de base. La version Android a été retirée du Play Store. Si vous l’avez encore, exportez vos onglets ouverts depuis ses réglages."
     },
     "cmp:arc:qa[3][2]": {
       "h": "cd8666522215",
@@ -713,8 +713,8 @@
       "t": "Puis-je encore récupérer mes onglets ?"
     },
     "cmp:arc:qa[4][1]": {
-      "h": "c932b9a415c9",
-      "t": "**Oui, si Arc est encore installé.** Importez vos données dans Zen ou Dia, puis ouvrez Arc et exportez aussi sa liste de liens."
+      "h": "c461bf271979",
+      "t": "Oui, si Arc est toujours installé. Importez-les dans Zen ou Dia, puis ouvrez Arc et exportez aussi sa liste de liens."
     },
     "cmp:arc:qa[4][2]": {
       "h": "cd8666522215",
@@ -725,8 +725,8 @@
       "t": "Zen est-il créé par les mêmes personnes qu’Arc ?"
     },
     "cmp:arc:qa[5][1]": {
-      "h": "102cc078398a",
-      "t": "**Non.** C’est un projet open source indépendant basé sur Firefox. Dia vient de l’éditeur d’Arc."
+      "h": "e6cbb7bb3c18",
+      "t": "Non. C’est un projet indépendant open source basé sur Firefox. Dia vient de l’éditeur d’Arc."
     },
     "cmp:arc:qa[5][2]": {
       "h": "9390977bb7e4",
@@ -737,8 +737,8 @@
       "t": "Zen va-t-il fermer lui aussi ?"
     },
     "cmp:arc:qa[6][1]": {
-      "h": "51c1a459e294",
-      "t": "**Personne ne peut garantir que cela n’arrivera pas**, mais son code source est public et d’autres pourraient donc poursuivre le projet, ce qui n’a jamais été possible avec Arc."
+      "h": "e1d390ea000e",
+      "t": "Personne ne peut promettre que cela n’arrivera pas. Mais son code source est public, donc d’autres personnes pourraient poursuivre le projet, ce qui n’a jamais été possible avec Arc."
     },
     "cmp:arc:qa[6][2]": {
       "h": "9390977bb7e4",
@@ -749,8 +749,8 @@
       "t": "Qu’est-ce qui remplace Boosts ?"
     },
     "cmp:arc:qa[7][1]": {
-      "h": "31730b8a1736",
-      "t": "**Zen propose sa propre fonctionnalité appelée Boosts** pour modifier l’apparence d’un site. Attendez-vous à devoir les recréer, car les Boosts ne figurent pas dans la liste des éléments importés depuis Arc par Zen."
+      "h": "31f53ec8f1e1",
+      "t": "Les notes de version de Zen décrivent une fonctionnalité appelée Boosts, qui permet de modifier l’apparence d’un site. Attendez-vous à devoir recréer les vôtres, car Boosts ne figure pas dans la liste des éléments que Zen importe depuis Arc."
     },
     "cmp:arc:qa[7][2]": {
       "h": "61f1cb5a313e",

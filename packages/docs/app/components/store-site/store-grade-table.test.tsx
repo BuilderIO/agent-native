@@ -669,10 +669,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .map((entry) =>
         ["FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
           ? { ...entry, performance: null }
-          : // oracle-change: The ranking keeps MarkText's Linux grade, which the Typora guide leaves out.
-            row.app === "MarkText" && entry.performance === null
-            ? { ...entry, performance: row.performance }
-            : entry,
+          : entry,
       );
     expect(pages.length).toBeGreaterThan(0);
     // oracle-change: Every score has a letter, finished or not. No ranked app is on hold any more.

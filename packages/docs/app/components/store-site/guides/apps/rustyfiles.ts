@@ -11,7 +11,7 @@ export const rustyfiles: AppGuide = {
   description:
     "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
-  choice: "A free dual-pane file manager to use alongside Finder",
+  choice: "A free, open-source file manager with two panes",
   reason:
     "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
   window: {
@@ -44,7 +44,6 @@ export const rustyfiles: AppGuide = {
       alt: "RustyFiles, what takes up the most space",
     },
   ],
-  hideOriginalGallery: true,
   headline: "Does it feel at home on a Mac?",
   body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
   result: "Finder’s color tags showed up in the RustyFiles sidebar.",
@@ -348,7 +347,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Can RustyFiles make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
+      "RustyFiles is a free file manager with two panes side by side. **Can it make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back.\n\nIn Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

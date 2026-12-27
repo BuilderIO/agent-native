@@ -843,9 +843,9 @@ const deDE = {
       "svgedit-merge-shades":
         "Vergleiche ähnliche Füllfarben, wähle die Farbtöne zum Zusammenführen und mache alle Änderungen auf einmal rückgängig.",
       "graphviz-trace-branch":
-        "Sieh, welche Knoten vom gewählten Knoten aus unerreichbar sind, ohne den DOT-Quelltext zu ändern.",
+        "Klicke mit der rechten Maustaste auf einen gerenderten Knoten, um unerreichbare Knoten abzudunkeln, ohne deine DOT-Quelle umzuschreiben. Drücke Escape zum Zurücksetzen.",
       "graphviz-shortest-route":
-        "Finde den Weg mit den wenigsten Kanten zwischen zwei Knoten.",
+        "Klicke mit rechts auf einen Startknoten, dann auf ein Ziel, und sieh den Weg mit den wenigsten Kanten hervorgehoben.",
       "jsoncrack-create-patch":
         "Vergleiche zwei Versionen deines JSON und kopiere oder lade die Änderungen als Patch herunter.",
       "jsoncrack-find-outliers":
@@ -1050,7 +1050,7 @@ const deDE = {
       "openpencil-merge-shades":
         "Gleiche ähnliche Füllungen und Konturen in einem Icon-Set an den häufigsten Farbton jeder Gruppe an.",
       "openpencil-simulate-colorblindness":
-        "Sieh dir an, wie Menschen mit unterschiedlichem Farbsehen dein Design wahrnehmen könnten.",
+        "Sieh, welche roten und grünen Diagrammlinien nicht mehr zu unterscheiden sind, ohne eine einzige Füllung zu ändern.",
       "openslide-print-handouts":
         "Setze auf jede PDF-Seite drei Folien neben linierten Platz für Notizen.",
       "pdfcraft-find-duplicates":
@@ -1571,6 +1571,10 @@ const deDE = {
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     threeRecent:
       "Wir haben drei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
+    fiveRecent:
+      "Wir haben fünf aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
+    graphvizSearch:
+      "Wir fanden Berichte über Graphviz, aber keine aktuellen Erfahrungsberichte zu diesem Webeditor.",
     designSearch:
       "Wir fanden keine aktuellen Erfahrungsberichte von Personen außerhalb des Agent-Native-Teams.",
     noReports: "In dieser Stichprobe wurden keine Nutzerberichte gezählt.",
@@ -4504,7 +4508,7 @@ const deDE = {
   },
   speed: {
     imageShrinkersTimed:
-      "Wir haben Squoosh und MAZANOKE mit einem 51-Megapixel-Foto gemessen, und die PNG-Aufgabe entscheidet über beide Geschwindigkeitsnoten. Squoosh brauchte etwa 2 Sekunden und MAZANOKE etwa 1 Minute und 45 Sekunden, aber Squoosh behält jeden Bildpunkt, während MAZANOKE die Farben reduziert. Ohne diese Aufgabe bekäme Squoosh ein C und MAZANOKE ein A. Gemessen haben wir squoosh.app, nicht die leicht angepasste Kopie, die unser „Holen“-Button installiert. TinyPNG war nicht Teil dieses Tests.",
+      "Wir haben Squoosh und MAZANOKE mit einem 51-Megapixel-Foto gemessen, und die PNG-Aufgabe entscheidet über beide Geschwindigkeitsnoten. Squoosh brauchte etwa 2 Sekunden und MAZANOKE etwa 1 Minute und 45 Sekunden, aber Squoosh behält jeden Bildpunkt, während MAZANOKE die Farben reduziert. Ohne diese Aufgabe bekäme Squoosh ein C und MAZANOKE ein A, und „Gesamt“ für MAZANOKE wäre ein C statt ein D. Gemessen haben wir squoosh.app, nicht die leicht angepasste Kopie, die unser „Holen“-Button installiert. TinyPNG war nicht Teil dieses Tests.",
     pictureAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von InvokeAI und ComfyUI vergleichen nur diese beiden Apps, mit demselben Modell auf demselben Mac. Jedes Bild dauerte in beiden trotzdem mindestens eine Minute. Gemessen haben wir ComfyUI aus dem öffentlichen Code des Herstellers vom 16. Dezember 2026, nicht die angepasste Kopie, die unser „Holen“-Button installiert. Midjourney war nicht Teil dieses Tests.",
     separateTests:

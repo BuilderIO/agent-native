@@ -146,7 +146,7 @@ export const midjourney: GuideData = {
         id: "works-on-any-computer",
         name: "Works on any computer",
         values: ["unknown", "partial", "partial"],
-        note: "We couldn’t verify which computers can run Midjourney because the help pages we checked list no browser or system requirements. ComfyUI recommends at least 16 GB of memory for its Mac desktop app, which requires an Apple chip and at least 8 GB. InvokeAI runs on macOS 14 or later, and all Apple silicon Macs work with 16 GB or more of memory recommended.",
+        note: "Midjourney’s help pages that we checked don’t say which computers or browsers its website supports. ComfyUI recommends at least 16 GB of memory for its Mac desktop app, which requires an Apple chip and at least 8 GB. InvokeAI runs on macOS 14 or later, and all Apple silicon Macs work with 16 GB or more of memory recommended.",
         sources: [
           "",
           "https://docs.comfy.org/installation/desktop/faq",

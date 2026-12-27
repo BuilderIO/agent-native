@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토"
     },
     "rev:mail:choice": {
-      "h": "bf44a57d3650",
-      "t": "무료 Gmail용 이메일 클라이언트"
+      "h": "fca984d77133",
+      "t": "이미 사용 중인 Gmail 계정을 위한 무료 초기 버전 받은편지함"
     },
     "rev:mail:reason": {
       "h": "a6de646c2b64",
@@ -53,16 +53,16 @@
       "t": "Agent-Native Mail은 이미 사용 중인 Gmail 계정을 위한 한결 깔끔한 받은편지함입니다. 키보드로 대화를 살펴볼 수 있습니다. Gmail과 함께 사용하면 무엇을 할 수 있고 무엇은 할 수 없는지 알아보세요."
     },
     "rev:mail:v.intro": {
-      "h": "16dd7b213ed6",
-      "t": "**더 차분한 목록만으로도 메일 처리가 충분할까요, 아니면 여전히 옆에 Gmail이 필요할까요?** 이 초기 버전의 받은편지함은 이미 사용 중인 Gmail 계정을 위해 만들었습니다."
+      "h": "f499dac5a148",
+      "t": "Agent-Native Mail은 기존 Gmail 계정을 위한 초기 단계의 받은편지함입니다. 저희가 만들었습니다. **더 간결한 목록으로 메일을 관리할 수 있을까요, 아니면 Gmail도 함께 사용해야 할까요?**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",
       "t": "**기존 이메일 주소를 계속 사용할 수 있습니다.** Mail 페이지에 따르면 이미 사용 중인 Gmail 계정을 이용할 수 있습니다."
     },
     "rev:mail:v.good[1]": {
-      "h": "0d2fbfad038b",
-      "t": "**키보드만으로 작업할 수 있습니다.** j와 k 또는 방향키로 대화 목록을 이동하고, 답장을 쓰면서 스레드를 함께 볼 수 있습니다."
+      "h": "70738c709809",
+      "t": "**키보드로 작업할 수 있습니다.** 앱 목록에 따르면 키보드로 대화를 살펴보고 답장하면서 전체 대화 내용을 볼 수 있습니다."
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -177,8 +177,8 @@
       "t": "답하지 않고 지나친 질문을 찾아낼 수 있나요?"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "00194a38c1e4",
-      "t": "**Unanswered questions 모드는 초안에서 빠진 내용을 찾아내도록 설계되었습니다.** 누군가 작업 비용이 얼마인지, 언제 완료되는지, 누가 최종 승인하는지 물었다고 가정해 보세요.\n\n가격과 날짜는 적었는데 이름 답변이 빠졌습니다. 공개된 예시에서는 모드가 그 답하지 않은 질문을 짚어줍니다.\n\n실제 메일에서는 테스트하지 않았으므로, 중요한 답장은 보내기 전에 원본 메일과 대조해 보세요."
+      "h": "e8e74f89ad62",
+      "t": "**Unanswered questions 모드는 초안에서 빠진 답변을 찾도록 설계되었습니다.** 누군가 작업 비용, 완료 시점, 승인 담당자를 물었다고 해 보세요.\n\n가격과 날짜는 답합니다.\n\n빠진 답변은 담당자 이름입니다.\n\n공개된 예시에서 모드는 답하지 않은 질문을 표시합니다. 실제 메일로 테스트하지 않았으므로 중요한 답장을 보내기 전에 원문과 비교해 보세요."
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -189,8 +189,8 @@
       "t": "목록 옆에서 메일을 읽을 수 있나요?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "8c5436908ee9",
-      "t": "**네, 가능하며 Gmail에서도 이미 지원합니다.** 그것만 필요하다면 Gmail의 받은편지함 설정에서 읽기 창을 켜세요.\n\n선택 사항인 Split Reading Pane 모드는 왼쪽에 받은편지함을 두고 오른쪽에 대화를 엽니다. 목록에서 보낸 사람과 제목이 짧은 두 줄을 차지하며, 이 모드는 직접 사용해 보지 않았습니다."
+      "h": "b4a4c3eda658",
+      "t": "**네, Gmail에서도 이미 사용할 수 있습니다.** 읽기 창만 필요하다면 Gmail 받은편지함 설정에서 켜세요.\n\n공개된 예시에서는 선택 사항인 Split Reading Pane 모드를 사용하면 Agent-Native Mail 받은편지함이 왼쪽에 표시되고 대화가 오른쪽에 열립니다. 목록에서 보낸 사람과 제목은 짧은 두 줄로 표시됩니다.\n\n이 모드는 직접 사용해 보지 않았습니다."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -337,16 +337,16 @@
       "t": "아직 테스트할 수 없음"
     },
     "gr:reviews/mail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail은 Gmail 계정의 메일을 열기 때문에 두 앱 모두 Google 서버에 의존합니다. 또한 공정하게 속도를 측정할 만큼 메일이 충분히 쌓인 테스트 메일함도 없었습니다."
+      "h": "7994323d4ef4",
+      "t": "공정하게 비교할 만큼 메일이 있는 테스트용 메일함이 없어 두 앱의 속도를 측정하지 않았습니다."
     },
     "gr:reviews/mail:Agent-Native Mail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
     "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "Agent-Native 팀 외부 사용자가 남긴 Agent-Native Mail 관련 최근 직접 사용 후기를 찾지 못했습니다. 등급을 매기려면 10건이 필요합니다."
+      "h": "66cf4d9d547e",
+      "t": "Agent-Native Mail의 사용자 피드백을 평가하는 데 필요한 직접 작성된 의견 10개를 확인하지 못했습니다."
     },
     "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -369,72 +369,12 @@
       "t": "공개 기록 없음"
     },
     "gr:reviews/mail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail은 Gmail 계정의 메일을 열기 때문에 두 앱 모두 Google 서버에 의존합니다. 또한 공정하게 속도를 측정할 만큼 메일이 충분히 쌓인 테스트 메일함도 없었습니다."
+      "h": "7994323d4ef4",
+      "t": "공정하게 비교할 만큼 메일이 있는 테스트용 메일함이 없어 두 앱의 속도를 측정하지 않았습니다."
     },
     "gr:reviews/mail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "rev:mail:note:accounts": {
-      "h": "ad54038895af",
-      "t": "Gmail 휴대폰 앱에는 전체 받은편지함 보기가 있습니다. 컴퓨터에서는 계정을 전환해야 합니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함에 모아 줍니다."
-    },
-    "rev:mail:note:search-mail": {
-      "h": "677e2af11289",
-      "t": "Gmail은 보낸 사람, 제목, 메일 본문 단어로 검색합니다. Agent-Native Mail은 한 번의 검색으로 연결된 모든 받은편지함을 함께 검색합니다."
-    },
-    "rev:mail:note:attach-files": {
-      "h": "2bc6ccb827be",
-      "t": "Gmail에서는 메일을 작성할 때 파일을 첨부하고 받은 첨부파일을 다운로드할 수 있습니다. Agent-Native Mail도 작성 중에 파일을 첨부하고 받은 파일을 다운로드할 수 있습니다."
-    },
-    "rev:mail:note:reading-pane": {
-      "h": "cc1ff97677bf",
-      "t": "Gmail에서는 받은편지함 설정에서 읽기 창을 켭니다. Agent-Native Mail에는 Split Reading Pane 모드가 있습니다. 공개된 이미지에는 나와 있지만 직접 사용해 보지는 않았습니다."
-    },
-    "rev:mail:note:labels": {
-      "h": "03feababa831",
-      "t": "Agent-Native Mail은 기존 Gmail 라벨을 유지하면서 자체 라벨도 추가하며, 각 라벨마다 별도의 탭을 제공합니다."
-    },
-    "rev:mail:note:tabs": {
-      "h": "62cacb019630",
-      "t": "Gmail에는 프로모션, 소셜 같은 정해진 탭이 있습니다. Agent-Native Mail에는 직접 탭을 만들 수 있는 Add Split 버튼이 있습니다."
-    },
-    "rev:mail:note:rules": {
-      "h": "230751cb3f23",
-      "t": "Gmail은 필터를 사용합니다. Agent-Native Mail은 라벨 지정과 보관을 포함해 일상적인 문장으로 설명한 규칙으로 메일을 분류합니다."
-    },
-    "rev:mail:note:snooze": {
-      "h": "7417d234352a",
-      "t": "Agent-Native Mail은 사용자가 고른 시간까지 메일을 다시 알림으로 미뤄 둡니다."
-    },
-    "rev:mail:note:send-later": {
-      "h": "650cd0bac26f",
-      "t": "Agent-Native Mail은 사용자가 고른 시간에 맞춰 메일을 예약 발송합니다."
-    },
-    "rev:mail:note:offline": {
-      "h": "98d101b7bd26",
-      "t": "Gmail은 Chrome에서 설정을 켜면 오프라인으로 작동합니다. Agent-Native Mail은 인터넷 연결이 필요합니다. 오프라인 모드는 찾지 못했습니다."
-    },
-    "rev:mail:note:summaries": {
-      "h": "09e19c9fac61",
-      "t": "Gmail은 스마트 기능을 켜면 지원되는 언어에서 긴 대화를 무료로 요약해 줍니다. Agent-Native Mail은 요청할 때 대화를 요약해 줍니다."
-    },
-    "rev:mail:note:shortcuts": {
-      "h": "8fffca16a122",
-      "t": "Gmail 단축키는 설정에서 켜기 전까지 대부분 꺼져 있습니다. Agent-Native Mail에서는 j와 k 또는 방향키로 대화 사이를 이동합니다."
-    },
-    "rev:mail:note:share": {
-      "h": "a87fbf608af3",
-      "t": "Agent-Native Mail은 대화 링크를 복사할 수 있습니다."
-    },
-    "rev:mail:note:phone": {
-      "h": "bd929d5aea4f",
-      "t": "Gmail에는 전용 Android 및 iPhone 앱이 있습니다. Agent-Native Mail은 자체 휴대폰 앱이 없습니다."
-    },
-    "rev:mail:note:address": {
-      "h": "a75adc9fb25f",
-      "t": "Mail 페이지 안내에 따르면 기존 Gmail 계정을 계속 사용할 수 있습니다."
     }
   }
 }

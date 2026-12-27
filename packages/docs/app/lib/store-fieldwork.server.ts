@@ -7,7 +7,6 @@ import type { GuideFeedback } from "../components/store-site/guides/comparisons/
 import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import { marktextZettlrTrial } from "../components/store-site/guides/marktext-zettlr-performance";
 import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
-import { typoraZettlrTrial } from "../components/store-site/guides/typora-zettlr-performance";
 import {
   communitySample,
   currentReports,
@@ -8156,13 +8155,10 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
     if (own) {
       return {
         grid: own.grid,
-        trial: typoraZettlrTrial,
+        trial: marktextZettlrTrial,
         feedback: own.feedback.map(ownReports),
       };
     }
-  }
-  if (locale === "en-US" && slug === "marktext") {
-    return { trial: marktextZettlrTrial, feedback: [] };
   }
   const own = locale === "en-US" ? guideData(slug) : undefined;
   if (own) {

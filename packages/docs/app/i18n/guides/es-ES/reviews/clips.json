@@ -25,20 +25,20 @@
       "t": "Como en Loom, **graba la pantalla, detenga la grabación y envíe un enlace.**\n\n**Cada grabación tiene su propia página**, donde otras personas pueden reaccionar o dejar un comentario en un momento concreto del vídeo."
     },
     "rev:clips:result": {
-      "h": "0244c9947af8",
-      "t": "**Puedes recortar y dividir grabaciones en la línea de tiempo gratis.** El almacenamiento y las funciones de IA pueden tener un coste adicional."
+      "h": "471fdf5c6d15",
+      "t": "Puedes recortar y dividir grabaciones en la línea de tiempo gratis. El almacenamiento y las funciones de IA pueden tener un coste adicional."
     },
     "rev:clips:snag": {
-      "h": "23bc2ffa8258",
-      "t": "**Sigue usando Loom para las demostraciones desde el móvil.** No encontramos una aplicación de Clips para grabar la pantalla del móvil."
+      "h": "68c930ef2121",
+      "t": "No encontramos una app de Clips para grabar la pantalla del teléfono."
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:clips:tradeoff": {
-      "h": "1902245bf634",
-      "t": "Loom almacena tus vídeos.\n\n**Clips te permite recortar grabaciones y añadir contraseñas gratis.** Su extensión gratuita para Chrome puede incluir registros del navegador en los informes de errores. Loom cobra por esas funciones.\n\nLoom genera transcripciones en todos sus planes. Clips intenta transcribir primero en tu dispositivo y puede usar créditos de IA como respaldo."
+      "h": "9d63088e91db",
+      "t": "Loom guarda sus vídeos.\n\n**Con Clips puede recortar grabaciones y añadir contraseñas gratis.**\n\nSu extensión gratuita de Chrome puede incluir registros del navegador en los informes de errores. Loom cobra por esas funciones.\n\nLoom genera transcripciones con todos sus planes. Clips primero intenta transcribir en su dispositivo y puede usar créditos de IA como alternativa."
     },
     "rev:clips:takeaway": {
       "h": "8c5bc09b5741",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips te permite recortar grabaciones de pantalla gratis. Descubre cuándo merece la pena configurar tu propio almacenamiento y cuándo te conviene seguir con Loom."
     },
     "rev:clips:v.intro": {
-      "h": "de7b3595640d",
-      "t": "Grabe la pantalla, recorte los titubeos del principio y envíe un enlace. Agent-Native Clips, que creamos nosotros, no cobra por recortar ni por usar contraseñas como Loom, así que **¿de qué tendrá que encargarse usted?**"
+      "h": "41f65d0fc057",
+      "t": "Loom cobra por recortar vídeos y añadir contraseñas. Agent-Native Clips, una grabadora de pantalla que hemos creado, le ofrece ambas funciones gratis, así que **¿de qué tiene que encargarse usted?**"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -133,8 +133,8 @@
       "t": "Antes de borrar nada de Loom, comprueba si el enlace de Loom importado copió el MP4 a tu almacenamiento o solo insertó un reproductor."
     },
     "rev:clips:compat.table.caption": {
-      "h": "78a3cd0193e2",
-      "t": "Clips abrió las grabaciones de pantalla MP4 habituales que probamos, pero ninguna procedía de Loom. No hemos probado las opciones de Loom mencionadas arriba."
+      "h": "ac8742d4b2c9",
+      "t": "Clips abrió las grabaciones de pantalla MP4 normales que probamos, pero ninguna procedía de Loom. Las opciones de Loom mencionadas arriba se basan en la documentación; no las hemos probado."
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -145,24 +145,24 @@
       "t": "Qué puedes esperar"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "d168ccf21c47",
+      "t": "Documentado, no probado"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
       "t": "Al pegar una URL pública de Loom, se copia un MP4 descargable al almacenamiento conectado."
     },
     "rev:clips:compat.table.row[1].c[0]": {
-      "h": "aaedd152d741",
-      "t": "Solo inserciones (no probado)"
+      "h": "e5899ff42cd8",
+      "t": "Solo inserta el vídeo (documentado)"
     },
     "rev:clips:compat.table.row[1].c[1]": {
-      "h": "519b29a6dd48",
-      "t": "Reproduce el vídeo desde Loom en lugar de copiarlo, así que **no puedes editarlo en Clips**."
+      "h": "8f3b5195c1cb",
+      "t": "Reproduce el vídeo desde Loom en vez de copiarlo, así que no puedes editarlo en Clips."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "d168ccf21c47",
+      "t": "Documentado, no probado"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,20 +173,24 @@
       "t": "¿Puedo quitar un error del principio o del final?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Sí, y a diferencia de Loom, recortar es gratis.** Las partes que recortas permanecen en gris en la línea de tiempo, para que puedas recuperarlas."
+      "h": "11a3f54eef76",
+      "t": "**Sí, y recortar es gratis.** Las partes que recorta permanecen en la línea de tiempo en gris, así que puede recuperarlas."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**Recortar solo cambia lo que se reproduce.** Las partes recortadas siguen en el archivo original, así que, si muestran algo privado, exporta el vídeo editado, revísalo y comparte una nueva copia subida."
+      "h": "a1c3e9925578",
+      "t": "Loom cobra por recortar."
     },
     "rev:clips:story:fix-a-mistake.b[2].t[0]": {
-      "h": "375ad65be041",
-      "t": "El editor sigue siendo una versión preliminar que tienes que activar."
+      "h": "657f4b32ea5c",
+      "t": "**El recorte solo cambia lo que se reproduce.** Las partes recortadas siguen en el archivo original; si muestran algo privado, exporte el vídeo editado, revíselo y comparta una nueva versión subida."
     },
-    "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
+    "rev:clips:story:fix-a-mistake.b[3].t[0]": {
+      "h": "375ad65be041",
+      "t": "El editor sigue siendo una vista previa que tiene que activar."
+    },
+    "rev:clips:story:fix-a-mistake.b[4].img[0].alt": {
       "h": "1bfc7d95b343",
-      "t": "El editor de Agent-Native Clips con las partes inicial y final de una grabación atenuadas en la línea de tiempo"
+      "t": "El editor de Agent-Native Clips con el principio y el final de una grabación atenuados en la línea de tiempo"
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -293,8 +297,8 @@
       "t": "¿Hay un límite de duración para las grabaciones?"
     },
     "rev:clips:qa[4][1]": {
-      "h": "f95d2f7fc4d6",
-      "t": "**No encontramos un límite fijo, pero puede que tu almacenamiento tenga uno.** Clips puede grabar durante más tiempo que los cinco minutos del plan gratuito de Loom.\n\nNo hemos probado una grabación larga, así que haz una grabación de duración completa y descárgala antes de confiar en ella."
+      "h": "55be72d803e2",
+      "t": "**No encontramos un límite fijo, pero su almacenamiento podría tenerlo.** Las notas de la versión de Clips mencionan grabaciones de más de cinco minutos.\n\nNo hemos probado una grabación larga, así que haga una grabación de duración completa y descárguela antes de confiar en la app."
     },
     "rev:clips:qa[4][2]": {
       "h": "8b78c2dc025a",
@@ -399,50 +403,6 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
-    },
-    "rev:clips:note:trim": {
-      "h": "6503883fbe13",
-      "t": "Loom requiere el plan Business. Clips permite recortar en una línea de tiempo gratis."
-    },
-    "rev:clips:note:transcripts": {
-      "h": "4718234c6e5f",
-      "t": "Loom genera transcripciones con todos sus planes. Clips primero intenta transcribir en tu dispositivo. Si no funciona, puede usar créditos de IA."
-    },
-    "rev:clips:note:ai": {
-      "h": "f049e4e53768",
-      "t": "Los resúmenes y capítulos de Loom requieren el plan Business + AI. En Clips usan créditos de IA, y Builder.io incluye algunos gratis."
-    },
-    "rev:clips:note:download": {
-      "h": "f9f0f085d651",
-      "t": "El plan Starter gratuito de Loom no permite descargar vídeos. Clips crea el MP4 en tu navegador, que puede quedarse sin memoria si el vídeo editado dura más de diez minutos."
-    },
-    "rev:clips:note:join": {
-      "h": "b07162ed82c6",
-      "t": "Loom requiere el plan Business. Clips une grabaciones en un solo vídeo de hasta 2 GB, aunque no lo hemos probado con grabaciones largas."
-    },
-    "rev:clips:note:cleanup": {
-      "h": "c7adcd54b4c7",
-      "t": "Loom requiere el plan Business + AI. En Clips lo hace un asistente de IA, así que necesitas una cuenta de IA."
-    },
-    "rev:clips:note:hide": {
-      "h": "cd39e9577639",
-      "t": "Con un plan de pago, Loom puede difuminar partes de una página web antes de grabar, pero solo con su extensión de Chrome. En Clips dibujas un recuadro después de grabar, pero no se oculta nada hasta que eliges Burn in, que elimina el original de forma permanente. Revisa el vídeo entero antes de compartirlo."
-    },
-    "rev:clips:note:password": {
-      "h": "c52a2b06e9a0",
-      "t": "Loom requiere un plan de pago. En Clips puedes añadir uno al compartir."
-    },
-    "rev:clips:note:storage": {
-      "h": "186e88017023",
-      "t": "Loom guarda tus vídeos. En Clips conectas Builder.io, que tiene un plan gratuito, o tu propio almacenamiento."
-    },
-    "rev:clips:note:logs": {
-      "h": "d331ac432c73",
-      "t": "Loom requiere el plan Business + AI o Enterprise y su extensión de Chrome. Clips requiere su extensión gratuita de Chrome."
-    },
-    "rev:clips:note:phone": {
-      "h": "817cc209eef2",
-      "t": "Loom tiene apps para iPhone y Android. No encontramos ninguna app de Clips para instalar en el teléfono."
     }
   }
 }

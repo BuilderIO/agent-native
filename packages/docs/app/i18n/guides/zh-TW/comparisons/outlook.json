@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "53a5b4d4851f",
-      "t": "**正在考慮離開 Outlook：Thunderbird 或 MailCraft 能處理您的工作郵件和舊 Outlook 封存嗎？** Thunderbird 是免費的郵件與行事曆應用程式，可同時使用多個帳戶。MailCraft 則帶回傳統 Outlook 的資料夾、閱讀窗格和功能區。"
+      "h": "ce9e6520a445",
+      "t": "Thunderbird 是一款免費的郵件與行事曆應用程式，可同時管理多個帳戶。MailCraft 則帶回傳統 Outlook 的資料夾、閱讀窗格和功能區。\n\n**Thunderbird 或 MailCraft 能處理您的工作郵件和舊版 Outlook 封存檔嗎？**"
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -17,8 +17,8 @@
       "t": "Microsoft Outlook 的郵件清單設定，選取了「專注」和「其他」"
     },
     "alt:outlook:orig.rev.intro": {
-      "h": "fad958f13a8d",
-      "t": "**如果您的日常工作仰賴會議邀請，Outlook 很難被取代**，但它的搜尋和同步功能常受到抱怨。"
+      "h": "6feaccfa6343",
+      "t": "**如果你的每天都由會議邀請推動，Outlook 很難被取代，但它的搜尋與同步問題常引來抱怨。**"
     },
     "alt:outlook:orig.rev.good[0]": {
       "h": "3f45788e8955",
@@ -93,8 +93,8 @@
       "t": "Thunderbird 的篩選規則視窗，設定為把訂單相關郵件移到資料夾並加上標籤"
     },
     "alt:outlook:app:thunderbird.rev.intro": {
-      "h": "9d8860d6fcd4",
-      "t": "**如果您要管理多個帳戶和 Google 行事曆，Thunderbird 很適合您**，但它不會替您整理郵件。"
+      "h": "fc801845b100",
+      "t": "**Thunderbird 適合同時周旋多個帳戶和 Google 行事曆的人，但它不會替你整理郵件。**"
     },
     "alt:outlook:app:thunderbird.rev.good[0]": {
       "h": "4591fcb5ae5c",
@@ -181,8 +181,8 @@
       "t": "這是內建的示範收件匣，不是真實信箱。"
     },
     "alt:outlook:app:mailcraft.rev.intro": {
-      "h": "4f03bf836402",
-      "t": "**MailCraft 適合懷念傳統 Outlook 的人**，真正要考驗的是您的工作場所是否允許它登入。"
+      "h": "a3dabaa9a1cf",
+      "t": "**MailCraft 是為想念經典 Outlook 的人準備的，而真正的考驗是你的職場是否允許它登入。**"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
       "h": "bd0ccdf84c57",
@@ -213,32 +213,32 @@
       "t": "今天早上，Outlook 卡在「Trying to connect」（嘗試連線中），而 MailCraft 連線成功，運作毫無問題。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "t": "我組織的 Microsoft 365 租用戶不允許自訂（第三方）應用程式，所以我無法用工作帳戶登入 MailCraft。"
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "t": "我用它一陣子了，在幾個不同的電子郵件帳戶上使用，真的對它的效能、簡潔的使用者介面和整體做法印象深刻。"
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "t": "我想在 MailCraft 中設定我所有的 pop3 帳戶（我只有 pop3），但看起來不可能。"
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "6e2708e77086",
+      "t": "GitHub, 2026 (not included in the count)"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -313,8 +313,8 @@
       "t": "多個帳戶放在一個清單裡"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "3f3cfca446d9",
-      "t": "您的雇主可能仍需允許您使用其他郵件應用程式，而且**工作帳戶必須能寄送郵件，不能只能收信**。"
+      "h": "82c10e9aef56",
+      "t": "你的雇主可能仍需允許使用其他郵件應用程式，而且工作帳戶必須能寄送，不只是接收。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -325,60 +325,20 @@
       "t": "桌面應用程式可以顯示同樣的伺服器郵件（文件說明）"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "匯入的 .pst 是獨立副本，因此**之後的變更不會同步過去**。Quick Steps 沒有對應功能。"
+      "h": "216ec6e05ae4",
+      "t": "匯入的 .pst 是獨立副本，所以之後的變更不會帶過去。快速步驟沒有對應功能。"
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
       "t": "MailCraft 圖片：匯入 .pst 檔案需要使用桌面應用程式。"
-    },
-    "orig:outlook:plans": {
-      "h": "82727664e8c6",
-      "t": "Outlook for Mac 可免費供個人使用。Microsoft 提供付費的無廣告電子郵件服務。Microsoft 365 Personal 包含 Word 和 Excel，在美國每月 $9.99 或每年 $99.99。價格查詢日期：2026 年 12 月。"
-    },
-    "orig:outlook:guideLink": {
-      "h": "e4093939fba2",
-      "t": "查看免費的 Outlook 替代方案"
-    },
-    "orig:outlook:slides[0].alt": {
-      "h": "430be78d7f48",
-      "t": "Microsoft Outlook 的郵件清單設定，已選取 Focused 和 Other"
-    },
-    "orig:outlook:ch[0].fit": {
-      "h": "943d52a602bf",
-      "t": "用於郵件和行事曆，並提供專屬手機應用程式"
-    },
-    "orig:outlook:ch[1].fit": {
-      "h": "1c1c61bbc167",
-      "t": "適合將小型公司的郵件從 Microsoft 遷出的情境"
-    },
-    "orig:outlook:perf.summary": {
-      "h": "37bb48823a12",
-      "t": "**MailCraft 桌面應用程式在包含 100,000 封郵件的資料夾中，三項工作都比較快。**依寄件者排序花了半秒，而 Thunderbird 約需 2.6 秒。搜尋某位寄件者的郵件花了 0.3 秒，而 Thunderbird 約需 2.7 秒。\n\nThunderbird 在一秒多後顯示第一批結果，但清單仍持續變動。我們計時到清單停止變動為止。\n\n一般信箱中的差距可能較小。我們沒有為 Outlook 計時。"
-    },
-    "orig:outlook:perf.scope": {
-      "h": "6c442352092a",
-      "t": "郵件清單停止變動所需的中位時間，每項各測三輪 · 2026 年 12 月 26 日"
-    },
-    "orig:outlook:perf.method": {
-      "h": "6e45700557e9",
-      "t": "2026 年 12 月 26 日，我們在同一台 Linux 虛擬電腦上執行 MailCraft 0.19.0 和 Thunderbird 162.0（8 個處理器核心、Ubuntu 24.04、沒有實體螢幕）。兩者都有相同的 100,000 封虛構郵件，沒有帳戶或郵件伺服器。我們測量的是 MailCraft 桌面應用程式，而不是 Get 安裝的網頁版。每個應用程式輪流執行每項工作三次，採用中間值。每項工作可有十分之一秒的寬限時間，不會因此扣分。"
-    },
-    "orig:outlook:perf.limits": {
-      "h": "05f6cf6861a4",
-      "t": "MailCraft 自行匯入郵件。對 Thunderbird，我們將郵件檔放進一個空白動態消息項目所屬的本機資料夾。Thunderbird 的完整搜尋不涵蓋這類資料夾，因此我們使用 Quick Filter 搜尋開啟的資料夾。每次計時從最後一次點擊或貼上開始，直到郵件清單停止變動。我們看過一次 Thunderbird 的計時結果後，才加入這項規則。只計算到結果首次出現，排名字母也相同。我們根據每隔 0.05 秒拍攝的畫面測量，因此 MailCraft 開啟資料夾的 0.05 秒只表示它在下一張畫面拍攝時已準備就緒。我們沒有在 Mac 或 Windows 上測試任一應用程式，也沒有使用有效帳戶或在下載郵件時測試。"
-    },
-    "orig:outlook:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "計時方式和每次測試結果"
     },
     "cmp:outlook:takeaway": {
       "h": "5d5b1b66ebed",
       "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，或需要開啟舊的 .pst 檔案，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
     },
     "cmp:outlook:method": {
-      "h": "c08876f2f34e",
-      "t": "我們比對了 Microsoft 說明頁面、MailCraft 文件、版本說明和已知差異清單。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳戶選項。我們沒有連接信箱、寄送郵件或預訂會議室。在 Agent-Native 版本 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 顯示瀏覽器無法匯入該檔案。我們沒有選取檔案或連接帳戶。登入、寄送郵件和安排會議的資訊，則參考文件和使用者回報。Thunderbird 的資訊來自其製作者在目前穩定版本中的程式碼。製作截圖時，我們在 Linux 上開啟 Thunderbird 153.9，也就是長期支援版本，並使用虛構郵件和活動。我們沒有連接帳戶，也沒有在其中測試功能。我們分別在 Linux 上為這兩款免費應用程式計時。功能比較不涵蓋郵件搜尋或附加檔案。"
+      "h": "72fa60aad3ba",
+      "t": "我們比對了 Microsoft 的說明頁面，以及 MailCraft 的文件、版本說明和已知問題清單。針對 Outlook for Mac 16.118，我們檢查了應用程式檔案中的英文選單指令和帳戶選項。我們沒有連接信箱、寄送郵件或預約會議室。在 Agent-Native 版本 0.17.1 中，我們選擇了 .pst 匯入指令。MailCraft 表示瀏覽器無法匯入該檔案。我們沒有選取檔案或連接帳戶。登入、寄信和安排會議的資訊來自文件與使用者回報。Thunderbird 的資訊則來自開發者提供的目前穩定版本程式碼。為了製作圖片，我們在 Linux 上開啟 Thunderbird 153.9，也就是長期支援版本，並使用虛構的郵件和活動。我們沒有連接帳戶或測試其功能。這項比較不涵蓋郵件搜尋或附加檔案。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -489,36 +449,16 @@
       "t": "今天早上，Outlook 卡在「Trying to connect」（嘗試連線中），而 MailCraft 連線成功，運作毫無問題。有一個功能阻礙我們切換，就是它缺少對 KnowBe4 Phish Alert Button (PAB) 的支援。"
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "ffeace8ab3c9",
-      "t": "GitHub，2026 年 12 月"
+      "h": "bac57ac38f0c",
+      "t": "GitHub, December 2026 (not included in the count)"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "t": "我組織的 Microsoft 365 租用戶不允許自訂（第三方）應用程式，所以我無法用工作帳戶登入 MailCraft。"
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "ffeace8ab3c9",
-      "t": "GitHub，2026 年 12 月"
-    },
-    "cmp:outlook:trial.scope": {
-      "h": "6c442352092a",
-      "t": "郵件清單停止變動所需的中位時間，每項各測三輪 · 2026 年 12 月 26 日"
-    },
-    "cmp:outlook:trial.summary": {
-      "h": "37bb48823a12",
-      "t": "**MailCraft 桌面應用程式在包含 100,000 封郵件的資料夾中，三項工作都比較快。**依寄件者排序花了半秒，而 Thunderbird 約需 2.6 秒。搜尋某位寄件者的郵件花了 0.3 秒，而 Thunderbird 約需 2.7 秒。\n\nThunderbird 在一秒多後顯示第一批結果，但清單仍持續變動。我們計時到清單停止變動為止。\n\n一般信箱中的差距可能較小。我們沒有為 Outlook 計時。"
-    },
-    "cmp:outlook:trial.method": {
-      "h": "2e9e989acb0e",
-      "t": "2026 年 12 月 26 日，我們在同一台 Linux 虛擬電腦上執行 MailCraft 0.19.0 和 Thunderbird 162.0（8 個處理器核心、Ubuntu 24.04、沒有實體螢幕）。兩者都有相同的 100,000 封虛構郵件，沒有帳戶或郵件伺服器。我們測量的是 MailCraft 桌面應用程式，而不是 Get 安裝的網頁版。每個應用程式輪流執行每項工作三次，採用中間值。每項工作可有十分之一秒的寬限時間，不會因此扣分。MailCraft 自行匯入郵件。對 Thunderbird，我們將郵件檔放進一個空白動態消息項目所屬的本機資料夾。Thunderbird 的完整搜尋不涵蓋這類資料夾，因此我們使用 Quick Filter 搜尋開啟的資料夾。每次計時從最後一次點擊或貼上開始，直到郵件清單停止變動。我們看過一次 Thunderbird 的計時結果後，才加入這項規則。只計算到結果首次出現，排名字母也相同。我們根據每隔 0.05 秒拍攝的畫面測量，因此 MailCraft 開啟資料夾的 0.05 秒只表示它在下一張畫面拍攝時已準備就緒。我們沒有在 Mac 或 Windows 上測試任一應用程式，也沒有使用有效帳戶或在下載郵件時測試。"
-    },
-    "cmp:outlook:trial.gn[MailCraft]": {
-      "h": "9dba5c1cde26",
-      "t": "我們在 Linux 上測量的是 MailCraft 桌面應用程式，而不是 Get 安裝的網頁版。它的評分僅與 Thunderbird 在包含 100,000 封虛構郵件的資料夾中比較。"
-    },
-    "cmp:outlook:trial.gn[Thunderbird]": {
-      "h": "6f1bc2d04965",
-      "t": "我們在 Linux 上測量 Thunderbird，並只與 MailCraft 在包含 100,000 封虛構郵件的本機資料夾中比較。搜尋時使用的是 Quick Filter。即使只計算到結果首次出現，Thunderbird 仍會得到 D。"
+      "h": "bac57ac38f0c",
+      "t": "GitHub, December 2026 (not included in the count)"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -600,6 +540,14 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
+    "gr:alternatives/outlook:MailCraft:Performance.s": {
+      "h": "deeb0c1836c4",
+      "t": "我們沒有為這些應用程式計時。MailCraft 的製作者表示，它的 Mac 應用程式尚未用 Apple 憑證簽署，所以我們沒有安裝它來做速度測試。"
+    },
+    "gr:alternatives/outlook:MailCraft:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
       "h": "35611fa40088",
       "t": "我們驗證的 MailCraft 郵件應用程式第一手使用意見少於 10 則，因此尚未評估使用者回饋。"
@@ -617,10 +565,18 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "我們沒有為 Outlook 計時。郵件測試是在 Linux 上進行，而 Microsoft 為 Windows 和 Mac 提供 Outlook 桌面應用程式。"
+      "h": "deeb0c1836c4",
+      "t": "我們沒有為這些應用程式計時。MailCraft 的製作者表示，它的 Mac 應用程式尚未用 Apple 憑證簽署，所以我們沒有安裝它來做速度測試。"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.s": {
+      "h": "89c75bc0a9a2",
+      "t": "我們尚未比較 Thunderbird 和 Outlook 的執行時間，因為我們沒有一個測試信箱，能讓兩個應用程式都使用相同郵件。"
+    },
+    "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },

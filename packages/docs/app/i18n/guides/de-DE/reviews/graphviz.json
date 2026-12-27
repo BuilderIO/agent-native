@@ -53,24 +53,24 @@
       "t": "Graphviz Online ist eine kostenlose Webseite, die aus einer eingegebenen Liste eine Verbindungenkarte erstellt. Bei Grundrissen, Wireframes und manuell platzierten Beschriftungen zeigt sich der Unterschied zu OmniGraffle."
     },
     "rev:graphviz:v.intro": {
-      "h": "9a86a661e99f",
-      "t": "Eine Karte mit Flugrouten kann schnell zu einem Liniengewirr werden. Die Herausforderung besteht darin, **einer Route über die Karte zu folgen**, wenn Graphviz die Position jeder Stadt festlegt."
+      "h": "69ffd56af7f8",
+      "t": "Geben Sie Graphviz Online eine Verbindungsliste, und das Netzwerk wird für Sie gezeichnet. Die Herausforderung ist, **alle Strecken gut lesbar zu halten**, wenn die Linien immer zahlreicher werden."
     },
     "rev:graphviz:v.good[0]": {
-      "h": "6be4e98da184",
-      "t": "**Probieren Sie mehrere Layouts aus, ohne einen Pfad erneut einzugeben.** Ein Kreis erleichtert es, die Routen jeder Stadt nachzuverfolgen, während ein Netzwerk benachbarte Städte gruppiert."
+      "h": "4edb9a14ccd3",
+      "t": "**Aus einer Liste entstehen mehrere Ansichten.** Geben Sie einige Flugverbindungen ein. Über ein Menü werden daraus ein Kreis aus Städten und anschließend ein lockeres Netzwerk. Im Kreis lassen sich die Verbindungen jeder Stadt leichter verfolgen, im Netzwerk rücken benachbarte Städte zusammen."
     },
     "rev:graphviz:v.good[1]": {
       "h": "5430cc62baf7",
       "t": "**Ihre Liste kann aus einer anderen Quelle stammen.** Wenn die Namen bereits in einer Tabelle stehen, fügen Sie Pfeile und Anführungszeichen hinzu und setzen eine Zeile über und unter die Liste. Eine Forscherin lässt ein Statistikprogramm den Text erstellen."
     },
     "rev:graphviz:v.good[2]": {
-      "h": "048af177ad02",
-      "t": "**Alle, die den Link haben, können ohne Konto eine Kopie bearbeiten.** Speichern Sie vertrauliche Diagramme in einer lokalen Datei und halten Sie die Adresse privat, denn beim Teilen wird das Diagramm über zwei externe Dienste übertragen."
+      "h": "33a4c44aa68b",
+      "t": "**Ein Link enthält eine bearbeitbare Kopie.** Jede Person mit der Seitenadresse kann das Diagramm öffnen und die eigene Kopie ohne Konto ändern. Halten Sie die Adresse privat, wenn das Diagramm vertraulich ist, denn „Share“ überträgt es über zwei externe Dienste. Bewahren Sie vertrauliche Arbeit in einer lokalen Datei auf."
     },
     "rev:graphviz:v.good[3]": {
-      "h": "756af74acd7c",
-      "t": "**Das automatische Layout ist kostenlos.** OmniGraffle nutzt für Layouts ebenfalls Graphviz und bietet zusätzliche Werkzeuge, um eine Zeichnung von Hand fertigzustellen."
+      "h": "ebe882b747a5",
+      "t": "**Automatisches Layout ist kostenlos.** Der Hersteller von OmniGraffle sagt, dass die App für das automatische Layout ebenfalls Graphviz verwendet. Die Mac-App bietet zusätzliche Werkzeuge, um die Zeichnung von Hand fertigzustellen."
     },
     "rev:graphviz:v.bad[0]": {
       "h": "735f4fd9c2cc",
@@ -81,8 +81,8 @@
       "t": "**Flussdiagramme können schwer zu verfolgen sein.** Linien können eine Überschrift kreuzen oder einen langen Umweg nehmen, und Sie können sie nicht wegziehen."
     },
     "rev:graphviz:v.bad[2]": {
-      "h": "bf4a829bede6",
-      "t": "**Speichern Sie vor dem Offlinegehen eine PNG- oder SVG-Datei**, denn ohne Verbindung ließ sich der Editor nicht erneut laden. Eine PDF-Option gibt es nicht, und für spätere Änderungen benötigen Sie den DOT-Text."
+      "h": "1b76595ee53b",
+      "t": "**Speichern Sie ein Bild, bevor Sie offline gehen.** Ohne Verbindung ließ sich der Editor nicht neu laden. Er bietet PNG und SVG, aber keine PDF-Option. Bewahren Sie den DOT-Text für spätere Änderungen auf."
     },
     "rev:graphviz:v.bad[3]": {
       "h": "7363071f9e9d",
@@ -205,8 +205,8 @@
       "t": "PNG und SVG, kein PDF"
     },
     "rev:graphviz:compat.table.row[2].c[1]": {
-      "h": "aaea1e402909",
-      "t": "Senden Sie eine der beiden Dateien an alle, die nur die Karte ansehen möchten. In der Agent-Native-Mac-Ausgabe **funktioniert das Herunterladen eines Bildes noch nicht**, verwenden Sie dafür also die Website."
+      "h": "267f1b4ecde7",
+      "t": "Senden Sie eines der beiden Formate an alle, die die Karte nur ansehen müssen. In der Mac-Version von Agent-Native funktioniert das Herunterladen eines Bildes noch nicht. Verwenden Sie dafür die Webseite."
     },
     "rev:graphviz:story:arrange.heading": {
       "h": "60ac6021c5fa",
@@ -253,8 +253,8 @@
       "t": "Kann Graphviz Online ein gutes Flussdiagramm zeichnen?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "a09223a552aa",
-      "t": "**Prüfen Sie vor dem Teilen eines Flussdiagramms jeden Pfad.** Linien können eine Überschrift kreuzen oder einen großen Umweg nehmen. Wenn Sie die Kästen von Hand platzieren, kann die Übergabe zwischen Teams dadurch klarer werden."
+      "h": "ba50806f6a18",
+      "t": "Das geht, aber **prüfen Sie jeden Pfad, bevor Sie ihn teilen.** Linien können Überschriften kreuzen oder einen Umweg nehmen. Wenn Leser einer Entscheidung von einem Team zum nächsten folgen sollen, kann ein von Hand gezeichnetes Layout übersichtlicher sein."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -583,14 +583,6 @@
     "gr:reviews/graphviz:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
-    },
-    "rev:graphviz:note:connectors": {
-      "h": "533623bf3985",
-      "t": "In OmniGraffle bleibt die Linie an einer Form befestigt, wenn Sie diese verschieben. In Graphviz Online geben Sie die Verbindungen ein und können die Formen nicht ziehen."
-    },
-    "rev:graphviz:note:arrange": {
-      "h": "de1774bb12ad",
-      "t": "Beide verwenden dieselbe Layout-Engine. In OmniGraffle können Sie das Ergebnis außerdem von Hand anpassen."
     }
   }
 }

@@ -124,13 +124,6 @@ export const todoistAlternatives: AlternativesGuide = {
             url: "https://odrs.gnome.org/1.0/reviews/api/app/io.snapcraft.superproductivity-wZo5sef6NuUKCW6DP83fJ6zIZyd5R1sA#674171",
           },
           {
-            kind: "good",
-            emphasis: "can really recommend it",
-            text: 'Have been using the #opensource #productivity app "Super Productivity" for the past 2 months and can really recommend it.',
-            source: "Bluesky, February 2026",
-            url: "https://bsky.app/profile/ctrlo.bsky.social/post/3mfngwpimn227",
-          },
-          {
             kind: "bad",
             emphasis: "minimizing the app causes it to crash",
             text: "When on focus mode, minimizing the app causes it to crash and hide.",
@@ -220,10 +213,10 @@ export const todoistAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            emphasis: "requires many clicks for basic things",
-            text: "However the webinterface often requires many clicks for basic things. Typical keyboard shortcuts (ESC to close, CTRL+ENTER to save, ...) don't work everywhere.",
-            source: "Mastodon, 2026",
-            url: "https://fosstodon.org/@nobodyinperson/116839614426302190",
+            emphasis: "the UX really isn't the best",
+            text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
+            source: "Hacker News, 2025",
+            url: "https://news.ycombinator.com/item?id=44158301",
           },
         ],
         questions: [

@@ -302,12 +302,6 @@ export const todoist: GuideData = {
           source: "Linux app store, 2026",
           href: "https://odrs.gnome.org/1.0/reviews/api/app/com.super_productivity.SuperProductivity#674539",
         },
-        {
-          text: 'Have been using the #opensource #productivity app "Super Productivity" for the past 2 months and can really recommend it.',
-          emphasis: "can really recommend it",
-          source: "Bluesky, February 2026",
-          href: "https://bsky.app/profile/ctrlo.bsky.social/post/3mfngwpimn227",
-        },
       ],
     },
     {
@@ -322,10 +316,10 @@ export const todoist: GuideData = {
           href: "https://news.ycombinator.com/item?id=50565108",
         },
         {
-          text: "However the webinterface often requires many clicks for basic things. Typical keyboard shortcuts (ESC to close, CTRL+ENTER to save, ...) don't work everywhere.",
-          emphasis: "requires many clicks for basic things",
-          source: "Mastodon, 2026",
-          href: "https://fosstodon.org/@nobodyinperson/116839614426302190",
+          text: "I've also been using Vikunja locally for myself, but the UX really isn't the best and it isn't keyboard-driven which is a bit of a shame.",
+          emphasis: "the UX really isn't the best",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=44158301",
         },
       ],
     },

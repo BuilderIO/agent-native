@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Open-Source-Alternative zu Substance 3D Designer"
     },
     "rev:materialcraft:reason": {
-      "h": "9380e77eb1ab",
-      "t": "**Erstellen Sie eine Oberfläche einmal und ändern Sie sie mit Reglern.** Alle, mit denen Sie das Projekt teilen, können es ohne Konto im Browser öffnen."
+      "h": "730c7bc53372",
+      "t": "**Erstellen Sie eine Oberfläche einmal und passen Sie sie mit Schiebereglern an.** Über Get wird die Webversion von MaterialCraft installiert. Jede Person kann Ihr Projekt ohne Konto im Browser öffnen."
     },
     "rev:materialcraft:headline": {
       "h": "5ff3b2d1aa32",
@@ -45,16 +45,16 @@
       "t": "**Wählen Sie MaterialCraft, wenn Ihr Spiel oder Ihre Szene fertige Bilder benötigt.** Wenn Sie Designer bereits nutzen, versuchen Sie zunächst, Kopien Ihrer wichtigsten Projekte zu öffnen und wieder zurückzuspeichern.\n\n**Bleiben Sie bei Designer, wenn Kunden anpassbare SBSAR-Dateien benötigen.** Auch bei knappem Zeitplan ist das die sicherere Wahl, denn ein Muster zu vereinfachen oder seine Größe zu verringern behebt einen fehlgeschlagenen Render-Vorgang nicht immer."
     },
     "rev:materialcraft:feedback": {
-      "h": "5a622464285f",
-      "t": "Designer gibt Ihnen mehr Kontrolle darüber, was passiert, nachdem Sie ein Material geteilt haben. Vergleichen Sie die 18 Tools unten, einschließlich der Frage, welche Regler in einer anderen App noch funktionieren."
+      "h": "20894346976c",
+      "t": "Die Funktionsbewertung vergleicht Designer und MaterialCraft anhand derselben 18 Werkzeuge. Mit Get wird die Webversion von MaterialCraft installiert."
     },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
       "t": "MaterialCraft erstellt wiederholbare 3D-Materialien aus Blöcken, die Sie mit Schiebereglern anpassen können, und rendert die fertigen Bilder. Erfahren Sie, was sich nicht an eine andere App weitergeben lässt."
     },
     "rev:materialcraft:v.intro": {
-      "h": "403f68a71d47",
-      "t": "Ihrem Teamkollegen gefällt die Steinwand, aber er möchte schmalere Abstände. **Kann er die Abstände selbst anpassen**, oder müssen Sie ihm eine weitere Sammlung von Texturen schicken?"
+      "h": "d4a7882485b2",
+      "t": "Spielekünstler können in MaterialCraft eine Oberfläche erstellen und sie mit Reglern variieren. **Kann ein Teammitglied das Finish noch anpassen**, wenn es nicht mehr in Ihren Händen ist?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -181,16 +181,16 @@
       "t": "Bei 7 von 12 blieb unsere Änderung erhalten, 4 sahen korrekt aus"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "1f867fed6d61",
-      "t": "Alle 12 ließen sich in MaterialCraft öffnen, aber **bei fünf ging unsere Bearbeitung beim Zurückwechseln verloren**. Diese fünf waren Metalle, die aus denselben Bausteinen erstellt wurden. Sieben ließen sich ohne Reparatur wieder in Designer öffnen, und beide KI-Prüfer waren sich einig, dass vier davon richtig aussahen."
+      "h": "5d209a68e744",
+      "t": "Alle 12 Projekte ließen sich in der Webversion von MaterialCraft öffnen. Sieben Kopien ließen sich ohne Reparatur erneut in Designer öffnen und enthielten unsere Änderung. Beide KI-Leser waren sich einig, dass vier dieser sieben korrekt aussahen. Bei den fünf, bei denen unsere Änderung verloren ging, handelte es sich um Metalle, die aus denselben Blöcken erstellt wurden."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
       "t": "Lässt sich nicht öffnen"
     },
     "rev:materialcraft:compat.table.row[1].c[1]": {
-      "h": "42c47c0c8e02",
-      "t": "MaterialCraft kann keine SBSAR-Datei öffnen und auch keine für Painter oder das Substance-Plug-in einer Game Engine erstellen. Wenn Sie nur eine veröffentlichte SBSAR-Datei haben, **fragen Sie nach dem SBS-Projekt**, damit Sie die Bausteine bearbeiten können."
+      "h": "b2d325c53565",
+      "t": "MaterialCraft kann keine SBSAR-Datei öffnen oder eine für Painter oder das Substance-Plug-in einer Game-Engine erstellen. Wenn Sie nur eine veröffentlichte SBSAR-Datei haben, bitten Sie um das SBS-Projekt, damit Sie die Blöcke bearbeiten können."
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
       "h": "27338a62a6c7",
@@ -233,8 +233,8 @@
       "t": "**Teilen Sie das MaterialCraft-Projekt, damit Teammitglieder es im Browser ohne Konto anpassen können.** Um die Schieberegler in TextureCraft zu verwenden, müssen beide Desktop-Apps installiert sein."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "d2fc98073e7d",
-      "t": "Ein Teammitglied kann die Wand rauer wirken lassen oder die Abstände ändern, ohne das Muster neu aufzubauen. Drei der Regler steuern die Anzahl der Steine über die Wandbreite, die Oberflächenstruktur und den Abstand zwischen den Steinen."
+      "h": "4745a9399f15",
+      "t": "Diese Steinmauer zeigt, warum Sie das Projekt vielleicht teilen möchten. Mit drei Reglern kann ein Teammitglied die Anzahl der Steine über die Mauer, die Oberflächenkörnung und den Abstand zwischen den Steinen anpassen."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft verwendet eine Schriftart, die mit dem Projekt gespeichert wird, bietet aber keinen Befehl zum Hinzufügen einer Schriftart. Fehlt die Schriftart, wird sie normalerweise ohne Warnung durch Liberation Mono ersetzt."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "d6fa6ced90fe",
-      "t": "Arbeiten Sie mit einer Kopie. Alle 12 Projekte ließen sich in MaterialCraft öffnen, aber nur bei sieben blieb unsere Bearbeitung in Designer ohne Reparatur erhalten. Beide KI-Prüfer waren sich einig, dass vier davon richtig aussahen."
+      "h": "94101ad8a3da",
+      "t": "Wir haben 12 Designer-Projekte in der Webversion von MaterialCraft ausprobiert. Alle 12 ließen sich in MaterialCraft öffnen. 7 der 12 gespeicherten Kopien ließen sich in Designer mit unserer Änderung öffnen, ohne dass eine Reparatur nötig war, und 4 dieser 7 sahen für unsere beiden KI-Prüfer richtig aus. Die Entwickler von MaterialCraft versprechen nicht, dass sich jede Änderung rückgängig machen lässt. Bewahren Sie daher das Original auf und arbeiten Sie mit einer Kopie."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Die Regler von Designer funktionieren in Substance 3D Painter. Die Regler von MaterialCraft funktionieren in der Desktop-App von TextureCraft, wenn beide Apps installiert sind. Die Webversion zeigt sie nur an."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "d3f33da80b84",
-      "t": "Bei 1024 Pixeln wurden auf dem Mac 163 von 180 Bibliothekselementen gerendert. Prüfen Sie die Elemente, die Sie benötigen, bevor Sie ein Material darauf aufbauen."
+      "h": "488a4285ac7a",
+      "t": "Mit dem Befehlszeilen-Tool von MaterialCraft auf einem Mac funktionierten 163 von 180 Bibliothekselementen bei 1024 Pixeln. Die übrigen 17 funktionierten nicht."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

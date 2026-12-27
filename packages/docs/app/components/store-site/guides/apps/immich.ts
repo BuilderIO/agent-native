@@ -146,17 +146,12 @@ export const immich: AppGuide = {
       blocks: [
         {
           text: [
-            "**Automatic phone backup needs the full Immich server.** Your phone can’t connect to the copy you get here.",
+            "**Yes, but check that the latest photos have arrived before clearing your phone.** The app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default.",
           ],
         },
         {
           text: [
-            "The phone app backs up selected albums when you open it and periodically in the background, over Wi-Fi by default. An iPhone decides when background apps can run, and some Android phones suspend them to save power.",
-          ],
-        },
-        {
-          text: [
-            "After a trip, open Immich and check that the latest photos arrived before clearing your phone.",
+            "An iPhone decides when background apps can run, and some Android phones suspend them to save power. Open Immich after a trip and check the backup count.",
           ],
         },
         {

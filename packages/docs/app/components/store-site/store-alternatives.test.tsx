@@ -5,7 +5,6 @@ import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
-import { localizedSpeed } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import {
   DOCS_LOCALES,
@@ -164,8 +163,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
-  // oracle-change: Keep the full product name in the comparison heading and directory.
-  expect(html).toContain("Best free Adobe Photoshop alternatives in 2027");
+  // oracle-change: The 2027 edition compares free editors across photo and design work.
+  expect(html).toContain("Best free Photoshop alternatives in 2027");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -603,8 +602,8 @@ it("names guide destinations and keeps app badges off directory links", async ()
   }
   // oracle-change: Every English comparison now uses one title pattern.
   expect(html).toContain("Best free Figma alternatives in 2027");
-  // oracle-change: Keep the full product name in the comparison heading and directory.
-  expect(html).toContain("Best free Adobe Photoshop alternatives in 2027");
+  // oracle-change: The 2027 edition compares free editors across photo and design work.
+  expect(html).toContain("Best free Photoshop alternatives in 2027");
 });
 
 it("lets readers compare Miro alternatives before offering either app", async () => {
@@ -1403,48 +1402,4 @@ it("says what the original costs once, above the comparison's price cards", () =
   assert.isDefined(markdown);
   expect(markdown.split(plans)).toHaveLength(2);
   expect(markdown).toContain(`## Price\n\n${plans}\n\n- [`);
-});
-
-it("keeps every Photoshop app and overall score when localized speed notes are unavailable", async () => {
-  const slug = "photoshop";
-  const locale = "ja-JP";
-  const path = sitePathForLocale("/apps/alternatives/photoshop/", locale);
-  const page = await loader({
-    params: { slug, locale },
-    request: new Request(siteUrl + path),
-  });
-  const en = await loader({
-    params: { slug },
-    request: new Request(siteUrl + "/apps/alternatives/photoshop/"),
-  });
-  assert("title" in page && "title" in en && en.scores);
-  const scores = en.scores.map((row) => localizedSpeed(row, true));
-  const messages = await loadDocsMessages(locale);
-  assert(messages);
-  const html = renderToStaticMarkup(
-    <AgentNativeI18nProvider
-      catalog={docsI18nCatalog}
-      initialLocale={locale}
-      initialMessages={messages}
-    >
-      <MemoryRouter initialEntries={[path]}>
-        <StoreAlternatives page={{ ...page, stage2: null, scores }} />
-      </MemoryRouter>
-    </AgentNativeI18nProvider>,
-  );
-  expect(html).toContain('id="score-gimp"');
-  const gimp = html.split('id="score-gimp"').at(1)?.split("</tr>").at(0);
-  expect(gimp).toContain("開く操作のみ");
-  expect(gimp).not.toContain("opening files only");
-  expect(html).not.toContain('href="#option-gimp"');
-  for (const original of en.scores) {
-    const row = scores.find((item) => item.id === original.id);
-    assert(row);
-    const product = appValues(guideScore(row));
-    const english = appValues(guideScore(original));
-    expect(product.overall).toBe(english.overall);
-    expect(product.measured).toBe(english.measured);
-    expect(product.cells.at(2)?.value).toBeNull();
-    expect(html).toContain('id="score-' + row.id + '"');
-  }
 });

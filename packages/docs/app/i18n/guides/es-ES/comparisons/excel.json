@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "85d4f5088b5c",
-      "t": "Su informe mensual de ventas se ejecuta con una macro de Excel. Si se cambia a una hoja de cálculo gratuita, **¿seguirá funcionando la macro** o tendrá que volver a crearla?"
+      "h": "db5c1c8ff66d",
+      "t": "Tu informe mensual incorpora las cifras de ventas y ejecuta una macro antes de que se lo envíes a un compañero. El coste real de dejar Excel depende de **cuánto de ese trabajo tendrías que hacer a mano**."
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -225,20 +225,20 @@
       "t": "**A los usuarios de Excel les resultarán familiares la cinta, la barra de fórmulas y las pestañas de las hojas.** La versión que instala Get se ejecuta localmente y descarga una copia al guardar."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "3e145777bacd",
-      "t": "**Puedes resumir las ventas por región o por mes.** Nuestra tabla dinámica en GridCraft para Mac coincidió con los totales de Excel. GridCraft también incluye Relleno rápido y Hoja de previsión."
+      "h": "30c6d39e3bc5",
+      "t": "**Va mucho más allá de lo básico.** Nuestra PivotTable en la app para Mac de GridCraft coincidió con los totales de Excel. La documentación de GridCraft también enumera Flash Fill y Forecast Sheet."
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**Puedes añadir lo que falte.** Elige un mod ya hecho o describe un cambio y haz que un agente lo cree."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "7fa84a2923b4",
-      "t": "**Comprueba las imágenes y los campos de las tablas dinámicas en Excel.** Los 20 libros conservaron nuestra edición, pero solo seis se veían bien en ambas apps. Un usuario vio un aviso de reparación en un libro con imágenes."
+      "h": "251757a471d8",
+      "t": "**Comprueba las imágenes y los campos de tabla dinámica en Excel.** La mayoría de los archivos no superó nuestro proceso de ida y vuelta, y una persona vio un aviso de reparación en un libro con imágenes."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "616b88f02b0c",
-      "t": "**Quita el filtro antes de eliminar filas.** De lo contrario, también puedes perder las filas ocultas. Un usuario también perdió trabajo cuando GridCraft se cerró sin preguntar si quería guardar."
+      "h": "5389fd269812",
+      "t": "**Algunos errores notificados pueden hacerte perder trabajo.** Eliminar filas con un filtro activo también elimina las ocultas, así que quita el filtro primero. Una persona perdió trabajo cuando GridCraft se cerró sin pedir guardar."
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -249,12 +249,12 @@
       "t": "**No hay macros de Excel, Power Query ni edición conjunta en vivo.** Si tu equipo trabaja en un mismo archivo a la vez, esta no es la app para eso."
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
-      "h": "783e323325be",
-      "t": "Aplicación muy rápida, mucho mejor que LibreOffice"
+      "h": "9b484f1bab27",
+      "t": "Usé GridCraft y funcionó increíblemente bien para mis necesidades."
     },
     "alt:excel:app:gridcraft.rev.q[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Opiniones de la tienda de aplicaciones de Linux, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -265,12 +265,12 @@
       "t": "GitHub, 2026, sobre un archivo CSV"
     },
     "alt:excel:app:gridcraft.rev.q[2].text": {
-      "h": "c603babde309",
-      "t": "Ubuntu 26.04. La aplicación se abre con una pantalla negra y luego... nada."
+      "h": "c42d0fcd565b",
+      "t": "… tengo casi 2000 fuentes en mi sistema pero GridCraft no puede enumerarlas. Solo veo unas pocas fuentes predeterminadas en el selector de fuentes."
     },
     "alt:excel:app:gridcraft.rev.q[2].source": {
-      "h": "3b4cf2f27654",
-      "t": "Opiniones de la tienda de aplicaciones de Linux, 2026"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[3].text": {
       "h": "c33d8bf821f3",
@@ -317,8 +317,8 @@
       "t": "¿Qué funciones de Excel no sobreviven al guardar en GridCraft?"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "dc64e87bed46",
-      "t": "**Trabaje con una copia si usa segmentaciones de datos o escalas de tiempo.** GridCraft elimina ambas al guardar. También puede eliminar algunas escalas de color, conjuntos de iconos, configuraciones de barras de datos y configuraciones de gráficos.\n\nAlgunos archivos conservan los datos de Power Pivot, pero no puede editarlos ni actualizarlos en GridCraft."
+      "h": "cdbea468d35a",
+      "t": "Su documentación dice que al guardar se pierden los segmentadores y las líneas de tiempo, junto con algunas escalas de color, conjuntos de iconos y ajustes de barras de datos. Los datos de Power Pivot se conservan en algunos archivos, pero no puedes editarlos ni actualizarlos. Los gráficos también pueden perder algunos ajustes. Si un libro depende de algo de eso, trabaja sobre una copia."
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -333,8 +333,8 @@
       "t": "¿GridCraft puede abrir archivos XLS antiguos y archivos con contraseña?"
     },
     "alt:excel:app:gridcraft.rev.qa[3].a": {
-      "h": "c4b5e36505f8",
-      "t": "**La copia guardada pierde la contraseña.** Puede abrir un archivo XLSX protegido con su contraseña, pero tendrá que volver a proteger la copia.\n\nLos archivos XLS antiguos se abren sin gráficos, imágenes ni comentarios, y se guardan como XLSX."
+      "h": "5e2157235c0a",
+      "t": "Sí a ambas preguntas, según su documentación, con límites. Un archivo XLS antiguo se abre sin sus gráficos, imágenes ni comentarios, y se guarda como XLSX. Un archivo XLSX protegido con contraseña se abre cuando introduces la contraseña, pero la copia guardada no la tendrá."
     },
     "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -405,8 +405,8 @@
       "t": "¿Qué tan parecidos son los gráficos de GenOffice Sheets a los de Excel?"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "178db0b342b3",
-      "t": "**Puedes editar gráficos normales en Excel.** Su aspecto puede cambiar en GenOffice Sheets, donde quizá falte un segundo eje, una línea de tendencia o un efecto 3D. Nuestro gráfico de Pareto apareció en blanco."
+      "h": "7b00661a306e",
+      "t": "Los gráficos cotidianos se guardan como gráficos de Excel reales. Su documentación dice que no coincidirán exactamente con Excel y que en pantalla pueden faltar ejes secundarios, líneas de tendencia y efectos 3D. Un gráfico de Pareto se quedó en blanco en nuestra prueba."
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",
@@ -801,12 +801,12 @@
       "t": "**Funciones de Excel que todavía no están** y fuentes que no aparecen en la lista. Algunas personas perdieron trabajo o vieron celdas volverse negras cuando el archivo volvió a Excel."
     },
     "cmp:excel:fb[2].q[0].text": {
-      "h": "783e323325be",
-      "t": "Aplicación muy rápida, mucho mejor que LibreOffice"
+      "h": "9b484f1bab27",
+      "t": "Usé GridCraft y funcionó increíblemente bien para mis necesidades."
     },
     "cmp:excel:fb[2].q[0].source": {
-      "h": "3b4cf2f27654",
-      "t": "Opiniones de la tienda de aplicaciones de Linux, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "cmp:excel:fb[3].love": {
       "h": "1df9afb86861",

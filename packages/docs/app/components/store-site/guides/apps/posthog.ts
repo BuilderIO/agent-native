@@ -28,7 +28,6 @@ export const posthog: AppGuide = {
       "**Moving your history takes more than a free account.** PostHog requires a paid plan to import Amplitude events, even though the import itself is free. You’ll need to rebuild saved charts and dashboards.",
     ],
   },
-  hideOriginalGallery: true,
   headline: "Will PostHog feel like home after Amplitude?",
   body: "**The charts will look familiar to Amplitude users.** The harder part is finding them among PostHog’s tools for recordings, errors and feature flags.",
   result:
@@ -111,7 +110,7 @@ export const posthog: AppGuide = {
         },
         {
           text: [
-            "The picture shows PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
+            "Our picture below is PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
           ],
         },
         {

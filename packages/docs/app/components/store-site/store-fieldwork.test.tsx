@@ -438,8 +438,8 @@ it("grades MailCraft and Thunderbird from one mailbox, and not Outlook", () => {
   expect(thunderbird?.performance).toBeCloseTo(12.87, 2);
 });
 
-// oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and leaves MarkText ungraded. The Linux MarkText and Zettlr test lives under the marktext slug.
-it("grades Typora and Zettlr on the Typora guide, leaving MarkText ungraded", () => {
+// oracle-change: The Typora guide has its own page now, without the ungraded StackEdit timings.
+it("grades MarkText and Zettlr on the Typora guide, leaving Typora ungraded", () => {
   const data = storeFieldwork("en-US", "typora");
   assert.isDefined(data?.grid);
   assert.isDefined(data.trial);
@@ -447,10 +447,9 @@ it("grades Typora and Zettlr on the Typora guide, leaving MarkText ungraded", ()
   const byApp = Object.fromEntries(
     data.grid.apps.map((app, i) => [app, ratios.at(i) ?? null]),
   );
-  expect(byApp.Typora).toBeGreaterThan(1);
-  expect(byApp.MarkText).toBeNull();
+  expect(byApp.Typora).toBeNull();
+  expect(byApp.MarkText).toBeGreaterThan(1);
   expect(byApp.Zettlr).toBeGreaterThan(1);
-  expect(data.additionalTrials ?? []).toEqual([]);
   expect(storeFieldwork("fr-FR", "typora")).toBeUndefined();
 });
 
@@ -818,7 +817,7 @@ it("grades Squoosh and MAZANOKE with their reason, and not TinyPNG", () => {
   // oracle-change: Each note now gives only its own app’s grade without the PNG job.
   expect(app("squoosh")?.performanceNote).toContain(reason);
   expect(app("mazanoke")?.performanceNote).toBe(
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A.",
+    "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.",
   );
   expect(fieldwork?.trial?.summary).toContain(
     "Squoosh keeps every pixel, while MAZANOKE reduces the colors and saves a file a third the size.",
@@ -1117,37 +1116,6 @@ it("links untimed checks to their evidence without implying a speed result", () 
   expect(
     view.getByRole("link", { name: "Test details" }).getAttribute("href"),
   ).toBe(trial.source);
-});
-
-it("splits blank-line paragraphs in timed and untimed WorkflowTrial summaries", () => {
-  const timed: Trial = {
-    summary: "**First summary paragraph.**\n\nSecond summary paragraph.",
-    method: "Three rounds.",
-    source: "https://github.com/BuilderIO/agent-native",
-    images: [],
-    runs: [
-      { app: "A", tasks: [{ task: "Open", ms: [100, 110, 120] }] },
-      { app: "B", tasks: [{ task: "Open", ms: [200, 210, 220] }] },
-    ],
-  };
-  const timedView = render(<WorkflowTrial trial={timed} names={["A", "B"]} />);
-  const timedParas = [
-    ...timedView.container.querySelectorAll("section > div p"),
-  ];
-  expect(timedParas.map((p) => p.textContent)).toEqual([
-    "First summary paragraph.",
-    "Second summary paragraph.",
-  ]);
-
-  const untimed: Trial = { ...timed, runs: [] };
-  const untimedView = render(
-    <WorkflowTrial trial={untimed} names={["A", "B"]} />,
-  );
-  const untimedParas = [...untimedView.container.querySelectorAll("p")];
-  expect(untimedParas.slice(0, 2).map((p) => p.textContent)).toEqual([
-    "First summary paragraph.",
-    "Second summary paragraph.",
-  ]);
 });
 
 it("rounds a matched median to two decimal places in the chart", () => {

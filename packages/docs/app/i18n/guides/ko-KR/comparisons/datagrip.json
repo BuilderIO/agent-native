@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e547ed50c00f",
-      "t": "열 이름을 바꾸기 전에 DataGrip에서 해당 열을 사용하는 쿼리를 보여줍니다. **무료 대체 앱도 변경하기 전에 같은 쿼리를 표시해 주나요**?"
+      "h": "e49e657492f9",
+      "t": "DBeaver Community와 DbGate Community를 사용하면 **회사에서 데이터베이스를 무료로 조회할 수 있습니다**. DataGrip은 유료 업무에 구독이 필요하지만, 이름을 바꾸면 어떤 쿼리에 영향을 주는지 확인하고 두 스키마를 일치시키는 스크립트를 작성할 수 있습니다."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
       "t": "DBeaver는 가장 다양한 데이터베이스를 지원하며, 편집 내용을 저장하기 전에 그 뒤에 있는 SQL을 보여 줍니다. DbGate는 MongoDB를 무료로 지원하고, 테이블 간 연결을 바탕으로 조인 쿼리를 작성합니다."
     },
     "alt:datagrip:orig.intro": {
-      "h": "011a092ccbcc",
-      "t": "DataGrip은 JetBrains의 SQL 편집기로, **비상업적 용도는 무료**이며 유료 작업에는 구독이 필요합니다."
+      "h": "172a34f1b3ce",
+      "t": "DataGrip은 JetBrains의 SQL 편집기로, 비상업적 용도로는 무료이고 유료 업무에는 구독으로 쓸 수 있습니다."
     },
     "alt:datagrip:orig.slides[0].alt": {
       "h": "e69f03441dfc",
@@ -33,8 +33,8 @@
       "t": "비용이 있는 트리로 표시한 DataGrip의 쿼리 계획."
     },
     "alt:datagrip:orig.rev.intro": {
-      "h": "69686dd0ec3a",
-      "t": "**DataGrip은 하루 종일 SQL을 작성하는 분들에게 세 앱 중 가장 강력한 앱**이며, 가끔 데이터를 찾아보는 용도라면 필요한 것보다 기능이 많습니다."
+      "h": "01d77ae5ebaa",
+      "t": "**DataGrip은 하루 종일 SQL을 쓰는 사람에게는 셋 중 가장 강력하지만, 가끔 조회하는 데는 필요 이상으로 큰 앱입니다.**"
     },
     "alt:datagrip:orig.rev.good[0]": {
       "h": "f4f78cea8957",
@@ -77,12 +77,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:datagrip:orig.rev.q[2].text": {
-      "h": "0040abf4995d",
-      "t": "Ubuntu에서 잘 작동하고, 다양한 SQL 작업에 사용하기 정말 편리합니다."
+      "h": "7ca20947c3fd",
+      "t": "Webstorm과 IntelliJ를 10년 애용한 뒤에도 여전히 DataGrip을 매우 좋아하지만, 제가 쓰는 마지막 JetBrains IDE입니다."
     },
     "alt:datagrip:orig.rev.q[2].source": {
-      "h": "3b4cf2f27654",
-      "t": "Linux 앱 스토어 리뷰, 2026"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:datagrip:orig.rev.q[3].text": {
       "h": "db2d0973ea3a",
@@ -133,8 +133,8 @@
       "t": "변경 저장에 대한 DataGrip 안내"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "1d05f68ae212",
-      "t": "DBeaver Community는 업무에서 SQL을 작성할 때 사용할 수 있는 무료 오픈 소스 앱입니다. 다이어그램에서 **조인을 추적하고**, 트리에서 쿼리 비용을 확인할 수 있습니다."
+      "h": "1b3edc007547",
+      "t": "DBeaver Community는 회사에서 SQL을 작성할 때 사용할 수 있는 무료 오픈 소스 프로그램입니다. 다이어그램에서 조인 경로를 따라가고 트리에서 쿼리 비용을 확인할 수 있습니다."
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -165,8 +165,8 @@
       "t": "DBeaver에서 만든 가상의 페리 테이블입니다. 쿼리는 bikes_left 열의 값이 3 이상인 행만 남깁니다. 두 번째 쿼리는 모든 페리를 다시 가져옵니다."
     },
     "alt:datagrip:app:dbeaver.rev.intro": {
-      "h": "55359d6a0d1d",
-      "t": "**DBeaver Community는 다양한 데이터베이스를 다루면서 복잡한 화면도 괜찮다면 가장 폭넓게 쓸 수 있는 무료 선택지입니다**"
+      "h": "28ea92fd8b81",
+      "t": "**DBeaver Community는 어수선한 창과 함께 살 수 있다면, 여러 종류 데이터베이스를 다루는 경우 여기서 가장 넓은 무료 선택입니다.**"
     },
     "alt:datagrip:app:dbeaver.rev.good[0]": {
       "h": "cb02719a8d03",
@@ -281,8 +281,8 @@
       "t": "툴바에 대한 DBeaver 안내"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "351942dc34d5",
-      "t": "DbGate Community는 **SQL과 MongoDB를 모두 다루신다면** 무료로 사용할 수 있는 오픈 소스 도구입니다. 저장하기 전에 수정 사항에 적용될 SQL을 확인할 수 있습니다."
+      "h": "07cbf14ea7a1",
+      "t": "DbGate Community는 SQL과 MongoDB를 함께 사용하는 경우 쓸 수 있는 무료 오픈 소스 프로그램입니다. 편집 내용을 저장하기 전에 그 뒤에 있는 SQL을 확인할 수 있습니다."
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -293,8 +293,8 @@
       "t": "직접 EXPLAIN ANALYZE를 실행해 나온 DbGate의 텍스트 쿼리 계획입니다."
     },
     "alt:datagrip:app:dbgate.rev.intro": {
-      "h": "e235adf80ef3",
-      "t": "직장에서 무료로 MongoDB를 사용해야 한다면 **DbGate를 추천합니다**. 다만 비교, 차트, AI 어시스턴트는 추가 비용이 듭니다."
+      "h": "15c69935b21e",
+      "t": "**업무에 MongoDB를 무료로 써야 한다면 DbGate가 선택이지만, 비교, 차트, AI 어시스턴트에는 추가 요금이 듭니다.**"
     },
     "alt:datagrip:app:dbgate.rev.good[0]": {
       "h": "4c6986cccf8f",
@@ -421,8 +421,8 @@
       "t": "구조는 무료로 나열"
     },
     "alt:datagrip:compat.table.row[1].c[2]": {
-      "h": "419bcf5b6747",
-      "t": "DataGrip 프로젝트 폴더를 가져오세요(File, 그다음 Import). **비밀번호와 SSH 키는 별도로 제공됩니다**. 스크립트 비교와 전체 테이블 데이터 비교에는 Enterprise 또는 Ultimate가 필요합니다."
+      "h": "024fd47be0c3",
+      "t": "DataGrip 프로젝트 폴더를 가져오세요(File, 그다음 Import). 비밀번호와 SSH 키는 따로 챙깁니다. 맞는 스크립트와 전체 테이블 데이터 비교에는 Enterprise나 Ultimate가 필요합니다."
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
       "h": "8c3e12edb678",
@@ -436,261 +436,13 @@
       "h": "ab3c65b66ab1",
       "t": "DbGate가 DataGrip 연결을 가져올 수 있는지는 확인하지 않았습니다. 서버 주소와 사용자 이름, 비밀번호를 챙겨 두세요."
     },
-    "orig:datagrip:plans": {
-      "h": "cab65bc1a2f0",
-      "t": "DataGrip은 **비상업적 용도로 무료**입니다. 상업적으로 사용하려면 개인 구독료는 첫해에 $109, 둘째 해에 $87이며, 그 이후에는 연간 $65 또는 월 $10.90입니다.\n\nJetBrains는 2027년 2월 1일부터 새 가격을 적용한다고 발표했습니다. 가격은 2026년 12월에 확인했습니다."
-    },
-    "orig:datagrip:guideLink": {
-      "h": "2a2e35c569ee",
-      "t": "DataGrip 대안 비교"
-    },
-    "orig:datagrip:win.alt": {
-      "h": "a2cc1bf54d36",
-      "t": "DataGrip에서 매출 기준으로 항공 노선 순위를 매기는 쿼리와 그 아래의 결과"
-    },
-    "orig:datagrip:slides[0].alt": {
-      "h": "988bedd08304",
-      "t": "조건을 입력하는 동안 DataGrip에서 일치하는 열 4개를 추천합니다."
-    },
-    "orig:datagrip:slides[1].alt": {
-      "h": "0915f242cc9a",
-      "t": "DataGrip의 테이블 편집기에서 항공편 상태가 지연으로 변경되고 강조 표시되었습니다."
-    },
-    "orig:datagrip:slides[2].alt": {
-      "h": "8948693df838",
-      "t": "DataGrip으로 그린 항공사 데이터베이스 테이블과 테이블 간 연결 관계."
-    },
-    "orig:datagrip:slides[3].alt": {
-      "h": "d324fe5ba657",
-      "t": "DataGrip에서 비용이 표시된 트리 형태의 쿼리 실행 계획."
-    },
-    "orig:datagrip:ch[0].fit": {
-      "h": "ccb0de48650e",
-      "t": "쿼리와 쿼리에서 반환된 행을 간단히 확인하려면"
-    },
-    "orig:datagrip:ch[1].fit": {
-      "h": "a02ffa75ab4b",
-      "t": "PostgreSQL이 쿼리를 실행하는 모습을 확인하려면"
-    },
-    "orig:datagrip:ch[2].fit": {
-      "h": "5a9b8e653fc9",
-      "t": "MySQL 테이블을 편집하면서 다음 행으로 이동할 때 변경 사항을 저장하는 데 익숙하다면"
-    },
-    "orig:datagrip:perf.summary": {
-      "h": "6b332f63fff5",
-      "t": "**데이터를 살펴볼 때는 DataGrip이 더 빨랐고, 내보낼 때는 DBeaver가 더 빨랐습니다.** DataGrip은 대용량 PostgreSQL 결과를 약 19초 더 일찍 표시했습니다. DBeaver는 대용량 CSV 내보내기를 약 16초 더 일찍 마쳤습니다."
-    },
-    "orig:datagrip:perf.scope": {
-      "h": "43021d06ddcf",
-      "t": "Mac 한 대에서 라운드마다 5회씩, 총 4가지 작업을 진행합니다."
-    },
-    "orig:datagrip:perf.method": {
-      "h": "31dc2503f59b",
-      "t": "2026년 12월 24일 · 같은 PostgreSQL 16.4 데이터베이스에서 4가지 작업의 시간을 측정했습니다. 조인 실행, 50,000개 행 불러오기, 2,000,000개 행을 CSV로 내보내기, 5,000개 테이블 목록 표시입니다. 앱 시작, 쿼리 입력, 데이터 편집 또는 다른 데이터베이스는 측정하지 않았습니다. DataGrip 2026.3.2와 DBeaver 26.3.1을 M2 Pro, 16GB, macOS 26.5.2가 탑재된 MacBook Pro에서 실행했습니다. 순서를 번갈아 가며 5회 진행했습니다. 각 작업은 클릭하거나 키를 누른 시점부터 결과가 화면에 표시될 때까지 측정했으며, 내보내기는 파일이 완성될 때까지 측정했습니다."
-    },
-    "orig:datagrip:perf.limits": {
-      "h": "abac97792b47",
-      "t": "DataGrip은 조인에서 처음에 500행을 불러왔고, DBeaver는 최대 50,000행을 불러왔습니다. 50,000행 작업에서는 두 앱 모두 50,000으로 설정했습니다. 테이블 5,000개를 나열하는 시간에는 두 앱 모두 데이터베이스 연결 시간이 포함됩니다. 내보내기 옵션을 선택하고 파일 이름을 입력하는 시간은 측정에 포함하지 않았습니다. 이 때문에 DataGrip은 내보내기당 약 8초, DBeaver는 약 14초가 제외됐으며, 저희가 직접 확인한 시간도 포함됩니다. 앱에 메시지가 표시될 때가 아니라 파일이 완성될 때 내보내기가 끝난 것으로 봤습니다. DataGrip은 시간을 소수점 아래 6자리까지, DBeaver는 3자리까지 기록하므로 두 파일의 크기는 약 3% 차이가 납니다. 두 앱 모두 올바른 2,000,000개 행을 내보냈습니다. DataGrip에 번들로 제공된 AI 플러그인은 꺼 두었습니다. 3회 진행한 뒤 DBeaver의 가장 느린 내보내기 시간은 가장 빠른 시간보다 17%(1.0초) 더 길었습니다. 15% 초과이면서 0.25초를 초과하면 2회를 더 진행하도록 규칙을 정했습니다. 5회 모두 결과에 포함됩니다. 처음 3회 시간을 확인한 뒤 추가 2회를 진행하기로 했습니다. 규칙 자체는 1회차 전에 작성했습니다. 3회차와 4회차 사이에 같은 Mac에서 다른 데이터베이스 테스트를 진행했습니다. 앞서 진행한 2회는 저희 테스트 도구의 오류로 중단됐습니다. 두 앱 모두에서 해당 결과를 제외했고, 시간은 확인하지 않았습니다. 확인용 사진에서 덮개가 DBeaver 결과의 일부를 가렸습니다. 사진 판독기는 40장 모두 정상적으로 처리했습니다. 각 단계에서는 한 번만 확인했습니다."
-    },
-    "orig:datagrip:perf.evidence": {
-      "h": "de8f07005af5",
-      "t": "전체 타이밍 보기"
-    },
-    "orig:datagrip:perf.short[883847275f48]": {
-      "h": "883847275f48",
-      "t": "번역할 영어 텍스트가 없습니다."
-    },
-    "orig:datagrip:perf.short[a3a0b2397fe2]": {
-      "h": "a3a0b2397fe2",
-      "t": "50,000개 행 불러오기"
-    },
-    "orig:datagrip:perf.short[73194761249a]": {
-      "h": "73194761249a",
-      "t": "CSV로 내보내기"
-    },
-    "orig:datagrip:perf.short[5731ce858107]": {
-      "h": "5731ce858107",
-      "t": "표 5,000개 나열"
-    },
-    "orig:datagrip:st:everyday-query.heading": {
-      "h": "fc574aa632e5",
-      "t": "각 앱에서 하루 동안 작업하면 어떤가요?"
-    },
-    "orig:datagrip:st:everyday-query.body": {
-      "h": "8d2b850cbbb0",
-      "t": "**표와 SQL, 결과를 한눈에 볼 수 있습니다.** Mac에서는 DataGrip과 DBeaver Community 모두 쿼리 아래에 결과 행을 표시합니다. Beekeeper Studio는 쿼리와 결과 사이에 더 넉넉한 공간을 둡니다. HeidiSQL 예시는 더 작은 MySQL 복사본을 사용하며, 매출 대신 항공편 수에 따라 노선을 순위로 매깁니다."
-    },
-    "orig:datagrip:st:everyday-query.img[0].alt": {
-      "h": "db0cd099ef40",
-      "t": "DataGrip에서 수익 기준 항공 노선 순위"
-    },
-    "orig:datagrip:st:everyday-query.img[1].alt": {
-      "h": "fac8731ed34e",
-      "t": "DBeaver에서 매출 기준으로 순위를 매긴 항공사 노선"
-    },
-    "orig:datagrip:st:everyday-query.img[2].alt": {
-      "h": "6d293cbc06de",
-      "t": "Beekeeper Studio의 항공 노선 매출 순위"
-    },
-    "orig:datagrip:st:everyday-query.img[3].alt": {
-      "h": "aba7bc54dea5",
-      "t": "DbGate의 항공 노선 매출 순위"
-    },
-    "orig:datagrip:st:everyday-query.img[4].alt": {
-      "h": "32f951960b82",
-      "t": "pgAdmin의 매출 기준 항공 노선 순위"
-    },
-    "orig:datagrip:st:everyday-query.img[5].alt": {
-      "h": "5e183cf8b5b9",
-      "t": "HeidiSQL에서 항공편 수 기준으로 순위를 매긴 항공 노선"
-    },
-    "orig:datagrip:st:everyday-query.credit[0]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:everyday-query.credit[1]": {
-      "h": "d03502c43d74",
-      "t": "번역할 영어 원문을 보내 주세요."
-    },
-    "orig:datagrip:st:everyday-query.credit[2]": {
-      "h": "e5dcffe836b6",
-      "t": "MIT"
-    },
-    "orig:datagrip:st:fixing-data.heading": {
-      "h": "4e6aeb2bd1dc",
-      "t": "아무것도 손상시키지 않고 데이터를 수정할 수 있나요?"
-    },
-    "orig:datagrip:st:fixing-data.body": {
-      "h": "8c21128996af",
-      "t": "**DataGrip과 DBeaver Community에서는 실수한 부분을 바로 알아챌 수 있습니다.** 테이블에서 항공편 상태를 바꾸면 제출하거나 저장할 때까지 수정한 내용이 강조 표시됩니다. Beekeeper Studio, DbGate, pgAdmin도 수정 내용을 보류합니다. HeidiSQL에서는 다른 행으로 이동하면 변경 사항이 저장됩니다."
-    },
-    "orig:datagrip:st:fixing-data.img[0].alt": {
-      "h": "73eef96b2a08",
-      "t": "DataGrip에서 제출 대기 중인 변경된 항공편"
-    },
-    "orig:datagrip:st:fixing-data.img[1].alt": {
-      "h": "74fb9bfdf4a9",
-      "t": "DBeaver에서 저장 대기 중인 변경된 항공편"
-    },
-    "orig:datagrip:st:fixing-data.img[2].alt": {
-      "h": "d5959b35e7aa",
-      "t": "Beekeeper Studio에서 Apply를 기다리는 변경된 항공편"
-    },
-    "orig:datagrip:st:fixing-data.img[3].alt": {
-      "h": "266fa515699f",
-      "t": "DbGate에서 저장 대기 중인 변경된 항공편"
-    },
-    "orig:datagrip:st:fixing-data.img[4].alt": {
-      "h": "9f0e48519187",
-      "t": "pgAdmin에서 저장을 기다리는 변경된 항공편"
-    },
-    "orig:datagrip:st:fixing-data.img[5].alt": {
-      "h": "29b6fd6fedf1",
-      "t": "HeidiSQL에서 변경한 내용은 다음 행으로 이동하기 직전에 저장됩니다."
-    },
-    "orig:datagrip:st:fixing-data.credit[0]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:fixing-data.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ","
-    },
-    "orig:datagrip:st:fixing-data.credit[2]": {
-      "h": "e5dcffe836b6",
-      "t": "MIT"
-    },
-    "orig:datagrip:st:database-diagram.heading": {
-      "h": "fee1b9b48b11",
-      "t": "내 데이터베이스가 어떻게 구성되어 있는지 확인할 수 있나요?"
-    },
-    "orig:datagrip:st:database-diagram.body": {
-      "h": "057b5d03b979",
-      "t": "**데이터베이스를 넘겨받았다면 다이어그램부터 확인하세요.** DataGrip, DBeaver Community, DbGate, pgAdmin은 관계가 있는 테이블 사이에 선을 표시합니다. 아래에 있는 무료 Beekeeper Studio와 HeidiSQL 창에는 단일 테이블의 열이 표시됩니다."
-    },
-    "orig:datagrip:st:database-diagram.img[0].alt": {
-      "h": "118194652ce7",
-      "t": "DataGrip에서 항공사 데이터베이스를 다이어그램으로 보기"
-    },
-    "orig:datagrip:st:database-diagram.img[1].alt": {
-      "h": "dd2bd06c7553",
-      "t": "DBeaver에서 다이어그램으로 본 항공사 데이터베이스"
-    },
-    "orig:datagrip:st:database-diagram.img[2].alt": {
-      "h": "f66a8d998288",
-      "t": "DbGate에서 다이어그램으로 보는 항공사 데이터베이스"
-    },
-    "orig:datagrip:st:database-diagram.img[3].alt": {
-      "h": "77fa644435fa",
-      "t": "pgAdmin의 다이어그램으로 보는 항공사 데이터베이스"
-    },
-    "orig:datagrip:st:database-diagram.img[4].alt": {
-      "h": "1a067fd3ee95",
-      "t": "Beekeeper Studio의 한 표 열 목록"
-    },
-    "orig:datagrip:st:database-diagram.img[5].alt": {
-      "h": "6e8e27889c43",
-      "t": "HeidiSQL의 테이블 편집기에서 열린 항공편 테이블"
-    },
-    "orig:datagrip:st:database-diagram.credit[0]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:database-diagram.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:datagrip:st:database-diagram.credit[2]": {
-      "h": "e5dcffe836b6",
-      "t": "MIT"
-    },
-    "orig:datagrip:st:slow-query.heading": {
-      "h": "c843b92f96ee",
-      "t": "쿼리가 느린 이유를 알 수 있나요?"
-    },
-    "orig:datagrip:st:slow-query.body": {
-      "h": "2f8dcd18efa0",
-      "t": "**DataGrip과 DBeaver Community는 쿼리 실행 계획을 트리 형태로 보여줍니다.** 각 단계 옆의 예상값을 보면 어디를 살펴볼지 판단하는 데 도움이 됩니다. pgAdmin은 다이어그램으로 표시하고, DbGate와 Beekeeper Studio는 텍스트로 보여줍니다. 쿼리가 서로 다르므로 이 이미지는 비용이 아니라 표시 방식을 비교하는 데 사용하세요."
-    },
-    "orig:datagrip:st:slow-query.img[0].alt": {
-      "h": "60bb04c54825",
-      "t": "DataGrip의 트리 형태 쿼리 실행 계획"
-    },
-    "orig:datagrip:st:slow-query.img[1].alt": {
-      "h": "859044ef03ba",
-      "t": "DBeaver의 트리 형태 쿼리 실행 계획"
-    },
-    "orig:datagrip:st:slow-query.img[2].alt": {
-      "h": "f8961fc7df79",
-      "t": "pgAdmin의 연결된 단계로 그린 쿼리 실행 계획"
-    },
-    "orig:datagrip:st:slow-query.img[3].alt": {
-      "h": "8eee56f02578",
-      "t": "DbGate의 텍스트 형태 쿼리 실행 계획"
-    },
-    "orig:datagrip:st:slow-query.img[4].alt": {
-      "h": "ce3b4309f0f8",
-      "t": "Beekeeper Studio의 텍스트 형태 쿼리 실행 계획"
-    },
-    "orig:datagrip:st:slow-query.credit[0]": {
-      "h": "e1f83fe3a8d2",
-      "t": "Postgres Professional"
-    },
-    "orig:datagrip:st:slow-query.credit[1]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "orig:datagrip:st:slow-query.credit[2]": {
-      "h": "e5dcffe836b6",
-      "t": "MIT"
-    },
     "cmp:datagrip:gridIntro": {
       "h": "bc727812688a",
       "t": "**DbGate는 MongoDB를 무료로 지원합니다.** DBeaver에서는 시각적 쿼리 실행 계획을 확인할 수 있습니다. 저장된 여러 쿼리에서 열 이름을 바꿔야 한다면 DataGrip을 사용하세요."
     },
     "cmp:datagrip:takeaway": {
-      "h": "377ced44b1ec",
-      "t": "직장에서 여러 종류의 데이터베이스를 사용하고 무료 앱 하나를 원한다면 DBeaver로 전환하세요.\n\nDbGate Community도 업무용으로 무료이며 MongoDB를 지원합니다.\n\n하루 대부분 복잡한 SQL을 작성한다면 DataGrip을 계속 사용하세요. **자동 완성, 안전한 이름 변경, 비교 기능을 함께 제공하는 점은 무료 앱들이 따라오지 못합니다.**\n\nDataGrip은 이름 변경이 어떤 쿼리에 영향을 주는지 보여주고, 두 스키마를 일치시키는 스크립트를 작성합니다. 유료 업무에는 구독이 필요하지만 개인 프로젝트는 무료입니다."
+      "h": "41fa3e6bcf32",
+      "t": "회사에서 다양한 데이터베이스를 사용하고 무료 앱 하나로 관리하고 싶다면 DBeaver로 바꾸세요.\n\nDBeaver에서 빠진 기능이 회사에서 사용하는 MongoDB라면 DbGate로 바꾸세요.\n\n하루 대부분 복잡한 SQL을 작성한다면 DataGrip을 계속 사용하세요. **자동 완성, 안전한 이름 변경, 비교 기능을 모두 갖춘 점은 무료 앱들이 따라오지 못합니다.** 개인 프로젝트에만 사용한다면 계속 사용하세요. 개인 프로젝트에서는 이미 무료입니다."
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -881,8 +633,8 @@
       "t": "2026년 12월 24일 · 같은 PostgreSQL 16.4 데이터베이스에서 작업 네 가지를 측정했습니다. 조인 실행, 행 50,000개 로드, 행 2,000,000개 CSV 내보내기, 테이블 5,000개 나열입니다. 앱 시작, 쿼리 입력, 데이터 편집, 다른 데이터베이스는 측정하지 않았습니다. DataGrip 2026.3.2와 DBeaver 26.3.1이 M2 Pro, 16 GB, macOS 26.5.2 MacBook Pro에서 실행됐습니다. 다섯 라운드, 번갈아 먼저 시작했습니다. 각 시간은 저희 클릭이나 키 입력부터 결과가 화면에 나올 때까지, 내보내기에서는 파일이 완성될 때까지 돕니다. DataGrip은 조인에서 처음에 행 500개를 로드했고 DBeaver는 최대 50,000개였습니다. 행 50,000개 작업에서는 둘 다 50,000으로 설정했습니다. 테이블 5,000개 나열에는 두 앱 모두 데이터베이스 연결이 포함됩니다. 내보내기 옵션 고르기와 파일 이름 입력은 시간에 포함되지 않습니다. 그 결과 DataGrip에서는 내보내기마다 약 8초, 저희 자체 확인을 포함해 DBeaver에서는 약 14초가 빠졌습니다. 내보내기는 앱이 메시지를 보여 줄 때가 아니라 파일이 완성될 때 끝납니다. 파일 둘은 크기가 약 3% 다릅니다. DataGrip은 시간을 소수점 아래 여섯 자리로 쓰고 DBeaver는 세 자리로 쓰기 때문입니다. 둘 다 맞는 행 2,000,000개를 가졌습니다. DataGrip에 번들로 든 AI 플러그인은 꺼져 있었습니다. 라운드 세 개 뒤에 DBeaver의 가장 느린 내보내기는 가장 빠른 것보다 17%(1.0초) 위였습니다. 15% 넘고 0.25초를 넘으면 저희 규칙상 라운드 두 개를 더 요구합니다. 다섯 개 모두 셉니다. 추가 라운드 둘은 처음 세 라운드 시간을 본 뒤 주문했습니다. 규칙 자체는 1라운드 전에 썼습니다. 3라운드와 4라운드 사이에는 같은 Mac에서 다른 데이터베이스 시험을 실행했습니다. 이전 라운드 둘은 저희 시험 장비 결함으로 멈췄습니다. 그 시간은 보지 않고 두 앱 모두에서 둘 다 버렸습니다. 확인 그림의 덮개가 DBeaver 결과 일부 작은 부분을 가렸습니다. 그림 판독자는 여전히 그림 40개를 모두 받아들였습니다. 한 단계 중에 한 번만 확인했습니다."
     },
     "cmp:datagrip:add[0].summary": {
-      "h": "b2ed2fa2a18b",
-      "t": "DbGate는 PostgreSQL 작업 네 가지를 모두 DataGrip보다 빨리 마쳤습니다. **대용량 CSV 내보내기에서 가장 많은 시간을 절약했으며**, 테스트에서는 약 13초였습니다."
+      "h": "fa201cb563e9",
+      "t": "DbGate는 PostgreSQL 작업 네 가지 모두를 DataGrip보다 빨리 끝냈습니다. 가장 큰 차이는 행 200만 개 내보내기였고 DbGate가 약 13초를 아꼈습니다."
     },
     "cmp:datagrip:add[0].method": {
       "h": "1ecf5765c3f7",

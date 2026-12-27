@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:qcad:tradeoff": {
-      "h": "675223fa5c80",
-      "t": "**QCAD Community funciona mejor para dibujos independientes.** Puede recortar bordes, aplicar un sombreado a un anillo y girar copias alrededor de un centro.\n\nNecesita Professional para vincular otros dibujos, guardar estilos de acotación con nombre o añadir ventanas gráficas a una hoja. Si su proyecto depende de archivos vinculados, pida una copia independiente.\n\nMuchas de las funciones que faltan son herramientas de AutoCAD para trabajar en 3D, con tablas vinculadas y proyectos de varias hojas. Para un plano o una pieza plana, fíjese primero en las capas, los bloques, las referencias a objetos y DXF."
+      "h": "e10e70c212b1",
+      "t": "**La edición gratuita es ideal para dibujos sencillos.** Puede recortar bordes, rayar un anillo y girar copias alrededor de un centro.\n\nQCAD incluye las referencias a otros dibujos, los estilos de cota con nombre y las ventanas gráficas de presentación en Professional. Si su proyecto depende de archivos vinculados, pida una copia independiente.\n\nMuchas de las funciones que faltan son herramientas de AutoCAD para trabajar en 3D, tablas vinculadas y proyectos con muchas presentaciones. Para un plano o una pieza plana, fíjese primero en las capas, los bloques, las referencias a objetos y DXF."
     },
     "rev:qcad:takeaway": {
       "h": "6fa355f90b72",
@@ -53,8 +53,8 @@
       "t": "QCAD Community es una aplicación gratuita de dibujo técnico en 2D para planos DXF y PDF a escala. Siga usando AutoCAD si sus clientes necesitan archivos DWG o diseños de hojas editables."
     },
     "rev:qcad:v.intro": {
-      "h": "5ec6a65c1e88",
-      "t": "La prueba de QCAD Professional ha terminado, pero el dibujo está a medio hacer. **¿Qué herramientas puede seguir usando gratis?**"
+      "h": "f30699e7b9fd",
+      "t": "QCAD le permite dibujar planos 2D precisos e imprimirlos a escala. **¿Qué herramientas puede seguir usando gratis** cuando termine la prueba de Professional?"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -69,8 +69,8 @@
       "t": "**Comparta un plano a escala fija.** Puede establecer la escala de una sola hoja PDF en lugar de reducir el dibujo para que quepa."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "f74de951c2ea",
-      "t": "**Pida un DXF antes de aceptar un trabajo.** La compatibilidad con DWG forma parte de Professional y desaparece cuando termina el periodo de prueba."
+      "h": "39aa3d4787eb",
+      "t": "**Comprueba la edición antes de aceptar un DWG de un cliente.** QCAD indica que la compatibilidad con DWG está incluida en Professional, y Community no encontró ningún importador DWG."
     },
     "rev:qcad:v.bad[1]": {
       "h": "cf38ec59ca22",
@@ -193,8 +193,8 @@
       "t": "Community no las incluye. La nota no evalúa lo bien que QCAD Community maneja un dibujo 2D sencillo."
     },
     "rev:qcad:method[13][0]": {
-      "h": "87882379c172",
-      "t": "Las personas citadas sobre QCAD no dijeron qué edición usaban. Última actualización: diciembre de 2026."
+      "h": "af16ae99cc80",
+      "t": "Las dos personas citadas sobre QCAD no indicaron qué edición usaban. Última actualización: diciembre de 2026."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -237,24 +237,24 @@
       "t": "Algunos se abren"
     },
     "rev:qcad:compat.table.row[1].c[1]": {
-      "h": "ecd9c70599dc",
-      "t": "La versión gratuita abrió algunos dibujos guardados como DXF 2018. **Guardar como solo ofrecía DXF 2000 (R15)**, así que compruebe que el destinatario pueda aceptar esa versión."
+      "h": "56c6712d782e",
+      "t": "Nuestra versión gratuita abrió algunos dibujos guardados como DXF 2018. Guardar como solo ofrecía DXF 2000 (R15), así que compruebe que el destinatario pueda aceptar de vuelta esa versión."
     },
     "rev:qcad:compat.table.row[2].c[0]": {
       "h": "734233f14d7d",
       "t": "0 de 20 copias exactas"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "7b899d057431",
-      "t": "QCAD abrió 18 de 20 dibujos públicos. Los otros dos eran DWG. En 12, el dibujo se veía igual en ambas aplicaciones. **AutoCAD no pudo abrir una copia guardada por QCAD**. QCAD añadió una pestaña de página vacía a 14 copias y tipos de línea sin usar a 17."
+      "h": "4ba1664461ca",
+      "t": "QCAD abrió 18 de los 20 dibujos públicos. Los otros dos eran DWG. En 12, el dibujo en sí se veía bien en ambas aplicaciones. AutoCAD no pudo abrir una copia guardada por QCAD. QCAD añadió una pestaña de página vacía a 14 copias y tipos de línea sin usar a 17."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
       "t": "¿Puedo dibujar con precisión usando el teclado?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "88aedc3a0f69",
-      "t": "**Escriba coordenadas, longitudes y ángulos para situar cada esquina.** Espere a que aparezca el marcador de intersección antes de añadir una cota; de lo contrario, podría medir los puntos equivocados."
+      "h": "dfb7187685f1",
+      "t": "**Sí, puedes definir cada esquina de un tramo recto escribiendo coordenadas, longitudes y ángulos.** Espera a que aparezca el marcador de intersección antes de añadir una cota o podrías medir los puntos equivocados."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -333,8 +333,8 @@
       "t": "¿QCAD Community tiene un límite de tiempo?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "55fdc4953803",
-      "t": "**Community no tiene límite de tiempo.** La descarga habitual incluye una versión de prueba por tiempo limitado de Professional, así que compruebe qué herramientas conservará antes de comprometerse con un proyecto."
+      "h": "e64a81a9cc11",
+      "t": "**Community no tiene límite de tiempo.** QCAD indica que la descarga habitual incluye una versión de prueba de Professional con tiempo limitado, así que comprueba qué edición está activa antes de contar con una herramienta."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -369,8 +369,8 @@
       "t": "¿Puedo usar mis propios símbolos?"
     },
     "rev:qcad:qa[3][1]": {
-      "h": "907e71090586",
-      "t": "**Importe el DXF como un bloque.** Puede colocar cada copia escribiendo las coordenadas de su centro."
+      "h": "646241e98925",
+      "t": "**Sí.** Archivo, Importar como bloque permite importar un DXF, y puede colocar copias escribiendo sus centros."
     },
     "rev:qcad:qa[3][2]": {
       "h": "ffd9d6322466",
@@ -381,8 +381,8 @@
       "t": "¿Puedo recuperar un dibujo después de un fallo?"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "5a60b323fe04",
-      "t": "**Vuelva a abrir el dibujo original y busque el aviso de recuperación.** Con el guardado automático configurado cada minuto, recuperamos inserciones sin guardar tras forzar el cierre de QCAD y guardamos una copia nueva."
+      "h": "f571748269d2",
+      "t": "**Pruebe a abrir de nuevo el dibujo original.** Con el guardado automático configurado cada minuto, el aviso de recuperación restaura los elementos insertados sin guardar después de forzar el cierre de QCAD, y se puede guardar una copia nueva."
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",
@@ -417,8 +417,8 @@
       "t": "A un usuario de QCAD le gusta **todo lo que se puede hacer escribiendo**. A otra persona le pareció sencillo. Ninguno especificó la edición."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "El mismo usuario al que le gustó el precio echó en falta el **modelado 3D**. A un arquitecto que venía de otros programas CAD **le resultó poco familiar el flujo de trabajo**."
+      "h": "8101270f7255",
+      "t": "El mismo usuario al que le gustó el precio echó en falta el **modelado 3D**."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -435,14 +435,6 @@
     "rev:qcad:rep:fb[1].q[1].source": {
       "h": "c4779eb3fce1",
       "t": "Hacker News, 2026, edición no especificada"
-    },
-    "rev:qcad:rep:fb[1].q[2].text": {
-      "h": "27045a0c6440",
-      "t": "Sin embargo, me di cuenta de que su flujo de trabajo tiene muchas diferencias con respecto al de los programas comerciales habituales de dibujo CAD, como AutoCAD. Por ejemplo, tengo que hacer clic en la línea de comandos para poder escribir"
-    },
-    "rev:qcad:rep:fb[1].q[2].source": {
-      "h": "7ad2e3cdadd9",
-      "t": "Foro de QCAD, 2026, edición sin especificar"
     },
     "rev:qcad:note:dwg-files": {
       "h": "df6c81e4c093",

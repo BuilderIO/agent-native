@@ -4,85 +4,49 @@
       "h": "803db76ddbc5",
       "t": "Avaliação do DeckCraft: ele pode substituir o PowerPoint em 2027?"
     },
-    "rev:deckcraft:edition": {
-      "h": "f3b0e4b2d611",
-      "t": "DeckCraft 0.20.0 para Mac, testado em dezembro de 2026. O botão Get instala a versão web."
-    },
-    "rev:deckcraft:choice": {
-      "h": "bd88493990fb",
-      "t": "Uma alternativa gratuita e de código aberto ao PowerPoint"
-    },
-    "rev:deckcraft:reason": {
-      "h": "34e5ffbf01e2",
-      "t": "O DeckCraft coloca as guias e as anotações do apresentador onde os usuários do PowerPoint esperam encontrá-las. **Ensaiar com seus próprios slides** é importante, pois as fontes e as animações podem mudar."
-    },
-    "rev:deckcraft:headline": {
-      "h": "41d12b489e98",
-      "t": "Quem usa PowerPoint vai se sentir à vontade?"
-    },
-    "rev:deckcraft:body": {
-      "h": "01a420b4ac25",
-      "t": "**O classificador de slides e o painel de anotações funcionam de forma muito parecida com os do PowerPoint.** Arraste um slide para a posição desejada e clique no título para reescrevê-lo."
-    },
-    "rev:deckcraft:result": {
-      "h": "4de137bf3d89",
-      "t": "Ao encurtar uma apresentação, você pode ocultar um slide sem apagá-lo. Mantenha a explicação mais longa nas notas abaixo do slide."
-    },
-    "rev:deckcraft:snag": {
-      "h": "994278ce693d",
-      "t": "Confira o layout no computador que você vai usar para apresentar. Alguns slides ficaram diferentes aqui, embora as edições tenham sido mantidas no PowerPoint."
-    },
-    "rev:deckcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "Recursos"
-    },
-    "rev:deckcraft:tradeoff": {
-      "h": "d136f5ac6c2d",
-      "t": "**Ensaie os slides que aparecem aos poucos, uma etapa de cada vez.** O DeckCraft é compatível com apenas algumas animações do PowerPoint.\n\nO DeckCraft lista um servidor MCP que permite que um agente de programação edite slides. Para usar macros do PowerPoint, você ainda vai precisar do PowerPoint, pois o DeckCraft não abre arquivos .pptm."
-    },
-    "rev:deckcraft:takeaway": {
-      "h": "485ef25e7b56",
-      "t": "**Escolha o DeckCraft para apresentações que você mesmo criar** se puder ensaiar no computador que será usado na apresentação. Para usar uma fonte da empresa, use o app para Mac com a fonte instalada.\n\n**Continue usando o PowerPoint para vídeos, animações complexas ou gráficos que um colega precise atualizar.** Ensaiar permite conferir se um vídeo é reproduzido, mas não se os dados por trás de um gráfico ainda estão disponíveis."
-    },
-    "rev:deckcraft:feedback": {
-      "h": "615e661943df",
-      "t": "Os problemas citados aqui nas issues do GitHub descrevem dificuldades que as pessoas encontraram. Eles não contam para a nota de feedback."
-    },
     "rev:deckcraft:desc": {
       "h": "04cc0bda0961",
       "t": "O DeckCraft é um editor gratuito e de código aberto para apresentações que você mesmo prepara, com abas, miniaturas e notas do apresentador nos lugares em que ficam no PowerPoint. Vídeos e animações complexas exigem ensaio, e a versão web não consegue usar fontes instaladas no seu computador."
     },
+    "rev:deckcraft:edition": {
+      "h": "f3b0e4b2d611",
+      "t": "DeckCraft 0.20.0 para Mac, testado em dezembro de 2026. O botão Get instala a versão web."
+    },
     "rev:deckcraft:v.intro": {
-      "h": "b9132366bdb7",
-      "t": "Sua apresentação do PowerPoint **vai manter as fontes personalizadas e as animações** quando você a apresentar no DeckCraft?"
+      "h": "4fdda6c05d11",
+      "t": "**O DeckCraft para Mac é uma boa opção para uma apresentação que você mesmo prepara e apresenta.** Se um colega enviar slides para você atualizar, o maior risco pode ser um gráfico que ainda parece pronto. Os próprios testes do DeckCraft mostram que editar o gráfico pode remover a pasta de trabalho do Excel por trás dele."
     },
     "rev:deckcraft:v.good[0]": {
-      "h": "5574ede02ceb",
-      "t": "**As edições do dia a dia exigem pouca procura.** Vocês podem reescrever um título no próprio slide e reorganizar a apresentação no classificador de slides."
+      "h": "75872dd19e03",
+      "t": "**As edições do dia a dia exigem pouca busca.** No app para Mac, você pode editar títulos diretamente no slide e reorganizar os slides no classificador."
     },
     "rev:deckcraft:v.good[1]": {
       "h": "2cfc522709f8",
       "t": "**Suas notas do apresentador ficam à mão.** Elas aparecem logo abaixo do slide enquanto você escreve, para que você possa tirar uma explicação longa da tela."
     },
     "rev:deckcraft:v.good[2]": {
-      "h": "212ebd1a767f",
-      "t": "**Você pode trabalhar sem uma conta ou assinatura.** O app para desktop funciona offline no Mac, Windows e Linux. Não há um assistente de IA integrado."
+      "h": "32add595bd5f",
+      "t": "**Você não precisa se cadastrar.** Não precisa de conta nem assinatura, não há assistente de IA integrado e o app para desktop funciona offline no Mac, Windows e Linux."
     },
     "rev:deckcraft:v.bad[0]": {
-      "h": "b8bd65ba52ae",
-      "t": "**As fontes da empresa podem mudar.** A versão que você instala aqui não pode usar as fontes do seu computador. O DeckCraft para Mac pode."
+      "h": "3812b63c52fe",
+      "t": "**Confira de quais fontes você precisa.** O botão Get instala a versão web, que não consegue usar fontes instaladas no seu computador. Para usar a fonte da sua empresa, use o app para desktop com essa fonte instalada."
     },
     "rev:deckcraft:v.bad[1]": {
-      "h": "cdfb3c8c5c5d",
-      "t": "**Guardem uma cópia dos gráficos com dados incorporados.** Os próprios testes do DeckCraft mostram que editar um gráfico pode remover a pasta de trabalho do Excel."
+      "h": "6c7871e41c76",
+      "t": "**É durante a apresentação que podem surgir surpresas.** Usuários relataram um travamento no início da apresentação em um MacBook Pro com Touch Bar, um vídeo que não começou e notas privadas exibidas em uma tela compartilhada. A documentação do DeckCraft descarta vídeos WMV e lista 64 efeitos de animação."
     },
     "rev:deckcraft:v.bad[2]": {
-      "h": "852166af73e8",
-      "t": "**Ensaiem com a tela de apresentação conectada.** Há relatos de falhas, vídeos que não tocaram e anotações do apresentador exibidas na tela da audiência."
-    },
-    "rev:deckcraft:v.bad[3]": {
       "h": "252e6cb76583",
-      "t": "**Vocês precisam se lembrar de salvar.** O DeckCraft pode recuperar o trabalho depois de uma falha, mas não salva automaticamente enquanto vocês trabalham."
+      "t": "**Você precisa se lembrar de salvar.** O DeckCraft pode recuperar o trabalho depois de um travamento, mas não salva automaticamente enquanto você trabalha."
+    },
+    "rev:deckcraft:choice": {
+      "h": "bd88493990fb",
+      "t": "Uma alternativa gratuita e de código aberto ao PowerPoint"
+    },
+    "rev:deckcraft:reason": {
+      "h": "5f857641f884",
+      "t": "O DeckCraft para Mac coloca as abas e as notas do apresentador nos lugares que os usuários do PowerPoint esperam. **Confira suas fontes primeiro.** A versão web não consegue usar fontes instaladas no seu computador."
     },
     "rev:deckcraft:win.alt": {
       "h": "f24d973fbb98",
@@ -100,37 +64,61 @@
       "h": "4ffa4094d973",
       "t": "O slide de capa da NASA no DeckCraft."
     },
+    "rev:deckcraft:headline": {
+      "h": "7c9489c58624",
+      "t": "Como é usar o DeckCraft para quem conhece o PowerPoint?"
+    },
+    "rev:deckcraft:body": {
+      "h": "ad962d806f76",
+      "t": "**Você pode trabalhar na apresentação inteira ou em um slide de cada vez.** No DeckCraft para Mac, use o classificador de slides para organizar a argumentação e depois clique em um título no slide para reescrevê-lo."
+    },
+    "rev:deckcraft:result": {
+      "h": "4de137bf3d89",
+      "t": "Ao encurtar uma apresentação, você pode ocultar um slide sem apagá-lo. Mantenha a explicação mais longa nas notas abaixo do slide."
+    },
+    "rev:deckcraft:snag": {
+      "h": "39824da3da93",
+      "t": "Ensaie na versão que você vai usar para apresentar. Na versão web do DeckCraft, apenas 12 dos 19 arquivos ficaram corretos nos slides que verificamos. Os 19 mantiveram nossa edição quando os reabrimos no PowerPoint."
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "94952387edb4",
+      "t": "O DeckCraft para Mac tem layouts de slide, tabelas, gráficos e comentários. **Ensaie qualquer slide que apresente informações passo a passo.** A documentação do DeckCraft lista apenas parte dos efeitos de animação do PowerPoint."
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "d0e5f19804b5",
+      "t": "**Escolha o DeckCraft se você prepara suas próprias apresentações** e pode ensaiar no computador que vai usar. Para usar a fonte da sua empresa, use o app para desktop com a fonte instalada.\n\n**Continue usando o PowerPoint para vídeos, animações complexas ou gráficos que um colega precise atualizar.** Um ensaio pode mostrar se o vídeo funciona. Não mostra se a planilha por trás de um gráfico ainda está lá."
+    },
+    "rev:deckcraft:feedback": {
+      "h": "e6627c3c88ed",
+      "t": "A maioria dos relatos de usuários sobre o DeckCraft vem do rastreador de problemas, onde as pessoas avisam quando algo dá errado. As citações de problemas no GitHub exibidas aqui não entram na contagem de relatos de usuários."
+    },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "Nossas observações sobre a janela do apresentador, a impressão de folhetos, as opções de PDF e a substituição de fontes se referem ao aplicativo para Mac. Os avisos ao colar e os menus somente em inglês se referem ao DeckCraft 0.20."
+      "h": "1f178504ca86",
+      "t": "O PowerPoint é a referência do próprio formato, então não o testamos separadamente. Em Geral, ele recebe a pontuação máxima."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "O PowerPoint é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "89b8ea548bc2",
+      "t": "Em 23 de dezembro de 2026, testamos macros, a troca de fonte e a impressão de folhetos no PowerPoint para Mac 16.118. Em 24 de dezembro, adicionamos uma imagem e um gráfico. A comparação do Google com o PowerPoint confirma que várias pessoas podem editar uma apresentação juntas no SharePoint ou no OneDrive. Não testamos isso por conta própria."
     },
     "rev:deckcraft:method[2][0]": {
-      "h": "89b8ea548bc2",
-      "t": "Em 23 de dezembro de 2026, testamos macros, a alteração de uma fonte e a impressão de folhetos no PowerPoint para Mac 16.118. Em 24 de dezembro, adicionamos uma imagem e um gráfico nele. A comparação do Google com o PowerPoint confirma que as pessoas podem editar uma apresentação juntas no SharePoint ou no OneDrive. Não testamos isso por conta própria."
-    },
-    "rev:deckcraft:method[3][0]": {
       "h": "d122444353f7",
       "t": "O Homebrew lista uma nova versão do PowerPoint para Mac em cada um dos 12 meses que verificamos."
     },
-    "rev:deckcraft:method[4][0]": {
+    "rev:deckcraft:method[3][0]": {
       "h": "56024dd3216f",
-      "t": "A edição da web do DeckCraft passou pelas três etapas com 12 dos 19 arquivos do PowerPoint publicados: os 12 ficaram corretos no DeckCraft, todos os 19 abriram no PowerPoint com nossa edição preservada e 18 cópias ficaram corretas no PowerPoint."
+      "t": "A versão web do DeckCraft passou nas três etapas com 12 dos 19 arquivos do PowerPoint publicados: 12 ficaram corretos no DeckCraft, os 19 abriram no PowerPoint com nossa edição mantida e 18 cópias ficaram corretas no PowerPoint."
     },
-    "rev:deckcraft:method[5][0]": {
+    "rev:deckcraft:method[4][0]": {
       "h": "205a8c521444",
-      "t": "Dois modelos de IA avaliaram cada um imagens de cinco slides de cada apresentação, não todos os slides. Quando discordaram, um terceiro modelo decidiu. Duas das sete apresentações que falharam foram reprovadas apenas por causa de uma imagem, decidida por 2 a 1. Planejávamos testar 20 apresentações, mas poucas passaram nas verificações de direitos das imagens e dados privados. A edição da web substituiu algumas fontes instaladas, como Arial, e o botão Rescan Installed Fonts não carregou nada no nosso teste. Uma fonte diferente, por si só, não contou como falha, e não conseguimos determinar se as fontes causaram algum dos problemas."
+      "t": "Dois modelos de IA avaliaram, cada um, imagens de cinco slides em cada arquivo, e não todos os slides. Quando discordaram, um terceiro modelo decidiu. Dois dos sete arquivos com falhas foram reprovados apenas por causa de uma imagem, em cada caso decidida por 2 votos a 1. Planejávamos testar 20 arquivos, mas poucos passaram nas verificações de direitos de uso das imagens e de dados privados. A versão web substituiu algumas fontes instaladas, como Arial, e o botão Rescan Installed Fonts não carregou nada no nosso teste. A troca de fonte por si só não contou como falha, e não conseguimos determinar se as fontes causaram alguma das reprovações."
     },
     "rev:deckcraft:compat.heading": {
       "h": "6930125afdf6",
       "t": "O que devo verificar antes de devolver uma apresentação?"
-    },
-    "rev:deckcraft:compat.body": {
-      "h": "0179455dd769",
-      "t": "**Peça ao seu colega para alterar um número no gráfico.** Um gráfico ainda pode parecer correto mesmo depois de perder a planilha que permite atualizá-lo."
     },
     "rev:deckcraft:compat.evidence": {
       "h": "23ca45dc6421",
@@ -141,8 +129,8 @@
       "t": "O que você traz"
     },
     "rev:deckcraft:compat.table.takeaway": {
-      "h": "c89931274b3b",
-      "t": "Mantenha o original até que seu colega confirme que ainda consegue editar os dados do gráfico."
+      "h": "bdac0fb27183",
+      "t": "Antes de devolver a apresentação, confirme que a próxima pessoa ainda consegue editar os dados do gráfico. Mantenha o original até ela confirmar."
     },
     "rev:deckcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -157,32 +145,32 @@
       "t": "12 de 19 arquivos ficaram corretos"
     },
     "rev:deckcraft:compat.table.row[0].c[1]": {
-      "h": "4085844008bd",
-      "t": "Conferimos cinco slides de cada apresentação. Todas as 19 apresentações mantiveram nossa edição no PowerPoint, e 18 ficaram corretas por lá."
+      "h": "ca70d386fb6b",
+      "t": "Verificamos cinco slides de cada arquivo na versão web do DeckCraft. De volta ao PowerPoint, os 19 arquivos mantiveram nossa edição e 18 ficaram corretos."
     },
     "rev:deckcraft:compat.table.row[1].c[0]": {
       "h": "0b44a98dd0f8",
       "t": "Testes do próprio DeckCraft: os dados podem ser perdidos"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "92b2ec67fec7",
-      "t": "Editar o gráfico pode **remover a pasta de trabalho do Excel por trás dele**, e os dados deixam de ser editáveis."
+      "h": "08ce51fb919c",
+      "t": "Editar o gráfico pode remover a pasta de trabalho do Excel por trás dele, impedindo que os dados sejam editados."
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "t": "Abre com perdas"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "307af0b1dd60",
-      "t": "**Animações e links podem ser perdidos**. Converta os importantes no PowerPoint antes."
+      "h": "e5980c581da7",
+      "t": "Animações e links podem ser perdidos. Converta os itens importantes no PowerPoint antes."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",
       "t": "Posso confiar no DeckCraft para uma apresentação ao vivo?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "ea1975355531",
-      "t": "**Ensaie com a tela do público conectada.** O DeckCraft abre suas anotações em uma janela separada, mas um apresentador viu essa janela aparecer também na tela compartilhada.\n\nMova as anotações para sua própria tela e confira o que o público vê. Você pode planejar transições simples de forma parecida com o PowerPoint.\n\nO DeckCraft lista 64 efeitos de animação e não é compatível com vídeos WMV. Usuários relataram uma falha em um MacBook Pro com Touch Bar e um vídeo que não iniciava no Linux."
+      "h": "a6645d14e045",
+      "t": "**Para uma apresentação simples, sim. Se você depender de vídeo ou animação, ensaie no computador que será usado para apresentar.** Os controles de transição familiares facilitam planejar como um slide dá lugar ao próximo. A documentação do DeckCraft lista 64 efeitos de animação e descarta vídeos WMV. Usuários relataram um travamento em um MacBook Pro com Touch Bar e um vídeo que não iniciava no Linux. **Confira o que o público vai ver.** Um apresentador compartilhou as próprias notas por engano quando as duas janelas apareceram na mesma tela. Mova as notas para a sua tela antes de começar."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -241,8 +229,8 @@
       "t": "Meus slides do PowerPoint vão ficar iguais no DeckCraft?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Uma fonte diferente pode fazer um título passar para uma segunda linha.** O classificador de slides ajuda a encontrar títulos apertados, mas amplie a tela para conferir rótulos pequenos.\n\nO DeckCraft alerta que letras em árabe ou hebraico podem aparecer como quadrados. No Mac, o app separado para desktop usa as fontes instaladas, embora um usuário ainda tenha tido problemas com uma fonte árabe."
+      "h": "2429a4a3f3e0",
+      "t": "**A versão web pode alterar o layout, especialmente se sua apresentação usar fontes personalizadas.** Títulos apertados chamam a atenção no classificador de slides, mas rótulos menores precisam ser examinados de perto. A versão web instalada pelo botão Get não consegue usar as fontes do seu computador, e a documentação do DeckCraft avisa que pode exibir quadrados no lugar de letras em árabe ou hebraico. O DeckCraft para Mac usa fontes instaladas, embora um usuário tenha relatado problemas com uma fonte árabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -273,12 +261,12 @@
       "t": "Fontes da web e suporte a idiomas do DeckCraft"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "Posso reutilizar slides, imagens e texto no DeckCraft?"
+      "h": "025cf040af31",
+      "t": "É fácil reutilizar conteúdo de outras apresentações?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**Não é possível copiar slides ou formas entre duas janelas do DeckCraft.** Se uma imagem colada não aparecer, use o botão Picture. Pessoas relataram esse problema em vários sistemas.\n\nPara colar texto de outro app, experimente o atalho do teclado. Usuários dizem que o botão Paste e a opção Paste do menu de contexto podem apagar o texto selecionado sem inserir o texto substituto.\n\nSe isso acontecer, pressione Undo. Nós mesmos não testamos a colagem de outros apps."
+      "h": "038ca1b28438",
+      "t": "**Revisar um título é mais fácil do que montar uma nova apresentação com slides antigos.** Para usar texto de outro aplicativo, é mais seguro usar o atalho do teclado do que o botão Colar ou a opção Colar do menu de contexto. No DeckCraft 0.20, os dois podem apagar o texto selecionado sem inserir o que você copiou de outro aplicativo. Se isso acontecer, pressione Desfazer.\n\nNão é possível copiar slides e formas entre duas janelas do DeckCraft. Também continua aberto um relato de que imagens copiadas não aparecem em vários sistemas. Nesse caso, use o botão Imagem. Ainda não testamos colar conteúdo de outros aplicativos."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -321,8 +309,8 @@
       "t": "Posso usar o DeckCraft no meu idioma?"
     },
     "rev:deckcraft:qa[0][1]": {
-      "h": "2c8d79426837",
-      "t": "Vocês podem escrever slides em outros idiomas, mas a versão que verificamos tinha apenas menus em inglês. Desde então, o alemão foi adicionado ao código para uma versão futura."
+      "h": "5e3a077ecdc6",
+      "t": "Você pode criar slides em outros idiomas, mas na versão 0.20 os menus estão disponíveis apenas em inglês. O alemão foi adicionado desde então e deve chegar em uma versão futura."
     },
     "rev:deckcraft:qa[0][2]": {
       "h": "7fed4aa166b0",
@@ -401,20 +389,20 @@
       "t": "Use um layout de slide no DeckCraft para dar a slides consecutivos a mesma estrutura."
     },
     "rev:deckcraft:note:presenter-view": {
-      "h": "8b437225fd84",
-      "t": "O DeckCraft abre as anotações de vocês em uma janela separada. Movam-na para a tela de vocês antes de começar."
+      "h": "4088403b535c",
+      "t": "O DeckCraft para Mac abre suas anotações em uma janela separada. Mova-a para a sua própria tela antes de começar."
     },
     "rev:deckcraft:note:pdf-export": {
-      "h": "9145eac147fd",
-      "t": "Vocês podem incluir anotações do apresentador no PDF."
+      "h": "0d7d9a259835",
+      "t": "O DeckCraft para Mac permite incluir anotações do apresentador."
     },
     "rev:deckcraft:note:hidden-slides": {
       "h": "f8c82c14131e",
       "t": "Oculte um slide no DeckCraft para deixá-lo fora da apresentação sem excluí-lo."
     },
     "rev:deckcraft:note:print-handouts": {
-      "h": "a3126e4eb830",
-      "t": "Escolham um layout e concluam a impressão no visualizador que abrir."
+      "h": "9caa93e8349b",
+      "t": "No DeckCraft para Mac, escolha um layout e conclua a impressão no visualizador que abrir."
     },
     "rev:deckcraft:note:slide-comments": {
       "h": "48279729e64d",
@@ -425,12 +413,12 @@
       "t": "Alguns efeitos ficam diferentes no DeckCraft. Ensaie os que forem importantes."
     },
     "rev:deckcraft:note:font-replacement": {
-      "h": "27370831538c",
-      "t": "O DeckCraft altera uma fonte por vez. Confiram os rótulos pequenos após cada alteração."
+      "h": "253f2389037f",
+      "t": "O DeckCraft para Mac altera um tipo de letra por vez. Confira as legendas pequenas após cada alteração."
     },
     "orig:powerpoint:plans": {
-      "h": "5a9830b3be3d",
-      "t": "O Microsoft 365 Personal inclui o PowerPoint para desktop por $9.99 por mês ou $99.99 por ano. **O PowerPoint na web é gratuito.** Verificado em dezembro de 2026."
+      "h": "c9eac3d3ed07",
+      "t": "O Microsoft 365 Personal inclui o PowerPoint para desktop por $9.99 por mês ou $99.99 por ano. O PowerPoint na Web é gratuito. Verificado em dezembro de 2026."
     },
     "orig:powerpoint:guideLink": {
       "h": "e8e7e11f0674",
@@ -491,22 +479,6 @@
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "Não avaliado"
-    },
-    "rev:deckcraft:note:pictures-and-charts": {
-      "h": "0cacb717c7c9",
-      "t": "Os dois permitem adicionar imagens e gráficos. No PowerPoint para Mac, alterar os números atualizou o gráfico. O DeckCraft só oferece suporte parcial à edição dos dados subjacentes."
-    },
-    "rev:deckcraft:note:themes": {
-      "h": "9a98cd4c6b9c",
-      "t": "Os dois permitem definir cores, fontes e layouts para toda a apresentação usando um tema ou um slide mestre."
-    },
-    "rev:deckcraft:note:shapes": {
-      "h": "41fab018db41",
-      "t": "Nos dois, você pode digitar dentro de formas, alinhá-las e escolher qual fica na frente."
-    },
-    "rev:deckcraft:note:tables": {
-      "h": "20f5fdd98d9f",
-      "t": "Nos dois, você pode inserir uma tabela e editar as células diretamente no slide."
     }
   }
 }

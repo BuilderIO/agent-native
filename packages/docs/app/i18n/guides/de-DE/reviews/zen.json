@@ -29,8 +29,8 @@
       "t": "**Jedes Projekt kann einen eigenen Space haben.** Zen zeigt die Tabs am Rand an und bietet Ordner für angeheftete Seiten. So können Sie ein Arbeitsprojekt von Ihren Wochenendplänen getrennt halten, ohne ein weiteres Fenster zu öffnen."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Beim Import mit Zen bleiben angeheftete Tabs erhalten.** Wir haben den Code und die Versionshinweise gelesen, den Import aber nicht selbst ausprobiert. Speichern Sie daher auch Ihre nicht angehefteten Links über den abgemeldeten Bildschirm von Arc."
+      "h": "523f6968f279",
+      "t": "Laut den Versionshinweisen übernimmt der Zen-Import angeheftete Tabs. Speichern Sie für die übrigen Tabs die Linkliste auf dem abgemeldeten Bildschirm von Arc."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "cd639edcdc7d",
-      "t": "Zen bietet Arbeitsbereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Die von uns geprüfte Version konnte keine geschützten Videos abspielen. Laut Zen behebt Version 1.28b das Problem. Wir haben die Korrektur nicht getestet."
+      "h": "492619095e7d",
+      "t": "Zen bietet Spaces, Ordner, geteilte Ansichten und Link-Vorschauen. **Anstelle von Chrome-Erweiterungen benötigen Sie Firefox-Add-ons**, und laut Zen lassen sich geschützte Videos in der von uns geprüften Version für Mac und Windows nicht abspielen. Für nicht angepinnte Tabs und Passwörter ist beim Umstieg ein zusätzlicher Schritt nötig."
     },
     "rev:zen:takeaway": {
-      "h": "9a23bc683cdb",
-      "t": "**Probieren Sie Zen aus, wenn Sie die Seitenleiste von Arc zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie, welche Websites und Anmeldungen Sie dafür benötigen.\n\nWenn Sie geschützte Videos ansehen, prüfen Sie zuerst Ihre Dienste mit Version 1.28b oder neuer. Wir haben Version 1.27.1b geprüft und die Korrektur nicht getestet. Behalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung benötigen, für die es kein Firefox-Pendant gibt.\n\nWenn Sie denselben Browser auf dem Smartphone und Computer nutzen möchten, probieren Sie stattdessen Brave aus."
+      "h": "a60bfe6e17f6",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Sidebar zurückhaben möchten.** Beginnen Sie mit einem Projekt und prüfen Sie, ob die Websites und Anmeldungen, die Sie dafür brauchen, funktionieren.\n\nNutzen Sie einen zweiten Browser, wenn Sie auf dem Mac oder unter Windows geschützte Videos ansehen oder eine Chrome-Erweiterung ohne Firefox-Alternative benötigen.\n\nWenn Sie denselben Browser auf dem Smartphone und Computer nutzen möchten, probieren Sie stattdessen Brave aus."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -57,8 +57,8 @@
       "t": "Zen gruppiert Tabs in Spaces, ähnlich wie Arc. Laut Zen überspringt der Import nicht angeheftete Tabs. Geschützte Videos lassen sich in der von uns getesteten Mac- und Windows-Version nicht abspielen."
     },
     "rev:zen:v.intro": {
-      "h": "1f69c413e961",
-      "t": "**Kann Zen die Art zurückbringen, wie du in Arcs Spaces gearbeitet hast?** Die Release Notes und der Code beschreiben, wie sich Ordner und angeheftete Tabs übernehmen lassen. Wir konnten den Import nicht selbst ausprobieren.\n\nSpeichere deine nicht angehefteten Links separat und suche nach Firefox-Versionen deiner Chrome-Erweiterungen."
+      "h": "99da0a8e877d",
+      "t": "**Zen ist eine gute Wahl, wenn Sie Ihren Tag mit den Spaces von Arc organisiert haben.** In den Versionshinweisen und im Code wird beschrieben, wie Sie Ordner und angeheftete Tabs übernehmen können. Wir konnten den Import nicht selbst ausprobieren.\n\nSpeichern Sie Ihre nicht angehefteten Links separat und suchen Sie nach Firefox-Versionen Ihrer Chrome-Erweiterungen."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -69,16 +69,16 @@
       "t": "**Sie können einen Link in der Vorschau ansehen und Ihre Stelle behalten.** Glance öffnet ihn in einem Panel über dem, was Sie gerade lesen. In einem normalen Tab halten Sie Shift gedrückt und klicken.\n\nIn einem angehefteten Tab öffnen Links zu anderen Websites die Vorschau ohne Tastenkürzel."
     },
     "rev:zen:v.good[2]": {
-      "h": "ffad7e0ab2d4",
-      "t": "**Sie können Seiten in einem Fenster vergleichen.** In der geteilten Ansicht lassen sich bis zu vier Seiten anzeigen. Wenn Sie zwei Entwürfe nebeneinander lesen möchten, beginnen Sie mit zwei."
+      "h": "454696fa27ad",
+      "t": "**Sie können Seiten in einem Fenster vergleichen.** In der geteilten Ansicht von Zen passen bis zu vier Seiten. Wenn Sie zwei Entwürfe nebeneinander lesen möchten, beginnen Sie mit zwei."
     },
     "rev:zen:v.good[3]": {
       "h": "4f2f14f5dd87",
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "0a528aaf67d1",
-      "t": "**Prüfen Sie nach dem Update, ob Streaming funktioniert.** Die von uns geprüfte Version konnte Netflix, Disney+, Prime Video und den Webplayer von Spotify auf Mac oder Windows nicht abspielen. Laut Zen behebt Version 1.28b das Problem mit geschützten Videos. Wir haben die Korrektur nicht getestet."
+      "h": "8edfd7784a2f",
+      "t": "**Planen Sie für Streaming einen zweiten Browser ein.** Laut Zen funktionieren Netflix, Disney+, Prime Video und der Webplayer von Spotify in der von uns getesteten Mac- und Windows-Version nicht."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -153,8 +153,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Speichern Sie Ihre nicht angehefteten Links separat.** Der Import mit Zen umfasst angeheftete Tabs."
+      "h": "a394949b7dcb",
+      "t": "Der Zen-Import übernimmt angeheftete Tabs. Speichern Sie Ihre nicht angehefteten Links daher separat."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Dokumentiert, hier nicht ausprobiert"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "15ebbdf7650c",
-      "t": "Der Code und die Versionshinweise von Zen beschreiben diesen Import. **Wählen Sie „All profiles“, wenn Sie mehr als ein Profil verwendet haben.**\n\nWir konnten den Import nicht selbst ausprobieren."
+      "h": "232091208673",
+      "t": "In den Versionshinweisen und im Code von Zen wird dieser Import beschrieben. Wählen Sie „All profiles“, wenn Sie mehr als ein Profil verwendet haben.\n\nWir konnten den Import nicht selbst ausprobieren."
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -193,8 +193,8 @@
       "t": "Kann ich Arbeit und Privates getrennt halten?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
-      "h": "409cde3e4dd2",
-      "t": "**Laut Zen können Sie sich in einem Fenster zweimal auf derselben Website anmelden, mit einem separaten Container für jeden Arbeitsbereich.** Öffnen Sie dann Ihren geschäftlichen Posteingang in einem Arbeitsbereich und Ihren privaten Posteingang im anderen."
+      "h": "282ef3d0104f",
+      "t": "**Laut Zen können Sie sich in einem Fenster zweimal auf derselben Website anmelden.** Laut Zen kann jeder Space einen eigenen Container haben. So können Sie Ihren beruflichen Posteingang in einem Space und Ihren privaten Posteingang im anderen öffnen."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
       "h": "d868314d0e16",
@@ -225,8 +225,8 @@
       "t": "1.27b"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
-      "h": "bb9424a16944",
-      "t": "Sie können bis zu vier Seiten in einem Fenster anzeigen. Auf einem Laptop bleibt für jede Seite dann nur wenig Platz."
+      "h": "62a6dc6a8656",
+      "t": "Laut der Anleitung von Zen können Sie bis zu vier Seiten in einem Fenster anzeigen. Auf einem Laptop bleibt dann für jede Seite nur wenig Platz."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
       "h": "0ab9772f2aab",
@@ -257,20 +257,20 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "9977bcf29c75",
-      "t": "**Die von uns geprüfte Version konnte Netflix auf Mac oder Windows nicht abspielen.** Laut Zen behebt Version 1.28b das Problem mit geschützten Videos. Wir haben die Korrektur nicht getestet."
+      "h": "d86e815c6a65",
+      "t": "**Behalten Sie für Netflix auf Mac oder Windows einen zweiten Browser.** Laut der FAQ von Zen kann die von uns geprüfte Version geschützte Videos von Netflix oder Prime Video nicht abspielen. In den Versionshinweisen wird eine Lösung in der Vorschauversion beschrieben."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "ba213f0a83e2",
-      "t": "Prüfen Sie Ihre Streaming-Websites nach dem Update."
+      "h": "8886424618c6",
+      "t": "Wir haben es nicht ausprobiert."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Können Links im passenden Space geöffnet werden?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Arbeitslinks können zusammen mit Ihren Arbeitstabs geöffnet werden.** Zen beschreibt, wie sich eine ausgewählte Webadresse an einen ausgewählten Arbeitsbereich senden lässt, ähnlich wie mit Air Traffic Control in Arc."
+      "h": "5973355a69fa",
+      "t": "**In den Versionshinweisen von Zen wird beschrieben, wie Arbeitslinks bei Ihren Arbeitstabs bleiben.** Wenn Sie in Arc Air Traffic Control verwendet haben, funktioniert es ganz ähnlich."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -325,8 +325,8 @@
       "t": "Wie kann ich Tabs wiederherstellen, die ich in Arc nicht angeheftet habe?"
     },
     "rev:zen:qa[0][1]": {
-      "h": "4df55a0af800",
-      "t": "**Öffnen Sie Arc und exportieren Sie die Linkliste über den abgemeldeten Bildschirm.** Bewahren Sie die Liste auf, während Sie Ihre neuen Arbeitsbereiche prüfen.\n\nPasswörter sind darin nicht enthalten. Prüfen Sie daher auch, ob Sie sich bei den benötigten Websites anmelden können."
+      "h": "e33c6d59a792",
+      "t": "Öffnen Sie Arc und exportieren Sie auf dem abgemeldeten Bildschirm die Liste der Links. Behalten Sie die Liste, während Sie Ihre neuen Spaces überprüfen.\n\nPasswörter sind darin nicht enthalten. Prüfen Sie deshalb auch, ob Sie sich bei den benötigten Websites anmelden können."
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -337,8 +337,8 @@
       "t": "Wechseln Sie von Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Laut Zen werden Chrome-Lesezeichen und der Verlauf importiert.** Wenn Sie offene Tabs über Google synchronisieren, prüfen Sie vor dem Wechsel, wie Sie sie mit Ihrem Smartphone teilen können."
+      "h": "855969095668",
+      "t": "Laut Zen-Versionshinweisen werden Chrome-Lesezeichen und der Verlauf importiert. Wenn Sie offene Tabs über Google synchronisieren, prüfen Sie vor dem Wechsel, wie Sie sie mit Ihrem Smartphone teilen können."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -349,8 +349,8 @@
       "t": "Bekommt Zen die Firefox-Sicherheitsupdates?"
     },
     "rev:zen:qa[2][1]": {
-      "h": "1770c8648354",
-      "t": "**Ja, Zen erhält die Sicherheitsupdates von Firefox.** Halten Sie Zen auf dem neuesten Stand, um diese Updates zu erhalten."
+      "h": "a36c4fbb25da",
+      "t": "Ja. In den Zen-Versionshinweisen sind die von Firefox übernommenen Sicherheitskorrekturen aufgeführt. Halten Sie Zen auf dem neuesten Stand, um diese Korrekturen zu erhalten."
     },
     "rev:zen:qa[2][2]": {
       "h": "61f1cb5a313e",
@@ -361,8 +361,8 @@
       "t": "Kann ich meine Chrome-Erweiterungen verwenden?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "c2d450f4531e",
-      "t": "**Nein, Zen verwendet Firefox-Add-ons.** Prüfen Sie vor dem Wechsel Ihren Passwortmanager und alle Erweiterungen, die Sie für die Arbeit benötigen."
+      "h": "31e07df02e0c",
+      "t": "Nein. Zen verwendet Firefox-Add-ons. Prüfen Sie vor dem Wechsel Ihren Passwortmanager und alle Erweiterungen, die Sie für die Arbeit benötigen."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -373,8 +373,8 @@
       "t": "Wird synchronisiert?"
     },
     "rev:zen:qa[4][1]": {
-      "h": "3c58753204d5",
-      "t": "**Ja, über ein Mozilla-Konto.** Sie können Lesezeichen, Passwörter und den Verlauf mit Firefox auf Ihrem Smartphone teilen. Laut Zen lassen sich Arbeitsbereiche und Ordner auch zwischen Computern synchronisieren."
+      "h": "d89d4aa21b31",
+      "t": "Laut Zen-FAQ können Sie mit einem Mozilla-Konto Lesezeichen, Passwörter und Verlauf mit Firefox auf Ihrem Smartphone teilen. In den Zen-Versionshinweisen wird außerdem eine Option zum Synchronisieren von Bereichen und Ordnern zwischen Computern beschrieben."
     },
     "rev:zen:qa[4][2]": {
       "h": "f93ac185fd14",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "58dbb925b9b4",
-      "t": "Zen beschreibt den Import. Wir haben ihn nicht ausprobiert."
+      "h": "1f61529c8f11",
+      "t": "Zen dokumentiert den Import. Arc war hier nicht installiert, daher konnten wir den Import nicht ausprobieren."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -469,16 +469,16 @@
       "t": "Zen nennt diese Funktion Glance."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "07a998cef636",
-      "t": "Zen beschreibt, wie sich eine Website an einen ausgewählten Arbeitsbereich senden lässt, ähnlich wie mit Air Traffic Control in Arc."
+      "h": "b07c037ed836",
+      "t": "In den Zen-Versionshinweisen wird beschrieben, wie Sie eine Website an einen ausgewählten Bereich senden, ähnlich wie mit Arc’s Air Traffic Control."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen nennt diese Funktion ebenfalls Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "57e2160928bf",
-      "t": "Geschützte Videos ließen sich in der von uns geprüften Version nicht abspielen. Laut Zen behebt Version 1.28b das Problem. Wir haben die Korrektur nicht getestet. Für Arc ist dies nicht bestätigt."
+      "h": "1c5aa8e49e6d",
+      "t": "Laut Zen lassen sich geschützte Videos auf Mac oder Windows mit der von uns geprüften Version nicht abspielen. Für Arc ist das unbestätigt."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

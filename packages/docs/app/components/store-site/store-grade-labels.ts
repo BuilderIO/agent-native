@@ -54,11 +54,7 @@ export function gradeSampleLabel(
   english: boolean,
   t: Translator,
 ) {
-  const result = item.fileResult;
-  const specificSample =
-    result?.separate &&
-    (!result.openingOnly || result.format || result.sampleLabel);
-  return english || specificSample
+  return english || item.fileResult?.separate
     ? gradeSample(item)
     : item.count
       ? t(
