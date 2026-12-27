@@ -979,8 +979,33 @@ it("uses the long-note test on Apple Notes and the Memos review", () => {
   expect(reviewReport(memo).score.performance).toBeCloseTo(67.332, 3);
 });
 
+// oracle-change: Only the two alternatives could hold 3,000 open tasks in one project.
+it("keeps the same two task apps in the comparison and both reviews", () => {
+  const guide = alternatives.find((page) => page.slug === "todoist");
+  assert(guide);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  for (const [id, score] of [
+    ["super-productivity", 100],
+    ["vikunja", 70.102],
+  ] as const) {
+    const review = reviews.find((item) => item.id === id);
+    assert(review);
+    expect(rows.find((row) => row.id === id)?.performance).toBeCloseTo(
+      score,
+      3,
+    );
+    const report = reviewReport(review);
+    expect(report.score.performance).toBeCloseTo(score, 3);
+    expect(report.trials[0]?.runs.map((run) => run.app)).toEqual([
+      "Super Productivity",
+      "Vikunja",
+    ]);
+  }
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
-it.each(["amplitude", "onenote", "powerpoint", "todoist"])(
+it.each(["amplitude", "onenote", "powerpoint"])(
   "publishes no timing or speed grade for %s",
   (slug) => {
     const data = storeFieldwork("en-US", slug);

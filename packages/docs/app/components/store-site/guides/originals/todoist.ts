@@ -1,8 +1,10 @@
+import { todoistPerformance } from "../todoist-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoist: OriginalGuide = {
   slug: "todoist",
+  performance: todoistPerformance,
   name: "Todoist",
   icon: "/store-preview/brands/todoist.png",
   plans:

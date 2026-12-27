@@ -4220,6 +4220,8 @@ const zhCN = {
       "darktable 的评分是 C，Lightroom Classic、RawTherapee 和 LightCraft 的评分都是 D。调亮照片时 darktable 最快，导出照片时 Lightroom Classic 最快。显示新文件夹时 Lightroom Classic 用时最长，调亮照片时 RawTherapee 用时最长，而导出照片时 LightCraft 用时远远最长。",
     designAppsTimed:
       "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是一台 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
+    taskAppsTimed:
+      "我们在同一台 Mac 上用 Chrome 测试了 Super Productivity 和 Vikunja 处理 3,000 项任务的速度。Todoist 的每个项目最多只能有 300 项未完成的任务。",
     whiteboardAppsTimed:
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:

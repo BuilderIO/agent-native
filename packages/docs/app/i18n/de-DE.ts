@@ -4525,6 +4525,8 @@ const deDE = {
       "darktable hat ein C erhalten, Lightroom Classic, RawTherapee und LightCraft ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte am längsten, um einen neuen Ordner anzuzeigen, RawTherapee am längsten zum Aufhellen der Fotos und LightCraft mit großem Abstand am längsten zum Exportieren.",
     designAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
+    taskAppsTimed:
+      "Wir haben Super Productivity und Vikunja in Chrome auf demselben Mac mit 3.000 Aufgaben getestet. Todoist erlaubt pro Projekt höchstens 300 offene Aufgaben.",
     whiteboardAppsTimed:
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:
