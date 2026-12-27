@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "石牆在圓柱上和旁邊圖表旁的平面預覽中，Stones across 設為 11、Surface grain 設為 0.55、Gap width 設為 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft 中的 Atomic 範例節點圖與 Rounded cube 的 3D 預覽。將 Base Color 設為銅色並把 Metalness 調至 1 後，白色立方體會變成帶有圓點浮雕的光澤金屬銅，3D 檢視傾斜以呈現邊角高光，接著設定恢復為白色表面。"
     }
   }
 }

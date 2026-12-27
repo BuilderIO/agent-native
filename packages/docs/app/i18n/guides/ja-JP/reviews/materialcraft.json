@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Stones across が 11、Surface grain が 0.55、Gap width が 2.50 に設定された、グラフの隣にある平坦なプレビューと円柱上の石壁"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft の Atomic サンプルグラフと Rounded cube の 3D プレビュー。Base Color を銅色に設定し Metalness を 1 に上げると、白い立方体がドット状の凹凸を持つ光沢のある金属銅に変わり、角に沿ったハイライトを捉えるように 3D ビューが傾いた後、設定が元の白い仕上げに戻ります。"
     }
   }
 }

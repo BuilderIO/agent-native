@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "बेलन पर पत्थर की दीवार और ग्राफ़ के बगल में समतल पूर्वावलोकन में, Stones across 11 पर, Surface grain 0.55 पर और Gap width 2.50 पर सेट"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft में Atomic सैंपल ग्राफ़ और Rounded cube का 3D प्रीव्यू। Base Color को कॉपर पर सेट करने और Metalness को 1 तक बढ़ाने से सफ़ेद क्यूब बिंदुदार उभार वाले चमकदार मेटैलिक कॉपर में बदल जाता है, किनारों पर चमक दिखाने के लिए 3D व्यू झुकता है, और फिर सेटिंग्स सफ़ेद फ़िनिश पर लौट आती हैं।"
     }
   }
 }

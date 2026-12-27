@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Pared de piedra en un cilindro y en una vista previa plana junto al grafo, con Stones across en 11, Surface grain en 0.55 y Gap width en 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "El grafo de muestra Atomic y la vista previa 3D de Rounded cube en MaterialCraft. Al ajustar Base Color a cobre y subir Metalness a 1, el cubo blanco se convierte en cobre metálico brillante con relieve punteado, la vista 3D se inclina para captar los reflejos en las esquinas y luego los ajustes vuelven al acabado blanco."
     }
   }
 }

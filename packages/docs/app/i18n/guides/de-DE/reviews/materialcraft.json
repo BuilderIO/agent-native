@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Steinmauer auf einem Zylinder und in einer flachen Vorschau neben dem Graphen, mit Stones across auf 11, Surface grain auf 0.55 und Gap width auf 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "Der Beispielgraph Atomic und die 3D-Vorschau des Rounded cube in MaterialCraft. Das Einstellen von Base Color auf Kupfer und das Anheben von Metalness auf 1 verwandelt den weißen Würfel in glänzendes metallisches Kupfer mit gepunktetem Relief, die 3D-Ansicht neigt sich, um Glanzlichter an den Kanten einzufangen, und danach kehren die Einstellungen zur weißen Oberfläche zurück."
     }
   }
 }

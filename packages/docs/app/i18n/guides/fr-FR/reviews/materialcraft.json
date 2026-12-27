@@ -431,6 +431,10 @@
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Un mur de pierre sur un cylindre et dans un aperçu plat à côté du graphe, avec Stones across réglé sur 11, Surface grain sur 0.55 et Gap width sur 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "Le graphe d’exemple Atomic et l’aperçu 3D du Rounded cube dans MaterialCraft. Régler Base Color sur cuivre et monter Metalness à 1 transforme le cube blanc en cuivre métallique brillant avec un relief pointillé, la vue 3D s’incline pour capter les reflets le long des coins, puis les réglages reviennent à la finition blanche."
     }
   }
 }
