@@ -153,8 +153,8 @@
       "t": "使用時的預期情況"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "將音軌匯出成音訊檔案"
+      "h": "1229dbd0e5c8",
+      "t": "未列出工作階段匯入"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",

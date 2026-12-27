@@ -177,8 +177,8 @@
       "t": "預期情況"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "尚未測試轉移"
+      "h": "1229dbd0e5c8",
+      "t": "未列出工作階段匯入"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",

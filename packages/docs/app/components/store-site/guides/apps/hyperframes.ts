@@ -45,7 +45,12 @@ export const hyperframes: AppGuide = {
         {
           app: "Bodymovin-exported animation",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Supports Lottie, per HeyGen",
+              source:
+                "https://github.com/heygen-com/hyperframes/blob/main/docs/concepts/frame-adapters.mdx",
+            },
             "A Bodymovin export is a separate file. We haven’t tested that route.",
           ],
         },

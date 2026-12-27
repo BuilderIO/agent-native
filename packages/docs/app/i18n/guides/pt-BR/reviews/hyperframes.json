@@ -133,8 +133,8 @@
       "t": "HyperFrames aceita vídeos, imagens, áudio e fontes. Renderize no After Effects o que você quer manter e coloque o resultado no HyperFrames como material de vídeo, ou recrie a animação como uma página."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "1ad5a99adb92",
+      "t": "Compatível com Lottie, segundo a HeyGen"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

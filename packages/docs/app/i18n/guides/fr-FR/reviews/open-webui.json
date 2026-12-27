@@ -161,8 +161,8 @@
       "t": "Les comptes ChatGPT Business et Enterprise **ne peuvent pas exporter leurs propres conversations**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Aucune importation documentée"
+      "h": "127a99958175",
+      "t": "Aucun import dans ChatGPT indiqué"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",

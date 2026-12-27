@@ -335,7 +335,11 @@ export const openWebui: AppGuide = {
         {
           app: "Moving chats back to ChatGPT",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No ChatGPT import listed",
+              source: "https://help.openai.com/en/articles/7260999",
+            },
             "Open WebUI exports every message to a file, but ChatGPT has no documented way to import it.",
           ],
         },

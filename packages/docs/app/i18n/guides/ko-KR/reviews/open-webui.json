@@ -161,8 +161,8 @@
       "t": "ChatGPT Business 및 Enterprise 계정은 **자신의 채팅을 내보낼 수 없습니다**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "가져오기 방법 안내 없음"
+      "h": "127a99958175",
+      "t": "ChatGPT로 가져오기 안내 없음"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",

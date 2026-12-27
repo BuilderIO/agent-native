@@ -161,8 +161,8 @@
       "t": "لا يمكن لحسابات ChatGPT Business وEnterprise **تصدير محادثاتها**."
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "لا توجد طريقة استيراد موثّقة"
+      "h": "127a99958175",
+      "t": "لا يُذكر استيراد إلى ChatGPT"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",

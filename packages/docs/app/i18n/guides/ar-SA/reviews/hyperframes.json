@@ -133,8 +133,8 @@
       "t": "يقبل HyperFrames الفيديو والصور والصوت والخطوط. صدّر ما تريد الاحتفاظ به من After Effects وأدرجه في HyperFrames كمادة فيديو، أو أعد إنشاء الحركة كصفحة."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
+      "h": "1ad5a99adb92",
+      "t": "يدعم Lottie، بحسب HeyGen"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

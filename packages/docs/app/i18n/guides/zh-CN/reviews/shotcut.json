@@ -205,8 +205,8 @@
       "t": "我们每种都试了一个，没有一个能以编辑形式打开。EDL 和 OpenTimelineIO 导入尚在计划中，所以目前**只有素材和成品视频能迁移**。"
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "开发者公布的限制"
+      "h": "afc2e6af09e6",
+      "t": "单条视频轨道的剪辑点"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",

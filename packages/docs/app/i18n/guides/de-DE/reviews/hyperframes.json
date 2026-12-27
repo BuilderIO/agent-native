@@ -133,8 +133,8 @@
       "t": "HyperFrames unterstützt Video, Bilder, Audio und Schriftarten. Rendern Sie in After Effects, was Sie behalten möchten, und fügen Sie es in HyperFrames als Filmmaterial ein, oder erstellen Sie die Animation als Webseite neu."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "1ad5a99adb92",
+      "t": "Unterstützt Lottie, laut HeyGen"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",

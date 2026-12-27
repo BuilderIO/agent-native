@@ -205,8 +205,8 @@
       "t": "각 형식별로 하나씩 시도했을 때 저희 파일 중 편집으로 열린 것은 없었습니다. EDL과 OpenTimelineIO 가져오기는 예정되어 있으므로, 현재로서는 **푸티지와 완성된 동영상만 넘어갑니다**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "제작사가 안내한 제한 사항"
+      "h": "afc2e6af09e6",
+      "t": "비디오 트랙 하나의 컷"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
