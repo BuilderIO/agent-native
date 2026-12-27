@@ -35,7 +35,7 @@ const jobs = (
   { task: "Export 1 minute of 1080p video", ms: save, rounds },
 ];
 
-export const premiereProTrial: Trial = {
+export const premiereProTrial = {
   fullGroup: true,
   ownSession: ["Premiere Pro"],
   gradeNotes: {
@@ -111,4 +111,4 @@ export const premiereProTrial: Trial = {
     },
   ],
   images: [],
-};
+} satisfies Trial;
