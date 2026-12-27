@@ -27,7 +27,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Helio is a free app for writing melodies and chords, with every part on one grid. It does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**",
+      "Name a scale in Helio and its notes light up across one big grid, so you can work out a melody and hear where it’s going. The app is free and does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
@@ -42,8 +42,8 @@ export const helio: AppGuide = {
   headline: "How different is Helio from Ableton Live?",
   body: "**Expect a different way of working.** Every part shares one large note grid, each in its own color, so you can see how a melody moves against the bass.\n\nUse another app to record audio, mix tracks or launch clips on stage.",
   result:
-    "**You can write the tune here and finish it in another app.** When we exported a short melody as MIDI, the pitches and timing were just as we’d written them.\n\nThe notes came out very slightly softer, too little to matter for most songs. We haven’t opened the file in another app.",
-  snag: "The same note can have different names in two editors. Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
+    "**You can write the tune here and finish it in another app.** A short melody we exported as MIDI kept its pitches and timing, though the notes came out very slightly softer.\n\nWe haven’t opened the file in another app.",
+  snag: "**The same note can have different names in two editors.** Helio calls MIDI note 72 C5, so compare MIDI numbers before you transpose anything.",
   comparison: "Features",
   tradeoff:
     "**Helio can repeat a passage while you work on it.** Live lets you launch different groups of clips as you play.\n\nIf you’re trying a new ending at your desk, Helio’s version history lets you keep the old one too.",
@@ -66,7 +66,7 @@ export const helio: AppGuide = {
         {
           app: "Ableton Live Set (.als)",
           cells: [
-            { status: "missing", text: "No .als loader in its code" },
+            { status: "missing", text: "Not supported" },
             "Helio opens its own projects and MIDI files. **Keep the Live Set** for your recordings, instruments and effects.",
           ],
         },
@@ -74,7 +74,7 @@ export const helio: AppGuide = {
           app: "Edited melody out as MIDI",
           cells: [
             { status: "partial", text: "Pitches carry; velocity shifts" },
-            "In a short melody on a Mac, pitches and timing survived the export. Each note’s velocity went from 96 to 95.",
+            "In a short melody, pitches and timing survived the export. Each note came out very slightly softer.",
           ],
         },
       ],
@@ -143,7 +143,7 @@ export const helio: AppGuide = {
       kind: "images",
       id: "saving",
       heading: "Can you go back to an earlier version?",
-      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. We changed a melody, quit Helio on a Mac, and the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too.",
+      body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. When we changed a melody and quit Helio, the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too.",
       images: [
         {
           label: "Helio, before we closed it",
@@ -179,31 +179,31 @@ export const helio: AppGuide = {
   questions: [
     [
       "Is Helio really free?",
-      "Yes. Helio is free and open source.\n\nAbleton Live Intro normally costs $99 and allows up to 16 tracks.",
+      "**Yes.** Helio is free and open source.\n\nAbleton Live Intro normally costs $99 and allows up to 16 tracks.",
       "Ableton’s prices",
       "https://www.ableton.com/en/shop/live/",
     ],
     [
       "Can Helio use my VST plug-ins?",
-      "On a computer, yes. Try the instruments you rely on before moving a whole piece.\n\nOne musician reported that the VST version of Vital crashed Helio.",
+      "**On a computer, yes.** Try the instruments you rely on before moving a whole piece.\n\nOne musician reported that the VST version of Vital crashed Helio.",
       "Plug-in reports for Helio",
       "https://github.com/helio-fm/helio-sequencer/issues/352",
     ],
     [
       "Can Helio export a finished song?",
-      "Yes, as WAV, FLAC or OGG, and as MIDI if you’ll finish it elsewhere. We haven’t exported sound from Helio ourselves, so listen to the whole file before you share it.",
+      "**Yes, as WAV, FLAC or OGG**, and as MIDI if you’ll finish it elsewhere. We haven’t exported sound from Helio ourselves, so listen to the whole file before you share it.",
       "Helio’s export menu, in its code",
       "https://github.com/helio-fm/helio-sequencer/blob/3.18/Source/UI/Menus/ProjectMenu.cpp#L272-L282",
     ],
     [
       "Can I write music on my phone with Helio?",
-      "Yes. Helio has versions for iPhone, iPad and Android.\n\nYou’ll need to move the file yourself when you switch devices.",
+      "**Yes.** Helio has versions for iPhone, iPad and Android.\n\nYou’ll need to move the file yourself when you switch devices.",
       "Helio’s downloads",
       "https://helio.fm",
     ],
     [
       "Does Helio work with a MIDI keyboard?",
-      "Yes. Helio’s guide says to choose your keyboard in the audio settings and press F12 to record.\n\nThis records the notes you play. To capture the sound of the keyboard itself, use an audio recorder.",
+      "**Yes.** Choose your keyboard in the audio settings and press F12 to record. We haven’t tried it.\n\nThis records the notes you play. To capture the sound of the keyboard itself, use an audio recorder.",
       "Helio’s guide",
       "https://docs.helio.fm",
     ],
