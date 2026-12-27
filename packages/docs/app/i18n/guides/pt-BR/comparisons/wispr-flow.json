@@ -568,6 +568,22 @@
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",
       "t": "**As legendas exportadas podem cobrir apenas parte do áudio.** Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os três primeiros segundos."
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "Três gravações, três rodadas cada · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "Tempo entre parar o ditado e ver o texto"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "fc48a34a1427",
+      "t": "O Handy mostrou o texto final em menos de 0.4 segundos depois que paramos de gravar. Essas notas medem só a velocidade. Nos três testes de jardim, o OpenWhispr escreveu “overlooking theoking the water” em vez de “overlooking the water”. Não conseguimos entrar no Wispr Flow, então ele não tem tempo nem nota aqui."
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "211ef8dfb718",
+      "t": "Reproduzimos as mesmas três gravações sintéticas em inglês por um microfone virtual em um único Mac a 48 kHz. O Handy 0.10.3 e o Hex 3.9.1 usaram Parakeet Unified English. O OpenWhispr 1.12.8 usou Ribbon 1 com a limpeza desligada. Começamos a contagem quando soltamos a tecla de parar e paramos no primeiro quadro da tela que mostrava o texto final em um campo de texto vazio. Também verificamos o quadro anterior. Cada app foi o primeiro uma vez. Usamos o tempo do meio entre os três tempos por gravação. As gravações duraram 2.822, 64.364 e 66.365 segundos. O tempo de gravação não é incluído."
     }
   }
 }

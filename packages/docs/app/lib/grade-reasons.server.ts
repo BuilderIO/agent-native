@@ -691,13 +691,7 @@ export const gradeReasons: Partial<
     Thunderbird: {},
   },
   "alternatives/photoshop": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "alternatives/pitch": {
@@ -734,13 +728,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
     "Open Slide": {},
   },
   "alternatives/premiere-pro": {},
@@ -1125,13 +1113,7 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/compositor": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
     Compositor: {},
   },
   "reviews/concat": {
@@ -1173,13 +1155,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    "Microsoft PowerPoint": {
-      Performance: {
-        sentence:
-          "We haven’t graded PowerPoint for speed. In a trial run, two of the three jobs were too quick to time reliably.",
-        status: "Not graded",
-      },
-    },
+    "Microsoft PowerPoint": {},
   },
   "reviews/designcraft": {
     DesignCraft: {
@@ -1532,13 +1508,7 @@ export const gradeReasons: Partial<
     PdfCraft: {},
   },
   "reviews/photocraft": {
-    "Adobe Photoshop": {
-      Performance: {
-        sentence:
-          "We don’t have usable Photoshop times yet for opening a large PSD, exporting a PNG and saving a layered PSD. Its Save windows didn’t tell our timer where the file would go, so we changed the timer and are still testing it.",
-        status: "Not tested",
-      },
-    },
+    "Adobe Photoshop": {},
   },
   "reviews/posthog": {
     Amplitude: {

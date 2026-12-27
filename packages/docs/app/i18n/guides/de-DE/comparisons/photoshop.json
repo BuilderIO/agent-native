@@ -457,20 +457,20 @@
       "t": "zum Zeichnen und digitalen Malen"
     },
     "orig:photoshop:perf.summary": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte auch ein PSD mit Ebenen schneller, um weniger als eine halbe Sekunde pro Aufgabe."
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten** in einem Mac-Test gegen GIMP und PhotoCraft. In einem separaten Test mit einer größeren Datei exportierte Compositor ein PNG in etwa der Hälfte der Zeit, die PhotoCraft brauchte."
     },
     "orig:photoshop:perf.scope": {
-      "h": "548f7bbb1897",
-      "t": "Medianzeiten für drei Aufgaben mit einer 604 MB großen PSD-Datei mit drei Ebenen, jeweils drei Durchläufe · 26. Dezember 2026"
+      "h": "1f70bee3c045",
+      "t": "Zwei Mac-Tests und ein Linux-Test, mit je drei Aufgaben · 26. und 27. Dezember 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "6d8f76062226",
-      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt der mittlere Wert. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des Öffnen-Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir für diesen Vergleich noch nicht fertig gemessen."
+      "h": "379077ebf2a4",
+      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt die mittlere Zeit. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des geöffneten Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir in einem separaten Test mit GIMP und PhotoCraft gemessen, der unten gezeigt wird."
     },
     "orig:photoshop:perf.limits": {
-      "h": "98038099b289",
-      "t": "Wir haben eine Datei mit drei Ebenen auf einem Mac getestet. Gemessen haben wir die Webversion von PhotoCraft und die Mac-App von Compositor. Photoshop war nicht Teil dieses Tests."
+      "h": "3c5549e0e04b",
+      "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir haben Photoshop nicht gegen Compositor gemessen. Die Dateien enthielten nur einfache Bildebenen."
     },
     "orig:photoshop:perf.evidence": {
       "h": "807d499e54d6",
@@ -636,21 +636,13 @@
       "h": "5ff11ab00565",
       "t": "CC0 1.0"
     },
-    "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "f071ee1fb335",
-      "t": "Wir haben noch keine verwertbaren Photoshop-Zeiten für das Öffnen einer großen PSD, den Export einer PNG und das Speichern einer PSD mit Ebenen. Die Speichern-Dialoge haben unserem Timer nicht mitgeteilt, wo die Datei gespeichert wird, daher haben wir den Timer angepasst und testen ihn noch."
-    },
-    "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "cmp:photoshop:trial.summary": {
       "h": "562314cf48bf",
       "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte auch ein PSD mit Ebenen schneller, um weniger als eine halbe Sekunde pro Aufgabe."
     },
     "cmp:photoshop:trial.method": {
-      "h": "6d8f76062226",
-      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt der mittlere Wert. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des Öffnen-Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir für diesen Vergleich noch nicht fertig gemessen."
+      "h": "379077ebf2a4",
+      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (Build 91) als Mac-App und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, 1920 × 1080 Display) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die für einige Funktionsprüfungen auf dieser Seite verwendet wurde, haben wir nicht gemessen. Nach dem Üben lief jede App drei gezählte Durchgänge mit einer synthetischen unkomprimierten 8192 × 6144 RGB-PSD (604 MB) mit drei deckenden 8-Bit-Rasterebenen, und für jede Aufgabe zählt die mittlere Zeit. Wir setzten das Ordnerfenster vor jedem PhotoCraft-Durchgang in denselben Ausgangszustand zurück. Das Öffnen lief von der Bestätigung der Datei in der Auswahl bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um zu bestätigen, dass der Editor reagiert, einschließlich der Speicherbestätigungsabfrage von PhotoCraft. PhotoCraft erreichte 74,66, knapp unter der B-Schwelle von 75. In Compositor verblasste noch eine schwache Spur des geöffneten Dialogs, als unser Timer das Bild als bereit zählte. Seine Öffnungszeit kann bis zu etwa 53 ms zu kurz sein, und die Note von PhotoCraft könnte dann ein B sein. PNG-Export und das Speichern der mehrschichtigen PSD liefen vom Befehl bis zur letzten Dateiänderung, ohne Pfadeingabe und die fünfsekündige Stabilitätsprüfung. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten öffneten, und jeden Pixel im PNG, der PSD-Vorschau und allen drei Ebenen verifiziert. Das waren einfache Bildebenen, daher sagt der Test nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir in einem separaten Test mit GIMP und PhotoCraft gemessen, der unten gezeigt wird."
     },
     "cmp:photoshop:trial.metric": {
       "h": "684529e354f6",
@@ -747,6 +739,26 @@
     "alt:photoshop:app:gimp.slides[1].alt": {
       "h": "af63a172b226",
       "t": "GIMP mit geöffnetem Dialog für Farbton-Sättigung in geteilter Vorschau über dem Saturn-Poster, links eine violette Farbtonverschiebung gegenüber den Originalfarben rechts, mit ausgewählter Saturn-Ebene im Ebenenbereich"
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "52aee6d3cce0",
+      "t": "Drei bis fünf Durchläufe auf einem Mac · 27. Dezember 2026"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "d2a037382066",
+      "t": "Photoshop, GIMP und PhotoCraft auf einem Mac"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "d1b3791f5321",
+      "t": "**Photoshop war bei allen drei Aufgaben am schnellsten.** Es schrieb das PNG in 0,6 Sekunden, gegenüber 1,4 in GIMP und 2,0 in PhotoCraft. GIMP und PhotoCraft öffneten die Datei in etwa derselben Zeit. PhotoCraft verkleinerte das Bild schneller als GIMP."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "98f7df8949f2",
+      "t": "Am 27. Dezember 2026 haben wir Photoshop 2027 (28.1.0), GIMP 3.2.8 und PhotoCraft 0.24.6 für das Web in Google Chrome 159.0.8154.113 auf einem M4 Mac mini mit 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Alle drei verwendeten dieselbe 7.680 × 5.760 PSD mit zwei Ebenen. Nach dem Üben liefen drei Durchgänge aller Aufgaben, danach zwei weitere für PNG-Export und Verkleinern, weil einige dieser Zeiten um mehr als 15 % schwankten. Wir wechselten die Reihenfolge jedes Mal, und für jede Aufgabe zählt die mittlere Zeit. Das Öffnen haben wir von der Übergabe der Datei bis zum Erscheinen des Bildes gemessen. Bei PhotoCraft gehört seine Speicherwarnung dazu. Ein Skript bestätigte die Warnung, und etwa 0,43 Sekunden jeder Öffnung entfielen darauf, dass unser Timer darauf wartete. Die PNG-Uhr stoppte bei der letzten Änderung an der Datei. Wir hatten geplant, das PNG von Photoshop bis zur Rückmeldung seines Skripts zu messen (Median 1,15 Sekunden). Nachdem wir die Ergebnisse gesehen hatten, wechselten wir zur fertigen Datei (0,59 Sekunden), weil wir GIMP und PhotoCraft so gemessen hatten. Seine Öffnungs- und Verkleinerungszeiten enden, wenn das Skript nach Aufforderung an Photoshop zur Neuzeichnung zurückmeldete, und wir haben auf dem Bildschirm nicht geprüft, ob das Bild bis dahin erschienen war. GIMP und PhotoCraft enden, wenn sich das Bild nicht mehr veränderte. Ein leeres Photoshop-Skript dauerte etwa 0,08 Sekunden, und diese Zeit ließen wir in seinen Zeiten. GIMPs Verkleinerungen reichten von 3,14 bis 3,65 Sekunden, mit einem Median von 3,20, und wir wissen nicht, warum sie so stark schwankten. Mit der ursprünglichen PNG-Zeitmessung erreichte Photoshop 100, GIMP 67,18 und PhotoCraft 66,76. Alle drei Buchstabnoten blieben gleich. Jedes PNG stimmte Pixel für Pixel mit dem Original überein, und jedes verkleinerte Bild behielt beide Ebenen bei 3.840 × 2.880."
+    },
+    "cmp:photoshop:add[1].gn[Photoshop]": {
+      "h": "fc15f681802e",
+      "t": "Ein Skript führte die Aufgaben von Photoshop aus, sodass seine Zeiten Menüs und Dialoge auslassen. Wir steuerten GIMP und PhotoCraft über Tastatur und Maus."
     }
   }
 }

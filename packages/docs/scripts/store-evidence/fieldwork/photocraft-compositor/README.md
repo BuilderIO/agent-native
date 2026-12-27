@@ -1,6 +1,6 @@
 # Compositor and PhotoCraft for the web on a Mac
 
-On December 26, 2026 we opened a 604 MB Photoshop document and exported a full-size PNG and a layered PSD in each editor. These measurements compare Compositor 1.9.5 (build 91) as a Mac app with PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113. Both editors get their guide speed grades from this test: Compositor A (100.00) and PhotoCraft C (74.66, just under a B at 75). We haven’t timed Compositor 2.1.1, the version used for some feature checks on the page. We haven’t finished timing Photoshop for this comparison yet.
+On December 26, 2026 we opened a 604 MB Photoshop document and exported a full-size PNG and a layered PSD in each editor. These measurements compare Compositor 1.9.5 (build 91) as a Mac app with PhotoCraft 0.24.6 for the web in Google Chrome 159.0.8154.113. Both editors get their guide speed grades from this test: Compositor A (100.00) and PhotoCraft C (74.66, just under a B at 75). We haven’t timed Compositor 2.1.1, the version used for some feature checks on the page. We timed Photoshop in [a separate test with GIMP and PhotoCraft](../photoshop-gimp-photocraft/README.md).
 
 ## What we checked
 

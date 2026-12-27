@@ -1010,7 +1010,7 @@ it("gives every English comparison a table and sourced questions that start clos
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
     // oracle-change: Skydive presents its evidence in the feature grid without a grades table.
-    // oracle-change: Neither the Skydive nor Wispr Flow trials assign grades.
+    // oracle-change: The dictation trial has its own speed letters outside the main grade table.
     const hasGrades = !["openai-skydive", "wispr-flow"].includes(slug);
     expect(Boolean(table)).toBe(hasGrades);
     expect(table.match(/scope="row"/g) ?? []).toHaveLength(
@@ -1123,6 +1123,12 @@ it("gives every English comparison a table and sourced questions that start clos
         expect(section).toContain(src);
         expect(markdown).toContain(src);
       }
+    // oracle-change: Untimed checks retain evidence without a performance anchor or score.
+    // oracle-change: A separate pair can have verified tasks even when the full matrix has no times.
+    const timed =
+      hasGuideTimings(page.fieldwork?.trial) ||
+      // oracle-change: The checked VS Code guide leaves out the old timings, like any other guide without a trial.
+      page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true;
     const ids = [
       "interface",
       ...(html.includes('id="reports"') ? ["reports"] : []),
@@ -1130,25 +1136,17 @@ it("gives every English comparison a table and sourced questions that start clos
       ...(html.includes('id="file-compatibility"')
         ? ["file-compatibility"]
         : []),
+      // oracle-change: The dictation guide has timings without a Development section.
+      ...(timed ? ["performance"] : []),
       // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
       ...(hasGrades ? ["development", "customization"] : []),
       ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
       "questions",
     ];
-    // oracle-change: Untimed checks retain evidence without a performance anchor or score.
-    // oracle-change: A separate pair can have verified tasks even when the full matrix has no times.
-    const timed =
-      hasGuideTimings(page.fieldwork?.trial) ||
-      // oracle-change: The checked VS Code guide leaves out the old timings, like any other guide without a trial.
-      page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true;
     expect(Boolean(page.scores?.length)).toBe(hasGrades);
     for (const row of page.scores ?? []) {
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
-    }
-    if (timed) {
-      // oracle-change: Performance comes after Features and Compatibility.
-      ids.splice(ids.indexOf("development"), 0, "performance");
     }
     expect(html.includes('id="performance"')).toBe(timed);
     expect(html).not.toMatch(

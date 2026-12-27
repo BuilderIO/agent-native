@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail mit einer synthetischen Konversationsliste und der Add Split-Schaltfläche links und einem geöffneten Thread rechts, mit dem optionalen Split Reading Pane-Mod"
     },
     "rev:mail:perf": {
-      "h": "f5b6b65e62cc",
-      "t": "Gmail zeigte die ersten zehn Posteingangszeilen in 1,08 Sekunden. Agent-Native Mail brauchte 17,92 Sekunden. Mail war schneller darin, ein Suchergebnis anzuzeigen und eine Unterhaltung mit 44 Nachrichten zu öffnen."
+      "h": "bbb771f17ecd",
+      "t": "Nachdem wir Agent-Native Mail behoben und am 27. Dezember erneut getestet hatten, erschienen die ersten zehn Posteingangszeilen in 1,52 Sekunden, gegenüber 17,92 Sekunden zuvor. Gmail brauchte 1,04 Sekunden. Mail öffnete die Unterhaltung mit 44 Nachrichten in 2,00 Sekunden und Gmail in 2,15 Sekunden."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

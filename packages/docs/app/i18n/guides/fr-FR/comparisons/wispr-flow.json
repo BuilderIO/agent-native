@@ -568,6 +568,22 @@
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",
       "t": "**Les sous-titres exportés peuvent ne couvrir qu’une partie de l’audio.** Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant seulement les trois premières secondes."
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "Trois enregistrements, trois essais chacun · Mac · 27 décembre 2026"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "fc48a34a1427",
+      "t": "Handy a affiché le texte final en moins de 0.4 seconde après l'arrêt de l'enregistrement. Ces notes ne mesurent que la vitesse. Dans les trois tests du jardin, OpenWhispr a écrit « overlooking theoking the water » au lieu de « overlooking the water ». Nous n'avons pas pu nous connecter à Wispr Flow, donc aucune durée ni aucune note ne figure ici pour lui."
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "211ef8dfb718",
+      "t": "Nous avons fait passer les trois mêmes enregistrements synthétiques en anglais par un microphone virtuel sur un Mac à 48 kHz. Handy 0.10.3 et Hex 3.9.1 ont utilisé Parakeet Unified English. OpenWhispr 1.12.8 a utilisé Ribbon 1 avec le nettoyage désactivé. Nous avons lancé le chronomètre lorsque nous avons relâché la touche d'arrêt et nous nous sommes arrêtés à la première image à l'écran montrant le texte final dans un champ de texte vide. Nous avons aussi vérifié l'image précédente. Chaque application est passée en premier une fois. Nous avons retenu le temps médian des trois essais par enregistrement. Les enregistrements ont duré 2.822, 64.364 et 66.365 secondes. Le temps d'enregistrement n'est pas inclus."
     }
   }
 }

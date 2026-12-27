@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.s": {
-      "h": "1f2aaa9cc3aa",
-      "t": "Nous n’avons pas évalué la vitesse de PowerPoint. Lors d’un essai, deux des trois tâches étaient trop rapides pour être chronométrées de façon fiable."
-    },
-    "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non évalué"
-    },
     "rev:deckcraft:note:pictures-and-charts": {
       "h": "0cacb717c7c9",
       "t": "Les deux permettent d’ajouter des images et des graphiques. Dans PowerPoint pour Mac, modifier les chiffres a mis le graphique à jour. DeckCraft ne prend que partiellement en charge la modification des données sous-jacentes."
