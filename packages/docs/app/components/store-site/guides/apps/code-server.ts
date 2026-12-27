@@ -16,8 +16,7 @@ export const codeServer: AppGuide = {
   reason:
     "VS Code (OSS) is the open-source editor behind VS Code, for people who want the same editor without Microsoft’s own build. Your projects and Git repositories carry over, but extensions come from Open VSX, which lacks some of Microsoft’s most popular tools. Run it inside Agent-Native, or host code-server yourself and use it in a browser.",
   verdict: {
-    intro:
-      "VS Code (OSS) is the open-source editor behind VS Code, with the same editor, your projects and your Git repositories. **Will your extensions and setup feel at home there?**",
+    intro: "**Will your extensions and setup feel at home in VS Code (OSS)?**",
     good: [
       "**Coder says you can copy settings and shortcuts from VS Code.** We haven’t checked which ones work after the move.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
