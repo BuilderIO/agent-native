@@ -101,8 +101,8 @@
       "t": "Em uma melodia de 16 notas que exportamos do Helio em um Mac, cada nota, tempo de início e duração correspondeu ao que havíamos escrito. A velocidade MIDI de cada nota caiu de 96 para 95."
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "Lemos o código-fonte do Helio 3.18: a janela de abertura aceita arquivos .helio e MIDI, e não encontramos no código nenhum carregador de Live Set. Compilamos o Helio 3.18 em um Mac, mas não tínhamos um Live Set vazio verificado para testar."
+      "h": "53704dfd55fb",
+      "t": "No Helio 3.18 em um Mac, escolhemos um Set vazio do Ableton Live 9.1.5 em Open a project. O Helio voltou ao Studio sem adicionar o projeto. O mesmo comando abriu nosso arquivo MIDI de duas notas. Não encontramos um leitor de Live Set no código do Helio."
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -417,14 +417,6 @@
       "t": "Não cronometramos o Ableton Live porque não temos uma cópia com sessão iniciada."
     },
     "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não dá para testar"
-    },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Não tínhamos um Live Set vazio verificado nem exportações MIDI do Live para testar no Helio."
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não dá para testar"
     },

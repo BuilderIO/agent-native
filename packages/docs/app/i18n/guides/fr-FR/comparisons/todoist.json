@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja avec les tâches d'exposition dans un tableau"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Esquisser l'aménagement du jardin a pris 1 minute jusqu'ici, pour une estimation de 30 minutes."
     }
   }
 }

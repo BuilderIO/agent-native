@@ -14,7 +14,7 @@ import {
   recordedFieldwork,
   storeFieldwork,
 } from "../../lib/store-fieldwork.server";
-import { guideScores } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
 import { concatWindowNote, startScreens } from "./guides/capcut-performance";
@@ -25,7 +25,9 @@ import {
   gradedTasks,
   matchedTasks,
   speedRatios,
+  speedScores,
   trialNames,
+  withoutQuickTasks,
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
@@ -718,7 +720,7 @@ it("grades the five timed apps on CapCut and names the different starting screen
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
 });
 
-it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut Pro pages", () => {
+it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its review", () => {
   const capcut = alternatives.find((page) => page.slug === "capcut");
   assert(capcut);
   const source = guideScores(capcut).rows.find(
@@ -728,17 +730,23 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   const macApp =
     "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
   expect(source.performanceNote).toBe(macApp + concatWindowNote);
-  for (const slug of ["premiere-pro", "final-cut-pro"]) {
-    const guide = alternatives.find((page) => page.slug === slug);
-    assert(guide);
-    const row = guideScores(guide).rows.find(
-      (item) => item.app === "FilmCraft",
-    );
-    expect(row?.performance).toBe(source.performance);
-    expect(row?.performanceNote).toContain(startScreens);
-    expect(row?.performanceNote?.split(macApp)).toHaveLength(2);
-    expect(row?.performanceNote).not.toContain("Concat");
-  }
+  const finalCut = alternatives.find((page) => page.slug === "final-cut-pro");
+  assert(finalCut);
+  const shared = guideScores(finalCut).rows.find(
+    (item) => item.app === "FilmCraft",
+  );
+  expect(shared?.performance).toBe(source.performance);
+  expect(shared?.performanceNote).toContain(startScreens);
+  expect(shared?.performanceNote?.split(macApp)).toHaveLength(2);
+  expect(shared?.performanceNote).not.toContain("Concat");
+  // oracle-change: The Premiere Pro comparison now takes every letter from its own speed test.
+  const premiere = alternatives.find((page) => page.slug === "premiere-pro");
+  assert(premiere);
+  const own = guideScores(premiere).rows.find(
+    (item) => item.app === "FilmCraft",
+  );
+  expect(own?.performanceNote).toBe(macApp);
+  expect(own && "performanceHref" in own && own.performanceHref).toBeFalsy();
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
@@ -746,6 +754,9 @@ it("shares FilmCraft’s CapCut speed grade with the Premiere Pro and Final Cut 
   expect(score.performanceNote).toContain(startScreens);
   expect(score.performanceNote?.split(macApp)).toHaveLength(2);
   expect(score.performanceNote).not.toContain("Concat");
+  expect(reviewReport(review).originalScores.performanceNote).toContain(
+    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+  );
 });
 
 it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
@@ -1342,9 +1353,13 @@ it.each([
 ])("leaves old timings out of the %s guide", (slug) => {
   const data = storeFieldwork("en-US", slug);
   assert.isDefined(data?.grid);
-  expect(data.trial).toEqual(guideData(slug)?.trial);
+  // oracle-change: Both diagram editors exported in under a second, so the page omits that task.
+  const guide = guideData(slug);
+  expect(data.trial).toEqual(guide?.trial && withoutQuickTasks(guide.trial));
   expect(data.additionalTrials ?? []).toEqual(
-    guideData(slug)?.additionalTrials ?? [],
+    guide?.additionalTrials?.flatMap(
+      (trial) => withoutQuickTasks(trial) ?? [],
+    ) ?? [],
   );
 });
 
@@ -1538,4 +1553,32 @@ it("grades ArmorPaint, TextureCraft and Material Maker on the Substance 3D Paint
     rows.find((row) => row.app === "Material Maker")?.performance,
   ).toBeCloseTo(19.643, 2);
   expect(originalScores.performance).toBeNull();
+});
+
+it("keeps the separate Linux flowchart grades out of reviews and common rankings", () => {
+  const ranked = benchmarkRows();
+  for (const [slug, id, name] of [
+    ["lucidchart", "mermaid", "Mermaid Live Editor"],
+    ["omnigraffle", "graphviz", "Graphviz Online"],
+  ] as const) {
+    const guide = alternatives.find((g) => g.slug === slug);
+    const review = reviews.find((r) => r.id === id);
+    assert(guide && review);
+    const { rows, fieldwork } = guideScores(guide);
+    const trial =
+      slug === "lucidchart"
+        ? fieldwork?.additionalTrials?.find((t) => t.apart)
+        : fieldwork?.trial;
+    assert(trial?.apart);
+    expect(trial.runs.map((run) => run.tasks.length)).toEqual([3, 3]);
+    const [graphviz, mermaid] = speedScores(
+      ["Graphviz Online", "Mermaid Live Editor"],
+      trial,
+    );
+    expect(graphviz?.score).toBeCloseTo(16.4, 1);
+    expect(mermaid?.score).toBe(100);
+    expect(rows.find((row) => row.app === name)?.performance).toBeNull();
+    expect(reviewReport(review).score.performance).toBeNull();
+    expect(ranked.find((row) => row.id === id)?.performance).toBeNull();
+  }
 });

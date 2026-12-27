@@ -390,10 +390,12 @@
     "label": "Ableton Live Sets (.als)",
     "total": 1,
     "passed": {
-      "openDAW": 0
+      "openDAW": 0,
+      "Helio": 0
     },
     "instead": {
-      "openDAW": "Can’t open Ableton Live Sets"
+      "openDAW": "Can’t open Ableton Live Sets",
+      "Helio": "Can’t open Ableton Live Sets"
     }
   },
   "pixelmator": {

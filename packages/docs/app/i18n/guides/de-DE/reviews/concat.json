@@ -253,8 +253,8 @@
       "t": "Ein fertiges Video lässt sich zwischen den beiden Apps übertragen. Wir haben aber keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste zurück an CapCut zu senden."
     },
     "rev:concat:compat.table.caption": {
-      "h": "62a7fba11ee2",
-      "t": "Diesen Import bewerten wir nicht, weil wir keine 10 veröffentlichten CapCut-Projekte samt Originalmaterial finden konnten. Nur unsere 18-sekündige Bearbeitung stammte direkt aus CapCut. Verschlüsselte oder komplexe Projekte, Hochformat-Videos vom Smartphone, 4K-Kameraaufnahmen und HDR haben wir nicht ausprobiert."
+      "h": "297be37047b5",
+      "t": "Für diesen Import gibt es keine Bewertung, weil wir keine 10 veröffentlichten CapCut-Projekte mit ihren Originalmedien finden konnten. Concat öffnete unsere 18-sekündige Bearbeitung und alle drei sechssekündigen Projekte mit beiden Schnitten an Ort und Stelle. Es zeigte bei jedem stummen Projekt eine Audiowarnung. Die Clips hatten keine Audiospuren. Wir haben keine verschlüsselten oder komplexen Projekte, kein vertikales Handyvideo, kein 4K-Kameramaterial oder HDR getestet."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "29e951f6f47c",
-      "t": "Wir haben ein Projekt getestet, das wir selbst in CapCut erstellt haben. Für eine Bewertung brauchen wir 10 von anderen veröffentlichte Projekte mit ihrem Originalmaterial."
+      "h": "775ed42eb7dd",
+      "t": "Concat öffnete alle vier einfachen Projekte, die wir in CapCut erstellt haben. Für eine Bewertung sind 10 von anderen veröffentlichte Projekte mit ihren Originalmedien nötig."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",

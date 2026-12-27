@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja 展览任务表格"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "绘制花园布局这个任务目前用了 1 分钟，而预估时间是 30 分钟。"
     }
   }
 }

@@ -1034,6 +1034,11 @@ it("keeps performance observations in the page when readers collapse longer char
     // oracle-change: The button only says how many there are in all.
     name: "Show all 5 tasks",
   });
+  const bars = view
+    .getByText("Task 1")
+    .parentElement?.querySelectorAll<HTMLElement>("div[style*='%']");
+  expect(bars?.[0]?.style.width).toBe("100%");
+  expect(bars?.[1]?.style.width).toBe("50%");
   const last = view.getByText("Task 5").parentElement;
   expect(last?.hidden).toBe(true);
   fireEvent.click(toggle);

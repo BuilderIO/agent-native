@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "테이블에 전시 업무가 있는 Vikunja 화면"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "정원 레이아웃 스케치는 지금까지 1분이 걸렸으며 30분 예상과 비교됩니다."
     }
   }
 }

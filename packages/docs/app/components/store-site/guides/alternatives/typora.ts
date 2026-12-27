@@ -101,7 +101,7 @@ export const typoraAlternatives: AlternativesGuide = {
         intro:
           "**MarkText comes closest to Typora’s live-formatted page for free**, but a table-saving bug on Linux and a possible Mac launch block mean you should work on copies first.",
         good: [
-          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. If a table looks wrong, switch to source view before saving.",
+          "**You can switch to the Markdown source.** Most formatting marks disappear as you type. For a wide table, make your edit in source view (Ctrl+E) first, and work on a copy.",
           "**It helps you concentrate.** Focus mode fades everything but the paragraph you’re on, and Typewriter mode moves that paragraph toward the middle of the screen.",
           "**It’s free, with nothing to unlock.** There’s no trial or license to move between computers, and anyone can read or change its code.",
         ],

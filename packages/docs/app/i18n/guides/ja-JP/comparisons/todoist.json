@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "表に展示タスクを表示した Vikunja"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Sketch the garden layout はこれまで 1 分かかっており、見積もりは 30 分です。"
     }
   }
 }

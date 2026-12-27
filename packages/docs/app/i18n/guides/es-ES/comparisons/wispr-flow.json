@@ -442,12 +442,12 @@
       "t": "Wispr Flow puede añadir automáticamente a su diccionario las palabras que corriges. Hex tiene una lista de vocabulario; añadir Priya Nair no cambió nuestra repetición en Linux, donde la pronunciación de la voz sintética siguió saliendo mal. Handy tiene una lista de palabras personalizadas; añadir Priya Nair tampoco corrigió el nombre en nuestra repetición en Linux. OpenWhispr tiene un diccionario, pero sus fabricantes dicen que el modelo predeterminado Ribbon 1 no puede usarlo para dictar, así que las palabras añadidas no cambiaron nuestro resultado."
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "OpenWhispr documenta una tecla de acceso rápido de traducción. No encontramos ningún modo de traducción para las otras tres en las páginas que leímos."
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr tiene un atajo de traducción. Con Wispr Flow Pro, selecciona el texto después de dictarlo y pide a Command Mode que lo traduzca. Handy solo traduce al inglés con un modelo compatible. Hex reserva la traducción para las compilaciones de desarrollo en Mac."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "Las páginas de ayuda de Wispr Flow no dicen si puedes pegar de nuevo tu último dictado, y no lo hemos verificado. Hex incluye un atajo que pega de nuevo el último dictado, y Ctrl+Alt+V lo hizo en nuestra prueba en Linux, una copia por pulsación. No encontramos ningún atajo para pegar de nuevo el último dictado en Handy 0.10.3 ni en la página Shortcuts de OpenWhispr 1.12.8 en nuestra prueba en Linux. El historial de Handy conserva los últimos cinco dictados con botones de copiar, y OpenWhispr incluye los dictados anteriores en su página Home."
+      "h": "e493b1787337",
+      "t": "Wispr Flow enumera un atajo Paste last transcript para Mac y Windows. En nuestra prueba en Linux, Ctrl+Alt+V pegó una copia por pulsación en Hex. No encontramos ningún atajo equivalente en Handy ni en OpenWhispr. Copia el dictado desde el historial y pégalo tú mismo en cualquiera de las dos aplicaciones."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",

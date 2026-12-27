@@ -1001,8 +1001,8 @@
       "t": "未测试"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "4fd1573def43",
-      "t": "我们确认了 Mermaid Live Editor 在七个月内有变化。我们无法确认编辑器本身在其他五个月内有更新。"
+      "h": "ad49c514926b",
+      "t": "我们在 7 个月内确认了 Mermaid Live Editor 的更新。我们无法确定 1 月至 3 月的变更是否已经到达用户。"
     },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
       "h": "5f1009f86533",
@@ -1031,6 +1031,26 @@
     "cmp:lucidchart:speed[drawDB]": {
       "h": "89f102a4bbb4",
       "t": "drawDB 的速度评级来自我们与 ChartDB 的测试。Lucidchart 没有参与该测试。两个速度评级都非常接近，我们在测试后修改了一条规则。起初，我们在图表出现且页面首次做出响应时停止计时。之后我们发现，drawDB 的页面在导入后会再次停止响应，持续约 22 秒。我们确认，即使不录制也会出现这种情况。现在，计时仅在两款应用的三项任务中，两秒内不再出现长时间卡顿才会停止。一款既不了解这两款应用也不了解这些时间的 AI 模型推荐了这条规则。按第一条规则，drawDB 会得到 A，ChartDB 会得到 D。如果只等待一秒就判断是否再次卡顿，drawDB 会得到 A，ChartDB 会得到 C。"
+    },
+    "cmp:lucidchart:add[0].scope": {
+      "h": "8415a66a196a",
+      "t": "四项任务在 Graphviz Online 和 Mermaid Live Editor 中各运行三轮的中位时间 · Linux · 2026 年 12 月 27 日"
+    },
+    "cmp:lucidchart:add[0].summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor 在打开、编辑和替换大型流程图时更快。打开 300 个节点的图表在 Mermaid Live Editor 中约需 0.68 秒，在 Graphviz Online 中约需 1.93 秒。更改一个标签约需 0.47 秒，而对方为 3.21 秒。替换全部文本约需 0.18 秒，而对方为 4.47 秒。导出一张宽 1,216 像素的 PNG 在两款应用中都约需 0.31 秒。"
+    },
+    "cmp:lucidchart:add[0].method": {
+      "h": "12ef4df101c5",
+      "t": "2026 年 12 月 27 日，我们在一台 Linux 电脑（8 核、30 GB 内存）上离线对本地副本的 Graphviz Online 和 Mermaid Live Editor 进行计时，浏览器为 Chromium 156，未登录，且每款应用每轮都使用全新的空配置。我们制作了一张包含 300 个节点和 450 条连接的流程图，并分别用 DOT 文本和 Mermaid 文本写出。打开计时从导航开始，直到整张图出现在屏幕上为止。更改标签的计时从用键盘编辑一个节点名称开始，直到新的图出现为止。替换计时从粘贴第二张同等大小的图开始，直到它绘制完成为止。导出计时从点击下载开始，直到 PNG 文件完整生成为止，两款编辑器都导出宽 1,216 像素的图片。每项任务完成后，我们都检查了全部 300 个节点、450 条连接和标签。每款应用每项任务有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或更久时，该任务才计入评分。导出在两款应用中都不到一秒，因此不计入评分。我们在三轮测试中轮流让两款编辑器先运行。两款编辑器呈现的布局不同。Graphviz Online 将这张图绘制成一列高大的竖列，因此很难一眼看清全貌。这些评分只比较 Linux 上的这两款编辑器。它们不涵盖托管页面、Excalidraw、draw.io 或 tldraw，也不会与那些测试合并计算。"
+    },
+    "cmp:lucidchart:add[0].gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+    },
+    "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
     }
   }
 }

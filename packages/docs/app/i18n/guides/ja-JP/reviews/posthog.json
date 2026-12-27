@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "ホームページからサインアップまでのファネル（サンプルデータ）"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "週次サインアップ、国別サインアップ、アクティベーションチャート、新規ユーザーのリテンション表を示す PostHog ダッシュボード (サンプルデータ)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "主要指標ダッシュボード (サンプルデータ)。"
     }
   }
 }

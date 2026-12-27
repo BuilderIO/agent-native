@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "Trichter von der Homepage zur Registrierung (Beispieldaten)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "Ein PostHog-Dashboard mit wöchentlichen Anmeldungen, Anmeldungen nach Land, einem Aktivierungsdiagramm und einer Tabelle zur Bindung neuer Nutzer (Beispieldaten)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "Dashboard mit Kennzahlen (Beispieldaten)."
     }
   }
 }

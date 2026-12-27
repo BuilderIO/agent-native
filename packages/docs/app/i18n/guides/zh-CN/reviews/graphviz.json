@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "适合制作线框图和应用设计的用户"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "我们确认 Graphviz Online 在 3 月有更新。我们无法验证网页编辑器在其他十一个月是否有更新。"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online 根据文本布局图表，而可视化编辑器通过摆放图形来制作图表，因此修改标签的操作有所不同。"

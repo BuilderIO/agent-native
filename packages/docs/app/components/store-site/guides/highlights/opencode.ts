@@ -7,7 +7,7 @@ export const opencodeHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I use opencode with local Qwen 3.6 or GLM 4.7 models, running in llama.cpp, and am very happy with it for a lot of coding and code analysis work.",
-    emphasis: "am very happy with it",
+    emphasis: "coding and code analysis work",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=48223128",
   },

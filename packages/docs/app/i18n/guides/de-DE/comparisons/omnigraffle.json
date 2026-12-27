@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "Alles zu OmniGraffle Standard und Pro"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Wir haben ein März-Update von Graphviz Online bestätigt. Aktualisierungen des Web-Editors konnten wir in den anderen elf Monaten nicht verifizieren."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Kein öffentlicher Eintrag"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online ordnet Diagramme anhand von Text an, während visuelle Editoren Formen platzieren. Deshalb ist das Ändern einer Beschriftung mit anderer Arbeit verbunden."
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. OmniGraffle war in diesem Test nicht dabei."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Medianzeiten für vier Aufgaben, jeweils drei Durchläufe in Graphviz Online und Mermaid Live Editor · Linux · 27. Dezember 2026"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "Der Mermaid Live Editor war beim Öffnen, Bearbeiten und Ersetzen eines großen Flussdiagramms schneller. Das Öffnen des Diagramms mit 300 Knoten dauerte im Mermaid Live Editor etwa 0,68 Sekunden und in Graphviz Online 1,93 Sekunden. Das Ändern einer Bezeichnung dauerte etwa 0,47 Sekunden gegenüber 3,21 Sekunden, und das Ersetzen des gesamten Textes dauerte etwa 0,18 Sekunden gegenüber 4,47 Sekunden. Der Export eines 1.216 Pixel breiten PNG dauerte in beiden Editoren etwa 0,31 Sekunden."
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "Am 27. Dezember 2026 haben wir Graphviz Online und den Mermaid Live Editor von lokalen Kopien auf einem Linux-Computer (8 Kerne, 30 GB Arbeitsspeicher) gemessen, offline in Chromium 156, ohne Anmeldung und mit einem neuen leeren Profil für jeden Durchlauf einer App. Wir haben ein Flussdiagramm mit 300 Knoten und 450 Verbindungen erstellt und es sowohl als DOT-Text als auch als Mermaid-Text geschrieben. Beim Öffnen haben wir die Navigation gemessen, bis die gesamte Zeichnung auf dem Bildschirm zu sehen war. Beim Ändern einer Bezeichnung haben wir die Bearbeitung des Namens eines Knotens per Tastatur gemessen, bis die neue Zeichnung erschien. Beim Ersetzen haben wir das Einfügen eines zweiten Diagramms gleicher Größe gemessen, bis es gezeichnet war. Beim Export haben wir vom Klick auf den Download gemessen, bis die PNG-Datei vollständig war, in beiden Editoren bei einer Breite von 1.216 Pixeln. Nach jeder Aufgabe haben wir alle 300 Knoten, 450 Verbindungen und Bezeichnungen überprüft. Für jede Aufgabe erhält eine App ohne Abzug eine Zehntelsekunde, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigte. Der Export dauerte in beiden Editoren unter einer Sekunde und zählt daher nicht für die Bewertung. Über drei Durchläufe haben wir abwechselnd den jeweils anderen Editor zuerst ausgeführt. Die Layouts sehen in jedem Editor anders aus. Graphviz Online zeichnete das Diagramm als eine hohe Spalte, sodass das Gesamtbild auf einen Blick schwer zu lesen ist. Diese Bewertungen vergleichen nur diese beiden Editoren unter Linux. Sie umfassen nicht die gehosteten Seiten, Excalidraw, draw.io oder tldraw und werden nicht mit diesen Tests zusammengefasst."
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Diese Bewertung stammt aus einem separaten Linux-Test nur gegen den anderen Editor. Sie wird nicht mit draw.io, Excalidraw oder tldraw zusammengefasst."
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Diese Bewertung stammt aus einem separaten Linux-Test nur gegen den anderen Editor. Sie wird nicht mit draw.io, Excalidraw oder tldraw zusammengefasst."
     }
   }
 }

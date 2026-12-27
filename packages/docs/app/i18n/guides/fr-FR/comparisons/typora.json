@@ -125,8 +125,8 @@
       "t": "**MarkText se rapproche le plus gratuitement de la page mise en forme en direct de Typora**, mais un bug d’enregistrement des tableaux sous Linux et un éventuel blocage au lancement sur Mac signifient que vous devriez d’abord travailler sur des copies."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "500f15d1384b",
-      "t": "**Vous pouvez basculer vers le source Markdown.** La plupart des marques de mise en forme disparaissent pendant la saisie. Si un tableau semble faux, basculez en vue source avant d’enregistrer."
+      "h": "9f454be4e15b",
+      "t": "**Vous pouvez passer au source Markdown.** La plupart des marques de mise en forme disparaissent au fur et à mesure de la saisie. Pour un tableau large, faites d'abord votre modification en vue source (Ctrl+E), et travaillez sur une copie."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",

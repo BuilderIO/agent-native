@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "Todo lo que hay en OmniGraffle Standard y Pro"
     },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Confirmamos una actualización de Graphviz Online en marzo. No pudimos verificar actualizaciones del editor web en los otros once meses."
-    },
-    "gr:alternatives/omnigraffle:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/omnigraffle:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online crea diagramas a partir de texto, mientras que los editores visuales colocan formas, así que cambiar una etiqueta requiere un trabajo distinto."
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. OmniGraffle no participó en esa prueba."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Tiempos medianos de cuatro tareas, tres rondas cada una en Graphviz Online y Mermaid Live Editor · Linux · 27 de diciembre de 2026"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor fue más rápido al abrir, editar y reemplazar un diagrama de flujo grande. Abrir el grafo de 300 nodos tardó unos 0,68 segundos en Mermaid Live Editor y 1,93 segundos en Graphviz Online. Cambiar una etiqueta tardó unos 0,47 segundos frente a 3,21 segundos, y reemplazar todo el texto tardó unos 0,18 segundos frente a 4,47 segundos. Exportar un PNG de 1216 píxeles de ancho tardó unos 0,31 segundos en ambos."
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "El 27 de diciembre de 2026, cronometramos Graphviz Online y Mermaid Live Editor desde copias locales en el mismo equipo Linux (8 núcleos, 30 GB de memoria), sin conexión en Chromium 156, sin iniciar sesión, con un perfil nuevo y vacío para cada turno de app. Creamos un diagrama de flujo con 300 nodos y 450 conexiones y lo escribimos tanto en DOT como en Mermaid. Abrir cronometró la navegación hasta que todo el dibujo estuvo en pantalla. Cambiar una etiqueta cronometró la edición con teclado del nombre de un nodo hasta que apareció el dibujo nuevo. Reemplazar cronometró pegar un segundo grafo del mismo tamaño hasta que se dibujó. Exportar cronometró el clic de descarga hasta que el archivo PNG estuvo completo, con 1216 píxeles de ancho en ambos editores. Comprobamos los 300 nodos, las 450 conexiones y las etiquetas después de cada tarea. Cada editor recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos un editor necesitó un segundo o más. Exportar tardó menos de un segundo en ambos, así que no cuenta para la nota. Alternamos qué editor iba primero durante tres rondas. Los diseños se ven distintos en cada editor. Graphviz Online dibujó el grafo como una sola columna alta, así que la imagen completa cuesta leerla de un vistazo. Estas notas comparan solo estos dos editores en Linux. No abarcan las páginas alojadas, Excalidraw, draw.io ni tldraw, y no se combinan con esas pruebas."
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Esta nota procede de una prueba independiente en Linux contra el otro editor únicamente. No se combina con draw.io, Excalidraw ni tldraw."
     }
   }
 }

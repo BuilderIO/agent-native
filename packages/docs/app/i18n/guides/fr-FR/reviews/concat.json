@@ -253,8 +253,8 @@
       "t": "Une vidéo terminée peut passer d’une application à l’autre, mais nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable dans CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "62a7fba11ee2",
-      "t": "Nous n’avons pas attribué de note à cette importation, car nous n’avons pas trouvé 10 projets CapCut publiés avec leurs médias d’origine. Seul notre montage de 18 secondes provenait directement de CapCut. Nous n’avons pas essayé de projets chiffrés ou complexes, de séquences verticales tournées au téléphone, de vidéos 4K prises avec un appareil photo ni de vidéos HDR."
+      "h": "297be37047b5",
+      "t": "Cet import n'a pas de note, car nous n'avons trouvé aucun des 10 projets CapCut publiés avec leurs médias d'origine. Concat a ouvert notre montage de 18 secondes et les trois projets de six secondes avec les deux coupes en place. Il a affiché un avertissement audio pour chaque projet silencieux. Les clips n'avaient pas de pistes audio. Nous n'avons pas essayé les projets chiffrés ou complexes, les images verticales de téléphone, les images caméra 4K ni le HDR."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "Non testé"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "29e951f6f47c",
-      "t": "Nous avons testé un projet créé dans CapCut. Pour attribuer une note, il faut 10 projets publiés par d’autres personnes avec leurs médias d’origine."
+      "h": "775ed42eb7dd",
+      "t": "Concat a ouvert les quatre projets simples que nous avons créés dans CapCut. Une note nécessite 10 projets publiés par d'autres personnes avec leurs médias d'origine."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",

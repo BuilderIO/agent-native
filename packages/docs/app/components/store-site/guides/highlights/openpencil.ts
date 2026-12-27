@@ -7,7 +7,7 @@ export const openpencilHighlights: ReviewQuote[] = [
   {
     kind: "good",
     text: "I've been using OpenPencil as a drop-in replacement for Figma and it works fine for my needs.",
-    emphasis: "it works fine for my needs",
+    emphasis: "a drop-in replacement for Figma",
     source: "Hacker News, 2026",
     url: "https://news.ycombinator.com/item?id=49926018",
   },

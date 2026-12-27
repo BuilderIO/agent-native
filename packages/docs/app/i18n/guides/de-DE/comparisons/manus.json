@@ -181,12 +181,12 @@
       "t": "OpenClaw ist ein Open-Source-Assistent, den Sie selbst betreiben, **entwickelt für kleine, regelmäßig anfallende Aufgaben und Ihre eigenen bearbeitbaren Speicherdateien**."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
+      "h": "52395d45a112",
+      "t": "OpenClaw-Automatisierung für wöchentliche Teleskopnachrichten, aktiv mit einem Zeitplan montags morgens an einen Chat, noch ohne Aktivität"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw mit einem Chat über überfällige Rechnungen links und einem Dashboard mit Diagramm und Kundenliste rechts"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, März 2026"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "OpenClaw-Chat mit einer Tabelle zum Vergleich der Kosten für Victoria und Vancouver und einem späteren Hinweis auf gesunkene Preise"
     }
   }
 }

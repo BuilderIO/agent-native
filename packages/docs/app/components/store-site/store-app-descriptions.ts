@@ -1,5 +1,15 @@
+import enUS from "../../i18n/en-US";
+
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
+  hex: [
+    "**Dictate a message or a draft** on an Apple silicon Mac running macOS 15 or later.",
+    ...enUS.store.listing.hex.overview.split("\n\n").slice(1),
+  ],
+  meetily: [
+    "**Turn a recording into searchable meeting notes** on an Apple silicon Mac.",
+    ...enUS.store.listing.meetily.overview.split("\n\n"),
+  ],
   excalidraw: [
     "You can **rework a plan without redrawing the flowchart**. Move the boxes apart whenever you need to make room for a new step.",
     "In Excalidraw’s web editor, guests can join a drawing session by link without an account. Save a separate .excalidraw file for each project so you can pick up where you left off.",
@@ -92,14 +102,14 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "MuseScore Studio opens MusicXML exports from Sibelius, but it can’t open Sibelius files directly. This edition requires a Mac with Apple silicon.",
   ],
   opendaw: [
-    "**Build a beat, write a melody in the piano roll and arrange the parts into a song** using built-in drums, synths and effects.",
+    "Build a beat, write a melody in the piano roll and **arrange the parts into a song** using built-in drums, synths and effects.",
     "Keep alternatives such as two bass lines as separate clips, then launch them in groups with the drums to hear which one belongs in the chorus.",
     "This first build is for developers who already have Node.js and a nightly Rust toolchain set up. It blocks microphones and MIDI keyboards, so use the openDAW website to record.",
     "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
     "Every voice and instrument gets its own track and its own strip in the mixer. If you’ve used Pro Tools, the layout will feel familiar.",
-    "For a podcast, **balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
+    "For a podcast, balance the voices, **lower the music whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
     "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
   ],
@@ -209,7 +219,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   gridcraft: [
     "Open and edit Excel spreadsheets on your own without converting the file. Saving downloads a new copy.",
-    "**Use formulas and charts to compare monthly sales or plan a budget**.",
+    "Use formulas and charts to **compare monthly sales or plan a budget**.",
     "Deleting a filtered range can also delete hidden rows. GridCraft can’t run Excel macros and removes them from the saved .xlsx copy.",
   ],
   memos: [
@@ -271,7 +281,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Moving from Amplitude? You need a paid plan to import past events, and you’ll have to rebuild saved charts and dashboards.",
   ],
   rustyfiles: [
-    "Keep two folders side by side on your Mac so you can sort files with both in view. You can also **browse inside a ZIP without unpacking the whole archive first**.",
+    "Keep two folders side by side on your Mac so you can sort files with both in view. You can also **browse a ZIP without unpacking it**.",
     "It is fast at zipping big folders of ordinary files, and everyday jobs like renaming many files show every new name before anything changes. Finder color tags show in its sidebar.",
     "RustyFiles is still in beta. Use another tool when a ZIP must keep linked files or programs working, because ZIPs it creates can leave those behind.",
     "This edition requires an Apple silicon Mac running macOS 26 or later. Nearby sharing and automatic organization are off.",
@@ -294,7 +304,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   lapce: [
     "Write code in a Rust editor with built-in language server completion, diagnostics and code actions. It includes a workspace terminal and optional Vim-style modal editing.",
-    "**Run commands in the built-in terminal without leaving the editor**. Plugins can be written in languages that compile to WebAssembly.",
+    "**Run commands without leaving the editor** using the built-in terminal. Plugins can be written in languages that compile to WebAssembly.",
     "Remote development runs through servers you set up and manage, so budget time for that side before you rely on it away from your own machine. The version here requires a Mac with Apple silicon.",
   ],
   calendar: [
@@ -303,10 +313,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   mail: [
     "Agent-Native Mail works with the Gmail account you already have, so you keep your address while you read in a quieter list. **Conversations that need attention come to the front**, and you can work through them from the keyboard with replies beside their history.",
-    "Agent-Native Mail is still in alpha, so keep Gmail on your phone and check there first if a message seems missing. You connect one Gmail account, which gives this app access to that mail.",
+    "Agent-Native Mail is still in alpha, so keep Gmail on your phone and check there first if a message seems missing. You can connect several Gmail accounts and search them together. The app can read mail in each account you connect.",
   ],
   mailcraft: [
-    "MailCraft brings the classic Outlook layout to Apps and Mods: mail, appointments, contacts and tasks in one window. Browse the folder list and reading pane, open your calendar, and **see how a busy inbox looks before you commit to anything**.",
+    "MailCraft brings the classic Outlook layout to Apps and Mods: **mail, appointments, contacts and tasks in one window**. Read a message beside your folder list or switch to your calendar.",
     "On a Mac, Get builds the Mac edition on your computer. Allow about 2 GB of downloads, 11 GB of free disk space and up to 40 minutes for the first build.",
     "The makers describe account connections for Microsoft 365, Outlook.com and IMAP, and we haven’t tested a real account in the Mac edition. On other systems, Get opens the browser edition, which reads sample mail and saved .eml or .mbox files but can’t connect to a live inbox.",
   ],
@@ -320,7 +330,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version you get here turns off scheduled jobs and chat apps. For a daily update in WhatsApp, use OpenClaw’s own download and leave the computer running.",
   ],
   stackedit: [
-    "Write a post, README or set of notes in Markdown on the left **while the finished page builds beside it and scrolls along as you type**. Nothing needs to be installed.",
+    "Write a post, README or set of notes in Markdown on the left. The **preview scrolls with your draft** on the right. Nothing needs to be installed.",
     "Keep the original of anything long: files past about 250,000 characters can lose their ending in the browser, and a saved copy won’t bring the missing text back. Long manuscripts and files with pictures beside them are hard to keep there.",
   ],
   "super-productivity": [

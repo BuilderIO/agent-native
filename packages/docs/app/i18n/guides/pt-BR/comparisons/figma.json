@@ -261,24 +261,20 @@
       "t": "**O OpenPencil é ideal para mudanças rápidas** em um título ou botão de um arquivo .fig local."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil com três designs lado a lado na tela: um programa de exposição, um pôster e um ingresso, todos exibindo a gravura de Hokusai do Monte Fuji. O mod opcional Export sets adiciona à direita o botão PNG 1×, 2×, 3× e SVG."
+      "h": "541823f5d23f",
+      "t": "Texto selecionado abaixo do título no design IT-Wallet no OpenPencil, que avisa que cinco fontes estão indisponíveis ou foram substituídas"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "621c5cce1b39",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
-    },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
+      "h": "6072f982b94c",
+      "t": "O cabeçalho IT-Wallet selecionado no OpenPencil com as opções Color, Navigation e User Status e um aviso sobre cinco fontes faltando ou substituídas"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. Selecionar o distintivo laranja Boarding e clicar no mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Editar traz o laranja de volta."
+      "h": "621c5cce1b39",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão Weekend ferry inventado no OpenPencil. Selecionar o distintivo laranja Boarding e clicar no mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Editar traz o laranja de volta."
+      "h": "621c5cce1b39",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. O selo laranja Boarding e seu rótulo são arrastados para a direita, passando pelo botão Book seats, e de volta ao seu lugar inicial."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -803,6 +799,30 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "alt:figma:app:openpencil.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "0bf34024dfb1",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. Selecionar o distintivo laranja Boarding e clicar no mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Editar traz o laranja de volta."
+    },
+    "alt:figma:app:openpencil.slides[3].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "Um cartão Weekend ferry inventado no OpenPencil. Selecionar o distintivo laranja Boarding e clicar no mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Editar traz o laranja de volta."
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "3d8669fd2d68",
+      "t": "Selecione o texto para editá-lo. O OpenPencil avisa que cinco fontes estão faltando ou foram substituídas aqui."
+    },
+    "alt:figma:app:openpencil.slides[1].caption": {
+      "h": "bb06c9f31f99",
+      "t": "Um componente de cabeçalho selecionado, com o mesmo aviso sobre as fontes."
     }
   }
 }

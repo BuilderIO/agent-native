@@ -101,8 +101,8 @@
       "t": "In einer 16-Noten-Melodie, die wir auf einem Mac aus Helio exportiert haben, stimmten alle Tonhöhen, Startzeiten und Notenlängen mit unseren Angaben überein. Die MIDI-Anschlagstärke jeder Note sank von 96 auf 95."
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "Wir haben den Quellcode von Helio 3.18 gelesen: Der Öffnen-Dialog akzeptiert .helio- und MIDI-Dateien. Im Code ist kein Ladeprogramm für ein Live Set zu finden. Wir haben Helio 3.18 auf einem Mac gebaut, hatten aber kein geprüftes leeres Live Set zum Testen."
+      "h": "53704dfd55fb",
+      "t": "In Helio 3.18 auf einem Mac haben wir in Open a project ein leeres Ableton Live 9.1.5 Set ausgewählt. Helio kehrte zu Studio zurück, ohne das Projekt hinzuzufügen. Derselbe Befehl öffnete unsere MIDI-Datei mit zwei Noten. Wir haben keinen Live-Set-Reader im Code von Helio gefunden."
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -417,14 +417,6 @@
       "t": "Wir haben Ableton Live nicht gemessen, weil wir keine angemeldete Version haben."
     },
     "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Wir hatten kein geprüftes leeres Live Set und keine MIDI-Exporte aus Live zum Testen in Helio."
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },

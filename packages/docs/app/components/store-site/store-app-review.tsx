@@ -153,18 +153,17 @@ function Questions({ items }: { items: AppReviewText["questions"] }) {
 }
 
 /** The quotes beside the text, and the ones behind "more". */
-function splitQuotes(quotes: ReviewQuote[], both = false) {
+function splitQuotes(quotes: ReviewQuote[]) {
   const lead = quotes.at(0);
   const opposite = quotes.filter(({ kind }) => kind !== lead?.kind);
   const second =
-    both &&
-    (opposite.find(
+    opposite.find(
       (q) =>
         q.url !== lead?.url &&
         q.source.split(",")[0] !== lead?.source.split(",")[0],
     ) ??
-      opposite.find((q) => q.url !== lead?.url) ??
-      opposite[0]);
+    opposite.find((q) => q.url !== lead?.url) ??
+    opposite[0];
   const shown = quotes.filter((quote) => quote === lead || quote === second);
   return { shown, rest: quotes.filter((quote) => !shown.includes(quote)) };
 }
@@ -174,19 +173,15 @@ type QuoteProps = {
   /** The id of the panel with the other quotes. */
   panel: string;
   open: boolean;
-  /** Also leads with the first quote from the other side. */
-  both?: boolean;
 };
 
-/** The first quote, with a button for the others. */
 export function LeadQuote({
   quotes,
   panel,
   open,
   onToggle,
-  both,
 }: QuoteProps & { onToggle: () => void }) {
-  const { shown, rest } = splitQuotes(quotes, both);
+  const { shown, rest } = splitQuotes(quotes);
   if (!shown.length) return null;
   return (
     <div>
@@ -220,10 +215,9 @@ export function MoreQuotes({
   quotes,
   panel,
   open,
-  both,
   className = "",
 }: QuoteProps & { className?: string }) {
-  const { rest } = splitQuotes(quotes, both);
+  const { rest } = splitQuotes(quotes);
   if (!rest.length) return null;
   return (
     <div
@@ -258,6 +252,7 @@ export function MoreQuotes({
 export function AppReview({
   text,
   slides,
+  shownAbove,
   grades,
   feedback,
   feedbackId,
@@ -265,6 +260,7 @@ export function AppReview({
 }: {
   text: AppReviewText;
   slides: Parameters<typeof InterfaceGallery>[0]["slides"];
+  shownAbove?: Parameters<typeof InterfaceGallery>[0]["shownAbove"];
   grades?: ReactNode;
   /** How the reports divide, above the quotes. */
   feedback?: ReactNode;
@@ -278,7 +274,6 @@ export function AppReview({
     quotes: text.quotes ?? [],
     panel: feedbackId + "-more",
     open,
-    both: true,
   };
   const heard = quotes.quotes.length > 0 || Boolean(feedback);
   const { clip } = text;
@@ -365,7 +360,11 @@ export function AppReview({
             ref={galleryRef}
             className={galleryFits ? "lg:sticky lg:top-[130px]" : undefined}
           >
-            <InterfaceGallery slides={gallery} largeThumbs />
+            <InterfaceGallery
+              slides={gallery}
+              shownAbove={shownAbove}
+              largeThumbs
+            />
           </div>
         </div>
       )}

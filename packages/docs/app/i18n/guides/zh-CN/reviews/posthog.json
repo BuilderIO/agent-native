@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "主页到注册漏斗（示例数据）"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "一个 PostHog 仪表板，包含每周注册数、按国家划分的注册数、激活图表和新用户留存表（示例数据）"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "关键指标仪表板（示例数据）。"
     }
   }
 }

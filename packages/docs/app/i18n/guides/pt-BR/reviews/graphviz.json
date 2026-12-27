@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "para wireframes e designs de apps"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Confirmamos uma atualização do Graphviz Online em março. Não conseguimos verificar atualizações do editor web nos outros onze meses."
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Nenhum registro público"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "O Graphviz Online organiza diagramas a partir de texto, enquanto os editores visuais posicionam formas, então mudar um rótulo exige um trabalho diferente."

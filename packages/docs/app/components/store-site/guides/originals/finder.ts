@@ -6,20 +6,7 @@ export const finder: OriginalGuide = {
   slug: "finder",
   name: "Finder",
   icon: "/store-preview/brands/finder.png",
-  window: {
-    src: "/store-preview/workflows/finder-finder.webp",
-    alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
-    width: 1620,
-    height: 800,
-  },
-  slides: [
-    {
-      src: "/store-preview/workflows/finder-finder.webp",
-      alt: "Finder in list view with Sample1 and Sample1 copy in the Run1 folder",
-      width: 1620,
-      height: 800,
-    },
-  ],
+  slides: [],
   plans: "Finder comes with every Mac. There’s nothing to buy.",
   choices: [
     {

@@ -261,24 +261,20 @@
       "t": "**OpenPencil convient aux modifications rapides** d’un titre ou d’un bouton dans un fichier .fig local."
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil avec trois créations côte à côte sur la zone de travail : un programme d’exposition, une affiche et un billet, tous illustrés par l’estampe du mont Fuji de Hokusai. Le mod Export en option ajoute à droite les boutons PNG 1×, 2×, 3× et SVG."
+      "h": "541823f5d23f",
+      "t": "Texte sélectionné sous le titre dans le design IT-Wallet dans OpenPencil, qui avertit que cinq polices sont indisponibles ou substituées"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "621c5cce1b39",
-      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
-    },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
+      "h": "6072f982b94c",
+      "t": "L'en-tête IT-Wallet sélectionné dans OpenPencil avec les options Color, Navigation et User Status et un avertissement concernant cinq polices absentes ou substituées"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Une carte inventée Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer le plus à côté de Fill ajoute un remplissage gris qui couvre l'orange. Annuler dans le menu Edit ramène l'orange."
+      "h": "621c5cce1b39",
+      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Une carte inventée Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer le plus à côté de Fill ajoute un remplissage gris qui couvre l'orange. Annuler dans le menu Edit ramène l'orange."
+      "h": "621c5cce1b39",
+      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -803,6 +799,30 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "alt:figma:app:openpencil.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "0bf34024dfb1",
+      "t": "Une carte inventée Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer le plus à côté de Fill ajoute un remplissage gris qui couvre l'orange. Annuler dans le menu Edit ramène l'orange."
+    },
+    "alt:figma:app:openpencil.slides[3].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "Une carte inventée Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer le plus à côté de Fill ajoute un remplissage gris qui couvre l'orange. Annuler dans le menu Edit ramène l'orange."
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "3d8669fd2d68",
+      "t": "Sélectionnez le texte pour le modifier. OpenPencil avertit ici que cinq polices sont absentes ou remplacées."
+    },
+    "alt:figma:app:openpencil.slides[1].caption": {
+      "h": "bb06c9f31f99",
+      "t": "Un composant d'en-tête sélectionné, avec le même avertissement sur les polices."
     }
   }
 }

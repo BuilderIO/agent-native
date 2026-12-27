@@ -733,12 +733,12 @@
       "t": "目前無法測試"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Jan 的開發團隊沒有提供匯入過去聊天記錄的方式，因此我們無法測試將食譜聊天記錄匯入 Jan。"
+      "h": "cd7a4fa83da1",
+      "t": "Jan 0.8.8 在 Mac 上為三個新專案各自的全部 10 個檔案建立了文字索引。這些檔案由我們自行撰寫，因此不評分。我們未測試針對檔案內容的問答，也未測試從 ChatGPT 匯入過往對話。"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評級"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",
