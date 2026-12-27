@@ -304,10 +304,10 @@ export const pixelmator: GuideData = {
       miss: "They ask for **smoother saving and undo**, more editing tools and support for older versions of macOS.",
       quotes: [
         {
-          text: "I especially like the native Apple Silicon experience, non-destructive workflow, layer-based editing, and the overall Photoshop-like approach.",
-          emphasis: "I especially like the native Apple Silicon experience",
-          source: "GitHub, 2026",
-          href: "https://github.com/robbietilton/Compositor/issues/225",
+          text: "In an amazing example of the power of modern open source development, I requested the addition of Filter Layers, (like adjustment layers but for blurs and sharpening) and it was added to the app within a day.",
+          emphasis: "added to the app within a day",
+          source: "ProVideo Coalition, 2026",
+          href: "https://www.provideocoalition.com/roundup-new-software-for-video-editors/",
         },
         {
           text: "I keep trying it out (because it starts fast and looks clean) yet always stumble upon workflow issues.",
@@ -320,13 +320,19 @@ export const pixelmator: GuideData = {
     {
       name: "PhotoCraft",
       love: "People like how **familiar and light** it feels, and that everyday edits cost nothing.",
-      miss: "Others ran into **rough brushes, clumsy text editing** and missing features.",
+      miss: "Others ran into **crashes, rough brushes, clumsy text editing** and missing features.",
       quotes: [
         {
-          text: "I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need.",
+          text: "…I downloaded PhotoCraft… and haven’t looked back. It’s free, it’s familiar, and it does everything I need.",
           emphasis: "it does everything I need",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50709710",
+        },
+        {
+          text: "PhotoCraft is very unstable and closes unexpectedly while I work. It happens most often when I select two layers and merge them.",
+          emphasis: "closes unexpectedly while I work",
+          source: "GitHub, 2026",
+          href: "https://github.com/storytold/photocraft/issues/24150",
         },
       ],
     },
@@ -358,7 +364,7 @@ export const pixelmator: GuideData = {
     ],
     [
       "What if I mostly edit RAW photos?",
-      "**Look at LightCraft’s Mac app instead.** It's a free app for sorting and editing photos, while the editors here are built for working on single pictures. In LightCraft’s 0.23.0 web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed. So did every export of a single RAW photo of 45 megapixels or more.",
+      "**Look at LightCraft’s Mac app instead.** It's a free app for sorting and editing photos, while the editors here are built for single pictures.\n\nIn LightCraft’s web edition, 6 of 8 batches with a 42-megapixel RAW photo crashed, along with every export at 45 megapixels or more.",
       "Compare free Lightroom alternatives",
       "https://www.agent-native.com/apps/alternatives/lightroom/",
     ],
@@ -366,7 +372,7 @@ export const pixelmator: GuideData = {
   gridIntro:
     "**Only Pixelmator Pro has ready-made templates** and, in the subscription version, AI enlarging. All three handle layers, masks, text, color changes and PNG export.\n\nPhotoCraft edits CMYK files directly and is the only one here with official Windows and Linux versions.",
   takeaway:
-    "**Keep Pixelmator Pro to reopen your projects.** Neither free editor opened our PXD files or offers Pixelmator Pro’s ready-made templates.\n\nIf you already paid once and the app does what you need, keep it. For Warp alone, both free apps offer an alternative.\n\nPick Compositor for quick touch-ups, posters and covers on an Apple silicon Mac with macOS 26 or later. It has fewer panels to learn, but keep the original project because text turns into pixels in a PSD.\n\nPick PhotoCraft if you trade Photoshop files or also use Windows or Linux. On a poster we edited in PhotoCraft’s Mac app, the new text stayed editable in Photoshop.\n\nCheck cutouts closely because the Mac app left background around an owl’s feathers. PhotoCraft is still in early alpha, so keep backups.",
+    "**Keep Pixelmator Pro if you still need to reopen old .pxd projects** or rely on its ready-made templates. Neither free editor opens Pixelmator Pro files directly.\n\nIf you already paid once and the app does what you need, keep it. For Warp alone, both free apps offer a free option.\n\n**Pick Compositor for quick touch-ups, posters and covers** on an Apple silicon Mac with macOS 26 or later. It has fewer panels to learn, though you should keep the original project because text turns into pixels in a PSD.\n\n**Pick PhotoCraft if you trade Photoshop files** or also use Windows or Linux. Editable text survived in PhotoCraft’s Mac app, though cutouts needed cleanup and its makers still call it early alpha, so keep backups.",
   method:
     "Features come from each app's documentation and from using the apps. The score is the share of the list an app covers, with partial support counting as half. A is 90 or more, B is 75 or more, C is 50 or more, and anything lower is D.\n\nWe graded Pixelmator Pro 5.0, the subscription version from Apple Creator Studio. We haven't run the $49.99 one-time app, so it may lack some of these features. In 5.0 we opened one layered PSD without editing it, used Remove Background once on a photo of an owl, and used Repair Selection once on a photo of a bus. The outline around the bus was the same one we used in the free apps. We don't count an earlier try with a wide brush, which covered much more of the photo and did worse. Two AI reviewers judged the three bus pictures without knowing which app made each. Both said partly for Compositor. They disagreed about Pixelmator Pro: one said yes and one said partly. We had decided beforehand to use partly if that happened. They also disagreed about PhotoCraft: one said partly and one said no. We used partly there too. We also tried nine more features in 5.0 with sample files: drawing with the pen tool, editing an SVG, trimming a video, exporting for the web, saving in CMYK, Warp, the clone tool, Super Resolution and making an image from a description. For the last one, we only opened the box for the description. The rest of Pixelmator Pro's column comes from Apple's user guide, product page and App Store listings. We marked a feature unknown where we couldn’t confirm it. We opened a butterfly photo in Pixelmator Pro 5.0 to show the color controls.\n\nWe couldn’t confirm three of the 23 features for Pixelmator Pro: cropping and straightening, making images from a description, and editing on an iPad. We counted all three as missing in its Features grade. PhotoCraft gets half credit for RAW photos. Its web edition, which is the one Get installs, developed and saved the one we tried, but the preview stayed blank.\n\nPhotoCraft was version 0.24.6. We edited layered PSDs and ran the cutout and object removal checks in its Mac app. We developed ten RAW files with its command-line tool and one in the web edition. Get installs the web edition, also version 0.24.6. PhotoCraft's other features come from its documentation. Compositor was version 2.1.1. In its Mac app, we ran the cutout and object removal checks on the same photos. We ran our PSD checks in version 1.9.5. Two came out wrong, so we repeated them in 2.1.1. Both still came out wrong. In our 2.1.1 test copy, we turned off internet access, update checks and access to folders used by AI coding tools, and changed no other settings. Compositor's other features come from its documentation and code.\n\nPixelmator Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. We tried the same 10 published .pxd files on a Mac in Compositor 2.1.1 and PhotoCraft’s web edition 0.24.6. Neither opened one. The PSD file counts in their own reviews are for Photoshop, not Pixelmator Pro.\n\nWe count months with a dated release over the last 12 full months or, for a newer app, over the full months since it came out. An app with fewer than six also needs two public updates after its first release, at least two weeks apart. For Pixelmator Pro we count both Mac editions.\n\nEach app’s user feedback sources are listed with its reports. The grade is the share that are positive, with mixed reports counting as half, and an app needs at least 10 reports in total to get one. Comments from GitHub never count, because people go there to report problems.",
 };
