@@ -274,8 +274,8 @@
       "t": "Opensky README"
     },
     "alt:openai-skydive:app:deskdive.intro": {
-      "h": "d66b36bba9df",
-      "t": "DeskDive は Linux、Mac、Windows 向けの無料でオープンソースのデスクトップ操作ツールです。すでに使っているコーディングエージェントやローカル Ollama モデルに、MCP 経由でデスクトップの目と手を与えます。独自の音声経路にはクラウドキーが必要なため、ローカル経路はテキストのみです。"
+      "h": "01f10d6a35db",
+      "t": "DeskDive は Linux、Mac、Windows 向けの無料でオープンソースのデスクトップ制御ツールです。すでに使っているコーディングエージェントかローカルの Ollama モデルに、MCP を通じてデスクトップの目と手を与えます。音声入力には、音声サービスを接続する必要があります。"
     },
     "alt:openai-skydive:app:deskdive.slides[0].alt": {
       "h": "ff9a1c3ea0a1",
@@ -302,16 +302,16 @@
       "t": "**Guide モードは指し示すだけです。** 開発者によれば、Guide モードはモードを切り替えない限りクリックせずに対象を画面上でハイライトし、フローティング HUD はスクリーンショットから隠されます。Dec 26, 2026 に Linux でハイライトの半分が動作するのを確認しました。DeskDive はクリックもセルの変更もなく、Friday croissants セルに画面上でラベルを付けました。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[0]": {
-      "h": "47eb4b5d2133",
-      "t": "**ここには音声アプリはありません。** DeskDive は手のレイヤーです。会話には接続済みのエージェントアプリが依然として必要であり、音声がある場合も DeskDive 自体ではなくそのエージェント経由になります。"
+      "h": "fc863493501e",
+      "t": "**音声入力には追加のセットアップが必要です。** whisper.cpp のような音声サービスをクラウドキーなしでコンピュータ上で動かすことも、クラウドプロバイダーを接続することもできます。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[1]": {
       "h": "1118038d4e75",
       "t": "**開発者向けツールです。** セットアップとは、アプリを開いて話すことではなく、エージェント CLI に DeskDive を登録するか、設定で MCP を配線することです。"
     },
     "alt:openai-skydive:app:deskdive.rev.bad[2]": {
-      "h": "e3438d063cbf",
-      "t": "**私たちのローカル Linux テストでは、編集は一度も発生しませんでした。** Dec 26, 2026 に DeskDive のローカル Ollama ブレインを使うと、最初のラウンドではそのマシンでモデルのターンが完了せず、入力したステップはすべて動作前に停止し、シートは変更されませんでした。グラフィックスカード上ではモデル呼び出しが完了しましたが、それでも答えも編集も生まれず、画面は Running のままで、Escape では実行を停止できませんでした。音声はテストされていません。バイナリの音声経路にはクラウドキーが必要であり、このテストでは使わないためです。クラウドプロバイダーもサインイン済みコーディングエージェントもテストされていません。"
+      "h": "f0d2b4c7697b",
+      "t": "**ローカルの Linux テストでは、編集は一度も行われませんでした。** 2026 年 12 月 26 日に DeskDive のローカル Ollama モデルを用いたところ、その最初のラウンドではそのマシンでモデルのターンが 1 回も完了しなかったため、入力されたステップはすべて実行前に止まり、シートは変更されませんでした。グラフィックスカードを使うとモデルの呼び出しは完了しましたが、回答も編集も生成されず、画面は Running のままとなり、Escape でも実行を停止できませんでした。音声、クラウドプロバイダー、サインイン済みのコーディングエージェントはテストしていません。"
     },
     "alt:openai-skydive:app:deskdive.rev.q[0].text": {
       "h": "2ae2a07d3852",
@@ -326,8 +326,8 @@
       "t": "DeskDive のほかにまだ何が必要ですか？"
     },
     "alt:openai-skydive:app:deskdive.rev.qa[0].a": {
-      "h": "4232d7cd9afc",
-      "t": "DeskDive を駆動するエージェントが必要です。開発者が挙げるコーディングエージェント（Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot CLI）のいずれかを MCP 経由で接続する、DeskDive が起動するインストール済みエージェント CLI、または loopback 上のローカル Ollama モデルです。そのいずれもなければ、DeskDive 単独では会話できません。DeskDive 自身の音声経路にはクラウドキーが必要なため、ローカル経路では未テストのままです。"
+      "h": "46216f9b14df",
+      "t": "操作役のエージェント: 製作者が挙げるコーディングエージェントのいずれか (Claude Code、Codex、OpenCode、Cursor、Antigravity、GitHub Copilot CLI) を MCP 経由で接続したもの、DeskDive が起動するインストール済みのエージェント CLI、または loopback 上のローカル Ollama モデル。いずれもなければ、DeskDive 単体では会話できません。ローカルでの音声入力には、whisper.cpp のような別途の文字起こしサービスを接続してください。"
     },
     "alt:openai-skydive:app:deskdive.rev.qa[0].sources[0]": {
       "h": "f04647c15c9e",
@@ -542,20 +542,20 @@
       "t": "2026年12月26日に、レンタルした Linux マシンで各無料オプションをテストしました（一部のステップは失敗後に再試行し、記録には試行ごとに注記があります）。キー不要のローカル経路で、同じ架空の Harbor Bakery スプレッドシートを LibreOffice Calc で使いました。Freefall はローカルビジョンモデルで入力し、Opensky は推奨ローカルモデルと合成音声ファイルを使い、DeskDive はローカル Ollama ブレインと入力プロンプトを使い、LocalDive は最初は最小（tiny）プロファイルで入力し、その後 NVIDIA L4 カードで推奨バランスプロファイルを使いました（どちらの場合も6ステップ中0件。誤った単価セルをクリックし、再試行しても保存シートは変わりませんでした）。すべての実行は Linux x86_64 ビルドを使いました。Freefall 0.3.2（Freefall-linux-x86_64.AppImage）、Opensky 0.9.18（Opensky-0.9.18-linux-x64.AppImage、製作者公式の Linux AppImage）、DeskDive 0.5.2（deskdive-x86_64-unknown-linux-gnu.tar.gz）、LocalDive 0.3.0（localdive-0.3.0-py3-none-any.whl、tiny の後に balanced プロファイル）です。実行ステップはインターネットをオフにして実行し、失敗したステップは停止して記録され、アカウント、有料キー、実際のマイクは使われませんでした。Skydive 自体は実行しませんでした。有料 ChatGPT プランが必要なため、その行は OpenAI の発表と料金ページから取得し、2026年12月26日に読み取りました。第1ラウンドではグラフィックスカードなしの小規模ローカルモデルを使ったため、ホストモデルや Mac と Windows について証明できることは限られます。LocalDive の中断、手戻し、取り消しステップはどちらのラウンドでも実演できませんでした。第2ラウンドは NVIDIA L4 グラフィックスカード付きのレンタル Linux マシンで、各アプリの推奨または推奨されるローカルモデルを使い、アクセシビリティをオンにして実行しました。Opensky の合成音声読み戻しは正しく、Escape で止まりました（マウスでは止まりませんでした）。しかし誤ったセルをクリックし、代わりに月曜日のマフィンに入力し（1830がそこに保存されました）、後で取り消しを求められると、保存されたシートにない2件の変更が完了したと虚偽の主張をしました。DeskDive の完了したモデル呼び出しは答えも編集も生まず、Escape でも止まりませんでした。Freefall のモデルは Linux バックグラウンドモードで毎回最初のコマンドで拒否されました。これは Mac 上の Freefall についてはあまり示していません。LocalDive のバランスプロファイルは依然として単価セルを選択し、発話リクエストは聞き間違えられて、行動の代わりに確認質問で答えられました。スプレッドシート1件、Linux 設定1件、ローカルモデルのみです。有料クラウドモデル、Mac、Windows はテストしておらず、それらの方がはるかにうまくいく可能性があります。"
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "3b21c68ae2d6",
-      "t": "OpenAI は Mac と Windows で Skydive と話すことを説明しています。当方は実行していません。Freefall の Linux ビルドには音声入力がなく、DeskDive の音声にはクラウドキーが必要なため、どちらもここでは音声でテストしませんでした。Opensky は録音済みの発話を聞き取り、グラフィックスカード上では金曜日の数量を正しく読み戻しました。LocalDive の音声はオフラインで動作しましたが、発話リクエストの両方を聞き間違え、行動する代わりに質問しました。"
+      "h": "26226ea2c543",
+      "t": "OpenAI は Mac と Windows での音声入力について説明しています。Skydive はまだ実行していません。DeskDive ではローカルでも実行できる別途の音声サービスが必要です。DeskDive と、Linux ビルドに音声入力がなかった Freefall では入力を行いました。Opensky はグラフィックスカード上で金曜日の数量を正しく読み返しました。LocalDive はオフラインでも動作しましたが、どちらのリクエストも聞き間違え、実行する代わりに質問しました。"
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "8bbe3e111ae0",
-      "t": "OpenAI は Skydive が話し終わる前に行動を始めることがよくあると言います。当方は実行していません。当方の Linux テストでは、アプリが文の途中で開始することを示すものはありませんでした。当方の音声は録音済みの完成文であったため、それを示すことはできず、Freefall は Linux ビルドに音声入力がないため入力でテストしました。"
+      "h": "fcca89cc5824",
+      "t": "OpenAI によれば、Skydive は話し終わる前に開始することがよくあります。まだ実行していません。Freefall のコマンドラインツールは途中経過の文字起こしから開始できます。DeskDive と LocalDive は最終的な文字起こしを待ってからタスクを開始します。Opensky がいつ開始するかは確認できませんでした。Linux でのテストは入力したリクエストか録音済みの文を使ったため、この点は確認できませんでした。"
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
       "t": "Linux 上でローカルモデルを使い、各無料アプリに架空のスプレッドシートの数値を1つ変更するよう依頼しましたが、どれも要求されたセルを正しく変更しませんでした。Opensky は誤ったセルを変更し、後で保存シートにない変更について成功したと主張しました。LocalDive は tiny モデルと balanced モデルのどちらでも入力ステップ6件中0件を完了しました。Freefall は Linux バックグラウンドモードでは編集せず、DeskDive はセルを編集することは決してありませんでした。その唯一目に見える成功はセルのハイライトでした。"
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "66e04045de63",
-      "t": "OpenAI は停止ボタン、Escape を2回、開始ショートカット、マウスを動かすことを挙げています。当方は実行していません。Linux では Escape で実行中の Opensky は止まりましたが、マウスを動かしても止まりませんでした。マウスの動きと Escape は Freefall や LocalDive の実行を止めませんでした（停止信号で Freefall が1回止まりました）。DeskDive については停止は実演されませんでした。"
+      "h": "3231d7f6a1b5",
+      "t": "OpenAI は停止ボタン、Escape を 2 回押すこと、開始ショートカット、マウスを動かすことを挙げています。Skydive はまだ実行していません。DeskDive は音声による停止コマンドを記載し、LocalDive は Stop ボタンを挙げていますが、どちらの Linux でも停止を実証できませんでした。Escape で Opensky は停止しました。停止信号で Freefall は 1 回停止しました。マウスを動かしても Opensky、Freefall、LocalDive は停止せず、Escape でも Freefall と LocalDive は停止しませんでした。"
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "dab31facc5e2",
@@ -712,6 +712,10 @@
     "cmp:openai-skydive:link[5]": {
       "h": "5f47b0a117e2",
       "t": "GitHub 上の LocalDive"
+    },
+    "alt:openai-skydive:app:deskdive.rev.qa[0].sources[1]": {
+      "h": "51eabd3ee4eb",
+      "t": "DeskDive の音声設定"
     }
   }
 }

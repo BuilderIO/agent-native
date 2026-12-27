@@ -422,7 +422,7 @@
     },
     "rev:filmcraft:qa[2][1]": {
       "h": "e700833df66f",
-      "t": "**C’est prévu.** FilmCraft enregistre automatiquement et conserve un journal des modifications récentes, mais nous n’avons pas provoqué de plantage pour vérifier.\\n\\nGardez une copie séparée des projets importants."
+      "t": "**C’est prévu.** FilmCraft enregistre automatiquement et conserve un journal des modifications récentes, mais nous n’avons pas provoqué de plantage pour vérifier.\n\nGardez une copie séparée des projets importants."
     },
     "rev:filmcraft:qa[2][2]": {
       "h": "f15928b0e461",

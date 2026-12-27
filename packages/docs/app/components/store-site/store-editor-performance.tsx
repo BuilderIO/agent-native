@@ -3,16 +3,16 @@ import { IconChevronDown } from "@tabler/icons-react";
 import type { PerformanceText } from "./guides/types";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { TimingChart, timingColor } from "./store-editor-timing";
+import { TimingChart, timingColor, speedWidth } from "./store-editor-timing";
 import {
   gradedTasks,
   matchedTasks,
   MeasurementsDownload,
   separateTestExtras,
-  speedScores,
+  ApartGrades,
   type Trial,
 } from "./store-fieldwork";
-import { Grade, GradedHeading } from "./store-grade";
+import { GradedHeading } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 // i18n-ignore: Only English reviews and the en-US Photoshop report render this chart.
@@ -24,21 +24,6 @@ const copy = {
   mini: "Speed by task",
 };
 const listed = new Intl.ListFormat("en");
-
-function ApartGrades({ trial }: { trial: Trial }) {
-  const apps = trial.runs.map((r) => r.app);
-  const scores = speedScores(apps, trial);
-  return (
-    <ul className="m-0 mb-4 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
-      {apps.map((app, i) => (
-        <li key={app} className="flex items-baseline gap-2">
-          {app}
-          <Grade value={scores[i]?.score ?? null} />
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function EditorPerformance({
   trial,
@@ -105,18 +90,7 @@ export function EditorPerformance({
                 <Highlights text={paragraph} />
               </p>
             ))}
-            {extra.apart && (
-              <>
-                <ApartGrades trial={extra} />
-                {[...new Set(Object.values(extra.gradeNotes ?? {}))].map(
-                  (note) => (
-                    <p key={note} className="m-0 text-sm">
-                      {note}
-                    </p>
-                  ),
-                )}
-              </>
-            )}
+            {extra.apart && <ApartGrades trial={extra} />}
           </div>
         ))}
       </div>
@@ -132,14 +106,15 @@ export function EditorPerformance({
         ))}
         <li className="ms-auto text-[var(--b-text-secondary)]">{copy.scale}</li>
       </ul>
-      {notes.map((note) => (
-        <p
-          key={note}
-          className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
-        >
-          {note}
-        </p>
-      ))}
+      {!trial.apart &&
+        notes.map((note) => (
+          <p
+            key={note}
+            className="mt-0 mb-5 max-w-[68ch] text-sm text-[var(--b-text-secondary)]"
+          >
+            {note}
+          </p>
+        ))}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden">
           <span className="block pt-4 group-open:hidden" aria-hidden="true">
@@ -149,11 +124,10 @@ export function EditorPerformance({
             <span
               className={
                 "gap-2 pb-1 sm:flex sm:gap-6 " +
-                (graded.length < 4 ? "flex" : "grid grid-cols-4")
+                (graded.length < 4 ? "flex" : "grid grid-cols-2 gap-y-4")
               }
             >
               {graded.map((row) => {
-                const fastest = Math.min(...row.values);
                 const [task, ...context] = (
                   text.shortLabels?.[row.task] ?? row.task
                 ).split("\n");
@@ -181,7 +155,7 @@ export function EditorPerformance({
                             timingColor(names, row.names.at(i) ?? "")
                           }
                           style={{
-                            width: (100 * fastest) / value + "%",
+                            width: speedWidth(row.values, value),
                           }}
                         />
                       </span>

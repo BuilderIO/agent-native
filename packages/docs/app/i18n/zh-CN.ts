@@ -4267,7 +4267,7 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
-    noImport: "仅测试打开 · 不支持导入",
+    noImport: "仅测试打开 · 未导入",
     overallBreakdown: "{{app}} 综合评级的计算方式",
     scoreBreakdown: "{{app}} 目前得分的计算方式",
     gradeWeight: "占评级的 {{n}}%",
@@ -4279,7 +4279,7 @@ const zhCN = {
     doesNotApply: "不适用",
     reference: "基准应用",
     referenceNote:
-      "基准应用（—）：它在“兼容性”一项的 100 分会计入“总体”，但这不是测试结果，也不计入已测试的百分比。",
+      "原应用是兼容性的评判基准，因此计算总体评分时，兼容性按满分计。我们没有单独测试它的兼容性，所以这一项不计入已测试的百分比。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

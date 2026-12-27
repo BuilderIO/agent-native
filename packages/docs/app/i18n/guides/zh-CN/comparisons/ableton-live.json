@@ -353,8 +353,8 @@
       "t": "**在导出的音频和 MIDI 每小节都能对齐之前，先保留 Live Set。**"
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "86fed132dc10",
-      "t": "我们还没测在任一款应用里拆开一个 Live Set。"
+      "h": "d9ea629efe59",
+      "t": "Helio 能让我们选中一个空的 Live Set，但没有打开它。我们还没有测试从 Live 导出的 MIDI 文件。"
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -381,8 +381,8 @@
       "t": "将您想保留的每条音轨从 Live 导出为音频。您可以在 openDAW 中裁剪和移动它，但**不能更改音符**。"
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "代码中没有 .als 加载器"
+      "h": "a9a550247530",
+      "t": "打不开 .als"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
@@ -449,8 +449,8 @@
       "t": "**如果你用内置音色制作节拍和编曲、教音乐，或想在浏览器中打开工作室，请选择 openDAW。**\n\n**如果你习惯先写旋律，再考虑制作，请选择 Helio。**\n\n**如果你需要合并人声的多次录音，或在舞台上依赖 VST 乐器，请继续使用 Ableton Live。**这两款免费应用都无法打开 Live Set。"
     },
     "cmp:ableton-live:method": {
-      "h": "994c51041285",
-      "t": "Ableton Live 是其自有格式的参照，因此我们没有单独测试。它在总体评分中按满分计算。\n\nHelio 没有开发评分，因为我们无法核实其更新记录中各版本的发布日期。\n\n我们阅读了 Helio 3.18 的代码。它可以打开 .helio 和 MIDI 文件，但没有发现读取 Live Sets 的功能。我们在 Mac 上构建了应用，但没有经过验证的空 Live Set 可供测试。openDAW 无法打开 Live Set。\n\n我们比较了 Ableton Live、openDAW 和 Helio 各自的功能、用户评价、价格和开发活跃度。我们依据源代码和开发者的帮助页面核查功能。\n\n用户反馈评分需要至少 10 份第一手报告。问题跟踪器通常会吸引遇到问题的人，因此我们只引用其中的内容，不将其计入评分。"
+      "h": "a620ae1a4f6e",
+      "t": "Ableton Live 是其自身格式的参照标准，所以我们没有单独测试它。它在 Overall 中算满分。\n\nHelio 没有 Development 评分，因为我们无法核实其变更列表中各个版本的发布日期。\n\nHelio 3.18 的代码中没有 Live Set 读取器。在 Mac 上，选中 Live 9.1.5 中的一个空 Set 后，我们被带回 Studio，却没有打开该项目。同一个命令打开了我们制作的一个 MIDI 文件。openDAW 也无法打开 Live Set。\n\n我们对 Ableton Live、openDAW 和 Helio 进行了比较，比较内容包括各自能做什么、人们如何评价它们、价格以及开发活跃程度。我们对照源代码和开发者的帮助页面核查了功能。\n\n反馈评分需要 10 份第一手报告。缺陷跟踪器会吸引遇到问题的人，所以其中的内容只作引用，永不评分。"
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -672,17 +672,9 @@
       "h": "6cd49c0652e4",
       "t": "还无法测试"
     },
-    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "我们没有经过验证的空 Live Set，也没有可在 Helio 中测试的 Live MIDI 导出文件。"
-    },
-    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "63a12c7d2401",
-      "t": "我们确认 openDAW 在七个月内有更新。我们无法确认其余五个月内有公开更新。"
+      "h": "86cc64b91436",
+      "t": "我们在 9 个月内确认了 openDAW 的更新。我们无法确定 12 月、1 月和 2 月的变更是否已经到达用户。"
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

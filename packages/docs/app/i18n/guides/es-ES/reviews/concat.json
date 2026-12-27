@@ -253,8 +253,8 @@
       "t": "Un vídeo terminado puede pasar de una aplicación a otra, pero no encontramos una forma de enviar una línea de tiempo editable de vuelta a CapCut."
     },
     "rev:concat:compat.table.caption": {
-      "h": "62a7fba11ee2",
-      "t": "No puntuamos esta importación porque no encontramos 10 proyectos de CapCut publicados con sus archivos multimedia originales. Solo nuestra edición de 18 segundos procedía de CapCut. No probamos proyectos cifrados o complejos, vídeos verticales de móvil, grabaciones de cámara en 4K ni HDR."
+      "h": "297be37047b5",
+      "t": "Esta importación no tiene nota, porque no pudimos encontrar 10 proyectos de CapCut publicados con sus medios originales. Concat abrió nuestra edición de 18 segundos y los tres proyectos de seis segundos con ambos cortes en su sitio. Mostró un aviso de audio en cada proyecto silencioso. Los clips no tenían pistas de audio. No hemos probado proyectos cifrados o complejos, grabaciones verticales de teléfono, grabaciones de cámara en 4K ni HDR."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "No probado"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "29e951f6f47c",
-      "t": "Probamos un proyecto que hicimos en CapCut. Para poner una nota hacen falta 10 proyectos publicados por otras personas con sus archivos multimedia originales."
+      "h": "775ed42eb7dd",
+      "t": "Concat abrió los cuatro proyectos sencillos que creamos en CapCut. Una nota necesita 10 proyectos publicados por otras personas con sus medios originales."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",

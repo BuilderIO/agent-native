@@ -213,7 +213,16 @@ it.each(reviews)(
     expect(section.includes('class="col-span-full min-w-0"')).toBe(
       columns === 2 && cards.some(Boolean),
     );
-    expect(prose.includes("user report highlight")).toBe(quotes.length > 0);
+    expect(prose.includes("user report highlight")).toBe(quotes.length > 2);
+    const leads = section.split('id="reports-' + review.id + '-more"')[0];
+    assert.isDefined(leads);
+    for (const kind of new Set(quotes.map((q) => q.kind))) {
+      expect(
+        quotes.some(
+          (q) => q.kind === kind && leads.includes('href="' + q.url + '"'),
+        ),
+      ).toBe(true);
+    }
     // oracle-change: The “In their words” heading is gone, so there is nothing left to count.
     expect(prose).not.toContain("**");
     for (const { text, url, source } of quotes) {

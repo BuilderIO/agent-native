@@ -353,8 +353,8 @@
       "t": "**書き出したオーディオと MIDI が小節ごとに揃うまでは** Live Set を残しておきましょう。"
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "86fed132dc10",
-      "t": "どちらのアプリでも Live Set を分解することはテストしていません。"
+      "h": "d9ea629efe59",
+      "t": "Helio では空の Live Set を選択できましたが、開くことはできませんでした。Live からエクスポートされた MIDI はまだテストしていません。"
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -381,8 +381,8 @@
       "t": "Live から残したいトラックをそれぞれオーディオとして書き出します。openDAW ではトリミングや移動ができますが、**ノートは変更できません**。"
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "コード内に .als ローダーなし"
+      "h": "a9a550247530",
+      "t": ".als を開けない"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
@@ -449,8 +449,8 @@
       "t": "内蔵音源でビートやアレンジを作る人、音楽を教える人、ブラウザーで開けるスタジオを使いたい人には、**openDAW がおすすめです**。\n\nまずメロディーを作り、制作はあとで進めたい人には、**Helio がおすすめです**。\n\nボーカルテイクをコンピングする人や、ステージで VST 音源を使う人は、**Ableton Live を使い続けましょう**。どちらの無料アプリも Live Set は開けません。"
     },
     "cmp:ableton-live:method": {
-      "h": "994c51041285",
-      "t": "Ableton Live は独自形式の基準となるため、個別にはテストしていません。「総合」では満点として扱います。\n\nHelio は、変更履歴に記載されたバージョンのリリース日を確認できなかったため、「開発」の評価はありません。\n\nHelio 3.18 のコードを調べたところ、.helio と MIDI ファイルを開けましたが、Live Set を読み込む機能はありませんでした。Mac でアプリをビルドしましたが、動作確認済みの空の Live Set がなく、読み込みテストはできませんでした。openDAW は Live Set を読み込めません。\n\nAbleton Live、openDAW、Helio を、各アプリでできること、ユーザーの評価、料金、開発の活発さで比較しました。機能はソースコードと開発元のヘルプページで確認しました。\n\nユーザー評価を付けるには、実体験に基づく報告が10件必要です。バグトラッカーには問題を抱えた人が集まりやすいため、報告は引用のみとし、点数には含めていません。"
+      "h": "a620ae1a4f6e",
+      "t": "Ableton Live は自身のフォーマットの基準であるため、別途テストしませんでした。Overall では満点として数えます。\n\nHelio には Development の評価がありません。変更リストにあるバージョンのリリース日を確認できなかったためです。\n\nHelio 3.18 のコードには Live Set リーダーがありません。Mac では、Live 9.1.5 の空の Set を選択すると、プロジェクトを開かずに Studio に戻りました。同じコマンドで、私たちが作った MIDI ファイルは開けました。openDAW も Live Set を開けません。\n\nAbleton Live、openDAW、Helio は、それぞれ何ができるか、人々の評価、価格、開発の活発さで比較しました。機能はソースコードと製作者のヘルプページで確認しました。\n\nフィードバック評価には 10 件の第一手のレポートが必要です。バグトラッカーは問題を抱えた人を集めるため、引用はしますが評価には使いません。"
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -672,17 +672,9 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Helio でテストできる、動作確認済みの空の Live Set や Live からの MIDI 書き出しファイルはありませんでした。"
-    },
-    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "63a12c7d2401",
-      "t": "openDAW の更新を7か月分確認しました。他の5か月については公開更新を確認できませんでした。"
+      "h": "86cc64b91436",
+      "t": "openDAW の更新を 9 か月確認しました。12月、1月、2月の変更がユーザーに届いたかどうかは確認できませんでした。"
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

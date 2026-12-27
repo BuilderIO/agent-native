@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "वायरफ़्रेम और ऐप डिज़ाइन के लिए"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "हमने Graphviz Online के मार्च अपडेट की पुष्टि की। हम अन्य ग्यारह महीनों में वेब संपादक के अपडेट सत्यापित नहीं कर सके।"
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online टेक्स्ट से डायग्राम का लेआउट बनाता है, जबकि विज़ुअल एडिटर में आकृतियाँ रखी जाती हैं। इसलिए किसी लेबल को बदलने का तरीका अलग होता है।"

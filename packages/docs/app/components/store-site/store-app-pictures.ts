@@ -408,6 +408,15 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "The same design editor fitness homepage in dark mode, with the layers panel on the left and the selected button settings on the right",
     },
   ],
+  clips: [
+    {
+      lead: true,
+      src: "/store-preview/guides/clips/clips-cut.webp",
+      width: 2880,
+      height: 1800,
+      alt: "A screen recording in Clips with the beginning and end trimmed on the timeline below the video",
+    },
+  ],
   helio: [
     {
       src: "/store-preview/apps/helio.webp",

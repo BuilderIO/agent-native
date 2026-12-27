@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "para crear wireframes y diseños de apps"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Confirmamos una actualización de Graphviz Online en marzo. No pudimos verificar actualizaciones del editor web en los otros once meses."
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online organiza los diagramas a partir de texto, mientras que los editores visuales permiten colocar formas. Por eso, cambiar una etiqueta requiere un proceso distinto."

@@ -94,8 +94,8 @@
       "t": "Yogurt folgte beiden Planänderungen in allen drei Live-Anrufen unter Linux, aber **nur die erste Zusammenfassung hatte jeden Namen und jedes Datum richtig**. Die zweite nannte Jon „Client“ und ließ die Frist aus der E-Mail weg. Die dritte legte den Launch auf den falschen Wochentag."
     },
     "alt:granola:app:yogurt.rev.good[0]": {
-      "h": "5deb1d660d08",
-      "t": "**Sie können Ihren Granola-Verlauf mitbringen.** Yogurt nimmt die Datei, die Granola Ihnen per E-Mail sendet, bei jedem Granola-Plan. Wir haben es nicht ausprobiert."
+      "h": "8928871796a6",
+      "t": "**Sie können Ihren Granola-Verlauf mitbringen.** Yogurt akzeptiert die Datei, die Granola Ihnen per E-Mail sendet, in jedem Granola-Tarif. Es behielt jeden Titel, jedes Datum, jede Notiz, jede Zusammenfassung und jeden Sprecher aus unserer erfundenen Datei, aber wir haben keinen echten Export getestet."
     },
     "alt:granola:app:yogurt.rev.good[1]": {
       "h": "5b3cbcf51171",
@@ -163,7 +163,7 @@
     },
     "alt:granola:app:yogurt.rev.qa[1].a": {
       "h": "e81622d06261",
-      "t": "**Mindestens 8 GB Arbeitsspeicher.** Laut Yogurt lässt sich mit 16 GB oder mehr in der Regel ein größeres Modell ausführen, das bessere Notizen schreibt.\\n\\nEs läuft auf Macs mit Apple Silicon, Windows 10 oder neuer und Ubuntu 22.04 oder neuer."
+      "t": "**Mindestens 8 GB Arbeitsspeicher.** Laut Yogurt lässt sich mit 16 GB oder mehr in der Regel ein größeres Modell ausführen, das bessere Notizen schreibt.\n\nEs läuft auf Macs mit Apple Silicon, Windows 10 oder neuer und Ubuntu 22.04 oder neuer."
     },
     "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
       "h": "cc1fbc1f1c4c",
@@ -350,12 +350,12 @@
       "t": "Wie Sie aus Granola exportieren"
     },
     "alt:granola:compat.table.takeaway": {
-      "h": "86c2d1958ad5",
-      "t": "Verlangen Sie den Export von Granola, **bevor Sie Ihr Konto löschen**."
+      "h": "c4761067c40e",
+      "t": "**Yogurt behielt die Titel und Daten unserer erfundenen Besprechungen, und Anarlog nicht.** Fordern Sie den Export bei Granola an, bevor Sie Ihr Konto löschen."
     },
     "alt:granola:compat.table.caption": {
-      "h": "c361c65bc07f",
-      "t": "Wir haben nicht versucht, eine Granola-Bibliothek zu verschieben, weil das ein Granola-Konto mit echten Besprechungen darin braucht."
+      "h": "5c104c3afada",
+      "t": "Wir haben die Besprechungen in unserer CSV erfunden. Wir haben noch nicht versucht, eine echte Granola-Bibliothek zu übertragen, weil dafür ein Granola-Konto mit echten Besprechungen nötig ist."
     },
     "alt:granola:compat.table.col[0]": {
       "h": "2f1880d34b1c",
@@ -370,28 +370,28 @@
       "t": "Was zu erwarten ist"
     },
     "alt:granola:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "abf978a686a8",
+      "t": "Alles in unserer CSV behalten"
     },
     "alt:granola:compat.table.row[0].c[1]": {
       "h": "68762f66f10c",
       "t": "Granolas CSV-Datei oder eine direkte Verbindung"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "f800bfb81e36",
-      "t": "Die CSV funktioniert mit jedem Granola-Plan. Yogurt behob im December 2026 einen Fehler, der direkte Importe ältere Besprechungen verpassen ließ, aktualisieren Sie es also zuerst und zählen Sie danach Ihre Besprechungen."
+      "h": "4142039ba1aa",
+      "t": "Erwarten Sie Titel, Daten, Notizen, Zusammenfassungen und Sprecher aus der CSV. Aktualisieren Sie Yogurt vor einem direkten Import zuerst und zählen Sie Ihre Besprechungen danach, denn ein im Dezember 2026 behobener Fehler führte dazu, dass ältere Besprechungen übersehen wurden."
     },
     "alt:granola:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "82a27b7d522d",
+      "t": "Titel und Daten verloren"
     },
     "alt:granola:compat.table.row[1].c[1]": {
-      "h": "c40db27337b2",
-      "t": "Granolas Export-Datei"
+      "h": "b52e98e62673",
+      "t": "Die CSV-Datei von Granola. Die Option erschien erst, nachdem die Granola-App installiert war."
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "cb43ee24877a",
-      "t": "Anarlog sagt, es behalte Titel, Daten, Notizen, Zusammenfassungen, Transkripte und Sprecher, wenn die Datei sie enthält."
+      "h": "285daac0d204",
+      "t": "Notizen, Zusammenfassungen und Transkripte wurden übernommen, aber **jede Besprechung wurde nach der Datei benannt und hatte kein Datum**. Bewahren Sie die CSV auf, damit Sie sie unterscheiden können."
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -435,11 +435,11 @@
     },
     "cmp:granola:takeaway": {
       "h": "1fd9d49b364e",
-      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte jedes Mal jede Aufgabe und jede Frist richtig, und es braucht kein Konto und kein zweites Programm. Es fügte auch Details hinzu, die niemand gesagt hat, also lies sie sorgfältig durch, bevor du sie weiterschickst.\\n\\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deinen Granola-Verlauf mitbringen willst. Es hat die höchste Bewertung, weil es mehr Funktionen bietet. Die Bewertungen berücksichtigen nicht, wie gut jede App unserem Anruf gefolgt ist. Prüfe also Namen, Daten und Zuständigkeiten anhand des Transkripts.\\n\\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\\n\\n**Bleib bei Granola, wenn du Notizen auf deinem Telefon machst** oder sie mit einem Team teilst. Keine dieser drei Apps hat eine Telefon-App, die sich so leicht installieren lässt."
+      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte jedes Mal jede Aufgabe und jede Frist richtig, und es braucht kein Konto und kein zweites Programm. Es fügte auch Details hinzu, die niemand gesagt hat, also lies sie sorgfältig durch, bevor du sie weiterschickst.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deinen Granola-Verlauf mitbringen willst. Es hat die höchste Bewertung, weil es mehr Funktionen bietet. Die Bewertungen berücksichtigen nicht, wie gut jede App unserem Anruf gefolgt ist. Prüfe also Namen, Daten und Zuständigkeiten anhand des Transkripts.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Telefon machst** oder sie mit einem Team teilst. Keine dieser drei Apps hat eine Telefon-App, die sich so leicht installieren lässt."
     },
     "cmp:granola:method": {
-      "h": "46b3a1f164c2",
-      "t": "Wir haben einen kurzen Projektanruf zwischen zwei Personen, Maya und Jon, erfunden und ihn mit Computerstimmen abgespielt. Jon verschiebt eine Deadline und Maya übergibt eine Aufgabe an Sam, sodass eine App zwei Änderungen nachverfolgen muss.\n\nUnter Linux haben Meetily 0.5.1, Anarlog 2.0.22 und Yogurt 0.3.126 den Anruf jeweils dreimal live aufgezeichnet, während das Internet ausgeschaltet war. Wir haben das offizielle Linux-AppImage des Herstellers von Yogurt ausgeführt. Meetily schrieb seine Zusammenfassungen mit Qwen 3.5 4B und Yogurt mit GPT-OSS 20B. Für Anarlog verwendeten wir Whisper Small für das Transkript und probierten zwei Modelle in Ollama für die Zusammenfassung aus, Llama 3.2 und Qwen 3.5 4B. Qwen benötigte ein längeres Textlimit, und wir hatten eines seiner drei Transkripte vor diesem Versuch korrigiert.\n\nAuf einem Mac verwandelten Meetily und Yogurt jeweils eine hochgeladene Aufnahme desselben Anrufs mit unterschiedlichen Stimmen in Notizen. Yogurt fasste seine Datei dreimal mit Gemma 4 E4B zusammen und Meetily seine Datei einmal mit Qwen 3.5 4B. Das waren Uploads und keine Live-Anrufe, lesen Sie die Ergebnisse daher nicht als Rangfolge und vergleichen Sie sie nicht mit Linux. Wir haben keine Anarlog-Notizen von einem Mac. Sein Import über die Befehlszeile lief in unserer separaten Testumgebung nicht, und diese separate Testumgebung kann der Grund dafür sein, und wir haben nicht versucht, aus dem Fenster der App zu importieren.\n\nDas Linux-Paket von Meetily kollidierte mit einem anderen Programm auf unserem Computer, daher haben wir es von Hand entpackt.\n\nWir haben die Dokumentation, den öffentlichen Code und die Preise der Hersteller am 26. Dezember 2026 gelesen. Wir haben kein Granola-Konto verwendet und diesen Anruf nicht an Granola abgespielt, daher stammen alle Informationen zu Granola von seinen eigenen Seiten.\n\nDie Zitate stammen aus Supportanfragen auf GitHub, wo Menschen meist über Probleme schreiben. Wir zählen sie nicht als Rezensionen."
+      "h": "77b13912c286",
+      "t": "Wir haben einen kurzen Projektanruf zwischen zwei Personen, Maya und Jon, erfunden und ihn mit Computerstimmen abgespielt. Jon verschiebt eine Frist und Maya übergibt eine Aufgabe an Sam, sodass eine App zwei Änderungen verfolgen muss.\n\nUnter Linux haben Meetily 0.5.1, Anarlog 2.0.22 und Yogurt 0.3.126 den Anruf jeweils dreimal live aufgezeichnet, wobei das Internet ausgeschaltet war. Wir haben das offizielle Linux-AppImage von Yogurt des Herstellers ausgeführt. Meetily schrieb seine Zusammenfassungen mit Qwen 3.5 4B und Yogurt mit GPT-OSS 20B. Für Anarlog haben wir Whisper Small für das Transkript verwendet und zwei Modelle in Ollama für die Zusammenfassung getestet, Llama 3.2 und Qwen 3.5 4B. Qwen benötigte ein höheres Textlimit und wir hatten eines seiner drei Transkripte vor diesem Versuch korrigiert.\n\nAuf einem Mac haben Meetily und Yogurt jeweils eine hochgeladene Aufnahme desselben Anrufs mit anderen Stimmen in Notizen umgewandelt. Yogurt fasste seine Datei dreimal mit Gemma 4 E4B zusammen und Meetily fasste seine Datei einmal mit Qwen 3.5 4B zusammen. Das waren Uploads und keine Live-Anrufe, lesen Sie die Ergebnisse daher nicht als Rangfolge und vergleichen Sie sie nicht mit Linux. Wir haben keine Anarlog-Notizen aus einer Aufnahme auf einem Mac. Der Audioimport über die Befehlszeile lief in unserer separaten Testumgebung nicht, was der Grund sein kann, und wir haben den Audioimport aus dem App-Fenster nicht versucht.\n\nFür den Umzug von Granola haben wir CSV-Dateien im Layout erstellt, das Yogurt liest, und sie in Yogurt 0.3.126 und Anarlog 2.0.22 auf einem Apple-Silicon-Mac importiert. Jede App erhielt in jeder der drei Runden zehn erfundene Besprechungen und wir haben sie alle nach dem erneuten Öffnen der App überprüft.\n\nYogurt behielt Titel, Datum, Notiz, Zusammenfassung und Transkript mit Sprechern für alle 30. Anarlog übernahm alle 30 und behielt die Notizen, Zusammenfassungen, gesprochenen Zeilen und Sprecher, aber jeder Titel wurde zum Dateinamen und die Startzeit blieb leer.\n\nDer Markdown-Export von Anarlog über die Befehlszeile behielt den Text aller 30, aber nicht die ursprünglichen Titel, Daten oder Sprechernamen. Diese Zählungen verändern keine Bewertung.\n\nDas Linux-Paket von Meetily kollidierte mit einem anderen Programm auf unserem Rechner, daher haben wir es von Hand entpackt.\n\nWir haben die Dokumentation, den öffentlichen Code und die Preise der Hersteller am 26. Dezember 2026 gelesen. Wir haben kein Granola-Konto verwendet oder diesen Anruf dort abgespielt, daher stammen alle Informationen zu Granola von dessen eigenen Seiten.\n\nDie Zitate stammen aus Support-Anfragen auf GitHub, wo Menschen meist über Probleme schreiben. Wir zählen sie nicht als Bewertungen."
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -478,12 +478,12 @@
       "t": "Granola speichert den Ton nie. Alle drei kostenlosen Apps behalten ihn zunächst auf Ihrem Computer. Sie können das in Yogurt ausschalten oder wählen, wie lange Anarlog ihn behält."
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "056b90894b19",
-      "t": "Yogurt akzeptiert MP3-, M4A- und WAV-Dateien. Anarlog akzeptiert auch einige andere und fertige Transkripte. Meetilys Import ist in der Beta-Phase. Auf einem Mac haben Meetily und Yogurt jeweils eine kurze WAV-Datei ohne Mikrofonzugriff in ein Transkript umgewandelt. Wir haben kein Importergebnis für Anarlog."
+      "h": "34fcdeda2ed9",
+      "t": "Yogurt akzeptiert MP3-, M4A- und WAV-Dateien. Anarlog akzeptiert außerdem einige andere Formate und fertige Transkripte. Der Import von Meetily befindet sich in der Beta-Phase. Auf einem Mac haben Meetily und Yogurt jeweils eine kurze WAV-Datei ohne Mikrofonzugriff in ein Transkript umgewandelt. Wir haben kein Ergebnis für den Audioimport von Anarlog."
     },
     "cmp:granola:row:import-granola.note": {
-      "h": "7bca75866415",
-      "t": "Yogurt liest die CSV, die Granola Ihnen per E-Mail sendet, bei jedem Plan. Anarlog führt Granola unter den Apps auf, aus denen es importieren kann. Wir fanden in Meetily keinen Granola-Import, und wir haben die anderen beiden nicht ausprobiert."
+      "h": "0470763dd160",
+      "t": "Yogurt behielt alles in unserer erfundenen Granola-CSV, einschließlich Titel, Daten und Sprecher. Anarlog behielt die Notizen, Zusammenfassungen und Transkripte, benannte aber jede Besprechung nach der Datei und ließ das Datum aus. Wir haben in Meetily keinen Granola-Import gefunden. Wir haben keinen echten Granola-Export versucht."
     },
     "cmp:granola:row:offline.note": {
       "h": "56b6971630ee",
@@ -498,8 +498,8 @@
       "t": "Yogurt verschlüsselt die Notiz, bevor es sie hochlädt, und Links halten bis zu 30 Tage. Jeder mit dem Link kann sie lesen. Anarlog braucht Pro. Wir fanden in kostenlosem Meetily keine Freigabe-Links."
     },
     "cmp:granola:row:phone.note": {
-      "h": "30d23c39f617",
-      "t": "Granola hat iPhone- und Android-Apps. Yogurts iPhone-App ist nicht im App Store, sodass Sie sie von einem Mac mit Xcode installieren. Anarlogs Code enthält eine Telefon-App, aber sein Download-Guide behandelt nur Computer."
+      "h": "25d92893a8d2",
+      "t": "Granola hat Apps für iPhone und Android. Die iPhone-App von Yogurt ist nicht im App Store, daher installieren Sie sie über einen Mac mit Xcode. Anarlog hat Code für eine Handy-App, aber wir haben dafür keinen öffentlichen Download gefunden."
     },
     "cmp:granola:row:linux.note": {
       "h": "f6a5a3c27d0b",

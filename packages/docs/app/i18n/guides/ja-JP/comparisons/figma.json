@@ -261,24 +261,20 @@
       "t": "**ローカルの .fig ファイルで見出しやボタンをすばやく変更するなら、OpenPencil が便利です**。"
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencilのキャンバスに、展示会のプログラム、ポスター、チケットのデザインを横に並べた画面。どれにも北斎の富士山の版画が使われています。右側にはオプションの Export sets Mod による PNG 1×、2×、3×、SVG ボタンが表示されています。"
+      "h": "541823f5d23f",
+      "t": "OpenPencil の IT-Wallet デザインで、見出しの下のテキストが選択されており、5 つのフォントフェイスが利用できないか置き換えられていると警告しています"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
-    },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
+      "h": "6072f982b94c",
+      "t": "OpenPencil で IT-Wallet ヘッダーが選択されており、Color、Navigation、User Status のオプションと、5 つのフォントが不足しているか置き換えられているという警告が表示されています"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil の架空の Weekend ferry カードです。オレンジの Boarding バッジとラベルが Book seats ボタンを越えて右にドラッグされ、開始位置に戻されます。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -803,6 +799,30 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "alt:figma:app:openpencil.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+    },
+    "alt:figma:app:openpencil.slides[3].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil の作られた Weekend ferry カード。オレンジの Boarding バッジを選択し、Fill の横のプラスをクリックすると、オレンジを覆う灰色の塗りが追加されます。Edit メニューの Undo でオレンジが戻ります。"
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "3d8669fd2d68",
+      "t": "編集するにはテキストを選択してください。ここでは 5 つのフォントが不足しているか置き換えられていると OpenPencil が警告しています。"
+    },
+    "alt:figma:app:openpencil.slides[1].caption": {
+      "h": "bb06c9f31f99",
+      "t": "ヘッダーコンポーネントが選択されており、同じフォントの警告が表示されています。"
     }
   }
 }

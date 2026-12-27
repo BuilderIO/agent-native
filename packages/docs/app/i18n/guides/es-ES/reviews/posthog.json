@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "Embudo de la página de inicio al registro (datos de muestra)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "Un panel de PostHog con registros semanales, registros por país, un gráfico de activación y una tabla de retención de nuevos usuarios (datos de ejemplo)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "Panel de métricas clave (datos de ejemplo)."
     }
   }
 }

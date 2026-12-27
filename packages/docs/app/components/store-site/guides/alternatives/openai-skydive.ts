@@ -232,7 +232,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
         },
       ],
       intro:
-        "DeskDive is a free, open-source desktop-control tool for Linux, Mac and Windows. It gives a coding agent you already use, or a local Ollama model, eyes and hands on your desktop over MCP. Its own voice path needs a cloud key, so the local route is text only.",
+        "DeskDive is a free, open-source desktop-control tool for Linux, Mac and Windows. It gives a coding agent you already use, or a local Ollama model, eyes and hands on your desktop over MCP. For voice input, you need to connect a speech service.",
       review: {
         intro:
           "DeskDive’s maker sells **control staying with you**: moving your mouse or pressing a key pauses automation, and risky actions wait at a local Confirm dialog.",
@@ -251,16 +251,20 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           "**Guide mode only points.** The maker says Guide mode highlights targets on screen without clicking unless you switch modes, and the floating HUD is hidden from screenshots. We saw the highlight half work on Linux on Dec 26, 2026: DeskDive labelled the Friday croissants cell on screen with no click and no cell change.",
         ],
         bad: [
-          "**There is no voice app here.** DeskDive is the hands layer: you still need a connected agent app for conversation, and any voice would come through that agent, not DeskDive itself.",
+          "**Voice takes extra setup.** You can run a speech service such as whisper.cpp on your computer without a cloud key, or connect a cloud provider.",
           "**It is a developer tool.** Setup means registering DeskDive with an agent CLI or wiring MCP by config, not opening an app and talking.",
-          "**On our local Linux test, no edit ever happened.** With DeskDive’s local Ollama brain on Dec 26, 2026, no model turn completed on that machine in that first round, so every typed step stopped before acting and the sheet never changed. On a graphics card the model calls completed, but still produced no answer and no edit, the screen stayed on Running, and Escape did not stop the run. Voice was not tested: the binary’s voice path needs a cloud key, which this test does not use. Cloud providers and signed-in coding agents were not tested either.",
+          "**On our local Linux test, no edit ever happened.** With DeskDive’s local Ollama brain on Dec 26, 2026, no model turn completed on that machine in that first round, so every typed step stopped before acting and the sheet never changed. On a graphics card the model calls completed, but still produced no answer and no edit, the screen stayed on Running, and Escape did not stop the run. We didn’t test voice, cloud providers or signed-in coding agents.",
         ],
         questions: [
           {
             q: "What do I still need besides DeskDive?",
-            a: "An agent to drive it: one of the coding agents the maker lists (Claude Code, Codex, OpenCode, Cursor, Antigravity or GitHub Copilot CLI) connected over MCP, an installed agent CLI DeskDive launches, or a local Ollama model on loopback. Without one of those, DeskDive alone does not converse. DeskDive’s own voice path needs a cloud key, so it stays untested on the local route.",
+            a: "An agent to drive it: one of the coding agents the maker lists (Claude Code, Codex, OpenCode, Cursor, Antigravity or GitHub Copilot CLI) connected over MCP, an installed agent CLI DeskDive launches, or a local Ollama model on loopback. Without one of those, DeskDive alone does not converse. For local voice input, connect a separate transcription service such as whisper.cpp.",
             sources: [
               ["DeskDive README", "https://github.com/lymvista/DeskDive"],
+              [
+                "DeskDive speech settings",
+                "https://github.com/lymvista/DeskDive/blob/629a2292328dca6d7052e32d193662d581e40d87/docs/configuration.md#L402",
+              ],
             ],
           },
           {

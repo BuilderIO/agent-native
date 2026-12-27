@@ -101,8 +101,8 @@
       "t": "我們在 Mac 上將 Helio 的一段 16 個音符的旋律匯出後，所有音高、起始時間和音符長度都與原先編寫的一樣。每個音符的 MIDI 力度從 96 降到 95。"
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "我們閱讀了 Helio 3.18 的原始碼：開啟對話框支援 .helio 和 MIDI 檔案，程式碼中沒有 Live Set 的載入器。我們在 Mac 上建置了 Helio 3.18，但沒有經過驗證的空白 Live Set 可供測試。"
+      "h": "53704dfd55fb",
+      "t": "在 Mac 上的 Helio 3.18 中，我們在「Open a project」選了一個空白的 Ableton Live 9.1.5 Set。Helio 回到 Studio，而未加入該專案。同一指令開啟了我們的兩音符 MIDI 檔案。我們在 Helio 的程式碼中找不到 Live Set 讀取器。"
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -417,14 +417,6 @@
       "t": "我們沒有為 Ableton Live 計時，因為我們沒有已登入的版本。"
     },
     "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "我們沒有經過驗證的空白 Live Set，也沒有 Live 匯出的 MIDI 檔案可在 Helio 中測試。"
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },

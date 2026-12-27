@@ -733,12 +733,12 @@
       "t": "Ainda não é possível testar"
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "3068b9975ef3",
-      "t": "Os criadores do Jan não oferecem uma forma de importar chats anteriores, então não pudemos testar a transferência de chats de receitas para o Jan."
+      "h": "cd7a4fa83da1",
+      "t": "O Jan 0.8.8 indexou o texto de todos os 10 arquivos em cada um dos três novos projetos em um Mac. Nós mesmos criamos os arquivos, então não há nota. Não testamos respostas sobre os arquivos nem importamos conversas anteriores do ChatGPT."
     },
     "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Não avaliado"
     },
     "gr:alternatives/chatgpt:Jan:Performance.s": {
       "h": "e5b8095568df",

@@ -548,14 +548,6 @@
       "h": "6f24b2e49e8a",
       "t": "pour les maquettes filaires et la conception d’applications"
     },
-    "gr:reviews/graphviz:Graphviz Online:Development.s": {
-      "h": "2ca086dbfb2c",
-      "t": "Nous avons confirmé une mise à jour de Graphviz Online en mars. Nous n’avons pas pu vérifier de mises à jour de l’éditeur web dans les onze autres mois."
-    },
-    "gr:reviews/graphviz:Graphviz Online:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun enregistrement public"
-    },
     "gr:reviews/graphviz:Graphviz Online:Performance.s": {
       "h": "f2a817bed0cf",
       "t": "Graphviz Online crée des diagrammes à partir de texte, tandis que les éditeurs visuels permettent de placer des formes. Modifier une étiquette demande donc un travail différent."

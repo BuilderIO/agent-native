@@ -181,12 +181,12 @@
       "t": "O OpenClaw é um assistente de código aberto que você executa por conta própria, **feito para pequenas tarefas recorrentes e arquivos de memória que você pode editar**."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
-      "h": "a14abee8aca8",
-      "t": "OpenClaw com uma conversa sobre faturas vencidas à esquerda e um painel com um gráfico e uma lista de clientes à direita"
+      "h": "52395d45a112",
+      "t": "Automação do OpenClaw para notícias semanais sobre telescópio, ativa em um agendamento de segunda-feira de manhã para um chat, ainda sem atividade"
     },
     "alt:manus:app:openclaw.slides[1].alt": {
-      "h": "90cd7585fb80",
-      "t": "Conversa no OpenClaw com uma tabela que compara os custos de Victoria e Vancouver e, mais tarde, um alerta de que as tarifas caíram"
+      "h": "a14abee8aca8",
+      "t": "OpenClaw com uma conversa sobre faturas vencidas à esquerda e um painel com um gráfico e uma lista de clientes à direita"
     },
     "alt:manus:app:openclaw.rev.intro": {
       "h": "c7896c14db36",
@@ -667,6 +667,10 @@
     "cmp:manus:fb[1].q[4].source": {
       "h": "e0d9042b83aa",
       "t": "Bluesky, março de 2026"
+    },
+    "alt:manus:app:openclaw.slides[2].alt": {
+      "h": "90cd7585fb80",
+      "t": "Conversa no OpenClaw com uma tabela que compara os custos de Victoria e Vancouver e, mais tarde, um alerta de que as tarifas caíram"
     }
   }
 }

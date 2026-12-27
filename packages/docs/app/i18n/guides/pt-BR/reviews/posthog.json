@@ -507,6 +507,14 @@
     "rev:posthog:story:funnels.img[0].detail": {
       "h": "dfc7cec91641",
       "t": "Funil da página inicial ao cadastro (dados de amostra)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "Um painel do PostHog com cadastros semanais, cadastros por país, um gráfico de ativação e uma tabela de retenção de novos usuários (dados de exemplo)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "Painel de métricas principais (dados de exemplo)."
     }
   }
 }

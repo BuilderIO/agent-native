@@ -691,6 +691,10 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja mit den Ausstellungsaufgaben in einer Tabelle"
+    },
+    "alt:todoist:app:super-productivity.slides[0].caption": {
+      "h": "4dae5bf2ee75",
+      "t": "Bei der Skizze des Gartenlayouts sind bisher 1 Minute vergangen, gegenüber einer Schätzung von 30 Minuten."
     }
   }
 }

@@ -261,24 +261,20 @@
       "t": "स्थानीय .fig फ़ाइल में हेडिंग या बटन में जल्दी बदलाव करने के लिए **OpenPencil अच्छा विकल्प है**।"
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil के कैनवस पर तीन डिज़ाइन साथ-साथ हैं: एक प्रदर्शनी प्रोग्राम, एक पोस्टर और एक टिकट। तीनों पर माउंट फ़ूजी की होकुसाई की प्रिंट है। वैकल्पिक Export sets मॉड दाईं ओर PNG 1×, 2×, 3× और SVG बटन जोड़ता है।"
+      "h": "541823f5d23f",
+      "t": "OpenPencil में IT-Wallet डिज़ाइन के शीर्षक के नीचे चुना गया टेक्स्ट, जो चेतावनी देता है कि पाँच फ़ॉन्ट फेस अनुपलब्ध हैं या बदले गए हैं"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
-    },
-    "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
+      "h": "6072f982b94c",
+      "t": "OpenPencil में Color, Navigation और User Status विकल्पों के साथ चुना गया IT-Wallet हेडर और पाँच अनुपस्थित या बदले हुए फ़ॉन्टों के बारे में चेतावनी"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
+      "h": "621c5cce1b39",
+      "t": "OpenPencil में काल्पनिक Weekend फ़ेरी कार्ड। नारंगी Boarding बैज और उसका लेबल Book seats बटन से आगे दाईं ओर खींचे जाते हैं, फिर अपने प्रारंभिक स्थान पर वापस।"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -803,6 +799,30 @@
     "gr:alternatives/figma:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
+    },
+    "alt:figma:app:openpencil.slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
+    },
+    "alt:figma:app:openpencil.slides[3].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil में बनाया Weekend ferry कार्ड। नारंगी Boarding बैज चुनकर Fill के बगल में प्लस पर क्लिक करने से धूसर फ़िल जुड़ता है जो नारंगी को ढकता है। Edit मेनू में Undo नारंगी वापस लाता है।"
+    },
+    "alt:figma:app:openpencil.slides[0].caption": {
+      "h": "3d8669fd2d68",
+      "t": "संपादित करने के लिए टेक्स्ट चुनें। OpenPencil चेतावनी देता है कि यहाँ पाँच फ़ॉन्ट अनुपस्थित या बदले हुए हैं।"
+    },
+    "alt:figma:app:openpencil.slides[1].caption": {
+      "h": "bb06c9f31f99",
+      "t": "एक चुना गया हेडर कंपोनेंट, उसी फ़ॉन्ट चेतावनी के साथ।"
     }
   }
 }

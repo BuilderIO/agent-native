@@ -101,8 +101,8 @@
       "t": "Mac 版 Helio から書き出した16ノートのメロディーでは、すべての音程、開始時刻、ノートの長さが書いた内容と一致しました。各ノートの MIDI ベロシティは96から95に下がりました。"
     },
     "rev:helio:method[3][0]": {
-      "h": "bcd65419e84b",
-      "t": "Helio 3.18 のソースコードを確認しました。ファイルを開くダイアログは .helio と MIDI ファイルに対応していますが、Live Set を読み込むコードは見当たりません。Mac で Helio 3.18 をビルドしましたが、検証済みの空の Live Set がなかったためテストはできていません。"
+      "h": "53704dfd55fb",
+      "t": "Mac 上の Helio 3.18 では、Open a project で空の Ableton Live 9.1.5 Set を選びました。Helio はプロジェクトを追加せずに Studio へ戻りました。同じコマンドで、私たちの 2 ノートの MIDI ファイルは開けました。Helio のコードに Live Set リーダーは見つかりませんでした。"
     },
     "rev:helio:cred[0].text": {
       "h": "693cd19b74b9",
@@ -417,14 +417,6 @@
       "t": "サインイン済みの Ableton Live を用意できなかったため、計測していません。"
     },
     "gr:reviews/helio:Ableton Live:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
-    "gr:reviews/helio:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Helio でテストするための、内容を確認済みの空の Live Set や Live から書き出した MIDI がありませんでした。"
-    },
-    "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },

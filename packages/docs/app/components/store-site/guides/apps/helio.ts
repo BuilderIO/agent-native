@@ -100,7 +100,7 @@ export const helio: AppGuide = {
       "In a 16-note melody we exported from Helio on a Mac, every pitch, start time and note length matched what we’d written. Each note’s MIDI velocity dropped from 96 to 95.",
     ],
     [
-      "We read Helio 3.18’s source: its open dialog takes .helio and MIDI files, and no loader for a Live Set appears in the code. We built Helio 3.18 on a Mac but didn’t have a verified empty Live Set to test.",
+      "In Helio 3.18 on a Mac, we chose an empty Ableton Live 9.1.5 Set in Open a project. Helio returned to Studio without adding the project. The same command opened our two-note MIDI file. We found no Live Set reader in Helio’s code.",
     ],
   ],
   credits: [

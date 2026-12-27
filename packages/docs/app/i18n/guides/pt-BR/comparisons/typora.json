@@ -125,8 +125,8 @@
       "t": "**O MarkText é o que mais se aproxima da página formatada em tempo real do Typora, de graça**, mas um bug ao salvar tabelas no Linux e um possível bloqueio na abertura do app no Mac significam que você deve trabalhar primeiro com cópias."
     },
     "alt:typora:app:marktext.rev.good[0]": {
-      "h": "500f15d1384b",
-      "t": "**Você pode alternar para o código-fonte em Markdown.** A maioria das marcas de formatação desaparece enquanto você digita. Se uma tabela parecer errada, mude para a visualização de código antes de salvar."
+      "h": "9f454be4e15b",
+      "t": "**Você pode mudar para o código-fonte em Markdown.** A maioria dos sinais de formatação desaparece enquanto você digita. Para uma tabela larga, faça primeiro a edição na visualização do código-fonte (Ctrl+E) e trabalhe em uma cópia."
     },
     "alt:typora:app:marktext.rev.good[1]": {
       "h": "03c863f2cb89",

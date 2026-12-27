@@ -69,12 +69,13 @@ it("shows the verified minimum when missing months could change the letter", () 
   );
   // oracle-change: Manus now has eleven confirmed months and one unknown, like Miro.
   expect(required("Manus").score).toBeCloseTo(91.67, 2);
+  // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
+  expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
   // oracle-change: These deployment records establish minimums, but the missing months could change the letter.
   for (const [name, active, missing] of [
-    ["openDAW", 7, 5],
-    ["Mermaid Live Editor", 7, 5],
+    ["openDAW", 9, 3],
+    ["Mermaid Live Editor", 7, 3],
     ["tldraw", 8, 4],
-    ["Graphviz Online", 1, 11],
     ["Sibelius", 8, 4],
     ["Adobe After Effects", 5, 7],
     ["Premiere Pro", 5, 7],
@@ -82,7 +83,7 @@ it("shows the verified minimum when missing months could change the letter", () 
     const item = required(name);
     expect(item.score).toBeNull();
     expect(releaseSummary(item)).toBe(
-      `At least ${active} of the last 12 months had a dated release. We couldn’t find release dates for the other ${missing} months.`,
+      `At least ${active} of the last 12 months had a dated release. We couldn’t find release dates for ${active + missing === 12 ? "the other " : ""}${missing} months.`,
     );
   }
 });
@@ -280,7 +281,7 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 });
 
 it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  // oracle-change: Graphviz Online now has a partial record. Lucidchart still has only suite-wide notes.
+  // oracle-change: Lucidchart still has only suite-wide notes.
   const name = "Lucidchart";
   const reason =
     "The notes cover several apps, so we couldn’t date Lucidchart updates.";

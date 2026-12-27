@@ -353,8 +353,8 @@
       "t": "Mantenha o Live Set **até que o áudio e o MIDI exportados estejam alinhados compasso por compasso**."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "86fed132dc10",
-      "t": "Não testamos desmontar um Live Set em nenhum dos apps."
+      "h": "d9ea629efe59",
+      "t": "O Helio permitiu selecionar um Live Set vazio, mas não o abriu. Não testamos MIDI exportado do Live."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -381,8 +381,8 @@
       "t": "Exporte como áudio cada faixa que quiser manter do Live. Você pode cortá-la e movê-la no openDAW, mas **não alterar as notas**."
     },
     "alt:ableton-live:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "Não há leitor de arquivos .als no código"
+      "h": "a9a550247530",
+      "t": "Não abre .als"
     },
     "alt:ableton-live:compat.table.row[1].c[1]": {
       "h": "35fe5fb1cbc7",
@@ -449,8 +449,8 @@
       "t": "**Escolha o openDAW se você cria batidas e arranjos com sons integrados**, dá aulas de música ou quer um estúdio que possa abrir no navegador.\n\n**Escolha o Helio se você começa escrevendo melodias** e deixa a produção para depois.\n\n**Continue com o Ableton Live se você compila takes de voz** ou depende de instrumentos VST no palco. Nenhum dos apps gratuitos abre um Live Set."
     },
     "cmp:ableton-live:method": {
-      "h": "994c51041285",
-      "t": "O Ableton Live é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral.\n\nO Helio não tem nota em Desenvolvimento porque não conseguimos verificar as datas de lançamento das versões na lista de alterações.\n\nAnalisamos o código do Helio 3.18, que abre arquivos .helio e MIDI, e não encontramos um leitor de Live Sets. Compilamos o app em um Mac, mas não tínhamos um Live Set vazio verificado para testar. O openDAW não abre Live Sets.\n\nComparamos Ableton Live, openDAW e Helio pelos recursos, pelo que as pessoas dizem sobre eles, pelos preços e pelo ritmo de desenvolvimento. Conferimos os recursos no código-fonte e nas páginas de ajuda dos desenvolvedores.\n\nPara calcular uma nota de feedback, precisamos de 10 relatos em primeira mão. Rastreadores de bugs atraem pessoas com problemas, por isso os relatos são citados, mas não recebem nota."
+      "h": "a620ae1a4f6e",
+      "t": "O Ableton Live é a referência para o seu próprio formato, então não o testamos separadamente. Ele conta com nota máxima em Overall.\n\nO Helio não tem nota em Development, porque não conseguimos verificar as datas de lançamento das versões na sua lista de mudanças.\n\nO Helio 3.18 não tem um leitor de Live Set no seu código. Em um Mac, selecionar um Set vazio do Live 9.1.5 nos devolveu ao Studio sem abrir o projeto. O mesmo comando abriu um arquivo MIDI que criamos. O openDAW também não consegue abrir Live Sets.\n\nO Ableton Live, o openDAW e o Helio foram comparados pelo que cada um pode fazer, pelo que as pessoas dizem sobre eles, pelo custo e pelo nível de desenvolvimento ativo. Verificamos os recursos no código-fonte e nas páginas de ajuda dos fabricantes.\n\nUma pontuação de feedback precisa de 10 relatos em primeira mão. Os rastreadores de bugs atraem pessoas com problemas, então são citados e nunca pontuados."
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -672,17 +672,9 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não testável"
     },
-    "gr:alternatives/ableton-live:Helio:Compatibility.s": {
-      "h": "b10a6386f2d7",
-      "t": "Não tínhamos um Live Set vazio verificado nem exportações MIDI do Live para testar no Helio."
-    },
-    "gr:alternatives/ableton-live:Helio:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não testável"
-    },
     "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "63a12c7d2401",
-      "t": "Confirmamos atualizações do openDAW em sete meses. Não conseguimos verificar atualizações públicas nos outros cinco."
+      "h": "86cc64b91436",
+      "t": "Confirmamos atualizações do openDAW em nove meses. Não foi possível saber se as mudanças de dezembro, janeiro e fevereiro chegaram aos usuários."
     },
     "gr:alternatives/ableton-live:openDAW:Development.st": {
       "h": "5f1009f86533",

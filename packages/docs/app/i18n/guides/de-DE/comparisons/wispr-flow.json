@@ -442,12 +442,12 @@
       "t": "Wispr Flow kann von Ihnen korrigierte Wörter automatisch zu seinem Wörterbuch hinzufügen. Hex hat eine Vokabelliste; das Hinzufügen von Priya Nair änderte unseren Linux-Retest nicht, in dem die Aussprache der synthetischen Stimme immer noch falsch herauskam. Handy hat eine Liste benutzerdefinierter Wörter; das Hinzufügen von Priya Nair korrigierte den Namen in unserem Linux-Retest ebenfalls nicht. OpenWhispr hat ein Wörterbuch, aber seine Hersteller sagen, das Standardmodell Ribbon 1 kann es nicht für Diktat verwenden, sodass hinzugefügte Wörter unser Ergebnis nicht änderten."
     },
     "cmp:wispr-flow:row:translate.note": {
-      "h": "2e683e795f6d",
-      "t": "OpenWhispr dokumentiert eine Übersetzungs-Tastenkombination. Wir fanden auf den von uns gelesenen Seiten keinen Übersetzungsmodus für die anderen drei."
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr hat eine Tastenkombination für die Übersetzung. Markieren Sie bei Wispr Flow Pro den Text nach dem Diktieren und bitten Sie Command Mode, ihn zu übersetzen. Handy übersetzt nur mit einem kompatiblen Modell ins Englische. Hex hält die Übersetzung für Entwicklungsversionen auf dem Mac zurück."
     },
     "cmp:wispr-flow:row:repaste.note": {
-      "h": "43390ae19af5",
-      "t": "Die Hilfe-Seiten von Wispr Flow sagen nicht, ob Sie Ihr letztes Diktat erneut einfügen können, und wir haben es nicht verifiziert. Hex führt eine Tastenkombination auf, die das letzte Diktat erneut einfügt, und Ctrl+Alt+V tat dies in unserem Linux-Test, eine Kopie pro Druck. Wir fanden in unserem Linux-Test in Handy 0.10.3 keine Tastenkombination, um das letzte Diktat erneut einzufügen, und auch nicht auf der Shortcuts-Seite von OpenWhispr 1.12.8. Handys Verlauf behält die letzten fünf Diktate mit Kopier-Schaltflächen, und OpenWhispr führt vergangene Diktate auf seiner Home-Seite auf."
+      "h": "e493b1787337",
+      "t": "Wispr Flow führt eine Tastenkombination zum Einfügen des letzten Transkripts für Mac und Windows auf. In unserem Linux-Test fügte Ctrl+Alt+V in Hex bei jedem Drücken eine Kopie ein. Wir haben in Handy oder OpenWhispr keine entsprechende Tastenkombination gefunden. Kopieren Sie das Diktat aus dem Verlauf und fügen Sie es in beiden Apps selbst ein."
     },
     "cmp:wispr-flow:row:phones.note": {
       "h": "0a8a56590893",
