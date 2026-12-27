@@ -651,6 +651,14 @@ export const thunderbirdOrders: StudyClip = {
   alt: "Thunderbird with an invented Orders folder. Order is already in the Quick Filter and 24 messages are selected. Tag 1 Important turns the selected rows red, then Remove All Tags clears every tag on the selection and restores the blue rows.",
 };
 
+export const helioScale: StudyClip = {
+  src: "/store-preview/guides/helio/helio-scale-clip.mp4?v=59dd660e50",
+  poster: "/store-preview/guides/helio/helio-scale-clip.webp?v=6abd81f879",
+  width: 1280,
+  height: 800,
+  alt: "In Morning Tune, choosing C Phrygian changes the highlighted rows on Helio's piano roll. Apply closes the dialog and Undo restores C Ionian.",
+};
+
 export const shotcutTracking: StudyClip = {
   src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
   poster:
@@ -667,6 +675,22 @@ export const shotcutVertical: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Shotcut fifteen-second vertical export of an invented ferry clip.",
+};
+
+export const qcadMove: StudyClip = {
+  src: "/store-preview/guides/qcad-review/qcad-move-clip.mp4?v=7295403dd0",
+  poster: "/store-preview/guides/qcad-review/qcad-move-clip.webp?v=aa1fe798b3",
+  width: 1280,
+  height: 800,
+  alt: "In QCAD, 14 selected parts of a bracket move 120 units to the right with @120,0. Undo returns them to the starting position.",
+};
+
+export const marktextHandle: StudyClip = {
+  src: "/store-preview/guides/marktext/marktext-handle-clip.mp4?v=1f93cfe560",
+  poster: "/store-preview/guides/marktext/marktext-handle-clip.webp?v=1870c0101d",
+  width: 1280,
+  height: 800,
+  alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
 };
 
 export const zettlrSearchClip: StudyClip = {
