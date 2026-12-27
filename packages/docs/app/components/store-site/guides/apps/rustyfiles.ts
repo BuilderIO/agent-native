@@ -47,7 +47,7 @@ export const rustyfiles: AppGuide = {
   hideOriginalGallery: true,
   headline: "Does it feel at home on a Mac?",
   body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
-  result: "Finder’s color tags showed up in the RustyFiles sidebar.",
+  result: "Finder’s color tags show in RustyFiles.",
   snag: "Watch the Return key. RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
   comparison: "Features",
   tradeoff:
@@ -71,7 +71,7 @@ export const rustyfiles: AppGuide = {
           app: "ZIP made in RustyFiles",
           cells: [
             { status: "partial", text: "Linked files left out" },
-            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs has the same code for skipping links.",
+            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs does the same.",
           ],
         },
         {
@@ -193,7 +193,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Use another tool to pack up an app or a code project.** A ZIP we made in RustyFiles left out a linked file without warning. A program in the archive wouldn’t run after unpacking.",
+            "**Use another tool to pack up an app or a code project.** A ZIP made in RustyFiles can leave out a linked file, with no warning. A program in the archive wouldn’t run after unpacking.",
           ],
         },
         {
