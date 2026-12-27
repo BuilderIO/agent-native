@@ -27,6 +27,10 @@ const deDE = {
       download: "{{file}} herunterladen",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog und Yogurt können Gespräche auf deinem eigenen Computer zusammenfassen. Nimm zuerst ein kurzes Probegespräch auf und prüfe dann Namen und Termine.",
+      "wispr-flow":
+        "Hex fügte in unserem Linux-Test Text an der Cursorposition ein, entfernte Füllwörter und lief offline weiter. Handy ist schlichte Offline-Diktierfunktion, OpenWhispr ergänzt Bereinigung und Übersetzung. Welche App du auch wählst: Sprich denselben Namen und denselben Satz in jeder App und prüfe die geschriebenen Namen, auch die, die du zum Wortschatz hinzugefügt hast.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive und LocalDive laufen lokal mit den Modellen deiner Wahl. In unseren Linux-Tests hat keines unsere Testzelle verändert, führe daher selbst eine kleine Aufgabe aus, bevor du dich darauf verlässt.",
       tldraw:

@@ -27,6 +27,10 @@ const jaJP = {
       download: "{{file}} をダウンロード",
     },
     trials: {
+      granola:
+        "Meetily、Anarlog、Yogurtは、自分のパソコン上で通話を要約できます。まず短い練習用の通話を録音し、名前と日付を確認してください。",
+      "wispr-flow":
+        "LinuxテストではHexはカーソル位置に貼り付け、不要な言葉を取り除き、オフラインでも動作し続けました。Handyはシンプルなオフライン音声入力で、OpenWhisprは整形と翻訳を加えます。どのアプリを選ぶ場合も、同じ名前と同じ文を各アプリで話し、語彙に追加した名前も含め、書かれた名前を確認してください。",
       "openai-skydive":
         "Freefall、Opensky、DeskDive、LocalDive はすべて、選択したモデルを使ってローカルで動作します。Linux でのテストでは、どれもテストセルを変更しませんでした。依存する前に、まず小さなタスクを自分で実行してください。",
       tldraw:

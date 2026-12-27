@@ -95,7 +95,6 @@ export const openaiSkydive: GuideData = {
         name: "Free to try without a paid plan",
         values: ["missing", "verified", "verified", "verified", "verified"],
         sources: [
-          skydive,
           "https://chatgpt.com/pricing",
           "https://github.com/walidboulanouar/freefall",
           "https://github.com/saadkamal/opensky",

@@ -864,5 +864,21 @@
     "source": "https://github.com/Zettlr/Zettlr/releases",
     "counted": 12,
     "released": 11
+  },
+  "Meetily": {
+    "source": "https://github.com/Zackriya-Solutions/meetily/releases",
+    "counted": 12,
+    "released": 6
+  },
+  "Anarlog": {
+    "source": "https://github.com/fastrepl/anarlog/releases",
+    "counted": 12,
+    "released": 11
+  },
+  "Yogurt": {
+    "source": "https://github.com/FrigadeHQ/yogurt/releases",
+    "first": "2026-11-11",
+    "counted": 0,
+    "released": 0
   }
 }

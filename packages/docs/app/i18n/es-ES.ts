@@ -27,6 +27,10 @@ const esES = {
       download: "Descargar {{file}}",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog y Yogurt pueden resumir llamadas en tu propio ordenador. Graba primero una llamada corta de prueba y comprueba los nombres y las fechas.",
+      "wispr-flow":
+        "Hex pegó en el cursor y eliminó las muletillas en nuestra prueba en Linux, y siguió funcionando sin conexión. Handy es dictado offline sencillo y OpenWhispr añade limpieza y traducción. Elijas la que elijas, di el mismo nombre y la misma frase en cada app y comprueba los nombres que escribe, incluso los que añadiste a su vocabulario.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive y LocalDive funcionan localmente con los modelos que elijas. En nuestras pruebas en Linux, ninguno cambió nuestra celda de prueba, así que ejecuta primero una tarea pequeña por tu cuenta antes de confiar en ellos.",
       tldraw:
