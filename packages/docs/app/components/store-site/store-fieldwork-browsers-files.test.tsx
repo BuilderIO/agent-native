@@ -224,10 +224,11 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const comparison = guideScores(guide);
   // oracle-change: both services ran online for five rounds. Keep local recording and editing separate.
   expect(comparison.originalScores.performance).toBeCloseTo(97.54745, 4);
-  const [recording, local] =
+  const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
-  assert(recording && local);
+  expect(recordings).toHaveLength(2);
+  const [recording, local] = recordings;
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
   expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
