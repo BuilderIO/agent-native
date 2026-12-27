@@ -115,7 +115,7 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "**MuseScore Studio keeps up with you as you edit.** Opening and transposing a long score both feel nearly instant.\n\nIn the chart below, LilyPond (a free text-based engraver) recalculates every page after each change, causing a noticeable pause on a long score. Shorter pieces may feel quicker, though we didn’t time one, and we didn’t time Sibelius.",
+    "MuseScore Studio transposed 240 bars in 0.33 seconds on Linux. In a separate Mac test, transposing 1,920 bars took 25.92 seconds. The table uses the Linux result for MuseScore Studio.",
   stories: [
     {
       kind: "images",

@@ -213,8 +213,8 @@
       "t": "LightCraft 能將相似照片分組，並找出模糊的照片，但無法偵測團體肖像中閉著的眼睛。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "若你希望評分隨 JPEG 一起傳遞，請使用星級。匯出時可能會捨棄「精選」標記（星級保留了下來，「精選」標記被捨棄了）。"
+      "h": "d60a14f3101f",
+      "t": "**星號比旗標標記更容易保留下來。** 將元資料設為「全部」時，匯出的 JPEG 保留了全部五顆星，卻遺失了挑選旗標。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -717,32 +717,12 @@
       "t": "LightCraft 開啟內建的 LC01347 範例風景。將 Exposure 滑桿從 0.00 拖到 +2.34，影像變亮，直方圖向右移；接著連按兩下滑桿，Exposure 重置為 0.00。"
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "LightCraft 中的 RAW 編輯和匯出結果如何？"
+      "h": "3f8e15c259bf",
+      "t": "我的 RAW 照片看起來會和在 Lightroom 中一樣嗎？"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "815fdebe5400",
-      "t": "我們在同一張 Canon RAW 照片上比對了曝光、亮部、陰影和鮮豔度。**LightCraft for Mac 呈現的日出色溫更冷、對比更平，與 Lightroom 不同。**"
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**大型 RAW 匯出讓網頁版當機。** 單張最高到 42 百萬畫素、批次最高到 30 百萬畫素的照片都能以全尺寸匯出，但 45 到 60 百萬畫素的四個檔案全部當機，八個批次中有六個含有 42 百萬畫素照片的批次也當機了。"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "在 LightCraft for Mac 中，一片日出時霧濛濛的紫色石南灌木叢，Exposure 為 0.5，Highlights 為 -60，Shadows 為 40，Vibrance 為 20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW，相同的滑桿"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "在 Adobe Lightroom 中，同樣那片日出時霧濛濛的紫色石南灌木叢，Exposure 為 +0.50，Highlights 為 -60，Shadows 為 +40，Vibrance 為 +20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW，相同的滑桿"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft for Mac 讓日出的色彩偏冷，對比也比 Lightroom 低。** 兩款應用程式都使用同一張 Canon RAW 照片，並且套用了相同的曝光、亮部、陰影和鮮豔度設定。"
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "LightCraft 中海邊的一座白燈塔、一間木屋和一棵迎風的樹。漸層在照片上由上往下移動，把畫面從天空到圍欄變暗，然後再往上移回來。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**在網頁版中，大型 RAW 檔案匯出時可能會讓應用程式當機。** 五張不超過 42 百萬畫素的單張照片全數以原始尺寸匯出成功。四張介於 45 到 60 百萬畫素的照片都讓應用程式當機，不過重新開啟後，我們的編輯都還在。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "批次處理不超過 30 百萬畫素的照片時運作正常。但批次中只要有一張 42 百萬畫素的照片，八次匯出就有六次當機。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "在 LightCraft for Mac 中，一片日出時霧濛濛的紫色石南灌木叢，Exposure 為 0.5，Highlights 為 -60，Shadows 為 40，Vibrance 為 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同的滑桿"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "在 Adobe Lightroom 中，同樣那片日出時霧濛濛的紫色石南灌木叢，Exposure 為 +0.50，Highlights 為 -60，Shadows 為 +40，Vibrance 為 +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同的滑桿"
     }
   }
 }

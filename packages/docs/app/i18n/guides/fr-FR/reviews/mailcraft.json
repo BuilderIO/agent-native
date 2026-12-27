@@ -161,32 +161,28 @@
       "t": "Vous obtenez courrier, calendrier et invitations, avec vérifications de disponibilité, liens Teams et suivi des réponses. Votre employeur peut devoir d'abord autoriser les applications externes."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "Puis-je apporter d'anciennes archives Outlook ou une boîte aux lettres navigateur ?"
+      "h": "89a79287683f",
+      "t": "Puis-je ouvrir une ancienne archive Outlook dans MailCraft ?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "234580a82fe4",
-      "t": "Lorsque nous avons choisi la commande d’import .pst dans le navigateur, MailCraft a indiqué ne pas pouvoir importer le fichier. **Les archives Outlook nécessitent l’application de bureau.**\n\nMailCraft indique que l’application de bureau importe un .pst comme copie locale distincte. Elle ne peut pas ouvrir les fichiers .ost ni enregistrer un nouveau .pst, et nous n’avons pas testé l’importation de bureau : conservez donc l’archive d’origine.\n\nSur Mac, vous pouvez copier jusqu’à 32 Mo par boîte aux lettres sans toucher à votre boîte du navigateur ni à vos mods. Enregistrez les brouillons ouverts, quittez l’édition Mac et choisissez Bring my mail."
+      "h": "5efec1a050ea",
+      "t": "**Vous avez besoin de l’application de bureau pour importer une archive Outlook .pst.** L’édition navigateur nous a arrêtés avant même que nous puissions choisir un fichier.\n\nMailCraft indique que l’application de bureau crée une copie locale séparée. Elle ne peut pas ouvrir les fichiers .ost ni enregistrer un nouveau .pst. Nous n’avons pas testé l’importation depuis l’application de bureau."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "La fenêtre d'importation de MailCraft sur des données synthétiques, avec des choix sur la destination du courrier et du calendrier d'un ancien fichier .pst Outlook"
-    },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "Utilisez l’application de bureau pour importer vos propres données."
     },
     "rev:mailcraft:story:meetings.heading": {
       "h": "999f21557c00",
       "t": "Quels comptes peuvent envoyer des invitations à une réunion ?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "f881676d7570",
-      "t": "MailCraft indique qu’**un compte professionnel Microsoft 365 prend en charge les invitations à une réunion et les liens Teams.** L’application de bureau peut aussi vérifier les disponibilités de vos collègues et suivre leurs réponses."
+      "h": "671f2678bed5",
+      "t": "**Utilisez un compte professionnel Microsoft 365 pour les invitations et les liens Teams.** MailCraft indique que son application de bureau peut vérifier quand vos collègues sont disponibles et suivre leurs réponses."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "L'application demande avant d'envoyer des mises à jour ou des annulations. Nous n'avons pas essayé ceci."
+      "h": "4a10c9aca173",
+      "t": "MailCraft indique qu’elle demande confirmation avant d’envoyer des mises à jour ou des annulations. Nous n’avons pas encore envoyé d’invitations nous-mêmes."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,8 +441,8 @@
       "t": "Quelle part de ma boîte Outlook me paraîtra familière ?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "7135e826d105",
-      "t": "MailCraft conserve la mise en page à trois volets d’Outlook et propose un ruban à une seule ligne pour laisser plus de place aux courriers. Vous pouvez épingler, marquer ou coder par couleur les messages et regrouper les comptes sous All Inboxes.\n\n**Le tri automatique demande plus de réglages manuels qu’Outlook.** Les comptes Gmail conservent les groupes Promotions et Social de Gmail, tandis que pour les autres comptes, vous créez des règles en cliquant avec le bouton droit sur un expéditeur."
+      "h": "46640f3440e4",
+      "t": "MailCraft conserve la disposition en trois volets d’Outlook et propose un ruban sur une seule ligne pour laisser plus de place aux messages. Vous pouvez épingler, marquer ou coder par couleur les messages et regrouper vos comptes sous All Inboxes.\n\n**Gmail conserve ses groupes Promotions et Social.** Pour les autres comptes, cliquez avec le bouton droit sur un expéditeur pour créer vos propres règles de tri."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

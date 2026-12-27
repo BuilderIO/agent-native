@@ -381,16 +381,16 @@
       "t": "我能一次搜尋多個 Gmail 帳號嗎？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "9f2c83736297",
-      "t": "依 Mail 專案的說法，**一次搜尋涵蓋你連接的所有 Gmail 帳戶。** 這些帳戶的對話會出現在同一個收件匣。\n\n你可以使用熟悉的 Gmail 篩選條件，例如 from: 和 is:unread。我們只用一個帳戶測試搜尋功能。"
+      "h": "a7b729e791a7",
+      "t": "**Mail 的說明文件寫明，一次搜尋就能涵蓋所有已連接的 Gmail 帳號。** 您可以使用 from: 和 is:unread 等 Gmail 篩選條件來縮小結果範圍。\n\n在我們連接的那一個信箱中，以主旨搜尋找到了正確的對話。我們尚未測試跨兩個帳號搜尋。"
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
       "t": "我能不用滑鼠就清理收件匣嗎？"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**你不用伸手去碰滑鼠，就能閱覽、回覆、延後和封存。** 你的回覆就在訊息紀錄正下方，E 會把對話標示完成，H 會設定提醒。\n\n這封虛構對話中用來標記遺漏問題的清單，來自選用的 Unanswered questions mod。我們尚未以真實郵件測試它。"
+      "h": "61d177212764",
+      "t": "**按 E 可將對話標示為完成，按 H 可設定提醒。** 您可以使用鍵盤閱讀、回覆、稍後處理和封存，草稿就在對話下方。\n\n草稿旁的檢核表來自選用的 Unanswered questions 模組。它在這個範例對話中標示出一個被遺漏的問題。"
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
@@ -401,8 +401,8 @@
       "t": "我該如何把新進信件分到不同分頁？"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**你可以建立自己的收件匣分頁，並用淺白的話描述分類規則。** Add Split 會為某個主題或某個人建立一個分頁，規則能讓新進郵件加上標籤、封存、加星號或丟到垃圾桶。\n\nGmail 在它的「Inbox」設定中本身就有閱覽窗格。Agent-Native Mail 則透過這裡顯示的選用 Split Reading Pane mod 新增一個，我們尚未試過。"
+      "h": "0bf6eee7f6c0",
+      "t": "**選擇 Add Split，即可為特定對象或主題建立專屬的收件匣分頁。** 您也可以用白話描述規則，讓收進來的郵件自動加上標籤、封存、加星號或移到垃圾桶。\n\n右側的閱讀窗格是獨立的，來自選用的 Split Reading Pane 模組。Gmail 的收件匣設定本身就包含閱讀窗格。"
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",

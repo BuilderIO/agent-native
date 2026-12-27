@@ -213,8 +213,8 @@
       "t": "LightCraft는 비슷한 샷을 묶고 흐림을 찾아내지만, 단체 초상에서 감은 눈은 감지할 수 없습니다."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "등급이 JPEG와 함께 가길 원하면 별을 사용하세요. Pick 플래그는 내보낼 때 떨어질 수 있습니다(저희 것은 떨어졌고 별은 남았습니다)."
+      "h": "d60a14f3101f",
+      "t": "**별은 플래그보다 더 잘 유지됩니다.** 메타데이터를 All로 설정하면 내보낸 JPEG에 다섯 개의 별이 모두 남았지만 Pick 플래그는 사라졌습니다."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -717,32 +717,12 @@
       "t": "내장 샘플 풍경 LC01347을 연 LightCraft. 노출 슬라이더를 0.00에서 +2.34로 드래그하면 이미지가 밝아지고 히스토그램이 오른쪽으로 이동하며, 슬라이더를 두 번 클릭하면 노출이 0.00으로 초기화됩니다."
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "LightCraft에서 RAW 편집과 내보내기 결과는 어떻습니까?"
+      "h": "3f8e15c259bf",
+      "t": "제 RAW 사진이 Lightroom에서와 같게 보일까요?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "815fdebe5400",
-      "t": "같은 Canon RAW 사진으로 Exposure, Highlights, Shadows, Vibrance를 맞췄습니다. **LightCraft for Mac은 Lightroom보다 더 차갑고 평탄한 일출을 만들었습니다.**"
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**큰 RAW 내보내기는 웹 에디션을 충돌시켰습니다.** 최대 42메가픽셀의 단일 사진과 최대 30메가픽셀의 배치는 전체 크기로 나왔지만, 45메가픽셀에서 60메가픽셀 사이의 파일 네 개 모두와 42메가픽셀 사진을 담은 배치 여덟 개 중 여섯 개에서 충돌이 발생했습니다."
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "LightCraft for Mac에서 Exposure 0.5, Highlights -60, Shadows 40, Vibrance 20으로 설정한 일출 때의 안개 낀 보라색 황무지"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW, 같은 슬라이더"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "Adobe Lightroom에서 Exposure +0.50, Highlights -60, Shadows +40, Vibrance +20으로 설정한 같은 안개 낀 보라색 황무지"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW, 같은 슬라이더"
+      "h": "13f81d2dbf93",
+      "t": "**Mac용 LightCraft는 Lightroom보다 일출 사진의 색을 더 차갑게 만들었고 대비도 낮았습니다.** 두 앱 모두 같은 Canon RAW 사진과 노출, 하이라이트, 섀도, 생동감 설정을 동일하게 사용했습니다."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "LightCraft의 바닷가 풍경. 흰 등대와 나무집, 바람에 휘어진 나무가 보입니다. 그라데이션이 사진 아래로 이동하며 하늘부터 울타리까지 어둡게 만든 뒤 다시 위로 올라갑니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**웹 에디션에서는 대용량 RAW 파일이 내보내기 중 앱을 충돌시킬 수 있습니다.** 최대 42메가픽셀의 개별 사진 다섯 장은 모두 원본 크기로 내보냈습니다. 45메가픽셀부터 60메가픽셀까지의 사진 네 장은 모두 앱을 충돌시켰지만, 다시 열었을 때 편집 결과는 그대로 있었습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "최대 30메가픽셀 사진들의 일괄 처리는 문제없었습니다. 42메가픽셀 사진이 일괄 처리에 포함되면 여덟 번의 내보내기 중 여섯 번에서 충돌이 발생했습니다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "LightCraft for Mac에서 Exposure 0.5, Highlights -60, Shadows 40, Vibrance 20으로 설정한 일출 때의 안개 낀 보라색 황무지"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, 같은 슬라이더"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroom에서 Exposure +0.50, Highlights -60, Shadows +40, Vibrance +20으로 설정한 같은 안개 낀 보라색 황무지"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, 같은 슬라이더"
     }
   }
 }
