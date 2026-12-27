@@ -407,7 +407,10 @@ it.each(reviews.filter(({ id }) => storeApps.some((app) => app.id === id)))(
           univer: "google-sheets",
           zed: "cursor",
         }[review.id] ?? review.original;
-      expect(links.readingPath).toBe(`/apps/alternatives/${guide}/`);
+      // oracle-change: Typora compares only Zettlr and MarkText in every language.
+      expect(links.readingPath).toBe(
+        review.id === "stackedit" ? undefined : `/apps/alternatives/${guide}/`,
+      );
     }
   },
 );
