@@ -138,8 +138,8 @@
       "t": "**Un nouveau paragraphe prononcé reste des mots.** « New paragraph » a été tapé au lieu de commencer un nouveau paragraphe."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "ff45bb6f272f",
-      "t": "**Le premier lancement télécharge 731 MB sans demander.** Hex a téléchargé Parakeet Unified English au premier démarrage, 734 MB avec ses fichiers de détection et de nettoyage."
+      "h": "96a3c6d60ea0",
+      "t": "**La première fois que vous ouvrez Hex, plus de 730 MB de modèles de nettoyage vocal et textuel sont téléchargés automatiquement.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "vous convient si vous voulez une dictée hors ligne qui colle à votre curseur avec les mots de remplissage supprimés ; vérifiez les noms qu'il écrit, même ceux que vous avez ajoutés à son vocabulaire"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "9d9424c10453",
-      "t": "Gratuit et open source (MIT). Le premier lancement télécharge un modèle vocal de 731 MB."
+      "h": "2c3d57d5721c",
+      "t": "Gratuit et open source (MIT). Hex télécharge automatiquement des modèles de nettoyage vocal et textuel à la première ouverture."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",
@@ -474,8 +474,8 @@
       "t": "**Il a collé au curseur et supprimé nos mots de remplissage.** Lors de notre test Linux, Hex a livré le texte dans un document vierge et un brouillon non envoyé, a retiré « um » et « you know », et a continué à fonctionner de la même façon hors ligne."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "9a571ada5d0a",
-      "t": "**Il a mal orthographié le nom à chaque fois, et le premier lancement télécharge 731 MB.** Notre voix synthétique prononce Priya comme pree-ya, ajouter le nom à son vocabulaire n'a rien changé, et un nouveau paragraphe prononcé est resté comme des mots."
+      "h": "c77743198fda",
+      "t": "**Le nom était incorrect à chaque fois sous Linux.** Notre voix synthétique prononce Priya comme pree-ya, l’ajout du nom à son vocabulaire n’a rien changé, et un nouveau paragraphe parlé est resté sous forme de mots."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "515195e5670c",
@@ -498,8 +498,8 @@
       "t": "**Il a collé au curseur hors ligne, avec les mots qui s'affichent pendant que vous parlez.** Lors de notre test Linux, OpenWhispr a livré le texte dans un document vierge et un brouillon non envoyé sur sa voie sur l'appareil, et a continué à fonctionner de la même façon hors ligne."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "78c497f7977c",
-      "t": "**Le nettoyage est désactivé par défaut, et son dictionnaire ne peut pas guider le modèle par défaut.** Les mots de remplissage sont restés lors de notre test, le nom est sorti mal orthographié à chaque essai, et la mise en forme prononcée est restée comme des mots."
+      "h": "d1bf8d983543",
+      "t": "**Le nettoyage est désactivé par défaut et son dictionnaire ne peut pas guider le modèle par défaut.** Les mots de remplissage sont restés dans notre test, le nom est sorti incorrect à chaque essai, et la mise en forme parlée est restée sous forme de mots. Vérifiez la synchronisation des sous-titres par rapport à l’audio. Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant uniquement les trois premières secondes."
     },
     "cmp:wispr-flow:fb[3].take": {
       "h": "9a92125c838b",
@@ -564,6 +564,10 @@
     "cmp:wispr-flow:qa[4][2]": {
       "h": "4f3971a8c233",
       "t": "Tarifs de Wispr Flow"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "d9cd975794a8",
+      "t": "**Vérifiez la synchronisation des sous-titres par rapport à l’audio.** Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant uniquement les trois premières secondes."
     }
   }
 }
