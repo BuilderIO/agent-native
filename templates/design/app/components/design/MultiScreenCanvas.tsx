@@ -2867,10 +2867,15 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       return;
     }
     lastSuppressLineupRecenterNonceRef.current = suppressLineupRecenter.nonce;
+    // The canvas already armed the whole batch before any copy finished.
+    const armed = lineupRecenterSuppressRef.current;
     lineupRecenterSuppressRef.current = {
       atMs: Date.now(),
       fromCount: suppressLineupRecenter.fromCount,
-      addedCount: suppressLineupRecenter.addedCount,
+      addedCount:
+        armed?.fromCount === suppressLineupRecenter.fromCount
+          ? Math.max(armed.addedCount, suppressLineupRecenter.addedCount)
+          : suppressLineupRecenter.addedCount,
     };
   }, [suppressLineupRecenter]);
 
@@ -9259,6 +9264,13 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
           if (ev.shiftKey) {
             handleFrameClick(id, ev);
             suppressNextPick.current = true;
+          } else if (targetIds.length > 1 && !ev.metaKey && !ev.ctrlKey) {
+            // The group drag surface covers every member and the gaps. Only
+            // collapse the selection for a click directly over a member.
+            const hit = getFrameEntryAtPoint(
+              getCanvasPointFromCachedRect(ev.clientX, ev.clientY),
+            );
+            if (hit && targetIds.includes(hit.id)) handleFrameClick(hit.id, ev);
           } else if (wasAlreadySelected) {
             drillIntoScreenAtPoint(id, ev.clientX, ev.clientY, "pick", ev);
           }
@@ -9308,6 +9320,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
       finishDrag,
       getCanvasPoint,
       getCurrentFrameEntries,
+      getFrameEntryAtPoint,
       getRenderedFrameEntries,
       getSnapCandidateEntries,
       handleFrameClick,
@@ -12424,7 +12437,11 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     );
   }, [canvasFrames]);
   const editorProtectedScreenIds = useMemo(() => {
-    const protectedIds = new Set(selectedIdSet);
+    // Small boards mount selected frames immediately. In a large overview,
+    // group handles work without booting an editor for every selected frame.
+    const protectedIds = new Set(
+      !largeBoard || selectedIdSet.size === 1 ? selectedIdSet : [],
+    );
     if (activeId) protectedIds.add(activeId);
     if (hoverPromotedScreenId) protectedIds.add(hoverPromotedScreenId);
     if (interactScreenId) protectedIds.add(interactScreenId);
@@ -12442,6 +12459,7 @@ export const MultiScreenCanvas = memo(function MultiScreenCanvas({
     gradientEditTarget,
     hoverPromotedScreenId,
     interactScreenId,
+    largeBoard,
     selectedIdSet,
     selectedLayerSelectorGroupsByScreen,
   ]);

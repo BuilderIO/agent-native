@@ -1,4 +1,5 @@
 import { callAction } from "@agent-native/core/client/hooks";
+import { OVERVIEW_SOURCE_LIMIT } from "@shared/overview-budgets";
 import {
   startTransition,
   useCallback,
@@ -169,7 +170,7 @@ export function useDesignSourceHydration(
             files,
             demandedIds,
             (id) => loader.get(id),
-            128,
+            OVERVIEW_SOURCE_LIMIT + 32,
             dependencyIndex,
           )
         : {
