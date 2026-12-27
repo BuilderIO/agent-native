@@ -5,20 +5,20 @@
       "t": "Univer Sheets 评测：为你的应用嵌入免费电子表格"
     },
     "rev:univer:edition": {
-      "h": "532711d6fbe5",
-      "t": "评测于 2026 年 12 月 · Univer Sheets 1.6.3 · 与 Microsoft Excel 对比"
+      "h": "338911f7078b",
+      "t": "2026年12月评测 · 与 Microsoft Excel 对比"
     },
     "rev:univer:intro": {
-      "h": "f4d4a9493aec",
-      "t": "Univer Sheets 可将电子表格嵌入你的 Web 应用。下面介绍免费功能，以及**哪些日常 Excel 工具需要付费才能使用**。"
+      "h": "53eec498a36d",
+      "t": "Univer Sheets 可让您在应用中集成电子表格。对于报价表单，**免费版和付费版的区别**可能取决于客户想下载什么。"
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
       "t": "面向开发者的免费开源电子表格"
     },
     "rev:univer:reason": {
-      "h": "dbd983688f45",
-      "t": "Univer Sheets 可将可用的电子表格嵌入你自己的 Web 应用，并且可免费用于商业用途。Excel 文件、图表、数据透视表和实时编辑属于商业版功能。"
+      "h": "607bddbad059",
+      "t": "**可免费将电子表格嵌入你自己的应用中**，即使你会销售这款应用也可以。若客户需要 Excel 文件、图表、数据透视表或实时编辑，请预留付费套餐的预算。"
     },
     "rev:univer:headline": {
       "h": "4e827d8f70cc",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:univer:tradeoff": {
-      "h": "27aa428cc752",
-      "t": "Univer Sheets 免费版支持**公式、排序、筛选、批注和颜色规则**。Excel 文件、图表和实时协作功能需使用商业版。\n\n开发者可以为 Univer 编写插件，但它无法运行 Excel 宏。如果您只是想免费打开 Excel 文件，可以试试 LibreOffice Calc、GenOffice Sheets 或 GridCraft。"
+      "h": "fda74937bd9c",
+      "t": "**你可以免费制作一份可用的价目表。**对商品排序、筛选行、添加评论，还能使用公式或颜色规则。图表、实时编辑和 Excel 文件需要付费。\n\n开发者可以编写插件，但 Univer 无法运行 Excel 宏。若想免费打开 Excel 文件，可以试试 LibreOffice Calc、GenOffice Sheets 或 GridCraft。"
     },
     "rev:univer:takeaway": {
-      "h": "fd6f115f1df6",
-      "t": "**如果您正在开发一款应用，用户需要在其中处理行和数字，可以选择 Univer Sheets。**报价表、价目表或订单表都很适合。\n\n如果用户需要图表或 Excel 文件，请将商业版费用纳入预算。\n\n**如果您只需要电子表格，请继续使用 Excel。**Univer 将打开和保存 Excel 文件列为付费功能。\n\n如果您想停止为 Excel 付费，可以先阅读我们的 Excel 替代品指南。"
+      "h": "e161c50576e1",
+      "t": "**如果你正在开发包含报价表单、价目表或订单表的应用，请选择 Univer Sheets。**若客户需要图表，或需要打开和保存 Excel 文件，请预留付费套餐的预算，起价为每月 $99。\n\n**如果你只需要电子表格，就继续使用 Excel。**如果你想停止为 Excel 付费，可以先看看我们的 Excel 替代品指南。"
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -57,8 +57,8 @@
       "t": "Univer Sheets 可在你自己的 Web 应用中嵌入免费电子表格，支持公式、排序、筛选、批注和颜色规则。Excel 文件、图表和实时编辑是付费功能，价格从每月 $99 起。"
     },
     "rev:univer:v.intro": {
-      "h": "15e9c5a3e928",
-      "t": "**Univer Sheets 是一款免费的电子表格编辑器，开发者可以将它集成到应用中。**它适合制作价目表、报价单和订单表，但打开和保存 Excel 文件需要购买商业方案，月费从 $99 起。"
+      "h": "53eec498a36d",
+      "t": "Univer Sheets 可让您在应用中集成电子表格。对于报价表单，**免费版和付费版的区别**可能取决于客户想下载什么。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -69,8 +69,8 @@
       "t": "**核心功能免费，即使在你销售的产品中使用也免费。** 包括公式、排序、筛选、批注和颜色规则。"
     },
     "rev:univer:v.bad[0]": {
-      "h": "0dd18f6fb111",
-      "t": "**Univer 将 Excel 导入和导出列为付费功能**，用于正式产品时需要付费。商业版套餐每月 $99 起。"
+      "h": "3eb0ea1b4c2d",
+      "t": "**在成品中打开和保存 Excel 文件需要付费套餐**。套餐起价为每月 $99。"
     },
     "rev:univer:v.bad[1]": {
       "h": "1a295d8c1980",
@@ -81,8 +81,8 @@
       "t": "**想充分利用它，需要编写代码。** 一位使用者认为它功能强大，但难以上手，而且文档太少。"
     },
     "rev:univer:v.bad[3]": {
-      "h": "08aff48e8102",
-      "t": "**数据保存由你负责。** 开发者添加保存功能前，Univer Sheets 不会存储任何内容。Agent-Native 版本会保存你的表格，但只保存在那台电脑上。"
+      "h": "0d941f6f8d80",
+      "t": "**决定将更改保存在哪里。**嵌入 Univer 时，开发者需要添加存储功能。在 Agent-Native 中，你的表格只保存在这台电脑上。"
     },
     "rev:univer:method[0][0]": {
       "h": "866cd942744b",
@@ -125,8 +125,8 @@
       "t": "你带来的文件"
     },
     "rev:univer:compat.table.takeaway": {
-      "h": "36cd7a31c138",
-      "t": "如果用户会带来 Excel 文件，请将商业版费用纳入预算。"
+      "h": "3c4d556988c2",
+      "t": "**如果客户需要导入自己的工作簿，请预留 Excel 支持的预算。**"
     },
     "rev:univer:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,24 +141,24 @@
       "t": "付费功能"
     },
     "rev:univer:compat.table.row[0].c[1]": {
-      "h": "b3e9e40a1693",
-      "t": "Univer 将 Excel 导入和导出列为商业版功能，价格从每月 $99 起。我们没有试用商业版。"
+      "h": "796bd5bac6a3",
+      "t": "Univer 将 **Excel 导入和导出列为商业版功能**，价格每月 $99 起。我们尚未试用商业版。"
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f04ed59050fb",
+      "t": "未检查粘贴的单元格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "a71af021a140",
-      "t": "你可以复制单元格，但需要自行检查结果。"
+      "h": "9ac7839cbac3",
+      "t": "**将粘贴的单元格与原内容核对。**我们还没有尝试过用这种方式移动列表。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
       "t": "存储需要你来添加"
     },
     "rev:univer:compat.table.row[2].c[1]": {
-      "h": "389b10c2ad7d",
-      "t": "开发者添加存储功能前，Univer Sheets 不会保存任何内容。请在客户使用前决定将更改保存到哪里。"
+      "h": "4c312dbbc32c",
+      "t": "在开发者添加存储功能之前，Univer Sheets 不会保存任何内容。请在客户使用前**确定更改保存的位置**。"
     },
     "rev:univer:story:in-your-own-page.heading": {
       "h": "c0e0e8356268",

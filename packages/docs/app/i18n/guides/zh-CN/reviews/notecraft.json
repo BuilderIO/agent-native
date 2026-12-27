@@ -5,12 +5,12 @@
       "t": "NoteCraft 评测：它能替代 OneNote 吗？"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "测试时间：2026年12月 · 在 Mac 上测试 NoteCraft 0.0.42（也可在 Windows 和 Linux 上运行，并提供 Android 测试版）"
+      "h": "7636bba034b8",
+      "t": "2026 年 12 月评测 · Mac（也可用于 Windows 和 Linux，另有 Android 测试版）"
     },
     "rev:notecraft:intro": {
-      "h": "1c44cd391e95",
-      "t": "如果您喜欢在 OneNote 页面任意位置书写，又希望能在应用外打开文件，该选择哪个版本的 NoteCraft？"
+      "h": "da72f21762ab",
+      "t": "NoteCraft 可让您在笔记本页面的任意位置排布文字、图片和草图。您能否**保留一份可在应用外阅读的副本**？"
     },
     "rev:notecraft:choice": {
       "h": "aafafb1f0acb",
@@ -33,8 +33,8 @@
       "t": "在 Mac 上，彩色分区能将页面区分开来。搜索结果会留在打开的页面旁边，方便您跨笔记本追踪同一主题。"
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "t": "如果您在 Agent-Native 中使用 NoteCraft，请另外保留一份副本。“文件”菜单会卡住，笔记本导出失败，删除页面或分区时还会出现回收站错误。"
+      "h": "cfc2d13a45fa",
+      "t": "请在 Agent-Native 之外保留一份备份。我们无法导出笔记本，File 菜单会卡住，删除页面或分区时还会出现回收站错误。较新的网页版中，File 菜单可以正常使用。"
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -45,8 +45,8 @@
       "t": "**轮流编辑时，共享文件夹可以正常使用。** NoteCraft 桌面应用无法合并同时进行的编辑。\n\n**如果您通过 OneDrive 共享笔记本，或在 iPad 上书写，请继续使用 OneNote。** NoteCraft 没有 iPhone 或 iPad 应用。"
     },
     "rev:notecraft:takeaway": {
-      "h": "b5240fca5560",
-      "t": "**如果您主要打字，并希望使用本地文件，可以试试 NoteCraft 自家的桌面应用。** 请保留 OneNote 原件。\n\nNoteCraft 不会导入受密码保护的分区和页面日期，而且我们没有找到将可编辑笔记本导回去的方法。\n\n**如果您会在幻灯片上做批注或需要协作编辑，请继续使用 OneNote。** 下划线偏移两行就可能改变笔记的意思。"
+      "h": "a15899dfd0e5",
+      "t": "**如果您主要用来打字，并希望使用本地文件，可以试试 NoteCraft 自带的桌面应用。**我们无法在 Agent-Native 中从 NoteCraft 导出笔记本，因此请保留 OneNote 原文件。\n\nNoteCraft 会跳过受密码保护的分区和页面日期，而且我们没有找到将可编辑笔记本发送回去的方法。\n\n**如果您会在幻灯片上做批注或与他人共同编辑，请继续使用 OneNote。**下划线偏移两行就可能改变笔记的含义。"
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
@@ -57,8 +57,8 @@
       "t": "NoteCraft 桌面应用会将笔记保存在普通文件夹中。我们尝试迁移了五个 OneNote 笔记本，并检查图片、手写内容和页面日期的处理情况。"
     },
     "rev:notecraft:v.intro": {
-      "h": "ee5ae26d75d7",
-      "t": "**NoteCraft 是一款免费的笔记本应用，适合喜欢在页面任意位置排布文字、图片和草图的人。** 如果您想使用便于备份的文件，请选择 NoteCraft 自家的桌面应用，因为我们无法从 Agent-Native 导出笔记本。"
+      "h": "da72f21762ab",
+      "t": "NoteCraft 可让您在笔记本页面的任意位置排布文字、图片和草图。您能否**保留一份可在应用外阅读的副本**？"
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",
@@ -153,8 +153,8 @@
       "t": "导入内容"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "请在依赖导入的笔记本之前，检查对您重要的页面，尤其是图片和手写内容。"
+      "h": "084477145b95",
+      "t": "**请检查您常用页面上的图片和手写内容**，再收起原件。"
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5 个中有 5 个成功转换"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "t": "导入后请检查图片和笔迹。Mac 工具在五个笔记本中有两个提示图片或文件缺失。两个笔记本各有超过 1,000 张图片。我们在 Mac 应用中打开了一个笔记本。检查的两页中，笔迹都比应有位置高出约两行。"
+      "h": "029708ba6d49",
+      "t": "导入后请检查图片和笔迹。Mac 工具在五本笔记本中的两本里标出了**图片或文件缺失**。其中两本各有 1,000 多张图片。我们在 Mac 应用中打开了一本笔记本。检查的两个页面上，笔迹都高出了约两行。"
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -185,16 +185,16 @@
       "t": "未找到"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "t": "我们没有找到将可编辑笔记本导回 OneNote 的方法。NoteCraft Mac 桌面应用会将每个页面保存在本地文件夹中。"
+      "h": "d408b98b1a86",
+      "t": "我们没有找到**将可编辑笔记本发送回 OneNote 的方法**。NoteCraft 的 Mac 桌面应用会将每个页面保存在本地文件夹中。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
       "h": "4bff04b83c06",
       "t": "我可以画草图并添加标签吗？"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "t": "**您可以在规划发生变化时单独移动标签和图片。** 在 Agent-Native 中重启 NoteCraft 后，打字输入的笔记仍留在原处。"
+      "h": "0f50fe9e2f0f",
+      "t": "**移动标签时，下面的图片不会跟着移动。**在 Agent-Native 中，我们输入的笔记重启后仍留在原处。"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "NoteCraft 能帮我再次找到笔记吗？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "t": "**搜索会找到所有包含目标词语的页面。** 搜索结果会显示在已打开页面旁边，您可以查看多个匹配项，无需重新开始搜索。\n\nNoteCraft 表示，完成设置后，它还可以识别图片中用拉丁字母印刷的文字。我们尚未测试这一功能。"
+      "h": "c032821f64e9",
+      "t": "**搜索结果会显示在当前打开的页面旁边。**您可以查看多个页面，无需重新开始。包含我们搜索词的每个页面都会出现在结果中。\n\n设置完成后，NoteCraft 还可以搜索图片中用拉丁字母印刷的文字。我们尚未试用此功能。"
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

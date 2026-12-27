@@ -9,8 +9,8 @@
       "t": "2026年12月 · Mac 版 Brave 1.101.67 · 依据官方文档，并参考我们对 1.101.68 进行的速度测试"
     },
     "rev:brave:intro": {
-      "h": "ac172128afd6",
-      "t": "Brave 是一款类似 Chrome 的浏览器，内置广告拦截功能，适合想少看广告又不想放弃扩展程序的 Chrome 用户。需要注意的是同步方式：标签页和密码通过各设备上的 Brave 同步，而不是通过你的 Google 账号同步。"
+      "h": "9cfa666d3326",
+      "t": "Brave 是一款类似 Chrome 的浏览器，内置广告拦截功能。**它能帮您减少广告，同时保留扩展程序、标签页和密码吗？**"
     },
     "rev:brave:choice": {
       "h": "e08cc72466cb",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:brave:tradeoff": {
-      "h": "91ff1df2b280",
-      "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 会过滤最具侵扰性的广告。Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
+      "h": "845b342f8901",
+      "t": "**最大的区别在于安装广告拦截器之前会发生什么。**Chrome 只会过滤最烦人的广告，而 Brave 表示，Shields 默认会拦截第三方广告和跟踪器。"
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -57,8 +57,8 @@
       "t": "如果您是 Chrome 用户，想要内置广告拦截并继续使用 Chrome Web Store，Brave 很适合您。如果您依赖 Google 在设备间同步数据，可以继续使用 Chrome。"
     },
     "rev:brave:v.intro": {
-      "h": "bf7441191557",
-      "t": "**如果您想少看些广告，也喜欢 Chrome 的使用方式，Brave 值得一试。**将它设为默认浏览器前，先在电脑上打开一个网页，看看能否在手机上接着浏览。仅登录 Google 还不够。"
+      "h": "9a171ff0ff3b",
+      "t": "Brave 用起来很像 Chrome，而且广告拦截功能已经开启。在将它设为默认浏览器之前，**您能在手机上接着处理电脑上未完成的内容吗？**"
     },
     "rev:brave:v.good[0]": {
       "h": "1de928c44e5f",
@@ -69,8 +69,8 @@
       "t": "**您仍然可以使用完整的 uBlock Origin。**Chrome 已无法运行它，而 Brave 在扩展程序设置中保留了自己的版本，可与 Chrome Web Store 中的扩展搭配使用，提供更精细的控制。"
     },
     "rev:brave:v.good[2]": {
-      "h": "cb266c26f7c8",
-      "t": "**您可以导入书签。**Brave 的文档介绍了如何从 Chrome 导入书签。检查常用网站时，可以先保留两个浏览器。"
+      "h": "c805999c46a0",
+      "t": "**您可以导入书签。**Brave 表示可以从 Chrome 导入书签。检查您常用的网站时，可以同时保留这两个浏览器。"
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -153,8 +153,8 @@
       "t": "您的 Google Account 不会将密码和标签页带到 Brave，因此切换前请做好准备。"
     },
     "rev:brave:compat.table.caption": {
-      "h": "fc2e13ed3652",
-      "t": "依据 Brave 和 Google Chrome 的文档；我们没有尝试迁移 Chrome 配置文件。"
+      "h": "7490d038f7ea",
+      "t": "我们没有尝试迁移 Chrome 配置文件。"
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "文档说明支持导入"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "5c693c8c0f11",
-      "t": "Brave 的文档称可以导入 Chrome 书签；我们没有测试导入过程。"
+      "h": "9dd9086ef9c6",
+      "t": "**Brave 表示可以导入 Chrome 书签。**我们没有测试书签导入功能。"
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -185,8 +185,8 @@
       "t": "从 Chrome 导出"
     },
     "rev:brave:compat.table.row[2].c[1]": {
-      "h": "4794c96a9eac",
-      "t": "Google 的指南介绍了如何从 Chrome 导出密码。任何打开该文件的人都能读取其中的密码，因此用完后请删除文件。"
+      "h": "a38a0a81d4cf",
+      "t": "Google 介绍了如何从 Chrome 导出密码。**任何打开该文件的人都能看到密码，因此用完后请删除文件。**"
     },
     "rev:brave:compat.table.row[3].c[0]": {
       "h": "74e8477e28e0",
@@ -201,12 +201,12 @@
       "t": "我可以把 Chrome 中的所有内容都带过来吗？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "704f0429bf6a",
-      "t": "并非所有内容都能同步。Brave 的文档介绍了如何导入书签，以及如何从 Chrome 网上应用店安装扩展程序。"
+      "h": "787fbc608b80",
+      "t": "**您可以迁移书签和扩展程序。**Brave 表示可以导入 Chrome 书签，也可以从 Chrome 网上应用店安装扩展程序。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
-      "h": "fc07e3b73c56",
-      "t": "**不过，你的 Google 账号无法让这两款浏览器保持同步**。若要与手机共享标签页和密码，请在手机上安装 Brave，并使用私密同步码关联设备。"
+      "h": "749371180074",
+      "t": "**您的 Google 账号无法让这两个浏览器保持同步。**若要与手机共享标签页和密码，请在手机上安装 Brave，并使用专属同步代码关联设备。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
@@ -261,8 +261,8 @@
       "t": "我必须使用加密货币功能吗？"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
-      "h": "f4b6861fbb1d",
-      "t": "不会。Brave 表示，钱包和奖励计划会保持关闭，直到您主动开启。"
+      "h": "30605395428d",
+      "t": "**Brave 表示，其钱包和奖励计划默认处于关闭状态，只有您启用后才会开启。**"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
       "h": "cb34d10fc239",
@@ -317,8 +317,8 @@
       "t": "Brave 会通过 Google 同步吗？"
     },
     "rev:brave:qa[0][1]": {
-      "h": "cfd7c3f61cde",
-      "t": "不会。Brave 使用自己的同步功能来同步书签、密码和打开的标签页，通过私密代码关联设备，而不是使用 Google 账号。"
+      "h": "208e8aed4921",
+      "t": "**不能，Brave 使用自己的同步方式。**它通过专属代码关联设备，以同步书签、密码和打开的标签页，无需使用 Google 账号。"
     },
     "rev:brave:qa[0][2]": {
       "h": "be1c23558fab",
@@ -329,8 +329,8 @@
       "t": "如何迁移 Chrome 中保存的密码？"
     },
     "rev:brave:qa[1][1]": {
-      "h": "06bf2ae5f64a",
-      "t": "在 Chrome 的密码管理器中将已保存的密码导出为纯文本文件，再导入 Brave，然后立即删除该文件，因为任何人打开它都能看到所有密码。"
+      "h": "576b0570ad37",
+      "t": "**从 Chrome 导出密码，导入 Brave，然后删除该文件。**任何打开纯文本密码文件的人都能看到其中的所有密码。"
     },
     "rev:brave:qa[1][2]": {
       "h": "a732a82b4c33",
@@ -341,8 +341,8 @@
       "t": "Brave 会屏蔽哪些广告？"
     },
     "rev:brave:qa[2][1]": {
-      "h": "ef7c4b4570e8",
-      "t": "Brave 表示，Shields 默认会拦截第三方广告和跟踪器。并非所有广告都会消失：一位用户因为起始页上的广告而弃用了 Brave。"
+      "h": "0a1caf5a5191",
+      "t": "**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。**并非所有广告都会消失：有位用户因为 Brave 起始页上的广告而弃用了它。"
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -353,8 +353,8 @@
       "t": "我的 Chrome 扩展程序能用吗？"
     },
     "rev:brave:qa[3][1]": {
-      "h": "04c2f6bb8118",
-      "t": "**据 Brave 介绍，您可以从 Chrome 网上应用店安装扩展程序。**我们没有测试具体的扩展程序。请确认您工作中使用的扩展程序是否可用，尤其是密码管理器。"
+      "h": "e19eb8d22830",
+      "t": "**Brave 表示，您可以从 Chrome 网上应用店安装扩展程序。**我们没有测试具体的扩展程序。请检查您工作中使用的扩展程序，尤其是密码管理器。"
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
@@ -365,8 +365,8 @@
       "t": "Netflix 能用吗？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "f13d4ea3627c",
-      "t": "Brave 会提示安装 Widevine，这是受保护视频所需的附加组件。我们没有使用 Netflix 账号测试播放。"
+      "h": "eaf0ef88b43f",
+      "t": "**Brave 会提示您安装 Widevine，以播放受保护的视频。**我们没有使用 Netflix 账号测试播放效果。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -437,8 +437,8 @@
       "t": "Hacker News，2026"
     },
     "rev:brave:note:chrome-web-store-extensions": {
-      "h": "544ec56dffdd",
-      "t": "Brave 支持从 Chrome 网上应用店安装扩展程序。"
+      "h": "5a26d8657cfa",
+      "t": "Brave 表示，您可以从 Chrome 网上应用店安装扩展程序。"
     },
     "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
       "h": "d36aeeda95f6",

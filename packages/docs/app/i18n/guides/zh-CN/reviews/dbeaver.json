@@ -8,10 +8,6 @@
       "h": "5b8f82afd649",
       "t": "测试于 2026 年 12 月"
     },
-    "rev:dbeaver:intro": {
-      "h": "9b15c151d8ba",
-      "t": "DBeaver Community 可以同时打开两张表和连接它们的查询，比免费版 TablePlus 多一个标签页。如果你正从 DataGrip 切换过来，需要在多个查询中重命名某列时会怎么样？"
-    },
     "rev:dbeaver:choice": {
       "h": "eb14abe23100",
       "t": "DataGrip 和 TablePlus 的免费开源替代品"
@@ -41,8 +37,8 @@
       "t": "功能"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "7a0edddae977",
-      "t": "**DBeaver Community 可免费比较数据库架构。**若要生成让两个架构一致的脚本，或检查两张表中的行是否相同，则需要 Enterprise 或 Ultimate。\n\nDataGrip 同时包含这两项工具。"
+      "h": "0c564ae4d491",
+      "t": "**DBeaver Community 会显示两个数据库架构之间的差异。**要生成让它们保持一致的 SQL，您需要 Enterprise 或 Ultimate。\n\n这些版本还可以检查两个表中的行是否相同。DataGrip 同时包含这两项功能。"
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
@@ -57,8 +53,8 @@
       "t": "DBeaver Community 是一款免费的 SQL 编辑器，可在一个窗口中管理多个数据库。它会绘制表之间的关联，并在执行前以 SQL 形式预览编辑内容。跨多个查询重命名列时需要格外小心，而查询结果图表则需要付费版。"
     },
     "rev:dbeaver:v.intro": {
-      "h": "2d372174c394",
-      "t": "**DBeaver Community 是一款免费的数据库应用，可用于编写 SQL、浏览表格和检查工作中的编辑内容。**重命名多个查询中的列时，DataGrip 能提供更多帮助；TablePlus 则会在结果旁显示图表。"
+      "h": "4b05f0547538",
+      "t": "DBeaver Community 可让您在一个窗口中浏览表、编写 SQL 和编辑行。保存之前，**您能准确判断哪些数据会发生变化吗？**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -153,8 +149,8 @@
       "t": "DBeaver 的导入指南中有列出"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "6450af89c13c",
-      "t": "指南介绍了连接的导入。密码和 SSH 密钥需要另行提供。我们没有试过导入功能。"
+      "h": "f44c15460015",
+      "t": "指南介绍了连接。您需要**单独提供密码和 SSH 密钥**。我们还没有试过导入功能。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "7623b3d1fa6b",
@@ -169,8 +165,8 @@
       "t": "未找到受影响查询列表"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
-      "h": "1384bc6f2223",
-      "t": "请自行搜索已保存的 SQL，查找旧名称。"
+      "h": "14ad532811cc",
+      "t": "请**自行搜索已保存的 SQL，查找旧名称**。"
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -201,8 +197,8 @@
       "t": "DBeaver 适合打开 SQLite 和 DuckDB 文件吗？"
     },
     "rev:dbeaver:qa[2][1]": {
-      "h": "9533b81912b2",
-      "t": "**DBeaver Community 可以打开这两种文件。** 一位用户提到，连接 DuckDB 后可以用 SQL 联结 CSV 和 Excel 文件。对于 SQLite，一位用户反馈，需要刷新连接才能看到更改。"
+      "h": "76251a853cab",
+      "t": "**DBeaver Community 可以打开这两种文件。**一位用户通过 DuckDB 合并了 CSV 和 Excel 文件；另一位用户则必须刷新 SQLite 连接才能看到更改。"
     },
     "rev:dbeaver:qa[2][2]": {
       "h": "c5e90b0c1539",
@@ -213,8 +209,8 @@
       "t": "可以让 DBeaver 的界面更清爽吗？"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "c4ba60e48e9a",
-      "t": "**可以。您可以隐藏不常用的工具栏按钮。**在 Window 菜单中选择 Customize Perspective。"
+      "h": "4c0ab9dc7e23",
+      "t": "**隐藏您不用的工具栏按钮。**在 Window 菜单中选择 Customize Perspective。"
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -265,12 +261,12 @@
       "t": "**有位用户说，启动 DataGrip 就像发动一辆老式汽车。**"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
-      "h": "737f51d6d168",
-      "t": "从 DBeaver 换到 DataGrip 后，我再满意不过了。"
+      "h": "0040abf4995d",
+      "t": "在 Ubuntu 上运行良好，用来满足我各种 SQL 需求非常顺手。"
     },
     "rev:dbeaver:rep:fb[0].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评价，2026"
     },
     "rev:dbeaver:rep:fb[0].q[1].text": {
       "h": "b7618a3cdc4e",
@@ -349,8 +345,8 @@
       "t": "DBeaver 能处理日常查询吗？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "676dedc7388d",
-      "t": "**无需离开 SQL 编辑器即可查看结果**。输入时，DBeaver 可以建议表名和列名。\n\n**加载前筛选大型查询结果。**调高行数上限后，DBeaver 在 PostgreSQL 和 SQLite 上都出现了等待，随后自行恢复。"
+      "h": "6b02bd873363",
+      "t": "**您无需离开 SQL 编辑器即可查看结果。**DBeaver 可以在您输入时建议表名和列名。\n\n**加载前先筛选大量结果。**提高行数上限后，DBeaver 在 PostgreSQL 和 SQLite 上都暂停了一会儿，随后自行恢复。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -385,8 +381,8 @@
       "t": "我可以在数据库编辑生效前检查它吗？"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "c8d5df8d8eba",
-      "t": "**保存之前，您可以查看单元格更改所对应的 SQL。**DataGrip 和 TablePlus 也会暂存表格编辑内容，直到您提交。\n\n编辑实时数据前，请检查连接类型。DBeaver 指南说明，Production 设置会将连接标记为红色，并要求您确认更改。\n\n一位采用这种工作方式的用户说：“我好像不再犯无法挽回的错误了。”"
+      "h": "b21233577cd8",
+      "t": "**保存前，您可以查看已更改单元格背后的 SQL。**DataGrip 和 TablePlus 也会暂存表格编辑，直到您提交。\n\n编辑实时数据前，请先检查连接类型。DBeaver 为 Production 连接列出了两项保护措施：将其标记为红色，并要求您确认更改。\n\n一位习惯这样操作的人说：“我好像不再犯无法挽回的错误了。”"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -473,8 +469,8 @@
       "t": "DBeaver 能告诉我查询为什么很慢吗？"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "9450098a25cc",
-      "t": "**DBeaver 会显示 PostgreSQL 预计开销最大的步骤。**这些只是估算值，查询计划可以帮助您确定要进一步检查的位置。\n\nDataGrip 会显示类似的树状图，而 TablePlus 中的可视化查询计划仍是一个尚未实现的功能请求。DBeaver 指南说明，SQL Server 和 ClickHouse 的查询计划需要付费版本。"
+      "h": "af8135e51732",
+      "t": "**DBeaver 会显示 PostgreSQL 预计耗时最长的步骤。**这些只是估算，因此执行计划能告诉您该从哪里着手排查。\n\nDataGrip 也会显示类似的树状图；TablePlus 中的可视化查询计划仍是一项待处理的需求。DBeaver 仅在付费版本中提供 SQL Server 和 ClickHouse 的执行计划。"
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",

@@ -5,12 +5,12 @@
       "t": "OpenPencil 评测 2027：它能替代 Figma 吗？"
     },
     "rev:openpencil:edition": {
-      "h": "c4815e2d0f82",
-      "t": "2026 年 12 月 · 在 OpenPencil 0.18.0 桌面应用中进行的文件检查。点击 Get 会在 Agent-Native 中安装网页版。"
+      "h": "72f2560678de",
+      "t": "2026年12月审核"
     },
     "rev:openpencil:intro": {
-      "h": "8b033493b835",
-      "t": "如果你用过 Figma，就会认出左侧的图层和右侧的选中项设置。无需账号即可编辑本地 .fig 文件，但发送回去前请在 Figma 中检查结果。"
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil 无需账号即可编辑本地 Figma 文件。如果您修改了标题，**文件回到 Figma 后还有什么会发生变化？**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -29,8 +29,8 @@
       "t": "**左侧的图层和右侧的选择设置会让您感到熟悉。**您可以重复使用现有样式并为颜色和尺寸设置变量，但无法创建新的文本或颜色样式。"
     },
     "rev:openpencil:result": {
-      "h": "bbba2aaca188",
-      "t": "OpenPencil 的文档列出了 HTML、React 和 Vue 代码导出功能。"
+      "h": "2051408745b5",
+      "t": "选择一个标题，即可查看其字号、行高和颜色。在 Figma 中显示的是 CSS，在 OpenPencil 中显示的是 Design JSX。"
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:openpencil:tradeoff": {
-      "h": "7b5d17a09034",
-      "t": "文档中介绍了自动布局、组件和变量，**但目前不支持屏幕间的原型链接。**Agent-Native 版本也没有实时房间和托管库。"
+      "h": "526c019af43f",
+      "t": "**无法将屏幕连接成原型。**您可以在这里使用自动布局、组件和变量，但无法使用实时协作空间和托管库。"
     },
     "rev:openpencil:takeaway": {
-      "h": "2114e5e4727b",
-      "t": "**如果您想在没有账号的情况下编辑或导出本地 Figma 文件，OpenPencil 适合处理小改动。**如果需要原型、插件和共享库，请继续使用 Figma。"
+      "h": "30ec72cf568c",
+      "t": "**选择 OpenPencil 来编辑本地 Figma 文件并导出，无需账号**。发送回 Figma 前，请检查其中的文案。\n\n原型、插件和共享库继续使用 Figma。"
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -57,8 +57,8 @@
       "t": "OpenPencil 可免费编辑本地 Figma 文件。看看它如何处理设计改动，以及在原型、插件和团队库方面有哪些不足。"
     },
     "rev:openpencil:v.intro": {
-      "h": "2cd18e4ba8e3",
-      "t": "**有人发来 Figma 文件供您查看、微调或导出时，OpenPencil 很方便。**如果要展示流程或搭建设计系统，您会感受到它的局限。"
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil 无需账号即可编辑本地 Figma 文件。如果您修改了标题，**文件回到 Figma 后还有什么会发生变化？**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -69,8 +69,8 @@
       "t": "**你可以离线工作。**无需登录即可编辑本地设计稿。"
     },
     "rev:openpencil:v.good[2]": {
-      "h": "f02c1a7063d4",
-      "t": "**AI 是可选的。**OpenPencil 列出了付费服务密钥和连接到 ChatGPT 桌面版的方式，我们没有试用这两项功能。"
+      "h": "851757b04a4d",
+      "t": "**AI 是可选的。**您可以使用付费服务密钥，也可以将桌面应用连接到 ChatGPT。我们没有试过这两种方式。"
     },
     "rev:openpencil:v.bad[0]": {
       "h": "de9dfadb5c0e",
@@ -109,8 +109,8 @@
       "t": "Figma 是其自身格式的参照，因此我们没有单独测试。它在总体评分中按满分计算。"
     },
     "rev:openpencil:method[1][0]": {
-      "h": "b57c335eb446",
-      "t": "我们在 OpenPencil 0.18.0 桌面应用中试用了 21 个设计稿，并在 Mac 上保存了 20 份副本。一个设计稿在 Linux 上超时，其重复测试结果未计入。"
+      "h": "dbf546845db8",
+      "t": "选择 Get 会安装网页版应用。我们在 OpenPencil 0.18.0 的桌面应用中测试了 21 个设计，并在 Mac 上保存了 20 份副本。有一个设计在 Linux 上超时，我们没有把它的重复项计入。"
     },
     "rev:openpencil:method[2][0]": {
       "h": "66a07647c154",
@@ -165,8 +165,8 @@
       "t": "队友能在 Figma 中继续处理这个文件吗？"
     },
     "rev:openpencil:compat.body": {
-      "h": "931185351562",
-      "t": "OpenPencil 的指南提醒，复杂设计中的**颜色、文本和部分组件可能会发生变化**，即使您没有编辑它们。"
+      "h": "38701674b697",
+      "t": "**复杂设计中的颜色、文字和部分组件可能会发生变化**，即使您没有编辑它们。"
     },
     "rev:openpencil:compat.evidence": {
       "h": "e818ccb1977c",
@@ -193,24 +193,24 @@
       "t": "20 份中有 19 份在 Figma 中一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "c68932f9666b",
-      "t": "Figma 在 Mac 上打开了全部 20 份由 OpenPencil 0.18.0 保存的副本，其中 19 份除我们编辑的部分外都与原稿一致。我们能判断的 11 个设计稿在 OpenPencil 中打开后看起来都不一样，另有一个设计稿在 Linux 应用中超时。"
+      "h": "71d1cfb7c6e9",
+      "t": "Figma 在 Mac 上打开了来自 OpenPencil 的全部 20 份副本，其中 19 份除了我们的编辑外都一致。我们能判断的 11 个设计在 OpenPencil 中打开后看起来都不一样，另一个设计在 Linux 应用中超时。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
       "t": "样式保留，库无法连接"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "cdfa16814d73",
-      "t": "OpenPencil 的指南称，已有样式仍可使用，但无法创建新的文字样式或颜色样式。如果团队需要同步更新，请继续使用 Figma，因为 OpenPencil 无法连接 Figma 的共享库。"
+      "h": "9e309525727e",
+      "t": "现有样式仍可使用，但无法新建文字或颜色样式。若要在团队中同步更新，请继续使用 Figma，因为 OpenPencil **无法连接到 Figma 的共享库**。"
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "t": "不支持"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "01cc560fc55a",
-      "t": "你无法安装 Figma 插件；会编程的人可以改用小型 Figma 脚本。"
+      "h": "dc6d0870f7fd",
+      "t": "**无法安装 Figma 插件。**懂编程的人可以改用小型 Figma 脚本。"
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -253,8 +253,8 @@
       "t": "**重复使用组件比使用团队库更简单。**IT-Wallet 页眉提供 Color、Navigation 和 User Status 选项，但仍有相同的五条字体警告。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "8549fe492fd1",
-      "t": "OpenPencil 表示，您可以重复使用样式，但无法创建新的文本或颜色样式。若要将改动发布到多个文件，请继续使用 Figma，因为 OpenPencil 无法连接到 Figma 的共享库。"
+      "h": "7574a905c754",
+      "t": "您可以复用样式，但无法新建文字或颜色样式。若要将更改发布到多个文件，请继续使用 Figma，因为 OpenPencil 无法连接到 Figma 的共享库。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -325,8 +325,8 @@
       "t": "Figma 显示 CSS，但这里最后一行被截断了。OpenPencil 显示 Design JSX。"
     },
     "rev:openpencil:story:developer-handoff.b[2].t[0]": {
-      "h": "46c4c16e81c9",
-      "t": "要查看整个布局的尺寸，Figma 有更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。OpenPencil 的文档说明支持导出 HTML、React 和 Vue，但我们尚未尝试复用这些代码。"
+      "h": "953be25eb75b",
+      "t": "要查看整个布局的尺寸，Figma 提供了更完整的检查视图；完整 Dev Mode 需要 Dev 或 Full 席位。OpenPencil 支持导出 HTML、React 和 Vue，但我们没有试过复用导出的代码。"
     },
     "rev:openpencil:story:developer-handoff.b[3].t[0]": {
       "h": "08ffd4965008",
@@ -409,8 +409,8 @@
       "t": "可以从 OpenPencil 导出什么？"
     },
     "rev:openpencil:qa[4][1]": {
-      "h": "e632d4f0d160",
-      "t": "**PNG、JPG、WebP、SVG、PDF 和 PowerPoint**，其文档如此说明。"
+      "h": "659ac0497004",
+      "t": "您可以导出 **PNG、JPG、WebP、SVG、PDF 和 PowerPoint**。"
     },
     "rev:openpencil:qa[4][2]": {
       "h": "b40423d89f28",
@@ -445,8 +445,8 @@
       "t": "其他人可以和我一起编辑文件吗？"
     },
     "rev:openpencil:qa[7][1]": {
-      "h": "d4502527390b",
-      "t": "**Agent-Native 版本不包含实时协作房间。**在原版应用中，OpenPencil 称任何拥有链接的人都可以无需账户进行编辑，前提是有人持有该文件并保持在线。"
+      "h": "39678d98e559",
+      "t": "**这里无法使用实时协作空间。**在 OpenPencil 自带的应用中，只要有人保持文件在线，任何拿到链接的人都可以编辑，无需账号。"
     },
     "rev:openpencil:qa[7][2]": {
       "h": "6e731bd2749a",
@@ -493,8 +493,8 @@
       "t": "OpenPencil 可直接处理本地 Figma 文件。使用 Save As 保留原文件。"
     },
     "rev:openpencil:note:save-figma": {
-      "h": "5ac60adaa5e4",
-      "t": "OpenPencil 的指南建议您在将复杂设计发回之前，先在 Figma 中检查。"
+      "h": "8addeb8e626b",
+      "t": "发送复杂设计前，请先在 Figma 中检查。"
     },
     "rev:openpencil:note:components": {
       "h": "7ed32cc3e590",
@@ -513,8 +513,8 @@
       "t": "两者都可以绘制矩形、椭圆、直线和自定义形状。"
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "Figma 免费套餐包含无限量草稿和每日 AI 积分。Professional 套餐的 Full design seat **每月 $16，按年计费；或按月计费，每月 $20**。Developer seat 为 $12 或 $15，Collab seat 为 $3 或 $5。Organization 套餐的 Full seat 为 $55，Enterprise 套餐为 $90，均按年计费。仅查看和评论的用户免费。信息核实于 2026 年 12 月。"
+      "h": "efd13c80f800",
+      "t": "您可以**免费查看和评论**。Figma 的免费套餐还包含无限量草稿和每日 AI 积分额度。\n\nProfessional 套餐中，Full design 席位按年付费每月 $16，按月付费每月 $20。Dev 席位按年付费每月 $12，按月付费每月 $15；Collab 席位按相同计费方式分别为 $3 或 $5。\n\nOrganization 套餐中的 Full 席位每月 $55，Enterprise 套餐中每月 $90，均按年付费。价格信息核实于 2026 年 12 月。"
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

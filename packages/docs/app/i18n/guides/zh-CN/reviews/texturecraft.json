@@ -41,8 +41,8 @@
       "t": "**如果您的工作室会共享 SPP 项目，或会调整 Designer 中的 SBSAR 材质，请继续使用 Painter。**TextureCraft 使用自己的项目格式。\n\nPainter 还支持 OpenColorIO 颜色设置。TextureCraft 会显示该设置，但无法启用。"
     },
     "rev:texturecraft:takeaway": {
-      "h": "2c43c8084e7f",
-      "t": "如果您想免费绘制和蒙版处理材质，**可以先用一个新道具试试 TextureCraft**。选用您平时会处理大小的模型，重新打开保存的项目，并在目标应用中检查导出结果。\n\n**如果团队会交换 SPP 文件、调整 SBSAR 材质或依赖 OpenColorIO，请继续使用 Painter。**导出图片文件夹无法提供这些编辑控件。"
+      "h": "c2e84cc34c53",
+      "t": "**如果想免费绘制和遮罩材质，可以先用 TextureCraft 处理一个新道具**。它仍处于 alpha 阶段，建议选择一个可以重做的项目。\n\n使用与你平时处理的模型大小相近的模型，重新打开保存的项目，并在目标应用中检查导出效果。\n\n**如果你的团队会交换 SPP 文件、调整 SBSAR 材质或依赖 OpenColorIO，请继续使用 Painter**。导出的图片文件夹无法提供这些编辑功能。"
     },
     "rev:texturecraft:feedback": {
       "h": "be52d520875c",
@@ -53,16 +53,16 @@
       "t": "TextureCraft 是一款免费开源的 3D 模型绘画应用，布局和 Painter 相似：左侧是材质，中间是模型，右侧是图层。它无法读取 SPP 文件，因此共享的 Painter 项目仍需在 Painter 中打开。"
     },
     "rev:texturecraft:v.intro": {
-      "h": "c17e8f6e74b7",
-      "t": "**TextureCraft 是一款免费的应用，可在新 3D 模型上绘制材质并叠加图层。**它仍处于 alpha 阶段，因此请先用一个可以重做的道具试用；需要保留原有 SPP 图层的项目仍用 Painter。"
+      "h": "cd99e7d45d8a",
+      "t": "TextureCraft 可让你免费绘制 3D 模型。如果你正在 Painter 中途制作一个项目，是否切换取决于**图层和遮罩能否继续编辑**。"
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
       "t": "**绘画时可以随时检查效果。**在 Mac 上，您在平面纹理上画的一笔会显示在 3D 模型上，能及早发现画错的位置。"
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "2422f90d79c7",
-      "t": "**不用画笔也能做出完整效果。**TextureCraft 的命令行工具结合材质、填充和遮罩，为相机制作了皮革背带、玻璃镜头和磨损的金属边框。"
+      "h": "5aa058b3ad79",
+      "t": "**不需要画笔，也能做出表面质感。**我们用图层和蒙版给相机加上了皮革背带、玻璃镜头和磨损的金属边框。整个效果都是通过命令行制作的。"
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -73,8 +73,8 @@
       "t": "**确认它能在您的 PC 上启动。**一位 Windows 用户报告说，早期版本启动时会崩溃；之后开发者停用了他们怀疑有问题的内存检查。"
     },
     "rev:texturecraft:v.bad[1]": {
-      "h": "735a67947730",
-      "t": "**材质库仍用 Painter 管理。**TextureCraft 的文件指南没有列出 Adobe 可调 SBSAR 材质的导入功能。"
+      "h": "fe9a2c1131f3",
+      "t": "**保留 Painter 来管理你的材质库。**我们没有找到导入 Adobe 可调节 SBSAR 材质的官方说明。"
     },
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
@@ -217,16 +217,16 @@
       "t": "无法读取 SPP"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "b0f3d6c0c681",
-      "t": "TextureCraft 的命令行工具拒绝了全部 12 个 Painter 项目。其路线图称目前没有 SPP 读取功能。"
+      "h": "db9215a095dd",
+      "t": "TextureCraft 的命令行工具**拒绝了全部 12 个 Painter 项目**。其路线图称暂不支持 SPP 读取器。"
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
       "t": "开发者称会作为一个填充图层"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "ccba5f67cbfa",
-      "t": "TextureCraft 表示，贴图文件夹会合并为一个填充图层，但不会保留各自的蒙版或图层。我们还没有用 Painter 导出内容试过这个功能。"
+      "h": "6b41d2e04749",
+      "t": "TextureCraft 表示，一组贴图会变成一个填充图层，**不会保留单独的遮罩或图层**。我们尚未用 Painter 导出文件测试这一点。"
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",
@@ -241,8 +241,8 @@
       "t": "我可以让边缘呈现磨损效果吗？"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "96a84942cd76",
-      "t": "**边缘磨损生成器可以露出漆面下的金属，无需您逐条描绘边缘。**在相机模型上，TextureCraft 的命令行工具让镜头边缘露出了镍材质。\n\n请先烘焙模型；如果模型有更改，也请重新检查烘焙结果。TextureCraft 指南说明，时钟图标表示贴图需要更新。\n\nAdobe 的 Metal Edge Wear 工具也会使用烘焙贴图来定位边缘。"
+      "h": "abb65a3aa221",
+      "t": "**边缘磨损生成器可以在漆面下露出金属，无需逐条描画边缘。**在我们的相机上，蒙版让镜头边框处露出了镍金属。\n\n先烘焙模型。如果模型有变化，请重新检查烘焙结果。留意需要更新的贴图旁边是否有时钟图标。\n\nAdobe 的 Metal Edge Wear 工具也会使用烘焙贴图来定位边缘。"
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "我能直接在模型上手绘吗？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "04056cad839c",
-      "t": "**适合放置标记，但请先试试自己的数位笔，再决定是否依赖它。**您可以在平面纹理上绘制，并查看笔画在模型上的位置。\n\n在 Mac 上，我们在平面纹理上绘制的勾号同时出现在导出的颜色贴图和粗糙度贴图中。指南还说明，您可以直接在模型上绘制；笔画会跨越接缝，并且不会出现在背面。\n\n**它的压感支持比 Painter 新。**TextureCraft 的发行说明介绍了 Mac 和 Linux 上的压感支持，但指南说明桌面浏览器不支持压感。\n\n有人表示，用数位笔调整画笔大小时，很难避免同时改变硬度。Adobe 文档说明，Painter 支持通过压感调整大小和流量。\n\n我们没有在这两款应用中测试数位板。"
+      "h": "17ddcbb93752",
+      "t": "**适合添加标记，但在依赖它之前，请先试试自己的笔。**你可以在平面贴图上绘制，并查看笔画落在模型上的位置。\n\n在 Mac 上，我们在平面贴图上画的对勾同时出现在导出的颜色贴图和粗糙度贴图中。TextureCraft 也介绍了如何直接在模型上跨接缝绘制，而不在背面留下标记。\n\n**它对数位笔的支持比 Painter 新。**TextureCraft 的发行说明提到 Mac 和 Linux 支持压力感应，但其指南说明桌面浏览器不支持。\n\n有用户说，用数位笔调整画笔大小时，很难避免同时改变硬度。Adobe 说明 Painter 支持通过压力调节大小和流量。\n\n我们没有在任一应用中测试数位板。"
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -325,8 +325,8 @@
       "t": "Claude 或其他 AI 智能体能负责贴图吗？"
     },
     "rev:texturecraft:qa[3][1]": {
-      "h": "7a1b0a6b4ad4",
-      "t": "**智能体可以烘焙贴图、添加图层、绘制并导出。**我们没有使用智能体，而是用 TextureCraft 的命令行工具为相机模型制作纹理。Adobe 文档介绍了 Painter 的 Python 脚本功能。"
+      "h": "5a4baeff5bc3",
+      "t": "**智能体可以烘焙贴图、添加图层、绘画和导出。**我们没有使用智能体为相机制作纹理，因此尚未确认它处理这项工作的效果。Adobe 说明 Painter 支持 Python 脚本。"
     },
     "rev:texturecraft:qa[3][2]": {
       "h": "ad745ab45ae5",
@@ -381,24 +381,24 @@
       "t": "TextureCraft 显示了 OpenColorIO 设置，但不允许使用。"
     },
     "rev:texturecraft:note:pen-pressure": {
-      "h": "5845091fe02b",
-      "t": "Adobe 文档说明，压感可用于调整画笔大小和流量。在 TextureCraft 中，桌面浏览器不支持压感。Mac 和 Linux 应用在 0.7.3 中加入了压感支持。我们还没有试用数位笔。"
+      "h": "7da4e484ef4f",
+      "t": "Adobe 说明 Painter 支持通过压力调节画笔大小和流量。在 TextureCraft 中，桌面浏览器不支持数位笔压力感应，Mac 和 Linux 应用则支持。我们还没有试过数位笔。"
     },
     "rev:texturecraft:note:alembic-models": {
       "h": "3b125d0159bb",
       "t": "Adobe 记录了 Alembic 网格导入功能。Painter 和 TextureCraft 都只导入单帧。TextureCraft 不支持较旧的 HDF5 文件。Painter 能否打开这种旧格式尚不清楚。"
     },
     "rev:texturecraft:note:layer-masks": {
-      "h": "90a2129bfeeb",
-      "t": "使用蒙版可将图层限制在模型的某个部分。在 TextureCraft 命令行工具中，蒙版让相机金属顶部下方的皮革保持不变。"
+      "h": "f19002f3abb6",
+      "t": "使用蒙版，将图层效果限制在模型的一部分。在我们的相机上，蒙版让皮革保持在金属顶部下方。"
     },
     "rev:texturecraft:note:smart-materials": {
-      "h": "4c904d76b510",
-      "t": "Adobe 记录了 Metal Edge Wear 生成器。TextureCraft 命令行工具使用边缘磨损蒙版，让镜头周围露出镍层。"
+      "h": "e1d40e0a39e8",
+      "t": "Painter 提供 Metal Edge Wear。在 TextureCraft 中，边缘磨损蒙版让镜头周围露出了镍金属。"
     },
     "rev:texturecraft:note:mesh-map-baking": {
-      "h": "25a4fc794352",
-      "t": "烘焙会记录表面曲率等细节，让蒙版能够沿着边缘生效。这个相机模型是用 TextureCraft 命令行工具烘焙的。"
+      "h": "e150e6dfa3c8",
+      "t": "烘焙会记录表面曲率等细节，让蒙版可以沿着边缘贴合。我们先烘焙了相机，再给边框添加磨损效果。"
     },
     "rev:texturecraft:note:export-presets": {
       "h": "849cce6a2f13",

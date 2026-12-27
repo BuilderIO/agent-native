@@ -25,12 +25,12 @@
       "t": "**除非您已经会制作网页，否则需要学习一种新的工作方式。**它有预览窗口和时间轴，但真正的项目是背后的网页。\n\n如果您不了解 HTML，可以让 AI 代理来修改。\n\n**HyperFrames 适合反复制作的视频。**合成工作还是用 After Effects 完成。"
     },
     "rev:hyperframes:result": {
-      "h": "6fba847ebca0",
-      "t": "**请准备好在命令行中导出。**我们测试时，命令行成功生成了 MP4。\n\n通过 Get 安装的编辑器在 Mac 上导出失败，因为它找不到或无法下载 Chrome。"
+      "h": "472537a9e94d",
+      "t": "**计划从命令行导出。** 这样我们成功导出了可用的 MP4 文件。\n\n在通过 Get 安装的编辑器中，Mac 上的导出失败了，因为它找不到或无法下载 Chrome。"
     },
     "rev:hyperframes:snag": {
-      "h": "a07f09ea3ec8",
-      "t": "您还需要 FFmpeg 和浏览器才能通过命令行导出。如果您从没用过终端，可以让 AI 代理帮您安装配置。"
+      "h": "aa9849435053",
+      "t": "**您还需要 FFmpeg 和浏览器**才能从命令行导出。如果您从未用过终端，可以请 AI agent 帮您设置。"
     },
     "rev:hyperframes:comparison": {
       "h": "5697d03daef4",
@@ -53,20 +53,20 @@
       "t": "HyperFrames 能把网页变成成品视频，因此同一个动画模板可以换上新文字或数字后重新渲染。合成和 .aep 项目仍用 After Effects。"
     },
     "rev:hyperframes:v.intro": {
-      "h": "9e49e4c11a63",
-      "t": "HyperFrames 可以把网页转换成完整视频。**如果您反复制作同一类视频，例如每周图表或个性化片头，并希望只更换文字或数字就能生成新版本，可以选择它。**\n\n您可以编写网页，也可以把想法描述给 AI 代理。如果您习惯在时间轴上逐帧调整镜头，或者需要处理绿幕，请继续使用 After Effects。"
+      "h": "dea4e6cc3751",
+      "t": "使用 HyperFrames，只要输入新数字，下周的图表视频就能变成这周的视频。它通过网页而不是图层来制作每个视频，所以**为了实现这一点，您愿意放弃多少手动编辑的灵活性？**"
     },
     "rev:hyperframes:v.good[0]": {
-      "h": "6bb52864095d",
-      "t": "**每周重复使用图表。** HyperFrames 指南介绍了如何向模板传入新数值。你可以只改数字，保留动画。"
+      "h": "feac5e2f1229",
+      "t": "**每周重复使用图表。** 您只需将新数值传入模板，数字会更新，动画保持不变。"
     },
     "rev:hyperframes:v.good[1]": {
       "h": "009e3c4b2cfa",
       "t": "**智能体一次就能帮你完成很多工作。** 有人让智能体查看自己的应用，并请它制作演示视频。成片仍需要大量打磨，但第一次尝试就足以让人看到视频制作的可能性。"
     },
     "rev:hyperframes:v.good[2]": {
-      "h": "86c9ad45a69f",
-      "t": "**您可以在自己的电脑上使用。**HeyGen 表示，其开源命令行工具和打开的浏览器编辑器无需登录即可免费使用。使用 HyperFrames Studio（在 HeyGen 网站或应用中）以及 HeyGen 的语音和头像功能，则需要账号。"
+      "h": "8c2e1c21829d",
+      "t": "**您可以一直在自己的电脑上操作。** 这款开源命令行工具及其打开的浏览器编辑器都可免费使用，无需登录。使用 HeyGen 网站或应用中的 HyperFrames Studio，以及 HeyGen 的声音和虚拟形象，则需要账号。"
     },
     "rev:hyperframes:v.bad[0]": {
       "h": "4eb10cb7c946",
@@ -145,8 +145,8 @@
       "t": "可用；编辑器导出失败"
     },
     "rev:hyperframes:compat.table.row[2].c[1]": {
-      "h": "c57328db7d8b",
-      "t": "您需要 FFmpeg 和浏览器。在 Mac 上，通过 Get 安装的编辑器导出失败了。"
+      "h": "f708756ecf8e",
+      "t": "您需要 FFmpeg 和浏览器。通过 Get 安装的编辑器在 Mac 上**导出失败**。"
     },
     "rev:hyperframes:story:your-footage.heading": {
       "h": "0eda39791898",
@@ -181,12 +181,12 @@
       "t": "能用新数字再次制作同一段视频吗？"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "710feb2ea861",
-      "t": "可以，只要将图表制作成从数据读取数字的模板。填入下一年的数据后，数字、柱形和年份都会随之更新。"
+      "h": "90fb0088cb81",
+      "t": "**可以，前提是您把图表做成从数据读取数值的模板。** 输入明年的数据后，数字、柱形和年份都会更新。"
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "cc878372cc5a",
-      "t": "**布局保持不变**，因此您不必重新制作图表。普通视频无法这样更新。"
+      "h": "609137a6ef41",
+      "t": "布局会保持不变，因此您无需重新制作图表。普通视频无法这样更新。"
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "同一张柱状图换成 2026 年数据，显示 1 月的 520 人增长至 6 月的 870 人"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "d9ea51097aea",
-      "t": "这很适合每周销售报告，或为名单上的每个人制作一段片头。如果视频只需要制作一次，制作模板反而会增加工作量。"
+      "h": "3f9dba1c7913",
+      "t": "**这很适合每周销售报告**，也适合为名单上的每个人制作片头。如果视频只用一次，制作模板就多了一道工序。"
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -217,12 +217,12 @@
       "t": "不改代码也能更改标题吗？"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "21bce795a85c",
-      "t": "可以，适合简单修改文字和字体样式。"
+      "h": "9775d66d2c76",
+      "t": "**可以，适合简单修改文字和字体。** 点击预览中的标题，右侧就会打开相应设置。"
     },
     "rev:hyperframes:story:without-code.b[1].t[0]": {
-      "h": "02e68a98dc46",
-      "t": "**在预览中点击标题，右侧就会打开设置。**您可以在这里修改文字，以及字体、字号、字重和间距。"
+      "h": "2d0c1805ecfa",
+      "t": "您可以在那里找到文字，以及字体、字号、字重和间距设置。"
     },
     "rev:hyperframes:story:without-code.b[2].img[0].alt": {
       "h": "303164d7c7c8",
@@ -285,8 +285,8 @@
       "t": "HyperFrames 能导出透明标题吗？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "2221c702a982",
-      "t": "**HyperFrames 的渲染指南列出了 MOV 和 WebM 格式，可用于导出透明视频。**将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。"
+      "h": "06644c8444ec",
+      "t": "**可以，支持 MOV 或 WebM。** 将背景留空；如果要导入 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，请选择 MOV。\n\nMP4 会填满背景。我们自己只导出过 MP4。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -297,8 +297,8 @@
       "t": "首次导出前需要准备什么？"
     },
     "rev:hyperframes:qa[4][1]": {
-      "h": "b1111bcf9c60",
-      "t": "**HyperFrames 将 FFmpeg 和浏览器列为必需项。**正式制作长项目之前，可以先试试短片段。"
+      "h": "4f60c7e4a9f9",
+      "t": "**FFmpeg 和浏览器。** 在开始较长的项目之前，先试导出一段短片。"
     },
     "rev:hyperframes:qa[4][2]": {
       "h": "1424141e62d1",
@@ -325,8 +325,8 @@
       "t": "HyperFrames 可以跟踪手部并找到人脸。我们没有发现通用运动跟踪器。"
     },
     "rev:hyperframes:note:titles": {
-      "h": "48a24dd37731",
-      "t": "HyperFrames 使用脚本在网页上为文字添加动画。"
+      "h": "68e6ad48137b",
+      "t": "HyperFrames 通过代码在网页上为文字制作动画。"
     },
     "rev:hyperframes:note:easing": {
       "h": "4679335249ef",

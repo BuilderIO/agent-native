@@ -5,8 +5,8 @@
       "t": "Agent-Native Calendar 评测 2027：值得添加到 Google Calendar 吗？"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "审核于 2026 年 12 月"
+      "h": "b82c9a8604dc",
+      "t": "2026年12月评测。较新的网页版，与开源版分开。"
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,24 +53,28 @@
       "t": "Agent-Native Calendar 是一款免费应用，可与您的 Google Calendar 配合使用。了解它适合哪些人、能查看和保留哪些数据，以及什么时候 Google Calendar 已经够用。"
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**如果您只需要一个预约链接，可以先试试 Google Calendar。**它的免费个人账号已经包含一个预约页面。\n\n试用 Agent-Native Calendar 的理由，是在现有日程中添加专注时段等工具。这款免费 Alpha 应用由我们开发。\n\n我们评测的是较新的网页版，与开源版本分开。"
+      "h": "cbe9e0d73eac",
+      "t": "我们开发的 Agent-Native Calendar 可与您现有的 Google Calendar 搭配使用，并增加 Focus Blocks 等工具。Google 已为您提供免费的预约页面，那么**什么理由值得您打开第二款日历应用**？"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
       "t": "**继续使用您的 Google Calendar。**这款应用配合您现有的日历使用，无需迁移。它的设计目标是将您的更改保存回 Google，但我们还没有亲自验证这一点。"
     },
     "rev:calendar:v.good[1]": {
-      "h": "8aca4189e407",
-      "t": "**访客可以在预约页面上自行选择时间。**这是产品介绍中的说法，我们尚未测试。"
+      "h": "b01f8190cec7",
+      "t": "**客人可以在预订页面自行选择时间。**我们尚未测试此功能。"
     },
     "rev:calendar:v.good[2]": {
       "h": "d187e3bb1412",
       "t": "**Google 的应用仍可与它同时使用。**您可以在手机上保留 Google Calendar，并开启通知接收提醒。"
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**目前是免费 Alpha 版。**请用您不介意丢失的活动进行测试。"
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
-      "t": "**开始接受付费预约前请先确认。**我们无法确认 Agent-Native Calendar 是否支持收款，或向访客询问您自定义的问题。"
+      "t": "**接受付费预约前请先确认。**我们无法确认 Agent-Native Calendar 是否支持收款或向来宾提出您自定义的问题。"
     },
     "rev:calendar:win.alt": {
       "h": "f00538e19e98",
@@ -93,8 +97,8 @@
       "t": "我可以导入 Outlook 或 iCloud 日历吗？"
     },
     "rev:calendar:compat.body": {
-      "h": "6f98d6974a8e",
-      "t": "**如果您需要合并多个日程，请继续在手机上使用 Google Calendar。**它的手机应用可以显示 Outlook 和 iCloud 日历，也可以在其中添加事件。\n\n网页版只接受公开链接。请将私人日历保持为私密。\n\n我们无法确认 Agent-Native Calendar 是否支持 Google 以外的日历。\n\n导入文件是另一回事：不含重复事件的文件可以导入，但所有包含重复事件的文件都被拒绝，并被建议改用 Google Calendar 导入。"
+      "h": "afcc4b784e55",
+      "t": "**如果您要合并日程，请在手机上保留 Google Calendar。**它的手机应用可以显示 Outlook 和 iCloud 日历，也可以在其中添加日程。\n\n网页版只接受公开链接。请将私人日历设为私密。\n\n我们无法确认 Agent-Native Calendar 是否支持 Google 以外的日历。\n\n导入文件是另一回事：不含重复事件的文件可以导入，但所有含有重复事件的文件都被拒绝，系统还会建议改用 Google Calendar 导入。"
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",

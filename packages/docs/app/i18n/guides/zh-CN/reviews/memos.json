@@ -5,8 +5,8 @@
       "t": "Memos 评测：2027 年，私密动态流能取代 Apple Notes 吗？"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "t": "2026 年 12 月 · Memos 26.11.3 · 任意浏览器，可从您自己的电脑或服务器访问"
+      "h": "036707e39ca5",
+      "t": "2026年12月审核 · 可在您管理的电脑或服务器浏览器中运行"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -37,12 +37,12 @@
       "t": "功能"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "t": "**您可以在 Memos 中保存页面照片。** 我们在它的指南中没有找到扫描功能。\n\n指南介绍了如何在单独的草图中或图片上绘画，但我们没有试过。\n\nApple Notes 可以扫描纸质文件，还能让您直接在笔记中书写。"
+      "h": "02f753e703dc",
+      "t": "**Apple Notes 更适合纸张和手写内容。**您可以扫描页面，并直接在笔记中书写。我们在 Memos 文档中没有找到内置扫描仪的说明。\n\nMemos 可以附加照片并在上面绘图，也可以单独画草图。我们还没有试用绘图工具。"
     },
     "rev:memos:takeaway": {
-      "h": "2df017cfd342",
-      "t": "**如果您经常写短笔记，想把笔记保存在自己的设备上，也不介意自行维护，可以切换到 Memos。**如果您会和家人共享清单、扫描纸张、手写，或希望 iPhone 上的笔记开箱即用，请继续使用 Apple Notes。"
+      "h": "6f88293b0e63",
+      "t": "**如果您想在自己维护的电脑上按标签整理简短笔记，可以切换到 Memos。**如果您会与家人共享清单、扫描纸质文档、手写，或希望无需任何设置就能在 iPhone 上查看笔记，请继续使用 Apple Notes。"
     },
     "rev:memos:feedback": {
       "h": "d37e2b8fa890",
@@ -53,8 +53,8 @@
       "t": "Memos 是一个私密的短笔记动态流，支持清单、表格和标签，可运行在您自己的电脑或服务器上。了解迁移 Apple Notes 需要做些什么。"
     },
     "rev:memos:v.intro": {
-      "h": "56631a034400",
-      "t": "**Memos 是一款免费的笔记应用，适合保存大量简短笔记，并通过标签或搜索查找的人。** 您可以用它记录个人清单和想法；如果家人需要一起勾选事项，则继续使用 Apple Notes。"
+      "h": "7579e57ca0c7",
+      "t": "Memos 将简短笔记和清单汇集在可搜索的信息流中。自行运行它，您就可以掌控**笔记的可用性和备份**。"
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -84,6 +84,10 @@
       "h": "946deb57979b",
       "t": "**暂时保留 Apple Notes。**我们在 Memos 的导入页面上没找到导入 Apple Notes 的方法。迁移存档前，先用新笔记试试。"
     },
+    "rev:memos:perf": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+    },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
       "t": "高亮显示的搜索结果来自 Agent-Native。在 Linux 上，Memos 拒绝了 Apple Notes 导出的十篇 Markdown 笔记，因为它的导入器需要 Memos ZIP 文件。"
@@ -93,8 +97,8 @@
       "t": "我们移除了 Apple Notes 的开发评分，因为 Apple 的安全更新会标注 macOS 版本日期，却不会说明 Notes 何时发生了变化。"
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "t": "对于 Memos，我们参考了它的文档、已发布代码和用户反馈。我们尝试将文件导入 Apple Notes，并在 Mac 上创建了一份示例清单。我们还使用了"
+      "h": "4ffd84393340",
+      "t": "对于 Memos 26.11.3，我们参考了其文档、已发布的代码和用户反馈。我们尝试将文件导入 Apple Notes，并在 Mac 上创建了一个示例清单。我们还使用了 "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -121,8 +125,8 @@
       "t": "您要导入的内容"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "t": "从新写的短笔记开始，并把 Apple Notes 存档留在原处。"
+      "h": "75633ba39c0a",
+      "t": "**从新笔记开始。**将您的 Apple Notes 归档保留在原处。"
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,16 +141,16 @@
       "t": "无法打开"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "t": "Memos 的导入页面只接受由 Memos 导出的 ZIP 文件。我们尝试导入 Apple Notes 在 Linux 上发布的 10 条 Markdown 笔记，但它把每条都拒绝了，提示文件不是 ZIP。您也可以一次将一条笔记粘贴到编辑器中，文本可以保存。"
+      "h": "a60323480796",
+      "t": "**每次粘贴一条笔记的文本。**导入器需要 Memos ZIP 文件，因此在 Linux 上拒绝了全部十个 Apple Notes Markdown 文件。"
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
       "t": "Markdown 和附件"
     },
     "rev:memos:compat.table.row[1].c[1]": {
-      "h": "086f3379b824",
-      "t": "导出格式会将笔记保存为 Markdown 文件，并把附件单独保存。它不会包含账户和设置，因此每次更新前都要备份数据库和附件。"
+      "h": "ef9e29657aed",
+      "t": "导出格式会将笔记保存为 Markdown 文件，并将附件单独保存。它不会包含账户和设置，因此请在每次更新前**备份数据库和附件**。"
     },
     "rev:memos:story:find-a-note.heading": {
       "h": "a85ed7dfc746",
@@ -273,8 +277,8 @@
       "t": "Memos 能扫描纸张或记录手写内容吗？"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "t": "您可以绘制草图、标注图片，或附上页面照片。我们没有试用绘图工具，也没在 Memos 的指南中找到扫描功能。Apple Notes 两者都支持。"
+      "h": "81d0f7d68cce",
+      "t": "您可以附加照片、在照片上标注，或单独画草图。我们还没有试用 Memos 的绘图功能。如需扫描并直接在笔记中手写，请使用 Apple Notes。"
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -297,12 +301,12 @@
       "t": "在 Memos 中，您可以在单独的草图或图片上绘图，不能直接在笔记中绘图。我们还没有试用这项功能。"
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "t": "Apple 的指南称，Notes 可以导入整个文件夹的 Markdown 文件。Memos 介绍了如何恢复自己的备份。"
+      "h": "5756fdf9e208",
+      "t": "Apple Notes 可以导入一个包含 Markdown 文件的文件夹。Memos 的导入器需要使用其专属的备份格式。"
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "t": "Apple 的指南介绍了如何逐条导出笔记。Memos 的导出格式会将笔记保存为 Markdown 文件，并将附件保存为单独的文件。"
+      "h": "dbdc06133ed5",
+      "t": "Apple 提供了逐条导出笔记的说明。Memos 导出时会将笔记保存为 Markdown 文件，并将附件保存为单独的文件。"
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",
@@ -323,6 +327,26 @@
     "orig:apple-notes:slides[1].alt": {
       "h": "4e29782be202",
       "t": "Apple Notes 中选中了 #coast 和 #packing，显示两条匹配笔记：“Friday at the shore”和“Saturday picnic”"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "一篇约 176,000 个单词的笔记的中位用时，每款应用测试三轮 · 2026年12月26日"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "我们于 2026年12月26日，在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上测试了 Apple Notes 4.13、AFFiNE 0.27.4 和 Memos 26.11.3。每款应用都使用同一份虚构的 Markdown 指南，约 176,000 个单词。每项任务运行三次，轮换应用的测试顺序，并取中间值。与最快应用相差不到十分之一秒不扣分。我们连续拍摄画面。Apple Notes 的画面中位间隔为 19 毫秒，AFFiNE 为 22 毫秒，Memos 为 28 毫秒。"
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "我们将文本粘贴到空白笔记中，并等待最后一行出现。Apple Notes 将 Markdown 符号保留为文本。AFFiNE 将文本转换为格式化内容块。点击 Save 前，Memos 已在编辑器中显示列表和复选框。保存过程不计时。要打开已保存的笔记，我们点击列表中的笔记，并等待首屏文本出现。搜索时，我们输入一个只出现一次的词，该词位于最后一行。经过几次不计时的预试后，我们确定等待目标行出现并确认搜索匹配。我们在第一张正确且保持稳定 0.2 秒的画面处停止计时，不计入这段等待时间。Apple Notes 将笔记存储在 Mac 上。Memos 在同一台 Mac 的 Chrome 159.0.8154.113 中运行。管理员将每条备忘录的容量上限从 8 KiB 提高到 1,024 KiB，以容纳 933 KiB 的指南。Memos 不支持在单篇笔记中搜索，因此我们使用了 Chrome 的搜索功能。AFFiNE 在离线环境下通过一个拒绝连接的代理运行。每次离线退出时它都会崩溃，计时结束后才发生。我们重新打开每份已保存的指南，检查了首行和末行，没有发现内容丢失。"
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
     },
     "gr:reviews/memos:Apple Notes:Compatibility.s": {
       "h": "888cba28dacd",
@@ -355,22 +379,6 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
-    },
-    "gr:reviews/memos:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "我们没有为 Apple Notes 和 Memos 的速度评分。在一次包含 10,000 条笔记的试运行中，我们没有找到三项耗时足够长、可以公平计时的任务。"
-    },
-    "gr:reviews/memos:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
-    },
-    "gr:reviews/memos:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "我们没有为 Apple Notes 和 Memos 的速度评分。在一次包含 10,000 条笔记的试运行中，我们没有找到三项耗时足够长、可以公平计时的任务。"
-    },
-    "gr:reviews/memos:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     }
   }
 }

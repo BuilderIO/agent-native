@@ -9,8 +9,8 @@
       "t": "核查于 2026 年 12 月 · Ghostty 1.4.0 · Mac 和 Linux"
     },
     "rev:ghostty:intro": {
-      "h": "9b40fcd663db",
-      "t": "Ghostty 打开终端后，标签页、分屏和搜索功能触手可及。您需要放弃的是 Warp 的辅助功能：没有命令框、无法分享链接，而且要通过编辑文本文件来更改设置。"
+      "h": "ecb16f7c4561",
+      "t": "Ghostty 是一款免费的终端应用，打开后直接进入 Shell，支持标签页、窗格和搜索。其他操作都由您自己完成。**这会让您觉得清爽还是简陋，取决于 Warp 目前能为您做多少事。**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -25,8 +25,8 @@
       "t": "Ghostty 用起来和 Warp 相比怎么样？"
     },
     "rev:ghostty:body": {
-      "h": "1b813ad0fe2e",
-      "t": "如果您在 Mac 上用过 Terminal，Ghostty 会让您觉得很熟悉。**Warp 会将每条命令与其输出分组显示**，并在输入框旁边放置一个 AI 智能体。"
+      "h": "504c787bfabc",
+      "t": "**如果您在 Mac 上用过 Terminal，Ghostty 会让您感到熟悉。**Warp 会将每条命令及其输出分组，并在输入框旁边放置一个 AI 智能体。"
     },
     "rev:ghostty:result": {
       "h": "a28c2f763c1a",
@@ -41,8 +41,8 @@
       "t": "功能：Ghostty 能取代 Warp 吗？"
     },
     "rev:ghostty:tradeoff": {
-      "h": "db1809ab45b4",
-      "t": "Ghostty 能满足日常终端工作需求，提供标签页、分屏、搜索和主题。**您需要放弃的是命令本身的辅助功能。**如果您的 shell 支持，您可以在 Ghostty 中点击命令来移动光标，其余操作由 shell 负责。\n\n在 Mac 上，模组可以根据描述编写命令，但您必须自行构建 Ghostty 才能使用。"
+      "h": "61b4feed7d34",
+      "t": "**您放弃的是命令本身的辅助功能。**如果您的 shell 支持，您可以点击命令中的位置进行移动，其余操作由 shell 负责。\n\n在 Mac 上，模组可以根据描述编写命令，但您必须自行构建 Ghostty 才能使用它。Ghostty 不会用方框框住命令，也没有可分享的链接。"
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -65,8 +65,8 @@
       "t": "**几乎不需要进行任何设置。**您无需注册账号或付费，甚至不用更改任何设置就能开始使用。标签页、分屏和快捷键都符合您系统的使用习惯，因此几乎不需要学习。"
     },
     "rev:ghostty:v.good[1]": {
-      "h": "1b523adab6e3",
-      "t": "**您可以在很长的日志中找到错误。**在 Mac 上，搜索会突出显示所有可见匹配项，并用不同颜色标出当前匹配项。Ghostty 的发行说明称，每个终端的默认历史记录上限为 50 MB。"
+      "h": "a598eddb2b5a",
+      "t": "**您可以在长日志中找到错误。**在 Mac 上，搜索会高亮显示所有可见的匹配项，并用不同颜色标出当前匹配项。Ghostty 表示，每个终端的默认历史记录上限为 50 MB。"
     },
     "rev:ghostty:v.good[2]": {
       "h": "514b7d1257fa",
@@ -125,8 +125,8 @@
       "t": "您的 shell 和服务器能在 Ghostty 中正常使用吗？"
     },
     "rev:ghostty:compat.body": {
-      "h": "60c3204cfda9",
-      "t": "**有些服务器无法识别 Ghostty。**它的 SSH 指南建议输入 ghostty +ssh --，后面接服务器地址。"
+      "h": "dd04c3eac32a",
+      "t": "**有些服务器无法识别 Ghostty。**按照 Ghostty 的建议，输入 ghostty +ssh，后面跟上服务器地址。"
     },
     "rev:ghostty:compat.evidence": {
       "h": "22ef6e295342",
@@ -137,8 +137,8 @@
       "t": "您需要准备"
     },
     "rev:ghostty:compat.table.takeaway": {
-      "h": "66b7d090f0b4",
-      "t": "切换前先导出 Warp Drive 中的命令，然后测试一次 SSH。"
+      "h": "1805dd9ea073",
+      "t": "**切换前先复制 Warp Drive 中的命令，**然后测试一次 SSH。"
     },
     "rev:ghostty:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,8 +177,8 @@
       "t": "Ghostty 能同时显示多个任务吗？"
     },
     "rev:ghostty:story:panes.b[0].t[0]": {
-      "h": "8b9d5ea965a5",
-      "t": "是的。您可以让服务器、日志和编程代理并排显示，Ghostty 还会调暗您当前没有输入内容的分屏区域。"
+      "h": "2f094eda4fab",
+      "t": "**可以。服务器、日志和编程智能体可以并排放在一起，**Ghostty 还会调暗您当前没有输入内容的窗格。"
     },
     "rev:ghostty:story:panes.b[1].t[0]": {
       "h": "f14471e4a19a",
@@ -189,8 +189,8 @@
       "t": "一个 Ghostty 窗口：左侧显示 Git 日志，右上方显示已更改文件列表，下方显示 git status"
     },
     "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "79fae0ea32b0",
-      "t": "**退出后要恢复窗口，在 Mac 上需要设置一个选项；Linux 上则无法恢复。**在 Mac 上，将 window-save-state 设为 always，Ghostty 就会恢复您的标签页和分屏区域。Warp 的指南称，它默认会重新打开标签页、分屏区域和最近的输出内容。"
+      "h": "52e89f73837a",
+      "t": "**退出后要恢复这些内容，在 Mac 上需要调整一项设置；在 Linux 上则无法实现。**在 Mac 上，将 window-save-state 设为 always，Ghostty 就会恢复您的标签页和窗格。Warp 默认会重新打开标签页、窗格和最近的输出。"
     },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
@@ -273,12 +273,12 @@
       "t": "可以复制或分享某条命令的结果吗？"
     },
     "rev:ghostty:story:one-result.b[0].t[0]": {
-      "h": "741fa8f05030",
-      "t": "可以复制，但**Ghostty 不会生成可分享的链接。**启用 shell 集成后，在 Mac 上按住 Command，或在 Linux 上按住 Ctrl，然后三击即可选中输出。macOS 自带的 Bash 需要手动启用集成，Ghostty 的指南说明了具体方法。"
+      "h": "99291f5e2401",
+      "t": "**您可以复制某条命令的结果，但 Ghostty 不会生成可发送的链接。**启用 shell 集成后，在 Mac 上按住 Command，或在 Linux 上按住 Ctrl，然后三击即可选中输出内容。macOS 自带的 Bash 需要手动启用集成。"
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "8035686e898d",
-      "t": "要发给同事，可以粘贴到邮件或文档中。Ghostty 的发行说明表示，颜色也会一起复制。"
+      "h": "4e968a77eea2",
+      "t": "要分享给同事，可以将内容粘贴到电子邮件或文档中。复制的文本会保留颜色。"
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",
@@ -333,8 +333,8 @@
       "t": "适用于 Mac"
     },
     "rev:ghostty:story:quick-terminal.b[3].t[0]": {
-      "h": "0c3df7621f57",
-      "t": "在 Linux 上，这取决于您使用的桌面环境。Ghostty 的指南列出了一些 Wayland 桌面环境，包括 KDE，但 GNOME 或 X11 上无法使用。"
+      "h": "34430b2ebd0d",
+      "t": "在 Linux 上，这取决于您使用的桌面环境。Ghostty 列出了一些 Wayland 桌面环境，包括 KDE，但无法在 GNOME 或 X11 上运行。"
     },
     "rev:ghostty:story:quick-terminal.b[4].t[0]": {
       "h": "0b016b2996cf",
@@ -357,8 +357,8 @@
       "t": "更改 Ghostty 设置必须编辑文件吗？"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
-      "h": "1d3808105feb",
-      "t": "目前可以。设置窗口已列入计划，但尚未推出。"
+      "h": "f618ef9ee5db",
+      "t": "**目前是的。**设置窗口已列入计划，但目前还没有推出。"
     },
     "rev:ghostty:story:settings.b[1].t[0]": {
       "h": "85b8476c482f",

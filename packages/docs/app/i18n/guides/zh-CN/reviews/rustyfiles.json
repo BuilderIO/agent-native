@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "af7f4eaca33b",
-      "t": "**查找 ZIP 中的文件时，RustyFiles 能省下一步操作。**在 Finder 中打开压缩包时，会解压整个压缩包。RustyFiles 则可以让您先浏览内容。\n\n它的公开代码还显示，它可以打开现有的智能文件夹。"
+      "h": "6c3931900d1e",
+      "t": "**查找 ZIP 文件时，RustyFiles 能省一步。**打开 ZIP 时，Finder 会解压整个压缩包。RustyFiles 则让您先浏览内容。\n\n它也能打开现有的智能文件夹。它的 Mac 版本仍处于测试阶段，而且它创建的 ZIP 可能会漏掉链接文件，因此请先检查文件是否齐全，再删除原文件。"
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -49,8 +49,8 @@
       "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "t": "**如果您经常整理照片，值得在 Finder 旁边装上 RustyFiles。**将整组拍摄的照片放在一个窗格，挑选出的照片放在另一个窗格。我们会用它查看 ZIP 内容；如果里面有链接文件，创建 ZIP 时则会选用其他工具。"
+      "h": "3959266e1752",
+      "t": "RustyFiles 是一款免费的双窗格文件管理器。**整理大型拍摄项目、查看 ZIP 内容时，它能让操作比在 Finder 窗口间来回切换更轻松吗？**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -73,8 +73,8 @@
       "t": "**无需迁移文件，也无需付费。**它显示的文件夹和颜色标签与 Finder 相同，您随时可以切回 Finder。它免费使用，也不需要账户。"
     },
     "rev:rustyfiles:v.bad[0]": {
-      "h": "12340fd33273",
-      "t": "**RustyFiles 创建 ZIP 时漏掉了一个链接文件，而且没有提示。**这些链接指向其他文件或文件夹。缺少它们，应用或代码项目就可能无法正常运行。\n\n有一份公开的问题报告列出了其他可能漏掉文件或中途停止的操作。大量复制后，请先检查目标位置的文件，再删除原文件。"
+      "h": "d319d2557b77",
+      "t": "**RustyFiles 创建的 ZIP 漏掉了一个链接文件，而且没有发出警告。**这些链接指向其他文件或文件夹。缺少它们，应用或代码项目可能无法运行。\n\n一份正在处理的报告列出了其他会漏掉文件或中途停止的操作。完成大量复制后，请先检查目标位置的文件，再删除原文件。"
     },
     "rev:rustyfiles:v.bad[1]": {
       "h": "bdc47343946f",
@@ -213,8 +213,8 @@
       "t": "您需要准备"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "97d09cffd62c",
-      "t": "删除原件前，请检查文件是否已完整复制。"
+      "h": "d4d2cdc55023",
+      "t": "**删除原文件前，请先检查文件是否齐全。**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -285,8 +285,8 @@
       "t": "不解压 ZIP 查看内容"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
-      "h": "a2f922dd5e03",
-      "t": "**可以，这样您就能在解压前检查大型下载内容。**双击 ZIP，就能像浏览文件夹一样查看其中内容。RustyFiles 的公开代码显示，它还可以单独复制出一个文件。"
+      "h": "f5c5e6115a1b",
+      "t": "**可以，这样您就能在解压大型下载文件前先检查内容。**双击 ZIP，就能像浏览文件夹一样查看内容。您也可以只复制其中一个文件。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
       "h": "cdccebc9f35a",
@@ -333,16 +333,16 @@
       "t": "**可以，适合快速找出一个大文件夹。**RustyFiles 会用方块显示文件夹内容，最大的方块代表占用空间最多的内容。"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "769d7ed127a6",
-      "t": "**别急着相信统计总数。**RustyFiles 的公开代码显示，它会跳过无法打开的文件夹，因此在决定删除内容前，请先查看跳过的文件夹数量。"
+      "h": "038c29714fba",
+      "t": "**不要马上相信总数。**它会跳过无法打开的文件夹，因此请先检查跳过的文件夹数量，再决定要删除什么。"
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
       "t": "RustyFiles 安全吗？"
     },
     "rev:rustyfiles:qa[0][1]": {
-      "h": "c9e1a2a9a898",
-      "t": "它的源代码是公开的，也无需注册账号。Mac 版仍处于测试阶段，请保留备份。\n\n请仅从 Apps & Mods、rustyfiles.com、其 GitHub 页面或该 GitHub 页面列出的其他来源下载。开发者提醒，rustyfiles.org 提供的副本中藏有加密货币挖矿程序。"
+      "h": "2bcc14b6de4e",
+      "t": "**它的源代码公开，也不需要账号。**Mac 版本仍处于测试阶段，请保留备份。\n\n请仅从 Apps & Mods、rustyfiles.com、它的 GitHub 页面或该 GitHub 页面列出的其他来源下载。开发者警告称，rustyfiles.org 提供的副本藏有加密货币挖矿程序。"
     },
     "rev:rustyfiles:qa[0][2]": {
       "h": "5b3be13b29bd",
@@ -353,8 +353,8 @@
       "t": "如何安装？"
     },
     "rev:rustyfiles:qa[1][1]": {
-      "h": "c6900942ba0d",
-      "t": "请从 Apps & Mods（旧版本中称为 Store）获取，或打开下载文件并将其拖到 Applications，就像安装其他 Mac 应用一样。RustyFiles 指南称，其 Mac 下载版会检查更新。\n\nAgent-Native 版本会关闭这些检查。"
+      "h": "163fe2cc4838",
+      "t": "**从 Apps & Mods 获取（旧版本中称为“Store”），或者像其他 Mac 应用一样将它拖到“应用程序”。**RustyFiles 表示，它的 Mac 下载版本会检查更新。\n\nAgent-Native 版本会停用这些检查。"
     },
     "rev:rustyfiles:qa[1][2]": {
       "h": "75f061af1310",
@@ -365,8 +365,8 @@
       "t": "我可以继续使用 Finder 吗？"
     },
     "rev:rustyfiles:qa[2][1]": {
-      "h": "cf65a42e02e6",
-      "t": "可以。两个应用显示相同的文件夹和颜色标签。您无需导入任何内容。"
+      "h": "c87f1d329102",
+      "t": "**可以。两款应用显示相同的文件夹和颜色标签。**您无需导入任何内容。"
     },
     "rev:rustyfiles:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -377,8 +377,8 @@
       "t": "我可以在旧款 Mac 上使用 RustyFiles 吗？"
     },
     "rev:rustyfiles:qa[3][1]": {
-      "h": "3daf3069543c",
-      "t": "您需要 macOS 26 或更高版本。Agent-Native 会在搭载 Apple 芯片的 Mac 上提供 RustyFiles。"
+      "h": "9958f2386578",
+      "t": "**您需要 macOS 26 或更高版本。**Agent-Native 为搭载 Apple 芯片的 Mac 提供 RustyFiles。"
     },
     "rev:rustyfiles:qa[3][2]": {
       "h": "5ea563a13662",
@@ -389,8 +389,8 @@
       "t": "它能在 Windows 上运行吗？"
     },
     "rev:rustyfiles:qa[4][1]": {
-      "h": "c6e325e4932c",
-      "t": "可以。它也有 Windows 版本。本页介绍的是 Mac 版本。"
+      "h": "9bbab9aaec63",
+      "t": "**有，它也有 Windows 版本。**本页面介绍的是 Mac 版本。"
     },
     "rev:rustyfiles:qa[4][2]": {
       "h": "c91df2b7c053",

@@ -21,8 +21,8 @@
       "t": "drawDB 用起来和 dbdiagram.io 有什么不同？"
     },
     "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "t": "如果您已经在 dbdiagram.io 中编写 DBML，也可以继续在 drawDB 中使用。**您可以用文本或表格列表的方式编辑同一个设计。**"
+      "h": "52f760f344d1",
+      "t": "**您可以在输入和绘图之间切换，无需从头开始。** 如果您在 dbdiagram.io 中编写 DBML，也可以在 drawDB 中使用相同的语言。"
     },
     "rev:drawdb:result": {
       "h": "820a02f93679",
@@ -41,8 +41,8 @@
       "t": "**两位编辑使用 dbdiagram.io 更省钱。**按年付费时，Personal Pro 每月 $8，一位订阅者最多可邀请四位免费编辑共同编辑图表。\n\ndrawDB Team Pro 的两位编辑按年付费，每月需 $28。如果您习惯把设计和代码放在一起，dbdiagram.io 还提供 VS Code 扩展。"
     },
     "rev:drawdb:takeaway": {
-      "h": "e8653ceec531",
-      "t": "**如果您独自设计数据库，并且更喜欢免账号使用，请切换到 drawDB。**您可以随时将项目保存为文件。\n\n**如果您和同事一起编辑，或使用 dbdiagram.io 的 VS Code 扩展，请继续使用 dbdiagram.io。**迁移共享设计前，请先在副本中检查链接和备注。"
+      "h": "eca1df826209",
+      "t": "**如果您独立设计数据库**，并且更喜欢无需账号即可使用的工具，请切换到 drawDB。设计时请随时保存项目文件。\n\n**如果您和同事一起编辑**，或者使用它的 VS Code 扩展，请继续使用 dbdiagram.io。一个 Personal Pro 订阅包含访客编辑者，而两个人一起在 drawDB 中编辑则需要两个 Team Pro 席位。\n\n迁移共享设计前，请先在副本中检查链接和备注。"
     },
     "rev:drawdb:feedback": {
       "h": "8d48174410f0",
@@ -53,8 +53,8 @@
       "t": "drawDB 是一款免费开源的数据库设计工具，可在浏览器中使用，无需注册账号。免费绘制的图表保存在单个浏览器中，与同事实时协作编辑则需要额外付费。"
     },
     "rev:drawdb:v.intro": {
-      "h": "2d320a5d4d83",
-      "t": "**drawDB 是一款免费的数据库设计工具，适合想要绘制表结构或编写 DBML、且不想注册账号的用户。**如果要与同事实时协作，请比较 drawDB Team Pro 的两个席位和 dbdiagram.io Personal Pro 的一个方案，后者包含访客编辑权限。"
+      "h": "321dc1af3336",
+      "t": "在 drawDB 中，您可以通过绘制表格或输入 DBML 来设计数据库。**同事需要和您一起编辑图表时，会有什么变化？**"
     },
     "rev:drawdb:v.good[0]": {
       "h": "bd75aef4afa1",
@@ -181,16 +181,16 @@
       "t": "16 个中有 2 个完整保留"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "42d45a55c413",
-      "t": "只有两个导出文件完整。以下问题可能同时出现。16 个中有 10 个无法在 drawDB 中打开。我们对其余 6 个重命名了一列，其中 3 个导出文件无法在 drawDB 或 dbdiagram.io 中重新打开，另有一个丢失了命名的复合键定义。两个导出文件中的索引仍使用旧列名。"
+      "h": "baafc0fbd3f5",
+      "t": "只有两份导出文件是完整的。下面的问题可能会同时出现。16 份中有 10 份无法在 drawDB 中打开。我们在另外 6 份中重命名了一列。**其中三份导出文件无法在 drawDB 或 dbdiagram.io 中重新打开**，还有一份丢失了已命名的复合键定义。两份导出文件中的索引仍使用旧列名。"
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "10 个中有 7 个包含所有表并成功打开"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "t": "仅测试打开情况，2026年12月26日：ChartDB 打开了相同 10 个设计中的 4 个。有一个设计在两个编辑器中都少了一张表（56 张中显示 55 张），另有两个设计在 drawDB 中导入失败。我们还搁置了一个没有表格的已发布文件，并在测试任一编辑器之前冻结了一个替代架构。"
+      "h": "e462298ff04d",
+      "t": "ChartDB 完整打开了 10 个相同设计中的 4 个。两个编辑器都在一个包含 56 个表的设计中漏掉了一个表，drawDB 还无法打开另外两个文件。"
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -205,8 +205,8 @@
       "t": "导出代码保留表和列的备注"
     },
     "rev:drawdb:compat.table.row[3].c[1]": {
-      "h": "d2763f41f27f",
-      "t": "drawDB 的 DBML 导出代码会包含附加在表和列上的备注，但不会包含区域和便签。保存 drawDB 项目文件可保留这些内容。"
+      "h": "35113dfc492b",
+      "t": "drawDB 的 DBML 导出代码会包含附加到表和列上的备注，但不会包含区域和便签。**保存 drawDB 项目文件**也能保留这些内容。"
     },
     "rev:drawdb:story:type-or-click.heading": {
       "h": "234429b09a68",
@@ -225,8 +225,8 @@
       "t": "drawDB 会保留我的数据库结构吗？"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "917f4dfd1fc4",
-      "t": "**drawDB 从我们的 PostgreSQL 文件中导入了两张表，却漏掉了视图，也就是已保存的查询。**一位 SQLite 用户也反馈了同样的问题。"
+      "h": "637ef3fdfcfe",
+      "t": "**导入后检查视图是否缺失。** 我们的 PostgreSQL 文件中的两个表都成功导入了，但视图（已保存的查询）没有导入。一位 SQLite 用户也报告了同样的问题。"
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "71411677e724",
@@ -265,8 +265,8 @@
       "t": "我可以把复杂的图表简化，方便演示吗？"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "t": "**可以。您可以把表格分散开，无需重新连接。**在这个包含十二张表的图表中，将表格移到其他表格旁边时，连接线仍会保持连接。"
+      "h": "d5d166cbf9bb",
+      "t": "**移动表的位置，无需重新绘制关联线。** 在这个包含 12 个表的图表中，您可以为一个表腾出空间，同时让它的关联线保持清晰可见。"
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -329,8 +329,8 @@
       "t": "drawDB 能连接到我的数据库吗？"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "t": "**查询需要由您自己运行。**根据 drawDB 的版本说明，您需要将查询结果粘贴到编辑器中。支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite 和 Oracle。"
+      "h": "3957f23ec6a6",
+      "t": "**自行运行查询，然后将结果粘贴到 drawDB。** 此方法适用于 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite 和 Oracle。"
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -419,6 +419,14 @@
     "rev:drawdb:rep:fb[1].q[0].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
+    },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "图表中的表数量较多时，左侧栏的表列表会变得杂乱，难以查找。"
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

@@ -5,12 +5,12 @@
       "t": "AppFlowy 评测：不用云端也能用 Notion 吗？"
     },
     "rev:appflowy:edition": {
-      "h": "04ec6a7399fe",
-      "t": "测试于 2026 年 12 月 · 在 Mac 上测试 AppFlowy 0.15.3，未登录账号（也支持 Windows、Linux、iPhone、iPad、Android 和浏览器）"
+      "h": "8334c556e206",
+      "t": "评测于 December 2026 · Mac，无需账号（也可在 Windows、Linux、iPhone、iPad、Android 和网页上使用）"
     },
     "rev:appflowy:intro": {
-      "h": "9ddec777a807",
-      "t": "AppFlowy 可以让您把项目保存在电脑上，并在看板或日历中查看相同的任务。您能把多少 Notion 工作区内容带过来？"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy 将笔记、看板和日历整合在一个免费的工作空间中。对于已经在 Notion 中进行的项目，**截止日期哪怕提前一天也很重要**。"
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -41,20 +41,20 @@
       "t": "功能"
     },
     "rev:appflowy:tradeoff": {
-      "h": "f8e80b7611b2",
-      "t": "**迁移前先确定谁需要访问。** Notion 免费套餐最多可邀请十位访客。\n\nAppFlowy 免费云套餐仅供一人使用。\n\n另有独立的免费服务器，最多支持三位访客，但无法与桌面版或移动版应用配合使用。"
+      "h": "7b7fc98f6417",
+      "t": "**迁移前先确认谁需要访问。**Notion 免费版允许添加 ten 位访客，而 AppFlowy 免费云计划仅供 one 人使用。\n\nAppFlowy 另有免费的服务器，最多允许添加 three 位访客，但无法与桌面或移动应用配合使用。"
     },
     "rev:appflowy:takeaway": {
-      "h": "5476fc703176",
-      "t": "**如果您大多独自工作，并想把页面、看板和日历保存在自己的电脑上，可以选择 AppFlowy。** 先试着迁移一个项目，并检查日期和图片。\n\n如果您的团队已经在 Notion 中共享数据库，并逐页设置权限，可以继续使用 Notion。"
+      "h": "c50b563ab81d",
+      "t": "**如果您主要是独自工作，并希望将页面、看板和日历保存在自己的电脑上，请选择 AppFlowy。**您可以离线开始使用，无需账号。\n\n请先在一个项目中检查日期和图片。在设置为美国太平洋时区的 Mac 上，我们导入的 CSV 日期提前了一天，页面返回 Notion 时也丢失了格式。\n\n如果您的团队已经共享数据库，并且按页面设置权限，请继续使用 Notion。"
     },
     "rev:appflowy:desc": {
       "h": "22dc58eb7f39",
       "t": "如果您喜欢 Notion 的使用方式，但希望把笔记保存在自己的电脑上，AppFlowy 很适合您。如果其他人依赖您的工作区，建议继续使用 Notion。"
     },
     "rev:appflowy:v.intro": {
-      "h": "33915446c7b5",
-      "t": "**AppFlowy 是一款免费的工作空间，适合想在自己的电脑上使用 Notion 风格页面、看板和日历的人。** 您无需账户即可离线开始使用，但迁移现有项目时，截止日期可能会变化，格式也可能出错。"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy 将笔记、看板和日历整合在一个免费的工作空间中。对于已经在 Notion 中进行的项目，**截止日期哪怕提前一天也很重要**。"
     },
     "rev:appflowy:v.good[0]": {
       "h": "b5c413de5de2",
@@ -65,8 +65,8 @@
       "t": "**同一份列表可以显示为表格、看板和日历。** 修改任务后，三个视图都会同步更新。"
     },
     "rev:appflowy:v.good[2]": {
-      "h": "1a00e46ac5a8",
-      "t": "**AppFlowy 能识别的不只是文字。**导入 CSV 时，它能识别金额、复选框和网页链接，还能将重复出现的词语转换成彩色标签。不过，公式会以普通结果的形式导入，您需要重新创建公式。"
+      "h": "0ec9ddd2249b",
+      "t": "**CSV 文件可以变成可用的任务清单。**AppFlowy 能识别金额、复选框和链接，还会把重复出现的词转成彩色标签。公式不会迁移过来，您需要重新创建，因为只有计算结果会保留。"
     },
     "rev:appflowy:v.good[3]": {
       "h": "d0b445995692",
@@ -157,8 +157,8 @@
       "t": "迁移内容"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "b80db96edae7",
-      "t": "先试用一个小项目。在 AppFlowy 中检查截止日期和图片，再用 Notion 打开导出的页面，确认格式是否保留。"
+      "h": "72ea76943630",
+      "t": "**先试试一个小项目。**在 AppFlowy 中检查截止日期和图片，再用 Notion 打开导出的页面，看看格式是否保留。"
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -177,16 +177,16 @@
       "t": "可以打开；图片缺失"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "97c9466de7ee",
-      "t": "请为每张图片提供完整文件路径。我们的本地图片一直显示“Loading image…”，直到设置了完整路径。"
+      "h": "fd252403a4a9",
+      "t": "**请为每张图片填写完整的文件路径**。在这样做之前，我们的本地图片一直显示“Loading image…”。"
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "可以导入；日期偏移"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "9cb375eef2d9",
-      "t": "请检查截止日期。在时区设为美国太平洋时间的 Mac 上，3 月 4 日变成了 3 月 3 日。公式会以结果的形式导入，因此您需要重新创建公式。"
+      "h": "c2d94c5bed41",
+      "t": "请检查截止日期。在设置为美国太平洋时区的 Mac 上，**3 月 4 日变成了 3 月 3 日**。公式会以结果的形式导入，因此您需要重新创建公式。"
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
@@ -201,8 +201,8 @@
       "t": "有云端导入指南"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
-      "h": "ad9eabff11fc",
-      "t": "AppFlowy 的指南介绍了单独的云端导入功能；我们没有测试。"
+      "h": "8d160d1e0668",
+      "t": "您可以通过 AppFlowy 的云服务导入整个工作区。我们尚未试过这个选项。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
       "h": "6cfe0445cb29",
@@ -241,8 +241,8 @@
       "t": "AppFlowy 适合规划项目吗？"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "590dcaf96e6b",
-      "t": "**它很适合同时跟踪进度和截止日期。** 看板按状态整理任务，日历则显示任务的到期时间。\n\n两个视图使用同一行数据，因此只需更新一次。\n\n无需账户即可使用这两个视图。在 AppFlowy 云端，时间线是单独的视图，需要 Pro 套餐。"
+      "h": "962f361de44d",
+      "t": "**您可以查看哪些任务已逾期，哪些仍在进行中。**在看板上移动任务，或在日历上更改日期，编辑的都是同一行。\n\n这两种视图都可以无需账号使用。在 AppFlowy 的云服务中，时间线需要 Pro 计划。"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -305,8 +305,8 @@
       "t": "AppFlowy 有公式和关联表格吗？"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "4ee18ef91983",
-      "t": "AppFlowy 列出了公式和关联表格功能。我们尚未试用这两项功能。"
+      "h": "c60a2611d1b4",
+      "t": "AppFlowy 同时提供公式和关联表格。我们尚未试过这两项功能。"
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",

@@ -9,8 +9,8 @@
       "t": "文档查阅时间：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "t": "Open WebUI 是一款免费的聊天应用，由您自行运行，适合想自己选择模型，而不是使用某一家服务商模型的人。您可以在自己的电脑上运行模型并离线保存聊天记录，也可以连接托管模型。"
+      "h": "1d3723450c65",
+      "t": "Open WebUI 是一款免费的自托管聊天应用，适合想自行选择模型，而不是使用单一服务商模型的用户。**在自己的电脑上运行模型并离线保存聊天记录**，也可以连接托管模型。"
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -57,8 +57,8 @@
       "t": "Open WebUI 可在你掌控的免费聊天界面中运行本地或托管的 AI 模型。你可以选择模型并离线使用，但需要自己配置模型，ChatGPT 内置的搜索和图像工具也不会自动提供。"
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "Open WebUI 让您掌控聊天背后的模型。**应用本身免费，但模型由您提供，设置也由您负责**，无需依赖 OpenAI 运行所有服务。"
+      "h": "4eaa6123e8ff",
+      "t": "Open WebUI 是一款免费的聊天应用，您可以选择为回答提供支持的模型，而不必依赖 OpenAI 来运行所有内容。这样一来，**运行它的电脑、您选择的模型，以及由此产生的任何费用都由您掌控**。"
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -157,8 +157,8 @@
       "t": "无法导出"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "t": "ChatGPT Business 和 Enterprise 账户无法自行导出聊天记录。"
+      "h": "7ed0d7aa906d",
+      "t": "ChatGPT Business 和 Enterprise 账户**无法导出自己的聊天记录**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",

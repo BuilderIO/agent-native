@@ -5,12 +5,12 @@
       "t": "Squoosh 评测：2027 年它能取代 TinyPNG 吗？"
     },
     "rev:squoosh:edition": {
-      "h": "3bcc34a5467d",
-      "t": "2026 年 12 月 · Squoosh 网页应用"
+      "h": "72f2560678de",
+      "t": "2026年12月审核"
     },
     "rev:squoosh:intro": {
-      "h": "2d6cdc5c3569",
-      "t": "和 TinyPNG 一样，Squoosh 可以让您把图片拖进浏览器。不同的是，保存前您可以预览压缩后文件的效果。"
+      "h": "ed720687c3e6",
+      "t": "Squoosh 会在浏览器中压缩图片，并将原图与压缩结果并排显示。**照片最多能压缩到多小**，才会开始丢失精细细节？"
     },
     "rev:squoosh:choice": {
       "h": "f772448a6e07",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:squoosh:tradeoff": {
-      "h": "eddbf5c70fe2",
-      "t": "Squoosh 可让您控制质量、尺寸和格式。**TinyPNG 还可以去除背景，并在您将图片添加到 WordPress 时进行压缩。**"
+      "h": "4f8e647d8d98",
+      "t": "**Squoosh 可让您在文件大小和细节之间选择取舍。**比较两张图片时，您可以调整画质、尺寸和格式。\n\nTinyPNG 还可以移除背景，并在您将图片添加到 WordPress 时进行压缩。"
     },
     "rev:squoosh:takeaway": {
       "h": "41c217d5cdf8",
@@ -57,8 +57,8 @@
       "t": "Squoosh 可以让您在浏览器中缩小照片，并在保存前查看画质损失。TinyPNG 每次免费会话最多可处理 20 张图片。"
     },
     "rev:squoosh:v.intro": {
-      "h": "3b535ef128bc",
-      "t": "Squoosh 是一款免费的浏览器工具，可缩小网站图片。**如果您想仔细查看一张照片，就选它**；如果要压缩一批图片，又不想逐张设置，可以使用 TinyPNG。"
+      "h": "ed720687c3e6",
+      "t": "Squoosh 会在浏览器中压缩图片，并将原图与压缩结果并排显示。**照片最多能压缩到多小**，才会开始丢失精细细节？"
     },
     "rev:squoosh:v.good[0]": {
       "h": "dbc449ba50f8",
@@ -137,8 +137,8 @@
       "t": "取决于浏览器"
     },
     "rev:squoosh:compat.table.row[0].c[1]": {
-      "h": "5a3bbfacadcc",
-      "t": "Squoosh 依赖浏览器打开 HEIC 照片。如果照片无法在 Chrome 中打开，请先试试 Safari，再转换为 JPEG。"
+      "h": "ed3be893fd1f",
+      "t": "Squoosh 依靠浏览器打开 HEIC 照片。如果照片无法在 Chrome 中打开，**请先试试 Safari，再将其转换为 JPEG**。"
     },
     "rev:squoosh:compat.table.row[1].c[0]": {
       "h": "7ccad76b0c81",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP 可保留透明效果"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "521d4932a230",
-      "t": "JPEG 无法保留透明背景。如果开启了 Reduce palette，请在保存前检查边缘和颜色。"
+      "h": "f88e31f0e954",
+      "t": "**JPEG 无法保留透明背景**。如果启用了 Reduce palette，请在保存前检查边缘和颜色。"
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -245,8 +245,8 @@
       "t": "Squoosh 真的是免费的吗？"
     },
     "rev:squoosh:qa[0][1]": {
-      "h": "e1ecc7b16199",
-      "t": "可以。网页版免费，代码开源，也不需要账号。"
+      "h": "83e813f13788",
+      "t": "**Squoosh 无需账号即可免费使用。**它的代码是开源的。"
     },
     "rev:squoosh:qa[0][2]": {
       "h": "a4556b38a168",
@@ -269,8 +269,8 @@
       "t": "没有网络也能使用 Squoosh 吗？"
     },
     "rev:squoosh:qa[2][1]": {
-      "h": "9f93403a0fd4",
-      "t": "可以，在该浏览器中联网使用过一次后即可离线使用。您也可以从浏览器安装它，让它在独立窗口中打开。"
+      "h": "b775f16cb0df",
+      "t": "**先在您准备离线使用的浏览器中打开一次 Squoosh**。您也可以从浏览器安装它，让它在独立窗口中打开。"
     },
     "rev:squoosh:qa[2][2]": {
       "h": "578f4c40513c",
@@ -281,8 +281,8 @@
       "t": "Squoosh 还在更新吗？"
     },
     "rev:squoosh:qa[3][1]": {
-      "h": "1f33ed495043",
-      "t": "Squoosh 的主要代码上次更新于 2024 年 8 月。如果您需要特定格式，请先确认它能在您的浏览器中正常使用，再决定是否切换。"
+      "h": "d1734a86cbe3",
+      "t": "Squoosh 的主要代码**上次更新于 2024 年 8 月**。如果您需要特定格式，请先确认它能在您的浏览器中正常使用，再进行切换。"
     },
     "rev:squoosh:qa[3][2]": {
       "h": "33bf9b165093",
@@ -293,8 +293,8 @@
       "t": "图片应该保存为 WebP 还是 AVIF？"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "2c911754f85e",
-      "t": "一侧对比 WebP，另一侧对比 AVIF。选择较小的文件前，请检查细节。"
+      "h": "0057f7c923ec",
+      "t": "**并排比较 WebP 和 AVIF。**选择较小的文件前，请检查细节是否清晰。"
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -329,12 +329,12 @@
       "t": "一位用户表示，**设置选项太多，容易让人不知所措**。"
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "我很喜欢 squoosh！它是我安装并且经常使用的少数几个 PWA 之一。"
+      "h": "dfd90e783304",
+      "t": "如果您想进一步压缩图片，或比较不同格式，squoosh 挺好用"
     },
     "rev:squoosh:rep:fb[1].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "851acb668940",
+      "t": "Blocs Forum，2025"
     },
     "rev:squoosh:rep:fb[1].q[1].text": {
       "h": "47b94da9e95a",
@@ -361,8 +361,8 @@
       "t": "Hacker News，2025"
     },
     "orig:tinypng:plans": {
-      "h": "93148311a36b",
-      "t": "TinyPNG 免费网站每次最多处理 20 张图片，每张不超过 5 MB，并提供三种格式转换。Web Pro 每月 $3.25，Web Ultra 每月 $12.42，均按年付费。核查于 2026 年 12 月。"
+      "h": "cb1cef0f6381",
+      "t": "TinyPNG 的免费网页版每次最多可处理 **20 张图片，每张不超过 5 MB**，并支持三种格式转换。\n\nWeb Pro 每月 $3.25，Web Ultra 每月 $12.42，均按年付费。数据核查于 2026 年 12 月。"
     },
     "orig:tinypng:guideLink": {
       "h": "3b3fe13070f7",

@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · OpenCode 2.6.7 和 Claude Code 2.1.355 · 终端和桌面应用"
     },
     "rev:opencode:intro": {
-      "h": "31f86f8759a2",
-      "t": "OpenCode 是一款免费开源的编程智能体，适合希望针对不同任务自行选择模型、使用本地或托管模型，并在终端或桌面应用中工作的用户。需要考虑的主要因素是，项目说明、权限和运行它的电脑都由您负责维护；而 Anthropic 托管 Claude Code 的任务。"
+      "h": "f75ac8fac26b",
+      "t": "OpenCode 是一款免费的编程智能体，支持使用您自己的 AI 服务商，无论是本地服务还是托管服务。**自己选择模型能带来什么好处，又需要由您负责哪些设置？**"
     },
     "rev:opencode:choice": {
       "h": "23c8f5e61967",
@@ -41,8 +41,8 @@
       "t": "功能：OpenCode 能取代 Claude Code 吗？"
     },
     "rev:opencode:tradeoff": {
-      "h": "2dc5cc26933f",
-      "t": "两款产品的开发者都说明了项目指令、权限、技能和辅助智能体的用法。**夜间运行任务时，最大的区别在于由谁让电脑保持运行。** Anthropic 会托管 Claude Code 的云端计划任务。\n\nClaude Code 桌面应用的计划任务和 /loop 需要您的电脑保持开机。如果您让 OpenCode 访问项目，它的服务器可以在别处运行。"
+      "h": "d94f1c48304e",
+      "t": "两款工具的开发者都记录了项目指令、权限、技能和辅助智能体。**对于通宵运行的任务，最大的区别在于由谁让电脑持续运行。**Anthropic 托管 Claude Code 的云端计划任务。\n\n桌面端的计划任务和 /loop 需要您的电脑保持开机。如果您允许 OpenCode 访问项目，它的服务器可以在其他地方运行。使用 OpenCode 时，项目指令、权限以及运行它的电脑都由您负责维护。"
     },
     "rev:opencode:takeaway": {
       "h": "f9e16d4f18f9",
@@ -161,8 +161,8 @@
       "t": "您带来的内容"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "如果同一文件夹中没有 AGENTS.md，OpenCode 通常会读取 CLAUDE.md。如果您通过 Claude Agent 模式登录，它会完全跳过 CLAUDE.md。"
+      "h": "ae5795b1409d",
+      "t": "**OpenCode 表示，如果同一文件夹中没有 AGENTS.md，它通常会读取 CLAUDE.md**。通过 Claude Agent 模式登录后，它会完全跳过 CLAUDE.md。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "有文档说明，未经测试"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "OpenCode 指南称，它会读取 CLAUDE.md（除非同一文件夹中存在 AGENTS.md），并且可以在 .claude 文件夹中查找技能。"
+      "h": "62c8889c6c84",
+      "t": "**OpenCode 表示，除非同一文件夹中有 AGENTS.md，否则它会读取 CLAUDE.md**，并且可以在你的 .claude 文件夹中查找技能。"
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "跳过 Claude Code 设置"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "OpenCode 指南称，Claude Agent 会在登录后运行 Claude Code，但会跳过您的 Claude Code 设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器。"
+      "h": "0cffe0fb7b8a",
+      "t": "**OpenCode 表示，登录后 Claude Agent 会运行 Claude Code**，但会跳过你的设置、CLAUDE.md、钩子、技能、记忆和 MCP 服务器。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "需要让电脑保持开机"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "OpenCode 指南介绍了如何在持续开机的电脑上运行服务器。Anthropic 会为您运行 Claude Code 的云端任务。"
+      "h": "0d82f8a41c5a",
+      "t": "**OpenCode 建议在一台持续开机的电脑上运行其服务器**，以处理夜间任务。Anthropic 会为你运行 Claude Code 的云端任务。"
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,8 +341,8 @@
       "t": "保留更改前可以先检查吗？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "873a628b153c",
-      "t": "是的，这两款桌面应用在这方面很相似。两家开发商都表示，应用会在聊天旁显示已更改的文件，允许您针对某一行发表评论，让代理进行修复，还内置了浏览器。"
+      "h": "f97fa2e6d93a",
+      "t": "**是的，两款桌面应用在这方面很相似。**两家开发者都表示，他们的应用会在聊天旁显示已更改的文件，允许你对某一行发表评论，让智能体进行修复，并内置浏览器。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",
@@ -457,8 +457,8 @@
       "t": "OpenCode 能在 VS Code 中使用吗？"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "OpenCode 扩展的介绍称，它会在 VS Code 中提供聊天面板。目前仍处于测试阶段，切换前请确认它支持您的工作方式。"
+      "h": "650e702f234d",
+      "t": "**OpenCode 列出了一个适用于 VS Code 的聊天面板，目前处于测试阶段。**切换前，请确认它支持你的工作方式。"
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",

@@ -25,8 +25,8 @@
       "t": "**如果您用过 Pro Tools，就会觉得熟悉。** SoundCraft 的布局与它相同：用时间线编排内容，用独立的混音器调节平衡。\n\n如果您之前用的是 Audacity，可能需要一段时间适应。它看起来有些复杂，不过您会发现每个人声和每段音乐都有相同的音轨条，带着相同的几个控制项。"
     },
     "rev:soundcraft:result": {
-      "h": "2ab7be503dc0",
-      "t": "最大化器可以把音量较低的节目提高到设定响度，这是大多数播客的最后一步。\n\nSoundCraft 只会在导出后显示响度，您可以在那里检查，并在需要时再次调整。"
+      "h": "984dd7efade6",
+      "t": "**Maximizer 可以把较安静的片段提升到设定的响度**，这通常是播客制作的最后一步。\n\nSoundCraft 只会在导出后显示响度，因此请在那里检查，必要时再进行调整。"
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:soundcraft:tradeoff": {
-      "h": "5df3ab981b80",
-      "t": "SoundCraft 更擅长混音，不擅长修复录音。\n\n**它有去齿音器和噪声门，但没有能识别风扇声或嗡嗡声并将其去除的功能。** Agent-Native 版本也无法通过麦克风录音，因此请在其他地方录音和清理音频。"
+      "h": "15195fc56c59",
+      "t": "**SoundCraft 更擅长混音，而不是修复音频。**它有去齿音器和噪声门，但没有能识别风扇声或嗡嗡声并将其消除的功能。\n\nAgent-Native 版本也无法通过麦克风录音，因此请在其他地方录音和清理音频。"
     },
     "rev:soundcraft:takeaway": {
       "h": "2934548b9793",
@@ -49,8 +49,8 @@
       "t": "SoundCraft 是一款免费开源的混音工作室，适合用干净的人声和音乐完成节目。要修复有噪音的录音或共享团队工程，Audition 更有优势。"
     },
     "rev:soundcraft:v.intro": {
-      "h": "1b09b9cd6395",
-      "t": "SoundCraft 是一款免费的混音工作室，适用于播客、旁白节目和音乐。如果**您的录音已经干净**，并且想要一款完整的混音器而无需订阅，可以选择它；它无法修复有噪音的录音。"
+      "h": "54da1befb48e",
+      "t": "SoundCraft 免费提供完整的混音台界面，每个音轨都有推子、均衡器和压缩器。Audition 也能修复糟糕的录音，因此是否取消订阅，取决于**开始混音前录音有多干净**。"
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -189,8 +189,8 @@
       "t": "迁移尚未测试"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "t": "保留 Audition 工程，以便编辑剪切、淡入淡出和效果。将每条音轨都从同一起点导出为 WAV，并在 SoundCraft 中检查时间位置。这里尚未测试这种迁移方式。"
+      "h": "062294a7a87e",
+      "t": "请保留 Audition 会话，以便编辑剪辑、淡入淡出和效果。从相同的起点将每条音轨导出为 WAV，然后在 SoundCraft 中检查时间是否一致。我们尚未测试这种迁移方式。"
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -205,16 +205,16 @@
       "t": "无法保存为 MP3"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "SoundCraft 可以打开 MP3，并保存为 WAV、AIFF 或 FLAC。最终的 MP3 需要用其他应用制作。"
+      "h": "2c087b4857d2",
+      "t": "SoundCraft 可以打开 MP3，并保存为 WAV、AIFF 或 FLAC。**最后生成 MP3 要用另一款应用。**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "Mac 上最后约 22 分钟丢失"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "同一段 115 分钟录音在 44.1 kHz 工程中保留了完整时长，因此请让工程与录音采样率一致。"
+      "h": "7ec7953b080f",
+      "t": "同一段 115 分钟的录音在 44.1 kHz 会话中保持了完整时长，因此**请让会话设置与录音相匹配**。"
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
@@ -309,8 +309,8 @@
       "t": "SoundCraft 能运行我的插件吗？"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "c2d2dff4e801",
-      "t": "**根据文档，从 SoundCraft 自家网站下载的桌面应用应该支持 VST3、CLAP 和 Audio Units**。我们没有在 Agent-Native 版本中测试过这些格式。\n\n依赖插件前，请先检查播放效果并试着导出一小段内容。"
+      "h": "60e36dde275a",
+      "t": "**从其官网获取的桌面应用应该支持 VST3、CLAP 和 Audio Units。**我们尚未在该应用或 Agent-Native 版本中测试任何插件。\n\n在依赖插件之前，请检查播放效果并进行一次简短导出。"
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -365,8 +365,8 @@
       "t": "SoundCraft 无法将会话打包为 OMF 文件。请发送从同一时刻开始的独立 WAV 文件。"
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "t": "Audition 可以一次处理整个文件夹中的录音。SoundCraft 是否也能做到这一点尚未确认。"
+      "h": "92cf7820adc9",
+      "t": "Audition 可以一次处理整个文件夹中的录音。SoundCraft 可以运行已保存的命令，但我们尚未测试它对文件夹的处理效果。"
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",

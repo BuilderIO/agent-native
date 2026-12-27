@@ -5,12 +5,12 @@
       "t": "FigCraft 评测 2027：它能取代 Figma 吗？"
     },
     "rev:figcraft:edition": {
-      "h": "7e475123c125",
-      "t": "测试于 2026 年 12 月 · FigCraft 网页版 0.20.0 · Alpha"
+      "h": "28a5b0b0c715",
+      "t": "2026年12月评测 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "55ed79ec3338",
-      "t": "FigCraft 可让您免费离线设计网站并制作应用原型。它最适合不需要可编辑 Figma 文件的个人项目。"
+      "h": "0057b32632cc",
+      "t": "FigCraft 可让您免费离线设计网站并制作可点击的原型。难点在于团队需要**让同一个按钮在不同文件中保持同步**。"
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft 是一款免费的开源设计应用，可离线运行。它支持绘图、制作原型和向开发者交付设计，但导入 Figma 文件时可能会丢失注释和图案填充。"
     },
     "rev:figcraft:v.intro": {
-      "h": "e05f89020051",
-      "t": "FigCraft 是一款免费的应用，可让您离线设计网站并制作可点击的原型。**它比起需要共同编辑或跨文件共享组件的团队，更适合个人设计师**。"
+      "h": "0057b32632cc",
+      "t": "FigCraft 可让您免费离线设计网站并制作可点击的原型。难点在于团队需要**让同一个按钮在不同文件中保持同步**。"
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -73,8 +73,8 @@
       "t": "**无需账号即可开始。**您的设计都是保存在自己电脑上的普通文件。"
     },
     "rev:figcraft:v.bad[0]": {
-      "h": "b410c554a081",
-      "t": "**导入 Figma 文件时可能会丢失部分设计内容。**图标可能会消失，而且 FigCraft 表示，其 Figma 导出会遗漏评论、尺寸标注、开发者备注和图案填充。"
+      "h": "0573ea0b5c60",
+      "t": "**Figma 副本可能会丢失部分设计内容。** 图标可能会消失，FigCraft 导出的 Figma 文件也不包含评论、尺寸标注、开发者备注和图案填充。"
     },
     "rev:figcraft:v.bad[1]": {
       "h": "33953078468c",
@@ -205,24 +205,24 @@
       "t": "21 个文件中成功导入 19 个"
     },
     "rev:figcraft:compat.table.row[0].c[1]": {
-      "h": "738ce3b1d095",
-      "t": "我们能够在打开时进行比较的六个设计看起来都有所不同。其余 13 个导入文件无法评估，另有两个文件在 FigCraft 中导入时崩溃。"
+      "h": "174627493d7b",
+      "t": "我们打开后能比较的 6 个设计看起来都不一样。其余 13 个导入文件我们无法评估，**另外有 2 个文件在导入时导致 FigCraft 崩溃**。"
     },
     "rev:figcraft:compat.table.row[1].c[0]": {
       "h": "896d8da2bd0d",
       "t": "19 个文件中有 5 个除我们修改的部分外与原稿一致"
     },
     "rev:figcraft:compat.table.row[1].c[1]": {
-      "h": "afe4ccf8ddfb",
-      "t": "19 个副本中的标题都仍可编辑，且文字与我们输入的完全一致。FigCraft 表示，导出时会遗漏评论、开发者备注、尺寸标注和图案填充。"
+      "h": "6b87fd510704",
+      "t": "我们写的标题在全部 19 个副本中都保持可编辑，内容也完全一致。导出文件**不包含评论、开发者备注、尺寸标注和图案填充**。"
     },
     "rev:figcraft:compat.table.row[2].c[0]": {
-      "h": "0dd41d0c03e7",
-      "t": "FigCraft 指南中有说明"
+      "h": "b8fc38ebd99f",
+      "t": "比 Figma 更简单"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "67cbe52b03d0",
-      "t": "指南称，导出版本会遗漏滚动和叠加层。我们没有实际试用。"
+      "h": "19e53ba9b967",
+      "t": "导出原型不包含滚动和叠加层。我们还没有试用过。"
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -341,8 +341,8 @@
       "t": "**FigCraft 足以用来检查屏幕的先后顺序。**将按钮链接到它应打开的屏幕，然后播放流程，在开发开始前找出遗漏的步骤。"
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "50e1248576f2",
-      "t": "如果要把原型发给别人试用，FigCraft 就不太合适了。FigCraft 表示导出版本不包含滚动和叠加层；如果客户需要体验这些功能，请继续使用 Figma。"
+      "h": "20138b5ee994",
+      "t": "如果要把原型发给别人，这款应用就不太合适。若客户需要体验滚动或叠加层，请继续使用 Figma，因为 FigCraft 导出的文件不包含这两项。"
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -393,8 +393,8 @@
       "t": "FigCraft 支持导出哪些格式？"
     },
     "rev:figcraft:qa[3][1]": {
-      "h": "c4cf433c7e55",
-      "t": "**FigCraft 列出的格式有 PNG、JPG、WebP、SVG 和 PDF。**PDF 会保留可选择的文本；如果接收方没有相应字体，SVG 可以将文本转换为形状。"
+      "h": "b29a08cdb459",
+      "t": "**您可以导出 PNG、JPG、WebP、SVG 和 PDF。** PDF 会保留可选中的文本；如果接收者没有相应字体，SVG 中的文本可能会转换为形状。"
     },
     "rev:figcraft:qa[3][2]": {
       "h": "c9c49a7d521a",
@@ -425,8 +425,8 @@
       "t": "FigCraft 在 Figma 文件中保留的内容"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "38f9febf6ed7",
-      "t": "FigCraft 的指南介绍了如何链接屏幕并播放原型。导出版本不包含滚动和叠加层。"
+      "h": "0995645c0960",
+      "t": "在 FigCraft 中连接各个屏幕，即可播放原型。导出的版本不包含滚动和叠加层。"
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
@@ -437,12 +437,12 @@
       "t": "FigCraft 通过团队服务器支持素材库。Get 安装的版本会阻止连接该服务器，而且我们无法附加本地素材库文件。"
     },
     "rev:figcraft:note:live-editing": {
-      "h": "fd0c1661bce8",
-      "t": "FigCraft 表示其网页应用无法托管实时会话。Get 安装的版本也会阻止连接外部团队服务器。"
+      "h": "3c927b554c26",
+      "t": "您无法在这里主持实时会话，也无法连接外部团队服务器。"
     },
     "rev:figcraft:note:version-history": {
-      "h": "7245e190c35c",
-      "t": "FigCraft 表示，它会在自己的文件中保存命名版本。"
+      "h": "1375fa44742a",
+      "t": "您可以为早期版本命名，并将它们保存在同一个 FigCraft 文件中。"
     },
     "rev:figcraft:note:handoff": {
       "h": "8c44853fdf7d",
@@ -465,8 +465,8 @@
       "t": "FigCraft 可以导入本地 Figma 文件。请保留原文件，以便对照检查设计。"
     },
     "rev:figcraft:note:save-figma": {
-      "h": "0dad648fc72a",
-      "t": "FigCraft 的文档表示，导出的 Figma 文件不包含评论、开发者备注、尺寸和图案填充。"
+      "h": "4961cf27bbcc",
+      "t": "FigCraft 导出的 Figma 文件不包含评论、开发者备注、尺寸标注和图案填充。"
     },
     "rev:figcraft:note:components": {
       "h": "65ec11eab954",
@@ -477,16 +477,16 @@
       "t": "两者都可以随着内容变化调整设计的大小和间距。"
     },
     "rev:figcraft:note:comments": {
-      "h": "8fc36f155c3d",
-      "t": "FigCraft 的文档表示，您可以像在 Figma 中一样，将评论固定在设计上的某个位置。"
+      "h": "79c3ca06bbde",
+      "t": "您可以像在 Figma 中一样，将评论固定到设计中的某个位置。"
     },
     "rev:figcraft:note:shape-tools": {
       "h": "45187050f701",
       "t": "两者都可以绘制矩形、椭圆、直线和自定义形状。"
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "Figma 免费方案包含不限量的草稿，以及每日 AI 积分额度。Professional 方案的 Full 设计席位价格为**按年计费每月 $16，按月计费每月 $20**。Developer 席位价格为 $12 或 $15，Collab 席位价格为 $3 或 $5。Organization 和 Enterprise 方案的 Full 席位分别为 $55 和 $90，均按年计费。仅查看和评论的用户无需付费。信息核实于 2026 年 12 月。"
+      "h": "efd13c80f800",
+      "t": "您可以**免费查看和评论**。Figma 的免费套餐还包含无限草稿和每日 AI 积分额度。\n\nProfessional 套餐中，Full 设计席位按年计费每月 $16，按月计费每月 $20。Dev 席位按年计费每月 $12，按月计费每月 $15；Collab 席位按年计费每月 $3，按月计费每月 $5。\n\nOrganization 套餐的 Full 席位每月 $55，Enterprise 套餐每月 $90，均按年计费。核实于 2026 年 12 月。"
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",

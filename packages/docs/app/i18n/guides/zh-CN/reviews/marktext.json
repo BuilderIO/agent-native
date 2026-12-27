@@ -9,8 +9,8 @@
       "t": "2026年12月在 Linux 上测试。未在 Mac 上打开"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText 是一款免费的 Markdown 编辑器，使用方式与 Typora 很相似，适合想要简洁页面写作体验但不想付费的用户。经历了四年空档后，它又开始更新了。"
+      "h": "c802f1f3b73d",
+      "t": "MarkText 是一款免费 Markdown 编辑器，使用体验与 Typora 很相似，适合想要**那种简洁页面的写作体验，又不想付费**的人。经过四年的停更后，它又开始更新了。"
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -57,8 +57,8 @@
       "t": "MarkText 是一款免费的开源 Markdown 编辑器，能像 Typora 一样直接排版文字。它适合记简单的笔记，但保存前请检查表格；Mac 检查会拒绝它的下载。"
     },
     "rev:marktext:v.intro": {
-      "h": "69b1590acc2c",
-      "t": "**如果你主要写简单的笔记，MarkText 与 Typora 很接近。** 如果文件里有宽表格，请先用副本试试。"
+      "h": "37d23c5e6805",
+      "t": "MarkText 免费使用，写作时会像 Typora 一样将 Markdown 实时显示为排版完成的页面。在用它打开自己的笔记之前，**先了解它会如何处理宽表格**。"
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
@@ -165,8 +165,8 @@
       "t": "保存时多出的单元格丢失"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "221858d7d932",
-      "t": "更改标题后保存，会永久删除那些内容比表头更宽的行中的多余单元格；撤销也无法恢复。"
+      "h": "0d3d5b505b5c",
+      "t": "更改标题后保存，**标题宽度以外的行中多出的单元格就被永久删除了**；撤销也无法恢复。"
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -337,8 +337,8 @@
       "t": "Hacker News，2021 年"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "Mac 自带的命令行检查接受了 Typora，却拒绝了 MarkText。MarkText 的发布说明称 Mac 版本未经签名。"
+      "h": "f0f32b8beb83",
+      "t": "Mac 自带的命令行检查通过了 Typora，但拒绝了 MarkText。它的 Mac 版本未经签名。"
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkText 会将一种图表 PlantUML 发送到网络服务器进行绘制。你可以选择服务器。"
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "MarkText 的指南列出了 33 款主题。"
+      "h": "e77593449800",
+      "t": "MarkText 列出了 33 款主题。"
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",
@@ -417,8 +417,8 @@
       "t": "适合整理双向链接笔记，前提是你不在意它是否开源"
     },
     "orig:typora:perf.summary": {
-      "h": "a08fd0fdbdb0",
-      "t": "我们在 Linux 上对 MarkText 和 Zettlr 进行了计时比较。本次测试未对 Typora 评分。"
+      "h": "a2fe9e31d281",
+      "t": "在 Linux 上，**Zettlr 裁剪和保存整本书的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 裁剪并保存约需 0.3 秒，MarkText 则约需 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约需 4.6 秒；导出 PDF 时，MarkText 约需 1.8 秒，Zettlr 约需 5.7 秒。两款应用导出的内容都保留了书中的每个字母；裁剪完成后，只剩下书的最后一行，符合预期。"
     },
     "orig:typora:perf.scope": {
       "h": "8d71b070db9f",

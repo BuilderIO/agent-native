@@ -8,10 +8,6 @@
       "h": "b2160867afb6",
       "t": "2026 年 12 月 · Kdenlive 26.12 · 在 Mac 上体验，也适用于 Windows 和 Linux"
     },
-    "rev:kdenlive:intro": {
-      "h": "a3a25aeb186b",
-      "t": "Kdenlive 是一款免费的视频编辑软件，适合自己从头到尾完成视频制作。它无法打开我们的 Premiere Pro 项目，所以切换前请先安排好交接方式。"
-    },
     "rev:kdenlive:choice": {
       "h": "1cdf22cd0534",
       "t": "适合独立完成视频制作的免费开源 Premiere Pro 替代品"
@@ -29,24 +25,24 @@
       "t": "**和 Premiere Pro 一样，Kdenlive 为不同工作提供了独立的工作区。**你可以在同一个项目中，从整理素材切换到剪辑、混音和调色。"
     },
     "rev:kdenlive:result": {
-      "h": "451e5cf5c3aa",
-      "t": "Kdenlive 的手册介绍了日常常用的工具：波纹修剪和滑移修剪、交叉淡化、动画移动，以及可嵌套在其他序列中的序列。手册还说，您可以在播放素材时切换摄像机，只需点击画面或按下对应数字键。"
+      "h": "fedf1f5d75f7",
+      "t": "**你日常常用的工具都在这里：**涟漪和滑移修剪、交叉淡化、动态移动，以及可以放进其他序列中的序列。\n\n要在不同摄像机画面间切换，可以点击画面，或在播放素材时按数字键。我们自己还没试过。"
     },
     "rev:kdenlive:snag": {
-      "h": "e62c8f848254",
-      "t": "较旧的教程可能会把您带错地方，因为 Kdenlive 在 2025 年 12 月重新整理了菜单。请找一份此后发布的教程。\n\n如果您从 Final Cut Pro 切换过来，请记住，除非先将标题和音乐与镜头编组，否则它们不会跟着镜头一起移动。"
+      "h": "e4d6c1710293",
+      "t": "**较旧的教程可能会把你带错地方**，因为 Kdenlive 在 2025 年 12 月重新整理了菜单。请找一份之后发布的教程。\n\n如果你之前用的是 Final Cut Pro，请记住，标题和音乐不会跟着镜头一起移动，除非你先把它们和镜头编组。"
     },
     "rev:kdenlive:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "8bd5eb2bcca4",
-      "t": "从功能列表来看，Kdenlive 在大多数日常功能上都能与 Premiere Pro 匹敌，包括多机位、代理文件和画面防抖。它也支持从语音生成字幕和抠出人物，但需要先进行设置。\n\n**与他人协作时，差距就显现出来了。** Kdenlive 无法打开我们的 Premiere Pro 项目。\n\n它的混音器可以调节每条音轨的音量，但我们没找到录制推子移动的方法。Kdenlive 可以将混音设为广播响度标准，不过我们没找到用于检查响度的仪表。"
+      "h": "3a3c7818f203",
+      "t": "**从功能列表来看，Kdenlive 在大多数日常需求上都能与 Premiere Pro 媲美**，包括多机位、代理文件和稳定抖动画面。它也支持根据语音生成字幕和抠出人物，不过需要先进行设置。\n\n**与他人协作时，差距就显现出来了。** Kdenlive 无法打开我们的 Premiere Pro 项目。\n\n它的混音器可以调节每条音轨的音量，但我们没找到录制推子操作的方法。Kdenlive 可以将混音设置为广播响度标准，不过我们没找到响度计来检查。"
     },
     "rev:kdenlive:takeaway": {
-      "h": "46e100b3409e",
-      "t": "**如果您自己从头到尾制作视频，并且不想再租用编辑软件，就选 Kdenlive。** 如果简单的编辑器已经不够用，它也是自然的升级选择。\n\n取消任何订阅前，先用它完成一部真正的视频。\n\n**如果客户或同事会把 Premiere Pro 项目发给您，或者您的工作离不开 After Effects，就继续使用 Premiere Pro。**\n\n**如果您喜欢 Final Cut Pro 的磁性时间线，就继续使用 Final Cut Pro，**因为 Kdenlive 没有类似功能。\n\n**如果您在手机上剪辑，或使用 CapCut 的现成视频模板，就继续使用 CapCut。**"
+      "h": "e20eb6289399",
+      "t": "**如果您从头到尾自己制作视频，并且不想再租用剪辑软件，就选 Kdenlive**。如果您觉得简单的剪辑软件不够用了，它也是自然的下一步。\n\n取消任何订阅前，先用它制作一段完整的视频。\n\n**如果客户或同事会把 Premiere Pro 项目发给您，或者您的工作离不开 After Effects，就继续使用 Premiere Pro**。两个软件之间的剪辑无法安全地互相转换。\n\n**如果您喜欢 Final Cut Pro 的磁性时间线，就继续使用它**，因为 Kdenlive 没有类似的功能。\n\n**如果您在手机上剪辑，或者使用 CapCut 的现成视频作为起点，就继续使用 CapCut**。"
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -57,12 +53,12 @@
       "t": "Kdenlive 是一款免费的视频编辑器，带有色轮、示波器和字幕。看看在这里打开 Premiere 时间线后会发生什么。"
     },
     "rev:kdenlive:v.intro": {
-      "h": "5e4578794d45",
-      "t": "**Kdenlive 将剪辑、调色和音频功能整合在一起，而且无需订阅。** 它适合自己完成视频制作、并希望进一步提升的人。如果您需要来回传递可编辑项目，请继续使用 Premiere Pro，因为两款软件之间的修改无法可靠地互通。"
+      "h": "7c99c7381885",
+      "t": "Kdenlive 是一款免费编辑器，可以处理从粗剪到完成调色、声音和字幕的整个视频流程。取消订阅很诱人，但**你能放心把一个输不起的项目交给它吗？**"
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "024dd0f5aba0",
-      "t": "**它涵盖整个剪辑流程。**Kdenlive 手册会带你学习修剪、切换摄像机、平衡色彩、添加字幕和混音，全都能在一款免费的应用中完成。没有任何功能需要付费升级才能使用。"
+      "h": "900e4354a47f",
+      "t": "**它涵盖整个剪辑流程。** 你可以在一款免费的应用中修剪素材、切换摄像机、平衡色彩、添加字幕和混音。没有任何功能需要付费版本才能使用。"
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -73,16 +69,16 @@
       "t": "**它一直在维护。**从 2025 年 12 月到 2026 年 11 月，Kdenlive 每个月都发布了一个版本。"
     },
     "rev:kdenlive:v.bad[0]": {
-      "h": "76aa16757e3c",
-      "t": "**自己保留一份备份。**有些编辑者反映，添加效果后应用会崩溃或预览卡顿。手册称 Kdenlive 会保留项目的旧版本，但也请在别处自行保存一份。"
+      "h": "898ee08af67f",
+      "t": "**请自行备份。** 有些编辑器用户反映，添加效果后会崩溃或预览卡顿。Kdenlive 会保留项目的旧版本，但也请在其他地方保存一份自己的备份。"
     },
     "rev:kdenlive:v.bad[1]": {
       "h": "669ce68b7168",
       "t": "**它不适合协作项目。** Kdenlive 无法打开我们的 Premiere Pro 项目，我们在两款软件之间传递的时间线也没有一条能完整还原。Kdenlive 自己的时间线在其他编辑器中也可能丢失标题和颜色。"
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "7cd6d800f6c8",
-      "t": "**它的两项实用工具需要先进行设置。**要让 Kdenlive 将语音转成字幕或从镜头中抠出人物，手册要求先安装 Python（一款免费的编程工具），然后再下载其他内容。手册没有提供 Mac 版 Python 的安装步骤。"
+      "h": "52d094256439",
+      "t": "**它最巧妙的两项工具都需要先设置。** Kdenlive 要将语音转换成字幕或从画面中抠出人物，你得先安装 Python 这款免费编程工具，再下载额外内容。在 Mac 上，Python 部分需要你自己摸索。"
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -225,8 +221,8 @@
       "t": "我可以把 Premiere Pro 或 Final Cut Pro 项目带到 Kdenlive 中吗？"
     },
     "rev:kdenlive:compat.body": {
-      "h": "b2dde9502275",
-      "t": "**保留原始项目和素材。** Premiere Pro 可以将时间线导出为 OpenTimelineIO，Kdenlive 手册也列出了这种导入格式。\n\n如果是发给客户，也请附上完成的视频。"
+      "h": "0e8eaf618fac",
+      "t": "**请保留原始项目和素材。** Premiere Pro 可以将时间线导出为 OpenTimelineIO，Kdenlive 也能打开，但我们的项目转换后都无法正常保留。\n\n如果是客户项目，也请发送完成的视频。"
     },
     "rev:kdenlive:compat.evidence": {
       "h": "3b47e28dd47e",
@@ -277,16 +273,16 @@
       "t": "12 条中 0 条完好无损"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "2ad0fe9d1d20",
-      "t": "其中 9 条打开后缺少标题或淡入淡出效果，或画面尺寸或位置不正确。其余 3 条在 Kdenlive 中稍作编辑后返回 Premiere 时，镜头都变小了。"
+      "h": "f555e27b5510",
+      "t": "九个项目重新打开后出现了**标题丢失、淡入淡出效果丢失**，或画面尺寸、位置不正确的问题。另外三个项目在 Kdenlive 中稍作编辑后，回到 Premiere 时画面变小了。"
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "标题和调色丢失"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "483d5405610b",
-      "t": "在我们试用的那部短片中，剪辑和音乐都在原位，3 个转场变成了交叉淡化。标题内容为空，Kdenlive 还漏掉了调色调整。"
+      "h": "d44f23c0693b",
+      "t": "在我们试用的那部短片中，片段和音乐都在原位，三个转场变成了交叉淡化。**标题是空的**，而 Kdenlive 还漏掉了色彩调整。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -297,20 +293,28 @@
       "t": "Kdenlive 中选中的一条字幕，显示在桥上两个人的画面上方、时间线上以及右侧的文本框中"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[0]": {
-      "h": "d5373e894d96",
-      "t": "**可以，但设置起来需要耐心。** Kdenlive 手册称，它可以在您自己的电脑上聆听视频并生成字幕。"
+      "h": "513e24d88a31",
+      "t": "**可以，但设置起来需要耐心。** Kdenlive 可以"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[1]": {
+      "h": "2f78f21d9714",
+      "t": "聆听视频并生成字幕"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
+      "h": "91cdd6e03926",
+      "t": "，而且整个过程都在你自己的电脑上进行，不过这部分我们还没试过。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
-      "h": "a04bf94db2c7",
-      "t": "我们没有试用这项功能。您也可以手动输入字幕，或打开别人发来的字幕文件。"
+      "h": "bd99d039d245",
+      "t": "你也可以手动输入字幕，或打开别人发给你的字幕文件。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
-      "h": "f174917ab7b4",
-      "t": "优点：**每条字幕与视频画面的对应位置都清晰可见。** 选中一条字幕后，字幕文字和时间信息会在时间线旁边打开，方便修改。"
+      "h": "5be33abb3ba2",
+      "t": "**你可以看到每条字幕与素材的对应位置。** 选中一条字幕后，它的文字和时间会显示在时间线旁边，方便修改。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "cddd024908d9",
-      "t": "缺点：您需要安装 Python 和语音模型。手册提供了 Windows 和 Linux 的 Python 操作步骤，但没有 Mac 的步骤。Premiere Pro 为我们的片段生成了文字稿，不过我们仍需更正一些词语。"
+      "h": "f6cf5a2e8ca7",
+      "t": "**在 Mac 上，你得自己查找设置方法。** 你需要 Python 和语音模型，而 Kdenlive 的 Python 安装步骤只涵盖 Windows 和 Linux。Premiere Pro 转录了我们的片段，不过我们还得改正一些文字。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -337,8 +341,8 @@
       "t": "另一位用户表示，与 Premiere Pro 相比，他在 Kdenlive 中丢失工作的情况更少。还有一位用户报告称，早期版本会崩溃。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "6970b8ef4396",
-      "t": "手册称，Kdenlive 每次保存时都会创建备份，并保留最近一小时、一天和一周内的较旧备份。要恢复其中一个备份，请在 File 菜单中选择 Open Backup File。"
+      "h": "03042d27fcb6",
+      "t": "**你可以恢复到较早的保存版本。** Kdenlive 每次保存时都会创建备份，并保留最近一小时、一天和一周内的旧备份。在 File 菜单中选择 Open Backup File 即可打开。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
       "h": "14d1b67bee89",
@@ -365,16 +369,20 @@
       "t": "如果最亮的部分已经到达上限，您就能看出，提亮整个镜头可能会让浅色天空变得惨白。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "0fb906f14805",
-      "t": "优点：**您可以根据示波器匹配两个镜头，无需靠猜。** Kdenlive 网站称，您还可以加载名为 LUT 的预设效果。"
+      "h": "c43f40d7a20f",
+      "t": "**你可以查看示波器来匹配两个镜头，不必靠猜。** 你也可以加载现成的风格预设，也就是 LUT。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "4ec7f44f1f55",
-      "t": "缺点：**如果您使用 10-bit 拍摄，以便之后进一步调整颜色，请慎重考虑。** 手册称，只有不使用任何效果或转场时，完成的视频才能保留额外的色彩深度，只有少数标记为安全的效果和转场例外。"
+      "h": "57939bc73430",
+      "t": "**如果你用 10-bit 拍摄是为了之后调整色彩，就要三思。** 只有在不使用任何效果或转场时，完成的视频才会"
     },
-    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[5].t[0]": {
-      "h": "c8ed81f3a035",
-      "t": "这确实会限制付费摄像工作。"
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
+      "h": "b96dc6c96435",
+      "t": "保留额外的色彩深度"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[2]": {
+      "h": "810aac082e6c",
+      "t": "，少数标注为安全的效果除外。这对收费的摄影项目来说是个实实在在的限制。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[0]": {
       "h": "4af16dbcf78f",
@@ -409,20 +417,20 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "4f0c52cd3ad4",
-      "t": "手册称可以，使用**名为 Object Mask 的工具**即可。点击人物或在人物周围画一个框，Kdenlive 就会为该片段中的这部分生成遮罩。"
+      "h": "2998d214c793",
+      "t": "**可以，使用名为 Object Mask 的工具即可。** 点击人物，或在人物周围画个框，Kdenlive 就会为片段中的这部分生成蒙版。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "8800b3eb6574",
       "t": "我们没有试用过，所以在围绕这项功能安排拍摄前，请先用自己的素材测试。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "a3ec93db92b8",
-      "t": "手册称，生成遮罩前，您可以补上遗漏的部分或排除不需要的区域。如果您有绿幕素材，手册还列出了专用工具。"
+      "h": "370694f2b441",
+      "t": "生成蒙版前，你可以补上漏掉的部分，或排除不需要的区域。如果你有绿幕，也可以使用单独的绿幕工具。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
-      "h": "c7729155d60e",
-      "t": "麻烦在于设置。和字幕功能一样，它需要先安装 Python 并下载额外内容，而且手册没有 Mac 的 Python 操作步骤。"
+      "h": "2e7d3f617878",
+      "t": "**问题在于设置。** 和字幕功能一样，它需要先安装 Python 并下载额外内容，而且没有适用于 Mac 的 Python 安装步骤。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
       "h": "db464b947f86",
@@ -433,8 +441,8 @@
       "t": "Kdenlive 真的免费吗？"
     },
     "rev:kdenlive:qa[0][1]": {
-      "h": "21be6d378a81",
-      "t": "可以。它是开源软件，由一支规模较小、主要由志愿者组成的团队开发，并依靠捐款资助。\n\n没有付费版本。美国的 Premiere Pro 年度方案每月收费 US$22.99，每年约 $276。"
+      "h": "4c89dcd00795",
+      "t": "**可以。** 它是开源软件，由一支规模较小、主要由志愿者组成的团队开发，并通过捐款获得支持。\n\n它没有付费版本。在美国，Premiere Pro 按年订阅每月 US$22.99，一年约 $276。"
     },
     "rev:kdenlive:qa[0][2]": {
       "h": "4166e74dc350",
@@ -445,8 +453,8 @@
       "t": "Kdenlive 能在 Mac 上运行吗？"
     },
     "rev:kdenlive:qa[1][1]": {
-      "h": "6149afe7e780",
-      "t": "可以，macOS 14.4 或更高版本均可使用，并提供 Apple 芯片和 Intel Mac 的独立下载版本。Kdenlive 的手册说，您第一次打开时，Mac 可能会发出警告，并说明了处理方法。"
+      "h": "269e0f1a3a76",
+      "t": "**可以，macOS 14.4 或更高版本均支持**，Apple 芯片和 Intel Mac 需要分别下载。首次打开时，Mac 可能会发出警告，Kdenlive 手册介绍了处理方法。"
     },
     "rev:kdenlive:qa[1][2]": {
       "h": "0881edbad773",
@@ -457,8 +465,8 @@
       "t": "Kdenlive 能编辑 HDR 视频吗？"
     },
     "rev:kdenlive:qa[2][1]": {
-      "h": "99f43a8a40f8",
-      "t": "我们没有测试 HDR。Kdenlive 手册介绍了哪些效果和转场会影响 10-bit 色彩的保留。\n\n承诺交付 HDR 视频前，请先测试一段短视频的导出效果。"
+      "h": "548a08c03957",
+      "t": "**暂时别向客户承诺。** 许多效果和转场会丢失 10-bit 色彩，而且我们还没测试 HDR。\n\n请先导出一小段检查效果。"
     },
     "rev:kdenlive:qa[2][2]": {
       "h": "e59c9136fddd",
@@ -469,8 +477,8 @@
       "t": "Kdenlive 适合替代 Final Cut Pro 吗？"
     },
     "rev:kdenlive:qa[3][1]": {
-      "h": "3eed302713fd",
-      "t": "如果您要离开 Mac 平台，或想找一款免费软件，它值得考虑。您会少了磁性时间线、通过描述查找镜头的功能，以及竖屏视频自动构图功能。\n\n我们在 Mac 上看到了 Kdenlive 的色轮。它的手册介绍了多机位剪辑和对象跟踪功能。\n\n在我们的 Mac 上，Kdenlive 的导出时间也超过 Final Cut Pro 的两倍。"
+      "h": "a5ecb3d467a4",
+      "t": "**如果你要离开 Mac 平台，或想用免费软件，那就值得切换。** 你会失去磁性时间线、通过描述来查找镜头，以及竖屏视频自动构图功能。\n\n你仍然可以使用色轮、多机位剪辑和对象跟踪。在我们的 Mac 上，导出耗时超过 Final Cut Pro 的两倍。"
     },
     "rev:kdenlive:qa[3][2]": {
       "h": "53f703dd9dd4",
@@ -481,8 +489,8 @@
       "t": "Kdenlive 适合替代 CapCut 吗？"
     },
     "rev:kdenlive:qa[4][1]": {
-      "h": "f85e46d8c8c6",
-      "t": "如果您想获得更多控制权，也不介意学习新软件，那么在电脑上可以考虑。它提供竖屏视频布局，还能显示辅助线，帮助您确保文字不会被遮挡。\n\n它没有手机应用，也没有可供套用的现成视频，我们也没找到通过文字生成语音的方法。"
+      "h": "171fb7240b10",
+      "t": "**在电脑上可以，如果你想要更多控制权，也不介意花时间学习。** 它有竖屏视频布局，并提供辅助线，帮助你让文字保持在可见区域内。\n\n它没有手机应用，也没有可直接填写内容的现成视频模板；我们也没找到把文字转换成语音的方法。"
     },
     "rev:kdenlive:qa[4][2]": {
       "h": "602d315630cc",
@@ -493,8 +501,8 @@
       "t": "打开别人发来的 Kdenlive 项目安全吗？"
     },
     "rev:kdenlive:qa[5][1]": {
-      "h": "2d5d650185cc",
-      "t": "请先更新。26.12 版本修复了两个安全漏洞，恶意项目文件可能利用这些漏洞损坏您的文件或在电脑上运行代码。\n\n即便如此，也只打开您信任的人发来的项目。"
+      "h": "239c881c3a31",
+      "t": "**请先更新。** 26.12 版本修复了两个安全漏洞，恶意项目文件可能利用这些漏洞损坏你的文件，或在电脑上运行代码。\n\n即使更新后，也只打开你信任的人发来的项目。"
     },
     "rev:kdenlive:qa[5][2]": {
       "h": "8760d711bd1d",
@@ -509,24 +517,24 @@
       "t": "我们从 Premiere 导出的 12 条时间线，在 Kdenlive 中稍作编辑后，没有一条能完整保留。Kdenlive 打开时，其中 9 条看起来已经不对，另外 3 条回到 Premiere 后镜头变短了。迁移整个项目之前，请先检查一小段序列。"
     },
     "rev:kdenlive:note:multicam": {
-      "h": "aec0254fe792",
-      "t": "Kdenlive 的手册介绍了如何在播放时切换摄像机。我们没有试过切换角度。"
+      "h": "6b7469f433fa",
+      "t": "你可以在素材播放时切换摄像机。我们还没试过切换角度。"
     },
     "rev:kdenlive:note:nest": {
-      "h": "5279781fee9a",
-      "t": "Kdenlive 的手册介绍了如何将一个序列作为片段放进另一个序列中。"
+      "h": "c5955c54c435",
+      "t": "Kdenlive 可以把一个序列作为片段放进另一个序列中。"
     },
     "rev:kdenlive:note:captions": {
-      "h": "5d2b21988d86",
-      "t": "Premiere Pro 转录了语音，但有些地方需要更正。Kdenlive 的手册要求安装 Python 和语音模型，并提供了 Windows 和 Linux 的 Python 设置步骤。"
+      "h": "e94373e91924",
+      "t": "Premiere Pro 转录了语音，但需要做一些修正。Kdenlive 需要先安装 Python 和语音模型，而 Python 安装步骤只适用于 Windows 和 Linux。"
     },
     "rev:kdenlive:note:steady": {
-      "h": "05f25330e2a5",
-      "t": "Kdenlive 的手册列出了“Stabilize”命令。我们没有用抖动画面测试它。"
+      "h": "6b47343cc7f6",
+      "t": "Kdenlive 有一个 Stabilize 命令。我们还没在抖动画面上测试过。"
     },
     "rev:kdenlive:note:cutout": {
-      "h": "d91cbce8fa36",
-      "t": "Premiere Pro 在单帧画面中勾勒出了人物轮廓。我们没有测试跟踪功能。Kdenlive 的手册说，Object Mask 需要 Python 和单独下载的内容。"
+      "h": "dcc0ddda7443",
+      "t": "Premiere Pro 在一帧画面中勾勒出了人物轮廓。我们没有测试跟踪功能。Kdenlive 的 Object Mask 需要 Python 和单独下载的内容。"
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",

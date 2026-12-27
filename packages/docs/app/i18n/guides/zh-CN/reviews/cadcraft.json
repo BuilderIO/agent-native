@@ -21,28 +21,28 @@
       "t": "我的 AutoCAD 制图流程有多少能沿用？"
     },
     "rev:cadcraft:body": {
-      "h": "9cf2d14336bd",
-      "t": "**您仍然可以输入命令、按实际尺寸绘图，并用图层整理平面图。**最大的变化在于图纸交换方式，因为网页版需要 DXF，而不是 DWG。"
+      "h": "fabf858554f8",
+      "t": "**您仍然可以输入命令并按原尺寸绘图。** 您也可以用图层整理方案，不过这里的应用需要使用 DXF 文件，而不是 DWG 文件。"
     },
     "rev:cadcraft:result": {
       "h": "29d06b0780eb",
       "t": "CADCraft 将 DXF 2000 到 2018 列为保存选项，因此如果车间需要 R12，您还需要使用其他工具。请对方提供每张图纸的 PDF，以便检查比例和注释位置。"
     },
     "rev:cadcraft:snag": {
-      "h": "76a591b2e907",
-      "t": "**检查指向多个位置的注释。**CADCraft 的文档提醒，分别指向同一条注释的箭头可能会合并。"
+      "h": "ca84d16e43f8",
+      "t": "**检查指向多个位置的备注。** 指向同一条备注的箭头可以合并。"
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "cacd721dc002",
-      "t": "**如果您需要管理多张图纸中的图纸集，请继续使用 AutoCAD。**CADCraft 支持在单张图纸上设置比例视图，但缺少 AutoCAD 的 Sheet Set Manager 和用于收集关联文件的 eTransmit。\n\nDWG、关联表格和关联图纸的评分包含 CADCraft 桌面应用。网页版无法附加关联图纸。"
+      "h": "610cc8f57ce3",
+      "t": "**如果您要管理多个图纸中的图纸集，请继续使用 AutoCAD。** CADCraft 支持在单张图纸上显示按比例缩放的视图，但没有 AutoCAD 的 Sheet Set Manager 和 eTransmit，无法收集关联文件。\n\nDWG、关联表格和关联图纸的评分包含 CADCraft 桌面应用的数据。您在这里使用的应用无法附加关联图纸。"
     },
     "rev:cadcraft:takeaway": {
-      "h": "b602a1e806bc",
-      "t": "**如果是无需再交回 AutoCAD 的个人 2D 平面图，可以考虑 CADCraft。**如果从他人的图纸开始，请对方提供 DXF 文件。勤保存，并保留备份。\n\n**客户 DWG、3D 建模或多图纸图纸集，请继续使用 AutoCAD。**CADCraft 对 Visual LISP 的支持不完整，也无法导入 AutoCAD 的二进制打印样式。"
+      "h": "9ef531d704e2",
+      "t": "**如果您只画个人用的 2D 平面图，而且不需要再用 AutoCAD 打开，可以考虑 CADCraft。** 请对方提供可编辑的 DXF 文件；如果收件人只需要打印件，就发送 PDF。\n\nAgent-Native 安装的早期版本无法打开 DWG，也无法附加链接的图形。它没有自动保存功能，所以请经常保存并保留备份。\n\n**如果要处理客户提供的 DWG、进行 3D 建模或制作多图纸图纸集，请继续使用 AutoCAD。** CADCraft 对 Visual LISP 的支持不完整，也无法导入 AutoCAD 的二进制打印样式。"
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -53,8 +53,8 @@
       "t": "CADCraft 的免费网页版适合不需要再交回 AutoCAD 的 DXF 图纸。如果客户需要可编辑的图纸、3D 模型或关联的图纸集，请继续使用 AutoCAD。"
     },
     "rev:cadcraft:v.intro": {
-      "h": "86b99370ba87",
-      "t": "**CADCraft 是一款免费开源制图应用，可用于制作能以 DXF 或 PDF 分享的 2D 平面图。**Agent-Native 安装的早期网页版不支持 DWG、关联图纸和自动保存，因此依赖这些功能处理客户项目时，请继续使用 AutoCAD。"
+      "h": "f6cd1bcccf80",
+      "t": "CADCraft 可以让您按比例绘制平面图并免费打印。如果客户发来一份 AutoCAD 图纸，**往返传递后还能保留什么？**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
@@ -173,8 +173,8 @@
       "t": "请保留原始 DWG，并让同事在 AutoCAD 中检查一份示例 DXF、一次编辑结果和所有布局标签页，再决定是否依赖它。"
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "b2ab9ddd2c53",
-      "t": "文件往返测试使用 CADCraft 网页版 0.21.0 检查了 20 份公开图纸（18 份 DXF、2 份 DWG）；桌面版信息来自 0.22.1 文档。"
+      "h": "d4dfcd7e0820",
+      "t": "我们在您在这里使用的应用中检查了 18 个 DXF 文件和两个 DWG 文件。单独下载的版本则参考了桌面版文档。"
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -185,20 +185,20 @@
       "t": "预期情况"
     },
     "rev:cadcraft:compat.table.row[0].c[0]": {
-      "h": "0da0cf103706",
-      "t": "网页版：2 项中的第 0 项"
+      "h": "f3a167bda4eb",
+      "t": "这里无法打开这两个 DWG 文件"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
-      "h": "c9a2905d61e3",
-      "t": "CADCraft 拒绝了 DWG，并建议使用 DXF。CADCraft 表示其桌面应用可以读取 DWG，但保存时可能会丢失对象。"
+      "h": "95810682fa88",
+      "t": "**CADCraft 拒绝打开 DWG**，并建议使用 DXF。CADCraft 表示，其桌面应用可以读取 DWG，但保存时可能会丢失对象。"
     },
     "rev:cadcraft:compat.table.row[1].c[0]": {
       "h": "a64bbacd8c75",
       "t": "20 份中 0 份通过"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "0e2fe64ecc7a",
-      "t": "CADCraft 打开了全部 18 份 DXF，但两份 DWG 都无法打开。14 份图纸在两个应用中看起来都正确。即便如此，17 份副本都多了一个空图层。有一份图纸中，钻孔注释下方的两条线被截短。AutoCAD 无法打开一份已保存的副本。"
+      "h": "dc400c074566",
+      "t": "CADCraft 打开了全部 18 个 DXF 文件，但两个 DWG 文件都打不开。有 14 张图纸在两个应用中看起来都正确。即便如此，17 份副本都多出一个空图层。有一张图纸中，钻孔说明下方的两条线被截短。**AutoCAD 无法打开其中一份已保存的副本**。"
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -209,12 +209,12 @@
       "t": "CADCraft 无法保存为 R12。连接多个箭头与同一条注释的独立线段可能会合并。"
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
-      "h": "9382d6a72f8f",
-      "t": "网页版不支持"
+      "h": "d73bbbbedc87",
+      "t": "这里无法使用关联图纸"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "8c471aa1d5d4",
-      "t": "在我们的网页版测试中，尝试关联 DXF 时会在单独的标签页打开文件，且没有建立参照；CADCraft 的文档介绍了桌面版的关联功能，但关闭文件时不会记住您卸载了哪些关联文件。"
+      "h": "33352d1c6b70",
+      "t": "DXF 文件在另一个标签页中打开了，没有出现在方案里。桌面应用支持关联文件，但关闭文件后会忘记您卸载了哪些关联文件。"
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -261,16 +261,16 @@
       "t": "CADCraft 中一间小型工作室的平面图，标有尺寸，旁边显示图层列表"
     },
     "rev:cadcraft:story:floor-plan.b[2].t[0]": {
-      "h": "8b5048fc9493",
-      "t": "如果建筑师发来一份单独的图纸作为关联背景，网页版无法附加它。请对方提供一份包含背景的完整 DXF。"
+      "h": "5a1f6c14d213",
+      "t": "请建筑师提供一份包含背景的 DXF 文件。您无法在这里附加单独的背景图纸。"
     },
     "rev:cadcraft:qa[0][0]": {
       "h": "323c019a25fd",
       "t": "CADCraft 会自动保存我的工作吗？"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "49a11d66711c",
-      "t": "**网页版没有自动保存功能。**请在绘图过程中保存 DXF，并在关闭标签页前确认文件已保存在电脑上。只有桌面应用提供自动保存 DXF 的功能。"
+      "h": "e114ced4c406",
+      "t": "**关闭标签页前请先保存 DXF 文件。** 只有单独的桌面应用支持自动保存 DXF 文件。"
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -281,8 +281,8 @@
       "t": "CADCraft 可以在 Linux 上运行吗？"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "4802e42050a4",
-      "t": "**可以。**提供 Linux 桌面版。如果您改用浏览器，请对方为您收到的 DWG 提供一份 DXF。"
+      "h": "c07668b808d2",
+      "t": "**您可以下载适用于 Linux 的 CADCraft。** 如果您改用浏览器，请向对方索要您收到的 DWG 文件对应的 DXF 副本。"
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -305,8 +305,8 @@
       "t": "CADCraft 处于预 Alpha 阶段意味着什么？"
     },
     "rev:cadcraft:qa[3][1]": {
-      "h": "da8483a0d0d6",
-      "t": "**它的开发者认为它目前还不适合实际工作。**他们公开列出需要先修复的问题，其中包括安全地打开和保存 DWG。"
+      "h": "c691b1f6646a",
+      "t": "**其开发者仍建议不要将它用于客户项目。** 他们列出的未完成功能包括安全地打开和保存 DWG 文件。"
     },
     "rev:cadcraft:qa[3][2]": {
       "h": "17bbb49ca38b",
@@ -389,8 +389,8 @@
       "t": "GitHub，2026，关于缩小视图"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "8c1610b5d963",
-      "t": "网页版无法打开我们的 DWG。CADCraft 说明桌面版支持 DWG，但保存回 DWG 时对象可能会消失。"
+      "h": "89654484b4f9",
+      "t": "这里无法打开这两个 DWG 文件。桌面应用支持 DWG，但保存时可能会丢失对象。"
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

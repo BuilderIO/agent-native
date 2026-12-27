@@ -13,8 +13,8 @@
       "t": "免费的开源 Substance 3D Designer 替代品"
     },
     "rev:materialcraft:reason": {
-      "h": "730c7bc53372",
-      "t": "**制作一次表面材质，再用滑块进行调整。** Get 会安装 MaterialCraft 网页版，任何人都可以在浏览器中打开您的项目，无需账号。"
+      "h": "9380e77eb1ab",
+      "t": "**只需构建一次表面，即可通过滑块进行调整。** 与您共享项目的任何人都可以在浏览器中打开它，无需账号。"
     },
     "rev:materialcraft:headline": {
       "h": "5ff3b2d1aa32",
@@ -41,20 +41,20 @@
       "t": "**如果您需要在其他应用中调整材质，请选择 Designer。**它的 SBSAR 文件会一并保存您的滑块设置。\n\nMaterialCraft 通过大量现成组件满足基本需求。Designer 在字体方面提供了更多自由度。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "4fc183fc71ed",
-      "t": "**如果您的游戏或场景需要成品图像，请选择 MaterialCraft。**如果您已经在用 Designer，可以先试着打开并导回几份最重要项目的副本。\n\n**如果客户需要调整您出售的材质，请继续使用 Designer。**如果截止时间紧，也建议继续使用 Designer，因为简化图案或缩小尺寸并不总能解决渲染失败的问题。"
+      "h": "65e2ce228af0",
+      "t": "**如果您的游戏或场景需要成品图像，请选择 MaterialCraft。**如果您已经在使用 Designer，建议先尝试打开并另存最重要项目的副本。\n\n**如果客户需要可调整的 SBSAR 文件，请继续使用 Designer。**如果工期紧张，继续使用 Designer 也更稳妥，因为简化图案或缩小尺寸并不总能解决渲染失败的问题。"
     },
     "rev:materialcraft:feedback": {
-      "h": "20894346976c",
-      "t": "功能评分会用相同的 18 项工具对比 Designer 和 MaterialCraft。Get 会安装 MaterialCraft 的网页版。"
+      "h": "5a622464285f",
+      "t": "Designer 让您更好地掌控共享材质后的效果。请比较下面的 18 款工具，包括哪些滑块在另一款应用中仍可使用。"
     },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
       "t": "MaterialCraft 通过可用滑块调整并连接的模块来制作可重复平铺的 3D 材质，并渲染出最终图像。看看它无法交给其他应用处理的内容。"
     },
     "rev:materialcraft:v.intro": {
-      "h": "97bd96e87a78",
-      "t": "**MaterialCraft 让游戏美术师可以制作一次表面材质，再用滑块调整变化。**如果您需要成品纹理图像，它很合适；但如果团队需要可调整的 SBSAR 文件，请继续使用 Designer。"
+      "h": "d4a7882485b2",
+      "t": "游戏美术师可以在 MaterialCraft 中创建表面，并通过滑块进行调整。**交给队友后，他们还能调整最终效果吗？**"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -181,16 +181,16 @@
       "t": "12 个项目中有 7 个保留了我们的更改，4 个显示正常"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "5d209a68e744",
-      "t": "12 个项目都能在 MaterialCraft 网页版中打开。7 个副本无需修复就能在 Designer 中重新打开，并保留我们的更改。两位 AI 评审者都认为其中 4 个显示正常。丢失我们更改的 5 个项目是由相同模块构建的金属材质。"
+      "h": "1f867fed6d61",
+      "t": "12 个项目都能在 MaterialCraft 中打开，但**其中五个在返回时丢失了我们的编辑内容**。这五个都是用相同模块构建的金属材质。七个项目无需修复即可返回 Designer，两个 AI 评审者都认为其中四个看起来没问题。"
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
       "t": "无法打开"
     },
     "rev:materialcraft:compat.table.row[1].c[1]": {
-      "h": "b2d325c53565",
-      "t": "MaterialCraft 无法打开 SBSAR，也无法为 Painter 或游戏引擎的 Substance 插件生成 SBSAR。如果您手上只有已发布的 SBSAR，请索要 SBS 项目，以便编辑模块。"
+      "h": "42c47c0c8e02",
+      "t": "MaterialCraft 无法打开 SBSAR，也无法为 Painter 或游戏引擎的 Substance 插件创建 SBSAR。如果您手头只有已发布的 SBSAR，**请索要 SBS 项目**，这样您就能编辑其中的区块。"
     },
     "rev:materialcraft:story:ready-made-parts.heading": {
       "h": "27338a62a6c7",
@@ -233,8 +233,8 @@
       "t": "**分享 MaterialCraft 项目，队友无需账号即可在浏览器中调整。**要在 TextureCraft 中使用其中的滑块，他们需要安装这两款桌面应用。"
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "4745a9399f15",
-      "t": "这面石墙展示了分享项目的好处。三个滑块可让团队成员调整墙面上的石块数量、表面纹理和石块之间的间隙。"
+      "h": "d2fc98073e7d",
+      "t": "队友可以调整墙面的粗糙程度或石块间距，无需重新构建图案。其中三个滑块分别控制墙面上的石块数量、表面纹理和石块之间的间距。"
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft 使用随项目保存的字体，但没有添加字体的命令。如果找不到字体，通常会自动替换为 Liberation Mono，且不发出提示。"
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "94101ad8a3da",
-      "t": "我们在 MaterialCraft 网页版中试用了 12 个 Designer 项目。12 个项目都能在 MaterialCraft 中打开；其中 12 个已保存副本里有 7 个能在 Designer 中打开，且我们的修改已保留，无需修复；这 7 个中有 4 个经我们的两款 AI 阅读器检查后显示正常。MaterialCraft 的开发者并未保证每项修改都能撤销，因此请保留原件，并在副本上操作。"
+      "h": "d6fa6ced90fe",
+      "t": "请使用副本进行操作。12 个项目都能在 MaterialCraft 中打开，但只有七个无需修复即可在 Designer 中保留我们的编辑内容。两个 AI 评审者都认为其中四个看起来没问题。"
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Designer 的滑块可在 Substance 3D Painter 中使用。如果两款应用都已安装，MaterialCraft 的滑块可在 TextureCraft 桌面应用中使用。网页版只能显示这些滑块。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "488a4285ac7a",
-      "t": "在 Mac 上使用 MaterialCraft 命令行工具时，库中 180 个项目有 163 个能以 1024 像素正常运行，其余 17 个不行。"
+      "h": "d3f33da80b84",
+      "t": "在 1024 像素下，Mac 上的 180 个库项目中有 163 个成功渲染。围绕这些项目构建材质前，请先确认您需要的项目。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

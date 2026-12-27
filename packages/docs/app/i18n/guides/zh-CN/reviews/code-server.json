@@ -37,12 +37,12 @@
       "t": "功能：VS Code (OSS) 能取代 VS Code 吗？"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**先看看你每天都会用到哪些扩展。** 如果你在容器中工作，需要自行配置，并在容器内运行 code-server。\n\nOpen VSX 没有列出 Microsoft 的 Dev Containers 扩展。如果你只是偶尔想通过浏览器编辑，Microsoft 也提供网页版。"
+      "h": "c7bf21169606",
+      "t": "**先从您每天使用的扩展开始。**如果您在容器中工作，需要自行设置容器，并在其中运行 code-server。\n\nOpen VSX 中没有 Microsoft 的 Dev Containers 扩展。如果您只是偶尔想通过浏览器编辑，Microsoft 的免费网页版编辑器可以满足需求。Open VSX 缺少一些常用的 Microsoft 扩展，包括 Pylance 和 Live Share，请先检查您需要的扩展。"
     },
     "rev:code-server:takeaway": {
-      "h": "6637d5c39cb8",
-      "t": "**如果你想在 Agent-Native 中自定义编辑器，可以试试 VS Code (OSS)。** 先在 Open VSX 中检查你最常用的五个扩展。**如果你依赖 Pylance 或 Microsoft 的 C#、C++ 工具，就继续使用 VS Code。** 如果想在笔记本电脑和平板电脑上使用同一个项目，可以自行托管 code-server。"
+      "h": "58f7551f94c4",
+      "t": "**如果您想在 Agent-Native 中自定义编辑器，可以试试 VS Code (OSS)。**请先在 Open VSX 中检查您最常用的五个扩展。\n\n**如果您依赖 Pylance 或 Microsoft 的 C#、C++ 工具，请继续使用 VS Code。**要在笔记本电脑和平板电脑上使用同一个项目，您可以自行托管 code-server。"
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -53,12 +53,12 @@
       "t": "VS Code (OSS) 可以在 Agent-Native 中打开你现有的项目，但它的扩展目录缺少一些 Microsoft 最受欢迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**你的代码很容易迁移，但工具可能更难替换。** 两款编辑器都能打开相同的文件夹和 Git 仓库。\n\nVS Code (OSS) 支持通过模组更改布局，但它从 Open VSX 获取扩展，而不是从 Microsoft 的 Marketplace 获取。"
+      "h": "f600cf9e2f69",
+      "t": "VS Code (OSS) 是 VS Code 背后的开源编辑器，拥有相同的编辑器、你的项目和 Git 仓库。**你的扩展和设置在这里也能用得顺手吗？**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "826225407806",
-      "t": "**Coder 说明了如何从 VS Code 复制设置和快捷键。** 我们尚未检查迁移后哪些还能使用。"
+      "h": "3a845283157c",
+      "t": "**Coder 表示，您可以从 VS Code 复制设置和快捷键。**我们尚未确认迁移后哪些设置和快捷键仍然可用。"
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -129,8 +129,8 @@
       "t": "你带来的内容"
     },
     "rev:code-server:compat.table.takeaway": {
-      "h": "1e496e70300c",
-      "t": "你的项目文件可以照常使用，但部分扩展可能缺失。"
+      "h": "f90bca52599c",
+      "t": "**您的项目文件可以照常使用，**但可能会缺少一些扩展。"
     },
     "rev:code-server:compat.table.caption": {
       "h": "97d6ebf2e1ad",
@@ -157,16 +157,16 @@
       "t": "有说明，未经测试"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "bc1a2dec2710",
-      "t": "Coder 的指南说明了如何从 VS Code 复制它们；自行托管时，浏览器标签页可能会拦截部分快捷键。"
+      "h": "97f79bbef548",
+      "t": "**Coder 表示，您可以从 VS Code 复制设置和快捷键。**自托管的浏览器标签页可能会拦截某些快捷键。"
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
       "t": "列出 50 个中的 36 个"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "6bdb171cbc36",
-      "t": "在我们检查的 VS Code 安装量最高的 50 个扩展中，Open VSX 列出了 36 个（包括 GitLens、Prettier 和 ESLint）；Pylance、Live Share、Remote SSH、Dev Containers 以及 Microsoft 的 C#/C++ 工具都不在其中。"
+      "h": "569826c28793",
+      "t": "我们检查的 VS Code 安装量最高的 50 个扩展中，Open VSX 列出了 36 个（包括 GitLens、Prettier 和 ESLint）。**其中缺少 Pylance、Live Share、Remote SSH、Dev Containers，以及 Microsoft 的 C#/C++ 工具。**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -189,8 +189,12 @@
       "t": "扩展出现在列表中，并不代表它一定能在这款编辑器中正常工作，所以迁移前先试试你每天都会用到的扩展。"
     },
     "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "923093b7b233",
-      "t": "你可以在 Agents 面板中把工作交给其他智能体，也可以连接 MCP 服务器来访问数据库和工单跟踪工具。VS Code (OSS) 会自行读取 MCP 服务器设置，智能体则通过扩展访问这些服务器。"
+      "h": "4a5b6060e845",
+      "t": "**您可以通过扩展使用智能体和 MCP 服务器。**您可以在 Agents 面板中让不同智能体接手工作，还可以连接用于数据库和工单跟踪器的 MCP 服务器。"
+    },
+    "rev:code-server:story:extensions.b[5].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) 会直接读取 MCP 服务器设置，智能体则通过扩展连接这些服务器。"
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +229,8 @@
       "t": "你能保留 VS Code 快捷键吗？"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "d23dd762393b",
-      "t": "Coder 说明了如何复制你的快捷键，但我们尚未检查哪些还能使用。**如果你自行托管编辑器，浏览器会接管部分快捷键**，例如关闭标签页的快捷键。"
+      "h": "01b053bf834e",
+      "t": "**Coder 表示，您可以复制 VS Code 的快捷键，但请检查哪些快捷键仍然可用。**如果您自行托管编辑器，浏览器仍会接管某些快捷键，例如关闭标签页的快捷键。"
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -277,12 +281,12 @@
       "t": "**如果你已经习惯维护服务器，它会很适合你。**无论你使用哪块屏幕，代码和终端都留在那台电脑上。开发者建议通过 SSH 连接；如果要用 iPad，也可以通过加密的网址访问。"
     },
     "rev:code-server:story:own-server.b[1].t[0]": {
-      "h": "37c22c55f198",
-      "t": "临时改几行代码，用 Microsoft 的网页版 VS Code 就能省去这些设置。要在网页上使用终端和调试器，则需要通过隧道连接到运行 VS Code 的电脑。"
+      "h": "7af59053f641",
+      "t": "如果只是快速编辑，Microsoft 的免费网页版编辑器可以省去这些设置。若要在其中使用终端和调试器，您需要连接到运行 VS Code 的电脑。"
     },
     "rev:code-server:story:own-server.b[2].t[0]": {
-      "h": "f84ef31837c3",
-      "t": "设置时，你需要在自己管理的电脑上安装 code-server，然后在浏览器中打开它。很多人会把它放在家用服务器或租用的服务器上，也有人在容器中运行。"
+      "h": "3e19d79dfda9",
+      "t": "要自行运行，请在您管理的电脑上安装 code-server，然后通过浏览器打开。很多人会将它运行在家用服务器或租用的服务器上，也有人会在容器中运行。"
     },
     "rev:code-server:story:own-server.b[3].t[0]": {
       "h": "1e40bb4c223d",
@@ -337,8 +341,8 @@
       "t": "可以在 iPad 上使用 VS Code (OSS) 编程吗？"
     },
     "rev:code-server:story:tablet.b[0].t[0]": {
-      "h": "f546cb222b1e",
-      "t": "可以，但长时间使用时最好备着笔记本电脑。**切换到其他应用后，Safari 可能会暂停编辑器**，有一位用户用了几个月后还是放弃了。"
+      "h": "aae89711af42",
+      "t": "**您可以用 iPad 编写代码，但长时间使用时最好准备一台笔记本电脑。**切换到其他应用后，Safari 可能会暂停编辑器；有一位用户尝试了几个月后放弃了。"
     },
     "rev:code-server:story:tablet.b[1].t[0]": {
       "h": "0a288bf4a235",

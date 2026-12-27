@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:mail:tradeoff": {
-      "h": "b6b741fb02ad",
-      "t": "**Gmail 提供过滤器、阅读窗格、自己的手机应用，以及 Chrome 中的离线邮件功能。**其中一些功能需要手动开启；在部分语言中，Gmail 还会免费总结较长的邮件对话。\n\nAgent-Native Mail 标为问号的功能，表示我们尚未确认是否提供。Gmail 的功能说明来自 Google 帮助页面。"
+      "h": "a0c25773b01f",
+      "t": "**Gmail 有过滤器、阅读窗格、自己的手机应用，还能在 Chrome 中离线收邮件。**其中有些功能需要手动开启；Gmail 还会在部分语言中免费总结较长的邮件对话。\n\nAgent-Native Mail 旁边的问号表示我们尚未确认该功能。关于 Gmail 的说明来自 Google 帮助页面。我们尚未确认 Agent-Native Mail 是否有手机应用、是否支持离线收邮件，或能否在一个列表中显示多个账号。"
     },
     "rev:mail:takeaway": {
       "h": "9164607ee1f8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail 为你现有的 Gmail 账号提供更清爽的收件箱，你还可以用键盘浏览邮件对话。看看它与 Gmail 相比能做什么、不能做什么。"
     },
     "rev:mail:v.intro": {
-      "h": "d4a91b5999cb",
-      "t": "**如果你想要更简洁地查看一个 Gmail 账号，可以试试 Agent-Native Mail。** 你可以继续使用原来的邮箱地址，但连接另一款应用意味着要授予它访问邮件的权限。\n\nAgent-Native Mail 是我们开发的。\n\n这篇评测介绍的是较新的网页版应用，与较早的开源版本不同。"
+      "h": "f499dac5a148",
+      "t": "Agent-Native Mail 是一款早期版本的收件箱，可使用您已有的 Gmail 账号。由我们开发。**更简洁的列表能处理您的邮件吗？还是您仍需要同时使用 Gmail？**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",
@@ -141,8 +141,8 @@
       "t": "应用列表有说明，尚未测试"
     },
     "rev:mail:compat.table.row[0].c[1]": {
-      "h": "e24b46481189",
-      "t": "我们的应用列表说明，你可以使用现有的 Gmail 账号。你也可以继续同时使用 Gmail。"
+      "h": "b48e6cc7cf40",
+      "t": "我们的介绍页说明，您可以使用已有的 Gmail 账号。**您可以继续同时使用 Gmail**。"
     },
     "rev:mail:compat.table.row[1].c[0]": {
       "h": "045a99a97d29",
@@ -157,8 +157,8 @@
       "t": "尚未确认"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e7c56b317946",
-      "t": "我们尚未确认它能否同时显示多个账号。"
+      "h": "0f52c647813f",
+      "t": "**我们尚未确认它能否同时显示多个账号**。"
     },
     "rev:mail:story:less-noise.heading": {
       "h": "63aa672585a3",

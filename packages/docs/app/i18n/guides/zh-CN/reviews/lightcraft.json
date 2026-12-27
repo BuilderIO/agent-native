@@ -5,20 +5,20 @@
       "t": "LightCraft 评测：2027 年它能取代 Lightroom 吗？"
     },
     "rev:lightcraft:edition": {
-      "h": "7d2cefcb230d",
-      "t": "2026 年 12 月 · 我们试用了网页版 0.22.0 和 0.23.0，以及 Mac 应用。"
+      "h": "28a5b0b0c715",
+      "t": "2026年12月评测 · Alpha"
     },
     "rev:lightcraft:intro": {
-      "h": "86a19c881b0f",
-      "t": "LightCraft 是一款免费的照片编辑器，适合在一台电脑上整理和处理拍摄的照片。把工作移过去之前，先检查 RAW 色彩并导出几张照片。"
+      "h": "20267da31f2b",
+      "t": "LightCraft 是一款免费的编辑器，可在一台电脑上整理和处理一组照片。从 Lightroom 切换过来，**色彩一致性和全尺寸导出**都要经受考验。"
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
       "t": "Lightroom 的免费开源替代品"
     },
     "rev:lightcraft:reason": {
-      "h": "39a649d61bea",
-      "t": "LightCraft 的用法与 Lightroom 很相似，会将照片保存在你自己的电脑上，而且完全免费。开发者表示，它会为许多相机估算 RAW 颜色，因此照片可能与 Lightroom 中的效果不同。"
+      "h": "c6c20c43c0d7",
+      "t": "LightCraft 的使用方式与 Lightroom 很相似，照片保存在您自己的电脑上，而且完全免费。LightCraft 会估算许多相机拍摄的 RAW 照片色彩，因此照片效果可能与 Lightroom 不同。"
     },
     "rev:lightcraft:headline": {
       "h": "254fb6981b14",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:lightcraft:tradeoff": {
-      "h": "4872391e64d6",
-      "t": "**如果您需要在手机上编辑、云端同步或共享网页相册，请选择 Lightroom。** 我们的功能评分针对 LightCraft 桌面应用，因为我们只检查了网页应用的部分功能。"
+      "h": "2df9cd9e78b9",
+      "t": "**如果您需要在手机上编辑照片、同步云端或创建共享网页相册，请选择 Lightroom。**LightCraft 会将一次拍摄的照片保存在一台电脑上，因此您需要自行寻找分享方式。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "5061f8331e5e",
-      "t": "**如果您在一台电脑上编辑，可以先用一份已完成拍摄作品的副本试试 LightCraft。** 如果您会在手机上编辑、分享网页相册，或需要多年来完成的编辑效果保持一致，请继续使用 Lightroom。"
+      "h": "3c2fb23467d2",
+      "t": "**如果您在一台电脑上编辑照片，可以先用已完成的一组照片的副本试试独立应用。**将色彩与 Lightroom 进行比较，并以全尺寸导出，然后再迁移您的照片库。\n\n由于此处提供的版本在导出大型 RAW 文件时会崩溃，我们已暂停提供 Get。如果您会在手机上编辑、分享网络相册，或需要多年来完成的编辑效果保持一致，请继续使用 Lightroom。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,28 +57,28 @@
       "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。我们测试的网页版在导出大型 RAW 文件时崩溃了，因此目前已暂停 Get。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "3fadd6d8dac1",
-      "t": "LightCraft 是一款免费的照片编辑器，适合想在一台电脑上整理拍摄作品并调整色彩的人。**我们暂停了“获取”，因为网页版本在导出大型 RAW 文件时会崩溃**，不过我们的编辑内容得以保留。"
+      "h": "20267da31f2b",
+      "t": "LightCraft 是一款免费的编辑器，可在一台电脑上整理和处理一组照片。从 Lightroom 切换过来，**色彩一致性和全尺寸导出**都要经受考验。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
       "t": "**比较对焦效果时，无需丢失当前位置。** 在 Mac 上，放大一张照片时另一张也会同步放大，您还可以在同一视图中给选中的照片评分。"
     },
     "rev:lightcraft:v.good[1]": {
-      "h": "bc25613c8b0b",
-      "t": "**据开发者介绍，桌面应用可以读取 Lightroom 预设。** 使用后请检查色彩，尤其是预设需要单独配置文件时。"
+      "h": "6d7e1f375b9a",
+      "t": "**桌面应用支持 Lightroom 预设。**使用后请检查色彩，尤其是预设需要单独配置文件时。"
     },
     "rev:lightcraft:v.good[2]": {
-      "h": "0a46269af543",
-      "t": "**原始文件会保留在原处。**LightCraft 的开发者表示，桌面应用会在你的电脑上单独保存编辑内容。"
+      "h": "0eef2fcc1151",
+      "t": "**原始照片会保留在原处。**桌面应用会在您的电脑上单独保存编辑内容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "4bcc9c2dc7b6",
-      "t": "**移动整个拍摄作品前，请先试着导出。** 较小批次可以正常处理，但单张高分辨率 RAW 照片就可能让网页应用毫无预警地关闭。"
+      "h": "f4f75632b461",
+      "t": "由于**导出大型 RAW 文件时应用会崩溃**，且没有任何提示，我们已暂停提供 Get。我们的编辑内容没有丢失，小批量导出也能正常进行。"
     },
     "rev:lightcraft:v.bad[1]": {
-      "h": "56a802829521",
-      "t": "**请将 RAW 色彩与 Lightroom 对比。** LightCraft 的开发者表示，它会根据内嵌 JPEG 估算许多相机的色彩，因此即使滑块设置相同，画面也可能不同。"
+      "h": "33a204a98ac2",
+      "t": "**请将 RAW 照片的色彩与 Lightroom 对照检查。**LightCraft 会根据嵌入的 JPEG 估算许多相机拍摄的照片色彩，因此即使滑块设置相同，成片也可能不同。"
     },
     "rev:lightcraft:v.bad[2]": {
       "h": "2702f6a212dd",
@@ -129,22 +129,26 @@
       "t": "**Lightroom Classic 在交付环节节省的时间最多。** 将拍摄作品导出为全尺寸 JPEG，在 Lightroom Classic 中约需八秒，在 darktable 中约需两倍时间，在 RawTherapee 中则超过一分钟。\n\n即使使用了修复导出崩溃问题的补丁，LightCraft 仍耗时约六分半钟。开发者提供的版本没有这个补丁。\n\n整理照片时，darktable 和 RawTherapee 几乎立即显示照片，不过 RawTherapee 只是打开了文件夹。LightCraft 比 Lightroom Classic 更早显示完整的第一组缩略图，而 darktable 批量提亮照片的速度最快。"
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "0e307fce8693",
-      "t": "对于 LightCraft 0.23.0，开发者已验证 Adobe 列出的 1,446 款相机型号中的 557 款对应的文件。"
+      "h": "7efc2aa46403",
+      "t": "我们使用了网页版和 Mac 应用，版本分别为 0.22.0 和 0.23.0。功能评分针对桌面应用，因为我们只检查了网页版的部分功能。桌面版目录和预设支持情况来自文档说明。预设配置文件限制适用于 0.23.0。"
     },
     "rev:lightcraft:method[1][0]": {
-      "h": "dfd8cc4ec574",
-      "t": "我们在 0.23.0 网页版本中检查了目录导入和 RAW 导出。针对另一批 20 张大尺寸照片，我们尝试了五次：一次在 M4 Mac mini（macOS 27.2）上通过可见窗口运行，四次在后台运行。"
+      "h": "0e307fce8693",
+      "t": "对于 LightCraft 0.23.0，开发者确认其支持 Adobe 列表中 1,446 款相机型号里的 557 款。"
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "ee21f6f4bf0b",
-      "t": "在 Mac 版 LightCraft 0.23.0 中，我们的 Canon RAW 照片可以打开。我们在 Lightroom 10.1 和 Mac 版 LightCraft 0.23.0 中对比照片并调暗天空。我们分别在两个应用中放置渐变，因此两张图片覆盖的区域略有不同。我们在 Lightroom 和 Mac 版 LightCraft 0.22.0 中检查了评分和标记。我们在 LightCraft 网页版本中试用了 Sky 和 Subject。在那里，我们在一张湖泊照片的天空上绘制渐变，并将 Exposure 设为 +2.34。在一张北极光 JPEG 上，我们将 Noise Reduction 设为 58。"
+      "h": "dfd8cc4ec574",
+      "t": "我们在 0.23.0 网页版中检查了目录导入和 RAW 导出。另取 20 张大尺寸照片进行五次测试：一次在搭载 macOS 27.2 的 M4 Mac mini 上以可见窗口运行，四次在后台运行。"
     },
     "rev:lightcraft:method[3][0]": {
-      "h": "5c54986fb86f",
-      "t": "为了检查星级评分，我们从 Mac 版 LightCraft 0.22.0 导出了一张 JPEG，并将 Metadata 设为 All。五颗星保存在其 EXIF 和 XMP 中。我们在两者中都没能找到 Pick 标记，而且尚未在 Lightroom 中打开该 JPEG。 "
+      "h": "ee21f6f4bf0b",
+      "t": "在 Mac 版 LightCraft 0.23.0 中，我们的 Canon RAW 照片可以打开。我们分别在 Lightroom 10.1 和 Mac 版 LightCraft 0.23.0 中对比照片并调暗天空。我们在两个应用中分别添加了渐变，因此两张图覆盖的区域略有不同。我们在 Lightroom 和 Mac 版 LightCraft 0.22.0 中检查了评分和标记。我们还试用了 LightCraft 网页版中的 Sky 和 Subject 功能。在网页版中，我们在湖景照片的天空上绘制渐变，并将 Exposure 设为 +2.34。在一张北极光 JPEG 照片上，我们将 Noise Reduction 设为 58。"
     },
-    "rev:lightcraft:method[3][1]": {
+    "rev:lightcraft:method[4][0]": {
+      "h": "5c54986fb86f",
+      "t": "对于星级评分，我们从 Mac 版 LightCraft 0.22.0 导出了一张 JPEG，并将 Metadata 设为 All。五颗星记录在其 EXIF 和 XMP 中。我们在这两种格式中都找不到 Pick 标记，也没有在 Lightroom 中打开这张 JPEG。 "
+    },
+    "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
       "t": "我们如何检查 JPEG"
     },
@@ -157,20 +161,20 @@
       "t": "你的 RAW 照片在 LightCraft 中看起来会合适吗？"
     },
     "rev:lightcraft:compat.body": {
-      "h": "10611d43a43d",
-      "t": "**如果客户期望成片风格一致，请预留时间重新调整色彩。** 对我们的 Canon RAW 照片使用相同的滑块设置，在 LightCraft 和 Lightroom 中呈现出的效果并不相同。\n\n切换前请确认 LightCraft 是否支持您的相机。开发者表示，部分 Nikon、Olympus 和 OM System 文件只能作为预览打开，因此无法编辑完整的 RAW 文件。"
+      "h": "e795fe003d29",
+      "t": "**如果客户希望照片风格统一，请预留时间重新调整色彩。**相同的滑块设置让我们的 Canon RAW 照片在 LightCraft 和 Lightroom 中呈现出不同效果。\n\n切换前请确认 LightCraft 是否支持您的相机。部分 Nikon、Olympus 和 OM System 文件只能以预览形式打开，因此无法编辑完整 RAW 文件。"
     },
     "rev:lightcraft:compat.evidence": {
-      "h": "6a7992a3fd0a",
-      "t": "LightCraft 开发者对 RAW 文件的说明"
+      "h": "cf68d6ec810e",
+      "t": "支持的相机和 RAW 限制"
     },
     "rev:lightcraft:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "你提供的内容"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "f4150ccb4af8",
-      "t": "先逐张试着导出你自己的 RAW 照片。在确认颜色满意之前，请保留 Lightroom 中的编辑内容。"
+      "h": "2ca909ef4f4d",
+      "t": "开始批量处理前，请先尝试以完整尺寸导出一张 RAW 照片。以下导出结果适用于此处提供的版本。"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -185,24 +189,24 @@
       "t": "最大支持 42 MP 全尺寸导出"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "f9dffab40b68",
-      "t": "在 LightCraft 网页版 0.23.0 中，5 张不超过 42 megapixels 的照片都能单独按全尺寸导出。4 张 45 到 60 megapixels 的照片则全部导致应用崩溃，且没有提示。它们分别来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV。"
+      "h": "b0544db24c77",
+      "t": "五张不超过 42 megapixels 的照片均可单独以完整尺寸导出。**四张 45 到 60 megapixels 的照片都导致**应用崩溃，且没有任何提示。它们分别来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
       "t": "包含 42 MP 照片的批次中，8 批有 6 批崩溃"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "7a019d6c25a4",
-      "t": "单张照片不超过 30 megapixels 时，12 张和 20 张的批次都能正常处理。一批 14 张较小的照片连续两次成功处理，但另一批 20 张大尺寸 RAW 照片尝试五次都没有生成文件。"
+      "h": "68d5b80aa111",
+      "t": "不超过 30 megapixels 的照片，批量导出 12 张和 20 张都能成功。一批 14 张较小的照片连续两次成功导出，但另一批 20 张大型 RAW 照片**尝试五次都没有生成任何文件**。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "60288ffb87d5",
-      "t": "据开发者介绍，桌面应用支持读取"
+      "h": "a66e6bcca978",
+      "t": "桌面版支持情况有文档说明，尚未测试"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "fd86e20b11d8",
-      "t": "开发者列出的桌面应用支持格式包括这两种。在网页版中，Import Profiles & Presets 一直无法打开文件选择器。导入后请检查颜色，尤其是预设需要单独配置文件时。"
+      "h": "aad423be4c75",
+      "t": "桌面应用支持这两种格式，但我们无法在此处的版本中选择预设文件。如果您的预设需要单独配置文件，请检查色彩效果。"
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "aa134ac7778a",
@@ -213,8 +217,8 @@
       "t": "**可以，尤其适合比较对焦效果。** 在 Mac 版 LightCraft 中，两张照片会像在 Lightroom 中一样同步缩放，更容易发现失焦的照片。"
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
-      "h": "0ba405847f8b",
-      "t": "LightCraft 的开发者表示，它可以将相似照片归组并识别模糊，但无法检测闭着的眼睛。拍摄集体照时，请检查每个人的脸。"
+      "h": "ec4a631b1f4a",
+      "t": "LightCraft 可以将相似照片归组并识别模糊照片，但无法检测闭上的眼睛。拍摄多人合照时，请检查每个人的脸。"
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
       "h": "c6c603655a59",
@@ -313,8 +317,8 @@
       "t": "开发者可以自动化导出照片吗？"
     },
     "rev:lightcraft:qa[0][1]": {
-      "h": "00f18fa59cc1",
-      "t": "LightCraft 独立的命令行应用可以运行 MCP 服务器，让 AI 助手无需打开窗口就能处理和导出照片。我们检查了代码，但没有运行服务器。"
+      "h": "af62d87945e1",
+      "t": "**AI 助手可以通过 LightCraft 独立命令行应用中的 MCP 服务器处理并导出照片。**我们检查了代码，但没有运行服务器。"
     },
     "rev:lightcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -325,8 +329,8 @@
       "t": "LightCraft 真的免费吗？"
     },
     "rev:lightcraft:qa[1][1]": {
-      "h": "96ad92a67998",
-      "t": "是的，LightCraft 是开源软件，无需订阅。开发者还提供可选方案，用于生成 AI 图片和视频。"
+      "h": "fc8d173b9dd9",
+      "t": "LightCraft 是开源软件，**无需订阅**。开发者提供可选套餐，用于制作 AI 图片和视频。"
     },
     "rev:lightcraft:qa[1][2]": {
       "h": "88cc977aa506",
@@ -337,8 +341,8 @@
       "t": "我可以将 Lightroom Classic 图库迁移到 LightCraft 吗？"
     },
     "rev:lightcraft:qa[2][1]": {
-      "h": "8ff7f2f091c9",
-      "t": "LightCraft 的桌面指南称，它会读取您的目录而不做更改，并导入评分、标记、关键词、收藏集和受支持的编辑。**编辑效果可能会有所不同**，而智能收藏集会变成普通相册。\n\n网页应用没有导入目录的命令。"
+      "h": "afc840f3ec3b",
+      "t": "**编辑效果可能有所不同**，智能收藏集会变成普通相册。桌面应用会读取您的目录而不对其进行更改，并导入评分、标记、关键词、收藏集和受支持的编辑内容。\n\n网页版没有导入目录的命令。"
     },
     "rev:lightcraft:qa[2][2]": {
       "h": "3b2e358c1e54",
@@ -349,8 +353,8 @@
       "t": "我的 Lightroom 预设能在 LightCraft 中使用吗？"
     },
     "rev:lightcraft:qa[3][1]": {
-      "h": "e910c2e5209a",
-      "t": "开发者表示，桌面应用可以读取 Lightroom 预设，并用自己的 Adobe Color 版本替代。**如果预设需要单独配置文件，在 0.23.0 中可能不会产生可见效果。**\n\n在网页应用中，Import Profiles & Presets 没有打开文件选择器。"
+      "h": "1fd20665fe0b",
+      "t": "**需要单独配置文件的预设可能不会产生明显效果。**桌面应用会读取 Lightroom 预设，并用自己的 Adobe Color 版本替代。\n\n在网页版中，点击 Import Profiles & Presets 后没有打开文件选择器。"
     },
     "rev:lightcraft:qa[3][2]": {
       "h": "381faac36c0f",
@@ -361,20 +365,20 @@
       "t": "LightCraft 能替代 Pixelmator Pro 吗？"
     },
     "rev:lightcraft:qa[4][1]": {
-      "h": "f6fd42b313fb",
-      "t": "仅适用于整理和处理照片。**制作海报、拼贴或抠图时，请继续使用 Pixelmator Pro**，因为 LightCraft 没有图层和可编辑文本，而且其文档称它会将 Photoshop 文件作为平面图片打开。"
+      "h": "a50e6099e421",
+      "t": "仅适用于照片整理和处理。**如果您要制作海报、拼贴或抠图，请继续使用 Pixelmator Pro**，因为 LightCraft 不支持图层和可编辑文本，而且会将 Photoshop 文件作为平面图片打开。"
     },
     "rev:lightcraft:qa[4][2]": {
       "h": "ef16e4557728",
       "t": "LightCraft 与 Pixelmator Pro 并列显示"
     },
     "rev:lightcraft:qa[5][0]": {
-      "h": "9ef90f8245d1",
-      "t": "LightCraft 网页版本与 Mac 应用有何不同？"
+      "h": "0c15338f88e1",
+      "t": "什么时候需要使用 Mac 版 LightCraft？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "356610f9edf0",
-      "t": "如果您需要导入 Lightroom 目录，请从 LightCraft 的开发者处下载 Mac 应用。网页应用无法导入目录或选择预设文件，而且导出大型 RAW 文件时反复崩溃。\n\n我们的石南荒地照片展示的是 Mac 应用。"
+      "h": "d34545dd4ed6",
+      "t": "**请使用 Mac 应用导入 Lightroom 目录。**网页版无法导入目录或选择预设文件，而且导出大尺寸 RAW 照片时多次崩溃。\n\n我们的石南荒地照片展示了 Mac 应用。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -437,16 +441,16 @@
       "t": "Hacker News，2026"
     },
     "rev:lightcraft:rep:fb[1].q[2].text": {
-      "h": "86bfc202cfee",
-      "t": "我原本觉得 LightCraft 很不错，直到试了蒙版。效果真的很差。"
+      "h": "ffdb036ffaa3",
+      "t": "蒙版功能还有待改进：自动生成的背景蒙版远不如 Lightroom 成熟，而且部分选项需要连接 AI 服务，我没有这样做。"
     },
     "rev:lightcraft:rep:fb[1].q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "66ed94fbf1cf",
+      "t": "Cameraderie，2026"
     },
     "orig:lightroom:plans": {
-      "h": "451ef1dad60b",
-      "t": "Adobe 美国年度套餐价格为**每月 $11.99**，包含 Lightroom、Lightroom Classic 和 1 TB 云存储。手机应用可免费下载，升级功能需要付费。价格核实于 2026 年 12 月。"
+      "h": "d91560664240",
+      "t": "Adobe 的美国年度套餐每月 **$11.99**，包含 Lightroom、Lightroom Classic 和 1 TB 云存储空间。\n\n手机应用可免费下载，也提供付费升级。价格核实于 2026年12月。"
     },
     "orig:lightroom:guideLink": {
       "h": "ee8612879576",

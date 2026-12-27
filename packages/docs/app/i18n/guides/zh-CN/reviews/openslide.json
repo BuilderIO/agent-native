@@ -5,16 +5,16 @@
       "t": "Open Slide 评测：2027 年它能取代 PowerPoint 吗？"
     },
     "rev:openslide:edition": {
-      "h": "0f362384e0c5",
-      "t": "2026 年 12 月 · Open Slide 2.6.0"
+      "h": "72f2560678de",
+      "t": "2026年12月评测"
     },
     "rev:openslide:choice": {
       "h": "7d3b35f3ae43",
       "t": "免费幻灯片制作工具：在 Agent-Native 中手动编辑，在终端中用 AI 起草"
     },
     "rev:openslide:reason": {
-      "h": "20982bd3dd60",
-      "t": "专为新的宽屏演示文稿打造：Agent-Native 版可在本地手动编辑，终端版可搭配 Claude Code 或 Codex 使用。"
+      "h": "cd1273e8ffd4",
+      "t": "**从零开始制作宽屏演示文稿。**您可以在 Agent-Native 中手动编辑，也可以在终端里使用 Claude Code 或 Codex 起草幻灯片。"
     },
     "rev:openslide:headline": {
       "h": "3296141e3976",
@@ -37,12 +37,12 @@
       "t": "它能替代 PowerPoint 吗？"
     },
     "rev:openslide:tradeoff": {
-      "h": "75755c8a356c",
-      "t": "**开始前先想好需要怎样的交接方式。**开发者可以借助编程智能体处理 Open Slide 的源文件；如果您希望修改现有的 PowerPoint 演示文稿，则需要 PowerPoint 或其他能打开该文件的应用。\n\nOpen Slide 的指南介绍了转场效果和演讲者视图。终端版中的评论是给智能体的指令，因此用法不同于 PowerPoint 的审阅批注。"
+      "h": "865c07c10760",
+      "t": "**先准备好团队需要编辑的文件。**开发者可以用编程智能体修改 Open Slide 的源文件。如果同事要打开现有的 PowerPoint 演示文稿，则需要一款能够打开它的应用。\n\nOpen Slide 提供转场效果和演讲者视图。在终端版中，评论可以用来向智能体下达指令，而不是与同事展开讨论。"
     },
     "rev:openslide:takeaway": {
-      "h": "8212355fc38a",
-      "t": "**选择 Agent-Native 版本**，从示例演示文稿开始并亲自修改。**选择终端版**，让 Claude Code 或 Codex 撰写初稿。\n\n如果您的大部分工作都从 PPTX 文件开始，请继续使用 PowerPoint。"
+      "h": "c9a4f93dcbf5",
+      "t": "**选择 Agent-Native 版本**，从示例演示文稿开始并自行修改。**选择终端版本**，让 Claude Code 或 Codex 撰写初稿。\n\n如果您的大部分工作都是从 PPTX 文件开始，请继续使用 PowerPoint。Open Slide 可以导出可编辑文本，但用户反馈称动画会丢失，表格也很难编辑。"
     },
     "rev:openslide:feedback": {
       "h": "16c5757702c5",
@@ -53,16 +53,16 @@
       "t": "Open Slide 可以手动在 Agent-Native 中制作新的宽屏演示文稿，也可以在终端中通过 Claude Code 和 Codex 制作，无需导入现有 PowerPoint (.pptx) 文件。"
     },
     "rev:openslide:v.intro": {
-      "h": "e508c0917208",
-      "t": "**Open Slide 是一款免费的演示文稿编辑器，适合制作新的宽屏演讲稿。**您可以手动设计幻灯片，也可以让编程智能体起草；但要编辑现有的 PowerPoint 演示文稿，您还需要其他编辑器。"
+      "h": "c193c221e6c6",
+      "t": "Open Slide 是一款免费的演示文稿编辑器，您可以手动制作演讲稿，也可以借助编码代理来制作。**您把幻灯片发给同事后，他们能在 PowerPoint 中编辑多少内容**？"
     },
     "rev:openslide:v.good[0]": {
-      "h": "6a84707135b5",
-      "t": "**您可以使用已有的编程智能体批量修改内容。**Open Slide 的文档说明，您可以在终端版中固定备注，让 Claude Code 或 Codex 一起逐条处理。"
+      "h": "776978049b7c",
+      "t": "**一次给智能体多项修改要求。**在终端版中，可以在演示文稿的各个部分旁添加备注，让 Claude Code 或 Codex 按要求修改。"
     },
     "rev:openslide:v.good[1]": {
-      "h": "afc163fe6ea0",
-      "t": "**您可以在 Agent-Native 版中手动编辑。**其代码包含用于添加文本框、形状和新幻灯片的工具。"
+      "h": "d259c3aa8339",
+      "t": "**您也可以在 Agent-Native 中手动制作幻灯片。**自行添加幻灯片、文本框和形状。"
     },
     "rev:openslide:v.good[2]": {
       "h": "95191bf3b1fe",
@@ -77,12 +77,12 @@
       "t": "**在终端版中，智能体可以添加新幻灯片、文本框和形状。**您也可以手动复制和编辑现有幻灯片。"
     },
     "rev:openslide:v.bad[2]": {
-      "h": "1a22d395aa15",
-      "t": "**导出为 PowerPoint 时还有一些问题。**发行说明列出了可编辑的 PPTX 导出功能，但有两位用户反映动画丢失，另一位用户反映表格很难编辑。"
+      "h": "92bd76c12abe",
+      "t": "**在 PowerPoint 中检查动画和表格。**两位用户反馈导出时动画丢失，另一位用户觉得表格难以编辑。"
     },
     "rev:openslide:v.bad[3]": {
-      "h": "f3f81324cd36",
-      "t": "**智能体版需要保持终端开启。**安装和运行终端版需要 Node.js，并且要保持终端会话运行；Agent-Native 版可在本地编辑，没有智能体面板。"
+      "h": "749208a8f112",
+      "t": "**使用智能体时，需要保持终端开启。**这种设置需要 Node.js。Agent-Native 支持在本地编辑，无需打开智能体面板。"
     },
     "rev:openslide:method[0][0]": {
       "h": "1f178504ca86",
@@ -109,8 +109,8 @@
       "t": "我可以重复使用 PowerPoint 演示文稿吗？"
     },
     "rev:openslide:compat.body": {
-      "h": "080427497098",
-      "t": "如果想在没有 PowerPoint 的情况下分享完成的演示文稿，Open Slide 的导出指南介绍了如何从 Chrome **制作一个简易网页或保存为 PDF**（Safari 无法生成该 PDF）。"
+      "h": "530038ffb7b9",
+      "t": "**如果观众不需要编辑，可以将完成的演示文稿分享为网页或 PDF。**请使用 Chrome 生成 PDF，因为 Safari 无法生成。"
     },
     "rev:openslide:compat.evidence": {
       "h": "a843832c4bfe",
@@ -121,8 +121,8 @@
       "t": "您提供的内容"
     },
     "rev:openslide:compat.table.takeaway": {
-      "h": "dbda20773ed7",
-      "t": "修改现有演示文稿时请继续使用 PowerPoint；如果将新的 Open Slide 演示文稿发送为 PPTX，请检查导出的表格和动画。"
+      "h": "d22e27fa011c",
+      "t": "**现有演示文稿继续用 PowerPoint。**如果要将新制作的 Open Slide 演示文稿作为 PPTX 文件发送，请在分享前检查表格和动画。"
     },
     "rev:openslide:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -137,24 +137,24 @@
       "t": "未找到导入器"
     },
     "rev:openslide:compat.table.row[0].c[1]": {
-      "h": "2f8f43ad37a8",
-      "t": "请做好重建现有幻灯片的准备。将一个 PowerPoint 文件拖入 Agent-Native 版后，只下载了一份副本，没有添加任何幻灯片。我们在 Open Slide 2.6.0 的源代码中没有找到导入器。"
+      "h": "16232c2d3092",
+      "t": "**准备好重新制作现有幻灯片。**将 PowerPoint 文件拖入 Agent-Native 后，应用只下载了副本，没有添加任何幻灯片。我们在 Open Slide 的代码中没有找到导入功能。"
     },
     "rev:openslide:compat.table.row[1].c[0]": {
       "h": "4bcb4c0bc1a4",
       "t": "仅检查文字"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6c0ecbe5e58d",
-      "t": "我们在 PowerPoint for Mac 中打开了一个包含三张幻灯片的导出文件。九个文本框都可以编辑。这并不能充分说明复杂布局、表格或动画的情况。"
+      "h": "235894947aba",
+      "t": "**在 Mac 版 PowerPoint 中，三张幻灯片上的全部九个文本框都仍可编辑。**不过，这并不能说明复杂布局、表格或动画的情况。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "有多少设计工作可以交给 AI？"
     },
     "rev:openslide:story:agent.body": {
-      "h": "fd53717de786",
-      "t": "**您可以用自然语言提出要求，让智能体起草幻灯片并调整设计。**Open Slide 的指南介绍了如何在终端中使用您的 Claude Code 或 Codex 登录账号，配图展示了一个让封面更温暖的请求。\n\n我们没有评估智能体生成的幻灯片。请检查文字是否放得下，尤其是智能体无法打开浏览器查看版式时。"
+      "h": "15b913fee371",
+      "t": "**您可以用日常语言让智能体起草幻灯片并调整设计。**在终端中登录 Claude Code 或 Codex 后，您可以要求它把封面改得更温暖一些，如图所示。\n\n我们还没有尝试用这种方式生成幻灯片。请检查文字是否能完整显示，尤其是智能体无法打开浏览器检查版面时。"
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -197,8 +197,8 @@
       "t": "团队可以一起审阅演示文稿吗？"
     },
     "rev:openslide:story:pin-a-comment.body": {
-      "h": "789e35b7c86b",
-      "t": "**它更适合轮流修改，不太适合一起编辑。**在 Agent-Native 中，我们把评论固定在幻灯片标题旁，让修改请求紧挨着需要调整的文字。\n\n评论保存在您的电脑上，因此如果每个人都需要同时编辑同一份演示文稿，请选择 Google Slides。在终端版中，固定的评论可以整理成一批修改要求交给编程智能体。"
+      "h": "658dd03f8ddf",
+      "t": "**Open Slide 更适合轮流修改，不太适合多人同时编辑。**您可以在想修改的文字旁添加评论，但在 Agent-Native 中，这些评论只保存在您的电脑上。\n\n如果所有人都需要同时编辑演示文稿，请选择 Google Slides。在 Open Slide 终端版中，编程智能体可以一次处理多条备注。"
     },
     "rev:openslide:story:pin-a-comment.img[0].alt": {
       "h": "7547d97f1714",

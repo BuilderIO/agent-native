@@ -5,20 +5,20 @@
       "t": "VectorCraft 评测：2027 年能取代 Illustrator 吗？"
     },
     "rev:vectorcraft:edition": {
-      "h": "dd942fcc3764",
-      "t": "测试于 2026 年 12 月 · VectorCraft 0.25.3，网页版提供 Get 安装"
+      "h": "28a5b0b0c715",
+      "t": "2026年12月评测 · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Illustrator 用户会很熟悉这些工具、面板和 Pathfinder 控件。更棘手的是，如何把一幅别人还能在 Illustrator 中继续编辑的图稿发给对方。"
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft 是一款免费的绘图应用，适合制作徽标、图标和字样。客户在 Illustrator 中打开文件时，**有多少绘图内容仍可编辑**？"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
       "t": "免费开源的 Illustrator 替代品"
     },
     "rev:vectorcraft:reason": {
-      "h": "edc406476de6",
-      "t": "VectorCraft 把工具、面板和快捷键放在 Illustrator 用户熟悉的位置，开发者表示它能打开许多 .ai 文件。"
+      "h": "8c46760ee75d",
+      "t": "VectorCraft 将工具、面板和快捷键放在 Illustrator 用户熟悉的位置，并且可以打开许多 .ai 文件。"
     },
     "rev:vectorcraft:headline": {
       "h": "5b7d87f5d9e4",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "ff82464df246",
-      "t": "VectorCraft 可用于制作徽标、图标、海报和地图，支持渐变网格、图像描摹，还能在一个文件中创建多个画板。它**没有供客户审阅的链接**，也不能根据文字描述绘图。"
+      "h": "5089817520f6",
+      "t": "**您可以在一个文件中绘制一整套徽标**，使用多个画板、渐变网格和图像描摹。VectorCraft 没有客户审阅链接，也无法根据文字描述绘图。"
     },
     "rev:vectorcraft:takeaway": {
       "h": "f1cde19bcfdb",
@@ -57,8 +57,8 @@
       "t": "VectorCraft 是一款免费开源绘图应用，界面布局、工具和快捷键都与 Illustrator 相似，适合制作徽标、图标、海报和地图。开发者表示，它能打开许多 .ai 文件，但保存回 .ai 时，图层和实时效果可能无法保留。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "VectorCraft 是一款免费的绘图应用，适合制作徽标、图标、海报和地图。**如果您可以交付 PDF 或 SVG，就可以选择它**；如果客户需要可编辑的 .ai 文件，请继续使用 Illustrator。"
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft 是一款免费的绘图应用，适合制作徽标、图标和字样。客户在 Illustrator 中打开文件时，**有多少绘图内容仍可编辑**？"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -153,32 +153,32 @@
       "t": "开发者称可打开许多文件"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "96ec99c4c581",
-      "t": "VectorCraft 的开发者表示它能打开 .ai 文件，但部分画笔和效果会变成普通形状。"
+      "h": "207f270b481d",
+      "t": "VectorCraft 可以打开 .ai 文件，但部分画笔和效果会变成普通形状。"
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
       "t": "图层和效果可能变化"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "VectorCraft 的开发者提醒，保存为 .ai 时图层和实时效果可能发生变化。"
+      "h": "124dbb1335b6",
+      "t": "**保存为 .ai 时，图层和实时效果可能会发生变化**。"
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "我们的测试中，20 张有 11 张通过"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "请检查文字后面是否出现粉色方块，以及地图实色区域上是否有细线。这是 8 张未通过图稿中最常见的问题。20 张中有 1 张无法判断。"
+      "h": "8f6fb113e737",
+      "t": "请检查文字后面是否有**粉色方框**，以及地图纯色区域上是否有细线。这是八幅未通过的图中最常见的问题。我们无法评估其中一幅，共 20 幅。"
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "能用简单形状制作徽标吗？"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "eb059b8c8052",
-      "t": "**VectorCraft 更适合用形状制作新徽标。**使用 Pathfinder 合并形状或从一个形状中剪去另一个形状之前，各部分都会保持分离；SVG-Edit 无法完成这一步。"
+      "h": "4c72944add2e",
+      "t": "**您可以用简单形状制作徽标，并继续调整各个部分。**这些部分会保持分离，直到您使用 Pathfinder 将它们合并，或从一个形状中裁掉另一个形状。SVG-Edit 无法完成这一步。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "5a6d68dae916",
@@ -217,8 +217,8 @@
       "t": "开发者能自动化绘图吗？"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "1719418492f2",
-      "t": "VectorCraft 的独立命令行应用包含一个 MCP server，AI 助手可以用它绘图和检查作品。我们查看了代码，但没有运行该 server。"
+      "h": "3b65bf9bf555",
+      "t": "**AI 助手可以通过 VectorCraft 独立命令行应用中的 MCP 服务器绘制和检查图稿**。我们检查了代码，但没有运行服务器。"
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -229,8 +229,8 @@
       "t": "VectorCraft 能打开我的 .ai 文件吗？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "b35a67c201b8",
-      "t": "VectorCraft 的开发者列出了 .ai 支持。有些画笔和效果会变成普通形状，因此请保留原文件。"
+      "h": "c18bd8eecb07",
+      "t": "**许多 .ai 文件都能打开，但请保留原文件。**部分画笔和效果会变成普通形状。"
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "我可以把 VectorCraft 文件发给使用 Illustrator 的人吗？"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "9499fe401c1e",
-      "t": "如需查看或打印，请发送 PDF；如需对方编辑，请先在 Illustrator 中检查 SVG 再发送。VectorCraft 也能保存 .ai 文件，但图层和效果可能会丢失。"
+      "h": "c225350aa71a",
+      "t": "**发送 PDF 供查看或打印**，或者先在 Illustrator 中检查 SVG，再发送进行编辑。VectorCraft 也可以保存 .ai 文件，但图层和效果可能会丢失。"
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "VectorCraft 能用于收费项目吗？"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e5630171a58f",
-      "t": "如果是交付 SVG、PNG 或 PDF 的简单项目，可以使用。开发者仍称它处于早期阶段，因此请做好备份并检查最终文件。"
+      "h": "e752b62efc43",
+      "t": "**先从简单的工作开始，并确保可以导出为 SVG、PNG 或 PDF。**VectorCraft 仍处于 Alpha 阶段，请做好备份并检查最终文件。"
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -265,8 +265,8 @@
       "t": "它能在 iPad 上运行吗？"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "d6481b03a250",
-      "t": "与 Illustrator 不同，VectorCraft 没有 iPad 应用。它可在桌面电脑和桌面浏览器中运行。"
+      "h": "ecd5f45b442c",
+      "t": "**VectorCraft 没有 iPad 应用。**它可在台式电脑和桌面浏览器上运行。"
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -277,28 +277,28 @@
       "t": "Inkscape 怎么样？"
     },
     "rev:vectorcraft:qa[5][1]": {
-      "h": "c73c4b226436",
-      "t": "它是一款知名的免费应用，历史悠久，也有自己的一套使用方式。本指南介绍的是可以在“应用和模组”中获取和修改的应用。"
+      "h": "b0cb5e4b6ad9",
+      "t": "**Inkscape 也是一款免费的 SVG 绘图工具。**它还支持多页布局。"
     },
     "rev:vectorcraft:qa[5][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "ed5f097da851",
-      "t": "VectorCraft 的开发者表示，它可以打开许多 .ai 文件。部分画笔和效果会变成普通形状。"
+      "h": "319df4038150",
+      "t": "VectorCraft 可以打开许多 .ai 文件。部分画笔和效果会变成普通形状。"
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
-      "h": "d1d1ad133a1b",
-      "t": "VectorCraft 的开发者提醒，另存为 .ai 时，图层和实时效果可能会发生变化。"
+      "h": "5d4dc2fd6f0e",
+      "t": "保存为 .ai 时，图层和实时效果可能会发生变化。"
     },
     "rev:vectorcraft:note:combine-and-cut-shapes": {
       "h": "2a47e9916fdb",
       "t": "使用 Pathfinder 合并形状，或从一个形状中切出另一个形状。"
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "70f00dcb3536",
-      "t": "VectorCraft 的开发者列出了在一个文档中使用多个画板的支持。"
+      "h": "b3e36dd165eb",
+      "t": "您可以在一个文档中保留多个画板。"
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",

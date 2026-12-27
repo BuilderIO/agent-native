@@ -5,12 +5,12 @@
       "t": "Compositor 评测 2027：它能取代 Photoshop 吗？"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "测试于 2026年12月 · Compositor 2.1.1，部分检查使用 1.9.5 · Apple 芯片，macOS 26 或更高版本"
+      "h": "eb94f945afd4",
+      "t": "2026年12月审核 · Apple 芯片，macOS 26 或更高版本"
     },
     "rev:compositor:intro": {
-      "h": "5b02c3e6fe2c",
-      "t": "如果您熟悉 Photoshop，就会认出左侧的工具和右侧的图层。Compositor 为图片留出了更多空间。"
+      "h": "bf8609b03ee3",
+      "t": "Compositor 可在 Mac 上合成照片、文字和特效。今天已经可以打印的海报，下个月可能仍需要**在 Photoshop 中再修改一轮**。"
     },
     "rev:compositor:choice": {
       "h": "8b24839d118a",
@@ -45,8 +45,8 @@
       "t": "功能"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor 支持文字、图层、蒙版和颜色调整。**请保留原始项目**，因为导出的 Photoshop 文件会把文字栅格化，并丢弃曲线等调整图层。"
+      "h": "27d77016764d",
+      "t": "**修改时请保留原始项目。** Compositor 支持编辑文字、图层、蒙版和颜色调整，但 Photoshop 副本会将文字栅格化，并丢弃曲线等调整图层。"
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -57,8 +57,8 @@
       "t": "如果您使用较新的 Mac，想要一款简单的照片编辑器，而且主要是分享成品图片，Compositor 很适合您。如果您需要交换分层 PSD 文件，建议继续使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "edb7f99ddeb2",
-      "t": "**如果您想在较新的 Mac 上持续编辑海报和封面，Compositor 很合适。**如果您需要把图层交还给 Photoshop 用户，其中一些图层将无法再编辑。"
+      "h": "bf8609b03ee3",
+      "t": "Compositor 可在 Mac 上合成照片、文字和特效。今天已经可以打印的海报，下个月可能仍需要**在 Photoshop 中再修改一轮**。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",
@@ -153,8 +153,8 @@
       "t": "修改时保留 Compositor 原生项目，成品图形发送 PNG，并仔细检查每个导入或发回 Photoshop 的 PSD。"
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "模板检查（19 个文件）使用 Compositor 1.9.5；小型样例 PSD 检查（26 个中的 22 个）使用 2.1.1。小型样例用于检查单个 Photoshop 功能的显示效果，不代表大型项目的打开效果。"
+      "h": "0a0bf2aa3b9c",
+      "t": "这 22 个小型 PSD 文件分别展示一项 Photoshop 功能。我们从原始的 26 个文件中排除了三个 32 位文件和一个画板。"
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "19 个中有 10 个通过"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "041b72942535",
-      "t": "19 个模板中有 10 个在 Compositor 1.9.5 中显示正常，且在 Photoshop 中打开时保留了我们的编辑。7 个丢失了纹理或阴影，2 个颜色发生了变化。"
+      "h": "ff3413f9a6fd",
+      "t": "19 个模板中有 10 个在 Compositor 中和返回 Photoshop 后都显示正常，且修改内容得以保留。**有 7 个丢失了纹理或阴影**，另有 2 个颜色发生了变化。"
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22 个中有 10 个显示正常"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "请先检查颜色调整效果。Compositor 2.1.1 跳过了“亮度/对比度”、“曝光度”、“反相”和“阈值”图层。“曲线”没有产生可见变化。我们排除了 3 个 32 位文件和 1 个画板。"
+      "h": "734af7edea46",
+      "t": "**请先检查颜色调整。** Compositor 跳过了亮度/对比度、曝光度、反相和阈值图层，曲线也没有带来可见变化。"
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "10 个中有 9 个显示正常"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "f7b45dae8268",
-      "t": "我们在 2.1.1 中添加空图层后，10 个副本中有 9 个在 Photoshop 中仍显示正常。其中 5 个更难编辑。在另一张海报中，1.9.5 版本将文字变成了像素。"
+      "h": "db41207192a8",
+      "t": "添加空白图层后，10 个副本中有 9 个在 Photoshop 中看起来仍然正常，但这 9 个里有 5 个更难编辑。在另一张海报上，Compositor **将文字栅格化**。"
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "仍可编辑"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "在 1.9.5 中关闭并重新打开项目后，标题和图层仍然可编辑。"
+      "h": "e137d6ce385d",
+      "t": "重新打开项目后，我们仍然可以编辑标题和图层。"
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,16 +381,16 @@
       "t": "**发布前请检查每一行的最后一个字母。**即使已安装字体，Compositor 在屏幕上和导出的图片中都把 NICE 显示成 NIC，把 LYON 显示成 LYO。\n\nPhotoshop 和 PhotoCraft 都完整显示了这两个词。文字较多的海报可以先试试 PhotoCraft。"
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "如果有字母缺失，可以把文本框拖宽。这样能让缺失的字母重新显示，不过之后还得重新居中文字。单张海报很快就能修好，一组海报逐张处理则会花不少时间。"
+      "h": "6e1fa292a121",
+      "t": "加宽文本框后，缺失的字母重新出现了，但我们还得把单词重新居中。单张海报上这样修很快，整套处理起来就慢了。"
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",
       "t": "对比文字图层和导出结果"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，按年订阅的美国方案每月 $19.99，按月计费。如果您为了使用 Lightroom 而继续订阅该计划，换编辑器并不能省钱。价格核对于 2026 年 12 月。"
+      "h": "203c94b75c74",
+      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，在美国的价格为**每月 $19.99**，按月计费，需承诺订阅一年。\n\n如果您为了使用 Lightroom 而保留该计划，换用其他照片编辑器不会为您省钱。价格核实于 2026 年 12 月。"
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

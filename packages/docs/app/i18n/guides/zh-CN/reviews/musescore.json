@@ -21,16 +21,16 @@
       "t": "如果您熟悉 Sibelius，MuseScore Studio 用起来怎么样？"
     },
     "rev:musescore:body": {
-      "h": "4018f21b7064",
-      "t": "**键盘快捷键需要重新适应一下。**\n\n**和在 Sibelius 中一样，按 4 会输入一个八分音符，而不是四分音符。**四分音符对应 5。\n\n如果这让您很烦，可以重新设置按键。"
+      "h": "82fa1cc4e2fa",
+      "t": "**键盘快捷键需要重新适应。**和在 Sibelius 中一样，按 4 输入四分音符，但 MuseScore Studio 会输入八分音符。\n\n四分音符对应的是 5。如果这让您很恼火，可以重新设置按键。"
     },
     "rev:musescore:result": {
-      "h": "4fc9b384a438",
-      "t": "每位演奏者都有自己的分谱标签页，并与总谱关联。打印前请在这里检查分谱。\n\n总谱中的翻页位置合适，并不代表大提琴分谱的翻页位置也合适。"
+      "h": "09a729d7ce49",
+      "t": "**每位演奏者都有自己的分谱标签页**，并与总谱关联。打印前，请在这里检查分谱。\n\n总谱中翻页顺畅，并不能说明大提琴分谱中的翻页也顺畅。"
     },
     "rev:musescore:snag": {
-      "h": "32a02bb22a7d",
-      "t": "打印导入的乐谱前，请放大检查表情记号。文字和力度记号可能会重叠，查看整页时很容易漏掉。"
+      "h": "289f3905353f",
+      "t": "**打印导入的乐谱前，先放大检查表情记号。**文字和力度记号可能会重叠，整页显示时很容易漏看。"
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -41,16 +41,16 @@
       "t": "**您可以免费为完整管弦乐队写曲，并导出演奏者的分谱。**免费的 Sibelius 最多支持八个谱表。\n\nSibelius Ultimate 的优势在打印时才会显现。它可以把分页符放在休止处。\n\n在 MuseScore Studio 中，“Check page turns”模组会指出需要检查的位置，分页符则要由您手动移动。"
     },
     "rev:musescore:takeaway": {
-      "h": "18a5de9c5364",
-      "t": "**如果您教书、为学校、教会或社区团体编曲，或者正要开始新项目，请选择 MuseScore Studio。**您需要的分谱制作功能一应俱全。\n\n**如果出版商或抄谱员需要 Sibelius 文件**，如果您依赖它的自动页面布局，或者音乐会临近且分谱已经摆上谱架，请继续使用 Sibelius。如果您有一批旧乐谱，可以暂时同时保留两款应用，在下次需要处理每首曲子时再迁移。"
+      "h": "d3c7aa3022ff",
+      "t": "**如果您是教师、为学校、教会或社区团体编曲，或正要开始一个新项目，请选择 MuseScore Studio。** 无论规模大小，关联声部和打印都不收费。\n\n要导入 Sibelius 乐谱，您需要从付费版 Sibelius 导出 MusicXML 文件。\n\n**如果出版商或抄谱员需要 Sibelius 文件，** 如果您依赖它的自动页面布局，或演出临近且声部谱已经摆上谱架，请继续使用 Sibelius。如果您有一批旧乐谱，可以暂时同时保留两款软件，在下次需要时逐首迁移。"
     },
     "rev:musescore:desc": {
       "h": "32b526e76d3f",
       "t": "MuseScore Studio 可免费编写完整乐谱，并提供关联分谱，可供打印和导出，适合整支管弦乐队。了解如何迁移 Sibelius 乐谱，以及打印前需要检查什么。"
     },
     "rev:musescore:v.intro": {
-      "h": "1cbc403b71aa",
-      "t": "MuseScore Studio 是一款免费的乐谱创作应用，既能写歌曲，也能创作完整的管弦乐总谱。**如果您教书、编曲或为团体创作，它会是不错的选择**，因为无论规模大小，制作关联分谱和打印都无需付费。\n\n如果出版商需要 Sibelius 文件，或者您需要自动安排翻页位置，请继续使用 Sibelius。要导入 Sibelius 乐谱，您需要从付费版本导出 MusicXML 文件。"
+      "h": "8199425e703f",
+      "t": "使用 MuseScore Studio，您可以输入一段旋律、试听效果，还能免费为每位演奏者打印分谱。在从 Sibelius 转过来之前，请先了解**旧乐谱和演奏者依赖的翻页安排会受到什么影响**。"
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -149,16 +149,16 @@
       "t": "无法直接打开"
     },
     "rev:musescore:compat.table.row[0].c[1]": {
-      "h": "7438e7e23dbe",
-      "t": "请先从 Sibelius Artist 或 Ultimate 导出 MusicXML。Avid 表示，免费版 Sibelius First 无法导出该格式。"
+      "h": "5af2f014dc82",
+      "t": "请先从 Sibelius Artist 或 Ultimate 导出 MusicXML。免费版 Sibelius First 无法导出。"
     },
     "rev:musescore:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
       "t": "12 份乐谱中有 8 份匹配"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "82741943c6a0",
-      "t": "一份丢失了几处歌词，另外三份只有在忽略警告后才能打开，且部分音符时值发生了变化。排练前请对照原谱检查音符和歌词。"
+      "h": "6b54b925368a",
+      "t": "有一份丢失了几个词，另有**三份只有在忽略警告后才能打开**，其中一些音符时值也发生了变化。排练前请对照原稿检查音符和歌词。"
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -189,8 +189,8 @@
       "t": "MuseScore Studio 能修正不理想的翻页位置吗？"
     },
     "rev:musescore:story:page-turns.body": {
-      "h": "8ae28f73ce70",
-      "t": "**模组可以帮您找到翻页位置，但分页符需要手动移动。**请在每位演奏者自己的分谱上运行 Check page turns，而不只是检查总谱。\n\n跳到标记出的位置，把分页符移到更长的休止处。Avid 表示，Sibelius Ultimate 可以自动查找休止并放置分页符。"
+      "h": "4ba7d59d4c8d",
+      "t": "**模组可以帮您找出翻页位置，但需要您来调整分页。**请分别在每位演奏者自己的分谱中运行 Check page turns，不要只检查总谱。\n\n跳转到标记出的问题翻页位置，并将分页调整到更长的休止处。Sibelius Ultimate 可以查找休止并自动设置分页。"
     },
     "rev:musescore:story:page-turns.img[0].alt": {
       "h": "467a86addeb2",

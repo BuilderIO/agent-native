@@ -5,12 +5,12 @@
       "t": "PhotoCraft 评测 2027：它能取代 Photoshop 吗？"
     },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "测试于 2026 年 12 月 · PhotoCraft 0.24.6（网页和 Mac）· 早期 Alpha 版"
+      "h": "d32ce03a076a",
+      "t": "评测于 2026 年 12 月 · 早期 Alpha 版"
     },
     "rev:photocraft:intro": {
-      "h": "e30d424c97e7",
-      "t": "PhotoCraft 是一款免费的分层照片和图形编辑器。适合有时间在分享前检查 PSD 的个人项目。"
+      "h": "35dab5d9de52",
+      "t": "PhotoCraft 是一款免费的分层照片和图形编辑器。**您能把 PSD 文件交还给客户吗**，并确保文字、抠图和特效都准备好，可以继续修改？"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -29,12 +29,12 @@
       "t": "**画笔和移动工具的快捷键与 Photoshop 相同，而且每个图层旁边都显示对应的蒙版。**您无需重新学习基础操作就能开始编辑。"
     },
     "rev:photocraft:result": {
-      "h": "12e0f4f0ae9c",
-      "t": "选择 Get 会安装网页应用，我们用它检查了 Photoshop 模板。制作海报、画笔、蒙版和抠图时，我们使用的是 Mac 应用。"
+      "h": "b33a2072188d",
+      "t": "您可以关闭项目，之后再回来，继续在同一个蒙版上绘制。"
     },
     "rev:photocraft:snag": {
-      "h": "2833b129968a",
-      "t": "我们可以重新打开项目，再次在同一个蒙版上绘画。不过，关闭的蒙版在重新打开项目之前看起来仍处于启用状态，导出结果则是正确的。"
+      "h": "b2a5e8c5de52",
+      "t": "在 Mac 上，关闭的蒙版看起来仍处于启用状态，直到我们重新打开项目。导出的图片没有问题。"
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -45,8 +45,8 @@
       "t": "功能"
     },
     "rev:photocraft:tradeoff": {
-      "h": "d63f18993049",
-      "t": "曲线、蒙版和混合模式足以应付日常调色。**批量修图更难实现**，因为 Photoshop 插件无法加载，动作也可能在遇到不支持的命令时中断。"
+      "h": "46b07b247503",
+      "t": "**切换前请检查您的修图操作。**曲线、蒙版和混合模式足以应对日常调色，但 Photoshop 插件无法加载，不受支持的命令也可能导致操作中断。"
     },
     "rev:photocraft:takeaway": {
       "h": "786c1d2d26c5",
@@ -61,16 +61,16 @@
       "t": "PhotoCraft 将 Photoshop 的布局、快捷键和 PSD 工作流带到一款免费的早期 Alpha 版编辑器中，但不支持 Photoshop 插件、生成式填充或干净利落的一键抠图。"
     },
     "rev:photocraft:v.intro": {
-      "h": "2dca632caa1d",
-      "t": "PhotoCraft 是一款免费的照片修图和分层图片、文字合成编辑器。**如果您能不用 Photoshop 插件和 Generative Fill，它很适合个人项目。**"
+      "h": "35dab5d9de52",
+      "t": "PhotoCraft 是一款免费的分层照片和图形编辑器。**您能把 PSD 文件交还给客户吗**，并确保文字、抠图和特效都准备好，可以继续修改？"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
       "t": "**队友仍可在 Photoshop 中编辑简单文字。**我们把海报上的城市名称改掉后，将 PSD 发回去时，这段文字仍可编辑。"
     },
     "rev:photocraft:v.good[1]": {
-      "h": "0578f57ea4c4",
-      "t": "**PhotoCraft 免费且开源，无需注册账号。**开发者提供 Mac、Windows 和 Linux 版本，并表示可以离线使用。"
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft 免费且开源，无需注册账号。**您可以在 Mac、Windows 和 Linux 上离线使用。"
     },
     "rev:photocraft:v.bad[0]": {
       "h": "0a15607b97bf",
@@ -217,8 +217,8 @@
       "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "色相和亮度片段展示的是 PhotoCraft 网页版。"
+      "h": "f75cd37437c4",
+      "t": "色相和亮度片段展示了此处提供的版本。"
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
@@ -353,8 +353,8 @@
       "t": "在 PhotoCraft 中移除亮星"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "PhotoCraft 没有自带生成式填充，因此您无法输入提示词来添加物体或扩展场景。关于这项功能的"
+      "h": "c69c1b3a9b02",
+      "t": "**PhotoCraft 本身没有生成式填充功能**，因此您无法通过输入提示词来添加物体或扩展场景。"
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -364,13 +364,13 @@
       "h": "ebc0c9edfa30",
       "t": "在 2026 年 12 月仍未解决。"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": "是一款免费的测试版插件，称在较新的显卡或 Apple 芯片 Mac 上可以实现这两种功能。我们尚未试用，而且它的指南只列出了最高到 0.23 版本的 PhotoCraft。"
+      "t": " 是一款处于 Beta 阶段的免费插件，称可在较新的显卡或 Apple 芯片 Mac 上实现这两种功能。我们尚未试用，且其指南列出的 PhotoCraft 版本最高为 0.23。"
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "94d6a11f3fd4",
@@ -541,8 +541,8 @@
       "t": "查看字体排版对比"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，美国年度计划每月收费 $19.99，按月付款。如果您为了使用 Lightroom 而保留该计划，换用其他编辑器也省不了钱。价格核实于 2026 年 12 月。"
+      "h": "203c94b75c74",
+      "t": "Adobe 的摄影计划包含 Photoshop 和 Lightroom，在美国的价格为**每月 $19.99**，按月计费，需承诺订阅一年。\n\n如果您保留该计划来使用 Lightroom，换用其他照片编辑器并不会为您省钱。价格核实于 2026 年 12 月。"
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",
