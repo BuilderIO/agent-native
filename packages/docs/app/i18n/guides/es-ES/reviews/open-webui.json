@@ -236,10 +236,6 @@
       "h": "f4064fa85ffd",
       "t": "En la versión completa, adjunta un archivo para preguntar por él una vez, o agrupa los documentos que usas a menudo en una colección que puedes buscar en todos los chats."
     },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "b60c13011543",
-      "t": "**La búsqueda puede pasar por alto pasajes en archivos largos.** Enviar el documento entero requiere activar Precargar archivos, y todo el texto aún tiene que caber en la memoria del modelo."
-    },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
       "t": "Fuentes: "
@@ -356,41 +352,13 @@
       "h": "a691e28f81a6",
       "t": "**Escribe /model para elegir qué modelo responde a continuación.** Puedes mantener la conversación en el mismo hilo."
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "Puede "
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "guardar un modelo con su propio prompt, archivos y herramientas"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": ", ejecutar "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "Python en el navegador"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": " con un conjunto fijo de paquetes y configurar "
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "automatizaciones programadas"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "469da76ba68c",
-      "t": ". Hay quien comparte un servidor con la familia o conecta herramientas MCP para su equipo."
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
       "h": "d34d5b4d0dd2",
       "t": "**El administrador de un servidor compartido puede leer los chats de otros usuarios.** Alojarlo también consume recursos. Los usuarios dijeron que abandonaban descargas grandes de Docker y veían casi un gigabyte de uso de memoria incluso con todos los modelos alojados en otro sitio."
-    },
-    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "La edición Agent-Native se inicia sin conexión, con las comprobaciones de actualizaciones y la telemetría desactivadas, así que no se comunica con ningún proveedor de modelos hasta que añada una conexión en la configuración."
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -661,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c502669db47",
-      "t": "Las citas en línea te llevan de vuelta al pasaje que respalda una respuesta. No hemos verificado con qué precisión encuentra pasajes en los documentos."
+      "h": "788726ec0b8d",
+      "t": "Al abrir una cita se muestra la fuente junto a la respuesta. En nuestro documento de la galería, la respuesta y la línea 13 sitúan el banco a dos metros de la pared sur. No hemos medido con qué fiabilidad localiza pasajes en distintos documentos."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
@@ -691,6 +659,50 @@
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
       "t": "una importación independiente de tres chats"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "Al escribir /model en el chat aparece el comando Model"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Selector de modelo de Open WebUI con Qwen 2.5 7B seleccionado"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "La respuesta sitúa el banco a dos metros de la pared sur. El documento de la galería resaltado a su lado indica la misma distancia en la línea 13."
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "guardar un modelo con su propio prompt, archivos y herramientas"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": ", ejecutar "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python en el navegador"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " con un conjunto fijo de paquetes y configurar "
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "automatizaciones programadas"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". Hay quien comparte un servidor con la familia o conecta herramientas MCP para su equipo."
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "La edición Agent-Native se inicia sin conexión, con las comprobaciones de actualizaciones y la telemetría desactivadas, así que no se comunica con ningún proveedor de modelos hasta que añada una conexión en la configuración."
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**La búsqueda puede pasar por alto pasajes en archivos largos.** Enviar el documento entero requiere activar Precargar archivos, y todo el texto aún tiene que caber en la memoria del modelo."
     }
   }
 }
