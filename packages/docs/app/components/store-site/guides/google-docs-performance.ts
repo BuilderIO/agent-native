@@ -1,6 +1,8 @@
 import type { Trial } from "../store-fieldwork";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
+const summary =
+  "**Replacing a word 3,599 times took WordCraft half a second and Google Docs 15 seconds.** Undoing it took 0.36 seconds in WordCraft and 21 in Google Docs. Downloading a Word file was closer, at 0.69 and 1.13 seconds.";
+
 export const googleDocsTrial: Trial = {
   fullGroup: true,
   platform: "mac",
@@ -13,8 +15,7 @@ export const googleDocsTrial: Trial = {
     WordCraft:
       "WordCraft earned an A in this test against Google Docs. The table shows its grade from our test with Microsoft Word.",
   },
-  summary:
-    "**Replacing a word 3,599 times took WordCraft half a second and Google Docs 15 seconds.** Undoing it took 0.36 seconds in WordCraft and 21 in Google Docs. Downloading a Word file was closer, at 0.69 and 1.13 seconds.",
+  summary,
   method:
     "December 27, 2026 · We used the same Word file in both apps, with 3,600 short paragraphs, about 116,000 words and no pictures. Google Docs opened it as a Word file, without converting it to its own format. We didn’t test a document in Google’s format. Both apps ran in Chrome 159.0.8154.113 on one Mac with an M4 chip, 16 GB of memory and macOS 27.2. Google Docs worked online. WordCraft web 0.21.0 ran from a copy on that Mac.\n\nWe replaced “glacier” with “icefield” and timed from the click on Replace All to the last change in the document. For undo we timed from the keyboard shortcut. We then counted the words in an exported file after every run.\n\nThe download jobs weren’t the same work. Google returned the original Word file unchanged. WordCraft had to write a new file after an edit we’d undone, and its time includes that. We started WordCraft’s save with a command instead of a click. We first timed WordCraft’s download after an untimed save, at 0.09 seconds or less, and didn’t use those times. We timed it again about 20 minutes after Google’s last download.\n\nWe used the middle time for each job. Google Docs went first in rounds 1, 3 and 4, and WordCraft in rounds 2 and 5. We added two rounds for undo because Google’s first three times ranged from 20.7 to 29.9 seconds. All five ranged from 14.4 to 29.9. Google’s times include its servers and our connection, which measured about 750 Mbps before the test.\n\nWe left out jumping to the end and enlarging all the text because both apps finished in under a second. We tried a file twice as long, but Google Docs didn’t open it.",
   source:
