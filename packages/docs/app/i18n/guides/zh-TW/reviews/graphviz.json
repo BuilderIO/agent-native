@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "適合製作線框圖和應用程式設計"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 透過文字排版圖表，視覺化編輯器則是放置圖形，因此修改標籤的操作方式不同。"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "在 OmniGraffle 中，移動圖形時連線會保持附著。在 Graphviz Online 中，您需要輸入連線，且無法拖曳圖形。"

@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "para crear wireframes y diseños de apps"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online organiza los diagramas a partir de texto, mientras que los editores visuales permiten colocar formas. Por eso, cambiar una etiqueta requiere un proceso distinto."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "En OmniGraffle, la línea permanece unida a la forma cuando la mueves. En Graphviz Online, escribes las conexiones y no puedes arrastrar las formas."

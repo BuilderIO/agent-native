@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的全部内容"
     },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 根据文本生成图表布局，而可视化编辑器通过放置图形来创建图表，因此修改标签的操作也有所不同。"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "t": "它看起来也很不专业，所以如果你需要制作面向客户的图表，就得在多个工具之间来回切换。"
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "b26494ebe49e",
       "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 OmniGraffle。"
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "每项任务三轮 · 2026年12月27日"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "在 Mac 上对比 OmniGraffle 和 Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "e8fde60de8c1",
+      "t": "Excalidraw 打开包含 2,400 个形状的绘图用了 0.92 秒。OmniGraffle 仅显示出窗口就花了 9.80 秒。复制和删除 10,000 个形状，在 OmniGraffle 中各用了 10 秒以上，在 Excalidraw 中则不到一秒。"
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026年12月27日 · 我们在一台运行 macOS 26.6.2 的 Mac 上，测试了 OmniGraffle 7.26.1 和 Chrome 159 中的 Excalidraw。我们在离线前先加载了 Excalidraw。我们用各应用自己的格式制作了相同的绘图。两个应用当时都已在运行。由于无法录制 OmniGraffle 的屏幕，打开计时在它的窗口出现时结束。对于 Excalidraw，我们等到绘图出现为止。这样就给了 OmniGraffle 一个先跑的优势。由于之前的一次测试包含了启动 OmniGraffle，我们重新测了打开时间。\n\n在开始计时前，我们选中了全部 10,000 个形状。计时从按下按键开始，直到出现 20,000 个形状或画布为空为止。我们检查了 OmniGraffle 的选中状态和 Excalidraw 的画布。计时工具当时已经在运行，所以计时不包含脚本启动和等待时间。在第一轮之前，我们把“移动”改成了“删除”，因为在 OmniGraffle 的练习中，用一次按键移动选中的形状会超时。我们取消了 PNG 导出，因为两个应用在保存对话框的不同阶段就开始写入。我们轮流决定哪个应用先测，并保留了全部三轮的结果。Excalidraw 的删除时间在 144 到 191 ms 之间，波动范围占中位数的 32.4%。47 ms 的差值在我们 100 ms 的允许范围内。"
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "51921ebf8714",
+      "t": "我们在 Mac 上对 OmniGraffle 和 Excalidraw 做了计时对比。打开计时在 OmniGraffle 的窗口出现时结束。Graphviz Online 则单独在 Linux 上计时。"
     }
   }
 }

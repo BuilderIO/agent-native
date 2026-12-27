@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 및 Pro의 모든 기능"
     },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online은 텍스트를 바탕으로 다이어그램을 배치하고, 시각 편집기는 도형을 배치하므로 레이블을 바꾸는 작업도 다릅니다."
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없습니다"
-    },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "t": "전문성이 떨어져 보이기도 해서 고객용 다이어그램을 만들어야 할 때면 도구가 여러 개로 나뉘게 됩니다."
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "b26494ebe49e",
       "t": "Linux에서 Graphviz Online과 Mermaid Live Editor를 측정했습니다. OmniGraffle은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "작업당 세 라운드 · 2026년 12월 27일"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "Mac에서의 OmniGraffle과 Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "e8fde60de8c1",
+      "t": "Excalidraw는 도형 2,400개인 그림을 0.92초 만에 열었습니다. OmniGraffle은 창을 표시하는 데만 9.80초가 걸렸습니다. 도형 10,000개를 복제하고 삭제하는 데는 OmniGraffle에서는 각각 10초 넘게 걸렸고, Excalidraw에서는 1초 이내에 끝났습니다."
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026년 12월 27일 · macOS 26.6.2가 설치된 Mac 한 대에서 OmniGraffle 7.26.1과 Chrome 159의 Excalidraw를 실행했습니다. 오프라인 상태가 되기 전에 Excalidraw를 불러왔습니다. 각 앱 자체 형식으로 같은 그림을 만들었습니다. 두 앱 모두 이미 실행 중이었습니다. OmniGraffle의 화면을 녹화할 수 없어서 OmniGraffle 창이 나타나는 시점에 열기를 종료했습니다. Excalidraw에서는 그림이 나타날 때까지 기다렸습니다. 덕분에 OmniGraffle이 유리한 출발을 한 셈입니다. 앞서 OmniGraffle을 시작하는 과정이 포함되었던 테스트 이후, 열기를 다시 측정했습니다.\n\n시작 전에 도형 10,000개를 모두 선택했습니다. 키를 누른 시점부터 도형이 20,000개가 되거나 캔버스가 비어 있을 때까지 시간을 쟀습니다. OmniGraffle의 선택 상태 표기와 Excalidraw의 캔버스를 확인했습니다. 타이밍 도구가 이미 실행 중이었으므로 측정 시간에는 스크립트 시작과 대기 시간이 포함되지 않습니다. 연습 과정에서 한 번의 키 입력으로 선택 영역을 이동하면 OmniGraffle에서 시간 초과가 발생했기 때문에 1라운드 전에 이동을 삭제로 교체했습니다. 앱마다 저장 대화 상자의 다른 단계에서 쓰기를 시작했으므로 PNG 내보내기는 제외했습니다. 어느 앱이 먼저 측정되는지를 번갈아 바꾸었고 세 라운드 모두 유지했습니다. Excalidraw의 삭제 시간은 144ms에서 191ms 사이였으며, 중간값 대비 편차는 32.4%였습니다. 47ms 차이는 허용 범위인 100ms 이내였습니다."
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "51921ebf8714",
+      "t": "Mac에서 OmniGraffle과 Excalidraw를 측정했습니다. 열기는 OmniGraffle 창이 나타나는 시점에 종료했습니다. Graphviz Online은 Linux에서 따로 측정했습니다."
     }
   }
 }

@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "वायरफ़्रेम और ऐप डिज़ाइन के लिए"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online टेक्स्ट से डायग्राम का लेआउट बनाता है, जबकि विज़ुअल एडिटर में आकृतियाँ रखी जाती हैं। इसलिए किसी लेबल को बदलने का तरीका अलग होता है।"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "OmniGraffle में आकार को खिसकाने पर रेखा उससे जुड़ी रहती है। Graphviz Online में आप कनेक्शन टाइप करते हैं और आकारों को खींचकर नहीं खिसका सकते।"

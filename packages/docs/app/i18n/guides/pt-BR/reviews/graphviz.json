@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "para wireframes e designs de apps"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "O Graphviz Online organiza diagramas a partir de texto, enquanto os editores visuais posicionam formas, então mudar um rótulo exige um trabalho diferente."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "No OmniGraffle, a linha continua conectada quando você move uma forma. No Graphviz Online, você digita as conexões e não pode arrastar as formas."
