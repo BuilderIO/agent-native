@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告數量太少"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "dbdiagram.io 以程式碼形式顯示資料庫結構圖，旁邊是它所描述的相關聯資料表"
     }
   }
 }

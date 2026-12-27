@@ -41,8 +41,8 @@
       "t": "**在 ZIP 檔案中找檔案時，RustyFiles 可以少做一個步驟。**在 Finder 中開啟 ZIP 檔案時，會解壓縮整個封存檔。RustyFiles 則讓您先瀏覽內容。\n\n它也能開啟現有的智慧型檔案夾。Mac 版仍處於測試階段，而且 RustyFiles 建立的 ZIP 檔可能會漏掉連結檔案，因此刪除原始檔案前請先確認內容。"
     },
     "rev:rustyfiles:takeaway": {
-      "h": "abd9fffba4cd",
-      "t": "**如果你常在不同資料夾間整理照片，或查看 ZIP 內容，可以加用 RustyFiles。** 保留備份，並在刪除原始檔前確認檔案都已複製到位。\n\n**如果你依賴 iCloud，或使用 macOS 26 以前版本的 Mac，繼續使用 Finder。** 對應用程式和程式碼專案，交付前請確認封存檔保留了連結，而且程式可以執行。"
+      "h": "203f6c90b9e3",
+      "t": "**如果你經常在資料夾之間整理照片，或查看 ZIP 檔案內部，就加上 RustyFiles。** 它的 ZIP 檔案可能會遺漏連結檔案，因此應用程式和程式碼專案放在 Finder 中比較安全。\n\n**如果你仰賴 iCloud，或使用執行任何早於 macOS 26 版本的 Mac，就繼續使用 Finder。**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
@@ -201,8 +201,8 @@
       "t": "與 Finder 搭配使用"
     },
     "rev:rustyfiles:compat.body": {
-      "h": "a41de15b4ea3",
-      "t": "**請保留備份。** Mac app 仍處於 beta 版，需要 macOS 26 或更新版本。"
+      "h": "09f249b97623",
+      "t": "**Mac 應用程式仍處於 beta 階段，需要 macOS 26 或更新版本。**"
     },
     "rev:rustyfiles:compat.evidence": {
       "h": "c91df2b7c053",
@@ -213,8 +213,8 @@
       "t": "使用前準備"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "d4d2cdc55023",
-      "t": "**刪除原始檔案前，請先確認內容是否完整。**"
+      "h": "e7de699ff058",
+      "t": "**你的資料夾會原封不動地轉移過去，但它的 ZIP 檔案可能會遺失連結檔案。**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -293,8 +293,8 @@
       "t": "**打包應用程式或程式碼專案時，請改用其他工具。** 使用 RustyFiles 製作的 ZIP 可能在沒有警告的情況下漏掉連結檔案，內含的程式在解壓縮後也可能無法執行（我們的就無法執行）。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "04ed03f7103f",
-      "t": "交付前，請先測試自己專案解壓縮後的副本。"
+      "h": "c9d80da0b157",
+      "t": "**解壓後的副本可能會缺少連結檔案。**"
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

@@ -29,8 +29,8 @@
       "t": "**OpenCode 桌面應用程式會在測試結果旁顯示已修改的檔案。**Claude Code 可以在 VS Code 中使用，新增的測試會顯示在原始函式旁。"
     },
     "rev:opencode:result": {
-      "h": "e3aac5e03aea",
-      "t": "在 OpenCode 中，模型名稱會顯示在訊息框底部。送出請求前請先確認。"
+      "h": "81531399f3cd",
+      "t": "在 OpenCode 中，模型名稱位於訊息方塊的底部，你可以看到是哪個模型會回覆。"
     },
     "rev:opencode:snag": {
       "h": "395b38d59c1d",
@@ -53,12 +53,12 @@
       "t": "**從 2025 年 12 月到 2026 年 11 月，兩款應用程式每個月都推出了有版本號的更新。**"
     },
     "rev:opencode:desc": {
-      "h": "b3c595609e18",
-      "t": "OpenCode 讓您在終端機或桌面應用程式中切換本機與託管 AI 模型。離開 Claude Code 前，請確認它會讀取哪些專案指示。"
+      "h": "601491539783",
+      "t": "OpenCode 讓你可以在終端機或桌面應用程式中，在本機和託管的 AI 模型之間切換。"
     },
     "rev:opencode:v.intro": {
-      "h": "0f18fa721b4f",
-      "t": "**OpenCode 能否直接接手您的 Claude Code 專案與所有指令？**在指派任務前，請先檢查您的專案指令。如果資料夾中同時存在 CLAUDE.md 和 AGENTS.md，Claude Code 會優先採用 CLAUDE.md。\n\nOpenCode 則會優先採用 AGENTS.md。"
+      "h": "804be1afc472",
+      "t": "**OpenCode 能接續你的 Claude Code 專案和指令，全部接手嗎？** 如果一個資料夾同時有 CLAUDE.md 和 AGENTS.md，Claude Code 會優先使用 CLAUDE.md。\n\nOpenCode 則優先使用 AGENTS.md。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -201,8 +201,8 @@
       "t": "您可以在 OpenCode 中選擇模型嗎？"
     },
     "rev:opencode:story:models.b[0].t[0]": {
-      "h": "40fa97ea56f0",
-      "t": "**方案用量達到上限時，您可以切換模型。**有位開發者會這麼做來繼續工作，也有人會依工作內容挑選模型。送出任何程式碼前，請確認目前選用的模型。"
+      "h": "020cd3893e53",
+      "t": "**遇到方案上限時，你可以切換模型。** 一位開發者這樣做是為了繼續工作，或選擇適合該項工作的模型。"
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
       "h": "a2ed153d654a",
@@ -213,8 +213,8 @@
       "t": "**您可以依不同工作的隱私需求和預算，混用本機與託管模型**。"
     },
     "rev:opencode:story:models.b[3].t[0]": {
-      "h": "478b7bd685b1",
-      "t": "**需要留意的是**，每家供應商的條款都不同。在私人專案中使用免費模型前，請確認您的程式碼會如何處理。"
+      "h": "3da3956f47b4",
+      "t": "**麻煩之處**是，每家服務提供者都自行決定你傳送給它的內容的使用條款，不管是不是免費模型。"
     },
     "rev:opencode:story:models.credit[0]": {
       "h": "949b2bad4e06",
@@ -361,8 +361,8 @@
       "t": "**您可以逐行查看變更。** OpenCode 會在終端機的編輯內容下方顯示測試結果。Claude Code 則會在桌面應用程式中依檔案整理編輯內容。"
     },
     "rev:opencode:story:review.b[4].t[0]": {
-      "h": "548c8b5b75ec",
-      "t": "**請確認復原功能涵蓋哪些內容。** OpenCode 表示需要 Git，且會略過忽略清單中的檔案，以及大於 2 MB 的新檔案。Anthropic 表示，Claude Code 不會涵蓋只透過 shell 指令變更的檔案，以及輔助代理所做的大多數編輯。"
+      "h": "07feef9c5a50",
+      "t": "**復原功能有限制。** OpenCode 表示，它需要 Git，而且會跳過被忽略的檔案和超過 2 MB 的新檔案。Anthropic 表示，Claude Code 會漏掉只由 shell 指令變更的檔案，以及輔助代理進行的大多數編輯。"
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -445,8 +445,8 @@
       "t": "OpenCode 的免費模型有什麼需要注意的地方？"
     },
     "rev:opencode:qa[2][1]": {
-      "h": "bc69fdea763f",
-      "t": "**請確認服務商如何使用您的程式碼。** OpenCode 列出各模型可能如何使用您提供的內容來改進模型。分享私人工作內容前，請先閱讀所選模型的條款。"
+      "h": "ae71cd54d65b",
+      "t": "**服務提供者決定你的程式碼如何被使用。** OpenCode 列出了哪些模型可能會使用你傳送的內容來改善它們。"
     },
     "rev:opencode:qa[2][2]": {
       "h": "00f8d2cca42b",
@@ -457,8 +457,8 @@
       "t": "OpenCode 可以在 VS Code 中使用嗎？"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "650e702f234d",
-      "t": "**OpenCode 列出一款適用於 VS Code 的聊天面板，目前處於測試版。**切換前，請確認它支援您的工作方式。"
+      "h": "7a63e29c9e05",
+      "t": "**OpenCode 列出了一個適用於 VS Code 的聊天面板，而且它仍處於 beta 階段。**"
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",

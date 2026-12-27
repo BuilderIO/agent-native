@@ -89,8 +89,8 @@
       "t": "**Es gibt keine Zen-App für Smartphones.** Laut Zen können Sie mit Firefox auf Ihrem Smartphone über ein Mozilla-Konto Lesezeichen, Passwörter und Verlauf mit Zen teilen."
     },
     "rev:zen:v.bad[3]": {
-      "h": "ca6f67f662ec",
-      "t": "**Speicherverbrauch und Probleme mit Websites schrecken manche ab.** Ein Nutzer berichtet von hohem Speicherverbrauch. Ein anderer wechselte zurück zu Arc, weil interaktive Websites falsch dargestellt wurden.\n\nProbieren Sie Zen mit den Tabs eines ganz normalen Tages aus, bevor Sie sich festlegen."
+      "h": "88bfa3b3f0c8",
+      "t": "**Speicher- und Website-Pannen schrecken manche ab.** Ein Nutzer berichtet über hohen Speicherverbrauch. Ein anderer ging zu Arc zurück, weil interaktive Websites falsch aussahen."
     },
     "rev:zen:slides[0].alt": {
       "h": "a5115b13e8f0",

@@ -137,8 +137,8 @@
       "t": "**VS Code (OSS) 最容易适应，扩展也能继续用**，但建议您自行添加 AI 工具，别指望它自带 Cursor 的 AI 功能。"
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**扩展目录眼熟。** Cursor 和 code-server 都用 Open VSX，所以先在那里找你的扩展。切换前先确认它们在 VS Code (OSS) 里可用。"
+      "h": "e9a9214d28cb",
+      "t": "**扩展目录看起来很熟悉。** Cursor 和 code-server 都使用 Open VSX，而且在那里列出的扩展在 VS Code (OSS) 中可能仍然无法工作。"
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed 关于快捷键"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**先在 Open VSX 中检查扩展，** 并保留旧编辑器，直到所需工具都能正常使用。"
+      "h": "62260cb19a67",
+      "t": "**Open VSX 并没有列出微软的每一个扩展。** Pylance、Live Share 以及微软的 C# 和 C++ 工具在那里都缺失。"
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "没有公开记录"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 现已更名为 Grok Build，使用前需要登录，因此我们无法为它计时。"
+      "h": "4693b95c5b1d",
+      "t": "自从 Cursor 成为 Grok Build 以来，我们还没有对它进行计时。"
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

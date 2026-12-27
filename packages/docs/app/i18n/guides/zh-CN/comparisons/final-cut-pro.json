@@ -669,8 +669,8 @@
       "t": "Apple 的 Magnetic Timeline 默认把关联片段随镜头一起保留。**我们在三款基于轨道的编辑器中没有找到等效功能。** 四款应用都记录支持 SRT 字幕，因此即使你更换剪辑方式，也能带入字幕文件。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "f47df1273dbd",
-      "t": "**如果你需要修改现有资料库**，或依赖关联片段随场景一起移动的方式，请继续使用 Final Cut Pro。我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台相机拍摄，可以考虑 Kdenlive。** 它可以在播放时切换角度，但我们还没有试过。\n\n**如果要做带字幕的单机位剪辑，可以选择 Shotcut。** 你可以导入 SRT 文件，或在应用内下载语音模型，我们还没有试过。\n\n**如果你熟悉 Premiere Pro 的布局，可以在短剪辑的副本上试用 FilmCraft。** 其开发商称其为 alpha 版，我们还没有在 Final Cut Pro 中打开过它的文件。"
+      "h": "ff9b88164025",
+      "t": "**如果你需要修订现有的素材库，请继续使用 Final Cut Pro**，或依赖连接片段随场景一起移动的方式。在我们的测试中，没有一款免费编辑器能完整打开 Final Cut Pro XML 文件。\n\n**如果你在 Windows 或 Linux 上用多台摄像机拍摄，请考虑 Kdenlive。** 它可以在播放期间在不同角度之间切换，但我们还没有试用过它。\n\n**对于带字幕的单机位剪辑，请选择 Shotcut。** 你可以导入 SRT 文件，或在应用内下载语音模型，我们还没有试用过这种方式。\n\n**如果你熟悉 Premiere Pro 的布局，请试试 FilmCraft 来做一个新的短片剪辑。** 它的制作者称其为 alpha 版本，我们还没有在 Final Cut Pro 中打开过它的文件。"
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",

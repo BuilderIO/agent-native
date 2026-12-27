@@ -41,8 +41,8 @@
       "t": "**RustyFiles spart Ihnen einen Schritt, wenn Sie eine Datei in einer ZIP-Datei suchen.** Wenn Sie ein Archiv öffnen, entpackt der Finder alles. Mit RustyFiles können Sie es zuerst durchsuchen.\n\nDie App kann auch vorhandene intelligente Ordner öffnen. Die Mac-Version ist noch in der Beta, und in einer von RustyFiles erstellten ZIP-Datei können verknüpfte Dateien fehlen. Prüfen Sie daher, was angekommen ist, bevor Sie die Originale löschen."
     },
     "rev:rustyfiles:takeaway": {
-      "h": "abd9fffba4cd",
-      "t": "**Installieren Sie RustyFiles, wenn Sie häufig Fotos zwischen Ordnern sortieren oder ZIP-Dateien durchsuchen.** Bewahren Sie eine Sicherungskopie auf und prüfen Sie, was angekommen ist, bevor Sie die Originale löschen.\n\n**Bleiben Sie beim Finder, wenn Sie auf iCloud angewiesen sind oder einen Mac mit einer älteren Version als macOS 26 verwenden.** Prüfen Sie bei Apps und Codeprojekten vor der Weitergabe, ob Ihr Archiv Verknüpfungen erhält und Programme ausführbar bleiben."
+      "h": "203f6c90b9e3",
+      "t": "**Füge RustyFiles hinzu, wenn du oft Fotos zwischen Ordnern sortierst oder in ZIP-Dateien schaust.** Seine ZIPs können verknüpfte Dateien auslassen, daher sind Apps und Codeprojekte in Finder sicherer.\n\n**Bleibe bei Finder, wenn du dich auf iCloud verlässt oder einen Mac mit etwas Älterem als macOS 26 nutzt.**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
@@ -201,8 +201,8 @@
       "t": "RustyFiles zusätzlich zum Finder verwenden"
     },
     "rev:rustyfiles:compat.body": {
-      "h": "a41de15b4ea3",
-      "t": "**Bewahren Sie eine Sicherungskopie auf.** Die Mac-App befindet sich noch in der Beta-Phase und benötigt macOS 26 oder neuer."
+      "h": "09f249b97623",
+      "t": "**Die Mac-App ist noch in der Beta und braucht macOS 26 oder neuer.**"
     },
     "rev:rustyfiles:compat.evidence": {
       "h": "c91df2b7c053",
@@ -213,8 +213,8 @@
       "t": "Worauf Sie achten sollten"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "d4d2cdc55023",
-      "t": "**Prüfen Sie, was angekommen ist, bevor Sie die Originale löschen.**"
+      "h": "e7de699ff058",
+      "t": "**Deine Ordner werden unverändert übernommen, aber seine ZIPs können verknüpfte Dateien verlieren.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -293,8 +293,8 @@
       "t": "**Verwende ein anderes Tool, um eine App oder ein Codeprojekt zu packen.** Eine in RustyFiles erstellte ZIP-Datei kann eine verknüpfte Datei ohne Warnung auslassen, und ein mitgeliefertes Programm kann nach dem Entpacken nicht laufen (unseres lief nicht)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "04ed03f7103f",
-      "t": "Testen Sie eine entpackte Kopie Ihres eigenen Projekts, bevor Sie sie weitergeben."
+      "h": "c9d80da0b157",
+      "t": "**In einer entpackten Kopie können verknüpfte Dateien fehlen.**"
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

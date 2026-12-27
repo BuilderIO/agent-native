@@ -683,6 +683,10 @@
     "alt:tinypng:cred[1].text": {
       "h": "50cbe44f38f1",
       "t": "Squoosh 原生透明度图片：2026年12月27日，在 Linux 上的原版 Squoosh，用我们自制的透明标志测试。我们解码了导出的 OxiPNG 和 WebP 文件，发现每个像素的透明度都和原件相同。"
+    },
+    "orig:tinypng:win.alt": {
+      "h": "ab1e8f57c7d6",
+      "t": "TinyPNG 展示了一张山地照片的压缩结果：大小减少了 77%，从 2 MB 降至 519 kB"
     }
   }
 }

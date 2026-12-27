@@ -452,17 +452,13 @@
       "h": "c2c9d8d327e7",
       "t": "La partie de violoncelle de la Grosse Fuge dans MuseScore Studio, avec un onglet pour chacun des quatre instrumentistes"
     },
-    "rev:musescore:story:notation-and-parts.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "Une partition pour piano intitulée Harbor Prelude Study dans MuseScore Studio. Une ligne bleue traverse les premières mesures pendant la lecture, puis la lecture revient au début."
-    },
     "rev:musescore:story:notation-and-parts.heading": {
       "h": "1296fa99565c",
       "t": "MuseScore Studio peut-il écrire, lire et séparer les parties pour un ensemble ?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "6db3af79c34b",
-      "t": "**Oui, avec des parties liées et une lecture en direct pour tout effectif d’ensemble.** Les valeurs de notes se trouvent le long de la barre d’outils supérieure, à côté des palettes pour les nuances et les articulations, et la lecture suit la partition mesure par mesure dans l’étude pour piano ci-dessous.\n\nChaque musicien reçoit aussi un onglet de partie liée, comme dans la partie de violoncelle de la Grosse Fuge de Beethoven ci-dessous, prêt à être exporté en PDF séparés, en audio ou en MusicXML sans édition payante."
+      "h": "62a383eb145d",
+      "t": "**Oui, avec des parties liées et la lecture.** Les valeurs de notes se trouvent le long de la barre d’outils supérieure, à côté des palettes pour les nuances et les articulations, et la lecture suit la partition mesure par mesure dans le clip d’ouverture.\n\nChaque musicien reçoit aussi un onglet de partie liée, comme dans la partie Violoncello de la Grosse Fuge de Beethoven ci-dessous, prête à être exportée en PDF distincts, en audio ou en MusicXML sans édition payante."
     }
   }
 }

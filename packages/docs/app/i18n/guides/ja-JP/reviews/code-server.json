@@ -69,8 +69,8 @@
       "t": "**エディター自体を変更できます。** Coder は code-server のソースコードを公開しているため、変更して独自のコピーをホストできます。"
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**まず拡張機能を確認しましょう。** Open VSX には、Pylance、Live Share、Microsoft の C# および C++ ツールなど、Microsoft の人気 VS Code 拡張機能の一部がありません。"
+      "h": "7e9efcdb2a25",
+      "t": "**Open VSX には Microsoft の最も人気のある VS Code 拡張機能の一部がありません。** Pylance、Live Share、および Microsoft の C# と C++ ツールはそこに掲載されていません。"
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -453,8 +453,8 @@
       "t": "Claude Code や Codex を使えますか？"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**Open VSX には、どちらの拡張機能も掲載されています。**Get からインストールするバージョンで動作するかは確認できていません。普段使っているものを、頼りにする前に試してみてください。"
+      "h": "104b08901221",
+      "t": "**はい、Open VSX からです。** どちらのエディタも Claude Code と Codex に対応しています。VS Code (OSS) では拡張機能は Microsoft Marketplace ではなく Open VSX から提供されます。"
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "VS Code の拡張機能を使うと、データベースブラウザーやライブプレビューなどのパネルを追加できます。"
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "VS Code では無料の拡張機能を使って Jupyter ノートブックを開けます。Open VSX に Jupyter が掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+      "h": "b40a4cba4e6a",
+      "t": "VS Code は無料の拡張機能で Jupyter ノートブックを開けます。VS Code (OSS) には Jupyter ノートブックファイル用のエディタが含まれていますが、セルを実行できるかどうかは私たちは確認していません。"
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "VS Code では、変更した複数のファイルをまとめて編集できます。検索結果からファイルを直接編集することはできません。"
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "VS Code には無料の httpYac 拡張機能があります。Open VSX にも掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+      "h": "6aab4ba5b26d",
+      "t": "VS Code には無料の httpYac 拡張機能があります。VS Code (OSS) でも Open VSX から同じように動作します。"
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "VS Code のライブ共同編集は確認できませんでした。VS Code (OSS) は CodeTogether に対応していると案内されています。無料セッションは最長1時間です。"
+      "h": "009887a8bc79",
+      "t": "VS Code では共同作業者は Microsoft の無料 Live Share 拡張機能を使います。VS Code (OSS) では Coder のガイドを通じて CodeTogether がサポートされ、無料セッションは最大 1 時間です。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "VS Code ではプロジェクトをコンテナー内で開けます。Open VSX には、Microsoft のこの機能用拡張機能は掲載されていません。\n\nVS Code (OSS) では、先にコンテナーをセットアップして、その中で code-server を実行します。"
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "VS Code ではサイドバーにテストと結果が表示されます。Agent-Native 版の VS Code (OSS) でテストを実行してデバッグできるかは確認できませんでした。"
+      "h": "2c32ee65b34f",
+      "t": "VS Code はサイドバーにテストと結果を表示します。VS Code (OSS) でもテストの実行とデバッグは同じように行えます。"
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "VS Code ではプロジェクト全体でシンボル名を変更したり、コードのブロックを関数にしたりできます。選べる操作は言語によって異なります。"
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "VS Code ではブレークポイントを設定できます。Open VSX に Python デバッガーが掲載されていますが、VS Code (OSS) でデバッグできるかは確認できませんでした。"
+      "h": "f47f1e8c4272",
+      "t": "どちらのエディタもブレークポイントでデバッグします。VS Code (OSS) では言語デバッガは Open VSX の拡張機能として提供されます。"
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "VS Code では、エージェントによる変更のうち1つを残し、ほかを破棄できます。"
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "VS Code は Claude Code と Codex に対応しています。Open VSX に両方の拡張機能が掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+      "h": "3fc385e03def",
+      "t": "どちらのエディタも Claude Code と Codex に対応しています。VS Code (OSS) では Microsoft Marketplace ではなく Open VSX から提供されます。"
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "どちらのエディターでも、別のコンピューターで実行中のサイトを開けます。"
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "VS Code には無料の Vim 拡張機能があります。Open VSX に Vim が掲載されていますが、VS Code (OSS) で動作するかは確認できませんでした。"
+      "h": "d8f0ab1053ac",
+      "t": "VS Code には無料の Vim 拡張機能があります。VS Code (OSS) では Open VSX から Vim をインストールします。"
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "評価対象外"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor は現在 Grok Build になっており、利用前にサインインが必要なため、所要時間を計測できませんでした。"
+      "h": "4693b95c5b1d",
+      "t": "Cursor が Grok Build になってからは、計測していません。"
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

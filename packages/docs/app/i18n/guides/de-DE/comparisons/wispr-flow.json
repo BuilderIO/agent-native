@@ -378,8 +378,8 @@
       "t": "Wispr Flow auf seiner Seite ansehen"
     },
     "orig:wispr-flow:ch[0].fit": {
-      "h": "a078dadd5a9e",
-      "t": "passt zu Ihnen, wenn Sie Offline-Diktat wollen, das an Ihrem Cursor mit entfernten Füllwörtern einfügt; prüfen Sie die Namen, die es schreibt, auch solche, die Sie zu seinem Vokabular hinzugefügt haben"
+      "h": "b57a06d90ecb",
+      "t": "passt zu dir, wenn du Offline-Diktat willst, das an deiner Cursorposition mit entfernten Füllwörtern eingefügt wird; es kann Namen falsch wiedergeben, selbst solche, die du zu seinem Vokabular hinzugefügt hast"
     },
     "orig:wispr-flow:ch[0].free": {
       "h": "a18d22d76d2b",
@@ -478,8 +478,8 @@
       "t": "**Auf Linux wurde der Name jedes Mal falsch geschrieben.** Unsere synthetische Stimme sagt Priya als pree-ya, das Hinzufügen des Namens zu ihrem Wortschatz änderte nichts, und ein gesprochenes neues Absatz blieb als Wörter stehen."
     },
     "cmp:wispr-flow:fb[1].take": {
-      "h": "515195e5670c",
-      "t": "Wählen Sie Hex, wenn Sie lokales Diktat mit von Ihnen kontrollierten Bereinigungsschritten wollen und Namen prüfen können, die es falsch versteht. Es gibt keine Telefon-App."
+      "h": "d5cb569f5a9d",
+      "t": "Wähle Hex, wenn du lokales Diktat mit Bereinigungsschritten willst, die du kontrollierst. Es hat den Namen in unserem Linux-Test jedes Mal falsch wiedergegeben, und es gibt keine Handy-App."
     },
     "cmp:wispr-flow:fb[2].love": {
       "h": "17920125207d",
@@ -490,20 +490,20 @@
       "t": "**Seine Zeichensetzung schwankte und Namen kamen falsch heraus.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten, „you know“ blieb, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern änderte nichts."
     },
     "cmp:wispr-flow:fb[2].take": {
-      "h": "21acbdb063af",
-      "t": "Wählen Sie Handy, wenn Sie kostenloses, vollständig offline laufendes Diktat wollen und keine Bereinigungsschritte brauchen. Prüfen Sie seine Zeichensetzung und Namen."
+      "h": "e67cf1d304f4",
+      "t": "Wähle Handy, wenn du kostenloses, vollständig offline arbeitendes Diktat willst und keine Bereinigungsschritte brauchst. Seine Zeichensetzung variierte in unserem Linux-Test zwischen den Versuchen, und es hat den Namen falsch wiedergegeben."
     },
     "cmp:wispr-flow:fb[3].love": {
       "h": "0eca3c1ce00d",
       "t": "**Es fügte offline am Cursor ein, mit während des Sprechens sichtbaren Wörtern.** In unserem Linux-Test lieferte OpenWhispr Text in einem leeren Dokument und einem nicht gesendeten Entwurf auf seiner On-Device-Route und arbeitete offline genauso weiter."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "d1bf8d983543",
-      "t": "**Die Bereinigung ist standardmäßig deaktiviert, und sein Wörterbuch kann das Standardmodell nicht steuern.** Füllwörter blieben in unserem Test bestehen, der Name kam bei jedem Versuch falsch heraus, und die gesprochene Formatierung blieb als Wörter stehen. Prüfe die Untertitelzeitangaben gegen das Audio. Als wir einen 10.7 Sekunden langen Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzelne SRT-Untertitelspur, die nur die ersten drei Sekunden abdeckte."
+      "h": "a5c4f77e6dbc",
+      "t": "**Die Bereinigung ist standardmäßig aus, und sein Wörterbuch kann das Standardmodell nicht steuern.** Füllwörter blieben in unserem Test drin, der Name kam bei jedem Versuch falsch heraus, und gesprochene Formatierung blieb als Wörter stehen. Als wir einen 10,7-Sekunden-Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzige SRT-Unterzeile, die nur die ersten drei Sekunden abdeckte."
     },
     "cmp:wispr-flow:fb[3].take": {
-      "h": "9a92125c838b",
-      "t": "Wählen Sie OpenWhispr, wenn Sie Bereinigung, Übersetzung und einen Assistenten wollen, mit lokalen Modellen oder Ihrem eigenen Anbieter-Schlüssel. Schalten Sie die Bereinigung selbst ein und prüfen Sie Namen."
+      "h": "e3fceb6407d1",
+      "t": "Wähle OpenWhispr, wenn du Bereinigung, Übersetzung und einen Assistenten willst, mit lokalen Modellen oder deinem eigenen Anbieter-Schlüssel. Die Bereinigung ist aus, bis du sie einschaltest, und es hat den Namen in unserem Test jedes Mal falsch wiedergegeben."
     },
     "cmp:wispr-flow:qa[0][0]": {
       "h": "335c8cae951c",
@@ -566,8 +566,8 @@
       "t": "Wispr Flow Preise"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
-      "h": "d9cd975794a8",
-      "t": "**Prüfe die Untertitelzeitangaben gegen das Audio.** Als wir einen 10.7 Sekunden langen Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzelne SRT-Untertitelspur, die nur die ersten drei Sekunden abdeckte."
+      "h": "00f7e70704ae",
+      "t": "**Exportierte Untertitel können nur einen Teil des Audios abdecken.** Als wir einen 10,7-Sekunden-Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzige SRT-Unterzeile, die nur die ersten drei Sekunden abdeckte."
     }
   }
 }

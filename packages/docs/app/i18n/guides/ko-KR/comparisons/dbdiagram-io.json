@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서가 너무 적음"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "dbdiagram.io는 설명하는 연결된 테이블 옆에 데이터베이스 스키마를 코드로 보여 줍니다"
     }
   }
 }

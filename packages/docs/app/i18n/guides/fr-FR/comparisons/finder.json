@@ -157,8 +157,8 @@
       "t": "**Ses ZIP omettent les fichiers liés, et nous n'avons vu aucun message.** Ces liens pointent vers d'autres fichiers ou dossiers. Sans eux, une application ou un projet de code peut cesser de fonctionner."
     },
     "alt:finder:app:rustyfiles.rev.bad[1]": {
-      "h": "084eb721fe84",
-      "t": "**Vérifiez la destination après un déplacement.** Le glisser-déposer a fonctionné lors de nos tests. Vous pouvez aussi copier des fichiers vers l’autre panneau depuis le menu."
+      "h": "2931572afaa1",
+      "t": "**Le glisser-déplacer entre les panneaux a fonctionné lors de nos tests.** Vous pouvez aussi copier des fichiers vers l’autre panneau depuis le menu."
     },
     "alt:finder:app:rustyfiles.rev.bad[2]": {
       "h": "6af4e50ac137",
@@ -365,8 +365,8 @@
       "t": "Les trois outils permettent de copier, déplacer et renommer des fichiers au quotidien. **RustyFiles et muCommander affichent deux dossiers côte à côte et ouvrent les archives ZIP sans les extraire**, tandis que Finder reste le mieux intégré à iCloud, AirDrop et au reste de votre Mac."
     },
     "cmp:finder:takeaway": {
-      "h": "fb590f7beef9",
-      "t": "**Gardez Finder** s’il répond à vos besoins, si vous utilisez beaucoup iCloud ou si votre Mac fonctionne sous une version antérieure à macOS 26.\n\n**Ajoutez RustyFiles à côté de Finder** si vous triez des photos, livrez des projets ou passez souvent d’un dossier à l’autre. Gardez une sauvegarde et vérifiez vos copies pendant que l’application Mac est en version bêta.\n\n**Ajoutez muCommander** si vous déplacez des fichiers entre des dossiers toute la journée, comparez des dossiers ou vous connectez à des serveurs. Il n’est pas disponible dans Apps & Mods.\n\nPensez à ForkLift si vous voulez deux panneaux dans une application Mac établie depuis plus longtemps et que payer ne vous dérange pas. Il n’est pas disponible dans Apps & Mods et nous ne l’avons pas évalué."
+      "h": "a48aeda53ecd",
+      "t": "**Restez avec Finder** s’il fait ce dont vous avez besoin, si vous vivez dans iCloud ou si votre Mac exécute une version antérieure à macOS 26.\n\n**Ajoutez RustyFiles à côté de Finder** si vous triez des photos, livrez des projets ou travaillez souvent entre deux dossiers. Son application Mac est encore en version bêta, et ses ZIP peuvent perdre des fichiers liés et les attributs exécutables.\n\n**Ajoutez muCommander** si vous déplacez des fichiers entre dossiers toute la journée, comparez des dossiers ou vous connectez à des serveurs. Il n’est pas dans Apps & Mods.\n\nRegardez ForkLift si vous voulez deux panneaux dans une application Mac établie depuis plus longtemps et si payer ne vous dérange pas. Il n’est pas dans Apps & Mods et nous ne l’avons pas noté."
     },
     "cmp:finder:method": {
       "h": "a30b8db13604",
@@ -505,8 +505,8 @@
       "t": "Puis-je confier mes fichiers à RustyFiles ?"
     },
     "cmp:finder:qa[0][1]": {
-      "h": "62fbb9b03a0b",
-      "t": "Finder a des décennies derrière lui.\n\nRustyFiles mérite plus de soin. **Utilisez-le pour regarder, trier et renommer, et vérifiez le résultat après une grosse copie ou un ZIP.** Gardez une sauvegarde, comme vous le devriez avec tout gestionnaire de fichiers. Quand vous déplacez quelque chose d'important, comptez les fichiers à l'autre extrémité avant de supprimer la première copie."
+      "h": "e223b2eb4e7e",
+      "t": "Finder a des décennies derrière lui.\n\n**RustyFiles peut omettre des fichiers liés et perdre les attributs exécutables dans ses ZIP.** Utilisez-le pour regarder, trier et renommer ; pour les applications et les projets de code, Finder est plus sûr."
     },
     "cmp:finder:qa[0][2]": {
       "h": "da417993d9c9",

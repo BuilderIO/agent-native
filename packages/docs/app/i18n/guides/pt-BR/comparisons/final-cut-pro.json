@@ -669,8 +669,8 @@
       "t": "A Magnetic Timeline da Apple mantém clipes conectados com uma tomada por padrão. **Não encontramos equivalente nos três editores baseados em faixas.** Todos os quatro documentam legendas SRT, então você pode trazer um arquivo de legendas mesmo se mudar seu jeito de editar."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "f47df1273dbd",
-      "t": "**Fique com o Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu um arquivo XML do Final Cut Pro intacto nos nossos testes.\n\n**Considere o Kdenlive se você filma com várias câmeras no Windows ou Linux.** Ele pode cortar entre ângulos durante a reprodução, mas não o testamos.\n\n**Escolha o Shotcut para uma edição com uma câmera e legendas.** Você pode importar um arquivo SRT ou baixar um modelo de fala no app, o que não testamos.\n\n**Experimente o FilmCraft em uma cópia de uma edição curta** se você conhece o layout do Premiere Pro. Seus criadores o chamam de alpha, e não abrimos os arquivos dele no Final Cut Pro."
+      "h": "ff9b88164025",
+      "t": "**Fique no Final Cut Pro se você precisa revisar bibliotecas existentes** ou depende da forma como clipes conectados se movem com uma cena. Nenhum dos editores gratuitos abriu um arquivo XML do Final Cut Pro intacto nos nossos testes.\n\n**Olhe o Kdenlive se você filma com várias câmeras no Windows ou no Linux.** Ele pode cortar entre ângulos durante a reprodução, mas nós ainda não o testamos.\n\n**Escolha o Shotcut para uma edição com uma única câmera e legendas.** Você pode importar um arquivo SRT ou baixar um modelo de voz no app, o que nós ainda não testamos.\n\n**Experimente o FilmCraft para uma edição curta e nova** se você conhece o layout do Premiere Pro. Os desenvolvedores dele chamam de alpha, e nós ainda não abrimos os arquivos dele no Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",

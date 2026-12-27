@@ -145,8 +145,8 @@
       "t": "**Der Fernzugriff muss eingerichtet werden.** Wenn Sie code-server selbst hosten, muss der Computer eingeschaltet bleiben und Sie müssen kontrollieren, wer eine Verbindung herstellen kann."
     },
     "alt:vs-code:app:code-server.rev.bad[1]": {
-      "h": "e3833415a4be",
-      "t": "**Prüfen Sie zuerst Ihre Extensions.** Wir haben Python und Jupyter in Open VSX gefunden, aber Pylance, Live Share sowie die C#- und C++-Tools von Microsoft fehlten."
+      "h": "4b691a356557",
+      "t": "**In Open VSX fehlen einige der beliebtesten Erweiterungen von Microsoft.** Pylance, Live Share und die C#- und C++-Tools von Microsoft sind dort nicht gelistet. Python und Jupyter schon."
     },
     "alt:vs-code:app:code-server.rev.bad[2]": {
       "h": "24cdcf774c58",
@@ -277,8 +277,8 @@
       "t": "**Ihre VS-Code-Erweiterungen bleiben zurück.** Zeds eigene Erweiterungen können kein benutzerdefiniertes Panel hinzufügen. Deshalb lassen sich manche Erweiterungen gar nicht dafür nachbauen."
     },
     "alt:vs-code:app:zed.rev.bad[1]": {
-      "h": "621d48399c34",
-      "t": "**Probieren Sie erst Ihr eigenes Projekt aus, bevor Sie wechseln.** Ein Python-Entwickler kehrte immer wieder zu PyCharm zurück. Eine andere Person fand, dass VS Code ein großes TypeScript-Projekt besser bewältigte."
+      "h": "37a144aaed54",
+      "t": "**Wer von PyCharm kommt, geht oft wieder zurück.** Ein Python-Entwickler ist immer wieder zu PyCharm zurückgekehrt. Ein anderer fand, VS Code komme mit einem großen TypeScript-Projekt besser zurecht."
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
       "h": "661f39694cfc",
@@ -325,8 +325,8 @@
       "t": "Ist Zed für Python geeignet?"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "ea854557a46a",
-      "t": "**Zed bietet für Python Fehlerprüfung, Formatierung und Debugging.** Testen Sie die virtuelle Umgebung Ihres Projekts und führen Sie die Tests aus, bevor Sie wechseln."
+      "h": "638d9d34d878",
+      "t": "**Zed deckt Fehlerprüfung, Formatierung und Debugging für Python ab.**"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -473,8 +473,8 @@
       "t": "Kann ich meine VS-Code-Einrichtung übernehmen?"
     },
     "alt:vs-code:compat.body": {
-      "h": "7af93199bf9e",
-      "t": "**Prüfen Sie vor dem Wechsel, ob Ihre unverzichtbaren Erweiterungen verfügbar sind.** Ein paar fehlende Tools können wichtiger sein als ein vertrautes Layout."
+      "h": "d2348d920b08",
+      "t": "**Ein paar fehlende Tools wiegen schwerer als ein vertrautes Layout.**"
     },
     "alt:vs-code:compat.evidence": {
       "h": "10edbe83cfcf",
@@ -1001,8 +1001,8 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor heißt jetzt Grok Build. Für die Nutzung ist eine Anmeldung erforderlich, deshalb konnten wir es nicht zeitlich messen."
+      "h": "4693b95c5b1d",
+      "t": "Wir haben Cursor nicht gestoppt, seit er zu Grok Build wurde."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
       "h": "51e3a01219f2",

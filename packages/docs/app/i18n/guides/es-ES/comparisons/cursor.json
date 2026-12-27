@@ -137,8 +137,8 @@
       "t": "**VS Code (OSS) es la opción más fácil para conservar sus hábitos y extensiones**, pero tendrá que añadir sus propias herramientas de IA en vez de esperar que incluya las de Cursor."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**El catálogo de extensiones te suena.** Cursor y code-server usan Open VSX, así que busca primero tus extensiones ahí. Comprueba que funcionan en VS Code (OSS) antes de cambiarte."
+      "h": "e9a9214d28cb",
+      "t": "**El catálogo de extensiones resulta familiar.** Cursor y code-server usan Open VSX, y una extensión incluida allí puede que aun así no funcione en VS Code (OSS)."
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed sobre atajos"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**Comprueba primero las extensiones en Open VSX** y conserva el editor anterior hasta que tengas las mismas herramientas."
+      "h": "62260cb19a67",
+      "t": "**Open VSX no incluye todas las extensiones de Microsoft.** Allí faltan Pylance, Live Share y las herramientas de C# y C++ de Microsoft."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "Sin registro público"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor ahora se llama Grok Build y te pide que inicies sesión antes de usarlo, así que no pudimos cronometrarlo."
+      "h": "4693b95c5b1d",
+      "t": "No hemos cronometrado Cursor desde que se convirtió en Grok Build."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

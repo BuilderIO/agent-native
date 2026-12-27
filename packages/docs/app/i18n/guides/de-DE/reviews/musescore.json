@@ -452,17 +452,13 @@
       "h": "c2c9d8d327e7",
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
     },
-    "rev:musescore:story:notation-and-parts.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "Eine Klavierpartitur mit dem Namen Harbor Prelude Study in MuseScore Studio. Eine blaue Linie bewegt sich durch die ersten Takte während der Wiedergabe und die Wiedergabe kehrt dann zum Anfang zurück."
-    },
     "rev:musescore:story:notation-and-parts.heading": {
       "h": "1296fa99565c",
       "t": "Kann MuseScore Studio schreiben, abspielen und Stimmen für ein Ensemble aufteilen?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "6db3af79c34b",
-      "t": "**Ja, mit verknüpften Stimmen und Live-Wiedergabe in jeder Ensemble-Größe.** Notenwerte sitzen entlang der oberen Toolbar neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur Takt für Takt in der Klavierstudie unten.\n\nJeder Spieler erhält außerdem einen verknüpften Stimm-Tab, wie in der Violoncello-Stimme von Beethovens Grosse Fuge unten, bereit für den Export als separate PDFs, Audio oder MusicXML ohne kostenpflichtige Edition."
+      "h": "62a383eb145d",
+      "t": "**Ja, mit verknüpften Stimmen und Wiedergabe.** Notenwerte sitzen entlang der oberen Symbolleiste neben Paletten für Dynamik und Artikulation, und die Wiedergabe folgt der Partitur im Eröffnungsclip Takt für Takt.\n\nJeder Spieler erhält außerdem einen Reiter für seine verknüpfte Stimme, wie in der Violoncello-Stimme von Beethovens Grosse Fuge unten, bereit zum Export als separate PDFs, Audio oder MusicXML ohne eine kostenpflichtige Edition."
     }
   }
 }
