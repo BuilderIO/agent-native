@@ -33,6 +33,7 @@ export const midjourneyTrial: Trial = {
         },
         {
           task: "Four more pictures",
+          actions: 4,
           ms: [387460, 389410, 393020],
           rounds: [1, 2, 3],
         },
@@ -53,6 +54,7 @@ export const midjourneyTrial: Trial = {
         },
         {
           task: "Four more pictures",
+          actions: 4,
           ms: [400160, 405360, 406410],
           rounds: [1, 2, 3],
         },

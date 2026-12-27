@@ -162,7 +162,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   ]);
   // oracle-change: The version and edition moved from the row to the method.
   expect(watermark?.note).toContain(
-    "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
+    "We saw none in Concat’s standard export or a six-second 4K clip, in desktop exports from Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
   );
   // oracle-change: The method says what FilmCraft does with captions instead of listing the seconds we checked.
   expect(guideData("capcut")?.method).toContain(
@@ -397,8 +397,8 @@ it("reviews an app from its guide's own feature list when the original has no co
 
 // oracle-change: Compositor has timings, so the review without any gets its own check.
 it("shows no timings on a review without performance text", () => {
-  // oracle-change: Immich now has measured times. Calendar still has no performance test.
-  const review = reviews.find(({ id }) => id === "calendar");
+  // oracle-change: Calendar now has measured times. Concat has no performance text.
+  const review = reviews.find(({ id }) => id === "concat");
   assert.isDefined(review);
   expect(review.performance).toBeUndefined();
   expect(reviewReport(review).trials).toEqual([]);

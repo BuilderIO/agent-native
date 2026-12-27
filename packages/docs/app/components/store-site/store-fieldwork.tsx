@@ -73,7 +73,7 @@ export type Trial = {
        */
       rounds?: number[];
       /** How many repeated actions each time adds up. One unless the job repeats. */
-      actions?: 1 | 4 | 7 | 8 | 20;
+      actions?: 1 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
       /** A wait our timer misses in every round. It counts in the grade, and the page shows the measured times. */
       addedMs?: number;
     }[];
