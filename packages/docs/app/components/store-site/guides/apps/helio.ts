@@ -154,6 +154,8 @@ export const helio: AppGuide = {
     },
   ],
   notes: {
+    "cut-clips":
+      "Ableton Live lets you split, trim and move audio on the timeline. Helio works with notes, not recordings.",
     loops: "Helio can repeat a stretch of the piece while you work on it.",
     microphone: "Helio works with notes, not recordings.",
     "midi-keyboard": "Press F12 to record in Helio.",

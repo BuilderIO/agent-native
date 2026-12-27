@@ -199,6 +199,40 @@ export const immich: AppGuide = {
       ],
     },
   ],
+  notes: {
+    "automatic-phone-backup":
+      "Both apps can back up photos automatically on iPhone and Android, and Immich lets you choose albums. You need the full version of Immich because your phone can’t connect to the copy available here.",
+    timeline:
+      "Use Immich’s timeline to jump to a month or year, or search Google Photos by date. A scan may show the date you scanned it.",
+    "search-by-what-s-in-the-photo":
+      "Try “beach” or “red car” in Google Photos. This search is off here, so you need the full version of Immich.",
+    "group-photos-by-face":
+      "Google doesn’t offer this in every region. The Agent-Native version of Immich has this turned off, so you need the full version.",
+    "albums-that-several-people-add-to":
+      "In the full version of Immich, invited editors can add photos and guests can upload through a link. The copy available here doesn’t accept connections from other devices.",
+    editing:
+      "Google has light, color and object-removal tools. Immich can crop, rotate and flip.",
+    "share-an-album-with-someone-who-has-no-account":
+      "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Agent-Native version of Immich.",
+    "memories-from-past-years":
+      "Google Photos and Immich bring back photos from earlier years.",
+    "map-of-where-photos-were-taken":
+      "Google’s map is in the phone app, not on the website. The Agent-Native version of Immich has its map turned off, so you need the full version.",
+    "share-automatically-with-a-partner":
+      "Google lets you choose people or a starting date, while Immich shares the whole library. We haven’t tried partner sharing in the copy of Immich available here.",
+    "question-in-own-words":
+      "Google’s Ask Photos answers full questions on phones, where it’s available. Immich needs a short description instead.",
+    "locked-folder":
+      "Google opens it with your phone’s lock or your password. Immich uses a PIN.",
+    "photos-stay-on-your-own-drive":
+      "Immich keeps your originals unchanged, but gives the files random names unless you turn on its Storage Template.",
+    "no-monthly-storage-limit":
+      "With Immich, the limit is the size of your drive.",
+    "easy-to-take-everything-with-you":
+      "Google sends zip files, with extras such as comments in separate files. Immich’s originals are already on your drive, but albums and people’s names stay in its database.",
+    "works-without-looking-after-a-server":
+      "With Immich, you or someone you trust installs updates and makes backups.",
+  },
   questions: [
     [
       "Is Immich really free?",

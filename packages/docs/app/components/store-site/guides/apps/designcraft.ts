@@ -225,6 +225,32 @@ export const designcraft: AppGuide = {
     },
   ],
   notes: {
+    "open-indd-files":
+      "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened lost text, and three were missing fonts.",
+    "paragraph-and-character-styles":
+      "Change a style in DesignCraft and the text that uses it updates. Both apps list support for styling text that matches a pattern, such as every price.",
+    "parent-pages":
+      "Put page numbers and repeating artwork on a parent page to update all the pages that use it.",
+    tables:
+      "DesignCraft handles headers, merged cells and tables that run over several pages. Some of InDesign’s table options are missing.",
+    "warnings-before-you-print-and-packaging":
+      "InDesign and DesignCraft list missing fonts, missing pictures and text that doesn’t fit, and can gather everything into one folder.",
+    "spelling-and-hyphenation-in-many-languages":
+      "DesignCraft has an English spelling dictionary. Other languages need a dictionary you install, and hyphenation covers about two dozen languages.",
+    "save-indd-files":
+      "DesignCraft can’t save an .indd file. Export IDML to send a layout back to InDesign.",
+    "share-a-link-for-comments":
+      "InDesign can collect comments on a web link. With DesignCraft, send a PDF.",
+    "see-each-ink-before-printing":
+      "Both apps let you preview one ink at a time, including spot colors.",
+    "epub-books":
+      "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages become pictures, so check the reading order separately.",
+    "contents-indexes-and-multi-file-books":
+      "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
+    "personalized-copies-from-a-spreadsheet":
+      "Both apps call this Data Merge. You can’t choose a spreadsheet here, so use InDesign or DesignCraft’s separate desktop app for a mailing.",
+    "indesign-plug-ins-and-scripts":
+      "DesignCraft supports its own scripts and AI assistants. InDesign plug-ins and scripts won’t run there.",
     "open-and-save-idml":
       "Both apps exchange layouts through IDML. Keep a separate copy of your endnotes because DesignCraft drops them on import.",
     "text-that-flows-from-frame-to-frame":

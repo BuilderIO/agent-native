@@ -105,6 +105,10 @@ export const openclaw: AppGuide = {
     ],
   ],
   original: "manus",
+  notes: {
+    "research-many": "Both apps can divide a large job among helpers.",
+    mcp: "Both apps can connect to outside tools through MCP, a shared standard for doing so.",
+  },
   stories: [
     {
       kind: "story",

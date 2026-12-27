@@ -118,6 +118,22 @@ export const clips: AppGuide = {
     },
   ],
   notes: {
+    trim: "Loom needs its Business plan. Clips lets you trim on a timeline for free.",
+    transcripts:
+      "Loom writes transcripts on every plan. Clips tries to transcribe on your device first. If that fails, it can use AI credits.",
+    ai: "Loom’s summaries and chapters need its Business + AI plan. In Clips they use AI credits, and Builder.io includes some for free.",
+    download:
+      "Loom’s free Starter plan doesn’t include downloads. Clips makes the MP4 in your browser, which may run out of memory if the edited video is longer than ten minutes.",
+    join: "Loom needs its Business plan. Clips joins recordings into one video of up to 2 GB, though we haven’t tried it with long ones.",
+    cleanup:
+      "Loom needs its Business + AI plan. In Clips an AI assistant does it, so you need an AI account.",
+    hide: "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box after recording, but nothing is hidden until you choose Burn in, which deletes the original for good. Watch the whole video before you share it.",
+    password: "Loom needs a paid plan. In Clips you add one when you share.",
+    storage:
+      "Loom keeps your videos for you. In Clips you connect Builder.io, which has a free tier, or storage of your own.",
+    logs: "Loom needs its Business + AI or Enterprise plan and its Chrome extension. Clips needs its free Chrome extension.",
+    phone:
+      "Loom has iPhone and Android apps. We couldn’t find a phone app to install for Clips.",
     length:
       "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer, and we found no 25-video limit with connected storage. We haven’t tried a long recording.",
     record:

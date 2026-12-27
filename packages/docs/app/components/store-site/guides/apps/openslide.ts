@@ -222,6 +222,14 @@ export const openslide: AppGuide = {
     ],
   ],
   notes: {
+    "pictures-and-charts":
+      "In PowerPoint for Mac, we added a picture and a chart that updated when its numbers changed. Open Slide’s terminal version can add pictures, but the Agent-Native version has picture insertion turned off. Charts require code.",
+    themes:
+      "PowerPoint themes and slide masters set colors, fonts and layouts. In Open Slide’s terminal version, an agent can apply a named theme’s fonts and colors across the deck.",
+    shapes:
+      "PowerPoint lets you type inside shapes and control their alignment and order. Open Slide can align and stack rectangles, rounded rectangles, ellipses and lines. We couldn’t confirm whether you can type inside them.",
+    tables:
+      "PowerPoint inserts an editable table. Open Slide has no button to add one, but you or a coding agent can write a table in the slide’s code.",
     "editable-pptx-files":
       "We found no PowerPoint importer in Open Slide’s code, though its release notes describe editable PowerPoint exports.",
     "live-editing": "With Open Slide, take turns with the files.",
