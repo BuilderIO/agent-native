@@ -17,7 +17,7 @@ export const drawdb: AppGuide = {
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "In drawDB you can design a database by drawing tables or typing DBML. **What changes when a colleague needs to edit the diagram with you?**",
+      "You’ve sketched out a database and a colleague wants to work on it with you. **What will it cost to edit the same diagram together?**",
     good: [
       "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",

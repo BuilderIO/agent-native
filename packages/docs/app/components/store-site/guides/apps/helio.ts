@@ -27,7 +27,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Name a scale in Helio and its notes light up across one big grid, so you can work out a melody and hear where it’s going. The app is free and does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**",
+      "Name a scale in Helio and its notes light up across one big grid, so you can work out a melody and hear where it’s going. It does much less than Ableton Live. **Would that help you finish the tune, or leave you stuck halfway through the song?**",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",
