@@ -1042,7 +1042,7 @@ const enUS = {
       "openpencil-merge-shades":
         "Match similar fills and strokes across a set of icons using the most common shade in each group.",
       "openpencil-simulate-colorblindness":
-        "See which red and green chart lines become indistinguishable without changing a single fill.",
+        "Preview your design as people with different color vision may see it.",
       "openslide-print-handouts":
         "Put three slides beside ruled note space on each PDF page.",
       "pdfcraft-find-duplicates":
