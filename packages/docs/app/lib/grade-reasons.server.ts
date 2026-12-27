@@ -124,13 +124,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    Concat: {
-      Compatibility: {
-        sentence:
-          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
-        status: "Not graded",
-      },
-    },
   },
   "alternatives/chatgpt": {
     ChatGPT: {
@@ -1226,11 +1219,6 @@ export const gradeReasons: Partial<
       },
     },
     Concat: {
-      Compatibility: {
-        sentence:
-          "Concat opened all four simple projects we made in CapCut. We couldn’t find ten published projects with their media. Four projects are too few for a grade.",
-        status: "Not graded",
-      },
       Performance: {
         sentence:
           "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",

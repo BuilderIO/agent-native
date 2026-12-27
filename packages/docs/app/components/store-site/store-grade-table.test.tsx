@@ -2165,3 +2165,16 @@ it("never says a graded app has no speed grade on any comparison or review panel
     expect(panel?.href).toBe("/apps/alternatives/autocad/#performance");
   }
 });
+
+it("counts the ten native CapCut projects for Concat alone", () => {
+  const guide = alternatives.find((g) => g.slug === "capcut");
+  assert(guide);
+  const row = guideScores(guide).rows.find((r) => r.app === "Concat");
+  assert(row);
+  const scored = guideScore(row);
+  expect(scored.compatibility).toMatchObject({ passed: 7, total: 10 });
+  expect(appValues(scored).cells[1]?.value).toBe(70);
+  expect(letterGrade(70)).toBe("C");
+  expect(scored.counted).toContain("Compatibility");
+  expect(fileGrade("capcut", "Shotcut")?.total).toBe(2);
+});
