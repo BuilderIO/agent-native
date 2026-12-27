@@ -845,8 +845,8 @@
       "t": "22. Dezember 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 und LibreOffice 26.8.3. Die Arbeitsmappe enthält 120,000 Zeilen und etwa 600,000 Formeln. Skripte erteilten jeden Befehl in den Mac-Apps. Die Zeiten enthalten nicht die Dauer, die ein Befehl bis zur jeweiligen App braucht. Jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste war, erhält die volle Punktzahl. Diese Regel für kleine Unterschiede haben wir nach diesen Durchläufen festgelegt. Ohne sie bekäme Excel eine D und LibreOffice Calc eine C. GridCraft bekäme weiterhin eine D. Wir haben die aktive App vor und nach jedem Schritt geprüft, dazwischen jedoch nicht."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "5fc4ee17e9d7",
-      "t": "Wir haben GridCraft für Mac gemessen. Get installiert die Webversion, deren Geschwindigkeit wir nicht gemessen haben."
+      "h": "c9865b807970",
+      "t": "Wir haben GridCraft für Mac getestet. Über Get wird die Web-Edition installiert, die wir separat gegen Google Sheets getestet haben."
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",

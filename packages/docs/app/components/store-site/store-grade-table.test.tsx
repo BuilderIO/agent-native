@@ -1760,11 +1760,11 @@ it("gives the same reason for a missing Overall in its panel as under the table"
 it.each([
   [
     "cursor",
-    "zed",
+    "code-server",
     "vs-code",
-    "B",
-    // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
+    "D",
+    // oracle-change: Only VS Code (OSS) still uses the December 24 test.
+    "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
   ],
   [
     "google-sheets",
@@ -1772,7 +1772,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The shorter note still distinguishes the timed Mac app from the web edition Get installs.
-    "GridCraft’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test. We timed GridCraft for Mac. Get installs the web edition, which we haven’t timed.",
+    "GridCraft’s speed grade comes from our test against Excel. In our separate test against Google Sheets, its web edition earned a C. We timed GridCraft for Mac. Get installs the web edition, which we timed separately against Google Sheets.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -1785,7 +1785,11 @@ it.each([
     const score = page.rows.find((item) => item.id === id);
     const original = guideScores(tested).rows.find((item) => item.id === id);
     assert(score && original && score.performance !== null);
-    expect(page.originalScores.performance).toBeNull();
+    // oracle-change: Cursor joined the three-editor trial on December 27.
+    // oracle-change: Google Sheets has its own speed test against GridCraft’s web edition.
+    expect(page.originalScores.performance?.toFixed(2)).toBe(
+      slug === "cursor" ? "15.22" : "71.12",
+    );
     expect(score.performance).toBe(original.performance);
     expect(letterGrade(score.performance)).toBe(letter);
     expect(score.performanceRange).toEqual(original.performanceRange);
@@ -1949,6 +1953,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: The OSS edition retains its separate December 24 test.
+    "vs-code":
+      "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
     "ableton-live":
       "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
     // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
@@ -1979,9 +1986,12 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     excel:
       "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
-    // oracle-change: Univer was graded against GridCraft on Linux. GridCraft and LibreOffice Calc keep their Excel (Mac) grades, so the note names both Mac tests and the Linux one.
+    // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
+    // oracle-change: Vikunja now uses the network trial against Todoist.
+    todoist:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     "google-sheets":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Univer Sheets was tested on Linux, GridCraft and LibreOffice Calc on a Mac. GridCraft ran in both, and its grade comes from the Mac.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
     illustrator:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Inkscape was tested on Linux, Adobe Illustrator, VectorCraft and SVG-Edit on a Mac. VectorCraft ran in both, and its grade comes from the Mac.",
     indesign:
@@ -2044,6 +2054,15 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Super Productivity keeps its December 26 grade.
+    "super-productivity":
+      "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: Both editors have a grade from separate Zettlr trials.
+    marktext:
+      "MarkText and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
+    // oracle-change: VS Code now has a new trial while the OSS edition retains the December 24 grade.
+    "code-server":
+      "VS Code (OSS) and VS Code were timed in separate tests, so their speed grades can’t be compared directly.",
     hyperframes:
       "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.

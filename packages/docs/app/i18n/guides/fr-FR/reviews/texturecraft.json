@@ -257,12 +257,8 @@
       "t": "Puis-je peindre à la main sur le modèle ?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**Bien pour placer des marques sur la texture plane, même si nous n'avons pas testé une tablette graphique.** Vous pouvez peindre sur la texture plane et voir où le trait arrive sur le modèle.\n\nUne marque que nous avons peinte sur la texture plane s'est reportée sur les cartes de couleur et de rugosité exportées. TextureCraft décrit aussi la peinture directe à travers les coutures sur le modèle sans marquer le dos.\n\n**La prise en charge du stylet est plus récente que celle de Painter.** Les notes de version de TextureCraft décrivent une prise en charge de la pression sur Mac et Linux, mais son guide l'exclut dans les navigateurs de bureau.\n\nUne personne dit qu'il est difficile de changer la taille de la brosse avec un stylet sans changer aussi la dureté. Adobe documente la pression pour la taille et le débit dans Painter.\n\nNous n'avons pas testé de tablette dans aucune des deux applications."
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "Fleur rouge et verte dessinée au crayon sur le côté d’un téléviseur dans TextureCraft"
+      "h": "8d4f7e8152d0",
+      "t": "**Bien pour placer des marques sur la texture plane, même si nous n'avons pas testé une tablette graphique.** Vous pouvez peindre sur la texture plane et voir où le trait arrive sur le modèle. Cela fonctionne aussi dans l’autre sens. Ce trait sur une sphère apparaît sur sa texture plane.\n\nUne marque que nous avons peinte sur la texture plane s'est reportée sur les cartes de couleur et de rugosité exportées. TextureCraft décrit aussi la peinture directe à travers les coutures sur le modèle sans marquer le dos.\n\n**La prise en charge du stylet est plus récente que celle de Painter.** Les notes de version de TextureCraft décrivent une prise en charge de la pression sur Mac et Linux, mais son guide l'exclut dans les navigateurs de bureau.\n\nUne personne dit qu'il est difficile de changer la taille de la brosse avec un stylet sans changer aussi la dureté. Adobe documente la pression pour la taille et le débit dans Painter.\n\nNous n'avons pas testé de tablette dans aucune des deux applications."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu d’avis"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft affichant une sphère blanche unie à gauche et sa texture plane vierge à droite. Le pointeur trace un large trait rouge foncé sur la sphère, qui apparaît aussi sur la texture plane, puis le trait est annulé."
     }
   }
 }

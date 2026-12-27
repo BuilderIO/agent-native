@@ -452,14 +452,6 @@
       "h": "fe8e421e0918",
       "t": "Comment configurer un projet dans Zettlr"
     },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora ne faisait pas partie de ce test. Nous avons chronométré MarkText et Zettlr sous Linux, trois séries chacun, et MarkText a exporté le HTML et le PDF beaucoup plus vite."
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "Sous Linux, **Zettlr a été le plus rapide pour couper le livre et l'enregistrer, tandis que MarkText a exporté le HTML et le PDF le plus vite.** Zettlr a coupé et enregistré en environ 0,3 seconde contre environ 3,6 dans MarkText. MarkText a exporté le HTML en moins d'une demi-seconde contre environ 4,6 dans Zettlr, et le PDF en environ 1,8 seconde contre environ 5,7 dans Zettlr. Dans les deux exports, chaque application a conservé chaque lettre du livre ; après l'opération de coupe, seule la dernière ligne du livre est restée, comme prévu."

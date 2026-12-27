@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "لإنشاء الإطارات السلكية وتصميم التطبيقات"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "ينشئ Graphviz Online تخطيطات للمخططات من النص، بينما تضع المحررات المرئية الأشكال، لذا يتطلب تغيير تسمية طريقة عمل مختلفة."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن الاختبار بعد"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "في OmniGraffle، يبقى الخط متصلًا بالشكل عند تحريكه. أما في Graphviz Online، فتكتب الروابط ولا يمكنك سحب الأشكال."

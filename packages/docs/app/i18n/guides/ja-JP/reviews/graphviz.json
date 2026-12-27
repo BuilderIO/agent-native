@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "ワイヤーフレームやアプリのデザインをお探しの方に"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online はテキストから図を自動配置しますが、ビジュアルエディターでは図形を配置します。そのため、ラベルを変更する手順は異なります。"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "OmniGraffle では、図形を動かしても線がつながったままです。Graphviz Online では接続を入力するため、図形をドラッグできません。"

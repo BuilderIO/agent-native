@@ -257,12 +257,8 @@
       "t": "可以直接在模型上手繪嗎？"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**在平面紋理上放記號很好用，不過我們尚未測試壓感筆平板。** 你可以在平面紋理上作畫，並看到筆觸落到模型的位置。\n\n我們在平面紋理上畫的記號傳到了匯出的顏色和粗糙度貼圖中。TextureCraft 也說明可以直接在模型上跨越接縫作畫，不會在背面留下記號。\n\n**壓感筆支援比 Painter 新。** TextureCraft 的發行說明提到 Mac 和 Linux 支援壓力，但其指南排除了桌面瀏覽器。\n\n有人說，用壓感筆很難只改筆刷大小而不改硬度。Adobe 在 Painter 的文件中提到用壓力控制大小和流量。\n\n我們在兩款應用程式中都沒有測試平板。"
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "TextureCraft 中畫在電視側面的紅綠蠟筆花朵"
+      "h": "8d4f7e8152d0",
+      "t": "**在平面紋理上放記號很好用，不過我們尚未測試壓感筆平板。** 你可以在平面紋理上作畫，並看到筆觸落到模型的位置。反過來也一樣。在球體上畫出的這一筆，也會出現在它的平面紋理上。\n\n我們在平面紋理上畫的記號傳到了匯出的顏色和粗糙度貼圖中。TextureCraft 也說明可以直接在模型上跨越接縫作畫，不會在背面留下記號。\n\n**壓感筆支援比 Painter 新。** TextureCraft 的發行說明提到 Mac 和 Linux 支援壓力，但其指南排除了桌面瀏覽器。\n\n有人說，用壓感筆很難只改筆刷大小而不改硬度。Adobe 在 Painter 的文件中提到用壓力控制大小和流量。\n\n我們在兩款應用程式中都沒有測試平板。"
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
@@ -495,6 +491,10 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報數量不足"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft 介面左側是一個純白球體，右側是它空白的平面紋理。指標在球體上畫出一道寬闊的暗紅色筆觸，平面紋理上也同步出現，隨後該筆觸被復原。"
     }
   }
 }

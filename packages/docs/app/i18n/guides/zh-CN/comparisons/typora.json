@@ -679,6 +679,10 @@
     "cmp:typora:speed[MarkText]": {
       "h": "2bd4d96556e3",
       "t": "我们在 Linux 上与 Zettlr 对比，计时了剪切并保存一本 1.8 MB 的书，以及导出 HTML 和 PDF。Typora 没有参加此次测试。"
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "2026年12月26日 · 来自与 Zettlr 的另一次单独测试。MarkText 没有参加那次测试，因此不要将这两个等级直接比较。"
     }
   }
 }

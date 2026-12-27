@@ -356,20 +356,20 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       };
     if (name === "Typora")
       return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        note: "Typora wasn't in this test.",
+        source: "typora",
+        replacesSourceNote: true,
+        note: "December 26, 2026 · From a separate test against Zettlr. MarkText wasn't in that test, so don't compare the two letters.",
       };
   }
-  if (slug === "cursor" && (name === "Zed" || name === "VS Code (OSS)"))
+  if (slug === "cursor" && name === "VS Code (OSS)")
     return {
       source: "vs-code",
-      note: "Speed grades for VS Code (OSS) and Zed come from our December 24 test against VS Code. Cursor wasn’t in that test.",
+      note: "VS Code (OSS) has its speed grade from our December 24 test. It wasn’t in the test with Cursor.",
     };
   if (slug === "google-docs" && name === "WordCraft")
     return {
       source: "word",
-      note: "WordCraft got its speed letter in our test with Microsoft Word. Google Docs wasn’t in that test.",
+      note: "This speed letter comes from our test with Microsoft Word, alongside LibreOffice Writer and ONLYOFFICE. In our separate test against Google Docs, WordCraft earned an A.",
     };
   if (slug === "google-docs" && name === "LibreOffice Writer")
     return {
@@ -442,7 +442,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   )
     return {
       source: "excel",
-      note: `${name}’s speed grade comes from our test against Excel. Google Sheets wasn’t in that test.`,
+      note: `${name}’s speed grade comes from our test against Excel. ${name === "GridCraft" ? "In our separate test against Google Sheets, its web edition earned a C." : "Google Sheets wasn’t in that test."}`,
     };
   // MySQL grades TablePlus only. Keep its local times and note beside DBeaver.
   if (slug === "tableplus" && name === "DBeaver" && speedGraded.has(slug))

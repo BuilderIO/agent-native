@@ -679,6 +679,10 @@
     "cmp:typora:speed[MarkText]": {
       "h": "2bd4d96556e3",
       "t": "Cronometramos el corte y el guardado de un libro de 1.8 MB y la exportación a HTML y PDF frente a Zettlr en Linux. Typora no estaba en esta prueba."
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "26 de diciembre de 2026 · De una prueba independiente frente a Zettlr. MarkText no estuvo en esa prueba, así que no compares las dos calificaciones."
     }
   }
 }

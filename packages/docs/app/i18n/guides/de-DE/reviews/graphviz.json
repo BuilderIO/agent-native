@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "für Wireframes und App-Designs"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online erstellt Diagramme aus Text, während Sie in visuellen Editoren Formen platzieren. Daher ist das Ändern einer Beschriftung mit unterschiedlichem Aufwand verbunden."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "In OmniGraffle bleibt die Linie an einer Form befestigt, wenn Sie diese verschieben. In Graphviz Online geben Sie die Verbindungen ein und können die Formen nicht ziehen."

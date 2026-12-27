@@ -452,14 +452,6 @@
       "h": "fe8e421e0918",
       "t": "كيفية إعداد مشروع في Zettlr"
     },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "لم يكن Typora ضمن هذا الاختبار. قمنا بقياس توقيت MarkText وZettlr على نظام Linux، ثلاث جولات لكل منهما، وصدر MarkText ملفي HTML وPDF بشكل أسرع بكثير."
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "على نظام Linux، **كان Zettlr الأسرع في قص الكتاب وحفظه، بينما كان MarkText الأسرع في تصدير HTML وPDF.** قص Zettlr الكتاب وحفظه في حوالي 0.3 ثانية مقابل حوالي 3.6 ثانية في MarkText. وصدر MarkText ملف HTML في أقل من نصف ثانية مقابل حوالي 4.6 ثانية في Zettlr، وملف PDF في حوالي 1.8 ثانية مقابل حوالي 5.7 ثانية في Zettlr. في كلا التصديرين احتفظ كل تطبيق بكل حرف من الكتاب؛ وبعد مهمة القص لم يتبق سوى السطر الأخير من الكتاب، كما هو مقصود."

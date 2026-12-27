@@ -728,14 +728,6 @@
       "h": "00ce8159e51f",
       "t": "كل ما في OmniGraffle Standard وPro"
     },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "يرتّب Graphviz Online المخططات من النص، بينما تضع المحررات المرئية الأشكال، لذا يتطلب تغيير تسمية إجراءً مختلفًا."
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن الاختبار بعد"
-    },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "t": "كما أن مظهره غير احترافي جدًا، لذا إذا احتجت يومًا إلى إعداد مخططات موجّهة للعملاء، فستواجه تشتتًا بين الأدوات."
@@ -771,6 +763,26 @@
     "cmp:omnigraffle:speed[Graphviz Online]": {
       "h": "b26494ebe49e",
       "t": "قِسنا Graphviz Online مقابل Mermaid Live Editor على Linux. لم يكن OmniGraffle ضمن هذا الاختبار."
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "ثلاث جولات لكل مهمة · 27 ديسمبر 2026"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "OmniGraffle وExcalidraw على جهاز Mac"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "e8fde60de8c1",
+      "t": "فتح Excalidraw الرسم المكوّن من 2,400 شكل في 0.92 ثانية. واستغرق OmniGraffle 9.80 ثوانٍ لمجرد عرض نافذته. واستغرق تكرار 10,000 شكل وحذفها أكثر من 10 ثوانٍ في OmniGraffle، وأقل من ثانية واحدة في Excalidraw."
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "27 ديسمبر 2026 · شغّلنا OmniGraffle 7.26.1 وExcalidraw في Chrome 159 على جهاز Mac واحد بنظام macOS 26.6.2. وحمّلنا Excalidraw قبل الانقطاع عن الإنترنت. وأنشأنا الرسومات نفسها بصيغة كل تطبيق الخاصة. وكان كلا التطبيقين يعملان بالفعل. وانتهى الفتح عند ظهور نافذة OmniGraffle لأننا لم نتمكن من تسجيل شاشته. أما في Excalidraw، فانتظرنا ظهور الرسم. وهذا يمنح OmniGraffle بداية أسبق. وكررنا الفتح بعد أن تضمن اختبار سابق تشغيل OmniGraffle.\n\nحددنا جميع الأشكال الـ 10,000 قبل بدء الساعة. وقسنا الوقت من ضغطة المفتاح حتى ظهور 20,000 شكل أو خلوّ اللوحة. وتحققنا من حالة التحديد في OmniGraffle ولوحة Excalidraw. وكانت أدوات التوقيت تعمل بالفعل، لذا لا تشمل الساعات بدء تشغيل البرامج النصية والانتظار. واستبدلنا النقل بالحذف قبل الجولة الأولى لأن نقل التحديد بضغطة مفتاح واحدة انتهى بمهلة زمنية في تجربة OmniGraffle. وأسقطنا تصدير PNG لأن التطبيقين بدآ الكتابة في مراحل مختلفة من مربع حفظ الحوار. وتناوبنا على أولوية التطبيق الأول واحتفظنا بالجولات الثلاث جميعها. وتراوحت أوقات الحذف في Excalidraw بين 144 و191 ms، بفارق 32.4% من الوسيط. وكان الفرق البالغ 47 ms ضمن هامشنا البالغ 100 ms."
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "51921ebf8714",
+      "t": "قارنّا توقيت OmniGraffle مقابل Excalidraw على جهاز Mac. وتوقف الفتح عند ظهور نافذة OmniGraffle. وتم توقيت Graphviz Online بشكل منفصل على نظام Linux."
     }
   }
 }

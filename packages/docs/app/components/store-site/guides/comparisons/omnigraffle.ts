@@ -1,10 +1,12 @@
 import { graphvizMermaidTrial } from "../graphviz-mermaid-performance";
+import { omniMacTrial } from "../omnigraffle-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffle: GuideData = {
   slug: "omnigraffle",
   trial: graphvizMermaidTrial,
+  additionalTrials: [omniMacTrial],
   grid: {
     apps: ["OmniGraffle", "Excalidraw", "Graphviz Online"],
     rows: [
