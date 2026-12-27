@@ -34,7 +34,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
-          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade.",
+          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade. In a [separate test of three other PDF jobs](https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/onlyoffice-pdfcraft/README.md), ONLYOFFICE got a C and PdfCraft an A.",
         status: "Not graded",
       },
     },
@@ -79,23 +79,11 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    PostHog: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
     Umami: {
       Compatibility: {
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2465,20 +2453,6 @@ export const gradeReasons: Partial<
         sentence:
           "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
         status: "Too few reports",
-      },
-    },
-    PostHog: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
-      },
-    },
-    Umami: {
-      Performance: {
-        sentence:
-          "We timed PostHog and Umami on Linux. Only two tasks took long enough to count. We need three for a speed grade.",
-        status: "Not graded",
       },
     },
   },

@@ -592,6 +592,15 @@ it("grades Adobe Acrobat and PdfCraft on one 600-page PDF and leaves ONLYOFFICE 
     rows.find((row) => row.app === app)?.performance;
   expect(speed("PdfCraft")).toBeCloseTo(98.36, 2);
   expect(speed("ONLYOFFICE Document Editor")).toBeNull();
+  const separate = fieldwork?.additionalTrials?.at(0);
+  assert(separate?.apart);
+  const [office, pdfcraft] = speedRatios(
+    separate.runs.map(({ app }) => app),
+    separate,
+  );
+  assert(office && pdfcraft);
+  expect(100 / office).toBeCloseTo(70.047861, 5);
+  expect(100 / pdfcraft).toBe(100);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
@@ -1034,19 +1043,35 @@ it("grades only NoteCraft and AFFiNE on the OneNote guide and NoteCraft review",
   ]);
 });
 
-// oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
-it.each(["amplitude", "powerpoint"])(
-  "publishes no timing or speed grade for %s",
-  (slug) => {
-    const data = storeFieldwork("en-US", slug);
-    assert.isDefined(data?.grid);
-    expect(data.trial).toBeUndefined();
-    expect(data.additionalTrials).toBeUndefined();
-    expect(speedRatios(data.grid.apps, data.trial)).toEqual(
-      data.grid.apps.map(() => null),
-    );
-  },
-);
+// oracle-change: The Linux trial now has three qualifying tasks for both self-hosted apps.
+it("grades self-hosted PostHog and Umami and leaves Amplitude untimed", () => {
+  const guide = alternatives.find((page) => page.slug === "amplitude");
+  const review = reviews.find((item) => item.id === "posthog");
+  assert(guide && review);
+  const { originalScores, rows } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(rows.find((row) => row.app === "PostHog")?.performance).toBeCloseTo(
+    67.39,
+    2,
+  );
+  expect(rows.find((row) => row.app === "Umami")?.performance).toBeCloseTo(
+    24.43,
+    2,
+  );
+  const report = reviewReport(review);
+  expect(report.score.performance).toBeCloseTo(67.39, 2);
+  expect(report.originalScores.performance).toBeNull();
+});
+
+it("publishes no timing or speed grade for PowerPoint", () => {
+  const data = storeFieldwork("en-US", "powerpoint");
+  assert.isDefined(data?.grid);
+  expect(data.trial).toBeUndefined();
+  expect(data.additionalTrials).toBeUndefined();
+  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
+    data.grid.apps.map(() => null),
+  );
+});
 
 // oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.
 it("grades InDesign and DesignCraft on one long book and Scribus in a separate Linux test", () => {
