@@ -102,6 +102,12 @@ export const todoistAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
         },
+        {
+          src: "/store-preview/guides/super-productivity/bakery.webp",
+          alt: "Super Productivity estimates 3 hours and 45 minutes for six tasks to open a bakery, including baking cardamom buns and setting up the coffee station",
+          width: 1920,
+          height: 1550,
+        },
       ],
       review: {
         intro:
@@ -184,10 +190,6 @@ export const todoistAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/todoist/timeline-vikunja.webp",
           alt: "Vikunja with ten exhibition tasks as bars on a timeline from December 21 to 30",
-        },
-        {
-          src: "/store-preview/guides/todoist/board-vikunja.webp",
-          alt: "Vikunja with the exhibition tasks as cards on a board",
         },
         {
           src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
