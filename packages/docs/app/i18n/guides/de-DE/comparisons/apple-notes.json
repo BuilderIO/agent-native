@@ -65,8 +65,8 @@
       "t": "Kann ich eine andere App testen und trotzdem zurückkehren?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "5309adafe7a8",
-      "t": "Ja. Lassen Sie Ihre alten Notizen, wo sie sind, während Sie die neue App testen. Apples Anleitung sagt, Notes kann einen Ordner mit Markdown-Dateien importieren und seine Unterordner behalten. Prüfen Sie, ob alle Ihre Notizen angekommen sind, bevor Sie Kopien löschen."
+      "h": "bca831695fe3",
+      "t": "**Behalten Sie die Originale, während Sie eine andere App ausprobieren.** Apple Notes auf einem Mac kann einen Ordner mit Markdown-Dateien importieren und dessen Unterordner beibehalten. Prüfen Sie, ob alle Ihre Notizen angekommen sind, bevor Sie Kopien löschen."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,8 +297,8 @@
       "t": "0 von 20 Notizen bestanden"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "265bde409073",
-      "t": "Keine der 20 getesteten Notizen hat bestanden. Um zu bestehen, musste eine Notiz in AFFiNE richtig aussehen, eine kleine Bearbeitung behalten und in Apple Notes wieder richtig aussehen. Für eine Notiz hat AFFiNE gar kein Dokument erstellt."
+      "h": "eccfde6105d8",
+      "t": "Keine der 20 getesteten Notizen bestand den Test. Dafür musste eine Notiz in AFFiNE richtig aussehen, eine kleine Änderung behalten und anschließend wieder in Apple Notes richtig aussehen. Bei einer Notiz **erstellte AFFiNE überhaupt kein Dokument**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "b2adb9b14518",

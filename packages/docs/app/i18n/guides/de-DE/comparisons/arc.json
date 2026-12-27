@@ -421,8 +421,8 @@
       "t": "Im Importcode aufgeführt, nicht ausprobiert"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "t": "In den Versionshinweisen und im Code beschreibt Zen den Import von Arbeitsbereichen, angehefteten Tabs, Ordnern und Tabnamen. Nicht angeheftete Tabs werden übersprungen. Arcs Linkliste enthält diese Seiten."
+      "h": "f7f7cf79cc65",
+      "t": "In den Release Notes und im Code von Zen wird der Import von Spaces, angehefteten Tabs, Ordnern und Tab-Namen beschrieben. **Nicht angeheftete Tabs werden übersprungen**, und Arcs Linkliste deckt sie ab."
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",

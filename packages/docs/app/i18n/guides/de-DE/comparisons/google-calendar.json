@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Mit Google Calendar können andere bereits Termine mit Ihnen vereinbaren. Thunderbird ist eine kostenlose Kalender-App, die Ihre Google-Termine auf dem Computer anzeigen kann.\n\nWir entwickeln Agent-Native Calendar, das mit denselben Kalendern funktioniert. **Was bringt es Ihnen, eine zweite App zu öffnen, und wann reicht Google Calendar aus?**"
+      "h": "a80a46659d0d",
+      "t": "**Überlegen Sie, eine zweite Kalender-App zu öffnen? Was würde sie Ihnen bieten, das Google Calendar nicht schon kann?** Mit Google Calendar können andere Personen Termine mit Ihnen vereinbaren. Thunderbird ist eine kostenlose Kalender-App, die Ihre Google-Termine auf Ihrem Computer anzeigen kann. Agent-Native Calendar, das wir entwickeln, funktioniert mit denselben Kalendern."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",

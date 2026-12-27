@@ -349,8 +349,8 @@
       "t": "Formen verloren"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "e4096ea31480",
-      "t": "Alle 20 eingefügten Boards aus tldraw kamen nur als Klartext an. Sie müssen die Boxen und Pfeile in Excalidraw neu zeichnen."
+      "h": "6cd521271077",
+      "t": "Alle 20 aus tldraw eingefügten Boards kamen **nur als reiner Text** an. Sie müssen die Kästen und Pfeile in Excalidraw neu zeichnen."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",

@@ -357,8 +357,8 @@
       "t": "Zum Rückgängigmachen ist ein Git-Projekt nötig"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "OpenCode verwendet AGENTS.md, wenn ein Ordner beide Dateien enthält. Im Claude-Agent-Modus überspringt OpenCode die Anweisungen für Claude Code. Beim Rückgängigmachen werden ignorierte Dateien und neue Dateien über 2 MB übersprungen."
+      "h": "9efc7f6faa15",
+      "t": "OpenCode verwendet AGENTS.md, wenn ein Ordner beide enthält, und im Claude-Agent-Modus werden Claude-Code-Anweisungen übersprungen. Rückgängig überspringt ignorierte Dateien und **neue Dateien über 2 MB**."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",

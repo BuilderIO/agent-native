@@ -293,16 +293,16 @@
       "t": "GitHub, 2026"
     },
     "alt:photoshop:app:compositor.rev.q[1].text": {
-      "h": "b833b3b6eb19",
-      "t": "Ich probiere es immer wieder aus, weil es schnell startet und übersichtlich aussieht, stoße aber jedes Mal auf Probleme im Arbeitsablauf."
+      "h": "9671133bbd36",
+      "t": "Es scheint, als hätte der Entwickler ausdrücklich entschieden, Sequoia OS 15.x nicht zu unterstützen. Daher läuft Compositor auf meinem M1 iMac derzeit nicht, obwohl es eine Universal-Binary ist."
     },
     "alt:photoshop:app:compositor.rev.q[1].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
     },
     "alt:photoshop:app:compositor.rev.q[2].text": {
-      "h": "7dce843aa285",
-      "t": "Ich nutze derzeit das aktualisierte Mac OS Sequoia 15.8.1, und Compositor lässt sich überhaupt nicht öffnen."
+      "h": "b833b3b6eb19",
+      "t": "Ich probiere es immer wieder aus (weil es schnell startet und aufgeräumt aussieht), stoße aber jedes Mal auf Probleme im Arbeitsablauf."
     },
     "alt:photoshop:app:compositor.rev.q[2].source": {
       "h": "8bdfbd742036",
@@ -429,8 +429,8 @@
       "t": "PhotoCraft-Bild: die Webversion."
     },
     "orig:photoshop:plans": {
-      "h": "873860921376",
-      "t": "Ein Wechsel des Editors **spart Ihnen nichts**, wenn Sie für Lightroom weiterhin den Adobe Photography-Plan nutzen. Der US-Plan umfasst Photoshop und Lightroom für $19.99 pro Monat, monatlich abgerechnet bei jährlicher Vertragsbindung.\n\nPreise im Dezember 2026 geprüft."
+      "h": "203c94b75c74",
+      "t": "Adobes Photography-Abo umfasst Photoshop und Lightroom für **$19.99 pro Monat** in den USA. Die Abrechnung erfolgt monatlich bei einer jährlichen Vertragsbindung.\n\nWenn Sie das Abo wegen Lightroom behalten, sparen Sie durch einen Wechsel des Bildbearbeitungsprogramms nichts. Preise geprüft im Dezember 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",

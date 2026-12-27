@@ -377,8 +377,8 @@
       "t": "Nur IDML. Alle neun Layouts mit verknüpften Bildern schlugen fehl, auch wenn nicht immer die Bilder die Ursache waren."
     },
     "alt:indesign:compat.table.row[0].c[3]": {
-      "h": "7a5603df82d9",
-      "t": "Alle vier .indd-Dateien ließen sich öffnen, aber Text ging verloren. Selbst bei installierten Schriftarten schnitten drei Rahmen Text in einer 28-seitigen Broschüre ab."
+      "h": "7aa6775aec1c",
+      "t": "Alle vier .indd-Dateien wurden geöffnet, aber der Text ging verloren. Trotz installierter Schriftarten **wurde der Text in drei Rahmen abgeschnitten** in einem 28-seitigen Heft."
     },
     "alt:indesign:compat.table.row[1].c[0]": {
       "h": "6f748bedd3b5",
