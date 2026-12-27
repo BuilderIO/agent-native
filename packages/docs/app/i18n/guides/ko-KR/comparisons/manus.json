@@ -633,8 +633,8 @@
       "t": "Victoria와 Vancouver의 비용을 비교하는 표가 있는 OpenClaw 채팅과 이후 운임이 내렸다는 알림"
     },
     "orig:manus:perf.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus는 타이핑 속도가 더 빨랐고, OpenClaw는 화면을 더 빠르게 전환했습니다. 두 데스크톱 앱에서 모두 메시지 입력창과 메뉴를 테스트했습니다. 어느 어시스턴트가 더 빨리 답변하는지는 측정하지 않았습니다."
+      "h": "890dd7b9a819",
+      "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
     },
     "orig:manus:perf.scope": {
       "h": "bec2f0036a3f",
@@ -657,8 +657,8 @@
       "t": "한 대의 Mac에서 작업당 중간 시간 · 타이핑과 삭제 5라운드, 전환 3라운드 · 2026년 12월 27일"
     },
     "cmp:manus:trial.summary": {
-      "h": "3c9b53a9dfff",
-      "t": "Manus는 타이핑 속도가 더 빨랐고, OpenClaw는 화면을 더 빠르게 전환했습니다. 두 데스크톱 앱에서 모두 메시지 입력창과 메뉴를 테스트했습니다. 어느 어시스턴트가 더 빨리 답변하는지는 측정하지 않았습니다."
+      "h": "890dd7b9a819",
+      "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
     },
     "cmp:manus:trial.method": {
       "h": "b06aeabb0448",
@@ -669,12 +669,12 @@
       "t": "Manus와 OpenClaw의 메시지 입력창과 메뉴를 비교했습니다. AI 응답 시간은 측정하지 않았습니다."
     },
     "cmp:manus:trial.gn[OpenClaw]": {
-      "h": "0ecfbe6244c8",
-      "t": "이 등급은 Manus와의 테스트에서 나온 것입니다. 터미널 명령어를 별도로 테스트한 결과에서는 OpenClaw가 Hermes Agent를 상대로 C를 받았습니다."
+      "h": "e22ec41ddf72",
+      "t": "OpenClaw는 Manus를 상대로 데스크톱 컨트롤에서 B를, Hermes Agent를 상대로 터미널 명령에서 C를 받았습니다. 표에는 데스크톱 성적이 나와 있습니다."
     },
     "cmp:manus:trial.gn[Hermes Agent]": {
-      "h": "6ed31380941c",
-      "t": "이 등급은 OpenClaw와의 별도 테스트에서 나온 것입니다. Hermes Agent와 Manus의 대결 시간은 측정하지 않았습니다."
+      "h": "d5dc5b0b8ab8",
+      "t": "Hermes Agent는 OpenClaw를 상대로 터미널 명령에서 B를 받았습니다. Hermes Agent와 Manus의 대결은 시간을 재지 않았습니다."
     },
     "cmp:manus:add[0].method": {
       "h": "182fb2d385d0",
