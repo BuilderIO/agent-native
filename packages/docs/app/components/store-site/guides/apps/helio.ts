@@ -147,7 +147,7 @@ export const helio: AppGuide = {
       body: "**Yes. You can save versions inside a project**, so trying a new idea doesn’t mean losing the old one or keeping a folder full of copies.\n\nYour current work is kept too. When we changed a melody and quit Helio, the edit was still there when we came back.\n\nKeep a backup of the project somewhere else too.",
       images: [
         {
-          label: "Helio, before we closed it",
+          label: "Helio with one note raised",
           src: "/store-preview/guides/helio/notes-helio.webp",
           alt: "A sixteen-note melody in Helio with the highest note raised and selected",
         },
