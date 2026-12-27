@@ -1044,11 +1044,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Ask your assistant about the pages you choose, and **see exactly what will be shared before anything is sent**.",
     points: [
-      "Pick the tabs that matter instead of sharing your whole browsing session.",
-      "Edit what goes to the assistant before you send it.",
+      "Only checked tabs are read, and URL query parameters are stripped from links.",
+      "Nothing sends on its own: you edit the message, copy it and paste it into your chat.",
     ],
     howTo:
-      "Choose Ask across tabs, pick the pages to ask about, review exactly what will be shared, then send.",
+      "Choose Ask across tabs, check the tabs you want, click Edit message and copy it into chat.",
   },
   "zen-link-scrolling": {
     intro:
@@ -1084,10 +1084,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Give one site its own reading style**, with a type size and contrast that stay saved for that site.",
     points: [
-      "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
+      "Other sites stay unchanged, and Reset returns the current site to its original look.",
     ],
     howTo:
-      "Choose Site reading styles and save a type size and contrast setting for that site.",
+      "Choose Site reading styles, adjust the page and click Save for site.",
   },
   "appflowy-assistant": {
     intro:
@@ -1511,7 +1511,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Undo and redo in the editor update the preview too.",
     ],
     howTo:
-      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right.",
+      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette.",
   },
   "vscode-agent-workbench": {
     intro:
@@ -1926,22 +1926,22 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Pin the current values of loaded number tiles**, refresh the dashboard, and see a signed change badge on each tile. The baseline stays in this dashboard view only and is never saved to the shared dashboard.",
     points: [
       "Only loaded number tiles with numeric results are pinned. Charts and tiles loaded later stay unchanged.",
-      "Each badge shows the change since pinning. Hover shows the pinned value.",
+      "Hover a badge to see the pinned value.",
       "Changing filters, variables or dates, closing the view, or choosing Clear baseline removes it.",
     ],
     howTo:
-      "Wait for the number tiles to load, then choose Customize → Pin baseline, or Edit → Pin baseline when the Edit menu is visible. Refresh to compare, and choose Clear baseline to remove it.",
+      "Wait for the number tiles to load, then choose Customize → Pin baseline (or Edit → Pin baseline) and refresh to compare.",
   },
   "posthog-rotate-dashboards": {
     intro:
       "**Rotate through several dashboards in fullscreen on a shared screen**, each for 30 seconds, 60 seconds or 2 minutes. Each dashboard keeps its own filters, and the rotation lasts only for this session.",
     points: [
-      "Pick at least two dashboards from the current project. The current dashboard is selected first.",
+      "Needs at least two dashboards from the current project; the current one starts selected.",
       "Dashboards appear in selection order and repeat until you stop.",
       "Press Escape or exit fullscreen to stop on the dashboard you are viewing.",
     ],
     howTo:
-      "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation.",
+      "In the Edit menu, choose Fullscreen → Rotate dashboards (or open Fullscreen in the standard header), pick the dashboards and interval, and click Start rotation.",
   },
   "drawdb-copy-join": {
     intro:
