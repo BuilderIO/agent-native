@@ -2017,16 +2017,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Review → Find repeats. Use Previous and Next to compare matches, then press Esc to return to your original selection.",
   },
   "wordcraft-check-acronyms": {
-    intro:
-      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to **jump to that first use and review it in context**.",
+    intro: "Spot **acronyms you use before spelling them out**.",
     points: [
-      "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
-      "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
-      "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out.",
-      "No edits are made, and Escape restores your original selection.",
+      "WordCraft flags the first API even if you explain it later. It recognizes both “application programming interface (API)” and “API (application programming interface)” at first use.",
+      "It checks short uppercase terms in the document body and skips all-caps paragraphs of two or more words. Definitions without parentheses can still trigger a warning.",
     ],
     howTo:
-      "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
+      "Choose Review → Check acronyms. Select a result to highlight it without changing the text, then press Esc to restore your selection.",
   },
   "filmcraft-copy-chapters": {
     intro:
