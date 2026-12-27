@@ -77,7 +77,7 @@ export const wordcraft: AppGuide = {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
             { status: "partial", text: "9 of 12 came back right" },
-            "In one of the three documents that looked different, a table lost its black shading. White headings came back as black text on white.",
+            "**Only 4 of 12 looked right in both apps.** That’s what the grade measures. In one of the three that came back wrong in Word, a table lost its black shading and its white headings turned black on white.",
           ],
         },
         {
