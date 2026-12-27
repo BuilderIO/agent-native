@@ -161,9 +161,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "To draw a tiny game character, zoom in until you can place each pixel with the pencil. Fill the outline with a color from the palette, then zoom back out to see whether the face is still easy to read.",
   ],
   cadcraft: [
-    "Draft 2D floor plans and technical drawings to scale. **Place each line by its coordinates** and add dimensions for the person building the part.",
-    "A hatch pattern can fill a panel while leaving the mounting holes clear. You can still adjust the pattern after reopening the DXF.",
-    "The pre-alpha version available here can’t open DWGs or link other drawings. Ask for a DXF and save before closing the tab because there’s no autosave.",
+    "Draw a floor plan or a part at full size, then **print a scaled view without resizing the drawing**. Add dimensions so a builder can check the measurements.",
+    "On a panel with mounting holes, a hatch can mark the material and leave the holes clear. You can adjust the pattern after reopening the DXF.",
+    "Ask for a DXF with any background drawings included. The pre-alpha version here can’t open DWGs or link other drawings, though the separate desktop app can.",
+    "Save before you close the tab. There’s no autosave.",
   ],
   graphviz: [
     "Graphviz Online **maps connections automatically**, which is handy for tracing dependencies in a software project. You describe the connections in DOT text, and Graphviz decides where the boxes and arrows go.",
@@ -245,9 +246,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
-    "Browse on the same engine as Chrome without the ad clutter. **Shields block third-party ads and trackers from the first page**, and Chrome Web Store extensions install directly, including uBlock Origin in settings.",
-    "If your Chrome extensions and bookmarks matter most, import your bookmarks, keep Chrome installed for now, and check that your passwords and everyday sites work in Brave before you make it your default.",
-    "Brave does not sync through your Google Account, so link your phone and computer with Brave’s own private code instead. Optional extras such as a VPN and Brave Origin cost extra.",
+    "Brave uses the same browser engine as Chrome and blocks third-party ads and trackers by default. If a page stops working, **adjust Shields for just that site**.",
+    "Check that your passwords and everyday sites work before you switch. You can install extensions from the Chrome Web Store or get the original uBlock Origin from Brave’s extension settings.",
+    "To sync tabs and passwords with your phone, use Brave’s private sync code instead of your Google Account.",
+    "The VPN costs extra. Brave Origin is free on Linux and costs extra on Mac and Windows.",
   ],
   "code-server": [
     "Run VS Code (OSS) in a browser on a machine you host through code-server. You can adapt the editor itself and **share one setup across devices**.",
@@ -260,10 +262,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "There is no Windows version. You change settings by editing a text file, and on Linux your tabs and panes do not reopen where you left them.",
   ],
   posthog: [
-    "PostHog brings product analytics together in one place: dashboards and funnels built from your events, session recordings, and errors grouped into issues your team can assign. Most of PostHog is MIT licensed, so you can also self-host it when data must stay on your servers.",
-    "When signups dip, **follow the funnel into a session recording to see where people struggle**, then turn an error into an issue and assign it to an engineer. You can start on the free allowance without a card.",
-    "It is a lot to learn if you only need a visitor count. Hosting your own copy makes you the administrator, with some enterprise features missing and no paid support.",
-    "Moving from Amplitude takes more than a free account: importing history needs a paid plan, and saved charts and dashboards need rebuilding.",
+    "Connect your PostHog Cloud account to see which features people use and where they leave. When signups dip, **open a session recording from the funnel** to see what happened at that step.",
+    "PostHog groups errors into issues you can assign to an engineer. You can start without a card, but once you reach the free limit, PostHog drops new events until the allowance renews.",
+    "Most of PostHog is MIT licensed. You can host it separately on your own servers, but you’ll manage it yourself without paid support or some enterprise features.",
+    "Moving from Amplitude? You need a paid plan to import past events, and you’ll have to rebuild saved charts and dashboards.",
   ],
   rustyfiles: [
     "Keep two folders side by side on your Mac so you can sort files with both in view. You can also **browse inside a ZIP without unpacking the whole archive first**.",
@@ -304,8 +306,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You can import mail you saved as .eml or .mbox files and read it on your computer, but this version can’t connect to a live Gmail or Outlook account or send mail. For that, get MailCraft’s separate free desktop app for Windows, Mac or Linux from its maker.",
   ],
   "open-webui": [
-    "Open WebUI is a chat workspace where you choose the model behind your answers. **Run a model on your own computer**, or connect a provider you already use, and switch models mid-chat without starting a new thread.",
-    "The app is free, but you supply the models and look after the setup, and if you use a remote model your messages go to that provider. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
+    "Choose the model behind every answer, and **switch models mid-chat without starting a new thread**. You supply the local models or provider keys, and any remote model receives the messages you send it.",
+    "The version here starts offline with update checks off and leaves out document search. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
     "Chat with an AI assistant from the Control UI on your own computer. Watch tool runs as they work and **manage local sessions without sending your setup to a hosted service**.",

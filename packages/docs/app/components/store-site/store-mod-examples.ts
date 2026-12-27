@@ -147,7 +147,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
     heading: "Move your main color to the front", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
+      "If indigo replaces teal as your main brand color, Shift+click the indigo swatch to move it to the front. A plain click applies the color without changing the order.",
   },
   "lightcraft-blink-compare": {
     intro:
