@@ -154,7 +154,7 @@ export async function loader({
     const note = localizedFieldwork?.trial?.gradeNotes?.[name];
     if (!hidePairedSpeed && source && row.performanceNote === source) {
       if (note && note !== source) {
-        if (!trial?.pairedGradeNotice) translatedNotes.add(name + ": " + note);
+        if (!trial.pairedGradeNotice) translatedNotes.add(name + ": " + note);
         return localizedSpeed(row, false, note);
       }
       if (trial.translatedNotes?.length) {
