@@ -351,6 +351,16 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       note: `FilmCraft got its speed letter in our test with CapCut. Final Cut Pro wasn’t in that test. ${filmcraftNote} That web edition stopped working twice with 4K files while we prepared another test. ${startScreens}`,
       replacesSourceNote: true,
     };
+  // The Concat review shows two apps from the CapCut test, so it borrows both.
+  if (
+    slug === "capcut" &&
+    reviewId === "concat" &&
+    (name === "Concat" || name === "CapCut")
+  )
+    return {
+      source: "capcut",
+      note: "This letter comes from our CapCut comparison.",
+    };
   if (slug === "lucidchart" && name === "drawDB")
     return {
       source: "dbdiagram-io",
@@ -707,7 +717,7 @@ export function benchmarkRows() {
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
     // A paired test’s grades only make sense together, so a grade borrowed from
     // one stays off the overview, where its partner and its limit aren’t shown.
-    const source = sharedSpeed(row.slug, row.app)?.source;
+    const source = sharedSpeed(row.slug, row.app, row.id)?.source;
     if (source && storeFieldwork("en-US", source)?.trial?.pairedGradeNotice)
       return [withoutSpeed(row)];
     return [row];

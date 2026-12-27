@@ -197,11 +197,6 @@ export const gradeReasons: Partial<
           "We tested one project we made in CapCut. A grade needs 10 projects published by others with their original media.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "Concat’s times for opening a project and importing clips varied too much in our first three rounds, so we ran two more. All five are done, and we’re checking the results before we grade its speed.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
@@ -1776,11 +1771,6 @@ export const gradeReasons: Partial<
           "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "CapCut has a speed grade in our CapCut comparison. We’ll compare the two here once we’ve checked the results of all five Concat rounds.",
-        status: "Not compared",
-      },
     },
     Concat: {
       Compatibility: {
@@ -1790,7 +1780,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "Concat’s times for opening a project and importing clips varied too much in our first three rounds, so we ran two more. All five are done, and we’re checking the results before we grade its speed.",
+          "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
         status: "Not graded",
       },
       "User feedback": {

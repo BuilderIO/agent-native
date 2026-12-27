@@ -676,7 +676,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .filter((entry) => entry !== undefined)
       // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
+        ["Concat", "FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
           ? { ...entry, performance: null }
           : // oracle-change: The ranking keeps MarkText's Linux grade, which the Typora guide leaves out.
             row.app === "MarkText" && entry.performance === null
