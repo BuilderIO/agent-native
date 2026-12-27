@@ -2827,7 +2827,7 @@ openpencil-clip.mp4
 openpencil-clip.webp
 openpencil-clip-640.webp
 openpencil-clip-960.webp
-  Recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made. One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. We cut the pauses between edits.
+  Recorded in our own build of OpenPencil (MIT) with our mods in it, on a sample card we made using OpenPencil’s bundled Inter font (no missing-font banner). One mod shows: the “PNG 1x · 2x · 3x + SVG” export button. Captured as stepped pointer drag frames and encoded at 30 fps.
 
 markmap-clip.mp4
 markmap-clip.webp
