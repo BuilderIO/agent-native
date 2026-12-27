@@ -71,4 +71,4 @@ Both [Nami’s editing test](https://note.com/uminami24/n/n22247cae0688) and [Ev
 
 ## TextureCraft
 
-Searches for Storytold’s painting app on Hacker News, Reddit, Product Hunt, AlternativeTo and the wider web found listings, automated launch checks and workflow descriptions that didn’t establish a personal verdict on the editor. We kept the two existing YouTube reports.
+Searches for Storytold’s painting app on Hacker News, Reddit, Product Hunt, AlternativeTo and the wider web found listings, automated launch checks and workflow descriptions that didn’t establish a personal verdict on the editor. A later [YouTube pass](youtube-dec27.md) replaced the two unlinked reports with 11 linked ones.

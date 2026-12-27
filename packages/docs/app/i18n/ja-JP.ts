@@ -1576,6 +1576,7 @@ const jaJP = {
     macLaunch:
       "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
+    ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
     noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
     designSearch:
       "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
