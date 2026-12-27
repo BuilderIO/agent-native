@@ -1132,24 +1132,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Keep your inbox list on the left and read the selected conversation on the right**, without opening each message in turn.",
     points: [
-      "The list stays put while you read, so the next message is one click away.",
-      "You need a window at least 1024 px wide.",
+      "Drag the divider between the list and the message to resize them, or double-click it to reset.",
+      "Needs a window at least 1024 px wide.",
     ],
     howTo:
-      "Turn on the reading pane; the conversation opens beside your inbox list.",
+      "Turn on Reading pane, then click a message or press J to step through conversations.",
   },
   "mail-compose-dock": {
     intro:
       "Write a draft while **keeping your inbox in view**, instead of a compose window covering the mail you are answering.",
-    points: ["You can check the original message while you write your reply."],
+    points: [
+      "Minimize the draft to a bottom bar or expand it when you want more room.",
+      "Open drafts appear as tabs in the composer’s title bar.",
+    ],
     howTo:
-      "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
+      "Start a new message or reply with Docked Compose on to write from the bottom corner.",
   },
   "mail-unanswered-questions": {
     intro:
       "**Spot the question in someone’s message that your draft hasn’t answered**, before you send the reply.",
     points: [
-      "It points out gaps between what was asked and what your draft covers.",
       "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
     ],
     howTo:
