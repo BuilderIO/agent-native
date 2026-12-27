@@ -26,7 +26,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   t3: [
     "T3 Code keeps your coding agents’ conversations in one inbox. When an agent fixes a bug, you can **review the changed lines beside your request** before you commit.",
-    "Two agents can edit the same files by default. Choose New worktree to give a second job its own copy of the project.",
+    "New worktree gives each job its own copy of the project so two agents can work in parallel.",
     "You can answer an agent from your phone, but the computer running the job has to stay on. T3 Code has no hosted version.",
     "The desktop app is free and still in beta. Agent subscriptions cost extra.",
   ],
@@ -88,8 +88,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   musescore: [
     "Write sheet music from a solo lead sheet to a full orchestral score. You can hear each note as you enter it, so a wrong pitch stands out early.",
-    "Write the full score and **every player gets a linked part in its own tab**, ready to check and print or save as a PDF.",
-    "Look over page turns and expression marks before printing an imported score, and export Sibelius files as MusicXML first because MuseScore Studio can’t open them directly. This edition requires a Mac with Apple silicon.",
+    "**Each linked part opens in its own tab** for printing or saving as a PDF.",
+    "MuseScore Studio opens MusicXML exports from Sibelius, but it can’t open Sibelius files directly. This edition requires a Mac with Apple silicon.",
   ],
   opendaw: [
     "**Build a beat, write a melody in the piano roll and arrange the parts into a song** using built-in drums, synths and effects.",
@@ -184,8 +184,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Keep the text alongside the picture for future edits. A typo can leave the previous diagram on screen, dimmed, so fix the marked line before sharing it.",
   ],
   solidcraft: [
-    "**Change a measurement without redrawing the part**. Edit the dimensions in the sketch and the model updates.",
-    "SolidCraft lists STL and 3MF as export options. Check that you’ve selected every piece you want to print, then check the dimensions in your slicer.",
+    "**Edit a dimension in the sketch** and the model updates without redrawing the part.",
+    "SolidCraft lists STL and 3MF as export options for 3D printing.",
     "Keep a copy with Download design in the File menu. In Firefox and Safari, clearing browser data can erase saved designs.",
   ],
   texturecraft: [
@@ -209,8 +209,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   gridcraft: [
     "Open and edit Excel spreadsheets on your own without converting the file. Saving downloads a new copy.",
-    "**Use formulas and charts to compare monthly sales or plan a budget**. If a substitute font leaves a column full of # signs, try widening it.",
-    "Clear filters before deleting rows or you could lose hidden rows too. Keep the original workbook because GridCraft can’t run Excel macros and saving as .xlsx strips them from the copy.",
+    "**Use formulas and charts to compare monthly sales or plan a budget**.",
+    "Deleting a filtered range can also delete hidden rows. GridCraft can’t run Excel macros and removes them from the saved .xlsx copy.",
   ],
   memos: [
     "Memos keeps short notes and attachments on one Mac. Write in a single stream and **organize notes with tags instead of folders**.",
@@ -239,8 +239,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   ],
   wordcraft: [
     "Draft letters, essays and reports you write on your own, with styles, footnotes and tracked changes on a top ribbon.",
-    "**Organize a draft with headings and add a table of figures**. Check page references before sharing because text and tables can move in Word.",
-    "WordCraft is still in alpha and has no version history, so save a dated copy before a big edit. PDF export can fail in the version you get here.",
+    "**Organize a draft with headings and add a table of figures**. Text and tables can shift to different pages in Word.",
+    "WordCraft is still in alpha and has no version history. PDF export can fail in the version you get here.",
   ],
   presenton: [
     "Presenton is a slide editor for people who want to start with an outline. You can **write slides by hand or ask an AI model to draft them**.",
@@ -248,8 +248,8 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version you install here is in beta. To generate slides with AI, you’ll need to configure a model first.",
   ],
   brave: [
-    "Brave uses the same browser engine as Chrome and blocks third-party ads and trackers by default. If a page stops working, **adjust Shields for just that site**.",
-    "Check that your passwords and everyday sites work before you switch. You can install extensions from the Chrome Web Store or get the original uBlock Origin from Brave’s extension settings.",
+    "Brave uses the same browser engine as Chrome and blocks third-party ads and trackers by default. You can **adjust Shields for each site**.",
+    "You can install extensions from the Chrome Web Store or get the original uBlock Origin from Brave’s extension settings.",
     "To sync tabs and passwords with your phone, use Brave’s private sync code instead of your Google Account.",
     "The VPN costs extra. Brave Origin is free on Linux and costs extra on Mac and Windows.",
   ],
