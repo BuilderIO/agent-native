@@ -13,8 +13,8 @@
       "t": "Wenn Sie den von OpenAI gehosteten Chat nicht mehr nutzen, sind Sie selbst für **den Computer, auf dem er läuft, das gewählte Modell und alle damit verbundenen Kosten** verantwortlich. Websuche, Bildgenerierung und mobiler Zugriff hängen ebenfalls davon ab, wie Sie alles einrichten."
     },
     "rev:open-webui:choice": {
-      "h": "2b86dea2d16d",
-      "t": "Eine Chat-App für alle, die ihre Modelle selbst auswählen möchten"
+      "h": "6e2460da6b68",
+      "t": "Eine kostenlose ChatGPT-Alternative mit freier Modellwahl"
     },
     "rev:open-webui:reason": {
       "h": "614c8d92cfcc",

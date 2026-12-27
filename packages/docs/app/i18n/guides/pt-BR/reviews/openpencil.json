@@ -13,8 +13,8 @@
       "t": "Você só precisa alterar um título. **O que mais muda** quando o arquivo volta para o Figma?"
     },
     "rev:openpencil:choice": {
-      "h": "476a80ef216b",
-      "t": "Uma alternativa gratuita e de código aberto ao Figma para conferir e editar arquivos do Figma"
+      "h": "d9247935ae5d",
+      "t": "Uma alternativa gratuita e de código aberto ao Figma para editar arquivos .fig"
     },
     "rev:openpencil:reason": {
       "h": "345214d188ce",
@@ -29,8 +29,8 @@
       "t": "**As camadas à esquerda e as opções de seleção à direita vão parecer familiares.** Você pode reutilizar estilos existentes e definir variáveis para cores e tamanhos, mas não pode criar novos estilos de texto ou de cor."
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "Selecione um título para ver o tamanho, a altura da linha e a cor. O OpenPencil mostra Design JSX, enquanto o Figma mostra CSS."
+      "h": "1602a135469e",
+      "t": "Selecione o texto para ver seu tamanho, altura de linha e cor. O OpenPencil mostra Design JSX onde o Figma mostra CSS."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -89,16 +89,16 @@
       "t": "**Criar um sistema de design dá mais trabalho.** Não é possível substituir texto em todo o design, criar novos estilos de texto e de cor ou se conectar às bibliotecas do Figma."
     },
     "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Ao selecionar o selo Boarding laranja e clicar no sinal de mais ao lado de Fill, você adiciona um preenchimento cinza que cobre o laranja. Use Undo no menu Edit para trazer o laranja de volta."
+      "h": "8def77b8f98f",
+      "t": "Texto selecionado abaixo do título no IT-Wallet. O OpenPencil avisa que cinco estilos de fonte estão indisponíveis ou foram substituídos."
     },
     "rev:openpencil:slides[0].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Ao selecionar o selo Boarding laranja e clicar no sinal de mais ao lado de Fill, você adiciona um preenchimento cinza que cobre o laranja. Use Undo no menu Edit para trazer o laranja de volta."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil com três designs lado a lado na tela: um programa de exposição, um pôster e um ingresso, todos com a gravura de Hokusai do Monte Fuji. O mod opcional Export sets adiciona os botões PNG 1×, 2×, 3× e SVG à direita."
+      "h": "0bf34024dfb1",
+      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
     },
     "rev:openpencil:perf": {
       "h": "366dd32ef431",
@@ -193,8 +193,8 @@
       "t": "19 de 20 estavam iguais no Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "O Figma abriu as 20 cópias do OpenPencil no Mac, e 19 estavam iguais, com exceção da nossa edição. Todos os 11 designs que conseguimos avaliar ao abrir estavam diferentes no OpenPencil, e outro design excedeu o tempo limite no aplicativo para Linux."
+      "h": "8f286b965fc4",
+      "t": "O Figma abriu todas as 20 cópias do app para Mac, e **19 corresponderam, exceto pela nossa edição**. Todos os 11 designs que pudemos avaliar ao abrir pareciam diferentes no OpenPencil, e outro design atingiu o tempo limite no app para Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -481,8 +481,8 @@
       "t": "A IA do Figma tem um limite de créditos. O OpenPencil documenta um chat com IA, que não testamos."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "47ca2206415e",
-      "t": "O OpenPencil funciona com uma conta paga de IA sua ou com seu plano do ChatGPT no aplicativo para desktop. Não conseguimos confirmar se o Figma funciona com uma conta de IA sua."
+      "h": "eba281177578",
+      "t": "O OpenPencil funciona com uma conta de IA paga sua, ou com seu plano do ChatGPT no app desktop. O Figma lista modelos de IA e limites de créditos, mas as páginas que verificamos não dizem se você pode conectar sua própria conta de IA."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -589,12 +589,40 @@
       "t": "Poucos relatos"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "Executado localmente, o Agent-Native Design abriu e duplicou nosso design grande, mas a exportação de PNG precisa de um componente extra do navegador que não fazia parte da nossa configuração. Precisamos das três tarefas para compará-lo com o FigCraft e o OpenPencil, por isso não cronometramos o app."
+      "h": "14c0a670aa49",
+      "t": "O Agent-Native Design exportou nossa imagem de teste, mas quando duplicou 70 objetos, algumas cópias não foram salvas (58 de 70 na primeira tentativa, 57 na segunda). Isso deixou apenas duas tarefas para comparar, e uma nota de velocidade precisa de três."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Sem nota"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet da Designers Italia"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil com três designs lado a lado na tela: um programa de exposição, um pôster e um ingresso, todos mostrando a gravura do Monte Fuji de Hokusai. O mod opcional Export sets adiciona o botão PNG 1×, 2×, 3× e SVG à direita."
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "Tenho usado o OpenPencil como substituto direto do Figma e ele atende bem às minhas necessidades."
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "Testei o openpencil, ele parece muito lento e no geral distrai para o objetivo que tenho em mente."
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Fórum Open Source Design, 2026"
     }
   }
 }

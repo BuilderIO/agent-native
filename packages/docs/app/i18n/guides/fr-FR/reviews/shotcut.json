@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Shotcut 26.11.15 pour Mac, Windows et Linux"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "Une alternative gratuite et open source à Premiere Pro pour les vidéos simples"
+      "h": "57d26b7f4a24",
+      "t": "Une alternative gratuite à Adobe Premiere Pro pour des montages simples"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**Vous reconnaîtrez la timeline, mais certains outils autour vous manqueront.** Shotcut propose des pistes empilées, le découpage, des marqueurs et plusieurs raccourcis habituels, dont J, K et L pour la lecture, et I et O pour marquer un clip.\n\n**Shotcut utilise des filtres pour tout, du zoom à la correction des couleurs et au nettoyage d’une voix.** Un titre peut être un filtre appliqué à un clip ou un clip de texte à part entière. Une petite bibliothèque propose aussi quelques textes animés."
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**Vous voyez une seule image à la fois.** Premiere Pro peut afficher le clip d’origine et le montage terminé côte à côte, mais dans Shotcut, vous devez passer de l’un à l’autre.\n\nVous pouvez enregistrer votre propre disposition de l’espace de travail."
+      "h": "50e96b11338b",
+      "t": "**Vous voyez une image à la fois.** Premiere Pro peut afficher le clip d'origine et le montage final côte à côte, mais dans Shotcut vous passez de l'un à l'autre. Vous pouvez enregistrer votre propre disposition d'espace de travail."
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé intitulé Arctic Norway dans l’aperçu, et des titres, des séquences et de la musique sur la timeline"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut suit un point dans l’aperçu d’un clip fictif d’inspection de ferry."
+      "h": "63db6670c378",
+      "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé avec le titre Arctic Norway dans l'aperçu, et les titres, séquences et musique sur la timeline"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "Shotcut suit un point dans l’aperçu d’un clip fictif d’inspection de ferry."
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Export vertical de quinze secondes d’un clip fictif de ferry dans Shotcut."
+      "h": "97c5723802de",
+      "t": "Shotcut avec ses outils de couleur à côté d'une cascade gelée"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Export vertical de quinze secondes d’un clip fictif de ferry dans Shotcut."
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut avec ses outils de couleur à côté d’une cascade gelée"
+      "h": "e263fb3247cb",
+      "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "Aucune information publique"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Nous n’avons chronométré que deux petites étapes dans Premiere Pro, et une note nécessite trois tâches communes."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 n'a pas démarré après que nous lui avons refusé l'accès aux dossiers Documents, Bureau et Téléchargements. Lors d'un test précédent, nous n'avions chronométré que deux petites étapes, et une note exige trois tâches communes."
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "un projet vertical, avec un plan large agrandi pour le remplir"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut suivant un point sur un clip fictif d'étude de ferry à travers l'aperçu."
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut suivant un point sur un clip fictif d'étude de ferry à travers l'aperçu."
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "Non seulement il était parfaitement stable, mais l'expérience de montage était excellente en 1080p60fps."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Boutique d'applications Linux, avril 2026"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "Quand on essaie de lire un clip avec du texte ou un effet, il devient flou, l'audio se déforme et il saccade, rendant la lecture pénible."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Boutique d'applications Linux, avril 2026"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut a bien fonctionné sur mon Macbook Pro 2014"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "Gels et plantages fréquents !"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Boutique d'applications Linux, mai 2026"
     }
   }
 }

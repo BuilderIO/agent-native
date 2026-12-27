@@ -13,8 +13,8 @@
       "t": "Sobald das erste Produktfoto passt, wie viel Aufwand ist nötig, um **dieselbe Bearbeitung auf einen ganzen Katalog anzuwenden**? Und reicht die Leistung Ihrer Hardware aus, wenn Sie die KI-Modelle selbst bereitstellen?"
     },
     "rev:comfyui:choice": {
-      "h": "e0f3c0cf64d0",
-      "t": "Ein kostenloses Open-Source-Bildprogramm, das auf Ihrem eigenen Computer läuft"
+      "h": "b6bd1cca745d",
+      "t": "Eine kostenlose Midjourney-Alternative für lokale KI-Bildgenerierung"
     },
     "rev:comfyui:reason": {
       "h": "b20976d8dff9",

@@ -49,8 +49,8 @@
       "t": "**一人でデザインしていて、新しいものを作り始めるなら FigCraft に乗り換えましょう。** ポートフォリオ、個人プロジェクト、アプリのアイデアなどから始めるのがおすすめです。\n\n**プラグインを活用している場合、チームでライブラリを共有している場合、または納品時に Figma ファイルが求められる場合は、Figma を使い続けましょう。**"
     },
     "rev:figcraft:feedback": {
-      "h": "6371f99bd47f",
-      "t": "あるレビュー担当者は、Figma と同じ場所でツールを見つけられました。"
+      "h": "092be723aaa8",
+      "t": "あるユーザーは、数か月使った後にFigCraftがほとんどの作業でFigmaの代わりになったと述べています。"
     },
     "rev:figcraft:desc": {
       "h": "d0f28a27dc4e",
@@ -453,8 +453,8 @@
       "t": "Figma の AI にはクレジットの上限があります。自分の AI アカウントを使える Agent タブがあるのは FigCraft のデスクトップアプリだけですが、こちらでは試していません。"
     },
     "rev:figcraft:note:own-ai": {
-      "h": "4e23e15fbe4b",
-      "t": "Figma が自分の AI アカウントに対応しているかどうかは確認できませんでした。自分のアカウントを接続できるのは FigCraft のデスクトップアプリだけですが、こちらでは試していません。"
+      "h": "149a59b321fc",
+      "t": "FigmaはAIモデルとクレジット上限を記載していますが、確認したページには自分のAIアカウントを接続できるかどうかの記載がありませんでした。自分のアカウントを接続できるのはFigCraftのデスクトップアプリのみで、私たちはまだ試していません。"
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",
@@ -553,12 +553,40 @@
       "t": "未テスト"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "ローカルで実行した Agent-Native Design では、大きなデザインを開いて複製できましたが、PNG の書き出しには今回の環境に含まれていない追加のブラウザーコンポーネントが必要です。FigCraft と OpenPencil と比較するには3つすべての作業が必要なため、時間は計測していません。"
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Designはテスト画像を書き出せましたが、70個のオブジェクトを複製した際に一部のコピーが保存されませんでした(1回目は70個中58個、2回目は57個)。そのため比較できる作業が2つしか残らず、速度評価には3つ必要です。"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
+      "h": "e7bd1411c2fd",
+      "t": "FigCraft上のWeekends outside旅行ページを、広い4列幅と折り返された狭い2列幅で並べて表示した画面"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
+      "h": "e1ed71a82982",
+      "t": "これはFigCraftで作成したページで試したものです。Figmaからレイアウトを移行する場合は、使用する各画面幅で表示を確認してください。"
+    },
+    "hl:figcraft[0].text": {
+      "h": "1b2cfd173f24",
+      "t": "FigCraftを2か月ほど使っていますが、Figmaの代わりとしてほぼ十分に機能しています。"
+    },
+    "hl:figcraft[0].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:figcraft[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…ペーストするとクリッピングパス付きのフラットなベクターシェイプになってしまいます。テキスト、フレーム、オートレイアウト、スタイル、コンポーネントは失われます。"
+    },
+    "hl:figcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

@@ -49,8 +49,8 @@
       "t": "**如果您習慣獨立設計，而且正要開始新專案，可以改用 FigCraft。**作品集、個人專案或應用程式點子都是很好的起點。\n\n**如果您仰賴外掛程式、團隊共用元件庫，或客戶要求交付 Figma 檔案，請繼續使用 Figma。**"
     },
     "rev:figcraft:feedback": {
-      "h": "6371f99bd47f",
-      "t": "一位評測者發現，工具的位置和 Figma 裡的一樣。"
+      "h": "092be723aaa8",
+      "t": "有使用者表示，使用 FigCraft 幾個月後，它已取代了大部分的 Figma 工作。"
     },
     "rev:figcraft:desc": {
       "h": "d0f28a27dc4e",
@@ -453,8 +453,8 @@
       "t": "Figma 的 AI 有使用額度限制。只有 FigCraft 桌面應用程式有 Agent 分頁，可使用您自己的 AI 帳戶；我們尚未測試這項功能。"
     },
     "rev:figcraft:note:own-ai": {
-      "h": "4e23e15fbe4b",
-      "t": "我們無法確認 Figma 是否支援使用您自己的 AI 帳戶。只有 FigCraft 桌面應用程式能連接您自己的帳戶，而我們尚未測試這項功能。"
+      "h": "149a59b321fc",
+      "t": "Figma 列出了 AI 模型與額度限制，但我們查閱的頁面並未說明是否能連結自己的 AI 帳號。只有 FigCraft 的桌面版應用程式可讓您連結自己的帳號，但我們尚未實際測試過。"
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",
@@ -553,12 +553,40 @@
       "t": "未測試"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "在本機執行時，Agent-Native Design 能開啟並複製我們的大型設計，但匯出 PNG 需要額外的瀏覽器元件，而我們的設定中沒有這項元件。由於需要完成這三項工作才能與 FigCraft 和 OpenPencil 比較，因此我們尚未計時。"
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design 成功匯出了我們的測試圖片，但在複製 70 個物件時，部分複本未能儲存（第一次嘗試儲存了 70 個中的 58 個，第二次為 57 個）。這導致只有兩項作業可供比較，而速度評等需要三項。"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評等"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
+      "h": "e7bd1411c2fd",
+      "t": "在 FigCraft 中並排顯示的 Weekends outside 旅遊頁面，左側為寬版四欄寬度，右側為窄版兩欄換行寬度"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
+      "h": "e1ed71a82982",
+      "t": "我們在 FigCraft 中建立的頁面上進行了測試。如果您要從 Figma 移轉版面配置，請在每個預計使用的寬度下檢查一次。"
+    },
+    "hl:figcraft[0].text": {
+      "h": "1b2cfd173f24",
+      "t": "我用 Figcraft 已經有幾個月了，它基本上已經取代了 Figma。"
+    },
+    "hl:figcraft[0].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:figcraft[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "…貼上後會變成帶有剪裁路徑的平面向量形狀。文字、畫框、自動版面配置、樣式與元件都會遺失。"
+    },
+    "hl:figcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

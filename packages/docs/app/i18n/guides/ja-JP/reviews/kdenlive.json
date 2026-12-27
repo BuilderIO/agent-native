@@ -9,8 +9,8 @@
       "t": "2026年12月 · Kdenlive 26.12 · Macで確認。Windows と Linux にも対応"
     },
     "rev:kdenlive:choice": {
-      "h": "1cdf22cd0534",
-      "t": "自分で最後まで仕上げる動画に向いた、無料のオープンソース Premiere Pro 代替ソフト"
+      "h": "f147698445b5",
+      "t": "Adobe Premiere Proの無料オープンソース代替アプリ"
     },
     "rev:kdenlive:reason": {
       "h": "50f52871a1e2",
@@ -25,8 +25,8 @@
       "t": "**Premiere Pro と同じく、Kdenlive には作業ごとに切り替えられるワークスペースがあります。** 同じプロジェクト内で、映像の整理からカット編集、音声ミックス、カラーグレーディングまで移動できます。"
     },
     "rev:kdenlive:result": {
-      "h": "fedf1f5d75f7",
-      "t": "**一日中使う編集機能がそろっています。** リップルトリムやスリップトリム、クロスフェード、動きのアニメーション、ほかのシーケンス内に配置できるシーケンスに対応しています。\n\n映像の再生中に画面をクリックするか、数字キーを押すとカメラを切り替えられます。こちらでは試していません。"
+      "h": "ce44f8993e47",
+      "t": "**日常的に使うツールは一通り揃っています。** リップルトリム、スリップトリム、クロスフェード、アニメーションによる動き、他のシーケンス内に配置できるシーケンスなどがあります。\n\nカメラを切り替えるには、映像の再生中に画像をクリックするか数字キーを押します。この機能自体は試していません。\n\n長い編集作業でタイムライン上を移動するには少し忍耐が必要です。Mac上の10分間のプロジェクトでは、各ジャンプに0.5秒以上かかりました。"
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -37,8 +37,8 @@
       "t": "機能"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "3a3c7818f203",
-      "t": "**機能一覧を見る限り、Kdenlive は日常的な作業の多くで Premiere Pro に匹敵します。** マルチカメラ、プロキシ、手ブレ補正にも対応しています。音声から字幕を作ったり、人物を切り抜いたりする機能もありますが、事前の設定が必要です。\n\n**ほかの人と作業すると、足りない点が見えてきます。** Kdenlive では Premiere Pro のプロジェクトを開けませんでした。\n\nミキサーではトラックごとの音量を設定できますが、フェーダー操作を録音する方法は見つかりませんでした。放送向けのラウドネス基準に合わせたミックスは作れますが、ラウドネスメーターは見つかりませんでした。"
+      "h": "d78e9835bfbc",
+      "t": "**仕様上、Kdenliveはマルチカム、プロキシ、手ブレ補正など日常的な機能の多くでPremiere Proと並んでいます。** 音声からの字幕生成や人物の切り抜きもありますが、先にセットアップが必要です。\n\n**音周りには物足りない点があります。** ミキサーで各トラックの音量は設定できますが、フェーダーの動きを記録する方法は見つかりませんでした。Kdenliveはミックスを放送用のラウドネス基準に合わせることはできますが、それを確認するラウドネスメーターは見つかりませんでした。"
     },
     "rev:kdenlive:takeaway": {
       "h": "e20eb6289399",
@@ -85,32 +85,32 @@
       "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "f0029c11d44a",
-      "t": "架空のフェリー映像にタイミングを合わせた字幕が並ぶ Kdenlive のタイムライン。"
+      "h": "e4c5037343b6",
+      "t": "Kdenliveで開いた旅行映像。左上にクリップ、プレビューに雪のフィヨルド、タイムラインにタイトル・映像・音楽が配置されています"
     },
     "rev:kdenlive:slides[0].clip.alt": {
       "h": "f0029c11d44a",
       "t": "架空のフェリー映像にタイミングを合わせた字幕が並ぶ Kdenlive のタイムライン。"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac上の Kdenlive。夕焼けのクリップと灯台のクリップが2つのビデオトラックに並んでいます。再生ヘッドがタイムライン上を進むと、プレビューの灯台の光が回り、止まり、元の位置に戻ります。"
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
     },
     "rev:kdenlive:slides[1].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac上の Kdenlive。夕焼けのクリップと灯台のクリップが2つのビデオトラックに並んでいます。再生ヘッドがタイムライン上を進むと、プレビューの灯台の光が回り、止まり、元の位置に戻ります。"
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "凍った滝の映像の横にカラー調整ツールを表示した Kdenlive"
+      "h": "ec97d2b47e80",
+      "t": "2つのビデオトラックに夕日のクリップと灯台のクリップを載せたMac上のKdenlive。プレビューで灯台の光が回転する間、再生ヘッドがタイムラインを進み、停止してから開始位置に戻ります。"
     },
     "rev:kdenlive:slides[2].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "0cb422e6bed7",
-      "t": "『Tears of Steel』のシーンに字幕を付けた Kdenlive"
+      "h": "b1a9adefe3ee",
+      "t": "オーディオミキサーを開いた状態のKdenlive"
     },
     "rev:kdenlive:slides[3].credit.text": {
       "h": "1e549c5316aa",
@@ -333,16 +333,16 @@
       "t": "大切なプロジェクトを Kdenlive に任せられますか？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "f04cb0762c4e",
-      "t": "**開けるバックアップを保管しましょう。** ある編集者はKdenliveで7年間ドキュメンタリーを制作しています。"
+      "h": "82d71dc9bffa",
+      "t": "**誰に聞くかによって評価が分かれるため、開けるバックアップを残しておきましょう。** ある編集者はKdenliveで7年間ドキュメンタリーを制作しており、別の編集者はPremiere Proより作業を失うことが少ないと報告しています。一方で、以前のバージョンでクラッシュを報告した人もいます。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "cfda86f2b66b",
-      "t": "別の編集者はPremiere Proより作業を失うことが少ないと報告しています。3人目は以前のバージョンでクラッシュがあったと報告しています。"
+      "h": "03042d27fcb6",
+      "t": "**以前の保存状態に戻せます。** Kdenliveは保存するたびにバックアップを作成し、過去1時間・1日・1週間の古いバックアップを保持します。FileメニューのOpen Backup Fileから開けます。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**以前の保存状態に戻せます。** Kdenlive は保存のたびにバックアップを作成し、過去1時間、1日、1週間分のバックアップを保管します。File メニューから Open Backup File を選ぶと、バックアップを開けます。"
+      "h": "f7bcead39194",
+      "t": "**自動保存だけに頼らないでください。** クラッシュ復旧はテストしていません。こまめに保存し、1日の作業を終えたら別のドライブにプロジェクトをコピーしてください。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
       "h": "14d1b67bee89",
@@ -417,20 +417,20 @@
       "t": "Kdenliveでグリーンスクリーンなしに人物を切り抜けますか？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2998d214c793",
-      "t": "**Object Mask というツールでできます。** 人物をクリックするか、周りに枠を描くと、Kdenlive がそのクリップの該当部分にマスクを作成します。"
+      "h": "b20af7ed0cba",
+      "t": "**はい、Object Maskというツールで可能です。** 人物をクリックするか周囲を枠で囲むと、Kdenliveがそのクリップ部分のマスクを作成します。私たちはまだ試していないため、撮影を計画する前にご自身の素材でテストしてください。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "8800b3eb6574",
-      "t": "この機能は試していないため、これを前提に撮影を計画する前に、自分の映像でテストしてください。"
+      "h": "370694f2b441",
+      "t": "マスクを作成する前に、抜けた部分を追加したり不要な部分を除外したりできます。グリーンバックがある場合は、専用の別ツールもあります。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "370694f2b441",
-      "t": "マスクを作る前に、見落とした部分を追加したり、不要な部分を除外したりできます。グリーンスクリーンを使う場合は、専用のツールもあります。"
+      "h": "2e7d3f617878",
+      "t": "**難点はセットアップです。** 字幕機能と同様に、最初にPythonと追加のダウンロードが必要で、Mac向けのPython手順は用意されていません。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**注意点は設定です。** 字幕機能と同じく、事前に Python と追加ファイルのダウンロードが必要です。Mac 向けの Python 設定手順はありません。"
+      "h": "db464b947f86",
+      "t": "Premiere Proでは1フレーム上で人物の輪郭を取ることはできましたが、ショット全体を通してトラッキングする機能はまだ試していません。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
       "h": "db464b947f86",
@@ -629,12 +629,12 @@
       "t": "公開記録なし"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Pro で計測したのは2つの簡単な手順だけで、カラーグレーディングには3つの共通作業が必要です。"
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1は、Documents、Desktop、Downloadsフォルダへのアクセスを拒否すると起動しませんでした。以前のテストでは小さな2つの手順しか計測しておらず、評価には共通する3つの作業が必要です。"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:reviews/kdenlive:Kdenlive:Performance.s": {
       "h": "1bcd84994b19",
@@ -643,6 +643,46 @@
     "gr:reviews/kdenlive:Kdenlive:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評価"
+    },
+    "rev:kdenlive:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[2].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "2つのビデオトラックに夕日のクリップと灯台のクリップを載せたMac上のKdenlive。プレビューで灯台の光が回転する間、再生ヘッドがタイムラインを進み、停止してから開始位置に戻ります。"
+    },
+    "rev:kdenlive:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "c94c2a300795",
+      "t": "Linux版のKdenliveはおおむね良好ですが、ごく基本的なエフェクトを追加しただけでも、スクラブ時やプレビューウィンドウでの通常再生時に紙芝居のようになります。"
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "Kdenliveを7年間使っていますがこれ以上ないほど満足しています。毎年数本のドキュメンタリーを制作していますが、改善され続けています。"
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux app store, January 2026"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovieのような基本的なエディタよりはるかに高機能でありながら、圧倒されるような学習コストはありません"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · décembre 2026 · Get installe la version web, montrée dans le clip. Les images montrent l’application Mac autonome."
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "Un éditeur vidéo gratuit et open source pour les personnes qui connaissent déjà Premiere Pro"
+      "h": "f147698445b5",
+      "t": "Une alternative gratuite et open source à Adobe Premiere Pro"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "Aucune donnée publique"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Nous n’avons chronométré que deux petites étapes dans Premiere Pro, et une note nécessite trois tâches communes."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 n'a pas démarré après que nous lui avons refusé l'accès aux dossiers Documents, Bureau et Téléchargements. Lors d'un test précédent, nous n'avions chronométré que deux petites étapes, et une note exige trois tâches communes."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "J'utilise filmcraft pour le montage vidéo et je n'ai eu aucun problème."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Mais j'ai eu beau essayer, je n'ai pas réussi à faire relier les médias par FilmCraft, malgré une boîte de dialogue Relink très familière."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     }
   }
 }

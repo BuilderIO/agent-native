@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Kdenlive 26.12 · 在 Mac 上實測，也適用於 Windows 和 Linux"
     },
     "rev:kdenlive:choice": {
-      "h": "1cdf22cd0534",
-      "t": "適合自行完成影片的免費開源 Premiere Pro 替代方案"
+      "h": "f147698445b5",
+      "t": "免費開源的 Adobe Premiere Pro 替代方案"
     },
     "rev:kdenlive:reason": {
       "h": "50f52871a1e2",
@@ -25,8 +25,8 @@
       "t": "**和 Premiere Pro 一樣，Kdenlive 也為不同工作提供獨立工作區。**你可以在同一個專案中，從整理影片素材切換到剪輯、混音和調色。"
     },
     "rev:kdenlive:result": {
-      "h": "fedf1f5d75f7",
-      "t": "**您每天都會用到的工具都在這裡：**漣漪與滑動修剪、交叉淡化、動畫移動，以及可放進其他序列中的序列。\n\n要在不同攝影機畫面間切換，您可以點選畫面，或在播放素材時按數字鍵。我們自己沒有測試過這項功能。"
+      "h": "ce44f8993e47",
+      "t": "**日常最常使用的工具都在這裡：**波紋與滑動修剪、交叉淡入淡出、動態移動，以及可放入其他序列中的巢狀序列。\n\n要在不同攝影機畫面之間切換，您可以在影片播放時點擊畫面或按下數字鍵。我們尚未親自測試這項功能。\n\n在長篇剪輯中跳轉需要一點耐心。在我們 Mac 上的一個十分鐘專案中，每次跳轉都花了半秒以上。"
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -37,8 +37,8 @@
       "t": "功能"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "3a3c7818f203",
-      "t": "**就功能清單來看，Kdenlive 在大多數日常功能上都能媲美 Premiere Pro**，包括多機剪輯、代理檔和穩定晃動畫面。它也能從語音建立字幕和移除畫面中的人物，但需要先設定。\n\n**與他人協作時，差異就會浮現。**Kdenlive 無法開啟我們的 Premiere Pro 專案。\n\n它的混音器可以調整各音軌音量，但我們找不到錄下推桿調整動作的方法。Kdenlive 可以將混音調整到廣播響度標準，不過我們找不到響度計來檢查。"
+      "h": "d78e9835bfbc",
+      "t": "**從規格上看，Kdenlive 在大多數日常功能上都能與 Premiere Pro 匹敵**，包含多機剪輯、代理剪輯與穩定晃動畫面。語音轉字幕與人物去背功能也都有，但您需要先自行設定。\n\n**音效是您會明顯感受到落差的地方。**混音器可以調整每個音軌的音量，但我們找不到錄製推桿移動的方式。Kdenlive 可以將混音設定為廣播響度標準，不過我們找不到用來檢查的響度表。"
     },
     "rev:kdenlive:takeaway": {
       "h": "e20eb6289399",
@@ -85,32 +85,32 @@
       "t": "在 Kdenlive 中開啟的旅行影片，左上方是片段預覽，預覽畫面中有白雪覆蓋的峽灣，時間軸上有標題、影片素材和音樂"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "f0029c11d44a",
-      "t": "Kdenlive 時間軸，虛構渡輪片段搭配定時字幕。"
+      "h": "e4c5037343b6",
+      "t": "在 Kdenlive 中開啟的旅遊影片，左上方為素材片段，預覽畫面為雪白峽灣，時間軸上則有標題、影片與音樂"
     },
     "rev:kdenlive:slides[0].clip.alt": {
       "h": "f0029c11d44a",
       "t": "Kdenlive 時間軸，虛構渡輪片段搭配定時字幕。"
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著夕陽片段和燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束轉動、停下，接著回到起始位置。"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 時間軸，在自製的渡輪片段上帶有定時字幕。"
     },
     "rev:kdenlive:slides[1].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac 上的 Kdenlive，兩條影片軌道分別放著夕陽片段和燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束轉動、停下，接著回到起始位置。"
+      "h": "f0029c11d44a",
+      "t": "Kdenlive 時間軸，在自製的渡輪片段上帶有定時字幕。"
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "Kdenlive 的調色工具，旁邊是結冰的瀑布"
+      "h": "ec97d2b47e80",
+      "t": "Mac 上的 Kdenlive，兩個視訊軌上分別放有日落片段與燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束隨之轉動、停止，然後回到起點。"
     },
     "rev:kdenlive:slides[2].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "0cb422e6bed7",
-      "t": "Kdenlive 加上《Tears of Steel》片段字幕"
+      "h": "b1a9adefe3ee",
+      "t": "開啟混音器的 Kdenlive 畫面"
     },
     "rev:kdenlive:slides[3].credit.text": {
       "h": "1e549c5316aa",
@@ -333,16 +333,16 @@
       "t": "重要專案可以放心交給 Kdenlive 嗎？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "f04cb0762c4e",
-      "t": "**請保留一份可開啟的備份。** 有位剪輯師使用 Kdenlive 製作紀錄片已經七年。"
+      "h": "82d71dc9bffa",
+      "t": "**這取決於您問誰，因此請務必保留可開啟的備份。**一位剪輯師已經用 Kdenlive 製作紀錄片長達七年，另一位則表示遺失工作的次數比 Premiere Pro 還少。但也有第三位回報早期版本曾發生當機。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "cfda86f2b66b",
-      "t": "另一位使用者表示，他在 Kdenlive 遺失作品的次數比在 Premiere Pro 少。第三位使用者則回報較舊版本曾發生當機。"
+      "h": "03042d27fcb6",
+      "t": "**您可以回到較早的存檔。**Kdenlive 每次存檔時都會建立備份，並保留過去一小時、一天與一週的舊版本。在「檔案」選單中選擇「開啟備份檔案」即可開啟。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**您可以回到先前儲存的版本。**Kdenlive 每次儲存時都會建立備份，並保留最近 1 小時、1 天和 1 週的舊版本。選擇 File 選單中的 Open Backup File 即可開啟備份。"
+      "h": "f7bcead39194",
+      "t": "**不要只依賴自動存檔。**我們尚未測試當機復原功能。請時常存檔，並在每天結束工作時將專案複製到另一顆硬碟。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
       "h": "14d1b67bee89",
@@ -417,20 +417,20 @@
       "t": "Kdenlive 不用綠幕也能去除人物背景嗎？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2998d214c793",
-      "t": "**可以，使用名為 Object Mask 的工具即可。**點選人物或在人物周圍畫框後，Kdenlive 就會為該片段建立遮罩。"
+      "h": "b20af7ed0cba",
+      "t": "**可以，透過名為 Object Mask 的工具。**您只需點擊人物或在周圍畫出方框，Kdenlive 就會為該段影片建立遮罩。我們尚未親自試用，因此在依此規劃拍攝前，請先用您自己的素材測試。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "8800b3eb6574",
-      "t": "我們沒有試過這項功能，因此在依此安排拍攝前，請先用自己的素材測試。"
+      "h": "370694f2b441",
+      "t": "在建立遮罩前，您可以補上漏選的部分或排除多餘的部分。如果您確實有綠幕，也有專門的工具可以使用。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "370694f2b441",
-      "t": "建立遮罩前，您可以補上遺漏的部分或排除不需要的部分。如果您有綠幕，也有其他獨立工具可用。"
+      "h": "2e7d3f617878",
+      "t": "**缺點在於前置設定。**和字幕功能一樣，它需要先安裝 Python 與額外下載項目，而且目前沒有適用於 Mac 的 Python 安裝步驟。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**需要留意的是設定。**和字幕功能一樣，必須先安裝 Python 並下載額外內容，而且沒有適用於 Mac 的 Python 安裝步驟。"
+      "h": "db464b947f86",
+      "t": "Premiere Pro 可以在單一影格上框出人物輪廓，但我們尚未測試在整個鏡頭中追蹤人物。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
       "h": "db464b947f86",
@@ -629,12 +629,12 @@
       "t": "沒有公開紀錄"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我們只計時了 Premiere Pro 中兩個小步驟，而調色需要三項共用作業。"
+      "h": "83a8b7a185cb",
+      "t": "在我們拒絕 Premiere Pro 27.0.1 存取「文件」、「桌面」與「下載」資料夾後，它便無法啟動。在較早的測試中我們只計時了兩個小步驟，而評等需要三項共同作業。"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評等"
     },
     "gr:reviews/kdenlive:Kdenlive:Performance.s": {
       "h": "1bcd84994b19",
@@ -643,6 +643,46 @@
     "gr:reviews/kdenlive:Kdenlive:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評分"
+    },
+    "rev:kdenlive:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[2].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 上的 Kdenlive，兩個視訊軌上分別放有日落片段與燈塔片段。播放頭沿著時間軸移動時，預覽畫面中的燈塔光束隨之轉動、停止，然後回到起點。"
+    },
+    "rev:kdenlive:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "c94c2a300795",
+      "t": "Linux 上的 Kdenlive 大致上還不錯，但只要加上最基本的效果，在拖曳時間軸和預覽視窗正常播放時就會變得像幻燈片一樣卡頓。"
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "我用 Kdenlive 已經 7 年了，非常滿意，每年都用它製作好幾部紀錄片，而且它還在不斷進步。"
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 應用程式商店, 2026 年 1 月"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "它比 iMovie 這類基礎剪輯軟體強大得多，又不會有令人卻步的學習曲線"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

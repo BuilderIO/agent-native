@@ -201,12 +201,12 @@
       "t": "**你的 Figma 外掛無法執行。** 若你一週的工作靠其中二、三個，搬移前先想好沒了它們要怎麼做。"
     },
     "alt:figma:app:figcraft.rev.q[0].text": {
-      "h": "66e65187e192",
-      "t": "我在這個工具花的大部分時間，都是伸手找慣用工具，發現它們就在 Figma 放工具的地方。"
+      "h": "1b2cfd173f24",
+      "t": "我用 Figcraft 已經有幾個月了，它基本上已經取代了 Figma。"
     },
     "alt:figma:app:figcraft.rev.q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers，2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:figma:app:figcraft.rev.q[1].text": {
       "h": "e7a1273d7cf8",
@@ -385,8 +385,8 @@
       "t": "**開發者可以從頁面的 HTML 開始。**他們可以下載 HTML，或複製提示詞給程式設計代理程式。"
     },
     "alt:figma:app:design.rev.bad[0]": {
-      "h": "03c2fb9b7d61",
-      "t": "**它無法存 Figma 檔案。** 你可以匯出 Figma 能以可編輯圖層開啟的圖片格式，但無法與 Figma 團隊來回傳遞。"
+      "h": "6295c8821b40",
+      "t": "**它無法儲存 .fig 檔案。**請使用 Download for Figma (SVG)，將個別形狀以可編輯圖層的形式匯入 Figma。"
     },
     "alt:figma:app:design.rev.bad[1]": {
       "h": "341567956e20",
@@ -469,8 +469,8 @@
       "t": "可播放，較簡單"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "2ebd74dd14f3",
-      "t": "它匯出到 Figma 時**不會包含圖樣填滿、留言和開發者備註**。匯出的網頁不包含捲動和覆蓋層。"
+      "h": "c00b54b3b562",
+      "t": ".fig 檔案也會**遺失註解、測量值與開發者備註**。網頁原型則會略過捲動與覆蓋層。"
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -481,20 +481,20 @@
       "t": "畫面還不能連結"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "0f6207364d99",
-      "t": "另存新檔會建立獨立的 Figma 檔案，不會轉換格式。複雜設計中的**顏色、文字和部分元件可能會改變**。"
+      "h": "a12ebe1f8771",
+      "t": "將複本與 Figma 中的原始檔案比對。交回之前請檢查**顏色、文字與元件的各個部分**。"
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
       "t": "不存 Figma 檔案"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "3f083d0a0463",
-      "t": "有文件，未測試"
+      "h": "7fe07e5c9efd",
+      "t": "畫面連結，未測試"
     },
     "alt:figma:compat.table.row[2].c[2]": {
-      "h": "d44d1bfddbcc",
-      "t": "它匯出的圖片，Figma 能以可編輯圖層開啟，不是能來回傳遞的 Figma 檔案。匯入時效果是近似的。"
+      "h": "ad99e2d3039d",
+      "t": "將 SVG 匯入 Figma 時，由於字距設定會遺失，**文字寬度可能會改變**。從 Figma 匯入時，Agent-Native Design 會對部分效果進行近似處理。"
     },
     "alt:figma:cred[0].text": {
       "h": "261c3ed0efc9",
@@ -613,8 +613,8 @@
       "t": "任何人都可以在 Figma 中免費查看尺寸並複製程式碼；完整 Dev Mode 則需要 Dev 或 Full 席位。FigCraft 提供尺寸、備註和程式碼，但沒有 Dev Mode 的所有工具。OpenPencil 提供 HTML、React 和 Vue 程式碼選項，但沒有完整的檢查檢視畫面。\n\nOpenPencil 的本機 MCP 伺服器需要搭配桌面應用程式或開發環境，無法在 Get 安裝的網頁應用程式中執行。\n\nAgent-Native Design 會顯示您所選內容的尺寸、樣式和 HTML。"
     },
     "cmp:figma:row:save-figma.note": {
-      "h": "1a60b1fa19c4",
-      "t": "FigCraft 匯出到 Figma 時不會包含留言、開發者備註、尺寸和圖樣填滿。OpenPencil 可能會改變複雜設計，因此請在 Figma 中檢查副本。Agent-Native Design 匯出的是 Figma 可編輯的圖片，不是 Figma 檔案。"
+      "h": "6b0e53f37a73",
+      "t": "FigCraft 的 Figma 匯出會遺漏註解、開發者備註、測量值與圖樣填滿。複雜的設計在 OpenPencil 中可能會產生變化，因此請在 Figma 中檢查複本。Agent-Native Design 可以透過 SVG 匯出可編輯的形狀至 Figma，但無法儲存 .fig 檔案。"
     },
     "cmp:figma:row:plugins.note": {
       "h": "d6b4a4b35d30",
@@ -625,8 +625,8 @@
       "t": "Figma 的 AI 有點數上限，Agent-Native Design 內建的 AI 也是如此。FigCraft 桌面應用程式有 Agent 分頁，但瀏覽器版和 Agent-Native 版本沒有。OpenPencil 提供 AI 對話功能，其雲端方案包含 AI 點數。我們尚未試用這些助理。Agent-Native Design 的代理程式會在同一個視窗中運作。"
     },
     "cmp:figma:row:own-ai.note": {
-      "h": "b925dce96aea",
-      "t": "Figma 能否搭配你自己的 AI 帳戶，我們無法確認。FigCraft 桌面應用程式能連到你已付費的 AI 帳戶。網頁版在 Agent 設定背後沒有助手，連入帳戶也未測試。OpenPencil 也能搭配你自己的 AI 帳戶。Agent-Native Design 的發行說明表示你能用自己的 AI 金鑰，也能從 Claude、ChatGPT 或 Codex 使用它。"
+      "h": "4d1fb1f71a38",
+      "t": "Figma 列出了 AI 模型與額度限制，但我們查閱的頁面並未說明是否能連結自己的 AI 帳號。FigCraft 的桌面版應用程式可連結您已付費的 AI 帳號；網頁版在 Agent 設定後方沒有助理功能，且連結帳號的功能尚未測試。OpenPencil 也可搭配您自己的 AI 帳號使用。Agent-Native Design 的版本說明指出您可以使用自己的 AI 金鑰，也能從 Claude、ChatGPT 或 Codex 存取它。"
     },
     "cmp:figma:row:own-files.note": {
       "h": "ba275700e4b4",
@@ -657,20 +657,20 @@
       "t": "Hacker News，2026"
     },
     "cmp:figma:fb[1].love": {
-      "h": "9b8928f4f045",
-      "t": "**熟悉的版面。** 一位評論者總能在 Figma 放工具的地方找到工具。"
+      "h": "a5ab4a004323",
+      "t": "**減少對 Figma 的依賴。**有使用者表示，使用 FigCraft 幾個月後，它已接手了大部分的設計工作。"
     },
     "cmp:figma:fb[1].miss": {
       "h": "baaf99e12ccd",
       "t": "**貼到 Figma 時仍可編輯圖層。**一位使用者表示，將 FigCraft 設計貼到 Figma 時，文字和元件會變成扁平形狀。"
     },
     "cmp:figma:fb[1].q[0].text": {
-      "h": "66e65187e192",
-      "t": "我在這個工具花的大部分時間，都是伸手找慣用工具，發現它們就在 Figma 放工具的地方。"
+      "h": "1b2cfd173f24",
+      "t": "我用 Figcraft 已經有幾個月了，它基本上已經取代了 Figma。"
     },
     "cmp:figma:fb[1].q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers，2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "cmp:figma:fb[1].q[1].text": {
       "h": "e7a1273d7cf8",
@@ -789,12 +789,12 @@
       "t": "OpenPencil 的本機 MCP 伺服器"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "在本機執行時，Agent-Native Design 能開啟並複製我們的大型設計，但匯出 PNG 需要額外的瀏覽器元件，而我們的設定中沒有這項元件。要與 FigCraft 和 OpenPencil 比較，我們需要測試全部三項工作，因此沒有為它計時。"
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design 成功匯出了我們的測試圖片，但在複製 70 個物件時，部分複本未能儲存（第一次嘗試儲存了 70 個中的 58 個，第二次為 57 個）。這導致只有兩項作業可供比較，而速度評等需要三項。"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評等"
     },
     "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
       "h": "6c055688d199",

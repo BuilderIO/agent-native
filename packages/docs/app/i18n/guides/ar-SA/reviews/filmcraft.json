@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · ديسمبر 2026 · يثبّت Get إصدار الويب، كما يظهر في المقطع. الصور تعرض تطبيق Mac المستقل."
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "محرر فيديو مجاني ومفتوح المصدر لمن يعرفون Premiere Pro بالفعل"
+      "h": "f147698445b5",
+      "t": "بديل مجاني ومفتوح المصدر لبرنامج Adobe Premiere Pro"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "لا يوجد سجل عام"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "قِسنا خطوتين صغيرتين فقط في Premiere Pro، ويتطلب التقييم تنفيذ ثلاث مهام مشتركة."
+      "h": "83a8b7a185cb",
+      "t": "لم يبدأ Premiere Pro 27.0.1 بعد أن رفضنا منحه حق الوصول إلى مجلدات Documents وDesktop وDownloads. في اختبار سابق قسنا توقيت خطوتين صغيرتين فقط، بينما تحتاج الدرجة إلى ثلاث مهام مشتركة."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبر"
+      "h": "f83d298e6751",
+      "t": "غير مصنف"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "أستخدم FilmCraft لمونتاج الفيديو ولم أواجه أي مشاكل."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "لكن مهما حاولت، لم أتمكن من جعل FilmCraft يعيد ربط الوسائط، رغم وجود مربع حوار Relink مألوف جداً."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition، 2026"
     }
   }
 }

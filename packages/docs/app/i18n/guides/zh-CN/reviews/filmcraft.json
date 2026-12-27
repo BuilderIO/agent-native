@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · 2026年12月 · 点击 Get 会安装网页版本，视频片段中展示的就是这个版本。图片展示的是独立 Mac 应用。"
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "适合熟悉 Premiere Pro 用户的免费开源视频剪辑软件"
+      "h": "f147698445b5",
+      "t": "一款免费开源的 Adobe Premiere Pro 替代品"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "没有公开记录"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我们只计时了 Premiere Pro 中两个简单步骤，而评分需要三个共同任务。"
+      "h": "83a8b7a185cb",
+      "t": "在我们拒绝授予访问 Documents、Desktop 和 Downloads 文件夹的权限后，Premiere Pro 27.0.1 无法启动。在更早的一次测试中，我们只计时了两项小操作，而评分需要三项共同任务。"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "我一直用 filmcraft 做视频剪辑，没遇到过任何问题。"
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "但无论我怎么尝试，尽管弹出一个看起来非常熟悉的 Relink 对话框，我还是无法让 FilmCraft 重新链接媒体文件。"
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026 年"
     }
   }
 }

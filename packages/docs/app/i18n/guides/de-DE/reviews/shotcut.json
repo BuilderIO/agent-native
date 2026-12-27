@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Shotcut 26.11.15 für Mac, Windows und Linux"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "Eine kostenlose Open-Source-Alternative zu Premiere Pro für einfache Videos"
+      "h": "57d26b7f4a24",
+      "t": "Eine kostenlose Adobe-Premiere-Pro-Alternative für einfache Schnitte"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**Die Zeitleiste wird Ihnen vertraut vorkommen, aber bei den Werkzeugen drumherum werden Ihnen einige fehlen.** Shotcut bietet gestapelte Spuren, Trimmen, Markierungen und viele der üblichen Tasten, darunter J, K und L zum Abspielen sowie I und O zum Markieren eines Clips.\n\n**Shotcut nutzt Filter für alles, vom Heranzoomen über Farbkorrektur bis zur Bereinigung einer Stimme.** Ein Titel kann ein Filter auf einem Clip oder ein eigener Textclip sein. Außerdem gibt es eine kleine Bibliothek mit animiertem Text."
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**Sie sehen jeweils ein Bild.** Premiere Pro kann den Originalclip und den fertigen Schnitt nebeneinander anzeigen. In Shotcut wechseln Sie zwischen beiden Ansichten.\n\nSie können Ihr eigenes Arbeitsbereich-Layout speichern."
+      "h": "50e96b11338b",
+      "t": "**Du siehst immer nur ein Bild auf einmal.** Premiere Pro kann den Originalclip und den fertigen Schnitt nebeneinander zeigen, in Shotcut wechselst du jedoch zwischen beiden. Du kannst dein eigenes Arbeitsbereich-Layout speichern."
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Ein Reisevideo in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Videomaterial und Musik in der Zeitleiste"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut verfolgt in der Vorschau einen Punkt in einem erfundenen Clip über eine Fährbefragung."
+      "h": "63db6670c378",
+      "t": "Ein Reisefilm in Shotcut mit einem Kontrastfilter links, einem verschneiten Fjord mit dem Titel Arctic Norway in der Vorschau sowie Titeln, Filmmaterial und Musik auf der Zeitleiste"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "Shotcut verfolgt in der Vorschau einen Punkt in einem erfundenen Clip über eine Fährbefragung."
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut exportiert einen erfundenen Fährclip im Hochformat mit einer Länge von fünfzehn Sekunden."
+      "h": "97c5723802de",
+      "t": "Shotcut mit seinen Farbwerkzeugen neben einem gefrorenen Wasserfall"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut exportiert einen erfundenen Fährclip im Hochformat mit einer Länge von fünfzehn Sekunden."
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut mit seinen Farbwerkzeugen neben einem gefrorenen Wasserfall"
+      "h": "e263fb3247cb",
+      "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "Kein öffentlicher Nachweis"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Wir haben in Premiere Pro nur zwei kleine Schritte gemessen, und eine Bewertung braucht drei gemeinsame Aufgaben."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 startete nicht, nachdem wir ihm den Zugriff auf die Ordner Dokumente, Schreibtisch und Downloads verweigert hatten. In einem früheren Test haben wir nur zwei kleine Schritte gemessen, und für eine Note sind drei gemeinsame Aufgaben nötig."
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "ein vertikales Projekt, in dem ein breiter Clip vergrößert wurde, bis er den ganzen Bildausschnitt ausfüllt"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Fünfzehnsekündiger Hochformat-Export von Shotcut eines fiktiven Fähren-Clips."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut verfolgt einen Punkt auf einem fiktiven Fähren-Vermessungsclip durch die Vorschau."
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut verfolgt einen Punkt auf einem fiktiven Fähren-Vermessungsclip durch die Vorschau."
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "Es war nicht nur vollkommen stabil, sondern auch ein hervorragendes Schnitterlebnis bei 1080p60fps."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux App Store, April 2026"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "Wenn man versucht, einen Clip mit Text oder einem Effekt abzuspielen, wird er unscharf, der Ton verzerrt und es ruckelt, was die Wiedergabe zur Qual macht."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux App Store, April 2026"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut lief auf meinem 2014er MacBook Pro gut"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "Häufiges Einfrieren und Abstürze!"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux App Store, Mai 2026"
     }
   }
 }
