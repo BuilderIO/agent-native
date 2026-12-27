@@ -4208,6 +4208,8 @@ const zhCN = {
     use: "使用",
     appsTitle: "免费应用，随你无限定制。",
     appsBody: "绘制设计草图、编辑照片、编写代码或浏览网页。",
+    benchmarksBody: "不知道选哪个？在这里查看开源应用的基准测试并进行比较。",
+    benchmarksLink: "查看基准测试",
     subscriptionTitle: "使用你已有的订阅",
     subscriptionBody:
       "用 ChatGPT 订阅使用 Codex，或用 Claude 订阅使用 Claude Code。Agent-Native 还支持 Antigravity、Muse Code、Grok Build、OpenCode 等。",

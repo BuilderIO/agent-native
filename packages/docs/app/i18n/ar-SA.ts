@@ -4388,6 +4388,9 @@ const arSA = {
     appsTitle: "تطبيقات مجانية يمكنك تخصيصها بلا حدود.",
     appsBody:
       "ارسم تصميماً أولياً، أو عدّل الصور، أو اكتب التعليمات البرمجية، أو تصفّح الويب.",
+    benchmarksBody:
+      "لست متأكداً أيها تختار؟ قارن هنا بين التطبيقات مفتوحة المصدر واطّلع على نتائج اختبارها.",
+    benchmarksLink: "اطّلع على نتائج الاختبارات",
     subscriptionTitle: "استخدم اشتراكك الحالي",
     subscriptionBody:
       "استخدم اشتراك ChatGPT مع Codex أو اشتراك Claude مع Claude Code. يدعم Agent-Native أيضًا Antigravity وMuse Code وGrok Build وOpenCode وغيرها.",

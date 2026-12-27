@@ -4438,6 +4438,9 @@ const jaJP = {
     use: "使う",
     appsTitle: "自由自在にカスタマイズできる無料アプリ。",
     appsBody: "デザインの下書きから写真編集、コーディング、ウェブ閲覧まで。",
+    benchmarksBody:
+      "どれを選ぶか迷ったら、オープンソースアプリのベンチマークをここで比較できます。",
+    benchmarksLink: "ベンチマークを見る",
     subscriptionTitle: "今のサブスクリプションをそのまま使う",
     subscriptionBody:
       "ChatGPT のプランで Codex を、Claude のプランで Claude Code を使えます。Agent-Native は Antigravity、Muse Code、Grok Build、OpenCode などにも対応しています。",

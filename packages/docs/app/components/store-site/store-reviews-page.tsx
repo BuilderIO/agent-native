@@ -1,5 +1,8 @@
 import { useT } from "@agent-native/core/client/i18n";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 
+import type { ReviewScores } from "../../lib/store-report.server";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { reviews } from "./guides";
 import { pictureCredit } from "./guides/picture-credits";
@@ -9,7 +12,9 @@ import { reviewCardCredits } from "./review-card-credits";
 import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { appClip } from "./store-app-clips";
+import { CategoryFilter, categoryFrom } from "./store-category-filter";
 import { storeApps } from "./store-content";
+import { Grade } from "./store-grade";
 import { StoreDisclaimer } from "./store-parts";
 import { CreditLine, creditText, PictureCredit } from "./store-picture-credit";
 import { useStorePath } from "./store-site-flag";
@@ -79,9 +84,17 @@ function CardCredits() {
 }
 
 /** Every published review, on the same cards as the Apps and Mods listings. */
-export function StoreReviewsPage() {
+export function StoreReviewsPage({ scores }: { scores: ReviewScores }) {
   const t = useT();
   const path = useStorePath();
+  const [params, setParams] = useSearchParams();
+  // The server sends one page for every address, so the filter starts after it loads.
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => setLoaded(true), []);
+  const category = categoryFrom(loaded ? params.get("category") : null);
+  const shown = reviews.filter(
+    ({ id }) => category === "all" || scores[id]?.category === category,
+  );
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
@@ -90,26 +103,54 @@ export function StoreReviewsPage() {
             <h1 className={title}>{reviewsDirectory.title}</h1>
             <p className={intro}>{reviewsDirectory.description}</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {reviews.map((review, index) => {
-              const { listed, clip, chosen, shot, image } = reviewCard(review);
-              return (
-                <FeatureCard
-                  key={review.id}
-                  to={path(review.path)}
-                  name={review.name}
-                  summary={review.choice}
-                  action={t("store.viewDetails")}
-                  icon={listed && <AppIcon app={listed} size={52} />}
-                  image={image}
-                  imageAlt={chosen?.alt}
-                  note={chosen?.note}
-                  video={clip}
-                  {...(shot && { dimensions: shot })}
-                  eager={index < 2}
-                />
-              );
-            })}
+          <div className="flex flex-col gap-6">
+            <CategoryFilter
+              label="Filter reviews by category" // i18n-ignore: English-only directory until Stage 2.
+              value={category}
+              onChange={(id) =>
+                setParams(
+                  (previous) => {
+                    const next = new URLSearchParams(previous);
+                    if (id === "all") next.delete("category");
+                    else next.set("category", id);
+                    return next;
+                  },
+                  { preventScrollReset: true },
+                )
+              }
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {shown.map((review, index) => {
+                const score = scores[review.id]?.score ?? null;
+                const { listed, clip, chosen, shot, image } =
+                  reviewCard(review);
+                return (
+                  <FeatureCard
+                    key={review.id}
+                    to={path(review.path)}
+                    name={review.name}
+                    summary={review.choice}
+                    action={t("store.viewDetails")}
+                    icon={listed && <AppIcon app={listed} size={52} />}
+                    image={image}
+                    imageAlt={chosen?.alt}
+                    note={chosen?.note}
+                    video={clip}
+                    {...(shot && { dimensions: shot })}
+                    eager={index < 2}
+                    grade={
+                      score !== null && (
+                        <span className="shrink-0">
+                          {/* i18n-ignore: English-only directory until Stage 2. */}
+                          <span className="sr-only">{"Overall grade "}</span>
+                          <Grade value={score} />
+                        </span>
+                      )
+                    }
+                  />
+                );
+              })}
+            </div>
           </div>
           <CardCredits />
           <StoreDisclaimer />

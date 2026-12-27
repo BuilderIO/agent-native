@@ -4479,6 +4479,9 @@ const ptBR = {
     appsTitle: "Apps gratuitos que você pode personalizar sem limites.",
     appsBody:
       "Esboce um design, edite fotos, escreva código ou navegue na web.",
+    benchmarksBody:
+      "Não sabe qual escolher? Avalie e compare apps de código aberto aqui.",
+    benchmarksLink: "Ver os benchmarks",
     subscriptionTitle: "Use sua assinatura atual",
     subscriptionBody:
       "Use seu plano do ChatGPT com o Codex ou o do Claude com o Claude Code. O Agent-Native também funciona com Antigravity, Muse Code, Grok Build, OpenCode e outros.",

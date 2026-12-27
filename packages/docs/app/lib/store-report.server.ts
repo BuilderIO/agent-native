@@ -713,6 +713,25 @@ const comparedWith = new Map<string, string>(
  * against its fixed original. Without one, that’s the original its review is
  * about, or the first guide that lists it.
  */
+/** Each review's category and the overall score its own page shows. */
+export function reviewScores() {
+  return Object.fromEntries(
+    reviews.map((review) => {
+      const guide = alternatives.find(({ slug }) => slug === review.original);
+      if (!guide) throw new Error("Missing comparison: " + review.original);
+      const row = guideScores(guide, review).rows.find(
+        ({ id }) => id === review.id,
+      );
+      if (!row) throw new Error("Missing score for " + review.id);
+      return [
+        review.id,
+        { category: row.category, score: guideScore(row).score },
+      ];
+    }),
+  );
+}
+export type ReviewScores = ReturnType<typeof reviewScores>;
+
 export function benchmarkRows() {
   const reviewed = reviews.flatMap((review) => {
     const guide = alternatives.find(({ slug }) => slug === review.original);

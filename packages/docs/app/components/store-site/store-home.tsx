@@ -13,6 +13,7 @@ import {
   GridInner,
   PageSection,
 } from "../website-redesign/page-grid";
+import { benchmarkIndex } from "./benchmark-pages";
 import { AdaptWord } from "./home-adapt-word";
 import { Fingerprint } from "./home-fingerprint";
 import { AppPlayer, FeatureRow, LiveFilm } from "./home-media";
@@ -174,6 +175,15 @@ function Catalog() {
           </Link>
         </div>
         <FeaturedApps />
+        <p className={lead}>
+          {t("desktopHome.benchmarksBody")}{" "}
+          <Link
+            to={storePath(benchmarkIndex.path)}
+            className="text-[var(--b-text-primary)] underline! underline-offset-4"
+          >
+            {t("desktopHome.benchmarksLink")}
+          </Link>
+        </p>
       </GridInner>
     </PageSection>
   );

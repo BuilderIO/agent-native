@@ -2,21 +2,26 @@
 import { ok } from "node:assert/strict";
 
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
+import { reviewScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews, reviewFor } from "./guides";
 import { reviewCardCredits } from "./review-card-credits";
 import { reviewCardPictures } from "./review-card-pictures";
 import { reviewsDirectory } from "./reviews-directory";
 import { storeApps } from "./store-content";
+import { guideScore } from "./store-file-results";
+import { display } from "./store-grade";
 import { StoreReview } from "./store-review";
 import { StoreReviewsPage } from "./store-reviews-page";
+
+const scores = reviewScores();
 
 beforeEach(() => {
   class Observer {
@@ -46,7 +51,7 @@ function wrap(ui: ReactNode) {
 }
 
 it("lists every published review, each card leading to its review", () => {
-  const { container } = wrap(<StoreReviewsPage />);
+  const { container } = wrap(<StoreReviewsPage scores={scores} />);
   const heading = container.querySelector("h1");
   ok(heading);
   expect(heading.textContent.trim()).toBe(reviewsDirectory.title);
@@ -63,9 +68,58 @@ it("lists every published review, each card leading to its review", () => {
   }
 });
 
+const cardNames = (container: HTMLElement) =>
+  [...container.querySelectorAll(".group h3")].map((h) => h.textContent.trim());
+
+it("filters the reviews by category, and shows them all again", () => {
+  const { container, getByRole } = wrap(<StoreReviewsPage scores={scores} />);
+  let filtered = 0;
+  for (const [label, category] of [
+    ["Creative", "creative"],
+    ["Coding tools", "editors"],
+    ["Office", "office"],
+    ["Data, diagrams & web", "data"],
+  ] as const) {
+    const button = getByRole("button", { name: label });
+    fireEvent.click(button);
+    expect(button.getAttribute("aria-pressed")).toBe("true");
+    const names = cardNames(container);
+    expect(names).toEqual(
+      reviews
+        .filter(({ id }) => scores[id]?.category === category)
+        .map(({ name }) => name),
+    );
+    expect(names.length).toBeGreaterThan(0);
+    filtered += names.length;
+  }
+  // Every review is in one of the categories.
+  expect(filtered).toBe(reviews.length);
+  fireEvent.click(getByRole("button", { name: "All" }));
+  expect(cardNames(container)).toHaveLength(reviews.length);
+});
+
+it("shows the review’s own overall score on its card, or nothing without one", () => {
+  const first = reviews.at(0);
+  const second = reviews.at(1);
+  ok(first);
+  ok(second);
+  const { container } = wrap(
+    <StoreReviewsPage
+      scores={{ ...scores, [first.id]: { category: "data", score: null } }}
+    />,
+  );
+  const grades = [...container.querySelectorAll(".group")].map(
+    (card) => card.querySelector(".tabular-nums")?.textContent,
+  );
+  expect(grades[0]).toBeUndefined();
+  const own = guideScore(reviewReport(second).score).score;
+  ok(own !== null);
+  expect(grades[1]).toContain(display(own));
+});
+
 // oracle-change: The icon moved from the picture's corner to beside the name.
 it("shows each card's app icon beside its name, with one button", () => {
-  const { container } = wrap(<StoreReviewsPage />);
+  const { container } = wrap(<StoreReviewsPage scores={scores} />);
   const icons = [...container.querySelectorAll('[src*="/icons/"]')];
   expect(icons.length).toBeGreaterThan(0);
   for (const icon of icons) {
@@ -80,7 +134,7 @@ it("shows each card's app icon beside its name, with one button", () => {
 
 // oracle-change: Immich's card plays a clip now, so it has no chosen picture. Its credit is in the list under the reviews.
 it("shows each chosen picture on its own app's card, with its note", () => {
-  const { container } = wrap(<StoreReviewsPage />);
+  const { container } = wrap(<StoreReviewsPage scores={scores} />);
   const chosen = Object.entries(reviewCardPictures);
   expect(chosen.length).toBeGreaterThan(0);
   const cards = chosen.map(([, picture]) => {
@@ -105,7 +159,7 @@ it("shows each chosen picture on its own app's card, with its note", () => {
 });
 
 it("lists the credits its pictures need under the reviews, by app", () => {
-  const { container } = wrap(<StoreReviewsPage />);
+  const { container } = wrap(<StoreReviewsPage scores={scores} />);
   const section = [...container.querySelectorAll("section")].find((entry) =>
     entry.querySelector("h2")?.textContent.startsWith("Credits and image"),
   );

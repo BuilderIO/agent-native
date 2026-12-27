@@ -2,6 +2,7 @@ import {
   data,
   useLoaderData,
   type LoaderFunctionArgs,
+  type ShouldRevalidateFunctionArgs,
   type MetaFunction,
 } from "react-router";
 
@@ -10,12 +11,24 @@ import { reviewsDirectory } from "../components/store-site/reviews-directory";
 import { StoreReviewsPage } from "../components/store-site/store-reviews-page";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { socialCard } from "../lib/social-card.server";
+import { reviewScores } from "../lib/store-report.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
   if (!storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { card: socialCard(reviewsDirectory.path) };
+  return {
+    scores: reviewScores(),
+    card: socialCard(reviewsDirectory.path),
+  };
 }
+
+// The category is in the address and needs no new data.
+export const shouldRevalidate = ({
+  currentUrl,
+  nextUrl,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) =>
+  currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate;
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
   if (!loaderData) return [{ name: "robots", content: "noindex" }];
@@ -72,5 +85,5 @@ export const meta: MetaFunction<typeof loader> = ({ loaderData }) => {
 
 export default function ReviewsDirectoryPage() {
   const page = useLoaderData<typeof loader>();
-  return page ? <StoreReviewsPage /> : <h1>404</h1>;
+  return page ? <StoreReviewsPage scores={page.scores} /> : <h1>404</h1>;
 }

@@ -4362,6 +4362,9 @@ const hiIN = {
     use: "इस्तेमाल करें",
     appsTitle: "मुफ़्त ऐप, जिन्हें आप बिना किसी सीमा के अपने हिसाब से बदल सकते हैं।",
     appsBody: "डिज़ाइन का स्केच बनाएँ, फ़ोटो एडिट करें, कोड लिखें या वेब ब्राउज़ करें।",
+    benchmarksBody:
+      "तय नहीं कर पा रहे कि कौन-सा ऐप चुनें? यहाँ ओपन सोर्स ऐप के बेंचमार्क देखें और उनकी तुलना करें।",
+    benchmarksLink: "बेंचमार्क देखें",
     subscriptionTitle: "अपना मौजूदा सब्सक्रिप्शन इस्तेमाल करें",
     subscriptionBody:
       "अपने ChatGPT प्लान से Codex या Claude प्लान से Claude Code इस्तेमाल करें। Agent-Native, Antigravity, Muse Code, Grok Build, OpenCode और कई अन्य टूल के साथ भी काम करता है।",
