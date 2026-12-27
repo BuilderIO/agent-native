@@ -36,10 +36,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Check dates after a CSV import because they can shift a day early on a Mac set to US Pacific time. Forms and timelines need an account, and timelines in AppFlowy’s cloud also need Pro.",
   ],
   opencode: [
-    "OpenCode is a coding agent that lets you bring your own AI provider. Point it at a folder and follow the work in resumable sessions, where **different helpers can run local, free or hosted models**.",
-    "Check your project instructions before starting a job. If a folder has both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md first.",
-    "When permission rules overlap, the last match wins. Set separate rules for file edits and shell commands if you want to approve both.",
-    "Start with a small change, especially if you use a local model. Some developers say those can stall halfway through a job.",
+    "OpenCode lets you **assign different models to different jobs**. For example, one agent can add a dark mode switch and another can review the change.",
+    "Open the project folder and check which instructions apply. If it contains both CLAUDE.md and AGENTS.md, OpenCode uses AGENTS.md.",
+    "Set separate permission rules if you want to approve both file edits and shell commands. When rules overlap, the last match wins.",
+    "Try a small change first with a local model. One developer reported that theirs stalled halfway through a job.",
   ],
   drawdb: [
     "You can **turn an existing SQL schema into a diagram** or start with an empty canvas. A line between two tables shows how their records relate.",
@@ -253,14 +253,15 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The VPN costs extra. Brave Origin is free on Linux and costs extra on Mac and Windows.",
   ],
   "code-server": [
-    "Run VS Code (OSS) in a browser on a machine you host through code-server. You can adapt the editor itself and **share one setup across devices**.",
-    "Host it on a machine that stays on, then open your project from another laptop or an iPad with a keyboard and keep editing the same folders and Git repositories.",
-    "If you host it yourself, you look after the server: keep the password on and use SSH or an encrypted web address from outside your home. Its extensions come from Open VSX instead of Microsoft’s Marketplace, and some popular ones are missing there, including Pylance and Live Share, so check yours first.",
+    "Agent-Native runs code-server on your computer. You can **open an existing project without setting up a server** or moving your Git repository.",
+    "Check your extensions before you switch. This editor uses Open VSX instead of Microsoft’s Marketplace, and we couldn’t find Pylance or Live Share there.",
+    "To use the same setup from another laptop or an iPad, you can host code-server yourself on a computer that stays on. Keep password protection enabled and use SSH or HTTPS for remote access.",
   ],
   ghostty: [
-    "Open straight into your shell on Mac or Linux with tabs, split panes and native system shortcuts. No account is required.",
-    "When an error is buried in a long log, search highlights every visible match and picks out the current one in a different color. Give Ghostty a shortcut and **it can drop down over your other apps for a quick command, then hide again**.",
-    "There is no Windows version. You change settings by editing a text file, and on Linux your tabs and panes do not reopen where you left them.",
+    "Ghostty opens straight to your shell without an account. You can **watch a server log beside the commands you run** and see which request triggered an error.",
+    "On a Mac, search highlights every visible match and marks the current one in a different color.",
+    "You can assign a shortcut to drop a terminal over your other apps and hide it again. This works on a Mac and some Linux desktops, but not on GNOME or X11.",
+    "On a Mac, you can set Ghostty to reopen your tabs and panes after you quit. Linux users need to arrange them again, and there’s no Windows version.",
   ],
   posthog: [
     "Connect your PostHog Cloud account to see which features people use and where they leave. When signups dip, **open a session recording from the funnel** to see what happened at that step.",
@@ -280,9 +281,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Syncthing does not give you a link to send to other people. If you need to share files with clients or colleagues, you still need a service built for that.",
   ],
   zed: [
-    "Edit and debug large projects without waiting on the editor. Built-in debuggers for languages including Python and TypeScript mean **you can start debugging without an extension**, and you pick the AI agent or none at all.",
-    "If you often fix several files at once, that is where Zed feels strongest. Expect to rebuild part of a VS Code or Cursor setup, and try your project’s language tools first.",
-    "Zed uses its own extension catalog, and documented options do not include custom panels such as a database browser. There is no full notebook editor: you run code cells in an ordinary file, and merge-conflict tools are basic.",
+    "Zed lets you **edit several files right in the search results**. When a function changes, you can check the surrounding code and update each call without opening a row of tabs.",
+    "You can edit without an account and hide the AI tools or connect an agent of your choice. Zed includes debuggers for Python and TypeScript.",
+    "Check your language tools before switching from VS Code or Cursor. Zed has its own extension catalog, and its documented options don’t include custom panels such as a database browser.",
+    "You can run code cells in a regular file, but there’s no full notebook editor. The tools for resolving merge conflicts are basic.",
   ],
   codeedit: [
     "Edit projects in a native macOS app with completion, project-wide find and replace, a terminal, debugging, Git tools and extensions in one window.",
@@ -350,6 +352,21 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  opencode: [
+    "Choose a free model or connect your own provider",
+    "Resume an earlier coding session",
+    "Review changed files beside test results",
+  ],
+  ghostty: [
+    "Give each project its own tab",
+    "Drag panes into a new arrangement",
+    "Change settings in a text file",
+  ],
+  zed: [
+    "Review Git changes alongside your code",
+    "Run commands in the built-in terminal",
+    "Keep your personal Zed settings separate",
+  ],
   zen: [
     "Group pinned tabs into sidebar folders",
     "Preview a link in Glance without leaving the page",

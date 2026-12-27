@@ -161,7 +161,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
     heading: "Keep the start of a vocal phrase", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
+      "Play the cleaned vocal against your drums right after applying. If a soft consonant got clipped or an edit clicks, Undo restores the original region in one step so you can retry with a gentler cut without re-recording.",
   },
   "photocraft-smooth-brush": {
     intro:

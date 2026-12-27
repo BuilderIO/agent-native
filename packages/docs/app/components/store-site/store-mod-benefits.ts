@@ -276,7 +276,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn a scan of an open book into a PDF you can **read one page at a time**.",
     points: [
-      "Drag the divider onto the binding and check the same cut on several spreads.",
+      "One divider sets the cut for every spread. Drag it to the binding and check a few pages in the preview.",
       "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
     ],
     howTo:
@@ -361,11 +361,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Cut quiet gaps** out of a recording while keeping each phrase in time with the other tracks.",
     points: [
-      "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
-      "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
+      "The shaded parts on the waveform show what will be removed before you apply.",
+      "Adjust Threshold to spare quiet words, Min gap to leave short pauses intact, and Fade to soften the cut edges.",
     ],
     howTo:
-      "Right-click an audio region and choose Strip silence. Review the waveform before choosing Apply.",
+      "Right-click an audio region and choose Strip silence. Review the shaded cuts, then choose Apply (or Cancel to leave it untouched).",
   },
   "opendaw-select-alternates": {
     intro:
@@ -1287,22 +1287,20 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },
   "deckcraft-estimate-pacing": {
-    intro:
-      "**See which slides take longer to present than the time you set for them**, before you run long in front of people.",
+    intro: "Find slides where your **speaker notes may run over time**.",
     points: [
-      "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide.",
-      "Choose a result to open its speaker notes, and step between results with Previous and Next.",
-      "The check makes no edits; run it again after editing your notes.",
+      "DeckCraft estimates reading time at 130 words per minute for each visible slide. It allows one minute if you haven’t set a time.",
+      "Choose a result to open its notes. Use Previous and Next to move between slides that run long.",
+      "The check leaves your notes untouched. Run it again after editing.",
     ],
     howTo:
       "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
   },
   "deckcraft-flag-overflow": {
-    intro:
-      "**Jump to the text boxes that still spill past their edges** after auto-fit has shrunk everything it can.",
+    intro: "Spot **text that still spills outside its box** after auto-fit.",
     points: [
-      "Selecting a result jumps you to that text box on its slide, so you can fix it there.",
-      "It makes no edits; run it again after changing text or box sizes.",
+      "Choose a result to select the box on its slide. A “Too tall” warning means the lines need more room vertically.",
+      "DeckCraft leaves your slides unchanged. Run the check again after shortening the text or resizing the box.",
     ],
     howTo:
       "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection.",
@@ -1526,13 +1524,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Code moved to another file normally reads as a large deletion plus a large addition**. Watch the block travel to its new place, then read only what is left.",
     points: [
-      "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends.",
-      "Lines that were also edited stay visible in both files for you to read.",
-      "Pressing the shortcut again brings every line back.",
+      "Moved runs fold into a row in both files showing where the code went and how many lines it holds.",
+      "Lines that were also edited stay visible in both files.",
       "Only long unchanged runs fold (ten lines of code, or five when a whole file moved), copied or reindented code does not, comparisons over 200,000 lines or 12 million characters are too large to check, and review comments on folded lines stay hidden until you show the lines again.",
     ],
     howTo:
-      "Open changes from several files in one diff and press Option-F7, or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+      "Open changes from several files in one diff and press Option-F7 (or use the arrows button in the editor title bar). Click a file name on a folded row to jump to the other end, or press Option-F7 again to show every line.",
   },
   "vscode-pr-map": {
     intro:
@@ -2012,12 +2009,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "When you combine drafts, **find paragraphs that appear more than once**.",
     points: [
-      "The list groups paragraphs that match in the document body, including tables, and it ignores extra whitespace while skipping empty paragraphs and embedded objects.",
-      "You select a copy to highlight it and jump to the matching copies, so you can read each one in context before deciding what to remove.",
-      "No edits are made, and you run the check again after editing.",
+      "WordCraft checks the document body, including tables. It ignores extra spacing and skips empty paragraphs and embedded objects.",
+      "Select a match to highlight it in context. You decide which copies to keep.",
+      "The check makes no edits. Run it again after revising the document.",
     ],
     howTo:
-      "Choose Review → Find repeats. Select Next to see the other copy, then press Escape to close the panel.",
+      "Choose Review → Find repeats. Use Previous and Next to compare matches, then press Esc to return to your original selection.",
   },
   "wordcraft-check-acronyms": {
     intro:
