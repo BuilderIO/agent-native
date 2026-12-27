@@ -60,6 +60,14 @@ export const granolaAlternatives: AlternativesGuide = {
           height: 1250,
         },
         {
+          src: "/store-preview/guides/granola/yogurt-next-steps.webp",
+          alt: "Close-up of Yogurt’s summary. Next steps: John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12, and Priya writes the launch email by Thursday, January 14",
+          caption:
+            "Yogurt gave each task an owner and a date after our first call on Linux. Its next two summaries had mistakes.",
+          width: 1040,
+          height: 602,
+        },
+        {
           src: "/store-preview/guides/granola/yogurt-transcript.webp",
           alt: "Yogurt’s transcript of the made-up call, with one speaker’s lines on the right and the other’s on the left under Them",
           caption: "Your own lines sit on the right. The other person is Them.",
