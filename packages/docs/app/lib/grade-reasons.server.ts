@@ -1249,7 +1249,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1960,8 +1960,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
-        status: "Not tested",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
   },
@@ -2117,8 +2117,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
-        status: "Not tested",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -2571,8 +2571,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
-        status: "Not tested",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     Shotcut: {
