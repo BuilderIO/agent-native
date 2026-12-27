@@ -1125,14 +1125,48 @@ it("keeps the cloud results separate from the self-hosted Umami comparison", () 
   expect(report.originalScores.performance).toBeCloseTo(67.99, 2);
 });
 
-it("publishes no timing or speed grade for PowerPoint", () => {
-  const data = storeFieldwork("en-US", "powerpoint");
-  assert.isDefined(data?.grid);
-  expect(data.trial).toBeUndefined();
-  expect(data.additionalTrials).toBeUndefined();
-  expect(speedRatios(data.grid.apps, data.trial)).toEqual(
-    data.grid.apps.map(() => null),
+// oracle-change: Google Slides and DeckCraft completed the 465-slide test. PowerPoint remains ungraded.
+it("keeps the Slides export grades separate from PowerPoint and Pitch", () => {
+  const guide = alternatives.find((page) => page.slug === "powerpoint");
+  assert(guide);
+  const { rows, originalScores, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(fieldwork?.additionalTrials).toBeUndefined();
+  const scores = speedScores(["Google Slides", "DeckCraft"], fieldwork?.trial);
+  expect(scores[0]?.score).toBeCloseTo(35.843, 3);
+  expect(scores[1]?.score).toBeCloseTo(45.503, 3);
+  expect(rows.find((row) => row.app === "Google Slides")?.performance).toBe(
+    scores[0]?.score,
   );
+  expect(
+    rows.find((row) => row.app === "DeckCraft")?.performanceNote,
+  ).toContain("Pitch");
+});
+
+it("grades local terminal jobs in the guide and T3 Code review", () => {
+  const guide = alternatives.find((page) => page.slug === "conductor");
+  const review = reviews.find((r) => r.name === "T3 Code");
+  assert(guide && review);
+  const { rows, originalScores } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(rows.find((row) => row.app === "T3 Code")?.performance).toBe(100);
+  expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
+    69.73,
+    2,
+  );
+  expect(reviewReport(review).score.performance).toBe(100);
+});
+
+it("shows five rounds of Cursor and Microsoft VS Code without grades", () => {
+  const trial = storeFieldwork("en-US", "cursor")?.trial;
+  assert(trial);
+  expect(
+    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+  ).toEqual([
+    [5, 5, 5],
+    [5, 5, 5],
+  ]);
+  expect(speedScores(["VS Code", "Cursor"], trial)).toEqual([null, null]);
 });
 
 // oracle-change: InDesign and DesignCraft completed the December 25 Mac test; Scribus was graded against DesignCraft in a separate December 26 Linux test.

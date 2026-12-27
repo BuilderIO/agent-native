@@ -43,6 +43,25 @@ async function comparisonPage(slug: string, locale?: string) {
   return { page, html };
 }
 
+it("uses the translated gallery description for a clip-only opening",async()=>{
+ const {html,page}=await comparisonPage("todoist","de-de");
+ const alt=page.stage2?.words?.apps["super-productivity"]?.slides?.[1]?.alt;
+ assert(alt);
+ expect(alt).toContain("Die heutige Liste");
+ expect(html.split("<table")[0]).toContain(alt);
+});
+
+it("shows the Lumen cover first in the German Figma guide", async () => {
+  const { html } = await comparisonPage("figma", "de-de");
+  const section = html
+    .split('id="option-openpencil"')[1]
+    ?.split("</section>")[0];
+  assert(section);
+  expect(section.match(/<img[^>]+src="(\/store-preview\/apps\/[^"]+)"/)?.[1]).toContain(
+    "/store-preview/apps/openpencil.webp",
+  );
+});
+
 it.each([
   ["loom", "cap"],
   ["todoist", "vikunja"],

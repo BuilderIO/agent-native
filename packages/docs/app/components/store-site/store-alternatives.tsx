@@ -710,6 +710,11 @@ function heroWindows({
       const first = slides?.[0];
       if (!opening && !first) continue;
       const clip = appLoop ?? first?.clip;
+      const localizedClip = clip && page.locale !== "en-US"
+        ? [...(copy?.slides ?? []), ...(review?.slides ?? [])].find(
+            slide => slide.clip?.src === clip.src || slide.src === clip.poster,
+          )
+        : undefined;
       const alternate: typeof first =
         tour.length === 0 &&
         first &&
@@ -730,6 +735,7 @@ function heroWindows({
         icon: appIcon(app),
         clip,
         slide: opening ?? alternate ?? first,
+        clipAlt: localizedClip?.clip?.alt ?? localizedClip?.alt,
         caption: opening?.caption ?? alternate?.caption,
       });
     }
@@ -742,11 +748,12 @@ function heroWindows({
       icon: brandIcon(slug),
       clip: originalSlide?.clip,
       slide: originalSlide,
+      clipAlt: originalSlide?.clip?.alt,
       caption: undefined,
     });
     return {
       note: words.heroNote,
-      windows: tour.flatMap(({ slide, caption, ...item }) =>
+      windows: tour.flatMap(({ slide, caption, clipAlt, ...item }) =>
         slide
           ? [
               {
@@ -758,7 +765,7 @@ function heroWindows({
                 alt:
                   page.locale === "en-US"
                     ? (item.clip?.alt ?? slide.alt)
-                    : slide.alt,
+                    : (clipAlt ?? slide.alt),
               },
             ]
           : [],
