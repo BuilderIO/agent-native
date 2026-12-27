@@ -30,12 +30,12 @@ export const figcraft: AppGuide = {
       "**Start without an account.** Your designs are ordinary files on your own computer.",
     ],
     bad: [
-      "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft says its Figma export leaves out comments, measurements, developer notes and pattern fills.",
+      "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft’s Figma export leaves out comments, measurements, developer notes and pattern fills.",
       "**Plan to take turns.** You can’t edit a shared canvas live here, so decide who has the latest copy.",
       "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for.",
     ],
   },
-  edition: "Tested December 2026 · FigCraft web edition 0.20.0 · Alpha",
+  edition: "Reviewed December 2026 · Alpha",
   choice: "A free, open-source alternative to Figma",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
@@ -66,15 +66,15 @@ export const figcraft: AppGuide = {
     "**FigCraft covers drawing, components and layout.** Choose Figma for live teamwork and a fuller set of developer tools.",
   notes: {
     prototypes:
-      "FigCraft’s guide describes linking screens and playing a prototype. The exported version leaves out scrolling and overlays.",
+      "Link screens in FigCraft to play through a prototype. The exported version leaves out scrolling and overlays.",
     plugins:
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
       "FigCraft supports libraries through a team server. The version Get installs blocks that connection, and we couldn’t attach a local library file.",
     "live-editing":
-      "FigCraft says its web app can’t host a live session. The version Get installs also blocks connections to outside team servers.",
+      "You can’t host a live session here or connect to an outside team server.",
     "version-history":
-      "FigCraft says it keeps named versions inside its own files.",
+      "You can name earlier versions and keep them in the same FigCraft file.",
     handoff:
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. Only FigCraft’s desktop app has the Agent tab for your own AI account, which we haven’t tried.",
@@ -85,12 +85,11 @@ export const figcraft: AppGuide = {
     "open-figma":
       "FigCraft can import a local Figma file. Keep the original so you can check the design alongside it.",
     "save-figma":
-      "FigCraft’s documentation says its Figma export leaves out comments, developer notes, measurements and pattern fills.",
+      "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills.",
     components:
       "Change the main button and every copy follows, in Figma and in FigCraft.",
     "auto-layout": "Both can resize and space a design as its contents change.",
-    comments:
-      "FigCraft’s documentation says you can pin a comment to a spot on the design, as in Figma.",
+    comments: "You can pin a comment to a spot on the design, as in Figma.",
     "shape-tools": "Both draw rectangles, ellipses, lines and custom shapes.",
   },
   performance: figmaPerformance.summary,
@@ -112,14 +111,14 @@ export const figcraft: AppGuide = {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
             { status: "partial", text: "5 of 19 matched apart from our edit" },
-            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. FigCraft says it **leaves out comments, developer notes, measurements and pattern fills**.",
+            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. The export **leaves out comments, developer notes, measurements and pattern fills**.",
           ],
         },
         {
           app: "Exported prototype (web page)",
           cells: [
             { status: "partial", text: "Listed in FigCraft’s guide" },
-            "The guide says scrolling and overlays are left out of the exported version. We haven’t tried it.",
+            "Exported prototypes leave out scrolling and overlays. We haven’t tried it.",
           ],
         },
       ],
@@ -324,7 +323,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "It’s a weaker choice for a prototype you send to someone else. FigCraft says the exported version leaves out scrolling and overlays, so stay with Figma if a client needs to try those.",
+            "It’s a weaker choice for a prototype you send to someone else. Stay with Figma if a client needs to try scrolling or overlays, because FigCraft leaves both out of the export.",
           ],
         },
         {
@@ -364,7 +363,7 @@ export const figcraft: AppGuide = {
     ],
     [
       "What can I export from FigCraft?",
-      "**FigCraft lists PNG, JPG, WebP, SVG and PDF.** PDFs keep selectable text, and SVGs can turn text into shapes if the recipient lacks the font.",
+      "**You can export PNG, JPG, WebP, SVG and PDF.** PDFs keep selectable text, and SVGs can turn text into shapes if the recipient lacks the font.",
       "FigCraft’s file formats",
       fc + "docs/file-format-parity.md",
     ],

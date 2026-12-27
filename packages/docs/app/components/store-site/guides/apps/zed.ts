@@ -20,12 +20,12 @@ export const zed: AppGuide = {
       "Zed is a free, open-source editor built for speed, with its own debuggers and your choice of AI agent. **Can it replace the VS Code or Cursor setup your hands already know?**",
     good: [
       "**You can start debugging without an extension.** Zed lists built-in debuggers for eight languages, including Python and TypeScript.",
-      "**You choose the AI, or none at all.** Zed’s guide lists Claude, Codex, Copilot and OpenCode as outside agents. One setting hides the AI tools.",
+      "**You choose the AI, or none at all.** Zed lists Claude, Codex, Copilot and OpenCode as outside agents you can connect. One setting hides the AI tools.",
       "**People say it feels light.** Some who switched from VS Code praise Zed’s speed.",
     ],
     bad: [
       "**Check your extensions before you move.** Zed’s documented extension options don’t include custom panels such as a database browser.",
-      "**There’s no full notebook editor.** Zed’s guide shows how to run code cells in an ordinary file. VS Code opens Jupyter notebooks with a free extension.",
+      "**There’s no full notebook editor.** Zed says it can run code cells in an ordinary file and show the results. VS Code opens Jupyter notebooks with a free extension.",
       "**Try your project’s language tools first.** One Python developer kept going back to PyCharm. Another found VS Code handled a large TypeScript project better.",
     ],
   },
@@ -51,7 +51,7 @@ export const zed: AppGuide = {
   snag: "There’s no list of tests to work through in Zed. You start each one beside its code.",
   comparison: "Features: can Zed replace VS Code?",
   tradeoff:
-    "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container, for example, while Zed’s support is still in development. Zed’s guide describes running agents on your computer or one you connect to. Zed has its own extension catalog, so expect to rebuild part of a VS Code or Cursor setup.",
+    "**Zed covers everyday editing, Git and debugging, but VS Code goes further for some projects.** VS Code can open a project in a container while Zed’s support is still in development. Zed says you can run agents on your computer or one you connect to.",
   stories: [
     {
       kind: "story",
@@ -60,7 +60,7 @@ export const zed: AppGuide = {
       blocks: [
         {
           text: [
-            "Zed’s guide lists Claude, Codex, Copilot and OpenCode as agents you can connect without a separate connection fee from Zed. Your provider handles sign-in and billing.",
+            "**You can connect Claude, Codex, Copilot or OpenCode, Zed says.** Your provider handles sign-in and billing, and Zed doesn’t charge a separate connection fee.",
           ],
         },
         {
@@ -291,14 +291,14 @@ export const zed: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Your project files stay usable in Zed. Edits made in Zed matched the originals almost exactly; one file gained a final newline.",
+        "**Your project files stay usable in Zed.** Edits matched the originals almost exactly; one file gained a final newline.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "VS Code settings (fonts, tabs, autosave, terminal)",
           cells: [
             { status: "partial", text: "Documented import" },
-            "Zed’s guide says you can import these settings and use VS Code’s standard shortcuts. Zed also reads debug configurations saved in your project.",
+            "**Zed says you can import these settings and use VS Code’s standard shortcuts.** Zed also reads debug configurations saved in your project.",
           ],
         },
         {
@@ -317,7 +317,7 @@ export const zed: AppGuide = {
         },
       ],
     },
-    body: "Zed’s default setting leaves exactly one final newline when it saves, so a file gains at most a single trailing newline. That check doesn’t count toward the grade.\n\n**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
+    body: "**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
     evidence: {
       label: "Zed 1.33.0 default settings",
       href: "https://github.com/zed-industries/zed/blob/v1.33.0/assets/settings/default.json",
@@ -370,7 +370,7 @@ export const zed: AppGuide = {
       "Copilot suggests your next edit in VS Code. Zed lets you choose the provider.",
     "review-ai":
       "In either editor, you can keep one change from an agent and discard the rest.",
-    agents: "Claude Code and Codex work in both editors.",
+    agents: "Both editors list Claude Code and Codex.",
     parallel: "Both editors let you run several agents at once.",
     models: "Both editors let you switch models or use your own API key.",
     "local-models":
@@ -402,7 +402,7 @@ export const zed: AppGuide = {
     ],
     [
       "Does Zed support my programming language?",
-      "**Check the language guide for your project.** Zed lists Python, JavaScript, Go, Rust and C++ among the languages it supports out of the box. Other languages need an extension.",
+      "**Check Zed’s supported languages first.** Zed lists Python, JavaScript, Go, Rust and C++ among the languages it supports out of the box. Other languages need an extension.",
       "Languages in Zed",
       "https://zed.dev/docs/languages",
     ],
@@ -427,16 +427,19 @@ export const zed: AppGuide = {
       quotes: [
         {
           text: "It just works, it doesn’t lag, and it doesn’t eat all my RAM.",
+          emphasis: "It just works, it doesn’t lag",
           source: "Hacker News, April 2026",
           href: "https://news.ycombinator.com/item?id=47952818",
         },
         {
           text: "It is super fast, intuitive to use and open source.",
+          emphasis: "super fast, intuitive to use and open source",
           source: "Hacker News, November 2026",
           href: "https://news.ycombinator.com/item?id=50381494",
         },
         {
           text: "I would love to port it to Zed, but I can't because it's a visualization extension with a custom webview.",
+          emphasis: "but I can't because it's a visualization extension",
           source: "Hacker News, January 2026",
           href: "https://news.ycombinator.com/item?id=46506897",
         },
@@ -449,16 +452,19 @@ export const zed: AppGuide = {
       quotes: [
         {
           text: "VSCode over SSH kinda rocks honestly. I use it with my server all the time.",
+          emphasis: "VSCode over SSH kinda rocks honestly",
           source: "Hacker News, December 2025",
           href: "https://news.ycombinator.com/item?id=46431829",
         },
         {
           text: "I could instantly get set up with most languages by installing an extension",
+          emphasis: "instantly get set up with most languages",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40034438",
         },
         {
           text: "… sometimes the way it bogs down my system drives me bananas.",
+          emphasis: "the way it bogs down my system drives me bananas",
           source: "Hacker News, April 2024",
           href: "https://news.ycombinator.com/item?id=40106312",
         },
@@ -471,16 +477,19 @@ export const zed: AppGuide = {
       quotes: [
         {
           text: 'Cursor Tab is just far better than any other "next edit" prediction I\'ve used.',
+          emphasis: "Cursor Tab is just far better than any other",
           source: "Hacker News, August 2026, from someone who moved to Zed",
           href: "https://news.ycombinator.com/item?id=49137325",
         },
         {
           text: "Cursor still supports both the IDE and the Agents window, open at the same time, in the same project. I frequently use both and switch back and forth between them.",
+          emphasis: "supports both the IDE and the Agents window",
           source: "Hacker News, May 2026",
           href: "https://news.ycombinator.com/item?id=48224036",
         },
         {
           text: "I am using Cursor but now has departed from VS code like UI so probably going back to neovim and opencode",
+          emphasis: "probably going back to neovim and opencode",
           source: "Hacker News, December 2026",
           href: "https://news.ycombinator.com/item?id=50752154",
         },

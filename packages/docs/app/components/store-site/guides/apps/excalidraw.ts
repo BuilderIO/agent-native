@@ -14,15 +14,13 @@ export const excalidraw: AppGuide = {
   title: "Excalidraw review 2027: Can it replace Miro?",
   description:
     "Excalidraw is a free whiteboard with a hand-drawn look that turns a short flowchart into boxes you can move. Miro offers voting and a timer for workshops on paid plans.",
-  intro:
-    "Excalidraw turns a simple Mermaid flowchart into boxes and arrows your team can rearrange. That makes it handy for working out a plan together. Miro has more tools for turning the plan into a board of tasks.",
   edition: "December 23, 2026 · Free Excalidraw web editor",
   choice: "A free, open-source Miro alternative with a hand-drawn look",
   reason:
     "**Choose Excalidraw for a quick sketch.** Miro has more tools for running a workshop and tracking the work afterward.",
   verdict: {
     intro:
-      "Excalidraw is a shared whiteboard for quick sketches. A team needs **an easy way in for today’s guests** and a way back to the same drawing next week.",
+      "Excalidraw gives your guests a shared whiteboard to sketch on. When the meeting ends, **how do you keep the drawing editable** for next week?",
     good: [
       "**Start from an outline.** Convert a short Mermaid flowchart into shapes you can edit.",
       "**Highlight one decision.** Change a single box’s color and outline without restyling the whole diagram.",
@@ -49,8 +47,6 @@ export const excalidraw: AppGuide = {
     heading: "Can a teammate pick up your Excalidraw drawing?",
     table: {
       rowLabel: "What you bring",
-      takeaway:
-        "Send the drawing file itself, because we didn’t check whether an exported picture reopens for editing.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -76,14 +72,14 @@ export const excalidraw: AppGuide = {
         },
       ],
     },
-    body: "",
+    body: "**Send the drawing file if a teammate needs to make changes.** We haven’t checked whether an exported picture reopens for editing.",
     evidence: {
       label: "What each Excalidraw plan can export",
       href: "https://plus.excalidraw.com/pricing",
     },
   },
   takeaway:
-    "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes. **Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
+    "**Choose Excalidraw to work out a plan with a small group.** Guests can join a free session by link without an account.\n\nYou can move the steps as the plan changes.\n\n**Keep Miro for workshops with votes and a timer**, or when the team needs to return to a board full of tasks and documents.",
   feedback:
     "We used the free Excalidraw web editor without signing in. For shared sessions and offline work, we checked Excalidraw’s documentation and code.",
   method: [
@@ -116,7 +112,7 @@ export const excalidraw: AppGuide = {
         },
         {
           text: [
-            "Excalidraw documents end-to-end encryption for shared sessions. We checked its documentation and code without running a shared session.",
+            "Excalidraw says shared sessions are encrypted end to end. We haven’t tried a shared session ourselves.",
           ],
         },
         {
