@@ -13,10 +13,10 @@ export const opencodeHighlights: ReviewQuote[] = [
   },
   {
     kind: "good",
-    text: "We finally have unit and integration testing. I've been meaning to set that up for the last 5 years. My take: No one is replacing devs with this anytime soon. You still need a vauge understanding of what you want to achieve to get anything remotely useful out of it.",
-    emphasis: "We finally have unit and integration testing",
-    source: "Mastodon, 2026",
-    url: "https://mastodon.social/@dugite_code/117834492985220407",
+    text: "I use only OpenCode free models and occasional 20$ sub from OpenAi or Anthropic. And get complete/working products out of them.",
+    emphasis: "get complete/working products out of them",
+    source: "Hacker News, 2026",
+    url: "https://news.ycombinator.com/item?id=50016853",
   },
   {
     kind: "bad",
