@@ -234,15 +234,32 @@ export async function exportMp4(
         throw new Error(`ffmpeg MP4 export failed with exit code ${exitCode}`);
       }
     } else {
+      // A recording with no sound track exports video only. The probe of the
+      // input itself decides, because no stored flag is passed in here.
+      const hasAudio = await resolveHasAudio(ffmpeg, inputName, undefined, {
+        timeoutMs: FFMPEG_INPUT_TIMEOUT_MS,
+        timeoutMessage: "Exporting this recording timed out. Try again.",
+        onTimeout: () => {
+          ffmpeg.terminate();
+          resetFfmpegInstance();
+        },
+        suspendProgress: () => ffmpeg.off("progress", handleProgress),
+        resumeProgress: () => ffmpeg.on("progress", handleProgress),
+      });
       const filterParts: string[] = [];
       const concatInputs: string[] = [];
       kept.forEach((range, i) => {
         const { video, audio } = intervalFilters(range);
-        filterParts.push(`[0:v]${video}[v${i}]`, `[0:a]${audio}[a${i}]`);
-        concatInputs.push(`[v${i}][a${i}]`);
+        filterParts.push(`[0:v]${video}[v${i}]`);
+        concatInputs.push(`[v${i}]`);
+        if (hasAudio) {
+          filterParts.push(`[0:a]${audio}[a${i}]`);
+          concatInputs.push(`[a${i}]`);
+        }
       });
+      const { tail, args: audioArgs } = audioConcat(hasAudio);
       filterParts.push(
-        `${concatInputs.join("")}concat=n=${kept.length}:v=1:a=1[outv][outa]`,
+        `${concatInputs.join("")}concat=n=${kept.length}:v=1${tail}`,
       );
       const filterComplex = filterParts.join(";");
 
@@ -253,8 +270,6 @@ export async function exportMp4(
         filterComplex,
         "-map",
         "[outv]",
-        "-map",
-        "[outa]",
         "-fps_mode",
         "vfr",
         "-c:v",
@@ -263,10 +278,7 @@ export async function exportMp4(
         "veryfast",
         "-crf",
         "22",
-        "-c:a",
-        "aac",
-        "-b:a",
-        "128k",
+        ...audioArgs,
         "-movflags",
         "+faststart",
         outputName,
@@ -514,7 +526,36 @@ export async function exportConcat(
       "-i",
       `src${i}.${s.format ?? "webm"}`,
     ]);
-    const includesAudio = sources.every((source) => source.hasAudio !== false);
+    const encodeTimeoutMs = Math.max(
+      FFMPEG_EXEC_TIMEOUT_MS,
+      totalDurationMs * FFMPEG_EXEC_BUDGET_PER_MEDIA_MS,
+    );
+    // Probe each input itself: the stored flag defaults to true for imports,
+    // so a silent source would otherwise send the graph looking for audio
+    // that is not there. Probes run one at a time on the single worker.
+    const probedAudio: boolean[] = [];
+    for (let i = 0; i < sources.length; i++) {
+      const source = sources[i] as (typeof sources)[number];
+      probedAudio.push(
+        await resolveHasAudio(
+          ffmpeg,
+          `src${i}.${source.format ?? "webm"}`,
+          source.hasAudio,
+          {
+            timeoutMs: encodeTimeoutMs,
+            timeoutMessage:
+              "Combining recordings timed out. Try shorter recordings or try again.",
+            onTimeout: () => {
+              ffmpeg.terminate();
+              resetFfmpegInstance();
+            },
+            suspendProgress: () => ffmpeg.off("progress", handleProgress),
+            resumeProgress: () => ffmpeg.on("progress", handleProgress),
+          },
+        ),
+      );
+    }
+    const includesAudio = probedAudio.every(Boolean);
     const filterParts: string[] = [];
     const concatInputs: string[] = [];
     sources.forEach((_, i) => {
@@ -532,8 +573,9 @@ export async function exportConcat(
         }
       }
     });
+    const { tail, args: audioArgs } = audioConcat(includesAudio);
     filterParts.push(
-      `${concatInputs.join("")}concat=n=${concatInputs.length}:v=1:a=${includesAudio ? 1 : 0}[outv]${includesAudio ? "[outa]" : ""}`,
+      `${concatInputs.join("")}concat=n=${concatInputs.length}:v=1${tail}`,
     );
     const outputArgs = [
       ...inputArgs,
@@ -549,19 +591,14 @@ export async function exportConcat(
       "22",
       "-fps_mode",
       "vfr",
-      ...(includesAudio
-        ? ["-map", "[outa]", "-c:a", "aac", "-b:a", "128k"]
-        : []),
+      ...audioArgs,
       "-movflags",
       "+faststart",
       "stitched.mp4",
     ];
     const exitCode = await withTimeout(
       ffmpeg.exec(outputArgs),
-      Math.max(
-        FFMPEG_EXEC_TIMEOUT_MS,
-        totalDurationMs * FFMPEG_EXEC_BUDGET_PER_MEDIA_MS,
-      ),
+      encodeTimeoutMs,
       "Combining recordings timed out. Try shorter recordings or try again.",
       () => {
         ffmpeg.terminate();
@@ -592,6 +629,93 @@ export async function exportConcat(
   } finally {
     ffmpeg.off("progress", handleProgress);
   }
+}
+
+type FfmpegInstance = Awaited<ReturnType<typeof loadFfmpeg>>;
+
+const PROBE_OUTPUT_NAME = "probe.null";
+// The probe only has to open the stream: mapping a missing one fails before
+// any decoding, and a present one stops almost immediately.
+const PROBE_DURATION_S = "0.01";
+
+/**
+ * Whether an input really has an audio stream, asked of the encoder itself
+ * by mapping `0:a:0`. The stored flag cannot decide this - imports default
+ * it to true. Returns null when neither stream can be read, so callers fall
+ * back to the flag and let the real encode report the failure.
+ */
+interface AudioProbeOptions {
+  timeoutMs: number;
+  timeoutMessage: string;
+  onTimeout?: () => void;
+  /** Pauses encode progress reporting while the probe runs. */
+  suspendProgress?: () => void;
+  resumeProgress?: () => void;
+}
+
+async function probeHasAudioStream(
+  ffmpeg: FfmpegInstance,
+  inputName: string,
+  options: AudioProbeOptions,
+): Promise<boolean | null> {
+  const probe = async (selector: string): Promise<boolean> => {
+    try {
+      const exitCode = await withTimeout(
+        ffmpeg.exec([
+          "-y",
+          "-i",
+          inputName,
+          "-map",
+          selector,
+          "-t",
+          PROBE_DURATION_S,
+          "-f",
+          "null",
+          PROBE_OUTPUT_NAME,
+        ]),
+        options.timeoutMs,
+        options.timeoutMessage,
+        options.onTimeout,
+      );
+      return exitCode === 0;
+    } finally {
+      try {
+        await ffmpeg.deleteFile(PROBE_OUTPUT_NAME);
+        // coercion-ok: best-effort removal of the empty probe scratch file.
+      } catch {
+        // noop - the null muxer may not create the file at all.
+      }
+    }
+  };
+  if (await probe("0:a:0")) return true;
+  // No audio matched. Only call it silent when the video stream reads fine;
+  // otherwise the file itself is the problem, not the missing sound.
+  return (await probe("0:v:0")) ? false : null;
+}
+
+async function resolveHasAudio(
+  ffmpeg: FfmpegInstance,
+  inputName: string,
+  flagged: boolean | undefined,
+  options: AudioProbeOptions,
+): Promise<boolean> {
+  options.suspendProgress?.();
+  try {
+    const probed = await probeHasAudioStream(ffmpeg, inputName, options);
+    return probed ?? flagged !== false;
+  } finally {
+    options.resumeProgress?.();
+  }
+}
+
+/** The concat tail and, when sound survives, the output arguments for it. */
+function audioConcat(hasAudio: boolean): { tail: string; args: string[] } {
+  return hasAudio
+    ? {
+        tail: ":a=1[outv][outa]",
+        args: ["-map", "[outa]", "-c:a", "aac", "-b:a", "128k"],
+      }
+    : { tail: ":a=0[outv]", args: [] };
 }
 
 export function blobToDataUrl(blob: Blob): Promise<string> {

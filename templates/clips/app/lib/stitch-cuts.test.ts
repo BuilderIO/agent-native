@@ -1,10 +1,11 @@
+import { spawn } from "node:child_process";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { afterEach, assert, expect, it, vi } from "vitest";
 
-import { runFfmpeg } from "../../server/lib/video-remux";
+import { resolveFfmpegCommand, runFfmpeg } from "../../server/lib/video-remux";
 import { exportMp4, exportConcat, resetFfmpegInstance } from "./ffmpeg-export";
 
 const execute = vi.hoisted(() => vi.fn(async (_args: string[]) => 0));
@@ -40,7 +41,9 @@ it("joins two trimmed recordings using each source's own video and audio clock",
     },
   ]);
   expect(result.durationMs).toBe(177000);
-  const call = execute.mock.calls[0];
+  const call = execute.mock.calls.find(([args]) =>
+    args.includes("-filter_complex"),
+  );
   assert.isDefined(call, "Expected FFmpeg to run");
   const [args] = call;
   const graph = args[args.indexOf("-filter_complex") + 1];
@@ -161,3 +164,205 @@ it.each([
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+function runRealFfmpeg(args: string[]): Promise<number> {
+  return new Promise((resolve) => {
+    const child = spawn(resolveFfmpegCommand(), args, {
+      stdio: ["ignore", "ignore", "ignore"],
+    });
+    child.on("error", () => resolve(1));
+    child.on("close", (code) => resolve(code ?? 1));
+  });
+}
+
+/** Runs captured ffmpeg args for real, swapping wasm file names for paths. */
+function realExec(replacements: Record<string, string>) {
+  return async (args: string[]): Promise<number> => {
+    const mapped = args.map((arg) => replacements[arg] ?? arg);
+    if (!mapped.includes("-y")) mapped.unshift("-y");
+    return runRealFfmpeg(mapped);
+  };
+}
+
+async function streamReadable(
+  file: string,
+  selector: string,
+  scratch: string,
+): Promise<boolean> {
+  const exit = await runRealFfmpeg([
+    "-y",
+    "-i",
+    file,
+    "-map",
+    selector,
+    "-t",
+    "0.01",
+    "-f",
+    "null",
+    scratch,
+  ]);
+  return exit === 0;
+}
+
+function encodedGraph(): { args: string[]; graph: string } {
+  const call = [...execute.mock.calls]
+    .reverse()
+    .find(([args]) => args.includes("-filter_complex"));
+  assert.isDefined(call, "Expected the encode to run");
+  const [args] = call;
+  return { args, graph: args[args.indexOf("-filter_complex") + 1] as string };
+}
+
+const CUTS = JSON.stringify({
+  trims: [{ startMs: 1000, endMs: 3000, excluded: true }],
+});
+
+it("exports a trimmed video with no sound track as video only", async () => {
+  vi.stubGlobal("window", {});
+  const dir = await mkdtemp(join(tmpdir(), "clips-export-silent-"));
+  try {
+    const input = join(dir, "source.mkv");
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      "color=gray:s=16x16:r=10:d=4",
+      "-c:v",
+      "ffv1",
+      input,
+    ]);
+    const output = join(dir, "encoded.mp4");
+    execute.mockImplementation(
+      realExec({
+        "input.mp4": input,
+        "output.mp4": output,
+        "probe.null": join(dir, "probe.null"),
+      }),
+    );
+    await exportMp4(
+      {
+        id: "demo",
+        videoUrl: "/src.webm",
+        durationMs: 4000,
+        videoFormat: "mp4",
+      },
+      CUTS,
+    );
+    const { args, graph } = encodedGraph();
+    expect(graph).not.toContain("[0:a]");
+    expect(graph).toContain("concat=n=2:v=1:a=0");
+    expect(args).not.toContain("[outa]");
+    expect(
+      await streamReadable(output, "0:v:0", join(dir, "check-v.out")),
+    ).toBe(true);
+    expect(
+      await streamReadable(output, "0:a:0", join(dir, "check-a.out")),
+    ).toBe(false);
+  } finally {
+    execute.mockImplementation(async () => 0);
+    await rm(dir, { recursive: true, force: true });
+  }
+}, 60_000);
+
+it("keeps the sound track when exporting a trimmed video that has one", async () => {
+  vi.stubGlobal("window", {});
+  const dir = await mkdtemp(join(tmpdir(), "clips-export-sound-"));
+  try {
+    const input = join(dir, "source.mkv");
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      "color=gray:s=16x16:r=10:d=4",
+      "-f",
+      "lavfi",
+      "-i",
+      "aevalsrc=0.5*sin(2*PI*440*t):s=8000:d=4",
+      "-c:v",
+      "ffv1",
+      "-c:a",
+      "pcm_s16le",
+      input,
+    ]);
+    const output = join(dir, "encoded.mp4");
+    execute.mockImplementation(
+      realExec({
+        "input.mp4": input,
+        "output.mp4": output,
+        "probe.null": join(dir, "probe.null"),
+      }),
+    );
+    await exportMp4(
+      {
+        id: "demo",
+        videoUrl: "/src.webm",
+        durationMs: 4000,
+        videoFormat: "mp4",
+      },
+      CUTS,
+    );
+    const { args, graph } = encodedGraph();
+    expect(graph).toContain("[0:a]");
+    expect(graph).toContain("concat=n=2:v=1:a=1");
+    expect(args).toContain("[outa]");
+    expect(
+      await streamReadable(output, "0:v:0", join(dir, "check-v.out")),
+    ).toBe(true);
+    expect(
+      await streamReadable(output, "0:a:0", join(dir, "check-a.out")),
+    ).toBe(true);
+  } finally {
+    execute.mockImplementation(async () => 0);
+    await rm(dir, { recursive: true, force: true });
+  }
+}, 60_000);
+
+it("joins silent sources without asking the graph for audio", async () => {
+  vi.stubGlobal("window", {});
+  const dir = await mkdtemp(join(tmpdir(), "clips-join-silent-"));
+  try {
+    const input = join(dir, "source.mkv");
+    await runFfmpeg([
+      "-f",
+      "lavfi",
+      "-i",
+      "color=gray:s=16x16:r=10:d=4",
+      "-c:v",
+      "ffv1",
+      input,
+    ]);
+    const output = join(dir, "stitched.mp4");
+    execute.mockImplementation(
+      realExec({
+        "src0.webm": input,
+        "src1.webm": input,
+        "stitched.mp4": output,
+        "probe.null": join(dir, "probe.null"),
+      }),
+    );
+    await exportConcat([
+      {
+        url: "/one.webm",
+        width: 16,
+        height: 16,
+        durationMs: 4000,
+        cuts: [{ startMs: 1000, endMs: 3000 }],
+      },
+      { url: "/two.webm", width: 16, height: 16, durationMs: 4000 },
+    ]);
+    const { args, graph } = encodedGraph();
+    expect(graph).not.toContain("[0:a]");
+    expect(graph).not.toContain("[1:a]");
+    expect(graph).toContain("concat=n=3:v=1:a=0");
+    expect(args).not.toContain("[outa]");
+    expect(
+      await streamReadable(output, "0:v:0", join(dir, "check-v.out")),
+    ).toBe(true);
+    expect(
+      await streamReadable(output, "0:a:0", join(dir, "check-a.out")),
+    ).toBe(false);
+  } finally {
+    execute.mockImplementation(async () => 0);
+    await rm(dir, { recursive: true, force: true });
+  }
+}, 60_000);

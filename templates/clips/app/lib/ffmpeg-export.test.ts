@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 let lastExecArgs: string[] = [];
 let ffmpegExitCode = 0;
+let execExitCodes: number[] = [];
 let ffmpegProgressValues = [0.42];
 let outputTime: number | undefined;
 let readFileCount = 0;
@@ -39,7 +40,9 @@ class FakeFfmpeg {
         time: outputTime,
       });
     }
-    return ffmpegExitCode;
+    return execExitCodes.length > 0
+      ? (execExitCodes.shift() as number)
+      : ffmpegExitCode;
   }
 
   terminate(): void {
@@ -76,6 +79,7 @@ const originalWindow = (globalThis as { window?: unknown }).window;
 afterEach(() => {
   lastExecArgs = [];
   ffmpegExitCode = 0;
+  execExitCodes = [];
   ffmpegProgressValues = [0.42];
   outputTime = undefined;
   readFileCount = 0;
@@ -376,6 +380,34 @@ describe("exportMp4 progress", () => {
       ),
     ).toBe(true);
     expect(updates.find((progress) => progress.message)?.progress).toBe(0);
+  });
+
+  it("exports a trimmed recording with no sound track as video only", async () => {
+    Object.defineProperty(globalThis, "window", {
+      configurable: true,
+      value: {},
+    });
+    // Audio probe finds no stream, video probe reads the file, encode passes.
+    execExitCodes = [1, 0, 0];
+
+    await exportMp4(
+      {
+        id: "rec-1",
+        videoUrl: "/api/video/rec-1",
+        durationMs: 4_000,
+        videoFormat: "webm",
+      },
+      JSON.stringify({
+        trims: [{ startMs: 0, endMs: 1_000, excluded: true }],
+      }),
+    );
+
+    const filter = lastExecArgs[lastExecArgs.indexOf("-filter_complex") + 1];
+    expect(filter).toContain("[0:v]trim=start=1:end=4");
+    expect(filter).not.toContain("[0:a]");
+    expect(filter).toContain("concat=n=1:v=1:a=0[outv]");
+    expect(lastExecArgs).not.toContain("[outa]");
+    expect(lastExecArgs).not.toContain("-c:a");
   });
 
   it("rejects a failed ffmpeg command and removes its temporary files", async () => {
