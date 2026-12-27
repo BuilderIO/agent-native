@@ -1096,14 +1096,24 @@ it("uses the long-note test on Apple Notes and the Memos review", () => {
 });
 
 // oracle-change: Only the two alternatives could hold 3,000 open tasks in one project.
-it("keeps the same two task apps in the comparison and both reviews", () => {
+// oracle-change: The December 27 network test grades Todoist and Vikunja together.
+it("keeps the 300-task network grades separate from the 3,000-task local test", () => {
   const guide = alternatives.find((page) => page.slug === "todoist");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
-  for (const [id, score] of [
-    ["super-productivity", 100],
-    ["vikunja", 70.102],
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(50.56, 2);
+  const network = speedScores(["Todoist", "Vikunja"], fieldwork?.trial);
+  expect(network[0]?.range?.map((value) => value.toFixed(2))).toEqual([
+    "49.28",
+    "50.38",
+  ]);
+  const local = fieldwork?.additionalTrials?.at(0);
+  expect(
+    speedScores(["Super Productivity", "Vikunja"], local)[1]?.score,
+  ).toBeCloseTo(70.102, 3);
+  for (const [id, score, apps] of [
+    ["super-productivity", 100, ["Super Productivity", "Vikunja"]],
+    ["vikunja", 74.4086, ["Todoist", "Vikunja"]],
   ] as const) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
@@ -1112,11 +1122,9 @@ it("keeps the same two task apps in the comparison and both reviews", () => {
       3,
     );
     const report = reviewReport(review);
+    expect(report.originalScores.performance).toBeCloseTo(50.56, 2);
     expect(report.score.performance).toBeCloseTo(score, 3);
-    expect(report.trials[0]?.runs.map((run) => run.app)).toEqual([
-      "Super Productivity",
-      "Vikunja",
-    ]);
+    expect(report.trials[0]?.runs.map((run) => run.app)).toEqual(apps);
   }
 });
 

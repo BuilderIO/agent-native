@@ -1987,6 +1987,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     excel:
       "GenOffice Sheets was timed against GridCraft on a Mac and Univer Sheets against GridCraft on Linux. GridCraft and Calc keep their grades from the Excel test.",
     // oracle-change: Google Sheets has its own test against GridCraft’s web edition, so the note names all three tests.
+    // oracle-change: Vikunja now uses the network trial against Todoist.
+    todoist:
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
     "google-sheets":
       "Speed grades here come from three separate tests, so they can’t all be compared with each other. We timed Google Sheets against GridCraft’s web edition on a Mac, and Univer Sheets against GridCraft on Linux. GridCraft and LibreOffice Calc keep their grades from the Excel test on a Mac.",
     illustrator:
@@ -2051,6 +2054,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Super Productivity keeps its December 26 grade.
+    "super-productivity":
+      "Super Productivity and Todoist were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: Both editors have a grade from separate Zettlr trials.
     marktext:
       "MarkText and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
