@@ -17,6 +17,7 @@ const copy = {
   like: "What people like",
   dislike: "What people dislike",
   sources: ["Source: ", "Sources: "],
+  source: "source",
 };
 const heading = "m-0 text-base font-medium";
 const muted = "text-[var(--b-text-secondary)]";
@@ -48,9 +49,14 @@ export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
     <blockquote
       className={"m-0 border-0 p-0 leading-relaxed text-pretty " + muted}
     >
-      “<QuotedWords {...quote} />”
-      <a href={quote.url} className={"mt-1 block w-fit text-sm " + sourceLink}>
-        {quote.source}
+      “<QuotedWords {...quote} />”{"\u00a0"}
+      <a
+        href={quote.url}
+        title={quote.source}
+        aria-label={copy.source + " · " + quote.source}
+        className={"inline text-sm " + sourceLink}
+      >
+        {copy.source}
       </a>
     </blockquote>
   );

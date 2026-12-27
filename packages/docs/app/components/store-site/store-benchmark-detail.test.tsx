@@ -130,7 +130,7 @@ async function renderGuide(slug: string, locale?: "fr-FR") {
   return { page, html };
 }
 
-it("puts the app with the best Overall first on every comparison page", async () => {
+it("keeps comparison sections and columns in the guide’s editorial or score order", async () => {
   for (const guideEntry of alternatives) {
     const { slug } = guideEntry;
     const { rows, order = [] } = guideScores(guideEntry);
@@ -141,13 +141,17 @@ it("puts the app with the best Overall first on every comparison page", async ()
         const overall = row ? appValues(guideScore(row)).overall : null;
         return overall === null ? null : Number(display(overall));
       });
-    const graded = shown(order).filter((score) => score !== null);
+    // oracle-change: Figma follows the editorial order without changing benchmark scores.
+    if (alternativesGuide(slug)?.keepAppOrder) expect(order).toEqual(own);
+    const ranked = scoreOrder(slug, rows);
+    if (!alternativesGuide(slug)?.keepAppOrder) expect(order).toEqual(ranked);
+    const graded = shown(ranked).filter((score) => score !== null);
     expect({ slug, graded }).toEqual({
       slug,
       graded: [...graded].sort((a, b) => b - a),
     });
     // An app without an Overall keeps its place.
-    const moved = order.filter(
+    const moved = ranked.filter(
       (id, i) => shown([id])[0] === null && own[i] !== id,
     );
     expect({ slug, moved }).toEqual({ slug, moved: [] });

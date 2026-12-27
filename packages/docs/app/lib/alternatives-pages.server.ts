@@ -45,6 +45,7 @@ import { alternatives } from "../components/store-site/store-alternatives-data";
 import {
   communitySample,
   feedbackMarkdown,
+  quoteMarkdown,
   feedbackMeaning,
   feedbackFor,
   pilotIds,
@@ -304,7 +305,7 @@ function reviewMarkdown(review: AppReviewText) {
     ...(review.clip ? [clipMarkdown(review.clip)] : []),
     ...pointsMarkdown(review, "####"),
     ...(review.quotes ?? []).map(
-      ({ text, source, url }) => "> “" + text + "” " + link(source, url),
+      ({ text, source, url }) => quoteMarkdown(text, source, url),
     ),
     ...review.questions.flatMap(({ q, a, sources }) => [
       "#### " + q,
