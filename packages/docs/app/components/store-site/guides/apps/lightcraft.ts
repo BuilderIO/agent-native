@@ -96,7 +96,7 @@ export const lightcraft: AppGuide = {
           cells: [
             {
               status: "partial",
-              text: "Large RAW batches crashed",
+              text: "6 of 8 batches with a 42 MP photo crashed",
             },
             "Smaller RAW batches (up to 30 megapixels) exported cleanly. **Batches containing a 42-megapixel or larger photo crashed repeatedly and produced no files**, so test a small batch first.",
           ],
