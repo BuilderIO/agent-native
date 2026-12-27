@@ -105,14 +105,14 @@ export const figcraft: AppGuide = {
           app: "Figma .fig file in",
           cells: [
             { status: "partial", text: "19 of 21 imported" },
-            "All six designs we could compare on opening looked different. We couldn’t judge the other 13 imports, and **two more files crashed FigCraft on import**.",
+            "**Complex Figma files can crash FigCraft on import** (two of 21 did), and the imports we could compare all looked different on opening.",
           ],
         },
         {
           app: "Figma design edited in FigCraft and saved as .fig",
           cells: [
-            { status: "partial", text: "5 of 19 matched apart from our edit" },
-            "Our heading stayed editable and read exactly as we wrote it in all 19 copies. The export **leaves out comments, developer notes, measurements and pattern fills**.",
+            { status: "partial", text: "5 of 19 matched apart from the edit" },
+            "Edited text stayed intact and editable in every copy, though most layouts shifted visually. The export **leaves out comments, developer notes, measurements and pattern fills**.",
           ],
         },
         {
@@ -235,7 +235,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "We tried this on a page built in FigCraft. If you’re bringing a layout over from Figma, check it at each width you plan to use.",
+            "We haven’t tested wrapping on a layout imported from Figma, so check imported pages at each width you plan to use.",
           ],
         },
       ],
@@ -248,7 +248,7 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Change one button and its linked copies update throughout the file.** We changed the main button from white to orange, and all four product cards picked up the new color.",
+            "**Change one button and its linked copies update throughout the file.** Switching the main button below from white to orange updates all four product cards at once.",
           ],
         },
         {
