@@ -679,6 +679,10 @@
     "cmp:typora:speed[MarkText]": {
       "h": "2bd4d96556e3",
       "t": "Wir haben das Ausschneiden und Speichern eines 1.8 MB großen Buchs und den Export als HTML und PDF gegen Zettlr unter Linux gestoppt. Typora war in diesem Test nicht dabei."
+    },
+    "cmp:typora:speed[marktext:Typora]": {
+      "h": "134aa1b69d3d",
+      "t": "26. Dezember 2026 · Aus einem separaten Test gegen Zettlr. MarkText war in diesem Test nicht enthalten, vergleiche die beiden Noten daher nicht direkt."
     }
   }
 }

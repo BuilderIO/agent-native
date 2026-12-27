@@ -452,14 +452,6 @@
       "h": "fe8e421e0918",
       "t": "So richten Sie ein Projekt in Zettlr ein"
     },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora war bei diesem Test nicht dabei. Wir haben MarkText und Zettlr unter Linux in jeweils drei Durchgängen gemessen, und MarkText exportierte HTML und PDF deutlich schneller."
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:marktext:perfText.summary": {
       "h": "a2fe9e31d281",
       "t": "Unter Linux **schnitt Zettlr das Buch am schnellsten aus und speicherte es am schnellsten, während MarkText HTML und PDF am schnellsten exportierte.** Zettlr brauchte für Ausschneiden und Speichern rund 0,3 Sekunden gegenüber rund 3,6 in MarkText. MarkText exportierte HTML in unter einer halben Sekunde gegenüber rund 4,6 in Zettlr und PDF in rund 1,8 Sekunden gegenüber rund 5,7 in Zettlr. Bei beiden Exporten behielt jede App jeden Buchstaben des Buches bei; nach dem Ausschneiden blieb wie vorgesehen nur die letzte Zeile des Buches übrig."

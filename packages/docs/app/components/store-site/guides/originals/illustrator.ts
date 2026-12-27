@@ -6,6 +6,12 @@ export const illustrator: OriginalGuide = {
   slug: "illustrator",
   name: "Adobe Illustrator",
   icon: "/store-preview/brands/illustrator.png",
+  window: {
+    src: "/store-preview/guides/illustrator/lake-poster-illustrator.webp",
+    width: 1540,
+    height: 950,
+    alt: "Adobe Illustrator with a sailboat selected on a mountain lake poster and the Layers panel open",
+  },
   slides: [],
   plans:
     "Illustrator costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
