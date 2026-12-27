@@ -959,6 +959,26 @@
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Notre méthode de chronométrage et chaque essai"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "La note de vitesse de Premiere Pro provient d'un test séparé avec FilmCraft, Kdenlive et Shotcut. L'icône du tableau de bord de progression de Premiere Pro change une deuxième fois environ cinq secondes après l'ouverture du projet. Nous avons exclu ce deuxième changement. Avec lui, Premiere Pro obtiendrait D (38,1)."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive a obtenu sa lettre de vitesse lors de notre test avec CapCut. Premiere Pro ne figurait pas dans ce test."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut a obtenu sa lettre de vitesse lors de notre test avec CapCut. Premiere Pro ne figurait pas dans ce test. Le temps d'ouverture de Shotcut inclut son message « Opening », qui reste affiché pendant plusieurs secondes après l'apparition du projet. Sans ce message, Shotcut obtiendrait 45,1 au lieu de 23,9, toujours un D."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "La note de vitesse de Premiere Pro provient d'un test séparé avec FilmCraft, Kdenlive et Shotcut. Dans ce test, FilmCraft a obtenu un A. L'icône du tableau de bord de progression de Premiere Pro change une deuxième fois environ cinq secondes après l'ouverture du projet. Nous avons exclu ce deuxième changement. Avec lui, Premiere Pro obtiendrait D (38,1)."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft a obtenu sa lettre de vitesse lors de notre test avec CapCut. Premiere Pro ne figurait pas dans ce test. Nous avons chronométré l'application Mac de FilmCraft, et non l'édition web que Get installe. CapCut démarre sur son écran d'accueil et doit construire son éditeur. FilmCraft, Shotcut et Kdenlive démarrent avec un éditeur vide déjà ouvert."
     }
   }
 }

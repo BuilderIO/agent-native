@@ -959,6 +959,26 @@
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada prueba"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "La nota de velocidad de Premiere Pro procede de una prueba aparte con FilmCraft, Kdenlive y Shotcut. El icono del Progress Dashboard de Premiere Pro cambia una segunda vez unos cinco segundos después de abrirse el proyecto. Dejamos fuera ese segundo cambio. Con él, Premiere Pro obtendría una D (38.1)."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba. El tiempo de apertura de Shotcut incluye su mensaje “Opening”, que permanece visible durante varios segundos después de aparecer el proyecto. Sin ese mensaje, Shotcut obtendría 45.1 en lugar de 23.9, y seguiría siendo una D."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "La nota de velocidad de Premiere Pro procede de una prueba aparte con FilmCraft, Kdenlive y Shotcut. En esa prueba, FilmCraft obtuvo una A. El icono del Progress Dashboard de Premiere Pro cambia una segunda vez unos cinco segundos después de abrirse el proyecto. Dejamos fuera ese segundo cambio. Con él, Premiere Pro obtendría una D (38.1)."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft obtuvo su letra de nota de velocidad en nuestra prueba con CapCut. Premiere Pro no estaba en esa prueba. Cronometramos la aplicación para Mac de FilmCraft, no la edición web que instala Get. CapCut empieza en su pantalla de inicio y tiene que crear su editor. FilmCraft, Shotcut y Kdenlive empiezan con un editor vacío ya abierto."
     }
   }
 }

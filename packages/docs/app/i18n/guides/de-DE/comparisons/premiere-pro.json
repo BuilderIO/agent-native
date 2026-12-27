@@ -959,6 +959,26 @@
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "Die Geschwindigkeitsnote von Premiere Pro stammt aus einem separaten Test mit FilmCraft, Kdenlive und Shotcut. Das Progress Dashboard-Symbol von Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Wir haben diese zweite Änderung ausgelassen. Mit ihr würde Premiere Pro ein D (38,1) erhalten."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten. Die Öffnungszeit von Shotcut umfasst seine „Opening“-Meldung, die mehrere Sekunden lang stehen bleibt, nachdem das Projekt erscheint. Ohne diese Meldung würde Shotcut 45,1 statt 23,9 erreichen, weiterhin ein D."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "Die Geschwindigkeitsnote von Premiere Pro stammt aus einem separaten Test mit FilmCraft, Kdenlive und Shotcut. In diesem Test erhielt FilmCraft ein A. Das Progress Dashboard-Symbol von Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Wir haben diese zweite Änderung ausgelassen. Mit ihr würde Premiere Pro ein D (38,1) erhalten."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten. Wir haben die Mac-App von FilmCraft gemessen, nicht die Web-Edition, die Get installiert. CapCut startet auf seinem Startbildschirm und muss seinen Editor aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
     }
   }
 }

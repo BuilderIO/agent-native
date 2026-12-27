@@ -101,14 +101,10 @@
       "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr con una búsqueda de la palabra mountain, que muestra seis coincidencias en cuatro capítulos"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "Zettlr con un capítulo abierto, que muestra una tabla de niveles de agua en cinco lugares"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr con un dibujo, un diagrama y un anillo que muestra 46 de 50 palabras escritas"
     },
@@ -209,8 +205,8 @@
       "t": "**Sí, y le van bien las notas que se refieren unas a otras.** Una búsqueda abarca toda una carpeta y muestra las palabras alrededor de cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]], con un mapa de cómo se conectan las notas, y también puedes abrir una carpeta de Obsidian.\n\n**La exportación elimina los nombres de las notas vinculadas por defecto.** Una frase que usa el nombre de una nota puede acabar con un hueco.\n\n“Unlink internal links” elimina solo los corchetes. No lo hemos probado.\n\n**Cierra un archivo antes de cambiarlo en otro lugar.** Cambiar un archivo en otro programa mientras está abierto en Zettlr (Linux) deja el texto antiguo en pantalla hasta que se vuelve a abrir, y una persona dice que Zettlr “siempre se cierra inesperadamente” cuando ocurre eso."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr con una búsqueda de la palabra mountain, que muestra seis coincidencias en cuatro capítulos"
+      "h": "82f38e67c792",
+      "t": "Zettlr buscando en unas notas inventadas de Mountain Lakes el término \"mountain\". La lista de resultados muestra coincidencias en varios capítulos, y al elegir una se abre ese capítulo justo en la coincidencia."
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",

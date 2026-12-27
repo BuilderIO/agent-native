@@ -5,8 +5,8 @@
       "t": "Syncthing 評測 2027：它能取代 Dropbox 嗎？"
     },
     "rev:syncthing:edition": {
-      "h": "546290e07983",
-      "t": "Mac 上的 Syncthing 2.2.0，速度測試在 Linux 上進行 · 2026 年 12 月"
+      "h": "ff2bd041bfde",
+      "t": "Mac 版 Syncthing 2.2.0 · 2026 年 12 月"
     },
     "rev:syncthing:intro": {
       "h": "3b52e28264f3",
@@ -105,8 +105,8 @@
       "t": "Earth from Above 資料夾的 Ignore Patterns，/Archive 和 *.tmp 分別列在不同的行"
     },
     "rev:syncthing:perf": {
-      "h": "b371377cac72",
-      "t": "Syncthing 將 400 個小檔案移到第二個資料夾的速度比 Nextcloud 快得多，而且 1 GiB 檔案傳輸完成的時間不到一半。更改該檔案的一小部分在兩者中花的時間都幾乎和傳送全部一樣，所以小幅編輯也省不了多少時間。"
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -508,14 +508,6 @@
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
     },
-    "gr:reviews/syncthing:Dropbox:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox 會透過自己的伺服器傳送檔案，Syncthing 則可讓裝置之間直接傳送，因此網路路徑會影響結果。"
-    },
-    "gr:reviews/syncthing:Dropbox:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "gr:reviews/syncthing:Syncthing:Compatibility.s": {
       "h": "5fce415a8fff",
       "t": "兩者都會同步您現有的檔案。我們尚未測試共用連結、舊版本和設定能否順利同步。"
@@ -523,14 +515,6 @@
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.s": {
-      "h": "3c227610b22c",
-      "t": "Google Drive 透過 Google 的伺服器同步，因此同步時間主要反映這些伺服器和您的網路連線狀況。"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
     },
     "rev:syncthing:note:earlier-versions-and-deleted-files": {
       "h": "152a221262d5",
