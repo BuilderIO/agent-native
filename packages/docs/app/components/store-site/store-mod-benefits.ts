@@ -90,7 +90,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Reopen a formula to change a single term without typing the whole expression again.",
     ],
     howTo:
-      "Choose More tools → Equation, type your LaTeX without dollar signs and press Enter. To revise it, right-click the result and choose Edit equation.",
+      "Choose More tools → Equation, replace the example with the sample below and press Enter. For your own LaTeX, leave out the dollar signs. To revise it, right-click the result and choose Edit equation.",
   },
   "excalidraw-paste-table": {
     intro:
