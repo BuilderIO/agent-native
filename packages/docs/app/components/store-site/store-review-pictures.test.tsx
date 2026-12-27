@@ -40,7 +40,7 @@ const labeled = (review: AppGuide, name: string) =>
   });
 
 it.each(reviews)(
-  "keeps every picture in the $name review’s gallery",
+  "keeps every picture for the apps shown in the $name review’s gallery",
   (review) => {
     const gallery = find(show(review), "#interface");
     const described = [
@@ -50,17 +50,26 @@ it.each(reviews)(
     );
     const { name, slides } = reviewOriginal(review);
     const app = review.pairs ? [review.pairs.slides[0]] : review.slides;
-    const its = review.pairs ? [review.pairs.slides[1]] : slides;
-    for (const [own, workflow] of [
-      [app, labeled(review, review.name)],
-      [its, labeled(review, name)],
-    ] as const) {
+    const checkPictures = (own: AppGuide["slides"], product: string) => {
+      const workflow = labeled(review, product);
       for (const { alt } of own) expect(described).toContain(alt);
       // A picture that’s in both keeps the gallery’s own description.
       for (const { src, alt } of workflow)
         expect(described).toContain(
           own.find((slide) => slide.src === src)?.alt ?? alt,
         );
+    };
+    checkPictures(app, review.name);
+    // oracle-change: Unmatched originals stay out of the gallery, even when
+    // the header still lets readers switch between the two apps.
+    if (review.hideOriginalGallery) {
+      const headings = [...gallery.querySelectorAll("h3")];
+      expect(headings.length).toBeLessThanOrEqual(1);
+      expect(headings.map((heading) => heading.textContent)).not.toContain(
+        name,
+      );
+    } else {
+      checkPictures(review.pairs ? [review.pairs.slides[1]] : slides, name);
     }
     // No preview comes up twice.
     const previews = [
