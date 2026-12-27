@@ -743,6 +743,30 @@
     "cmp:pitch:fb[2].q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "cmp:pitch:add[0].scope": {
+      "h": "fc6aea1e1a41",
+      "t": "Trois séries de quatre tâches · Mac · 27 décembre 2026"
+    },
+    "cmp:pitch:add[0].metric": {
+      "h": "5587f9b17cbd",
+      "t": "Modifier une présentation de 465 diapositives"
+    },
+    "cmp:pitch:add[0].summary": {
+      "h": "02af0c6fac37",
+      "t": "**Avec 465 diapositives, DeckCraft a été plus rapide que Pitch dans tout, sauf pour ouvrir la présentation.** Dupliquer toutes les diapositives a pris 0.4 secondes à DeckCraft et 2.2 à Pitch. Annuler cette duplication a pris 0.3 secondes et 2.2."
+    },
+    "cmp:pitch:add[0].method": {
+      "h": "b0c9eefa0ea8",
+      "t": "27 décembre 2026 · Nous avons utilisé un même fichier PowerPoint de 465 diapositives dans les deux applications. Il répète cinq fois notre présentation de 93 diapositives et fait 51.5 MB. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un Mac avec une puce M4, 16 GB de mémoire et macOS 26.6.2.\n\nL’ouverture n’était pas le même travail. Pitch a ouvert une présentation que nous avions déjà importée en ligne, et DeckCraft web 0.20.0 a ouvert le fichier depuis le Mac, où DeckCraft lui-même tournait aussi. Les temps de Pitch incluent ses serveurs et notre connexion.\n\nNous avons sélectionné toutes les diapositives avant de lancer le compteur. Nous les avons dupliquées avec un raccourci dans Pitch et avec copier-coller dans DeckCraft. Chaque temps s’arrête au dernier changement dans la diapositive et dans la liste des diapositives. Nous avons vérifié le nombre de diapositives après la duplication et après l’annulation.\n\nNous avons utilisé la valeur du milieu sur trois temps pour chaque tâche. Nous avons chronométré de nouveau l’ouverture et le saut parce qu’une attente dans notre script s’était glissée dans les premiers temps de Pitch. Les temps de Pitch pour l’ouverture et l’annulation ont varié de plus de 15 %, tout comme ceux de DeckCraft pour le saut et la duplication, alors nous avons lancé une quatrième série pour vérifier. En la comptant, les lettres restent les mêmes. Nous n’avons pas lancé de cinquième série, qui n’aurait pas pu les changer."
+    },
+    "cmp:pitch:add[0].gn[Pitch]": {
+      "h": "b372414ae0cb",
+      "t": "Pitch a ouvert la présentation le plus vite, et elle était déjà importée. Il a pris plus de temps aux trois autres tâches."
+    },
+    "cmp:pitch:add[0].gn[DeckCraft]": {
+      "h": "aafdc33f0bbc",
+      "t": "L’édition web de DeckCraft a obtenu un A ici et un D sur la présentation de 93 diapositives. Ce test chronométrait des tâches différentes, notamment le remplacement d’images et l’export d’un PDF. Le tableau montre la note de ce test."
     }
   }
 }
