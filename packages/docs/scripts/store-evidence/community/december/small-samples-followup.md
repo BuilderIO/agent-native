@@ -32,3 +32,7 @@ We found no firsthand report with a verdict for any of the three. One Bluesky wr
 ## Compositor
 
 We found no new reports. The count stays at 3.
+
+## GenOffice Sheets
+
+- Mixed · [note, August 6, 2026](https://note.com/sugurukun_ai/n/n1b2f87036e92). Formulas survived opening an Excel file, but its bar chart shrank to a speck.
