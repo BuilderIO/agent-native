@@ -44,6 +44,25 @@ export const hexToolListings = [
   },
 ] as const;
 
+export const handyToolListings = [
+  {
+    appId: "handy",
+    id: "spoken-formatting",
+    name: msg("Spoken formatting"),
+    summary: msg(
+      "Turn spoken line and paragraph commands into breaks in selected Handy transcript text.",
+    ),
+  },
+  {
+    appId: "handy",
+    id: "voice-snippets",
+    name: msg("Voice snippets"),
+    summary: msg(
+      "Expand a selected phrase from a Handy transcript into reusable text for this session.",
+    ),
+  },
+] as const;
+
 export const nativeToolListings = [
   {
     appId: "bruno",

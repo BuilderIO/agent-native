@@ -11,6 +11,7 @@ export type NativeExternalAppId =
   | "rustyfiles"
   | "musescore"
   | "helio"
+  | "handy"
   | "hex"
   | "audacity"
   | "mixxx";
