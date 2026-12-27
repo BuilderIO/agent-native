@@ -48,6 +48,7 @@ import {
 } from "./runtime.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
+import { tidyCopies } from "./unused-copies.ts";
 import { checkUpdates, updates, updateNotice } from "./updates.ts";
 
 export { catalogData } from "./catalog.ts";
@@ -427,7 +428,17 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     return targetRepo.resume(first, v.verify ? "verify" : "commit");
   }
   count(1, 100);
-  return targetRepo.change([], p);
+  const result = targetRepo.change([], p);
+  if (!("mods" in result) || result.mods.length) return result;
+  return {
+    ...result,
+    next:
+      "All mods removed. The app itself stays installed at " +
+      root +
+      ". " +
+      tidyCopies(root, result.commit) +
+      result.next,
+  };
 }
 
 async function prepareAdd(refs: string[], file?: string) {
