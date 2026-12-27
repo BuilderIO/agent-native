@@ -58,17 +58,6 @@ type DatedReleases = {
 
 // Pick jobs by stable row ID. Names and both answers come from the review.
 const selections: Partial<Record<string, readonly [string, string, string]>> = {
-  excalidraw: ["freehand", "together", "comments"],
-  graphviz: ["from-text", "arrange", "place-shapes"],
-  mermaid: ["sequence", "svg", "together"],
-  rustyfiles: [
-    "two-folders-side-by-side-in-one-window",
-    "look-inside-a-zip-without-unpacking-it",
-    "rename-many-files-at-once",
-  ],
-  mail: ["search-mail", "send-later", "offline"],
-  opendaw: ["loops", "microphone", "vst"],
-  helio: ["midi-keyboard", "notes", "microphone"],
   figcraft: ["components", "open-figma", "libraries"],
   photocraft: ["curves", "psd-handoff", "plugins"],
   immich: ["locked-folder", "group-photos-by-face", "editing"],
@@ -485,19 +474,6 @@ const feedback: Partial<Record<string, string>> = {
     "One user liked planning and tracking time. Another reported a crash when minimizing in focus mode.",
 };
 const advice: Partial<Record<string, string>> = {
-  excalidraw:
-    "Turn a Mermaid flowchart into shapes your team can edit together. The free editor keeps one drawing in the browser at a time.",
-  graphviz:
-    "Compare several layouts from the same list of connections. You can’t drag a label away from a crowded line.",
-  mermaid:
-    "Write the steps in order and Mermaid draws the arrows. A shared link shows a snapshot, so later edits need a new link.",
-  rustyfiles:
-    "Browse a ZIP in one pane and its destination in the other. A ZIP we created in RustyFiles left out a linked file.",
-  mail: "Move through Gmail conversations with the keyboard and reply beside the thread. We haven’t verified offline access.",
-  opendaw:
-    "Build a beat with the included instruments. Microphone recording works on the website, but the installed edition couldn’t hear our mic.",
-  helio:
-    "Write a melody over a bass line and hear the two together. Recording a voice or guitar takes a separate app.",
   designcraft:
     "Try reopening old InDesign layouts. Check headings carefully if the original fonts are missing.",
   cadcraft:
