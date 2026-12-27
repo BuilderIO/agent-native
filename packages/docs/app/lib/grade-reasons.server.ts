@@ -1313,15 +1313,7 @@ export const gradeReasons: Partial<
       },
     },
   },
-  "reviews/marktext": {
-    Typora: {
-      Performance: {
-        sentence:
-          "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/marktext": { Typora: {} },
   "reviews/materialcraft": {
     MaterialCraft: {
       Development: {

@@ -354,7 +354,14 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   expect(letter(marktextRows, "MarkText")).toBe("D");
   expect(performance(marktextRows, "Zettlr")).toBeCloseTo(34.4, 1);
   expect(letter(marktextRows, "Zettlr")).toBe("D");
-  expect(performance(marktextRows, "Typora")).toBeNull();
+  // oracle-change: MarkText retains the Linux trial. Typora links to its December 26 Mac trial with Zettlr.
+  expect(performance(marktextRows, "Typora")).toBe(macScores[0]?.score);
+  const typora = marktextRows.find((row) => row.app === "Typora");
+  expect(typora?.performanceHref).toBe(guide.path + "#performance");
+  expect(typora?.performanceNote).toContain("December 26, 2026");
+  expect(typora?.performanceNote).toContain(
+    "MarkText wasn't in that test, so don't compare the two letters.",
+  );
   const docsGuide = alternatives.find(({ slug }) => slug === "google-docs");
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
