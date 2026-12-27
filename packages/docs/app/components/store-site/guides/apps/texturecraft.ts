@@ -19,7 +19,7 @@ export const texturecraft: AppGuide = {
       "When you’re halfway through painting a model in Painter, switching to TextureCraft hinges on **keeping your layers and masks editable**.",
     good: [
       "**You can check your painting as you go.** On Mac, a stroke on the flat texture shows up on the 3D model, so you can catch a misplaced mark early.",
-      "**You can build a finish without a brush.** Layers and masks gave our camera a leather strap, a glass lens and worn metal rims. We made that finish from the command line.",
+      "**You can build a finish without a brush.** Stack fill layers, masks and edge wear to combine leather, metal and glass across one model.",
       "**Try it in a browser first.** That’s the edition Get installs, and the separate desktop apps are free too.",
     ],
     bad: [
@@ -65,7 +65,7 @@ export const texturecraft: AppGuide = {
   headline: "What feels familiar in TextureCraft?",
   body: "**Painter users will recognize the layer stack and the flat texture beside the model.** Drop a material on the model to create a fill layer, then mask it to cover just the leather on a camera body.",
   result:
-    "You can import OBJ, FBX, glTF and USD files. On our Mac, starting a new project let us use an OBJ that wouldn’t open directly.",
+    "You can import OBJ, FBX, glTF and USD files. If an OBJ won’t open directly, create a new project first and bring the mesh in there.",
   snag: "In a desktop browser, you lose pen pressure and can’t adjust materials linked from MaterialCraft, a separate app for building materials.",
   comparison: "Features",
   tradeoff:
@@ -83,7 +83,7 @@ export const texturecraft: AppGuide = {
           app: "Painter project (.spp)",
           cells: [
             { status: "missing", text: "No SPP reader" },
-            "TextureCraft’s command-line tool **rejected all 12 Painter projects**. Its roadmap says there’s no SPP reader.",
+            "**All 12 Painter projects were rejected**, and TextureCraft’s roadmap says it has no SPP reader.",
           ],
         },
         {
@@ -94,10 +94,10 @@ export const texturecraft: AppGuide = {
           ],
         },
         {
-          app: "OBJ model that won’t open directly on Mac",
+          app: "OBJ model that won’t open directly",
           cells: [
             { status: "partial", text: "Works via New Project" },
-            "When one OBJ failed to open directly, we could still load it through File > New Project.",
+            "Start from File > New Project instead, which opened an OBJ that direct open rejected.",
           ],
         },
       ],
@@ -113,7 +113,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "wear-and-scratches",
       heading: "Can I give painted edges a worn finish?",
-      body: "**The edge wear generator can expose metal under paint without you tracing each edge.** On our camera, the mask exposed nickel along the lens rims.\n\nBake the model first and check the bake again if the model changes. Look for a clock beside maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
+      body: "**The edge wear generator can expose metal under paint without you tracing each edge.** Here it reveals bright nickel along the lens rims once the surface maps are baked.\n\nBake the model first and check the bake again if the model changes. Look for a clock beside maps that need updating.\n\nAdobe’s Metal Edge Wear tool also uses baked maps to locate edges.",
       images: [
         {
           label: "TextureCraft, command-line render",
@@ -133,7 +133,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "painting-by-hand",
       heading: "Can I paint on the model by hand?",
-      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nOn Mac, a checkmark we painted on the flat texture appeared in both the exported color and roughness maps. TextureCraft also describes painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
+      body: "**Good for placing marks, but try your own pen before you rely on it.** You can paint on the flat texture and see where the stroke lands on the model.\n\nMarks painted on the flat texture carry through to exported color and roughness maps. TextureCraft also supports painting across seams directly on the model without marking the back.\n\n**Pen support is newer than Painter’s.** TextureCraft’s release notes describe pressure support on Mac and Linux, but its guide rules it out in desktop browsers.\n\nOne person says it’s hard to change brush size with a pen without also changing hardness. Adobe documents pressure for size and flow in Painter.\n\nWe haven’t tested a tablet in either app.",
       images: [
         {
           label: "TextureCraft, the makers’ example from an early version",

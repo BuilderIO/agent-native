@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "ArmorPaint **finished fastest overall**, opening the sculpted model in 1.7 seconds and baking its 4K shading map in 2.6 seconds. TextureCraft was fastest at exporting the three 4K game textures (2.1 seconds against 2.6 in ArmorPaint and 6.4 in Material Maker), while baking took 5.7 seconds in TextureCraft and 25 in Material Maker.\n\nTextureCraft had an A before ArmorPaint joined, because the score compares each app with the fastest one in each job. We didn’t time Substance 3D Painter because it needs an Adobe sign-in.";
+  "**ArmorPaint feels fastest overall**, especially when opening a detailed model and baking a 4K map. TextureCraft exports finished 4K game textures slightly quicker, while Material Maker lags far behind on baking.\n\nSubstance 3D Painter isn’t timed here, and speed can differ on heavier multi-tile projects.";
 const method =
   "We timed TextureCraft 0.7.4 and Material Maker 1.8 (five alternating rounds each) and ArmorPaint 1.1 (three rounds, timed separately on a second Linux machine of the same type after checking Material Maker on that machine against its earlier medians: 8.46 vs 8.51 s, 25.05 vs 24.94 s, and 6.40 vs 6.40 s, all within 0.7%), all on December 26, 2026. All three ran natively on Ubuntu 24.04 Linux with Vulkan on an NVIDIA L4 GPU (16 virtual CPUs, 62 GB of memory, 23 GB VRAM, driver 595.112.07, 1920x1080 Xorg display, no browser involved), one app open at a time in a fresh process with warm Vulkan shader caches, working on the same self-made 65,536-triangle sculpted sphere with deep flutes and cavities and full single-tile UVs. ArmorPaint 1.1 was our own Release build from its public source at tag 26.11 with Vulkan raytracing enabled and no code changes. Each app’s middle time counts, with a tenth of a second per job without a deduction, and a job counts only if at least one app needed a second or more. Opening the mesh runs until the 2048-pixel paint viewport draws the sculpted model and settles: ArmorPaint and TextureCraft open the OBJ directly from a fresh launch (including startup), while Material Maker adds the two waits of its New paint project dialog at 2048x2048. Opening ends when the model is drawn and still and you can paint on it. For TextureCraft, we also waited for its shader message to disappear. In three extra check opens, it was already gone by then. Baking runs 64 Vulkan GPU rays per texel at 4096x4096 with no denoising or antialiasing, ending at a verified 8-bit 4096x4096 PNG on disk (ray distance 3.555 world units in TextureCraft and Material Maker, and 3.6 in ArmorPaint via Radius 0.36 because its slider takes two decimal places). In ArmorPaint’s Bake Mesh Maps plug-in, we chose the output folder before clicking Bake in every round, and waited for both the 4K PNG on disk and the dialog to return to idle; TextureCraft’s bake time adds baking to the 3D view plus exporting the 8-bit PNG. Exporting writes three 4096x4096 8-bit sRGB Unreal Engine PBR PNGs (Base Color or Albedo, Normal, and an ORM map with the baked 4K ambient occlusion in Red, roughness in Green and zero Metallic in Blue) until the files stop changing on disk.";
 const limits =
@@ -18,12 +18,6 @@ export const substance3dPainterTrial: Trial = {
   gradeNotes: {
     "Substance 3D Painter":
       "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
-    ArmorPaint:
-      "We built ArmorPaint ourselves from its public source with no code changes and timed three rounds natively on Linux (NVIDIA L4 Vulkan) on a second machine of the same type (verified within 0.7% on Material Maker). Opening includes launching the app; for GPU baking we chose the output folder before clicking Bake and set Radius to 0.36 (3.6 world units).",
-    TextureCraft:
-      "We timed TextureCraft natively on Linux using Vulkan on the NVIDIA L4. Opening includes launching the app; baking includes exporting the 8-bit 4096-pixel ambient occlusion PNG.",
-    "Material Maker":
-      "We timed Material Maker natively on Linux using Vulkan on the NVIDIA L4. Its 4K three-map Unreal export ran from its material editor wired to the baked 4K ambient occlusion map, because its paint project export is stuck at 128x128.",
   },
   images: [],
   runs: [
