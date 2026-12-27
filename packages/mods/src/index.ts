@@ -954,6 +954,7 @@ async function launchMod(
       state: "planned",
       app: id,
       repo: target.repo,
+      appRevision: current?.base ?? target.base,
       mod: summary(mod),
       installed: !!receipt,
       warning: cargoTools(id, repo ? dirname(resolve(repo)) : dir)?.warning,

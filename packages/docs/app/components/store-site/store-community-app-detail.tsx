@@ -236,7 +236,7 @@ export function CommunityAppDetail({ app }: { app: CommunityAppListing }) {
                     ? `${app.name} ${index + 1}/${app.tiles.length}`
                     : app.name
                 }
-                loading={index === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
                 className="block h-auto w-full object-cover object-top"
               />

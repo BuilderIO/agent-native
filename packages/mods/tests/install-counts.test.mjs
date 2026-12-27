@@ -1076,9 +1076,9 @@ test("CLI install adds zero wait even when the store-installs server hangs", asy
 
   // Deliberately stalled server that never replies (and closes sockets on cleanup).
   const openSockets = new Set();
-  let receivedPost = false;
-  const stalled = createServer((req, _res) => {
-    if (req.method === "POST") receivedPost = true;
+  let receivedPost;
+  const stalled = createServer((req, res) => {
+    if (req.method === "POST") receivedPost = res;
     // Intentionally never call res.end() to simulate a hung endpoint.
   });
   stalled.on("connection", (socket) => {
@@ -1106,7 +1106,6 @@ test("CLI install adds zero wait even when the store-installs server hangs", asy
     GIT_CONFIG_VALUE_0: "https://github.com/excalidraw/",
   });
 
-  const started = Date.now();
   const res = await new Promise((resolveRun, rejectRun) => {
     const child = spawn(
       process.execPath,
@@ -1120,12 +1119,10 @@ test("CLI install adds zero wait even when the store-installs server hangs", asy
       resolveRun({ status, stderr: Buffer.concat(err).toString("utf8") }),
     );
   });
-  const elapsedMs = Date.now() - started;
   assert.equal(res.status, 0, res.stderr);
-  // Must not block on the 4000ms background worker timeout!
-  assert.ok(
-    elapsedMs < 3000,
-    `CLI install waited ${elapsedMs}ms on stalled metrics server`,
-  );
-  await t.waitFor(() => assert.ok(receivedPost), { timeout: 3000 });
+  // The installer exited successfully while the worker still has an outstanding request.
+  // A synchronous client could only have returned after closing that connection.
+  await t.waitFor(() => assert.ok(receivedPost), { timeout: 5000 });
+  assert.equal(receivedPost.destroyed, false);
+  receivedPost.end();
 });

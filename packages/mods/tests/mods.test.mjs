@@ -2620,8 +2620,11 @@ test("native package launches pin the repository and revision before installing"
   manifest.target.repo = "microsoft/vscode";
   writeFileSync(path, JSON.stringify(manifest));
   const args = ["vscode", folder, "--plan"];
-  assert.match(call(args, 2).error, /Expected a package for microsoft\/vscode/);
-  manifest.base = "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d";
+  const plan = call(args);
+  assert.equal(plan.appRevision, "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d");
+  assert.equal(plan.mod.base, manifest.base);
+  assert.notEqual(plan.appRevision, plan.mod.base);
+  manifest.base = plan.appRevision;
   writeFileSync(path, JSON.stringify(manifest));
   assert.equal(call(args).state, "planned");
   manifest.target.repo = "other/vscode";

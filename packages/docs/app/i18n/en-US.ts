@@ -4680,7 +4680,7 @@ export type PluralLocaleMessages = Omit<
   "siteContent" | "store"
 > & {
   siteContent: LocalizedPlurals<typeof enUS.siteContent>;
-  store: LocalizedPlurals<typeof enUS.store>;
+  store: typeof enUS.store & Record<PluralKey, string>;
 };
 
 export default enUS;
