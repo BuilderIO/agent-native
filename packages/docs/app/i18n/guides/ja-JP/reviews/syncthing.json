@@ -89,12 +89,12 @@
       "t": "**競合した編集の整理には手間がかかります。** 同期前に2台のデバイスで同じメモを変更すると、手作業で整理が必要なコピーが2つできることがあります。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "Mac 上の Syncthing 2.2.0 で、Harbor notes というサンプルフォルダが表示され、開くと詳細が表示されたあと、Syncthing から削除されます。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac での Syncthing 2.2.0 です。Studio Archive フォルダーのカードが展開して詳細を表示し、その後折りたたまれて元に戻ります。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "Mac 上の Syncthing 2.2.0 で、Harbor notes というサンプルフォルダが表示され、開くと詳細が表示されたあと、Syncthing から削除されます。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac での Syncthing 2.2.0 です。Studio Archive フォルダーのカードが展開して詳細を表示し、その後折りたたまれて元に戻ります。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

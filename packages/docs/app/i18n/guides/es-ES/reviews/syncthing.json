@@ -89,12 +89,12 @@
       "t": "**Resolver cambios en conflicto lleva trabajo.** Si modificas la misma nota en dos dispositivos antes de que se sincronicen, puede que tengas dos copias que tendrás que conciliar a mano."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "En Syncthing 2.2.0 para Mac, aparece una carpeta de ejemplo llamada Harbor notes, se abre para mostrar sus detalles y luego se elimina de Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 en Studio Mac. La tarjeta de la carpeta Studio Archive se expande para mostrar sus detalles y luego se contrae de vuelta."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "En Syncthing 2.2.0 para Mac, aparece una carpeta de ejemplo llamada Harbor notes, se abre para mostrar sus detalles y luego se elimina de Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 en Studio Mac. La tarjeta de la carpeta Studio Archive se expande para mostrar sus detalles y luego se contrae de vuelta."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

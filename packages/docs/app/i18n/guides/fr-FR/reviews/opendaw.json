@@ -133,12 +133,12 @@
       "t": "openDAW utilise à la place des plug-ins WebCLAP, conçus pour les navigateurs."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "Enregistrement possible"
+      "h": "fa3b60f24ea3",
+      "t": "Rouvert sur un deuxième Mac"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "Vous pouvez enregistrer un projet depuis le site web ou la version que vous installez avec Get. Nous n’avons pas vérifié s’il s’ouvre avec ses sons sur un autre Mac."
+      "h": "820a528f47c0",
+      "t": "Sur le site web, les 16 pistes audio ont toutes été lues sur le deuxième Mac. Nous n’avons pas testé de transfert entre éditions."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -193,12 +193,12 @@
       "t": "**Enregistrez-le sous forme de projet (.odb).** Les notes restent modifiables, et vous pouvez le faire sur le site web ou dans la version que vous installez avec Get."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "Sans dossier de projet, les deux éditions conservent des copies séparées. Un morceau commencé dans l’une n’apparaîtra donc pas dans l’autre."
+      "h": "23cf48daf4e8",
+      "t": "Sur un deuxième Mac, nous avons ouvert le bundle dans un profil de navigateur neuf sur le site web openDAW. **Les 16 pistes audio ont toutes été lues, et l’export WAV stéréo correspondait octet pour octet au fichier du premier Mac.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "Nous n’avons pas vérifié si un bundle s’ouvre avec ses sons sur un autre ordinateur."
+      "h": "3baa23d3aad9",
+      "t": "Le site web et l’édition que vous installez avec Get conservent des bibliothèques séparées. Nous n’avons pas encore essayé de déplacer un bundle entre eux."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",

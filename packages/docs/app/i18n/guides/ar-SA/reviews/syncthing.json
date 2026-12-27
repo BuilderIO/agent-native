@@ -89,12 +89,12 @@
       "t": "**تتطلب التعديلات المتعارضة بعض العمل.** إذا غيّرت الملاحظة نفسها على جهازين قبل مزامنتهما، فقد تظهر نسختان تحتاج إلى التوفيق بينهما يدويًا."
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "في Syncthing 2.2.0 على Mac، يظهر مجلد تجريبي باسم Harbor notes، ثم يُفتح لعرض تفاصيله، وبعدها يُزال من Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 على Studio Mac. تتوسع بطاقة مجلد Studio Archive لعرض تفاصيلها، ثم تنكمش عودة."
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "في Syncthing 2.2.0 على Mac، يظهر مجلد تجريبي باسم Harbor notes، ثم يُفتح لعرض تفاصيله، وبعدها يُزال من Syncthing."
+      "h": "fc11a7c35c5c",
+      "t": "Syncthing 2.2.0 على Studio Mac. تتوسع بطاقة مجلد Studio Archive لعرض تفاصيلها، ثم تنكمش عودة."
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

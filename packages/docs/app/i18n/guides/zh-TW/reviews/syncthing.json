@@ -89,12 +89,12 @@
       "t": "**處理衝突編輯很費工。**兩台裝置同步前都修改同一則筆記，你可能會得到兩份副本，需要手動整理。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上的 Syncthing 2.2.0 中，畫面顯示一個名為 Harbor notes 的範例資料夾，接著開啟並顯示資料夾詳細資訊，最後從 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 資料夾卡片展開顯示詳細資訊，然後收合回去。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上的 Syncthing 2.2.0 中，畫面顯示一個名為 Harbor notes 的範例資料夾，接著開啟並顯示資料夾詳細資訊，最後從 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 資料夾卡片展開顯示詳細資訊，然後收合回去。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",

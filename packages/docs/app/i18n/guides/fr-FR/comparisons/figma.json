@@ -261,12 +261,12 @@
       "t": "OpenPencil avec la pochette d'album sélectionnée à côté des écrans de bibliothèque et de réglages du lecteur de musique Lumen"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Une carte inventée Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer le plus à côté de Fill ajoute un remplissage gris qui couvre l'orange. Annuler dans le menu Edit ramène l'orange."
+      "h": "48e74ea314de",
+      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
+      "h": "212912dea7d4",
+      "t": "La carte Summit Pass dans OpenPencil. Le badge corail EARLY ACCESS est glissé vers la droite, puis ramené à sa position de départ."
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -793,8 +793,8 @@
       "t": "Espacement de la mise en page automatique de FigCraft ajusté sur une maquette fictive de carte de ferry."
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Une carte inventée Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer le plus à côté de Fill ajoute un remplissage gris qui couvre l'orange. Annuler dans le menu Edit ramène l'orange."
+      "h": "48e74ea314de",
+      "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "Une carte de ferry Weekend inventée dans OpenPencil. Le badge orange Boarding et son étiquette sont glissés vers la droite au-delà du bouton Book seats, puis ramenés à leur place de départ."
+      "h": "212912dea7d4",
+      "t": "La carte Summit Pass dans OpenPencil. Le badge corail EARLY ACCESS est glissé vers la droite, puis ramené à sa position de départ."
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",

@@ -157,8 +157,8 @@
       "t": "**Das Tempo ist nicht festgelegt.** openDAW dokumentiert eine Tempoautomatisierung, mit der Sie einen Refrain beschleunigen oder ein Ende verlangsamen können."
     },
     "alt:ableton-live:app:opendaw.rev.bad[0]": {
-      "h": "9084d9868368",
-      "t": "**Ihre Songs lassen sich nicht zwischen den Editionen übertragen.** Die Webseite und die über Get installierte Edition speichern getrennte Kopien. Sie können einen Song als .odb-Bundle speichern. Wir haben allerdings nicht geprüft, ob es sich samt Klängen auf einem anderen Mac öffnen lässt."
+      "h": "7cefab597573",
+      "t": "**Die Website und die Edition, die Sie mit Get installieren, führen getrennte Bibliotheken.** Um ein Projekt zwischen Macs zu verschieben, speichern Sie ein .odb Bündel. Auf der Website wurden alle 16 Audiospuren auf einem zweiten Mac abgespielt. Wir haben noch nicht versucht, ein Bündel zwischen den Editionen zu verschieben."
     },
     "alt:ableton-live:app:opendaw.rev.bad[1]": {
       "h": "6ca4a262b68d",
