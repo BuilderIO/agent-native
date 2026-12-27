@@ -308,6 +308,14 @@ export const googleChromeAlternatives: AlternativesGuide = {
     firefox: {
       intro:
         "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store.",
+      slides: [
+        {
+          src: "/store-preview/guides/google-chrome/firefox-tabs.webp",
+          alt: "Firefox on Linux with a tab bar and address bar open on a local page showing a grid of thumbnails drawn complete",
+          width: 1440,
+          height: 900,
+        },
+      ],
       review: {
         intro:
           "**Firefox is the main alternative that does not share Chrome’s engine.** Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use.",
