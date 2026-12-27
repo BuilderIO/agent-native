@@ -92,10 +92,6 @@
       "h": "63db6670c378",
       "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "cd38245cf916",
-      "t": "ShotcutのMotion Tracker。雪のある小川のそばの赤い小屋を緑の枠で囲んでいます"
-    },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
       "t": "Premiere Pro は自社形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱います。"
@@ -645,12 +641,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "9cd9d1aadf61",
-      "t": "Shotcut で、イラストの山の風景の中で緑の追跡ボックスが赤い形状を追っているところ"
+      "h": "cd38245cf916",
+      "t": "ShotcutのMotion Tracker。雪のある小川のそばの赤い小屋を緑の枠で囲んでいます"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "e7b6030e5b8c",
-      "t": "2本目のクリップで動く形状を追跡中"
+      "h": "814eec7ed5f4",
+      "t": "緑の枠がキャビンを追跡している"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -669,12 +665,12 @@
       "t": "Shotcut の「Reframe」フィルター"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "5d9ab261f7c5",
-      "t": "Shotcut で、空にタイトルが重なったオーロラの縦型動画を再生しているところ"
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut の縦長のオーロラ動画。「This is what aurora looks like from above」という文字が表示されています"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "8a370e1dbdb5",
-      "t": "フッテージにタイトルが重なった縦型プロジェクト"
+      "h": "0d676b1c21f4",
+      "t": "縦型プロジェクトで、横長のクリップを拡大して埋め込んでいる"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -683,14 +679,6 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs パネルにある完了したエクスポート"
-    },
-    "rev:shotcut:slides[2].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[2].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     }
   }
 }

@@ -181,8 +181,8 @@
       "t": "13 von 16 ließen sich öffnen und stimmten überein"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Alle 16 ließen sich öffnen. Bei drei Projekten gab es Abweichungen bei den Einstellungen verschachtelter Kompositionen, der Vorschauauflösung oder der Größe und Dauer der Komposition. Diese kleinen Dateien enthielten kein externes Videomaterial."
+      "h": "f491cc06b8bf",
+      "t": "Alle 16 Projekte wurden geöffnet, aber keines nutzte externes Filmmaterial. Drei hatten andere Einstellungen für verschachtelte Kompositionen, die Vorschauauflösung oder Größe und Dauer der Komposition."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",

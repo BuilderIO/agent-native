@@ -169,16 +169,16 @@
       "t": "免費版夠用來開團隊會議嗎？"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**和訪客快速畫草圖時，Excalidraw 更方便。** 訪客可以透過連結加入並直接繪圖，不必有帳號。"
+      "h": "981a4fd6258e",
+      "t": "**訪客只要用連結加入，就能不辦帳戶直接作畫。**Excalidraw 表示，它會對共用的工作階段做端到端加密。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "我們尚未確認訪客之後是否能回來編輯同一張圖。Miro 表示 Starter 以上方案支援訪客編輯；付費版的工作坊工具也能幫您省去手動計時和計票的麻煩。"
+      "h": "f626bba9dd3f",
+      "t": "Miro 從 Starter 方案開始就提供訪客編輯功能。其付費工作坊工具能讓您使用計時器並收集投票。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw 表示共用工作階段採用端對端加密。我們尚未親自試用共用工作階段。"
+      "h": "a281768e64d7",
+      "t": "我們還沒有試過即時工作階段，也還沒確認訪客日後能否回來繼續編輯。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

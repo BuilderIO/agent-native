@@ -405,12 +405,12 @@
       "t": "열어 둔 파일이 몇 개뿐이라면 일반 탭으로도 충분합니다."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "창을 분할하면 파일 목록이 각 영역별로 묶여 어느 파일이 어디에 있는지 알 수 있습니다. 목록에서 검색할 수도 있습니다."
+      "h": "26871aab060a",
+      "t": "창을 분할하면 목록이 쪽별로 묶여 표시되므로 각 파일이 어디에 있는지 알 수 있습니다. .test를 입력하면 cart.test.ts와 tax.test.ts 같은 파일로 목록이 좁혀집니다."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "코드 옆에 열린 파일 여섯 개를 두 그룹으로 표시하는 Vertical Tabs 모드가 적용된 VS Code (OSS)"
+      "h": "90f65f2740f3",
+      "t": "VS Code (OSS)에서 가상의 TypeScript 파일 다섯 개가 열려 있습니다. Tabs 사이드바에 .test를 입력하면 목록이 cart.test.ts와 tax.test.ts로 좁혀집니다. 필터를 지우면 cart.test.ts를 클릭해 그 파일을 열 수 있고, 파일 탐색기가 다시 나타납니다."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

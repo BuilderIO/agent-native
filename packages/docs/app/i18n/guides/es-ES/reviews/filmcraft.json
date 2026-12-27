@@ -229,8 +229,8 @@
       "t": "**No es una opción para seguir trabajando en el proyecto.** FilmCraft no puede abrir un proyecto de Premiere y ninguna de las líneas de tiempo que exportamos desde Premiere se abrió correctamente."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "Recibes los cortes sin las imágenes, e indicar a FilmCraft dónde encontrar el material no recuperó las nuestras. En este, el clip se reproduce a la izquierda, pero la edición no puede usarlo."
+      "h": "7904b2d3b615",
+      "t": "Los cortes llegaron sin las imágenes. Volver a enlazar el metraje no devolvió las imágenes a la línea de tiempo."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",

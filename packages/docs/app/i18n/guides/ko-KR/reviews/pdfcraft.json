@@ -229,8 +229,8 @@
       "t": "PdfCraft 제작자는 **Word로 내보내면 레이아웃이 깨진다**고 안내하므로, 결과물을 다듬어야 할 수 있습니다."
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "PdfCraft로 페이지를 합치고, 나누고, 순서를 바꿀 수 있나요?"
+      "h": "b7d1d6e82bf8",
+      "t": "여러 PDF의 페이지를 원하는 순서대로 넣을 수 있을까요?"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",

@@ -433,20 +433,20 @@
       "t": "모두에게 맞는 시간을 어떻게 찾나요?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**연결된 계정 전체와 함께 팀원들의 캘린더를 나란히 볼 수 있습니다.** W 키로 주간 보기를, P 키로 누가 바쁜지 확인하세요. D와 M은 일간 보기와 월간 보기로 전환하고, ⌘K는 이벤트를 검색합니다.\n\n회의 일정을 다시 잡으려면 '새 시간 찾기'가 캘린더 전반에서 빈 시간을 찾습니다. 이 가상의 주에서는 오후 1시와 오후 2시를 제안하는 겹침 패널이 선택 사항인 Conflict Preview 모드에서 온 것이며, 저희는 이를 실제 환경에서 테스트하지 않았습니다."
+      "h": "a4de7ed5c398",
+      "t": "**모든 연결된 계정과 함께 팀원들의 캘린더도 볼 수 있습니다.** W 키를 눌러 주별 보기를 보고, P 키를 눌러 누가 바쁜지 확인하세요. D와 M은 일별 및 월별 보기로 전환하고, ⌘K는 이벤트를 검색합니다.\n\n회의 일정을 다시 잡으려면 Find a new time이 캘린더 전반에서 가능한 시간을 찾습니다. 여기에 표시된 겹침 패널은 선택형 Conflict Preview mod가 추가합니다. 제안된 오후 1시와 오후 2시는 샘플 주간 기준입니다."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "사이드바에 Scheduling, Meet with, My calendars가 있고, 이벤트 패널에 Find a new time이 있으며, 겹치는 회의에 1 PM과 2 PM을 제안하는 선택 사항인 Conflict Preview 모드가 있는 Agent-Native Calendar의 합성 주"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**개인 Google Calendar 계정에는 무료 예약 페이지 하나가 포함됩니다.** 자격을 갖춘 유료 요금제는 여러 캘린더를 한꺼번에 확인하고, 게스트에게 알림을 보내고, Stripe 결제를 받을 수도 있습니다."
+      "h": "8b704ea27938",
+      "t": "**두 캘린더 모두 무료 예약 링크를 제공합니다.** 개인 Google Calendar 계정에는 예약 페이지가 하나 포함됩니다. 조건에 맞는 유료 요금제는 여러 캘린더를 한 번에 확인하고, 게스트에게 리마인더를 보내며, Stripe 결제를 받을 수도 있습니다."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Agent-Native Calendar의 오픈소스 템플릿 코드에서 예약 링크는 다음을 지원합니다 "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar의 코드는 "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

@@ -405,12 +405,12 @@
       "t": "只開幾個檔案時，一般分頁就很好用。"
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "分割視窗時，清單會依所在側邊分組，方便您辨認每個檔案的位置。您也可以搜尋清單。"
+      "h": "26871aab060a",
+      "t": "如果您分割視窗，清單會依邊分組，所以您能看出哪個檔案在哪一邊。輸入 .test 可將清單縮小到 cart.test.ts 和 tax.test.ts 這類檔案。"
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) 搭配 Vertical Tabs 模組，在程式碼旁分成兩組列出六個已開啟的檔案"
+      "h": "90f65f2740f3",
+      "t": "在 VS Code（OSS）中開啟了五個虛構的 TypeScript 檔案。在 Tabs 側邊欄輸入 .test 後，清單縮小為 cart.test.ts 和 tax.test.ts。清除篩選後，按一下 cart.test.ts 就能開啟該檔案，檔案總管隨後會回來。"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

@@ -205,8 +205,8 @@
       "t": "मैं GridCraft में कौन से Excel फ़ॉर्मूले उपयोग कर सकता हूँ?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**XLOOKUP ने छोटी कीमत सूची पर दोनों ऐप्स में वही कीमत खोजी।**"
+      "h": "9c93b21abfe3",
+      "t": "GridCraft के अनुसार, "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "Microsoft Excel में वही XLOOKUP फ़ॉर्मूला और वही जवाब"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft के अनुसार, "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "Excel के 523 में से 505 फ़ंक्शन"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": " काम करते हैं। इनमें SUM, IF, COUNTIF, FILTER, UNIQUE और LET शामिल हैं।"
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "GridCraft में किसी कॉलम को पूरा करने के लिए Flash Fill और किसी नतीजे से पीछे की ओर हिसाब लगाने के लिए Goal Seek भी उपलब्ध हैं। ज़्यादातर कमियाँ बाहरी डेटा से जुड़े फ़ंक्शनों में हैं, जैसे STOCKHISTORY और WEBSERVICE। Excel में Python भी नहीं चलता।"
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**तिथियाँ और दशमलव अल्पविराम गलत पढ़े जा सकते हैं।** एक उपयोगकर्ता ने बताया कि GridCraft "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "क्षेत्रीय सेटिंग अनदेखी की"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "उस रिपोर्ट में, GridCraft ने जर्मन में 107,689 को असल से हज़ार गुना बड़ी संख्या माना और 1/4 को 1 अप्रैल के बजाय 4 जनवरी समझा। फ़ॉर्मूला के नाम अंग्रेज़ी में होने चाहिए, इसलिए SUM टाइप करें, भले ही आप आम तौर पर SUMME लिखते हों।"
     },
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " भी काम करते हुए पाए गए, जिनमें SUM, IF, COUNTIF, FILTER, UNIQUE और LET शामिल हैं। **XLOOKUP ने दोनों ऐप में मॉनिटर आर्म के लिए एक ही कीमत लौटाई।**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "Excel के 523 में से 505 फ़ंक्शन"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "क्षेत्रीय सेटिंग अनदेखी की"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": "."
     }
   }
 }

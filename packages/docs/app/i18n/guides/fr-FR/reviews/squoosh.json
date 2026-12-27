@@ -193,8 +193,8 @@
       "t": "Le mod facultatif Compress multiple images d’Agent-Native enregistre plusieurs JPEG ensemble dans un seul ZIP ou séparément, sans toucher aux originaux. Exportez les logos transparents un par un, ou essayez MAZANOKE pour traiter gratuitement des lots de fichiers WebP et PNG en local."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "Deux photos de montagne dans Squoosh avec le mod Compress multiple images, chacune affichant sa nouvelle taille, et un bouton pour enregistrer tous les JPEG"
+      "h": "784f2a2678d5",
+      "t": "Page d’accueil de Squoosh, trois photos déposées, feuille de traitement par lots en train de les compresser de 2,06 Mo à 558 Ko, puis affichage des résultats, avant le retour à la page d’accueil."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": " mod. "
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "Sur une très grande photo, OxiPNG peut se bloquer. Dans notre test, Browser PNG a terminé en environ deux secondes, mais conserve toutes les couleurs et produit un fichier beaucoup plus volumineux."
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "Pouvez-vous comparer les formats ou viser une taille de fichier précise ?"
+      "h": "49939036c9bf",
+      "t": "Puis-je garder une photo sous une limite de téléversement ?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**Chargez la même photo des deux côtés pour comparer MozJPEG, WebP, AVIF ou JPEG XL bêta.** Vous pouvez comparer côte à côte les octets économisés et les détails fins avant de télécharger."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "Pour une très grande photo, attendez que Squoosh ait fini de la charger avant de passer à WebP. Sinon, vous risquez de n’obtenir aucun fichier ni avertissement. Gardez une copie JPEG si vous utilisez JPEG XL, et conservez les originaux si un téléphone affiche une erreur de mémoire avec AVIF."
+      "h": "c0ce31c5c16d",
+      "t": "**Le mod optionnel Limit size ajuste la qualité pour passer un fichier sous la limite que vous définissez.** Avec une limite de 200 Ko, la photo du désert est ressortie à 193 Ko. Le mod fonctionne avec MozJPEG, WebP avec perte et AVIF."
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "Comme Squoosh réinitialise ses réglages pour chaque fichier, Agent-Native propose des mods facultatifs pour répéter facilement vos exportations : Limit size ajuste MozJPEG, WebP avec perte ou AVIF à une limite en KB ; Compression recipes propose des préréglages comme Web hero ou Social JPG ; Crop freely permet de recadrer avant de comparer les encodeurs."
+      "h": "b5bf8a40700d",
+      "t": "Sans le mod, placez la même photo des deux côtés et ajustez la qualité à la main. Comparez la taille des fichiers et zoomez pour voir quel format conserve le plus de détails. Squoosh propose aussi JPEG XL en bêta."
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP sans perte, natif"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Dans Squoosh, une photo d’un vieux bus dans le désert avec une limite de 200 Ko descend à une qualité de 10 et à 193 Ko, puis revient à ses réglages précédents."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "avec le mod Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "Sur une grande photo, passer à WebP avant la fin du chargement peut vous laisser sans fichier et sans avertissement. Certains téléphones manquent de mémoire lors de l’encodage AVIF."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

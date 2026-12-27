@@ -205,8 +205,8 @@
       "t": "ما صيغ Excel التي يمكنني استخدامها في GridCraft؟"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**وجد XLOOKUP السعر نفسه في التطبيقين** على قائمة أسعار قصيرة."
+      "h": "9c93b21abfe3",
+      "t": "يسرد GridCraft "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "صيغة XLOOKUP نفسها في Microsoft Excel، وتعطي النتيجة نفسها"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "يسرد GridCraft "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "505 من أصل 523 دالة في Excel"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": " على أنها تعمل، ومنها SUM وIF وCOUNTIF وFILTER وUNIQUE وLET."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "يسرد GridCraft أيضًا Flash Fill لإكمال عمود وGoal Seek للرجوع إلى نتيجة. وتتعلق معظم النواقص بالبيانات الخارجية، مثل STOCKHISTORY وWEBSERVICE. ولا تعمل Python in Excel أيضًا."
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**قد تُقرأ التواريخ والفواصل العشرية بشكل خاطئ.** أبلغ أحد المستخدمين أن GridCraft "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "تجاهل الإعدادات الإقليمية"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": " دون أي تنبيه."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "في ذلك التقرير، قرأ GridCraft الرقم 107,689 بالألمانية على أنه أكبر بألف مرة، واعتبر 1/4 تاريخ 4 يناير بدلًا من 1 أبريل. يجب أن تكون أسماء الصيغ بالإنجليزية، لذا اكتب SUM حتى لو كنت تستخدم عادةً SUMME."
     },
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf، 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " على أنها تعمل، بما في ذلك SUM وIF وCOUNTIF وFILTER وUNIQUE وLET. **أعاد XLOOKUP السعر نفسه لذراع شاشة في التطبيقين.**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "505 من أصل 523 دالة في Excel"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "تجاهل الإعدادات الإقليمية"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": " دون أي تنبيه."
     }
   }
 }

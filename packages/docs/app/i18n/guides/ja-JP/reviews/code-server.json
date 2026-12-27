@@ -405,12 +405,12 @@
       "t": "開いているファイルが少なければ、通常のタブで十分です。"
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "ウィンドウを分割すると、一覧がペインごとにまとまるので、ファイルの場所がわかります。検索もできます。"
+      "h": "26871aab060a",
+      "t": "ウィンドウを分割すると、リストは側ごとにグループ化されるので、どのファイルがどこにあるか分かります。.test と入力すると、cart.test.ts や tax.test.ts のようなファイルにリストを絞り込めます。"
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "コードの横に、開いている6つのファイルを2つのグループに分けて表示した Vertical Tabs Mod を使った VS Code (OSS)"
+      "h": "90f65f2740f3",
+      "t": "VS Code (OSS) で架空の TypeScript ファイル 5 個が開いています。Tabs サイドバーで .test と入力すると、リストは cart.test.ts と tax.test.ts に絞り込まれます。フィルターをクリアして cart.test.ts をクリックするとそのファイルが開き、その後ファイルエクスプローラーが戻ります。"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

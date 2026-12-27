@@ -565,12 +565,12 @@
       "t": "編輯過的檔案回到 Figma 後還完整無缺嗎？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "37b6b4ac45c9",
-      "t": "Figma 重新開啟了全部 20 份副本，標題仍可編輯。**19 份副本中，除了我們的編輯之外，設計都與原稿相符。**"
+      "h": "fc7ee1ad00cf",
+      "t": "**設計在 OpenPencil 裡看起來可能有誤，回到 Figma 卻可能完整無損。**Figma 重新開啟了全部 20 份副本，標題都還能編輯。其中 19 份，只有我們的編輯改變了設計。"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "OpenPencil 自己的檢視是弱點。我們能判斷的 11 份設計在開啟時外觀都不一樣，問題包括灰色方塊、少了標誌，以及把自行車騎士變成黑色剪影。"
+      "h": "32379b140531",
+      "t": "我們能在 OpenPencil 中檢查的 11 份設計，在那裡看起來全都不同了。其中一份少了標誌，另一份裡五位自行車手變成了黑色剪影。"
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

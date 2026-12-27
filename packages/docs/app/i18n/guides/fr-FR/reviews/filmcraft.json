@@ -229,8 +229,8 @@
       "t": "**Pas un projet sur lequel vous devez continuer à travailler.** FilmCraft ne peut pas ouvrir un projet Premiere, et aucune des timelines exportées depuis Premiere ne s’est ouverte correctement."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "Vous obtenez les coupes sans les images, et indiquer à FilmCraft où trouver les rushes ne les a pas ramenées chez nous. Dans celui-ci, le clip se lit à gauche, mais le montage ne peut pas l'utiliser."
+      "h": "7904b2d3b615",
+      "t": "Les coupes sont arrivées sans les images. Relier les séquences n’a pas ramené les images à la timeline."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",

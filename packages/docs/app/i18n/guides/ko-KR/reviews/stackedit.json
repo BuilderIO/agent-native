@@ -169,16 +169,16 @@
       "t": "사진과 다이어그램이 가져오기 후에도 유지되나요?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "StackEdit는 한 번에 Markdown 파일 하나씩 가져옵니다. **파일 옆에 저장된 사진은 남겨집니다.**"
+      "h": "4672a1306015",
+      "t": "**Markdown 파일 옆에 저장한 그림은 가져오지 않습니다.** StackEdit은 파일을 한 번에 하나씩 가져옵니다."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit에서 수학 수식을 표시할 수 있나요?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**StackEdit는 입력하는 대로 LaTeX를 미리보기합니다.** 수학 확장은 공식을 그 공식을 만드는 명령어 옆에 보여 줍니다."
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit은 입력하는 즉시 LaTeX를 미리 봅니다.** 문장 안에서도, 한 줄을 차지할 때도 마찬가지입니다."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "파일이 컴퓨터의 사진을 링크하면 미리보기에도 빈틈이 생길 수 있습니다."
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "Mermaid 다이어그램 네 개가 든 파일을 가져오자 네 개 모두 코드로 나타났습니다. 글 옆에 사진을 함께 두는 분이라면 Typora가 더 잘 맞습니다."
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "수식은 오류 메시지로 교체될 수 있습니다. 사용자 한 명은 한 식에 정의한 단축키가 다음 식에서는 작동하지 않았다고 보고했습니다."
+      "h": "bdd4fba06f0a",
+      "t": "가져온 파일에서는 Mermaid 다이어그램 네 개 모두 코드로 남았습니다. 글을 쓰면서 그림을 옆에 두는 환경이라면 Typora가 더 잘 맞습니다."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "Markdown 소스 옆 미리보기에서 가지형 다이어그램으로 렌더링된 간단한 Mermaid 그래프와 함께 가상의 묘목 관리 노트를 보여 주는 StackEdit"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "호스팅 에디터에서 작은 Mermaid 그래프를 입력하자 코드 옆에 분기 다이어그램이 나타났습니다."
+      "h": "074a5d90f085",
+      "t": "StackEdit에 입력한 Mermaid 다이어그램이 코드 옆에 나타났습니다."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "Markdown 소스 옆 미리보기에서 인라인 및 표시 LaTeX 수식으로 렌더링된 가상의 정원 측정값을 보여 주는 StackEdit"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "저희 정원 측정값은 문장 안에도, 따로따로 줄을 차지한 수식으로도 나타났습니다."
+      "h": "580754cc258e",
+      "t": "수식은 오류 메시지로 교체될 수 있습니다. 사용자 한 명은 한 식에 정의한 단축키가 다음 식에서는 작동하지 않았다고 보고했습니다."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

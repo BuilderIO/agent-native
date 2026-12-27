@@ -405,12 +405,12 @@
       "t": "Com apenas alguns arquivos abertos, as abas comuns funcionam bem."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Se você dividir a janela, a lista fica agrupada por lado, para você saber onde está cada arquivo. Você também pode pesquisá-la."
+      "h": "26871aab060a",
+      "t": "Se você dividir a janela, a lista é agrupada por lado, então você sabe qual arquivo está onde. Digite .test para limitar a lista a arquivos como cart.test.ts e tax.test.ts."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) com o mod Vertical Tabs mostrando seis arquivos abertos em dois grupos ao lado do código"
+      "h": "90f65f2740f3",
+      "t": "Cinco arquivos TypeScript inventados abertos no VS Code (OSS). Digitar .test na barra lateral de abas limita a lista a cart.test.ts e tax.test.ts. Com o filtro limpo, clicar em cart.test.ts abre esse arquivo, e então o explorador de arquivos volta."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

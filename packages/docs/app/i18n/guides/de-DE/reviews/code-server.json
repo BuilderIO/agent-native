@@ -405,12 +405,12 @@
       "t": "Wenn nur wenige Dateien geöffnet sind, reichen die normalen Tabs aus."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Wenn Sie das Fenster teilen, wird die Liste nach Seiten gruppiert. So sehen Sie, welche Datei wo ist. Sie können die Liste auch durchsuchen."
+      "h": "26871aab060a",
+      "t": "Wenn Sie das Fenster teilen, ist die Liste nach Seite gruppiert, sodass Sie erkennen können, wo welche Datei liegt. Geben Sie .test ein, um die Liste auf Dateien wie cart.test.ts und tax.test.ts einzugrenzen."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) mit dem Mod Vertical Tabs, der sechs geöffnete Dateien in zwei Gruppen neben dem Code auflistet"
+      "h": "90f65f2740f3",
+      "t": "Fünf erfundene TypeScript-Dateien sind in VS Code (OSS) geöffnet. Wenn Sie .test in der Tabs-Seitenleiste eingeben, grenzt sich die Liste auf cart.test.ts und tax.test.ts ein. Bei geleertem Filter öffnet ein Klick auf cart.test.ts diese Datei, dann kommt der Datei-Explorer zurück."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

@@ -385,8 +385,8 @@
       "t": "Dans Agent-Native, deux mods en lecture seule vous aident à peaufiner les icônes avant l’export : Compare gaps signale l’espace irrégulier dans une rangée ou une colonne de formes, et Flag fractional edges contourne les formes dont les bords tombent entre deux pixels entiers à l’échelle d’export."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "Comment gère-t-il la typographie, les fichiers d’impression et l’automatisation ?"
+      "h": "6441423ad246",
+      "t": "Puis-je préparer un design pour l’impression ?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",

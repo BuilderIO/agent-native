@@ -349,12 +349,12 @@
       "t": "Noch nicht testbar"
     },
     "rev:open-webui:story:models-and-tools.heading": {
-      "h": "b75eb49e2ada",
-      "t": "Kann eine Open-WebUI-Installation mehrere Modelle, Tools und Personen unterstützen?"
+      "h": "eb1cd0d72366",
+      "t": "Kann ich mitten in einem Chat das Modell wechseln?"
     },
     "rev:open-webui:story:models-and-tools.b[0].t[0]": {
-      "h": "9d3e6cca2e61",
-      "t": "**Ja, Sie können mitten im Chat das Modell wechseln, wiederverwendbare Assistenten speichern und einen Server mit einem Haushalt oder Team teilen.** Geben Sie /model ein, um das Modell für die nächste Antwort zu ändern, ohne einen neuen Thread zu starten."
+      "h": "a691e28f81a6",
+      "t": "**Geben Sie /model ein, um zu wählen, welches Modell als Nächstes antwortet.** Sie können das Gespräch im selben Thread fortführen."
     },
     "rev:open-webui:story:models-and-tools.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -381,8 +381,8 @@
       "t": "geplante Automatisierungen einrichten"
     },
     "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "e3fe38a0b43e",
-      "t": ". Nutzer berichten auch, dass sie einen Heimserver mit Familienkonten teilen und MCP-Tools für ein Team verbinden."
+      "h": "469da76ba68c",
+      "t": ". Manche teilen sich einen Server mit der Familie oder verbinden MCP-Tools für ihr Team."
     },
     "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "d34d5b4d0dd2",
@@ -661,8 +661,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "b18f237bafd0",
-      "t": "Inline-Zitate führen Sie zu der Textstelle zurück, die hinter einer Antwort steht. Wir haben einen Bildanhang getestet, daher können wir die Genauigkeit der Dokumentensuche nicht beurteilen."
+      "h": "3c502669db47",
+      "t": "Inline-Zitate führen Sie zurück zu der Passage hinter einer Antwort. Wir haben noch nicht geprüft, wie genau das Programm Passagen in Dokumenten findet."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",

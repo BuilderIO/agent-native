@@ -229,8 +229,8 @@
       "t": "PdfCraft 的開發者提醒，**匯出成 Word 會失去原有版面**，所以請預期需要整理結果。"
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "PdfCraft 能合併、拆分和重新排列頁面嗎？"
+      "h": "b7d1d6e82bf8",
+      "t": "我能把幾份 PDF 的頁面按我想要的順序放在一起嗎？"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",

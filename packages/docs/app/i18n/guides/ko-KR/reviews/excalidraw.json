@@ -169,16 +169,16 @@
       "t": "무료 버전으로 팀 회의를 진행할 수 있나요?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**게스트와 빠르게 스케치하기에는 Excalidraw가 더 편리합니다.** 계정 없이 링크로 참여해 그림을 그릴 수 있습니다."
+      "h": "981a4fd6258e",
+      "t": "**게스트는 링크로 참여해 계정 없이 그릴 수 있습니다.** Excalidraw는 공유 세션을 종단 간에 암호화한다고 말합니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "게스트가 나중에 돌아와 같은 그림을 편집할 수 있는지는 확인하지 못했습니다. Miro는 Starter 이상에서 방문자 편집을 제공하며, 유료 워크숍 도구를 사용하면 시간을 관리하고 투표수를 일일이 세지 않아도 됩니다."
+      "h": "f626bba9dd3f",
+      "t": "Miro는 Starter 요금제부터 방문자 편집을 제공합니다. 유료 워크숍 도구를 사용하면 타이머를 실행하고 투표를 수집할 수 있습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw는 공유 세션이 종단 간 암호화된다고 안내합니다. 공유 세션을 직접 사용해 보지는 않았습니다."
+      "h": "a281768e64d7",
+      "t": "라이브 세션을 시도해 보거나, 게스트가 나중에 돌아와 계속 편집할 수 있는지 확인하지는 않았습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

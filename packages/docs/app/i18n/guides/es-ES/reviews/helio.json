@@ -161,8 +161,8 @@
       "t": "¿Puede Helio ayudarme a escribir en una escala que no conozco?"
     },
     "rev:helio:story:scales.body": {
-      "h": "f7a6c41cedd5",
-      "t": "**Helio ilumina las filas de tu escala.** Una nota en una fila más oscura destaca al momento.\n\nLas filas resaltadas siguen los cambios de escala dentro de una melodía. Cambiar Morning Tune de C Ionian a C Phrygian ilumina otro conjunto de filas, y Undo vuelve atrás.\n\nHelio gestiona esas escalas por su cuenta. El mod Custom scale añade Studio Blues, la escala editable que se muestra aquí.\n\nCambiar la escala también puede desplazar notas, así que el mismo pasaje puede sonar distinto."
+      "h": "b46c27359b80",
+      "t": "**Helio ilumina las filas de tu escala.** Una nota en una fila más oscura destaca al instante.\n\nLas filas resaltadas siguen los cambios de escala dentro de una melodía. Cambia de C Ionian a C Phrygian y las filas resaltadas cambian contigo.\n\nHelio gestiona esas escalas por su cuenta. El mod Custom scale añade Studio Blues, la escala editable que se muestra aquí.\n\nCambiar la escala también puede mover notas, así que el mismo pasaje puede sonar distinto."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",

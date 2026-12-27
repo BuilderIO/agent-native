@@ -433,20 +433,20 @@
       "t": "我該如何找到對每個人都合適的時間？"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**你可以同時查看隊友的行事曆和你連接的所有帳戶。** 按 W 查看週視圖，按 P 查看誰有空。D 和 M 切換到日和月檢視，⌘K 搜尋活動。\n\n要重新安排會議時，「尋找新時間」會在你的行事曆間尋找空檔。在這個虛構的週裡，建議 1 PM 和 2 PM 的重疊面板來自選用的 Conflict Preview 模組，我們尚未實機測試。"
+      "h": "a4de7ed5c398",
+      "t": "**您可以在所有已連接的帳戶旁邊，同時看到隊友的行事曆。**按 W 看週檢視，按 P 看誰有空。D 和 M 可切換到日檢視和月檢視，⌘K 可搜尋活動。\n\n若要重新安排會議，「Find a new time」會在您的行事曆中尋找有空的時段。可選的 Conflict Preview mod 會加上這裡顯示的重疊面板。它建議的下午 1 點和 2 點，是以範例週為準。"
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中一個合成的一週，側邊欄有 Scheduling、Meet with 和 My calendars，活動面板有 Find a new time，還有選用的 Conflict Preview mod 為一場重疊會議建議了 1 PM 和 2 PM"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**個人 Google Calendar 帳戶包含一個免費預約頁面。** 符合資格的付費方案還能同時檢查多個行事曆、傳送訪客提醒，並收取 Stripe 付款。"
+      "h": "8b704ea27938",
+      "t": "**兩款行事曆都提供免費的預約連結。**個人 Google Calendar 帳戶包含一個預約頁面。符合資格的付費方案還能一次檢查多個行事曆、傳送給訪客的提醒通知，並收取 Stripe 付款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "在 Agent-Native Calendar 的開源範本程式碼中，預約連結支援 "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar 的程式碼包含 "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

@@ -92,10 +92,6 @@
       "h": "63db6670c378",
       "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
-    },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
       "t": "Premiere Pro 是其自有格式的参考标准，因此我们没有单独测试它。在“总体”评分中，它按满分计算。"
@@ -645,12 +641,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "9cd9d1aadf61",
-      "t": "在 Shotcut 中，一个绿色跟踪框在一幅插画风格的山地风景上跟随一个红色形状移动"
+      "h": "cd38245cf916",
+      "t": "Shotcut 的 Motion Tracker，绿色框框住了雪溪旁的一间红色小屋"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "e7b6030e5b8c",
-      "t": "在第二个片段中跟踪一个移动形状"
+      "h": "814eec7ed5f4",
+      "t": "绿色方框正在跟随小木屋"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -669,12 +665,12 @@
       "t": "Shotcut 的 Reframe 滤镜"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "5d9ab261f7c5",
-      "t": "Shotcut 播放一段竖屏视频，呈现北极光上方带标题的画面"
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut 中一段竖屏的极光视频，画面文字为「这就是从上方看到的极光」"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "8a370e1dbdb5",
-      "t": "画面上方带标题的竖屏项目"
+      "h": "0d676b1c21f4",
+      "t": "一个竖屏项目，宽幅片段被放大以填满画面"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -683,14 +679,6 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 面板中的已完成导出"
-    },
-    "rev:shotcut:slides[2].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[2].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     }
   }
 }

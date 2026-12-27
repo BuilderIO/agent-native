@@ -169,16 +169,16 @@
       "t": "هل ستصمد الصور والمخططات أمام الاستيراد؟"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "يستورد StackEdit ملف Markdown واحدا في كل مرة. **تبقى الصور المخزنة بجانب الملف خلفه.**"
+      "h": "4672a1306015",
+      "t": "**تبقى الصور المخزنة بجانب ملف Markdown خلفك.** يستورد StackEdit ملفًا واحدًا في كل مرة."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "هل يستطيع StackEdit عرض المعادلات الرياضية؟"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**يعاين StackEdit لغة LaTeX أثناء الكتابة.** يُظهر امتداده الرياضي الصيغة بجانب الأوامر التي تنتجها."
+      "h": "8d7283e9dd2b",
+      "t": "**يعاين StackEdit صيغة LaTeX أثناء الكتابة**، سواء داخل جملة أو في سطر منفصل."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News، 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "قد تكون للمعاينة فجوات إن ارتبط الملف بصور على حاسوبك."
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "عندما استوردنا ملفا يحتوي أربعة مخططات Mermaid، ظهرت كلها كودا. Typora أنسب إن احتفظت بالصور بجانب كتابتك."
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "قد تُستبدل صيغة برسالة خطأ. أبلغ مستخدم واحد أيضًا أن اختصارًا عُرّف في معادلة واحدة لم يعمل في التالية."
+      "h": "bdd4fba06f0a",
+      "t": "في ملف مستورد، بقيت مخططات Mermaid الأربعة كلها كشيفرة. Typora أنسب إذا كنت تحتفظ بالصور بجانب كتابتك."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "StackEdit يعرض ملاحظات العناية بالشتلات الخيالية لدينا، مع رسم Mermaid بسيط يظهر كمخطط متفرع في المعاينة بجانب مصدر Markdown الخاص به"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "عندما كتبنا رسما بيانيا صغيرا بـ Mermaid في المحرر المستضاف، ظهر مخطط متفرع بجانب الكود."
+      "h": "074a5d90f085",
+      "t": "ظهر مخطط Mermaid كتبناه في StackEdit بجانب الشيفرة."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "StackEdit يعرض قياسات الحديقة الخيالية لدينا، مع صيغ LaTeX مضمنة ومعروضة تظهر في المعاينة بجانب مصدر Markdown الخاص بها"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "ظهرت قياسات حديقتنا داخل الجمل وكمعادلات على أسطر منفردة معا."
+      "h": "580754cc258e",
+      "t": "قد تُستبدل صيغة برسالة خطأ. أبلغ مستخدم واحد أيضًا أن اختصارًا عُرّف في معادلة واحدة لم يعمل في التالية."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

@@ -229,8 +229,8 @@
       "t": "Die Entwickler von PdfCraft weisen darauf hin, dass **beim Word-Export das Layout verloren geht**. Rechnen Sie also damit, das Ergebnis nachzubearbeiten."
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "Kann PdfCraft Seiten zusammenfügen, aufteilen und neu anordnen?"
+      "h": "b7d1d6e82bf8",
+      "t": "Kann ich Seiten aus mehreren PDFs in der gewünschten Reihenfolge zusammenstellen?"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",

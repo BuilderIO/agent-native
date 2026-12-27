@@ -565,12 +565,12 @@
       "t": "Un fichier modifié revient-il intact dans Figma ?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "37b6b4ac45c9",
-      "t": "Figma a rouvert les 20 copies avec des titres modifiables. **Dans 19 copies, le design correspondait à l’original, hormis notre modification.**"
+      "h": "fc7ee1ad00cf",
+      "t": "**Un design peut paraître faux dans OpenPencil et revenir intact dans Figma.** Figma a rouvert les 20 copies avec des titres modifiables. Dans 19 d’entre elles, seule notre modification avait changé le design."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "La propre vue d'OpenPencil est le point faible. Les 11 modèles que nous avons pu évaluer semblaient différents dès l'ouverture, avec des problèmes comme des boîtes grises, un logo manquant et des cyclistes transformés en silhouettes noires."
+      "h": "32379b140531",
+      "t": "Les 11 designs que nous avons pu vérifier dans OpenPencil y paraissaient différents. Un logo a disparu de l’un d’eux, et cinq cyclistes sont devenus des silhouettes noires dans un autre."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

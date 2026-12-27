@@ -189,8 +189,8 @@
       "t": "제거하려는 소리를 미리 들어볼 수 있어 목소리까지 잘리고 있는지 알아챌 수 있습니다."
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "0a003a0c33b7",
-      "t": "Audacity에서 짧은 배경 노이즈 샘플을 선택하고 Noise Reduction 열기"
+      "h": "7394e107a6a3",
+      "t": "Audacity의 Noise reduction 창입니다. 노이즈를 학습하는 버튼과 제거량을 조정하는 슬라이더가 있습니다."
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -459,10 +459,6 @@
     "rev:audacity:slides[0].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:audacity:slides[1].alt": {
-      "h": "1d5e76ae26a5",
-      "t": "Audacity에서 노이즈 프로필을 학습하고 효과 강도를 조정하는 Noise Reduction 컨트롤"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",

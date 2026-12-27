@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "En la edición web de PhotoCraft, Selección de objeto conservó el ojo y el pico del búho, pero perdió ambas orejas puntiagudas y el cuerpo. Al aplicar una máscara de capa, se oculta todo lo que queda fuera de esa selección."
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "En la edición web de PhotoCraft, Object Selection conservó el ojo y el pico del búho, pero perdió ambos mechones de las orejas y el cuerpo. Una máscara de capa oculta el resto y, después, Undo restaura la foto."
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"

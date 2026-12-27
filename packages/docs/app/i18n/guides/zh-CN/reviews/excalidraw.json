@@ -169,16 +169,16 @@
       "t": "免费版够团队开会用吗？"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**与访客快速绘图时，Excalidraw 更方便。** 访客无需账号，点击链接即可加入并绘图。"
+      "h": "981a4fd6258e",
+      "t": "**访客可以通过链接加入，无需账户即可涂鸦。** Excalidraw 表示其共享会话采用端到端加密。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "我们尚未核实访客之后能否返回并编辑同一张图。Miro 表示 Starter 及更高套餐支持访客编辑；付费版的工作坊工具还能帮您省去手动计时和统计投票的麻烦。"
+      "h": "f626bba9dd3f",
+      "t": "Miro 从 Starter 计划开始提供访客编辑。其付费工作坊工具可让您运行计时器并收集投票。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw 表示，共享会话采用端到端加密。我们还没有亲自试用过共享会话。"
+      "h": "a281768e64d7",
+      "t": "我们尚未尝试实时会话，也未检查访客之后能否返回继续编辑。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

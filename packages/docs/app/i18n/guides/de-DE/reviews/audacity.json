@@ -189,8 +189,8 @@
       "t": "Sie können sich anhören, was entfernt werden soll. So merken Sie, wenn dabei die Stimme einer Person beeinträchtigt wird."
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "0a003a0c33b7",
-      "t": "Auswählen eines kurzen Hintergrundrausch-Ausschnitts und Öffnen von Noise Reduction in Audacity"
+      "h": "7394e107a6a3",
+      "t": "Das Fenster Noise reduction in Audacity, mit einer Schaltfläche zum Erlernen des Rauschens und Schiebereglern dafür, wie viel entfernt werden soll"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -459,10 +459,6 @@
     "rev:audacity:slides[0].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:audacity:slides[1].alt": {
-      "h": "1d5e76ae26a5",
-      "t": "Steuerelemente der Noise Reduction in Audacity zum Lernen eines Rauschprofils und Anpassen der Stärke des Effekts"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",

@@ -169,16 +169,16 @@
       "t": "画像や図はインポート後も残りますか？"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "StackEdit は Markdown ファイルを 1 件ずつインポートします。**ファイルの横に保存された画像は残りません。**"
+      "h": "4672a1306015",
+      "t": "**Markdown ファイルの横に保存された画像は取り残されます。** StackEdit は一度に 1 ファイルだけインポートします。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit で数式を表示できますか？"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**StackEdit は入力しながら LaTeX をプレビューします。** 数式拡張機能により、数式を生成するコマンドの横に数式が表示されます。"
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit では、入力しながら LaTeX をプレビューできます**。文の中でも、行単独でも同様です。"
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "ファイルがコンピューター上の画像にリンクしている場合、プレビューに空白が残ることがあります。"
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "Mermaid 図 4 件を含むファイルをインポートしたところ、4 件すべてコードとして表示されました。文章の横に画像を置く場合は Typora の方が向いています。"
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "数式がエラーメッセージに置き換わることがあります。あるユーザーは、1 つの数式で定義したショートカットが次の数式では機能しなかったことも報告しました。"
+      "h": "bdd4fba06f0a",
+      "t": "インポートしたファイルでは、Mermaid 図 4 つすべてがコードのまま残りました。文章と一緒に画像を保管するなら Typora のほうが適しています。"
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "架空の苗の手入れに関するメモを表示した StackEdit。Markdown ソースの横にあるプレビューでは、シンプルな Mermaid グラフが分岐図として表示されています"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "ホスト版エディターで小さな Mermaid グラフを入力したところ、コードの横に分岐図が表示されました。"
+      "h": "074a5d90f085",
+      "t": "StackEdit に入力した Mermaid 図がコードの横に表示されました。"
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "架空の菜園の測定結果を表示した StackEdit。Markdown ソースの横にあるプレビューでは、インライン数式とディスプレイ数式の LaTeX 数式が表示されています"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "庭の測定値は、文の中にも、単独の行の数式としても表示されました。"
+      "h": "580754cc258e",
+      "t": "数式がエラーメッセージに置き換わることがあります。あるユーザーは、1 つの数式で定義したショートカットが次の数式では機能しなかったことも報告しました。"
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

@@ -433,20 +433,20 @@
       "t": "Wie finde ich eine Zeit, die für alle passt?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**Du kannst die Kalender deiner Teammitglieder neben all deinen verbundenen Konten sehen.** Drücke W für die Woche und P, um zu sehen, wer beschäftigt ist. D und M wechseln zu Tages- und Monatsansicht, und ⌘K sucht nach Terminen.\n\nUm ein Meeting zu verschieben, sucht Find a new time nach freien Zeiten in deinen Kalendern. In dieser erfundenen Woche stammt das Panel mit Überschneidungen, das 1 PM und 2 PM vorschlägt, von der optionalen Conflict Preview-Mod, die wir noch nicht live getestet haben."
+      "h": "a4de7ed5c398",
+      "t": "**Sie können die Kalender Ihrer Teamkollegen neben all Ihren verbundenen Konten sehen.** Drücken Sie W für die Woche und P, um zu sehen, wer beschäftigt ist. D und M wechseln zur Tages- und Monatsansicht, und ⌘K durchsucht Termine.\n\nUm ein Meeting zu verschieben, sucht Find a new time in Ihren Kalendern nach freien Zeiten. Die optionale Mod Conflict Preview fügt das hier gezeigte Überlappungsfeld hinzu. Ihre Vorschläge um 1 PM und 2 PM gelten für eine Beispielwoche."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Eine synthetische Woche in Agent-Native Calendar mit der Seitenleiste mit Scheduling, Meet with und My calendars, mit Find a new time im Terminpanel und dem optionalen Conflict Preview-Mod, das 1 PM und 2 PM für ein sich überschneidendes Meeting vorschlägt"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**Ein persönliches Google Calendar-Konto enthält eine kostenlose Buchungsseite.** Berechtigte kostenpflichtige Tarife prüfen außerdem mehrere Kalender gleichzeitig, senden Gästen Erinnerungen und nehmen Stripe-Zahlungen an."
+      "h": "8b704ea27938",
+      "t": "**Beide Kalender bieten kostenlose Buchungslinks.** Ein persönliches Google Calendar-Konto umfasst eine Buchungsseite. Berechtigte kostenpflichtige Tarife prüfen außerdem mehrere Kalender gleichzeitig, senden Gästen Erinnerungen und nehmen Stripe-Zahlungen entgegen."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Im Open-Source-Vorlagencode von Agent-Native Calendar unterstützen Buchungslinks "
+      "h": "f1db87b95ed8",
+      "t": "Der Code von Agent-Native Calendar umfasst "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "PhotoCraft の Web 版では、オブジェクト選択ツールでフクロウの目とくちばしは保持されましたが、両方の耳の房と体は見逃されました。レイヤーマスクを適用すると、その選択範囲以外のすべてが隠れます。"
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "PhotoCraft の Web 版では、Object Selection によりフクロウの目とくちばしは残りましたが、両方の耳羽と体は見逃されました。レイヤーマスクで残りを隠し、Undo で写真が元に戻ります。"
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"

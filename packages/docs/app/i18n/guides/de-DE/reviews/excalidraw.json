@@ -169,16 +169,16 @@
       "t": "Reicht die kostenlose Version für ein Teammeeting?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**Für eine schnelle Skizze mit Gästen ist Excalidraw einfacher.** Sie können per Link teilnehmen und ohne Konto zeichnen."
+      "h": "981a4fd6258e",
+      "t": "**Gäste können per Link teilnehmen und ohne Konto zeichnen.** Excalidraw gibt an, gemeinsam genutzte Sitzungen Ende-zu-Ende zu verschlüsseln."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "Wir haben nicht geprüft, ob Gäste später zurückkehren und dieselbe Zeichnung bearbeiten können. Miro bietet die Bearbeitung durch Besucher ab Starter an. Mit den kostenpflichtigen Workshop-Funktionen müssen Sie die Zeit nicht selbst im Blick behalten und Stimmen nicht von Hand zählen."
+      "h": "f626bba9dd3f",
+      "t": "Miro bietet Gastbearbeitung ab Starter. Mit den kostenpflichtigen Workshop-Tools können Sie einen Timer laufen lassen und Stimmen sammeln."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw gibt an, dass gemeinsame Sitzungen Ende-zu-Ende verschlüsselt sind. Wir haben selbst keine gemeinsame Sitzung ausprobiert."
+      "h": "a281768e64d7",
+      "t": "Wir haben noch keine Live-Sitzung ausprobiert und nicht geprüft, ob Gäste später zurückkehren können, um weiter zu bearbeiten."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

@@ -161,8 +161,8 @@
       "t": "Helio peut-il m’aider à écrire dans une gamme que je ne connais pas ?"
     },
     "rev:helio:story:scales.body": {
-      "h": "f7a6c41cedd5",
-      "t": "**Helio illumine les lignes de votre gamme.** Une note sur une ligne plus sombre se détache immédiatement.\n\nLes lignes surlignées suivent les changements de gamme au sein d’un morceau. Passer Morning Tune du do ionien au do phrygien illumine un autre ensemble de lignes, et Undo revient en arrière.\n\nHelio gère ces gammes par lui-même. Le mod Custom scale ajoute Studio Blues, la gamme modifiable affichée ici.\n\nChanger de gamme peut aussi déplacer des notes : le même passage peut donc sonner différemment."
+      "h": "b46c27359b80",
+      "t": "**Helio illumine les lignes de votre gamme.** Une note sur une ligne plus sombre ressort immédiatement.\n\nLes lignes surlignées suivent les changements de gamme dans un morceau. Passez de C Ionian à C Phrygian et les lignes surlignées changent avec vous.\n\nHelio gère ces gammes par lui-même. Le mod Custom scale ajoute Studio Blues, la gamme modifiable montrée ici.\n\nChanger de gamme peut aussi déplacer des notes, de sorte que le même passage peut sonner différemment."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",

@@ -405,12 +405,12 @@
       "t": "Avec seulement quelques fichiers ouverts, les onglets habituels conviennent très bien."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Si vous divisez la fenêtre, la liste est regroupée par côté, ce qui vous permet de repérer chaque fichier. Vous pouvez aussi y faire une recherche."
+      "h": "26871aab060a",
+      "t": "Si vous divisez la fenêtre, la liste est regroupée par côté, de sorte que vous pouvez repérer quel fichier se trouve où. Tapez .test pour réduire la liste aux fichiers comme cart.test.ts et tax.test.ts."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) avec le mod Vertical Tabs affichant six fichiers ouverts en deux groupes à côté du code"
+      "h": "90f65f2740f3",
+      "t": "Cinq fichiers TypeScript inventés sont ouverts dans VS Code (OSS). Taper .test dans la barre latérale Onglets réduit la liste à cart.test.ts et tax.test.ts. Une fois le filtre effacé, cliquer sur cart.test.ts ouvre ce fichier, puis l’explorateur de fichiers revient."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

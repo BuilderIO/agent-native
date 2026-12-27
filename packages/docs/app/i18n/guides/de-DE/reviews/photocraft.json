@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "In der Web-Edition von PhotoCraft behielt die Objektauswahl das Auge und den Schnabel der Eule bei, übersah aber beide Ohrbüschel und den Körper. Das Anwenden einer Ebenenmaske blendet alles außerhalb dieser Auswahl aus."
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "In der Webedition von PhotoCraft behielt Object Selection Auge und Schnabel der Eule bei, verpasste aber beide Ohrbüschel und den Körper. Eine Ebenenmaske verbirgt den Rest, dann stellt Undo das Foto wieder her."
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "Die Eule in PhotoCraft, nachdem ein Rahmen um sie gezogen wurde. Hintergrund ist noch hinter dem Kopf und zwischen den Ohren zu sehen."

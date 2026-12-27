@@ -385,8 +385,8 @@
       "t": "Agent-Native には、書き出し前にアイコンを整えるのに役立つ読み取り専用 Mod が2つあります。「Compare gaps」は図形の行または列にある不揃いな間隔を示し、「Flag fractional edges」は書き出し時の倍率で辺が整数ピクセルの間に位置する図形を枠で囲みます。"
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "タイポグラフィ、印刷用ファイル、自動化にはどの程度対応していますか？"
+      "h": "6441423ad246",
+      "t": "デザインを印刷用に準備できますか？"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",

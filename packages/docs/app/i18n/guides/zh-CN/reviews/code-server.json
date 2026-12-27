@@ -405,12 +405,12 @@
       "t": "只打开少量文件时，普通标签页就够用了。"
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "如果您将窗口分屏，列表会按区域分组，方便您分辨文件所在位置。您也可以搜索列表。"
+      "h": "26871aab060a",
+      "t": "如果您拆分窗口，列表会按侧分组，方便您分辨文件位置。输入 .test 可将列表缩小到 cart.test.ts 和 tax.test.ts 这类文件。"
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "安装 Vertical Tabs 模组的 VS Code (OSS)，在代码旁分两组列出六个已打开的文件"
+      "h": "90f65f2740f3",
+      "t": "VS Code (OSS) 中打开了五个虚构的 TypeScript 文件。在 Tabs 侧边栏输入 .test 后，列表缩小为 cart.test.ts 和 tax.test.ts。清除筛选后，点击 cart.test.ts 打开该文件，然后文件资源管理器会重新出现。"
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

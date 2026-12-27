@@ -193,8 +193,8 @@
       "t": "Agent-Native의 선택 기능인 Compress multiple images 모드는 원본을 건드리지 않고 JPEG 묶음을 하나의 ZIP 파일로 저장하거나 개별 파일로 저장합니다. 투명한 로고는 한 번에 하나씩 내보내세요. WebP와 PNG 파일을 무료로 로컬에서 일괄 처리하려면 MAZANOKE를 사용해 보세요."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "Squoosh에서 Compress multiple images 모드로 산 사진 두 장을 각각 새 크기와 함께 보여주고 JPEG를 모두 저장하는 버튼이 있는 화면"
+      "h": "784f2a2678d5",
+      "t": "Squoosh 랜딩 페이지에 사진 세 장을 넣으면, 일괄 처리 시트가 2.06 MB에서 558 kB로 압축한 뒤 결과를 보여 주고, 다시 랜딩 페이지로 돌아갑니다."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": " 모드로 표시했습니다. "
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "매우 큰 사진에서는 OxiPNG가 멈출 수 있습니다. 테스트에서는 Browser PNG로 전환하자 약 2초 만에 완료되었습니다. 다만 모든 색상을 유지하기 때문에 파일이 훨씬 커집니다."
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "형식을 비교하거나 파일 크기를 정확히 맞출 수 있나요?"
+      "h": "49939036c9bf",
+      "t": "업로드 제한 이하로 사진을 줄일 수 있을까요?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**같은 사진을 양쪽에 불러와 MozJPEG, WebP, AVIF 또는 베타 JPEG XL을 비교하세요.** 다운로드하기 전에 절약되는 바이트 수와 세부 표현을 나란히 볼 수 있습니다."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "매우 큰 사진은 Squoosh의 로딩이 끝날 때까지 기다린 뒤 WebP로 전환하세요. 그렇지 않으면 경고 없이 파일이 만들어지지 않을 수 있습니다. JPEG XL을 사용한다면 JPEG 사본을 보관하고, 휴대전화에서 AVIF 사용 중 메모리 오류가 나면 원본도 보관하세요."
+      "h": "c0ce31c5c16d",
+      "t": "**선택형 Limit size mod는 설정한 제한 이하로 파일 크기를 맞추도록 품질을 조정합니다.** 200 KB 제한을 적용하면 사막 사진은 193 KB로 나옵니다. 이 mod는 MozJPEG, 손실형 WebP, AVIF와 함께 작동합니다."
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "Squoosh는 파일을 열 때마다 설정을 초기화하므로 Agent-Native에서는 같은 방식으로 내보낼 수 있는 선택 기능 모드를 제공합니다. Limit size는 MozJPEG, 손실 WebP 또는 AVIF 파일을 KB 제한에 맞춥니다. Compression recipes는 Web hero 또는 Social JPG 같은 프리셋으로 시작합니다. Crop freely를 사용하면 인코더를 비교하기 전에 사진을 자를 수 있습니다."
+      "h": "b5bf8a40700d",
+      "t": "mod 없이 같은 사진을 양쪽에 놓고 품질을 직접 조정해 보세요. 파일 크기를 비교하고 확대해 어떤 형식이 디테일을 더 잘 유지하는지 확인해 보세요. Squoosh는 베타 버전으로 JPEG XL도 제공합니다."
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP 무손실, 원본 크기"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh에서 200 KB 제한을 적용한 사막의 오래된 버스 사진이 화질 10과 193 kB로 줄어든 뒤, 이전 설정으로 돌아갑니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size mod를 적용한 모습"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "큰 사진에서 로딩이 끝나기 전에 WebP로 전환하면 파일도 경고도 없이 아무것도 남지 않을 수 있습니다. 일부 휴대폰에서는 AVIF 인코딩 중 메모리가 부족해집니다."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

@@ -169,16 +169,16 @@
       "t": "圖片和圖表匯入後會留下來嗎？"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "StackEdit 一次只能匯入一個 Markdown 檔案。**存放在檔案旁的圖片會被留下。**"
+      "h": "4672a1306015",
+      "t": "**存放在 Markdown 檔案旁的圖片不會跟著進來。**StackEdit 一次只能匯入一個檔案。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit 能顯示數學公式嗎？"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**StackEdit 會在您輸入時即時預覽 LaTeX。**它的數學擴充功能會在產生結果的指令旁顯示公式。"
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit 會在您輸入時預覽 LaTeX**，無論是在句子中間，還是在自己獨立的一行。"
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "如果檔案連結到您電腦上的圖片，預覽仍可能有缺漏。"
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "當我們匯入含有四張 Mermaid 圖表的檔案時，四張都以程式碼形式出現。如果您把圖片放在寫作內容旁邊，Typora 會更合適。"
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "一個公式可能被錯誤訊息取代。一位使用者還回報，在一個方程式中定義的快捷方式，在下一個方程式中無法運作。"
+      "h": "bdd4fba06f0a",
+      "t": "在匯入的檔案中，四張 Mermaid 圖表全都停留在程式碼狀態。如果您習慣把圖片放在寫作內容旁邊，Typora 會更合用。"
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "StackEdit 顯示我們虛構的幼苗照護筆記，預覽中將簡單的 Mermaid 圖表渲染成分支圖，旁邊是對應的 Markdown 原始碼"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "當我們在託管編輯器中輸入小型 Mermaid 圖表時，程式碼旁邊出現了一張分枝圖。"
+      "h": "074a5d90f085",
+      "t": "我們在 StackEdit 中輸入的 Mermaid 圖表出現在程式碼旁邊。"
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "StackEdit 顯示我們虛構的花園測量資料，預覽中將行內公式和獨立行 LaTeX 公式渲染在對應的 Markdown 原始碼旁"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "我們的花園測量數據同時出現在句子中，也以獨立行呈現為方程式。"
+      "h": "580754cc258e",
+      "t": "一個公式可能被錯誤訊息取代。一位使用者還回報，在一個方程式中定義的快捷方式，在下一個方程式中無法運作。"
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

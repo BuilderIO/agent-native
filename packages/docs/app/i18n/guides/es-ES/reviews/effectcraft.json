@@ -181,8 +181,8 @@
       "t": "13 de 16 coincidieron al abrirse"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Se abrieron los 16. Tres diferían en los ajustes de composición anidada, la resolución de vista previa o el tamaño y la duración de la composición. Estos archivos pequeños no contenían metraje externo."
+      "h": "f491cc06b8bf",
+      "t": "Los 16 proyectos se abrieron, pero ninguno usaba metraje externo. Tres tenían ajustes distintos para composiciones anidadas, resolución de vista previa o el tamaño y la duración de la composición."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",

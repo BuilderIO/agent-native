@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "在 PhotoCraft 網頁版中，「物件選取」保留了貓頭鷹的眼睛和鳥喙，卻漏掉了兩簇耳羽和身體。套用圖層蒙版後，選取範圍以外的所有內容都會被隱藏。"
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "在 PhotoCraft 網頁版中，Object Selection 保留了貓頭鷹的眼睛與鳥喙，但漏掉兩側耳羽與身體。圖層遮罩會隱藏其餘部分，然後 Undo 可還原照片。"
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "在 PhotoCraft 中，貓頭鷹周圍畫好選取框後的樣子；頭部後方和兩耳之間仍留有背景"
