@@ -753,10 +753,8 @@
   },
   "SVG-Edit": {
     "source": "https://github.com/SVG-Edit/svgedit/releases",
-    "secondSource": "https://api.github.com/repos/SVG-Edit/svgedit/deployments?environment=github-pages&per_page=100",
     "counted": 12,
-    "released": 2,
-    "unknown": 4
+    "released": 0
   },
   "Syncthing": {
     "source": "https://github.com/syncthing/syncthing/releases",
