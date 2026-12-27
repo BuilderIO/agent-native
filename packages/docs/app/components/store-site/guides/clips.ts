@@ -670,20 +670,20 @@ export const helioScale: StudyClip = {
 };
 
 export const shotcutTracking: StudyClip = {
-  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
+  src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=79a0aff2a0",
   poster:
-    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=5676b53345",
+    "/store-preview/guides/shotcut/shotcut-tracking-clip.webp?v=3bd6a457d2",
   width: 1280,
-  height: 800,
+  height: 768,
   alt: "Shotcut tracks a moving red shape against an illustrated mountain landscape.",
 };
 
 export const shotcutVertical: StudyClip = {
-  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=c61f340ae4",
+  src: "/store-preview/guides/shotcut/shotcut-vertical-clip.mp4?v=3d1ab5446e",
   poster:
-    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=dff60f8d02",
+    "/store-preview/guides/shotcut/shotcut-vertical-clip.webp?v=6a98a1c5f1",
   width: 1280,
-  height: 800,
+  height: 768,
   alt: "Shotcut plays a vertical video of the northern lights with a title over the sky.",
 };
 

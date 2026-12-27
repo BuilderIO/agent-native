@@ -3266,7 +3266,13 @@ guides/photocraft/photocraft-owl-bg-remove.webp
   Recorded in PhotoCraft (MIT or Apache-2.0) web edition. Stepped capture sped up with an added pointer. Photo: Bubo bubo portrait by Andy Parton (indygnome), CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg). The poster is frame 0.
 
 guides/shotcut/export-shotcut.webp
-  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed export of an invented title card in the Jobs panel.
+  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed export of an invented title card in the Jobs panel. The temporary output path in the Jobs row is covered.
+
+guides/shotcut/shotcut-tracking-clip.mp4
+guides/shotcut/shotcut-tracking-clip.webp
+guides/shotcut/shotcut-vertical-clip.mp4
+guides/shotcut/shotcut-vertical-clip.webp
+  Shotcut (GPL-3.0) screen recordings of our invented test projects (motion tracking on an illustrated landscape; a vertical northern-lights title). The window title bar naming the temporary project folder is cropped out; the poster is frame 0.
 
 guides/designcraft/pdf-before-page.webp
 guides/designcraft/designcraft-import-loss.webp
