@@ -201,12 +201,12 @@
       "t": "**Figma 플러그인은 실행되지 않습니다.** 일주일 작업에서 플러그인 두세 개에 의존한다면, 옮기기 전에 플러그인 없이 어떻게 작업할지 확인해 보세요."
     },
     "alt:figma:app:figcraft.rev.q[0].text": {
-      "h": "66e65187e192",
-      "t": "지금까지 이 도구를 사용하면서 대부분의 시간을 평소 쓰던 도구를 찾는 데 썼습니다. Figma에서 쓰던 위치에 도구가 있었습니다."
+      "h": "1b2cfd173f24",
+      "t": "Figcraft를 두어 달째 쓰고 있는데 이제는 Figma를 거의 대체했어요."
     },
     "alt:figma:app:figcraft.rev.q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:figma:app:figcraft.rev.q[1].text": {
       "h": "e7a1273d7cf8",
@@ -385,8 +385,8 @@
       "t": "**개발자는 페이지의 HTML에서 작업을 시작할 수 있습니다.** HTML을 다운로드하거나 코딩 에이전트에 넣을 프롬프트를 복사할 수 있습니다."
     },
     "alt:figma:app:design.rev.bad[0]": {
-      "h": "03c2fb9b7d61",
-      "t": "**Figma 파일로 저장할 수 없습니다.** Figma에서 편집 가능한 레이어로 여는 그림 형식으로 내보낼 수는 있지만, Figma에서 팀과 파일을 주고받으며 작업할 수는 없습니다."
+      "h": "6295c8821b40",
+      "t": "**.fig 파일을 저장할 수 없습니다.** 개별 도형을 편집 가능한 레이어로 Figma에 가져오려면 Download for Figma (SVG)를 사용하세요."
     },
     "alt:figma:app:design.rev.bad[1]": {
       "h": "341567956e20",
@@ -469,8 +469,8 @@
       "t": "재생 가능하지만 단순화됩니다"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "2ebd74dd14f3",
-      "t": "Figma로 내보낼 때 **패턴 채우기, 댓글, 개발자 메모가 포함되지 않습니다**. 내보낸 웹 페이지에는 스크롤과 오버레이가 포함되지 않습니다."
+      "h": "c00b54b3b562",
+      "t": ".fig 파일에서도 **댓글, 치수, 개발자 메모가 빠집니다.** 웹 프로토타입은 스크롤과 오버레이를 건너뜁니다."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -481,20 +481,20 @@
       "t": "아직 화면을 연결할 수 없습니다"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "0f6207364d99",
-      "t": "Save As를 사용하면 변환 없이 별도의 Figma 파일이 만들어집니다. 복잡한 디자인에서는 **색상, 텍스트, 구성 요소의 일부가 바뀔 수 있습니다**."
+      "h": "a12ebe1f8771",
+      "t": "사본을 Figma의 원본과 비교해 보세요. 전달하기 전에 **색상, 텍스트, 컴포넌트 일부**를 확인하세요."
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
       "t": "Figma 파일로 저장할 수 없음"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "3f083d0a0463",
-      "t": "문서화됨, 테스트하지 않음"
+      "h": "7fe07e5c9efd",
+      "t": "화면 연결, 미테스트"
     },
     "alt:figma:compat.table.row[2].c[2]": {
-      "h": "d44d1bfddbcc",
-      "t": "Figma에서 편집 가능한 레이어로 열 수 있는 이미지를 내보내지만, 주고받을 수 있는 Figma 파일은 내보내지 않습니다. 가져올 때 효과는 비슷하게 구현됩니다."
+      "h": "ad99e2d3039d",
+      "t": "SVG를 Figma로 가져오면 자간 정보가 사라져 **텍스트 너비가 달라질 수 있습니다.** Figma에서 가져올 때는 Agent-Native Design이 일부 효과를 근사치로 처리합니다."
     },
     "alt:figma:cred[0].text": {
       "h": "261c3ed0efc9",
@@ -613,8 +613,8 @@
       "t": "누구나 Figma에서 무료로 크기를 확인하고 코드를 복사할 수 있으며, Dev Mode 전체 기능을 사용하려면 Dev 또는 Full 좌석이 필요합니다. FigCraft에는 치수, 메모, 코드가 있지만 Dev Mode의 모든 도구가 있는 것은 아닙니다. OpenPencil에서는 HTML, React, Vue를 코드 옵션으로 사용할 수 있습니다. 전체 Inspect 보기는 제공하지 않습니다.\n\nOpenPencil의 로컬 MCP 서버를 사용하려면 데스크톱 앱이나 개발 환경이 필요합니다. 웹 앱의 Get으로 설치한 버전에서는 실행되지 않습니다.\n\nAgent-Native Design에서는 선택한 항목의 크기, 스타일, HTML을 확인할 수 있습니다."
     },
     "cmp:figma:row:save-figma.note": {
-      "h": "1a60b1fa19c4",
-      "t": "FigCraft에서 Figma로 내보낼 때 댓글, 개발자 메모, 치수, 패턴 채우기가 포함되지 않습니다. OpenPencil에서는 복잡한 디자인이 바뀔 수 있으므로 Figma에서 사본을 확인하세요. Agent-Native Design은 Figma에서 편집할 수 있는 그림을 내보내며 Figma 파일을 내보내지는 않습니다."
+      "h": "6b0e53f37a73",
+      "t": "FigCraft의 Figma 내보내기에서는 댓글, 개발자 메모, 치수, 패턴 채우기가 빠집니다. 복잡한 디자인은 OpenPencil에서 바뀔 수 있으므로 Figma에서 사본을 확인하세요. Agent-Native Design은 SVG를 통해 편집 가능한 도형을 Figma로 내보낼 수 있지만 .fig 파일은 저장할 수 없습니다."
     },
     "cmp:figma:row:plugins.note": {
       "h": "d6b4a4b35d30",
@@ -625,8 +625,8 @@
       "t": "Figma의 AI에는 크레딧 한도가 있고 Agent-Native Design에 포함된 AI도 마찬가지입니다. FigCraft 데스크톱 앱에는 Agent 탭이 있지만 브라우저 버전과 Agent-Native 버전에는 없습니다. OpenPencil에는 AI 채팅이 있으며 클라우드 요금제에 AI 크레딧이 포함됩니다. 이 어시스턴트들은 사용해 보지 않았습니다. Agent-Native Design의 에이전트는 같은 창에서 작동합니다."
     },
     "cmp:figma:row:own-ai.note": {
-      "h": "b925dce96aea",
-      "t": "Figma가 자신의 AI 계정과 연동되는지 확인하지 못했습니다. FigCraft 데스크톱 앱은 이미 비용을 내고 있는 AI 계정에 연결됩니다. 웹 버전의 Agent 설정에는 연결된 어시스턴트가 없으며 계정 연결은 테스트하지 않았습니다. OpenPencil도 자신의 AI 계정과 함께 사용할 수 있습니다. Agent-Native Design 출시 노트에 따르면 자신의 AI 키를 사용할 수 있고 Claude, ChatGPT 또는 Codex에서도 이용할 수 있습니다."
+      "h": "4d1fb1f71a38",
+      "t": "Figma는 AI 모델과 크레딧 한도를 안내하지만, 우리가 확인한 페이지에는 본인 AI 계정을 연결할 수 있는지 나와 있지 않습니다. FigCraft의 데스크톱 앱은 이미 유료로 사용 중인 AI 계정에 연결됩니다. 웹 버전에는 Agent 설정 뒤에 어시스턴트가 없으며, 계정 연결은 테스트하지 않았습니다. OpenPencil도 본인 AI 계정과 연동됩니다. Agent-Native Design의 릴리스 노트에 따르면 본인 AI 키를 사용할 수 있으며, Claude, ChatGPT 또는 Codex에서도 연결할 수 있습니다."
     },
     "cmp:figma:row:own-files.note": {
       "h": "ba275700e4b4",
@@ -657,20 +657,20 @@
       "t": "Hacker News, 2026"
     },
     "cmp:figma:fb[1].love": {
-      "h": "9b8928f4f045",
-      "t": "**익숙한 배치.** 한 리뷰어는 Figma에서 도구가 있는 위치마다 도구를 찾았습니다."
+      "h": "a5ab4a004323",
+      "t": "**Figma 의존도가 줄어듭니다.** 한 사용자는 두어 달 만에 FigCraft가 대부분의 디자인 작업을 대체했다고 말했습니다."
     },
     "cmp:figma:fb[1].miss": {
       "h": "baaf99e12ccd",
       "t": "**Figma에 붙여넣을 때 편집 가능한 레이어.** 한 사용자는 FigCraft에서 디자인을 Figma로 붙여넣으면 텍스트와 컴포넌트가 평면 도형으로 바뀐다고 말합니다."
     },
     "cmp:figma:fb[1].q[0].text": {
-      "h": "66e65187e192",
-      "t": "지금까지 이 도구를 쓰면서 대부분의 시간을 평소 쓰던 도구를 찾는 데 썼는데, Figma에서 보던 위치에 있었습니다."
+      "h": "1b2cfd173f24",
+      "t": "Figcraft를 두어 달째 쓰고 있는데 이제는 Figma를 거의 대체했어요."
     },
     "cmp:figma:fb[1].q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "cmp:figma:fb[1].q[1].text": {
       "h": "e7a1273d7cf8",
@@ -789,12 +789,12 @@
       "t": "OpenPencil의 로컬 MCP 서버"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "로컬에서 실행했을 때 Agent-Native Design은 저희의 대형 디자인을 열고 복제했습니다. 하지만 PNG를 내보내려면 저희 설정에 포함되지 않은 브라우저 구성요소가 추가로 필요합니다. FigCraft 및 OpenPencil과 비교하려면 세 작업을 모두 측정해야 하므로 시간을 재지 않았습니다."
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design은 테스트 이미지를 내보냈지만, 70개의 객체를 복제했을 때 일부 사본이 저장되지 않았습니다(첫 번째 시도에서 70개 중 58개, 두 번째 시도에서 57개). 그 결과 비교할 수 있는 작업이 두 개만 남아 속도 등급에 필요한 세 개를 채우지 못했습니다."
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
       "h": "6c055688d199",

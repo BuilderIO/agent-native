@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · Kdenlive 26.12 · Testado em um Mac, também para Windows e Linux"
     },
     "rev:kdenlive:choice": {
-      "h": "1cdf22cd0534",
-      "t": "Uma alternativa gratuita e de código aberto ao Premiere Pro para vídeos que você finaliza por conta própria"
+      "h": "f147698445b5",
+      "t": "Uma alternativa gratuita e de código aberto ao Adobe Premiere Pro"
     },
     "rev:kdenlive:reason": {
       "h": "50f52871a1e2",
@@ -25,8 +25,8 @@
       "t": "**Assim como o Premiere Pro, o Kdenlive tem espaços de trabalho separados para diferentes tarefas.** Você pode passar de organizar os vídeos para editar, mixar o som e ajustar as cores no mesmo projeto."
     },
     "rev:kdenlive:result": {
-      "h": "fedf1f5d75f7",
-      "t": "**As ferramentas que você usa o dia todo estão aqui:** aparar com ripple e slip, transições suaves, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara alternar entre câmeras, clique em uma imagem ou pressione um número enquanto o vídeo é reproduzido. Não testamos essa função."
+      "h": "ce44f8993e47",
+      "t": "**As ferramentas que você usa o dia todo estão aqui:** cortes ripple e slip, crossfades, movimento animado e sequências que você pode colocar dentro de outras sequências.\n\nPara cortar entre câmeras, você clica em uma imagem ou pressiona um número enquanto o vídeo reproduz. Não testamos isso pessoalmente.\n\nNavegar por uma edição longa exige paciência. Em um projeto de dez minutos no nosso Mac, cada salto levou mais de meio segundo."
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "3a3c7818f203",
-      "t": "**No papel, o Kdenlive se compara ao Premiere Pro na maioria dos recursos do dia a dia**, incluindo multicâmera, proxies e estabilização de imagens tremidas. Também há legendas geradas a partir da fala e remoção de pessoas, mas é preciso configurar esses recursos primeiro.\n\n**As lacunas aparecem quando outras pessoas participam do trabalho.** O Kdenlive não abriu nossos projetos do Premiere Pro.\n\nO mixer permite ajustar o volume de cada faixa, mas não encontramos uma forma de gravar os movimentos dos faders. O Kdenlive pode ajustar a mixagem ao padrão de volume para transmissão, embora não tenhamos encontrado um medidor de volume para conferi-la."
+      "h": "d78e9835bfbc",
+      "t": "**No papel, o Kdenlive se equipara ao Premiere Pro na maior parte da lista do dia a dia**, incluindo multicam, proxies e estabilização de imagem tremida. Legendas geradas a partir de fala e recorte de pessoas também estão lá, mas você precisa configurá-los primeiro.\n\n**O som é onde você notará lacunas.** O mixer permite definir o volume de cada faixa, mas não encontramos uma maneira de gravar movimentos dos faders. O Kdenlive pode ajustar uma mixagem para o padrão de volume de transmissão, embora não tenhamos encontrado um medidor de volume para conferir."
     },
     "rev:kdenlive:takeaway": {
       "h": "e20eb6289399",
@@ -85,32 +85,32 @@
       "t": "Um filme de viagem aberto no Kdenlive, com os clipes no canto superior esquerdo, um fiorde nevado na prévia e títulos, imagens e música na linha do tempo"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "f0029c11d44a",
-      "t": "Linha do tempo do Kdenlive com legendas sincronizadas em um clipe fictício de balsa."
+      "h": "e4c5037343b6",
+      "t": "Um filme de viagem aberto no Kdenlive, com seus clipes no canto superior esquerdo, um fiorde nevado na pré-visualização e títulos, imagens e música na linha do tempo"
     },
     "rev:kdenlive:slides[0].clip.alt": {
       "h": "f0029c11d44a",
       "t": "Linha do tempo do Kdenlive com legendas sincronizadas em um clipe fictício de balsa."
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive em um Mac, com um clipe do pôr do sol e outro de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
+      "h": "f0029c11d44a",
+      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
     },
     "rev:kdenlive:slides[1].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Kdenlive em um Mac, com um clipe do pôr do sol e outro de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
+      "h": "f0029c11d44a",
+      "t": "Linha do tempo do Kdenlive com legendas cronometradas em um clipe fictício de balsa."
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "Kdenlive com as ferramentas de cor ao lado de uma cachoeira congelada"
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive em um Mac com um clipe de pôr do sol e um clipe de farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na pré-visualização, para e depois volta para onde começou."
     },
     "rev:kdenlive:slides[2].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "0cb422e6bed7",
-      "t": "Kdenlive com legendas em uma cena de Tears of Steel"
+      "h": "b1a9adefe3ee",
+      "t": "Kdenlive com seu mixer de áudio aberto"
     },
     "rev:kdenlive:slides[3].credit.text": {
       "h": "1e549c5316aa",
@@ -333,16 +333,16 @@
       "t": "Você pode confiar um projeto importante ao Kdenlive?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "f04cb0762c4e",
-      "t": "**Mantenha um backup que você consiga abrir.** Uma pessoa edita documentários no Kdenlive há sete anos."
+      "h": "82d71dc9bffa",
+      "t": "**Depende de para quem você perguntar, então mantenha um backup que você consiga abrir.** Um editor faz documentários no Kdenlive há sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "cfda86f2b66b",
-      "t": "Outra pessoa contou que perdeu trabalho com menos frequência do que no Premiere Pro. Uma terceira relatou falhas em versões anteriores."
+      "h": "03042d27fcb6",
+      "t": "**Você pode voltar para um salvamento anterior.** O Kdenlive faz um backup toda vez que você salva e mantém os mais antigos da última hora, dia e semana. Escolha Open Backup File no menu File para abrir um."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**Você pode voltar a uma versão salva anteriormente.** O Kdenlive cria um backup a cada salvamento e mantém versões antigas da última hora, do último dia e da última semana. Escolha Open Backup File no menu File para abrir uma delas."
+      "h": "f7bcead39194",
+      "t": "**Não confie apenas no salvamento automático.** Não testamos a recuperação após travamento. Salve com frequência e copie o projeto para outro disco quando encerrar o dia."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
       "h": "14d1b67bee89",
@@ -417,20 +417,20 @@
       "t": "O Kdenlive consegue recortar uma pessoa sem tela verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2998d214c793",
-      "t": "**Sim, com uma ferramenta chamada Object Mask.** Clique na pessoa ou desenhe uma caixa ao redor dela, e o Kdenlive cria uma máscara para essa parte do clipe."
+      "h": "b20af7ed0cba",
+      "t": "**Sim, com uma ferramenta chamada Object Mask.** Você clica na pessoa ou desenha uma caixa ao redor dela, e o Kdenlive cria uma máscara para essa parte do clipe. Não testamos isso, então faça um teste na sua própria gravação antes de planejar uma filmagem em torno disso."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "8800b3eb6574",
-      "t": "Ainda não testamos, então faça um teste com seus próprios vídeos antes de planejar uma gravação com base nesse recurso."
+      "h": "370694f2b441",
+      "t": "Você pode adicionar uma parte que faltou ou deixar uma de fora antes de criar a máscara. Se você tiver uma tela verde, há ferramentas separadas para isso."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "370694f2b441",
-      "t": "Você pode adicionar uma parte que faltou ou excluir uma parte antes de criar a máscara. Se tiver uma tela verde, há ferramentas separadas para isso."
+      "h": "2e7d3f617878",
+      "t": "**O problema é a configuração.** Assim como as legendas, exige Python e um download extra primeiro, e não há instruções de Python para o Mac."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**O problema é a configuração.** Assim como as legendas, esse recurso precisa do Python e de um download adicional, e não há instruções para configurar o Python no Mac."
+      "h": "db464b947f86",
+      "t": "O Premiere Pro conseguiu contornar uma pessoa em um quadro, mas não testamos o rastreamento dela ao longo de uma tomada."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
       "h": "db464b947f86",
@@ -629,12 +629,12 @@
       "t": "Nenhum registro público"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Cronometramos apenas duas etapas simples no Premiere Pro, e uma avaliação precisa de três tarefas em comum."
+      "h": "83a8b7a185cb",
+      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Sem nota"
     },
     "gr:reviews/kdenlive:Kdenlive:Performance.s": {
       "h": "1bcd84994b19",
@@ -643,6 +643,46 @@
     "gr:reviews/kdenlive:Kdenlive:Performance.st": {
       "h": "f83d298e6751",
       "t": "Não avaliado"
+    },
+    "rev:kdenlive:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[2].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Kdenlive em um Mac com um clipe de pôr do sol e um clipe de farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na pré-visualização, para e depois volta para onde começou."
+    },
+    "rev:kdenlive:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "c94c2a300795",
+      "t": "O Kdenlive no Linux é razoável na maior parte, mas até mesmo adicionar os efeitos mais básicos causa travamentos ao percorrer a linha do tempo e durante a reprodução normal na janela de pré-visualização."
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "Uso o Kdenlive há 7 anos e não poderia estar mais feliz, trabalhei em vários documentários por ano com ele e ele só vem melhorando."
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Loja de apps do Linux, janeiro de 2026"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "É muito mais capaz do que editores básicos como o iMovie, mas não tem a curva de aprendizado esmagadora"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

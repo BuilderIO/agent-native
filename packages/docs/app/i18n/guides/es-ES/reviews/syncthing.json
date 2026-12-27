@@ -13,8 +13,8 @@
       "t": "Syncthing mantiene sincronizadas las carpetas entre tus propios ordenadores, directamente. No cuesta nada, hasta que **necesitas un archivo cuando todos los ordenadores están apagados**."
     },
     "rev:syncthing:choice": {
-      "h": "c7d7567103a1",
-      "t": "Una forma gratuita y de código abierto de mantener sincronizados tus dispositivos"
+      "h": "b4d00f71b4cd",
+      "t": "Una alternativa gratuita a Dropbox para mantener tus propios dispositivos sincronizados"
     },
     "rev:syncthing:reason": {
       "h": "e5d1895110cd",

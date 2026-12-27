@@ -201,12 +201,12 @@
       "t": "**Ihre Figma-Plugins werden nicht laufen.** Wenn Ihre Woche von zwei oder drei von ihnen abhängt, prüfen Sie, was Sie ohne sie tun würden, bevor Sie wechseln."
     },
     "alt:figma:app:figcraft.rev.q[0].text": {
-      "h": "66e65187e192",
-      "t": "Die meiste meiner bisher in diesem Werkzeug verbrachten Zeit ging darauf, nach meinen regelmäßigen Werkzeugen zu greifen und sie dort zu finden, wo Figma sie hält."
+      "h": "1b2cfd173f24",
+      "t": "Ich nutze Figcraft jetzt seit ein paar Monaten und es hat Figma weitgehend ersetzt."
     },
     "alt:figma:app:figcraft.rev.q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:figma:app:figcraft.rev.q[1].text": {
       "h": "e7a1273d7cf8",
@@ -385,8 +385,8 @@
       "t": "**Entwickler können mit dem HTML der Seite beginnen.** Sie können es herunterladen oder einen Prompt für ihren Coding-Agenten kopieren."
     },
     "alt:figma:app:design.rev.bad[0]": {
-      "h": "03c2fb9b7d61",
-      "t": "**Es kann keine Figma-Datei speichern.** Sie können ein Bildformat exportieren, das Figma als bearbeitbare Ebenen öffnet, aber es gibt kein Hin-und-Her mit einem Team auf Figma."
+      "h": "6295c8821b40",
+      "t": "**Es kann keine .fig-Datei speichern.** Nutze Download for Figma (SVG), um einzelne Formen als bearbeitbare Ebenen in Figma zu importieren."
     },
     "alt:figma:app:design.rev.bad[1]": {
       "h": "341567956e20",
@@ -469,8 +469,8 @@
       "t": "Abspielbar, einfacher"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "2ebd74dd14f3",
-      "t": "Beim Figma-Export **fehlen Musterfüllungen, Kommentare und Entwicklernotizen**. Beim exportierten Webauftritt fehlen Scrollen und Overlays."
+      "h": "c00b54b3b562",
+      "t": "Die .fig-Datei **verliert außerdem Kommentare, Maße und Entwicklerhinweise**. Der Web-Prototyp überspringt Scrollen und Overlays."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -481,20 +481,20 @@
       "t": "Bildschirme können noch nicht verknüpft werden"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "0f6207364d99",
-      "t": "Mit „Save As“ wird eine separate Figma-Datei ohne Konvertierung erstellt. **Farben, Text und Teile von Komponenten können sich** in komplexen Designs ändern."
+      "h": "a12ebe1f8771",
+      "t": "Vergleiche die Kopie mit dem Original in Figma. Prüfe **Farben, Text und Teile von Komponenten**, bevor du sie zurückgibst."
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
       "t": "Kein Speichern als Figma-Datei"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "3f083d0a0463",
-      "t": "Dokumentiert, ungetestet"
+      "h": "7fe07e5c9efd",
+      "t": "Screen-Links, ungetestet"
     },
     "alt:figma:compat.table.row[2].c[2]": {
-      "h": "d44d1bfddbcc",
-      "t": "Es exportiert Bilder, die Figma als bearbeitbare Ebenen öffnen kann, keine Figma-Datei, die Sie hin- und hersenden können. Effekte werden beim Import angenähert."
+      "h": "ad99e2d3039d",
+      "t": "Wenn du das SVG in Figma importierst, **kann sich die Textbreite ändern**, da der Zeichenabstand verloren geht. Beim Import aus Figma nähert Agent-Native Design einige Effekte nur an."
     },
     "alt:figma:cred[0].text": {
       "h": "261c3ed0efc9",
@@ -613,8 +613,8 @@
       "t": "In Figma kann jeder kostenlos Größen prüfen und Code kopieren. Für den vollen Dev Mode ist ein Dev- oder Full-Sitzplatz erforderlich. FigCraft bietet Maße, Notizen und Code, aber nicht alle Werkzeuge des Dev Mode. OpenPencil bietet HTML, React und Vue als Codeoptionen. Eine vollständige Prüfansicht fehlt.\n\nDer lokale MCP-Server von OpenPencil erfordert die Desktop-App oder eine Entwicklungsumgebung. Er läuft nicht in der Web-App, die „Get“ installiert.\n\nAgent-Native Design zeigt Größen, Stile und HTML für die jeweils ausgewählte Komponente."
     },
     "cmp:figma:row:save-figma.note": {
-      "h": "1a60b1fa19c4",
-      "t": "Beim Figma-Export von FigCraft fehlen Kommentare, Entwicklernotizen, Maße und Musterfüllungen. Komplexe Designs können sich in OpenPencil ändern, prüfen Sie daher die Kopie in Figma. Agent-Native Design exportiert Bilder, die Figma bearbeiten kann, aber keine Figma-Dateien."
+      "h": "6b0e53f37a73",
+      "t": "Der Figma-Export von FigCraft lässt Kommentare, Entwicklerhinweise, Maße und Musterfüllungen weg. Komplexe Designs können sich in OpenPencil verändern, prüfe die Kopie also in Figma. Agent-Native Design kann bearbeitbare Formen per SVG nach Figma exportieren, aber keine .fig-Datei speichern."
     },
     "cmp:figma:row:plugins.note": {
       "h": "d6b4a4b35d30",
@@ -625,8 +625,8 @@
       "t": "Auch die KI von Figma hat ein Credit-Limit, ebenso die in Agent-Native Design enthaltene KI. Die Desktop-App von FigCraft hat einen „Agent“-Tab, die Browser-Version und die Agent-Native-Version jedoch nicht. OpenPencil bietet einen KI-Chat, und seine Cloud-Tarife enthalten KI-Credits. Wir haben diese Assistenten nicht ausprobiert. Der Agent von Agent-Native Design arbeitet im selben Fenster."
     },
     "cmp:figma:row:own-ai.note": {
-      "h": "b925dce96aea",
-      "t": "Wir konnten nicht bestätigen, ob Figma mit Ihrem eigenen KI-Konto arbeitet. FigCrafts Desktop-App verbindet sich mit einem KI-Konto, das Sie bereits zahlen. Die Web-Ausgabe hat keinen Assistenten hinter ihren Agent-Einstellungen, und das Verbinden eines Kontos ist ungetestet. OpenPencil arbeitet auch mit Ihrem eigenen KI-Konto. Agent-Native Designs Veröffentlichungshinweise sagen, Sie könnten Ihren eigenen KI-Schlüssel nutzen, und Sie könnten ihn auch aus Claude, ChatGPT oder Codex erreichen."
+      "h": "4d1fb1f71a38",
+      "t": "Figma nennt KI-Modelle und Credit-Limits, aber auf den von uns geprüften Seiten steht nicht, ob du dein eigenes KI-Konto verbinden kannst. Die Desktop-App von FigCraft verbindet sich mit einem KI-Konto, für das du bereits bezahlst. Die Web-Edition hat keinen Assistenten hinter ihren Agent-Einstellungen, und das Verbinden eines Kontos ist ungetestet. OpenPencil funktioniert ebenfalls mit deinem eigenen KI-Konto. In den Versionshinweisen von Agent-Native Design steht, dass du deinen eigenen KI-Schlüssel nutzen kannst, und du kannst es auch über Claude, ChatGPT oder Codex erreichen."
     },
     "cmp:figma:row:own-files.note": {
       "h": "ba275700e4b4",
@@ -657,20 +657,20 @@
       "t": "Hacker News, 2026"
     },
     "cmp:figma:fb[1].love": {
-      "h": "9b8928f4f045",
-      "t": "**Ein Layout, das sie bereits kennen.** Ein Rezensent fand Werkzeuge immer wieder dort, wo Figma sie hält."
+      "h": "a5ab4a004323",
+      "t": "**Weniger Bedarf an Figma.** Ein Nutzer sagte, FigCraft habe nach ein paar Monaten den Großteil seiner Designarbeit übernommen."
     },
     "cmp:figma:fb[1].miss": {
       "h": "baaf99e12ccd",
       "t": "**Bearbeitbare Ebenen beim Einfügen in Figma.** Ein Nutzer berichtet, dass beim Einfügen eines Designs aus FigCraft in Figma Text und Komponenten in flache Formen umgewandelt werden."
     },
     "cmp:figma:fb[1].q[0].text": {
-      "h": "66e65187e192",
-      "t": "Die meiste meiner bisher in diesem Werkzeug verbrachten Zeit ging darauf, nach meinen regelmäßigen Werkzeugen zu greifen und sie dort zu finden, wo Figma sie hält."
+      "h": "1b2cfd173f24",
+      "t": "Ich nutze Figcraft jetzt seit ein paar Monaten und es hat Figma weitgehend ersetzt."
     },
     "cmp:figma:fb[1].q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "cmp:figma:fb[1].q[1].text": {
       "h": "e7a1273d7cf8",
@@ -789,12 +789,12 @@
       "t": "Der lokale MCP-Server von OpenPencil"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "Lokal ausgeführt öffnete Agent-Native Design unser großes Design und erstellte eine Kopie davon. Für den PNG-Export ist jedoch eine zusätzliche Browser-Komponente nötig, die nicht Teil unserer Einrichtung war. Um es mit FigCraft und OpenPencil zu vergleichen, müssen wir alle drei Aufgaben testen. Daher haben wir die Zeit nicht gemessen."
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design exportierte unser Testbild, aber beim Duplizieren von 70 Objekten wurden einige Kopien nicht gespeichert (58 von 70 im ersten Versuch, 57 im zweiten). Damit blieben nur zwei Aufgaben zum Vergleich, und für eine Geschwindigkeitsnote sind drei nötig."
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
       "h": "6c055688d199",

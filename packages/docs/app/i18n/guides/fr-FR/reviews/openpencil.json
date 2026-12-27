@@ -13,8 +13,8 @@
       "t": "Vous devez seulement modifier un titre. **Qu’est-ce qui changera d’autre** quand le fichier retournera dans Figma ?"
     },
     "rev:openpencil:choice": {
-      "h": "476a80ef216b",
-      "t": "Une alternative gratuite et open source à Figma pour vérifier et modifier des fichiers Figma"
+      "h": "d9247935ae5d",
+      "t": "Une alternative gratuite et open source à Figma pour modifier des fichiers .fig"
     },
     "rev:openpencil:reason": {
       "h": "345214d188ce",
@@ -29,8 +29,8 @@
       "t": "**Les calques à gauche et les réglages de sélection à droite vous sembleront familiers.** Vous pouvez réutiliser les styles existants et définir des variables pour les couleurs et les tailles, mais vous ne pouvez pas créer de nouveaux styles de texte ou de couleur."
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "Sélectionnez un titre pour voir sa taille, la hauteur de ligne et la couleur. OpenPencil affiche du Design JSX là où Figma affiche du CSS."
+      "h": "1602a135469e",
+      "t": "Sélectionnez du texte pour voir sa taille, sa hauteur de ligne et sa couleur. OpenPencil affiche Design JSX là où Figma affiche du CSS."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -89,16 +89,16 @@
       "t": "**La création d’un système de design demande plus de travail.** Vous ne pouvez pas remplacer du texte dans tout un design, créer de nouveaux styles de texte et de couleur ni vous connecter aux bibliothèques Figma."
     },
     "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Une carte fictive de ferry Weekend dans OpenPencil. Si vous sélectionnez le badge orange Boarding et cliquez sur le plus à côté de Fill, un remplissage gris recouvre l’orange. Annuler dans le menu Edit rétablit l’orange."
+      "h": "8def77b8f98f",
+      "t": "Texte sélectionné sous le titre dans IT-Wallet. OpenPencil avertit que cinq styles de police sont indisponibles ou substitués."
     },
     "rev:openpencil:slides[0].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "Une carte fictive de ferry Weekend dans OpenPencil. Si vous sélectionnez le badge orange Boarding et cliquez sur le plus à côté de Fill, un remplissage gris recouvre l’orange. Annuler dans le menu Edit rétablit l’orange."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil avec trois designs côte à côte sur la zone de travail : un programme d’exposition, une affiche et un billet, tous illustrés par l’estampe de Hokusai représentant le mont Fuji. Le mod Export sets facultatif ajoute à droite les boutons PNG 1×, 2×, 3× et SVG."
+      "h": "0bf34024dfb1",
+      "t": "Une carte fictive Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer sur le plus à côté de Fill ajoute un remplissage gris qui recouvre l'orange. Annuler dans le menu Édition ramène l'orange."
     },
     "rev:openpencil:perf": {
       "h": "366dd32ef431",
@@ -193,8 +193,8 @@
       "t": "19 sur 20 correspondaient dans Figma"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "Figma a ouvert les 20 copies d’OpenPencil sur le Mac, et 19 correspondaient à l’original, à l’exception de notre modification. Les 11 créations que nous avons pu évaluer à l’ouverture semblaient différentes dans OpenPencil, et une autre a expiré dans l’application Linux."
+      "h": "8f286b965fc4",
+      "t": "Figma a ouvert les 20 copies depuis l'application Mac, et **19 correspondaient à l'exception de notre modification**. Les 11 créations que nous avons pu évaluer à l'ouverture semblaient différentes dans OpenPencil, et une autre création a expiré dans l'application Linux."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -481,8 +481,8 @@
       "t": "L’IA de Figma est soumise à une limite de crédits. La documentation d’OpenPencil mentionne un chat IA que nous n’avons pas essayé."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "47ca2206415e",
-      "t": "OpenPencil fonctionne avec un compte IA payant à votre nom ou avec votre formule ChatGPT dans l’application de bureau. Nous n’avons pas pu confirmer si Figma fonctionne avec votre propre compte IA."
+      "h": "eba281177578",
+      "t": "OpenPencil fonctionne avec votre propre compte d'IA payant, ou avec votre abonnement ChatGPT dans l'application de bureau. Figma indique les modèles d'IA et les limites de crédits, mais les pages que nous avons consultées ne précisent pas si vous pouvez connecter votre propre compte d'IA."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -589,12 +589,40 @@
       "t": "Trop peu d’avis"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "Lancé en local, Agent-Native Design a ouvert et dupliqué notre grand design, mais l’export PNG nécessite un composant de navigateur supplémentaire qui ne faisait pas partie de notre configuration. Il nous faut les résultats des trois tâches pour le comparer à FigCraft et OpenPencil ; nous ne l’avons donc pas chronométré."
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design a exporté notre image de test, mais lorsqu'il a dupliqué 70 objets, certaines copies n'ont pas été enregistrées (58 sur 70 lors de notre premier essai, 57 lors du second). Cela ne laissait que deux tâches à comparer, et une note de vitesse en exige trois."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet par Designers Italia"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "Une carte fictive Weekend ferry dans OpenPencil. Sélectionner le badge orange Boarding et cliquer sur le plus à côté de Fill ajoute un remplissage gris qui recouvre l'orange. Annuler dans le menu Édition ramène l'orange."
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil avec trois créations côte à côte sur le canevas : un programme d'exposition, une affiche et un billet, tous illustrés par l'estampe du mont Fuji de Hokusai. Le mod optionnel Export sets ajoute le bouton PNG 1×, 2×, 3× et SVG à droite."
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "J'utilise OpenPencil comme remplacement direct de Figma et il répond très bien à mes besoins."
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "J'ai essayé openpencil, il semble très lent et globalement distrayant pour l'usage que j'en ai."
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Forum Open Source Design, 2026"
     }
   }
 }

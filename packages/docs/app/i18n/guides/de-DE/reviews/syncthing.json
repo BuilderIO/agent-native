@@ -13,8 +13,8 @@
       "t": "Syncthing hält Ordner auf Ihren eigenen Computern synchron, direkt zwischen ihnen. Das kostet nichts, bis **Sie eine Datei brauchen, während alle Computer ausgeschaltet sind**."
     },
     "rev:syncthing:choice": {
-      "h": "c7d7567103a1",
-      "t": "Eine kostenlose Open-Source-Lösung, um Ihre eigenen Geräte auf dem gleichen Stand zu halten"
+      "h": "b4d00f71b4cd",
+      "t": "Eine kostenlose Dropbox-Alternative, um deine eigenen Geräte synchron zu halten"
     },
     "rev:syncthing:reason": {
       "h": "e5d1895110cd",

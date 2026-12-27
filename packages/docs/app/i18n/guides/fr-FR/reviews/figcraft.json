@@ -49,8 +49,8 @@
       "t": "**Passez à FigCraft si vous travaillez en solo et commencez un nouveau projet.** Un portfolio, un projet personnel ou une idée d’application sont de bons points de départ.\n\n**Restez sur Figma si vous comptez sur des plugins**, si votre équipe partage une bibliothèque ou si un client attend un fichier Figma à la fin."
     },
     "rev:figcraft:feedback": {
-      "h": "6371f99bd47f",
-      "t": "Un évaluateur retrouvait facilement les outils à l’endroit où Figma les place."
+      "h": "092be723aaa8",
+      "t": "Un utilisateur a indiqué que FigCraft avait remplacé Figma pour la majeure partie de son travail après quelques mois."
     },
     "rev:figcraft:desc": {
       "h": "d0f28a27dc4e",
@@ -453,8 +453,8 @@
       "t": "L’IA de Figma est limitée par un quota de crédits. Seule l’application de bureau FigCraft possède l’onglet Agent pour utiliser votre propre compte IA, ce que nous n’avons pas essayé."
     },
     "rev:figcraft:note:own-ai": {
-      "h": "4e23e15fbe4b",
-      "t": "Nous n’avons pas pu confirmer si Figma fonctionne avec votre propre compte IA. Seule l’application de bureau FigCraft permet de connecter le vôtre, et nous ne l’avons pas essayée."
+      "h": "149a59b321fc",
+      "t": "Figma indique les modèles d'IA et les limites de crédits, mais les pages que nous avons consultées ne précisent pas si vous pouvez connecter votre propre compte d'IA. Seule l'application de bureau de FigCraft permet de connecter le vôtre, et nous ne l'avons pas encore testé."
     },
     "rev:figcraft:note:own-files": {
       "h": "2292cab23512",
@@ -553,12 +553,40 @@
       "t": "Non testé"
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "Exécuté en local, Agent-Native Design a ouvert et dupliqué notre grand design, mais l’exportation PNG nécessite un composant de navigateur supplémentaire qui ne faisait pas partie de notre configuration. Pour le comparer à FigCraft et OpenPencil, nous devons réaliser les trois tâches. Nous ne l’avons donc pas chronométré."
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design a exporté notre image de test, mais lorsqu'il a dupliqué 70 objets, certaines copies n'ont pas été enregistrées (58 sur 70 lors de notre premier essai, 57 lors du second). Cela ne laissait que deux tâches à comparer, et une note de vitesse en exige trois."
     },
     "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
+      "h": "e7bd1411c2fd",
+      "t": "La page de voyage Weekends outside dans FigCraft affichée côte à côte sur une largeur large à quatre colonnes et une largeur étroite à deux colonnes avec retour à la ligne"
+    },
+    "rev:figcraft:story:trip-card-layout.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:trip-card-layout.b[2].t[0]": {
+      "h": "e1ed71a82982",
+      "t": "Nous avons essayé cela sur une page créée dans FigCraft. Si vous importez une mise en page depuis Figma, vérifiez-la à chaque largeur que vous prévoyez d'utiliser."
+    },
+    "hl:figcraft[0].text": {
+      "h": "1b2cfd173f24",
+      "t": "J'utilise Figcraft depuis quelques mois maintenant et il a largement remplacé Figma."
+    },
+    "hl:figcraft[0].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:figcraft[1].text": {
+      "h": "e7a1273d7cf8",
+      "t": "...le collage arrive sous forme de tracés vectoriels aplatis avec des masques d'écrêtage. Le texte, les cadres, la mise en page automatique, les styles et les composants sont perdus."
+    },
+    "hl:figcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

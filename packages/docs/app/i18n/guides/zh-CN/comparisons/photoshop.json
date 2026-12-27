@@ -121,8 +121,8 @@
       "t": "Adobe 关于防止作品丢失的说明"
     },
     "alt:photoshop:app:photocraft.intro": {
-      "h": "75d52125c064",
-      "t": "**PhotoCraft 的使用体验最接近 Photoshop**，但这个早期版本无法运行 Photoshop 插件。开发者可以通过 PhotoCraft 独立的命令行应用，使用 MCP 检查文件并导出图层。"
+      "h": "3b4759adf4e5",
+      "t": "**PhotoCraft 的体验最接近 Photoshop**，支持离线使用且无需账号，但这一早期版本无法运行 Photoshop 插件。开发者可以使用 PhotoCraft 独立的命令行应用通过 MCP 检查文件并导出图层。"
     },
     "alt:photoshop:app:photocraft.rev.intro": {
       "h": "07b029a11683",
@@ -357,12 +357,12 @@
       "t": "Camera Raw 滤镜"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "8af6d56ee79b",
-      "t": "GIMP 是一款免费的照片编辑器，适合想要**自定义滤镜或批量自动处理图片**的用户。"
+      "h": "2842aeb3b1bf",
+      "t": "GIMP 是一款免费的照片编辑器，适合希望**自定义滤镜或批量自动处理图片**的用户。我们的测试结果仅涵盖 Linux 上的 GIMP 3.2.2。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
-      "h": "31201d57fb07",
-      "t": "如果您习惯使用 Photoshop，**请留出时间学习 GIMP**。我们的测试结果仅适用于 Linux 上的 GIMP 3.2.2。"
+      "h": "e0ad8b205087",
+      "t": "如果你习惯了 Photoshop，**请给自己留出时间去适应 GIMP**。"
     },
     "alt:photoshop:app:gimp.rev.good[0]": {
       "h": "a6ffc6975edc",
@@ -457,16 +457,16 @@
       "t": "适合绘画和数字绘画"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**在 Mac 上，Compositor 处理这三项任务的速度都更快**，导出全尺寸 PNG 时差距最明显（约 1.6 秒，而 PhotoCraft 约为 3.3 秒）。打开 604 MB PSD 的耗时差距较小（约 2.6 秒，而 PhotoCraft 约为 3.1 秒），保存分层 PSD 的耗时差距更小（约 3.9 秒，而 PhotoCraft 约为 4.2 秒）。\n\nPhotoCraft 得分为 74.66，略低于 B（75），所以不必太在意这点分数差距。在 Compositor 中，计时器判定图片已就绪时，打开对话框的淡淡痕迹仍在消退。它的打开耗时可能少算了约 53 ms，PhotoCraft 的评级也可能因此达到 B。\n\n两款编辑器都完整保留了 PNG、PSD 预览图和全部三个栅格图层中的每个像素。这些都是简单的图像图层，因此这项测试无法说明文字、蒙版或效果是否仍可编辑。\n\n我们还没有完成 Photoshop 在这项对比中的计时。"
+      "h": "ab4735a165b3",
+      "t": "在 Mac 上，**Compositor 在导出全尺寸 PNG 时节省的时间最多**。一张 PNG 在 Compositor 中耗时约 1.6 秒，在 PhotoCraft 中约为 3.3 秒。\n\n打开分层 PSD 并再次保存的耗时则较为接近。Compositor 在这两项任务中均比 PhotoCraft 快不到半秒。"
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "使用一个 604 MB 的三层 PSD 完成三项任务的中位时间，每项测试三轮 · 2026 年 12 月 26 日"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示屏）上测试了作为 Mac 应用运行的 Compositor 1.9.5（build 91），以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用都在同一台 Mac 上离线运行，分别进行测试，并非交替测试。我们还没有测试 Compositor 2.1.1，也就是本页部分功能检查所用的版本。练习之后，每款应用都对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB，包含三个不透明的 8-bit 栅格图层）进行了三轮计时，并取每项任务的中间值。每轮 PhotoCraft 测试前，我们都将 Folder 窗口设为相同的初始状态。打开文件的计时从在文件选择器中确认文件开始，到画布最后一次可见重绘完成并点击中间图层确认编辑器有响应为止，其中包括 PhotoCraft 的内存确认提示。在 Compositor 中，计时器判定图片已就绪时，打开对话框的淡淡痕迹仍在消退。它的打开耗时可能少算了约 53 ms，PhotoCraft 的评级也可能因此达到 B。PNG 导出和分层 PSD 保存的计时从执行命令开始，到文件最后一次更改为止，不包括输入路径和五秒稳定性检查。我们在查看计时结果前亲自检查了每张完成的图片，并核对了 PNG、PSD 预览图和全部三个图层中的每个像素。我们还没有完成 Photoshop 在这项对比中的计时。"
+      "h": "6d8f76062226",
+      "t": "2026 年 12 月 26 日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2，1920 × 1080 显示器）上运行了 Mac 应用 Compositor 1.9.5（build 91）以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用在同一个 Mac 上分不同会话离线运行，并未交替进行。我们尚未测试本页面部分功能检查所使用的 Compositor 2.1.1 的耗时。预演之后，每款应用针对一个合成的未压缩 8192 × 6144 RGB PSD（604 MB，包含三个不透明的 8 位栅格图层）各运行了三轮计入成绩的测试，每项任务取中间值。在每轮 PhotoCraft 测试前，我们都将文件夹窗口恢复到相同的初始状态。打开耗时从在选择器中确认文件开始，直到画布最后一次可见重绘并点击中间图层以确认编辑器响应为止，其中包括 PhotoCraft 的内存确认提示。PhotoCraft 得分为 74.66，略低于 75 分的 B 档门槛。在 Compositor 中，当我们的计时器判定图片已就绪时，打开对话框的一丝淡出痕迹仍在消退。其打开时间可能最多偏短约 53 ms，而 PhotoCraft 的评分届时可能会升至 B。PNG 导出和分层 PSD 保存从执行命令开始计时，直到文件最后一次变化为止，不含路径输入和 5 秒稳定性检查。在查看耗时数据前，我们亲自检查了每一张生成的图片，并逐像素核对了 PNG、PSD 预览图以及全部三个图层。这些都是简单的图像图层，因此该测试不能说明文本、蒙版或效果的可编辑性保留情况。我们尚未完成本次对比中 Photoshop 的计时测试。"
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -651,6 +651,66 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "反馈数量太少"
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "我可以把 PhotoCraft 保存的 PSD 发回给使用 Photoshop 的人吗？"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**对于我们测试的修改操作来说可以。**在 PhotoCraft 的 Mac 应用中，我们修改了海报上的城市名称并保存为 PSD，Photoshop 依然可以编辑这段文字。如果你的客户需要替换智能对象中的照片，请在决定切换前单独测试该功能。"
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "阅读我们的 PhotoCraft 评测"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "有没有一款能完成 Photoshop 所有功能的免费编辑器？"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**PhotoCraft 和 Compositor 都无法覆盖 Photoshop 的全部工作流。**例如，PhotoCraft 无法运行 Photoshop 的 UXP 面板，而 Compositor 会将导入的智能对象转换为像素。如果你依赖特定插件或可复用的样机模板，请首先检查这一点。"
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "对比编辑功能"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "我可以在 Photoshop 中继续编辑 Compositor 的标题文字吗？"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**请保存 .comp 项目以便日后修改。**Compositor 在导出 PSD 时会将文字转为像素。如果团队中有人需要在 Photoshop 里重写标题，请保留一份带有可编辑文字图层的 Photoshop 版本。"
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "阅读我们的 Compositor 评测"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "为什么所有图层都在，我的 PSD 看起来却不一样？"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "编辑器可能会保留图层，但**以不同的方式渲染其效果**。我们在图案和色彩调整上都观察到了这种情况。在拼合文件或送印前，请先将导出的 PNG 与原图进行对比。"
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "查看像素差异"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "我可以在 PhotoCraft 中复用我的 Photoshop 动作吗？"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**部分动作需要调整。**PhotoCraft 会在无法运行的步骤处停下并提示该步骤的名称。在将动作应用到整组照片之前，请先用一张照片的副本进行测试。"
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "查看动作支持情况"
     }
   }
 }

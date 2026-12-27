@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · Diciembre de 2026 · Get instala la edición web que se muestra en el vídeo. Las imágenes muestran la aplicación independiente para Mac."
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "Un editor de vídeo gratuito y de código abierto para quienes ya conocen Premiere Pro"
+      "h": "f147698445b5",
+      "t": "Una alternativa gratuita y de código abierto a Adobe Premiere Pro"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "Sin registro público"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Solo medimos dos tareas breves en Premiere Pro, y la nota requiere tres tareas comunes."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 no se inició después de que le denegáramos el acceso a las carpetas Documents, Desktop y Downloads. En una prueba anterior cronometramos solo dos pasos pequeños, y una calificación necesita tres tareas compartidas."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin calificar"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "He estado usando filmcraft para editar vídeo y no he tenido ningún problema."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Pero por más que lo intenté, no conseguí que FilmCraft volviera a vincular los medios, a pesar de tener un cuadro de diálogo Relink de aspecto muy familiar."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     }
   }
 }

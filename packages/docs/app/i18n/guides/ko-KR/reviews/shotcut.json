@@ -9,8 +9,8 @@
       "t": "2026년 12월 · Mac, Windows, Linux용 Shotcut 26.11.15"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "간단한 영상에 적합한 무료 오픈소스 Premiere Pro 대안"
+      "h": "57d26b7f4a24",
+      "t": "간단한 편집을 위한 무료 Adobe Premiere Pro 대안"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**타임라인은 익숙하겠지만, 주변 도구는 일부 아쉬울 수 있습니다.** Shotcut에는 여러 트랙, 트리밍, 마커와 보편적인 단축키가 많이 있습니다. J, K, L로 재생을 제어하고 I와 O로 클립의 시작과 끝을 표시할 수 있습니다.\n\n**Shotcut에서는 확대, 색상 보정, 음성 정리 같은 작업에 모두 필터를 사용합니다.** 제목은 클립에 필터로 적용하거나 별도의 텍스트 클립으로 만들 수 있으며, 간단한 애니메이션 텍스트 라이브러리도 있습니다."
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**한 번에 한 장면만 볼 수 있어요.** Premiere Pro에서는 원본 클립과 편집한 결과물을 나란히 볼 수 있지만, Shotcut에서는 둘 사이를 오가며 확인해야 해요.\n\n작업 공간 배치는 원하는 대로 저장할 수 있어요."
+      "h": "50e96b11338b",
+      "t": "**한 번에 하나의 화면만 볼 수 있습니다.** Premiere Pro는 원본 클립과 완성된 편집본을 나란히 표시할 수 있지만, Shotcut에서는 두 화면을 전환하며 봐야 합니다. 원하는 작업 공간 레이아웃을 저장할 수 있습니다."
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut에서 가상의 페리 조사 영상의 한 지점을 미리보기 화면에서 추적하는 모습."
+      "h": "63db6670c378",
+      "t": "Shotcut에 열린 여행 영상 프로젝트. 왼쪽에 대비 필터가 있고, 미리보기에 Arctic Norway 제목이 들어간 눈 덮인 피오르드가 보이며, 타임라인에 제목, 영상, 음악이 배치되어 있습니다."
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "Shotcut에서 가상의 페리 조사 영상의 한 지점을 미리보기 화면에서 추적하는 모습."
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut에서 가상의 페리 영상을 15초 세로 영상으로 내보내는 모습."
+      "h": "97c5723802de",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 열린 Shotcut 화면"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut에서 가상의 페리 영상을 15초 세로 영상으로 내보내는 모습."
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "얼어붙은 폭포 옆에 Shotcut의 색상 도구가 열린 화면"
+      "h": "e263fb3247cb",
+      "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "공개된 기록 없음"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Pro에서는 작은 단계 두 가지만 측정했으며, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "세로 프로젝트에 화면을 채우도록 확대된 가로 클립"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "미리보기 화면에서 가상의 페리 설문 클립 위 한 지점을 추적하는 Shotcut 화면."
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "미리보기 화면에서 가상의 페리 설문 클립 위 한 지점을 추적하는 Shotcut 화면."
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "완벽하게 안정적이었을 뿐만 아니라 1080p60fps에서도 편집 경험이 훌륭했습니다."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "텍스트나 효과가 들어간 클립을 재생하려고 하면 화면이 흐려지고 오디오가 왜곡되며 버벅거려서 재생하기가 힘듭니다."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 앱 스토어, 2026년 4월"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "2014년형 Macbook Pro에서도 Shotcut이 잘 작동했습니다"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "자주 멈추고 강제 종료됩니다!"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 앱 스토어, 2026년 5월"
     }
   }
 }

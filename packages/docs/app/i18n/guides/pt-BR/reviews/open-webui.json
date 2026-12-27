@@ -13,8 +13,8 @@
       "t": "Ao deixar o chat hospedado da OpenAI, você passa a cuidar de **qual computador o executa, qual modelo escolhe e de qualquer custo envolvido**. A busca na web, a geração de imagens e o acesso pelo celular também dependem da sua configuração."
     },
     "rev:open-webui:choice": {
-      "h": "2b86dea2d16d",
-      "t": "Um aplicativo de chat para quem quer escolher os próprios modelos"
+      "h": "6e2460da6b68",
+      "t": "Uma alternativa gratuita ao ChatGPT onde você escolhe o modelo"
     },
     "rev:open-webui:reason": {
       "h": "614c8d92cfcc",
