@@ -756,6 +756,8 @@ note(
   "/store-preview/mods/wordcraft-find-repeats-result.webp",
   "/store-preview/mods/openpencil-remap-fonts.mp4",
   "/store-preview/mods/openpencil-remap-fonts-result.webp",
+  "/store-preview/apps/chrome-devtools-clip.mp4",
+  "/store-preview/apps/chrome-devtools-clip.webp",
 );
 note(
   "store.exampleAnswer",
