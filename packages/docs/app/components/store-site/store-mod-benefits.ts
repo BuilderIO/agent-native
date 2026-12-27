@@ -1287,12 +1287,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },
   "deckcraft-estimate-pacing": {
-    intro:
-      "**See which slides take longer to present than the time you set for them**, before you run long in front of people.",
+    intro: "Find slides where your **speaker notes may run over time**.",
     points: [
-      "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide.",
-      "Choose a result to open its speaker notes, and step between results with Previous and Next.",
-      "The check makes no edits; run it again after editing your notes.",
+      "DeckCraft estimates reading time at 130 words per minute for each visible slide. It allows one minute if you haven’t set a time.",
+      "Choose a result to open its notes. Use Previous and Next to move between slides that run long.",
+      "The check leaves your notes untouched. Run it again after editing.",
     ],
     howTo:
       "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
