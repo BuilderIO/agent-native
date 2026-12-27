@@ -349,8 +349,8 @@
       "t": "O OpenClaw é seguro?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "0db937a009f1",
-      "t": "Use um computador ou uma conta de usuário separados e disponibilize apenas os arquivos necessários. A documentação diz que “Read only” bloqueia edições de arquivos e comandos naquele chat, enquanto os trabalhos agendados precisam ser verificados separadamente."
+      "h": "67defb40448a",
+      "t": "**Use um computador ou uma conta de usuário separados e disponibilize apenas os arquivos necessários.** A opção “Read only” é documentada como capaz de bloquear edições de arquivos e comandos naquele chat, enquanto tarefas agendadas exigem verificações separadas."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",
@@ -361,8 +361,8 @@
       "t": "O OpenClaw custa alguma coisa?"
     },
     "rev:openclaw:qa[1][1]": {
-      "h": "42516de3ff21",
-      "t": "O aplicativo é gratuito; os modelos hospedados podem cobrar pelo uso. Uma pessoa relatou gastar cerca de 25¢ por semana em tarefas simples, após pagar cerca de $10 pela configuração. Outra gastou cerca de $500 no primeiro dia. Por isso, experimente uma tarefa e confira a cobrança antes de agendá-la."
+      "h": "d6d6a5a713a1",
+      "t": "**O app é gratuito, mas modelos hospedados podem cobrar pelo uso.** Uma pessoa relatou gastar cerca de 25¢ por semana com tarefas simples, depois de pagar cerca de $10 para configurar; outra gastou cerca de $500 no primeiro dia. Experimente uma tarefa e confira a cobrança antes de agendar outras."
     },
     "rev:openclaw:qa[1][2]": {
       "h": "1936ea27ee84",
@@ -373,8 +373,8 @@
       "t": "O OpenClaw funciona no Windows?"
     },
     "rev:openclaw:qa[2][1]": {
-      "h": "3c44f32141e0",
-      "t": "Sim. Também funciona no Mac e no Linux."
+      "h": "c89c238660a5",
+      "t": "**Sim, além de Mac e Linux.**"
     },
     "rev:openclaw:qa[2][2]": {
       "h": "94c548706ca2",
@@ -385,8 +385,8 @@
       "t": "O OpenClaw funciona enquanto meu computador está em repouso?"
     },
     "rev:openclaw:qa[3][1]": {
-      "h": "f563751a48da",
-      "t": "Não. Execute-o em um computador ou servidor alugado que fique ligado."
+      "h": "d01aa92166b5",
+      "t": "**Não.** Execute-o em um computador ou servidor alugado que fique ligado."
     },
     "rev:openclaw:qa[3][2]": {
       "h": "624a8a419ac1",
@@ -491,6 +491,178 @@
     "gr:reviews/openclaw:Hermes Agent:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:openclaw:story:browser-and-models.heading": {
+      "h": "f4b023e651ba",
+      "t": "O OpenClaw pode usar os logins do seu navegador ou um modelo local?"
+    },
+    "rev:openclaw:story:browser-and-models.b[0].t[0]": {
+      "h": "8d8d7431039b",
+      "t": "**Sim. Por padrão, ele usa um perfil de navegador próprio e permite escolher entre modelos locais e hospedados.** Você também pode "
+    },
+    "rev:openclaw:story:browser-and-models.b[0].t[1]": {
+      "h": "e26aa8482dbf",
+      "t": "conectar seu próprio Chrome de duas maneiras"
+    },
+    "rev:openclaw:story:browser-and-models.b[0].t[2]": {
+      "h": "6a3be044ca73",
+      "t": ", mas só uma delas pergunta antes de cada sessão, enquanto a extensão de navegador do Manus pergunta sempre."
+    },
+    "rev:openclaw:story:browser-and-models.b[1].t[0]": {
+      "h": "2cc6304713fb",
+      "t": "Em relação aos modelos, usuários relatam um grande equilíbrio entre velocidade e custo. Modelos locais podem parecer lentos em um laptop sem a configuração adequada, enquanto modelos hospedados de ponta podem consumir tokens rapidamente, mesmo com prompts curtos."
+    },
+    "rev:openclaw:story:browser-and-models.b[2].t[0]": {
+      "h": "bccb540b1612",
+      "t": "A edição Agent-Native mantém o gateway em loopback com autenticação por token, armazena os dados em sua própria pasta sem mexer em uma instalação existente do OpenClaw e desativa agendamentos, canais de chat, hooks, Tailscale e atualizações automáticas."
+    },
+    "rev:openclaw:story:browser-and-models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "rev:openclaw:story:browser-and-models.credit[1]": {
+      "h": "fb15251283c6",
+      "t": "Perfis de navegador do OpenClaw"
+    },
+    "rev:openclaw:story:browser-and-models.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:openclaw:story:browser-and-models.credit[3]": {
+      "h": "74acbf5bf35b",
+      "t": "Configurações de inicialização local do OpenClaw no Agent-Native"
+    },
+    "rev:openclaw:story:browser-and-models.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:openclaw:qa[4][0]": {
+      "h": "5d31f229ee8e",
+      "t": "Posso adicionar ao OpenClaw uma ferramenta que está faltando?"
+    },
+    "rev:openclaw:qa[4][1]": {
+      "h": "0941dc7b7b7f",
+      "t": "**Check before sending e Copy a handoff estão prontos para usar como mods.** Check before sending pausa prompts que correspondem a padrões de risco relacionados a shell, git, credenciais ou publicação. Copy a handoff cria um resumo editável da sua primeira solicitação e das duas interações mais recentes, ocultando segredos reconhecidos."
+    },
+    "rev:openclaw:qa[4][2]": {
+      "h": "545a1701f224",
+      "t": "O que são mods"
+    },
+    "rev:openclaw:rep:fb[0].love": {
+      "h": "81b8721e058e",
+      "t": "Explorar ideias e fazer pesquisas aprofundadas. Um usuário o chama de “um agente superior para PESQUISA”."
+    },
+    "rev:openclaw:rep:fb[0].miss": {
+      "h": "4cafc9b9ff12",
+      "t": "Custos imprevisíveis com créditos e conclusões irregulares. Uma pessoa diz que “acaba ficando caro”, e outra achou as conclusões da pesquisa “estranhas, para dizer o mínimo, às vezes”."
+    },
+    "rev:openclaw:rep:fb[0].q[0].text": {
+      "h": "282e671dd024",
+      "t": "É um agente superior para PESQUISA. Usá-lo para outras finalidades é desperdiçar seu potencial."
+    },
+    "rev:openclaw:rep:fb[0].q[0].source": {
+      "h": "71c8ab518231",
+      "t": "Bluesky, maio de 2026"
+    },
+    "rev:openclaw:rep:fb[0].q[1].text": {
+      "h": "d2e17031e4ae",
+      "t": "Claro que o Manus tem uma camada por cima disso com algum sistema de tokens, mas acaba ficando caro"
+    },
+    "rev:openclaw:rep:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:rep:fb[0].q[2].text": {
+      "h": "89b8baed7576",
+      "t": "O Manus fez a pesquisa, mas as conclusões foram... estranhas, para dizer o mínimo, às vezes."
+    },
+    "rev:openclaw:rep:fb[0].q[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
+    },
+    "rev:openclaw:rep:fb[1].love": {
+      "h": "4bc6bfec95b0",
+      "t": "Tarefas simples do dia a dia e uma memória que é sua. Uma pessoa usa listas de tarefas e pratica vocabulário por “cerca de 25¢ por semana”, e outra diz que está “bem satisfeita com ele” depois de um mês.\n\nOutra pessoa gosta de manter a memória em controle de versão, onde pode ler e editar."
+    },
+    "rev:openclaw:rep:fb[1].miss": {
+      "h": "21831bc79ab1",
+      "t": "Confiabilidade, ajustes e consumo de tokens. Uma pessoa diz que “parece desmoronar quando você dá a ele qualquer trabalho de verdade”, e outra chama de “exaustivo” equilibrar o custo e a inteligência do modelo.\n\nSobre o primeiro dia usando um modelo caro, outra pessoa diz: “me custa cerca de $500”."
+    },
+    "rev:openclaw:rep:fb[1].q[0].text": {
+      "h": "4107fe4e7e36",
+      "t": "agora custa cerca de 25¢ por semana"
+    },
+    "rev:openclaw:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:rep:fb[1].q[1].text": {
+      "h": "4566d9f1579d",
+      "t": "Uso o bot OpenClaw há cerca de um mês e estou bem satisfeito com ele."
+    },
+    "rev:openclaw:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
+    },
+    "rev:openclaw:rep:fb[1].q[2].text": {
+      "h": "8acc02fc683e",
+      "t": "Às vezes, lidar com o modelo no OpenClaw é exaustivo. O modelo principal que você escolhe precisa equilibrar inteligência e custo. Na maior parte do tempo, esse equilíbrio funciona, até deixar de funcionar."
+    },
+    "rev:openclaw:rep:fb[1].q[2].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky, março de 2026"
+    },
+    "rev:openclaw:rep:fb[1].q[3].text": {
+      "h": "29eb125bf29a",
+      "t": "me custa cerca de $500"
+    },
+    "rev:openclaw:rep:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:openclaw:note:research-many": {
+      "h": "ea83c4e9de62",
+      "t": "Os dois apps podem dividir uma tarefa grande entre assistentes."
+    },
+    "rev:openclaw:note:mcp": {
+      "h": "49d336e49a9d",
+      "t": "Os dois apps podem se conectar a ferramentas externas por meio do MCP, um padrão compartilhado para isso."
+    },
+    "rev:openclaw:note:local-files": {
+      "h": "b38f8ca7fb27",
+      "t": "Para isso, o Manus precisa do app para desktop. O OpenClaw funciona com arquivos no seu computador."
+    },
+    "rev:openclaw:note:signed-in-sites": {
+      "h": "f251a5247373",
+      "t": "O Manus usa uma extensão de navegador e pede sua aprovação em cada sessão. O OpenClaw pode usar seu próprio Chrome de duas maneiras, e só uma delas pergunta antes."
+    },
+    "rev:openclaw:note:slides-websites": {
+      "h": "dcd872a81872",
+      "t": "O OpenClaw pode criar os arquivos, mas não tem um editor visual para eles."
+    },
+    "rev:openclaw:note:schedules": {
+      "h": "aa6394a92766",
+      "t": "O plano gratuito do Manus permite dois agendamentos. O OpenClaw baixado no próprio site pode executar tarefas agendadas. Na versão Agent-Native, os agendamentos ficam desativados."
+    },
+    "rev:openclaw:note:chat-apps": {
+      "h": "8bba2d950602",
+      "t": "O Manus recebe solicitações pelo Telegram, Slack e e-mail. O OpenClaw baixado no próprio site pode receber solicitações por apps de chat. Na versão Agent-Native do OpenClaw, os apps de chat ficam desativados."
+    },
+    "rev:openclaw:note:laptop-closed": {
+      "h": "3b10c7b603a1",
+      "t": "O OpenClaw precisa de uma máquina que fique ligada. Execute-o em um servidor ou em outro computador."
+    },
+    "rev:openclaw:note:separate-browser": {
+      "h": "d6ca60ecfa60",
+      "t": "O Manus navega em seu computador na nuvem. O OpenClaw usa um perfil de navegador próprio."
+    },
+    "rev:openclaw:note:skills": {
+      "h": "0ebfb8e4fb39",
+      "t": "O Manus e o OpenClaw salvam skills no mesmo formato aberto. Uma skill que depende de uma ferramenta do Manus precisa ser editada."
+    },
+    "rev:openclaw:note:other-models": {
+      "h": "2425a6749981",
+      "t": "No Manus, você adiciona sua própria chave de desenvolvedor, que está em beta. No OpenClaw, você escolhe o modelo."
     }
   }
 }

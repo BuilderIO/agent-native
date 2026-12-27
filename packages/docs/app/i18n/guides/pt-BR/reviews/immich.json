@@ -435,6 +435,70 @@
     "gr:reviews/immich:Ente Photos:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sem nota"
+    },
+    "rev:immich:note:automatic-phone-backup": {
+      "h": "6b1dcade3a9b",
+      "t": "Os dois apps podem fazer backup automático das fotos no iPhone e no Android, e o Immich permite escolher álbuns. Você precisa da versão completa do Immich porque seu celular não pode se conectar à cópia disponível aqui."
+    },
+    "rev:immich:note:timeline": {
+      "h": "41dbc0415520",
+      "t": "Use a linha do tempo do Immich para ir a um mês ou ano, ou pesquise no Google Photos por data. Uma digitalização pode mostrar a data em que foi feita."
+    },
+    "rev:immich:note:search-by-what-s-in-the-photo": {
+      "h": "baf90d8e7935",
+      "t": "Experimente pesquisar “praia” ou “carro vermelho” no Google Photos. Essa pesquisa está desativada aqui, então você precisa da versão completa do Immich."
+    },
+    "rev:immich:note:group-photos-by-face": {
+      "h": "91307800280e",
+      "t": "O Google não oferece esse recurso em todas as regiões. Ele está desativado na versão do Immich do Agent-Native, então você precisa da versão completa."
+    },
+    "rev:immich:note:albums-that-several-people-add-to": {
+      "h": "d18dd3d10ed9",
+      "t": "Na versão completa do Immich, editores convidados podem adicionar fotos, e visitantes podem enviar fotos por um link. A cópia disponível aqui não aceita conexões de outros dispositivos."
+    },
+    "rev:immich:note:editing": {
+      "h": "c690b84530c4",
+      "t": "O Google tem ferramentas para ajustar a luz e as cores e remover objetos. O Immich permite cortar, girar e inverter fotos."
+    },
+    "rev:immich:note:share-an-album-with-someone-who-has-no-account": {
+      "h": "2435ca97e03a",
+      "t": "O Immich pode proteger um link com senha e definir uma data de validade, mas quem abrir o link precisa conseguir acessar seu servidor. Não testamos esse recurso na versão do Immich do Agent-Native."
+    },
+    "rev:immich:note:memories-from-past-years": {
+      "h": "e7c65937118e",
+      "t": "O Google Photos e o Immich mostram fotos de anos anteriores."
+    },
+    "rev:immich:note:map-of-where-photos-were-taken": {
+      "h": "942795d2f88e",
+      "t": "O mapa do Google fica no app para celular, não no site. O mapa está desativado na versão do Immich do Agent-Native, então você precisa da versão completa."
+    },
+    "rev:immich:note:share-automatically-with-a-partner": {
+      "h": "6c24a4ae86d4",
+      "t": "O Google permite escolher pessoas ou uma data de início, enquanto o Immich compartilha a biblioteca inteira. Não testamos o compartilhamento com parceiro na cópia do Immich disponível aqui."
+    },
+    "rev:immich:note:question-in-own-words": {
+      "h": "b979163edbfe",
+      "t": "O Ask Photos do Google responde a perguntas completas em celulares, onde está disponível. No Immich, é preciso usar uma descrição curta."
+    },
+    "rev:immich:note:locked-folder": {
+      "h": "01a161591f14",
+      "t": "O Google abre o app com o bloqueio do celular ou sua senha. O Immich usa um PIN."
+    },
+    "rev:immich:note:photos-stay-on-your-own-drive": {
+      "h": "54292b5ad768",
+      "t": "O Immich mantém os arquivos originais sem alterações, mas dá nomes aleatórios aos arquivos, a menos que você ative o Storage Template."
+    },
+    "rev:immich:note:no-monthly-storage-limit": {
+      "h": "1e9638992281",
+      "t": "No Immich, o limite é o tamanho do seu drive."
+    },
+    "rev:immich:note:easy-to-take-everything-with-you": {
+      "h": "858e82871a01",
+      "t": "O Google envia arquivos zip, com itens extras, como comentários, em arquivos separados. Os originais do Immich já estão no seu drive, mas os álbuns e os nomes das pessoas ficam no banco de dados dele."
+    },
+    "rev:immich:note:works-without-looking-after-a-server": {
+      "h": "4e29c42f5e03",
+      "t": "Com o Immich, você ou alguém de sua confiança instala as atualizações e faz os backups."
     }
   }
 }

@@ -435,6 +435,70 @@
     "gr:reviews/immich:Ente Photos:Performance.st": {
       "h": "f83d298e6751",
       "t": "未評分"
+    },
+    "rev:immich:note:automatic-phone-backup": {
+      "h": "6b1dcade3a9b",
+      "t": "兩款應用程式都能在 iPhone 和 Android 上自動備份相片，而 Immich 讓您選擇相簿。您需要使用完整版本的 Immich，因為您的手機無法連線到這裡提供的副本。"
+    },
+    "rev:immich:note:timeline": {
+      "h": "41dbc0415520",
+      "t": "使用 Immich 的時間軸跳到某個月份或年份，或在 Google Photos 中依日期搜尋。掃描結果可能會顯示掃描日期。"
+    },
+    "rev:immich:note:search-by-what-s-in-the-photo": {
+      "h": "baf90d8e7935",
+      "t": "在 Google Photos 中試著搜尋「海灘」或「紅色汽車」。這裡關閉了這項搜尋功能，因此您需要使用完整版本的 Immich。"
+    },
+    "rev:immich:note:group-photos-by-face": {
+      "h": "91307800280e",
+      "t": "Google 並非在所有地區都提供這項功能。Agent-Native 版本的 Immich 已關閉這項功能，因此您需要使用完整版本。"
+    },
+    "rev:immich:note:albums-that-several-people-add-to": {
+      "h": "d18dd3d10ed9",
+      "t": "在完整版本的 Immich 中，受邀的編輯者可以新增相片，訪客也能透過連結上傳。這裡提供的副本不接受其他裝置的連線。"
+    },
+    "rev:immich:note:editing": {
+      "h": "c690b84530c4",
+      "t": "Google 提供調亮、調色和移除物件的工具。Immich 可以裁切、旋轉和翻轉相片。"
+    },
+    "rev:immich:note:share-an-album-with-someone-who-has-no-account": {
+      "h": "2435ca97e03a",
+      "t": "Immich 可以用密碼和到期日保護連結，但開啟連結的人都必須能連上您的伺服器。我們尚未在 Agent-Native 版本的 Immich 中測試這項功能。"
+    },
+    "rev:immich:note:memories-from-past-years": {
+      "h": "e7c65937118e",
+      "t": "Google Photos 和 Immich 都會顯示過去幾年的相片。"
+    },
+    "rev:immich:note:map-of-where-photos-were-taken": {
+      "h": "942795d2f88e",
+      "t": "Google 的地圖功能在手機應用程式中，網站上沒有。Agent-Native 版本的 Immich 已關閉地圖功能，因此您需要使用完整版本。"
+    },
+    "rev:immich:note:share-automatically-with-a-partner": {
+      "h": "6c24a4ae86d4",
+      "t": "Google 讓您選擇要分享的人或開始日期，而 Immich 會分享整個相片庫。我們尚未在這裡提供的 Immich 副本中測試夥伴分享功能。"
+    },
+    "rev:immich:note:question-in-own-words": {
+      "h": "b979163edbfe",
+      "t": "在有提供這項功能的地區，Google 的 Ask Photos 能在手機上回答完整的問題。Immich 則需要簡短的描述。"
+    },
+    "rev:immich:note:locked-folder": {
+      "h": "01a161591f14",
+      "t": "Google 使用手機鎖定方式或您的密碼開啟相片。Immich 則使用 PIN 碼。"
+    },
+    "rev:immich:note:photos-stay-on-your-own-drive": {
+      "h": "54292b5ad768",
+      "t": "Immich 會保留未經更動的原始檔，但除非您啟用它的 Storage Template，否則檔案會使用隨機名稱。"
+    },
+    "rev:immich:note:no-monthly-storage-limit": {
+      "h": "1e9638992281",
+      "t": "使用 Immich 時，容量上限取決於您的硬碟大小。"
+    },
+    "rev:immich:note:easy-to-take-everything-with-you": {
+      "h": "858e82871a01",
+      "t": "Google 會提供 zip 檔，留言等額外內容則放在其他檔案中。Immich 的原始檔已經在您的硬碟上，但相簿和人物名稱仍保存在它的資料庫中。"
+    },
+    "rev:immich:note:works-without-looking-after-a-server": {
+      "h": "4e29c42f5e03",
+      "t": "使用 Immich 時，您或您信任的人需要安裝更新並製作備份。"
     }
   }
 }

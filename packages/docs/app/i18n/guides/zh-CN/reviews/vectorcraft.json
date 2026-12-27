@@ -45,8 +45,8 @@
       "t": "**您可以在一个文件中绘制一整套徽标**，使用多个画板、渐变网格和图像描摹。VectorCraft 没有客户审阅链接，也无法根据文字描述绘图。"
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "t": "**如果您可以交付 PDF 或 SVG，VectorCraft 适合制作自己的作品。**如果需要可编辑的 .ai 文件或日常使用绘图板，请继续使用 Illustrator。"
+      "h": "7dc56ad27839",
+      "t": "**如果您能交付 PDF 或 SVG，且要制作自己的徽标、图标和海报，请选择 VectorCraft。** 它的工具和快捷键与 Illustrator 很接近；处理大型地图时，它的启动速度与 Illustrator 相当，保存 SVG 的速度更快。\n\n**如果您需要可编辑的 .ai 文件、可变字体控件或日常平板电脑作业，请继续使用 Illustrator。** VectorCraft 仍处于 alpha 阶段，因此请保留备份，并在交付前检查导出的每个 PDF 或 SVG。\n\n如果您想要一款成熟且免费的 SVG 编辑器，并支持多页文档，Inkscape 也是一个选择。"
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -85,12 +85,12 @@
       "t": "VectorCraft 中的帆船图稿，绿色船帆上显示锚点，右侧有面板"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "t": "VectorCraft 中的徽标图稿，编辑时保留了路径。"
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，显示分层的山脊和一轮太阳，其中心对齐到目标中点；各个矢量路径保留在“图层”面板中。"
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "t": "VectorCraft 中的徽标图稿，编辑时保留了路径。"
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，显示分层的山脊和一轮太阳，其中心对齐到目标中点；各个矢量路径保留在“图层”面板中。"
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -197,8 +197,8 @@
       "t": "**如果要用绘图板完成字体或插画项目，请先测试。**VectorCraft 的问题追踪页面上有用户反馈点击无响应、线条不响应压感的问题，不过一位 Linux 用户表示，更新后问题解决了。"
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "t": "我们自己没有测试绘图板。用鼠标制作徽标时，这个问题就没那么重要。"
+      "h": "f1192d094d41",
+      "t": "我们自己没有测试过平板电脑。用户还反映，在 Mac 上需要重新映射图层堆叠快捷键，而且信封扭曲后控制点可能会卡住，因此请先在小型图稿上测试日常使用的快捷键。"
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -375,6 +375,50 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 显示描摹后的蝴蝶，翅膀上部有一块棕色区域"
+    },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "t": "**留意 alpha 阶段在文字和导出方面的问题。** 用户反映缺少可变字体滑块，粘贴的 Illustrator 文字会拆成多行，PDF 中的描边不均匀，SVG 中缺失字体的文字后面会出现粉色方框。"
+    },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "t": "在 Agent-Native 中，有两个只读模组可帮助您在导出前优化图标：Compare gaps 会标出一排或一列形状中间距异常的空隙；Flag fractional edges 会描出边缘落在导出比例下非整数像素位置的形状。"
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "t": "它处理排版、印刷文件和自动化的表现如何？"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "t": "**VectorCraft 具备纸面印刷的基本功能，但在承诺交付前，请先测试字体和 PDF。** 它支持 PDF/X 导出、可重复使用的文本样式和分色预览；我们在分色预览中单独查看了青色油墨，没有实际打印。"
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "t": "用户反映缺少可变字体滑块，粘贴时带样式的 Illustrator 文字会拆成多行，而且导出的 PDF 中会出现不均匀的描边过渡。在我们的 SVG 往返测试中，缺失的字体还会导致文字后面出现粉色方框。"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "t": "对于开发者或 AI 工作流，VectorCraft 的独立命令行应用包含一个"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "t": "MCP 服务器"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "t": "，可用于绘制和检查图稿。我们检查了相关代码，但没有运行服务器。"
+    },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "t": "VectorCraft 可导出 SVG、PNG 和 PDF。Illustrator 可导出 SVG 和 PDF；我们尚未确认 Illustrator 是否支持导出 PNG。"
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "t": "两款应用都支持在打印前预览单独的油墨颜色。在 VectorCraft 的分色预览中，青色会以灰度显示；我们没有用它实际打印。"
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "t": "两款应用都支持渐变网格，可在表面实现柔和的色彩融合。我们自己没有测试过 VectorCraft 的渐变网格。"
     }
   }
 }

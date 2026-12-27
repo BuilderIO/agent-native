@@ -97,8 +97,8 @@
       "t": "会要求第一个使用者创建管理员账户。我们在一台离线 Linux 服务器上创建了账户。我们根据 OpenAI Cookbook 中的食谱数据创建了 10 段各含两条消息的聊天记录，并将它们保存为 ChatGPT 的 conversations.json 格式。Open WebUI 0.14.3 在 Linux 上成功导入了全部 10 段。我们检查了保存的标题、每段聊天中的两条消息、发言者和消息顺序。我们没有测试直接导入 ZIP、附件或将聊天记录迁回 ChatGPT。"
     },
     "rev:open-webui:method[1][0]": {
-      "h": "fcb56ccd1381",
-      "t": "这里列出的功能和限制来自 Open WebUI 与 OpenAI 的文档。人们如何使用这些应用的示例来自 Hacker News。"
+      "h": "024f5c7f08c3",
+      "t": "此处介绍的功能和限制来自 Open WebUI 和 OpenAI 的文档，以及 Agent-Native 版本公开的发布配置。应用的使用示例来自 Hacker News 和 Bluesky。"
     },
     "rev:open-webui:method[2][0]": {
       "h": "b2ebe964c5ff",
@@ -375,6 +375,286 @@
     "gr:reviews/open-webui:Gemini:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "rev:open-webui:story:models-and-tools.heading": {
+      "h": "b75eb49e2ada",
+      "t": "一套 Open WebUI 能供多种模型、工具和多人使用吗？"
+    },
+    "rev:open-webui:story:models-and-tools.b[0].t[0]": {
+      "h": "9d3e6cca2e61",
+      "t": "**可以，您可以在聊天过程中切换模型、保存可重复使用的助手，并让家庭成员或团队共用一台服务器。**输入 /model 即可更改接下来回答问题的模型，无需新建对话。"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+      "h": "bd5c4d03f407",
+      "t": "您可以"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "保存包含专属提示词、文件和工具的模型"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "，在浏览器中运行"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
+      "h": "72896fa84ae8",
+      "t": "，使用固定的一组软件包，并设置"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
+      "h": "a193def6141b",
+      "t": "定时自动化任务"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
+      "h": "e3fe38a0b43e",
+      "t": "。用户还提到，他们会与家人共用家用服务器账户，也会为团队连接 MCP 工具。"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+      "h": "7d993993bb6a",
+      "t": "**需要注意：**自托管比普通聊天窗口更繁琐。有用户表示，Docker 下载量太大，让他们放弃了安装；即使所有模型都托管在别处，内存占用也接近 1 GB。此外，共用服务器的管理员可能可以查看其他用户的聊天记录。"
+    },
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native 版本离线启动，默认关闭更新检查和遥测功能，因此在设置中添加连接之前，不会联系任何模型服务商。"
+    },
+    "rev:open-webui:story:models-and-tools.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:open-webui:story:models-and-tools.credit[1]": {
+      "h": "e923bc47d1e1",
+      "t": "Open WebUI 可重复使用的模型"
+    },
+    "rev:open-webui:story:models-and-tools.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:models-and-tools.credit[3]": {
+      "h": "87bd10899a28",
+      "t": "浏览器代码执行"
+    },
+    "rev:open-webui:story:models-and-tools.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:models-and-tools.credit[5]": {
+      "h": "a193def6141b",
+      "t": "定时自动化任务"
+    },
+    "rev:open-webui:story:models-and-tools.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:open-webui:story:extra-setup.heading": {
+      "h": "37bb938f14cf",
+      "t": "在 Open WebUI 中使用 ChatGPT 的哪些功能需要额外设置？"
+    },
+    "rev:open-webui:story:extra-setup.b[0].t[0]": {
+      "h": "1f13ce8741a4",
+      "t": "**网页搜索、图像生成和移动端访问都需要额外设置。**在 ChatGPT 中，登录后即可使用这些功能。"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[0]": {
+      "h": "6a67cb370030",
+      "t": "管理员需要启用"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[1]": {
+      "h": "185474f7f146",
+      "t": "网页搜索"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[2]": {
+      "h": "90d91adfdb78",
+      "t": "，其中一种选项无需密钥；而"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[3]": {
+      "h": "612bd3010bd5",
+      "t": "图像生成"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[4]": {
+      "h": "69a237a2e4d1",
+      "t": "则需要连接外部图像服务。有几位用户表示，搜索结果不太理想，或是很难让图像工具与本地模型配合使用。"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[0]": {
+      "h": "ee171682db88",
+      "t": "Open WebUI 提供"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[1]": {
+      "h": "9422da61b28f",
+      "t": "语音模式"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[2]": {
+      "h": "b2e80c2d5595",
+      "t": "，也可以将摄像头画面作为静态图片分享给视觉模型；ChatGPT 则在 Plus 版中提供实时视频功能。在手机上，只有手机能连接到服务器时，才能通过浏览器使用 Open WebUI。有些用户会通过 Tailscale 连接，也有人觉得在 iOS 上使用不太方便。"
+    },
+    "rev:open-webui:story:extra-setup.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "rev:open-webui:story:extra-setup.credit[1]": {
+      "h": "e60274735a23",
+      "t": "Open WebUI 网页搜索"
+    },
+    "rev:open-webui:story:extra-setup.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:extra-setup.credit[3]": {
+      "h": "612bd3010bd5",
+      "t": "图像生成"
+    },
+    "rev:open-webui:story:extra-setup.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:open-webui:story:extra-setup.credit[5]": {
+      "h": "9422da61b28f",
+      "t": "语音模式"
+    },
+    "rev:open-webui:story:extra-setup.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:open-webui:qa[5][0]": {
+      "h": "493ea9c94a44",
+      "t": "可以为 Open WebUI 添加缺少的工具吗？"
+    },
+    "rev:open-webui:qa[5][1]": {
+      "h": "e236d6edc1ae",
+      "t": "**Compare answers 和 Collect code 这两个模组开箱即用。**Compare answers 会标出两条回复在词语或行上的差异；Collect code 会将一条回复中的所有代码块保存到同一个 Markdown 文件中。"
+    },
+    "rev:open-webui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "什么是模组"
+    },
+    "rev:open-webui:rep:fb[0].love": {
+      "h": "e769facad95d",
+      "t": "功能丰富，集于一处。有人称它作为应用“遥遥领先”，因为它提供代码、搜索、语音、图像和记忆功能。另一位用户表示，它对 Django 问题的回答“非常到位”。"
+    },
+    "rev:open-webui:rep:fb[0].miss": {
+      "h": "e2c86c7e2a69",
+      "t": "速度和界面布局。有人说，在浏览器中“按下按键到文字输入之间有 1 秒多延迟”。还有人说“侧边栏乱得像丛林，找聊天记录很费劲”。"
+    },
+    "rev:open-webui:rep:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "遥遥领先"
+    },
+    "rev:open-webui:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:open-webui:rep:fb[0].q[1].text": {
+      "h": "89b059a8e352",
+      "t": "最近我通常没做那种适合向 ChatGPT 求助的 Python 编程，不过刚才我试着用 Django 做一件很久没做过的事，就问了 ChatGPT，它的回答非常到位。"
+    },
+    "rev:open-webui:rep:fb[0].q[1].source": {
+      "h": "dbeb01cb6c95",
+      "t": "Bluesky，2023 年 3 月"
+    },
+    "rev:open-webui:rep:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "按下按键到文字输入之间有 1 秒多延迟"
+    },
+    "rev:open-webui:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:open-webui:rep:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "侧边栏乱得像丛林，找聊天记录很费劲"
+    },
+    "rev:open-webui:rep:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:open-webui:rep:fb[1].love": {
+      "h": "2bc9a1ad7f11",
+      "t": "有人称它是“比 ChatGPT 本身更好的 ChatGPT 界面”，还有人称赞离线 Ollama 配置，认为它适合对隐私敏感的工作，“很难找到更好的选择”。\n\n一个使用自有模型的团队表示，它“很容易部署和维护”。"
+    },
+    "rev:open-webui:rep:fb[1].miss": {
+      "h": "bc5dac7a1e7d",
+      "t": "作为聊天窗口来说，它有点笨重。有人下载了好几 GB 的依赖项后放弃了，另一个人则提到“庞大的 Docker 镜像”和界面上的不足。\n\n还有人发现，即使所有模型都托管在别处，它仍然占用了“惊人的 960 MB”内存。"
+    },
+    "rev:open-webui:rep:fb[1].q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "我一直在用 Open WebUI，体验非常惊艳，它的 ChatGPT 界面比 ChatGPT 本身还好用！"
+    },
+    "rev:open-webui:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:open-webui:rep:fb[1].q[1].text": {
+      "h": "2e78a18a7abd",
+      "t": "Ollama + Open WebUI 能在消费级硬件上完全离线运行，带来类似 ChatGPT 的体验。对于隐私敏感的工作，或是不想承担 API 费用、只想自己折腾一番的情况，它很难被超越。"
+    },
+    "rev:open-webui:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky，2026 年 3 月"
+    },
+    "rev:open-webui:rep:fb[1].q[2].text": {
+      "h": "355a5a8b7469",
+      "t": "它的功能很全面，对 MCP 的支持也不错，而且很容易部署和维护。"
+    },
+    "rev:open-webui:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:open-webui:rep:fb[1].q[3].text": {
+      "h": "5e23505469ea",
+      "t": "我经常使用 Open WebUI，但它有些方面还有欠缺（界面、庞大的 Docker 镜像），而且它专注于商业化，这让我不太想为它做贡献。"
+    },
+    "rev:open-webui:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:open-webui:note:web-search": {
+      "h": "cc629f42bc8b",
+      "t": "Open WebUI 管理员需要启用网页搜索；其中一种搜索选项无需密钥。ChatGPT 默认会搜索网页。"
+    },
+    "rev:open-webui:note:ask-about-picture": {
+      "h": "9ca5754a73a4",
+      "t": "Open WebUI 需要使用能够识别图片的模型。"
+    },
+    "rev:open-webui:note:ask-documents": {
+      "h": "4a3736b42484",
+      "t": "ChatGPT 会将参考文件保存在项目中，而完整版本的 Open WebUI 会将它们保存在知识库中。Agent-Native 版本不包含文档搜索功能。"
+    },
+    "rev:open-webui:note:make-images": {
+      "h": "c92604fc8fef",
+      "t": "ChatGPT 的免费套餐对图片数量有限制。Open WebUI 只有在连接外部图片服务后才能生成图片。"
+    },
+    "rev:open-webui:note:voice": {
+      "h": "bffd4fad1c87",
+      "t": "在 ChatGPT 中，通话时使用实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享给视觉模型。"
+    },
+    "rev:open-webui:note:phone": {
+      "h": "44fcc9e9368e",
+      "t": "ChatGPT 提供 iPhone 和 Android 应用。如果手机能访问你的服务器，Open WebUI 就能在手机浏览器中打开。"
+    },
+    "rev:open-webui:note:group-chats": {
+      "h": "cb2c9d147ee5",
+      "t": "ChatGPT 称之为项目。Open WebUI 称之为文件夹。"
+    },
+    "rev:open-webui:note:memory": {
+      "h": "b7debf63c1c4",
+      "t": "两者都支持查看和删除它们在不同聊天中记住的内容。"
+    },
+    "rev:open-webui:note:run-python": {
+      "h": "1a99c0217189",
+      "t": "Open WebUI 会在浏览器中运行 Python，并使用一组固定的软件包。"
+    },
+    "rev:open-webui:note:reusable-assistant": {
+      "h": "e1447bdcc4e8",
+      "t": "OpenAI 于 December 11, 2026 停用了标准套餐中的自定义 GPT，并引导用户使用插件。Open WebUI 可以保存带有专属提示词、文件和工具的模型。"
+    },
+    "rev:open-webui:note:scheduled-prompts": {
+      "h": "e14d3e4ef7ee",
+      "t": "ChatGPT 的免费套餐最多允许三个任务同时运行。Open WebUI 内置定时自动化功能。"
+    },
+    "rev:open-webui:note:local-model": {
+      "h": "542afb1dd604",
+      "t": "ChatGPT 只能运行 OpenAI 托管的模型。Open WebUI 可以连接本地模型或托管服务商。"
     }
   }
 }

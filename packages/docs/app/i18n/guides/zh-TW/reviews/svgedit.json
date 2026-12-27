@@ -45,8 +45,8 @@
       "t": "**SVG-Edit 適合修整**形狀、曲線、文字、圖層和漸層。若您需要從一個形狀中裁出另一個形狀、描摹圖片，或處理多個畫板，請使用 VectorCraft 或 Illustrator。"
     },
     "rev:svgedit:takeaway": {
-      "h": "f0ac2d8e4bef",
-      "t": "**偶爾需要修整時，請使用 SVG-Edit。**維護者正在尋找接手人選，因此請避免長期依賴它。\n\n製作新作品請選擇 VectorCraft；處理客戶檔案和印刷品請選擇 Illustrator。"
+      "h": "c26d7530d7be",
+      "t": "**偶爾需要修補網頁 SVG 時，請使用 SVG-Edit**，例如想替形狀換色、修正標籤，或直接在瀏覽器中編輯標記。\n\n**要製作新標誌或多頁作品，請選 VectorCraft 或 Inkscape**，因為 SVG-Edit 無法互相切割形狀、描繪相片或匯出向量 PDF。處理原生 .ai 客戶檔案和印刷工作時，請繼續使用 Illustrator。\n\nSVG-Edit 的維護者在 2026 年 12 月宣布正在尋找接手者，因此請避免以它建立長期工作流程。"
     },
     "rev:svgedit:feedback": {
       "h": "b95ce3711e5c",
@@ -173,8 +173,8 @@
       "t": "SVG-Edit 能替圖示換色嗎？"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "9cb9b05df034",
-      "t": "**可以，而且很適合快速更改一次顏色。** 直接開啟 SVG，不要匯入；接著選取圖形，並從色彩列挑選顏色。"
+      "h": "6b2f9121d7ba",
+      "t": "**可以，而且很適合快速改一次顏色。** 請直接開啟 SVG，不要匯入，這樣每個部分都能保持可選取；接著點選形狀，並從色彩列挑選顏色。\n\n如果您需要在 Agent-Native 中一次更新整個圖示裡相同的純色，可使用選用的 Select matching paint 模組，選取所有使用完全相同填滿色或筆畫色的未鎖定形狀。"
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -265,8 +265,8 @@
       "t": "在 SVG-Edit 中，您需要分別設定每段文字的格式。"
     },
     "rev:svgedit:note:see-each-ink-before-printing": {
-      "h": "ea21723e3f19",
-      "t": "適合用於稱為專色的預混油墨，也能找出可能會用錯油墨印刷的文字。"
+      "h": "b971a8e2320c",
+      "t": "Illustrator 可預覽印刷用的個別油墨，例如特別色。SVG-Edit 沒有油墨分色預覽。"
     },
     "rev:svgedit:note:pdf-x-files-for-printers": {
       "h": "60ca3a3aed61",
@@ -343,6 +343,58 @@
     "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "使用心得太少"
+    },
+    "rev:svgedit:v.good[2]": {
+      "h": "41fa67891580",
+      "t": "**不用安裝，儲存也很快。** 即使是有 19,533 個形狀的詳細地圖，SVG-Edit 也能在幾秒內替形狀換色並儲存 SVG。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.heading": {
+      "h": "1273d3f2b3a4",
+      "t": "可以取消群組並調整匯入圖稿的曲線嗎？"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
+      "h": "c9e968c5ba38",
+      "t": "**可以，您可以取消形狀群組來編輯標籤或曲線，但請在完成後檢查檔案。** 在 SVG-Edit 中，鋼筆工具稱為 Path 工具；在群組上按右鍵即可取消群組，然後編輯個別部分。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
+      "h": "9ee4cf418788",
+      "t": "在我們的回存測試中，20 個 Illustrator SVG 有 13 個在編輯並於 Illustrator 重新開啟後看起來正常，但其中兩個的文字被拆成更多部分。大多數問題與顏色或陰影有關。"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
+      "h": "9f7058598614",
+      "t": "在 SVG-Edit 的錯誤追蹤頁面上，使用者也回報匯入的圖稿會損壞，或取消群組後控制點會偏移；在 Linux 上縮放時，曲線控制把手也會移動。取消複雜圖稿的群組前，請先備份原始 SVG。"
+    },
+    "rev:svgedit:story:limits-and-print.heading": {
+      "h": "881b3d3da2dd",
+      "t": "SVG-Edit 在標誌和印刷工作上有哪些限制？"
+    },
+    "rev:svgedit:story:limits-and-print.b[0].t[0]": {
+      "h": "9568412624c1",
+      "t": "**請用 SVG-Edit 修補單一畫布的網頁圖稿，不要用來處理完整的品牌或印刷專案。** 它無法合併或互相切割形狀、將相片描繪成向量、重複使用文字樣式，也無法在單一檔案中放入多個畫板。"
+    },
+    "rev:svgedit:story:limits-and-print.b[1].t[0]": {
+      "h": "b79bdb85acca",
+      "t": "它匯出的 PDF 會嵌入扁平化的點陣圖，而非可編輯的向量，也沒有供印刷廠使用的 PDF/X 或油墨分色預覽。在 Linux 上，我們的測試瀏覽器也封鎖了 SVG-Edit 的 Save As 視窗。"
+    },
+    "rev:svgedit:qa[4][0]": {
+      "h": "5b0066994991",
+      "t": "可以一次替所有相同顏色的形狀換色嗎？"
+    },
+    "rev:svgedit:qa[4][1]": {
+      "h": "96c5095ee3bf",
+      "t": "**可以，請使用 Agent-Native 中選用的 Select matching paint 模組。** 選取一個形狀，就能選取其他所有共用完全相同純色填滿色或筆畫色、且目前可見並未鎖定的形狀。"
+    },
+    "rev:svgedit:qa[4][2]": {
+      "h": "459c04be92fe",
+      "t": "Select matching paint 模組"
+    },
+    "rev:svgedit:note:several-artboards-in-one-file": {
+      "h": "b57d2510bcac",
+      "t": "Illustrator 支援在一個檔案中使用多個畫板。SVG-Edit 一次只能處理一個畫布。"
+    },
+    "rev:svgedit:note:export-artwork": {
+      "h": "f7a692a65bf5",
+      "t": "SVG-Edit 可儲存 SVG，也可匯出 PNG 或扁平化的 PDF。Illustrator 可匯出 SVG 和 PDF；我們尚未確認 Illustrator 是否支援匯出 PNG。"
     }
   }
 }

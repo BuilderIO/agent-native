@@ -89,8 +89,8 @@
       "t": "ثلاث مهام افتراضية في عرض اليوم ضمن Super Productivity. يؤدي فتح لوحة التفاصيل لمهمة Draft field report إلى ضبط أولويتها على High، ثم إعادتها إلى None وإغلاق اللوحة."
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "8f73792b6b9c",
-      "t": "اعتمد وصفنا لـ Super Productivity على أدلته. لم ننقل حساب Todoist حقيقيًا."
+      "h": "cc08fee1bdc2",
+      "t": "يستند وصفنا لـ Super Productivity إلى أدلته، وملاحظات البناء المحلي لـ Agent-Native، وآراء المستخدمين في متجر تطبيقات Linux وBluesky وLemmy وMac App Store. لم ننقل حساب Todoist حقيقيًا."
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -197,8 +197,8 @@
       "t": "هل Super Productivity مجاني فعلًا؟"
     },
     "rev:super-productivity:qa[0][1]": {
-      "h": "dccc122ad556",
-      "t": "نعم. لا توجد نسخة مدفوعة ولا إعلانات ولا حاجة إلى حساب. ويمكن لمن يرغب التبرع لدعم التطبيق."
+      "h": "37fb37d718a4",
+      "t": "**نعم، من دون نسخة مدفوعة أو إعلانات أو حساب.** ويمكن لمن يرغب التبرع."
     },
     "rev:super-productivity:qa[0][2]": {
       "h": "5a6b4c6a1ee7",
@@ -209,8 +209,8 @@
       "t": "هل يعمل Super Productivity دون اتصال بالإنترنت؟"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "61a5aeb2f369",
-      "t": "نعم. يحتفظ تطبيق سطح المكتب بمهامك على جهاز الكمبيوتر. تحتاج إلى اتصال بالإنترنت فقط للمزامنة أو لاستيراد العمل من خدمات مثل GitHub."
+      "h": "738ba5787531",
+      "t": "**نعم.** يحتفظ تطبيق سطح المكتب بمهامك على جهازك، ولا تحتاج إلى اتصال إلا للمزامنة أو لاستيراد العمل من خدمات مثل GitHub."
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -221,8 +221,8 @@
       "t": "هل يعمل Super Productivity مع Jira وGitHub؟"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "f86392dca43b",
-      "t": "نعم. يمكنه استيراد العناصر من كليهما ومن أدوات مشابهة أخرى."
+      "h": "076647e4f9be",
+      "t": "**نعم.** يستورد المشكلات من Jira وGitHub وعدة أدوات تتبّع مشابهة، ويذكر المستخدمون أنه يسجّل الوقت المسجّل في Jira."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -233,8 +233,8 @@
       "t": "هل يمكن لـ Super Productivity تذكيري بمهمة؟"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "96efa1858664",
-      "t": "نعم، مجانًا، ويمكنك اختيار الوقت. على iPhone، لا تصل التذكيرات المحددة على جهاز آخر إلا بعد فتح التطبيق؛ وفي Todoist، يغطي إعداد واحد كل المهام مجانًا، بينما يتطلب تعيين تذكير منفصل لكل مهمة اشتراك Pro."
+      "h": "cae8c5b5a5bb",
+      "t": "**نعم، مجانًا، وفي الوقت الذي تختاره.** على iPhone، لا تظهر التذكيرات التي أُعدّت على جهاز آخر إلا بعد فتح التطبيق. في Todoist، يغطي إعداد واحد كل المهام مجانًا، أما تعيين تذكير منفصل لكل مهمة فيتطلب Pro."
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -245,8 +245,8 @@
       "t": "ما الفرق في نسخة Agent-Native من Super Productivity؟"
     },
     "rev:super-productivity:qa[4][1]": {
-      "h": "039052a7ad8d",
-      "t": "تُبقي نسخة Agent-Native المهام على جهاز الكمبيوتر الذي تثبّتها عليه، ولا يمكنها الاتصال بخدمة مزامنة. استخدم النسخة الكاملة إذا أردت أن تتطابق مهام هاتفك."
+      "h": "b939c4ca7993",
+      "t": "**يحتفظ بالمهام على جهاز واحد ولا يمكنه الاتصال بخدمة مزامنة.** تظل مهامك المحلية كما هي عند إضافة التعديلات أو إزالتها، ويمكنك استخدام النسخة الكاملة من الشركة المطوّرة إذا أردت مزامنة هاتفك."
     },
     "rev:super-productivity:qa[4][2]": {
       "h": "471f3512531c",
@@ -319,6 +319,134 @@
     "gr:reviews/super-productivity:Todoist:Performance.st": {
       "h": "f83d298e6751",
       "t": "لم يُقيّم بعد"
+    },
+    "rev:super-productivity:story:integrations-and-focus.heading": {
+      "h": "ca8b469df39f",
+      "t": "ما مدى كفاءته في جلسات التركيز والاختصارات وأدوات تتبّع المشكلات؟"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
+      "h": "3c09b361a61e",
+      "t": "**يضيف Super Productivity جلسات تركيز مدمجة وروابط لأدوات تتبّع المشكلات، لكن إدخال التواريخ بسرعة يتطلب دقة أكبر من Todoist.** فعّل "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
+      "h": "047cfdebdd83",
+      "t": "وضع التركيز"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[2]": {
+      "h": "ab899ea7b227",
+      "t": " في الإعدادات لاستخدام جلسات محددة بوقت تتخللها استراحات، و"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[3]": {
+      "h": "29d175711059",
+      "t": "عرض الجدول"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[4]": {
+      "h": "86d087ed1594",
+      "t": " لاستخدام تقويم مدمج يحتفظ به Todoist لمستخدمي Pro."
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
+      "h": "d833039be85e",
+      "t": "لفهم التواريخ المكتوبة، يتعرّف Super Productivity على عبارات مثل “every friday” أو “next tuesday 10am” عند إضافة @ قبلها فقط. كما يستورد المشكلات من "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
+      "h": "1d85814fcc90",
+      "t": "Jira وGitHub وأدوات تتبّع مشابهة"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[2]": {
+      "h": "b714fd8cb051",
+      "t": "، ويذكر المستخدمون أنه يسجّل الوقت المسجّل مباشرةً في Jira مع إبقاء البيانات على أجهزتهم."
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
+      "h": "e9d25a96bf54",
+      "t": "**لكن:** تتطلب المزامنة بين الأجهزة إعدادًا يدويًا عبر Dropbox أو WebDAV أو خادم محلي، وفقد أحد المستخدمين إمكانية تعديل المهام بعد مزامنة ملف عبر Nextcloud. وأفاد مستخدم آخر بتعطّل التطبيق عند تصغيره أثناء وضع التركيز."
+    },
+    "rev:super-productivity:qa[5][0]": {
+      "h": "75ae0d1d16cf",
+      "t": "هل يمكنني إضافة أداة ناقصة إلى Super Productivity؟"
+    },
+    "rev:super-productivity:qa[5][1]": {
+      "h": "1e1b1492e0d0",
+      "t": "**تتوفر تعديلات الالتقاط السريع وToday three وإعادة جدولة المهام المتأخرة للاستخدام مباشرةً.** وتضيف إدخال المهام في سطر واحد باستخدام تواريخ طبيعية، وتثبيت ما يصل إلى ثلاث أولويات مع طي البقية، وإعادة جدولة المهام المرنة الفائتة دفعة واحدة من دون تغيير المواعيد النهائية الثابتة."
+    },
+    "rev:super-productivity:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "ما المقصود بالتعديلات؟"
+    },
+    "rev:super-productivity:rep:fb[0].love": {
+      "h": "7b9a268d30fb",
+      "t": "**يتعامل Todoist بموثوقية مع المهام المتكررة والجداول طويلة الأمد.** يقول أحد المستخدمين إن المهام المتكررة جعلته «متمسكًا بـ Todoist»، ويقول آخر إنه بعد الإعداد «يعمل بسلاسة، خصوصًا مع المهام المنزلية المتكررة»."
+    },
+    "rev:super-productivity:rep:fb[0].miss": {
+      "h": "fc7c8961bc64",
+      "t": "**تواريخ البدء ومشكلات مزامنة التقويم.** يقضي أحد المستخدمين ساعات أسبوعيًا في محاولة تجاوز غياب تواريخ البدء، ولاحظ آخر أن مزامنة Google Calendar جعلت «العناصر القديمة تظهر مجددًا على أنها غير مكتملة»."
+    },
+    "rev:super-productivity:rep:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "المهام المتكررة أو المهام البعيدة في المستقبل هي ما يجعلني متمسكًا بـ Todoist."
+    },
+    "rev:super-productivity:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].text": {
+      "h": "bdf2984794dd",
+      "t": "بالنسبة إلى المهام تحديدًا، يعجبني Todoist كثيرًا. قد يكون إعداده متعبًا قليلًا، لكن بعد إعداده يعمل بسلاسة، خصوصًا مع المهام المنزلية المتكررة."
+    },
+    "rev:super-productivity:rep:fb[0].q[1].source": {
+      "h": "8da06752f9a2",
+      "t": "Bluesky، مارس 2024"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].text": {
+      "h": "2de32f3ee17d",
+      "t": "أقضي ساعات لا بأس بها كل أسبوع في محاولة تجاوز غياب تواريخ البدء في Todoist ههه."
+    },
+    "rev:super-productivity:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News، 2021"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].text": {
+      "h": "acebef64f198",
+      "t": "لسبب ما، لا يعمل Todoist لدي كما ينبغي مؤخرًا. أظن أن تكامل Google Calendar هو السبب، إذ جعل عناصر قديمة تظهر فجأة على أنها غير مكتملة. لكنني أعددته وكان يعمل جيدًا بهذه الطريقة لنحو 11 شهرًا..."
+    },
+    "rev:super-productivity:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky، أبريل 2024"
+    },
+    "rev:super-productivity:rep:fb[1].love": {
+      "h": "37d67b7e6bb9",
+      "t": "**يساعد Super Productivity في التخطيط لليوم وتتبع الوقت.** يقول أحد المستخدمين إنه يجعل الأمرين «أسهل بكثير»، ويوصي به مستخدم آخر بعد استخدامه يوميًا لمدة شهرين."
+    },
+    "rev:super-productivity:rep:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**وضع تركيز أكثر استقرارًا.** في 2026، ذكر أحد المستخدمين أن التطبيق يتعطل عند تصغيره في وضع التركيز."
+    },
+    "rev:super-productivity:rep:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "يجعل تتبع وقتي والتخطيط ليومي أسهل بكثير."
+    },
+    "rev:super-productivity:rep:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "متجر تطبيقات Linux، 2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].text": {
+      "h": "9b44e62bc7b5",
+      "t": "أستخدم تطبيق «Super Productivity» مفتوح المصدر للإنتاجية منذ 2 شهرين، وأوصي به بشدة."
+    },
+    "rev:super-productivity:rep:fb[1].q[1].source": {
+      "h": "728c73559467",
+      "t": "Bluesky، فبراير 2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "عند استخدام وضع التركيز، يؤدي تصغير التطبيق إلى تعطّله واختفائه."
+    },
+    "rev:super-productivity:rep:fb[1].q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "متجر تطبيقات Linux، 2026"
+    },
+    "rev:super-productivity:note:priorities": {
+      "h": "d0fab25dc1b0",
+      "t": "يمنح كل تطبيق المهمة مستوى أولوية. لدى Todoist أربعة مستويات، بينما تتوفر في Super Productivity مستويات High وMedium وLow."
     }
   }
 }
