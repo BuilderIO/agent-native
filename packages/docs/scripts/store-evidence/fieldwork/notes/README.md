@@ -69,4 +69,31 @@ On December 26, 2026, we pasted a synthetic 176,271-word guide into a new local 
 
 We repeated the copy in a fresh notebook with the same guide. We clicked inside the note, pressed Command+A twice and checked that NoteCraft said “The whole page is selected.” We clicked Copy on the Home tab and checked the plain text. After excluding the date and time NoteCraft added, the remaining 174,939 words matched the guide exactly with the table rows removed. We didn’t test pasting into another app.
 
-That left two comparable jobs, opening the note and finding a word. A speed grade needs three.
+## A long note in NoteCraft and AFFiNE
+
+On December 26, 2026, we compared NoteCraft 0.0.42 and AFFiNE 0.27.4 in their standalone Mac apps. We used one Mac mini with an M4, 16 GB of memory and macOS 26.6.2. Both apps ran locally without accounts. We didn’t sign in to Microsoft OneNote, so it has no time or grade here. This test is separate from the Apple Notes and Notion comparisons.
+
+We needed three comparable jobs. Plain-text copying lost the table words described above. We considered timing import, but NoteCraft opened the imported note automatically. We couldn’t separate that work from the opening job. Before timing anything, we chose HTML export instead. Both apps produced a complete file, and at least one took a second or more in practice, so we kept HTML. Shorter notes may feel much closer.
+
+We imported the same 955,327-byte Markdown guide into fresh workspaces before timing. It contained 176,271 words, including 1,332 in 672 cells across 32 tables. We ran one practice pair, then three counted pairs on the same boot. NoteCraft went first in rounds 1 and 3, AFFiNE in round 2. All times below are milliseconds, rounded to two decimal places.
+
+| App and job     |  Round 1 |  Round 2 |  Round 3 |   Median |
+| --------------- | -------: | -------: | -------: | -------: |
+| NoteCraft, open |   268.76 |   263.64 |   259.17 |   263.64 |
+| AFFiNE, open    | 17330.22 | 17533.97 | 17608.19 | 17533.97 |
+| NoteCraft, find |   561.58 |   588.33 |   574.83 |   574.83 |
+| AFFiNE, find    |  1908.98 |  1890.19 |  1905.27 |  1905.27 |
+| NoteCraft, HTML |   195.69 |   190.69 |   191.89 |   191.89 |
+| AFFiNE, HTML    |  1825.15 |  1750.65 |  1560.96 |  1750.65 |
+
+- **Open.** With a blank page selected in NoteCraft or All docs visible in AFFiNE, we clicked the saved guide. We waited for the heading, opening sentence and first screen of body text.
+- **Find.** From the top of the note, we entered “marigold” all at once in the empty in-page Find box. We waited for the last sentence and the single confirmed match.
+- **Export.** We timed NoteCraft from Review export until Write reviewed export was ready, and AFFiNE from Export to HTML until the Save sheet was ready. We added the time from the final confirmation to the finished file. This excludes our time choosing a destination and confirming. We checked the file every 10 ms and excluded the two seconds used to confirm that its size and modification time had stopped changing. Every counted export contained all the words in order and matched every table cell.
+
+For the screen jobs, we counted the first correct picture that stayed still for 200 ms, excluding that wait. We allowed up to 0.05% of pixels in the measured area to change by more than three levels per color channel. A second reader saw shuffled pictures without the times and correctly classified all 20, including the incomplete examples. Adding 17 ms or 57 ms to the screen times in either app or both changed no letter, winner or qualifying job.
+
+We checked other programs’ share of processor time around each job. It had to stay below 40% and differ by no more than 10 percentage points between apps. The first attempt at round 3 was void because the export difference was 10.38 points. We repeated the whole pair in the same order. The difference was 8.66 points on the repeat. Only that repeat appears above.
+
+For each job, we gave full credit up to 100 ms beyond the faster median. We divided each time by that allowance plus the faster median, with a minimum ratio of one, and divided 100 by the geometric mean of the three ratios. NoteCraft scored 100 (A) and AFFiNE 10.7 (D). Each job still took at least a second in one app when we left out any round. AFFiNE’s HTML times varied by more than 15%, but even the fastest and slowest combinations couldn’t change a letter, so we stopped at three rounds.
+
+AFFiNE 0.27.4 crashed when we quit it after timing in this offline setup. We checked both final HTML files again after quitting. Both still contained all 176,271 words and all 32 tables.

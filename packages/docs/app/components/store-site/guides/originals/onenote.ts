@@ -1,3 +1,4 @@
+import { onenotePerformance } from "../onenote-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,6 +6,7 @@ export const onenote: OriginalGuide = {
   slug: "onenote",
   name: "Microsoft OneNote",
   icon: "/store-preview/brands/onenote.png",
+  performance: onenotePerformance,
   plans:
     "**OneNote for the web is free with a Microsoft account.** Checked December 2026.",
   slides: [
