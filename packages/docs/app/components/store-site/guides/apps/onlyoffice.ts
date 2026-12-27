@@ -281,7 +281,8 @@ export const onlyoffice: AppGuide = {
       "Word has dictation built in. ONLYOFFICE has a plugin for it that works in the web version in Chrome, not in the desktop app.",
     "document-translation":
       "Word has a built-in document translation command. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI.",
-    "runs-on-linux": "ONLYOFFICE offers a Linux desktop app.",
+    "runs-on-linux":
+      "ONLYOFFICE offers a Linux desktop app. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
     "live-coauthoring":
       "Word offers this for files in OneDrive or SharePoint. ONLYOFFICE offers it through its own cloud, a service such as Nextcloud or your own server.",
     "spelling-and-grammar":

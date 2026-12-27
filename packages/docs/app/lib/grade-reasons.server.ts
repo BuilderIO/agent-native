@@ -556,7 +556,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
       "User feedback": {
@@ -578,7 +578,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
@@ -725,7 +725,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two because we don’t have the same photo library set up in both.",
+          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
       },
     },
@@ -1084,15 +1084,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
+          "We didn’t sign in to OneNote, so we had no notebook there to time.",
+        status: "Not tested",
       },
     },
     NoteCraft: {
       Performance: {
         sentence:
           "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
@@ -2082,7 +2082,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two because we don’t have the same photo library set up in both.",
+          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
       },
     },
@@ -2167,7 +2167,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
       "User feedback": {
@@ -2189,7 +2189,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
@@ -2331,15 +2331,15 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
+          "We didn’t sign in to OneNote, so we had no notebook there to time.",
+        status: "Not tested",
       },
     },
     NoteCraft: {
       Performance: {
         sentence:
           "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:

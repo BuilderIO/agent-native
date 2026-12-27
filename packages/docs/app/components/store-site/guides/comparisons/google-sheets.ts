@@ -156,7 +156,7 @@ export const googleSheets: GuideData = {
         id: "print-sheet",
         name: "Print a sheet",
         values: ["unknown", "partial", "partial", "verified"],
-        note: "GridCraft lists the print area, orientation and scaling. In Agent-Native Desktop, nothing happened when we pressed Print, though the same web edition opened the print window in Chrome. Univer Sheets has printing only in its paid version. In Google Sheets, you can choose the area and orientation. We haven’t confirmed scaling there.",
+        note: "GridCraft lists the print area, orientation and scaling. In Agent-Native Desktop, nothing happened when we pressed Print, though the same web edition opened the print window in Chrome. Univer Sheets has printing only in its paid version. Google’s print instructions cover print area and orientation but don’t say whether you can fit a sheet on one page by scaling it.",
         sources: [
           "",
           "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/parity-checklist.md",
