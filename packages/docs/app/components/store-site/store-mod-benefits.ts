@@ -361,11 +361,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Cut quiet gaps** out of a recording while keeping each phrase in time with the other tracks.",
     points: [
-      "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
-      "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
+      "The shaded parts on the waveform show what will be removed before you apply.",
+      "Adjust Threshold to spare quiet words, Min gap to leave short pauses intact, and Fade to soften the cut edges.",
     ],
     howTo:
-      "Right-click an audio region and choose Strip silence. Review the waveform before choosing Apply.",
+      "Right-click an audio region and choose Strip silence. Review the shaded cuts, then choose Apply (or Cancel to leave it untouched).",
   },
   "opendaw-select-alternates": {
     intro:
