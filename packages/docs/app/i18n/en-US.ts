@@ -1391,7 +1391,8 @@ const enUS = {
       brave: "Block ads and trackers for faster, more private browsing.",
       univer: "Sort lists and calculate totals on your Mac.",
       mailspring: "Read mail from several accounts in one fast inbox.",
-      "code-server": "Open-source VS Code that runs in your browser.",
+      "code-server":
+        "Edit local projects in the open-source version of VS Code.",
       zed: "A high-performance, open-source code editor.",
       ghostty: "A fast, GPU-accelerated terminal with a native interface.",
       openclaw: "An open-source AI assistant on your own computer.",
