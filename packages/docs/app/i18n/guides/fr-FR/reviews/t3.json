@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · T3 Code 0.1.17 (Beta) · Mac, Windows et Linux"
     },
     "rev:t3:intro": {
-      "h": "2e7abc3da21b",
-      "t": "T3 Code est une boîte de réception gratuite et open source pour les agents de codage sur Mac, Windows et Linux, avec des applications mobiles. Elle s’adresse aux personnes qui jonglent avec plusieurs tâches d’agents et veulent voir en haut celle qui attend une réponse. Il n’existe pas de version hébergée : les agents s’arrêtent quand votre ordinateur s’éteint, contrairement à Conductor Cloud."
+      "h": "1241838f7065",
+      "t": "T3 Code est une boîte de réception gratuite pour les agents de codage, avec des applications mobiles pour suivre leur travail à distance. **Qu’est-ce qui permet au travail de continuer une fois votre ordinateur fermé ?**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -436,38 +436,6 @@
       "h": "b95d019c7781",
       "t": "pour gérer plusieurs agents sans quitter le terminal"
     },
-    "hl:t3[0].text": {
-      "h": "ec8c8ff8e9eb",
-      "t": "J’adore T3 code. Ça fonctionne comme une boîte de réception vide : les conversations en cours sont masquées jusqu’à ce que Claude ait besoin d’une réponse ou ait terminé."
-    },
-    "hl:t3[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[1].text": {
-      "h": "f778c07dd576",
-      "t": "J’utilise T3 Code depuis peu. J’utilise Conductor de façon intensive depuis un moment, mais T3 est excellent."
-    },
-    "hl:t3[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[2].text": {
-      "h": "a9564cbd662d",
-      "t": "J’ai essayé T3 code très brièvement, mais je l’ai trouvé trop buggé et il lui manquait des fonctionnalités que j’appréciais dans Claude Code Desktop."
-    },
-    "hl:t3[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:t3[3].text": {
-      "h": "4dda8053e375",
-      "t": "Conductor facilite vraiment le nettoyage des arbres de travail après l’archivage des espaces de travail. Les conversations annexes dans T3Code sont moins agréables que les onglets d’un espace de travail dans T3Code."
-    },
-    "hl:t3[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/t3:Conductor:Compatibility.s": {
       "h": "997f8e6be7d5",
       "t": "Sans compte Conductor, nous n’avons pas pu vérifier quelles instructions, sessions précédentes et quels réglages étaient conservés."
@@ -485,8 +453,8 @@
       "t": "Non testé"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "Nous n’avons pas encore comparé les temps de T3 Code et d’Emdash."
+      "h": "8980e52f8422",
+      "t": "Nous n’avons pas encore chronométré T3 Code et Emdash pour les comparer. Nos essais se sont arrêtés à cause d’erreurs dans nos instructions de test, et non d’un problème dans l’une ou l’autre des applications."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

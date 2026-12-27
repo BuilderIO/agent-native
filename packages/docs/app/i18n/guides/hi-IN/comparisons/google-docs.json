@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**अगर आप लिंक साझा करके किसी ड्राफ़्ट पर साथ काम करते हैं, तो Google Docs का इस्तेमाल जारी रखें।** कनेक्ट की गई सेवा के साथ ONLYOFFICE भी यह कर सकता है, जबकि LibreOffice Writer और WordCraft अकेले लिखने वालों को छपे हुए पेज पर ज़्यादा नियंत्रण देते हैं।"
+      "h": "8e7336e4a8bd",
+      "t": "एक रिपोर्ट साझा ड्राफ़्ट के रूप में शुरू हो सकती है और ध्यान से सजाए गए PDF के रूप में पूरी हो सकती है। कौन से मुफ़्त एडिटर आपको **मिलकर लिखने और प्रिंट होने वाले पेज पर नियंत्रण रखने** देते हैं?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,12 +217,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft अनुच्छेदों के बाद का अंतर पहचानने में विफल रहा और मैं \"Remove spacing after paragraph\" का उपयोग नहीं कर सका, जबकि यह Word में काम करता था।"
+      "h": "2664d17eb383",
+      "t": "मैं ibus-unikey, m17n से वियतनामी टाइप नहीं कर पा रहा हूँ"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux ऐप स्टोर की समीक्षाएँ, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
@@ -601,8 +601,8 @@
       "t": "हर एक को स्वीकार या अस्वीकार करें"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "वेब संस्करण ने एक छोटे दस्तावेज़ को .docx के रूप में सहेजा लेकिन जब हमने उसी दस्तावेज़ को PDF में निर्यात करने का प्रयास किया तो कुछ नहीं किया।"
+      "h": "c702ae7f19ae",
+      "t": "वेब संस्करण ने एक छोटा दस्तावेज़ .docx के रूप में सहेजा, लेकिन **उसी दस्तावेज़ को PDF में एक्सपोर्ट करने की कोशिश पर कुछ नहीं हुआ**।"
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "नए संपादन छूट सकते हैं"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "आप ट्रैक किए गए परिवर्तनों को स्वीकार या अस्वीकार कर सकते हैं। कमांड-लाइन टूल ने ट्रैकिंग चालू होने पर भी नए संपादन को साधारण पाठ के रूप में सहेजा।"
+      "h": "2ca779749f7e",
+      "t": "आप ट्रैक किए गए बदलाव स्वीकार या अस्वीकार कर सकते हैं। कमांड-लाइन टूल ने **ट्रैकिंग चालू होने पर भी नया संपादन साधारण टेक्स्ट के रूप में सहेजा**।"
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs तस्वीर: वीडियो कॉल केवल कुछ सशुल्क योजनाओं में उपलब्ध हैं।"
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs, Google Account के साथ मुफ़्त है।** Gemini समेत कुछ सुविधाओं के लिए सशुल्क प्लान चाहिए, जिसमें Google के अन्य कामकाजी ऐप्स भी शामिल हैं। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "Google Docs के मुफ़्त विकल्पों की तुलना करें"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Pages और Pageless के विकल्प के साथ Google Docs का एक पेज"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Pages और Pageless के विकल्प के साथ Google Docs का एक पेज"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "वीडियो कॉल के दौरान Google Docs के एक दस्तावेज़ में दो नाम वाले कर्सर"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "वीडियो कॉल सिर्फ़ कुछ सशुल्क प्लान में उपलब्ध हैं।"
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "Google Docs में एक टिप्पणी, जो टीम के साथी को सौंपी गई है"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "Google Docs दस्तावेज़ के पुराने संस्करण, लेखक के नाम के साथ सूचीबद्ध"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "Google Docs की शेयरिंग विंडो, जिसमें दर्शक, टिप्पणीकार और संपादक की भूमिकाएँ हैं"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "क्या WordCraft थीसिस संभाल सकता है?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**पहले अपना संदर्भ प्रबंधक जाँचें।** WordCraft में Zotero के लिए समर्थन दिया गया है, लेकिन EndNote और Mendeley के लिए नहीं।\n\nआप शीर्षकों से विषय-सूची बना सकते हैं और फ़ुटनोट को नंबर दे सकते हैं। चित्रों सहित किसी अध्याय को आज़माएँ, क्योंकि एक पाठक ने बताया कि बहुत ज़्यादा चित्रों वाली किताब खुल नहीं पाई।"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "WordCraft में रिपोर्ट का पहला पेज, जिसमें एक चौड़ी फ़ोटो और तीन मुख्य आँकड़े हैं।"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "WordCraft में एक छोटा वैज्ञानिक लेख, जिसमें दो समीकरण और एक तालिका है।"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". देखें "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "चित्रों वाली किताब की रिपोर्ट"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "साझा ड्राफ़्ट के लिए, **लाइव एडिटिंग करने हेतु ONLYOFFICE को कनेक्ट की गई सेवा चाहिए**। WordCraft में समीक्षक बारी-बारी से प्रतियों में बदलाव करते हैं।"
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**रोज़मर्रा के साथ काम के लिए Google Docs का इस्तेमाल जारी रखें।** अगर आपकी टीम इसे साझा सेवा से जोड़ सकती है, तो ONLYOFFICE आज़माएँ।\n\nअकेले काम के लिए लंबी रिपोर्ट हेतु Writer चुनें या Word जैसे पेजों के लिए WordCraft। GenOffice Docs में AI सहायक है, लेकिन जाँच लें कि समीक्षक आपके बदलाव देख सकते हैं।"
+      "h": "cc7e845f6c69",
+      "t": "**रोज़मर्रा के साथ मिलकर काम करने के लिए Google Docs का इस्तेमाल जारी रखें।** ONLYOFFICE आज़माएँ, अगर आपकी टीम इसे किसी साझा सेवा से जोड़ सकती है।\n\nप्रिंट होने वाले पेज पर ज़्यादा नियंत्रण के लिए लंबी रिपोर्टों हेतु LibreOffice Writer या जाने-पहचाने Word टूल्स के लिए WordCraft आज़माएँ। GenOffice Docs में AI सहायक है, लेकिन जाँचें कि समीक्षक आपके संपादन देख सकते हैं।"
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Nous avons testé les versions 0.22.0 et 0.23.0 de la version web et l’application Mac."
     },
     "rev:lightcraft:intro": {
-      "h": "86a19c881b0f",
-      "t": "LightCraft est un éditeur gratuit pour les photographes qui trient et développent une séance sur un seul ordinateur. Vérifiez les couleurs RAW et exportez quelques photos avant d’y transférer un projet."
+      "h": "20267da31f2b",
+      "t": "LightCraft est un éditeur gratuit pour trier et développer une séance photo sur un seul ordinateur. Passer de Lightroom met à l’épreuve la **cohérence des couleurs et les exports en pleine taille**."
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -45,8 +45,8 @@
       "t": "**Choisissez Lightroom pour retoucher sur téléphone, synchroniser avec le cloud ou partager des albums web.** Notre note sur les fonctionnalités porte sur l’application de bureau de LightCraft, car nous n’avons vérifié qu’une partie des fonctionnalités de l’application web."
     },
     "rev:lightcraft:takeaway": {
-      "h": "5061f8331e5e",
-      "t": "**Essayez LightCraft avec une copie d’une séance terminée si vous retouchez sur un seul ordinateur.** Gardez Lightroom si vous retouchez sur votre téléphone, partagez des albums web ou avez besoin que des années de retouches terminées conservent le même rendu."
+      "h": "3c2fb23467d2",
+      "t": "**Essayez l’application autonome sur une copie d’une séance photo terminée** si vous retouchez sur un seul ordinateur. Comparez les couleurs avec Lightroom et exportez en pleine taille avant de déplacer votre photothèque.\n\nNous avons suspendu le bouton Get, car les exports de fichiers RAW volumineux faisaient planter la version proposée ici. Gardez Lightroom si vous retouchez sur votre téléphone, partagez des albums en ligne ou avez besoin que vos retouches effectuées au fil des ans conservent le même aspect."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,8 +57,8 @@
       "t": "LightCraft reprend une présentation familière aux utilisateurs de Lightroom. Les grands exports RAW ont fait planter la version web que nous avons testée. Nous avons donc suspendu Get pour le moment."
     },
     "rev:lightcraft:v.intro": {
-      "h": "3fadd6d8dac1",
-      "t": "LightCraft est un éditeur photo gratuit pour celles et ceux qui veulent trier une séance et ajuster les couleurs sur un seul ordinateur. **Nous avons suspendu Get, car l’édition web a planté lors de gros exports RAW**, même si nos retouches ont été conservées."
+      "h": "20267da31f2b",
+      "t": "LightCraft est un éditeur gratuit pour trier et développer une séance photo sur un seul ordinateur. Passer de Lightroom met à l’épreuve la **cohérence des couleurs et les exports en pleine taille**."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Vos originaux restent à leur place.** Selon les créateurs de LightCraft, l’application de bureau enregistre vos retouches séparément sur votre ordinateur."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "4bcc9c2dc7b6",
-      "t": "**Essayez d’abord un export avant de transférer une séance.** Les petits lots ont fonctionné, mais une seule photo RAW haute résolution pouvait fermer l’application web sans avertissement."
+      "h": "f4f75632b461",
+      "t": "Nous avons suspendu le bouton Get, car **les exports de fichiers RAW volumineux faisaient planter l’application** sans avertissement. Nos retouches ont été conservées et les petits lots ont fonctionné."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "56a802829521",
@@ -185,16 +185,16 @@
       "t": "Pleine taille jusqu’à 42 MP"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "f9dffab40b68",
-      "t": "Dans la version web 0.23.0 de LightCraft, les cinq photos de 42 mégapixels ou moins ont été exportées individuellement en pleine taille. Les quatre photos de 45 à 60 mégapixels ont fait planter l’application sans avertissement. Elles provenaient d’un Nikon D850, d’un Canon EOS R5, d’un Fujifilm GFX 50R et d’un Sony a7R IV."
+      "h": "32d32a9ca07f",
+      "t": "Dans l’édition web de LightCraft 0.23.0, les cinq photos de 42 mégapixels maximum ont toutes été exportées individuellement en taille réelle. **Les quatre photos de 45 à 60 mégapixels ont fait planter l’application sans avertissement**. Elles provenaient d’un Nikon D850, d’un Canon EOS R5, d’un Fujifilm GFX 50R et d’un Sony a7R IV."
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
       "h": "ee28f82fe6a1",
       "t": "6 lots sur 8 contenant une photo de 42 MP ont fait planter l’application"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "7a019d6c25a4",
-      "t": "Les lots de 12 et 20 photos ont fonctionné tant qu’aucune photo ne dépassait 30 mégapixels. Un lot de 14 photos plus petites a fonctionné deux fois, mais un lot distinct de 20 grandes photos RAW n’a produit aucun fichier lors de cinq essais."
+      "h": "68d5b80aa111",
+      "t": "Les lots de 12 et 20 photos ont fonctionné lorsqu’aucune photo ne dépassait 30 mégapixels. Un lot de 14 photos plus petites a fonctionné deux fois, mais un autre lot de 20 grandes photos RAW **n’a produit aucun fichier lors de cinq tentatives**."
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "60288ffb87d5",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 2026"
     },
     "orig:lightroom:plans": {
-      "h": "451ef1dad60b",
-      "t": "L’abonnement annuel américain d’Adobe coûte **11.99 a month** et comprend Lightroom, Lightroom Classic et 1 TB de stockage en ligne. L’application mobile est gratuite au téléchargement, avec des options payantes. Prix vérifiés en décembre 2026."
+      "h": "d91560664240",
+      "t": "Le forfait annuel d’Adobe aux États-Unis coûte **$11.99 par mois** et comprend Lightroom, Lightroom Classic et 1 TB de stockage en ligne.\n\nL’application mobile est gratuite à télécharger, avec des options payantes. Prix vérifiés en décembre 2026."
     },
     "orig:lightroom:guideLink": {
       "h": "ee8612879576",

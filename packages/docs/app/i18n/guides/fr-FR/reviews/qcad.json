@@ -37,12 +37,12 @@
       "t": "Fonctionnalités"
     },
     "rev:qcad:tradeoff": {
-      "h": "97a2a1a006db",
-      "t": "**L’édition gratuite convient surtout à un seul dessin.** Vous pouvez couper des arêtes, hachurer un anneau et faire pivoter des copies autour d’un centre. QCAD réserve les références à d’autres dessins, les styles de cote nommés et les fenêtres de présentation à Professional. Si votre plan repose sur des fichiers liés, demandez une copie autonome. Beaucoup des fonctionnalités manquantes sont des outils AutoCAD pour le travail en 3D, les tableaux liés et les projets comportant de nombreuses feuilles. Pour un plan d’étage ou une pièce plate, examinez d’abord les calques, les blocs, les accrochages et le DXF."
+      "h": "e10e70c212b1",
+      "t": "**L’édition gratuite convient surtout à un dessin unique.** Vous pouvez rogner les bords, hachurer un anneau et faire pivoter des copies autour d’un centre.\n\nQCAD classe les références à d’autres dessins, les styles de cote nommés et les fenêtres de présentation des feuilles parmi les fonctionnalités Professional. Si votre projet dépend de fichiers liés, demandez une copie autonome.\n\nDe nombreuses fonctionnalités absentes sont des outils d’AutoCAD pour la 3D, les tableaux liés et les projets comportant de nombreuses feuilles. Pour un plan d’étage ou une pièce plate, examinez d’abord les calques, les blocs, les accrochages et le DXF."
     },
     "rev:qcad:takeaway": {
-      "h": "6fc7dee7986e",
-      "t": "**Choisissez QCAD Community pour des dessins DXF autonomes et des PDF sur une seule feuille.** Vous pouvez saisir des coordonnées, répéter des détails et régler vous-même l’échelle.\n\nSa note Fonctionnalités reflète la comparaison avec AutoCAD, notamment pour la modélisation 3D et les jeux de feuilles. Vous pouvez vous passer de ces fonctions pour un simple plan 2D.\n\n**Gardez AutoCAD pour les travaux qui doivent être rendus au format DWG.** Si les symboles contiennent des numéros de pièce ou si le dessin comporte plusieurs présentations, vérifiez les deux dans l’application de réception avant de changer d’outil."
+      "h": "6fa355f90b72",
+      "t": "**Utilisez QCAD Community pour les dessins DXF autonomes et les PDF sur une seule feuille.** Vous pouvez saisir des coordonnées, répéter des détails et régler l’échelle vous-même.\n\nLa prise en charge du DWG et les liens vers d’autres dessins disparaissent à la fin de l’essai Professional.\n\nSa note Fonctionnalités reflète la comparaison avec AutoCAD, notamment pour la modélisation 3D et les jeux de feuilles. Ces fonctions ne sont pas indispensables pour un simple plan 2D.\n\n**Gardez AutoCAD pour les projets qui doivent être rendus au format DWG.** Si les symboles comportent des numéros de pièce ou si le dessin comprend plusieurs présentations, vérifiez les deux dans l’application destinataire avant de changer d’outil."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -53,8 +53,8 @@
       "t": "QCAD Community est une application gratuite de dessin 2D pour les plans DXF et les PDF à l’échelle. Gardez AutoCAD si vos clients ont besoin de fichiers DWG ou de mises en page modifiables."
     },
     "rev:qcad:v.intro": {
-      "h": "d235f51bd5bc",
-      "t": "**QCAD Community est une application de dessin 2D gratuite pour créer des plans DXF précis et des PDF sur une seule feuille.** Si vous avez besoin de fichiers DWG ou de dessins liés, la version d’essai Professional inclut des outils qui ne seront plus disponibles à la fin de l’essai."
+      "h": "f30699e7b9fd",
+      "t": "QCAD vous permet de dessiner des plans 2D précis et de les imprimer à l’échelle. **Quels outils pouvez-vous continuer à utiliser gratuitement** à la fin de l’essai Professional ?"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -237,16 +237,16 @@
       "t": "Certains s’ouvrent"
     },
     "rev:qcad:compat.table.row[1].c[1]": {
-      "h": "56c6712d782e",
-      "t": "Notre version gratuite a ouvert certains dessins enregistrés au format DXF 2018. La commande Enregistrer sous ne proposait que le format DXF 2000 (R15) : vérifiez donc que le destinataire peut accepter cette version au retour."
+      "h": "ecd9c70599dc",
+      "t": "Notre version gratuite a ouvert quelques dessins enregistrés au format DXF 2018. **Enregistrer sous ne proposait que le format DXF 2000 (R15)**, vérifiez donc que le destinataire peut accepter cette version."
     },
     "rev:qcad:compat.table.row[2].c[0]": {
       "h": "734233f14d7d",
       "t": "0 copie identique sur 20"
     },
     "rev:qcad:compat.table.row[2].c[1]": {
-      "h": "4ba1664461ca",
-      "t": "QCAD a ouvert 18 des 20 dessins publics. Les deux autres étaient des DWG. Dans 12 cas, le dessin lui-même avait le même aspect dans les deux applications. AutoCAD n’a pas pu ouvrir l’une des copies enregistrées par QCAD. QCAD a ajouté un onglet de page vide à 14 copies et des types de ligne inutilisés à 17."
+      "h": "7b899d057431",
+      "t": "QCAD a ouvert 18 des 20 dessins publics. Les deux autres étaient des fichiers DWG. Pour 12 d’entre eux, le dessin lui-même semblait correct dans les deux applications. **AutoCAD n’a pas pu ouvrir une copie enregistrée par QCAD**. QCAD a ajouté un onglet de page vide à 14 copies et des types de ligne inutilisés à 17."
     },
     "rev:qcad:story:keyboard-drafting.heading": {
       "h": "ed2a327819aa",
@@ -517,8 +517,8 @@
       "t": "QCAD Community peut fusionner des dessins en ligne de commande, mais ne propose aucun outil pour mettre en évidence les différences."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk affiche AutoCAD à $2,095 par an ou $260 par mois pour une licence individuelle aux États-Unis, avec un essai de 15 jours. Vérifié en décembre 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD coûte **$2,095 par an ou $260 par mois** pour une licence individuelle aux États-Unis, avec un essai de 15 jours. Vérifié en décembre 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

@@ -45,8 +45,8 @@
       "t": "Les bibliothèques de formes d’Excalidraw vous donnent une base pour commencer un croquis. **Miro va plus loin avec des modèles, des tableaux de tâches et des présentations**, ce qui permet à une équipe de gérer davantage le projet sur le même tableau."
     },
     "rev:excalidraw:takeaway": {
-      "h": "a002795b5d5c",
-      "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Vous pouvez déplacer les étapes au fil de l’évolution du plan. Excalidraw inclut la collaboration en direct dans son forfait gratuit. **Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit retrouver un tableau rempli de tâches et de documents."
+      "h": "eacbddc0112a",
+      "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Les invités peuvent rejoindre une session gratuite via un lien, sans compte.\n\nVous pouvez déplacer les étapes à mesure que le plan évolue. **Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit retrouver un tableau rempli de tâches et de documents."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +57,8 @@
       "t": "Excalidraw est un tableau blanc gratuit au style dessiné à la main qui transforme un petit organigramme en cases que vous pouvez déplacer. Miro propose le vote et un minuteur pour les ateliers dans ses forfaits payants."
     },
     "rev:excalidraw:v.intro": {
-      "h": "39ed63fedec6",
-      "t": "**Choisissez Excalidraw pour faire rapidement des croquis avec des invités.** Ils peuvent rejoindre la session par lien, sans compte. Si vous revenez régulièrement sur plusieurs tableaux, Miro les rend plus faciles à retrouver."
+      "h": "3c1cd64b4a5e",
+      "t": "Excalidraw est un tableau blanc partagé pour faire rapidement des croquis. Une équipe a besoin **d’un accès facile pour les invités du jour** et de pouvoir retrouver le même dessin la semaine suivante."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -165,8 +165,8 @@
       "t": "La source ne s’est pas mise à jour"
     },
     "rev:excalidraw:compat.table.row[2].c[1]": {
-      "h": "864bd7df0ba8",
-      "t": "Mettez le texte Mermaid à jour séparément. Lorsque nous avons modifié un libellé après avoir converti un diagramme avec la bibliothèque d’Excalidraw, le texte source est resté identique."
+      "h": "72623eb4290e",
+      "t": "**Gardez le texte Mermaid à jour séparément**. Après avoir modifié un libellé dans un diagramme converti avec la bibliothèque d’Excalidraw, le texte source est resté inchangé."
     },
     "rev:excalidraw:story:join-without-signing-up.heading": {
       "h": "2a1e77ec09d9",
@@ -249,8 +249,8 @@
       "t": "Est-il facile de réorganiser un organigramme ?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "89d6934ddbe9",
-      "t": "**Vous pouvez déplacer l’étape de création dans ce plan de lancement sans reconnecter les flèches.** Miro convient mieux si l’équipe a aussi besoin de suivre les tâches qui en découlent sur le tableau."
+      "h": "aa62c1d75920",
+      "t": "**Déplacez une étape dans un organigramme sans reconnecter les flèches.** Miro convient mieux si l’équipe doit aussi suivre les tâches qui en découlent sur le tableau."
     },
     "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
       "h": "31aef7811ff5",
@@ -405,12 +405,12 @@
       "t": "Hacker News, 2023"
     },
     "rev:excalidraw:rep:fb[1].q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "Avec excalidraw, un résultat suffisamment bon me convient."
+      "h": "17507e468d6e",
+      "t": "Je passe souvent d’un tableau numérique à l’autre, et Excalidraw est souvent mon choix rapide."
     },
     "rev:excalidraw:rep:fb[1].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
     },
     "rev:excalidraw:rep:fb[1].q[2].text": {
       "h": "0cf117bb5964",
@@ -473,8 +473,8 @@
       "t": "Excalidraw utilise la licence MIT."
     },
     "orig:miro:plans": {
-      "h": "9ef800c17d05",
-      "t": "L’offre gratuite de Miro vous permet de modifier trois tableaux. Miro propose le vote et un minuteur dans son offre payante Starter."
+      "h": "c16180f45e9a",
+      "t": "L’offre gratuite de Miro permet de **modifier trois tableaux**. L’offre Starter payante ajoute les votes et un minuteur."
     },
     "orig:miro:guideLink": {
       "h": "f9f8298ab311",
@@ -491,46 +491,6 @@
     "orig:miro:ch[2].fit": {
       "h": "955d4c03e755",
       "t": "pour les équipes qui travaillent déjà dans Figma"
-    },
-    "hl:excalidraw[0].text": {
-      "h": "06b62cede5f7",
-      "t": "Je peux improviser des séances de dessin avec mes collègues en temps réel…"
-    },
-    "hl:excalidraw[0].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:excalidraw[1].text": {
-      "h": "f9f1c28a823a",
-      "t": "Pas besoin de se connecter, alors je l’ai beaucoup utilisé pour des entretiens d’embauche à distance."
-    },
-    "hl:excalidraw[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:excalidraw[2].text": {
-      "h": "e94cda7603ba",
-      "t": "Ce n’est pas aussi puissant que draw.io ou un outil du genre, mais son petit ensemble d’outils et ses couleurs par défaut me conviennent parfaitement quand je veux esquisser un diagramme sans trop réfléchir à sa mise en forme plutôt qu’au contenu."
-    },
-    "hl:excalidraw[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:excalidraw[3].text": {
-      "h": "9e1a29021a2f",
-      "t": "Oui, j’ai utilisé Excalidraw pendant un certain temps, mais une fois l’effet de nouveauté de son style esquissé passé, on se rend compte que c’est un programme de dessin très basique."
-    },
-    "hl:excalidraw[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:excalidraw[4].text": {
-      "h": "9eb09db14953",
-      "t": "Ce serait formidable si Excalidraw facilitait la gestion de plusieurs scènes."
-    },
-    "hl:excalidraw[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/excalidraw:Excalidraw:Development.s": {
       "h": "f82d7b4ce3c8",

@@ -49,8 +49,8 @@
       "t": "SoundCraft est un studio de mixage gratuit et open source pour finaliser une émission à partir de voix et de musique déjà propres. Audition se démarque pour nettoyer les enregistrements bruyants et gérer les sessions partagées en équipe."
     },
     "rev:soundcraft:v.intro": {
-      "h": "1b09b9cd6395",
-      "t": "SoundCraft est un studio de mixage gratuit pour les podcasts, les émissions narrées et la musique. Choisissez-le si **vos enregistrements sont déjà propres** et que vous voulez une table de mixage complète sans abonnement, car il ne peut pas restaurer un enregistrement parasité."
+      "h": "ebb2484eca82",
+      "t": "SoundCraft est un studio gratuit pour mixer des voix et de la musique, avec un curseur de volume pour chaque piste. Audition peut aussi réparer un enregistrement de mauvaise qualité. Résilier l’abonnement dépend donc de **la qualité de vos enregistrements avant le mixage**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -205,16 +205,16 @@
       "t": "Enregistrement au format MP3 impossible"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "SoundCraft ouvre les MP3 et enregistre aux formats WAV, AIFF ou FLAC. Utilisez une autre application pour créer le MP3 final."
+      "h": "2c087b4857d2",
+      "t": "SoundCraft ouvre les fichiers MP3 et enregistre aux formats WAV, AIFF ou FLAC. **Une autre application crée le MP3 final.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "Les ~22 dernières minutes manquent sur Mac"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "Le même enregistrement de 115 minutes a conservé toute sa durée dans une session à 44.1 kHz : réglez donc la session sur la fréquence de l’enregistrement."
+      "h": "7ec7953b080f",
+      "t": "Le même enregistrement de 115 minutes a conservé sa durée complète dans une session à 44.1 kHz. **Adaptez la session à l’enregistrement.**"
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",

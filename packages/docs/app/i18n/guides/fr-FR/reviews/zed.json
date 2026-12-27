@@ -37,8 +37,8 @@
       "t": "Fonctionnalités : Zed peut-il remplacer VS Code ?"
     },
     "rev:zed:tradeoff": {
-      "h": "7b161fd03700",
-      "t": "**Zed couvre les tâches courantes de modification, Git et débogage, mais VS Code va plus loin pour certains projets.** VS Code peut, par exemple, ouvrir un projet dans un conteneur, tandis que la prise en charge de cette fonction par Zed est encore en développement. Le guide de Zed explique comment exécuter des agents sur votre ordinateur ou sur un ordinateur auquel vous vous connectez."
+      "h": "afa9629a789c",
+      "t": "**Zed couvre les besoins courants en édition, Git et débogage, mais VS Code va plus loin pour certains projets.** VS Code peut ouvrir un projet dans un conteneur, par exemple, tandis que la prise en charge de cette fonctionnalité par Zed est encore en cours de développement. Le guide de Zed explique comment exécuter des agents sur votre ordinateur ou sur un ordinateur auquel vous vous connectez. Zed dispose de son propre catalogue d’extensions : prévoyez donc de recréer une partie de votre configuration VS Code ou Cursor."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -53,8 +53,8 @@
       "t": "Zed est un éditeur de code gratuit et open source qui exécute l’agent IA de votre choix, ou aucun agent. Vous n’avez pas besoin de compte pour modifier du code.\n\nZed a son propre catalogue d’extensions. Vérifiez que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur."
     },
     "rev:zed:v.intro": {
-      "h": "15b6d36ba714",
-      "t": "**Zed mérite d’être essayé si vous corrigez souvent plusieurs fichiers à la fois ou si vous voulez choisir votre propre agent IA.** Attendez-vous à devoir reconstituer une partie de votre configuration VS Code ou Cursor. Zed a son propre catalogue d’extensions. Vérifiez que les outils dont vous dépendez y sont disponibles avant de changer d’éditeur.\n\nSes outils pour les notebooks et les conflits de fusion complexes restent basiques."
+      "h": "d99425d38514",
+      "t": "Zed est un éditeur gratuit et open source conçu pour être rapide, avec ses propres débogueurs et l’agent d’IA de votre choix. **Peut-il remplacer votre configuration VS Code ou Cursor que vous connaissez par cœur ?**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -823,54 +823,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Volets divisés dans Zed."
-    },
-    "hl:zed[0].text": {
-      "h": "043c1b6fb147",
-      "t": "Je suis passé à Zed il y a environ trois mois et, franchement, j’adore. Ça marche tout simplement, ça ne ralentit pas et ça ne dévore pas toute ma RAM."
-    },
-    "hl:zed[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zed[1].text": {
-      "h": "46fa95d26b3e",
-      "t": "Je suis passé de VSCode à Zed et j’ai cliqué sur le bouton « disable AI » tellement vite. Le bonheur."
-    },
-    "hl:zed[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zed[2].text": {
-      "h": "fb432c0bdf93",
-      "t": "Le résultat multibuffer est vraiment pratique pour rechercher et remplacer en intervenant directement."
-    },
-    "hl:zed[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zed[3].text": {
-      "h": "ff433dfc95d3",
-      "t": "J’ai vraiment envie d’utiliser Zed, son approche technique et la conception du produit semblent excellentes. Mais j’ai dû arrêter après quelques mois, car le LSP TypeScript était d’une lenteur insupportable. Il était dix fois plus lent que VSCode, et il fallait souvent plus de 10 secondes pour vérifier les types après une modification."
-    },
-    "hl:zed[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zed[4].text": {
-      "h": "e4a2089dd39b",
-      "t": "J’aime beaucoup Zed et j’aimerais l’utiliser, mais je reviens sans cesse à VSCode quand j’ai besoin d’avancer dans mon code au lieu de me battre avec mon éditeur."
-    },
-    "hl:zed[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zed[5].text": {
-      "h": "72440571602f",
-      "t": "Je dois peut-être encore m’y habituer, mais j’ai du mal à suivre les modifications de code avec l’intégration Git. Un seul grand éditeur avec toutes les modifications est plus difficile à comprendre que l’affichage des fichiers un par un. C’était donc fatigant d’examiner les gros changements produits par les LLM."
-    },
-    "hl:zed[5].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/zed:Visual Studio Code:Compatibility.s": {
       "h": "aa5e2824ccb1",

@@ -41,8 +41,8 @@
       "t": "**Choisissez Mermaid Live Editor quand l’ordre des étapes compte plus que la position de chaque boîte.** Lucidchart propose la collaboration en direct, la mise en page manuelle et l’export PDF, des fonctions utiles si plusieurs personnes doivent préparer un diagramme à imprimer."
     },
     "rev:mermaid:takeaway": {
-      "h": "ea365b51d858",
-      "t": "**Passez à Mermaid Live Editor pour les séquences, les diagrammes de base de données et les petits organigrammes qui changent souvent.** Gardez le texte avec votre projet afin que la personne suivante puisse le mettre à jour.\n\n**Restez sur Lucidchart si vous devez organiser les formes à la main, échanger des fichiers Visio ou modifier un document à plusieurs.**"
+      "h": "b9a3edc95b14",
+      "t": "**Passez à Mermaid Live Editor pour les séquences, les diagrammes de base de données et les petits organigrammes qui changent souvent.** Modifiez le texte et le diagramme se réorganise tout seul.\n\nConservez le texte avec votre projet et envoyez un nouveau lien après chaque modification. Un lien partagé est un instantané.\n\n**Gardez Lucidchart si vous devez organiser les formes à la main, échanger des fichiers Visio ou travailler à plusieurs.**"
     },
     "rev:mermaid:feedback": {
       "h": "681871a2794f",
@@ -53,8 +53,8 @@
       "t": "Mermaid Live Editor transforme du texte en diagrammes de séquence, organigrammes et diagrammes de base de données qui se réorganisent à mesure que vous écrivez. Découvrez dans quels cas la mise en page manuelle reste préférable."
     },
     "rev:mermaid:v.intro": {
-      "h": "ee70a8eb2600",
-      "t": "**Choisissez Mermaid Live Editor pour les diagrammes qui changent souvent.** Modifiez le texte et le diagramme se réorganise, mais vous ne pouvez pas déplacer librement les boîtes et un lien partagé affiche un instantané."
+      "h": "4bc9856ec821",
+      "t": "Mermaid Live Editor transforme du texte en diagrammes. Quand un processus change chaque semaine, **le temps passé à réorganiser les cases** peut compter davantage que la création de la première version."
     },
     "rev:mermaid:v.good[0]": {
       "h": "a5b125dc2d1c",
@@ -193,16 +193,16 @@
       "t": "Via Lucid MCP, non testé"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
-      "h": "1bc77f36e275",
-      "t": "Le menu d’export de Lucidchart ne propose pas Mermaid. Le serveur MCP de Lucid peut exporter un diagramme existant sous forme de code Mermaid à enregistrer en .mmd, mais nous n’avons pas utilisé cette méthode et n’avons donc pas vérifié ce qui est conservé. L’étape d’ouverture fonctionne : les 10 organigrammes .mmd publiés que nous avons ouverts avec Open MMD file se sont affichés dans cet éditeur."
+      "h": "90aee3934345",
+      "t": "Le menu d’exportation de Lucidchart ne propose pas Mermaid. Le serveur MCP de Lucid peut exporter un diagramme existant en code Mermaid à enregistrer au format .mmd, mais nous n’avons pas utilisé cette méthode. **Nous n’avons pas vérifié ce qui est conservé**. La première étape fonctionne : les 10 organigrammes .mmd publiés que nous avons ouverts avec Open MMD file se sont affichés dans cet éditeur."
     },
     "rev:mermaid:compat.table.row[2].c[0]": {
       "h": "c72ec2682ba5",
       "t": "Instantané au moment du partage"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "fcdf012a4d2f",
-      "t": "Les notes de partage de l’éditeur indiquent qu’un lien conserve le diagramme tel qu’il était au moment du partage."
+      "h": "d68512ff1642",
+      "t": "Les notes de partage de l’éditeur indiquent qu’**un lien conserve le diagramme tel qu’il était au moment du partage**."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -517,8 +517,8 @@
       "t": "Mermaid Live Editor utilise la licence MIT."
     },
     "orig:lucidchart:plans": {
-      "h": "6cb25b758301",
-      "t": "L’offre gratuite de Lucidchart permet de modifier trois diagrammes."
+      "h": "6983b5378e41",
+      "t": "L’offre gratuite de Lucidchart vous permet de **modifier trois diagrammes**."
     },
     "orig:lucidchart:guideLink": {
       "h": "41918947e2aa",

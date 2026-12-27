@@ -41,8 +41,8 @@
       "t": "**Répétez toute diapositive dont le contenu apparaît progressivement.** La documentation de DeckCraft ne répertorie qu’une partie des effets d’animation de PowerPoint.\n\nLe guide de DeckCraft décrit un serveur MCP qui permet à un agent de codage de modifier des diapositives. Gardez PowerPoint si vous automatisez les modifications avec des macros, car DeckCraft ne peut pas ouvrir les présentations .pptm."
     },
     "rev:deckcraft:takeaway": {
-      "h": "d6e194bb2946",
-      "t": "**Choisissez DeckCraft si vous rédigez vos propres présentations** et pouvez répéter sur l’ordinateur que vous utiliserez. Pour utiliser la police de votre entreprise, passez par l’application de bureau et installez la police.\n\n**Gardez PowerPoint pour les vidéos, les animations complexes ou les graphiques qu’un collègue doit pouvoir mettre à jour.** Une répétition vous permettra de vérifier si la vidéo est lue.\n\nElle ne vous dira pas si le tableur lié à un graphique est toujours présent."
+      "h": "805a1cd09698",
+      "t": "**Choisissez DeckCraft si vous rédigez vos propres présentations** et pouvez répéter sur l’ordinateur que vous utiliserez. Pour utiliser une police d’entreprise, optez pour l’application de bureau et installez la police, car la version web ne peut pas utiliser les polices de votre ordinateur.\n\n**Gardez PowerPoint pour les vidéos, les animations complexes ou les graphiques qu’un collègue doit pouvoir modifier.**\n\nUne répétition peut vous indiquer si la vidéo est lue. Elle ne vous dira pas si le tableur associé au graphique est toujours là."
     },
     "rev:deckcraft:feedback": {
       "h": "e6627c3c88ed",
@@ -53,8 +53,8 @@
       "t": "DeckCraft est un éditeur gratuit et open source pour les présentations que vous créez vous-même. Il propose des onglets, des miniatures et des notes de présentation aux mêmes endroits que PowerPoint. Les vidéos et animations complexes nécessitent une répétition, et la version web ne peut pas utiliser les polices installées sur votre ordinateur."
     },
     "rev:deckcraft:v.intro": {
-      "h": "d8c9b406338f",
-      "t": "**DeckCraft est un éditeur de diapositives gratuit pour celles et ceux qui rédigent et présentent leurs propres présentations.** Il ouvre les fichiers PowerPoint avec des outils familiers, mais les polices personnalisées et les animations complexes peuvent modifier l’apparence de la présentation."
+      "h": "f884b7ce5010",
+      "t": "DeckCraft rassemble les outils PowerPoint habituels dans un éditeur de diapositives gratuit. Une présentation d’entreprise **conservera-t-elle ses polices et animations personnalisées** sur l’ordinateur utilisé pour la présenter ?"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -161,16 +161,16 @@
       "t": "Les propres tests de DeckCraft : des données peuvent être perdues"
     },
     "rev:deckcraft:compat.table.row[1].c[1]": {
-      "h": "08ce51fb919c",
-      "t": "La modification du graphique peut supprimer le classeur Excel associé. Les données ne peuvent alors plus être modifiées."
+      "h": "92b2ec67fec7",
+      "t": "La modification du graphique peut **supprimer le classeur Excel associé**, et les données ne seront alors plus modifiables."
     },
     "rev:deckcraft:compat.table.row[2].c[0]": {
       "h": "9c6a87fea701",
       "t": "S’ouvre avec des pertes"
     },
     "rev:deckcraft:compat.table.row[2].c[1]": {
-      "h": "e5980c581da7",
-      "t": "Des animations et des liens peuvent être perdus. Convertissez d’abord les éléments importants dans PowerPoint."
+      "h": "307af0b1dd60",
+      "t": "**Les animations et les liens peuvent être perdus**. Convertissez d’abord les éléments importants dans PowerPoint."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.heading": {
       "h": "6f8886d84190",

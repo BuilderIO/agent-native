@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "650ef04882bd",
-      "t": "**选择 FigCraft 离线制作原型**，或使用 OpenPencil 编辑本地 Figma 文件。如果团队需要共同编辑或共享组件库，请继续使用 Figma。"
+      "h": "8f04c37cc49b",
+      "t": "你们团队的按钮、布局和原型全都在 Figma 里。如果换成免费设计工具，**这些工作能带走多少？**"
     },
     "alt:figma:overview": {
-      "h": "55fcfd64efb0",
-      "t": "如果您需要可用的网页，Agent-Native Design 可以根据说明将描述转换成网页。我们没有在本指南中测试这项功能。"
+      "h": "3b33c0812f29",
+      "t": "FigCraft 和 OpenPencil 可以直接从 Figma 文件开始。Agent-Native Design 则从你想构建的页面描述开始。"
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",

@@ -45,8 +45,8 @@
       "t": "Sur le papier, Kdenlive égale Premiere Pro sur la plupart des tâches courantes, notamment le multicam, les proxys et la stabilisation d’un plan tremblant. Les sous-titres générés à partir de la parole et le détourage d’une personne sont aussi disponibles, mais vous devez d’abord les configurer.\n\n**Les lacunes se manifestent dès que d’autres personnes interviennent.** Kdenlive n’a pas ouvert nos projets Premiere Pro.\n\nSon mélangeur permet de régler le volume de chaque piste, mais nous n’avons trouvé aucun moyen d’enregistrer les mouvements des curseurs. Kdenlive peut régler le mixage selon la norme de niveau sonore pour la diffusion, mais nous n’avons trouvé aucun indicateur de niveau sonore pour le vérifier."
     },
     "rev:kdenlive:takeaway": {
-      "h": "46e100b3409e",
-      "t": "**Choisissez Kdenlive si vous réalisez vos vidéos vous-même, du début à la fin** et souhaitez arrêter de louer un éditeur. C’est aussi l’étape suivante naturelle quand un éditeur simple commence à vous sembler limité.\n\nRéalisez une vraie vidéo avec Kdenlive avant de résilier quoi que ce soit.\n\n**Gardez Premiere Pro si vos clients ou collègues vous envoient leurs projets**, ou si votre travail dépend d’After Effects.\n\n**Gardez Final Cut Pro si vous aimez sa timeline magnétique**, car Kdenlive n’a rien de comparable.\n\n**Gardez CapCut si vous montez sur votre téléphone** ou partez de ses vidéos prêtes à l’emploi."
+      "h": "e20eb6289399",
+      "t": "**Choisissez Kdenlive si vous réalisez vos propres vidéos de A à Z** et souhaitez ne plus louer de logiciel de montage. C’est aussi la suite logique quand un éditeur simple commence à vous sembler limité.\n\nRéalisez une vraie vidéo avec Kdenlive avant de résilier quoi que ce soit.\n\n**Gardez Premiere Pro si vos clients ou collègues vous envoient leurs projets**, ou si votre travail repose sur After Effects. Les montages ne passent pas d’un logiciel à l’autre en toute sécurité.\n\n**Gardez Final Cut Pro si vous aimez sa timeline magnétique**, car Kdenlive n’a rien de comparable.\n\n**Gardez CapCut si vous montez sur votre téléphone** ou partez de ses vidéos prêtes à l’emploi."
     },
     "rev:kdenlive:feedback": {
       "h": "45ad372ac0f9",
@@ -57,8 +57,8 @@
       "t": "Kdenlive est un logiciel de montage vidéo gratuit avec des roues chromatiques, des oscilloscopes et des sous-titres. Découvrez ce qui arrive à une timeline Premiere quand vous l’ouvrez dans Kdenlive."
     },
     "rev:kdenlive:v.intro": {
-      "h": "5e4578794d45",
-      "t": "**Kdenlive réunit le montage, la couleur et le son sans abonnement.** Il convient aux personnes qui réalisent leurs propres vidéos et veulent progresser. Gardez Premiere Pro si vous échangez des projets modifiables, car les modifications ne passent pas d’un outil à l’autre sans risque."
+      "h": "ca6ac86592f0",
+      "t": "Kdenlive est un éditeur vidéo gratuit qui regroupe la couleur, le son et les sous-titres sur une seule timeline. L’idée de résilier l’abonnement est tentante, mais **pouvez-vous lui confier un projet que vous ne pouvez pas vous permettre de perdre ?**"
     },
     "rev:kdenlive:v.good[0]": {
       "h": "024dd0f5aba0",
@@ -277,16 +277,16 @@
       "t": "0 sur 12 intactes"
     },
     "rev:kdenlive:compat.table.row[3].c[1]": {
-      "h": "2ad0fe9d1d20",
-      "t": "Neuf timelines se sont ouvertes avec un titre manquant, un fondu manquant ou une image à la mauvaise taille ou au mauvais emplacement. Après une petite modification dans Kdenlive, les plans des trois autres étaient plus petits dans Premiere."
+      "h": "f555e27b5510",
+      "t": "Sur les neuf projets ouverts, **il manquait un titre, un fondu**, ou une image avait la mauvaise taille ou était mal placée. Les trois autres sont revenus dans Premiere avec des plans plus petits après une petite modification dans Kdenlive."
     },
     "rev:kdenlive:compat.table.row[4].c[0]": {
       "h": "ecb803ee6597",
       "t": "Titres et couleur perdus"
     },
     "rev:kdenlive:compat.table.row[4].c[1]": {
-      "h": "483d5405610b",
-      "t": "Dans le court métrage que nous avons essayé, les clips et la musique étaient bien placés et trois transitions sont devenues des fondus enchaînés. Les titres étaient vides et Kdenlive avait omis les réglages de couleur."
+      "h": "d44f23c0693b",
+      "t": "Dans le court métrage que nous avons essayé, les clips et la musique étaient en place et trois transitions étaient devenues des fondus enchaînés. **Les titres étaient vides**, et Kdenlive avait omis les réglages de couleur."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
       "h": "29a463a50421",
@@ -611,30 +611,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "hl:kdenlive[0].text": {
-      "h": "6eca5aee47c4",
-      "t": "J’aimerais bien utiliser Kdenlive, mais venant de Shotcut, je n’ai pas trouvé l’interface aussi facile à utiliser, surtout pour gérer la timeline..."
-    },
-    "hl:kdenlive[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:kdenlive[1].text": {
-      "h": "4e49b9941177",
-      "t": "J’utilise Kdenlive depuis 7 ans et je ne pourrais pas être plus satisfait. J’ai réalisé quelques documentaires chaque année avec ce logiciel, et il ne cesse de s’améliorer."
-    },
-    "hl:kdenlive[1].source": {
-      "h": "b285d44b8bbf",
-      "t": "Boutique d’applications Linux, janvier 2026"
-    },
-    "hl:kdenlive[2].text": {
-      "h": "3743298fb2d2",
-      "t": "Il est bien plus complet que les éditeurs basiques comme iMovie, sans avoir une prise en main trop difficile"
-    },
-    "hl:kdenlive[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/kdenlive:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

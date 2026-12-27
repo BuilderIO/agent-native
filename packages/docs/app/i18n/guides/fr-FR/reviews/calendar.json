@@ -5,8 +5,8 @@
       "t": "Avis sur Agent-Native Calendar 2027 : faut-il l’ajouter à Google Calendar ?"
     },
     "rev:calendar:edition": {
-      "h": "72f2560678de",
-      "t": "Évalué en décembre 2026"
+      "h": "b82c9a8604dc",
+      "t": "Évalué en décembre 2026. La nouvelle version web, distincte de la version open source."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar est une application gratuite qui fonctionne avec votre Google Calendar. Découvrez à qui elle convient, ce qu’elle peut consulter et conserver, et quand Google Calendar suffit déjà."
     },
     "rev:calendar:v.intro": {
-      "h": "02c4c9a97d39",
-      "t": "**Si vous avez seulement besoin d’un lien de réservation, commencez avec Google Calendar.** Les comptes personnels gratuits incluent déjà une page de réservation.\n\nL’intérêt d’essayer Agent-Native Calendar est d’ajouter des outils comme Focus Blocks à votre agenda actuel. Nous proposons gratuitement cette application en version alpha.\n\nNous avons évalué la nouvelle version web, distincte de la version open source."
+      "h": "cbe9e0d73eac",
+      "t": "Agent-Native Calendar, que nous développons, fonctionne avec votre Google Calendar et ajoute des outils comme Focus Blocks. Google vous propose déjà une page de réservation gratuite. **Qu’est-ce qui justifierait d’ouvrir une deuxième application de calendrier** ?"
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",
@@ -69,6 +69,10 @@
       "t": "**L’application de Google fonctionne toujours à côté.** Gardez-la sur votre téléphone et activez les notifications pour recevoir vos alertes."
     },
     "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**C’est une version alpha gratuite.** Testez-la avec des événements que vous ne craindriez pas de perdre."
+    },
+    "rev:calendar:v.bad[1]": {
       "h": "66238042b524",
       "t": "**Vérifiez avant d’accepter des réservations payantes.** Nous n’avons pas pu confirmer si Agent-Native Calendar vous permet d’encaisser des paiements ou de poser vos propres questions aux invités."
     },

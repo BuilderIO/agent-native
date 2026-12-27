@@ -45,8 +45,8 @@
       "t": "**Sur le papier, Shotcut couvre la plupart des besoins d’un montage simple :** sous-titres, roues chromatiques, stabilisation des plans tremblants, zooms animés et indicateurs de niveau sonore.\n\n**Ses limites se font sentir sur les projets plus importants.** Il ne propose pas de montage multicaméra et ne peut pas détourer une personne sans fond vert.\n\nChaque piste a un curseur de volume, mais nous n’avons trouvé aucun moyen d’enregistrer les mouvements effectués avec celui-ci. Pour les couleurs, il y a des roues et des oscilloscopes, mais les courbes sont encore sur la liste des tâches des créateurs."
     },
     "rev:shotcut:takeaway": {
-      "h": "9a216f0dac5c",
-      "t": "**Choisissez Shotcut si vous réalisez vos vidéos vous-même, du début à la fin.** Il convient bien aux tutoriels, aux vidéos face caméra, aux projets scolaires et aux films de famille.\n\nRéalisez une courte vidéo, regardez l’export en entier, puis annulez seulement ensuite tout abonnement.\n\n**Gardez Premiere Pro si d’autres personnes vous envoient des projets**, si vous filmez avec plusieurs caméras ou si vos titres et vos graphismes viennent d’After Effects.\n\n**Gardez Final Cut Pro si vous comptez sur sa timeline magnétique**, son montage multicaméra ou la recherche dans vos séquences. Si vous cherchez un éditeur gratuit avec montage multicaméra, le manuel de Kdenlive décrit le changement d’angle pendant la lecture, mais nous ne l’avons pas essayé."
+      "h": "43fe32e8e27f",
+      "t": "**Choisissez Shotcut si vous réalisez vos propres vidéos de A à Z.** Il convient bien aux tutoriels, aux vidéos face caméra, aux projets scolaires et aux films de famille.\n\nRéalisez une courte vidéo avec Shotcut, regardez l’exportation jusqu’au bout, puis seulement après, résiliez quoi que ce soit.\n\n**Gardez Premiere Pro si d’autres personnes vous envoient des projets**, si vous filmez avec plusieurs caméras ou si vos titres et vos éléments graphiques viennent d’After Effects. Shotcut ne peut pas ouvrir les projets Premiere.\n\n**Gardez Final Cut Pro si vous comptez sur sa timeline magnétique**, ses fonctions multicam ou sa recherche dans les vidéos. Si vous voulez un éditeur gratuit avec des fonctions multicam, le manuel de Kdenlive explique comment changer d’angle pendant la lecture, mais nous ne l’avons pas essayé."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -57,8 +57,8 @@
       "t": "Shotcut convient aux personnes qui réalisent leurs propres tutoriels, vidéos face caméra et films de famille. Gardez Premiere Pro si l’on vous envoie des projets créés avec ce logiciel ou si vous utilisez plusieurs caméras."
     },
     "rev:shotcut:v.intro": {
-      "h": "0ec9893c4088",
-      "t": "Shotcut est un éditeur gratuit pour **les tutoriels, les vidéos face caméra et les films de famille que vous monterez vous-même**. Gardez Premiere Pro si l’on vous envoie des projets ou si vous filmez avec plusieurs caméras."
+      "h": "219b75a6d891",
+      "t": "Shotcut est un éditeur vidéo gratuit qui ne propose pas certaines fonctions incluses dans Premiere Pro. **Est-ce que l’une d’elles vous manquerait ?** Vous le découvrirez avec un projet long, une deuxième caméra ou un titre qui suit quelqu’un."
     },
     "rev:shotcut:v.good[0]": {
       "h": "665d6c037cfc",
@@ -221,16 +221,16 @@
       "t": "Aucun ne s’est ouvert comme montage"
     },
     "rev:shotcut:compat.table.row[1].c[1]": {
-      "h": "f5106b84b9f2",
-      "t": "Shotcut n’en a ouvert aucun comme montage lorsque nous en avons essayé un de chaque type. Les créateurs de Shotcut indiquent que l’importation EDL et OpenTimelineIO est prévue. Pour l’instant, prévoyez de n’apporter que vos séquences et vos vidéos terminées."
+      "h": "fe7af269e230",
+      "t": "Shotcut n’a ouvert aucun de ces fichiers comme montage lors de nos essais, à raison d’un de chaque. L’éditeur de Shotcut indique que l’importation EDL et OpenTimelineIO est prévue. Pour le moment, **prévoyez de n’importer que vos séquences et vos vidéos finalisées**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
       "h": "9f47a18ae11e",
       "t": "Limites signalées par les créateurs"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
-      "h": "743746c0d4ab",
-      "t": "Selon les créateurs de Shotcut, Premiere peut lire ce format, avec certaines limites. Il prend en charge une piste vidéo et omet généralement les titres, les effets, les couleurs et les changements de vitesse. Nous ne l’avons pas essayé dans Premiere : vérifiez le résultat en le comparant à une vidéo de référence."
+      "h": "19936cecf4c8",
+      "t": "Les éditeurs de Shotcut indiquent que Premiere peut le lire, avec certaines limites. Il prend en charge une seule piste vidéo et **omet généralement les titres, les effets, les changements de couleur et de vitesse**. Nous ne l’avons pas essayé dans Premiere, alors comparez le résultat à une vidéo de référence."
     },
     "rev:shotcut:story:sound.heading": {
       "h": "b1e3c282c9d2",
@@ -663,38 +663,6 @@
     "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
       "h": "19a208e5c570",
       "t": "CC BY-SA 3.0 IGO"
-    },
-    "hl:shotcut[0].text": {
-      "h": "977b5d63b7e2",
-      "t": "Il était parfaitement stable et offrait une excellente expérience de montage en 1080p60fps."
-    },
-    "hl:shotcut[0].source": {
-      "h": "1ec0851f71cc",
-      "t": "Boutique d’applications Linux, avril 2026"
-    },
-    "hl:shotcut[1].text": {
-      "h": "8141cd6a6215",
-      "t": "Quand vous essayez de lire un clip avec du texte ou un effet, l’image devient floue, le son est déformé et la lecture saccade, ce qui la rend pénible."
-    },
-    "hl:shotcut[1].source": {
-      "h": "1ec0851f71cc",
-      "t": "Boutique d’applications Linux, avril 2026"
-    },
-    "hl:shotcut[2].text": {
-      "h": "934da52ea031",
-      "t": "Shotcut a bien fonctionné sur mon Macbook Pro de 2014"
-    },
-    "hl:shotcut[2].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
-    },
-    "hl:shotcut[3].text": {
-      "h": "2db9ffb04aa8",
-      "t": "Blocages et plantages fréquents !"
-    },
-    "hl:shotcut[3].source": {
-      "h": "7d4eb243f324",
-      "t": "Boutique d’applications Linux, mai 2026"
     },
     "gr:reviews/shotcut:Premiere Pro:Development.s": {
       "h": "0de17dbb2dc9",

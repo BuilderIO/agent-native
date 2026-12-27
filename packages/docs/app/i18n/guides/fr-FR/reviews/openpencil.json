@@ -9,8 +9,8 @@
       "t": "Décembre 2026 · Vérifications de fichiers dans l’application de bureau OpenPencil 0.18.0. Get installe une version web dans Agent-Native."
     },
     "rev:openpencil:intro": {
-      "h": "8b033493b835",
-      "t": "Si vous utilisez Figma, vous reconnaîtrez les calques à gauche et les paramètres de votre sélection à droite. Vous pouvez modifier un fichier .fig local sans compte, mais vérifiez le résultat dans Figma avant de le renvoyer."
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil vous permet de modifier un fichier Figma local sans compte. Si vous changez un titre, **qu’est-ce qui change d’autre quand le fichier retourne dans Figma ?**"
     },
     "rev:openpencil:choice": {
       "h": "476a80ef216b",
@@ -45,8 +45,8 @@
       "t": "La mise en page automatique, les composants et les variables sont documentés, **mais les liens de prototype entre écrans ne sont pas encore pris en charge.** La version Agent-Native ne propose pas non plus de salons en direct ni de bibliothèques hébergées."
     },
     "rev:openpencil:takeaway": {
-      "h": "2114e5e4727b",
-      "t": "**Choisissez OpenPencil pour apporter de petites modifications et exporter des fichiers Figma locaux sans compte.** Gardez Figma pour les prototypes, les plugins et les bibliothèques partagées."
+      "h": "30ec72cf568c",
+      "t": "**Choisissez OpenPencil pour apporter de petites modifications et exporter des fichiers Figma locaux** sans compte. Vérifiez le contenu dans Figma avant de le renvoyer.\n\nGardez Figma pour les prototypes, les plugins et les bibliothèques partagées."
     },
     "rev:openpencil:feedback": {
       "h": "8d80afced0d4",
@@ -57,8 +57,8 @@
       "t": "OpenPencil vous permet de modifier gratuitement des fichiers Figma locaux. Découvrez comment il gère les changements de design et ce qui vous manquera : les prototypes, les plugins et les bibliothèques d’équipe."
     },
     "rev:openpencil:v.intro": {
-      "h": "2cd18e4ba8e3",
-      "t": "**OpenPencil est pratique quand on vous envoie un fichier Figma à vérifier, à retoucher ou à exporter.** Vous en verrez les limites lorsque vous présenterez un parcours ou créerez un système de design."
+      "h": "8ff9cbc625f0",
+      "t": "OpenPencil vous permet de modifier un fichier Figma local sans compte. Si vous changez un titre, **qu’est-ce qui change d’autre quand le fichier retourne dans Figma ?**"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -201,16 +201,16 @@
       "t": "Les styles restent, les bibliothèques ne se connectent pas"
     },
     "rev:openpencil:compat.table.row[1].c[1]": {
-      "h": "cdfa16814d73",
-      "t": "Le guide d’OpenPencil indique que les styles existants restent utilisables, mais qu’il est impossible de créer de nouveaux styles de texte ou de couleur. Pour les mises à jour dans toute l’équipe, restez sur Figma, car OpenPencil ne peut pas se connecter aux bibliothèques partagées de Figma."
+      "h": "855051e2baf1",
+      "t": "Le guide d’OpenPencil indique que les styles existants fonctionnent toujours, mais que vous ne pouvez pas créer de nouveaux styles de texte ou de couleur. Pour mettre à jour les éléments pour toute une équipe, restez sur Figma, car OpenPencil **ne peut pas se connecter aux bibliothèques partagées de Figma**."
     },
     "rev:openpencil:compat.table.row[2].c[0]": {
       "h": "74e8477e28e0",
       "t": "Non pris en charge"
     },
     "rev:openpencil:compat.table.row[2].c[1]": {
-      "h": "01cc560fc55a",
-      "t": "Vous ne pouvez pas installer les plugins Figma ; une personne qui code peut exécuter de petits scripts Figma à la place."
+      "h": "d2189e03d7f0",
+      "t": "**Vous ne pouvez pas installer les plugins de Figma** ; une personne sachant coder peut exécuter de petits scripts Figma à la place."
     },
     "rev:openpencil:story:edit-a-figma-file.heading": {
       "h": "e4ba303ef0d7",
@@ -513,8 +513,8 @@
       "t": "Les deux applications permettent de dessiner des rectangles, des ellipses, des lignes et des formes personnalisées."
     },
     "orig:figma:plans": {
-      "h": "dcdc412d4f4c",
-      "t": "L’offre gratuite de Figma comprend un nombre illimité de brouillons et des crédits IA quotidiens. Une licence Full de design dans l’offre Professional coûte **$16 par mois avec facturation annuelle, ou $20 au mois**. Les licences Developer coûtent $12 ou $15, et les licences Collab $3 ou $5. Les licences Full coûtent $55 dans l’offre Organization et $90 dans l’offre Enterprise, avec facturation annuelle dans les deux cas. Les personnes qui consultent et commentent uniquement ne paient rien. Vérifié en décembre 2026."
+      "h": "efd13c80f800",
+      "t": "Vous pouvez **consulter et commenter gratuitement**. L’offre gratuite de Figma comprend également un nombre illimité de brouillons et un quota quotidien de crédits IA.\n\nAvec l’offre Professional, un siège Full design coûte $16 par mois avec facturation annuelle, ou $20 par mois avec facturation mensuelle. Un siège Dev coûte $12 par mois avec facturation annuelle, ou $15 par mois avec facturation mensuelle. Un siège Collab coûte $3 ou $5 selon les mêmes modalités.\n\nUn siège Full coûte $55 par mois avec l’offre Organization ou $90 avec l’offre Enterprise, avec facturation annuelle dans les deux cas. Vérifié en décembre 2026."
     },
     "orig:figma:guideLink": {
       "h": "691a7b678b43",
@@ -571,22 +571,6 @@
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Comment nous avons chronométré, et chaque essai"
-    },
-    "hl:openpencil[0].text": {
-      "h": "3af85a2bb102",
-      "t": "J’utilise OpenPencil comme remplacement direct de Figma, et il répond bien à mes besoins."
-    },
-    "hl:openpencil[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:openpencil[1].text": {
-      "h": "de4f162dc075",
-      "t": "J’ai essayé OpenPencil. Je le trouve très lent et, dans l’ensemble, gênant pour l’usage que j’avais en tête."
-    },
-    "hl:openpencil[1].source": {
-      "h": "2cbd504c585d",
-      "t": "Forum Open Source Design, 2026"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
       "h": "98bfb9f72a50",

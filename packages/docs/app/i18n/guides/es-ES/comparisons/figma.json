@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:figma:lead": {
-      "h": "1001023c76c6",
-      "t": "El prototipo parece listo. Entonces, un compañero pide **un archivo de Figma editable** y un botón que se actualice en todas las pantallas."
+      "h": "8f04c37cc49b",
+      "t": "Los botones, diseños y prototipos de tu equipo están todos en Figma. Si cambias a una herramienta de diseño gratuita, **¿cuánto de ese trabajo viene contigo?**"
     },
     "alt:figma:overview": {
-      "h": "d436e3ff24fc",
-      "t": "Agent-Native Design convierte una descripción en una página web funcional. No hemos probado a crear una para esta guía."
+      "h": "3b33c0812f29",
+      "t": "FigCraft y OpenPencil te permiten empezar con un archivo de Figma. Agent-Native Design empieza con una descripción de la página que quieres construir."
     },
     "alt:figma:orig.intro": {
       "h": "7e776e904cc3",

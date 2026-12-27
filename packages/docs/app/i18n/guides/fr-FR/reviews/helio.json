@@ -41,16 +41,16 @@
       "t": "**Helio peut répéter un passage pendant que vous le travaillez.** Live vous permet de lancer différents groupes de clips pendant que vous jouez.\n\nSi vous essayez une nouvelle fin à votre bureau, l’historique des versions de Helio vous permet aussi de garder l’ancienne."
     },
     "rev:helio:takeaway": {
-      "h": "ba8398bee3e3",
-      "t": "**Choisissez Helio si vous pensez en mélodies et en accords et que vous cherchez un espace calme pour les travailler**, si vous utilisez Linux ou si vous souhaitez découvrir des gammes que vous n’avez jamais jouées. L’application est gratuite : vous pouvez donc l’utiliser à côté d’Ableton Live sans rien dépenser.\n\n**Gardez Ableton Live pour enregistrer de l’audio, jouer sur scène ou mixer.** Si vous voulez des rythmes et des sons intégrés sans payer, openDAW est le meilleur choix gratuit."
+      "h": "077e7589e80a",
+      "t": "**Choisissez Helio si vous pensez en mélodies et en accords et souhaitez un endroit calme pour les travailler**, si vous utilisez Linux ou si vous souhaitez découvrir des gammes que vous n’avez jamais jouées.\n\nIl vous faudra une autre application pour enregistrer les voix ou la guitare et mixer le morceau.\n\nL’application est gratuite. Vous pouvez donc l’utiliser à côté d’Ableton Live sans rien débourser.\n\n**Gardez Ableton Live pour enregistrer de l’audio, jouer en concert ou mixer.** Si vous souhaitez créer des rythmes et profiter de sons intégrés sans payer, openDAW est le meilleur choix gratuit."
     },
     "rev:helio:desc": {
       "h": "2bed4b41d73a",
       "t": "Helio est une application gratuite pour écrire des mélodies et des accords sur une même grille de notes. Pour enregistrer des voix ou de la guitare et faire le mixage, il faut utiliser une autre application."
     },
     "rev:helio:v.intro": {
-      "h": "7b65e3406fae",
-      "t": "Helio est une application gratuite pour composer des mélodies et des accords, avec toutes les parties sur une seule grille. **C’est un bon choix si vous commencez par travailler la mélodie** ou si vous souhaitez rester dans une gamme que vous ne connaissez pas.\n\nC’est plutôt un carnet de compositeur qu’un studio. Vous aurez besoin d’une autre application pour enregistrer des voix ou de la guitare et mixer le morceau."
+      "h": "7c1b26934dd9",
+      "t": "Helio est une application gratuite pour composer des mélodies et des accords, avec toutes les parties sur une seule grille. Elle offre beaucoup moins de fonctionnalités qu’Ableton Live. **Est-ce que cela vous aiderait à terminer votre morceau, ou vous laisserait bloqué à mi-chemin ?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -145,8 +145,8 @@
       "t": "Aucun lecteur de .als dans son code"
     },
     "rev:helio:compat.table.row[1].c[1]": {
-      "h": "1a40da5683ce",
-      "t": "Helio ouvre ses propres projets et les fichiers MIDI. Gardez le Live Set pour vos enregistrements, instruments et effets."
+      "h": "6505143bbd14",
+      "t": "Helio ouvre ses propres projets et les fichiers MIDI. **Conservez le Live Set** pour vos enregistrements, instruments et effets."
     },
     "rev:helio:compat.table.row[2].c[0]": {
       "h": "4351aedb968f",
@@ -403,38 +403,6 @@
     "orig:ableton-live:st:helio-arpeggios.img[0].alt": {
       "h": "976852e40adb",
       "t": "Cinq motifs d’arpège dans un menu Helio, d’Alberti à Up and down, à côté des notes produites par l’un d’eux"
-    },
-    "hl:helio[0].text": {
-      "h": "285936d831de",
-      "t": "Je dois dire que ma fonctionnalité préférée jusqu’ici, c’est la roue de suggestion d’accords (je ne sais pas si cette interface a un nom)."
-    },
-    "hl:helio[0].source": {
-      "h": "449545b8d69d",
-      "t": "Hacker News, 2017"
-    },
-    "hl:helio[1].text": {
-      "h": "40fb4d6ae3b2",
-      "t": "J’ai beaucoup aimé l’interface de cette application. Elle est très fluide et magnifique."
-    },
-    "hl:helio[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
-    },
-    "hl:helio[2].text": {
-      "h": "cebc42bc5828",
-      "t": "Même avec toutes ces fonctionnalités ésotériques, on ne trouve pas, par exemple, de mi bémol. Il n’y a que ré dièse."
-    },
-    "hl:helio[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:helio[3].text": {
-      "h": "8fd8a95db4bf",
-      "t": "Même si elle semble assez complète et soignée, la version Android était un peu agaçante à utiliser."
-    },
-    "hl:helio[3].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/helio:Ableton Live:Performance.s": {
       "h": "b89f13cf6a1a",
