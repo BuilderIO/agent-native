@@ -1967,6 +1967,10 @@ const jaJP = {
     viewAllApps: "すべてのアプリを見る",
   },
   homepage: {
+    apps: {
+      title: "Agent-Native で作られたアプリ",
+      compare: "Next.js、Remix、Astro と比較",
+    },
     hero: {
       title: "一人ひとりに合わせて変わるアプリのためのフレームワーク",
       bodyLine1:
@@ -4130,7 +4134,6 @@ const jaJP = {
   nav: {
     mods: "Mod",
     cli: "CLI",
-    customFrontend: "カスタム画面",
     legacyApps: "旧アプリ",
     headlessApps: "画面のないアプリ",
     modStart: "クイックスタート",
@@ -4287,7 +4290,7 @@ const jaJP = {
     workspaceGovernance: "Workspace ガバナンス",
     recurringJobs: "定期ジョブ",
     automations: "自動化",
-    modYourApp: "自分のアプリを Mod する",
+    compareFrameworks: "フレームワークを比較",
     dataPrograms: "データプログラム",
     multiAppWorkspaces: "マルチアプリ Workspaces",
     onboardingApiKeys: "オンボーディングと API キー",

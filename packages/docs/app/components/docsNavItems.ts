@@ -40,12 +40,6 @@ type NavGroupConfig = {
 const APPS_ITEMS: NavItemConfig[] = [
   { id: "desktop", labelKey: "gettingStarted", slug: "desktop" },
   { id: "mods", labelKey: "mods", slug: "mods" },
-  { id: "mod-your-app", labelKey: "modYourApp", slug: "mod-your-app" },
-  {
-    id: "custom-frontends",
-    labelKey: "customFrontend",
-    slug: "custom-frontends",
-  },
 ];
 
 const SKILLS_ITEMS: NavItemConfig[] = [
@@ -85,6 +79,11 @@ const FRAMEWORK_ITEMS: NavItemConfig[] = [
     id: "create-with-an-agent",
     labelKey: "createWithAgent",
     slug: "create-with-an-agent",
+  },
+  {
+    id: "agent-native-vs-nextjs-remix-astro",
+    labelKey: "compareFrameworks",
+    slug: "agent-native-vs-nextjs-remix-astro",
   },
   {
     id: "what-is-agent-native",

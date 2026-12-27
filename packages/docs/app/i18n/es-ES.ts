@@ -2004,6 +2004,10 @@ const esES = {
     viewAllApps: "Ver todas las aplicaciones",
   },
   homepage: {
+    apps: {
+      title: "Aplicaciones creadas con Agent-Native",
+      compare: "Comparar con Next.js, Remix y Astro",
+    },
     hero: {
       title: "El framework para apps que se adaptan a cada usuario",
       bodyLine1:
@@ -4189,7 +4193,6 @@ const esES = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Interfaz propia",
     legacyApps: "Apps anteriores",
     headlessApps: "Apps sin interfaz",
     modStart: "Inicio rápido",
@@ -4346,7 +4349,7 @@ const esES = {
     workspaceGovernance: "Gobernanza del workspace",
     recurringJobs: "Tareas recurrentes",
     automations: "Automatizaciones",
-    modYourApp: "Crear mods para tu propia aplicación",
+    compareFrameworks: "Comparar frameworks",
     dataPrograms: "Programas de datos",
     multiAppWorkspaces: "Workspaces multi-app",
     onboardingApiKeys: "Onboarding y claves API",

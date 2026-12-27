@@ -1963,6 +1963,10 @@ const enUS = {
     },
   },
   homepage: {
+    apps: {
+      title: "Apps built with Agent-Native",
+      compare: "Compare with Next.js, Remix and Astro",
+    },
     hero: {
       title: "The framework for apps that adapt to every user",
       bodyLine1: "People can make any part of your app their own with mods.",
@@ -4111,7 +4115,6 @@ const enUS = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Custom frontend",
     legacyApps: "Legacy apps",
     headlessApps: "Headless apps",
     modStart: "Quickstart",
@@ -4268,7 +4271,7 @@ const enUS = {
     workspaceGovernance: "Workspace Governance",
     recurringJobs: "Recurring Jobs",
     automations: "Automations",
-    modYourApp: "Mod your own app",
+    compareFrameworks: "Compare frameworks",
     dataPrograms: "Data Programs",
     multiAppWorkspaces: "Multi-App Workspaces",
     onboardingApiKeys: "Onboarding & API Keys",

@@ -1995,6 +1995,10 @@ const ptBR = {
     viewAllApps: "Ver todos os apps",
   },
   homepage: {
+    apps: {
+      title: "Apps criados com Agent-Native",
+      compare: "Comparar com Next.js, Remix e Astro",
+    },
     hero: {
       title: "O framework para apps que se adaptam a cada usuário",
       bodyLine1:
@@ -4171,7 +4175,6 @@ const ptBR = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Interface própria",
     legacyApps: "Apps antigas",
     headlessApps: "Apps sem interface",
     modStart: "Início rápido",
@@ -4328,7 +4331,7 @@ const ptBR = {
     workspaceGovernance: "Governança do workspace",
     recurringJobs: "Jobs recorrentes",
     automations: "Automações",
-    modYourApp: "Criar mods para seu próprio aplicativo",
+    compareFrameworks: "Comparar frameworks",
     dataPrograms: "Programas de dados",
     multiAppWorkspaces: "Workspaces multi-app",
     onboardingApiKeys: "Onboarding e chaves API",

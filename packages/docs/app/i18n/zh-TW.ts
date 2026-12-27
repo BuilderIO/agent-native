@@ -1837,6 +1837,10 @@ const messages = {
     viewAllApps: "查看所有應用",
   },
   homepage: {
+    apps: {
+      title: "使用 Agent-Native 打造的應用程式",
+      compare: "與 Next.js、Remix 和 Astro 比較",
+    },
     hero: {
       title: "讓應用程式適應每一位使用者的框架",
       bodyLine1: "大家可以用模組，把你應用程式的任何部分改成自己喜歡的樣子。",
@@ -3919,7 +3923,6 @@ const messages = {
   nav: {
     mods: "模組",
     cli: "CLI",
-    customFrontend: "自訂介面",
     legacyApps: "舊版應用程式",
     headlessApps: "無介面應用程式",
     modStart: "快速入門",
@@ -4076,7 +4079,7 @@ const messages = {
     workspaceGovernance: "工作區治理",
     recurringJobs: "定期工作",
     automations: "自動化",
-    modYourApp: "為自己的應用程式製作模組",
+    compareFrameworks: "框架比較",
     dataPrograms: "資料程式",
     multiAppWorkspaces: "多應用工作區",
     onboardingApiKeys: "入門與 API 金鑰",

@@ -2014,6 +2014,10 @@ const deDE = {
     viewAllApps: "Alle Apps anzeigen",
   },
   homepage: {
+    apps: {
+      title: "Mit Agent-Native gebaute Apps",
+      compare: "Vergleich mit Next.js, Remix und Astro",
+    },
     hero: {
       title: "Das Framework für Apps, die sich jedem Nutzer anpassen",
       bodyLine1:
@@ -4204,7 +4208,6 @@ const deDE = {
   nav: {
     mods: "Mods",
     cli: "CLI",
-    customFrontend: "Eigene Oberfläche",
     legacyApps: "Alte Apps",
     headlessApps: "Apps ohne Oberfläche",
     modStart: "Schnellstart",
@@ -4361,7 +4364,7 @@ const deDE = {
     workspaceGovernance: "Workspace-Governance",
     recurringJobs: "Wiederkehrende Jobs",
     automations: "Automatisierungen",
-    modYourApp: "Eigene App modden",
+    compareFrameworks: "Frameworks vergleichen",
     dataPrograms: "Datenprogramme",
     multiAppWorkspaces: "Multi-App-Workspaces",
     onboardingApiKeys: "Onboarding und API-Schlüssel",
