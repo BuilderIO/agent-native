@@ -33,8 +33,8 @@ export const tableplusAlternatives: AlternativesGuide = {
       intro:
         "**TablePlus is the tidiest option for quick edits and live charts**, though the free edition stops at two tabs, two windows and two advanced filters.",
       good: [
-        "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first.",
-        "**You can turn a result into a chart.** On a Mac, TablePlus can graph a query result right in the app, and its guide also explains how to put charts and tables together on a live dashboard.",
+        "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit, and TablePlus says you can check the SQL first.",
+        "**You can turn a result into a chart.** On a Mac, TablePlus graphs a query result right in the app, and TablePlus says you can combine charts and tables on a live dashboard.",
         "**You can check a table from your phone.** TablePlus offers iPhone and iPad apps alongside its native desktop app for Mac, Windows and Linux.",
       ],
       bad: [
@@ -150,11 +150,11 @@ export const tableplusAlternatives: AlternativesGuide = {
           "**DBeaver Community lifts TablePlus’s two-tab limit** and adds visual PostgreSQL query plans for free at work, at the cost of a busier window and no phone app.",
         good: [
           "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third.",
-          "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature.",
-          "**You still get to review your edits.** As in TablePlus, a changed cell stays highlighted. DBeaver lets you read the SQL before you save.",
+          "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree with an estimated cost beside each step, though SQL Server plans require a paid edition.",
+          "**You still get to review your edits.** As in TablePlus, a changed cell stays highlighted, and DBeaver lets you read the SQL before you save.",
         ],
         bad: [
-          "**There’s more to navigate.** You may have to open several branches of the tree to reach a table. DBeaver’s guide recommends Simple view for a shorter list.",
+          "**There’s more to navigate.** You may have to open several branches of the tree to reach a table, though DBeaver recommends Simple view for a shorter list.",
           "**You lose the phone app.** DBeaver lists desktop downloads for Mac, Windows and Linux. Keep TablePlus handy if you check a database from an iPhone.",
           "**Charts of query results, MongoDB and Redis cost extra.** DBeaver lists all three in its paid editions, starting with Lite at $113 a year.",
         ],
@@ -168,6 +168,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
+            emphasis: "install it on all of my computers",
             text: "I install it on all of my computers.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=39662047",
@@ -204,7 +205,7 @@ export const tableplusAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you make DBeaver less cluttered?",
-            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide recommends Simple view to shorten the database tree for each connection. You can also hide toolbar buttons separately.",
+            a: "**Yes, though it won’t be as spare as TablePlus.** DBeaver recommends Simple view to shorten the database tree, and you can hide toolbar buttons separately.",
             sources: [
               [
                 "DBeaver’s simple view",
@@ -244,7 +245,7 @@ export const tableplusAlternatives: AlternativesGuide = {
         intro:
           "**DbGate Community is the pick if you need MongoDB or Redis for free at work**, though result charts and database comparisons cost extra and there is no live dashboard.",
         good: [
-          "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions.",
+          "**MongoDB and Redis are free.** DbGate includes MongoDB, Redis, Firebird and DuckDB in its free edition, where DBeaver holds MongoDB and Redis for paid tiers.",
           "**You can check a change before it runs.** Held edits sit in a change list, and DbGate previews the SQL script before you save.",
           "**You can arrange the diagram.** Add tables to it, move them around and export the picture. You change the tables themselves in DbGate’s separate table editor.",
         ],
@@ -256,7 +257,7 @@ export const tableplusAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What does free DbGate leave out?",
-            a: "**Charts, live dashboards and database comparisons.** DbGate Community is GPL-3.0 and free for any purpose, its maker says, but result charts, database compare and the AI assistant need Premium, and DbGate has no live dashboard. TablePlus keeps its lead on charts.",
+            a: "**Charts, live dashboards and database comparisons.** DbGate Community is GPL-3.0 and free for any purpose, while result charts, database compare and the AI assistant need Premium and there is no live dashboard.",
             sources: [
               [
                 "DbGate’s README",
@@ -304,7 +305,7 @@ export const tableplusAlternatives: AlternativesGuide = {
     heading: "Can I bring my TablePlus connections and queries?",
     table: {
       takeaway:
-        "Plan to set up your connections again. Your data stays in the database.",
+        "**Plan to set up your connections again.** Your data stays in the database.",
       columns: ["Saved connections", "Saved queries", "What to expect"],
       rows: [
         {
