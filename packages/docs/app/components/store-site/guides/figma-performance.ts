@@ -82,5 +82,7 @@ export const figmaPerformance = {
   summary,
   method,
   scope: "Median times for three jobs on one design · December 26, 2026",
+  limits:
+    "We tested one design on a Mac. FigCraft and Agent-Native Design ran locally in Chrome, and OpenPencil ran as a Mac app. We didn’t time Figma.",
   evidence: "How we timed it, and every run",
 };
