@@ -136,7 +136,7 @@ export const arc: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
         values: ["unknown", "verified", "verified"],
-        note: "Zen says its newer preview release plays protected video, which we haven’t tested. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc.",
+        note: "Zen says its newer preview release plays protected video, which we haven’t tested. Brave says it asks before installing Widevine, the component Netflix uses for protected video. Whether Arc played Netflix and other protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
         sources: [
           "",
           "https://github.com/zen-browser/desktop/releases/tag/1.28b",

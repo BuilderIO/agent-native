@@ -307,7 +307,7 @@ export const drawdb: AppGuide = {
     "coding-agents":
       "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them.",
     "self-host":
-      "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation.",
+      "You can run drawDB on your own server with Docker, without its paid features. We couldn’t confirm whether you can host dbdiagram.io yourself because the public code we found covers only the DBML tools.",
     "no-account":
       "One dbdiagram.io user reports needing to sign in to export. drawDB saved a PNG with no account.",
   },
