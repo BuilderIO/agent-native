@@ -89,10 +89,10 @@ export const illustrator: GuideData = {
       {
         id: "export-artwork",
         name: "Export for web and print",
-        values: ["unknown", "verified", "verified", "verified"],
-        note: "VectorCraft and SVG-Edit save artwork as SVG, PNG and PDF. SVG-Edit’s PDF is a flat picture. We haven’t confirmed PNG export in Adobe Illustrator. Inkscape lists all three formats. Its PDF kept editable shapes and text.",
+        values: ["verified", "verified", "verified", "verified"],
+        note: "Illustrator, VectorCraft and SVG-Edit save SVG, PNG and PDF files. Inkscape lists all three formats. SVG-Edit’s PDF is a flat picture, while Inkscape’s kept editable shapes and text.",
         sources: [
-          "",
+          "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/illustrator-export.md",
           "https://github.com/storytold/vectorcraft/blob/v0.25.3/README.md?plain=1#L163-L164",
           "https://github.com/SVG-Edit/svgedit/blob/v7.5.0/packages/svgcanvas/core/svg-exec.js#L63-L64",
           "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/inkscape-linux.md",

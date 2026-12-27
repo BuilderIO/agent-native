@@ -67,7 +67,7 @@ export const vectorcraft: AppGuide = {
     "text-styles-you-can-reuse":
       "Change a text style once to update every heading that uses it.",
     "export-artwork":
-      "VectorCraft exports SVG, PNG and PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
+      "Both apps can save SVG, PNG and PDF files.",
     "see-each-ink-before-printing":
       "Both preview individual inks before printing. In VectorCraft’s Separations Preview, cyan appears in shades of gray; we haven’t printed from it.",
     "pdf-x-files-for-printers":
