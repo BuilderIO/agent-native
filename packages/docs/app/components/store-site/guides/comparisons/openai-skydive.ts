@@ -9,7 +9,7 @@ export const openaiSkydive: GuideData = {
     rows: [
       {
         id: "voice-and-text-control",
-        name: "Control apps by voice or text",
+        name: "Voice input (speech to text)",
         values: ["verified", "partial", "verified", "unknown", "unknown"],
         sources: [
           skydive,
@@ -18,13 +18,13 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "OpenAI describes talking or typing a task while Skydive works on screen. Freefall’s maker describes voice for Mac, and our Linux build had no voice input. Opensky heard our synthetic voice file on Linux and transcribed it. DeskDive’s voice path needs a cloud key and LocalDive’s speech models were not downloaded, so both voice routes are untested here.",
+        note: "This row is about hearing speech, not about completing a task by voice. OpenAI describes talking to Skydive on Mac and Windows. Freefall’s maker describes voice for Mac, and our Linux build had no voice input. On Linux, Opensky transcribed our synthetic voice file, but no task completed by voice in that run. DeskDive’s voice path needs a cloud key and LocalDive’s speech models were not downloaded, so both are untested here.",
         tested: [2],
       },
       {
         id: "starts-while-talking",
         name: "Starts the first step while you still talk",
-        values: ["verified", "partial", "partial", "unknown", "partial"],
+        values: ["verified", "unknown", "unknown", "unknown", "unknown"],
         sources: [
           skydive,
           "https://github.com/walidboulanouar/freefall",
@@ -32,11 +32,11 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "OpenAI says Skydive often starts acting before you finish speaking; we have not run Skydive. Freefall and Opensky showed first actions quickly in our Linux runs but no edit landed. LocalDive kept listening by design and worked from typed text. DeskDive has no such claim on its local route.",
+        note: "OpenAI says Skydive often starts acting before you finish speaking; we have not run Skydive. None of the four showed a mid-speech action in our Linux tests: Freefall and LocalDive were typed, Opensky’s synthetic speech was one finished file, and DeskDive has no such claim on its local route. All four stay unverified here.",
       },
       {
         id: "spreadsheet-edit",
-        name: "Changes one spreadsheet cell from a spoken or typed request",
+        name: "Changed the cell in our Linux test",
         values: ["unknown", "missing", "missing", "missing", "missing"],
         sources: [
           skydive,
@@ -51,7 +51,7 @@ export const openaiSkydive: GuideData = {
       {
         id: "stop-and-correct",
         name: "Stop or correct it mid-task",
-        values: ["verified", "partial", "unknown", "unknown", "partial"],
+        values: ["verified", "partial", "unknown", "unknown", "unknown"],
         sources: [
           skydive,
           "https://github.com/walidboulanouar/freefall",
@@ -59,7 +59,7 @@ export const openaiSkydive: GuideData = {
           "https://github.com/lymvista/DeskDive",
           "https://github.com/EschatiaLabs/localdive",
         ],
-        note: "OpenAI lists a stop button, Escape twice, the start shortcut, or moving the mouse. On Linux, synthetic mouse moves and Escape did not stop Freefall or LocalDive runs, although a stop signal stopped Freefall. Opensky and DeskDive stops were indeterminate in our runs.",
+        note: "OpenAI lists a stop button, Escape twice, the start shortcut, or moving the mouse. On Linux, synthetic mouse moves and Escape did not stop Freefall or LocalDive runs, although a stop signal stopped Freefall. Synthetic mouse moves and Escape also did not stop LocalDive’s typed run, and no other stop was demonstrated for it. Opensky and DeskDive stops were indeterminate in our runs.",
         tested: [1, 4],
       },
       {
