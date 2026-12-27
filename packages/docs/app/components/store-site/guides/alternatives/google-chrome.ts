@@ -13,10 +13,10 @@ export const googleChromeAlternatives: AlternativesGuide = {
   ],
   lead: "Chrome is familiar, and tied to your Google Account. **Can Brave or Zen take over your everyday browsing without losing what matters?**",
   overview:
-    "Brave uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons**.",
+    "Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**",
   original: {
     intro:
-      "Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.",
+      "**Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.**",
     good: "**Your bookmarks and passwords can follow you.** Google lets you sync open tabs and history too. You can also put tabs down the side or view two pages side by side.",
     bad: "**The original uBlock Origin no longer runs in it.** Chrome removes only the most intrusive ads by itself, so for the rest you need a newer, more limited kind of blocker.",
     slides: [
@@ -29,7 +29,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     ],
     review: {
       intro:
-        "Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used Chrome for years, leaving is less about the browser than about everything it remembers for you.",
+        "Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used Chrome for years, **leaving is less about the browser than about everything it remembers for you**.",
       good: [
         "**You can pick up where you left off.** Google says Chrome can save bookmarks, passwords, payment details, extensions and settings to your account. You can turn on syncing for open tabs and history too.",
         "**It’s where people go when a site won’t work elsewhere.** Some describe opening Chrome because a site or a video gave them trouble in Firefox or Safari.",
@@ -74,7 +74,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Is uBlock Origin Lite as good as the original?",
-          a: "Lite still blocks ads. Brave’s comparison points out that Chrome limits how many blocking rules an extension like Lite can use. If ads still get through with Lite, try a browser that runs the original.",
+          a: "**Lite still blocks ads, but Chrome limits how many blocking rules it can use.** If ads still get through, try a browser that runs the original.",
           sources: [
             [
               "Google’s timeline for older extensions",
@@ -88,7 +88,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you use Chrome without a Google Account?",
-          a: "Yes. Your bookmarks and passwords then stay on that one computer, so they won’t appear on your phone or your next laptop.",
+          a: "**Yes, but your bookmarks and passwords then stay on that one computer.** They won’t appear on your phone or your next laptop.",
           sources: [
             [
               "Google on signing in to Chrome",
@@ -98,7 +98,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         },
         {
           q: "Can you stop Google reading what Chrome syncs?",
-          a: "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more.",
+          a: "**Yes, for most of it.** Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more.",
           sources: [
             [
               "Google on sync passphrases",
@@ -112,7 +112,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
   apps: {
     brave: {
       intro:
-        "Brave blocks third-party ads by default and lets you install extensions from the Chrome Web Store, according to its guides.",
+        "Brave says Shields blocks third-party ads by default and lets you install extensions from the Chrome Web Store.",
       good: "**You can keep using the Chrome Web Store.** Brave imports your bookmarks and says Shields blocks third-party ads and trackers by default. It also offers the original uBlock Origin in its settings.",
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
@@ -138,7 +138,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store. The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave.",
+          "**If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store.** The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave.",
         good: [
           "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers from the first page, so fewer outside sites hear from your browser, even when the page looks the same.",
           "**You can still use the Chrome Web Store.** Brave also offers the original uBlock Origin in its settings, so you can keep the blocker Chrome dropped.",
@@ -167,6 +167,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.",
+            emphasis: "Cloudflare protection layers now have started to pop up",
             source: "Hacker News, 2025",
             url: "https://news.ycombinator.com/item?id=44597599",
           },
@@ -181,7 +182,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does Brave block YouTube ads?",
-            a: "People report mixed results. One person went years without an ad on YouTube. Another saw ads get through for a day or two, and a third had to wait several seconds for videos to start.",
+            a: "**People report mixed results.** One person went years without an ad on YouTube. Another saw ads get through for a day or two, and a third had to wait several seconds for videos to start.",
             sources: [
               [
                 "Brave’s list of built-in features",
@@ -203,7 +204,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can you use Brave and ignore the crypto?",
-            a: "Yes. The wallet and the rewards program do nothing until you turn them on. One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way.",
+            a: "**Yes. The wallet and the rewards program do nothing until you turn them on.** One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way.",
             sources: [
               ["Brave Rewards", "https://brave.com/brave-rewards/"],
               ["Brave Wallet", "https://brave.com/wallet/"],
@@ -218,9 +219,9 @@ export const googleChromeAlternatives: AlternativesGuide = {
     },
     zen: {
       intro:
-        "Zen organizes tabs by project in a sidebar, but you’ll need Firefox versions of your Chrome extensions.",
+        "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming sites had trouble in version 1.27.1b, which we reviewed. Zen says 1.28b fixes that.",
+      bad: "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming had trouble in the release we reviewed. Zen says version 1.28b fixes protected video.",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -233,7 +234,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Zen puts your tabs in a sidebar and gives each project its own workspace. You can switch from work to home without picking through a row of tiny tabs, but you’ll need Firefox versions of the extensions you rely on.",
+          "**Zen puts your tabs in a sidebar and gives each project its own workspace.** You can switch from work to home without picking through a row of tiny tabs, but you’ll need Firefox versions of the extensions you rely on.",
         good: [
           "**It gives a crowded tab bar some order.** Give each project a workspace and group the tabs you pin into folders.",
           "**You can keep the full uBlock Origin.** Zen offers to install it during setup. It’s preselected when available, and you can say no.",
@@ -263,7 +264,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can you stay signed in to two Google accounts in Zen?",
-            a: "Yes. Zen’s guide says to put each account in its own container, then assign a container to each workspace. The spaces still share your history and extensions.",
+            a: "**Yes.** Zen says you can put each account in its own container, then assign a container to each workspace. The spaces still share your history and extensions.",
             sources: [
               [
                 "Zen on workspaces and containers",
@@ -273,7 +274,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           },
           {
             q: "Can Zen share bookmarks and passwords with your phone?",
-            a: "Yes, through Firefox. Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history.",
+            a: "**Yes, through Firefox.** Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history.",
             sources: [
               [
                 "Mozilla on Firefox Sync",
@@ -283,7 +284,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           },
           {
             q: "Where do Zen’s security updates come from?",
-            a: "Zen’s release notes list the security fixes it takes from Firefox. Keep Zen up to date to get those fixes.",
+            a: "**Zen takes security fixes from Firefox.** Keep Zen up to date to get those fixes.",
             sources: [
               ["Zen’s FAQ on safety", "https://docs.zen-browser.app/faq"],
               ["Zen’s release notes", "https://zen-browser.app/release-notes/"],
@@ -294,10 +295,10 @@ export const googleChromeAlternatives: AlternativesGuide = {
     },
     firefox: {
       intro:
-        "Firefox is a free open-source browser not built on Chrome’s engine. It uses its own add-ons, not the Chrome Web Store.",
+        "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store.",
       review: {
         intro:
-          "Firefox is the main alternative that does not share Chrome’s engine. Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use.",
+          "**Firefox is the main alternative that does not share Chrome’s engine.** Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use.",
         good: [
           "**You can bring your bookmarks, passwords and history.** Mozilla offers an import tool when you switch.",
           "**Trackers are blocked before you set anything up.** Mozilla says known trackers are blocked automatically, and ad trackers are blocked with no setup required.",
@@ -333,7 +334,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
     heading: "Can you take your bookmarks and passwords with you?",
     table: {
       takeaway:
-        "Brave, Zen and Firefox import Chrome bookmarks, so check your extensions and passwords first.",
+        "**Brave, Zen and Firefox import Chrome bookmarks,** so check your extensions and passwords first.",
       columns: [
         "Bookmarks from Chrome",
         "Tabs and passwords sync",
@@ -368,8 +369,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           ],
         },
       ],
-      caption:
-        "These answers come from the makers’ websites and release notes.",
+      caption: "We haven’t confirmed Zen’s open tabs.",
     },
     body: "**You can save your Google passwords to a file.** Anyone who opens that file can read it, so delete it once you’re done.",
     evidence: {
