@@ -61,7 +61,7 @@ export const acrobat: GuideData = {
         id: "organize-pages",
         name: "Rearrange, extract and split pages",
         values: ["verified", "verified", "verified"],
-        note: "In PdfCraft, nothing changes in your file until you save. ONLYOFFICE lets you insert, rotate and delete pages, and change their order by dragging thumbnails.",
+        note: "In PdfCraft, nothing changes in your file until you save. In two separate Chrome tests with PdfCraft web 0.23.2, saving pages 100–300 of a 600-page PDF produced no file or error message within 90 and 300 seconds, respectively. An earlier test saved 56 of 600 pages as a new PDF. ONLYOFFICE lets you insert, rotate and delete pages, and change their order by dragging thumbnails.",
         sources: [
           "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/extract-pages.html",
           "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/README.md?plain=1#L202-L207",
