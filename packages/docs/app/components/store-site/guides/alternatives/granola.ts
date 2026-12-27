@@ -137,17 +137,25 @@ export const granolaAlternatives: AlternativesGuide = {
         "Anarlog keeps your own notes, the summary and the transcript side by side. **It suits people who want to choose which AI reads their meetings.** It used to be called Hyprnote.",
       slides: [
         {
-          src: "/store-preview/guides/granola/anarlog-transcript.webp",
-          alt: "Anarlog’s transcript of the made-up call, with each line marked You or Speaker 1",
+          src: "/store-preview/guides/granola/anarlog-corrections.webp",
+          alt: "Close-up of Anarlog’s transcript. Speaker 1 moves the booking form to Friday, January 15, and You hand the photo licenses to Sam. Priya’s name is misheard as PREA",
           caption:
-            "This transcript kept January 15. The next two wrote January 5.",
-          width: 2000,
-          height: 1250,
+            "Anarlog caught both changes in this call, but misheard Priya’s name.",
+          width: 1256,
+          height: 785,
         },
         {
           src: "/store-preview/guides/granola/anarlog-summary.webp",
           alt: "The end of an Anarlog summary, with the transcript pasted in and a Next Steps line saying no owners or deadlines were mentioned",
           caption: "With Llama 3.2, Next Steps missed all three jobs.",
+          width: 2000,
+          height: 1250,
+        },
+        {
+          src: "/store-preview/guides/granola/anarlog-transcript.webp",
+          alt: "Anarlog’s transcript of the made-up call, with each line marked You or Speaker 1",
+          caption:
+            "This transcript kept January 15. The next two wrote January 5.",
           width: 2000,
           height: 1250,
         },
@@ -199,6 +207,13 @@ export const granolaAlternatives: AlternativesGuide = {
       intro:
         "Meetily transcribes and summarizes calls on your own computer, with a choice of AI models. **It suits people who mainly want a private transcript and summary.**",
       slides: [
+        {
+          src: "/store-preview/guides/granola/meetily-action-items.webp",
+          alt: "Close-up of Meetily’s action items. John tests the booking form by Friday, January 15, Sam sends the photo licenses by Tuesday, January 12 and Priya writes the launch email by Thursday, January 14",
+          caption: "Each job has the right owner and deadline.",
+          width: 948,
+          height: 608,
+        },
         {
           src: "/store-preview/guides/granola/meetily-summary.webp",
           alt: "Meetily’s summary of the made-up call beside its transcript. A table gives John the booking form by January 15, Sam the photo licenses by January 12 and Priya the launch email by January 14",
