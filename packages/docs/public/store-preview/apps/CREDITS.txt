@@ -3201,3 +3201,10 @@ guides/graphviz-review/circle-graphviz-clip.webp
 Stills of VectorCraft Pathfinder cut, captured by us on Dec 26, 2026.
   /store-preview/guides/illustrator/vectorcraft-logo-before.webp, vectorcraft-logo-after.webp
   Captured in VectorCraft 0.25.3 (MIT or Apache-2.0, web edition) using our original Summit mountain logo drawing.
+Clips on the Hex and OpenWhispr reviews, recorded by us on Dec 26, 2026, on Linux (Ubuntu 24.04, X11) with synthetic speech from Piper en_US-ljspeech-high through a virtual microphone. Each poster is the clip's first frame. Trims are continuous from the keeper dictation runs.
+  /store-preview/guides/wispr-flow/hex-dictation-clip.mp4, hex-dictation-clip.webp
+  Recorded in Hex 3.9.1 (MIT), official Linux .deb SHA-256 5efbdb767a7fab0c07316f09d6379ee8f064ff2b62a8f57d1e6fdda9e1f73b09, dictating our invented passage into a blank document. Trimmed to the dictation, with a hold at the end.
+  https://github.com/anomalyco/hex
+  /store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4, openwhispr-dictation-clip.webp
+  Recorded in OpenWhispr 1.12.8 (MIT), official Linux .deb SHA-256 15081a1da090843ca56159dc143aa75cbed7282ff1438db4fbcdc0703abedef1, on-device route with no account and cleanup off, dictating our invented passage into a blank document. Trimmed to the dictation, with a hold at the end.
+  https://github.com/OpenWhispr/openwhispr

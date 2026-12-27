@@ -780,6 +780,75 @@ export const gradeReasons: Partial<
       },
     },
   },
+  "alternatives/granola": {
+    Granola: {
+      Performance: {
+        sentence:
+          "We didn’t play our test call to Granola, so we can’t say how long it would take to summarize it.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: "We haven’t counted firsthand opinions about Granola yet.",
+        status: "Too few reports",
+      },
+      Development: {
+        sentence:
+          "Granola’s updates page announces new features, not every release of the app, so we can’t count its months.",
+        status: "No dated releases",
+      },
+    },
+    Meetily: {
+      Compatibility: {
+        sentence:
+          "Meetily has no way to bring in old Granola notes that we could find.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Meetily, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Anarlog: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Anarlog, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Yogurt: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Yogurt, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+  },
   "alternatives/illustrator": {
     "SVG-Edit": {
       "User feedback": {
@@ -1465,13 +1534,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/todoist": {
-    "Super Productivity": {
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
-      },
-    },
     Todoist: {
       Compatibility: {
         sentence:
@@ -1480,8 +1542,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
     Vikunja: {
@@ -1489,11 +1551,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
       },
     },
   },
@@ -2656,13 +2713,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/super-productivity": {
-    "Super Productivity": {
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
-      },
-    },
     Todoist: {
       Compatibility: {
         sentence:
@@ -2671,8 +2721,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
   },
@@ -2779,8 +2829,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
     Vikunja: {
@@ -2788,11 +2838,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
       },
     },
   },

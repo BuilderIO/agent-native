@@ -59,6 +59,8 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "Ente Photos suits phone backup with 10 GB free hosted, then paid. Immich suits your own drive if you run a server. Keep Google Photos for no upkeep.",
   "google-sheets":
     "GridCraft suits spreadsheets only you use. Univer Sheets suits developers building an app. Stay with Google Sheets if your team edits together.",
+  granola:
+    "Meetily suits private lists of who does what. Yogurt suits seeing who said what. Anarlog suits people with their own AI. Keep Granola for phone notes.",
   illustrator:
     "VectorCraft suits logos and print PDFs. SVG-Edit suits simple SVG files in a browser. Keep Illustrator if someone else needs to edit your AI files.",
   indesign:
@@ -115,4 +117,6 @@ export const searchDescriptions: Partial<Record<string, string>> = {
     "Zed suits people who find VS Code slow or crowded, but it can’t run VS Code’s extensions. VS Code (OSS) suits people who want a VS Code they can change.",
   warp: "Ghostty suits a quiet terminal with no account. iTerm2 suits Mac users who want clickable settings and suggestions. Keep Warp for blocks and shared links.",
   word: "LibreOffice Writer suits solo documents; WordCraft and ONLYOFFICE feel familiar. Keep Word if people edit together daily, need macros or exact page breaks.",
+  "wispr-flow":
+    "Hex suits dictation on your own computer with filler words removed. Handy is plain and fully offline. Keep Wispr Flow for polished formatting and phone apps.",
 };

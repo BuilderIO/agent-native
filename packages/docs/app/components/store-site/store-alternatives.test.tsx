@@ -49,9 +49,14 @@ it("groups public listings by product and keeps their canonical paths", () => {
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
-  // oracle-change: One guide covers both directions of the diagram comparison.
-  // oracle-change: Include comparisons whose apps are all outside the Store.
-  expect(alternatives).toHaveLength(57);
+  // oracle-change: Granola, Skydive and Wispr Flow have no Store listings.
+  expect(alternatives).toHaveLength(59);
+  expect(
+    alternatives
+      .filter(({ cover }) => "href" in cover)
+      .map(({ slug }) => slug)
+      .sort(),
+  ).toEqual(["granola", "openai-skydive", "wispr-flow"]);
   expect(
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
@@ -925,7 +930,8 @@ it("gives every English comparison a table and sourced questions that start clos
       html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
     // oracle-change: Skydive presents its evidence in the feature grid without a grades table.
-    const hasGrades = slug !== "openai-skydive";
+    // oracle-change: Neither the Skydive nor Wispr Flow trials assign grades.
+    const hasGrades = !["openai-skydive", "wispr-flow"].includes(slug);
     expect(Boolean(table)).toBe(hasGrades);
     expect(table.match(/scope="row"/g) ?? []).toHaveLength(
       !hasGrades
@@ -1008,6 +1014,18 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(/id="workflows"|>Workflows</);
     const markdown = pages.find((entry) => entry.path === path)?.markdown;
     expect(markdown).not.toContain("## What’s it like to use?");
+    if (slug === "granola") {
+      for (const source of [
+        "/issues/448",
+        "/issues/444",
+        "/discussions/1720",
+        "/issues/377",
+      ]) {
+        assert.include(html, source);
+        assert.include(markdown ?? "", source);
+      }
+      assert.notInclude(html, "/apps/store/");
+    }
     const { placed } = studyPictures(slug, [
       ...(group?.apps ?? []),
       ...(alternativesGuide(slug)?.outside ?? []),
@@ -1460,34 +1478,53 @@ it("keeps every Photoshop app and overall score when localized speed notes are u
   }
 });
 
-it.each(["en-US", "de-DE"] as const)(
-  "shows an ungraded Skydive grid without Store listings in %s",
-  async (locale) => {
-    const slug = "openai-skydive";
-    const path = "/apps/alternatives/" + slug + "/";
-    const page = await loader({
-      params: { slug, locale: locale.toLowerCase() },
-      request: new Request(siteUrl + path),
-    });
-    assert("title" in page);
-    expect(page.items).toEqual([]);
-    const html = renderToStaticMarkup(
-      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale={locale}>
-        <MemoryRouter initialEntries={[path]}>
-          <StoreAlternatives page={page} />
-        </MemoryRouter>
-      </AgentNativeI18nProvider>,
-    );
-    expect(html).toContain("/store-preview/brands/openai-skydive.png");
-    for (const issue of [3443, 902, 365, 444])
-      expect(html).toContain("/issues/" + issue);
-    expect(html).not.toContain('id="customization"');
-    for (const match of html.matchAll(/href="#([^"]+)"/g))
-      expect(html).toContain('id="' + match[1] + '"');
-    for (const name of ["Freefall", "Opensky", "DeskDive", "LocalDive"]) {
-      expect(html).toContain('id="option-' + name.toLowerCase() + '"');
-      expect(html).not.toContain("/apps/store/" + name.toLowerCase() + "/");
-      expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
-    }
+for (const { slug, names, sources } of [
+  {
+    slug: "openai-skydive",
+    names: ["Freefall", "Opensky", "DeskDive", "LocalDive"],
+    sources: [3443, 902, 365, 444].map((id) => "/issues/" + id),
   },
-);
+  {
+    slug: "wispr-flow",
+    names: ["Hex", "Handy", "OpenWhispr"],
+    sources: [
+      "/issues/4027",
+      ...[44899087, 48548002, 50898156, 47225335, 50052237].map(
+        (id) => "item?id=" + id,
+      ),
+    ],
+  },
+]) {
+  it.each(["en-US", "de-DE"] as const)(
+    "shows an ungraded " + slug + " grid without Store listings in %s",
+    async (locale) => {
+      const path = "/apps/alternatives/" + slug + "/";
+      const page = await loader({
+        params: { slug, locale: locale.toLowerCase() },
+        request: new Request(siteUrl + path),
+      });
+      assert("title" in page);
+      expect(page.items).toEqual([]);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      expect(html).toContain("/store-preview/brands/" + slug + ".png");
+      for (const source of sources) expect(html).toContain(source);
+      expect(html).not.toContain('id="customization"');
+      for (const match of html.matchAll(/href="#([^"]+)"/g))
+        expect(html).toContain('id="' + match[1] + '"');
+      for (const name of names) {
+        expect(html).toContain('id="option-' + name.toLowerCase() + '"');
+        expect(html).not.toContain("/apps/store/" + name.toLowerCase() + "/");
+        expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
+      }
+    },
+  );
+}
