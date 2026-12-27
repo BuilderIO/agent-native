@@ -404,7 +404,14 @@
   },
   "Agent-Native Clips": {
     "finalCheck": true,
-    "sources": [],
+    "note": "ownVideo",
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [2, 0, 0],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#agent-native-clips"
+      }
+    ],
     "bugReports": {
       "GitHub": 1
     }
@@ -415,7 +422,14 @@
   },
   "Agent-Native Mail": {
     "finalCheck": true,
-    "sources": []
+    "note": "ownVideo",
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#agent-native-mail"
+      }
+    ]
   },
   "Amplitude": {
     "finalCheck": true,
@@ -3564,7 +3578,13 @@
   },
   "MaterialCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "YouTube",
+        "counts": [0, 0, 2],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#materialcraft"
+      }
+    ],
     "bugReports": {
       "GitHub": 9
     }
@@ -4154,6 +4174,11 @@
         "label": "XDA",
         "counts": [0, 1, 0],
         "href": "https://www.xda-developers.com/replaced-microsoft-365-with-office-suite-built-using-claude-worked-better-than-expected/"
+      },
+      {
+        "label": "YouTube",
+        "counts": [1, 0, 0],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#notecraft"
       }
     ],
     "bugReports": {
@@ -5581,8 +5606,8 @@
     "sources": [
       {
         "label": "YouTube",
-        "counts": [1, 0, 1],
-        "href": "https://www.youtube.com/"
+        "counts": [3, 4, 4],
+        "href": "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/community/december/youtube-dec27.md#texturecraft"
       }
     ],
     "bugReports": {

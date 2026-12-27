@@ -348,9 +348,7 @@ it("shows the search findings without opening report sources", async () => {
   assert(messages);
   for (const [name, key] of [
     ["Agent-Native Design", "designSearch"],
-    ["TextureCraft", "twoRecent"],
-    ["MaterialCraft", "noneFound"],
-    ["Agent-Native Clips", "designSearch"],
+    // oracle-change: TextureCraft, MaterialCraft and Clips now have linked YouTube reports.
   ] as const) {
     const reports = feedbackFor(undefined, name);
     assert(reports);
