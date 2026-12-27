@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "8741affdf2f6",
-      "t": "Vários agentes de programação ao mesmo tempo significam várias cópias do seu projeto para acompanhar. **Um app gratuito pode dar uma cópia própria para cada tarefa ou vale a pena pagar pela experiência fluida no Mac?**"
+      "h": "863aa4df413e",
+      "t": "O Conductor dá uma cópia do seu projeto no Mac para cada agente de programação. Se você mudar para uma alternativa gratuita e de código aberto, **dá para manter esse fluxo de trabalho por tarefa com o mesmo acabamento?**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "t": "**T3 Code lista conversas, enquanto Conductor e Emdash listam tarefas como espaços de trabalho.** O Conductor mostra a solicitação de pull ao lado do chat para você ver o que falta antes de fazer o merge. O T3 Code traz uma conversa de volta ao topo quando um agente precisa de uma resposta. O Emdash dá a cada tarefa sua própria cópia do projeto, com as alterações e a solicitação de pull na mesma janela."
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "t": "Conductor é um aplicativo para Mac que coordena uma equipe de agentes de programação, desde a primeira solicitação até o merge da solicitação de pull."
+      "h": "7f14c450eae9",
+      "t": "O Conductor é um app para Mac que executa uma equipe de agentes de programação, **do primeiro pedido ao pull request integrado**."
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",

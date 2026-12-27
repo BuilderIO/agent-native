@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026"
     },
     "rev:comfyui:intro": {
-      "h": "2bfdda45401f",
-      "t": "O ComfyUI permite conectar as etapas que transformam um prompt em uma imagem. Depois que a primeira foto de produto fica do jeito que você quer, quanto trabalho dá **repetir a edição em todo o catálogo**?"
+      "h": "ccdaec4f225b",
+      "t": "Depois que a primeira foto de produto fica do jeito certo, quanto trabalho de configuração é necessário para **repetir a mesma edição em um catálogo inteiro**? E seu hardware dá conta quando você fornece os modelos de IA por conta própria?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -57,8 +57,8 @@
       "t": "O ComfyUI permite salvar as etapas usadas para criar uma imagem e reutilizá-las de graça. Vale a pena ter esse trabalho extra de configuração quando você pode começar com uma frase no Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "2bfdda45401f",
-      "t": "O ComfyUI permite conectar as etapas que transformam um prompt em uma imagem. Depois que a primeira foto de produto fica do jeito que você quer, quanto trabalho dá **repetir a edição em todo o catálogo**?"
+      "h": "ccdaec4f225b",
+      "t": "Depois que a primeira foto de produto fica do jeito certo, quanto trabalho de configuração é necessário para **repetir a mesma edição em um catálogo inteiro**? E seu hardware dá conta quando você fornece os modelos de IA por conta própria?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

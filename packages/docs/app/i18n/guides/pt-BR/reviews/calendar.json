@@ -53,8 +53,8 @@
       "t": "O Agent-Native Calendar é um app gratuito que funciona com seu Google Calendar. Veja para quem ele é indicado, a que dados pode acessar e o que pode manter, e quando o Google Calendar já resolve."
     },
     "rev:calendar:v.intro": {
-      "h": "cbe9e0d73eac",
-      "t": "O Agent-Native Calendar, que nós desenvolvemos, funciona com o Google Calendar que você já usa e adiciona recursos como Focus Blocks. O Google já oferece uma página de agendamento gratuita, então **o que faria valer a pena abrir um segundo app de calendário**?"
+      "h": "ecf142ba6cda",
+      "t": "O Google já oferece uma página de agendamento grátis e um app para celular. Então, **o que faria valer a pena abrir um segundo calendário**? Nós criamos o Agent-Native Calendar como uma versão alpha grátis, com recursos extras de agendamento e mods opcionais, como Focus Blocks."
     },
     "rev:calendar:v.good[0]": {
       "h": "8a4d12d2d804",

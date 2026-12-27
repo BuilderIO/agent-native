@@ -57,8 +57,8 @@
       "t": "O OpenClaw executa um assistente de IA em um computador que você gerencia. A versão escolhida determina se ele pode trabalhar com agendamentos."
     },
     "rev:openclaw:v.intro": {
-      "h": "c224a34279e5",
-      "t": "O OpenClaw é um assistente gratuito que funciona no seu próprio computador, com o modelo que você escolher. Se quiser encontrar um relatório pronto todas as manhãs, pense em **o que acontece enquanto seu laptop está em modo de repouso**."
+      "h": "fa548ce36e1f",
+      "t": "Se você quer que um assistente tenha um relatório pronto todas as manhãs, pense em **o que acontece enquanto seu laptop está suspenso**. Ao executar o OpenClaw por conta própria, você também fica responsável pelos custos dos modelos, pelas permissões e por qual edição inclui agendamentos."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

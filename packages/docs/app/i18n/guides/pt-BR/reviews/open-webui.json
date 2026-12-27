@@ -9,8 +9,8 @@
       "t": "Documentação consultada em dezembro de 2026"
     },
     "rev:open-webui:intro": {
-      "h": "1d3723450c65",
-      "t": "O Open WebUI é um app de chat gratuito que você executa por conta própria, para quem prefere escolher o próprio modelo em vez de usar o de um único provedor. **Execute um modelo no seu próprio computador e mantenha as conversas offline** ou conecte um modelo hospedado."
+      "h": "b54a477bcaf2",
+      "t": "Ao deixar o chat hospedado da OpenAI, você passa a cuidar de **qual computador o executa, qual modelo escolhe e de qualquer custo envolvido**. A busca na web, a geração de imagens e o acesso pelo celular também dependem da sua configuração."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -57,8 +57,8 @@
       "t": "O Open WebUI executa modelos de IA locais ou hospedados em uma interface de chat gratuita que você controla. Em troca da busca integrada, das ferramentas de imagem e da hospedagem do ChatGPT, oferece opções de modelos e uso offline."
     },
     "rev:open-webui:v.intro": {
-      "h": "4eaa6123e8ff",
-      "t": "O Open WebUI é um app de chat gratuito em que você escolhe o modelo usado nas respostas, em vez de depender da OpenAI para executar tudo. Assim, você fica no controle de **qual computador executa o app, qual modelo escolhe e qualquer custo associado**."
+      "h": "b54a477bcaf2",
+      "t": "Ao deixar o chat hospedado da OpenAI, você passa a cuidar de **qual computador o executa, qual modelo escolhe e de qualquer custo envolvido**. A busca na web, a geração de imagens e o acesso pelo celular também dependem da sua configuração."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
