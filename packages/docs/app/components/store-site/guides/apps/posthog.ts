@@ -110,7 +110,7 @@ export const posthog: AppGuide = {
         },
         {
           text: [
-            "Our picture below is PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
+            "The picture shows PostHog’s own results screen, running locally on made-up sample data: the original checkout converted at 25.00%, a one-step variant at 32.95% and an express variant at 29.55%. The figures illustrate the screen, not real shoppers.",
           ],
         },
         {
