@@ -609,22 +609,38 @@
       "t": "La tabla principal utiliza la prueba independiente de edición de vídeo frente a Cap."
     },
     "cmp:loom:add[2].scope": {
+      "h": "da91f3222bcc",
+      "t": "Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:loom:add[2].summary": {
+      "h": "a668038df694",
+      "t": "**Cap empezó a grabar antes y reprodujo el vídeo antes en ambas ocasiones.** Cap guarda en el Mac. Loom sube la grabación, y su tiempo de inicio incluye una cuenta atrás. La calificación de Loom en la tabla procede de su comparación independiente con Clips."
+    },
+    "cmp:loom:add[2].method": {
+      "h": "e7109f62b867",
+      "t": "Grabamos el mismo informe animado sin sonido ni cámara en un Mac M4 con macOS 27.3. Cap Studio 0.7.1 se ejecutó localmente. Loom se ejecutó en Chrome 159 con una prueba usando solo funciones gratuitas. Cronometramos Start o Share hasta que empezara la grabación, Stop y luego Play hasta que la imagen se moviera, y abrir el archivo o enlace guardado y luego pulsar Play hasta que la imagen se moviera. Dejamos fuera la grabación en sí. Comprobamos la reproducción de Cap aproximadamente cada 150 milisegundos, lo que solo puede hacer que parezca más lenta. Los tiempos de reapertura de Loom oscilaron entre 1.74 y 2.62 segundos, una diferencia del 50% respecto a la mediana. Mantuvimos las tres rondas. Incluso sin su cuenta atrás de tres segundos, Loom seguiría obteniendo una D."
+    },
+    "cmp:loom:add[2].metric": {
+      "h": "dd89ddec49f8",
+      "t": "Grabación local con Cap y en línea con Loom"
+    },
+    "cmp:loom:add[3].scope": {
       "h": "1b6639cec41b",
       "t": "Clips local frente a Loom en línea · Tres rondas en un Mac · 27 de diciembre de 2026"
     },
-    "cmp:loom:add[2].gn[Loom]": {
-      "h": "9acf7954450f",
-      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, así que no tuvo que esperar a internet. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
-    },
-    "cmp:loom:add[2].summary": {
+    "cmp:loom:add[3].summary": {
       "h": "43128df847fb",
       "t": "Clips empezó a grabar en 3.4 segundos y Loom en 5.0. Después de parar, la grabación se reprodujo en 2.1 segundos en Clips y en 5.4 segundos en Loom."
     },
-    "cmp:loom:add[2].method": {
+    "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",
       "t": "Grabamos el mismo informe de muestra animado en Chrome 159 en un Mac M4 de 16 GB con macOS 26.6.2, sin cámara ni micrófono. Cronometramos desde Share hasta que empezó la grabación, desde Stop hasta el primer fotograma en movimiento y desde la reapertura en una pestaña nueva hasta la reproducción. Alternamos qué aplicación iba primero. Cuenta el valor intermedio de las tres ejecuciones. Los tiempos variaron menos de un 13%. Utilizamos solo funciones del plan gratuito durante la prueba automática de Loom."
     },
-    "cmp:loom:add[2].gn[Agent-Native Clips]": {
+    "cmp:loom:add[3].gn[Loom]": {
+      "h": "9acf7954450f",
+      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, así que no tuvo que esperar a internet. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
+    },
+    "cmp:loom:add[3].gn[Agent-Native Clips]": {
       "h": "3e548686dd9d",
       "t": "La tabla principal utiliza la prueba independiente de edición de vídeo frente a Cap."
     }
