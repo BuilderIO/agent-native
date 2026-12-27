@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "ग्रेड नहीं दिया"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "हमने Agent-Native Calendar और Thunderbird का समय स्थानीय रूप से मापा। हमने Google Calendar के साथ अलग से कोई परीक्षण पूरा नहीं किया है।"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "परीक्षण नहीं किया"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "Agent-Native Calendar का चित्र हमारे वैकल्पिक Focus Blocks मॉड के साथ दिखाया गया है, किसी अंतर्निहित सुविधा के रूप में नहीं।"
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "हमने Thunderbird के कैलेंडर का समय Agent-Native Calendar के मुक़ाबले मापा। इसके मेल के नतीजे एक अलग परीक्षण से आते हैं।"
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "महीने को खोलना, महीनों में घूमना और इवेंट ढूँढना"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**पाँच खोजों में Agent-Native Calendar को 2.5 सेकंड और Google Calendar को 7.7 सेकंड लगे।** Agent-Native Calendar लोकली चला। Google Calendar के समय में इंटरनेट कनेक्शन शामिल है।"
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "हमने एक ही Mac पर बारी-बारी से पहले जाने का क्रम अपनाया, जिसमें पहले से वही 5,000 बनाए गए इवेंट लोड थे। हमने एक नया पेज खोला और पूरे महीने के दिखने का इंतज़ार किया। हमने जून से अक्टूबर 2027 तक पाँच बदलावों के इंतज़ार को जोड़ा और, अलग से, ज्ञात इवेंटों की पाँच खोजों को जोड़ा। हमने क्रियाओं के बीच के अंतरालों को छोड़ दिया। हमने Agent-Native Calendar के लोकल संस्करण का परीक्षण किया, इसलिए ये परिणाम आपको नहीं बताते कि इसका होस्टेड संस्करण कितना तेज़ है।\n\nहमने इंपोर्ट का समय नहीं मापा। Google Calendar ने दो प्रयासों में 5,000 इवेंटों की एक फ़ाइल से कोई इवेंट इंपोर्ट नहीं किया। 1,000 वाली फ़ाइल काम कर गई। हमने पूरा सेट 250-250 इवेंटों की 20 फ़ाइलों में लोड किया।"
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "Google Calendar ऑनलाइन चला। हमने उसकी तुलना उसी Mac पर Agent-Native Calendar की लोकल कॉपी से की।"
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "हर काम के लिए तीन राउंड · 27 दिसंबर, 2026"
     }
   }
 }

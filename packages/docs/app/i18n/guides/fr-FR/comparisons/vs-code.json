@@ -349,8 +349,8 @@
       "t": "Zed sur la connexion"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "9823a0df7153",
-      "t": "**Cursor vous permet de passer de l’écriture de code à la gestion des agents.** Son éditeur est issu de VS Code, sa disposition vous sera donc familière. Nous n’avons pas essayé Cursor avec une session ouverte."
+      "h": "e965ce4471db",
+      "t": "**Cursor vous permet de passer de l’écriture de code à la gestion des agents.** Son éditeur découle de VS Code, de sorte que la disposition vous semblera familière. Cette comparaison ne couvre que l’utilisation sans compte."
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",

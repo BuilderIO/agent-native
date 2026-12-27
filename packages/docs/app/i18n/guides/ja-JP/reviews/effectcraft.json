@@ -137,8 +137,8 @@
       "t": "EffectCraftの機能をドキュメントとソースコードで確認しました。M4 Mac miniでウェブ版（0.26.0）のH.264書き出しを試しました。macOS 26.6.2で手動で1回、27.0.1でスクリプトを使って2回試しました。"
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Mac用コマンドラインツール（0.27.0）で背景が透明なProRes 4444のタイトルを書き出し、FFmpegを使って別のクリップに重ねて確認しました。同ツールでCPUを使って1分の1080p映像をレンダリングしたところ、ピーク時に約8 GBのメモリを使いました。デスクトップアプリでのGPUレンダリングは測定していません。"
+      "h": "0ba78dbd829a",
+      "t": "0.27.0 の Mac 用コマンドライン ツールで、3秒の ProRes 4444 タイトルをエクスポートしました。FFmpeg で映像の上に重なった1フレームを確認しました。背景は半透明のバーから透けて見え、透明な部分では変わらずに残りました。そのツールで CPU を使って1分の 1080p フィルムをレンダリングすると、ピーク時で約 8 GB のメモリを使いました。デスクトップ アプリでの GPU レンダリングはまだ計測していません。"
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -315,18 +315,6 @@
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
       "h": "9b55abe55f38",
       "t": "**クリップの上のレイヤーにあるタイトルは、動画の上に表示されます。**"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraftで夕日の港のイラストに白いタイトルを重ねた画面。タイムラインではタイトルのレイヤーがharbor.mp4の上にあります"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**別の動画編集アプリにタイトルを追加するには、背景の透明を保てるProRes 4444で保存します。**"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "コマンドラインから書き出したときはうまくいきました。Getからインストールするエディションではまだ試していません。"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**別の動画編集アプリにタイトルを追加するには、背景の透明を保てるProRes 4444で保存します。**"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "その下にある映像が、当社のタイトルにある半透明のバーから透けて見えました。コマンドラインからエクスポートし、FFmpeg でクリップを合成しました。Get でインストールするエディションでは、これは試していません。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "北極のノルウェーを題材にしたフィルムが EffectCraft で開かれています。雪に覆われた川の上で「Arctic Norway」という文字が一字ずつ現れ、その下に小さな行がフェードインして、最後に再生ヘッドが先頭に戻ります。"
     }
   }
 }

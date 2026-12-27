@@ -121,16 +121,16 @@
       "t": "EffectCraft 显示 Signal Sweep 动画，时间轴下方打开着 Speed graph 和速度控制柄"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -633,8 +633,8 @@
       "t": "这个速度评级只比较 After Effects 和 EffectCraft。HyperFrames 未参加这项测试。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
@@ -663,6 +663,14 @@
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "这项渲染评分与在 Mac 上与 After Effects 对比的测试相互独立。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
     }
   }
 }

@@ -349,8 +349,8 @@
       "t": "Zed：登入說明"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "9823a0df7153",
-      "t": "**Cursor 讓您在撰寫程式碼和管理代理程式之間切換。**它的編輯器源自 VS Code，因此版面會讓您感到熟悉。我們尚未登入 Cursor 進行測試。"
+      "h": "e965ce4471db",
+      "t": "**Cursor 讓你可以在撰寫程式碼和管理代理人之間切換。** 它的編輯器源自 VS Code，因此版面會讓人覺得熟悉。本比較僅涵蓋未登入的使用情況。"
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",

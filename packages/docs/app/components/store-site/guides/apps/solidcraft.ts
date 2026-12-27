@@ -63,8 +63,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Part out for printing (STL/3MF)",
           cells: [
-            { status: "verified", text: "Documented export" },
-            "Documented in SolidCraft’s file guide, though we haven’t tested STL or 3MF exports in a slicer.",
+            { status: "verified", text: "STL checked, 3MF documented" },
+            "A two-hole plate kept its dimensions as an STL. We didn’t try a slicer or print the part.",
           ],
         },
         {
@@ -186,7 +186,9 @@ export const solidcraft: AppGuide = {
           ],
         },
         {
-          text: ["We haven’t tried exporting STL or 3MF ourselves."],
+          text: [
+            "SolidCraft’s Mac command-line tool (0.75.0) exported a 60 × 40 × 8 mm plate with two holes. Both the standard and finest STL files were closed meshes, with the right dimensions and less than 0.01% error in volume. We didn’t test the desktop export window or 3MF.",
+          ],
         },
         {
           images: [
@@ -206,7 +208,7 @@ export const solidcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings, though we haven’t tested mesh exports ourselves.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
+    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
     "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation.",
   method: [

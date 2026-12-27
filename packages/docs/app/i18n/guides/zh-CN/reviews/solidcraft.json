@@ -41,8 +41,8 @@
       "t": "**原生 SOLIDWORKS 零件打不开。** STEP 副本可以在 SolidCraft 里编辑形状，但原始草图和配合会丢失。"
     },
     "rev:solidcraft:takeaway": {
-      "h": "24026ddb1091",
-      "t": "**SolidCraft 适合你打算打印的新零件。** 草图保持可编辑，它可以导出 STL、3MF 和多视图图纸，不过我们还没有亲自测试网格导出。\n\n对于爱好项目，SOLIDWORKS 还提供每年 $48 的 Makers 版。商业版 SOLIDWORKS 打不开原生 Makers 文件。\n\n**如果客户需要修改你的草图或装配体，请继续使用 SOLIDWORKS。** STEP 副本会丢掉设计历史。\n\n如果你需要为铣床规划切削路径，SOLIDWORKS 订阅里包含基础铣削功能。FreeCAD 是这项工作的免费替代选择。"
+      "h": "4b3ad7ef47aa",
+      "t": "**SolidCraft 适合你打算打印的新零件。** 草图保持可编辑, 并可导出 STL、3MF 和多视图图纸。\n\n对于业余项目, SOLIDWORKS 还提供每年 48 美元的 Makers 版。商业版 SOLIDWORKS 无法打开原生 Makers 文件。\n\n**如果客户需要修订你的草图或装配, 请保留 SOLIDWORKS。** STEP 副本会丢下设计历史。\n\n如果你需要为铣床规划切削, SOLIDWORKS 的订阅包含基础铣削功能。FreeCAD 是这项工作的一个免费选项。"
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -153,12 +153,12 @@
       "t": "您可以为导入的形状添加功能，但**原始草图和配合关系不会一并导入**。装配体中的零件起初会锁定在一起，因此请先解锁，再按需添加关节以实现活动。"
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "db663a864076",
-      "t": "文档列出的导出格式"
+      "h": "4f0ca20494c2",
+      "t": "STL 已检查, 3MF 有文档记录"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "cfb8e2b8a7b1",
-      "t": "SolidCraft 的文件指南里有记录，不过我们还没有在切片软件里测试 STL 或 3MF 导出。"
+      "h": "f27cfe9ed2c3",
+      "t": "一块两孔板以 STL 形式保留了尺寸。我们没有尝试切片软件, 也没有打印这个零件。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": "。EasyPrint 会把零件上传到在线切片软件，并且需要登录 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a6b75a8c4937",
-      "t": "我们还没有亲自试用 STL 或 3MF 导出。"
+      "h": "53c08ba51e6b",
+      "t": "SolidCraft 的 Mac 命令行工具 (0.75.0) 导出了一块 60 × 40 × 8 mm 的两孔板。标准和最精细的 STL 文件都是封闭网格, 尺寸正确, 体积误差小于 0.01%。我们没有测试桌面导出窗口或 3MF。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

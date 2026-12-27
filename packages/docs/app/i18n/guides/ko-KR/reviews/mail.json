@@ -133,8 +133,8 @@
       "t": "기대할 수 있는 내용"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "목록에 있지만 테스트하지 않음"
+      "h": "0f283902011f",
+      "t": "Google로 로그인"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -401,12 +401,12 @@
       "t": "들어오는 메일을 탭으로 어떻게 정렬하나요?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**Add Split을 선택하면 사람이나 주제마다 전용 받은편지함 탭을 만들 수 있습니다.** 들어오는 메시지를 레이블링하고, 보관하고, 별표를 붙이고, 삭제하는 규칙은 일반 말로 설명할 수도 있습니다.\n\n오른쪽 읽기 창은 별도입니다. 선택 사항인 Split Reading Pane mod에서 가져옵니다. Gmail은 받은편지함 설정에 읽기 창을 포함합니다."
+      "h": "ff8b08c7f5bf",
+      "t": "**사람이나 주제마다 전용 받은편지함 탭을 만들려면 Add Split을 선택하세요.** 들어오는 메시지에 레이블을 지정하거나 보관, 별표 표시, 삭제하는 규칙은 쉬운 말로 설명해 정할 수도 있습니다.\n\n받은편지함 옆에서 메시지를 읽는 것은 별도 기능입니다. 선택 사항인 Split Reading Pane 모드를 추가하면 메일에 이 기능을 넣을 수 있습니다. Gmail은 받은편지함 설정에 읽기 창이 포함되어 있습니다."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "왼쪽에 합성 대화 목록과 Add Split 버튼이 있고 오른쪽에 열린 스레드가 있는, 선택 사항인 Split Reading Pane 모드를 사용한 Agent-Native Mail"
+      "h": "c5ab48c4299e",
+      "t": "Agent-Native Mail의 New Split Inbox 양식으로, 탭 이름은 Studio reviews이고, 제목 필터는 “Studio review”입니다"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

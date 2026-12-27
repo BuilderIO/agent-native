@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "Nous ne nous sommes pas connectés à OneNote, nous n'avions donc aucun bloc-notes à chronométrer."
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "Un seul avis public pour l’instant."
@@ -365,8 +357,8 @@
       "t": "Homebrew liste une nouvelle version de OneNote pour Mac dans chacun des 12 mois que nous avons vérifiés."
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Une note fictive d'environ 176,000 mots ; des notes plus courtes peuvent sembler nettement plus proches. NoteCraft a enregistré la note entière, mais sa copie en texte brut a omis les 1,332 mots des tableaux, nous avons donc chronométré l'export HTML à la place."
+      "h": "1036277edd65",
+      "t": "**OneNote a mis 3.2 secondes pour coller une note de 176,000 mots, et NoteCraft a mis 0.2.** Couper toute la note a pris 1.6 secondes et 0.1. Annuler cette opération a pris 1.5 secondes et 0.2.\n\n**NoteCraft a ouvert la note en environ un quart de seconde. AFFiNE a pris 17.5 secondes.** Une note fictive d'environ 176,000 mots ; les notes plus courtes peuvent sembler beaucoup plus proches. NoteCraft a enregistré toute la note, mais sa copie en texte brut a omis les 1,332 mots des tableaux, donc nous avons chronométré l'exportation HTML à la place."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",

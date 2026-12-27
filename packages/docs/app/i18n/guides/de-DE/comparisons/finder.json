@@ -29,8 +29,8 @@
       "t": "**Sie können Dateien ansehen, ohne sie zu öffnen.** Wählen Sie eine Datei aus und drücken Sie die Leertaste, um sie mit Quick Look in der Vorschau anzusehen."
     },
     "alt:finder:orig.rev.good[1]": {
-      "h": "21db38a7cc16",
-      "t": "**Sie können Ihre Farb-Tags behalten.** Die Tags aus dem Finder tauchten auch in RustyFiles auf, sodass Sie beide Apps am selben Projekt nutzen können."
+      "h": "43f7d24bcef6",
+      "t": "**RustyFiles zeigt deine Finder-Farbmarkierungen.** Du kannst zwischen den beiden Apps wechseln, ohne dieselben Dateien zweimal zu markieren."
     },
     "alt:finder:orig.rev.bad[0]": {
       "h": "ecc32808f455",
@@ -105,8 +105,8 @@
       "t": "**Arbeiten, die zwei Finder-Fenster brauchen, brauchen hier eins.** Beide Ordner sitzen nebeneinander, und Sie können ein ZIP durchsuchen, ohne es auszupacken. Das Umbenennen einer Menge zeigt jeden neuen Namen, bevor irgendetwas sich ändert. Es greift die Farb-Tags auf, die Sie bereits im Finder nutzen."
     },
     "alt:finder:app:rustyfiles.bad": {
-      "h": "c5934e8cb18c",
-      "t": "**Seine ZIPs lassen verknüpfte Dateien aus, und wir sahen keine Meldung.** Ein offener Fehlerbericht sagt, Auspacken tue dasselbe, und führt andere Aktionen auf, die eine Datei stillschweigend überspringen."
+      "h": "5fdf7b8e9101",
+      "t": "**RustyFiles kann verknüpfte Dateien ohne Warnung aus einem ZIP auslassen.** Ein offener Fehlerbericht sagt, dass Entpacken dasselbe tut, und listet weitere Aktionen auf, die eine Datei stillschweigend überspringen."
     },
     "alt:finder:app:rustyfiles.slides[0].alt": {
       "h": "0f3067becb57",
@@ -153,12 +153,12 @@
       "t": "**Es zeigt, wohin Ihr Platz gegangen ist.** Die größten Ordner kommen zuerst, und Sie können sie weiter öffnen, bis Sie den Schuldigen finden."
     },
     "alt:finder:app:rustyfiles.rev.bad[0]": {
-      "h": "ec451f5d70aa",
-      "t": "**Seine ZIPs lassen verknüpfte Dateien aus, und wir sahen keine Meldung.** Diese Links zeigen auf andere Dateien oder Ordner. Ohne sie kann eine App oder ein Codeprojekt aufhören zu funktionieren."
+      "h": "fa93b92a09cd",
+      "t": "**RustyFiles kann verknüpfte Dateien ohne Warnung aus einem ZIP auslassen.** Diese Verknüpfungen zeigen auf andere Dateien oder Ordner. Ohne sie kann eine App oder ein Codeprojekt aufhören zu funktionieren."
     },
     "alt:finder:app:rustyfiles.rev.bad[1]": {
-      "h": "2931572afaa1",
-      "t": "**Das Ziehen zwischen den Bereichen hat in unseren Tests funktioniert.** Du kannst Dateien auch über das Menü in den anderen Bereich kopieren."
+      "h": "acf98888178c",
+      "t": "**Ein Windows 11-Benutzer berichtete, dass Ziehvorgänge manchmal nicht starten.** Das Ziehen zwischen den Bereichen funktionierte bei uns. Über das Menü kannst du Dateien auch in den anderen Bereich kopieren."
     },
     "alt:finder:app:rustyfiles.rev.bad[2]": {
       "h": "6af4e50ac137",
@@ -253,16 +253,16 @@
       "t": "**Sie können ein ZIP durchsuchen, bevor Sie es auspacken.** muCommander öffnet ein ZIP als Ordner, und es kann auch ein ZIP aus den von Ihnen markierten Dateien erstellen."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "f87410e33c16",
-      "t": "**Dateiberechtigungen änderten sich in allen 10 Ordnern.** muCommander schloss jede Kopie vom schreibgeschützten Disk-Image ab und behielt die Dateiinhalte unverändert."
+      "h": "84d03aed08be",
+      "t": "**Das Kopieren von einem schreibgeschützten Disk-Image änderte die Berechtigungen in allen 10 Ordnern.** Die Dateiinhalte blieben unverändert."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**Die Leertaste markiert die Datei, statt eine Vorschau anzuzeigen.** In muCommanders Liste der Tastenkürzel ist die Leertaste zum Markieren einer Datei und F3 zum Öffnen der Dateiansicht vorgesehen."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "90b65b2c7d6c",
-      "t": "**Tags und Kommentare können verloren gehen.** muCommander verlor beides in allen 10 Kopien vom schreibgeschützten Disk-Image. Es behielt beides, als wir dieselben Ordner von einem beschreibbaren Speicher kopiert haben."
+      "h": "56a5b8b5ca79",
+      "t": "**Es kommt darauf an, von wo du kopierst.** Alle 10 Ordner verloren ihre Markierungen und Kommentare, als sie von dem schreibgeschützten Disk-Image kopiert wurden. Beim Kopieren von beschreibbarem Speicher behielten dieselben Ordner beides."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",

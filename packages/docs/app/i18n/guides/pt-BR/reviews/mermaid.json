@@ -189,8 +189,8 @@
       "t": "Todos os dez fluxogramas publicados foram renderizados no Mermaid Live Editor. Nenhum veio do Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "Documentado, não testado aqui"
+      "h": "4ed3122b9e3a",
+      "t": "Planos pagos, segundo a Lucid"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -541,12 +541,12 @@
       "t": "Mediana do total de oito gráficos de assentos em três rodadas · 26 de dezembro de 2026"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "Em 26 de dezembro de 2026, executamos cópias locais do editor web completo draw.io 33.0.9 e do Excalidraw 0.18.1 offline em nossas páginas de teste. Usamos o Chrome sem interface 159.0.8154.113 em um Mac mini M4 com 10 núcleos de CPU, 16 GB de memória e macOS 26.6.2. Alternamos qual editor era usado primeiro. Cada tempo mostrado é o valor intermediário dos totais de três rodadas, cada uma com oito gráficos. Consideramos iguais diferenças de até 100 ms por gráfico, então só a ação de desfazer fez o draw.io perder pontos."
+      "h": "22ec5c9d1e93",
+      "t": "Usamos o mesmo diagrama fictício com 80 formas e 79 conectores no Chrome em um Mac M4. Os dois apps rodaram online e os tempos incluem a conexão. Não registramos quantos outros programas estavam ocupando o Mac durante este teste. Importar um arquivo .drawio favorece o draw.io porque é o formato próprio do app. Usamos sua entrada de arquivo padrão com o seletor mais novo do navegador desativado. Para o Lucidchart, somamos a espera da importação à espera desde o clique em Abrir documento até o diagrama aparecer, excluindo o intervalo antes desse clique. O plano gratuito tornou nosso diagrama original somente para visualização depois que passamos de três documentos."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "Em um mapa com 3,240 assentos, o Excalidraw abriu o mapa cerca de 31 ms antes e moveu todos os assentos cerca de 49 ms antes. Duas ações de desfazer no Excalidraw, na primeira rodada, levaram cerca de 0,4 segundo cada. Mantivemos as duas. Medimos cada ação até o mapa final aparecer e a página voltar a responder. Selecionamos os assentos antes de medir o arraste. A abertura inclui a pergunta do Chrome sobre sair de um mapa editado no draw.io. Confirmamos automaticamente, o que levou cerca de 11 ms por aviso em uma verificação separada e não alterou a nota. O Lucidchart não foi incluído neste teste. Esses resultados não abrangem os serviços hospedados, o app de desktop do draw.io nem diagramas com texto e conectores."
+      "h": "a3a040f81e0d",
+      "t": "Cronometramos as importações do draw.io novamente depois que o relógio original parou antes de o desenho se estabilizar. Repetimos um clique perdido no menu de PDF. O limite do plano gratuito impediu mais duas execuções de PDF no Lucidchart, então ele tem cinco. Mantivemos todas as sete rodadas de PDF do draw.io, que levaram de 3 a 4 segundos ou de 9 a 11 segundos. Não conseguimos estabelecer o motivo. Com 74.86, o draw.io ficou 0.14 pontos abaixo de um B. Excluir uma rodada por vez resultou em 71.9 a 83.3 para o draw.io e 20.0 a 22.6 para o Lucidchart, sempre um D."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +565,12 @@
       "t": "Desfazer movimentos"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "Ainda não testamos isso. É necessário ter uma conta do Lucidchart."
+      "h": "ea659ef067bd",
+      "t": "Não testamos isso."
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "Adicionar uma tabela pode significar editar texto ou desenhar formas, então os apps não estariam fazendo o mesmo trabalho."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",

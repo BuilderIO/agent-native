@@ -169,16 +169,16 @@
       "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "WordCraft resulta familiar para revisar un borrador, desde los comentarios en los márgenes hasta la pestaña References. Si necesita exportar a PDF, la aplicación de escritorio nos funcionó, pero la versión que instala Get no."
+      "h": "37d5cae0674c",
+      "t": "WordCraft resulta familiar para revisar un borrador, desde los comentarios en el margen hasta la pestaña Referencias. La exportación a PDF funcionó en la aplicación de escritorio, pero falló en la versión que instala Get."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**El diseño suele mantenerse bastante fiel.** De los cuatro editores, WordCraft fue el que más veces conservó las palabras cerca de su posición original al exportar a PDF."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**Los cambios de cada revisor tienen su propio color.** Los comentarios se sitúan junto al texto, y los archivos guardados conservaron los cambios registrados existentes (aunque no abrimos esas copias en Word)."
+      "h": "129ba0fc0dfb",
+      "t": "**Los cambios de cada revisor tienen su propio color.** Los comentarios aparecen junto al texto. Las copias guardadas conservaron los cambios controlados existentes, pero no está verificado cómo se vuelven a abrir en Word."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "**WordCraft sigue en alpha**, según sus creadores."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**Las tablas largas pueden cambiar los saltos de página.** Añadieron nueve páginas a un presupuesto de las Naciones Unidas en el PDF de WordCraft."
+      "h": "c92974e49980",
+      "t": "**Las tablas largas pueden cambiar los saltos de página.** Un presupuesto de las Naciones Unidas ocupó nueve páginas más en el PDF de WordCraft."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

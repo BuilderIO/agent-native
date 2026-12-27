@@ -169,8 +169,8 @@
       "t": "**Un proyecto individual puede quedarse en su ordenador.** Para usar componentes compartidos, FigCraft necesita un servidor al que no pueden acceder las versiones instaladas con Get."
     },
     "alt:figma:app:figcraft.rev.good[0]": {
-      "h": "a2419833c167",
-      "t": "**Entrega al desarrollador el diseño y su CSS.** Vinculamos las pantallas en un prototipo y pudimos consultar en FigCraft el tamaño, el color y el CSS de un botón."
+      "h": "97a6b3151c4a",
+      "t": "**Los desarrolladores pueden inspeccionar el tamaño, el color y el CSS de un botón en FigCraft.** También puedes vincular pantallas en un prototipo clicable."
     },
     "alt:figma:app:figcraft.rev.good[1]": {
       "h": "4632bc28ced9",
@@ -181,8 +181,8 @@
       "t": "**Prueba una nueva disposición sin perder la anterior.** Puedes poner nombre a las versiones anteriores y conservarlas en el mismo archivo."
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "f0e677813d52",
-      "t": "**Reutiliza el mismo botón en distintas pantallas.** Al cambiar el color del botón principal, también cambió en las cuatro copias vinculadas."
+      "h": "327d7fa3558d",
+      "t": "**Cambia el color de un botón en un solo lugar.** Las cuatro copias vinculadas adoptaron el nuevo color."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "480668e975b8",
@@ -829,8 +829,8 @@
       "t": "FigCraft abrió el mismo diseño de 59 páginas en 1.92 segundos frente a los 4.80 de Figma. Figma se ejecutó sin sesión iniciada en su vista previa en línea de la Community, por lo que la apertura incluyó la espera de red. FigCraft se ejecutó en el propio Mac de prueba. Medimos solo la visualización."
     },
     "cmp:figma:add[0].method": {
-      "h": "e0b79434f549",
-      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Abrimos el USWDS Design Kit Beta con la caché del navegador desactivada. En FigCraft 0.20.0 soltamos el archivo local y descartamos el informe de importación. Cambiamos entre cuatro páginas correspondientes 20 veces y acercamos y alejamos la vista cinco veces en las mismas muestras de color. Contamos cada espera hasta que el lienzo se actualizó. Las aplicaciones ajustan las páginas de manera distinta. El cambio de página en FigCraft varió un 36% entre rondas. Conservamos las tres."
+      "h": "7cf2d4129ffa",
+      "t": "Usamos Chrome 159 en un Mac M4 con 16 GB de memoria. Abrimos USWDS Design Kit Beta con la caché del navegador desactivada. En FigCraft 0.20.0 cargamos el archivo local y descartamos el informe de importación. Cambiamos entre cuatro páginas equivalentes 20 veces y acercamos y alejamos la vista cinco veces sobre las mismas muestras de color. Cronometramos 20 cambios de página y 10 acciones de zoom hasta que el lienzo se actualizó. Figma obtuvo 74.89, justo por debajo de una B. Al excluir una ronda cada vez, el resultado fue de 74.28 a 75.31, una C o una B. Las aplicaciones ajustan las páginas de forma diferente. El cambio de página en FigCraft varió un 36% entre rondas. Mantuvimos las tres."
     },
     "cmp:figma:add[0].gn[Figma]": {
       "h": "c3d079113b73",

@@ -125,8 +125,8 @@
       "t": "**अपने स्केच से किसी हिस्से का आकार बदलें।** SolidCraft बताता है कि एक आयाम बदलने पर उस पर निर्भर सुविधाएँ कैसे अपडेट होती हैं।"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**अपना स्लाइसर इस्तेमाल करें।** SolidCraft STL और 3MF एक्सपोर्ट को सपोर्ट करता है, हालाँकि हमने इन एक्सपोर्ट को खुद जाँचकर नहीं देखा है।"
+      "h": "eeba4f555365",
+      "t": "**अपना खुद का slicer इस्तेमाल करें।** SolidCraft के Mac command-line tool ने दो छेदों वाली plate को सही आयामों के साथ STL के रूप में export किया। SolidCraft 3MF export भी सूचीबद्ध करता है। हमने 3MF आज़माया नहीं और न ही part को print किया।"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

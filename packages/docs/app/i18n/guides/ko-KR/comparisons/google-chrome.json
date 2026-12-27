@@ -269,8 +269,8 @@
       "t": "**프로젝트마다 자체 탭 집합이 있습니다.** 창 하나에 페이지 최대 네 개를 두거나 자리를 잃지 않고 링크를 엿볼 수 있습니다."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 애드온이 필요하고, 휴대폰 앱이 없습니다.** 검토한 버전에서는 스트리밍에 문제가 있었습니다. Zen에 따르면 이후 버전에서 보호 비디오를 수정한다고 합니다."
+      "h": "06ad211c9a72",
+      "t": "**Zen은 Chrome 확장 프로그램 대신 Firefox 부가 기능이 필요하며 휴대폰 앱이 없습니다.** 리뷰한 릴리스에서는 스트리밍에 문제가 있었습니다. Mac의 Zen 1.28b에서는 Widevine 공개 테스트 영상 두 개가 재생됐습니다. Netflix는 테스트하지 않았습니다."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**자리를 잃지 않고 링크를 확인할 수 있습니다.** Glance는 지금 페이지 위에 엽니다. 닫거나 탭으로 유지하세요. 페이지 최대 네 개도 나란히 앉을 수 있습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**검토한 버전에서는 보호 비디오와 음악이 재생되지 않았습니다.** Zen에 따르면 이후 버전에서 수정한다고 하지만, 수정 사항은 시험해 보지 않았습니다."
+      "h": "6ff201f0a3ca",
+      "t": "**리뷰한 릴리스에서는 보호된 영상과 음악이 재생되지 않았습니다.** Mac의 Zen 1.28b에서는 Widevine 공개 테스트 영상 두 개가 재생됐습니다. Netflix는 테스트하지 않았습니다."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -549,8 +549,8 @@
       "t": "Brave는 Chrome의 주요 기능을 대부분 제공하며, Chrome에 없는 차단 기능도 추가합니다. **Google 계정은 그대로 가져올 수 없습니다.**\n\nZen은 탭 정리에 강점을 둔 색다른 브라우저지만 휴대전화용 앱은 없습니다. Firefox는 Mozilla의 부가 기능과 동기화를 제공하며 인터페이스는 다릅니다."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "비밀번호, 휴대폰, 업무가 모두 Google 계정을 통해 돌아간다면 **Chrome을 계속 사용하세요**. 직장에서 브라우저를 관리하는 경우도 마찬가지입니다.\n\n광고만 사라지면 된다고 생각한다면 Brave로 전환하세요. **Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있고**, 의존하는 사이트를 확인하는 동안 Chrome을 설치한 상태로 둘 수 있습니다.\n\n탭이 너무 많은 것이 진짜 문제이고 주로 컴퓨터에서 작업한다면 Zen으로 전환하세요. 검토한 버전에서는 보호 비디오와 음악이 재생되지 않았지만, Zen에 따르면 이후 버전에서 수정한다고 합니다."
+      "h": "b29f9b0d9abb",
+      "t": "비밀번호, 휴대폰, 업무가 모두 Google 계정으로 돌아가거나 고용주가 브라우저를 관리한다면 **Chrome을 유지하세요**.\n\n광고만 없애고 싶다면 Brave로 전환하세요. **Chrome 웹 스토어의 확장 프로그램을 설치할 수 있으며**, 의존하는 사이트를 확인하는 동안 Chrome을 설치한 채로 둘 수 있습니다.\n\n실제 문제가 탭이 너무 많은 것이고 주로 컴퓨터에서 작업한다면 Zen으로 전환하세요. Mac의 Zen 1.28b에서는 복사 보호가 걸린 공개 영상 두 개가 재생됐습니다. 해당 버전에서 구독 서비스는 아직 테스트하지 않았습니다."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -589,8 +589,8 @@
       "t": "Google Chrome: 매우 거슬리는 광고만 차단합니다. Firefox: 알려진 추적기는 자동으로 차단하지만 광고 자체를 차단하려면 부가 기능이 필요합니다. Zen은 설치 중 이용할 수 있는 경우 무료 부가 기능인 uBlock Origin을 기본 선택합니다. 원하지 않으면 선택을 해제할 수 있습니다."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "Google에 따르면 Chrome은 Netflix가 보호된 동영상에 사용하는 구성 요소인 Widevine을 지원합니다. Brave는 Widevine을 설치하기 전에 확인을 요청한다고 안내합니다. Zen은 1.28b에서 보호된 동영상을 재생한다고 안내합니다. Google은 Firefox Browser가 Widevine을 지원한다고 명시합니다. 어느 브라우저에서도 재생을 테스트하지 않았습니다."
+      "h": "7cd9abbbedb6",
+      "t": "Google은 Chrome이 보호된 영상에 Netflix가 사용하는 구성 요소인 Widevine을 지원한다고 밝혔습니다. Brave는 Widevine을 설치하기 전에 묻는다고 밝혔습니다. Google은 Firefox Browser도 Widevine을 지원한다고 밝혔습니다. Mac의 Zen 1.28b에서는 Widevine 공개 테스트 영상 두 개가 재생됐습니다. Netflix는 테스트하지 않았고 다른 브라우저의 재생도 확인하지 않았습니다."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

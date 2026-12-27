@@ -193,8 +193,8 @@
       "t": "Kleinere RAW-Stapel (bis zu 30 Megapixel) wurden sauber exportiert. **Stapel mit einem Foto mit 42 Megapixeln oder mehr stürzten wiederholt ab und erzeugten keine Dateien.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "a66e6bcca978",
-      "t": "Desktop-Unterstützung dokumentiert, nicht getestet"
+      "h": "fbd040238f7d",
+      "t": "Liest XMP-Presets, laut Doku"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
       "h": "bb4f930c9cd7",

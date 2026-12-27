@@ -256,14 +256,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيَّم"
     },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "قسنا توقيت Agent-Native Calendar وThunderbird محليًا. ولم ننهِ بعد اختبارًا منفصلًا مع Google Calendar."
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبَر"
-    },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "ما الذي تحتفظ به"

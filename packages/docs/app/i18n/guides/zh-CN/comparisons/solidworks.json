@@ -125,8 +125,8 @@
       "t": "**通过草图调整零件尺寸。** SolidCraft 会说明更改某个尺寸后，依赖该尺寸的功能会如何更新。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**使用您自己的切片软件。** SolidCraft 支持导出 STL 和 3MF 文件，不过我们没有亲自测试这些导出文件。"
+      "h": "eeba4f555365",
+      "t": "**使用你自己的切片软件。** SolidCraft 的 Mac 命令行工具以 STL 格式导出了一块两孔板, 尺寸正确。SolidCraft 还列出了 3MF 导出。我们没有尝试 3MF, 也没有打印这个零件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

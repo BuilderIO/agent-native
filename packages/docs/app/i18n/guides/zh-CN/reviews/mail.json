@@ -133,8 +133,8 @@
       "t": "可以期待什么"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "应用列表有说明，尚未测试"
+      "h": "0f283902011f",
+      "t": "使用 Google 登录"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -401,12 +401,12 @@
       "t": "我怎么把新邮件分到各个标签页？"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**选择“添加拆分”，就能为某个人或某个主题开一个单独的收件箱标签页。** 你也可以用日常用语描述一条规则，让收到的邮件自动打标签、归档、加星标或移入垃圾箱。\n\n右侧的阅读窗格是独立的。它来自可选的“拆分阅读窗格”mod。Gmail 在收件箱设置里自带阅读窗格。"
+      "h": "ff8b08c7f5bf",
+      "t": "**选择“添加拆分”，为某个人或某个主题创建一个专属的收件箱标签页。** 你也可以用通俗的语言描述一条规则，自动为收到的邮件添加标签、归档、加星标或移至垃圾箱。\n\n在收件箱旁阅读邮件是一项单独的功能。可选的 Split Reading Pane 模组可以为 Mail 添加这一功能。Gmail 的收件箱设置中包含阅读窗格功能。"
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail，左侧是合成对话列表和 Add Split 按钮，右侧是打开的一个对话，使用可选的 Split Reading Pane mod"
+      "h": "c5ab48c4299e",
+      "t": "Agent-Native Mail 中的“新建拆分收件箱”表单，标签页名称为 Studio reviews，主题筛选条件为“Studio review”"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

@@ -472,14 +472,6 @@
       "h": "f83d298e6751",
       "t": "Sin nota"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
-      "h": "e88512fa32cb",
-      "t": "Cronometramos Agent-Native Calendar y Thunderbird localmente. Todavía no hemos terminado una prueba independiente con Google Calendar."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Sin probar"
-    },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",
       "t": "La imagen de Agent-Native Calendar se muestra con nuestro mod opcional Focus Blocks, no como una función integrada."
@@ -535,6 +527,26 @@
     "cmp:google-calendar:trial.gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "Cronometramos el calendario de Thunderbird frente a Agent-Native Calendar. Sus resultados de correo proceden de una prueba diferente."
+    },
+    "cmp:google-calendar:add[0].metric": {
+      "h": "0a44c4a07b7e",
+      "t": "Abrir un mes, moverse por los meses y buscar eventos"
+    },
+    "cmp:google-calendar:add[0].summary": {
+      "h": "5e865247e2cc",
+      "t": "**Cinco búsquedas tardaron 2.5 segundos en Agent-Native Calendar y 7.7 segundos en Google Calendar.** Agent-Native Calendar se ejecutaba en local. Los tiempos de Google Calendar incluyen la conexión a Internet."
+    },
+    "cmp:google-calendar:add[0].method": {
+      "h": "fcf1764b3148",
+      "t": "Nos turnamos para ir primero en un mismo Mac con los mismos 5,000 eventos inventados ya cargados. Abrimos una página nueva y esperamos a que apareciera el mes completo. Sumamos las esperas de cinco movimientos de junio a octubre de 2027 y, por separado, cinco búsquedas de eventos conocidos. Excluimos las pausas entre acciones. Probamos la versión local de Agent-Native Calendar, así que estos resultados no indican la velocidad de su versión alojada.\n\nNo cronometramos las importaciones. Google Calendar no importó eventos desde un único archivo de 5,000 eventos en dos intentos. Un archivo de 1,000 sí funcionó. Cargamos el conjunto completo en 20 archivos de 250 eventos cada uno."
+    },
+    "cmp:google-calendar:add[0].gn[Google Calendar]": {
+      "h": "8a6920d5e61c",
+      "t": "Google Calendar funcionaba en línea. Lo comparamos con una copia local de Agent-Native Calendar en el mismo Mac."
+    },
+    "cmp:google-calendar:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "Tres rondas por tarea · 27 de diciembre de 2026"
     }
   }
 }

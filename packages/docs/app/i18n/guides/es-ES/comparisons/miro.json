@@ -5,8 +5,8 @@
       "t": "Reunir a todo el mundo en una pizarra es solo el comienzo de un taller. **¿Puede una alternativa gratuita a Miro acompañarte desde el primer boceto hasta una votación cronometrada?**"
     },
     "alt:miro:overview": {
-      "h": "0641bbb4b7d9",
-      "t": "Excalidraw indica que el editor gratuito permite la colaboración en directo. Un enlace de Mermaid Live Editor da a cada persona una copia independiente para modificar."
+      "h": "30c07e14be13",
+      "t": "En el editor gratuito de Excalidraw, todo el mundo dibuja en el mismo lienzo. Un enlace de Mermaid Live Editor da a cada persona una copia independiente para modificar."
     },
     "alt:miro:orig.intro": {
       "h": "2ab115a8549b",
@@ -153,8 +153,8 @@
       "t": "Excalidraw deja la mayor parte de la ventana al dibujo. **Mueve un paso y sus flechas se mueven con él**, así que un plan puede reordenarse en la reunión sin redibujar las conexiones."
     },
     "alt:miro:app:excalidraw.rev.good[0]": {
-      "h": "f6469503fb04",
-      "t": "**Puedes esbozar en equipo.** Excalidraw enumera la colaboración en vivo gratis. Un usuario describe esbozar con colegas en tiempo real."
+      "h": "cc8e57c47cac",
+      "t": "**Los invitados pueden volver a unirse a una reunión con el mismo enlace.** Un invitado añadió una forma, salió y volvió enseguida al dibujo actualizado mientras el anfitrión seguía allí."
     },
     "alt:miro:app:excalidraw.rev.good[1]": {
       "h": "40883f4bd7f4",

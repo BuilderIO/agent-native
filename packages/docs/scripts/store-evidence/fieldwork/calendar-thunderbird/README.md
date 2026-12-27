@@ -10,4 +10,4 @@ One month switch and one search each took under a second in both apps. We timed 
 | Five month changes | 3424, 3376, 3357      | 3860, 3970, 3996       |
 | Five searches      | 2768, 2478, 2548      | 2356, 2283, 2252       |
 
-The three job totals give Agent-Native Calendar 97.79 (A) and Thunderbird 18.76 (D). Leaving out one round at a time gives 96.71–98.03 and 18.67–19.17 respectively.
+We allow 100 ms for the import and 500 ms each for the five moves and five searches. The scores are Agent-Native Calendar 100 (A) and Thunderbird calendar 19.46 (D). The original calculation allowed only 100 ms for each group of five.

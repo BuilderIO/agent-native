@@ -68,7 +68,12 @@ export const mail: AppGuide = {
         {
           app: "Gmail account",
           cells: [
-            { status: "unknown", text: "Listed, not tested" },
+            {
+              status: "verified",
+              text: "Signs in with Google",
+              source:
+                "https://github.com/BuilderIO/agent-native/tree/main/templates/mail",
+            },
             "Our listing says you can use the Gmail account you already have. **You can keep using Gmail beside it**.",
           ],
         },
@@ -154,14 +159,14 @@ export const mail: AppGuide = {
       kind: "images",
       id: "splits-and-rules",
       heading: "How can I sort incoming mail into tabs?",
-      body: "**Choose Add Split to give a person or topic its own inbox tab.** You can also describe a rule in plain words to label, archive, star or trash incoming messages.\n\nThe reading pane on the right is separate. It comes from the optional Split Reading Pane mod. Gmail includes a reading pane in its Inbox settings.",
+      body: "**Choose Add Split to give a person or topic its own inbox tab.** You can also describe a rule in plain words to label, archive, star or trash incoming messages.\n\nReading a message beside your inbox is a separate feature. The optional Split Reading Pane mod adds it to Mail. Gmail includes a reading pane in its Inbox settings.",
       images: [
         {
-          label: "Agent-Native Mail with the Split Reading Pane mod",
-          src: "/store-preview/mods/mail-split-pane.webp?v=2b8bf469e3",
-          alt: "Agent-Native Mail with a synthetic conversation list and Add Split button on the left and an open thread on the right, using the optional Split Reading Pane mod",
-          width: 1248,
-          height: 780,
+          label: "Agent-Native Mail",
+          src: "/store-preview/guides/mail/new-split.webp",
+          alt: "The New Split Inbox form in Agent-Native Mail, with Studio reviews as the tab name and “Studio review” as the subject filter",
+          width: 1022,
+          height: 1126,
         },
       ],
     },

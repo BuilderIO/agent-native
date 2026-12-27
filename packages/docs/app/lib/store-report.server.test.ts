@@ -162,7 +162,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   ]);
   // oracle-change: The version and edition moved from the row to the method.
   expect(watermark?.note).toContain(
-    "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
+    "We saw none in Concat’s standard export or a six-second 4K clip, in desktop exports from Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
   );
   // oracle-change: The method says what FilmCraft does with captions instead of listing the seconds we checked.
   expect(guideData("capcut")?.method).toContain(

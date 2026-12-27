@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "Zen 涵盖了空间、文件夹、分屏视图和链接预览。**Chrome 扩展的替代品需要你改用 Firefox 附加组件。**受保护视频在我们评测的版本中无法播放，不过 Zen 表示后续版本已修复。我们尚未测试该修复。"
+      "h": "eec65e588259",
+      "t": "Zen 涵盖空间、文件夹、分屏视图和链接预览。**你需要用 Firefox 附加组件代替 Chrome 扩展。** 两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**如果你想找回 Arc 的侧边栏，可以试试 Zen。**\n\n我们在评测的版本里，受保护视频在 Mac 或 Windows 上无法播放；Zen 表示后续版本已修复，但我们还没有测试这个修复。如果你需要某个没有 Firefox 对应版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果你希望手机和电脑用同一个浏览器，可以改试 Brave。"
+      "h": "413395308031",
+      "t": "**如果你想找回 Arc 的侧边栏，可以试试 Zen。**\n\n两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。如果你需要一个没有 Firefox 等效版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果你想在手机和电脑上使用同一款浏览器，可以改试 Brave。"
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**您可以从广告拦截器开始使用。** Zen 会在设置过程中询问是否安装完整的 uBlock Origin。若可用，它会默认选中；您也可以选择不安装。"
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**受保护视频在我们评测的版本里无法播放。** Netflix、Disney+、Prime Video 和 Spotify 网页播放器在 Mac 和 Windows 上都失败了。Zen 表示后续版本已修复受保护视频问题，但我们还没有测试这个修复。"
+      "h": "63c1955feac2",
+      "t": "**我们评测的版本中，受保护的视频无法播放。** Netflix、Disney+、Prime Video 和 Spotify 的网页播放器在 Mac 和 Windows 上均失败。两个公开的 Widevine 视频在 Mac 上的 1.28b 中播放成功。我们尚未在该版本中试用这些服务。"
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "上次更新于 December 2026。本评测针对 Mac 版 Zen 1.27.1b。"
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "我们参考了 Zen 的文档和更新说明，了解账号登录和流媒体播放。我们还阅读了代码，确认它会从 Arc 导入哪些内容，以及在设置过程中如何提供 uBlock Origin。"
+      "h": "51b512f47b70",
+      "t": "我们查阅了 Zen 在 1.27.1b 中关于登录和流媒体的文档。12月27日，我们在 Mac 上的 Zen 1.28b 中播放了来自 Shaka Player 和 Bitmovin 的公开 Widevine 视频。我们没有登录任何流媒体服务。我们阅读了它的代码，以检查它从 Arc 导入什么内容，以及在设置期间如何提供 uBlock Origin。"
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -253,12 +253,12 @@
       "t": "它能播放 Netflix 吗？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "f0df19cfb462",
-      "t": "**在我们评测的版本中，Netflix 在 Mac 或 Windows 上都无法播放。**"
+      "h": "5a3ace4cf4dd",
+      "t": "**Netflix 在 Zen 1.28b 中仍未得到确认。** Zen 报告称，在我们评测的 1.27.1b 版本中，受保护的视频在 Mac 和 Windows 上无法工作。"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "f7b2de51033c",
-      "t": "Zen 表示后续版本已修复受保护视频的问题。我们尚未测试这一修复。"
+      "h": "44026247257c",
+      "t": "两个使用 Widevine（即 Netflix 所用的版权保护技术）的公开视频在 Mac 上的 1.28b 中播放成功。我们可以在其中一个视频中快进五分钟，另一个视频则以 1080p 播放。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -473,8 +473,8 @@
       "t": "Zen 也将此功能称为 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "受保护视频在我们评测的版本中无法播放。Zen 表示后续版本已修复；我们尚未测试该修复。Arc 是否能播放受保护视频，在我们能阅读的页面上没有说明，而 Arc 已无法再试用了。"
+      "h": "46cb7d7bccc5",
+      "t": "我们评测的版本中，受保护的视频无法播放。两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。Arc 是否播放了受保护的视频，在我们能阅读的页面上没有说明，而且 Arc 已无法再试用。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",

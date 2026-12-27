@@ -277,8 +277,8 @@
       "t": "**旧演示文稿无法直接导入。**我们没有在 Open Slide 中找到 PowerPoint 导入功能，因此现有演示文稿必须重做，或继续留在 PowerPoint 中。"
     },
     "alt:powerpoint:app:openslide.rev.bad[1]": {
-      "h": "be19959fbe34",
-      "t": "**PowerPoint 副本需要收拾。** 两位用户报告它的导出丢了动画，另一位说表格很难编辑。"
+      "h": "3d2820c14f43",
+      "t": "**在 PowerPoint 中会失去一些编辑工具。** 在 Mac 上，文字和形状仍可编辑，但表格被拆成了一个个文本框，图表则变成了一张图片。还有两名用户反映动画丢失了。"
     },
     "alt:powerpoint:app:openslide.rev.bad[2]": {
       "h": "e6a5f7398813",

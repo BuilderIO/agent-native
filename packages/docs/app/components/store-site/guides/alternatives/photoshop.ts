@@ -104,13 +104,13 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
         good: [
-          "**A teammate can carry on in Photoshop.** Our poster’s new city name stayed editable in the PSD, with its font, size and spacing intact.",
+          "**A teammate can carry on in Photoshop.** The new city name on the poster stayed editable in the PSD and kept its font, size and spacing.",
           "**Blend two photos without cutting either one out.** The Screen blend mode lets the lighthouse and coast show through the mountain photo until you switch back to Normal.",
-          "**You can refine a cutout later.** The mask in our saved project was still editable when we reopened it.",
+          "**You can refine a cutout later.** The mask stayed editable after saving and reopening the project.",
         ],
         bad: [
           "**Users report crashes and slow menus.** One person waited seconds for menus to open.",
-          "**Fast brush strokes can look angular.** A quick mouse stroke with a small hard brush broke into short straight lines.",
+          "**Fast curves can look angular.** A small hard brush left short straight segments when dragged quickly with a mouse.",
           "**Expect to finish fine edges by hand.** PhotoCraft left much of the background around our owl’s feathers, where Photoshop made a clean cutout.",
         ],
         clip: {
@@ -219,11 +219,11 @@ export const photoshopAlternatives: AlternativesGuide = {
         intro: "Compositor is free, and one person maintains it.",
         good: [
           "**Fewer panels leave room for the picture.** Many Photoshop shortcuts carry over and ⌘F finds tools and commands by name.",
-          "**It cut out an owl better than PhotoCraft did.** Compositor removed nearly all the background but still needed edge cleanup, while PhotoCraft left much of it attached.",
+          "**Compositor left less background around the owl’s feathers than PhotoCraft.** The edges still needed a little cleanup.",
           "**Requests do get built.** Trim and layered PSD export were both asked for on GitHub, and both are now in the app.",
         ],
         bad: [
-          "**Colors can shift and letters can disappear.** Green shadows turned yellow in our Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
+          "**Colors can shift and letters can disappear.** Green shadows turned yellow in the Hubble photo, and a city name lost its last letter both on screen and in the exported picture.",
           "**A PSD export can leave you retyping a headline.** Compositor can drop adjustments and turn shapes or text into pixels.",
           "**It won’t open on every Mac.** You need Apple silicon and macOS 26 or later, and people on macOS 15 have been caught out by that.",
         ],
@@ -318,13 +318,13 @@ export const photoshopAlternatives: AlternativesGuide = {
           "**Give yourself time to learn GIMP** if you’re used to Photoshop.",
         good: [
           "**No subscription is required.** This community project is free under the GPL and offers Linux, Windows and Mac versions.",
-          "**Masks and filters stay editable in GIMP’s own format.** After reopening the file, we could still paint on the mask and hide, reorder or change the filters.",
+          "**Save in GIMP’s own format to keep editing masks and filters.** After reopening the file, you can still paint on the mask or hide, reorder and adjust the filters.",
           "**Convert several pictures at once with a script.** GIMP also supports plug-ins.",
         ],
         bad: [
           "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
           "**Photoshop automation is an open question.** We couldn’t test Photoshop actions or panels in GIMP.",
-          "**Our PSD lost editable text and its Curves adjustment.** The layers and mask survived, but the Curves layer was empty and text became pixels on both import and export.",
+          "**Text became pixels and the Curves layer came back empty.** The other layers and the mask survived both import and export in this PSD.",
         ],
         quotes: [
           {

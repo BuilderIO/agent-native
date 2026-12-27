@@ -685,8 +685,8 @@
       "t": "ChatGPT 내보내기 파일의 압축을 풀고 Settings → Data Controls → Import Chats에서 conversations.json을 선택하세요. 첨부 파일이나 ZIP을 직접 가져오는 것은 테스트하지 않았습니다."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
-      "h": "7619bb439e0f",
-      "t": "Open WebUI의 Data Controls 화면에서 채팅 세 개가 가져와졌음을 확인합니다"
+      "h": "9d065c737d4d",
+      "t": "Open WebUI에서 가져오기 버튼 위에 “Successfully imported 3 chats.”가 표시됩니다"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",

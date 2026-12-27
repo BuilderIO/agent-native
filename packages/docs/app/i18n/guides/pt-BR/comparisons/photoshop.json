@@ -129,24 +129,24 @@
       "t": "**Quem usa o Photoshop vai reconhecer os painéis e os atalhos.** O PhotoCraft funciona offline no Mac, Windows e Linux, sem conta nem assinatura."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "af10d0c5479e",
-      "t": "**Um colega pode continuar no Photoshop.** O nome novo da cidade em nosso pôster permaneceu editável no PSD, com fonte, tamanho e espaçamento intactos."
+      "h": "d1fd0585de0d",
+      "t": "**Um colega pode continuar no Photoshop.** O novo nome da cidade no pôster continuou editável no PSD e manteve fonte, tamanho e espaçamento."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**Misture duas fotos sem recortar nenhuma delas.** O modo de mesclagem Screen permite ver o farol e o litoral através da foto da montanha até você voltar para Normal."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "8a990b9b4974",
-      "t": "**Você pode refinar um recorte depois.** A máscara em nosso projeto salvo ainda era editável quando o reabrimos."
+      "h": "7158940a9d58",
+      "t": "**Você pode refinar um recorte depois.** A máscara continuou editável depois de salvar e reabrir o projeto."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "564d5af29c83",
       "t": "**Usuários relatam travamentos e menus lentos.** Uma pessoa esperou segundos para os menus abrirem."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "797221f1aee2",
-      "t": "**Traços rápidos de pincel podem parecer angulares.** Um traço rápido com o mouse e um pincel duro pequeno se quebrou em linhas retas curtas."
+      "h": "b8f265caa1e7",
+      "t": "**Curvas rápidas podem ficar angulosas.** Um pincel pequeno e duro deixou segmentos retos curtos quando arrastado rapidamente com o mouse."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -265,16 +265,16 @@
       "t": "**Com menos painéis, sobra mais espaço para a imagem.** Muitos atalhos do Photoshop funcionam, e ⌘F encontra ferramentas e comandos pelo nome."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "847840362146",
-      "t": "**Ele recortou uma coruja melhor que o PhotoCraft.** O Compositor removeu quase todo o fundo, mas ainda foi preciso limpar as bordas. Já o PhotoCraft deixou boa parte do fundo anexada."
+      "h": "54e7add5fa14",
+      "t": "**O Compositor deixou menos fundo ao redor das penas da coruja do que o PhotoCraft.** As bordas ainda precisavam de um pequeno retoque."
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**Os pedidos viram recursos.** As opções de aparar e exportar PSD em camadas foram solicitadas no GitHub e já estão no app."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "3cae72f0a8bf",
-      "t": "**As cores podem mudar e letras podem desaparecer.** Sombras verdes viraram amarelas na nossa foto Hubble, e o nome de uma cidade perdeu a última letra tanto na tela quanto na imagem exportada."
+      "h": "895d4bb4c4cb",
+      "t": "**As cores podem mudar e as letras podem desaparecer.** Sombras verdes ficaram amarelas na foto do Hubble, e um nome de cidade perdeu a última letra tanto na tela quanto na imagem exportada."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -369,8 +369,8 @@
       "t": "**Não é preciso ter assinatura.** Este projeto comunitário é gratuito, está sob a licença GPL e oferece versões para Linux, Windows e Mac."
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "4ce05f46bffc",
-      "t": "**As máscaras e os filtros continuam editáveis no formato próprio do GIMP.** Depois de reabrir o arquivo, ainda conseguimos pintar na máscara e ocultar, reordenar ou alterar os filtros."
+      "h": "bd4b11e0bd17",
+      "t": "**Salve no formato próprio do GIMP para continuar editando máscaras e filtros.** Depois de reabrir o arquivo, você ainda pode pintar na máscara ou ocultar, reordenar e ajustar os filtros."
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
       "h": "1f8640b2f3bf",
@@ -385,8 +385,8 @@
       "t": "**A automação do Photoshop é uma pergunta aberta.** Não conseguimos testar ações ou painéis do Photoshop no GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "7aa63cc83a22",
-      "t": "**Nosso PSD perdeu texto editável e seu ajuste Curves.** As camadas e a máscara sobreviveram, mas a camada Curves estava vazia e o texto virou pixels tanto na importação quanto na exportação."
+      "h": "b05f65a36245",
+      "t": "**O texto virou pixels e a camada Curvas voltou vazia.** As outras camadas e a máscara sobreviveram tanto à importação quanto à exportação neste PSD."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",

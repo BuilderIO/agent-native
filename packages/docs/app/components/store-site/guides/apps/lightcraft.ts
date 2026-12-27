@@ -105,8 +105,10 @@ export const lightcraft: AppGuide = {
           app: "Lightroom presets (.xmp / .lrtemplate)",
           cells: [
             {
-              status: "unknown",
-              text: "Desktop support documented, untested",
+              status: "partial",
+              text: "Reads XMP presets, per its docs",
+              source:
+                "https://github.com/storytold/lightcraft/blob/main/docs/xmp-interop.md",
             },
             "Preset import is documented for the desktop app (we haven’t tested it there), while the preset picker did not open in the version offered here. LightCraft can’t read Adobe’s separate color profile files, so presets that depend on one can look different or have no visible effect.",
           ],

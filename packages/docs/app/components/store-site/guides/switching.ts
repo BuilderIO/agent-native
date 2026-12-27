@@ -136,7 +136,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Full Chrome profile moves haven’t been verified here.** Bookmarks, history, logins and extensions are all untested.",
+    lead: "**Your Chrome profile may need setting up again.** Transfer of bookmarks, history, logins and extensions is unverified.",
     rows: allUntested(
       ["brave", "zen"],
       ["Bookmarks", "History", "Logins", "Extensions"],

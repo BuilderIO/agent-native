@@ -685,8 +685,8 @@
       "t": "解压 ChatGPT 导出的文件，在“设置 → 数据控制 → 导入聊天”下选择 conversations.json。我们没有测试附件，也没有测试直接导入 ZIP。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
-      "h": "7619bb439e0f",
-      "t": "Open WebUI 的数据控制界面确认已导入三份聊天"
+      "h": "9d065c737d4d",
+      "t": "Open WebUI 在“导入”按钮上方显示“已成功导入 3 个聊天。”"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
