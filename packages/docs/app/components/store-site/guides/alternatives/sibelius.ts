@@ -1,3 +1,4 @@
+import { musescorePlay } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -106,7 +107,8 @@ export const sibeliusAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**MuseScore Studio suits teachers, arrangers and community groups**, because everyone can open the score without paying. You write it once, and each player gets a part linked to it.",
+          "**MuseScore Studio suits teachers, arrangers and community groups**, because everyone can open the score without paying. You write it once, and each player gets a part linked to it. Press Play in the clip and the blue line moves through a made-up piano study as it sounds, then goes back to the start.",
+        clip: musescorePlay,
         good: [
           "**A change in the score reaches the parts.** Each player’s part opens in its own tab, linked to the full score. With a string quartet, you can switch straight to the cello part to see what that player will get.",
           "**You can hand out the parts in one go.** MuseScore Studio documents exporting each part as a separate PDF without a subscription.",
