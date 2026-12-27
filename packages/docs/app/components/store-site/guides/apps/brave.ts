@@ -313,7 +313,7 @@ export const brave: AppGuide = {
     {
       name: "Brave",
       love: "**How little they have to think about it.**",
-      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another saw more checks that they were human.",
+      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another moved to Firefox after it grew slow.",
       quotes: [
         {
           text: "i've seen zero ads since using Brave. it's baked in you don't even think about it.",
@@ -363,7 +363,7 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "Brave feels a lot like Chrome, with ad blocking already switched on. Before you make it your default, **can you pick up on your phone where you left off on your computer**?",
+      "Before you make it your default, **can you pick up on your phone where you left off on your computer?**",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",

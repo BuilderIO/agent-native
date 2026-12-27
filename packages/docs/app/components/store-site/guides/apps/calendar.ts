@@ -14,7 +14,7 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar suits Google Calendar users who like trying new tools early. **You can try it without moving to a new calendar.** If other people depend on your bookings, stay with Google Calendar for now.",
   verdict: {
     intro:
-      "Agent-Native Calendar, which we make, works with the Google Calendar you already have and adds tools such as Focus Blocks. Google already gives you a free booking page, so **what would make a second calendar app worth opening**?",
+      "Google already gives you a free booking page and a phone app, so **what would make a second calendar worth opening**? We make Agent-Native Calendar as a free alpha, and it adds booking extras and optional mods such as Focus Blocks.",
     good: [
       "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
       "**Guests can choose their own times on the booking page.** We haven’t tested it.",
@@ -35,7 +35,7 @@ export const calendar: AppGuide = {
   originalLead:
     "/store-preview/guides/google-calendar-alternatives/google-calendar-booking-setup-by-google.webp",
   headline: "What does Agent-Native Calendar look like?",
-  body: "The weekly grid uses colored blocks much like Google Calendar. **The suggested times below it come from Focus Blocks**, an optional mod.",
+  body: "The weekly grid uses colored blocks much like Google Calendar. **The overlap panel below comes from Conflict Preview, and the suggested times at the top come from Focus Blocks**, both optional mods.",
   result:
     "Connecting your Google account gives the app access to your calendar. If it belongs to an employer or school, ask them first, because they can block outside apps and may have rules about who sees your meetings.",
   snag: "If your week includes recurring meetings, keep Google Calendar handy. Agent-Native Calendar rejected every sample file with repeating events and directed us to Google Calendar instead.",
@@ -247,7 +247,7 @@ export const calendar: AppGuide = {
     ],
     [
       "Can I add a missing tool to Agent-Native Calendar?",
-      "**Conflict Preview, Focus Blocks and Meeting Briefs are ready to use as mods.** They flag overlapping events with alternate times, suggest open 60 to 120-minute focus gaps as drafts, and prepare private meeting briefs, though we haven’t tested them live.",
+      "**Conflict Preview, Focus Blocks and Pre-Meeting Briefs are ready to use as mods.** They flag overlapping events with alternate times, suggest open 60 to 120-minute focus gaps as drafts, and prepare private meeting briefs, though we haven’t tested them live.",
       "What mods are",
       "/apps/mods",
     ],

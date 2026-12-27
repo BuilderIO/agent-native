@@ -20,10 +20,10 @@ export const braveHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.",
-    emphasis: "Cloudflare protection layers now have started to pop up",
-    source: "Hacker News, 2025",
-    url: "https://news.ycombinator.com/item?id=44597599",
+    text: "I've been using Brave Browser for personal use since maybe 2019, and just this week finally got annoyed by how slow it has become and have moved to Firefox.",
+    emphasis: "got annoyed by how slow it has become and have moved to Firefox",
+    source: "Mastodon, 2026",
+    url: "https://mstdn.party/@zed/117405235511233951",
   },
   {
     kind: "bad",

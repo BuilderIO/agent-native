@@ -6,10 +6,10 @@ import type { ReviewQuote } from "../types";
 export const musescoreHighlights: ReviewQuote[] = [
   {
     kind: "good",
-    text: "I've considered using Lilypond, but I really like the autoplay feature in Musescore, as well as the lack of delay between placing notes and seeing the result.",
-    emphasis: "I really like the autoplay feature",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=48905377",
+    text: "I tried it first and then said, well, let me try the commercial products, they MUST be better, right? But for what I need, I actually like MuseScore better and went back to it",
+    emphasis: "for what I need, I actually like MuseScore better",
+    source: "Mastodon, 2026",
+    url: "https://hachyderm.io/@constantorbit/117102052943709235",
   },
   {
     kind: "bad",
