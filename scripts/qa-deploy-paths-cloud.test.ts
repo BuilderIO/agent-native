@@ -12,7 +12,7 @@ import {
   VERCEL_CLI_PACKAGE,
   vercelCliArgs,
   vercelEnv,
-} from "./qa-deploy-paths-cloud";
+} from "./qa-deploy-paths-cloud.ts";
 
 // What a developer's shell or a CI job can hold that a child process must not
 // see: the check's own credentials, other credentials, anything that redirects

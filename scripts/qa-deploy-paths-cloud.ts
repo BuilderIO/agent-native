@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import {
   DEPLOY_DATABASE_NAME_PATTERN,
   DEPLOY_PROJECT_NAME_PATTERN,
-} from "./qa-deploy-paths-lib";
+} from "./qa-deploy-paths-lib.ts";
 
 export const repoRoot = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
