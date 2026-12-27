@@ -57,7 +57,7 @@ export function StoreScreenshot({
   );
 }
 
-/** Width over height of the picture on a card, the shape of most captures. */
+/** Width over height of the tallest picture on a card, the shape of most captures. */
 const frameRatio = 1.6;
 const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
 export const cardSizes =
@@ -174,7 +174,8 @@ export function FeatureCard({
     name
   );
   const shape = video ?? dimensions;
-  const tall = !!shape && shape.width / shape.height < frameRatio;
+  const ratio = shape ? shape.width / shape.height : frameRatio;
+  const tall = ratio < frameRatio;
   const clip = video && image && (
     <div className="w-full rounded-[inherit]">
       <StoreVideo
@@ -197,7 +198,7 @@ export function FeatureCard({
       width={dimensions?.width}
       height={dimensions?.height}
       alt={imageAlt}
-      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : `object-contain ${hero ? "" : "object-bottom"}`}`}
+      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain"}`}
     />
   );
   const headingBlock = (
@@ -226,15 +227,15 @@ export function FeatureCard({
       )}
     </>
   );
-  // Every picture spans the same frame, so the cards in a row match. Wide ones
-  // rest on the text below them and tall ones lose their bottom edge. The
-  // hero's text is beside its picture, on one surface.
+  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // edge, and beside a wide one the text takes the spare height, so the cards
+  // in a row match. The hero's text is beside its picture, on one surface.
   const content = (
     <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div
-          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl"} ${tall ? "items-start" : hero ? "items-center" : "items-end"} ${video ? "pointer-events-none" : ""}`}
-          style={{ aspectRatio: frameRatio }}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl"} items-start ${video ? "pointer-events-none" : ""}`}
+          style={{ aspectRatio: Math.max(ratio, frameRatio) }}
         >
           {clip}
           {still}
