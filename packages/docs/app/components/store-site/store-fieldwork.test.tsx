@@ -886,12 +886,12 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   expect(speed("comfyui")).toBeCloseTo(94.476, 2);
   // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
-    "at least a minute per picture in either app on a Mac like ours",
+    "at least a minute per picture in either app on a 16 GB Mac",
   );
   const review = reviews.find((item) => item.id === "comfyui");
   assert(review);
   expect(reviewReport(review).score.performanceNote).toBe(
-    "These grades compare only InvokeAI and ComfyUI using the same model on the same Mac. We used ComfyUI’s public code from Dec 16, 2026. Get installs a modified copy. Midjourney wasn’t timed.",
+    "Grades measure image generation and edits only, comparing InvokeAI and stock ComfyUI (not the modified copy Get installs, and not Midjourney).",
   );
 });
 
