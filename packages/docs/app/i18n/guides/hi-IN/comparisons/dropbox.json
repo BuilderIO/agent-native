@@ -856,14 +856,6 @@
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
     },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "6a3005237c0c",
-      "t": "Nextcloud के लिए उपयोगकर्ता प्रतिक्रिया को ग्रेड देने हेतु ज़रूरी 10 प्रत्यक्ष राय की हमने पुष्टि नहीं की है।"
-    },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "cmp:dropbox:trial.gn[Dropbox]": {
       "h": "3d07138535ac",
       "t": "Dropbox ने अपने सर्वर के ज़रिए सिंक किया। समय में नेटवर्क यात्रा शामिल है।"

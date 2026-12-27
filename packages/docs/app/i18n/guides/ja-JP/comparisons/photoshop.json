@@ -644,14 +644,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/photoshop:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "最近の実体験に基づく報告は3件見つかりましたが、評価を付けるには少なすぎます。"
-    },
-    "gr:alternatives/photoshop:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
-    },
     "cmp:photoshop:trial.summary": {
       "h": "562314cf48bf",
       "t": "**CompositorはフルサイズPNGをPhotoCraftの約半分の時間で書き出しました**（同じMacでの比較）。レイヤー付きPSDのオープンと保存もCompositorの方が速く、各作業で0.5秒未満の差でした。"

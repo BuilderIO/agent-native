@@ -22,13 +22,13 @@ Correction to the first analysis: the start frame was first detected by a hash c
 
 ## Results (cell-area milliseconds, rounds 1 to 3)
 
-| Job | Univer Sheets | LibreOffice Calc |
-|---|---|---|
-| Paste | 2000, 2000, 2000 | 600, 600, 600 |
-| Fill down | 1300, 1267, 1267 | 100, 100, 100 |
-| Recalculate | 1300, 1333, 1333 | 33, 33, 33 |
-| Sort by qty | 200, 200, 233 | 67, 67, 67 |
-| Filter West | 133, 133, 133 | 67, 33, 67 |
+| Job         | Univer Sheets    | LibreOffice Calc |
+| ----------- | ---------------- | ---------------- |
+| Paste       | 2000, 2000, 2000 | 600, 600, 600    |
+| Fill down   | 1300, 1267, 1267 | 100, 100, 100    |
+| Recalculate | 1300, 1333, 1333 | 33, 33, 33       |
+| Sort by qty | 200, 200, 233    | 67, 67, 67       |
+| Filter West | 133, 133, 133    | 67, 33, 67       |
 
 Medians: paste 2000 / 600, fill 1267 / 100, recalculate 1333 / 33, sort 200 / 67, filter 133 / 67. Sorting and filtering took under a second in both apps, so they do not count toward the grade. The grade uses paste, fill and recalculate, with a tenth of a second added to the fastest time in each job and the three job ratios combined as a geometric mean: Univer Sheets 17.665 (D), LibreOffice Calc 100 (A). We picked paste, fill and recalculate knowing Univer Sheets' times for them from the December 26 test. Times are exact frame counts at 30 frames per second, so they land on a 33 ms grid and are exact to about 33 ms; identical rounds repeat because the same inputs replay deterministically.
 

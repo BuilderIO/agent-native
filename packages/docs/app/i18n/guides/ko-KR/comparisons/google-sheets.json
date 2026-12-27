@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Univer 스프레드시트 편집기에 대한 직접 사용 후기를 10건 미만으로 확인해 사용자 피드백 등급을 매기지 않았습니다."
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "후기가 너무 적음"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: 선택 영역 고정 명령"

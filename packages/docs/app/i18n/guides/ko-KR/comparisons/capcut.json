@@ -569,8 +569,8 @@
       "t": "Concat만 CapCut 프로젝트를 열 수 있고, 그것도 효과나 전환 없는 일방향 기본 컷으로만 가능합니다."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "81294a39da46",
-      "t": "Concat은 직접 만든 간단한 CapCut 프로젝트 네 개 모두에서 두 컷을 유지했습니다. 오디오 트랙 없이 만든 세 개에서는 오디오가 없다는 경고를 표시했습니다. 원본 미디어와 함께 공개된 프로젝트 10개를 찾지 못해 이 가져오기에는 등급이 없습니다. 암호화된 프로젝트는 테스트하지 않았습니다."
+      "h": "89173d93a6b9",
+      "t": "Concat은 저희 CapCut 프로젝트 네 개 각각에서 두 컷 모두를 유지했습니다. 오디오 트랙 없이 만든 세 프로젝트에서는 오디오 누락에 대해 경고했습니다. 원본 미디어와 함께 게시된 프로젝트 10개를 찾지 못했습니다. 프로젝트 네 개로는 등급을 매기기에 너무 적습니다. 암호화된 프로젝트는 테스트하지 않았습니다."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -1001,20 +1001,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat은 CapCut으로 직접 만든 간단한 프로젝트 네 개를 모두 열었습니다. 등급을 매기려면 다른 사람들이 원본 미디어와 함께 공개한 프로젝트 10개가 필요합니다."
+      "h": "a1e58a13cb01",
+      "t": "Concat은 CapCut에서 만든 단순 프로젝트 네 개 모두를 열었습니다. 미디어와 함께 게시된 프로젝트 열 개를 찾지 못했습니다. 프로젝트 네 개로는 등급을 매기기에 너무 적습니다."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "최근 사용자 경험담도 두 건 찾았지만, 등급을 매기기에는 너무 적습니다."
-    },
-    "gr:alternatives/capcut:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서가 너무 적음"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

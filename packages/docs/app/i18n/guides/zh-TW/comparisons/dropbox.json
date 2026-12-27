@@ -856,14 +856,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.s": {
-      "h": "6a3005237c0c",
-      "t": "我們尚未取得評估 Nextcloud 使用者回饋所需的 10 則第一手意見。"
-    },
-    "gr:alternatives/dropbox:Nextcloud:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報太少"
-    },
     "cmp:dropbox:trial.gn[Dropbox]": {
       "h": "3d07138535ac",
       "t": "Dropbox 透過其伺服器同步。時間包含網路傳輸。"

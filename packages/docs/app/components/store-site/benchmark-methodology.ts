@@ -70,7 +70,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "How many files count",
         explanation:
-          "Since December 26, 2026, a letter needs 10 different files published by others, down from 20. We show the pass count beside the grade. Unclear results don’t pass, and small samples are less certain.",
+          "A letter needs 10 different files. We use files other people have published. We show the pass count beside the grade. Unclear results don’t pass, and small samples are less certain.",
         sources: [
           ["Recorded file comparisons", components + "store-file-results.ts"],
         ],
@@ -78,7 +78,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "When files aren’t available",
         explanation:
-          "If nobody publishes files, we use at least 10 published items and the original app or its maker’s sample to produce the documented export format. We explain how we made the set. Files we write ourselves get a count without a letter.",
+          "When a format’s projects aren’t published anywhere, we make ten in the original app ourselves and say so. We choose varied tasks and record the files, checksums and pass criteria before opening any of them in the alternative. We never swap projects after testing starts.",
         sources: [],
       },
       {
@@ -206,7 +206,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(4),
         explanation:
-          "A grade needs 10 firsthand reports. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. Each report counts equally, whatever its source.",
+          "A grade needs 3 firsthand reports. We label samples of 3 to 9 as small. With fewer than 3, we leave User feedback out of Overall. Positive reports earn one point, mixed reports half a point and negative reports zero. We average the points and multiply by 100. Each report counts equally, whatever its source.",
         sources: [],
       },
       {

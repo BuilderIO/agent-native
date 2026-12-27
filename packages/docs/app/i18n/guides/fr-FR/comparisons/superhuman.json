@@ -241,8 +241,8 @@
       "t": "**Essayez d’abord Thunderbird** si vous voulez une application gratuite pour ordinateur qui fonctionne hors ligne, regroupe plusieurs comptes dans une seule boîte de réception ou doit se connecter à Microsoft 365.\n\n**Essayez Agent-Native Mail à côté de votre application actuelle** si vous utilisez Gmail et voulez trier au clavier, utiliser des onglets séparés, des rappels et des résumés par IA dans un navigateur, sans frais mensuels.\n\n**Gardez Superhuman** si vous comptez sur sa rapidité, ses rappels de suivi, ses confirmations de lecture ou son assistance iPhone et hors ligne, réunis au même endroit."
     },
     "cmp:superhuman:method": {
-      "h": "ff3c01b412b3",
-      "t": "Les réponses de Superhuman viennent de ses plans et pages d’aide et de son forum communautaire, et nous ne l’avons pas utilisé. Cette page couvre la nouvelle application web Agent-Native Mail. Nous avons vérifié son code public dans templates/mail, sa fiche dans Apps & Mods et des images de mods publiées. Tout ce que nous n’avons pas pu confirmer est marqué inconnu. Nous ne notons pas les fonctionnalités d’une application lorsque les inconnues pourraient changer sa note. Nous créons Agent-Native Mail. Les réponses de Thunderbird viennent de son code public et de ses dates de version. Pour les images, nous avons ouvert Thunderbird 153.9, sa version à long terme, sous Linux avec des courriels et événements inventés. Nous n’avons connecté aucun compte ni testé ses fonctionnalités. Chaque application liste ses sources de commentaires des utilisateurs avec ses rapports. Une note de commentaires des utilisateurs requiert 10 rapports. La compatibilité ici signifie l’ouverture de fichiers de courriel enregistrés (.eml et .mbox). Les trois applications peuvent fonctionner avec la même boîte Gmail, donc elle ne compte que si vous conservez vos courriels comme fichiers. Nous avons laissé la recherche de courriels et la pièce jointe de fichiers hors du tableau de fonctionnalités, car nous n’avons pas pu les vérifier dans Superhuman."
+      "h": "f25d25f33cbf",
+      "t": "Les réponses de Superhuman viennent de ses plans et de ses pages d’aide ainsi que de son forum communautaire, et nous ne l’avons pas utilisé. Cette page couvre la nouvelle application web Agent-Native Mail. Nous avons vérifié son code public dans templates/mail, sa fiche dans Apps & Mods et des captures de mods publiés. Tout ce que nous n’avons pas pu confirmer est marqué unknown. Nous ne notons pas les fonctionnalités d’une application tant que les fonctionnalités unknown pourraient changer sa note. Nous produisons Agent-Native Mail. Les réponses de Thunderbird viennent de son code public et de ses dates de sortie. Pour les captures, nous avons ouvert Thunderbird 153.9, sa version de soutien à long terme, sous Linux avec des courriels et des événements inventés. Nous n’avons connecté aucun compte ni testé ses fonctionnalités. Les sources des avis utilisateurs de chaque application sont répertoriées avec ses rapports. Une note d’avis utilisateurs requiert 3 rapports. La compatibilité désigne ici l’ouverture de fichiers de courriel enregistrés (.eml et .mbox). Les trois applications peuvent travailler avec la même boîte aux lettres Gmail, alors elle ne compte que si vous conservez vos courriels sous forme de fichiers. Nous avons laissé de côté la recherche de courriels et la pièce jointe de fichiers du tableau de fonctionnalités, parce que nous n’avons pas pu les vérifier dans Superhuman."
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -445,8 +445,8 @@
       "t": "Non testé"
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
-      "h": "512665d5a966",
-      "t": "Nous n’avons trouvé aucun rapport récent de première main sur Agent-Native Mail de personnes hors de l’équipe Agent-Native. Une note en requiert 10."
+      "h": "bbe21f821464",
+      "t": "Aucun avis public pour l’instant."
     },
     "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
       "h": "a1854e1350e4",
@@ -475,14 +475,6 @@
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "Nous n’avons pas vérifié les 10 avis de première main nécessaires pour évaluer les avis des utilisateurs de Thunderbird."
-    },
-    "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Trop peu d'avis"
     },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",

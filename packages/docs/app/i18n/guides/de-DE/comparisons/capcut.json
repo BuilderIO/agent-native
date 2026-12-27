@@ -569,8 +569,8 @@
       "t": "Nur Concat öffnet CapCut-Projekte überhaupt, und nur als einseitiger einfacher Schnitt ohne Effekte oder Übergänge."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "81294a39da46",
-      "t": "Concat behielt beide Schnitte in jedem unserer vier einfachen CapCut-Projekte. Es warnte vor fehlendem Audio in den drei Projekten, die wir ohne Audiospuren erstellt hatten. Wir konnten keine 10 veröffentlichten Projekte mit ihren Originalmedien finden, daher hat dieser Import keine Bewertung. Wir haben keine verschlüsselten Projekte getestet."
+      "h": "89173d93a6b9",
+      "t": "Concat behielt in jedem unserer vier einfachen CapCut-Projekte beide Schnitte. Es warnte vor fehlendem Audio in den drei, die wir ohne Audiospuren erstellt hatten. Wir konnten keine 10 veröffentlichten Projekte mit ihren Originalmedien finden. Vier Projekte sind zu wenige für eine Bewertung. Verschlüsselte Projekte haben wir nicht getestet."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -1001,20 +1001,12 @@
       "t": "Nicht getestet"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat öffnete alle vier einfachen Projekte, die wir in CapCut erstellt haben. Für eine Bewertung sind 10 von anderen veröffentlichte Projekte mit ihren Originalmedien nötig."
+      "h": "a1e58a13cb01",
+      "t": "Concat öffnete alle vier einfachen Projekte, die wir in CapCut erstellt hatten. Wir konnten keine zehn veröffentlichten Projekte mit ihren Medien finden. Vier Projekte sind zu wenige für eine Bewertung."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht benotet"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "Wir fanden außerdem zwei aktuelle Erfahrungsberichte aus erster Hand. Das sind zu wenige für eine Bewertung."
-    },
-    "gr:alternatives/capcut:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

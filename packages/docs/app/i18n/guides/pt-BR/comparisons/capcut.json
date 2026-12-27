@@ -569,8 +569,8 @@
       "t": "Só o Concat abre projetos do CapCut, e apenas como um corte básico unidirecional sem efeitos ou transições."
     },
     "alt:capcut:compat.table.caption": {
-      "h": "81294a39da46",
-      "t": "O Concat manteve os dois cortes em cada um dos nossos quatro projetos simples do CapCut. Ele avisou sobre a falta de áudio nos três que criamos sem faixas de áudio. Não conseguimos encontrar 10 projetos publicados com a mídia original deles, então esta importação não tem nota. Não testamos projetos criptografados."
+      "h": "89173d93a6b9",
+      "t": "O Concat manteve os dois cortes em cada um de nossos quatro projetos simples do CapCut. Ele avisou sobre áudio ausente nos três que fizemos sem trilhas de áudio. Não conseguimos encontrar 10 projetos publicados com sua mídia original. Quatro projetos são poucos demais para uma nota. Não testamos projetos criptografados."
     },
     "alt:capcut:compat.table.col[0]": {
       "h": "51c727f293eb",
@@ -1001,20 +1001,12 @@
       "t": "Não testado"
     },
     "gr:alternatives/capcut:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "O Concat abriu todos os quatro projetos simples que criamos no CapCut. Uma nota precisa de 10 projetos publicados por outras pessoas com a mídia original deles."
+      "h": "a1e58a13cb01",
+      "t": "O Concat abriu todos os quatro projetos simples que fizemos no CapCut. Não conseguimos encontrar dez projetos publicados com sua mídia. Quatro projetos são poucos demais para uma nota."
     },
     "gr:alternatives/capcut:Concat:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Sem nota"
-    },
-    "gr:alternatives/capcut:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "Também encontramos dois relatos recentes de pessoas que usaram o produto, poucos demais para dar uma nota."
-    },
-    "gr:alternatives/capcut:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Relatos insuficientes"
     },
     "alt:capcut:orig.rev.good[2]": {
       "h": "995e15cb3c4d",

@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "我们尚未核实为 drawDB 评估用户反馈所需的 10 条第一手意见。"
-    },
-    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告数量太少"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。Lucidchart 没有参与该测试。"

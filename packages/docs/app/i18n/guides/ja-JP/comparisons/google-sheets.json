@@ -796,14 +796,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Univerのスプレッドシートエディターについて、実際に使った人の意見を10件未満しか確認できなかったため、ユーザーからの評価は付けていません。"
-    },
-    "gr:alternatives/google-sheets:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "評価に必要な報告が不足しています"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：選択固定コマンド"

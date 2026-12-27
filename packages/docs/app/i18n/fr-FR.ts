@@ -1598,6 +1598,14 @@ const frFR = {
     terms: "Conditions",
   },
   feedback: {
+    gradeRule:
+      "Il faut 3 avis de première main pour attribuer une note. De 3 à 9, l’échantillon est petit. En dessous de 3, les avis ne comptent pas dans la note globale.",
+    fileRule:
+      "Nous utilisons des fichiers publiés par d’autres personnes. Si aucun projet n’est publié dans un format, nous en créons dix dans l’application d’origine et le précisons.",
+    smallSample: "petit échantillon",
+    noPublic: "Aucun avis public pour le moment",
+    onlyOne: "Un seul avis public pour le moment",
+    onlyTwo: "Seulement 2 avis publics pour le moment",
     label: "Donner mon avis",
     placeholder: "Dites-nous comment améliorer cette documentation.",
     title: "Ce que l’on dit de {{name}}",
@@ -1621,8 +1629,6 @@ const frFR = {
       "Sur ces {{total}} avis, {{mobile}} concernent l’application pour iPhone et iPad.",
     noneFound:
       "Nous n’avons trouvé aucun avis de première main pour attribuer une note.",
-    threeRecent:
-      "Nous avons trouvé trois témoignages directs récents, trop peu pour attribuer une note.",
     designSearch:
       "Nous n’avons trouvé aucun témoignage direct récent de personnes extérieures à l’équipe Agent-Native.",
     noReports: "Aucun avis comptabilisé dans cet échantillon.",

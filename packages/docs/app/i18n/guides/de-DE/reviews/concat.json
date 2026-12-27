@@ -253,8 +253,8 @@
       "t": "Ein fertiges Video lässt sich zwischen den beiden Apps übertragen. Wir haben aber keine Möglichkeit gefunden, eine bearbeitbare Zeitleiste zurück an CapCut zu senden."
     },
     "rev:concat:compat.table.caption": {
-      "h": "297be37047b5",
-      "t": "Für diesen Import gibt es keine Bewertung, weil wir keine 10 veröffentlichten CapCut-Projekte mit ihren Originalmedien finden konnten. Concat öffnete unsere 18-sekündige Bearbeitung und alle drei sechssekündigen Projekte mit beiden Schnitten an Ort und Stelle. Es zeigte bei jedem stummen Projekt eine Audiowarnung. Die Clips hatten keine Audiospuren. Wir haben keine verschlüsselten oder komplexen Projekte, kein vertikales Handyvideo, kein 4K-Kameramaterial oder HDR getestet."
+      "h": "325199fd8787",
+      "t": "Wir konnten keine 10 veröffentlichten CapCut-Projekte mit ihren Originalmedien finden. Unsere vier Projekte sind zu wenige für eine Bewertung. Concat öffnete unsere 18-Sekunden-Bearbeitung und alle drei Sechs-Sekunden-Projekte mit beiden Schnitten an Ort und Stelle. Für jedes stumme Projekt zeigte es eine Audio-Warnung. Die Clips hatten keine Audiospuren. Verschlüsselte oder komplexe Projekte, vertikale Handy-Aufnahmen, 4K-Kamera-Aufnahmen oder HDR haben wir nicht ausprobiert."
     },
     "rev:concat:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -581,8 +581,8 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/concat:Concat:Compatibility.s": {
-      "h": "775ed42eb7dd",
-      "t": "Concat öffnete alle vier einfachen Projekte, die wir in CapCut erstellt haben. Für eine Bewertung sind 10 von anderen veröffentlichte Projekte mit ihren Originalmedien nötig."
+      "h": "a1e58a13cb01",
+      "t": "Concat öffnete alle vier einfachen Projekte, die wir in CapCut erstellt hatten. Wir konnten keine zehn veröffentlichten Projekte mit ihren Medien finden. Vier Projekte sind zu wenige für eine Bewertung."
     },
     "gr:reviews/concat:Concat:Compatibility.st": {
       "h": "f83d298e6751",
@@ -595,14 +595,6 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
-    },
-    "gr:reviews/concat:Concat:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "Wir haben außerdem zwei aktuelle Berichte aus erster Hand gefunden. Das reicht nicht für eine Bewertung."
-    },
-    "gr:reviews/concat:Concat:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Rückmeldungen"
     }
   }
 }

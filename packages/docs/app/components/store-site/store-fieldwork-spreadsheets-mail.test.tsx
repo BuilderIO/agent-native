@@ -39,8 +39,10 @@ it("uses each Excel file result on the guide and the reviews", () => {
   }
   // oracle-change: Univer Sheets can’t open Excel files, so it has a zero and no file count.
   const none = {
-    // oracle-change: Its speed and user feedback have no grade, and both count now.
+    // oracle-change: Univer has six reports. Its Excel speed is still ungraded.
     complete: false,
+    feedback: 50,
+    feedbackCount: 6,
     compatibility: {
       passed: 0,
       note: undefined,
@@ -77,7 +79,8 @@ it("uses each Excel file result on the guide and the reviews", () => {
   const calc = sheets.find((row) => row.id === "libreoffice");
   const reference = excel.find((row) => row.id === "libreoffice");
   assert(univer && calc && reference);
-  expect(guideScore(univer)).toMatchObject(none);
+  // oracle-change: On the Sheets page the separate speed test completes the grades.
+  expect(guideScore(univer)).toMatchObject({ ...none, complete: true });
   // oracle-change: Univer Sheets earned a speed grade on Linux against GridCraft, so its speed value is no longer missing.
   expect(guideScore(univer).values[2]).toBeCloseTo(51.68, 2);
   const result = guideScore(calc);

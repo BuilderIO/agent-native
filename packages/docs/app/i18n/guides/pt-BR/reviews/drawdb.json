@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "Nossa pequena tabela fictícia de livros na versão do drawDB instalada pelo Get, com as configurações da coluna note abertas e o campo Default vazio"
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "Não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do dbdiagram.io."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "Não podemos atribuir uma nota porque um script gerou o SQL a partir dos designs dos nossos próprios aplicativos."
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Sem nota"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "Não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários do drawDB."
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "Encontramos três relatos recentes de primeira mão, poucos demais para dar uma nota."
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Poucos relatos"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "Em um exemplo impressionante do poder do desenvolvimento open source moderno, pedi a adição de Filter Layers (como adjustment layers, mas para borrões e nitidez) e ela foi adicionada ao app em um dia."

@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "我们尚未核实足够的第一手评价（至少 10 条），因此无法为 Codex CLI 的用户反馈打分。"
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "评价数量太少"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "OpenCode 桌面应用中打开了一个虚构的渡轮项目。在消息框中输入 @src 会打开一个选择器，列出 src 文件夹和两个虚构的 TypeScript 文件。"

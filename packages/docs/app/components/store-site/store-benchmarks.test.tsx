@@ -282,7 +282,7 @@ it("explains a borderline speed grade and an ungraded report count when you sele
       performanceRange: [89, 91] as [number, number],
       // oracle-change: The column needs one app with a letter.
       feedback: i ? null : 90,
-      feedbackCount: i ? 9 : 50,
+      feedbackCount: i ? 2 : 50,
     }));
   const view = show(
     <Ranking rows={rows} notes={[]}>
@@ -296,7 +296,7 @@ it("explains a borderline speed grade and an ungraded report count when you sele
   // oracle-change: The details say how many people’s reports we counted, not the share that are positive.
   expect(page).toContain(
     // oracle-change: The page lead reworded this text.
-    "9 firsthand reports. A grade needs 10.",
+    "2 firsthand reports. A grade needs 3.",
   );
 });
 
@@ -855,7 +855,7 @@ it("updates the ranking without inventing scores for apps with no weighted evide
   const rows = benchmarkRows();
   // oracle-change: Report counts come from the counts file, so check the rule instead of each number.
   for (const { feedback, reports } of rows)
-    expect(feedback === null || reports >= 10).toBe(true);
+    expect(feedback === null || reports >= 3).toBe(true);
   // oracle-change: DBeaver has two more reports from a third source.
   expect(rows.find((r) => r.app === "DBeaver")).toMatchObject({
     feedback: (100 * (47 + 6 / 2)) / 82,

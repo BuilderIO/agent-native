@@ -416,14 +416,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
     },
-    "gr:reviews/openslide:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "تحققنا من أقل من 10 آراء مباشرة حول محرر العروض التقديمية Open Slide، لذلك لم نقيّم آراء المستخدمين."
-    },
-    "gr:reviews/openslide:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "rev:openslide:note:pictures-and-charts": {
       "h": "01968992bd0f",
       "t": "في PowerPoint لنظام Mac، أضفنا صورة ومخططًا يتحدث عند تغيير أرقامه. يمكن لنسخة Open Slide الطرفية إضافة الصور، لكن إدراج الصور معطّل في نسخة Agent-Native. وتتطلب المخططات كتابة التعليمات البرمجية."

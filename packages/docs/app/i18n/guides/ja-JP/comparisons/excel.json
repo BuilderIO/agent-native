@@ -968,14 +968,6 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "9e384041d442",
-      "t": "GenOffice Sheets に関する現場からの報告を9件見つけました。評価には10件が必要です。"
-    },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
-    },
     "gr:alternatives/excel:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",
       "t": "Univer Sheets の無料版は Excel ファイルを開いたり保存したりできないため、Excel と同じ作業はできません。"
@@ -983,14 +975,6 @@
     "gr:alternatives/excel:Univer Sheets:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "Univer の表計算エディターについて、実体験に基づく意見を10件未満しか確認できなかったため、ユーザー評価は付けていません。"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
     },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",

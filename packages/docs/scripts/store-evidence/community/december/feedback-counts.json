@@ -1558,6 +1558,16 @@
         "label": "NodeLoc",
         "counts": [0, 1, 0],
         "href": "https://www.nodeloc.com/t/topic/116619"
+      },
+      {
+        "label": "Bluesky (hemmons)",
+        "counts": [1, 0, 0],
+        "href": "https://bsky.app/profile/hemmons.bsky.social/post/3n3mp7sh6t22u"
+      },
+      {
+        "label": "Bluesky (andresito)",
+        "counts": [1, 0, 0],
+        "href": "https://bsky.app/profile/andresito.bsky.social/post/3mycynquq4k2x"
       }
     ],
     "bugReports": {
@@ -3990,7 +4000,13 @@
   },
   "NoteCraft": {
     "finalCheck": true,
-    "sources": [],
+    "sources": [
+      {
+        "label": "XDA",
+        "counts": [0, 1, 0],
+        "href": "https://www.xda-developers.com/replaced-microsoft-365-with-office-suite-built-using-claude-worked-better-than-expected/"
+      }
+    ],
     "bugReports": {
       "GitHub": 28
     }
@@ -4943,6 +4959,11 @@
         "label": "Tencent Cloud Developer Community",
         "counts": [0, 1, 0],
         "href": "https://developer.cloud.tencent.com/article/2349473?from=15425&frompage=seopage"
+      },
+      {
+        "label": "NRW.social",
+        "counts": [1, 0, 0],
+        "href": "https://nrw.social/@HaraldKi/115798327457765354"
       }
     ],
     "bugReports": {
@@ -5592,8 +5613,8 @@
     "sources": [
       {
         "label": "Hacker News",
-        "counts": [0, 1, 1],
-        "href": "https://news.ycombinator.com/"
+        "counts": [0, 1, 0],
+        "href": "https://news.ycombinator.com/item?id=42099219"
       },
       {
         "label": "X",
@@ -5609,6 +5630,16 @@
         "label": "DroidKernel",
         "counts": [0, 1, 0],
         "href": "https://droidkernel.com/posts/droidkernel-diy-home-drive-sheets-docs-slides/"
+      },
+      {
+        "label": "note (happy_hound3166)",
+        "counts": [0, 1, 0],
+        "href": "https://note.com/happy_hound3166/n/n2efe26923958"
+      },
+      {
+        "label": "Hacker News (data validation)",
+        "counts": [0, 0, 1],
+        "href": "https://news.ycombinator.com/item?id=40177724"
       }
     ],
     "bugReports": {
@@ -6228,6 +6259,16 @@
         "label": "Reddit",
         "counts": [0, 1, 0],
         "href": "https://www.reddit.com/r/mac/comments/zngcuz"
+      },
+      {
+        "label": "Hacker News",
+        "counts": [1, 0, 0],
+        "href": "https://news.ycombinator.com/item?id=43250277"
+      },
+      {
+        "label": "Bluesky",
+        "counts": [1, 0, 0],
+        "href": "https://bsky.app/profile/mguhlin.bsky.social/post/3m4i7rex53h2b"
       }
     ]
   },

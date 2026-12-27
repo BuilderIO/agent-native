@@ -205,8 +205,8 @@
       "t": "**プランの上限に達したときはモデルを切り替えられます。** ある開発者は作業を続けるためにそうしたり、作業に合ったモデルを選んだりしています。"
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
-      "h": "a2ed153d654a",
-      "t": "OpenCode のメッセージ欄。現在のモデルとして Claude Opus 5.5 が表示されています"
+      "h": "1f64134fbde6",
+      "t": "開いているOpenCodeのモデルピッカーで、ホストされたOpenCode Freeモデルと並んでローカルのOllamaモデルが一覧表示されています。"
     },
     "rev:opencode:story:models.b[2].t[0]": {
       "h": "ff9461c7ba5d",

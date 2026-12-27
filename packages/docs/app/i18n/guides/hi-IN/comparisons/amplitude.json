@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
     },
-    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "उपयोगकर्ता प्रतिक्रिया का ग्रेड देने के लिए Amplitude के बारे में ज़रूरी 10 प्रत्यक्ष राय हम सत्यापित नहीं कर सके।"
-    },
-    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "हमने नहीं परखा है कि पिछले इवेंट, चार्ट और सेटिंग इन टूलों के बीच कितनी अच्छी तरह जाते हैं।"
@@ -635,14 +627,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "परखा नहीं गया"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "956fa1a94073",
-      "t": "हमने Umami की उपयोगकर्ता प्रतिक्रिया का ग्रेड देने के लिए ज़रूरी 10 प्रत्यक्ष राय सत्यापित नहीं की हैं।"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "बहुत कम रिपोर्टें"
     },
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",

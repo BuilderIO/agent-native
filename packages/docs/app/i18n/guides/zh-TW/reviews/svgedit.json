@@ -336,14 +336,6 @@
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 顯示描圖後的蝴蝶，上方翅膀有一塊棕色區域"
     },
-    "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
-      "h": "efd76d68fb17",
-      "t": "我們也找到兩則近期的親身使用心得，但數量不足以評分。"
-    },
-    "gr:reviews/svgedit:SVG-Edit:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "使用心得太少"
-    },
     "rev:svgedit:v.good[2]": {
       "h": "41fa67891580",
       "t": "**不用安裝，儲存也很快。** 即使是有 19,533 個形狀的詳細地圖，SVG-Edit 也能在幾秒內替形狀換色並儲存 SVG。"

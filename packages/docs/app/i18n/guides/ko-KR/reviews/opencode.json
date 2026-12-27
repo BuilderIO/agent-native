@@ -205,8 +205,8 @@
       "t": "**요금제 한도에 도달하면 모델을 전환할 수 있습니다.** 개발자 한 명은 작업을 계속하기 위해 그렇게 하거나, 작업에 맞는 모델을 선택합니다."
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
-      "h": "a2ed153d654a",
-      "t": "현재 모델로 Claude Opus 5.5가 표시된 OpenCode 메시지 입력란"
+      "h": "1f64134fbde6",
+      "t": "OpenCode 모델 선택기가 열려 있으며 호스팅 OpenCode Free 모델 옆에 로컬 Ollama 모델이 나열됩니다"
     },
     "rev:opencode:story:models.b[2].t[0]": {
       "h": "ff9461c7ba5d",

@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "جدول books الخيالي الصغير لدينا في إصدار drawDB الذي يثبّته Get، مع فتح إعدادات العمود note وحقل Default فارغًا"
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "لم نتحقق من 10 آراء مباشرة، وهو العدد اللازم لتقييم آراء المستخدمين عن dbdiagram.io."
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير غير كافية"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "لا يمكننا منح تقييم حرفي لأن نصًا برمجيًا أنشأ SQL من تصميمات تطبيقاتنا."
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "لم نتحقق من 10 آراء مباشرة، وهو العدد اللازم لتقييم آراء المستخدمين عن drawDB."
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير غير كافية"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

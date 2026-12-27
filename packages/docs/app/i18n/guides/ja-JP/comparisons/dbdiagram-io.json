@@ -672,14 +672,6 @@
       "h": "e0ca338739e9",
       "t": "アカウントなしでdrawDBを試す"
     },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "dbdiagram.ioのユーザー評価を採点するために必要な、本人による意見10件を確認できていません。"
-    },
-    "gr:alternatives/dbdiagram-io:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート数が不足しています"
-    },
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "私たち自身のアプリのデザインからスクリプトが SQL を生成したため、文字は与えられません。"
@@ -687,22 +679,6 @@
     "gr:alternatives/dbdiagram-io:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "評価なし"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "drawDBのユーザー評価を採点するために必要な、本人による意見10件を確認できていません。"
-    },
-    "gr:alternatives/dbdiagram-io:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート数が不足しています"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "fea25d852e59",
-      "t": "ChartDBのユーザー評価を採点するために必要な、本人による意見10件を確認できていません。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート数が不足しています"
     },
     "orig:dbdiagram-io:win.alt": {
       "h": "1f6d9d62d313",

@@ -348,14 +348,6 @@
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं कर सकते"
     },
-    "gr:reviews/open-webui:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "Gemini के जवाब Google के सर्वर पर मौजूद AI मॉडल से आते हैं, इसलिए समय मापने पर ऐप के बजाय उन सर्वर का समय मापा जाएगा।"
-    },
-    "gr:reviews/open-webui:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "अभी जाँच नहीं कर सकते"
-    },
     "rev:open-webui:story:models-and-tools.heading": {
       "h": "b75eb49e2ada",
       "t": "क्या Open WebUI का एक सेटअप कई मॉडल, टूल और लोगों के लिए काम कर सकता है?"

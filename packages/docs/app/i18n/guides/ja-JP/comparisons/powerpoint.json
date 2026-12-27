@@ -764,14 +764,6 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.s": {
-      "h": "2a72e78bc7cd",
-      "t": "DeckCraftでプレゼンを作成した本人の体験談を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
-    },
-    "gr:alternatives/powerpoint:DeckCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
-    },
     "gr:alternatives/powerpoint:Google Slides:Compatibility.s": {
       "h": "4f4bec59348b",
       "t": "Googleアカウントが必要なGoogle Slidesでは、PowerPointファイルを開いていません。"
@@ -795,14 +787,6 @@
     "gr:alternatives/powerpoint:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "評価対象外"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slideのプレゼン編集機能について、本人の体験談を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
-    },
-    "gr:alternatives/powerpoint:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポートが不足"
     },
     "cmp:powerpoint:speed[DeckCraft]": {
       "h": "284ae50d4fd7",

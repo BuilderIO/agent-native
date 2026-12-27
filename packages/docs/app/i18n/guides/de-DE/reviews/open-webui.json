@@ -348,14 +348,6 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:reviews/open-webui:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "Die Antworten von Gemini kommen von KI-Modellen auf den Servern von Google. Eine Zeitmessung würde also die Leistung dieser Server messen, nicht die der App."
-    },
-    "gr:reviews/open-webui:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:open-webui:story:models-and-tools.heading": {
       "h": "b75eb49e2ada",
       "t": "Kann eine Open-WebUI-Installation mehrere Modelle, Tools und Personen unterstützen?"

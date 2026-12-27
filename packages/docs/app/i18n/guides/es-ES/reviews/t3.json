@@ -173,8 +173,8 @@
       "t": "**T3 Code empieza en la copia que ya tienes**, así que dos agentes podrían modificar los mismos archivos. Antes de enviar la segunda tarea, elige New worktree debajo del cuadro de mensaje o configúralo como opción predeterminada para el proyecto."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
-      "h": "bae63eefa147",
-      "t": "El cuadro de mensaje de T3 Code, con Current checkout a la izquierda, debajo, y la rama y Full access a la derecha"
+      "h": "78e54a997079",
+      "t": "Selector de checkout de T3 Code abierto bajo el cuadro de mensaje, con Current checkout y New worktree visibles"
     },
     "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",

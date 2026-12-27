@@ -600,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "MailCraft のメールアプリについて、本人が使った経験に基づく意見を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
-    },
-    "gr:alternatives/outlook:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート数が不足しています"
-    },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "ほかの人が作成した Outlook の下書きで、使用許可を得たものが10件ないため、これはテストしていません。"
@@ -623,14 +615,6 @@
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "Thunderbird のユーザー評価を採点するために必要な、本人が使った経験に基づく意見10件を確認できていません。"
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "レポート数が不足しています"
     }
   }
 }

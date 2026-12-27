@@ -465,8 +465,8 @@
       "t": "未テスト"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "0e5dbb37b3a8",
-      "t": "Agent-Native チーム外の人々による Agent-Native Calendar の最近の現場報告は見つかりませんでした。評価には10件が必要です。"
+      "h": "bbe21f821464",
+      "t": "公開レビューはまだありません。"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -495,14 +495,6 @@
     "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "Thunderbird のユーザー評価を採点するために必要な、実際に使ったユーザーからの意見を 10 件確認できていません。"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告が少なすぎます"
     },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",

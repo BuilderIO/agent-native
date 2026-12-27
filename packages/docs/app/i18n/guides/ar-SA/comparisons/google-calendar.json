@@ -465,8 +465,8 @@
       "t": "لم يُختبر"
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.s": {
-      "h": "0e5dbb37b3a8",
-      "t": "لم نجد تقارير مباشرة حديثة حول Agent-Native Calendar من أشخاص خارج فريق Agent-Native. وتحتاج الدرجة إلى 10."
+      "h": "bbe21f821464",
+      "t": "لا مراجعات عمومية بعد."
     },
     "gr:alternatives/google-calendar:Agent-Native Calendar:User feedback.st": {
       "h": "a1854e1350e4",
@@ -495,14 +495,6 @@
     "gr:alternatives/google-calendar:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "gr:alternatives/google-calendar:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "لم نتحقق من 10 آراء مباشرة، وهو العدد المطلوب لتقييم آراء المستخدمين عن Thunderbird."
-    },
-    "gr:alternatives/google-calendar:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "عدد التقارير قليل جدًا"
     },
     "alt:google-calendar:heroNote": {
       "h": "a5817ea35b99",

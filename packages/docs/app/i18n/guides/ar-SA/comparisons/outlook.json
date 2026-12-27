@@ -600,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "لا يمكن اختباره بعد"
     },
-    "gr:alternatives/outlook:MailCraft:User feedback.s": {
-      "h": "35611fa40088",
-      "t": "تحقّقنا من أقل من 10 آراء مباشرة حول تطبيق البريد MailCraft، لذا لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/outlook:MailCraft:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
       "h": "fe143b860de8",
       "t": "لم نختبر ذلك، لأننا لا نملك 10 مسودات Outlook لأشخاص آخرين يُسمح لنا باستخدامها."
@@ -623,14 +615,6 @@
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يتم اختباره بعد"
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.s": {
-      "h": "91f8ff25b070",
-      "t": "لم نتحقق من 10 آراء مباشرة مطلوبة لتقييم آراء المستخدمين حول Thunderbird."
-    },
-    "gr:alternatives/outlook:Thunderbird:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     }
   }
 }

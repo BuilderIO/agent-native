@@ -133,7 +133,7 @@ export type Reports = Omit<Feedback, "period" | "sources" | "href"> & {
   searched?: boolean;
 };
 
-function isRecounted(name: string): name is keyof typeof recounts {
+export function isRecounted(name: string): name is keyof typeof recounts {
   return name in recounts;
 }
 const isTriple = (counts: number[]): counts is [number, number, number] =>
@@ -205,7 +205,7 @@ export function communitySample(id: Id) {
 export function feedbackFinding(
   name: string | undefined,
   total: number,
-): "twoRecent" | "threeRecent" | "noneFound" | "designSearch" | undefined {
+): "twoRecent" | "noneFound" | "designSearch" | undefined {
   if (
     total === 2 &&
     (name === "muCommander" ||
@@ -214,7 +214,7 @@ export function feedbackFinding(
       name === "TextureCraft")
   )
     return "twoRecent";
-  if (total === 3 && name === "Compositor") return "threeRecent";
+
   if (total === 0 && name === "MaterialCraft") return "noneFound";
   if (
     total === 0 &&
@@ -274,7 +274,10 @@ export function feedbackSummary({
   return {
     finding,
     counts,
-    text: total + (total === 1 ? " report" : " reports"),
+    text:
+      total +
+      (total === 1 ? " report" : " reports") +
+      (total >= reportsNeeded && total < 10 ? " · small sample" : ""),
     unscored,
     phoneNote,
     mobile,
@@ -357,7 +360,7 @@ type Counted = Pick<Source, "label" | "counts" | "finalCheck">;
 /** Why there’s no letter: a search found too few reports, or none. */
 export type FeedbackGap = "few";
 
-export const reportsNeeded = 10;
+export const reportsNeeded = 3;
 export const fewReports = `A grade needs ${reportsNeeded} reports.`;
 export const noReports = "No reports counted in this sample.";
 export const reportKinds = ["positive", "mixed", "negative"];
@@ -380,7 +383,7 @@ const letterRank = (score: number) =>
   Math.min(3, "ABCDF".indexOf(letterGrade(score)));
 
 /**
- * The User feedback grade. An app needs 10 reports across its sources, and we
+ * The User feedback grade. An app needs 3 reports across its sources, and we
  * name a source whose absence would move the letter by more than one grade.
  */
 export function benchmarkFeedback(sources: readonly Counted[]): {

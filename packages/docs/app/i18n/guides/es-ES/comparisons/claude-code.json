@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "Sin probar"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "No hemos verificado las 10 opiniones de primera mano necesarias para calificar las opiniones de los usuarios de Codex CLI."
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Muy pocas opiniones"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "Aplicación de escritorio de OpenCode con un proyecto inventado de un ferry abierto. Escribir @src en el cuadro de mensaje abre un selector que muestra la carpeta src y dos archivos de TypeScript inventados."

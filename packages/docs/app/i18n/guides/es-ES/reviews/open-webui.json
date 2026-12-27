@@ -348,14 +348,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:reviews/open-webui:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "Las respuestas de Gemini proceden de modelos de IA en los servidores de Google, así que el tiempo mediría esos servidores, no la aplicación."
-    },
-    "gr:reviews/open-webui:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "rev:open-webui:story:models-and-tools.heading": {
       "h": "b75eb49e2ada",
       "t": "¿Puede una instalación de Open WebUI servir a varios modelos, herramientas y personas?"

@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "Wir konnten die 10 persönlichen Meinungen zu Amplitude, die für eine Bewertung des Nutzer-Feedbacks erforderlich sind, nicht verifizieren."
-    },
-    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "Wir haben noch nicht getestet, wie gut vergangene Ereignisse, Diagramme und Einstellungen zwischen diesen Werkzeugen verschoben werden."
@@ -635,14 +627,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "956fa1a94073",
-      "t": "Wir konnten die 10 persönlichen Meinungen, die für eine Bewertung des Nutzer-Feedbacks zu Umami erforderlich sind, nicht verifizieren."
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
     },
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",

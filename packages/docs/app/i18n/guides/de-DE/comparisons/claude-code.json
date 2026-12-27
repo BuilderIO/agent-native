@@ -744,14 +744,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.s": {
-      "h": "bb7ca856d981",
-      "t": "Wir haben nicht die erforderlichen 10 Erfahrungsberichte überprüft, um das Nutzer-Feedback zu Codex CLI zu bewerten."
-    },
-    "gr:alternatives/claude-code:Codex CLI:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "Zu wenige Berichte"
-    },
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "472092ce1934",
       "t": "OpenCode-Desktop-App mit einem erfundenen Fährprojekt. Wenn Sie @src in das Nachrichtenfeld eingeben, öffnet sich eine Auswahl, die den src-Ordner und zwei erfundene TypeScript-Dateien auflistet."

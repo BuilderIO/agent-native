@@ -348,14 +348,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
     },
-    "gr:reviews/open-webui:Gemini:Performance.s": {
-      "h": "c8f8fea7ec23",
-      "t": "Gemini 답변은 Google 서버의 AI 모델에서 생성되므로 시간을 재면 앱이 아니라 해당 서버의 속도를 측정하게 됩니다."
-    },
-    "gr:reviews/open-webui:Gemini:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:open-webui:story:models-and-tools.heading": {
       "h": "b75eb49e2ada",
       "t": "하나의 Open WebUI 설정으로 여러 모델, 도구, 사용자를 지원할 수 있나요?"

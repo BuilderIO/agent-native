@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:alternatives/lucidchart:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "لم نتحقق بعد من 10 آراء مباشرة مطلوبة لتقييم آراء المستخدمين حول drawDB."
-    },
-    "gr:alternatives/lucidchart:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "cmp:lucidchart:speed[Excalidraw]": {
       "h": "ab4a110e76b5",
       "t": "درجة سرعة Excalidraw تأتي من اختبار مخطط المقاعد الخاص بنا مع tldraw. عمل كلا المحررين دون اتصال في صفحات الاختبار الخاصة بنا مع 3,240 مقعداً لكل مخطط. لم يكن Lucidchart مشاركاً في ذلك الاختبار."

@@ -936,14 +936,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/tableplus:DbGate:User feedback.s": {
-      "h": "832c29386b4a",
-      "t": "我們尚未驗證 DbGate 使用者回饋評分所需的 10 則第一手意見。"
-    },
-    "gr:alternatives/tableplus:DbGate:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "報告數量太少"
-    },
     "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
       "h": "303db7330aa7",
       "t": "DBeaver 中的虛構渡輪資料表。查詢會保留 bikes_left 欄中數值為 3 或以上的資料列。另一個查詢會顯示所有渡輪。"

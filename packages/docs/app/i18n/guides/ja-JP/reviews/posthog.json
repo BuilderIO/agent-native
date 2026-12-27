@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/posthog:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "ユーザー評価を付けるのに必要な、Amplitude に関する実体験の意見を 10 件確認できませんでした。"
-    },
-    "gr:reviews/posthog:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "評価の数が不足"
-    },
     "rev:posthog:note:event-charts": {
       "h": "367b8654bfad",
       "t": "Amplitude と PostHog では、イベントの発生頻度を時系列でグラフにし、プロパティごとに内訳を表示できます。Amplitude の無料プランでは、グラフを最大10個保存できます。"

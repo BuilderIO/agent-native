@@ -620,14 +620,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/amplitude:Amplitude:User feedback.s": {
-      "h": "addbaad9f29b",
-      "t": "사용자 피드백 등급을 매기는 데 필요한 Amplitude에 대한 직접 경험담 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/amplitude:Amplitude:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
-    },
     "gr:alternatives/amplitude:Umami:Compatibility.s": {
       "h": "88915e9462cc",
       "t": "과거 이벤트, 차트, 설정이 이 도구들 사이에서 얼마나 잘 옮겨지는지는 테스트하지 않았습니다."
@@ -635,14 +627,6 @@
     "gr:alternatives/amplitude:Umami:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.s": {
-      "h": "956fa1a94073",
-      "t": "Umami의 사용자 피드백 등급을 매기는 데 필요한 직접 경험담 10건을 확인하지 못했습니다."
-    },
-    "gr:alternatives/amplitude:Umami:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고서 부족"
     },
     "alt:amplitude:cred[1].text": {
       "h": "049375c0aee4",

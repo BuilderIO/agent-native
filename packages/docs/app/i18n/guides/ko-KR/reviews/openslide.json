@@ -416,14 +416,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:reviews/openslide:Open Slide:User feedback.s": {
-      "h": "7c0d7290a270",
-      "t": "Open Slide 프레젠테이션 편집기에 대한 직접 경험담을 10개 미만으로 확인했기 때문에 사용자 피드백 등급을 산정하지 않았어요."
-    },
-    "gr:reviews/openslide:Open Slide:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "보고가 너무 적어요"
-    },
     "rev:openslide:note:pictures-and-charts": {
       "h": "01968992bd0f",
       "t": "PowerPoint for Mac에서 그림과 숫자가 바뀌면 업데이트되는 차트를 추가했습니다. Open Slide의 터미널 버전은 그림을 추가할 수 있지만, Agent-Native 버전에서는 그림 삽입 기능이 꺼져 있습니다. 차트를 추가하려면 코드를 사용해야 합니다."

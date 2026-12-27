@@ -968,14 +968,6 @@
       "h": "f83d298e6751",
       "t": "غير مقيّم"
     },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.s": {
-      "h": "9e384041d442",
-      "t": "وجدنا 9 تقارير مباشرة حول GenOffice Sheets. وتحتاج الدرجة إلى 10."
-    },
-    "gr:alternatives/excel:GenOffice Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
-    },
     "gr:alternatives/excel:Univer Sheets:Performance.s": {
       "h": "0b55850977f4",
       "t": "لا تستطيع النسخة المجانية من Univer Sheets فتح أو حفظ ملف Excel، لذا لا تستطيع فعل الأعمال نفسها كـ Excel."
@@ -983,14 +975,6 @@
     "gr:alternatives/excel:Univer Sheets:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يتم اختباره بعد"
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.s": {
-      "h": "ced0289ac6a9",
-      "t": "تحققنا من أقل من 10 آراء مباشرة عن محرر جداول Univer، لذا لم نقيّم آراء المستخدمين."
-    },
-    "gr:alternatives/excel:Univer Sheets:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "تقارير قليلة جدًا"
     },
     "cmp:excel:add[1].scope": {
       "h": "ac2dd7ee5b18",

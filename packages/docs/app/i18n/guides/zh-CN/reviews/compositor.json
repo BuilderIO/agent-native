@@ -672,14 +672,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/compositor:Compositor:User feedback.s": {
-      "h": "6d03d5571f93",
-      "t": "我们找到了三篇近期的一手报告，数量太少，无法评分。"
-    },
-    "gr:reviews/compositor:Compositor:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "报告数量太少"
-    },
     "hl:compositor[0].text": {
       "h": "624937724c76",
       "t": "在现代开源开发力量的绝佳示例中，我申请添加了 Filter Layers（类似调整图层，但用于模糊和锐化），它在一天内就被加入了应用。"

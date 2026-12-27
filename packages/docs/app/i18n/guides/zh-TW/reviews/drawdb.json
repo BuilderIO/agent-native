@@ -468,14 +468,6 @@
       "h": "df51fd741ffd",
       "t": "我們自行建立的小型虛構書籍資料表，在 Get 安裝的 drawDB 版本中開啟 note 欄位設定，Default 欄位為空"
     },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.s": {
-      "h": "e9d0108681fc",
-      "t": "我們尚未確認足夠的 10 則 dbdiagram.io 第一手意見，無法評定使用者回饋。"
-    },
-    "gr:reviews/drawdb:dbdiagram.io:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報不足"
-    },
     "gr:reviews/drawdb:drawDB:Compatibility.s": {
       "h": "b2a68d0fc18e",
       "t": "SQL 是由我們自己的應用程式設計產生的指令碼生成，因此無法給予等級。"
@@ -483,14 +475,6 @@
     "gr:reviews/drawdb:drawDB:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評分"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.s": {
-      "h": "e32377c60c4a",
-      "t": "我們尚未確認足夠的 10 則 drawDB 第一手意見，無法評定使用者回饋。"
-    },
-    "gr:reviews/drawdb:drawDB:User feedback.st": {
-      "h": "a1854e1350e4",
-      "t": "回報不足"
     },
     "rev:drawdb:note:type-to-draw": {
       "h": "60fba2f191f4",

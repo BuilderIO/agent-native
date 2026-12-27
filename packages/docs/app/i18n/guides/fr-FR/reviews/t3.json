@@ -173,8 +173,8 @@
       "t": "**T3 Code démarre dans la copie que vous avez déjà**, deux agents pourraient donc modifier les mêmes fichiers. Choisissez New worktree sous la zone de message avant d’envoyer la deuxième tâche, ou définissez cette option par défaut pour le projet."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
-      "h": "bae63eefa147",
-      "t": "La zone de message de T3 Code, avec Current checkout en dessous à gauche, et la branche ainsi que Full access à droite"
+      "h": "78e54a997079",
+      "t": "Le sélecteur de checkout de T3 Code ouvert sous la zone de message, affichant Current checkout et New worktree"
     },
     "rev:t3:story:copies.b[3].t[0]": {
       "h": "609e667eaa69",
