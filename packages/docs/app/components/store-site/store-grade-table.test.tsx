@@ -607,7 +607,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["vs-code", "VS Code (OSS)", 10, 10, false],
     ["cursor", "VS Code (OSS)", 10, 10, false],
     ["claude-code", "OpenCode", 10, 10, false],
-    // oracle-change: Codex CLI saved one extra blank line in nine Linux projects and one Mac project.
+    // oracle-change: Both CLIs now use the same ten projects, including agent-base.
     ["claude-code", "Codex CLI", 10, 10, false],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
@@ -639,6 +639,9 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(fileSample(blankLine)).toBe(
     "10 of 10 projects, exact blank-line saves only",
   );
+  for (const app of ["Codex CLI", "OpenCode"]) {
+    expect(fileGrade("claude-code", app)?.note).toContain("all 74 files");
+  }
   const saved = fileGrade("vs-code", "Zed");
   assert(saved);
   expect(fileSample(saved)).toBe("9 of 10 projects, save fidelity only");
