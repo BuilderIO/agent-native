@@ -103,7 +103,8 @@ it("grades originals and alternatives by the same rule, under either name", () =
   expect(required("Adobe Illustrator").score).toBe(75);
   // oracle-change: Only dated app releases count, and one rule applies to every maker.
   expect(required("SVG-Edit").score).toBe(0);
-  expect(required("drawDB").score).toBeCloseTo(8.3, 1);
+  // oracle-change: Eleven public deployments and November’s 1.9.0 release cover the whole year.
+  expect(required("drawDB").score).toBe(100);
   // oracle-change: Homebrew dates Helio 3.17 and 3.18, and nothing came out in between.
   expect(required("Helio").score).toBeCloseTo(16.7, 1);
   // oracle-change: Dated stable versions cover CapCut in all twelve months.
