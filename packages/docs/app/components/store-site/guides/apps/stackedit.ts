@@ -123,10 +123,10 @@ export const stackedit: AppGuide = {
           images: [
             {
               label: "StackEdit",
-              src: "/store-preview/apps/stackedit-clip.webp",
-              alt: "StackEdit with the Markdown table source on the left and the formatted Route notes table on the right, under the same Packing order heading",
-              width: 1280,
-              height: 800,
+              src: "/store-preview/guides/stackedit/split-stackedit.webp",
+              alt: "StackEdit with our fictional rooftop garden notes in Markdown on the left and the formatted page on the right, showing the same headings, bullet list and planting table",
+              width: 2560,
+              height: 1600,
             },
           ],
         },
@@ -136,7 +136,7 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      credit: ["StackEdit (Apache-2.0). Editor example with our fictional notes."],
+      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional rooftop garden notes; no account linked."],
     },
     {
       kind: "story",
@@ -149,11 +149,28 @@ export const stackedit: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "StackEdit",
+              src: "/store-preview/guides/stackedit/mermaid-stackedit.webp",
+              alt: "StackEdit showing our fictional seedling care notes, with a simple Mermaid graph rendered as a branching diagram in the preview beside its Markdown source",
+              width: 2560,
+              height: 1600,
+            },
+          ],
+        },
+        {
+          text: [
+            "In a simple example we typed in the hosted editor, a small Mermaid graph rendered as a branching diagram beside its source. That does not establish support for every diagram in an earlier imported file.",
+          ],
+        },
+        {
           text: [
             "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page, and if you keep pictures next to your writing, Typora suits you better.",
           ],
         },
       ],
+      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
     },
     {
       kind: "story",
@@ -166,11 +183,28 @@ export const stackedit: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "StackEdit",
+              src: "/store-preview/guides/stackedit/math-stackedit.webp",
+              alt: "StackEdit showing our fictional garden measurements, with inline and display LaTeX formulas rendered in the preview beside their Markdown source",
+              width: 2560,
+              height: 1600,
+            },
+          ],
+        },
+        {
+          text: [
+            "Our simple garden measurements rendered inline and display formulas beside the source.",
+          ],
+        },
+        {
           text: [
             "In one file, an error message appeared where a formula belonged. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
         },
       ],
+      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
     },
     {
       kind: "story",
@@ -183,11 +217,23 @@ export const stackedit: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "StackEdit",
+              src: "/store-preview/guides/stackedit/sync-stackedit.webp",
+              alt: "StackEdit's Synchronize panel beside our fictional rooftop garden notes, offering to add Dropbox, GitHub, GitLab or Google Drive accounts, with no account added",
+              width: 2560,
+              height: 1600,
+            },
+          ],
+        },
+        {
           text: [
             "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access, so open a short note from the destination before moving more work.",
           ],
         },
       ],
+      credit: ["StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked."],
     },
     {
       kind: "story",
@@ -389,4 +435,3 @@ export const stackedit: AppGuide = {
     },
   },
 };
-
