@@ -313,9 +313,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
       );
       const shown = review ? reviewReport(review).score : row;
       // oracle-change: A review can show a grade from the paired CapCut test that the overview leaves out.
-      const paired = ["concat", "filmcraft", "kdenlive", "shotcut"].includes(
-        row.id,
-      );
+      const paired = row.id === "concat";
       expect(shown.performance !== null && row.performance === null).toBe(
         paired,
       );
@@ -454,9 +452,13 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · C ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · B ·');
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
-  // oracle-change: No speed test is planned for these editors, so the note no longer promises one.
-  // oracle-change: Approved reasons replace the blanket sentence.
-  expect(code).not.toContain("Performance isn’t graded.");
+  // oracle-change: Cursor now has a save grade, leaving only speed out of its Overall.
+  expect(code).toContain(
+    "Performance isn’t graded. This score is a weighted average of its other grades.",
+  );
+  expect(code).toContain("We haven’t timed Cursor since it became Grok Build.");
+  expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
+  expect(code).toContain("10 of 10 projects, save fidelity only");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.
   expect(pages.get("claude-code")).toContain(
     'href="/apps/alternatives/conductor/"',

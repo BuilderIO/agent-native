@@ -62,7 +62,7 @@ it("keeps the CapCut pair out of the benchmark overview and its timing compariso
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: null,
+    performance: expect.closeTo(31.95, 1),
   });
   expect(
     rows.filter((row) => row.slug === "capcut" && row.performance !== null),
@@ -907,6 +907,13 @@ it("switches AppFlowy screenshots and full-size links together, with no words th
   const button = view.getByRole("button", { name: next.alt });
   const gallery = button.closest("figure");
   if (!gallery) throw Error("Missing screenshot gallery");
+  // oracle-change: The clip already opens the page, so the gallery starts with a still.
+  const movie = view.getByRole("button", { name: clip.alt });
+  expect(movie.getAttribute("aria-pressed")).toBe("false");
+  expect(
+    view.getByRole("button", { name: first.alt }).getAttribute("aria-pressed"),
+  ).toBe("true");
+  fireEvent.click(movie);
   expect(
     view.getByRole("button", { name: clip.alt }).getAttribute("aria-pressed"),
   ).toBe("true");

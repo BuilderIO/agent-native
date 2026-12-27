@@ -688,7 +688,7 @@ it("gives the same page data the same Overall in the ranking and on the page", (
       .filter((entry) => entry !== undefined)
       // oracle-change: These pages show a grade from the paired CapCut test that the ranking leaves out.
       .map((entry) =>
-        ["Concat", "FilmCraft", "Kdenlive", "Shotcut"].includes(row.app)
+        row.app === "Concat"
           ? { ...entry, performance: null }
           : // oracle-change: The ranking keeps MarkText's Linux grade, which the Typora guide leaves out.
             row.app === "MarkText" && entry.performance === null
@@ -1811,7 +1811,7 @@ it.each([
   ],
   [
     "tinypng",
-    "TinyPNG shrinks pictures on its own servers, so we only timed apps that work on your own computer.",
+    "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
   ],
   [
     "solidworks",
@@ -1942,6 +1942,8 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    "after-effects":
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. HyperFrames was tested on Linux, Adobe After Effects and EffectCraft on a Mac. EffectCraft ran in both, and its grade comes from the Mac.",
     // oracle-change: Only the separate 2,400-page test grades GenOffice Docs.
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
@@ -2011,6 +2013,8 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    hyperframes:
+      "HyperFrames and Adobe After Effects were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: StackEdit was timed against Zettlr separately from Typora.
     stackedit:
       "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
