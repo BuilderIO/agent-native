@@ -568,6 +568,22 @@
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",
       "t": "**Exportierte Untertitel können nur einen Teil des Audios abdecken.** Als wir einen 10,7-Sekunden-Clip mit Ribbon importierten, exportierte OpenWhispr 1.12.8 eine einzige SRT-Unterzeile, die nur die ersten drei Sekunden abdeckte."
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "Drei Aufnahmen, je drei Runden · Mac · 27. Dezember 2026"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "Zeit vom Beenden des Diktats bis zum Erscheinen des Textes"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "fc48a34a1427",
+      "t": "Handy zeigte den endgültigen Text in unter 0.4 Sekunden, nachdem wir die Aufnahme gestoppt hatten. Diese Noten messen nur die Geschwindigkeit. In allen drei Garten-Tests schrieb OpenWhispr „overlooking theoking the water“ statt „overlooking the water“. Wir konnten uns bei Wispr Flow nicht anmelden, sodass es hier keine Zeit und keine Note hat."
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "211ef8dfb718",
+      "t": "Wir spielten dieselben drei synthetischen englischen Aufnahmen über ein virtuelles Mikrofon auf einem Mac mit 48 kHz ab. Handy 0.10.3 und Hex 3.9.1 verwendeten Parakeet Unified English. OpenWhispr 1.12.8 verwendete Ribbon 1 mit ausgeschalteter Bereinigung. Wir starteten die Uhr, als wir die Stopp-Taste losließen, und stoppten sie beim ersten Bildschirmbild, das den endgültigen Text in einem leeren Textfeld zeigte. Auch das vorhergehende Bildschirmbild prüften wir. Jede App war einmal zuerst an der Reihe. Wir verwendeten pro Aufnahme den mittleren Wert aus den drei Zeiten. Die Aufnahmen dauerten 2.822, 64.364 und 66.365 Sekunden. Die Aufnahmezeit ist nicht enthalten."
     }
   }
 }

@@ -529,8 +529,8 @@
       "t": "PdfCraft 和 ONLYOFFICE 都能让审阅者在草稿中添加标注。用 PdfCraft 命令行工具添加的批注和高亮，可以在另一款 PDF 阅读器中看到。ONLYOFFICE 支持对一段文字发表评论并在线程中回复，且该段文字会保持高亮。"
     },
     "cmp:acrobat:row:organize-pages.note": {
-      "h": "3c35765ad536",
-      "t": "在 PdfCraft 中，保存前不会对文件进行任何更改。ONLYOFFICE 支持插入、旋转和删除页面，也可以拖动缩略图来调整页面顺序。"
+      "h": "aba614401bf7",
+      "t": "在 PdfCraft 中，在您保存之前，您的文件中不会有任何变化。在使用 PdfCraft web 0.23.2 进行的两次单独 Chrome 测试中，保存一份 600 页 PDF 的第 100 至 300 页时，我们分别观察了 90 秒和 300 秒，仍未生成文件，也没有错误消息。一项较早的测试将 600 页中的 56 页保存为了一份新的 PDF。ONLYOFFICE 可以插入、旋转和删除页面，还可以拖动缩略图更改页面顺序。"
     },
     "cmp:acrobat:row:combine-pdfs.note": {
       "h": "b2b1d4ee351a",

@@ -529,8 +529,8 @@
       "t": "PdfCraft y ONLYOFFICE permiten que los revisores hagan anotaciones en un borrador. Una nota y un resaltado añadidos con la herramienta de línea de comandos de PdfCraft aparecieron en otro lector de PDF. ONLYOFFICE permite comentar un fragmento de texto y responder en hilos; el fragmento permanece resaltado."
     },
     "cmp:acrobat:row:organize-pages.note": {
-      "h": "3c35765ad536",
-      "t": "En PdfCraft, el archivo no cambia hasta que lo guarda. ONLYOFFICE permite insertar, girar y eliminar páginas, y cambiar su orden arrastrando las miniaturas."
+      "h": "aba614401bf7",
+      "t": "En PdfCraft, nada cambia en tu archivo hasta que guardas. En dos pruebas separadas en Chrome con PdfCraft web 0.23.2, guardar las páginas 100-300 de un PDF de 600 páginas no produjo ningún archivo ni mensaje de error en 90 y 300 segundos, respectivamente (una prueba fue observada durante 90 segundos y la otra durante 300 segundos). Una prueba anterior guardó 56 de 600 páginas como un PDF nuevo. ONLYOFFICE permite insertar, girar y eliminar páginas, y cambiar su orden arrastrando las miniaturas."
     },
     "cmp:acrobat:row:combine-pdfs.note": {
       "h": "b2b1d4ee351a",
