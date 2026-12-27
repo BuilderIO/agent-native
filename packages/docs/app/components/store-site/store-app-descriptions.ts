@@ -253,9 +253,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The VPN costs extra. Brave Origin is free on Linux and costs extra on Mac and Windows.",
   ],
   "code-server": [
-    "Run VS Code (OSS) in a browser on a machine you host through code-server. You can adapt the editor itself and **share one setup across devices**.",
-    "Host it on a machine that stays on, then open your project from another laptop or an iPad with a keyboard and keep editing the same folders and Git repositories.",
-    "If you host it yourself, you look after the server: keep the password on and use SSH or an encrypted web address from outside your home. Its extensions come from Open VSX instead of Microsoft’s Marketplace, and some popular ones are missing there, including Pylance and Live Share, so check yours first.",
+    "Agent-Native runs code-server on your computer. You can **open an existing project without setting up a server** or moving your Git repository.",
+    "Check your extensions before you switch. This editor uses Open VSX instead of Microsoft’s Marketplace, and we couldn’t find Pylance or Live Share there.",
+    "To use the same setup from another laptop or an iPad, you can host code-server yourself on a computer that stays on. Keep password protection enabled and use SSH or HTTPS for remote access.",
   ],
   ghostty: [
     "Open straight into your shell on Mac or Linux with tabs, split panes and native system shortcuts. No account is required.",
