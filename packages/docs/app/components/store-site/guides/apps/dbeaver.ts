@@ -26,7 +26,7 @@ export const dbeaver: AppGuide = {
     bad: [
       "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use.",
       "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate.",
-      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. We couldn’t find an equivalent in DBeaver, so check your saved SQL for the old name.",
+      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. DBeaver 26.3.1 didn’t list ours in a SQLite test, so check your saved SQL for the old name.",
     ],
   },
   window: {
@@ -93,8 +93,8 @@ export const dbeaver: AppGuide = {
         {
           app: "Saved SQL after a column rename",
           cells: [
-            { status: "unknown", text: "No affected-queries list found" },
-            "**Search your saved SQL for the old name** yourself.",
+            { status: "missing", text: "Didn’t list the affected queries" },
+            "**Search your saved SQL for the old name** yourself. We renamed a column in DBeaver Community 26.3.1 with SQLite and two saved scripts connected. The preview showed only the ALTER TABLE statement, neither script marked the old name, and the error appeared only when we ran each query.",
           ],
         },
       ],

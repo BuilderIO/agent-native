@@ -109,8 +109,8 @@
       "t": "Última atualização em dezembro de 2026. Comparamos o Brave 1.101.67 e o Google Chrome 159.0.8154.113 para Mac usando a documentação e as notas de lançamento dos navegadores."
     },
     "rev:brave:method[1][0]": {
-      "h": "7223d8d261d1",
-      "t": "Testamos a importação de favoritos com dados fictícios do Chrome. As respostas sobre sincronizar dispositivos e bloquear anúncios vêm do Brave. Não verificamos a reprodução com uma conta Netflix."
+      "h": "20276a40de93",
+      "t": "Testamos a importação de favoritos com dados fictícios do Chrome. As respostas sobre sincronizar dispositivos e bloquear anúncios vêm do Brave. Reproduzimos um vídeo de teste protegido no Brave 1.101.68 em um Mac, mas não testamos a Netflix."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -365,8 +365,8 @@
       "t": "A Netflix funciona?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**O Brave pede que você instale o Widevine para assistir a vídeos protegidos.** Não testamos a reprodução com uma conta da Netflix."
+      "h": "b283f0e04a0c",
+      "t": "**Ative o Widevine para vídeo protegido.** Depois disso, um vídeo de teste protegido foi reproduzido no Brave 1.101.68 em um Mac. Não testamos a Netflix."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -477,8 +477,8 @@
       "t": "O Chrome tem o Gemini. O Brave tem o Leo."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "7e1040821a9f",
-      "t": "Solicita a instalação do Widevine para vídeos protegidos, como os da Netflix (documentado; não testado com uma conta da Netflix)."
+      "h": "ea14a55d0a8d",
+      "t": "Um vídeo de teste protegido foi reproduzido no Brave 1.101.68 em um Mac depois que ativamos o Widevine. Não testamos a Netflix."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",

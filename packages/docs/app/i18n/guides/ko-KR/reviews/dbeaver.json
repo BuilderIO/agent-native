@@ -77,8 +77,8 @@
       "t": "**익숙한 도구 중 일부는 추가 비용이 듭니다.** DBeaver Lite에는 쿼리 결과 차트와 MongoDB 지원이 포함되며, 연간 가격은 $113입니다. 두 테이블 전체의 행을 비교하려면 연간 $255인 Enterprise 또는 Ultimate가 필요합니다."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**열 이름을 바꿀 때는 더 주의해야 합니다.** JetBrains 설명에 따르면 DataGrip은 이름 변경의 영향을 받는 쿼리를 보여 줍니다. DBeaver에서는 이에 해당하는 기능을 찾지 못했으므로 저장된 SQL에서 이전 이름을 직접 확인하세요."
+      "h": "e1cfe3cb6af4",
+      "t": "**열 이름을 바꿀 때는 더 주의해야 합니다.** JetBrains는 DataGrip이 영향받는 쿼리를 나열하는 방법을 보여 줍니다. SQLite 테스트에서 DBeaver 26.3.1은 우리 쿼리를 나열하지 않았으니 저장한 SQL에서 이전 이름을 확인하세요."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -877,12 +877,12 @@
       "t": "DBeaver 유료 에디션에서만 제공되는 기능은 DBeaver Community에서 0.5점으로 계산했습니다."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "영향받는 쿼리 목록 없음"
+      "h": "237ae23382a2",
+      "t": "영향받는 쿼리를 보여 주지 않음"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**저장된 SQL에서 이전 이름을 직접 검색**해야 합니다."
+      "h": "d24c4aa963f8",
+      "t": "**저장한 SQL에서 이전 이름을 직접 검색하세요.** SQLite에 저장한 스크립트 두 개를 연결한 DBeaver Community 26.3.1에서 열 이름을 바꿨습니다. 미리보기에는 ALTER TABLE 문만 나왔고, 두 스크립트 모두 이전 이름을 표시하지 않았으며, 오류는 각 쿼리를 실행할 때에야 나타났습니다."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

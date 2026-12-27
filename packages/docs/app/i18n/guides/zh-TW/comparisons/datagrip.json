@@ -189,8 +189,8 @@
       "t": "**免費比對只到結構為止。**Community 可以列出結構描述之間的差異。比較兩張完整表格的列內容需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**重新命名會留下已存的 SQL。**DataGrip 在重新命名欄位前會列出使用它的查詢。我們在 DBeaver 中沒有找到對應的清單。"
+      "h": "dc95d02470b8",
+      "t": "**重新命名不會更新已儲存的 SQL。** DataGrip 會在重新命名前列出使用該欄位的查詢。在我們的 SQLite 測試中，DBeaver 26.3.1 沒有顯示這樣的清單。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",

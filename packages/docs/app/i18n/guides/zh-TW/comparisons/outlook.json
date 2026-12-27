@@ -5,8 +5,8 @@
       "t": "**正在考慮離開 Outlook：Thunderbird 或 MailCraft 能處理您的工作郵件和舊 Outlook 封存嗎？** Thunderbird 是免費的郵件與行事曆應用程式，可同時使用多個帳戶。MailCraft 則帶回傳統 Outlook 的資料夾、閱讀窗格和功能區。"
     },
     "alt:outlook:overview": {
-      "h": "2dbf0662e33c",
-      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面，其開發者表示，桌面應用程式可匯入舊的 .pst 封存檔。"
+      "h": "2087a004f490",
+      "t": "Thunderbird 和 MailCraft 都能在同一個應用程式中管理郵件與行事曆，且不必按月付費，但兩者的出發點截然不同。Thunderbird 可將 Gmail、Outlook.com 和 Microsoft 365 工作帳戶的郵件放在同一個清單中，也能顯示 Google 行事曆。\n\nMailCraft 重現了傳統 Outlook 的版面，並可透過命令列匯入舊的 .pst 封存檔。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "MailCraft 的匯入視窗，選項是舊 Outlook 檔案內容要去哪裡"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "6df3371c41eb",
-      "t": "若要匯入自己的 .pst 檔案，請使用桌面應用程式。"
+      "h": "36741f4190dd",
+      "t": "要匯入您自己的 .pst 檔案，請使用桌面應用程式的命令列工具。"
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,8 +185,8 @@
       "t": "**MailCraft 適合懷念傳統 Outlook 的人**，真正要考驗的是您的工作場所是否允許它登入。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "bd0ccdf84c57",
-      "t": "**桌面應用程式可以開啟舊的 Outlook 封存檔。**MailCraft 表示，它可以從 .pst 檔案匯入郵件、聯絡人、行事曆項目和任務。"
+      "h": "14e719f90b41",
+      "t": "**它能匯入舊的 Outlook 封存檔。** 它的命令列工具從一個測試 .pst 檔案匯入了郵件。Mac 版的匯入視窗什麼也沒匯入。"
     },
     "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
@@ -245,8 +245,8 @@
       "t": "MailCraft 是舊 Outlook 封存檔的好歸宿嗎？"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "3059b7123f8d",
-      "t": "**或許可以，但請把它當成單向移轉。** MailCraft 的開發者表示，桌面應用程式可匯入 .pst 檔案（我們尚未試用），並將內容另存為一份副本：之後 Outlook 的變更不會同步過來，而且 MailCraft 無法再匯出為 .pst，因此請保留原始檔案。"
+      "h": "0af5c6114783",
+      "t": "**可以，但請當作單向搬移。** 它的命令列工具會把 .pst 郵件作為獨立副本匯入（我們測試 0.19.0 時，Mac 版匯入視窗什麼也沒匯入）：之後在 Outlook 的變更不會同步，MailCraft 也無法再存回 .pst，所以請保留原始檔案。"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -289,8 +289,8 @@
       "t": "**舊的 .pst 封存檔需要 Windows 上的 Outlook 本身才能移轉。**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "0522e5c60099",
-      "t": "我們尚未嘗試 MailCraft 桌面版的 .pst 匯入功能。瀏覽器版會開啟範例收件匣；若要匯入你自己的 .pst，則需要使用桌面應用程式。"
+      "h": "538a287fec54",
+      "t": "在 Mac 上，MailCraft 0.19.0 的命令列工具匯入了一個測試 .pst；匯入視窗什麼也沒匯入。瀏覽器版開啟的是範例收件匣。"
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -373,8 +373,8 @@
       "t": "計時方式和每次測試結果"
     },
     "cmp:outlook:takeaway": {
-      "h": "5d5b1b66ebed",
-      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，或需要開啟舊的 .pst 檔案，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
+      "h": "eeff121fd906",
+      "t": "如果您想找一款能管理多個帳戶的免費郵件與行事曆應用程式，**請先試試 Thunderbird**。\n\n如果您懷念傳統 Outlook，**請試試 MailCraft 桌面應用程式**，並在試用期間保留 Outlook。舊的 .pst 檔案要用它的命令列工具處理。\n\n如果雇主不批准使用其他郵件應用程式，請繼續使用 Outlook。"
     },
     "cmp:outlook:method": {
       "h": "b18ffec51245",
@@ -425,8 +425,8 @@
       "t": "Outlook for Mac 可透過憑證支援 S/MIME。MailCraft 桌面應用程式可簽署和加密郵件，但目前還不能開啟或儲存加密郵件中的附件。Thunderbird 可簽署和加密郵件，但您必須先設定自己的金鑰或憑證。"
     },
     "cmp:outlook:row:pst.note": {
-      "h": "dfa910bc614e",
-      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔案的指令。MailCraft 的桌面應用程式可以匯入該檔案，但無法儲存 .pst 檔案。這裡的瀏覽器版無法匯入。Thunderbird 是透過同一台 Windows 電腦上的 Outlook 本身進行匯入。僅有 .pst 檔案是不夠的。"
+      "h": "177d6e9597c2",
+      "t": "Outlook for Mac 提供匯入 Windows .pst 封存檔案的指令。我們測試時，MailCraft 0.19.0 的 Mac 版匯入視窗什麼也沒匯入。它的命令列工具匯入了郵件。MailCraft 無法儲存 .pst。這裡的瀏覽器版無法匯入。Thunderbird 是透過同一台 Windows 電腦上的 Outlook 本身進行匯入。僅有 .pst 檔案是不夠的。"
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -537,8 +537,8 @@
       "t": "我可以把舊的 Outlook 郵件帶到 MailCraft 嗎？"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "aa0126ba4c28",
-      "t": "**可以，請使用桌面應用程式。** MailCraft 的開發者表示，應用程式可匯入 .pst 檔案。我們尚未試用。"
+      "h": "b94c2ec060cb",
+      "t": "**測試中只能透過命令列。** MailCraft 0.19.0 的 Mac 版匯入視窗什麼也沒匯入。它的命令列工具匯入了郵件。"
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

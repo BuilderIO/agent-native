@@ -133,12 +133,12 @@
       "t": "Was Sie erwartet"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ffeb54aa6d7e",
-      "t": "Importiert MIDI, laut Code"
+      "h": "ae96c7b35c10",
+      "t": "Alle 8 Noten kamen an"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio öffnet MIDI-Dateien. Exportieren Sie den Clip aus Live daher als MIDI."
+      "h": "1c83fe5b1282",
+      "t": "Exportiere den Clip aus Live als MIDI. Wir haben das in Live 12 mit einer kurzen Melodie aus 8 Noten gemacht, und Helio 3.18 zeigte alle 8 Noten mit denselben Tonhöhen in derselben Reihenfolge. Geprüft haben wir nur die Noten."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

@@ -189,8 +189,8 @@
       "t": "**As comparações gratuitas param na estrutura.** A edição Community pode listar diferenças entre esquemas. Comparar as linhas de duas tabelas inteiras exige Enterprise ou Ultimate."
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**Uma renomeação deixa o SQL salvo para trás.** O DataGrip lista as consultas que usam uma coluna antes de você renomeá-la. Não encontramos lista equivalente no DBeaver."
+      "h": "dc95d02470b8",
+      "t": "**Renomear não atualiza o SQL salvo.** O DataGrip lista as consultas que usam uma coluna antes de renomeá-la. O DBeaver 26.3.1 não mostrou nenhuma lista assim no nosso teste com SQLite."
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",

@@ -233,7 +233,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       intro:
         "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Zen needs Firefox add-ons instead of Chrome extensions, and has no phone app.** Streaming had trouble in the release we reviewed. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+      bad: "**Zen needs Firefox add-ons instead of Chrome extensions, and has no phone app.** A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix.",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -253,7 +253,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**Protected video and music wouldn’t play in the release we reviewed.** Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+          "**We haven’t tried Netflix itself in Zen.** A protected test video played in 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Interactive sites looked wrong in Zen for one person, and Zen sometimes uses up memory for another.**",
         ],

@@ -133,12 +133,12 @@
       "t": "予想される動作"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "ffeb54aa6d7e",
-      "t": "コード上は MIDI を読み込めます"
+      "h": "ae96c7b35c10",
+      "t": "8 音すべてが読み込まれた"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio は MIDI ファイルを開けるため、Live からクリップを MIDI で書き出してください。"
+      "h": "1c83fe5b1282",
+      "t": "クリップを Live から MIDI として書き出します。Live 12 で 8 音の短いメロディーを書き出したところ、Helio 3.18 は 8 音すべてを同じ音高と順序で表示しました。確認したのは音符のみです。"
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",

@@ -77,8 +77,8 @@
       "t": "**Certains outils courants sont payants.** DBeaver propose les graphiques des résultats de requête et la prise en charge de MongoDB dans Lite, à $113 par an. Pour comparer les lignes de deux tables entières, il faut Enterprise, à $255 par an, ou Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Renommer une colonne demande plus de précautions.** JetBrains montre comment DataGrip répertorie les requêtes concernées par un renommage. Nous n’avons pas trouvé d’équivalent dans DBeaver. Vérifiez donc vos requêtes SQL enregistrées pour repérer l’ancien nom."
+      "h": "e1cfe3cb6af4",
+      "t": "**Renommer une colonne demande plus d’attention.** JetBrains montre comment DataGrip liste les requêtes concernées. DBeaver 26.3.1 n’a pas listé les nôtres lors d’un test avec SQLite : cherchez donc l’ancien nom dans votre SQL enregistré."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -877,12 +877,12 @@
       "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Aucune liste de requêtes concernées trouvée"
+      "h": "237ae23382a2",
+      "t": "N’a pas listé les requêtes concernées"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Recherchez vous-même l'ancien nom dans vos requêtes SQL enregistrées**."
+      "h": "d24c4aa963f8",
+      "t": "**Cherchez vous-même l’ancien nom dans votre SQL enregistré.** Nous avons renommé une colonne dans DBeaver Community 26.3.1 avec SQLite et deux scripts enregistrés et connectés. L’aperçu n’affichait que l’instruction ALTER TABLE, aucun script ne signalait l’ancien nom et l’erreur n’est apparue qu’à l’exécution de chaque requête."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

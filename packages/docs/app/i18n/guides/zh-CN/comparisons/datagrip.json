@@ -189,8 +189,8 @@
       "t": "**免费比较只到结构为止。** Community 可以列出 schema 差异。比较两张整表的数据需要 Enterprise 或 Ultimate。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**重命名会留下一堆已保存的 SQL。** DataGrip 在你重命名前会列出使用某列的查询。我们在 DBeaver 里没有找到等价的列表。"
+      "h": "dc95d02470b8",
+      "t": "**重命名不会更新已保存的 SQL。** DataGrip 会在重命名前列出使用该列的查询。在我们的 SQLite 测试中，DBeaver 26.3.1 没有显示这样的列表。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",

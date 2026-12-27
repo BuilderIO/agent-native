@@ -189,8 +189,8 @@
       "t": "**無料の比較は構造で止まります。** Community はスキーマ間の差分を一覧できます。テーブル全体の2つの行を比較するには Enterprise または Ultimate が必要です。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**リネームで保存済み SQL が残されます。** DataGrip はリネーム前に列を使うクエリを挙げます。DBeaver に同等のリストは見つかりませんでした。"
+      "h": "dc95d02470b8",
+      "t": "**列名を変更しても保存した SQL は更新されません。** DataGrip は列名の変更前に、その列を使うクエリを一覧表示します。SQLite での確認では DBeaver 26.3.1 にそのような一覧は表示されませんでした。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",

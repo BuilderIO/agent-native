@@ -60,13 +60,8 @@ export const helio: AppGuide = {
         {
           app: "Live melody exported as MIDI, into Helio",
           cells: [
-            {
-              status: "verified",
-              text: "Imports MIDI, per its code",
-              source:
-                "https://github.com/helio-fm/helio-sequencer/blob/develop/Source/Core/Workspace/Workspace.cpp",
-            },
-            "Helio opens MIDI files, so export the clip from Live as MIDI.",
+            { status: "verified", text: "All 8 notes came through" },
+            "Export the clip from Live as MIDI. We did that in Live 12 with a short 8-note melody, and Helio 3.18 showed all 8 notes with the same pitches and order. We checked notes only.",
           ],
         },
         {

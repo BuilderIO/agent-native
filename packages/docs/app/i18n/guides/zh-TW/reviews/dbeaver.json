@@ -77,8 +77,8 @@
       "t": "**有些常用工具需要付費。**DBeaver 將查詢結果圖表和 MongoDB 支援列在 Lite 版中，年費為 $113。若要比較兩個完整資料表的資料列，則需要年費 $255 的 Enterprise 或 Ultimate。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**重新命名欄位需要多加留意。**JetBrains 展示了 DataGrip 如何列出重新命名可能影響的查詢。我們在 DBeaver 找不到相同功能，因此請檢查已儲存的 SQL，確認其中是否仍使用舊名稱。"
+      "h": "e1cfe3cb6af4",
+      "t": "**重新命名欄位需要更小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 26.3.1 沒有列出我們的查詢，請在儲存的 SQL 中尋找舊名稱。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -877,12 +877,12 @@
       "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "未提供受影響查詢的清單"
+      "h": "237ae23382a2",
+      "t": "未列出受影響的查詢"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "請自行**在已儲存的 SQL 中搜尋舊名稱**。"
+      "h": "d24c4aa963f8",
+      "t": "**請自行在儲存的 SQL 中搜尋舊名稱。** 我們在 DBeaver Community 26.3.1 中使用 SQLite 並連接兩個已儲存的指令碼，重新命名了一個欄位。預覽只顯示 ALTER TABLE 陳述式，兩個指令碼都沒有標出舊名稱，直到執行各個查詢時才出現錯誤。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
