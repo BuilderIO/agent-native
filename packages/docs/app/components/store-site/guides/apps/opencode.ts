@@ -91,10 +91,10 @@ export const opencode: AppGuide = {
           images: [
             {
               label: "OpenCode",
-              src: "/store-preview/guides/claude-code/opencode-model-picker-crop.webp",
+              src: "/store-preview/guides/claude-code/opencode-model-picker-crop2.webp",
               alt: "OpenCode’s model picker open, listing local Ollama models beside hosted OpenCode Free models",
-              width: 570,
-              height: 460,
+              width: 488,
+              height: 370,
             },
           ],
         },
@@ -134,11 +134,6 @@ export const opencode: AppGuide = {
         {
           text: "One developer’s experience with a local model",
           href: "https://news.ycombinator.com/item?id=50786377",
-        },
-        ", ",
-        {
-          text: "OpenCode’s own picture",
-          href: "https://opencode.ai/",
         },
         ".",
       ],
