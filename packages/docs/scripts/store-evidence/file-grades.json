@@ -567,12 +567,12 @@
       "LibreOffice Writer": 2,
       "ONLYOFFICE Document Editor": 4
     },
-    "note": "Graded on 12 Word documents published on GOV.UK. We checked the layout in each editor and reopened the edited copies in Word 16.118 on a Mac.",
+    "note": "A document counts only if it looks right in both apps and keeps the edit in Word.",
     "notes": {
-      "WordCraft": "Five documents looked right in WordCraft 0.21.0’s web edition on a Mac. Four of those also came back right in Word. Nine copies looked right back in Word overall.",
-      "GenOffice Docs": "Seven documents looked right in GenOffice Docs 0.15.259 on a Mac. Six also came back right in Word. Its command-line tool missed the edit in a text box in the seventh.",
-      "LibreOffice Writer": "Three edited copies came back right in Word. Two of those also looked right when we opened the originals in Writer 26.8.4 on a Mac. In the third, two checklist items moved from page 10 to page 9. A script made the edits without opening Writer’s window.",
-      "ONLYOFFICE Document Editor": "Four originals kept their layout in ONLYOFFICE 10.0.0 on a Mac. All four also kept the edit and looked right back in Word. In total, 9 of 12 edited copies passed the return check."
+      "WordCraft": "Nine copies looked right back in Word, but only five originals looked right in WordCraft. Four looked right in both.",
+      "GenOffice Docs": "Check edits in text boxes after an automated save. Of the seven documents that looked right in GenOffice Docs, six came back right in Word and one lost a text box edit.",
+      "LibreOffice Writer": "Of the three copies that came back right in Word, only two also looked right in Writer. In the third, two checklist items moved up a page.",
+      "ONLYOFFICE Document Editor": "Nine copies looked right back in Word. Only four originals kept their layout in ONLYOFFICE, and all four kept the edit in Word."
     }
   },
   "google-docs": {
