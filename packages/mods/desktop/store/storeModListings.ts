@@ -102,6 +102,7 @@ export const openWhisprToolListings = [
 
 export const nativeToolListings = [
   ...hexToolListings,
+  ...handyToolListings,
   ...meetilyToolListings,
   ...openWhisprToolListings,
   {
