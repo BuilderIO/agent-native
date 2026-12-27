@@ -338,11 +338,6 @@ export const gradeReasons: Partial<
           "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
     },
     Syncthing: {
       Compatibility: {
@@ -363,13 +358,7 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "Google Drive": {
-      Performance: {
-        sentence:
-          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
-        status: "Can't test yet",
-      },
-    },
+    "Google Drive": {},
   },
   "alternatives/excel": {
     "GenOffice Sheets": {
@@ -1273,11 +1262,6 @@ export const gradeReasons: Partial<
         sentence:
           "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
-        status: "Not graded",
       },
     },
     MAZANOKE: {
@@ -2243,11 +2227,6 @@ export const gradeReasons: Partial<
           "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "We timed TinyPNG compressing JPEGs at three sizes. That’s one job, and a speed grade needs three different jobs.",
-        status: "Not graded",
-      },
     },
   },
   "reviews/stackedit": {
@@ -2293,11 +2272,6 @@ export const gradeReasons: Partial<
           "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "Dropbox sends files through its servers while Syncthing can send them directly between devices, so the network route affects the result.",
-        status: "Can't test yet",
-      },
     },
     Syncthing: {
       Compatibility: {
@@ -2306,13 +2280,7 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    "Google Drive": {
-      Performance: {
-        sentence:
-          "Google Drive syncs through Google’s servers, so a sync time would mostly measure those servers and your connection.",
-        status: "Can't test yet",
-      },
-    },
+    "Google Drive": {},
   },
   "reviews/t3": {
     Conductor: {

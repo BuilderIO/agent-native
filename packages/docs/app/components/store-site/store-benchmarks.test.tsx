@@ -63,7 +63,7 @@ it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Pre
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: expect.closeTo(23.93,1),
+    performance: expect.closeTo(23.93, 1),
   });
   expect(rows.find(({ id }) => id === "concat")).toMatchObject({
     slug: "capcut",
@@ -311,7 +311,7 @@ it("opens the reason for MAZANOKE’s speed grade from its letter", () => {
     })
     .closest("tr");
   const reason =
-    "The PNG job decides this grade. Without it, MAZANOKE would get an A.";
+    "MAZANOKE finished all three jobs fastest and produced the largest compressed JPEGs.";
   expect(row?.textContent).toContain(reason);
   expect(row?.nextElementSibling?.textContent).toContain(reason);
 });

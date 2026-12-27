@@ -11,9 +11,11 @@ const limits =
 const note =
   "Across five rounds, the 400 files took 12.0 to 13.9 seconds in Syncthing and 32.4 to 55.8 in Nextcloud. The 1 GiB file took 15.6 to 18.4 seconds in Syncthing and 30.1 to 54.1 in Nextcloud. After the edit, Syncthing took 15.94 to 15.96 seconds and Nextcloud took 28.6 to 52.6.";
 const context =
-  "We timed both ends on one Linux machine. The waits include the time each app took to notice changes. We didn’t measure network speed or test Dropbox or Google Drive.";
+  "We timed both ends on one Linux machine. The waits include the time each app took to notice changes. Dropbox and Google Drive were not part of this Linux test.";
 
 export const dropboxTrial: Trial = {
+  graded: true,
+  apart: true,
   fullGroup: true,
   platform: "linux",
   gradeNotes: { Syncthing: context, Nextcloud: context },
@@ -82,18 +84,4 @@ export const dropboxTrial: Trial = {
       ],
     },
   ],
-};
-
-export const dropboxPerformance = {
-  summary,
-  method,
-  limits,
-  scope,
-  note,
-  shortLabels: {
-    "Add 400 small files in 20 folders": "400 files",
-    "Add one 1 GiB file": "1 GiB file",
-    "Change 8 MiB inside the synced 1 GiB file": "8 MiB edit",
-  },
-  evidence: "How we timed it, and every run",
 };
