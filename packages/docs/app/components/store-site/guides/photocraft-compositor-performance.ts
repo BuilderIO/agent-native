@@ -19,7 +19,7 @@ export const photocraftCompositorTrial: Trial = {
     Compositor:
       "We timed Compositor against the web version of PhotoCraft on a Mac. Photoshop wasn’t in this test.",
     PhotoCraft:
-      "We timed the web version of PhotoCraft against Compositor on a Mac. Photoshop wasn’t in this test.",
+      "We timed Compositor against the web version of PhotoCraft on a Mac. Photoshop wasn’t in this test.",
   },
   images: [],
   runs: [

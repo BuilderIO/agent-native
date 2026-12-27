@@ -200,7 +200,7 @@ export function StoreApps() {
                 <h2 aria-live="polite" className={storeTitle}>
                   {t("store.results") +
                     " · " +
-                    (results.length || matchingMods.length)}
+                    (results.length + matchingMods.length)}
                 </h2>
                 {results.length || matchingMods.length ? (
                   <>

@@ -366,8 +366,7 @@ export function buildStorePages(storeFlag: string | undefined) {
       " · " +
       modSummary(mod.id) +
       (withdrawnMods.has(mod.id)
-        ? " · " +
-          enUS.store.modDetail.unavailable.replace("{{name}}", name)
+        ? " · " + enUS.store.modDetail.unavailable.replace("{{name}}", name)
         : "")
     );
   }

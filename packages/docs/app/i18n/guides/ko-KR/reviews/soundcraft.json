@@ -49,8 +49,8 @@
       "t": "SoundCraft는 깨끗한 음성과 음악으로 프로그램을 마무리할 때 쓰는 무료 오픈 소스 믹싱 스튜디오입니다. 잡음이 많은 녹음을 복구하거나 팀원들과 세션을 공유하는 작업에서는 Audition이 더 낫습니다."
     },
     "rev:soundcraft:v.intro": {
-      "h": "1b09b9cd6395",
-      "t": "SoundCraft는 팟캐스트, 내레이션 쇼, 음악을 위한 무료 믹싱 스튜디오입니다. **녹음 파일의 음질이 이미 깨끗하고** 구독료 없이 제대로 된 믹서를 쓰고 싶다면 선택하세요. 잡음이 있는 녹음은 복원할 수 없습니다."
+      "h": "ebb2484eca82",
+      "t": "SoundCraft는 음성과 음악을 믹싱할 수 있는 무료 스튜디오로, 트랙마다 페이더가 있습니다. Audition은 녹음 상태가 좋지 않을 때도 보정할 수 있으므로, 구독을 취소할지는 **믹싱을 시작하기 전에 녹음이 얼마나 깔끔한지**에 따라 달라집니다."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -205,16 +205,16 @@
       "t": "MP3로 저장할 수 없음"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "SoundCraft는 MP3를 열고 WAV, AIFF 또는 FLAC으로 저장합니다. 최종 MP3 파일을 만들려면 다른 앱을 사용하세요."
+      "h": "2c087b4857d2",
+      "t": "SoundCraft에서는 MP3를 열고 WAV, AIFF 또는 FLAC으로 저장할 수 있습니다. **최종 MP3는 다른 앱에서 만드세요.**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "Mac에서 마지막 약 22분이 잘림"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "같은 115분 녹음은 44.1 kHz 세션에서 전체 길이가 유지됐으므로 세션 샘플 레이트를 녹음에 맞추세요."
+      "h": "7ec7953b080f",
+      "t": "같은 115분 녹음이 44.1 kHz 세션에서도 전체 길이 그대로 유지되었으므로, **세션을 녹음에 맞추세요**."
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",

@@ -13,7 +13,7 @@ export const benchmarkIndex = {
   path: "/oss-benchmarks/",
   title: "Open source app benchmarks", // i18n-ignore: English research pages only.
   /* i18n-ignore: English research pages only. */ description:
-    "See how open source apps rank on features, compatibility, speed, development and user feedback, and how much of each app we’ve tested.",
+    "Compare open source apps by features, file compatibility, speed, development and user feedback. See which grades are still missing.",
 };
 export const benchmarkMethodology = {
   path: "/oss-benchmarks/methodology/",
