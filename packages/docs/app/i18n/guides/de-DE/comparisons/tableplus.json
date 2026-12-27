@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "2c9b525d1943",
-      "t": "Zwei Tabellen und die Abfrage, die sie verbindet, belegen drei Tabs. Wer TablePlus gewohnt ist, muss **alle drei kostenlos geöffnet halten**, ohne den Bildschirm zu überladen."
+      "h": "bd42328a2737",
+      "t": "Zwei Tabellen und die Abfrage, die sie verknüpft, belegen drei Tabs. **Kann eine kostenlose TablePlus-Alternative alle drei geöffnet lassen**, ohne den Bildschirm zu überladen?"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -37,12 +37,12 @@
       "t": "**TablePlus ist die übersichtlichste Wahl für schnelle Änderungen und Live-Diagramme**, doch in der kostenlosen Version sind höchstens zwei Tabs, zwei Fenster und zwei erweiterte Filter möglich."
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "06305fb34570",
-      "t": "**Kleine Korrekturen brauchen kein SQL.** Ändern Sie eine Zelle in der Tabelle, und TablePlus hebt sie hervor, bis Sie sie übernehmen. Seine Anleitung zeigt auch, wie Sie zuerst das SQL prüfen."
+      "h": "6b97054346f7",
+      "t": "**Für kleine Änderungen brauchen Sie kein SQL.** Ändern Sie eine Zelle in der Tabelle. TablePlus hebt sie hervor, bis Sie die Änderung übernehmen. Laut TablePlus können Sie sich vorher das SQL ansehen."
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "e1540e223360",
-      "t": "**Sie können ein Ergebnis in ein Diagramm verwandeln.** Auf einem Mac kann TablePlus ein Abfrageergebnis direkt in der App grafisch darstellen, und seine Anleitung erklärt auch, wie Sie Diagramme und Tabellen auf einem Live-Dashboard zusammenstellen."
+      "h": "a52b3a4f7260",
+      "t": "**Sie können ein Ergebnis in ein Diagramm umwandeln.** Auf dem Mac stellt TablePlus ein Abfrageergebnis direkt in der App grafisch dar. Laut TablePlus können Sie Diagramme und Tabellen in einem Live-Dashboard kombinieren."
     },
     "alt:tableplus:orig.rev.good[2]": {
       "h": "57bf3b329b58",
@@ -153,24 +153,24 @@
       "t": "DBeaver Community ist eine kostenlose Open-Source-Lösung, mit der Sie **zusammengehörige Abfragen und Tabellen gemeinsam geöffnet halten** können. Wenn die Tabellenliste zu voll wirkt, empfiehlt DBeaver die einfache Ansicht."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
-      "h": "2f3552a6d774",
-      "t": "Dieselbe Abfrage zum Flugumsatz und ihre Ergebnisse in DBeaver."
+      "h": "303db7330aa7",
+      "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur die Zeilen an, in denen bikes_left den Wert 3 oder höher hat. Eine zweite Abfrage zeigt wieder alle Fähren."
     },
     "alt:tableplus:app:dbeaver.slides[1].alt": {
-      "h": "9fcdf009850a",
-      "t": "Die Fluggesellschaftsdatenbank als Diagramm in DBeaver dargestellt."
+      "h": "2f3552a6d774",
+      "t": "Dieselbe Abfrage zu den Airline-Umsätzen und ihre Ergebnisse in DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[2].alt": {
-      "h": "7fef52dee7ce",
-      "t": "Ein geänderter Flugstatus, hervorgehoben im Tabelleneditor von DBeaver."
+      "h": "9fcdf009850a",
+      "t": "Die Airline-Datenbank als Diagramm in DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[3].alt": {
-      "h": "b2f6be2e463d",
-      "t": "Ein Fenster in DBeaver, das das SQL für eine ausstehende Änderung zeigt."
+      "h": "7fef52dee7ce",
+      "t": "Ein geänderter Flugstatus, in DBeavers Tabelleneditor hervorgehoben."
     },
     "alt:tableplus:app:dbeaver.slides[4].alt": {
-      "h": "92b9c0aebd29",
-      "t": "Ein als Baum mit Kosten dargestellter Abfrageplan in DBeaver."
+      "h": "b2f6be2e463d",
+      "t": "Ein Fenster in DBeaver mit dem SQL für eine ausstehende Änderung."
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
       "h": "efed7f401978",
@@ -181,16 +181,16 @@
       "t": "**Sie können zusammengehörige Arbeit geöffnet halten.** Lassen Sie die Tabellen beiderseits eines Joins in eigenen Tabs geöffnet, während Sie das Ergebnis in einem dritten prüfen."
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "2d786002a3f5",
-      "t": "**Sie können eine PostgreSQL-Abfrage Schritt für Schritt nachvollziehen.** DBeaver zeigt den Plan als Baum mit geschätzten Kosten neben jedem Schritt. Seine Anleitung führt SQL-Server-Pläne als kostenpflichtige Funktion."
+      "h": "ef851d607954",
+      "t": "**Sie können eine PostgreSQL-Abfrage Schritt für Schritt nachvollziehen.** DBeaver zeigt den Plan als Baum und die geschätzten Kosten neben jedem Schritt. Für SQL-Server-Pläne ist jedoch eine kostenpflichtige Edition erforderlich."
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "2860d69acf15",
-      "t": "**Sie können Ihre Änderungen weiterhin prüfen.** Wie in TablePlus bleibt eine geänderte Zelle hervorgehoben. DBeaver lässt Sie das SQL lesen, bevor Sie speichern."
+      "h": "a37dce83d11d",
+      "t": "**Sie können Ihre Änderungen weiterhin überprüfen.** Wie in TablePlus bleibt eine geänderte Zelle hervorgehoben, und in DBeaver können Sie das SQL vor dem Speichern lesen."
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "04be33289753",
-      "t": "**Es gibt mehr zu navigieren.** Sie müssen möglicherweise mehrere Zweige des Baums öffnen, um zu einer Tabelle zu gelangen. Die Anleitung von DBeaver empfiehlt Simple view für eine kürzere Liste."
+      "h": "bc4817c7ba7b",
+      "t": "**Die Navigation ist umfangreicher.** Möglicherweise müssen Sie mehrere Zweige des Baums öffnen, um eine Tabelle zu finden. DBeaver empfiehlt jedoch die einfache Ansicht für eine kürzere Liste."
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -253,8 +253,8 @@
       "t": "Können Sie DBeaver übersichtlicher machen?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "2e7fc03b82f9",
-      "t": "**Ja, allerdings wirkt es damit nicht ganz so aufgeräumt wie in TablePlus.** In der Anleitung zu DBeaver wird die einfache Ansicht empfohlen, um den Datenbankbaum für jede Verbindung zu verkürzen. Sie können auch einzelne Symbolleisten-Schaltflächen ausblenden."
+      "h": "86cf8bb35d2d",
+      "t": "**Ja, allerdings ist die Oberfläche nicht ganz so schlicht wie bei TablePlus.** DBeaver empfiehlt die einfache Ansicht, um den Datenbankbaum zu verkürzen. Außerdem können Sie Symbolleistenschaltflächen einzeln ausblenden."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -297,8 +297,8 @@
       "t": "**DbGate Community ist die richtige Wahl, wenn Sie MongoDB oder Redis bei der Arbeit kostenlos brauchen**, doch Ergebnisdiagramme und Datenbankvergleiche kosten extra und ein Live-Dashboard gibt es nicht."
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "4533683e4d91",
-      "t": "**MongoDB und Redis sind kostenlos.** DbGate führt MongoDB, Redis, Firebird und DuckDB ohne Premium-Kennzeichen unter den unterstützten Datenbanken, sodass MongoDB und Redis hier kostenlos sind, während DBeaver sie für kostenpflichtige Editionen zurückhält."
+      "h": "637bbfcb9987",
+      "t": "**MongoDB und Redis sind kostenlos.** DbGate bietet MongoDB, Redis, Firebird und DuckDB in der kostenlosen Edition. Bei DBeaver sind MongoDB und Redis den kostenpflichtigen Tarifen vorbehalten."
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -325,8 +325,8 @@
       "t": "Was lässt die kostenlose Version von DbGate aus?"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "a9a31c626367",
-      "t": "**Diagramme, Live-Dashboards und Datenbankvergleiche.** DbGate Community ist laut Hersteller GPL-3.0 und für jeden Zweck kostenlos, aber Ergebnisdiagramme, der Datenbankvergleich und der KI-Assistent brauchen Premium, und DbGate hat kein Live-Dashboard. TablePlus bleibt bei Diagrammen führend."
+      "h": "fe1ef235f9c4",
+      "t": "**Diagramme, Live-Dashboards und Datenbankvergleiche.** DbGate Community steht unter der GPL-3.0 und ist für jeden Zweck kostenlos. Ergebnisdiagramme, Datenbankvergleich und KI-Assistent erfordern Premium. Ein Live-Dashboard gibt es nicht."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -385,8 +385,8 @@
       "t": "DBeaver zum Importieren von Verbindungen"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "ccbe76fe5840",
-      "t": "Planen Sie ein, Ihre Verbindungen erneut einzurichten. Ihre Daten bleiben in der Datenbank."
+      "h": "262579d43320",
+      "t": "**Planen Sie ein, Ihre Verbindungen erneut einzurichten.** Ihre Daten bleiben in der Datenbank."
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -425,8 +425,8 @@
       "t": "Hier nicht geprüft"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "6273ff1091a2",
-      "t": "Wir haben nicht geprüft, ob DbGate beides übernehmen kann, planen Sie also Zeit ein, sie erneut einzurichten."
+      "h": "19baeeb0e36e",
+      "t": "Wir haben nicht geprüft, ob DbGate beide übernehmen kann. **Planen Sie daher Zeit ein, um sie erneut einzurichten**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
@@ -661,12 +661,12 @@
       "t": "**Behalten Sie TablePlus für Live-Dashboards.** Mit beiden kostenlosen Alternativen können Sie Änderungen in der Vorschau ansehen, aber ihre Diagramme kosten extra."
     },
     "cmp:tableplus:takeaway": {
-      "h": "b2de72038036",
-      "t": "Wenn Ihnen die zwei Tabs in der kostenlosen Version von TablePlus nicht mehr ausreichen, können Sie mit DBeaver Community und DbGate Community kostenlos jeweils zwei Tabellen und eine Abfrage geöffnet halten. Wechseln Sie zu DBeaver, wenn Sie mehr Funktionen benötigen.\n\n**Wechseln Sie zu DbGate, wenn Sie MongoDB, Redis und ein kostenloses Diagramm in einer App möchten** und weder die iPhone-App noch Live-Dashboards benötigen.\n\nBleiben Sie bei TablePlus, wenn Sie bereits dafür bezahlt haben und zufrieden damit sind oder die iPhone-App nutzen beziehungsweise auf die Dashboards angewiesen sind."
+      "h": "bfae99b378ea",
+      "t": "**Wechseln Sie zu DBeaver, wenn Ihnen die zwei Tabs der kostenlosen TablePlus-Version nicht mehr reichen** und Sie mehr Möglichkeiten möchten, darunter visuelle PostgreSQL-Abfragepläne.\n\n**Wechseln Sie zu DbGate, wenn Sie MongoDB, Redis und ein kostenloses Diagramm in einer App nutzen möchten** und weder die iPhone-App noch Live-Dashboards brauchen.\n\n**Bleiben Sie bei TablePlus, wenn Sie bereits bezahlt haben und zufrieden sind** oder die iPhone-App nutzen beziehungsweise auf Live-Dashboards angewiesen sind."
     },
     "cmp:tableplus:method": {
-      "h": "4a2958369d36",
-      "t": "Jede Funktion, die nur in einer kostenpflichtigen Edition von DBeaver verfügbar ist, erhält einen halben Punkt für DBeaver Community."
+      "h": "89f6bc1702d4",
+      "t": "Jede Funktion, die nur in einer kostenpflichtigen DBeaver-Edition verfügbar ist, zählt einen halben Punkt für DBeaver Community. Angaben zu nicht getesteten Funktionen, Preisen, Lizenzen und unterstützten Datenbanken stammen aus der Dokumentation und den Preisseiten der jeweiligen Apps sowie aus öffentlich zugänglichem Quellcode, einschließlich DbGate 7.4.0."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -921,8 +921,8 @@
       "t": "Wer sollte bei TablePlus bleiben?"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "d3bd15e67032",
-      "t": "**Bleiben Sie dabei, wenn Sie bereits dafür bezahlt haben und zufrieden sind.** Eine Desktop-Einmallizenz läuft nicht ab. Bleiben Sie auch, wenn Sie auf die Live-Boards angewiesen sind. Wenn Sie die iPhone-App vermissen würden, bietet TablePro eine kostenlose App. Und wenn Ihnen zwei Tabs genügen, können Sie die kostenlose Version so lange nutzen, wie Sie möchten."
+      "h": "e089f085acef",
+      "t": "**Bleiben Sie dabei, wenn Sie bereits bezahlt haben und zufrieden sind** oder auf Live-Dashboards angewiesen sind. Eine Desktop-Lizenz zum Einmalkauf läuft nicht ab, und zwei Tabs bleiben dauerhaft kostenlos.\n\nFalls Ihnen die iPhone-App fehlen würde: TablePro bietet ebenfalls eine kostenlose Version."
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",
@@ -943,6 +943,14 @@
     "gr:alternatives/tableplus:DbGate:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "Eine erfundene Fährentabelle in DBeaver. Eine Abfrage zeigt nur die Zeilen an, in denen bikes_left den Wert 3 oder höher hat. Eine zweite Abfrage zeigt wieder alle Fähren."
+    },
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
+      "h": "92b9c0aebd29",
+      "t": "Ein Abfrageplan in DBeaver, als Baum mit Kosten dargestellt."
     }
   }
 }

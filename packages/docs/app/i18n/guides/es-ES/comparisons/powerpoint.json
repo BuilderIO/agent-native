@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b73153c11997",
-      "t": "Tu próxima presentación empieza con el PowerPoint del año pasado. Antes de cambiar de editor, necesitas saber **qué vídeos y animaciones seguirán reproduciéndose**."
+      "h": "967c7b2b3ad6",
+      "t": "¿Qué pasa con **los vídeos y las animaciones de tus antiguas diapositivas de PowerPoint** cuando das tu próxima presentación desde otra aplicación?"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -149,8 +149,8 @@
       "t": "**La presentación en sí es el punto débil.** La gente ha informado de vídeo que no arranca, una barra espaciadora que deja de avanzar las diapositivas y notas privadas visibles en una pantalla compartida. Ensaya en el ordenador desde el que presentarás."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "1b61a6ff4c4e",
-      "t": "**Espera tener que corregir algunas diapositivas.** Cuando las presentaciones publicadas fallaron en la edición web, los fallos habituales fueron texto que saltaba a una línea extra y símbolos mostrados como cajas vacías."
+      "h": "f6df8749bc15",
+      "t": "**Comprueba los títulos y los símbolos antes de presentar.** En el editor web de DeckCraft, parte del texto saltó a una línea adicional y algunos símbolos aparecieron como cuadros vacíos."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -165,16 +165,16 @@
       "t": "Las transiciones se ven entrecortadas, con retraso y menos fluidas de lo esperado."
     },
     "alt:powerpoint:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].text": {
       "h": "47824299be04",
       "t": "Quería mostrar una presentación de mi profesora de la universidad pero no se muestra correctamente en DeckCraft, mientras que en MS PowerPoint está perfecta."
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
       "h": "18be10b366af",
@@ -261,8 +261,8 @@
       "t": "Open Slide tiene más sentido si ya trabajas con Claude Code o Codex, y su lado de IA necesita la versión de terminal, no la que instala Get."
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "654b6e26317c",
-      "t": "**Puedes entregar una lista de ediciones de una vez.** La documentación de Open Slide dice que en la versión de terminal fijas notas a las diapositivas y tu agente las trabaja juntas."
+      "h": "310e9975be2b",
+      "t": "**Puedes entregar una lista de cambios de una sola vez.** En la versión para terminal, fija notas en las diapositivas que quieras modificar y tu agente podrá trabajar en todas ellas a la vez."
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",
@@ -289,16 +289,16 @@
       "t": "La exportación actual está bien visualmente, solo hace difíciles de editar las tablas tras generar el .pptx …"
     },
     "alt:powerpoint:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:openslide.rev.q[1].text": {
       "h": "0a7b1ee5b419",
       "t": "Cuando varias personas revisan una presentación en la misma instancia autoalojada de Open Slide, es difícil saber quién dejó cada comentario."
     },
     "alt:powerpoint:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:openslide.rev.qa[0].q": {
       "h": "017394ee1fb4",
@@ -453,8 +453,8 @@
       "t": "Se abre, con pérdidas"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "c8e26b00adac",
-      "t": "En la edición web 0.20.0 de DeckCraft, 12 de 19 presentaciones se veían bien en las diapositivas que comprobamos. De vuelta en PowerPoint, las 19 conservaron nuestra edición y 18 se veían bien. Los archivos .ppt antiguos pierden animaciones, sonido y vídeo en DeckCraft."
+      "h": "aa595b4ffd0f",
+      "t": "En el editor web de DeckCraft, 12 de 19 presentaciones se veían bien en las diapositivas que comprobamos. Al volver a PowerPoint, las 19 conservaron nuestra edición y 18 se veían bien. Los archivos .ppt antiguos **pierden las animaciones, el sonido y el vídeo** en DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -477,8 +477,8 @@
       "t": "No probado"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "cc7304a774bb",
-      "t": "Google indica que las ediciones se guardan en el archivo de Office original, que los gráficos y vídeos incrustados se convierten en imágenes, que SmartArt se convierte en un dibujo y que las macros no funcionan."
+      "h": "77b48ddd3b4d",
+      "t": "Google indica que los cambios se guardan en el archivo de Office original, **los gráficos y vídeos incrustados se convierten en imágenes**, SmartArt se convierte en un dibujo y las macros no funcionan."
     },
     "alt:powerpoint:cred[0].text": {
       "h": "5d7631a1b57c",

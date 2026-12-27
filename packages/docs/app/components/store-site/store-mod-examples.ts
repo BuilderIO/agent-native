@@ -24,7 +24,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Filter an account down to payments and deposits that may have been entered twice.",
     heading: "Decide which entry to keep", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "In the clip, Harbor Market shows up twice for 42.50 on the same day. That could be a repeat or two real visits, so check your receipts or bank statement before you delete one. The mod never merges or deletes anything. Remove the filter to see the whole account again.",
+      "In the clip, Harbor Market shows up twice for 42.50 on the same day. The filter is a snapshot, so run the check again after an edit. Nothing is merged or deleted.",
   },
   "code-server-modern-workbench": {
     intro:
@@ -46,26 +46,19 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
     example:
       "Try an orders table whose customer_id references customers.id. With only orders selected, customers appears by name so readers can still see the relationship. Include both tables when a teammate also needs to see which columns hold the customer’s name and email.",
   },
-  "excalidraw-code-window": {
-    intro:
-      "Put a short piece of code in its own window on the board. It gets syntax colors and stays editable, right next to your boxes and arrows.",
-    heading: "Match the window to a Python script", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Select the window and find Code Window in the panel on the left. Change TypeScript to Python, and a title that still says app.ts becomes main.py. Switch Code theme from Dark to Light for a handout that will be printed. If a long line wraps, drag the window wider. The language list also has JavaScript, Rust, JSON, Bash and CSS.",
-  },
   "excalidraw-dark": {
     intro:
       "Fixed Dark Mode follows Desktop’s theme with a true black canvas, keeps photos true to color and shows matching color codes in the picker.",
     heading: "Check a color before you share the board", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open the menu, find Canvas background and click the current color. In dark mode, the Hex code field shows the color as it looks in the dark, so a white canvas should read 000000. You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
+      "You can also type a short code such as f00 or a name such as red. Very bright colors come out a little deeper in the dark, and the field shows that once you leave it. Then switch Desktop to light and check the board there too.",
   },
   "excalidraw-insert-equation": {
     intro:
       "Insert equation turns LaTeX you type into a sharp equation on your board, one you can reopen and edit later.",
     heading: "Turn it into the variance formula", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Right-click the formula and choose Edit equation. Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
+      "Replace the text with \\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2 and click Apply. If you see “Check the LaTeX and try again.”, look for a missing brace or a stray dollar sign. Undo brings back the previous formula.",
     language: "latex",
     sample: "\\sigma = \\sqrt{\\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2}",
     sampleInSteps: true,
@@ -75,7 +68,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "The grid is made of editable shapes and labels. You can move it as a group, ungroup it to rearrange cells, or keep editing it after removing the mod.",
     heading: "Try it with a release plan", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Paste the table beside your roadmap. If Mobile search slips to May 12, edit the date directly on the canvas. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
+      "Paste the table beside your roadmap. If you don’t see Table when you paste, use a rectangular range with at most 1,000 cells.",
     sample:
       "Workstream\tOwner\tMilestone\tStatus\nOnboarding\tMina\tMay 06\tIn review\nMobile search\tLeon\tMay 09\tIn progress\nReporting\tAri\tMay 14\tReady\nHelp center\tNoor\tMay 21\tPlanned",
   },
@@ -84,7 +77,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Run diagram sends a pulse along your arrows, so you can see which steps a request reaches and where its path splits.",
     heading: "Follow a retry loop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. The pulse takes both arrows, but each shape passes it on only once, so the run ends instead of circling. An arrow whose tip isn’t attached to a shape ends in a spark.",
+      "Draw a decision with one arrow to the next step and another back to an earlier one. Select the first shape and press play. An arrow whose tip isn’t attached to a shape ends in a spark.",
   },
   "excalidraw-select-branch": {
     intro:
@@ -98,7 +91,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Turn the frames on your board into slides and step through them one at a time, with the toolbars out of the way.",
     heading: "Why does the last stop come up first?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. Open Slides in the sidebar and choose Sort left to right. The frames stay where they are on the board. A frame you add later goes to the end, so sort again if it belongs earlier.",
+      "Until you sort them, slides follow the order you drew the frames, so a final stop drawn first opens the show. A frame you add later goes to the end, so sort again if it belongs earlier.",
   },
   "figcraft-compare-gaps": {
     intro:
@@ -147,35 +140,35 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Pin the colors you keep reaching for, and they lead the color picker’s swatch grid in every file you open.",
     heading: "Move your main color to the front", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Your pins read teal, indigo, red, but indigo 6366F1 is now the main brand color. Shift+click its pin and the order becomes indigo, teal, red. A plain click would only apply it. The grid holds 24 pins, so pinning a 25th drops the last one.",
+      "If indigo replaces teal as your main brand color, Shift+click the indigo swatch to move it to the front. A plain click applies the color without changing the order.",
   },
   "lightcraft-blink-compare": {
     intro:
       "Blink compare alternates your Select and Candidate in one pane at the same pan and zoom, so small differences catch your eye.",
     heading: "Judge focus at 100% while the shots alternate", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Choose View → Zoom 100% and watch one rocky edge. If it looks soft in only one of the shots, the label tells you which one. The Select here is a black-and-white copy of the same photo. Judge the edge by its detail, because the shots also differ in color.",
+      "Choose View → Zoom 100% (or double-click the photo) and watch one rocky edge. Because the Select here is a black-and-white copy of the same photo, judge the edge by its crispness rather than the color shift.",
   },
   "lightcraft-focus-peaking": {
     intro:
       "Focus peaking draws amber marks over the sharpest edges of a photo in the Loupe, so you can see where to check focus.",
     heading: "Compare two takes without counting amber", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Compare the same tree edge in both photos at 100%. Each photo gets its own marks over up to about 8% of the frame, so more amber doesn’t mean a sharper shot. “No sharp edges found” means no edge met the threshold.",
+      "Because each photo is judged against its own sharpest edges, even a soft take can light up with amber. Use the marks to find the same tree edge in both shots, then zoom to 100% to judge which one is truly crisp.",
   },
   "opendaw-strip-silence": {
     intro:
       "Cut quiet gaps out of a recording while keeping each remaining clip at its original position on the timeline.",
     heading: "Keep the start of a vocal phrase", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Listen to the vocal and drum tracks together. If the first consonant sounds clipped, lower the threshold to keep more of the quiet sound at the start of each phrase.",
+      "Play the cleaned vocal against your drums right after applying. If a soft consonant got clipped or an edit clicks, Undo restores the original region in one step so you can retry with a gentler cut without re-recording.",
   },
   "photocraft-smooth-brush": {
     intro:
       "Smooth brush rounds out the bends in quick freehand strokes, especially with a small brush.",
     heading: "Trace the curve of the coast", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it. Draw a slower curve beside it to compare the shapes. Switch to the Pencil and try the same motion to see its straight joins.",
+      "With a small hard brush at 10% smoothing, draw a quick curve along the coast. Undo the stroke, then redo it.",
   },
   "photocraft-check-fringes": {
     intro:
@@ -265,28 +258,28 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Merge shades cleans up small color differences across solid fills and outlines in one edit.",
     heading: "Keep a disabled icon faint", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Most of your toolbar icons use #404040, but a few use #414141. Merge the two shades to make the toolbar consistent. A disabled icon at 50% opacity keeps its lighter appearance.",
+      "If eight icons use #404040 and two use #414141, all at full opacity, the whole set becomes #404040. A disabled icon with a 50% opaque fill stays in a separate group.",
   },
   "openpencil-preview-breakpoints": {
     intro:
       "See one auto-layout frame at phone, tablet and desktop widths side by side, without making a copy for each size.",
     heading: "What if the phone cuts off a row?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Four cards that are each 300 pixels wide need at least 1,200 pixels, so a row that can’t wrap won’t fit in 390. Press Escape, turn on wrapping in that row’s auto layout settings and preview again. If Preview breakpoints is grayed out, check that you’ve selected a single frame and that it uses auto layout.",
+      "Four 300-pixel cards need at least 1,200 pixels in a single row. Turn on wrapping in the row’s auto layout settings, then check that the cards stack in the 390-pixel preview.",
   },
   "openpencil-remap-fonts": {
     intro:
       "Remap fonts lets you choose a replacement for each weight when you switch typefaces.",
-    heading: "Try a typeface on one receipt", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Will the headline still fit?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
     example:
-      "Duplicate a receipt and change the typeface on just the copy. Keep the original beside it. Compare the total, the longest item name and the alignment of the prices. Even when the new family has all the same weights, its wider letters can push a price onto another line.",
+      "On the Mountain Weather poster, the title takes up two lines. Select just the title and try the new font there first to see whether wider letters push a word onto a third line.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
       "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
-    heading: "Check a calendar without relying on color", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Do the flowers still stand out?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
     example:
-      "In a booking calendar, make available dates blue and selected dates yellow. Try Tritanopia. Can you find the selected date at a glance? Add a ring around that date and try again in Achromatopsia to see whether the ring alone makes the selection clear.",
+      "In the BLOOM poster, the red flowers and green leaves look closer in color when the preview switches on. If the petals blend into the leaves, try a lighter outline and compare again.",
   },
   "openpencil-spacing-guides": {
     intro:
@@ -300,13 +293,13 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Stress test text expands words in a temporary copy while preserving prices and line breaks.",
     heading: "Check a price next to a longer label", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Put “Annual membership” beside “$120” in a narrow checkout row. In the copy, the words grow while the price stays $120. If the label runs into the price, reserve a column for the amount and let the label wrap. Check the row below for overlap.",
+      "In a checkout row, “Annual membership” gets longer while “$120” stays the same. If the two overlap, give the price its own column and leave room for the label to wrap.",
   },
   "ghostty-tag-agent": {
     intro: "Ask about a terminal error without leaving the prompt.",
     heading: "Read the command before running it", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead. Check the new command before you press Return.",
+      "Your dev server can’t use port 3000. Ask @claude to change the port, then press Command-R and ask for 3002 instead.",
   },
   "ghostty-toggle-tabs": {
     intro:
@@ -320,40 +313,33 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Canvas spreads your open tabs across a zoomable workspace. Each card is an editor.",
     heading: "Change a shared style", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open a component and the stylesheet it imports. Follow the line to the stylesheet and edit a rule. Return to tabs with the same unsaved edits and undo history.",
+      "Open a component and the stylesheet it imports, then toggle Canvas. Drag the stylesheet card beside the component, change a rule, and save when both files match.",
   },
   "vscode-peel-stack": {
     heading: "Go through a branch one commit at a time", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Open your project folder and enter main..HEAD. Each commit becomes a layer. Click one to see its own changes, including lines that a later commit replaced.",
+      "In your project folder, run Git: Peel the Stack on main..HEAD to turn each commit along first-parent history into a layer, then click any commit to inspect it on its own.",
   },
   "squoosh-crop-freely": {
     intro:
       "Crop freely lets you frame the part of a photo you want to keep, then compare two compression settings on exactly that area.",
     heading: "Loosen a crop you already applied", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides. To start over with the whole photo, click Reset and then Apply.",
+      "If the crop turns out too tight, click Crop again. The full photo returns with your frame on it, so you can pull an edge outward to bring back more of the sky. Click Apply once more, then compare both sides.",
   },
   "squoosh-presets": {
     intro:
       "A menu beside Compress sets the format, quality and palette for a common job, so you don’t have to know which encoder suits a banner.",
     heading: "Why is the avatar still so large?", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "Recipes leave the picture’s dimensions alone, so a wide photo stays just as wide with Avatar. Turn on Resize and enter a width of 400, then choose Avatar. Your resize settings stay in place when you switch recipes. For a flat logo, try Tiny PNG, which reduces the image to 256 colors.",
-  },
-  "hyperframes-linked-narration": {
-    intro:
-      "Replace a spoken line and its caption together, with one Undo for both.",
-    heading: "Fit a correction between two cues", // i18n-ignore: English exercise, gated by modExample.
-    example:
-      "Suppose a line starts at 00:12 and the next one starts at 00:15. A four-second take would overlap the next cue by a second. Trim the lead-in or record a shorter line, then listen across the transition to catch a clipped final word.",
+      "A wide photo stays just as wide after you pick Avatar. Turn on Resize and enter a width of 400 first, then switch between recipes without losing that width. For a flat logo, try Tiny PNG to shrink the color palette.",
   },
   "openslide-print-handouts": {
     intro:
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+      "A ten-slide deck produces four handout pages. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
   },
 };
 

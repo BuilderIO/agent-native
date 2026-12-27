@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "c90db42ad74f",
-      "t": "ChatGPT에는 첫 질문에 바로 답할 수 있는 모델이 준비되어 있습니다. Open WebUI는 표에 나온 기능을 거의 모두 지원하지만, **서버를 설정하고 연결할 모델을 준비해야 합니다**.\n\nJan은 다운로드해 열기만 하면 되는 일반 데스크톱 앱이며, 내 컴퓨터에서 실행되는 모델이 함께 제공됩니다."
+      "h": "96464d57e16a",
+      "t": "**ChatGPT를 떠날 생각이신가요? 모델을 내 컴퓨터에서 직접 실행하고 싶으신가요, 아니면 앱을 열자마자 바로 쓸 수 있는 모델을 원하시나요?** Jan은 다운로드해서 여는 데스크톱 앱으로, 모델이 컴퓨터에서 로컬로 실행됩니다. Open WebUI도 서버를 설정하고 모델을 연결하면 원하는 모델을 선택할 수 있습니다."
     },
     "alt:chatgpt:overview": {
-      "h": "86dbb8a12792",
-      "t": "OpenAI는 웹 검색과 이미지 생성을 ChatGPT에 내장된 도구로 소개합니다. Open WebUI도 설정을 마치면 두 기능을 모두 사용할 수 있고, 두 모델의 답변을 나란히 비교할 수도 있습니다.\n\nJan에서는 프로젝트 안의 모든 채팅이 같은 파일에 관해 질문할 수 있습니다."
+      "h": "e7de0c28406c",
+      "t": "OpenAI는 웹 검색과 이미지 생성을 ChatGPT의 기본 도구로 소개합니다. Open WebUI는 설정을 마치면 두 기능을 모두 사용할 수 있고, 두 모델의 답변을 나란히 비교할 수도 있습니다. 먼저 실행할 서버와 연결할 모델이 필요합니다.\n\nJan의 프로젝트에서는 프로젝트 안의 모든 채팅에서 같은 파일에 관해 질문할 수 있습니다."
     },
     "alt:chatgpt:orig.intro": {
       "h": "233c135c4c90",
@@ -21,8 +21,8 @@
       "t": "생성한 외계 풍경과 아래에 두 번째 요청으로 만든 열대 해변이 있는 ChatGPT 대화"
     },
     "alt:chatgpt:orig.rev.intro": {
-      "h": "a74bf7f272f3",
-      "t": "ChatGPT로는 모델이나 서버를 설정하지 않고 사진을 번역하거나 이미지를 만들 수 있어요."
+      "h": "3f6ad29bfb67",
+      "t": "ChatGPT에서는 **모델이나 서버를 설정하지 않고도** 사진을 번역하거나 이미지를 만들 수 있습니다."
     },
     "alt:chatgpt:orig.rev.good[0]": {
       "h": "347d5d5b344d",
@@ -133,8 +133,8 @@
       "t": "저희가 쓴 예시 답이에요."
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
-      "h": "61d3e766f4bf",
-      "t": "**Open WebUI는 공유 채팅 앱 1개를 원하고 돌볼 사람이 있는 가정이나 작은 팀에 맞아요**."
+      "h": "a84c6d3eecf5",
+      "t": "**Open WebUI는 함께 사용할 채팅 앱 하나를 원하는 가족이나 소규모 팀에 적합합니다**. 관리할 사람이 있다면 더욱 좋습니다."
     },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
@@ -233,8 +233,8 @@
       "t": "“Fits”는 메모리 16 GB인 저희 Mac에 대한 Jan 자체 표시예요."
     },
     "alt:chatgpt:app:jan.rev.intro": {
-      "h": "c2cb77c94621",
-      "t": "**Jan은 채팅을 자기 컴퓨터에 두는 가장 쉬운 방법이에요. 가끔 사실을 틀리는 작은 모델과 살아갈 수 있는 한이에요**."
+      "h": "f54e56a16629",
+      "t": "Jan은 **채팅을 내 컴퓨터에 보관하기 가장 쉬운 방법입니다**. 다만 작은 모델을 사용해도 괜찮아야 하며, 때때로 사실과 다른 답을 할 수 있습니다."
     },
     "alt:chatgpt:app:jan.rev.good[0]": {
       "h": "ab8dd2a8d6a2",
@@ -305,8 +305,8 @@
       "t": "Gemini는 브라우저나 앱의 Google 어시스턴트로, 뒤에 Google 모델이 있어요. Gemini는 아직 시도하지 않았어요."
     },
     "alt:chatgpt:app:gemini.rev.intro": {
-      "h": "77dee5cfd28b",
-      "t": "**Gemini는 Google 앱을 이미 쓰고 설정할 것 없는 어시스턴트를 원한다면 당신에게 맞아요**."
+      "h": "9d6dbb250743",
+      "t": "이미 Google 앱을 사용하고 있고 **설정할 필요가 없는 어시스턴트**를 원한다면 Gemini가 적합합니다."
     },
     "alt:chatgpt:app:gemini.rev.good[0]": {
       "h": "358f0c5485fd",
@@ -409,8 +409,8 @@
       "t": "conversations.json 가져오기"
     },
     "alt:chatgpt:compat.table.row[0].c[2]": {
-      "h": "972639a28fa6",
-      "t": "ChatGPT 내보내기 압축을 풀고 안에서 conversations.json을 가져오세요. 사진과 첨부는 별도로 저장하세요. Agent-Native 버전은 문서 검색을 빼요."
+      "h": "13621b6514bd",
+      "t": "ChatGPT 내보내기 파일의 압축을 풀고, 그 안의 conversations.json을 가져오세요. **사진과 첨부 파일은 따로 저장하세요**. Agent-Native 버전에는 문서 검색 기능이 없습니다."
     },
     "alt:chatgpt:compat.table.row[1].c[0]": {
       "h": "a8a50594e06f",
@@ -433,12 +433,32 @@
       "t": "다른 플랫폼에서 채팅 가져오기"
     },
     "alt:chatgpt:compat.table.row[2].c[2]": {
-      "h": "19f4d6143381",
-      "t": "Gemini에 ChatGPT 대화를 가져오려면 개인 Google 계정이 필요하고 최소 18세여야 해요. 가져오기는 현재 EEA, 스위스, 영국에서 가용하지 않아요. 새 채팅에는 파일을 별도로 붙이세요."
+      "h": "8b380b37b255",
+      "t": "ChatGPT 대화를 Gemini로 가져오려면 개인 Google 계정이 있어야 하고 만 18세 이상이어야 합니다. **현재 EEA, 스위스 또는 영국에서는 가져오기를 사용할 수 없습니다**. 새 채팅에는 파일을 따로 첨부하세요."
     },
     "alt:chatgpt:cred[0].text": {
       "h": "0efdc7dfa3d5",
       "t": "Open WebUI 그림: 저희가 쓴 예시 답."
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT는 제한된 기능을 무료로 제공합니다. 미국에서는 Go가 월 $8이며 광고가 표시될 수 있습니다. Plus는 월 $20이고 Pro는 월 $100부터 시작합니다. 2026년 12월 확인."
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "ChatGPT 대안 보기"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "스페인어 메뉴 사진을 올리고 번역을 요청한 뒤, 첫 번째 요리들이 영어로 표시된 ChatGPT 대화"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "생성된 외계 풍경과 그 아래 두 번째 요청으로 만든 열대 해변이 표시된 ChatGPT 대화"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "여러 모델 회사의 모델을 한곳에서 사용하며 그룹용 채팅 앱을 호스팅하는 데 적합합니다"
     },
     "cmp:chatgpt:gridIntro": {
       "h": "664b871b91df",

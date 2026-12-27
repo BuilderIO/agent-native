@@ -5,8 +5,8 @@
       "t": "Un editor gratuito podría servirte para tu próximo cartel o retoque fotográfico. **¿Qué pasa con los proyectos que ya tienes guardados en Pixelmator Pro?**"
     },
     "alt:pixelmator:overview": {
-      "h": "c22116e08e81",
-      "t": "Ninguna de las dos alternativas abrió nuestros archivos de Pixelmator Pro. Conserva los originales y comprueba el texto y los colores en cualquier copia de Photoshop que hagas."
+      "h": "1bbcd6d89d08",
+      "t": "Compositor conserva la sencillez de Mac para retoques y carteles, mientras que PhotoCraft lleva a Mac, Windows y Linux paneles al estilo de Photoshop."
     },
     "alt:pixelmator:orig.intro": {
       "h": "f04bd1eaf28c",
@@ -45,8 +45,8 @@
       "t": "Una foto de una mariposa en Pixelmator Pro 5.0 con los controles Hue, Saturation y Vibrance abiertos a la derecha"
     },
     "alt:pixelmator:orig.rev.good[0]": {
-      "h": "22f1215b71c0",
-      "t": "**La aplicación de suscripción manejó bien los detalles finos.** Conservó la mayoría de las plumas del búho y fue la que más se acercó a eliminar el autobús limpiamente, aunque dejó un segundo montón de rocas."
+      "h": "06dfc7836f85",
+      "t": "**Los recortes y la limpieza dan buenos resultados.** La app de suscripción conservó la mayoría de las plumas finas de un búho y fue la que mejor eliminó un autobús, aunque dejó un segundo montón de rocas."
     },
     "alt:pixelmator:orig.rev.good[1]": {
       "h": "f93430ca5177",
@@ -145,8 +145,8 @@
       "t": "Un póster de viaje de la Riviera en Compositor con cinco capas"
     },
     "alt:pixelmator:app:compositor.rev.intro": {
-      "h": "d7bee7a7243e",
-      "t": "Si te gustaba Pixelmator Pro porque te dejaba a solas con la imagen, Compositor ofrece una experiencia más parecida."
+      "h": "44a658bd8b71",
+      "t": "**Si te gustaba Pixelmator Pro porque te dejaba a solas con la imagen, Compositor ofrece una experiencia más parecida.**"
     },
     "alt:pixelmator:app:compositor.rev.good[0]": {
       "h": "5cef52128906",
@@ -173,12 +173,12 @@
       "t": "**Las opciones para crear logotipos son limitadas.** Compositor ofrece rectángulos, elipses y líneas, pero no pudimos confirmar que tenga una herramienta de pluma para crear formas personalizadas."
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "Me gusta especialmente la experiencia nativa en Apple Silicon, el flujo de trabajo no destructivo, la edición por capas y el enfoque general, parecido al de Photoshop."
+      "h": "624937724c76",
+      "t": "En un ejemplo increíble del poder del desarrollo moderno de código abierto, pedí que se añadieran las capas de filtro (como las capas de ajuste, pero para desenfocar y enfocar) y las incorporaron a la aplicación en un día."
     },
     "alt:pixelmator:app:compositor.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     },
     "alt:pixelmator:app:compositor.rev.q[1].text": {
       "h": "b833b3b6eb19",
@@ -233,8 +233,8 @@
       "t": "La documentación de Compositor"
     },
     "alt:pixelmator:app:photocraft.intro": {
-      "h": "c55dfef9d557",
-      "t": "**Los paneles de estilo Photoshop de PhotoCraft son adecuados para trabajar con capas**. Los desarrolladores pueden inspeccionar documentos mediante MCP con su aplicación de línea de comandos independiente."
+      "h": "34ba4bf9de06",
+      "t": "**Los paneles de PhotoCraft al estilo de Photoshop son adecuados para trabajar con capas.** Los desarrolladores pueden inspeccionar documentos mediante MCP con su app de línea de comandos independiente."
     },
     "alt:pixelmator:app:photocraft.unique": {
       "h": "b5f91726c76b",
@@ -261,8 +261,8 @@
       "t": "El búho en PhotoCraft después de dibujar un recuadro a su alrededor, con parte del fondo aún visible detrás de la cabeza y entre las orejas"
     },
     "alt:pixelmator:app:photocraft.rev.intro": {
-      "h": "79c56b801c4e",
-      "t": "Los paneles de PhotoCraft te resultarán familiares si usas Photoshop. Comprobamos la edición de carteles y los recortes en el Mac, mientras que Get instala la aplicación web."
+      "h": "f50ad89adb4b",
+      "t": "**Los paneles de PhotoCraft te resultarán familiares si usas Photoshop.** Comprobamos la edición de carteles y los recortes en la app para Mac, mientras que Get instala la edición web."
     },
     "alt:pixelmator:app:photocraft.rev.good[0]": {
       "h": "7ceb7c1f95ad",
@@ -345,8 +345,8 @@
       "t": "¿Pueden las apps gratuitas abrir sus archivos de Pixelmator?"
     },
     "alt:pixelmator:compat.body": {
-      "h": "e3b983cdc502",
-      "t": "Lee la lista de importación de Compositor antes de abrir un PSD. Indica qué cambiará o se omitirá. En nuestra plantilla, los objetos Smart Objects se convirtieron en imágenes normales: puedes moverlas, pero pierdes el vínculo con los originales."
+      "h": "773b7d2dfe10",
+      "t": "**Conserva Pixelmator Pro para los proyectos .pxd antiguos**, ya que ninguna de las dos apps gratuitas los abre. Consulta la lista de formatos de importación de Compositor antes de abrir un PSD, porque los objetos inteligentes se convierten en imágenes normales y pierden el vínculo con los originales."
     },
     "alt:pixelmator:compat.evidence": {
       "h": "978e6f6f5c72",
@@ -381,8 +381,8 @@
       "t": "Se abrieron 10 de 19 en 1.9.5"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "623390447b15",
-      "t": "Compositor 2.1.1 no pudo leer ninguno de los 10 archivos PXD. Los diez PSD que se abrieron en 1.9.5 volvieron menos editables. No hemos repetido esa prueba en 2.1.1."
+      "h": "c4e0b2e64ddd",
+      "t": "**Compositor no pudo abrir ninguno de los 10 archivos PXD.** Exporta una copia PSD desde Pixelmator Pro; aun así, los diez PSD que se abrieron en la versión 1.9.5 volvieron con menos opciones de edición (no probado en la 2.1.1)."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
@@ -393,8 +393,8 @@
       "t": "Se abrieron 16 de 19 (edición web)"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "145d28c3f3bc",
-      "t": "PhotoCraft no pudo leer ninguno de nuestros 10 archivos PXD. Comprobamos las plantillas PSD por separado del cartel que editamos en el Mac."
+      "h": "7b472e55f209",
+      "t": "**PhotoCraft no pudo abrir ninguno de los 10 archivos PXD.** Pasa el trabajo mediante una copia PSD y comprueba las plantillas con capas antes de depender de ellas."
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -497,8 +497,8 @@
       "t": "**Solo Pixelmator Pro tiene plantillas prediseñadas** y, en la versión de suscripción, ampliación de imágenes con IA. Las tres apps permiten trabajar con capas, máscaras, texto y cambios de color, y exportar a PNG.\n\nPhotoCraft edita archivos CMYK directamente y es la única de estas apps que tiene versiones oficiales para Windows y Linux."
     },
     "cmp:pixelmator:takeaway": {
-      "h": "1d92ad8d4217",
-      "t": "**Conserva Pixelmator Pro para volver a abrir tus proyectos.** Ninguno de los dos editores gratuitos abrió nuestros archivos PXD ni ofrece las plantillas prediseñadas de Pixelmator Pro.\n\nSi ya pagaste la app y te sirve, consérvala. Para usar Warp, las dos apps gratuitas ofrecen una alternativa.\n\nElige Compositor para retoques rápidos, carteles y portadas en un Mac con Apple silicon y macOS 26 o posterior. Tiene menos paneles que aprender, pero conserva el proyecto original, porque al exportar a PSD el texto se convierte en píxeles.\n\nElige PhotoCraft si intercambias archivos de Photoshop o también usas Windows o Linux. En un cartel que editamos con la app de PhotoCraft para Mac, el texto nuevo siguió siendo editable en Photoshop.\n\nRevisa bien los recortes: la app para Mac dejó restos de fondo alrededor de las plumas de un búho. PhotoCraft aún está en fase alfa inicial, así que conserva copias de seguridad."
+      "h": "82ed8c55b140",
+      "t": "**Conserva Pixelmator Pro si todavía necesitas volver a abrir proyectos .pxd antiguos** o dependes de sus plantillas listas para usar. Ninguno de los dos editores gratuitos abre directamente los archivos de Pixelmator Pro.\n\nSi ya lo pagaste una vez y la app hace lo que necesitas, consérvala. Para Warp, ambas apps gratuitas ofrecen una opción gratis.\n\n**Elige Compositor para hacer retoques rápidos, carteles y portadas** en un Mac con chip de Apple y macOS 26 o posterior. Tiene menos paneles que aprender, aunque conviene conservar el proyecto original porque el texto se convierte en píxeles en un PSD.\n\n**Elige PhotoCraft si intercambias archivos de Photoshop** o también usas Windows o Linux. El texto editable se conservó en la app para Mac de PhotoCraft, aunque hubo que retocar los recortes y sus creadores todavía la consideran una versión alfa temprana, así que conserva copias de seguridad."
     },
     "cmp:pixelmator:method": {
       "h": "be909e1bc326",
@@ -629,12 +629,12 @@
       "t": "Piden **que guardar y deshacer sea más fluido**, más herramientas de edición y compatibilidad con versiones antiguas de macOS."
     },
     "cmp:pixelmator:fb[1].q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "Me gusta especialmente la experiencia nativa en Apple Silicon, el flujo de trabajo no destructivo, la edición por capas y el enfoque general, parecido al de Photoshop."
+      "h": "624937724c76",
+      "t": "En un ejemplo asombroso del poder del desarrollo moderno de código abierto, pedí que añadieran capas de filtro (como las capas de ajuste, pero para desenfoques y enfoque) y las incorporaron a la app en un día."
     },
     "cmp:pixelmator:fb[1].q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     },
     "cmp:pixelmator:fb[1].q[1].text": {
       "h": "b833b3b6eb19",
@@ -649,12 +649,12 @@
       "t": "A la gente le gusta que resulte **familiar y ligera**, y que las ediciones cotidianas no cuesten nada."
     },
     "cmp:pixelmator:fb[2].miss": {
-      "h": "20716e15571d",
-      "t": "Otras personas se encontraron con **pinceles poco logrados, edición de texto torpe** y funciones que faltan."
+      "h": "2bce3f2ab004",
+      "t": "Otros se encontraron con **cierres inesperados, pinceles poco pulidos, edición de texto incómoda** y funciones ausentes."
     },
     "cmp:pixelmator:fb[2].q[0].text": {
-      "h": "04afe5899e7e",
-      "t": "Me descargué PhotoCraft… y no he vuelto atrás. Es gratis, resulta familiar y hace todo lo que necesito."
+      "h": "0e6a6dd56e5a",
+      "t": "…Me descargué PhotoCraft… y no he vuelto atrás. Es gratis, resulta familiar y hace todo lo que necesito."
     },
     "cmp:pixelmator:fb[2].q[0].source": {
       "h": "dd17cd69c905",
@@ -721,8 +721,8 @@
       "t": "¿Y si edito sobre todo fotos RAW?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "edfd01a9cf99",
-      "t": "**Echa un vistazo a la app para Mac de LightCraft.** Es una app gratuita para organizar y editar fotos, mientras que los editores de aquí están pensados para trabajar con imágenes sueltas. En la edición web 0.23.0 de LightCraft, se bloquearon 6 de 8 lotes con una foto RAW de 42 megapíxeles. También se bloquearon todas las exportaciones de una foto RAW individual de 45 megapíxeles o más."
+      "h": "1ed390308f75",
+      "t": "**Prueba la app para Mac de LightCraft.** Es una app gratuita para organizar y editar fotos, mientras que los editores de aquí están pensados para imágenes individuales.\n\nEn la edición web de LightCraft, se bloquearon 6 de 8 lotes con una foto RAW de 42 megapíxeles, además de todas las exportaciones de 45 megapíxeles o más."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
@@ -743,6 +743,26 @@
     "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
+    },
+    "alt:pixelmator:orig.rev.intro": {
+      "h": "edecaeb65dec",
+      "t": "**Pixelmator Pro combina la edición de fotos, los recortes y las plantillas de carteles** en una app para Mac que puedes comprar una vez o alquilar con Apple Creator Studio."
+    },
+    "alt:pixelmator:app:photocraft.rev.q[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft es muy inestable y se cierra inesperadamente mientras trabajo. Ocurre sobre todo cuando selecciono dos capas y las combino."
+    },
+    "alt:pixelmator:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:pixelmator:fb[2].q[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft es muy inestable y se cierra inesperadamente mientras trabajo. Ocurre sobre todo cuando selecciono dos capas y las combino."
+    },
+    "cmp:pixelmator:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

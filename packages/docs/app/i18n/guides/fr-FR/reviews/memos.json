@@ -5,8 +5,8 @@
       "t": "Avis sur Memos : un fil privé peut-il remplacer Apple Notes en 2027 ?"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "t": "Décembre 2026 · Memos 26.11.3 · N’importe quel navigateur, sur un ordinateur ou un serveur que vous gérez"
+      "h": "036707e39ca5",
+      "t": "Vérifié en décembre 2026 · Fonctionne dans un navigateur sur un ordinateur ou un serveur que vous gérez"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "t": "**Vous pouvez conserver une photo d’une page dans Memos.** Nous n’avons trouvé aucun scanner dans son guide.\n\nLe guide explique comment dessiner dans un croquis séparé ou sur une image, ce que nous n’avons pas essayé.\n\nApple Notes permet de scanner du papier et d’écrire directement dans une note."
+      "h": "02f753e703dc",
+      "t": "**Apple Notes convient mieux au papier et à l’écriture manuscrite.** Vous pouvez numériser une page et écrire directement dans une note. Nous n’avons trouvé aucun scanner intégré dans la documentation de Memos.\n\nMemos vous permet d’ajouter une photo et de dessiner dessus, ou de faire un croquis séparé. Nous n’avons pas essayé les outils de dessin."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -53,8 +53,8 @@
       "t": "Memos est un fil privé de notes courtes avec des listes de tâches, des tableaux et des tags, sur un ordinateur ou un serveur que vous gérez. Découvrez ce qu’implique le transfert d’Apple Notes."
     },
     "rev:memos:v.intro": {
-      "h": "7579e57ca0c7",
-      "t": "Memos rassemble de courtes notes et des listes de contrôle dans un flux consultable. En l’hébergeant vous-même, vous prenez en charge **la disponibilité et les sauvegardes de vos notes**."
+      "h": "329b036d5b8e",
+      "t": "En gérant vous-même votre flux de notes, vous devez **veiller à ce que chaque note reste disponible et sauvegardée**. Votre archive Apple Notes ne s’importera pas automatiquement non plus, et les listes partagées fonctionnent différemment."
     },
     "rev:memos:v.good[0]": {
       "h": "c133f401f7c1",
@@ -97,8 +97,8 @@
       "t": "Nous avons retiré la note de développement d’Apple Notes, car les dates des mises à jour de sécurité d’Apple correspondent aux versions de macOS et n’indiquent pas quand Notes a changé."
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "t": "Pour Memos, nous avons consulté sa documentation, son code publié et les avis des utilisateurs. Nous avons essayé d’importer des fichiers dans Apple Notes et créé une liste de contrôle d’exemple sur un Mac. Nous avons aussi utilisé "
+      "h": "4ffd84393340",
+      "t": "Pour Memos 26.11.3, nous avons consulté sa documentation, son code publié et les avis des utilisateurs. Nous avons essayé d’importer des fichiers dans Apple Notes et créé une liste de vérification sur un Mac. Nous avons également utilisé "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -125,8 +125,8 @@
       "t": "Ce que vous transférez"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "t": "Commencez par de nouvelles notes courtes et gardez vos archives Apple Notes à leur place."
+      "h": "75633ba39c0a",
+      "t": "**Commencez par de nouvelles notes.** Gardez votre archive Apple Notes là où elle se trouve."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,8 +141,8 @@
       "t": "Ne les ouvre pas"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "t": "La page d’import de Memos n’accepte qu’un fichier ZIP exporté par Memos. Nous avons essayé 10 notes Markdown publiées depuis Apple Notes sur Linux, et Memos les a toutes refusées en indiquant qu’il ne s’agissait pas de fichiers ZIP. Vous pouvez plutôt copier une note à la fois dans l’éditeur : le texte est bien enregistré."
+      "h": "a60323480796",
+      "t": "**Collez le texte une note à la fois.** L’importateur attend un fichier ZIP Memos. Il a donc refusé les dix fichiers Markdown Apple Notes sous Linux."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
@@ -229,8 +229,8 @@
       "t": "Memos est-il gratuit ?"
     },
     "rev:memos:qa[0][1]": {
-      "h": "05a44f218147",
-      "t": "Oui, dans son intégralité. Vous ne payez un serveur que si vous décidez d’en louer un."
+      "h": "943afb62d017",
+      "t": "**Oui, tout cela.** Vous ne payez pour un serveur que si vous décidez d’en louer un."
     },
     "rev:memos:qa[0][2]": {
       "h": "7950fcf0a7d4",
@@ -241,8 +241,8 @@
       "t": "Memos fonctionne-t-il sur mon téléphone ?"
     },
     "rev:memos:qa[1][1]": {
-      "h": "c052fdb93f94",
-      "t": "Oui, dans le navigateur du téléphone, à condition qu’il puisse accéder à l’ordinateur sur lequel Memos tourne. Si cet ordinateur est éteint, le navigateur ne peut pas accéder à vos notes. D’autres personnes ont aussi créé des applications mobiles, comme Moe Memos, qui fonctionne hors ligne."
+      "h": "5f9ad18d4bbc",
+      "t": "**Oui, dans le navigateur du téléphone, à condition qu’il puisse accéder à votre serveur.** Si cet ordinateur est éteint, votre navigateur ne peut pas accéder à vos notes, mais des applications tierces comme Moe Memos fonctionnent hors ligne."
     },
     "rev:memos:qa[1][2]": {
       "h": "70b6e727aea9",
@@ -277,8 +277,8 @@
       "t": "Memos peut-il numériser des documents ou prendre en charge l’écriture manuscrite ?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "t": "Vous pouvez dessiner un croquis, annoter une image ou joindre une photo d’une page. Nous n’avons pas essayé les outils de dessin et n’avons trouvé aucune fonction de numérisation dans le guide de Memos. Apple Notes propose les deux."
+      "h": "2b91951769aa",
+      "t": "**Pour numériser et écrire à la main directement dans une note, utilisez Apple Notes.** Memos permet de joindre une photo, d’y annoter ou de faire un croquis séparé, mais nous n’avons pas essayé ses outils de dessin."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -301,12 +301,12 @@
       "t": "Dans Memos, vous dessinez dans un croquis séparé ou sur une image, pas directement dans la note. Nous ne l’avons pas essayé."
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "t": "Le guide d’Apple indique que Notes peut importer un dossier entier de fichiers Markdown. Memos explique comment restaurer ses propres sauvegardes."
+      "h": "5756fdf9e208",
+      "t": "Apple Notes peut importer un dossier de fichiers Markdown. L’importateur de Memos attend son propre format de sauvegarde."
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "t": "Le guide d’Apple décrit l’exportation des notes une par une. Le format d’exportation de Memos utilise des fichiers Markdown pour les notes et des fichiers séparés pour les pièces jointes."
+      "h": "dbdc06133ed5",
+      "t": "Apple explique comment exporter une note à la fois. Une exportation Memos enregistre les notes sous forme de fichiers Markdown, avec les pièces jointes dans des fichiers séparés."
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",
@@ -379,6 +379,130 @@
     "gr:reviews/memos:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore évaluable"
+    },
+    "rev:memos:story:capture-and-platforms.heading": {
+      "h": "f95a3c545648",
+      "t": "Memos fonctionne-t-il bien sur Windows, Linux et les téléphones ?"
+    },
+    "rev:memos:story:capture-and-platforms.b[0].t[0]": {
+      "h": "93a6a5c43c84",
+      "t": "**Oui, il fonctionne dans n’importe quel navigateur sur Windows, Linux, Mac ou téléphone, à condition que l’appareil puisse accéder à votre serveur.** Apple Notes n’a pas d’application pour Windows ou Linux et s’utilise dans un navigateur via iCloud.com."
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[0]": {
+      "h": "40fb8e7902c5",
+      "t": "Vous pouvez coller des captures d’écran, enregistrer de l’audio (avec transcription si un administrateur connecte un service d’IA) ou publier une note avec un lien public. Les utilisateurs associent leur instance Memos auto-hébergée à "
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[1]": {
+      "h": "13afb0f8a715",
+      "t": "Moe Memos"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[2]": {
+      "h": "68b1e15406e7",
+      "t": " pour accéder à leurs notes hors ligne sur leur téléphone, ou se connectent à leur serveur via un VPN privé comme Tailscale ou WireGuard."
+    },
+    "rev:memos:story:capture-and-platforms.b[2].t[0]": {
+      "h": "1d006102654f",
+      "t": "**À savoir :** Memos n’enregistre pas automatiquement les modifications. Si vous oubliez d’enregistrer, vous risquez de les perdre. Et parcourir des années de notes dans un seul fil peut sembler lent. La version Agent-Native conserve toutes les notes dans un seul fichier SQLite local sur un Mac, sans serveur réseau."
+    },
+    "rev:memos:qa[5][0]": {
+      "h": "19bcc82cb1ad",
+      "t": "Puis-je ajouter un outil manquant à Memos ?"
+    },
+    "rev:memos:qa[5][1]": {
+      "h": "91224dc7708d",
+      "t": "**Carry unfinished et Split headings sont prêts à être utilisés comme mods.** Carry unfinished copie uniquement les tâches non cochées d’une note dans un nouveau mémo lié. Split headings transforme une longue note en plusieurs mémos liés, un par titre Markdown, après avoir affiché un aperçu."
+    },
+    "rev:memos:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "À propos des mods"
+    },
+    "rev:memos:rep:fb[0].love": {
+      "h": "7add24cebd5c",
+      "t": "**Apple Notes synchronise facilement un iPhone, un iPad et un Mac, et simplifie le partage.** Une personne dit que l’application « fonctionnait parfaitement sur tous ses appareils », et une autre trouve le partage « très simple, contrairement aux autres outils »."
+    },
+    "rev:memos:rep:fb[0].miss": {
+      "h": "d6e3a1d848e1",
+      "t": "**Modifications simultanées de listes et bugs des tableaux.** Une personne dit qu’une liste de courses partagée « est mise en pièces » lorsque deux personnes la modifient en même temps, et une autre signale que des lignes de tableau disparaissent sur ordinateur."
+    },
+    "rev:memos:rep:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notes et Rappels faisaient parfaitement l’affaire et fonctionnaient parfaitement sur tous les appareils"
+    },
+    "rev:memos:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:memos:rep:fb[0].q[1].text": {
+      "h": "8f157c85934c",
+      "t": "apple notes est vraiment bien dans la dernière version, et le partage est très simple contrairement aux autres outils. et gratuit, youpi"
+    },
+    "rev:memos:rep:fb[0].q[1].source": {
+      "h": "19fd1a0513ed",
+      "t": "Bluesky, avril 2023"
+    },
+    "rev:memos:rep:fb[0].q[2].text": {
+      "h": "99e66d46e8c4",
+      "t": "Je m’en sers pour partager des choses comme les listes de courses avec ma femme. Si je modifie quelque chose pendant qu’elle modifie aussi la liste, tout est mis en pièces."
+    },
+    "rev:memos:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:memos:rep:fb[0].q[3].text": {
+      "h": "cc7b66d00000",
+      "t": "Pourquoi Apple Notes fait ça sur ordinateur ? Quand on utilise des tableaux, les dernières lignes commencent à s’estomper. Ça arrive avec chaque tableau, dans chaque note. Ce problème existe depuis au moins 4 ans."
+    },
+    "rev:memos:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky, avril 2024"
+    },
+    "rev:memos:rep:fb[1].love": {
+      "h": "caa959342571",
+      "t": "**Memos met le temps au premier plan et reste facile à auto-héberger.** Un utilisateur dit que c’est la première application de notes qu’il adopte pleinement où le temps est une fonctionnalité à part entière. Une autre personne la trouve « agréable pour prendre rapidement des notes et noter ses idées »."
+    },
+    "rev:memos:rep:fb[1].miss": {
+      "h": "ce942a93958b",
+      "t": "**Listes de contrôle partagées, exportation et recherche d’anciennes notes.** Une personne dit que les autres ne peuvent pas cocher les éléments d’une liste partagée, une autre a eu du mal à comprendre comment exporter ses notes, et une troisième trouve difficile de retrouver d’anciennes notes dans un fil qui défile à l’infini."
+    },
+    "rev:memos:rep:fb[1].q[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "C’est la première application de prise de notes que j’ai adoptée pleinement qui semble faire du temps une fonctionnalité à part entière"
+    },
+    "rev:memos:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:memos:rep:fb[1].q[1].text": {
+      "h": "325f0ad65820",
+      "t": "C’est juste un Twitter personnel, agréable pour noter rapidement des idées et des pensées."
+    },
+    "rev:memos:rep:fb[1].q[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky, mars 2025"
+    },
+    "rev:memos:rep:fb[1].q[2].text": {
+      "h": "1dce1eeaab02",
+      "t": "La dernière fois que j’ai essayé usememos, je n’ai pas compris comment exporter les notes, et ça m’a laissé une mauvaise impression"
+    },
+    "rev:memos:rep:fb[1].q[2].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy, août 2025"
+    },
+    "rev:memos:rep:fb[1].q[3].text": {
+      "h": "971c46bbedec",
+      "t": "Je viens de découvrir que les autres utilisateurs de mon instance memos ne peuvent pas modifier les notes que j’ai partagées avec eux. Ils ne peuvent même pas cocher les cases des listes"
+    },
+    "rev:memos:rep:fb[1].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:memos:note:same-notes-everywhere": {
+      "h": "ff0f2b6476b3",
+      "t": "Apple Notes se synchronise automatiquement sur vos appareils Apple dès que iCloud est activé. Memos auto-hébergé s’ouvre dans n’importe quel navigateur pouvant accéder à votre serveur, tandis que la version Agent-Native conserve les notes sur un seul Mac."
+    },
+    "rev:memos:note:format-text": {
+      "h": "b2783f07f8ea",
+      "t": "Les deux proposent des titres, du texte en gras et des listes. Memos dispose d’une barre d’outils de mise en forme et de raccourcis, ainsi que de Markdown."
     }
   }
 }

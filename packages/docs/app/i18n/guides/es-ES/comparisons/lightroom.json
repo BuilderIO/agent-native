@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "20b5a054cacb",
-      "t": "Tus originales son solo una parte de tu biblioteca de fotos. Trasladar **años de valoraciones, ediciones y colores ajustados con cuidado** desde Lightroom es otra tarea."
+      "h": "00aa2c6d1e5d",
+      "t": "¿Qué pasa con **años de valoraciones y ediciones** cuando sacas tus fotos de Lightroom?"
     },
     "alt:lightroom:overview": {
       "h": "e47e2a8f1ea3",
@@ -345,12 +345,12 @@
       "t": "**Guarda una copia de seguridad.** Sus creadores la describen como software alfa y no guarda una segunda copia en línea."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
-      "h": "86bfc202cfee",
-      "t": "Pensé que LightCraft era guay hasta que probé las máscaras. Era realmente malo."
+      "h": "3e3277e3245e",
+      "t": "El resultado no es el mismo, aunque uses el mismo ajuste preestablecido y la misma foto. En la mayoría de los casos se aprecia la diferencia."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7f2825c9ab6a",
+      "t": "manuelrossi.com, 2026"
     },
     "alt:lightroom:app:lightcraft.rev.clip.alt": {
       "h": "353ac53682c5",
@@ -509,8 +509,8 @@
       "t": "**Traslada primero una sesión terminada** y conserva la biblioteca de Lightroom hasta comprobar que las copias coinciden."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "2a1d37db23f6",
-      "t": "La lectura de catálogo y XMP viene de la documentación de los creadores y no se probó. Los resultados RAW son prácticos. Algunos archivos Nikon, Olympus y OM System se abren solo como vistas previas en LightCraft."
+      "h": "12287c6962b9",
+      "t": "Abrimos archivos RAW, pero no probamos la importación de catálogos ni de XMP. LightCraft solo abre algunos archivos de Nikon, Olympus y OM System como vistas previas."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -533,32 +533,32 @@
       "t": "20 de 20 abiertas"
     },
     "alt:lightroom:compat.table.row[0].c[2]": {
-      "h": "ec3c58572c48",
-      "t": "Las 20 se exportaron a tamaño completo. XMP conserva las valoraciones, las etiquetas, los tags, la exposición y el recorte, pero no se puede abrir un catálogo de Classic. Con +0.5 en vez de +0.7, 19 de 20 se veían más oscuras que en la vista previa (una mucho más oscura) y dos se veían más frías."
+      "h": "88ee7f717ace",
+      "t": "Las 20 se exportaron a tamaño completo. XMP conserva las valoraciones, las etiquetas, las palabras clave, la exposición y el recorte, pero **un catálogo de Classic no se puede abrir**. Con +0.5 en lugar de +0.7, 19 de 20 se veían más oscuras que en la vista previa (una, mucho más oscura) y dos se veían más frías."
     },
     "alt:lightroom:compat.table.row[1].c[0]": {
       "h": "470e7dfc7529",
       "t": "El escritorio importa catálogos Classic"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "03503d5da6ad",
-      "t": "Los archivos grandes hacen fallar la edición web"
+      "h": "ff2a53a068aa",
+      "t": "Las exportaciones RAW grandes bloquearon la aplicación web"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "efdfb6370205",
-      "t": "Las Colecciones inteligentes se convierten en álbumes normales. Las cinco fotos individuales de hasta 42 MP se exportaron a tamaño completo. Las cuatro de 45 a 60 MP bloquearon la aplicación web, al igual que 6 de 8 exportaciones por lotes que incluían una foto de 42 MP."
+      "h": "2231e90d98dc",
+      "t": "Las colecciones inteligentes se convierten en álbumes normales. Las cinco fotos individuales de hasta 42 MP se exportaron a tamaño completo. **Las cuatro de 45 a 60 MP bloquearon** la aplicación web, al igual que 6 de 8 lotes que contenían una foto de 42 MP."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "e5326f9e8e28",
-      "t": "Transferencia de catálogo desconocida"
+      "h": "fadeeb627d97",
+      "t": "No se ha confirmado la importación de catálogos"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
       "t": "20 de 20 abiertas"
     },
     "alt:lightroom:compat.table.row[2].c[2]": {
-      "h": "29f9de769d99",
-      "t": "RawTherapee abrió 20 fotos RAW desde una carpeta, aplicó el cambio de exposición y exportó las 20 como JPEG a tamaño completo. La transferencia del catálogo y de los cambios sigue sin probarse."
+      "h": "540614a1f0cd",
+      "t": "RawTherapee abrió 20 fotos RAW de una carpeta y **exportó las 20 como JPEG a tamaño completo** tras cambiar la exposición. No hemos probado a transferir un catálogo ni las ediciones."
     },
     "alt:lightroom:cred[0].text": {
       "h": "a27a4e22587f",
@@ -873,12 +873,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:lightroom:fb[1].q[1].text": {
-      "h": "86bfc202cfee",
-      "t": "Pensé que LightCraft era guay hasta que probé las máscaras. Era realmente malo."
+      "h": "ffdb036ffaa3",
+      "t": "El enmascarado aún necesita mejorar: la máscara automática del fondo está muy lejos del nivel de madurez de Lightroom, y algunas opciones requieren conectar una IA, cosa que no hice."
     },
     "cmp:lightroom:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "66ed94fbf1cf",
+      "t": "Cameraderie, 2026"
     },
     "cmp:lightroom:trial.summary": {
       "h": "63b2390185d8",

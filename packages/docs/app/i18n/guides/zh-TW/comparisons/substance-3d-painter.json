@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "d558cd823de8",
-      "t": "**試試 TextureCraft，用熟悉的圖層和遮罩繪製新模型。** 如果要修改現有作品，請繼續使用 Painter，因為這些替代方案都無法開啟我們的 SPP 專案。"
+      "h": "38c1a784c02d",
+      "t": "畫一個新道具，是試用 Painter 替代方案的方法之一。**你也能接手舊專案，並保留所有圖層和遮色片嗎？**"
     },
     "alt:substance-3d-painter:overview": {
       "h": "c40d2ce5a2cf",
       "t": "TextureCraft 的專案格式可能會改變，因此也請匯出完成的圖片。ArmorPaint 的現成應用程式售價為 $19；如果您想自行製作材質，Material Maker 會很合適。"
     },
     "alt:substance-3d-painter:orig.intro": {
-      "h": "e7fbac1fa690",
-      "t": "Adobe 用來把材質畫到 3D 模型上的應用程式，廣泛用於遊戲和電影。"
+      "h": "ed8d317a5631",
+      "t": "Adobe 推出的應用程式，可將**材質繪製到 3D 模型上**，廣泛用於遊戲和電影製作。"
     },
     "alt:substance-3d-painter:orig.good": {
       "h": "40bf606d14ab",
@@ -25,8 +25,8 @@
       "t": "Substance 3D Painter 中的綠色繪畫機器和顏料罐，左側是材質，右側是圖層"
     },
     "alt:substance-3d-painter:orig.rev.intro": {
-      "h": "65f07bda3151",
-      "t": "有了 Substance 3D Painter，你轉動模型，直接在上面繪畫。把生鏽金屬放上機器人，鏽會自己找到邊緣。你建立圖層的方式很像 Photoshop，只差每個圖層也可以有光澤、粗糙或凸起。Steam 的單次購買涵蓋 Painter 2026。"
+      "h": "dcfaa375a7c0",
+      "t": "Substance 3D Painter 可讓你**直接在 3D 模型上分層繪製**，控制顏色、粗糙度、光澤和高度。邊緣磨損與污垢遮罩會自動配合每個道具。"
     },
     "alt:substance-3d-painter:orig.rev.good[0]": {
       "h": "6c2e4679d53f",
@@ -77,8 +77,8 @@
       "t": "Steam 上的 Painter"
     },
     "alt:substance-3d-painter:app:texturecraft.intro": {
-      "h": "c400e66a7198",
-      "t": "一款免費的 3D 模型繪畫應用程式，具備圖層、遮罩和會在邊緣磨損的材質。"
+      "h": "7bea475f0161",
+      "t": "免費的 3D 模型繪製應用程式，具備**圖層、遮色片，以及會在邊緣磨損的材質**。"
     },
     "alt:substance-3d-painter:app:texturecraft.good": {
       "h": "a9b16049c901",
@@ -101,24 +101,24 @@
       "t": "TextureCraft 渲染的復古相機，帶黑色皮革、緞面金屬和棕褐色背帶"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
-      "h": "bad6da6b3299",
-      "t": "**磨損可以跟隨邊緣。**在相機模型上，TextureCraft 的命令列工具讓鏡頭邊緣露出底層金屬。"
+      "h": "dd4e185485f3",
+      "t": "**磨損效果可以沿著邊緣呈現。**在相機模型上，TextureCraft 的邊緣磨損產生器讓鏡頭邊框周圍露出金屬。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "t": "**筆觸不會止於接縫。**TextureCraft 的指南說，筆觸會跨過平面紋理剪開的地方延續，不會在模型另一側留下痕跡。"
+      "h": "19bea17948c5",
+      "t": "**一筆就能跨越接縫繪製。**TextureCraft 表示，筆刷會沿著平面紋理上的切線跨過表面，不會在模型另一側留下痕跡。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "t": "**AI 代理程式也能幫忙。**TextureCraft 的指南說，代理程式可以烘焙貼圖、新增圖層、繪畫和匯出，這對要以相同方式完成三十個箱子特別有幫助。"
+      "h": "cb3a07ad6fd7",
+      "t": "**代理程式可以在多個道具上重複套用同一種效果。**TextureCraft 列出烘焙貼圖、新增圖層、繪製和匯出等代理程式可執行的工作。我們沒有使用代理程式就完成了相機模型。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",
       "t": "**如果模型無法開啟，請試試 File > New Project。** 在 Mac 上，有個 OBJ 檔案無法直接在 TextureCraft 中開啟，這個方法成功了。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "fc37fe987b90",
-      "t": "**大型檔案要預留空間。**一位使用者回報，TextureCraft 0.3 專案若有四個大型紋理分塊和幾個圖層，會超過 1 GB。"
+      "h": "a9855e976d14",
+      "t": "**大型檔案需要預留空間。**有位使用者回報，包含四張大型貼圖磚塊和幾個圖層的 TextureCraft 專案，大小超過 1 GB。"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -153,8 +153,8 @@
       "t": "TextureCraft 文件"
     },
     "alt:substance-3d-painter:app:armorpaint.intro": {
-      "h": "bd7802a88770",
-      "t": "ArmorPaint 可讓您直接在模型上繪製，一次購買需 $19；如果您自行建置，則可免費使用。"
+      "h": "90da9c65c490",
+      "t": "ArmorPaint 讓你**一次付費 $19，就能直接在模型上繪製**；如果自行建置，也可以免費使用。"
     },
     "alt:substance-3d-painter:app:armorpaint.good": {
       "h": "ddab9fff66f6",
@@ -225,8 +225,8 @@
       "t": "ArmorPaint 下載頁面"
     },
     "alt:substance-3d-painter:app:material-maker.intro": {
-      "h": "34b4953e10c1",
-      "t": "一款免費應用程式，用相連區塊建立材質，也能把它畫到模型上。"
+      "h": "964c143d1b2a",
+      "t": "免費的應用程式，可**用相連的積木建立材質**，也能將材質繪製到模型上。"
     },
     "alt:substance-3d-painter:app:material-maker.good": {
       "h": "86e51679bba2",
@@ -325,8 +325,8 @@
       "t": "TextureCraft 對 Painter 檔案的計畫"
     },
     "alt:substance-3d-painter:compat.table.takeaway": {
-      "h": "eb003bd1829f",
-      "t": "在 Painter 中完成 SPP 專案，把 SPP 檔案留作可編輯的原始檔。"
+      "h": "50f1a772251c",
+      "t": "**在 Painter 中完成 SPP 專案**，並保留 SPP 檔案作為可編輯的原始檔。"
     },
     "alt:substance-3d-painter:compat.table.col[0]": {
       "h": "900711459e7b",
@@ -361,8 +361,8 @@
       "t": "填充圖層匯入未試"
     },
     "alt:substance-3d-painter:compat.table.row[1].c[2]": {
-      "h": "57fbfb6e2c04",
-      "t": "製作者說，紋理貼圖資料夾會匯入為一個填充圖層，留在原始圖層和遮罩之後。我們尚未用 Painter 匯出試過。"
+      "h": "7c1d32e98486",
+      "t": "開發者表示，匯入一個包含紋理貼圖的資料夾後，會將它合併成單一填滿圖層，**原有的圖層和遮色片則會消失**。我們尚未用 Painter 匯出檔案測試這項功能。"
     },
     "alt:substance-3d-painter:compat.table.row[2].c[0]": {
       "h": "4562eafefbaf",
@@ -388,41 +388,89 @@
       "h": "886f57b700e0",
       "t": "它的程式碼只載入它自己的兩種專案類型，所以 Painter 專案要在它自己的格式中從模型重新開始。"
     },
+    "orig:substance-3d-painter:plans": {
+      "h": "59000196b8ee",
+      "t": "Adobe 以每月 $59.99 的價格，在 Substance 3D Collection 中販售 Painter。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；你也可以**直接買斷 2026 版本，價格為 $199.99**，並享有持續至 2027 年 3 月的更新。資料查核日期：2026 年 12 月。"
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "查看所有 Substance 3D Painter 替代方案"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "Substance 3D Painter 中，一台綠色繪畫機器旁放著幾罐顏料，左側是材質，右側是圖層"
+    },
+    "orig:substance-3d-painter:perf.summary": {
+      "h": "be6f7b96f4ea",
+      "t": "ArmorPaint **整體完成速度最快**，1.7 秒開啟雕刻模型，2.6 秒烘焙 4K 陰影貼圖。TextureCraft 匯出三張 4K 遊戲紋理最快（2.1 秒；ArmorPaint 為 2.6 秒，Material Maker 為 6.4 秒）；烘焙則在 TextureCraft 花了 5.7 秒，在 Material Maker 花了 25 秒。\n\nArmorPaint 加入比較前，TextureCraft 原本拿到 A，因為評分會將各應用程式的每項工作時間與最快者比較。我們沒有計時 Substance 3D Painter，因為它需要登入 Adobe 帳戶。"
+    },
+    "orig:substance-3d-painter:perf.scope": {
+      "h": "8b2c72547a14",
+      "t": "Linux 上三項工作的中位時間：3D 網格、4K GPU 烘焙，以及 4K PBR 匯出（NVIDIA L4）；TextureCraft 和 Material Maker 各測五輪，ArmorPaint 測三輪 · 2026 年 12 月 26 日"
+    },
+    "orig:substance-3d-painter:perf.method": {
+      "h": "03d4ab3b56e6",
+      "t": "我們在 2026 年 12 月 26 日為 TextureCraft 0.7.4 和 Material Maker 1.8 各進行五輪交替測試，並為 ArmorPaint 1.1 進行三輪測試。ArmorPaint 在同類型的第二台 Linux 機器上另行計時；我們先在該機器上確認 Material Maker 的時間與先前中位數相符：8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s，差異皆在 0.7% 以內。三款應用程式都原生執行於 Ubuntu 24.04 Linux，使用 NVIDIA L4 GPU 上的 Vulkan（16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM、驅動程式 595.112.07、1920x1080 Xorg 顯示器，未使用瀏覽器），每次只開啟一款應用程式，並在全新程序中使用已暖機的 Vulkan 著色器快取，處理同一個自製的 65,536 個三角形雕刻球體，其凹槽和凹洞較深，並具備完整的單一圖塊 UV。ArmorPaint 1.1 是我們使用其公開原始碼的 26.11 標籤自行建置的 Release 版本，啟用了 Vulkan 光線追蹤，未修改程式碼。每款應用程式都採用中間值計時，每項工作允許 0.1 秒誤差，不扣分；只有至少一款應用程式耗時達一秒以上的工作才納入計分。開啟網格的計時會持續到 2048 像素的繪製視窗顯示雕刻模型並穩定為止：ArmorPaint 和 TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間）；Material Maker 則加上其 New paint project 對話框在 2048x2048 設定下的兩段等待時間。模型顯示並靜止、可以開始繪製時，開啟計時就結束。TextureCraft 還需等待著色器訊息消失；另外三次檢查開啟時，訊息都已經消失。烘焙以 4096x4096 解析度對每個紋素發射 64 條 Vulkan GPU 光線，不使用降噪或反鋸齒，直到磁碟上確認有 8 位元 4096x4096 PNG 為止（TextureCraft 和 Material Maker 的光線距離為 3.555 個世界單位；ArmorPaint 則透過 Radius 0.36 設為 3.6，因為滑桿只接受小數點後兩位）。每輪在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，我們都先選好輸出資料夾再按 Bake，並等到 4K PNG 寫入磁碟且對話框回到閒置狀態；TextureCraft 的烘焙時間則包含在 3D 檢視中烘焙和匯出 8 位元 PNG。匯出時會寫入三張 4096x4096、8 位元 sRGB Unreal Engine PBR PNG（Base Color 或 Albedo、Normal，以及一張 ORM 貼圖，其中 Red 為已烘焙的 4K 環境光遮蔽、Green 為粗糙度、Blue 的 Metallic 值為零），直到磁碟上的檔案不再變動。"
+    },
+    "orig:substance-3d-painter:perf.limits": {
+      "h": "5bc59371e43e",
+      "t": "我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此未納入這次 Linux 測試。ArmorPaint 1.1 是我們使用公開原始碼的 26.11 標籤自行建置的 Linux 版本，未修改程式碼，並在同類型的第二台機器上另行計時（其他兩款應用程式各測五輪，ArmorPaint 測三輪）。在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，GPU 烘焙前必須先選擇輸出資料夾；其 Radius 滑桿只接受小數點後兩位（因此使用 3.6 個世界單位，而不是 3.555）。Material Maker 1.8 的繪製視窗預設上限為 2048 像素（4096 像素的繪製專案會顯示黑色剪影），所以三款應用程式都以 2048 像素繪製設定開啟網格。Material Maker 1.8 的繪製專案匯出功能不論專案解析度，一律輸出 128x128 PNG（這是繪製匯出指令碼的錯誤），所以 Material Maker 是從連接已烘焙 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。五輪測試中，我們都在計時的匯出完成後，立即讓 Material Maker 再匯出一次。我們只計算第一次；即使第二次花了兩倍時間，Material Maker 的評級仍是 D。各款應用程式的環境光遮蔽貼圖亮度略有不同，因為它們的計算和儲存方式不同（ArmorPaint 平均值 202.8、TextureCraft 平均值 208.2、Material Maker 平均值 230.0），而且各應用程式處理貼圖邊緣填補及表面光線偏移的方式也不同。這項測試只涵蓋一個 65,536 個三角形的單一圖塊網格和一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊可能會有不同結果。"
+    },
+    "orig:substance-3d-painter:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "較小的紋理能省下多少記憶體？"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "**在這個 TextureCraft 範例中，長寬都減半，估算用量就會減少四分之三。**Budget maps 模組估算的是紋理所需的記憶體，不是整個場景的用量。我們尚未在遊戲引擎中檢查匯出結果。"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "TextureCraft 的 Budget maps 視窗，顯示完整解析度為 9.33 MB，半解析度為 2.33 MB"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "Budget maps 模組"
+    },
     "cmp:substance-3d-painter:gridIntro": {
       "h": "844dbea665ec",
       "t": "**TextureCraft 列出了繪畫者日常的大多數工具。**ArmorPaint 具備基礎功能，從遮罩到烘焙和遊戲匯出都有。Material Maker 讓你在同一應用程式中建立重複圖案並用它繪畫。"
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "189fe6823565",
-      "t": "**如果您會和團隊分享專案，或還有舊專案要完成，請繼續使用 Substance 3D Painter。**\n\n如果您能接受早期版本，可以試試 TextureCraft 來製作自己的新道具。請保留作品副本，因為它的檔案格式仍可能改變。\n\n如果您比較想一次付一點錢，買一款已超過 1.0 版的應用程式，可以看看 ArmorPaint。在 Linux 上製作磨損邊緣時，我們用烘焙貼圖當作遮罩。\n\n如果您喜歡製作材質，而且只是偶爾繪圖，可以看看 Material Maker。"
+      "h": "692fc5480a5d",
+      "t": "**如果你要和團隊分享專案，或還有舊專案要完成，請繼續使用 Substance 3D Painter。**這些替代方案都無法開啟我們的 SPP 專案。\n\n**如果你想在新道具上使用熟悉的圖層和遮罩，可以試試 TextureCraft**，前提是你能接受早期版本。請保留工作副本，因為它的檔案格式可能還會變更。\n\n**如果你比較想一次付費購買已超過 1.0 版的 App，可以看看 ArmorPaint**；或者，如果你喜歡製作材質、偶爾才繪圖，可以**選擇 Material Maker**。"
     },
     "cmp:substance-3d-painter:method": {
-      "h": "e0688afad137",
-      "t": "在 Mac 上多檢查了四項工具，包括貼圖烘焙和磨損邊緣之後，我們給 Material Maker 的功能評為 D。\n\nSubstance 3D Painter 的功能資訊取自 Adobe 文件。Painter 是 SPP 檔案的參考標準。\n\n我們在 Linux 上用 TextureCraft 0.7.3 命令列工具、從原始碼建置的 ArmorPaint tag 26.11，以及 Material Maker 1.8，嘗試開啟相同的 12 個已公開專案。沒有任何一個成功開啟。\n\n我們沒有在 TextureCraft 網頁版測試 SPP 檔案。Get 會安裝 TextureCraft 網頁版（0.7.3）。\n\n我們使用 TextureCraft 0.7.4，透過命令列工具匯入相機模型、烘焙貼圖、使用遮罩和磨損邊緣加入皮革、金屬和玻璃，並進行算圖。這涵蓋 16 個項目中的四項：圖層和遮罩、邊緣磨損材質、從模型烘焙貼圖，以及寫實預覽。其餘 12 項來自開發者文件和原始碼。我們也在 Mac 應用程式中開啟了完成的相機模型。OBJ 檔案的替代開啟方式則是在 Mac 上使用 TextureCraft 0.7.3 測試。\n\nArmorPaint 在 2026 年推出 1.0 版。我們在 Linux 上從原始碼建置 ArmorPaint 1.1，並測試圖層、遮罩、烘焙、匯出和紋理平鋪。我們尚未購買 $19 的應用程式。\n\n我們在 Linux 和 Mac 上檢查了 Material Maker 1.8。在 Linux 上，我們測試遮罩、填滿平面配置中的一個部分，以及彎曲圖片來貼合表面。在 Mac 上，我們檢查烘焙、邊緣磨損、工作室色彩設定和寫實預覽。它的 Load 視窗和專案讀取器只接受 .ptex 和 .mmpp 檔案。每個項目都會說明我們測試了什麼，其餘資訊來自各應用程式的手冊和原始碼。\n\n我們會計算兩次功能評分，第一次略過未知項目，第二次則把未知項目算作缺少。如果兩次的字母評等相同，就採用較低的分數。如果評等不同，或超過五分之一的功能未知，就不給評等。功能評等涵蓋 16 項工具：完整支援得一分，部分支援得半分，每項工具的權重相同。由於我們無法在 Substance 3D Painter 中測試直接在模型上繪圖，因此沒有把這項功能列入功能表格。我們在 Linux 上使用 NVIDIA L4 GPU，以相同的 65,536 個三角形網格和 4K 工作測量 TextureCraft 0.7.4 和 Material Maker 1.8 的時間；Substance 3D Painter 需要登入 Adobe 帳戶，因此沒有納入這次 Linux 測試。我們仍在測量自行建置的 ArmorPaint 1.1（tag 26.11）Linux 原始碼版本。相機模型是 Rajil Jose Macatangay 在 Poly Haven 發布的 Camera 01。最後更新於 2026 年 12 月。"
+      "h": "fd5df6cca723",
+      "t": "我們在 Mac 上又檢查了四項工具，包括貼圖烘焙和邊緣磨損，因此給 Material Maker 的功能評等為 D。\n\nSubstance 3D Painter 的功能資訊取自 Adobe 文件。Painter 是 SPP 檔案的參考標準。\n\n我們在 Linux 上用 TextureCraft 0.7.3 命令列工具、從原始碼以 tag 26.11 建置的 ArmorPaint，以及 Material Maker 1.8，測試了相同的 12 個公開專案。三者都無法開啟。\n\n我們沒有在 TextureCraft 網頁版中測試 SPP 檔案。Get 會安裝 TextureCraft 網頁版（0.7.3）。\n\n我們使用 TextureCraft 0.7.4，以命令列工具匯入相機模型、烘焙貼圖、加入皮革、金屬和玻璃材質與遮罩及邊緣磨損，最後進行渲染。這涵蓋 16 個項目中的 4 個：圖層和遮罩、邊緣磨損材質、從模型烘焙貼圖，以及擬真預覽。其餘 12 項依據開發者文件和原始碼評估。我們也在 Mac App 中開啟完成的相機模型。我們在 Mac 上使用 TextureCraft 0.7.3 測試 OBJ 替代做法。TextureCraft 0.7.3 版的更新說明新增 Mac 和 Linux 的筆壓支援，並停用了被懷疑會導致 Windows 啟動時當機的記憶體檢查；該當機問題曾出現在 0.7.0 至 0.7.2 版。有位使用者回報，包含四張大型貼圖磚塊的專案超過 1 GB，這則回報來自 TextureCraft 0.3。\n\nArmorPaint 在 2026 年推出 1.0 版。我們在 Linux 上從原始碼建置 ArmorPaint 1.1，並測試圖層、遮罩、烘焙、匯出和貼圖磚塊。我們尚未購買 $19 的 App。\n\n我們在 Linux 和 Mac 上檢查了 Material Maker 1.8。在 Linux 上，我們測試了遮罩、填滿平面配置中的單一區塊，以及將圖片彎曲貼合表面。在 Mac 上，我們檢查了烘焙、邊緣磨損、攝影棚色彩設定和擬真預覽。它的 Load 視窗和專案讀取器只接受 .ptex 和 .mmpp 檔案。每個項目都會說明我們測試的內容，其餘資訊來自各 App 的手冊和原始碼。\n\n我們會計算兩次功能分數：第一次略過未知項目，第二次將未知項目視為缺少功能。如果兩次的等級相同，就採用較低的分數。如果等級不同，或超過五分之一的功能未知，我們就不給評等。功能評等涵蓋 16 項工具：完整支援得 1 分，部分支援得 0.5 分，每項工具的權重相同。我們沒有把直接在模型上繪製列入功能表，因為無法在 Substance 3D Painter 中測試。我們在 Linux 上使用 NVIDIA L4 GPU，以相同的 65,536 個三角形網格和 4K 工作，測量 TextureCraft 0.7.4、Material Maker 1.8（五輪），以及我們自行建置、沒有修改程式碼的 ArmorPaint 1.1 Linux 版（tag 26.11，三輪；在另一台相同規格的 Linux 電腦上測試，Material Maker 的結果相差在 0.7% 以內）。Substance 3D Painter 需要登入 Adobe 帳戶，因此沒有納入這項 Linux 測試。相機模型是 Rajil Jose Macatangay 製作、取自 Poly Haven 的 Camera 01。最後更新於 2026 年 12 月。"
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
       "t": "TextureCraft 的路線圖說，它沒有讀取 Painter 的 .spp 檔案的讀取器。ArmorPaint 沒有列出 .spp 檔案。Material Maker 的 Load 窗口只提供它自己的專案格式。"
     },
     "cmp:substance-3d-painter:row:layer-masks.note": {
-      "h": "95f2d50dbae6",
-      "t": "用遮罩把圖層限制在模型的一部分。在 TextureCraft 命令列工具中，遮罩讓皮革保持在相機金屬頂蓋下方。在 Linux 上，遮罩在 ArmorPaint 中隱藏了鞋上的金色扣件，Material Maker 中新增了遮罩圖層。"
+      "h": "788b767559a0",
+      "t": "使用遮罩將圖層限制在模型的部分區域。在 TextureCraft 中，遮罩讓皮革只出現在相機的金屬頂部下方。在 Linux 上，我們用遮罩隱藏 ArmorPaint 中鞋子的金色扣件，並在 Material Maker 中新增了遮罩圖層。"
     },
     "cmp:substance-3d-painter:row:mesh-map-baking.note": {
-      "h": "c1ebd5439344",
-      "t": "烘焙記錄表面曲率等細節，讓遮罩能跟隨邊緣。相機模型是用 TextureCraft 命令列工具烘焙的。ArmorPaint 內含的外掛在 Linux 上烘焙了鞋子的三張貼圖。在 Mac 的 Material Maker 1.8 中，一個測試模型烘焙乾淨。另一個給了我們空白貼圖而無警告，所以繪畫前請檢查結果。"
+      "h": "646bd2addf63",
+      "t": "烘焙會記錄表面曲率等細節，讓遮罩可以沿著邊緣貼合。TextureCraft 烘焙了我們的相機模型；ArmorPaint 內建的外掛程式則在 Linux 上烘焙了鞋子的三張貼圖。在 Mac 上使用 Material Maker 時，一個測試模型順利烘焙，另一個則產生空白貼圖，且沒有警告，因此繪製前請先檢查結果。"
     },
     "cmp:substance-3d-painter:row:export-presets.note": {
       "h": "a8b9f639866b",
       "t": "Adobe 和 TextureCraft 列出了 Unreal、Unity 和 Roblox 的預設值。TextureCraft 也列出了 Godot 4。用 ArmorPaint 的 Unreal 和 Unity 預設值在 Linux 上匯出，保留了金屬和粗糙度資訊在預期的通道中。我們沒有執行任何一款引擎。Material Maker 列出了 Unreal、Unity 和 Godot。"
     },
     "cmp:substance-3d-painter:row:pen-pressure.note": {
-      "h": "02f6dbb8010a",
-      "t": "Adobe 的文件說明筆刷大小和流量的筆壓。TextureCraft 的發布說明指出 0.7.3 加入 Mac 和 Linux 支援。它的指南仍把桌面瀏覽器列為不支援。ArmorPaint 和 Material Maker 都能把筆壓用於大小、不透明度和硬度。我們尚未試過筆。"
+      "h": "ce79827558f0",
+      "t": "Adobe 文件說明筆壓可用來控制筆刷大小和流量。TextureCraft 的更新說明列出 Mac 和 Linux 支援，但使用指南仍指出不支援桌面瀏覽器。ArmorPaint 和 Material Maker 可用筆壓控制大小、不透明度和硬度。我們尚未測試手寫筆。"
     },
     "cmp:substance-3d-painter:row:smart-materials.note": {
-      "h": "b870cff1c9f7",
-      "t": "Adobe 的文件說明 Metal Edge Wear 產生器。TextureCraft 的命令列工具用邊緣磨損遮罩在鏡頭周圍露出金屬光澤。Linux 上的 ArmorPaint 用烘焙貼圖當遮罩得到亮邊，這是變通方法。Mac 上的 Material Maker 只用在應用程式外手工製作的遮罩得到磨損邊緣。"
+      "h": "da57a78ffa42",
+      "t": "Adobe 文件有說明 Metal Edge Wear 產生器。TextureCraft 使用邊緣磨損遮罩，讓相機鏡頭周圍露出鎳金屬。ArmorPaint 在 Linux 上利用烘焙貼圖作為遮罩，做出明亮邊緣，這是替代做法。Material Maker 在 Mac 上只能透過手動製作並在 App 外連接的遮罩，做出磨損邊緣。"
     },
     "cmp:substance-3d-painter:row:udim-tiles.note": {
       "h": "123963d2ba69",
@@ -453,8 +501,8 @@
       "t": "Painter 和 TextureCraft 讓你在自由旋轉和保持水平的相機之間切換。ArmorPaint 的相機能傾斜到顛倒，但不能翻滾。Material Maker 沒有自由模式。"
     },
     "cmp:substance-3d-painter:row:path-tracing.note": {
-      "h": "9679e746e168",
-      "t": "Adobe 的文件說明 Iray 渲染器。TextureCraft 的命令列工具渲染了相機。ArmorPaint 的渲染器需要支援光線追蹤的顯示卡或 Apple 晶片，我們尚未執行它。在 Mac 的 Material Maker 中沒有找到路徑追蹤預覽。"
+      "h": "fb4cd981ce06",
+      "t": "Adobe 文件有說明 Iray 渲染器。TextureCraft 順利渲染了相機模型。ArmorPaint 的渲染器需要支援光線追蹤的顯示卡或 Apple silicon，我們尚未執行它。在 Mac 上的 Material Maker 中，沒有找到路徑追蹤預覽。"
     },
     "cmp:substance-3d-painter:row:alembic-models.note": {
       "h": "ac93bc912fea",
@@ -465,40 +513,40 @@
       "t": "TextureCraft 會顯示 OpenColorIO 設定，但無法讓您使用。ArmorPaint 可以載入色彩查找表，但我們無法確認它是否支援 OpenColorIO 設定。在 Mac 版 Material Maker 中，我們沒有找到 OpenColorIO 設定。"
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "af2140b8bcc8",
-      "t": "有人說 0.7.0 到 0.7.2 在他們的個人電腦啟動時就關閉了。0.7.3 版停用了被懷疑是那些當機原因的記憶體檢查。"
+      "h": "22d8b4dc0e3a",
+      "t": "**早期版本仍有不順手之處。**有位使用者覺得一些重要的筆刷控制項不容易找到，另一位則在 Windows 上遇到啟動當機，後續更新移除了被懷疑有問題的記憶體檢查。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "1ec690ec0c94",
-      "t": "TextureCraft 桌面應用程式**烘焙陰影到紋理時最省時間**。它大約花六秒，Material Maker 則要 25 秒；如果您經常修改模型，這個差異會很明顯。\n\nTextureCraft 開啟模型和匯出遊戲紋理也更快。我們仍在測量 ArmorPaint 的時間。Painter 需要登入 Adobe 帳戶，因此我們沒有測量它的時間。"
+      "h": "be6f7b96f4ea",
+      "t": "ArmorPaint **整體完成速度最快**，1.7 秒開啟雕刻模型，2.6 秒烘焙 4K 陰影貼圖。TextureCraft 匯出三張 4K 遊戲紋理最快（2.1 秒；ArmorPaint 為 2.6 秒，Material Maker 為 6.4 秒）；烘焙則在 TextureCraft 花了 5.7 秒，在 Material Maker 花了 25 秒。\n\nArmorPaint 加入比較前，TextureCraft 原本拿到 A，因為評分會將各應用程式的每項工作時間與最快者比較。我們沒有計時 Substance 3D Painter，因為它需要登入 Adobe 帳戶。"
     },
     "cmp:substance-3d-painter:trial.method": {
-      "h": "d6c7e0611d3a",
-      "t": "我們於 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 電腦上測量 TextureCraft 0.7.4 和 Material Maker 1.8 的時間（兩者都是原生 Linux 版本，在 NVIDIA L4 上使用 Vulkan，未使用瀏覽器）。這台電腦配備 16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM 的 NVIDIA L4 GPU，以及 1920x1080 Xorg 顯示器。兩款應用程式都使用同一個自行製作的 65,536 個三角形雕刻球體模型，模型帶有深凹槽和凹洞，並使用完整的單一 UV 貼圖。每款應用程式都以交替順序執行三項工作五次，每次只開啟一款應用程式，並使用新的處理程序和已暖機的 Vulkan 著色器快取；採用中間值。每項工作會扣除十分之一秒，只有至少一款應用程式需要一秒或以上的工作才會計入。開啟網格的計時會持續到 2048 像素繪圖視窗顯示雕刻模型並穩定為止：TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間），Material Maker 則會加上 New paint project 對話方塊在 2048x2048 設定下的兩次等待時間。烘焙會以 4096x4096 解析度，每個像素使用 64 條 Vulkan GPU 光線，光線距離為 3.555 個世界單位（也就是網格完整邊界框的對角線），不使用降噪或反鋸齒；計時到磁碟上確認有 8 位元 4096x4096 PNG 檔案為止（TextureCraft 的時間包含在著色 3D 檢視中烘焙，以及匯出 8 位元 PNG）。匯出會寫入三張 4096x4096、8 位元、sRGB 的 Unreal Engine PBR PNG，分別是 Base Color 或 Albedo、Normal，以及 ORM 貼圖；ORM 貼圖的紅色通道是烘焙後的 4K 環境光遮蔽，綠色通道是中等粗糙度，藍色通道的 Metallic 值為零。計時到檔案停止變動為止。我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此沒有納入這次 Linux 測試。我們自行從公開原始碼的 tag 26.11 建置 ArmorPaint 1.1，並啟用 Vulkan 光線追蹤。選擇輸出資料夾後再按 Bake，會儲存正確的 4K 陰影貼圖；按下 Bake 後才選擇資料夾，則會產生黑色檔案。它的速度測試仍在進行。Material Maker 1.8 的繪圖視窗預設上限為 2048 像素（4096 像素的繪圖專案只顯示黑色剪影），因此兩款應用程式都是以 2048 像素繪圖來開啟網格。Material Maker 1.8 的繪圖專案匯出功能不論專案解析度為何，都只會寫入 128x128 PNG（這是繪圖匯出指令碼中的錯誤），因此 Material Maker 是從連接到烘焙後 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。在五輪測試中，我們每次都在 Material Maker 計時的匯出完成後，立刻再啟動一次匯出。我們只計入第一次的結果，即使 Material Maker 的匯出時間加倍，它仍是 D。兩款應用程式的環境光遮蔽貼圖亮度不同，是因為它們的計算和儲存方式不同：TextureCraft 計算完整光線命中次數，並儲存線性 8 位元灰階 PNG；Material Maker 則會依表面角度加權命中次數，並儲存較亮的 8 位元 sRGB PNG。兩款應用程式填補貼圖邊緣的方式也不同（TextureCraft 為 32 像素，Material Maker 為 1,024 像素，但網格涵蓋整個 UV 方形），從表面偏移光線的方式也不同（TextureCraft 使用自訂偏移，Material Maker 使用 0.005）。這次測試只涵蓋一個 65,536 個三角形的單一 UV 貼圖網格，以及一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊，可能會有不同結果。"
+      "h": "c9c19e2ac5b5",
+      "t": "我們在 2026 年 12 月 26 日為 TextureCraft 0.7.4 和 Material Maker 1.8 各進行五輪交替測試，並為 ArmorPaint 1.1 進行三輪測試。ArmorPaint 在同類型的第二台 Linux 機器上另行計時；我們先在該機器上確認 Material Maker 的時間與先前中位數相符：8.46 vs 8.51 s、25.05 vs 24.94 s、6.40 vs 6.40 s，差異皆在 0.7% 以內。三款應用程式都原生執行於 Ubuntu 24.04 Linux，使用 NVIDIA L4 GPU 上的 Vulkan（16 個虛擬 CPU、62 GB 記憶體、23 GB VRAM、驅動程式 595.112.07、1920x1080 Xorg 顯示器，未使用瀏覽器），每次只開啟一款應用程式，並在全新程序中使用已暖機的 Vulkan 著色器快取，處理同一個自製的 65,536 個三角形雕刻球體，其凹槽和凹洞較深，並具備完整的單一圖塊 UV。ArmorPaint 1.1 是我們使用其公開原始碼的 26.11 標籤自行建置的 Release 版本，啟用了 Vulkan 光線追蹤，未修改程式碼。每款應用程式都採用中間值計時，每項工作允許 0.1 秒誤差，不扣分；只有至少一款應用程式耗時達一秒以上的工作才納入計分。開啟網格的計時會持續到 2048 像素的繪製視窗顯示雕刻模型並穩定為止：ArmorPaint 和 TextureCraft 從全新啟動後直接開啟 OBJ（包含啟動時間）；Material Maker 則加上其 New paint project 對話框在 2048x2048 設定下的兩段等待時間。模型顯示並靜止、可以開始繪製時，開啟計時就結束。TextureCraft 還需等待著色器訊息消失；另外三次檢查開啟時，訊息都已經消失。烘焙以 4096x4096 解析度對每個紋素發射 64 條 Vulkan GPU 光線，不使用降噪或反鋸齒，直到磁碟上確認有 8 位元 4096x4096 PNG 為止（TextureCraft 和 Material Maker 的光線距離為 3.555 個世界單位；ArmorPaint 則透過 Radius 0.36 設為 3.6，因為滑桿只接受小數點後兩位）。每輪在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，我們都先選好輸出資料夾再按 Bake，並等到 4K PNG 寫入磁碟且對話框回到閒置狀態；TextureCraft 的烘焙時間則包含在 3D 檢視中烘焙和匯出 8 位元 PNG。匯出時會寫入三張 4096x4096、8 位元 sRGB Unreal Engine PBR PNG（Base Color 或 Albedo、Normal，以及一張 ORM 貼圖，其中 Red 為已烘焙的 4K 環境光遮蔽、Green 為粗糙度、Blue 的 Metallic 值為零），直到磁碟上的檔案不再變動。我們在配備 NVIDIA L4 顯示卡的 Linux 上測試，沒有在 macOS 或 Windows 上測試。Substance 3D Painter 需要登入 Adobe 帳戶，因此未納入這次 Linux 測試。ArmorPaint 1.1 是我們使用公開原始碼的 26.11 標籤自行建置的 Linux 版本，未修改程式碼，並在同類型的第二台機器上另行計時（其他兩款應用程式各測五輪，ArmorPaint 測三輪）。在 ArmorPaint 的 Bake Mesh Maps 外掛程式中，GPU 烘焙前必須先選擇輸出資料夾；其 Radius 滑桿只接受小數點後兩位（因此使用 3.6 個世界單位，而不是 3.555）。Material Maker 1.8 的繪製視窗預設上限為 2048 像素（4096 像素的繪製專案會顯示黑色剪影），所以三款應用程式都以 2048 像素繪製設定開啟網格。Material Maker 1.8 的繪製專案匯出功能不論專案解析度，一律輸出 128x128 PNG（這是繪製匯出指令碼的錯誤），所以 Material Maker 是從連接已烘焙 4K 環境光遮蔽 PNG 的材質編輯器，匯出相同的三張 4096x4096、8 位元 Unreal Engine 5 PBR 貼圖。五輪測試中，我們都在計時的匯出完成後，立即讓 Material Maker 再匯出一次。我們只計算第一次；即使第二次花了兩倍時間，Material Maker 的評級仍是 D。各款應用程式的環境光遮蔽貼圖亮度略有不同，因為它們的計算和儲存方式不同（ArmorPaint 平均值 202.8、TextureCraft 平均值 208.2、Material Maker 平均值 230.0），而且各應用程式處理貼圖邊緣填補及表面光線偏移的方式也不同。這項測試只涵蓋一個 65,536 個三角形的單一圖塊網格和一次環境光遮蔽烘焙；多 UDIM 道具、曲率或厚度烘焙，以及大量圖層堆疊可能會有不同結果。"
     },
     "cmp:substance-3d-painter:trial.gn[Substance 3D Painter]": {
       "h": "bcda0781e9ec",
       "t": "我們尚未測量 Substance 3D Painter 的時間。它需要登入 Adobe 帳戶，因此沒有納入我們的 Linux 測試。"
     },
     "cmp:substance-3d-painter:trial.gn[ArmorPaint]": {
-      "h": "cdbfe651af52",
-      "t": "我們仍在測量 ArmorPaint 1.1 的時間。這是我們從公開原始碼的 tag 26.11 自行建置的版本。選擇輸出資料夾後再按 Bake，會儲存正確的 4K 陰影貼圖；按下 Bake 後才選擇資料夾，則會產生黑色檔案。"
+      "h": "094fa801eac8",
+      "t": "我們使用公開原始碼自行建置 ArmorPaint，未修改程式碼，並在同類型的第二台機器上原生執行 Linux 版本（NVIDIA L4 Vulkan）計時三輪（以 Material Maker 確認差異在 0.7% 以內）。開啟時間包含啟動應用程式；GPU 烘焙時，我們在按 Bake 前先選擇輸出資料夾，並將 Radius 設為 0.36（3.6 個世界單位）。"
     },
     "cmp:substance-3d-painter:trial.gn[TextureCraft]": {
-      "h": "010d05125311",
-      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4，以原生方式測量 TextureCraft 0.7.4 的時間。開啟時間包含啟動應用程式；烘焙時間包含匯出 8 位元 4096 像素環境光遮蔽 PNG。"
+      "h": "984b7bd182b7",
+      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4 原生計時 TextureCraft。開啟時間包含啟動應用程式；烘焙時間包含匯出 8 位元 4096 像素環境光遮蔽 PNG。"
     },
     "cmp:substance-3d-painter:trial.gn[Material Maker]": {
-      "h": "d70879ec5900",
-      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4，以原生方式測量 Material Maker 1.8 的時間。由於繪圖專案匯出功能受限於 128x128，它的 4K 三張貼圖 Unreal 匯出是從連接到烘焙後 4K 環境光遮蔽貼圖的材質編輯器執行。"
+      "h": "4364204ee8a3",
+      "t": "我們在 Linux 上使用 Vulkan 和 NVIDIA L4 原生計時 Material Maker。由於其繪製專案匯出功能受限於 128x128，因此 4K 三張貼圖的 Unreal 匯出，是從連接已烘焙 4K 環境光遮蔽貼圖的材質編輯器執行。"
     },
     "cmp:substance-3d-painter:qa[0][0]": {
       "h": "638ce21fabf7",
       "t": "TextureCraft 支援筆壓嗎？"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "68813086842e",
-      "t": "TextureCraft 的指南在桌面瀏覽器中排除了筆壓。它的發布說明列出 Mac 和 Linux 應用程式支援。我們尚未試過筆。如果筆壓對你重要，請先試你自己的筆。"
+      "h": "bb3bf5da295e",
+      "t": "**依 TextureCraft 的更新說明和使用指南，筆壓支援 Mac 和 Linux 桌面 App，不支援桌面瀏覽器。**我們尚未測試手寫筆；如果筆壓功能很重要，請先測試你的裝置。"
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -509,8 +557,8 @@
       "t": "我可以在沒有 Painter 的情況下開啟 SPP 檔案嗎？"
     },
     "cmp:substance-3d-painter:qa[1][1]": {
-      "h": "f9c6337bd0e0",
-      "t": "這些替代方案都無法開啟我們的 SPP 檔案。請趁您還能使用 Painter 時匯出紋理貼圖，並保留使用原始 UV 配置的模型。"
+      "h": "c537f573e90f",
+      "t": "**不行，這些替代方案都無法開啟我們的 SPP 檔案。**請趁還能使用 Painter 時匯出貼圖，並保留原始 UV 配置的模型。"
     },
     "cmp:substance-3d-painter:qa[1][2]": {
       "h": "0701ea698cdf",
@@ -521,8 +569,8 @@
       "t": "我需要 Designer 以外還要有 Painter 嗎？"
     },
     "cmp:substance-3d-painter:qa[2][1]": {
-      "h": "50942ccdcedf",
-      "t": "只有當你想從頭建立材質時才需要。Adobe 的 $59.99 Substance 3D Collection 包含兩者，Steam 上的 $24.99 Indie 方案也是。"
+      "h": "dca6c6222451",
+      "t": "**只有在你想從頭開始製作材質時才需要。**Adobe 的 $59.99 Substance 3D Collection 包含這兩款軟體，Steam 上的 $24.99 Indie 方案也包含。"
     },
     "cmp:substance-3d-painter:qa[2][2]": {
       "h": "9c80b93b316c",
@@ -533,8 +581,8 @@
       "t": "如何把畫好的模型傳給沒有 TextureCraft 的人？"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "181a40ba70f3",
-      "t": "匯出 GLB 檔案，它會把模型和紋理放在一起。在他們會用的檢視器中檢查它。"
+      "h": "b21a2e16e646",
+      "t": "**匯出 GLB 檔案**，它會將模型和貼圖放在一起，再用對方會使用的檢視器檢查。"
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -545,8 +593,8 @@
       "t": "我可以在 TextureCraft 內改變 MaterialCraft 材質嗎？"
     },
     "cmp:substance-3d-painter:qa[4][1]": {
-      "h": "c52e6384da5e",
-      "t": "TextureCraft 的指南說，若 MaterialCraft 也已安裝，你可以在桌面應用程式中調整連結材質。在瀏覽器中，控制項只讀。"
+      "h": "a5b874c502a5",
+      "t": "TextureCraft 表示，**也必須安裝 MaterialCraft，才能在桌面 App 中使用**。在瀏覽器中，這些控制項只能檢視。"
     },
     "cmp:substance-3d-painter:qa[4][2]": {
       "h": "cd50762d7034",
@@ -557,8 +605,8 @@
       "t": "它在我的遊戲中看起來會正確嗎？"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9ed7241301a2",
-      "t": "**先檢查紋理設定再怪繪畫。**引擎把光澤和金屬打包進不同顏色通道，一個錯誤選擇就能把整個道具變成鉻面。TextureCraft 和 Material Maker 列出了 Unreal、Unity 和 Godot 的匯出，ArmorPaint 列出了 Unreal 和 Unity。Painter 讓工作室儲存自己的匯出範本。把其餘部分上紋理之前，先在引擎中看結果。"
+      "h": "9c6768149b9c",
+      "t": "**先檢查貼圖設定，再判斷是不是繪製出了問題。**遊戲引擎會將光澤和金屬度放在不同的色彩通道，選錯一項設定就可能讓整個道具變成鉻金屬。\n\nTextureCraft 和 Material Maker 都列出 Unreal、Unity 和 Godot 的匯出功能；ArmorPaint 則列出 Unreal 和 Unity。繼續製作其他貼圖前，先在你的遊戲引擎中查看結果。"
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",
@@ -569,20 +617,12 @@
       "t": "我可以改變它的運作方式嗎？"
     },
     "cmp:substance-3d-painter:qa[6][1]": {
-      "h": "b54dec1947ab",
-      "t": "**可以，三款替代品都可以。**它們是開源的，所以任何人都能改變應用程式本身。在「應用程式與模組」中，TextureCraft 也有模組，是估計紋理會用多少記憶體，或檢查平鋪紋理邊緣是否相符的小型附加功能。"
+      "h": "7e1998b2dec0",
+      "t": "**可以，這三款替代方案都支援。**它們都是開放原始碼；TextureCraft 也在 Apps & Mods 中提供模組，可估算貼圖記憶體用量或檢查平鋪邊緣。"
     },
     "cmp:substance-3d-painter:qa[6][2]": {
       "h": "06b335fd52c4",
       "t": "瀏覽模組"
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.s": {
-      "h": "d8225ba3388c",
-      "t": "我們仍在測量 ArmorPaint 的時間。在我們的 Linux 版本中，選擇輸出資料夾後再按 Bake，會儲存正確的 4K 陰影貼圖；按下 Bake 後才選擇資料夾，則會產生黑色檔案。"
-    },
-    "gr:alternatives/substance-3d-painter:ArmorPaint:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "gr:alternatives/substance-3d-painter:Substance 3D Painter:Performance.s": {
       "h": "bcda0781e9ec",
@@ -599,6 +639,46 @@
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報過少"
+    },
+    "alt:substance-3d-painter:orig.rev.q[1].text": {
+      "h": "7f88a0703c18",
+      "t": "我有 16GB 記憶體，使用 Substance Painter 處理多組 4K 貼圖時，VRAM 很容易用完，速度也會明顯變慢。"
+    },
+    "alt:substance-3d-painter:orig.rev.q[1].source": {
+      "h": "99221d419390",
+      "t": "Hacker News，2022 年 9 月 21 日"
+    },
+    "cmp:substance-3d-painter:fb[0].love": {
+      "h": "ae0a8b2452cb",
+      "t": "美術人員仍把 Painter 視為**3D 貼圖繪製的標竿**。"
+    },
+    "cmp:substance-3d-painter:fb[0].miss": {
+      "h": "cd0e63a62f92",
+      "t": "大型 4K 專案可能會**耗盡顯示記憶體，導致速度變慢**。"
+    },
+    "cmp:substance-3d-painter:fb[0].q[0].text": {
+      "h": "a2600f9b173c",
+      "t": "Substance Painter 就是非常好用。"
+    },
+    "cmp:substance-3d-painter:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "cmp:substance-3d-painter:fb[0].q[1].text": {
+      "h": "7f88a0703c18",
+      "t": "我有 16GB 記憶體，使用 Substance Painter 處理多組 4K 貼圖時，VRAM 很容易用完，速度也會明顯變慢。"
+    },
+    "cmp:substance-3d-painter:fb[0].q[1].source": {
+      "h": "99221d419390",
+      "t": "Hacker News，2022 年 9 月 21 日"
+    },
+    "cmp:substance-3d-painter:fb[1].q[0].text": {
+      "h": "f413b47801d5",
+      "t": "TextureCraft 已提供多種強大的筆刷調整方式，但有些最實用的控制項不容易找到，也很難精確調整。"
+    },
+    "cmp:substance-3d-painter:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026 年"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · OpenCode 2.6.7 e Claude Code 2.1.355 · Terminal e desktop"
     },
     "rev:opencode:intro": {
-      "h": "31f86f8759a2",
-      "t": "O OpenCode é um agente de programação gratuito e de código aberto para quem quer escolher o modelo para cada tarefa, local ou hospedado, no terminal ou no desktop. O principal motivo para pensar bem antes de usar é a configuração que fica sob sua responsabilidade: as instruções do projeto, as permissões e qualquer computador em que ele seja executado ficam por sua conta, ao contrário das tarefas hospedadas pela Anthropic para o Claude Code."
+      "h": "f75ac8fac26b",
+      "t": "O OpenCode é um agente de programação gratuito que permite usar seu próprio provedor de IA, local ou hospedado. **O que você ganha ao escolher o modelo e de que configuração precisa cuidar?**"
     },
     "rev:opencode:choice": {
       "h": "23c8f5e61967",
@@ -41,8 +41,8 @@
       "t": "Recursos: o OpenCode pode substituir o Claude Code?"
     },
     "rev:opencode:tradeoff": {
-      "h": "2dc5cc26933f",
-      "t": "Os dois criadores documentam instruções de projeto, permissões, habilidades e agentes auxiliares. **A maior diferença para tarefas durante a noite é quem mantém um computador ligado.** A Anthropic hospeda os agendamentos na nuvem do Claude Code.\n\nOs agendamentos do desktop e o /loop precisam que seu computador esteja ligado. O servidor do OpenCode pode ser executado em outro lugar se você der acesso ao projeto."
+      "h": "d94f1c48304e",
+      "t": "Os dois fabricantes documentam instruções de projeto, permissões, habilidades e agentes auxiliares. **A maior diferença para trabalhar durante a noite é quem mantém um computador ligado.** A Anthropic hospeda os agendamentos na nuvem do Claude Code.\n\nOs agendamentos no desktop e o /loop precisam que seu computador fique ligado. O servidor do OpenCode pode rodar em outro lugar se você der acesso ao projeto. Com o OpenCode, você é responsável pelas instruções do projeto, pelas permissões e pelo computador em que ele roda."
     },
     "rev:opencode:takeaway": {
       "h": "f9e16d4f18f9",
@@ -57,8 +57,8 @@
       "t": "O OpenCode permite alternar entre modelos de IA locais e hospedados no terminal ou no aplicativo para desktop. Confira quais instruções do projeto ele lê antes de deixar o Claude Code."
     },
     "rev:opencode:v.intro": {
-      "h": "35e814571c86",
-      "t": "**A escolha de modelos é o melhor motivo para trocar para o OpenCode.** Antes de atribuir uma tarefa, confira as instruções do projeto. Se uma pasta tiver CLAUDE.md e AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
+      "h": "0f18fa721b4f",
+      "t": "**O OpenCode consegue pegar seu projeto do Claude Code com todas as instruções?** Verifique as instruções do seu projeto antes de dar uma tarefa a ele. Se uma pasta tiver tanto CLAUDE.md quanto AGENTS.md, o Claude Code dá prioridade ao CLAUDE.md.\n\nO OpenCode dá prioridade ao AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -149,8 +149,8 @@
       "t": "Sua configuração do Claude Code funciona no OpenCode?"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "Antes de permitir que o OpenCode altere um projeto de verdade, configure regras de permissão separadas para edição de arquivos e comandos. Vale a última regra correspondente."
+      "h": "1a502c6231f7",
+      "t": "Antes de deixar o OpenCode alterar um projeto real, **defina regras de permissão separadas para edições de arquivos e comandos**. A última regra correspondente prevalece."
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -161,8 +161,8 @@
       "t": "O que você traz"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "Normalmente, o OpenCode lê CLAUDE.md quando não há um AGENTS.md na mesma pasta. Se você entrar pelo modo Claude Agent, ele ignora completamente o CLAUDE.md."
+      "h": "ae5795b1409d",
+      "t": "**O OpenCode diz que normalmente lê CLAUDE.md** quando não há um AGENTS.md na mesma pasta. Ao entrar pelo modo Claude Agent, ele ignora completamente o CLAUDE.md."
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "Documentado, não testado"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "O guia do OpenCode diz que ele lê CLAUDE.md (a menos que haja um AGENTS.md na mesma pasta) e pode encontrar habilidades na sua pasta .claude."
+      "h": "62c8889c6c84",
+      "t": "**O OpenCode diz que lê CLAUDE.md** a menos que haja um AGENTS.md na mesma pasta. Ele também pode encontrar skills na sua pasta .claude."
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "Ignora a configuração do Claude Code"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "O guia do OpenCode diz que o Claude Agent executa o Claude Code após o login, mas ignora as configurações, o CLAUDE.md, os hooks, as habilidades, a memória e os servidores MCP do Claude Code."
+      "h": "0cffe0fb7b8a",
+      "t": "**O OpenCode diz que o Claude Agent executa o Claude Code depois que você entra**, mas ignora suas configurações, CLAUDE.md, hooks, skills, memória e servidores MCP."
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "Precisa de um computador ligado"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "O guia do OpenCode explica como executar o servidor em um computador que fica ligado. A Anthropic executa as tarefas na nuvem do Claude Code para você."
+      "h": "0d82f8a41c5a",
+      "t": "**O OpenCode diz para executar o servidor em um computador que fique ligado** para trabalhos durante a noite. A Anthropic executa os trabalhos na nuvem do Claude Code para você."
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,24 +341,28 @@
       "t": "Você pode revisar as alterações antes de mantê-las?"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "Sim, e os dois aplicativos de desktop são parecidos nesse aspecto. Os dois criadores dizem que os apps mostram os arquivos alterados ao lado do chat, permitem comentar uma linha para o agente corrigi-la e incluem um navegador.\n\n**O recurso de desfazer tem limitações nos dois apps**, então faça um commit do seu trabalho antes de uma tarefa grande."
+      "h": "f97fa2e6d93a",
+      "t": "**Sim, e os dois aplicativos de desktop são parecidos nesse aspecto.** Os desenvolvedores dizem que seus aplicativos mostram os arquivos alterados ao lado do chat, permitem comentar em uma linha para o agente corrigi-la e incluem um navegador."
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**O recurso de desfazer tem limitações nos dois aplicativos**, então faça um commit do seu trabalho antes de uma tarefa grande."
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
-      "t": "Alterações em um arquivo no app de terminal do OpenCode, com linhas removidas em vermelho, adicionadas em verde e cinco testes aprovados abaixo"
+      "t": "Alterações em um arquivo no aplicativo de terminal do OpenCode, com as linhas removidas em vermelho, as adicionadas em verde e cinco testes aprovados abaixo"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "App de desktop do Claude Code listando as alterações arquivo por arquivo, com linhas removidas em vermelho e adicionadas em verde"
-    },
-    "rev:opencode:story:review.b[2].t[0]": {
-      "h": "51e4a0f44d74",
-      "t": "**Você pode ler as alterações linha por linha.** O OpenCode mostra os resultados dos testes abaixo da edição no terminal. O Claude Code agrupa as edições por arquivo no app de desktop."
+      "t": "Lista de alterações arquivo por arquivo no aplicativo para desktop do Claude Code, com as linhas removidas em vermelho e as adicionadas em verde"
     },
     "rev:opencode:story:review.b[3].t[0]": {
+      "h": "51e4a0f44d74",
+      "t": "**Você pode ler as alterações linha por linha.** O OpenCode mostra os resultados dos testes abaixo da edição no terminal. O Claude Code agrupa as edições por arquivo no aplicativo para desktop."
+    },
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**Confira o que o recurso de desfazer abrange.** O OpenCode diz que precisa do Git e ignora arquivos excluídos e novos arquivos com mais de 2 MB. A Anthropic diz que o Claude Code não detecta arquivos alterados apenas por comandos do shell nem a maioria das edições feitas por agentes auxiliares."
+      "t": "**Confira o que o recurso de desfazer abrange.** O OpenCode diz que precisa do Git e ignora arquivos ignorados e arquivos novos com mais de 2 MB. A Anthropic diz que o Claude Code não detecta arquivos alterados apenas por comandos do shell nem a maioria das edições feitas por agentes auxiliares."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -453,8 +457,8 @@
       "t": "O OpenCode funciona dentro do VS Code?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "A página da extensão do OpenCode descreve um painel de chat para VS Code. Ela está em beta, então confira se é compatível com seu jeito de trabalhar antes de trocar."
+      "h": "650e702f234d",
+      "t": "**O OpenCode lista um painel de chat para o VS Code, que está em beta.** Confira se ele é compatível com seu jeito de trabalhar antes de trocar."
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",
@@ -580,38 +584,6 @@
       "h": "cdb4ee2aea69",
       "t": "."
     },
-    "hl:opencode[0].text": {
-      "h": "7e4c9a4bf4d4",
-      "t": "Uso o opencode com os modelos locais Qwen 3.6 ou GLM 4.7, rodando no llama.cpp, e estou muito satisfeito com ele para várias tarefas de programação e análise de código."
-    },
-    "hl:opencode[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[1].text": {
-      "h": "2a32ed584c4b",
-      "t": "Uso apenas os modelos gratuitos do OpenCode e, de vez em quando, uma assinatura de 20$ da OpenAi ou da Anthropic. E consigo criar produtos completos e funcionais."
-    },
-    "hl:opencode[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[2].text": {
-      "h": "19cd7d8ea04b",
-      "t": "Eu usava o OpenCode para acessar a API, mas há muitos problemas que não foram corrigidos e tantos outros estranhos que cansei de contornar. Por isso, mudei para o Oh my Pi."
-    },
-    "hl:opencode[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[3].text": {
-      "h": "2618a4cab086",
-      "t": "Na última vez que experimentei o OpenCode, estava em um VPS pequeno, que parou de responder quando o OpenCode tentou usar mais de 2 GB de RAM ao iniciar."
-    },
-    "hl:opencode[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/opencode:Claude Code:Compatibility.s": {
       "h": "5883fa868369",
       "t": "Ambos trabalham diretamente no seu código. Não testamos como instruções, sessões anteriores e configurações são transferidas."
@@ -627,6 +599,50 @@
     "gr:reviews/opencode:OpenCode:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "O Claude Code lê CLAUDE.md ou AGENTS.md em um projeto que não tenha CLAUDE.md. O OpenCode lê os dois tipos e usa AGENTS.md quando uma pasta tem ambos."
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "As regras funcionam de formas diferentes. No OpenCode, vale a última regra correspondente."
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "O Claude Code não consegue desfazer alterações em um arquivo feitas apenas por um comando do shell nem a maioria das alterações feitas por agentes auxiliares. O OpenCode precisa de um projeto Git e ignora arquivos excluídos pelo Git e arquivos novos com mais de 2 MB."
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "O Claude Code pode acessar outros modelos por meio de um gateway, mas a Anthropic não oferece suporte a isso. O OpenCode funciona com mais de 200 provedores e com modelos no seu próprio computador."
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "O OpenCode também encontra as skills na sua pasta .claude."
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "O OpenCode pode atribuir um modelo próprio a cada agente auxiliar."
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "O Claude Code executa seus scripts por meio de hooks. O OpenCode usa plugins."
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "As tarefas agendadas na nuvem são executadas na infraestrutura da Anthropic quando seu computador está desligado. Os agendamentos do desktop e /loop precisam da sua máquina. A Anthropic chama as tarefas na nuvem de prévia de pesquisa. No OpenCode, as tarefas agendadas podem ser executadas quando seu computador está desligado, se você configurar e mantiver um servidor OpenCode separado que fique sempre ligado."
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "O Claude Code funciona pelo app Claude para celular. O OpenCode tem apps próprios para iPhone e Android."
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "Os dois se conectam a servidores MCP, ferramentas extras que o agente pode usar."
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "Os dois têm apps para desktop, então você também pode trabalhar fora do terminal."
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "21221a6672c1",
-      "t": "如果您要更新现有的 PowerPoint 演示文稿，可以试试 DeckCraft；如果要和团队一起编辑，可以试试 Google Slides；如果要用代码代理起草新演示文稿，可以试试 Open Slide。**如果您的演示文稿依赖视频或复杂动画，请继续使用 PowerPoint。**"
+      "h": "967c7b2b3ad6",
+      "t": "换用其他应用进行下一场演讲时，**旧 PowerPoint 幻灯片中的视频和动画**会怎么样？"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -149,8 +149,8 @@
       "t": "**放映本身是弱项。** 有人报告视频放不出来、空格键不往下翻幻灯片，还有私人备注在共享屏幕上可见。请在你要演讲的那台电脑上先排练。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "1b61a6ff4c4e",
-      "t": "**要预期修一些幻灯片。** 已发布的演示文稿在网页版里出问题时，常见缺陷是文字换行多出一行、符号显示为空框。"
+      "h": "f6df8749bc15",
+      "t": "**展示前请检查标题和符号。**在 DeckCraft 网页编辑器中，有些文字多换了一行，有些符号则显示为空白方框。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -165,16 +165,16 @@
       "t": "Transitions 看起来卡顿、迟滞，不如预期的流畅。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].text": {
       "h": "47824299be04",
       "t": "我想播放大学讲师的一份演示文稿，但在 DeckCraft 里显示不正确，而在 MS Powerpoint 里完美无缺。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
       "h": "18be10b366af",
@@ -261,8 +261,8 @@
       "t": "如果你已经在用 Claude Code 或 Codex，Open Slide 才最说得通，而且其 AI 部分需要终端版，不是 Get 安装的那个版本。"
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "654b6e26317c",
-      "t": "**你可以一次交一份修改清单。** Open Slide 的文档说，在终端版里你把注释钉到幻灯片上，智能体会一起处理它们。"
+      "h": "310e9975be2b",
+      "t": "**您可以一次性提交一份修改清单。**在终端版本中，您可以在需要修改的幻灯片上添加备注，智能体就能逐一处理。"
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",
@@ -289,16 +289,16 @@
       "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑……"
     },
     "alt:powerpoint:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:powerpoint:app:openslide.rev.q[1].text": {
       "h": "0a7b1ee5b419",
       "t": "多个人在同一个自托管 Open Slide 实例上审一份演示文稿时，很难分清每条评论是谁留的。"
     },
     "alt:powerpoint:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (不计入统计)"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "alt:powerpoint:app:openslide.rev.qa[0].q": {
       "h": "017394ee1fb4",
@@ -453,8 +453,8 @@
       "t": "能打开，但有损失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "c8e26b00adac",
-      "t": "在 DeckCraft 网页版 0.20.0 里，19 份里 12 份在我们检查的幻灯片上看起来正确。回到 PowerPoint，19 份都保留了我们的修改，18 份看起来正确。旧的 .ppt 文件在 DeckCraft 里会丢动画、声音和视频。"
+      "h": "aa595b4ffd0f",
+      "t": "在 DeckCraft 网页编辑器中，我们检查的幻灯片里，19 份演示文稿有 12 份显示正常。重新在 PowerPoint 中打开后，19 份都保留了我们的编辑，其中 18 份显示正常。旧版 .ppt 文件在 DeckCraft 中**会丢失动画、声音和视频**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -477,8 +477,8 @@
       "t": "未测试"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "cc7304a774bb",
-      "t": "Google 表示，编辑内容会保存回原始 Office 文件；嵌入的图表和视频会变成图片；SmartArt 会变成绘图；宏无法使用。"
+      "h": "77b48ddd3b4d",
+      "t": "Google 表示，编辑内容会保存回原始 Office 文件，**嵌入的图表和视频会变成图片**，SmartArt 会变成绘图，宏则无法运行。"
     },
     "alt:powerpoint:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -488,13 +488,53 @@
       "h": "d2cff8144ba1",
       "t": "Open Slide 图片：我们的 Agent-Native 版本。"
     },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal 包含桌面版 PowerPoint，价格为每月 $9.99 或每年 $99.99。**PowerPoint 网页版免费。**数据核查于 2026 年 12 月。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "比较 PowerPoint 替代品"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "PowerPoint for Mac 中打开的一张 NASA 星系幻灯片，顶部有功能区，左侧有缩略图"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac 中一张 NASA 演讲的星系幻灯片，顶部有功能区，左侧有缩略图，下方有备注。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac 中 NASA 演讲文稿的封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac 中选中的星系幻灯片标题，功能区显示了其字体。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac 中以网格形式显示的 NASA 演示文稿全部 31 张幻灯片。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac 中的“切换”选项卡，已为星系幻灯片选择“淡化”。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "适合需要完整免费办公套件且能打开 PowerPoint 文件的用户"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "适合在 Mac、iPhone 或 iPad 上制作精美演讲文稿的用户"
+    },
     "cmp:powerpoint:gridIntro": {
       "h": "077e1532dfd4",
       "t": "DeckCraft 保留了熟悉的 PowerPoint 工具，而 Google Slides 让团队能在同一文件中协作。Google 的功能评分依据其帮助页面。\n\n**Open Slide 没有 PowerPoint 导入功能。**请从空白演示文稿开始，或使用代码代理编写幻灯片代码。"
     },
     "cmp:powerpoint:takeaway": {
-      "h": "7537bcda038d",
-      "t": "如果您依赖视频，请继续使用 PowerPoint。偶尔需要做演示文稿时，可以先试试免费的网页版。\n\n**如果要在自己的电脑上编辑现有演示文稿，请选择 DeckCraft。**请先彩排，因为有些幻灯片的符号丢失或版面发生了变化。\n\n如果需要共同起草，请选择 Google Slides。切换前请检查嵌入的图表和视频。\n\n如果要制作新演示文稿，且已经在使用代码代理、不需要导入旧幻灯片，请选择 Open Slide。"
+      "h": "c85396617e66",
+      "t": "如果您依赖视频或复杂动画，请继续使用 PowerPoint。偶尔做演讲的话，可以先试试免费网页版。\n\n**如果您要在自己的电脑上编辑现有演示文稿，请选择 DeckCraft。**有些幻灯片的符号会丢失或布局会改变，因此请先排练。\n\n如果要共同编辑草稿，请选择 Google Slides。切换前请检查嵌入的图表和视频。\n\n如果您已经在使用编程智能体，且不需要导入旧幻灯片，那么新建演讲文稿时可以选择 Open Slide。"
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

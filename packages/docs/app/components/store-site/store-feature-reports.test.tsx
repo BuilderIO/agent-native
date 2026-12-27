@@ -1054,3 +1054,24 @@ it("needs 10 files for a file grade above zero", async () => {
   );
   expect(tooFew).toEqual([]);
 });
+
+it("gives the 3-app phone feature column room so words like Suggestions stay intact", () => {
+  const warpGrid = guideData("warp")?.grid;
+  ok(warpGrid);
+  const view = render(<FeatureReport slug="warp" grid={warpGrid} />);
+  const featureHeader = view.container.querySelector("thead th");
+  ok(featureHeader);
+  expect(featureHeader.className).toContain("w-[clamp(34%,100%_-_222px,38%)]");
+  const appHeaders = Array.from(
+    view.container.querySelectorAll("thead th"),
+  ).slice(1);
+  expect(appHeaders).toHaveLength(3);
+  for (const th of appHeaders) {
+    expect(th.className).toContain("max-[420px]:text-[10px]");
+  }
+  const suggestionsButton = view.getByRole("button", {
+    name: "Suggestions as you type",
+  });
+  expect(suggestionsButton.className).toContain("wrap-break-word");
+  expect(suggestionsButton.className).not.toContain("[overflow-wrap:anywhere]");
+});

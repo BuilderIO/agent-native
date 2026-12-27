@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "4a423ebd9156",
-      "t": "익숙한 스프레드시트를 원하신다면 GridCraft를, Excel 기능을 가장 폭넓게 사용하려면 **LibreOffice Calc를 사용해 보세요**. 실시간으로 공유하는 통합 문서를 함께 편집하거나, 매크로를 실행하거나, Power Query 보고서를 새로 고친다면 Excel을 계속 사용하세요."
+      "h": "85d4f5088b5c",
+      "t": "월간 매출 보고서가 Excel 매크로로 실행됩니다. 무료 스프레드시트로 바꾸면 **매크로가 계속 실행될까요**, 아니면 다시 만들어야 할까요?"
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -225,20 +225,20 @@
       "t": "**Excel 사용자라면 리본, 수식 입력줄, 시트 탭이 익숙할 거예요.** Get으로 설치하는 버전은 로컬에서 실행되며, 저장할 때 사본을 다운로드합니다."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "30c6d39e3bc5",
-      "t": "**기본을 훨씬 넘어가요.** GridCraft의 Mac 앱에서 만든 피벗 테이블은 Excel의 합계와 일치했어요. GridCraft 문서에는 Flash Fill과 Forecast Sheet도 나와 있어요."
+      "h": "3e145777bacd",
+      "t": "**지역별 또는 월별 매출을 요약할 수 있어요.** Mac용 GridCraft의 PivotTable 결과는 Excel 합계와 일치했어요. GridCraft에는 Flash Fill과 Forecast Sheet도 있어요."
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**빠진 기능을 더할 수 있어요.** 완성된 모드를 고르거나 변경 사항을 설명하면 에이전트가 만들어 줘요."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "251757a471d8",
-      "t": "**Excel에서 그림과 피벗 테이블 필드를 확인하세요.** 대부분의 파일은 왕복 편집 테스트를 통과하지 못했고, 그림이 있는 통합 문서에서 복구하라는 메시지를 본 사용자도 있었습니다."
+      "h": "7fa84a2923b4",
+      "t": "**Excel에서 그림과 PivotTable 필드를 확인하세요.** 통합 문서 20개 모두 편집 내용은 유지됐지만, 두 앱에서 똑같이 보인 것은 6개뿐이었어요. 한 사용자는 그림이 포함된 통합 문서에서 복구 안내가 표시됐다고 해요."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "5389fd269812",
-      "t": "**보고된 버그 때문에 작업을 잃을 수 있어요.** 필터가 켜진 상태에서 행을 삭제하면 숨겨진 행도 함께 삭제되니 먼저 필터를 지우세요. GridCraft가 저장 여부를 묻지 않고 닫혀 작업을 잃었다는 사람도 있어요."
+      "h": "616b88f02b0c",
+      "t": "**행을 삭제하기 전에 필터를 해제하세요.** 그렇지 않으면 숨겨진 행도 함께 잃을 수 있어요. 한 사용자는 GridCraft가 저장 여부를 묻지 않고 닫혀 작업 내용이 사라졌다고 해요."
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -249,12 +249,12 @@
       "t": "**Excel 매크로, Power Query, 실시간 공동 편집이 없어요.** 팀이 한 파일에서 함께 작업한다면 이 앱은 맞지 않아요."
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft를 써 봤는데 제 필요에 놀랍도록 잘 맞았어요."
+      "h": "783e323325be",
+      "t": "앱이 매우 빠르고 LibreOffice보다 훨씬 낫습니다"
     },
     "alt:excel:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -265,12 +265,12 @@
       "t": "GitHub, 2026, CSV 파일에 대해"
     },
     "alt:excel:app:gridcraft.rev.q[2].text": {
-      "h": "c42d0fcd565b",
-      "t": "… 시스템에 폰트가 거의 2000개나 있는데 GridCraft는 목록에 띄우지 못해요. 글꼴 선택기에는 기본 글꼴 몇 개만 보여요."
+      "h": "c603babde309",
+      "t": "Ubuntu 26.04. 앱을 열면 검은 화면만 뜨고... 아무 일도 일어나지 않습니다."
     },
     "alt:excel:app:gridcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "alt:excel:app:gridcraft.rev.q[3].text": {
       "h": "c33d8bf821f3",
@@ -317,8 +317,8 @@
       "t": "GridCraft에서 저장하면 Excel 기능 중 어떤 게 사라지나요?"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "cdbea468d35a",
-      "t": "문서에는 슬라이서와 타임라인은 저장할 때 버려지며, 일부 색상 눈금, 아이콘 집합, 데이터 막대 설정도 함께 사라진다고 나와 있어요. Power Pivot 데이터는 일부 파일에 유지되지만 편집하거나 새로 고칠 수 없어요. 차트 설정도 일부 사라질 수 있어요. 워크북이 그런 기능에 의존한다면 사본에서 작업하세요."
+      "h": "dc64e87bed46",
+      "t": "슬라이서나 타임라인을 사용한다면 **복사본에서 작업하세요.** GridCraft는 저장할 때 둘 다 제거합니다. 일부 색 눈금, 아이콘 집합, 데이터 막대 설정과 차트 설정도 제거될 수 있습니다.\n\n일부 파일은 Power Pivot 데이터를 유지하지만, GridCraft에서 수정하거나 새로 고칠 수는 없습니다."
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -333,8 +333,8 @@
       "t": "GridCraft가 오래된 XLS 파일과 비밀번호가 있는 파일을 열 수 있나요?"
     },
     "alt:excel:app:gridcraft.rev.qa[3].a": {
-      "h": "5e2157235c0a",
-      "t": "문서에 따르면 둘 다 가능하지만 제한이 있어요. 오래된 XLS 파일은 차트, 사진, 댓글 없이 열리고 XLSX로 저장돼요. 비밀번호로 보호된 XLSX 파일은 비밀번호를 입력하면 열리지만, 저장한 사본에는 비밀번호가 없어요."
+      "h": "c4b5e36505f8",
+      "t": "**저장된 복사본에서는 암호가 사라집니다.** 암호를 입력하면 보호된 XLSX 파일을 열 수 있지만, 복사본을 다시 보호해야 합니다.\n\n오래된 XLS 파일은 차트, 그림, 댓글 없이 열리고 XLSX로 저장됩니다."
     },
     "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -405,8 +405,8 @@
       "t": "GenOffice Sheets 차트는 Excel 차트와 얼마나 가깝나요?"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "7b00661a306e",
-      "t": "일상적인 차트는 실제 Excel 차트로 저장돼요. 문서에는 Excel과 정확히 같지는 않으며, 화면에서 보조 축과 추세선, 3D 효과가 없을 수 있다고 나와 있어요. 저희 테스트에서 Pareto 차트는 비어 있었어요."
+      "h": "178db0b342b3",
+      "t": "**일반 차트는 Excel에서 편집할 수 있어요.** GenOffice Sheets에서는 차트 모양이 달라질 수 있고, 보조 축, 추세선 또는 3D 효과가 빠질 수 있어요. 테스트한 Pareto 차트는 빈 화면으로 표시됐어요."
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",
@@ -552,13 +552,129 @@
       "h": "ca0584aff9a2",
       "t": "Excel 템플릿: Microsoft"
     },
+    "orig:excel:plans": {
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal은 월 $9.99, 연 $99.99입니다. **웹용 Excel은 무료입니다.** 2026년 12월 확인."
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Excel 대안 비교"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Microsoft Excel에서 차트 3개와 데이터 막대가 있는 영업 대시보드를 연 모습"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsoft Excel에서 Microsoft의 Project Planner 템플릿을 연 모습"
+    },
+    "orig:excel:perf.summary": {
+      "h": "bc072fa02fc1",
+      "t": "**GridCraft와 LibreOffice Calc는 3초도 안 돼 통합 문서를 정렬했습니다.** Excel은 거의 10초가 걸렸습니다.\n\n요율을 바꾸거나 목록을 필터링했을 때도 Calc가 먼저 끝났습니다. 통합 문서 저장과 PivotTable 새로 고침은 Excel이 가장 빨랐습니다."
+    },
+    "orig:excel:perf.scope": {
+      "h": "4f06e3783db3",
+      "t": "동일한 M4 Max에서 Excel, LibreOffice Calc, GridCraft의 속도를 측정했습니다."
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "등급에는 재계산, 필터링, 정렬, PivotTable 새로 고침, 저장의 다섯 작업이 반영됩니다. 각 작업은 최소 세 번 실행하고 가운데 결과를 가장 빠른 앱의 결과와 비교합니다. 모든 앱에서 1초도 걸리지 않는 작업은 제외합니다. 가장 빠른 앱보다 0.1초 이내로 느린 앱은 만점을 받고, 그보다 더 기다린 시간만 반영합니다. 작은 차이를 이렇게 처리하는 기준은 이번 테스트 결과를 보고 정했습니다. 이 기준이 없었다면 Excel은 D, LibreOffice Calc는 C를 받았을 것입니다. GridCraft는 여전히 D입니다. 다섯 작업의 비율을 기하 평균으로 계산한 뒤 100을 그 값으로 나눠 점수를 냅니다. 따라서 점수가 낮다는 것은 여기서 가장 빠른 앱보다 느리다는 뜻이지, 사용하기 불편하다는 뜻은 아닙니다. 앱 시작과 통합 문서 열기도 측정했지만, 앱마다 창 크기가 달라 등급에는 반영하지 않았습니다. 나머지 다섯 작업에서는 모든 창의 크기를 같게 맞췄습니다. 12월 23일까지는 시작 및 열기 시간도 반영했습니다. 이를 제외하자 Excel 점수는 63.9에서 58.4로, GridCraft는 34.3에서 29.0으로, LibreOffice Calc는 75.7에서 77.0으로 바뀌었습니다. 등급 문자는 바뀌지 않았습니다. 스크립트로 각 앱에 명령을 전달했습니다. Excel에는 다른 프로그램에서 AppleScript로, LibreOffice Calc에는 앱 안에서 실행하는 매크로로, GridCraft에는 자체 제어 포트로 명령했습니다. 각 방식마다 지연 시간이 있으므로 셀 하나만 선택하는 명령을 측정해 빼 주었습니다. Excel은 0.07초, LibreOffice Calc는 0.05초, GridCraft는 0.04초였습니다. 저장 시간에서는 명령이 반환될 때까지의 시간을 뺐습니다. Excel은 0.03초였고 나머지 두 앱은 거의 0초였습니다. 요율을 직접 입력하는 방식도 확인했습니다. 모든 앱에서 그 중앙값은 스크립트 결과의 12% 이내였습니다. 다른 작업은 이 방식으로 확인하지 않았습니다."
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "시작 및 통합 문서 열기 시간을 측정하기 전에 모든 앱을 종료했습니다. 셀이 처음 표시되고 앱이 마지막 행에 관한 질문에 답할 수 있으면 해당 작업이 끝난 것으로 봤습니다. PivotTable은 완성된 표가 화면에 나타나면 끝난 것으로 봤습니다. 두 작업은 저장된 화면 이미지로 비교했습니다. Excel의 스크롤 막대와 macOS 알림이 작업이 끝난 뒤에도 화면을 계속 바꿨기 때문입니다. 비교에서는 눈에 잘 띄지 않는 차이, Excel 스크롤 막대가 나타나는 부분, 알림이 표시되는 부분을 제외했습니다. 재계산, 필터링, 정렬은 셀의 마지막 변경이 끝나면 마무리된 것으로 봤습니다. 저장은 명령이 반환되고 파일 변경이 멈추면 끝난 것으로 봤습니다. 시작 및 열기는 저녁에 네 번, PivotTable은 저녁에 세 번 실행했습니다. 나머지 작업은 오후에 네 번, 저녁에 한 번씩 총 다섯 번 실행했습니다. 일부 측정 시간은 편차가 컸습니다. Excel의 재계산은 가장 빠를 때 0.48초, 가장 느릴 때 0.85초였습니다. LibreOffice Calc는 약 2점 차이로 B를 받으며, 어느 한 차례의 결과를 제외해도 등급은 바뀌지 않습니다. Mac 한 대에서 매우 큰 통합 문서 하나를 테스트했으므로 작은 파일에서는 차이가 거의 없을 수 있습니다. Excel은 AutoSave를 끈 상태로 실행했고 Adobe의 Acrobat 추가 기능도 로드했지만, 이 추가 기능이 속도를 늦추는지는 측정하지 않았습니다. 파일 호환성은 더 최신 버전인 LibreOffice 26.8.4로 테스트했습니다. 각 단계 전후에 앞에 표시된 앱을 확인했으며, 단계 진행 중에는 확인하지 않았습니다."
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "테스트 세부 정보 및 측정값"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "시작 및 열기(등급 미반영)"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "재계산"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "필터"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "정렬"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "PivotTable"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "저장"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Excel 통합 문서가 같은 모습으로 보일까요?"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "698fd15d8c7e",
+      "t": "**서식에 가장 많이 의존하는 통합 문서를 확인해 보세요.** Microsoft의 Project Planner에서 Calc는 진행률 막대를 유지했지만 줄무늬가 있는 막대는 단색으로 채웠습니다.\n\nGenOffice Sheets는 숫자는 유지했지만 막대는 모두 사라졌고 기간 선택기가 검은색으로 바뀌었습니다. 명령줄 도구로 저장한 파일 대부분은 Excel에서 제대로 보였으니, 서식이 사라졌다고 판단하기 전에 Excel에서 파일을 다시 열어 보세요."
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "GenOffice Sheets에서 같은 파일을 연 모습. 작업 번호는 있지만 막대는 없고 기간이 표시되어야 할 곳에는 검은 상자가 있습니다."
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "템플릿: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "차트도 그대로 표시될까요?"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "1a0264b31cae",
+      "t": "**대시보드의 막대형, 꺾은선형, 원형 차트는 GenOffice Sheets에서도 그대로 표시됐습니다.** 합계 뒤의 음영도 유지됐지만, 작은 추세선이 평평해져 각 지역의 진행 상황을 확인하기 어려웠습니다.\n\n**자주 쓰이지 않는 차트는 더 꼼꼼히 확인해야 합니다.** Pareto 차트는 Calc와 GenOffice Sheets에서 빈 상태로 표시됐고, funnel 차트는 Calc에서 기울어져 나타났습니다.\n\nGridCraft에서는 오차 막대를 추가하거나 축의 시작점과 끝점을 지정할 수 없다고 안내합니다."
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "GenOffice Sheets에서 지원하는 기능"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " 및 "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft 차트 문서"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "PivotTable을 계속 만들 수 있을까요?"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "7336d9f16cfa",
+      "t": "**Mac의 GridCraft는 Excel과 지역별, 월별 매출 합계가 같았습니다.** 그림은 Get으로 설치되는 웹 편집기입니다.\n\nExcel은 날짜를 자동으로 그룹화했습니다. GridCraft에서는 날짜를 Columns로 옮긴 다음 Group by Months를 선택하세요.\n\n**공유하기 전에 저장된 사본을 다시 열어 보세요.** Mac에서 만든 PivotTable은 숫자는 Excel에 유지됐지만 달러 기호는 사라졌습니다.\n\n속도 테스트에서는 Calc가 PivotTable을 새로 고쳤고, GenOffice Sheets에서는 사용해 보지 않았습니다. Univer의 무료 Quick pivot 모드는 한 번만 사용할 요약 표를 만듭니다."
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Excel에서 지역별, 월별 매출을 합산한 PivotTable. 총합계는 $147,567입니다."
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "GridCraft 웹 버전에서 같은 PivotTable을 연 모습. 총합계도 $147,567로 같습니다."
+    },
     "cmp:excel:gridIntro": {
       "h": "cec3d1202305",
       "t": "일상적인 작업에서는 다섯 제품 중 네 가지가 수식, 필터, Excel 파일, 일반 차트 같은 기본 기능을 제공합니다. **매크로, Power Query 또는 여러 사람이 함께 쓰는 통합 문서가 필요하면 Excel이 앞섭니다.**"
     },
     "cmp:excel:takeaway": {
-      "h": "2410e7227497",
-      "t": "직접 관리하는 스프레드시트에는 LibreOffice Calc부터 사용해 보세요. 익숙한 조작 방식이 더 중요하다면 GridCraft를 선택하세요.\n\n**공유 통합 문서, 매크로, Power Query에는 Excel을 계속 사용하세요.** 다른 편집기에서 올바르게 보이는 사본도 동료가 Excel에서 열면 달라질 수 있습니다."
+      "h": "f58394a024cc",
+      "t": "직접 관리하는 스프레드시트에는 LibreOffice Calc가 목록에 있는 Excel 기능을 가장 많이 지원합니다. 익숙한 조작 방식을 더 중요하게 생각한다면 GridCraft를 선택하세요.\n\n**공유 통합 문서, 매크로, Power Query를 사용한다면 Excel을 유지하세요.** 다른 편집기에서 제대로 보이는 사본도 동료가 Excel에서 열면 달라질 수 있습니다."
     },
     "cmp:excel:method": {
       "h": "232b5db9d11c",
@@ -685,12 +801,12 @@
       "t": "**아직 없는 Excel 기능**과 목록에 뜨지 않는 글꼴이에요. 몇 사람은 작업을 잃었고, 파일이 Excel로 돌아가면 셀이 검게 됐다고 했어요."
     },
     "cmp:excel:fb[2].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft를 써 봤는데 제 필요에 놀랍도록 잘 맞았어요."
+      "h": "783e323325be",
+      "t": "앱이 매우 빠르고 LibreOffice보다 훨씬 낫습니다"
     },
     "cmp:excel:fb[2].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "cmp:excel:fb[3].love": {
       "h": "1df9afb86861",

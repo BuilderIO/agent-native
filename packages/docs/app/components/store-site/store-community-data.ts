@@ -205,14 +205,7 @@ export function communitySample(id: Id) {
 export function feedbackFinding(
   name: string | undefined,
   total: number,
-):
-  | "twoRecent"
-  | "threeRecent"
-  | "fiveRecent"
-  | "noneFound"
-  | "graphvizSearch"
-  | "designSearch"
-  | undefined {
+): "twoRecent" | "threeRecent" | "noneFound" | "designSearch" | undefined {
   if (
     total === 2 &&
     (name === "muCommander" ||
@@ -222,9 +215,7 @@ export function feedbackFinding(
   )
     return "twoRecent";
   if (total === 3 && name === "Compositor") return "threeRecent";
-  if (total === 5 && name === "MAZANOKE") return "fiveRecent";
   if (total === 0 && name === "MaterialCraft") return "noneFound";
-  if (total === 0 && name === "Graphviz Online") return "graphvizSearch";
   if (
     total === 0 &&
     (name === "Agent-Native Design" || name === "Agent-Native Clips")

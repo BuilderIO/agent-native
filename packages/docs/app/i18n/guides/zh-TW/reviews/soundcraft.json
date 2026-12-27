@@ -4,49 +4,9 @@
       "h": "4fdb620b6f38",
       "t": "SoundCraft 評測：2027 年能取代 Audition 嗎？"
     },
-    "rev:soundcraft:desc": {
-      "h": "028c6a363336",
-      "t": "SoundCraft 是免費的開源混音工作室，適合用乾淨的人聲和音樂完成節目。Audition 則在拯救有雜音的錄音和團隊共用工作階段方面更有優勢。"
-    },
     "rev:soundcraft:edition": {
       "h": "4a8868dc1fba",
       "t": "2026 年 12 月 · SoundCraft 0.21.0 · Get 會安裝網頁版"
-    },
-    "rev:soundcraft:v.intro": {
-      "h": "c0e0c7b19325",
-      "t": "SoundCraft 適合錄音後混合人聲和音樂。如果您用過 Pro Tools，應該會很快上手。若您是從 Audacity 轉來，預期需要一些時間熟悉。"
-    },
-    "rev:soundcraft:v.good[0]": {
-      "h": "f6e58e06ff98",
-      "t": "**您可以免費使用完整的混音台。** 每個人聲都能各自套用 EQ、去齒音器和壓縮器，也能共用同一個殘響，讓聲音聽起來像是在同一個房間裡。"
-    },
-    "rev:soundcraft:v.good[1]": {
-      "h": "92ec5e7504cc",
-      "t": "**混音完成後，您仍可繼續調整。** 您也可以把人聲和音樂分別匯出成獨立檔案，方便之後替換歌曲。使用 Mac 命令列工具匯出的音軌，與提高響度前的混音相符。在應用程式中，關閉最大化器（響度控制），一次獨聽一條音軌，並為每條音軌匯出相同的時間範圍。"
-    },
-    "rev:soundcraft:v.good[2]": {
-      "h": "c9d69c9974ae",
-      "t": "**您可以把繁瑣的工作交給 AI 代理。** SoundCraft 可由您平常使用的代理控制。GitHub 上一位 Linux 音訊工程師表示，在實際工作中操作起來非常順暢。"
-    },
-    "rev:soundcraft:v.bad[0]": {
-      "h": "8814c6677536",
-      "t": "**請確認長時間錄音都有完整匯入。** 在 Mac 上，SoundCraft 0.21.0 在 48 kHz 工作階段中，悄悄遺失了一段近兩小時、44.1 kHz 錄音的最後 22 分鐘。建立工作階段時，請選擇錄音的取樣率，通常是 44.1 kHz。"
-    },
-    "rev:soundcraft:v.bad[1]": {
-      "h": "1424cd928e2d",
-      "t": "**長時間匯出前，請先開啟新的工作階段。** 在一個已用來處理其他工作的瀏覽器工作階段中，匯出一段 30 分鐘錄音時出現「audio I/O failed: out of memory」錯誤並停止。在新工作階段中，以及另外五次計時匯出中都能正常完成。我們不清楚原因。"
-    },
-    "rev:soundcraft:v.bad[2]": {
-      "h": "918bb98e7c96",
-      "t": "**請確認單聲道人聲的音量。** 在 Linux 上，Bounce Mix 會把單聲道錄音轉成雙聲道，左右聲道各降低 3 dB。若您想匯出不含混音器效果的片段，請改用 Export Clips as Files。"
-    },
-    "rev:soundcraft:v.bad[3]": {
-      "h": "08ed4c6b2cc2",
-      "t": "**您需要另一個應用程式來處理修復工作。** 噪音閘可以降低字句間空檔的聲音，但這裡沒有能辨識風扇聲或嗡嗡聲並將其去除的功能。請先在 Audacity 清理人聲，再以 WAV 格式匯入。"
-    },
-    "rev:soundcraft:v.bad[4]": {
-      "h": "318c5cb8b289",
-      "t": "**您得自己摸索操作方式。** 2026 年 10 月，GitHub 上一位熟悉 Audacity 的新手找不到任何說明文件，也覺得選單令人困惑。開發者稱它仍處於 pre-alpha 階段，請保留原始錄音。"
     },
     "rev:soundcraft:choice": {
       "h": "4adbf35d70bf",
@@ -55,6 +15,74 @@
     "rev:soundcraft:reason": {
       "h": "5f00ed191ff3",
       "t": "SoundCraft 適合完成節目製作：平衡人聲音量、讓音樂在背景淡入淡出，並將整體調整到合適的響度。"
+    },
+    "rev:soundcraft:headline": {
+      "h": "ce5a104482fe",
+      "t": "SoundCraft 用起來會像 Audition 一樣熟悉嗎？"
+    },
+    "rev:soundcraft:body": {
+      "h": "d7c74617145c",
+      "t": "**如果你用過 Pro Tools，就會很熟悉。** SoundCraft 的版面配置相同，有用來編排的時間軸，也有獨立的混音器可調整音量平衡。\n\n如果你是從 Audacity 轉過來，需要花點時間熟悉。它看起來有點複雜，但你會發現每個人聲和每段音樂都有相同的控制列，只有幾個控制項。"
+    },
+    "rev:soundcraft:result": {
+      "h": "984dd7efade6",
+      "t": "**最大音量器可將音量較低的片段提高到指定音量**，這是大多數 Podcast 的最後處理步驟。\n\nSoundCraft 只會在匯出後顯示音量，因此請在匯出後檢查，必要時再調整。"
+    },
+    "rev:soundcraft:snag": {
+      "h": "ba1a336365e5",
+      "t": "**請讓工作階段符合錄音的取樣率**，否則長時間錄音的結尾可能會不見。開始編輯前，先確認錄音長度。"
+    },
+    "rev:soundcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:soundcraft:tradeoff": {
+      "h": "15195fc56c59",
+      "t": "**SoundCraft 更擅長混音，而不是修復音訊。**它有去齒音器和噪音閘，但沒有能辨識風扇聲或嗡嗡聲並將其消除的功能。\n\nAgent-Native 版本也無法從麥克風錄音，因此請在其他地方錄音和清理音訊。"
+    },
+    "rev:soundcraft:takeaway": {
+      "h": "2934548b9793",
+      "t": "**如果人聲錄音已經乾淨，而且你想充分掌控混音又不想每月付費，就選 SoundCraft。** 請保留原始錄音，因為開發者仍稱它為 pre-alpha。\n\n如果你常處理有噪音的錄音，或要把工作階段交給使用 Adobe 應用程式的團隊，就繼續用 Audition。"
+    },
+    "rev:soundcraft:desc": {
+      "h": "028c6a363336",
+      "t": "SoundCraft 是免費的開源混音工作室，適合用乾淨的人聲和音樂完成節目。Audition 則在拯救有雜音的錄音和團隊共用工作階段方面更有優勢。"
+    },
+    "rev:soundcraft:v.intro": {
+      "h": "940de76235ec",
+      "t": "SoundCraft 把整個混音台放在螢幕上，每個人聲都有推桿、等化器和壓縮器。Audition 也能修復糟糕的錄音，因此是否取消訂閱，取決於**開始混音前錄音有多乾淨**。"
+    },
+    "rev:soundcraft:v.good[0]": {
+      "h": "f6e58e06ff98",
+      "t": "**您可以免費使用完整的混音台。** 每個人聲都能各自套用 EQ、去齒音器和壓縮器，也能共用同一個殘響，讓聲音聽起來像是在同一個房間裡。"
+    },
+    "rev:soundcraft:v.good[1]": {
+      "h": "83f5fa8bf449",
+      "t": "**混音完成後，你仍可調整內容。** 你也可以把人聲和音樂分別匯出成不同檔案，方便之後替換歌曲。操作時，請關閉最大化器（響度控制），一次獨奏一個音軌，並為每個音軌匯出相同的時間範圍。"
+    },
+    "rev:soundcraft:v.good[2]": {
+      "h": "90c4ade72054",
+      "t": "**繁瑣的部分可以交給 AI 代理程式處理。** SoundCraft 可由你已在使用的代理程式控制。一位音訊工程師表示，在實際工作中操作起來非常順暢。"
+    },
+    "rev:soundcraft:v.bad[0]": {
+      "h": "9f5727059f93",
+      "t": "**請確認長時間錄音都有完整匯入。** 如果工作階段的取樣率和錄音不一致，SoundCraft 可能會在沒有提示的情況下截掉結尾。建立工作階段時，請選擇錄音的取樣率，通常是 44.1 kHz。"
+    },
+    "rev:soundcraft:v.bad[1]": {
+      "h": "121be2b124fc",
+      "t": "**長時間匯出前，請先開啟新的工作階段。** 我們有一次在已用來處理其他工作的工作階段中匯出長檔案，結果記憶體不足。改用新的工作階段就順利完成。"
+    },
+    "rev:soundcraft:v.bad[2]": {
+      "h": "0889f3629b2b",
+      "t": "**請檢查單聲道人聲的音量。** Bounce Mix 把我們的單聲道錄音轉成了立體聲，並讓左右聲道都變小。如果你想匯出不含混音器效果的片段，請改用 Export Clips as Files。"
+    },
+    "rev:soundcraft:v.bad[3]": {
+      "h": "08ed4c6b2cc2",
+      "t": "**您需要另一個應用程式來處理修復工作。** 噪音閘可以降低字句間空檔的聲音，但這裡沒有能辨識風扇聲或嗡嗡聲並將其去除的功能。請先在 Audacity 清理人聲，再以 WAV 格式匯入。"
+    },
+    "rev:soundcraft:v.bad[4]": {
+      "h": "4d2a1517e5b4",
+      "t": "**你得自己摸索。** 一位熟悉 Audacity 的新手找不到任何說明文件，也覺得選單不好理解。開發者稱它為 pre-alpha，請保留原始錄音。"
     },
     "rev:soundcraft:win.alt": {
       "h": "0b3415852dd3",
@@ -76,53 +104,53 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:soundcraft:headline": {
-      "h": "1613af309c65",
-      "t": "SoundCraft 能取代 Audition 嗎？"
-    },
-    "rev:soundcraft:body": {
-      "h": "06053cf38d31",
-      "t": "**只要檢查成果，SoundCraft 就適合用來混合 Podcast 人聲和音樂。** 介面配置類似 Pro Tools，使用時間軸編排內容，並透過獨立的混音器調整平衡。剛開始看起來可能有點複雜，但您會發現每個人聲和每段音樂都有相同的控制列，包含幾個相同的控制項。"
-    },
-    "rev:soundcraft:result": {
-      "h": "4dbab06d711f",
-      "t": "最大化器可以把安靜的單集提升到指定響度。在 Mac 上，它將一段音訊從 −21.5 提升到 −16 LUFS。SoundCraft 會在匯出後顯示響度，請在那裡檢查，並視需要再次調整。"
-    },
-    "rev:soundcraft:snag": {
-      "h": "0a740376df8c",
-      "t": "請讓工作階段符合錄音的取樣率。在 Mac 上，一段 44.1 kHz、115 分鐘的錄音放在 48 kHz 工作階段中會遺失約 22 分鐘；放在 44.1 kHz 工作階段中則能保留完整長度。編輯前請先檢查長度。"
-    },
-    "rev:soundcraft:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:soundcraft:tradeoff": {
-      "h": "95c6cc78cd33",
-      "t": "SoundCraft 更擅長混音，而非修復。**它有去齒音器和噪音閘，但沒有能辨識風扇聲或嗡嗡聲並將其去除的功能。** Agent-Native 版本也無法透過麥克風錄音，因此請在其他地方錄音和清理音訊。"
-    },
-    "rev:soundcraft:takeaway": {
-      "h": "fa16e34bb2e5",
-      "t": "**如果人聲已經乾淨，而且您想完整掌控混音、不想每月付費，就選 SoundCraft。** 開發者仍稱它處於 pre-alpha 階段，因此請保留原始錄音。如果您需要修復有雜音的錄音，或要把工作階段交給使用 Adobe 應用程式的團隊，請繼續使用 Audition。"
-    },
     "rev:soundcraft:perf": {
-      "h": "d405afa48f46",
-      "t": "限制並匯出半小時錄音時，SoundCraft 需要更久，約 49 秒；Audition 和 Audacity 都約需七秒。開啟半小時錄音，Audition 約需 2.5 秒，SoundCraft 2.8 秒，Audacity 3.2 秒。混合 12 段各兩分鐘的音軌，Audacity 約需 2.8 秒，Audition 3.2 秒，SoundCraft 4.7 秒。"
+      "h": "66a9a48f2774",
+      "t": "**長時間錄音準備好匯出時，Audition 和 Audacity 等待的時間較短。** 處理半小時錄音的峰值並儲存，兩者都約需七秒，SoundCraft 則約需 49 秒。每次重新匯出時，你都會感受到這段等待。\n\n在三款應用程式中，開啟長錄音並混合十幾個短音軌都只需幾秒，因此這些工作不會左右選擇。我們只計時了這些工作。"
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
       "t": "這 20 段錄音是取自一個為聲音辨識研究建立的公開資料集，每段長五秒。我們在網頁版編輯的 20 段錄音，全部都能在 Audition 中開啟並保留編輯內容。"
     },
     "rev:soundcraft:method[1][0]": {
-      "h": "69485c46265b",
-      "t": "在 Mac 上，我們混合了同一位旁白的六段錄音和三段音樂。我們使用 SoundCraft 的命令列工具，分別製作人聲和音樂檔案。在 Linux 上，我們對 20 段單聲道現場錄音測試了 Bounce Mix。"
+      "h": "c1968d36ea26",
+      "t": "我們在 Mac 上混合了一位旁白者的六段人聲片段和三段音樂。我們使用 SoundCraft 的命令列工具分別製作人聲與音樂檔案，兩者都和提高響度前的混音相符。"
     },
     "rev:soundcraft:method[2][0]": {
-      "h": "fdcf98a7e84f",
-      "t": "在 SoundCraft 網頁版（0.21.0）中，我們將 20 段短單聲道錄音各取一秒，並降低 3 dB。我們使用 Export Clips as Files，然後在 Audition 中開啟 WAV 副本。我們沒有用耳朵判斷聲音。"
+      "h": "46be9d89b39b",
+      "t": "最大化器將混音響度從 −21.5 提高到 −16 LUFS。當時仍選取著一個片段，因此 Mac 只匯出了該片段。"
     },
     "rev:soundcraft:method[3][0]": {
-      "h": "14c4bdad07f2",
-      "t": "在 Audition 中，我們對相同的 20 段錄音做了相同變更：將一秒的音訊降低 3 dB，儲存為 WAV，關閉後再重新開啟。20 段都保留了 3 dB 的調整，編輯的一秒之外也沒有任何變化。這只測試了短單聲道錄音的一種編輯方式，無法代表多軌專案、效果、立體聲或長檔案的表現。AI 模型判斷的是波形圖片，不是聲音，而且沒有人實際聆聽檔案。有一個檔案獲得三票中的兩票，判定為通過。"
+      "h": "c51abb52e28e",
+      "t": "那段結尾遺失的錄音長 115 分鐘，取樣率為 44.1 kHz。在 Mac 上使用 48 kHz 工作階段時，SoundCraft 0.21.0 無論在應用程式或命令列工具中，都少了約 22 分鐘。"
+    },
+    "rev:soundcraft:method[4][0]": {
+      "h": "0c00f238fc75",
+      "t": "有一次匯出 30 分鐘錄音時，在我們已用來處理其他工作的瀏覽器工作階段中，程序因 “audio I/O failed: out of memory” 而中止。換到新的工作階段後成功完成，另外五次計時匯出也都成功，但我們不知道原因。"
+    },
+    "rev:soundcraft:method[5][0]": {
+      "h": "c6bb1fe7b589",
+      "t": "在 Linux 上，我們對 20 段單聲道外景錄音測試 Bounce Mix。輸出檔的左右聲道都低了 3 dB。"
+    },
+    "rev:soundcraft:method[6][0]": {
+      "h": "75563a28c986",
+      "t": "我們在 SoundCraft 網頁版（0.21.0）中，將 20 段短單聲道錄音各取一秒並降低 3 dB。我們使用 Export Clips as Files，然後在 Audition 中開啟 WAV 副本。"
+    },
+    "rev:soundcraft:method[7][0]": {
+      "h": "211bd09bb43d",
+      "t": "我們沒有用耳朵判斷音質。"
+    },
+    "rev:soundcraft:method[8][0]": {
+      "h": "f37e5c8a13b5",
+      "t": "我們也在 Audition 中對相同的 20 段錄音做了相同調整：將一秒的音訊降低 3 dB，存成 WAV，關閉後再重新開啟。全部 20 段都保留了 3 dB 的調整，而且修改秒數以外的內容都沒有變動。"
+    },
+    "rev:soundcraft:method[9][0]": {
+      "h": "f6331a7600aa",
+      "t": "這只是對短單聲道錄音進行的一種編輯，因此無法說明多軌專案、效果、立體聲或長檔案的情況。AI 模型判讀的是波形圖片，而不是聲音，也沒有人聽過這些檔案。"
+    },
+    "rev:soundcraft:method[10][0]": {
+      "h": "ce1ab733cb63",
+      "t": "有一個檔案獲得三票中的兩票，通過測試。"
     },
     "rev:soundcraft:cred[0].text": {
       "h": "cba01306d651",
@@ -161,8 +189,8 @@
       "t": "尚未測試轉移"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "t": "請保留 Audition 工作階段，以便編輯剪輯、淡入淡出和效果。從相同起點將每條音軌匯出為 WAV，並在 SoundCraft 中檢查時間位置。這項轉移方式在此尚未測試。"
+      "h": "062294a7a87e",
+      "t": "保留 Audition 工作階段，以便編輯剪輯、淡入淡出和效果。從相同起點將每個音軌匯出為 WAV，並在 SoundCraft 檢查時間是否對齊。我們尚未測試這種轉移方式。"
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -177,24 +205,24 @@
       "t": "無法儲存為 MP3"
     },
     "rev:soundcraft:compat.table.row[2].c[1]": {
-      "h": "90cec8b7bf4e",
-      "t": "SoundCraft 可開啟 MP3，並儲存為 WAV、AIFF 或 FLAC。您需要用其他應用程式製作最後的 MP3。"
+      "h": "2c087b4857d2",
+      "t": "SoundCraft 可開啟 MP3，並儲存為 WAV、AIFF 或 FLAC。**最後的 MP3 要用另一個應用程式製作。**"
     },
     "rev:soundcraft:compat.table.row[3].c[0]": {
       "h": "84f17e3f1886",
       "t": "Mac 上最後約 22 分鐘遭到截斷"
     },
     "rev:soundcraft:compat.table.row[3].c[1]": {
-      "h": "6b12f2645409",
-      "t": "相同的 115 分鐘錄音在 44.1 kHz 工作階段中長度完整，請讓工作階段符合錄音的取樣率。"
+      "h": "7ec7953b080f",
+      "t": "同一段 115 分鐘的錄音在 44.1 kHz 工作階段中保留了完整長度，因此請**讓工作階段設定符合錄音**。"
     },
     "rev:soundcraft:story:music-under-voice.heading": {
       "h": "607a1518a82d",
       "t": "SoundCraft 可以讓音樂在人聲下方淡入淡出嗎？"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "a91ac472a310",
-      "t": "**可以，而且您能一次看到節目中的所有淡入淡出。** 音樂音量會以線條顯示，移動線上的控制點就能調整淡入淡出。**匯出整個節目前，請先取消選取內容。** 如果在 Mac 上仍選取一個片段，SoundCraft 就只會匯出該片段。"
+      "h": "e6e74ffbe69e",
+      "t": "**可以，而且你能一次看到整個節目的所有淡入淡出。** 音樂音量會以線條呈現，移動線上的控制點就能調整淡入淡出。\n\n**匯出整個節目前，請先取消選取。** 如果仍選取著某個片段，SoundCraft 只會匯出該片段。"
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -217,8 +245,8 @@
       "t": "SoundCraft 能將 Podcast 調整到合適的響度嗎？"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "641565ed7992",
-      "t": "**可以，但您得自行檢查。** 將最大化器套用到主控音軌，並降低其閾值來提高單集響度。SoundCraft 會在匯出後顯示響度，請檢查完成的混音，並視需要再次調整。"
+      "h": "5fcdfbb6bd67",
+      "t": "**可以，但需要自己檢查。** 將最大化器加到主音軌，再降低閾值，就能提高節目音量。\n\nSoundCraft 會在匯出後顯示響度，因此請檢查完成的混音，必要時再調整。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "2618d6e9b2c5",
@@ -241,8 +269,8 @@
       "t": "SoundCraft 能處理長時間錄音嗎？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "770f424d8c13",
-      "t": "**可以，只要工作階段的取樣率與錄音相同。**如果取樣率不同，音訊結尾可能會在沒有警告的情況下遺失。在 Mac 上，一段將近兩小時、取樣率為 44.1 kHz 的錄音，在 48 kHz 工作階段中少了最後 22 分鐘，無論使用應用程式或命令列工具都一樣。在 44.1 kHz 工作階段中，錄音長度則完整保留。匯入長篇訪談前，請先確認取樣率，再確認錄音長度。"
+      "h": "b07c0b1e778e",
+      "t": "**可以，但工作階段必須符合錄音的取樣率。** 如果不一致，結尾可能會在沒有提示的情況下遺失。\n\n我們一段將近兩小時的錄音，在取樣率不同的工作階段中少了最後 22 分鐘。取樣率一致時，整段錄音都成功匯入。\n\n匯入長篇訪談前，請先確認取樣率，之後再檢查錄音長度。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",
@@ -269,8 +297,8 @@
       "t": "SoundCraft 可以錄製我的 Podcast 嗎？"
     },
     "rev:soundcraft:qa[1][1]": {
-      "h": "5035ec2cb73b",
-      "t": "**Agent-Native 版本無法使用麥克風。**從 SoundCraft 官方網站下載的桌面版可以使用麥克風。您也可以用同樣免費的 Audacity 錄音，再把檔案匯入 SoundCraft。"
+      "h": "23a12a53d5d4",
+      "t": "**Agent-Native 版本無法使用麥克風。** 從 SoundCraft 自家網站下載的桌面版可以使用。\n\n你也可以用同樣免費的 Audacity 錄音，再把檔案匯入。"
     },
     "rev:soundcraft:qa[1][2]": {
       "h": "67c2b372a461",
@@ -281,8 +309,8 @@
       "t": "SoundCraft 可以執行我的外掛程式嗎？"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "9680586322ea",
-      "t": "**Agent-Native 版本的外掛程式支援狀況尚未確認。**測試用 Mac 沒有安裝 VST3 或 CLAP 外掛程式，因此無法確認它們是否能載入。SoundCraft 桌面版的文件有說明支援 VST3、CLAP 和 Audio Units。依賴外掛程式前，請先測試播放和短音訊匯出。"
+      "h": "60e36dde275a",
+      "t": "**從官方網站下載的桌面應用程式應可執行 VST3、CLAP 和 Audio Units。**我們尚未在該版本或 Agent-Native 版本中測試任何外掛。\n\n請先測試播放和短片段匯出，再決定是否依賴外掛。"
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -305,8 +333,8 @@
       "t": "我也可以用 SoundCraft 做音樂嗎？"
     },
     "rev:soundcraft:qa[4][1]": {
-      "h": "8c8aa332a5bf",
-      "t": "**可以。**SoundCraft 內建兩種合成器和一個取樣器。Strum chords 模組能讓生硬的和弦聽起來像是手彈的；Select 則會交替撥奏每隔一個音符，讓音色更柔和。"
+      "h": "702222e5b861",
+      "t": "**可以。** 它內建兩款合成器和一款取樣器。\n\nStrum chords 模組能讓生硬的和弦聽起來像是手動演奏；Select 會隔一個音交替撥弦，讓聲音更柔和。"
     },
     "rev:soundcraft:qa[4][2]": {
       "h": "375e5c73ef13",
@@ -325,8 +353,8 @@
       "t": "在 SoundCraft 中，節目播放時移動音量推桿，即可錄下音量變化。"
     },
     "rev:soundcraft:note:wav-mix": {
-      "h": "49855760f303",
-      "t": "在 Linux 上，SoundCraft 的 Bounce Mix 會把單聲道錄音轉成立體聲，左右聲道的音量各降低 3 dB。"
+      "h": "4ca2bea9f1d7",
+      "t": "SoundCraft 的 Bounce Mix 把單聲道錄音轉成了立體聲，左右聲道都低了 3 dB。"
     },
     "rev:soundcraft:note:mp3": {
       "h": "e9d4cb20b624",
@@ -337,8 +365,8 @@
       "t": "SoundCraft 無法將工作階段打包成 OMF 檔案。您可以改傳送分開的 WAV 檔案，並讓它們從同一時間點開始。"
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "t": "Audition 可以一次處理資料夾中的多段錄音。SoundCraft 是否也能做到，目前尚未確認。"
+      "h": "92cf7820adc9",
+      "t": "Audition 可一次處理整個資料夾中的錄音。SoundCraft 可以執行儲存的指令，但我們尚未測試用它處理資料夾。"
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -373,20 +401,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "d405afa48f46",
-      "t": "使用 SoundCraft 限制音量並匯出半小時錄音時，請預留較長的等待時間：約 49 秒；Audition 和 Audacity 都約需 7 秒。開啟這段半小時錄音，Audition 約需 2.5 秒、SoundCraft 約需 2.8 秒、Audacity 約需 3.2 秒。混合 12 段兩分鐘音軌，Audacity 約需 2.8 秒、Audition 約需 3.2 秒、SoundCraft 約需 4.7 秒。"
+      "h": "66a9a48f2774",
+      "t": "**長時間錄音準備好匯出時，Audition 和 Audacity 等待的時間較短。** 處理半小時錄音的峰值並儲存，兩者都約需七秒，SoundCraft 則約需 49 秒。每次重新匯出時，你都會感受到這段等待。\n\n在三款應用程式中，開啟長錄音並混合十幾個短音軌都只需幾秒，因此這些工作不會左右選擇。我們只計時了這些工作。"
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
       "t": "三項工作各進行五輪後的中位數時間，使用一段半小時錄音和十二段短音軌 · 2026 年 12 月 25–26 日"
     },
     "orig:audition:perf.method": {
-      "h": "8a33e6697b18",
-      "t": "我們在三台相同型號的 Mac mini 上測試這些應用程式（M4、16 GB 記憶體、macOS 26.6.2）：Adobe Audition 27.0.1、Audacity 4.0.2，以及在 Chrome 中執行的 SoundCraft 0.21.0，每台電腦各執行一款應用程式。每款應用程式各項工作都做五次，並採用中間那次的時間。主要數據使用計時器對三款應用程式採用的同一個結束點，在畫面停止變化或檔案完成時停止計時。每項工作若應用程式耗時不到一秒，會獲得 0.1 秒分數；只有至少一款應用程式耗時達一秒的工作才會納入計分。另有一位讀者在不知道時間的情況下檢查畫面，確認計時器停止的位置。我們會加總應用程式的等待時間。開啟工作的計時從第一次點選 File 選單開始，到整段波形顯示完成，並計入兩次點擊的時間。限制音量工作的計時從選取整段錄音開始，經過限制器和匯出視窗，到新的 WAV 檔案完全寫入為止。混音工作的計時從第一次點選 File 選單開始，到新檔案完全寫入為止。匯入音軌和對齊音軌不列入計時，輸入文字和移動指標的時間也不列入。錄音是一個立體聲 WAV 檔案，長 30 分鐘、大小 518 MB、取樣率 48 kHz、位元深度 24-bit。混音使用 12 個立體聲 WAV 檔案，每個檔案 35 MB。"
+      "h": "5d050d6866f1",
+      "t": "我們在三台同型號的 Mac mini（M4、16 GB 記憶體、macOS 26.6.2）上為應用程式計時：Adobe Audition 27.0.1、Audacity 4.0.2，以及在 Chrome 中執行的 SoundCraft 0.21.0，每台機器執行一款應用程式。每款應用程式各項工作都執行五次，採用中間值。主要數據使用計時器對三款應用程式相同的結束判定：畫面停止變化或檔案完成時停止計時。每款應用程式每項工作都有 0.1 秒的寬限時間，不扣分；只有至少一款應用程式耗時一秒以上的工作才計入。我們加總各應用程式的等待時間。開啟錄音的計時，從第一次點選 File 選單開始，到完整波形顯示且能回應兩次點擊為止。限制峰值的計時，從選取整段錄音開始，經過限幅器和匯出視窗，到新的 WAV 檔案完全寫入為止。混音的計時，從第一次點選 File 選單開始，到新檔案完全寫入為止。不計匯入和排列音軌的時間，也不計打字或移動指標的時間。錄音是一個 30 分鐘、518 MB、48 kHz、24-bit 的立體聲 WAV 檔。混音使用 12 個各 35 MB 的立體聲 WAV 檔。"
     },
     "orig:audition:perf.limits": {
-      "h": "0a6ec6e6be20",
-      "t": "主要數據對三款應用程式使用計時器採用的同一個結束點。另以 macOS 已知的「開啟」和「儲存」視窗例外情況計算第二組數據，各項工作的評級字母和最快的應用程式都相同（Audition 97.7，A；Audacity 94.1，A；SoundCraft 43.3，D）。Audacity 的限制音量和混音步驟無法用例外情況檢查，因此採用計時器的結束點。Audition 和 Audacity 限制音量的時間相差不到 0.03 秒（6.93 秒和 6.95 秒），因此我們不判定哪款較快。假設任何一台電腦快或慢 5%，Audacity 的分數會介於 87.2（B）和 95.9（A）之間；Audition 仍為 A（92.1 到 100），SoundCraft 仍為 D（39.2 到 47.4）。移除任一輪測試，三款應用程式的評級字母都不變。在 Audition 中，我們的指令碼在測試期間回答快速的螢幕檢查，沒有開啟圖片；測試後，我們依像素數比較每輪的圖片與練習結果，並請一位獨立讀者檢查五輪的完成工作圖片和儲存步驟，沒有發現任何失誤。Audition 在第 5 輪用 5.38 秒開啟檔案、用 6.51 秒混音，並在第 1 輪用 8.96 秒限制音量；採計中位數。三款應用程式都事先將限制器設為 −6 dB。SoundCraft 將錄音匯入空白工作階段；Audition 和 Audacity 則直接開啟錄音。SoundCraft 的限制音量和混音工作在評分時各加上 0.11 秒。它的進度標記會在儲存視窗出現前稍早完成，計時器會等進度標記完成。我們在第一次練習前就決定採用這個方式。表格顯示實測時間。SoundCraft 的 D 主要來自限制音量工作。若不計這項工作，它會得到 75.5 分，也就是 B。有一輪 Audacity 測試在計入成績的輪次開始前被排除：我們檢查輸出資料夾時，測試在檢查輸入檔案前就停止了。Audition 和 SoundCraft 沒有排除任何輪次，三款應用程式在計分輪次中都沒有當機。"
+      "h": "721341ea8c79",
+      "t": "在限制峰值這項工作上，Audition 和 Audacity 的差距不到 0.03 秒（6.93 秒和 6.95 秒），因此我們不會說哪款應用程式比較快。如果任何一台機器快或慢 5%，Audacity 的分數會落在 87.2（B）到 95.9（A）之間，而 Audition 仍是 A（92.1 到 100），SoundCraft 仍是 D（39.2 到 47.4）。三款應用程式都事先將限幅器設為 −6 dB。SoundCraft 將錄音匯入空白工作階段；Audition 和 Audacity 則直接開啟錄音。評分前，SoundCraft 的限制峰值和混音工作各加上 0.11 秒。SoundCraft 的進度標記會比儲存視窗早一點完成，因此我們的計時器以該標記為準。表格顯示測得的時間。SoundCraft 的 D 主要來自限制峰值這項工作；若不計這項工作，它會得到 75.5 分，也就是 B。"
     },
     "orig:audition:perf.evidence": {
       "h": "807d499e54d6",
@@ -423,6 +451,22 @@
     "gr:reviews/soundcraft:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "兩者都能剪切、修剪和移動錄音片段。"
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "兩者都能淡入淡出片段，也能在兩段片段交接處做交叉淡化。SoundCraft 可從片段角落繪製五種形狀的淡化效果。"
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition 可以一次調整多個片段的響度，讓它們一致。在 SoundCraft 中，使用一次 Normalize 就讓兩段片段的可見峰值相同。"
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "透過 Get 安裝的 SoundCraft 版本無法使用麥克風。從 SoundCraft 網站下載的桌面版可以錄音。"
     }
   }
 }

@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "1091df78d980",
-      "t": "**LibreOffice Writer 适合撰写长篇报告**，而 WordCraft 能让您轻松使用熟悉的 Word 工具。多人协作草稿可以试试 ONLYOFFICE，想用 AI 编辑则可以试试 GenOffice Docs；但如果合同依赖精确的分页或 Word 宏，建议继续使用 Word。"
+      "h": "9cb228a06d17",
+      "t": "同事请你检查合同第 12 页的一条条款。如果你用一款免费的 Word 替代软件打开合同，**你们看到的第 12 页还会是同一内容吗**？"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "t": "LibreOffice Writer 可以通过侧边栏管理长篇报告，而 WordCraft 让您轻松使用熟悉的选项卡和样式。ONLYOFFICE 可以让团队在线协作编辑同一份文档。据 GenOffice Docs 的开发者介绍，它可以将 AI 助手的修改显示为修订内容。这四款应用在 Mac、Windows 和 Linux 上都免费。**请在读者使用的编辑器中检查修订、脚注和分页。**"
+      "h": "c47e34e68b6f",
+      "t": "**请在读者使用的编辑器中检查修订、脚注和分页符。** 这四款替代应用在 Mac、Windows 和 Linux 上都免费。\n\nWordCraft 提供熟悉的选项卡；LibreOffice Writer 则可以通过侧边栏管理长篇报告。ONLYOFFICE 支持团队在线编辑同一份文档。GenOffice 表示，其助手可以将编辑内容显示为修订。"
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -177,8 +177,8 @@
       "t": "**版面通常能保持接近原样。** 在四款编辑器中，WordCraft 导出的 PDF 最常能让文字保持在接近原来的位置。"
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "t": "**审阅标记清晰可见。** WordCraft 会用不同颜色显示每位审阅者的修改，并在文字旁显示评论。我们还在它的命令行工具保存的文件中看到了修订内容。"
+      "h": "7808abed8b18",
+      "t": "**每位审阅者的修改都有自己的颜色。** 批注显示在文本旁边。用 WordCraft 的命令行工具保存的文件仍包含修订内容，但我们没有在 Word 中打开这些副本。"
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -213,20 +213,20 @@
       "t": "Hacker News，2026"
     },
     "alt:word:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft 没能识别段落后的间距，我也无法使用 \"Remove spacing after paragraph\"；而在 Word 里这个功能可以正常使用。"
+      "h": "2664d17eb383",
+      "t": "我无法通过 ibus-unikey、m17n 输入越南语"
     },
     "alt:word:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 应用商店评价，2026"
     },
     "alt:word:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "如果我写作时 WordCraft 崩溃了怎么办？"
     },
     "alt:word:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "WordCraft 的文档说明，桌面应用会保存恢复副本，但受密码保护的文件除外。我们尚未检查网页版能否恢复文件。重要草稿请另外备份。"
+      "h": "2138a13b8a34",
+      "t": "**请单独备份重要草稿。**WordCraft 桌面应用会保存恢复副本，但受密码保护的文件除外。我们尚未检查网页版的恢复功能。"
     },
     "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -293,8 +293,8 @@
       "t": "**处理数百页的长文也游刃有余。**有人用它写完了整篇博士论文，另一位用户说用它写小说很享受。更改一个标题样式，所有章节都会随之更新。"
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "t": "**部分 Word 宏可以运行。**LibreOffice 的帮助文档说，您可能需要先编辑这些宏。WordCraft 和 ONLYOFFICE 无法运行 Word 宏。"
+      "h": "fddd1d611ad8",
+      "t": "**部分 Word 宏可以在 Writer 中运行。** 您可能需要先编辑这些宏。WordCraft 和 ONLYOFFICE 无法运行 Word 宏。"
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -417,8 +417,8 @@
       "t": "**检查图片说明和评论。**一些从 ONLYOFFICE 保存的文档中，图片说明里的词连在了一起，部分隐藏评论也失去了与页面的关联。"
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "t": "**邮件合并需要在线文档。**ONLYOFFICE 的帮助文档说，您无法将姓名列表合并到电脑上保存的信件中。为 Word 编写的宏也需要重写。"
+      "h": "e8311d8bd952",
+      "t": "**邮件合并需要在线文档。** 您无法将姓名列表合并到保存在电脑上的信件中。为 Word 编写的宏也需要重写。"
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -505,8 +505,8 @@
       "t": "GenOffice Docs 是一款文字处理器，页面旁边有一个助手。开发者表示，您可以让它改写某个部分，也可以关闭面板，像使用 Word 一样输入内容。"
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "t": "**由您掌控 AI。**开发者表示，开启“修订”后，AI 的编辑会以修订形式显示，您可以接受合适的修改，舍弃其余修改。"
+      "h": "380b75689162",
+      "t": "**您可以先检查 AI 改写，再决定是否接受。** GenOffice 表示，启用“修订”后，助手会标记其编辑内容，您可以逐项接受或拒绝。"
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",
@@ -625,8 +625,8 @@
       "t": "15 / 22"
     },
     "alt:word:compat.table.row[1].c[2]": {
-      "h": "2fd1b761e033",
-      "t": "大多数文档在 Word 中显示不同。有一份文档的脚注从 8 开始，而不是 1。"
+      "h": "bb58e7ff8ec3",
+      "t": "大多数文档在 Word 中显示得都不一样。有一份文档里，**脚注从 8 开始编号，而不是 1**。"
     },
     "alt:word:compat.table.row[2].c[0]": {
       "h": "1b2b26bb5426",
@@ -637,8 +637,8 @@
       "t": "18 / 22"
     },
     "alt:word:compat.table.row[2].c[2]": {
-      "h": "ef533f7b084f",
-      "t": "另一些从其桌面窗口保存的文件中，隐藏评论与页面的关联丢失，图片说明里的文字也连在了一起。"
+      "h": "13b3bf1ad76c",
+      "t": "从桌面窗口保存的其他一些文件中，**隐藏批注失去了与页面的关联**，图片说明里的文字也连在了一起。"
     },
     "alt:word:compat.table.row[3].c[0]": {
       "h": "884529cd532b",
@@ -649,16 +649,160 @@
       "t": "18 / 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "e24e55c803fb",
-      "t": "另一份开启修订的文档中，一项新修改被保存成了普通文本。几份联合国 PDF 丢失了信头。"
+      "h": "091505c2096d",
+      "t": "另一份开启了修订跟踪的文档中，**新编辑内容被保存成了普通文本**。几份联合国 PDF 丢失了信头。"
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personal 包含桌面版 Word，在美国单人订阅价格为每月 $9.99 或每年 $99.99。**使用 Microsoft 账户即可免费使用 Word 网页版。**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "比较免费的 Microsoft Word 替代软件"
+    },
+    "orig:word:win.alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word for Mac 正在检查一篇咖啡主题文章的拼写和语法"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Mac 中，文章旁显示着两个人的批注"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Mac 中，咖啡饮品表格上方打开了表格样式菜单"
+    },
+    "orig:word:perf.summary": {
+      "h": "bdb5695d0c5e",
+      "t": "**LibreOffice Writer 打开和保存长篇插图文档最快，WordCraft 则替换草稿中的所有匹配文本最快。**这项替换任务在 ONLYOFFICE 中耗时超过五分钟，在 Word 和另外两款编辑器中只需几秒。"
+    },
+    "orig:word:perf.scope": {
+      "h": "e58abafd9f4f",
+      "t": "Word 打开这本书用时最长，但四款编辑器保存它都不到两秒。"
+    },
+    "orig:word:perf.method": {
+      "h": "c12f3cd1ca7b",
+      "t": "2026 年 12 月 25 日 · 每项任务进行了三轮测试，并取中位数。这本书原有 209,128 个单词和 13 张图片。我们通过重复书中内容，制作了更长的版本。用于打开测试的版本有 836,392 个单词、49 张图片，约 1,300 页。我们累计计算了四段等待时间：点击 Open 命令、选择文件、第一页完整显示，以及输入 Return 后内容显示出来。用于替换测试的版本有 1,672,744 个单词。我们将 “mountain” 替换为 “icefield”，共替换 5,168 处，区分大小写，并包含 “mountains” 等单词。两个词都已填好。我们从点击 Replace All 开始计时，直到屏幕上显示最后一处更改，然后检查保存的文件，确认 5,168 处都已替换。用于保存测试的版本有 418,216 个单词和 25 张图片，我们先在其中将 “glacier” 替换了 708 处，这部分不计时。随后我们用新名称将文件保存为 .docx 格式。从最后一次启动保存的点击或按键开始计时，直到文件完全保存完毕。选择名称和文件夹的时间不计入。WordCraft 网页版通过 Chrome 的保存窗口保存文件。我们检查了文本、替换结果和图片数量，但没有检查格式。每款应用都在各自的一台配备 M4 芯片、16 GB 内存并运行 macOS 26.6.2 的 Mac mini 上运行三次（Word 16.118.1、Chrome 159.0.8154.113 中的 WordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice 的三次保存测试来自一次重复测试；此前另一次登录操作影响了第一轮结果。"
+    },
+    "orig:word:perf.limits": {
+      "h": "f32acc7094d8",
+      "t": "这项测试不能说明格式保留得如何。在 LibreOffice 中，新词大约半秒后就出现在页面上。我们的计时更长，因为 LibreOffice 随后还在它下面画出了红色拼写检查线，而我们会一直计时到最后一处可见变化。若只计到新词出现，LibreOffice 会得 A，WordCraft 会得 C，所以两者的 B 都是险胜。"
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试结果"
+    },
+    "orig:word:perf.note": {
+      "h": "8accc3bc24d7",
+      "t": "四款应用都使用了同一本插图书《The Range of Light》。我们重复书中内容，制作了特别长的文档，让差异明显到足以计时。"
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "打开插图文档\n836,000 个单词 · 49 张图片"
+    },
+    "orig:word:perf.short[520f4c636c06]": {
+      "h": "85cc307e7221",
+      "t": "替换全部 5,168 个匹配项\n1.7 百万字"
+    },
+    "orig:word:perf.short[9ebde265ba77]": {
+      "h": "bf3e284012ab",
+      "t": "保存为新的 .docx 文件\n418,000 个单词 · 25 张图片"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "你的 Word 文件显示效果会一样吗？"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "48004e70d1fd",
+      "t": "**检查分页位置。**在我们与 Word 对比的 PDF 中，WordCraft 最常能让文字保持在原来的位置附近。\n\nLibreOffice Writer 曾在一份文档中把首行移到了上一页。一些 GenOffice Docs PDF 丢失了信头，所以也要检查第一页。\n\n**交换编辑内容时保留原文件。**在一份由 Writer 保存的文档中，脚注从 8 开始编号，而不是 1。\n\n在一些 ONLYOFFICE 文件中，隐藏批注失去了与页面的关联，图片说明里的文字也连在了一起。"
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Microsoft Word 排版的图书馆许可指南第 2 页"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "LibreOffice Writer 中的同一页：首行被移到了上一页，页底的一条注释则被 Word 放在下一页"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "ONLYOFFICE 中的同一页，每一行的位置都与 Word 一致"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "GenOffice Docs 中的同一页，每一行的位置都与 Word 一致"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "阿尔伯塔大学图书馆"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "另一项基准测试"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": "，其作者也开发了一款竞品"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "b027754c7b4b",
+      "t": "使用 WordCraft 表格时要检查什么？"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "dc080beae671",
+      "t": "WordCraft 可以让标题在每页重复显示、合并单元格和对行排序。**发送报告前，请检查列宽。**有人反映列宽会发生变化，且更改表格样式时会遇到问题。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft 中的旅行日期表格，上方打开了表格工具。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith 典藏，国会图书馆"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": "。表格问题目前仍是待处理的反馈："
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "表格样式"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "列宽"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:word:gridIntro": {
       "h": "54ed2de29c15",
       "t": "**ONLYOFFICE 通过共享服务支持实时协作编辑。**WordCraft 允许审阅者交换文件并跟踪修改。"
     },
     "cmp:word:takeaway": {
-      "h": "5e551bb7de48",
-      "t": "处理自己的文档时，可以从 LibreOffice Writer 开始。想要熟悉的布局，可以同时试用 WordCraft 和 ONLYOFFICE。**如果其他人每天都要编辑您的文档**、您依赖宏，或页码位置出错会造成影响，请继续使用 Word。"
+      "h": "ad84062736bc",
+      "t": "处理长篇报告，建议从 LibreOffice Writer 开始。想要熟悉的版面，可以试试 WordCraft 或 ONLYOFFICE。\n\nONLYOFFICE 可以通过已连接的服务处理共享草稿。GenOffice Docs 可以让 AI 助手编辑你的草稿。\n\n**如果其他人每天都会编辑你的文档**、你会运行 Word 宏，或合同依赖精确的分页，请继续使用 Word。"
     },
     "cmp:word:method": {
       "h": "d6d9cbc55aea",

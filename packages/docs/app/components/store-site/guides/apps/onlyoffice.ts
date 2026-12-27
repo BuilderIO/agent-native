@@ -8,12 +8,12 @@ export const onlyoffice: AppGuide = {
   id: "onlyoffice",
   name: "ONLYOFFICE Document Editor",
   path: "/apps/reviews/onlyoffice/",
-  title: "ONLYOFFICE review: Can it replace Microsoft Word for free?",
+  title: "ONLYOFFICE review 2027: A free offline Microsoft Word alternative",
   description:
     "ONLYOFFICE lets you edit Word files offline for free. We checked what happened to page breaks, comments and tracked changes when we saved a copy for someone using Word.",
   edition:
     "Reviewed December 2026 · ONLYOFFICE Desktop Editors 10.0.0 on a Mac · With reports, contracts and published Word files",
-  choice: "A free, tidy word processor for everyday Word files",
+  choice: "A free offline Microsoft Word alternative",
   reason:
     "ONLYOFFICE opens and saves Word files offline. To edit the same draft together, connect it to a shared service or your own server.",
   verdict: {
@@ -37,6 +37,10 @@ export const onlyoffice: AppGuide = {
     alt: "A report about Yosemite in ONLYOFFICE, with short tabs and large style samples above the page.",
   },
   slides: [
+    {
+      src: "/store-preview/guides/onlyoffice/contract-onlyoffice.webp",
+      alt: "Two reviewers’ comments on the left of a photography contract in ONLYOFFICE.",
+    },
     clipSlide(onlyofficeContents),
     {
       src: "/store-preview/guides/onlyoffice/letter-onlyoffice.webp",
@@ -277,7 +281,8 @@ export const onlyoffice: AppGuide = {
       "Word has dictation built in. ONLYOFFICE has a plugin for it that works in the web version in Chrome, not in the desktop app.",
     "document-translation":
       "Word has a built-in document translation command. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI.",
-    "runs-on-linux": "ONLYOFFICE offers a Linux desktop app.",
+    "runs-on-linux":
+      "ONLYOFFICE offers a Linux desktop app. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
     "live-coauthoring":
       "Word offers this for files in OneDrive or SharePoint. ONLYOFFICE offers it through its own cloud, a service such as Nextcloud or your own server.",
     "spelling-and-grammar":
@@ -325,7 +330,7 @@ export const onlyoffice: AppGuide = {
     {
       name: "ONLYOFFICE Document Editor",
       love: "**People like how it handles Word files.** One person edits a résumé in both apps without seeing a difference in formatting.",
-      miss: "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago.",
+      miss: "**Reliable change tracking matters.** One person says their team left after losing several days of work a few years ago. Another noticed a lag while typing.",
       quotes: [
         {
           text: 'I edit things like "my resume" in both word and onlyoffice and see no formatting differences.',
@@ -338,6 +343,12 @@ export const onlyoffice: AppGuide = {
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47632492",
           emphasis: "losing several days of work",
+        },
+        {
+          text: "when typing there is a lag, while it is not very huge lag, but coming from using ms word, this is really noticeable and puts me off from using only office.",
+          source: "ONLYOFFICE Forum, 2026",
+          href: "https://community.onlyoffice.com/t/typing-latency/20633/1",
+          emphasis: "coming from using ms word, this is really noticeable",
         },
       ],
     },

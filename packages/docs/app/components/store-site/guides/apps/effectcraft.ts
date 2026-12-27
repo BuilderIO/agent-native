@@ -1,3 +1,4 @@
+import { afterEffectsPerformance } from "../after-effects-performance";
 import { clipSlide, effectcraftTilt3d, effectcraftTitle } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -12,18 +13,28 @@ export const effectcraft: AppGuide = {
     "EffectCraft gives you layers, keyframes and a Graph Editor for free. See how it handles titles and transparent exports.",
   edition:
     "December 2026 · We tested project files and exports in the 0.26.0 web edition Get installs, and more exports with the 0.27.0 Mac command-line tool",
-  choice: "A free, open-source alternative to After Effects",
+  performance: afterEffectsPerformance.summary,
+  choice: "A free, open-source alternative to Adobe After Effects",
   reason:
     "EffectCraft gives you layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
-  slides: [clipSlide(effectcraftTitle)],
+  slides: [
+    {
+      src: "/store-preview/guides/after-effects/effectcraft-main.webp",
+      alt: "A film about Arctic Norway open in EffectCraft, with a glow effect’s settings on the left, the title over a snowy river and the layers along the bottom",
+      credit: works.fjords,
+      width: 3200,
+      height: 2000,
+    },
+    clipSlide(effectcraftTitle),
+  ],
   credits: [
     { text: "The After Effects graph shows the size of a bar, not its speed." },
   ],
   headline: "How much After Effects muscle memory carries over?",
-  body: "**You’ll know your way around.** Layers and their timing sit below the picture, and the Graph Editor opens there too, as in After Effects.\n\nIt suits animated titles and layered graphics, with keyframes to time each layer.",
+  body: "**You’ll know your way around.** Layers and their timing sit below the picture, and the Graph Editor opens there too, as in After Effects.",
   result:
-    "**Plan to export ProRes, not MP4.** Every H.264 export we tried in the edition you install with Get failed without producing a video, while ProRes worked.",
+    "**It suits animated titles and layered graphics**, with keyframes to time each layer.",
   snag: "**Give long renders plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, which leaves little room for other apps on an 8 GB laptop.",
   comparison: "Features",
   tradeoff:
@@ -130,12 +141,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Not safely if it has video in it.** After we reconnected the missing clips and saved, none of our test projects came through intact.",
-          ],
-        },
-        {
-          text: [
-            "Some lost video layers. The rest showed color bars in After Effects where the video should be.",
+            "**Not safely if it has video in it.** After we reconnected the missing clips and saved, none of our test projects came through intact. Some lost video layers. The rest showed color bars in After Effects where the video should be.",
           ],
         },
         {
@@ -220,12 +226,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and there’s a sample scene to start from.** A title stands among flat panels, and the lights make them all cast shadows.",
-          ],
-        },
-        {
-          text: [
-            "The camera, the lights and each panel have their own row in the timeline.",
+            "**Yes, and there’s a sample scene to start from.** A title stands among flat panels, and the lights make them all cast shadows. The camera, the lights and each panel have their own row in the timeline.",
           ],
         },
         {
@@ -296,9 +297,9 @@ export const effectcraft: AppGuide = {
       "**A title can keep its transparent background.** A ProRes 4444 title we exported from the command line stayed see-through over another clip.",
     ],
     bad: [
-      "**MP4 export let us down.** H.264 failed every time we tried it in the edition you install with Get, so check yours before you commit. ProRes worked.",
+      "**MP4 export let us down.** Every H.264 export we tried in the edition you install with Get failed without producing a video. ProRes worked, so plan around that.",
       "**Your After Effects work doesn’t move over cleanly.** Once we’d reconnected their video and saved, our projects had lost layers or showed color bars in After Effects. EffectCraft also can’t run After Effects plug-ins or load .ffx presets.",
-      "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak. One person rendering on a graphics card saw video memory climb with every frame.",
+      "**Long renders need plenty of memory.** One person rendering on a graphics card saw video memory climb with every frame.",
     ],
   },
   notes: {

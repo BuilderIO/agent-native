@@ -38,7 +38,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Put a **readable code sample** next to the part of a diagram it explains.",
     points: [
       "Choose a language to color the syntax.",
-      "Change the window’s title or switch between light and dark code themes.",
+      "Change the window’s title or switch between light and dark code themes. Drag the window wider if a long line wraps.",
     ],
     howTo:
       "Choose Code window and paste your code. Double-click the window to edit it again.",
@@ -74,7 +74,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "excalidraw-highlight-words": {
     intro:
-      "**Highlight “Friday at noon”** in yellow and keep the whole sentence in one text box.",
+      "**Highlight “Friday”** in yellow and keep the whole sentence in one text box.",
     points: [
       "The mark follows the words as you edit the sentence.",
       "Resizing the box keeps the highlight on the same words even when the line breaks move.",
@@ -204,13 +204,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-compare-ocr": {
     intro:
-      "**Fix searchable text** that doesn’t match a scanned page without changing the picture of the page.",
+      "**Correct the searchable text** in a scanned PDF while keeping the page image intact.",
     points: [
-      "Compare the PDF’s text with a fresh local OCR reading. A packing slip might show B104 where the text says BI04.",
+      "PdfCraft reads the scan again on your computer and flags differences. For example, the scan might say “soon” where the searchable text says “now”.",
       "Zoom in on a mismatch and choose which corrections to apply. You can undo the batch in one step.",
     ],
     howTo:
-      "Open OCR Verify, review the differences and select only the replacements you want.",
+      "In Scan & OCR, choose Correct recognized text. Turn on Compare embedded text and click Run OCR.",
   },
   "pdfcraft-find-duplicates": {
     intro:
@@ -220,7 +220,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "PdfCraft skips pages with links, comments or form fields, as well as pages it can’t display.",
     ],
     howTo:
-      "Choose Edit → Pages → Find duplicate pages. Check each match before deleting and deselect any repeats you want to keep.",
+      "Choose Edit → Pages → Find duplicate pages. Done leaves the copies selected, so before deleting, Command-click any you want to keep (Ctrl-click on Windows).",
   },
   "photocraft-layer-names": {
     intro:
@@ -244,10 +244,10 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "pdfcraft-find-blanks": {
     intro:
-      "**Find blank backs** in a double-sided scan without deleting anything automatically.",
+      "**Spot blank pages** in a double-sided scan before you share the PDF.",
     points: [
-      "PdfCraft checks the pages locally and selects likely blanks for review.",
-      "Check the thumbnails for faint initials or pencil marks before deleting pages.",
+      "PdfCraft checks pages on your computer and selects likely blanks. It deletes nothing until you confirm.",
+      "Look for faint initials or pencil marks before deleting. Undo restores the whole group.",
     ],
     howTo:
       "Choose Edit → Pages → Find blank pages. Command-click a thumbnail on Mac or Ctrl-click it on Windows to keep that page.",
@@ -256,17 +256,17 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Ask a question beside the clause it concerns and **keep the answer in the comment thread**.",
     points: [
-      "Highlight a renewal clause and ask when the notice period starts.",
-      "Posting a tagged comment sends its text, a short page excerpt and, for a reply, the parent comment to the assistant.",
+      "Highlight a renewal clause and ask when the notice period starts. Anyone you share the saved PDF with can read the conversation.",
+      "Posting or saving a tagged comment sends it to the assistant with a short page excerpt if available. Replies also include the parent comment.",
     ],
     howTo:
-      "Type @ in the Comments panel and choose a connected assistant. Check the text before posting.",
+      "Type @ in the Comments panel and choose a connected assistant. If the page has no readable text, quote the relevant passage in your comment.",
   },
   "pdfcraft-interleave-scans": {
     intro:
       "Turn separate scans of the fronts and backs into **one PDF in reading order**.",
     points: [
-      "If the backs came out last page first, the default setting reverses them for you.",
+      "Reverse backs is on by default. Turn it off if the backs already run from first to last.",
       "Check the alternating thumbnails before combining. Extra pages from the longer stack go at the end.",
     ],
     howTo:
@@ -276,7 +276,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn a scan of an open book into a PDF you can **read one page at a time**.",
     points: [
-      "Drag the divider onto the binding and check the same cut on several spreads.",
+      "One divider sets the cut for every spread. Drag it to the binding and check a few pages in the preview.",
       "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
     ],
     howTo:
@@ -305,19 +305,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "lightcraft-focus-peaking": {
     intro: "See **where to zoom in** to check the focus of a photo.",
     points: [
-      "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
-      "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
+      "Amber marks pick out sharp edges in the Loupe preview and follow your pan and zoom without changing the photo or exports.",
+      "If a flat or very soft shot has no strong edges, a label tells you no sharp edges were found.",
     ],
-    howTo: "In the Loupe, choose View → Loupe Overlay → Focus Peaking.",
+    howTo:
+      "In the Loupe, choose View → Loupe Overlay → Focus Peaking. Press Escape to turn the overlay off.",
   },
   "lightcraft-blink-compare": {
     intro:
       "**Spot small differences in focus or exposure** by alternating two photos in the same spot.",
     points: [
       "Both photos share the same zoom and position, so you can compare one edge without moving your eyes.",
-      "A label tells you whether you’re looking at the Select or the Candidate.",
+      "A label tells you whether you’re looking at the Select or the Candidate, and clicks won’t rate, flag or edit either photo while it runs.",
     ],
-    howTo: "In Compare, choose View → Before/After → Blink Compare.",
+    howTo:
+      "In Compare, choose View → Before/After → Blink Compare. Press Escape to return to the side-by-side view.",
   },
   "dbeaver-copy-mermaid": {
     intro:
@@ -361,11 +363,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Cut quiet gaps** out of a recording while keeping each phrase in time with the other tracks.",
     points: [
-      "The shaded parts show what will go. Lower Threshold if a quiet syllable would be cut.",
-      "Raise Min gap to keep short pauses and use Fade to soften the cuts.",
+      "The shaded parts on the waveform show what will be removed before you apply.",
+      "Adjust Threshold to spare quiet words, Min gap to leave short pauses intact, and Fade to soften the cut edges.",
     ],
     howTo:
-      "Right-click an audio region and choose Strip silence. Review the waveform before choosing Apply.",
+      "Right-click an audio region and choose Strip silence. Review the shaded cuts, then choose Apply (or Cancel to leave it untouched).",
   },
   "opendaw-select-alternates": {
     intro:
@@ -564,23 +566,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-compare-sheets": {
     intro:
-      "Spot **what changed between two versions** of a worksheet without scanning them row by row.",
+      "Spot **added, removed and changed values** across two sheets in the same workbook.",
     points: [
-      "You can see how many cells differ before you confirm the comparison.",
-      "The grid highlights added, removed and changed values without changing the data. Hover over a difference to inspect it.",
+      "GridCraft compares cells at the same address on both sheets. It stops after 200,000 cell positions, including blanks.",
+      "Hover over a highlighted cell to see what changed. Press Esc to clear the highlights without changing either sheet.",
     ],
     howTo:
-      "Choose Review → Compare Sheets and pick the sheet to compare with the active one.",
+      "Choose Review → Compare Sheets and select the other sheet. Check the difference count before you confirm.",
   },
   "gridcraft-unpivot-columns": {
     intro:
-      "**Turn a wide table into a list you can filter.** For example, turn January and February sales columns into rows with a month and an amount.",
+      "**Turn a wide table into a list you can filter.** With three months of figures for two regions, you get six rows, one for each region and month.",
     points: [
-      "You can keep a product name beside every amount and name the two new columns Month and Sales.",
-      "The list opens on a new sheet. One undo removes it and leaves the original intact.",
+      "You can rename the new columns from Attribute and Value to Month and Sales.",
+      "The original sheet stays intact. One Undo removes the new sheet.",
     ],
     howTo:
-      "Select the columns and choose Data → Unpivot Columns. Check which columns to keep as identifiers before you continue.",
+      "Select the April through June columns and choose Data → Unpivot Columns. Leave Region checked to keep it beside each amount.",
   },
   "jspaint-mirror-brush": {
     intro: "Draw **both wings of a butterfly** with one brush stroke.",
@@ -642,23 +644,23 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Choose Event → Strum chords in the MIDI editor. Choose Apply strum to commit the change or press Escape to cancel.",
   },
   "notecraft-show-backlinks": {
-    intro: "**See where you’ve mentioned a page** elsewhere in your notebooks.",
+    intro:
+      "See **which notes link to the current page** across your open notebooks.",
     points: [
-      "Read the referring paragraph to see why you linked to the page, then jump back to that paragraph.",
-      "The list covers local links across open notebooks and leaves out web links.",
+      "Read a preview of each paragraph in the side panel. Select one to open the source page at that paragraph.",
+      "NoteCraft lists local links only. It skips web links and plain mentions of a page title.",
     ],
     howTo:
-      "Right-click a page in the notebook tree or a paragraph on the canvas and choose Show backlinks.",
+      "Right-click a page in the notebook tree or a paragraph on the page and choose Show backlinks.",
   },
   "notecraft-find-broken-links": {
-    intro:
-      "**Find links to missing notebook pages** before you share your notes.",
+    intro: "Before sharing your notes, **find local links that won’t open**.",
     points: [
-      "You can check one page or section, a notebook or all open notebooks and jump to a link that needs repair.",
-      "The scan doesn’t create pages or check external websites.",
+      "NoteCraft flags missing targets and links that point outside your notebooks. It skips web links.",
+      "Select a result to jump to the paragraph that needs a fix. The check leaves your notes unchanged and creates no pages.",
     ],
     howTo:
-      "Open notebook search, choose the area to check and select Find broken links.",
+      "Open notebook search, choose how much to check, from one page to all open notebooks, and select Find broken links.",
   },
   "opendesign-comments": {
     intro:
@@ -704,9 +706,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**See exactly where a row or column of cards stops being even**. The gap between each pair of neighboring layers is marked in pixels right on the canvas.",
     points: [
-      "When most gaps are the same size, the odd ones out turn red, so the one wide gap in a row is obvious at a glance.",
-      "Select the frame around the layers and every gap inside it is measured, not just layers picked out one by one.",
-      "If no two gaps match, nothing turns red and every measurement stays neutral.",
+      "When most gaps match, the exceptions turn red.",
+      "Select a whole frame to check the spacing without picking each layer.",
+      "If no size accounts for more than half the gaps, all measurements stay neutral.",
     ],
     howTo:
       "Select sibling layers, or the frame around them, and choose View → Compare gaps (Alt+Shift+R). Press Escape to hide the measurements.",
@@ -731,13 +733,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Opacity and blend modes are preserved, and hidden or locked layers, linked styles, color variables and gradients are skipped.",
     ],
     howTo:
-      "Select the frame you want to clean up and choose Edit → Merge shades. Review the groups before clicking Merge shades: a pale background can turn the same color as the cards on top of it, erasing their edges. Leave a group unchecked to keep it as it is, and Escape cancels.",
+      "Select a frame and choose Edit → Merge shades. Check that cards will still stand out from the background before you apply the change, or press Escape to cancel.",
   },
   "figcraft-simulate-colorblindness": {
     intro:
       "Preview a page the way readers with color vision differences may see it, and **catch anything that makes sense only by color**.",
     points: [
-      "You can preview Protanopia, Deuteranopia, Tritanopia or Achromatopsia, and flip back to Normal for the original colors.",
+      "The four simulations are Protanopia, Deuteranopia, Tritanopia and Achromatopsia.",
       "If two chart lines blend together, give them different patterns or label each line directly.",
       "The simulations approximate full severity, and switching modes never adds an undo step.",
     ],
@@ -749,7 +751,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Pull a frame’s layers apart in space **so you can select the one hidden behind the others**, without changing the document.",
     points: [
       "The picked layer and its children stay on top for a moment, and your layer order stays the same.",
-      "Inspecting layers adds nothing to Undo, and Escape or Close leaves with your selection.",
+      "Press Escape or choose Close to keep your selection. Inspecting layers adds nothing to Undo.",
       "With no selection, it uses the frame at the center of the canvas or the nearest frame.",
     ],
     howTo:
@@ -767,12 +769,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Select a frame with text and choose Text → Stress test text (Alt+Shift+T). Press Escape to remove the copy.",
   },
   "figcraft-swatch-pinning": {
-    intro:
-      "**Keep your brand colors at the front of every color picker, in every file**, instead of hunting them down again.",
+    intro: "**Pin your brand colors** so you can use them across files.",
     points: [
       "Pinned swatches lead the grid with an outline, ahead of the current, page and recent colors.",
-      "Pins stay after you reload and follow you between files.",
-      "You can pin up to 24 colors, with duplicates treated as one color, and Shift+click a pin to move it to the front. Pinning a 25th color drops the last one.",
+      "Your pins survive a reload.",
+      "You can pin up to 24 colors. Duplicates count once, and a 25th color displaces the last pin.",
     ],
     howTo:
       "Right-click a swatch in the Fill color picker and choose Pin swatch. Right-click a pinned swatch to unpin it.",
@@ -889,9 +890,9 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Send a research tab away until tomorrow morning and **have it back in its workspace when you are ready for it**.",
     points: [
-      "Choose Tomorrow 9 AM, Next week, or a custom date and time, and the tab leaves your workspace until it is due.",
+      "Choose Later today, Tomorrow 9 AM, Next week, or a custom date and time.",
       "If you need the page sooner, find it in the snoozed list and choose Wake now.",
-      "An overdue tab reopens when Zen next starts, restoring its workspace session when it can. Save form entries before snoozing, and remember only an active, unpinned web page can be snoozed, to a time in the future.",
+      "Works on an active, unpinned web page for any future time.",
     ],
     howTo:
       "Open Snooze tabs on the page you want to revisit and pick when it should come back.",
@@ -919,18 +920,20 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "In the sample inbox, open the By Date menu and choose Split inbox. Switch between Direct and Lists above the messages.",
   },
   "figcraft-original-tabs": {
-    intro: "**Open each design file in its own tab**.",
+    intro:
+      "**Switch between designs in separate tabs** while you compare them.",
     points: [
-      "You can move between open files without reopening any of them.",
+      "Each tab shows the file name. You can keep a reference file open while you work on another design.",
     ],
-    howTo: "Open a design file; it gets a tab of its own.",
+    howTo:
+      "Click a tab to switch files or use the + button to start a new design.",
   },
   "figcraft-agent-mentions": {
     intro:
       "Tag Claude or Codex in a design comment and **get an answer without leaving the page**.",
     points: [
-      "Only posting the comment sends anything.",
-      "The reply lands in the same thread, where the context already is, rather than a separate chat.",
+      "The agent gets your request when you post the comment.",
+      "The answer appears in the same comment thread.",
     ],
     howTo:
       "Write @ followed by the agent’s name in a design comment, then post it.",
@@ -1032,32 +1035,31 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "zen-agent-split-view": {
     intro:
-      "**Keep Zen beside your full Agent-Native chat in one window**, so a page and the conversation about it stay on screen together.",
+      "**Keep Zen beside your full Agent-Native chat**, so a page and the conversation about it stay on screen together.",
     points: [
-      "You can open it with one click instead of switching windows back and forth.",
-      "You need macOS window control for it.",
+      "Opens in one click instead of switching back and forth between windows.",
+      "Requires macOS window control.",
     ],
-    howTo: "Choose Agent Split View; Agent-Native opens beside this page.",
+    howTo: "Choose Agent Split View to open them side by side.",
   },
   "zen-ask-my-tabs": {
     intro:
       "Ask your assistant about the pages you choose, and **see exactly what will be shared before anything is sent**.",
     points: [
-      "Pick the tabs that matter instead of sharing your whole browsing session.",
-      "Edit what goes to the assistant before you send it.",
+      "Only checked tabs are read, and URL query parameters are stripped from links.",
+      "Nothing sends on its own: you edit the message, copy it and paste it into your chat.",
     ],
     howTo:
-      "Choose Ask across tabs, pick the pages to ask about, review exactly what will be shared, then send.",
+      "Choose Ask across tabs, check the tabs you want, click Edit message and copy it into chat.",
   },
   "zen-link-scrolling": {
     intro:
       "**Scroll two versions of a document together in split view**, so the matching places stay lined up as you read.",
     points: [
-      "Both sides move together instead of you scrolling each one back to the same spot.",
       "Scrolling is proportional, so halfway down a long page moves the other side halfway down its page too.",
     ],
     howTo:
-      "Open the two versions in split view with Link scrolling on, then scroll either side.",
+      "Open two pages in split view, choose Link scrolling to pair them, then scroll either side.",
   },
   "zen-smart-history": {
     intro: "**Find a past visit again without opening the full history list**.",
@@ -1072,21 +1074,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Close duplicate and idle tabs in one pass, and **bring them back later when you actually need them**.",
     points: [
-      "Duplicates and tabs you have left idle stop crowding the tab bar in a single cleanup.",
-      "Restoring reopens the saved addresses in new tabs rather than bringing the tabs back as they were, so save unfinished forms before Archive & Close.",
-      "Tabs you are using, pinned, playing sound, or flagged for possible unsaved changes are left alone.",
+      "Filter by All, Duplicates or Idle, and set the idle cutoff to 1h, 24h, 7d or 30d.",
+      "Tabs you are using, pinned, playing sound or flagged for possible unsaved changes stay open.",
+      "Restoring opens the saved addresses in new tabs, so finish any unsaved forms before archiving.",
     ],
     howTo:
-      "Open Archive idle tabs and choose Archive & Close to close duplicates and idle tabs in one pass.",
+      "Open Archive idle tabs, review the checked tabs and choose Archive & Close.",
   },
   "zen-website-redesign": {
     intro:
       "**Give one site its own reading style**, with a type size and contrast that stay saved for that site.",
     points: [
-      "The setting is per site, so one hard-to-read page gets bigger, higher-contrast text without changing every other site.",
+      "Other sites stay unchanged, and Reset returns the current site to its original look.",
     ],
     howTo:
-      "Choose Site reading styles and save a type size and contrast setting for that site.",
+      "Choose Site reading styles, adjust the page and click Save for site.",
   },
   "appflowy-assistant": {
     intro:
@@ -1111,7 +1113,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Catch a Reply All that quietly picked up a new, external or lookalike recipient** before you send it.",
     points: [
-      "Recipients added since the previous reply are highlighted alongside external domains and lookalike addresses.",
+      "Compares your To, Cc and Bcc lines against the previous message in the thread.",
       "Remove an unexpected recipient in one click from the inline strip, with Undo remove to bring it back.",
       "Close the strip or press Esc to dismiss the check and return to the normal compose bar.",
     ],
@@ -1131,24 +1133,26 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Keep your inbox list on the left and read the selected conversation on the right**, without opening each message in turn.",
     points: [
-      "The list stays put while you read, so the next message is one click away.",
-      "You need a window at least 1024 px wide.",
+      "Drag the divider between the list and the message to resize them, or double-click it to reset.",
+      "Needs a window at least 1024 px wide.",
     ],
     howTo:
-      "Turn on the reading pane; the conversation opens beside your inbox list.",
+      "Turn on Reading pane, then click a message or press J to step through conversations.",
   },
   "mail-compose-dock": {
     intro:
       "Write a draft while **keeping your inbox in view**, instead of a compose window covering the mail you are answering.",
-    points: ["You can check the original message while you write your reply."],
+    points: [
+      "Minimize the draft to a bottom bar or expand it when you want more room.",
+      "Open drafts appear as tabs in the composer’s title bar.",
+    ],
     howTo:
-      "Start a new message with the compose dock on; your inbox stays in view behind the draft.",
+      "Start a new message or reply with Docked Compose on to write from the bottom corner.",
   },
   "mail-unanswered-questions": {
     intro:
       "**Spot the question in someone’s message that your draft hasn’t answered**, before you send the reply.",
     points: [
-      "It points out gaps between what was asked and what your draft covers.",
       "We haven’t tested it on real mail, so compare an important reply with the original before sending.",
     ],
     howTo:
@@ -1183,17 +1187,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You can pick Up, Down, Up and down, Alberti or Sparkle, all built from the chord’s lowest three tones.",
       "If you already have custom arpeggiators in Helio, turn this mod off to keep using them.",
     ],
-    howTo: "Select a chord, then apply one of the five arpeggio patterns.",
+    howTo:
+      "Select three or more notes in the piano roll, open Arpeggiate and pick a pattern (or press A to preview). Undo restores the original notes.",
   },
   "helio-custom-scale": {
     intro:
-      "**Add a scale of your own to Helio’s scale picker**, starting from an editable blues scale.",
+      "**Add a scale of your own to Helio’s scale picker**, starting from Studio Blues.",
     points: [
-      "You can tune the starting blues scale into the scale you actually need.",
+      "Give it your own name and step pattern to match the music you write.",
       "If you already have custom scales in Helio, turn this mod off to keep using them.",
     ],
     howTo:
-      "Turn on Custom scale to add an editable blues scale to the scale picker, then adjust it.",
+      "Turn on Custom scale, then customize the scale and reopen Helio from the Store to see your changes in the picker.",
   },
   "syncthing-sync-help": {
     intro:
@@ -1284,22 +1289,20 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Right-click a start node, choose Shortest route, then click a destination node.",
   },
   "deckcraft-estimate-pacing": {
-    intro:
-      "**See which slides take longer to present than the time you set for them**, before you run long in front of people.",
+    intro: "Find slides where your **speaker notes may run over time**.",
     points: [
-      "You can see the basis for each result: 130 words per minute, with one minute allowed for an untimed slide.",
-      "Choose a result to open its speaker notes, and step between results with Previous and Next.",
-      "The check makes no edits; run it again after editing your notes.",
+      "DeckCraft estimates reading time at 130 words per minute for each visible slide. It allows one minute if you haven’t set a time.",
+      "Choose a result to open its notes. Use Previous and Next to move between slides that run long.",
+      "The check leaves your notes untouched. Run it again after editing.",
     ],
     howTo:
       "Right-click in speaker notes or choose Slide Show → Estimate pacing. Press Esc to return to your original selection.",
   },
   "deckcraft-flag-overflow": {
-    intro:
-      "**Jump to the text boxes that still spill past their edges** after auto-fit has shrunk everything it can.",
+    intro: "Spot **text that still spills outside its box** after auto-fit.",
     points: [
-      "Selecting a result jumps you to that text box on its slide, so you can fix it there.",
-      "It makes no edits; run it again after changing text or box sizes.",
+      "Choose a result to select the box on its slide. A “Too tall” warning means the lines need more room vertically.",
+      "DeckCraft leaves your slides unchanged. Run the check again after shortening the text or resizing the box.",
     ],
     howTo:
       "Open Slide Sorter → Flag overflow. Press Esc to return to your original selection.",
@@ -1309,17 +1312,18 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Add up path lengths by layer and copy the totals for a cutting estimate**, without measuring objects one at a time.",
     points: [
       "Select objects first to limit the calculation; with no selection, every layer of the active space counts, including hidden ones.",
-      "Lines, arcs, circles and polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
+      "Lines, arcs, circles and lightweight polylines count in drawing units, blocks and unsupported shapes are skipped, and overlapping paths count separately.",
       "The calculation makes no edits to your drawing.",
     ],
-    howTo: "Choose Tools → Total paths, then copy the totals by layer.",
+    howTo: "Choose Tools → Total paths, then click Copy layer totals.",
   },
   "cadcraft-group-circles": {
     intro:
       "Compare circle diameters and copy center coordinates by layer, **ready to check which circles are holes before machining**.",
     points: [
       "Expand a diameter to see its layers and center coordinates in drawing units, and copy the full schedule for a spreadsheet.",
-      "Only standalone circles count. With no selection, all layers of the active space are included, even hidden ones.",
+      "Only standalone circles count (blocks are excluded). With no selection, all layers of the active space are included, even hidden ones.",
+      "The calculation makes no edits to your drawing.",
     ],
     howTo:
       "Choose Tools → Group circles. Select objects first to limit the scope.",
@@ -1359,12 +1363,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare rectangular billet and round bar stock for a solid before you cut it**, including how much material each option wastes.",
     points: [
-      "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z.",
-      "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid.",
+      "Set a per-side machining allowance and let Auto pick the best-yield turning axis or lock it to X, Y or Z.",
+      "Switch between Exact dimensions and Standard stock increments to compare blank volume, material removed and yield percentage, then click Copy report if you need the numbers.",
       "Closing the window makes no changes to your design or undo history.",
     ],
     howTo:
-      "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it.",
+      "Open Inspect → Stock → Blanks on a closed solid, and press Esc or Close when you’re done.",
   },
   "presenton-comments": {
     intro:
@@ -1391,21 +1395,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Label the pops and thumps in a voice recording **so you can fix each one where it happens**.",
     points: [
-      "Each likely pop gets its own label on a new label track, so you can jump to it and fix it there.",
-      "Review the results, since rumble and low voices can also trigger the detector. Your audio is never changed.",
+      "Marks go onto a separate label track, leaving your audio untouched. Set how strong a thump has to be before it’s marked, and how close together nearby pops merge.",
+      "Review the results, since rumble and low voices can also trigger the detector.",
     ],
     howTo:
-      "Under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
+      "Select the speech, then under Analyze → Nyquist, open the mod submenu and choose Detect plosives. Undo in Audacity removes the label track.",
   },
   "audacity-tame-sibilance": {
     intro:
       "Soften harsh S and SH sounds in a voice recording **without turning the whole voice down**.",
     points: [
-      "Only the harsh top-end sound is turned down, so the voice itself keeps its level.",
-      "The split sits at 5500 Hz unless you change it. Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
+      "Choose where the high-end reduction starts, how loud harsh sounds have to get before it steps in, and how much to soften them.",
+      "Set the reduction to zero to bypass processing, and Undo in Audacity restores the original audio.",
     ],
     howTo:
-      "Under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
+      "Select the speech, then under Effect → Nyquist, open the mod submenu, choose Tame sibilance and click Apply.",
   },
   "lapce-review-changes": {
     intro:
@@ -1418,70 +1422,70 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "With the Store copy of Lapce active, open Review changes from the menu bar, choose a Git project, and mark each change as reviewed.",
   },
   "openpencil-merge-shades": {
-    intro:
-      "**Turn near-matching shades in your selection into one consistent color**. Each group takes its most used shade, so icons and shapes stop drifting apart by a few values.",
+    intro: "Give a set of icons or cards **consistent colors in one edit**.",
     points: [
-      "You select a set of shapes and their near-matching solid fills and strokes become one shade: the most used one in each group.",
-      "You can include the colors inside a selected frame, so you unify a whole icon set at once.",
-      "One Undo brings back every original shade if a subtle difference was intentional.",
-      "Locked layers, gradients, shared styles and variable colors stay untouched, and only shades at matching opacity are grouped.",
+      "OpenPencil groups similar solid fills and strokes by opacity. The most common shade in each group wins, with ties decided by hex value.",
+      "Selecting a frame includes the shapes inside it.",
+      "Locked layers, gradients, shared styles and colors linked to variables stay unchanged.",
+      "If a card blends into its background, one Undo restores all the original shades.",
     ],
     howTo:
-      "Select layers or a frame and choose Edit → Merge shades. Check the edges of cards and panels after merging. A pale background can turn the same color as the cards on top of it.",
+      "Select layers or a frame and choose Edit → Merge shades. Check that the edges of cards and panels still stand out.",
   },
   "openpencil-remap-fonts": {
     intro:
-      "**Replace a typeface across your selection or page in one pass**, with a chosen fallback for any weight the new family lacks.",
+      "Switch typefaces across a selection or a whole page and **choose replacements for missing weights**.",
     points: [
-      "You swap a typeface across your selection or the whole page in one pass, and matching weights stay as they are.",
-      "For any weight the new family lacks, you get the nearest available face suggested and can change any row before applying, so missing Semibold can map to Medium while Bold stays for headings.",
-      "You see the affected layer count before you apply, and if a replacement fails to load you can pick another or retry first.",
-      "Only fonts available in OpenPencil can be used, and one Undo restores the original fonts.",
+      "OpenPencil keeps matching weights and suggests the closest available weight for each missing one.",
+      "You can change each suggestion. For example, use Medium for a missing Semibold and keep headings in Bold.",
+      "You can only use fonts available in OpenPencil. If one fails to load, retry or pick another before applying the change.",
+      "One Undo restores the original fonts across all affected layers.",
     ],
     howTo:
-      "Choose Text → Remap fonts, set the scope to Selection or Page, pick the new family and check the weight mappings, then click Apply.",
+      "Choose Text → Remap fonts, then Selection or Page if you have layers selected. Pick the new font and check the weights and affected layer count before you click Apply.",
   },
   "openpencil-simulate-colorblindness": {
     intro:
-      "**Preview your design as it appears with different color vision**, so color-only distinctions become visible before you ship.",
+      "Use four color vision simulations to **spot colors that may be hard to tell apart**.",
     points: [
-      "You preview your design under Protanopia, Deuteranopia, Tritanopia or Achromatopsia, so red and green lines that merge into similar olive and brown shades stand out before you ship.",
-      "You can switch between vision types and choose Normal to bring the colors back.",
-      "The preview changes only how the canvas looks, so fills, strokes, swatches and exports stay untouched.",
+      "Choose Protanopia, Deuteranopia, Tritanopia or Achromatopsia.",
+      "The preview applies only to the current document while it’s open.",
+      "Only the canvas view changes. Fills, strokes, swatches and exports keep their original colors.",
     ],
     howTo:
-      "Choose View → Color vision and pick a vision type. Choose Normal to restore the original view.",
+      "Choose View → Color vision and pick a simulation. Choose Normal to restore the original view.",
   },
   "openpencil-spacing-guides": {
     intro:
-      "**See the exact pixel gap between neighboring shapes**, with the odd one out flagged before you nudge anything.",
+      "**Spot uneven spacing** in a row of buttons or a column of cards without moving anything.",
     points: [
-      "You select neighboring shapes and read the exact pixel gap between each pair before you move anything.",
-      "Matching gaps show gray labels, and when most gaps match, the one that differs shows in red so you can see which shape is out of place.",
-      "Press Escape or clear the selection to hide the measurements; nothing moves until you move it.",
-      "This works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
+      "Labels show the gap in pixels between each pair of neighbors.",
+      "If more than half the gaps match, the others turn red. If there’s a tie, all the labels stay gray.",
+      "Use this on layers you position by hand. It doesn’t measure gaps in auto layout.",
+      "Press Escape or clear the selection to hide the measurements.",
     ],
     howTo:
-      "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
+      "Select two or more layers with the same parent, or a frame with at least three visible layers. Choose View → Compare gaps or press Alt+Shift+R.",
   },
   "openpencil-stress-test-text": {
     intro:
-      "**See whether your layout survives longer translated labels**, using a temporary copy stretched by about 35% with accented text.",
+      "**Spot labels that might get cut off** before you send a design for translation.",
     points: [
-      "You put accented, longer text (about 35% longer) onto a temporary copy of your frame, so clipped buttons, extra wrapped lines and spacing shifts show up before real translations arrive.",
-      "Only the copy changes, so the comparison stays out of saved files, exports and undo history.",
-      "Press Escape or use the same command to dismiss it, and editing the document or switching pages clears it too.",
+      "OpenPencil places a temporary copy beside your frame. It accents and repeats letters to make the text about 35% longer.",
+      "Compare the two frames for clipped button labels, extra lines and shifts in spacing.",
+      "The copy stays out of saved files, exports and undo history.",
+      "Press Escape or run the command again to dismiss the copy. Editing the design or switching pages also clears it.",
     ],
     howTo:
       "Select one frame and choose Text → Stress test text, or press Alt+Shift+T.",
   },
   "openpencil-preview-breakpoints": {
     intro:
-      "**Compare one auto-layout frame at phone**, tablet and desktop widths side by side, before a button wraps or stacks badly.",
+      "Compare phone, tablet and desktop layouts side by side to **spot awkward line breaks and clipped buttons**.",
     points: [
-      "You see one auto-layout frame at phone (390 px), tablet (768 px) and desktop (1280 px) widths side by side, using your current text, fonts and layout rules, so wraps and bad stacking at each width show up before you ship.",
-      "The preview leaves the file, exports and undo history unchanged, and you scroll across to see all three on a smaller screen.",
-      "It needs one selected auto-layout frame; press Escape to return to editing.",
+      "Each preview uses your current text, fonts and layout rules at 390, 768 or 1,280 pixels wide.",
+      "On a small screen, scroll sideways to see all three previews.",
+      "Previewing leaves your file, exports and undo history unchanged.",
     ],
     howTo:
       "Select one auto-layout frame and choose View → Preview breakpoints. Press Escape to return to editing.",
@@ -1495,7 +1499,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Double-click a card to zoom in, and its label to return to tabs with that editor selected.",
     ],
     howTo:
-      "Choose View → Appearance → Toggle Canvas. Choose it again to return to tabs.",
+      "Press Control-Command-M on Mac (Ctrl+Alt+Space elsewhere) or choose View → Appearance → Toggle Canvas; repeat to return to tabs.",
   },
   "vscode-live-component": {
     intro:
@@ -1506,31 +1510,29 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Undo and redo in the editor update the preview too.",
     ],
     howTo:
-      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette. Then hold Command and drag a number left or right.",
+      "Start the component server in your trusted Vite project, place the caret inside a JSX tag, and choose Toggle Live Component from the editor title bar or Command Palette.",
   },
   "vscode-agent-workbench": {
     intro:
       "**Keep chat beside your code in a compact dark layout**, and browse agent sessions in their own Agents window. Switch between the two with one shortcut.",
     points: [
-      "Selected code attaches to chat without leaving the editor.",
       "Turning the look off in Settings restores the standard look and settings without a rebuild.",
       "Before Start Over or an edit to an earlier message sends files back, you see which files would change and which also hold changes the agent did not make, and unsaved text in another window cannot be checked, so save it first.",
       "The compact look applies in dark themes, and in light themes you get the standard look and shortcuts instead.",
     ],
     howTo:
-      "Press Command-I to open chat and Command-L to attach selected code. Press Command-E to switch to the Agents window, and use Agents Window in the title bar to go back.",
+      "Press Command-I to open chat, Command-L to attach selected code, and Command-E (or Agents Window in the title bar) to switch between the editor and Agents windows.",
   },
   "vscode-code-move": {
     intro:
       "**Code moved to another file normally reads as a large deletion plus a large addition**. Watch the block travel to its new place, then read only what is left.",
     points: [
-      "Moved runs fold into a row in both files that says where the code went and how many lines it holds, so you can jump between the two ends.",
-      "Lines that were also edited stay visible in both files for you to read.",
-      "Pressing the shortcut again brings every line back.",
+      "Moved runs fold into a row in both files showing where the code went and how many lines it holds.",
+      "Lines that were also edited stay visible in both files.",
       "Only long unchanged runs fold (ten lines of code, or five when a whole file moved), copied or reindented code does not, comparisons over 200,000 lines or 12 million characters are too large to check, and review comments on folded lines stay hidden until you show the lines again.",
     ],
     howTo:
-      "Open changes from several files in one diff and press Option-F7, or use the arrows button in the editor title bar. Click a file name on a folded row to jump to the other end.",
+      "Open changes from several files in one diff and press Option-F7 (or use the arrows button in the editor title bar). Click a file name on a folded row to jump to the other end, or press Option-F7 again to show every line.",
   },
   "vscode-pr-map": {
     intro:
@@ -1538,11 +1540,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     points: [
       "Clicking a name highlights the files that use it on added lines, although comments and unrelated names spelled the same way match too because the check reads text only.",
       "You can mark files reviewed and step to the next unreviewed one without returning to the map each time, and you save a note before switching files or the draft is lost.",
-      "Clicking a tile opens that file's diff, and when the newer side is checked out with no uncommitted changes, a fix you save there edits the real file in your checkout.",
+      "When the newer side of a local comparison is checked out with no uncommitted changes, a fix you save in the diff edits the real file in your checkout.",
       "An LCOV coverage report from one test on the newer commit can color lines by whether a test ran them.",
     ],
     howTo:
-      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then open the comparison. With Canvas off, choose Pull Request Map: Toggle Map from the palette. Press Option-Command-R to mark a file reviewed.",
+      "Choose Pull Request Map: Open Comparison in the Command Palette, paste a public pull request address or enter revisions such as main...HEAD, then choose Map to view the tiles.",
   },
   "vscode-peel-stack": {
     intro:
@@ -1561,7 +1563,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Crop both Squoosh outputs to the part you want**, then compare the two encoders on that same image. The crop stays reversible until you remove it.",
     points: [
       "You draw, move or resize the crop by edge or corner on the zoomed canvas, for both outputs at once.",
-      "You see the pixel size beside Crop before you commit, so you crop to an exact size.",
+      "You see the pixel size as you drag before you commit, so you crop to an exact size.",
       "With Resize on, height follows the crop shape when you set the width.",
     ],
     howTo:
@@ -1571,8 +1573,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Set a file-size ceiling** and Squoosh lowers quality until the export fits.",
     points: [
-      "Squoosh lowers quality until your image fits, so you get the best version that fits instead of guessing at the slider.",
-      "This works for MozJPEG, lossy WebP and AVIF below quality 100, you set the limit in whole KB from 1 KB (1 KB is 1,000 bytes), and each side keeps its own target.",
+      "Squoosh picks the highest quality that still stays under your limit, so you don’t have to guess at the slider.",
+      "You can set a separate whole-KB target on each side for MozJPEG, lossy WebP or AVIF below quality 100 (1 KB is 1,000 bytes).",
       "If even the lowest quality exceeds the limit, you keep your current settings and can resize the image and try again.",
     ],
     howTo:
@@ -1582,12 +1584,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Start from a named compression recipe** instead of setting format and quality by hand.",
     points: [
-      "Web hero means AVIF at quality 48, Avatar means WebP at 80, Social JPG means MozJPEG at 82 and Retina WebP means WebP at 90, while Tiny PNG uses OxiPNG with palette quantization on.",
-      "When you change settings so they no longer match a recipe, the menu shows Custom.",
-      "You can fine-tune Quality on one side after picking a recipe, and recipes change the encoder and palette only, so your Resize settings and the picture's dimensions stay as they are.",
+      "Pick a preset tuned for web heroes (AVIF), avatars or retina graphics (WebP), social posts (MozJPEG), or flat graphics (OxiPNG with a smaller palette).",
+      "Recipes leave your Resize settings and image dimensions alone, and the menu switches to Custom if you adjust a setting afterward.",
     ],
     howTo:
-      "Open the Compression recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG, or Retina WebP, then fine-tune Quality on that side only.",
+      "Open the Recipe menu beside Compress and pick Web hero, Avatar, Social JPG, Tiny PNG or Retina WebP, then fine-tune Quality on that side only.",
   },
   "ghostty-tag-agent": {
     intro:
@@ -1599,7 +1600,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Check every suggested command first, since terminal text can mislead and one command can still damage files.",
     ],
     howTo:
-      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command. Press Command-R to ask for a change instead.",
+      "Type @claude or @codex with your question at an empty prompt and press Return, then press Return again only after checking the suggested command.",
   },
   "ghostty-toggle-tabs": {
     intro:
@@ -1611,7 +1612,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "It watches only the Ghostty process and reads no scrollback, clipboard, or tab titles.",
     ],
     howTo:
-      "Visit two tabs in one Ghostty window, then press Command-B to switch to the previous tab and press Command-B again to switch back.",
+      "Visit two tabs in the same Ghostty window, then use Command-B to flip between them.",
   },
   "vectorcraft-compare-gaps": {
     intro:
@@ -1629,7 +1630,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Flag fractional edges checks whether shape edges land on whole output pixels at the saved export scale**. It outlines the shapes that do not, so you can fix them before exporting.",
     points: [
-      "Each flagged shape is outlined with its fractional edges marked and a label such as \"left, top 0.5 px\" naming which edges fall between whole output pixels.",
+      'Each flagged shape is outlined with its fractional edges marked and a label such as "left, top 0.5 px" naming which edges fall between whole output pixels.',
       "The status bar counts every flagged object and hovering it lists them all, even when the canvas marks are capped at 500 outlined and 12 labelled shapes.",
       "An edge counts as fractional only when it is more than 0.01 output pixels off a whole pixel from its artboard corner, the check covers visible objects up to 10000 (or your selection), and it uses 1x when no export scale is saved.",
       "Nothing is moved or snapped; press Escape, change the selection or edit the document to clear the marks.",
@@ -1662,25 +1663,25 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-agent-mentions": {
     intro:
-      "**Tag Claude or ChatGPT in a comment pinned to a layer and get a suggested fix in the same thread**. Nothing changes until you choose Apply, and Undo reverses it.",
+      "Ask Claude or ChatGPT about a layer and **get a reply in the same comment thread**. You can undo any edit you apply.",
     points: [
-      "A suggestion makes one change to the pinned layer: replace its text, move it, or adjust auto layout spacing. Locked or non-editable layers get no suggestion.",
-      "Only posting sends anything. The comment, recent replies in the thread, and details of the pinned layer go to the assistant you named.",
-      "@Agent uses a named agent or the first connected assistant available, and @ChatGPT uses your connected Codex provider.",
+      "A suggestion can replace text, move the layer or adjust auto layout spacing. Locked layers and other layers you can’t edit won’t get suggestions.",
+      "Only posting a mention sends your comment, recent replies and details of the pinned layer to the assistant.",
+      "@ChatGPT uses your Codex connection. @Agent uses a named agent or the first available connected assistant.",
     ],
     howTo:
-      "Pin a comment to a layer, type @ and choose Claude, ChatGPT or Agent, describe the change and post. Choose Apply under the reply to make the change.",
+      "Pin a comment to a layer, type @ to choose an assistant and post your request. If the reply includes an edit, the layer stays unchanged until you choose Apply.",
   },
   "openpencil-export-sets": {
     intro:
-      "**Add PNG at 1x**, 2x and 3x plus SVG to every selected layer or frame in one click, then export all of them together in one ZIP.",
+      "Export each selected layer or frame as **three PNG sizes and an SVG** in one ZIP file.",
     points: [
-      "The check mark means every target already has the full set. Choose the preset again to remove only those four settings, and custom export settings stay in place.",
-      "Clear the selection to cover the whole page. Undo restores the exact export settings from before the toggle, across the whole selection.",
-      "The batch follows the first selected layer's visible export rows for every target.",
+      "A check mark means every selected item has all four settings. Choose the preset again to remove those four and keep your custom settings.",
+      "Clear the selection to export the whole page. Undo restores the previous export settings for every item.",
+      "Check the first layer you selected. OpenPencil uses its visible export settings for the entire batch.",
     ],
     howTo:
-      "In Export, choose PNG 1x · 2x · 3x + SVG, then use the regular Export button to download the ZIP.",
+      "In the Export panel, choose PNG 1x · 2x · 3x + SVG, then click Export.",
   },
   "squoosh-batch-compression": {
     intro:
@@ -1702,7 +1703,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Turning Background off restores transparency for that output.",
     ],
     howTo:
-      "Open a transparent image, turn on Background in the compress options, and set the color swatch or hex field, then export.",
+      "Open a transparent image, turn on Background in the Edit panel, and set the color swatch or hex field, then export.",
   },
   "ghostty-fix-this-error": {
     intro:
@@ -1717,13 +1718,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "ghostty-natural-language-terminal": {
     intro:
-      "**Press Command-I in Ghostty**, describe the command you want in plain language, and review a one line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
+      "**Describe a shell command in plain language in Ghostty** and review a one-line suggestion before it reaches your prompt. Nothing is inserted until you choose Insert.",
     points: [
       "Only the words you typed are sent with the request, so scrollback, selection, clipboard, command history and working directory stay on your machine.",
       "Insert pastes the command without running it and sends no Return, and this works with Ghostty on macOS based on version 1.4.0. Review the whole line before running anything, because whichever program is active in the pane receives the pasted text.",
     ],
     howTo:
-      "Press Command-I in a Ghostty pane, describe the command and review the suggestion. Choose Insert to paste it at your prompt, or press Escape to dismiss.",
+      "Press Command-I in Ghostty, type what you want, and choose Insert to paste it at your prompt or press Escape to dismiss.",
   },
   "openslide-agent-mentions": {
     intro:
@@ -1803,11 +1804,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "svgedit-select-matching-paint": {
     intro:
-      "**Select a shape, then select every other visible, unlocked shape that uses the same solid fill or outline color**. Shapes with gradients, inherited paint or no solid paint are not matched.",
+      "**Select every visible, unlocked shape that shares a solid fill or outline color**, so you can recolor or adjust them together.",
     points: [
       "If the selected shape has both a solid fill and a solid stroke, choose Matching fill or Matching stroke.",
       "Matches use the exact explicit solid color; gradients, none, transparent and inherited values are excluded.",
-      "Locked, hidden, zero-opacity shapes and shapes inside defs, clips, masks, patterns, gradients, markers or symbols are left out.",
+      "Locked, hidden and zero-opacity shapes stay out of the selection, along with shapes inside definitions, clips, masks or symbols.",
     ],
     howTo:
       "Select a shape with a solid fill or stroke, then choose Select matching paint from the main menu or the canvas context menu.",
@@ -1820,8 +1821,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Hover or focus a row for Pin or Unpin beside Settle.",
       "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats.",
     ],
-    howTo:
-      "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
+    howTo: "Open any row to continue that chat.",
   },
   "browser-element-picker": {
     intro:
@@ -1833,6 +1833,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
+  },
+  "last-project": {
+    intro:
+      "**Start a new chat in the project you were just using** with ⌘N, instead of choosing a project first.",
+    points: [
+      "In the project you are working in, ⌘N starts the chat there.",
+      "Elsewhere in T3 Code, ⌘N opens the chat in your last project.",
+      "If no project is available yet, you choose one before the chat starts.",
+    ],
+    howTo: "Press ⌘N.",
   },
   "super-productivity-freshstart": {
     intro:
@@ -1912,28 +1922,28 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Pin the current values of loaded number tiles**, refresh the dashboard, and see a signed change badge on each tile. The baseline stays in this dashboard view only and is never saved to the shared dashboard.",
     points: [
       "Only loaded number tiles with numeric results are pinned. Charts and tiles loaded later stay unchanged.",
-      "Each badge shows the change since pinning. Hover shows the pinned value.",
+      "Hover a badge to see the pinned value.",
       "Changing filters, variables or dates, closing the view, or choosing Clear baseline removes it.",
     ],
     howTo:
-      "Wait for the number tiles to load, then choose Customize → Pin baseline, or Edit → Pin baseline when the Edit menu is visible. Refresh to compare, and choose Clear baseline to remove it.",
+      "Wait for the number tiles to load, then choose Customize → Pin baseline (or Edit → Pin baseline) and refresh to compare.",
   },
   "posthog-rotate-dashboards": {
     intro:
       "**Rotate through several dashboards in fullscreen on a shared screen**, each for 30 seconds, 60 seconds or 2 minutes. Each dashboard keeps its own filters, and the rotation lasts only for this session.",
     points: [
-      "Pick at least two dashboards from the current project. The current dashboard is selected first.",
+      "Needs at least two dashboards from the current project; the current one starts selected.",
       "Dashboards appear in selection order and repeat until you stop.",
       "Press Escape or exit fullscreen to stop on the dashboard you are viewing.",
     ],
     howTo:
-      "In the Edit menu, choose Fullscreen → Rotate dashboards, or open Fullscreen in the standard header. Select at least two dashboards, choose how long each stays up, and click Start rotation.",
+      "In the Edit menu, choose Fullscreen → Rotate dashboards (or open Fullscreen in the standard header), pick the dashboards and interval, and click Start rotation.",
   },
   "drawdb-copy-join": {
     intro:
       "**Get the shortest SQL join between two tables in the diagram**, including through intermediate tables when needed. You copy the result to use in your own query.",
     points: [
-      "The mod builds the FROM and JOIN clauses along the shortest foreign key path between your two tables.",
+      "You get the FROM and JOIN clauses for the shortest foreign key path between your two tables.",
       "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately.",
       "Identifier quoting follows the database set in your diagram.",
       "If no foreign key path connects the tables, the dialog says so and offers nothing to copy.",
@@ -2002,24 +2012,21 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "When you combine drafts, **find paragraphs that appear more than once**.",
     points: [
-      "The list groups paragraphs that match in the document body, including tables, and it ignores extra whitespace while skipping empty paragraphs and embedded objects.",
-      "You select a copy to highlight it and jump to the matching copies, so you can read each one in context before deciding what to remove.",
-      "No edits are made, and you run the check again after editing.",
+      "WordCraft checks the document body, including tables. It ignores extra spacing and skips empty paragraphs and embedded objects.",
+      "Select a match to highlight it in context. You decide which copies to keep.",
+      "The check makes no edits. Run it again after revising the document.",
     ],
     howTo:
-      "Choose Review → Find repeats. Select Next to see the other copy, then press Escape to close the panel.",
+      "Choose Review → Find repeats. Use Previous and Next to compare matches, then press Esc to return to your original selection.",
   },
   "wordcraft-check-acronyms": {
-    intro:
-      "List short uppercase terms whose first use has no matching spelled-out form in adjacent parentheses. Select a result to **jump to that first use and review it in context**.",
+    intro: "Spot **acronyms you use before spelling them out**.",
     points: [
-      "Recognizes definitions in either order, such as service level agreement (SLA) and SLA (service level agreement).",
-      "Only the first use of each term is listed, and all-caps lines such as headings are skipped.",
-      "Review each suggestion in context, because only a definition in adjacent parentheses counts as spelled out.",
-      "No edits are made, and Escape restores your original selection.",
+      "WordCraft flags the first API even if you explain it later. It recognizes both “application programming interface (API)” and “API (application programming interface)” at first use.",
+      "It checks short uppercase terms in the document body and skips all-caps paragraphs of two or more words. Definitions without parentheses can still trigger a warning.",
     ],
     howTo:
-      "Choose Review → Check acronyms, then select a result or use Previous and Next to highlight its first use. Press Escape to return to your original selection.",
+      "Choose Review → Check acronyms. Select a result to highlight it without changing the text, then press Esc to restore your selection.",
   },
   "filmcraft-copy-chapters": {
     intro:
@@ -2036,22 +2043,19 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Zoom in on each click in a screen recording**, so viewers can see what you’re pointing at.",
     points: [
-      "You see the numbered click path before you apply it. The zooms stay as Scale and Position keyframes you can edit in Motion, and one undo removes them all.",
-      "Paste CSV rows as seconds,x,y with the header optional, with x and y from 0 to 1 starting at the top left. Use up to 500 clicks at least 0.1 seconds apart.",
-      "The clip must be the only selected video clip on an unlocked track, with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
-      "Choose a zoom from 110% to 250%, then select Add keyframes.",
+      "Preview the numbered click path before applying. Each zoom becomes editable Scale and Position keyframes in Motion, and one undo removes them all.",
+      "Each CSV row is seconds,x,y (with x and y from 0 to 1, starting at the top left), up to 500 clicks.",
+      "Works only on a clip with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
     ],
     howTo:
-      "Select one unlocked video clip, choose Zoom clicks in the Timeline panel menu, paste the CSV and select Add keyframes, or press Escape to cancel.",
+      "Select one unlocked video clip, open Zoom clicks in the Timeline panel menu, paste your click CSV, pick a zoom level and select Add keyframes (or Escape to cancel).",
   },
   "effectcraft-find-gaps": {
     intro:
       "**Find stretches where nothing is on screen**, before you render. Select one to jump to its first frame.",
     points: [
-      "Each result in the work area shows the frame range and how many frames are empty.",
-      "The check follows layer timing plus enabled and solo switches only. It does not inspect pixels or opacity, so a fully transparent layer still counts as covering its frames.",
-      "Guide, adjustment and environment layers do not count as visual coverage.",
-      "No edits are made, and Escape restores the original playhead position.",
+      "Each result in the work area shows the frame range and how many frames are empty, without changing your composition.",
+      "Checks layer timing plus enabled and solo switches only (not pixels or opacity), and ignores guide, adjustment and environment layers.",
     ],
     howTo:
       "Right-click the work area bar in the timeline and choose Find gaps, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
@@ -2060,35 +2064,33 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Find the crowded moments in an animation**, where several layers are on screen at once. Select one to jump straight to it.",
     points: [
-      "Each result in the work area shows where at least two layers overlap, how many there are and their names.",
-      "Spans are ranked by simultaneous layer count, with ties in time order, so the first result is the peak.",
-      "This measures layer timing only. It does not inspect pixels or opacity.",
-      "No edits are made, and Escape restores the original playhead position.",
+      "Ranks work-area spans with at least two overlapping layers from busiest first (ties in time order) and lists each layer’s name, without changing your composition.",
+      "Measures layer timing plus enabled and solo switches only (not pixels or opacity), and ignores guide, adjustment and environment layers.",
     ],
     howTo:
       "Right-click the work area bar in the timeline and choose Find busy frames, then step through results with Previous and Next. Press Escape to return to your original playhead position.",
   },
   "texturecraft-check-seams": {
     intro:
-      "**Rank the worst wrap seams in a texture before it tiles visibly**. Opposite edges of a composed channel are compared with nearby interior gradients, read-only, with no change to your project.",
+      "**Rank the worst wrap seams in a texture before it tiles visibly**, by comparing opposite channel edges against nearby interior gradients.",
     points: [
-      "You see seams ranked worst first, with where each one sits and how bad its jump is compared with the nearby gradient, so you fix the worst wrap first.",
-      "You click a row to highlight the matching edge pair on the 2D UV view.",
-      "You see up to 8 hotspots for the active set channel, and press Esc to clear all markers.",
+      "Each ranked seam shows where the jump sits and how steep it is, so you can fix the most visible break first.",
+      "Click any row to highlight the matching edge pair on the 2D UV view (up to 8 hotspots per channel).",
+      "The check is read-only and leaves your project unchanged; pressing Esc clears every marker.",
     ],
     howTo:
-      "Open a project, then choose Viewport → Check Seams and switch channels. Click a ranked row to jump to its markers, and press Esc to close.",
+      "With a project open, choose Viewport → Check Seams and switch channels to inspect each map.",
   },
   "texturecraft-budget-maps": {
     intro:
-      "**Estimate delivery graphics memory for every texture set and channel before you ship**. Compare full and half resolution under different pixel formats, with or without mip levels.",
+      "**Estimate delivery graphics memory for every texture set and channel before you ship**, comparing full and half resolution side by side.",
     points: [
-      "You see totals by set and channel, including non-square and UDIM tile sets.",
-      "You switch BC7/BC5/BC4, 8-bit, 16-bit float, or each channel's storage format, and toggle the exact mip chain to 1x1.",
-      "Compare against an optional memory budget cap. Figures are estimates and the project is unchanged.",
+      "Totals cover every texture set and channel, including non-square and UDIM tile sets.",
+      "Switch between GPU compressed (BC7/BC5/BC4), 8-bit, 16-bit float or each channel’s storage format, and include or skip the mip chain down to 1×1.",
+      "Check totals against an optional memory budget cap. Figures are estimates and leave your project unchanged.",
     ],
     howTo:
-      "Open File → Budget Maps with a project open. Switch pixel format profiles and the mip toggle, then compare full and half resolution totals. Press Esc to close.",
+      "With a project open, choose File → Budget Maps, then click Copy budget if you need the breakdown or press Esc to close.",
   },
   "pireel-import-captions": {
     intro:
@@ -2114,14 +2116,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "compositor-compare-edits": {
     intro:
-      "**Compare two images or saved projects side by side with a draggable divider**. Large images are scaled down for comparison, and saved projects appear through their Quick Look preview.",
+      "Drag a divider across two versions of an image to **see what changed** without editing either file.",
     points: [
-      "You choose, drop or paste two images and drag the divider between them.",
-      "Saved .comp projects use their Quick Look preview rather than the full project.",
-      "Images scale to at most 2048 pixels on the long edge.",
+      "Choose, drop or paste images into Before and After. Use Swap to reverse the two sides.",
+      "For a saved .comp project, you see its Quick Look preview.",
+      "The comparison scales large images down to 2,048 pixels on the long edge, so check fine detail in the original.",
     ],
     howTo:
-      "Enable the mod, open Compare edits from the menu bar while the Store copy is active, and add two images or projects. Drag the divider to compare them.",
+      "After you enable the mod, switch to the copy of Compositor you installed from the Store and choose Compare edits from the menu bar.",
   },
   "rustyfiles-compare-folders": {
     intro:
@@ -2131,7 +2133,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "You select a difference to reveal it in Finder and inspect it in place.",
     ],
     howTo:
-      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders. Select a difference to reveal it in Finder.",
+      "Enable the mod, open Compare folders from the menu bar while the Store copy is active, and choose or drop two folders.",
   },
   inbox: {
     intro:

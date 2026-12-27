@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "t": "Thunderbird는 여러 계정을 한 번에 사용할 수 있는 무료 메일 및 캘린더 앱입니다. MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본 메뉴를 되살립니다.\n\n**Thunderbird나 MailCraft로 회사 메일과 예전 Outlook 보관 파일을 처리할 수 있을까요?**"
+      "h": "53a5b4d4851f",
+      "t": "**Outlook을 떠날까 고민 중이신가요? Thunderbird나 MailCraft로 업무 메일과 이전 Outlook 보관 파일을 관리할 수 있을까요?** Thunderbird는 여러 계정을 한 번에 사용할 수 있는 무료 메일 및 캘린더 앱입니다. MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본을 다시 제공합니다."
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -17,8 +17,8 @@
       "t": "Focused와 Other가 선택된 Microsoft Outlook 메시지 목록 설정"
     },
     "alt:outlook:orig.rev.intro": {
-      "h": "6feaccfa6343",
-      "t": "**하루가 회의 초대 중심으로 돌아간다면 Outlook을 이기기 어렵지만, 검색과 동기화에 불만이 모입니다.**"
+      "h": "fad958f13a8d",
+      "t": "**회의 초대로 하루 일정을 관리한다면 Outlook을 따라가기 어렵지만**, 검색과 동기화에 불만이 있습니다."
     },
     "alt:outlook:orig.rev.good[0]": {
       "h": "3f45788e8955",
@@ -93,8 +93,8 @@
       "t": "주문 관련 메시지를 폴더로 이동하고 태그를 지정하도록 설정된 Thunderbird 필터 규칙 창"
     },
     "alt:outlook:app:thunderbird.rev.intro": {
-      "h": "fc801845b100",
-      "t": "**Thunderbird는 계정 여럿과 Google 캘린더를 다루는 사람에게 맞지만, 메일을 대신 정리해 주지는 않습니다.**"
+      "h": "9d8860d6fcd4",
+      "t": "**여러 계정과 Google 캘린더를 함께 쓰는 분께는 Thunderbird가 잘 맞지만**, 메일을 알아서 정리해 주지는 않습니다."
     },
     "alt:outlook:app:thunderbird.rev.good[0]": {
       "h": "4591fcb5ae5c",
@@ -181,8 +181,8 @@
       "t": "실제 메일함이 아닌 내장 데모 받은 편지함입니다."
     },
     "alt:outlook:app:mailcraft.rev.intro": {
-      "h": "a3dabaa9a1cf",
-      "t": "**MailCraft는 고전 Outlook을 그리워하는 사람을 위한 것이고, 진짜 시험은 직장 로그인 허용 여부입니다.**"
+      "h": "4f03bf836402",
+      "t": "**예전 Outlook이 그리운 분이라면 MailCraft를 고려해 볼 만하며**, 실제로 써 보려면 직장에서 로그인을 허용하는지가 중요합니다."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
       "h": "bd0ccdf84c57",
@@ -213,32 +213,32 @@
       "t": "오늘 아침 Outlook은 “Trying to connect”에 묶여 있었지만 MailCraft는 연결되어 문제없이 동작했습니다."
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "t": "제 조직 Microsoft 365 테넌트는 맞춤(타사) 앱을 허용하지 않아 업무 계정으로 MailCraft에 로그인할 수 없습니다."
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "t": "여러 다른 이메일 계정 사용자로서 한동안 쓰고 있는데 성능과 깔끔한 UI, 전체 접근 방식에 정말 감탄했습니다."
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "t": "제 pop3 계정 전부를 mailcraft에 설정하고 싶었지만 불가능한 것 같습니다. (pop3만 있습니다)"
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -313,8 +313,8 @@
       "t": "한 목록에 계정 여럿"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "82c10e9aef56",
-      "t": "고용주가 여전히 다른 메일 앱을 허용해야 할 수 있고, 업무 계정은 받기뿐 아니라 보낼 수 있어야 합니다."
+      "h": "3f3cfca446d9",
+      "t": "회사에서 다른 메일 앱 사용을 허용해야 할 수도 있으며, **회사 계정으로 메일을 받기만 하는 것이 아니라 보낼 수도 있어야 합니다**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -325,20 +325,60 @@
       "t": "데스크톱 앱이 같은 서버 메일을 보여 줄 수 있음 (문서)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "216ec6e05ae4",
-      "t": "가져온 .pst는 별도 사본이라 나중 변경이 넘어오지 않습니다. 빠른 단계에는 동등한 것이 없습니다."
+      "h": "5b14ef28e912",
+      "t": "가져온 .pst 파일은 별도의 복사본이므로 **나중에 변경한 내용은 반영되지 않습니다**. Quick Steps에 해당하는 기능도 없습니다."
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
       "t": "MailCraft 이미지: .pst 파일을 가져오려면 데스크톱 앱이 필요합니다."
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook for Mac은 개인 용도로 무료입니다. Microsoft는 광고 없는 이메일을 유료로 제공합니다. Microsoft 365 Personal에는 Word와 Excel이 포함되며, 미국 기준 월 $9.99 또는 연 $99.99입니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "무료 Outlook 대안 보기"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Focused와 Other를 선택한 Microsoft Outlook의 메시지 목록 설정"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "메일과 캘린더를 위한 자체 모바일 앱 제공"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "소규모 회사의 메일을 Microsoft에서 이전할 때 적합"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**메시지 100,000개가 있는 폴더에서 세 가지 작업을 모두 해 보니 MailCraft 데스크톱 앱이 더 빨랐습니다.** 보낸 사람별 정렬은 0.5초가 걸렸고, Thunderbird에서는 약 2.6초가 걸렸습니다. 특정 보낸 사람의 메일을 찾는 데는 0.3초가 걸렸고, Thunderbird에서는 약 2.7초가 걸렸습니다.\n\nThunderbird는 1초가 조금 지난 뒤 첫 결과를 표시했지만, 목록은 계속 바뀌었습니다. 측정 시간은 목록이 멈출 때까지입니다.\n\n일반적인 메일함에서는 차이가 더 작을 수 있습니다. Outlook은 시간을 측정하지 않았습니다."
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "메시지 목록이 멈출 때까지 걸린 시간의 중앙값, 각 3회 측정 · 2026년 12월 26일"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "2026년 12월 26일, 같은 Linux 가상 컴퓨터(프로세서 코어 8개, Ubuntu 24.04, 물리 화면 없음)에서 MailCraft 0.19.0과 Thunderbird 162.0을 실행했습니다. 두 앱에 계정이나 메일 서버 없이 똑같이 만든 메시지 100,000개를 넣었습니다. Get에서 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. 각 앱에서 모든 작업을 번갈아 가며 세 번씩 수행했고, 가운데 값을 기준으로 삼았습니다. 작업당 0.1초까지는 감점하지 않았습니다."
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraft에서 메시지를 직접 가져왔습니다. Thunderbird에서는 비어 있는 피드 항목에 연결된 로컬 폴더에 메일 파일을 넣었습니다. Thunderbird의 전체 검색은 이런 폴더를 검색하지 않으므로, 열린 폴더를 검색하는 Quick Filter를 사용했습니다. 각 측정은 마지막으로 클릭하거나 붙여넣은 시점부터 메시지 목록이 멈출 때까지입니다. Thunderbird 시간을 한 번 측정한 뒤 이 기준을 추가했습니다. 첫 결과가 나타날 때까지만 계산해도 등급은 같습니다. 0.05초 간격으로 찍은 화면을 바탕으로 측정했으므로, MailCraft에서 폴더를 여는 데 걸린 0.05초는 다음 화면을 찍을 때쯤 준비가 끝났다는 뜻일 뿐입니다. Mac이나 Windows에서, 실제 계정으로, 또는 메일을 다운로드하는 동안 두 앱을 시험하지는 않았습니다."
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 측정 결과"
     },
     "cmp:outlook:takeaway": {
       "h": "5d5b1b66ebed",
       "t": "여러 계정에서 사용할 무료 메일 및 캘린더 앱을 찾는다면 **먼저 Thunderbird를 사용해 보세요**.\n\n클래식 Outlook이 그립거나 예전 .pst 파일을 열어야 한다면 **MailCraft 데스크톱 앱을 사용해 보세요**. 사용하는 동안 Outlook도 계속 보관하세요.\n\n회사에서 다른 메일 앱을 허용하지 않는다면 Outlook을 계속 사용하세요."
     },
     "cmp:outlook:method": {
-      "h": "72fa60aad3ba",
-      "t": "Microsoft 도움말과 MailCraft 문서, 릴리스 노트, 알려진 문제 목록을 비교했습니다. Outlook for Mac 16.118에서는 앱 파일에 있는 영어 메뉴 명령과 계정 선택지를 확인했습니다. 메일함을 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저에서 파일을 가져올 수 없다고 안내했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다. 로그인, 메일 발송, 회의 예약에 관한 내용은 문서와 사용자 보고를 참고했습니다. Thunderbird에 관한 답변은 현재 안정화 버전의 개발사 코드에서 확인했습니다. 이미지는 Linux에서 장기 지원 릴리스인 Thunderbird 153.9를 열고 가상의 메일과 일정을 사용해 준비했습니다. 계정을 연결하거나 기능을 시험하지는 않았습니다. 이 비교에는 메일 검색이나 파일 첨부가 포함되지 않습니다."
+      "h": "c08876f2f34e",
+      "t": "Microsoft 도움말 페이지와 MailCraft 문서, 릴리스 노트, 알려진 문제 목록을 비교했습니다. Outlook for Mac 16.118에서는 앱 파일에서 영어 메뉴 명령과 계정 선택지를 확인했습니다. 메일함에 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. Agent-Native 버전 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft에서는 브라우저가 파일을 가져올 수 없다고 안내했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다. 로그인, 메일 보내기, 회의 예약에 대해서는 문서와 사용자 피드백을 참고했습니다. Thunderbird 관련 내용은 현재 안정 버전에 포함된 제작사의 코드를 바탕으로 했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열고, 임의로 만든 메일과 일정으로 확인했습니다. 계정을 연결하거나 해당 버전의 기능을 시험하지는 않았습니다. 두 무료 앱은 Linux에서 각각 따로 시간을 측정했습니다. 기능 비교에는 메일 검색과 파일 첨부가 포함되지 않습니다."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -449,16 +489,36 @@
       "t": "오늘 아침 Outlook은 “Trying to connect”에 묶여 있었지만 MailCraft는 연결되어 문제없이 동작했습니다. 전환을 막는 기능 하나는 KnowBe4 Phish Alert Button (PAB) 지원 부족입니다."
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, December 2026 (not included in the count)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, 2026년 12월"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "t": "제 조직 Microsoft 365 테넌트는 맞춤(타사) 앱을 허용하지 않아 업무 계정으로 MailCraft에 로그인할 수 없습니다."
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, December 2026 (not included in the count)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, 2026년 12월"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "6c442352092a",
+      "t": "메시지 목록이 멈출 때까지 걸린 시간의 중앙값, 각 3회 측정 · 2026년 12월 26일"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "37bb48823a12",
+      "t": "**메시지 100,000개가 있는 폴더에서 세 가지 작업을 모두 해 보니 MailCraft 데스크톱 앱이 더 빨랐습니다.** 보낸 사람별 정렬은 0.5초가 걸렸고, Thunderbird에서는 약 2.6초가 걸렸습니다. 특정 보낸 사람의 메일을 찾는 데는 0.3초가 걸렸고, Thunderbird에서는 약 2.7초가 걸렸습니다.\n\nThunderbird는 1초가 조금 지난 뒤 첫 결과를 표시했지만, 목록은 계속 바뀌었습니다. 측정 시간은 목록이 멈출 때까지입니다.\n\n일반적인 메일함에서는 차이가 더 작을 수 있습니다. Outlook은 시간을 측정하지 않았습니다."
+    },
+    "cmp:outlook:trial.method": {
+      "h": "2e9e989acb0e",
+      "t": "2026년 12월 26일, 같은 Linux 가상 컴퓨터(프로세서 코어 8개, Ubuntu 24.04, 물리 화면 없음)에서 MailCraft 0.19.0과 Thunderbird 162.0을 실행했습니다. 두 앱에 계정이나 메일 서버 없이 똑같이 만든 메시지 100,000개를 넣었습니다. Get에서 설치되는 웹 버전이 아니라 MailCraft 데스크톱 앱을 측정했습니다. 각 앱에서 모든 작업을 번갈아 가며 세 번씩 수행했고, 가운데 값을 기준으로 삼았습니다. 작업당 0.1초까지는 감점하지 않았습니다. MailCraft에서 메시지를 직접 가져왔습니다. Thunderbird에서는 비어 있는 피드 항목에 연결된 로컬 폴더에 메일 파일을 넣었습니다. Thunderbird의 전체 검색은 이런 폴더를 검색하지 않으므로, 열린 폴더를 검색하는 Quick Filter를 사용했습니다. 각 측정은 마지막으로 클릭하거나 붙여넣은 시점부터 메시지 목록이 멈출 때까지입니다. Thunderbird 시간을 한 번 측정한 뒤 이 기준을 추가했습니다. 첫 결과가 나타날 때까지만 계산해도 등급은 같습니다. 0.05초 간격으로 찍은 화면을 바탕으로 측정했으므로, MailCraft에서 폴더를 여는 데 걸린 0.05초는 다음 화면을 찍을 때쯤 준비가 끝났다는 뜻일 뿐입니다. Mac이나 Windows에서, 실제 계정으로, 또는 메일을 다운로드하는 동안 두 앱을 시험하지는 않았습니다."
+    },
+    "cmp:outlook:trial.gn[MailCraft]": {
+      "h": "9dba5c1cde26",
+      "t": "Linux에서 MailCraft 데스크톱 앱을 측정했으며, Get에서 설치되는 웹 버전은 측정하지 않았습니다. 등급은 메시지 100,000개를 임의로 만든 폴더에서 Thunderbird와 비교한 결과입니다."
+    },
+    "cmp:outlook:trial.gn[Thunderbird]": {
+      "h": "6f1bc2d04965",
+      "t": "Linux의 로컬 폴더에 임의로 만든 메시지 100,000개를 넣고 Thunderbird를 측정했으며, MailCraft와만 비교했습니다. 검색에는 Quick Filter를 사용했습니다. 첫 결과가 나타날 때까지만 계산해도 Thunderbird 등급은 D입니다."
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -540,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
     },
-    "gr:alternatives/outlook:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "이 앱들을 측정하지 않았습니다. MailCraft 만든 쪽은 Mac 앱에 아직 Apple 인증서로 서명하지 않았다고 말해 속도 시험용으로 설치하지 않았습니다."
-    },
-    "gr:alternatives/outlook:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
-    },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
       "h": "35611fa40088",
       "t": "MailCraft 메일 앱에 관한 직접 작성된 의견을 10개 미만으로 확인했으므로 사용자 피드백 등급을 매기지 않았습니다."
@@ -565,18 +617,10 @@
       "t": "아직 시험할 수 없음"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "이 앱들을 측정하지 않았습니다. MailCraft 만든 쪽은 Mac 앱에 아직 Apple 인증서로 서명하지 않았다고 말해 속도 시험용으로 설치하지 않았습니다."
+      "h": "a2a1a628d6db",
+      "t": "Outlook의 속도는 측정하지 않았습니다. 메일 테스트는 Linux에서 진행했으며, Microsoft는 Windows와 Mac용 데스크톱 Outlook 앱을 제공합니다."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "89c75bc0a9a2",
-      "t": "두 앱에서 같은 메일이 들어 있는 테스트 메일함이 없어 Thunderbird와 Outlook의 속도를 비교하지 않았습니다."
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
     },

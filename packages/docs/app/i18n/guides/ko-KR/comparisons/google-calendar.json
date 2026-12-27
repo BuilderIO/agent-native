@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Google Calendar를 사용하면 사람들이 이미 내게 일정을 예약할 수 있습니다. Thunderbird는 컴퓨터에서 Google 일정을 표시할 수 있는 무료 캘린더 앱입니다.\n\n저희는 같은 캘린더와 연동되는 Agent-Native Calendar를 만들고 있습니다. **두 번째 앱을 열면 무엇이 좋은가요? Google Calendar만으로 충분한 때는 언제인가요?**"
+      "h": "a80a46659d0d",
+      "t": "**두 번째 캘린더 앱을 사용해 볼까 고민 중이신가요? Google Calendar에 없는 어떤 기능을 얻을 수 있을까요?** Google Calendar를 사용하면 다른 사람이 일정을 예약할 수 있습니다. Thunderbird는 컴퓨터에서 Google 일정을 확인할 수 있는 무료 캘린더 앱이며, 저희가 만든 Agent-Native Calendar도 같은 캘린더와 연동됩니다."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,16 +189,16 @@
       "t": "저희가 Agent-Native Calendar를 만들고 있으며, 여기서는 **오픈 소스 버전과 별개인 최신 웹 앱**을 다룹니다."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**Google Calendar를 그대로 사용하세요.** 저희 안내에 따르면 변경 사항은 Google Calendar와 동기화됩니다."
+      "h": "d7388aa5a584",
+      "t": "**Google Calendar를 계속 사용하세요.** 변경 사항이 Google Calendar와 동기화돼요."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**가족은 아무것도 바꿀 필요가 없습니다.** 공유 설정은 Google Calendar에서 관리하므로 공유 캘린더는 계속 공유됩니다."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**방문자가 시간을 선택할 수 있습니다.** 저희 안내에 따르면 예약 가능한 시간 중에서 선택할 수 있습니다."
+      "h": "dea0cbdf3472",
+      "t": "**게스트가 시간을 선택할 수 있습니다.** Agent-Native Calendar에서 예약 가능한 시간 중 선택합니다."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -240,6 +240,34 @@
       "h": "851a3db30e64",
       "t": "Agent-Native Calendar 이미지: 저희 Focus Blocks 모드를 적용해 표시했습니다."
     },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar는 Google 계정이 있으면 무료로 사용할 수 있으며, 캘린더 하나와 대조하는 예약 페이지 하나가 포함됩니다. Google Workspace Business Starter도 한도가 같고, Frontline 및 Essentials 요금제에는 예약 페이지가 없습니다. 여러 캘린더 확인, 알림 전송, 결제 접수 기능은 모두 Business Standard에 포함됩니다. 연간 결제 시 1인당 월 $14, 월간 결제 시 $16.80입니다. Google One Premium과 Google AI Pro에는 앞의 두 기능이 포함되지만 결제 기능은 포함되지 않습니다. 미국 가격이며, 2026년 12월에 확인했습니다."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "무료 Google Calendar 대안 보기"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google Calendar에서 예약 가능한 시간을 설정하는 방법을 보여 주는 Google의 그림"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Google Calendar 예약 페이지를 공유하는 방법을 보여 주는 Google의 그림"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "암호화된 캘린더를 원한다면"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "결제를 받을 수 있는 예약 페이지를 원한다면"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "Google, Outlook, iCloud 캘린더를 함께 사용하려면"
+    },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
       "t": "Google 일정용 무료 데스크톱 캘린더를 원하신다면 **먼저 Thunderbird를 사용해 보세요**. 모드가 마음에 들고 중요한 정보가 없는 Google 계정이 있다면 Agent-Native Calendar를 사용해 보세요. 고객이 예약을 하거나, 예약에 요금을 청구하거나, 휴대전화로 일정을 관리한다면 Google Calendar를 계속 사용하세요."
@@ -261,8 +289,8 @@
       "t": "Google Calendar 휴대전화 앱에서는 이 캘린더를 표시하고 일정을 추가할 수 있습니다. 컴퓨터에서는 링크로만 캘린더를 추가할 수 있으며, 공개된 캘린더여야 합니다. Agent-Native Calendar에서는 공유 가능한 링크로 다른 캘린더를 추가할 수 있으며, iCloud와 Outlook 링크도 지원합니다. Thunderbird에서는 일반적인 캘린더 표준인 CalDAV를 사용하는 캘린더와 링크로 공유된 캘린더를 추가할 수 있습니다."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "저희 목록에는 Agent-Native Calendar가 Google Calendar와 변경 사항을 동기화할 수 있다고 나와 있습니다. Thunderbird에서는 추가 기능 없이 Google 일정을 표시하고 수정할 수 있습니다. 일정은 Google Calendar에 그대로 저장됩니다."
+      "h": "95560c98fed7",
+      "t": "Agent-Native Calendar는 Google Calendar와 변경 사항을 동기화할 수 있습니다. Thunderbird에서는 추가 기능 없이 Google 일정을 보고 변경할 수 있습니다. 일정은 Google Calendar에 그대로 저장됩니다."
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -281,8 +309,8 @@
       "t": "Google Calendar에서는 일정과 함께 할 일을 관리할 수 있습니다. Thunderbird에는 캘린더 옆에 할 일 목록이 있습니다. 할 일은 이를 지원하는 캘린더에 저장할 수 있습니다. Agent-Native Calendar에서는 할 일 목록을 찾지 못했습니다."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "무료 개인 Google 계정에는 예약 페이지가 1개 제공되지만 Workspace Frontline과 Essentials에는 포함되지 않습니다. 저희 목록에는 Agent-Native Calendar에서 게스트가 예약 가능한 시간 중에서 선택할 수 있다고 나와 있습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. 제작사의 별도 Appointment 서비스에서는 예약 페이지를 만들 수 있으며 Thunderbird 계정으로 로그인해야 합니다."
+      "h": "bf07180f4581",
+      "t": "무료 개인 Google 계정에는 예약 페이지가 하나 제공되지만, Workspace Frontline과 Essentials에는 예약 페이지가 포함되지 않습니다. 게스트는 Agent-Native Calendar에서 예약 가능한 시간 중 선택할 수 있습니다. Thunderbird 데스크톱 캘린더에는 예약 페이지가 없습니다. Thunderbird 제작사가 별도로 제공하는 Appointment 서비스에서 예약 페이지를 만들 수 있으며, Thunderbird 계정으로 로그인해야 합니다."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -353,8 +381,8 @@
       "t": "Google Calendar 일정이 옮겨지나요?"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "Google Calendar를 계속 사용할 수 있습니다. 저희 목록에는 Agent-Native Calendar가 Google Calendar와 변경 사항을 동기화한다고 나와 있습니다."
+      "h": "20fc6d6a2370",
+      "t": "Google Calendar를 계속 사용할 수 있습니다. Agent-Native Calendar가 Google Calendar와 변경 사항을 동기화합니다."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -365,8 +393,8 @@
       "t": "Agent-Native Calendar는 무료 Calendly 대안인가요?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "저희 목록에는 게스트가 예약 가능한 시간 중에서 선택할 수 있다고 나와 있습니다. 무료 개인 Google 계정에는 이미 예약 페이지가 1개 제공되므로 먼저 사용해 보세요."
+      "h": "63bf21e893f3",
+      "t": "게스트는 예약 가능한 시간 중 선택할 수 있습니다. 무료 개인 Google 계정에는 예약 페이지가 하나 기본 제공되니 먼저 이용해 보세요."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

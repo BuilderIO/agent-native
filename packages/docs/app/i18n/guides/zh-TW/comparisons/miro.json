@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "e0d20472c00a",
-      "t": "**Excalidraw 讓訪客免費一起畫圖。** Mermaid Live Editor 能將大家議定的步驟轉成圖表。如果需要在白板上計時和投票，請繼續使用 Miro 的 Starter 或更高階方案。"
+      "h": "79ace49fa595",
+      "t": "讓大家一起使用白板，只是工作坊的起點。**免費的 Miro 替代方案能陪您從第一張草圖一路進行到限時投票嗎？**"
     },
     "alt:miro:overview": {
       "h": "0641bbb4b7d9",
       "t": "Excalidraw 的免費編輯器列有即時協作功能。Mermaid Live Editor 的連結會讓每個人各自取得一份副本來修改。"
     },
     "alt:miro:orig.intro": {
-      "h": "3e775cfb1aab",
-      "t": "Miro 是共用白板，從便利貼到投票，工作坊需要的幾乎都有。"
+      "h": "2ab115a8549b",
+      "t": "Miro 是用於工作坊的共用白板。使用付費方案，就能**在同一個白板上保留想法和投票**。"
     },
     "alt:miro:orig.rev.intro": {
-      "h": "a3f0edfffabb",
-      "t": "**團隊能把計畫放在導出它的想法旁邊。**"
+      "h": "74e9c857e887",
+      "t": "團隊可以**把計畫放在促成計畫的想法旁邊**。"
     },
     "alt:miro:orig.rev.good[0]": {
       "h": "6c46aaad51a0",
@@ -129,8 +129,8 @@
       "t": "一則 Hacker News 貼文"
     },
     "alt:miro:app:excalidraw.intro": {
-      "h": "56c263d56626",
-      "t": "Excalidraw 是免費白板，可和訪客一起繪圖。訪客不必註冊，點擊連結就能加入。"
+      "h": "df4eca815c2a",
+      "t": "Excalidraw 是免費白板，可邀請來賓一起畫圖。他們**不用註冊，只要點連結就能加入**。"
     },
     "alt:miro:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -173,8 +173,8 @@
       "t": "**每塊看板存一個檔案。** 免費 Excalidraw 在瀏覽器留一份圖，清除它的資料可能把它抹掉。Excalidraw 把線上資料夾列在 Plus 底下。"
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "t": "**表格需要模組。** Excalidraw 本身把它們列在路線圖上。在 Agent-Native 版本，「貼上表格」模組會把複製的試算表儲存格變成可編輯表格。沒有它，把你的負責人與截止日期清單放在別處。"
+      "h": "abc72bf47e67",
+      "t": "**使用 Paste 表格模組**，就能在 Agent-Native 中把試算表儲存格轉成可編輯表格。Excalidraw 仍將表格列在開發路線圖上，因此不使用模組的話，你需要在其他地方追蹤負責人和截止日期。"
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",
@@ -249,8 +249,8 @@
       "t": "Excalidraw 的方案"
     },
     "alt:miro:app:mermaid.intro": {
-      "h": "d60210103f28",
-      "t": "經常變動的圖表適合用 Mermaid Live Editor。你只要編輯文字，免費編輯器就會排好圖表。"
+      "h": "60d47e960014",
+      "t": "經常變動的**圖表可使用 Mermaid Live Editor**。您只要編輯文字，免費編輯器就會排好圖表。"
     },
     "alt:miro:app:mermaid.slides[0].alt": {
       "h": "a21c4a3a8fa7",
@@ -389,16 +389,36 @@
       "t": "可開啟 .mmd 檔案"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "9c8e0995e489",
-      "t": "使用 Open MMD file 開啟 Miro 匯出的 .mmd 檔案，圖表就會顯示，並可透過編輯文字來修改。我們測試的 10 個已發布 .mmd 流程圖都能這樣開啟。透過連結分享時，每個人仍會取得各自的副本，只能自行修改。"
+      "h": "32691f8566e4",
+      "t": "用 Open MMD file 開啟 Miro 的 .mmd 匯出檔，圖表就會以可編輯的文字形式呈現。我們測試的 10 個已發布 .mmd 流程圖都能用這種方式開啟。使用連結時，每個人仍會取得**各自的副本，只能自行修改**。"
+    },
+    "orig:miro:plans": {
+      "h": "c16180f45e9a",
+      "t": "Miro 免費方案可讓您**編輯三個白板**。付費 Starter 方案則提供投票和計時器。"
+    },
+    "orig:miro:guideLink": {
+      "h": "f9f8298ab311",
+      "t": "看看 Miro 的替代方案"
+    },
+    "orig:miro:ch[0].fit": {
+      "h": "c7c0c3ab9e79",
+      "t": "適合需要提供給客戶的正式圖表"
+    },
+    "orig:miro:ch[1].fit": {
+      "h": "45ff9c66694b",
+      "t": "適合想要另一個免帳號即可開啟的快速白板"
+    },
+    "orig:miro:ch[2].fit": {
+      "h": "955d4c03e755",
+      "t": "適合已經使用 Figma 的團隊"
     },
     "cmp:miro:gridIntro": {
       "h": "abec1870fc27",
       "t": "**Miro 提供最豐富的工作坊工具。** Excalidraw 適合一起繪圖，Mermaid 則能讓圖表以文字形式保持可編輯。"
     },
     "cmp:miro:takeaway": {
-      "h": "0620d723e3e3",
-      "t": "如果你主要在小組中繪圖、說明和腦力激盪，請改用 Excalidraw。\n\n如果圖表會放在程式碼或文件旁邊，而且經常變動，請改用 Mermaid Live Editor。\n\n如果你習慣先把想法說出來，再整理成文字，兩款都用。Excalidraw 可以開啟 Mermaid 的文字。\n\n**如果你會舉辦工作坊**、邀請許多訪客，或使用全隊仰賴的長期白板，請繼續使用 Miro。這裡沒有免費替代方案能提供同樣的投票、範本和其他工具整合功能。"
+      "h": "71494d9b8f5b",
+      "t": "如果您主要是在小團體中畫草圖、說明和腦力激盪，可以改用 Excalidraw。來賓可以免費一起畫圖。\n\n如果您的圖表常常變動，而且需要放在程式碼或文件旁邊，可以改用 Mermaid Live Editor。\n\n如果您習慣先口頭整理想法，再把內容寫下來，兩者都可以使用。Excalidraw 可以開啟 Mermaid 的文字。\n\n**如果您會舉辦工作坊**、邀請許多來賓，或維護整個團隊都仰賴的長期白板，就繼續使用 Miro。Starter 及更高階方案都包含計時器和投票功能。\n\n這裡介紹的免費替代方案，無法兼具 Miro 的工作坊工具、範本和其他應用程式連結功能。"
     },
     "cmp:miro:method": {
       "h": "4b9827e0baf2",

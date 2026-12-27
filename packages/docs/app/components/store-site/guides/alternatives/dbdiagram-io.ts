@@ -12,7 +12,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
       "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?",
     table: {
       takeaway:
-        "Keep your original DBML until the moved copy reopens complete in both editors.",
+        "Keep your original DBML. We graded drawDB on the round trip and ChartDB only on opening files, so the grades measure different things.",
       columns: [
         "DBML from dbdiagram.io",
         "Saving and reopening",
@@ -24,7 +24,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Native format" },
             { status: "verified", text: "Nothing to convert" },
-            "Its own files are the reference here. A Personal Pro subscriber can invite up to four free editors to a diagram.",
+            "Keep a copy here so you can compare table links, defaults and indexes after an edit.",
           ],
         },
         {
@@ -32,15 +32,15 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "2 of 16 complete" },
             { status: "partial", text: "3 of 6 exports reopened" },
-            "In DBML from the 16 published designs dbdiagram.io could open, drawDB couldn’t open 10; of the 6 exported after a rename, **3 wouldn’t reopen in either editor** and 1 lost named composite key definitions. Across 20 app designs in the edition Get installs, 5 didn’t open, 2 couldn’t be reopened, 12 lost a setting that starts some text fields empty, and only 1 came back complete.",
+            "Ten of the 16 published designs didn’t open in drawDB. After a column rename, **3 exports wouldn’t reopen in either editor** and 1 lost named composite key definitions.",
           ],
         },
         {
           app: "ChartDB",
           cells: [
-            { status: "partial", text: "1 of 20 complete" },
-            { status: "unknown", text: "Links untested" },
-            "Across 20 app designs, 7 didn’t open in ChartDB, and 12 of the 13 that opened **lost a setting that starts some text fields empty**. None of those 13 had links between tables, so links remain untested.",
+            { status: "partial", text: "4 of 10 opened with every table" },
+            { status: "partial", text: "1 of 20 complete in a separate test" },
+            "In our separate test with 20 designs from our own apps, 7 didn’t open and 12 **lost an empty text default**. None of the 13 that opened had links between tables, so we couldn’t check those. We reopened the copies only in ChartDB.",
           ],
         },
       ],

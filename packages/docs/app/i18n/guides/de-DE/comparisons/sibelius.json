@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "t": "Sibelius ist kostenlos, bis Ihre Partitur mehr als acht Systeme benötigt. MuseScore Studio und LilyPond haben diese Beschränkung nicht. **Wenn Sie wechseln, stehen Ihre alten Partituren, die Stimmen Ihrer Musikerinnen und Musiker und die Seitenumbrüche auf dem Spiel**."
+      "h": "497d629c3612",
+      "t": "Sibelius ist kostenlos, bis Ihre Partitur mehr als acht Notensysteme benötigt. Wenn Sie zu MuseScore Studio oder LilyPond wechseln, **lassen sich Ihre alten Partituren öffnen, und können Ihre Musiker noch mit den Seitenwechseln umgehen?**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",
@@ -17,12 +17,12 @@
       "t": "Sibelius Ultimate mit einer geöffneten Partitur für zwei Gitarren, die Noten und Tabulatur unter den Notationswerkzeugen zeigt"
     },
     "alt:sibelius:orig.slides[0].caption": {
-      "h": "7d42e899bc6f",
-      "t": "Die kostenpflichtige Ultimate-Ausgabe. Sibelius ist eine Marke von Avid, die in keiner Verbindung zu diesem Leitfaden steht."
+      "h": "3a0dd86b3da5",
+      "t": "Die kostenpflichtige Ultimate-Edition mit einer Partitur für zwei Gitarren in Standardnotation und Tabulatur."
     },
     "alt:sibelius:orig.rev.intro": {
-      "h": "eb94e297bcf9",
-      "t": "Wenn der Dirigent am Morgen eines Konzerts eine Änderung möchte, können Sie sie in der Partitur machen und die betroffenen Stimmen prüfen. Sibelius Ultimate gibt die meiste Kontrolle über diese Stimmen."
+      "h": "3c3908fe3260",
+      "t": "**Ändern Sie eine Note in der Partitur, und alle verknüpften Stimmen werden aktualisiert.** Mit Sibelius Ultimate haben Sie die meiste Kontrolle über das Aussehen dieser Stimmen."
     },
     "alt:sibelius:orig.rev.good[0]": {
       "h": "30e85dfebe65",
@@ -101,16 +101,16 @@
       "t": "Die Cellostimme der Großen Fuge in MuseScore Studio, mit einem Tab für jeden der vier Spieler"
     },
     "alt:sibelius:app:musescore.rev.intro": {
-      "h": "390057f5b54a",
-      "t": "MuseScore Studio eignet sich für Lehrkräfte, Arrangeure und gemeinschaftliche Gruppen, weil alle den Score kostenlos öffnen können. Sie schreiben ihn einmal, und jeder Spieler erhält eine damit verknüpfte Stimme."
+      "h": "dd5fd3f30c9e",
+      "t": "**MuseScore Studio eignet sich für Lehrkräfte, Arrangeure und Gemeinschaftsgruppen**, denn alle können die Partitur kostenlos öffnen. Sie schreiben sie einmal, und jeder Musiker erhält eine damit verknüpfte Stimme."
     },
     "alt:sibelius:app:musescore.rev.good[0]": {
       "h": "6c8198835648",
       "t": "**Eine Änderung im Score wird in die Stimmen übernommen.** Die Stimme jedes Spielers öffnet sich in einem eigenen Tab und ist mit dem vollständigen Score verknüpft. Bei einem Streichquartett können Sie direkt zur Cellostimme wechseln und sehen, was dieser Spieler erhält."
     },
     "alt:sibelius:app:musescore.rev.good[1]": {
-      "h": "a82f60b7ffb4",
-      "t": "**Sie können die Stimmen auf einmal austeilen.** Das MuseScore-Handbuch erklärt, wie jede Stimme als separates PDF ohne Abo exportiert wird."
+      "h": "8bcb18d9850c",
+      "t": "**Sie können die Stimmen auf einmal verteilen.** MuseScore Studio dokumentiert, dass sich jede Stimme ohne Abonnement als eigene PDF exportieren lässt."
     },
     "alt:sibelius:app:musescore.rev.good[2]": {
       "h": "d80dfbc5b62c",
@@ -181,8 +181,8 @@
       "t": "Chopins Präludium in c-Moll links als LilyPond-Text in Frescobaldi, mit der fertigen einseitigen Klavierpartitur rechts"
     },
     "alt:sibelius:app:lilypond.rev.intro": {
-      "h": "13d7e9e125bd",
-      "t": "LilyPond eignet sich für Menschen, die gern mit Text arbeiten und dasselbe Stück oft überarbeiten. Sie schreiben Noten als Buchstaben und Wörter, dann setzt LilyPond sie als gedruckte Seite."
+      "h": "08becc960840",
+      "t": "**LilyPond eignet sich für Menschen, die gern mit Text arbeiten** und dasselbe Stück oft überarbeiten. Sie schreiben Noten als Buchstaben und Wörter, dann setzt LilyPond sie als gedruckte Seite."
     },
     "alt:sibelius:app:lilypond.rev.good[0]": {
       "h": "3db2b2645f14",
@@ -253,8 +253,8 @@
       "t": "MuseScore Studios MusicXML-Anleitung"
     },
     "alt:sibelius:compat.table.takeaway": {
-      "h": "cdb946a8e75c",
-      "t": "Exportieren Sie MusicXML und ein PDF als Referenz, bevor eine kostenpflichtige Sibelius-Ausgabe endet, und testen Sie zuerst eine echte Partitur."
+      "h": "92ee93fa58a1",
+      "t": "**Exportieren Sie MusicXML und eine PDF-Referenz**, bevor eine kostenpflichtige Sibelius-Edition ausläuft, und testen Sie zuerst eine echte Partitur."
     },
     "alt:sibelius:compat.table.col[0]": {
       "h": "304cf500a52e",
@@ -277,8 +277,8 @@
       "t": "Volle Stimmenkontrolle in Ultimate"
     },
     "alt:sibelius:compat.table.row[0].c[2]": {
-      "h": "763b526cf7c1",
-      "t": "First kann MusicXML nicht exportieren; Artist und Ultimate können es. Avids eigene Seiten sind uneinig, ob die kostenlose Ausgabe überhaupt Stimmen bearbeiten kann."
+      "h": "da601b1f4784",
+      "t": "**First kann MusicXML nicht exportieren**; Artist und Ultimate können es. Auf Avids eigenen Seiten widersprechen sich die Angaben dazu, ob sich Stimmen in der kostenlosen Edition überhaupt bearbeiten lassen."
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
@@ -289,8 +289,8 @@
       "t": "In Tabs verknüpfte Stimmen"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "156ffadce363",
-      "t": "Bei den meisten aus Sibelius exportierten Scores blieben Stimmen, Noten und Liedtexte erhalten. Bei einem fehlten einige Wörter, und drei ließen sich nur öffnen, wenn wir Warnungen ignorierten. Dabei änderten sich manche Notenlängen. Vergleichen Sie Noten, Wörter und Seitenwechsel mit einem Ausdruck."
+      "h": "ca9a554536df",
+      "t": "Die meisten aus Sibelius exportierten Partituren behielten ihre Stimmen, Noten und Liedtexte. Bei einer gingen einige Wörter verloren, und **drei ließen sich nur öffnen, wenn wir Warnungen ignorierten**; dabei änderten sich einige Notenlängen. Vergleichen Sie Noten, Wörter und Seitenwechsel mit einem Ausdruck."
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
       "h": "1c0def104f41",
@@ -301,8 +301,8 @@
       "t": "Eine Datei speist alle Stimmen"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "05f31aa276b6",
-      "t": "Von 20 MusicXML-Partituren kam 1 richtig heraus, 15 hatten Fehler und 4 gaben keine Seite."
+      "h": "39a31b1a0cc6",
+      "t": "Von 20 MusicXML-Partituren war 1 korrekt, **15 enthielten Fehler und 4 ergaben keine Seite**."
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",
@@ -365,8 +365,8 @@
       "t": "Überlappende sempre- und pp-Angaben in MuseScore Studio"
     },
     "cmp:sibelius:takeaway": {
-      "h": "12f9aa221094",
-      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schul- oder Gemeindegruppe arrangieren oder für mehr als acht Systeme schreiben** und dafür nichts bezahlen möchten. Am einfachsten beginnen Sie dort mit einem neuen Stück.\n\nWählen Sie LilyPond mit Frescobaldi, wenn Sie Ihre Musik gern als Text eingeben, eine Datei viele Male überarbeiten und vor allem Wert darauf legen, wie die gedruckte Partitur und die Stimmen aussehen. Das ist eine echte Umstellung gegenüber dem Anklicken von Noten in Sibelius und keine Nachahmung davon.\n\nFür neue Partituren eignet es sich besser als für alte, denn die meisten Partituren, die wir dorthin übertragen haben, mussten überarbeitet werden.\n\nBleiben Sie bei Sibelius, wenn ein Verlag, ein Kopist oder ein Ensemble Sibelius-Dateien erwartet oder Ihre Stimmen bereits freigegeben sind und geprobt werden. Keine der beiden kostenlosen Apps öffnet Sibelius-Dateien.\n\nBehalten Sie Sibelius noch eine Weile, wenn Sie viele alte Partituren haben. Exportieren Sie jede davon als MusicXML, solange Sie noch eine kostenpflichtige Version nutzen, und zusätzlich als PDF, wenn Ihre Version das unterstützt."
+      "h": "172d21387b20",
+      "t": "**Wählen Sie MuseScore Studio, wenn Sie unterrichten, für eine Schul- oder Gemeinschaftsgruppe arrangieren oder für mehr als acht Systeme schreiben möchten**, ohne dafür zu bezahlen. Am einfachsten beginnen Sie mit einem neuen Stück.\n\n**Wählen Sie LilyPond mit Frescobaldi, wenn Sie Musik gern als Text eingeben** und Ihnen vor allem der gedruckte Notensatz wichtig ist. Es eignet sich besser für neue Partituren als für ältere, denn die meisten Partituren, die wir übernommen haben, mussten überarbeitet werden.\n\n**Bleiben Sie bei Sibelius, wenn ein Verlag, ein Kopist oder ein Ensemble Sibelius-Dateien erwartet** oder Ihre Stimmen bereits in der Probe verwendet werden. Keine der beiden kostenlosen Apps öffnet Sibelius-Dateien.\n\nNutzen Sie Sibelius lange genug, um ältere Partituren in MusicXML zu exportieren, solange Sie noch eine kostenpflichtige Edition haben. Speichern Sie auch PDFs, falls Ihre Edition das zulässt."
     },
     "cmp:sibelius:method": {
       "h": "df1eb76655ae",
@@ -433,20 +433,20 @@
       "t": "Sibelius First bearbeitet Scores mit bis zu acht Notensystemen. MuseScore Studio und LilyPond haben keine solche Begrenzung."
     },
     "cmp:sibelius:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**Ein Musiker fand Sibelius einfacher zu nutzen** nach Jahren der Arbeit in Finale."
+      "h": "ac21dc75a8df",
+      "t": "**Komponisten schätzen, wie gut sich die App für umfangreiche Überarbeitungen eignet.** Eine Person nutzte sie bei Proben für vier Musicals, eine andere fand sie einfacher als Finale."
     },
     "cmp:sibelius:fb[0].miss": {
       "h": "e0fcea4e6131",
       "t": "**Eine Partitur zu verschieben kann schwierig sein.** Ein Musiker berichtete von Schwierigkeiten, MusicXML-Dateien zwischen Sibelius und MuseScore in beiden Richtungen auszutauschen."
     },
     "cmp:sibelius:fb[0].q[0].text": {
-      "h": "c9cdbcfa8b2c",
-      "t": "Ich fand Sibelius viel einfacher zu nutzen"
+      "h": "3a1c2e3948c8",
+      "t": "Sibelius ließ sich während dieser intensiven Probenpläne wunderbar nutzen."
     },
     "cmp:sibelius:fb[0].q[0].source": {
-      "h": "1cb2662a0b17",
-      "t": "Hacker News, 2024, nach Jahren mit Finale"
+      "h": "dc94b2db56bc",
+      "t": "Conrad Askland, 2021, zu vier Musicals"
     },
     "cmp:sibelius:fb[0].q[1].text": {
       "h": "cd3bb0203a23",
@@ -603,6 +603,10 @@
     "gr:alternatives/sibelius:Sibelius:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "cmp:sibelius:gridIntro": {
+      "h": "1a41b1d10985",
+      "t": "**Alle drei decken die grundlegende Notation, verknüpfte Stimmen und den PDF-Export ab**, allerdings gibt Sibelius den Export als PDF, Audio, MIDI und MusicXML nur in kostenpflichtigen Editionen frei.\n\nMuseScore Studio und LilyPond heben die Beschränkung auf acht Systeme kostenlos auf. Keine der beiden Apps kann eine native Sibelius-Datei direkt öffnen."
     }
   }
 }

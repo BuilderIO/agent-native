@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "2c9b525d1943",
-      "t": "Deux tableaux et la requête qui les relie occupent trois onglets. Pour ceux qui connaissent TablePlus, le défi consiste à **garder les trois ouverts gratuitement** sans encombrer l’écran."
+      "h": "bd42328a2737",
+      "t": "Deux tableaux et la requête qui les joint occupent trois onglets. **Une alternative gratuite à TablePlus peut-elle garder les trois ouverts** sans encombrer l’écran ?"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
@@ -37,12 +37,12 @@
       "t": "**TablePlus est l’option la plus épurée pour les modifications rapides et les graphiques en direct**, mais la version gratuite se limite à deux onglets, deux fenêtres et deux filtres avancés."
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "06305fb34570",
-      "t": "**Les petits correctifs ne nécessitent aucun SQL.** Modifiez une cellule du tableau et TablePlus la met en surbrillance jusqu'à ce que vous validiez. Son guide montre également comment vérifier le SQL en premier."
+      "h": "6b97054346f7",
+      "t": "**Les petites corrections ne nécessitent pas de SQL.** Modifiez une cellule dans le tableau et TablePlus la met en évidence jusqu’à ce que vous validiez les changements. TablePlus indique que vous pouvez aussi vérifier le SQL avant."
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "e1540e223360",
-      "t": "**Vous pouvez transformer un résultat en graphique.** Sur un Mac, TablePlus peut représenter graphiquement un résultat de requête directement dans l'application, et son guide explique également comment rassembler des graphiques et des tableaux sur un tableau de bord en direct."
+      "h": "a52b3a4f7260",
+      "t": "**Vous pouvez transformer un résultat en graphique.** Sur Mac, TablePlus affiche le graphique d’un résultat de requête directement dans l’application. TablePlus indique que vous pouvez combiner graphiques et tableaux dans un tableau de bord actualisé en direct."
     },
     "alt:tableplus:orig.rev.good[2]": {
       "h": "57bf3b329b58",
@@ -153,24 +153,24 @@
       "t": "DBeaver Community est une solution gratuite et open source pour **garder ensemble les requêtes et les tableaux associés**. Si la liste des tableaux vous semble encombrée, DBeaver recommande la vue simple."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
-      "h": "2f3552a6d774",
-      "t": "La même requête sur les revenus des compagnies aériennes et ses résultats dans DBeaver."
+      "h": "303db7330aa7",
+      "t": "Un tableau de ferries fictif dans DBeaver. Une requête ne conserve que les lignes où la colonne bikes_left contient 3 ou plus. Une deuxième requête affiche à nouveau tous les ferries."
     },
     "alt:tableplus:app:dbeaver.slides[1].alt": {
-      "h": "9fcdf009850a",
-      "t": "La base de données des compagnies aériennes dessinée sous forme de diagramme dans DBeaver."
+      "h": "2f3552a6d774",
+      "t": "La même requête sur les revenus de la compagnie aérienne et ses résultats dans DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[2].alt": {
-      "h": "7fef52dee7ce",
-      "t": "Un statut de vol modifié mis en évidence dans l'éditeur de table de DBeaver."
+      "h": "9fcdf009850a",
+      "t": "La base de données de la compagnie aérienne représentée sous forme de diagramme dans DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[3].alt": {
-      "h": "b2f6be2e463d",
-      "t": "Une fenêtre dans DBeaver affichant le SQL pour une modification en attente."
+      "h": "7fef52dee7ce",
+      "t": "Un statut de vol modifié, mis en évidence dans l’éditeur de tableau de DBeaver."
     },
     "alt:tableplus:app:dbeaver.slides[4].alt": {
-      "h": "92b9c0aebd29",
-      "t": "Un plan de requête affiché sous forme d'arborescence avec des coûts dans DBeaver."
+      "h": "b2f6be2e463d",
+      "t": "Une fenêtre de DBeaver affichant le SQL d’une modification en attente."
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
       "h": "efed7f401978",
@@ -181,16 +181,16 @@
       "t": "**Vous pouvez garder le travail associé ouvert.** Laissez les tables de chaque côté d'une jointure dans leurs propres onglets pendant que vous vérifiez le résultat dans un troisième."
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "2d786002a3f5",
-      "t": "**Vous pouvez suivre une requête PostgreSQL étape par étape.** DBeaver affiche le plan sous forme d'arborescence, avec un coût estimé à côté de chaque étape. Son guide répertorie les forfaits SQL Server comme fonctionnalité payante."
+      "h": "ef851d607954",
+      "t": "**Vous pouvez suivre une requête PostgreSQL étape par étape.** DBeaver affiche le plan sous forme d’arbre, avec un coût estimé à côté de chaque étape. Les plans SQL Server nécessitent toutefois une édition payante."
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "2860d69acf15",
-      "t": "**Vous pouvez toujours consulter vos modifications.** Comme dans TablePlus, une cellule modifiée reste en surbrillance. DBeaver vous permet de lire le SQL avant de l'enregistrer."
+      "h": "a37dce83d11d",
+      "t": "**Vous pouvez toujours vérifier vos modifications.** Comme dans TablePlus, une cellule modifiée reste en surbrillance, et DBeaver vous permet de lire le SQL avant l’enregistrement."
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "04be33289753",
-      "t": "**Il y a encore plus à parcourir.** Vous devrez peut-être ouvrir plusieurs branches de l'arbre pour atteindre une table. Le guide de DBeaver recommande la vue simple pour une liste plus courte."
+      "h": "bc4817c7ba7b",
+      "t": "**La navigation demande plus d’étapes.** Vous devrez peut-être ouvrir plusieurs branches de l’arborescence pour accéder à un tableau, mais DBeaver recommande la vue Simple pour raccourcir la liste."
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -253,8 +253,8 @@
       "t": "Pouvez-vous rendre DBeaver moins encombré ?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "2e7fc03b82f9",
-      "t": "**Oui, même si l’interface sera moins épurée que celle de TablePlus.** Le guide de DBeaver recommande la vue Simple pour raccourcir l’arborescence des bases de données de chaque connexion. Vous pouvez aussi masquer séparément les boutons de la barre d’outils."
+      "h": "86cf8bb35d2d",
+      "t": "**Oui, même si l’interface sera moins épurée que celle de TablePlus.** DBeaver recommande la vue Simple pour raccourcir l’arborescence des bases de données, et vous pouvez masquer séparément les boutons de la barre d’outils."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -297,8 +297,8 @@
       "t": "**DbGate Community est le choix idéal si vous avez besoin de MongoDB ou Redis gratuitement au travail**, mais les graphiques de résultats et les comparaisons de bases de données sont payants, et il n’y a pas de tableau de bord en direct."
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "4533683e4d91",
-      "t": "**MongoDB et Redis sont gratuits.** DbGate répertorie MongoDB, Redis, Firebird et DuckDB parmi ses bases de données prises en charge sans marque Premium, donc MongoDB et Redis sont gratuits ici où DBeaver les retient pour les éditions payantes."
+      "h": "637bbfcb9987",
+      "t": "**MongoDB et Redis sont gratuits.** L’édition gratuite de DbGate comprend MongoDB, Redis, Firebird et DuckDB, tandis que DBeaver réserve MongoDB et Redis aux offres payantes."
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -325,8 +325,8 @@
       "t": "Qu’est-ce que DbGate gratuit laisse de côté ?"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "a9a31c626367",
-      "t": "**Graphiques, tableaux de bord en direct et comparaisons de bases de données.** La communauté DbGate est GPL-3.0 et gratuite pour tout usage, dit son créateur, mais les graphiques de résultats, la comparaison de bases de données et l'assistant IA nécessitent Premium, et DbGate n'a pas de tableau de bord en direct. TablePlus conserve son avance dans les charts."
+      "h": "fe1ef235f9c4",
+      "t": "**Graphiques, tableaux de bord actualisés en direct et comparaison de bases de données.** DbGate Community est sous licence GPL-3.0 et gratuit pour tous les usages. Les graphiques de résultats, la comparaison de bases de données et l’assistant IA nécessitent Premium, et il n’y a pas de tableau de bord actualisé en direct."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -385,8 +385,8 @@
       "t": "DBeaver sur l'importation de connexions"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "ccbe76fe5840",
-      "t": "Prévoyez de rétablir vos connexions. Vos données restent dans la base de données."
+      "h": "262579d43320",
+      "t": "**Prévoyez de configurer à nouveau vos connexions.** Vos données restent dans la base de données."
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -661,12 +661,12 @@
       "t": "**Gardez TablePlus pour les tableaux de bord en direct.** Les deux solutions gratuites vous permettent de prévisualiser les modifications, mais leurs graphiques sont payants."
     },
     "cmp:tableplus:takeaway": {
-      "h": "b2de72038036",
-      "t": "Si les deux onglets de la version gratuite de TablePlus ne vous suffisent plus, DBeaver Community et DbGate Community vous permettent tous deux de garder deux tables et une requête ouvertes gratuitement. Passez à DBeaver si vous avez besoin de fonctionnalités plus avancées.\n\n**Passez à DbGate si vous voulez MongoDB, Redis et un diagramme gratuit dans une seule application**, et que vous n’avez pas besoin de l’application iPhone ni de tableaux de bord en temps réel.\n\nRestez sur TablePlus si vous l’avez déjà payé et qu’il vous convient, ou si vous utilisez son application iPhone ou ses tableaux de bord."
+      "h": "bfae99b378ea",
+      "t": "**Passez à DBeaver si les deux onglets gratuits de TablePlus ne vous suffisent plus** et que vous souhaitez davantage de possibilités, notamment des plans de requête PostgreSQL visuels.\n\n**Passez à DbGate si vous voulez MongoDB, Redis et un diagramme gratuit dans une seule application**, et que vous n’avez pas besoin de l’application iPhone ni de tableaux de bord actualisés en direct.\n\n**Restez sur TablePlus si vous l’avez déjà payé et qu’il vous convient**, ou si vous utilisez son application iPhone ou ses tableaux de bord actualisés en direct."
     },
     "cmp:tableplus:method": {
-      "h": "4a2958369d36",
-      "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
+      "h": "89f6bc1702d4",
+      "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community. Les informations non testées sur les fonctionnalités, les prix, les licences et les bases de données prises en charge proviennent de la documentation de chaque application, de ses pages tarifaires et de son code source public, notamment DbGate 7.4.0."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -921,8 +921,8 @@
       "t": "Qui devrait conserver TablePlus ?"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "d3bd15e67032",
-      "t": "**Gardez TablePlus si vous l’avez déjà acheté et qu’il vous convient.** Une licence de bureau à vie n’expire pas. Gardez-le aussi si vous utilisez ses tableaux dynamiques. Si l’application iPhone vous manquerait, TablePro en propose une gratuite. Et si deux onglets vous suffisent, la version gratuite ne coûte rien, aussi longtemps que vous en avez besoin."
+      "h": "e089f085acef",
+      "t": "**Restez sur TablePlus si vous l’avez déjà payé et qu’il vous convient**, ou si vous comptez sur ses tableaux de bord actualisés en direct. Une licence de bureau à paiement unique n’expire pas, et deux onglets restent gratuits sans limite de durée.\n\nSi l’application iPhone vous manquerait, TablePro en propose aussi une gratuite."
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",
@@ -943,6 +943,14 @@
     "gr:alternatives/tableplus:DbGate:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu d'avis"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "Un tableau de ferries fictif dans DBeaver. Une requête ne conserve que les lignes où la colonne bikes_left contient 3 ou plus. Une deuxième requête affiche à nouveau tous les ferries."
+    },
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
+      "h": "92b9c0aebd29",
+      "t": "Un plan de requête présenté sous forme d’arbre avec les coûts dans DBeaver."
     }
   }
 }

@@ -25,8 +25,8 @@
       "t": "**Oui, si vous avez utilisé Pro Tools.** SoundCraft est organisé de la même façon, avec une timeline pour l’arrangement et une table de mixage distincte pour régler les niveaux.\n\nSi vous venez d’Audacity, prévoyez un temps d’adaptation. L’interface peut sembler intimidante jusqu’à ce que vous remarquiez que chaque voix et chaque morceau de musique ont la même piste, avec les mêmes quelques commandes."
     },
     "rev:soundcraft:result": {
-      "h": "2ab7be503dc0",
-      "t": "Le maximiseur peut augmenter le volume d’un épisode trop faible jusqu’à un niveau sonore défini. C’est la dernière étape pour la plupart des podcasts.\n\nSoundCraft n’affiche le niveau sonore qu’après l’export. Vérifiez-le à ce moment-là et ajustez-le si nécessaire."
+      "h": "984dd7efade6",
+      "t": "**Le maximiseur peut amener un passage calme au niveau sonore souhaité**. C’est la dernière étape pour la plupart des podcasts.\n\nSoundCraft n’affiche le niveau sonore qu’après l’export. Vérifiez-le à ce moment-là et ajustez-le si nécessaire."
     },
     "rev:soundcraft:snag": {
       "h": "ba1a336365e5",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:soundcraft:tradeoff": {
-      "h": "5df3ab981b80",
-      "t": "SoundCraft est plus efficace pour le mixage que pour la restauration audio.\n\n**Il dispose d’un dé-esseur et d’un noise gate, mais d’aucun outil capable de détecter un ventilateur ou un bourdonnement et de le supprimer.** La version Agent-Native ne peut pas non plus enregistrer avec un microphone. Enregistrez et nettoyez votre audio dans un autre logiciel."
+      "h": "15195fc56c59",
+      "t": "**SoundCraft est plus efficace pour mixer que pour réparer.** Il propose un dé-esseur et un noise gate, mais aucun outil capable de détecter un ventilateur ou un bourdonnement pour le supprimer.\n\nLa version Agent-Native ne peut pas non plus enregistrer avec un microphone. Faites donc vos enregistrements et leur nettoyage ailleurs."
     },
     "rev:soundcraft:takeaway": {
       "h": "2934548b9793",
@@ -49,8 +49,8 @@
       "t": "SoundCraft est un studio de mixage gratuit et open source pour finaliser une émission à partir de voix et de musique déjà propres. Audition se démarque pour nettoyer les enregistrements bruyants et gérer les sessions partagées en équipe."
     },
     "rev:soundcraft:v.intro": {
-      "h": "ebb2484eca82",
-      "t": "SoundCraft est un studio gratuit pour mixer des voix et de la musique, avec un curseur de volume pour chaque piste. Audition peut aussi réparer un enregistrement de mauvaise qualité. Résilier l’abonnement dépend donc de **la qualité de vos enregistrements avant le mixage**."
+      "h": "940de76235ec",
+      "t": "SoundCraft affiche une table de mixage complète, avec un fader, un égaliseur et un compresseur pour chaque voix. Audition peut aussi réparer un mauvais enregistrement. Renoncer à l’abonnement dépend donc de **la qualité de vos enregistrements avant le mixage**."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -189,8 +189,8 @@
       "t": "Transfert non testé"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
-      "h": "152c384f4f62",
-      "t": "Conservez la session Audition pour garder vos coupes, fondus et effets modifiables. Exportez chaque piste au format WAV à partir du même point de départ, puis vérifiez le minutage dans SoundCraft. Ce transfert n’a pas été testé ici."
+      "h": "062294a7a87e",
+      "t": "Conservez la session Audition pour modifier les coupes, les fondus et les effets. Exportez chaque piste en WAV depuis le même point de départ, puis vérifiez la synchronisation dans SoundCraft. Nous n’avons pas testé ce transfert."
     },
     "rev:soundcraft:compat.table.row[1].c[0]": {
       "h": "61391fa3ea30",
@@ -309,8 +309,8 @@
       "t": "SoundCraft peut-il utiliser mes plug-ins ?"
     },
     "rev:soundcraft:qa[2][1]": {
-      "h": "c2d2dff4e801",
-      "t": "**Selon sa documentation, l’application de bureau disponible sur son site devrait prendre en charge VST3, CLAP et Audio Units.** Nous n’en avons essayé aucun dans la version Agent-Native.\n\nVérifiez la lecture et un court export avant de compter sur un plug-in."
+      "h": "60e36dde275a",
+      "t": "**L’application de bureau téléchargée depuis son propre site devrait prendre en charge VST3, CLAP et Audio Units.** Nous n’avons testé aucun plug-in, ni dans cette version ni dans la version Agent-Native.\n\nVérifiez la lecture et faites un court export avant de compter sur un plug-in."
     },
     "rev:soundcraft:qa[2][2]": {
       "h": "c9ba9fa8ea83",
@@ -365,8 +365,8 @@
       "t": "SoundCraft ne peut pas regrouper une session dans un fichier OMF. Envoyez des fichiers WAV séparés qui commencent au même moment."
     },
     "rev:soundcraft:note:macros": {
-      "h": "8f98aa9012a1",
-      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. Nous n’avons pas pu confirmer que SoundCraft en est capable."
+      "h": "92cf7820adc9",
+      "t": "Audition peut traiter un dossier d’enregistrements en une seule fois. SoundCraft peut exécuter des commandes enregistrées, mais nous n’avons pas testé cette fonction sur un dossier."
     },
     "rev:soundcraft:note:sibilance": {
       "h": "60333f4f0a7c",
@@ -451,6 +451,22 @@
     "gr:reviews/soundcraft:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune trace publique"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Les deux permettent de couper, raccourcir et déplacer des parties d’un enregistrement."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "Les deux permettent de faire apparaître et disparaître progressivement un clip et de faire un fondu enchaîné entre deux clips à leur jonction. SoundCraft dessine les fondus depuis les coins du clip, selon cinq formes."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition égalise le niveau sonore de plusieurs clips à la fois. Dans SoundCraft, une seule utilisation de Normalize a amené deux clips au même niveau de crête visible."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "La version de SoundCraft que vous installez avec Get ne peut pas utiliser de microphone. La version de bureau téléchargée depuis son propre site peut enregistrer."
     }
   }
 }

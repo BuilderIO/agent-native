@@ -185,8 +185,8 @@
       "t": "**Seus filtros do Gmail devem continuar funcionando.** O Google os aplica aos e-mails que chegam. Não os testamos com o Agent-Native Mail, então confira os seus depois de conectar."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "70738c709809",
-      "t": "**Você pode trabalhar pelo teclado.** Nossa descrição diz que você pode navegar pelas conversas com o teclado e ver o tópico enquanto responde."
+      "h": "0d2fbfad038b",
+      "t": "**Você pode trabalhar pelo teclado.** Navegue pelas conversas com j e k ou pelas teclas de seta e veja a conversa enquanto responde."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
@@ -227,6 +227,42 @@
     "alt:gmail:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Imagens do Agent-Native Mail: mostradas com nossos mods Priority Inbox e Unanswered questions."
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "O Gmail é grátis e oferece 15 GB de armazenamento, compartilhados com o Google Drive e o Google Fotos. 100 GB custam $1.99 por mês. Para trabalho, o Google Workspace começa em $7 por pessoa por mês, com cobrança anual. Preços dos EUA, verificados em dezembro de 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "Veja alternativas gratuitas ao Gmail"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Ilustração do Google mostrando a janela de composição do Gmail com uma mensagem sendo escrita"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "para uma nova caixa de entrada em um novo endereço"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "Se quiser continuar usando seu endereço do Gmail, o Thunderbird e o Agent-Native Mail abrem sua caixa de entrada atual."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "O plano gratuito inclui um endereço e permite enviar até 150 mensagens por dia. O armazenamento começa em 500 MB e pode chegar a 1 GB se você concluir as etapas de configuração do Mail."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezembro de 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Detalhes dos planos do Proton"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "para usar um serviço de e-mail pago sem anúncios"
     },
     "cmp:gmail:takeaway": {
       "h": "929eba3e34fa",
@@ -281,8 +317,8 @@
       "t": "O Gmail resume conversas longas gratuitamente nos idiomas compatíveis, com os recursos inteligentes ativados. O Agent-Native Mail resume uma conversa quando você pede. Não encontramos resumos escritos integrados no Thunderbird. O painel Message Summary apenas lista as mensagens selecionadas."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "09a707bb526c",
-      "t": "Muitos atalhos do Gmail ficam desligados até você ativá-los em Configurações. Nossa descrição diz que você pode percorrer sua caixa de entrada pelo teclado. O Thunderbird lista Atalhos de teclado em seu menu do app."
+      "h": "c9784d4671d8",
+      "t": "Muitos atalhos do Gmail ficam desativados até você ativá-los em Configurações. No Agent-Native Mail, j e k ou as teclas de seta permitem navegar pelas conversas. O Thunderbird lista Atalhos de teclado no menu do app."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",
@@ -444,14 +480,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/gmail:Thunderbird:Performance.s": {
-      "h": "5e22f8c4f504",
-      "t": "Não cronometramos o Thunderbird, porque não temos uma caixa de entrada de teste com os mesmos e-mails em todos os apps."
-    },
-    "gr:alternatives/gmail:Thunderbird:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:alternatives/gmail:Thunderbird:User feedback.s": {
       "h": "91f8ff25b070",
       "t": "Ainda não verificamos as 10 opiniões em primeira mão necessárias para avaliar o feedback dos usuários sobre o Thunderbird."
@@ -459,6 +487,10 @@
     "gr:alternatives/gmail:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Relatos insuficientes"
+    },
+    "alt:gmail:app:mail.rev.bad[1]": {
+      "h": "9ef6f9cfcc00",
+      "t": "**Talvez ele não substitua o app do Gmail no seu celular.** Não confirmamos a existência de um app para celular, de email offline ou de várias contas em uma só lista."
     }
   }
 }

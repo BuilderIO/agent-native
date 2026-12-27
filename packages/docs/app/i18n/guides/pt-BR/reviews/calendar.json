@@ -4,33 +4,9 @@
       "h": "a79714bd6092",
       "t": "Avaliação do Agent-Native Calendar em 2027: vale a pena adicionar ao Google Calendar?"
     },
-    "rev:calendar:desc": {
-      "h": "3bee13f96d9a",
-      "t": "O Agent-Native Calendar é um app gratuito que funciona com seu Google Calendar. Veja para quem ele é indicado, a que dados pode acessar e o que pode manter, e quando o Google Calendar já resolve."
-    },
     "rev:calendar:edition": {
-      "h": "e02841abb056",
-      "t": "Avaliado em dezembro de 2026 · Alpha · Versão web"
-    },
-    "rev:calendar:v.intro": {
-      "h": "5cf57a2ce5bb",
-      "t": "**Se você só precisa de um link para agendamentos, comece pelo Google Calendar.** As contas pessoais gratuitas já incluem uma página de agendamento.\n\nO motivo para experimentar o Agent-Native Calendar é adicionar ferramentas como Focus Blocks à sua agenda atual. Criamos este app alpha gratuito.\n\nAvaliamos a versão web mais recente, que também abre no Agent-Native Desktop e é separada da versão de código aberto."
-    },
-    "rev:calendar:v.good[0]": {
-      "h": "8a4d12d2d804",
-      "t": "**Continue usando seu Google Calendar.** O app funciona com a agenda que você já tem, então não é preciso transferir nada. Ele foi feito para salvar suas alterações no Google, mas não verificamos isso por conta própria."
-    },
-    "rev:calendar:v.good[1]": {
-      "h": "578367d44b64",
-      "t": "**Segundo a descrição do app, você pode oferecer aos convidados opções de horário.** Não testamos a página de agendamento."
-    },
-    "rev:calendar:v.good[2]": {
-      "h": "d187e3bb1412",
-      "t": "**O app do Google continua funcionando junto com ele.** Mantenha-o no celular, com as notificações ativadas, para receber seus avisos."
-    },
-    "rev:calendar:v.bad[0]": {
-      "h": "66238042b524",
-      "t": "**Confira antes de aceitar agendamentos pagos.** Não conseguimos confirmar se o Agent-Native Calendar permite receber pagamentos ou fazer perguntas personalizadas aos convidados."
+      "h": "7291beb6b33b",
+      "t": "Revisado em dezembro de 2026. Abrange a edição mais recente, que abre na web ou no Agent-Native Desktop, separada do modelo de código aberto."
     },
     "rev:calendar:choice": {
       "h": "707e54a567a8",
@@ -39,10 +15,6 @@
     "rev:calendar:reason": {
       "h": "b1e9de2d4485",
       "t": "O Agent-Native Calendar é indicado para quem usa o Google Calendar e gosta de experimentar ferramentas novas desde cedo. **Você pode testá-lo sem mudar para outro calendário.** Se outras pessoas dependem dos seus agendamentos, continue usando o Google Calendar por enquanto."
-    },
-    "rev:calendar:win.alt": {
-      "h": "f00538e19e98",
-      "t": "Uma semana de trabalho no Agent-Native Calendar, com três blocos de foco sugeridos na parte inferior"
     },
     "rev:calendar:headline": {
       "h": "9852ea4602ec",
@@ -53,32 +25,64 @@
       "t": "A grade semanal usa blocos coloridos, como no Google Calendar. **Os horários sugeridos abaixo dela vêm do Focus Blocks**, um mod opcional."
     },
     "rev:calendar:result": {
-      "h": "2e8bad9faf74",
-      "t": "Ao conectar sua conta do Google, o app ganha acesso ao seu calendário. Se ele pertence ao seu empregador ou a uma escola, consulte-os antes, pois eles podem bloquear apps externos e ter regras sobre quem pode ver suas reuniões."
+      "h": "173ce84fffb8",
+      "t": "Ao conectar sua conta do Google, você dá ao aplicativo acesso à sua agenda. Se ela for de uma empresa ou escola, consulte a organização antes, pois ela pode bloquear aplicativos externos e ter regras sobre quem pode ver suas reuniões."
     },
     "rev:calendar:snag": {
-      "h": "357efb29e576",
-      "t": "Se sua semana inclui reuniões recorrentes, mantenha o Google Calendar por perto. O Agent-Native Calendar rejeitou os quatro arquivos de exemplo com eventos recorrentes e nos orientou a usar o Google Calendar."
+      "h": "ef15446f1859",
+      "t": "Se sua semana inclui reuniões recorrentes, deixe o Google Calendar à mão. O Agent-Native Calendar rejeitou todos os arquivos de exemplo com eventos recorrentes e nos direcionou ao Google Calendar."
     },
     "rev:calendar:comparison": {
       "h": "5697d03daef4",
       "t": "Recursos"
     },
     "rev:calendar:tradeoff": {
-      "h": "b22cee3cffc3",
-      "t": "**O Google permite fazer perguntas aos convidados quando eles agendam.** Não conseguimos confirmar essa opção nem a possibilidade de receber pagamentos no Agent-Native Calendar. O Google reserva lembretes, pagamentos e verificações em vários calendários para planos pagos elegíveis. O local de trabalho e o horário de foco exigem uma conta elegível do Google Workspace para trabalho ou escola."
+      "h": "3fd4d5ee70f1",
+      "t": "**O código do Agent-Native Calendar inclui páginas de agendamento com perguntas personalizadas, verificação de conflitos entre vários calendários, e-mails de lembrete para convidados e locais de trabalho, embora não tenhamos testado esses recursos ao vivo.** Não encontramos opção de pagamento, lista de tarefas nem aplicativo para celular.\n\nO Google Calendar oferece uma página de agendamento gratuita para cada conta pessoal. Já a verificação de vários calendários, os lembretes e os pagamentos pelo Stripe estão disponíveis em planos pagos elegíveis, e o local de trabalho e o tempo de foco exigem planos elegíveis do Google Workspace para trabalho ou escola."
     },
     "rev:calendar:takeaway": {
-      "h": "aab8a7b57f47",
-      "t": "**Experimente o Agent-Native Calendar se você já usa o Google Calendar, gosta de testar ferramentas novas e tem uma conta do Google extra para usar nos testes.** Comece com eventos que você não se importaria de perder ou compartilhar com outra empresa.\n\n**Continue usando o Google Calendar se você recebe agendamentos de clientes, cobra por consultas, depende de um app para celular ou usa principalmente um calendário familiar.** A página de agendamento gratuita é o lugar mais seguro para começar. Alguns planos pagos incluem lembretes, e alguns deles também incluem pagamentos."
+      "h": "e9907a8618f6",
+      "t": "**Experimente o Agent-Native Calendar se você já usa o Google Calendar, gosta de testar ferramentas novas e tem uma conta Google extra para usar nos testes.** Comece com eventos que você não se importaria de perder ou compartilhar com outra empresa.\n\n**Continue com o Google Calendar se você recebe reservas de clientes, cobra por consultas, depende de um aplicativo para celular ou usa principalmente uma agenda da família.** A página de agendamento gratuita do Google é a opção mais segura para começar.\n\nAlguns planos pagos incluem lembretes, e alguns deles também incluem pagamentos."
     },
     "rev:calendar:feedback": {
       "h": "ad808efb04e7",
       "t": "A Builder.io criou o Agent-Native Calendar e mantém este site. Avaliamos nossos próprios apps com os mesmos critérios usados para os demais. As fontes de feedback dos usuários de cada app aparecem junto com suas avaliações."
     },
+    "rev:calendar:desc": {
+      "h": "3bee13f96d9a",
+      "t": "O Agent-Native Calendar é um app gratuito que funciona com seu Google Calendar. Veja para quem ele é indicado, a que dados pode acessar e o que pode manter, e quando o Google Calendar já resolve."
+    },
+    "rev:calendar:v.intro": {
+      "h": "ecf142ba6cda",
+      "t": "O Google já oferece uma página de agendamento grátis e um app para celular. Então, **o que faria valer a pena abrir um segundo calendário**? Nós criamos o Agent-Native Calendar como uma versão alpha grátis, com recursos extras de agendamento e mods opcionais, como Focus Blocks."
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "8a4d12d2d804",
+      "t": "**Continue usando seu Google Calendar.** O app funciona com a agenda que você já tem, então não é preciso transferir nada. Ele foi feito para salvar suas alterações no Google, mas não verificamos isso por conta própria."
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "b01f8190cec7",
+      "t": "**Os hóspedes podem escolher os próprios horários na página de reservas.** Não testamos esse recurso."
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "d187e3bb1412",
+      "t": "**O app do Google continua funcionando junto com ele.** Mantenha-o no celular, com as notificações ativadas, para receber seus avisos."
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "09ff9c869025",
+      "t": "**Está em versão alfa gratuita.** Teste com eventos que você não se importaria de perder."
+    },
+    "rev:calendar:v.bad[1]": {
+      "h": "fff168e57b37",
+      "t": "**Não oferece pagamentos, lista de tarefas nem aplicativo para celular.** Continue usando o Google Calendar para agendamentos pagos com clientes, listas de tarefas e alertas no celular."
+    },
+    "rev:calendar:win.alt": {
+      "h": "f00538e19e98",
+      "t": "Uma semana de trabalho no Agent-Native Calendar, com três blocos de foco sugeridos na parte inferior"
+    },
     "rev:calendar:method[0][0]": {
-      "h": "11859dd9c403",
-      "t": "Nossas descrições do Agent-Native Calendar vêm da página do app e de imagens publicadas, com exceção de um teste de importação de arquivos de calendário. Não experimentamos os mods."
+      "h": "813d00745ec4",
+      "t": "Nossas descrições do Agent-Native Calendar vêm da página do app, das imagens publicadas e do código do modelo de código aberto, com exceção de um teste de importação de seis arquivos de calendário (quatro com eventos recorrentes foram rejeitados e dois sem eventos recorrentes foram aceitos). Não testamos ao vivo a página de agendamento, a sincronização de volta, os feeds externos nem os mods."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -93,8 +97,8 @@
       "t": "Posso adicionar calendários do Outlook ou do iCloud?"
     },
     "rev:calendar:compat.body": {
-      "h": "93a8e414c78a",
-      "t": "**Mantenha o Google Calendar no celular se você combina agendas.** Os apps para celular podem mostrar calendários do Outlook e do iCloud e permitem adicionar eventos a eles.\n\nA versão web aceita apenas links públicos. Mantenha calendários privados protegidos.\n\nNão conseguimos confirmar o suporte a calendários de fora do Google no Agent-Native Calendar.\n\nImportar um arquivo é outra questão. O Agent-Native Calendar aceitou dois arquivos sem eventos recorrentes.\n\nEle rejeitou os quatro arquivos com eventos recorrentes e orientou a fazer as importações no Google Calendar."
+      "h": "08ab3dcd0c87",
+      "t": "**Mantenha o Google Calendar no celular se você combina agendas.** Os aplicativos para celular podem mostrar calendários do Outlook e do iCloud e permitem adicionar eventos a eles, enquanto os links da web só funcionam com feeds públicos ou compartilháveis.\n\nNunca torne público um calendário privado só para vê-lo em outro aplicativo. Não testamos ao vivo os feeds ICS externos do Agent-Native Calendar."
     },
     "rev:calendar:compat.evidence": {
       "h": "958618c766b7",
@@ -145,8 +149,8 @@
       "t": "O Agent-Native Calendar é gratuito?"
     },
     "rev:calendar:qa[0][1]": {
-      "h": "3062a5155eb4",
-      "t": "**O app em si é gratuito.** O Agent-Native não tem planos pagos. O assistente precisa de uma conta de IA, que pode ter custo. Tudo o que você já paga ao Google continua igual."
+      "h": "e5ed15a8b013",
+      "t": "**O aplicativo em si é.** O Agent-Native não tem planos pagos, o assistente exige uma conta de IA que pode ter custos, e qualquer valor que você pague ao Google continua igual."
     },
     "rev:calendar:qa[0][2]": {
       "h": "ad484a46b9c7",
@@ -157,8 +161,8 @@
       "t": "Preciso parar de usar o Google Calendar?"
     },
     "rev:calendar:qa[1][1]": {
-      "h": "3dcd3b0f8774",
-      "t": "**Não, e recomendamos continuar usando.** O Agent-Native Calendar funciona com os eventos da sua conta do Google. Não confirmamos se ele tem um app para celular, então mantenha o Google Calendar no seu celular."
+      "h": "5de90042b17c",
+      "t": "**Não, e recomendamos continuar usando.** O Agent-Native Calendar funciona com os eventos da sua conta do Google e não tem aplicativo próprio para celular. Por isso, mantenha o Google Calendar no celular para receber alertas."
     },
     "rev:calendar:qa[1][2]": {
       "h": "9b21447b0e9e",
@@ -169,8 +173,8 @@
       "t": "A que dados o Agent-Native Calendar pode acessar e o que ele mantém?"
     },
     "rev:calendar:qa[2][1]": {
-      "h": "6b3e008b1095",
-      "t": "**Nossa política de privacidade informa que o app Calendar lê sua lista de calendários, os detalhes dos eventos e os horários de disponibilidade** (sem especificar qual versão). Os dados não são vendidos, usados para anúncios nem para treinar modelos gerais de IA, mas podem ser compartilhados com provedores de infraestrutura, e dados excluídos podem permanecer em cópias de segurança por algum tempo. Não conecte uma conta do Google que tenha eventos que você não poderia compartilhar."
+      "h": "4daa3c7d8562",
+      "t": "**Nossa política de privacidade diz que o aplicativo Calendar lê sua lista de agendas, detalhes dos eventos e horários de disponibilidade, sem especificar qual versão.** Os dados não são vendidos, usados para anúncios nem para treinar modelos gerais de IA. No entanto, provedores podem compartilhá-los e dados excluídos podem permanecer em backups; por isso, conecte apenas eventos que você pode compartilhar."
     },
     "rev:calendar:qa[2][2]": {
       "h": "3b497187f026",
@@ -205,8 +209,8 @@
       "t": "Qual versão esta avaliação aborda?"
     },
     "rev:calendar:qa[5][1]": {
-      "h": "31d07cecf832",
-      "t": "**A versão mais recente, que abre na web ou no app para desktop do Agent-Native.** Ela é separada da versão de código aberto."
+      "h": "7f0a7a566370",
+      "t": "**A versão mais recente, que abre na web ou no aplicativo de desktop do Agent-Native.** Ela é separada do modelo de código aberto."
     },
     "rev:calendar:qa[5][2]": {
       "h": "287dbc516d01",
@@ -311,6 +315,210 @@
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
+    },
+    "rev:calendar:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você traz"
+    },
+    "rev:calendar:compat.table.takeaway": {
+      "h": "4b94911b5d5c",
+      "t": "Continue usando o Google Calendar para importar arquivos .ics recorrentes e editar calendários do Outlook ou do iCloud pelo celular."
+    },
+    "rev:calendar:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:calendar:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:calendar:compat.table.row[0].c[0]": {
+      "h": "78bc40451cbe",
+      "t": "Sincroniza com o Google"
+    },
+    "rev:calendar:compat.table.row[0].c[1]": {
+      "h": "6ef9ec443649",
+      "t": "Seus eventos ficam no Google Calendar, então **nada precisa ser transferido**. Não testamos ao vivo a sincronização nos dois sentidos."
+    },
+    "rev:calendar:compat.table.row[1].c[0]": {
+      "h": "fb701d270fa6",
+      "t": "Link de compartilhamento somente para leitura"
+    },
+    "rev:calendar:compat.table.row[1].c[1]": {
+      "h": "f6a53404a212",
+      "t": "O código do Agent-Native Calendar adiciona calendários externos por links ICS compartilháveis, de forma parecida com o Google Calendar na web. **Mantenha o Google Calendar no celular** para editar diretamente eventos do Outlook ou do iCloud."
+    },
+    "rev:calendar:compat.table.row[2].c[0]": {
+      "h": "02af1d620cc2",
+      "t": "2 de 2 arquivos de amostra"
+    },
+    "rev:calendar:compat.table.row[2].c[1]": {
+      "h": "4ec0cb9a23a9",
+      "t": "Os dois arquivos de amostra com eventos únicos foram importados sem erros no nosso teste."
+    },
+    "rev:calendar:compat.table.row[3].c[0]": {
+      "h": "ec3692fd396c",
+      "t": "0 de 4 arquivos de amostra"
+    },
+    "rev:calendar:compat.table.row[3].c[1]": {
+      "h": "e6a6fe43754d",
+      "t": "O Agent-Native Calendar **rejeitou todos os arquivos de amostra com eventos recorrentes** e nos orientou a importá-los pelo Google Calendar."
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.heading": {
+      "h": "f68ee15ec914",
+      "t": "O que ele acrescenta à organização do dia a dia e aos links de agendamento?"
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[0].t[0]": {
+      "h": "3fe8d73e8a68",
+      "t": "**Os atalhos de teclado correspondem aos do Google Calendar, e o código de agendamento inclui recursos que o Google oferece em planos pagos.** Pressione D, W ou M para ver o dia, a semana ou o mês; J ou K para avançar ou voltar; T para ir para hoje; C para criar um evento; P para ver calendários dos colegas de equipe; e / ou ⌘K para abrir a barra de comandos."
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[0]": {
+      "h": "1ec4066b807b",
+      "t": "No código do modelo de código aberto, os links de agendamento oferecem "
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[1]": {
+      "h": "62cc7cecabca",
+      "t": "várias opções de duração, perguntas personalizadas, coanfitriões obrigatórios e e-mails de lembrete para convidados"
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[2]": {
+      "h": "865ed4ed838c",
+      "t": ", além de "
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[3]": {
+      "h": "ed802b3afe7e",
+      "t": "links de uso único"
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[4]": {
+      "h": "36e28514b89c",
+      "t": " que deixam de funcionar após um agendamento e "
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[5]": {
+      "h": "b6d54dadbecd",
+      "t": "links do Zoom e do Google Meet"
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[1].t[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:calendar:story:shortcuts-and-booking-links.b[2].t[0]": {
+      "h": "18af1364b3d0",
+      "t": "Não testamos ao vivo esses recursos de agendamento, lembrete ou sincronização, e não encontramos opção de pagamento nem lista de tarefas. Continue usando o Google Calendar para agendamentos com clientes até testar com uma conta secundária."
+    },
+    "rev:calendar:qa[6][0]": {
+      "h": "eb358b919efd",
+      "t": "Posso adicionar ao Agent-Native Calendar uma ferramenta que está faltando?"
+    },
+    "rev:calendar:qa[6][1]": {
+      "h": "712b6520eec6",
+      "t": "**Conflict Preview, Focus Blocks e Meeting Briefs estão prontos para usar como mods.** Eles sinalizam eventos sobrepostos com horários alternativos, sugerem intervalos livres de 60 a 120 minutos para foco como rascunhos e preparam resumos privados de reuniões, embora não tenhamos testado esses recursos ao vivo."
+    },
+    "rev:calendar:qa[6][2]": {
+      "h": "545a1701f224",
+      "t": "O que são mods"
+    },
+    "rev:calendar:rep:fb[0].love": {
+      "h": "96d404f055ce",
+      "t": "**Compartilhamento de calendário.** Uma pessoa diz que um Google Calendar compartilhado “funciona muito melhor” do que o que usava antes. Outra diz que a família “se organiza pelo Google Calendar” para os horários da escola e dos esportes."
+    },
+    "rev:calendar:rep:fb[0].miss": {
+      "h": "28e3b42efd1d",
+      "t": "**Sincronização com o Outlook e viagens entre fusos horários.** Uma pessoa diz que sincronizar o Outlook e o Google Calendar por HTTP é “completamente não confiável”. Outra passou por “Dois fiascos de agendamento duplo” ao organizar compromissos fora da cidade."
+    },
+    "rev:calendar:rep:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "Agora usamos um Google Calendar compartilhado, que funciona muito melhor do que as soluções anteriores."
+    },
+    "rev:calendar:rep:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News, abril de 2025"
+    },
+    "rev:calendar:rep:fb[0].q[1].text": {
+      "h": "ecf040a81866",
+      "t": "Nossa família se organiza pelo Google Calendar. Sou eternamente grato porque uma escola e a maioria das ligas esportivas agora têm calendários nos quais você pode se inscrever, e eles são atualizados automaticamente."
+    },
+    "rev:calendar:rep:fb[0].q[1].source": {
+      "h": "0e44c3355aad",
+      "t": "Bluesky, setembro de 2024"
+    },
+    "rev:calendar:rep:fb[0].q[2].text": {
+      "h": "99c49f67f166",
+      "t": "Tenho Outlook (no trabalho) e Google Calendar (em casa), e sincronizá-los por HTTP é completamente não confiável."
+    },
+    "rev:calendar:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:calendar:rep:fb[0].q[3].text": {
+      "h": "50c6fac3d33c",
+      "t": "Esta semana estou aprendendo que é melhor não marcar nada quando estou fora da cidade e meu Google Calendar mostra meus compromissos de casa no fuso horário das férias. Dois fiascos de agendamento duplo. Que chato."
+    },
+    "rev:calendar:rep:fb[0].q[3].source": {
+      "h": "e0ae582c0a44",
+      "t": "Bluesky, setembro de 2023"
+    },
+    "rev:calendar:note:views": {
+      "h": "2926463350be",
+      "t": "O Google Calendar oferece as três visualizações. O Agent-Native Calendar tem visualizações de dia, semana e mês."
+    },
+    "rev:calendar:note:create-events": {
+      "h": "184f5abb995a",
+      "t": "No Google Calendar, você pode adicionar como convidado qualquer pessoa que tenha um endereço de e-mail, e ela deve receber um novo e-mail de convite. O Agent-Native Calendar também permite convidar pessoas por e-mail."
+    },
+    "rev:calendar:note:other-calendars": {
+      "h": "7782d58747cb",
+      "t": "Os aplicativos do Google Calendar para celular podem mostrar esses calendários e adicionar eventos a eles. No computador, só é possível adicionar um calendário por link, e apenas se ele for público. O Agent-Native Calendar adiciona outros calendários por links compartilháveis, inclusive links do iCloud e do Outlook."
+    },
+    "rev:calendar:note:google-events": {
+      "h": "88404281b6bd",
+      "t": "Nossa página do app informa que o Agent-Native Calendar pode sincronizar alterações com o Google Calendar. Os eventos continuam no Google Calendar."
+    },
+    "rev:calendar:note:find-time": {
+      "h": "54f054e77ed2",
+      "t": "O Google Calendar pode comparar agendas que os convidados compartilham com você. O Agent-Native Calendar encontra horários disponíveis nos calendários conectados."
+    },
+    "rev:calendar:note:search-events": {
+      "h": "09ca9df8ebd0",
+      "t": "A busca do Google Calendar encontra eventos passados e futuros usando os termos pesquisados. O Agent-Native Calendar busca seus eventos pela barra de comandos."
+    },
+    "rev:calendar:note:time-zones": {
+      "h": "f28acf1989dc",
+      "t": "O Google Calendar mostra os eventos no seu fuso horário local. No Agent-Native Calendar, você pode definir o fuso horário do calendário ou limpá-lo para voltar ao modo automático."
+    },
+    "rev:calendar:note:tasks": {
+      "h": "a519cd240e61",
+      "t": "No Google Calendar, você pode manter tarefas junto com os eventos. Não encontramos uma lista de tarefas no Agent-Native Calendar."
+    },
+    "rev:calendar:note:booking": {
+      "h": "5bfa93b36a71",
+      "t": "Uma conta pessoal gratuita do Google recebe uma página de agendamento, mas os planos Workspace Frontline e Essentials não incluem nenhuma. Nossa página do app informa que os convidados podem escolher entre seus horários disponíveis para agendamento no Agent-Native Calendar; não testamos a página de agendamento."
+    },
+    "rev:calendar:note:conflicts": {
+      "h": "6c7af021a0a2",
+      "t": "O Google Calendar inclui esse recurso em alguns planos, como Google One Premium e Workspace Business Standard. O Agent-Native Calendar verifica os calendários conectados ao encontrar um horário para um agendamento."
+    },
+    "rev:calendar:note:location": {
+      "h": "eecec90ff701",
+      "t": "O Google oferece o recurso de local de trabalho em alguns planos do Workspace, como Business Standard e Education. Contas pessoais gratuitas não têm esse recurso. O Agent-Native Calendar também tem locais de trabalho."
+    },
+    "rev:calendar:note:focus": {
+      "h": "c6e620966f81",
+      "t": "O Google oferece tempo de foco em alguns planos para trabalho e escola, como Workspace Business Standard, que pode recusar reuniões por você. A imagem publicada mostra o mod Focus Blocks sugerindo horários livres no Agent-Native Calendar. Não testamos o mod."
+    },
+    "rev:calendar:note:guest-reminders": {
+      "h": "aeb97a66c57b",
+      "t": "O Google Calendar envia esses lembretes em alguns planos, como Google One Premium e Workspace Business Standard. O Agent-Native Calendar envia lembretes por e-mail às pessoas que fazem agendamentos."
+    },
+    "rev:calendar:note:questions": {
+      "h": "a35a93131730",
+      "t": "As páginas de agendamento do Agent-Native Calendar também fazem perguntas personalizadas. No Google Calendar, você adiciona perguntas à sua página de agendamento. Os planos Workspace Frontline e Essentials não incluem uma página de agendamento."
+    },
+    "rev:calendar:note:payments": {
+      "h": "51db7d381423",
+      "t": "O Google Calendar pode receber pagamentos em alguns planos do Workspace, como Business Standard, mas não no Google One. Não encontramos opção de pagamento no Agent-Native Calendar."
+    },
+    "rev:calendar:note:phone": {
+      "h": "828778ab747c",
+      "t": "O Google Calendar tem aplicativos para iPhone e Android. O Agent-Native Calendar não tem aplicativo próprio para celular. Mantenha o Google Calendar no celular para receber alertas."
     }
   }
 }

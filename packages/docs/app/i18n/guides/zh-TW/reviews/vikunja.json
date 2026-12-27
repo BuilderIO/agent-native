@@ -9,8 +9,8 @@
       "t": "2026 年 12 月在 Mac 上使用瀏覽器測試"
     },
     "rev:vikunja:intro": {
-      "h": "e00f6ac66fcd",
-      "t": "Vikunja 是一款開源待辦事項應用程式，適合一起管理專案、不想按人頭付費的使用者。您可以在自己的伺服器上執行，也可以付費使用代管服務。同一批任務可以用清單、看板、表格或時間軸檢視。"
+      "h": "5c7458b4abde",
+      "t": "Vikunja 是一款開源待辦事項應用程式，適合一起管理專案、又不想按人頭付費的使用者。**您可以在自己的伺服器上執行，或付費請人代管**，同一批任務可用清單、看板、表格或時間軸檢視。"
     },
     "rev:vikunja:choice": {
       "h": "e38d0c09e4b7",
@@ -25,8 +25,8 @@
       "t": "Vikunja 和 Todoist 相比如何？"
     },
     "rev:vikunja:body": {
-      "h": "4a93e00a9bac",
-      "t": "日常清單的使用體驗很接近。**Vikunja 用起來和 Todoist 一樣簡單。**\n\nVikunja 的指南提到，只要在設定中選擇，也能使用 Todoist 的輸入快捷方式。兩者的差別在於任務存放的位置。\n\nTodoist 會將任務存放在自己的雲端。Vikunja 則會將任務存放在您或信任的人管理的伺服器上，或存放在它位於歐洲的付費代管服務上。\n\nVikunja 的桌面應用程式會連線到該伺服器。"
+      "h": "a826d63eb8a8",
+      "t": "日常清單方面，兩者相當接近。**Vikunja 用起來和 Todoist 一樣簡單。**\n\n在設定中選好後，它甚至也能使用 Todoist 的輸入快捷方式。差別在於任務存放的位置。\n\nTodoist 將任務存放在自家的雲端。Vikunja 則將任務存放在您或信任的人管理的伺服器上，也可以使用它在歐洲的付費代管服務。\n\nVikunja 的桌面應用程式會連線到該伺服器。"
     },
     "rev:vikunja:result": {
       "h": "b43bb6ff2574",
@@ -41,8 +41,8 @@
       "t": "功能"
     },
     "rev:vikunja:tradeoff": {
-      "h": "76afb9f0c33d",
-      "t": "Vikunja 提供不限數量的專案、時間軸，以及在自有伺服器上管理任務的方式。您需要接受它的手機應用程式尚未完成、重複日期設定不如 Todoist 智慧，並且必須自行管理伺服器或付費代管。"
+      "h": "7b3f646e14f5",
+      "t": "Vikunja 讓您在自己的伺服器上使用**不限數量的專案、時間軸和任務**。您得放棄 Todoist 完整的手機應用程式，以及更智慧的重複日期功能，而且必須有人管理伺服器或支付主機費用。"
     },
     "rev:vikunja:takeaway": {
       "h": "8a8272ab4808",
@@ -57,12 +57,12 @@
       "t": "Vikunja 是一款開源待辦事項應用程式，可在自己的伺服器上執行，也可以付費使用代管服務。您可以和別人共用專案，並以清單、看板、表格或時間軸檢視。手機應用程式尚未完成，重複日期的設定也比 Todoist 簡單。"
     },
     "rev:vikunja:v.intro": {
-      "h": "d67e62586ff2",
-      "t": "在自己的伺服器上，Vikunja 讓團隊免費共享不限數量的專案和任務。**有人必須負責執行、更新及備份伺服器，您也可以每月支付 €10，讓家庭使用代管服務。**"
+      "h": "aa05957f1430",
+      "t": "**在將您的截止日期搬過去之前，請先決定團隊中由誰負責維護該伺服器。**Vikunja 可讓團隊在自己的伺服器上共享無限量的專案與任務。"
     },
     "rev:vikunja:v.good[0]": {
-      "h": "15605d145e68",
-      "t": "**您可以和不限人數的使用者分享。**指南示範如何在自己的伺服器上免費將專案分享給個人、團隊，或任何持有連結的人；Todoist 免費方案則限制為五個個人專案，每個專案最多五人，另外可建立五個團隊專案。"
+      "h": "99fbde328fd6",
+      "t": "**您想和多少人分享都可以。**在自己的伺服器上，專案可以免費分享給個人、團隊，或任何持有連結的人；Todoist 免費方案則限制為五個個人專案，每個專案最多五人，另外可建立五個團隊專案。"
     },
     "rev:vikunja:v.good[1]": {
       "h": "07307fe7db40",
@@ -81,8 +81,8 @@
       "t": "**手機應用程式還沒準備好。**Android 目前只有測試版，iPhone 應用程式也尚未推出，因此如果您主要在手機上管理待辦事項，請繼續使用 Todoist。"
     },
     "rev:vikunja:v.bad[2]": {
-      "h": "42f182896c0f",
-      "t": "**請檢查日期。**它無法依照「每月第一個星期二」這類規則重複（指南有說明）；而將 Todoist 格式的兩列 CSV 匯入時，「every Friday」沒有日期或重複設定，也沒有任何警告。"
+      "h": "f44a6dfa3ea8",
+      "t": "**請確認日期。**它無法依「每月第一個星期二」這類規則重複任務；我們將符合 Todoist 格式、只有兩列的 CSV 匯入後，「每週五」的任務沒有日期、沒有重複設定，也沒有任何警告。"
     },
     "rev:vikunja:win.alt": {
       "h": "79d03d9025f0",
@@ -137,16 +137,16 @@
       "t": "對應欄位後可匯入"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "17d328c2afb5",
-      "t": "設定標題和到期日欄位，並略過優先順序後，兩個任務名稱和一般日期都有匯入。以 @Rooms 表示的標籤仍留在任務標題中；到期日為「每週五」的任務則沒有匯入日期或重複設定，也沒有顯示警告。"
+      "h": "cddb6aa7b40c",
+      "t": "設定標題和到期日欄位，並略過優先順序後，兩個任務名稱和一般日期都成功匯入。寫成 @Rooms 的標籤留在任務標題中，而**到期日為「每週五」的任務匯入後沒有日期、沒有重複設定，也沒有任何警告**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "9a3f2bf6abb9",
       "t": "可以在 Vikunja 共用專案嗎？"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "a1d901048418",
-      "t": "**可以，但 Todoist 的免費共用功能可能已經夠用。**Todoist 每個個人專案最多可讓五人共用，最多五個個人專案，另外還有五個團隊專案。\n\n如果您需要更多共用空間，或想把任務放在自己的伺服器上，Vikunja 就很適合。在自己的伺服器上，不限人數共用都免費。\n\nVikunja 的指南指出，您可以分享給個人、團隊，或透過不需帳戶即可使用的連結分享。您可以設定每位成員只能查看，或也能新增任務；也可以替連結加上密碼，或刪除連結以停止存取。\n\n我們沒有親自測試共用專案。\n\n**若打算使用付費代管服務，請先確認方案。**€4 方案只能透過連結共用。\n\n帳戶之間的共用方案每月 €10 起，最多可供五人使用。"
+      "h": "0e7e35a10708",
+      "t": "**可以，但 Todoist 的免費分享功能可能已經足夠。** Todoist 的每個個人專案最多可讓五個人加入，共有五個個人專案，另外還有五個團隊專案。\n\n如果你需要超過這些限制，或想把任務放在自己的伺服器上，Vikunja 就很適合。自行架設時，分享給多少人都免費。我們沒有親自分享過專案。\n\n你可以分享給個人、團隊，或建立不需帳號就能使用的連結。你可以設定每個人只能檢視，或也能新增任務；也可以替連結設定密碼，或刪除連結來結束存取權限。\n\n**如果你打算使用付費代管服務，請先確認方案。** €4 方案只能透過連結分享。\n\n帳號之間的分享方案每月 €10 起，最多可供五人使用。"
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "90f93832aaad",
@@ -165,8 +165,8 @@
       "t": "Vikunja 可以在時間軸上顯示我的任務嗎？"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "61f97a28fb10",
-      "t": "**可以，而且不必付費。**每個專案都能以清單、看板、表格或時間軸呈現，只要按一下就能切換。\n\nVikunja 將時間軸稱為 Gantt，每個任務會顯示成一條從開始日期延伸到結束日期的橫條。Vikunja 的指南指出，您可以拖曳橫條來修改日期。\n\n如果您習慣用週和月來安排事情，請留意 Vikunja 沒有內建日曆。Todoist 有日曆，但只提供給付費方案使用者。"
+      "h": "9ad3594401b8",
+      "t": "**可以，而且不必付費。**每個專案都能用清單、看板、表格或時間軸檢視，只要按一下就能切換。\n\nVikunja 將時間軸稱為 Gantt；每個任務會以長條顯示開始和結束日期。您可以拖曳長條來修改日期。\n\n如果您習慣按週和月規劃，請留意 Vikunja 沒有內建行事曆。Todoist 有行事曆，但僅限付費方案使用。"
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -184,13 +184,33 @@
       "h": "9d2c27d5eff0",
       "t": "Todoist 的方案"
     },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "自行管理 Vikunja 有多難？"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "2626a47fefba",
+      "t": "**如果家裡仰賴 Vikunja，就得有人維護伺服器，讓它持續運作並保持更新。**資料庫和附加檔案都要備份。\n\n如果您希望由 Vikunja 的開發者負責維護，代管的 Family 方案每月 €10，最多可供五人使用。"
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "安裝 Vikunja"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "備份內容"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Vikunja 的價格"
+    },
     "rev:vikunja:story:repeating-in-vikunja.heading": {
       "h": "1dc0d9748377",
       "t": "Vikunja 可以設定任務重複並提醒我嗎？"
     },
     "rev:vikunja:story:repeating-in-vikunja.body": {
-      "h": "909d4ac4c5e5",
-      "t": "**適合設定「每 2 週」，但無法設定「每月第三個星期五」。**請事後確認到期日，因為「每 2 週」也會將日期設為今天。\n\nVikunja 的指南指出，任務可以設定為每個月的同一天重複，但目前尚不支援更複雜的規則。如果您需要這類規則，建議繼續用 Todoist。\n\n**提醒功能免費，但電子郵件提醒需要設定。**依照指南說明，您可以替任務新增多個提醒，並在應用程式中查看。\n\n若要使用電子郵件提醒，必須先設定伺服器以便寄送郵件。Vikunja 表示，Android 測試版也能在手機上提醒您。\n\n在 Todoist 中，單一任務的獨立提醒需要付費方案。"
+      "h": "b3131157676f",
+      "t": "**適合「每 2 週」，但不適合「每月第三個星期五」。**之後請檢查到期日，因為設定「每 2 週」時，到期日也會變成今天。\n\n任務可以設定每月同一天重複，但目前還不支援更複雜的規則。如果您仰賴這類規則，請繼續使用 Todoist。\n\n**提醒功能免費，但電子郵件提醒需要設定。**您可以為任務新增多個提醒，並在應用程式中查看。\n\n若要使用電子郵件提醒，伺服器必須先設定好寄送功能。Android 測試版也能在手機上提醒您。\n\n在 Todoist 中，單一任務的個別提醒需要付費方案。"
     },
     "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
       "h": "1816a58d66ea",
@@ -207,26 +227,6 @@
     "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
       "h": "638bbc1fa3e2",
       "t": "Todoist 的提醒"
-    },
-    "rev:vikunja:story:running-vikunja.heading": {
-      "h": "db5b89b6c2bf",
-      "t": "自行管理 Vikunja 有多難？"
-    },
-    "rev:vikunja:story:running-vikunja.body": {
-      "h": "6bbb5c368b1e",
-      "t": "**如果家人都仰賴 Vikunja，就需要有人維持伺服器運作並更新。**Vikunja 的指南指出，資料庫和附加檔案都需要備份。\n\n如果您想把這些工作交給 Vikunja 團隊處理，Family 代管方案每月 €10，最多可供五人使用。"
-    },
-    "rev:vikunja:story:running-vikunja.credit[0]": {
-      "h": "ca8e92035459",
-      "t": "安裝 Vikunja"
-    },
-    "rev:vikunja:story:running-vikunja.credit[1]": {
-      "h": "6b4fc314ae7d",
-      "t": "備份內容"
-    },
-    "rev:vikunja:story:running-vikunja.credit[2]": {
-      "h": "30564db99b42",
-      "t": "Vikunja 的價格"
     },
     "rev:vikunja:qa[0][0]": {
       "h": "1bcd947f98c6",
@@ -293,8 +293,8 @@
       "t": "**分享購物清單。**一位在家中架設 Vikunja 的使用者表示，家裡現在不會再因為溝通不良而缺牛奶了。"
     },
     "rev:vikunja:rep:fb[0].miss": {
-      "h": "0d901006154d",
-      "t": "**鍵盤操作。**一位在本機執行 Vikunja 的使用者希望能透過鍵盤完成更多操作。"
+      "h": "c87bb08bfa49",
+      "t": "**鍵盤操作。** 一位試用 Vikunja 的使用者發現，常用的鍵盤快速鍵並非在所有地方都能使用。"
     },
     "rev:vikunja:rep:fb[0].q[0].text": {
       "h": "e5e6ebb96437",
@@ -313,12 +313,16 @@
       "t": "Hacker News，2025 年"
     },
     "rev:vikunja:rep:fb[0].q[2].text": {
-      "h": "6ee2a50ca77c",
-      "t": "我也一直在本機使用 Vikunja，不過使用體驗真的不太好，而且不是以鍵盤操作為主，這點有些可惜。"
+      "h": "0d4a57e05219",
+      "t": "不過，網頁介面常常需要點很多下才能完成基本操作。常見的鍵盤快速鍵（按 ESC 關閉、按 CTRL+ENTER 儲存等）並非在所有地方都能使用。"
     },
     "rev:vikunja:rep:fb[0].q[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025 年"
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
+    },
+    "rev:vikunja:note:priorities": {
+      "h": "39e6a26dfc4f",
+      "t": "每個應用程式都能為任務設定優先順序。Todoist 有四個等級，Vikunja 則從未設定到立即處理。"
     },
     "rev:vikunja:note:plan-day": {
       "h": "291e348a216a",
@@ -349,8 +353,8 @@
       "t": "Vikunja Android 測試版包含主畫面小工具。"
     },
     "rev:vikunja:note:repeating": {
-      "h": "e31e94b14ea8",
-      "t": "Vikunja 指南指出，每月任務會在同一天重複，目前尚不支援「每月第一個星期二」這類規則。我們輸入「every 2 weeks」時，Vikunja 設定了重複週期，也把今天設為到期日。"
+      "h": "0f2ec22d5f3b",
+      "t": "每月任務會在同一日期重複，目前不支援每月第一個星期二這類規則。我們輸入「每 2 週」時，Vikunja 設定了重複規則，也把今天設為到期日。"
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +365,8 @@
       "t": "Todoist 免費方案可儲存 3 個。"
     },
     "rev:vikunja:note:import": {
-      "h": "a7b587f2045f",
-      "t": "Todoist 可開啟 CSV 檔案和 Microsoft To Do 清單。Vikunja 指南指出，它也能從 Todoist、Trello、TickTick 等服務匯入資料。我們用 Todoist 的格式建立了兩列 CSV 檔案；如果使用 Vikunja 預設的欄位選項，匯入後會得到兩個沒有標題和日期的任務。在 App 中設定標題和到期日欄位，並略過優先順序欄位後，兩個名稱和純日期都正確匯入；標籤 @Rooms 留在標題中，而「every Friday」則匯入後沒有日期、沒有重複設定，也沒有任何警告。"
+      "h": "faaf4e566aba",
+      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單，也能從 Todoist、Trello、TickTick 等服務匯入資料。對於以 Todoist 格式建立、只有兩列的 CSV，若使用 Vikunja 預設的欄位選項，匯入後會有兩個沒有標題、也沒有日期的任務。在應用程式中設定標題和到期日欄位並略過優先順序後，兩個任務名稱和一般日期都成功匯入；寫成 @Rooms 的標籤留在標題中，而「每週五」則匯入成沒有日期、沒有重複設定，也沒有任何警告的任務。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -385,12 +389,12 @@
       "t": "未測試"
     },
     "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我們沒有計時測試這些 App。"
+      "h": "1c18172652ba",
+      "t": "清單中有 300 個任務時，三款應用程式通常都能在一秒內完成我們的每項操作。速度太快，測試無法公平比較，因此沒有速度評分。"
     },
     "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -401,12 +405,12 @@
       "t": "未測試"
     },
     "gr:reviews/vikunja:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我們沒有計時測試這些 App。"
+      "h": "1c18172652ba",
+      "t": "清單中有 300 個任務時，三款應用程式通常都能在一秒內完成我們的每項操作。速度太快，測試無法公平比較，因此沒有速度評分。"
     },
     "gr:reviews/vikunja:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評分"
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Google Calendar permet déjà aux gens de prendre rendez-vous avec vous. Thunderbird est une application de calendrier gratuite qui affiche vos événements Google sur votre ordinateur.\n\nNous proposons Agent-Native Calendar, qui fonctionne avec ces mêmes calendriers. **Que vous apporte l’ouverture d’une deuxième application, et quand Google Calendar suffit-il ?**"
+      "h": "a80a46659d0d",
+      "t": "**Vous envisagez d’ouvrir une deuxième application de calendrier : qu’est-ce qu’elle vous apporterait que Google Calendar ne vous offre pas déjà ?** Google Calendar permet aux autres de réserver un créneau avec vous. Thunderbird est une application de calendrier gratuite qui affiche vos événements Google sur votre ordinateur. Agent-Native Calendar, que nous développons, fonctionne avec ces mêmes calendriers."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,16 +189,16 @@
       "t": "Nous proposons Agent-Native Calendar, et cet article porte sur sa **nouvelle application web, distincte de la version open source**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**Gardez votre Google Calendar.** Notre fiche indique que les modifications se synchronisent avec lui."
+      "h": "d7388aa5a584",
+      "t": "**Gardez votre Google Calendar.** Les modifications que vous apportez se synchronisent avec celui-ci."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**Votre famille n’a rien à changer.** Le partage se configure dans Google Calendar : un calendrier partagé le reste."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**Les invités peuvent choisir un créneau.** Selon notre fiche, ils peuvent choisir parmi vos plages horaires réservables."
+      "h": "dea0cbdf3472",
+      "t": "**Les invités peuvent choisir un horaire.** Ils choisissent parmi vos plages disponibles dans Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -289,8 +289,8 @@
       "t": "Les applications mobiles Google Calendar peuvent afficher ces agendas et y ajouter des événements. Sur ordinateur, vous ne pouvez en ajouter un qu’à partir d’un lien, et uniquement s’il est public. Agent-Native Calendar permet d’ajouter d’autres agendas à partir d’un lien partageable, y compris des liens iCloud et Outlook. Thunderbird peut ajouter des agendas utilisant CalDAV, une norme courante pour les agendas, ainsi que des agendas partagés par lien."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "Notre fiche indique qu’Agent-Native Calendar peut synchroniser les modifications avec Google Calendar. Thunderbird peut afficher et modifier vos événements Google sans module complémentaire. Les événements restent dans Google Calendar."
+      "h": "95560c98fed7",
+      "t": "Agent-Native Calendar peut synchroniser les modifications avec Google Calendar. Thunderbird peut afficher et modifier vos événements Google, sans module complémentaire. Les événements restent dans Google Calendar."
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +309,8 @@
       "t": "Google Calendar vous permet de gérer des tâches à côté des événements. Thunderbird affiche une liste de tâches à côté de l’agenda. Les tâches peuvent figurer dans les agendas qui les prennent en charge. Nous n’avons trouvé aucune liste de tâches dans Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "Un compte Google personnel gratuit comprend une page de réservation, mais Workspace Frontline et Essentials n’en comprennent aucune. Notre fiche indique que les invités peuvent choisir parmi vos horaires disponibles dans Agent-Native Calendar. L’agenda de bureau Thunderbird ne propose pas de page de réservation. Le service Appointment distinct de ses créateurs en propose une et vous demande de vous connecter avec un compte Thunderbird."
+      "h": "bf07180f4581",
+      "t": "Un compte Google personnel gratuit donne accès à une page de réservation, mais Workspace Frontline et Essentials n’en comprennent aucune. Les invités peuvent choisir parmi vos plages disponibles dans Agent-Native Calendar. Le calendrier de bureau de Thunderbird n’a pas de page de réservation. Son service Appointment, proposé séparément par ses créateurs, en crée une et vous demande de vous connecter avec un compte Thunderbird."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +381,8 @@
       "t": "Mes événements Google Calendar seront-ils transférés ?"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "Vous pouvez garder votre Google Calendar. Notre fiche indique qu’Agent-Native Calendar synchronise les modifications avec celui-ci."
+      "h": "20fc6d6a2370",
+      "t": "Vous pouvez conserver votre Google Calendar. Agent-Native Calendar y synchronise les modifications."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +393,8 @@
       "t": "Agent-Native Calendar est-il une alternative gratuite à Calendly ?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "Notre fiche indique que les invités peuvent choisir parmi vos horaires disponibles à la réservation. Un compte Google personnel gratuit comprend déjà une page de réservation, alors commencez par là."
+      "h": "63bf21e893f3",
+      "t": "Les invités peuvent choisir parmi vos plages disponibles. Un compte Google personnel gratuit comprend déjà une page de réservation, vous pouvez donc commencer par là."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

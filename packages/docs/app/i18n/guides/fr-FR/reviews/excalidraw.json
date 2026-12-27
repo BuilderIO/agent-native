@@ -8,10 +8,6 @@
       "h": "d90c24e07460",
       "t": "23 décembre 2026 · Éditeur web gratuit d’Excalidraw"
     },
-    "rev:excalidraw:intro": {
-      "h": "32f5c95f5fcb",
-      "t": "Excalidraw transforme un organigramme Mermaid simple en cases et en flèches que votre équipe peut réorganiser. C’est pratique pour élaborer un plan ensemble. Miro offre davantage d’outils pour transformer le plan en tableau de tâches."
-    },
     "rev:excalidraw:choice": {
       "h": "98354e5b0874",
       "t": "Une alternative gratuite et open source à Miro, au style dessiné à la main"
@@ -45,8 +41,8 @@
       "t": "Les bibliothèques de formes d’Excalidraw vous donnent une base pour commencer un croquis. **Miro va plus loin avec des modèles, des tableaux de tâches et des présentations**, ce qui permet à une équipe de gérer davantage le projet sur le même tableau."
     },
     "rev:excalidraw:takeaway": {
-      "h": "eacbddc0112a",
-      "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Les invités peuvent rejoindre une session gratuite via un lien, sans compte.\n\nVous pouvez déplacer les étapes à mesure que le plan évolue. **Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit retrouver un tableau rempli de tâches et de documents."
+      "h": "f7988014de0e",
+      "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Les invités peuvent rejoindre une session gratuite via un lien, sans compte.\n\nVous pouvez déplacer les étapes au fur et à mesure que le plan évolue.\n\n**Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit pouvoir revenir à un tableau rempli de tâches et de documents."
     },
     "rev:excalidraw:feedback": {
       "h": "cc2e19c7e31c",
@@ -57,8 +53,8 @@
       "t": "Excalidraw est un tableau blanc gratuit au style dessiné à la main qui transforme un petit organigramme en cases que vous pouvez déplacer. Miro propose le vote et un minuteur pour les ateliers dans ses forfaits payants."
     },
     "rev:excalidraw:v.intro": {
-      "h": "3c1cd64b4a5e",
-      "t": "Excalidraw est un tableau blanc partagé pour faire rapidement des croquis. Une équipe a besoin **d’un accès facile pour les invités du jour** et de pouvoir retrouver le même dessin la semaine suivante."
+      "h": "511fe3ff1409",
+      "t": "Quand la session de tableau blanc d’aujourd’hui se termine, **comment conserver le croquis modifiable** pour que votre équipe puisse reprendre là où elle en était la semaine prochaine ?"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "4b5cfbc59391",
@@ -124,6 +120,10 @@
       "h": "874b2fe02e1e",
       "t": "Un collègue peut-il reprendre votre dessin Excalidraw ?"
     },
+    "rev:excalidraw:compat.body": {
+      "h": "5dead870ab91",
+      "t": "**Envoyez le fichier du dessin si un collègue doit le modifier.** Nous n’avons pas vérifié si une image exportée peut être rouverte pour être modifiée."
+    },
     "rev:excalidraw:compat.evidence": {
       "h": "e7f9699633a3",
       "t": "Les formats d’export de chaque forfait Excalidraw"
@@ -131,10 +131,6 @@
     "rev:excalidraw:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Ce que vous fournissez"
-    },
-    "rev:excalidraw:compat.table.takeaway": {
-      "h": "73a7c2876a90",
-      "t": "Envoyez le fichier du dessin lui-même, car nous n’avons pas vérifié si une image exportée peut être rouverte pour être modifiée."
     },
     "rev:excalidraw:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -181,8 +177,8 @@
       "t": "Nous n’avons pas vérifié si les invités peuvent revenir plus tard pour modifier le même dessin. Miro propose la modification par les visiteurs à partir de l’offre Starter, et ses outils d’atelier payants vous évitent de chronométrer les sessions et de compter les votes à la main."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "0b37c3a8a024",
-      "t": "Excalidraw documente le chiffrement de bout en bout pour les sessions partagées. Nous avons consulté sa documentation et son code, sans lancer de session partagée."
+      "h": "c18b1a3c581f",
+      "t": "Excalidraw indique que les sessions partagées sont chiffrées de bout en bout. Nous n’avons pas essayé de session partagée nous-mêmes."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -427,6 +423,10 @@
     "rev:excalidraw:rep:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:excalidraw:note:from-text": {
+      "h": "c5aec573d83a",
+      "t": "Miro et Excalidraw transforment tous deux du texte Mermaid en diagramme composé de formes que vous pouvez déplacer."
     },
     "rev:excalidraw:note:guests": {
       "h": "216894a7cf31",

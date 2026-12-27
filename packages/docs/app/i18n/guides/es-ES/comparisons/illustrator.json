@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "9c16acdf6bcb",
-      "t": "Un logotipo puede verse perfecto en una página web aunque sus letras se hayan convertido en contornos. Esto importa cuando un cliente pide **un último cambio en Illustrator**."
+      "h": "30ae968c7eb5",
+      "t": "Si se cambia a una aplicación de dibujo gratuita, **¿podrá un cliente seguir editando las letras** al abrir su logotipo en Illustrator?"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -297,20 +297,20 @@
       "t": "Inkscape es una aplicación de dibujo gratuita que **guarda archivos SVG directamente**. Úsala para logotipos, diagramas o un conjunto de ilustraciones relacionadas."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "t": "**Elige Inkscape para logos, diagramas y dibujos de varias páginas.** También funciona en Mac y Windows, aunque no lo hemos probado allí."
+      "h": "2ef5bcdf7b8e",
+      "t": "**Mantenga varias versiones de un logotipo en un solo archivo** mientras retoca las formas y los colores. Usamos Inkscape en Linux y no lo hemos probado en Mac ni en Windows."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "t": "**Las formas se pueden combinar y recortar.** En nuestra prueba, la unión y la diferencia dieron cada una una ruta editable, y arrastrar un punto de una curva remodeló ambos lados de la curva."
+      "h": "4b9d1b189b52",
+      "t": "**Una formas o recorte una de otra.** En ambos casos obtuvimos un único trazado editable, y al arrastrar un punto se modificó la curva a ambos lados."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "t": "**Varias páginas viven en un solo archivo.** Inkscape las llama páginas, y ambas páginas de prueba sobrevivieron a guardar y reabrir, con una página exportada por separado."
+      "h": "1313a5ea8077",
+      "t": "**Exporte una sola página.** Las dos páginas seguían en el archivo guardado al volver a abrirlo, y pudimos exportar la segunda por separado."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "t": "**Una imagen se puede trazar para convertirla en formas.** En nuestra prueba, trazar una imagen plana dio formas separadas que se podían recolorear una a una."
+      "h": "b3f7aefc7154",
+      "t": "**Cambie el color de una parte de una imagen.** Al vectorizar una imagen plana, obtuvimos formas separadas a las que pudimos cambiar el color una por una."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -389,8 +389,8 @@
       "t": "11 de 20 dibujos superaron la prueba"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "8b77bf8f8245",
-      "t": "Algunos pinceles y efectos se convierten en formas planas. Ocho SVG fallaron y un resultado no quedó claro."
+      "h": "9cea9ccca7e0",
+      "t": "Algunos **pinceles y efectos se convierten en formas simples**. Ocho SVG dieron error y el resultado de uno no quedó claro."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -405,8 +405,8 @@
       "t": "13 de 20 dibujos superaron la prueba"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
-      "h": "c7193973525c",
-      "t": "Necesita una copia en SVG primero. Su PDF contiene una imagen plana, así que los bordes pueden volverse blandos al ampliar."
+      "h": "aa00f287a144",
+      "t": "Primero necesita una copia SVG. **Su PDF contiene una imagen plana**, así que los bordes pueden verse borrosos al ampliarla."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
       "h": "2d46072aa6d7",
@@ -417,12 +417,12 @@
       "t": "Sin .ai en la lista Guardar como"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "t": "SVG reabierto con la edición; vuelta a Illustrator no probada"
+      "h": "f66658304347",
+      "t": "El SVG conservó nuestra edición en Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "t": "Inkscape abrió los 11 archivos que contenían una copia en PDF, pero rechazó un archivo PostScript antiguo. No hemos vuelto a probarlo en la versión más reciente."
+      "h": "acbefca184ec",
+      "t": "Inkscape abrió los 11 archivos que contenían una copia en PDF, pero rechazó un archivo PostScript antiguo. No hemos repetido la prueba en la versión más reciente ni comprobado el SVG editado de nuevo en Illustrator."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

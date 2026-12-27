@@ -4,21 +4,61 @@
       "h": "3fc6f3cb7aba",
       "t": "drawDB 评测：它能替代 dbdiagram.io 吗？"
     },
-    "rev:drawdb:desc": {
-      "h": "682ad62854dc",
-      "t": "drawDB 是一款免费开源的数据库设计工具，可在浏览器中使用，无需注册账号。免费绘制的图表保存在单个浏览器中，与同事实时协作编辑则需要额外付费。"
-    },
     "rev:drawdb:edition": {
       "h": "904a8572c7ca",
       "t": "2026年12月 · 浏览器中的 drawDB"
     },
+    "rev:drawdb:choice": {
+      "h": "4204a23580ac",
+      "t": "用于设计数据库的免费开源 dbdiagram.io 替代工具"
+    },
+    "rev:drawdb:reason": {
+      "h": "3577d71e61f7",
+      "t": "**drawDB 让您无需登录即可设计数据库并保存图片。**如果团队要一起编辑同一张图表，dbdiagram.io 的访客政策可能更省钱。"
+    },
+    "rev:drawdb:headline": {
+      "h": "f796bada09c1",
+      "t": "drawDB 用起来和 dbdiagram.io 有什么不同？"
+    },
+    "rev:drawdb:body": {
+      "h": "52f760f344d1",
+      "t": "**您可以在输入和绘图之间切换，无需从头开始。** 如果您在 dbdiagram.io 中编写 DBML，也可以在 drawDB 中使用相同的语言。"
+    },
+    "rev:drawdb:result": {
+      "h": "820a02f93679",
+      "t": "您可以用鼠标添加新表，也可以输入 DBML，再将它与相关的表连接起来。"
+    },
+    "rev:drawdb:snag": {
+      "h": "58aee90a7ad9",
+      "t": "导入后请检查表分组和便签。在我们的 DBML 示例中，它们没有成功导入。"
+    },
+    "rev:drawdb:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:drawdb:tradeoff": {
+      "h": "b6b2ec0c1402",
+      "t": "**两位编辑使用 dbdiagram.io 更省钱。**按年付费时，Personal Pro 每月 $8，一位订阅者最多可邀请四位免费编辑共同编辑图表。\n\ndrawDB Team Pro 的两位编辑按年付费，每月需 $28。如果您习惯把设计和代码放在一起，dbdiagram.io 还提供 VS Code 扩展。"
+    },
+    "rev:drawdb:takeaway": {
+      "h": "eca1df826209",
+      "t": "**如果您独立设计数据库**，并且更喜欢无需账号即可使用的工具，请切换到 drawDB。设计时请随时保存项目文件。\n\n**如果您和同事一起编辑**，或者使用它的 VS Code 扩展，请继续使用 dbdiagram.io。一个 Personal Pro 订阅包含访客编辑者，而两个人一起在 drawDB 中编辑则需要两个 Team Pro 席位。\n\n迁移共享设计前，请先在副本中检查链接和备注。"
+    },
+    "rev:drawdb:feedback": {
+      "h": "8d48174410f0",
+      "t": "我们未登录就使用了 drawDB 网页编辑器。我们测试了一个虚构数据库、一份带备注的独立 DBML 文件，以及一份包含视图的 PostgreSQL 文件。"
+    },
+    "rev:drawdb:desc": {
+      "h": "682ad62854dc",
+      "t": "drawDB 是一款免费开源的数据库设计工具，可在浏览器中使用，无需注册账号。免费绘制的图表保存在单个浏览器中，与同事实时协作编辑则需要额外付费。"
+    },
     "rev:drawdb:v.intro": {
-      "h": "e0ea606f05a6",
-      "t": "在 drawDB 网页编辑器中，**您可以用鼠标添加表，也可以用 DBML 输入表。**与同事协作编辑时，两种定价模式就有所不同：drawDB Team Pro 需要购买两个席位，而 dbdiagram.io Personal Pro 只需一个套餐，且包含访客编辑者。"
+      "h": "6d39d4f55021",
+      "t": "你画好了数据库草图，同事想和你一起编辑。**共同编辑同一张图表要花多少钱？**"
     },
     "rev:drawdb:v.good[0]": {
-      "h": "93e6d957b038",
-      "t": "**您可以导入自己的 DBML。**drawDB 可以读取您在 dbdiagram.io 中使用的文本，也可以从创建表的 SQL 开始。请先检查导入的设计再依赖它，因为我们自己的应用中有 20 个数据库设计，其中 5 个无法在通过 Get 安装的 drawDB 版本中打开。"
+      "h": "bd75aef4afa1",
+      "t": "**从文本或图表开始。**导入 dbdiagram.io 的 DBML 或创建表格的 SQL，然后对照原始内容检查结果。"
     },
     "rev:drawdb:v.good[1]": {
       "h": "12335c091d6b",
@@ -41,20 +81,12 @@
       "t": "**免费图表保存在单个浏览器中。**清除浏览器数据可能会让您的作品丢失。请自行保留项目文件，也不要在两个标签页中同时编辑同一张图表。"
     },
     "rev:drawdb:v.bad[3]": {
-      "h": "763e6726b583",
-      "t": "**请检查导入结果。**我们尝试的 16 个已发布 DBML 设计中有 10 个无法打开。我们的 PostgreSQL 文件中的表都成功导入，但有一个视图缺失。一位 SQLite 用户也报告了同样的问题。"
+      "h": "c76c73fee3b5",
+      "t": "**检查是否缺少表和视图。**许多 DBML 文件无法打开，我们的 PostgreSQL 表格导入后也没有视图。"
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "4053d877325e",
-      "t": "**大型导入可能会让 drawDB 短暂卡住。**在 drawDB 1.9.0 公共版本的全部六次测试中，导入大型图表后，应用都停止响应了大约 22 秒，随后恢复，且没有崩溃。我们不知道它为何暂停。我们没有在通过 Get 安装的修改版中检查是否会出现这种暂停。"
-    },
-    "rev:drawdb:choice": {
-      "h": "4204a23580ac",
-      "t": "用于设计数据库的免费开源 dbdiagram.io 替代工具"
-    },
-    "rev:drawdb:reason": {
-      "h": "3577d71e61f7",
-      "t": "**drawDB 让您无需登录即可设计数据库并保存图片。**如果团队要一起编辑同一张图表，dbdiagram.io 的访客政策可能更省钱。"
+      "h": "70add3c3f7ea",
+      "t": "**导入大型文件后，先等一等再编辑。**图表显示后，公开版应用一度停止响应，之后恢复了。我们没有检查 Get 安装的版本是否也会出现这段停顿。"
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -76,69 +108,53 @@
       "h": "58b8963e96c6",
       "t": "drawDB 中虚构港口架构的导出对话框。"
     },
-    "rev:drawdb:headline": {
-      "h": "f796bada09c1",
-      "t": "drawDB 用起来和 dbdiagram.io 有什么不同？"
-    },
-    "rev:drawdb:body": {
-      "h": "c2c67a6ba2d4",
-      "t": "如果您已经在 dbdiagram.io 中编写 DBML，也可以继续在 drawDB 中使用。**您可以用文本或表格列表的方式编辑同一个设计。**"
-    },
-    "rev:drawdb:result": {
-      "h": "820a02f93679",
-      "t": "您可以用鼠标添加新表，也可以输入 DBML，再将它与相关的表连接起来。"
-    },
-    "rev:drawdb:snag": {
-      "h": "58aee90a7ad9",
-      "t": "导入后请检查表分组和便签。在我们的 DBML 示例中，它们没有成功导入。"
-    },
-    "rev:drawdb:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:drawdb:tradeoff": {
-      "h": "24538bfa34ed",
-      "t": "**谁需要和您一起编辑图表？**据 dbdiagram.io 介绍，一位 Personal Pro 订阅者最多可邀请四位免费编辑者加入图表，按年计费每月 $8。drawDB Team Pro 的两位编辑者按年套餐每月需 $28。如果您希望让设计与代码放在一起，dbdiagram.io 还提供 VS Code 扩展。"
-    },
-    "rev:drawdb:takeaway": {
-      "h": "75b906721989",
-      "t": "**如果您独自设计数据库**，并且更喜欢无需账号即可使用，可以切换到 drawDB。请随时保存项目文件。**如果您需要与同事协作编辑**或使用其 VS Code 扩展，可以继续使用 dbdiagram.io。迁移共享设计前，请先检查副本中的链接和备注。"
-    },
-    "rev:drawdb:feedback": {
-      "h": "37abb103d476",
-      "t": "我们在未登录的情况下使用了 drawDB 网页编辑器。我们尝试了一个自制数据库、一个带备注的独立 DBML 文件，以及一个包含视图的 PostgreSQL 文件。为了了解 dbdiagram.io 的功能，我们参考了它的文档、定价页面和用户报告，并亲自尝试了它的自动布局。我们无法确认 dbdiagram.io 是否能在您自己的服务器上运行，因此该项未给分。无论哪种情况，它的功能评分都是 C。"
-    },
     "rev:drawdb:perf": {
-      "h": "9241e80ca86e",
-      "t": "对于包含 2,000 张表的数据库，重新打开图表后，drawDB 让我们更快恢复工作（26 秒，ChartDB 为 34 秒）；排列表格也更快（7 秒，ChartDB 为 30 秒）。导入 SQL 文件后，ChartDB 更快，用时约 10 秒，而 drawDB 用了 32 秒。在 drawDB 中，图表每次都能在两秒内显示，但随后页面会有一段时间停止响应。我们的计时包含了这段等待。小型图表的体验可能大不相同。本次测试没有包含 dbdiagram.io。"
+      "h": "00eb61796ce8",
+      "t": "对于经常重新查看的大型图表，**drawDB 在重新打开图表或调整表格位置后，能让我们更快继续工作。**导入 SQL 文件后，ChartDB 更快，耗时约 10 秒，而 drawDB 需要 32 秒。\n\n在 drawDB 中，图表每次都能在两秒内显示，但随后页面会有一段时间停止响应。我们的计时包含了这段等待。\n\n较小的图表可能表现不同。我们没有为 dbdiagram.io 计时。"
     },
     "rev:drawdb:method[0][0]": {
-      "h": "d2b94b2babcd",
-      "t": "dbdiagram.io 是其自有格式的参照，因此我们没有单独测试。总体评分中，该项计为满分。"
+      "h": "7b8fafd1174b",
+      "t": "在我们应用中的 20 个设计里，有五个无法在 Get 安装的版本中打开，其中包括全部四个带链接的设计。"
     },
     "rev:drawdb:method[1][0]": {
-      "h": "a6fef926528c",
-      "t": "我们用脚本将自己应用中的 20 个数据库设计转换为 SQL。我们把每个 SQL 文件导入 dbdiagram.io，并从其编辑器中保存 DBML 文本，因为它的 Export 菜单没有 DBML 选项。我们检查了能否将 DBML 导入 drawDB、重命名一列、导出 DBML，并在两个编辑器中重新打开，确认数据库结构的其他内容没有丢失。在一个设计中，由三列组成的键被重新写在每列上，而不是单独写在一行。dbdiagram.io 仍显示相同的三列键。由于这些文件由我们的脚本生成，我们只报告数量，不标注字母等级。"
+      "h": "52282138255d",
+      "t": "在对公开版 drawDB 1.9.0 进行的六次检查中，导入大型图表后，应用都会停顿约 22 秒，随后恢复，且没有崩溃。我们不知道原因，也没有在 Get 安装的修改版中重复这项检查。"
     },
     "rev:drawdb:method[2][0]": {
-      "h": "9ca545c48081",
-      "t": "我们从 24 个已发布设计开始，其中 19 个是 SQL，5 个是 DBML。我们取出 dbdiagram.io 能打开的 16 个设计中的 DBML，并在 drawDB 中尝试。对于能打开的 6 个，我们重命名一列、导出 DBML，并尝试在两个编辑器中重新打开每个导出文件。16 个设计中只有 2 个完整保留。只有已发布的设计计入评分。在加载 dbdiagram.io 前，我们屏蔽了 Sentry、Crisp 和 community.dbdiagram.io。页面只尝试联系了这三者中的 Sentry。"
+      "h": "776aad8130f3",
+      "t": "我们通过 dbdiagram.io 的文档、价格页面和用户反馈了解其功能，并亲自试用了自动布局。"
     },
     "rev:drawdb:method[3][0]": {
-      "h": "325e70e32e4e",
-      "t": "仅测试打开情况，2026年12月26日：我们在 Linux 上用 drawDB 和 ChartDB 打开相同的 10 个已发布 DBML 设计，只有文件中的每张表都出现在图表中才算成功。drawDB 打开了 7 个，ChartDB 打开了 4 个。其中一个已发布文件没有表格，因此我们将其搁置，并在两个编辑器开始测试前冻结了一个包含 4 张表的替代架构。本次测试只打开文件，不重命名列或导出副本，因此上面的往返测试数量保持不变。"
+      "h": "97c794ba093d",
+      "t": "我们无法确认 dbdiagram.io 是否能在您自己的服务器上运行，因此这项没有得分。无论如何，它的功能评分都是 C。"
     },
     "rev:drawdb:method[4][0]": {
+      "h": "d2b94b2babcd",
+      "t": "dbdiagram.io 是其自身格式的参考标准，因此我们没有单独测试。在总体评分中，它按满分计算。"
+    },
+    "rev:drawdb:method[5][0]": {
+      "h": "a6fef926528c",
+      "t": "我们用脚本将自己应用中的 20 个数据库设计转换为 SQL。我们将每个 SQL 文件导入 dbdiagram.io，并从其编辑器中保存 DBML 文本，因为它的 Export 菜单不提供 DBML。我们检查了能否将 DBML 导入 drawDB、重命名一列、导出 DBML，并在两个编辑器中重新打开，确认数据库结构的其他部分没有丢失。其中一个设计由三列组成的键，在导入后被写在每列上，而不是写在同一行。dbdiagram.io 仍显示相同的三列键。由于这些文件由我们的脚本生成，我们只报告数量，不给字母评分。"
+    },
+    "rev:drawdb:method[6][0]": {
+      "h": "9ca545c48081",
+      "t": "我们从 24 个已发布设计开始，其中 19 个是 SQL，5 个是 DBML。我们提取 dbdiagram.io 能打开的 16 个设计中的 DBML，并在 drawDB 中尝试打开。对于成功打开的 6 个设计，我们重命名一列、导出 DBML，并尝试在两个编辑器中重新打开每个导出文件。16 个设计中只有 2 个完整保留。只有已发布的设计计入评分。在加载 dbdiagram.io 之前，我们拦截了对 Sentry、Crisp 和 community.dbdiagram.io 的访问。这三者中，页面只尝试联系 Sentry。"
+    },
+    "rev:drawdb:method[7][0]": {
+      "h": "325e70e32e4e",
+      "t": "仅打开测试，2026 年 12 月 26 日：我们在 Linux 上用 drawDB 和 ChartDB 打开相同的 10 个已发布 DBML 设计；只有文件中的每张表都出现在图表中时，才算成功打开。drawDB 打开了 7 个，ChartDB 打开了 4 个。一个已发布文件不包含表格，因此我们将其搁置，并在两个编辑器进行测试前固定了一个包含 4 张表的替代架构。这项测试只打开文件，不会重命名列或导出副本，因此上述往返测试的数量保持不变。"
+    },
+    "rev:drawdb:method[8][0]": {
       "h": "e1224df17877",
-      "t": "仅限付费套餐的功能，drawDB 和 dbdiagram.io 均按每项半分计算。"
+      "t": "drawDB 和 dbdiagram.io 中仅限付费方案使用的功能，每项各得半分。"
     },
     "rev:drawdb:compat.heading": {
-      "h": "428671d51aae",
-      "t": "您能在 drawDB 中编辑图表，再带回 dbdiagram.io 吗？"
+      "h": "6018e58654a1",
+      "t": "我能把设计带回 dbdiagram.io 吗？"
     },
     "rev:drawdb:compat.body": {
-      "h": "b9ceaab2449e",
-      "t": "**我们无法确认表之间的链接能否在导入后保留。**我们的 20 个设计中只有 4 个包含链接，而 drawDB 一个也打不开。"
+      "h": "a9491989d062",
+      "t": "**请对照原始文件逐一检查链接。**我们应用中的带链接设计没有一个能打开，因此无法判断 drawDB 是否会保留这些链接。"
     },
     "rev:drawdb:compat.evidence": {
       "h": "26dec76967c4",
@@ -165,16 +181,16 @@
       "t": "16 个中有 2 个完整保留"
     },
     "rev:drawdb:compat.table.row[0].c[1]": {
-      "h": "42d45a55c413",
-      "t": "只有两个导出文件完整。以下问题可能同时出现。16 个中有 10 个无法在 drawDB 中打开。我们对其余 6 个重命名了一列，其中 3 个导出文件无法在 drawDB 或 dbdiagram.io 中重新打开，另有一个丢失了命名的复合键定义。两个导出文件中的索引仍使用旧列名。"
+      "h": "baafc0fbd3f5",
+      "t": "只有两份导出文件是完整的。下面的问题可能会同时出现。16 份中有 10 份无法在 drawDB 中打开。我们在另外 6 份中重命名了一列。**其中三份导出文件无法在 drawDB 或 dbdiagram.io 中重新打开**，还有一份丢失了已命名的复合键定义。两份导出文件中的索引仍使用旧列名。"
     },
     "rev:drawdb:compat.table.row[1].c[0]": {
       "h": "15781b751ca7",
       "t": "10 个中有 7 个包含所有表并成功打开"
     },
     "rev:drawdb:compat.table.row[1].c[1]": {
-      "h": "c16ca35970d9",
-      "t": "仅测试打开情况，2026年12月26日：ChartDB 打开了相同 10 个设计中的 4 个。有一个设计在两个编辑器中都少了一张表（56 张中显示 55 张），另有两个设计在 drawDB 中导入失败。我们还搁置了一个没有表格的已发布文件，并在测试任一编辑器之前冻结了一个替代架构。"
+      "h": "e462298ff04d",
+      "t": "ChartDB 完整打开了 10 个相同设计中的 4 个。两个编辑器都在一个包含 56 个表的设计中漏掉了一个表，drawDB 还无法打开另外两个文件。"
     },
     "rev:drawdb:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -189,16 +205,16 @@
       "t": "导出代码保留表和列的备注"
     },
     "rev:drawdb:compat.table.row[3].c[1]": {
-      "h": "d2763f41f27f",
-      "t": "drawDB 的 DBML 导出代码会包含附加在表和列上的备注，但不会包含区域和便签。保存 drawDB 项目文件可保留这些内容。"
+      "h": "35113dfc492b",
+      "t": "drawDB 的 DBML 导出代码会包含附加到表和列上的备注，但不会包含区域和便签。**保存 drawDB 项目文件**也能保留这些内容。"
     },
     "rev:drawdb:story:type-or-click.heading": {
       "h": "234429b09a68",
       "t": "用鼠标还是用代码，哪种方式更适合使用 drawDB？"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
-      "h": "9a697beb4dc7",
-      "t": "**如果您喜欢在输入和绘图之间切换，drawDB 会很合适。**在网页编辑器中，我们输入了 crew 表，并将它与 flights 表连接起来。DBML 文本和图表并排显示，您无需重新绘制，就能看到新表的位置。"
+      "h": "b30284d6a60d",
+      "t": "**在 DBML 中输入一次表格，它就会显示在图表中。**我们在网页编辑器中输入了一个机组表，并将其与航班表关联。"
     },
     "rev:drawdb:story:type-or-click.b[1].img[0].alt": {
       "h": "6457c821296b",
@@ -209,12 +225,12 @@
       "t": "drawDB 会保留我的数据库结构吗？"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "9068fd5f2ff0",
-      "t": "**drawDB 可以导入表，但可能会漏掉视图。**视图是一条保存的查询。drawDB 导入了我们 PostgreSQL 文件中的两张表，但漏掉了视图。一位 SQLite 用户也报告了同样的问题。"
+      "h": "637ef3fdfcfe",
+      "t": "**导入后检查视图是否缺失。** 我们的 PostgreSQL 文件中的两个表都成功导入了，但视图（已保存的查询）没有导入。一位 SQLite 用户也报告了同样的问题。"
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
-      "h": "7e877abb20fd",
-      "t": "**请先在空数据库中测试导出的 SQL。**有人报告从 DBML 文件开始操作后遇到了 MySQL 错误。在将 SQL 用于线上数据库前，请检查列类型、默认值和索引。"
+      "h": "71411677e724",
+      "t": "一位用户反馈，从 DBML 文件开始后遇到了 MySQL 错误。在空数据库中试运行 SQL，并在用于实际数据前检查列类型、默认值和索引。"
     },
     "rev:drawdb:story:sql.credit[0]": {
       "h": "ff360e203514",
@@ -229,24 +245,28 @@
       "t": "MySQL 用户报告"
     },
     "rev:drawdb:story:empty-default.heading": {
-      "h": "ecaaf8c3b45e",
-      "t": "drawDB 能打开您的 dbdiagram.io 图表吗？"
+      "h": "2f368139b77b",
+      "t": "导入的列默认值可靠吗？"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "a60650e252c0",
-      "t": "**我们尝试的 16 个已发布 DBML 设计中，只有 6 个成功打开。**即使导入成功，也请保留原始文件。在我们的 books 表中，note 列丢失了默认值空字符串；带有具体值的默认值则保留了下来。生成 SQL 前请检查这些值。"
+      "h": "557544e987e1",
+      "t": "**即使导入成功，列的默认值也可能丢失。**在我们的 books 表中，note 列的空字符串默认值丢失了，而包含文本的默认值则保留了。"
     },
-    "rev:drawdb:story:empty-default.b[1].img[0].alt": {
+    "rev:drawdb:story:empty-default.b[1].t[0]": {
+      "h": "6233c7b4cb60",
+      "t": "请将原始 DBML 与导入后的图表放在一起保存。生成 SQL 前，先对比默认值。"
+    },
+    "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",
-      "t": "通过 Get 安装的 drawDB 版本中，我们的小型自制 books 表；note 列的设置已展开，Default 字段为空"
+      "t": "在 Get 安装的 drawDB 版本中打开的小型虚构 books 表，显示 note 列的设置，Default 字段为空"
     },
     "rev:drawdb:story:arrange.heading": {
       "h": "19c0be41aa25",
       "t": "我可以把复杂的图表简化，方便演示吗？"
     },
     "rev:drawdb:story:arrange.b[0].t[0]": {
-      "h": "8cfc3ea72561",
-      "t": "**可以。您可以把表格分散开，无需重新连接。**在这个包含十二张表的图表中，将表格移到其他表格旁边时，连接线仍会保持连接。"
+      "h": "d5d166cbf9bb",
+      "t": "**移动表的位置，无需重新绘制关联线。** 在这个包含 12 个表的图表中，您可以为一个表腾出空间，同时让它的关联线保持清晰可见。"
     },
     "rev:drawdb:story:arrange.b[1].t[0]": {
       "h": "d8da2c17da77",
@@ -309,8 +329,8 @@
       "t": "drawDB 能连接到我的数据库吗？"
     },
     "rev:drawdb:qa[2][1]": {
-      "h": "fc45865df41a",
-      "t": "**查询需要由您自己运行。**根据 drawDB 的版本说明，您需要将查询结果粘贴到编辑器中。支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite 和 Oracle。"
+      "h": "3957f23ec6a6",
+      "t": "**自行运行查询，然后将结果粘贴到 drawDB。** 此方法适用于 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite 和 Oracle。"
     },
     "rev:drawdb:qa[2][2]": {
       "h": "fe9289cf9000",
@@ -400,25 +420,33 @@
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
     },
+    "rev:drawdb:rep:fb[1].q[1].text": {
+      "h": "38903a779181",
+      "t": "图表中的表数量较多时，左侧栏的表列表会变得杂乱，难以查找。"
+    },
+    "rev:drawdb:rep:fb[1].q[1].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub，2025"
+    },
     "orig:dbdiagram-io:plans": {
-      "h": "47bae4b76e62",
-      "t": "dbdiagram.io **免费支持十张图表**，包含一位编辑、私密图表和不限数量的查看者。按年付费时，Personal Pro 每月 $8。它增加了不限数量的图表、版本历史记录、受密码保护的链接，以及与少数其他人共同编辑的功能。Team 按年付费每月 $75，支持三位编辑。学生、教师和研究人员可免费使用一年的 Personal Pro。价格核实于 2026 年 12 月。"
+      "h": "e5d79c6c2bfc",
+      "t": "dbdiagram.io **免费支持十个图表**，包含一位编辑、私有图表和不限数量的查看者。\n\n按年付费时，Personal Pro 每月 $8。它提供不限数量的图表、版本历史记录、受密码保护的链接，以及与少数其他用户共同编辑的功能。\n\nTeam 按年付费时，每月 $75，包含三个编辑席位。学生、教师和研究人员可以免费使用一年的 Personal Pro。\n\n价格核实于 2026 年 12 月。"
     },
     "orig:dbdiagram-io:guideLink": {
       "h": "dc93e4743069",
       "t": "比较 dbdiagram.io 的替代方案"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "9241e80ca86e",
-      "t": "对于包含 2,000 张表的数据库，重新打开图表后，drawDB 让我们更快恢复操作（26 秒，ChartDB 为 34 秒）；排列表格也更快（7 秒，ChartDB 为 30 秒）。导入 SQL 文件后，ChartDB 更快，约需 10 秒，而 drawDB 需 32 秒。在 drawDB 中，图表每次都在两秒内显示，但随后页面会有一段时间无响应。我们的计时包含了这段等待时间。小型图表的体验可能大不相同。本次测试未包含 dbdiagram.io。"
+      "h": "00eb61796ce8",
+      "t": "对于经常重新查看的大型图表，**drawDB 在重新打开图表或调整表格位置后，能让我们更快继续工作。**导入 SQL 文件后，ChartDB 更快，耗时约 10 秒，而 drawDB 需要 32 秒。\n\n在 drawDB 中，图表每次都能在两秒内显示，但随后页面会有一段时间停止响应。我们的计时包含了这段等待。\n\n较小的图表可能表现不同。我们没有为 dbdiagram.io 计时。"
     },
     "orig:dbdiagram-io:perf.scope": {
       "h": "aecd04a902a6",
       "t": "页面恢复可用前的中位时间，每项任务各运行三轮 · 2026 年 12 月 26 日"
     },
     "orig:dbdiagram-io:perf.method": {
-      "h": "64b79b1f6cd2",
-      "t": "我们从源代码在本地运行了 drawDB 1.9.0 和 ChartDB 1.21.0 的公开版本。通过 Get 安装的 drawDB 版本略有不同。长时间使用时，ChartDB 网站会要求登录。我们断开 Mac 的网络连接，并给两个应用相同的虚构数据库，其中包含 2,000 张表、7,999 列和 1,999 条连接。2026 年 12 月 26 日，我们在一台租用的 Mac mini（M4、10 核、16 GB 内存、macOS 27.0.1）上使用 Chrome 159 的隐藏窗口进行测试。每项任务取三次计时的中间值，并按每项任务 0.1 秒扣分。"
+      "h": "36c907022e8d",
+      "t": "我们在本地从源代码运行了公开版 drawDB 1.9.0 和 ChartDB 1.21.0。Get 安装的是略有不同的 drawDB 版本。ChartDB 网站在较长的使用过程中会要求您登录。我们断开 Mac 的网络连接，并为两个应用提供了相同的虚构数据库，其中包含 2,000 张表、7,999 列和 1,999 个链接。我们于 2026 年 12 月 26 日，在一台 Mac mini（M4，10 核，16 GB 内存，macOS 27.0.1）上使用 Chrome 159（未显示窗口）进行测试。每项任务取三次计时的中间值，并按每项任务 0.1 秒扣分。"
     },
     "orig:dbdiagram-io:perf.limits": {
       "h": "92c46bd0106d",
@@ -471,6 +499,110 @@
     "gr:reviews/drawdb:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "评价数量太少"
+    },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io 提供了 DBML 表定义的编写说明。在 drawDB 中，输入相同的文本时，图表会随之更新。"
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "两者都可以关联两列，并显示表之间的关系，例如一个客户对应多笔订单。"
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "在两个编辑器中，你都可以用鼠标绘制关联线。要添加表格，可以在 drawDB 中点击，或在 dbdiagram.io 中输入表定义。"
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "两个编辑器都能将创建表格的 SQL 语句转换为图表。"
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io 通过 VS Code 扩展连接。drawDB 会提供一条需要您自行运行的查询语句，然后将结果粘贴回来。"
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "dbdiagram.io 和 drawDB 的免费套餐都支持导出 SQL。drawDB 的 PostgreSQL 导出代码会为表之间的关联写入外键。"
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "dbdiagram.io 和 drawDB 的免费套餐都支持导出 PNG、SVG 和 PDF。"
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB 可以将关联的表分层排列。在 dbdiagram.io 中，无需登录就能用 Left-right 布局重新排列一个包含四张表的图表。我们没有测试更大的图表。"
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io 需要 Personal Pro 才能使用分组功能。drawDB 免费提供此功能，称为主题区域。"
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io 需要 Personal Pro 才能使用便利贴。drawDB 免费提供此功能。"
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io 需要 Personal Pro 才能为表格设置颜色。drawDB 免费提供此功能。"
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "这是直接保存在数据库中的视图。dbdiagram.io 有一个尚未完成的文本格式功能请求。drawDB 可以根据联接和列生成视图。"
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io 可以显示示例行并将其转换为 SQL。drawDB 只能设计表格。"
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB 可以编写 SQL，将数据库从一个已保存版本更新到下一个版本。Solo Pro 付费套餐会列出已保存的版本。dbdiagram.io 的文本格式不包含迁移 SQL。"
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "在 drawDB 中，版本历史需要 Solo Pro；在 dbdiagram.io 中，需要 Personal Pro。"
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "在 drawDB 中，每位编辑者都需要一个 Team Pro 席位。在 dbdiagram.io 中，一位 Personal Pro 订阅者最多可邀请四位访客编辑者共同编辑一个图表。"
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "drawDB 的导出代码支持 Mermaid。dbdiagram.io 列出的格式有 SQL、PDF、PNG 和 SVG。"
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io 需要 Personal Pro。drawDB 的 Team Pro 可以设置谁能打开每个图表，但其套餐没有列出密码保护功能。"
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "您可以在 drawDB 的 Share 窗口中设置此功能，该窗口会将图表副本放到网上。其定价页面将分享功能列在 Solo Pro 套餐下，不过免费版编辑器也能使用。"
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "dbdiagram.io 的合作网站 dbdocs 可以根据相同文本发布页面。drawDB 可导出 Markdown 文件，供您自行托管。"
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "dbdiagram.io 的扩展会在文件旁边显示实时图表。drawDB 没有 VS Code 扩展。"
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "dbdiagram.io 的工具可以让图表与项目中的文件保持同步。drawDB 有一个尚未完成的功能请求。"
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "在 drawDB 中，通过聊天设计数据库需要 Solo Pro；在 dbdiagram.io 中，需要 Personal Pro。"
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "您可以免费让代理编辑 dbdiagram.io 文件并更新图表。drawDB 的付费连接允许代理读取图表，但不能修改。"
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "您可以通过 Docker 在自己的服务器上运行 drawDB，无需使用其付费功能。我们无法从 dbdiagram.io 的文档中确认它是否支持自托管。"
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "一位 dbdiagram.io 用户反馈，导出时需要登录。drawDB 无需账号即可保存 PNG。"
     }
   }
 }

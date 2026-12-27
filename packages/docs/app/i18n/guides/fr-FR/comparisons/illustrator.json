@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "9c16acdf6bcb",
-      "t": "Un logo peut sembler parfait sur un site web, même si son lettrage a été converti en tracés. C’est important lorsqu’un client demande **une dernière modification dans Illustrator**."
+      "h": "30ae968c7eb5",
+      "t": "Si vous passez à une application de dessin gratuite, **un client peut-il encore modifier le lettrage** en ouvrant votre logo dans Illustrator ?"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -297,20 +297,20 @@
       "t": "Inkscape est une application de dessin gratuite qui **enregistre directement les fichiers SVG**. Utilisez-la pour les logos, les diagrammes ou un ensemble d’illustrations assorties."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "t": "**Choisissez Inkscape pour les logos, les schémas et les dessins multipages.** Il fonctionne aussi sur Mac et Windows, que nous n’avons pas testés."
+      "h": "2ef5bcdf7b8e",
+      "t": "**Gardez plusieurs variantes de logo dans un même fichier** pendant que vous affinez les formes et les couleurs. Nous avons utilisé Inkscape sur Linux et ne l’avons pas essayé sur Mac ni Windows."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "t": "**Les formes peuvent être combinées et coupées.** Dans notre test, l'union et la différence donnaient chacune un chemin modifiable, et le fait de faire glisser un point de courbe remodelait les deux côtés de la courbe."
+      "h": "4b9d1b189b52",
+      "t": "**Fusionnez des formes ou découpez-en une dans une autre.** Dans les deux cas, nous avons obtenu un seul tracé modifiable, et le déplacement d’un point a remodelé la courbe des deux côtés."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "t": "**Plusieurs pages vivent dans un seul fichier.** Inkscape les appelle pages, et les deux pages de test ont survécu à l'enregistrement et à la réouverture, avec une page exportée seule."
+      "h": "1313a5ea8077",
+      "t": "**Exportez une seule page.** Les deux pages sont restées dans le fichier enregistré quand nous l’avons rouvert, et nous avons pu exporter la deuxième séparément."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "t": "**Une image peut être tracée en formes.** Dans notre test, tracer une image plate a donné des formes distinctes qui pouvaient être recolorées une par une."
+      "h": "b3f7aefc7154",
+      "t": "**Changez la couleur d’une partie d’une image.** Le vectoriel d’une image aux couleurs unies nous a donné des formes distinctes que nous avons pu recolorer une par une."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -417,12 +417,12 @@
       "t": "Pas de .ai dans la liste Enregistrer sous"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "t": "SVG rouvert édité ; Retour Illustrator non testé"
+      "h": "f66658304347",
+      "t": "Le SVG a conservé notre modification dans Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "t": "Inkscape a ouvert les 11 fichiers contenant une copie PDF, mais a refusé un ancien fichier PostScript. Nous n’avons pas refait ce test avec la version plus récente."
+      "h": "acbefca184ec",
+      "t": "Inkscape a ouvert les 11 fichiers contenant une copie PDF, mais a refusé un ancien fichier PostScript. Nous n’avons pas refait l’essai avec la version plus récente ni vérifié le SVG modifié dans Illustrator."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

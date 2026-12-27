@@ -57,8 +57,8 @@
       "t": "OpenCode では、ターミナルやデスクトップアプリでローカルモデルとホスト型 AI モデルを切り替えられます。Claude Code から乗り換える前に、プロジェクトの指示ファイルがどのように読み込まれるか確認しましょう。"
     },
     "rev:opencode:v.intro": {
-      "h": "35e814571c86",
-      "t": "**OpenCode に切り替える一番の理由は、モデルを選べることです。** ジョブを任せる前に、プロジェクトの指示を確認してください。フォルダに CLAUDE.md と AGENTS.md の両方がある場合、Claude Code は CLAUDE.md を優先します。\n\nOpenCode は AGENTS.md を優先します。"
+      "h": "0f18fa721b4f",
+      "t": "**OpenCodeはClaude Codeのプロジェクトを指示ごと引き継げるでしょうか？** 作業を任せる前に、プロジェクトの指示ファイルを確認してください。同じフォルダにCLAUDE.mdとAGENTS.mdの両方がある場合、Claude CodeはCLAUDE.mdを優先します。\n\nOpenCodeはAGENTS.mdを優先します。"
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -161,8 +161,8 @@
       "t": "引き継がれるもの"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "同じフォルダに AGENTS.md がない場合、OpenCode は通常 CLAUDE.md を読み込みます。Claude Agent モードでサインインすると、CLAUDE.md は読み込まれません。"
+      "h": "ae5795b1409d",
+      "t": "**OpenCodeによると、同じフォルダにAGENTS.mdがない場合、通常はCLAUDE.mdを読み込みます**。Claude Agentモードでサインインすると、CLAUDE.mdはまったく読み込まれません。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "ドキュメントに記載あり、未検証"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "OpenCode のガイドによると、CLAUDE.md を読み込みます（同じフォルダに AGENTS.md がある場合を除く）。また、.claude フォルダ内のスキルを見つけられます。"
+      "h": "62c8889c6c84",
+      "t": "**OpenCodeによると、同じフォルダにAGENTS.mdがない限りCLAUDE.mdを読み込み**、.claudeフォルダ内のスキルも見つけられます。"
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "Claude Code の設定は引き継がれない"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "OpenCode のガイドによると、Claude Agent はサインイン後に Claude Code を実行しますが、Claude Code の設定、CLAUDE.md、フック、スキル、メモリー、MCP サーバーは読み込みません。"
+      "h": "0cffe0fb7b8a",
+      "t": "**OpenCodeによると、Claude Agentはサインイン後にClaude Codeを実行します**が、設定、CLAUDE.md、フック、スキル、メモリ、MCPサーバーは読み込みません。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "コンピューターを起動したままにする必要がある"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "OpenCode のガイドには、起動したままにするコンピューターでサーバーを動かす方法が説明されています。Claude Code のクラウドジョブは Anthropic が実行します。"
+      "h": "0d82f8a41c5a",
+      "t": "**OpenCodeでは、夜間のジョブを実行するため、電源を入れたままにできるコンピューターでサーバーを実行するよう案内しています**。Anthropicでは、Claude Codeのクラウドジョブを代わりに実行します。"
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,8 +341,8 @@
       "t": "変更内容を確認してから反映できますか？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "873a628b153c",
-      "t": "はい。この点では、2つのデスクトップアプリはよく似ています。どちらの開発元も、変更したファイルをチャットの横に表示できること、行にコメントしてエージェントに修正を依頼できること、ブラウザーが含まれていることを説明しています。"
+      "h": "f97fa2e6d93a",
+      "t": "**はい。この点では2つのデスクトップアプリはよく似ています。**どちらの開発元も、アプリではチャットの横に変更されたファイルが表示され、行にコメントしてエージェントに修正を依頼でき、ブラウザーも使えると説明しています。"
     },
     "rev:opencode:story:review.b[1].t[0]": {
       "h": "29c7e58ef013",
@@ -457,8 +457,8 @@
       "t": "OpenCodeはVS Code内で使えますか？"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "OpenCodeの拡張機能の説明によると、VS Code用のチャットパネルを利用できます。ベータ版のため、乗り換える前に自分の作業方法に対応しているか確認してください。"
+      "h": "650e702f234d",
+      "t": "**OpenCodeではVS Code用のチャットパネルを案内しており、現在ベータ版です**。乗り換える前に、自分の作業方法に対応しているか確認しましょう。"
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",
@@ -599,6 +599,50 @@
     "gr:reviews/opencode:OpenCode:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "rev:opencode:note:project-instructions": {
+      "h": "8c425f26d863",
+      "t": "Claude Code は CLAUDE.md を読みます。プロジェクトに CLAUDE.md がない場合は AGENTS.md を読みます。OpenCode はどちらも読み、同じフォルダに両方ある場合は AGENTS.md を使います。"
+    },
+    "rev:opencode:note:permissions": {
+      "h": "2f7da3397026",
+      "t": "ルールの適用方法は異なります。OpenCode では、最後に一致したルールが適用されます。"
+    },
+    "rev:opencode:note:undo": {
+      "h": "5f8aea7b6fce",
+      "t": "Claude Code では、シェルコマンドだけで変更されたファイルや、ヘルパーエージェントによるほとんどの編集を元に戻せません。OpenCode では Git プロジェクトが必要で、無視対象のファイルと2 MBを超える新規ファイルは対象外です。"
+    },
+    "rev:opencode:note:model-choice": {
+      "h": "7746b746b247",
+      "t": "Claude Code はゲートウェイ経由でほかのモデルを利用できますが、Anthropic はサポートしていません。OpenCode は200を超えるプロバイダーと、自分のコンピューター上のモデルに対応しています。"
+    },
+    "rev:opencode:note:skills": {
+      "h": "e637acdc4dac",
+      "t": "OpenCode は .claude フォルダ内のスキルも見つけます。"
+    },
+    "rev:opencode:note:helper-agents": {
+      "h": "85051ed77b21",
+      "t": "OpenCode では、ヘルパーごとに異なるモデルを指定できます。"
+    },
+    "rev:opencode:note:scripts-plugins": {
+      "h": "10a313d5b5af",
+      "t": "Claude Code はフックを使ってスクリプトを実行します。OpenCode はプラグインを使います。"
+    },
+    "rev:opencode:note:scheduled-cloud": {
+      "h": "20dfbd405c75",
+      "t": "クラウドのスケジュールタスクは、パソコンの電源が切れていても Anthropic のインフラ上で実行されます。Desktop のスケジュールと /loop の実行には、自分のマシンが必要です。Anthropic はクラウドタスクを研究プレビューと呼んでいます。OpenCode では、常時稼働する OpenCode サーバーを別途設定して管理すれば、パソコンの電源が切れていてもスケジュールジョブを実行できます。"
+    },
+    "rev:opencode:note:phone": {
+      "h": "9a00f7dbbb26",
+      "t": "Claude Code は Claude のスマートフォンアプリから使えます。OpenCode には iPhone と Android 用の専用アプリがあります。"
+    },
+    "rev:opencode:note:mcp": {
+      "h": "df041dece89a",
+      "t": "どちらも MCP サーバーに接続できます。MCP サーバーは、エージェントが呼び出せる追加ツールです。"
+    },
+    "rev:opencode:note:desktop-app": {
+      "h": "f75e4c2bf7f0",
+      "t": "どちらにもデスクトップアプリがあり、ターミナル以外でも作業できます。"
     }
   }
 }

@@ -9,12 +9,12 @@
       "t": "Super Productivity ajoute un minuteur et un planning pour chaque journée, et conserve vos tâches sur vos propres appareils. Vikunja permet de partager des projets avec d’autres personnes.\n\nLes deux proposent un outil d’importation depuis Todoist, même si nous n’avons pas transféré de compte réel. Vérifiez les dates, les répétitions et les étiquettes après l’importation."
     },
     "alt:todoist:orig.intro": {
-      "h": "64ea71131212",
-      "t": "Todoist est une liste de tâches qui transforme une phrase saisie en une tâche avec une date."
+      "h": "4f0866e2d21c",
+      "t": "Todoist transforme une simple phrase saisie en **tâche récurrente dont la date est déjà définie**."
     },
     "alt:todoist:orig.rev.intro": {
-      "h": "104fa3facfb1",
-      "t": "Todoist est une simple liste dans laquelle vous saisissez des phrases. Écrivez « arroser les plantes tous les vendredis » et une tâche récurrente apparaît avec la date déjà définie.\n\nLa vue Aujourd’hui rassemble ensuite les tâches à faire de tous vos projets. Vous pouvez ainsi laisser le reste de côté jusqu’à demain."
+      "h": "a1c9946f5cbf",
+      "t": "Todoist est une simple liste où vous saisissez des phrases. Écrivez « arroser les plantes tous les vendredis » et vous obtenez **une tâche récurrente dont la date est déjà définie**.\n\nLa vue Today regroupe ensuite les tâches à faire dans tous vos projets, pour que vous puissiez ignorer le reste jusqu’à demain."
     },
     "alt:todoist:orig.rev.good[0]": {
       "h": "4cfd12212ec5",
@@ -97,8 +97,8 @@
       "t": "Page d'aide de Todoist"
     },
     "alt:todoist:app:super-productivity.intro": {
-      "h": "03d430a22aa9",
-      "t": "Super Productivity est une liste de tâches gratuite avec une minuterie pour chaque tâche et un plan pour chaque journée."
+      "h": "0a5794efbc1f",
+      "t": "Super Productivity est une liste de tâches gratuite avec **un minuteur pour chaque tâche et un planning pour chaque journée**."
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
       "h": "2e33db863653",
@@ -129,16 +129,16 @@
       "t": "Super Productivity est une liste de tâches avec un chronomètre intégré. Vous estimez le temps nécessaire pour chaque tâche, puis lancez le minuteur quand vous commencez. Il compte le temps pendant que vous travaillez.\n\nÀ la fin de la journée, vous avez **un relevé de la façon dont vous avez passé vos heures**, ainsi qu’une liste de ce qui est terminé."
     },
     "alt:todoist:app:super-productivity.rev.good[0]": {
-      "h": "cecb5f8d49d8",
-      "t": "**Vous pouvez voir si le travail de la journée conviendra.** Le guide de Super Productivity indique que le planificateur additionne vos estimations pour chaque jour."
+      "h": "c14c27033d24",
+      "t": "**Vous pouvez voir si le travail prévu tient dans la journée.** Selon Super Productivity, le planificateur additionne les estimations pour chaque jour."
     },
     "alt:todoist:app:super-productivity.rev.good[1]": {
       "h": "f21dd871653a",
       "t": "**Vous obtenez tout cela gratuitement, sans compte.** Les tâches répétitives, les rappels, le minuteur et les sessions de concentration ne sont pas retenus pour un forfait payant. Il n’y en a pas."
     },
     "alt:todoist:app:super-productivity.rev.good[2]": {
-      "h": "c950e49d1d7c",
-      "t": "**Vos projets Todoist peuvent vous accompagner.** Son guide indique que l’importateur récupère les tâches en cours, les sous-tâches, les étiquettes et les dates d’échéance. Vous choisissez les projets à importer, il ne modifie jamais ce qui existe déjà et nécessite une clé des paramètres Todoist. Il ne peut pas lire les fichiers CSV."
+      "h": "9c971819333d",
+      "t": "**Vous pouvez importer vos projets Todoist.** Selon Super Productivity, son outil d’import récupère les tâches ouvertes, les sous-tâches, les libellés et les dates d’échéance sans modifier votre liste. Il faut une clé des paramètres Todoist, et l’application ne peut pas lire les fichiers CSV."
     },
     "alt:todoist:app:super-productivity.rev.bad[0]": {
       "h": "e96bd9d19344",
@@ -209,8 +209,8 @@
       "t": "Guide de Super Productivity"
     },
     "alt:todoist:app:vikunja.intro": {
-      "h": "3f2589de2e1b",
-      "t": "Vikunja est une application de tâches gratuite pour une personne ou une équipe entière, que vous pouvez exécuter sur votre propre serveur."
+      "h": "b309e8485760",
+      "t": "Vikunja est une application de tâches gratuite pour **des projets partagés que vous pouvez héberger sur votre propre serveur**."
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
       "h": "588e66a7e159",
@@ -277,8 +277,8 @@
       "t": "Vikunja peut-il importer mon compte Todoist ?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "c737310d9153",
-      "t": "Oui, mais sur votre propre serveur, l’option Todoist est désactivée par défaut. La personne qui gère le serveur doit l’activer avec une clé obtenue sur le site des développeurs de Todoist. Le guide de Vikunja mentionne aussi l’importation de fichiers CSV. Définissez d’abord les colonnes du titre et de la date d’échéance, sinon les tâches seront importées sans titre ni date."
+      "h": "88e93c2b241a",
+      "t": "Oui, mais sur votre propre serveur, l’option Todoist est désactivée par défaut. La personne qui gère le serveur doit l’activer à l’aide d’une clé obtenue sur le site développeur de Todoist. Vikunja importe aussi les fichiers CSV ; définissez d’abord les colonnes du titre et de la date d’échéance, sinon les tâches seront importées sans titre ni date."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -321,8 +321,8 @@
       "t": "Puis-je apporter mes projets et tâches Todoist ?"
     },
     "alt:todoist:compat.body": {
-      "h": "7f7b7b9732ee",
-      "t": "**Commencez par transférer un projet et comparez-le à l’original.** Aucune des deux applications n’a été testée avec un compte Todoist réel.\n\nLors de notre essai, l’importation CSV de Vikunja, avec un fichier de deux lignes créé au format Todoist, a supprimé la date et la répétition d’une tâche prévue « tous les vendredis », sans avertissement."
+      "h": "13b492114729",
+      "t": "**Commencez par déplacer un projet et comparez-le à l’original.** Aucune des deux applications n’a été testée avec un vrai compte Todoist.\n\nLors de notre petit test CSV, Vikunja a supprimé la date et la récurrence d’une tâche prévue « tous les vendredis », sans avertissement."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -353,8 +353,8 @@
       "t": "Impossible de lire les fichiers CSV"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "1af57c583b50",
-      "t": "Son guide indique que les tâches ouvertes, les étiquettes et les dates d’échéance sont transférées. **Les sections, les rappels et les fichiers joints ne sont pas transférés**."
+      "h": "e4ddd9e548e1",
+      "t": "Selon Super Productivity, les tâches ouvertes, les libellés et les dates d’échéance sont importés. **Les sections, les rappels et les fichiers joints ne sont pas transférés**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -525,8 +525,8 @@
       "t": "Todoist est-il gratuit ?"
     },
     "cmp:todoist:qa[0][1]": {
-      "h": "9c8276b0583d",
-      "t": "Oui, avec des limites. L’offre gratuite comprend cinq projets personnels et cinq projets d’équipe. Chacun peut contenir 300 tâches ouvertes, comme dans toutes les offres Todoist. Pro coûte $5 par mois avec un paiement annuel."
+      "h": "17fc304af23e",
+      "t": "**Oui, avec des limites.** L’offre gratuite comprend cinq projets personnels et cinq projets d’équipe, chacun limité à 300 tâches ouvertes dans toutes les offres. Pro coûte $5 par mois avec un paiement annuel."
     },
     "cmp:todoist:qa[0][2]": {
       "h": "b768f0d84f7c",
@@ -537,8 +537,8 @@
       "t": "Quelle est la meilleure alternative gratuite à Todoist ?"
     },
     "cmp:todoist:qa[1][1]": {
-      "h": "ba8e42445ff0",
-      "t": "Super Productivity pour votre usage personnel. Vikunja si vous partagez des projets et pouvez gérer un serveur."
+      "h": "27d13945ecee",
+      "t": "**Super Productivity pour organiser votre travail en solo, ou Vikunja pour les projets partagés** si vous pouvez héberger un serveur."
     },
     "cmp:todoist:qa[1][2]": {
       "h": "5fc713926fcf",
@@ -549,8 +549,8 @@
       "t": "Puis-je transférer mes tâches depuis Todoist ?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "91983f260b9f",
-      "t": "Oui. Super Productivity et Vikunja permettent toutes les deux de les importer directement. Super Productivity nécessite une clé que vous trouverez dans les paramètres de Todoist. Son outil d’importation ne peut pas lire les fichiers CSV, mais vous pouvez enregistrer chaque projet au format CSV pour vos archives."
+      "h": "584ea12d486b",
+      "t": "**Oui, les deux applications proposent un outil d’import Todoist.** Super Productivity nécessite une clé issue des paramètres Todoist et ne peut pas lire les fichiers CSV, mais vous pouvez toujours enregistrer chaque projet au format CSV pour le conserver."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -561,8 +561,8 @@
       "t": "Super Productivity fonctionne-t-il sur iPhone ?"
     },
     "cmp:todoist:qa[3][1]": {
-      "h": "54f67d3ba97c",
-      "t": "Oui, et aussi sur Android. Pour retrouver les mêmes tâches partout, configurez la synchronisation sur chaque appareil. La version Agent-Native conserve les tâches sur l’ordinateur où vous l’installez et ne les synchronise pas."
+      "h": "313325ce6530",
+      "t": "**Oui, et sur Android**, une fois la synchronisation configurée sur chaque appareil. La version Agent-Native conserve les tâches sur un seul ordinateur et ne les synchronise pas."
     },
     "cmp:todoist:qa[3][2]": {
       "h": "2e500c4d8cdf",
@@ -573,16 +573,16 @@
       "t": "Todoist est-il open source ?"
     },
     "cmp:todoist:qa[4][1]": {
-      "h": "3df826f30aaa",
-      "t": "Non. Super Productivity et Vikunja le sont."
+      "h": "c8afef89b0dc",
+      "t": "**Non.** Super Productivity et Vikunja le sont."
     },
     "cmp:todoist:qa[4][2]": {
       "h": "94fe81705a67",
       "t": "Comparaison entre Vikunja et Todoist"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "e4929c87f898",
-      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
+      "h": "1c18172652ba",
+      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos tâches en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable, donc aucune note de vitesse n’est attribuée."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
       "h": "f83d298e6751",
@@ -597,8 +597,8 @@
       "t": "Non testé"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "e4929c87f898",
-      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
+      "h": "1c18172652ba",
+      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos tâches en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable, donc aucune note de vitesse n’est attribuée."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
       "h": "f83d298e6751",
@@ -613,12 +613,40 @@
       "t": "Non testé"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "e4929c87f898",
-      "t": "Nous n’avons pas terminé de chronométrer ces applications. Nous exécutons les mêmes tâches dans les trois avec une liste de 300 tâches, et devons encore vérifier les résultats."
+      "h": "1c18172652ba",
+      "t": "Avec 300 tâches dans la liste, les trois applications ont généralement terminé chacune de nos tâches en moins d’une seconde. C’est trop rapide pour que notre test permette une comparaison équitable, donc aucune note de vitesse n’est attribuée."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
       "h": "f83d298e6751",
       "t": "Non évalué"
+    },
+    "cmp:todoist:gridIntro": {
+      "h": "abbb697e5b60",
+      "t": "Les trois applications organisent les tâches en projets, sous-tâches et tableaux. Todoist se démarque pour **les dates récurrentes en langage naturel et les applications mobiles**, tandis que Super Productivity ajoute le suivi du temps intégré et un planificateur quotidien.\n\nVikunja prend en charge les projets partagés et l’hébergement sur son propre serveur, mais n’a ni calendrier intégré ni application pour iPhone."
+    },
+    "cmp:todoist:fb[2].love": {
+      "h": "5014a4a6a90d",
+      "t": "**L’hébergement chez soi pour les listes partagées.** Une personne explique que le passage à Vikunja auto-hébergé ne lui a pas donné envie de revenir en arrière."
+    },
+    "cmp:todoist:fb[2].miss": {
+      "h": "e35f9666b721",
+      "t": "**Les commandes au clavier.** Une personne qui utilise Vikunja en local aurait aimé que l’interface soit davantage pilotable au clavier."
+    },
+    "cmp:todoist:fb[2].q[0].text": {
+      "h": "c358c90413c3",
+      "t": "Il y a quelques années, je suis passé à Vikunja « auto-hébergé » et je n’ai pas vraiment regardé en arrière depuis."
+    },
+    "cmp:todoist:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:todoist:fb[2].q[1].text": {
+      "h": "6ee2a50ca77c",
+      "t": "J’utilise aussi Vikunja en local pour moi, mais l’expérience utilisateur n’est vraiment pas idéale et l’application ne se pilote pas au clavier, ce qui est un peu dommage."
+    },
+    "cmp:todoist:fb[2].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
     }
   }
 }

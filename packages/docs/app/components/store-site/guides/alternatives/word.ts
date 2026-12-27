@@ -42,9 +42,9 @@ export const wordAlternatives: AlternativesGuide = {
       intro:
         "Word puts styles, page layout and review tools on separate tabs. If you know where to look, you can go from outlining a report to reviewing the final copy in the same window.",
       good: [
-        "**You can combine separate drafts.** Microsoft’s instructions show how to bring one reviewer’s edits into a new document, then repeat with the next copy.",
-        "**A whole team can mark up one draft.** Microsoft says you can see each other’s edits as you type in a document shared through OneDrive or SharePoint. Turn on Track Changes to see who changed a price.",
-        "**Long reports get a table of contents.** Microsoft lists tools for heading styles, footnotes and a table of contents in Word. Use them to help readers find a chapter.",
+        "**You can combine separate drafts.** Microsoft says you can merge one reviewer’s edits into a new document, then repeat with the next copy.",
+        "**A whole team can mark up one draft.** Microsoft says you can see each other’s edits as you type in a document shared through OneDrive or SharePoint, with Track Changes showing who changed what.",
+        "**Long reports get a table of contents.** Microsoft lists heading styles, footnotes and a table of contents to help readers navigate long chapters.",
       ],
       bad: [
         "**You may be paying for more than you need.** Microsoft 365 Personal costs $9.99 a month or $99.99 a year in the US. If you only write the occasional letter, try Word for the web first.",
@@ -132,8 +132,8 @@ export const wordAlternatives: AlternativesGuide = {
           "WordCraft feels familiar for revising a draft, from margin comments to the References tab. If you need PDF export, the desktop app worked for us and the version Get installs didn’t.",
         good: [
           "**The layout often stays close.** Of the four editors, WordCraft most often kept words near their original positions in exported PDFs.",
-          "**Each reviewer’s changes have their own color.** Comments sit beside the text. Files saved with WordCraft’s command-line tool still contained the tracked changes, though we didn’t open those copies in Word.",
-          "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library.",
+          "**Each reviewer’s changes have their own color.** Comments sit beside the text, and saved files kept existing tracked changes (though we didn’t open those copies in Word).",
+          "**You can build a bibliography.** WordCraft lists citation styles including APA and MLA, plus Zotero library support.",
         ],
         bad: [
           "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
@@ -419,12 +419,12 @@ export const wordAlternatives: AlternativesGuide = {
           "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or close the panel and type as you would in Word.",
         good: [
           "**You can review an AI rewrite before accepting it.** GenOffice says that with Track Changes on, the assistant marks its edits so you can accept or reject each one.",
-          "**You pick whose AI it is.** Its makers say you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a model running on your own computer.",
-          "**You can work offline.** GenOffice’s makers say you can close the assistant and edit files on your computer without an account. An online assistant needs access to the text it works on.",
+          "**You pick whose AI it is.** GenOffice says you can sign in with Genspark, add your own API key for OpenAI, Claude or Gemini, or use a local model.",
+          "**You can work offline.** GenOffice says you can close the assistant and edit files on your computer without an account; only an online assistant sends text out.",
         ],
         bad: [
           "**Check the first page.** Several United Nations documents lost their letterhead or special first page in GenOffice’s PDFs.",
-          "**Check new edits before you share.** In a document with tracking on, a new edit was saved as ordinary text in the file we checked. A reviewer could miss it.",
+          "**Check scripted edits before you share.** When a script made the edit, GenOffice Docs saved it as ordinary text even with tracking on. We haven’t checked typing in the window.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -465,7 +465,7 @@ export const wordAlternatives: AlternativesGuide = {
     heading: "Can I bring my Word documents?",
     table: {
       takeaway:
-        "Open one edited copy in Word and check breaks, footnotes and first pages before you rely on it.",
+        "**Open one edited copy in Word** and check breaks, footnotes and first pages before you rely on it.",
       columns: [
         "Came back right in Word",
         "Kept the page count in a PDF",
@@ -501,12 +501,12 @@ export const wordAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "11 of 12" },
             { status: "partial", text: "18 of 21" },
-            "In a separate document with tracking on, **a new edit was saved as ordinary text**. Several United Nations PDFs lost their letterhead.",
+            "When a script edited a document with tracking on, **it was saved as ordinary text** (we haven’t checked typing in the window). Several United Nations PDFs lost their letterhead.",
           ],
         },
       ],
       caption:
-        "To edit the 12 GOV.UK documents, we used WordCraft’s web edition, LibreOffice Writer without opening its window, ONLYOFFICE’s desktop window and GenOffice’s command-line tool. Of the three that came back right from Writer, two also looked right when we opened the originals in its Mac window. The separate PDF comparison used Mac command-line tools. GenOffice finished 21 of 22 files.",
+        "12 GOV.UK documents edited and reopened in Word, plus a separate 22-file PDF check (GenOffice finished 21). See How we grade for the edition or tool used per app.",
     },
     body: "**Keep a copy of your documents on your computer before you cancel Microsoft 365.** Word for the web is free with an account, and all four editors here can open Word files.",
     evidence: {

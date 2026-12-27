@@ -16,7 +16,7 @@ export const tinypngTrial: Trial = {
     Squoosh:
       "The PNG job decides this grade. Without it, Squoosh would get a C. We timed squoosh.app, not the slightly changed copy that Get installs.",
     MAZANOKE:
-      "The PNG job decides this grade. Without it, MAZANOKE would get an A, and its Overall would be a C instead of a D.",
+      "The PNG job decides this grade. Without it, MAZANOKE would get an A.",
   },
   translatedNotes: ["speed.imageShrinkersTimed"],
   summary,

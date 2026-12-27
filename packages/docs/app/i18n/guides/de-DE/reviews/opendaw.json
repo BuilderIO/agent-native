@@ -25,12 +25,12 @@
       "t": "**Wenn Sie Clips in Ableton Live starten, wird Ihnen openDAW vertraut vorkommen.** Wie in der Session-Ansicht starten Sie mehrere Clip-Gruppen gleichzeitig. So können Sie zwei Basslinien mit denselben Drums ausprobieren, bevor Sie sich für eine davon im Refrain entscheiden."
     },
     "rev:opendaw:result": {
-      "h": "282eb977c6bb",
-      "t": "Wenn der Song fertig ist, können Sie den Mix als Audiodatei exportieren. Bewahren Sie auch das openDAW-Projekt auf, denn dort können Sie Noten und Tempo weiterhin ändern."
+      "h": "953cadb54097",
+      "t": "**Wenn der Song fertig ist, können Sie den Mix als Audiodatei exportieren.** Behalten Sie auch das openDAW-Projekt, denn dort können Sie die Noten und das Tempo weiterhin ändern."
     },
     "rev:opendaw:snag": {
-      "h": "632fcca34fc9",
-      "t": "Ihre VST-Instrumente werden in openDAW nicht angezeigt. Es verwendet WebCLAP-Plug-ins, eine neuere Art von Plug-ins für Browser."
+      "h": "b412c6a6fe60",
+      "t": "**Ihre VST-Instrumente werden in openDAW nicht angezeigt.** Es verwendet WebCLAP-Plug-ins, eine neuere Art von Plug-ins, die für Browser entwickelt wurde."
     },
     "rev:opendaw:comparison": {
       "h": "5697d03daef4",
@@ -41,16 +41,16 @@
       "t": "**Beim Vocal-Comping gibt es eine klare Lücke.** In Ableton Live können Sie aus den besten Teilen mehrerer Takes eine Gesangsspur zusammenstellen. openDAW legt jeden Take auf eine eigene Spur und überlässt Ihnen das Zusammensetzen."
     },
     "rev:opendaw:takeaway": {
-      "h": "1012f8745089",
-      "t": "**Wählen Sie openDAW für Beats und Arrangements mit den eigenen Instrumenten**, besonders wenn Sie gerade erst anfangen und keine Plug-ins besitzen.\n\nDie meisten sollten die openDAW-Website nutzen. Für die Installation der Edition Get benötigen Sie Entwicklertools. Außerdem können Sie damit kein Mikrofon und kein MIDI-Keyboard aufnehmen.\n\n**Bleiben Sie bei Ableton Live, wenn Sie auf VST-Plug-ins angewiesen sind oder einen Gesang aus mehreren Takes zusammensetzen.**"
+      "h": "8d6f05e22794",
+      "t": "**Wählen Sie openDAW für Beats und Arrangements mit den integrierten Instrumenten**, besonders wenn Sie gerade erst anfangen und keine Plug-ins besitzen.\n\nDie meisten sollten die openDAW-Website nutzen. Für die Edition, die Sie mit Get installieren, benötigen Sie Entwicklerwerkzeuge. Außerdem kann sie weder ein Mikrofon noch ein MIDI-Keyboard aufnehmen.\n\n**Bleiben Sie bei Ableton Live, wenn Sie auf VST-Plug-ins angewiesen sind oder einen Gesang aus mehreren Takes zusammensetzen.**"
     },
     "rev:opendaw:desc": {
       "h": "6dbc07571d1e",
       "t": "openDAW ist ein kostenloses Musikstudio im Browser mit integrierten Instrumenten und Clip-Start. VST-Plug-ins und Vocal-Comping mit mehreren Takes werden nicht unterstützt."
     },
     "rev:opendaw:v.intro": {
-      "h": "87898bd26e45",
-      "t": "openDAW ist ein kostenloses Musikstudio mit eigenen Drums, Synthesizern und Effekten. Sie können einen Beat erstellen, ohne einen einzigen Sound zu kaufen. **Der Praxistest kommt, wenn Sie Gesang aufnehmen oder einen Synthesizer verwenden möchten, den Sie bereits besitzen.**"
+      "h": "ee3717f2f642",
+      "t": "Öffnen Sie openDAW im Browser, können Sie Schlagzeug, Bass und Tasten spielen lassen, ohne auch nur einen Sound zu kaufen. Die größere Herausforderung kommt, **wenn Sie eine Sängerin oder einen Sänger aufnehmen oder einen Synthesizer verwenden möchten, den Sie bereits besitzen**."
     },
     "rev:opendaw:v.good[0]": {
       "h": "93386c804ca7",
@@ -69,8 +69,8 @@
       "t": "**Ihre VST-Plug-ins lassen sich nicht laden.** openDAW verwendet stattdessen WebCLAP-Plug-ins im Browser. Exportieren Sie diese Spuren aus Live als Audiodateien oder wählen Sie neue Sounds."
     },
     "rev:opendaw:v.bad[1]": {
-      "h": "61ba7c16bb3c",
-      "t": "**Aufnahmen sind nur auf der Website möglich.** Die Edition Get kann weder ein Mikrofon noch ein MIDI-Keyboard aufnehmen."
+      "h": "5ef4c7270874",
+      "t": "**Aufnahmen sind nur auf der Website möglich.** Die Edition, die Sie mit Get installieren, kann weder ein Mikrofon noch ein MIDI-Keyboard aufnehmen."
     },
     "rev:opendaw:v.bad[2]": {
       "h": "339d83bae346",
@@ -121,44 +121,40 @@
       "t": "Nicht unterstützt"
     },
     "rev:opendaw:compat.table.row[0].c[1]": {
-      "h": "68143847b83e",
-      "t": "openDAW kann keine Live-Sets öffnen. Die Originalgeräte und das Szenenraster bleiben in Live."
+      "h": "c93d5b5fccee",
+      "t": "openDAW kann keine Live Sets öffnen. **Die Originalgeräte und das Szenenraster bleiben in Live**."
     },
     "rev:opendaw:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
       "t": "Nicht unterstützt"
     },
     "rev:opendaw:compat.table.row[1].c[1]": {
-      "h": "5bd095587b86",
-      "t": "Das openDAW-Handbuch beschreibt stattdessen WebCLAP-Plug-ins, die für Browser entwickelt wurden."
+      "h": "86616b94c410",
+      "t": "openDAW verwendet stattdessen WebCLAP-Plug-ins, die für Browser entwickelt wurden."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
       "h": "1816cb463e84",
       "t": "Kann gespeichert werden"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "60da9e823a55",
-      "t": "Sie können ein Projekt auf der Website oder in der Edition Get speichern. Wir haben nicht geprüft, ob es sich auf einem anderen Mac mit seinen Sounds öffnen lässt."
+      "h": "73dac3cb6a66",
+      "t": "Sie können ein Projekt auf der Website oder in der Edition speichern, die Sie mit Get installieren. Wir haben nicht geprüft, ob es sich auf einem anderen Mac mit seinen Sounds öffnen lässt."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
       "t": "Kann ich einen Beat erstellen, ohne Sounds zu kaufen?"
     },
     "rev:opendaw:story:beats.b[0].t[0]": {
-      "h": "da99a5eedf4d",
-      "t": "**Ja. Drums, Synthesizer und Effekte sind in openDAW enthalten.**"
+      "h": "47702a097ad9",
+      "t": "**Ja. Schlagzeug, Synthesizer und Effekte sind in openDAW enthalten.** Hier liegen Schlagzeug, Subbass und Tasteninstrumente auf der Zeitleiste. Darunter sind die Schlagzeugnoten im Editor geöffnet."
     },
     "rev:opendaw:story:beats.b[1].t[0]": {
-      "h": "1d3cb307b83f",
-      "t": "Hier liegen Drums, Subbass und Tasteninstrumente auf der Timeline. Darunter sind die Drum-Noten im Editor geöffnet."
-    },
-    "rev:opendaw:story:beats.b[2].t[0]": {
       "h": "fd532d5fff3f",
-      "t": "**Bleiben Sie bei Ableton Live, wenn Ihre Beats auf einem VST-Synthesizer beruhen, den Sie bereits besitzen.** openDAW kann ihn nicht laden."
+      "t": "**Bleiben Sie bei Ableton Live, wenn Ihre Beats auf einem VST-Synthesizer basieren, den Sie bereits besitzen.** openDAW kann ihn nicht laden."
     },
-    "rev:opendaw:story:beats.b[3].img[0].alt": {
+    "rev:opendaw:story:beats.b[2].img[0].alt": {
       "h": "789322f20411",
-      "t": "Ein Beat in openDAW mit Drums, Subbass und Tasteninstrumenten auf der Timeline. Darunter sind die Drum-Noten geöffnet und jede zweite Hi-Hat ist ausgewählt."
+      "t": "Ein Beat in openDAW mit Schlagzeug, Subbass und Tasteninstrumenten auf der Zeitleiste. Darunter sind die Schlagzeugnoten geöffnet, wobei jede zweite Hi-Hat ausgewählt ist"
     },
     "rev:opendaw:story:beats.credit[0]": {
       "h": "4ada623e3d76",
@@ -193,8 +189,8 @@
       "t": "Wie übertrage ich einen Song auf einen anderen Computer?"
     },
     "rev:opendaw:story:saving.b[0].t[0]": {
-      "h": "c79740548a09",
-      "t": "**Speichern Sie das Projekt als Projektpaket (.odb).** Die Noten bleiben bearbeitbar. Das geht auf der Website oder in der Edition Get."
+      "h": "89ffd94040e3",
+      "t": "**Speichern Sie es als Projektpaket (.odb).** Die Noten bleiben bearbeitbar. Das geht auf der Website oder in der Edition, die Sie mit Get installieren."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
       "h": "46ae218c07f8",
@@ -233,8 +229,8 @@
       "t": "Ist openDAW wirklich kostenlos?"
     },
     "rev:opendaw:qa[0][1]": {
-      "h": "ad07ac23de56",
-      "t": "Ja. openDAW ist kostenlos und Open Source. Ableton Live Intro kostet regulär $99 und erlaubt bis zu 16 Spuren."
+      "h": "61fdd0c310ad",
+      "t": "**Ja.** openDAW ist kostenlos und quelloffen. Ableton Live Intro kostet normalerweise $99 und erlaubt bis zu 16 Spuren."
     },
     "rev:opendaw:qa[0][2]": {
       "h": "616de3ffaca3",
@@ -245,8 +241,8 @@
       "t": "Kann openDAW mein MIDI-Keyboard oder Mikrofon nutzen?"
     },
     "rev:opendaw:qa[1][1]": {
-      "h": "3c0c22b0607d",
-      "t": "**Nur auf der openDAW-Website**, die beides verwenden kann. Die Edition Get blockiert sie."
+      "h": "5962635970e4",
+      "t": "**Nur auf der openDAW-Website**, die beides nutzen kann. In der Edition, die Sie mit Get installieren, ist beides gesperrt."
     },
     "rev:opendaw:qa[1][2]": {
       "h": "e6e02cb6eae6",
@@ -257,8 +253,8 @@
       "t": "Funktioniert openDAW ohne Internet?"
     },
     "rev:opendaw:qa[2][1]": {
-      "h": "165f86462152",
-      "t": "Die Edition Get läuft auf Ihrem Computer und enthält die Instrumente von openDAW sowie Ihre eigenen Audiodateien. Online-Samples und Cloud-Dienste sind nicht enthalten.\n\nEine Person, die die Website ohne Internetverbindung ausprobierte, sah nur eine leere Seite."
+      "h": "be772256ef87",
+      "t": "**Ja, in der Edition, die Sie mit Get installieren.** Sie läuft auf Ihrem Computer mit den Instrumenten von openDAW und Ihren eigenen Audiodateien, bietet aber keine Online-Samples und Cloud-Dienste.\n\nEine Person, die die Website ohne Internetverbindung ausprobiert hat, bekam eine leere Seite."
     },
     "rev:opendaw:qa[2][2]": {
       "h": "8c1086039d84",
@@ -269,8 +265,8 @@
       "t": "Können zwei Personen gemeinsam an einem Song in openDAW arbeiten?"
     },
     "rev:opendaw:qa[3][1]": {
-      "h": "7a64122ad4c5",
-      "t": "Ja, auf der openDAW-Website in einem sogenannten Live-Raum. In der Edition Get gibt es diese Funktion nicht."
+      "h": "c9465026f838",
+      "t": "**Ja, auf der openDAW-Website**, in einem sogenannten Live-Raum. In der Edition, die Sie mit Get installieren, gibt es diese Funktion nicht."
     },
     "rev:opendaw:qa[3][2]": {
       "h": "79197496a540",
@@ -289,8 +285,8 @@
       "t": "Anleitungen von openDAW"
     },
     "rev:opendaw:rep:fb[0].love": {
-      "h": "49bca77b56cc",
-      "t": "**Eine Gruppe hat dadurch ihre Art, Songs zu schreiben, verändert.** Sie probieren Ideen in der Session-Ansicht aus und legen die Songreihenfolge erst beim Mixdown fest."
+      "h": "0323b3d9b751",
+      "t": "**Eine Gruppe hat ihre Art, Songs zu schreiben, geändert.** Sie probieren Ideen in der Session-Ansicht aus und legen die Reihenfolge des Songs erst beim Mixdown fest. Ein anderer Musiker schätzt die Einfachheit."
     },
     "rev:opendaw:rep:fb[0].miss": {
       "h": "98e3f98ff03b",
@@ -311,6 +307,14 @@
     "rev:opendaw:rep:fb[0].q[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:rep:fb[0].q[2].text": {
+      "h": "45ab05e0eb0a",
+      "t": "Ich habe mir vor Kurzem ein Akai MPK Mini IV gekauft und bin dadurch zu Ableton gekommen. Die Einfachheit gefällt mir sehr."
+    },
+    "rev:opendaw:rep:fb[0].q[2].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording, 2026"
     },
     "rev:opendaw:rep:fb[1].love": {
       "h": "112a6807a4cf",
@@ -377,8 +381,8 @@
       "t": "openDAW läuft dort in einem Browser."
     },
     "rev:opendaw:note:phone": {
-      "h": "1ff08e141499",
-      "t": "Laut den Entwicklern von openDAW braucht die App einen Computerbildschirm und läuft nicht auf einem Smartphone."
+      "h": "1c27ae278536",
+      "t": "openDAW benötigt einen Computerbildschirm und läuft nicht auf einem Smartphone."
     },
     "rev:opendaw:note:arpeggios": {
       "h": "412321a6a9cd",
@@ -447,6 +451,10 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "t": "Keine öffentlichen Nachweise"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "Mit beiden können Sie Audio in der Zeitleiste teilen, kürzen und verschieben."
     }
   }
 }

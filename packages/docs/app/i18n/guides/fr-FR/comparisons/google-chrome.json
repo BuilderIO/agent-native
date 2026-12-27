@@ -5,12 +5,12 @@
       "t": "Chrome est familier et lié à votre compte Google. **Brave ou Zen peuvent-ils remplacer votre navigateur habituel sans vous faire perdre ce qui compte ?**"
     },
     "alt:google-chrome:overview": {
-      "h": "cd0984bc7464",
-      "t": "Brave utilise le même magasin d’extensions que Chrome et bloque les publicités tierces dès le départ. **Zen offre un espace dédié à chaque projet, mais nécessite des extensions Firefox**."
+      "h": "4840743324a1",
+      "t": "Brave indique utiliser le même magasin d’extensions que Chrome et bloquer les publicités tierces dès le départ. **Zen offre un espace distinct à chaque projet, mais nécessite des modules complémentaires Firefox.**"
     },
     "alt:google-chrome:orig.intro": {
-      "h": "2f297fc3b779",
-      "t": "Le navigateur de Google conserve vos favoris et vos mots de passe à portée de main sur tous les appareils lorsque vous vous connectez."
+      "h": "95a404547daa",
+      "t": "**Le navigateur de Google garde vos favoris et vos mots de passe à portée de main sur tous vos appareils lorsque vous vous connectez.**"
     },
     "alt:google-chrome:orig.good": {
       "h": "76fe72907feb",
@@ -25,8 +25,8 @@
       "t": "Google Chrome avec cinq onglets en haut, trois d'entre eux dans un groupe d'onglets bleu Voyage d'hiver, montrant un article inventé du Larkhollow Journal avec une photo d'un phare côtier"
     },
     "alt:google-chrome:orig.rev.intro": {
-      "h": "736ec854e8dd",
-      "t": "Connectez-vous sur un nouvel ordinateur et vous pourrez récupérer les favoris et les mots de passe que vous avez enregistrés avec Google. Si vous utilisez Chrome depuis des années, quitter l’application concerne moins le navigateur que tout ce dont il se souvient pour vous."
+      "h": "8faca5ee22f0",
+      "t": "Connectez-vous sur un nouvel ordinateur pour retrouver les favoris et mots de passe enregistrés avec Google. Si vous utilisez Chrome depuis des années, **quitter Chrome, c’est surtout renoncer à tout ce qu’il mémorise pour vous**."
     },
     "alt:google-chrome:orig.rev.good[0]": {
       "h": "99f2bb2120f5",
@@ -93,8 +93,8 @@
       "t": "uBlock Origin Lite est-il aussi bon que l'original ?"
     },
     "alt:google-chrome:orig.rev.qa[0].a": {
-      "h": "12c40170988b",
-      "t": "Lite bloque toujours les publicités. La comparaison de Brave souligne que Chrome limite le nombre de règles de blocage qu'une extension comme Lite peut utiliser. Si les publicités parviennent toujours avec Lite, essayez un navigateur qui exécute l'original."
+      "h": "27b184bac739",
+      "t": "**Lite bloque toujours les publicités, mais Chrome limite le nombre de règles de blocage utilisables.** Si des publicités passent encore, essayez un navigateur qui utilise la version d’origine."
     },
     "alt:google-chrome:orig.rev.qa[0].sources[0]": {
       "h": "84c2c546dfb6",
@@ -109,8 +109,8 @@
       "t": "Pouvez-vous utiliser Chrome sans compte Google ?"
     },
     "alt:google-chrome:orig.rev.qa[1].a": {
-      "h": "f8d5af44817f",
-      "t": "Oui. Vos favoris et mots de passe restent ensuite sur cet ordinateur, ils n’apparaîtront donc pas sur votre téléphone ou votre prochain ordinateur portable."
+      "h": "57b34f91a09e",
+      "t": "**Oui, mais vos favoris et mots de passe resteront alors sur cet ordinateur.** Ils n’apparaîtront ni sur votre téléphone ni sur votre prochain ordinateur portable."
     },
     "alt:google-chrome:orig.rev.qa[1].sources[0]": {
       "h": "b9bdeebef2fb",
@@ -121,16 +121,16 @@
       "t": "Pouvez-vous empêcher Google de lire ce que Chrome synchronise ?"
     },
     "alt:google-chrome:orig.rev.qa[2].a": {
-      "h": "6ebe5897fcdd",
-      "t": "Oui, pour la plupart. Ajoutez une phrase secrète dans les paramètres de synchronisation de Chrome et Google stocke les données sans pouvoir les lire. Les méthodes de paiement et les adresses de Google Wallet ne sont pas couvertes. Vous aurez besoin de la phrase secrète sur chaque appareil et vous ne pourrez plus rechercher vos mots de passe sur le site Web de Google."
+      "h": "e9c5d3d53a44",
+      "t": "**Oui, pour la plupart de vos données.** Ajoutez une phrase secrète dans les paramètres de synchronisation de Chrome : Google stockera alors les données sans pouvoir les lire. Les moyens de paiement et adresses de Google Wallet ne sont pas concernés. Vous devrez saisir la phrase secrète sur chaque appareil et vous ne pourrez plus consulter vos mots de passe sur le site de Google."
     },
     "alt:google-chrome:orig.rev.qa[2].sources[0]": {
       "h": "c16a62a15a1a",
       "t": "Google sur les phrases secrètes de synchronisation"
     },
     "alt:google-chrome:app:brave.intro": {
-      "h": "4f3008f7a11a",
-      "t": "Brave bloque par défaut les publicités tierces et vous permet d'installer des extensions à partir du Chrome Web Store, selon ses guides."
+      "h": "d1e5ef2d2bad",
+      "t": "Brave indique que Shields bloque les publicités tierces par défaut et permet d’installer des extensions depuis le Chrome Web Store."
     },
     "alt:google-chrome:app:brave.good": {
       "h": "3640c60a4ecd",
@@ -161,8 +161,8 @@
       "t": "Les options avancées de Brave, avec Shields s'ouvrent sur la page locale du Larkhollow Journal, affichant les contrôles pour les trackers et les publicités, les mises à niveau HTTPS, les scripts, les empreintes digitales et les cookies tiers."
     },
     "alt:google-chrome:app:brave.rev.intro": {
-      "h": "2101f5da11cc",
-      "t": "Si vous avez construit votre journée de travail autour des extensions Chrome, Brave vous permet de continuer à utiliser le même magasin. Le plus grand changement survient lorsque vous prenez votre téléphone. Votre compte Google ne récupérera pas les onglets que vous avez ouverts dans Brave."
+      "h": "8cfad36d2982",
+      "t": "**Si vous avez organisé vos journées autour des extensions Chrome, Brave vous permet de continuer à utiliser le même magasin.** Le changement se fait surtout sentir quand vous prenez votre téléphone. Votre compte Google ne récupérera pas les onglets ouverts dans Brave."
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
       "h": "b9dd59ad6b1a",
@@ -225,8 +225,8 @@
       "t": "Brave bloque-t-il les publicités YouTube ?"
     },
     "alt:google-chrome:app:brave.rev.qa[0].a": {
-      "h": "fcd018b887a2",
-      "t": "Les gens rapportent des résultats mitigés. Une personne est restée des années sans publicité sur YouTube. Un autre a vu des publicités diffuser pendant un jour ou deux, et un troisième a dû attendre plusieurs secondes pour que les vidéos démarrent."
+      "h": "404454b41965",
+      "t": "**Les avis sont partagés.** Une personne dit ne pas avoir vu de publicité sur YouTube pendant des années. Une autre a vu des publicités passer pendant un ou deux jours, et une troisième a dû attendre plusieurs secondes avant le lancement des vidéos."
     },
     "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
       "h": "d03373aeabcc",
@@ -249,8 +249,8 @@
       "t": "Pouvez-vous utiliser Brave et ignorer la crypto ?"
     },
     "alt:google-chrome:app:brave.rev.qa[1].a": {
-      "h": "f4dbd756d14b",
-      "t": "Oui. Le portefeuille et le programme de récompenses ne font rien tant que vous ne les activez pas. Une personne qui utilise Brave depuis des années affirme n’avoir jamais effectué de transaction cryptographique et les fonctionnalités ne gênent pas."
+      "h": "399c248e6a0e",
+      "t": "**Oui. Le portefeuille et le programme de récompenses restent inactifs tant que vous ne les activez pas.** Une personne qui utilise Brave depuis des années dit n’avoir jamais effectué de transaction en crypto et que ces fonctionnalités ne la gênent pas."
     },
     "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
       "h": "199eda0d8bcc",
@@ -265,16 +265,16 @@
       "t": "Un utilisateur de longue date"
     },
     "alt:google-chrome:app:zen.intro": {
-      "h": "128625f8df2f",
-      "t": "Zen organise les onglets par projet dans une barre latérale, mais vous aurez besoin des versions Firefox de vos extensions Chrome."
+      "h": "602aa5e9df87",
+      "t": "**Zen organise les onglets par projet dans une barre latérale**, mais vous aurez besoin des versions Firefox de vos extensions Chrome."
     },
     "alt:google-chrome:app:zen.good": {
       "h": "757960e1b2a1",
       "t": "**Chaque projet possède son propre ensemble d'onglets.** Vous pouvez afficher jusqu'à quatre pages dans une seule fenêtre ou consulter un lien sans perdre votre place."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "28e498a0c887",
-      "t": "**Vérifiez d'abord vos extensions et vos sites de streaming.** Zen a besoin des modules complémentaires de Firefox et n'a pas d'application téléphonique. Les sites de streaming ont rencontré des problèmes avec la version 1.27.1b, que nous avons examinée. Zen dit que 1.28b résout ce problème."
+      "h": "098ab001d359",
+      "t": "**Vérifiez d’abord vos extensions et vos sites de streaming.** Zen nécessite des modules complémentaires Firefox et n’a pas d’application mobile. Le streaming posait problème dans la version que nous avons examinée. Zen indique que la version 1.28b corrige la lecture des vidéos protégées."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -297,8 +297,8 @@
       "t": "Une page d'accueil Harbor créée dans Zen, avec les onglets dans une barre latérale à gauche. La page défile à travers les notes numérotées, fait une pause, puis revient en haut."
     },
     "alt:google-chrome:app:zen.rev.intro": {
-      "h": "8975e4f1aa53",
-      "t": "Zen place vos onglets dans une barre latérale et donne à chaque projet son propre espace de travail. Vous pouvez passer du travail à la maison sans parcourir une ligne de petits onglets, mais vous aurez besoin des versions Firefox des extensions sur lesquelles vous comptez."
+      "h": "6180040cb71b",
+      "t": "**Zen place vos onglets dans une barre latérale et donne à chaque projet son propre espace de travail.** Vous pouvez passer du travail à la maison sans chercher parmi une rangée de petits onglets, mais vous aurez besoin des versions Firefox des extensions que vous utilisez."
     },
     "alt:google-chrome:app:zen.rev.good[0]": {
       "h": "5ea761eeff76",
@@ -345,8 +345,8 @@
       "t": "Pouvez-vous rester connecté à deux comptes Google dans Zen ?"
     },
     "alt:google-chrome:app:zen.rev.qa[0].a": {
-      "h": "e6c07ba1dbac",
-      "t": "Oui. Le guide de Zen dit de placer chaque compte dans son propre conteneur, puis d'attribuer un conteneur à chaque espace de travail. Les espaces partagent toujours votre historique et vos extensions."
+      "h": "85ff4d62ffb9",
+      "t": "**Oui.** Zen indique que vous pouvez placer chaque compte dans son propre conteneur, puis attribuer un conteneur à chaque espace de travail. Les espaces partagent toujours votre historique et vos extensions."
     },
     "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
       "h": "e3894d4d4404",
@@ -357,8 +357,8 @@
       "t": "Zen peut-il partager des favoris et des mots de passe avec votre téléphone ?"
     },
     "alt:google-chrome:app:zen.rev.qa[1].a": {
-      "h": "b638835f6bd0",
-      "t": "Oui, via Firefox. Connectez-vous au même compte Mozilla dans Zen et Firefox sur votre téléphone pour partager des favoris, des mots de passe et un historique."
+      "h": "76b92be3d53d",
+      "t": "**Oui, avec Firefox.** Connectez-vous au même compte Mozilla dans Zen et Firefox sur votre téléphone pour synchroniser vos favoris, mots de passe et historique."
     },
     "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
       "h": "ae0810ba8b9b",
@@ -369,8 +369,8 @@
       "t": "D’où viennent les mises à jour de sécurité de Zen ?"
     },
     "alt:google-chrome:app:zen.rev.qa[2].a": {
-      "h": "c9b01d65ffc7",
-      "t": "Les notes de version de Zen répertorient les correctifs de sécurité apportés par Firefox. Gardez Zen à jour pour obtenir ces correctifs."
+      "h": "83e3fdf74b22",
+      "t": "**Zen reçoit les correctifs de sécurité de Firefox.** Gardez Zen à jour pour en bénéficier."
     },
     "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
       "h": "57fe51d8efe8",
@@ -381,12 +381,12 @@
       "t": "Notes de version de Zen"
     },
     "alt:google-chrome:app:firefox.intro": {
-      "h": "ce7aec175141",
-      "t": "Firefox est un navigateur gratuit et open source qui n’utilise pas le moteur de Chrome. Il a ses propres extensions, pas celles du Chrome Web Store."
+      "h": "caaedaa06592",
+      "t": "**Firefox est un navigateur gratuit et open source qui n’utilise pas le moteur de Chrome.** Il utilise ses propres modules complémentaires, et non le Chrome Web Store."
     },
     "alt:google-chrome:app:firefox.rev.intro": {
-      "h": "0ab55c331ac0",
-      "t": "Firefox est la principale alternative qui ne partage pas le moteur de Chrome. Ses extensions proviennent des propres collections de modules complémentaires de Mozilla, il s'agit donc de trouver une version Firefox de ce que vous utilisez."
+      "h": "a5ff5e24741f",
+      "t": "**Firefox est la principale alternative qui n’utilise pas le moteur de Chrome.** Ses extensions viennent des propres collections de modules complémentaires de Mozilla. Le changement consiste donc à trouver une version Firefox de ce que vous utilisez."
     },
     "alt:google-chrome:app:firefox.rev.good[0]": {
       "h": "4aa1a7b218d4",
@@ -449,12 +449,12 @@
       "t": "Les étapes de Google pour exporter les mots de passe"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b23301611823",
-      "t": "Brave, Zen et Firefox importent les favoris Chrome, alors vérifiez d'abord vos extensions et vos mots de passe."
+      "h": "b0e74f03dda3",
+      "t": "**Brave, Zen et Firefox importent les favoris de Chrome.** Vérifiez donc d’abord vos extensions et vos mots de passe."
     },
     "alt:google-chrome:compat.table.caption": {
-      "h": "4e09510c0641",
-      "t": "Ces réponses proviennent des sites Web et des notes de version des créateurs."
+      "h": "08c088797943",
+      "t": "Nous n’avons pas confirmé la prise en charge des onglets ouverts dans Zen."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",

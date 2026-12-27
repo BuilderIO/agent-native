@@ -230,14 +230,14 @@ export const lucidchart: GuideData = {
       {
         id: "sql",
         name: "Write the SQL for a database",
-        values: ["partial", "missing", "missing", "verified", "unknown"],
-        note: "Lucidchart’s SQL leaves out the links between tables. drawDB’s PostgreSQL export code writes foreign keys for links between tables. draw.io can turn SQL into a diagram, but we couldn’t verify that it can do the reverse.",
+        values: ["partial", "missing", "missing", "verified", "missing"],
+        note: "Lucidchart’s SQL leaves out the links between tables. drawDB’s PostgreSQL export code writes foreign keys for links between tables. The standard draw.io web editor imports SQL but has no option to export a diagram as SQL.",
         sources: [
           "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
           "https://plus.excalidraw.com/pricing",
           "https://github.com/mermaid-js/mermaid-live-editor",
           "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportSQL/postgres.js#L103-L139",
-          "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/Menus.js#L6156-L6158",
+          "https://github.com/jgraph/drawio/blob/v33.0.9/src/main/webapp/js/diagramly/Menus.js#L4437-L4506",
         ],
       },
       {

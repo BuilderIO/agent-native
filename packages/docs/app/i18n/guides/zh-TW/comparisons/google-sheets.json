@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft 和 LibreOffice Calc 適合用來處理儲存在自己電腦上的試算表。**如果您需要共用預算表、即時更新其他檔案的資料，或讓團隊復原變更，請繼續使用 Google Sheets。"
+      "h": "bf543fae3f5d",
+      "t": "團隊共用一份預算表，價格會從另一份試算表匯入。如果改用 Google 試算表以外的工具，**每個人看到的數字還會持續更新嗎**？"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -145,24 +145,24 @@
       "t": "GridCraft 網頁版中的樞紐分析表，顯示四個地區的虛構銷售資料。將 Month 從 Rows 移到 Columns，長清單就會變成每個月份各佔一欄的小表格，接著再把 Month 移回原處。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "銷售清單或預算表可以做成獨立檔案。使用前，請檢查依賴 Google 公式計算的總數是否正確。"
+      "h": "24baa51ef261",
+      "t": "**請檢查依賴 Google 公式的計算結果。** 以下公式測試結果適用於 GridCraft 命令列工具，以及以 Google Sheets 下載檔建立的活頁簿。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**檔案由您自行保管。**它們是存在自己電腦上的一般 Excel 檔案，您可以複製、備份，或用 Excel 開啟，不必受帳戶限制。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**簡單公式可能仍能正常運作。**我們以 Google Sheets 下載的檔案為範本測試，GridCraft 的命令列工具能正確重新計算 SUM 和只有一個條件的 FILTER。"
+      "h": "252b7c8c8083",
+      "t": "**簡單的總和仍能正確更新。** SUM 和只有一個條件的 FILTER 都能正確重新計算。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**您可以依地區或月份彙整銷售額。**GridCraft 獨立版 Mac 應用程式的樞紐分析表總數與 Excel 相同。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**總數看起來正確，結果仍可能有誤。**GridCraft 的命令列工具沒有警告就沿用舊的 QUERY 結果，並且算錯了含兩個條件的 FILTER 總數。"
+      "h": "97d2c6da0916",
+      "t": "**總和看起來正確，結果仍可能有誤。** QUERY 沒有提示就保留了舊結果，而有兩個條件的 FILTER 算出了錯誤的總和。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -173,12 +173,12 @@
       "t": "**沒有版本記錄可以還原。**進行重大變更前，請先另存副本，方便需要時復原。"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "我用過 gridcraft，對我的需求來說真的非常好用。"
+      "h": "783e323325be",
+      "t": "應用程式速度很快，比 LibreOffice 好很多"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -193,8 +193,8 @@
       "t": "Google 公式還會更新嗎？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**需要持續更新的公式請改寫。**GridCraft 的命令列工具在數值變更後仍沿用舊的 QUERY 結果，而 GridCraft 表示 IMPORTRANGE 也會有相同情況。\n\n**FILTER 和 SORT 也請檢查。**使用兩個條件篩選時，總數算錯；由高到低排序時則出現錯誤。"
+      "h": "a112ae112214",
+      "t": "**需要即時更新的公式請改寫。** GridCraft 命令列工具在數值變更後仍保留 QUERY 的舊結果。GridCraft 提醒，IMPORTRANGE 也可能有相同問題。\n\n也請檢查 FILTER 和 SORT。使用兩個條件篩選時，總和有誤；由高到低排序則出現錯誤。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -225,8 +225,8 @@
       "t": "GridCraft 能執行我的 Google Sheets 巨集嗎？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "不能。Google Sheets 巨集使用 Apps Script 撰寫，並在 Google 伺服器上執行。根據 GridCraft 的文件，它可以錄製並重播自己的巨集，因此您需要重新錄製。"
+      "h": "342781ff02dd",
+      "t": "**您需要重新錄製巨集。**Google 試算表使用 Apps Script，並在 Google 的伺服器上執行。GridCraft 可以錄製並重播自己的巨集。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "沒有即時編輯"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "需要更新的公式請重新編寫。值變更後，QUERY、ARRAYFORMULA 和 SPLIT 都保留了舊結果。含兩個條件的 FILTER 沒有任何提示，卻算出錯誤的加總結果。以由高到低的順序排序時，SORT 會回傳錯誤。"
+      "h": "f6b2ad3fe9ac",
+      "t": "需要更新的公式得重新改寫。值變更後，QUERY、ARRAYFORMULA 和 SPLIT 仍顯示舊結果。FILTER 搭配兩個條件時，**算出的總額有誤，卻沒有任何提示**。由高到低排序時，SORT 會回傳錯誤。"
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "共用檔案，已儲存變更"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "在 Google Sheets 中將試算表下載為 Microsoft Excel 檔案，然後用 Calc 開啟 .xlsx 檔案。共用、版本記錄和 Apps Script 都會留在 Google 原始檔中，因此請檢查總計和已儲存的副本。"
+      "h": "843c443beda2",
+      "t": "在 Google 試算表中，將試算表下載為 Microsoft Excel 檔案，再用 Calc 開啟 .xlsx 檔案。**共用、版本記錄和 Apps Script 都會留在 Google 原始檔中**，因此請檢查總額，並確認副本已儲存。"
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Excel 範本：Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "您**在家使用 Google 試算表不必付費**。"
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "比較 Google 試算表的替代方案"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "價格查詢結果可靠嗎？"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**在一份小型清單中，GridCraft 和 Excel 使用 XLOOKUP 查到的價格相同。**我們比較的是 Mac 應用程式，拿來處理訂單前，請先用您下載的清單核對幾個價格。"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "GridCraft 中的 XLOOKUP 公式，從短清單中找出螢幕支架的價格"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "Microsoft Excel 中相同的 XLOOKUP 公式，結果也相同"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "來源："
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft 的函數清單"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "這四款都能處理公式、排序和篩選。如果你們一起工作，**Google Sheets 會在你輸入時顯示變更。**LibreOffice Calc 則會在你儲存共用檔案時合併編輯內容。"
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "如果由你獨自管理檔案，可以試試 GridCraft 或 Calc。**若需要共用連結、權限和版本記錄，請繼續使用 Sheets。**"
+      "h": "0d5c5f7fccd2",
+      "t": "如果試算表由您在自己的電腦上管理，可以試試 GridCraft 或 LibreOffice Calc。**如果需要共用連結、權限管理和版本記錄，請繼續使用 Google 試算表。**\n\n如果共用的預算表仰賴 IMPORTRANGE 從其他檔案更新價格或總額，請繼續放在 Google 試算表中。"
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**目前還不支援的 Excel 功能**，以及清單中找不到的字型。有人說大型檔案會延遲，或讓視窗卡住。有人因此遺失了工作內容。"
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "我用過 gridcraft，對我的需求來說效果非常好。"
+      "h": "783e323325be",
+      "t": "應用程式速度很快，比 LibreOffice 好很多"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

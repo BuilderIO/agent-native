@@ -39,6 +39,7 @@ export const figcraft: AppGuide = {
   choice: "A free, open-source alternative to Figma",
   reason:
     "FigCraft’s guides cover drawing a screen, linking it to the next one and handing measurements and code to a developer. You can design offline.",
+  hideOriginalGallery: true,
   slides: [
     clipSlide(figcraftCards),
     clipSlide(figcraftPrototype),
@@ -79,7 +80,7 @@ export const figcraft: AppGuide = {
       "FigCraft has measurements, notes and code, but not every Dev Mode tool. Figma’s full Dev Mode needs a Dev or Full seat.",
     ai: "Figma’s AI has a credit limit. Only FigCraft’s desktop app has the Agent tab for your own AI account, which we haven’t tried.",
     "own-ai":
-      "We couldn’t confirm whether Figma works with your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
+      "Figma lists AI models and credit limits, but the pages we checked don’t say whether you can connect your own AI account. Only FigCraft’s desktop app lets you connect your own, and we haven’t tried it.",
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. FigCraft keeps ordinary files on your computer.",
     "open-figma":
@@ -131,7 +132,8 @@ export const figcraft: AppGuide = {
   },
   takeaway:
     "**Switch to FigCraft if you design on your own and you’re starting something new.** A portfolio, a side project or an app idea is a great place to begin.\n\n**Stay with Figma if you rely on plugins**, your team shares a library, or a client expects a Figma file at the end.",
-  feedback: "One reviewer kept finding tools where Figma keeps them.",
+  feedback:
+    "One user said FigCraft had replaced Figma for most of their work after a couple of months.",
   method: [
     [
       "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -217,6 +219,18 @@ export const figcraft: AppGuide = {
         {
           text: [
             "**FigCraft can rearrange a grid as you resize the page.** With wrapping on, the first two trips move below the title as the layout goes from four columns to two.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Wide and narrow",
+              detail: "FigCraft",
+              src: "/store-preview/guides/figcraft/figcraft-cards-widths.webp",
+              alt: "The Weekends outside travel page in FigCraft shown side by side at a wide four-column width and a narrow two-column wrapped width",
+              width: 1922,
+              height: 756,
+            },
           ],
         },
         {

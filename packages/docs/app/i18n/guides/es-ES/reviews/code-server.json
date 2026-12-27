@@ -37,12 +37,12 @@
       "t": "Funciones: ¿puede VS Code (OSS) sustituir a VS Code?"
     },
     "rev:code-server:tradeoff": {
-      "h": "2e21fb1e0069",
-      "t": "**Empiece por las extensiones que usa a diario.** Si trabaja en un contenedor, tendrá que configurarlo usted mismo y ejecutar code-server dentro de él.\n\nOpen VSX no incluye la extensión Dev Containers de Microsoft. Si solo quiere editar desde un navegador de vez en cuando, Microsoft también ofrece una versión web. En Open VSX faltan algunas extensiones populares de Microsoft, como Pylance y Live Share, así que compruebe primero si están las que usa."
+      "h": "c7bf21169606",
+      "t": "**Empieza por las extensiones que usas a diario.** Si trabajas en un contenedor, tendrás que configurarlo tú y ejecutar code-server dentro de él.\n\nOpen VSX no incluía la extensión Dev Containers de Microsoft. Si solo quieres editar desde un navegador de vez en cuando, el editor web gratuito de Microsoft te sirve. A Open VSX le faltan algunas extensiones populares de Microsoft, como Pylance y Live Share, así que comprueba primero si están las tuyas."
     },
     "rev:code-server:takeaway": {
-      "h": "6637d5c39cb8",
-      "t": "**Prueba VS Code (OSS) si quieres personalizar el editor dentro de Agent-Native.** Comprueba primero si tus cinco extensiones más usadas están en Open VSX. **Quédate con VS Code si dependes de Pylance o de las herramientas de Microsoft para C# o C++.** Para usar un mismo proyecto desde un portátil y una tableta, puedes alojar code-server por tu cuenta."
+      "h": "58f7551f94c4",
+      "t": "**Prueba VS Code (OSS) si quieres personalizar el editor dentro de Agent-Native.** Comprueba primero en Open VSX tus cinco extensiones más usadas.\n\n**Quédate con VS Code si dependes de Pylance o de las herramientas de C# o C++ de Microsoft.** Para usar un mismo proyecto desde un portátil y una tableta, puedes alojar code-server por tu cuenta."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -53,12 +53,12 @@
       "t": "VS Code (OSS) abre tus proyectos existentes en Agent-Native, pero en su catálogo de extensiones faltan algunas de las herramientas más populares de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "f600cf9e2f69",
-      "t": "VS Code (OSS) es el editor de código abierto que hay detrás de VS Code, con el mismo editor, sus proyectos y sus repositorios de Git. **¿Se sentirá como en casa con sus extensiones y su configuración?**"
+      "h": "3480c402e61e",
+      "t": "**¿Se sentirán como en casa tus extensiones y tu configuración en VS Code (OSS)?**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "826225407806",
-      "t": "**Coder explica cómo copiar los ajustes y atajos de VS Code.** No hemos comprobado cuáles funcionan después del traslado."
+      "h": "3a845283157c",
+      "t": "**Coder dice que puedes copiar la configuración y los atajos de VS Code.** No hemos comprobado cuáles funcionan después del cambio."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -129,8 +129,8 @@
       "t": "Lo que puedes conservar"
     },
     "rev:code-server:compat.table.takeaway": {
-      "h": "1e496e70300c",
-      "t": "Tus archivos de proyecto funcionan tal cual, pero puede que falten algunas extensiones."
+      "h": "f90bca52599c",
+      "t": "**Los archivos de tu proyecto funcionan tal cual,** pero puede que falten algunas extensiones."
     },
     "rev:code-server:compat.table.caption": {
       "h": "97d6ebf2e1ad",
@@ -157,16 +157,16 @@
       "t": "Documentado, sin probar"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "bc1a2dec2710",
-      "t": "La guía de Coder explica cómo copiarlos desde VS Code; las pestañas del navegador alojadas por tu cuenta pueden interceptar algunos atajos."
+      "h": "97f79bbef548",
+      "t": "**Coder dice que puedes copiar la configuración y los atajos de VS Code.** Las pestañas del navegador cuando lo alojas por tu cuenta pueden interceptar algunos atajos."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
       "t": "36 de 50 incluidas"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "6bdb171cbc36",
-      "t": "Open VSX incluía 36 de las 50 extensiones de VS Code más instaladas que comprobamos, entre ellas GitLens, Prettier y ESLint. Faltaban Pylance, Live Share, Remote SSH, Dev Containers y las herramientas de Microsoft para C# y C++."
+      "h": "569826c28793",
+      "t": "Open VSX incluía 36 de las 50 extensiones de VS Code más instaladas que comprobamos (como GitLens, Prettier y ESLint). **Faltaban Pylance, Live Share, Remote SSH, Dev Containers y las herramientas de C#/C++ de Microsoft.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -189,8 +189,12 @@
       "t": "Que una extensión aparezca en el catálogo no garantiza que funcione en este editor, así que prueba primero las que usas a diario antes de cambiarte."
     },
     "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "923093b7b233",
-      "t": "Puede pasar el trabajo de un agente a otro desde el panel Agents y conectar servidores MCP para bases de datos y gestores de incidencias. VS Code (OSS) lee por sí mismo la configuración de los servidores MCP, y los agentes acceden a ellos mediante una extensión."
+      "h": "4a5b6060e845",
+      "t": "**Los agentes y los servidores MCP funcionan mediante extensiones.** Puedes pasar el trabajo de un agente a otro en el panel Agents y conectar servidores MCP para bases de datos y sistemas de seguimiento de tareas."
+    },
+    "rev:code-server:story:extensions.b[5].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS) lee directamente la configuración de los servidores MCP, y los agentes acceden a ellos mediante una extensión."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +229,8 @@
       "t": "¿Puedes conservar tus atajos de VS Code?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "d23dd762393b",
-      "t": "Coder explica cómo copiar tus atajos, pero no hemos comprobado cuáles funcionan. **Si alojas el editor por tu cuenta, el navegador intercepta algunos atajos**, como el que cierra una pestaña."
+      "h": "01b053bf834e",
+      "t": "**Coder dice que puedes copiar los atajos de VS Code, pero comprueba cuáles funcionan.** Si alojas el editor por tu cuenta, el navegador sigue usando algunos atajos, como el que cierra una pestaña."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -277,12 +281,12 @@
       "t": "**Es una buena opción si ya está acostumbrado a mantener un servidor.** El código y el terminal permanecen en ese ordenador, sea cual sea la pantalla que use. Sus creadores recomiendan acceder mediante SSH o a través de una dirección web cifrada si va a usar un iPad."
     },
     "rev:code-server:story:own-server.b[1].t[0]": {
-      "h": "37c22c55f198",
-      "t": "Para hacer una edición rápida, la versión web de VS Code de Microsoft le ahorra esa configuración. Para usar allí un terminal y un depurador, necesitará un túnel a un ordenador que ejecute VS Code."
+      "h": "7af59053f641",
+      "t": "Para una edición rápida, el editor web gratuito de Microsoft te ahorra esa configuración. Para usar un terminal y un depurador desde allí, necesitarás un túnel a un ordenador que ejecute VS Code."
     },
     "rev:code-server:story:own-server.b[2].t[0]": {
-      "h": "f84ef31837c3",
-      "t": "La configuración consiste en instalar code-server en un ordenador que tú gestionas y abrirlo en un navegador. Muchas personas lo mantienen en un servidor doméstico o alquilado, y algunas lo ejecutan en un contenedor."
+      "h": "3e19d79dfda9",
+      "t": "Para ejecutarlo por tu cuenta, instala code-server en un ordenador que administres y ábrelo en un navegador. Varias personas lo tienen en un servidor doméstico o alquilado, y algunas lo ejecutan en un contenedor."
     },
     "rev:code-server:story:own-server.b[3].t[0]": {
       "h": "1e40bb4c223d",
@@ -337,8 +341,8 @@
       "t": "¿Puedes programar en un iPad con VS Code (OSS)?"
     },
     "rev:code-server:story:tablet.b[0].t[0]": {
-      "h": "f546cb222b1e",
-      "t": "Sí, pero para sesiones largas es mejor tener un portátil. **Safari puede pausar el editor cuando cambias de aplicación**, y una persona acabó dejándolo tras varios meses."
+      "h": "aae89711af42",
+      "t": "**Puedes programar en un iPad, pero ten un portátil a mano para sesiones largas.** Safari puede pausar el editor cuando cambias de aplicación, y una persona acabó dejándolo después de meses."
     },
     "rev:code-server:story:tablet.b[1].t[0]": {
       "h": "0a288bf4a235",
@@ -485,8 +489,8 @@
       "t": "A la gente le gusta **programar desde una tableta o un navegador**, mientras el trabajo se ejecuta en otro ordenador. Varias personas lo alojan por su cuenta."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**Toda la colección de extensiones de VS Code.** Quienes usan un iPad también comentan que pierden los atajos de teclado o se desconectan al cambiar de pestaña."
+      "h": "830c6d87f0d1",
+      "t": "**Todo el catálogo de extensiones de VS Code.** Los usuarios de móviles y iPad también mencionan problemas con el teclado o desconexiones al cambiar de pestaña."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -543,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, abril de 2024"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS) se basa en el núcleo de código abierto de VS Code. La aplicación que descarga de Microsoft añade componentes propietarios a ese núcleo."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

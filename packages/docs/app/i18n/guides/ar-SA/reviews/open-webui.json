@@ -9,8 +9,8 @@
       "t": "مراجعة الوثائق في ديسمبر 2026"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "t": "Open WebUI تطبيق دردشة مجاني تشغّله بنفسك، للأشخاص الذين يريدون اختيار نموذجهم بدلًا من استخدام نموذج مزوّد واحد. شغّل نموذجًا على جهازك واحتفظ بالدردشات دون اتصال بالإنترنت، أو اتصل بنموذج مستضاف."
+      "h": "b54a477bcaf2",
+      "t": "عند الانتقال من الدردشة المستضافة لدى OpenAI، تصبح مسؤولًا عن **الكمبيوتر الذي يعمل عليه المساعد، والنموذج الذي تختاره، وأي تكلفة تترتب عليه**. ويعتمد البحث على الويب وإنشاء الصور والوصول عبر الهاتف أيضًا على طريقة إعدادك له."
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -57,8 +57,8 @@
       "t": "يتيح Open WebUI تشغيل نماذج ذكاء اصطناعي محلية أو مستضافة ضمن واجهة دردشة مجانية تتحكم بها، مقابل الاستغناء عن البحث المدمج وأدوات الصور والاستضافة في ChatGPT والاستفادة من اختيار النماذج والعمل دون اتصال بالإنترنت."
     },
     "rev:open-webui:v.intro": {
-      "h": "4eaa6123e8ff",
-      "t": "Open WebUI هو تطبيق دردشة مجاني تتيح لك فيه اختيار النموذج الذي يقدّم إجاباتك، بدلًا من الاعتماد على OpenAI لتشغيل كل شيء. وهذا يمنحك التحكم في **الجهاز الذي يعمل عليه، والنموذج الذي تختاره، وأي تكاليف مترتبة عليه**."
+      "h": "b54a477bcaf2",
+      "t": "عند الانتقال من الدردشة المستضافة لدى OpenAI، تصبح مسؤولًا عن **الكمبيوتر الذي يعمل عليه المساعد، والنموذج الذي تختاره، وأي تكلفة تترتب عليه**. ويعتمد البحث على الويب وإنشاء الصور والوصول عبر الهاتف أيضًا على طريقة إعدادك له."
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -97,8 +97,8 @@
       "t": "يطلب من أول شخص إنشاء حساب مسؤول. أنشأنا حسابًا على خادم Linux غير متصل بالإنترنت. أنشأنا 10 محادثات، في كل منها رسالتان، باستخدام بيانات وصفات من OpenAI Cookbook وحفظناها بتنسيق conversations.json الخاص بـ ChatGPT. استورد Open WebUI 0.14.3 المحادثات الـ10 كلها على Linux. تحققنا من العناوين المحفوظة، ومن الرسالتين في كل محادثة، وهوية المتحدث وترتيب الرسائل. لم نختبر الاستيراد المباشر من ZIP أو المرفقات أو نقل المحادثات مجددًا إلى ChatGPT."
     },
     "rev:open-webui:method[1][0]": {
-      "h": "fcb56ccd1381",
-      "t": "تستند الميزات والقيود هنا إلى وثائق Open WebUI وOpenAI. أما أمثلة استخدام الأشخاص للتطبيقات فتستند إلى Hacker News."
+      "h": "024f5c7f08c3",
+      "t": "تستند الميزات والقيود هنا إلى وثائق Open WebUI وOpenAI، بالإضافة إلى إعدادات الإطلاق العامة لإصدار Agent-Native. وتستند أمثلة استخدام الأشخاص للتطبيقات إلى Hacker News وBluesky."
     },
     "rev:open-webui:method[2][0]": {
       "h": "b2ebe964c5ff",
@@ -375,6 +375,286 @@
     "gr:reviews/open-webui:Gemini:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "لا يمكن اختباره بعد"
+    },
+    "rev:open-webui:story:models-and-tools.heading": {
+      "h": "b75eb49e2ada",
+      "t": "هل يمكن لإعداد واحد من Open WebUI أن يخدم عدة نماذج وأدوات وأشخاص؟"
+    },
+    "rev:open-webui:story:models-and-tools.b[0].t[0]": {
+      "h": "9d3e6cca2e61",
+      "t": "**نعم، يمكنك التبديل بين النماذج أثناء المحادثة، وحفظ مساعدين قابلين لإعادة الاستخدام، ومشاركة خادم واحد مع أفراد المنزل أو الفريق.** اكتب /model لتغيير النموذج الذي سيجيب بعد ذلك من دون بدء محادثة جديدة."
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+      "h": "bd5c4d03f407",
+      "t": "يمكنك "
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "حفظ نموذج بموجّه وملفات وأدوات خاصة به"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "، وتشغيل "
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "Python في المتصفح"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
+      "h": "72896fa84ae8",
+      "t": " مع مجموعة ثابتة من الحزم، وإعداد "
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
+      "h": "a193def6141b",
+      "t": "عمليات آلية مجدولة"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
+      "h": "e3fe38a0b43e",
+      "t": ". ويذكر المستخدمون أيضًا مشاركة خادم منزلي مع حسابات العائلة وربط أدوات MCP للفريق."
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
+      "h": "7d993993bb6a",
+      "t": "**لكن انتبه:** يتطلب الاستضافة الذاتية جهدًا أكبر من نافذة دردشة عادية. أفاد مستخدمون بأنهم تخلّوا عن تنزيلات Docker الكبيرة، وبأن الذاكرة المستخدمة قاربت غيغابايتًا واحدًا حتى مع استضافة جميع النماذج في مكان آخر. وقد يتمكن مشرف الخادم المشترك من قراءة محادثات المستخدمين الآخرين."
+    },
+    "rev:open-webui:story:models-and-tools.b[3].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "يبدأ إصدار Agent-Native دون اتصال، مع إيقاف التحقق من التحديثات والقياس عن بُعد، لذلك لا يتصل بأي مزوّد نماذج حتى تضيف اتصالًا من الإعدادات."
+    },
+    "rev:open-webui:story:models-and-tools.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:open-webui:story:models-and-tools.credit[1]": {
+      "h": "e923bc47d1e1",
+      "t": "النماذج القابلة لإعادة الاستخدام في Open WebUI"
+    },
+    "rev:open-webui:story:models-and-tools.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:open-webui:story:models-and-tools.credit[3]": {
+      "h": "87bd10899a28",
+      "t": "تنفيذ التعليمات البرمجية في المتصفح"
+    },
+    "rev:open-webui:story:models-and-tools.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:open-webui:story:models-and-tools.credit[5]": {
+      "h": "a193def6141b",
+      "t": "العمليات الآلية المجدولة"
+    },
+    "rev:open-webui:story:models-and-tools.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:story:extra-setup.heading": {
+      "h": "37bb938f14cf",
+      "t": "ما ميزات ChatGPT التي تتطلب إعدادًا إضافيًا في Open WebUI؟"
+    },
+    "rev:open-webui:story:extra-setup.b[0].t[0]": {
+      "h": "1f13ce8741a4",
+      "t": "**يتطلب البحث على الويب وإنشاء الصور والوصول عبر الهاتف إعدادًا إضافيًا.** أما في ChatGPT فتعمل هذه الميزات بمجرد تسجيل الدخول."
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[0]": {
+      "h": "6a67cb370030",
+      "t": "على المشرف تفعيل "
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[1]": {
+      "h": "185474f7f146",
+      "t": "البحث على الويب"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[2]": {
+      "h": "90d91adfdb78",
+      "t": "، مع توفر خيار واحد لا يحتاج إلى مفتاح، كما يتطلب "
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[3]": {
+      "h": "612bd3010bd5",
+      "t": "إنشاء الصور"
+    },
+    "rev:open-webui:story:extra-setup.b[1].t[4]": {
+      "h": "69a237a2e4d1",
+      "t": " ربط خدمة صور خارجية. وأفاد عدد من المستخدمين بأن نتائج البحث مخيبة للآمال أو بأنهم واجهوا صعوبة في تشغيل أدوات الصور مع النماذج المحلية."
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[0]": {
+      "h": "ee171682db88",
+      "t": "يتضمن Open WebUI "
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[1]": {
+      "h": "9422da61b28f",
+      "t": "الوضع الصوتي"
+    },
+    "rev:open-webui:story:extra-setup.b[2].t[2]": {
+      "h": "b2e80c2d5595",
+      "t": "، ويمكنه مشاركة كاميرا جهازك على شكل صور ثابتة مع نموذج للرؤية، بينما يتيح ChatGPT الفيديو المباشر لمشتركي Plus. وعلى الهاتف، لا يعمل Open WebUI إلا في المتصفح عندما يستطيع الهاتف الوصول إلى خادمك. يستخدم بعض الأشخاص Tailscale لهذا الغرض، بينما يجد آخرون ذلك غير مريح على iOS."
+    },
+    "rev:open-webui:story:extra-setup.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "المصادر: "
+    },
+    "rev:open-webui:story:extra-setup.credit[1]": {
+      "h": "e60274735a23",
+      "t": "البحث على الويب في Open WebUI"
+    },
+    "rev:open-webui:story:extra-setup.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:open-webui:story:extra-setup.credit[3]": {
+      "h": "612bd3010bd5",
+      "t": "إنشاء الصور"
+    },
+    "rev:open-webui:story:extra-setup.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:open-webui:story:extra-setup.credit[5]": {
+      "h": "9422da61b28f",
+      "t": "الوضع الصوتي"
+    },
+    "rev:open-webui:story:extra-setup.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:open-webui:qa[5][0]": {
+      "h": "493ea9c94a44",
+      "t": "هل يمكنني إضافة أداة غير موجودة إلى Open WebUI؟"
+    },
+    "rev:open-webui:qa[5][1]": {
+      "h": "e236d6edc1ae",
+      "t": "**أداتا Compare answers وCollect code جاهزتان للاستخدام كتعديلات.** تبرز Compare answers الفروق بين ردّين على مستوى الكلمات أو الأسطر، بينما تحفظ Collect code كل مقطع برمجي من رد واحد في ملف Markdown واحد."
+    },
+    "rev:open-webui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "ما التعديلات"
+    },
+    "rev:open-webui:rep:fb[0].love": {
+      "h": "e769facad95d",
+      "t": "وجود أشياء كثيرة في مكان واحد. وصفه أحد الأشخاص بأنه «متقدم جدًا» كتطبيق بفضل البرمجة والبحث والصوت والصور والذاكرة. وحصل شخص آخر على إجابة «مثالية» عن سؤال في Django."
+    },
+    "rev:open-webui:rep:fb[0].miss": {
+      "h": "e2c86c7e2a69",
+      "t": "السرعة والترتيب. يصف أحد المستخدمين «تأخيرًا لأكثر من 1 ثانية من الضغط على المفتاح حتى ظهور الإدخال» في المتصفح. ويقول آخر: «الشريط الجانبي كالغابة، ومن الصعب العثور على المحادثات»."
+    },
+    "rev:open-webui:rep:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "متقدم جدًا"
+    },
+    "rev:open-webui:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News، 2024"
+    },
+    "rev:open-webui:rep:fb[0].q[1].text": {
+      "h": "89b059a8e352",
+      "t": "لم أكن عمومًا أعمل مؤخرًا على نوع برمجة Python الذي قد يدفعني إلى طلب المساعدة من ChatGPT، لكنني حاولت للتو إنجاز شيء في Django لم أعمل عليه منذ زمن، فسألت ChatGPT وأجاب إجابة مثالية."
+    },
+    "rev:open-webui:rep:fb[0].q[1].source": {
+      "h": "dbeb01cb6c95",
+      "t": "Bluesky، مارس 2023"
+    },
+    "rev:open-webui:rep:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "تأخير لأكثر من 1 ثانية من الضغط على المفتاح حتى ظهور الإدخال"
+    },
+    "rev:open-webui:rep:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:open-webui:rep:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "الشريط الجانبي كالغابة، ومن الصعب العثور على المحادثات"
+    },
+    "rev:open-webui:rep:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "rev:open-webui:rep:fb[1].love": {
+      "h": "2bc9a1ad7f11",
+      "t": "وصفه أحد الأشخاص بأنه «واجهة ChatGPT أفضل من ChatGPT»، وأشاد آخر بإعداد Ollama دون اتصال، وقال إنه «يصعب التفوق عليه» في الأعمال الحساسة للخصوصية.\n\nوقال فريق يستخدمه مع نماذجه الخاصة إنه «سهل الإعداد والصيانة»."
+    },
+    "rev:open-webui:rep:fb[1].miss": {
+      "h": "bc5dac7a1e7d",
+      "t": "إنه ثقيل على نافذة دردشة. استسلم أحد الأشخاص بعد تنزيل عدة غيغابايتات من المتطلبات، وأشار آخر إلى «صور Docker ضخمة» ونواقص في الواجهة.\n\nولاحظ شخص آخر أنه استخدم «960 MB هائلة» من الذاكرة مع استضافة جميع النماذج في مكان آخر."
+    },
+    "rev:open-webui:rep:fb[1].q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "أستخدم Open WebUI، وقد أذهلني. إنها واجهة ChatGPT أفضل من ChatGPT!"
+    },
+    "rev:open-webui:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:open-webui:rep:fb[1].q[1].text": {
+      "h": "2e78a18a7abd",
+      "t": "يمنحك Ollama + Open WebUI تجربة شبيهة بـChatGPT تعمل بالكامل دون اتصال على أجهزة المستهلكين. وللأعمال الحساسة للخصوصية أو لمجرد التجربة دون تكاليف API، يصعب التفوق عليه."
+    },
+    "rev:open-webui:rep:fb[1].q[1].source": {
+      "h": "e0d9042b83aa",
+      "t": "Bluesky، مارس 2026"
+    },
+    "rev:open-webui:rep:fb[1].q[2].text": {
+      "h": "355a5a8b7469",
+      "t": "يضم مجموعة ميزات رائعة، ويدعم MCPs جيدًا، كما أنه سهل الإعداد والصيانة."
+    },
+    "rev:open-webui:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:open-webui:rep:fb[1].q[3].text": {
+      "h": "5e23505469ea",
+      "t": "أستخدم Open WebUI كثيرًا، لكنه يفتقر إلى بعض الجوانب (الواجهة و«صور Docker الضخمة»)، كما أن تركيزه على التسويق التجاري لا يشجعني على المساهمة."
+    },
+    "rev:open-webui:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News، 2025"
+    },
+    "rev:open-webui:note:web-search": {
+      "h": "cc629f42bc8b",
+      "t": "على مشرف Open WebUI تفعيل البحث على الويب، وأحد خيارات البحث لا يحتاج إلى مفتاح. أما ChatGPT فيبحث على الويب تلقائيًا."
+    },
+    "rev:open-webui:note:ask-about-picture": {
+      "h": "9ca5754a73a4",
+      "t": "يحتاج Open WebUI إلى نموذج يستطيع فهم الصور."
+    },
+    "rev:open-webui:note:ask-documents": {
+      "h": "4a3736b42484",
+      "t": "يحتفظ ChatGPT بالملفات المرجعية في مشروع، بينما يحتفظ Open WebUI الكامل بها في قاعدة معرفة. إصدار Agent-Native لا يتضمن البحث في المستندات."
+    },
+    "rev:open-webui:note:make-images": {
+      "h": "c92604fc8fef",
+      "t": "يضع ChatGPT حدودًا للصور في خطته المجانية. لا ينشئ Open WebUI الصور إلا بعد ربطه بخدمة صور خارجية."
+    },
+    "rev:open-webui:note:voice": {
+      "h": "bffd4fad1c87",
+      "t": "في ChatGPT، تتطلب مشاركة الفيديو المباشر أثناء التحدث اشتراك Plus. ويمكن لـ Open WebUI مشاركة صور ثابتة من الكاميرا مع نموذج للرؤية."
+    },
+    "rev:open-webui:note:phone": {
+      "h": "44fcc9e9368e",
+      "t": "لدى ChatGPT تطبيقات لأجهزة iPhone وAndroid. يفتح Open WebUI في متصفح الهاتف إذا كان الهاتف قادرًا على الوصول إلى خادمك."
+    },
+    "rev:open-webui:note:group-chats": {
+      "h": "cb2c9d147ee5",
+      "t": "يسميها ChatGPT مشاريع. أما Open WebUI فيسميها مجلدات."
+    },
+    "rev:open-webui:note:memory": {
+      "h": "b7debf63c1c4",
+      "t": "يتيح لك كلاهما مراجعة ما يتذكرانه عبر المحادثات وحذفه."
+    },
+    "rev:open-webui:note:run-python": {
+      "h": "1a99c0217189",
+      "t": "يشغّل Open WebUI لغة Python في المتصفح باستخدام مجموعة ثابتة من الحزم."
+    },
+    "rev:open-webui:note:reusable-assistant": {
+      "h": "e1447bdcc4e8",
+      "t": "أوقفت OpenAI إتاحة GPTs المخصصة في الخطط القياسية في December 11, 2026، وتوجّه المستخدمين إلى الإضافات. يتيح لك Open WebUI حفظ نموذج مع تعليماته وملفاته وأدواته الخاصة."
+    },
+    "rev:open-webui:note:scheduled-prompts": {
+      "h": "e14d3e4ef7ee",
+      "t": "تتيح الخطة المجانية من ChatGPT ثلاث مهام نشطة. ويتضمن Open WebUI عمليات أتمتة مجدولة."
+    },
+    "rev:open-webui:note:local-model": {
+      "h": "542afb1dd604",
+      "t": "يعمل ChatGPT مع نماذج OpenAI المستضافة فقط. ويتصل Open WebUI بنماذج محلية أو بمزوّدي خدمات مستضافة."
     }
   }
 }

@@ -1,16 +1,16 @@
 {
   "units": {
     "rev:wordcraft:title": {
-      "h": "4bd2644d5c16",
-      "t": "Avis sur WordCraft : peut-il remplacer Microsoft Word ou Google Docs ?"
+      "h": "0a273f063806",
+      "t": "Avis sur WordCraft en 2027 : Une alternative gratuite à Microsoft Word"
     },
     "rev:wordcraft:edition": {
       "h": "cdb6cd4004c6",
       "t": "Évalué en décembre 2026 · WordCraft 0.21.0 sur un Mac · Avec des rapports, des contrats et des fichiers Word publiés"
     },
     "rev:wordcraft:choice": {
-      "h": "9e0aa1e40c87",
-      "t": "Un traitement de texte gratuit avec les onglets familiers de Word"
+      "h": "545a2927c11a",
+      "t": "Une alternative gratuite à Microsoft Word"
     },
     "rev:wordcraft:reason": {
       "h": "a74ffdd2399b",
@@ -21,8 +21,8 @@
       "t": "WordCraft ressemble-t-il à Microsoft Word ?"
     },
     "rev:wordcraft:body": {
-      "h": "f920311e3934",
-      "t": "Les utilisateurs de Word reconnaîtront les commentaires dans la marge et la liste des titres. **Si vous venez de Google Docs, attendez-vous à plus de boutons et à un fichier distinct pour chaque brouillon.**"
+      "h": "213443fa3344",
+      "t": "**La liste des titres et les commentaires dans la marge vous sembleront familiers après Word.** Si vous venez de Google Docs, attendez-vous à voir plus de boutons et à avoir un fichier distinct pour chaque brouillon."
     },
     "rev:wordcraft:result": {
       "h": "40a6c34832da",
@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:wordcraft:tradeoff": {
-      "h": "9c4e892ffc76",
-      "t": "**Vous pouvez examiner les modifications hors ligne et comparer des brouillons dans l’application de bureau**, selon WordCraft.\n\nSi vous automatisez des tâches dans Word, gardez-en une copie. WordCraft indique qu’il préserve les macros Word, mais qu’il n’exécute que les siennes."
+      "h": "4f11585b45b0",
+      "t": "**L’application de bureau WordCraft vous permet de réviser les modifications hors ligne.** WordCraft indique que vous avez aussi besoin de cette application pour comparer les brouillons quand quelqu’un oublie de suivre les modifications.\n\nGardez Word pour l’automatisation. WordCraft indique qu’il conserve les macros Word, mais qu’elles ne fonctionnent que dans Word."
     },
     "rev:wordcraft:takeaway": {
       "h": "578587c8710f",
@@ -53,20 +53,20 @@
       "t": "WordCraft est un traitement de texte gratuit avec les onglets, les styles et les outils de révision de Word, pour les documents que vous rédigez et modifiez vous-même. Il ne peut pas exécuter les macros Word ni vous permettre de modifier un document en direct avec des collègues."
     },
     "rev:wordcraft:v.intro": {
-      "h": "c7243f003f00",
-      "t": "WordCraft est un traitement de texte gratuit avec les onglets Word habituels. Si un rapport contient des tableaux et des images, **la pagination sera-t-elle toujours la même** lorsqu’un collègue l’ouvrira dans Word ?"
+      "h": "dcb555325b3b",
+      "t": "Si un rapport contient des tableaux et des images, **la pagination restera-t-elle la même** quand un collègue l’ouvrira dans Word ?"
     },
     "rev:wordcraft:v.good[0]": {
-      "h": "793ff3470a98",
-      "t": "**Vous pouvez garder vos habitudes dans Word.** Les notes de bas de page se trouvent sous « References », le suivi des modifications sous « Review » et les équations sous « Insert », comme vous vous y attendez. Les utilisateurs de Google Docs ont davantage à découvrir, car il y a beaucoup plus de boutons."
+      "h": "ce9bb7a76d4a",
+      "t": "**Les outils de Word se trouvent là où vous les attendez.** Cherchez les notes de bas de page dans Références, le suivi des modifications dans Révision et les équations dans Insertion."
     },
     "rev:wordcraft:v.good[1]": {
-      "h": "70439b4fb0f0",
-      "t": "**La plupart des documents ont conservé le même nombre de pages** lorsque nous avons comparé les PDF créés avec l’outil en ligne de commande de WordCraft aux PDF des auteurs créés dans Word. Malgré cela, un tableau peut passer sur une autre page."
+      "h": "b829b6368ac6",
+      "t": "**Voyez qui a modifié chaque passage.** Chaque personne chargée de la révision a une couleur. Vous pouvez accepter ou refuser les modifications une par une."
     },
     "rev:wordcraft:v.good[2]": {
-      "h": "9c79731218cb",
-      "t": "**Vous pouvez organiser une thèse par chapitre.** WordCraft crée une table des matières à partir de vos titres. Sa documentation mentionne les citations APA et MLA ainsi que la prise en charge de Zotero. Essayez d’abord avec un chapitre avant de transférer toute une thèse."
+      "h": "3db52bb62ca8",
+      "t": "**Organisez une thèse par chapitre.** WordCraft crée une table des matières à partir des titres et indique prendre en charge les citations Zotero."
     },
     "rev:wordcraft:v.bad[0]": {
       "h": "4cd5409c6f55",
@@ -193,20 +193,20 @@
       "t": "Que conserve WordCraft lorsque vous enregistrez un fichier Word ?"
     },
     "rev:wordcraft:compat.body": {
-      "h": "24234df83b57",
-      "t": "**Nous avons retrouvé le texte, les commentaires, les notes de bas de page, les tableaux et les modifications suivies dans les fichiers enregistrés avec l’outil en ligne de commande de WordCraft.** Nous n’avons pas ouvert ces fichiers dans Word.\n\nCela ne garantit pas que la mise en page sera identique.\n\nWordCraft a remplacé les polices du thème par des polices fixes. Si vous modifiez le thème plus tard, l’ancienne police peut donc rester en place."
+      "h": "2c3448ce03ac",
+      "t": "**Vérifiez les polices après avoir changé de thème.** WordCraft a remplacé les polices du thème par des polices fixes, si bien que l’ancienne police peut rester en place.\n\nLors d’une vérification distincte, les fichiers enregistrés depuis la ligne de commande contenaient toujours le texte, les commentaires, les notes de bas de page, les tableaux et les modifications suivies. Nous n’avons pas ouvert ces copies dans Word."
     },
     "rev:wordcraft:compat.evidence": {
-      "h": "d5e1eb1794d6",
-      "t": "Liste des fonctions que WordCraft ne peut pas encore prendre en charge"
+      "h": "dcc34b85bee8",
+      "t": "Limites de modification et d’exportation"
     },
     "rev:wordcraft:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Ce que vous apportez"
     },
     "rev:wordcraft:compat.table.takeaway": {
-      "h": "609ea0244dc0",
-      "t": "Vérifiez les sauts de page avant d’imprimer ou de partager un fichier enregistré par WordCraft."
+      "h": "6c804b53a764",
+      "t": "Vérifiez les sauts de page avant d’imprimer ou de partager un document."
     },
     "rev:wordcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -221,8 +221,8 @@
       "t": "9 sur 12 s’affichaient correctement"
     },
     "rev:wordcraft:compat.table.row[0].c[1]": {
-      "h": "b660d1d3fde5",
-      "t": "Après une petite modification dans la version web de WordCraft, neuf des 12 documents GOV.UK s’affichaient correctement dans Word. Dans l’un des documents qui ne s’affichaient pas correctement, un tableau a perdu son fond noir : ses titres blancs sont donc devenus noirs sur fond blanc."
+      "h": "a3b14dd26f85",
+      "t": "Dans l’un des trois documents qui semblaient différents, un tableau a perdu son fond noir. Les titres blancs sont redevenus du texte noir sur fond blanc."
     },
     "rev:wordcraft:compat.table.row[1].c[0]": {
       "h": "09b6c1ce0ae1",
@@ -237,16 +237,16 @@
       "t": "44 pages sont devenues 53"
     },
     "rev:wordcraft:compat.table.row[2].c[1]": {
-      "h": "e8f646412afb",
-      "t": "Un budget des Nations Unies de 44 pages **est passé à 53 pages** lorsque l’outil en ligne de commande de WordCraft pour Mac a créé le PDF. Vérifiez les références aux numéros de page."
+      "h": "2d7125b265a0",
+      "t": "Un budget des Nations unies de 44 pages **est passé à 53 pages** dans un PDF créé depuis la ligne de commande sur Mac. Vérifiez les références de page dans les longs tableaux."
     },
     "rev:wordcraft:story:reviewing.heading": {
       "h": "9dc1893ce81a",
       "t": "WordCraft peut-il gérer les commentaires et le suivi des modifications ?"
     },
     "rev:wordcraft:story:reviewing.body": {
-      "h": "dbeb6624c412",
-      "t": "**Oui, pour un contrat ou un essai relu par quelques personnes.** Les modifications de chaque personne ont une couleur distincte, et vous pouvez accepter ou refuser chaque modification.\n\nLes documents chargés sont plus difficiles à relire : une personne a signalé que les commentaires recouvraient le texte et qu’il était difficile de savoir à quel passage chaque note se rapportait.\n\n**Les relecteurs doivent intervenir à tour de rôle.** Dans Word ou Google Docs, ils peuvent travailler ensemble dans le même fichier.\n\nWordCraft fait circuler des copies. Selon l’application, vous devez utiliser sa version de bureau pour comparer deux brouillons si quelqu’un a oublié de suivre ses modifications."
+      "h": "06bcb65672f8",
+      "t": "**Les personnes chargées de la révision peuvent annoter un brouillon à tour de rôle.** Vous pouvez voir les modifications de chacun dans une couleur différente, puis les accepter ou les refuser une par une.\n\nSur une page chargée, une personne a vu les commentaires recouvrir le texte et n’a pas pu déterminer à quel passage ils se rapportaient.\n\nPour travailler simultanément dans le même fichier, utilisez Word ou Google Docs. Dans WordCraft, il faut l’application de bureau pour comparer les modifications non suivies."
     },
     "rev:wordcraft:story:reviewing.img[0].alt": {
       "h": "b670e409c68a",
@@ -265,24 +265,24 @@
       "t": "."
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "4d8568c4146f",
-      "t": "La mise en page de mon document Word restera-t-elle intacte ?"
+      "h": "c7d01bf7aa3d",
+      "t": "Puis-je me fier aux numéros de page ?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "b374623ef0e2",
-      "t": "**Ouvrez la copie enregistrée dans Word avant de l’envoyer.** La plupart des fichiers que nous avons modifiés dans la version web s’affichaient correctement de nouveau dans Word, mais seule une minorité s’affichait correctement dans les deux applications."
+      "h": "1ce3158721fd",
+      "t": "**Cherchez un tableau par son titre si un collègue vous indique une page.** Même si le nombre de pages est identique, un tableau peut passer à la page suivante."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
-      "h": "f35a2e762da1",
-      "t": "Vérifiez en particulier l’ombrage des tableaux et les sauts de page. Lors de la création de PDF avec les outils en ligne de commande, de longs tableaux ont fait passer un budget de 44 à 53 pages dans WordCraft, tandis qu’ONLYOFFICE l’a conservé à 44 pages."
+      "h": "f09a3c8c7885",
+      "t": "La plupart des documents modifiés ici semblaient corrects une fois rouverts dans Word, mais seule une minorité était correcte dans les deux applications. Lors d’une comparaison distincte de PDF depuis la ligne de commande, les longs tableaux ont fait passer un budget de 44 à 53 pages dans WordCraft, tandis qu’ONLYOFFICE l’a conservé à 44 pages."
     },
     "rev:wordcraft:story:pictures-and-tables.heading": {
       "h": "a1e4868c95a7",
       "t": "WordCraft peut-il mettre en page des images et des tableaux ?"
     },
     "rev:wordcraft:story:pictures-and-tables.body": {
-      "h": "ebc210e9cf19",
-      "t": "**WordCraft peut convenir à un rapport ou à une lettre d’information, mais les tableaux complexes demandent une vérification plus attentive.** Vous pouvez fusionner des cellules, trier des lignes et répéter l’en-tête d’un tableau sur chaque page.\n\nVous pouvez placer une grande photo au-dessus de deux colonnes de texte.\n\nLa documentation de WordCraft explique comment faire passer le texte autour d’une image et indique que **vous pouvez afficher un graphique provenant de Word, mais pas le modifier**. Des utilisateurs ont signalé des difficultés à modifier les styles de tableau et à conserver la largeur des colonnes.\n\nSi vous travaillez surtout sur des brochures ou des formulaires, créez d’abord une vraie page dans WordCraft avant de résilier quoi que ce soit."
+      "h": "9c25e0775fc1",
+      "t": "**Essayez une page contenant votre tableau le plus complexe.** Vous pouvez fusionner des cellules, trier des lignes et répéter les titres, mais des utilisateurs ont signalé des difficultés à conserver la largeur des colonnes et à modifier les styles de tableau.\n\nUne grande photo peut se placer au-dessus de deux colonnes de texte. WordCraft indique prendre en charge l’habillage du texte autour des images, mais peut seulement afficher un graphique Word, sans le modifier.\n\nSi vous créez des brochures ou des formulaires, recréez une page que vous utilisez souvent avant de changer d’outil."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
       "h": "d429b1d7cb0b",
@@ -317,8 +317,8 @@
       "t": "WordCraft peut-il gérer une thèse ou un long rapport ?"
     },
     "rev:wordcraft:story:long-documents.body": {
-      "h": "f00ae3cadd70",
-      "t": "**Il dispose des outils nécessaires, mais ne transférez pas une thèse presque terminée.** WordCraft crée une table des matières à partir de vos titres, numérote les notes de bas de page et les légendes, et permet de composer des équations.\n\nSa documentation répertorie les styles de citation APA, MLA, Chicago et IEEE.\n\n**Vérifiez d’abord votre gestionnaire de références.** WordCraft indique qu’il fonctionne avec Zotero, mais pas avec EndNote ni Mendeley.\n\nLa taille du document compte aussi : une personne a signalé qu’un livre rempli de figures était trop volumineux pour s’ouvrir.\n\nEssayez votre chapitre le plus long avec ses figures en place avant de prendre votre décision."
+      "h": "f7e40ac888b4",
+      "t": "**Essayez votre chapitre le plus long avant de transférer une thèse.** WordCraft crée une table des matières à partir des titres, numérote les notes de bas de page et les légendes, et permet de créer des équations.\n\nVérifiez d’abord votre gestionnaire de références. WordCraft indique prendre en charge Zotero et les styles de citation APA, MLA, Chicago et IEEE, mais pas EndNote ni Mendeley.\n\nAjoutez vos figures lorsque vous essayez un chapitre. Une personne n’a pas réussi à ouvrir un livre rempli d’illustrations."
     },
     "rev:wordcraft:story:long-documents.img[0].alt": {
       "h": "d981cd7d2dcb",
@@ -361,8 +361,8 @@
       "t": "WordCraft est-il sûr pour les documents importants ?"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "4c373978ef58",
-      "t": "**Conservez une copie séparée de vos documents importants.** D’après la documentation de WordCraft, l’application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. La récupération dans l’édition web installée par Get n’a pas été vérifiée."
+      "h": "447f3b1769a3",
+      "t": "**Conservez une copie séparée de vos travaux importants.** WordCraft indique que son application de bureau enregistre des copies de récupération, sauf pour les fichiers protégés par mot de passe. Nous n’avons pas vérifié la récupération dans la version que vous installez ici."
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",
@@ -385,8 +385,8 @@
       "t": "WordCraft peut-il faire un publipostage ?"
     },
     "rev:wordcraft:qa[3][1]": {
-      "h": "89ce5abb47b0",
-      "t": "**Oui, pour les lettres, les enveloppes et les étiquettes.** La documentation de WordCraft indique qu’il peut récupérer des noms depuis un tableur, un fichier CSV ou une liste que vous saisissez. Il ne peut pas utiliser les contacts Outlook ni envoyer les résultats par e-mail."
+      "h": "34722eb694fb",
+      "t": "**Vous pouvez préparer des lettres, des enveloppes et des étiquettes.** WordCraft indique que les feuilles de calcul, les fichiers CSV et les listes saisies peuvent servir de sources pour les noms.\n\nVous ne pouvez pas récupérer des contacts depuis Outlook ni envoyer les lettres fusionnées par e-mail."
     },
     "rev:wordcraft:qa[3][2]": {
       "h": "cb611cce7906",
@@ -409,8 +409,8 @@
       "t": "L’IA peut-elle m’aider à écrire dans WordCraft ?"
     },
     "rev:wordcraft:qa[5][1]": {
-      "h": "7d079ac0cf4f",
-      "t": "**WordCraft n’intègre pas d’assistant de rédaction.** Sa documentation explique comment connecter un agent d’IA externe. Google Docs propose Gemini avec les forfaits éligibles."
+      "h": "037eb6751327",
+      "t": "**WordCraft n’intègre pas d’assistant de rédaction.** Il indique qu’il est possible de connecter un agent externe, tandis que Google Docs propose Gemini avec les forfaits admissibles."
     },
     "rev:wordcraft:qa[5][2]": {
       "h": "914cb2031548",
@@ -505,16 +505,16 @@
       "t": "Dans Word, plusieurs personnes peuvent écrire dans un même document partagé. Dans WordCraft, vous modifiez des copies à tour de rôle."
     },
     "rev:wordcraft:note:existing-word-macros": {
-      "h": "83452b0a66c9",
-      "t": "La version de bureau de Word exécute des macros VBA. D’après la documentation de WordCraft, elles sont conservées dans le fichier, mais seules ses propres macros peuvent être exécutées."
+      "h": "94e622b46348",
+      "t": "WordCraft indique qu’il conserve les macros VBA de Word dans le fichier. Vous avez toujours besoin de Word pour ordinateur pour les exécuter."
     },
     "rev:wordcraft:note:mail-merge": {
       "h": "f13cbd77259a",
       "t": "WordCraft peut créer des lettres personnalisées. Vous aurez besoin de Word pour envoyer les lettres fusionnées par e-mail."
     },
     "rev:wordcraft:note:ai-writing-help": {
-      "h": "023344700265",
-      "t": "WordCraft n’a pas d’assistant de rédaction intégré. Sa documentation explique comment en connecter un externe."
+      "h": "db9a5f1ec8bd",
+      "t": "WordCraft indique qu’il est possible de connecter un agent externe, mais ne propose pas d’assistant de rédaction intégré."
     },
     "rev:wordcraft:note:spelling-and-grammar": {
       "h": "09b2961edccc",
@@ -529,12 +529,12 @@
       "t": "Word peut traduire un document. WordCraft ne le peut pas."
     },
     "rev:wordcraft:note:runs-on-linux": {
-      "h": "2f560599a733",
-      "t": "WordCraft propose une application de bureau pour Linux."
+      "h": "8ab88f305408",
+      "t": "WordCraft propose une application de bureau pour Linux. Nous n’avons pas pu confirmer si Microsoft propose une version actuelle de Word pour Linux."
     },
     "rev:wordcraft:note:citations": {
-      "h": "125ea23bcb29",
-      "t": "La documentation de WordCraft répertorie les styles de citation APA, MLA, Chicago et IEEE."
+      "h": "1994bb62b69f",
+      "t": "WordCraft indique proposer les styles de citation APA, MLA, Chicago et IEEE."
     },
     "rev:wordcraft:note:tracked-changes": {
       "h": "c98f5cef2aaa",
@@ -589,8 +589,8 @@
       "t": "Les versions de bureau de Word et de WordCraft permettent d’écrire hors ligne."
     },
     "rev:wordcraft:note:pdf-export": {
-      "h": "299962c3b867",
-      "t": "Lors de notre test, l’application Mac de WordCraft a exporté un court document en PDF. Dans la version web, l’exportation en PDF n’a rien donné, même si l’enregistrement au format .docx a fonctionné."
+      "h": "1dbeaabe92a4",
+      "t": "L’enregistrement d’une copie Word a fonctionné ici, mais Export to PDF n’a créé aucun fichier. L’application Mac de WordCraft a exporté un court document au format PDF."
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",
@@ -735,6 +735,14 @@
     "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
       "h": "cdb4ee2aea69",
       "t": "."
+    },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Les deux applications peuvent ouvrir, modifier et enregistrer des fichiers .docx."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "t": "Dans Chrome, WordCraft a imprimé les pages 2 et 3 dans un PDF. Dans Agent-Native Desktop, le bouton Print n’a rien fait. Word proposait de choisir une plage de pages, mais nous n’avons pas lancé d’impression depuis Word."
     }
   }
 }

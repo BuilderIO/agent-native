@@ -1,12 +1,12 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "5f15ecf3ae2c",
-      "t": "**最近的 Mac 可用 Compositor 快速修圖**；要製作文字可編輯的海報，則可選 PhotoCraft。若需要重新開啟 Pixelmator Pro 專案，請保留它。"
+      "h": "ce96010c52a3",
+      "t": "免費編輯器或許就能應付您下一張海報或照片修飾的需求。**您已經儲存在 Pixelmator Pro 的專案會怎麼樣？**"
     },
     "alt:pixelmator:overview": {
-      "h": "c22116e08e81",
-      "t": "這兩款替代軟體都無法開啟我們的 Pixelmator Pro 檔案。請保留原始檔，並檢查另存的 Photoshop 副本中的文字和顏色。"
+      "h": "1bbcd6d89d08",
+      "t": "Compositor 保留簡潔的 Mac 風格，適合微調圖片和製作海報；PhotoCraft 則為 Mac、Windows 和 Linux 帶來 Photoshop 風格的面板。"
     },
     "alt:pixelmator:orig.intro": {
       "h": "f04bd1eaf28c",
@@ -45,8 +45,8 @@
       "t": "Pixelmator Pro 5.0 中的蝴蝶照片，右側開啟 Hue、Saturation 和 Vibrance 控制項"
     },
     "alt:pixelmator:orig.rev.good[0]": {
-      "h": "22f1215b71c0",
-      "t": "**訂閱版應用程式處理細節的效果不錯。**它保留了貓頭鷹大部分羽毛，也是最接近乾淨移除公車的一款，但仍留下另一堆石頭。"
+      "h": "06dfc7836f85",
+      "t": "**去背和清理效果都很不錯。**這款訂閱制應用程式保留了貓頭鷹的大部分細緻羽毛，也最接近乾淨移除巴士的效果，不過多留了一堆石頭。"
     },
     "alt:pixelmator:orig.rev.good[1]": {
       "h": "f93430ca5177",
@@ -129,8 +129,8 @@
       "t": "Compositor 是**兩款之中最接近簡單 Mac 應用程式的一款**。畫布上方的選項會隨工具變化，因此不必在多個面板中尋找。"
     },
     "alt:pixelmator:app:compositor.good": {
-      "h": "968ce8bbbdd3",
-      "t": "Compositor 表示，專案中的文字和圖片可繼續編輯，並保留遮色片和色彩調整功能。它也列出背景移除、Warp 和 RAW 控制項。"
+      "h": "af6fa8848bc7",
+      "t": "Compositor 專案中的文字和圖片都能編輯，也保留遮色片和色彩調整功能。您還能移除背景、使用 Warp 和 RAW 控制項。"
     },
     "alt:pixelmator:app:compositor.bad": {
       "h": "83711303f1a5",
@@ -145,20 +145,20 @@
       "t": "Compositor 中的蔚藍海岸旅遊海報，包含五個圖層"
     },
     "alt:pixelmator:app:compositor.rev.intro": {
-      "h": "d7bee7a7243e",
-      "t": "如果您喜歡 Pixelmator Pro 讓您專心處理圖片的感覺，Compositor 用起來更接近。"
+      "h": "44a658bd8b71",
+      "t": "**如果你喜歡 Pixelmator Pro 不會打擾你、讓你專心處理圖片的感覺，Compositor 會更接近你的使用習慣。**"
     },
     "alt:pixelmator:app:compositor.rev.good[0]": {
       "h": "5cef52128906",
       "t": "**幾乎不需要學習。**畫布上方的選項會隨工具變化，您不必在面板中翻找。"
     },
     "alt:pixelmator:app:compositor.rev.good[1]": {
-      "h": "f4565069fc9f",
-      "t": "**您可以免費彎曲圖層。**Compositor 的指南列有 Warp。"
+      "h": "b203936b491e",
+      "t": "使用 Warp **免費彎曲圖層**。"
     },
     "alt:pixelmator:app:compositor.rev.good[2]": {
-      "h": "133a4ddf8e87",
-      "t": "**RAW 照片有專屬控制項。**開發者表示，您可以先調整光線和色彩，再將照片放入設計中。"
+      "h": "699683f56f4c",
+      "t": "**RAW 照片有專屬控制項。**您可以先調整光線和色彩，再將照片放進設計中。"
     },
     "alt:pixelmator:app:compositor.rev.bad[0]": {
       "h": "8d51d9aabeb3",
@@ -169,16 +169,16 @@
       "t": "**請檢查 Photoshop 檔案中的顏色和文字結尾。**星雲變成黃色，而且我們必須加寬文字方塊，才能看到單字的最後一個字母。"
     },
     "alt:pixelmator:app:compositor.rev.bad[2]": {
-      "h": "9096b482c59e",
-      "t": "**標誌製作功能有限。**Compositor 的指南列出矩形、橢圓和線條，但沒有可用來繪製自訂形狀的鋼筆工具。"
+      "h": "4cb9823d00cd",
+      "t": "**製作標誌的功能有限。**Compositor 提供矩形、橢圓形和直線，但我們無法確認是否有繪製自訂形狀的鋼筆工具。"
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "我特別喜歡原生 Apple 晶片體驗、非破壞性工作流程、圖層式編輯，以及整體類似 Photoshop 的操作方式。"
+      "h": "624937724c76",
+      "t": "這是現代開源開發力量的驚人例子。我提出新增 Filter Layers 的建議（類似調整圖層，但可用於模糊和銳化），一天內就加入了應用程式。"
     },
     "alt:pixelmator:app:compositor.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
     },
     "alt:pixelmator:app:compositor.rev.q[1].text": {
       "h": "b833b3b6eb19",
@@ -233,16 +233,16 @@
       "t": "Compositor 的說明文件"
     },
     "alt:pixelmator:app:photocraft.intro": {
-      "h": "c55dfef9d557",
-      "t": "**PhotoCraft 的 Photoshop 風格面板適合處理多圖層作品**。開發者可透過獨立的命令列應用程式，使用 MCP 檢查文件。"
+      "h": "34ba4bf9de06",
+      "t": "**PhotoCraft 的 Photoshop 風格面板適合圖層編輯。**開發者可以透過它獨立的命令列應用程式，使用 MCP 檢視文件。"
     },
     "alt:pixelmator:app:photocraft.unique": {
       "h": "b5f91726c76b",
       "t": "在**PhotoCraft 的 Mac 應用程式**中，我們修改了海報上的城市名稱並儲存為 PSD。文字在 Photoshop 中仍可編輯。"
     },
     "alt:pixelmator:app:photocraft.good": {
-      "h": "f0471f13dee2",
-      "t": "PhotoCraft 的說明文件介紹了如何使用 CMYK 編輯供印刷的圖片，以及如何將錄製的步驟套用到一整個圖片資料夾。**文件也列出可用來製作標誌的鋼筆工具，以及適用於較舊 Intel Mac 的版本。**"
+      "h": "51d6ad701494",
+      "t": "PhotoCraft 可用 CMYK 編輯印刷檔案，也能將錄製的步驟套用到整個圖片資料夾。它還有適合製作標誌的鋼筆工具，並且**可在較舊的 Intel Mac 上執行**。"
     },
     "alt:pixelmator:app:photocraft.bad": {
       "h": "0a2bfcad98d6",
@@ -261,16 +261,16 @@
       "t": "在 PhotoCraft 中，貓頭鷹周圍畫好選取框後的樣子；頭部後方和兩耳之間仍留有背景"
     },
     "alt:pixelmator:app:photocraft.rev.intro": {
-      "h": "79c56b801c4e",
-      "t": "如果您用過 Photoshop，PhotoCraft 的面板會讓您覺得熟悉。我們在 Mac 上測試了海報編輯和去背，而「Get」會安裝網頁版應用程式。"
+      "h": "f50ad89adb4b",
+      "t": "**如果您用過 Photoshop，PhotoCraft 的面板會讓您覺得很熟悉。**我們在 Mac 應用程式中測試了海報編輯和去背功能，而「Get」會安裝網頁版。"
     },
     "alt:pixelmator:app:photocraft.rev.good[0]": {
       "h": "7ceb7c1f95ad",
       "t": "**您可以把可編輯的文字傳回 Photoshop。**我們在 PhotoCraft 中修改了一個城市名稱，之後在 Photoshop 開啟 PSD 時，仍然可以編輯文字。"
     },
     "alt:pixelmator:app:photocraft.rev.good[1]": {
-      "h": "63dd3184739e",
-      "t": "**說明文件涵蓋 CMYK 印刷，以及錄製步驟後套用到整個資料夾。**部分 Photoshop 動作無法完整載入。"
+      "h": "577895e58689",
+      "t": "您可以**用 CMYK 編輯印刷檔案**，也能錄製步驟並套用到整個資料夾。有些 Photoshop 動作無法完整載入。"
     },
     "alt:pixelmator:app:photocraft.rev.good[2]": {
       "h": "78f85ac9bd91",
@@ -345,8 +345,8 @@
       "t": "免費應用程式能開啟您的 Pixelmator 檔案嗎？"
     },
     "alt:pixelmator:compat.body": {
-      "h": "e3b983cdc502",
-      "t": "開啟 PSD 前，請先查看 Compositor 的匯入清單，了解哪些內容會改變或遺失。在我們的範本中，智慧型物件變成一般圖片，因此仍可移動，但會失去與原始檔案的連結。"
+      "h": "773b7d2dfe10",
+      "t": "**舊的 .pxd 專案請留著 Pixelmator Pro**，因為這兩款免費應用程式都無法開啟。開啟 PSD 前，請先查看 Compositor 的匯入清單，因為智慧型物件會變成一般圖片，並失去與原始檔案的連結。"
     },
     "alt:pixelmator:compat.evidence": {
       "h": "978e6f6f5c72",
@@ -381,8 +381,8 @@
       "t": "1.9.5 版通過 10 個，共 19 個"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "623390447b15",
-      "t": "Compositor 2.1.1 無法讀取 10 個 PXD 檔案中的任何一個。在 1.9.5 版中通過的 10 個 PSD，開啟後都變得較難編輯。我們尚未在 2.1.1 版重做這項測試。"
+      "h": "c4e0b2e64ddd",
+      "t": "**Compositor 無法開啟 10 個 PXD 檔案中的任何一個。**您可以改用 Pixelmator Pro 匯出 PSD 副本，不過 1.9.5 成功開啟的 10 個 PSD 檔案，編輯性都變差了（未在 2.1.1 測試）。"
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
@@ -393,8 +393,8 @@
       "t": "通過 16 個，共 19 個（網頁版）"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "d90b92dffe34",
-      "t": "PhotoCraft 網頁版 (0.24.6) 無法讀取我們的 10 個 PXD 檔案。我們另外在該應用程式中測試 PSD，也在 Mac 上測試海報文字是否可編輯。"
+      "h": "7b472e55f209",
+      "t": "**PhotoCraft 無法開啟 10 個 PXD 檔案中的任何一個。**請透過 PSD 副本移轉作品，並先檢查分層範本再決定是否使用。"
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -408,13 +408,97 @@
       "h": "37edf03c6c73",
       "t": "黑白和亮度操作片段展示的是 PhotoCraft 網頁版。"
     },
+    "orig:pixelmator:plans": {
+      "h": "ef4aa840f60f",
+      "t": "您可以**一次付費 $49.99 購買 Mac 版 Pixelmator Pro**，或訂閱 Apple Creator Studio，每月 $12.99 或每年 $129。訂閱版應用程式包含 Warp。\n\nApple 在 2026 年 4 月推出 Mac 買斷版應用程式 3.8 版。我們測試的是訂閱版 5.0 版。\n\n美國價格查詢日期：2026 年 12 月。"
+    },
+    "orig:pixelmator:guideLink": {
+      "h": "272bc10d70d7",
+      "t": "比較免費的 Pixelmator Pro 替代方案"
+    },
+    "orig:pixelmator:win.alt": {
+      "h": "fef2ff91350a",
+      "t": "Apple Creator Studio 中 Pixelmator Pro 5.0 的 Deep Sky 海報，左側列出七個圖層，右側顯示 Arrange 控制項"
+    },
+    "orig:pixelmator:slides[0].alt": {
+      "h": "fef2ff91350a",
+      "t": "Apple Creator Studio 中 Pixelmator Pro 5.0 的 Deep Sky 海報，左側列出七個圖層，右側顯示 Arrange 控制項"
+    },
+    "orig:pixelmator:slides[1].alt": {
+      "h": "0a96db170fb3",
+      "t": "Pixelmator Pro 5.0 中一隻已移除背景的鵰鴞，羽毛後方顯示棋盤格"
+    },
+    "orig:pixelmator:slides[2].alt": {
+      "h": "1ed4a12b8115",
+      "t": "Pixelmator Pro 5.0 中的 Deep Sky 海報，兩排色彩樣式下方開啟 Curves 圖表"
+    },
+    "orig:pixelmator:slides[3].alt": {
+      "h": "bd4c4bbf9aed",
+      "t": "Pixelmator Pro 5.0 中選取的 Deep Sky 標題，右側顯示字型、大小和行高"
+    },
+    "orig:pixelmator:slides[4].alt": {
+      "h": "70e4f8b796c5",
+      "t": "Pixelmator Pro 5.0 中的蝴蝶照片，右側開啟 Hue、Saturation 和 Vibrance 控制項"
+    },
+    "orig:pixelmator:ch[0].fit": {
+      "h": "dd2d5c52cc55",
+      "t": "適合在 Mac、Windows 或 Linux 上使用的老牌免費編輯器"
+    },
+    "orig:pixelmator:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "適合繪圖和數位繪畫"
+    },
+    "orig:pixelmator:ch[2].fit": {
+      "h": "d840f4a07d5e",
+      "t": "適合在瀏覽器中快速編輯 PSD"
+    },
+    "orig:pixelmator:perf.summary": {
+      "h": "cde7d36c0ea7",
+      "t": "**Pixelmator Pro 開啟和縮放大型 PSD 的速度較快**，因此您能少等一會兒就開始編輯。Compositor 匯出 PNG 約快一秒。\n\n我們計時的 Compositor 版本比大部分功能檢查時使用的版本舊。這次比較未包含 PhotoCraft。"
+    },
+    "orig:pixelmator:perf.scope": {
+      "h": "2b4574c24087",
+      "t": "使用一張大型雙圖層圖片完成三項工作的中位時間，每項工作測試三輪 · 2026 年 12 月 25 日"
+    },
+    "orig:pixelmator:perf.method": {
+      "h": "f38db23f8cb5",
+      "t": "2026 年 12 月 25 日，我們在兩台同型號的 Mac mini 上分別測試各應用程式（M4、10 核心、16 GB 記憶體、macOS 26.6.2）。我們使用 App Store 版 Pixelmator Pro 5.0，以及獨立測試副本中的 Compositor 1.9.5。這個頁面的大部分檢查使用 Compositor 2.1.1，我們尚未為該版本計時。每個應用程式各項工作都做三次，取中間值。圖片停止變化或檔案完成時，計時就停止。每項工作有十分之一秒的寬限時間，不扣分；只有至少一個應用程式耗時一秒以上的工作才計入。圖片是我們自行製作的 PSD，尺寸為 10,240 × 7,680 像素，含兩個圖層。開啟和縮放時，我們會點選另一個圖層，確認應用程式恢復回應。匯出則從第一次點擊開始計時，直到 PNG 完整寫入為止。輸入檔案位置不計時，啟動應用程式也不計時。開始計時開啟檔案前，應用程式已開啟過這張圖片和另一張圖片。我們檢查了每項結果：PNG 的每個像素都必須和原圖相同，縮小後的圖片則必須尺寸正確並保留兩個圖層。這次測試未包含 PhotoCraft。"
+    },
+    "orig:pixelmator:perf.limits": {
+      "h": "9c8e24979493",
+      "t": "兩個應用程式分別在兩台 Mac 上執行，Compositor 所在的 Mac 寫入磁碟約慢 5%。將任一應用程式的時間調快或調慢 5%，評級字母都不會改變。每項工作有十分之一秒的寬限時間。如果改成每次點擊都計入，而不是每項工作計入，Compositor 會拿到 A，Pixelmator Pro 仍是 B。如果 Pixelmator Pro 的圖片完成時間真的比我們測得的晚 0.06 秒，Compositor 就會拿到 A。縮放時，我們在兩個應用程式都選用 Nearest Neighbor。Pixelmator Pro 通常使用 Bilinear，我們在每輪測試前都切回該設定。選擇縮放方式不計入任一應用程式的時間。圖片完成後，我們等了兩秒才點選另一個圖層，這段等待時間不計入。Compositor 右下角會顯示小型的「Working...」提示。它不在我們觀察的範圍內，因此計時不會等它消失。Compositor 匯出的 PNG 有第四個透明度通道，Pixelmator Pro 則沒有。兩者的每個像素都完全不透明。"
+    },
+    "orig:pixelmator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式和每次測試結果"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.heading": {
+      "h": "9c998db04391",
+      "t": "快速畫出的曲線會平滑嗎？"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.body": {
+      "h": "48a742f8d760",
+      "t": "**在 Mac 版 PhotoCraft 中，筆刷大小會影響效果。**使用較大的柔邊筆刷能畫出平滑筆觸。使用較小的硬邊筆刷快速畫圈，線條就會斷成一小段一小段的直線。我們使用滑鼠測試，因此無法據此判斷手寫筆的表現。"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.img[0].alt": {
+      "h": "893b52e96699",
+      "t": "PhotoCraft 中同樣的圓圈，上方可見轉角，下方則是同樣柔和的波浪線"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.img[1].alt": {
+      "h": "d41af8499c65",
+      "t": "PhotoCraft 圓圈的局部放大圖，可見由短直線段組成"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.credit[0]": {
+      "h": "4dabf5d903d5",
+      "t": "回報更多位置的滑鼠或手寫筆，或許能畫出更平滑的曲線。"
+    },
     "cmp:pixelmator:gridIntro": {
-      "h": "2d928867283c",
-      "t": "三款應用程式都能處理日常工作：圖層、遮色片、文字、調整色彩，以及儲存 PNG。**只有 Pixelmator Pro 提供現成範本**，訂閱版也有 AI 放大功能。PhotoCraft 可直接編輯 CMYK 檔案，而且是這裡唯一正式支援 Windows 和 Linux 的應用程式。"
+      "h": "8712b70f97a7",
+      "t": "**只有 Pixelmator Pro 提供現成範本**，而訂閱版還有 AI 放大功能。三款應用程式都支援圖層、遮色片、文字、色彩調整和 PNG 匯出。\n\nPhotoCraft 可直接編輯 CMYK 檔案，也是這裡唯一提供官方 Windows 和 Linux 版本的應用程式。"
     },
     "cmp:pixelmator:takeaway": {
-      "h": "479f7e7fa227",
-      "t": "**如果您已經擁有 Pixelmator Pro，而且用得順手，就繼續使用。**您已經付過一次費用，而且兩款免費應用程式都沒有它的現成範本。如果您只想用 Warp，Compositor 和 PhotoCraft 都列有免費版本。\n\n如果您要做簡單的海報、封面和修圖，可以選 Compositor。它的面板比 PhotoCraft 少，比較容易上手，但需要搭載 Apple silicon 且執行 macOS 26 或更新版本的 Mac。請保留 Compositor 專案，因為儲存成 PSD 時，文字會轉成像素。\n\n如果您會交換 Photoshop 檔案，或也使用 Windows 或 Linux，可以選 PhotoCraft。我們在 PhotoCraft Mac 應用程式中編輯海報後，新文字在 Photoshop 中仍可編輯。也請仔細檢查去背結果：Mac 應用程式在貓頭鷹羽毛周圍留下背景。它目前仍處於早期 alpha 階段，請保留備份。"
+      "h": "82ed8c55b140",
+      "t": "**如果您仍需要重新開啟舊的 .pxd 專案，或仰賴 Pixelmator Pro 的現成範本，請保留 Pixelmator Pro。**這兩款免費編輯器都無法直接開啟 Pixelmator Pro 檔案。\n\n如果您已經付過一次費用，而且應用程式能滿足需求，就繼續使用吧。若只需要 Warp，兩款免費應用程式都有免費選項。\n\n**如果您使用配備 Apple 晶片且搭載 macOS 26 或更新版本的 Mac，想快速修圖、製作海報和封面，請選 Compositor。**它需要學習的面板較少，但請保留原始專案，因為匯出 PSD 時，文字會變成像素。\n\n**如果您經常交換 Photoshop 檔案，或也使用 Windows 或 Linux，請選 PhotoCraft。**在 PhotoCraft 的 Mac 應用程式中，文字仍可編輯，但去背需要修整；開發者也仍將它稱為早期 alpha 版，因此請保留備份。"
     },
     "cmp:pixelmator:method": {
       "h": "be909e1bc326",
@@ -545,12 +629,12 @@
       "t": "他們希望**儲存和復原更順暢**、增加更多編輯工具，並支援較舊版本的 macOS。"
     },
     "cmp:pixelmator:fb[1].q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "我特別喜歡它原生支援 Apple Silicon、非破壞式工作流程、圖層編輯，以及整體類似 Photoshop 的操作方式。"
+      "h": "624937724c76",
+      "t": "這是現代開源開發實力的絕佳例子：我提出新增濾鏡圖層的需求（就像調整圖層，但用於模糊和銳化），不到一天就加進應用程式了。"
     },
     "cmp:pixelmator:fb[1].q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition，2026"
     },
     "cmp:pixelmator:fb[1].q[1].text": {
       "h": "b833b3b6eb19",
@@ -565,20 +649,20 @@
       "t": "大家喜歡它用起來**熟悉又輕巧**，而且日常編輯完全免費。"
     },
     "cmp:pixelmator:fb[2].miss": {
-      "h": "20716e15571d",
-      "t": "也有人遇到**筆刷不順手、文字編輯笨拙**和功能不足的問題。"
+      "h": "2bce3f2ab004",
+      "t": "其他人則遇到**當機、筆刷不順手、文字編輯笨拙**和功能缺漏等問題。"
     },
     "cmp:pixelmator:fb[2].q[0].text": {
-      "h": "04afe5899e7e",
-      "t": "我下載了 PhotoCraft……之後就沒再回頭。它免費、用起來熟悉，而且具備我需要的所有功能。"
+      "h": "0e6a6dd56e5a",
+      "t": "……我下載了 PhotoCraft……之後就沒回頭用別的了。它免費、用起來熟悉，而且能滿足我的所有需求。"
     },
     "cmp:pixelmator:fb[2].q[0].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "a86d2c99cf52",
-      "t": "**Pixelmator Pro 開啟和調整大型 PSD 的速度更快**，因此您不用等那麼久就能開始編輯。Compositor 匯出 PNG 則快了約一秒。\n\n我們測試的是 Compositor 1.9.5，比大多數功能檢查時使用的版本舊。這次比較沒有納入 PhotoCraft。"
+      "h": "cde7d36c0ea7",
+      "t": "**Pixelmator Pro 開啟和縮放大型 PSD 的速度較快**，因此您能少等一會兒就開始編輯。Compositor 匯出 PNG 約快一秒。\n\n我們計時的 Compositor 版本比大部分功能檢查時使用的版本舊。這次比較未包含 PhotoCraft。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "1492a20215df",
@@ -637,8 +721,8 @@
       "t": "如果我主要編輯 RAW 照片呢？"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "edfd01a9cf99",
-      "t": "**可以考慮 LightCraft 的 Mac 應用程式。**它是免費的照片整理和編輯應用程式，而這裡介紹的編輯器主要用於處理單張圖片。在 LightCraft 0.23.0 網頁版中，使用 42 百萬像素 RAW 照片測試的 8 批次，有 6 批次發生當機。匯出單張 45 百萬像素以上的 RAW 照片時，也每次都會當機。"
+      "h": "1ed390308f75",
+      "t": "**不妨改用 LightCraft 的 Mac 應用程式。**它是免費的整理與編輯照片應用程式，而這裡介紹的編輯器都是為單張圖片設計的。\n\n在 LightCraft 的網頁版中，我們用 42 百萬像素 RAW 照片測試了 8 批次，其中 6 批次當機；所有 45 百萬像素以上的匯出也都失敗。"
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
@@ -659,6 +743,26 @@
     "gr:alternatives/pixelmator:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "alt:pixelmator:orig.rev.intro": {
+      "h": "edecaeb65dec",
+      "t": "**Pixelmator Pro 在一款 Mac 應用程式中結合照片編輯、去背和海報範本**，可以一次買斷，也能透過 Apple Creator Studio 訂閱。"
+    },
+    "alt:pixelmator:app:photocraft.rev.q[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft 非常不穩定，我工作時它常會意外關閉。最常發生在我選取兩個圖層並合併時。"
+    },
+    "alt:pixelmator:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "cmp:pixelmator:fb[2].q[1].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft 非常不穩定，我工作時它常會意外關閉。最常發生在我選取兩個圖層並合併時。"
+    },
+    "cmp:pixelmator:fb[2].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     }
   }
 }

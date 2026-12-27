@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "52dcf5ed2111",
-      "t": "**Conductor** 會為每個程式設計任務建立一份獨立的專案副本。**Emdash** 在 Mac、Windows 和 Linux 上會自動免費完成這件事，**T3 Code** 則提供獨立 worktree 作為選項。若要闔上筆電繼續工作，必須使用 Conductor 的付費 Cloud 方案；**免費應用程式需要您自己的電腦保持開機**。"
+      "h": "863aa4df413e",
+      "t": "Conductor 會在 Mac 上為每個編碼代理建立一份專案副本。如果改用免費的開放原始碼替代方案，**您能保留按任務分開處理的工作流程，同時維持精緻的使用體驗嗎？**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "t": "**T3 Code 會列出對話，Conductor 和 Emdash 則會以工作區列出任務。** Conductor 把 pull request 放在聊天旁邊，讓您在合併前查看還有哪些事項尚未完成。當代理需要回覆時，T3 Code 會把對話移回最上方。Emdash 會為每個任務建立一份專案副本，並在同一個視窗中顯示變更和 pull request。"
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "t": "Conductor 是一款 Mac 應用程式，可讓您管理一組程式設計代理，從提出需求到合併 pull request 都能完成。"
+      "h": "7f14c450eae9",
+      "t": "Conductor 是一款 Mac 應用程式，可管理一組編碼代理，**從第一個需求到合併提取要求**。"
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",
@@ -21,12 +21,12 @@
       "t": "Conductor 中開啟的結帳頁面設計，其中一個步驟附有留言，旁邊則是發布連結的面板"
     },
     "alt:conductor:orig.rev.intro": {
-      "h": "440287523e68",
-      "t": "**Conductor 是 Mac 上最順手的工具，能協助您管理代理 worktree，直到 pull request 合併；不過雲端執行需額外付費，也有使用者回報應用程式當機和重新啟動的問題。**"
+      "h": "30817896c440",
+      "t": "**Conductor 是在 Mac 上管理代理工作樹並一路合併拉取請求最流暢的選擇**，但雲端執行需要額外付費，而且有使用者回報當機和重新啟動的情況。"
     },
     "alt:conductor:orig.rev.good[0]": {
-      "h": "3b6f40beaf4b",
-      "t": "**您可以同時執行兩個版本的應用程式。** Conductor 的說明文件指出，每個本機工作區都有自己的專案副本，以及執行伺服器時專用的一組連接埠。"
+      "h": "ee464b9e9f97",
+      "t": "**您可以同時執行兩個版本的應用程式。**Conductor 表示，每個本機工作區都有自己的專案副本，以及一組供伺服器使用的連接埠。"
     },
     "alt:conductor:orig.rev.good[1]": {
       "h": "1136b09dd2b9",
@@ -121,8 +121,8 @@
       "t": "Conductor 的隱私說明"
     },
     "alt:conductor:app:t3.intro": {
-      "h": "4c3ae5af7c06",
-      "t": "T3 Code 是一款開源應用程式，能將電腦上的程式設計代理集中在一個視窗中，也讓您能用手機接著處理。"
+      "h": "860d5b8bdc81",
+      "t": "T3 Code 是一款開源應用程式，能把您的程式設計代理集中在一個視窗中，並且**讓您從手機繼續工作**。"
     },
     "alt:conductor:app:t3.slides[0].alt": {
       "h": "428370c913cd",
@@ -137,16 +137,16 @@
       "t": "iPad 上的 T3 Code，左側顯示多個專案的對話，右側顯示任務摘要"
     },
     "alt:conductor:app:t3.rev.intro": {
-      "h": "57bcba688226",
-      "t": "**T3 Code 適合想在桌面和手機上使用同一個免費收件匣的開發者；不過它仍是測試版，而且需要讓電腦保持開機。**"
+      "h": "0efe7dc43065",
+      "t": "**T3 Code 適合想在桌機和手機共用一個免費收件匣的開發者**，不過目前仍是測試版，而且需要讓電腦保持開機。"
     },
     "alt:conductor:app:t3.rev.good[0]": {
-      "h": "447082e8da03",
-      "t": "**您可以先把任務擱置，不必停止執行。** T3 Code 的指南指出，延後處理的對話會繼續執行；如果代理需要回覆，對話也會提前回到收件匣。"
+      "h": "8d36ff17626f",
+      "t": "**您可以暫停一項工作，但不必停止它。**T3 Code 表示，延後的對話會繼續執行；如果代理需要您回答，對話會提早重新出現。"
     },
     "alt:conductor:app:t3.rev.good[1]": {
-      "h": "bb1758648344",
-      "t": "**您可以在聊天進行中更換代理。** T3 Code 的說明文件指出，較長的對話會被縮短，附件也不會帶過去，因此請重新傳送下一個代理需要的檔案。"
+      "h": "263f37c0cf8d",
+      "t": "**您可以在聊天中途更換代理。**T3 Code 表示，長對話會被縮短，附件也不會保留，因此新代理需要的檔案請重新傳送。"
     },
     "alt:conductor:app:t3.rev.good[2]": {
       "h": "5e1ed632d685",
@@ -233,8 +233,8 @@
       "t": "T3 Code 的使用資料說明"
     },
     "alt:conductor:app:emdash.intro": {
-      "h": "eb634515e373",
-      "t": "Emdash 是一款免費的開源桌面應用程式，可在 Mac、Windows 和 Linux 上並排執行程式設計代理，每個代理都使用自己的專案副本。"
+      "h": "86740c5bf7a5",
+      "t": "Emdash 是一款免費的開源桌面應用程式，**會在各自獨立的專案副本中執行每個程式設計代理**。"
     },
     "alt:conductor:app:emdash.slides[0].alt": {
       "h": "e95b1eb97f45",
@@ -249,8 +249,8 @@
       "t": "這些變更是我們手動完成的，沒有使用 AI 代理。"
     },
     "alt:conductor:app:emdash.rev.intro": {
-      "h": "ca5487dc87f6",
-      "t": "**在 Mac、Windows 和 Linux 上，只要您一次只處理一個儲存庫，也不需要手機應用程式，Emdash 就是最接近 Conductor「每項任務使用獨立工作區」功能的免費替代選擇。**"
+      "h": "939e10ba2373",
+      "t": "**只要您一次只處理一個程式碼儲存庫，且不需要手機應用程式，Emdash 就是最接近 Conductor 的免費替代品，能為每項工作建立獨立工作區。**"
     },
     "alt:conductor:app:emdash.rev.good[0]": {
       "h": "1323b3963468",
@@ -329,8 +329,8 @@
       "t": "Emdash 的遠端專案功能"
     },
     "alt:conductor:compat.table.takeaway": {
-      "h": "a2e776981fdc",
-      "t": "先在每個工作區提交或推送變更，再用新應用程式開啟相同專案。"
+      "h": "abbdcacedbeb",
+      "t": "先在各工作區提交或推送變更，然後**在新應用程式中開啟相同的 Git 專案**。"
     },
     "alt:conductor:compat.table.caption": {
       "h": "b3b710b774f7",
@@ -357,8 +357,8 @@
       "t": "需要一台持續開機的電腦"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "bd4a46f68d16",
-      "t": "代理建立副本時會略過設定指令碼，除非該代理有 Full access。您可以匯入近期的 Claude Code 和 Codex 對話，但我們尚未測試從 Conductor 開始的對話是否也能匯入。"
+      "h": "74d353f7807a",
+      "t": "**代理建立副本時不會執行設定指令碼**，除非該代理擁有完整存取權。您可以匯入近期的 Claude Code 和 Codex 對話，但我們沒有試過匯入在 Conductor 中開始的聊天。"
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -369,16 +369,44 @@
       "t": "需要遠端電腦"
     },
     "alt:conductor:compat.table.row[1].c[2]": {
-      "h": "2a27535ae084",
-      "t": "每個 Emdash 專案只能包含一個儲存庫。設定指令需放在 Emdash 自己的設定檔中，而且 .env 檔案不會再自動複製到每項任務，因此請在設定檔中列出這些檔案。"
+      "h": "c1e17550698e",
+      "t": "每個 Emdash 專案只包含一個儲存庫。設定指令要放在 Emdash 專用的設定檔中，而且 **.env 檔案不會再自動複製到每項任務中**，因此請在那裡列出這些檔案。"
     },
     "alt:conductor:cred[0].text": {
-      "h": "23147733862c",
-      "t": "Emdash 任務清單：這些變更是我們手動完成的，沒有使用 AI 代理。"
+      "h": "42029fb75c8c",
+      "t": "Emdash 圖片：使用虛構商店的展示範例。"
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "Conductor 可在您的 Mac 上免費使用，每個代理可使用您自己的方案或金鑰。Conductor Cloud 需要付費方案，其公開頁面未列出價格。資料查核於 2026 年 12 月。"
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "查看 Conductor 的替代方案"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductor 視窗顯示工作區清單、聊天中已完成的要求，以及綠色的 Ready to merge 橫幅"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductor 中開啟的結帳設計，其中一步有留言，旁邊有可發布連結的面板"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "t": "適合想找另一款可平行執行編碼代理的開源應用程式"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "t": "適合想在 Mac 終端機中使用垂直分頁執行代理"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "t": "適合想留在終端機中管理多個代理"
     },
     "cmp:conductor:gridIntro": {
-      "h": "c4c701d144ba",
-      "t": "**主要差異在於 Conductor Cloud。** 使用 Pro 方案時，您的代理會在代管電腦上執行。Pro 使用者可以互相分享工作區。即時協作需要 Team 方案，目前僅限受邀使用。T3 Code 和 Emdash 都不會替您在代管電腦上執行代理，兩者都需要您自己的電腦持續開機。如果您只在自己的電腦上執行代理，T3 Code 免費提供幾乎所有功能，而 Emdash 則具備 Conductor 自動建立獨立副本的功能。"
+      "h": "02d53a9044c9",
+      "t": "**主要差異是 Conductor Cloud**。付費方案會在代管電腦上執行代理，並允許 Pro 使用者分享工作區（即時協作需要受邀才能加入 Team 方案）。\n\nT3 Code 和 Emdash 都不提供雲端電腦，因此都需要您自己的電腦保持開機。在自己的電腦上使用時，T3 Code 幾乎所有功能都免費提供，而 Emdash 則能像 Conductor 一樣自動建立獨立副本。"
     },
     "cmp:conductor:takeaway": {
       "h": "b031cad29071",
@@ -441,12 +469,12 @@
       "t": "Conductor 提供 iPhone 應用程式。T3 Code 提供 iPhone 和 Android 應用程式。我們沒有找到 Emdash 的手機應用程式。"
     },
     "cmp:conductor:fb[0].love": {
-      "h": "0f8b48d47213",
-      "t": "一位使用者寫道：「介面簡潔漂亮、使用體驗出色，整體操作非常流暢」，並稱這是「生產力大幅提升」。另一位使用者則認為，每個代理都會自動取得專案副本，這是「最關鍵的功能」。"
+      "h": "31fbd2da0d9c",
+      "t": "**介面流暢，並會自動建立 worktrees。**一位使用者寫道：「介面美觀俐落、使用體驗很好，整體操作流暢」，並稱它是「大幅提升生產力的工具」。另一位使用者則表示，每個代理都會自動取得專案副本，這是「最關鍵的功能」。"
     },
     "cmp:conductor:fb[0].miss": {
-      "h": "e17c4172055e",
-      "t": "開放性與穩定性。「我不想放棄自由，變得過度依賴封閉原始碼」，一位使用者如此表示，雖然他原本喜歡這款應用程式。一位早期使用者因為筆電「每天都得重新啟動兩次」而停止使用。"
+      "h": "623e82949ca1",
+      "t": "**開放性和穩定性。**一位使用者表示：「我不想放棄自由，變得高度依賴封閉原始碼」，但也提到自己仍喜歡這款應用程式。一位早期使用者則因筆電「每天需要重新開機兩次」而停止使用。"
     },
     "cmp:conductor:fb[0].q[0].text": {
       "h": "b7cde7cbd45c",
@@ -481,12 +509,12 @@
       "t": "Hacker News，2026 年"
     },
     "cmp:conductor:fb[1].love": {
-      "h": "ef528a7d22b6",
-      "t": "可處理多種任務。有人說「能夠結束或暫停討論串真是太好了」。一位「用了 Conductor 一陣子的重度使用者」現在稱 T3 Code「很出色」。"
+      "h": "a22dc33a4215",
+      "t": "**同時管理多項工作。**一位使用者表示：「能暫停或延後討論串真的很方便」。一位「長期重度使用 Conductor 的使用者」現在則稱 T3 Code「非常出色」。"
     },
     "cmp:conductor:fb[1].miss": {
-      "h": "cdafb66eac66",
-      "t": "一位轉換使用者很懷念 Conductor 輕鬆整理已完成工作的方式，仍會另外開啟編輯器「只是為了跳到定義」。T3 Code 的公開問題清單中有人回報錯誤和速度變慢。一位使用者短暫試用後覺得「錯誤太多」，也有人反對預設開啟使用情況回報。"
+      "h": "c738c18fd368",
+      "t": "**清理工作、程式碼導覽和早期錯誤。**一位轉用其他工具的使用者懷念 Conductor 輕鬆清理已完成工作的功能，現在仍會「只為了跳到定義」而另外開啟編輯器。一位使用者短暫試用後覺得它「錯誤太多」，也有人不滿使用量回報預設為開啟。"
     },
     "cmp:conductor:fb[1].q[0].text": {
       "h": "30f6d1c2deb7",
@@ -525,8 +553,8 @@
       "t": "Conductor 要停止營運了嗎？"
     },
     "cmp:conductor:qa[0][1]": {
-      "h": "beac4a9177fc",
-      "t": "不會。2026 年 11 月，Conductor 表示將加入 Meta，並關閉雲端服務。11 月 13 日，Conductor 宣布「Conductor 不會停止營運」。其網站上較舊的頁面仍寫著雲端服務將關閉。"
+      "h": "dbfb0fb097c7",
+      "t": "**沒有。**2026 年 11 月，它表示將加入 Meta 並關閉雲端服務，之後又在 November 13 宣布「Conductor 不會停止營運」。網站上的一個舊頁面仍寫著雲端服務將關閉。"
     },
     "cmp:conductor:qa[0][2]": {
       "h": "47c53690c5c3",
@@ -537,8 +565,8 @@
       "t": "我可以在 T3 Code 或 Emdash 使用 Claude 或 ChatGPT 方案嗎？"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "ad7d60309ccd",
-      "t": "可以。T3 Code 會執行您已登入的 Claude Code 或 Codex。Emdash 會尋找您電腦上已安裝的代理程式，也能使用您自己的方案來執行。"
+      "h": "86943f4ae668",
+      "t": "**可以。**T3 Code 會執行您已登入的 Claude Code 或 Codex；Emdash 會尋找您機器上已安裝的代理，也能使用您自己的方案來執行。"
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -549,8 +577,8 @@
       "t": "Emdash 免費嗎？"
     },
     "cmp:conductor:qa[2][1]": {
-      "h": "365a618e3cbe",
-      "t": "是。桌面應用程式免費且為開放原始碼，您不必註冊 Emdash 帳戶也能開始使用。代理程式訂閱費用另計。開發商的團隊與雲端產品是獨立服務，目前採候補名單制。"
+      "h": "866beed8badd",
+      "t": "**可以。**桌面應用程式免費且開源，您不必先建立 Emdash 帳戶就能開始使用。代理訂閱費用另計，其開發者的團隊和雲端產品目前採候補名單制。"
     },
     "cmp:conductor:qa[2][2]": {
       "h": "cb58f7de9e20",
@@ -561,8 +589,8 @@
       "t": "這些應用程式有內含 AI 模型嗎？"
     },
     "cmp:conductor:qa[3][1]": {
-      "h": "fdb36ed7707b",
-      "t": "Emdash 和 T3 Code 都沒有。Conductor 提供一個免費的 Meta 模型，可在 Mac 上執行工作；其他情況則使用您自己的方案。"
+      "h": "f2bc2cfff827",
+      "t": "**只有 Conductor 內含模型。**Emdash 和 T3 Code 使用您自己的方案；Conductor 則提供一個免費的 Meta 模型，供您在 Mac 上工作。"
     },
     "cmp:conductor:qa[3][2]": {
       "h": "47c53690c5c3",
@@ -573,8 +601,8 @@
       "t": "代理程式在變更內容前會先詢問嗎？"
     },
     "cmp:conductor:qa[4][1]": {
-      "h": "cf6438671769",
-      "t": "不一定。T3 Code 預設允許代理程式自由執行，您也可以選擇更嚴格的模式。Conductor 會在某些操作前詢問，但它的代理程式和您一樣能存取 Mac，因此重要檔案需要備份。"
+      "h": "fc77d341b049",
+      "t": "**不一定。**T3 Code 預設允許代理自由執行，但您可以選擇更嚴格的模式。Conductor 可以在某些操作前詢問，但代理擁有與您相同的 Mac 存取權，因此重要檔案需要備份。"
     },
     "cmp:conductor:qa[4][2]": {
       "h": "bce916778ee6",
@@ -585,8 +613,8 @@
       "t": "我的程式碼會傳到 T3 Code 的伺服器嗎？"
     },
     "cmp:conductor:qa[5][1]": {
-      "h": "d35add452eff",
-      "t": "開發商表示不會。您的程式碼會從電腦傳送到您所使用代理程式所屬的公司。"
+      "h": "3e5ee93eb7e5",
+      "t": "**其開發者表示不會。**您的程式碼會從電腦傳送到您所使用的代理服務公司。"
     },
     "cmp:conductor:qa[5][2]": {
       "h": "b17165c0060d",
@@ -621,8 +649,8 @@
       "t": "未測試"
     },
     "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "我們還沒比較 T3 Code 和 Emdash 的執行時間。"
+      "h": "26e3de8e843b",
+      "t": "我們無法讓 T3 Code 和 Emdash 使用相同的一套步驟，因此沒有可供比較的時間。"
     },
     "gr:alternatives/conductor:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
@@ -637,8 +665,8 @@
       "t": "未測試"
     },
     "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "d77df68832e1",
-      "t": "我們還沒比較 T3 Code 和 Emdash 的執行時間。"
+      "h": "26e3de8e843b",
+      "t": "我們無法讓 T3 Code 和 Emdash 使用相同的一套步驟，因此沒有可供比較的時間。"
     },
     "gr:alternatives/conductor:Emdash:Performance.st": {
       "h": "51e3a01219f2",

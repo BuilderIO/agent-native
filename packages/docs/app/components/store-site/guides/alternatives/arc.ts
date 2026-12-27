@@ -141,10 +141,10 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             kind: "good",
-            text: "…I switched to Zen and it was almost feature complete for what I needed and haven't looked back.",
-            emphasis: "almost feature complete for what I needed",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50755100",
+            text: "Works phenomenal on my older machine (surprisingly). At first I turned my nose up at all of the mods, but now that I've tried some I'm hooked.",
+            emphasis: "Works phenomenal on my older machine",
+            source: "Flathub, 2026",
+            url: "https://flathub.org/apps/app.zen_browser.zen",
           },
           {
             kind: "bad",
@@ -155,10 +155,10 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            text: "I've been trying zen browser as an alternative but many features are missing.",
-            emphasis: "many features are missing",
-            source: "Hacker News, 2026",
-            url: "https://news.ycombinator.com/item?id=50202021",
+            text: "Zen has a really nice ui and lots of QOL features, but unfortunately there's some issues with it not using hardware decoding, and missing support for codecs on fedora (where regular firefox seems to get them fine) This causes it to lag like crazy on some websites.",
+            emphasis: "lag like crazy on some websites",
+            source: "Flathub, 2026",
+            url: "https://flathub.org/apps/app.zen_browser.zen",
           },
         ],
         questions: [
@@ -251,10 +251,10 @@ export const arcAlternatives: AlternativesGuide = {
           },
           {
             kind: "bad",
-            emphasis: "Cloudflare protection layers now have started to pop up",
-            text: "Many websites that didn't show me those captchas and Cloudflare protection layers now have started to pop up on a regular basis.",
-            source: "Hacker News, 2025",
-            url: "https://news.ycombinator.com/item?id=44597599",
+            emphasis: "got annoyed by how slow it has become",
+            text: "I've been using Brave Browser for personal use since maybe 2019, and just this week finally got annoyed by how slow it has become and have moved to Firefox.",
+            source: "Mastodon, 2026",
+            url: "https://mstdn.party/@zed/117405235511233951",
           },
           {
             kind: "bad",

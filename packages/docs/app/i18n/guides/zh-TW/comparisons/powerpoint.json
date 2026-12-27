@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "21221a6672c1",
-      "t": "想更新現有的 PowerPoint 簡報，可以試試 DeckCraft；想和團隊一起編輯，可以試試 Google Slides；想用程式碼代理程式製作新簡報，可以試試 Open Slide。**如果您的簡報有影片或複雜動畫，請繼續使用 PowerPoint。**"
+      "h": "967c7b2b3ad6",
+      "t": "如果您改用其他應用程式發表下一場簡報，舊 PowerPoint 投影片中的**影片和動畫**會怎麼樣？"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -149,8 +149,8 @@
       "t": "**演出本身是弱點。**人們回報影片啟動不了、空白鍵停止前進投影片、私人備註在共用畫面可見。請在你要簡報的那台電腦上排練。"
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "1b61a6ff4c4e",
-      "t": "**預期要修某些投影片。**已發布簡報在網頁版失敗時，常見錯誤是文字換行到多出一行，符號顯示為空方塊。"
+      "h": "f6df8749bc15",
+      "t": "**展示前請檢查標題和符號。**在 DeckCraft 網頁編輯器中，有些文字多換了一行，有些符號則顯示成空白方框。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -165,16 +165,16 @@
       "t": "轉場看起來卡頓、延遲，不如預期流暢。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].text": {
       "h": "47824299be04",
       "t": "我想顯示大學講師的一份簡報，但它在 DeckCraft 中顯示不正確，而在 MS Powerpoint 中是完美的。"
     },
     "alt:powerpoint:app:deckcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
       "h": "18be10b366af",
@@ -261,8 +261,8 @@
       "t": "Open Slide 在你已用 Claude Code 或 Codex 工作時最合理，它的 AI 那一面需要終端機版，不是 Get 安裝的那一版。"
     },
     "alt:powerpoint:app:openslide.rev.good[0]": {
-      "h": "654b6e26317c",
-      "t": "**你可以一次交一份修改清單。**Open Slide 的文件說，終端機版中你把備註釘在投影片上，代理程式會一起處理它們。"
+      "h": "310e9975be2b",
+      "t": "**您可以一次交付一份修改清單。**在終端機版本中，將備註釘選到想修改的投影片，代理程式就能一起逐項處理。"
     },
     "alt:powerpoint:app:openslide.rev.good[1]": {
       "h": "eceb66cd1ff8",
@@ -289,16 +289,16 @@
       "t": "目前匯出視覺上沒問題，只是產生 .pptx 之後表格很難編輯…"
     },
     "alt:powerpoint:app:openslide.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:openslide.rev.q[1].text": {
       "h": "0a7b1ee5b419",
       "t": "當多人在同一個自託管 Open Slide 實例上審閱一份簡報時，很難分辨誰留了哪則留言。"
     },
     "alt:powerpoint:app:openslide.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:powerpoint:app:openslide.rev.qa[0].q": {
       "h": "017394ee1fb4",
@@ -453,8 +453,8 @@
       "t": "可開啟，但有遺失"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "c8e26b00adac",
-      "t": "DeckCraft 網頁版 0.20.0 中，19 份簡報有 12 份在我們檢查的投影片上看起來正確。回到 PowerPoint，19 份都保留了編輯，18 份看起來正確。舊 .ppt 檔案在 DeckCraft 中會遺失動畫、聲音和影片。"
+      "h": "aa595b4ffd0f",
+      "t": "在 DeckCraft 網頁編輯器中，我們檢查的投影片裡，19 份簡報有 12 份看起來正常。回到 PowerPoint 後，19 份都保留了編輯內容，其中 18 份看起來正常。舊版 .ppt 檔案在 DeckCraft 中會**失去動畫、音效和影片**。"
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -477,8 +477,8 @@
       "t": "未測試"
     },
     "alt:powerpoint:compat.table.row[2].c[2]": {
-      "h": "cc7304a774bb",
-      "t": "Google 表示，編輯內容會儲存回原本的 Office 檔案；內嵌圖表和影片會變成圖片，SmartArt 會變成繪圖，巨集則無法運作。"
+      "h": "77b48ddd3b4d",
+      "t": "Google 表示，修改內容會儲存回原始 Office 檔案，**內嵌圖表和影片會變成圖片**，SmartArt 會變成繪圖，巨集則無法使用。"
     },
     "alt:powerpoint:cred[0].text": {
       "h": "5d7631a1b57c",
@@ -488,13 +488,53 @@
       "h": "d2cff8144ba1",
       "t": "Open Slide 圖片：我們的 Agent-Native 版本。"
     },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal 每月 $9.99 或每年 $99.99，包含桌面版 PowerPoint。**PowerPoint 網頁版免費。**資料查核於 2026 年 12 月。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "比較 PowerPoint 替代方案"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "在 Mac 版 PowerPoint 中開啟的 NASA 星系投影片，上方有功能區，左側有縮圖"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "NASA 簡報中的星系投影片，開啟於 Mac 版 PowerPoint，上方有功能區，左側有縮圖，下方有備忘稿。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Mac 版 PowerPoint 中 NASA 簡報的封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "在 Mac 版 PowerPoint 中選取的星系投影片標題，功能區顯示其字型。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Mac 版 PowerPoint 中以格狀顯示的 NASA 簡報全部 31 張投影片。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac 版 PowerPoint 的「轉場」索引標籤，已為星系投影片選擇「淡化」。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "適合想使用能開啟 PowerPoint 檔案的完整免費辦公室套件的人"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "適合在 Mac、iPhone 或 iPad 上製作精緻簡報的人"
+    },
     "cmp:powerpoint:gridIntro": {
       "h": "077e1532dfd4",
       "t": "DeckCraft 保留熟悉的 PowerPoint 工具，Google Slides 則讓團隊在同一份檔案中協作。Google 的功能評分來自其說明頁面。\n\n**Open Slide 沒有 PowerPoint 匯入工具。**請從空白簡報開始，或使用程式碼代理程式以程式碼撰寫投影片。"
     },
     "cmp:powerpoint:takeaway": {
-      "h": "7537bcda038d",
-      "t": "如果您需要影片功能，請繼續使用 PowerPoint。偶爾製作簡報的話，可以先試試免費網頁版。\n\n**如果您要在自己的電腦上編輯現有簡報，請選擇 DeckCraft。**請先排練，因為部分投影片的符號可能消失，或版面可能改變。\n\n如果您想共編草稿，請選擇 Google Slides。切換前請檢查內嵌圖表和影片。\n\n如果您已在使用程式碼代理程式，而且不需要匯入舊投影片，請選擇 Open Slide 來製作新簡報。"
+      "h": "c85396617e66",
+      "t": "如果您需要影片或複雜動畫，請繼續使用 PowerPoint。偶爾才做簡報的話，可以先試試免費網頁版。\n\n**如果您會在自己的電腦上編輯現有簡報，請選 DeckCraft。**請先彩排，因為有些投影片的符號會消失或版面會改變。\n\n如果需要共同編輯草稿，請選 Google Slides。切換前請檢查內嵌圖表和影片。\n\n如果要製作新簡報，且已在使用程式碼代理程式，也不需要匯入舊投影片，請選 Open Slide。"
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

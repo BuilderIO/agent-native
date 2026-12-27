@@ -15,7 +15,7 @@ export const lightcraft: AppGuide = {
   intro:
     "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client.",
   edition: "Reviewed December 2026 · Alpha",
-  choice: "A free, open-source alternative to Lightroom",
+  choice: "A free, open-source alternative to Adobe Lightroom",
   reason:
     "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. LightCraft estimates RAW color for many cameras, so your photos may not match Lightroom’s.",
   window: {
@@ -40,6 +40,11 @@ export const lightcraft: AppGuide = {
     ],
   },
   slides: [
+    {
+      src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
+      alt: "A misty purple heath at sunrise in LightCraft for Mac, with thumbnails below and light and color sliders on the right",
+      credit: [works.owl, works.omegaNebula, works.bugNebula],
+    },
     clipSlide({
       src: "/store-preview/guides/lightroom/lightcraft-light-clip.mp4?v=ca333d0ad0",
       poster:
@@ -64,9 +69,9 @@ export const lightcraft: AppGuide = {
     alt: "LightCraft's photo grid shows snapdragons, the Matterhorn and a lighthouse on the coast. The Matterhorn opens large above a strip of small pictures, then the grid returns.",
   },
   headline: "How does LightCraft feel next to Lightroom?",
-  body: "**Lightroom users will recognize the order of the controls for light, color, effects and detail.** The Mac app is still in alpha, so keep a second copy of anything you can’t reshoot.",
+  body: "In both apps, **the filmstrip sits below the photo and the sliders sit on the right**. The Mac app is still in alpha, so keep a second copy of anything you can’t reshoot.",
   result:
-    "On the Mac, star ratings survived a restart and travelled with the exported JPEG.",
+    "On the Mac, our star ratings survived a restart and stayed in the exported JPEG.",
   snag: "We couldn’t find the Pick flag in that JPEG, so use stars if you’re sending a shortlist.",
   comparison: "Features",
   tradeoff:
@@ -201,7 +206,7 @@ export const lightcraft: AppGuide = {
       kind: "images",
       id: "darken-the-sky",
       heading: "Can you fix one part of a photo in LightCraft?",
-      body: "**A gradient works well for a sky.** The red overlay shows where the effect fades before it reaches the ground.\n\n**Check automatic masks before applying them.** LightCraft’s web app included part of the mountains when we selected the sky over a lake.\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
+      body: "**You can darken the sky without darkening the ground.** The red overlay shows where the gradient fades.\n\nCheck automatic masks before applying them. LightCraft’s web app included part of the mountains when we selected the sky over a lake.\n\nLightroom can select one person’s hair or skin. In LightCraft you’d brush over those areas by hand, which takes time across a whole shoot.",
       images: [
         {
           label: "LightCraft for Mac",

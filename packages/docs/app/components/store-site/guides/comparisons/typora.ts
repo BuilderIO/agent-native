@@ -287,6 +287,12 @@ export const typora: GuideData = {
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=47883809",
         },
+        {
+          text: "Only complaint I had was not being able to open other directories than /Documents. But I learned access can be given with Flatseal.",
+          emphasis: "not being able to open other directories than /Documents",
+          source: "Flathub, 2025",
+          href: "https://flathub.org/apps/com.zettlr.Zettlr",
+        },
       ],
     },
   ],

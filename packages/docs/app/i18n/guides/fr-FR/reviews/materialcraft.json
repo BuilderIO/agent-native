@@ -13,8 +13,8 @@
       "t": "Une alternative gratuite et open source à Substance 3D Designer"
     },
     "rev:materialcraft:reason": {
-      "h": "730c7bc53372",
-      "t": "**Créez une surface une fois, puis modifiez-la avec des curseurs.** Get installe l’édition Web de MaterialCraft, et tout le monde peut ouvrir votre projet dans un navigateur sans compte."
+      "h": "9380e77eb1ab",
+      "t": "**Créez une surface une seule fois et modifiez-la avec des curseurs.** Toute personne avec qui vous partagez le projet peut l’ouvrir dans un navigateur sans compte."
     },
     "rev:materialcraft:headline": {
       "h": "5ff3b2d1aa32",
@@ -45,16 +45,16 @@
       "t": "**Choisissez MaterialCraft si votre jeu ou votre scène a besoin d’images finalisées.** Si vous utilisez déjà Designer, essayez d’abord d’ouvrir puis de réimporter des copies de vos projets les plus importants.\n\n**Restez sur Designer si vos clients ont besoin de fichiers SBSAR modifiables.** C’est aussi plus sûr quand le délai est serré, car simplifier un motif ou réduire sa taille ne suffit pas toujours à corriger un échec du rendu."
     },
     "rev:materialcraft:feedback": {
-      "h": "20894346976c",
-      "t": "La note des fonctionnalités compare Designer et MaterialCraft sur les mêmes 18 outils. Get installe l’édition web de MaterialCraft."
+      "h": "5a622464285f",
+      "t": "Designer vous donne plus de contrôle sur ce qui se passe après le partage d’un matériau. Comparez les 18 outils ci-dessous, notamment les curseurs qui restent fonctionnels dans une autre application."
     },
     "rev:materialcraft:desc": {
       "h": "c009a38cdeaf",
       "t": "MaterialCraft crée des matériaux 3D répétitifs à partir de blocs que vous pouvez régler avec des curseurs, puis génère les images finales. Découvrez ce qu’elle ne peut pas transmettre à une autre application."
     },
     "rev:materialcraft:v.intro": {
-      "h": "d4a7882485b2",
-      "t": "Les artistes de jeux vidéo peuvent créer une surface dans MaterialCraft et la modifier avec des curseurs. **Un collègue pourra-t-il encore ajuster le rendu** une fois le travail entre ses mains ?"
+      "h": "403f68a71d47",
+      "t": "Votre collègue aime le mur de pierre, mais souhaite réduire l’espacement. **Peut-il le régler lui-même**, ou devez-vous envoyer un autre jeu de textures ?"
     },
     "rev:materialcraft:v.good[0]": {
       "h": "cdd0e17d9cd3",
@@ -181,8 +181,8 @@
       "t": "7 sur 12 ont conservé notre modification, 4 avaient un rendu correct"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "5d209a68e744",
-      "t": "Les 12 projets se sont ouverts dans l’édition Web de MaterialCraft. Sept copies se sont rouvertes dans Designer sans réparation et ont conservé notre modification. Les deux évaluateurs IA ont convenu que quatre de ces sept avaient un rendu correct. Les cinq projets où notre modification n’a pas été conservée étaient des métaux créés à partir des mêmes blocs."
+      "h": "1f867fed6d61",
+      "t": "Les 12 se sont ouverts dans MaterialCraft, mais **cinq ont perdu nos modifications au retour**. Ces cinq outils étaient des métaux construits à partir des mêmes blocs. Sept sont revenus dans Designer sans réparation, et les deux lecteurs IA ont convenu que quatre de ces sept avaient l’air corrects."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",
@@ -233,8 +233,8 @@
       "t": "**Partagez le projet MaterialCraft pour permettre à vos collègues de le modifier dans un navigateur sans compte.** Pour utiliser ses curseurs dans TextureCraft, ils doivent avoir installé les deux applications de bureau."
     },
     "rev:materialcraft:story:share-a-material.b[1].t[0]": {
-      "h": "4745a9399f15",
-      "t": "Ce mur de pierre montre pourquoi vous pourriez vouloir partager le projet. Trois de ses curseurs permettent à un collègue de régler le nombre de pierres sur la largeur du mur, le grain de la surface et l’écart entre les pierres."
+      "h": "d2fc98073e7d",
+      "t": "Un membre de votre équipe peut rendre le mur plus rugueux ou modifier l’espacement sans reconstruire le motif. Trois de ses curseurs contrôlent le nombre de pierres sur la largeur du mur, le grain de la surface et l’espace entre les pierres."
     },
     "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
       "h": "748949bf1687",
@@ -333,16 +333,16 @@
       "t": "MaterialCraft utilise une police enregistrée avec le projet, mais ne propose aucune commande pour en ajouter une. Si la police est introuvable, elle est généralement remplacée par Liberation Mono, sans avertissement."
     },
     "rev:materialcraft:note:sbs-projects": {
-      "h": "94101ad8a3da",
-      "t": "Nous avons essayé 12 projets Designer dans la version web de MaterialCraft. Les 12 se sont ouverts dans MaterialCraft. Sur les 12 copies enregistrées, 7 se sont ouvertes dans Designer avec notre modification en place et sans réparation, et 4 de ces 7 semblaient correctes aux yeux de nos deux évaluateurs IA. Les créateurs de MaterialCraft ne garantissent pas que vous pourrez annuler toutes les modifications. Gardez donc l’original et travaillez sur une copie."
+      "h": "d6fa6ced90fe",
+      "t": "Travaillez sur une copie. Les 12 projets se sont ouverts dans MaterialCraft, mais seuls sept ont conservé nos modifications dans Designer sans réparation. Les deux lecteurs IA ont convenu que quatre de ces sept avaient l’air corrects."
     },
     "rev:materialcraft:note:adjust-in-painter": {
       "h": "673d0ac308d7",
       "t": "Les curseurs de Designer fonctionnent dans Substance 3D Painter. Ceux de MaterialCraft fonctionnent dans l’application de bureau TextureCraft si les deux applications sont installées. La version web les affiche uniquement."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "488a4285ac7a",
-      "t": "Avec l’outil en ligne de commande de MaterialCraft sur Mac, 163 éléments de bibliothèque sur 180 ont fonctionné en 1024 pixels. Les 17 autres n’ont pas fonctionné."
+      "h": "d3f33da80b84",
+      "t": "À 1024 pixels, 163 des 180 éléments de la bibliothèque se sont affichés sur Mac. Vérifiez ceux dont vous avez besoin avant de créer un matériau autour d’eux."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",

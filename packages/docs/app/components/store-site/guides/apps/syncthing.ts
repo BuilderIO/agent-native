@@ -14,7 +14,7 @@ export const syncthing: AppGuide = {
   intro:
     "Syncthing keeps folders in step across your own computers, directly between them. That costs nothing, until **you need a file while every computer is off**.",
   edition: "Syncthing 2.2.0 on Mac, speed tested on Linux · December 2026",
-  choice: "A free, open-source way to keep your own devices in step",
+  choice: "A free Dropbox alternative for keeping your own devices in step",
   reason:
     "Syncthing keeps folders in sync across your own computers. Unlike Dropbox, it doesn’t give you a link you can send to a client.",
   slides: [
@@ -32,6 +32,7 @@ export const syncthing: AppGuide = {
       alt: "Ignore Patterns for the Earth from Above folder, with /Archive and *.tmp on separate lines",
     },
   ],
+  hideOriginalGallery: true,
   headline: "How do I share a folder?",
   body: "**Start with the two computers you want to connect.** Add each computer’s device ID on the other, share a folder from one, then accept it on the other and choose where to save it.\n\nDropbox is simpler when a file has to reach a client. On a Mac, you can copy a link from Finder, and the client can open it in a browser.",
   result:
@@ -350,7 +351,7 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Syncthing is a good fit if you use Dropbox mostly to move files between your own computers.** Keep Dropbox if clients need to open a link in a browser or you want to reach your files when your computers are off.",
+      "**Can you leave Dropbox and still get at your files when your computers are off?** Keep Dropbox if clients need to open a link in a browser.",
     good: [
       "**Your files stay local.** Each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",

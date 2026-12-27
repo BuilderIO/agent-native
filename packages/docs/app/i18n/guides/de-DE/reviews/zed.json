@@ -37,8 +37,8 @@
       "t": "Funktionen: Kann Zed VS Code ersetzen?"
     },
     "rev:zed:tradeoff": {
-      "h": "afa9629a789c",
-      "t": "**Zed deckt die tägliche Bearbeitung, Git und das Debugging ab, aber VS Code bietet für manche Projekte mehr.** VS Code kann beispielsweise ein Projekt in einem Container öffnen, während sich die Unterstützung dafür bei Zed noch in der Entwicklung befindet. Im Zed-Leitfaden wird beschrieben, wie Sie Agents auf Ihrem Computer oder auf einem verbundenen Computer ausführen. Zed hat einen eigenen Erweiterungskatalog. Stellen Sie sich also darauf ein, Teile Ihrer VS-Code- oder Cursor-Einrichtung neu aufzubauen."
+      "h": "d995ec0bef7a",
+      "t": "**Zed deckt die alltägliche Bearbeitung, Git und das Debugging ab, aber VS Code bietet für manche Projekte mehr.** VS Code kann ein Projekt in einem Container öffnen, während sich die Unterstützung dafür in Zed noch in der Entwicklung befindet. Zed sagt, dass Sie Agents auf Ihrem Computer oder auf einem verbundenen Computer ausführen können."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -53,16 +53,16 @@
       "t": "Zed ist ein kostenloser Open-Source-Code-Editor, der den KI-Agenten Ihrer Wahl ausführt oder ganz ohne Agenten arbeitet. Zum Bearbeiten brauchen Sie kein Konto.\n\nZed hat einen eigenen Erweiterungskatalog. Prüfen Sie daher vor dem Wechsel, ob es die Tools gibt, auf die Sie angewiesen sind."
     },
     "rev:zed:v.intro": {
-      "h": "d99425d38514",
-      "t": "Zed ist ein kostenloser Open-Source-Editor, der auf Geschwindigkeit ausgelegt ist und eigene Debugger sowie die freie Wahl eines KI-Agents bietet. **Kann er die VS-Code- oder Cursor-Einrichtung ersetzen, die Sie bereits aus dem Effeff kennen?**"
+      "h": "28fe74dd5d7c",
+      "t": "**Kann Zed das VS-Code- oder Cursor-Setup ersetzen, das deine Hände schon gewohnt sind?**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
       "t": "**Sie können mit dem Debuggen beginnen, ohne eine Erweiterung zu installieren.** Zed führt integrierte Debugger für acht Sprachen auf, darunter Python und TypeScript."
     },
     "rev:zed:v.good[1]": {
-      "h": "427e4bb0602a",
-      "t": "**Sie wählen die KI oder verzichten ganz darauf.** In Zeds Anleitung werden Claude, Codex, Copilot und OpenCode als externe Agenten aufgeführt. Mit einer Einstellung blenden Sie die KI-Tools aus."
+      "h": "f56ba069ec30",
+      "t": "**Sie wählen die KI oder verzichten ganz darauf.** Zed nennt Claude, Codex, Copilot und OpenCode als externe Agents, die Sie verbinden können. Mit einer Einstellung blenden Sie die KI-Tools aus."
     },
     "rev:zed:v.good[2]": {
       "h": "01af526deaf7",
@@ -73,8 +73,8 @@
       "t": "**Prüfen Sie Ihre Erweiterungen, bevor Sie wechseln.** Zu den dokumentierten Erweiterungsoptionen von Zed gehören keine benutzerdefinierten Bereiche wie ein Datenbank-Browser."
     },
     "rev:zed:v.bad[1]": {
-      "h": "bfcda215f33c",
-      "t": "**Einen vollwertigen Notebook-Editor gibt es nicht.** Zeds Anleitung zeigt, wie Sie Codezellen in einer normalen Datei ausführen. VS Code öffnet Jupyter-Notebooks mit einer kostenlosen Erweiterung."
+      "h": "b8be6abd29b5",
+      "t": "**Einen vollwertigen Notebook-Editor gibt es nicht.** Laut Zed können Sie Codezellen in einer gewöhnlichen Datei ausführen und die Ergebnisse anzeigen lassen. VS Code öffnet Jupyter-Notebooks mit einer kostenlosen Erweiterung."
     },
     "rev:zed:v.bad[2]": {
       "h": "2566590df3db",
@@ -105,8 +105,8 @@
       "t": "Funktioniert Ihre VS-Code-Einrichtung in Zed?"
     },
     "rev:zed:compat.body": {
-      "h": "447e90db0f35",
-      "t": "In der Standardeinstellung lässt Zed beim Speichern genau einen abschließenden Zeilenumbruch stehen. Eine Datei erhält also höchstens einen einzelnen Zeilenumbruch am Ende. Diese Prüfung fließt nicht in die Bewertung ein.\n\n**Suchen Sie vor dem Wechsel im Zed-Katalog nach den Erweiterungen, auf die Sie angewiesen sind.** Probieren Sie auch Ihren Formatter und Debugger in einem echten Projekt aus."
+      "h": "073aeac9bcbd",
+      "t": "**Suchen Sie im Katalog von Zed nach den Erweiterungen, auf die Sie angewiesen sind, bevor Sie wechseln.** Probieren Sie auch Ihren Formatter und Debugger an einem echten Projekt aus."
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "e728ae4e67ec",
-      "t": "Ihre Projektdateien bleiben in Zed nutzbar. Die in Zed vorgenommenen Änderungen stimmten fast genau mit den Originalen überein; eine Datei erhielt einen abschließenden Zeilenumbruch."
+      "h": "2d1f2baff257",
+      "t": "**Ihre Projektdateien bleiben in Zed nutzbar.** Die Änderungen stimmten fast genau mit den Originalen überein; eine Datei erhielt einen Zeilenumbruch am Ende."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Dokumentierter Import"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "5d1d230abd33",
-      "t": "Laut Zeds Anleitung können Sie diese Einstellungen importieren und die Standard-Tastenkürzel von VS Code verwenden. Zed liest auch Debug-Konfigurationen, die in Ihrem Projekt gespeichert sind."
+      "h": "4f432f970eb6",
+      "t": "**Laut Zed können Sie diese Einstellungen importieren und die Standard-Tastenkürzel von VS Code verwenden.** Zed liest außerdem Debug-Konfigurationen, die in Ihrem Projekt gespeichert sind."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
@@ -157,8 +157,8 @@
       "t": "Kann Zed die KI nutzen, für die Sie bereits bezahlen?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "75759b04644d",
-      "t": "In der Anleitung zu Zed werden Claude, Codex, Copilot und OpenCode als Agents aufgeführt, die Sie ohne separate Verbindungsgebühr von Zed einbinden können. Die Anmeldung und Abrechnung übernimmt Ihr Anbieter."
+      "h": "d6c31b22b1e6",
+      "t": "**Laut Zed können Sie Claude, Codex, Copilot oder OpenCode verbinden.** Ihr Anbieter übernimmt Anmeldung und Abrechnung, und Zed erhebt keine separate Gebühr für die Verbindung."
     },
     "rev:zed:story:agents.b[1].t[0]": {
       "h": "b953e8721acf",
@@ -421,8 +421,8 @@
       "t": "Unterstützt Zed meine Programmiersprache?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "e5d71d47881d",
-      "t": "**Prüfen Sie den Sprachleitfaden für Ihr Projekt.** Zed führt Python, JavaScript, Go, Rust und C++ als Sprachen auf, die ohne zusätzliche Einrichtung unterstützt werden. Für andere Sprachen brauchen Sie eine Erweiterung."
+      "h": "d8a3c9b5f330",
+      "t": "**Prüfen Sie zuerst, welche Sprachen Zed unterstützt.** Zed nennt Python, JavaScript, Go, Rust und C++ als Sprachen, die direkt unterstützt werden. Für andere Sprachen benötigen Sie eine Erweiterung."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -629,8 +629,8 @@
       "t": "In beiden Editoren kannst du eine Änderung eines Agents übernehmen und den Rest verwerfen."
     },
     "rev:zed:note:agents": {
-      "h": "9b5be81a6ef1",
-      "t": "Claude Code und Codex funktionieren in beiden Editoren."
+      "h": "2c843abd4143",
+      "t": "Beide Editoren führen Claude Code und Codex auf."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",
@@ -839,6 +839,10 @@
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
+    },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "Zed ist vollständig Open Source. Der Kern von VS Code ist Open Source, aber die von Microsoft heruntergeladene App enthält zusätzlich proprietäre Bestandteile."
     }
   }
 }

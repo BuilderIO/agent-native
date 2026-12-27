@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "db5c1c8ff66d",
-      "t": "Votre rapport mensuel rassemble les chiffres de vente et exécute une macro avant que vous l’envoyiez à un collègue. Le coût réel d’abandonner Excel dépend de **la quantité de travail que vous devrez faire à la main**."
+      "h": "85d4f5088b5c",
+      "t": "Votre rapport mensuel des ventes repose sur une macro Excel. Si vous passez à un tableur gratuit, **la macro fonctionnera-t-elle toujours** ou devrez-vous la recréer ?"
     },
     "alt:excel:overview": {
       "h": "904586be472f",
@@ -225,20 +225,20 @@
       "t": "**Les utilisateurs d’Excel reconnaîtront le ruban, la barre de formule et les onglets de feuille.** La version installée avec Get s’exécute localement et télécharge une copie quand vous enregistrez."
     },
     "alt:excel:app:gridcraft.rev.good[0]": {
-      "h": "30c6d39e3bc5",
-      "t": "**Il va bien au-delà des bases.** Notre PivotTable dans l’application Mac de GridCraft correspondait aux totaux d’Excel. La documentation de GridCraft mentionne aussi Flash Fill et Forecast Sheet."
+      "h": "3e145777bacd",
+      "t": "**Vous pouvez résumer les ventes par région ou par mois.** Notre tableau croisé dynamique dans GridCraft pour Mac affichait les mêmes totaux qu’Excel. GridCraft propose aussi Remplissage instantané et Feuille de prévision."
     },
     "alt:excel:app:gridcraft.rev.good[1]": {
       "h": "191954397f3d",
       "t": "**Vous pouvez ajouter ce qui manque.** Choisissez un mod prêt à l’emploi, ou décrivez un changement et demandez à un agent de le construire."
     },
     "alt:excel:app:gridcraft.rev.bad[0]": {
-      "h": "251757a471d8",
-      "t": "**Vérifiez les images et les champs de tableau croisé dynamique dans Excel.** La plupart des fichiers n’ont pas passé notre test aller-retour, et une personne a vu une demande de réparation pour un classeur contenant des images."
+      "h": "7fa84a2923b4",
+      "t": "**Vérifiez les images et les champs des tableaux croisés dynamiques dans Excel.** Les 20 classeurs ont conservé nos modifications, mais seuls six s’affichaient correctement dans les deux applications. Un utilisateur a vu une demande de réparation pour un classeur contenant des images."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
-      "h": "5389fd269812",
-      "t": "**Certains bogues signalés peuvent vous faire perdre du travail.** Supprimer des lignes alors qu’un filtre est actif supprime aussi les lignes masquées, alors effacez d’abord le filtre. Une personne a perdu du travail lorsque GridCraft s’est fermé sans demander d’enregistrer."
+      "h": "616b88f02b0c",
+      "t": "**Effacez le filtre avant de supprimer des lignes.** Sinon, vous risquez aussi de perdre les lignes masquées. Un utilisateur a également perdu son travail lorsque GridCraft s’est fermé sans demander d’enregistrement."
     },
     "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "e25b3c24c21d",
@@ -317,8 +317,8 @@
       "t": "Quelles fonctionnalités Excel ne survivent pas à un enregistrement dans GridCraft ?"
     },
     "alt:excel:app:gridcraft.rev.qa[2].a": {
-      "h": "cdbea468d35a",
-      "t": "Sa documentation indique que les segments et les frises chronologiques sont supprimés lors de l’enregistrement, tout comme certains paramètres d’échelles de couleurs, de jeux d’icônes et de barres de données. Les données Power Pivot sont conservées dans certains fichiers, mais vous ne pouvez ni les modifier ni les actualiser. Les graphiques peuvent aussi perdre certains paramètres. Si un classeur dépend de l’un de ces éléments, travaillez sur une copie."
+      "h": "dc64e87bed46",
+      "t": "**Travaillez sur une copie si vous utilisez des segments ou des chronologies.** GridCraft supprime les deux à l’enregistrement. Il peut aussi supprimer certaines échelles de couleurs, certains jeux d’icônes, paramètres de barres de données et paramètres de graphiques.\n\nCertains fichiers conservent leurs données Power Pivot, mais vous ne pouvez ni les modifier ni les actualiser dans GridCraft."
     },
     "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "021f8f355112",
@@ -333,8 +333,8 @@
       "t": "GridCraft peut-il ouvrir d’anciens fichiers XLS et des fichiers avec mot de passe ?"
     },
     "alt:excel:app:gridcraft.rev.qa[3].a": {
-      "h": "5e2157235c0a",
-      "t": "Oui aux deux, selon sa documentation, avec des limites. Un ancien fichier XLS s’ouvre sans ses graphiques, images et commentaires, et s’enregistre au format XLSX. Un fichier XLSX protégé par mot de passe s’ouvre une fois le mot de passe saisi, mais la copie enregistrée n’en aura pas."
+      "h": "c4b5e36505f8",
+      "t": "**Une copie enregistrée perd son mot de passe.** Vous pouvez ouvrir un fichier XLSX protégé avec son mot de passe, mais vous devrez protéger à nouveau la copie.\n\nLes anciens fichiers XLS s’ouvrent sans graphiques, images ni commentaires et sont enregistrés au format XLSX."
     },
     "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
       "h": "fd6ca4e3ae53",
@@ -405,8 +405,8 @@
       "t": "À quel point les graphiques de GenOffice Sheets se rapprochent-ils de ceux d’Excel ?"
     },
     "alt:excel:app:genoffice.rev.qa[1].a": {
-      "h": "7b00661a306e",
-      "t": "Les graphiques courants sont enregistrés comme de vrais graphiques Excel. Sa documentation indique qu’ils ne correspondront pas exactement à Excel, et que les seconds axes, les courbes de tendance et les effets 3D peuvent manquer à l’écran. Un graphique Pareto est resté vierge lors de notre test."
+      "h": "178db0b342b3",
+      "t": "**Vous pouvez modifier des graphiques classiques dans Excel.** Leur apparence peut changer dans GenOffice Sheets, où un axe secondaire, une courbe de tendance ou un effet 3D peut manquer. Notre diagramme de Pareto était vide."
     },
     "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
       "h": "6f03617dcb22",

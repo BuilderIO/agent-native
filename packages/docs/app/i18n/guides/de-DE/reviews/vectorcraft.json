@@ -5,20 +5,20 @@
       "t": "VectorCraft im Test: Kann es Illustrator 2027 ersetzen?"
     },
     "rev:vectorcraft:edition": {
-      "h": "dd942fcc3764",
-      "t": "Getestet im Dezember 2026 · VectorCraft 0.25.3, Webversion Get-Installationen"
+      "h": "28a5b0b0c715",
+      "t": "Stand: Dezember 2026 · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft ist eine kostenlose Zeichen-App für Logos, Icons und Schriftzüge. **Wie viel von der Zeichnung bleibt bearbeitbar**, wenn ein Kunde sie in Illustrator öffnet?"
+      "h": "2a5e6e08b105",
+      "t": "Nachdem Sie hier ein Logo oder Poster erstellt haben, **wie viel davon bleibt bearbeitbar**, wenn ein Kunde es in Illustrator öffnet, und ist eine Alpha-Version stabil genug für bezahlte Aufträge?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
       "t": "Eine kostenlose Open-Source-Alternative zu Illustrator"
     },
     "rev:vectorcraft:reason": {
-      "h": "edc406476de6",
-      "t": "VectorCraft ordnet Werkzeuge, Bedienfelder und Tastenkürzel so an, wie Illustrator-Nutzer es erwarten. Laut den Entwicklern öffnet die App viele .ai-Dateien."
+      "h": "8c46760ee75d",
+      "t": "VectorCraft bietet die Werkzeuge, Bedienfelder und Tastenkürzel dort, wo Illustrator-Nutzer sie erwarten, und öffnet viele .ai-Dateien."
     },
     "rev:vectorcraft:headline": {
       "h": "5b7d87f5d9e4",
@@ -41,12 +41,12 @@
       "t": "Funktionen"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "ff82464df246",
-      "t": "VectorCraft eignet sich für Logos, Icons, Poster und Karten und bietet Verlaufsnetze, Bildnachzeichnung und mehrere Zeichenflächen in einer Datei. Es gibt **keine Freigabelinks für Kunden**, und die App kann keine Zeichnungen anhand einer Textbeschreibung erstellen."
+      "h": "5089817520f6",
+      "t": "**Sie können eine ganze Reihe von Logos in einer Datei zeichnen** und dabei mehrere Zeichenflächen, Verlaufsnetze und Bildnachzeichnen nutzen. VectorCraft bietet keine Links zur Kundenprüfung und kann nicht nach einer schriftlichen Beschreibung zeichnen."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "t": "**Wähle VectorCraft für eigene Grafiken, wenn du eine PDF- oder SVG-Datei abgeben kannst.** Für bearbeitbare .ai-Dateien oder die tägliche Arbeit mit einem Tablet solltest du Illustrator behalten."
+      "h": "7dc56ad27839",
+      "t": "**Wählen Sie VectorCraft für eigene Logos, Symbole und Poster, wenn Sie eine PDF- oder SVG-Datei liefern können.** Die Werkzeuge und Tastenkürzel erinnern an Illustrator. Bei einer großen Karte öffnete sich VectorCraft genauso schnell wie Illustrator und speicherte SVG-Dateien schneller.\n\n**Behalten Sie Illustrator für bearbeitbare .ai-Dateien, variable Schriftachsen oder die tägliche Arbeit mit dem Tablet.** VectorCraft befindet sich noch in der Alpha-Phase. Sichern Sie Ihre Dateien daher regelmäßig und prüfen Sie jede exportierte PDF- oder SVG-Datei vor der Abgabe.\n\nWenn Sie einen ausgereiften, kostenlosen SVG-Editor mit Unterstützung für mehrere Seiten suchen, ist Inkscape eine weitere Option."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -57,8 +57,8 @@
       "t": "VectorCraft ist eine kostenlose Open-Source-Zeichen-App mit dem Layout, den Werkzeugen und Tastenkürzeln von Illustrator für Logos, Symbole, Poster und Karten. Laut den Entwicklern öffnet die App viele .ai-Dateien, aber Ebenen und Live-Effekte bleiben beim Zurückspeichern als .ai möglicherweise nicht erhalten."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "9f1c120b98c4",
-      "t": "VectorCraft ist eine kostenlose Zeichen-App für Logos, Icons und Schriftzüge. **Wie viel von der Zeichnung bleibt bearbeitbar**, wenn ein Kunde sie in Illustrator öffnet?"
+      "h": "2a5e6e08b105",
+      "t": "Nachdem Sie hier ein Logo oder Poster erstellt haben, **wie viel davon bleibt bearbeitbar**, wenn ein Kunde es in Illustrator öffnet, und ist eine Alpha-Version stabil genug für bezahlte Aufträge?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -85,12 +85,12 @@
       "t": "Eine Segelbootzeichnung in VectorCraft mit Ankerpunkten auf dem grünen Segel und Bedienfeldern rechts"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "t": "Logozeichnung in VectorCraft, deren Pfade beim Bearbeiten erhalten bleiben."
+      "h": "43334330dc47",
+      "t": "Summit.svg in VectorCraft mit geschichteten Bergkämmen und einer Sonne, die auf den Zielmittelpunkt ausgerichtet ist. Die einzelnen Vektorpfade bleiben im Ebenen-Bedienfeld erhalten."
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "t": "Logozeichnung in VectorCraft, deren Pfade beim Bearbeiten erhalten bleiben."
+      "h": "43334330dc47",
+      "t": "Summit.svg in VectorCraft mit geschichteten Bergkämmen und einer Sonne, die auf den Zielmittelpunkt ausgerichtet ist. Die einzelnen Vektorpfade bleiben im Ebenen-Bedienfeld erhalten."
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -153,32 +153,32 @@
       "t": "Öffnet laut Entwicklern viele Dateien"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "96ec99c4c581",
-      "t": "Laut den Entwicklern öffnet VectorCraft .ai-Dateien, aber manche Pinsel und Effekte werden zu einfachen Formen."
+      "h": "207f270b481d",
+      "t": "VectorCraft öffnet .ai-Dateien, aber manche Pinsel und Effekte werden in einfache Formen umgewandelt."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
       "t": "Ebenen und Effekte können sich ändern"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "Die Entwickler warnen, dass sich Ebenen und Live-Effekte beim Speichern als .ai ändern können."
+      "h": "124dbb1335b6",
+      "t": "**Ebenen und Live-Effekte können sich ändern**, wenn Sie als .ai speichern."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "11 von 20 bestanden unseren Test"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "Achten Sie auf rosa Kästchen hinter Text und feine Linien über einfarbigen Flächen auf Karten. Das waren die häufigsten Probleme bei den acht Zeichnungen, die durchfielen. Eine der 20 konnten wir nicht beurteilen."
+      "h": "8f6fb113e737",
+      "t": "Achten Sie auf **rosa Kästchen hinter Text** und feine Linien über einfarbigen Flächen auf Karten. Das waren die häufigsten Probleme bei den acht Zeichnungen, die fehlschlugen. Eine der 20 konnten wir nicht beurteilen."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "Können Sie ein Logo aus einfachen Formen erstellen?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "eb059b8c8052",
-      "t": "**VectorCraft eignet sich besser, um ein neues Logo aus Formen zu erstellen.** Die einzelnen Teile bleiben getrennt, bis du sie mit Pathfinder verbindest oder eine Form aus einer anderen ausschneidest. SVG-Edit kann das nicht."
+      "h": "4c72944add2e",
+      "t": "**Sie können ein Logo aus einfachen Formen erstellen und die einzelnen Teile trotzdem weiter anpassen.** Die Teile bleiben getrennt, bis Sie sie mit Pathfinder verbinden oder eines aus einem anderen ausschneiden. Das kann SVG-Edit nicht."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "5a6d68dae916",
@@ -197,8 +197,8 @@
       "t": "**Teste dein Tablet, bevor du einen Schriftzug oder Illustrationsauftrag übernimmst.** Nutzer berichten im Bug-Tracker von VectorCraft von nicht registrierten Klicks und Linien, die nicht auf den Druck reagieren. Ein Linux-Nutzer sagt allerdings, dass ein Update das Problem behoben hat."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "t": "Wir haben selbst kein Tablet getestet. Bei Logos, die du mit der Maus erstellst, ist das weniger wichtig."
+      "h": "f1192d094d41",
+      "t": "Wir haben selbst kein Tablet getestet. Nutzer berichten außerdem, dass sie auf dem Mac Tastenkürzel für die Ebenenreihenfolge neu zuweisen mussten und dass Kontrollpunkte nach einer Hüllkurvenverzerrung hängen bleiben. Testen Sie daher zuerst Ihre täglichen Tastenkürzel an einer kleinen Zeichnung."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -217,8 +217,8 @@
       "t": "Kann ein Entwickler eine Zeichnung automatisieren?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "1719418492f2",
-      "t": "Die separate Kommandozeilen-App von VectorCraft enthält einen MCP-Server, mit dem ein KI-Assistent Grafiken zeichnen und prüfen kann. Wir haben den Code angesehen, den Server aber nicht ausgeführt."
+      "h": "3b65bf9bf555",
+      "t": "**Ein KI-Assistent kann über den MCP-Server in VectorCrafts separater Kommandozeilen-App Grafiken erstellen und prüfen.** Wir haben den Code geprüft, ohne den Server auszuführen."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -229,8 +229,8 @@
       "t": "Kann VectorCraft meine .ai-Dateien öffnen?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "b35a67c201b8",
-      "t": "Laut den Entwicklern unterstützt VectorCraft .ai-Dateien. Manche Pinsel und Effekte werden zu einfachen Formen. Bewahre deshalb deine Originale auf."
+      "h": "c18bd8eecb07",
+      "t": "**Viele .ai-Dateien lassen sich öffnen, aber bewahren Sie Ihre Originale auf.** Manche Pinsel und Effekte werden in einfache Formen umgewandelt."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "Kann ich eine VectorCraft-Datei an jemanden mit Illustrator schicken?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "9499fe401c1e",
-      "t": "Zum Ansehen oder Drucken kannst du eine PDF-Datei schicken. Wenn die Datei bearbeitet werden soll, prüfe die SVG-Datei zuerst in Illustrator. VectorCraft speichert auch .ai-Dateien, dabei können aber Ebenen und Effekte verloren gehen."
+      "h": "c225350aa71a",
+      "t": "**Senden Sie ein PDF zum Ansehen oder Drucken** oder prüfen Sie ein SVG in Illustrator, bevor Sie es zur Bearbeitung weitergeben. VectorCraft speichert auch .ai-Dateien, dabei können jedoch Ebenen und Effekte verloren gehen."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "Ist VectorCraft bereit für bezahlte Aufträge?"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e5630171a58f",
-      "t": "Für einfache Aufträge, bei denen du eine SVG-, PNG- oder PDF-Datei abgibst, kann die App geeignet sein. Die Entwickler bezeichnen sie noch als frühe Version. Sichere daher deine Arbeit und prüfe die fertige Datei."
+      "h": "e752b62efc43",
+      "t": "**Beginnen Sie mit einer einfachen Aufgabe, die Sie als SVG, PNG oder PDF abgeben können.** VectorCraft befindet sich noch in der Alpha-Phase. Erstellen Sie daher Sicherungskopien und prüfen Sie die fertige Datei."
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -265,8 +265,8 @@
       "t": "Funktioniert die App auf einem iPad?"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "d6481b03a250",
-      "t": "Anders als Illustrator hat VectorCraft keine iPad-App. Die App läuft auf Desktop-Computern und in einem Desktop-Browser."
+      "h": "ecd5f45b442c",
+      "t": "**VectorCraft hat keine iPad-App.** Es läuft auf Desktop-Computern und in einem Desktop-Browser."
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -277,28 +277,28 @@
       "t": "Was ist mit Inkscape?"
     },
     "rev:vectorcraft:qa[5][1]": {
-      "h": "c73c4b226436",
-      "t": "Inkscape ist eine bekannte kostenlose Alternative mit langer Geschichte und eigener Arbeitsweise. In diesem Ratgeber geht es um Apps, die du über Apps & Mods beziehen und ändern kannst."
+      "h": "b0cb5e4b6ad9",
+      "t": "**Inkscape ist eine weitere kostenlose Option für SVG-Zeichnungen.** Es unterstützt auch mehrseitige Layouts."
     },
     "rev:vectorcraft:qa[5][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "ed5f097da851",
-      "t": "Laut den Entwicklern von VectorCraft lassen sich viele .ai-Dateien öffnen. Einige Pinsel und Effekte werden zu einfachen Formen."
+      "h": "319df4038150",
+      "t": "VectorCraft öffnet viele .ai-Dateien. Manche Pinsel und Effekte werden in einfache Formen umgewandelt."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
-      "h": "d1d1ad133a1b",
-      "t": "Die Entwickler von VectorCraft weisen darauf hin, dass sich Ebenen und Live-Effekte ändern können, wenn Sie als .ai speichern."
+      "h": "5d4dc2fd6f0e",
+      "t": "Ebenen und Live-Effekte können sich ändern, wenn Sie als .ai speichern."
     },
     "rev:vectorcraft:note:combine-and-cut-shapes": {
       "h": "2a47e9916fdb",
       "t": "Verwenden Sie Pathfinder, um Formen zu verbinden oder eine Form aus einer anderen auszuschneiden."
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "70f00dcb3536",
-      "t": "Die Entwickler von VectorCraft geben an, dass mehrere Zeichenflächen in einem Dokument unterstützt werden."
+      "h": "b3e36dd165eb",
+      "t": "Sie können mehrere Zeichenflächen in einem Dokument verwenden."
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",
@@ -375,6 +375,50 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 zeigt den nachgezeichneten Schmetterling mit einer braunen Fläche auf dem oberen Flügel"
+    },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "t": "**Rechnen Sie in der Alpha-Version mit Schwächen bei Text und Exporten.** Nutzer berichten von fehlenden Reglern für variable Schriftachsen, in Zeilen aufgeteiltem Illustrator-Text nach dem Einfügen, ungleichmäßigen Linien in PDFs und pinken Kästchen hinter fehlenden Schriftarten in SVGs."
+    },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "t": "In Agent-Native helfen zwei schreibgeschützte Mods dabei, Symbole vor dem Export zu optimieren: Compare gaps markiert den ungewöhnlichen Abstand in einer Reihe oder Spalte aus Formen, und Flag fractional edges umrandet Formen, deren Kanten bei der Exportgröße zwischen ganzen Pixeln liegen."
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "t": "Wie gut funktioniert es mit Typografie, Druckdateien und Automatisierung?"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "t": "**VectorCraft deckt die wichtigsten Druckfunktionen ab, aber testen Sie Schriften und PDFs, bevor Sie einen Auftrag zusagen.** Es unterstützt den PDF/X-Export, wiederverwendbare Textstile und die Separationsvorschau. Dort konnten wir die cyanfarbene Druckfarbe einzeln anzeigen, ohne zu drucken."
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "t": "Nutzer berichten von fehlenden Reglern für variable Schriftachsen, in einzelne Zeilen aufgeteiltem formatiertem Illustrator-Text nach dem Einfügen und ungleichmäßigen Linienübergängen in exportierten PDFs. Bei unserem SVG-Roundtrip-Test führten fehlende Schriftarten außerdem zu pinken Kästchen hinter dem Text."
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "t": "Für Entwickler- oder KI-Workflows enthält die separate Kommandozeilen-App von VectorCraft einen "
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "t": "MCP-Server"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "t": " zum Zeichnen und Prüfen von Grafiken. Wir haben den Code geprüft, ohne den Server auszuführen."
+    },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "t": "VectorCraft exportiert SVG, PNG und PDF. Illustrator exportiert SVG und PDF. Wir haben nicht bestätigt, ob Illustrator auch PNG-Dateien exportieren kann."
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "t": "Beide Programme können einzelne Druckfarben vor dem Druck in der Vorschau anzeigen. In VectorCrafts Separationsvorschau wird Cyan in Graustufen dargestellt. Wir haben damit nicht gedruckt."
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "t": "Beide unterstützen Verlaufsnetze für weiche Farbübergänge über eine Fläche. Wir haben Verlaufsnetze in VectorCraft selbst nicht getestet."
     }
   }
 }

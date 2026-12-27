@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "19f568c2516f",
-      "t": "Speichern Sie ein Foto in Dropbox, können Sie es überall öffnen oder einem Kunden einen Link schicken. Auch kostenlose Apps können Ihre Dateien synchronisieren, **aber jemand muss die Online-Kopie am Laufen halten.**"
+      "h": "cd1703bacba7",
+      "t": "**Kann eine kostenlose App Dropbox ersetzen, ohne dass Sie Ihre Freigabelinks und Ihre Online-Kopie verlieren?** Mit Syncthing übertragen Ihre Computer Dateien direkt untereinander. Beide müssen dafür gleichzeitig online sein."
     },
     "alt:dropbox:overview": {
-      "h": "7cff3a0b7a54",
-      "t": "**Wo werden Ihre Fotos sein, wenn Ihr Laptop aus ist?** Dropbox behält eine Online-Kopie, nachdem Sie sie hochgeladen haben. Nextcloud behält eine auf Ihrem Server, zu Hause oder bei einer Hosting-Firma. Syncthings Dokumentation sagt, Ihre Geräte tauschen Dateien miteinander aus, sodass ein anderes Gerät eine Kopie braucht, bevor Sie herunterfahren."
+      "h": "b6464aff823a",
+      "t": "**Wo sind Ihre Fotos, wenn Ihr Laptop ausgeschaltet ist?** Dropbox speichert nach dem Hochladen eine Online-Kopie. Nextcloud speichert eine Kopie auf Ihrem Server, zu Hause oder bei einem Hosting-Anbieter. Syncthing überträgt Änderungen direkt zwischen Ihren Geräten. Daher muss eine Kopie auf einem anderen Gerät vorhanden sein, bevor Sie es ausschalten."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "t": "Dropbox behält eine Kopie online, sodass Sie Ihre Dateien erreichen können, selbst wenn Ihre Computer aus sind."
+      "h": "d16cc973b72d",
+      "t": "**Dropbox speichert eine Kopie online**, damit Sie auch dann auf Ihre Dateien zugreifen können, wenn Ihre Computer ausgeschaltet sind."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",
@@ -129,8 +129,8 @@
       "t": "Dropbox zum Offline-Zugriff"
     },
     "alt:dropbox:app:nextcloud.intro": {
-      "h": "c83c12a68efd",
-      "t": "Nextcloud ist kostenlose Open-Source-Software für Ihren eigenen Online-Speicher, mit Apps für Ihren Computer und Ihr Handy. Sie betreiben den Server selbst oder zahlen ein Unternehmen, ihn zu betreiben."
+      "h": "db64442c1841",
+      "t": "**Nextcloud ist eine kostenlose Open-Source-Software für Ihren eigenen Online-Speicher** mit Apps für Computer und Smartphone. Sie betreiben den Server selbst oder bezahlen ein Unternehmen dafür."
     },
     "alt:dropbox:app:nextcloud.slides[0].alt": {
       "h": "983c2886ef18",
@@ -173,8 +173,8 @@
       "t": "**Es einzurichten ist mehr Arbeit als Dropbox.** Jemand muss den Server installieren, auf dem neuesten Stand halten und sichern. Das sind Sie oder die Hosting-Firma, die Sie zahlen."
     },
     "alt:dropbox:app:nextcloud.rev.bad[2]": {
-      "h": "150db88b261b",
-      "t": "**Die Android-Zwei-Wege-Synchronisierung ist nicht fertig.** Nextclouds Handbuch sagt, seine Android-App könne einen Ordner noch nicht vollständig in beiden Richtungen abgeglichen halten."
+      "h": "6e0edc5a69f0",
+      "t": "**Die bidirektionale Synchronisierung unter Android ist noch nicht fertig.** Laut Nextcloud kann die Android-App einen Ordner noch nicht vollständig in beide Richtungen synchron halten."
     },
     "alt:dropbox:app:nextcloud.rev.qa[0].q": {
       "h": "ad4d36dabdea",
@@ -221,8 +221,8 @@
       "t": "Nextcloud zur Versionskontrolle"
     },
     "alt:dropbox:app:syncthing.intro": {
-      "h": "dae8eb741103",
-      "t": "Syncthing ist eine kostenlose Open-Source-App, die Ordner auf von Ihnen gewählten Geräten synchron hält."
+      "h": "3ea4d840e082",
+      "t": "**Syncthing ist eine kostenlose Open-Source-App**, die Ordner auf ausgewählten Geräten synchron hält."
     },
     "alt:dropbox:app:syncthing.good": {
       "h": "701734c360af",
@@ -313,8 +313,8 @@
       "t": "Kann Syncthing Ihre Sicherung ersetzen?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "cc35157bff3a",
-      "t": "**Nein, und ein Fehler kann reisen.** Ein Löschen kann sich auf Ihre anderen Geräte ausbreiten, und nichts wie Dropboxs 30-Tage-Wiederherstellung existiert, bis Sie die Dateiversionierung für jeden Ordner einschalten. Behalten Sie auch eine separate Sicherung."
+      "h": "f8223b73e2cc",
+      "t": "**Nein, und ein Fehler kann sich verbreiten: Eine Löschung kann auch auf Ihren anderen Geräten erfolgen.** Eine Wiederherstellung wie bei Dropbox mit 30 Tagen gibt es erst, wenn Sie die Dateiversionierung für jeden Ordner aktivieren. Erstellen Sie zusätzlich ein separates Backup."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -329,8 +329,8 @@
       "t": "Wie viel Kontrolle bekommen Sie darüber, was wohin synchronisiert?"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "4e66da232e95",
-      "t": "**Viele, Ordner für Ordner.** Sie wählen aus, welche Geräte auf jeden Ordner zugreifen, und eine .stignore-Datei überspringt darin bestimmte Dateien. Ein Ordner mit Empfangsbeschränkung übernimmt Aktualisierungen, ohne Ihre Änderungen zurückzusenden. Mit zwei Syncthing-Kopien auf einem Mac fehlte unser neuer Entwurf elf Sekunden später noch immer in der anderen Kopie. Was nicht geht: Eine Datei im Finder sehen und sie erst beim Öffnen herunterladen, wie es bei den Nur-online-Dateien von Dropbox möglich ist."
+      "h": "b5245539afd0",
+      "t": "**Viele Möglichkeiten, Ordner für Ordner.** Sie wählen aus, welche Geräte jeden Ordner erhalten. Mit einer .stignore-Datei überspringen Sie Dateien darin. Ein Nur-Empfangen-Ordner übernimmt Aktualisierungen, ohne Ihre Änderungen zurückzusenden. **Ein neuer Entwurf, der auf einem Mac hinzugefügt wurde, fehlte elf Sekunden später immer noch in der anderen Kopie auf demselben Mac.** Was nicht möglich ist: eine Datei im Finder sehen und sie erst beim Öffnen herunterladen, wie es Dropbox mit Dateien ermöglicht, die nur online gespeichert sind."
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -341,8 +341,8 @@
       "t": "Dropbox zu Nur-online-Dateien"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "e93560b27cba",
-      "t": "Google Drive ist der Online-Speicher von Google für Dateien und gehört zum selben Google-Konto wie Gmail und Google Fotos. Die von uns hochgeladenen Dateien kamen unverändert zurück, auch die in einem Unterordner."
+      "h": "b9e64a19a359",
+      "t": "**Google Drive ist Googles Online-Speicher für Dateien** im selben Google-Konto wie Gmail und Google Photos. Hochgeladene Dateien kamen unverändert zurück, auch die in einem Unterordner."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -429,8 +429,8 @@
       "t": "Nextcloud zu öffentlichen Link-Freigaben"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "6efee05e9e40",
-      "t": "Keine davon ersetzt eine separate Sicherung, richten Sie also eine am selben Tag ein, an dem Sie verschieben."
+      "h": "65db4efde8b5",
+      "t": "**Keiner davon ersetzt ein separates Backup.** Richten Sie es also am selben Tag ein, an dem Sie umziehen."
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -477,8 +477,8 @@
       "t": "Papierkorb und Versionen"
     },
     "alt:dropbox:compat.table.row[2].c[2]": {
-      "h": "2f153c2a7a04",
-      "t": "Sie betreiben den Server zu Hause oder zahlen eine Hosting-Firma. Öffentliche Links brauchen kein Konto. Nextclouds Handbuch sagt, die Android-Zwei-Wege-Synchronisierung könne einen Ordner noch nicht vollständig abgeglichen halten."
+      "h": "4142dc5a1e69",
+      "t": "Sie betreiben den Server zu Hause oder bezahlen einen Hosting-Anbieter. Öffentliche Links benötigen kein Konto. Laut Nextcloud kann die Android-App einen Ordner noch nicht vollständig in beide Richtungen synchron halten."
     },
     "alt:dropbox:compat.table.row[3].c[0]": {
       "h": "2afc7a33b385",
@@ -489,8 +489,8 @@
       "t": "30 Tage im Papierkorb"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "dd61197b1d1a",
-      "t": "Gestreamte Dateien zählen weiterhin zu Ihrem Google-Speicher, wenn sie Ihnen gehören. Gelöschte Dateien bleiben 30 Tage im Papierkorb und werden danach endgültig gelöscht. Stellen Sie sie vorher aus dem Papierkorb wieder her. Als wir unseren Testordner als ZIP heruntergeladen haben, behielten alle 17 Dateien ihre Namen, Speicherorte und Inhalte."
+      "h": "cd15cb4549de",
+      "t": "Gestreamte Dateien zählen zu Ihrem Google-Speicher, wenn sie Ihnen gehören. Gelöschte Dateien bleiben 30 Tage im Papierkorb und werden danach endgültig gelöscht. Stellen Sie sie vorher aus dem Papierkorb wieder her. **Alle 17 Dateien in einem heruntergeladenen ZIP behielten ihre Namen, Speicherorte und Inhalte.**"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

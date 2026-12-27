@@ -25,20 +25,20 @@
       "t": "**Les tâches courantes pour les podcasts, les voix off et les interviews restent les mêmes.** Vous enregistrez une voix, réduisez le bruit de fond constant, baissez le volume d’une musique sous la narration directement sur le clip et exportez un MP3.\n\nLa plus grande différence, c’est qu’il n’y a plus de fenêtre de mixage. La version 4 a aussi une nouvelle apparence, et une personne n’a pas réussi à s’habituer aux couleurs des formes d’onde."
     },
     "rev:audacity:result": {
-      "h": "23d9ed96016b",
-      "t": "Les deux applications permettent de repérer et de sélectionner un son parasite dans le spectrogramme. Le guide d’Audacity décrit un outil pour le supprimer, que nous n’avons pas essayé. Un bruit à la même hauteur que la voix peut encore gâcher un mot."
+      "h": "98a7d24480ca",
+      "t": "**Vous pouvez repérer un son indésirable dans le spectrogramme et le sélectionner**, dans les deux applications. Audacity dispose aussi d’un outil pour le supprimer, que nous n’avons pas essayé. Un bruit à la même hauteur que la voix peut tout de même gâcher un mot."
     },
     "rev:audacity:snag": {
-      "h": "0135ca452338",
-      "t": "La version 4 convertit un ancien projet en une copie que la version 3 ne peut pas ouvrir. Terminez tout projet que vous devez partager avec une personne utilisant la version 3 avant de le transférer vers la version 4."
+      "h": "b436585880d7",
+      "t": "**La version 4 convertit un ancien projet en une copie que la version 3 ne peut pas ouvrir.** Terminez tout projet que vous devez partager avec une personne qui utilise la version 3 avant de passer à la version 4."
     },
     "rev:audacity:comparison": {
       "h": "5697d03daef4",
       "t": "Fonctionnalités"
     },
     "rev:audacity:tradeoff": {
-      "h": "b4a923b4cebb",
-      "t": "Audacity couvre le nettoyage et le montage nécessaires à la plupart des travaux sur la voix.\n\n**Audition reste le meilleur choix pour traiter un grand nombre de fichiers ou réaliser un mixage complexe.** Il peut appliquer les mêmes effets à tout un dossier de fichiers, et Audacity 4 ne propose pas encore de macros.\n\nIl n’a pas non plus de fenêtre de mixage : vous réglez donc chaque piste séparément, à côté de la timeline."
+      "h": "5722535e67d2",
+      "t": "**Audacity offre les outils de nettoyage et de découpage nécessaires à la plupart des travaux sur la voix.**\n\n**Audition reste le meilleur choix pour traiter un grand nombre de fichiers ou réaliser un mixage complexe.** Il peut appliquer la même série d’effets à un dossier de fichiers, et Audacity 4 ne propose pas encore de macros.\n\nIl n’a pas non plus de fenêtre de mixage : vous réglez donc chaque piste séparément, à côté de la timeline."
     },
     "rev:audacity:takeaway": {
       "h": "e63e6449e77a",
@@ -49,12 +49,12 @@
       "t": "Audacity convient aux personnes qui enregistrent et nettoient des voix et veulent arrêter de payer. Gardez Audition si vous traitez les fichiers par dossier ou échangez des sessions."
     },
     "rev:audacity:v.intro": {
-      "h": "ce2e02b23c26",
-      "t": "Audition vous facture tous les mois, même si vous ne faites que nettoyer une voix. Audacity est un éditeur audio gratuit qui fait aussi cela, mais **peut-il gérer votre émission la plus longue et votre enregistrement le plus bruyant ?**"
+      "h": "1e6f2b06dabb",
+      "t": "Audacity nettoie un enregistrement vocal approximatif, atténue le ventilateur en arrière-plan et vous fournit un MP3. Si vous payez Audition chaque mois, **pourrait-il gérer votre émission la plus longue et votre enregistrement le plus bruyant ?**"
     },
     "rev:audacity:v.good[0]": {
-      "h": "fa513ec4874f",
-      "t": "**Vous pouvez réduire les bruits de fond constants.** Le guide d’Audacity explique comment échantillonner quelques secondes de bruit de ventilateur ou de souffle de bande, puis s’en servir pour nettoyer le reste de l’enregistrement."
+      "h": "90dc46e799c5",
+      "t": "**Vous pouvez réduire les bruits continus.** Faites écouter à Audacity quelques secondes de ventilateur ou de souffle de bande, sans autre son, et il s’en servira pour nettoyer le reste de l’enregistrement."
     },
     "rev:audacity:v.good[1]": {
       "h": "a6c35ac35fd2",
@@ -153,8 +153,8 @@
       "t": "Conservez votre session Audition d’origine pour vos prochaines modifications, car les coupes et les effets ne resteront pas modifiables dans Audacity."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "d206563c9db7",
-      "t": "Ces résultats portent sur 20 fichiers WAV mono de cinq secondes modifiés dans Audacity 4.0.2 sous Linux. Nous avons vérifié leur apparence dans Audition, pas leur son."
+      "h": "45d38e91b527",
+      "t": "Les 20 fichiers étaient des enregistrements mono de cinq secondes, modifiés sous Linux. Nous avons vérifié leur apparence dans Audition, pas leur son."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -193,8 +193,8 @@
       "t": "Audacity peut-il nettoyer un enregistrement bruyant ?"
     },
     "rev:audacity:story:steady-noise.b[0].t[0]": {
-      "h": "9ca9a3425c29",
-      "t": "**Audacity propose un outil gratuit pour réduire les bruits de fond constants, comme un ventilateur ou un bourdonnement.** Il apprend à reconnaître le son pendant un moment où personne ne parle, puis le retire du reste de l’enregistrement."
+      "h": "0f2f4a381704",
+      "t": "**Oui, si le bruit est continu, comme celui d’un ventilateur ou un bourdonnement.** L’application apprend à reconnaître le son pendant un moment où personne ne parle, puis le retire du reste de l’enregistrement."
     },
     "rev:audacity:story:steady-noise.b[1].t[0]": {
       "h": "fc578c20b71c",
@@ -205,12 +205,8 @@
       "t": "La fenêtre de réduction du bruit dans Audacity, avec un bouton pour reconnaître le bruit et des curseurs pour régler la quantité à supprimer"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
-      "h": "ce9201c07996",
-      "t": "Audition fonctionne de la même manière. Cette image vient du guide d’Audacity."
-    },
-    "rev:audacity:story:steady-noise.b[4].t[0]": {
-      "h": "62ac0c5c0e75",
-      "t": "Nous n’avons pas comparé la qualité sonore des deux applications."
+      "h": "b259b02e4d25",
+      "t": "**Audition fonctionne de la même façon.** Nous n’avons pas comparé la qualité du nettoyage des deux applications."
     },
     "rev:audacity:story:steady-noise.credit[0]": {
       "h": "c707ee4ecc24",
@@ -229,22 +225,18 @@
       "t": "Peut-on mixer une voix et de la musique dans Audacity ?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "2994caffa9fb",
-      "t": "Oui. Mettez la voix sur une piste et chaque morceau de musique sur sa propre piste."
+      "h": "15c3688e3036",
+      "t": "**Oui, avec une piste pour la voix et une pour chaque élément musical.** Dans l’épisode illustré en haut de cette page, la voix off, le thème, la musique de fond et la musique de fin ont chacun une couleur."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
-      "h": "5c03d2fe6433",
-      "t": "Dans l’épisode illustré en haut de cette page, la narration, le thème musical, la musique de fond et la musique de clôture ont chacun leur piste et leur couleur."
+      "h": "0cd1f8e9545e",
+      "t": "**Vous pouvez baisser la musique directement sur le clip pendant la voix**, puis remonter le volume quand la personne cesse de parler."
     },
     "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "0cd1f8e9545e",
-      "t": "**Vous pouvez baisser la musique sous la voix directement sur le clip**, puis remonter le volume quand la personne s’arrête de parler."
+      "h": "9de35ab54b76",
+      "t": "**Il n’y a pas de fenêtre de mixage** : vous réglez le volume et les effets piste par piste. Cela convient pour une interview."
     },
     "rev:audacity:story:voice-and-music.b[3].t[0]": {
-      "h": "80e4c5e9a8f9",
-      "t": "Audacity n’a pas de fenêtre de mixage. Vous réglez donc le volume et les effets piste par piste. C’est suffisant pour une interview."
-    },
-    "rev:audacity:story:voice-and-music.b[4].t[0]": {
       "h": "1454dac2b045",
       "t": "Pour une émission avec vingt pistes, Audition est plus facile à gérer."
     },
@@ -261,24 +253,20 @@
       "t": "Cinq bips apparaissent sous forme de barres lumineuses dans le spectrogramme d’Audacity, le troisième étant sélectionné"
     },
     "rev:audacity:story:beep.b[2].t[0]": {
-      "h": "4f36cf1f615c",
-      "t": "Le guide d’Audacity décrit un outil Spectral Delete pour supprimer le son. Nous n’avons pas essayé cette étape."
+      "h": "5b074918b93b",
+      "t": "L’outil "
+    },
+    "rev:audacity:story:beep.b[2].t[1]": {
+      "h": "fc9376b4c24b",
+      "t": "Spectral Delete"
+    },
+    "rev:audacity:story:beep.b[2].t[2]": {
+      "h": "91eade7e5311",
+      "t": " d’Audacity supprime le son. Nous n’avons pas essayé cette étape."
     },
     "rev:audacity:story:beep.b[3].t[0]": {
       "h": "45c688c702ed",
       "t": "Si un bip couvre une partie d’un mot à la même hauteur, vous risquez de perdre une partie du mot aussi."
-    },
-    "rev:audacity:story:beep.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "Source : "
-    },
-    "rev:audacity:story:beep.credit[1]": {
-      "h": "7ae0ffcbc5c5",
-      "t": "Spectral Delete dans Audacity"
-    },
-    "rev:audacity:story:beep.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:audacity:story:sibilance.heading": {
       "h": "168d5913a953",
@@ -297,8 +285,8 @@
       "t": "Audacity peut-il enregistrer avec un microphone ou une vieille cassette ?"
     },
     "rev:audacity:qa[0][1]": {
-      "h": "485e2dc636e3",
-      "t": "Oui. Audacity enregistre avec n’importe quel microphone reconnu par votre ordinateur. Vous pouvez aussi numériser des cassettes à l’aide de l’entrée audio de votre ordinateur ou d’un adaptateur audio USB.\n\nTéléchargez Audacity depuis son propre site pour enregistrer. Nous n’avons pas vérifié l’enregistrement avec un microphone dans la version Agent-Native."
+      "h": "404995e1d72c",
+      "t": "**Oui.** Audacity enregistre avec tout microphone reconnu par votre ordinateur. Vous pouvez aussi numériser des cassettes à l’aide de l’entrée audio de votre ordinateur ou d’un adaptateur audio USB.\n\nPour enregistrer, téléchargez Audacity depuis son propre site. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
     },
     "rev:audacity:qa[0][2]": {
       "h": "8331dfc80bcb",
@@ -309,8 +297,8 @@
       "t": "Audacity protège-t-il mes enregistrements ?"
     },
     "rev:audacity:qa[1][1]": {
-      "h": "7079502415cb",
-      "t": "Dans la plupart des cas, mais ne comptez pas uniquement dessus. Commencez par passer à la version 4.0.2, qui a réintroduit l’enregistrement automatique pendant que vous travaillez.\n\nPour le moment, la récupération automatique après un plantage est disponible uniquement dans la version de test 4.1. Des utilisateurs signalent encore des plantages et des pertes de travail. Enregistrez donc dès que vous avez terminé, puis exportez en WAV tout ce que vous ne pouvez pas refaire et écoutez le fichier."
+      "h": "ca5275160ba1",
+      "t": "**En grande partie, mais ne vous fiez pas uniquement à cette fonction.** Commencez par installer la mise à jour 4.0.2, qui a rétabli l’enregistrement automatique pendant l’enregistrement.\n\nLa récupération automatique après un plantage est pour l’instant disponible uniquement dans la version de test 4.1. Des personnes signalent encore des plantages et des pertes de travail. Enregistrez donc votre projet dès que vous vous arrêtez, puis exportez un fichier WAV pour tout ce que vous ne pouvez pas réenregistrer et écoutez-le."
     },
     "rev:audacity:qa[1][2]": {
       "h": "f0eed38ad345",
@@ -321,8 +309,8 @@
       "t": "Audacity peut-il modifier la vitesse sans changer la voix ?"
     },
     "rev:audacity:qa[2][1]": {
-      "h": "7497cc4bd67c",
-      "t": "Oui. Vous pouvez étirer un clip sur la timeline ou saisir un pourcentage de vitesse exact tout en réglant séparément la hauteur du son.\n\nAudacity 4.0 ne peut pas lire un fichier plus vite uniquement pour l’écoute. Cette fonction reviendra dans la version 4.1."
+      "h": "1b561436478c",
+      "t": "**Oui.** Vous pouvez étirer un clip sur la timeline ou saisir un pourcentage de vitesse précis tout en réglant séparément la hauteur du son.\n\nAudacity 4.0 ne peut pas lire un fichier plus vite uniquement pour l’écoute ; cette fonction revient dans la version 4.1."
     },
     "rev:audacity:qa[2][2]": {
       "h": "2cc0389905a9",
@@ -333,8 +321,8 @@
       "t": "Dois-je télécharger Audacity depuis Apps & Mods ou depuis son site officiel ?"
     },
     "rev:audacity:qa[3][1]": {
-      "h": "fc92725aeb53",
-      "t": "Depuis son propre site, si vous souhaitez enregistrer, si vos enregistrements sont déjà sur votre ordinateur, si vous utilisez Windows ou Linux, ou si vous souhaitez ajouter vos propres plug-ins. La version Agent-Native est destinée aux Mac avec puce Apple et ajoute nos mods.\n\nElle est isolée du reste de votre Mac. Elle ne peut donc pas ouvrir de fichiers en dehors de son propre dossier, charger des plug-ins externes ni enregistrer dans le cloud. Nous n’avons pas vérifié l’enregistrement avec cette version."
+      "h": "1bc2e51e3830",
+      "t": "**Téléchargez l’application depuis son propre site si vous voulez enregistrer**, si vos enregistrements se trouvent déjà sur votre ordinateur, si vous utilisez Windows ou Linux, ou si vous souhaitez ajouter vos propres plug-ins. La version Agent-Native est destinée aux Mac avec puce Apple et comprend nos mods.\n\nElle est isolée du reste de votre Mac : elle ne peut donc pas ouvrir de fichiers en dehors de son propre dossier, charger des plug-ins externes ni enregistrer dans le cloud. Nous n’avons pas vérifié l’enregistrement avec cette version."
     },
     "rev:audacity:qa[3][2]": {
       "h": "5d4d69fa9cf3",
@@ -385,8 +373,8 @@
       "t": "Audacity 4 n’a pas de fenêtre de mixage. Chaque piste dispose de son propre volume et de ses propres effets."
     },
     "rev:audacity:note:recording": {
-      "h": "388fe32b1c36",
-      "t": "L’enregistrement au microphone est documenté pour l’application standard ; nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
+      "h": "630d5f8f5fc5",
+      "t": "L’application standard enregistre à partir d’un microphone. Nous n’avons pas vérifié l’enregistrement avec la version Agent-Native."
     },
     "rev:audacity:note:wav-mix": {
       "h": "5068b08859e7",
@@ -483,6 +471,18 @@
     "gr:reviews/audacity:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune information publique"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "Dans les deux, vous pouvez couper, raccourcir et déplacer des passages d’un enregistrement."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "Les deux permettent de faire apparaître et disparaître progressivement un clip, et de faire un fondu enchaîné entre deux clips à leur jonction."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition harmonise le volume de plusieurs clips à la fois. Audacity règle l’audio sélectionné sur un niveau cible, ce qui vous oblige à harmoniser les clips un par un."
     }
   }
 }

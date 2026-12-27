@@ -1575,14 +1575,14 @@
       "id": "openpencil-simulate-colorblindness",
       "app": "openpencil",
       "title": "Simulate colorblindness",
-      "summary": "See which red and green chart lines become indistinguishable without changing a single fill.",
+      "summary": "Preview your design as people with different color vision may see it.",
       "url": "https://www.agent-native.com/apps/mods/openpencil-simulate-colorblindness/",
       "status": "source",
       "source": {
         "id": "openpencil-simulate-colorblindness",
         "version": 1,
         "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-        "manifest": "d30bbe42f603ac18ea7bc7cc6606b4176bb78849787ddf2bcee950047b007eaa",
+        "manifest": "720d79f8e999d0e2924c1b22f554808e6c06a0157f0f7521d955833efdbabf58",
         "patch": "f5cbac918d0c1879b1f53566e0756f6173ac7efc8cf63f1590c07c5e1851b214",
         "identity": "f5cbac918d0c1879b1f53566e0756f6173ac7efc8cf63f1590c07c5e1851b214"
       }
@@ -2583,7 +2583,7 @@
       "id": "graphviz-trace-branch",
       "app": "graphviz",
       "title": "Trace branch",
-      "summary": "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
+      "summary": "See which nodes a chosen node can never reach, without rewriting your DOT source.",
       "url": "https://www.agent-native.com/apps/mods/graphviz-trace-branch/",
       "status": "desktop"
     },
@@ -2591,7 +2591,7 @@
       "id": "graphviz-shortest-route",
       "app": "graphviz",
       "title": "Shortest route",
-      "summary": "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
+      "summary": "See the route with the fewest edges between two nodes.",
       "url": "https://www.agent-native.com/apps/mods/graphviz-shortest-route/",
       "status": "desktop"
     },

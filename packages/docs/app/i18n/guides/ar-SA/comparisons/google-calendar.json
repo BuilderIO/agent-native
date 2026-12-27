@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "يتيح لك Google Calendar بالفعل أن تترك للآخرين حجز مواعيد معك. وThunderbird تطبيق تقويم مجاني يعرض أحداث Google على جهاز الكمبيوتر.\n\nنطوّر Agent-Native Calendar، وهو يعمل مع التقويمات نفسها. **ما الذي ستستفيده من فتح تطبيق آخر، ومتى يكون Google Calendar كافيًا؟**"
+      "h": "a80a46659d0d",
+      "t": "**هل تفكّر في استخدام تطبيق تقويم ثانٍ؟ ما الذي سيضيفه لك ولا يوفّره تقويم Google بالفعل؟** يتيح تقويم Google للآخرين حجز مواعيد معك. Thunderbird تطبيق تقويم مجاني يعرض أحداث Google على جهاز الكمبيوتر، أما Agent-Native Calendar، الذي نطوّره، فيعمل مع التقويمات نفسها."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,16 +189,16 @@
       "t": "نطوّر Agent-Native Calendar، وهذا يتناول **تطبيقه الأحدث على الويب، المنفصل عن الإصدار مفتوح المصدر**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "t": "**احتفظ بـ Google Calendar.** يذكر وصفنا أن التغييرات تتزامن معه."
+      "h": "d7388aa5a584",
+      "t": "**احتفظ بتقويم Google.** تتم مزامنة التغييرات التي تجريها معه."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "t": "**لا تحتاج عائلتك إلى تغيير أي شيء.** تتم المشاركة في Google Calendar، لذا يظل التقويم المشترك متاحًا للجميع."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "t": "**يمكن للضيوف اختيار موعد.** يذكر وصفنا أنهم يستطيعون الاختيار من الساعات المتاحة للحجز."
+      "h": "dea0cbdf3472",
+      "t": "**يمكن للضيوف اختيار موعد.** يختارون من الأوقات المتاحة للحجز في Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -289,8 +289,8 @@
       "t": "يمكن لتطبيقات Google Calendar على الهاتف عرض هذه التقاويم وإضافة أحداث إليها. على الكمبيوتر، لا يمكنك إضافة تقويم إلا من رابط، وفقط إذا كان عامًا. يتيح Agent-Native Calendar إضافة تقاويم أخرى من رابط قابل للمشاركة، بما في ذلك روابط iCloud وOutlook. ويتيح Thunderbird إضافة التقاويم التي تستخدم CalDAV، وهو معيار شائع للتقاويم، والتقاويم المشتركة عبر رابط."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "t": "يذكر وصفنا أن Agent-Native Calendar يزامن التغييرات مع Google Calendar. ويمكن لـ Thunderbird عرض أحداث Google وتعديلها دون إضافة أي مكوّن إضافي. وتبقى الأحداث في Google Calendar."
+      "h": "95560c98fed7",
+      "t": "يمكن لـ Agent-Native Calendar مزامنة التغييرات مع Google Calendar. يستطيع Thunderbird عرض أحداث Google وتعديلها من دون إضافة. وتبقى الأحداث في Google Calendar."
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -309,8 +309,8 @@
       "t": "يتيح لك Google Calendar الاحتفاظ بالمهام إلى جانب الأحداث. ويحتوي Thunderbird على قائمة مهام بجانب التقويم. ويمكن أن تكون المهام ضمن التقاويم التي تدعمها. لم نعثر على قائمة مهام في Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "t": "يتضمن حساب Google شخصي مجاني صفحة حجز واحدة، لكن خطتي Workspace Frontline وEssentials لا تتضمنان أي صفحة. يذكر وصفنا أن الضيوف يستطيعون اختيار وقت من ساعاتك المتاحة للحجز في Agent-Native Calendar. لا يتضمن تقويم سطح المكتب في Thunderbird صفحة حجز. تنشئ خدمة Appointment المنفصلة من مطوّريه صفحة حجز، وتطلب منك تسجيل الدخول بحساب Thunderbird."
+      "h": "bf07180f4581",
+      "t": "يوفّر حساب Google شخصي مجاني صفحة حجز واحدة، لكن Workspace Frontline وEssentials لا يوفّران أي صفحة. يمكن للضيوف الاختيار من الأوقات المتاحة للحجز في Agent-Native Calendar. لا يتضمن تقويم Thunderbird لسطح المكتب صفحة حجز. تنشئ خدمة المواعيد المنفصلة من مطوّريه صفحة حجز، وتطلب منك تسجيل الدخول باستخدام حساب Thunderbird."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -381,8 +381,8 @@
       "t": "هل ستنتقل أحداث Google Calendar الخاصة بي؟"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "t": "يمكنك الاحتفاظ بـ Google Calendar. يذكر وصفنا أن Agent-Native Calendar يزامن التغييرات معه."
+      "h": "20fc6d6a2370",
+      "t": "يمكنك الاحتفاظ بـ Google Calendar. يزامن Agent-Native Calendar التغييرات معه."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -393,8 +393,8 @@
       "t": "هل Agent-Native Calendar بديل مجاني لـ Calendly؟"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "t": "يذكر وصفنا أن الضيوف يستطيعون اختيار وقت من ساعاتك المتاحة للحجز. يتضمن حساب Google شخصي مجاني صفحة حجز واحدة، لذا ابدأ بها."
+      "h": "63bf21e893f3",
+      "t": "يمكن للضيوف الاختيار من الأوقات المتاحة للحجز. يتضمن حساب Google شخصي مجاني صفحة حجز واحدة، لذا ابدأ بها."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

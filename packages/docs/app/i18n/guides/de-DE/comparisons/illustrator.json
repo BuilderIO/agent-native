@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "9c16acdf6bcb",
-      "t": "Ein Logo kann auf einer Website perfekt aussehen, selbst wenn die Schrift bereits in Pfade umgewandelt wurde. Das wird wichtig, wenn ein Kunde **eine letzte Änderung in Illustrator** verlangt."
+      "h": "30ae968c7eb5",
+      "t": "Wenn Sie zu einer kostenlosen Zeichen-App wechseln: **Kann ein Kunde die Schrift noch bearbeiten**, wenn er Ihr Logo in Illustrator öffnet?"
     },
     "alt:illustrator:overview": {
       "h": "571a445493c8",
@@ -297,20 +297,20 @@
       "t": "Inkscape ist eine kostenlose Zeichen-App, die **SVG-Dateien direkt speichert**. Nutzen Sie sie für Logos, Diagramme oder eine Reihe zusammengehöriger Illustrationen."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "t": "**Wählen Sie Inkscape für Logos, Diagramme und mehrseitige Zeichnungen.** Es läuft auch auf Mac und Windows, die wir nicht ausprobiert haben."
+      "h": "2ef5bcdf7b8e",
+      "t": "**Mehrere Logo-Varianten in einer Datei speichern**, während Sie Formen und Farben weiter verfeinern. Wir haben Inkscape unter Linux verwendet und es nicht auf Mac oder Windows ausprobiert."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "t": "**Formen lassen sich kombinieren und zuschneiden.** In unserem Test ergaben Vereinigung und Differenz je einen bearbeitbaren Pfad, und das Ziehen eines Kurvenpunkts formte beide Seiten der Kurve neu."
+      "h": "4b9d1b189b52",
+      "t": "**Formen verbinden oder einen Teil aus einer anderen Form ausschneiden.** In beiden Fällen erhielten wir einen einzelnen bearbeitbaren Pfad. Durch Ziehen an einem Punkt ließ sich die Kurve auf beiden Seiten neu formen."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "t": "**Mehrere Seiten leben in einer Datei.** Inkscape nennt sie Seiten, und beide Testseiten überlebten das Speichern und erneute Öffnen, wobei eine Seite einzeln exportiert wurde."
+      "h": "1313a5ea8077",
+      "t": "**Eine einzelne Seite exportieren.** Beide Seiten blieben in unserer gespeicherten Datei erhalten, als wir sie erneut öffneten, und wir konnten die zweite Seite separat exportieren."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "t": "**Ein Bild lässt sich in Formen nachzeichnen.** In unserem Test ergab das Nachzeichnen eines flachen Bildes separate Formen, die einzeln neu eingefärbt werden konnten."
+      "h": "b3f7aefc7154",
+      "t": "**Einen Teil eines Bildes umfärben.** Beim Nachzeichnen eines flächigen Bildes entstanden separate Formen, die wir einzeln umfärben konnten."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -389,8 +389,8 @@
       "t": "11 von 20 Zeichnungen bestanden"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "8b77bf8f8245",
-      "t": "Einige Pinsel und Effekte werden zu einfachen Formen. Acht SVGs sind gescheitert, und ein Ergebnis war unklar."
+      "h": "9cea9ccca7e0",
+      "t": "Einige **Pinsel und Effekte werden zu einfachen Formen**. Acht SVGs schlugen fehl, bei einem Ergebnis war es unklar."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -405,8 +405,8 @@
       "t": "13 von 20 Zeichnungen bestanden"
     },
     "alt:illustrator:compat.table.row[1].c[3]": {
-      "h": "c7193973525c",
-      "t": "Braucht zuerst eine SVG-Kopie. Seine PDF enthält ein flaches Bild, sodass Kanten beim Vergrößern weich werden können."
+      "h": "aa00f287a144",
+      "t": "Erfordert zuerst eine SVG-Kopie. **Das PDF enthält ein flaches Bild**, dessen Kanten beim Vergrößern unscharf werden können."
     },
     "alt:illustrator:compat.table.row[2].c[0]": {
       "h": "2d46072aa6d7",
@@ -417,12 +417,12 @@
       "t": "Kein .ai in der „Speichern unter“-Liste"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "t": "SVG bearbeitet erneut geöffnet; Rückweg nach Illustrator nicht getestet"
+      "h": "f66658304347",
+      "t": "Die SVG-Datei enthielt unsere Bearbeitung in Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "t": "Inkscape öffnete alle 11 Dateien mit einer PDF-Kopie, lehnte aber eine ältere PostScript-Datei ab. In der neueren Version haben wir das nicht wiederholt."
+      "h": "acbefca184ec",
+      "t": "Inkscape öffnete alle 11 Dateien mit einer PDF-Kopie, lehnte aber eine ältere PostScript-Datei ab. Wir haben das in der neueren Version nicht erneut ausprobiert und die bearbeitete SVG-Datei nicht wieder in Illustrator geprüft."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

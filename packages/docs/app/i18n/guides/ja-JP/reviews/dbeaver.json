@@ -8,10 +8,6 @@
       "h": "5b8f82afd649",
       "t": "2026年12月にテスト"
     },
-    "rev:dbeaver:intro": {
-      "h": "9b15c151d8ba",
-      "t": "DBeaver Community では、2つのテーブルと、それらを結合するクエリを開いておけます。無料版の TablePlus よりタブを1つ多く使えます。DataGrip から乗り換える場合、複数のクエリにまたがって列名を変更するときはどうなるでしょうか？"
-    },
     "rev:dbeaver:choice": {
       "h": "eb14abe23100",
       "t": "DataGrip と TablePlus に代わる、無料のオープンソースアプリ"
@@ -41,8 +37,8 @@
       "t": "機能"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "7a0edddae977",
-      "t": "**DBeaver Community では、スキーマを無料で比較できます。** スキーマを一致させるスクリプトの作成や、2つのテーブルに同じ行があるかどうかの確認には、Enterprise または Ultimate が必要です。\n\nDataGrip にはどちらの機能も含まれています。"
+      "h": "0c564ae4d491",
+      "t": "**DBeaver Community では、2つのデータベーススキーマの違いを確認できます。** 2つを一致させる SQL を生成するには、Enterprise または Ultimate が必要です。\n\nこれらのエディションでは、2つのテーブルに同じ行があるかどうかも確認できます。DataGrip には両方の機能があります。"
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
@@ -57,8 +53,8 @@
       "t": "DBeaver Community は、複数のデータベースを1つのウィンドウで扱える無料の SQL エディターです。テーブル間のつながりを図で示し、編集を実行する前に SQL でプレビューできます。複数のクエリにまたがる列名の変更には注意が必要です。クエリ結果のグラフ表示は有料機能です。"
     },
     "rev:dbeaver:v.intro": {
-      "h": "0be19a03fa00",
-      "t": "DBeaver Community は無料のデータベースエディターです。行の編集から列名の変更まで、**保存する前に変更内容を確認できますか？**"
+      "h": "90634b1adca6",
+      "t": "稼働中のデータベースのセルを1つ変更しました。保存する前に、**DBeaverが実行するSQLを確認できますか**？"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -109,24 +105,24 @@
       "t": "**閲覧は DataGrip、エクスポートは DBeaver のほうが高速でした。** DataGrip は PostgreSQL の大きな検索結果を約19秒早く表示しました。DBeaver は大きな CSV のエクスポートを約16秒早く完了しました。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "569d8151eb0f",
-      "t": "バージョン 26.3.1 で、上限を200から引き上げた後に50,000行が表示されるまでの時間を確認しました。PostgreSQL で1回、SQLite で2回、一時停止時間を測定しました。\n\n待ち時間は PostgreSQL で約20秒、SQLite で約8秒でした。"
+      "h": "2260fb37924a",
+      "t": "Linux上のDBeaver Community 26.3.1で公開されている10個のSQLファイルを開き、エディタタブとファイルオープンログを確認しました。"
     },
     "rev:dbeaver:method[1][0]": {
-      "h": "af662a5db26c",
-      "t": "機能比較では DataGrip を基準にしています。DBeaver に関するユーザー評価の大半は Hacker News から集めています。"
+      "h": "569d8151eb0f",
+      "t": "バージョン26.3.1で上限を200から引き上げた後、50,000行をどう表示するか確認しました。PostgreSQLで1回、SQLiteで2回の待ち時間を計測しています。\n\n待ち時間はPostgreSQLで約20秒、SQLiteで約8秒でした。"
     },
     "rev:dbeaver:method[2][0]": {
-      "h": "4a2958369d36",
-      "t": "DBeaver の有料版でのみ使える機能は、DBeaver Community に0.5点を加算します。"
+      "h": "af662a5db26c",
+      "t": "機能比較ではDataGripを基準にしています。DBeaverのユーザーフィードバックの多くはHacker Newsから収集しています。"
     },
     "rev:dbeaver:compat.heading": {
-      "h": "ccd7053c9a42",
-      "t": "データベース接続を引き継げますか？"
+      "h": "e5932ece5e4e",
+      "t": "SQLファイルや接続設定を移行できますか？"
     },
     "rev:dbeaver:compat.body": {
-      "h": "ec0c5152bdc0",
-      "t": "プロジェクトフォルダを残しておけば、**DataGrip のプロジェクトを DBeaver にインポートできます**。"
+      "h": "052f23e01385",
+      "t": "接続設定をインポートしたい場合は、**DataGripのプロジェクトフォルダを保持しておいてください**。"
     },
     "rev:dbeaver:compat.evidence": {
       "h": "e5783224508d",
@@ -137,8 +133,8 @@
       "t": "引き継ぐ内容"
     },
     "rev:dbeaver:compat.table.takeaway": {
-      "h": "131e030bb62d",
-      "t": "データはデータベースに保存されるため、接続の設定が終わるまでは現在のアプリと DBeaver を併用できます。"
+      "h": "b68f886ba9bc",
+      "t": "この評価はSQLファイルを開く操作のみを対象としています。DBeaverで接続を設定する間も、現在のアプリをそのまま使い続けられます。"
     },
     "rev:dbeaver:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -149,28 +145,28 @@
       "t": "確認しておくこと"
     },
     "rev:dbeaver:compat.table.row[0].c[0]": {
-      "h": "e872bdd3db14",
-      "t": "DBeaver のインポートガイドに記載あり"
+      "h": "b79c23205215",
+      "t": "10個中10個を開けました"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "f44c15460015",
-      "t": "ガイドでは接続方法を説明しています。**パスワードと SSH キーは別途入力する必要があります**。インポートは試していません。"
+      "h": "07f913ad1dcc",
+      "t": "DBeaverは10個のファイルすべてをエディタタブで開きました。データベースへの接続やSQLの実行は行っていません。"
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
-      "h": "7623b3d1fa6b",
-      "t": "インポート対象の一覧に記載なし"
+      "h": "e872bdd3db14",
+      "t": "DBeaverのインポートガイドに記載あり"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "ad7154e5d23e",
-      "t": "これらの接続は DBeaver で再設定する予定を立ててください。"
+      "h": "f44c15460015",
+      "t": "ガイドでは接続設定を扱っています。**パスワードとSSH鍵は別途入力する必要があります**。インポート自体は試していません。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "影響を受けるクエリの一覧は見つかりませんでした"
+      "h": "7623b3d1fa6b",
+      "t": "インポート対象リストに未掲載"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**保存済みの SQL で古い名前を自分で検索してください**。"
+      "h": "ad7154e5d23e",
+      "t": "それらの接続はDBeaverで再設定する前提で進めてください。"
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -201,8 +197,8 @@
       "t": "DBeaver は SQLite や DuckDB のファイルに使えますか？"
     },
     "rev:dbeaver:qa[2][1]": {
-      "h": "9533b81912b2",
-      "t": "**DBeaver Community では、どちらも開けます。** あるユーザーは DuckDB に接続し、CSV と Excel のファイルを SQL で結合したと説明しています。SQLite では、変更を確認するために接続を更新する必要があったというユーザーの報告があります。"
+      "h": "76251a853cab",
+      "t": "**DBeaver Community では、どちらのファイルも開けます。** あるユーザーは DuckDB を使って CSV ファイルと Excel ファイルを結合しました。一方、別のユーザーは変更を確認するために SQLite の接続を更新する必要がありました。"
     },
     "rev:dbeaver:qa[2][2]": {
       "h": "c5e90b0c1539",
@@ -213,8 +209,8 @@
       "t": "DBeaver の画面をすっきりさせられますか？"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "c4ba60e48e9a",
-      "t": "**はい。使わないツールバーボタンは非表示にできます。** Window メニューから Customize Perspective を選びます。"
+      "h": "4c0ab9dc7e23",
+      "t": "**使わないツールバーボタンは非表示にできます。** Window メニューから Customize Perspective を選びます。"
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -349,8 +345,8 @@
       "t": "DBeaver で日常的なクエリを処理できますか？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "676dedc7388d",
-      "t": "**SQL エディタを離れずに結果を確認できます**。入力中にテーブル名や列名の候補が表示されます。\n\n**読み込む前に、大量の結果を絞り込みましょう。** 行数の上限を引き上げたところ、PostgreSQL と SQLite の両方で DBeaver が一時停止しましたが、どちらも自動的に復旧しました。"
+      "h": "6b02bd873363",
+      "t": "**SQL エディターを離れずに結果を確認できます。** 入力中に、テーブル名やカラム名の候補が表示されます。\n\n**大量の結果は、読み込む前に絞り込みましょう。** 行数の上限を引き上げたところ、DBeaver は PostgreSQL と SQLite の両方で一時停止しましたが、その後自動的に復旧しました。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -385,8 +381,8 @@
       "t": "データベースの変更を反映前に確認できますか？"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "c8d5df8d8eba",
-      "t": "**セルを変更した後、保存前にその変更を反映する SQL を確認できます。** DataGrip と TablePlus でも、送信するまでテーブルの変更は保留されます。\n\n本番データを編集する前に、接続の種類を確認してください。DBeaver のガイドによると、Production 設定では接続が赤色で表示され、変更の確認を求められます。\n\nこの方法で作業している人は、「取り返しのつかないミスをすることがほとんどなくなりました」と話しています。"
+      "h": "b21233577cd8",
+      "t": "**変更したセルの SQL を、保存する前に確認できます。** DataGrip と TablePlus でも、送信するまでテーブルの編集内容は反映されません。\n\n本番データを編集する前に、接続の種類を確認しましょう。DBeaver には Production 接続用の保護機能が2つあります。接続が赤色で表示され、変更の確認を求められます。\n\nこの方法で作業しているあるユーザーは、「取り返しのつかないミスをほとんどしなくなりました」と話しています。"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -473,8 +469,8 @@
       "t": "DBeaver でクエリが遅い原因を確認できますか？"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "9450098a25cc",
-      "t": "**DBeaver は PostgreSQL が最もコストが高いと見積もるステップを表示します。** あくまで推定値なので、どこを調べるべきかの手がかりになります。\n\nDataGrip でも似たツリーを表示できます。一方、TablePlus ではビジュアルなクエリプランが要望として挙がっています。DBeaver のガイドによると、SQL Server と ClickHouse のプランは有料版で利用できます。"
+      "h": "af8135e51732",
+      "t": "**DBeaver では、PostgreSQL が最もコストがかかると見積もる手順を確認できます。** あくまで見積もりなので、実行計画を参考に調査箇所を絞り込めます。\n\nDataGrip にも同様のツリー表示があります。一方、TablePlus ではビジュアルクエリプランが引き続き要望として挙がっています。DBeaver では、SQL Server と ClickHouse の実行計画は有料エディションで利用できます。"
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",
@@ -763,6 +759,170 @@
     "gr:reviews/dbeaver:DataGrip:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "rev:dbeaver:note:browse-tables": {
+      "h": "acb0ac66ab29",
+      "t": "どちらもSQLを書かずに並べ替えや絞り込みができます。DataGripではヘッダーの矢印で並べ替え、セルの「Filter by」メニューでテーブル全体を検索します。ヘッダーのフィルタは読み込み済みの行のみを検索します(この例では500行)。"
+    },
+    "rev:dbeaver:note:completion": {
+      "h": "b6bcf05c51b3",
+      "t": "DataGripとDBeaverのどちらもテーブル名、列名、キーワードを補完候補に表示します。"
+    },
+    "rev:dbeaver:note:pending-edits": {
+      "h": "3034fb9a1b63",
+      "t": "どちらもセルを編集した際、保存前に裏で実行されるSQLを確認できます。"
+    },
+    "rev:dbeaver:note:manual-commit": {
+      "h": "1d9a70f2fed9",
+      "t": "DataGripとDBeaverのどちらも、コミットまたはロールバックするまで変更を保留する手動モードを備えています。"
+    },
+    "rev:dbeaver:note:protect-production": {
+      "h": "d915b7d6a4b0",
+      "t": "DataGripとDBeaverのどちらも接続を読み取り専用にできます。DBeaverは変更ごとに確認を求めることも可能です。"
+    },
+    "rev:dbeaver:note:common-databases": {
+      "h": "7ac50790ea04",
+      "t": "DataGripとDBeaverのどちらも6種類すべてに接続できます。DBeaverは無料で利用できます。"
+    },
+    "rev:dbeaver:note:import-csv": {
+      "h": "b9284d0704af",
+      "t": "DataGripとDBeaverのどちらもCSVをテーブルに読み込めます。"
+    },
+    "rev:dbeaver:note:export-text": {
+      "h": "f3aae4c231c7",
+      "t": "DataGripとDBeaverのどちらもテーブルやクエリ結果をエクスポートできます。"
+    },
+    "rev:dbeaver:note:safe-rename": {
+      "h": "0112bbf8dd3f",
+      "t": "DataGripは参照を更新する前に古い名前が使われている箇所を表示します。保存済みスクリプト全体でエイリアスを一括リネームする機能は、DBeaverではまだ要望中のままです。"
+    },
+    "rev:dbeaver:note:join-completion": {
+      "h": "16b4e3c89a18",
+      "t": "DataGripとDBeaverのどちらも、テーブル間のリレーションからJOINの一致する列を自動入力できます。"
+    },
+    "rev:dbeaver:note:diagrams": {
+      "h": "5ee8dcf3cb57",
+      "t": "DataGripとDBeaverのどちらもテーブルとそれらの関連を図として描画でき、画像としてエクスポートできます。"
+    },
+    "rev:dbeaver:note:query-plans": {
+      "h": "134904a32522",
+      "t": "DataGripとDBeaverのどちらもコスト付きのツリーを表示でき、DataGripは図としても描画できます。無料版のDBeaverではSQL ServerやClickHouseなど一部のデータベースで実行計画が省かれています。"
+    },
+    "rev:dbeaver:note:compare-data": {
+      "h": "067e928f3f83",
+      "t": "テーブル全体の比較にはDBeaver EnterpriseまたはUltimateが必要です。無料版のDBeaverでは、Compare results modを使うとすでに読み込まれている行のみを対象に2つの開いている結果を比較できます。"
+    },
+    "rev:dbeaver:note:compare-structure": {
+      "h": "56ac37be3cf0",
+      "t": "DataGripとDBeaverのどちらも差分を一覧表示します。DataGripは一致させるためのスクリプトも生成しますが、DBeaverではEnterpriseとUltimate限定の機能です。"
+    },
+    "rev:dbeaver:note:result-charts": {
+      "h": "1afddbe398d7",
+      "t": "クエリ結果のグラフ表示はDBeaverの有償Liteエディションから利用できます。"
+    },
+    "rev:dbeaver:note:export-excel": {
+      "h": "8152e9a7f4c5",
+      "t": "DataGripとDBeaverのどちらもテーブルやクエリ結果をExcelファイルとして保存でき、DBeaverは無料で行えます。"
+    },
+    "rev:dbeaver:note:copy-tables": {
+      "h": "be9c0a007971",
+      "t": "DataGripとDBeaverのどちらも2つの接続間でテーブルをコピーできます。"
+    },
+    "rev:dbeaver:note:ssh": {
+      "h": "aba12f702bac",
+      "t": "DataGripとDBeaverのどちらもSSHトンネル経由でプライベートなデータベースに接続できます。"
+    },
+    "rev:dbeaver:note:backups": {
+      "h": "e925c1ab6306",
+      "t": "DataGripはPostgreSQLとMySQLに対応し、それぞれの公式バックアップツールを使用します。DBeaverには独自の対応データベース一覧があります。"
+    },
+    "rev:dbeaver:note:git": {
+      "h": "330777a82173",
+      "t": "無料版のDBeaverでGitを使うには拡張機能が必要です。DataGripには標準で組み込まれています。"
+    },
+    "rev:dbeaver:note:visual-query-builder": {
+      "h": "34042c3a50fb",
+      "t": "DataGripでは長年要望が出ている機能です。DBeaverにはLite以上のエディションに搭載されています。"
+    },
+    "rev:dbeaver:note:plugins": {
+      "h": "82db2d35b362",
+      "t": "DataGripとDBeaverのどちらもプラグインに対応しています。DBeaverのプラグインはEclipseエコシステム由来のものです。"
+    },
+    "rev:dbeaver:note:scheduled-tasks": {
+      "h": "0ff8dc24d53e",
+      "t": "DataGripにはクエリの組み込みスケジューラがありません。DBeaverではスケジューラはEnterpriseとUltimate限定です。"
+    },
+    "rev:dbeaver:note:ai-chat": {
+      "h": "5d08a73a81fa",
+      "t": "DataGripのアシスタントはプラグインで、JetBrains AIプラン、自身のAIキー、またはローカルモデルが必要です。無料版DBeaverのチャットはOpenAI、GitHub Copilot、またはOllama経由のローカルモデルで動作します。"
+    },
+    "rev:dbeaver:note:coding-agents": {
+      "h": "05ca72cd1b46",
+      "t": "DataGripではClaude Codeなどのエージェントを連携させられます。無料版のDBeaverではサインインが必要なオンラインサービスDataDam経由で行います。自分のコンピュータ上で実行するのは有償機能です。"
+    },
+    "rev:dbeaver:note:mongodb": {
+      "h": "ca6ff08934a6",
+      "t": "DBeaverはLite以上のエディションでMongoDBに接続できます。"
+    },
+    "rev:dbeaver:note:less-common-databases": {
+      "h": "8b01b3d8e6cc",
+      "t": "DataGripは両方に基本サポートで接続します。無料版のDBeaverは両方を対応リストに掲載しています。"
+    },
+    "rev:dbeaver:note:postgres-debugger": {
+      "h": "f50c2e0a200c",
+      "t": "DataGripにはPostgreSQLデバッガがありません。無料版のDBeaverでは拡張機能が必要で、サーバー側にも拡張機能が必要です。"
+    },
+    "rev:dbeaver:method[3][0]": {
+      "h": "4a2958369d36",
+      "t": "DBeaverの有償エディションでのみ利用できる機能は、DBeaver Communityに対して0.5点として計算しています。"
+    },
+    "rev:dbeaver:compat.table.row[3].c[0]": {
+      "h": "3c906fe83e60",
+      "t": "影響を受けるクエリの一覧が見つかりません"
+    },
+    "rev:dbeaver:compat.table.row[3].c[1]": {
+      "h": "14ad532811cc",
+      "t": "**保存済みのSQLから古い名前を自分で検索してください**。"
+    },
+    "hl:dbeaver[0].text": {
+      "h": "9bcf86b83e30",
+      "t": "DBeaverでDuckDBセッションを使うと、ディスク上のファイルをまるでテーブルのように文字通りSELECT、射影、JOINできます。時間と手間が大幅に省けます"
+    },
+    "hl:dbeaver[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:dbeaver[1].text": {
+      "h": "2175fe278c1e",
+      "t": "DBeaverはテーブル間のリレーション図を表示できます。それが私が使ってきた最大の理由です。"
+    },
+    "hl:dbeaver[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:dbeaver[2].text": {
+      "h": "6bad4233cc9c",
+      "t": "思いつく限りのあらゆる機能があり、しかもかなりよく整理されています。"
+    },
+    "hl:dbeaver[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:dbeaver[3].text": {
+      "h": "ec525f810602",
+      "t": "…データにたどり着くだけでツリーを3〜4階層も掘り下げる必要があり、かなり煩わしいです…"
+    },
+    "hl:dbeaver[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:dbeaver[4].text": {
+      "h": "f11b7d214504",
+      "t": "数年間DBeaverを使っていましたが、マシンのリソースの50%を捧げるのに疲れてTablePlusに乗り換え、とても満足しています。"
+    },
+    "hl:dbeaver[4].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
     }
   }
 }

@@ -4,45 +4,9 @@
       "h": "1916a5dad4e5",
       "t": "Super Productivity 评测：Todoist 知道你一天有多长吗？"
     },
-    "rev:super-productivity:desc": {
-      "h": "dd264397e2c8",
-      "t": "Super Productivity 是一款免费的待办清单应用，带有计时器和每日计划功能，可汇总你预估的任务时长。Todoist 则更适合全天用手机添加任务和协作处理共享项目。"
-    },
     "rev:super-productivity:edition": {
       "h": "b6e9386a5b09",
       "t": "Super Productivity · Mac、Windows、Linux、iPhone、iPad、Android 和网页"
-    },
-    "rev:super-productivity:v.intro": {
-      "h": "f30774f04e86",
-      "t": "**Super Productivity 适合那些每天结束时都在想时间去哪儿了的人。**它的指南介绍了如何为每项任务设置计时器，这样你就能对比计划用时和实际用时。\n\n如果你只需要列出截止日期，Todoist 用起来更省事。"
-    },
-    "rev:super-productivity:v.good[0]": {
-      "h": "f6288d9b6604",
-      "t": "**你可以对比预估时长和实际用时。**Super Productivity 的指南介绍了如何记录任务耗时。如果你按小时计费，这会很有帮助。"
-    },
-    "rev:super-productivity:v.good[1]": {
-      "h": "0b3ece728d88",
-      "t": "**你可以看看工作量是否安排得下。**计划工具会汇总你为每天各项任务预估的时长。没有填写预估时长的任务，就需要你自己预留时间。"
-    },
-    "rev:super-productivity:v.good[2]": {
-      "h": "36740073df1d",
-      "t": "**完全免费。**没有付费版本、广告，也不需要账号。你还可以为每项任务选择提醒时间。Todoist 免费版只有一个设置，用来决定定时任务提前多久提醒；单独为某项任务设置提醒则需要 Pro。"
-    },
-    "rev:super-productivity:v.good[3]": {
-      "h": "826bf7a5edbd",
-      "t": "**它有专为 Todoist 准备的导入工具。**指南称，该工具会导入项目、任务、标签和截止日期，大多数用英文编写的重复任务会继续重复。分区、提醒和已完成的任务不会导入。取消 Todoist 前，先检查一两个项目。"
-    },
-    "rev:super-productivity:v.bad[0]": {
-      "h": "bed6e3ebaad4",
-      "t": "**Agent-Native 版本会将任务保存在一台电脑上。**如需在手机上查看同一份清单，请从开发者处获取 Super Productivity，并在每台设备上设置同步。"
-    },
-    "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**iPhone 上的提醒可能来得太晚。**Super Productivity 的指南称，你需要先在手机上打开应用，它才会获取在其他设备上设置的提醒。"
-    },
-    "rev:super-productivity:v.bad[2]": {
-      "h": "b5b7413b8326",
-      "t": "**它不适合共享项目。**团队功能仍是测试版本，而且依赖单独的服务。如果你打算和他人一起规划工作，请继续使用 Todoist。"
     },
     "rev:super-productivity:choice": {
       "h": "08de31679f00",
@@ -51,14 +15,6 @@
     "rev:super-productivity:reason": {
       "h": "ce34abd5ae21",
       "t": "为每项任务预估时长，计划工具会汇总这些时长，让你能在一天开始前发现安排过满。"
-    },
-    "rev:super-productivity:slides[0].alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
-    },
-    "rev:super-productivity:slides[0].clip.alt": {
-      "h": "2efc2f6f80d4",
-      "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
     },
     "rev:super-productivity:headline": {
       "h": "5ac0303f8b3f",
@@ -81,16 +37,60 @@
       "t": "功能"
     },
     "rev:super-productivity:tradeoff": {
-      "h": "580a97cb9d98",
-      "t": "Super Productivity 提供计时器、每日计划和免费提醒。Todoist 登录后会同步任务，还可以把任务分配给其他人。"
+      "h": "6beeafb19597",
+      "t": "Super Productivity 提供**计时器、每日计划和免费提醒**。登录后，Todoist 会同步任务，还可以把任务分配给其他人。"
     },
     "rev:super-productivity:takeaway": {
-      "h": "fc74cd7588a9",
-      "t": "**如果你按小时计费、每天安排过多，或主要在一台电脑上工作，可以切换到 Super Productivity。**如果你全天用手机添加任务，或与他人共享项目，请继续使用 Todoist。"
+      "h": "39d0ea306699",
+      "t": "**如果您按小时计费、每天安排过满，或主要在一台电脑上工作，请切换到 Super Productivity。**如果您整天都在手机上添加任务，或与他人共享项目，可以继续使用 Todoist。\n\n如果您只需要截止日期，Todoist 用起来更省力。"
+    },
+    "rev:super-productivity:desc": {
+      "h": "dd4c39d76f1d",
+      "t": "Super Productivity 是一款免费的待办清单应用，带有计时器和每日计划工具，可汇总你的时间预估，适合按小时安排工作的人。它适合一个人在一台电脑上使用；如果你整天用手机添加任务或与他人共享项目，Todoist 会更合适。"
+    },
+    "rev:super-productivity:v.intro": {
+      "h": "c805d19e7595",
+      "t": "对比计划时间和实际用时，可以看出工作日的时间都花在哪里。**更细致地回顾一天，值得比简单列出截止日期多花些精力吗？**"
+    },
+    "rev:super-productivity:v.good[0]": {
+      "h": "8fd6c051f0d3",
+      "t": "**您可以将预估时间与实际花费的时间进行比较。** 每项任务都有计时器，显示时间花在了哪里。如果您按小时计费，这会很有帮助。"
+    },
+    "rev:super-productivity:v.good[1]": {
+      "h": "9d859462feda",
+      "t": "**你可以看出工作量是否安排得下。**每日计划会汇总当天的预估用时。没有预估用时的任务不会计入总时长，所以需要你自己留出时间。"
+    },
+    "rev:super-productivity:v.good[2]": {
+      "h": "365b87cc13cb",
+      "t": "**所有功能都无需额外付费。**没有付费版本、广告或账号要求，而且你可以为每项任务选择提醒时间；Todoist 免费版对所有设定了时间的任务使用同一个提醒设置，每项任务单独设置提醒则需要 Pro。"
+    },
+    "rev:super-productivity:v.good[3]": {
+      "h": "41337af41426",
+      "t": "**它有专为 Todoist 设计的导入器。** 项目、任务、标签和截止日期都可以导入，大多数英文重复任务也会继续重复；但分区、提醒和已完成的任务不会导入，因此取消 Todoist 前，请先检查一两个项目。"
+    },
+    "rev:super-productivity:v.bad[0]": {
+      "h": "bed6e3ebaad4",
+      "t": "**Agent-Native 版本会将任务保存在一台电脑上。**如需在手机上查看同一份清单，请从开发者处获取 Super Productivity，并在每台设备上设置同步。"
+    },
+    "rev:super-productivity:v.bad[1]": {
+      "h": "b374ead7b67c",
+      "t": "**iPhone 上的提醒可能来得太晚。** 请先在手机上打开应用，否则它无法获取在其他设备上设置的提醒。"
+    },
+    "rev:super-productivity:v.bad[2]": {
+      "h": "b5b7413b8326",
+      "t": "**它不适合共享项目。**团队功能仍是测试版本，而且依赖单独的服务。如果你打算和他人一起规划工作，请继续使用 Todoist。"
+    },
+    "rev:super-productivity:slides[0].alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
+    },
+    "rev:super-productivity:slides[0].clip.alt": {
+      "h": "2efc2f6f80d4",
+      "t": "Super Productivity 的“Today”视图中有三项虚构任务。打开“Draft field report”的详情面板，将优先级设为 High，再改回 None 并关闭面板。"
     },
     "rev:super-productivity:method[0][0]": {
-      "h": "8f73792b6b9c",
-      "t": "我们对 Super Productivity 的介绍基于其指南。我们没有迁移真实的 Todoist 账号。"
+      "h": "cc08fee1bdc2",
+      "t": "我们对 Super Productivity 的介绍来自其使用指南、Agent-Native 本地构建说明，以及 Linux 应用商店、Bluesky、Lemmy 和 Mac App Store 上的用户反馈。我们没有迁移真实的 Todoist 账户。"
     },
     "rev:super-productivity:compat.heading": {
       "h": "c679699442dc",
@@ -125,16 +125,16 @@
       "t": "大部分内容都会导入"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ba790b1760d1",
-      "t": "Super Productivity 的指南称，分区、提醒、附件、已完成任务以及子任务上的标签不会导入。只有在选择相应方式后，优先级才会导入。导入工具无法读取 CSV 文件。"
+      "h": "ad6063110273",
+      "t": "分区、提醒、**附件、已完成的任务和子任务上的标签不会导入**；只有选择导入方式后，优先级才会导入，而且无法读取 CSV 文件。"
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
       "t": "大多数会继续重复"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "aea2ea2307b1",
-      "t": "Super Productivity 的指南对此给出了英文重复任务的说明。我们没有使用 Todoist 账号进行验证。"
+      "h": "577bca90454b",
+      "t": "这适用于英文重复任务。我们尚未使用 Todoist 账户验证过。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
       "h": "3376bd93b5d9",
@@ -149,12 +149,16 @@
       "t": "它能帮你避免安排过多吗？"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "03489847047a",
-      "t": "**可以，前提是你预估了工作时长。**如果八小时的工作日里安排了九小时的任务，就该考虑把一些任务移到明天。没有填写预估时长的任务不会计入总时长，即使它会占用一整个下午。"
+      "h": "fc20de7f42e4",
+      "t": "**可以，只要你预估了工作量。**如果一天只有八小时，却安排了九小时的任务，就该把一些任务挪到明天。"
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
+      "h": "3fc3fec062bd",
+      "t": "没有预估用时的任务不会计入总时长，即使它要花掉整个下午。"
+    },
+    "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
-      "t": "Todoist 操作更简单。你可以直接列出要完成的事项，无需猜测需要多久；但要为任务设置时长，则需要 Pro。"
+      "t": "Todoist 用起来更省事。你可以直接列出待办事项，不必猜测每项任务要花多久；但要为任务设置时长，需要 Pro。"
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
       "h": "17036628513b",
@@ -165,28 +169,36 @@
       "t": "按小时计费的话，它有用吗？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "ad036d079267",
-      "t": "**有用，这正是它胜过 Todoist 的地方。**根据 Super Productivity 的指南，计时器是内置的，因此任务和工时都在同一个地方。在 Todoist 中，你需要添加 Toggl Track 浏览器扩展并注册账号，而且它只能在 Todoist 网页应用中使用。"
+      "h": "293e3eec09a2",
+      "t": "**是的，这正是它胜过 Todoist 的地方。** 内置计时器让任务和工时都集中在一处。"
+    },
+    "rev:super-productivity:story:track-time.b[1].t[0]": {
+      "h": "db2d559b21cb",
+      "t": "在 Todoist 中，你需要添加 Toggl Track 浏览器扩展并注册账号，而且它只能在 Todoist 网页版中使用。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
       "t": "可以在手机上使用吗？"
     },
     "rev:super-productivity:story:use-on-a-phone.b[0].t[0]": {
-      "h": "9fb4f70d67b0",
-      "t": "**如果你主要在手机上添加任务，请选择 Todoist。**Super Productivity 有手机应用，但你需要在每台设备上自行设置同步。其指南称，iPhone 只有在你打开应用后才会获取在其他设备上设置的提醒，因此提醒可能来得太晚。"
+      "h": "74a5f51127ea",
+      "t": "**如果你大多数任务都是在手机上添加的，就选 Todoist。**Super Productivity 有手机应用，但你需要在每台设备上自行设置同步。"
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
+      "h": "026121158fa5",
+      "t": "只有打开应用后，iPhone 才会获取在其他设备上设置的提醒，因此提醒可能来得太晚。"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
-      "t": "Agent-Native 版本会将任务保存在一台电脑上，也无法连接同步服务。如果你希望手机上的内容保持一致，请从开发者处获取完整版。"
+      "t": "Agent-Native 版本会将任务保存在一台电脑上，无法连接同步服务。如果你想让手机上的任务保持一致，请从开发者处获取完整版。"
     },
     "rev:super-productivity:qa[0][0]": {
       "h": "26793fb8b3f2",
       "t": "Super Productivity 真的免费吗？"
     },
     "rev:super-productivity:qa[0][1]": {
-      "h": "dccc122ad556",
-      "t": "是的。没有付费版本、广告，也不需要账号。喜欢这款应用的人可以捐赠。"
+      "h": "37fb37d718a4",
+      "t": "**可以，不含付费版、广告，也无需账户。**喜欢的话可以捐赠。"
     },
     "rev:super-productivity:qa[0][2]": {
       "h": "5a6b4c6a1ee7",
@@ -197,8 +209,8 @@
       "t": "Super Productivity 不联网也能用吗？"
     },
     "rev:super-productivity:qa[1][1]": {
-      "h": "61a5aeb2f369",
-      "t": "可以。桌面应用会将任务保存在你的电脑上。只有同步或从 GitHub 等服务导入工作内容时才需要联网。"
+      "h": "738ba5787531",
+      "t": "**可以。**桌面应用会将任务保存在你的电脑上；只有在同步或从 GitHub 等服务导入工作内容时才需要联网。"
     },
     "rev:super-productivity:qa[1][2]": {
       "h": "ec018a238ea7",
@@ -209,8 +221,8 @@
       "t": "Super Productivity 支持 Jira 和 GitHub 吗？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "f86392dca43b",
-      "t": "支持。它可以从这两者以及几款类似工具中导入问题。"
+      "h": "076647e4f9be",
+      "t": "**可以。**它能导入来自 Jira、GitHub 和一些类似跟踪器的问题，用户反馈称可以将记录的工时回填到 Jira。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -221,8 +233,8 @@
       "t": "Super Productivity 能提醒我处理任务吗？"
     },
     "rev:super-productivity:qa[3][1]": {
-      "h": "bc92a575ea55",
-      "t": "可以，免费，而且提醒时间由你选择。在 iPhone 上，你只有打开应用后才能收到在其他设备上设置的提醒。在 Todoist 中，免费版的一个设置适用于所有任务；单独为某项任务设置提醒则需要 Pro。"
+      "h": "cae8c5b5a5bb",
+      "t": "**可以，免费，而且由你决定何时提醒。**在 iPhone 上，其他设备设置的提醒要等你打开应用后才会送达；Todoist 的一项设置可免费应用于所有任务，而为每项任务单独设置提醒则需要 Pro。"
     },
     "rev:super-productivity:qa[3][2]": {
       "h": "224bb1be9799",
@@ -233,8 +245,8 @@
       "t": "Super Productivity 的 Agent-Native 版本有什么不同？"
     },
     "rev:super-productivity:qa[4][1]": {
-      "h": "039052a7ad8d",
-      "t": "Agent-Native 版本会将任务保存在安装它的电脑上，也无法连接同步服务。如果你希望手机上的内容保持一致，请使用完整版。"
+      "h": "b939c4ca7993",
+      "t": "**它会把任务保存在一台电脑上，无法连接同步服务。**添加或移除模组不会影响本地任务；如果希望手机上的内容保持一致，可以使用开发者提供的完整版本。"
     },
     "rev:super-productivity:qa[4][2]": {
       "h": "471f3512531c",
@@ -269,8 +281,8 @@
       "t": "Super Productivity 的 iPhone 小组件于 December 2026 上线。"
     },
     "rev:super-productivity:note:import": {
-      "h": "2af2637db8cd",
-      "t": "Todoist 可打开 CSV 文件和 Microsoft To Do 列表。Super Productivity 的指南介绍了如何从 Todoist 导入。"
+      "h": "e4c62805c0cc",
+      "t": "Todoist 可以打开 CSV 文件和 Microsoft To Do 列表。Super Productivity 也可以从 Todoist 导入。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -284,37 +296,13 @@
       "h": "1f630e382176",
       "t": "在 Todoist 官网查看"
     },
-    "hl:super-productivity[0].text": {
-      "h": "c16c57cdf797",
-      "t": "它让时间跟踪和每日计划变得轻松多了。"
-    },
-    "hl:super-productivity[0].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux 应用商店，2026"
-    },
-    "hl:super-productivity[1].text": {
-      "h": "8eb8abd96e88",
-      "t": "我把它当作轻量级项目管理工具，帮助我规划工作，并专注于不同客户和项目的任务。"
-    },
-    "hl:super-productivity[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux 应用商店，2026"
-    },
-    "hl:super-productivity[2].text": {
-      "h": "5334d4ef9eea",
-      "t": "开启专注模式时，最小化应用会导致它崩溃并隐藏。"
-    },
-    "hl:super-productivity[2].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux 应用商店，2026"
-    },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我们没有测量这些应用的用时。"
+      "h": "1c18172652ba",
+      "t": "列表中有 300 项任务时，这三款应用通常都能在一秒内完成我们测试的每项操作。这个速度太快，无法通过我们的测试公平比较，因此不评定速度。"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -325,12 +313,140 @@
       "t": "未测试"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "我们没有测量这些应用的用时。"
+      "h": "1c18172652ba",
+      "t": "列表中有 300 项任务时，这三款应用通常都能在一秒内完成我们测试的每项操作。这个速度太快，无法通过我们的测试公平比较，因此不评定速度。"
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "rev:super-productivity:story:integrations-and-focus.heading": {
+      "h": "ca8b469df39f",
+      "t": "它处理专注时段、快捷键和问题跟踪器的效果如何？"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
+      "h": "3c09b361a61e",
+      "t": "**Super Productivity 内置专注时段和问题跟踪器链接，但用快捷输入设置日期时不如 Todoist 灵活。**在设置中开启 "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
+      "h": "047cfdebdd83",
+      "t": "专注模式"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[2]": {
+      "h": "ab899ea7b227",
+      "t": "，即可使用带休息时间的计时专注时段；开启 "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[3]": {
+      "h": "29d175711059",
+      "t": "日程视图"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[0].t[4]": {
+      "h": "86d087ed1594",
+      "t": "，即可使用内置日历，而 Todoist 只在 Pro 版中提供日历。"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[0]": {
+      "h": "d833039be85e",
+      "t": "输入日期时，Super Productivity 只有在短语前加上 @，才能识别“每周五”或“下周二上午10点”这类说法。它还可以导入来自 "
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[1]": {
+      "h": "1d85814fcc90",
+      "t": "Jira、GitHub 及类似跟踪器"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[1].t[2]": {
+      "h": "b714fd8cb051",
+      "t": "的问题。用户反馈称，他们可以直接将记录的工时回填到 Jira，同时把数据保存在自己的电脑上。"
+    },
+    "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
+      "h": "e9d25a96bf54",
+      "t": "**需要注意：**在不同设备间同步需要通过 Dropbox、WebDAV 或本地服务器手动设置；有位用户通过 Nextcloud 同步文件后，失去了编辑任务的能力。另一位用户反馈，在专注模式下最小化应用时会崩溃。"
+    },
+    "rev:super-productivity:qa[5][0]": {
+      "h": "75ae0d1d16cf",
+      "t": "我可以为 Super Productivity 添加缺少的工具吗？"
+    },
+    "rev:super-productivity:qa[5][1]": {
+      "h": "1e1b1492e0d0",
+      "t": "**快速记录、今日三项和延期任务改期都可以作为模组直接使用。**它们分别支持用自然语言日期单行添加任务、固定最多三项优先任务并折叠其余任务，以及批量改期灵活的逾期任务而不更改固定截止日期。"
+    },
+    "rev:super-productivity:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "什么是模组"
+    },
+    "rev:super-productivity:rep:fb[0].love": {
+      "h": "7b9a268d30fb",
+      "t": "**Todoist 能可靠地处理重复任务和长期日程。**一位用户表示，重复任务让他们“离不开 Todoist”；另一位用户说，设置好之后“特别好用，尤其适合重复任务和家务”。"
+    },
+    "rev:super-productivity:rep:fb[0].miss": {
+      "h": "fc7c8961bc64",
+      "t": "**开始日期和日历同步偶有问题。**一位用户每周要花好几个小时应对缺少开始日期的问题；另一位用户发现 Google Calendar 同步后，“旧事项又变成了未完成”。"
+    },
+    "rev:super-productivity:rep:fb[0].q[0].text": {
+      "h": "c1ec9cd117d4",
+      "t": "重复任务或很久以后的任务让我离不开 Todoist。"
+    },
+    "rev:super-productivity:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].text": {
+      "h": "bdf2984794dd",
+      "t": "单说任务管理，我很喜欢 Todoist。设置起来可能有点麻烦，但设置好之后特别好用，尤其适合重复任务和家务。"
+    },
+    "rev:super-productivity:rep:fb[0].q[1].source": {
+      "h": "8da06752f9a2",
+      "t": "Bluesky，2024年3月"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].text": {
+      "h": "2de32f3ee17d",
+      "t": "我每周都要花好几个小时想办法绕过 Todoist 没有开始日期的问题，哈哈。"
+    },
+    "rev:super-productivity:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].text": {
+      "h": "acebef64f198",
+      "t": "不知道为什么，我的 todoist 最近出了问题。我怀疑是 google calendar 集成突然让旧事项又显示成未完成了。不过之前那样设置并正常运行了大约 11 个月……"
+    },
+    "rev:super-productivity:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky，2024年4月"
+    },
+    "rev:super-productivity:rep:fb[1].love": {
+      "h": "37d67b7e6bb9",
+      "t": "**Super Productivity 有助于规划每日安排和追踪时间。**一位用户说，这让两件事“都轻松多了”；另一位用户在每天使用两个月后推荐了它。"
+    },
+    "rev:super-productivity:rep:fb[1].miss": {
+      "h": "83377aab0699",
+      "t": "**更稳定的专注模式。**2026 年，有位用户反馈，在专注模式下最小化应用时会崩溃。"
+    },
+    "rev:super-productivity:rep:fb[1].q[0].text": {
+      "h": "c16c57cdf797",
+      "t": "它让我的时间追踪和每日规划轻松多了。"
+    },
+    "rev:super-productivity:rep:fb[1].q[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 应用商店，2026"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].text": {
+      "h": "9b44e62bc7b5",
+      "t": "过去 2 个月我一直在用 #opensource #productivity 应用 \"Super Productivity\"，真的很推荐。"
+    },
+    "rev:super-productivity:rep:fb[1].q[1].source": {
+      "h": "728c73559467",
+      "t": "Bluesky，2026年2月"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "使用专注模式时，最小化应用会导致它崩溃并隐藏。"
+    },
+    "rev:super-productivity:rep:fb[1].q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 应用商店，2026"
+    },
+    "rev:super-productivity:note:priorities": {
+      "h": "d0fab25dc1b0",
+      "t": "每款应用都会为任务设置优先级。Todoist 有四个级别，Super Productivity 有高、中、低三个级别。"
     }
   }
 }

@@ -4,29 +4,9 @@
       "h": "a1ae251a32a4",
       "t": "Agent-Native Clips 2027 年评测：它能取代 Loom 吗？"
     },
-    "rev:clips:desc": {
-      "h": "9c467c9094e0",
-      "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
-    },
     "rev:clips:edition": {
       "h": "b0c68745eb32",
       "t": "评测于 2026 年 12 月 · Beta 版 · 基于文档和公开代码"
-    },
-    "rev:clips:v.intro": {
-      "h": "c86a92e5a07f",
-      "t": "Agent-Native Clips 可以录制屏幕，并创建带有评论和回应的分享页面。**您可以免费剪辑录制内容并设置密码，但需要自行连接视频存储空间。**我们开发了 Agent-Native Clips；这篇评测基于其文档和公开代码，介绍了 Beta 版。"
-    },
-    "rev:clips:v.good[0]": {
-      "h": "010ff3e107ae",
-      "t": "**您可以撤销剪切。**在时间轴上调整剪切片段的任一端，或恢复之前的编辑。"
-    },
-    "rev:clips:v.good[1]": {
-      "h": "45f0e7acbe5e",
-      "t": "**您可以选择录制内容的存储位置。**连接提供免费套餐的 Builder.io，或使用 Amazon S3 等自己的存储空间。"
-    },
-    "rev:clips:v.bad[0]": {
-      "h": "4ad74d62a088",
-      "t": "**新录制内容默认公开**，除非管理员更改设置。您可以将视频限制为团队成员可见，也可以设为私密。"
     },
     "rev:clips:choice": {
       "h": "e56f77099048",
@@ -36,55 +16,99 @@
       "h": "c2bc98a72769",
       "t": "如果您用满了 Loom 的 25 个视频限额，或只为剪辑功能付费，Agent-Native Clips 会很适合您。**您需要自行连接视频存储空间。**"
     },
-    "rev:clips:win.alt": {
-      "h": "45fe5ce1736e",
-      "t": "Agent-Native Clips 中正在播放的结账流程演示视频，视频下方列有章节，旁边有两条评论"
-    },
     "rev:clips:headline": {
       "h": "65868d0ad998",
       "t": "Agent-Native Clips 用起来像 Loom 吗？"
     },
     "rev:clips:body": {
-      "h": "dc32046ab616",
-      "t": "和 Loom 一样，您可以录制屏幕，停止录制后发送链接。**每段录制内容都有自己的页面**，其他人可以在特定视频时刻添加回应或评论。"
+      "h": "0ea870454c77",
+      "t": "和 Loom 一样，**您可以录制屏幕、停止录制并发送链接。**\n\n**每段录制内容都有自己的页面**，其他人可以在视频的特定时刻留言或发表评论。"
     },
     "rev:clips:result": {
-      "h": "471fdf5c6d15",
-      "t": "您可以免费在时间轴上剪辑和拆分录制内容。存储空间和 AI 功能可能需要额外付费。"
+      "h": "0244c9947af8",
+      "t": "**您可以免费在时间轴上裁剪和拆分录制内容。**存储和 AI 功能可能需要额外付费。"
     },
     "rev:clips:snag": {
-      "h": "026eb110208c",
-      "t": "我们没有找到专门用于屏幕录制的 Clips 手机应用；其发行说明只提到可以在 Agent-Native 移动应用中录制摄像头视频。"
+      "h": "23bc2ffa8258",
+      "t": "**手机演示继续用 Loom。**我们没有找到 Clips 手机应用来录制屏幕。"
     },
     "rev:clips:comparison": {
       "h": "5697d03daef4",
       "t": "功能"
     },
     "rev:clips:tradeoff": {
-      "h": "ea55eb9ab2af",
-      "t": "Loom 会为您存储视频。**Clips 可以免费剪辑录制内容并设置密码。**\n\n其免费的 Chrome 扩展程序可以在错误报告中附上浏览器日志。Loom 对这些功能收费。\n\nLoom 的所有套餐都提供文字记录。Clips 会先尝试在您的设备上转录，也可以使用 AI 额度作为备用方案。"
+      "h": "1902245bf634",
+      "t": "Loom 会为您存储视频。\n\n**Clips 可以免费裁剪录制内容并添加密码。**它的免费 Chrome 扩展程序可以在错误报告中附上浏览器日志。Loom 的这些功能则需要付费。\n\nLoom 在所有套餐中都会生成文字转录。Clips 会先尝试在您的设备上转录，也可以使用 AI 额度作为备用方案。"
     },
     "rev:clips:takeaway": {
-      "h": "bcffea5511ca",
-      "t": "**如果您用满了 Loom 的 25 个视频限额，或只为剪辑功能付费，可以试试 Agent-Native Clips。**先录制一个典型的操作演示，确认可以下载后再迁移整个资料库。\n\n**如果您用手机录制，或希望由服务代为存储视频，可以继续使用 Loom。**如果团队依赖文字记录，请先用自己的声音录一段视频，在 Clips 中检查效果再切换。"
+      "h": "8c5bc09b5741",
+      "t": "**如果您遇到了 Loom 的 25 个视频上限，或者只想付费使用剪辑或添加密码功能，不妨试试 Agent-Native Clips。**您需要自行连接视频存储服务，目前它仍处于测试阶段。\n\n先录制一个常见的操作演示，并确认可以下载，再迁移您的视频库。\n\n**如果您用手机录制，或希望有人帮您管理存储空间，请继续使用 Loom。**如果您的团队依赖转录文本，切换前请先在 Clips 中检查一段您自己声音的录音。"
     },
     "rev:clips:feedback": {
-      "h": "1ed9e2ef435b",
-      "t": "关于 Loom 功能和套餐的信息来自 ScreenOtter 于 2026 年 12 月 10 日发布的评测。ScreenOtter 开发了竞品录制工具，作者曾试用 Loom。我们没有自行核查 Loom 的价格表。关于 Agent-Native Clips，我们参考了其公开文档和代码。我们没有使用过 Loom 账号。我们开发了 Agent-Native Clips。"
+      "h": "431275d8832f",
+      "t": "一位将录制内容存储在自己的 Amazon S3 存储空间中的用户报告说，所有视频都无法播放。如果您打算使用自己的存储空间，请先测试播放效果，再分享链接。"
+    },
+    "rev:clips:desc": {
+      "h": "9c467c9094e0",
+      "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
+    },
+    "rev:clips:v.intro": {
+      "h": "de7b3595640d",
+      "t": "录制屏幕，剪掉开头的手忙脚乱，再发送链接。我们开发的 Agent-Native Clips 不会像 Loom 那样对剪辑或密码保护收费，那么**你需要自己处理什么？**"
+    },
+    "rev:clips:v.good[0]": {
+      "h": "010ff3e107ae",
+      "t": "**您可以撤销剪切。**在时间轴上调整剪切片段的任一端，或恢复之前的编辑。"
+    },
+    "rev:clips:v.good[1]": {
+      "h": "45f0e7acbe5e",
+      "t": "**您可以选择录制内容的存储位置。**连接提供免费套餐的 Builder.io，或使用 Amazon S3 等自己的存储空间。"
+    },
+    "rev:clips:v.good[2]": {
+      "h": "1fe42c365ff7",
+      "t": "**反馈会显示在视频旁边。**其他人可以在特定时刻发表评论，您也可以将每条评论标记为已解决。"
+    },
+    "rev:clips:v.bad[0]": {
+      "h": "4ad74d62a088",
+      "t": "**新录制内容默认公开**，除非管理员更改设置。您可以将视频限制为团队成员可见，也可以设为私密。"
+    },
+    "rev:clips:v.bad[1]": {
+      "h": "e7740de70be2",
+      "t": "**您无法录制手机屏幕。**我们没有找到可用于此功能的 Clips 手机应用，因此手机演示仍请使用 Loom。"
+    },
+    "rev:clips:v.bad[2]": {
+      "h": "58cfa46d2bf7",
+      "t": "**Clips 的文字稿没有 Loom 那么简单方便。**Clips 会先尝试在您的设备上生成文字稿，失败时可能需要使用 AI 积分。"
+    },
+    "rev:clips:win.alt": {
+      "h": "45fe5ce1736e",
+      "t": "Agent-Native Clips 中正在播放的结账流程演示视频，视频下方列有章节，旁边有两条评论"
     },
     "rev:clips:method[0][0]": {
-      "h": "393e5634c60f",
-      "t": "我们给 Loom 的开发项评为 D。我们于 2026 年 12 月 22 日查看了其发行记录，发现从 2025 年 12 月到 2026 年 11 月的 12 个月中，只有 3 个月发布了网页或 Mac 更新。"
+      "h": "64a12552fa96",
+      "t": "本评测介绍的是测试版，依据其公开文档和代码编写。Agent-Native Clips 由我们开发。"
     },
     "rev:clips:method[1][0]": {
-      "h": "371f8008b5c6",
-      "t": "我们没有对 Loom 的自定义能力评分。"
+      "h": "d104d76a5777",
+      "t": "关于 Loom 功能和套餐的信息来自 ScreenOtter 于 December 10, 2026 发布的评测。ScreenOtter 开发了竞品录屏工具，作者曾通过试用版体验 Loom。我们没有使用 Loom 账户，也没有自行核对其价格表。"
     },
     "rev:clips:method[2][0]": {
-      "h": "67630964cf26",
-      "t": "我们在 Ubuntu 24.04 上使用 Chrome 159 打开了 Clips Beta 版文件读取器中的 10 个已发布 MP4 文件。每个文件的画面宽高、时长和 3 个预览帧都与原文件一致。"
+      "h": "940250443e04",
+      "t": "Clips 的发布说明提到，可以在 Agent-Native 移动应用中录制摄像头视频，但我们没有找到可用于录制屏幕的 Clips 手机应用。"
     },
     "rev:clips:method[3][0]": {
+      "h": "393e5634c60f",
+      "t": "我们给 Loom 的开发评分为 D。我们于 December 22, 2026 查看了其发布记录，发现从 December 2025 到 November 2026 这 12 个月中，只有 3 个月发布了网页或 Mac 更新。"
+    },
+    "rev:clips:method[4][0]": {
+      "h": "371f8008b5c6",
+      "t": "我们没有评估 Loom 的自定义功能。"
+    },
+    "rev:clips:method[5][0]": {
+      "h": "26e3fa5b97ac",
+      "t": "我们在 Ubuntu 24.04 上的 Chrome 159 中，使用 Clips 测试版文件阅读器打开了 Microsoft VS Code 文档中发布的 10 个 MP4 文件。每个文件的画面宽度和高度、时长以及 3 个预览帧都匹配。"
+    },
+    "rev:clips:method[6][0]": {
       "h": "be94bf11e28a",
       "t": "我们没有测试音频、上传功能或 Loom 链接。"
     },
@@ -109,8 +133,8 @@
       "t": "从 Loom 删除任何内容之前，请确认导入的 Loom 链接是否已将 MP4 复制到您的存储空间，还是仅嵌入了播放器。"
     },
     "rev:clips:compat.table.caption": {
-      "h": "7bf5af2e74f3",
-      "t": "Clips Beta 版文件读取器成功打开了我们尝试的全部 10 个已发布屏幕录制文件。这些文件是来自 Microsoft 的 VS Code 文档的 MP4，并非来自 Loom。上面的 Loom 选项信息来自文档，我们没有亲自试用。"
+      "h": "78a3cd0193e2",
+      "t": "我们尝试的普通 MP4 屏幕录制都能在 Clips 中打开，但这些文件都不是用 Loom 录制的。我们还没有尝试上面提到的 Loom 选项。"
     },
     "rev:clips:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,24 +145,24 @@
       "t": "使用说明"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文档有说明，尚未测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
       "t": "粘贴公开的 Loom URL 后，会将可下载的 MP4 复制到您连接的存储空间。"
     },
     "rev:clips:compat.table.row[1].c[0]": {
-      "h": "e5899ff42cd8",
-      "t": "仅嵌入（文档有说明）"
+      "h": "aaedd152d741",
+      "t": "仅限嵌入（未测试）"
     },
     "rev:clips:compat.table.row[1].c[1]": {
-      "h": "8f3b5195c1cb",
-      "t": "视频直接从 Loom 播放，不会复制到 Clips，因此您无法在 Clips 中编辑。"
+      "h": "519b29a6dd48",
+      "t": "直接播放 Loom 中的视频，而不是复制视频，因此**您无法在 Clips 中编辑它**。"
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文档有说明，尚未测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -149,16 +173,16 @@
       "t": "我可以剪掉开头或结尾的失误片段吗？"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "5148f48c79dc",
-      "t": "**可以，而且剪辑免费。**剪掉的部分会以灰色保留在时间轴上，您可以将它们恢复。Loom 对剪辑功能收费。"
+      "h": "c5028de8927f",
+      "t": "**可以，而且与 Loom 不同，裁剪是免费的。**剪掉的部分会以灰色保留在时间轴上，您可以随时恢复。"
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
       "h": "657f4b32ea5c",
-      "t": "**剪辑只会改变播放内容。**剪掉的部分仍保留在原文件中。如果其中有隐私信息，请导出编辑后的视频，检查无误后再上传并分享新文件。"
+      "t": "**裁剪只会改变播放内容。**剪掉的部分仍保留在原始文件中。如果其中包含私人内容，请导出编辑后的视频，检查确认后再上传并分享新文件。"
     },
     "rev:clips:story:fix-a-mistake.b[2].t[0]": {
       "h": "375ad65be041",
-      "t": "编辑器仍处于预览阶段，需要您手动启用。"
+      "t": "编辑器仍处于预览阶段，需要您手动开启。"
     },
     "rev:clips:story:fix-a-mistake.b[3].img[0].alt": {
       "h": "1bfc7d95b343",
@@ -221,8 +245,8 @@
       "t": "Agent-Native Clips 免费吗？"
     },
     "rev:clips:qa[0][1]": {
-      "h": "3d613bbb6fa2",
-      "t": "**应用本身免费，但存储空间和 AI 功能可能需要付费。**您可以连接提供免费套餐的 Builder.io，也可以使用自己的存储空间。文字记录和摘要可能会消耗 AI 额度。"
+      "h": "23d043e3e885",
+      "t": "**应用本身免费，但存储和 AI 功能可能收费。**您可以连接提供免费套餐的 Builder.io，也可以连接自己的存储空间。\n\n文字稿和摘要可能会使用 AI 积分。"
     },
     "rev:clips:qa[0][2]": {
       "h": "8b78c2dc025a",
@@ -233,20 +257,20 @@
       "t": "Agent-Native Clips 已经完善了吗？"
     },
     "rev:clips:qa[1][1]": {
-      "h": "981aa7fba93f",
-      "t": "**还没有。它仍处于 Beta 阶段**，所以可能会有一些小问题。先录制一段较短的内容，并检查结果，再决定是否依赖它。"
+      "h": "2b322e04b3ea",
+      "t": "**还不行。它目前处于测试阶段**，因此可能还有一些不够完善的地方。\n\n先录制一段短视频并检查结果，再决定是否依赖它。"
     },
     "rev:clips:qa[1][2]": {
       "h": "fbcab94a5f1f",
       "t": "Clips 在其公开代码中的状态"
     },
     "rev:clips:qa[2][0]": {
-      "h": "99d3674275a7",
-      "t": "Agent-Native Clips 支持 Windows 和 Linux 吗？"
+      "h": "1d4322b3c4b3",
+      "t": "我可以在 Linux 上使用 Agent-Native Clips 吗？"
     },
     "rev:clips:qa[2][1]": {
-      "h": "1779914fabc9",
-      "t": "**支持，Clips 有适用于这两个系统的桌面应用。**Linux 应用可以录制麦克风声音，但无法录制电脑自身播放的声音。"
+      "h": "3de46aded865",
+      "t": "**可以，它有桌面应用，也支持 Windows。**Linux 应用可以录制麦克风声音，但无法录制电脑自身发出的声音。"
     },
     "rev:clips:qa[2][2]": {
       "h": "d6780072b774",
@@ -257,8 +281,8 @@
       "t": "没有账号的人也能观看吗？"
     },
     "rev:clips:qa[3][1]": {
-      "h": "870cd893d656",
-      "t": "**可以。**除非管理员更改设置，否则新录制内容默认公开。分享前请检查“分享”面板。您可以设置密码，也可以限制团队成员访问。"
+      "h": "cb9a0f1ef235",
+      "t": "**可以。**除非管理员更改设置，否则新录制内容默认公开。\n\n发送前请检查 Share 面板。您可以添加密码，也可以将访问权限限制为团队成员。"
     },
     "rev:clips:qa[3][2]": {
       "h": "333a1d661736",
@@ -269,8 +293,8 @@
       "t": "录制时长有限制吗？"
     },
     "rev:clips:qa[4][1]": {
-      "h": "4ebc0cf98eb5",
-      "t": "**我们没有发现固定时长限制，但您的存储空间可能有限制。**Clips 的发行说明提到过超过五分钟的录制内容。我们还没有测试过长时间录制，因此在依赖它之前，请先测试完整时长的录制并下载。"
+      "h": "f95d2f7fc4d6",
+      "t": "**我们没有发现固定时长限制，但您的存储空间可能有限。**Clips 可以录制超过 Loom 免费套餐的五分钟时长。\n\n我们还没有试过长时间录制，因此在依赖它之前，请先测试完整时长的录制和下载。"
     },
     "rev:clips:qa[4][2]": {
       "h": "8b78c2dc025a",
@@ -287,6 +311,14 @@
     "rev:clips:qa[5][2]": {
       "h": "7058f36dca49",
       "t": "适用于 Clips 的 Copy chapters"
+    },
+    "rev:clips:rep:fb[0].q[0].text": {
+      "h": "758b2e9efca5",
+      "t": "在 clips.agent-native.com 上，我工作区中的所有视频都无法播放。该工作区使用自带 S3 存储（工作区 S3_* 密钥）。"
+    },
+    "rev:clips:rep:fb[0].q[0].source": {
+      "h": "d0d0e2d04a04",
+      "t": "GitHub issue，September 26, 2026"
     },
     "rev:clips:note:length": {
       "h": "3351c9a2d0f5",
@@ -367,6 +399,50 @@
     "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "t": "Loom 需要 Business 套餐。Clips 可以免费在时间轴上修剪视频。"
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "t": "Loom 在所有套餐中都会生成转录文本。Clips 会先尝试在你的设备上转录；如果失败，可以使用 AI 积分。"
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "t": "Loom 的摘要和章节功能需要 Business + AI 套餐。在 Clips 中，这些功能会使用 AI 积分；Builder.io 会免费提供一些积分。"
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "t": "Loom 的免费 Starter 套餐不包含下载功能。Clips 会在浏览器中生成 MP4；如果编辑后的视频超过十分钟，浏览器可能会耗尽内存。"
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "t": "Loom 需要 Business 套餐。Clips 可以将多段录制内容合并成一个最大 2 GB 的视频，不过我们还没有用较长的视频测试过。"
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "t": "Loom 需要 Business + AI 套餐。Clips 通过 AI 助手完成这项操作，因此你需要一个 AI 账户。"
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "t": "Loom 可以在录制前模糊网页的部分区域，但需要付费套餐，而且只能通过它的 Chrome 扩展程序使用。在 Clips 中，你可以在录制后画一个框，但只有选择 Burn in 后才会隐藏内容；这会永久删除原始视频。分享前请完整观看视频。"
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "t": "Loom 需要付费套餐。Clips 可以在分享时添加水印。"
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "t": "Loom 会为你保存视频。在 Clips 中，你需要连接 Builder.io（提供免费套餐）或自己的存储空间。"
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "t": "Loom 需要 Business + AI 或 Enterprise 套餐以及它的 Chrome 扩展程序。Clips 需要它的免费 Chrome 扩展程序。"
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "t": "Loom 有 iPhone 和 Android 应用。我们没找到可安装的 Clips 手机应用。"
     }
   }
 }

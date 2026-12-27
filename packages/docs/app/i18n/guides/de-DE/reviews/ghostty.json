@@ -25,8 +25,8 @@
       "t": "Wie schlägt sich Ghostty im Vergleich zu Warp?"
     },
     "rev:ghostty:body": {
-      "h": "1b813ad0fe2e",
-      "t": "Ghostty fühlt sich vertraut an, wenn Sie auf dem Mac Terminal verwenden. **Warp gruppiert jeden Befehl mit seiner Ausgabe** und platziert einen KI-Agenten neben dem Feld, in das Sie tippen."
+      "h": "504c787bfabc",
+      "t": "**Ghostty kommt Ihnen vertraut vor, wenn Sie auf einem Mac Terminal verwenden.** Warp fasst jeden Befehl mit seiner Ausgabe zusammen und platziert einen KI-Agenten neben dem Eingabefeld."
     },
     "rev:ghostty:result": {
       "h": "a28c2f763c1a",
@@ -41,8 +41,8 @@
       "t": "Funktionen: Kann Ghostty Warp ersetzen?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "e3f8bea796f9",
-      "t": "Ghostty deckt die alltägliche Terminal-Arbeit ab und bietet Tabs, Bereiche, eine Suchfunktion und Designs. **Was Ihnen fehlt, ist Hilfe beim eigentlichen Befehl.** In Ghostty können Sie innerhalb eines Befehls klicken, um die Position zu ändern, wenn Ihre Shell das unterstützt. Den Rest übernimmt die Shell.\n\nAuf einem Mac kann ein Mod anhand einer Beschreibung einen Befehl schreiben. Dafür müssen Sie Ghostty jedoch selbst erstellen. Befehle werden nicht eingerahmt, und es gibt keine Links zum Teilen."
+      "h": "61b4feed7d34",
+      "t": "**Was Ihnen fehlt, ist Hilfe beim Befehl selbst.** Wenn Ihre Shell es unterstützt, können Sie in einen Befehl klicken, um die Schreibmarke zu verschieben. Alles Weitere übernimmt die Shell.\n\nAuf einem Mac kann ein Mod anhand einer Beschreibung einen Befehl schreiben. Dafür müssen Sie Ghostty jedoch selbst kompilieren. Befehle werden nicht in Feldern angezeigt und es gibt keine Links zum Teilen."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -57,16 +57,16 @@
       "t": "Ghostty ist ein kostenloses Terminal mit Tabs, geteilten Bereichen und Suche. Erfahren Sie, wie es sich bei alltäglichen Befehlen und Team-Workflows mit Warp vergleicht."
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "Ghostty eignet sich für **Menschen, die ihre Shell bereits kennen** und sofort mit einem Terminal loslegen möchten. Warp hilft stärker beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit dem Team."
+      "h": "082c5656ceaf",
+      "t": "**Wenn ein Befehl in einem langen Log fehlschlägt, wie findest du ihn und gibst ihn weiter?** Warp bietet mehr Hilfe beim Schreiben von Befehlen und beim Teilen der Ergebnisse mit Teamkollegen."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
       "t": "**Die Einrichtung ist fast nicht nötig.** Sie müssen kein Konto erstellen und nichts bezahlen. Sie können sofort loslegen, ohne auch nur eine Einstellung zu ändern. Tabs, Bereiche und Tastenkürzel entsprechen den Gewohnheiten Ihres Systems, deshalb gibt es nur wenig zu lernen."
     },
     "rev:ghostty:v.good[1]": {
-      "h": "1b523adab6e3",
-      "t": "**Sie finden Fehler in langen Logs.** Auf dem Mac hebt die Suche alle sichtbaren Treffer hervor und markiert den aktuellen Treffer in einer anderen Farbe. Laut den Release Notes von Ghostty beträgt das Standardlimit für den Verlauf 50 MB pro Terminal."
+      "h": "a598eddb2b5a",
+      "t": "**Sie können Fehler in einem langen Protokoll finden.** Auf dem Mac hebt die Suche jeden sichtbaren Treffer hervor und markiert den aktuellen Treffer in einer anderen Farbe. Laut Ghostty beträgt der Standardwert für den Verlaufsspeicher 50 MB pro Terminal."
     },
     "rev:ghostty:v.good[2]": {
       "h": "514b7d1257fa",
@@ -125,8 +125,8 @@
       "t": "Funktioniert Ghostty mit Ihrer Shell und Ihren Servern?"
     },
     "rev:ghostty:compat.body": {
-      "h": "60c3204cfda9",
-      "t": "**Manche Server erkennen Ghostty nicht.** In der SSH-Anleitung wird empfohlen, ghostty +ssh -- gefolgt von der Serveradresse einzugeben."
+      "h": "dd04c3eac32a",
+      "t": "**Manche Server erkennen Ghostty nicht.** Geben Sie ghostty +ssh gefolgt von der Serveradresse ein, wie Ghostty empfiehlt."
     },
     "rev:ghostty:compat.evidence": {
       "h": "22ef6e295342",
@@ -137,8 +137,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:ghostty:compat.table.takeaway": {
-      "h": "66b7d090f0b4",
-      "t": "Kopieren Sie Warp Drive-Befehle vor dem Wechsel heraus und testen Sie SSH einmal."
+      "h": "1805dd9ea073",
+      "t": "**Kopieren Sie vor dem Wechsel die Warp Drive-Befehle heraus** und testen Sie SSH einmal."
     },
     "rev:ghostty:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,8 +177,8 @@
       "t": "Kann Ghostty mehrere Aufgaben gleichzeitig im Blick behalten?"
     },
     "rev:ghostty:story:panes.b[0].t[0]": {
-      "h": "8b9d5ea965a5",
-      "t": "Ja. Ein Server, ein Log und ein Coding-Agent können nebeneinander angezeigt werden. Ghostty dimmt die Bereiche, in denen Sie gerade nicht tippen."
+      "h": "2f094eda4fab",
+      "t": "**Ja. Ein Server, ein Protokoll und ein Coding-Agent können nebeneinander geöffnet sein**, und Ghostty dimmt die Bereiche, in die Sie gerade nichts eingeben."
     },
     "rev:ghostty:story:panes.b[1].t[0]": {
       "h": "f14471e4a19a",
@@ -189,8 +189,8 @@
       "t": "Ein Ghostty-Fenster mit einem Git-Log links, einer Liste geänderter Dateien oben rechts und git status darunter"
     },
     "rev:ghostty:story:panes.b[3].t[0]": {
-      "h": "79fae0ea32b0",
-      "t": "**Auf dem Mac lassen sich die Fenster nach dem Beenden mit einer Einstellung wiederherstellen. Unter Linux ist das nicht möglich.** Setzen Sie auf dem Mac window-save-state auf always, damit Ghostty Ihre Tabs und Bereiche wiederherstellt. Laut dem Warp-Leitfaden öffnet Warp Tabs, Bereiche und die letzte Ausgabe standardmäßig erneut."
+      "h": "52e89f73837a",
+      "t": "**Damit sie nach dem Beenden wieder geöffnet werden, müssen Sie auf einem Mac eine Einstellung ändern. Unter Linux ist das nicht möglich.** Stellen Sie auf einem Mac window-save-state auf always, damit Ghostty Ihre Tabs und Bereiche wiederherstellt. Warp öffnet Tabs, Bereiche und die zuletzt angezeigte Ausgabe standardmäßig wieder."
     },
     "rev:ghostty:story:panes.credit[0]": {
       "h": "949b2bad4e06",
@@ -273,12 +273,12 @@
       "t": "Kann ich das Ergebnis eines Befehls kopieren oder teilen?"
     },
     "rev:ghostty:story:one-result.b[0].t[0]": {
-      "h": "741fa8f05030",
-      "t": "Du kannst es kopieren, aber **Ghostty erstellt keinen Link, den du verschicken kannst.** Mit Shell-Integration hältst du auf dem Mac die Befehlstaste oder unter Linux Ctrl gedrückt und klickst dreimal, um die Ausgabe auszuwählen. Bei der mit macOS gelieferten Bash musst du die Integration manuell einschalten. In der Anleitung von Ghostty steht, wie das geht."
+      "h": "99291f5e2401",
+      "t": "**Sie können das Ergebnis eines Befehls kopieren, aber Ghostty erstellt keinen Link zum Teilen.** Mit Shell-Integration halten Sie auf einem Mac Command oder unter Linux Ctrl gedrückt und klicken dreimal, um die Ausgabe auszuwählen. Bei der mit macOS gelieferten Bash müssen Sie die Integration manuell aktivieren."
     },
     "rev:ghostty:story:one-result.b[1].t[0]": {
-      "h": "8035686e898d",
-      "t": "Für Kolleginnen und Kollegen kannst du es in eine E-Mail oder ein Dokument einfügen. Laut den Versionshinweisen von Ghostty werden die Farben mitkopiert."
+      "h": "4e968a77eea2",
+      "t": "Für Kolleginnen und Kollegen fügen Sie den Text in eine E-Mail oder ein Dokument ein. Die Farben werden mit dem kopierten Text übernommen."
     },
     "rev:ghostty:story:one-result.b[2].t[0]": {
       "h": "293a079f3f7b",
@@ -333,8 +333,8 @@
       "t": "für Mac"
     },
     "rev:ghostty:story:quick-terminal.b[3].t[0]": {
-      "h": "0c3df7621f57",
-      "t": "Unter Linux hängt es von Ihrem Desktop ab. Ghosttys Anleitung nennt einige Wayland-Desktops, darunter KDE. Mit GNOME oder X11 funktioniert es nicht."
+      "h": "34430b2ebd0d",
+      "t": "Unter Linux hängt es von Ihrer Desktop-Umgebung ab. Ghostty nennt einige Wayland-Desktops, darunter KDE, unterstützt GNOME oder X11 jedoch nicht."
     },
     "rev:ghostty:story:quick-terminal.b[4].t[0]": {
       "h": "0b016b2996cf",
@@ -357,8 +357,8 @@
       "t": "Musst du eine Datei bearbeiten, um Ghosttys Einstellungen zu ändern?"
     },
     "rev:ghostty:story:settings.b[0].t[0]": {
-      "h": "1d3808105feb",
-      "t": "Vorerst ja. Ein Einstellungsfenster ist geplant, aber noch nicht verfügbar."
+      "h": "f618ef9ee5db",
+      "t": "**Vorerst ja.** Ein Einstellungsfenster ist geplant, aber noch nicht verfügbar."
     },
     "rev:ghostty:story:settings.b[1].t[0]": {
       "h": "85b8476c482f",
@@ -547,6 +547,58 @@
     "gr:reviews/ghostty:Warp:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "In Ghostty bewegt ein einfacher Klick den Cursor in Fish 4.1 oder neuer sowie in Nushell 0.111 oder neuer direkt an die angeklickte Stelle. In anderen Shells hängt das von der Shell-Integration von Ghostty ab."
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp schlägt beim Tippen Befehle vor und vervollständigt sie. Ghostty selbst kann das nicht. Eine Shell wie Fish kann in beiden Terminals Befehle vorschlagen."
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp fasst jeden Befehl mit seiner Ausgabe in einem Block zusammen, den du filtern oder teilen kannst. In Ghostty kannst du die Ausgabe eines einzelnen Befehls auswählen. Blöcke zum Filtern oder Teilen gibt es dort nicht."
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp kann außerdem innerhalb eines einzelnen Blocks suchen. Ghostty hat eine integrierte Suche in der Ausgabe."
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp und Ghostty können ein Fenster horizontal oder vertikal teilen."
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Der Agent von Warp kann eine Anfrage in einfachem Englisch in einen Befehl umwandeln. In Ghostty übernimmt das der Mod Suggest commands, allerdings nur auf dem Mac."
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp und Ghostty haben eine Befehlspalette."
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "In Ghostty aktivierst du das in der Einstellungsdatei."
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp führt bash, zsh, fish und PowerShell aus und wechselt zu einer dieser Shells, wenn du eine andere verwendest. Ghostty öffnet sich direkt in deiner Shell."
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "Stattdessen kann Ghostty die Ausgabe in einer Datei speichern."
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty nennt das quick terminal. Die Tastenkombination kannst du selbst festlegen. Unter Linux funktioniert es nicht mit GNOME oder X11. Bei Warp gibt es auf manchen Linux-Desktops Einschränkungen."
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Die Entwickler von Ghostty haben ihre Pläne für eine Windows-Version verworfen."
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp und Ghostty gibt es für Mac und Linux."
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Mac 版 Zen 1.27.1b · 根據文件及我們的速度測試"
     },
     "rev:zen:intro": {
-      "h": "b1d6b7387938",
-      "t": "Zen 是一款免費、開源的瀏覽器，適合習慣用空間整理工作的 Arc 使用者。每個專案都有自己的側邊欄空間，裡面有專屬分頁、釘選項目和資料夾，連結也能在面板中預覽開啟。改用 Zen 需要多花一步處理未釘選的分頁和密碼，而且 Chrome 擴充功能需要尋找 Firefox 的對應版本。"
+      "h": "10df0c6a7c38",
+      "t": "Zen 是一款以 Firefox 為基礎的免費瀏覽器，會依專案將分頁整理到不同空間。**你的 Arc 設定、分頁、釘選項目和登入資訊都能一起帶過來嗎？**"
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -29,8 +29,8 @@
       "t": "**每個專案都能有自己的空間。** Zen 把分頁放在側邊，並以資料夾整理你釘選的頁面。你可以把工作專案和週末計畫分開，不必另外開一個視窗。"
     },
     "rev:zen:result": {
-      "h": "523f6968f279",
-      "t": "根據 Zen 的版本說明，匯入功能會保留釘選的分頁。至於其他分頁，請從 Arc 已登出的畫面儲存連結清單。"
+      "h": "69c4e974e11a",
+      "t": "**Zen 匯入時會保留已釘選的分頁。**我們看過它的程式碼和版本資訊，但沒有親自試用，所以也請從 Arc 的未登入畫面另行儲存未釘選的連結。"
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:zen:tradeoff": {
-      "h": "fb6ffdb132fb",
-      "t": "Zen 提供空間、資料夾、分割檢視和連結預覽。你需要用 Firefox 附加元件取代 Chrome 擴充功能；Zen 也表示，在我們評測的 Mac 和 Windows 版本中，受保護的影片無法播放。"
+      "h": "cd639edcdc7d",
+      "t": "Zen 支援空間、資料夾、分割檢視和連結預覽。**您需要改用 Firefox 附加元件，取代 Chrome 擴充功能。**我們檢視的版本無法播放受保護的影片，不過 Zen 表示 1.28b 已修正這個問題。我們尚未測試這項修正。"
     },
     "rev:zen:takeaway": {
-      "h": "a60bfe6e17f6",
-      "t": "**如果您想找回 Arc 的側邊欄，不妨試試 Zen。**先從一個專案開始，確認您需要哪些網站和登入帳戶。\n\n如果您會在 Mac 或 Windows 上觀看受保護的影片，或需要沒有 Firefox 對應版本的 Chrome 擴充功能，請保留第二個瀏覽器。\n\n如果您希望手機和電腦使用同一款瀏覽器，可以試試 Brave。"
+      "h": "9a23bc683cdb",
+      "t": "**如果您想找回 Arc 的側邊欄，可以試試 Zen。**先從一個專案開始，確認該專案需要的網站和登入方式都能使用。\n\n如果您會觀看受保護的影片，請先確認您的串流服務在 1.28b 或更新版本中是否正常。我們檢視的是 1.27.1b，尚未測試這項修正。如果您需要的 Chrome 擴充功能沒有 Firefox 版本，請保留第二個瀏覽器備用。\n\n如果您想在手機和電腦上使用同一個瀏覽器，可以改試 Brave。"
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -57,8 +57,8 @@
       "t": "Zen 像 Arc 一樣，會在不同空間中整理分頁。Zen 表示，匯入時會略過未釘選的分頁；在我們評測的 Mac 和 Windows 版本中，受保護的影片無法播放。"
     },
     "rev:zen:v.intro": {
-      "h": "99da0a8e877d",
-      "t": "**如果您習慣用 Arc 的空間安排每天的工作，Zen 會是不錯的選擇。**Zen 的更新說明和程式碼介紹了如何匯入資料夾和釘選分頁。我們無法親自測試匯入功能。\n\n請另外儲存未釘選的連結，並尋找 Chrome 擴充功能的 Firefox 版本。"
+      "h": "1f69c413e961",
+      "t": "**Zen 能否找回您在 Arc 空間中的工作方式？**其版本說明與程式碼描述了如何匯入資料夾與釘選分頁，但我們無法親自測試匯入功能。\n\n請另外儲存未釘選的連結，並尋找您 Chrome 擴充功能的 Firefox 版本。"
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",
@@ -69,16 +69,16 @@
       "t": "**您可以預覽連結，同時保留目前的位置。**Glance 會在面板中開啟連結，並覆蓋在您正在閱讀的內容上。在一般分頁中，按住 Shift 再點擊連結即可。\n\n在釘選分頁中，點擊前往其他網站的連結時，無需使用快捷鍵也會以此方式開啟。"
     },
     "rev:zen:v.good[2]": {
-      "h": "454696fa27ad",
-      "t": "**你可以在同一個視窗比較多個頁面。** Zen 的分割檢視最多可顯示四個頁面。若要並排閱讀兩份草稿，建議先從兩個頁面開始。"
+      "h": "ffad7e0ab2d4",
+      "t": "**您可以在同一個視窗比較多個頁面。**分割檢視最多可容納四個頁面。若要並排閱讀兩份草稿，先開兩個頁面即可。"
     },
     "rev:zen:v.good[3]": {
       "h": "4f2f14f5dd87",
       "t": "**你可以一開始就使用廣告封鎖器。** Zen 會在設定期間提供安裝完整的 uBlock Origin。有提供時會預先選取，你也可以選擇不安裝。"
     },
     "rev:zen:v.bad[0]": {
-      "h": "8edfd7784a2f",
-      "t": "**串流影音可能得改用其他瀏覽器。** Zen 表示，在我們評測的 Mac 和 Windows 版本中，Netflix、Disney+、Prime Video 和 Spotify 網頁播放器都無法使用。"
+      "h": "0a528aaf67d1",
+      "t": "**更新後請確認串流服務是否正常。**我們檢視的版本在 Mac 或 Windows 上都無法播放 Netflix、Disney+、Prime Video 或 Spotify 網頁播放器。Zen 表示 1.28b 已修正受保護影片的播放問題。我們尚未測試這項修正。"
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -101,8 +101,8 @@
       "t": "Zen 中一個虛構的 Harbor Home 頁面，左側有分頁側邊欄。頁面向下捲過編號筆記，停頓後再回到頂端。"
     },
     "rev:zen:perf": {
-      "h": "0392e07bbe1e",
-      "t": "Zen 繪製一頁縮圖的速度比 Chrome 和 Brave 快三倍以上，也最先完成長篇手冊和大型表格測試。儘管評分不同，Chrome 和 Brave 在這三項測試中的成績都很接近。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 繪製一頁縮圖的速度比 Chrome 和 Brave 快了三倍以上**。它也最先完成長篇手冊和大型表格的測試。儘管評級不同，Chrome 和 Brave 在這三項測試中的表現都很接近。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -153,8 +153,8 @@
       "t": "要搬移的內容"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "a394949b7dcb",
-      "t": "Zen 的匯入功能涵蓋釘選的分頁，請另外儲存未釘選的連結。"
+      "h": "7e8763a66536",
+      "t": "**請另外儲存未釘選的連結。**Zen 匯入時會保留已釘選的分頁。"
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "文件有說明，本文未實測"
     },
     "rev:zen:compat.table.row[0].c[1]": {
-      "h": "232091208673",
-      "t": "Zen 的更新說明和程式碼介紹了這項匯入功能。如果您使用過不只一個個人資料，請選擇 “All profiles”。\n\n我們無法親自測試匯入功能。"
+      "h": "15ebbdf7650c",
+      "t": "Zen 的程式碼和版本資訊說明了這項匯入功能。**如果您使用過多個設定檔，請選擇「All profiles」。**\n\n我們無法親自試用匯入功能。"
     },
     "rev:zen:compat.table.row[1].c[0]": {
       "h": "015492db8f77",
@@ -193,8 +193,8 @@
       "t": "可以把工作和個人資料分開嗎？"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
-      "h": "282ef3d0104f",
-      "t": "**Zen 表示，您可以在同一個視窗中，登入同一個網站的兩個帳戶。**Zen 表示，每個空間都能使用自己的容器，因此您可以在一個空間開啟工作信箱，在另一個空間開啟個人信箱。"
+      "h": "409cde3e4dd2",
+      "t": "**Zen 表示您可以在同一個視窗中登入同一個網站兩次，並為每個空間使用獨立的容器。**接著，您可以在一個空間開啟工作收件匣，在另一個空間開啟個人收件匣。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[1].t[0]": {
       "h": "d868314d0e16",
@@ -225,8 +225,8 @@
       "t": "1.27b"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
-      "h": "62a6dc6a8656",
-      "t": "Zen 的指南表示，同一個視窗最多可放四個頁面。在筆記型電腦上，每個頁面可用的空間會很有限。"
+      "h": "bb9424a16944",
+      "t": "同一個視窗最多可開啟四個頁面。在筆記型電腦上，每個頁面可用的空間會很小。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
       "h": "0ab9772f2aab",
@@ -252,13 +252,25 @@
       "h": "cdb4ee2aea69",
       "t": "。"
     },
+    "rev:zen:story:can-it-play-netflix.heading": {
+      "h": "6a4166be7a9f",
+      "t": "可以播放 Netflix 嗎？"
+    },
+    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
+      "h": "9977bcf29c75",
+      "t": "**我們檢視的版本在 Mac 或 Windows 上都無法播放 Netflix。**Zen 表示 1.28b 已修正受保護影片的播放問題，我們尚未測試這項修正。"
+    },
+    "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
+      "h": "ba213f0a83e2",
+      "t": "更新後請檢查您的串流網站。"
+    },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "連結可以在正確的空間中開啟嗎？"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "5973355a69fa",
-      "t": "**Zen 的版本說明提到一種方法，可以讓工作相關連結留在工作分頁旁。**如果您在 Arc 用過 Air Traffic Control，概念大致相同。"
+      "h": "84365b04bab5",
+      "t": "**工作連結可以和工作分頁一起開啟。**Zen 說明了如何將指定網址傳送到指定空間，方式和 Arc 的 Air Traffic Control 類似。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -269,8 +281,12 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "daa02ea3dcca",
-      "t": "您可以選擇網址的一部分，並指定符合條件的連結要在哪個空間開啟。範例使用 Zen 1.28b。\n\n我們沒有在 1.27.1b 中確認這項功能。"
+      "h": "b06dad3d38d0",
+      "t": "你可以選擇網址的一部分，以及符合條件的連結應在哪個空間開啟。範例使用 Zen 1.28b。"
+    },
+    "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
+      "h": "f83a3f7a4d77",
+      "t": "我們沒有在 1.27.1b 中檢查這項功能。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -304,21 +320,13 @@
       "h": "2327684d934b",
       "t": "Glance"
     },
-    "rev:zen:story:can-it-play-netflix.heading": {
-      "h": "6a4166be7a9f",
-      "t": "可以播放 Netflix 嗎？"
-    },
-    "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "101a8f0e9563",
-      "t": "**在 Mac 或 Windows 上觀看 Netflix，請保留第二個瀏覽器。**Zen 的常見問題指出，我們評測的版本無法播放 Netflix 或 Prime Video 的受保護影片。Zen 的更新說明提到，預覽版本已修正此問題。\n\n我們沒有測試這項修正。"
-    },
     "rev:zen:qa[0][0]": {
       "h": "795aa8d4bf97",
       "t": "如何找回在 Arc 中沒有釘選的分頁？"
     },
     "rev:zen:qa[0][1]": {
-      "h": "e33c6d59a792",
-      "t": "開啟 Arc，並在登出畫面匯出連結清單。檢查新的空間時，請留著這份清單。\n\n清單不包含密碼，因此也請確認您能登入需要使用的網站。"
+      "h": "4df55a0af800",
+      "t": "**開啟 Arc，並從未登入畫面匯出連結清單。**檢查新空間時，請保留這份清單。\n\n清單不會包含密碼，所以也請確認您能登入所需的網站。"
     },
     "rev:zen:qa[0][2]": {
       "h": "cd8666522215",
@@ -329,8 +337,8 @@
       "t": "要從 Chrome 換過來嗎？"
     },
     "rev:zen:qa[1][1]": {
-      "h": "855969095668",
-      "t": "Zen 的版本說明指出，它會匯入 Chrome 書籤和瀏覽紀錄。如果您依賴 Google 同步開啟的分頁，切換前請先確認如何與手機分享這些分頁。"
+      "h": "fc91c257eb4f",
+      "t": "**Zen 表示可以匯入 Chrome 書籤和瀏覽紀錄。**如果您依賴 Google 同步開啟的分頁，切換前請先確認如何與手機分享這些分頁。"
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -341,8 +349,8 @@
       "t": "Zen 會取得 Firefox 的安全性更新嗎？"
     },
     "rev:zen:qa[2][1]": {
-      "h": "a36c4fbb25da",
-      "t": "會。Zen 的版本說明列出從 Firefox 採用的安全性修正。請將 Zen 更新到最新版本，以取得這些修正。"
+      "h": "1770c8648354",
+      "t": "**是，Zen 會取得 Firefox 的安全性修正。**請保持 Zen 為最新版本，以取得這些修正。"
     },
     "rev:zen:qa[2][2]": {
       "h": "61f1cb5a313e",
@@ -353,8 +361,8 @@
       "t": "可以使用 Chrome 擴充功能嗎？"
     },
     "rev:zen:qa[3][1]": {
-      "h": "31e07df02e0c",
-      "t": "不行。Zen 使用 Firefox 附加元件。切換前，請先確認密碼管理工具和工作所需的擴充功能是否可用。"
+      "h": "c2d450f4531e",
+      "t": "**不行，Zen 使用 Firefox 附加元件。**切換前請確認您的密碼管理工具，以及工作所需的擴充功能是否可用。"
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -365,8 +373,8 @@
       "t": "可以同步嗎？"
     },
     "rev:zen:qa[4][1]": {
-      "h": "d89d4aa21b31",
-      "t": "Zen 的常見問題指出，您可以使用 Mozilla 帳戶，與手機上的 Firefox 分享書籤、密碼和瀏覽紀錄。Zen 的版本說明也提到，可以在不同電腦間同步空間和資料夾。"
+      "h": "3c58753204d5",
+      "t": "**可以，透過 Mozilla 帳戶即可。**您可以與手機上的 Firefox 分享書籤、密碼和瀏覽紀錄；Zen 也說明了如何在不同電腦間同步空間和資料夾。"
     },
     "rev:zen:qa[4][2]": {
       "h": "f93ac185fd14",
@@ -437,8 +445,8 @@
       "t": "Hacker News，2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "1f61529c8f11",
-      "t": "Zen 有記錄匯入方式。這裡沒有安裝 Arc，因此無法試用。"
+      "h": "58dbb925b9b4",
+      "t": "Zen 有提供匯入功能的說明。我們沒有親自試用。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -461,16 +469,16 @@
       "t": "Zen 將這項功能稱為 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "b07c037ed836",
-      "t": "Zen 的版本說明介紹如何將網站傳送到指定空間，概念和 Arc 的 Air Traffic Control 很像。"
+      "h": "07a998cef636",
+      "t": "Zen 說明了如何將網站傳送到指定空間，方式和 Arc 的 Air Traffic Control 類似。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen 也將這項功能稱為 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "1c5aa8e49e6d",
-      "t": "Zen 表示，我們評測的版本在 Mac 或 Windows 上無法播放受保護的影片。Arc 的情況尚未確認。"
+      "h": "57e2160928bf",
+      "t": "我們檢視的版本無法播放受保護的影片。Zen 表示 1.28b 已修正這個問題，但我們尚未測試。Arc 是否有此問題尚未確認。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -497,8 +505,8 @@
       "t": "由 Arc 的開發商推出，可用來匯入空間和密碼"
     },
     "orig:arc:perf.summary": {
-      "h": "0392e07bbe1e",
-      "t": "Zen 繪製一頁縮圖的速度，是 Chrome 和 Brave 的三倍以上。它也最先完成長篇手冊和大型表格。儘管評級不同，Chrome 和 Brave 在三項測試中的表現都很接近。"
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 繪製一頁縮圖的速度比 Chrome 和 Brave 快了三倍以上**。它也最先完成長篇手冊和大型表格的測試。儘管評級不同，Chrome 和 Brave 在這三項測試中的表現都很接近。"
     },
     "orig:arc:perf.scope": {
       "h": "57778abae4c2",
@@ -527,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "繪製縮圖"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "非常推薦，幾乎可以直接取代 Arc，不過它是以 Firefox 為基礎打造的。"
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "Zen 絕對是我最喜歡的瀏覽器體驗。我從 1994 年使用 Netscape 開始接觸網路。"
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…我改用 Zen 後，發現它幾乎具備我需要的所有功能，之後就沒再回頭了。"
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "我真的很想喜歡 Zen，但它偶爾會吃掉我所有的 RAM。"
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "我一直在試用 Zen 瀏覽器作為替代品，但它缺少許多功能。"
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",

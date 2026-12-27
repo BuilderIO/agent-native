@@ -37,12 +37,12 @@
       "t": "기능: VS Code (OSS)가 VS Code를 대체할 수 있을까요?"
     },
     "rev:code-server:tradeoff": {
-      "h": "2e21fb1e0069",
-      "t": "**먼저 매일 사용하는 확장 프로그램부터 확인하세요.** 컨테이너에서 작업한다면 직접 설정하고 그 안에서 code-server를 실행해야 합니다.\n\nOpen VSX에는 Microsoft의 Dev Containers 확장 프로그램이 없습니다. 가끔 브라우저에서 편집하려는 것뿐이라면 Microsoft에서 제공하는 웹 버전도 있습니다. Open VSX에는 Pylance와 Live Share를 비롯해 인기 있는 Microsoft 확장 프로그램이 일부 없으니, 먼저 필요한 확장 프로그램이 있는지 확인하세요."
+      "h": "c7bf21169606",
+      "t": "**매일 사용하는 확장 프로그램부터 확인하세요.** 컨테이너에서 작업한다면 직접 설정하고 컨테이너 안에서 code-server를 실행해야 합니다.\n\nOpen VSX에는 Microsoft의 Dev Containers 확장 프로그램이 없었습니다. 가끔 브라우저에서 편집하려는 경우라면 Microsoft의 무료 웹 편집기를 사용하면 됩니다. Open VSX에는 Pylance와 Live Share를 비롯해 인기 있는 Microsoft 확장 프로그램이 일부 없으니, 먼저 필요한 확장 프로그램이 있는지 확인하세요."
     },
     "rev:code-server:takeaway": {
-      "h": "6637d5c39cb8",
-      "t": "**Agent-Native 안에서 편집기를 맞춤화하고 싶다면 VS Code (OSS)를 사용해 보세요.** 먼저 Open VSX에서 가장 많이 쓰는 확장 프로그램 5개를 확인하세요. **Pylance 또는 Microsoft의 C#이나 C++ 도구를 사용한다면 VS Code를 계속 사용하세요.** 노트북과 태블릿에서 같은 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
+      "h": "58f7551f94c4",
+      "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.** 먼저 Open VSX에서 가장 많이 사용하는 확장 프로그램 5개를 확인하세요.\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구를 사용한다면 VS Code를 계속 사용하세요.** 노트북과 태블릿에서 같은 프로젝트를 사용하려면 직접 code-server를 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
       "h": "ecf2710c495b",
@@ -53,12 +53,12 @@
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "f600cf9e2f69",
-      "t": "VS Code (OSS)는 VS Code의 기반이 되는 오픈 소스 편집기로, 같은 편집기와 프로젝트, Git 저장소를 사용할 수 있습니다. **확장 프로그램과 설정도 익숙하게 느껴질까요?**"
+      "h": "3480c402e61e",
+      "t": "**기존에 쓰던 확장 프로그램과 설정이 VS Code (OSS)에서도 익숙하게 잘 맞을까요?**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "826225407806",
-      "t": "**Coder는 VS Code에서 설정과 단축키를 복사하는 방법을 안내합니다.** 옮긴 뒤에도 어떤 항목이 작동하는지는 확인하지 않았습니다."
+      "h": "3a845283157c",
+      "t": "**Coder에 따르면 VS Code의 설정과 단축키를 복사할 수 있습니다.** 옮긴 뒤에도 어떤 설정과 단축키가 작동하는지는 확인하지 않았습니다."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -129,8 +129,8 @@
       "t": "가져오는 항목"
     },
     "rev:code-server:compat.table.takeaway": {
-      "h": "1e496e70300c",
-      "t": "프로젝트 파일은 그대로 사용할 수 있지만, 일부 확장 프로그램은 없을 수 있습니다."
+      "h": "f90bca52599c",
+      "t": "**프로젝트 파일은 그대로 사용할 수 있지만,** 일부 확장 프로그램이 없을 수 있습니다."
     },
     "rev:code-server:compat.table.caption": {
       "h": "97d6ebf2e1ad",
@@ -157,16 +157,16 @@
       "t": "안내는 있지만 테스트하지 않음"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "bc1a2dec2710",
-      "t": "Coder의 가이드에는 VS Code에서 복사하는 방법이 설명되어 있습니다. 직접 호스팅하는 브라우저 탭에서는 일부 단축키가 가로채일 수 있습니다."
+      "h": "97f79bbef548",
+      "t": "**Coder에 따르면 VS Code의 설정과 단축키를 복사할 수 있습니다.** 직접 호스팅한 브라우저 탭에서는 일부 단축키가 가로채질 수 있습니다."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
       "t": "50개 중 36개 등록"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "6bdb171cbc36",
-      "t": "확인한 VS Code 인기 확장 프로그램 50개 중 36개가 Open VSX에 등록되어 있었습니다(GitLens, Prettier, ESLint 포함). Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++는 없었습니다."
+      "h": "569826c28793",
+      "t": "확인한 VS Code 확장 프로그램 중 설치 수 상위 50개에서 36개가 Open VSX에 있었습니다(GitLens, Prettier, ESLint 포함). **Pylance, Live Share, Remote SSH, Dev Containers, Microsoft C#/C++는 없었습니다.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
@@ -189,8 +189,12 @@
       "t": "목록에 있다고 해서 이 편집기에서 확장 프로그램이 작동하는 것은 아닙니다. 옮기기 전에 매일 쓰는 확장 프로그램을 사용해 보세요."
     },
     "rev:code-server:story:extensions.b[4].t[0]": {
-      "h": "923093b7b233",
-      "t": "Agents 패널에서 에이전트 간에 작업을 넘길 수 있고, 데이터베이스와 티켓 추적기를 위한 MCP 서버에 연결할 수 있습니다. VS Code (OSS)는 MCP 서버 설정을 직접 읽으며, 에이전트는 확장 프로그램을 통해 서버에 연결합니다."
+      "h": "4a5b6060e845",
+      "t": "**확장 프로그램을 통해 에이전트와 MCP 서버를 사용할 수 있습니다.** Agents 패널에서 에이전트 간에 작업을 넘기고, 데이터베이스와 티켓 추적 도구용 MCP 서버를 연결할 수 있습니다."
+    },
+    "rev:code-server:story:extensions.b[5].t[0]": {
+      "h": "2732835cbd5a",
+      "t": "VS Code (OSS)는 MCP 서버 설정을 직접 읽고, 에이전트는 확장 프로그램을 통해 MCP 서버에 연결합니다."
     },
     "rev:code-server:story:extensions.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +229,8 @@
       "t": "VS Code 단축키를 계속 사용할 수 있나요?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "d23dd762393b",
-      "t": "Coder는 단축키를 복사하는 방법을 안내하지만, 어떤 단축키가 작동하는지는 확인하지 않았습니다. **편집기를 직접 호스팅하면 브라우저가 일부 단축키를 가로챕니다.** 탭을 닫는 단축키 등이 해당됩니다."
+      "h": "01b053bf834e",
+      "t": "**Coder에 따르면 VS Code 단축키를 복사할 수 있지만, 어떤 단축키가 작동하는지 확인하세요.** 편집기를 직접 호스팅하면 브라우저가 탭을 닫는 단축키 같은 일부 단축키를 계속 사용합니다."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -277,12 +281,12 @@
       "t": "**이미 서버 관리에 익숙하다면 잘 맞아요.** 어떤 화면을 사용하든 코드와 터미널은 해당 컴퓨터에 그대로 있어요. 제작자는 SSH로 접속하거나, iPad에서 사용할 경우 암호화된 웹 주소로 접속하는 방법을 권장해요."
     },
     "rev:code-server:story:own-server.b[1].t[0]": {
-      "h": "37c22c55f198",
-      "t": "간단히 편집할 때는 Microsoft의 VS Code 웹 버전을 사용하면 설정 과정을 건너뛸 수 있어요. 웹 버전에서 터미널과 디버거를 사용하려면 VS Code를 실행하는 컴퓨터에 터널로 연결해야 해요."
+      "h": "7af59053f641",
+      "t": "간단히 편집하려면 Microsoft의 무료 웹 편집기를 사용하면 설정할 필요가 없습니다. 웹 편집기에서 터미널과 디버거를 사용하려면 VS Code를 실행하는 컴퓨터에 터널을 연결해야 합니다."
     },
     "rev:code-server:story:own-server.b[2].t[0]": {
-      "h": "f84ef31837c3",
-      "t": "설정하려면 관리하는 컴퓨터에 code-server를 설치하고 브라우저에서 여세요. 집에 있는 서버나 임대한 서버에 설치하는 사람도 있고, 컨테이너에서 실행하는 사람도 있습니다."
+      "h": "3e19d79dfda9",
+      "t": "직접 실행하려면 관리하는 컴퓨터에 code-server를 설치하고 브라우저에서 여세요. 여러 사람이 홈 서버나 대여한 서버에서 사용하고, 컨테이너에서 실행하는 경우도 있습니다."
     },
     "rev:code-server:story:own-server.b[3].t[0]": {
       "h": "1e40bb4c223d",
@@ -337,8 +341,8 @@
       "t": "iPad에서 VS Code (OSS)로 코딩할 수 있나요?"
     },
     "rev:code-server:story:tablet.b[0].t[0]": {
-      "h": "f546cb222b1e",
-      "t": "가능하지만, 오래 작업할 때는 노트북도 준비해 두세요. **Safari는 화면을 전환하면 편집기를 일시 중지할 수 있어요.** 한 사용자는 몇 달 사용한 뒤 포기했어요."
+      "h": "aae89711af42",
+      "t": "**iPad에서도 코딩할 수 있지만, 오래 작업할 때는 노트북을 사용하세요.** Safari는 다른 화면으로 전환하면 편집기를 일시 중지할 수 있으며, 몇 달 사용한 뒤 포기한 사람도 있었습니다."
     },
     "rev:code-server:story:tablet.b[1].t[0]": {
       "h": "0a288bf4a235",
@@ -485,8 +489,8 @@
       "t": "사람들은 **태블릿이나 브라우저에서 코딩하고**, 실제 작업은 다른 컴퓨터에서 실행하는 방식을 좋아해요. 직접 호스팅하는 사람도 많아요."
     },
     "rev:code-server:rep:fb[0].miss": {
-      "h": "6cf6a5636809",
-      "t": "**VS Code의 전체 확장 기능.** iPad 사용자는 키보드 단축키를 잃어버리거나 탭을 전환할 때 연결이 끊기기도 한다고 말합니다."
+      "h": "830c6d87f0d1",
+      "t": "**VS Code의 전체 확장 기능.** 휴대폰이나 iPad를 사용하는 사람들은 탭을 전환할 때 키보드가 제대로 작동하지 않거나 연결이 끊긴다고도 합니다."
     },
     "rev:code-server:rep:fb[0].q[0].text": {
       "h": "8bcdfe04abc5",
@@ -543,6 +547,10 @@
     "rev:code-server:rep:fb[1].q[2].source": {
       "h": "9fcfda51ebac",
       "t": "Hacker News, 2024년 4월"
+    },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "t": "VS Code (OSS)는 VS Code의 오픈 소스 핵심 코드로 만들어졌습니다. Microsoft에서 다운로드하는 앱에는 이 핵심 코드에 독점 구성 요소가 추가됩니다."
     },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",

@@ -25,8 +25,8 @@
       "t": "Une machine de peinture verte avec des pots de couleur dans Substance 3D Painter, avec les matériaux à gauche et les calques à droite"
     },
     "alt:substance-3d-painter:orig.rev.intro": {
-      "h": "17fb066d68fa",
-      "t": "Avec Substance 3D Painter, vous faites pivoter votre modèle et **peignez directement dessus**. Appliquez un métal rouillé sur un robot : la rouille se place toute seule sur les arêtes. Vous créez des calques comme dans Photoshop, sauf que chacun peut aussi être brillant, rugueux ou en relief. L’achat unique sur Steam inclut Painter 2026."
+      "h": "dcfaa375a7c0",
+      "t": "Substance 3D Painter vous permet de **peindre directement sur un modèle 3D** avec des calques qui contrôlent la couleur, la rugosité, la brillance et la hauteur. Les effets d’usure des bords et les masques de saleté s’adaptent automatiquement à chaque objet."
     },
     "alt:substance-3d-painter:orig.rev.good[0]": {
       "h": "6c2e4679d53f",
@@ -101,24 +101,24 @@
       "t": "Un appareil photo vintage avec cuir noir, métal satiné et sangle fauve, rendu dans TextureCraft"
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[0]": {
-      "h": "bad6da6b3299",
-      "t": "**L’usure peut suivre les bords.** Sur un modèle d’appareil photo, l’outil en ligne de commande de TextureCraft a exposé du métal autour des bords de l’objectif."
+      "h": "dd4e185485f3",
+      "t": "**L’usure peut suivre les bords.** Sur un modèle d’appareil photo, le générateur d’usure des bords de TextureCraft a révélé le métal autour des bords de l’objectif."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "t": "**Les coups de pinceau ne s’arrêtent pas aux coutures.** Le guide de TextureCraft indique qu’un coup de pinceau continue à travers les endroits où la texture plate est coupée, et ne marquera pas l’autre côté de votre modèle."
+      "h": "19bea17948c5",
+      "t": "**Peignez d’un seul geste de part et d’autre d’une jonction.** TextureCraft indique que le pinceau suit la surface à travers les coupures de la texture à plat, sans marquer le côté opposé du modèle."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "t": "**Un agent IA peut aussi aider.** Le guide de TextureCraft indique qu’un agent peut cuire des cartes, ajouter des calques, peindre et exporter, ce qui aide si vous avez trente caisses à finir de la même façon."
+      "h": "cb3a07ad6fd7",
+      "t": "**Un agent peut appliquer une finition à plusieurs objets.** TextureCraft propose le précalcul des cartes, l’ajout de calques, la peinture et l’exportation comme tâches pour un agent. Nous avons terminé la caméra sans agent."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",
       "t": "**Essayez File > New Project si votre modèle ne s’ouvre pas.** Cela a fonctionné pour un fichier OBJ qui ne s’ouvrait pas directement dans TextureCraft sur Mac."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[1]": {
-      "h": "fc37fe987b90",
-      "t": "**Prévoyez de la place pour les gros fichiers.** Un utilisateur a signalé qu’un projet TextureCraft 0.3 avec quatre grandes tuiles de texture et quelques calques prenait plus de 1 GB."
+      "h": "a9855e976d14",
+      "t": "**Prévoyez de la place pour les fichiers volumineux.** Un utilisateur a indiqué qu’un projet TextureCraft avec quatre grandes tuiles de texture et quelques calques dépassait 1 GB."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.q[0].text": {
       "h": "f413b47801d5",
@@ -325,8 +325,8 @@
       "t": "Les plans de TextureCraft pour les fichiers Painter"
     },
     "alt:substance-3d-painter:compat.table.takeaway": {
-      "h": "eb003bd1829f",
-      "t": "Terminez les projets SPP dans Painter et gardez les fichiers SPP comme originaux modifiables."
+      "h": "50f1a772251c",
+      "t": "**Terminez les projets SPP dans Painter** et conservez les fichiers SPP comme originaux modifiables."
     },
     "alt:substance-3d-painter:compat.table.col[0]": {
       "h": "900711459e7b",
@@ -441,36 +441,36 @@
       "t": "**TextureCraft liste la plupart des outils quotidiens d’un peintre.** ArmorPaint a les bases, des masques à la cuisson et aux exports de jeu. Material Maker vous permet de construire un motif répétitif et de peindre avec lui dans la même application."
     },
     "cmp:substance-3d-painter:takeaway": {
-      "h": "f97acb6d64eb",
-      "t": "**Gardez Substance 3D Painter si vous partagez des projets avec une équipe** ou si vous devez terminer d’anciens projets. Aucune de ces alternatives n’a ouvert nos projets SPP.\n\nEssayez TextureCraft pour retrouver des calques et des masques familiers sur de nouveaux modèles, si vous pouvez utiliser une version préliminaire. Gardez des copies de votre travail, car son format de fichier peut encore changer.\n\nPensez à ArmorPaint si vous préférez payer une petite somme une seule fois pour une application qui a dépassé la version 1.0. Pour user les arêtes sous Linux, nous avons utilisé une carte cuite comme masque.\n\nPensez à Material Maker si vous aimez créer des matériaux et ne peignez que de temps en temps."
+      "h": "692fc5480a5d",
+      "t": "**Gardez Substance 3D Painter si vous partagez des projets avec une équipe** ou si vous devez terminer d’anciens projets. Aucune de ces solutions n’a ouvert nos projets SPP.\n\n**Essayez TextureCraft pour retrouver des calques et des masques familiers** sur de nouveaux objets, si vous pouvez accepter une version encore jeune. Gardez des copies de votre travail, car son format de fichier peut encore changer.\n\n**Pensez à ArmorPaint si vous préférez payer une seule fois** pour une application dont la version dépasse 1.0, ou **choisissez Material Maker** si vous aimez créer des matériaux et ne peignez qu’occasionnellement."
     },
     "cmp:substance-3d-painter:method": {
-      "h": "170d30f14b1b",
-      "t": "Nous avons attribué un D à Material Maker pour les fonctionnalités après avoir vérifié quatre outils supplémentaires sur Mac, dont la cuisson de cartes et l’usure des arêtes.\n\nNous avons relevé les fonctionnalités de Substance 3D Painter dans la documentation d’Adobe. Painter sert de référence pour les fichiers SPP.\n\nNous avons essayé les mêmes 12 projets publiés sous Linux avec l’outil en ligne de commande TextureCraft 0.7.3, ArmorPaint compilé à partir du code source à la balise 26.11 et Material Maker 1.8. Aucun ne s’est ouvert.\n\nNous n’avons pas testé les fichiers SPP dans l’édition web de TextureCraft. Get installe l’édition web de TextureCraft (0.7.3).\n\nNous avons utilisé TextureCraft 0.7.4 pour importer un modèle d’appareil photo, le cuire, ajouter du cuir, du métal et du verre avec des masques et de l’usure des arêtes, puis le rendre, le tout avec son outil en ligne de commande. Cela couvre quatre des 16 critères : calques et masques, matériaux qui s’usent sur les arêtes, cuisson des cartes à partir du modèle et aperçu réaliste. Les 12 autres sont tirés de la documentation et du code source de ses créateurs. Nous avons aussi ouvert l’appareil photo terminé dans l’application Mac. Nous avons utilisé TextureCraft 0.7.3 sur Mac pour contourner le problème des OBJ.\n\nArmorPaint a atteint la version 1.0 en 2026. Nous avons compilé ArmorPaint 1.1 à partir de son code source sous Linux et essayé ses calques, ses masques, la cuisson, les exports et les tuiles de texture. Nous n’avons pas acheté l’application à $19.\n\nNous avons vérifié Material Maker 1.8 sous Linux et sur Mac. Sous Linux, nous avons essayé les masques, le remplissage d’une partie du plan à plat et la déformation d’une image pour l’adapter à une surface. Sur Mac, nous avons vérifié la cuisson, l’usure des arêtes, les réglages de couleur du studio et l’aperçu réaliste. Sa fenêtre Load et son lecteur de projets n’acceptent que les fichiers .ptex et .mmpp. Chaque ligne indique ce que nous avons essayé ; le reste vient du manuel et du code source de chaque application.\n\nNous calculons deux fois la note des fonctionnalités : d’abord en ignorant les éléments inconnus, puis en les comptant comme absents. Si les lettres sont identiques, nous retenons la note la plus basse. Nous n’attribuons aucune note si les lettres diffèrent ou si plus d’un cinquième des fonctionnalités sont inconnues. La note des fonctionnalités couvre 16 outils : une prise en charge complète vaut un point, une prise en charge partielle un demi-point, et tous les outils ont le même poids. Nous avons exclu la peinture directe sur le modèle du tableau des fonctionnalités, car nous n’avons pas pu l’essayer dans Substance 3D Painter. Nous avons chronométré TextureCraft 0.7.4 et Material Maker 1.8 (cinq essais) ainsi que notre propre version Linux d’ArmorPaint 1.1 compilée à partir du code source à la balise 26.11, sans modification du code (trois essais sur une deuxième machine Linux du même type, avec une vérification de Material Maker à moins de 0.7%), sur le même maillage de 65,536 triangles et les mêmes tâches 4K avec un GPU NVIDIA L4. Substance 3D Painter exige une connexion Adobe, donc ne figurait pas dans ce test Linux. L’appareil photo est Camera 01 de Rajil Jose Macatangay, issu de Poly Haven. Dernière mise à jour : décembre 2026."
+      "h": "fd5df6cca723",
+      "t": "Nous avons attribué un D à Material Maker pour les fonctionnalités après avoir vérifié quatre outils supplémentaires sur Mac, dont la cuisson des cartes et l’usure des bords.\n\nNous avons relevé les fonctionnalités de Substance 3D Painter dans la documentation d’Adobe. Painter est la référence pour les fichiers SPP.\n\nNous avons essayé les mêmes 12 projets publiés sous Linux avec l’outil en ligne de commande TextureCraft 0.7.3, ArmorPaint compilé à partir du code source à l’étiquette 26.11 et Material Maker 1.8. Aucun ne les a ouverts.\n\nNous n’avons pas testé les fichiers SPP dans l’édition Web de TextureCraft. Get installe l’édition Web de TextureCraft (0.7.3).\n\nAvec TextureCraft 0.7.4, nous avons importé un modèle d’appareil photo, l’avons cuit, lui avons ajouté du cuir, du métal et du verre avec des masques et de l’usure des bords, puis l’avons rendu, le tout avec son outil en ligne de commande. Cela couvre quatre des 16 lignes : calques et masques, matériaux qui s’usent sur les bords, cuisson des cartes à partir du modèle et aperçu réaliste. Les 12 autres viennent de la documentation et du code source de ses créateurs. Nous avons aussi ouvert l’appareil photo terminé dans l’application Mac. Nous avons utilisé TextureCraft 0.7.3 sur Mac pour la solution de contournement OBJ. Les notes de version de TextureCraft 0.7.3 ont ajouté la prise en charge de la pression du stylet sur Mac et Linux et désactivé une vérification de mémoire soupçonnée d’être liée aux plantages au démarrage sous Windows signalés dans les versions 0.7.0 à 0.7.2. Le témoignage d’un utilisateur concernant un projet de plus de 1 GB avec quatre grandes tuiles de texture venait de TextureCraft 0.3.\n\nArmorPaint a atteint la version 1.0 en 2026. Nous avons compilé ArmorPaint 1.1 à partir de son code source sous Linux et essayé ses calques, ses masques, la cuisson, les exports et les tuiles de texture. Nous n’avons pas acheté l’application à $19.\n\nNous avons vérifié Material Maker 1.8 sous Linux et sur Mac. Sous Linux, nous avons essayé les masques, le remplissage d’une partie de la disposition à plat et la déformation d’une image pour l’adapter à une surface. Sur Mac, nous avons vérifié la cuisson, l’usure des bords, les réglages de couleur du studio et l’aperçu réaliste. Sa fenêtre Load et son lecteur de projet n’acceptent que les fichiers .ptex et .mmpp. Chaque ligne indique ce que nous avons essayé ; le reste vient du manuel et du code source de chaque application.\n\nNous calculons deux fois le score des fonctionnalités : d’abord en ignorant les éléments inconnus, puis en les comptant comme absents. Si les lettres correspondent, nous retenons le score le plus bas. Nous n’attribuons aucune note si les lettres diffèrent ou si plus d’une fonctionnalité sur cinq est inconnue. La note des fonctionnalités couvre 16 outils : la prise en charge complète vaut un point, la prise en charge partielle un demi-point, et tous les outils ont le même poids. Nous avons exclu la peinture directe sur le modèle du tableau des fonctionnalités, car nous n’avons pas pu l’essayer dans Substance 3D Painter. Nous avons chronométré TextureCraft 0.7.4 et Material Maker 1.8 (cinq essais), ainsi que notre propre compilation source Linux d’ArmorPaint 1.1 à l’étiquette 26.11, sans modification du code (trois essais sur une deuxième machine Linux du même type, avec un résultat vérifié à 0.7% près sur Material Maker), sur le même maillage de 65,536 triangles et des tâches 4K avec une carte NVIDIA L4. Substance 3D Painter exige une connexion Adobe et ne faisait donc pas partie de ce test Linux. L’appareil photo est Camera 01 de Rajil Jose Macatangay, issu de Poly Haven. Dernière mise à jour : décembre 2026."
     },
     "cmp:substance-3d-painter:row:painter-projects.note": {
       "h": "c961f374982e",
       "t": "La feuille de route de TextureCraft indique qu’il n’a aucun lecteur pour les fichiers .spp de Painter. ArmorPaint ne liste pas les fichiers .spp. La fenêtre Load de Material Maker n’offre que ses propres formats de projet."
     },
     "cmp:substance-3d-painter:row:layer-masks.note": {
-      "h": "95f2d50dbae6",
-      "t": "Utilisez un masque pour limiter un calque à une partie du modèle. Dans l’outil en ligne de commande de TextureCraft, un masque a gardé le cuir sous le dessus métallique de l’appareil photo. Sur Linux, un masque a caché les attaches dorées d’une chaussure dans ArmorPaint, et des calques de masque ont été ajoutés dans Material Maker."
+      "h": "788b767559a0",
+      "t": "Utilisez un masque pour limiter un calque à une partie du modèle. Dans TextureCraft, un masque a maintenu le cuir sous la partie supérieure en métal de l’appareil photo. Sous Linux, un masque a caché les attaches dorées d’une chaussure dans ArmorPaint, et des calques de masque ont été ajoutés dans Material Maker."
     },
     "cmp:substance-3d-painter:row:mesh-map-baking.note": {
-      "h": "c1ebd5439344",
-      "t": "La cuisson enregistre des détails comme la courbure d’une surface pour qu’un masque puisse suivre ses bords. Le modèle d’appareil photo a été cuit avec l’outil en ligne de commande de TextureCraft. Le plugin inclus d’ArmorPaint a cuit trois cartes d’une chaussure sur Linux. Dans Material Maker 1.8 sur Mac, un modèle de test a bien cuit. Un autre nous a donné une carte vierge sans avertissement, vérifiez donc le résultat avant de peindre."
+      "h": "646bd2addf63",
+      "t": "La cuisson enregistre des détails comme la courbure d’une surface, afin qu’un masque puisse suivre ses bords. TextureCraft a cuit notre modèle d’appareil photo, et le plug-in intégré d’ArmorPaint a cuit trois cartes d’une chaussure sous Linux. Dans Material Maker sur Mac, un modèle de test a été cuit correctement, tandis qu’un autre a produit une carte vide sans avertissement. Vérifiez donc le résultat avant de peindre."
     },
     "cmp:substance-3d-painter:row:export-presets.note": {
       "h": "a8b9f639866b",
       "t": "Adobe et TextureCraft listent des préréglages pour Unreal, Unity et Roblox. TextureCraft liste aussi Godot 4. Les exports avec les préréglages Unreal et Unity d’ArmorPaint sur Linux ont gardé les informations métal et rugosité dans les canaux attendus. Nous n’avons exécuté aucun des deux moteurs. Material Maker liste Unreal, Unity et Godot."
     },
     "cmp:substance-3d-painter:row:pen-pressure.note": {
-      "h": "02f6dbb8010a",
-      "t": "Adobe documente la pression pour la taille du pinceau et le flux. Les notes de version de TextureCraft ajoutent la prise en charge Mac et Linux en 0.7.3. Son guide liste toujours les navigateurs de bureau comme non pris en charge. ArmorPaint et Material Maker peuvent utiliser la pression pour taille, opacité et dureté. Nous n’avons pas essayé de stylet."
+      "h": "ce79827558f0",
+      "t": "Adobe documente la pression pour la taille et le flux du pinceau. Les notes de version de TextureCraft indiquent la prise en charge sur Mac et Linux, tandis que son guide précise que les navigateurs de bureau ne sont pas pris en charge. ArmorPaint et Material Maker peuvent utiliser la pression pour la taille, l’opacité et la dureté. Nous n’avons pas essayé de stylet."
     },
     "cmp:substance-3d-painter:row:smart-materials.note": {
-      "h": "b870cff1c9f7",
-      "t": "Adobe documente un générateur Metal Edge Wear. L’outil en ligne de commande de TextureCraft a utilisé un masque d’usure des bords pour exposer du nickel autour de l’objectif. ArmorPaint sur Linux a obtenu des bords brillants à partir d’une carte cuite utilisée comme masque, un contournement. Material Maker sur Mac a obtenu des bords usés uniquement à partir d’un masque fait à la main connecté hors de l’application."
+      "h": "da57a78ffa42",
+      "t": "Adobe documente un générateur Metal Edge Wear. TextureCraft a utilisé un masque d’usure des bords pour révéler le nickel autour de l’objectif de l’appareil photo. Sous Linux, ArmorPaint a obtenu des bords lumineux à partir d’une carte cuite utilisée comme masque, une solution de contournement. Sur Mac, Material Maker n’a obtenu des bords usés qu’avec un masque créé à la main et relié à l’extérieur de l’application."
     },
     "cmp:substance-3d-painter:row:udim-tiles.note": {
       "h": "123963d2ba69",
@@ -501,8 +501,8 @@
       "t": "Painter et TextureCraft vous permettent de basculer entre rotation libre et une caméra qui reste à niveau. La caméra d’ArmorPaint peut se renverser mais ne peut pas rouler. Material Maker n’a pas de mode libre."
     },
     "cmp:substance-3d-painter:row:path-tracing.note": {
-      "h": "9679e746e168",
-      "t": "Adobe documente le moteur Iray. L’outil en ligne de commande de TextureCraft a rendu l’appareil photo. Le moteur d’ArmorPaint a besoin d’une carte graphique à traçage de rayons ou d’Apple silicon et nous ne l’avons pas exécuté. Aucun aperçu à traçage de chemins n’a été trouvé dans Material Maker sur Mac."
+      "h": "fb4cd981ce06",
+      "t": "Adobe documente le moteur de rendu Iray. TextureCraft a rendu l’appareil photo correctement. Le moteur de rendu d’ArmorPaint nécessite une carte graphique compatible avec le ray tracing ou une puce Apple, et nous ne l’avons pas exécuté. Nous n’avons trouvé aucun aperçu avec lancer de rayons dans Material Maker sur Mac."
     },
     "cmp:substance-3d-painter:row:alembic-models.note": {
       "h": "ac93bc912fea",
@@ -513,8 +513,8 @@
       "t": "TextureCraft affiche le réglage OpenColorIO, mais ne permet pas de l’utiliser. ArmorPaint peut charger une table de correspondance des couleurs, mais nous n’avons pas pu vérifier la prise en charge des réglages OpenColorIO. Nous n’avons trouvé aucun réglage OpenColorIO dans Material Maker sur Mac."
     },
     "cmp:substance-3d-painter:fb[1].miss": {
-      "h": "af2140b8bcc8",
-      "t": "Une personne a dit que les versions 0.7.0 à 0.7.2 se fermaient au démarrage sur son PC. La version 0.7.3 a désactivé une vérification de mémoire suspectée dans ces plantages."
+      "h": "22d8b4dc0e3a",
+      "t": "**Des défauts de jeunesse.** Un utilisateur a eu du mal à trouver des commandes importantes du pinceau, et un autre a rencontré des plantages au démarrage sous Windows avant qu’une mise à jour ultérieure ne supprime une vérification de mémoire suspectée."
     },
     "cmp:substance-3d-painter:trial.summary": {
       "h": "be6f7b96f4ea",
@@ -545,8 +545,8 @@
       "t": "TextureCraft prend-il en charge la pression du stylet ?"
     },
     "cmp:substance-3d-painter:qa[0][1]": {
-      "h": "68813086842e",
-      "t": "Le guide de TextureCraft exclut la pression du stylet dans les navigateurs de bureau. Ses notes de version listent la prise en charge dans les applications Mac et Linux. Nous n’avons pas essayé de stylet. Si la pression compte pour vous, testez d’abord votre propre stylet."
+      "h": "bb3bf5da295e",
+      "t": "**Sur les applications de bureau Mac et Linux, mais pas dans les navigateurs de bureau**, selon les notes de version et le guide de TextureCraft. Nous n’avons pas essayé de stylet ; testez le vôtre d’abord si la pression est importante pour vous."
     },
     "cmp:substance-3d-painter:qa[0][2]": {
       "h": "24da7b2577c3",
@@ -557,8 +557,8 @@
       "t": "Puis-je ouvrir un fichier SPP sans Painter ?"
     },
     "cmp:substance-3d-painter:qa[1][1]": {
-      "h": "f9c6337bd0e0",
-      "t": "Aucune des alternatives n’a ouvert nos fichiers SPP. Exportez les cartes de texture tant que vous avez encore Painter et conservez le modèle avec sa disposition UV d’origine."
+      "h": "c537f573e90f",
+      "t": "**Non, aucune des solutions de remplacement n’a ouvert nos fichiers SPP.** Exportez les cartes de texture tant que vous avez encore Painter et conservez le modèle avec sa disposition UV d’origine."
     },
     "cmp:substance-3d-painter:qa[1][2]": {
       "h": "0701ea698cdf",
@@ -569,8 +569,8 @@
       "t": "Ai-je besoin de Designer en plus de Painter ?"
     },
     "cmp:substance-3d-painter:qa[2][1]": {
-      "h": "50942ccdcedf",
-      "t": "Uniquement si vous voulez construire des matériaux de zéro. La Substance 3D Collection d’Adobe à $59.99 inclut les deux, tout comme le plan Indie à $24.99 sur Steam."
+      "h": "dca6c6222451",
+      "t": "**Uniquement si vous voulez créer des matériaux à partir de zéro.** La collection Substance 3D d’Adobe à $59.99 comprend les deux, tout comme l’offre Indie à $24.99 sur Steam."
     },
     "cmp:substance-3d-painter:qa[2][2]": {
       "h": "9c80b93b316c",
@@ -581,8 +581,8 @@
       "t": "Comment envoyer un modèle peint à quelqu’un sans TextureCraft ?"
     },
     "cmp:substance-3d-painter:qa[3][1]": {
-      "h": "181a40ba70f3",
-      "t": "Exportez un fichier GLB, qui contient le modèle et ses textures ensemble. Vérifiez-le dans le visualiseur qu’il utilisera."
+      "h": "b21a2e16e646",
+      "t": "**Exportez un fichier GLB**, qui regroupe le modèle et ses textures, puis vérifiez-le dans le visualiseur qu’ils utiliseront."
     },
     "cmp:substance-3d-painter:qa[3][2]": {
       "h": "51e4acb14b28",
@@ -593,8 +593,8 @@
       "t": "Puis-je changer un matériau MaterialMaker dans TextureCraft ?"
     },
     "cmp:substance-3d-painter:qa[4][1]": {
-      "h": "c52e6384da5e",
-      "t": "Le guide de TextureCraft indique que vous pouvez ajuster un matériau lié dans l’application de bureau si MaterialCraft est aussi installé. Dans un navigateur, les contrôles sont en lecture seule."
+      "h": "a5b874c502a5",
+      "t": "**Dans l’application de bureau si MaterialCraft est aussi installé**, indique TextureCraft. Dans un navigateur, les commandes sont en lecture seule."
     },
     "cmp:substance-3d-painter:qa[4][2]": {
       "h": "cd50762d7034",
@@ -605,8 +605,8 @@
       "t": "Aura-t-il le bon aspect dans mon jeu ?"
     },
     "cmp:substance-3d-painter:qa[5][1]": {
-      "h": "9ed7241301a2",
-      "t": "**Vérifiez les réglages de texture avant de blâmer la peinture.** Les moteurs regroupent brillance et métal dans différents canaux de couleur, et un mauvais choix peut transformer tout un accessoire en chrome. TextureCraft et Material Maker listent des exports pour Unreal, Unity et Godot, et ArmorPaint pour Unreal et Unity. Painter permet à un studio d’enregistrer son propre modèle d’export. Regardez le résultat dans le moteur avant de texturer le reste."
+      "h": "9c6768149b9c",
+      "t": "**Vérifiez les réglages de texture avant d’accuser la peinture.** Les moteurs rangent la brillance et le métal dans des canaux de couleur différents. Un mauvais choix peut transformer tout un objet en chrome.\n\nTextureCraft et Material Maker indiquent proposer des exports pour Unreal, Unity et Godot, et ArmorPaint pour Unreal et Unity. Vérifiez le résultat dans votre moteur avant de texturer le reste."
     },
     "cmp:substance-3d-painter:qa[5][2]": {
       "h": "65ef2dabf683",
@@ -617,8 +617,8 @@
       "t": "Puis-je changer son fonctionnement ?"
     },
     "cmp:substance-3d-painter:qa[6][1]": {
-      "h": "b54dec1947ab",
-      "t": "**Oui, dans les trois alternatives.** Elles sont open source, n’importe qui peut donc changer les applications elles-mêmes. Dans Apps & Mods, TextureCraft a aussi des mods, de petits ajouts qui estiment combien de mémoire vos textures utiliseront ou vérifient que les bords d’une texture en mosaïque correspondent."
+      "h": "7e1998b2dec0",
+      "t": "**Oui, dans les trois autres outils.** Ils sont open source, et TextureCraft propose aussi des mods dans Apps & Mods pour estimer la mémoire des textures ou vérifier les raccords des motifs."
     },
     "cmp:substance-3d-painter:qa[6][2]": {
       "h": "06b335fd52c4",
@@ -639,6 +639,46 @@
     "gr:alternatives/substance-3d-painter:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu de rapports"
+    },
+    "alt:substance-3d-painter:orig.rev.q[1].text": {
+      "h": "7f88a0703c18",
+      "t": "Avec 16GB, je peux facilement manquer de mémoire vidéo et subir de sérieux ralentissements lorsque je travaille avec plusieurs ensembles de textures 4K dans Substance Painter."
+    },
+    "alt:substance-3d-painter:orig.rev.q[1].source": {
+      "h": "99221d419390",
+      "t": "Hacker News, 21 septembre 2022"
+    },
+    "cmp:substance-3d-painter:fb[0].love": {
+      "h": "ae0a8b2452cb",
+      "t": "Les artistes considèrent toujours Painter comme **la référence en matière de texturage 3D**."
+    },
+    "cmp:substance-3d-painter:fb[0].miss": {
+      "h": "cd0e63a62f92",
+      "t": "Les projets 4K volumineux peuvent **saturer la mémoire graphique et ralentir**."
+    },
+    "cmp:substance-3d-painter:fb[0].q[0].text": {
+      "h": "a2600f9b173c",
+      "t": "Substance Painter est vraiment très bon."
+    },
+    "cmp:substance-3d-painter:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:substance-3d-painter:fb[0].q[1].text": {
+      "h": "7f88a0703c18",
+      "t": "Avec 16GB, je peux facilement manquer de mémoire vidéo et subir de sérieux ralentissements lorsque je travaille avec plusieurs ensembles de textures 4K dans Substance Painter."
+    },
+    "cmp:substance-3d-painter:fb[0].q[1].source": {
+      "h": "99221d419390",
+      "t": "Hacker News, 21 septembre 2022"
+    },
+    "cmp:substance-3d-painter:fb[1].q[0].text": {
+      "h": "f413b47801d5",
+      "t": "TextureCraft propose déjà plusieurs méthodes puissantes pour régler les pinceaux, mais certaines des commandes les plus utiles sont difficiles à trouver et à régler avec précision."
+    },
+    "cmp:substance-3d-painter:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     }
   }
 }

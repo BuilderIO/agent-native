@@ -145,24 +145,24 @@
       "t": "Eine PivotTable in der GridCraft-Webversion mit erfundenen Verkaufszahlen für vier Regionen. Month wird von Rows zu Columns verschoben. Dadurch wird aus der langen Liste eine kleine Tabelle mit einer Spalte pro Monat. Anschließend wird Month zurückverschoben."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "Eine Verkaufsliste oder ein Budget kann gut als separate Datei funktionieren. Prüfen Sie alle Summen, die von Google-Formeln abhängen, bevor Sie sie verwenden."
+      "h": "24baa51ef261",
+      "t": "**Prüfen Sie Gesamtwerte, die von Googles Formeln abhängen.** Die folgenden Formelergebnisse gelten für das Befehlszeilenprogramm von GridCraft mit einer Arbeitsmappe, die einem Google Sheets-Download nachempfunden ist."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**Ihre Dateien bleiben bei Ihnen.** Es sind ganz normale Excel-Dateien auf Ihrem Computer. Sie können sie kopieren, sichern oder in Excel öffnen, ohne dass ein Konto nötig ist."
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**Einfache Formeln können weiterhin funktionieren.** In einer Arbeitsmappe nach dem Vorbild eines Google-Sheets-Downloads berechnete das Befehlszeilentool von GridCraft SUM und ein FILTER mit einer Bedingung korrekt neu."
+      "h": "252b7c8c8083",
+      "t": "**Einfache Gesamtwerte können weiterhin aktualisiert werden.** SUM und ein FILTER mit einer Bedingung wurden korrekt neu berechnet."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**Sie können Verkäufe nach Region oder Monat zusammenfassen.** Die separate Mac-App von GridCraft lieferte dieselben PivotTable-Summen wie Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**Eine Summe kann richtig aussehen und trotzdem falsch sein.** GridCrafts Befehlszeilentool behielt ohne Hinweis ein veraltetes QUERY-Ergebnis bei und lieferte für einen FILTER mit zwei Bedingungen eine falsche Summe."
+      "h": "97d2c6da0916",
+      "t": "**Ein Gesamtwert kann richtig aussehen und trotzdem falsch sein.** QUERY zeigte ohne Warnung ein altes Ergebnis an, und ein FILTER mit zwei Bedingungen lieferte den falschen Gesamtwert."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -173,12 +173,12 @@
       "t": "**Es gibt keinen Versionsverlauf, auf den Sie zurückgreifen können.** Speichern Sie vor größeren Änderungen eine Kopie, damit Sie bei Bedarf zum vorherigen Stand zurückkehren können."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "Ich habe GridCraft verwendet und es hat für meine Anforderungen unglaublich gut funktioniert."
+      "h": "783e323325be",
+      "t": "Sehr schnelle App, viel besser als LibreOffice"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux App Store, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -193,8 +193,8 @@
       "t": "Werden Google-Formeln weiterhin aktualisiert?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**Schreiben Sie Formeln um, die aktuell bleiben müssen.** GridCrafts Befehlszeilentool behielt nach einer Wertänderung das alte QUERY-Ergebnis bei. Laut GridCraft sollten Sie bei IMPORTRANGE dasselbe erwarten.\n\n**Prüfen Sie auch FILTER und SORT.** Das Filtern nach zwei Bedingungen ergab eine falsche Summe, und das Sortieren von hoch nach niedrig führte zu einem Fehler."
+      "h": "a112ae112214",
+      "t": "**Formeln überarbeiten, die aktuell bleiben müssen.** GridCrafts Befehlszeilentool zeigte nach einer Wertänderung weiterhin das alte QUERY-Ergebnis an. GridCraft warnt davor, dass dasselbe bei IMPORTRANGE passieren kann.\n\nPrüfen Sie auch FILTER und SORT. Beim Filtern nach zwei Bedingungen war die Summe falsch, und das Sortieren von hoch nach niedrig führte zu einem Fehler."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -225,8 +225,8 @@
       "t": "Kann GridCraft meine Google-Sheets-Makros ausführen?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "Nein. Google-Sheets-Makros sind in Apps Script geschrieben und werden auf Googles Servern ausgeführt. Laut Dokumentation kann GridCraft eigene Makros aufzeichnen und wiedergeben. Sie müssten sie also neu aufzeichnen."
+      "h": "342781ff02dd",
+      "t": "**Sie müssen die Makros erneut aufzeichnen.** Google Sheets verwendet Apps Script, das auf den Servern von Google ausgeführt wird. GridCraft kann eigene Makros aufzeichnen und wiedergeben."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "Keine Live-Bearbeitung"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "Formeln, die sich aktualisieren müssen, sollten Sie neu schreiben. QUERY, ARRAYFORMULA und SPLIT behielten nach einer Wertänderung ihre alten Ergebnisse bei. FILTER mit zwei Bedingungen lieferte ohne Warnung eine falsche Summe. SORT gab beim Sortieren von hohen zu niedrigen Werten einen Fehler aus."
+      "h": "f6b2ad3fe9ac",
+      "t": "Formeln, die sich aktualisieren müssen, sollten Sie neu schreiben. QUERY, ARRAYFORMULA und SPLIT zeigten nach einer Wertänderung weiterhin die alten Ergebnisse an. FILTER mit zwei Bedingungen **lieferte ohne Warnung eine falsche Summe**. SORT gab beim Sortieren von hoch nach niedrig einen Fehler aus."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "Geteilte Datei, Änderungen gespeichert"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "Laden Sie Ihre Tabelle in Google Sheets als Microsoft Excel-Datei herunter und öffnen Sie dann die .xlsx-Datei in Calc. Freigaben, Versionsverlauf und Apps Script bleiben beim Google-Original. Prüfen Sie deshalb die Summen und eine gespeicherte Kopie."
+      "h": "843c443beda2",
+      "t": "Laden Sie Ihre Tabelle in Google Sheets als Microsoft-Excel-Datei herunter und öffnen Sie dann die .xlsx-Datei in Calc. **Freigabe, Versionsverlauf und Apps Script bleiben beim Google-Original**, prüfen Sie daher die Summen und eine gespeicherte Kopie."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -633,12 +633,12 @@
       "t": "**Excel-Funktionen, die noch fehlen**, und Schriftarten, die nicht in der Liste auftauchen. Manche berichten, dass große Dateien verzögert reagieren oder das Fenster einfrieren lassen. Eine Person verlor Arbeit."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "Ich habe GridCraft verwendet und es hat für meine Anforderungen unglaublich gut funktioniert."
+      "h": "783e323325be",
+      "t": "Sehr schnelle App, viel besser als LibreOffice"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux App Store, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

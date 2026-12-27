@@ -53,24 +53,24 @@
       "t": "Graphviz Online es una página gratuita que organiza un mapa de conexiones a partir de una lista escrita. Los planos, los wireframes y las etiquetas colocadas a mano son los aspectos que diferencian a OmniGraffle."
     },
     "rev:graphviz:v.intro": {
-      "h": "69ffd56af7f8",
-      "t": "Dale a Graphviz Online una lista de conexiones y dibujará la red por ti. Lo complicado es **mantener legible cada ruta** a medida que se multiplican las líneas."
+      "h": "9a86a661e99f",
+      "t": "Un mapa de rutas aéreas puede acabar hecho un lío de líneas. El reto es **seguir una ruta en el mapa** cuando Graphviz decide dónde colocar cada ciudad."
     },
     "rev:graphviz:v.good[0]": {
-      "h": "4edb9a14ccd3",
-      "t": "**Una lista te da varias imágenes.** Escribe algunas rutas aéreas y un menú las convierte en un círculo de ciudades y luego en una red dispersa. El círculo facilita seguir las rutas de cada ciudad, mientras que la red acerca los puntos vecinos."
+      "h": "6be4e98da184",
+      "t": "**Prueba varios diseños sin volver a escribir una ruta.** Un círculo facilita seguir las rutas de cada ciudad, mientras que una red agrupa las ciudades vecinas."
     },
     "rev:graphviz:v.good[1]": {
       "h": "5430cc62baf7",
       "t": "**Tu lista puede venir de otro sitio.** Si los nombres ya están en una hoja de cálculo, añade flechas, comillas y una línea encima y debajo de la lista. Un investigador hace que un programa de estadística escriba el texto."
     },
     "rev:graphviz:v.good[2]": {
-      "h": "33a4c44aa68b",
-      "t": "**Un enlace incluye una copia editable.** Cualquiera que tenga la dirección de la página puede abrir el diagrama y modificar su copia sin tener una cuenta. Mantén esa dirección en privado si el diagrama es delicado, porque Share envía el diagrama a través de dos servicios externos. Para trabajos delicados, guárdalo en un archivo local."
+      "h": "048af177ad02",
+      "t": "**Cualquiera que tenga el enlace puede editar una copia sin tener una cuenta.** Guarda los diagramas sensibles en un archivo local y mantén la dirección en privado, porque Share envía el diagrama a través de dos servicios externos."
     },
     "rev:graphviz:v.good[3]": {
-      "h": "ebe882b747a5",
-      "t": "**La distribución automática es gratuita.** El fabricante de OmniGraffle dice que también usa Graphviz para la distribución automática. La app para Mac añade herramientas para terminar el dibujo a mano."
+      "h": "756af74acd7c",
+      "t": "**El diseño automático es gratis.** OmniGraffle también usa Graphviz para organizar el diseño y añade herramientas para retocar un dibujo a mano."
     },
     "rev:graphviz:v.bad[0]": {
       "h": "735f4fd9c2cc",
@@ -81,8 +81,8 @@
       "t": "**Puede ser difícil seguir los diagramas de flujo.** Las líneas pueden cruzar un encabezado o dar un largo rodeo, y no puedes apartarlas arrastrándolas."
     },
     "rev:graphviz:v.bad[2]": {
-      "h": "1b76595ee53b",
-      "t": "**Guarda una imagen antes de desconectarte.** El editor no se volvió a cargar sin conexión. Ofrece PNG y SVG, pero no PDF. Guarda el texto DOT para hacer cambios más adelante."
+      "h": "bf4a829bede6",
+      "t": "**Guarda un PNG o SVG antes de quedarte sin conexión**, porque el editor no se volvería a cargar sin conexión. No hay opción de PDF y necesitarás el texto DOT para editarlo más adelante."
     },
     "rev:graphviz:v.bad[3]": {
       "h": "7363071f9e9d",
@@ -205,8 +205,8 @@
       "t": "PNG y SVG, sin PDF"
     },
     "rev:graphviz:compat.table.row[2].c[1]": {
-      "h": "267f1b4ecde7",
-      "t": "Envía cualquiera de los dos formatos a quien solo necesite ver el mapa. En la edición para Mac de Agent-Native, todavía no se pueden descargar imágenes, así que usa el sitio web para hacerlo."
+      "h": "aaea1e402909",
+      "t": "Envía cualquiera de los dos a quien solo necesite ver el mapa. En la edición para Mac de Agent-Native, **todavía no se puede descargar una imagen**, así que usa el sitio web para hacerlo."
     },
     "rev:graphviz:story:arrange.heading": {
       "h": "60ac6021c5fa",
@@ -253,8 +253,8 @@
       "t": "¿Puede Graphviz Online dibujar un buen diagrama de flujo?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "ba50806f6a18",
-      "t": "Puede hacerlo, pero **compruebe cada ruta antes de compartirla.** Las líneas pueden cruzar un título o dar un rodeo. Si los lectores tienen que seguir una decisión de un equipo a otro, un diseño hecho a mano puede ser más claro."
+      "h": "a09223a552aa",
+      "t": "**Revisa todas las rutas antes de compartir un diagrama de flujo.** Las líneas pueden cruzar un título o dar un rodeo largo, así que colocar las cajas a mano puede aclarar el traspaso entre equipos."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -583,6 +583,14 @@
     "gr:reviews/graphviz:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "En OmniGraffle, la línea permanece unida a la forma cuando la mueves. En Graphviz Online, escribes las conexiones y no puedes arrastrar las formas."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "Ambos usan el mismo motor de diseño. OmniGraffle también te permite ajustar el resultado a mano."
     }
   }
 }

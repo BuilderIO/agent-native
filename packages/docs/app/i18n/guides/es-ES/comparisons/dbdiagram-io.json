@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "af8343127b49",
-      "t": "Un diagrama de base de datos puede parecer completo aunque falte una clave. Antes de dejar dbdiagram.io, querrás saber **qué enlaces se conservan al editarlo**."
+      "h": "3c42387a46fb",
+      "t": "Si saca un diseño de dbdiagram.io, **¿qué pasa con los enlaces entre las tablas** cuando lo edita y lo vuelve a importar?"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -229,8 +229,8 @@
       "t": "¿Qué tal maneja drawDB los diagramas grandes?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "82cda1148069",
-      "t": "**Las listas grandes de tablas pueden desordenarse, aunque las opciones de distribución ayudan.** Prueba una distribución en capas y oculta los nombres de los enlaces en el menú View. Para centrarte en una parte de una base de datos, reúne las tablas relacionadas en un área temática y oculta el área por completo. En nuestra prueba con 2,000 tablas, su página dejó de responder durante unos 24 segundos tras una recarga."
+      "h": "b1bb9db00d2b",
+      "t": "**Los diagramas grandes pueden tardar en responder.** En nuestra prueba con 2,000 tablas, la página dejó de responder durante unos 24 segundos después de recargar.\n\nPrueba una disposición por capas y oculta los nombres de los enlaces para reducir el desorden. Agrupa las tablas relacionadas en un área temática para poder ocultarlas todas a la vez."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -321,8 +321,8 @@
       "t": "¿Puedes editar un diagrama en drawDB o ChartDB y llevártelo de vuelta a dbdiagram.io?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "496b4fb39b24",
-      "t": "**Revisa los valores por defecto de columnas y los índices después de mover un archivo DBML.** La edición de drawDB que instala Get conservó un valor por defecto que contenía texto en nuestra muestra pero perdió una cadena vacía usada como valor por defecto. Después de un cambio de nombre, dos exportaciones de drawDB seguían usando el nombre antiguo de la columna en un índice. El código de exportación DBML de drawDB incluye notas de tablas y columnas pero deja fuera áreas y notas adhesivas."
+      "h": "87a25144fbe6",
+      "t": "**Comprueba los valores predeterminados de las columnas y los índices después de mover un archivo DBML.** En la app drawDB que se abre, se conservó un valor predeterminado de texto, pero desapareció una cadena vacía usada como valor predeterminado.\n\nDespués de cambiar un nombre, dos exportaciones de drawDB seguían usando el nombre anterior de la columna en un índice. El código de exportación DBML de drawDB incluye notas de tablas y columnas, pero omite las áreas y las notas adhesivas."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
@@ -365,8 +365,8 @@
       "t": "3 de 6 exportaciones reabiertas"
     },
     "alt:dbdiagram-io:compat.table.row[1].c[2]": {
-      "h": "e182b5bf327c",
-      "t": "En el DBML de los 16 diseños publicados que dbdiagram.io pudo abrir, drawDB no pudo abrir 10; de los 6 exportados después de un cambio de nombre, 3 no se reabrieron en ninguno de los dos editores y 1 perdió definiciones de claves compuestas con nombre. En 20 diseños de aplicaciones en la edición que instala Get, 5 no se abrieron, 2 no pudieron reabrirse, 12 perdieron un ajuste que hace que algunos campos de texto empiecen vacíos, y solo 1 volvió completo."
+      "h": "98ff7806a99b",
+      "t": "En DBML, de los 16 diseños publicados que dbdiagram.io podía abrir, drawDB no pudo abrir 10; de los 6 exportados tras cambiarles el nombre, **3 no se pudieron volver a abrir en ninguno de los dos editores** y 1 perdió las definiciones de claves compuestas con nombre. De los 20 diseños de la app que Get instala en esta edición, 5 no se abrieron, 2 no se pudieron volver a abrir, 12 perdieron un ajuste que hace que algunos campos de texto empiecen vacíos y solo 1 se recuperó completo."
     },
     "alt:dbdiagram-io:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -377,8 +377,8 @@
       "t": "Enlaces sin probar"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "a63607e283df",
-      "t": "En 20 diseños de aplicaciones, 7 no se abrieron en ChartDB, y 12 de los 13 que se abrieron perdieron un ajuste que hace que algunos campos de texto empiecen vacíos. Ninguno de esos 13 tenía enlaces entre tablas, así que los enlaces quedan sin probar."
+      "h": "6ce3aa0111e5",
+      "t": "De los 20 diseños de la app, ChartDB no pudo abrir 7, y 12 de los 13 que se abrieron **perdieron un ajuste que hace que algunos campos de texto empiecen vacíos**. Ninguno de esos 13 tenía enlaces entre tablas, así que no se ha podido comprobar si se conservan."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "d589a9fd45c7",
-      "t": "ネットワーク図も間取り図も、線と図形から始まります。OmniGraffle の代替アプリに何を求めるかは、**それぞれの線の位置を誰が決めるか**によって変わります。"
+      "h": "daa525b6adaa",
+      "t": "OmniGraffle の無料代替アプリのうち、**すべての線を手動で配置できる**ものと、ネットワークを自動でレイアウトできるものはどれですか？"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
@@ -25,12 +25,12 @@
       "t": "ロゴの横に、単位、縮尺、グリッド、自動レイアウトの設定を表示した OmniGraffle のサイドパネル"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "6eeacff3c37f",
-      "t": "**精度、縮尺、仕上がり**を重視する Mac ユーザーには OmniGraffle が向いています。ただし、ここで紹介する機能の情報源は Omni のページとユーザーで、DOT のインポート確認は独自に行っています。"
+      "h": "231a1acda812",
+      "t": "OmniGraffle は、**精度、スケール、仕上がり**を重視する Mac ユーザーにおすすめです。"
     },
     "alt:omnigraffle:orig.rev.good[0]": {
-      "h": "b79fe07790ec",
-      "t": "**縮尺付きの図面とレイヤーに標準で対応しています。** Omni のドキュメントでは、実寸に合わせた描画縮尺の設定や、キャンバス上でラベルを別レイヤーに配置する方法が紹介されています。"
+      "h": "3122959cba0b",
+      "t": "**縮尺を使った作図とレイヤー機能が標準で備わっています。** Omni によると、キャンバス上で実寸の縮尺を設定し、ラベルを別のレイヤーに配置できます。"
     },
     "alt:omnigraffle:orig.rev.good[1]": {
       "h": "834cd42f57b8",
@@ -105,8 +105,8 @@
       "t": "古い Mac でも OmniGraffle は動きますか？"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "1bcacf74ed12",
-      "t": "macOS のバージョンによります。macOS 14 以降が必要です。iPhone または iPad ではバージョン 16 以降が必要です。購入前に14日間の無料トライアルをお試しください。"
+      "h": "93623f87199a",
+      "t": "Mac では macOS 14 以降、iPhone または iPad ではバージョン 16 以降が必要です。購入前に14日間の無料トライアルをお試しください。"
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -209,8 +209,8 @@
       "t": "自分の図形を保存して、Excalidraw で再利用できますか？"
     },
     "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
-      "h": "f6bccf431881",
-      "t": "はい。Excalidraw のドキュメントでは、図形のグループをライブラリに保存し、別の図で再利用する方法が紹介されています。無料エディターでは、ライブラリはブラウザー内に保存されます。"
+      "h": "90df5ed194e0",
+      "t": "はい。Excalidraw では図形のグループをライブラリに保存し、別の図面で再利用できます。無料プランではブラウザーに保存されます。"
     },
     "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
       "h": "6ee2e474d15e",
@@ -341,8 +341,8 @@
       "t": "Graphviz Online でフローチャートを作れますか？"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
-      "h": "d356a1407512",
-      "t": "はい。ただし、最適な選択肢とは言えません。今回の図は読みやすくできましたが、一部の線が大きく迂回しました。手順を人に追ってもらうなら Excalidraw のほうが向いています。"
+      "h": "b328fa5d2e8d",
+      "t": "はい。ただし、いくつかの線が大きく遠回りしていました。手順を人に伝える図なら、Excalidraw のほうが向いています。"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
       "h": "2e0afc9d9399",
@@ -353,8 +353,8 @@
       "t": "Graphviz Online で共有される情報は何ですか？"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
-      "h": "956c28949d9b",
-      "t": "図全体がページのアドレスに含まれることがあります。Graphviz Online のコードによると、Share を選ぶと、リンクを短縮するためにテキストが2つの外部サービスに送られます。非公開のマップを扱う場合は、アドレスと DOT ファイルをチーム内にとどめてください。"
+      "h": "621b97eef3b6",
+      "t": "図の全体をページのアドレスに含められます。Share を使うと、リンクを短縮するためにテキストが外部サービス2つに送信されます。非公開のマップにするには、アドレスと DOT ファイルをチーム内で共有してください。"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
       "h": "1155b29f28d0",
@@ -373,8 +373,8 @@
       "t": "移行ツールに関する Excalidraw の料金プラン"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "9dee90e0c05b",
-      "t": "図を引き続き変更する必要がある場合は OmniGraffle のファイルを残し、移行は描き直しと考えてください。"
+      "h": "5bbc63995d30",
+      "t": "**図面をまだ変更する必要があるなら、OmniGraffle のファイルを残してください。** 移行後は描き直しが必要です。"
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "060a4ccde0f7",
@@ -413,8 +413,8 @@
       "t": "DOT テキストのみ対応"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "6de4e544c153",
-      "t": "Graphviz Online ではボックスをドラッグできません。DOT テキストを変更するか、別のレイアウトを試してください。OmniGraffle では DOT に部分対応と記載されていますが、アカウントなしで試したファイルは開けませんでした。"
+      "h": "426e49e6dc8e",
+      "t": "Graphviz Online ではボックスをドラッグできないため、DOT テキストを編集するか、レイアウトを切り替えます。OmniGraffle には DOT の部分的な読み込み機能がありますが、**試したファイルは開きませんでした**。"
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -453,16 +453,16 @@
       "t": "ワイヤーフレームやアプリのデザインを作成するなら"
     },
     "cmp:omnigraffle:gridIntro": {
-      "h": "4c1aca148f1b",
-      "t": "**縮尺どおりの図を描くなら OmniGraffle を使い続けてください。** Excalidraw ではスケッチを手作業で並べ替えられます。Graphviz Online ではレイアウトを自動で調整します。"
+      "h": "8daac10a1db0",
+      "t": "**縮尺どおりの図面には OmniGraffle を使い続けましょう。** Excalidraw ではスケッチを手作業で並べ替えられます。Graphviz Online ではレイアウトを自動で調整できます。"
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "530efaaf6cf2",
-      "t": "簡単なフローチャートやラフなワイヤーフレームを作るために OmniGraffle を使っている場合や、同僚全員が Mac を使っているわけではない場合は、Excalidraw に切り替えましょう。\n\nシステム、ルート、家系図など、主に接続関係を図にしていて、入力作業が苦にならない場合は、Graphviz Online に切り替えましょう。\n\n縮尺に合わせて描いたり、レイヤーをまたいで正確に配置したりする必要があるなら、**OmniGraffle を使い続けましょう**。その用途でこのページに並ぶアプリに匹敵するものはありません。"
+      "h": "54dc1ac594f4",
+      "t": "**手早いフローチャートやラフなワイヤーフレームを作るなら、Excalidraw に切り替えましょう。** 同僚が全員 Mac を使っていない場合にも向いています。\n\n**システム、経路、家系図など、つながりの図が中心で、文字入力に抵抗がないなら、Graphviz Online に切り替えましょう。**\n\n**縮尺どおりに描いたり、複数のレイヤーにわたって正確に配置したりする必要があるなら、OmniGraffle を使い続けましょう。** その用途にこれほど合うものは、このページでは見つかりませんでした。"
     },
     "cmp:omnigraffle:method": {
-      "h": "d7df39fd7b30",
-      "t": "OmniGraffle は独自形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱っています。\n\nExcalidraw では Mermaid テキストを3つのボックスと2本の矢印に変換しました。また、OmniGraffle で作成され、一般公開されていた2つのファイルと1つの SVG も試しました。Excalidraw では2つのファイルを開けず、SVG は平坦化された1枚の画像として表示されました。Mac の Chrome 159 で Graphviz Online のウェブエディター (ecaf161a) をローカルで実行しました。公開されている2つの .graffle ファイルのテキスト全体を入力すると、どちらも1行目で構文エラーになりました。それぞれの試行の前後では DOT 図を表示できました。OmniGraffle に関するその他の情報は、公式ページと利用者の声に基づいています。アカウントなしで DOT ファイルを1つ開こうとしましたが、開けませんでした。画像は Omni Group の提供で、開発元自身の図を示しています。OmniGraffle は Omni Group の商標です。路線データは Postgres Professional の Airlines デモデータベースから取得しました。引用からは元の投稿に移動できます。"
+      "h": "781421ab9662",
+      "t": "OmniGraffle は自社形式の基準となるアプリのため、個別のテストは行いませんでした。「総合」では満点として扱っています。\n\nExcalidraw では Mermaid のテキストを3つのボックスと2本の矢印に変換しました。また、他の人が OmniGraffle で作成し、公開していたファイル2つと SVG 1つも試しました。Excalidraw ではファイル2つとも開けず、SVG は1枚の画像として読み込まれました。Graphviz Online のウェブエディター（ecaf161a）を、Mac の Chrome 159 上でローカル実行しました。入力したテキストが DOT パーサーに送られるコードを確認し、Share が図のテキストを外部のリンク短縮サービス2つに送ることもコードで確認しました。公開されている .graffle ファイル2つのテキスト全体を入力すると、どちらも1行目で構文エラーになりました。DOT 図は、どちらを試す前も後も正常に動作しました。Excalidraw の未テスト機能（図形ライブラリなど）は、ドキュメントとソースコードに基づいています。OmniGraffle に関するその他の情報は、公式ページと利用者の声に基づいています。アカウントなしで DOT ファイルを1つ開こうとしましたが、開けませんでした。OmniGraffle の画像は Omni Group 提供で、開発元自身の図を掲載しています。OmniGraffle は Omni Group の商標です。経路図は Postgres Professional の Airlines デモデータベースから取得しました。引用には元の投稿へのリンクを付けています。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -589,32 +589,32 @@
       "t": "**クライアント向けに、もっと洗練された見た目にしたい人もいます。** 描画の整理を簡単にしたい人や、太字のテキスト、扱いやすい矢印を求める人もいます。"
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
-      "h": "f9f1c28a823a",
-      "t": "ログイン不要なので、リモートの採用面接でよく使っています。"
+      "h": "17507e468d6e",
+      "t": "デジタルホワイトボードをいくつか使い分けていますが、手早く使うときは Excalidraw を選ぶことがよくあります。"
     },
     "cmp:omnigraffle:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk、2025年"
+    },
+    "cmp:omnigraffle:fb[1].q[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "ログインが不要なので、リモートの就職面接でよく使っています。"
+    },
+    "cmp:omnigraffle:fb[1].q[1].source": {
       "h": "6c28bd25fb65",
       "t": "Hacker News、2023年"
     },
-    "cmp:omnigraffle:fb[1].q[1].text": {
+    "cmp:omnigraffle:fb[1].q[2].text": {
       "h": "bca7e4bb8847",
-      "t": "Excalidraw なら、十分なデザインに満足できます。"
+      "t": "Excalidraw なら、ほどほどのデザインでも満足できます。"
     },
-    "cmp:omnigraffle:fb[1].q[1].source": {
+    "cmp:omnigraffle:fb[1].q[2].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News、2025年"
     },
-    "cmp:omnigraffle:fb[1].q[2].text": {
-      "h": "0cf117bb5964",
-      "t": "Excalidraw をよく使っていますが、図をいくつも管理するのは大変です。"
-    },
-    "cmp:omnigraffle:fb[1].q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News、2026年"
-    },
     "cmp:omnigraffle:fb[1].q[3].text": {
-      "h": "80c2dff53313",
-      "t": "見た目がかなりプロらしくないので、顧客向けの図を書く必要があると、ツールが分散してしまいます。"
+      "h": "0cf117bb5964",
+      "t": "Excalidraw をよく使っていますが、複数の図面を管理しにくいです。"
     },
     "cmp:omnigraffle:fb[1].q[3].source": {
       "h": "dd17cd69c905",
@@ -661,8 +661,8 @@
       "t": "OmniGraffle のファイルを無料アプリで開けますか？"
     },
     "cmp:omnigraffle:qa[1][1]": {
-      "h": "36203791cd50",
-      "t": "元の図はそのまま残しておきましょう。OmniGraffle は PDF 書き出しに対応しており、Pro では SVG にも書き出せます。Excalidraw は OmniGraffle のファイルを開けず、OmniGraffle から保存した SVG も、1枚の平坦な画像として読み込まれました。Graphviz Online には DOT 形式の接続リストが必要なので、図を作り直すことになります。"
+      "h": "08d9b735a410",
+      "t": "**いいえ。元の図面を残してください。** Excalidraw では OmniGraffle ファイルを開けません。OmniGraffle Pro から書き出した SVG も、1枚の画像として読み込まれました。\n\nGraphviz Online は OmniGraffle ファイルではなく、接続を記述した DOT リストを使うため、図を作り直す必要があります。"
     },
     "cmp:omnigraffle:qa[1][2]": {
       "h": "e65b6c1b26c4",
@@ -767,6 +767,14 @@
     "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "まだ評価できません"
+    },
+    "cmp:omnigraffle:fb[1].q[4].text": {
+      "h": "80c2dff53313",
+      "t": "見た目もかなりプロらしさに欠けるので、顧客向けの図を書くことがあると、ツールが分散してしまいます。"
+    },
+    "cmp:omnigraffle:fb[1].q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
     }
   }
 }

@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:posthog:tradeoff": {
-      "h": "ea84906a94ad",
-      "t": "**Valore qué personas quiere seguir.** El plan gratuito de PostHog le permite guardar grupos según lo que hayan hecho, como visitar la página de registro sin terminar el proceso. Amplitude incluye los grupos guardados en Plus.\n\nEl plan gratuito de PostHog ofrece rutas básicas. Las funciones avanzadas, como agrupar páginas similares, requieren el plan de pago, así que compruebe si la vista básica muestra el recorrido que quiere ver. Si cambia desde Amplitude, tendrá que volver a crear los gráficos y paneles que había guardado."
+      "h": "7a3c7a63cf96",
+      "t": "**Piensa en qué grupos de personas quieres seguir.** El plan gratuito de PostHog te permite guardar grupos según lo que hayan hecho, como visitar la página de registro sin completar el proceso. Amplitude incluye grupos guardados en Plus.\n\nEl plan gratuito de PostHog ofrece rutas básicas. Las funciones avanzadas, como agrupar páginas similares, requieren un plan de pago, así que comprueba si la vista básica muestra el recorrido que quieres ver."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -85,8 +85,8 @@
       "t": "¿Puedes llevar tu historial de Amplitude a PostHog?"
     },
     "rev:posthog:compat.body": {
-      "h": "7aab3ea48625",
-      "t": "**Usa ambos servicios a la vez antes de comparar los totales.** La guía de PostHog dice que filtra los bots de forma predeterminada, mientras que Amplitude no lo hace, así que el número de visitantes puede variar."
+      "h": "2256d6d3e7e1",
+      "t": "**Usa ambos servicios a la vez antes de comparar los totales.** PostHog afirma que filtra los bots de forma predeterminada, mientras que Amplitude no lo hace, por lo que el número de visitantes puede variar."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -97,8 +97,8 @@
       "t": "Qué puedes trasladar"
     },
     "rev:posthog:compat.table.takeaway": {
-      "h": "6bd7c6828549",
-      "t": "Necesitarás un plan de pago de PostHog para importar eventos anteriores. Aun así, tendrás que rehacer los gráficos, los paneles y los grupos guardados."
+      "h": "0c8c7c386406",
+      "t": "**Necesitarás un plan de pago de PostHog para importar eventos anteriores.** Aun así, tendrás que volver a crear los gráficos, los paneles y los grupos guardados."
     },
     "rev:posthog:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -113,8 +113,8 @@
       "t": "Se necesita un plan de pago"
     },
     "rev:posthog:compat.table.row[0].c[1]": {
-      "h": "14b4187fe8c0",
-      "t": "La guía de migración de PostHog indica que la importación en sí es gratuita y admite hasta un año de datos cada vez. Los proyectos grandes pueden requerir una exportación manual."
+      "h": "c6ec6306094a",
+      "t": "**PostHog afirma que la importación es gratuita** y permite importar hasta un año cada vez. Los proyectos grandes pueden requerir una exportación manual."
     },
     "rev:posthog:compat.table.row[1].c[0]": {
       "h": "5a57ad10221b",
@@ -141,28 +141,28 @@
       "t": "¿Puede PostHog probar un cambio antes de mostrárselo a todo el mundo?"
     },
     "rev:posthog:story:experiments.b[0].t[0]": {
-      "h": "a13302be1542",
-      "t": "**Sí, y el plan gratuito de PostHog es el más fácil para empezar.** Un indicador de funciones muestra un cambio solo a algunos visitantes, y "
+      "h": "74d30bd6d50f",
+      "t": "**Sí, y el plan gratuito de PostHog es el lugar más sencillo para empezar.** Un indicador de funciones muestra un cambio solo a algunos visitantes, y PostHog muestra "
     },
     "rev:posthog:story:experiments.b[0].t[1]": {
-      "h": "15f6fbedb8f8",
-      "t": "la guía de PostHog sobre experimentos"
+      "h": "1a3f70d23790",
+      "t": "cómo comparar los resultados"
     },
     "rev:posthog:story:experiments.b[0].t[2]": {
-      "h": "4f9994adbffa",
-      "t": " explica cómo comparar los resultados. El cupo gratuito de PostHog incluye un millón de solicitudes de indicadores al mes."
+      "h": "2a9091db5a8c",
+      "t": ". Su cuota gratuita cubre un millón de solicitudes al indicador al mes."
     },
     "rev:posthog:story:experiments.b[1].t[0]": {
-      "h": "d0c26d07ccb0",
-      "t": "Amplitude incluye un experimento activo a la vez en Free y Plus. Su guía sobre resultados de experimentos y su "
+      "h": "28cd981cc66a",
+      "t": "Amplitude incluye un experimento activo cada vez en los planes Free y Plus. Su "
     },
     "rev:posthog:story:experiments.b[1].t[1]": {
       "h": "154baa9f9bc7",
       "t": "página de precios"
     },
     "rev:posthog:story:experiments.b[1].t[2]": {
-      "h": "a96572c6846b",
-      "t": "solo ofrecen el gráfico de resultados en Growth y Enterprise. Comprueba qué resultados podrás consultar antes de trasladar una prueba."
+      "h": "e0dc1e4a840e",
+      "t": " solo ofrece el gráfico de resultados en Growth y Enterprise. Comprueba qué resultados podrás ver antes de trasladar una prueba."
     },
     "rev:posthog:story:experiments.b[2].t[0]": {
       "h": "46f3f42f759a",
@@ -289,8 +289,8 @@
       "t": "Una empresa consiguió que **todo el equipo usara Amplitude**, desde ingenieros hasta diseñadores. A otro usuario le gustó la generosidad del plan gratis."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "fd3ba4e0c4f5",
-      "t": "A una persona le pareció elevado **el aumento de precio**. Otra pasó días intentando crear un gráfico útil."
+      "h": "a007ae32033f",
+      "t": "Una persona consideró pronunciado el **aumento de precio**. Otra observó que las búsquedas parciales de nombres no mostraban resultados, aunque hubiera coincidencias."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -309,12 +309,12 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:rep:fb[0].q[2].text": {
-      "h": "1df8de8e4d12",
-      "t": "Me pasé literalmente días con Amplitude intentando sacar un gráfico útil en vez de trabajar en mi producto"
+      "h": "e432079b8562",
+      "t": "Las búsquedas parciales o por prefijo (por ejemplo, nombre o prefijo del correo electrónico) no muestran resultados, aunque haya usuarios que coincidan."
     },
     "rev:posthog:rep:fb[0].q[2].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
+      "h": "bf8530c280ec",
+      "t": "Comunidad de Amplitude, 2026, sobre cómo encontrar a una persona"
     },
     "rev:posthog:rep:fb[1].love": {
       "h": "7d66d288fc23",
@@ -443,6 +443,46 @@
     "gr:reviews/posthog:Umami:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificación"
+    },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude y PostHog muestran en gráficos la frecuencia de un evento a lo largo del tiempo y permiten desglosarla por una propiedad. El plan gratuito de Amplitude permite guardar hasta diez gráficos."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude y PostHog permiten reunir varios gráficos en una página que puede compartir con sus compañeros. En Amplitude, los enlaces públicos para personas sin cuenta requieren el plan Startups, Growth o Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "Asegúrese de que el orden de los pasos y el intervalo de tiempo coincidan antes de comparar las tasas."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude y PostHog tienen gráficos de retención."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude y PostHog permiten exportar los datos de un gráfico como archivo CSV."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude llama a esta función Journeys. El plan gratuito de PostHog incluye rutas básicas. Las funciones avanzadas de rutas, como agrupar páginas similares, requieren el plan de pago."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "Ninguna app puede reproducir una visita anterior a la activación de la grabación."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude y PostHog incluyen indicadores de funciones en sus planes gratuitos."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "t": "Compruebe por separado el texto y los campos de formulario antes de grabar un formulario. PostHog y Amplitude ocultan por defecto lo que la gente escribe en los formularios, aunque el resto del texto de la página puede aparecer."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "Ambas permiten abrir la ficha de una persona y ver sus eventos. Amplitude los agrupa por sesión, empezando por la más reciente. PostHog también permite buscarlos y filtrarlos."
     }
   }
 }

@@ -53,24 +53,24 @@
       "t": "Graphviz Online est une page gratuite qui organise un réseau de connexions à partir d’une liste saisie. Pour les plans, les maquettes filaires et les étiquettes placées à la main, OmniGraffle se distingue."
     },
     "rev:graphviz:v.intro": {
-      "h": "69ffd56af7f8",
-      "t": "Fournissez à Graphviz Online une liste de connexions et il dessinera le réseau pour vous. Le plus difficile est de **garder chaque itinéraire lisible** à mesure que les lignes se multiplient."
+      "h": "9a86a661e99f",
+      "t": "Une carte des itinéraires aériens peut vite devenir un enchevêtrement de lignes. Le défi consiste à **suivre un itinéraire sur la carte** lorsque Graphviz choisit l’emplacement de chaque ville."
     },
     "rev:graphviz:v.good[0]": {
-      "h": "4edb9a14ccd3",
-      "t": "**Une seule liste donne plusieurs représentations.** Saisissez quelques itinéraires aériens : un menu les transforme en cercle de villes, puis en réseau plus libre. Le cercle permet de suivre plus facilement les itinéraires de chaque ville, tandis que le réseau rapproche les villes voisines."
+      "h": "6be4e98da184",
+      "t": "**Essayez plusieurs dispositions sans ressaisir un itinéraire.** Un cercle permet de suivre plus facilement les itinéraires de chaque ville, tandis qu’un réseau regroupe les villes voisines."
     },
     "rev:graphviz:v.good[1]": {
       "h": "5430cc62baf7",
       "t": "**Votre liste peut venir d’ailleurs.** Si les noms figurent déjà dans un tableur, ajoutez des flèches, des guillemets et une ligne au-dessus et au-dessous de la liste. Un chercheur fait générer le texte par un programme de statistiques."
     },
     "rev:graphviz:v.good[2]": {
-      "h": "33a4c44aa68b",
-      "t": "**Un lien donne accès à une copie modifiable.** Toute personne disposant de l’adresse de la page peut ouvrir le diagramme et modifier sa copie sans compte. Gardez cette adresse privée si le diagramme est sensible, car Share envoie le diagramme via deux services externes. Pour les travaux sensibles, conservez-le dans un fichier local."
+      "h": "048af177ad02",
+      "t": "**Toute personne disposant du lien peut modifier une copie sans compte.** Conservez les schémas sensibles dans un fichier local et gardez l’adresse privée, car Share envoie le schéma via deux services externes."
     },
     "rev:graphviz:v.good[3]": {
-      "h": "ebe882b747a5",
-      "t": "**La mise en page automatique est gratuite.** Le fabricant d’OmniGraffle indique qu’il utilise aussi Graphviz pour la mise en page automatique. L’application Mac ajoute des outils pour peaufiner le dessin à la main."
+      "h": "756af74acd7c",
+      "t": "**La mise en page automatique est gratuite.** OmniGraffle utilise aussi Graphviz pour la mise en page et propose des outils pour peaufiner un dessin à la main."
     },
     "rev:graphviz:v.bad[0]": {
       "h": "735f4fd9c2cc",
@@ -81,8 +81,8 @@
       "t": "**Les organigrammes peuvent être difficiles à suivre.** Les lignes peuvent traverser un titre ou faire un long détour, et vous ne pouvez pas les déplacer."
     },
     "rev:graphviz:v.bad[2]": {
-      "h": "1b76595ee53b",
-      "t": "**Enregistrez une image avant de vous déconnecter.** L’éditeur ne s’est pas rechargé sans connexion. Il propose PNG et SVG, mais pas PDF. Gardez le texte DOT pour le modifier plus tard."
+      "h": "bf4a829bede6",
+      "t": "**Enregistrez un PNG ou un SVG avant de passer hors ligne**, car l’éditeur ne se rechargeait pas sans connexion. Il n’y a pas d’option PDF, et vous aurez besoin du texte DOT pour effectuer des modifications ultérieurement."
     },
     "rev:graphviz:v.bad[3]": {
       "h": "7363071f9e9d",
@@ -253,8 +253,8 @@
       "t": "Graphviz Online peut-il dessiner un bon organigramme ?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "ba50806f6a18",
-      "t": "C’est possible, mais **vérifiez chaque ligne avant de partager le diagramme.** Certaines lignes peuvent traverser un titre ou faire un long détour. Si les lecteurs doivent suivre une décision d’une équipe à l’autre, une mise en page dessinée à la main peut être plus claire."
+      "h": "a09223a552aa",
+      "t": "**Vérifiez chaque chemin avant de partager un organigramme.** Les lignes peuvent traverser un titre ou faire un long détour. Placer les cases à la main peut donc clarifier le passage de relais entre les équipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -583,6 +583,14 @@
     "gr:reviews/graphviz:OmniGraffle:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
+    },
+    "rev:graphviz:note:connectors": {
+      "h": "533623bf3985",
+      "t": "Dans OmniGraffle, la ligne reste attachée à la forme quand vous la déplacez. Dans Graphviz Online, vous saisissez les connexions et ne pouvez pas faire glisser les formes."
+    },
+    "rev:graphviz:note:arrange": {
+      "h": "de1774bb12ad",
+      "t": "Les deux utilisent le même moteur de mise en page. OmniGraffle vous permet aussi d’ajuster le résultat à la main."
     }
   }
 }

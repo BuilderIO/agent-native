@@ -4,21 +4,57 @@
       "h": "3fb7077b140a",
       "t": "RustyFiles 评测 2027：你的 Mac 需要第二个 Finder 吗？"
     },
-    "rev:rustyfiles:desc": {
-      "h": "e289b6a879e2",
-      "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
-    },
     "rev:rustyfiles:edition": {
       "h": "8923cd7b2905",
       "t": "测试于 2026年12月 · RustyFiles 1.3.3 · macOS 26 或更高版本"
     },
+    "rev:rustyfiles:choice": {
+      "h": "c5663e1c55fe",
+      "t": "一款免费的开源双窗格文件管理器"
+    },
+    "rev:rustyfiles:reason": {
+      "h": "61ce806f200a",
+      "t": "RustyFiles 是一款免费的开源 Mac 文件管理器，适合在并排显示的两个文件夹之间整理文件，也能在不先解压的情况下查看 ZIP 内容。Mac 版仍处于测试阶段，而且它创建的 ZIP 可能会漏掉链接文件，因此删除原文件前请先检查压缩包里的内容。"
+    },
+    "rev:rustyfiles:headline": {
+      "h": "cfdf392f90d2",
+      "t": "在 Mac 上用起来顺手吗？"
+    },
+    "rev:rustyfiles:body": {
+      "h": "bc15d47bd2f2",
+      "t": "**双窗格让您始终能看到两个文件夹**，整理文件时更方便。您也可以用标签页同时打开其他文件夹。"
+    },
+    "rev:rustyfiles:result": {
+      "h": "c5ee8dac97b5",
+      "t": "Finder 的颜色标签也显示在 RustyFiles 侧边栏中。"
+    },
+    "rev:rustyfiles:snag": {
+      "h": "40b76d40ebbb",
+      "t": "注意 Return 键。RustyFiles 的 Mac 快捷键列表中，Return 用于打开文件。在 Finder 中，它用于重命名。"
+    },
+    "rev:rustyfiles:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:rustyfiles:tradeoff": {
+      "h": "6c3931900d1e",
+      "t": "**查找 ZIP 文件时，RustyFiles 能省一步。**打开 ZIP 时，Finder 会解压整个压缩包。RustyFiles 则让您先浏览内容。\n\n它也能打开现有的智能文件夹。它的 Mac 版本仍处于测试阶段，而且它创建的 ZIP 可能会漏掉链接文件，因此请先检查文件是否齐全，再删除原文件。"
+    },
+    "rev:rustyfiles:takeaway": {
+      "h": "abd9fffba4cd",
+      "t": "**如果您经常在文件夹之间整理照片，或查看 ZIP 内容，可以安装 RustyFiles。**请保留备份，并在删除原件前检查文件是否已完整复制。\n\n**如果您依赖 iCloud，或使用的 Mac 运行版本早于 macOS 26，请继续使用 Finder。**对于应用和代码项目，请先确认压缩包保留了链接，且程序能够运行，再交给他人。"
+    },
+    "rev:rustyfiles:desc": {
+      "h": "e289b6a879e2",
+      "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
+    },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "t": "**如果您经常整理照片，值得在 Finder 旁边装上 RustyFiles。**将整组拍摄的照片放在一个窗格，挑选出的照片放在另一个窗格。我们会用它查看 ZIP 内容；如果里面有链接文件，创建 ZIP 时则会选用其他工具。"
+      "h": "a4bc04be2513",
+      "t": "**整理大型摄影素材、查看 ZIP 压缩包里的内容，RustyFiles 能比来回切换 Finder 窗口更省事吗？**"
     },
     "rev:rustyfiles:v.good[0]": {
-      "h": "abadbae83327",
-      "t": "**移动文件时，您可以看到两端的文件夹。**打开第二个窗格，然后把文件拖过去，或从菜单中发送。如果选错了，撤销即可恢复。\n\n在 Finder 中，您得先把两个窗口并排放好。"
+      "h": "ad280335df5d",
+      "t": "**您可以看到文件移动的两端。**打开第二个面板，然后拖动文件过去，或通过菜单将文件发送过去。如果复制错了，撤销操作就能恢复。\n\n在 Finder 中，您需要把两个窗口并排摆好。"
     },
     "rev:rustyfiles:v.good[1]": {
       "h": "5f9c55558f47",
@@ -37,28 +73,20 @@
       "t": "**无需迁移文件，也无需付费。**它显示的文件夹和颜色标签与 Finder 相同，您随时可以切回 Finder。它免费使用，也不需要账户。"
     },
     "rev:rustyfiles:v.bad[0]": {
-      "h": "6e047dd401a8",
-      "t": "**RustyFiles 创建 ZIP 时漏掉了一个链接文件，而且没有提示。**这些链接指向其他文件或文件夹。缺少它们，应用或代码项目可能无法正常运行。\n\n有一条未解决的报告提到，其他操作也会漏掉文件或中途停止。完成大型复制后，请先检查目标位置的文件，再删除原件。"
+      "h": "d319d2557b77",
+      "t": "**RustyFiles 创建的 ZIP 漏掉了一个链接文件，而且没有发出警告。**这些链接指向其他文件或文件夹。缺少它们，应用或代码项目可能无法运行。\n\n一份正在处理的报告列出了其他会漏掉文件或中途停止的操作。完成大量复制后，请先检查目标位置的文件，再删除原文件。"
     },
     "rev:rustyfiles:v.bad[1]": {
       "h": "bdc47343946f",
       "t": "**Mac 应用仍处于测试版。**需要 macOS 26 或更高版本。"
     },
     "rev:rustyfiles:v.bad[2]": {
-      "h": "bbf0a619e51e",
-      "t": "**这里的 AirDrop 在 Finder 中。**Agent-Native 版本会关闭附近共享。在制作者提供的 Mac 下载版中，右键点击文件后，可以在“Send with Ferry”下看到 AirDrop。\n\n我们没有尝试发送文件。"
+      "h": "9d96824e8653",
+      "t": "**这里的隔空投送在 Finder 中。**Agent-Native 版本关闭了附近共享功能。在开发者提供的 Mac 下载版本中，右键点击文件后，隔空投送会显示在“通过 Ferry 发送”下方。\n\n我们没有尝试发送文件。"
     },
     "rev:rustyfiles:v.bad[3]": {
-      "h": "341dd23138a0",
-      "t": "**请注意下载来源。**制作者提醒，仿冒网站 rustyfiles.org 提供的副本暗藏加密货币挖矿程序。请从 Apps & Mods、rustyfiles.com、其 GitHub 页面或该 GitHub 页面列出的其他来源下载。\n\n请在 Apps & Mods（旧版本中称为 Store）中查看更新。"
-    },
-    "rev:rustyfiles:choice": {
-      "h": "c5663e1c55fe",
-      "t": "一款免费的开源双窗格文件管理器"
-    },
-    "rev:rustyfiles:reason": {
-      "h": "491e04bd23dc",
-      "t": "RustyFiles 可以并排显示两个文件夹，并像打开文件夹一样打开 ZIP 文件。其 Mac 版本仍处于测试版。"
+      "h": "5c778126fbe4",
+      "t": "**下载时请留意来源。**开发者提醒，仿冒网站 rustyfiles.org 提供的副本中藏有加密货币挖矿程序。请从 Apps & Mods、rustyfiles.com、其 GitHub 页面或该 GitHub 页面列出的其他来源下载。\n\n请在 Apps & Mods（旧版本中称为 Store）中检查更新。"
     },
     "rev:rustyfiles:win.alt": {
       "h": "0f3067becb57",
@@ -100,45 +128,17 @@
       "h": "45391d986eab",
       "t": "RustyFiles，查看哪些内容占用空间最多"
     },
-    "rev:rustyfiles:headline": {
-      "h": "cfdf392f90d2",
-      "t": "在 Mac 上用起来顺手吗？"
-    },
-    "rev:rustyfiles:body": {
-      "h": "bc15d47bd2f2",
-      "t": "**双窗格让您始终能看到两个文件夹**，整理文件时更方便。您也可以用标签页同时打开其他文件夹。"
-    },
-    "rev:rustyfiles:result": {
-      "h": "c5ee8dac97b5",
-      "t": "Finder 的颜色标签也显示在 RustyFiles 侧边栏中。"
-    },
-    "rev:rustyfiles:snag": {
-      "h": "40b76d40ebbb",
-      "t": "注意 Return 键。RustyFiles 的 Mac 快捷键列表中，Return 用于打开文件。在 Finder 中，它用于重命名。"
-    },
-    "rev:rustyfiles:comparison": {
-      "h": "5697d03daef4",
-      "t": "功能"
-    },
-    "rev:rustyfiles:tradeoff": {
-      "h": "3a2c2ffa1ac3",
-      "t": "**在 ZIP 中找文件时，RustyFiles 可以省去一个步骤。**在 Finder 中打开 ZIP 时，会解压整个压缩包。RustyFiles 则让您先浏览内容。\n\n它的公开代码还显示，它可以打开现有的智能文件夹。"
-    },
-    "rev:rustyfiles:takeaway": {
-      "h": "abd9fffba4cd",
-      "t": "**如果您经常在文件夹之间整理照片，或查看 ZIP 内容，可以安装 RustyFiles。**请保留备份，并在删除原件前检查文件是否已完整复制。\n\n**如果您依赖 iCloud，或使用的 Mac 运行版本早于 macOS 26，请继续使用 Finder。**对于应用和代码项目，请先确认压缩包保留了链接，且程序能够运行，再交给他人。"
-    },
     "rev:rustyfiles:perf": {
-      "h": "953fea3c63f7",
-      "t": "如果您经常压缩包含普通文件的大文件夹，RustyFiles 是明显更快的选择：它大约用了 3 秒，而 Finder 和 muCommander 都超过了 20 秒。如果 ZIP 必须保留链接文件或确保程序正常运行，请使用其他工具。Finder 解压速度最快，复制速度也只比 RustyFiles 慢几秒。muCommander 复制文件夹约用了 24 秒，而 Finder 用了 13 秒；解压所用时间约为 Finder 的两倍。我们的测试文件夹包含 86,602 个文件，因此在这种情况下，速度差异会很明显。"
+      "h": "a4a82cac0ab3",
+      "t": "如果您经常压缩包含普通文件的大型文件夹，RustyFiles 显然是更好的选择：它大约用 3 秒，而 Finder 和 muCommander 都超过 20 秒。**如果 ZIP 必须保留链接文件或确保程序正常运行，请改用其他工具。**Finder 解压最快，复制速度也只比 RustyFiles 慢几秒。muCommander 复制文件夹大约用了 24 秒，而 Finder 用了 13 秒；解压所用时间约为 Finder 的两倍。我们使用包含 86,602 个文件的文件夹进行测试，因此处理这类文件夹时差异会更明显。"
     },
     "rev:rustyfiles:method[0][0]": {
       "h": "539c116f48a2",
       "t": "我们还分别用每款应用复制并压缩了四个小文件，然后解压一个由 macOS 自带的 zip 命令创建的压缩包。RustyFiles 在创建和解压 ZIP 时都漏掉了一个链接和标记文件可执行的标记。解压时，它还把 aux.c 重命名为 aux_.c。Finder 则完整保留了所有内容。复制文件时，两款应用都保留了所有内容。因此，我们从两款应用的测试文件夹中都移除了链接、可执行标记和三个文件。若使用原始文件夹，RustyFiles 就无法通过我们的检查。这项单独的检查不计入速度评分。"
     },
     "rev:rustyfiles:method[1][0]": {
-      "h": "20d94e142b67",
-      "t": "Finder 的测试窗口使用列表视图，RustyFiles 的窗口则使用它自己的默认视图。Finder 打开文件时会短暂显示一个小窗口。我们认为这是打开动画，不会影响计时。两个 ZIP 的大小略有差异：Finder 创建的为 300.1 MB，RustyFiles 创建的为 296.7 MB。我们在 Mac 自带的设置中关闭了自动更新，但租赁公司的设备管理仍会执行更新检查和下载。macOS 日志显示，计时测试期间没有更新检查或下载。"
+      "h": "e8f2facc00f1",
+      "t": "Finder 的测试窗口使用列表视图，RustyFiles 的窗口使用其默认视图。Finder 打开文件时会短暂显示一个小窗口，我们认为这是打开动画。它不会影响计时。两个 ZIP 的大小略有不同：Finder 创建的为 300.1 MB，RustyFiles 创建的为 296.7 MB。我们在 Mac 的系统设置中关闭了自动更新，但 Mac 上的管理程序仍会进行更新检查和下载。macOS 日志显示，计时测试期间没有发生更新检查或下载。"
     },
     "rev:rustyfiles:method[2][0]": {
       "h": "82293fa94b57",
@@ -165,8 +165,8 @@
       "t": "我们移除了 Finder 的开发评分，因为 Apple 会在 macOS 发布版本中注明安全更新日期，却不会说明 Finder 何时发生变化。"
     },
     "rev:rustyfiles:method[8][0]": {
-      "h": "d832ef9ba0aa",
-      "t": "最近更新于 2026年12月，适用于 macOS 26 上的 RustyFiles 1.3.3。Agent-Native 安装的是 1.3.0。\n\n在 1.3.3 中，我们复制、移动、重命名和压缩了文件，打开了 ZIP，使用了撤销功能，还测量了文件夹。其他说明来自其文档、公开源代码和未解决的错误报告；关于 Finder 的记录则参考了 Apple《Mac 用户指南》和 Mac 用户的反馈。\n\n我们还在 macOS 26.3.1 上的 Finder 26.3 中亲自尝试了四项操作：按大小整理文件夹、在分栏视图中打开嵌套文件夹、为文件添加颜色标签，以及预览桌面上的文件并将其移入新文件夹。2026年12月24日，我们在 Finder 27.3 中将文件移到废纸篓，并分别通过文件名和文件内的文字找到另一个文件。我们还在“连接服务器”中输入了服务器地址，但没有连接。RustyFiles 1.3.3 创建 ZIP 时会跳过链接文件，正如"
+      "h": "a4c6b7062419",
+      "t": "最后更新于 2026 年 12 月，适用于 macOS 26 上的 RustyFiles 1.3.3。Agent-Native 安装的是 1.3.0。\n\n在 1.3.3 中，我们复制、移动、重命名和压缩了文件，打开了 ZIP，使用了撤销功能，并测量了文件夹。其他回答来自它的文档、公开源代码和公开的问题报告；我们对 Finder 的记录参考了 Apple《Mac 使用手册》和 Mac 用户的反馈。\n\n我们还在 macOS 26.3.1 上的 Finder 26.3 中亲自尝试了四项操作：按大小排列文件夹、在分栏视图中打开嵌套文件夹、为文件添加颜色标签，以及在桌面上预览文件并将其移入新文件夹。2026 年 12 月 24 日，我们在 Finder 27.3 中将文件移到废纸篓，并分别通过文件名和文件内的一个词找到了另一个文件。我们还在“连接服务器”中输入了服务器地址，但没有连接。RustyFiles 1.3.3 创建 ZIP 时会跳过链接文件，正如"
     },
     "rev:rustyfiles:method[8][1]": {
       "h": "eb220947eaa0",
@@ -213,8 +213,8 @@
       "t": "您需要准备"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "97d09cffd62c",
-      "t": "删除原件前，请检查文件是否已完整复制。"
+      "h": "d4d2cdc55023",
+      "t": "**删除原文件前，请先检查文件是否齐全。**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -237,8 +237,8 @@
       "t": "链接文件被漏掉"
     },
     "rev:rustyfiles:compat.table.row[1].c[1]": {
-      "h": "f178a2838594",
-      "t": "RustyFiles 1.3.3 漏掉了一个链接文件，且没有提示。解压后，同一 ZIP 中的一个程序无法运行。\n\nAgent-Native 安装的 1.3.0 版本使用了相同的跳过链接文件的代码。"
+      "h": "5f67b03c18ce",
+      "t": "RustyFiles 漏掉了一个链接文件，没有发出提示，而且同一个 ZIP 中的一个程序解压后无法运行。\n\nAgent-Native 安装的版本也包含跳过链接文件的相同代码。"
     },
     "rev:rustyfiles:compat.table.row[2].c[0]": {
       "h": "5c62db0012fb",
@@ -261,8 +261,12 @@
       "t": "两个文件夹并排显示"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "fc2cfa8fbf22",
-      "t": "**可以，而且这是在 Mac 上安装它的最佳理由。**打开第二个窗格，就能在移动文件前看到文件将移到哪里，无需并排摆放两个 Finder 窗口。把文件拖过去，或从菜单中选择发送到另一侧。\n\n如果复制错了，撤销即可恢复。"
+      "h": "bc01512ba884",
+      "t": "**可以，而且这是在 Mac 上安装它的最佳理由。**打开第二个面板后，移动文件前就能看到文件要移到哪里，无需把两个 Finder 窗口并排摆好。您可以直接拖过去，也可以通过菜单将文件发送到另一侧。"
+    },
+    "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
+      "h": "a359e77d4989",
+      "t": "如果复制错了，撤销操作就能恢复。"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.credit[0]": {
       "h": "009f3361c346",
@@ -281,12 +285,16 @@
       "t": "不解压 ZIP 查看内容"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[1].t[0]": {
-      "h": "a2f922dd5e03",
-      "t": "**可以，这样您就能在解压前检查大型下载内容。**双击 ZIP，就能像浏览文件夹一样查看其中内容。RustyFiles 的公开代码显示，它还可以单独复制出一个文件。"
+      "h": "f5c5e6115a1b",
+      "t": "**可以，这样您就能在解压大型下载文件前先检查内容。**双击 ZIP，就能像浏览文件夹一样查看内容。您也可以只复制其中一个文件。"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[2].t[0]": {
-      "h": "82e295925268",
-      "t": "**打包应用或代码项目时，请使用其他工具。**我们在 Mac 上用 RustyFiles 1.3.3 创建的 ZIP，没有任何提示就漏掉了一个关联文件。解压后，压缩包中的程序无法运行。\n\n交付项目前，请先测试一份解压后的副本。"
+      "h": "cdccebc9f35a",
+      "t": "**打包应用或代码项目时，请改用其他工具。**我们用 RustyFiles 创建的 ZIP 漏掉了一个链接文件，而且没有提示。压缩包中的一个程序解压后无法运行。"
+    },
+    "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
+      "h": "04ed03f7103f",
+      "t": "交付前，请先测试自己项目的解压副本。"
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",
@@ -325,16 +333,16 @@
       "t": "**可以，适合快速找出一个大文件夹。**RustyFiles 会用方块显示文件夹内容，最大的方块代表占用空间最多的内容。"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "769d7ed127a6",
-      "t": "**别急着相信统计总数。**RustyFiles 的公开代码显示，它会跳过无法打开的文件夹，因此在决定删除内容前，请先查看跳过的文件夹数量。"
+      "h": "038c29714fba",
+      "t": "**不要马上相信总数。**它会跳过无法打开的文件夹，因此请先检查跳过的文件夹数量，再决定要删除什么。"
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
       "t": "RustyFiles 安全吗？"
     },
     "rev:rustyfiles:qa[0][1]": {
-      "h": "9e0fe2cabd43",
-      "t": "它的源代码是公开的，也不需要账户。Mac 版仍处于测试阶段，请保留备份。\n\n请只从 Apps & Mods、rustyfiles.com、其 GitHub 页面或该 GitHub 页面列出的其他来源下载。开发者提醒，rustyfiles.org 提供的副本暗藏加密货币挖矿程序。"
+      "h": "2bcc14b6de4e",
+      "t": "**它的源代码公开，也不需要账号。**Mac 版本仍处于测试阶段，请保留备份。\n\n请仅从 Apps & Mods、rustyfiles.com、它的 GitHub 页面或该 GitHub 页面列出的其他来源下载。开发者警告称，rustyfiles.org 提供的副本藏有加密货币挖矿程序。"
     },
     "rev:rustyfiles:qa[0][2]": {
       "h": "5b3be13b29bd",
@@ -345,8 +353,8 @@
       "t": "如何安装？"
     },
     "rev:rustyfiles:qa[1][1]": {
-      "h": "2ad9eab526fe",
-      "t": "从 Apps & Mods（旧版本中称为 Store）获取，或打开下载文件，将它拖到 Applications，就像安装其他 Mac 应用一样。RustyFiles 的指南称，其 Mac 下载版会检查更新。\n\nAgent-Native 版本会停用这些检查。"
+      "h": "163fe2cc4838",
+      "t": "**从 Apps & Mods 获取（旧版本中称为“Store”），或者像其他 Mac 应用一样将它拖到“应用程序”。**RustyFiles 表示，它的 Mac 下载版本会检查更新。\n\nAgent-Native 版本会停用这些检查。"
     },
     "rev:rustyfiles:qa[1][2]": {
       "h": "75f061af1310",
@@ -357,8 +365,8 @@
       "t": "我可以继续使用 Finder 吗？"
     },
     "rev:rustyfiles:qa[2][1]": {
-      "h": "cf65a42e02e6",
-      "t": "可以。两个应用显示相同的文件夹和颜色标签。您无需导入任何内容。"
+      "h": "c87f1d329102",
+      "t": "**可以。两款应用显示相同的文件夹和颜色标签。**您无需导入任何内容。"
     },
     "rev:rustyfiles:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -369,8 +377,8 @@
       "t": "我可以在旧款 Mac 上使用 RustyFiles 吗？"
     },
     "rev:rustyfiles:qa[3][1]": {
-      "h": "3daf3069543c",
-      "t": "您需要 macOS 26 或更高版本。Agent-Native 会在搭载 Apple 芯片的 Mac 上提供 RustyFiles。"
+      "h": "9958f2386578",
+      "t": "**您需要 macOS 26 或更高版本。**Agent-Native 为搭载 Apple 芯片的 Mac 提供 RustyFiles。"
     },
     "rev:rustyfiles:qa[3][2]": {
       "h": "5ea563a13662",
@@ -381,8 +389,8 @@
       "t": "它能在 Windows 上运行吗？"
     },
     "rev:rustyfiles:qa[4][1]": {
-      "h": "c6e325e4932c",
-      "t": "可以。它也有 Windows 版本。本页介绍的是 Mac 版本。"
+      "h": "9bbab9aaec63",
+      "t": "**有，它也有 Windows 版本。**本页面介绍的是 Mac 版本。"
     },
     "rev:rustyfiles:qa[4][2]": {
       "h": "c91df2b7c053",
@@ -473,8 +481,8 @@
       "t": "适用于支持双窗格的付费 Mac 文件管理器"
     },
     "orig:finder:perf.summary": {
-      "h": "953fea3c63f7",
-      "t": "如果您经常压缩包含普通文件的大型文件夹，RustyFiles 是明显的首选：只需约 3 秒，而 Finder 和 muCommander 都超过 20 秒。如果 ZIP 必须保留关联文件或程序的可用性，请使用其他工具。Finder 解压速度最快，复制速度也只比 RustyFiles 慢几秒。muCommander 复制文件夹约需 24 秒，而 Finder 只需 13 秒。它的解压时间约为 Finder 的两倍。我们使用包含 86,602 个文件的文件夹进行了测试，因此这类场景最能体现差异。"
+      "h": "a4a82cac0ab3",
+      "t": "如果您经常压缩包含普通文件的大型文件夹，RustyFiles 显然是更好的选择：它大约用 3 秒，而 Finder 和 muCommander 都超过 20 秒。**如果 ZIP 必须保留链接文件或确保程序正常运行，请改用其他工具。**Finder 解压最快，复制速度也只比 RustyFiles 慢几秒。muCommander 复制文件夹大约用了 24 秒，而 Finder 用了 13 秒；解压所用时间约为 Finder 的两倍。我们使用包含 86,602 个文件的文件夹进行测试，因此处理这类文件夹时差异会更明显。"
     },
     "orig:finder:perf.scope": {
       "h": "ea8021da0b41",
@@ -485,8 +493,8 @@
       "t": "2026年12月24日和25日 · 我们在12月24日测试了 macOS 26.6.2 上的 Finder 和 RustyFiles 1.3.0，每款应用各进行了五轮；12月25日测试了 muCommander 1.6.2，进行了三轮。测试使用配备 10 核和 16 GB 内存的 M4 Mac mini。脚本负责点击控件。我们从松开鼠标到最后一个文件写入完成计时。Finder 和 RustyFiles 在一台 Mac mini 上测试，muCommander 在另一台同型号设备上测试，测试分两天进行，系统均为 macOS 26.6.2。我们在第二台同型号 Mac 上重测 Finder，所有任务的速度都快了 5% 到 9%。Finder 的评级比较接近：去掉第 2 轮或第 4 轮，评级都会从 C 变成 D；排除任意单轮后的得分范围为 49.1 到 54.5。即使 Finder 的计时相差 20%，另外两款应用的评级也不会改变。我们使用 Mac 自带的 zip 命令来制作 ZIP 文件。对 muCommander，我们用相同内容重新打包了一份，只更改了时间戳。测试文件夹是 Linux 6.12 的源代码，包含 86,602 个文件和 5,758 个文件夹，共 1.48 GB。这个文件夹中的小文件远多于大多数人一次传输的数量。测试复制时，我们将文件夹拖到空白的第二个磁盘映像中，从松开鼠标时开始计时。压缩时，我们从 Finder 的 Compress 命令、RustyFiles 的 Compress to ZIP 或 muCommander 的 Pack 按钮开始计时。解压时，我们从 Finder 的 Open、RustyFiles 的 Extract smartly 或 muCommander 的 Unpack 按钮开始计时。计时到最后一个文件写入完成为止。准备工作、浏览菜单和检查完成的文件不计入时间。三项测试中都检查了窗口，但没有记录检查所花的时间。由于其他程序占用处理器的时间不同，我们重做了 Finder 和 RustyFiles 的第一次解压测试。第 1、3、5 轮先测 Finder。第 1 轮测试 Finder 时，其他程序占用了 Mac 17.2% 的处理能力；测试 RustyFiles 时则占用 4.0%。RustyFiles 五轮压缩用时从 2.6 到 5.9 秒不等。原因不明。第 1、2 轮中，两款应用的解压用时也都比后几轮更长。第一次解压测试中，两款应用都采用了重测结果。每项显示的用时都是有效轮次的中位数。"
     },
     "orig:finder:perf.limits": {
-      "h": "1558050f5249",
-      "t": "我们检查了名称、大小、内容和可执行标记。没有比较日期、其他权限或扩展属性。Finder 已在运行。每轮都全新启动 RustyFiles，未登录，使用默认设置，并关闭更新检查。Finder 的解压用时包含启动 Archive Utility。RustyFiles 解压还需要多操作一步菜单。两款应用的菜单操作都不计时。"
+      "h": "9a25af558830",
+      "t": "我们检查了名称、大小、内容和可执行标记。我们没有比较日期、其他权限或扩展属性。Finder 在测试开始前已经运行。每轮测试都重新启动 RustyFiles，且未登录、使用默认设置并关闭更新检查。Finder 的解压计时包含启动 Archive Utility 的时间。RustyFiles 解压时还需要多进行一步菜单操作。两款应用的菜单操作时间均未计入。在单独的检查中，我们尝试的 10 次 muCommander 文件复制都中途停止；我们不知道原因，因此没有为它评分。"
     },
     "orig:finder:perf.evidence": {
       "h": "de8f07005af5",
@@ -523,6 +531,46 @@
     "gr:reviews/rustyfiles:RustyFiles:Development.st": {
       "h": "18fdd549b2ed",
       "t": "新"
+    },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "t": "Finder 可以按文件名以及文件内容中的词语查找文件。RustyFiles 只能搜索文件名，不能搜索文件内容。"
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "t": "Finder：可以创建和打开 ZIP 文件。RustyFiles：创建 ZIP 文件时不会包含链接文件。"
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "t": "RustyFiles：使用相同的快捷键。"
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "t": "RustyFiles：会提醒您有冲突。"
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "t": "RustyFiles：Agent-Native 版本关闭了附近共享。开发者自己网站提供的 Mac 下载版支持 AirDrop。"
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "t": "RustyFiles：可以打开您在 Finder 中创建的智能文件夹。"
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "t": "RustyFiles：只有 Windows 版本可以。"
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "t": "Finder：开启 Calculate all sizes 后，可以显示文件夹大小并按大小排序。RustyFiles 会汇总每个文件和文件夹占用的空间。"
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "t": "RustyFiles 需要安装 Compare folders 模组才能做到这一点。"
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "t": "两者都可以复制、移动、重命名和删除文件，删除的文件会移至废纸篓。在 RustyFiles 中，您可以在它的两个面板之间进行这些操作。"
     }
   }
 }

@@ -11,7 +11,7 @@ export const mailcraft: AppGuide = {
   description:
     "MailCraft is a free mail and calendar app that looks like classic Outlook. The desktop app can import .pst files, but it can’t save them back out.",
   edition: "Reviewed December 2026",
-  choice: "A free mail and calendar app that looks like classic Outlook",
+  choice: "A free Microsoft Outlook alternative for email and calendars",
   reason:
     "**Try the classic Outlook layout in Apps & Mods.** To open a .pst file or connect your Microsoft 365 work account, download MailCraft’s desktop app and check that you can sign in and send mail.",
   verdict: {

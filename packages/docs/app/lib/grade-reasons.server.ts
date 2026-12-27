@@ -34,8 +34,8 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Performance: {
         sentence:
-          "We haven’t timed ONLYOFFICE against Acrobat, because we didn’t finish checking whether merging and organizing pages could be timed the same way.",
-        status: "Not tested",
+          "We tried our three Acrobat jobs in ONLYOFFICE 10.0.0 on Linux, and only rearranging pages worked the same way. To add a PDF, we copied its pages across. To save some pages as a new file, we deleted all the others from a copy. We need at least three matching jobs for a speed grade.",
+        status: "Not graded",
       },
     },
   },
@@ -46,19 +46,8 @@ export const gradeReasons: Partial<
           "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
     },
-    EffectCraft: {
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
-    },
+    EffectCraft: {},
     HyperFrames: {
       Compatibility: {
         sentence:
@@ -469,7 +458,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions about GenOffice Sheets needed to grade user feedback.",
+          "We found 9 firsthand reports about GenOffice Sheets. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -503,13 +492,6 @@ export const gradeReasons: Partial<
         sentence:
           "We timed FigCraft and OpenPencil without an internet connection. Figma saves its files online, so its time would include its servers and your connection.",
         status: "Not tested",
-      },
-    },
-    OpenPencil: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
       },
     },
   },
@@ -574,12 +556,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -596,7 +578,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
@@ -632,12 +614,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -654,7 +636,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
@@ -723,7 +705,7 @@ export const gradeReasons: Partial<
     "ONLYOFFICE Document Editor": {
       Compatibility: {
         sentence:
-          "We didn’t verify the original layout in ONLYOFFICE’s window on the same 12 documents.",
+          "ONLYOFFICE asked for Keychain access before showing the first of the 12 Word documents. We stopped without granting access, so we couldn’t check how the layouts looked in the editor.",
         status: "Not graded",
       },
     },
@@ -743,7 +725,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two because we don’t have the same photo library set up in both.",
+          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
       },
     },
@@ -1080,7 +1062,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence: enUS.feedback.graphvizSearch,
+        sentence:
+          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1101,19 +1084,19 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
+          "We didn’t sign in to OneNote, so we had no notebook there to time.",
+        status: "Not tested",
       },
     },
     NoteCraft: {
       Performance: {
         sentence:
           "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1207,7 +1190,8 @@ export const gradeReasons: Partial<
     },
     PhotoCraft: {
       Performance: {
-        sentence: "PhotoCraft wasn’t part of our Pixelmator Pro speed test.",
+        sentence:
+          "We timed PhotoCraft’s web edition against Compositor on one Mac. The Pixelmator Pro test used two separate Macs and didn’t include PhotoCraft, so we can’t compare those times directly.",
         status: "Not tested",
       },
     },
@@ -1265,7 +1249,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
         status: "Not graded",
       },
     },
@@ -1375,7 +1359,7 @@ export const gradeReasons: Partial<
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1450,10 +1434,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      "User feedback": {
-        sentence: enUS.feedback.fiveRecent,
-        status: "Too few reports",
-      },
     },
   },
   "alternatives/tldraw": {
@@ -1518,12 +1498,14 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/typora": {
-    Typora: {
+    MarkText: {
       Performance: {
         sentence:
-          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "We timed MarkText only against Zettlr, on Linux, three rounds each. See [our MarkText and Zettlr test on Linux](/apps/reviews/marktext/#performance).",
         status: "Not tested",
       },
+    },
+    Typora: {
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
@@ -1671,12 +1653,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Calendar.",
+          "We found no recent firsthand reports about Agent-Native Calendar from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -1693,7 +1675,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
@@ -1916,19 +1898,8 @@ export const gradeReasons: Partial<
           "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
     },
-    EffectCraft: {
-      Performance: {
-        sentence:
-          "After Effects and EffectCraft drew our 69-layer test project the same way in all eight frames we checked. We haven’t finished timing them, so there’s no speed grade yet.",
-        status: "Not compared",
-      },
-    },
+    EffectCraft: {},
   },
   "reviews/excalidraw": {
     Excalidraw: {
@@ -1989,8 +1960,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
-        status: "Not tested",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
   },
@@ -2044,7 +2015,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence: enUS.feedback.graphvizSearch,
+        sentence:
+          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2112,7 +2084,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two because we don’t have the same photo library set up in both.",
+          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
         status: "Not tested",
       },
     },
@@ -2145,8 +2117,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
-        status: "Not tested",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     Kdenlive: {
@@ -2197,12 +2169,12 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for Agent-Native Mail.",
+          "We found no recent firsthand reports about Agent-Native Mail from people outside the Agent-Native team. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2219,7 +2191,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed these two, because we have no test mailbox with enough mail for a fair comparison.",
+          "Agent-Native Mail opens the mail in your Gmail account, so both apps depend on Google’s servers. We also had no test mailbox with enough mail to time them fairly.",
         status: "Not tested",
       },
     },
@@ -2254,7 +2226,7 @@ export const gradeReasons: Partial<
     Typora: {
       Performance: {
         sentence:
-          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
+          "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
         status: "Not tested",
       },
       Development: {
@@ -2361,19 +2333,19 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven’t timed this, because we don’t have the same notebook set up in each app.",
-        status: "Can't test yet",
+          "We didn’t sign in to OneNote, so we had no notebook there to time.",
+        status: "Not tested",
       },
     },
     NoteCraft: {
       Performance: {
         sentence:
           "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
-        status: "Can't test yet",
+        status: "Not graded",
       },
       "User feedback": {
         sentence:
-          "We haven’t verified the 10 firsthand opinions needed to grade user feedback for NoteCraft.",
+          "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2494,13 +2466,6 @@ export const gradeReasons: Partial<
         status: "Not tested",
       },
     },
-    OpenPencil: {
-      "User feedback": {
-        sentence:
-          "We verified fewer than 10 firsthand opinions about the OpenPencil design editor, so we haven’t graded user feedback.",
-        status: "Too few reports",
-      },
-    },
     "Agent-Native Design": {
       Performance: {
         sentence:
@@ -2606,8 +2571,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We timed only two small steps in Premiere Pro, and a grade needs three shared jobs.",
-        status: "Not tested",
+          "Premiere Pro 27.0.1 wouldn’t start after we refused it access to the Documents, Desktop and Downloads folders. In an earlier test we timed only two small steps, and a grade needs three shared jobs.",
+        status: "Not graded",
       },
     },
     Shotcut: {
@@ -2678,7 +2643,7 @@ export const gradeReasons: Partial<
     StackEdit: {
       Performance: {
         sentence:
-          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
+          "We haven’t graded StackEdit for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
         status: "Not graded",
       },
     },
@@ -2687,11 +2652,6 @@ export const gradeReasons: Partial<
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "We haven’t graded these apps for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
-        status: "Not graded",
       },
     },
   },
@@ -2893,11 +2853,6 @@ export const gradeReasons: Partial<
   },
   "reviews/zettlr": {
     Typora: {
-      Performance: {
-        sentence:
-          "We haven’t timed Typora for a grade. In a one-off check with a 1.8 MB book, we looked about 1.25 seconds after each command. Both editors had inserted the text and replaced a word throughout the book by then. Zettlr had also cut the whole text. Typora was still working on that step. Typora didn’t open our 3.7 MB file.",
-        status: "Not tested",
-      },
       Development: {
         sentence:
           "Typora published version 1.13 in April 2026 and 1.14 in July, but its list leaves some updates undated.",

@@ -13,7 +13,7 @@ export const notecraft: AppGuide = {
     "NoteCraft lets you arrange text, pictures and sketches anywhere on a notebook page. Can you **keep a copy you can read outside the app**?",
   edition:
     "Reviewed December 2026 · Mac (also available on Windows and Linux, with an Android test version)",
-  choice: "A free, open-source notebook much like OneNote",
+  choice: "A free, open-source Microsoft OneNote alternative",
   reason:
     "**NoteCraft’s own desktop app turns OneNote notebooks into ordinary files.** Keep the originals, especially if you write by hand.",
   window: {
@@ -23,6 +23,10 @@ export const notecraft: AppGuide = {
     alt: "NoteCraft with two Hokusai prints, typed notes and “hang higher” written in red pen on one page",
   },
   slides: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp",
+      alt: "A handwritten arrow and note beside a Hokusai print in NoteCraft.",
+    },
     clipSlide(notecraftChecklist),
     {
       src: "/store-preview/guides/onenote/checklist-notecraft.webp",
@@ -59,14 +63,14 @@ export const notecraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Check pictures and handwriting** on the pages you rely on before you put the originals away.",
+        "**The A covers imported text.** All ten files passed that check on Linux. Check pictures and handwriting separately before you put the originals away.",
       columns: ["Result", "What to expect"],
       rows: [
         {
-          app: "OneNote notebooks",
+          app: "OneNote notebooks on Mac",
           cells: [
             { status: "partial", text: "5 of 5 converted" },
-            "Check pictures and pen marks after importing. The Mac tool flagged **missing pictures or files** in two of five notebooks. Two notebooks had over 1,000 pictures each. We opened one notebook in the Mac app. On both pages we checked, pen marks sat about two lines too high.",
+            "In a separate check, the Mac importer flagged **missing pictures or files** in two of five notebooks. On both pages we inspected in one notebook, pen marks sat about two lines too high.",
           ],
         },
         {
@@ -101,11 +105,11 @@ export const notecraft: AppGuide = {
     {
       kind: "images",
       id: "typing-anywhere-in-notecraft",
-      heading: "Can I sketch and label a plan?",
-      body: "**You can move a label without moving the picture underneath.** In Agent-Native, our typed notes stayed where we put them even after a restart.",
+      heading: "Can I put notes beside pictures?",
+      body: "**You can move a label without moving the picture.** That leaves room for a caption under one print and a comment beside another.\n\nIn Agent-Native, our typed notes stayed where we put them even after a restart.",
       images: [
         {
-          label: "NoteCraft, a new note in an empty spot",
+          label: "NoteCraft, adding a caption below a print",
           src: "/store-preview/guides/onenote/anywhere-notecraft.webp",
           alt: "NoteCraft with a new text box in an empty part of a page of prints",
         },
@@ -139,10 +143,10 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can NoteCraft find my notes again?",
-      body: "**Search keeps your matches beside the open page.** You can check several pages without starting over. Every page with our search word appeared in the results.\n\nAfter setup, NoteCraft also offers search for printed words in Latin letters inside pictures. We haven’t tried that.",
+      body: "**Search keeps your matches beside the open page.** You can move between results without starting over. Every page with our search word appeared in the list.\n\nWith extra setup, NoteCraft’s makers say you can also find printed words in Latin letters inside pictures. We haven’t tried that.",
       images: [
         {
-          label: "NoteCraft search",
+          label: "NoteCraft, five matches for “mountain”",
           src: "/store-preview/guides/onenote/search-notecraft.webp",
           alt: "NoteCraft with five search results for “mountain” beside a page",
         },
@@ -200,6 +204,12 @@ export const notecraft: AppGuide = {
     history: "",
   },
   method: [
+    [
+      "For the file grade, we checked the text that NoteCraft 0.0.44’s command-line importer extracted on Linux from nine .one sections and one .onepkg notebook package in published test collections. All ten passed. We didn’t send copies back to OneNote.",
+    ],
+    [
+      "In a separate Mac check, two of the five course notebooks contained more than 1,000 pictures each. We checked pen placement on two pages in one notebook.",
+    ],
     [
       "The File menu worked in web version 0.0.42. In Agent-Native Desktop 0.2.2099, NoteCraft 0.0.34 froze when we opened File and Send Page gave an export error.",
     ],

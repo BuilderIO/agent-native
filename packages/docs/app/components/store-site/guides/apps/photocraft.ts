@@ -349,7 +349,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      credit: [...creditParts([works.omegaNebula])],
+      credit: [...creditParts([works.desertBus, works.omegaNebula])],
     },
   ],
   studies: {

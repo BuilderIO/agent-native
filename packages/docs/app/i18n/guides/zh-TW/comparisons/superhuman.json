@@ -9,12 +9,12 @@
       "t": "Thunderbird 是免費的桌面收件匣，Gmail 和 Microsoft 365 都能用。Agent-Native Mail 則是較輕量的網頁版 Gmail 選項，目前仍處於 alpha 階段。\n\n如果您仰賴 Superhuman 的讀取回條或鍵盤操作習慣，請先確認這些功能。"
     },
     "alt:superhuman:orig.intro": {
-      "h": "e2fdaecd4ff0",
-      "t": "Superhuman 是專為 Gmail 和 Microsoft 365 打造的進階郵件應用程式，設計上希望你完全用鍵盤操作。"
+      "h": "189006bc313d",
+      "t": "Superhuman 是適用於 Gmail 和 Microsoft 365 的付費郵件應用程式，**讓您用鍵盤快速清空收件匣**。"
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman 是為想從鍵盤清空郵件的人打造的，而它的價格正是讓一些使用者卻步的原因。**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman 專為想用鍵盤清空信箱的人打造**，價格則讓部分使用者卻步。"
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -81,8 +81,8 @@
       "t": "Superhuman 的網站"
     },
     "alt:superhuman:app:thunderbird.intro": {
-      "h": "821ad22265c9",
-      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，支援 Gmail、可設定 Microsoft 365 帳戶，並會把郵件副本留在你的電腦上。"
+      "h": "961811936345",
+      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，**可搭配 Gmail 和 Microsoft 365 使用，也會保留離線副本**。"
     },
     "alt:superhuman:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -93,8 +93,8 @@
       "t": "Thunderbird 的篩選規則視窗，設定為把訂單相關郵件移到資料夾並加上標籤"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird 可以用篩選器和已儲存的搜尋重現 Superhuman 的分流方式，但無法重現以鍵盤為核心的作業流程。**"
+      "h": "9a3223202e86",
+      "t": "**Thunderbird 可以透過篩選器和已儲存的搜尋，重現 Superhuman 的分類檢視**，但無法重現以鍵盤操作為主的使用方式。"
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -145,8 +145,8 @@
       "t": "Thunderbird 的寄送字串"
     },
     "alt:superhuman:app:mail.intro": {
-      "h": "84a84f636df6",
-      "t": "我們製作了 Agent-Native Mail，這是專為 Gmail 打造的免費收件匣。目前仍是 alpha 版。"
+      "h": "217cdd62994e",
+      "t": "我們推出了 Agent-Native Mail，這是一款免費的**鍵盤操作式 Gmail 網頁收件匣**，目前仍處於 alpha 階段。"
     },
     "alt:superhuman:app:mail.slides[0].alt": {
       "h": "daa98b2d53f5",
@@ -165,48 +165,48 @@
       "t": "搭配我們的 Unanswered questions 模組展示。"
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**這裡介紹的是較新的網頁版應用程式，與較舊的開源版本分開。它目前處於早期 alpha 階段，適合拿來和 Superhuman 一起試用，還不能取代它。**"
+      "h": "15a77e4ffec6",
+      "t": "這裡介紹的是較新的網頁應用程式，與較早的開源版本不同：**目前是早期 alpha 版，適合搭配 Superhuman 試用，還不能取代它**。"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
-      "h": "87e25ea5e175",
-      "t": "**你可以把它放在 Superhuman 旁邊一起試。**兩者都支援 Gmail 帳戶，所以第一天不必二選一。"
+      "h": "83b5e77c3bf5",
+      "t": "**您可以搭配 Superhuman 試用。** 兩者都能連結 Gmail，而 Agent-Native Mail 可將多個 Gmail 帳號整合到同一個收件匣，因此您不用一開始就做選擇。"
     },
     "alt:superhuman:app:mail.rev.good[1]": {
-      "h": "db626e75effa",
-      "t": "**你可以用鍵盤作業。**用鍵盤在對話之間移動，一邊回覆一邊看整個討論串。"
+      "h": "7dbd81848516",
+      "t": "**您可以用鍵盤整理郵件。** 其程式碼設定 J 和 K 或方向鍵來瀏覽對話、E 封存，以及 R 回覆。"
     },
     "alt:superhuman:app:mail.rev.bad[0]": {
-      "h": "cdd4ad276545",
-      "t": "**請確認你的工作郵件放在哪裡。**Agent-Native Mail 只連接 Gmail。如果你用的是 Microsoft 365，請保留 Superhuman。"
+      "h": "f678ec09a031",
+      "t": "**先確認您的工作郵件使用哪個服務。** Agent-Native Mail 只連結 Gmail。如果您使用 Microsoft 365，請選 Thunderbird 或繼續使用 Superhuman。"
     },
     "alt:superhuman:app:mail.rev.bad[1]": {
-      "h": "bd494a12f4db",
-      "t": "**中斷連線不會刪除它已儲存的內容。**它的隱私權政策指出，你必須主動聯絡，才能要求移除那些資料。"
+      "h": "d885432ae24e",
+      "t": "**目前還沒有手機應用程式或離線模式。** 它可在瀏覽器或 Agent-Native 桌面應用程式中執行，因此手機上仍請使用 Gmail，並預期需要連線。"
     },
     "alt:superhuman:app:mail.rev.qa[0].q": {
-      "h": "cadf76dfde00",
-      "t": "從 Superhuman 遷移時，哪些東西要重建？"
+      "h": "ad7f635373a6",
+      "t": "哪些 Superhuman 鍵盤快捷鍵可在 Agent-Native Mail 使用？"
     },
     "alt:superhuman:app:mail.rev.qa[0].a": {
-      "h": "a5997610707c",
-      "t": "**可能是你的提醒事項和常用片段。**我們尚未確認這些內容能否轉移。請把最常用的片段存到文件裡，並在取消訂閱前讓提醒事項在 Superhuman 裡處理完畢。"
+      "h": "31593a7d550f",
+      "t": "**程式碼中包含主要的郵件整理快捷鍵。** J 和 K 或方向鍵可在對話間移動，Enter 或 O 可開啟討論串，E 可封存，D 或 # 可移至垃圾桶，R 或 A 可回覆。我們尚未計時或測試完整的收件匣操作流程。"
     },
     "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
-      "h": "a60452741c15",
-      "t": "Superhuman 的網站"
+      "h": "9916d52eebfb",
+      "t": "Agent-Native Mail 收件匣鍵盤快捷鍵"
     },
     "alt:superhuman:app:mail.rev.qa[1].q": {
-      "h": "d569ae34160a",
-      "t": "之後可以切斷它存取你的 Gmail 嗎？"
+      "h": "cadf76dfde00",
+      "t": "從 Superhuman 換用時，您需要重新設定哪些項目？"
     },
     "alt:superhuman:app:mail.rev.qa[1].a": {
-      "h": "6c1883b90430",
-      "t": "**可以，但這樣做本身不會刪除任何內容。** 開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，這樣它就無法讀取您的郵件。已儲存的資料會保留，直到您要求刪除；詳情請參閱隱私權政策。"
+      "h": "a5997610707c",
+      "t": "**可能需要重新設定提醒和範本。** 我們尚未確認這些項目能否轉移。請將最常用的範本存到文件中，並等提醒事項在 Superhuman 中完成後再取消服務。"
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
-      "h": "8eef8af50958",
-      "t": "Google 的說明頁面"
+      "h": "a60452741c15",
+      "t": "Superhuman 網站"
     },
     "alt:superhuman:app:mail.rev.qa[1].sources[1]": {
       "h": "59ff769a3501",
@@ -220,13 +220,33 @@
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 圖片：搭配我們的 Priority Inbox 和 Unanswered questions 模組展示。"
     },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail 沒有免費方案。Starter 每人每月 $30，按年計費則每月 $25。Business 每月 $40，按年計費則每月 $33，並提供自動草稿和詢問信件內容的功能。美國價格，資料查閱於 2026 年 12 月。"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "查看 Superhuman 的免費替代選項"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "前往 Superhuman 網站查看"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "適合以 AI 為核心的收件匣"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "適合在 Mac 上使用的快速 Gmail 應用程式"
+    },
     "cmp:superhuman:takeaway": {
-      "h": "189a023a2816",
-      "t": "**如果您想要免費的桌面收件匣，可以先試試 Thunderbird。** 如果您仰賴 Superhuman 的鍵盤操作習慣或讀取回條，就繼續使用 Superhuman。\n\n**如果您使用 Gmail，想要免費的網頁版收件匣，可以將 Agent-Native Mail 和 Thunderbird 或 Superhuman 一起試用。**"
+      "h": "5a5a0b266405",
+      "t": "**想找免費且可離線使用的桌面應用程式、將多個帳號整合到同一個收件匣，或需要連結 Microsoft 365，請先試試 Thunderbird。**\n\n**如果您使用 Gmail，想在瀏覽器中使用鍵盤整理、分割分頁、稍後提醒和 AI 摘要，且不想支付月費，可以搭配目前使用的應用程式試試 Agent-Native Mail。**\n\n**如果您仰賴 Superhuman 的速度、後續提醒、已讀回條，或想在同一處取得 iPhone 和離線支援，請繼續使用 Superhuman。**"
     },
     "cmp:superhuman:method": {
-      "h": "577fe5f19335",
-      "t": "Superhuman 的資訊來自其方案、說明頁面和社群論壇，我們沒有實際使用過。此頁介紹較新的 Agent-Native Mail 網頁版應用程式。我們參考了它在 Apps & Mods 的上架頁面，也發布了模組圖片。無法確認的資訊都標示為未知。只要仍有未知項目可能影響評分，我們就不會評估應用程式的功能。我們製作了 Agent-Native Mail。Thunderbird 的資訊來自其公開程式碼和發布日期。圖片方面，我們在 Linux 上開啟 Thunderbird 153.9，也就是其長期支援版本，並使用虛構的郵件和行程。我們沒有連結帳戶，也沒有測試它的功能。各應用程式的使用者回饋來源列於其使用者回饋報告中。使用者回饋評分至少需要 10 則報告。此處不適用相容性評分。三款應用程式都能開啟同一個信箱，而且都沒有專屬檔案格式可供其他應用程式開啟。我們沒有把搜尋郵件和附加檔案列入功能表，因為無法在 Superhuman 中檢查這些功能。"
+      "h": "ee8673ca8f82",
+      "t": "關於 Superhuman 的資訊來自其方案說明、說明頁面和社群論壇；我們沒有實際使用過。這個頁面介紹較新的 Agent-Native Mail 網頁應用程式。我們查看了 templates/mail 中的公開程式碼、它在 Apps & Mods 的上架頁面，以及已發布的模組圖片。無法確認的項目會標示為未知。如果未知項目可能影響應用程式評分，我們就不會評分其功能。我們是 Agent-Native Mail 的開發團隊。關於 Thunderbird 的資訊來自其公開程式碼和發布日期。為了查看圖片，我們在 Linux 上開啟了 Thunderbird 153.9 這個長期支援版本，使用虛構的郵件和行程。我們沒有連結帳號，也沒有測試其功能。各應用程式的使用者回饋來源列於其報告中。使用者回饋至少需要 10 則報告才會評分。此處不適用相容性。三款應用程式都能開啟同一個信箱，而且都沒有專屬檔案格式可供其他應用程式開啟。我們沒有把郵件搜尋和附加檔案列入功能表，因為無法在 Superhuman 中確認這些功能。"
     },
     "cmp:superhuman:row:accounts.note": {
       "h": "0e247720e8b3",
@@ -237,8 +257,8 @@
       "t": "Agent-Native Mail 有「新增分頁」按鈕，可建立自訂分頁。Thunderbird 沒有自動群組；它的已儲存搜尋資料夾和標籤可把郵件分成你設定的群組。"
     },
     "cmp:superhuman:row:keyboard.note": {
-      "h": "2b93e84fe90f",
-      "t": "Agent-Native Mail 的清單說明指出，你可以用鍵盤處理收件匣。Thunderbird 有快速鍵，包括篩選列按鈕，但並不是專為單純用鍵盤清空郵件而設計。"
+      "h": "3bb5bf5e9eba",
+      "t": "Agent-Native Mail 的程式碼設定 J 和 K 或方向鍵來瀏覽對話、E 封存、R 回覆，以及 Enter 開啟。Thunderbird 有快捷鍵，包括開啟篩選列的按鈕，但它並非以只用鍵盤清理郵件為主要操作方式。"
     },
     "cmp:superhuman:row:snooze.note": {
       "h": "061e96ec6ff6",
@@ -460,14 +480,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "我們沒有測量 Thunderbird 與 Superhuman 的速度；Superhuman 需要付費方案。"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
-    },
     "gr:alternatives/superhuman:Thunderbird:User feedback.s": {
       "h": "91f8ff25b070",
       "t": "我們尚未確認足以評估 Thunderbird 使用者回饋的 10 則第一手意見。"
@@ -475,6 +487,82 @@
     "gr:alternatives/superhuman:Thunderbird:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告數量太少"
+    },
+    "alt:superhuman:orig.rev.bad[2]": {
+      "h": "74ab3110e383",
+      "t": "**沒有跨帳號的統一收件匣。** Superhuman 可連結多個 Gmail 和 Microsoft 365 帳號，但其社群主管表示，目前沒有合併成單一收件匣的計畫。"
+    },
+    "alt:superhuman:orig.rev.qa[2].q": {
+      "h": "f89b29ea6d0e",
+      "t": "Superhuman 能把所有帳號放進同一個收件匣嗎？"
+    },
+    "alt:superhuman:orig.rev.qa[2].a": {
+      "h": "b5159ceb4327",
+      "t": "**不行。** 您可以連結多個 Gmail 和 Microsoft 365 帳號並在帳號間切換，但 Superhuman 的社群主管在 2025 年 11 月表示，目前沒有推出統一收件匣的計畫。"
+    },
+    "alt:superhuman:orig.rev.qa[2].sources[0]": {
+      "h": "d2c7840ab219",
+      "t": "Superhuman 社群討論串"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].q": {
+      "h": "da82daccc101",
+      "t": "Thunderbird 有手機應用程式和稍後提醒功能嗎？"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].a": {
+      "h": "aff3b3b475b9",
+      "t": "**只有 Android 版，且沒有內建稍後提醒功能。** Thunderbird 有 Android 應用程式，iPhone 應用程式仍在開發中；我們在桌面應用程式中也找不到稍後提醒選項。"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Thunderbird Android 版"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].sources[1]": {
+      "h": "ca4f2e150297",
+      "t": "Thunderbird 桌面版字串"
+    },
+    "alt:superhuman:app:mail.rev.good[2]": {
+      "h": "f3cab14ac746",
+      "t": "**內建自訂分頁、稍後提醒、稍後寄送和範本。** 您也可以用白話規則歸檔郵件，並請代理程式摘要長篇討論串或搜尋多個帳號。"
+    },
+    "alt:superhuman:app:mail.rev.bad[2]": {
+      "h": "bd494a12f4db",
+      "t": "**中斷連結不會刪除它已儲存的資料。** 其隱私權政策指出，您必須聯絡他們才能移除資料。"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[1]": {
+      "h": "86c4f9d77339",
+      "t": "Agent-Native Mail 討論串鍵盤快捷鍵"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].q": {
+      "h": "d569ae34160a",
+      "t": "之後可以撤銷它存取 Gmail 的權限嗎？"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].a": {
+      "h": "6c1883b90430",
+      "t": "**可以，但這樣做本身不會刪除任何資料。** 開啟您的 Google 帳戶，在已連結的應用程式中找到它並移除存取權，即可阻止它讀取郵件；如隱私權政策所述，已儲存的資料會保留，直到您要求刪除。"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 說明頁面"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native 隱私權政策"
+    },
+    "cmp:superhuman:gridIntro": {
+      "h": "b1d2e20a8d78",
+      "t": "在 Gmail、Microsoft 365 和行動裝置上，Superhuman 仍擁有**最快的鍵盤操作流程、後續提醒和內建離線支援**。\n\nAgent-Native Mail 在瀏覽器中為 Gmail 提供鍵盤整理、分割分頁、稍後提醒、稍後寄送和 AI 摘要；Thunderbird 則提供免費的桌面離線郵件功能和 Microsoft 365 設定，無須支付月費。"
+    },
+    "cmp:superhuman:qa[5][0]": {
+      "h": "131b2a04d69b",
+      "t": "哪一款能將多個帳號整合到同一個收件匣？"
+    },
+    "cmp:superhuman:qa[5][1]": {
+      "h": "6a513ce5f443",
+      "t": "**Thunderbird 和 Agent-Native Mail 都可以。** Thunderbird 的 Unified Folders 會將多個帳號整合到同一份清單中，Agent-Native Mail 則會整合多個 Gmail 帳號。Superhuman 可連結多個帳號，但其社群主管表示，目前沒有推出統一收件匣的計畫。"
+    },
+    "cmp:superhuman:qa[5][2]": {
+      "h": "d2c7840ab219",
+      "t": "Superhuman 社群討論串"
     }
   }
 }

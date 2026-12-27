@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "682af37a6eb6",
-      "t": "**무료 버전 TablePlus는 탭을 두 개까지만 열 수 있습니다.** DBeaver Community와 DbGate Community에서는 테이블 두 개와 이 테이블들을 조인하는 쿼리를 함께 열어 둘 수 있습니다."
+      "h": "bd42328a2737",
+      "t": "두 개의 테이블과 이를 조인하는 쿼리까지 탭 세 개를 차지합니다. 화면을 복잡하게 만들지 않으면서 **세 탭을 모두 열어 둘 수 있는 무료 TablePlus 대안이 있을까요?**"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",
       "t": "DBeaver는 PostgreSQL 쿼리 실행 계획을 트리로 보여 주며, DbGate에는 MongoDB와 Redis가 무료로 포함되어 있습니다. TablePlus는 창이 더 깔끔하고 Mac에서 쿼리 결과를 바로 차트로 만들 수 있습니다."
     },
     "alt:tableplus:orig.intro": {
-      "h": "7409e580542d",
-      "t": "TablePlus는 Mac, Windows, Linux용 유료 네이티브 앱으로, iPhone과 iPad 버전, 제한이 있는 무료 에디션을 갖추었습니다."
+      "h": "db122456eaff",
+      "t": "TablePlus는 **Mac에서 빠르게 수정하고 실시간 차트를 볼 때** 잘 맞습니다. 무료 버전에서는 탭 두 개, 창 두 개, 고급 필터 두 개까지만 사용할 수 있습니다."
     },
     "alt:tableplus:orig.slides[0].alt": {
       "h": "947e2e8b8241",
@@ -33,20 +33,20 @@
       "t": "막대가 0에서 시작하지 않습니다."
     },
     "alt:tableplus:orig.rev.intro": {
-      "h": "749c15de2f5d",
-      "t": "**TablePlus는 빠른 편집과 라이브 차트에 가장 깔끔한 선택이지만, 무료 에디션은 탭 둘, 창 둘, 고급 필터 둘에서 멈춥니다.**"
+      "h": "6f535ed2bd32",
+      "t": "**빠른 수정과 실시간 차트에는 TablePlus가 가장 깔끔한 선택입니다.** 다만 무료 버전에서는 탭 두 개, 창 두 개, 고급 필터 두 개까지만 사용할 수 있습니다."
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "06305fb34570",
-      "t": "**작은 수정에 SQL이 필요하지 않습니다.** 테이블에서 셀을 바꾸면 TablePlus는 커밋할 때까지 강조합니다. 가이드에서는 먼저 SQL 확인하는 법도 보여 줍니다."
+      "h": "6b97054346f7",
+      "t": "**간단한 수정에는 SQL이 필요하지 않습니다.** 표에서 셀을 바꾸면 커밋할 때까지 TablePlus가 강조 표시하고, TablePlus에 따르면 SQL을 먼저 확인할 수도 있습니다."
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "e1540e223360",
-      "t": "**결과를 차트로 바꿀 수 있습니다.** Mac에서 TablePlus는 쿼리 결과를 앱 안에서 바로 그래프로 그릴 수 있고, 가이드에서는 차트와 테이블을 라이브 대시보드에 함께 올리는 법도 설명합니다."
+      "h": "a52b3a4f7260",
+      "t": "**결과를 차트로 만들 수 있습니다.** Mac에서는 TablePlus가 쿼리 결과를 앱에서 바로 그래프로 보여 주며, TablePlus에 따르면 실시간 대시보드에서 차트와 표를 함께 사용할 수 있습니다."
     },
     "alt:tableplus:orig.rev.good[2]": {
-      "h": "7cfeff0d3e05",
-      "t": "**휴대폰에서 테이블을 확인할 수 있습니다.** TablePlus는 데스크톱 앱 옆에 iPhone과 iPad 앱을 제공합니다."
+      "h": "57bf3b329b58",
+      "t": "**휴대폰으로도 테이블을 확인할 수 있습니다.** TablePlus는 Mac, Windows, Linux용 데스크톱 앱과 함께 iPhone 및 iPad 앱을 제공합니다."
     },
     "alt:tableplus:orig.rev.bad[0]": {
       "h": "1aa8f362fe17",
@@ -149,48 +149,48 @@
       "t": "데이터베이스 사용자에 대한 TablePlus 안내"
     },
     "alt:tableplus:app:dbeaver.intro": {
-      "h": "f5407c719d53",
-      "t": "DBeaver Community는 관련 쿼리와 테이블을 함께 열어 두기에 좋은 무료 오픈 소스 앱입니다. 테이블 목록이 복잡해 보인다면 DBeaver에서 Simple view를 권장합니다."
+      "h": "7b7ab051993f",
+      "t": "DBeaver Community는 **관련 쿼리와 테이블을 함께 열어 두기**에 좋은 무료 오픈 소스 앱입니다. 테이블 목록이 복잡해 보이면 DBeaver에서 Simple view를 권장합니다."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
-      "h": "2f3552a6d774",
-      "t": "같은 항공사 수익 쿼리와 DBeaver에서의 결과입니다."
+      "h": "303db7330aa7",
+      "t": "DBeaver에서 만든 가상의 페리 표입니다. 쿼리는 bikes_left 열의 값이 3 이상인 행만 남깁니다. 두 번째 쿼리는 모든 페리를 다시 표시합니다."
     },
     "alt:tableplus:app:dbeaver.slides[1].alt": {
-      "h": "9fcdf009850a",
-      "t": "DBeaver에서 도표로 그린 항공사 데이터베이스입니다."
+      "h": "2f3552a6d774",
+      "t": "DBeaver에 표시된 동일한 항공사 매출 쿼리와 결과입니다."
     },
     "alt:tableplus:app:dbeaver.slides[2].alt": {
-      "h": "7fef52dee7ce",
-      "t": "DBeaver 테이블 편집기에서 강조한 바뀐 항공편 상태입니다."
+      "h": "9fcdf009850a",
+      "t": "DBeaver에서 다이어그램으로 나타낸 항공사 데이터베이스입니다."
     },
     "alt:tableplus:app:dbeaver.slides[3].alt": {
-      "h": "b2f6be2e463d",
-      "t": "보류 중인 변경의 SQL을 보여 주는 DBeaver 창입니다."
+      "h": "7fef52dee7ce",
+      "t": "DBeaver의 표 편집기에서 변경한 항공편 상태가 강조 표시되어 있습니다."
     },
     "alt:tableplus:app:dbeaver.slides[4].alt": {
-      "h": "92b9c0aebd29",
-      "t": "비용이 있는 트리로 표시한 DBeaver의 쿼리 계획입니다."
+      "h": "b2f6be2e463d",
+      "t": "저장 대기 중인 변경 사항의 SQL을 보여 주는 DBeaver 창입니다."
     },
     "alt:tableplus:app:dbeaver.rev.intro": {
-      "h": "9e7cff7f9822",
-      "t": "**DBeaver Community는 TablePlus 탭 둘 제한을 없애고 업무에 무료로 시각 PostgreSQL 쿼리 계획을 더하지만, 그 대가로 더 어수선한 창과 휴대폰 앱 없음이 있습니다.**"
+      "h": "efed7f401978",
+      "t": "**DBeaver Community는 TablePlus의 탭 두 개 제한을 없애고**, PostgreSQL 쿼리 계획을 시각적으로 무료로 보여 줍니다. 업무용으로 쓸 수 있지만 창이 더 복잡하고 휴대폰 앱은 없습니다."
     },
     "alt:tableplus:app:dbeaver.rev.good[0]": {
       "h": "94658ef09e42",
       "t": "**관련 작업을 열어 둘 수 있습니다.** 조인 양쪽 테이블을 자체 탭에 남겨 두고 셋째 탭에서 결과를 확인하세요."
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "2d786002a3f5",
-      "t": "**PostgreSQL 쿼리를 단계별로 추적할 수 있습니다.** DBeaver는 계획을 트리로 보여 주고 각 단계 옆에 추정 비용을 표시합니다. 가이드는 SQL Server 계획을 유료 기능으로 나열합니다."
+      "h": "ef851d607954",
+      "t": "**PostgreSQL 쿼리를 단계별로 살펴볼 수 있습니다.** DBeaver는 각 단계 옆에 예상 비용을 표시해 계획을 트리로 보여 줍니다. SQL Server 계획을 보려면 유료 버전이 필요합니다."
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "2860d69acf15",
-      "t": "**편집 검토는 여전히 할 수 있습니다.** TablePlus처럼 바뀐 셀은 강조되어 남습니다. DBeaver는 저장 전에 SQL을 읽게 합니다."
+      "h": "a37dce83d11d",
+      "t": "**수정 사항을 계속 검토할 수 있습니다.** TablePlus와 마찬가지로 변경된 셀은 강조 표시된 상태로 남고, DBeaver에서는 저장 전에 SQL을 확인할 수 있습니다."
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "04be33289753",
-      "t": "**탐색할 것이 더 많습니다.** 테이블에 닿으려면 트리 가지 여럿을 열어야 할 수 있습니다. DBeaver 가이드는 짧은 목록을 위해 Simple 보기를 권합니다."
+      "h": "bc4817c7ba7b",
+      "t": "**이동할 곳이 더 많습니다.** 표에 도달하려면 트리의 여러 갈래를 열어야 할 수 있지만, DBeaver는 목록을 짧게 보려면 Simple view를 권장합니다."
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -253,8 +253,8 @@
       "t": "DBeaver를 덜 어수선하게 만들 수 있나요?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "2e7fc03b82f9",
-      "t": "**네, 다만 TablePlus만큼 간결하지는 않습니다.** DBeaver 가이드에서는 각 연결의 데이터베이스 트리를 짧게 표시하도록 Simple view를 권장합니다. 도구 모음 버튼도 각각 숨길 수 있습니다."
+      "h": "86cf8bb35d2d",
+      "t": "**네, 다만 TablePlus만큼 간결하지는 않습니다.** DBeaver는 데이터베이스 트리를 짧게 보려면 Simple view를 권장하며, 도구 모음 버튼도 개별적으로 숨길 수 있습니다."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -281,8 +281,8 @@
       "t": "iPhone과 iPad용 TablePlus"
     },
     "alt:tableplus:app:dbgate.intro": {
-      "h": "07cbf14ea7a1",
-      "t": "DbGate Community는 SQL과 MongoDB를 함께 사용한다면 좋은 무료 오픈 소스 앱입니다. 저장하기 전에 수정 사항에 해당하는 SQL을 확인할 수 있습니다."
+      "h": "351942dc34d5",
+      "t": "DbGate Community는 **SQL과 MongoDB를 함께 사용한다면** 좋은 무료 오픈 소스 앱입니다. 저장하기 전에 수정 내용에 해당하는 SQL을 확인할 수 있습니다."
     },
     "alt:tableplus:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -293,12 +293,12 @@
       "t": "DbGate에서 도표로 본 항공사 데이터베이스입니다."
     },
     "alt:tableplus:app:dbgate.rev.intro": {
-      "h": "d804af4c9387",
-      "t": "**업무에 MongoDB나 Redis를 무료로 써야 한다면 DbGate Community가 선택이지만, 결과 차트와 데이터베이스 비교에는 추가 요금이 들고 라이브 대시보드가 없습니다.**"
+      "h": "9d0151dd04a2",
+      "t": "**업무에서 MongoDB나 Redis를 무료로 사용해야 한다면 DbGate Community를 선택하세요.** 다만 결과 차트와 데이터베이스 비교는 추가 비용이 들고 실시간 대시보드는 없습니다."
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "4533683e4d91",
-      "t": "**MongoDB와 Redis는 무료입니다.** DbGate는 MongoDB, Redis, Firebird, DuckDB를 Premium 표시 없이 지원하는 데이터베이스에 나열하니, DBeaver가 유료 에디션에 묶어 두는 MongoDB와 Redis가 여기서 무료입니다."
+      "h": "637bbfcb9987",
+      "t": "**MongoDB와 Redis를 무료로 사용할 수 있습니다.** DbGate는 무료 버전에 MongoDB, Redis, Firebird, DuckDB를 포함하지만, DBeaver에서는 MongoDB와 Redis를 유료 요금제에서만 사용할 수 있습니다."
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -325,8 +325,8 @@
       "t": "무료 DbGate는 무엇을 빼놓나요?"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "a9a31c626367",
-      "t": "**차트, 라이브 대시보드, 데이터베이스 비교입니다.** 만든 쪽에 따르면 DbGate Community는 GPL-3.0이며 어떤 목적으로든 무료지만, 결과 차트, 데이터베이스 비교, AI 어시스턴트에는 Premium이 필요하고 DbGate에는 라이브 대시보드가 없습니다. 차트에서는 TablePlus가 앞섭니다."
+      "h": "fe1ef235f9c4",
+      "t": "**차트, 실시간 대시보드, 데이터베이스 비교 기능이 있습니다.** DbGate Community는 GPL-3.0 라이선스로 어떤 용도로든 무료로 사용할 수 있습니다. 결과 차트, 데이터베이스 비교, AI 어시스턴트는 Premium에서만 제공되며 실시간 대시보드는 없습니다."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -385,8 +385,8 @@
       "t": "연결 가져오기에 대한 DBeaver 안내"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "ccbe76fe5840",
-      "t": "연결을 다시 설정할 계획으로 잡으세요. 데이터는 데이터베이스에 남습니다."
+      "h": "262579d43320",
+      "t": "**연결을 다시 설정해야 합니다.** 데이터는 데이터베이스에 그대로 남습니다."
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -425,24 +425,248 @@
       "t": "여기서는 확인하지 않음"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "6273ff1091a2",
-      "t": "DbGate가 어느 쪽을 가져올 수 있는지는 확인하지 않았으니 다시 설정할 시간을 두세요."
+      "h": "19baeeb0e36e",
+      "t": "DbGate에서 둘 중 어느 쪽이든 가져올 수 있는지 확인하지 않았으므로 **다시 설정할 시간을 확보하세요.**"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
       "t": "TablePlus 이미지: 막대가 0에서 시작하지 않습니다."
+    },
+    "orig:tableplus:plans": {
+      "h": "b47184998a2d",
+      "t": "TablePlus 영구 라이선스는 **컴퓨터 한 대당 $99**이며 1년간 업데이트가 포함됩니다. 라이선스에 포함된 마지막 버전은 계속 사용할 수 있습니다. 무료 버전에서는 한 번에 탭 두 개, 창 두 개, 고급 필터 두 개까지 사용할 수 있습니다. 가격은 2026년 12월에 확인했습니다."
+    },
+    "orig:tableplus:guideLink": {
+      "h": "32212366b300",
+      "t": "TablePlus 대안 비교"
+    },
+    "orig:tableplus:win.alt": {
+      "h": "c492844e3317",
+      "t": "TablePlus에서 수익을 기준으로 항공 노선을 순위 매기는 쿼리와 아래에 표시된 결과"
+    },
+    "orig:tableplus:slides[0].alt": {
+      "h": "46762edb4dda",
+      "t": "TablePlus에서 항공편 상태를 Delayed로 변경하고 강조 표시한 모습."
+    },
+    "orig:tableplus:slides[1].alt": {
+      "h": "70d135a62082",
+      "t": "항공사 테이블을 선으로 연결한 TablePlus 다이어그램."
+    },
+    "orig:tableplus:slides[2].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "TablePlus에서 항공 노선별 수익을 보여 주는 막대 차트."
+    },
+    "orig:tableplus:slides[2].caption": {
+      "h": "254f577c3fb6",
+      "t": "막대가 0에서 시작하지 않습니다."
+    },
+    "orig:tableplus:ch[0].fit": {
+      "h": "202a423e173a",
+      "t": "여백이 넉넉한 레이아웃과 테이블 다이어그램을 갖춘 Mac 앱을 찾는 경우"
+    },
+    "orig:tableplus:ch[1].fit": {
+      "h": "594a4d155289",
+      "t": "Mac에서 MySQL을 사용하며 다음 행으로 이동할 때 수정 내용을 저장해도 괜찮은 경우"
+    },
+    "orig:tableplus:ch[2].fit": {
+      "h": "ccb0de48650e",
+      "t": "쿼리와 쿼리가 반환하는 행을 간단히 확인하고 싶은 경우"
+    },
+    "orig:tableplus:ch[3].fit": {
+      "h": "b115a23a20fd",
+      "t": "Windows에서 MySQL 테이블을 수정하며 다음 행으로 이동할 때 변경 사항을 저장하고 싶은 경우"
+    },
+    "orig:tableplus:perf.summary": {
+      "h": "5cda56d6802d",
+      "t": "**TablePlus에서는 대용량 MySQL 결과를 훨씬 빠르게 살펴볼 수 있었습니다.** DBeaver에서는 약 21초가 걸렸지만 행이 1초도 안 되어 표시됐습니다.\n\n대용량 CSV 내보내기에서는 DBeaver가 약 22초 더 빨라 우세했습니다."
+    },
+    "orig:tableplus:perf.scope": {
+      "h": "088c1656440c",
+      "t": "Mac 한 대에서 작업 네 가지를 세 차례씩 진행했습니다."
+    },
+    "orig:tableplus:perf.method": {
+      "h": "ade66f4f9cf9",
+      "t": "2026년 12월 24일 · 같은 MySQL 8.4.9 데이터베이스에서 조인 실행, 행 50,000개 불러오기, 행 2,000,000개를 CSV로 내보내기, 테이블 5,000개 목록 표시 등 네 가지 작업을 측정했습니다. 앱 실행, 쿼리 입력, 데이터 수정, 다른 데이터베이스 사용 시간은 측정하지 않았습니다. 무료 버전 TablePlus 27.6.0과 DBeaver 26.3.1을 M2 Pro, 16 GB, macOS 26.5.2가 설치된 MacBook Pro에서 실행했습니다. 세 차례 측정했고, 먼저 실행하는 앱은 번갈아 바꿨습니다. 각 측정은 클릭하거나 키를 누른 순간부터 결과가 화면에 표시될 때까지, 내보내기의 경우 파일이 완성될 때까지의 시간입니다."
+    },
+    "orig:tableplus:perf.limits": {
+      "h": "e0590d20eb36",
+      "t": "TablePlus는 탭 두 개를 사용할 수 있는 무료 버전으로 실행했습니다. 테스트 전에 자동 업데이트를 껐습니다. TablePlus에는 행 제한이 없었고 DBeaver는 최대 50,000개 행을 불러오도록 설정했습니다. 테이블 5,000개 목록을 표시하는 작업 전에 두 앱 모두 데이터베이스에 연결해 두었습니다. 내보내기 옵션 선택과 파일 이름 입력은 측정 시간에 포함하지 않았습니다. 자체 확인 시간까지 포함해 내보내기마다 TablePlus에서는 약 9초, DBeaver에서는 약 14초가 제외됐습니다. 내보내기는 앱에 완료 메시지가 표시될 때가 아니라 파일이 완성될 때 끝난 것으로 봤습니다. DBeaver는 날짜와 열 이름에 따옴표를 붙이므로 두 파일의 크기는 약 2% 차이가 납니다. 두 파일 모두 행 2,000,000개가 정확히 들어 있었습니다. 2차와 3차 측정에서는 확인 이미지에 씌운 덮개가 DBeaver 결과 일부를 가렸고, 첫 번째 이미지 판독기는 이미지 두 장을 판단하지 못했습니다. 두 번째 판독기는 규칙에 따라 해당 이미지를 인정했습니다. 실제로 TablePlus 작업 한 건의 마지막 구간에서는 이미지 간격이 너무 벌어졌습니다. 측정에 포함한 회차가 아니라 해당 작업의 연습만 다시 진행했습니다. 단계마다 한 번만 확인했습니다."
+    },
+    "orig:tableplus:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "전체 측정 시간 보기"
+    },
+    "orig:tableplus:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "조인 실행"
+    },
+    "orig:tableplus:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "행 50,000개 불러오기"
+    },
+    "orig:tableplus:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "CSV로 내보내기"
+    },
+    "orig:tableplus:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "테이블 5,000개 목록 표시"
+    },
+    "orig:tableplus:st:everyday-query.heading": {
+      "h": "a84b3c9f2dc4",
+      "t": "무료 앱은 TablePlus와 얼마나 비슷하게 느껴질까요?"
+    },
+    "orig:tableplus:st:everyday-query.body": {
+      "h": "8b0188ffe80d",
+      "t": "**TablePro가 TablePlus와 가장 비슷해 보입니다.** Mac에서는 두 앱 모두 SQL 주변 공간이 거의 비어 있습니다. DBeaver Community는 같은 쿼리 주변에 더 많은 컨트롤을 배치합니다. Sequel Ace와 HeidiSQL은 항공사 데이터베이스의 더 작은 MySQL 복사본을 사용하며 수익 대신 항공편 수로 노선을 순위 매깁니다."
+    },
+    "orig:tableplus:st:everyday-query.img[0].alt": {
+      "h": "29732cc5b93a",
+      "t": "TablePlus에서 수익 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "DBeaver에서 수익 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.img[2].alt": {
+      "h": "7c62db7b4add",
+      "t": "TablePro에서 수익 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.img[3].alt": {
+      "h": "2960716314df",
+      "t": "Sequel Ace에서 항공편 수 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.img[4].alt": {
+      "h": "6d293cbc06de",
+      "t": "Beekeeper Studio에서 수익 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.img[5].alt": {
+      "h": "aba7bc54dea5",
+      "t": "DbGate에서 수익 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.img[6].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "HeidiSQL에서 항공편 수 기준으로 순위를 매긴 항공 노선"
+    },
+    "orig:tableplus:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:tableplus:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:tableplus:st:fixing-data.heading": {
+      "h": "aafdb4b46a52",
+      "t": "TablePlus처럼 안전하게 데이터를 수정할 수 있나요?"
+    },
+    "orig:tableplus:st:fixing-data.body": {
+      "h": "4f8ffeb3798c",
+      "t": "**TablePlus와 DBeaver Community에서는 변경 사항이 데이터베이스에 반영되기 전에 검토할 수 있습니다.** TablePro, Beekeeper Studio, DbGate에서도 수정 내용이 대기 상태로 유지됩니다. Sequel Ace와 HeidiSQL에서는 다음 행으로 이동하면 변경 사항이 저장됩니다."
+    },
+    "orig:tableplus:st:fixing-data.img[0].alt": {
+      "h": "8f28f32c6b58",
+      "t": "TablePlus에서 커밋 대기 중인 항공편 수정 내용"
+    },
+    "orig:tableplus:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "DBeaver에서 저장 대기 중인 항공편 수정 내용"
+    },
+    "orig:tableplus:st:fixing-data.img[2].alt": {
+      "h": "8105af10c12c",
+      "t": "TablePro에서 저장 대기 중인 항공편 수정 내용"
+    },
+    "orig:tableplus:st:fixing-data.img[3].alt": {
+      "h": "d5959b35e7aa",
+      "t": "Beekeeper Studio에서 Apply 대기 중인 항공편 수정 내용"
+    },
+    "orig:tableplus:st:fixing-data.img[4].alt": {
+      "h": "266fa515699f",
+      "t": "DbGate에서 저장 대기 중인 항공편 수정 내용"
+    },
+    "orig:tableplus:st:fixing-data.img[5].alt": {
+      "h": "c1970d8e4150",
+      "t": "다른 행으로 이동한 뒤의 Sequel Ace 화면. 변경된 항공편은 이미 저장됐습니다."
+    },
+    "orig:tableplus:st:fixing-data.img[6].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "다음 행으로 이동하면 저장되는 항공편 수정 내용. HeidiSQL 화면."
+    },
+    "orig:tableplus:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:tableplus:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:tableplus:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "데이터베이스 구성을 한눈에 볼 수 있나요?"
+    },
+    "orig:tableplus:st:database-diagram.body": {
+      "h": "46f95dc586b1",
+      "t": "**DBeaver Community, TablePro, DbGate에서는 테이블 간 관계를 무료로 그려 줍니다.** 가이드에 따르면 TablePlus에서는 다이어그램도 수정할 수 있습니다. 아래 Sequel Ace, Beekeeper Studio, HeidiSQL 화면에는 한 번에 테이블 하나씩 표시됩니다."
+    },
+    "orig:tableplus:st:database-diagram.img[0].alt": {
+      "h": "0d6c701c7ee4",
+      "t": "TablePlus에서 다이어그램으로 표시한 항공사 데이터베이스"
+    },
+    "orig:tableplus:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "DBeaver에서 다이어그램으로 표시한 항공사 데이터베이스"
+    },
+    "orig:tableplus:st:database-diagram.img[2].alt": {
+      "h": "e9d9d311ae02",
+      "t": "TablePro에서 다이어그램으로 표시한 항공사 데이터베이스"
+    },
+    "orig:tableplus:st:database-diagram.img[3].alt": {
+      "h": "f66a8d998288",
+      "t": "DbGate에서 다이어그램으로 표시한 항공사 데이터베이스"
+    },
+    "orig:tableplus:st:database-diagram.img[4].alt": {
+      "h": "3b021ac75928",
+      "t": "Sequel Ace에 표시된 flights 테이블의 관계 목록"
+    },
+    "orig:tableplus:st:database-diagram.img[5].alt": {
+      "h": "1a067fd3ee95",
+      "t": "Beekeeper Studio에 표시된 테이블의 열"
+    },
+    "orig:tableplus:st:database-diagram.img[6].alt": {
+      "h": "6e8e27889c43",
+      "t": "HeidiSQL의 테이블 편집기에서 열린 flights 테이블"
+    },
+    "orig:tableplus:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:tableplus:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "cmp:tableplus:gridIntro": {
       "h": "cacfb875125b",
       "t": "**실시간 대시보드가 필요하다면 TablePlus를 계속 사용하세요.** 두 무료 대안 모두 수정 내용을 미리 볼 수 있지만, 차트는 유료 기능입니다."
     },
     "cmp:tableplus:takeaway": {
-      "h": "3b6d173f958e",
-      "t": "TablePlus의 기능이 부족하게 느껴지고 더 깊이 있는 도구가 필요하다면 DBeaver로 전환하세요.\n\n**MongoDB와 Redis를 사용하고 무료 다이어그램까지 한 앱에서 원한다면 DbGate로 전환하세요.** iPhone 앱이나 실시간 대시보드는 필요하지 않은 경우에 적합합니다.\n\n이미 결제했고 만족스럽게 사용 중이거나, iPhone 앱을 사용하거나 대시보드에 의존하고 있다면 TablePlus를 계속 사용하세요."
+      "h": "bfae99b378ea",
+      "t": "**무료 TablePlus의 탭 두 개로 부족해졌고** 더 깊이 있는 기능, 특히 시각적인 PostgreSQL 쿼리 계획이 필요하다면 DBeaver로 전환하세요.\n\n**MongoDB, Redis, 무료 다이어그램을 한 앱에서 사용하고 싶고** iPhone 앱이나 실시간 대시보드가 필요하지 않다면 DbGate로 전환하세요.\n\n**이미 결제했고 만족스럽게 사용 중이거나** iPhone 앱을 쓰거나 실시간 대시보드에 의존한다면 TablePlus를 계속 사용하세요."
     },
     "cmp:tableplus:method": {
-      "h": "4a2958369d36",
-      "t": "DBeaver 유료 에디션에만 있는 각 기능은 DBeaver Community에 0.5점을 얻습니다."
+      "h": "89f6bc1702d4",
+      "t": "DBeaver 유료 버전에서만 제공되는 각 기능은 DBeaver Community에 0.5점을 줍니다. 테스트하지 않은 기능, 가격, 라이선스, 지원 데이터베이스 정보는 각 앱의 문서와 가격 페이지, 공개 소스 코드(DbGate 7.4.0 포함)를 참고했습니다."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -697,8 +921,8 @@
       "t": "누가 TablePlus를 계속 사용하면 좋을까요?"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "d3bd15e67032",
-      "t": "**이미 결제했고 만족스럽게 사용 중이라면 계속 사용하세요.** 데스크톱 영구 라이선스는 만료되지 않습니다. 실시간 보드에 의존하고 있다면 계속 사용하세요. iPhone 앱이 아쉽다면 TablePro에서 무료로 사용할 수 있습니다. 탭 두 개로 충분하다면 필요한 만큼 무료 버전을 사용하면 됩니다."
+      "h": "e089f085acef",
+      "t": "**이미 결제했고 만족스럽게 사용 중이거나** 실시간 대시보드에 의존한다면 계속 사용하세요. 데스크톱 일회성 라이선스는 만료되지 않으며 탭 두 개는 계속 무료입니다.\n\niPhone 앱이 아쉽다면 TablePro에도 무료 앱이 있습니다."
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",
@@ -719,6 +943,14 @@
     "gr:alternatives/tableplus:DbGate:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서가 너무 적음"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver에서 만든 가상의 페리 표입니다. 쿼리는 bikes_left 열의 값이 3 이상인 행만 남깁니다. 두 번째 쿼리는 모든 페리를 다시 표시합니다."
+    },
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
+      "h": "92b9c0aebd29",
+      "t": "DBeaver에서 비용과 함께 트리로 표시한 쿼리 계획입니다."
     }
   }
 }

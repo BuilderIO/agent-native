@@ -37,8 +37,8 @@
       "t": "功能：Zed 能取代 VS Code 嗎？"
     },
     "rev:zed:tradeoff": {
-      "h": "7b161fd03700",
-      "t": "**Zed 涵蓋日常編輯、Git 和偵錯，但有些專案需要的進階功能，VS Code 做得更完整。**例如 VS Code 能在容器中開啟專案，而 Zed 的相關支援仍在開發中。Zed 的指南說明如何在你的電腦或連接的電腦上執行 agent。"
+      "h": "d995ec0bef7a",
+      "t": "**Zed 涵蓋日常編輯、Git 和偵錯，但有些專案用 VS Code 能做得更多。** VS Code 可以在容器中開啟專案，Zed 的相關支援仍在開發中。Zed 表示，您可以在自己的電腦或連線到的電腦上執行代理程式。"
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -53,16 +53,16 @@
       "t": "Zed 是免費的開源程式碼編輯器，您可以選擇執行任何 AI 代理程式，也可以完全不使用代理程式。編輯時不需要帳戶。\n\nZed 有自己的擴充功能目錄，轉換前請先確認您依賴的工具是否在其中。"
     },
     "rev:zed:v.intro": {
-      "h": "15b6d36ba714",
-      "t": "**如果您經常一次修正多個檔案，或想自行選擇 AI 代理程式，Zed 值得一試。** 預期需要重新設定 VS Code 或 Cursor 的部分環境。Zed 有自己的擴充功能目錄，轉換前請先確認您依賴的工具是否在其中。\n\nZed 的筆記本和複雜合併衝突處理工具都很基本。"
+      "h": "28fe74dd5d7c",
+      "t": "**Zed 能否取代您雙手早已習慣的 VS Code 或 Cursor 操作環境？**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
       "t": "**不用安裝擴充功能也能開始偵錯。**Zed 列出內建的偵錯工具，支援八種語言，包括 Python 和 TypeScript。"
     },
     "rev:zed:v.good[1]": {
-      "h": "427e4bb0602a",
-      "t": "**AI 由你選，也可以完全不用。**Zed 的指南列出 Claude、Codex、Copilot 和 OpenCode 等外部 agent。只要調整一項設定，就能隱藏 AI 工具。"
+      "h": "f56ba069ec30",
+      "t": "**AI 由您選擇，也可以完全不用。** Zed 列出可連線的外部代理程式，包括 Claude、Codex、Copilot 和 OpenCode。您可以透過一項設定隱藏 AI 工具。"
     },
     "rev:zed:v.good[2]": {
       "h": "01af526deaf7",
@@ -73,8 +73,8 @@
       "t": "**轉用前先確認你需要的擴充功能。**Zed 文件列出的擴充功能選項不包含自訂面板，例如資料庫瀏覽器。"
     },
     "rev:zed:v.bad[1]": {
-      "h": "bfcda215f33c",
-      "t": "**它沒有完整的筆記本編輯器。**Zed 的指南說明如何在一般檔案中執行程式碼儲存格。VS Code 可透過免費擴充功能開啟 Jupyter 筆記本。"
+      "h": "b8be6abd29b5",
+      "t": "**沒有完整的筆記本編輯器。** Zed 表示，您可以在一般檔案中執行程式碼儲存格並查看結果。VS Code 則可透過免費擴充功能開啟 Jupyter 筆記本。"
     },
     "rev:zed:v.bad[2]": {
       "h": "2566590df3db",
@@ -89,8 +89,8 @@
       "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
     },
     "rev:zed:perf": {
-      "h": "18995b96abce",
-      "t": "處理大型檔案時，VS Code 最快完成全部取代。排序超過一百萬行時，Zed 快了幾秒，在同步編輯方面也領先。Agent-Native 中的 VS Code (OSS) 在這三項測試中都花最久時間。"
+      "h": "32cbd392755e",
+      "t": "**處理大型檔案時，VS Code 最先完成「全部取代」。**排序超過一百萬行時，Zed 快了好幾秒，同時編輯多處內容時也領先。Agent-Native 內的 VS Code (OSS) 三項測試都花了最久時間。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -105,8 +105,8 @@
       "t": "你的 VS Code 設定能在 Zed 使用嗎？"
     },
     "rev:zed:compat.body": {
-      "h": "447e90db0f35",
-      "t": "Zed 的預設設定會在儲存時保留剛好一個結尾換行字元，因此檔案最多只會多出一個結尾換行字元。這項檢查不計入評分。\n\n**轉換前，請在 Zed 的目錄搜尋您依賴的擴充功能。** 也請在實際專案中試用您的格式化工具和偵錯工具。"
+      "h": "073aeac9bcbd",
+      "t": "**移轉前，先在 Zed 的目錄中搜尋您會用到的擴充功能。** 也請在實際專案中試用格式化工具和偵錯工具。"
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "可以帶過來的內容"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "e728ae4e67ec",
-      "t": "您的專案檔案在 Zed 中仍可正常使用。在 Zed 所做的編輯幾乎都與原始檔完全相同；其中一個檔案多了一個結尾換行字元。"
+      "h": "2d1f2baff257",
+      "t": "**您的專案檔案在 Zed 中仍可正常使用。** 編輯後的內容幾乎與原始檔案完全一致，只有一個檔案多了結尾換行。"
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "文件說明可匯入"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "5d1d230abd33",
-      "t": "Zed 的指南說明你可以匯入這些設定並使用 VS Code 的標準快捷鍵。Zed 也會讀取儲存在專案中的偵錯設定。"
+      "h": "4f432f970eb6",
+      "t": "**Zed 表示，您可以匯入這些設定並使用 VS Code 的標準快捷鍵。** Zed 也會讀取儲存在專案中的偵錯設定。"
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
@@ -157,20 +157,28 @@
       "t": "Zed 能使用你已付費訂閱的 AI 嗎？"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "d4b590327f8f",
-      "t": "Zed 的指南列出 Claude、Codex、Copilot 和 OpenCode，這些代理程式都能連接使用，Zed 不會另外收取連線費。登入和計費由您的服務商處理。\n\n**請確認您的方案涵蓋您想使用的代理程式。**"
+      "h": "d6c31b22b1e6",
+      "t": "**Zed 表示，您可以連線 Claude、Codex、Copilot 或 OpenCode。** 登入和帳單由服務供應商處理，Zed 不會另外收取連線費用。"
     },
-    "rev:zed:story:agents.b[1].img[0].alt": {
+    "rev:zed:story:agents.b[1].t[0]": {
+      "h": "b953e8721acf",
+      "t": "**請確認你的方案涵蓋想用的代理程式。**"
+    },
+    "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
-      "t": "Zed 顯示依專案分組的 AI 對話清單，其中一個對話正在逐步執行計畫"
+      "t": "Zed 顯示依專案分組的 AI 對話清單，其中一個對話正在整理計畫"
     },
-    "rev:zed:story:agents.b[1].img[1].alt": {
+    "rev:zed:story:agents.b[2].img[1].alt": {
       "h": "3d1278b62e7d",
-      "t": "Cursor 左側顯示 agent 清單，中央顯示已完成工作的摘要，右側顯示已變更的檔案"
+      "t": "Cursor 左側列出代理程式，並顯示已完成工作的摘要，右側則列出已變更的檔案"
     },
-    "rev:zed:story:agents.b[2].t[0]": {
-      "h": "5f6c9bb1982b",
-      "t": "先別取消任何服務。**代理程式在 Zed 中的表現可能和在自己的應用程式裡不同。** 有人曾在 Zed 中使用 Codex，但更喜歡在自己的應用程式中使用 Claude。\n\n我們沒有親自連接這些代理程式，建議您先試做平常的工作。"
+    "rev:zed:story:agents.b[3].t[0]": {
+      "h": "817a2b793105",
+      "t": "先別取消任何服務。**代理程式在 Zed 中的表現，可能和在自己的應用程式中不同。**有位使用者在 Zed 中用 Codex，但比較喜歡在 Claude 自己的應用程式中使用它。"
+    },
+    "rev:zed:story:agents.b[4].t[0]": {
+      "h": "98eac967a745",
+      "t": "我們還沒有親自連線使用這些代理程式，建議你先試試平常會做的工作。"
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -225,8 +233,12 @@
       "t": "VS Code 左側顯示檔案的舊行，右側顯示新行，新增內容以綠色標示"
     },
     "rev:zed:story:changes.b[2].t[0]": {
-      "h": "c0a5c2ba6888",
-      "t": "當代理程式修改許多檔案時，只看這一頁可能會讓人感到吃力。一位開發者覺得這樣很難用，另一位喜歡 Zed 的使用者仍偏好用 VS Code 檢查 AI 編輯內容。\n\n**如果您每天大多時間都在檢查這類變更，轉換前請先在兩款編輯器中試做一項大型變更。**"
+      "h": "7f98924835e5",
+      "t": "代理程式變更很多檔案時，只看那一頁可能會讓人疲累。一位開發者覺得過程不太順手；另一位雖然喜歡 Zed，檢查 AI 編輯內容時還是偏好 VS Code。"
+    },
+    "rev:zed:story:changes.b[3].t[0]": {
+      "h": "55180eaca210",
+      "t": "**如果你大部分時間都在做這類工作，切換前先用兩者試試大型變更。**"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -309,8 +321,12 @@
       "t": "VS Code 在相同衝突中開啟合併編輯器，上方並排顯示傳入版本與目前版本，下方則顯示結果"
     },
     "rev:zed:story:conflicts.b[2].t[0]": {
-      "h": "742b466fabd6",
-      "t": "**如果解決方案需要合併兩個版本的部分內容，VS Code 會更合適。** 它會將兩個版本並排顯示在上方，並在下方呈現合併結果，方便您查看組合內容。在 Zed 中，您必須直接在檔案裡手動編輯合併結果。\n\n如果您的團隊常常修改相同程式碼，這就是繼續安裝 VS Code 的好理由。"
+      "h": "9209e671c2c9",
+      "t": "**需要從不同版本各取一部分時，VS Code 更好用。**它會在獨立的結果區上方顯示兩個版本，讓你看清楚合併的內容。在 Zed 中，你得直接在檔案裡手動編輯合併結果。"
+    },
+    "rev:zed:story:conflicts.b[3].t[0]": {
+      "h": "1e0c5aa0ca20",
+      "t": "如果你的團隊常常修改相同的程式碼，這就是保留 VS Code 安裝的好理由。"
     },
     "rev:zed:story:conflicts.credit[0]": {
       "h": "949b2bad4e06",
@@ -337,16 +353,20 @@
       "t": "Zed 的偵錯工具夠好，能讓您不用 VS Code 嗎？"
     },
     "rev:zed:story:debugging.b[0].t[0]": {
-      "h": "0d6d5d89a5fc",
-      "t": "**對於小型 TypeScript 專案，Zed 已涵蓋基本需求。** 您可以在某一行設下中斷點、逐步執行程式碼、檢查變數並試算運算式。與 VS Code 的主要差異在於介面配置。\n\nZed 將這些內容放在程式碼下方的同一個面板中，VS Code 則把呼叫堆疊和中斷點放在左側。"
+      "h": "a0ccc9c98528",
+      "t": "**對小型 TypeScript 專案來說，Zed 已涵蓋基本需求。**你可以在某一行暫停、逐步執行程式碼、檢查變數，也能試跑運算式。和 VS Code 相比，主要差異在於各項功能的位置。"
     },
-    "rev:zed:story:debugging.b[1].img[0].alt": {
+    "rev:zed:story:debugging.b[1].t[0]": {
+      "h": "97ff97c9128c",
+      "t": "Zed 將這些功能放在程式碼下方的同一個面板中；VS Code 則把呼叫堆疊和中斷點放在左側。"
+    },
+    "rev:zed:story:debugging.b[2].img[0].alt": {
       "h": "7e0db0e1f796",
-      "t": "Zed 在腳本第 16 行暫停，下方一列顯示偵錯工具的堆疊框架、主控台和終端機"
+      "t": "Zed 在指令碼第 16 行暫停，下方依序顯示偵錯工具的堆疊框架、主控台和終端機"
     },
-    "rev:zed:story:debugging.b[2].t[0]": {
+    "rev:zed:story:debugging.b[3].t[0]": {
       "h": "ab366366823a",
-      "t": "您使用的語言比版面配置更重要。先確認 Zed 有支援該語言的偵錯工具，再用自己的專案試試看。"
+      "t": "使用的程式語言比版面配置更重要。請確認 Zed 有支援你所用語言的偵錯工具，再用自己的專案試試。"
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -401,8 +421,8 @@
       "t": "Zed 支援我使用的程式語言嗎？"
     },
     "rev:zed:qa[3][1]": {
-      "h": "e5d71d47881d",
-      "t": "**請查看適用於您專案的語言指南。** Zed 列出的內建支援語言包括 Python、JavaScript、Go、Rust 和 C++。其他語言則需要安裝擴充功能。"
+      "h": "d8a3c9b5f330",
+      "t": "**請先查看 Zed 支援的語言。** Zed 列出 Python、JavaScript、Go、Rust 和 C++ 等內建支援語言。其他語言需要安裝擴充功能。"
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -609,8 +629,8 @@
       "t": "在任一編輯器中，您都可以保留代理程式的一項變更，並捨棄其餘變更。"
     },
     "rev:zed:note:agents": {
-      "h": "9b5be81a6ef1",
-      "t": "Claude Code 和 Codex 都能在兩個編輯器中使用。"
+      "h": "2c843abd4143",
+      "t": "兩款編輯器都列出 Claude Code 和 Codex。"
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",
@@ -677,8 +697,8 @@
       "t": "適用於以相同開放核心打造的桌面應用程式"
     },
     "orig:vs-code:perf.summary": {
-      "h": "18995b96abce",
-      "t": "處理大型檔案時，VS Code 最先完成全部取代。排序超過一百萬行時，Zed 快了幾秒，在同時編輯方面也領先。Agent-Native 中的 VS Code (OSS) 在這三項測試中都花最久。"
+      "h": "32cbd392755e",
+      "t": "**處理大型檔案時，VS Code 最先完成「全部取代」。**排序超過一百萬行時，Zed 快了好幾秒，同時編輯多處內容時也領先。Agent-Native 內的 VS Code (OSS) 三項測試都花了最久時間。"
     },
     "orig:vs-code:perf.scope": {
       "h": "fce4f140907e",
@@ -804,54 +824,6 @@
       "h": "7472926a12a1",
       "t": "Zed 的分割窗格。"
     },
-    "hl:zed[0].text": {
-      "h": "043c1b6fb147",
-      "t": "我大約三個月前改用 Zed，老實說，我很喜歡。它運作順暢、不會卡頓，也不會吃掉我所有的 RAM。"
-    },
-    "hl:zed[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[1].text": {
-      "h": "46fa95d26b3e",
-      "t": "我從 VSCode 換到 Zed，然後超快就按了「disable AI」按鈕。真舒服。"
-    },
-    "hl:zed[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[2].text": {
-      "h": "fb432c0bdf93",
-      "t": "多緩衝區的結果很棒，很適合親自搜尋和取代。"
-    },
-    "hl:zed[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[3].text": {
-      "h": "ff433dfc95d3",
-      "t": "我真的很想用 Zed，他們的技術做法和產品設計看起來都很棒。不過用了幾個月後，我只好停用，因為 TypeScript LSP 慢得讓人受不了。比 VSCode 慢了整整一個數量級，檢查一次變更常常要超過 10 秒。"
-    },
-    "hl:zed[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[4].text": {
-      "h": "e4a2089dd39b",
-      "t": "我很喜歡 Zed，也想用它，但需要專心寫程式、提高效率時，我總是又回去用 VSCode，因為不想一直折騰編輯器。"
-    },
-    "hl:zed[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:zed[5].text": {
-      "h": "72440571602f",
-      "t": "也許我只是還不習慣，但用 Git 整合功能檢視程式碼時，我很難看懂變更脈絡。把所有變更都放在同一個大型編輯器裡，比起逐一顯示每個檔案更難理解。因此檢視 LLM 產生的大量變更時，會讓人很疲累。"
-    },
-    "hl:zed[5].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
     "gr:reviews/zed:Visual Studio Code:Compatibility.s": {
       "h": "aa5e2824ccb1",
       "t": "這些編輯器會直接編輯您的原始碼檔案。我們沒有評分專案和設定的移轉效果。擴充功能支援度列在功能項目下。"
@@ -867,6 +839,10 @@
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "Zed 完全開源。VS Code 的核心是開源的，但從 Microsoft 下載的應用程式還加入了專有部分。"
     }
   }
 }

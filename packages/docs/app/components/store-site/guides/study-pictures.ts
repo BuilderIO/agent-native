@@ -137,16 +137,18 @@ export function reviewPictures(review: AppGuide) {
       review.pairs ? [review.pairs.slides[0]] : review.slides,
       more.get("app")?.filter(({ src }) => src !== under),
     ),
-    original: withStudyPictures(
-      review.pairs
-        ? [review.pairs.slides[1]]
-        : [...original.slides].sort(
-            (a, b) =>
-              Number(b.src === review.originalLead) -
-              Number(a.src === review.originalLead),
-          ),
-      more.get("original"),
-    ),
+    original: review.hideOriginalGallery
+      ? []
+      : withStudyPictures(
+          review.pairs
+            ? [review.pairs.slides[1]]
+            : [...original.slides].sort(
+                (a, b) =>
+                  Number(b.src === review.originalLead) -
+                  Number(a.src === review.originalLead),
+              ),
+          more.get("original"),
+        ),
   };
 }
 
@@ -175,6 +177,8 @@ export function reviewWindows(
       ...review,
       opensWithClip: app.length > 0 || review.opensWithClip === true,
     }) ?? opening(app.at(0)),
-    reviewOriginal(review).window ?? opening(original.at(0)),
+    review.hideOriginalGallery
+      ? undefined
+      : (reviewOriginal(review).window ?? opening(original.at(0))),
   ];
 }

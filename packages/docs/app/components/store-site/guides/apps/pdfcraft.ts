@@ -19,7 +19,7 @@ export const pdfcraft: AppGuide = {
     "PdfCraft is a free PDF editor for combining files, rearranging pages and filling forms. Changing one word shifted the layout in our test, and hidden text survived redaction.",
   edition:
     "Tested December 2026 · PdfCraft 0.23.2 for Mac, its command-line tool and its web edition",
-  choice: "A free PDF editor that feels like Acrobat",
+  choice: "A free Adobe Acrobat alternative for editing PDFs",
   reason:
     "PdfCraft lets you combine PDFs and rearrange pages for free. Check the result carefully if you change text or remove private details.",
   window: {
@@ -29,14 +29,14 @@ export const pdfcraft: AppGuide = {
     alt: "Travel guide pages in PdfCraft, with tools on the left and one page selected among thumbnails in the middle",
   },
   slides: [
-    clipSlide(pdfcraftRotate),
-    clipSlide(pdfcraftPageJump),
-    clipSlide(pdfcraftOcr),
     {
       src: "/store-preview/guides/pdfcraft-review/document-pdfcraft.webp",
       alt: "NASA’s Earth at Night open in PdfCraft, with a list of tools on the left, two-page spreads in the middle and bookmarks on the right",
       credit: works.earthAtNight,
     },
+    clipSlide(pdfcraftRotate),
+    clipSlide(pdfcraftPageJump),
+    clipSlide(pdfcraftOcr),
     {
       src: "/store-preview/guides/pdfcraft-review/organize-pdfcraft.webp",
       alt: "Page thumbnails in PdfCraft for Mac with a page about Mount Etna selected.",
@@ -56,7 +56,7 @@ export const pdfcraft: AppGuide = {
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
       "**Fill in ordinary forms.** Three forms kept their answers in another reader after a command-line save. Check them in Acrobat if that’s what the recipient uses.",
       "**Work offline without an account.** The desktop app runs on Mac, Windows and Linux, and its makers say it collects no usage data.",
-      "**Save leaves your original alone here.** Look in Downloads for the edited copy.",
+      "**The web editor saves a copy.** Look in Downloads for the edited PDF. Your original stays where you left it.",
     ],
     bad: [
       "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud. On Mac, one redaction erased the photo behind the word.",
@@ -87,7 +87,7 @@ export const pdfcraft: AppGuide = {
           app: "PDF page edits (web edition)",
           cells: [
             { status: "partial", text: "10 of 23 looked right" },
-            "All 23 PDFs kept the first page rotated and the second page removed. Across 91 of 886 pages, 10 files looked right, six showed differences and seven were inconclusive.",
+            "All 23 PDFs kept the first page rotated and the second page removed. We checked 91 of 886 pages. Six files showed differences and seven were too close to call.",
           ],
         },
         {
@@ -147,7 +147,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "pages",
       heading: "Can PdfCraft combine, split and rearrange pages?",
-      body: "**You can spot pages that need moving in the thumbnail view.** All the copies we saved here kept the rotation and deletion, but some looked different and others were too close to call.\n\nXDA’s reviewer calls Organize pages “probably one of the tools I rely on most”.\n\nFor batch work from the command line, combining files gives each document a bookmark with its original bookmarks underneath. After splitting a book, the pages looked the same, but a title disappeared from the searchable text and a hyphen changed.\n\nTry searching for a heading and copying a passage before you distribute the chapters.",
+      body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Every web copy kept the page rotation and deletion, though some pages looked different.\n\nWhen you combine files from the command line, each gets a bookmark with its original bookmarks underneath. When we split a book, the pages looked the same but a title disappeared from the searchable text and a hyphen changed.\n\nSearch for a heading and copy a passage before you distribute the chapters.",
       images: [
         {
           label: "PdfCraft",
@@ -162,11 +162,6 @@ export const pdfcraft: AppGuide = {
       ],
       credit: [
         {
-          text: "XDA’s review of PdfCraft",
-          href: "https://www.xda-developers.com/tried-dozens-free-adobe-acrobat-alternatives-only-one-does-everything-i-paid-for",
-        },
-        " · ",
-        {
           text: "PdfCraft on organizing pages",
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/README.md",
         },
@@ -178,7 +173,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "forms",
       heading: "Can PdfCraft fill in and sign a form?",
-      body: "**Ordinary forms worked, but check the copy in the recipient’s reader.** MuPDF showed the answers in all three forms filled from the command line. We didn’t check them in Acrobat.\n\nPdfCraft warns that some older government forms have limited support. You can type a signature and date, but you can’t add a trusted timestamp to confirm when you signed.",
+      body: "**Check the saved form in the reader your recipient uses.** Our answers were visible in MuPDF, but we didn’t check them in Acrobat. PdfCraft warns that some older government forms have limited support.\n\nYou can type a signature and date, as shown here. You can’t add a trusted timestamp to prove when you signed.",
       images: [
         {
           label: "PdfCraft",
@@ -202,7 +197,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**If you have the original document, edit it there and make a fresh PDF.** A one-word change from the command line shifted bullets and indents on one page, even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      body: "**If you have the original document, edit it there and make a fresh PDF.** Changing a single word shifted bullets and indents on one page even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -317,7 +312,7 @@ export const pdfcraft: AppGuide = {
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":
-      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures.",
+      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. We couldn’t sign the PDF in Acrobat Pro because creating a digital ID required a password, which we didn’t enter.",
   },
   reports: [
     {

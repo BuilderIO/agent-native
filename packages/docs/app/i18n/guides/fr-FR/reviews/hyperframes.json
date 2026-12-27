@@ -25,12 +25,12 @@
       "t": "**Préparez-vous à découvrir une nouvelle façon de travailler, sauf si vous créez déjà des pages web.** Il y a un aperçu et une timeline, mais le projet, c’est la page web qui se trouve derrière.\n\nSi vous ne connaissez pas le HTML, un agent IA peut effectuer les modifications.\n\n**HyperFrames convient aux vidéos que vous réalisez régulièrement.** Pour le compositing, restez sur After Effects."
     },
     "rev:hyperframes:result": {
-      "h": "6fba847ebca0",
-      "t": "**Prévoyez d’exporter depuis la ligne de commande.** Lors de nos tests, cela a permis de créer des fichiers MP4.\n\nDans l’éditeur installé avec Get, l’export a échoué sur un Mac, car il ne trouvait pas Chrome et ne pouvait pas le télécharger."
+      "h": "472537a9e94d",
+      "t": "**Prévoyez d’exporter depuis la ligne de commande.** Nous avons ainsi obtenu des fichiers MP4 qui fonctionnaient.\n\nDans l’éditeur que vous installez avec Get, l’export a échoué sur Mac, car il ne parvenait pas à trouver ou à télécharger Chrome."
     },
     "rev:hyperframes:snag": {
-      "h": "a07f09ea3ec8",
-      "t": "Vous aurez aussi besoin de FFmpeg et d’un navigateur pour les exports en ligne de commande. Si vous n’avez jamais utilisé de terminal, demandez à un agent IA de les installer."
+      "h": "aa9849435053",
+      "t": "**Il vous faudra aussi FFmpeg et un navigateur** pour exporter depuis la ligne de commande. Si vous n’avez jamais utilisé de terminal, demandez à un agent IA de les configurer."
     },
     "rev:hyperframes:comparison": {
       "h": "5697d03daef4",
@@ -53,20 +53,20 @@
       "t": "HyperFrames transforme une page web en vidéo terminée. Vous pouvez ainsi réutiliser le même modèle animé avec de nouveaux textes ou chiffres. Gardez After Effects pour le compositing et les projets .aep."
     },
     "rev:hyperframes:v.intro": {
-      "h": "d21e6627f65a",
-      "t": "HyperFrames crée des vidéos à partir de pages web plutôt qu’avec des calques et des images clés. Le graphique de la semaine prochaine pourrait se mettre à jour rapidement en changeant les chiffres, mais **quelle part de l’édition manuelle seriez-vous prêt à abandonner pour y parvenir ?**"
+      "h": "dea4e6cc3751",
+      "t": "Avec HyperFrames, la vidéo graphique de la semaine prochaine peut être celle de cette semaine, avec de nouveaux chiffres. L’outil crée chaque vidéo à partir d’une page web plutôt qu’avec des calques. **Jusqu’où accepteriez-vous de renoncer aux retouches manuelles pour y parvenir ?**"
     },
     "rev:hyperframes:v.good[0]": {
-      "h": "6bb52864095d",
-      "t": "**Réutilisez un graphique chaque semaine.** Le guide de HyperFrames explique comment transmettre de nouvelles valeurs à un modèle. Vous pouvez modifier les chiffres tout en gardant l’animation."
+      "h": "feac5e2f1229",
+      "t": "**Réutilisez un graphique chaque semaine.** Vous transmettez de nouvelles valeurs à un modèle : les chiffres changent, mais l’animation reste la même."
     },
     "rev:hyperframes:v.good[1]": {
       "h": "009e3c4b2cfa",
       "t": "**Un agent peut faire une bonne partie du travail en une seule fois.** Une personne a laissé son agent explorer son application et lui a demandé une vidéo de démonstration. Il a fallu beaucoup de retouches, mais le premier essai a suffi à montrer que la vidéo était réalisable."
     },
     "rev:hyperframes:v.good[2]": {
-      "h": "86c9ad45a69f",
-      "t": "**Vous pouvez tout faire sur votre propre ordinateur.** HeyGen indique que son outil en ligne de commande open source et l’éditeur web qu’il ouvre sont gratuits et utilisables sans connexion. Vous aurez besoin d’un compte pour HyperFrames Studio, sur le site HeyGen ou dans l’application, ainsi que pour les voix et avatars de HeyGen."
+      "h": "8c2e1c21829d",
+      "t": "**Vous pouvez rester sur votre propre ordinateur.** L’outil en ligne de commande open source et l’éditeur dans le navigateur qu’il ouvre sont gratuits et utilisables sans vous connecter. Vous aurez besoin d’un compte pour HyperFrames Studio, sur le site web de HeyGen ou dans l’application, ainsi que pour les voix et les avatars de HeyGen."
     },
     "rev:hyperframes:v.bad[0]": {
       "h": "4eb10cb7c946",
@@ -181,12 +181,12 @@
       "t": "Peut-on refaire la même vidéo avec de nouveaux chiffres ?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "710feb2ea861",
-      "t": "Oui, si vous créez le graphique comme un modèle qui récupère ses chiffres dans des données. Remplacez-les par ceux de l’année suivante : les chiffres, les barres et l’année seront mis à jour."
+      "h": "90fb0088cb81",
+      "t": "**Oui, si vous créez le graphique comme un modèle qui récupère ses chiffres à partir de données.** Saisissez les chiffres de l’année prochaine et les nombres, les barres et l’année changeront."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "cc878372cc5a",
-      "t": "**La mise en page reste en place**, vous n’avez donc pas à recréer le graphique. Une vidéo classique ne se met pas à jour de cette façon."
+      "h": "609137a6ef41",
+      "t": "La mise en page reste en place : vous n’avez pas besoin de recréer le graphique. Une vidéo classique ne se met pas à jour de cette façon."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "Le même graphique à barres avec les chiffres de 2026, de 520 en janvier à 870 en juin"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "d9ea51097aea",
-      "t": "C’est pratique pour un rapport de ventes hebdomadaire ou une intro personnalisée pour chaque personne d’une liste. Si vous n’avez besoin de la vidéo qu’une seule fois, créer un modèle demande du travail supplémentaire."
+      "h": "3f9dba1c7913",
+      "t": "**C’est pratique pour un rapport commercial hebdomadaire**, ou pour une introduction que vous créez pour chaque personne d’une liste. Si vous n’avez besoin de la vidéo qu’une seule fois, créer un modèle demande du travail en plus."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -217,12 +217,12 @@
       "t": "Peut-on modifier un titre sans toucher au code ?"
     },
     "rev:hyperframes:story:without-code.b[0].t[0]": {
-      "h": "21bce795a85c",
-      "t": "Oui, pour modifier simplement le texte et la typographie."
+      "h": "9775d66d2c76",
+      "t": "**Oui, pour modifier simplement le texte et la typographie.** Cliquez sur le titre dans l’aperçu pour ouvrir ses paramètres à droite."
     },
     "rev:hyperframes:story:without-code.b[1].t[0]": {
-      "h": "02e68a98dc46",
-      "t": "**Cliquez sur le titre dans l’aperçu : ses réglages s’ouvrent à droite.** Vous y trouverez le texte, ainsi que la police, la taille, la graisse et l’espacement."
+      "h": "2d0c1805ecfa",
+      "t": "Vous y trouverez le texte, ainsi que la police, la taille, la graisse et l’espacement."
     },
     "rev:hyperframes:story:without-code.b[2].img[0].alt": {
       "h": "303164d7c7c8",
@@ -285,8 +285,8 @@
       "t": "HyperFrames peut-il exporter un titre avec un fond transparent ?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "2221c702a982",
-      "t": "**Le guide de rendu d’HyperFrames indique que MOV et WebM prennent en charge la vidéo transparente.** Laissez le fond vide et choisissez MOV si vous comptez importer la vidéo dans Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUn MP4 remplit le fond."
+      "h": "06644c8444ec",
+      "t": "**Oui, au format MOV ou WebM.** Laissez le fond vide et choisissez MOV si la vidéo est destinée à Premiere Pro, Final Cut Pro ou DaVinci Resolve.\n\nUn fichier MP4 remplit le fond. Nous n’avons exporté nous-mêmes que des fichiers MP4."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",
@@ -297,8 +297,8 @@
       "t": "De quoi ai-je besoin avant le premier export ?"
     },
     "rev:hyperframes:qa[4][1]": {
-      "h": "b1111bcf9c60",
-      "t": "**HyperFrames indique que FFmpeg et un navigateur sont nécessaires.** Essayez avec un court clip avant de vous lancer dans un projet plus long."
+      "h": "4f60c7e4a9f9",
+      "t": "**FFmpeg et un navigateur.** Essayez un court extrait avant de vous lancer dans un projet plus long."
     },
     "rev:hyperframes:qa[4][2]": {
       "h": "1424141e62d1",
@@ -325,8 +325,8 @@
       "t": "HyperFrames peut suivre une main et repérer un visage. Nous n’avons trouvé aucun outil général de suivi de mouvement."
     },
     "rev:hyperframes:note:titles": {
-      "h": "48a24dd37731",
-      "t": "HyperFrames anime du texte sur une page web à l’aide d’un script."
+      "h": "68e6ad48137b",
+      "t": "HyperFrames anime du texte sur une page web à l’aide de code."
     },
     "rev:hyperframes:note:easing": {
       "h": "4679335249ef",
@@ -399,6 +399,10 @@
     "gr:reviews/hyperframes:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
+    },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Les deux peuvent animer par images clés la position, l’échelle, la rotation et l’opacité."
     }
   }
 }

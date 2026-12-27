@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3aa24b53755b",
-      "t": "VS Code는 이미 무료입니다. 익숙한 레이아웃을 계속 사용할지, 변경 사항을 검토하는 다른 방식으로 전환할지가 선택의 문제입니다."
+      "h": "edd26617af46",
+      "t": "**무료 편집기로 손에 익은 사용법을 바꾸지 않고 VS Code를 대체할 수 있을까요?** 확장 프로그램과 단축키, 설정을 모두 그대로 가져갈 수 있어야 합니다."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -85,8 +85,8 @@
       "t": "VS Code는 이미 오픈 소스 아닌가요?"
     },
     "alt:vs-code:orig.rev.qa[0].a": {
-      "h": "fa7d9353fe83",
-      "t": "대부분은 그렇습니다. 핵심은 오픈 소스지만 Microsoft에서 다운로드하는 앱에는 독점 구성 요소가 추가됩니다. Pylance처럼 잘 알려진 확장 프로그램 중 일부도 오픈 소스가 아닙니다."
+      "h": "13c486c32187",
+      "t": "**대체로 그렇습니다.** 핵심 기능은 오픈 소스지만, Microsoft에서 다운로드하는 앱에는 독점 구성 요소가 추가되어 있습니다. Pylance 같은 유명 확장 중에도 오픈 소스가 아닌 것이 있습니다."
     },
     "alt:vs-code:orig.rev.qa[0].sources[0]": {
       "h": "be5caa1c91fa",
@@ -121,8 +121,8 @@
       "t": "AI 끄기에 대한 VS Code 안내"
     },
     "alt:vs-code:app:code-server.intro": {
-      "h": "be6d2394010e",
-      "t": "VS Code (OSS)는 익숙한 편집기 레이아웃을 유지하지만 확장 프로그램에 Open VSX를 사용합니다. 여기서는 Pylance를 찾을 수 없었습니다."
+      "h": "d66495d76f61",
+      "t": "**VS Code (OSS)는 익숙한 편집기 레이아웃을 유지합니다.** 하지만 확장 프로그램은 Open VSX를 사용하며, 여기서는 Pylance를 찾을 수 없었습니다."
     },
     "alt:vs-code:app:code-server.rev.intro": {
       "h": "ea194d37962a",
@@ -137,8 +137,8 @@
       "t": "**앱 자체를 원하는 대로 바꿀 수 있습니다.** 모드는 확장 프로그램보다 더 많은 것을 바꿀 수 있습니다. 예를 들어 열린 파일을 검색 가능한 사이드바로 옮기는 모드도 있습니다."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "9f186b7bfeb2",
-      "t": "**기존 단축키를 가져올 수 있습니다.** Coder의 가이드에서 VS Code 설정과 키보드 단축키를 복사하는 방법을 설명합니다."
+      "h": "0c62b62fdcee",
+      "t": "**기존 단축키를 가져올 수 있습니다.** Coder에 따르면 VS Code 설정과 키보드 단축키를 복사할 수 있습니다."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -181,8 +181,8 @@
       "t": "정말 iPad로 코딩할 수 있나요?"
     },
     "alt:vs-code:app:code-server.rev.qa[0].a": {
-      "h": "6c463bc1e95e",
-      "t": "네. 다른 컴퓨터에서 code-server를 호스팅하고 iPad 브라우저로 연결하면 됩니다. 한 iPad 사용자는 홈 화면에 추가해 Cmd+N을 다시 사용할 수 있었지만, Safari로 전환했다가 돌아오면 키보드 입력이 되지 않았습니다."
+      "h": "918146553caa",
+      "t": "**다른 컴퓨터에서 code-server를 호스팅하고** iPad 브라우저로 연결하면 됩니다. 한 iPad 사용자는 홈 화면에 추가해 Cmd+N을 다시 쓸 수 있었지만, Safari로 전환했다가 돌아오면 키보드가 응답하지 않았습니다."
     },
     "alt:vs-code:app:code-server.rev.qa[0].sources[0]": {
       "h": "c9dc80d337b4",
@@ -197,8 +197,8 @@
       "t": "직접 호스팅하는 서버는 어떻게 보호하나요?"
     },
     "alt:vs-code:app:code-server.rev.qa[1].a": {
-      "h": "9c180315297b",
-      "t": "로그인한 사람은 누구나 호스트에서 명령어를 실행할 수 있습니다. 설정 가이드에서는 서버를 비공개로 유지하고 SSH로 연결하거나, 비밀번호를 사용하는 HTTPS로 연결할 것을 권장합니다."
+      "h": "fc074854025f",
+      "t": "**서버를 비공개로 유지하고 SSH로 연결하거나, 비밀번호를 설정해 HTTPS를 사용하세요.** 로그인한 사람은 호스트에서 명령을 실행할 수 있으므로, 접근 권한은 해당 컴퓨터를 제어하는 권한으로 취급하세요."
     },
     "alt:vs-code:app:code-server.rev.qa[1].sources[0]": {
       "h": "0ddaa0a6a17b",
@@ -209,8 +209,8 @@
       "t": "확장 프로그램이 카탈로그에 없으면 어떻게 하나요?"
     },
     "alt:vs-code:app:code-server.rev.qa[2].a": {
-      "h": "569612fc6ec6",
-      "t": "해당 게시자가 다른 편집기용 .vsix 파일을 제공하는지 확인해 보세요. code-server FAQ에서 파일을 직접 설치하는 방법을 안내합니다. Pylance 대신 다른 Python 도구를 사용해야 합니다."
+      "h": "ea3366b6cb92",
+      "t": "**다른 편집기용 .vsix 파일을 제공하는지 제작사에 확인하세요.** 파일을 직접 설치할 수 있습니다. Pylance 대신 다른 Python 도구를 사용해야 합니다."
     },
     "alt:vs-code:app:code-server.rev.qa[2].sources[0]": {
       "h": "9b1e9a7645af",
@@ -221,8 +221,8 @@
       "t": "VSCodium과는 어떻게 다른가요?"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "53059bfc8fa9",
-      "t": "Apps & Mods의 VS Code (OSS)는 Agent-Native 안에서 열립니다. VSCodium은 별도의 창에서 열립니다. 둘 다 VS Code의 오픈 코어를 기반으로 합니다."
+      "h": "0e487ca45e27",
+      "t": "**앱 및 모드에 있는 VS Code (OSS) 버전은 Agent-Native 안에서 열리고, VSCodium은 자체 창에서 열립니다.** 둘 다 VS Code의 오픈 코어를 기반으로 만들어졌습니다."
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -233,8 +233,8 @@
       "t": "GitHub의 code-server"
     },
     "alt:vs-code:app:zed.intro": {
-      "h": "3fa826c6a5c1",
-      "t": "Zed는 여러 파일의 변경 사항을 하나의 스크롤 화면에 모아 함께 검토할 수 있게 합니다."
+      "h": "a1cbe7637bf2",
+      "t": "**Zed는 여러 파일의 변경 사항을 하나의 스크롤 화면에 모아** 함께 검토할 수 있게 합니다."
     },
     "alt:vs-code:app:zed.slides[0].alt": {
       "h": "62042fd90867",
@@ -265,12 +265,12 @@
       "t": "**빠른 속도에 만족하는 사용자가 많습니다.** 전환한 한 사용자는 버벅이지도 않고 메모리를 모두 차지하지도 않는다고 합니다."
     },
     "alt:vs-code:app:zed.rev.good[1]": {
-      "h": "f65777570084",
-      "t": "**검색 결과를 그 자리에서 바로 수정할 수 있습니다.** Zed의 멀티버퍼 가이드에서는 프로젝트를 검색하고 각 파일을 열지 않은 채 스크롤 가능한 한 화면에서 일치 항목을 수정하는 방법을 안내합니다."
+      "h": "f32b153cd9ac",
+      "t": "**검색 결과가 표시된 곳에서 바로 수정할 수 있습니다.** Zed에서는 프로젝트를 검색하고 각 파일을 열지 않은 채 하나의 스크롤 화면에서 일치 항목을 수정하는 방법을 확인할 수 있습니다."
     },
     "alt:vs-code:app:zed.rev.good[2]": {
-      "h": "fb018416040a",
-      "t": "**확장 프로그램 없이 페어 프로그래밍을 할 수 있습니다.** Zed의 협업 가이드에서는 프로젝트를 공유하고, 같은 파일을 편집하며, 작업하는 동안 팀원과 대화하는 방법을 설명합니다."
+      "h": "d27a28e6e157",
+      "t": "**페어 프로그래밍에 확장 프로그램은 필요하지 않습니다.** Zed에서는 프로젝트를 공유하고, 같은 파일을 함께 편집하며, 작업 중 팀원과 대화할 수 있습니다."
     },
     "alt:vs-code:app:zed.rev.bad[0]": {
       "h": "6e72c4ae33dc",
@@ -281,8 +281,8 @@
       "t": "**전환하기 전에 직접 프로젝트를 사용해 보세요.** Python 개발자 한 명은 계속 PyCharm으로 돌아갔습니다. 또 다른 사용자는 대규모 TypeScript 프로젝트에서 VS Code가 더 잘 작동한다고 느꼈습니다."
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
-      "h": "44e0981501c8",
-      "t": "**셀 실행과 노트북 편집은 다릅니다.** Zed 문서에서는 일반 파일의 섹션을 실행하는 방법을 안내합니다. Microsoft의 Jupyter 확장 프로그램을 사용하면 VS Code에서 전용 노트북 편집기를 쓸 수 있습니다."
+      "h": "661f39694cfc",
+      "t": "**셀을 실행하는 것과 노트북을 편집하는 것은 다릅니다.** Zed에서는 일반 파일의 섹션을 실행하는 방법을 확인할 수 있습니다. Microsoft의 Jupyter 확장 프로그램은 VS Code에 전용 노트북 편집기를 추가합니다."
     },
     "alt:vs-code:app:zed.rev.q[0].text": {
       "h": "043c1b6fb147",
@@ -313,8 +313,8 @@
       "t": "Zed로 전환하면 VS Code 설정도 가져오나요?"
     },
     "alt:vs-code:app:zed.rev.qa[0].a": {
-      "h": "2231270aec0b",
-      "t": "설정 대부분은 가져올 수 있습니다. 설정할 때 글꼴, 탭 크기, 서식 선택 같은 항목을 가져오도록 안내합니다. 확장 프로그램과 직접 설정한 단축키는 가져오지 않습니다."
+      "h": "bd46b9fada8b",
+      "t": "**많은 설정을 가져올 수 있습니다.** 설정할 때 글꼴, 탭 크기, 서식 설정을 가져오도록 안내합니다. 확장 프로그램과 직접 설정한 단축키는 가져오지 않습니다."
     },
     "alt:vs-code:app:zed.rev.qa[0].sources[0]": {
       "h": "832db87c9575",
@@ -325,8 +325,8 @@
       "t": "Zed는 Python 작업에 쓸 만한가요?"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "48f777d16d0b",
-      "t": "Zed의 Python 가이드에서는 오류 검사, 서식 지정, 디버깅을 다룹니다. 전환하기 전에 프로젝트의 가상 환경을 사용하고 테스트를 실행해 보세요."
+      "h": "ea854557a46a",
+      "t": "**Zed는 Python 오류 확인, 서식 지정, 디버깅을 지원합니다.** 전환하기 전에 프로젝트의 가상 환경을 사용해 보고 테스트를 실행해 보세요."
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -349,8 +349,8 @@
       "t": "Zed 로그인 안내"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "2390cdd1e893",
-      "t": "**Cursor에서는 코드 작성과 에이전트 관리 사이를 오가며 작업할 수 있습니다.** VS Code에서 출발한 편집기라 익숙한 화면으로 느껴질 거예요. 로그인한 상태로 Cursor를 사용해 보지는 않았으므로, 이 섹션은 제작사의 문서와 사용자 의견을 바탕으로 작성했습니다."
+      "h": "9823a0df7153",
+      "t": "**Cursor에서는 코드 작성과 에이전트 관리 사이를 전환할 수 있습니다.** VS Code를 바탕으로 만든 편집기라 레이아웃이 익숙하게 느껴질 것입니다. Cursor에 로그인한 상태로는 사용해 보지 않았습니다."
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",
@@ -373,8 +373,8 @@
       "t": "**Tab이 다음에 작성할 내용을 예상합니다.** 한 사용자는 여러 파일에 걸쳐 이름을 완성하고 Tab을 누르면 Python 가져오기 문을 추가한다고 설명합니다. Cursor를 떠나려다 이 기능이 아쉬웠다는 사람도 있습니다."
     },
     "alt:vs-code:app:cursor.rev.good[1]": {
-      "h": "522c9fdaad1f",
-      "t": "**잘못된 AI 편집을 되돌릴 수 있습니다.** Cursor 문서에 따르면 큰 변경을 하기 전에 복원 지점을 저장하므로, 해당 시점으로 돌아가 다시 요청할 수 있습니다."
+      "h": "b1221594b1a7",
+      "t": "**잘못된 AI 편집을 되돌릴 수 있습니다.** Cursor에 따르면 큰 변경을 하기 전에 복원 지점을 저장하므로, 그 상태로 돌아가 다시 요청할 수 있습니다."
     },
     "alt:vs-code:app:cursor.rev.good[2]": {
       "h": "21729826cdef",
@@ -421,8 +421,8 @@
       "t": "Cursor가 Grok Build로 바뀌면서 무엇이 달라졌나요?"
     },
     "alt:vs-code:app:cursor.rev.qa[0].a": {
-      "h": "196aee62c1d8",
-      "t": "**제작사에 따르면 달라진 점은 많지 않습니다.** SpaceX가 2026년 8월 Cursor를 인수했고, 11월 30일에 Grok Build로 이름이 바뀌었습니다. 제작사는 핵심 앱이 이전과 똑같이 작동한다고 합니다. 대부분의 사용자에게 익숙한 이름이라 여기서는 Cursor라고 부릅니다."
+      "h": "a1214801fae9",
+      "t": "**Cursor 제작사에 따르면 바뀐 점은 많지 않습니다.** SpaceX가 2026년 8월 Cursor를 인수했고, 11월 30일에 Grok Build로 이름이 바뀌었습니다. 제작사는 핵심 앱이 이전처럼 작동한다고 밝혔습니다. 대부분의 사람이 아는 이름이 Cursor라 여기서는 그 이름을 사용합니다."
     },
     "alt:vs-code:app:cursor.rev.qa[0].sources[0]": {
       "h": "9b74160c4e98",
@@ -481,8 +481,8 @@
       "t": "code-server 가이드"
     },
     "alt:vs-code:compat.table.takeaway": {
-      "h": "48d36841c7eb",
-      "t": "설정을 그대로 옮긴 다음 새 마켓플레이스에서 확장 프로그램을 확인하세요."
+      "h": "f5bc09324b90",
+      "t": "**설정을 복사한 다음** 새 마켓플레이스에서 확장 프로그램을 확인하세요."
     },
     "alt:vs-code:compat.table.caption": {
       "h": "1fa9fb3cf5fc",
@@ -509,8 +509,8 @@
       "t": "Open VSX에서 제공"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "b67de603aea3",
-      "t": "Coder 가이드에서 VS Code 설정과 키보드 단축키를 복사하는 방법을 설명합니다. Python과 Jupyter는 Open VSX에서 사용할 수 있습니다."
+      "h": "bd8342529330",
+      "t": "**Coder에 따르면 VS Code 설정과 키보드 단축키를 복사할 수 있습니다.** Python과 Jupyter는 Open VSX에서 사용할 수 있습니다."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",
@@ -521,8 +521,8 @@
       "t": "가져오지 않습니다"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "t": "Zed는 설정할 때 글꼴, 탭 크기, 서식 설정을 가져옵니다. 확장 프로그램과 사용자 지정 단축키는 가져오지 않습니다."
+      "h": "9bef0fa1485d",
+      "t": "Zed는 설정할 때 글꼴, 탭 크기, 서식 옵션을 가져옵니다. **확장 프로그램과 사용자 지정 단축키는 가져오지 않습니다**."
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -536,9 +536,173 @@
       "h": "45f92c2741fe",
       "t": "Cursor는 클릭 한 번으로 VS Code 설정, 단축키, 확장 프로그램을 가져와 현재 설정을 바꿉니다. 일부 Microsoft 확장 프로그램은 사용할 수 없습니다."
     },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code는 Windows, macOS, Linux에서 무료로 사용할 수 있습니다. AI 요금제는 선택 사항입니다. 2026년 12월 확인."
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "VS Code 대안 비교"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "왼쪽에 일정 관리 프로젝트가 열려 있고 오른쪽에 round-robin.ts가 열린 VS Code"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code에서 일정 관리 프로젝트와 round-robin.ts를 연 모습"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "프로젝트가 열린 VS Code."
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code에서 변경 사항 검토."
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code에서 디버깅."
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code의 터미널."
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "같은 오픈 코어로 만든 데스크톱 앱 기준"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "32cbd392755e",
+      "t": "**대용량 파일에서는 VS Code가 모두 바꾸기를 가장 먼저 마쳤습니다.** 100만 줄이 넘는 파일을 정렬할 때는 Zed가 몇 초 더 빨랐고, 동시 편집에서도 앞섰습니다. Agent-Native 안에서 실행한 VS Code (OSS)는 세 작업 모두 가장 오래 걸렸습니다."
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "fce4f140907e",
+      "t": "Mac mini 한 대에서 작업별로 다섯 차례씩 테스트했습니다."
+    },
+    "orig:vs-code:perf.method": {
+      "h": "94c50d7966e5",
+      "t": "2026년 12월 24일 · VS Code (OSS)는 별도의 데스크톱 앱이 아니라 Store에서 설치되는 Agent-Native 안에서 실행했습니다. 약 47MB와 95MB 크기의 임의 텍스트 파일을 사용했습니다. 결과는 일상적인 작은 파일 작업을 나타내지 않습니다. 앱 시작, 파일 열기, 입력, 확장 프로그램, 파일이 많은 프로젝트는 측정하지 않았습니다. M4, 16GB, macOS 26.6.2가 탑재된 Mac mini에서 테스트했습니다. VS Code 1.151.1, Zed 1.33.0, 그리고 Agent-Native 0.2.2050 안에서 code-server 4.150.0으로 실행한 VS Code (OSS)를 사용했습니다. 모두 로그아웃 상태였고, 새 프로필을 사용했으며, 추가 확장 프로그램 없이 AI와 업데이트를 껐습니다. 순서를 번갈아 가며 다섯 차례씩 진행했습니다. 각 작업은 첫 키 입력부터 완료된 파일이 디스크에 저장될 때까지 측정했습니다. 스크립트로 키를 입력했습니다. 이 테스트는 12월 23일에 산정한 VS Code와 Zed의 이전 등급을 대체합니다."
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "29591fd50d52",
+      "t": "VS Code (OSS)는 작은 로컬 서버를 통해 파일을 열고 저장하며, 나머지 두 앱은 파일을 직접 편집합니다. 따라서 측정 시간에는 이 과정과 Agent-Native 자체 작업이 포함됩니다. VS Code (OSS)는 VS Code 1.151.1과 버전이 다른 code-server 4.150.0을 실행합니다. 앱 창 크기는 같았지만 텍스트 영역 크기는 달랐습니다. Agent-Native 안에서는 훨씬 좁았습니다. 이 차이가 측정 시간에 영향을 주는지는 확인하지 않았습니다. 두 VS Code의 대용량 파일 제한을 높였고, 세 편집기 모두 작업에 같은 단축키를 사용했습니다. 각 앱의 작업을 시작하기 전에 텍스트 영역을 한 번 클릭했습니다. 클릭하지 않으면 앱을 전환한 뒤 VS Code (OSS)가 키보드 입력을 다시 받지 않았습니다. 점수는 최고 기록에 작업당 0.1초를 더해 산정하므로 아주 작은 차이는 반영되지 않습니다. 키 입력마다 0.1초를 허용했다면 VS Code는 50.0 (C), VS Code (OSS)는 19.2 (D), Zed는 92.7 (A)을 받습니다. 순위는 같습니다."
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "속도 산정 방식"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "390,000개 바꾸기"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "1,560,000줄 정렬"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "10,000개 한 번에 바꾸기"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "두 사람이 같은 줄을 수정하면 어떻게 되나요?"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**복잡한 충돌은 VS Code가 더 쉽게 해결하도록 도와줍니다.** 두 버전을 나란히 보여 주고 아래에 결과를 표시하므로, 양쪽에서 필요한 부분을 가져올 수 있습니다. Zed는 파일 안에서 충돌을 표시하고 버튼 세 개를 제공합니다. 한쪽 유지, 다른 쪽 유지, 둘 다 유지 중에서 선택하면 됩니다. 어느 쪽이 맞는지 분명할 때는 이 방법이 더 빠릅니다."
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code의 병합 편집기."
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed의 병합 충돌."
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "커밋하기 전에 변경 사항을 확인할 수 있나요?"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "네, 둘 다 가능합니다. 여러 파일을 수정했을 때 차이가 드러납니다. VS Code도 변경된 파일 여러 개를 함께 보여 줄 수 있지만, 여기서는 파일 하나만 열려 있고 왼쪽에 이전 줄, 오른쪽에 새 줄이 표시됩니다. **Zed는 변경된 파일을 모두 한 페이지에 표시합니다.** 따라서 README에서 코드로 바로 스크롤해 이동할 수 있습니다."
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "VS Code에서 변경 사항 검토."
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "Zed에서 변경 사항 검토."
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "코드를 잠시 멈추고 살펴볼 수 있나요?"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "네. 두 편집기에서 같은 스크립트를 같은 줄에서 멈췄습니다. **Zed는 디버거를 코드 아래의 한 패널에 표시합니다.** VS Code는 화면을 나눠 호출 스택과 중단점을 왼쪽에, 콘솔을 아래에 표시합니다."
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "VS Code에서 디버깅."
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "Zed에서 디버깅."
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "편집기를 나가지 않고 명령을 실행할 수 있나요?"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "네. 둘 다 코드 아래에 터미널을 엽니다. 작은 스크립트를 실행하면 편집 중인 파일 바로 아래에 결과가 표시됩니다."
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code의 터미널."
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed의 터미널."
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "파일 이름 몇 글자로 파일을 찾을 수 있나요?"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "둘 중 어느 편집기에서든 파일 이름을 몇 글자 입력하면 됩니다. **Zed는 더 폭넓게 검색합니다.** “slot”을 입력했을 때 VS Code는 파일 다섯 개를 표시했습니다. Zed는 목록이 더 길었고 time.ts 같은 느슨한 일치 항목도 포함했습니다. 찾던 파일인 slots.ts는 VS Code에서 첫 번째, Zed에서는 이미 열려 있던 파일 아래 두 번째로 표시됐습니다."
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "VS Code에서 파일 찾기."
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "Zed에서 파일 찾기."
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "파일 두 개를 나란히 열어 둘 수 있나요?"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "네. 창을 분할하면 각 영역에 탭이 따로 표시되므로, 한쪽에서 규칙을 읽으면서 다른 쪽에서 그 규칙을 사용하는 코드를 수정할 수 있습니다."
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code의 분할 창."
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed의 분할 창."
+    },
     "cmp:vs-code:gridIntro": {
-      "h": "7fb68cf9f830",
-      "t": "**Zed는 코드를 가져다 쓰지 않고도 VS Code의 기능 대부분을 제공합니다.** 포기해야 하는 기능은 VS Code 확장 프로그램, 병합 충돌을 나란히 보는 기능, 브라우저에서 작업하는 기능이며, 노트북 지원도 제한적입니다. 대신 여러 파일을 한 번에 편집하는 데 더 뛰어납니다. **VS Code (OSS)는 VS Code의 오픈 소스 핵심을 공유합니다.** Get을 설치하면 Agent-Native 안에서 code-server 4.150.0이 실행됩니다. 실시간 공동 작업, 개발 컨테이너, 단축키는 설정에 시간이 더 걸립니다. **Cursor도 대부분 같은 기능을 제공합니다.** 병합 충돌, 실시간 공동 작업, 포트 포워딩, 브라우저에서 작업하는 기능은 일부만 지원하며, 소스 코드는 공개되어 있지 않습니다."
+      "h": "9990a312e28a",
+      "t": "**Zed는 VS Code의 코드를 가져오지 않고도 VS Code 기능 대부분을 제공합니다.** 포기해야 하는 기능은 VS Code 확장 프로그램, 병합 충돌 나란히 보기, 브라우저에서 작업하기입니다. 노트북 지원도 제한적입니다.\n\n대신 여러 파일을 한 번에 편집하는 기능이 더 뛰어납니다. **VS Code (OSS)는 VS Code의 오픈 소스 코어를 공유합니다.**\n\n실시간 공동 작업, 개발 컨테이너, 단축키는 설정에 더 손이 갑니다. **Cursor도 대부분 같은 기능을 제공합니다.** 병합 충돌, 실시간 공동 작업, 포트 전달, 브라우저에서 작업하기는 일부만 지원하며, 코드는 공개되어 있지 않습니다."
     },
     "cmp:vs-code:takeaway": {
       "h": "c261e3a3faa7",
@@ -875,6 +1039,10 @@
     "gr:alternatives/vs-code:Visual Studio Code:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
+    },
+    "alt:vs-code:app:zed.rev.intro": {
+      "h": "06380d5327a5",
+      "t": "**Zed는 코드를 중심에 두고 AI 에이전트를 선택하거나 사용하지 않을 수 있게 합니다.**"
     }
   }
 }

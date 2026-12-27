@@ -25,12 +25,12 @@
       "t": "**Attendez-vous à une façon de travailler différente.** Toutes les parties partagent une grande grille de notes, chacune dans sa propre couleur. Vous voyez ainsi comment la mélodie évolue par rapport à la basse.\n\nUtilisez une autre application pour enregistrer de l’audio, mixer des pistes ou lancer des clips sur scène."
     },
     "rev:helio:result": {
-      "h": "f2a58bb95092",
-      "t": "**Vous pouvez composer ici, puis terminer le morceau dans une autre application.** Quand nous avons exporté une courte mélodie au format MIDI, les hauteurs et le rythme correspondaient exactement à ce que nous avions écrit.\n\nLes notes étaient aussi très légèrement moins fortes, une différence trop faible pour compter dans la plupart des morceaux. Nous n’avons pas ouvert le fichier dans une autre application."
+      "h": "4f0e27f93edc",
+      "t": "**Vous pouvez écrire la mélodie ici et la terminer dans une autre application.** Une courte mélodie que nous avons exportée en MIDI a conservé ses hauteurs et son rythme, même si les notes étaient très légèrement plus douces.\n\nNous n’avons pas ouvert le fichier dans une autre application."
     },
     "rev:helio:snag": {
-      "h": "31d6569f8216",
-      "t": "Une même note peut porter des noms différents dans deux éditeurs. Helio appelle C5 la note MIDI 72 : comparez donc les numéros MIDI avant toute transposition."
+      "h": "19984d24c4f7",
+      "t": "**Une même note peut avoir des noms différents dans deux éditeurs.** Helio appelle C5 la note MIDI 72. Comparez donc les numéros MIDI avant toute transposition."
     },
     "rev:helio:comparison": {
       "h": "5697d03daef4",
@@ -49,8 +49,8 @@
       "t": "Helio est une application gratuite pour écrire des mélodies et des accords sur une même grille de notes. Pour enregistrer des voix ou de la guitare et faire le mixage, il faut utiliser une autre application."
     },
     "rev:helio:v.intro": {
-      "h": "7c1b26934dd9",
-      "t": "Helio est une application gratuite pour composer des mélodies et des accords, avec toutes les parties sur une seule grille. Elle offre beaucoup moins de fonctionnalités qu’Ableton Live. **Est-ce que cela vous aiderait à terminer votre morceau, ou vous laisserait bloqué à mi-chemin ?**"
+      "h": "f527c49db754",
+      "t": "Indiquez une gamme dans Helio et ses notes s’allument sur une grande grille. Vous pouvez ainsi construire une mélodie et entendre où elle vous mène. L’outil fait bien moins qu’Ableton Live. **Cela vous aiderait-il à terminer le morceau ou vous laisserait-il bloqué à mi-chemin ?**"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -141,8 +141,8 @@
       "t": "Helio ouvre les fichiers MIDI : exportez donc le clip de Live au format MIDI."
     },
     "rev:helio:compat.table.row[1].c[0]": {
-      "h": "ac55aeba9dea",
-      "t": "Aucun lecteur de .als dans son code"
+      "h": "74e8477e28e0",
+      "t": "Non pris en charge"
     },
     "rev:helio:compat.table.row[1].c[1]": {
       "h": "6505143bbd14",
@@ -153,8 +153,8 @@
       "t": "Les hauteurs sont conservées ; la vélocité change"
     },
     "rev:helio:compat.table.row[2].c[1]": {
-      "h": "c069ef97fcbf",
-      "t": "Dans une courte mélodie sur Mac, les hauteurs et le rythme ont été conservés à l’export. La vélocité de chaque note est passée de 96 à 95."
+      "h": "0cb5602974f2",
+      "t": "Dans une courte mélodie, les hauteurs et le rythme ont été conservés à l’exportation. Chaque note était très légèrement plus douce."
     },
     "rev:helio:story:scales.heading": {
       "h": "be31add4f4cd",
@@ -189,8 +189,8 @@
       "t": "Peut-on revenir à une version précédente ?"
     },
     "rev:helio:story:saving.body": {
-      "h": "0951c897034f",
-      "t": "**Oui. Vous pouvez enregistrer des versions dans un projet**, pour essayer une nouvelle idée sans perdre l’ancienne ni remplir un dossier de copies.\n\nVotre travail en cours est aussi conservé. Nous avons modifié une mélodie, quitté Helio sur un Mac, puis retrouvé la modification à notre retour.\n\nGardez aussi une sauvegarde du projet ailleurs."
+      "h": "868998ba471f",
+      "t": "**Oui. Vous pouvez enregistrer plusieurs versions dans un projet**, pour essayer une nouvelle idée sans perdre l’ancienne ni accumuler les copies dans un dossier.\n\nVotre travail en cours est également conservé. Après avoir modifié une mélodie puis quitté Helio, nous avons retrouvé la modification à notre retour.\n\nGardez aussi une sauvegarde du projet ailleurs."
     },
     "rev:helio:story:saving.img[0].alt": {
       "h": "787e7380f3fc",
@@ -201,8 +201,8 @@
       "t": "Helio est-il vraiment gratuit ?"
     },
     "rev:helio:qa[0][1]": {
-      "h": "5dd6dd1588bf",
-      "t": "Oui. Helio est gratuit et open source.\n\nAbleton Live Intro coûte généralement $99 et permet d’utiliser jusqu’à 16 pistes."
+      "h": "8e4dc8388e93",
+      "t": "**Oui.** Helio est gratuit et open source.\n\nAbleton Live Intro coûte généralement $99 et permet d’utiliser jusqu’à 16 pistes."
     },
     "rev:helio:qa[0][2]": {
       "h": "616de3ffaca3",
@@ -213,8 +213,8 @@
       "t": "Helio peut-il utiliser mes plug-ins VST ?"
     },
     "rev:helio:qa[1][1]": {
-      "h": "2d4137edb670",
-      "t": "Sur ordinateur, oui. Essayez les instruments dont vous dépendez avant de déplacer un morceau entier.\n\nUn musicien a signalé que la version VST de Vital faisait planter Helio."
+      "h": "8a41666c52bf",
+      "t": "**Sur ordinateur, oui.** Essayez les instruments dont vous avez besoin avant de déplacer tout un morceau.\n\nUn musicien a signalé que la version VST de Vital faisait planter Helio."
     },
     "rev:helio:qa[1][2]": {
       "h": "1c97ac5be326",
@@ -225,8 +225,8 @@
       "t": "Helio peut-il exporter un morceau terminé ?"
     },
     "rev:helio:qa[2][1]": {
-      "h": "38bfe965bca7",
-      "t": "Oui, aux formats WAV, FLAC ou OGG, et au format MIDI si vous comptez le terminer ailleurs. Nous n’avons pas nous-mêmes exporté de son depuis Helio : écoutez donc le fichier en entier avant de le partager."
+      "h": "8a03f7ce19c3",
+      "t": "**Oui, aux formats WAV, FLAC ou OGG**, et en MIDI si vous comptez terminer le morceau ailleurs. Nous n’avons pas nous-mêmes exporté de son depuis Helio. Écoutez donc le fichier en entier avant de le partager."
     },
     "rev:helio:qa[2][2]": {
       "h": "1bd41fef4564",
@@ -237,8 +237,8 @@
       "t": "Puis-je composer sur mon téléphone avec Helio ?"
     },
     "rev:helio:qa[3][1]": {
-      "h": "82e88fb86696",
-      "t": "Oui. Helio existe sur iPhone, iPad et Android.\n\nVous devrez transférer le fichier vous-même lorsque vous changez d’appareil."
+      "h": "bea01ab93534",
+      "t": "**Oui.** Helio existe pour iPhone, iPad et Android.\n\nVous devrez transférer le fichier vous-même lorsque vous changez d’appareil."
     },
     "rev:helio:qa[3][2]": {
       "h": "1565c5abb206",
@@ -249,16 +249,16 @@
       "t": "Helio fonctionne-t-il avec un clavier MIDI ?"
     },
     "rev:helio:qa[4][1]": {
-      "h": "26fb1afb576c",
-      "t": "Oui. Le guide de Helio indique de choisir votre clavier dans les réglages audio et d’appuyer sur F12 pour enregistrer.\n\nCela enregistre les notes que vous jouez. Pour capturer le son du clavier lui-même, utilisez un enregistreur audio."
+      "h": "7253ae3e022a",
+      "t": "**Oui.** Choisissez votre clavier dans les réglages audio et appuyez sur F12 pour enregistrer. Nous n’avons pas essayé.\n\nCela enregistre les notes que vous jouez. Pour capturer le son du clavier lui-même, utilisez un enregistreur audio."
     },
     "rev:helio:qa[4][2]": {
       "h": "9aa5024fdad1",
       "t": "Le guide de Helio"
     },
     "rev:helio:rep:fb[0].love": {
-      "h": "49bca77b56cc",
-      "t": "**Un groupe a changé sa façon d’écrire des chansons.** Il essaie des idées dans Session View et attend le mixage pour définir l’ordre du morceau."
+      "h": "0323b3d9b751",
+      "t": "**Un groupe a changé sa façon d’écrire des chansons.** Ils essaient des idées dans Session View et attendent le mixage pour décider de l’ordre du morceau. Un autre musicien apprécie sa simplicité."
     },
     "rev:helio:rep:fb[0].miss": {
       "h": "98e3f98ff03b",
@@ -279,6 +279,14 @@
     "rev:helio:rep:fb[0].q[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:helio:rep:fb[0].q[2].text": {
+      "h": "45ab05e0eb0a",
+      "t": "J’ai récemment acheté un Akai MPK Mini IV et c’est comme ça que j’ai découvert Ableton, que j’aime beaucoup pour sa simplicité."
+    },
+    "rev:helio:rep:fb[0].q[2].source": {
+      "h": "6590e8673cb9",
+      "t": "HomeRecording, 2026"
     },
     "rev:helio:rep:fb[1].love": {
       "h": "a996785ba9cc",
@@ -419,6 +427,10 @@
     "gr:reviews/helio:Helio:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Test impossible pour le moment"
+    },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "t": "Ableton Live vous permet de découper, raccourcir et déplacer l’audio sur la timeline. Helio fonctionne avec des notes, pas avec des enregistrements."
     }
   }
 }

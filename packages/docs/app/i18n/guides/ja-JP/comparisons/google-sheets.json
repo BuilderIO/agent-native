@@ -145,24 +145,24 @@
       "t": "GridCraft のウェブ版のピボットテーブル。4つの地域の架空の売上データです。Month を Rows から Columns に移すと、長い一覧が月ごとに1列の小さな表になります。その後、Month を元に戻します。"
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "t": "売上一覧や予算表は、別ファイルとして使うとうまくいく場合があります。使う前に、Google の数式に依存する合計を確認してください。"
+      "h": "24baa51ef261",
+      "t": "**Google の計算式に依存する合計値は確認してください。**以下の計算結果は、Google Sheets のダウンロードをもとにしたブックと GridCraft のコマンドラインツールで確認したものです。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "t": "**ファイルは自分で管理できます。** 自分のパソコンにある一般的な Excel ファイルなので、アカウントに縛られず、コピーやバックアップを作成したり、Excel で開いたりできます。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "t": "**簡単な数式はそのまま使える場合があります。** Google Sheets からダウンロードしたファイルをもとにしたブックで、GridCraft のコマンドラインツールは SUM と条件が1つの FILTER を正しく再計算しました。"
+      "h": "252b7c8c8083",
+      "t": "**単純な合計なら更新できる場合があります。**SUM と、条件が1つの FILTER は正しく再計算されました。"
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "t": "**地域別や月別に売上を集計できます。** GridCraft の独立した Mac アプリでは、Excel と同じピボットテーブルの合計が表示されました。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "t": "**合計が正しく見えても、間違っていることがあります。** GridCraft のコマンドラインツールは、警告なしに古い QUERY の結果を残し、2つの条件を指定した FILTER では誤った合計を返しました。"
+      "h": "97d2c6da0916",
+      "t": "**合計が正しく見えても、実際には誤っていることがあります。**QUERY は警告なしで古い結果を表示し続け、条件が2つの FILTER は誤った合計を返しました。"
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -193,8 +193,8 @@
       "t": "Google の数式は引き続き更新されますか？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "t": "**最新の状態を保つ必要がある数式は書き換えてください。** GridCraft のコマンドラインツールは、値を変更した後も古い QUERY の結果を残しました。GridCraft によると、IMPORTRANGE でも同じことが起こると考えられます。\n\n**FILTER と SORT も確認してください。** 2つの条件で絞り込むと合計が誤り、降順で並べ替えるとエラーが返されました。"
+      "h": "a112ae112214",
+      "t": "**数値が変わっても最新の状態を保つ必要がある数式を書き直しましょう。** GridCraft のコマンドラインツールでは、値を変更しても古い QUERY の結果が表示されたままでした。GridCraft によると、IMPORTRANGE でも同じことが起こる場合があります。\n\nFILTER と SORT も確認しましょう。2つの条件でフィルタリングすると合計が間違い、降順で並べ替えるとエラーになりました。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",
@@ -225,8 +225,8 @@
       "t": "GridCraft で Google Sheets のマクロを実行できますか？"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "いいえ。Google Sheets のマクロは Apps Script で記述され、Google のサーバー上で実行されます。GridCraft のドキュメントによると、独自のマクロを記録して再生できるため、マクロを改めて記録する必要があります。"
+      "h": "342781ff02dd",
+      "t": "**マクロはもう一度記録する必要があります。** Google Sheets では、Google のサーバー上で実行される Apps Script を使用します。GridCraft では、独自のマクロを記録して再生できます。"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

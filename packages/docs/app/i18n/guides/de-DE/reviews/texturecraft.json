@@ -53,16 +53,16 @@
       "t": "TextureCraft ist eine kostenlose Open-Source-App zum Bemalen von 3D-Modellen und hat einen ähnlichen Aufbau wie Painter: Materialien links, das Modell in der Mitte und Ebenen rechts. Einen SPP-Reader gibt es nicht. Gemeinsame Painter-Projekte bleiben also in Painter."
     },
     "rev:texturecraft:v.intro": {
-      "h": "cd99e7d45d8a",
-      "t": "Mit TextureCraft können Sie 3D-Modelle kostenlos bemalen. Wenn Sie mitten in einem Projekt in Painter sind, hängt ein Wechsel davon ab, ob **Ihre Ebenen und Masken bearbeitbar bleiben**."
+      "h": "8b9ecab6fb71",
+      "t": "Wenn Sie mitten in der Bearbeitung eines Modells in Painter sind, hängt der Wechsel zu TextureCraft davon ab, **dass Ihre Ebenen und Masken bearbeitbar bleiben**."
     },
     "rev:texturecraft:v.good[0]": {
       "h": "b3e6ff7d76fc",
       "t": "**Sie können Ihre Bemalung während der Arbeit prüfen.** Auf dem Mac wird ein Strich auf der flachen Textur auch auf dem 3D-Modell angezeigt. So erkennen Sie früh, wenn eine Markierung an der falschen Stelle sitzt."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "2422f90d79c7",
-      "t": "**Sie können eine Oberfläche auch ohne Pinsel gestalten.** Mit dem Befehlszeilen-Tool von TextureCraft wurden Materialien, Füllungen und Masken kombiniert, um einer Kamera ein Lederband, eine Glaslinse und abgenutzte Metallränder zu geben."
+      "h": "5aa058b3ad79",
+      "t": "**Sie können ein Finish auch ohne Pinsel erstellen.** Mit Ebenen und Masken haben wir unserer Kamera einen Ledertrageriemen, eine Glaslinse und abgenutzte Metallränder verpasst. Dieses Finish haben wir über die Befehlszeile erstellt."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -73,8 +73,8 @@
       "t": "**Prüfen Sie, ob die App auf Ihrem PC startet.** Ein Windows-Nutzer berichtete von Abstürzen beim Start in früheren Versionen. Danach deaktivierten die Entwickler eine Speicherprüfung, die sie als Ursache vermuteten."
     },
     "rev:texturecraft:v.bad[1]": {
-      "h": "735a67947730",
-      "t": "**Behalten Sie Painter für Ihre Materialbibliothek.** Im Dateileitfaden von TextureCraft ist kein Import für die anpassbaren SBSAR-Materialien von Adobe aufgeführt."
+      "h": "fe9a2c1131f3",
+      "t": "**Behalten Sie Painter für Ihre Materialbibliothek.** Wir haben keine dokumentierte Möglichkeit gefunden, anpassbare SBSAR-Materialien von Adobe zu importieren."
     },
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
@@ -217,16 +217,16 @@
       "t": "Kein SPP-Reader"
     },
     "rev:texturecraft:compat.table.row[0].c[1]": {
-      "h": "b0f3d6c0c681",
-      "t": "Das Befehlszeilen-Tool von TextureCraft hat alle 12 Painter-Projekte abgelehnt. Laut Roadmap gibt es keinen SPP-Reader."
+      "h": "db9215a095dd",
+      "t": "Das Befehlszeilentool von TextureCraft **hat alle 12 Painter-Projekte abgelehnt**. Laut Roadmap gibt es keinen SPP-Reader."
     },
     "rev:texturecraft:compat.table.row[1].c[0]": {
       "h": "7a312ff52de6",
       "t": "Eine Füllebene laut Entwicklern"
     },
     "rev:texturecraft:compat.table.row[1].c[1]": {
-      "h": "ccba5f67cbfa",
-      "t": "Laut TextureCraft wird aus einem Ordner mit Maps eine Füllebene, ohne die einzelnen Masken oder Ebenen. Wir haben das nicht mit einem Painter-Export ausprobiert."
+      "h": "6b41d2e04749",
+      "t": "Laut TextureCraft wird aus einem Ordner mit Maps eine Füllebene **ohne die einzelnen Masken oder Ebenen**. Wir haben das nicht mit einem Painter-Export ausprobiert."
     },
     "rev:texturecraft:compat.table.row[2].c[0]": {
       "h": "a8d1bd49f3ba",
@@ -241,8 +241,8 @@
       "t": "Kann ich bemalte Kanten abgenutzt aussehen lassen?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "96a84942cd76",
-      "t": "**Der Generator für Kantenabnutzung kann Metall unter der Farbe sichtbar machen, ohne dass Sie jede Kante nachzeichnen müssen.** Am Kameramodell legte das Befehlszeilenwerkzeug von TextureCraft Nickel an den Linsenrändern frei.\n\nBrennen Sie das Modell zuerst ein und prüfen Sie das Einbrennen erneut, wenn sich das Modell ändert. Laut TextureCrafts Anleitung markiert eine Uhr Maps, die aktualisiert werden müssen.\n\nAuch Adobes Metal Edge Wear-Werkzeug nutzt eingebrannte Maps, um Kanten zu finden."
+      "h": "abb65a3aa221",
+      "t": "**Mit dem Generator für Kantenabnutzung können Sie Metall unter der Farbe sichtbar machen, ohne jede Kante selbst nachzuzeichnen.** Bei unserer Kamera legte die Maske Nickel entlang der Linsenränder frei.\n\nBacken Sie das Modell zuerst und überprüfen Sie den Bake erneut, wenn sich das Modell ändert. Achten Sie auf eine Uhr neben Maps, die aktualisiert werden müssen.\n\nAuch Adobes Metal Edge Wear-Tool verwendet gebackene Maps, um Kanten zu finden."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "Kann ich von Hand auf dem Modell malen?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "04056cad839c",
-      "t": "**Gut, um Markierungen zu setzen. Probieren Sie aber erst Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nAuf dem Mac erschien ein Häkchen, das wir auf die flache Textur gemalt hatten, sowohl in der exportierten Farb- als auch in der Rauheits-Map. Laut Anleitung können Sie auch direkt auf das Modell malen. Striche verlaufen über Nähte hinweg und erscheinen nicht auf der Rückseite.\n\n**Die Stiftunterstützung ist neuer als bei Painter.** In TextureCrafts Versionshinweisen wird die Druckempfindlichkeit auf Mac und Linux beschrieben. Laut Anleitung wird sie in Desktop-Browsern jedoch nicht unterstützt.\n\nEine Person sagt, es sei schwierig, die Pinselgröße mit einem Stift zu ändern, ohne gleichzeitig die Härte anzupassen. Adobe beschreibt in Painter die Druckempfindlichkeit für Größe und Fluss.\n\nWir haben in keiner der beiden Apps ein Tablet getestet."
+      "h": "17ddcbb93752",
+      "t": "**Gut, um Markierungen zu setzen. Probieren Sie aber erst Ihren eigenen Stift aus, bevor Sie sich darauf verlassen.** Sie können auf die flache Textur malen und sehen, wo der Strich auf dem Modell landet.\n\nAuf dem Mac erschien ein Häkchen, das wir auf die flache Textur gemalt hatten, sowohl in der exportierten Farb- als auch in der Rauheits-Map. TextureCraft beschreibt außerdem, wie man direkt auf dem Modell über Nahtstellen hinweg malt, ohne die Rückseite zu markieren.\n\n**Die Stiftunterstützung ist neuer als bei Painter.** In den Versionshinweisen von TextureCraft wird die Druckempfindlichkeit auf Mac und Linux beschrieben. Im Desktop-Browser schließt die Anleitung sie jedoch aus.\n\nEine Person sagt, es sei schwierig, die Pinselgröße mit einem Stift zu ändern, ohne dabei auch die Härte zu verändern. Adobe dokumentiert in Painter die Druckempfindlichkeit für Größe und Fluss.\n\nWir haben in keiner der beiden Apps ein Grafiktablett getestet."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -325,8 +325,8 @@
       "t": "Kann Claude oder ein anderer KI-Agent die Texturierung übernehmen?"
     },
     "rev:texturecraft:qa[3][1]": {
-      "h": "7a1b0a6b4ad4",
-      "t": "**Ein Agent kann Maps backen, Ebenen hinzufügen, malen und exportieren.** Wir haben TextureCrafts Befehlszeilen-Tool verwendet, um die Kamera ohne Agent zu texturieren. Adobe dokumentiert Python-Skripting für Painter."
+      "h": "5a4baeff5bc3",
+      "t": "**Ein Agent kann Maps backen, Ebenen hinzufügen, malen und exportieren.** Wir haben die Kamera ohne Agent texturiert und daher nicht geprüft, wie gut ein Agent diese Aufgabe erledigt. Adobe dokumentiert Python-Skripting für Painter."
     },
     "rev:texturecraft:qa[3][2]": {
       "h": "ad745ab45ae5",
@@ -381,24 +381,24 @@
       "t": "TextureCraft zeigt die OpenColorIO-Einstellung an, lässt Sie sie aber nicht verwenden."
     },
     "rev:texturecraft:note:pen-pressure": {
-      "h": "5845091fe02b",
-      "t": "Adobe dokumentiert die Druckempfindlichkeit für Pinselgröße und Farbfluss. In TextureCraft unterstützen Desktop-Browser keinen Stiftdruck. Die Mac- und Linux-Apps haben die Unterstützung in 0.7.3 ergänzt. Einen Stift haben wir nicht getestet."
+      "h": "7da4e484ef4f",
+      "t": "Adobe dokumentiert die Druckempfindlichkeit für Pinselgröße und Fluss. In TextureCraft unterstützen Desktop-Browser keine Druckempfindlichkeit des Stifts. Die Mac- und Linux-Apps unterstützen sie. Wir haben keinen Stift ausprobiert."
     },
     "rev:texturecraft:note:alembic-models": {
       "h": "3b125d0159bb",
       "t": "Adobe dokumentiert den Import von Alembic-Meshes. Painter und TextureCraft importieren einen einzelnen Frame. TextureCraft schließt ältere HDF5-Dateien aus. Ob Painter dieses ältere Format öffnet, ist unbekannt."
     },
     "rev:texturecraft:note:layer-masks": {
-      "h": "90a2129bfeeb",
-      "t": "Mit einer Maske können Sie eine Ebene auf einen Teil des Modells beschränken. Im Kommandozeilen-Tool von TextureCraft sorgte eine Maske dafür, dass das Leder unter dem Metalloberteil der Kamera blieb."
+      "h": "f19002f3abb6",
+      "t": "Verwenden Sie eine Maske, um eine Ebene auf einen Teil des Modells zu beschränken. Bei unserer Kamera sorgte eine Maske dafür, dass das Leder unterhalb der Metalloberseite blieb."
     },
     "rev:texturecraft:note:smart-materials": {
-      "h": "4c904d76b510",
-      "t": "Adobe dokumentiert einen Generator für Metallkantenverschleiß. Das Kommandozeilen-Tool von TextureCraft verwendete eine Kantenverschleißmaske, um rund um das Objektiv Nickel freizulegen."
+      "h": "e1d40e0a39e8",
+      "t": "Painter bietet Metal Edge Wear. In TextureCraft legte eine Maske für Kantenabnutzung Nickel rund um die Linse frei."
     },
     "rev:texturecraft:note:mesh-map-baking": {
-      "h": "25a4fc794352",
-      "t": "Beim Backen werden Details wie die Krümmung einer Oberfläche erfasst, damit eine Maske ihren Kanten folgen kann. Das Kameramodell wurde mit dem Kommandozeilen-Tool von TextureCraft gebacken."
+      "h": "e150e6dfa3c8",
+      "t": "Beim Backen werden Details wie die Krümmung einer Oberfläche erfasst, sodass eine Maske ihren Kanten folgen kann. Wir haben die Kamera gebacken, bevor wir die Ränder abgenutzt haben."
     },
     "rev:texturecraft:note:export-presets": {
       "h": "849cce6a2f13",

@@ -9,8 +9,8 @@
       "t": "2026年12月レビュー · GridCraft 0.20.0 · Microsoft Excel for Mac と比較"
     },
     "rev:gridcraft:intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft は、Excel とよく似た操作ができる無料の表計算エディターです。売上レポートを共有するなら、**Excel に戻したときも合計値と書式が保たれている必要があります**。"
+      "h": "8b133ce783fa",
+      "t": "同僚がExcelで売上レポートを開いても、**合計値や書式はそのまま保たれるでしょうか**？"
     },
     "rev:gridcraft:launch": {
       "h": "f6562fb2c2d0",
@@ -25,20 +25,20 @@
       "t": "GridCraft は Excel のレイアウトを保ち、Excel ファイルを保存できるため、覚え直すことはあまりありません。まだ新しいアプリで、Excel マクロの実行、Power Query の更新、2人での同時編集には対応していません。"
     },
     "rev:gridcraft:headline": {
-      "h": "a0cfd06d96b2",
-      "t": "Excel の使い方は、どのくらい GridCraft でも通用するでしょうか？"
+      "h": "4e4215929582",
+      "t": "Excelから乗り換えても、GridCraftは使い慣れた感じがしますか？"
     },
     "rev:gridcraft:body": {
       "h": "b6992d02f528",
       "t": "**Excelユーザーなら、リボン、数式バー、シートタブに見覚えがあるでしょう。**ファイルはパソコン内に保存され、CopilotやOneDriveは使いません。"
     },
     "rev:gridcraft:result": {
-      "h": "8824ba2bbe20",
-      "t": "リボンは数式バーの上にあり、シートのタブは下部に並んでいます。念入りに書式設定したレポートを開くと、意外な点に気づくことがあります。"
+      "h": "2ec70d73683f",
+      "t": "最初に驚くのは、売上の数字が表示されるはずの列に「#」が並ぶことかもしれません。"
     },
     "rev:gridcraft:snag": {
-      "h": "cb2085aa489c",
-      "t": "最初に気づくのはフォントかもしれません。GridCraft では代替フォントが表示されることが多く、文字の幅が広がって、狭い列が「#」で埋まる場合があります。値を変更する前に、列幅を広げてみてください。インストール済みのフォントが一覧に表示されないこともあります。"
+      "h": "ca66aa4a1ac5",
+      "t": "元のフォントがインストールされていても、GridCraftでは幅の広いフォントに置き換わることがあります。値を変更する前に、列の幅を広げてください。"
     },
     "rev:gridcraft:comparison": {
       "h": "5697d03daef4",
@@ -65,20 +65,20 @@
       "t": "GridCraft は、Excel に似たレイアウトで XLSX ファイルを扱える無料のオープンソース表計算ソフトです。マクロ、Power Query、共有ブックでは Excel と違いがあります。"
     },
     "rev:gridcraft:v.intro": {
-      "h": "c4303861e0e4",
-      "t": "GridCraft は、Excel とよく似た操作ができる無料の表計算エディターです。売上レポートを共有するなら、**Excel に戻したときも合計値と書式が保たれている必要があります**。"
+      "h": "8b133ce783fa",
+      "t": "同僚がExcelで売上レポートを開いても、**合計値や書式はそのまま保たれるでしょうか**？"
     },
     "rev:gridcraft:v.good[0]": {
       "h": "9f4811d473e9",
       "t": "**すぐに作業を始められます。** タブ、名前ボックス、数式バーは Excel と同じ位置にあるため、これまでの使い方の多くがそのまま通用します。"
     },
     "rev:gridcraft:v.good[1]": {
-      "h": "19a9689f5ede",
-      "t": "**地域別、月別に売上を集計できます。** GridCraft の Mac アプリで作った PivotTable は、Excel と同じ合計値になりました。ドキュメントには、列の残りを自動入力する Flash Fill と、答えから逆算する Goal Seek も掲載されています。"
+      "h": "483a4862c783",
+      "t": "**地域と月ごとに売上を集計します。** Mac版のピボットテーブルでは、Excelと同じ合計になりました。"
     },
     "rev:gridcraft:v.good[2]": {
-      "h": "b49342ac4333",
-      "t": "**ファイルの変換は不要です。**GridCraftはXLSXファイルを開いて保存できます。Getからインストールするバージョンでは、保存時にコピーがダウンロードされます。"
+      "h": "b17f4ade7323",
+      "t": "**変換せずにExcelファイルを開けます。** ここで保存したら、Downloadsに新しいXLSXのコピーがあるか確認してください。"
     },
     "rev:gridcraft:v.good[3]": {
       "h": "a13307270dd8",
@@ -89,8 +89,8 @@
       "t": "**フィルターをかけた行を削除すると、データが失われることがあります。** GridCraft の開発元によると、非表示の行も削除されます。フィルターが有効な間は行を削除しないでください。"
     },
     "rev:gridcraft:v.bad[1]": {
-      "h": "89d0ba08dcd6",
-      "t": "**元のファイルを残し、Excelで書式を確認してください。**ほとんどのファイルで保存後に元の状態を保てず、Save Asでも保存できなかったという報告が1件ありました。"
+      "h": "2f7d44b086c1",
+      "t": "**保存したコピーをExcelで確認してください。** ほとんどのブックで見た目が変わるか、編集内容が失われました。また、Save Asを使ってもCSVファイルを保存できなかった人がいました。"
     },
     "rev:gridcraft:v.bad[2]": {
       "h": "0e12f21870e3",
@@ -117,8 +117,8 @@
       "t": "コマンドラインツールでは、編集できた.xlsmファイル6個のマクロが保持され、シートが保護された7個目は編集できませんでした。Webエディターでは、マクロなしの.xlsxとして計算ツールを1つ保存しました。"
     },
     "rev:gridcraft:method[2][0]": {
-      "h": "f7ea2ceb7370",
-      "t": "サイズレポートには、展開時に512 MBを超えたシートが原因で拒否された74 MBのファイル、正常に開いた100 MBのファイル、および8.4百万セルの入力済みシートが開いたことが記されています。日付フィールドとフィルター済み行に関するレポートはGridCraft 0.20.0に関するものです。"
+      "h": "15d8b58e2cb7",
+      "t": "サイズの報告には、ファイルサイズが74 MBで、シートを展開したサイズが512 MBを超えたため拒否されたケース、100 MBのファイルが開いたケース、入力済みセルが8.4 million個あるシートが開いたケースが含まれています。ピボットテーブルの画像、日付フィールドの報告、フィルター後の行の報告は、GridCraft 0.20.0に関するものです。画像にはWebエディターが写っています。合計値はMacアプリで確認しました。"
     },
     "rev:gridcraft:method[3][0]": {
       "h": "aa002ef2757e",
@@ -149,8 +149,8 @@
       "t": "GridCraft と Excel で同じファイルを使えますか？"
     },
     "rev:gridcraft:compat.body": {
-      "h": "534f7cbdfa69",
-      "t": "あるユーザーは、画像入りのブックで Excel に**修復を促すメッセージが表示された**と報告しています。別のユーザーのテストでは、GridCraft のコマンドラインツールの初期バージョンで保存したファイルの一部を Excel で開けませんでした。\n\nGridCraft のドキュメントによると、保存時にスライサーとタイムラインは削除されます。"
+      "h": "71e197b5386b",
+      "t": "**ファイルを送る前に、画像とフィルターをExcelで確認してください。** 画像のあるブックで修復を求めるメッセージが表示された人がいました。\n\nGridCraftによると、保存するとスライサーとタイムラインが削除されます。別の調査では、初期のコマンドライン版で保存した一部のファイルをExcelで開けませんでした。"
     },
     "rev:gridcraft:compat.evidence": {
       "h": "dab962d7769c",
@@ -177,40 +177,40 @@
       "t": "20個中6個で問題なし"
     },
     "rev:gridcraft:compat.table.row[0].c[1]": {
-      "h": "e0c4d7a4171f",
-      "t": "Web 版で保存したコピーのうち6個は、編集内容が保たれ、両方のアプリで正しく表示されました。Mac アプリで保存した PivotTable は、合計値は正しく Excel で開きましたが、ドル記号が消えていました。"
+      "h": "5dfdf349e652",
+      "t": "編集内容が保持され、両方のアプリで正しく表示されたブックは6つだけでした。Macで別ファイルとして保存したピボットテーブルは、Excelで合計を保持しましたが、ドル記号が消えました。"
     },
     "rev:gridcraft:compat.table.row[1].c[0]": {
       "h": "d2975b6a34a9",
       "t": "ファイル形式によって異なります"
     },
     "rev:gridcraft:compat.table.row[1].c[1]": {
-      "h": "61c8d3df13fd",
-      "t": "マクロを実行するなら Excel を使い続けましょう。ウェブ版では、ある計算ツールの .xlsx コピーから**マクロが失われました**。コマンドラインツールでは、編集できた6個すべての .xlsm ファイルでマクロが保持されました。"
+      "h": "17f02a939a78",
+      "t": "計算ツールをここで.xlsxとして保存すると、**マクロが失われました**。別のコマンドラインツールで編集した6つの.xlsmファイルでは、マクロがすべて保持されました。"
     },
     "rev:gridcraft:compat.table.row[2].c[0]": {
       "h": "578e75647774",
       "t": "開けますが、保存時に保護が失われます"
     },
     "rev:gridcraft:compat.table.row[2].c[1]": {
-      "h": "08249f980c77",
-      "t": "GridCraft のドキュメントには、パスワードを使ってブックを開けるとありますが、**保存したコピーではその保護が失われます**。非公開の情報を共有する前に、Excel でパスワードを設定し直してください。"
+      "h": "cdeefaefb4e5",
+      "t": "GridCraftによると、パスワードを使ってファイルを開けますが、**保存したコピーではその保護が失われます**。共有する前に、Excelでパスワードを設定し直してください。"
     },
     "rev:gridcraft:compat.table.row[3].c[0]": {
       "h": "e51bc6bfa42d",
       "t": "一部が失われますが、XLSX として保存できます"
     },
     "rev:gridcraft:compat.table.row[3].c[1]": {
-      "h": "3b2bd341374e",
-      "t": "GridCraft のドキュメントによると、グラフ、画像、コメントは引き継がれません。"
+      "h": "fe497a4dbaf2",
+      "t": "GridCraftによると、グラフ、画像、コメントは引き継がれません。"
     },
     "rev:gridcraft:story:formulas.heading": {
       "h": "62eff5abe43b",
       "t": "GridCraft で数式は使えますか？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "409dd76d5ac3",
-      "t": "**小さな価格リストでは、XLOOKUPの結果はGridCraftのMacアプリとExcelで同じでした。**"
+      "h": "838fc74304f7",
+      "t": "GridCraft for Macでは、短い価格リストの**XLOOKUPでExcelと同じ価格が返されました**。"
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -225,152 +225,140 @@
       "t": "同じ答えが表示された、Microsoft Excel の同じ XLOOKUP 数式"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "331fc3170f11",
-      "t": "GridCraftのドキュメントでは、Excelの523個の関数のうち505個が動作するとされています。SUM、IF、COUNTIF、FILTER、UNIQUE、LETなどが含まれます。"
+      "h": "9c93b21abfe3",
+      "t": "GridCraftでは、"
+    },
+    "rev:gridcraft:story:formulas.b[2].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "Excelの523個の関数のうち505個"
+    },
+    "rev:gridcraft:story:formulas.b[2].t[2]": {
+      "h": "17425e257739",
+      "t": "が使えると案内されています。SUM、IF、COUNTIF、FILTER、UNIQUE、LETなどが含まれます。"
     },
     "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "2ad649141c82",
-      "t": "不足している機能の多くは、STOCKHISTORYやWEBSERVICEなど外部データに関するものです。ExcelのPython機能もどちらにも対応していません。"
+      "h": "e3ec406e823c",
+      "t": "GridCraftでは、列の続きを入力するフラッシュフィルや、結果から逆算するゴールシークも使えると案内されています。対応していない関数の多くは、STOCKHISTORYやWEBSERVICEなど外部データに関するものです。ExcelのPythonも動作しません。"
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "9999a9ded380",
-      "t": "**テキストとして保存された数値と日付を確認してください。**GridCraftが地域設定を無視し、警告も表示しなかったという報告がありました。"
+      "h": "2cf819de7ae9",
+      "t": "**合計を信頼する前に、日付と小数点のカンマを確認してください。** GridCraftが警告なしに"
+    },
+    "rev:gridcraft:story:formulas.b[4].t[1]": {
+      "h": "5219da002398",
+      "t": "地域設定を無視した"
+    },
+    "rev:gridcraft:story:formulas.b[4].t[2]": {
+      "h": "7149fefb2520",
+      "t": "という報告がありました。"
     },
     "rev:gridcraft:story:formulas.b[5].t[0]": {
-      "h": "a798c7c81d5f",
-      "t": "その報告では、GridCraftがドイツ式の小数表記107,689を1000倍大きい数値として読み取り、1/4を4月1日ではなく1月4日と解釈しました。数式名は英語でのみ使えるため、通常SUMMEと入力する場合もSUMを使ってください。"
-    },
-    "rev:gridcraft:story:formulas.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "情報源："
-    },
-    "rev:gridcraft:story:formulas.credit[1]": {
-      "h": "1172f0e1e957",
-      "t": "GridCraft の関数一覧"
-    },
-    "rev:gridcraft:story:formulas.credit[2]": {
-      "h": "6201111b83a0",
-      "t": "と"
-    },
-    "rev:gridcraft:story:formulas.credit[3]": {
-      "h": "1501c9b5a177",
-      "t": "ヨーロッパの数値と日付に関するレポート"
-    },
-    "rev:gridcraft:story:formulas.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "5234c2877741",
+      "t": "その報告では、GridCraftがドイツ式の「107,689」を1,000倍大きい数として読み取り、「1/4」を4月1日ではなく1月4日として扱いました。数式名は英語で入力する必要があるため、普段SUMMEを使っていてもSUMと入力してください。"
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
       "t": "Excel のマクロは引き続き動作しますか？"
     },
     "rev:gridcraft:story:macros.b[0].t[0]": {
-      "h": "93ff7cb10315",
-      "t": "**Excelマクロを使う場合は、Excelを使い続けましょう。**GridCraftのドキュメントによると、独自の簡単なマクロは記録できますが、Excelマクロは実行できません。"
+      "h": "c6471a904d87",
+      "t": "**GridCraftではExcelのマクロを実行できません。** 代わりに、独自の"
+    },
+    "rev:gridcraft:story:macros.b[0].t[1]": {
+      "h": "65fd9c93826b",
+      "t": "簡単なマクロを記録する機能"
+    },
+    "rev:gridcraft:story:macros.b[0].t[2]": {
+      "h": "dcae6737083b",
+      "t": "が用意されています。"
     },
     "rev:gridcraft:story:macros.b[1].t[0]": {
-      "h": "e4c26578e077",
-      "t": "元のファイルを残してください。Web版では、マクロなしの.xlsxファイルとしてマクロ計算ツールが保存されました。"
+      "h": "e65810c61d82",
+      "t": "計算ツールをここで保存すると、マクロのない"
+    },
+    "rev:gridcraft:story:macros.b[1].t[1]": {
+      "h": "5103585525ce",
+      "t": ".xlsxのコピー"
+    },
+    "rev:gridcraft:story:macros.b[1].t[2]": {
+      "h": "14cc392c2309",
+      "t": "が作成されました。元の.xlsmファイルは残しておいてください。"
     },
     "rev:gridcraft:story:macros.b[2].t[0]": {
-      "h": "8911ff0af55f",
-      "t": "コマンドラインツールでは、編集できたファイルのマクロは保持されましたが、保護されたシートは編集できませんでした。Excelでマクロが引き続き実行できるか、デスクトップエディターでマクロが保持されるかは確認していません。"
-    },
-    "rev:gridcraft:story:macros.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "出典: "
-    },
-    "rev:gridcraft:story:macros.credit[1]": {
-      "h": "49c71de71f13",
-      "t": "GridCraftのファイル形式について"
-    },
-    "rev:gridcraft:story:macros.credit[2]": {
-      "h": "6201111b83a0",
-      "t": "と"
-    },
-    "rev:gridcraft:story:macros.credit[3]": {
-      "h": "b967f55ad207",
-      "t": "独自のマクロについて"
-    },
-    "rev:gridcraft:story:macros.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "43cc1450c937",
+      "t": "自動編集では、GridCraftのコマンドラインツールは6つのブックでマクロを保持しましたが、保護されたシートは処理できませんでした。Excelでマクロが引き続き動作するか、GridCraftのデスクトップアプリでマクロが保持されるかは確認していません。"
     },
     "rev:gridcraft:story:pivottables.heading": {
       "h": "759894ffa10d",
       "t": "GridCraft で PivotTable を作成できますか？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "d63a3e0041d6",
-      "t": "**GridCraftでは、売上を月別、地域別に集計できます。**Mac版で合計を確認し、画像にはWeb版のレイアウトを掲載しています。"
+      "h": "6e92bf8fde24",
+      "t": "**はい。ただし、GridCraftの日付のグループ化方法を確認してください。** Macでの売上合計は、日付を手動でグループ化するとExcelと一致しました。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "4f1adba29c60",
-      "t": "GridCraftの合計はExcelと一致しましたが、日付のグループ化は手動で行う必要がありました。Excelは自動でグループ化しましたが、GridCraftは最初、日付を金額のように合計していました。"
+      "h": "aef5c858f6b4",
+      "t": "Excelでは売上が月ごとに自動でグループ化されました。GridCraftでは最初、日付が金額のように追加されました。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "76788e3c708f",
       "t": "Web版0.20.0のピボットテーブル。売上を地域別、月別に集計し、横にフィールド一覧を表示"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
-      "h": "2895305bfa2a",
-      "t": "Web版0.20.0"
+      "h": "b836dd101247",
+      "t": "Web版の画面"
     },
     "rev:gridcraft:story:pivottables.b[3].t[0]": {
-      "h": "78389c5b36f8",
-      "t": "別の報告では、日付フィールドをドラッグしても動作しなかったとのことです。売上がどのようにグループ化されるか確認する時間を見込んでください。"
+      "h": "08d151a31154",
+      "t": "日付フィールドを"
+    },
+    "rev:gridcraft:story:pivottables.b[3].t[1]": {
+      "h": "f4f71e527a52",
+      "t": "ドラッグして配置できなかった"
+    },
+    "rev:gridcraft:story:pivottables.b[3].t[2]": {
+      "h": "e41ecd45dcdb",
+      "t": "という人がいました。締め切り前にグループ化を設定する時間を確保してください。"
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
       "t": "Mac版の比較で使用した売上180件を地域別、月別に表示するMicrosoft Excel"
     },
     "rev:gridcraft:story:pivottables.b[5].t[0]": {
-      "h": "b3e9d71ef19f",
-      "t": "GridCraftのドキュメントには計算フィールドとピボットグラフが記載されていますが、**ピボットテーブルのスライサー、計算アイテム、値によるフィルターには対応していません。**"
+      "h": "9c93b21abfe3",
+      "t": "GridCraftでは、"
     },
-    "rev:gridcraft:story:pivottables.b[6].t[0]": {
-      "h": "4e45d5460b57",
-      "t": "**Excelでファイルを再確認してください。**GridCraftのMacアプリで保存したピボットテーブルは数値を正しく保持しましたが、ドル記号が消えました。"
+    "rev:gridcraft:story:pivottables.b[5].t[1]": {
+      "h": "4cc939cc801b",
+      "t": "集計フィールド"
     },
-    "rev:gridcraft:story:pivottables.b[7].t[0]": {
-      "h": "67ce0982915f",
-      "t": "ExcelでDistinct Countを更新すると、通常のCountに変わります。元データが変わっていなくても合計が増えることがあります。"
+    "rev:gridcraft:story:pivottables.b[5].t[2]": {
+      "h": "6201111b83a0",
+      "t": "と"
     },
-    "rev:gridcraft:story:pivottables.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "出典: "
-    },
-    "rev:gridcraft:story:pivottables.credit[1]": {
-      "h": "ccfadd78b3be",
-      "t": "ピボットテーブルの機能"
-    },
-    "rev:gridcraft:story:pivottables.credit[2]": {
-      "h": "d03502c43d74",
-      "t": "、"
-    },
-    "rev:gridcraft:story:pivottables.credit[3]": {
-      "h": "8ffec86c9136",
+    "rev:gridcraft:story:pivottables.b[5].t[3]": {
+      "h": "904369448307",
       "t": "ピボットグラフ"
     },
-    "rev:gridcraft:story:pivottables.credit[4]": {
-      "h": "d03502c43d74",
-      "t": "、"
+    "rev:gridcraft:story:pivottables.b[5].t[4]": {
+      "h": "1dd5a506df2d",
+      "t": "が使えると案内されています。ピボットテーブルにスライサーや計算アイテムを追加したり、値でフィルターしたりすることはできません。"
     },
-    "rev:gridcraft:story:pivottables.credit[5]": {
-      "h": "40d111f6881a",
-      "t": "既知の問題"
+    "rev:gridcraft:story:pivottables.b[6].t[0]": {
+      "h": "ec1b31835807",
+      "t": "**Excelに戻して合計と書式を確認してください。** GridCraft for Macで作成したピボットテーブルは数値を保持しましたが、ドル記号が消えました。"
     },
-    "rev:gridcraft:story:pivottables.credit[6]": {
-      "h": "6201111b83a0",
-      "t": "、"
+    "rev:gridcraft:story:pivottables.b[7].t[0]": {
+      "h": "c5388903b2b6",
+      "t": "Excelで"
     },
-    "rev:gridcraft:story:pivottables.credit[7]": {
-      "h": "506d284d929c",
-      "t": "個別の数を数える機能のコード"
+    "rev:gridcraft:story:pivottables.b[7].t[1]": {
+      "h": "da0434dad6e1",
+      "t": "個別のカウント"
     },
-    "rev:gridcraft:story:pivottables.credit[8]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+    "rev:gridcraft:story:pivottables.b[7].t[2]": {
+      "h": "c5819f7c9326",
+      "t": "を更新すると、通常のカウントに変わります。元データが変わっていなくても、合計が増えることがあります。"
     },
     "rev:gridcraft:story:compare-and-reshape.heading": {
       "h": "63d8df8e1ba9",
@@ -385,8 +373,16 @@
       "t": "グラフはクライアントに見せられる状態ですか？"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
-      "h": "d6e9329536ef",
-      "t": "**自分の数値を扱うには十分ですが、クライアント向けのグラフはExcelで仕上げましょう。**一般的な縦棒、折れ線、円グラフを使えます。GridCraftのドキュメントにはツリーマップ、ファネル、ウォーターフォールも記載されています。"
+      "h": "64101fdbc845",
+      "t": "**目盛りが重要な顧客向けグラフは、Excelで仕上げてください。** GridCraftでは日常的な棒グラフ、折れ線グラフ、円グラフを作成でき、"
+    },
+    "rev:gridcraft:story:charts.b[0].t[1]": {
+      "h": "c51f3ffd43d0",
+      "t": "ツリーマップ、ファネル、ウォーターフォール"
+    },
+    "rev:gridcraft:story:charts.b[0].t[2]": {
+      "h": "5d8dd6573731",
+      "t": "にも対応していると案内されています。"
     },
     "rev:gridcraft:story:charts.b[1].t[0]": {
       "h": "f5f02c3cd3a9",
@@ -396,57 +392,41 @@
       "h": "6257e6dd4f2c",
       "t": "GridCraftで作成した架空の四半期売上ダッシュボード。地域別テーブル、データバー、スパークライン、縦棒グラフ、円グラフを表示"
     },
-    "rev:gridcraft:story:charts.credit[0]": {
-      "h": "c707ee4ecc24",
-      "t": "出典: "
-    },
-    "rev:gridcraft:story:charts.credit[1]": {
-      "h": "c4a6000a1c30",
-      "t": "GridCraftのグラフに関するドキュメント"
-    },
-    "rev:gridcraft:story:charts.credit[2]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
-    },
     "rev:gridcraft:story:big-files.heading": {
       "h": "c1b2e08ca1aa",
       "t": "GridCraft は大きなブックを扱えますか？"
     },
     "rev:gridcraft:story:big-files.b[0].t[0]": {
-      "h": "34b6f812cc8f",
-      "t": "**乗り換える前に、いちばん大きなブックを試してください。**GridCraftの開発元は、大きいファイルや数式の多いファイルは開くのに数分かかったり、開けなかったりする場合があると説明しています。"
+      "h": "700a5e54d2fb",
+      "t": "**乗り換える前に、最も大きなブックを試してください。** GridCraftによると、数式が多いファイルや大きなシートは、"
+    },
+    "rev:gridcraft:story:big-files.b[0].t[1]": {
+      "h": "335088a11863",
+      "t": "開くのに数分かかったり、読み込めなかったりする"
+    },
+    "rev:gridcraft:story:big-files.b[0].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "ことがあります。"
     },
     "rev:gridcraft:story:big-files.b[1].t[0]": {
-      "h": "1bd5b8ff6b46",
-      "t": "ファイルサイズだけでは、開けるかどうか判断できません。ブック全体が小さくても、展開後に1つのシートがGridCraftの上限を超えることがあります。"
+      "h": "9f227da0a974",
+      "t": "ファイルサイズだけでは、開けるかどうかはわかりません。入力済みのセルが"
     },
-    "rev:gridcraft:story:big-files.credit[0]": {
-      "h": "949b2bad4e06",
-      "t": "出典: "
+    "rev:gridcraft:story:big-files.b[1].t[1]": {
+      "h": "be7fa91a1e40",
+      "t": "入力済みセルが8.4 million個"
     },
-    "rev:gridcraft:story:big-files.credit[1]": {
-      "h": "ea2ef654f714",
-      "t": "8.4 million 個のセルがあるブック"
+    "rev:gridcraft:story:big-files.b[1].t[2]": {
+      "h": "3333acb86904",
+      "t": "シートを開けた人がいる一方、74 MBのブックは、シートを展開すると512 MBを超えたため"
     },
-    "rev:gridcraft:story:big-files.credit[2]": {
-      "h": "d03502c43d74",
-      "t": "、"
-    },
-    "rev:gridcraft:story:big-files.credit[3]": {
-      "h": "52d0aae50cb5",
+    "rev:gridcraft:story:big-files.b[1].t[3]": {
+      "h": "40caef2f118c",
       "t": "サイズ制限"
     },
-    "rev:gridcraft:story:big-files.credit[4]": {
-      "h": "6201111b83a0",
-      "t": "、"
-    },
-    "rev:gridcraft:story:big-files.credit[5]": {
-      "h": "40d111f6881a",
-      "t": "既知の問題"
-    },
-    "rev:gridcraft:story:big-files.credit[6]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+    "rev:gridcraft:story:big-files.b[1].t[4]": {
+      "h": "7d77f961fea8",
+      "t": "シート1枚の展開後サイズが512 MBを超えたため。"
     },
     "rev:gridcraft:qa[0][0]": {
       "h": "ec4a5d53748f",
@@ -457,16 +437,16 @@
       "t": "**先にフィルターを解除してください。**GridCraftの開発元によると、選択した行の間にある非表示の行も削除されます。Excelでは非表示の行は残ります。GridCraftのフィルターメニューから並べ替えた場合は、順序を確認してください。変更されないことがあります。"
     },
     "rev:gridcraft:qa[0][2]": {
-      "h": "f5469cc93b09",
-      "t": "GridCraft 0.20.0の既知の問題"
+      "h": "4e0612daa54e",
+      "t": "フィルターと並べ替えに関する既知の問題"
     },
     "rev:gridcraft:qa[1][0]": {
       "h": "74e2fcff6c4a",
       "t": "GridCraftはコードを日付に変換しますか？"
     },
     "rev:gridcraft:qa[1][1]": {
-      "h": "f92007afcce6",
-      "t": "**場合によります。**Webエディターにコードを入力したところ、1-2は日付に変わり、MAR1はテキストのままで、00123の先頭のゼロは消えました。先頭にアポストロフィを付けると、1-2と00123は入力したとおりに保持されました。同じコードが入ったCSVファイルを開くと、GridCraftは1-2と00123を再び変更しました。"
+      "h": "758d4eeb104b",
+      "t": "**はい。先頭のゼロも消えることがあります。** ここに「1-2」と入力すると日付に変わり、「00123」はゼロが消え、「MAR1」は文字列のままになりました。\n\n入力時に先頭にアポストロフィを付けると、「1-2」と「00123」はどちらもそのまま保持されました。CSVを開くと、どちらのコードも再び変わりました。"
     },
     "rev:gridcraft:qa[1][2]": {
       "h": "ca0525df069c",
@@ -489,8 +469,8 @@
       "t": "GridCraftでパスワード保護された古いXLSファイルを開けますか？"
     },
     "rev:gridcraft:qa[3][1]": {
-      "h": "0f4ebb011366",
-      "t": "**開けますが、保存したファイルは元と異なります。**GridCraftのドキュメントによると、パスワードを入力すればブックを開けますが、保存したファイルからは保護が解除されます。非公開の情報を共有する前に、Excelでパスワードをかけ直してください。また、古いXLSファイルはグラフ、画像、コメントが失われた状態で開き、XLSXとして保存されると説明されています。"
+      "h": "8bbfa6168413",
+      "t": "**はい。ただし、保存したコピーではパスワード保護が失われます。** 個人情報を含むファイルを共有する前に、Excelでパスワードを設定し直してください。\n\nGridCraftによると、古いXLSファイルはグラフ、画像、コメントなしで開きます。保存時にはXLSXになります。"
     },
     "rev:gridcraft:qa[3][2]": {
       "h": "1ab0aa3479d6",
@@ -501,8 +481,8 @@
       "t": "GridCraftがクラッシュしたら、作業内容は失われますか？"
     },
     "rev:gridcraft:qa[4][1]": {
-      "h": "3f18f3daae22",
-      "t": "**失われる可能性があります。**先にXLSX形式のコピーを保存してください。GridCraftのWeb版では、保存したファイルがダウンロードにあるか確認しましょう。10月には、GridCraftが確認なしに終了して作業内容を失ったユーザーがいました。クラッシュ後にどの程度復元されるかはテストしていないため、こまめに保存してください。"
+      "h": "9c168171cf44",
+      "t": "**XLSXのコピーを別に保存して、Downloadsを確認してください。** 10月には、GridCraftが確認なしに終了し、作業内容を失った人がいました。クラッシュ後に何が復元されるかは確認していません。"
     },
     "rev:gridcraft:qa[4][2]": {
       "h": "209012f27ef1",
@@ -513,8 +493,8 @@
       "t": "GridCraftで表計算シートを印刷できますか？"
     },
     "rev:gridcraft:qa[5][1]": {
-      "h": "090e4cf81f93",
-      "t": "**印刷できるかどうかはエディションによって異なります。**Agent-Native Desktopで「印刷」を押しても何も起きませんでした。同じWeb版ではChromeの印刷画面が開きました。"
+      "h": "f80ad0321f88",
+      "t": "**ChromeではPrintをクリックするとダイアログが開きましたが、Agent-Native Desktopでは何も起きませんでした。** どちらも同じバージョンのGridCraftを使っていました。"
     },
     "rev:gridcraft:qa[5][2]": {
       "h": "4d78504ace44",
@@ -609,8 +589,8 @@
       "t": "Hacker News、2025年"
     },
     "rev:gridcraft:note:excel-macros": {
-      "h": "4f8f19abb559",
-      "t": "GridCraft では Excel マクロを実行できません。コマンドラインツールで編集したファイルでは、マクロはそのまま残りました。"
+      "h": "39b48ddb8eeb",
+      "t": "GridCraftではExcelのマクロを実行できません。計算ツールを.xlsxとして保存すると、マクロが削除されました。"
     },
     "rev:gridcraft:note:importing-and-cleaning-data-on-repeat": {
       "h": "ca971824075a",
@@ -625,8 +605,8 @@
       "t": "GridCraft の Mac アプリで作った PivotTable の合計は Excel と一致しました。保存したコピーを Excel で開くと、数値は正しいままでしたが、ドル記号が消えていました。"
     },
     "rev:gridcraft:note:charts-that-follow-your-data": {
-      "h": "e8791e00a7d4",
-      "t": "どちらのアプリでも一般的なグラフを作れます。GridCraft のドキュメントによると、誤差範囲の追加や軸の範囲設定はできません。"
+      "h": "0a2432b049d0",
+      "t": "どちらも一般的なグラフを作成できます。GridCraft には、エラーバーを追加したり、軸の端点を設定したりする機能はありません。"
     },
     "rev:gridcraft:note:opens-and-saves-excel-files": {
       "h": "ac3152377b00",
@@ -755,6 +735,54 @@
     "orig:excel:st:pivottable-totals.img[1].alt": {
       "h": "645992b16433",
       "t": "GridCraft のウェブ版で表示した同じ PivotTable。総合計は同じく $147,567"
+    },
+    "rev:gridcraft:note:print-sheet": {
+      "h": "8e512f16b964",
+      "t": "Excel では、印刷範囲、向き、倍率を選べます。Chrome 版の GridCraft では、選択範囲の印刷、横向き、シートを1ページに収める設定ができました。Agent-Native Desktop では、印刷を押しても何も起きませんでした。"
+    },
+    "rev:gridcraft:note:csv": {
+      "h": "19677e747083",
+      "t": "どちらも CSV ファイルを編集できる列に分けて開きます。GridCraft は区切り文字と文字コードを推測するため、列や文字が正しく表示されているか確認してください。"
+    },
+    "rev:gridcraft:note:tables": {
+      "h": "2d2f7b40f16c",
+      "t": "どちらも合計行を追加できます。GridCraft では、表のすぐ下に直接入力しても、新しい行は表に追加されませんでした。"
+    },
+    "rev:gridcraft:note:split-column": {
+      "h": "17f0d7fe7d2a",
+      "t": "どちらも、フルネームの列を名と姓に一度で分けられます。"
+    },
+    "rev:gridcraft:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "どちらも数値、日付、通貨の表示形式を設定し、セルの色や罫線を変更できます。"
+    },
+    "rev:gridcraft:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "どちらも、スクロール中に見出し行と先頭列を固定して表示できます。"
+    },
+    "rev:gridcraft:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "どちらのアプリでも、シートの追加、移動、コピーができます。あるシートの数式から、別のシートの値を参照できます。"
+    },
+    "rev:gridcraft:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "どちらも、セルの値が設定したしきい値を超えたときに色を変えられます。"
+    },
+    "rev:gridcraft:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "どちらも、別のリストから商品の価格など、完全一致する値を検索できます。"
+    },
+    "rev:gridcraft:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "どちらも、複数の条件を使った計算に SUMIFS、COUNTIFS、AVERAGEIFS を利用できます。"
+    },
+    "rev:gridcraft:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "どちらのアプリでも、入力できる値をリストや数値範囲に制限できます。"
+    },
+    "rev:gridcraft:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "どちらのアプリでも、範囲に一度名前を付ければ、数式でその名前を使えます。"
     }
   }
 }

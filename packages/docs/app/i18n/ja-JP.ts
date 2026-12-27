@@ -832,9 +832,9 @@ const jaJP = {
       "svgedit-merge-shades":
         "似た塗りの色をプレビューで確認して、まとめる色を選べます。変更は一度に元に戻せます。",
       "graphviz-trace-branch":
-        "描画されたノードを右クリックすると、DOT ソースを書き換えずに到達不能なノードを暗く表示します。Escape キーで解除します。",
+        "DOT ソースを書き換えずに、選択したノードから到達できないノードを確認できます。",
       "graphviz-shortest-route":
-        "開始ノードを右クリックして目的地をクリックすると、辺の数が最も少ない経路が強調表示されます。",
+        "2 つのノード間で辺の数が最も少ない経路を確認できます。",
       "jsoncrack-create-patch":
         "JSONの2つのバージョンを比べ、変更点をパッチとしてコピーまたはダウンロードできます。",
       "jsoncrack-find-outliers":
@@ -1033,7 +1033,7 @@ const jaJP = {
       "openpencil-merge-shades":
         "アイコン一式の中から似た塗りや線を、各グループで最もよく使われている色合いにそろえます。",
       "openpencil-simulate-colorblindness":
-        "塗りを1つも変えずに、グラフのどの赤い線と緑の線が区別できなくなるかを確認できます。",
+        "色の感じ方が異なる人にデザインがどう見えるかをプレビューできます。",
       "openslide-print-handouts":
         "PDFの各ページに、スライドを3枚と罫線付きのメモ欄を並べます。",
       "pdfcraft-find-duplicates":
@@ -1527,10 +1527,6 @@ const jaJP = {
     noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
     threeRecent:
       "最近の利用者の体験談は3件だけで、評価に必要な件数に達しませんでした。",
-    fiveRecent:
-      "最近の利用者の体験談は5件だけで、評価に必要な件数に達しませんでした。",
-    graphvizSearch:
-      "Graphviz に関する感想は見つかりましたが、このウェブエディターを使った人の最近の体験談は見つかりませんでした。",
     designSearch:
       "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
     noReports: "このサンプルで集計したレポートはありません。",
@@ -4436,7 +4432,7 @@ const jaJP = {
   },
   speed: {
     imageShrinkersTimed:
-      "SquooshとMAZANOKEの速度は5,100万画素の写真で計測し、どちらのグレードもPNGの作業で決まりました。Squooshは約2秒、MAZANOKEは約1分45秒でしたが、Squooshはすべてのピクセルを保ち、MAZANOKEは色数を減らします。この作業を除くと、SquooshはC、MAZANOKEはAになり、MAZANOKEの総合もDではなくCになります。計測したのはsquoosh.appで、当サイトの「入手」ボタンでインストールされる、少し変更された版ではありません。TinyPNGはこのテストに含まれていません。",
+      "SquooshとMAZANOKEの速度は5,100万画素の写真で計測し、どちらのグレードもPNGの作業で決まりました。Squooshは約2秒、MAZANOKEは約1分45秒でしたが、Squooshはすべてのピクセルを保ち、MAZANOKEは色数を減らします。この作業を除くと、SquooshはC、MAZANOKEはAになります。計測したのはsquoosh.appで、当サイトの「入手」ボタンでインストールされる、少し変更された版ではありません。TinyPNGはこのテストに含まれていません。",
     pictureAppsTimed:
       "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。計測したのは、開発元が公開している2026年12月16日時点のコードのComfyUIで、当サイトの「入手」ボタンでインストールされる変更版ではありません。Midjourneyはこのテストに含まれていません。",
     separateTests:

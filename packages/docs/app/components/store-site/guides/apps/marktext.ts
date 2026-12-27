@@ -1,3 +1,4 @@
+import { marktextPerformance } from "../marktext-zettlr-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -27,9 +28,10 @@ export const marktext: AppGuide = {
   edition: "Tested December 2026 on Linux. Not opened on a Mac",
   speed:
     "Timed on Linux against Zettlr, three rounds each. Typora wasn't in this test.",
+  performanceText: marktextPerformance,
   performance:
     "**MarkText exported the book as HTML in under half a second and as PDF in about 1.8 seconds, but cutting the whole book and saving took about 3.6 seconds.** Zettlr took about 4.6 seconds for HTML and 5.7 for PDF, and cut and saved in about 0.3 seconds. We timed both on Linux; Typora wasn't in this test.",
-  choice: "A free, open-source editor built on Typora’s idea",
+  choice: "A free, open-source Typora alternative for Markdown editing",
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
   window: {
@@ -242,14 +244,14 @@ export const marktext: AppGuide = {
   reports: [
     {
       name: "MarkText",
-      love: "**Writing in MarkText.** One person who switches between VS Code and MarkText says it does the job perfectly.",
+      love: "**Writing in MarkText.** One person uses it daily for notes in a folder synced with Git.",
       miss: "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds.",
       quotes: [
         {
-          text: "I switch between VS Code and MarkText. It does the job perfectly.",
-          emphasis: "It does the job perfectly",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=44097718",
+          text: "MarkText 0.21.1 is a huge step forward, thank you! I use it daily for note-taking on a Git-synced folder of Markdown files.",
+          emphasis: "I use it daily for note-taking",
+          source: "GitHub, 2026",
+          href: "https://github.com/marktext/marktext/issues/5696",
         },
         {
           text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",

@@ -21,24 +21,24 @@
       "t": "¿Cuánto de mi rutina de dibujo en AutoCAD puedo seguir usando?"
     },
     "rev:cadcraft:body": {
-      "h": "9cf2d14336bd",
-      "t": "**Puedes seguir escribiendo comandos, dibujar a tamaño real y organizar un plano en capas.** El mayor cambio está en cómo intercambias dibujos, porque la edición web necesita un DXF en vez de un DWG."
+      "h": "fabf858554f8",
+      "t": "**Puede seguir escribiendo comandos y dibujando a tamaño completo.** También puede organizar un plano por capas, pero la aplicación disponible aquí necesita archivos DXF en lugar de DWG."
     },
     "rev:cadcraft:result": {
       "h": "29d06b0780eb",
       "t": "CADCraft ofrece DXF 2000 a 2018 como opciones para guardar, así que necesitarás otra herramienta si el taller exige R12. Pide un PDF de cada hoja para comprobar la escala y la ubicación de las notas."
     },
     "rev:cadcraft:snag": {
-      "h": "76a591b2e907",
-      "t": "**Revise las notas que señalan varios lugares.** La documentación de CADCraft advierte que las flechas separadas que llevan a una misma nota pueden fusionarse."
+      "h": "ca84d16e43f8",
+      "t": "**Revise las notas que apuntan a varios lugares.** Las flechas separadas que llevan a la misma nota pueden unirse."
     },
     "rev:cadcraft:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "cacd721dc002",
-      "t": "**Siga con AutoCAD si gestiona planos en varias hojas.** CADCraft admite vistas a escala en hojas individuales, pero carece del Administrador de conjuntos de hojas y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLas puntuaciones de DWG, tablas vinculadas y dibujos vinculados incluyen la aplicación de escritorio de CADCraft. La versión web no permite adjuntar dibujos vinculados."
+      "h": "610cc8f57ce3",
+      "t": "**Quédese con AutoCAD si gestiona planos entre varios dibujos.** CADCraft admite vistas a escala en planos individuales, pero carece de Sheet Set Manager y eTransmit de AutoCAD para recopilar archivos vinculados.\n\nLas puntuaciones de DWG, tablas vinculadas y dibujos vinculados incluyen la aplicación de escritorio de CADCraft. La aplicación disponible aquí no puede adjuntar dibujos vinculados."
     },
     "rev:cadcraft:takeaway": {
       "h": "9ef531d704e2",
@@ -53,8 +53,8 @@
       "t": "La app web gratuita de CADCraft sirve para planos DXF que no vayan a volver a AutoCAD. Mantenga AutoCAD si sus clientes necesitan recibir dibujos editables, modelos 3D o conjuntos de planos vinculados."
     },
     "rev:cadcraft:v.intro": {
-      "h": "659d6e85bae3",
-      "t": "CADCraft es una aplicación gratuita para dibujar planos 2D. Si un cliente le envía un dibujo para revisarlo, **¿puede devolvérselo en un formato que todavía pueda editar?**"
+      "h": "0a5434ab3885",
+      "t": "Un cliente le envía un dibujo de AutoCAD para hacer un pequeño cambio. **¿Podrá seguir editándolo** cuando se lo devuelva?"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
@@ -173,8 +173,8 @@
       "t": "Conserve el DWG original y pida a sus compañeros que prueben en AutoCAD un DXF de muestra, una edición y todas las pestañas de plano antes de confiar en el archivo."
     },
     "rev:cadcraft:compat.table.caption": {
-      "h": "b2ab9ddd2c53",
-      "t": "La prueba de ida y vuelta de archivos se hizo con CADCraft web 0.21.0 y 20 dibujos públicos (18 DXF, 2 DWG); las notas sobre la versión de escritorio proceden de la documentación 0.22.1."
+      "h": "d4dfcd7e0820",
+      "t": "Comprobamos 18 archivos DXF y dos DWG en la aplicación disponible aquí. Para la descarga independiente, usamos la documentación de escritorio."
     },
     "rev:cadcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -185,20 +185,20 @@
       "t": "Qué puede esperar"
     },
     "rev:cadcraft:compat.table.row[0].c[0]": {
-      "h": "0da0cf103706",
-      "t": "0 de 2 en la edición web"
+      "h": "f3a167bda4eb",
+      "t": "Aquí no se abrió ninguno de los DWG"
     },
     "rev:cadcraft:compat.table.row[0].c[1]": {
-      "h": "c9a2905d61e3",
-      "t": "CADCraft rechazó los DWG y sugirió usar DXF. Según CADCraft, su aplicación de escritorio puede leer DWG, aunque al guardar pueden perderse objetos."
+      "h": "95810682fa88",
+      "t": "**CADCraft rechazó los DWG** y sugirió usar DXF. CADCraft indica que su aplicación de escritorio lee DWG, aunque al guardar puede eliminar objetos."
     },
     "rev:cadcraft:compat.table.row[1].c[0]": {
       "h": "a64bbacd8c75",
       "t": "0 de 20 superaron la prueba"
     },
     "rev:cadcraft:compat.table.row[1].c[1]": {
-      "h": "0e2fe64ecc7a",
-      "t": "CADCraft abrió los 18 DXF y ninguno de los dos DWG. Catorce dibujos se veían correctamente en ambas aplicaciones. Aun así, 17 copias ganaron una capa vacía. En un dibujo, acortó dos líneas situadas debajo de las notas de taladrado. AutoCAD no pudo abrir una copia guardada."
+      "h": "dc400c074566",
+      "t": "CADCraft abrió los 18 archivos DXF y ninguno de los DWG. Catorce dibujos se veían bien en ambas aplicaciones. Aun así, 17 copias añadieron una capa vacía. En un dibujo, dos líneas debajo de las notas de perforación quedaron cortadas. **AutoCAD no pudo abrir una copia guardada**."
     },
     "rev:cadcraft:compat.table.row[2].c[0]": {
       "h": "ecaf4b6fcb42",
@@ -209,12 +209,12 @@
       "t": "CADCraft no puede guardar en R12. Las líneas separadas que conectan varias flechas con una nota pueden fusionarse."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
-      "h": "9382d6a72f8f",
-      "t": "No disponible en la edición web"
+      "h": "d73bbbbedc87",
+      "t": "Aquí no se admiten dibujos vinculados"
     },
     "rev:cadcraft:compat.table.row[3].c[1]": {
-      "h": "8c471aa1d5d4",
-      "t": "En nuestra prueba web, al intentar vincular un DXF se abrió una pestaña aparte sin ninguna referencia. CADCraft documenta los vínculos en la versión de escritorio, pero al cerrar el archivo olvida cuáles se habían descargado."
+      "h": "33352d1c6b70",
+      "t": "El archivo DXF se abrió en otra pestaña en lugar de aparecer en el plano. La aplicación de escritorio admite vínculos, pero al cerrar el archivo olvida cuáles había descargado."
     },
     "rev:cadcraft:story:draft-a-panel.heading": {
       "h": "1488a5368bdf",
@@ -261,16 +261,16 @@
       "t": "Plano de planta de un pequeño estudio en CADCraft, con las cotas y la lista de capas al lado"
     },
     "rev:cadcraft:story:floor-plan.b[2].t[0]": {
-      "h": "8b5048fc9493",
-      "t": "Si el arquitecto envía un dibujo aparte para usarlo como fondo vinculado, la edición web no puede adjuntarlo. Pida un único DXF que incluya el fondo."
+      "h": "5a1f6c14d213",
+      "t": "Pídale al arquitecto un DXF con el fondo incluido. Aquí no puede adjuntar un dibujo de fondo por separado."
     },
     "rev:cadcraft:qa[0][0]": {
       "h": "323c019a25fd",
       "t": "¿CADCraft guarda mi trabajo automáticamente?"
     },
     "rev:cadcraft:qa[0][1]": {
-      "h": "49a11d66711c",
-      "t": "**La edición web no guarda automáticamente.** Guarde un DXF mientras trabaja y compruebe que el archivo está en su ordenador antes de cerrar la pestaña. Solo la aplicación de escritorio muestra los guardados automáticos de DXF."
+      "h": "e114ced4c406",
+      "t": "**Guarde un DXF antes de cerrar la pestaña.** Solo la aplicación de escritorio independiente ofrece guardado automático de archivos DXF."
     },
     "rev:cadcraft:qa[0][2]": {
       "h": "656818c11195",
@@ -281,8 +281,8 @@
       "t": "¿CADCraft funciona en Linux?"
     },
     "rev:cadcraft:qa[1][1]": {
-      "h": "4802e42050a4",
-      "t": "**Sí.** Hay versiones de escritorio para Linux. Si trabaja en un navegador, pida una copia DXF de los DWG que reciba."
+      "h": "c07668b808d2",
+      "t": "**Puede descargar CADCraft para Linux.** Si trabaja desde un navegador, pida una copia DXF de cualquier DWG que reciba."
     },
     "rev:cadcraft:qa[1][2]": {
       "h": "723b7163f2c8",
@@ -305,8 +305,8 @@
       "t": "¿Qué significa que CADCraft esté en fase prealfa?"
     },
     "rev:cadcraft:qa[3][1]": {
-      "h": "da8483a0d0d6",
-      "t": "**Sus creadores creen que todavía no está listo para trabajar en serio.** Mantienen una lista pública de lo que hay que corregir primero. Abrir y guardar DWG de forma segura figura en ella."
+      "h": "c691b1f6646a",
+      "t": "**Sus creadores siguen desaconsejando su uso para trabajos con clientes.** Su lista de tareas pendientes incluye abrir y guardar DWG de forma segura."
     },
     "rev:cadcraft:qa[3][2]": {
       "h": "17bbb49ca38b",
@@ -389,8 +389,8 @@
       "t": "GitHub, 2026, sobre alejar la vista"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "8c1610b5d963",
-      "t": "La versión web rechazó nuestros DWG. CADCraft indica que la versión de escritorio es compatible con DWG, pero algunos objetos pueden desaparecer al volver a guardar en DWG."
+      "h": "89654484b4f9",
+      "t": "Aquí no se abrió ninguno de los DWG. La aplicación de escritorio admite DWG, pero al guardar puede eliminar objetos."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

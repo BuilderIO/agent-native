@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "af8343127b49",
-      "t": "Ein Datenbankdiagramm kann vollständig aussehen, obwohl ein wichtiger Verweis fehlt. Bevor Sie von dbdiagram.io wechseln, sollten Sie wissen, **welche Verknüpfungen eine Bearbeitung überstehen**."
+      "h": "3c42387a46fb",
+      "t": "Wenn Sie ein Design aus dbdiagram.io heraus verschieben, **was passiert mit den Verknüpfungen zwischen Tabellen**, wenn Sie es bearbeiten und zurückbringen?"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -229,8 +229,8 @@
       "t": "Wie gut kommt drawDB mit großen Diagrammen zurecht?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "82cda1148069",
-      "t": "**Große Tabellenlisten können unübersichtlich werden, auch wenn Layout-Optionen helfen.** Versuchen Sie ein geschichtetes Layout und blenden Sie die Verbindungsnamen im Menü View aus. Um sich auf einen Teil einer Datenbank zu konzentrieren, fassen Sie verwandte Tabellen in einem Themenbereich zusammen und blenden Sie den Bereich als Ganzes aus. In unserem Test mit 2,000 Tabellen reagierte die Seite nach einem Neuladen etwa 24 Sekunden lang nicht."
+      "h": "b1bb9db00d2b",
+      "t": "**Bei großen Diagrammen kann die Reaktion dauern.** In unserem Test mit 2,000 Tabellen reagierte die Seite nach dem Neuladen etwa 24 Sekunden lang nicht.\n\nProbieren Sie ein Layout mit Ebenen aus und blenden Sie die Linknamen aus, um weniger Unordnung zu haben. Gruppieren Sie zusammengehörige Tabellen in einem Themenbereich, damit Sie sie alle auf einmal ausblenden können."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -321,8 +321,8 @@
       "t": "Können Sie ein Diagramm in drawDB oder ChartDB bearbeiten und es zurück zu dbdiagram.io mitnehmen?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "496b4fb39b24",
-      "t": "**Prüfen Sie Spaltenstandards und Indizes nach dem Übertragen einer DBML-Datei.** Die drawDB-Edition, die Get installiert, behielt in unserem Beispiel einen Standard, der Text enthielt, ließ aber eine leere Zeichenkette als Standard fallen. Nach einer Umbenennung verwendeten zwei drawDB-Exporte in einem Index weiterhin den alten Spaltennamen. Der DBML-Exportcode von drawDB enthält Tabellen- und Spaltennotizen, lässt aber Bereiche und Haftnotizen aus."
+      "h": "87a25144fbe6",
+      "t": "**Prüfen Sie Spalten-Standardwerte und Indizes, nachdem Sie eine DBML-Datei übertragen haben.** In der drawDB-App, die Sie hier erhalten, blieb ein Text-Standardwert erhalten, ein leerer String als Standardwert ging jedoch verloren.\n\nNach einer Umbenennung verwendeten zwei drawDB-Exporte in einem Index noch den alten Spaltennamen. Der DBML-Exportcode von drawDB enthält Tabellen- und Spaltennotizen, lässt Bereiche und Haftnotizen aber aus."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",
@@ -365,8 +365,8 @@
       "t": "3 von 6 Exporten wieder geöffnet"
     },
     "alt:dbdiagram-io:compat.table.row[1].c[2]": {
-      "h": "e182b5bf327c",
-      "t": "Von den 16 veröffentlichten Designs, die dbdiagram.io in DBML öffnen konnte, konnte drawDB 10 nicht öffnen; von den 6 Exporten nach einer Umbenennung ließen sich 3 in keinem der beiden Editoren wieder öffnen und 1 verlor benannte zusammengesetzte Schlüsseldefinitionen. Von 20 App-Designs in der Edition, die Get installiert, ließen sich 5 nicht öffnen, 2 konnten nicht wieder geöffnet werden, 12 verloren eine Einstellung, die einige Textfelder leer startet, und nur 1 kam vollständig zurück."
+      "h": "98ff7806a99b",
+      "t": "Von den 16 veröffentlichten Designs, die dbdiagram.io öffnen konnte, ließen sich 10 in DBML nicht mit drawDB öffnen. Von den 6 nach einer Umbenennung exportierten Designs **ließen sich 3 in keinem der beiden Editoren erneut öffnen**; bei 1 gingen benannte Definitionen zusammengesetzter Schlüssel verloren. Von 20 App-Designs, die sich mit der Edition installieren lassen, konnten 5 nicht geöffnet und 2 nicht erneut geöffnet werden. Bei 12 ging eine Einstellung verloren, durch die einige Textfelder leer beginnen, und nur 1 kam vollständig zurück."
     },
     "alt:dbdiagram-io:compat.table.row[2].c[0]": {
       "h": "41d2998ef9bc",
@@ -377,8 +377,8 @@
       "t": "Verknüpfungen ungetestet"
     },
     "alt:dbdiagram-io:compat.table.row[2].c[2]": {
-      "h": "a63607e283df",
-      "t": "Von 20 App-Designs ließen sich 7 in ChartDB nicht öffnen, und 12 der 13 geöffneten verloren eine Einstellung, die einige Textfelder leer startet. Keine dieser 13 hatte Verknüpfungen zwischen Tabellen, sodass Verknüpfungen ungetestet bleiben."
+      "h": "6ce3aa0111e5",
+      "t": "Von 20 App-Designs konnten 7 in ChartDB nicht geöffnet werden. Bei 12 der 13 geöffneten Designs ging **eine Einstellung verloren, durch die einige Textfelder leer beginnen**. Keines dieser 13 Designs hatte Verknüpfungen zwischen Tabellen, daher sind Verknüpfungen noch nicht getestet."
     },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",

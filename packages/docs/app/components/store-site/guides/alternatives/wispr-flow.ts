@@ -1,6 +1,5 @@
 import type { AlternativesGuide } from "../types";
 
-// i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const wisprFlowAlternatives: AlternativesGuide = {
   slug: "wispr-flow",
   lead: "Thinking of leaving Wispr Flow: would you rather keep cloud dictation and pay monthly, or **run dictation on your own computer for free**? Hex, Handy and OpenWhispr take that trade three different ways.",
@@ -31,7 +30,9 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         {
           q: "Does Wispr Flow work offline?",
           a: "**No.** Wispr says transcription always occurs in the cloud, whether or not you allow your data to improve its models.",
-          sources: [["Wispr Flow data controls", "https://wisprflow.ai/data-controls"]],
+          sources: [
+            ["Wispr Flow data controls", "https://wisprflow.ai/data-controls"],
+          ],
         },
         {
           q: "Is Wispr Flow open source?",
@@ -123,12 +124,22 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           {
             q: "Is OpenWhispr free?",
             a: "**Yes for the open-source app.** OpenWhispr 1.12.8 (December 24, 2026) is MIT-licensed on GitHub, with about 14,000 stars when we checked on December 26, 2026. Cloud providers charge for their own minutes.",
-            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
+            sources: [
+              [
+                "OpenWhispr on GitHub",
+                "https://github.com/OpenWhispr/openwhispr",
+              ],
+            ],
           },
           {
             q: "Does OpenWhispr work offline?",
             a: "**Yes, with local models.** Its maker says local transcription means your audio never leaves your device. Cloud processing is a separate, optional choice.",
-            sources: [["OpenWhispr on GitHub", "https://github.com/OpenWhispr/openwhispr"]],
+            sources: [
+              [
+                "OpenWhispr on GitHub",
+                "https://github.com/OpenWhispr/openwhispr",
+              ],
+            ],
           },
         ],
       },

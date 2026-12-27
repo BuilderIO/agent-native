@@ -12,26 +12,26 @@ export const miroAlternatives: AlternativesGuide = {
     heading: "Can I keep editing a Miro board if I switch?",
     table: {
       takeaway:
-        "Keep the original in Miro while anything still needs to move; plan to rebuild the live board.",
-      columns: ["Miro board", "What to expect"],
+        "Keep the original in Miro while your team still edits it. Neither alternative lists a way to import a whole Miro board.",
+      columns: ["Mermaid flowcharts", "What to expect"],
       rows: [
         {
           app: "Excalidraw",
           cells: [
-            { status: "verified", text: "Opens Miro .mmd flowcharts" },
-            "Miro exports a Mermaid diagram as a .mmd file. Paste its text into Excalidraw’s Mermaid tool and Insert gives you editable boxes and arrows. All 10 published .mmd flowcharts we tried opened this way.",
+            { status: "verified", text: "10 of 10 editable" },
+            "Paste the text from the .mmd file into Excalidraw’s Mermaid tool to get editable boxes and arrows.",
           ],
         },
         {
           app: "Mermaid Live Editor",
           cells: [
-            { status: "verified", text: "Opens .mmd files" },
-            "Open a Miro .mmd export with Open MMD file and the diagram renders for editing as text. All 10 published .mmd flowcharts we tried opened this way. A link still gives each person **a separate copy to change alone**.",
+            { status: "verified", text: "10 of 10 displayed" },
+            "Open the .mmd file and edit the text to change the diagram. A shared link gives each person **a separate copy**.",
           ],
         },
       ],
       caption:
-        "Opening only: we tested published .mmd flowcharts, the format Miro exports for Mermaid diagrams, in both apps. We didn’t export boards from Miro itself, and we didn’t check the return trip. General Miro boards still have no moving-over tool.",
+        "Both grades cover opening the same 10 published flowcharts in the .mmd format Miro exports for Mermaid diagrams. We didn’t export them from Miro or test the return trip.",
     },
     body: "**Save a copy of the finished board for sharing**, then start the live drawing again in the new tool.",
     evidence: {
@@ -141,7 +141,7 @@ export const miroAlternatives: AlternativesGuide = {
         bad: [
           "**You’ll run the workshop yourself.** Excalidraw’s free plan doesn’t list voting or a timer, so you count hands and watch the clock.",
           "**Save a file for each board.** Free Excalidraw keeps one drawing in the browser, and clearing its data can erase it. Excalidraw lists online folders under Plus.",
-          "**Use the Paste table mod** to turn spreadsheet cells into an editable table in Agent-Native. Excalidraw itself still lists tables on its roadmap, so without the mod you’ll need another place to track owners and deadlines.",
+          "**Editable tables need a mod.** In Agent-Native, use Paste table to bring in owners and deadlines from a spreadsheet. Excalidraw lists built-in tables on its roadmap.",
         ],
         quotes: [
           {

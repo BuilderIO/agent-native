@@ -125,16 +125,16 @@
       "t": "SolidCraft 适合从头设计用于 3D 打印的零件。您可以在浏览器中查看之前的编辑记录，但内置 AI 聊天需要使用桌面应用。"
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "5c21df16bf63",
-      "t": "**通过草图调整零件尺寸。**SolidCraft 指南说明，更改尺寸会更新依赖该尺寸的特征。"
+      "h": "448b3a79dc33",
+      "t": "**通过草图调整零件尺寸。** SolidCraft 会说明更改某个尺寸后，依赖该尺寸的功能会如何更新。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "04f114c0d7ff",
-      "t": "**将零件导入切片软件。**SolidCraft 支持导出 STL 和 3MF，多位用户也提到用它制作打印零件。"
+      "h": "b75cf8d30012",
+      "t": "**使用您自己的切片软件。** SolidCraft 支持导出 STL 和 3MF 文件，不过我们没有亲自测试这些导出文件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "784328aa2b20",
-      "t": "**在 Agent-Native 中，设计会保存到本地。**在 Mac 上使用 Agent-Native 时，按 ⌘S 会将设计保存在 SolidCraft 中；选择 File > Download design 会保存为 .sc 文件，重新打开后实体仍完整保留。"
+      "h": "14738d7cc72d",
+      "t": "**在 Mac 上留一份副本。** 我们重新打开下载的设计时，实体仍然完整。"
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -253,12 +253,16 @@
       "t": "**趁还能使用 SOLIDWORKS，先导出一份 STEP 文件。** 两款免费应用都能打开我们的 STEP 文件，但都打不开任何原生零件文件。"
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "cf0de65d62ea",
-      "t": "**编辑和插件仍可能出问题。** 在 Linux 上，调整电机支架尺寸时丢失了圆角边缘的引用；另一个文件在迁移时失败；免费的 SheetMetal 插件还需要手动安装。"
+      "h": "dc6df0a9916e",
+      "t": "**调整尺寸后检查圆角边缘。** 我们的电机支架保留了新尺寸，但有一条圆角边缘失去了参照。"
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
-      "h": "a37193a42125",
-      "t": "**有些用户更喜欢 SOLIDWORKS 的使用体验。** 一位用户反映 1.0 版会随机崩溃，另一位用户更喜欢 SOLIDWORKS 的精致度和手感。"
+      "h": "6bf8862cc3ce",
+      "t": "**较旧的文件可能很难重新打开。** 有一个零件在我们开始编辑前无法转换。"
+    },
+    "alt:solidworks:app:freecad.rev.bad[3]": {
+      "h": "b8c52c8afb23",
+      "t": "**有些用户更喜欢 SOLIDWORKS 的使用体验。** 一位用户觉得 FreeCAD 不够完善，另一位用户反映偶尔会崩溃。"
     },
     "alt:solidworks:app:freecad.rev.q[0].text": {
       "h": "ba1512427da1",
@@ -325,8 +329,8 @@
       "t": "队友还能继续编辑我的 SOLIDWORKS 零件吗？"
     },
     "alt:solidworks:compat.body": {
-      "h": "a128ecbe0fd4",
-      "t": "**形状用 STEP 文件传递；如果颜色很重要，请另外发送工程图。** 我们在 FreeCAD 中给两个零件倒圆角时，它们都丢失了颜色。\n\nFreeCAD 显示了机械手各零件的名称。该文件来自 Open CASCADE，因此不要指望导出 SOLIDWORKS 文件时还能保留这些名称。"
+      "h": "71070a4c90cb",
+      "t": "**用 STEP 文件保存形状；如果颜色很重要，请发送工程图。** 我们在 FreeCAD 中给两个零件的边缘添加圆角后，它们都丢失了颜色。\n\n我们还没有检查 SOLIDWORKS 导出后零件名称是否会保留。"
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -357,8 +361,8 @@
       "t": "草图树完整保留"
     },
     "alt:solidworks:compat.table.row[0].c[2]": {
-      "h": "e468172b29f4",
-      "t": "美国的 Standard 版标价为每年 $2,820。"
+      "h": "d4b6d22ded26",
+      "t": "您可以修改原始草图、更改零件之间的配合方式，并沿着设计历史逐步回退。"
     },
     "alt:solidworks:compat.table.row[1].c[0]": {
       "h": "d507ff1cc00a",
@@ -369,8 +373,8 @@
       "t": "有自己的时间线，导入件为刚性"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "592e3384d0ea",
-      "t": "它的文件指南没有列出原生 SOLIDWORKS 读取器。**导入的装配体初始为固定状态**，直到您解除固定并添加关节。"
+      "h": "e58c3583f877",
+      "t": "**导入的装配体默认是固定的。** 解锁零件，并在需要运动的位置添加关节。"
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -381,8 +385,8 @@
       "t": "20 个文件中有 17 个通过"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "ff2ab8e5e6c9",
-      "t": "在 Linux 上用 FreeCAD 通过脚本保存并重新打开了六种格式的 20 个文件后，**17 个通过了几何检查**。两个 IGES 文件都以曲面形式打开，因此我们无法将其作为实体零件编辑。"
+      "h": "63872686bee4",
+      "t": "**在 Linux 上用 FreeCAD 保存并重新打开后，20 个文件中有 17 个保留了原有形状。** 两个 IGES 文件都以曲面形式打开，因此我们无法将它们作为实体零件编辑。"
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -485,12 +489,12 @@
       "t": "FreeCAD 仿真画面，刀具抬起在凹槽上方，角落留有窄条"
     },
     "cmp:solidworks:gridIntro": {
-      "h": "6f286b1123b2",
-      "t": "绘制零件之后，差异才最明显。SolidCraft 的文件指南列出了两种 3D 打印格式：STL 和 3MF。**Linux 版 FreeCAD 还可以规划铣床切削。** 如果接手的人需要您的原始 SOLIDWORKS 草图或配合关系，STEP 导出文件不会包含这些内容。产品渲染需要 Professional 或 Premium，因此只计半分。"
+      "h": "5f8f3f24c941",
+      "t": "**SolidCraft 涵盖了设计 3D 打印零件的基本功能。** FreeCAD 还可以帮助您规划铣削加工的切割路径。\n\n如果您需要编辑草图或装配配合，请保留原始 SOLIDWORKS 文件。STEP 副本不包含这些内容。"
     },
     "cmp:solidworks:takeaway": {
-      "h": "5bc20752be5a",
-      "t": "如果客户希望收到可编辑的 SOLIDWORKS 装配体，或者您需要让对某个草图的修改同步到现有设计中，请继续使用 SOLIDWORKS。\n\n如果要设计新的 3D 打印零件，可以试试 SolidCraft。先选一个尺寸明确的零件，再将工程图与所需尺寸进行比较。\n\n**如果您想在一款免费的桌面应用中完成零件建模和加工规划，可以试试 FreeCAD。** 在承诺能生成平板展开图之前，先测试您的钣金设置。"
+      "h": "fa26dd8e6037",
+      "t": "**如果客户需要拿到可编辑的装配体，请继续使用 SOLIDWORKS。** 您还可以更改一张草图，并将改动应用到现有设计中。\n\n**如果要设计新的 3D 打印零件，可以试试 SolidCraft。** 从熟悉的零件开始，并在切片软件中检查尺寸。\n\n**如果您想在一款免费的桌面应用中完成零件建模和加工规划，可以试试 FreeCAD。** 在承诺提供展开图之前，先测试钣金设置。"
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -637,8 +641,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:solidworks:fb[2].love": {
-      "h": "ba342ced969b",
-      "t": "两位用户认为，升级到 1.0 版本后，FreeCAD 更容易上手，或编辑起来更可靠。"
+      "h": "4367d4e3b0eb",
+      "t": "两位用户觉得 FreeCAD 现在更容易使用，或在编辑时更可靠。"
     },
     "cmp:solidworks:fb[2].miss": {
       "h": "54d4c03ffd44",

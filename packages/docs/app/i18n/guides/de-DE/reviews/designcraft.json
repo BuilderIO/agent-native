@@ -5,12 +5,12 @@
       "t": "DesignCraft im Test: Kann es InDesign 2027 ersetzen?"
     },
     "rev:designcraft:edition": {
-      "h": "9963bb0c69ff",
-      "t": "Dezember 2026 · Wir haben die Webversion 0.22.0 ausprobiert, die Get installiert, sowie DesignCrafts Kommandozeilen-Tool in Version 0.23.0."
+      "h": "418c0de89d39",
+      "t": "Geprüft im Dezember 2026 · Pre-Alpha"
     },
     "rev:designcraft:intro": {
-      "h": "54fb79ff4f48",
-      "t": "Mit DesignCraft können Sie eine Zeitschrift oder einen Newsletter mit verknüpften Textrahmen und Formatvorlagen gestalten. **Passt der Text noch**, wenn ein anderer Designer das Layout in InDesign erneut öffnet?"
+      "h": "ec7c8b677616",
+      "t": "Ein Magazinartikel passt genau in die letzte Spalte. **Passt die ganze Geschichte noch hinein**, wenn ein anderer Designer das Layout in InDesign wieder öffnet?"
     },
     "rev:designcraft:choice": {
       "h": "c0d2c0586cd2",
@@ -33,8 +33,8 @@
       "t": "Eine späte Änderung lässt sich leicht in eine Doppelseite einfügen. Verknüpfen Sie die Spalten, fügen Sie oben einen Absatz hinzu, und die letzten Zeilen fließen automatisch in die nächste Spalte."
     },
     "rev:designcraft:snag": {
-      "h": "6c170ad33783",
-      "t": "**Bei Büchern ist mehr Sorgfalt nötig.** Die Entwickler von DesignCraft warnen, dass die App Seiten hinzufügen kann, die sich nur schwer entfernen lassen. Verknüpfen Sie die Rahmen daher manuell, wenn die Seitenzahl feststeht."
+      "h": "07ec953fb9d1",
+      "t": "**Bücher brauchen mehr Sorgfalt.** Verknüpfen Sie die Rahmen manuell, wenn die Seitenzahl feststeht. Seiten, die DesignCraft automatisch hinzufügt, lassen sich manchmal nur schwer entfernen."
     },
     "rev:designcraft:comparison": {
       "h": "5697d03daef4",
@@ -57,8 +57,8 @@
       "t": "DesignCraft ist eine kostenlose Alternative zu InDesign für Newsletter, Zeitschriften und Bücher. Die App eignet sich besonders gut für die Veröffentlichung von PDFs, doch bearbeitbare Layouts lassen sich schwieriger teilen."
     },
     "rev:designcraft:v.intro": {
-      "h": "54fb79ff4f48",
-      "t": "Mit DesignCraft können Sie eine Zeitschrift oder einen Newsletter mit verknüpften Textrahmen und Formatvorlagen gestalten. **Passt der Text noch**, wenn ein anderer Designer das Layout in InDesign erneut öffnet?"
+      "h": "ec7c8b677616",
+      "t": "Ein Magazinartikel passt genau in die letzte Spalte. **Passt die ganze Geschichte noch hinein**, wenn ein anderer Designer das Layout in InDesign wieder öffnet?"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -101,12 +101,16 @@
       "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt zählt es als volle Punktzahl."
+      "h": "54203e1ae415",
+      "t": "Wir haben DesignCraft 0.22.0 für das Web verwendet, die hier verfügbare Version. Den Import von .indd-Dateien und PDF/X haben wir mit dem separaten Befehlszeilentool 0.23.0 geprüft."
     },
     "rev:designcraft:method[1][0]": {
+      "h": "9a54990ef9e8",
+      "t": "InDesign ist der Maßstab für sein eigenes Format, daher haben wir es nicht gesondert getestet. Bei Gesamt erhält es die volle Punktzahl."
+    },
+    "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
-      "t": "Wir konnten 16 von 20 IDML-Layouts vergleichen. Bei drei war kein fairer Vergleich möglich, und eines schlossen wir vor dem Test aus.\n\nWir änderten den Text einmal in DesignCraft, speicherten das Layout als IDML und öffneten es per Skript erneut in InDesign. Wir verglichen jede exportierte Seite mit InDesigns eigener erneut geöffneter Kopie und berücksichtigten dabei nur die geplante Änderung.\n\nWir verwendeten einen automatisierten Vergleich und zwei KI-Modelle. Bei Unstimmigkeiten entschied eine dritte Prüfung, in zwei Fällen mit einem Modell aus dem ersten Paar.\n\nFünf Layouts bestanden den Test, vier davon aus demselben Projekt. Keines der neun Layouts mit verknüpften Bildern bestand, auch wenn die Bilder nicht immer die Ursache waren.\n\nBei drei Layouts änderten sich die Farben und die Farbprofile gingen verloren, doch wir konnten keine Ursache feststellen. Bei zwei Layouts fehlten die Titelseiten, und bei zwei anderen änderten sich die Zeilenumbrüche.\n\nBei weiteren Layouts gingen Kursivschrift oder Absatzabstände verloren, oder ein Rahmen beziehungsweise Bild verschob sich. Ein Layout ließ InDesign bei beiden Versuchen abstürzen."
+      "t": "Wir konnten 16 von 20 IDML-Layouts vergleichen. Für drei gab es keine faire Vergleichsmöglichkeit, und eines haben wir vor dem Test ausgeschlossen.\n\nWir haben den Text einmal in DesignCraft geändert, das Layout als IDML gespeichert und es per Skript erneut in InDesign geöffnet. Jede exportierte Seite haben wir mit der von InDesign selbst erneut geöffneten Kopie verglichen und dabei nur die geplante Änderung berücksichtigt.\n\nWir haben einen automatisierten Vergleich und zwei KI-Modelle verwendet. Eine dritte Prüfung klärte Unstimmigkeiten, in zwei Fällen mit einem Modell aus dem ersten Paar.\n\nFünf Layouts bestanden, vier davon aus demselben Projekt. Keines der neun Layouts mit verknüpften Bildern bestand, wobei die Bilder nicht immer die Ursache waren.\n\nBei drei Layouts änderten sich die Farben und die Farbprofile gingen verloren, aber wir konnten keine Ursache feststellen. Bei zwei fehlten die Titelseiten, und bei zwei verliefen die Zeilen anders.\n\nBei anderen Layouts gingen Kursivschrift oder Absatzabstände verloren, oder ein Rahmen beziehungsweise Bild verschob sich. Bei einem stürzte InDesign bei beiden Versuchen ab."
     },
     "rev:designcraft:compat.heading": {
       "h": "784d5bc876a8",
@@ -141,8 +145,8 @@
       "t": "5 von 16 bestanden"
     },
     "rev:designcraft:compat.table.row[0].c[1]": {
-      "h": "7381954a9c14",
-      "t": "Farben verschoben sich, Text wurde anders umbrochen, und bei zwei Layouts fehlte die erste Seite. Eine Datei ließ InDesign bei jedem Öffnen abstürzen."
+      "h": "676290aa33c1",
+      "t": "Farben verschoben sich, Text wurde auf andere Zeilen umgebrochen und **bei zwei Layouts ging die erste Seite verloren**. Eine Datei ließ InDesign jedes Mal abstürzen, wenn wir sie öffneten."
     },
     "rev:designcraft:compat.table.row[1].c[0]": {
       "h": "0855ed41239f",
@@ -177,8 +181,8 @@
       "t": "Kann ich ein altes InDesign-Layout wiederverwenden?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "cda6b25ffcff",
-      "t": "**Sie können ein altes Layout wiederherstellen, müssen aber mit Nacharbeit am Text rechnen.** DesignCrafts separates Befehlszeilenprogramm öffnete alle vier .indd-Dateien, die wir ausprobiert haben, doch bei jeder fehlte ein Teil des Textes."
+      "h": "61832dc67b2e",
+      "t": "**Rechnen Sie damit, fehlenden Text zu reparieren.** Alle vier .indd-Dateien ließen sich mit dem separaten Importtool von DesignCraft öffnen, aber bei jeder ging ein Teil des Textes verloren."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "c44eb3e9ccb7",
@@ -257,8 +261,8 @@
       "t": "Ist DesignCraft wirklich kostenlos?"
     },
     "rev:designcraft:qa[1][1]": {
-      "h": "67bd36e24b5c",
-      "t": "Ja. Die App ist Open Source, ohne Abonnement, Lizenzserver oder Nutzungs-Tracking."
+      "h": "21ff264932a4",
+      "t": "**Es gibt weder ein Abo noch einen Lizenzserver.** DesignCraft ist Open Source und meldet keine Nutzungsüberwachung."
     },
     "rev:designcraft:qa[1][2]": {
       "h": "a77f23e794ec",
@@ -281,8 +285,8 @@
       "t": "Kann ich meine alten Layouts in DesignCraft öffnen, nachdem ich InDesign gekündigt habe?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "f3d0516717d4",
-      "t": "Das separate Befehlszeilenprogramm kann .indd-Dateien ohne installiertes InDesign lesen. **Speichern Sie PDF-Kopien, bevor Sie kündigen**, damit Sie fehlenden Text oder geänderte Zeilenumbrüche erkennen können."
+      "h": "4d2203cd20fd",
+      "t": "**Speichern Sie PDF-Kopien, bevor Sie kündigen**, damit Sie fehlenden Text oder geänderte Zeilenumbrüche erkennen können. Das separate Importtool kann .indd-Dateien auch ohne installiertes InDesign lesen. Wir haben jedoch nicht ausprobiert, sie in der hier verfügbaren App zu öffnen."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -293,8 +297,8 @@
       "t": "Warum sehen meine Schriftarten in DesignCraft falsch aus?"
     },
     "rev:designcraft:qa[4][1]": {
-      "h": "22264ff1e1cf",
-      "t": "Wenn Ihre Schriftart fehlt, ersetzt DesignCraft sie durch eine andere. Installieren Sie die Originalschriftarten und wählen Sie im Menü Type die Option Reload Fonts. Sie können ein verpacktes Layout auch neben seinem Ordner Document fonts aufbewahren."
+      "h": "bb078ffc8e8c",
+      "t": "**DesignCraft ersetzt eine fehlende Schrift durch eine andere.** Installieren Sie die Originalschriften und wählen Sie im Menü Type die Option Reload Fonts, oder lassen Sie das verpackte Layout neben seinem Ordner Document fonts."
     },
     "rev:designcraft:qa[4][2]": {
       "h": "239a2504a9b7",
@@ -317,8 +321,8 @@
       "t": "Kann DesignCraft PDF-Formulare erstellen, die andere ausfüllen können?"
     },
     "rev:designcraft:qa[6][1]": {
-      "h": "c1e6646b6852",
-      "t": "Ja. Exportieren Sie ein normales PDF für ausfüllbare Felder, Kontrollkästchen und Unterschriften, denn PDF/X-Dateien unterstützen keine interaktiven Formulare."
+      "h": "6e1cf96c0bfa",
+      "t": "**Exportieren Sie ein normales PDF** für ausfüllbare Felder, Kontrollkästchen und Unterschriften. PDF/X-Dateien unterstützen keine interaktiven Formulare."
     },
     "rev:designcraft:qa[6][2]": {
       "h": "b43547e8d22e",
@@ -427,6 +431,58 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraft konvertiert InDesign-Dateien beim Öffnen und lässt dabei unbemerkt Endnoten weg. In allen vier Dateien, die wir geöffnet haben, fehlte Text. Bei drei fehlten außerdem Schriftarten."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "Wenn Sie in DesignCraft einen Stil ändern, wird der damit formatierte Text aktualisiert. Beide Apps geben an, Text formatieren zu können, der einem Muster entspricht, zum Beispiel jeden Preis."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "Legen Sie Seitenzahlen und wiederkehrende Grafiken auf einer übergeordneten Seite ab, damit sie auf allen Seiten aktualisiert werden, die diese Seite verwenden."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft verarbeitet Kopfzeilen, verbundene Zellen und Tabellen, die über mehrere Seiten laufen. Einige Tabellenoptionen von InDesign fehlen."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign und DesignCraft zeigen fehlende Schriftarten und Bilder sowie Text an, der nicht in den Rahmen passt. Beide können alles in einem Ordner sammeln."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft hat ein englisches Rechtschreibwörterbuch. Für andere Sprachen brauchst du ein Wörterbuch, das du installierst. Die Silbentrennung unterstützt etwa zwei Dutzend Sprachen."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft kann keine .indd-Dateien speichern. Exportiere das Layout als IDML, um es wieder in InDesign zu öffnen."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign kann Kommentare über einen Weblink sammeln. Mit DesignCraft kannst du ein PDF versenden."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "In beiden Apps kannst du die Druckfarben einzeln in der Vorschau prüfen, auch Sonderfarben."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "t": "Beide Apps können EPUB exportieren. In DesignCraft wurden beide Kapitel im Inhaltsverzeichnis angezeigt, nachdem wir Überschriften als h1 markiert, Split Document aktiviert und nach Export-Tags aufgeteilt hatten. In DesignCraft werden feste Seiten zu Bildern. Prüfe deshalb die Lesereihenfolge separat."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft kann Kapitel zu einem Buch zusammenfügen und ein gemeinsames Inhaltsverzeichnis erstellen. Einen gemeinsamen Index für das ganze Buch kann es nicht erstellen."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "Beide Apps nennen diese Funktion Data Merge. Hier kannst du keine Tabellenkalkulation auswählen. Verwende für einen Serienbrief daher InDesign oder die separate Desktop-App von DesignCraft."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft unterstützt eigene Skripte und KI-Assistenten. InDesign-Plug-ins und -Skripte laufen dort nicht."
     }
   }
 }

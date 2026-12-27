@@ -37,8 +37,8 @@
       "t": "Fonctionnalités"
     },
     "rev:qcad:tradeoff": {
-      "h": "e10e70c212b1",
-      "t": "**L’édition gratuite convient surtout à un dessin unique.** Vous pouvez rogner les bords, hachurer un anneau et faire pivoter des copies autour d’un centre.\n\nQCAD classe les références à d’autres dessins, les styles de cote nommés et les fenêtres de présentation des feuilles parmi les fonctionnalités Professional. Si votre projet dépend de fichiers liés, demandez une copie autonome.\n\nDe nombreuses fonctionnalités absentes sont des outils d’AutoCAD pour la 3D, les tableaux liés et les projets comportant de nombreuses feuilles. Pour un plan d’étage ou une pièce plate, examinez d’abord les calques, les blocs, les accrochages et le DXF."
+      "h": "675223fa5c80",
+      "t": "**QCAD Community convient surtout pour un dessin autonome.** Vous pouvez rogner des bords, hachurer un anneau et faire pivoter des copies autour d’un centre.\n\nVous avez besoin de Professional pour lier d’autres dessins, enregistrer des styles de cotation nommés ou ajouter des fenêtres à une feuille. Si votre projet dépend de fichiers liés, demandez une copie autonome.\n\nBeaucoup des fonctions manquantes concernent les outils d’AutoCAD pour la 3D, les tableaux liés et les projets comportant de nombreuses feuilles. Pour un plan d’étage ou une pièce plate, examinez d’abord les calques, les blocs, les accroches et le DXF."
     },
     "rev:qcad:takeaway": {
       "h": "6fa355f90b72",
@@ -53,8 +53,8 @@
       "t": "QCAD Community est une application gratuite de dessin 2D pour les plans DXF et les PDF à l’échelle. Gardez AutoCAD si vos clients ont besoin de fichiers DWG ou de mises en page modifiables."
     },
     "rev:qcad:v.intro": {
-      "h": "f30699e7b9fd",
-      "t": "QCAD vous permet de dessiner des plans 2D précis et de les imprimer à l’échelle. **Quels outils pouvez-vous continuer à utiliser gratuitement** à la fin de l’essai Professional ?"
+      "h": "5ec6a65c1e88",
+      "t": "L’essai de QCAD Professional est terminé, mais votre dessin n’est qu’à moitié fini. **Quels outils pouvez-vous continuer à utiliser gratuitement ?**"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -69,8 +69,8 @@
       "t": "**Partagez un plan à une échelle précise.** Vous pouvez définir l’échelle d’une seule feuille PDF au lieu de réduire le dessin pour qu’il tienne sur la page."
     },
     "rev:qcad:v.bad[0]": {
-      "h": "39aa3d4787eb",
-      "t": "**Vérifiez l’édition avant d’accepter un DWG client.** QCAD indique que la prise en charge des DWG est réservée à Professional, et Community n’a pas trouvé d’importateur DWG."
+      "h": "f74de951c2ea",
+      "t": "**Demandez un DXF avant d’accepter un travail.** La prise en charge du DWG est réservée à Professional et disparaît à la fin de la période d’essai."
     },
     "rev:qcad:v.bad[1]": {
       "h": "cf38ec59ca22",
@@ -193,8 +193,8 @@
       "t": "Community ne les inclut pas. Cette note n’évalue pas la qualité de QCAD Community pour les dessins 2D simples."
     },
     "rev:qcad:method[13][0]": {
-      "h": "af16ae99cc80",
-      "t": "Les deux personnes citées au sujet de QCAD n’ont pas précisé l’édition utilisée. Dernière mise à jour en décembre 2026."
+      "h": "87882379c172",
+      "t": "Les personnes citées à propos de QCAD n’ont pas précisé quelle édition elles utilisaient. Dernière mise à jour : décembre 2026."
     },
     "rev:qcad:compat.heading": {
       "h": "badbf9f61a15",
@@ -253,8 +253,8 @@
       "t": "Puis-je dessiner avec précision à l’aide du clavier ?"
     },
     "rev:qcad:story:keyboard-drafting.body": {
-      "h": "dfb7187685f1",
-      "t": "**Oui, vous pouvez définir chaque angle d’un tracé droit en saisissant des coordonnées, des longueurs et des angles.** Attendez que le repère d’intersection apparaisse avant d’ajouter une cote, sinon vous risquez de mesurer les mauvais points."
+      "h": "88aedc3a0f69",
+      "t": "**Saisissez les coordonnées, les longueurs et les angles pour positionner chaque sommet.** Attendez le repère d’intersection avant d’ajouter une cote, sinon vous risquez de mesurer les mauvais points."
     },
     "rev:qcad:story:keyboard-drafting.img[0].alt": {
       "h": "037f87deb4d7",
@@ -333,8 +333,8 @@
       "t": "QCAD Community est-il limité dans le temps ?"
     },
     "rev:qcad:qa[0][1]": {
-      "h": "e64a81a9cc11",
-      "t": "**Community n’a aucune limite de durée.** QCAD indique que le téléchargement habituel inclut une version d’essai temporisée de Professional. Vérifiez donc l’édition en cours avant de compter sur un outil."
+      "h": "55fdc4953803",
+      "t": "**Community n’est soumis à aucune limite de durée.** Le téléchargement habituel inclut une période d’essai limitée de Professional. Vérifiez donc quels outils vous conserverez avant de vous lancer dans un projet."
     },
     "rev:qcad:qa[0][2]": {
       "h": "354222fc98bc",
@@ -369,8 +369,8 @@
       "t": "Puis-je utiliser mes propres symboles ?"
     },
     "rev:qcad:qa[3][1]": {
-      "h": "646241e98925",
-      "t": "**Oui.** Fichier, Importer en tant que bloc permet d’importer un DXF, puis de placer des copies en saisissant leurs centres."
+      "h": "907e71090586",
+      "t": "**Importez le DXF comme un bloc.** Vous pouvez placer chaque copie en saisissant les coordonnées de son centre."
     },
     "rev:qcad:qa[3][2]": {
       "h": "ffd9d6322466",
@@ -381,8 +381,8 @@
       "t": "Puis-je récupérer un dessin après un plantage ?"
     },
     "rev:qcad:qa[4][1]": {
-      "h": "f571748269d2",
-      "t": "**Essayez de rouvrir le dessin d’origine.** Avec l’enregistrement automatique réglé sur une minute, l’invite de récupération restaure les éléments insérés non enregistrés après la fermeture forcée de QCAD. Vous pouvez ensuite enregistrer une nouvelle copie."
+      "h": "5a60b323fe04",
+      "t": "**Rouvrez le dessin d’origine et vérifiez si une invite de récupération apparaît.** Avec l’enregistrement automatique réglé sur une minute, nous avons récupéré les insertions non enregistrées après avoir forcé la fermeture de QCAD, puis enregistré une nouvelle copie."
     },
     "rev:qcad:qa[4][2]": {
       "h": "34f4533103af",
@@ -417,8 +417,8 @@
       "t": "Un utilisateur de QCAD apprécie **tout ce qu’on peut faire en tapant**. Un autre a trouvé le logiciel facile à utiliser. Aucun des deux n’a précisé l’édition."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "8101270f7255",
-      "t": "Le même utilisateur qui appréciait le prix regrettait l’absence de **modélisation 3D**."
+      "h": "9bfedababb00",
+      "t": "La même personne, qui appréciait le prix, regrettait l’absence de **modélisation 3D**. Un architecte habitué à d’autres logiciels de CAO a trouvé **le flux de travail peu familier**."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",
@@ -435,6 +435,14 @@
     "rev:qcad:rep:fb[1].q[1].source": {
       "h": "c4779eb3fce1",
       "t": "Hacker News, 2026, édition non précisée"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "Cependant, j’ai remarqué que son flux de travail diffère beaucoup de celui des logiciels commerciaux de dessin assisté par ordinateur courants, comme AutoCAD. Par exemple, je dois cliquer sur la ligne de commande pour pouvoir saisir du texte"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "Forum QCAD, 2026, édition non précisée"
     },
     "rev:qcad:note:dwg-files": {
       "h": "df6c81e4c093",
