@@ -12,8 +12,7 @@ export const designcraft: AppGuide = {
     "DesignCraft is a free alternative to InDesign for newsletters, magazines and books. It shines when you publish a PDF, but sharing editable layouts is harder.",
   intro:
     "DesignCraft lets you lay out a magazine or newsletter with linked text frames and styles. **Will the story still fit** when another designer reopens the layout in InDesign?",
-  edition:
-    "December 2026 · We tried the 0.22.0 web edition that Get installs and DesignCraft’s 0.23.0 command-line tool.",
+  edition: "Reviewed December 2026 · Pre-alpha",
   choice: "A free, open-source alternative to InDesign",
   reason:
     "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
@@ -42,7 +41,7 @@ export const designcraft: AppGuide = {
   body: "**The page feels familiar as soon as you start placing text and pictures.** As in InDesign, you draw frames to decide where an article goes and use paragraph styles to keep the type consistent.",
   result:
     "A late edit is easy to fit into a spread. Link the columns, add a paragraph at the top and the last few lines move into the next column on their own.",
-  snag: "**Books take more care.** DesignCraft’s makers warn that it can add pages you’ll struggle to remove, so link frames by hand when you have a fixed page count.",
+  snag: "**Books take more care.** Link frames by hand if you have a fixed page count. Pages that DesignCraft adds automatically can be hard to remove.",
   comparison: "Features",
   tradeoff:
     "**InDesign is better for team reviews.** You can collect everyone’s comments through a shared link and build one index across several chapters.",
@@ -80,6 +79,9 @@ export const designcraft: AppGuide = {
   takeaway:
     "**Choose DesignCraft if you control the layout and deliver a PDF.** It’s especially handy for a recurring newsletter where you can reuse the typography and quickly proof each issue.\n\n**Keep InDesign for shared production.** You’ll avoid repairing layouts after a handoff, and your team can review the same document through a link.",
   method: [
+    [
+      "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool.",
+    ],
     [
       "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
@@ -129,7 +131,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can recover an old layout, but expect to repair the text.** DesignCraft’s separate command-line tool opened all four .indd files we tried, and each lost some text.",
+            "**Expect to repair missing text.** All four .indd files opened in DesignCraft’s separate import tool, but each lost some text.",
           ],
         },
         {
@@ -239,7 +241,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Is DesignCraft really free?",
-      "Yes. It's open source, with no subscription, no license server and no usage tracking.",
+      "**There’s no subscription or license server.** DesignCraft is open source and reports no usage tracking.",
       "DesignCraft's own summary",
       "https://github.com/storytold/designcraft#readme",
     ],
@@ -251,13 +253,13 @@ export const designcraft: AppGuide = {
     ],
     [
       "Can I open my old layouts in DesignCraft after I cancel InDesign?",
-      "The separate command-line tool can read .indd files without InDesign installed. **Save PDF copies before you cancel** so you can spot missing text or changed line breaks.",
+      "**Save PDF copies before you cancel** so you can spot missing text or changed line breaks. The separate import tool can read .indd files without InDesign installed, but we haven’t tried opening them in the app available here.",
       "The open report about endnotes",
       "https://github.com/storytold/designcraft/issues/3941",
     ],
     [
       "Why do my fonts look wrong in DesignCraft?",
-      "DesignCraft substitutes another font if yours is missing. Install the original fonts and choose Reload Fonts from the Type menu, or keep a packaged layout beside its Document fonts folder.",
+      "**DesignCraft substitutes another font if yours is missing.** Install the original fonts and choose Reload Fonts from the Type menu, or keep a packaged layout beside its Document fonts folder.",
       "DesignCraft's font notes",
       "https://github.com/storytold/designcraft/blob/main/docs/gaps.md#6-installed-fonts-not-always-found-f",
     ],
@@ -269,7 +271,7 @@ export const designcraft: AppGuide = {
     ],
     [
       "Can DesignCraft make PDF forms people fill in?",
-      "Yes. Export a regular PDF for fillable fields, checkboxes and signatures because PDF/X files don’t support interactive forms.",
+      "**Export a regular PDF** for fillable fields, checkboxes and signatures. PDF/X files don’t support interactive forms.",
       "What DesignCraft's forms can do",
       "https://github.com/storytold/designcraft/blob/main/docs/target-app-parity.md",
     ],
