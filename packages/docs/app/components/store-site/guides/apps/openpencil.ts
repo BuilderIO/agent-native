@@ -96,7 +96,7 @@ export const openpencil: AppGuide = {
           app: "Local Figma files (.fig, Mac app)",
           cells: [
             { status: "partial", text: "19 of 20 matched in Figma" },
-            "Figma opened all 20 copies from OpenPencil on the Mac, and 19 matched apart from our edit. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
+            "Figma opened all 20 copies from the Mac app, and **19 matched apart from our edit**. All 11 designs we could judge on opening looked different in OpenPencil, and another design timed out in the Linux app.",
           ],
         },
         {
