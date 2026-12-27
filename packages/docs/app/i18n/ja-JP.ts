@@ -27,6 +27,8 @@ const jaJP = {
       download: "{{file}} をダウンロード",
     },
     trials: {
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive、LocalDive はすべて、選択したモデルを使ってローカルで動作します。Linux でのテストでは、どれもテストセルを変更しませんでした。依存する前に、まず小さなタスクを自分で実行してください。",
       tldraw:
         "チームでアイデアをさっと描くなら、エンドツーエンド暗号化に対応した Excalidraw のリアルタイム共同編集が便利です。複数の図を 1 つのファイルにまとめ、ページごとに整理するなら tldraw が向いています。",
       "google-docs":

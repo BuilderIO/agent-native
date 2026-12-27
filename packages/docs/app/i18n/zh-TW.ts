@@ -25,6 +25,8 @@ const messages = {
       download: "下載 {{file}}",
     },
     trials: {
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你選擇的模型在本機運行。在我們的 Linux 測試中，沒有一個更改了測試儲存格，因此請先親自執行一項小任務再依賴它們。",
       tldraw:
         "想和同事一起快速畫出構想，可以用 Excalidraw，它支援端對端加密的即時協作。若要在同一個檔案裡分頁整理多張圖，tldraw 更方便。",
       "google-docs":

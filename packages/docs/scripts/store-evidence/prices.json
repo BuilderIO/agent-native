@@ -539,6 +539,11 @@
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
   },
+  "Skydive": {
+    "label": "$100/mo",
+    "note": "ChatGPT Pro 100 tier, from $100 a month. Skydive draws on ChatGPT and Codex usage limits (about 5 hours a week on Pro 100, 25 on Pro 500 at Default speed). Checked Dec 26, 2026.",
+    "url": "https://chatgpt.com/pricing"
+  },
   "Scribus": {
     "label": "Free",
     "note": "Scribus is free and open source under the GPL.",
