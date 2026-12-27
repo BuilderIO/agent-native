@@ -1,3 +1,4 @@
+import { clipSlide, dbeaverFerries } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -124,6 +125,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       intro:
         "DBeaver Community is a free, open source choice for **keeping related queries and tables open together**. If the table list feels crowded, DBeaver recommends Simple view.",
       slides: [
+        clipSlide(dbeaverFerries),
         {
           src: "/store-preview/guides/tableplus/query-dbeaver.webp",
           alt: "The same airline revenue query and its results in DBeaver.",

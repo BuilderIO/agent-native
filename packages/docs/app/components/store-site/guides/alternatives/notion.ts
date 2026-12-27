@@ -1,4 +1,4 @@
-import { affineBoard, clipSlide } from "../clips";
+import { affineBoard, appflowyCrew, clipSlide } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -86,6 +86,7 @@ export const notionAlternatives: AlternativesGuide = {
       intro:
         "AppFlowy is a free workspace with **pages, tables, boards and calendars that can stay on your own computer**.",
       slides: [
+        clipSlide(appflowyCrew),
         {
           src: "/store-preview/guides/notion/plan-appflowy.webp",
           alt: "AppFlowy with part of Hokusai’s Great Wave, a checklist and a table of prints on one page",
