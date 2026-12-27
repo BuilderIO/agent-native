@@ -357,9 +357,9 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       };
     if (name === "Typora")
       return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        note: "Typora wasn't in this test.",
+        source: "typora",
+        replacesSourceNote: true,
+        note: "December 26, 2026 · From a separate test against Zettlr. MarkText wasn't in that test, so don't compare the two letters.",
       };
   }
   if (slug === "cursor" && name === "VS Code (OSS)")
