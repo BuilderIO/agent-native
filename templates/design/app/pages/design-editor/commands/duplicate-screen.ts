@@ -1159,6 +1159,7 @@ export function runDuplicateScreen(
       });
       if (
         duplicateBatch &&
+        duplicateBatch.sourceIds.size > 1 &&
         !survivingFileId &&
         (duplicateFileId || !createMayHaveSaved(error))
       ) {

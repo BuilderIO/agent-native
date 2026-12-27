@@ -875,6 +875,33 @@ describe("runDuplicateScreen", () => {
     );
   });
 
+  it("groups only confirmed missing copies in the batch notification", async () => {
+    const args = duplicateArgsWithOccupiedFrame({
+      x: 700,
+      y: 0,
+      width: 640,
+      height: 480,
+    });
+    const request = {
+      mode: "cmd-d" as const,
+      historyBatchId: "refused",
+      duplicateStackSourceIds: ["source", "occupied"],
+    };
+    const refused = Object.assign(new Error("Conflict"), { status: 409 });
+    vi.mocked(args.createFileAsync).mockRejectedValue(refused);
+    toast.error.mockReturnValueOnce("notice");
+    await runDuplicateScreen(args, "source", request);
+    await runDuplicateScreen(args, "occupied", request);
+
+    // oracle-change: a second refusal updates the first notice with both names.
+    expect(toast.error).toHaveBeenLastCalledWith(
+      "designEditor.toasts.screenDuplicateError (2/2)",
+      { id: "notice", description: "index-copy.html, occupied-copy.html" },
+    );
+    expect(args.focusCreatedScreen).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
   it("cleans up a partial create so the same duplicate can be retried", async () => {
     let activeFilename: string | undefined;
     let sequence = 0;
@@ -902,7 +929,12 @@ describe("runDuplicateScreen", () => {
         updateDesignAsync as DuplicateScreenArgs["updateDesignAsync"],
     });
 
-    runDuplicateScreen(args, "source");
+    // A single keyboard duplicate also has a batch id. Keep its specific error.
+    runDuplicateScreen(args, "source", {
+      mode: "cmd-d",
+      historyBatchId: "single",
+      duplicateStackSourceIds: ["source"],
+    });
     await vi.waitFor(() => expect(deleteFileAsync).toHaveBeenCalledTimes(1));
     expect(args.focusCreatedScreen).not.toHaveBeenCalled();
 
@@ -2375,7 +2407,11 @@ describe("runDuplicateScreen", () => {
       ],
     });
 
-    await runDuplicateScreen(args, "source");
+    await runDuplicateScreen(args, "source", {
+      mode: "cmd-d",
+      historyBatchId: "uncertain",
+      duplicateStackSourceIds: ["source", "neighbor"],
+    });
     expect(toast.error).toHaveBeenCalledWith("Failed to fetch");
     expect(args.duplicateRecoveryRef.current.size).toBe(0);
     expect(args.pendingDuplicateFilenamesRef.current.size).toBe(0);
