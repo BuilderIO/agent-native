@@ -52,8 +52,6 @@ export type Trial = {
   translatedNotes?: readonly string[];
   /** Said about the original’s speed grade in reviews of apps we didn’t time. */
   untimedReviewNote?: string;
-  originalReviewNote?: string;
-  originalReviewExtra?: Record<string, string>;
   /** Apps whose times we show without a grade. Their times still count as the fastest. */
   timesOnly?: readonly string[];
   /** Apps timed in a session of their own, so their rounds have their own numbers. */
@@ -249,11 +247,12 @@ const gradedTrials = (trial: Trial, extras: readonly Trial[]) => [
   ...extras.filter((extra) => extra.graded),
 ];
 
-/** A graded extra test is scored apart only when it brings an app the main test lacks. Otherwise its jobs join the main test. */
 export function separateTestExtras(trial: Trial, extras: readonly Trial[]) {
   const main = new Set(trial.runs.map((run) => run.app));
   return extras.filter(
-    (extra) => extra.graded && extra.runs.some((run) => !main.has(run.app)),
+    (extra) =>
+      extra.graded &&
+      (extra.apart || extra.runs.some((run) => !main.has(run.app))),
   );
 }
 

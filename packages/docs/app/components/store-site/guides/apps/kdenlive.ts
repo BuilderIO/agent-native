@@ -1,10 +1,12 @@
 import { clipSlide, kdenliveCaptions, kdenlivePlay } from "../clips";
+import { premiereProTrial } from "../premiere-pro-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const kdenlive: AppGuide = {
   id: "kdenlive",
+  performance: premiereProTrial.summary,
   name: "Kdenlive",
   path: "/apps/reviews/kdenlive/",
   title: "Kdenlive review: Can it replace Premiere Pro in 2027?",

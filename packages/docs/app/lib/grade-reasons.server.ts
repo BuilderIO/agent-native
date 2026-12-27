@@ -41,11 +41,6 @@ export const gradeReasons: Partial<
           "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that the apps all open.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/amplitude": {
@@ -180,13 +175,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Open WebUI": {
-      Performance: {
-        sentence:
-          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
-        status: "Can't test yet",
-      },
-    },
+    "Open WebUI": {},
     Gemini: {
       Compatibility: {
         sentence:
@@ -204,11 +193,6 @@ export const gradeReasons: Partial<
         sentence:
           "Jan 0.8.8 indexed the text of all 10 files in each of three new projects on a Mac. We wrote the files ourselves, so there’s no grade. We didn’t test answers about the files or import past chats from ChatGPT.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
-        status: "Not tested",
       },
       "User feedback": {
         sentence:
@@ -286,8 +270,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We haven’t timed Cursor since it became Grok Build.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1336,11 +1319,6 @@ export const gradeReasons: Partial<
           "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh and MAZANOKE work in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
-      },
     },
     MAZANOKE: {
       Compatibility: {
@@ -1409,8 +1387,7 @@ export const gradeReasons: Partial<
         status: "No public record",
       },
       Performance: {
-        sentence:
-          "We haven’t timed Cursor since it became Grok Build.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1611,8 +1588,7 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence:
-          "We haven’t timed Cursor since it became Grok Build.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },
@@ -1863,23 +1839,12 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/hyperframes": {
-    "Adobe After Effects": {
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that both apps open.",
-        status: "Not tested",
-      },
-    },
+    "Adobe After Effects": {},
     HyperFrames: {
       Compatibility: {
         sentence:
           "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed this, because we don’t have one project that both apps open.",
-        status: "Not tested",
       },
     },
   },
@@ -2143,20 +2108,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    "Open WebUI": {
-      Performance: {
-        sentence:
-          "ChatGPT’s answers come from OpenAI’s servers, while Open WebUI waits for a model you connect, so a time would measure that model, not the app.",
-        status: "Can't test yet",
-      },
-    },
-    Jan: {
-      Performance: {
-        sentence:
-          "With ChatGPT running on OpenAI’s servers and Jan using a local model, we’d mostly be timing the models and the hardware.",
-        status: "Not tested",
-      },
-    },
+    "Open WebUI": {},
+    Jan: {},
     Gemini: {
       Performance: {
         sentence:
@@ -2360,11 +2313,6 @@ export const gradeReasons: Partial<
           "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
         status: "No public record",
       },
-      Performance: {
-        sentence:
-          "TinyPNG uploads pictures for compression while Squoosh works in your browser, so the comparison would include upload time for only one app.",
-        status: "Can't test yet",
-      },
     },
   },
   "reviews/stackedit": {
@@ -2518,8 +2466,7 @@ export const gradeReasons: Partial<
     },
     Cursor: {
       Performance: {
-        sentence:
-          "We haven’t timed Cursor since it became Grok Build.",
+        sentence: "We haven’t timed Cursor since it became Grok Build.",
         status: "Not tested",
       },
     },

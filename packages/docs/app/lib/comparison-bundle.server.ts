@@ -26,13 +26,7 @@ export function comparisonBundleInput(
         row.performanceNote === speedNotes[app]
       )
         continue;
-      const ownKey =
-        reviewId &&
-        (slug !== "premiere-pro" ||
-          Boolean(
-            app === "Premiere Pro" && trial?.originalReviewExtra?.[reviewId],
-          ));
-      speedNotes[ownKey ? reviewId + ":" + app : app] = row.performanceNote;
+      speedNotes[reviewId ? reviewId + ":" + app : app] = row.performanceNote;
     }
   }
   collect(report);

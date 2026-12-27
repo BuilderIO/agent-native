@@ -281,9 +281,9 @@ Clip on the Illustrator comparison page, recorded by us on Dec 24, 2026. The pos
   /store-preview/guides/illustrator/vectorcraft-sail-clip.mp4, vectorcraft-sail-clip.webp
   Artwork by us.
 
-Clip on the Excalidraw app page, recorded by us on Dec 24, 2026. The poster is the clip's first frame.
+Clip on the Excalidraw app page, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/apps/excalidraw-clip.mp4, excalidraw-clip.webp
-  Excalidraw as published, without our mods, on a sample launch plan board.
+  Recorded in Excalidraw (MIT) web edition dragging the Has access decision diamond down in a shared link flowchart. We captured it frame by frame and sped it up.
 
 Clip on the Excalidraw guide, recorded by us on Dec 26, 2026. The poster is the clip's first frame.
   /store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4, excalidraw-mermaid-clip.webp

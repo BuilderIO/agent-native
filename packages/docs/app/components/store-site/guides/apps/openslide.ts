@@ -177,6 +177,9 @@ export const openslide: AppGuide = {
         {
           images: [
             {
+              label: "PowerPoint",
+              width: 2000,
+              height: 1250,
               src: "/store-preview/guides/openslide-review/returned-powerpoint.webp",
               alt: "The deck Open Slide exported, open in PowerPoint with its SCIENCE text box selected for editing",
             },
