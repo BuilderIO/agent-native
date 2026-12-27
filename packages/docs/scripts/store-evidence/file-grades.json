@@ -482,9 +482,9 @@
     "totals": {
       "GridCraft": 10
     },
-    "note": "Graded on 10 published Excel workbooks by other people, chosen before the test. Opening only: the app had to open each file with its contents right. We did not test saving a copy back into Google Sheets, because that needs a Google account.",
+    "note": "The grade covers opening Excel workbooks with the right contents. It doesn’t cover charts, pictures, colors or saving changes back to Google Sheets.",
     "notes": {
-      "GridCraft": "8 of 10 files, opening only. GridCraft 0.20.0 on Linux, tested through its command-line tool (the same engine and file reader as the web edition Get installs), without signing in anywhere. Each file had to open with its sheet names and cell contents right; 8 did. Personal Scorecard differed in hundreds of cells, and Interactive Dashboard brought 7 formula cells back as #REF!. We compared displayed cell values, allowing for currency, percent, date and accounting formats, and recalculated formulas with the tool’s own check. Formulas that work from today’s date or random numbers were left out, because they change on every open. Looking at the page, charts, pictures and colors was not part of this test, and no copy had to go back into Google Sheets."
+      "GridCraft": "8 of 10 files, opening only. One workbook differed in hundreds of cells, and another showed #REF! in seven formula cells."
     },
     "instead": {
       "Univer Sheets": "The free edition can’t open or save Excel files, including ones you download from Google Sheets. Its maker sells that as part of the paid version, and we found no way to do it in the app’s menus"
