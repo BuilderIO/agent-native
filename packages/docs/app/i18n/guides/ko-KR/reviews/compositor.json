@@ -669,12 +669,12 @@
       "t": "CC0 1.0"
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "이 비교를 위한 Photoshop 시간 측정은 아직 끝나지 않았습니다."
+      "h": "f071ee1fb335",
+      "t": "큰 PSD 열기, PNG 내보내기, 레이어드 PSD 저장에 대해 아직 사용할 수 있는 Photoshop 측정 시간이 없습니다. 저장 창이 타이머에 파일 저장 위치를 알려주지 않아 타이머를 수정했으며 현재 계속 테스트 중입니다."
     },
     "gr:reviews/compositor:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "t": "테스트되지 않음"
     },
     "gr:reviews/compositor:Compositor:User feedback.s": {
       "h": "6d03d5571f93",

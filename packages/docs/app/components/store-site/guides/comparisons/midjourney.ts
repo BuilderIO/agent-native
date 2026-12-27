@@ -145,10 +145,10 @@ export const midjourney: GuideData = {
       {
         id: "works-on-any-computer",
         name: "Works on any computer",
-        values: ["unknown", "partial", "partial"],
-        note: "We couldn’t verify which computers can run Midjourney because the help pages we checked list no browser or system requirements. ComfyUI recommends at least 16 GB of memory for its Mac desktop app, which requires an Apple chip and at least 8 GB. InvokeAI runs on macOS 14 or later, and all Apple silicon Macs work with 16 GB or more of memory recommended.",
+        values: ["verified", "partial", "partial"],
+        note: "Midjourney makes images on its servers, so you can use a web browser without a powerful graphics card. ComfyUI recommends at least 16 GB of memory for its Mac desktop app, which requires an Apple chip and at least 8 GB. InvokeAI runs on macOS 14 or later, and all Apple silicon Macs work with 16 GB or more of memory recommended.",
         sources: [
-          "",
+          "https://clickup.com/blog/midjourney-vs-stable-diffusion/",
           "https://docs.comfy.org/installation/desktop/faq",
           "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/start-here/system-requirements.mdx#L10-L18",
         ],
@@ -259,5 +259,5 @@ export const midjourney: GuideData = {
   takeaway:
     "**Keep Midjourney for quick ideas** like a book cover or slide illustration, where you want to type a sentence and skip model setup.\n\n**Choose InvokeAI to make a picture from a prompt and retouch one part at a time.** Its Generate panel is a form, and Model Manager installs a starter model for you.\n\n**Choose ComfyUI for a catalog of product photos that need the same treatment.** You can save the steps, change one piece and run them again.\n\nBoth local tools keep client pictures on your machine if you supply a local model and enough memory (at least 16 GB recommended on a Mac). Rebuild one real picture before you cancel.",
   method:
-    "We checked all three apps’ documentation and read firsthand accounts. We couldn’t confirm which computers Midjourney supports. InvokeAI’s rows come from its version 7.0.1 documentation. We made pictures with the app, but didn’t test the features in the table. We didn’t buy a Midjourney plan or test how closely any app follows a prompt or a reference picture. We left making variations of a picture out of the feature table, because we couldn’t check it in Midjourney. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test. We made InvokeAI’s kettle picture on December 24, 2026, on a Mac with 16 GB of memory, with a model on the same Mac. The finished Midjourney pictures are examples shared by Dennis Sylvester Hurd and Chikorita.\n\nLast updated December 2026.",
+    "We checked all three apps’ documentation and read firsthand accounts. We checked ClickUp’s hardware comparison and Zapier’s guide to Midjourney’s web app on December 26, 2026. We didn’t test individual browsers or operating systems. InvokeAI’s rows come from its version 7.0.1 documentation. We made pictures with the app, but didn’t test the features in the table. We didn’t buy a Midjourney plan or test how closely any app follows a prompt or a reference picture. We left making variations of a picture out of the feature table, because we couldn’t check it in Midjourney. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test. We made InvokeAI’s kettle picture on December 24, 2026, on a Mac with 16 GB of memory, with a model on the same Mac. The finished Midjourney pictures are examples shared by Dennis Sylvester Hurd and Chikorita.\n\nLast updated December 2026.",
 };

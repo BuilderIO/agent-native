@@ -1009,12 +1009,12 @@
       "t": "未评分"
     },
     "gr:alternatives/capcut:Concat:Performance.s": {
-      "h": "54867acb4295",
-      "t": "Concat 可以打开我们的 10 分钟测试剪辑，并跳转到我们检查的全部八个位置。我们还没有完成导入和导出测试，因此暂时没有速度评级。"
+      "h": "01720f4893db",
+      "t": "在我们的前三轮测试中，Concat 打开项目和导入片段的耗时波动过大。在对其速度进行评级之前，我们正在进行另外两轮测试。"
     },
     "gr:alternatives/capcut:Concat:Performance.st": {
-      "h": "18e7c18acb71",
-      "t": "未比较"
+      "h": "f83d298e6751",
+      "t": "未评级"
     },
     "gr:alternatives/capcut:Concat:User feedback.s": {
       "h": "efd76d68fb17",

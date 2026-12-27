@@ -3,6 +3,16 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typora: GuideData = {
   slug: "typora",
+  links: [
+    {
+      label: "Typora word count guide",
+      href: "https://support.typora.io/Word-Count/",
+    },
+    {
+      label: "Typora release history",
+      href: "https://typora.io/releases/stable",
+    },
+  ],
   grid: {
     apps: ["Typora", "MarkText", "Zettlr"],
     rows: [
@@ -157,8 +167,6 @@ export const typora: GuideData = {
         name: "See how much you wrote each day",
         values: ["missing", "missing", "verified"],
         sources: [
-          "https://support.typora.io/Word-Count/",
-          "https://typora.io/releases/stable",
           "https://extensions.typora.io/typora.writing-stats/",
           "https://github.com/marktext/marktext/blob/v0.24.0/packages/desktop/src/renderer/src/components/titleBar/documentStatistics.vue",
           "https://docs.zettlr.com/en/scientific-technical/writing-statistics.html",

@@ -637,8 +637,8 @@
       "t": "CC0 1.0"
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.s": {
-      "h": "aed4a2a5c83d",
-      "t": "Ainda não terminamos de cronometrar o Photoshop para esta comparação."
+      "h": "f071ee1fb335",
+      "t": "Ainda não temos tempos utilizáveis do Photoshop para abrir um PSD grande, exportar um PNG e salvar um PSD em camadas. Suas janelas de Salvar não informaram ao nosso cronômetro onde o arquivo seria salvo, então alteramos o cronômetro e ainda estamos testando."
     },
     "gr:alternatives/photoshop:Adobe Photoshop:Performance.st": {
       "h": "51e3a01219f2",

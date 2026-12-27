@@ -3,6 +3,12 @@ import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const conductor: GuideData = {
   slug: "conductor",
+  links: [
+    {
+      label: "Conductor workflow",
+      href: "https://www.conductor.build/docs/concepts/workflow",
+    },
+  ],
   grid: {
     apps: ["Conductor", "T3 Code", "Emdash"],
     rows: [
@@ -46,7 +52,6 @@ export const conductor: GuideData = {
         note: "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor sends a completion notification when an agent finishes, in local workspaces too. Emdash shows each agent’s state next to its task in the sidebar.",
         sources: [
           "https://www.conductor.build/changelog/0.106.0-remote-control",
-          "https://www.conductor.build/docs/concepts/workflow",
           "https://github.com/pingdotgg/t3code/blob/main/docs/user/thread-sidebar.md",
           "https://github.com/generalaction/emdash/blob/v1.2.24/apps/emdash-desktop/src/core/features/workbench/browser/sidebar/task-sidebar-agent-status.tsx#L45-L50",
         ],
