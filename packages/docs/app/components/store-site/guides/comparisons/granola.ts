@@ -280,6 +280,18 @@ export const granola: GuideData = {
       `${granolaDocs}/consent-security-privacy/model-training`,
     ],
     [
+      "Do these apps work with Zoom, Teams and Google Meet?",
+      "**They should, because they record your computer’s sound and don’t join the call.** Yogurt says it can also name the speakers in all three.\n\nWe played our call on a computer. We haven’t tried a live Zoom, Teams or Meet call.",
+      "How Yogurt records calls",
+      yogurt,
+    ],
+    [
+      "Do the free apps keep my meetings on my computer?",
+      "**Yes, if an AI on your computer writes the summary too.** Meetily and Yogurt set that up for you. In Anarlog, choose a model on your computer for both the transcript and the summary.\n\nIf you choose an online AI in Meetily, it sends the text of the transcript but not the sound.",
+      "What Meetily keeps on your computer",
+      meetily,
+    ],
+    [
       "Do I have to tell people I’m recording?",
       "**Tell them every time.** None of these apps shows up in the call, so nobody will know unless you say so. In some places the law requires everyone’s consent.",
       "Yogurt’s advice on recording",

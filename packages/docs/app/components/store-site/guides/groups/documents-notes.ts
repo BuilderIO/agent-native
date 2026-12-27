@@ -2,6 +2,7 @@ import { acrobatAlternatives } from "../alternatives/acrobat";
 import { amplitudeAlternatives } from "../alternatives/amplitude";
 import { appleNotesAlternatives } from "../alternatives/apple-notes";
 import { googleDocsAlternatives } from "../alternatives/google-docs";
+import { granolaAlternatives } from "../alternatives/granola";
 import { notionAlternatives } from "../alternatives/notion";
 import { onenoteAlternatives } from "../alternatives/onenote";
 import { pitchAlternatives } from "../alternatives/pitch";
@@ -27,6 +28,7 @@ import { acrobat as acrobatData } from "../comparisons/acrobat";
 import { amplitude as amplitudeData } from "../comparisons/amplitude";
 import { appleNotes as appleNotesData } from "../comparisons/apple-notes";
 import { googleDocs as googleDocsData } from "../comparisons/google-docs";
+import { granola as granolaData } from "../comparisons/granola";
 import { notion as notionData } from "../comparisons/notion";
 import { onenote as onenoteData } from "../comparisons/onenote";
 import { pitch as pitchData } from "../comparisons/pitch";
@@ -38,6 +40,7 @@ import { acrobat } from "../originals/acrobat";
 import { amplitude } from "../originals/amplitude";
 import { appleNotes } from "../originals/apple-notes";
 import { googleDocs } from "../originals/google-docs";
+import { granola } from "../originals/granola";
 import { notion } from "../originals/notion";
 import { onenote } from "../originals/onenote";
 import { pitch } from "../originals/pitch";
@@ -53,6 +56,7 @@ export const documentsNotes: GuideGroup = {
     amplitude,
     appleNotes,
     googleDocs,
+    granola,
     notion,
     onenote,
     pitch,
@@ -82,6 +86,7 @@ export const documentsNotes: GuideGroup = {
     amplitudeAlternatives,
     appleNotesAlternatives,
     googleDocsAlternatives,
+    granolaAlternatives,
     notionAlternatives,
     onenoteAlternatives,
     pitchAlternatives,
@@ -95,6 +100,7 @@ export const documentsNotes: GuideGroup = {
     amplitudeData,
     appleNotesData,
     googleDocsData,
+    granolaData,
     notionData,
     onenoteData,
     pitchData,

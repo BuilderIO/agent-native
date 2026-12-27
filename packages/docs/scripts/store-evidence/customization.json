@@ -773,5 +773,20 @@
     "level": "source",
     "note": "Thunderbird’s code is public, so you can change it and build your own copy. Add-ons can add features without that.",
     "url": "https://github.com/thunderbird/thunderbird-desktop"
+  },
+  "Meetily": {
+    "level": "settings",
+    "note": "Choose which AI writes the summary: the built-in one, Ollama, Claude, Groq, OpenRouter or your own OpenAI-compatible server.",
+    "url": "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md"
+  },
+  "Anarlog": {
+    "level": "settings",
+    "note": "Choose the transcription model and the summary model separately, on your computer or online.",
+    "url": "https://docs.anarlog.so/models-and-providers"
+  },
+  "Yogurt": {
+    "level": "settings",
+    "note": "Turn on AI apps in Settings to let another assistant read your meetings. It’s off by default, and a second setting lets the assistant make changes.",
+    "url": "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md"
   }
 }
