@@ -45,7 +45,7 @@ const templates = (app: string): FileCell | undefined => {
 const setups: Partial<Record<string, Setup>> = {
   "claude-code": {
     from: "Claude Code",
-    lead: "**Project instructions, model choices, open worktrees and MCP servers haven’t been tested here.** None of these Claude Code items were verified in OpenCode.",
+    lead: "**Your Claude Code setup may need rebuilding in OpenCode.** Transfer of CLAUDE.md instructions, models, worktrees and MCP servers is unverified.",
     rows: allUntested(
       ["opencode"],
       [
@@ -59,7 +59,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "vs-code": {
     from: "VS Code",
-    lead: "**Preferences, tasks, shortcuts and extensions haven’t been tested here.** Opening your source files doesn’t show whether the rest of your VS Code setup carries over.",
+    lead: "**Local source files open in Restricted Mode.** Whether your VS Code preferences, tasks, shortcuts and extensions transfer is still unclear.",
     rows: [
       {
         bring: "Source files on your computer",
@@ -82,7 +82,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Full Chrome profile moves haven’t been verified here.** Bookmarks, history, logins and extensions are all untested.",
+    lead: "**Your Chrome profile may need setting up again.** Transfer of bookmarks, history, logins and extensions is unverified.",
     rows: allUntested(
       ["brave", "zen"],
       ["Bookmarks", "History", "Logins", "Extensions"],

@@ -21,14 +21,14 @@ const choices: Partial<Record<string, EditorChoice>> = {
   photoshop: {
     artwork: posterWindows[0],
     title: photoshopTitle, // i18n-ignore: English editorial edition only.
-    lead: "What would you miss if you gave up Photoshop? We compared two free, open-source editors, **PhotoCraft** and **Compositor**, with **Adobe Photoshop** to see how they handle the work behind a finished image, from the first color correction to a last-minute client revision.",
+    lead: "Can you hand a client an editable **Adobe Photoshop** file without paying for Photoshop? Two free, open-source editors, **PhotoCraft** and **Compositor**, take different approaches to keeping text, masks and colors intact.",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
     rows: [
       [
         "PSD compatibility",
-        "**PSD round trips need checking.** Reopening 26 small PSDs in Photoshop after adding a layer in PhotoCraft worked, but that does not prove masks, text or filters survive. Some patterns and color adjustments can look different in PhotoCraft.",
+        "**A PSD can reopen with different colors.** All 26 small files reopened in Photoshop after one empty layer was added in PhotoCraft. Some patterns and color adjustments looked different. Changes to masks, text and filters weren’t part of this check.",
         "The city name changed in PhotoCraft’s Mac app could **still be edited in Photoshop**. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
