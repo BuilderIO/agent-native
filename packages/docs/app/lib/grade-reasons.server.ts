@@ -1155,7 +1155,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -1798,7 +1798,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },
@@ -2533,7 +2533,7 @@ export const gradeReasons: Partial<
     "Adobe Photoshop": {
       Performance: {
         sentence:
-          "We haven’t timed Photoshop yet. In rehearsal, we couldn’t confirm that its window was in front, so the timed rounds haven’t started.",
+          "We haven’t finished timing Photoshop for this comparison yet.",
         status: "Not tested",
       },
     },

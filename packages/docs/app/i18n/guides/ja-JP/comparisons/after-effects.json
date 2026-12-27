@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "8b3084162872",
-      "t": "**クライアントからプロジェクトファイルが届く場合や、プラグインに頼った表現を使う場合は、After Effectsを手元に残しておきましょう。** 自分用のタイトルやグラフィックなら、EffectCraftは使い慣れたタイムラインを無料で使えます。HyperFramesなら、AIエージェントが作成できるWebページから動画を作れます。"
+      "h": "fe81662a6e6b",
+      "t": "After Effects は、仕事と仕事の合間も料金がかかります。EffectCraft と HyperFrames は無料ですが、仕組みはまったく異なります。**これまでのプロジェクト、プラグイン、長年の使い慣れ**は、すべて引き継げるとは限りません。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -169,32 +169,32 @@
       "t": "EffectCraftがとても気に入っています！自分にはとてもよく動いています。"
     },
     "alt:after-effects:app:effectcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（集計対象外）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].text": {
       "h": "c4a16d672246",
       "t": "新しいバージョンのAfter Effectsを動かせない古いmacOSを使っている私たちにとって、EffectCraftは大きな助けになっています。"
     },
     "alt:after-effects:app:effectcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（集計対象外）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
       "h": "f97aabf4c088",
       "t": "GPUでレンダリングすると、レンダリングしたフレームごとにVRAM使用量が増え、解放されません。"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub、2026年（集計対象外）"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
       "t": "WindowsではAEと同じくらい、またはそれ以上に速く軽快に動きます。でもLinuxでは、ドラッグするたびにいつも遅延があります……"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].source": {
-      "h": "f53241f0adad",
-      "t": "GitHub、2026年。Windowsでは軽快に動くと感じているユーザーの投稿（集計対象外）"
+      "h": "cc2d865c3f9d",
+      "t": "GitHub、2026年、Windows で軽快に動くと感じているユーザー"
     },
     "alt:after-effects:app:effectcraft.rev.qa[0].q": {
       "h": "921e073a8253",
@@ -281,8 +281,8 @@
       "t": "…タイムラインでの編集はひどく遅い。それでも、小さな編集には今も便利です。"
     },
     "alt:after-effects:app:hyperframes.rev.q[1].source": {
-      "h": "f2e71b1d0615",
-      "t": "GitHub、2026年、Linuxについて（集計対象外）"
+      "h": "c96148755742",
+      "t": "GitHub、2026年、Linux"
     },
     "alt:after-effects:app:hyperframes.rev.qa[0].q": {
       "h": "e50d79c6e75a",
@@ -345,8 +345,8 @@
       "t": "16件中13件は開けました"
     },
     "alt:after-effects:compat.table.row[0].c[1]": {
-      "h": "da7ca6dc7b7b",
-      "t": "プロジェクトは開けますが、元の状態と異なる場合があります。動画を含むプロジェクトでは、見つからないクリップを選び直す必要がありました。保存後、動画レイヤーが失われたものがあり、残りはAfter Effectsでカラーバーになりました。その場合は、クリップをプロジェクトと同じフォルダーに置いてみてください。"
+      "h": "a691c7de3339",
+      "t": "プロジェクトは開けますが、元の状態と異なる部分があります。動画を含むプロジェクトでは、見つからないクリップを再選択する必要がありました。保存後、**動画レイヤーが一部失われており**、残りも After Effects ではカラーバーで表示されました。その場合は、クリップをプロジェクトと同じフォルダに置いてみてください。"
     },
     "alt:after-effects:compat.table.row[1].c[0]": {
       "h": "d6b2879e9da5",
@@ -356,9 +356,29 @@
       "h": "138701221b80",
       "t": "HyperFramesで扱えるのは動画、画像、音声、フォントです。完成したショットは先にAfter Effectsでレンダリングするか、アニメーションを作り直してください。Bodymovinで書き出したアニメーションは試していません。"
     },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects は、単体または Adobe アプリ一式のサブスクリプションで利用できます。買い切りでは購入できません。最新の料金は Adobe の料金プランページで確認できます。"
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "After Effects の代替アプリをすべて見る"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects で開いた北極圏のノルウェーを題材にした映像。左側にエフェクトコントロール、雪に覆われた川の上にタイトル、下部にレイヤーが表示されています"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects でグラフエディターを下に開いた、日照時間のグラフ"
+    },
     "cmp:after-effects:takeaway": {
-      "h": "9672002e3dc2",
-      "t": "自分のチャンネルや会社向けにタイトル、ローワーサード、レイヤー付きグラフィックを作っていて、月額料金を払い続けるのが負担なら、EffectCraftを選びましょう。新しいものから始め、締め切りのあるプロジェクトはそのままにしておきます。\n\n同じ動画を新しい文言や数字で何度も作るなら、またはすでにコーディングエージェントを使っているなら、HyperFramesを選びましょう。\n\n**クライアントから.aepファイルが届く場合、見た目の仕上げに有料プラグインが欠かせない場合**、または納品の遅れによる損失がサブスクリプション料金を上回る場合は、After Effectsを使い続けましょう。"
+      "h": "d3324abb628c",
+      "t": "自分のチャンネルや会社向けにタイトル、ローワーサード、レイヤーを重ねたグラフィックを作っていて、毎月の料金にうんざりしているなら、EffectCraft を選びましょう。新しいものから始め、納期が迫ったプロジェクトはそのままにしておきましょう。\n\n新しい言葉や数字に差し替えて同じ動画を何度も作る方や、すでにコーディングエージェントを使っている方には、HyperFrames がおすすめです。\n\nクライアントから .aep ファイルが届く方、有料プラグインで作品の見た目を作り込んでいる方、**納品が遅れるとサブスクリプション料金以上の損失が出る方は、After Effects を使い続けましょう**。どちらの無料アプリも After Effects のプラグインには対応しておらず、クライアントのプロジェクトを最後まで仕上げられる保証もありません。"
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -557,16 +577,16 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After EffectsとEffectCraftでは、同じ209レイヤーのプロジェクトを、確認した8フレームすべてで異なる結果にレンダリングしました。そのため、速度を公平に比較できません。"
+      "h": "2653c63cc1bc",
+      "t": "69レイヤーのテストプロジェクトを、確認した8つのフレームすべてで After Effects と EffectCraft は同じように描画しました。速度の計測はまだ終わっていないため、速度の評価はありません。"
     },
     "gr:alternatives/after-effects:Adobe After Effects:Performance.st": {
       "h": "18e7c18acb71",
       "t": "比較対象外"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.s": {
-      "h": "ab12a37f5b37",
-      "t": "After EffectsとEffectCraftでは、同じ209レイヤーのプロジェクトを、確認した8フレームすべてで異なる結果にレンダリングしました。そのため、速度を公平に比較できません。"
+      "h": "2653c63cc1bc",
+      "t": "69レイヤーのテストプロジェクトを、確認した8つのフレームすべてで After Effects と EffectCraft は同じように描画しました。速度の計測はまだ終わっていないため、速度の評価はありません。"
     },
     "gr:alternatives/after-effects:EffectCraft:Performance.st": {
       "h": "18e7c18acb71",

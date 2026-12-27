@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "c579ae445546",
-      "t": "Brave も Zen も、Google アカウントを介して同期しません。新しいブラウザーでパスワードとブックマークを確認するまで、Chrome を使える状態にしておいてください。"
+      "h": "2bc4fb88b4db",
+      "t": "Chrome は使い慣れていて、Google アカウントとも連携しています。**大切なものを失わずに、Brave や Zen を普段使いのブラウザにできるでしょうか？**"
     },
     "alt:google-chrome:overview": {
       "h": "cd0984bc7464",
@@ -477,8 +477,8 @@
       "t": "Brave 独自の同期で"
     },
     "alt:google-chrome:compat.table.row[0].c[2]": {
-      "h": "0a3ac300260b",
-      "t": "拡張機能は同じ Chrome Web Store から来ます。タブを電話で見るには、そこにも Brave が必要です。"
+      "h": "cb65ec869c5b",
+      "t": "拡張機能は同じ Chrome ウェブストアから入手できます。スマートフォンでタブを見るには、**スマートフォンにも Brave が必要です**。"
     },
     "alt:google-chrome:compat.table.row[1].c[0]": {
       "h": "f4c748768db1",
@@ -512,9 +512,53 @@
       "h": "2a3cf956b3d0",
       "t": "これは自分たちのテストページなので、Brave の Shields パネルにはブロック数が 0 と表示されています。"
     },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome はパソコンでもスマートフォンでも無料で使えます。一部の Gemini 機能を使うには、有料の Google AI プランが必要です。2026年12月時点で確認しました。"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome のおすすめ代替ブラウザ"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "上部に5つのタブが並ぶ Google Chrome。うち3つは青い「冬の旅行」タブグループにまとまり、海辺の灯台の写真を載せた架空の Larkhollow Journal の記事が表示されています"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen はサムネイルのページを Chrome や Brave の3倍以上の速さで描画しました**。長いマニュアルと大きな表の表示も最初に完了しました。評価は異なりますが、Chrome と Brave の結果は3つのテストすべてでほぼ同じでした。"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "1台の Mac mini で3種類の作業をそれぞれ3回実施しました。"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026年12月23日 · M4、16 GB、macOS 26.6.2 を搭載した Mac mini でテストしました。Chrome 159.0.8154.113、Brave 1.101.68、Zen 1.27.1b で、Mac に保存した独自のテストページを、ログアウト状態の新しいプロフィールで開きました。各ブラウザでは通常のタブを1つだけ使いました。Zen のウィンドウはほかの2つより小さかったものの、テストした部分は3つとも同じ大きさで、全体が表示されていました。各作業の直前と直後に、測定対象のウィンドウ部分に何も重なっていないことを確認しました。Mac に保存されたページでは、Zen が開発者モードを自動で有効にします。テストページでは無効にしました。テスト中、macOS の通知が画面に表示されていた可能性がありますが、3つのブラウザウィンドウの外でした。ソフトウェアアップデーターが動作していたため、1回分をやり直しました。3つのブラウザで、同じ方法でアップデーターの動作を確認しました。Chrome と Brave では、アップデーターのログ自体に変化があったかも確認しました。Zen ではこの追加確認を行っていません。ブラウザの計測は2回行いました。1回目は Zen が小さなウィンドウでページを開き、ヒント表示がページの一部に重なったため、2回目の結果だけを使用しています。"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "計測時間には、ブラウザの起動、ウェブサイトの読み込み、タブの切り替えは含まれません。ソフトウェアアップデーターが動作していたため、Chrome の後で1回分の計測を中止しました。その時間は集計せず、ラウンド全体をやり直しました。"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "ブラウザの計測結果をすべて見る"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "マニュアルを開く"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "検索して並べ替える"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "サムネイルを描画する"
+    },
     "cmp:google-chrome:gridIntro": {
-      "h": "5222df06e1fb",
-      "t": "Brave は Chrome の主な機能を備え、Chrome がブロックしないものもブロックします。**Google アカウントとの連携は引き継げません。** Zen は別タイプのブラウザーで、タブの整理に優れていますが、スマートフォン用アプリはありません。Firefox は Mozilla のアドオンと同期機能を備え、インターフェースは異なります。"
+      "h": "6ad537f4eb1f",
+      "t": "Brave は Chrome の主な機能を備え、Chrome にないブロック機能も追加しています。**Google アカウントとの連携は再現できません。**\n\nZen はタブ整理に強い、ひと味違うブラウザですが、スマートフォンアプリはありません。Firefox は Mozilla のアドオンと同期機能を備え、インターフェースは異なります。"
     },
     "cmp:google-chrome:takeaway": {
       "h": "dcce3998f39e",

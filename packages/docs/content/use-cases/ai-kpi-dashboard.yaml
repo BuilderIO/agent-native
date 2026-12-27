@@ -68,13 +68,13 @@ integrations:
         - name: Google Analytics
         - name: BigQuery
       body: Signups, active users and activation come from the product analytics tool or data warehouse you already use.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Intercom
         - name: Linear
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Analytics
   cards:
@@ -97,8 +97,8 @@ faqs:
     - q: Do I need to know SQL to build a KPI dashboard?
       a: No. You describe the dashboard or ask a question in plain English, and the agent writes the SQL. The query stays visible behind every chart, so someone who knows your data can check it or edit it.
     - q: How do I know the numbers are right?
-      a: Every number on the dashboard comes from a query the agent ran on your connected data, and you can open the query and the records behind any chart. When the agent couldn't run a query, it marks the figure "Unverified". Check a few numbers against Stripe before you rely on the dashboard.
+      a: Open any chart to see the query behind it and the records it found. If the agent couldn't run a query, it marks the figure "Unverified", so don't rely on that number yet. Check a few of the others against Stripe before you use the dashboard.
     - q: Who can see my KPI dashboard?
       a: Only you, until you share it. You can [share a dashboard](https://www.agent-native.com/docs/sharing/) with a teammate or your whole organization as a viewer, editor or admin. Filters you change apply only to you; save a view or send the link to share them.
     - q: How is Analytics different from the AI in my analytics tool?
-      a: "An AI assistant inside one analytics tool works with that tool's data. Analytics works across Stripe, your CRM and your product data, and its agent builds and edits the dashboard you look at, so its answers become panels you keep. That's what makes Analytics an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."
+      a: "An AI assistant inside one analytics tool works with that tool's data. As an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/), Analytics works across Stripe, your CRM and your product data, and its agent builds and edits the dashboard you look at, so its answers become panels you keep."

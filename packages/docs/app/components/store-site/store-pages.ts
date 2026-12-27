@@ -15,6 +15,7 @@ import {
   appGroups,
   appsInGroup,
   isLinuxOnly,
+  isPaused,
   isReleased,
   storeApps,
   withdrawnMods,
@@ -170,6 +171,7 @@ function modMarkdown(
     ...(withdrawnMods.has(mod.id)
       ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
       : []),
+    ...(isPaused(mod.app) ? ["", messages.store.getPaused] : []),
     "",
     ...(benefits
       ? [
@@ -358,7 +360,15 @@ export function buildStorePages(storeFlag: string | undefined) {
     const label = isModIndexable(mod)
       ? `[${name}](${storeModPath(mod)})`
       : name;
-    return "- " + label + " · " + modSummary(mod.id);
+    return (
+      "- " +
+      label +
+      " · " +
+      modSummary(mod.id) +
+      (withdrawnMods.has(mod.id)
+        ? " · " + enUS.store.modDetail.unavailable.replace("{{name}}", name)
+        : "")
+    );
   }
   const pages = storeApps.map((app) => {
     const related = modsForApp(app.id);

@@ -9,12 +9,12 @@ export const finderAlternatives: AlternativesGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
-  lead: "**Which one makes sorting between folders easier, without juggling more windows?** In Finder you switch tabs or line up two windows to see the other folder, while RustyFiles and muCommander put two folders in one window.",
+  lead: "Sorting between folders in Finder means switching tabs or lining up two windows. **Can a dual-pane file manager make that faster without giving up Finder’s Mac integration?**",
   overview:
     "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first.",
   original: {
     intro:
-      "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows.",
+      "Finder comes with every Mac and ties directly into **iCloud, AirDrop, Quick Look and Smart Folders**.",
     good: "**Finder comes with your Mac.** Apple’s guide shows how to preview a file, save a search as a Smart Folder or send a file with AirDrop.",
     bad: "**Finder has tabs but no split view.** To see two unrelated folders side by side, line up two windows. Double-clicking a ZIP unpacks it.",
     slides: [
@@ -29,7 +29,7 @@ export const finderAlternatives: AlternativesGuide = {
       intro:
         "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows.",
       good: [
-        "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview.",
+        "**You can look without opening.** Select any file and press Space to preview it with Quick Look.",
         "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",
       ],
       bad: [
@@ -91,7 +91,7 @@ export const finderAlternatives: AlternativesGuide = {
   apps: {
     rustyfiles: {
       intro:
-        "**RustyFiles is the better pick for sorting and renaming lots of files**, but its Mac app is still a beta, so check what it copies.",
+        "RustyFiles is a free, open-source file manager with **two folders in one window, ZIP browsing and batch rename**.",
       good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can browse a ZIP without unpacking it. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
       bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
@@ -141,8 +141,7 @@ export const finderAlternatives: AlternativesGuide = {
           {
             kind: "bad",
             text: "Initiating a drag operation on files or folders intermittently fails.",
-            emphasis:
-              "Initiating a drag operation on files or folders intermittently fails",
+            emphasis: "drag operation on files or folders intermittently fails",
             source: "GitHub, 2026, on Windows 11",
             url: "https://github.com/gelenmedya/rustyfiles/issues/1067",
           },
@@ -164,7 +163,7 @@ export const finderAlternatives: AlternativesGuide = {
           },
           {
             q: "Does RustyFiles update itself?",
-            a: "**Not the Agent-Native version.** RustyFiles’ guide says the Mac download checks for updates, but the Agent-Native version turns off automatic checks, so look in Apps & Mods (called Store in older versions) for a newer version.",
+            a: "**Not the Agent-Native version.** RustyFiles says its Mac download checks for updates, but the Agent-Native version turns off automatic checks, so look in Apps & Mods for a newer version.",
             sources: [
               [
                 "RustyFiles’ own guide",
@@ -191,7 +190,7 @@ export const finderAlternatives: AlternativesGuide = {
     },
     mucommander: {
       intro:
-        "**muCommander suits anyone who moves files between folders and servers all day**, as long as they can relearn a few Finder habits.",
+        "muCommander is a free, open-source dual-pane file manager with **built-in folder comparison and server connections**.",
       slides: [
         {
           src: "/store-preview/guides/finder/mucommander-panels.webp",

@@ -257,6 +257,60 @@ export const drawdb: AppGuide = {
     },
   ],
   studies: {},
+  notes: {
+    "type-to-draw":
+      "dbdiagram.io documents how to write tables in DBML. In drawDB, the diagram updates as you type the same text.",
+    relationships:
+      "Both let you link two columns and show how the tables relate, for example when one customer has many orders.",
+    mouse:
+      "You can draw links with the mouse in both editors. To add a table, click in drawDB or type the definition in dbdiagram.io.",
+    "import-sql":
+      "Both editors turn SQL statements that create tables into a diagram.",
+    "import-database":
+      "dbdiagram.io connects through its VS Code extension. drawDB gives you one query to run yourself, and you paste back the result.",
+    "export-sql":
+      "The free plans of dbdiagram.io and drawDB include SQL export. drawDB’s PostgreSQL export code writes foreign keys for links between tables.",
+    "export-image":
+      "The free plans of dbdiagram.io and drawDB include PNG, SVG and PDF export.",
+    "auto-arrange":
+      "drawDB can arrange linked tables in layers. In dbdiagram.io, the Left-right layout rearranged a four-table diagram without signing in. We didn’t check larger diagrams.",
+    groups:
+      "dbdiagram.io needs Personal Pro for groups. They’re free in drawDB, which calls them subject areas.",
+    notes:
+      "dbdiagram.io needs Personal Pro for sticky notes. They’re free in drawDB.",
+    colors:
+      "dbdiagram.io needs Personal Pro for table colors. They’re free in drawDB.",
+    "sql-views":
+      "This is a view saved in the database itself. It’s an open request for dbdiagram.io’s text format. drawDB builds one from joins and columns.",
+    "sample-data":
+      "dbdiagram.io can show example rows and turn them into SQL. drawDB designs the tables only.",
+    migrations:
+      "drawDB writes the SQL that updates a database from one saved version to the next. It lists saved versions in a paid plan, Solo Pro. dbdiagram.io’s text format has no migration SQL.",
+    history:
+      "Version history requires Solo Pro in drawDB or Personal Pro in dbdiagram.io.",
+    "live-editing":
+      "Each editor needs a Team Pro seat in drawDB. In dbdiagram.io, one Personal Pro subscriber can invite up to four guest editors to a diagram.",
+    "export-mermaid":
+      "drawDB’s export code includes Mermaid. dbdiagram.io lists SQL, PDF, PNG and SVG.",
+    password:
+      "dbdiagram.io needs Personal Pro. drawDB’s Team Pro sets who can open each diagram, but its plans don’t list passwords.",
+    embed:
+      "drawDB sets this up in its Share window, which puts a copy of your diagram online. Its pricing page lists sharing under Solo Pro, though the free editor can do it too.",
+    "docs-site":
+      "dbdiagram.io’s partner site, dbdocs, publishes pages from the same text. drawDB exports a Markdown file to host yourself.",
+    "vs-code":
+      "dbdiagram.io’s extension shows the live diagram beside your file. drawDB has no VS Code extension.",
+    "command-line":
+      "dbdiagram.io’s tool keeps a diagram in step with a file in your project. It’s an open request for drawDB.",
+    "ai-chat":
+      "Designing a database by chat requires Solo Pro in drawDB or Personal Pro in dbdiagram.io.",
+    "coding-agents":
+      "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them.",
+    "self-host":
+      "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation.",
+    "no-account":
+      "One dbdiagram.io user reports needing to sign in to export. drawDB saved a PNG with no account.",
+  },
   questions: [
     [
       "Is drawDB free?",

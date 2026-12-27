@@ -74,14 +74,14 @@ integrations:
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F6d361551019e420bb3081a64104edbad
           mono: true
       body: Click **Copy for agent** on a replay and paste the link into your coding agent, so it debugs from that session's logs.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Sentry
         - name: Linear
         - name: GitHub
         - name: Intercom
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Analytics
   cards:
@@ -108,4 +108,4 @@ faqs:
     - q: Can I use my PostHog, Amplitude or Mixpanel data?
       a: Yes. Connect them on **Data Sources** and ask about the events you track there. The agent queries each tool for you. Session replays come only from Analytics' own tracking, so add it to your app to watch the people who stopped.
     - q: How is Analytics different from the AI in my analytics tool?
-      a: "The AI in an analytics tool works on that tool's data. The Analytics agent works across every source you connect, finds the replays of the exact people who stopped, and explains any of them or hands it to your coding agent. It's also open source. That's an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app."
+      a: "The AI in an analytics tool works on that tool's data. Analytics is an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/) whose agent works across every source you connect, finds the replays of the exact people who stopped, and explains any of them or hands it to your coding agent. It's also open source."

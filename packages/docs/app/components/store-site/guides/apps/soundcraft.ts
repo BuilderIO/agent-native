@@ -183,6 +183,13 @@ export const soundcraft: AppGuide = {
     ],
   },
   notes: {
+    "cut-clips": "You can cut, trim and move parts of a recording in both.",
+    fades:
+      "Both fade a clip in and out and crossfade two clips where they meet. SoundCraft draws fades from the clip corners in five shapes.",
+    loudness:
+      "Audition matches loudness across several clips at once. In SoundCraft, one use of Normalize brought two clips to the same visible peak.",
+    recording:
+      "The edition of SoundCraft you install with Get can’t use a microphone. The desktop version from its own site can record.",
     "noise-reduction":
       "SoundCraft’s noise gate can quiet the gaps between words. It can’t learn a fan’s hum and remove it from speech.",
     "spectral-selection":

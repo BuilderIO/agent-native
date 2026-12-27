@@ -12,7 +12,7 @@ export const superhumanAlternatives: AlternativesGuide = {
     "Thunderbird is the free desktop inbox, for Gmail and Microsoft 365 alike. Agent-Native Mail is the lighter web option for Gmail and still in alpha.\n\nIf you rely on Superhuman’s read receipts or keyboard routine, check those first.",
   original: {
     intro:
-      "Superhuman is a premium mail app for Gmail and Microsoft 365 that’s designed to be driven from the keyboard.",
+      "Superhuman is a paid mail app for Gmail and Microsoft 365 **built to clear your inbox from the keyboard**.",
     slides: [],
     review: {
       intro:
@@ -25,6 +25,7 @@ export const superhumanAlternatives: AlternativesGuide = {
       bad: [
         "**It’s a lot to pay for email.** Starter is $30 a month, or $25 if you pay yearly, and there’s no free plan. Business adds automatic drafts and answers about your mail for $40 per person per month, or $33 per month billed yearly.",
         "**You still need a mailbox.** Superhuman connects to Gmail or Microsoft 365. If you pay for your mailbox, that bill continues.",
+        "**No unified inbox across accounts.** Superhuman connects to several Gmail and Microsoft 365 accounts, but its head of community wrote that it has no plans to merge them into one inbox.",
       ],
       quotes: [
         {
@@ -58,13 +59,23 @@ export const superhumanAlternatives: AlternativesGuide = {
             ["Superhuman’s website", "https://superhuman.com/mail"],
           ],
         },
+        {
+          q: "Can Superhuman put all your accounts in one inbox?",
+          a: "**No.** You can connect multiple Gmail and Microsoft 365 accounts and switch between them, but in November 2025 Superhuman’s head of community wrote that it had no plans for a unified inbox.",
+          sources: [
+            [
+              "Superhuman community thread",
+              "https://connect.superhuman.com/t/introducing-superhuman/57946/57",
+            ],
+          ],
+        },
       ],
     },
   },
   apps: {
     thunderbird: {
       intro:
-        "Thunderbird is a free desktop mail app from Mozilla that works with Gmail, lets you set up Microsoft 365 accounts and keeps copies of your mail on your computer.",
+        "Thunderbird is a free desktop mail app from Mozilla that **works with Gmail and Microsoft 365 and keeps copies offline**.",
       slides: [
         {
           src: "/store-preview/guides/superhuman/mail-thunderbird.webp",
@@ -109,12 +120,26 @@ export const superhumanAlternatives: AlternativesGuide = {
               ],
             ],
           },
+          {
+            q: "Does Thunderbird have a phone app and snooze?",
+            a: "**Android only, and no built-in snooze.** Thunderbird has an Android app while its iPhone app is still being built, and we found no snooze option in the desktop app.",
+            sources: [
+              [
+                "Thunderbird for Android",
+                "https://github.com/thunderbird/thunderbird-android/blob/fb74f0127de26d34b8ce0ea5897ed500ec32c389/README.md",
+              ],
+              [
+                "Thunderbird’s desktop strings",
+                "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/mail/locales/en-US/messenger/messenger.ftl",
+              ],
+            ],
+          },
         ],
       },
     },
     mail: {
       intro:
-        "We make Agent-Native Mail, a free inbox for Gmail. It’s still in alpha.",
+        "We make Agent-Native Mail, a free **keyboard-driven web inbox for Gmail** that’s still in alpha.",
       slides: [
         {
           src: "/store-preview/mods/mail-priority-inbox.webp?v=68e33e8f51",
@@ -131,14 +156,30 @@ export const superhumanAlternatives: AlternativesGuide = {
         intro:
           "This covers the newer web app, separate from the older open-source version: **an early alpha to try beside Superhuman, not yet a replacement**.",
         good: [
-          "**You can try it beside Superhuman.** Both work with Gmail accounts, so you don’t have to choose on day one.",
-          "**You can work from the keyboard.** Move through conversations with the keyboard and see the thread as you reply.",
+          "**You can try it beside Superhuman.** Both connect to Gmail, and Agent-Native Mail brings multiple Gmail accounts into one inbox, so you don’t have to choose on day one.",
+          "**You can triage mail from the keyboard.** Its code binds J and K or the arrow keys to move through conversations, E to archive and R to reply.",
+          "**Custom split tabs, snooze, send later and snippets are built in.** You can also file mail with plain-English rules and ask the agent to summarize long threads or search across accounts.",
         ],
         bad: [
-          "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, keep Superhuman.",
+          "**Check where your work mail lives.** Agent-Native Mail connects only to Gmail. If you use Microsoft 365, choose Thunderbird or keep Superhuman.",
+          "**No phone app or offline mode yet.** It runs in a browser or inside the Agent-Native desktop app, so keep Gmail on your phone and expect to need a connection.",
           "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed.",
         ],
         questions: [
+          {
+            q: "Which Superhuman keyboard shortcuts work in Agent-Native Mail?",
+            a: "**The core triage keys are in its code.** J and K or the arrow keys move between conversations, Enter or O opens a thread, E archives, D or # moves to trash, and R or A replies. We haven’t timed or tested a full inbox session.",
+            sources: [
+              [
+                "Agent-Native Mail’s inbox keyboard shortcuts",
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailList.tsx",
+              ],
+              [
+                "Agent-Native Mail’s thread keyboard shortcuts",
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/mail/app/components/email/EmailThread.tsx",
+              ],
+            ],
+          },
           {
             q: "What will you have to rebuild from Superhuman?",
             a: "**Possibly your reminders and snippets.** We haven’t confirmed that they transfer. Save the snippets you use most in a document, and let your reminders finish in Superhuman before you cancel.",

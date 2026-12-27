@@ -263,6 +263,9 @@ export const onlyoffice: AppGuide = {
     ],
   ],
   notes: {
+    "word-files": "Both can open, edit and save .docx files.",
+    print:
+      "Both print windows let us choose a page range. We didn’t print from either app.",
     "mail-merge":
       "Word merges a list into letters or emails. ONLYOFFICE does it only for documents stored online, not for files on your computer.",
     "existing-word-macros":

@@ -67,14 +67,14 @@ integrations:
         - name: Slack
         - name: Microsoft Teams
       body: Once you connect Slack or Microsoft Teams, message the Clips agent there to find a meeting, its notes or the action items you owe.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Linear
         - name: monday.com
         - name: Apollo
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Clips
   cards:
@@ -96,4 +96,4 @@ faqs:
     - q: Does Clips take meeting notes on Windows?
       a: Clips Desktop runs on Mac, Windows and Linux, but capturing the other attendees' voices works on Mac only. On Windows and Linux, Clips records only your microphone, so remote attendees are missing from the transcript and the action items.
     - q: How is Clips different from the AI note taker in Zoom or Google Meet?
-      a: 'A call app''s AI note taker is tied to that app''s calls. Clips keeps the meetings you record, from any call app, in one library. Other attendees'' voices are captured on Mac only. Ask the [Clips agent](https://www.agent-native.com/docs/template-clips-agent/) "what did Daniel commit to last Tuesday?" and it searches your meetings by what was said. That''s an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/): the brains of an agent, the intuitiveness of an app.'
+      a: 'A call app''s AI note taker is tied to that app''s calls. Clips keeps the meetings you record, from any call app, in one library. Other attendees'' voices are captured on Mac only. Because Clips is an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/), you can ask the [Clips agent](https://www.agent-native.com/docs/template-clips-agent/) "what did Daniel commit to last Tuesday?" and it searches your meetings by what was said.'

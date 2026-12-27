@@ -66,7 +66,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Isn’t VS Code already open source?",
-          a: "Mostly. The core is, but the app you download from Microsoft adds proprietary parts on top. Some of its best-known extensions, like Pylance, aren’t open source either.",
+          a: "**Mostly.** The core is open source, but the app you download from Microsoft adds proprietary parts on top. Some of its best-known extensions, like Pylance, aren’t open source either.",
           sources: [
             [
               "Microsoft on what the app adds",
@@ -104,14 +104,14 @@ export const vsCodeAlternatives: AlternativesGuide = {
   apps: {
     "code-server": {
       intro:
-        "VS Code (OSS) keeps the familiar editor layout but uses Open VSX for extensions, where we couldn’t find Pylance.",
+        "**VS Code (OSS) keeps the familiar editor layout** but uses Open VSX for extensions, where we couldn’t find Pylance.",
       review: {
         intro:
           "**You’ll recognize the layout, menus and settings.** Agent-Native runs code-server on your computer. You can also host it yourself to reach the same workspace from another device.",
         good: [
           "**You can work from a tablet if you host code-server yourself.** One developer used an iPad and keyboard on a long bus commute.",
           "**The app itself is yours to change.** Mods can go further than extensions. One moves your open files into a searchable sidebar, for example.",
-          "**You can bring your shortcuts.** Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts.",
+          "**You can bring your shortcuts.** Coder says you can copy your VS Code settings and keyboard shortcuts.",
         ],
         bad: [
           "**Remote access takes setup.** If you host code-server yourself, you need to keep that computer on and control who can connect.",
@@ -144,7 +144,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I really code on an iPad with it?",
-            a: "Yes, if you host code-server on another computer and connect from the iPad’s browser. One iPad user got Cmd+N back by adding it to the home screen, but the keyboard stopped responding after a switch to Safari and back.",
+            a: "**Yes, if you host code-server on another computer** and connect from the iPad’s browser. One iPad user got Cmd+N back by adding it to the home screen, but the keyboard stopped responding after a switch to Safari and back.",
             sources: [
               [
                 "code-server’s iPad guide",
@@ -158,7 +158,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "How do I protect a server I host myself?",
-            a: "Anyone who signs in can run commands on the host. The setup guide recommends keeping the server private and connecting over SSH, or using HTTPS with a password.",
+            a: "**Keep the server private and connect over SSH, or use HTTPS with a password.** Anyone who signs in can run commands on the host, so treat access as control of that computer.",
             sources: [
               [
                 "code-server’s setup guide",
@@ -168,14 +168,14 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "What if my extension isn’t in the catalog?",
-            a: "Check whether its publisher offers a .vsix file for other editors. The code-server FAQ explains how to install one by hand. For Pylance, you’ll need a different Python tool.",
+            a: "**Check whether its publisher offers a .vsix file for other editors.** You can install one by hand. For Pylance, you’ll need a different Python tool.",
             sources: [
               ["code-server’s FAQ", "https://coder.com/docs/code-server/FAQ"],
             ],
           },
           {
             q: "How is this different from VSCodium?",
-            a: "The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native. VSCodium opens in its own window. Both are built from VS Code’s open core.",
+            a: "**The version of VS Code (OSS) in Apps & Mods opens inside Agent-Native; VSCodium opens in its own window.** Both are built from VS Code’s open core.",
             sources: [
               ["VSCodium", "https://vscodium.com/"],
               ["code-server on GitHub", "https://github.com/coder/code-server"],
@@ -186,7 +186,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     zed: {
       intro:
-        "Zed puts changes from several files in one scrolling view so you can review them together.",
+        "**Zed puts changes from several files in one scrolling view** so you can review them together.",
       slides: [
         {
           src: "/store-preview/guides/vs-code/d-zed-main.webp",
@@ -207,16 +207,17 @@ export const vsCodeAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        intro: "",
+        intro:
+          "**Zed puts code at the center and lets you choose an AI agent, or none.**",
         good: [
           "**People praise how fast it feels.** One person who switched says it doesn’t lag or eat all their memory.",
-          "**You can edit search results right where they are.** Zed’s guide to multibuffers shows how to search a project and fix matches in one scrolling view without opening each file.",
-          "**Pairing doesn’t need an extension.** Zed’s collaboration guide describes how to share a project, edit the same files and talk to a teammate as you work.",
+          "**You can edit search results right where they are.** Zed shows how to search a project and fix matches in one scrolling view without opening each file.",
+          "**Pairing doesn’t need an extension.** Zed describes sharing a project, editing the same files and talking to a teammate as you work.",
         ],
         bad: [
           "**Your VS Code extensions stay behind.** Zed’s own can’t add a custom panel, so some of them can’t be rebuilt for it at all.",
           "**Try your own project before you switch.** One Python developer kept returning to PyCharm. Another found VS Code handled a large TypeScript project better.",
-          "**Running a cell is different from editing a notebook.** Zed’s documentation shows how to run sections of an ordinary file. Microsoft’s Jupyter extension gives VS Code a dedicated notebook editor.",
+          "**Running a cell is different from editing a notebook.** Zed shows how to run sections of an ordinary file. Microsoft’s Jupyter extension gives VS Code a dedicated notebook editor.",
         ],
         quotes: [
           {
@@ -229,6 +230,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           {
             kind: "good",
             text: 'The multibuffer result is so nice for "hands-on" search and replace.',
+            emphasis: "The multibuffer result is so nice",
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47949703",
           },
@@ -243,7 +245,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Will Zed bring over my VS Code settings?",
-            a: "Many of them. It offers to import things like your font, tab size and formatting choices when you set it up. Extensions and any shortcuts you customized don’t come along.",
+            a: "**Many of them.** It offers to import your font, tab size and formatting choices when you set it up. Extensions and any shortcuts you customized don’t come along.",
             sources: [
               [
                 "Zed on moving from VS Code",
@@ -253,7 +255,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           },
           {
             q: "Is Zed ready for Python?",
-            a: "Zed’s Python guide covers error checking, formatting and debugging. Try your project’s virtual environment and run its tests before you switch.",
+            a: "**Zed covers error checking, formatting and debugging for Python.** Try your project’s virtual environment and run its tests before you switch.",
             sources: [
               ["Zed’s Python guide", "https://zed.dev/docs/languages/python"],
             ],
@@ -271,7 +273,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     cursor: {
       intro:
-        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar. We haven’t tried Cursor signed in, so this section relies on its makers’ documentation and user reports.",
+        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar. We haven’t tried Cursor signed in.",
       slides: [
         {
           src: "/store-preview/guides/cursor/c-cur-main.webp",
@@ -294,7 +296,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           "**Cursor’s Tab suggestions are the hardest thing to replace.** The bill can grow past the monthly fee.",
         good: [
           "**Tab guesses where you’re going.** One user describes it filling in names across files and adding Python imports with a tap of Tab. Some people who tried leaving missed it.",
-          "**You can take back a bad AI edit.** Cursor’s documentation says it saves a point before each big change, so you can return to it and ask again.",
+          "**You can take back a bad AI edit.** Cursor says it saves a point before each big change, so you can return to it and ask again.",
           "**You can import your VS Code setup.** One click brings over settings, shortcuts and extensions, replacing your current setup. Some Microsoft extensions aren’t available.",
         ],
         bad: [
@@ -328,7 +330,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What changed when Cursor became Grok Build?",
-            a: "**Not much, according to its makers.** SpaceX bought Cursor in August 2026, and it became Grok Build on November 30. The makers say the core app works as before. We call it Cursor here because that’s the name most people know.",
+            a: "**Not much, Cursor’s makers say.** SpaceX bought Cursor in August 2026, and it became Grok Build on November 30. They say the core app works as before. We call it Cursor here because that’s the name most people know.",
             sources: [
               [
                 "The makers’ announcement",
@@ -379,7 +381,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     heading: "Can I bring my VS Code setup?",
     table: {
       takeaway:
-        "Copy the setup across, then check your extensions in the new marketplace.",
+        "**Copy the setup across,** then check your extensions in the new marketplace.",
       columns: ["Settings and shortcuts", "Extensions", "What to expect"],
       rows: [
         {
@@ -387,7 +389,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Copyable" },
             { status: "partial", text: "From Open VSX" },
-            "Coder’s guide explains how to copy your VS Code settings and keyboard shortcuts. Python and Jupyter are in Open VSX.",
+            "**Coder says you can copy your VS Code settings and keyboard shortcuts.** Python and Jupyter are in Open VSX.",
           ],
         },
         {

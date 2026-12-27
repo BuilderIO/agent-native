@@ -73,13 +73,13 @@ integrations:
         - name: Google Docs
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F63ad007ebdd44420b6e9d1b3039062f6
       body: Dictate updates, replies and drafts straight into the message or doc. In Slack, Clips drops the trailing period.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Linear
         - name: GitHub
         - name: Notion
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Clips
   cards:

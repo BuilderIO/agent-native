@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:pixelmator:lead": {
-      "h": "5f15ecf3ae2c",
-      "t": "**最近のMacで手早く写真を編集するならCompositor**、編集できるテキストを使ったポスターを作るならPhotoCraftがおすすめです。Pixelmator Proのプロジェクトを開き直す必要がある場合は、Pixelmator Proを使い続けましょう。"
+      "h": "ce96010c52a3",
+      "t": "無料エディターでも、次のポスター制作や写真のレタッチには十分かもしれません。**Pixelmator Proですでに保存したプロジェクトはどうなるのでしょうか？**"
     },
     "alt:pixelmator:overview": {
       "h": "c22116e08e81",
@@ -129,8 +129,8 @@
       "t": "Compositorは**2つの中では、シンプルなMacアプリに最も近い使い心地です**。ツールに合わせてキャンバス上部のオプションが変わるため、パネルを探し回ることがほとんどありません。"
     },
     "alt:pixelmator:app:compositor.good": {
-      "h": "968ce8bbbdd3",
-      "t": "Compositorでは、テキストや画像をマスク、色調整とともに編集可能な状態でプロジェクトに保持できます。背景削除、Warp、RAWの調整機能も掲載されています。"
+      "h": "af6fa8848bc7",
+      "t": "Compositorのプロジェクトでは、マスクや色調整とともに、テキストや画像を編集できます。背景の削除、Warp、RAWの調整機能もあります。"
     },
     "alt:pixelmator:app:compositor.bad": {
       "h": "83711303f1a5",
@@ -153,12 +153,12 @@
       "t": "**覚えることはほとんどありません。** ツールに合わせてキャンバス上部のオプションが変わるため、パネルを探し回らずに済みます。"
     },
     "alt:pixelmator:app:compositor.rev.good[1]": {
-      "h": "f4565069fc9f",
-      "t": "**レイヤーを無料で変形できます。** CompositorのガイドにはWarpが掲載されています。"
+      "h": "b203936b491e",
+      "t": "Warpを使えば、**レイヤーを無料で曲げられます**。"
     },
     "alt:pixelmator:app:compositor.rev.good[2]": {
-      "h": "133a4ddf8e87",
-      "t": "**RAW写真には専用の調整機能があります。** 開発元によると、デザインに取り込む前に明るさや色を調整できます。"
+      "h": "699683f56f4c",
+      "t": "**RAW写真には専用の調整機能があります。**デザインに取り込む前に、明るさや色を調整できます。"
     },
     "alt:pixelmator:app:compositor.rev.bad[0]": {
       "h": "8d51d9aabeb3",
@@ -169,16 +169,16 @@
       "t": "**Photoshopファイルの色と文字の末尾を確認してください。** 星雲が黄色になり、単語の最後の文字を表示するにはテキストボックスを広げる必要がありました。"
     },
     "alt:pixelmator:app:compositor.rev.bad[2]": {
-      "h": "9096b482c59e",
-      "t": "**ロゴ制作には制限があります。** Compositorのガイドには長方形、楕円、線が掲載されていますが、独自の図形を描くペンツールはありません。"
+      "h": "4cb9823d00cd",
+      "t": "**ロゴ制作には制限があります。**Compositorには長方形、楕円、線のツールがありますが、自由な形を描くペンツールがあるかは確認できませんでした。"
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "Appleシリコンに最適化された使い心地、非破壊編集、レイヤー単位の編集、そしてPhotoshopに似た全体的な操作感が特に気に入っています。"
+      "h": "624937724c76",
+      "t": "現代のオープンソース開発の力を示す素晴らしい例です。フィルターレイヤー（ぼかしやシャープ化に使う、調整レイヤーのような機能）の追加をリクエストしたところ、1日以内にアプリへ追加されました。"
     },
     "alt:pixelmator:app:compositor.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub、2026年"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition、2026年"
     },
     "alt:pixelmator:app:compositor.rev.q[1].text": {
       "h": "b833b3b6eb19",
@@ -241,8 +241,8 @@
       "t": "**PhotoCraftのMacアプリ**でポスターの街の名前を変更し、PSDで保存しました。Photoshopでもテキストを編集できました。"
     },
     "alt:pixelmator:app:photocraft.good": {
-      "h": "f0471f13dee2",
-      "t": "PhotoCraft のドキュメントでは、印刷用に CMYK で編集する方法と、フォルダ内の画像に記録した手順を実行する方法が説明されています。**ロゴ用のペンツールと、古い Intel Mac 向けのバージョンも記載されています。**"
+      "h": "51d6ad701494",
+      "t": "PhotoCraftは印刷用のCMYK編集に対応し、記録した手順を画像フォルダ内の画像にまとめて実行できます。ロゴ用のペンツールもあり、**古いIntel Macでも動作します**。"
     },
     "alt:pixelmator:app:photocraft.bad": {
       "h": "0a2bfcad98d6",
@@ -269,8 +269,8 @@
       "t": "**編集可能な文字を Photoshop に戻せます。**PhotoCraft で都市名を変更した後も、Photoshop で PSD の文字を編集できました。"
     },
     "alt:pixelmator:app:photocraft.rev.good[1]": {
-      "h": "63dd3184739e",
-      "t": "**ドキュメントでは、CMYK 印刷と、フォルダ内の画像に実行する手順の記録について説明されています。**一部の Photoshop アクションは完全には読み込めません。"
+      "h": "577895e58689",
+      "t": "**印刷用にCMYKで編集**でき、手順を記録してフォルダ内の画像に実行できます。一部のPhotoshopアクションは完全には読み込めません。"
     },
     "alt:pixelmator:app:photocraft.rev.good[2]": {
       "h": "78f85ac9bd91",
@@ -381,8 +381,8 @@
       "t": "1.9.5 で 19 件中 10 件に対応"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "623390447b15",
-      "t": "Compositor 2.1.1 では PXD ファイル 10 件をどれも読み込めませんでした。1.9.5 で開けた PSD 10 件は、すべて編集しにくい状態で開きました。このテストは 2.1.1 では再実施していません。"
+      "h": "84d4c9fd2c48",
+      "t": "Compositor 2.1.1では、10個のPXDファイルを1つも読み込めませんでした。1.9.5で問題なく開けた10個のPSDは、すべて**編集できる範囲が狭くなりました**。このテストは2.1.1では再実施していません。"
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",
@@ -393,8 +393,8 @@
       "t": "19 件中 16 件に対応（ウェブ版）"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "d90b92dffe34",
-      "t": "PhotoCraft のウェブアプリ (0.24.6) では、テストした PXD ファイル 10 件を読み込めませんでした。PSD はそのアプリで別に確認し、ポスターの文字編集は Mac 版で確認しました。"
+      "h": "145d28c3f3bc",
+      "t": "PhotoCraftでは、10個のPXDファイルを1つも読み込めませんでした。PSDテンプレートは、Macで編集したポスターとは別に確認しました。"
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -408,13 +408,97 @@
       "h": "37edf03c6c73",
       "t": "白黒と明るさの動画は、PhotoCraft のウェブ版を使用しています。"
     },
+    "orig:pixelmator:plans": {
+      "h": "ef4aa840f60f",
+      "t": "**Pixelmator ProはMac版を一度だけ$49.99で購入**するか、Apple Creator Studioに月額$12.99または年額$129で登録できます。サブスクリプション版アプリにはWarpが含まれます。\n\nAppleは2026年4月に、買い切りのMacアプリのバージョン3.8をリリースしました。サブスクリプション版アプリのバージョン5.0をテストしました。\n\n米国の料金は2026年12月に確認しました。"
+    },
+    "orig:pixelmator:guideLink": {
+      "h": "272bc10d70d7",
+      "t": "Pixelmator Proの無料代替アプリを比較"
+    },
+    "orig:pixelmator:win.alt": {
+      "h": "fef2ff91350a",
+      "t": "Apple Creator Studio版Pixelmator Pro 5.0で表示したポスター「Deep Sky」。左側に7つのレイヤー、右側にArrangeの調整項目が表示されています"
+    },
+    "orig:pixelmator:slides[0].alt": {
+      "h": "fef2ff91350a",
+      "t": "Apple Creator Studio版Pixelmator Pro 5.0で表示したポスター「Deep Sky」。左側に7つのレイヤー、右側にArrangeの調整項目が表示されています"
+    },
+    "orig:pixelmator:slides[1].alt": {
+      "h": "0a96db170fb3",
+      "t": "Pixelmator Pro 5.0で背景を削除したワシミミズク。羽の後ろに市松模様が表示されています"
+    },
+    "orig:pixelmator:slides[2].alt": {
+      "h": "1ed4a12b8115",
+      "t": "Pixelmator Pro 5.0で表示したポスター「Deep Sky」。2段の色のプリセットの下にCurvesのグラフが開いています"
+    },
+    "orig:pixelmator:slides[3].alt": {
+      "h": "bd4c4bbf9aed",
+      "t": "Pixelmator Pro 5.0で選択した「Deep Sky」のタイトル。右側にフォント、サイズ、行間が表示されています"
+    },
+    "orig:pixelmator:slides[4].alt": {
+      "h": "70e4f8b796c5",
+      "t": "Pixelmator Pro 5.0で表示した蝶の写真。右側にHue、Saturation、Vibranceの調整項目が開いています"
+    },
+    "orig:pixelmator:ch[0].fit": {
+      "h": "dd2d5c52cc55",
+      "t": "Mac、Windows、Linuxで使える、長年親しまれている無料エディターをお探しなら"
+    },
+    "orig:pixelmator:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "ドローイングやデジタルペイントをするなら"
+    },
+    "orig:pixelmator:ch[2].fit": {
+      "h": "d840f4a07d5e",
+      "t": "ブラウザーですばやくPSDを編集するなら"
+    },
+    "orig:pixelmator:perf.summary": {
+      "h": "cde7d36c0ea7",
+      "t": "**Pixelmator Proは大きなPSDをより速く開いてサイズ変更できました**。編集を始めるまで待つ時間が短くなります。PNGの書き出しではCompositorのほうが約1秒速く完了しました。\n\nほとんどの機能チェックで使ったものより古いバージョンのCompositorで計測しました。PhotoCraftはこの比較に含まれていません。"
+    },
+    "orig:pixelmator:perf.scope": {
+      "h": "2b4574c24087",
+      "t": "大きな2レイヤー画像を使った3つの作業の中央値。各作業を3回実施 · 2026年12月25日"
+    },
+    "orig:pixelmator:perf.method": {
+      "h": "f38db23f8cb5",
+      "t": "2026年12月25日に、同じモデルのMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）をアプリごとに1台ずつ使って計測しました。App Store版Pixelmator Pro 5.0と、別のテスト用コピーに入れたCompositor 1.9.5を使用しました。このページの大半のチェックに使ったバージョンであるCompositor 2.1.1は計測していません。各アプリで各作業を3回行い、中央の時間を採用しました。画像の変化が止まるか、ファイルの作成が完了した時点で計測を止めます。各作業の計測時間から0.1秒を差し引き、どちらかのアプリで1秒以上かかった作業だけを採点対象にします。使用した画像は自作のPSDで、サイズは10,240×7,680ピクセル、レイヤーは2つです。開く作業とサイズ変更の作業では、もう一方のレイヤーをクリックして、アプリが再び反応することを確認します。書き出しは、最初のクリックからPNGの書き込みが完了するまで計測します。ファイルの保存先を入力する時間と、アプリの起動時間は含めません。開く時間を計測する前に、アプリではこの画像ともう1枚の画像を開いていました。結果はすべて確認しました。PNGは元画像とすべてのピクセルが一致し、縮小画像はサイズと2つのレイヤーが正しいことを条件としました。このテストにPhotoCraftは含まれていません。"
+    },
+    "orig:pixelmator:perf.limits": {
+      "h": "9c8e24979493",
+      "t": "アプリは2台のMacで実行したため、Compositorを使ったMacではディスクへの書き込みが約5%遅くなりました。どちらかのアプリの時間を5%速く、または遅くしても評価の文字は変わりません。各作業には0.1秒の余裕を設けています。作業ごとではなくクリックごとに数えると、CompositorはA、Pixelmator ProはBのままです。Pixelmator Proの画像処理が計測値より0.06秒遅かった場合、CompositorはAになります。サイズ変更には両方のアプリでNearest Neighborを選びました。Pixelmator Proの通常設定はBilinearなので、各回の前に戻しました。どちらのアプリでも方式を選ぶ時間は含めていません。画像処理の完了後、もう一方のレイヤーをクリックするまで2秒待ちました。この待ち時間は含めていません。Compositorは右下に小さく「Working...」と表示します。計測対象の範囲外にあったため、この表示が消えるまで待っていません。CompositorのPNGには透明度用の4つ目のチャンネルがありますが、Pixelmator ProのPNGにはありません。どちらの画像も、すべてのピクセルが完全に不透明です。"
+    },
+    "orig:pixelmator:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての計測結果"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.heading": {
+      "h": "9c998db04391",
+      "t": "すばやく描いた曲線はなめらかに仕上がる？"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.body": {
+      "h": "48a742f8d760",
+      "t": "**PhotoCraftではブラシサイズによって仕上がりが変わりました。**大きくて柔らかいブラシでは、なめらかな線が描けました。小さくて硬いブラシでは、すばやく描いたループが短い直線に分かれました。マウスを使ったため、ペンの動作を示す結果ではありません。"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.img[0].alt": {
+      "h": "893b52e96699",
+      "t": "PhotoCraftで同じループを描いたもの。上のループには角が見え、下の波は同じくらい柔らかい線です"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.img[1].alt": {
+      "h": "d41af8499c65",
+      "t": "短い直線で構成されたPhotoCraftのループを拡大したところ"
+    },
+    "orig:pixelmator:st:photocraft-brush-strokes.credit[0]": {
+      "h": "4dabf5d903d5",
+      "t": "より多くの位置情報を送るマウスやペンなら、曲線がなめらかに描ける場合があります。"
+    },
     "cmp:pixelmator:gridIntro": {
-      "h": "2d928867283c",
-      "t": "3 つとも、レイヤー、マスク、テキスト、色の変更、PNG の保存といった日常的な作業に対応しています。**すぐ使えるテンプレートがあるのは Pixelmator Pro だけ**です。サブスクリプション版では AI 拡大も使えます。PhotoCraft は CMYK ファイルを直接編集でき、ここで紹介するアプリのうち公式の Windows 版と Linux 版があるのもこれだけです。"
+      "h": "8712b70f97a7",
+      "t": "**すぐに使えるテンプレートがあるのはPixelmator Proだけ**です。サブスクリプション版では、AIによる拡大機能も使えます。3つともレイヤー、マスク、テキスト、色の変更、PNG書き出しに対応しています。\n\nPhotoCraftはCMYKファイルを直接編集でき、ここで紹介するアプリの中で唯一、Windows版とLinux版が公式に提供されています。"
     },
     "cmp:pixelmator:takeaway": {
-      "h": "479f7e7fa227",
-      "t": "**すでに Pixelmator Pro を持っていて、問題なく使えているなら、そのまま使い続けましょう。**一度購入すれば使えますし、無料アプリ 2 つには既製のテンプレートがありません。Warp だけが目的なら、Compositor と PhotoCraft はどちらも無料版を用意しています。\n\nシンプルなポスターや表紙、写真の手直しには Compositor がおすすめです。PhotoCraft より覚えるパネルが少ない一方、Apple シリコン搭載 Mac と macOS 26 以降が必要です。PSD として保存すると文字がピクセル化するため、Compositor のプロジェクトファイルも残しておきましょう。\n\nPhotoshop ファイルをやり取りする方や、Windows または Linux も使う方には PhotoCraft がおすすめです。PhotoCraft の Mac アプリで編集したポスターでは、新しい文字を Photoshop でも編集できました。切り抜きもよく確認してください。Mac アプリではフクロウの羽の周りに背景が残りました。まだ初期アルファ版のため、バックアップを取っておきましょう。"
+      "h": "1d92ad8d4217",
+      "t": "**プロジェクトを開き直せるよう、Pixelmator Proは残しておきましょう。**無料エディターはどちらもPXDファイルを開けず、Pixelmator Proのすぐに使えるテンプレートもありません。\n\nすでに買い切りで購入済みで、必要な作業ができるなら、そのまま使い続けましょう。Warpだけが目的なら、無料アプリ2つで代用できます。\n\nAppleシリコン搭載MacでmacOS 26以降を使っていて、簡単なレタッチやポスター、カバーを作るならCompositorがおすすめです。覚えるパネルは少なめですが、PSDではテキストがピクセル画像になるため、元のプロジェクトを残しておきましょう。\n\nPhotoshopファイルをやり取りする場合や、Windows、Linuxも使う場合はPhotoCraftがおすすめです。PhotoCraftのMacアプリで編集したポスターでは、新しいテキストをPhotoshopで編集できました。\n\n切り抜きの縁はよく確認してください。Macアプリでは、ワシミミズクの羽の周りに背景が残りました。PhotoCraftはまだ初期アルファ版のため、バックアップを取っておきましょう。"
     },
     "cmp:pixelmator:method": {
       "h": "be909e1bc326",
@@ -577,8 +661,8 @@
       "t": "Hacker News、2026年"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "a86d2c99cf52",
-      "t": "**大きなPSDはPixelmator Proのほうが速く開いてサイズ変更できました**。編集を始めるまでの待ち時間が短くなります。CompositorはPNGの書き出しが約1秒速くなりました。\n\nCompositor 1.9.5で計測しました。機能の大半を確認したときに使ったバージョンより古いものです。この比較にPhotoCraftは含まれていません。"
+      "h": "cde7d36c0ea7",
+      "t": "**Pixelmator Proは大きなPSDをより速く開いてサイズ変更できました**。編集を始めるまで待つ時間が短くなります。PNGの書き出しではCompositorのほうが約1秒速く完了しました。\n\nほとんどの機能チェックで使ったものより古いバージョンのCompositorで計測しました。PhotoCraftはこの比較に含まれていません。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "1492a20215df",

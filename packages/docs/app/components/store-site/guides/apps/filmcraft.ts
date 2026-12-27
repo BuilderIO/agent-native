@@ -61,7 +61,7 @@ export const filmcraft: AppGuide = {
   body: "**Your basic cutting habits carry over.** The source clip and your edit sit side by side above the timeline, as they do in Premiere, and the keys you use to trim, such as Q and W, are the same.",
   result:
     "**Leave time to retry a 4K export.** FilmCraft stopped twice while we worked with 4K clips: once as we jumped along the timeline, and once at the end of an export, which left no file.\n\nBoth worked on another try, but don’t start your only export just before a deadline.",
-  snag: "We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash, so start with a short project and keep copies.",
+  snag: "**Start with a short project and keep copies.** We haven’t cut a full film by hand in FilmCraft or tested how it recovers after a crash.",
   comparison: "Features",
   tradeoff:
     "**Most of the everyday editing list is here**, including multicam, nested sequences and a mixer.\n\n**Bring your own captions and check your plug-ins.** FilmCraft can’t transcribe speech or load VST3, Audio Units or OpenFX plug-ins.",

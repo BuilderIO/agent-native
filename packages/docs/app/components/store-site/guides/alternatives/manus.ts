@@ -3,12 +3,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manusAlternatives: AlternativesGuide = {
   slug: "manus",
-  lead: "**Thinking of leaving Manus: do you want it to keep working after you close your laptop, or would you rather choose the computer it runs on?** Manus keeps working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so that machine has to stay on.",
+  lead: "Manus runs research jobs in the cloud while your laptop is closed. If you switch to an open-source assistant you run yourself, **can it keep working on a schedule without Manus’s credit bills?**",
   overview:
     "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself.",
   original: {
     intro:
-      "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer.",
+      "Manus runs research jobs on a cloud computer, so **tasks keep going after you close your laptop**.",
     slides: [
       {
         src: "/store-preview/guides/manus/manus-result.webp",
@@ -86,7 +86,7 @@ export const manusAlternatives: AlternativesGuide = {
   apps: {
     "hermes-agent": {
       intro:
-        "Hermes Agent is an open-source assistant you run yourself. Its makers say it can run a model on your own computer, with no account and no paid key to arrange first.",
+        "Hermes Agent is an open-source assistant you run yourself, and its makers say it **runs local models with no account or paid key**.",
       slides: [
         {
           src: "/store-preview/guides/manus/hermes-agent-suppliers.webp",
@@ -151,7 +151,7 @@ export const manusAlternatives: AlternativesGuide = {
     },
     openclaw: {
       intro:
-        "OpenClaw is an open-source assistant you run yourself. Its documentation lists WhatsApp among the chat apps supported by the full version.",
+        "OpenClaw is an open-source assistant you run yourself, **built for small recurring chores and your own editable memory files**.",
       slides: [
         {
           src: "/store-preview/guides/manus/openclaw-chat.webp",
@@ -178,12 +178,13 @@ export const manusAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Model bills can add up quickly.** One person’s first try with a top model cost about $500. Set a spending limit first.",
-          "**Check its permissions before you start.** OpenClaw’s guide says even “Ask me” lets it change files in its working folder.",
+          "**Check its permissions before you start.** OpenClaw says even “Ask me” lets it change files in its working folder.",
           "**Big jobs can fall apart.** One person who gave up says it struggled with real work and needed too much tinkering; another says it got muddled about its own scheduled tasks.",
         ],
         quotes: [
           {
             kind: "good",
+            emphasis: "posted a daily itinerary for everyone",
             text: 'It posted a daily itinerary for everyone in our WhatsApp group and handled all of the "busy work" I hate doing as the person who books the "friend group" trip.',
             source: "Hacker News, 2026",
             url: "https://news.ycombinator.com/item?id=47481432",

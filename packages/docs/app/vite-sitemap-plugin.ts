@@ -631,9 +631,8 @@ ${enUS.store.title} ${enUS.store.tagline}
     {
       path: sitePathForLocale("/download"),
       title: "Download Agent-Native",
-      description: "Download the Agent-Native desktop app.",
-      markdown:
-        "# Download Agent-Native\n\nDownload the Agent-Native desktop app.\n",
+      description: enUS.downloadPage.metaDescription,
+      markdown: `# ${enUS.downloadPage.title}\n\n${enUS.downloadPage.metaDescription}\n\n[See current downloads](${SITE_URL}/download/)\n`,
       lastmod: gitLastmod(path.resolve(rootDir, "app/routes/download.tsx")),
     },
     {

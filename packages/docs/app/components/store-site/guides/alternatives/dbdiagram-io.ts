@@ -45,7 +45,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Check column defaults and indexes after moving a DBML file.** The drawDB edition Get installs kept a default containing text in our sample but dropped an empty string used as a default. After a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes.",
+    body: "**Check column defaults and indexes after moving a DBML file.** In the drawDB app you get here, a text default survived, but an empty string used as a default disappeared.\n\nAfter a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes.",
     evidence: {
       label: "How we check file compatibility",
       href: "/oss-benchmarks/methodology/#scoring",
@@ -201,7 +201,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
           },
           {
             q: "How well does drawDB handle large diagrams?",
-            a: "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole. In our test with 2,000 tables, its page stopped reacting for about 24 seconds after a reload.",
+            a: "**Large diagrams can take a while to respond.** In our test with 2,000 tables, the page stopped reacting for about 24 seconds after a reload.\n\nTry a layered layout and hide the link names to reduce clutter. Group related tables into a subject area so you can hide them all at once.",
             sources: [
               ["drawDB", "https://www.drawdb.app/"],
               [
