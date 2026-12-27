@@ -107,7 +107,7 @@ export const typoraAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back; editing in source view (Ctrl+E) first kept the text.",
-          "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer, so anyone opening it elsewhere would miss the picture.",
+          "**An exported web page can link to a picture on your own computer.** Anyone opening it elsewhere would miss the picture.",
           "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
           "**Your Mac may block MarkText at first.** The Mac download is unsigned, so macOS may refuse to open it until you allow it.",
         ],
@@ -272,12 +272,12 @@ export const typoraAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens the folder" },
             { status: "partial", text: "Some tables look like code" },
-            "On Linux, changing a heading left the rest of the file intact. **Try a chapter with pictures and tables before you switch**.",
+            "On Linux, changing a heading left the rest of the file intact, but some tables showed as plain text.",
           ],
         },
       ],
     },
-    body: "Saving a Word file from MarkText takes extra setup: install Pandoc and switch on its menu in settings. **Work on copies first where tables are wide.**",
+    body: "Saving a Word file from MarkText takes extra setup: install Pandoc and switch on its menu in settings. **Wide tables can lose extra cells on save.**",
     evidence: {
       label: "MarkText’s guide",
       href: "https://marktext.me/docs/basics",

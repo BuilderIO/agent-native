@@ -55,7 +55,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I try another app and still come back?",
-          a: "**Keep the originals while you try another app.** Apple Notes on a Mac can import a folder of Markdown files with its subfolders, so check that everything arrived before deleting copies.",
+          a: "**Yes: a folder import brings its subfolders back with it.** Apple Notes on a Mac imports a folder of Markdown files with its subfolders, so your originals stay put while you try another app.",
           sources: [
             [
               "Apple’s guide",
@@ -98,7 +98,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I bring my Apple Notes into AFFiNE?",
-            a: "**Keep the originals in Apple Notes.** You can save notes one at a time as Markdown on a Mac, but none of ours came through both ways intact.\n\nIn one case AFFiNE created no document at all. Try a few notes before moving more.",
+            a: "**None of our notes came through both ways intact.** You can save notes one at a time as Markdown on a Mac.\n\nIn one case AFFiNE created no document at all.",
             sources: [
               [
                 "Apple’s guide",
@@ -243,7 +243,7 @@ export const appleNotesAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Keep your originals in Apple Notes.** Compare the text, lists and pictures in one or two copies before moving the rest.",
+    body: "**Our moved copies lost text, lists or pictures.** The originals in Apple Notes stay as they are.",
     evidence: {
       label: "Memos on export and import",
       href: "https://usememos.com/docs/usage/export-import",

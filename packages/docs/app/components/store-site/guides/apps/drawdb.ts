@@ -164,7 +164,7 @@ export const drawdb: AppGuide = {
         },
         {
           text: [
-            "One person reported MySQL errors after starting with a DBML file. Try the SQL on an empty database and check column types, defaults and indexes before using it on live data.",
+            "One person reported MySQL errors after starting with a DBML file. Trying the SQL on an empty database first surfaces them without touching live data.",
           ],
         },
       ],

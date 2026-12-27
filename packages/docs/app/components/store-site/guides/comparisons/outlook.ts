@@ -154,7 +154,7 @@ export const outlook: GuideData = {
         id: "outlook-com",
         name: "Outlook.com and Hotmail accounts",
         values: ["verified", "partial", "partial"],
-        note: "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive. Thunderbird can sign in to Outlook.com and Hotmail accounts with Microsoft sign-in. Check that sending works with your account before you rely on it.",
+        note: "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive. Thunderbird can sign in to Outlook.com and Hotmail accounts with Microsoft sign-in.",
         sources: [
           "#scoring",
           "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",
@@ -264,7 +264,7 @@ export const outlook: GuideData = {
     ],
     [
       "Will leaving Outlook delete my mail?",
-      "**Check that you can see your mail in MailCraft before you remove Outlook.** Back up anything stored only on your computer.",
+      "**Outlook can be removed only after MailCraft shows the same mail.** Anything stored only on your computer exists nowhere else.",
       "MailCraft’s account setup",
       "https://github.com/UCSLabs/mailcraft",
     ],
