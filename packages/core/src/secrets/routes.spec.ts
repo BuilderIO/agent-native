@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockGetSession = vi.fn();
 const mockGetOrgContext = vi.fn();
@@ -86,6 +86,11 @@ vi.mock("../server/request-context.js", () => ({
   getRequestOrgId: () => "org-qa",
 }));
 
+import {
+  SessionResolutionLookupError,
+  SessionResolutionUnavailableError,
+} from "../server/session-resolution-errors.js";
+import { ForbiddenError } from "../sharing/errors.js";
 import {
   createAdHocSecretHandler,
   createListSecretsHandler,
@@ -554,6 +559,77 @@ describe("secrets routes", () => {
       "alice+qa@example.com",
     );
     expect(mockHasOAuthTokens).not.toHaveBeenCalled();
+  });
+
+  describe("an OAuth connection that can't be read", () => {
+    const googleOAuth = {
+      key: "GOOGLE_OAUTH",
+      label: "Google",
+      scope: "user",
+      kind: "oauth",
+      required: true,
+      oauthProvider: "google",
+    };
+    const lookupFailure = (code: string) =>
+      Object.assign(new Error("Fake private lookup diagnostics"), { code });
+
+    beforeEach(() => {
+      mockListRequiredSecrets.mockReturnValue([googleOAuth]);
+      mockGetRequiredSecret.mockReturnValue(googleOAuth);
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+      vi.mocked(console.warn).mockRestore();
+    });
+
+    it("lists the connection as unknown, not as unset", async () => {
+      mockListOAuthAccountsByOwner.mockRejectedValueOnce(
+        lookupFailure("57014"),
+      );
+
+      const result = await createListSecretsHandler()(event("/", "GET"));
+
+      expect(result).toEqual([
+        expect.objectContaining({
+          key: "GOOGLE_OAUTH",
+          status: "unknown",
+          error: "Could not read the credential store",
+        }),
+      ]);
+      expect(JSON.stringify(result)).not.toContain("Fake private");
+    });
+
+    it("still refuses a forbidden workspace in the listing", async () => {
+      const forbidden = new ForbiddenError();
+      mockListOAuthAccountsByOwner.mockRejectedValueOnce(forbidden);
+
+      await expect(createListSecretsHandler()(event("/", "GET"))).rejects.toBe(
+        forbidden,
+      );
+    });
+
+    it.each([
+      ["57014", 503],
+      ["42501", 500],
+    ] as const)(
+      "fails the connection test with %s as %i instead of reporting it missing",
+      async (code, status) => {
+        mockListOAuthAccountsByOwner.mockRejectedValueOnce(lookupFailure(code));
+
+        const failure = await createTestSecretHandler()(
+          event("/GOOGLE_OAUTH/test", "POST"),
+        ).catch((error: unknown) => error);
+
+        expect(failure).toMatchObject({ statusCode: status });
+        expect(failure).toBeInstanceOf(
+          status === 503
+            ? SessionResolutionUnavailableError
+            : SessionResolutionLookupError,
+        );
+        expect((failure as Error).message).not.toContain("Fake private");
+      },
+    );
   });
 
   it("redacts submitted secret values from validator responses", async () => {

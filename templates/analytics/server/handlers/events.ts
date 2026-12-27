@@ -7,7 +7,12 @@ import {
   SYNTHETIC_TRAFFIC_HEADER,
   isSyntheticTrafficValue,
 } from "@agent-native/core/shared";
-import { defineEventHandler, getHeader, setResponseStatus } from "h3";
+import {
+  defineEventHandler,
+  getHeader,
+  setResponseHeader,
+  setResponseStatus,
+} from "h3";
 
 import { getAppEventsTable } from "../lib/bigquery";
 import {
@@ -16,6 +21,7 @@ import {
 } from "../lib/credentials";
 import { getBigQueryAccessToken } from "../lib/gcloud";
 import { resolveBigQueryOAuthCredential } from "../lib/provider-credentials";
+import { retryAfterHeader } from "../lib/request-errors";
 
 // The legacy client sends `data` as a JSON string; anything unparseable is
 // stored as it came.
@@ -158,9 +164,13 @@ export const handleTrackEvent = defineEventHandler(async (event) => {
 
     setResponseStatus(event, 202);
     return { success: true };
-  } catch (err: any) {
-    console.error("Track event error:", err.message);
-    setResponseStatus(event, 500);
-    return { error: err.message };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("Track event error:", message);
+    const statusCode = (err as { statusCode?: unknown } | null)?.statusCode;
+    const retryAfter = retryAfterHeader(err);
+    if (retryAfter) setResponseHeader(event, "Retry-After", retryAfter);
+    setResponseStatus(event, typeof statusCode === "number" ? statusCode : 500);
+    return { error: message };
   }
 });

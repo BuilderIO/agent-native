@@ -19,7 +19,12 @@ vi.mock("@agent-native/core/server", async (importOriginal) => ({
 
 vi.mock("@agent-native/core/org", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@agent-native/core/org")>()),
-  getOrgContext: vi.fn().mockResolvedValue(null),
+  getOrgContext: vi.fn().mockResolvedValue({
+    email: "",
+    orgId: null,
+    orgName: null,
+    role: null,
+  }),
 }));
 
 vi.mock("../lib/session-replay.js", async (importOriginal) => ({

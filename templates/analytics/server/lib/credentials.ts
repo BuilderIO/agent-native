@@ -45,10 +45,10 @@ import { setResponseStatus, type H3Event } from "h3";
 export async function getCredentialContextFromEvent(
   event: H3Event,
 ): Promise<CredentialContext | null> {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) return null;
-  const ctx = await getOrgContext(event).catch(() => null);
-  const orgId = ctx?.orgId ?? session.orgId ?? null;
+  const ctx = await getOrgContext(event);
+  const orgId = ctx.orgId ?? session.orgId ?? null;
   return { userEmail: session.email, orgId };
 }
 

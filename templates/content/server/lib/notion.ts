@@ -173,7 +173,7 @@ async function resolveNotionOAuthCredentials(event: H3Event): Promise<{
   clientId: string;
   clientSecret: string;
 } | null> {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   return runWithRequestContext(
     { userEmail: session?.email, orgId: session?.orgId },
     async () => {
@@ -546,7 +546,7 @@ export async function getDocumentOwnerEmail(
   documentId?: string,
   options: { requireOwner?: boolean } = {},
 ): Promise<string> {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     throw createError({ statusCode: 401, statusMessage: "Unauthenticated" });
   }

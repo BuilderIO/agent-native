@@ -545,7 +545,7 @@ async function assertLlmCredentialsUsable(input: {
   } catch (error) {
     if (
       error instanceof CredentialStoreUnavailableError ||
-      error instanceof BuilderCredentialLookupError
+      (error instanceof BuilderCredentialLookupError && error.retryable)
     ) {
       // An unreadable credential store is not an absent credential: this is
       // retried, never recorded as missing_credentials.

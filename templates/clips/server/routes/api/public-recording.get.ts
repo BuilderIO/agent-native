@@ -239,7 +239,7 @@ export default defineEventHandler(async (event) => {
     return { error: "Not found" };
   }
 
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   const tokenAllowsAgentAccess = suppliedAgentAccessToken
     ? verifyScopedAgentAccessToken(suppliedAgentAccessToken, {
         resourceKind: CLIP_AGENT_ACCESS_TOKEN_PREFIX,

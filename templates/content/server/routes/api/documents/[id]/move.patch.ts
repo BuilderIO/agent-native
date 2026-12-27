@@ -6,7 +6,7 @@ import moveDocument from "../../../../../actions/move-document.js";
 
 export default defineEventHandler(async (event) => {
   const id = event.context.params!.id;
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     throw createError({ statusCode: 401, statusMessage: "Unauthenticated" });
   }

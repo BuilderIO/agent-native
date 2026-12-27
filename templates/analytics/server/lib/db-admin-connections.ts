@@ -125,12 +125,12 @@ export type DbAdminAdminContext = AnalyticsAdminContext;
 export async function requireDbAdminContextFromEvent(
   event: H3Event,
 ): Promise<DbAdminAdminContext> {
-  const session = await getSession(event).catch(() => null);
+  const session = await getSession(event);
   if (!session?.email) {
     throw new DbAdminConnectionError(401, "Sign in to manage app databases.");
   }
-  const org = await getOrgContext(event).catch(() => null);
-  if (!org?.orgId) {
+  const org = await getOrgContext(event);
+  if (!org.orgId) {
     throw new DbAdminConnectionError(
       403,
       "An active organization is required to manage app databases.",
