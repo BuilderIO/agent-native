@@ -64,6 +64,7 @@ function resolveFetchTransport(fetchFn: unknown): unknown {
 }
 
 function fetchTransportExpression(fetchExpression: string): string {
+  // coercion-ok: unreadable transport forces a fresh fetch rather than reusing bootstrap data.
   return `(function(t){try{var k=Symbol.for(${JSON.stringify(FETCH_TRANSPORT_SYMBOL_KEY)});for(var i=0;i<${MAX_FETCH_WRAPPER_DEPTH};i++){if(typeof t!=="function")break;var m=t[k];if(typeof m!=="function")break;t=m()}return t}catch(e){return undefined}})(${fetchExpression})`;
 }
 
