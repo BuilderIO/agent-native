@@ -68,7 +68,7 @@ it.each([
 );
 
 it.each([
-  ["tldraw", "affine"],
+  ["openai-skydive", "freefall"],
   ["gmail", "thunderbird"],
 ])(
   "keeps the opening for %s with one slide or a gallery clip",
