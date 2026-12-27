@@ -763,6 +763,26 @@
     "cmp:omnigraffle:speed[Excalidraw]": {
       "h": "9b19e8f36645",
       "t": "La note de vitesse d'Excalidraw vient de notre test de plan de places avec tldraw. Les deux éditeurs fonctionnaient hors ligne dans nos propres pages de test avec 3,240 places par diagramme. OmniGraffle ne faisait pas partie de ce test."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Temps médians pour quatre tâches, trois séries chacune dans Graphviz Online et Mermaid Live Editor · Linux · 27 décembre 2026"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "b20b43994996",
+      "t": "Mermaid Live Editor a été plus rapide pour ouvrir, modifier et remplacer un grand organigramme. L’ouverture du graphe de 300 nœuds a pris environ 0,68 seconde dans Mermaid Live Editor et 1,93 seconde dans Graphviz Online. La modification d’une étiquette a pris environ 0,47 seconde contre 3,21 secondes, et le remplacement de tout le texte a pris environ 0,18 seconde contre 4,47 secondes. L’exportation d’un PNG de 1 216 pixels de large a pris environ 0,31 seconde dans les deux cas."
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "Le 27 décembre 2026, nous avons chronométré Graphviz Online et Mermaid Live Editor à partir de copies locales sur un même ordinateur Linux (8 cœurs, 30 Go de mémoire), hors ligne dans Chromium 156, sans connexion, avec un nouveau profil vierge pour chaque passage dans une application. Nous avons créé un organigramme de 300 nœuds et 450 connexions et nous l’avons écrit en texte DOT et en texte Mermaid. Le chronométrage de l’ouverture allait de la navigation jusqu’à l’affichage complet du dessin à l’écran. Le chronométrage de la modification d’une étiquette mesurait l’édition au clavier du nom d’un nœud jusqu’à l’apparition du nouveau dessin. Le chronométrage du remplacement mesurait le collage d’un second graphe de même taille jusqu’à son dessin. Le chronométrage de l’exportation allait du clic de téléchargement jusqu’à l’achèvement du fichier PNG, à 1 216 pixels de large dans les deux éditeurs. Nous avons vérifié les 300 nœuds, les 450 connexions et les étiquettes après chaque tâche. Chaque application obtient un dixième de seconde par tâche sans déduction, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus. L’exportation a pris moins d’une seconde dans les deux applications, elle ne compte donc pas dans la note. Nous avons alterné l’éditeur qui passait en premier sur trois séries. Les dispositions sont différentes dans chaque éditeur. Graphviz Online a dessiné le graphe en une seule colonne haute, si bien que l’image complète est difficile à lire d’un coup d’œil. Ces notes comparent uniquement ces deux éditeurs sous Linux. Elles ne couvrent pas les pages hébergées, Excalidraw, draw.io ou tldraw, et elles ne sont pas regroupées avec ces tests."
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "5017ddac59b2",
+      "t": "Cette note provient d’un test Linux séparé contre l’autre éditeur uniquement. Elle n’est pas regroupée avec draw.io, Excalidraw ou tldraw."
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "5017ddac59b2",
+      "t": "Cette note provient d’un test Linux séparé contre l’autre éditeur uniquement. Elle n’est pas regroupée avec draw.io, Excalidraw ou tldraw."
     }
   }
 }
