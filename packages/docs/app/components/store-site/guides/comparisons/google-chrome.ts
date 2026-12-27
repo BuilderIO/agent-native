@@ -115,7 +115,7 @@ export const googleChrome: GuideData = {
         id: "netflix-and-other-protected-video",
         name: "Netflix and other protected video",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. Google lists Firefox Browser as supporting Widevine. We haven’t tested playback in any of them.",
+        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Google lists Firefox Browser as supporting Widevine. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix or check playback in the other browsers.",
         sources: [
           "https://developers.google.com/widevine/drm/overview",
           "https://brave.com/blog/native-arm64-windows-support/",
@@ -326,7 +326,7 @@ export const googleChrome: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. Protected video and music wouldn’t play in the release we reviewed, though Zen says a later release fixes it.",
+    "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. Two public videos with copy protection played on a Mac in Zen 1.28b. We haven’t tried subscription services in that version.",
   method:
     "Last updated December 2026. The feature table covers Google Chrome, Brave, Zen and Firefox. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };
