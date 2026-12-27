@@ -207,7 +207,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**."
+            a: "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**.",
             sources: [
               [
                 "PdfCraft on what’s missing",
