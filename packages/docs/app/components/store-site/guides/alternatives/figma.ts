@@ -108,6 +108,7 @@ export const figmaAlternatives: AlternativesGuide = {
         "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
       slides: [
         {
+          lead: true,
           src: "/store-preview/guides/figcraft/figcraft-developer.webp",
           width: 2880,
           height: 1800,
