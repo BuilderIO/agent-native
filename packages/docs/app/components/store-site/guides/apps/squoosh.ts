@@ -168,7 +168,27 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and turning on Reduce palette can band soft shadows or gradients, so check the edges at full size before saving.",
+            "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and turning on Reduce palette can band soft shadows or gradients, so check the edges at full size before saving. Our made-up transparent logo went from 46.8 kB to 21.3 kB as OxiPNG and 18.1 kB as lossless WebP, with every transparent pixel unchanged.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Squoosh",
+              detail: "OxiPNG, native",
+              src: "/store-preview/guides/squoosh/squoosh-transparent-oxipng.png",
+              alt: "A made-up transparent sunset logo in Squoosh on the checkerboard: OxiPNG on the right saves 21.3 kB instead of the original 46.8 kB, transparency kept",
+              width: 2560,
+              height: 1600,
+            },
+            {
+              label: "Squoosh",
+              detail: "WebP lossless, native",
+              src: "/store-preview/guides/squoosh/squoosh-transparent-webp.png",
+              alt: "The same made-up transparent sunset logo in Squoosh on the checkerboard: lossless WebP on the right saves 18.1 kB instead of the original 46.8 kB, transparency kept",
+              width: 2560,
+              height: 1600,
+            },
           ],
         },
         {
@@ -195,7 +215,7 @@ export const squoosh: AppGuide = {
         },
       ],
       credit: [
-        "Shown with our ",
+        "Native pictures: stock Squoosh on Linux, December 27, 2026, with our made-up transparent logo. We decoded the exported OxiPNG and WebP files and found the same transparent pixels as the original. Bottom picture shown with our ",
         {
           text: "Choose background",
           href: "https://www.agent-native.com/apps/mods/squoosh-choose-background/",
