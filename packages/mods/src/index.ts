@@ -19,17 +19,24 @@ import {
 } from "./catalog.ts";
 import { launchTarget } from "./checkout.ts";
 import { openDesktop } from "./desktop.ts";
+import { githubMod } from "./githubChange.ts";
 import {
   type Mod,
   init,
   localMod,
   publish,
-  remoteMod,
   summary,
   diff,
   checkoutSources,
   validate,
 } from "./packages.ts";
+import {
+  authorizeLaunch,
+  bundledPatch,
+  checkRevocations,
+  checkSource,
+  checkCandidate,
+} from "./policy.ts";
 import {
   installed,
   inventory,
@@ -42,10 +49,12 @@ import {
   check,
   Failure,
   git,
+  hash,
   rootOf,
   shellQuote,
   slug,
 } from "./runtime.ts";
+import { share, readSharedZip } from "./share.ts";
 import { installSkills } from "./skills.ts";
 import { project } from "./transaction.ts";
 import { tidyCopies } from "./unused-copies.ts";
@@ -67,12 +76,13 @@ Excalidraw uses automatic Node 22 selection on macOS and Linux (arm64/x64).
     First run: install (default) or remember a trusted clone. --yes skips the prompt.
   list --apps | status --repo <app> (use --dir <parent> or desktop:<app> for duplicates)
   install <slug|owner/repo[@ref]> [--dir <apps-home>] [--dock] [--desktop-base] [--no-setup]
-  open <app> | shortcut add|remove <app>
+  open <app> [--yes] | shortcut add|remove <app>
   skills install [--agent <name>] [--global] [--yes]
   search [query] (alias: find) [--repo <target>] | info <ref|github-url> [--catalog <file>]
   add <ref|github-url>... [--repo <target>] [--plan] | list | status | remove <id>... | rollback
   resolve <operation> --verify|--commit
   init <id> | diff [--base <ref>] | validate [dir]
+  share --title <title> [--staged|--all] [paths...] [--zip <file>] [--github <owner/repo> --public]
   publish [dir] --to <owner/repo/path> [--dry-run] [--yes]
     Review the files and Git identity first. --yes skips the question and is required to push with --json.
   updates enable [--daily|--weekly] | updates status | updates disable | update --check
@@ -108,7 +118,7 @@ const flags = {
 const allowed: Record<string, string[]> = {
   launch: ["dir", "repo", "plan", "foreground", "yes", "catalog"],
   install: ["dir", "dock", "no-setup", "desktop-base", "catalog"],
-  open: ["dir", "foreground"],
+  open: ["dir", "foreground", "yes"],
   shortcut: ["dir"],
   skills: ["agent", "global", "yes"],
   search: ["catalog", "repo", "dir"],
@@ -126,8 +136,35 @@ const allowed: Record<string, string[]> = {
   updates: ["daily", "weekly"],
   update: ["check", "catalog", "scheduled"],
 };
+function storeReference(ref: string) {
+  if (!/^https:\/\/(?:www\.)?agent-native\.com\//i.test(ref)) return ref;
+  const url = new URL(ref);
+  const path =
+    /^\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?apps\/mods\/([a-z0-9-]+)\/?$/.exec(
+      url.pathname,
+    );
+  const query =
+    /^\/apps\/?$/.test(url.pathname) && url.searchParams.get("tab") === "mods"
+      ? url.searchParams.getAll("mod")
+      : [];
+  const id = path?.[1] ?? (query.length === 1 ? query[0] : undefined);
+  check(id && slug(id), "Expected an Agent-Native mod link");
+  return id;
+}
 const isRemote = (ref: string) =>
   ref.includes("/") || /^(?:https?|github):/i.test(ref);
+function readLocal(ref: string): Mod {
+  return ref.toLowerCase().endsWith(".zip")
+    ? readSharedZip(ref)
+    : localMod(ref, true);
+}
+async function checkInstall(mods: Mod[]) {
+  for (const mod of mods) checkCandidate(mod, mod.patch);
+  await checkRevocations(
+    mods.map((m) => ({ digest: hash(m.patch), source: m.source })),
+    mods.some((m) => !bundledPatch(m.repo, m.manifest.id, hash(m.patch))),
+  );
+}
 function announce(mod: Mod) {
   const { title, id, version, author, files, url } = summary(mod);
   const added = files.reduce((n, f) => n + f.added, 0),
@@ -137,6 +174,7 @@ function announce(mod: Mod) {
   );
 }
 export async function run(args: string[]): Promise<Record<string, unknown>> {
+  if (args[0] === "share") return share(args.slice(1), process.cwd());
   const options = Object.fromEntries(
     Object.entries(flags).map(([name, kind]) => [
       name,
@@ -183,7 +221,10 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       p.length >= min && p.length <= max,
       "Invalid arguments for " + action,
     );
-  const first = p[0] ?? "";
+  const first =
+    action === "info" || action === "launch"
+      ? storeReference(p[0] ?? "")
+      : (p[0] ?? "");
   if (action === "launch") {
     count(1);
     check(command && command !== "launch", "Supply an app and a mod ID.");
@@ -214,6 +255,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
       !!v.plan,
       !!v.foreground,
       cargoEnv,
+      !!v.yes,
     );
   }
   if (action === "skills") {
@@ -240,7 +282,9 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
     const app = installed(first, dir);
     check(app, "Unknown installed app");
     if (app.owner === "desktop") return openDesktop(app);
-    const result = await openApp(app, !!v.foreground);
+    const state = project(app.root).status();
+    await authorizeLaunch(app.root, state.repo, state.mods, !!v.yes);
+    const result = await openApp(app, !!v.foreground, state.commit);
     return { ...result, next: updateNotice(app.root, String(result.commit)) };
   }
   if (action === "shortcut") {
@@ -252,10 +296,14 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "search" || action === "info") {
     if (action === "info") count(1);
-    if (action === "info" && (existsSync(first) || isRemote(first)))
+    if (
+      action === "info" &&
+      first === p[0] &&
+      (existsSync(first) || isRemote(first))
+    )
       return {
         mod: summary(
-          existsSync(first) ? localMod(first, true) : remoteMod(first),
+          existsSync(first) ? readLocal(first) : await githubMod(first),
         ),
       };
     const { data, origin: catalogOrigin, reason } = await catalog(file);
@@ -296,8 +344,12 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
   }
   if (action === "validate") {
     count(0, 1);
-    const { manifest, digest } = localMod(first || ".");
-    return { manifest, digest };
+    const location = first || ".";
+    const { manifest, digest, patch, repo } = location.endsWith(".zip")
+      ? readSharedZip(location)
+      : localMod(location);
+    const checks = checkSource(patch, repo, manifest.metadata.networkHosts);
+    return { manifest, digest, checks, aiCheck: "No AI check was run" };
   }
   if (action === "publish") {
     count(0, 1);
@@ -392,6 +444,7 @@ export async function run(args: string[]): Promise<Record<string, unknown>> {
         ". Choose a matching install or pass --repo <path> with a matching GitHub origin or upstream.",
     );
     const mods = await add.load();
+    if (!v.plan) await checkInstall(mods);
     if (!v.plan && !v.json) for (const mod of mods) if (mod.url) announce(mod);
     return withSkill(["/an-mod-add", ...p, "--repo " + root], () =>
       project(root).change(mods, [], !!v.plan),
@@ -450,10 +503,11 @@ async function prepareAdd(refs: string[], file?: string) {
     listing?: Listing;
     load: () => Mod | Promise<Mod>;
   }[] = [];
-  for (const ref of refs) {
-    const local = existsSync(ref);
+  for (const raw of refs) {
+    const ref = storeReference(raw);
+    const local = ref === raw && existsSync(ref);
     if (local || isRemote(ref)) {
-      const mod = local ? localMod(ref, true) : remoteMod(ref);
+      const mod = local ? readLocal(ref) : await githubMod(ref);
       pending.push({
         app: mod.manifest.app,
         repo: mod.repo,
@@ -518,16 +572,14 @@ async function launchMod(
   plan = false,
   foreground = false,
   cargoEnv?: NodeJS.ProcessEnv,
+  yes = false,
 ) {
   const requested = name === "t3-code" ? "t3" : name;
   check(
     data.apps.some((a) => a.id === requested),
     "Unknown app: " + name,
   );
-  const row =
-    nativeApps.some((a) => a.id === requested) && isRemote(ref)
-      ? undefined
-      : listing(data, ref);
+  const row = isRemote(ref) ? undefined : listing(data, ref);
   // The legacy vscode search alias belongs to code-server. A listing identifies its own app.
   const id =
     requested === "vscode" && row?.app === "code-server" ? row.app : requested;
@@ -546,13 +598,13 @@ async function launchMod(
   );
   let mod: Mod;
   if (!row) {
-    check(native && target.base, "Missing native source pin");
-    mod = existsSync(ref) ? localMod(ref, true) : remoteMod(ref);
+    check(target.base, "Missing app source pin");
+    mod = existsSync(ref) ? readLocal(ref) : await githubMod(ref);
     check(
       mod.manifest.app === id &&
-        mod.repo.toLowerCase() === native.repo &&
-        mod.manifest.base === target.base,
-      "Expected a package for " + native.repo + " at " + target.base,
+        mod.repo.toLowerCase() === target.repo.toLowerCase() &&
+        (!native || mod.manifest.base === target.base),
+      "Expected a package for " + target.repo + " at " + target.base,
     );
   } else {
     check(row.app === id, "Mod targets " + row.app + ", not " + name);
@@ -634,6 +686,7 @@ async function launchMod(
   );
   const stack = project(app.root);
   if (!receipt) {
+    await checkInstall([mod]);
     if (native) console.error("Applying " + mod.manifest.title + "...");
     const copy = custom ? "--repo " + app.root : dir && "--dir " + dir;
     withSkill(["/an-mod", name, ref, copy], () => stack.change([mod]));
@@ -648,6 +701,7 @@ async function launchMod(
     "Mod is no longer installed",
     3,
   );
+  await authorizeLaunch(app.root, status.repo, status.mods, yes);
   remember?.();
   return {
     ...(await openApp(app, foreground, status.commit, !custom, cargoEnv)),

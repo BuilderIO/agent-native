@@ -12,7 +12,15 @@ import { Link, useLocation, useSearchParams } from "react-router";
 
 import { useShellSettled } from "../../shell-ready";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import { type AppGroupId, appGroups, apps } from "./store-content";
+import { StoreFilters } from "./store-browse";
+import {
+  listableCommunityMods,
+  useCommunityMods,
+  type CommunityMod,
+} from "./store-community-mods";
+import { type AppGroupId, appGroups, apps, groupForApp } from "./store-content";
+import { hostApp, publicHost, unlistedHosts } from "./store-mod-hosts";
+import { communityModListing, ModListingRows } from "./store-mod-rows";
 import {
   AppBadge,
   hasManyMods,
@@ -193,6 +201,156 @@ function ModCatalog({ list }: { list: readonly Mod[] }) {
   });
 }
 
+type ModOrigin = "all" | "official" | "community";
+
+function communityGroup(appId: string): AppGroupId | undefined {
+  const unlisted = unlistedHosts.find((host) => host.id === appId);
+  if (unlisted) return unlisted.group;
+  const app = apps.find((entry) => entry.id === appId);
+  return app ? groupForApp(app) : undefined;
+}
+
+function matchesCommunity(term: string, mod: CommunityMod): boolean {
+  if (!term) return true;
+  const host = hostApp(mod.app);
+  return matchesSearch(term, [
+    mod.id,
+    mod.slug,
+    mod.name,
+    mod.summary,
+    mod.creator,
+    host?.name ?? "",
+    ...(host?.aliases ?? []),
+  ]);
+}
+
+function CommunitySection({
+  term,
+  appId,
+  category,
+  origin,
+}: {
+  term: string;
+  appId: ModAppId | "all";
+  category?: AppGroupId | undefined;
+  origin: ModOrigin;
+}) {
+  const t = useT();
+  const path = useStorePath();
+  const appName = useAppName();
+  const feed = useCommunityMods();
+  const listed = listableCommunityMods(
+    feed.mods,
+    (id) => publicHost(id) !== undefined,
+  ).filter(
+    (mod) =>
+      (appId === "all" || mod.app === appId) &&
+      (!category || communityGroup(mod.app) === category) &&
+      matchesCommunity(term, mod),
+  );
+  if (feed.status === "loading") {
+    return (
+      <div aria-busy="true" className="flex flex-col gap-3">
+        <p role="status" className="m-0 text-[var(--b-text-secondary)]">
+          {t("store.community.loading", {
+            defaultValue: "Loading community mods…",
+          })}
+        </p>
+        <div className="grid gap-1" aria-hidden="true">
+          {[0, 1].map((row) => (
+            <div key={row} className="flex items-center gap-3 p-2.5">
+              <div className="size-[52px] shrink-0 animate-pulse rounded-[22%] bg-[var(--b-bg-raised)]" />
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <div className="h-4 w-40 max-w-[50vw] animate-pulse rounded bg-[var(--b-bg-raised)]" />
+                <div className="h-4 w-72 max-w-[80vw] animate-pulse rounded bg-[var(--b-bg-raised)]" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (feed.status === "error") {
+    return (
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p role="status" className="m-0 text-[var(--b-text-secondary)]">
+          {t("store.community.loadError", {
+            defaultValue:
+              "Community mods aren’t loading right now. Official mods still work.",
+          })}
+        </p>
+        <button
+          type="button"
+          onClick={feed.retry}
+          className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-solid border-[var(--b-border-default)] px-3.5 py-1.5 text-sm font-medium hover:bg-[var(--b-bg-raised)] sm:min-h-0"
+        >
+          {t("store.community.retry", { defaultValue: "Try again" })}
+        </button>
+      </div>
+    );
+  }
+  if (!listed.length) {
+    if (origin !== "community") return null;
+    return term ? (
+      <p role="status">{t("store.results")} · 0</p>
+    ) : (
+      <p className="m-0 text-[var(--b-text-secondary)]">
+        {t("store.community.empty", {
+          defaultValue: "No community mods are listed right now.",
+        })}
+      </p>
+    );
+  }
+  const listings = listed.map((mod) => communityModListing(mod, t, path));
+  if (term) return <ModListingRows listings={listings} showApp />;
+  const hostIds = [...new Set(listed.map((mod) => mod.app))].sort(
+    (a, b) =>
+      modAppIds.indexOf(a as ModAppId) - modAppIds.indexOf(b as ModAppId),
+  );
+  const body = (
+    <div className="grid gap-x-4 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
+      {hostIds.map((hostId) => {
+        const items = listings.filter((listing) => listing.app === hostId);
+        const listedHost = apps.some((app) => app.id === hostId);
+        const heading = (
+          <>
+            <AppBadge app={hostId as ModAppId} size={24} />
+            {appName(hostId as ModAppId)}
+          </>
+        );
+        return (
+          <section key={hostId} className="flex min-w-0 flex-col gap-3">
+            <h3 className="m-0 text-xl font-medium">
+              {listedHost ? (
+                <Link
+                  to={path("/apps/store/" + hostId)}
+                  className="inline-flex items-center gap-2.5 text-[var(--b-text-primary)] no-underline hover:underline"
+                >
+                  {heading}
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-2.5">
+                  {heading}
+                </span>
+              )}
+            </h3>
+            <ModListingRows listings={items} />
+          </section>
+        );
+      })}
+    </div>
+  );
+  if (origin === "community") return body;
+  return (
+    <Shelf
+      title={t("store.community.shelf", { defaultValue: "Community mods" })}
+      headingId="category-community"
+    >
+      {body}
+    </Shelf>
+  );
+}
+
 export function ModsBrowser({
   term,
   appId,
@@ -206,9 +364,15 @@ export function ModsBrowser({
 }) {
   const t = useT();
   const copy = useModCopy();
+  const path = useStorePath();
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
   const settled = useShellSettled();
+  const originParam = params.get("origin");
+  const origin: ModOrigin =
+    originParam === "official" || originParam === "community"
+      ? originParam
+      : "all";
   function setAppId(id: string) {
     const next = new URLSearchParams(params);
     next.delete("mod");
@@ -216,6 +380,18 @@ export function ModsBrowser({
     if (id === "all") next.delete("app");
     else next.set("app", id);
     setParams(next, { preventScrollReset: true });
+  }
+  function originHref(value: ModOrigin) {
+    const next = new URLSearchParams();
+    const app = params.get("app");
+    const query = params.get("q");
+    const group = params.get("category");
+    if (app) next.set("app", app);
+    if (query) next.set("q", query);
+    if (group) next.set("category", group);
+    if (value !== "all") next.set("origin", value);
+    const search = next.toString();
+    return path("/apps/mods", search ? "?" + search : "");
   }
   const matches = useModSearch(term);
   const list = (category ? modsInGroup(category) : publicMods).filter(
@@ -228,6 +404,7 @@ export function ModsBrowser({
     document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
     return highlightMod(id);
   }, [hash, settled]);
+  const showOfficial = origin !== "community";
   return (
     <section className={"flex flex-col " + (term ? "gap-4" : "gap-10")}>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -235,19 +412,59 @@ export function ModsBrowser({
           {t("store.modsShelf")}
         </h2>
         <ModAppFilter appId={appId} onSelect={setAppId} />
+        <div className="w-full min-w-0">
+          <StoreFilters
+            label={t("store.community.originLabel", {
+              defaultValue: "Origin",
+            })}
+            items={[
+              {
+                id: "all",
+                label: t("store.community.all", { defaultValue: "All" }),
+                to: originHref("all"),
+                current: origin === "all",
+              },
+              {
+                id: "official",
+                label: t("store.community.official", {
+                  defaultValue: "Official",
+                }),
+                to: originHref("official"),
+                current: origin === "official",
+              },
+              {
+                id: "community",
+                label: t("store.community.community", {
+                  defaultValue: "Community",
+                }),
+                to: originHref("community"),
+                current: origin === "community",
+              },
+            ]}
+          />
+        </div>
         {filters && <div className="w-full min-w-0">{filters}</div>}
       </div>
-      {!list.length ? (
-        <p role="status">{t("store.results")} · 0</p>
-      ) : term ? (
-        <ModRows
-          list={list.sort((a, b) => Number(exact(b)) - Number(exact(a)))}
-          showApp
+      {showOfficial &&
+        (!list.length ? (
+          <p role="status">{t("store.results")} · 0</p>
+        ) : term ? (
+          <ModRows
+            list={list.sort((a, b) => Number(exact(b)) - Number(exact(a)))}
+            showApp
+          />
+        ) : (
+          <ModCatalog list={list} />
+        ))}
+      {origin !== "official" && (
+        <CommunitySection
+          term={term}
+          appId={appId}
+          category={category}
+          origin={origin}
         />
-      ) : (
-        <ModCatalog list={list} />
       )}
-      {list.length > 0 && <MakeModAction appId={appId} />}
+      {showOfficial && list.length > 0 && <MakeModAction appId={appId} />}
     </section>
   );
 }

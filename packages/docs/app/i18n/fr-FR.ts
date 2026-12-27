@@ -1315,6 +1315,76 @@ const frFR = {
         "Pourquoi des utilisateurs de Figma demandent une barre d’outils en haut",
       host: "Un mod pour {{app}}",
     },
+    community: {
+      all: "Tous",
+      official: "Officiel",
+      community: "Communauté",
+      originLabel: "Origine",
+      shelf: "Mods de la communauté",
+      byCreator: "Par {{creator}}",
+      revision: "Révision {{revision}}",
+      basicChecks: "Agent-Native · Vérifications de base",
+      basicPassedDetail: "Réussies pour la publication.",
+      basicFailed: "Échec des vérifications de base",
+      basicPending: "Vérifications de base en attente",
+      basicNotRun: "Vérifications de base non exécutées",
+      aiCheck: "Agent-Native · Analyse IA",
+      aiPassed: "Analyse IA Agent-Native réussie",
+      aiFailed: "L’analyse IA Agent-Native a trouvé des problèmes",
+      aiPending: "Analyse IA Agent-Native en attente",
+      aiNotRun: "Aucune analyse IA Agent-Native",
+      aiPassedShort: "Analyse IA réussie",
+      aiNotRunShort: "Aucune analyse IA Agent-Native",
+      checksExplainPassed:
+        "Vérifications de base réussies pour la publication. Votre agent connecté vérifie les modifications finales avant l’installation.",
+      checksExplainNoAi:
+        "Vérifications de base réussies pour la publication. Agent-Native n’a pas lancé d’analyse IA. Votre agent connecté vérifie les modifications finales avant l’installation.",
+      howChecksWork: "Comment fonctionnent les vérifications",
+      howChecksBody:
+        "Ces vérifications peuvent laisser passer un comportement nuisible. Votre fournisseur IA reçoit le code pertinent selon les conditions de votre compte. Cette vérification n’utilise aucun outil et peut compter dans votre usage. Le paquet et les modifications finales sont revérifiés si l’un ou l’autre change.",
+      hostWarning:
+        "N’installez cela que si vous faites confiance à {{creator}}.",
+      hostWarningAccess:
+        "N’installez cela que si vous faites confiance à {{creator}}. Ce changement peut utiliser {{access}} dans {{app}}.",
+      hostWarningBody:
+        "Desktop revérifie le code final avant de l’exécuter, et vous pouvez retirer le mod à tout moment.",
+      loading: "Chargement des mods de la communauté…",
+      loadError:
+        "Les mods de la communauté ne se chargent pas pour le moment. Les mods officiels fonctionnent toujours.",
+      loadErrorTitle: "Les mods de la communauté ne se chargent pas",
+      empty: "Aucun mod de la communauté n’est publié pour le moment.",
+      retry: "Réessayer",
+      share: "Copier le lien",
+      copied: "Lien copié",
+      copyFailed: "Copiez le lien depuis votre barre d’adresse.",
+      get: "L’obtenir dans Agent-Native",
+      notInstallable:
+        "L’installation n’est pas encore disponible pour cette révision.",
+      homepage: "Page du créateur",
+      source: "Voir le code source",
+      creatorProfile: "{{creator}}",
+      instructions: "Instructions de l’auteur",
+    },
+    report: {
+      button: "Signaler",
+      title: "Signaler ce mod",
+      body: "Dites-nous ce qui ne va pas dans cette révision de {{name}}. Nous l’examinerons et pourrons la bloquer si besoin.",
+      reasonLabel: "Qu’est-ce qui ne va pas ?",
+      reasonPlaceholder: "Décrivez le problème avec cette révision.",
+      reasonHint:
+        "N’incluez pas de mots de passe, de jetons ni de détails privés. {{count}} caractères sur {{max}}.",
+      send: "Envoyer le signalement",
+      sending: "Envoi…",
+      cancel: "Annuler",
+      done: "Terminé",
+      sentTitle: "Merci pour le signalement",
+      sentBody:
+        "Nous examinerons cette révision. Le signalement ne modifie pas votre copie installée ; retirez le mod dans Agent-Native si vous ne voulez pas le garder.",
+      error:
+        "Nous n’avons pas pu envoyer le signalement. Votre texte est toujours là ; réessayez dans un instant.",
+      limit:
+        "Trop de signalements pour le moment. Votre texte est toujours là ; réessayez plus tard.",
+    },
     storeName: "Apps et mods",
     discover: "Découvrir",
     openInApp: "Ouvrir dans l’application",
@@ -1344,7 +1414,7 @@ const frFR = {
     modsShelf: "Mods gratuits",
     title: "Des applis qui s’adaptent à chacun.",
     tagline:
-      "Des applis gratuites, dont des applis open source que vous pouvez faire vôtres. Dites à votre agent IA quoi changer ou installez des mods de la communauté. Fonctionne avec votre abonnement Claude ou ChatGPT.",
+      "Des apps gratuites, dont des apps open source à adapter à votre goût. Dites à votre agent IA quoi changer, ou installez un mod. Fonctionne avec votre formule Claude ou ChatGPT.",
     demo: "Installez deux mods dans FigCraft et demandez à Claude un outil pour ne modifier que le texte.",
     appsPageTitle: "Applications gratuites, open source pour la plupart",
     browseAll: "Voir toutes les applications",
@@ -4523,7 +4593,7 @@ const frFR = {
     title: "Des applis qui s’{{word}} à chacun.",
     word: "adaptent",
     intro:
-      "Installez des applis gratuites et open source, puis modifiez-les avec votre propre agent IA ou avec des mods de la communauté.",
+      "Commencez par une app gratuite et open source. Demandez à votre agent de la modifier, installez un mod, ou partagez-en un que vous avez créé.",
     explore: "Explorer les applis",
     heroVideo:
       "Agent-Native Desktop avec Apps et mods ouvert à côté d’un chat avec l’agent",
@@ -4557,9 +4627,9 @@ const frFR = {
     changeBody:
       "Décrivez ce que vous voulez avec vos mots. Votre agent effectue la modification directement dans l’appli.",
     changeVideo: "Un agent modifie {{app}} à partir d’une demande dans le chat",
-    modsTitle: "Installez des mods de la communauté",
+    modsTitle: "Ajoutez une fonction avec un mod",
     modsBody:
-      "Un mod est une modification créée et partagée par quelqu’un. Installez-en un en un clic, ou partagez le vôtre.",
+      "Un mod est un changement créé et partagé par quelqu’un. Ajoutez-le à côté de vos autres mods, comme une boîte d’approbation à côté de Simple Sidebar, et retirez l’un ou l’autre à tout moment. Vous avez créé un changement ? Partagez-le de la même façon.",
     browseMods: "Voir tous les mods",
     modVideo: "Un mod de la communauté s’installe dans {{app}}",
     agentTitle: "Un seul agent pour toutes vos applis",

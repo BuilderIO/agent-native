@@ -1289,6 +1289,74 @@ const enUS = {
       toolbarDiscussion: "Why Figma users asked for a top toolbar",
       host: "A mod for {{app}}",
     },
+    community: {
+      all: "All",
+      official: "Official",
+      community: "Community",
+      originLabel: "Origin",
+      shelf: "Community mods",
+      byCreator: "By {{creator}}",
+      revision: "Revision {{revision}}",
+      basicChecks: "Agent-Native · Basic checks",
+      basicPassedDetail: "Passed for listing.",
+      basicFailed: "Basic checks failed",
+      basicPending: "Basic checks pending",
+      basicNotRun: "Basic checks not run",
+      aiCheck: "Agent-Native · AI scan",
+      aiPassed: "Agent-Native AI scan passed",
+      aiFailed: "Agent-Native AI scan found problems",
+      aiPending: "Agent-Native AI scan pending",
+      aiNotRun: "No Agent-Native AI scan",
+      aiPassedShort: "AI scan passed",
+      aiNotRunShort: "No Agent-Native AI scan",
+      checksExplainPassed:
+        "Basic checks passed for listing. Your connected agent checks the final changes before installation.",
+      checksExplainNoAi:
+        "Basic checks passed for listing. Agent-Native hasn’t run an AI scan. Your connected agent checks the final changes before installation.",
+      howChecksWork: "How checks work",
+      howChecksBody:
+        "These checks can miss harmful behavior. Your AI provider receives relevant code under your account’s terms. This check uses no tools and may count toward usage. The package and the final changes are checked again if either changes.",
+      hostWarning: "Only install this if you trust {{creator}}.",
+      hostWarningAccess:
+        "Only install this if you trust {{creator}}. This change can use {{access}} in {{app}}.",
+      hostWarningBody:
+        "Desktop rechecks the final code before it runs, and you can remove the mod at any time.",
+      loading: "Loading community mods…",
+      loadError:
+        "Community mods aren’t loading right now. Official mods still work.",
+      loadErrorTitle: "Community mods aren’t loading",
+      empty: "No community mods are listed right now.",
+      retry: "Try again",
+      share: "Copy link",
+      copied: "Link copied",
+      copyFailed: "Copy the link from your address bar.",
+      get: "Get it in Agent-Native",
+      notInstallable: "Installation isn’t available for this revision yet.",
+      homepage: "Creator homepage",
+      source: "View source",
+      creatorProfile: "{{creator}}",
+      instructions: "Author instructions",
+    },
+    report: {
+      button: "Report",
+      title: "Report this mod",
+      body: "Tell us what’s wrong with this revision of {{name}}. We’ll review it and can block it if needed.",
+      reasonLabel: "What’s wrong?",
+      reasonPlaceholder: "Describe the problem with this revision.",
+      reasonHint:
+        "Don’t include passwords, tokens, or private details. {{count}} of {{max}} characters.",
+      send: "Send report",
+      sending: "Sending…",
+      cancel: "Cancel",
+      done: "Done",
+      sentTitle: "Thanks for reporting",
+      sentBody:
+        "We’ll review this revision. Reporting doesn’t change your installed copy; remove the mod in Agent-Native if you don’t want to keep it.",
+      error:
+        "We couldn’t send the report. Your text is still here; try again in a moment.",
+      limit:
+        "Too many reports right now. Your text is still here; try again later.",
+    },
     storeName: "Apps & Mods",
     discover: "Discover",
     openInApp: "Open in app",
@@ -1318,7 +1386,7 @@ const enUS = {
     modsShelf: "Free mods",
     title: "Apps that adapt to every person.",
     tagline:
-      "Free apps, including open-source apps you can make your own. Tell your AI agent what to change, or install mods from the community. Works with your Claude or ChatGPT plan.",
+      "Free apps, including open-source apps you can make your own. Tell your AI agent what to change, or install a mod. Works with your Claude or ChatGPT plan.",
     demo: "Install two FigCraft mods, then ask Claude for a tool that edits text without moving the artwork.",
     appsPageTitle: "Free Apps, Most of Them Open Source",
     browseAll: "Browse all apps",
@@ -4413,7 +4481,7 @@ const enUS = {
     title: "Apps that {{word}} to every person.",
     word: "adapt",
     intro:
-      "Install free, open-source apps and change them with your own AI agent, or with mods from the community.",
+      "Start with a free, open-source app. Ask your agent to change it, install a mod, or share one you made.",
     explore: "Explore apps",
     heroVideo:
       "Agent-Native Desktop with Apps & Mods open beside an agent chat",
@@ -4446,9 +4514,9 @@ const enUS = {
     changeBody:
       "Describe what you want in plain language. Your agent makes the change right in the app.",
     changeVideo: "An agent changes {{app}} from a chat request",
-    modsTitle: "Install mods from the community",
+    modsTitle: "Add a feature with a mod",
     modsBody:
-      "A mod is a change someone made and shared. Get one in a click, or share your own.",
+      "A mod is a change someone made and shared. Add it beside your other mods, like an approval inbox beside Simple Sidebar, and remove either one whenever you like. Made a change yourself? Share it the same way.",
     browseMods: "Browse all mods",
     modVideo: "A community mod is installed in {{app}}",
     agentTitle: "One agent across all your apps",

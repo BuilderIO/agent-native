@@ -675,7 +675,9 @@ it.each([
       <ModsBrowser term={term} appId="all" />
     </MemoryRouter>,
   );
-  const first = screen.getAllByRole("link").at(0);
+  const first = document
+    .querySelector('[data-mods="rows"]')
+    ?.querySelector("a");
   assert.isDefined(first);
   expect(first.textContent).toMatch(
     term === "Merge shades"

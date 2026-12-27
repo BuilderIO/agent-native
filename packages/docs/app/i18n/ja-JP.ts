@@ -1286,6 +1286,75 @@ const jaJP = {
       toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
     },
+    community: {
+      all: "すべて",
+      official: "公式",
+      community: "コミュニティ",
+      originLabel: "提供元",
+      shelf: "コミュニティ Mod",
+      byCreator: "{{creator}} さん",
+      revision: "リビジョン {{revision}}",
+      basicChecks: "Agent-Native · 基本チェック",
+      basicPassedDetail: "掲載条件を満たしました。",
+      basicFailed: "基本チェックに失敗しました",
+      basicPending: "基本チェック保留中",
+      basicNotRun: "基本チェック未実行",
+      aiCheck: "Agent-Native · AI スキャン",
+      aiPassed: "Agent-Native AI スキャンに合格",
+      aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
+      aiPending: "Agent-Native AI スキャン保留中",
+      aiNotRun: "Agent-Native AI スキャンなし",
+      aiPassedShort: "AI スキャン合格",
+      aiNotRunShort: "Agent-Native AI スキャンなし",
+      checksExplainPassed:
+        "掲載のための基本チェックに合格しました。接続中のエージェントがインストール前に最終的な変更を確認します。",
+      checksExplainNoAi:
+        "掲載のための基本チェックに合格しました。Agent-Native は AI スキャンを実行していません。接続中のエージェントがインストール前に最終的な変更を確認します。",
+      howChecksWork: "チェックの仕組み",
+      howChecksBody:
+        "これらのチェックでは有害な動作を見逃すことがあります。AI プロバイダーはアカウントの条件に従って関連コードを受け取ります。このチェックはツールを使用せず、利用量にカウントされる場合があります。パッケージまたは最終的な変更が変わった場合は再チェックされます。",
+      hostWarning:
+        "{{creator}} さんを信頼できる場合のみインストールしてください。",
+      hostWarningAccess:
+        "{{creator}} さんを信頼できる場合のみインストールしてください。この変更は {{app}} で {{access}} を使用できます。",
+      hostWarningBody:
+        "Desktop は実行前に最終コードを再確認します。Mod はいつでも削除できます。",
+      loading: "コミュニティ Mod を読み込み中…",
+      loadError:
+        "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",
+      loadErrorTitle: "コミュニティ Mod を読み込めません",
+      empty: "現在コミュニティ Mod は掲載されていません。",
+      retry: "再試行",
+      share: "リンクをコピー",
+      copied: "リンクをコピーしました",
+      copyFailed: "アドレスバーからリンクをコピーしてください。",
+      get: "Agent-Native で入手",
+      notInstallable: "このリビジョンのインストールはまだ利用できません。",
+      homepage: "作成者のホームページ",
+      source: "ソースを表示",
+      creatorProfile: "{{creator}}",
+      instructions: "作者の手順",
+    },
+    report: {
+      button: "報告",
+      title: "この Mod を報告",
+      body: "{{name}} のこのリビジョンの問題をお知らせください。内容を確認し、必要に応じてブロックします。",
+      reasonLabel: "問題点は？",
+      reasonPlaceholder: "このリビジョンの問題を説明してください。",
+      reasonHint:
+        "パスワード、トークン、個人情報は含めないでください。{{max}} 文字中 {{count}} 文字。",
+      send: "報告を送信",
+      sending: "送信中…",
+      cancel: "キャンセル",
+      done: "完了",
+      sentTitle: "ご報告ありがとうございます",
+      sentBody:
+        "このリビジョンを確認します。報告してもインストール済みのコピーは変わりません。不要な場合は Agent-Native で Mod を削除してください。",
+      error:
+        "報告を送信できませんでした。入力内容は保持されています。少し待って再試行してください。",
+      limit:
+        "報告が集中しています。入力内容は保持されています。しばらく待って再試行してください。",
+    },
     storeName: "アプリと Mod",
     discover: "見つける",
     openInApp: "アプリで開く",
@@ -1315,7 +1384,7 @@ const jaJP = {
     modsShelf: "無料のMod",
     title: "一人ひとりに合わせて変わるアプリ。",
     tagline:
-      "無料アプリをそろえました。自分仕様にできるオープンソースアプリもあります。AI エージェントに変更を頼むか、コミュニティの Mod を入れるだけ。お使いの Claude または ChatGPT のプランで使えます。",
+      "無料アプリ（自分らしくカスタマイズできるオープンソースアプリを含みます）。AI エージェントに変更したいことを伝えたり、Mod をインストールしたりできます。お使いの Claude または ChatGPT プランで動作します。",
     demo: "FigCraft に Mod を2つ入れ、Claude に文字だけを編集するツールを頼みます。",
     appsPageTitle: "無料アプリ（大半がオープンソース）",
     browseAll: "すべてのアプリを見る",
@@ -4431,7 +4500,7 @@ const jaJP = {
     title: "一人ひとりに{{word}}アプリ。",
     word: "合わせて変わる",
     intro:
-      "無料のオープンソースアプリをインストールして、自分の AI エージェントやコミュニティの Mod で変えられます。",
+      "無料のオープンソースアプリから始めましょう。エージェントに変更を依頼したり、Mod をインストールしたり、自分が作った Mod を共有したりできます。",
     explore: "アプリを見る",
     heroVideo:
       "「アプリと Mod」とエージェントのチャットを並べて開いた Agent-Native Desktop",
@@ -4464,9 +4533,9 @@ const jaJP = {
     changeBody:
       "やりたいことを自分の言葉で伝えると、エージェントがアプリを直接変更します。",
     changeVideo: "チャットの依頼を受けてエージェントが {{app}} を変更する様子",
-    modsTitle: "コミュニティの Mod をインストール",
+    modsTitle: "Mod で機能を追加",
     modsBody:
-      "Mod は、誰かが作って共有した変更です。ワンクリックで入手でき、自分の Mod を共有することもできます。",
+      "Mod は誰かが作成して共有した変更です。Simple Sidebar の横に承認インボックスを追加するように、他の Mod の横に追加し、不要なものはいつでも削除できます。自分で変更を作成しましたか？同じように共有しましょう。",
     browseMods: "すべての Mod を見る",
     modVideo: "{{app}} にコミュニティの Mod をインストールする様子",
     agentTitle: "ひとつのエージェントで、すべてのアプリを",

@@ -17,10 +17,11 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 import { type App, type Catalog, payload } from "./catalog.ts";
-import { figCraftLaunch } from "./figcraft.ts";
-import { nativeLaunch } from "./native.ts";
+import { brandedFigCraft, figCraftLaunch } from "./figcraft.ts";
+import { brandedContent, nativeLaunch } from "./native.ts";
 import { fetchRepo, origin, remoteRef } from "./packages.ts";
 import {
+  activeSource,
   type Installed,
   installed,
   opened,
@@ -38,6 +39,7 @@ import {
   check,
   git,
   json,
+  read,
   save,
   shellQuote,
   slug,
@@ -50,6 +52,180 @@ import { launchCopy } from "./unused-copies.ts";
 
 export function liveComponentCommand(cwd: string) {
   return "node " + shellQuote(join(cwd, "scripts/live-component.mjs"));
+}
+
+/** Progress goes to stderr so `--json` stdout stays machine-readable. */
+export function progress(message: string) {
+  console.error(message);
+}
+
+function brandingOnly(
+  app: Installed,
+  source: string,
+  file: string,
+  zedData: string,
+) {
+  try {
+    const original = command(source, "git", ["show", "HEAD:" + file]);
+    if (!original) return false;
+    const branded =
+      brandedContent(app.id, file, original, zedData) ??
+      brandedFigCraft(file, original);
+    return (
+      !!branded && branded !== original && read(join(source, file)) === branded
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Make the one visible source folder for a CLI-managed install match the
+ * active mods commit, and return the folder to open.
+ *
+ * - Same commit: reuse as-is. Working-tree edits stay live and any build
+ *   cache (node_modules, build outputs) is kept warm.
+ * - New commit, clean apart from the launcher's own regenerable branding:
+ *   move the checkout. Ignored build output is left in place.
+ * - New commit with a person's edits, a foreign folder in the way, or any
+ *   Git refusal: leave that folder exactly as it is and open the working
+ *   detached copy instead, so the current app keeps working.
+ * Nothing here touches a user-owned `--repo` checkout; callers only use
+ * this for managed installs.
+ */
+export function ensureActiveSource(app: Installed, commit: string) {
+  const source = activeSource(app);
+  const fallback = () => launchCopy(app.root, commit);
+  const fallbackResult = () => {
+    const cwd = fallback();
+    // Report only the folder that will actually open. launchCopy verifies
+    // it is a real checkout at exactly `commit`, so a fallback can never
+    // open stale code or a folder we declined to touch above.
+    return { cwd, source: cwd, reused: false };
+  };
+  if (source === app.root) return fallbackResult();
+  const { common } = rootOf(app.root);
+  if (!existsSync(source)) {
+    progress("Preparing editable source in " + source + "...");
+    try {
+      mkdirSync(dirname(source), { recursive: true });
+      git(app.root, ["worktree", "add", "--detach", source, commit]);
+    } catch (error) {
+      progress(
+        "Could not prepare " +
+          source +
+          " (" +
+          String(error instanceof Error ? error.message : error) +
+          "). Opening the working copy instead.",
+      );
+      return fallbackResult();
+    }
+    progress("Editable source ready in " + source + ".");
+    return { cwd: source, source, reused: false };
+  }
+  let sameRepo = false;
+  try {
+    sameRepo =
+      lstatSync(source).isDirectory() &&
+      realpathSync(source) === source &&
+      rootOf(source).common === common;
+  } catch {
+    sameRepo = false;
+  }
+  if (!sameRepo) {
+    progress(
+      "Keeping " +
+        source +
+        " untouched: it is not this app's managed source folder. Opening the working copy instead.",
+    );
+    return fallbackResult();
+  }
+  if (git(source, ["rev-parse", "HEAD"]) === commit) {
+    progress("Reusing editable source in " + source + "...");
+    return { cwd: source, source, reused: true };
+  }
+  const zedData = join(common, "agent-native", "zed", "data");
+  const edits: string[] = [];
+  const branding: string[] = [];
+  const carried: string[] = [];
+  // A dirty file the new commit does not touch can ride along, exactly as
+  // Git checkout would carry it. This keeps setup byproducts (a lockfile
+  // npm wrote) and edits to untouched files live instead of blocking forever.
+  const blobAt = (rev: string, file: string) => {
+    try {
+      return git(source, ["rev-parse", "-q", "--verify", rev + ":" + file]);
+    } catch {
+      return undefined;
+    }
+  };
+  const sameBothSides = (file: string) =>
+    blobAt("HEAD", file) !== undefined &&
+    blobAt("HEAD", file) === blobAt(commit, file);
+  for (const entry of git(source, [
+    "status",
+    "--porcelain",
+    "-z",
+    "--no-renames",
+    "--untracked-files=all",
+  ]).split("\0")) {
+    if (!entry) continue;
+    const file = entry.slice(3);
+    if (entry.startsWith("??")) {
+      // Untracked setup output only blocks when the new commit has the path.
+      if (blobAt(commit, file) === undefined) carried.push(file);
+      else edits.push(file);
+    } else if (entry[0] !== " ") edits.push(file);
+    else if (entry[1] === "M" && brandingOnly(app, source, file, zedData))
+      // Branding the new commit shares can ride along (a warm build for
+      // that commit expects it); only rebrand files the commit changes.
+      (sameBothSides(file) ? carried : branding).push(file);
+    else if ((entry[1] === "M" || entry[1] === "D") && sameBothSides(file))
+      carried.push(file);
+    else edits.push(file);
+  }
+  if (edits.length) {
+    progress(
+      "Your edits in " +
+        source +
+        " are untouched (" +
+        edits.join(", ") +
+        "). Opening the working copy at " +
+        commit.slice(0, 8) +
+        " instead.",
+    );
+    return fallbackResult();
+  }
+  if (carried.length)
+    progress(
+      "Keeping local changes in " +
+        carried.join(", ") +
+        " while updating " +
+        source +
+        ".",
+    );
+  try {
+    // The launcher rebrands these files on the next launch; restoring them
+    // to HEAD is the only way a clean checkout can move past them.
+    if (branding.length) git(source, ["checkout", "HEAD", "--", ...branding]);
+    git(source, ["checkout", "-q", "--detach", commit]);
+  } catch {
+    progress(
+      "Could not update " +
+        source +
+        " to " +
+        commit.slice(0, 8) +
+        ". Your files there are untouched. Opening the working copy instead.",
+    );
+    return fallbackResult();
+  }
+  progress(
+    "Updated editable source in " +
+      source +
+      " to " +
+      commit.slice(0, 8) +
+      " (build cache kept).",
+  );
+  return { cwd: source, source, reused: false };
 }
 
 export const xml = (s: string) =>
@@ -209,6 +385,7 @@ export async function install(
   const root = join(realpathSync(parent), id);
   assertCliPath(root);
   check(!existsSync(root), "Destination already exists: " + root);
+  progress("Installing " + id + " in " + root + "...");
   const stage = mkdtempSync(join(parent, ".install-"));
   const recipe: string[] = [];
   let base: string;
@@ -254,8 +431,12 @@ export async function install(
     command(root, app.setup[0], app.setup.slice(1), {
       env: appEnvironment(app, root) ?? process.env,
     });
+  progress("Installed " + id + " in " + root + ".");
   return {
     ...app,
+    // The install root is the source folder that exists now; the visible
+    // sibling is created on the first modded open and reported then.
+    source: app.root,
     prepared: prepare,
     shortcut: dock ? shortcut(app, "add") : undefined,
     next:
@@ -394,8 +575,17 @@ export async function openApp(
   const native = app.launch[0] === "an-mod";
   const figcraft = app.id === "figcraft" && app.launch[0] === "cargo";
   if (native || figcraft || state.published || !managed) {
-    cwd = launchCopy(app.root, state.commit);
+    if (managed) {
+      cwd = ensureActiveSource(app, state.commit).cwd;
+    } else {
+      // A user-owned checkout is never moved or opened directly;
+      // launchCopy verifies the detached copy is exactly at the commit.
+      cwd = launchCopy(app.root, state.commit);
+    }
   }
+  // `source` in the result is always the folder actually opened (`cwd`),
+  // never a visible folder we preserved instead of opening.
+  const source = cwd;
   const runtime = appEnvironment(app, cwd);
   const env: NodeJS.ProcessEnv = runtime ?? { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;
@@ -410,7 +600,7 @@ export async function openApp(
     command(cwd, app.setup[0], app.setup.slice(1), { env });
   const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
   const launch = native
-    ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env)
+    ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env, state.commit)
     : figcraft
       ? [figCraftLaunch(cwd, rootOf(app.root).common, env, cargo)]
       : app.launch[0] === "cargo"
@@ -444,6 +634,7 @@ export async function openApp(
     return {
       state: "closed",
       cwd,
+      source,
       commit: state.commit,
       lastOpenedAt: markOpened(),
     };
@@ -455,6 +646,7 @@ export async function openApp(
   return {
     pid: child.pid,
     cwd,
+    source,
     launch,
     state: "started",
     commit: state.commit,

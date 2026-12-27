@@ -1,10 +1,26 @@
 import { useLocale, useT } from "@agent-native/core/client/i18n";
+import { IconArrowUpRight } from "@tabler/icons-react";
 import { type ReactNode, useState } from "react";
 import { Link } from "react-router";
 
+import { buttonClassName } from "../website-redesign/ds/button";
 import { copyText } from "../website-redesign/ds/clipboard";
+import { DesktopLinkDialog } from "./desktop-link";
 import { pictureCredit } from "./guides/picture-credits";
 import { fullModCredits } from "./guides/works";
+import {
+  isInstallableCommunityMod,
+  isListableCommunityMod,
+  type CommunityMod,
+} from "./store-community-mods";
+import { ReportCommunityMod } from "./store-community-report";
+import {
+  CommunityChecks,
+  CommunityHostLink,
+  CommunityHostWarning,
+  CommunityOrigin,
+  ShareCommunityMod,
+} from "./store-community-ui";
 import { apps, withdrawnMods } from "./store-content";
 import { Highlights } from "./store-highlights";
 import { modBenefits } from "./store-mod-benefits";
@@ -15,9 +31,9 @@ import {
   stepsSample,
   type ModExample,
 } from "./store-mod-examples";
-import { type HostApp, hostApp } from "./store-mod-hosts";
+import { type HostApp, hostApp, publicHost } from "./store-mod-hosts";
 import { ModOutline } from "./store-mod-outline";
-import { ModIcon } from "./store-mods";
+import { CommunityModIcon, ModIcon } from "./store-mod-rows";
 import { useModCopy } from "./store-mods-copy";
 import {
   modIcon,
@@ -29,7 +45,7 @@ import {
 import { StoreActions } from "./store-open";
 import { storeModPath } from "./store-pages";
 import { ClipCredit, FullCredits } from "./store-picture-credit";
-import { useStorePath } from "./store-site-flag";
+import { useMobileDevice, useStorePath } from "./store-site-flag";
 import { AppIcon, StoreScreenshot } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
@@ -83,13 +99,226 @@ function ModCloseUp({
 const hostStyle =
   "mt-1 inline-flex items-center gap-1.5 text-sm text-[var(--b-text-secondary)]";
 
-export function StoreModDetail({
-  mod,
-  translated,
+/** The shared mod-page header for official and community listings. */
+function ModDetailHeader({
+  icon,
+  name,
+  host,
+  originLine,
+  actions,
 }: {
-  mod: Mod;
-  translated?: ReturnType<typeof modBenefits>;
+  icon: ReactNode;
+  name: string;
+  host: ReactNode;
+  originLine?: ReactNode;
+  actions: ReactNode;
 }) {
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-5">
+      <div className="flex min-w-0 items-center gap-4">
+        {icon}
+        <div className="min-w-0">
+          <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
+            {name}
+          </h1>
+          {host}
+          {originLine && (
+            <p className="m-0 mt-1 text-sm text-[var(--b-text-secondary)]">
+              {originLine}
+            </p>
+          )}
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
+        {actions}
+      </div>
+    </header>
+  );
+}
+
+const isSupportedCommunityHost = (appId: string) =>
+  publicHost(appId) !== undefined;
+
+function CommunityGet({ mod }: { mod: CommunityMod }) {
+  const t = useT();
+  const mobile = useMobileDevice();
+  if (!isInstallableCommunityMod(mod, isSupportedCommunityHost)) {
+    return (
+      <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+        {t("store.community.notInstallable", {
+          defaultValue: "Installation isn’t available for this revision yet.",
+        })}
+      </p>
+    );
+  }
+  const label = t("store.community.get", {
+    defaultValue: "Get it in Agent-Native",
+  });
+  if (mobile) {
+    return <DesktopLinkDialog hash={"#store=mod/" + mod.slug} label={label} />;
+  }
+  return (
+    <a
+      href={"agentnative-app://store/mod/" + mod.slug}
+      className={buttonClassName({
+        variant: "cta",
+        className: "max-w-full whitespace-normal! text-center",
+      })}
+    >
+      {label}
+    </a>
+  );
+}
+
+function CommunityExternalLinks({ mod }: { mod: CommunityMod }) {
+  const t = useT();
+  const links = [
+    mod.sourceUrl
+      ? {
+          href: mod.sourceUrl,
+          label: t("store.community.source", { defaultValue: "View source" }),
+        }
+      : undefined,
+    mod.homepage
+      ? {
+          href: mod.homepage,
+          label: t("store.community.homepage", {
+            defaultValue: "Creator homepage",
+          }),
+        }
+      : undefined,
+    mod.creatorUrl
+      ? {
+          href: mod.creatorUrl,
+          label: t("store.community.creatorProfile", {
+            defaultValue: "{{creator}}",
+            creator: mod.creator,
+          }),
+        }
+      : undefined,
+  ].filter((link) => link !== undefined);
+  if (!links.length) return null;
+  return (
+    <p className="m-0 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      {links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 font-medium text-[var(--b-text-primary)] underline underline-offset-4"
+        >
+          {link.label}
+          <IconArrowUpRight size={14} aria-hidden />
+        </a>
+      ))}
+    </p>
+  );
+}
+
+/** Community body inside the official mod-page template. */
+function CommunityModDetailBody({ mod }: { mod: CommunityMod }) {
+  const t = useT();
+  const listed = isListableCommunityMod(mod, isSupportedCommunityHost);
+  const frames = mod.screenshots.map((src) => ({ src, alt: mod.name }));
+  const detailsSection = (
+    <section className="flex min-w-0 max-w-[68ch] flex-col items-start gap-3">
+      {listed && <CommunityHostWarning mod={mod} />}
+      <CommunityChecks mod={mod} />
+      {mod.instructions && (
+        <details className="text-sm text-[var(--b-text-secondary)]">
+          <summary className="cursor-pointer">
+            {t("store.community.instructions", {
+              defaultValue: "Author instructions",
+            })}
+          </summary>
+          <p className="m-0 mt-2 leading-relaxed">{mod.instructions}</p>
+        </details>
+      )}
+      {listed && (
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {mod.revision && <ReportCommunityMod mod={mod} />}
+          <CommunityExternalLinks mod={mod} />
+        </div>
+      )}
+    </section>
+  );
+  const media =
+    frames.length > 0 ? (
+      <ModGallery
+        key={mod.slug}
+        name={mod.name}
+        compare={false}
+        thumbnails={
+          frames.length > 1 ? ([frames[0], frames[1]] as const) : undefined
+        }
+      >
+        {(alternate) => {
+          const frame = frames[alternate && frames[1] ? 1 : 0] ?? frames[0];
+          if (!frame) return null;
+          return (
+            <img
+              src={frame.src}
+              alt={frame.alt}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full rounded-xl border border-solid border-[var(--b-border-subtle)]"
+            />
+          );
+        }}
+      </ModGallery>
+    ) : null;
+  return (
+    <article className="flex min-w-0 flex-col gap-6">
+      <ModDetailHeader
+        icon={<CommunityModIcon mod={mod} size={56} />}
+        name={mod.name}
+        host={<CommunityHostLink mod={mod} />}
+        originLine={<CommunityOrigin mod={mod} />}
+        actions={
+          <>
+            {listed ? (
+              <CommunityGet mod={mod} />
+            ) : (
+              <p className="m-0 max-w-[36ch] text-sm text-[var(--b-text-secondary)]">
+                {t("store.modDetail.unavailable", { name: mod.name })}
+              </p>
+            )}
+            <ShareCommunityMod slug={mod.slug} />
+          </>
+        }
+      />
+      {!listed && (
+        <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
+          {t("store.modDetail.unavailable", { name: mod.name })}
+        </p>
+      )}
+      {mod.summary && (
+        <p className="m-0 max-w-[68ch] text-lg leading-relaxed text-[var(--b-text-secondary)]">
+          <Highlights text={mod.summary} />
+        </p>
+      )}
+      {media ? (
+        <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-x-10">
+          <div className="min-w-0">{media}</div>
+          {detailsSection}
+        </div>
+      ) : (
+        detailsSection
+      )}
+    </article>
+  );
+}
+
+export function StoreModDetail(
+  props:
+    | { mod: Mod; translated?: ReturnType<typeof modBenefits> }
+    | { community: CommunityMod },
+) {
+  if ("community" in props) {
+    return <CommunityModDetailBody mod={props.community} />;
+  }
+  const { mod, translated } = props;
   const t = useT();
   const path = useStorePath();
   const copy = useModCopy();
@@ -143,34 +372,32 @@ export function StoreModDetail({
   const sibling = sister && apps.find((entry) => entry.id === sister.app);
   return (
     <article className="flex min-w-0 flex-col gap-6">
-      <header className="flex flex-wrap items-center justify-between gap-5">
-        <div className="flex min-w-0 items-center gap-4">
-          <ModIcon mod={mod} size={56} showHost={false} />
-          <div className="min-w-0">
-            <h1 className="m-0 text-balance text-[length:var(--b-t-heading-3)] font-medium leading-tight tracking-[-0.035em]">
-              {name}
-            </h1>
-            {listed ? (
-              <Link
-                className={hostStyle + " underline-offset-4 hover:underline"}
-                to={path(`/apps/store/${app.id}`)}
-              >
-                {host}
-              </Link>
-            ) : (
-              <span className={hostStyle}>{host}</span>
+      <ModDetailHeader
+        icon={<ModIcon mod={mod} size={56} showHost={false} />}
+        name={name}
+        host={
+          listed ? (
+            <Link
+              className={hostStyle + " underline-offset-4 hover:underline"}
+              to={path(`/apps/store/${app.id}`)}
+            >
+              {host}
+            </Link>
+          ) : (
+            <span className={hostStyle}>{host}</span>
+          )
+        }
+        actions={
+          <>
+            <StoreActions type="mod" id={mod.id} />
+            {"openApp" in mod && (
+              <p className="m-0 text-sm text-[var(--b-text-secondary)]">
+                {t("store.modDetail.selectMod", { app: app.name, name })}
+              </p>
             )}
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col items-start gap-2 sm:ms-auto sm:items-end">
-          <StoreActions type="mod" id={mod.id} />
-          {"openApp" in mod && (
-            <p className="m-0 text-sm text-[var(--b-text-secondary)]">
-              {t("store.modDetail.selectMod", { app: app.name, name })}
-            </p>
-          )}
-        </div>
-      </header>
+          </>
+        }
+      />
       {withdrawnMods.has(mod.id) && (
         <p className="m-0 max-w-[68ch] text-lg leading-relaxed">
           {t("store.modDetail.unavailable", { name })}

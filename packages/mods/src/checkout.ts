@@ -6,7 +6,7 @@ import { createInterface } from "node:readline";
 import { launchCommands } from "./apps.ts";
 import type { App } from "./catalog.ts";
 import { checkoutSources } from "./packages.ts";
-import { installed } from "./registry.ts";
+import { activeSource, installed } from "./registry.ts";
 import {
   appHome,
   check,
@@ -95,7 +95,8 @@ export async function launchTarget(
           realpathSync(path) === path,
         "Location changed",
       );
-      return { current: localCheckout(target, path), custom: true };
+      const current = localCheckout(target, path);
+      return { current, custom: true, source: current.root };
     } catch (error) {
       const message = `Saved ${target.name} checkout is unavailable. Use --repo <path> or --dir <parent>. ${String(error)}`;
       if (!interactive) throw new Failure(3, message);
@@ -123,12 +124,19 @@ export async function launchTarget(
     return {
       current: app,
       custom: true,
+      // A person's own clone is their editable source and is never moved.
+      source: app.root,
       remember: () => save(file, { root: app.root }),
     };
   }
   return {
     current,
     custom: false,
+    // Managed installs get the one visible sibling source folder (created
+    // lazily by openApp once mods are active); today it is the install root.
+    source: current
+      ? activeSource(current)
+      : join(parent, target.id + "-source"),
     remember: () => {
       if (remembered) rmSync(file);
     },

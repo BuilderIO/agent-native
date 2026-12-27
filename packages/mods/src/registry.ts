@@ -25,6 +25,19 @@ export interface Installed {
   base: string;
   recipe: string[];
   lastOpenedAt?: string;
+  /** Visible editable source folder for a CLI-managed install, when recorded. */
+  source?: string;
+}
+
+/**
+ * The one visible folder a CLI-managed install is edited and opened from once
+ * mods are active: a sibling of the install root, never inside `.git`.
+ * Derived from the root (not stored) so a moved apps home keeps working;
+ * anything that is not a plain managed install keeps its own root.
+ */
+export function activeSource(app: Installed) {
+  if (!slug(app.id) || basename(app.root) !== app.id) return app.root;
+  return join(dirname(app.root), app.id + "-source");
 }
 type App = (Installed & { owner: "cli" }) | DesktopApp;
 const folder = () => join(stateHome(), "apps");
@@ -88,6 +101,11 @@ function readApp(file: string, app: Installed) {
     3,
   );
   check(Array.isArray(app.launch), "Invalid app launch");
+  check(
+    app.source === undefined || app.source === activeSource(app),
+    "Invalid app source folder",
+    3,
+  );
   const native = nativeApps.find((a) => a.id === app.id);
   if (native && origin(app.root)?.toLowerCase() === native.repo) {
     const commands = nativeCommands(app.id);

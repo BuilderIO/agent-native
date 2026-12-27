@@ -8,6 +8,7 @@ import {
   type MetaFunction,
 } from "react-router";
 
+import { StoreCommunityModDetailPage } from "../components/store-site/store-community-detail";
 import { storeModMeta } from "../components/store-site/store-meta";
 import { StoreModDetail } from "../components/store-site/store-mod-detail";
 import { ModHost } from "../components/store-site/store-mods";
@@ -31,9 +32,14 @@ export function clientLoader({
   params,
   request,
 }: Pick<LoaderFunctionArgs, "params" | "request">) {
+  if (!storeRequestEnabled(request)) return data(null, { status: 404 });
   const mod = publicMod(params.slug);
-  if (!mod || !storeRequestEnabled(request)) return data(null, { status: 404 });
-  return { mod };
+  if (mod) return { mod };
+  // Community slugs resolve against the live Labs listing after hydration.
+  // Anything else stays a 404 instead of guessing at a listing.
+  const slug = params.slug ?? "";
+  if (/^[a-z0-9][a-z0-9-]*$/.test(slug)) return { communitySlug: slug };
+  return data(null, { status: 404 });
 }
 
 export function loader(args: Pick<LoaderFunctionArgs, "params" | "request">) {
@@ -47,7 +53,7 @@ export const meta: MetaFunction<typeof loader, { root: typeof rootLoader }> = ({
   params,
   matches,
 }) =>
-  loaderData
+  loaderData && "mod" in loaderData
     ? storeModMeta(
         loaderData.mod,
         params.locale,
@@ -75,8 +81,14 @@ export default function Detail() {
             <IconArrowLeft size={16} aria-hidden className="rtl:rotate-180" />
             {t("store.seeAllMods")}
           </Link>
-          <StoreModDetail mod={result.mod} translated={result.benefits} />
-          <ModHost mod={result.mod} />
+          {"mod" in result ? (
+            <>
+              <StoreModDetail mod={result.mod} translated={result.benefits} />
+              <ModHost mod={result.mod} />
+            </>
+          ) : (
+            <StoreCommunityModDetailPage slug={result.communitySlug} />
+          )}
         </GridInner>
       </PageSection>
       <StoreDisclaimer />

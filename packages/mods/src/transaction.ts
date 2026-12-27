@@ -22,6 +22,7 @@ import {
   paths,
   validate,
 } from "./packages.ts";
+import { checkCandidate as checkModCandidate } from "./policy.ts";
 import {
   check,
   checkoutMatches,
@@ -61,6 +62,7 @@ interface Receipt {
   commit: string;
   intent: string;
   checks: { file: string; includes: string }[];
+  declaredHosts?: string[];
   adapted: boolean;
 }
 interface Stack {
@@ -460,14 +462,15 @@ export function project(dir: string) {
     step: Change,
     resolving: boolean,
     index: string,
+    prepared?: string,
   ) {
-    const dir = o.workspace;
+    const dir = prepared ? root : o.workspace;
     // Check manual resolutions in a scratch index. A failed check must not
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
     if (resolving) git(dir, ["read-tree", o.cursor], undefined, staging);
-    stage(dir, o.cursor, staging);
-    const tree = git(dir, ["write-tree"], undefined, staging);
+    if (!prepared) stage(dir, o.cursor, staging);
+    const tree = prepared ?? git(dir, ["write-tree"], undefined, staging);
     const patch = delta(o.cursor, tree);
     check(
       patch && !/^\+(?:<{7}|={7}|>{7}|\|{7})/m.test(patch),
@@ -485,7 +488,10 @@ export function project(dir: string) {
         step.files.every((f) => changed.includes(f)),
       "Resolution changed the patch scope",
     );
-    if (step.add) paths(patch);
+    if (step.add) {
+      paths(patch);
+      checkModCandidate(step.add, patch);
+    }
     check(
       !/^(?:old mode|new mode|new file mode (?!100644)|deleted file mode (?!100644))/m.test(
         patch,
@@ -596,19 +602,36 @@ export function project(dir: string) {
       next: "resolve " + o.id + " --verify",
     });
   }
-  function apply(o: Operation, scratch: string, mode?: "verify" | "commit") {
+  // Most installs only need Git objects. Materialize an editable checkout
+  // when a conflict needs a person or agent to resolve it.
+  function prepareTrees(op: Operation, index: string) {
+    const trees: string[] = [];
+    git(root, ["read-tree", op.cursor], undefined, index);
+    for (const step of op.steps) {
+      if (!applyPatch(root, step.patch, index)) return;
+      trees.push(git(root, ["write-tree"], undefined, index));
+    }
+    return trees;
+  }
+  function apply(
+    o: Operation,
+    scratch: string,
+    mode?: "verify" | "commit",
+    trees?: string[],
+  ) {
     const resolving = mode === "commit";
-    const dir = o.workspace;
+    const dir = trees ? root : o.workspace;
     guard(o);
-    checkCandidate(o);
+    if (!trees) checkCandidate(o);
     while (o.steps.length) {
       const step = o.steps[0];
       check(step, "Missing operation step", 3);
       const mod = step.add;
       const adapted = !!mode;
-      if (!mode && !applyPatch(dir, step.patch)) reportConflict(o, step);
+      if (!trees && !mode && !applyPatch(dir, step.patch))
+        reportConflict(o, step);
       const resolution = mode ? resolutionIndex(o) : undefined;
-      const after = verify(o, step, adapted, scratch);
+      const after = verify(o, step, adapted, scratch, trees?.shift());
       if (
         !adapted &&
         mod?.proof &&
@@ -633,6 +656,9 @@ export function project(dir: string) {
           digest: hash(mod.patch),
           identity: mod.identity,
           commit: "",
+          ...(mod.manifest.metadata.networkHosts?.length
+            ? { declaredHosts: mod.manifest.metadata.networkHosts }
+            : {}),
           intent: mod.manifest.metadata.intent,
           checks: mod.manifest.metadata.checks ?? [],
           adapted: prior
@@ -773,9 +799,9 @@ export function project(dir: string) {
       o.cursor,
       "Record source mod stack",
     );
-    checkCandidate(o);
+    if (!trees) checkCandidate(o);
     const answer = publish(o, result);
-    finishPublished(o);
+    if (!trees) finishPublished(o);
     return answer;
   }
   function checkCandidate(o: Operation, published = false) {
@@ -924,9 +950,13 @@ export function project(dir: string) {
           existsSync(join(common, "agent-native", "dead-" + abandoned))
         )
           discardInterrupted(abandoned, base);
+      const scratch = join(directory, id + ".index");
+      const trees = prepareTrees(op, scratch);
+      if (trees) return apply(op, scratch, undefined, trees);
+      rmSync(scratch, { force: true });
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
       try {
-        return apply(op, join(directory, id + ".index"));
+        return apply(op, scratch);
       } catch (e) {
         if (
           !(e instanceof Failure && e.code === 4) &&

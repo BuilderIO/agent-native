@@ -1,0 +1,268 @@
+// @vitest-environment jsdom
+
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import enUS from "../../i18n/en-US";
+import { SnackbarProvider } from "../website-redesign/ds/snackbar";
+import { parseCommunityMods, type CommunityMod } from "./store-community-mods";
+import { StoreModDetail } from "./store-mod-detail";
+import {
+  DiscoverMods,
+  ModListingRows,
+  communityModListing,
+} from "./store-mod-rows";
+import { ModsBrowser } from "./store-mods";
+
+const page = vi.hoisted(() => ({ locale: "en-US" }));
+vi.mock("@agent-native/core/client/i18n", async (original) => ({
+  ...(await original<typeof import("@agent-native/core/client/i18n")>()),
+  useLocale: () => page,
+  useOptionalLocale: () => page,
+  useT: () => (key: string, options?: Record<string, unknown>) => {
+    const catalog = key
+      .split(".")
+      .reduce<unknown>(
+        (entry, part) =>
+          typeof entry === "object" && entry !== null
+            ? (entry as Record<string, unknown>)[part]
+            : undefined,
+        enUS,
+      );
+    let text =
+      (typeof catalog === "string" ? catalog : undefined) ??
+      (options?.defaultValue as string | undefined) ??
+      key;
+    for (const [name, value] of Object.entries(options ?? {})) {
+      if (name !== "defaultValue") {
+        text = text.replaceAll("{{" + name + "}}", String(value));
+      }
+    }
+    return text;
+  },
+}));
+
+const png = "data:image/png;base64,iVBORw0KGgo=";
+
+function fixtureMod(
+  overrides: {
+    id?: string;
+    title?: string;
+    creator?: string;
+    basic?: string;
+    featured?: string;
+  } = {},
+): CommunityMod {
+  const [mod] = parseCommunityMods({
+    mods: [
+      {
+        id: overrides.id ?? "review-approval-inbox",
+        repo: "maya/agent-native-mods",
+        revision: "c".repeat(40),
+        path:
+          "mods/" +
+          (overrides.title ?? "Approval Inbox")
+            .toLowerCase()
+            .replaceAll(" ", "-"),
+        checks: { basic: overrides.basic ?? "passed", aiScan: "not_run" },
+        installable: false,
+        mod: {
+          version: 1,
+          app: "t3",
+          base: "a".repeat(40),
+          name: overrides.title ?? "Approval Inbox",
+          instructions: "Group waiting chats at the top.",
+          patch: "diff --git a/x b/x",
+          author: overrides.creator ?? "Maya",
+        },
+        listing: {
+          title: overrides.title ?? "Approval Inbox",
+          summary: "See chats waiting for approval at the top.",
+          tags: ["sidebar"],
+          screenshots: [png, png + "AAA"],
+          extras: {
+            icon: "layout",
+            ...(overrides.featured ? { featured: overrides.featured } : {}),
+          },
+        },
+      },
+    ],
+  });
+  if (!mod) throw new Error("fixture did not parse");
+  return mod;
+}
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
+
+function stubFeed(mods: CommunityMod[]) {
+  const payload = {
+    mods: mods.map((mod) => ({
+      id: mod.id,
+      repo: mod.repo,
+      revision: mod.revision,
+      path: mod.path,
+      checks: mod.checks,
+      installable: mod.installable,
+      mod: {
+        version: 1,
+        app: mod.app,
+        base: mod.baseRevision,
+        name: mod.name,
+        instructions: mod.instructions,
+        patch: "diff",
+        author: mod.creator,
+      },
+      listing: {
+        title: mod.name,
+        summary: mod.summary,
+        tags: mod.tags,
+        screenshots: mod.screenshots,
+        extras: {
+          icon: "layout",
+          ...(mod.featured ? { featured: "true" } : {}),
+        },
+      },
+    })),
+  };
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).endsWith("/report") && init?.method === "POST") {
+        return new Response(JSON.stringify({ status: "reported" }));
+      }
+      return new Response(JSON.stringify(payload));
+    }),
+  );
+}
+
+describe("community listings in the shared row template", () => {
+  it("shows creator, origin, and checks on the row", () => {
+    const mod = fixtureMod();
+    const t = ((key: string, options?: Record<string, unknown>) => {
+      let text = (options?.defaultValue as string | undefined) ?? key;
+      for (const [name, value] of Object.entries(options ?? {})) {
+        if (name !== "defaultValue")
+          text = text.replaceAll("{{" + name + "}}", String(value));
+      }
+      return text;
+    }) as never;
+    const path = ((value: string) => value) as never;
+    render(
+      <MemoryRouter>
+        <ModListingRows
+          listings={[communityModListing(mod, t, path)]}
+          showApp
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/Approval Inbox/)).toBeTruthy();
+    expect(
+      screen.getByText(/By Maya · Community · No Agent-Native AI scan/),
+    ).toBeTruthy();
+    const link = screen.getByRole("link", { name: /Approval Inbox/ });
+    expect(link.getAttribute("href")).toBe("/apps/mods/approval-inbox/");
+  });
+
+  it("features checked community mods on Discover only when curated", () => {
+    const submission = fixtureMod({
+      featured: "true",
+      creator: "Someone else",
+    });
+    expect(submission.featured).toBe(false);
+    expect(submission.creator).toBe("maya");
+    const featured = { ...submission, featured: true };
+    render(
+      <MemoryRouter>
+        <DiscoverMods community={[featured]} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText(/Approval Inbox/)).toBeTruthy();
+    expect(featured.featured).toBe(true);
+  });
+});
+
+describe("community mod detail in the shared template", () => {
+  it("shows the host warning, checks, source path link, and Report", async () => {
+    stubFeed([]);
+    const mod = fixtureMod();
+    render(
+      <MemoryRouter>
+        <SnackbarProvider>
+          <StoreModDetail community={mod} />
+        </SnackbarProvider>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Approval Inbox",
+    );
+    expect(
+      screen.getByText(/Only install this if you trust Maya/),
+    ).toBeTruthy();
+    expect(screen.getByText(/Basic checks passed for listing/)).toBeTruthy();
+    expect(screen.getByText(/No Agent-Native AI scan/)).toBeTruthy();
+    expect(
+      screen.getByText(/Installation isn’t available for this revision yet/),
+    ).toBeTruthy();
+    const source = screen.getByRole("link", { name: /View source/ });
+    expect(source.getAttribute("href")).toBe(
+      `https://github.com/maya/agent-native-mods/tree/${"c".repeat(40)}/mods/approval-inbox`,
+    );
+    expect(
+      screen.queryByRole("link", { name: /Get it in Agent-Native/ }),
+    ).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Report" }));
+    const field = await screen.findByLabelText("What’s wrong?");
+    fireEvent.change(field, { target: { value: "It hid my pinned chats." } });
+    fireEvent.click(screen.getByRole("button", { name: "Send report" }));
+    expect(await screen.findByText("Thanks for reporting")).toBeTruthy();
+    const calls = vi.mocked(fetch).mock.calls;
+    const reportCall = calls.find(([url]) => String(url).endsWith("/report"));
+    expect(reportCall).toBeDefined();
+    expect(JSON.parse(String((reportCall?.[1] as RequestInit)?.body))).toEqual({
+      id: mod.id,
+      revision: mod.revision,
+      reason: "It hid my pinned chats.",
+    });
+  });
+
+  it("keeps an unchecked revision unavailable with no install or report", () => {
+    const mod = fixtureMod({ basic: "unchecked" });
+    render(
+      <MemoryRouter>
+        <SnackbarProvider>
+          <StoreModDetail community={mod} />
+        </SnackbarProvider>
+      </MemoryRouter>,
+    );
+    expect(
+      screen.getAllByText(/isn’t available to install right now/).length,
+    ).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: "Report" })).toBeNull();
+    expect(screen.queryByText(/Only install this if you trust/)).toBeNull();
+  });
+});
+
+describe("community origin filter", () => {
+  it("shows community rows without the official catalog", async () => {
+    const mod = fixtureMod();
+    stubFeed([mod]);
+    render(
+      <MemoryRouter initialEntries={["/apps/mods?origin=community"]}>
+        <ModsBrowser term="" appId="all" />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByText(/Approval Inbox/)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText(/Paste table/)).toBeNull());
+  });
+});

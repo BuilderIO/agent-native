@@ -147,7 +147,21 @@ npx an-mod rollback --repo .
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. Exit 4 leaves the app as it was and prints the line to type in your coding agent. With `--json`, it returns the files to edit. Read its fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
-## Install a mod from a GitHub URL
+## Add a mod from a link or ZIP
+
+Copy a mod link from Apps & Mods or use a ZIP someone shared with you. Start with a plan to see the files it changes.
+
+```sh
+npx an-mod info https://www.agent-native.com/apps/mods/simple-sidebar/
+npx an-mod add ./compact-sidebar.zip --plan
+npx an-mod add ./compact-sidebar.zip
+```
+
+For a focused T3 Code change, you can also paste a GitHub fork, a branch or an existing pull request. The CLI finds the common base and pins the change to a commit. For a fork with unrelated work, ask the author to share just the feature you want.
+
+Before running community code, the CLI checks the applied changes and asks for consent. It lists detected access and reports when no AI check ran. Source changes run with the app’s access to your data and tools. Only run code you trust. The CLI refuses withdrawn changes, unsupported startup changes and undeclared network destinations even with `--yes`. If it cannot check for withdrawn community mods, you can still remove them.
+
+### GitHub package links
 
 Any mod that follows the package format can be installed without a Store listing. For a working example, see the [in-window Ghostty command panel](../../mods/ghostty-natural-language-terminal/README.md) for macOS. `add` and `info` accept these forms.
 
@@ -187,6 +201,29 @@ Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish
 `publish <folder> --to owner/repo/path --dry-run` shows the branch, files, digest, commit message and the Git names and emails. Check the repository's visibility and review each file for private data. In a public repository anyone can see all of it.
 
 Omit `--dry-run` to review and confirm in a terminal. Press Enter to cancel. In scripts, CI or `--json` mode, pass `--yes` only after approval. Publishing pushes a new branch and returns a link to the exact commit. Merge that branch before publishing the next version at the same path.
+
+## Share your changes
+
+`share` turns changes in a local Git checkout into the same `mod.json`, `README.md` and `changes.patch` package, without a Store listing or pull request. It prints the exact files first and writes nothing until you choose a destination and confirm.
+
+```sh
+git add -p                                  # pick the hunks to share
+npx an-mod share --staged --title "Compact sidebar"  # preview
+npx an-mod share --staged --title "Compact sidebar" --zip compact-sidebar.zip
+npx an-mod share --staged --title "Compact sidebar" --github you/agent-native-mods --public
+```
+
+If anything is staged, only staged changes are shared. Otherwise all tracked changes are. `--staged` and `--all` choose explicitly, and paths after the options narrow the selection. New files need `git add`. Changes are compared with `HEAD`. Use `--base <upstream commit>` to share commits you've already made, and so others have the base your mod starts from. Binary files, images, deletions and renames can't be shared.
+
+For a supported HTTPS connection, declare the exact destination with `--network-host api.example.com` and explain the purpose in `--summary`. Repeat the host option for each destination.
+
+In a terminal, `share` asks before it writes. In scripts and agents, repeat the previewed command with `--yes --digest <digest>`. It stops if the package changed since the preview.
+
+GitHub publishing uses your own Git credentials and one repository of yours for all your mods, under `mods/<id>`. Create it once with a first commit, for example `gh repo create agent-native-mods --public --add-readme`. `--public` confirms that anyone may see the files and your Git names and emails. Each publish pushes a new branch and prints an install link for that commit.
+
+The export refuses common credentials and home folder paths. It can't recognize every private string, so read the preview. Send the ZIP to someone and they can inspect or add it with `npx an-mod add ./compact-sidebar.zip`.
+
+A global install of `an-mod` also provides the shorter `an share`.
 
 ## Companion skills
 

@@ -2,7 +2,7 @@
 
 [![Get FigCraft from Apps & Mods, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
 
-Pick a free, open-source app from Apps & Mods (called Store in older versions) in **Agent-Native**. Make it yours by telling your agent what to change or installing mods from the community.
+Start with a free, open-source app. Tell your agent what you want to change, or install a ready-made mod. Built something useful? Share just that change so someone else can add it to their copy.
 
 **[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
 
@@ -16,9 +16,9 @@ Preview the new button. Want a different size? Ask for 2× exports, then keep th
 
 Source editing is in preview on Apple silicon Macs. [Get started with desktop apps](https://www.agent-native.com/docs/desktop/?utm_source=github&utm_medium=referral&utm_content=readme).
 
-## Install mods from others
+## Make an app your own with mods
 
-A mod is a change you can add to an app. Choose **Explore without AI** to try one without connecting an AI account.
+A mod changes one part of an app. Browse **Apps & Mods** to see what it does and who made it. Connect your agent to install it.
 
 | App | Mod | What changes |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ A mod is a change you can add to an app. Choose **Explore without AI** to try on
 | T3 Code | [Simple Sidebar](https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github&utm_medium=referral&utm_content=readme) | Keep each chat on one line and pin favorites. |
 | T3 Code | [Inbox](https://www.agent-native.com/apps/mods/inbox/?utm_source=github&utm_medium=referral&utm_content=readme) | See which chats need an answer or approval. |
 
-You can combine mods. Try **Simple Sidebar** and **Inbox** together in T3 Code, then remove either one independently.
+Try **Simple Sidebar** and **Inbox** together in T3 Code. If you miss the original sidebar, remove just that mod and keep your inbox.
 
 [See all mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme#install-a-mod)
 

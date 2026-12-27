@@ -1303,6 +1303,75 @@ const ptBR = {
         "Por que usuários do Figma pediram uma barra de ferramentas no topo",
       host: "Um mod para {{app}}",
     },
+    community: {
+      all: "Tudo",
+      official: "Oficial",
+      community: "Comunidade",
+      originLabel: "Origem",
+      shelf: "Mods da comunidade",
+      byCreator: "Por {{creator}}",
+      revision: "Revisão {{revision}}",
+      basicChecks: "Agent-Native · Verificações básicas",
+      basicPassedDetail: "Aprovado para listagem.",
+      basicFailed: "Verificações básicas falharam",
+      basicPending: "Verificações básicas pendentes",
+      basicNotRun: "Verificações básicas não executadas",
+      aiCheck: "Agent-Native · Verificação com IA",
+      aiPassed: "Verificação com IA do Agent-Native aprovada",
+      aiFailed: "A verificação com IA do Agent-Native encontrou problemas",
+      aiPending: "Verificação com IA do Agent-Native pendente",
+      aiNotRun: "Sem verificação com IA do Agent-Native",
+      aiPassedShort: "Verificação com IA aprovada",
+      aiNotRunShort: "Sem verificação com IA do Agent-Native",
+      checksExplainPassed:
+        "Verificações básicas aprovadas para listagem. Seu agente conectado verifica as alterações finais antes da instalação.",
+      checksExplainNoAi:
+        "Verificações básicas aprovadas para listagem. O Agent-Native não executou uma verificação com IA. Seu agente conectado verifica as alterações finais antes da instalação.",
+      howChecksWork: "Como funcionam as verificações",
+      howChecksBody:
+        "Essas verificações podem deixar passar comportamentos prejudiciais. Seu provedor de IA recebe o código relevante nos termos da sua conta. Esta verificação não usa ferramentas e pode contar para o seu uso. O pacote e as alterações finais são verificados novamente se qualquer um mudar.",
+      hostWarning: "Instale somente se você confia em {{creator}}.",
+      hostWarningAccess:
+        "Instale somente se você confia em {{creator}}. Esta alteração pode usar {{access}} em {{app}}.",
+      hostWarningBody:
+        "O Desktop verifica o código final novamente antes de executá-lo, e você pode remover o mod quando quiser.",
+      loading: "Carregando mods da comunidade…",
+      loadError:
+        "Os mods da comunidade não estão carregando agora. Os mods oficiais continuam funcionando.",
+      loadErrorTitle: "Os mods da comunidade não estão carregando",
+      empty: "Nenhum mod da comunidade está listado agora.",
+      retry: "Tentar novamente",
+      share: "Copiar link",
+      copied: "Link copiado",
+      copyFailed: "Copie o link da barra de endereços.",
+      get: "Obter no Agent-Native",
+      notInstallable:
+        "A instalação ainda não está disponível para esta revisão.",
+      homepage: "Página do criador",
+      source: "Ver código-fonte",
+      creatorProfile: "{{creator}}",
+      instructions: "Instruções do autor",
+    },
+    report: {
+      button: "Denunciar",
+      title: "Denunciar este mod",
+      body: "Conte o que está errado nesta revisão de {{name}}. Vamos analisá-la e podemos bloqueá-la se necessário.",
+      reasonLabel: "O que está errado?",
+      reasonPlaceholder: "Descreva o problema com esta revisão.",
+      reasonHint:
+        "Não inclua senhas, tokens nem detalhes privados. {{count}} de {{max}} caracteres.",
+      send: "Enviar denúncia",
+      sending: "Enviando…",
+      cancel: "Cancelar",
+      done: "Concluído",
+      sentTitle: "Obrigado pela denúncia",
+      sentBody:
+        "Vamos analisar esta revisão. Denunciar não altera sua cópia instalada; remova o mod no Agent-Native se não quiser mantê-lo.",
+      error:
+        "Não conseguimos enviar a denúncia. Seu texto continua aqui; tente novamente em instantes.",
+      limit:
+        "Muitas denúncias agora. Seu texto continua aqui; tente mais tarde.",
+    },
     storeName: "Apps e mods",
     discover: "Descobrir",
     openInApp: "Abrir no aplicativo",
@@ -1332,7 +1401,7 @@ const ptBR = {
     modsShelf: "Mods grátis",
     title: "Apps que se adaptam a cada pessoa.",
     tagline:
-      "Apps gratuitos, incluindo apps de código aberto que você pode deixar com a sua cara. Diga ao seu agente de IA o que mudar ou instale mods da comunidade. Funciona com seu plano do Claude ou do ChatGPT.",
+      "Apps gratuitos, incluindo apps de código aberto que você pode tornar seus. Diga ao seu agente de IA o que mudar ou instale um mod. Funciona com seu plano Claude ou ChatGPT.",
     demo: "Instale dois mods no FigCraft e peça ao Claude uma ferramenta para editar só o texto.",
     appsPageTitle: "Apps gratuitos, a maioria de código aberto",
     browseAll: "Ver todos os aplicativos",
@@ -4471,7 +4540,7 @@ const ptBR = {
     title: "Apps que se {{word}} a cada pessoa.",
     word: "adaptam",
     intro:
-      "Instale apps gratuitos e de código aberto e mude-os com seu próprio agente de IA ou com mods da comunidade.",
+      "Comece com um app gratuito e de código aberto. Peça ao seu agente para alterá-lo, instale um mod ou compartilhe um que você fez.",
     explore: "Explorar apps",
     heroVideo:
       "Agent-Native Desktop com Apps e mods aberto ao lado de um chat com o agente",
@@ -4505,9 +4574,9 @@ const ptBR = {
     changeBody:
       "Descreva o que você quer com suas próprias palavras. Seu agente faz a alteração direto no app.",
     changeVideo: "Um agente muda o {{app}} a partir de um pedido no chat",
-    modsTitle: "Instale mods da comunidade",
+    modsTitle: "Adicione um recurso com um mod",
     modsBody:
-      "Um mod é uma mudança que alguém fez e compartilhou. Pegue um com um clique ou compartilhe o seu.",
+      "Um mod é uma alteração que alguém fez e compartilhou. Adicione-o junto aos seus outros mods, como uma caixa de aprovação ao lado do Simple Sidebar, e remova qualquer um quando quiser. Fez uma alteração? Compartilhe da mesma forma.",
     browseMods: "Ver todos os mods",
     modVideo: "Um mod da comunidade é instalado no {{app}}",
     agentTitle: "Um agente para todos os seus apps",

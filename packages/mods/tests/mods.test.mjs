@@ -74,6 +74,8 @@ function setup(
   const env = {
     ...process.env,
     HOME: home,
+    NODE_OPTIONS:
+      "--import=" + new URL("./fixtures/revocations.mjs", import.meta.url).href,
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     XDG_DATA_HOME: "",
@@ -2412,7 +2414,15 @@ test("app and mod command installs, runs and reopens the same branch while the c
   const run = (id, flags = [], status = 0) => {
     const result = spawnSync(
       process.execPath,
-      [join(src, "cli.ts"), id, "custom", "--json", "--foreground", ...flags],
+      [
+        join(src, "cli.ts"),
+        id,
+        "custom",
+        "--json",
+        "--foreground",
+        "--yes",
+        ...flags,
+      ],
       {
         env: {
           ...env,
@@ -3029,10 +3039,10 @@ test("Ghostty Tag starts with its own settings file and never the person's", (t)
   assert.match(call(args, 1).error, /GhosttyKit with Zig 0\.17\.0 failed/);
   const profile = join(app.root, ".git/agent-native/ghostty");
   const commit = git(app.root, "rev-parse", "HEAD");
+  // The build lives in the one visible source folder, keyed by commit.
   const bundle = join(
     app.root,
-    ".git/agent-native/launch",
-    commit,
+    "../ghostty-source",
     "macos/build/ReleaseLocal/GhosttyTag.app/Contents",
   );
   mkdirSync(join(bundle, "MacOS"), { recursive: true });
@@ -3199,26 +3209,50 @@ chmod +x "$out/my-editor"`,
   // Leaving a version keeps its copy, because the app built from it opens with it again.
   const gitApp = (...args) =>
     execFileSync("git", args, { cwd: app.root, env, encoding: "utf8" }).trim();
+  const originalCommit = gitApp("rev-parse", "HEAD");
   gitApp("commit", "-q", "--allow-empty", "-m", "Modded");
   const modded = gitApp("rev-parse", "HEAD");
   const copy = call(args).cwd;
-  assert.equal(basename(copy), modded);
+  // One stable visible source folder moves between commits; it is never
+  // a per-commit launch copy to trash.
+  assert.equal(copy, cwd);
+  assert.equal(
+    execFileSync("git", ["rev-parse", "HEAD"], {
+      cwd: copy,
+      env,
+      encoding: "utf8",
+    }).trim(),
+    modded,
+  );
   gitApp("reset", "-q", "--hard", "HEAD~1");
   const trash = { files: join(home, "trash") };
   mkdirSync(trash.files);
-  const [left] = trashUnusedCopies(app.root, {
-    current: basename(cwd),
+  const results = trashUnusedCopies(app.root, {
+    current: originalCommit,
     trash,
     programs: () => "",
   });
+  // Nothing still needed may be trashed: the built app for the original
+  // commit stays keyed by that commit, outside the source folder.
+  assert.ok(results.every((r) => !r.trashed));
+  assert.equal(
+    existsSync(
+      join(
+        profile,
+        "built",
+        originalCommit,
+        "My Editor.app/Contents/Info.plist",
+      ),
+    ),
+    true,
+  );
   gitApp("reset", "-q", "--hard", modded);
   assert.equal(call(args).cwd, copy);
-  assert.match(left.kept, /My Editor was built from it/);
   gitApp("reset", "-q", "--hard", "HEAD~1");
   const info = join(
     profile,
     "built",
-    basename(cwd),
+    originalCommit,
     "My Editor.app/Contents/Info.plist",
   );
   const plist = readFileSync(info, "utf8");
@@ -3497,7 +3531,7 @@ test("detached commits keep saved mods visible and block unmodified launches and
     { mode: 0o755 },
   );
   env.PATH = home + ":/usr/bin:/bin";
-  assert.equal(call(open).commit, first.commit);
+  assert.equal(call([...open, "--yes"]).commit, first.commit);
   assert.equal(readFileSync(join(home, "ran"), "utf8"), "first\n");
 });
 
@@ -3810,7 +3844,7 @@ for (const id of ["figcraft", "photocraft"])
     git(home, "clone", "-q", "--bare", repo, id + ".git");
     env.GIT_CONFIG_VALUE_0 = "https://github.com/storytold/";
     env.PATH = home + ":/usr/bin:/bin";
-    const args = [app.id, manifest.id, "--foreground"];
+    const args = [app.id, manifest.id, "--foreground", "--yes"];
     writeFileSync(join(home, "cargo"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
     const rustc = join(home, "rustc");
     function expectNoInstall() {
@@ -3887,7 +3921,7 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     const head = git(root, "rev-parse", "HEAD");
     const trees = git(root, "worktree", "list", "--porcelain");
     writeFileSync(rustc, "#!/bin/sh\necho rustc 1.94.0\n");
-    assert.equal(call(["open", id], 1).error, first);
+    assert.equal(call(["open", id, "--yes"], 1).error, first);
     assert.equal(call(args, 1).error, first);
     const plan = call([...args, "--plan"]);
     assert.equal(plan.installed, true);
@@ -3911,7 +3945,7 @@ if [ "$PWD" = "$HOME/other-project" ]; then echo rustc 1.80.0; else echo rustc 1
     assert.equal(launched(), "unset unset");
     env.RUSTUP_AUTO_INSTALL = "1";
     env.RUSTUP_TOOLCHAIN = env.EXPECTED_TOOLCHAIN = "my-toolchain";
-    assert.equal(call(["open", id, "--foreground"]).state, "closed");
+    assert.equal(call(["open", id, "--foreground", "--yes"]).state, "closed");
     assert.equal(launched(), "my-toolchain 1");
   });
 
@@ -3990,7 +4024,8 @@ exit "$BUILD_STATUS"
     { mode: 0o755 },
   );
   const common = join(app.root, ".git/agent-native");
-  const cwd = join(common, "launch", app.base);
+  // The visible sibling source folder the build must stay inside.
+  const cwd = join(app.root, "../figcraft-source");
   env.ARTIFACT = join(cwd, "target/release/figcraft");
   env.BUILD_STATUS = "1";
   assert.match(call(open, 1).error, /FigCraft failed to build/);
@@ -4026,4 +4061,54 @@ exit "$BUILD_STATUS"
   assert.match(call(open, 2).error, /changed build identity/);
   writeFileSync(file, JSON.stringify({ ...record, setup: ["cargo", "run"] }));
   assert.match(call(open, 2).error, /Invalid figcraft command/);
+});
+
+test("Store links resolve like IDs, without treating lookalike domains as trusted", (t) => {
+  const { call } = setup(t);
+  for (const url of [
+    "https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github",
+    "https://agent-native.com/apps/?tab=mods&mod=simple-sidebar",
+  ])
+    assert.deepEqual(
+      call(["info", url]).mod,
+      call(["info", "simple-sidebar"]).mod,
+    );
+  call(
+    ["info", "https://agent-native.com.example.org/apps/mods/simple-sidebar"],
+    2,
+  );
+  call(
+    ["info", "https://agent-native.com/apps/?tab=mods&mod=inbox&mod=other"],
+    2,
+  );
+});
+
+test("blocked scripts and withdrawn changes never enter the stack, and launch checks again", (t) => {
+  const { call, mod, env, home } = setup(t, true);
+  const root = call(["install", "example/fixture"]).root;
+  const startup = mod("startup", "package.json");
+  assert.match(call(["validate", startup], 2).error, /startup/);
+  assert.match(call(["add", startup], 2, root).error, /startup/);
+  const feature = mod("extra");
+  const digest = hash(readFileSync(join(feature, "changes.patch")));
+  env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
+  assert.match(call(["add", feature], 2, root).error, /withdrawn/);
+  assert.equal(call(["status"], 0, root).mods.length, 0);
+  env.FIXTURE_REVOCATIONS = "[]";
+  call(["add", feature], 0, root);
+  assert.match(
+    call(["open", "fixture", "--foreground"], 2, home).error,
+    /No AI check was run/,
+  );
+  env.FIXTURE_REVOCATIONS = JSON.stringify([digest]);
+  assert.match(
+    call(["open", "fixture", "--yes", "--foreground"], 2, home).error,
+    /withdrawn/,
+  );
+  env.FIXTURE_REVOCATIONS = "offline";
+  assert.match(
+    call(["open", "fixture", "--yes", "--foreground"], 1, home).error,
+    /Reconnect/,
+  );
+  call(["remove", "extra"], 0, root);
 });

@@ -1310,6 +1310,75 @@ const deDE = {
         "Warum sich Figma-Nutzer eine Werkzeugleiste am oberen Rand wünschen",
       host: "Eine Mod für {{app}}",
     },
+    community: {
+      all: "Alle",
+      official: "Offiziell",
+      community: "Community",
+      originLabel: "Herkunft",
+      shelf: "Community-Mods",
+      byCreator: "Von {{creator}}",
+      revision: "Revision {{revision}}",
+      basicChecks: "Agent-Native · Grundprüfungen",
+      basicPassedDetail: "Für die Listung bestanden.",
+      basicFailed: "Grundprüfungen fehlgeschlagen",
+      basicPending: "Grundprüfungen ausstehend",
+      basicNotRun: "Grundprüfungen nicht ausgeführt",
+      aiCheck: "Agent-Native · KI-Scan",
+      aiPassed: "KI-Scan von Agent-Native bestanden",
+      aiFailed: "KI-Scan von Agent-Native fand Probleme",
+      aiPending: "KI-Scan von Agent-Native ausstehend",
+      aiNotRun: "Kein KI-Scan von Agent-Native",
+      aiPassedShort: "KI-Scan bestanden",
+      aiNotRunShort: "Kein KI-Scan von Agent-Native",
+      checksExplainPassed:
+        "Grundprüfungen für die Listung bestanden. Dein verbundener Agent prüft die endgültigen Änderungen vor der Installation.",
+      checksExplainNoAi:
+        "Grundprüfungen für die Listung bestanden. Agent-Native hat keinen KI-Scan ausgeführt. Dein verbundener Agent prüft die endgültigen Änderungen vor der Installation.",
+      howChecksWork: "So funktionieren die Prüfungen",
+      howChecksBody:
+        "Diese Prüfungen können schädliches Verhalten übersehen. Dein KI-Anbieter erhält relevanten Code zu deinen Kontobedingungen. Diese Prüfung nutzt keine Tools und kann auf dein Kontingent angerechnet werden. Paket und endgültige Änderungen werden erneut geprüft, wenn sich eines davon ändert.",
+      hostWarning: "Installiere nur, wenn du {{creator}} vertraust.",
+      hostWarningAccess:
+        "Installiere nur, wenn du {{creator}} vertraust. Diese Änderung kann {{access}} in {{app}} nutzen.",
+      hostWarningBody:
+        "Desktop prüft den endgültigen Code erneut, bevor er ausgeführt wird, und du kannst den Mod jederzeit entfernen.",
+      loading: "Community-Mods werden geladen…",
+      loadError:
+        "Community-Mods werden gerade nicht geladen. Offizielle Mods funktionieren weiterhin.",
+      loadErrorTitle: "Community-Mods werden nicht geladen",
+      empty: "Gerade sind keine Community-Mods gelistet.",
+      retry: "Erneut versuchen",
+      share: "Link kopieren",
+      copied: "Link kopiert",
+      copyFailed: "Kopiere den Link aus deiner Adressleiste.",
+      get: "In Agent-Native holen",
+      notInstallable:
+        "Installation ist für diese Revision noch nicht verfügbar.",
+      homepage: "Homepage des Erstellers",
+      source: "Quellcode ansehen",
+      creatorProfile: "{{creator}}",
+      instructions: "Anweisungen des Autors",
+    },
+    report: {
+      button: "Melden",
+      title: "Diesen Mod melden",
+      body: "Sag uns, was mit dieser Revision von {{name}} nicht stimmt. Wir prüfen sie und können sie bei Bedarf blockieren.",
+      reasonLabel: "Was ist falsch?",
+      reasonPlaceholder: "Beschreibe das Problem mit dieser Revision.",
+      reasonHint:
+        "Keine Passwörter, Tokens oder privaten Details. {{count}} von {{max}} Zeichen.",
+      send: "Bericht senden",
+      sending: "Wird gesendet…",
+      cancel: "Abbrechen",
+      done: "Fertig",
+      sentTitle: "Danke für die Meldung",
+      sentBody:
+        "Wir prüfen diese Revision. Deine installierte Kopie ändert sich dadurch nicht; entferne den Mod in Agent-Native, wenn du ihn nicht behalten willst.",
+      error:
+        "Der Bericht konnte nicht gesendet werden. Dein Text ist noch da; versuch es gleich erneut.",
+      limit:
+        "Gerade zu viele Berichte. Dein Text ist noch da; versuch es später erneut.",
+    },
     storeName: "Apps & Mods",
     discover: "Entdecken",
     openInApp: "In der App öffnen",
@@ -1339,7 +1408,7 @@ const deDE = {
     modsShelf: "Kostenlose Mods",
     title: "Apps, die sich jedem Menschen anpassen.",
     tagline:
-      "Kostenlose Apps, darunter Open-Source-Apps, die du dir zu eigen machen kannst. Sag deinem KI-Agenten, was er ändern soll, oder installiere Community-Mods. Funktioniert mit deinem Claude- oder ChatGPT-Abo.",
+      "Kostenlose Apps, darunter Open-Source-Apps, die du dir zu eigen machen kannst. Sag deinem KI-Agenten, was er ändern soll, oder installiere einen Mod. Funktioniert mit deinem Claude- oder ChatGPT-Plan.",
     demo: "Installiere zwei FigCraft-Mods und bitte Claude um ein Werkzeug nur für Text.",
     appsPageTitle: "Kostenlose Apps, die meisten davon Open Source",
     browseAll: "Alle Apps ansehen",
@@ -4505,7 +4574,7 @@ const deDE = {
     title: "Apps, die sich jedem Menschen {{word}}.",
     word: "anpassen",
     intro:
-      "Installiere kostenlose Open-Source-Apps und ändere sie mit deinem eigenen KI-Agent oder mit Mods aus der Community.",
+      "Beginne mit einer kostenlosen Open-Source-App. Bitte deinen Agenten, sie zu ändern, installiere einen Mod oder teile einen, den du gemacht hast.",
     explore: "Apps entdecken",
     heroVideo: "Agent-Native Desktop mit Apps & Mods neben einem Agent-Chat",
     frictionTitle: "Mach die App zu deiner. Halte sie aktuell.",
@@ -4538,9 +4607,9 @@ const deDE = {
     changeBody:
       "Beschreibe einfach, was du möchtest. Dein Agent setzt die Änderung direkt in der App um.",
     changeVideo: "Ein Agent ändert {{app}} auf eine Chat-Anfrage hin",
-    modsTitle: "Installiere Mods aus der Community",
+    modsTitle: "Füge mit einem Mod eine Funktion hinzu",
     modsBody:
-      "Ein Mod ist eine Änderung, die jemand gemacht und geteilt hat. Hol dir einen mit einem Klick oder teile deinen eigenen.",
+      "Ein Mod ist eine Änderung, die jemand gemacht und geteilt hat. Lege ihn neben deine anderen Mods, etwa einen Genehmigungs-Posteingang neben Simple Sidebar, und entferne jederzeit einen davon. Hast du selbst eine Änderung gemacht? Teile sie genauso.",
     browseMods: "Alle Mods ansehen",
     modVideo: "Ein Community-Mod wird in {{app}} installiert",
     agentTitle: "Ein Agent für alle deine Apps",
