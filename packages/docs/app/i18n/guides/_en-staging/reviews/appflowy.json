@@ -337,6 +337,10 @@
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
     },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "en": "Both support headings, lists, checkboxes and pictures. The Notion pages we used included all four."
+    },
     "rev:appflowy:note:page-access": {
       "h": "69718f994458",
       "en": "In AppFlowy’s cloud, sharing pages with other people needs Pro. Its free server allows it for up to three guests."

@@ -317,6 +317,10 @@
       "h": "1eda23bbf34b",
       "en": "Mods for HyperFrames"
     },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "en": "Both can keyframe position, scale, rotation and opacity."
+    },
     "rev:hyperframes:note:open-aep": {
       "h": "75cdd775f811",
       "en": "HyperFrames can’t open an .aep. Render the shots you need in After Effects first, or rebuild the animation as a web page."

@@ -377,6 +377,58 @@
       "h": "8bdfbd742036",
       "en": "GitHub, 2026"
     },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "en": "DesignCraft converts InDesign files as it opens them and silently drops endnotes. All four files we opened lost text, and three were missing fonts."
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "en": "Change a style in DesignCraft and the text that uses it updates. Both apps list support for styling text that matches a pattern, such as every price."
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "en": "Put page numbers and repeating artwork on a parent page to update all the pages that use it."
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "en": "DesignCraft handles headers, merged cells and tables that run over several pages. Some of InDesign’s table options are missing."
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "en": "InDesign and DesignCraft list missing fonts, missing pictures and text that doesn’t fit, and can gather everything into one folder."
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "en": "DesignCraft has an English spelling dictionary. Other languages need a dictionary you install, and hyphenation covers about two dozen languages."
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "en": "DesignCraft can’t save an .indd file. Export IDML to send a layout back to InDesign."
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "en": "InDesign can collect comments on a web link. With DesignCraft, send a PDF."
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "en": "Both apps let you preview one ink at a time, including spot colors."
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "8c3ae2c1a4f1",
+      "en": "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages become pictures, so check the reading order separately."
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "en": "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book."
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "en": "Both apps call this Data Merge. You can’t choose a spreadsheet here, so use InDesign or DesignCraft’s separate desktop app for a mailing."
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "en": "DesignCraft supports its own scripts and AI assistants. InDesign plug-ins and scripts won’t run there."
+    },
     "rev:designcraft:note:open-and-save-idml": {
       "h": "03837a09836c",
       "en": "Both apps exchange layouts through IDML. Keep a separate copy of your endnotes because DesignCraft drops them on import."

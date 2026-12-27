@@ -26,12 +26,12 @@
       "en": "OmniGraffle’s side panel with units, scale, grid and automatic layout settings beside a logo"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "6eeacff3c37f",
-      "en": "OmniGraffle is the choice for Mac users who care about **precision, scale and polish**, though its features here come from Omni’s pages and users apart from our DOT import check."
+      "h": "231a1acda812",
+      "en": "OmniGraffle is the choice for Mac users who care about **precision, scale and polish**."
     },
     "alt:omnigraffle:orig.rev.good[0]": {
-      "h": "b79fe07790ec",
-      "en": "**Scale drawing and layers are built in.** Omni’s documentation shows setting real-world drawing scale and putting labels on separate layers on a canvas."
+      "h": "3122959cba0b",
+      "en": "**Scale drawing and layers are built in.** Omni says you can set real-world drawing scale and put labels on separate layers on a canvas."
     },
     "alt:omnigraffle:orig.rev.good[1]": {
       "h": "834cd42f57b8",
@@ -106,8 +106,8 @@
       "en": "Will OmniGraffle run on my older Mac?"
     },
     "alt:omnigraffle:orig.rev.qa[1].a": {
-      "h": "1bcacf74ed12",
-      "en": "It depends on your version of macOS. You need macOS 14 or newer. On an iPhone or iPad, you need version 16 or newer. Try the free 14-day trial before you pay."
+      "h": "93623f87199a",
+      "en": "You need macOS 14 or newer on a Mac, or version 16 or newer on an iPhone or iPad. Try the free 14-day trial before you pay."
     },
     "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
       "h": "0f2947f6762e",
@@ -210,8 +210,8 @@
       "en": "Can I save my own shapes to use again in Excalidraw?"
     },
     "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
-      "h": "f6bccf431881",
-      "en": "Yes. Excalidraw’s documentation describes saving a group of shapes to your library and reusing it in another drawing. The free editor keeps the library in your browser."
+      "h": "90df5ed194e0",
+      "en": "Yes. Excalidraw says you can save a group of shapes to your library and reuse it in another drawing, stored in your browser on the free plan."
     },
     "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
       "h": "6ee2e474d15e",
@@ -342,8 +342,8 @@
       "en": "Can I use Graphviz Online for a flowchart?"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
-      "h": "d356a1407512",
-      "en": "Yes, but it isn’t the best choice. Ours was readable, with a few lines that took long detours. Excalidraw is better when people have to follow the steps."
+      "h": "b328fa5d2e8d",
+      "en": "Yes, though ours had a few lines that took long detours. Excalidraw is better when people have to follow the steps."
     },
     "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
       "h": "2e0afc9d9399",
@@ -354,8 +354,8 @@
       "en": "What does Graphviz Online share?"
     },
     "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
-      "h": "956c28949d9b",
-      "en": "The page address can contain the whole diagram. Graphviz Online’s code shows that Share sends the text through two outside services to shorten the link. For a private map, keep the address and the DOT file within your team."
+      "h": "621b97eef3b6",
+      "en": "The page address can contain the whole diagram, and Share sends the text through two outside services to shorten the link. For a private map, keep the address and DOT file within your team."
     },
     "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
       "h": "1155b29f28d0",
@@ -374,8 +374,8 @@
       "en": "Excalidraw’s plans for migration tools"
     },
     "alt:omnigraffle:compat.table.takeaway": {
-      "h": "9dee90e0c05b",
-      "en": "Keep the OmniGraffle file if the drawing still needs to change; treat the move as a redraw."
+      "h": "5bbc63995d30",
+      "en": "**Keep the OmniGraffle file if the drawing still needs to change**; treat the move as a redraw."
     },
     "alt:omnigraffle:compat.table.caption": {
       "h": "060a4ccde0f7",
@@ -414,8 +414,8 @@
       "en": "Takes DOT text only"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "6de4e544c153",
-      "en": "You can’t drag boxes in Graphviz Online. Change the DOT text or try another layout. OmniGraffle lists partial support for DOT, but the one file we tried without an account didn’t open."
+      "h": "426e49e6dc8e",
+      "en": "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle lists partial DOT import, **but the file we tried didn’t open**."
     },
     "orig:omnigraffle:plans": {
       "h": "ba3c0e34b721",
@@ -454,16 +454,16 @@
       "en": "for wireframes and app designs"
     },
     "cmp:omnigraffle:gridIntro": {
-      "h": "4c1aca148f1b",
-      "en": "**Keep OmniGraffle for drawings to scale.** Excalidraw lets you rearrange a sketch by hand. Graphviz Online handles the layout for you."
+      "h": "8daac10a1db0",
+      "en": "**Keep OmniGraffle for drawings to scale.** Excalidraw lets you rearrange a sketch by hand, while Graphviz Online handles the layout for you."
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "530efaaf6cf2",
-      "en": "Switch to Excalidraw if you use OmniGraffle for quick flowcharts and rough wireframes, or if your colleagues aren’t all on a Mac.\n\nSwitch to Graphviz Online if you mostly map connections, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle if you draw to scale** or need precise placement across layers. Nothing on this page matches it for that."
+      "h": "54dc1ac594f4",
+      "en": "**Switch to Excalidraw for quick flowcharts and rough wireframes**, or if your colleagues aren’t all on a Mac.\n\n**Switch to Graphviz Online if you mostly map connections**, such as systems, routes or family trees, and don’t mind typing.\n\n**Stay with OmniGraffle if you draw to scale** or need precise placement across layers. Nothing on this page matches it for that."
     },
     "cmp:omnigraffle:method": {
-      "h": "d7df39fd7b30",
-      "en": "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts."
+      "h": "781421ab9662",
+      "en": "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.\n\nIn Excalidraw, we turned Mermaid text into three boxes and two arrows. We also tried two OmniGraffle files and an SVG that other people had made in OmniGraffle and shared publicly. Excalidraw refused both files, and the SVG arrived as one flat picture. We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser, and we also checked its code to confirm that Share sends diagram text through two outside link-shortening services. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. Excalidraw’s untested features (including shape libraries) come from its documentation and source code. Everything else about OmniGraffle comes from its own pages and from people who use it. We tried to open one DOT file in it without an account, and it didn’t open. Its pictures are courtesy of the Omni Group and show the maker’s own diagrams. OmniGraffle is a trademark of the Omni Group. The routes come from the Airlines demo database by Postgres Professional. Quotes link to the original posts."
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -590,34 +590,42 @@
       "en": "**One person wants a more polished look for clients.** Others want an easier way to organize their drawings, bold text and better-behaved arrows."
     },
     "cmp:omnigraffle:fb[1].q[0].text": {
+      "h": "17507e468d6e",
+      "en": "I tend to switch between different digital boards, and I often find that Excalidraw is my quick go-to option."
+    },
+    "cmp:omnigraffle:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "en": "TidBITS Talk, 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[1].text": {
       "h": "f9f1c28a823a",
       "en": "No login required, so I've used it a lot for remote job interviews."
     },
-    "cmp:omnigraffle:fb[1].q[0].source": {
+    "cmp:omnigraffle:fb[1].q[1].source": {
       "h": "6c28bd25fb65",
       "en": "Hacker News, 2023"
     },
-    "cmp:omnigraffle:fb[1].q[1].text": {
+    "cmp:omnigraffle:fb[1].q[2].text": {
       "h": "bca7e4bb8847",
       "en": "In excalidraw I can be satisfied with good-enough design."
     },
-    "cmp:omnigraffle:fb[1].q[1].source": {
+    "cmp:omnigraffle:fb[1].q[2].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
     },
-    "cmp:omnigraffle:fb[1].q[2].text": {
+    "cmp:omnigraffle:fb[1].q[3].text": {
       "h": "0cf117bb5964",
       "en": "I use excalidraw a lot and it's hard to manage different drawings."
     },
-    "cmp:omnigraffle:fb[1].q[2].source": {
+    "cmp:omnigraffle:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
-    "cmp:omnigraffle:fb[1].q[3].text": {
+    "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
       "en": "It also looks very unprofessional so if you ever have to write customer-facing diagrams, you have tool fragmentation."
     },
-    "cmp:omnigraffle:fb[1].q[3].source": {
+    "cmp:omnigraffle:fb[1].q[4].source": {
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
@@ -662,8 +670,8 @@
       "en": "Can I open my OmniGraffle files in a free app?"
     },
     "cmp:omnigraffle:qa[1][1]": {
-      "h": "36203791cd50",
-      "en": "Keep the original drawing. OmniGraffle lists PDF export and, in Pro, SVG. Excalidraw can’t open OmniGraffle files, and an SVG saved from OmniGraffle arrived there as one flat picture. Graphviz Online needs a list of connections in DOT, so you’d have to recreate the drawing."
+      "h": "08d9b735a410",
+      "en": "**No, keep the original drawing.** Excalidraw can’t open OmniGraffle files, and an SVG exported from OmniGraffle Pro arrived there as one flat picture.\n\nGraphviz Online takes DOT connection lists rather than OmniGraffle files, so you’d recreate the diagram."
     },
     "cmp:omnigraffle:qa[1][2]": {
       "h": "e65b6c1b26c4",

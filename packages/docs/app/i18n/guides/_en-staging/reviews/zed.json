@@ -645,6 +645,10 @@
       "h": "66b741d391db",
       "en": "Both editors can use a model running on your own computer through a tool such as Ollama."
     },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "en": "Zed is fully open source. VS Code’s core is open source, but the app you download from Microsoft adds proprietary parts."
+    },
     "rev:zed:note:ai-off": {
       "h": "a76b6c3cf849",
       "en": "In either editor, one setting hides the built-in AI tools."

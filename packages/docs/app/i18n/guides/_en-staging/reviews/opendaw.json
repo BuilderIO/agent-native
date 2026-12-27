@@ -341,6 +341,10 @@
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
     },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "en": "Both let you split, trim and move audio on the timeline."
+    },
     "rev:opendaw:note:loops": {
       "h": "6f39d6aa29ab",
       "en": "Both start and stop groups of clips while the song plays."

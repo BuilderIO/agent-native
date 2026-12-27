@@ -46,8 +46,8 @@
       "en": "**You can draw a whole set of logos in one file** with multiple artboards, gradient mesh and image tracing. VectorCraft has no client review links and can’t draw from a written description."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "en": "**Pick VectorCraft for your own artwork if you can deliver a PDF or SVG.** Keep Illustrator for editable .ai files or daily tablet work."
+      "h": "7dc56ad27839",
+      "en": "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it matched Illustrator’s opening speed on a large map while saving SVGs faster.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha, so keep backups and inspect every exported PDF or SVG before delivery.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -81,17 +81,21 @@
       "h": "12e23b8a62e5",
       "en": "**Back up your work and test your tablet first.** People report crashes, missed clicks and strokes that ignore pen pressure."
     },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "en": "**Watch for alpha rough edges in text and exports.** Users report missing variable-font sliders, pasted Illustrator text splitting into lines, uneven strokes in PDFs and pink boxes behind missing fonts in SVGs."
+    },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
       "en": "A sailboat drawing in VectorCraft, with anchor points on the green sail and panels on the right"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "en": "VectorCraft logo drawing with its paths preserved while editing."
+      "h": "43334330dc47",
+      "en": "Summit.svg in VectorCraft showing layered mountain ridges and a sun aligned to its target midpoint, with individual vector paths preserved in the Layers panel."
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "en": "VectorCraft logo drawing with its paths preserved while editing."
+      "h": "43334330dc47",
+      "en": "Summit.svg in VectorCraft showing layered mountain ridges and a sun aligned to its target midpoint, with individual vector paths preserved in the Layers panel."
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -189,6 +193,10 @@
       "h": "d41b98caee40",
       "en": "Send a PDF if the client only needs to view or print the logo. If they expect an editable .ai file, do the job in Illustrator."
     },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "en": "In Agent-Native, two read-only mods help polish icons before export: Compare gaps marks the odd space in a row or column of shapes, and Flag fractional edges outlines shapes whose edges land between whole pixels at your export scale."
+    },
     "rev:vectorcraft:story:pen-tablet.heading": {
       "h": "16240e9f2126",
       "en": "Will your pen tablet work?"
@@ -198,8 +206,8 @@
       "en": "**Try your tablet before moving a lettering or illustration job.** People on VectorCraft’s bug tracker report missed clicks and lines that ignore pressure, though one Linux user says an update fixed theirs."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "en": "We haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less."
+      "h": "f1192d094d41",
+      "en": "We haven’t tested a tablet ourselves. Users also report remapping layer-stacking shortcuts on Mac and control points locking up after envelope distortion, so test your daily shortcuts on a small drawing first."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -212,6 +220,30 @@
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "en": "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing"
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "en": "How does it handle typography, print files and automation?"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "en": "**VectorCraft covers print essentials on paper, but test type and PDFs before promising a job.** It supports PDF/X export, reusable text styles and Separations Preview, where we viewed cyan ink on its own without printing."
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "en": "Users report missing variable-font sliders, styled Illustrator text splitting into separate lines on paste, and uneven stroke transitions carrying into exported PDFs. In our SVG round-trip test, missing fonts also produced pink boxes behind text."
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "en": "For developer or AI workflows, VectorCraft’s separate command-line app includes an "
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "en": "MCP server"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "en": " for drawing and inspecting artwork. We checked that code without running the server."
     },
     "rev:vectorcraft:qa[0][0]": {
       "h": "610848c4fe20",
@@ -309,9 +341,21 @@
       "h": "6fc509635dc8",
       "en": "Change a text style once to update every heading that uses it."
     },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "en": "VectorCraft exports SVG, PNG and PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator."
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "en": "Both preview individual inks before printing. In VectorCraft’s Separations Preview, cyan appears in shades of gray; we haven’t printed from it."
+    },
     "rev:vectorcraft:note:pdf-x-files-for-printers": {
       "h": "3bcdf40e51bf",
       "en": "VectorCraft supports PDF/X. Ask your printer which version to use."
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "en": "Both support gradient meshes for soft color blending across a surface. We haven’t tested gradient mesh in VectorCraft ourselves."
     },
     "rev:vectorcraft:note:3d-shapes": {
       "h": "c3d561a849fd",

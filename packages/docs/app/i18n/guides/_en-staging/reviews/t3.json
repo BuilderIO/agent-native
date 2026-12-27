@@ -409,6 +409,50 @@
       "h": "bce916778ee6",
       "en": "T3 Code’s permission modes"
     },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "en": "Conductor includes the agents. T3 Code can install Claude Code and Codex for you. You add OpenCode yourself."
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "en": "Comments go back to the agent as instructions."
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "3ab5a1e130ab",
+      "en": "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. We haven’t confirmed this in Conductor."
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "en": "Conductor adds a Checks page that shows what still blocks a merge. In T3 Code, you can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code."
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "en": "Each one can run a setup script when a new copy is made. T3 Code skips it when an agent makes the copy, unless that agent has Full access."
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "en": "Conductor turned this on for everyone in December 2026, for work on your Mac. T3 Code covers several repositories in one task."
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "en": "Conductor lets Pro users share a workspace. Working together live needs a Team plan, which is invite-only. In T3 Code, a guest can suggest messages and you approve them."
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "en": "Conductor Cloud requires a paid Pro, Team or Enterprise plan. T3 Code needs another machine that stays on."
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "en": "Conductor is a Mac app. T3 Code runs on Mac, Windows and Linux."
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "en": "Conductor has an iPhone app. T3 Code has iPhone and Android apps."
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "en": "In T3 Code, you choose a separate copy for each thread or make it the default. Conductor gives each task its own copy automatically."
+    },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
       "en": "Conductor is free on your Mac, using your own plans or keys for each agent. Conductor Cloud needs a paid plan, and its public pages don’t show the price. Checked December 2026."
@@ -454,8 +498,8 @@
       "en": "Not tested"
     },
     "gr:reviews/t3:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "en": "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app."
+      "h": "26e3de8e843b",
+      "en": "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare."
     },
     "gr:reviews/t3:T3 Code:Performance.st": {
       "h": "51e3a01219f2",

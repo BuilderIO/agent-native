@@ -46,16 +46,16 @@
       "en": "Kevin MacLeod"
     },
     "alt:audition:orig.rev.intro": {
-      "h": "f30c091c16a3",
-      "en": "Audition puts spectral repair and a full multitrack mixer in one app, so you can fix a bad sound and balance the episode without switching tools."
+      "h": "798a617c0cd3",
+      "en": "**Audition puts spectral repair and a full multitrack mixer in one app**, so you can fix a bad sound and balance the episode without switching tools."
     },
     "alt:audition:orig.rev.good[0]": {
       "h": "d3d08cbb1ba1",
       "en": "**Surgical repair sits right beside the mix.** In the spectral view you can box a single beep under a voice without cutting the whole word, then switch straight to multitrack."
     },
     "alt:audition:orig.rev.good[1]": {
-      "h": "df08fd9132db",
-      "en": "**Repetitive cleanup can run in batches.** Adobe’s batch tools apply the same edits across a whole folder of recordings, something missing in Audacity 4.0."
+      "h": "9a387f052894",
+      "en": "**Repetitive cleanup can run in batches.** Adobe’s batch tools apply the same edits across a whole folder of recordings, something missing in Audacity 4."
     },
     "alt:audition:orig.rev.bad[0]": {
       "h": "a306df71cc7f",
@@ -114,8 +114,8 @@
       "en": "In Audacity’s spectrogram you can select a beep separately from the voice, just as in Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show."
     },
     "alt:audition:app:audacity.bad": {
-      "h": "fcd881f674ab",
-      "en": "**Audacity’s big redesign left some things behind.** Batch macros, the mixer panel and MIDI tracks are missing in version 4.0, so a weekly folder-processing routine needs checking before an upgrade. The Agent-Native version also leaves out outside plug-ins."
+      "h": "9de3abb367e4",
+      "en": "**Audacity’s redesign left some tools behind.** Batch macros, the mixer panel and MIDI tracks are missing in Audacity 4, so check a weekly folder-processing routine before upgrading. The Agent-Native version also leaves out outside plug-ins."
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -134,24 +134,24 @@
       "en": "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start."
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "4ea81fad4282",
-      "en": "Audacity is the free choice for recording and tidying up voices. It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft."
+      "h": "ddba946d58f5",
+      "en": "**Audacity is the free choice for recording and tidying up voices.** It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft."
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
       "en": "**Everyday voice editing is low-friction.** One REAPER user still keeps Audacity for recording voice clips with less hassle, and you can dip music under speech on a volume line."
     },
     "alt:audition:app:audacity.rev.good[1]": {
-      "h": "67ac6e2f8c08",
-      "en": "**Steady hiss can be reduced for free.** Its manual explains how to sample a stretch of background noise and clean the rest of the recording."
+      "h": "0bca5ed9f887",
+      "en": "**Steady hiss can be reduced for free.** Audacity documents sampling a stretch of background noise to clean the rest of the recording."
     },
     "alt:audition:app:audacity.rev.good[2]": {
       "h": "0567e1b32143",
       "en": "**It moves cleanly between platforms.** One longtime user runs it across Mac, Windows and Linux."
     },
     "alt:audition:app:audacity.rev.bad[0]": {
-      "h": "08a60aa69bf8",
-      "en": "**Version 4.0 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in 4.0, and one teacher couldn’t find the tape-style speed change, so an existing routine may need version 3 for now."
+      "h": "80dbacaa2c26",
+      "en": "**Audacity 4 leaves out some version 3 tools.** Batch macros, the mixer panel and MIDI tracks aren’t in Audacity 4, and one teacher couldn’t find the tape-style speed change, so keep version 3 if your routine relies on them."
     },
     "alt:audition:app:audacity.rev.bad[1]": {
       "h": "79aa2c8b8823",
@@ -246,16 +246,16 @@
       "en": "Zooming in to show a whole invented six-second tone recording in SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "760f6862b40f",
-      "en": "SoundCraft is a free multitrack mixer for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha."
+      "h": "a9694af72133",
+      "en": "**SoundCraft is a free multitrack mixer** for shows and songs whose recordings are already clean. Do your recording and cleanup elsewhere, and keep the originals, because its makers still call it pre-alpha."
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
       "en": "**Full mixes and separate stems hold up.** Its maximizer brought a speech-and-music mix up to the loudness we wanted. Separate voice and music files matched the mix as it was before that."
     },
     "alt:audition:app:soundcraft.rev.good[1]": {
-      "h": "f3bd155a0601",
-      "en": "**Its mixer is documented for full shows.** Its documentation covers track effects chains, shared reverb sends and group faders."
+      "h": "60980d2ef8de",
+      "en": "**Its mixer covers full shows.** Each track takes an effects chain, and SoundCraft documents shared reverb sends and group faders."
     },
     "alt:audition:app:soundcraft.rev.good[2]": {
       "h": "67d194b6693a",
@@ -338,8 +338,8 @@
       "en": "Exporting from Audition"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "45d906db0c51",
-      "en": "Export a WAV for each track, and check the timing against a reference mix."
+      "h": "2d3ca1c11cec",
+      "en": "Export a WAV for each track, and **check the timing against a reference mix**."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -366,8 +366,8 @@
       "en": "Not tried"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "4203294a6b46",
-      "en": "The edits were intact in all 20 short mono recordings. Audacity added very faint noise outside the edited part, too small to see in Audition’s normal view."
+      "h": "9eb68e4a61e5",
+      "en": "The edits were intact in all 20 short mono recordings. Audacity added **very faint noise outside the edited part**, too small to see in Audition’s normal view."
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -457,9 +457,13 @@
       "h": "c46701fbec13",
       "en": "CC BY 4.0"
     },
+    "cmp:audition:gridIntro": {
+      "h": "e1ece926be71",
+      "en": "**Neither free editor replaces both halves of Audition on its own.** Audacity covers recording, spectral selection and steady noise removal, while SoundCraft brings a fuller mixing desk with sends, buses and a built-in de-esser.\n\nIf you rely on folder-wide batch macros or OMF handoffs to another studio, Audition is the only one here that includes both."
+    },
     "cmp:audition:takeaway": {
-      "h": "3480e89033a4",
-      "en": "**Choose Audacity if you record and clean up voices**: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\nChoose SoundCraft if your recordings are already clean and you want to mix them properly with music.\n\nStay with Audition if you rescue difficult recordings for a living, rely on particular plug-ins, or trade projects with a team that uses Adobe’s apps. Neither free app does both halves of its job alone.\n\nTo move a project out of Audition, plan on exporting a separate WAV file for each track."
+      "h": "3f858606c675",
+      "en": "**Choose Audacity if you record and clean up voices**: podcasts, narration, lectures, interviews. For most of that work you won’t miss Audition.\n\n**Choose SoundCraft if your recordings are already clean** and you want to mix them properly with music.\n\n**Stay with Audition if you rescue difficult recordings for a living**, rely on particular plug-ins, or trade projects with a team on Adobe apps. Neither free app does both halves of its job alone.\n\nTo move a project out of Audition, plan on exporting a separate WAV file for each track."
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",
@@ -594,8 +598,8 @@
       "en": "Can Audacity remove fan noise without hurting the voice?"
     },
     "cmp:audition:qa[1][1]": {
-      "h": "0ea4cc01247d",
-      "en": "**Steady fan noise is the best case.** Audacity’s guide recommends taking a noise profile from a stretch with just the fan.\n\nListen to what the filter would remove. If you hear words, reduce the strength."
+      "h": "0540990fa44c",
+      "en": "**Steady fan noise is the best case.** Audacity documents taking a noise profile from a stretch with just the fan.\n\nListen to what the filter would remove. If you hear words, reduce the strength."
     },
     "cmp:audition:qa[1][2]": {
       "h": "4b6629ba6249",

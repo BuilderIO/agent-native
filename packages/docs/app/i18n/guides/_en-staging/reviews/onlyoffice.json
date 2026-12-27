@@ -437,6 +437,14 @@
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "en": "Both can open, edit and save .docx files."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "en": "Both print windows let us choose a page range. We didn’t print from either app."
+    },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",
       "en": "Word merges a list into letters or emails. ONLYOFFICE does it only for documents stored online, not for files on your computer."

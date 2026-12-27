@@ -186,12 +186,16 @@
       "en": "**Your Gmail filters should still run.** Google applies them to incoming mail. We haven’t tested them with Agent-Native Mail, so check yours after you connect."
     },
     "alt:gmail:app:mail.rev.good[2]": {
-      "h": "70738c709809",
-      "en": "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply."
+      "h": "0d2fbfad038b",
+      "en": "**You can work from the keyboard.** Move through conversations with j and k or the arrow keys, and see the thread as you reply."
     },
     "alt:gmail:app:mail.rev.bad[0]": {
       "h": "bd494a12f4db",
       "en": "**Disconnecting doesn’t delete what it stored.** Its privacy policy says you have to get in touch to have that removed."
+    },
+    "alt:gmail:app:mail.rev.bad[1]": {
+      "h": "9ef6f9cfcc00",
+      "en": "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list."
     },
     "alt:gmail:app:mail.rev.qa[0].q": {
       "h": "3402e7b5db21",
@@ -318,8 +322,8 @@
       "en": "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask. We found no built-in written summaries in Thunderbird. Its Message Summary pane only lists the messages you selected."
     },
     "cmp:gmail:row:shortcuts.note": {
-      "h": "09a707bb526c",
-      "en": "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard. Thunderbird lists Keyboard Shortcuts in its app menu."
+      "h": "c9784d4671d8",
+      "en": "Many Gmail shortcuts are off until you turn them on in Settings. In Agent-Native Mail, j and k or the arrow keys move through conversations. Thunderbird lists Keyboard Shortcuts in its app menu."
     },
     "cmp:gmail:row:share.note": {
       "h": "388363c948d7",

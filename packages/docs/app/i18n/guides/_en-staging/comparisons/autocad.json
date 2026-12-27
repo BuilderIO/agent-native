@@ -430,8 +430,8 @@
       "en": "Will files from the QCAD trial open in Community?"
     },
     "alt:autocad:app:qcad.rev.qa[0].a": {
-      "h": "b973a35cd444",
-      "en": "**No.** The trial includes Professional’s DWG importer. Community opened some DXF 2018 files but could save only DXF 2000 (R15). Keep the original if you need a newer format."
+      "h": "ede60b2cbebe",
+      "en": "**The trial includes Professional’s DWG importer.** QCAD Community leaves it out. Community opened some DXF 2018 files but could save only DXF 2000 (R15). Keep the original if you need a newer format."
     },
     "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
       "h": "5d671adf56c4",
@@ -482,8 +482,8 @@
       "en": "Can I send the drawing back to someone using AutoCAD?"
     },
     "alt:autocad:compat.body": {
-      "h": "a12492aa45c0",
-      "en": "**Keep the original DWG.** If DXF is acceptable, send a copy with one edit and ask the recipient to open it in AutoCAD, try changing your edit, switch layouts and check linked drawings. The Agent-Native version of CADCraft needs DXF, and its makers warn the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once."
+      "h": "0a61915b7c73",
+      "en": "**Keep the original DWG.** If your client accepts DXF, send a copy with one change. Ask them to edit it in AutoCAD, switch layouts and check linked drawings.\n\nThe CADCraft app you get here needs DXF. Its makers warn that the separate desktop app can lose objects when saving DWG. One user reported that a DWG saved by CADCraft opened in AutoCAD but let them switch layouts only once."
     },
     "alt:autocad:compat.evidence": {
       "h": "5c86c40bcca3",

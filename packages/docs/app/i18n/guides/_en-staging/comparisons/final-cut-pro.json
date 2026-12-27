@@ -6,8 +6,8 @@
       "en": "Final Cut Pro keeps a shot, its title and its music together as you rearrange a film. Kdenlive, FilmCraft and Shotcut are free, but **what happens to the projects you’ve built that way if you leave?**"
     },
     "alt:final-cut-pro:overview": {
-      "h": "6f74fb370da8",
-      "en": "Kdenlive suits longer projects on any computer, and its manual covers multi-camera editing. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, so **check that music and titles move with a scene before you commit**."
+      "h": "dfed82d3d9bc",
+      "en": "Kdenlive suits longer projects and has a multicam tool. Shotcut suits simple single-camera edits, and FilmCraft suits people who like Premiere Pro’s layout. All three use separate tracks, so **check that music and titles move with a scene before you commit**."
     },
     "alt:final-cut-pro:orig.intro": {
       "h": "91840665ea41",
@@ -174,12 +174,12 @@
       "en": "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates."
     },
     "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
-      "h": "accbd4d571d7",
-      "en": "**Check color and brightness together.** Kdenlive’s color wheels sat beside the scopes in our project, so you can check levels without switching panels."
+      "h": "3c7aa88c2d5b",
+      "en": "**Check color and brightness together.** The color wheels sit beside the scopes, so you can check levels without switching panels."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[0]": {
-      "h": "77ace3bef2af",
-      "en": "**Group clips before moving a scene.** Kdenlive’s manual explains how grouping a shot with its titles and music keeps them lined up when you move it."
+      "h": "087d2ec679fc",
+      "en": "**Group clips before moving a scene.** Put a shot in a group with its titles and music, and they stay lined up when you move it. If you forget, they stay behind."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
       "h": "5de220e935b1",
@@ -290,20 +290,24 @@
       "en": "European Space Agency"
     },
     "alt:final-cut-pro:app:filmcraft.rev.intro": {
-      "h": "004d1725bb19",
-      "en": "Of these three, only FilmCraft documents **reading and writing Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export."
+      "h": "aa24dce05c2d",
+      "en": "Of these three, only FilmCraft lists **a way to exchange Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
-      "h": "5bad2f8ad8de",
-      "en": "**Switch angles within a scene.** FilmCraft documents multicam editing. Its nested sequences let you reuse the whole scene as one clip."
+      "h": "6e56ea59436b",
+      "en": "**Drag along the timeline and the picture follows.** In the Mac app, jumping to another moment took under a tenth of a second. We haven’t timed the web edition Get installs."
     },
     "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
+      "h": "93e3a0f72e73",
+      "en": "**Switch angles within a scene.** FilmCraft has multicam controls, and a nested sequence lets you reuse the whole scene as one clip. We haven’t cut between cameras in it."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
       "h": "0a462e9669c3",
       "en": "**Record a mix as you watch.** The mixer can record your fader moves during playback, and you can adjust them on the timeline afterward. We haven’t recorded a mix."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
-      "h": "a210fd4aa89f",
-      "en": "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML."
+      "h": "1049bb84c8e4",
+      "en": "**Plan to rebuild part of the edit.** FilmCraft skips titles, separate audio clips, multicam clips and synced clips when it reads FCPXML."
     },
     "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
       "h": "993aa9369e42",
@@ -422,20 +426,20 @@
       "en": "**Make captions from speech.** You download the speech model right in the Speech to Text window. We haven’t tried it."
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
-      "h": "0be70dad7040",
-      "en": "**Edit with smaller copies.** Shotcut lists low-resolution copies called proxies, which you can use if jumping through the original footage is slow."
+      "h": "b1b00b43d1a2",
+      "en": "**Edit with smaller copies.** If jumping through the original footage is slow, Shotcut can swap in low-resolution copies called proxies. We haven’t tried it."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
-      "h": "e84f58ec98d2",
-      "en": "**Allow time for titles and effects.** Shotcut lists text and sizing controls under Filters. One former Final Cut Pro user missed the ready-made effects."
+      "h": "2e2b5bbc21a0",
+      "en": "**Allow time for titles and effects.** Text and sizing controls are under Filters. One former Final Cut Pro user missed the ready-made effects."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
       "h": "af5f102efcd5",
       "en": "**Leave time for exports.** Shotcut took 186 seconds to export our five-minute film, nearly twice as long as Kdenlive."
     },
     "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
-      "h": "9cc331590752",
-      "en": "**Plan your camera cuts by hand.** Shotcut lists audio alignment, but we found no multicam switcher in the app or its feature list."
+      "h": "23c079159660",
+      "en": "**Plan your camera cuts by hand.** Shotcut can line up clips by their sound, but we found no multicam switcher in the app or its feature list."
     },
     "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
       "h": "934da52ea031",
@@ -670,8 +674,8 @@
       "en": "Apple’s Magnetic Timeline keeps connected clips with a shot by default. In the three track-based editors, **check what moves with the shot** before you rearrange a scene. All four document SRT captions, so you can bring a subtitle file even if you change how you edit."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "5dfd93993d22",
-      "en": "**Stay with Final Cut Pro if you need to revise existing libraries** or rely on the way connected clips move with a scene. None of the free editors opened a Final Cut Pro edit intact.\n\nKeep access to a Mac until you’ve checked an entire project in the new editor.\n\nCheck Kdenlive’s multicam tool yourself if you film with several cameras on Windows or Linux. It can cut between angles during playback, but we haven’t tried it.\n\nTry FilmCraft on a copy of a short edit if you want to experiment with XML. Its makers call it an alpha, and we haven’t verified a handoff to Final Cut Pro.\n\nChoose Shotcut for a single-camera edit with captions. If you already have captions, Shotcut can import an SRT file.\n\nFor automatic captions, you download a speech model in the app. We haven’t tried that."
+      "h": "6fc5c09868be",
+      "en": "**Stay with Final Cut Pro if you need to revise existing libraries** or rely on the way connected clips move with a scene. None of the free editors opened a Final Cut Pro edit intact, so keep access to a Mac until you’ve checked an entire project in the new editor.\n\n**Look at Kdenlive if you film with several cameras on Windows or Linux.** It can cut between angles during playback, but we haven’t tried it.\n\n**Choose Shotcut for a single-camera edit with captions.** You can import an SRT file or download a speech model in the app, which we haven’t tried.\n\n**Try FilmCraft on a copy of a short edit** if you know Premiere Pro’s layout. Its makers call it an alpha, and we haven’t opened its files in Final Cut Pro."
     },
     "cmp:final-cut-pro:method": {
       "h": "75add6519a11",
@@ -790,8 +794,8 @@
       "en": "An editor coming from Premiere liked **the familiar controls**. Another used FilmCraft’s command line to make product videos from phone recordings."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "9fa5c439c20c",
-      "en": "A ProVideo Coalition reviewer couldn’t reconnect missing media."
+      "h": "c75410aff5b7",
+      "en": "A ProVideo Coalition reviewer **couldn’t reconnect missing media**."
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",

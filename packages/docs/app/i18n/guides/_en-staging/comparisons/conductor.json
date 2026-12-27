@@ -2,16 +2,16 @@
   "slug": "conductor",
   "units": {
     "alt:conductor:lead": {
-      "h": "8741affdf2f6",
-      "en": "Several coding agents at once means several copies of your project to keep track of. **Can a free app give each task its own copy, or is the smooth Mac setup worth paying for?**"
+      "h": "863aa4df413e",
+      "en": "Conductor gives each coding agent its own copy of your project on a Mac. If you switch to a free open-source alternative, **can you keep that per-task workflow without giving up the polish?**"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
       "en": "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window."
     },
     "alt:conductor:orig.intro": {
-      "h": "2b936133966d",
-      "en": "Conductor is a Mac app for running a team of coding agents, from first request to merged pull request."
+      "h": "7f14c450eae9",
+      "en": "Conductor is a Mac app for running a team of coding agents, **from first request to merged pull request**."
     },
     "alt:conductor:orig.slides[0].alt": {
       "h": "dcda10e11e49",
@@ -26,8 +26,8 @@
       "en": "**Conductor is the smoothest Mac setup for juggling agent worktrees through to a merged pull request**, though cloud runs cost extra and users have reported crashes and restarts."
     },
     "alt:conductor:orig.rev.good[0]": {
-      "h": "3b6f40beaf4b",
-      "en": "**You can run two versions of your app at once.** Conductor’s docs say each local workspace gets its own copy of the project and its own set of ports for running servers."
+      "h": "ee464b9e9f97",
+      "en": "**You can run two versions of your app at once.** Conductor says each local workspace gets its own copy of the project and its own set of ports for running servers."
     },
     "alt:conductor:orig.rev.good[1]": {
       "h": "1136b09dd2b9",
@@ -122,8 +122,8 @@
       "en": "Conductor on privacy"
     },
     "alt:conductor:app:t3.intro": {
-      "h": "4c3ae5af7c06",
-      "en": "T3 Code is an open-source app that puts the coding agents on your computer into one window, and lets you carry on from your phone."
+      "h": "860d5b8bdc81",
+      "en": "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**."
     },
     "alt:conductor:app:t3.slides[0].alt": {
       "h": "428370c913cd",
@@ -142,12 +142,12 @@
       "en": "**T3 Code suits developers who want one free inbox across desktop and phone**, though it’s still a beta and needs a computer left awake."
     },
     "alt:conductor:app:t3.rev.good[0]": {
-      "h": "447082e8da03",
-      "en": "**You can put a task aside without stopping it.** T3 Code’s guide says a snoozed conversation keeps running and comes back early if the agent needs an answer."
+      "h": "8d36ff17626f",
+      "en": "**You can put a task aside without stopping it.** T3 Code says a snoozed conversation keeps running and comes back early if the agent needs an answer."
     },
     "alt:conductor:app:t3.rev.good[1]": {
-      "h": "bb1758648344",
-      "en": "**You can change agents mid-chat.** T3 Code’s docs say long conversations get shortened and attachments stay behind, so resend any files the next agent needs."
+      "h": "263f37c0cf8d",
+      "en": "**You can change agents mid-chat.** T3 Code says long conversations get shortened and attachments stay behind, so resend any files the next agent needs."
     },
     "alt:conductor:app:t3.rev.good[2]": {
       "h": "5e1ed632d685",
@@ -234,8 +234,8 @@
       "en": "T3 Code on usage data"
     },
     "alt:conductor:app:emdash.intro": {
-      "h": "eb634515e373",
-      "en": "Emdash is a free, open-source desktop app that runs coding agents side by side, each in its own copy of your project, on Mac, Windows and Linux."
+      "h": "86740c5bf7a5",
+      "en": "Emdash is a free, open-source desktop app that **runs each coding agent in its own copy of your project**."
     },
     "alt:conductor:app:emdash.slides[0].alt": {
       "h": "e95b1eb97f45",
@@ -245,13 +245,9 @@
       "h": "9b17d6eb8992",
       "en": "Emdash’s task list with six tasks for a made-up shop and the number of lines added and removed in each"
     },
-    "alt:conductor:app:emdash.slides[1].caption": {
-      "h": "3320b9ecf858",
-      "en": "We made the changes by hand, without an AI agent."
-    },
     "alt:conductor:app:emdash.rev.intro": {
-      "h": "ac08ebaff167",
-      "en": "**Emdash is the closest free equivalent to Conductor’s per-task workspaces on Mac, Windows and Linux**, as long as you work on one repository at a time and don’t need a phone app."
+      "h": "939e10ba2373",
+      "en": "**Emdash is the closest free equivalent to Conductor’s per-task workspaces**, as long as you work on one repository at a time and don’t need a phone app."
     },
     "alt:conductor:app:emdash.rev.good[0]": {
       "h": "1323b3963468",
@@ -330,8 +326,8 @@
       "en": "Emdash on remote projects"
     },
     "alt:conductor:compat.table.takeaway": {
-      "h": "a2e776981fdc",
-      "en": "Commit or push each workspace, then open the same project in the new app."
+      "h": "abbdcacedbeb",
+      "en": "Commit or push each workspace, then **open the same Git project in the new app**."
     },
     "alt:conductor:compat.table.caption": {
       "h": "b3b710b774f7",
@@ -358,8 +354,8 @@
       "en": "Needs a computer that stays on"
     },
     "alt:conductor:compat.table.row[0].c[2]": {
-      "h": "bd4a46f68d16",
-      "en": "Setup scripts are skipped when an agent makes the copy, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor."
+      "h": "74d353f7807a",
+      "en": "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor."
     },
     "alt:conductor:compat.table.row[1].c[0]": {
       "h": "2cf711ed52f1",
@@ -374,8 +370,8 @@
       "en": "Each Emdash project holds one repository. Setup commands belong in Emdash’s own settings file, and **.env files are no longer copied into each task by itself**, so list them there."
     },
     "alt:conductor:cred[0].text": {
-      "h": "23147733862c",
-      "en": "Emdash task list: we made the changes by hand, without an AI agent."
+      "h": "42029fb75c8c",
+      "en": "Emdash pictures: staged example with a made-up shop."
     },
     "orig:conductor:plans": {
       "h": "0303a8e2d78a",
@@ -406,8 +402,8 @@
       "en": "for managing several agents without leaving the terminal"
     },
     "cmp:conductor:gridIntro": {
-      "h": "3552b9f45830",
-      "en": "**The main loss is Conductor Cloud.** With a Pro plan, your agents work on a hosted computer.\n\nPro users can share a workspace with each other. Live teamwork needs a Team plan, which is invite-only for now.\n\nNeither T3 Code nor Emdash runs agents on a hosted computer for you. Both need a machine of your own that stays on.\n\nIf you only run agents on your own machines, T3 Code covers nearly everything for free, and Emdash matches Conductor’s automatic separate copies."
+      "h": "02d53a9044c9",
+      "en": "**The main loss is Conductor Cloud**, which runs agents on a hosted computer on paid plans and lets Pro users share workspaces (live teamwork requires an invite-only Team plan).\n\nNeither T3 Code nor Emdash hosts cloud computers, so both need a machine of your own that stays on. On your own machine, T3 Code covers nearly everything for free and Emdash matches Conductor’s automatic separate copies."
     },
     "cmp:conductor:takeaway": {
       "h": "b031cad29071",
@@ -470,12 +466,12 @@
       "en": "Conductor has an iPhone app. T3 Code has iPhone and Android apps. We found no phone app for Emdash."
     },
     "cmp:conductor:fb[0].love": {
-      "h": "0f8b48d47213",
-      "en": "“A beautiful clean UI, great UX and just an overall smooth experience,” writes one person, who calls it “a huge productivity boost”. For another, the automatic copy of the project for each agent is “the killer feature”."
+      "h": "31fbd2da0d9c",
+      "en": "**Smooth UI and automatic worktrees.** “A beautiful clean UI, great UX and just an overall smooth experience,” writes one person, who calls it “a huge productivity boost”. For another, the automatic copy of the project for each agent is “the killer feature”."
     },
     "cmp:conductor:fb[0].miss": {
-      "h": "e17c4172055e",
-      "en": "Openness and stability. “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”."
+      "h": "623e82949ca1",
+      "en": "**Openness and stability.** “I don’t want to give up my freedom and get heavily reliant on closed source,” says one person who otherwise likes it. An early user stopped when their laptop “needed to be rebooted twice a day”."
     },
     "cmp:conductor:fb[0].q[0].text": {
       "h": "b7cde7cbd45c",
@@ -510,12 +506,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:conductor:fb[1].love": {
-      "h": "ef528a7d22b6",
-      "en": "The way it handles many tasks. One person says “it’s so nice to be able to settle/snooze threads”. A “hardcore user of Conductor for a while” now calls T3 Code “excellent”."
+      "h": "a22dc33a4215",
+      "en": "**Managing many tasks at once.** One person says “it’s so nice to be able to settle/snooze threads”. A “hardcore user of Conductor for a while” now calls T3 Code “excellent”."
     },
     "cmp:conductor:fb[1].miss": {
-      "h": "cdafb66eac66",
-      "en": "One person who switched misses how easily Conductor cleans up finished work and still opens a separate editor “just to jump to definitions”. Bugs and slowdowns come up in T3 Code’s public issue list. One person found it “too buggy” in a short trial, and others object that usage reporting is on by default."
+      "h": "c738c18fd368",
+      "en": "**Cleanup, code navigation and early bugs.** One person who switched misses how easily Conductor cleans up finished work and still opens a separate editor “just to jump to definitions”. One person found it “too buggy” in a short trial, and others object that usage reporting is on by default."
     },
     "cmp:conductor:fb[1].q[0].text": {
       "h": "30f6d1c2deb7",
@@ -554,8 +550,8 @@
       "en": "Is Conductor shutting down?"
     },
     "cmp:conductor:qa[0][1]": {
-      "h": "beac4a9177fc",
-      "en": "No. In November 2026 it said it was joining Meta and would close its cloud service. On November 13 it announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close."
+      "h": "dbfb0fb097c7",
+      "en": "**No.** In November 2026 it said it was joining Meta and would close its cloud service, then on November 13 announced that “Conductor isn’t shutting down”. An older page on its site still says the cloud service will close."
     },
     "cmp:conductor:qa[0][2]": {
       "h": "47c53690c5c3",
@@ -566,8 +562,8 @@
       "en": "Can I use my Claude or ChatGPT plan with T3 Code or Emdash?"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "ad7d60309ccd",
-      "en": "Yes. T3 Code runs the Claude Code or Codex you’ve already signed in to. Emdash finds the agents installed on your machine and runs them on your own plans too."
+      "h": "86943f4ae668",
+      "en": "**Yes.** T3 Code runs the Claude Code or Codex you’ve already signed in to, and Emdash finds the agents installed on your machine and runs them on your own plans too."
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -578,8 +574,8 @@
       "en": "Is Emdash free?"
     },
     "cmp:conductor:qa[2][1]": {
-      "h": "365a618e3cbe",
-      "en": "Yes. The desktop app is free and open source, and you can start without an Emdash account. Agent subscriptions are billed separately. Its maker’s team and cloud product is separate and is on a waitlist."
+      "h": "866beed8badd",
+      "en": "**Yes.** The desktop app is free and open source, and you can start without an Emdash account. Agent subscriptions are billed separately, and its maker’s team and cloud product is on a waitlist."
     },
     "cmp:conductor:qa[2][2]": {
       "h": "cb58f7de9e20",
@@ -590,8 +586,8 @@
       "en": "Do any of these apps include AI models?"
     },
     "cmp:conductor:qa[3][1]": {
-      "h": "fdb36ed7707b",
-      "en": "Emdash and T3 Code don’t. Conductor includes one free Meta model for work on your Mac, and otherwise uses your own plans."
+      "h": "f2bc2cfff827",
+      "en": "**Only Conductor includes one.** Emdash and T3 Code use your own plans, while Conductor includes one free Meta model for work on your Mac."
     },
     "cmp:conductor:qa[3][2]": {
       "h": "47c53690c5c3",
@@ -602,8 +598,8 @@
       "en": "Will agents ask before changing things?"
     },
     "cmp:conductor:qa[4][1]": {
-      "h": "cf6438671769",
-      "en": "Not always. T3 Code lets them run freely by default, and you can choose a stricter mode. Conductor can ask before some actions, but its agents have the same access to your Mac that you do, so important files need backups."
+      "h": "fc77d341b049",
+      "en": "**Not always.** T3 Code lets them run freely by default, though you can choose a stricter mode. Conductor can ask before some actions, but its agents have the same access to your Mac that you do, so important files need backups."
     },
     "cmp:conductor:qa[4][2]": {
       "h": "bce916778ee6",
@@ -614,8 +610,8 @@
       "en": "Does my code go to T3 Code’s servers?"
     },
     "cmp:conductor:qa[5][1]": {
-      "h": "d35add452eff",
-      "en": "Its makers say no. Your code goes from your computer to the company whose agent you use."
+      "h": "3e5ee93eb7e5",
+      "en": "**Its makers say no.** Your code goes from your computer to the company whose agent you use."
     },
     "cmp:conductor:qa[5][2]": {
       "h": "b17165c0060d",
@@ -650,8 +646,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:T3 Code:Performance.s": {
-      "h": "8980e52f8422",
-      "en": "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app."
+      "h": "26e3de8e843b",
+      "en": "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare."
     },
     "gr:alternatives/conductor:T3 Code:Performance.st": {
       "h": "51e3a01219f2",
@@ -666,8 +662,8 @@
       "en": "Not tested"
     },
     "gr:alternatives/conductor:Emdash:Performance.s": {
-      "h": "8980e52f8422",
-      "en": "We haven’t timed T3 Code and Emdash against each other yet. Our trial runs stopped because of mistakes in our test instructions, not a problem in either app."
+      "h": "26e3de8e843b",
+      "en": "We couldn’t get one set of steps to work the same way in T3 Code and Emdash, so we don’t have times we can compare."
     },
     "gr:alternatives/conductor:Emdash:Performance.st": {
       "h": "51e3a01219f2",

@@ -46,8 +46,8 @@
       "en": "**SVG-Edit handles small repairs** to shapes, curves, text, layers and gradients. Use VectorCraft or Illustrator if you need to cut one shape out of another, trace a picture or work on several artboards."
     },
     "rev:svgedit:takeaway": {
-      "h": "f0ac2d8e4bef",
-      "en": "**Use SVG-Edit for occasional repairs.** The maintainer is looking for a successor, so avoid depending on it long term.\n\nChoose VectorCraft for new artwork or Illustrator for client files and print."
+      "h": "c26d7530d7be",
+      "en": "**Use SVG-Edit for occasional web SVG repairs** when you want to recolor a shape, fix a label or edit the markup directly in a browser.\n\n**Choose VectorCraft or Inkscape for new logos and multipage artwork**, because SVG-Edit can’t cut shapes out of one another, trace photos or export vector PDFs. Keep Illustrator for native .ai client files and print work.\n\nSVG-Edit’s maintainer announced in December 2026 that they’re looking for a successor, so avoid building a long-term workflow around it."
     },
     "rev:svgedit:feedback": {
       "h": "b95ce3711e5c",
@@ -68,6 +68,10 @@
     "rev:svgedit:v.good[1]": {
       "h": "5fc3af7a96ef",
       "en": "**You can edit the code.** Paste a developer’s exact brand color into the SVG and apply the change to see the result."
+    },
+    "rev:svgedit:v.good[2]": {
+      "h": "41fa67891580",
+      "en": "**Nothing to install and quick to save.** Even on a detailed 19,533-shape map, SVG-Edit recolored shapes and saved the SVG in a couple of seconds."
     },
     "rev:svgedit:v.bad[0]": {
       "h": "02bde6cd1e30",
@@ -174,12 +178,28 @@
       "en": "Can SVG-Edit recolor an icon?"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "9cb9b05df034",
-      "en": "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it, then select the shape and pick a color from the strip."
+      "h": "6b2f9121d7ba",
+      "en": "**Yes, and it’s a good choice for one quick color change.** Open the SVG directly rather than importing it so individual pieces stay selectable, then click a shape and pick a color from the strip.\n\nIf you need to update the same solid color across a whole icon in Agent-Native, the optional Select matching paint mod selects every unlocked shape using that exact fill or stroke."
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
       "en": "The green front tent selected in SVG-Edit 7.5.0 with the color palette along the bottom"
+    },
+    "rev:svgedit:story:ungroup-and-curves.heading": {
+      "h": "1273d3f2b3a4",
+      "en": "Can you ungroup an imported drawing and adjust curves?"
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
+      "h": "c9e968c5ba38",
+      "en": "**Yes, you can ungroup shapes to edit a label or curve, but check the file afterward.** In SVG-Edit, the pen is called the Path tool, and right-clicking a group lets you ungroup elements to edit one piece."
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
+      "h": "9ee4cf418788",
+      "en": "In our return test, 13 of 20 Illustrator SVGs looked right after editing and reopening in Illustrator, though two came back with text split into extra pieces. Most failures involved colors or shading."
+    },
+    "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
+      "h": "9f7058598614",
+      "en": "On SVG-Edit’s bug tracker, users also report imported artwork breaking or control points drifting after ungrouping, and curve handles shifting while zooming on Linux. Keep a backup of the original SVG before ungrouping complex art."
     },
     "rev:svgedit:story:edit-code.heading": {
       "h": "c9f1f5ade255",
@@ -192,6 +212,18 @@
     "rev:svgedit:story:edit-code.img[0].alt": {
       "h": "e6e525c0309b",
       "en": "SVG-Edit 7.5.0 showing the tent’s fill color in the code window below Apply Changes and Cancel"
+    },
+    "rev:svgedit:story:limits-and-print.heading": {
+      "h": "881b3d3da2dd",
+      "en": "Where does SVG-Edit stop for logos and print?"
+    },
+    "rev:svgedit:story:limits-and-print.b[0].t[0]": {
+      "h": "9568412624c1",
+      "en": "**Use SVG-Edit for single-canvas web fixes, not full brand or print jobs.** It can’t combine or cut shapes from one another, trace photos into vectors, reuse text styles or hold several artboards in one file."
+    },
+    "rev:svgedit:story:limits-and-print.b[1].t[0]": {
+      "h": "b79bdb85acca",
+      "en": "Its PDF export wraps a flat pixel image instead of editable vectors, with no PDF/X or ink-separation preview for printers. On Linux, our test browser also blocked SVG-Edit’s Save As window."
     },
     "rev:svgedit:qa[0][0]": {
       "h": "ba47ed310432",
@@ -241,6 +273,18 @@
       "h": "fe58869ef74f",
       "en": "SVG-Edit’s list of tools"
     },
+    "rev:svgedit:qa[4][0]": {
+      "h": "5b0066994991",
+      "en": "Can I recolor every shape with the same color at once?"
+    },
+    "rev:svgedit:qa[4][1]": {
+      "h": "96c5095ee3bf",
+      "en": "**Yes, with the optional Select matching paint mod in Agent-Native.** Pick one shape to select every other visible, unlocked shape that shares its exact solid fill or stroke color."
+    },
+    "rev:svgedit:qa[4][2]": {
+      "h": "459c04be92fe",
+      "en": "Select matching paint mod"
+    },
     "rev:svgedit:note:open-ai-files": {
       "h": "697177e88664",
       "en": "SVG-Edit needs an SVG copy of an .ai drawing."
@@ -265,9 +309,17 @@
       "h": "21673ab4c485",
       "en": "Format each piece of text separately in SVG-Edit."
     },
+    "rev:svgedit:note:several-artboards-in-one-file": {
+      "h": "b57d2510bcac",
+      "en": "Illustrator supports multiple artboards in one file. SVG-Edit works on one canvas at a time."
+    },
+    "rev:svgedit:note:export-artwork": {
+      "h": "f7a692a65bf5",
+      "en": "SVG-Edit saves SVG and exports PNG or a flat PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator."
+    },
     "rev:svgedit:note:see-each-ink-before-printing": {
-      "h": "ea21723e3f19",
-      "en": "Useful for premixed inks, called spot colors, and for catching text that would print in the wrong ink."
+      "h": "b971a8e2320c",
+      "en": "Illustrator previews individual inks for print, such as spot colors. SVG-Edit has no ink-separation preview."
     },
     "rev:svgedit:note:pdf-x-files-for-printers": {
       "h": "60ca3a3aed61",

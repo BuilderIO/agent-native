@@ -38,12 +38,12 @@
       "en": "**TablePlus is the tidiest option for quick edits and live charts**, though the free edition stops at two tabs, two windows and two advanced filters."
     },
     "alt:tableplus:orig.rev.good[0]": {
-      "h": "06305fb34570",
-      "en": "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit. Its guide also shows how to check the SQL first."
+      "h": "6b97054346f7",
+      "en": "**Small fixes don’t need any SQL.** Change a cell in the table and TablePlus highlights it until you commit, and TablePlus says you can check the SQL first."
     },
     "alt:tableplus:orig.rev.good[1]": {
-      "h": "e1540e223360",
-      "en": "**You can turn a result into a chart.** On a Mac, TablePlus can graph a query result right in the app, and its guide also explains how to put charts and tables together on a live dashboard."
+      "h": "a52b3a4f7260",
+      "en": "**You can turn a result into a chart.** On a Mac, TablePlus graphs a query result right in the app, and TablePlus says you can combine charts and tables on a live dashboard."
     },
     "alt:tableplus:orig.rev.good[2]": {
       "h": "57bf3b329b58",
@@ -154,22 +154,30 @@
       "en": "DBeaver Community is a free, open source choice for **keeping related queries and tables open together**. If the table list feels crowded, DBeaver recommends Simple view."
     },
     "alt:tableplus:app:dbeaver.slides[0].alt": {
+      "h": "303db7330aa7",
+      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "en": "A made-up ferry table in DBeaver. A query keeps only the rows with 3 or more in the bikes_left column. A second query brings every ferry back."
+    },
+    "alt:tableplus:app:dbeaver.slides[1].alt": {
       "h": "2f3552a6d774",
       "en": "The same airline revenue query and its results in DBeaver."
     },
-    "alt:tableplus:app:dbeaver.slides[1].alt": {
+    "alt:tableplus:app:dbeaver.slides[2].alt": {
       "h": "9fcdf009850a",
       "en": "The airline database drawn as a diagram in DBeaver."
     },
-    "alt:tableplus:app:dbeaver.slides[2].alt": {
+    "alt:tableplus:app:dbeaver.slides[3].alt": {
       "h": "7fef52dee7ce",
       "en": "A changed flight status highlighted in DBeaver’s table editor."
     },
-    "alt:tableplus:app:dbeaver.slides[3].alt": {
+    "alt:tableplus:app:dbeaver.slides[4].alt": {
       "h": "b2f6be2e463d",
       "en": "A window in DBeaver showing the SQL for a pending change."
     },
-    "alt:tableplus:app:dbeaver.slides[4].alt": {
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
       "h": "92b9c0aebd29",
       "en": "A query plan shown as a tree with costs in DBeaver."
     },
@@ -182,16 +190,16 @@
       "en": "**You can keep related work open.** Leave the tables on either side of a join in their own tabs while you check the result in a third."
     },
     "alt:tableplus:app:dbeaver.rev.good[1]": {
-      "h": "2d786002a3f5",
-      "en": "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree, with an estimated cost beside each step. Its guide lists SQL Server plans as a paid feature."
+      "h": "ef851d607954",
+      "en": "**You can trace a PostgreSQL query step by step.** DBeaver shows the plan as a tree with an estimated cost beside each step, though SQL Server plans require a paid edition."
     },
     "alt:tableplus:app:dbeaver.rev.good[2]": {
-      "h": "2860d69acf15",
-      "en": "**You still get to review your edits.** As in TablePlus, a changed cell stays highlighted. DBeaver lets you read the SQL before you save."
+      "h": "a37dce83d11d",
+      "en": "**You still get to review your edits.** As in TablePlus, a changed cell stays highlighted, and DBeaver lets you read the SQL before you save."
     },
     "alt:tableplus:app:dbeaver.rev.bad[0]": {
-      "h": "04be33289753",
-      "en": "**There’s more to navigate.** You may have to open several branches of the tree to reach a table. DBeaver’s guide recommends Simple view for a shorter list."
+      "h": "bc4817c7ba7b",
+      "en": "**There’s more to navigate.** You may have to open several branches of the tree to reach a table, though DBeaver recommends Simple view for a shorter list."
     },
     "alt:tableplus:app:dbeaver.rev.bad[1]": {
       "h": "ec0f9ec68fd9",
@@ -254,8 +262,8 @@
       "en": "Can you make DBeaver less cluttered?"
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].a": {
-      "h": "2e7fc03b82f9",
-      "en": "**Yes, though it won’t be as spare as TablePlus.** DBeaver’s guide recommends Simple view to shorten the database tree for each connection. You can also hide toolbar buttons separately."
+      "h": "86cf8bb35d2d",
+      "en": "**Yes, though it won’t be as spare as TablePlus.** DBeaver recommends Simple view to shorten the database tree, and you can hide toolbar buttons separately."
     },
     "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
       "h": "4bb9047b0474",
@@ -298,8 +306,8 @@
       "en": "**DbGate Community is the pick if you need MongoDB or Redis for free at work**, though result charts and database comparisons cost extra and there is no live dashboard."
     },
     "alt:tableplus:app:dbgate.rev.good[0]": {
-      "h": "4533683e4d91",
-      "en": "**MongoDB and Redis are free.** DbGate lists MongoDB, Redis, Firebird and DuckDB among its supported databases with no Premium mark, so MongoDB and Redis are free here where DBeaver holds them back for paid editions."
+      "h": "637bbfcb9987",
+      "en": "**MongoDB and Redis are free.** DbGate includes MongoDB, Redis, Firebird and DuckDB in its free edition, where DBeaver holds MongoDB and Redis for paid tiers."
     },
     "alt:tableplus:app:dbgate.rev.good[1]": {
       "h": "2d0791877216",
@@ -326,8 +334,8 @@
       "en": "What does free DbGate leave out?"
     },
     "alt:tableplus:app:dbgate.rev.qa[0].a": {
-      "h": "a9a31c626367",
-      "en": "**Charts, live dashboards and database comparisons.** DbGate Community is GPL-3.0 and free for any purpose, its maker says, but result charts, database compare and the AI assistant need Premium, and DbGate has no live dashboard. TablePlus keeps its lead on charts."
+      "h": "fe1ef235f9c4",
+      "en": "**Charts, live dashboards and database comparisons.** DbGate Community is GPL-3.0 and free for any purpose, while result charts, database compare and the AI assistant need Premium and there is no live dashboard."
     },
     "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
       "h": "449f726d13cd",
@@ -386,8 +394,8 @@
       "en": "DBeaver on importing connections"
     },
     "alt:tableplus:compat.table.takeaway": {
-      "h": "ccbe76fe5840",
-      "en": "Plan to set up your connections again. Your data stays in the database."
+      "h": "262579d43320",
+      "en": "**Plan to set up your connections again.** Your data stays in the database."
     },
     "alt:tableplus:compat.table.caption": {
       "h": "1b622a545e60",
@@ -662,12 +670,12 @@
       "en": "**Keep TablePlus for live dashboards.** Both free alternatives let you preview edits, but their charts cost extra."
     },
     "cmp:tableplus:takeaway": {
-      "h": "b2de72038036",
-      "en": "If you’ve outgrown the two tabs in free TablePlus, DBeaver Community and DbGate Community both let you keep two tables and a query open for free. Switch to DBeaver if you need more depth.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and you don’t need the iPhone app or live dashboards.\n\nStay with TablePlus if you’ve already paid and it suits you, or if you use its iPhone app or rely on its dashboards."
+      "h": "bfae99b378ea",
+      "en": "**Switch to DBeaver if you’ve outgrown free TablePlus’s two tabs** and want the most depth, including visual PostgreSQL query plans.\n\n**Switch to DbGate if you want MongoDB, Redis and a free diagram in one app**, and don’t need the iPhone app or live dashboards.\n\n**Stay with TablePlus if you’ve already paid and it suits you**, or if you use its iPhone app or rely on its live dashboards."
     },
     "cmp:tableplus:method": {
-      "h": "4a2958369d36",
-      "en": "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community."
+      "h": "89f6bc1702d4",
+      "en": "Each feature available only in a paid edition of DBeaver earns half a point for DBeaver Community. Untested feature, pricing, license and supported-database details come from each app’s documentation, pricing pages and public source code (including DbGate 7.4.0)."
     },
     "cmp:tableplus:row:browse-tables.note": {
       "h": "8d953380e58f",
@@ -922,8 +930,8 @@
       "en": "Who should stay with TablePlus?"
     },
     "cmp:tableplus:qa[5][1]": {
-      "h": "d3bd15e67032",
-      "en": "**Stay if you’ve already paid and it suits you.** A one-time desktop license doesn’t run out. Stay, too, if you rely on its live boards. If it’s the iPhone app you’d miss, TablePro has a free one. And if two tabs are enough, the free version costs nothing for as long as you need it."
+      "h": "e089f085acef",
+      "en": "**Stay if you’ve already paid and it suits you**, or if you rely on its live dashboards. A one-time desktop license doesn’t run out, and two tabs stay free indefinitely.\n\nIf it’s the iPhone app you’d miss, TablePro also has a free one."
     },
     "cmp:tableplus:qa[5][2]": {
       "h": "c8fb24b166c3",

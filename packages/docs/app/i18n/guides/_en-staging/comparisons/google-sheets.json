@@ -146,24 +146,24 @@
       "en": "A PivotTable in GridCraft’s web edition with made-up sales for four regions. Moving Month from Rows to Columns turns the long list into a small table with one column per month, then Month moves back."
     },
     "alt:google-sheets:app:gridcraft.rev.intro": {
-      "h": "b98c614d3fcc",
-      "en": "A sales list or budget can work well as a separate file. Check any totals that depend on Google’s formulas before you use them."
+      "h": "24baa51ef261",
+      "en": "**Check totals that depend on Google’s formulas.** The formula results below apply to GridCraft’s command-line tool with a workbook modeled on a Google Sheets download."
     },
     "alt:google-sheets:app:gridcraft.rev.good[0]": {
       "h": "fda31650e140",
       "en": "**Your files stay with you.** They’re ordinary Excel files on your own computer, so you can copy them, back them up or open them in Excel, with no account in the way."
     },
     "alt:google-sheets:app:gridcraft.rev.good[1]": {
-      "h": "0a300a07e9bd",
-      "en": "**Simple formulas can keep working.** In a workbook we modeled on a Google Sheets download, GridCraft’s command-line tool recalculated SUM and a FILTER with one condition correctly."
+      "h": "252b7c8c8083",
+      "en": "**Simple totals can still update.** SUM and a FILTER with one condition recalculated correctly."
     },
     "alt:google-sheets:app:gridcraft.rev.good[2]": {
       "h": "21cc5baf8390",
       "en": "**You can summarize sales by region or month.** GridCraft’s separate Mac app gave the same PivotTable totals as Excel."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[0]": {
-      "h": "b76951fc07dc",
-      "en": "**A total can look right and still be wrong.** GridCraft’s command-line tool kept an old QUERY result without warning and returned the wrong total for a two-condition FILTER."
+      "h": "97d2c6da0916",
+      "en": "**A total can look right and still be wrong.** QUERY kept an old result without warning, and a FILTER with two conditions returned the wrong total."
     },
     "alt:google-sheets:app:gridcraft.rev.bad[1]": {
       "h": "12fe87781ebc",
@@ -194,8 +194,8 @@
       "en": "Will Google formulas still update?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
-      "h": "58cb0ad10281",
-      "en": "**Rewrite formulas that need to stay current.** GridCraft’s command-line tool kept the old QUERY result after a value changed, and GridCraft says to expect the same with IMPORTRANGE.\n\n**Check FILTER and SORT too.** Filtering on two conditions gave a wrong total, and sorting from high to low returned an error."
+      "h": "a112ae112214",
+      "en": "**Rewrite formulas that need to stay current.** GridCraft’s command-line tool kept the old QUERY result after a value changed. GridCraft warns that IMPORTRANGE can do the same.\n\nCheck FILTER and SORT too. Filtering on two conditions gave a wrong total, and sorting from high to low returned an error."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
       "h": "db25513e64c1",

@@ -10,8 +10,8 @@
       "en": "**Kdenlive suits a new interview or documentary you’ll finish yourself**, FilmCraft feels most like Premiere if you make short videos, and Shotcut handles a straightforward cut from mixed footage."
     },
     "alt:premiere-pro:orig.intro": {
-      "h": "660dfae219b4",
-      "en": "Premiere Pro is Adobe’s subscription video editor for Mac and Windows."
+      "h": "c3d57f729583",
+      "en": "Premiere Pro is Adobe’s subscription video editor for Mac and Windows. **It links straight to After Effects**, and we found nothing like that in the free editors here."
     },
     "alt:premiere-pro:orig.slides[0].alt": {
       "h": "7618132e1906",
@@ -134,52 +134,60 @@
       "en": "Adobe’s plans"
     },
     "alt:premiere-pro:app:kdenlive.intro": {
-      "h": "a48f29c69a5c",
-      "en": "Kdenlive is **a free editor for big projects you start fresh**, such as an interview or a documentary. Its manual covers multi-camera editing and lighter copies of large clips, but it wouldn’t open our Premiere projects."
+      "h": "390b1ac2f7f3",
+      "en": "Kdenlive is **a free editor for big projects you start fresh**, such as an interview or a documentary. You can edit with lighter copies of large clips, but it wouldn’t open our Premiere projects."
     },
     "alt:premiere-pro:app:kdenlive.slides[0].alt": {
-      "h": "c66df5e9f252",
-      "en": "Kdenlive open with the Arctic Norway travel film"
+      "h": "ec97d2b47e80",
+      "en": "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started."
     },
-    "alt:premiere-pro:app:kdenlive.slides[0].credit.text": {
-      "h": "4af16dbcf78f",
-      "en": "anotherview"
+    "alt:premiere-pro:app:kdenlive.slides[0].clip.alt": {
+      "h": "ec97d2b47e80",
+      "en": "Kdenlive on a Mac with a sunset clip and a lighthouse clip on two video tracks. The playhead runs along the timeline while the lighthouse beam turns in the preview, stops, then goes back to where it started."
     },
     "alt:premiere-pro:app:kdenlive.slides[1].alt": {
-      "h": "7ecbd63bad8e",
-      "en": "Kdenlive with its color tools beside a frozen waterfall"
+      "h": "c66df5e9f252",
+      "en": "Kdenlive open with the Arctic Norway travel film"
     },
     "alt:premiere-pro:app:kdenlive.slides[1].credit.text": {
       "h": "4af16dbcf78f",
       "en": "anotherview"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].alt": {
-      "h": "0cb422e6bed7",
-      "en": "Kdenlive with captions on a scene from Tears of Steel"
+      "h": "7ecbd63bad8e",
+      "en": "Kdenlive with its color tools beside a frozen waterfall"
     },
     "alt:premiere-pro:app:kdenlive.slides[2].credit.text": {
-      "h": "1e549c5316aa",
-      "en": "(CC) Blender Foundation"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
-      "h": "b1a9adefe3ee",
-      "en": "Kdenlive with its audio mixer open"
-    },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[0]": {
       "h": "4af16dbcf78f",
       "en": "anotherview"
     },
-    "alt:premiere-pro:app:kdenlive.slides[3].credit[1]": {
+    "alt:premiere-pro:app:kdenlive.slides[3].alt": {
+      "h": "0cb422e6bed7",
+      "en": "Kdenlive with captions on a scene from Tears of Steel"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "en": "(CC) Blender Foundation"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].alt": {
+      "h": "b1a9adefe3ee",
+      "en": "Kdenlive with its audio mixer open"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[0]": {
+      "h": "4af16dbcf78f",
+      "en": "anotherview"
+    },
+    "alt:premiere-pro:app:kdenlive.slides[4].credit[1]": {
       "h": "ccb21f20e016",
       "en": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:kdenlive.rev.intro": {
-      "h": "4e608ab3c265",
-      "en": "Kdenlive is built for long projects you’ll finish yourself, with nested sequences and scopes that Premiere editors will recognize."
+      "h": "be3004a0acec",
+      "en": "Kdenlive is built for **long projects you’ll finish yourself**, with nested sequences and scopes that Premiere editors will recognize."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[0]": {
-      "h": "ca0ac37b9476",
-      "en": "**Its manual covers multi-camera editing and proxies.** It describes switching cameras during playback and editing with lighter copies of large clips. We haven’t tried either."
+      "h": "b984da70232e",
+      "en": "**Two-camera interviews have their own tool.** You can switch angles during playback, and work with lighter copies of large clips. We haven’t tried either."
     },
     "alt:premiere-pro:app:kdenlive.rev.good[1]": {
       "h": "89dd70fbf3a7",
@@ -294,18 +302,22 @@
       "en": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:filmcraft.rev.intro": {
-      "h": "c2dc0baa6c92",
-      "en": "FilmCraft feels the most like Premiere of the three, though its makers still call it an alpha."
+      "h": "5042cf2f4615",
+      "en": "FilmCraft **feels the most like Premiere of the three**, though its makers still call it an alpha."
     },
     "alt:premiere-pro:app:filmcraft.rev.good[0]": {
+      "h": "6e56ea59436b",
+      "en": "**Drag along the timeline and the picture follows.** In the Mac app, jumping to another moment took under a tenth of a second. We haven’t timed the web edition Get installs."
+    },
+    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
       "h": "e5604bd93f7a",
       "en": "**Trim from the keyboard.** Q and W do ripple trims, and a monitor shows both sides of the cut."
     },
-    "alt:premiere-pro:app:filmcraft.rev.good[1]": {
+    "alt:premiere-pro:app:filmcraft.rev.good[2]": {
       "h": "5040a14c1633",
       "en": "**Music can sit under a voice.** The mixer records fader moves during playback, so you can adjust them later. We haven’t recorded a mix."
     },
-    "alt:premiere-pro:app:filmcraft.rev.good[2]": {
+    "alt:premiere-pro:app:filmcraft.rev.good[3]": {
       "h": "9dbd6af5f5aa",
       "en": "**You can burn captions into the picture.** FilmCraft’s MP4 and MOV exports kept both the words and the sound."
     },
@@ -406,12 +418,12 @@
       "en": "Kevin MacLeod"
     },
     "alt:premiere-pro:app:shotcut.rev.intro": {
-      "h": "3c00c4cb140f",
-      "en": "Shotcut is for new projects rather than old ones, since it couldn’t bring in our Premiere projects or an editable timeline."
+      "h": "f9da9bb276c2",
+      "en": "Shotcut is **for new projects rather than old ones**, since it couldn’t bring in our Premiere projects or an editable timeline."
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "9a73536d6e0d",
-      "en": "**It takes mixed footage with no import step.** Shotcut supports a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline."
+      "h": "6b0d2def8125",
+      "en": "**It takes mixed footage with no import step.** Shotcut takes a wide range of audio and video formats, and you can mix sizes and frame rates on one timeline."
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
@@ -502,8 +514,8 @@
       "en": "Will your Premiere projects open?"
     },
     "alt:premiere-pro:compat.body": {
-      "h": "e41ba1c5a0ed",
-      "en": "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nTitles are fragile in FilmCraft too. It lists Final Cut Pro 7 XML, AAF and OpenTimelineIO.\n\nThe title disappeared when FilmCraft saved one of its own edits as XML or AAF and reopened it. AAF also lost the speed change, zoom and color adjustments."
+      "h": "b0bf1c8ff9d1",
+      "en": "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nTitles are fragile in FilmCraft too. One disappeared when FilmCraft saved its own edit as XML or AAF and reopened it, and AAF also lost the speed change, zoom and color adjustments."
     },
     "alt:premiere-pro:compat.evidence": {
       "h": "9dea34fb3229",
@@ -653,9 +665,13 @@
       "h": "19a208e5c570",
       "en": "CC BY-SA 3.0 IGO"
     },
+    "cmp:premiere-pro:gridIntro": {
+      "h": "c6e986e70a90",
+      "en": "**If you film with several cameras, rule out Shotcut first.** We found no multicam tool in it, while the other three have one.\n\nFor captions it’s the other way round. Shotcut can make them from speech inside the app, Kdenlive needs Python first and FilmCraft needs the words from you."
+    },
     "cmp:premiere-pro:takeaway": {
-      "h": "0822dd28cda2",
-      "en": "Keep Premiere Pro if a client expects an editable Premiere project back or you still revise graphics in After Effects. None of the three free editors opened our Premiere projects, so move between projects, not halfway through a client’s revisions.\n\n**Choose Kdenlive for a new interview or documentary you’ll finish yourself.** Its color wheels sit beside the scopes, and its manual covers editing with lighter copies of your footage.\n\nAllow time to set up speech recognition.\n\nTry FilmCraft if you know Premiere’s layout and make short videos. Check a complete export with your own footage before trusting it with a deadline.\n\nChoose Shotcut for a straightforward cut from mixed footage. Its documentation covers combining different frame rates and sizes on one timeline.\n\nPlan to deliver a finished video."
+      "h": "a21d223f496a",
+      "en": "**Keep Premiere Pro if a client expects an editable project back**, or you still revise graphics in After Effects. If you do leave, move between projects, not halfway through a client’s revisions.\n\n**Choose Kdenlive for a new interview or documentary you’ll finish yourself.** You can grade with the color wheels and scopes side by side, but allow time to set up speech recognition.\n\n**Try FilmCraft if you know Premiere’s layout and make short videos.** Check a complete export with your own footage before trusting it with a deadline.\n\n**Choose Shotcut for a straightforward cut from mixed footage.** Plan to deliver a finished video, because its edit list is too thin to hand off."
     },
     "cmp:premiere-pro:method": {
       "h": "7b357fdb6fbe",
@@ -784,6 +800,10 @@
     "cmp:premiere-pro:fb[2].love": {
       "h": "d9d86a00a138",
       "en": "One editor says they’ve had **no issues** editing video with it."
+    },
+    "cmp:premiere-pro:fb[2].miss": {
+      "h": "92ebba701391",
+      "en": "Another is staying with DaVinci Resolve Studio because FilmCraft **isn’t as far along** as its sister app Photocraft."
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",

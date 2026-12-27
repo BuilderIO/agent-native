@@ -134,8 +134,8 @@
       "en": "Arc’s farewell page"
     },
     "alt:arc:app:zen.intro": {
-      "h": "427ff51c69de",
-      "en": "An open source browser built on Firefox, with a sidebar, spaces and link previews that Arc users will recognize."
+      "h": "853f0bc8bbc7",
+      "en": "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize."
     },
     "alt:arc:app:zen.good": {
       "h": "ce90a2bcaae1",
@@ -174,8 +174,8 @@
       "en": "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "d1f40e73c8c8",
-      "en": "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control. The example is from Zen 1.28b, a later version than the 1.27.1b we reviewed."
+      "h": "785411d6fadc",
+      "en": "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -270,8 +270,8 @@
       "en": "Zen’s FAQ on syncing"
     },
     "alt:arc:app:brave.intro": {
-      "h": "9ca472970945",
-      "en": "An open source browser on the same engine as Arc and Chrome, with ad blocking built in."
+      "h": "77edab24be71",
+      "en": "An open-source browser on the same engine as Arc and Chrome, with **ad blocking and Chrome extensions built in**."
     },
     "alt:arc:app:brave.good": {
       "h": "4eb82e8b043a",
@@ -398,8 +398,8 @@
       "en": "Zen’s migration code"
     },
     "alt:arc:compat.table.takeaway": {
-      "h": "aa509eb2df24",
-      "en": "Save Arc’s list of links before switching, and check sign-ins before removing Arc."
+      "h": "21e69318fc35",
+      "en": "Save Arc’s list of links before switching, and **check sign-ins before removing Arc**."
     },
     "alt:arc:compat.table.col[0]": {
       "h": "0fa3af097843",
@@ -434,8 +434,8 @@
       "en": "Not confirmed"
     },
     "alt:arc:compat.table.row[1].c[2]": {
-      "h": "136be1465d58",
-      "en": "Open the pages you need from Arc’s list of links and put them into tab groups yourself. The list leaves passwords out. You can install your Chrome extensions again from the same store."
+      "h": "169962a28a3f",
+      "en": "Open the pages you need from Arc’s list of links and put them into tab groups yourself. **The list leaves passwords out.** You can install your Chrome extensions again from the same store."
     },
     "alt:arc:cred[0].text": {
       "h": "3d804dca5c21",
@@ -498,16 +498,16 @@
       "en": "Draw thumbnails"
     },
     "cmp:arc:gridIntro": {
-      "h": "014e91e6ce88",
-      "en": "**Zen feels closer to Arc.** Brave runs Chrome extensions and has phone apps."
+      "h": "d6dc75230ee3",
+      "en": "**Zen feels closer to Arc**, matching its spaces, tab folders, link previews and Arc import.\n\nBrave keeps Chrome extensions and phone apps working, but you rebuild your spaces as tab groups and lose automatic tab archiving."
     },
     "cmp:arc:takeaway": {
-      "h": "e3b1a11e7023",
-      "en": "Choose Zen if spaces were the reason you used Arc. **It’s the one we’d try first.**\n\nChoose Brave if you depend on a Chrome extension or want the same browser on your phone.\n\nChoose Dia if you want to bring passwords and extensions over from Arc and prefer to stay with the same company."
+      "h": "90bffc1a4668",
+      "en": "**Choose Zen first** if spaces, pinned tabs and link previews were the reason you used Arc.\n\n**Choose Brave** if you depend on a Chrome extension or want the same browser on your phone.\n\n**Choose Dia** if you want to bring passwords and extensions over from Arc and prefer to stay with the same company."
     },
     "cmp:arc:method": {
-      "h": "e8be60c7d0dd",
-      "en": "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know."
+      "h": "5be7b1a37c4f",
+      "en": "Last updated December 2026. The feature table covers Arc, Zen and Brave. Its answers come from the makers’ websites, documentation, release notes and public code, and from published reports about Arc. We tested Brave 1.101.68 ourselves on December 23, 2026 for old tabs, link previews and opening links in a chosen space. We tried Zen’s Glance in Zen 1.27.1b ourselves on December 23, 2026: Shift-click opened our test link over the page. Zen’s space-routing rules and protected-video fix come from its 1.28b release notes, later than the 1.27.1b build we reviewed. Everything about Arc’s closing comes from its maker’s site, read on the day it closed. We couldn’t use Arc or try importing into Zen, because Arc had already closed. We left bookmarks and syncing between computers out of the feature table, because we couldn’t check them in Arc. What Zen imports comes from its release notes and source code. The list reflects what some Arc users want, like bringing Arc spaces over, so these grades differ from the ones on our Chrome page. Zen’s video answer is for Mac and Windows. Brave’s no for Arc spaces comes from the Mac import code in version 1.101.67. One of the 13 features above is still unknown for Brave and counts as zero until we know."
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -550,8 +550,8 @@
       "en": "Zen: It’s also called Boosts. Brave: with an extension."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "939586de33a7",
-      "en": "Zen says version 1.28b plays protected video. We haven’t tested it. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc."
+      "h": "248f8854efd6",
+      "en": "Zen says its newer preview release plays protected video, which we haven’t tested. Brave says it asks before installing Widevine, the component Netflix uses for protected video. We couldn’t confirm this for Arc."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "d3ef42d8b295",
@@ -690,8 +690,8 @@
       "en": "What about Dia?"
     },
     "cmp:arc:qa[2][1]": {
-      "h": "81bb859806e5",
-      "en": "Dia is the browser Arc’s maker built to replace it. The Browser Company says Dia can import passwords, history, spaces, folders, pinned tabs and extensions, on Mac and Windows. Your spaces become profiles there. It’s free without its AI features, and paid plans start at $10 a month. It isn’t open source, so it isn’t graded here."
+      "h": "9b74eb38c014",
+      "en": "**Dia is the browser Arc’s maker built to replace it.** The Browser Company says Dia can import passwords, history, spaces, folders, pinned tabs and extensions, turning spaces into profiles. It’s free without its AI features, with paid plans from $10 a month, and isn’t open source so it isn’t graded here."
     },
     "cmp:arc:qa[2][2]": {
       "h": "b47bdeea7e86",
@@ -702,8 +702,8 @@
       "en": "Can I still use Arc?"
     },
     "cmp:arc:qa[3][1]": {
-      "h": "fd2096aa42df",
-      "en": "No. It stopped working on Mac and Windows on December 22, 2026, and accounts are closed. Arc Search still runs on iPhone as a basic browser. The Android version has left the Play Store. If you still have it, export your open tabs from its settings."
+      "h": "9900edb94077",
+      "en": "**No.** It stopped working on Mac and Windows on December 22, 2026, and accounts are closed. Arc Search still runs on iPhone as a basic browser, while the Android version has left the Play Store (export open tabs from its settings if you still have it)."
     },
     "cmp:arc:qa[3][2]": {
       "h": "cd8666522215",
@@ -714,8 +714,8 @@
       "en": "Can I still get my tabs out?"
     },
     "cmp:arc:qa[4][1]": {
-      "h": "c461bf271979",
-      "en": "Yes, if Arc is still installed. Import into Zen or Dia, then open Arc and export its list of links too."
+      "h": "c932b9a415c9",
+      "en": "**Yes, if Arc is still installed.** Import into Zen or Dia, then open Arc and export its list of links too."
     },
     "cmp:arc:qa[4][2]": {
       "h": "cd8666522215",
@@ -726,8 +726,8 @@
       "en": "Is Zen made by the same people as Arc?"
     },
     "cmp:arc:qa[5][1]": {
-      "h": "e6cbb7bb3c18",
-      "en": "No. It’s an independent open source project built on Firefox. Dia comes from Arc’s maker."
+      "h": "102cc078398a",
+      "en": "**No.** It’s an independent open-source project built on Firefox. Dia comes from Arc’s maker."
     },
     "cmp:arc:qa[5][2]": {
       "h": "9390977bb7e4",
@@ -738,8 +738,8 @@
       "en": "Will Zen close too?"
     },
     "cmp:arc:qa[6][1]": {
-      "h": "e1d390ea000e",
-      "en": "Nobody can promise it won’t. But its source is public, so others could carry it on, which was never possible with Arc."
+      "h": "51c1a459e294",
+      "en": "**Nobody can promise it won’t**, but its source is public so others could carry it on, which was never possible with Arc."
     },
     "cmp:arc:qa[6][2]": {
       "h": "9390977bb7e4",
@@ -750,8 +750,8 @@
       "en": "What replaces Boosts?"
     },
     "cmp:arc:qa[7][1]": {
-      "h": "31f53ec8f1e1",
-      "en": "Zen’s release notes describe its own feature called Boosts, for changing how a site looks. Expect to make yours again, because Boosts aren’t in the list of what Zen imports from Arc."
+      "h": "31730b8a1736",
+      "en": "**Zen has its own feature called Boosts** for changing how a site looks. Expect to make yours again, because Boosts aren’t in the list of what Zen imports from Arc."
     },
     "cmp:arc:qa[7][2]": {
       "h": "61f1cb5a313e",

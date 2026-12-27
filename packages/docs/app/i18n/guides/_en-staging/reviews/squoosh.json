@@ -30,12 +30,12 @@
       "en": "**You can drop a photo into either app, but TinyPNG chooses the settings.** Squoosh lets you compare the compressed picture with the original as you adjust the quality."
     },
     "rev:squoosh:result": {
-      "h": "2d07e863b3b6",
-      "en": "If a photo is wider than your page needs, try resizing it before lowering the quality. Check fine details at the size people will see."
+      "h": "6f4eacaeedca",
+      "en": "If a photo is wider than your page needs, resize it before lowering the quality. Check fine details at the size people will see, and watch the output size because pushing quality to 100% can make a file larger than the original."
     },
     "rev:squoosh:snag": {
-      "h": "fc805df2ab06",
-      "en": "Squoosh opens one picture at a time, so a folder of fifty means fifty rounds of the same clicks."
+      "h": "235c2f0a007e",
+      "en": "Squoosh opens one picture at a time and resets its settings for each new file, so a folder of fifty means repeating the same choices fifty times."
     },
     "rev:squoosh:comparison": {
       "h": "5697d03daef4",
@@ -46,8 +46,8 @@
       "en": "**Squoosh lets you choose the trade-off between size and detail.** You can change the quality, dimensions and format while you compare both pictures.\n\nTinyPNG can also remove backgrounds and compress pictures as you add them to WordPress."
     },
     "rev:squoosh:takeaway": {
-      "h": "41c217d5cdf8",
-      "en": "**Use Squoosh for a photo you want to inspect closely or keep on your computer.** Keep TinyPNG for batches of product pictures or if you want WordPress to compress new uploads automatically."
+      "h": "74b23b821dcf",
+      "en": "**Use Squoosh for key photos you want to inspect closely or keep on your computer**, especially files over TinyPNG’s 5 MB free limit.\n\n**Keep TinyPNG for batches of product pictures**, automatic WordPress uploads, background removal or shrinking SVGs without turning them into pixels.\n\nSquoosh’s main code last changed in August 2024. If you want free local batch compression for WebP or PNG too, try MAZANOKE."
     },
     "rev:squoosh:feedback": {
       "h": "939b7b6abba5",
@@ -70,20 +70,20 @@
       "en": "**Your pictures stay on your computer.** Squoosh reports file sizes to Google Analytics, while TinyPNG can keep uploaded pictures for up to 48 hours."
     },
     "rev:squoosh:v.good[2]": {
-      "h": "e515c65625cb",
-      "en": "**Resize in the same view.** Set the width your page needs and compare the smaller picture with the original."
+      "h": "4fd463275113",
+      "en": "**Resize and compare modern formats in one view.** Switch between MozJPEG, OxiPNG, WebP, AVIF and beta JPEG XL without TinyPNG’s 5 MB free file limit."
     },
     "rev:squoosh:v.bad[0]": {
-      "h": "eeb4adfe1744",
-      "en": "**Squoosh takes one picture at a time.** The free Agent-Native batch mod saves only JPEGs."
+      "h": "3acc4973b62c",
+      "en": "**Squoosh takes one picture at a time and forgets your settings on the next file.** The free Agent-Native batch mod saves only JPEGs."
     },
     "rev:squoosh:v.bad[1]": {
-      "h": "0db459cd1586",
-      "en": "**Choose OxiPNG or WebP for transparency.** TinyPNG keeps a PNG in its original format, but saving as JPEG in Squoosh loses the transparent background."
+      "h": "2893251c54f6",
+      "en": "**Choose OxiPNG or WebP for transparency.** TinyPNG keeps a PNG in its original format, while saving as JPEG in Squoosh loses the transparent background."
     },
     "rev:squoosh:v.bad[2]": {
-      "h": "90c552f2fee5",
-      "en": "**AVIF can fail on some phones.** One Android user reported a memory error, so keep the original and try another format if that happens."
+      "h": "244295fddbdc",
+      "en": "**Large files need patience in some encoders.** OxiPNG stalled on a very large photo in our test, and one Android user reported a memory error switching to AVIF."
     },
     "rev:squoosh:slides[0].alt": {
       "h": "b3ad3d67bcf1",
@@ -102,16 +102,24 @@
       "en": "The comparison draws on the makers’ documentation and public code. The batch example shows the Compress multiple images mod in Agent-Native. The TinyPNG limits are for its free website."
     },
     "rev:squoosh:method[1][0]": {
+      "h": "5553c884d1c6",
+      "en": "On a 51-megapixel photo in Chrome on a Mac, OxiPNG produced no file within three minutes in two of two tries, while Browser PNG finished in about two seconds. Choosing WebP before that photo finished loading gave no file and no message in three of three tries; it worked every time once loaded."
+    },
+    "rev:squoosh:method[2][0]": {
       "h": "6e4e13fe4c53",
       "en": "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Squoosh."
     },
-    "rev:squoosh:method[2][0]": {
+    "rev:squoosh:method[3][0]": {
       "h": "3265412cc73b",
       "en": "Google is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way."
     },
     "rev:squoosh:compat.heading": {
       "h": "ded027e09d1d",
       "en": "Can Squoosh open iPhone photos and other formats?"
+    },
+    "rev:squoosh:compat.body": {
+      "h": "697c1db2c301",
+      "en": "**Keep a copy before converting to AVIF or JPEG XL.** Squoosh still labels JPEG XL as beta, and one Android user reported a memory error switching to AVIF."
     },
     "rev:squoosh:compat.evidence": {
       "h": "12283ec463eb",
@@ -157,6 +165,14 @@
       "h": "f88e31f0e954",
       "en": "**JPEG cannot keep a transparent background**. If Reduce palette is on, check edges and colors before saving."
     },
+    "rev:squoosh:compat.table.row[3].c[0]": {
+      "h": "b4a94b7abf29",
+      "en": "No file-size cap"
+    },
+    "rev:squoosh:compat.table.row[3].c[1]": {
+      "h": "bdf4df758301",
+      "en": "TinyPNG’s free website stops at 5 MB. Squoosh sets no cap, but **wait until a very large photo finishes loading** before choosing WebP, and use Browser PNG if OxiPNG stalls."
+    },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
       "en": "How much detail can you keep?"
@@ -166,8 +182,12 @@
       "en": "**Stop when fine edges start to break up.** On the lighthouse photo, lowering JPEG quality from 75 to 11 cut the file from 374 kB to 48.8 kB, but the image turned blocky."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
-      "h": "d4db199dca6d",
-      "en": "TinyPNG chooses the settings for you. Squoosh shows the picture changing as you move the slider, so you can decide whether the smaller file is worth the loss of detail."
+      "h": "14d5e56ef0d3",
+      "en": "TinyPNG chooses the settings for you. Squoosh updates the split preview as you move the slider, so you can decide whether the smaller file is worth the loss of detail."
+    },
+    "rev:squoosh:story:quality.b[2].t[0]": {
+      "h": "c19449e16f93",
+      "en": "Watch the output size readout too. Users report that pushing quality to 100% or using high-quality WebP can produce a file larger than the original, while resizing a wide photo first often cuts more bytes with less blur."
     },
     "rev:squoosh:story:quality.clip.alt": {
       "h": "5d4cc3d66cf1",
@@ -178,20 +198,28 @@
       "en": "Will a logo stay transparent?"
     },
     "rev:squoosh:story:transparent.b[0].t[0]": {
-      "h": "f7ea75bf03d3",
-      "en": "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and reducing a PNG’s palette can change soft shadows, so check the edges before saving."
+      "h": "1e0c915610a8",
+      "en": "**Use OxiPNG or WebP to keep a transparent background.** JPEG can’t store transparency, and turning on Reduce palette can band soft shadows or gradients, so check the edges at full size before saving."
+    },
+    "rev:squoosh:story:transparent.b[1].t[0]": {
+      "h": "295464ae3dbe",
+      "en": "On a very large photo, OxiPNG can stall. Switching to Browser PNG finished in about two seconds in our test, though it keeps every color and saves a much larger file."
+    },
+    "rev:squoosh:story:transparent.b[2].t[0]": {
+      "h": "2f9cd12a12ce",
+      "en": "If a site requires JPEG for a transparent logo, the optional Choose background mod in Agent-Native composites the logo onto an exact hex color before export. Keep the original SVG if you brought one in, because Squoosh saves pixels rather than editable vectors."
     },
     "rev:squoosh:story:many-images.heading": {
       "h": "7d1b5f3479af",
       "en": "Can you shrink a whole folder?"
     },
     "rev:squoosh:story:many-images.b[0].t[0]": {
-      "h": "c60bb893ee18",
-      "en": "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh takes one at a time."
+      "h": "ab2f7e2b0191",
+      "en": "**TinyPNG is easier for a batch.** Its free website takes 20 pictures per session, while Squoosh opens one at a time and resets its settings for each new file."
     },
     "rev:squoosh:story:many-images.b[1].t[0]": {
-      "h": "c4a276151111",
-      "en": "The optional Compress multiple images mod in Agent-Native saves several pictures together, but only as JPEGs. Export transparent logos one at a time."
+      "h": "c8127558a0f6",
+      "en": "The optional Compress multiple images mod in Agent-Native saves a set of JPEGs together in one ZIP or individually without touching the originals. Export transparent logos one at a time, or try MAZANOKE for free local batches of WebP and PNG files."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
       "h": "5fc056b23685",
@@ -240,6 +268,22 @@
     "rev:squoosh:story:many-images.credit[9]": {
       "h": "ba220722b5d6",
       "en": "Pexels"
+    },
+    "rev:squoosh:story:formats-and-limits.heading": {
+      "h": "240d49d460e9",
+      "en": "Can you compare formats or hit an exact file size?"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
+      "h": "80c99ff16459",
+      "en": "**Load the same photo on both sides to compare MozJPEG, WebP, AVIF or beta JPEG XL.** You see the byte savings and fine detail side by side before downloading."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
+      "h": "b6855ce409e4",
+      "en": "On a very large photo, wait until Squoosh finishes loading before switching to WebP, or you can get no file and no warning. Keep a JPEG copy if you use JPEG XL, and keep originals if a phone hits a memory error on AVIF."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
+      "h": "d930f7b0cff5",
+      "en": "Because Squoosh resets its settings on every file, Agent-Native offers optional mods for repeatable exports: Limit size fits MozJPEG, lossy WebP or AVIF under a KB ceiling, Compression recipes starts from presets like Web hero or Social JPG, and Crop freely lets you crop before comparing encoders."
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -294,12 +338,24 @@
       "en": "Should I save my picture as WebP or AVIF?"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "0057f7c923ec",
-      "en": "**Compare WebP and AVIF side by side.** Check fine detail before choosing the smaller file."
+      "h": "caf9fb770ebd",
+      "en": "**Start with WebP for broad browser support, and compare AVIF on your largest photos.** AVIF often produces a smaller file, though one Android user reported a memory error so keep the original."
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
       "en": "Squoosh’s web editor"
+    },
+    "rev:squoosh:qa[5][0]": {
+      "h": "ca3a925689fc",
+      "en": "Can I add batch compression, cropping or size limits to Squoosh?"
+    },
+    "rev:squoosh:qa[5][1]": {
+      "h": "84b35b79eaaf",
+      "en": "**Five mods are ready to use in Agent-Native:** Compress multiple images, Crop freely, Limit size, Choose background and Compression recipes. You can also describe a new mod or edit Squoosh’s open-source code yourself."
+    },
+    "rev:squoosh:qa[5][2]": {
+      "h": "545a1701f224",
+      "en": "What mods are"
     },
     "rev:squoosh:rep:fb[0].love": {
       "h": "661e17686d51",
@@ -360,6 +416,66 @@
     "rev:squoosh:rep:fb[1].q[3].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
+    },
+    "rev:squoosh:note:shrink-jpeg-photos": {
+      "h": "484588b23b7e",
+      "en": "Both compress JPEGs with nothing to set. Squoosh uses MozJPEG by default so you can adjust quality yourself."
+    },
+    "rev:squoosh:note:shrink-pngs-and-keep-the-transparent-background": {
+      "h": "4d04dffbc5cd",
+      "en": "TinyPNG reduces the color palette for you. In Squoosh, turn on Reduce palette for the same trade-off, or leave it off to keep every color and check soft edges at full size."
+    },
+    "rev:squoosh:note:choose-the-quality-and-watch-it-change": {
+      "h": "d11d86a0a632",
+      "en": "Squoosh updates the split preview as you move the slider. TinyPNG chooses compression automatically with no quality slider."
+    },
+    "rev:squoosh:note:make-the-picture-smaller-in-pixels": {
+      "h": "cec6d5f640ed",
+      "en": "Squoosh has a Resize switch beside the preview. TinyPNG offers resizing only through its developer tools."
+    },
+    "rev:squoosh:note:several-pictures-at-once": {
+      "h": "e7959d13c6d6",
+      "en": "TinyPNG’s free website takes 20 pictures a session. Squoosh opens one at a time, and the optional Compress multiple images mod in Agent-Native saves JPEGs only."
+    },
+    "rev:squoosh:note:convert-to-webp": {
+      "h": "b818facdcfc4",
+      "en": "TinyPNG’s free plan includes three format conversions a session. Squoosh converts freely, though on a very large photo you should wait until it finishes loading before choosing WebP."
+    },
+    "rev:squoosh:note:open-iphone-heic-photos": {
+      "h": "66a0edb0d09e",
+      "en": "Squoosh relies on your browser to decode HEIC, so it works in Safari but not Chrome. TinyPNG accepts HEIC in any browser and returns a JPEG."
+    },
+    "rev:squoosh:note:convert-to-avif": {
+      "h": "d0143a5bf20e",
+      "en": "TinyPNG’s free plan shares three conversions a session across all formats. Squoosh converts one picture at a time, though one Android user reported a memory error with AVIF."
+    },
+    "rev:squoosh:note:shrink-svg-files": {
+      "h": "872ebb411ead",
+      "en": "TinyPNG shrinks SVG files. Squoosh turns an SVG into a pixel image, so keep the original SVG for logos."
+    },
+    "rev:squoosh:note:remove-a-background": {
+      "h": "575608366a5f",
+      "en": "TinyPNG’s free plan removes five backgrounds a day. Squoosh has no background removal tool."
+    },
+    "rev:squoosh:note:connect-it-to-your-website-or-design-app": {
+      "h": "4ac014220e3d",
+      "en": "TinyPNG has a WordPress plug-in, a Figma plug-in and developer tools. Squoosh’s makers removed its developer version in 2023."
+    },
+    "rev:squoosh:note:pictures-stay-on-your-computer": {
+      "h": "8e3e66ed878e",
+      "en": "TinyPNG keeps uploads for up to 48 hours. Squoosh runs locally in your browser, though it sends Google Analytics the file size before and after compression."
+    },
+    "rev:squoosh:note:works-without-internet": {
+      "h": "410a8a5f7584",
+      "en": "TinyPNG requires an internet connection. Open Squoosh online once and it keeps working offline in that browser."
+    },
+    "rev:squoosh:note:pictures-over-5-mb-for-free": {
+      "h": "f4ac047cc53e",
+      "en": "TinyPNG’s free website stops at 5 MB, while its developer tools take up to 500 MB (500 free pictures a month). Squoosh sets no cap, though large AVIF exports can hit memory limits on phones."
+    },
+    "rev:squoosh:note:convert-to-jpeg-xl": {
+      "h": "7f9a7d047200",
+      "en": "Both convert to JPEG XL. Squoosh still labels JPEG XL as beta, so keep a JPEG copy for older browsers."
     },
     "orig:tinypng:plans": {
       "h": "cb1cef0f6381",

@@ -150,8 +150,8 @@
       "en": "**The show itself is the weak spot.** People have reported video that won’t start, a space bar that stops moving the slides on, and private notes visible in a shared screen. Rehearse on the computer you’ll present from."
     },
     "alt:powerpoint:app:deckcraft.rev.bad[1]": {
-      "h": "1b61a6ff4c4e",
-      "en": "**Expect to fix some slides.** When published decks failed in the web edition, the usual faults were text wrapping onto an extra line and symbols showing as empty boxes."
+      "h": "f6df8749bc15",
+      "en": "**Check headings and symbols before presenting.** In DeckCraft’s web editor, some text wrapped onto an extra line and some symbols appeared as empty boxes."
     },
     "alt:powerpoint:app:deckcraft.rev.q[0].text": {
       "h": "c7f7d2c68726",
@@ -454,8 +454,8 @@
       "en": "Opens, with losses"
     },
     "alt:powerpoint:compat.table.row[0].c[2]": {
-      "h": "1599a3a40123",
-      "en": "In DeckCraft’s web edition 0.20.0, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft."
+      "h": "aa595b4ffd0f",
+      "en": "In DeckCraft’s web editor, 12 of 19 decks looked right on the slides we checked. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft."
     },
     "alt:powerpoint:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

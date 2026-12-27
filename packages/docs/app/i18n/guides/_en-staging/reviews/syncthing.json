@@ -433,6 +433,30 @@
       "h": "6c28bd25fb65",
       "en": "Hacker News, 2023"
     },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "en": "Dropbox: 30 days on Basic. Syncthing: You turn it on, and it saves only changes that come from other devices."
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "en": "Dropbox: a folder link can be read only, for viewing and downloading. Syncthing: Set your folder to Send Only to keep changes from paired devices out of your copy."
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "en": "Syncthing: with a list of rules."
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "en": "Syncthing: Made by other developers."
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "en": "Syncthing: Made by other developers."
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "en": "Dropbox: Not in the Mac version Dropbox recommends. Syncthing: computers sync directly with each other."
+    },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",
       "en": "Dropbox lists 2 GB free with Basic. For one person, Plus includes 2 TB at the regular US price of $11.99 a month or $9.99 a month billed yearly. Checked in December 2026."

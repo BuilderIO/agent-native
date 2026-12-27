@@ -178,16 +178,16 @@
       "en": "WordCraft suits a report that needs numbered figures, footnotes and a bibliography. Get installs the web editor, where we could save a Word file but couldn’t export a PDF."
     },
     "alt:google-docs:app:wordcraft.rev.good[0]": {
-      "h": "cd1e2a6a2817",
-      "en": "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for."
+      "h": "1658fbc91e03",
+      "en": "**You can number figures and clauses automatically.** WordCraft can build a list of figures from numbered captions and restart clause numbering at a number you choose."
     },
     "alt:google-docs:app:wordcraft.rev.good[1]": {
       "h": "385760a20dd7",
       "en": "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits."
     },
     "alt:google-docs:app:wordcraft.rev.good[2]": {
-      "h": "ee40d36bf1ba",
-      "en": "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library."
+      "h": "f583e7567ff5",
+      "en": "**You can build a bibliography from a Zotero library.** WordCraft lists citation styles including APA and MLA."
     },
     "alt:google-docs:app:wordcraft.rev.bad[0]": {
       "h": "ea06453819b3",
@@ -602,8 +602,8 @@
       "en": "Accept or reject each one"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "c702ae7f19ae",
-      "en": "The web edition saved a short document as .docx but **did nothing when we tried to export the same document to PDF**."
+      "h": "d24b92a753da",
+      "en": "A short document saved as .docx in the web editor, but **PDF export produced no file**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",

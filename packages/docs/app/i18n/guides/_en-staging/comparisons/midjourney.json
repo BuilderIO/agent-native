@@ -54,8 +54,8 @@
       "en": "Chikorita"
     },
     "alt:midjourney:orig.rev.intro": {
-      "h": "08e88989f060",
-      "en": "Chikorita asked for an English castle on a hill at sunset, surrounded by forest. Midjourney chose the architecture and lighting."
+      "h": "d4bc92b46e91",
+      "en": "**Describe a scene in plain words and let Midjourney fill in the style.** There’s no model to download, though it can miss small details in your prompt."
     },
     "alt:midjourney:orig.rev.good[0]": {
       "h": "0506f29db838",
@@ -122,8 +122,8 @@
       "en": "Can I use a picture as a starting point in Midjourney?"
     },
     "alt:midjourney:orig.rev.qa[0].a": {
-      "h": "bfbe7a797332",
-      "en": "Give Midjourney a reference picture and describe the scene. Expect details to change because it uses the picture as inspiration."
+      "h": "95d697b62927",
+      "en": "**Yes, as inspiration rather than an exact copy.** Give Midjourney a reference picture and describe the scene, and expect details to change."
     },
     "alt:midjourney:orig.rev.qa[0].sources[0]": {
       "h": "24b14ad59a22",
@@ -134,8 +134,8 @@
       "en": "Can I make a Midjourney picture larger?"
     },
     "alt:midjourney:orig.rev.qa[1].a": {
-      "h": "6302d5371120",
-      "en": "Yes, Midjourney offers creative upscaling. Compare the two versions before sending one to print."
+      "h": "afe3297233d9",
+      "en": "**Yes, with creative upscaling.** Compare the two versions before sending one to print."
     },
     "alt:midjourney:orig.rev.qa[1].sources[0]": {
       "h": "8fa3a904b3a6",
@@ -146,8 +146,8 @@
       "en": "How can I give a series of pictures a similar look?"
     },
     "alt:midjourney:orig.rev.qa[2].a": {
-      "h": "3d93e0ec7107",
-      "en": "Rank pictures to build a personal style profile. Apply that profile to each prompt in the series."
+      "h": "70517edda351",
+      "en": "**Rank pictures to build a personal style profile.** Apply that profile to each prompt in the series."
     },
     "alt:midjourney:orig.rev.qa[2].sources[0]": {
       "h": "336b93867f2b",
@@ -210,8 +210,8 @@
       "en": "Can I run the same steps on many pictures at once?"
     },
     "alt:midjourney:app:invokeai.rev.qa[0].a": {
-      "h": "1aa0d7cdb0fd",
-      "en": "Yes. A workflow can repeat the same group of steps for every item in a collection, such as every image a detector finds, or try several starting numbers one item at a time."
+      "h": "ad4afd6f373e",
+      "en": "**Yes, through workflow loop nodes.** A workflow can repeat the same steps for every item in a collection or try several starting numbers one by one."
     },
     "alt:midjourney:app:invokeai.rev.qa[0].sources[0]": {
       "h": "d87d6ae894c4",
@@ -222,8 +222,8 @@
       "en": "Do I need an account for InvokeAI?"
     },
     "alt:midjourney:app:invokeai.rev.qa[1].a": {
-      "h": "d2c60516b79a",
-      "en": "InvokeAI 7 normally asks you to create a local administrator account, then sign in with a username or email and a password. Email is optional, and its makers describe how to return to single-user mode."
+      "h": "4eeaac9eabe2",
+      "en": "**InvokeAI normally asks for a local administrator account**, with an optional email. Its makers describe how to return to single-user mode."
     },
     "alt:midjourney:app:invokeai.rev.qa[1].sources[0]": {
       "h": "0f18c0398604",
@@ -238,8 +238,8 @@
       "en": "Where do a picture’s settings go when I save it?"
     },
     "alt:midjourney:app:invokeai.rev.qa[2].a": {
-      "h": "f293c5addc07",
-      "en": "The file includes your prompt and settings when you download it. Recall all can restore them, so check what you’re sharing before sending the picture."
+      "h": "b0febe2a265f",
+      "en": "**Your prompt and settings travel inside the downloaded file.** Recall all can restore them, so check what’s attached before sharing a picture."
     },
     "alt:midjourney:app:invokeai.rev.qa[2].sources[0]": {
       "h": "09af763e1320",
@@ -250,8 +250,8 @@
       "en": "Can InvokeAI make a picture larger?"
     },
     "alt:midjourney:app:invokeai.rev.qa[3].a": {
-      "h": "13dca87b927d",
-      "en": "Yes, Upscale enlarges the picture with a dedicated model. Refine can then add detail based on your prompt."
+      "h": "9f12b7edf56f",
+      "en": "**Yes, Upscale enlarges the picture with a dedicated model.** Refine can then add detail based on your prompt."
     },
     "alt:midjourney:app:invokeai.rev.qa[3].sources[0]": {
       "h": "531a54b5c923",
@@ -354,8 +354,8 @@
       "en": "Do I need an NVIDIA graphics card for ComfyUI?"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].a": {
-      "h": "f1d39eb9dcfb",
-      "en": "Some AMD and Intel cards also work. On a Mac, ComfyUI Desktop requires an Apple chip and at least 8 GB of memory, with 16 GB recommended and more for larger models."
+      "h": "faeea0c481ba",
+      "en": "**No, some AMD and Intel cards also work.** On a Mac, ComfyUI Desktop needs Apple silicon and at least 8 GB of memory, with 16 GB recommended and more for larger models."
     },
     "alt:midjourney:app:comfyui.rev.qa[0].sources[0]": {
       "h": "663b077264fe",
@@ -370,8 +370,8 @@
       "en": "Can I copy someone else’s ComfyUI recipe?"
     },
     "alt:midjourney:app:comfyui.rev.qa[1].a": {
-      "h": "c7cc7f5d54ff",
-      "en": "Drop the PNG onto the canvas to recover any workflow stored inside. If nothing appears, ask for the workflow file and make sure you also have the required models and add-ons."
+      "h": "fb06443f2450",
+      "en": "**Drop the PNG onto the canvas to load any saved workflow.** If nothing appears, ask for the workflow file and check that you have the required models and add-ons."
     },
     "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
       "h": "27200461804a",
@@ -382,8 +382,8 @@
       "en": "Can ComfyUI make videos?"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].a": {
-      "h": "d01d0ca6be51",
-      "en": "Yes, but video models need time and memory. One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro."
+      "h": "1dec97c782b6",
+      "en": "**Yes, though video models need heavy time and memory.** One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro."
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
       "h": "e866c9eddf22",
@@ -402,8 +402,8 @@
       "en": "Can you bring your Midjourney pictures with you?"
     },
     "alt:midjourney:compat.body": {
-      "h": "7ab6437e5dac",
-      "en": "Keep the prompt as well as the picture. If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it."
+      "h": "7ae96cd7d9f0",
+      "en": "**Keep the prompt as well as the picture.** If you share an InvokeAI or ComfyUI file, the recipient may be able to see the settings stored inside it."
     },
     "alt:midjourney:compat.evidence": {
       "h": "b1764008c2b5",
@@ -450,8 +450,8 @@
       "en": "PNG can carry its recipe (documentation)"
     },
     "alt:midjourney:compat.table.row[1].c[2]": {
-      "h": "ad4d60e26c98",
-      "en": "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. You’ll still need the models and add-ons it uses."
+      "h": "31158654c58e",
+      "en": "Drag a PNG made in ComfyUI back onto the canvas to reopen its steps. **You’ll still need the models and add-ons it uses.**"
     },
     "alt:midjourney:cred[0].text": {
       "h": "7a88fc80f62f",
@@ -534,8 +534,8 @@
       "en": "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture."
     },
     "cmp:midjourney:takeaway": {
-      "h": "22ce72f50c17",
-      "en": "**Keep Midjourney for quick ideas** like a book cover or an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose InvokeAI to make a picture from a prompt and retouch one part at a time. Its Generate panel is a form, and its Model Manager can install a starter model for you.\n\nChoose ComfyUI for a catalog of product photos that need the same treatment. You can save the steps, change them and run them again.\n\nBoth alternatives can keep client pictures on your computer if you supply a local model and enough computing power. For InvokeAI, expect a download of several gigabytes and at least 16 GB of memory on a Mac.\n\nBefore you cancel, rebuild one picture you really use with the model and computer you plan to keep."
+      "h": "f0cede304242",
+      "en": "**Keep Midjourney for quick ideas** like a book cover or slide illustration, where you want to type a sentence and skip model setup.\n\n**Choose InvokeAI to make a picture from a prompt and retouch one part at a time.** Its Generate panel is a form, and Model Manager installs a starter model for you.\n\n**Choose ComfyUI for a catalog of product photos that need the same treatment.** You can save the steps, change one piece and run them again.\n\nBoth local tools keep client pictures on your machine if you supply a local model and enough memory (at least 16 GB recommended on a Mac). Rebuild one real picture before you cancel."
     },
     "cmp:midjourney:method": {
       "h": "6b91aaf2ad9f",
@@ -654,12 +654,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:midjourney:fb[1].q[2].text": {
-      "h": "452037615a74",
-      "en": "generating a single image just took me 399 seconds, during which the computer froze and my airpods lost audio."
+      "h": "a647514b3392",
+      "en": "I am on an all AMD system with a 9070 (not XT ) I have been fighting Comfy UI for weeks…"
     },
     "cmp:midjourney:fb[1].q[2].source": {
-      "h": "c129f189b2ed",
-      "en": "Hacker News, 2025"
+      "h": "7067f92c033f",
+      "en": "Level1Techs, 2025"
     },
     "cmp:midjourney:trial.summary": {
       "h": "76e28c65c12a",
@@ -682,8 +682,8 @@
       "en": "Is ComfyUI really free?"
     },
     "cmp:midjourney:qa[0][1]": {
-      "h": "ee0faba5507e",
-      "en": "Yes, on your own computer. Cloud computers and some hosted models inside the app cost extra, and they're optional."
+      "h": "399784f899e0",
+      "en": "**Yes, on your own computer.** Cloud computers and some hosted models inside the app cost extra, and both are optional."
     },
     "cmp:midjourney:qa[0][2]": {
       "h": "ed9c9e88c8b4",
@@ -694,8 +694,8 @@
       "en": "Is InvokeAI really free?"
     },
     "cmp:midjourney:qa[1][1]": {
-      "h": "3909f4b240b2",
-      "en": "Yes, on your own computer with a local model. Its makers say a local model is free after the hardware and electricity. An outside provider’s model is billed by that provider for each request, and using one is optional."
+      "h": "739ca6dd0903",
+      "en": "**Yes, on your own computer with a local model**, aside from hardware and electricity. An optional outside provider bills per request."
     },
     "cmp:midjourney:qa[1][2]": {
       "h": "8de462a500ab",
@@ -706,8 +706,8 @@
       "en": "Will ComfyUI and InvokeAI run on my Mac?"
     },
     "cmp:midjourney:qa[2][1]": {
-      "h": "aba2229cf81b",
-      "en": "Both need an Apple chip. ComfyUI Desktop needs at least 8 GB of memory and recommends 16 GB. InvokeAI needs macOS 14 or later, all Apple silicon Macs work, and 16 GB or more is recommended. Bigger models need more memory in either app."
+      "h": "f9010b03b3ef",
+      "en": "**Both need Apple silicon, with 16 GB of memory recommended.** ComfyUI Desktop starts at 8 GB, InvokeAI requires macOS 14 or later, and bigger models need more memory in either app."
     },
     "cmp:midjourney:qa[2][2]": {
       "h": "cc0c2be9ac35",
@@ -718,8 +718,8 @@
       "en": "Can I sell what I make?"
     },
     "cmp:midjourney:qa[3][1]": {
-      "h": "4973b939c125",
-      "en": "InvokeAI itself is free under the Apache License, with no paid plan. Each model has its own license, and some models do not allow commercial use of the model itself, so check the model you choose. The same goes for ComfyUI. For Midjourney, read its current terms before you sell anything."
+      "h": "cb47ef129299",
+      "en": "**Check the model’s own license before selling anything.** InvokeAI and ComfyUI are open source, while some models restrict commercial use. For Midjourney, read its current terms."
     },
     "cmp:midjourney:qa[3][2]": {
       "h": "ffbc3679a780",
@@ -730,8 +730,8 @@
       "en": "Do I have to use a canvas of boxes?"
     },
     "cmp:midjourney:qa[4][1]": {
-      "h": "80ddae07d1e2",
-      "en": "Not for a first picture in either app. In ComfyUI, start with a template and press Run, or use App Mode’s simple form. In InvokeAI, the Generate panel is a form, and a workflow’s form gathers the settings you change. Both apps keep a boxes view for when you want every step."
+      "h": "35a133219908",
+      "en": "**Not for a first picture in either app.** Start from a template or App Mode in ComfyUI, or the Generate panel in InvokeAI, and open the full node view only when you want every step."
     },
     "cmp:midjourney:qa[4][2]": {
       "h": "a487ee9c2ce9",
@@ -742,8 +742,8 @@
       "en": "Are my pictures private?"
     },
     "cmp:midjourney:qa[5][1]": {
-      "h": "f6e48f51b631",
-      "en": "A local workflow in ComfyUI or InvokeAI can run offline, so your pictures can stay on your computer. An outside model in either app receives the prompts and pictures you send it. Midjourney creations are open by default. Only the Pro and Mega plans include Stealth mode, which hides them from other users on its website."
+      "h": "51f73e48c0c4",
+      "en": "**Local models in ComfyUI or InvokeAI keep your work on your computer.** Outside models receive what you send, and Midjourney creations are public by default unless you pay for Stealth mode on Pro or Mega."
     },
     "cmp:midjourney:qa[5][2]": {
       "h": "8de462a500ab",

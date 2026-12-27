@@ -353,6 +353,70 @@
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
+    "rev:immich:note:automatic-phone-backup": {
+      "h": "6b1dcade3a9b",
+      "en": "Both apps can back up photos automatically on iPhone and Android, and Immich lets you choose albums. You need the full version of Immich because your phone can’t connect to the copy available here."
+    },
+    "rev:immich:note:timeline": {
+      "h": "41dbc0415520",
+      "en": "Use Immich’s timeline to jump to a month or year, or search Google Photos by date. A scan may show the date you scanned it."
+    },
+    "rev:immich:note:search-by-what-s-in-the-photo": {
+      "h": "baf90d8e7935",
+      "en": "Try “beach” or “red car” in Google Photos. This search is off here, so you need the full version of Immich."
+    },
+    "rev:immich:note:group-photos-by-face": {
+      "h": "91307800280e",
+      "en": "Google doesn’t offer this in every region. The Agent-Native version of Immich has this turned off, so you need the full version."
+    },
+    "rev:immich:note:albums-that-several-people-add-to": {
+      "h": "d18dd3d10ed9",
+      "en": "In the full version of Immich, invited editors can add photos and guests can upload through a link. The copy available here doesn’t accept connections from other devices."
+    },
+    "rev:immich:note:editing": {
+      "h": "c690b84530c4",
+      "en": "Google has light, color and object-removal tools. Immich can crop, rotate and flip."
+    },
+    "rev:immich:note:share-an-album-with-someone-who-has-no-account": {
+      "h": "2435ca97e03a",
+      "en": "Immich can protect a link with a password and an end date, but anyone opening the link must be able to reach your server. We haven’t tried this in the Agent-Native version of Immich."
+    },
+    "rev:immich:note:memories-from-past-years": {
+      "h": "e7c65937118e",
+      "en": "Google Photos and Immich bring back photos from earlier years."
+    },
+    "rev:immich:note:map-of-where-photos-were-taken": {
+      "h": "942795d2f88e",
+      "en": "Google’s map is in the phone app, not on the website. The Agent-Native version of Immich has its map turned off, so you need the full version."
+    },
+    "rev:immich:note:share-automatically-with-a-partner": {
+      "h": "6c24a4ae86d4",
+      "en": "Google lets you choose people or a starting date, while Immich shares the whole library. We haven’t tried partner sharing in the copy of Immich available here."
+    },
+    "rev:immich:note:question-in-own-words": {
+      "h": "b979163edbfe",
+      "en": "Google’s Ask Photos answers full questions on phones, where it’s available. Immich needs a short description instead."
+    },
+    "rev:immich:note:locked-folder": {
+      "h": "01a161591f14",
+      "en": "Google opens it with your phone’s lock or your password. Immich uses a PIN."
+    },
+    "rev:immich:note:photos-stay-on-your-own-drive": {
+      "h": "54292b5ad768",
+      "en": "Immich keeps your originals unchanged, but gives the files random names unless you turn on its Storage Template."
+    },
+    "rev:immich:note:no-monthly-storage-limit": {
+      "h": "1e9638992281",
+      "en": "With Immich, the limit is the size of your drive."
+    },
+    "rev:immich:note:easy-to-take-everything-with-you": {
+      "h": "858e82871a01",
+      "en": "Google sends zip files, with extras such as comments in separate files. Immich’s originals are already on your drive, but albums and people’s names stay in its database."
+    },
+    "rev:immich:note:works-without-looking-after-a-server": {
+      "h": "4e29c42f5e03",
+      "en": "With Immich, you or someone you trust installs updates and makes backups."
+    },
     "orig:google-photos:plans": {
       "h": "611a4c5f65d0",
       "en": "Google gives you **15 GB free**, shared with Gmail and Drive.\n\nIn the US, 100 GB costs $1.99 a month and 5 TB costs $19.99. Checked December 2026."

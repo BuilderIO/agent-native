@@ -549,6 +549,10 @@
       "h": "9fcfda51ebac",
       "en": "Hacker News, April 2024"
     },
+    "rev:code-server:note:open-source": {
+      "h": "f559a2c9264f",
+      "en": "VS Code (OSS) comes from VS Code’s open-source core. The app you download from Microsoft adds proprietary parts on top of that core."
+    },
     "rev:code-server:note:vscode-extensions": {
       "h": "b34a0b72c039",
       "en": "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there."

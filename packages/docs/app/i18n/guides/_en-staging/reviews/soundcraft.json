@@ -341,6 +341,22 @@
       "h": "375e5c73ef13",
       "en": "Mods for SoundCraft"
     },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "en": "You can cut, trim and move parts of a recording in both."
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "en": "Both fade a clip in and out and crossfade two clips where they meet. SoundCraft draws fades from the clip corners in five shapes."
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "en": "Audition matches loudness across several clips at once. In SoundCraft, one use of Normalize brought two clips to the same visible peak."
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "en": "The edition of SoundCraft you install with Get can’t use a microphone. The desktop version from its own site can record."
+    },
     "rev:soundcraft:note:noise-reduction": {
       "h": "6fee373af16a",
       "en": "SoundCraft’s noise gate can quiet the gaps between words. It can’t learn a fan’s hum and remove it from speech."

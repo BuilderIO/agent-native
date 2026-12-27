@@ -321,6 +321,50 @@
       "h": "d0d0e2d04a04",
       "en": "GitHub issue, September 26, 2026"
     },
+    "rev:clips:note:trim": {
+      "h": "6503883fbe13",
+      "en": "Loom needs its Business plan. Clips lets you trim on a timeline for free."
+    },
+    "rev:clips:note:transcripts": {
+      "h": "4718234c6e5f",
+      "en": "Loom writes transcripts on every plan. Clips tries to transcribe on your device first. If that fails, it can use AI credits."
+    },
+    "rev:clips:note:ai": {
+      "h": "f049e4e53768",
+      "en": "Loom’s summaries and chapters need its Business + AI plan. In Clips they use AI credits, and Builder.io includes some for free."
+    },
+    "rev:clips:note:download": {
+      "h": "f9f0f085d651",
+      "en": "Loom’s free Starter plan doesn’t include downloads. Clips makes the MP4 in your browser, which may run out of memory if the edited video is longer than ten minutes."
+    },
+    "rev:clips:note:join": {
+      "h": "b07162ed82c6",
+      "en": "Loom needs its Business plan. Clips joins recordings into one video of up to 2 GB, though we haven’t tried it with long ones."
+    },
+    "rev:clips:note:cleanup": {
+      "h": "c7adcd54b4c7",
+      "en": "Loom needs its Business + AI plan. In Clips an AI assistant does it, so you need an AI account."
+    },
+    "rev:clips:note:hide": {
+      "h": "cd39e9577639",
+      "en": "Loom can blur parts of a web page before you record, on a paid plan and only with its Chrome extension. In Clips you draw a box after recording, but nothing is hidden until you choose Burn in, which deletes the original for good. Watch the whole video before you share it."
+    },
+    "rev:clips:note:password": {
+      "h": "c52a2b06e9a0",
+      "en": "Loom needs a paid plan. In Clips you add one when you share."
+    },
+    "rev:clips:note:storage": {
+      "h": "186e88017023",
+      "en": "Loom keeps your videos for you. In Clips you connect Builder.io, which has a free tier, or storage of your own."
+    },
+    "rev:clips:note:logs": {
+      "h": "d331ac432c73",
+      "en": "Loom needs its Business + AI or Enterprise plan and its Chrome extension. Clips needs its free Chrome extension."
+    },
+    "rev:clips:note:phone": {
+      "h": "817cc209eef2",
+      "en": "Loom has iPhone and Android apps. We couldn’t find a phone app to install for Clips."
+    },
     "rev:clips:note:length": {
       "h": "3351c9a2d0f5",
       "en": "Loom’s free plan allows 25 videos of up to five minutes each. Clips lets you record for longer, and we found no 25-video limit with connected storage. We haven’t tried a long recording."

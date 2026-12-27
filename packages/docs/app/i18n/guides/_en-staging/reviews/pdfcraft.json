@@ -473,6 +473,58 @@
       "h": "8bdfbd742036",
       "en": "GitHub, 2026"
     },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "cefc18710e6f",
+      "en": "PdfCraft’s command-line tool kept answers in three ordinary forms. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening."
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "820f24996fe9",
+      "en": "PdfCraft’s command-line tool replaced a word, but bullets and indents shifted on one page. It refused to edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. We didn’t try columns, tables or scans."
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "en": "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader."
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "8ad6486fb29b",
+      "en": "PdfCraft applies page changes when you save. The web editor downloads a copy. The command-line tool overwrites the original unless you give it a new filename."
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "en": "PdfCraft’s command-line tool gave each file its own bookmark and kept the original bookmarks underneath."
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "en": "PdfCraft can read one PDF or several selected PDFs on your computer."
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "en": "Expect to repair the layout in Word after exporting from PdfCraft. In one simple two-page export from Acrobat Pro, the text stayed editable and the line breaks and numbered list survived. The bold title moved into the page header with automatic page numbers. The document had no columns, tables, pictures or scans."
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "en": "Scan in a separate app first, then open the PDF in PdfCraft."
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "en": "Acrobat flags words it’s unsure of. PdfCraft highlights them only if you install Tesseract, a free text reader."
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "en": "PdfCraft shows both versions side by side but groups changes to images, comments and formatting together."
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "en": "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages."
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "b3387ae161b3",
+      "en": "Avoid PdfCraft for scans, photos and sensitive details. The visible word disappeared, but the Mac app also deleted the photo behind it. The command-line tool left the word in hidden picture descriptions. Acrobat kept the photo. With cleanup on, it removed the hidden word but turned most pages into pictures without selectable text. With cleanup off, the hidden word stayed."
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "en": "PdfCraft can’t ask a timestamp server to verify when you signed."
+    },
     "rev:pdfcraft:note:sign-documents": {
       "h": "3ab84350d519",
       "en": "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures."

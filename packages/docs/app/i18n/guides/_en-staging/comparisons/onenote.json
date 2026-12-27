@@ -6,8 +6,8 @@
       "en": "An underline on a lecture slide can point to a single word. If you move your OneNote notebooks to another app, **will your pen marks stay in place**?"
     },
     "alt:onenote:overview": {
-      "h": "a3b47bcdb58d",
-      "en": "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. **Pen marks can shift in the move**, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out."
+      "h": "71766fd668ce",
+      "en": "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, though **pen marks can shift in the move** and there is no editable way back. AFFiNE is a fresh start pairing documents with a whiteboard."
     },
     "alt:onenote:orig.intro": {
       "h": "35c1ce8d838d",
@@ -326,8 +326,8 @@
       "en": "NoteCraft’s guide to moving notes"
     },
     "alt:onenote:compat.table.takeaway": {
-      "h": "2156441df0ed",
-      "en": "Move a copy, and keep the OneNote original until you have compared it page by page."
+      "h": "b50dd3179049",
+      "en": "Move a copy, and **keep the OneNote original until you have compared it page by page**."
     },
     "alt:onenote:compat.table.caption": {
       "h": "fb836b7862bd",
@@ -386,12 +386,12 @@
       "en": "NoteCraft can import OneNote notebooks, but **pictures and pen marks can change in the move**. AFFiNE calls its OneNote import experimental."
     },
     "cmp:onenote:takeaway": {
-      "h": "4a6ee144c929",
-      "en": "Choose NoteCraft’s desktop app to open old notebooks and store the pages in folders you can back up. **Keep the originals until you trust the copy.**\n\nChoose AFFiNE for a new project that mixes writing and sketches. Keep OneNote for shared notebooks or if pen marks need to stay exactly where you put them.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them."
+      "h": "941c3adefbae",
+      "en": "**Choose NoteCraft’s desktop app to open old notebooks** and store pages in folders you can back up. Keep the originals until you trust the copy.\n\n**Choose AFFiNE for a fresh start** that mixes writing and sketches. Keep OneNote for shared notebooks or when pen marks must stay exactly where you put them.\n\nCheck with your school or employer before taking a copy of a notebook that belongs to them."
     },
     "cmp:onenote:method": {
-      "h": "720cbf47a36e",
-      "en": "The File menu worked in NoteCraft’s web version 0.0.42 but froze in 0.0.34 in Agent-Native Desktop.\n\nWe used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nHomebrew lists a new version of OneNote for Mac in each of the 12 months we checked.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote. We left sorting notes into notebooks and sections out of the feature table, because we couldn’t check it in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 10 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection."
+      "h": "25d52b164dd9",
+      "en": "The File menu worked in NoteCraft’s web version 0.0.42 but froze in 0.0.34 in Agent-Native Desktop.\n\nWe used university guides and documentation for importing OneNote notebooks. We couldn’t confirm whether you can start the current version without an account.\n\nNoteCraft gets a C for Features. In Agent-Native Desktop, NoteCraft 0.0.34 gave an error when we tried to export from Send Page, so we couldn’t get a notebook out. The edition we offer also lacks audio recording and section locks.\n\nHomebrew lists a new version of OneNote for Mac in each of the 12 months we checked.\n\nAFFiNE’s Development grade fell from C to D after we excluded previews, mobile updates and version numbers without release notes.\n\nWe used NoteCraft 0.0.42 on a Mac with notes of our own. We also ran its import tool on five real course notebooks that students had shared publicly, and opened one of the five in NoteCraft. Because those notebooks belong to other people, we don’t show them. For AFFiNE we used its published 0.27.4 code and documentation. We made the AFFiNE board and page in the pictures ourselves, in version 0.27.4 on a Mac. On December 24, 2026, we tried NoteCraft 0.0.34 in Agent-Native Desktop 0.2.2099 on a Mac. We quit and reopened it, clicked File and tried to export a notebook. We didn’t sign in to OneNote. We left sorting notes into notebooks and sections out of the feature table, because we couldn’t check it in OneNote. The OneNote picture is Microsoft’s own.\n\nEach report is one person describing their own use. Each app’s user feedback sources are listed with its reports. The score counts praise as one and mixed feelings as half, so 100 would mean praise from everyone. An app only gets a grade once we have 10 reports about it, and lists of bug reports never count, because people go there when something breaks.\n\nThe exhibition in our pictures is a sample plan. The prints are real works by Katsushika Hokusai, from The Met’s Open Access collection."
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -426,8 +426,8 @@
       "en": "NoteCraft reads printed words in Latin letters, once you’ve set up its text reader. We haven’t tried this. AFFiNE’s search covers a picture’s caption, not the words in the picture."
     },
     "cmp:onenote:row:password.note": {
-      "h": "339bc0483e91",
-      "en": "OneNote locks a section at a time. NoteCraft’s desktop app can lock a section, but the Agent-Native version can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE 0.27.4’s public code, and a request for one is still open."
+      "h": "84285e517700",
+      "en": "OneNote locks a section at a time. NoteCraft’s desktop app can lock a section, but the Agent-Native version can’t. Neither can import OneNote’s password-protected sections. We found no password lock for notes in AFFiNE’s public code, and a request for one is still open."
     },
     "cmp:onenote:row:open-onenote.note": {
       "h": "a0d417e402c6",
@@ -486,8 +486,8 @@
       "en": "Hacker News, 2024"
     },
     "cmp:onenote:fb[1].love": {
-      "h": "a279f34f7877",
-      "en": "**One person says NoteCraft is the OneNote alternative they’d finally found**, though they’re waiting for its touch and pen support to work. Another likes what it adds over OneNote."
+      "h": "ff5b111f8dc0",
+      "en": "One person calls NoteCraft **the OneNote alternative they’d finally found**, though they’re waiting for touch and pen support to work. Another likes what it adds over OneNote."
     },
     "cmp:onenote:fb[1].miss": {
       "h": "3a0509e94413",
@@ -522,8 +522,8 @@
       "en": "Is OneNote free?"
     },
     "cmp:onenote:qa[0][1]": {
-      "h": "4dc687b8e7d4",
-      "en": "Yes. OneNote for the web is free with a Microsoft account."
+      "h": "683c7e0d2a58",
+      "en": "**Yes.** OneNote for the web is free with a Microsoft account."
     },
     "cmp:onenote:qa[0][2]": {
       "h": "6f3b27e34c64",
@@ -534,8 +534,8 @@
       "en": "Can any free app open OneNote files?"
     },
     "cmp:onenote:qa[1][1]": {
-      "h": "5b753e498569",
-      "en": "Yes. NoteCraft’s app for your computer opens OneNote sections and whole notebooks, though pen marks can shift."
+      "h": "5fd8c7fe8a49",
+      "en": "**Yes, NoteCraft’s desktop app** opens OneNote sections and whole notebooks, though pen marks can shift."
     },
     "cmp:onenote:qa[1][2]": {
       "h": "90e754cb0768",
@@ -546,8 +546,8 @@
       "en": "What is the best free OneNote alternative?"
     },
     "cmp:onenote:qa[2][1]": {
-      "h": "9e777d7c3063",
-      "en": "NoteCraft’s own desktop app if you have old notebooks or love OneNote’s layout. AFFiNE for a fresh start."
+      "h": "54db9373d40f",
+      "en": "**NoteCraft’s desktop app** if you have old notebooks or want OneNote’s layout, or **AFFiNE** for a fresh start."
     },
     "cmp:onenote:qa[2][2]": {
       "h": "7cadf54261fb",
@@ -558,8 +558,8 @@
       "en": "Can I export a OneNote notebook from work?"
     },
     "cmp:onenote:qa[3][1]": {
-      "h": "dd59cfe426ff",
-      "en": "Not from the web version. Its export works only for notebooks in a personal OneDrive, not ones in a work or school account. Ask your employer before you move work notes to a personal account."
+      "h": "c70e0deffc6d",
+      "en": "**Not from the web version**, which only exports notebooks in a personal OneDrive. Ask your employer before moving work notes to a personal account."
     },
     "cmp:onenote:qa[3][2]": {
       "h": "6d20ccdbd48c",
@@ -594,8 +594,8 @@
       "en": "Can't test yet"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "en": "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both."
+      "h": "d0d1e73f7f79",
+      "en": "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished."
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

@@ -6,12 +6,12 @@
       "en": "**Can a free app replace Dropbox without losing your share links and your online copy?** With Syncthing, your computers pass files directly between them, and both need to be online together."
     },
     "alt:dropbox:overview": {
-      "h": "7cff3a0b7a54",
-      "en": "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing’s documentation says your devices exchange files with each other, so another device needs a copy before you shut down."
+      "h": "b6464aff823a",
+      "en": "**Where will your photos be when your laptop is off?** Dropbox keeps an online copy after you upload them. Nextcloud keeps one on your server, at home or with a hosting company. Syncthing passes changes directly between your devices, so another device needs a copy before you shut down."
     },
     "alt:dropbox:orig.intro": {
-      "h": "c91ae3e694de",
-      "en": "Dropbox keeps a copy online so you can reach your files even when your computers are off."
+      "h": "d16cc973b72d",
+      "en": "**Dropbox keeps a copy online** so you can reach your files even when your computers are off."
     },
     "alt:dropbox:orig.good": {
       "h": "c72003860166",
@@ -130,8 +130,8 @@
       "en": "Dropbox on offline access"
     },
     "alt:dropbox:app:nextcloud.intro": {
-      "h": "c83c12a68efd",
-      "en": "Nextcloud is free, open-source software for your own online storage, with apps for your computer and phone. You run the server yourself or pay a company to run it."
+      "h": "db64442c1841",
+      "en": "**Nextcloud is free, open-source software for your own online storage**, with apps for your computer and phone. You run the server yourself or pay a company to run it."
     },
     "alt:dropbox:app:nextcloud.slides[0].alt": {
       "h": "983c2886ef18",
@@ -174,8 +174,8 @@
       "en": "**Setting it up is more work than Dropbox.** Someone has to install the server, keep it updated and back it up. That is you, or the hosting company you pay."
     },
     "alt:dropbox:app:nextcloud.rev.bad[2]": {
-      "h": "150db88b261b",
-      "en": "**Android two-way sync is not finished.** Nextcloud’s manual says its Android app can’t yet fully keep a folder matched in both directions."
+      "h": "6e0edc5a69f0",
+      "en": "**Android two-way sync is not finished.** Nextcloud says its Android app can’t yet fully keep a folder matched in both directions."
     },
     "alt:dropbox:app:nextcloud.rev.qa[0].q": {
       "h": "ad4d36dabdea",
@@ -222,8 +222,8 @@
       "en": "Nextcloud on version control"
     },
     "alt:dropbox:app:syncthing.intro": {
-      "h": "dae8eb741103",
-      "en": "Syncthing is a free, open-source app that keeps folders in sync on devices you choose."
+      "h": "3ea4d840e082",
+      "en": "**Syncthing is a free, open-source app** that keeps folders in sync on devices you choose."
     },
     "alt:dropbox:app:syncthing.good": {
       "h": "701734c360af",
@@ -314,8 +314,8 @@
       "en": "Can Syncthing replace your backup?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "c993cbbbb8d8",
-      "en": "**No, and a mistake can travel.** **A deletion can spread to your other devices**, and nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well."
+      "h": "f8223b73e2cc",
+      "en": "**No, and a mistake can travel: a deletion can spread to your other devices.** Nothing like Dropbox’s 30-day restore exists until you turn on file versioning for each folder. Keep a separate backup as well."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",
@@ -330,8 +330,8 @@
       "en": "How much control do you get over what syncs where?"
     },
     "alt:dropbox:app:syncthing.rev.qa[2].a": {
-      "h": "4e66da232e95",
-      "en": "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. With two copies of Syncthing on one Mac, our new draft was still missing from the other copy eleven seconds later. What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow."
+      "h": "b5245539afd0",
+      "en": "**Plenty, folder by folder.** You choose which devices get each folder, and a .stignore file skips files within one. A receive-only folder takes updates without sending your edits back. **A new draft added on one Mac was still missing from the other copy eleven seconds later on the same Mac.** What you can’t do is see a file in Finder and download it only when you open it, as Dropbox’s online-only files allow."
     },
     "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
       "h": "66b21927ef59",
@@ -342,8 +342,8 @@
       "en": "Dropbox on online-only files"
     },
     "alt:dropbox:app:google-drive.intro": {
-      "h": "e93560b27cba",
-      "en": "Google Drive is Google’s online storage for files, in the same Google Account as Gmail and Google Photos. Files we uploaded came back unchanged, including the ones in a subfolder."
+      "h": "b9e64a19a359",
+      "en": "**Google Drive is Google’s online storage for files**, in the same Google Account as Gmail and Google Photos. Uploaded files came back unchanged, including the ones in a subfolder."
     },
     "alt:dropbox:app:google-drive.rev.intro": {
       "h": "872f73a49671",
@@ -430,8 +430,8 @@
       "en": "Nextcloud on public link shares"
     },
     "alt:dropbox:compat.table.takeaway": {
-      "h": "6efee05e9e40",
-      "en": "None of them replaces a separate backup, so set one up on the same day you move."
+      "h": "65db4efde8b5",
+      "en": "**None of them replaces a separate backup,** so set one up on the same day you move."
     },
     "alt:dropbox:compat.table.col[0]": {
       "h": "58854684dff0",
@@ -478,8 +478,8 @@
       "en": "Trash and versions"
     },
     "alt:dropbox:compat.table.row[2].c[2]": {
-      "h": "2f153c2a7a04",
-      "en": "You run the server at home or pay a hosting company. Public links need no account. Nextcloud’s manual says Android two-way sync can’t yet fully keep a folder matched."
+      "h": "4142dc5a1e69",
+      "en": "You run the server at home or pay a hosting company. Public links need no account. Nextcloud says Android two-way sync can’t yet fully keep a folder matched."
     },
     "alt:dropbox:compat.table.row[3].c[0]": {
       "h": "2afc7a33b385",
@@ -490,8 +490,8 @@
       "en": "30 days in Trash"
     },
     "alt:dropbox:compat.table.row[3].c[2]": {
-      "h": "dd61197b1d1a",
-      "en": "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. When we downloaded our test folder as a ZIP, all 17 files kept their names, locations and contents."
+      "h": "cd15cb4549de",
+      "en": "Streamed files still count toward your Google storage if you own them. Deleted files stay in Trash for 30 days, then they’re deleted forever. Restore from Trash before that. **All 17 files in a downloaded ZIP kept their names, locations and contents.**"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

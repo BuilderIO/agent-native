@@ -429,6 +429,110 @@
       "h": "816df8a68d4a",
       "en": "GitHub, 2025"
     },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "en": "dbdiagram.io documents how to write tables in DBML. In drawDB, the diagram updates as you type the same text."
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "en": "Both let you link two columns and show how the tables relate, for example when one customer has many orders."
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "en": "You can draw links with the mouse in both editors. To add a table, click in drawDB or type the definition in dbdiagram.io."
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "en": "Both editors turn SQL statements that create tables into a diagram."
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "en": "dbdiagram.io connects through its VS Code extension. drawDB gives you one query to run yourself, and you paste back the result."
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "en": "The free plans of dbdiagram.io and drawDB include SQL export. drawDB’s PostgreSQL export code writes foreign keys for links between tables."
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "en": "The free plans of dbdiagram.io and drawDB include PNG, SVG and PDF export."
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "en": "drawDB can arrange linked tables in layers. In dbdiagram.io, the Left-right layout rearranged a four-table diagram without signing in. We didn’t check larger diagrams."
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "en": "dbdiagram.io needs Personal Pro for groups. They’re free in drawDB, which calls them subject areas."
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "en": "dbdiagram.io needs Personal Pro for sticky notes. They’re free in drawDB."
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "en": "dbdiagram.io needs Personal Pro for table colors. They’re free in drawDB."
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "en": "This is a view saved in the database itself. It’s an open request for dbdiagram.io’s text format. drawDB builds one from joins and columns."
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "en": "dbdiagram.io can show example rows and turn them into SQL. drawDB designs the tables only."
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "en": "drawDB writes the SQL that updates a database from one saved version to the next. It lists saved versions in a paid plan, Solo Pro. dbdiagram.io’s text format has no migration SQL."
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "en": "Version history requires Solo Pro in drawDB or Personal Pro in dbdiagram.io."
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "en": "Each editor needs a Team Pro seat in drawDB. In dbdiagram.io, one Personal Pro subscriber can invite up to four guest editors to a diagram."
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "en": "drawDB’s export code includes Mermaid. dbdiagram.io lists SQL, PDF, PNG and SVG."
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "en": "dbdiagram.io needs Personal Pro. drawDB’s Team Pro sets who can open each diagram, but its plans don’t list passwords."
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "en": "drawDB sets this up in its Share window, which puts a copy of your diagram online. Its pricing page lists sharing under Solo Pro, though the free editor can do it too."
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "en": "dbdiagram.io’s partner site, dbdocs, publishes pages from the same text. drawDB exports a Markdown file to host yourself."
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "en": "dbdiagram.io’s extension shows the live diagram beside your file. drawDB has no VS Code extension."
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "en": "dbdiagram.io’s tool keeps a diagram in step with a file in your project. It’s an open request for drawDB."
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "en": "Designing a database by chat requires Solo Pro in drawDB or Personal Pro in dbdiagram.io."
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "en": "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them."
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "en": "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation."
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "en": "One dbdiagram.io user reports needing to sign in to export. drawDB saved a PNG with no account."
+    },
     "orig:dbdiagram-io:plans": {
       "h": "e5d79c6c2bfc",
       "en": "dbdiagram.io is **free for ten diagrams**, with one editor, private diagrams and any number of viewers.\n\nPaid yearly, Personal Pro costs $8 a month. It adds unlimited diagrams, version history, password-protected links and editing with a few other people.\n\nTeam costs $75 a month for three editors with annual billing. Students, teachers and researchers can get Personal Pro free for a year.\n\nPrices checked December 2026."

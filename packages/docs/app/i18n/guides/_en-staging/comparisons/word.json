@@ -6,8 +6,8 @@
       "en": "A colleague asks you to check a clause on page 12 of a contract. If you open it in a free alternative to Word, **will page 12 still mean the same thing to both of you**?"
     },
     "alt:word:overview": {
-      "h": "c34e8b659a8e",
-      "en": "LibreOffice Writer lets you manage a long report from its sidebar, while WordCraft puts familiar tabs and styles within reach. ONLYOFFICE lets a team work on one shared copy online. GenOffice Docs can show an AI assistant’s edits as tracked changes, according to its makers. All four are free on Mac, Windows and Linux. **Check tracked changes, footnotes and page breaks in the editor your readers use.**"
+      "h": "c47e34e68b6f",
+      "en": "**Check tracked changes, footnotes and page breaks in the editor your readers use.** All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar. ONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes."
     },
     "alt:word:orig.intro": {
       "h": "d58a2825025c",
@@ -178,8 +178,8 @@
       "en": "**The layout often stays close.** Of the four editors, WordCraft most often kept words near their original positions in exported PDFs."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "88d6c2484629",
-      "en": "**Review marks stay visible.** WordCraft shows each reviewer’s edits in a different color, with comments alongside the text. We also found tracked changes inside the files its command-line tool saved."
+      "h": "7808abed8b18",
+      "en": "**Each reviewer’s changes have their own color.** Comments sit beside the text. Files saved with WordCraft’s command-line tool still contained the tracked changes, though we didn’t open those copies in Word."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "ee40d36bf1ba",
@@ -294,8 +294,8 @@
       "en": "**It holds up over hundreds of pages.** One person wrote a whole dissertation in it, and another calls writing a novel there a pleasure. Change one heading style and every chapter follows."
     },
     "alt:word:app:libreoffice-writer.rev.good[1]": {
-      "h": "6d29ae98f457",
-      "en": "**Some Word macros can run.** LibreOffice’s help says you may need to edit them first. WordCraft and ONLYOFFICE can’t run Word macros."
+      "h": "fddd1d611ad8",
+      "en": "**Some Word macros can run in Writer.** You may need to edit them first. WordCraft and ONLYOFFICE can’t run Word macros."
     },
     "alt:word:app:libreoffice-writer.rev.good[2]": {
       "h": "03db54a40c49",
@@ -418,8 +418,8 @@
       "en": "**Check captions and comments.** In some documents saved from ONLYOFFICE, words ran together in picture captions and some hidden comments lost their links to the page."
     },
     "alt:word:app:onlyoffice.rev.bad[1]": {
-      "h": "e21c92621afd",
-      "en": "**Mail merge needs an online document.** ONLYOFFICE’s help says you can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting."
+      "h": "e8311d8bd952",
+      "en": "**Mail merge needs an online document.** You can’t merge a list of names into a letter stored on your computer. Macros written for Word also need rewriting."
     },
     "alt:word:app:onlyoffice.rev.bad[2]": {
       "h": "9d813d3c008a",
@@ -506,8 +506,8 @@
       "en": "GenOffice Docs is a word processor with an assistant sitting beside the page. Its makers say you can ask it to rewrite a section, or close the panel and type as you would in Word."
     },
     "alt:word:app:genoffice-docs.rev.good[0]": {
-      "h": "494ef3b1ac4f",
-      "en": "**You stay in charge of the AI.** Its makers say that with Track Changes on, the AI’s edits arrive as tracked changes, so you accept the good ones and throw out the rest."
+      "h": "380b75689162",
+      "en": "**You can review an AI rewrite before accepting it.** GenOffice says that with Track Changes on, the assistant marks its edits so you can accept or reject each one."
     },
     "alt:word:app:genoffice-docs.rev.good[1]": {
       "h": "e4894206e61a",

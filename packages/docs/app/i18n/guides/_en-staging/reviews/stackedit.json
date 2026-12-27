@@ -26,8 +26,8 @@
       "en": "How does StackEdit feel next to Typora?"
     },
     "rev:stackedit:body": {
-      "h": "637e0323bc72",
-      "en": "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer."
+      "h": "7b8474c22613",
+      "en": "Typora replaces Markdown symbols with formatting as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer."
     },
     "rev:stackedit:result": {
       "h": "7c8b963a05e9",
@@ -42,8 +42,8 @@
       "en": "Features"
     },
     "rev:stackedit:tradeoff": {
-      "h": "823d0751c268",
-      "en": "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly.\n\nStackEdit can insert an empty table, but you type between the vertical bars to fill it in."
+      "h": "0e4a560b871e",
+      "en": "**For a table you’ll edit often, Typora is easier.** You edit cells directly in Typora.\n\nStackEdit can insert an empty table, but you type between the vertical bars to fill it in."
     },
     "rev:stackedit:takeaway": {
       "h": "e3b920b06e9e",
@@ -182,12 +182,8 @@
       "en": "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it."
     },
     "rev:stackedit:story:preview-in-stackedit.b[1].t[0]": {
-      "h": "c22901bdf550",
-      "en": "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page."
-    },
-    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "9d1bf655ef67",
-      "en": "If you keep pictures next to your writing, Typora suits you better."
+      "h": "6928161beaeb",
+      "en": "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page, and if you keep pictures next to your writing, Typora suits you better."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
@@ -210,26 +206,18 @@
       "en": "**StackEdit lists both, but check the first copy before relying on sync.** Its welcome page says to choose “Save on” for each document."
     },
     "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
-      "h": "61763e565067",
-      "en": "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access."
-    },
-    "rev:stackedit:story:sync-in-stackedit.b[2].t[0]": {
-      "h": "52506e6a9380",
-      "en": "Open a short note from the destination before moving more work."
+      "h": "92f41cce9358",
+      "en": "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access, so open a short note from the destination before moving more work."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
       "h": "73d6ee88c451",
       "en": "Will my notes be safe in StackEdit?"
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
-      "h": "e5aea2d5f32a",
-      "en": "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters."
+      "h": "6810bdf2f94e",
+      "en": "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, so check the last paragraph against the original before replacing it."
     },
     "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
-      "h": "ba70b65a82f2",
-      "en": "Check the last paragraph against the original before replacing it."
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[2].t[0]": {
       "h": "e66f7b94a461",
       "en": "StackEdit keeps notes in the browser where you wrote them. Save a Markdown copy elsewhere before you clear browser data or switch computers."
     },

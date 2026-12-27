@@ -101,10 +101,6 @@
       "h": "b7021eff9ee4",
       "en": "A working week in Thunderbird’s calendar with events from three calendars in three colors"
     },
-    "alt:google-calendar:app:thunderbird.slides[1].alt": {
-      "h": "1e0045b3a19c",
-      "en": "Thunderbird with folders on the left, a list of orders in the middle and one order open on the right"
-    },
     "alt:google-calendar:app:thunderbird.rev.intro": {
       "h": "21ce742ff5c0",
       "en": "Thunderbird’s calendar has day, week and month views and a tasks list beside it. This review covers that built-in calendar.\n\nThunderbird’s desktop calendar and its makers’ separate Appointment booking service have different features."
@@ -190,16 +186,16 @@
       "en": "We make Agent-Native Calendar, and this covers its **newer web app, separate from the open-source version**."
     },
     "alt:google-calendar:app:calendar.rev.good[0]": {
-      "h": "cbdc0218d61c",
-      "en": "**Keep your Google Calendar.** Our listing says changes sync with it."
+      "h": "d7388aa5a584",
+      "en": "**Keep your Google Calendar.** Changes you make sync with it."
     },
     "alt:google-calendar:app:calendar.rev.good[1]": {
       "h": "05d13991af91",
       "en": "**Your family doesn’t have to change anything.** Sharing is set in Google Calendar, so a shared calendar stays shared."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "0c2eca2c132c",
-      "en": "**Guests can pick a time.** Our listing says they can choose from your bookable hours."
+      "h": "dea0cbdf3472",
+      "en": "**Guests can pick a time.** They choose from your bookable hours in Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
       "h": "66238042b524",
@@ -290,8 +286,8 @@
       "en": "Google Calendar’s phone apps can show these calendars and add events to them. On a computer, you can only add one from a link, and only if it’s public. Agent-Native Calendar adds other calendars from a shareable link, including iCloud and Outlook links. Thunderbird can add calendars that use CalDAV, a common calendar standard, and calendars shared by link."
     },
     "cmp:google-calendar:row:google-events.note": {
-      "h": "8ead3f91a5c6",
-      "en": "Our listing says Agent-Native Calendar can sync changes with Google Calendar. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar."
+      "h": "95560c98fed7",
+      "en": "Agent-Native Calendar can sync changes with Google Calendar. Thunderbird can show and change your Google events, with no add-on. The events stay in Google Calendar."
     },
     "cmp:google-calendar:row:find-time.note": {
       "h": "b436b3594674",
@@ -310,8 +306,8 @@
       "en": "Google Calendar lets you keep tasks alongside events. Thunderbird has a tasks list beside the calendar. Tasks can live on calendars that support them. We found no tasks list in Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "645507984144",
-      "en": "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Our listing says guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account."
+      "h": "bf07180f4581",
+      "en": "A free personal Google account gets one booking page, but Workspace Frontline and Essentials don’t include any. Guests can choose from your bookable hours in Agent-Native Calendar. Thunderbird’s desktop calendar has no booking page. Its makers’ separate Appointment service makes one and asks you to sign in with a Thunderbird account."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -382,8 +378,8 @@
       "en": "Will my Google Calendar events move?"
     },
     "cmp:google-calendar:qa[1][1]": {
-      "h": "347f806312ba",
-      "en": "You can keep your Google Calendar. Our listing says Agent-Native Calendar syncs changes with it."
+      "h": "20fc6d6a2370",
+      "en": "You can keep your Google Calendar. Agent-Native Calendar syncs changes with it."
     },
     "cmp:google-calendar:qa[1][2]": {
       "h": "97649dff5065",
@@ -394,8 +390,8 @@
       "en": "Is Agent-Native Calendar a free Calendly alternative?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "774483c9317b",
-      "en": "Our listing says guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there."
+      "h": "63bf21e893f3",
+      "en": "Guests can choose from your bookable hours. A free personal Google account already includes one booking page, so start there."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

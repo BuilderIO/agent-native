@@ -354,8 +354,8 @@
       "en": "Can't test yet"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "4056fd6d012b",
-      "en": "We pasted a 90,000-word note into NoteCraft and AFFiNE on Linux, but we haven’t found three jobs we can time fairly in both."
+      "h": "d0d1e73f7f79",
+      "en": "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "6cd49c0652e4",

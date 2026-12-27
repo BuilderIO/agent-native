@@ -437,6 +437,26 @@
       "h": "dd17cd69c905",
       "en": "Hacker News, 2026"
     },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "en": "Chrome and Brave translate a whole page without an add-on."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "en": "Chrome gives each profile its own bookmarks, passwords and extensions. Brave does the same."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "en": "Chrome and Brave call them tab groups."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "en": "Chrome and Brave have a separate reading list for pages saved to read later."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "en": "Brave: with an optional Tor window."
+    },
     "rev:brave:note:chrome-web-store-extensions": {
       "h": "5a26d8657cfa",
       "en": "Brave says you can install extensions from the Chrome Web Store."

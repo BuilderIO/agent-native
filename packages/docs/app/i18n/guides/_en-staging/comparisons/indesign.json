@@ -234,8 +234,8 @@
       "en": "DesignCraft 0.22.0 showing a two-column field-notes layout with the Paragraph Styles panel open beside the page"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "en": "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. Get installs the web app, where we tried IDML but haven’t tested .indd files."
+      "h": "7fb1b2c82f2d",
+      "en": "If you’re used to InDesign, you’ll recognize the text frames and paragraph styles. In the version available here, we tried IDML but haven’t opened an .indd file."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -274,16 +274,16 @@
       "en": "When inserting images and text the app starts to freeze and moving boxes are literally impossible."
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "en": "on my laptop I run Debian 13, and still use FontBase as my font manager. I can't see any installed fonts in Craft Design, but I can in Vector and Photo."
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "en": "GitHub, 2026 (not included in the count)"
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -394,8 +394,8 @@
       "en": "Only its own .sla format"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "en": "Of 20 IDML layouts, 15 used the wrong fonts despite having them installed, four turned shapes red and one opened empty. In all, 19 needed repairs or were empty."
+      "h": "c076e9cc18f1",
+      "en": "Of 20 IDML layouts, **19 needed repairs or opened empty**. Fifteen used the wrong fonts despite having them installed, four turned shapes red and one opened empty."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

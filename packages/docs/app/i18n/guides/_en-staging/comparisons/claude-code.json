@@ -10,8 +10,8 @@
       "en": "**All three edit your project, run its tests and show what changed without leaving the conversation.** Claude Code can do this beside your file in VS Code, and OpenCode in its desktop app. Codex CLI works in a terminal, and its makers say you can also continue in its desktop app or on Codex Cloud."
     },
     "alt:claude-code:orig.intro": {
-      "h": "7ca9666a61e1",
-      "en": "Claude Code is Anthropic’s coding agent for Claude models. You can use it with a paid Claude plan starting with Pro, or pay for API usage."
+      "h": "bd837983a393",
+      "en": "**Claude Code is Anthropic’s coding agent for Claude models.** You can use it with a paid Claude plan starting with Pro, or pay for API usage."
     },
     "alt:claude-code:orig.slides[0].alt": {
       "h": "ee6e11ac2cda",
@@ -22,8 +22,8 @@
       "en": "Claude Code in a terminal with one session needing input, one working and two completed"
     },
     "alt:claude-code:orig.rev.intro": {
-      "h": "430172c5aa50",
-      "en": "When several jobs are running, the one that needs an answer can be easy to miss. Claude Code’s terminal view groups those questions together."
+      "h": "43efdb793d9c",
+      "en": "**When several jobs are running, the questions that need an answer are grouped together.** Claude Code’s terminal view puts them in one place."
     },
     "alt:claude-code:orig.rev.good[0]": {
       "h": "3e391bab178c",
@@ -94,8 +94,8 @@
       "en": "Can Claude Code ask before it edits a file?"
     },
     "alt:claude-code:orig.rev.qa[0].a": {
-      "h": "87f03381b3b6",
-      "en": "Yes. Anthropic says to press Shift+Tab until you see Manual. Claude Code will ask before most edits, commands and web requests."
+      "h": "2196d2660811",
+      "en": "**Yes.** Anthropic says press Shift+Tab until you see Manual. Claude Code will ask before most edits, commands and web requests."
     },
     "alt:claude-code:orig.rev.qa[0].sources[0]": {
       "h": "fa5d5ecc4af1",
@@ -106,8 +106,8 @@
       "en": "Why are you being charged when you already pay for a plan?"
     },
     "alt:claude-code:orig.rev.qa[1].a": {
-      "h": "c3c753de0a63",
-      "en": "The sign-in decides the bill: Anthropic says a saved API key can put usage on a separate bill, and paid usage credits add work beyond your plan’s limit."
+      "h": "7cdb5d28be8e",
+      "en": "**The sign-in decides the bill.** Anthropic says a saved API key can put usage on a separate bill, and paid usage credits add work beyond your plan’s limit."
     },
     "alt:claude-code:orig.rev.qa[1].sources[0]": {
       "h": "214f80dd4e9b",
@@ -122,16 +122,16 @@
       "en": "Do you have to stop when you reach a limit?"
     },
     "alt:claude-code:orig.rev.qa[2].a": {
-      "h": "23dba806d6ab",
-      "en": "You can wait for your allowance to reset. Anthropic also lets you buy extra usage or move to a larger plan."
+      "h": "f100631fc494",
+      "en": "**You can wait for your allowance to reset.** Anthropic also lets you buy extra usage or move to a larger plan."
     },
     "alt:claude-code:orig.rev.qa[2].sources[0]": {
       "h": "8fa7812aa025",
       "en": "Claude’s usage limits"
     },
     "alt:claude-code:app:opencode.intro": {
-      "h": "831784a04475",
-      "en": "OpenCode lets you switch models without leaving the project."
+      "h": "0b19bd39515a",
+      "en": "**OpenCode lets you switch models without leaving the project.**"
     },
     "alt:claude-code:app:opencode.slides[0].alt": {
       "h": "2b768e9867c7",
@@ -142,8 +142,8 @@
       "en": "OpenCode desktop app with a finished dark mode request on the left and the new code on the right"
     },
     "alt:claude-code:app:opencode.rev.intro": {
-      "h": "e5f855c969e4",
-      "en": "You can keep working in the same project when you change models. One developer switches models depending on the task and the limits of each plan."
+      "h": "549d370f0882",
+      "en": "**You can keep working in the same project when you change models.** One developer switches models depending on the task and the limits of each plan."
     },
     "alt:claude-code:app:opencode.rev.good[0]": {
       "h": "4475acb5b29c",
@@ -154,8 +154,8 @@
       "en": "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job."
     },
     "alt:claude-code:app:opencode.rev.good[2]": {
-      "h": "07c94d57881d",
-      "en": "**You can keep project instructions.** OpenCode’s guide says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions."
+      "h": "9346041ed610",
+      "en": "**You can keep project instructions.** OpenCode says it normally reads CLAUDE.md if the folder has no AGENTS.md. Its Claude Agent mode skips those Claude Code instructions."
     },
     "alt:claude-code:app:opencode.rev.bad[0]": {
       "h": "ec0765e76646",
@@ -166,8 +166,8 @@
       "en": "**Free models have different terms.** OpenCode lists how each provider can use what you send. Check before you open a client’s project."
     },
     "alt:claude-code:app:opencode.rev.bad[2]": {
-      "h": "fb4be3aeda9e",
-      "en": "**Overnight jobs need a computer that stays on.** OpenCode’s documentation and code show how to run its server on another machine. You have to look after that machine yourself."
+      "h": "cc9ebac0e135",
+      "en": "**Overnight jobs need a computer that stays on.** OpenCode shows how to run its server on another machine. You have to look after that machine yourself."
     },
     "alt:claude-code:app:opencode.rev.q[0].text": {
       "h": "7e4c9a4bf4d4",
@@ -206,8 +206,8 @@
       "en": "Can you use your ChatGPT plan in OpenCode?"
     },
     "alt:claude-code:app:opencode.rev.qa[0].a": {
-      "h": "27a60d5602c0",
-      "en": "OpenCode lists ChatGPT Plus and Pro as sign-in options. You can use the models your plan includes without setting up separate API billing."
+      "h": "6de04b9bf614",
+      "en": "**OpenCode lists ChatGPT Plus and Pro as sign-in options.** You can use the models your plan includes without setting up separate API billing."
     },
     "alt:claude-code:app:opencode.rev.qa[0].sources[0]": {
       "h": "adb7ba9de145",
@@ -218,8 +218,8 @@
       "en": "Can you make OpenCode ask before it edits files?"
     },
     "alt:claude-code:app:opencode.rev.qa[1].a": {
-      "h": "10acfba509c3",
-      "en": "Yes. OpenCode’s guide says you can require approval for edits and commands separately. Check the order of your rules because the last match wins."
+      "h": "6630c04f808a",
+      "en": "**Yes.** OpenCode says you can require approval for edits and commands separately. Check the order of your rules because the last match wins."
     },
     "alt:claude-code:app:opencode.rev.qa[1].sources[0]": {
       "h": "4cd239e79765",
@@ -230,8 +230,8 @@
       "en": "Can OpenCode run a scheduled job while my laptop is closed?"
     },
     "alt:claude-code:app:opencode.rev.qa[2].a": {
-      "h": "4a51f558850e",
-      "en": "Yes. OpenCode’s documentation and code show how to run its server on another computer with access to your project. Ask the agent there to schedule the job and use /automation to manage it."
+      "h": "e4f113c2c5f9",
+      "en": "**Yes.** OpenCode shows how to run its server on another computer with access to your project. Ask the agent there to schedule the job and use /automation to manage it."
     },
     "alt:claude-code:app:opencode.rev.qa[2].sources[0]": {
       "h": "058c7e8ff5dd",
@@ -250,8 +250,8 @@
       "en": "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer"
     },
     "alt:claude-code:app:codex-cli.slides[0].caption": {
-      "h": "eeccffb2c86f",
-      "en": "Earlier tries failed, and one broke the code."
+      "h": "66261a8c2ebe",
+      "en": "Codex CLI ran eight passing tests on a currency function."
     },
     "alt:claude-code:app:codex-cli.slides[1].alt": {
       "h": "2a4b9877dd11",
@@ -262,8 +262,8 @@
       "en": "The change isn’t applied yet."
     },
     "alt:claude-code:app:codex-cli.rev.intro": {
-      "h": "4907582c5ecf",
-      "en": "Its makers say Codex CLI runs locally on your computer. You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer."
+      "h": "27ab4c136eed",
+      "en": "**Its makers say Codex CLI runs locally on your computer.** You sign in with ChatGPT or an API key for OpenAI’s models, or point it at a model server on your own computer."
     },
     "alt:claude-code:app:codex-cli.rev.good[0]": {
       "h": "83240088b5f9",
@@ -278,8 +278,8 @@
       "en": "**Familiar controls carry over in part.** It reads AGENTS.md project instructions, lets you choose approval and sandbox settings, and lists skills, helper agents, connected tools, hooks and plugins in its terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "b159d31c68d5",
-      "en": "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put the files back. Git is the way back for file edits."
+      "h": "e5154504d3b6",
+      "en": "**There is no undo for file edits.** Pressing Esc twice steps back in the chat, but it does not put files back. With a small local model in our test, earlier tries failed and one broke the code before the tests passed, so keep your work in Git and read each change before you accept it."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -306,8 +306,8 @@
       "en": "Can Codex CLI run a job while my computer is off?"
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].a": {
-      "h": "3717dce24aec",
-      "en": "A cloud session can. Its makers say a cloud option opens the session on Codex Cloud. A session on your own computer still needs that computer on."
+      "h": "32664a6142e6",
+      "en": "**A cloud session can.** Its makers say a cloud option opens the session on Codex Cloud. A session on your own computer still needs that computer on."
     },
     "alt:claude-code:app:codex-cli.rev.qa[1].sources[0]": {
       "h": "ae4d29907e1d",
@@ -330,8 +330,8 @@
       "en": "Claude Code’s permission modes"
     },
     "alt:claude-code:compat.table.takeaway": {
-      "h": "63a3c0f56cee",
-      "en": "Carry instructions as AGENTS.md where you can, and let Git be the undo."
+      "h": "fc575e696510",
+      "en": "**Carry instructions as AGENTS.md where you can,** and let Git be the undo."
     },
     "alt:claude-code:compat.table.caption": {
       "h": "9fd529a051f7",
@@ -626,8 +626,8 @@
       "en": "Is OpenCode really free?"
     },
     "cmp:claude-code:qa[0][1]": {
-      "h": "e8da38943578",
-      "en": "Yes, the app is. You pay only for the models you choose, and some of those are free too."
+      "h": "34101754548a",
+      "en": "**Yes, the app is.** You pay only for the models you choose, and some of those are free too."
     },
     "cmp:claude-code:qa[0][2]": {
       "h": "8b75519c5f1e",
@@ -638,8 +638,8 @@
       "en": "Can I use my Claude plan in OpenCode?"
     },
     "cmp:claude-code:qa[1][1]": {
-      "h": "ede81bc6a971",
-      "en": "Yes. OpenCode’s guide says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code on your computer but skips your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory."
+      "h": "defd24281f83",
+      "en": "**Yes.** OpenCode says to install Claude Code and sign in first. Its Claude Agent mode runs Claude Code on your computer but skips your Claude Code settings, CLAUDE.md, hooks, skills, MCP servers and memory."
     },
     "cmp:claude-code:qa[1][2]": {
       "h": "18bdf2bf097a",
@@ -650,8 +650,8 @@
       "en": "Do I have to rewrite my CLAUDE.md?"
     },
     "cmp:claude-code:qa[2][1]": {
-      "h": "9cde8879df45",
-      "en": "Normally you can keep it. OpenCode’s guide says AGENTS.md takes priority when both files are in the same folder. If you use Claude Agent, it skips your Claude Code instructions."
+      "h": "35c71303cb0a",
+      "en": "**Normally you can keep it.** OpenCode says AGENTS.md takes priority when both files are in the same folder. If you use Claude Agent, it skips your Claude Code instructions."
     },
     "cmp:claude-code:qa[2][2]": {
       "h": "4297a56f5ed5",
@@ -662,8 +662,8 @@
       "en": "Does my code stay on my computer?"
     },
     "cmp:claude-code:qa[3][1]": {
-      "h": "fc49d5ec6cba",
-      "en": "OpenCode lets you run a model locally. If you use a hosted model, the provider receives the code you send it. Check any connected tools separately before you use private code."
+      "h": "fd3991e0a03c",
+      "en": "**OpenCode lets you run a model locally.** If you use a hosted model, the provider receives the code you send it. Check any connected tools separately before you use private code."
     },
     "cmp:claude-code:qa[3][2]": {
       "h": "adb7ba9de145",
@@ -674,8 +674,8 @@
       "en": "Does it work on Windows?"
     },
     "cmp:claude-code:qa[4][1]": {
-      "h": "ae3ad3dcf6fa",
-      "en": "All three do, in the terminal and as a desktop app."
+      "h": "2292344a8a3b",
+      "en": "**All three do**, in the terminal and as a desktop app."
     },
     "cmp:claude-code:qa[4][2]": {
       "h": "41bfff3aa2ce",
@@ -686,8 +686,8 @@
       "en": "Can I use Codex CLI without an OpenAI account?"
     },
     "cmp:claude-code:qa[5][1]": {
-      "h": "d5bf9212821b",
-      "en": "Yes, with a model on your own computer. Codex CLI’s makers say --oss uses a local Ollama or LM Studio server, which you start yourself. OpenAI’s models still need a ChatGPT sign-in or an API key."
+      "h": "84f93dcaafd2",
+      "en": "**Yes, with a model on your own computer.** Codex CLI’s makers say --oss uses a local Ollama or LM Studio server, which you start yourself. OpenAI’s models still need a ChatGPT sign-in or an API key."
     },
     "cmp:claude-code:qa[5][2]": {
       "h": "4f874d72b9c7",
@@ -698,8 +698,8 @@
       "en": "Will Codex CLI read my CLAUDE.md?"
     },
     "cmp:claude-code:qa[6][1]": {
-      "h": "d3785b786c27",
-      "en": "Not by default. It reads AGENTS.md project instructions. Add CLAUDE.md to its fallback filenames setting if you want it read when AGENTS.md is missing."
+      "h": "7cd90fa95e5b",
+      "en": "**Not by default.** It reads AGENTS.md project instructions. Add CLAUDE.md to its fallback filenames setting if you want it read when AGENTS.md is missing."
     },
     "cmp:claude-code:qa[6][2]": {
       "h": "74898c4e6b75",
@@ -710,8 +710,8 @@
       "en": "Can you keep your project setup?"
     },
     "cmp:claude-code:qa[7][1]": {
-      "h": "0212fc6db6da",
-      "en": "OpenCode normally finds skills in your .claude folder. **Check permissions separately.** OpenCode’s guide says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips."
+      "h": "bf77f399d6f0",
+      "en": "**OpenCode normally finds skills in your .claude folder.** **Check permissions separately.** OpenCode says the last matching rule wins. If you connect through Claude Agent, you’ll also need to account for the settings and skills that mode skips."
     },
     "cmp:claude-code:qa[7][2]": {
       "h": "4cd239e79765",

@@ -38,8 +38,8 @@
       "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
     },
     "alt:after-effects:orig.rev.intro": {
-      "h": "d3bedb08cfb7",
-      "en": "After Effects is the standard that clients and templates assume, so its layers and keyframes can travel with the finished movie when someone needs to change the timing later."
+      "h": "0b8ddc7a83e0",
+      "en": "After Effects is **the standard that clients and templates assume**, so its layers and keyframes can travel with the finished movie when someone needs to change the timing later."
     },
     "alt:after-effects:orig.rev.good[0]": {
       "h": "970cfa7363fa",
@@ -110,8 +110,8 @@
       "en": "**EffectCraft is the only one of the two free apps that opens After Effects projects.** Use that to look inside an old project, not to finish one. When we relinked missing clips and saved, footage went missing, so render finished shots in After Effects first."
     },
     "alt:after-effects:app:effectcraft.good": {
-      "h": "11e9d8c5aad7",
-      "en": "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras all in its documentation. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor."
+      "h": "2c7670166edd",
+      "en": "EffectCraft covers much more than titles, with track mattes, motion blur, tracking, keying and 3D cameras. **Its command-line tool can export a title with a transparent background**, ready to lay over footage in your video editor."
     },
     "alt:after-effects:app:effectcraft.bad": {
       "h": "ff8edd0c9548",
@@ -138,16 +138,16 @@
       "en": "EffectCraft’s graph view under the timeline, with velocity handles on a curve."
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
-      "h": "0b21c3b3a05a",
-      "en": "EffectCraft is the closest free match for After Effects’ way of working, and the place to start a new project rather than finish a client’s."
+      "h": "eef72816d01b",
+      "en": "EffectCraft is the closest free match for After Effects’ way of working, and **the place to start a new project rather than finish a client’s**."
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
       "h": "3ef99677c431",
       "en": "**Titles can sit over other footage.** EffectCraft’s command-line tool exported a transparent title that we could lay over a finished clip."
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
-      "h": "1bb4056a22e0",
-      "en": "**It goes beyond titles.** The documentation covers track mattes, motion blur, tracking, keying and 3D cameras, so you can plan a whole shot in it."
+      "h": "e3bcfffbead3",
+      "en": "**Tracked movement can drive a layer.** You can pin a title to something that moves, or key out a green screen behind it. We haven’t tried either."
     },
     "alt:after-effects:app:effectcraft.rev.good[2]": {
       "h": "d800dab872f0",
@@ -182,12 +182,12 @@
       "en": "GitHub, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
-      "h": "f97aabf4c088",
-      "en": "When rendering with the GPU, VRAM use climbs with every frame rendered and is not released."
+      "h": "753e499bff06",
+      "en": "my first wiggle expression broke the sun rays layer. EffectCraft flagged it right away, but I had to rewrite it with plain math."
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "en": "GitHub, 2026"
+      "h": "153caa894202",
+      "en": "Hashnode, 2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
@@ -246,8 +246,8 @@
       "en": "A film about Arctic Norway in HyperFrames. Dragging the playhead moves it from the title over a snowy river to a chart of daylight hours in Tromsø, then back to the title."
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
-      "h": "e5ad5a66160e",
-      "en": "HyperFrames is less an After Effects replacement than a way to automate videos you make again and again."
+      "h": "70436ad869cb",
+      "en": "HyperFrames is less an After Effects replacement than **a way to automate videos you make again and again**."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
       "h": "dc3225ed7029",
@@ -377,9 +377,13 @@
       "h": "8e04af012eb0",
       "en": "A chart of daylight hours in After Effects with the Graph Editor open below it"
     },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "en": "**All three can handle an animated title.** The gaps open up on effects shots, where HyperFrames has no green-screen keyer or general motion tracker.\n\nEffectCraft lists most of the same tools as After Effects, but it can’t load the plug-ins or .ffx presets your older projects may use."
+    },
     "cmp:after-effects:takeaway": {
-      "h": "d3324abb628c",
-      "en": "Choose EffectCraft if you make titles, lower thirds and layered graphics for your own channel or company, and you’re tired of paying monthly for it. Start with something new and leave a deadline project where it is.\n\nChoose HyperFrames if you make the same video over and over with new words or numbers, or you already work with a coding agent.\n\n**Stay with After Effects if clients send you .aep files, your look depends on paid plug-ins**, or a late delivery costs more than the subscription. Neither free app runs After Effects plug-ins or can be trusted to finish a client’s project."
+      "h": "329c967ecda0",
+      "en": "**Choose EffectCraft for titles, lower thirds and layered graphics** on your own channel, if you’re tired of paying monthly. Start with something new and leave a deadline project where it is.\n\n**Choose HyperFrames if you make the same video over and over** with new words or numbers, or you already work with a coding agent.\n\n**Stay with After Effects if clients send you .aep files, your look depends on paid plug-ins**, or a late delivery costs more than the subscription. Neither free app runs After Effects plug-ins or can be trusted to finish a client’s project."
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -473,15 +477,27 @@
       "h": "e8a31ec03d5c",
       "en": "Hacker News, 2021"
     },
+    "cmp:after-effects:fb[1].love": {
+      "h": "1e812181e71b",
+      "en": "**A way back in on an older Mac.** One person’s macOS can’t run newer versions of After Effects, and they call EffectCraft a game changer."
+    },
     "cmp:after-effects:fb[1].miss": {
       "h": "4f23b3a6ebad",
       "en": "**One reviewer’s wiggle expression broke a layer.** EffectCraft pointed it out, and they rewrote it with plain math."
     },
     "cmp:after-effects:fb[1].q[0].text": {
+      "h": "c4a16d672246",
+      "en": "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects."
+    },
+    "cmp:after-effects:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
       "h": "753e499bff06",
       "en": "my first wiggle expression broke the sun rays layer. EffectCraft flagged it right away, but I had to rewrite it with plain math."
     },
-    "cmp:after-effects:fb[1].q[0].source": {
+    "cmp:after-effects:fb[1].q[1].source": {
       "h": "153caa894202",
       "en": "Hashnode, 2026"
     },

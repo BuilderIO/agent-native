@@ -10,8 +10,8 @@
       "en": "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. "
     },
     "alt:warp:orig.intro": {
-      "h": "cd874de8d922",
-      "en": "Warp is a terminal rebuilt around blocks and a text editor, with a coding agent built in."
+      "h": "52253da63095",
+      "en": "Warp is a terminal rebuilt around **command blocks and a text editor**, with a coding agent built in."
     },
     "alt:warp:orig.slides[0].alt": {
       "h": "d71ec782ea31",
@@ -26,8 +26,8 @@
       "en": "**Warp does the most of the three for editing long commands and sharing results**, but it’s turning into an AI workspace as much as a terminal."
     },
     "alt:warp:orig.rev.good[0]": {
-      "h": "7b3c0417653c",
-      "en": "**You can fix a typo with the mouse.** Warp’s guide says you can click into the middle of a long command and edit it like a sentence, even over SSH."
+      "h": "a86db59830a2",
+      "en": "**You can fix a typo with the mouse.** Warp says you can click into the middle of a long command and edit it like a sentence, even over SSH."
     },
     "alt:warp:orig.rev.good[1]": {
       "h": "279ceeef9110",
@@ -126,8 +126,8 @@
       "en": "Warp over SSH"
     },
     "alt:warp:app:ghostty.intro": {
-      "h": "75b6a96457d4",
-      "en": "Ghostty is a free, open-source terminal for Mac and Linux that opens straight to your shell."
+      "h": "b8b74190ed00",
+      "en": "Ghostty is a free, open-source terminal that **opens straight to your shell with no account or AI chrome**."
     },
     "alt:warp:app:ghostty.slides[0].alt": {
       "h": "6bc431f42149",
@@ -162,8 +162,8 @@
       "en": "**Your own prompt comes back.** Ghostty doesn’t replace your prompt, so it looks the way you set it up, and your shell’s aliases work as before."
     },
     "alt:warp:app:ghostty.rev.good[2]": {
-      "h": "9d05d0c3f403",
-      "en": "**There’s more room for old output.** Ghostty’s release notes say version 1.4 raised the default history limit from 10 MB to 50 MB per terminal."
+      "h": "3f303a1ceafa",
+      "en": "**There’s more room for old output.** Ghostty keeps 50 MB of scrollback history per terminal by default, up from 10 MB in earlier releases."
     },
     "alt:warp:app:ghostty.rev.bad[0]": {
       "h": "bfeb3b714a6f",
@@ -238,8 +238,8 @@
       "en": "Ghostty with your shell"
     },
     "alt:warp:app:iterm2.intro": {
-      "h": "50bb312ecd31",
-      "en": "iTerm2 is a free, open-source, Mac-only terminal with settings you can click through and a searchable command history."
+      "h": "6abe693d488c",
+      "en": "iTerm2 is a free, open-source Mac terminal with **clickable settings and a searchable command history**."
     },
     "alt:warp:app:iterm2.slides[0].alt": {
       "h": "c0a1f73301ab",
@@ -262,20 +262,20 @@
       "en": "**Settings you can click through.** Profiles, keys, colors and alerts sit in Settings windows you open with the mouse, unlike Ghostty, where a change means editing a text file."
     },
     "alt:warp:app:iterm2.rev.good[1]": {
-      "h": "737a499823d0",
-      "en": "**History that suggests, and one command selected on its own.** With shell integration, iTerm2 records your command history and can show suggestions as you type. Click a command and it draws a line around the command and its output, then restricts Find, Filter and Select All to that region. Ghostty can select one command’s output, but it has no such click-to-restrict region."
+      "h": "85c8f0e796ab",
+      "en": "**History suggestions and single-command search.** With shell integration, iTerm2 suggests commands from your history as you type. Clicking a command frames it and its output, restricting Find and Filter to that block."
     },
     "alt:warp:app:iterm2.rev.good[2]": {
-      "h": "218f6d6a9b52",
-      "en": "**Optional AI, off until you say so.** iTerm2 has an AI chat, and its Composer can turn a plain-English request into a suggested command. Both need your own AI key and consent, and the Composer suggestion is disabled by default. Ghostty has no built-in AI."
+      "h": "368b250f62b3",
+      "en": "**Optional AI, off until you say so.** iTerm2 includes AI chat and a Composer that turns plain English into suggested commands, both requiring your own AI key and consent."
     },
     "alt:warp:app:iterm2.rev.bad[0]": {
       "h": "689466e7bbaf",
       "en": "**Mac only.** iTerm2 works on Macs, so there is no Linux or Windows version. Ghostty runs on Mac and Linux, and Warp also runs on Windows and Linux."
     },
     "alt:warp:app:iterm2.rev.bad[1]": {
-      "h": "93ead6a8e45a",
-      "en": "**A shared link offers to run the command without showing your output.** The Share button on a selected command makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command. To show them your error, copy the output instead."
+      "h": "df73775d2fe1",
+      "en": "**A shared link offers to run the command without showing your output.** The Share button makes a command URL (such as iterm2:/command?c=date) that offers to run the command on the other person’s Mac, so copy the output instead to share an error."
     },
     "alt:warp:app:iterm2.rev.bad[2]": {
       "h": "d06307d0ead4",
@@ -322,16 +322,16 @@
       "en": "Can I still share output and find old commands?"
     },
     "alt:warp:compat.body": {
-      "h": "f5d0cb5275e1",
-      "en": "**Old output stays within reach in both.** Ghostty’s release notes say the default history limit is 50 MB per terminal, and iTerm2 can search one command’s output on its own. Neither gives every command its own box."
+      "h": "87f6e6df8b3a",
+      "en": "**Old output stays within reach in both.** Ghostty keeps 50 MB of scrollback per terminal by default, and iTerm2 can search one command’s output on its own. Neither gives every command its own box."
     },
     "alt:warp:compat.evidence": {
-      "h": "a4422632d5b4",
-      "en": "Ghostty 1.4’s scrollback limit"
+      "h": "e3074cd876ff",
+      "en": "Ghostty’s scrollback limit"
     },
     "alt:warp:compat.table.takeaway": {
-      "h": "f910b5c3b567",
-      "en": "Neither app sends a link to your output, so copy the output itself to share an error."
+      "h": "6b4626ba26f1",
+      "en": "Neither app sends a link to your output, so **copy the output itself to share an error**."
     },
     "alt:warp:compat.table.col[0]": {
       "h": "fe183f82232a",
@@ -354,8 +354,8 @@
       "en": "50 MB of output per terminal by default"
     },
     "alt:warp:compat.table.row[0].c[2]": {
-      "h": "ecdcb9e1e9c2",
-      "en": "You select what one command printed."
+      "h": "b3558cbad36b",
+      "en": "You **select what one command printed** and copy it yourself."
     },
     "alt:warp:compat.table.row[1].c[0]": {
       "h": "4eca7b3cba55",
@@ -366,8 +366,8 @@
       "en": "Command history, with shell integration"
     },
     "alt:warp:compat.table.row[1].c[2]": {
-      "h": "98120c69b790",
-      "en": "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; your output is not in it."
+      "h": "5137b9afcb0a",
+      "en": "Its Share button makes a link such as iterm2:/command?c=date. The other person’s iTerm2 offers to run that command; **your output is not in it**."
     },
     "alt:warp:cred[0].text": {
       "h": "c4f6f318ecd8",
@@ -494,8 +494,8 @@
       "en": "Ghostty can select one command’s output. It has no blocks to filter or share. With shell integration installed, iTerm2 can select a command and its output and restrict Find and Filter to that region. It is a selection, not a Warp block."
     },
     "cmp:warp:row:search-output.note": {
-      "h": "d258f8fa9e95",
-      "en": "Warp can also search inside one block. Ghostty has had search since version 1.3. iTerm2 finds text in earlier output with Cmd+F."
+      "h": "03d5364837de",
+      "en": "Warp can also search inside one block. Ghostty has built-in output search. iTerm2 finds text in earlier output with Cmd+F."
     },
     "cmp:warp:row:split-panes.note": {
       "h": "de101764a2b5",
@@ -534,12 +534,12 @@
       "en": "Warp and Ghostty have Mac and Linux versions. iTerm2 has a Mac version only. We found no Linux version."
     },
     "cmp:warp:fb[0].love": {
-      "h": "471a2fa551fe",
-      "en": "One person calls it “the only terminal where I can actually edit a long command in place”. Another says connecting to their home server over SSH makes them “feel like a wizard”."
+      "h": "43775fa7c194",
+      "en": "**Editing long commands in place.** One person calls it “the only terminal where I can actually edit a long command in place”. Another says connecting to their home server over SSH makes them “feel like a wizard”."
     },
     "cmp:warp:fb[0].miss": {
-      "h": "02de4b99cab9",
-      "en": "A plain start. One person writes that “when i open a new tab in warp now it defaults to their agent and not my actual terminal”. Others left over memory use or an old requirement to sign in, which Warp has since dropped."
+      "h": "5c9a626c5a17",
+      "en": "**A plain start.** One person writes that “when i open a new tab in warp now it defaults to their agent and not my actual terminal”. Others left over memory use or an old requirement to sign in, which Warp has since dropped."
     },
     "cmp:warp:fb[0].q[0].text": {
       "h": "103758a1391f",
@@ -566,12 +566,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:warp:fb[1].love": {
-      "h": "bb3a6e62ea7d",
-      "en": "“Ghostty just feels fast, clean, and out of the way,” says one person who uses it as their main terminal at work. Another likes that their config file is “3 lines long”."
+      "h": "e981f3dc394c",
+      "en": "**Speed and simplicity.** “Ghostty just feels fast, clean, and out of the way,” says one person who uses it as their main terminal at work. Another likes that their config file is “3 lines long”."
     },
     "cmp:warp:fb[1].miss": {
-      "h": "a260b6180841",
-      "en": "Lower memory use and quicker starts on Linux. One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The first person said they’d reconsider after reading about version 1.4."
+      "h": "4417fee648ca",
+      "en": "**Lower memory use and quicker starts on Linux.** One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The first person said they’d reconsider after reading about recent updates."
     },
     "cmp:warp:fb[1].q[0].text": {
       "h": "ea74feafe183",
@@ -626,8 +626,8 @@
       "en": "Is Warp still closed source?"
     },
     "cmp:warp:qa[0][1]": {
-      "h": "3ce4d75b748a",
-      "en": "No. Its app is open source, mostly under the AGPL. Its cloud services aren’t."
+      "h": "d2cc56f603ad",
+      "en": "**No.** Its app is open source, mostly under the AGPL. Its cloud services aren’t."
     },
     "cmp:warp:qa[0][2]": {
       "h": "54a7c41545d2",
@@ -638,8 +638,8 @@
       "en": "Do I need a Warp account?"
     },
     "cmp:warp:qa[1][1]": {
-      "h": "850a0a02b270",
-      "en": "No. You can skip sign-up and use it as a terminal."
+      "h": "ca8724a24ef5",
+      "en": "**No.** You can skip sign-up and use it as a terminal."
     },
     "cmp:warp:qa[1][2]": {
       "h": "25fd8323c862",
@@ -650,8 +650,8 @@
       "en": "Can I get AI in the alternatives?"
     },
     "cmp:warp:qa[2][1]": {
-      "h": "3283dc07a486",
-      "en": "Yes, three ways. Run any coding agent inside Ghostty, or on a Mac add a mod that suggests commands. iTerm2 has its own AI chat and, with your own AI key and consent, can turn a plain-English request in its Composer into a suggested command. That suggestion is off by default."
+      "h": "a53f96f09fd7",
+      "en": "**Yes, three ways.** Run any coding agent inside Ghostty, or on a Mac add a mod that suggests commands. iTerm2 also has optional AI chat and Composer suggestions with your own AI key, off by default."
     },
     "cmp:warp:qa[2][2]": {
       "h": "9d1aad645598",
@@ -662,8 +662,8 @@
       "en": "Will my shell and dotfiles work?"
     },
     "cmp:warp:qa[3][1]": {
-      "h": "859e70025e02",
-      "en": "Usually. Ghostty runs any shell, and iTerm2 starts your login shell or a shell path you choose. Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else, such as Nushell."
+      "h": "2ac433f97082",
+      "en": "**Usually.** Ghostty runs any shell, and iTerm2 starts your login shell or a shell path you choose. Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else, such as Nushell."
     },
     "cmp:warp:qa[3][2]": {
       "h": "9f7d0237e8b7",
@@ -674,8 +674,8 @@
       "en": "Can the alternatives search old output?"
     },
     "cmp:warp:qa[4][1]": {
-      "h": "5bc7d3a4bb74",
-      "en": "Yes. Ghostty gained search in version 1.3. iTerm2 has had Cmd+F search, and with shell integration its Find can be restricted to one selected command’s output. Older complaints about missing search no longer apply."
+      "h": "6cf136e80bfe",
+      "en": "**Yes.** Both Ghostty and iTerm2 search earlier output, and with shell integration iTerm2 can restrict Find to one selected command’s output. Older complaints about missing search in Ghostty no longer apply."
     },
     "cmp:warp:qa[4][2]": {
       "h": "dc7254632cb2",
@@ -686,8 +686,8 @@
       "en": "What happens if I send an iTerm2 command link?"
     },
     "cmp:warp:qa[5][1]": {
-      "h": "b4c6250d73ca",
-      "en": "iTerm2 explains what the command will do and asks the other person whether to run it. It doesn’t show them the output you saw."
+      "h": "4a1b2b10dfe5",
+      "en": "**It offers to run the command, not show your output.** iTerm2 explains what the command will do and asks the other person whether to run it."
     },
     "cmp:warp:qa[5][2]": {
       "h": "1e2e37fcab4c",

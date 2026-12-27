@@ -357,6 +357,42 @@
       "h": "6c28bd25fb65",
       "en": "Hacker News, 2023"
     },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "en": "Amplitude and PostHog chart how often an event happens over time and break it down by a property. Amplitude’s free plan saves up to ten charts."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "en": "Amplitude and PostHog keep several charts together on one page you can share with teammates. In Amplitude, public links for people without an account need a Startups, Growth or Enterprise plan."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "en": "Match the step order and time window before comparing rates."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "en": "Amplitude and PostHog both have retention charts."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "en": "Amplitude and PostHog export a chart’s numbers as a CSV file."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "en": "Amplitude calls this Journeys. PostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "en": "No app here can replay a visit from before you turned recording on."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "en": "Amplitude and PostHog include feature flags on their free plans."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "7f5511f36779",
+      "en": "Check text and form fields separately before you record a form. Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear."
+    },
     "rev:posthog:note:behavioral-cohorts": {
       "h": "6037a0223dde",
       "en": "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20."
@@ -364,6 +400,10 @@
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
       "en": "Amplitude shows errors inside a recording and lets you chart them. PostHog also groups them into issues you can assign and resolve."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "en": "Both open one person and list their events. Amplitude groups them by session, newest first. PostHog also lets you search and filter them."
     },
     "rev:posthog:note:source-code": {
       "h": "47cc073dbfe0",

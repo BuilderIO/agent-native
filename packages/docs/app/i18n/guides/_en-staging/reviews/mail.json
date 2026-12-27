@@ -62,8 +62,8 @@
       "en": "**You can keep your address.** Our Mail page says you can use the Gmail account you already have."
     },
     "rev:mail:v.good[1]": {
-      "h": "70738c709809",
-      "en": "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply."
+      "h": "0d2fbfad038b",
+      "en": "**You can work from the keyboard.** Move through conversations with j and k or the arrow keys, and see the thread as you reply."
     },
     "rev:mail:v.bad[0]": {
       "h": "9ef6f9cfcc00",
@@ -178,8 +178,8 @@
       "en": "Can it catch a question I forgot to answer?"
     },
     "rev:mail:story:missed-questions.body": {
-      "h": "e8e74f89ad62",
-      "en": "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date.\n\nThe missing answer is a name.\n\nOur published example shows the mod pointing out an unanswered question. We haven’t tested it on real mail, so compare an important reply with the original before you send it."
+      "h": "00194a38c1e4",
+      "en": "**The Unanswered questions mod is designed to spot gaps in a draft.** Imagine someone asks how much a job will cost, when it will be ready and who signs off.\n\nYou give a price and a date, and the missing answer is a name. Our published example shows the mod pointing out that unanswered question.\n\nWe haven’t tested it on real mail, so compare an important reply with the original before you send it."
     },
     "rev:mail:story:missed-questions.img[0].alt": {
       "h": "c81159ba8829",
@@ -190,8 +190,8 @@
       "en": "Can I read mail beside the list?"
     },
     "rev:mail:story:reading-pane.body": {
-      "h": "b4a4c3eda658",
-      "en": "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nIn our published example, the optional Split Reading Pane mod keeps Agent-Native Mail’s inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list.\n\nWe haven’t tried the mod."
+      "h": "8c5436908ee9",
+      "en": "**Yes, and Gmail can already do it.** Turn on the reading pane in Gmail’s Inbox settings if that’s all you need.\n\nThe optional Split Reading Pane mod keeps the inbox on the left and opens a conversation on the right. The sender and subject take up two short lines in the list, and we haven’t tried the mod."
     },
     "rev:mail:story:reading-pane.img[0].alt": {
       "h": "9d304311e419",
@@ -268,6 +268,66 @@
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
       "en": "Agent-Native Mail"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "en": "Gmail’s phone app has an All inboxes view. On a computer, you switch between accounts. Agent-Native Mail joins several Gmail accounts in one inbox."
+    },
+    "rev:mail:note:search-mail": {
+      "h": "677e2af11289",
+      "en": "Gmail searches by sender, by subject line and by words inside messages. Agent-Native Mail searches across every connected inbox with one query."
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "en": "In Gmail you attach files when composing, and you can download attachments you receive. Agent-Native Mail attaches files while you write, and lets you download what you receive."
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "en": "In Gmail, turn on the reading pane in the Inbox settings. In Agent-Native Mail, there’s the Split Reading Pane mod. A published picture shows it, but we haven’t tried it."
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "en": "Agent-Native Mail keeps your Gmail labels and adds labels of its own, each with its own tab."
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "en": "Gmail has set tabs such as Promotions and Social. Agent-Native Mail has an Add Split button for making your own."
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "en": "Gmail uses filters. Agent-Native Mail sorts mail with rules you describe in plain words, including labelling and archiving."
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "en": "Agent-Native Mail snoozes a message until a time you pick."
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "en": "Agent-Native Mail sends later at a time you pick."
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "en": "Gmail works offline in Chrome once you turn it on. Agent-Native Mail needs a connection. We found no offline mode in it."
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "en": "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask."
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "en": "Many Gmail shortcuts are off until you turn them on in Settings. In Agent-Native Mail, j and k or the arrow keys move through conversations."
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "en": "Agent-Native Mail can copy a link to a conversation."
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "en": "Gmail has its own Android and iPhone apps. Agent-Native Mail has no phone app of its own."
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "en": "Our Mail page says you can keep using your Gmail account."
     },
     "orig:gmail:plans": {
       "h": "d1ad841e7c71",

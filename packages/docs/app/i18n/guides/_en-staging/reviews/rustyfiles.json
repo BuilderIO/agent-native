@@ -461,6 +461,46 @@
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
     },
+    "rev:rustyfiles:note:search-files": {
+      "h": "3ca69d7ce25d",
+      "en": "Finder finds files by name and by words inside them. RustyFiles searches file names, not the words inside files."
+    },
+    "rev:rustyfiles:note:make-and-open-zip-files": {
+      "h": "bf3c3d204584",
+      "en": "Finder: It makes and opens ZIP files. RustyFiles: It leaves linked files out of the ZIPs it makes."
+    },
+    "rev:rustyfiles:note:color-tags": {
+      "h": "5531c1b3c674",
+      "en": "RustyFiles: It uses the same ones."
+    },
+    "rev:rustyfiles:note:rename-many-files-at-once": {
+      "h": "097ea37cf835",
+      "en": "RustyFiles: It warns you about clashes."
+    },
+    "rev:rustyfiles:note:airdrop": {
+      "h": "c628820c8ab4",
+      "en": "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop."
+    },
+    "rev:rustyfiles:note:smart-folders": {
+      "h": "adf41c6cab11",
+      "en": "RustyFiles: It opens Smart Folders you create in Finder."
+    },
+    "rev:rustyfiles:note:run-the-desktop-and-its-icons": {
+      "h": "b2dbe0bc5eb5",
+      "en": "RustyFiles: Only its Windows version can."
+    },
+    "rev:rustyfiles:note:see-whats-filling-your-disk": {
+      "h": "a17e4acbdd13",
+      "en": "Finder: It can show folder sizes and sort by them once you turn on Calculate all sizes. RustyFiles adds up how much space every file and folder takes."
+    },
+    "rev:rustyfiles:note:compare-two-folders": {
+      "h": "120dc34b52b3",
+      "en": "RustyFiles needs the Compare folders mod for this."
+    },
+    "rev:rustyfiles:note:copy-move-delete": {
+      "h": "cb2234eda360",
+      "en": "Both copy, move, rename and delete files, and deleted files go to the Trash. In RustyFiles you do this between its two panels."
+    },
     "orig:finder:plans": {
       "h": "f55277071a8e",
       "en": "Finder comes with every Mac. There’s nothing to buy."

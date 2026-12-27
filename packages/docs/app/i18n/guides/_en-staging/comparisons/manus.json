@@ -2,16 +2,16 @@
   "slug": "manus",
   "units": {
     "alt:manus:lead": {
-      "h": "bb6bb8e0609f",
-      "en": "**Thinking of leaving Manus: do you want it to keep working after you close your laptop, or would you rather choose the computer it runs on?** Manus keeps working on a research job in the cloud while your laptop is closed. Hermes Agent and OpenClaw run on a computer you choose, so that machine has to stay on."
+      "h": "d4acbe92a6ed",
+      "en": "Manus runs research jobs in the cloud while your laptop is closed. If you switch to an open-source assistant you run yourself, **can it keep working on a schedule without Manus’s credit bills?**"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
       "en": "Manus is the hosted option: it works in a cloud browser, you can watch or take over, and you can edit its slides before you download them. Hermes Agent and OpenClaw run on a computer you choose, so anything they do on a schedule only happens while that machine is on.\n\nWhat differs day to day is who keeps the machine running, who pays for the model, and how much setup you take on yourself."
     },
     "alt:manus:orig.intro": {
-      "h": "55e3d517734e",
-      "en": "Manus is a hosted assistant. Its guide shows it planning a job and working through it on a cloud computer."
+      "h": "d7ffc49db094",
+      "en": "Manus runs research jobs on a cloud computer, so **tasks keep going after you close your laptop**."
     },
     "alt:manus:orig.slides[0].alt": {
       "h": "76317f1cf4f5",
@@ -98,8 +98,8 @@
       "en": "Manus on PowerPoint files"
     },
     "alt:manus:app:hermes-agent.intro": {
-      "h": "3a70524bdead",
-      "en": "Hermes Agent is an open-source assistant you run yourself. Its makers say it can run a model on your own computer, with no account and no paid key to arrange first."
+      "h": "795f1812d6aa",
+      "en": "Hermes Agent is an open-source assistant you run yourself, and its makers say it **runs local models with no account or paid key**."
     },
     "alt:manus:app:hermes-agent.slides[0].alt": {
       "h": "7ecb3a4558fb",
@@ -178,8 +178,8 @@
       "en": "Hermes Agent on browser automation"
     },
     "alt:manus:app:openclaw.intro": {
-      "h": "51e1a7d917a6",
-      "en": "OpenClaw is an open-source assistant you run yourself. Its documentation lists WhatsApp among the chat apps supported by the full version."
+      "h": "2ee3515c987b",
+      "en": "OpenClaw is an open-source assistant you run yourself, **built for small recurring chores and your own editable memory files**."
     },
     "alt:manus:app:openclaw.slides[0].alt": {
       "h": "a14abee8aca8",
@@ -210,8 +210,8 @@
       "en": "**Model bills can add up quickly.** One person’s first try with a top model cost about $500. Set a spending limit first."
     },
     "alt:manus:app:openclaw.rev.bad[1]": {
-      "h": "333429f9f846",
-      "en": "**Check its permissions before you start.** OpenClaw’s guide says even “Ask me” lets it change files in its working folder."
+      "h": "980ba2f5772e",
+      "en": "**Check its permissions before you start.** OpenClaw says even “Ask me” lets it change files in its working folder."
     },
     "alt:manus:app:openclaw.rev.bad[2]": {
       "h": "95b76e63fe87",
@@ -450,12 +450,12 @@
       "en": "Manus runs in the cloud. We couldn’t confirm whether it can use a model on your own computer."
     },
     "cmp:manus:fb[0].love": {
-      "h": "921313c7f15e",
-      "en": "Exploring ideas and making reports. One person used it for that “for months”."
+      "h": "6552cb359474",
+      "en": "**Exploring ideas and making reports.** One person used it for that “for months”."
     },
     "cmp:manus:fb[0].miss": {
-      "h": "afda06865f21",
-      "en": "A lower price. One person says it “ends up being expensive”."
+      "h": "249197009f09",
+      "en": "**A lower price.** One person says it “ends up being expensive”."
     },
     "cmp:manus:fb[0].q[0].text": {
       "h": "7a3a4301c4aa",
@@ -474,12 +474,12 @@
       "en": "Hacker News, 2026"
     },
     "cmp:manus:fb[1].love": {
-      "h": "04817b7a3843",
-      "en": "Small daily chores and a memory they own. One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”.\n\nAnother keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”."
+      "h": "e4e00879b075",
+      "en": "**Small daily chores and a memory they own.** One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”.\n\nAnother keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”."
     },
     "cmp:manus:fb[1].miss": {
-      "h": "763de9dd0200",
-      "en": "Reliability and restraint. One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”."
+      "h": "0428196ecdc6",
+      "en": "**Reliability and restraint.** One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”."
     },
     "cmp:manus:fb[1].q[0].text": {
       "h": "4107fe4e7e36",
@@ -518,8 +518,8 @@
       "en": "Is OpenClaw really free?"
     },
     "cmp:manus:qa[0][1]": {
-      "h": "02bd1e07dd14",
-      "en": "The app is free. A hosted model can charge by usage. Running a model on your own computer avoids that bill."
+      "h": "e90fc58280b6",
+      "en": "**The app is free.** A hosted model can charge by usage, while running a model on your own computer avoids that bill."
     },
     "cmp:manus:qa[0][2]": {
       "h": "94c548706ca2",
@@ -530,8 +530,8 @@
       "en": "Is it safe to give OpenClaw my email?"
     },
     "cmp:manus:qa[1][1]": {
-      "h": "534cab9beb0e",
-      "en": "Be careful. A web page or message can contain instructions meant to trick an AI. Start with a separate account that holds nothing important, and don’t give it a way to pay."
+      "h": "590646f7e437",
+      "en": "**Be careful.** A web page or message can contain instructions meant to trick an AI. Start with a separate account that holds nothing important, and don’t give it a way to pay."
     },
     "cmp:manus:qa[1][2]": {
       "h": "6acd1f1ad09b",
@@ -542,8 +542,8 @@
       "en": "Is it safe to give Hermes Agent access to my computer?"
     },
     "cmp:manus:qa[2][1]": {
-      "h": "8af066532828",
-      "en": "Hermes Agent can run commands and edit files. A page or message could trick it into doing something you didn’t ask for. Keep command approvals on and limit access to the files the job needs."
+      "h": "35ebf4b2790a",
+      "en": "**Keep command approvals on.** Hermes Agent can run commands and edit files, and a page or message could trick it. Limit access to the files the job needs."
     },
     "cmp:manus:qa[2][2]": {
       "h": "97141e35a878",
@@ -554,8 +554,8 @@
       "en": "Can OpenClaw work while my laptop is asleep?"
     },
     "cmp:manus:qa[3][1]": {
-      "h": "5f974c6bdee1",
-      "en": "Not on that laptop. Run it on a computer or server that stays on."
+      "h": "9aeacdf83652",
+      "en": "**Not on that laptop.** Run it on a computer or server that stays on."
     },
     "cmp:manus:qa[3][2]": {
       "h": "624a8a419ac1",
@@ -566,8 +566,8 @@
       "en": "Does OpenClaw use my own Chrome logins?"
     },
     "cmp:manus:qa[4][1]": {
-      "h": "7867be307a3b",
-      "en": "Only if you choose that. By default it uses its own separate browser. If you connect your own Chrome through the extension, it won’t ask each time."
+      "h": "460bd3bcc1e0",
+      "en": "**Only if you choose that.** By default it uses its own separate browser. If you connect your own Chrome through the extension, it won’t ask each time."
     },
     "cmp:manus:qa[4][2]": {
       "h": "fb15251283c6",
@@ -578,8 +578,8 @@
       "en": "Is Manus still owned by Meta?"
     },
     "cmp:manus:qa[5][1]": {
-      "h": "6a44a605a4a9",
-      "en": "No. Manus confirmed on September 1, 2026 that it’s an independent company again."
+      "h": "a66a53a2cf35",
+      "en": "**No.** Manus confirmed on September 1, 2026 that it’s an independent company again."
     },
     "cmp:manus:qa[5][2]": {
       "h": "3d9552bea55a",

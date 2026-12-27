@@ -313,6 +313,10 @@
       "h": "816df8a68d4a",
       "en": "GitHub, 2025"
     },
+    "rev:helio:note:cut-clips": {
+      "h": "17d64408c1fe",
+      "en": "Ableton Live lets you split, trim and move audio on the timeline. Helio works with notes, not recordings."
+    },
     "rev:helio:note:loops": {
       "h": "39098eb5be96",
       "en": "Helio can repeat a stretch of the piece while you work on it."

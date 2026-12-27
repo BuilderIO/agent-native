@@ -501,6 +501,14 @@
       "h": "648ef51ac3d6",
       "en": "Hacker News, November 2026"
     },
+    "rev:wordcraft:note:word-files": {
+      "h": "99224435edcc",
+      "en": "Both can open, edit and save .docx files."
+    },
+    "rev:wordcraft:note:print": {
+      "h": "ee7f8a78391a",
+      "en": "In Chrome, WordCraft printed pages 2 and 3 to a PDF. In Agent-Native Desktop, pressing Print did nothing. Word offered a page range, but we didn’t print from it."
+    },
     "rev:wordcraft:note:live-coauthoring": {
       "h": "8270aa0eb8f9",
       "en": "In Word, several people can type in one shared document. In WordCraft, you take turns editing copies."

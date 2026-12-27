@@ -2,16 +2,16 @@
   "slug": "finder",
   "units": {
     "alt:finder:lead": {
-      "h": "c25f705af3c9",
-      "en": "**Which one makes sorting between folders easier, without juggling more windows?** In Finder you switch tabs or line up two windows to see the other folder, while RustyFiles and muCommander put two folders in one window."
+      "h": "b40ae3195ba9",
+      "en": "Sorting between folders in Finder means switching tabs or lining up two windows. **Can a dual-pane file manager make that faster without giving up Finder’s Mac integration?**"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "en": "Finder, RustyFiles and muCommander all work with your existing folders. **RustyFiles and muCommander also let you browse a ZIP like a folder** without unpacking it first."
     },
     "alt:finder:orig.intro": {
-      "h": "279da0fc6f0c",
-      "en": "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows."
+      "h": "0ab7f89e321b",
+      "en": "Finder comes with every Mac and ties directly into **iCloud, AirDrop, Quick Look and Smart Folders**."
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",
@@ -30,8 +30,8 @@
       "en": "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows."
     },
     "alt:finder:orig.rev.good[0]": {
-      "h": "abdfa940c093",
-      "en": "**You can look without opening.** Apple’s Quick Look guide says to select the file and press Space for a preview."
+      "h": "a511f86027b5",
+      "en": "**You can look without opening.** Select any file and press Space to preview it with Quick Look."
     },
     "alt:finder:orig.rev.good[1]": {
       "h": "21db38a7cc16",
@@ -102,8 +102,8 @@
       "en": "Apple on opening ZIP files"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "1a9e86bac3f8",
-      "en": "**RustyFiles is the better pick for sorting and renaming lots of files**, but its Mac app is still a beta, so check what it copies."
+      "h": "5784d4e77d06",
+      "en": "RustyFiles is a free, open-source file manager with **two folders in one window, ZIP browsing and batch rename**."
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -206,8 +206,8 @@
       "en": "Does RustyFiles update itself?"
     },
     "alt:finder:app:rustyfiles.rev.qa[1].a": {
-      "h": "74b336f73aa4",
-      "en": "**Not the Agent-Native version.** RustyFiles’ guide says the Mac download checks for updates, but the Agent-Native version turns off automatic checks, so look in Apps & Mods (called Store in older versions) for a newer version."
+      "h": "2b4e9e6b1856",
+      "en": "**Not the Agent-Native version.** RustyFiles says its Mac download checks for updates, but the Agent-Native version turns off automatic checks, so look in Apps & Mods for a newer version."
     },
     "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
       "h": "fab8f7a1b718",
@@ -230,8 +230,8 @@
       "en": "The rename code"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "cd24e34157a9",
-      "en": "**muCommander suits anyone who moves files between folders and servers all day**, as long as they can relearn a few Finder habits."
+      "h": "ebb1b3bbb108",
+      "en": "muCommander is a free, open-source dual-pane file manager with **built-in folder comparison and server connections**."
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -366,12 +366,12 @@
       "en": "See all timings"
     },
     "cmp:finder:gridIntro": {
-      "h": "fb968685acaa",
-      "en": "All three cover everyday work.\n\n**RustyFiles is better for handling a lot of files at once.** muCommander is **better for moving files between two folders and connecting to a server**. Finder is **better connected to iCloud and the rest of your Mac**."
+      "h": "24ab6d28976e",
+      "en": "All three cover everyday copying, moving and renaming. **RustyFiles and muCommander put two folders side by side and open ZIPs without unpacking**, while Finder stays best connected to iCloud, AirDrop and the rest of your Mac."
     },
     "cmp:finder:takeaway": {
-      "h": "5b01223a60a1",
-      "en": "Which one is best depends on what you do with your files.\n\nStay with Finder if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\nAdd RustyFiles if you sort photos, deliver projects or often work between two folders. **Add it, don’t switch to it.**\n\nAdd muCommander if you move files between folders all day or connect to servers. **Comparing two folders is built in.** It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it."
+      "h": "fb590f7beef9",
+      "en": "**Stay with Finder** if it does what you need, you live in iCloud, or your Mac runs anything older than macOS 26.\n\n**Add RustyFiles alongside Finder** if you sort photos, deliver projects or often work between two folders. Keep a backup and check copies while the Mac app is in beta.\n\n**Add muCommander** if you move files between folders all day, compare folders or connect to servers. It isn’t in Apps & Mods.\n\nLook at ForkLift if you want two panes from a longer-established Mac app and don’t mind paying. It isn’t in Apps & Mods and we haven’t graded it."
     },
     "cmp:finder:method": {
       "h": "e3e3c7282269",
@@ -481,9 +481,13 @@
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
     },
-    "cmp:finder:fb[1].take": {
-      "h": "aa38c163e627",
-      "en": "**Choose RustyFiles if you often make ZIPs of large photo folders.** Choose muCommander if you work between two folders or connect to servers. Stay with Finder if iCloud and the rest of macOS matter most, if you mostly unpack ZIPs, or if your projects contain linked files or programs."
+    "cmp:finder:fb[1].love": {
+      "h": "e26e9db5a299",
+      "en": "**Fast photo thumbnails.** One reviewer on Windows said thumbnails appeared almost instantly while scrolling a large photo folder."
+    },
+    "cmp:finder:fb[1].miss": {
+      "h": "0c0724995826",
+      "en": "**Reliable drag-and-drop.** One Windows 11 user reported that starting a drag on files or folders intermittently fails."
     },
     "cmp:finder:fb[1].q[0].text": {
       "h": "ecd655053235",
@@ -526,8 +530,8 @@
       "en": "Is RustyFiles safe?"
     },
     "cmp:finder:qa[1][1]": {
-      "h": "a69cddf7b4cd",
-      "en": "Its source is public and it doesn’t need an account. Download it only from Apps & Mods, rustyfiles.com, its GitHub page or another source its GitHub page lists. Its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner."
+      "h": "7b9184c51b62",
+      "en": "**Yes, if you download it from an official source.** Its source is public and it doesn’t need an account. Download it only from Apps & Mods, rustyfiles.com or its GitHub page, because its maker warns that rustyfiles.org hands out a copy with a hidden cryptocurrency miner."
     },
     "cmp:finder:qa[1][2]": {
       "h": "5b3be13b29bd",
@@ -538,8 +542,8 @@
       "en": "Will RustyFiles replace Finder?"
     },
     "cmp:finder:qa[2][1]": {
-      "h": "a6e34445a1db",
-      "en": "Not completely. RustyFiles opens in its own window beside Finder, and its version of the desktop is only on Windows for now."
+      "h": "9df822b3f80e",
+      "en": "**Not completely.** RustyFiles opens in its own window beside Finder, and its version of the desktop is only on Windows for now."
     },
     "cmp:finder:qa[2][2]": {
       "h": "c91df2b7c053",
@@ -550,8 +554,8 @@
       "en": "Will my tags and folders stay the same?"
     },
     "cmp:finder:qa[3][1]": {
-      "h": "a982898d2404",
-      "en": "Yes. Finder and RustyFiles show the same files and the same tags. Nothing is imported or moved. muCommander’s code shows that it can copy existing Mac color tags. You set them in Finder."
+      "h": "3a4c78611b9a",
+      "en": "**Yes.** Finder and RustyFiles show the same files and the same tags, with nothing imported or moved. muCommander’s code shows it can copy existing Mac color tags, though you still set them in Finder."
     },
     "cmp:finder:qa[3][2]": {
       "h": "c91df2b7c053",
@@ -562,8 +566,8 @@
       "en": "Can I look inside a ZIP before unpacking it?"
     },
     "cmp:finder:qa[4][1]": {
-      "h": "74c5fc60a4c9",
-      "en": "Yes, in RustyFiles and muCommander. Double-click the ZIP to browse it like a folder."
+      "h": "68653ea66404",
+      "en": "**Yes, in RustyFiles and muCommander.** Double-click the ZIP to browse it like a folder."
     },
     "cmp:finder:qa[4][2]": {
       "h": "c91df2b7c053",
@@ -574,8 +578,8 @@
       "en": "Can I use AirDrop from RustyFiles?"
     },
     "cmp:finder:qa[5][1]": {
-      "h": "a4d5557191dd",
-      "en": "Not from the copy in Apps & Mods, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it."
+      "h": "afd51bda621a",
+      "en": "**Not from the copy in Apps & Mods**, which has nearby sharing switched off. In the maker’s own Mac download, AirDrop shows under Send with Ferry when you right-click a file. We didn’t send a file with it."
     },
     "cmp:finder:qa[5][2]": {
       "h": "6e36aea99143",
@@ -586,8 +590,8 @@
       "en": "Does RustyFiles work on older Macs?"
     },
     "cmp:finder:qa[6][1]": {
-      "h": "51ce5bae9bc4",
-      "en": "It needs macOS 26 or later."
+      "h": "8039b1feca0c",
+      "en": "**No, it needs macOS 26 or later.**"
     },
     "cmp:finder:qa[6][2]": {
       "h": "c91df2b7c053",

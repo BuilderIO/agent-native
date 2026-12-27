@@ -6,8 +6,8 @@
       "en": "Can a free alternative to Acrobat **remove a client’s name from a PDF for good**, even from hidden picture descriptions?"
     },
     "alt:acrobat:overview": {
-      "h": "c7ea2925d30b",
-      "en": "**Organize pages gives you a thumbnail of each page** in Acrobat Pro and PdfCraft for Mac, so you can spot an upside-down scan or a duplicate. ONLYOFFICE opens PDFs in the same app as Word files. Agent-Native installs PdfCraft’s web edition, which runs on your computer."
+      "h": "f805dd6a3bfd",
+      "en": "PdfCraft handles everyday reading, combining and organizing locally without an account, while ONLYOFFICE opens PDFs alongside Word files and edits text for free. **Acrobat still leads on trusted signing timestamps** and careful redaction."
     },
     "alt:acrobat:orig.intro": {
       "h": "335a39833c95",
@@ -54,8 +54,8 @@
       "en": "**The monthly price comes with a yearly commitment.** Check your plan’s cancellation terms before you subscribe."
     },
     "alt:acrobat:orig.rev.bad[2]": {
-      "h": "a5a63cd4907c",
-      "en": "**Redacting can change more than you expect.** Acrobat Pro kept the photo under a label but removed nearby words on other pages. With the default cleanup on, most pages of the book lost selectable text."
+      "h": "f7212d45b151",
+      "en": "**Redacting can change more than you expect.** Acrobat Pro kept the photo under a label, but removed nearby words on other pages and stripped selectable text from most pages when default cleanup stayed on."
     },
     "alt:acrobat:orig.rev.q[0].text": {
       "h": "22a314c914dd",
@@ -154,74 +154,86 @@
       "en": "The cover of Earth at Night in PdfCraft."
     },
     "alt:acrobat:app:pdfcraft.slides[6].alt": {
-      "h": "8112a444e42a",
-      "en": "Page thumbnails in PdfCraft’s Organize pages view."
+      "h": "6223291c6f26",
+      "en": "Four made-up FieldGuide.pdf pages in PdfCraft’s Organize pages view, with page 2 selected and rotate and delete controls ready beneath the thumbnail."
     },
     "alt:acrobat:app:pdfcraft.slides[6].clip.alt": {
-      "h": "8112a444e42a",
-      "en": "Page thumbnails in PdfCraft’s Organize pages view."
+      "h": "6223291c6f26",
+      "en": "Four made-up FieldGuide.pdf pages in PdfCraft’s Organize pages view, with page 2 selected and rotate and delete controls ready beneath the thumbnail."
     },
     "alt:acrobat:app:pdfcraft.slides[7].alt": {
-      "h": "23884d1c08c4",
-      "en": "Redacting part of a PDF page in PdfCraft."
+      "h": "ab08c747d41a",
+      "en": "PdfCraft’s Redact a PDF tools marking a sample code line on a made-up text-only RedactionExample.pdf page."
+    },
+    "alt:acrobat:app:pdfcraft.slides[7].caption": {
+      "h": "33180d56f036",
+      "en": "PdfCraft marks text cleanly on a text-only page, but in our Earth at Night test blacking out text erased a photo on the same page."
     },
     "alt:acrobat:app:pdfcraft.slides[7].clip.alt": {
-      "h": "23884d1c08c4",
-      "en": "Redacting part of a PDF page in PdfCraft."
+      "h": "ab08c747d41a",
+      "en": "PdfCraft’s Redact a PDF tools marking a sample code line on a made-up text-only RedactionExample.pdf page."
     },
     "alt:acrobat:app:pdfcraft.rev.intro": {
       "h": "cba597f395d9",
       "en": "If you mainly combine reports or rearrange pages, you’ll recognize the controls in PdfCraft for Mac. The Agent-Native version is the web edition, which runs locally without an account."
     },
     "alt:acrobat:app:pdfcraft.rev.good[0]": {
-      "h": "bdd857fca181",
-      "en": "**Long documents are easy to navigate.** Combining two PDFs with PdfCraft’s command-line tool gives each its own bookmark."
+      "h": "b56914ff6e17",
+      "en": "**Long documents are easy to navigate.** Combining two PDFs gives each its own bookmark while keeping its inner bookmarks underneath."
     },
     "alt:acrobat:app:pdfcraft.rev.good[1]": {
-      "h": "7fb034a4d912",
-      "en": "**You can work offline.** PdfCraft’s desktop app doesn’t require an upload or an account."
+      "h": "7b48f5b61c2b",
+      "en": "**You can work offline.** PdfCraft runs locally without an upload or an account."
     },
     "alt:acrobat:app:pdfcraft.rev.good[2]": {
       "h": "4e391396adfb",
       "en": "**The version Get installs saves a copy in Downloads.** It kept our page deletion even in a PDF it had repaired, leaving the original alone."
     },
     "alt:acrobat:app:pdfcraft.rev.good[3]": {
-      "h": "3d3be166da9a",
-      "en": "**You can fill in ordinary forms.** Answers saved with PdfCraft’s command-line tool appeared in another reader, but we didn’t check them in Acrobat."
+      "h": "92895342775b",
+      "en": "**You can fill in ordinary forms.** Saved answers appeared in another PDF reader, though we didn’t check them in Acrobat."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[0]": {
-      "h": "dd47c0466437",
-      "en": "**Don’t rely on it to redact private details.** Blacking out a label in PdfCraft for Mac erased the entire photo behind it. In a copy made with its command-line tool, the word survived in hidden picture descriptions even after cleanup."
+      "h": "6bc5c826b2b9",
+      "en": "**Don’t rely on it to redact private details.** Blacking out a label erased the photo behind it in the Mac app, and the word still survived in hidden picture descriptions even after cleanup."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[1]": {
-      "h": "f80f642f704b",
-      "en": "**Try your printer first.** One person got color pages with grayscale switched on. Another got A3 paper instead of A4."
+      "h": "a5108ee70073",
+      "en": "**Try your printer first.** One person got color pages with grayscale on, and another got A3 paper instead of A4."
     },
     "alt:acrobat:app:pdfcraft.rev.bad[2]": {
-      "h": "c372a54f8fba",
-      "en": "**Small text edits can disturb the layout.** Replacing a word with PdfCraft’s command-line tool can shift bullets and indents on the page."
+      "h": "f7adedc80d65",
+      "en": "**Small text edits can disturb the layout.** Replacing a word shifted bullets and indents on one page."
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].text": {
+      "h": "091afdad6c38",
+      "en": "PdfCraft works well enough for me that I cancelled my subscription"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "alt:acrobat:app:pdfcraft.rev.q[1].text": {
       "h": "f4542893f0fa",
       "en": "it's like adobe acrobat but it's free and open source and works on linux"
     },
-    "alt:acrobat:app:pdfcraft.rev.q[0].source": {
+    "alt:acrobat:app:pdfcraft.rev.q[1].source": {
       "h": "3b4cf2f27654",
       "en": "Linux app store reviews, 2026"
     },
-    "alt:acrobat:app:pdfcraft.rev.q[1].text": {
+    "alt:acrobat:app:pdfcraft.rev.q[2].text": {
       "h": "370ada0f7eed",
       "en": "Since 0.23.0 page content renders soft. 0.22.0 with the same file and zoom is sharp, so I went back to 0.22.0 for now."
     },
-    "alt:acrobat:app:pdfcraft.rev.q[1].source": {
+    "alt:acrobat:app:pdfcraft.rev.q[2].source": {
       "h": "8bdfbd742036",
       "en": "GitHub, 2026"
     },
-    "alt:acrobat:app:pdfcraft.rev.q[2].text": {
+    "alt:acrobat:app:pdfcraft.rev.q[3].text": {
       "h": "b48da6e4ea44",
       "en": "but it would be convenient if the print in grayscale works fine"
     },
-    "alt:acrobat:app:pdfcraft.rev.q[2].source": {
+    "alt:acrobat:app:pdfcraft.rev.q[3].source": {
       "h": "7aa3e8b971bb",
       "en": "GitHub, 2026, on printing in gray"
     },
@@ -230,8 +242,8 @@
       "en": "Does printing work in PdfCraft?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].a": {
-      "h": "6a8d5ef4dd0b",
-      "en": "**It depends on where you run it.** The web edition opened the print window in Chrome, but in Agent-Native Desktop nothing happened when we pressed Print. One person got color with grayscale switched on, until they chose mono in the printer’s own settings. Print two pages of something real first."
+      "h": "46bbff2d5370",
+      "en": "**It depends on where you run it.** The web edition opened Chrome’s print dialog, but nothing happened when we pressed Print in Agent-Native Desktop.\n\nOne person also got color with grayscale switched on until they chose mono in the printer’s own settings, so print two real pages first."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[0].sources[0]": {
       "h": "6da08c1399d6",
@@ -258,8 +270,8 @@
       "en": "Will a form I fill in with PdfCraft open for the other person?"
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].a": {
-      "h": "aad06d41b97b",
-      "en": "Answers saved with PdfCraft’s command-line tool showed up in MuPDF, another PDF reader. **We didn’t check those answers in Acrobat.** If the recipient uses Acrobat, reopen the form there before sending it."
+      "h": "40e5439bc0bc",
+      "en": "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**. If the recipient uses Acrobat, reopen the form there before sending it."
     },
     "alt:acrobat:app:pdfcraft.rev.qa[2].sources[0]": {
       "h": "57003d5f0fb4",
@@ -286,40 +298,40 @@
       "en": "If you want one desktop app for Word files and PDFs, ONLYOFFICE keeps both in one place, with text editing built into its PDF Editor."
     },
     "alt:acrobat:app:onlyoffice.rev.good[0]": {
-      "h": "a65d9873975e",
-      "en": "**It edits the words in a PDF, free.** Its makers say the Edit Text option is in the Community Edition build, and you edit text inside marked-up text boxes."
+      "h": "6a9dc9dc6931",
+      "en": "**It edits the words in a PDF for free.** ONLYOFFICE says Edit Text is in the free Community Edition, letting you change words inside text boxes."
     },
     "alt:acrobat:app:onlyoffice.rev.good[1]": {
-      "h": "b0143e06d8e7",
-      "en": "**Pages are easy to put right.** You can drag thumbnails to change their order, insert and delete pages, and copy pages from one PDF into another."
+      "h": "dd143bca0e62",
+      "en": "**Pages are easy to put right.** Drag thumbnails to reorder pages, insert or delete them, and copy pages between PDFs."
     },
     "alt:acrobat:app:onlyoffice.rev.good[2]": {
-      "h": "422cbc18e835",
-      "en": "**Redaction is built in.** Its Redact tab blacks out text and whole pages, finds every match of a word, and removes hidden data when you save."
+      "h": "78298b915138",
+      "en": "**Redaction is built in.** ONLYOFFICE says its Redact tab blacks out text or pages, finds every match and removes hidden data when you save."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[0]": {
-      "h": "91ea220ef820",
-      "en": "**Reading a scan takes an extra plugin, and it does not run in the PDF Editor.** The scan reader its makers document belongs to Document Editor only and pulls text from a picture into a document. It does not add a searchable layer inside the PDF, so scanned PDFs stay made of pictures."
+      "h": "1e9811fee51a",
+      "en": "**Reading a scan won’t make a PDF searchable.** ONLYOFFICE’s OCR plugin runs in Document Editor only, pulling text from a picture into a document rather than adding a text layer to the PDF."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[1]": {
-      "h": "d6c66f01ecfa",
-      "en": "**Signing is a picture, as far as its help shows.** You draw, type or upload a signature. We found no maker page about signing a PDF with a certificate or a trusted timestamp."
+      "h": "736a9904c69a",
+      "en": "**Signing is a picture, not a certificate.** You can draw, type or upload a signature, with no documented support for certificate signatures or trusted timestamps."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[2]": {
-      "h": "f23b9df9fd7d",
-      "en": "**Deleting a page in ONLYOFFICE won’t keep it secret.** Every saved PDF we checked still contained the complete original, so the deleted page could be recovered."
+      "h": "cab057112fd9",
+      "en": "**Deleting a page won’t keep it secret.** Every saved PDF we checked still contained the complete original, so the deleted page could be recovered."
     },
     "alt:acrobat:app:onlyoffice.rev.bad[3]": {
-      "h": "2ba3bfdaa900",
-      "en": "**Working on a PDF together takes more setup.** Files on your computer open without an account, but shared editing needs a cloud account or your own server."
+      "h": "59a834d3fcb1",
+      "en": "**Working on a PDF together takes setup.** Local files open without an account, while shared editing needs a cloud account or your own server."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].q": {
       "h": "78329bf2ce86",
       "en": "Can ONLYOFFICE remove a name for good?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].a": {
-      "h": "06bb022fc913",
-      "en": "**Use its Redact tab, not a black box.** Its makers say you can black out visible text and pages and strip hidden data such as metadata, comments and embedded files. Find & Redact can mark every match of the word at once."
+      "h": "7a78b0d596a1",
+      "en": "**Use its Redact tab, not a black box.** ONLYOFFICE says it blacks out visible text and pages, finds every match and strips hidden data such as metadata and comments."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[0].sources[0]": {
       "h": "23c140cc6ff3",
@@ -330,8 +342,8 @@
       "en": "Can ONLYOFFICE make a scan searchable?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[1].a": {
-      "h": "5ebc1a1d3184",
-      "en": "**No, not inside the PDF.** Its documented scan reader is a plugin for Document Editor only. It extracts text from a picture (.png or .jpg) into a document. It does not add a searchable layer to a scanned PDF."
+      "h": "882cc5435f28",
+      "en": "**No, not inside the PDF.** ONLYOFFICE’s OCR plugin runs in Document Editor only and pulls text from a picture into a document rather than adding a searchable layer to a scanned PDF."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[1].sources[0]": {
       "h": "dd53bc64bba8",
@@ -346,8 +358,8 @@
       "en": "Does ONLYOFFICE need an account or payment?"
     },
     "alt:acrobat:app:onlyoffice.rev.qa[2].a": {
-      "h": "62cb6513957e",
-      "en": "**No for local files.** The desktop editors are a free office suite, and its makers say you can edit documents on your Mac without an Internet connection. Its changelog puts Edit Text in the Community Edition build."
+      "h": "5c64bfeee603",
+      "en": "**No for local files.** ONLYOFFICE says its desktop editors are free and work offline, with Edit Text included in the Community Edition."
     },
     "alt:acrobat:app:onlyoffice.rev.qa[2].sources[0]": {
       "h": "fc98891b6645",
@@ -366,12 +378,16 @@
       "en": "Will a PDF still look right in Acrobat?"
     },
     "alt:acrobat:compat.body": {
-      "h": "82674b6e43b4",
-      "en": "Open the saved copy in Acrobat before sending it. Every PDF kept our rotation and page deletion, but some pages looked different and others were too close to call.\n\n**Make changes before anyone signs and keep the signed original.** In a separate check with the command-line tool, Acrobat marked a document’s certification invalid after we changed its pages.\n\nCheck text changes, forms and redactions separately."
+      "h": "81a6babe6f96",
+      "en": "Every PDF kept our rotation and page deletion, but some pages looked different and others were too close to call.\n\n**Make changes before anyone signs and keep the signed original.** Acrobat marked a document’s certification invalid after we changed its pages. Check text changes, forms and redactions separately."
     },
     "alt:acrobat:compat.evidence": {
       "h": "9fdb26421f37",
       "en": "How the Government Publishing Office signs its PDFs"
+    },
+    "alt:acrobat:compat.table.takeaway": {
+      "h": "942af994c175",
+      "en": "**Open the saved copy in Acrobat before sending it**, and finish page edits before anyone signs."
     },
     "alt:acrobat:compat.table.caption": {
       "h": "aa1177de44c0",
@@ -396,10 +412,6 @@
     "alt:acrobat:compat.table.row[0].c[3]": {
       "h": "1f29a6e1ef4a",
       "en": "Web edition"
-    },
-    "alt:acrobat:cred[0].text": {
-      "h": "1a24c6a6758b",
-      "en": "The clips show PdfCraft’s web edition, the pictures its Mac app."
     },
     "orig:acrobat:plans": {
       "h": "f099735d2c81",
@@ -494,12 +506,12 @@
       "en": "Both free editors can rearrange pages and fill in forms. **Only Acrobat can add a trusted timestamp** to show when you signed."
     },
     "cmp:acrobat:takeaway": {
-      "h": "e67fe8b263d2",
-      "en": "Choose PdfCraft for reading, commenting, combining files and filling in ordinary forms. It’s still in alpha, so try printing and saving your own documents before you switch.\n\nChoose ONLYOFFICE to edit text, fill forms and rearrange pages in one free app. Its scan reader works in Document Editor and won’t make a scanned PDF searchable.\n\n**Keep Acrobat for trusted signing timestamps.** Don’t use PdfCraft for sensitive redactions, especially on scans or pages with photos. In Acrobat, check for hidden text too, because a name can remain in a picture description."
+      "h": "207b0686f8d7",
+      "en": "**Choose PdfCraft for reading, commenting, combining files and ordinary forms.** It’s still in alpha, so try printing and saving your own documents before you switch.\n\n**Choose ONLYOFFICE to edit text, fill forms and rearrange pages** in one free desktop app. Its scan reader works in Document Editor and won’t make a scanned PDF searchable.\n\n**Keep Acrobat for trusted signing timestamps.** Don’t use PdfCraft for sensitive redactions on scans or pages with photos, and in Acrobat check hidden picture descriptions too."
     },
     "cmp:acrobat:method": {
-      "h": "cc9e3b6ff34f",
-      "en": "Acrobat Pro found all 17 matches for “Etna” across eight pages of the 200-page NASA book. With cleanup on, 155 pages lost selectable text.\n\nPdfCraft 0.23.2 in Agent-Native saved both edited copies to Downloads on a Mac. We checked three forms saved by its command-line tool in another reader, not Acrobat.\n\nAll 23 PDFs saved by ONLYOFFICE retained the original file inside the copy. We used the 10.0.0 changelog and the makers’ notes for Edit Text.\n\nWe opened 40 documents published by other people, 1,802 pages in all, with PdfCraft 0.23.2’s command-line tool on a Mac. We compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper and 30 presentations. Ten of the 40 were already PDFs, and we saved the other 30 as PDFs from their published presentations. Our file count comes only from the web-edition test on 23 documents. As separate checks with the command-line version, and not part of that count, we filled in three forms, combined two files, split the NASA book into ten and redacted one word throughout it, then reopened the results in other software. We also added comments and signed files, once with a test certificate. We also replaced a word on five pages in four files. Bullets and indents shifted on one page. PdfCraft wouldn’t replace text in a signed file we tried. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. Most of these separate checks ran through PdfCraft’s command-line tool, not by clicking in its window. In Acrobat Pro we opened the same NASA book and ran the same redaction twice, with its hidden-information cleanup off and then on. Acrobat also removed neighboring text on two other pages. With cleanup on, Acrobat turned 155 of the book’s 200 pages into pictures. In Acrobat, we also opened the 23 PDFs we’d edited in PdfCraft’s web edition. We used Adobe’s help pages for the other features we could confirm. On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same. We left printing and making PDFs from other files out of the feature table, because we haven’t checked them in Acrobat.\n\nTested on 23 documents published by other people. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 kept both page changes. In 10 the pages looked right in PdfCraft and Acrobat, six failed, and for seven our AI readers couldn’t tell. 16 files had clear results. The A came off because we gave it for tests with PdfCraft’s command-line tool, and we now test the web edition that Get installs. We turned the first page and deleted the second in PdfCraft’s web edition. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. We compared 91 of the 886 pages with the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. In one document, regular text is light gray and thinner instead of nearly black. In one slide deck, a word in a logo was brighter turquoise instead of muted gray-blue. In another deck, small white text looks gray and thinner, including a line of text under a heading. In another deck, one thick black table line showed as two thin ones. In one form, PdfCraft drew blue outlines around the fields and a smaller dropdown arrow. The saved file still looked right in Acrobat. In the sixth, the differences were so small that a later check could hardly see them. Two of three readers failed it. That check looked at all six failed files again for mistakes in our test and found none. It used the same kind of AI model that had read them before. For seven files, our AI readers couldn’t agree on whether the pages matched. Those files don’t count as passed. After the first two readers disagreed about how smooth the letters looked, we decided that small smoothing differences don’t count as faults. A third AI model then read the disputed pages, and every page both had failed. This count is about page changes and how pages look. It says nothing about redaction. Adobe created PDF, so we count Acrobat’s Compatibility as 100. We didn’t test compatibility separately.\n\nEach app’s user feedback sources are listed with its reports. We quote GitHub issues to illustrate problems, but they don’t count toward a grade. We added ONLYOFFICE Document Editor on December 24, 2026. Its feature answers come from its makers’ documentation. That day we also made the same two page changes in ONLYOFFICE 10.0.0 for Mac, on the same 23 PDFs. All 23 saved copies opened again in ONLYOFFICE with both changes. We compared the pages that were left with the originals in two other programs, Poppler and qpdf, and found no page that looked different and no link to another page that broke. In 20 files, a bookmark to the deleted page now leads nowhere. In the NASA book, 91 of 134 links now point to the top of their page. This is a different check from PdfCraft’s. We looked only at the first page and the small page previews in ONLYOFFICE itself, and we didn’t open the copies in Acrobat. So ONLYOFFICE has no Compatibility letter. In all 23 copies, the complete original was still inside the file."
+      "h": "e33801448740",
+      "en": "The clips show PdfCraft’s web edition, and the stills show its Mac app. Acrobat Pro found all 17 matches for “Etna” across eight pages of the 200-page NASA book. With cleanup on, 155 pages lost selectable text.\n\nPdfCraft 0.23.2 in Agent-Native saved both edited copies to Downloads on a Mac. Both PdfCraft’s desktop app and the web edition Get installs run locally without an account or upload. We checked three forms saved by its command-line tool in another reader (MuPDF), not Acrobat.\n\nAll 23 PDFs saved by ONLYOFFICE retained the original file inside the copy. We used ONLYOFFICE’s documentation and 10.0.0 changelog for Edit Text, Redact, OCR plugin scope (Document Editor only, extracting text from PNG/JPG) and signature options.\n\nWe opened 40 documents published by other people, 1,802 pages in all, with PdfCraft 0.23.2’s command-line tool on a Mac. We compared sample pages with a second PDF reader. They include a NASA picture book, US tax and immigration forms, a map, a research paper and 30 presentations. Ten of the 40 were already PDFs, and we saved the other 30 as PDFs from their published presentations. Our file count comes only from the web-edition test on 23 documents. As separate checks with the command-line version, and not part of that count, we filled in three forms, combined two files, split the NASA book into ten and redacted one word throughout it, then reopened the results in other software. In that command-line redaction copy, the word still appeared in bookmark titles and hidden picture descriptions; running Remove hidden information deleted all bookmarks but not the descriptions. In another separate command-line check, Acrobat marked a signed document’s certification invalid after we changed its pages. We also added comments and signed files, once with a test certificate. We also replaced a word on five pages in four files. Bullets and indents shifted on one page. PdfCraft wouldn’t replace text in a signed file we tried. PdfCraft also read ten English pages we’d turned into clean, scan-like pictures, and got about 95 of every 100 words right. Most of these separate checks ran through PdfCraft’s command-line tool, not by clicking in its window. In Acrobat Pro we opened the same NASA book and ran the same redaction twice, with its hidden-information cleanup off and then on. Acrobat also removed neighboring text on two other pages. With cleanup on, Acrobat turned 155 of the book’s 200 pages into pictures. In Acrobat, we also opened the 23 PDFs we’d edited in PdfCraft’s web edition. We used Adobe’s help pages for the other features we could confirm. On December 23, 2026, we tried text editing, Word export and form filling in Acrobat Pro 26.003.22210, and all three worked. We couldn’t confirm signing. It counts as zero, and either answer leaves the Features letter the same. We left printing and making PDFs from other files out of the feature table, because we haven’t checked them in Acrobat.\n\nTested on 23 documents published by other people. Three were already PDFs, and we saved the other 20 as PDFs from their published presentations. All 23 kept both page changes. In 10 the pages looked right in PdfCraft and Acrobat, six failed, and for seven our AI readers couldn’t tell. 16 files had clear results. The A came off because we gave it for tests with PdfCraft’s command-line tool, and we now test the web edition that Get installs. We turned the first page and deleted the second in PdfCraft’s web edition. Each copy had to open in Acrobat 26.003.22210 with no new error, repair message or question about saving, keep both changes, and look right in both Acrobat and PdfCraft. We compared 91 of the 886 pages with the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. In one document, regular text is light gray and thinner instead of nearly black. In one slide deck, a word in a logo was brighter turquoise instead of muted gray-blue. In another deck, small white text looks gray and thinner, including a line of text under a heading. In another deck, one thick black table line showed as two thin ones. In one form, PdfCraft drew blue outlines around the fields and a smaller dropdown arrow. The saved file still looked right in Acrobat. In the sixth, the differences were so small that a later check could hardly see them. Two of three readers failed it. That check looked at all six failed files again for mistakes in our test and found none. It used the same kind of AI model that had read them before. For seven files, our AI readers couldn’t agree on whether the pages matched. Those files don’t count as passed. After the first two readers disagreed about how smooth the letters looked, we decided that small smoothing differences don’t count as faults. A third AI model then read the disputed pages, and every page both had failed. This count is about page changes and how pages look. It says nothing about redaction. Adobe created PDF, so we count Acrobat’s Compatibility as 100. We didn’t test compatibility separately.\n\nEach app’s user feedback sources are listed with its reports. We quote GitHub issues to illustrate problems, but they don’t count toward a grade. We added ONLYOFFICE Document Editor on December 24, 2026. Its feature answers come from its makers’ documentation. That day we also made the same two page changes in ONLYOFFICE 10.0.0 for Mac, on the same 23 PDFs. All 23 saved copies opened again in ONLYOFFICE with both changes. We compared the pages that were left with the originals in two other programs, Poppler and qpdf, and found no page that looked different and no link to another page that broke. In 20 files, a bookmark to the deleted page now leads nowhere. In the NASA book, 91 of 134 links now point to the top of their page. This is a different check from PdfCraft’s. We looked only at the first page and the small page previews in ONLYOFFICE itself, and we didn’t open the copies in Acrobat. So ONLYOFFICE has no Compatibility letter. In all 23 copies, the complete original was still inside the file."
     },
     "cmp:acrobat:row:fill-forms.note": {
       "h": "eecd55b8ddbd",
@@ -654,8 +666,8 @@
       "en": "Is there a free PDF editor as good as Acrobat?"
     },
     "cmp:acrobat:qa[0][1]": {
-      "h": "694af5ed3737",
-      "en": "**For everyday jobs, PdfCraft comes close, and ONLYOFFICE edits PDF text in the free desktop app.** When we replaced a word with PdfCraft’s command-line tool, bullets and indents shifted on one page."
+      "h": "c326fb11ede3",
+      "en": "**For everyday jobs, PdfCraft comes close, and ONLYOFFICE edits PDF text in the free desktop app.** Replacing a word in PdfCraft shifted bullets and indents on one page."
     },
     "cmp:acrobat:qa[0][2]": {
       "h": "f804f7290acb",
@@ -678,8 +690,8 @@
       "en": "Is redaction in PdfCraft permanent?"
     },
     "cmp:acrobat:qa[2][1]": {
-      "h": "7beaa538c175",
-      "en": "**On the page, yes, but the word can survive elsewhere in the file.** In our test with PdfCraft’s command-line tool, it was still in bookmark titles and in hidden picture descriptions. Remove hidden information deletes the bookmarks, all of them, but not the descriptions. PdfCraft’s Mac app also removed a photo behind the word, so don’t rely on it for anything sensitive."
+      "h": "00431f0e1ac1",
+      "en": "**On the page, yes, but the word can survive in bookmarks and hidden picture descriptions.** Remove hidden information deletes all bookmarks, not the descriptions.\n\nPdfCraft’s Mac app also erased a photo behind the word, so don’t rely on it for anything sensitive."
     },
     "cmp:acrobat:qa[2][2]": {
       "h": "ba75c4579a5a",

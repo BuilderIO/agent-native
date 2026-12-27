@@ -298,20 +298,20 @@
       "en": "Inkscape is a free drawing app that **saves SVG files directly**. Use it for logos, diagrams or a set of related illustrations."
     },
     "alt:illustrator:app:inkscape.rev.intro": {
-      "h": "25cdea41975a",
-      "en": "**Choose Inkscape for logos, diagrams and multi-page drawings.** It also runs on Mac and Windows, which we haven’t tried."
+      "h": "2ef5bcdf7b8e",
+      "en": "**Keep several logo variations in one file** while you refine the shapes and colors. We used Inkscape on Linux and haven’t tried it on Mac or Windows."
     },
     "alt:illustrator:app:inkscape.rev.good[0]": {
-      "h": "85069a0dba3a",
-      "en": "**Shapes can be combined and cut.** In our test, union and difference each gave one editable path, and dragging a curve point reshaped both sides of the curve."
+      "h": "4b9d1b189b52",
+      "en": "**Join shapes or cut one out of another.** Both gave us a single editable path, and dragging one point reshaped the curve on both sides."
     },
     "alt:illustrator:app:inkscape.rev.good[1]": {
-      "h": "bc34ec212c61",
-      "en": "**Several pages live in one file.** Inkscape calls them pages, and both test pages survived saving and reopening, with one page exported on its own."
+      "h": "1313a5ea8077",
+      "en": "**Export a single page.** Both pages stayed in our saved file when we reopened it, and we could export the second on its own."
     },
     "alt:illustrator:app:inkscape.rev.good[2]": {
-      "h": "97ebf7a9d48c",
-      "en": "**A picture can be traced into shapes.** In our test, tracing a flat picture gave separate shapes that could be recolored one at a time."
+      "h": "b3f7aefc7154",
+      "en": "**Recolor part of a picture.** Tracing a flat image gave us separate shapes we could recolor one at a time."
     },
     "alt:illustrator:app:inkscape.rev.bad[0]": {
       "h": "bc02cb2c14c7",
@@ -418,12 +418,12 @@
       "en": "No .ai in Save As list"
     },
     "alt:illustrator:compat.table.row[2].c[2]": {
-      "h": "e3e4df42cd13",
-      "en": "SVG reopened edited; Illustrator return not tested"
+      "h": "f66658304347",
+      "en": "The SVG kept our edit in Inkscape"
     },
     "alt:illustrator:compat.table.row[2].c[3]": {
-      "h": "53689eb51343",
-      "en": "Inkscape opened all 11 files containing a PDF copy but rejected an older PostScript file. We haven’t repeated this in the newer version."
+      "h": "acbefca184ec",
+      "en": "Inkscape opened all 11 files containing a PDF copy but rejected an older PostScript file. We haven’t repeated this in the newer version or checked the edited SVG back in Illustrator."
     },
     "orig:illustrator:plans": {
       "h": "b7e6fa8904a8",

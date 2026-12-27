@@ -174,8 +174,8 @@
       "en": "**Save a file for each board.** Free Excalidraw keeps one drawing in the browser, and clearing its data can erase it. Excalidraw lists online folders under Plus."
     },
     "alt:miro:app:excalidraw.rev.bad[2]": {
-      "h": "9658df54ea8a",
-      "en": "**Tables need a mod.** Excalidraw itself lists them on its roadmap. In the Agent-Native version, the Paste table mod turns copied spreadsheet cells into an editable table. Without it, keep your list of owners and deadlines somewhere else."
+      "h": "abc72bf47e67",
+      "en": "**Use the Paste table mod** to turn spreadsheet cells into an editable table in Agent-Native. Excalidraw itself still lists tables on its roadmap, so without the mod you’ll need another place to track owners and deadlines."
     },
     "alt:miro:app:excalidraw.rev.q[0].text": {
       "h": "f9f1c28a823a",

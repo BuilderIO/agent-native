@@ -169,6 +169,30 @@
       "h": "84f0c973eb7e",
       "en": "For a few short notes you look up occasionally, a stream works well. If you keep revising the same long documents, Apple Notes’ folders make it easier to return to them."
     },
+    "rev:memos:story:capture-and-platforms.heading": {
+      "h": "f95a3c545648",
+      "en": "Does Memos work well across Windows, Linux and phones?"
+    },
+    "rev:memos:story:capture-and-platforms.b[0].t[0]": {
+      "h": "93a6a5c43c84",
+      "en": "**Yes, it runs in any browser on Windows, Linux, Mac or a phone, as long as that device can reach your server.** Apple Notes has no Windows or Linux app and relies on iCloud.com in a browser."
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[0]": {
+      "h": "40fb8e7902c5",
+      "en": "You can paste screenshots, record audio (with transcription if an admin connects an AI service), or publish a note behind a public link. Users pair self-hosted Memos with "
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[1]": {
+      "h": "13afb0f8a715",
+      "en": "Moe Memos"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[2]": {
+      "h": "68b1e15406e7",
+      "en": " for offline phone access, or reach their server over a private VPN such as Tailscale or WireGuard."
+    },
+    "rev:memos:story:capture-and-platforms.b[2].t[0]": {
+      "h": "1d006102654f",
+      "en": "**The catch:** Memos does not autosave edits automatically, so forgetting to save can lose changes, and scrolling through years of notes on one feed can feel slow. The Agent-Native version keeps every note in one local SQLite file on a single Mac with no network server."
+    },
     "rev:memos:story:organize-by-tag.heading": {
       "h": "b993a83a1341",
       "en": "How well does Memos keep notes organized?"
@@ -230,8 +254,8 @@
       "en": "Is Memos free?"
     },
     "rev:memos:qa[0][1]": {
-      "h": "05a44f218147",
-      "en": "Yes, all of it. You only pay for a server if you decide to rent one."
+      "h": "943afb62d017",
+      "en": "**Yes, all of it.** You only pay for a server if you decide to rent one."
     },
     "rev:memos:qa[0][2]": {
       "h": "7950fcf0a7d4",
@@ -242,8 +266,8 @@
       "en": "Does Memos work on my phone?"
     },
     "rev:memos:qa[1][1]": {
-      "h": "c052fdb93f94",
-      "en": "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. If that computer is off, your browser can’t reach your notes. Other people also make phone apps for it, such as Moe Memos, which works offline."
+      "h": "5f9ad18d4bbc",
+      "en": "**Yes, in the phone’s browser, as long as it can reach your server.** If that computer is off, your browser can’t reach your notes, though third-party apps such as Moe Memos work offline."
     },
     "rev:memos:qa[1][2]": {
       "h": "70b6e727aea9",
@@ -278,12 +302,112 @@
       "en": "Can Memos scan paper or take handwriting?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "81d0f7d68cce",
-      "en": "You can attach a photo, mark it up or draw a separate sketch. We haven’t tried drawing in Memos. For scanning and handwriting directly in a note, use Apple Notes."
+      "h": "2b91951769aa",
+      "en": "**For scanning and handwriting directly in a note, use Apple Notes.** Memos lets you attach a photo, mark it up or draw a separate sketch, though we haven’t tried its drawing tools."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
       "en": "Drawings and attachments in Memos"
+    },
+    "rev:memos:qa[5][0]": {
+      "h": "19bcc82cb1ad",
+      "en": "Can I add a missing tool to Memos?"
+    },
+    "rev:memos:qa[5][1]": {
+      "h": "91224dc7708d",
+      "en": "**Carry unfinished and Split headings are ready to use as mods.** Carry unfinished copies only the unchecked tasks from a note into a new linked memo, and Split headings turns one long note into linked memos per Markdown heading after showing a preview."
+    },
+    "rev:memos:qa[5][2]": {
+      "h": "545a1701f224",
+      "en": "What mods are"
+    },
+    "rev:memos:rep:fb[0].love": {
+      "h": "7add24cebd5c",
+      "en": "**Apple Notes keeps an iPhone, iPad and Mac in step and makes sharing simple.** One person says it “worked perfectly across devices”, and another calls sharing “dead simple unlike the other tools out there”."
+    },
+    "rev:memos:rep:fb[0].miss": {
+      "h": "d6e3a1d848e1",
+      "en": "**Simultaneous list edits and table bugs.** One person says a shared shopping list “gets mangled” when two people edit at once, and another reports table rows fading away on desktop."
+    },
+    "rev:memos:rep:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "en": "Apple Notes and Reminders did the job just fine and worked perfectly across devices"
+    },
+    "rev:memos:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "en": "Hacker News, 2026"
+    },
+    "rev:memos:rep:fb[0].q[1].text": {
+      "h": "8f157c85934c",
+      "en": "apple notes is legit good in the latest version, and sharing is dead simple unlike the other tools out there. and free yay"
+    },
+    "rev:memos:rep:fb[0].q[1].source": {
+      "h": "19fd1a0513ed",
+      "en": "Bluesky, April 2023"
+    },
+    "rev:memos:rep:fb[0].q[2].text": {
+      "h": "99e66d46e8c4",
+      "en": "I use it for sharing things like shopping lists with my wife. If I edit something while she's also editing, it gets mangled."
+    },
+    "rev:memos:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "en": "Hacker News, 2024"
+    },
+    "rev:memos:rep:fb[0].q[3].text": {
+      "h": "cc7b66d00000",
+      "en": "Why does Apple Notes do this on desktop? If you use tables, the last few rows start to fade away. This happens for every table used in every single note. This issue has been in existence for at least 4 years now."
+    },
+    "rev:memos:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "en": "Bluesky, April 2024"
+    },
+    "rev:memos:rep:fb[1].love": {
+      "h": "caa959342571",
+      "en": "**Memos puts time first and stays light to self-host.** One user says it’s the first notes app they’ve gone all in on that makes time a first-class feature, and another calls it “lovely for quick notes and thoughts”."
+    },
+    "rev:memos:rep:fb[1].miss": {
+      "h": "ce942a93958b",
+      "en": "**Shared checklists, exports and finding older notes.** One person says others can’t tick off items on a shared checklist, another struggled to figure out exports, and a third finds old notes hard to locate in an infinite scroll."
+    },
+    "rev:memos:rep:fb[1].q[0].text": {
+      "h": "2dddb04b6d00",
+      "en": "It's the first note taking app I've went all in on that seems to make time a first-class feature"
+    },
+    "rev:memos:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "en": "Hacker News, 2025"
+    },
+    "rev:memos:rep:fb[1].q[1].text": {
+      "h": "325f0ad65820",
+      "en": "This is just personal twitter which is lovely for quick notes and thoughts."
+    },
+    "rev:memos:rep:fb[1].q[1].source": {
+      "h": "74ecb215a6cf",
+      "en": "Bluesky, March 2025"
+    },
+    "rev:memos:rep:fb[1].q[2].text": {
+      "h": "1dce1eeaab02",
+      "en": "Last time I tried usememos I couldn't figure out how you can export the notes, which gave me a bad feeling"
+    },
+    "rev:memos:rep:fb[1].q[2].source": {
+      "h": "e37973a1dc15",
+      "en": "Lemmy, August 2025"
+    },
+    "rev:memos:rep:fb[1].q[3].text": {
+      "h": "971c46bbedec",
+      "en": "Recently discovered that other users on my memos instance can't edit notes I've shared to them. They can't even mark checkmarks in lists"
+    },
+    "rev:memos:rep:fb[1].q[3].source": {
+      "h": "8bdfbd742036",
+      "en": "GitHub, 2026"
+    },
+    "rev:memos:note:same-notes-everywhere": {
+      "h": "ff0f2b6476b3",
+      "en": "Apple Notes syncs across your Apple devices automatically once iCloud is on. Self-hosted Memos opens from any browser that can reach your server, while the Agent-Native version keeps notes on one Mac."
+    },
+    "rev:memos:note:format-text": {
+      "h": "b2783f07f8ea",
+      "en": "Both offer headings, bold text and lists. Memos has a formatting toolbar and shortcuts as well as Markdown."
     },
     "rev:memos:note:shared-list": {
       "h": "a8913a691665",

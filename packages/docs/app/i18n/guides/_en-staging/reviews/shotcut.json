@@ -38,12 +38,12 @@
       "en": "Features"
     },
     "rev:shotcut:tradeoff": {
-      "h": "3e2c77f838b4",
-      "en": "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing and can’t cut a person out without a green screen.\n\nEach track has a volume slider, but we found no way to record the moves you make on it. For color, there are wheels and scopes, but no curves yet."
+      "h": "3e37bb81e3d0",
+      "en": "**On paper, Shotcut covers most of a simple edit:** captions, color wheels, steadying shaky shots, animated zooms and loudness meters.\n\n**Its gaps show up on bigger jobs.** It has no multicam editing, can’t cut a person out without a green screen and has no color curves yet."
     },
     "rev:shotcut:takeaway": {
-      "h": "3a16bc425cf1",
-      "en": "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects. Shotcut can’t open Premiere projects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search. If you want a free editor with multicam, look at Kdenlive, though we haven’t tried switching cameras in it."
+      "h": "6f628593acd4",
+      "en": "**Choose Shotcut if you make your own videos from start to finish.** It’s a good fit for tutorials, talking heads, school projects and family films.\n\nMake one short video in it, watch the whole export, and only then cancel anything.\n\n**Stay with Premiere Pro if other people send you projects**, if you film with several cameras, or if your titles and graphics come from After Effects.\n\n**Stay with Final Cut Pro if you rely on its magnetic timeline**, its multicam or its footage search."
     },
     "rev:shotcut:feedback": {
       "h": "ea11937c59c3",
@@ -66,8 +66,8 @@
       "en": "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part."
     },
     "rev:shotcut:v.good[2]": {
-      "h": "e92f4a790ee7",
-      "en": "**It helps you balance the sound.** One tool lowers the music when the tracks above it get loud, and another suggests a level for each track. We haven’t tried either one."
+      "h": "4b09ac536225",
+      "en": "**It can turn the music down under a voice.** Another tool suggests a level for each track. We haven’t tried either one."
     },
     "rev:shotcut:v.bad[0]": {
       "h": "c10ac176a6be",
@@ -242,8 +242,8 @@
       "en": "Shotcut turns the music down when the tracks above it get loud and brings it back afterwards. Keep noisy clips off those tracks, or they’ll lower the music too."
     },
     "rev:shotcut:story:sound.b[2].t[0]": {
-      "h": "932ff6cc4848",
-      "en": "If you’re not sure about the levels, the Audio Mixing Assistant asks what each track is for and lists the changes it suggests. We haven’t tried either one."
+      "h": "095242c3fdaa",
+      "en": "If you’re not sure about the levels, the Audio Mixing Assistant asks what each track is for and lists the changes it suggests, so you can uncheck any you don’t like. We haven’t tried either tool."
     },
     "rev:shotcut:story:sound.b[3].img[0].alt": {
       "h": "9f6597e076d9",
@@ -262,14 +262,10 @@
       "en": "track mixer, with ducking on the right"
     },
     "rev:shotcut:story:sound.b[4].t[0]": {
-      "h": "f6580e5f153e",
-      "en": "**You stay in charge of the mix.** Shotcut lists its changes first, so you can uncheck any you don’t like."
-    },
-    "rev:shotcut:story:sound.b[5].t[0]": {
       "h": "60ec424a6af4",
       "en": "**Premiere Pro still gives you more control.** You can record fader moves during playback there, and we found no way to do that in Shotcut."
     },
-    "rev:shotcut:story:sound.b[6].t[0]": {
+    "rev:shotcut:story:sound.b[5].t[0]": {
       "h": "6afa7496c136",
       "en": "For detailed repairs to a recording, Shotcut’s own makers send you to Audacity, a free sound editor."
     },
@@ -306,32 +302,20 @@
       "en": "Can you trust Shotcut with a long project?"
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[0].t[0]": {
-      "h": "19284a21da7f",
-      "en": "**Try a short project first.** We haven’t edited a full film by hand in Shotcut."
+      "h": "eefa69b45b37",
+      "en": "**Try a short project first.** We haven’t edited a full film by hand in Shotcut, and one reviewer reported stuttering when playing a clip with text or an effect."
     },
     "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[1].t[0]": {
-      "h": "4d859c873854",
-      "en": "One reviewer reported stuttering when playing a clip with text or an effect."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
       "h": "d3b959f279da",
       "en": "**Save often, and change Backup to Hourly in the settings.** Shotcut only keeps an older copy about once a day, and only when you save."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[2].t[0]": {
       "h": "8d5bfe49bc94",
       "en": "It also keeps a recovery copy as you work and offers it when you reopen a project after a crash. We didn’t test whether it could recover a long edit."
     },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[4].t[0]": {
-      "h": "7d46fcdde177",
-      "en": "**Close your project before quitting.** Shotcut crashed every time we quit with a project open."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[5].t[0]": {
-      "h": "b81d88db3ddf",
-      "en": "Our saved work was intact, and it didn’t crash when we closed the project first."
-    },
-    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[6].t[0]": {
-      "h": "284de0fce980",
-      "en": "Keep a separate copy of your project and its footage too."
+    "rev:shotcut:story:can-you-trust-shotcut-with-a-long-project.b[3].t[0]": {
+      "h": "986ec0077916",
+      "en": "**Close your project before quitting**, because Shotcut crashed every time we quit with one open. Our saved work was intact, but keep a separate copy of your project and its footage too."
     },
     "rev:shotcut:story:vertical.heading": {
       "h": "bcf23f08bd5a",
@@ -358,22 +342,18 @@
       "en": "**Your wide version stays as it was.** Switch Reframe off and you can export that too."
     },
     "rev:shotcut:story:vertical.b[3].t[0]": {
-      "h": "ccb7fa4d21f5",
-      "en": "**Shotcut won’t find the subject for you.** Check every shot yourself, or have the frame follow something you’ve tracked."
+      "h": "dbe196bdf771",
+      "en": "**Shotcut won’t find the subject for you.** Check every shot yourself, or have the frame follow something you’ve tracked. The frame stays one size for the whole video."
     },
     "rev:shotcut:story:vertical.b[4].t[0]": {
-      "h": "5c52c05cb931",
-      "en": "The frame stays one size for the whole video. Reframe isn’t available in Linear 10-bit GPU/CPU mode."
+      "h": "6a4d987dd21e",
+      "en": "Reframe isn’t available in Linear 10-bit GPU/CPU mode. If you only need a vertical version, start with a vertical project instead."
     },
-    "rev:shotcut:story:vertical.b[5].t[0]": {
-      "h": "17cd50281a4e",
-      "en": "If you only need a vertical version, start with a vertical project instead."
-    },
-    "rev:shotcut:story:vertical.b[6].img[0].alt": {
+    "rev:shotcut:story:vertical.b[5].img[0].alt": {
       "h": "adc9f8c7b5fb",
       "en": "A tall video of an aurora in Shotcut, with the words This is what aurora looks like from above"
     },
-    "rev:shotcut:story:vertical.b[6].img[0].detail": {
+    "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "en": "a vertical project, with a wide clip enlarged to fill it"
     },
@@ -438,8 +418,8 @@
       "en": ", let Shotcut study the clip, then load that movement into a text filter."
     },
     "rev:shotcut:story:tracking.b[1].t[0]": {
-      "h": "d66004a37977",
-      "en": "The same movement can guide a mask or a picture you’ve placed on top. We’ve tracked one clip but haven’t tried attaching text."
+      "h": "792f26dd7f7c",
+      "en": "You only track once: the same movement can also guide a mask or a picture you’ve placed on top. We’ve tracked one clip but haven’t tried attaching text."
     },
     "rev:shotcut:story:tracking.b[2].img[0].alt": {
       "h": "cd38245cf916",
@@ -450,10 +430,6 @@
       "en": "the green box is following the cabin"
     },
     "rev:shotcut:story:tracking.b[3].t[0]": {
-      "h": "016d2d3f9404",
-      "en": "**You only track once.** Several things can use the same movement, so a name and an arrow can follow the same person."
-    },
-    "rev:shotcut:story:tracking.b[4].t[0]": {
       "h": "77b045b025d9",
       "en": "**Leave the small fixes for last.** If you adjust the movement by hand and then load the track again, your adjustments are lost."
     },

@@ -385,6 +385,22 @@
       "h": "8bdfbd742036",
       "en": "GitHub, 2026"
     },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "en": "Both let you add pictures and charts. In PowerPoint for Mac, changing the numbers updated the chart. DeckCraft only partly supports editing the underlying data."
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "en": "Both can set colors, fonts and layouts throughout a deck with a theme or slide master."
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "en": "Both let you type inside shapes, align them and choose which one sits in front."
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "en": "Both let you insert a table and edit its cells directly on the slide."
+    },
     "rev:deckcraft:note:editable-pptx-files": {
       "h": "fde81b151fe7",
       "en": "DeckCraft opens and saves PPTX files. Work on a copy if you need to send changes back."

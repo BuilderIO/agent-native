@@ -2,24 +2,24 @@
   "slug": "amplitude",
   "units": {
     "alt:amplitude:lead": {
-      "h": "802b02c7ca9b",
-      "en": "**When signups drop, which one helps you find out whether a bug got in the way?** PostHog and Umami count your visitors and charge for them in their own ways."
+      "h": "dce77cf374c8",
+      "en": "When signups drop in Amplitude, you can trace where people left, but saved charts and pricing can tighten fast. **Can PostHog or Umami help you spot the drop and the bug behind it for less?**"
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",
       "en": "Amplitude and PostHog show how to go from a signup chart to a recorded visit. **Amplitude can show you which step lost the most people,** and PostHog groups errors into issues your engineers can pick up. Umami has funnels, retention charts and recordings too, and you can keep them all on your own server."
     },
     "alt:amplitude:orig.intro": {
-      "h": "00317225f1c3",
-      "en": "Amplitude is a product analytics service for teams that want to know what people do before they sign up, stay or leave."
+      "h": "334c105cf495",
+      "en": "Amplitude is a product analytics service for **tracing what people do before they sign up, stay or leave**."
     },
     "alt:amplitude:orig.rev.intro": {
       "h": "8836905e2cf1",
       "en": "**Amplitude suits teams where product managers and marketers do most of the digging**, but the free plan’s chart cap may bite before you run out of events."
     },
     "alt:amplitude:orig.rev.good[0]": {
-      "h": "f0050e327a68",
-      "en": "**Follow the people who left.** Amplitude’s funnel guide shows how to see which paths people took instead of finishing signup."
+      "h": "eb2659f5e5b7",
+      "en": "**Follow the people who left.** Amplitude says its funnel charts show which paths people took instead of finishing signup."
     },
     "alt:amplitude:orig.rev.good[1]": {
       "h": "728fb27147b5",
@@ -102,32 +102,32 @@
       "en": "Amplitude’s plans and limits"
     },
     "alt:amplitude:app:posthog.intro": {
-      "h": "458e6894fdd7",
-      "en": "PostHog is a mostly open source toolkit for engineers that puts product analytics, session replay, feature flags and error tracking in one place. Its enterprise features have a separate, paid license, and PostHog Cloud includes them."
+      "h": "4138a7a93a47",
+      "en": "PostHog is a mostly open-source toolkit for engineers that puts **product analytics, session replay, feature flags and error tracking in one place**. Its enterprise features have a separate paid license, included in PostHog Cloud."
     },
     "alt:amplitude:app:posthog.slides[0].alt": {
       "h": "560c111a679d",
       "en": "A PostHog chart of how many people went from the homepage to the signup page and then signed up"
     },
     "alt:amplitude:app:posthog.slides[0].caption": {
-      "h": "40eea0895bb2",
-      "en": "Example data."
+      "h": "ed72f4e8afee",
+      "en": "Signup funnel from homepage to completed signup."
     },
     "alt:amplitude:app:posthog.slides[1].alt": {
       "h": "d7d5c728ec69",
       "en": "A PostHog dashboard with a line of weekly signups, a map of signups by country, a three-step activation chart and a table of returning users"
     },
     "alt:amplitude:app:posthog.slides[1].caption": {
-      "h": "40eea0895bb2",
-      "en": "Example data."
+      "h": "e449d62ae798",
+      "en": "Dashboard with weekly signups, countries, activation and retention."
     },
     "alt:amplitude:app:posthog.rev.intro": {
       "h": "d5de2cd781f9",
       "en": "**PostHog is the closer match for most teams leaving Amplitude, especially if engineers will run it**, but its menus and billing need more care."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
-      "h": "14feaba0c2f5",
-      "en": "**Give the bug an owner.** Amplitude shows errors in recordings and charts. PostHog’s guide also explains how to group errors into issues and assign them to an engineer."
+      "h": "9b04b3a210a2",
+      "en": "**Give the bug an owner.** Amplitude shows errors in recordings and charts. PostHog says you can also group errors into issues and assign them to an engineer."
     },
     "alt:amplitude:app:posthog.rev.good[1]": {
       "h": "0e3cc2bb77d8",
@@ -218,32 +218,32 @@
       "en": "PostHog on spending limits"
     },
     "alt:amplitude:app:umami.intro": {
-      "h": "c99edd7be217",
-      "en": "Umami is a free, open-source analytics tool that works without cookies. Run it on your own server or use the hosted service."
+      "h": "2db968445476",
+      "en": "Umami is a free, open-source analytics tool that **works without cookies on your own server** or as a hosted service."
     },
     "alt:amplitude:app:umami.slides[0].alt": {
       "h": "0eb3943d5ca0",
       "en": "A week of visitors and page views in Umami for an invented furniture shop"
     },
     "alt:amplitude:app:umami.slides[0].caption": {
-      "h": "40eea0895bb2",
-      "en": "Example data."
+      "h": "9fa6692c760e",
+      "en": "Weekly visitors and page views."
     },
     "alt:amplitude:app:umami.slides[1].alt": {
       "h": "d310b78fe72b",
       "en": "A three-step signup funnel in Umami, from 794 visitors down to 249"
     },
     "alt:amplitude:app:umami.slides[1].caption": {
-      "h": "40eea0895bb2",
-      "en": "Example data."
+      "h": "e65d7f3be387",
+      "en": "Three-step signup funnel."
     },
     "alt:amplitude:app:umami.slides[2].alt": {
       "h": "bf353f9c0191",
       "en": "Two lists in Umami, with the most visited pages on the left and the sites visitors came from on the right"
     },
     "alt:amplitude:app:umami.slides[2].caption": {
-      "h": "40eea0895bb2",
-      "en": "Example data."
+      "h": "d2a0a644398b",
+      "en": "Top pages and referring sites."
     },
     "alt:amplitude:app:umami.rev.intro": {
       "h": "58bebc307e78",
@@ -302,8 +302,8 @@
       "en": "Can Umami show where people click on a page?"
     },
     "alt:amplitude:app:umami.rev.qa[2].a": {
-      "h": "11568adddbad",
-      "en": "**Yes, and on your own server it costs nothing extra.** Umami’s comparison lists heatmaps in the self-hosted version since version 3.2, and on Business and Enterprise plans on Umami Cloud."
+      "h": "959453d04513",
+      "en": "**Yes, and on your own server it costs nothing extra.** Umami includes heatmaps in the self-hosted version, and on Business and Enterprise plans on Umami Cloud."
     },
     "alt:amplitude:app:umami.rev.qa[2].sources[0]": {
       "h": "d6ee24606707",
@@ -314,8 +314,8 @@
       "en": "Can you ask Umami questions from Claude or Cursor?"
     },
     "alt:amplitude:app:umami.rev.qa[3].a": {
-      "h": "0de835261cdb",
-      "en": "**Yes, once you turn it on.** Umami’s guide explains how to connect Claude, ChatGPT and Cursor so they can read your traffic, events and funnels and answer in plain words. On your own server, the connection stays off until you enable it."
+      "h": "4308a2811105",
+      "en": "**Yes, once you turn it on.** Umami says you can connect Claude, ChatGPT and Cursor so they can read your traffic, events and funnels and answer in plain words. On your own server, the connection stays off until you enable it."
     },
     "alt:amplitude:app:umami.rev.qa[3].sources[0]": {
       "h": "257454b20713",
@@ -338,8 +338,8 @@
       "en": "PostHog’s guide to migrating from Amplitude"
     },
     "alt:amplitude:compat.table.takeaway": {
-      "h": "671a1fd07d82",
-      "en": "Set up tracking in the new tool, and keep Amplitude until the new dashboards match."
+      "h": "c43fde63bccb",
+      "en": "Set up tracking in the new tool, and **keep Amplitude until the new dashboards match**."
     },
     "alt:amplitude:compat.table.caption": {
       "h": "7d3286d85d23",
@@ -366,8 +366,8 @@
       "en": "Make them again"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "1631ceee8a5b",
-      "en": "PostHog’s guide covers the event import. You need a paid PostHog plan to run it, though the import itself is free. **Cohorts have to be made again too.**"
+      "h": "5c8c73e2712d",
+      "en": "PostHog can import past events on a paid plan, though the import itself is free. **Cohorts have to be made again too.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -382,8 +382,12 @@
       "en": "Umami **can’t import past Amplitude events**. Set up tracking in Umami and rebuild your funnels there. Keep Amplitude for your earlier reports."
     },
     "alt:amplitude:cred[0].text": {
-      "h": "0d29ce9f9480",
-      "en": "PostHog pictures: the self-hosted version, not PostHog Cloud."
+      "h": "3839e2f29fbb",
+      "en": "PostHog pictures: self-hosted version with demo data, not PostHog Cloud."
+    },
+    "alt:amplitude:cred[1].text": {
+      "h": "049375c0aee4",
+      "en": "Umami pictures: sample data from a made-up furniture shop."
     },
     "orig:amplitude:plans": {
       "h": "bd48281ab276",
@@ -418,12 +422,12 @@
       "en": "Amplitude’s illustration of a conversion funnel from a welcome page to an upgrade."
     },
     "cmp:amplitude:gridIntro": {
-      "h": "2176e0aaf616",
-      "en": "**Umami’s free self-hosted edition includes funnels, retention reports and session replays.**"
+      "h": "4f1e9d00639b",
+      "en": "All three cover event charts, dashboards, conversion funnels and session replays with privacy masking. **PostHog matches Amplitude most closely**, adding built-in feature flags and a separate error tracker.\n\nUmami includes funnels, error issues and replays for free on your own server, though it leaves out feature flags and only tracks daily retention after a first visit."
     },
     "cmp:amplitude:takeaway": {
-      "h": "12c97cf7cbb8",
-      "en": "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, if you want an error tracker beside your charts, or if you need feature flags. For most teams leaving Amplitude, PostHog is the closer match: its cohorts and retention charts are more flexible, and it has flags. **Choose Umami** if you want a lighter tool on your own server, with funnels, simple cohorts, error issues and recordings and no event bill. Its retention charts only count daily returns after a first visit, and it has no feature flags, so pair it with a separate flags tool if you need them.\n\n**If you’re leaving only because of price,** estimate Amplitude’s and PostHog’s bills with last month’s event count first. The answer may surprise you."
+      "h": "4ee6b48d7854",
+      "en": "**Stay with Amplitude** if product managers and marketers do most of the digging, if you fit in the free plan, or if your team already trusts its charts. Rebuilding that trust takes longer than moving the data.\n\n**Choose PostHog** if engineers will run it, or if you want an error tracker and feature flags beside your charts. Its cohorts and retention charts are more flexible than Umami’s.\n\n**Choose Umami** if you want a lighter tool on your own server with funnels, error issues and replays and no event bill. Pair it with a separate tool if you need feature flags or weekly retention.\n\n**If you’re leaving only because of price**, estimate Amplitude’s and PostHog’s bills with last month’s event count first. The answer may surprise you."
     },
     "cmp:amplitude:method": {
       "h": "8deec5ccf56a",
@@ -462,8 +466,8 @@
       "en": "Amplitude leaves saved behavioral cohorts out of its free plan. Umami lets you save a group who visited a URL or triggered an event in a date range, including on your own server. That is narrower than PostHog’s saved cohorts, which can build a group from several actions."
     },
     "cmp:amplitude:row:session-replay.note": {
-      "h": "aa0edeb392c4",
-      "en": "No app here can replay a visit from before you turned recording on. Umami has recorded replays since version 3.1, including on your own server."
+      "h": "47c4683538cf",
+      "en": "No app here can replay a visit from before you turned recording on. Umami records session replays, including on your own server."
     },
     "cmp:amplitude:row:feature-flags.note": {
       "h": "15b2d308591e",

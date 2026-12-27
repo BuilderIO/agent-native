@@ -230,8 +230,8 @@
       "en": "How well does drawDB handle large diagrams?"
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].a": {
-      "h": "82cda1148069",
-      "en": "**Large table lists can get cluttered, though layout options help.** Try a layered layout and hide the link names in the View menu. To focus on part of a database, gather related tables into a subject area and hide the area as a whole. In our test with 2,000 tables, its page stopped reacting for about 24 seconds after a reload."
+      "h": "b1bb9db00d2b",
+      "en": "**Large diagrams can take a while to respond.** In our test with 2,000 tables, the page stopped reacting for about 24 seconds after a reload.\n\nTry a layered layout and hide the link names to reduce clutter. Group related tables into a subject area so you can hide them all at once."
     },
     "alt:dbdiagram-io:app:drawdb.rev.qa[2].sources[0]": {
       "h": "f481d52918b3",
@@ -322,8 +322,8 @@
       "en": "Can you edit a diagram in drawDB or ChartDB and take it back to dbdiagram.io?"
     },
     "alt:dbdiagram-io:compat.body": {
-      "h": "496b4fb39b24",
-      "en": "**Check column defaults and indexes after moving a DBML file.** The drawDB edition Get installs kept a default containing text in our sample but dropped an empty string used as a default. After a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes."
+      "h": "87a25144fbe6",
+      "en": "**Check column defaults and indexes after moving a DBML file.** In the drawDB app you get here, a text default survived, but an empty string used as a default disappeared.\n\nAfter a rename, two drawDB exports still used the old column name in an index. drawDB’s DBML export code includes table and column notes but leaves out areas and sticky notes."
     },
     "alt:dbdiagram-io:compat.evidence": {
       "h": "18d162c64365",

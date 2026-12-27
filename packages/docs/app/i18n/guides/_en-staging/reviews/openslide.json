@@ -329,6 +329,22 @@
       "h": "059b5760536b",
       "en": "GitHub, 2026, on transitions and animations"
     },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "en": "In PowerPoint for Mac, we added a picture and a chart that updated when its numbers changed. Open Slide’s terminal version can add pictures, but the Agent-Native version has picture insertion turned off. Charts require code."
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "en": "PowerPoint themes and slide masters set colors, fonts and layouts. In Open Slide’s terminal version, an agent can apply a named theme’s fonts and colors across the deck."
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "en": "PowerPoint lets you type inside shapes and control their alignment and order. Open Slide can align and stack rectangles, rounded rectangles, ellipses and lines. We couldn’t confirm whether you can type inside them."
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "en": "PowerPoint inserts an editable table. Open Slide has no button to add one, but you or a coding agent can write a table in the slide’s code."
+    },
     "rev:openslide:note:editable-pptx-files": {
       "h": "6b558a6914f2",
       "en": "We found no PowerPoint importer in Open Slide’s code, though its release notes describe editable PowerPoint exports."

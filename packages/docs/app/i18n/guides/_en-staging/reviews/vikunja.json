@@ -146,8 +146,8 @@
       "en": "Can I share a project in Vikunja?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "630962a499ed",
-      "en": "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people.\n\nYou can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access.\n\nWe haven’t shared a project ourselves.\n\n**Check the plan if you’d use its paid hosting.** The €4 plan shares only by link.\n\nSharing between accounts starts at €10 a month for up to five people."
+      "h": "0e7e35a10708",
+      "en": "**Yes, but Todoist’s free sharing may already be enough.** Todoist lets up to five people into each of five personal projects, with five team projects on top.\n\nVikunja makes sense when you outgrow that, or want the tasks on your own server, where sharing is free for any number of people. We haven’t shared a project ourselves.\n\nYou can share with a person, with a team, or by a link that works without an account. You decide whether each one can only look or can add tasks too, and you can put a password on a link or delete it to end access.\n\n**Check the plan if you’d use its paid hosting.** The €4 plan shares only by link.\n\nSharing between accounts starts at €10 a month for up to five people."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "90f93832aaad",
@@ -320,6 +320,10 @@
     "rev:vikunja:rep:fb[0].q[2].source": {
       "h": "c129f189b2ed",
       "en": "Hacker News, 2025"
+    },
+    "rev:vikunja:note:priorities": {
+      "h": "39e6a26dfc4f",
+      "en": "Each app gives a task a priority level. Todoist has four levels, and Vikunja runs from Unset to Do Now."
     },
     "rev:vikunja:note:plan-day": {
       "h": "291e348a216a",

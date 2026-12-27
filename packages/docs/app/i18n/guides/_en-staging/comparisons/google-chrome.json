@@ -6,12 +6,12 @@
       "en": "Chrome is familiar, and tied to your Google Account. **Can Brave or Zen take over your everyday browsing without losing what matters?**"
     },
     "alt:google-chrome:overview": {
-      "h": "cd0984bc7464",
-      "en": "Brave uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons**."
+      "h": "4840743324a1",
+      "en": "Brave says it uses the same extension store as Chrome and blocks third-party ads from the start. **Zen gives each project its own space, but needs Firefox add-ons.**"
     },
     "alt:google-chrome:orig.intro": {
-      "h": "2f297fc3b779",
-      "en": "Google’s browser keeps your bookmarks and passwords handy across devices when you sign in."
+      "h": "95a404547daa",
+      "en": "**Google’s browser keeps your bookmarks and passwords handy across devices when you sign in.**"
     },
     "alt:google-chrome:orig.good": {
       "h": "76fe72907feb",
@@ -26,8 +26,8 @@
       "en": "Google Chrome with five tabs across the top, three of them in a blue Winter trip tab group, showing an invented Larkhollow Journal article with a coastal lighthouse photo"
     },
     "alt:google-chrome:orig.rev.intro": {
-      "h": "736ec854e8dd",
-      "en": "Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used Chrome for years, leaving is less about the browser than about everything it remembers for you."
+      "h": "8faca5ee22f0",
+      "en": "Sign in on a new computer and you can get back the bookmarks and passwords you saved with Google. If you’ve used Chrome for years, **leaving is less about the browser than about everything it remembers for you**."
     },
     "alt:google-chrome:orig.rev.good[0]": {
       "h": "99f2bb2120f5",
@@ -94,8 +94,8 @@
       "en": "Is uBlock Origin Lite as good as the original?"
     },
     "alt:google-chrome:orig.rev.qa[0].a": {
-      "h": "12c40170988b",
-      "en": "Lite still blocks ads. Brave’s comparison points out that Chrome limits how many blocking rules an extension like Lite can use. If ads still get through with Lite, try a browser that runs the original."
+      "h": "27b184bac739",
+      "en": "**Lite still blocks ads, but Chrome limits how many blocking rules it can use.** If ads still get through, try a browser that runs the original."
     },
     "alt:google-chrome:orig.rev.qa[0].sources[0]": {
       "h": "84c2c546dfb6",
@@ -110,8 +110,8 @@
       "en": "Can you use Chrome without a Google Account?"
     },
     "alt:google-chrome:orig.rev.qa[1].a": {
-      "h": "f8d5af44817f",
-      "en": "Yes. Your bookmarks and passwords then stay on that one computer, so they won’t appear on your phone or your next laptop."
+      "h": "57b34f91a09e",
+      "en": "**Yes, but your bookmarks and passwords then stay on that one computer.** They won’t appear on your phone or your next laptop."
     },
     "alt:google-chrome:orig.rev.qa[1].sources[0]": {
       "h": "b9bdeebef2fb",
@@ -122,16 +122,16 @@
       "en": "Can you stop Google reading what Chrome syncs?"
     },
     "alt:google-chrome:orig.rev.qa[2].a": {
-      "h": "6ebe5897fcdd",
-      "en": "Yes, for most of it. Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more."
+      "h": "e9c5d3d53a44",
+      "en": "**Yes, for most of it.** Add a passphrase in Chrome’s sync settings and Google stores the data without being able to read it. Payment methods and addresses from Google Wallet aren’t covered. You’ll need the passphrase on each device, and you can’t look up your passwords on Google’s website any more."
     },
     "alt:google-chrome:orig.rev.qa[2].sources[0]": {
       "h": "c16a62a15a1a",
       "en": "Google on sync passphrases"
     },
     "alt:google-chrome:app:brave.intro": {
-      "h": "4f3008f7a11a",
-      "en": "Brave blocks third-party ads by default and lets you install extensions from the Chrome Web Store, according to its guides."
+      "h": "d1e5ef2d2bad",
+      "en": "Brave says Shields blocks third-party ads by default and lets you install extensions from the Chrome Web Store."
     },
     "alt:google-chrome:app:brave.good": {
       "h": "3640c60a4ecd",
@@ -162,8 +162,8 @@
       "en": "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies"
     },
     "alt:google-chrome:app:brave.rev.intro": {
-      "h": "2101f5da11cc",
-      "en": "If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store. The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave."
+      "h": "8cfad36d2982",
+      "en": "**If you’ve built your workday around Chrome extensions, Brave lets you keep using the same store.** The bigger change comes when you reach for your phone. Your Google Account won’t bring over the tabs you opened in Brave."
     },
     "alt:google-chrome:app:brave.rev.good[0]": {
       "h": "b9dd59ad6b1a",
@@ -226,8 +226,8 @@
       "en": "Does Brave block YouTube ads?"
     },
     "alt:google-chrome:app:brave.rev.qa[0].a": {
-      "h": "fcd018b887a2",
-      "en": "People report mixed results. One person went years without an ad on YouTube. Another saw ads get through for a day or two, and a third had to wait several seconds for videos to start."
+      "h": "404454b41965",
+      "en": "**People report mixed results.** One person went years without an ad on YouTube. Another saw ads get through for a day or two, and a third had to wait several seconds for videos to start."
     },
     "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
       "h": "d03373aeabcc",
@@ -250,8 +250,8 @@
       "en": "Can you use Brave and ignore the crypto?"
     },
     "alt:google-chrome:app:brave.rev.qa[1].a": {
-      "h": "f4dbd756d14b",
-      "en": "Yes. The wallet and the rewards program do nothing until you turn them on. One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way."
+      "h": "399c248e6a0e",
+      "en": "**Yes. The wallet and the rewards program do nothing until you turn them on.** One person who has used Brave for years says they’ve never made a crypto transaction and the features don’t get in the way."
     },
     "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
       "h": "199eda0d8bcc",
@@ -266,16 +266,16 @@
       "en": "A longtime user"
     },
     "alt:google-chrome:app:zen.intro": {
-      "h": "128625f8df2f",
-      "en": "Zen organizes tabs by project in a sidebar, but you’ll need Firefox versions of your Chrome extensions."
+      "h": "602aa5e9df87",
+      "en": "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions."
     },
     "alt:google-chrome:app:zen.good": {
       "h": "757960e1b2a1",
       "en": "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "28e498a0c887",
-      "en": "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming sites had trouble in version 1.27.1b, which we reviewed. Zen says 1.28b fixes that."
+      "h": "098ab001d359",
+      "en": "**Check your extensions and streaming sites first.** Zen needs Firefox add-ons and has no phone app. Streaming had trouble in the release we reviewed. Zen says version 1.28b fixes protected video."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -298,8 +298,8 @@
       "en": "A made-up Harbor Home page in Zen, with the tabs in a sidebar on the left. The page scrolls down through numbered notes, pauses, then returns to the top."
     },
     "alt:google-chrome:app:zen.rev.intro": {
-      "h": "8975e4f1aa53",
-      "en": "Zen puts your tabs in a sidebar and gives each project its own workspace. You can switch from work to home without picking through a row of tiny tabs, but you’ll need Firefox versions of the extensions you rely on."
+      "h": "6180040cb71b",
+      "en": "**Zen puts your tabs in a sidebar and gives each project its own workspace.** You can switch from work to home without picking through a row of tiny tabs, but you’ll need Firefox versions of the extensions you rely on."
     },
     "alt:google-chrome:app:zen.rev.good[0]": {
       "h": "5ea761eeff76",
@@ -346,8 +346,8 @@
       "en": "Can you stay signed in to two Google accounts in Zen?"
     },
     "alt:google-chrome:app:zen.rev.qa[0].a": {
-      "h": "e6c07ba1dbac",
-      "en": "Yes. Zen’s guide says to put each account in its own container, then assign a container to each workspace. The spaces still share your history and extensions."
+      "h": "85ff4d62ffb9",
+      "en": "**Yes.** Zen says you can put each account in its own container, then assign a container to each workspace. The spaces still share your history and extensions."
     },
     "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
       "h": "e3894d4d4404",
@@ -358,8 +358,8 @@
       "en": "Can Zen share bookmarks and passwords with your phone?"
     },
     "alt:google-chrome:app:zen.rev.qa[1].a": {
-      "h": "b638835f6bd0",
-      "en": "Yes, through Firefox. Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history."
+      "h": "76b92be3d53d",
+      "en": "**Yes, through Firefox.** Sign in to the same Mozilla account in Zen and in Firefox on your phone to share bookmarks, passwords and history."
     },
     "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
       "h": "ae0810ba8b9b",
@@ -370,8 +370,8 @@
       "en": "Where do Zen’s security updates come from?"
     },
     "alt:google-chrome:app:zen.rev.qa[2].a": {
-      "h": "c9b01d65ffc7",
-      "en": "Zen’s release notes list the security fixes it takes from Firefox. Keep Zen up to date to get those fixes."
+      "h": "83e3fdf74b22",
+      "en": "**Zen takes security fixes from Firefox.** Keep Zen up to date to get those fixes."
     },
     "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
       "h": "57fe51d8efe8",
@@ -382,12 +382,12 @@
       "en": "Zen’s release notes"
     },
     "alt:google-chrome:app:firefox.intro": {
-      "h": "ce7aec175141",
-      "en": "Firefox is a free open-source browser not built on Chrome’s engine. It uses its own add-ons, not the Chrome Web Store."
+      "h": "caaedaa06592",
+      "en": "**Firefox is a free open-source browser not built on Chrome’s engine.** It uses its own add-ons, not the Chrome Web Store."
     },
     "alt:google-chrome:app:firefox.rev.intro": {
-      "h": "0ab55c331ac0",
-      "en": "Firefox is the main alternative that does not share Chrome’s engine. Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use."
+      "h": "a5ff5e24741f",
+      "en": "**Firefox is the main alternative that does not share Chrome’s engine.** Its extensions come from Mozilla’s own add-on collections, so the move is about finding a Firefox version of what you use."
     },
     "alt:google-chrome:app:firefox.rev.good[0]": {
       "h": "4aa1a7b218d4",
@@ -450,12 +450,12 @@
       "en": "Google’s steps for exporting passwords"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "b23301611823",
-      "en": "Brave, Zen and Firefox import Chrome bookmarks, so check your extensions and passwords first."
+      "h": "b0e74f03dda3",
+      "en": "**Brave, Zen and Firefox import Chrome bookmarks,** so check your extensions and passwords first."
     },
     "alt:google-chrome:compat.table.caption": {
-      "h": "4e09510c0641",
-      "en": "These answers come from the makers’ websites and release notes."
+      "h": "08c088797943",
+      "en": "We haven’t confirmed Zen’s open tabs."
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",

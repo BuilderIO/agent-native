@@ -178,8 +178,8 @@
       "en": "Can I bring years of old mail?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "1d214748c7c6",
-      "en": "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives.\n\nIf it’s still on the server, connect the account in MailCraft’s desktop app. If the only copy is an Outlook .pst file, the desktop app can import it and show what came across.\n\nIt can’t open an .ost file.\n\n**Keep the original archive.** The imported mail is a separate copy.\n\nChanges won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import.\n\nThe Agent-Native version’s import command says the browser can’t do it."
+      "h": "221d0da7965f",
+      "en": "**MailCraft’s desktop app can bring an old Outlook archive in, but the result stays a separate copy.** First check where the old mail lives, and note it can’t open an .ost file.\n\nIf it’s still on the server, connect the account there. If the only copy is an Outlook .pst file, import it in the desktop app and see what came across.\n\n**Keep the original archive.** The imported mail is a separate copy, changes won’t carry back to Outlook, and MailCraft can’t save a new .pst file. We haven’t tried the desktop import, so check the result before you rely on it."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "9d55ac04bb58",
@@ -201,21 +201,25 @@
       "h": "b91b3d2b786c",
       "en": "The app asks before sending updates or cancellations. We haven’t tried this, so test one invitation with a colleague first."
     },
-    "rev:mailcraft:story:meetings.b[2].t[0]": {
-      "h": "c67a989334b5",
-      "en": "For a personal Outlook.com account, keep using Outlook. Invitations, replies and cancellations may never arrive."
+    "rev:mailcraft:story:meetings.b[2].img[0].alt": {
+      "h": "574a3d03d394",
+      "en": "A week of invented meetings in MailCraft’s calendar"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
-      "h": "b3f1efadee81",
-      "en": "MailCraft can’t email invitations from a Gmail account or a calendar kept only on your computer."
+      "h": "2b04bf7c8179",
+      "en": "For a personal Outlook.com account, keep using Outlook. Invitations, replies and cancellations may never arrive, and MailCraft can’t email invitations from a Gmail account or a calendar kept only on your computer."
     },
     "rev:mailcraft:story:newsletters.heading": {
       "h": "e6c36dd11520",
       "en": "Can it keep newsletters away from real people?"
     },
     "rev:mailcraft:story:newsletters.body": {
-      "h": "491a31f74c83",
-      "en": "**Gmail users have a head start.** The desktop app shows Gmail’s own groups, including Promotions and Social.\n\nFor other accounts, you start a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in the desktop app."
+      "h": "d62e2336214d",
+      "en": "**Gmail users have a head start.** The desktop app shows Gmail’s own groups, including Promotions and Social, and for other accounts you start a rule by right-clicking a newsletter.\n\nYou’ll still need to set up rules for your own mail in MailCraft. Our Split inbox mod shows Direct and Lists mail in separate tabs."
+    },
+    "rev:mailcraft:story:newsletters.img[0].alt": {
+      "h": "fa47a3234e9d",
+      "en": "MailCraft’s inbox split into Direct and Lists tabs by our Split inbox mod"
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -320,6 +324,70 @@
     "rev:mailcraft:rep:fb[0].q[2].source": {
       "h": "ffeace8ab3c9",
       "en": "GitHub, December 2026"
+    },
+    "rev:mailcraft:note:all-inboxes": {
+      "h": "5c43be41027f",
+      "en": "New Outlook for Windows gained this in late 2026. In MailCraft it’s called All Inboxes."
+    },
+    "rev:mailcraft:note:focused": {
+      "h": "9f59046abd56",
+      "en": "Outlook calls this Focused Inbox. We couldn’t confirm which accounts have it. MailCraft can show Gmail’s own groups, such as Promotions, but only for Gmail accounts. You can sort mail yourself with filters you set."
+    },
+    "rev:mailcraft:note:invites": {
+      "h": "eed17f225f8c",
+      "en": "MailCraft sends invitations and tracks replies with Microsoft 365 work accounts. Exchange servers are a preview, invitations from Outlook.com accounts may not arrive, and it won’t email them from a calendar kept on your computer."
+    },
+    "rev:mailcraft:note:rules": {
+      "h": "04d2916cf8bd",
+      "en": "In MailCraft, a Microsoft account’s rules stay on Microsoft’s server when it can run them. Others run on your computer, so leave the app open."
+    },
+    "rev:mailcraft:note:snooze": {
+      "h": "3f53939b4611",
+      "en": "On a Mac, Outlook can bring a message back to the inbox at a time you choose. MailCraft has no snooze button yet, though you can set a reminder on a message."
+    },
+    "rev:mailcraft:note:send-later": {
+      "h": "639ca698f209",
+      "en": "Outlook for Mac calls this Schedule Send. MailCraft keeps the message on your computer until it’s due. If the app is closed then, the message goes out late, the next time you open MailCraft."
+    },
+    "rev:mailcraft:note:other-mail": {
+      "h": "30dfd5751324",
+      "en": "MailCraft works with Gmail, Yahoo and other mail that uses IMAP, a common standard for mail apps. Drafts you write there stay on that computer, so you won’t find them on your phone."
+    },
+    "rev:mailcraft:note:google-calendar": {
+      "h": "400914913d42",
+      "en": "Outlook for Mac syncs Google calendars. On Windows, Google’s sync tool requires a Workspace account. MailCraft can only show one from a web link, so you can’t change it there."
+    },
+    "rev:mailcraft:note:shared": {
+      "h": "06961ca98ebc",
+      "en": "Outlook for Mac lets you open a shared mailbox if you have permission. In MailCraft you need a work or school account for this. It works with Microsoft 365, not with an Exchange server yet."
+    },
+    "rev:mailcraft:note:rooms": {
+      "h": "35e7fe05fa5b",
+      "en": "Outlook’s Room Finder uses your organization’s room lists. MailCraft can show when people are free, but not rooms."
+    },
+    "rev:mailcraft:note:encrypted": {
+      "h": "3af6c36bc956",
+      "en": "Outlook for Mac supports S/MIME with a certificate. MailCraft’s desktop app can sign and encrypt mail, but you can’t open or save the files attached to an encrypted message yet."
+    },
+    "rev:mailcraft:note:pst": {
+      "h": "fd18eb3ce22f",
+      "en": "Outlook for Mac offers an import command for Windows .pst archives. MailCraft’s desktop app imports the file but can’t save one. The Agent-Native version can’t import it."
+    },
+    "rev:mailcraft:note:m365": {
+      "h": "2498b3e33ec8",
+      "en": "MailCraft’s desktop app can connect to it, though your company may need to approve that first. The Agent-Native version can’t."
+    },
+    "rev:mailcraft:note:outlook-com": {
+      "h": "aca136cb2fb1",
+      "en": "MailCraft can receive this mail. For many newer accounts Microsoft has switched off sending from other apps, so messages wait in the Outbox. Meeting invitations and replies you send may not arrive."
+    },
+    "rev:mailcraft:note:phone": {
+      "h": "7854d5eb532d",
+      "en": "MailCraft has an Android app for Microsoft accounts only, and nothing for iPhone. Keep phone alerts set up in another app too."
+    },
+    "rev:mailcraft:note:linux": {
+      "h": "2d77f7847038",
+      "en": "On Linux, use Outlook in a browser. The unofficial Linux app wraps the web version. MailCraft has its own Linux app."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

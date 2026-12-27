@@ -405,6 +405,10 @@
       "h": "d5c038e7fce2",
       "en": "Mods for EffectCraft"
     },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "en": "Both can keyframe position, scale, rotation and opacity."
+    },
     "rev:effectcraft:note:open-aep": {
       "h": "cf5c279164f6",
       "en": "EffectCraft reads .aep and .aepx projects and flags what it can’t handle before opening them."
