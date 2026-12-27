@@ -979,11 +979,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Manus runs in the cloud, while OpenClaw runs on a computer you choose with a model you supply, so a time would measure the computer and model, not the app.",
@@ -2426,11 +2421,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "9to5Mac reported the March desktop launch and Homebrew lists updates from May through November. We couldn’t verify the other four months.",
-        status: "No public record",
       },
       Performance: {
         sentence:
