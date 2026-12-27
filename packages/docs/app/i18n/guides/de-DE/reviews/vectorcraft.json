@@ -181,8 +181,8 @@
       "t": "**Sie können ein Logo aus einfachen Formen erstellen und die einzelnen Teile trotzdem weiter anpassen.** Die Teile bleiben getrennt, bis Sie sie mit Pathfinder verbinden oder eines aus einem anderen ausschneiden. Das kann SVG-Edit nicht."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3 mit ausgewähltem geometrischem Berg-und-Sonne-Logo und geöffnetem Pathfinder-Bedienfeld neben der Zeichenfläche"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 bei 200 % Zoom auf ein geometrisches Berglogo, bei dem die gelbe Sonne und der grüne Bergrücken als zwei separate Objekte ausgewählt sind und rechts die Pathfinder-Werkzeuge angezeigt werden"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": " zum Zeichnen und Prüfen von Grafiken. Wir haben den Code geprüft, ohne den Server auszuführen."
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft exportiert SVG, PNG und PDF. Illustrator exportiert SVG und PDF. Wir haben nicht bestätigt, ob Illustrator auch PNG-Dateien exportieren kann."
+      "h": "b36c0211a3fc",
+      "t": "Beide Apps können SVG-, PNG- und PDF-Dateien speichern."
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "Beide unterstützen Verlaufsnetze für weiche Farbübergänge über eine Fläche. Wir haben Verlaufsnetze in VectorCraft selbst nicht getestet."
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "Dasselbe Berglogo in VectorCraft 0.25.3, nachdem Pathfinder Minus Front die Sonne aus dem grünen Bergrücken zu einem einzigen gekerbten Pfad ausgeschnitten hat"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Ich habe über ein Jahrzehnt lang nach einer Alternative zu Illustrator gesucht. Muskelgedächtnis und bestimmte Workflows haben sich durchgesetzt. VectorCraft kommt dem extrem nahe."
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "Seit ich VectorCraft ausprobiert habe, kann ich mir kaum noch vorstellen, jemals wieder Inkscape zu verwenden."
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "Der Umgang mit variablen Schriftarten ist einfach schlecht. Derzeit gibt es keine Schieberegler."
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }

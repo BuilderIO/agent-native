@@ -124,7 +124,7 @@ export const onlyoffice: AppGuide = {
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
     ],
     [
-      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. We couldn’t confirm whether Word runs on Linux. That counts as zero, and either answer leaves its Features letter the same.",
+      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. Desktop Word has no Linux version from Microsoft, so Runs on Linux counts as zero for Word and leaves its Features letter unchanged.",
     ],
   ],
   studies: {},
@@ -282,7 +282,7 @@ export const onlyoffice: AppGuide = {
     "document-translation":
       "Word has a built-in document translation command. ONLYOFFICE’s free plugin translates text you select. Its help says it can also translate a whole document once you connect an AI.",
     "runs-on-linux":
-      "ONLYOFFICE offers a Linux desktop app. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
+      "ONLYOFFICE offers a Linux desktop app. Desktop Word runs on Windows and Mac only, and there is no Linux version from Microsoft. Word on the web is a separate edition.",
     "live-coauthoring":
       "Word offers this for files in OneDrive or SharePoint. ONLYOFFICE offers it through its own cloud, a service such as Nextcloud or your own server.",
     "spelling-and-grammar":

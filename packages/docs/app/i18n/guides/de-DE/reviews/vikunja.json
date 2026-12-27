@@ -389,12 +389,12 @@
       "t": "Nicht getestet"
     },
     "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Bei 300 Aufgaben in der Liste haben alle drei Apps unsere einzelnen Vorgänge normalerweise in weniger als einer Sekunde abgeschlossen. Das ist für einen fairen Vergleich in unserem Test zu schnell, daher gibt es keine Geschwindigkeitsbewertung."
+      "h": "d2d50403fdc6",
+      "t": "Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht mit denselben 3.000 Aufgaben testen konnten."
     },
     "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
     },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -411,6 +411,30 @@
     "gr:reviews/vikunja:Vikunja:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:vikunja:perf": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity öffnete das Projekt in 1,2 Sekunden, verglichen mit 2,8 bei Vikunja.** Das Neuladen dauerte etwa 2 Sekunden in Super Productivity und 2,8 in Vikunja. Sobald das Projekt geöffnet war, dauerten die acht Suchen in beiden Apps insgesamt etwa 1,8 Sekunden. Todoist begrenzt jedes Projekt auf 300 offene Aufgaben, sodass wir es nicht einbeziehen konnten."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "Median aus drei Durchgängen · 26. Dezember 2026"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief. Wir verwendeten Super Productivity 20.3.2 und Vikunja 2.9.1. Wir führten drei Durchgänge durch und wechselten ab, welche App zuerst startete. Wir maßen jede Suche vom letzten Tastenanschlag bis zum Erscheinen der richtigen Aufgabe und der Reaktion der Seite. Wir addierten die acht Wartezeiten und rechneten pro Suche eine Zehntelsekunde Toleranz ein, bevor Punkte abgezogen wurden."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja zeigte 50 Aufgaben gleichzeitig an. Super Productivity zeichnete alle 3.000 Zeilen. Wir verwendeten das erste Bild, das unverändert blieb. Zählte man ab dem Zeitpunkt, zu dem die Titel lesbar waren, erhielt Vikunja 59 statt 70 Punkte, immer noch ein C. Diese Zeiten schließen den Start der Apps aus und sagen nichts darüber aus, wie lange ein entfernter Server für eine Antwort brauchen würde."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "Wie wir die Aufgaben und jeden Durchgang gemessen haben"
     }
   }
 }

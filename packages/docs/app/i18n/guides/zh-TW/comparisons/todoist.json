@@ -161,12 +161,12 @@
       "t": "Linux app store, 2026"
     },
     "alt:todoist:app:super-productivity.rev.q[1].text": {
-      "h": "5334d4ef9eea",
-      "t": "在專注模式下，最小化應用程式會導致它當機並消失。"
+      "h": "9b44e62bc7b5",
+      "t": "過去兩個月一直在使用 #opensource #productivity 應用程式「Super Productivity」，非常推薦。"
     },
     "alt:todoist:app:super-productivity.rev.q[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux app store, 2026"
+      "h": "728c73559467",
+      "t": "Bluesky, 2026 年 2 月"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].q": {
       "h": "22b0fdfdfe0e",
@@ -265,12 +265,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:todoist:app:vikunja.rev.q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "我也在本機為自己使用 Vikunja，但使用者體驗真的不是最好，而且它不是鍵盤驅動的，這有點可惜。"
+      "h": "0d4a57e05219",
+      "t": "不過網頁介面常常需要點擊很多次才能完成基本操作。常見的鍵盤快捷鍵（例如按 ESC 關閉、按 CTRL+ENTER 儲存等）並非在所有地方都有效。"
     },
     "alt:todoist:app:vikunja.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
     },
     "alt:todoist:app:vikunja.rev.qa[0].q": {
       "h": "9421405cb25c",
@@ -597,12 +597,12 @@
       "t": "尚未測試"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "清單中有 300 個任務時，三款應用程式通常都能在不到一秒內完成我們的每項工作。速度太快，無法透過這次測試公平比較，因此不評定速度。"
+      "h": "d2d50403fdc6",
+      "t": "Todoist 每個專案限制最多 300 個未完成任務，因此我們無法用相同的 3,000 個任務進行測試。"
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評分"
+      "h": "51e3a01219f2",
+      "t": "未測試"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -641,12 +641,68 @@
       "t": "Hacker News，2026"
     },
     "cmp:todoist:fb[2].q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "我也一直在本機使用 Vikunja，但使用體驗真的不太好，而且不太能用鍵盤操作，有點可惜。"
+      "h": "0d4a57e05219",
+      "t": "不過網頁介面常常需要點擊很多次才能完成基本操作。常見的鍵盤快捷鍵（例如按 ESC 關閉、按 CTRL+ENTER 儲存等）並非在所有地方都有效。"
     },
     "cmp:todoist:fb[2].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "在專注模式下，將應用程式最小化會導致它當機並隱藏。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity 開啟專案花了 1.2 秒，Vikunja 則為 2.8 秒。** 重新載入在 Super Productivity 約花費 2 秒，Vikunja 為 2.8 秒。專案開啟後，八次搜尋在兩款應用程式中總計都大約花了 1.8 秒。Todoist 每個專案限制最多 300 個未完成任務，因此我們無法將其納入測試。"
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "三輪測試之中位數 · 2026 年 12 月 26 日"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。我們使用的是 Super Productivity 20.3.2 與 Vikunja 2.9.1。我們進行了三輪測試，輪流讓其中一款應用程式先執行。每次搜尋皆從最後一次按鍵開始計時，直到正確的任務出現且頁面回應為止。我們將八次等待時間加總，並允許每次搜尋有十分之一秒的緩衝，超過才會扣分。"
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja 一次顯示 50 個任務，Super Productivity 則繪製了全部 3,000 列。我們採用畫面首次穩定不變的時刻作為標準。若從標題可閱讀的時刻開始計算，Vikunja 會得到 59 分而非 70 分，但評級仍為 C。這些時間不包含啟動應用程式的時間，也無法反映遠端伺服器的回應速度。"
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "我們如何為任務與每輪測試計時"
+    },
+    "cmp:todoist:fb[1].q[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "過去兩個月一直在使用 #opensource #productivity 應用程式「Super Productivity」，非常推薦。"
+    },
+    "cmp:todoist:fb[1].q[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, 2026 年 2 月"
+    },
+    "cmp:todoist:trial.scope": {
+      "h": "d647cce2abdc",
+      "t": "三輪測試之中位數 · 2026 年 12 月 26 日"
+    },
+    "cmp:todoist:trial.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity 開啟專案花了 1.2 秒，Vikunja 則為 2.8 秒。** 重新載入在 Super Productivity 約花費 2 秒，Vikunja 為 2.8 秒。專案開啟後，八次搜尋在兩款應用程式中總計都大約花了 1.8 秒。Todoist 每個專案限制最多 300 個未完成任務，因此我們無法將其納入測試。"
+    },
+    "cmp:todoist:trial.method": {
+      "h": "3b5113428ef2",
+      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。我們使用的是 Super Productivity 20.3.2 與 Vikunja 2.9.1。我們進行了三輪測試，輪流讓其中一款應用程式先執行。每次搜尋皆從最後一次按鍵開始計時，直到正確的任務出現且頁面回應為止。我們將八次等待時間加總，並允許每次搜尋有十分之一秒的緩衝，超過才會扣分。Vikunja 一次顯示 50 個任務，Super Productivity 則繪製了全部 3,000 列。我們採用畫面首次穩定不變的時刻作為標準。若從標題可閱讀的時刻開始計算，Vikunja 會得到 59 分而非 70 分，但評級仍為 C。這些時間不包含啟動應用程式的時間，也無法反映遠端伺服器的回應速度。"
+    },
+    "cmp:todoist:trial.gn[Super Productivity]": {
+      "h": "9dfa0ed4353e",
+      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。"
+    },
+    "cmp:todoist:trial.gn[Vikunja]": {
+      "h": "9dfa0ed4353e",
+      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。"
     }
   }
 }

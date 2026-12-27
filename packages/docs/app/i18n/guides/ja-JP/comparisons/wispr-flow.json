@@ -1,0 +1,569 @@
+{
+  "locale": "ja-JP",
+  "units": {
+    "alt:wispr-flow:lead": {
+      "h": "d141de57b6a9",
+      "t": "Wispr Flow をやめることを考えていますか。クラウドの音声入力を続けて毎月料金を支払うか、**自分のコンピューターで無料で音声入力を実行するか**、どちらがよいでしょう。Hex、Handy、OpenWhispr はそのトレードオフを3つの異なる方法で示しています。"
+    },
+    "alt:wispr-flow:overview": {
+      "h": "0a70646269ad",
+      "t": "Wispr Flow はクラウドで文字起こしを行い、周囲のアプリに合わせてあなたの言葉を整形します。無料プランには週の枠があり、そこではモデルのトレーニングがデフォルトでオンです。\n\nHex、Handy、OpenWhispr は無料でオープンソースであり、それぞれ自分のコンピューターで文字起こしを行います。Hex はクリーンアップステップと選択できる語彙リストを追加します。Handy はシンプルで完全にオフラインです。OpenWhispr は AI クリーンアップとアシスタントを追加し、ローカルモデルまたは自分で接続するクラウドプロバイダーを使います。"
+    },
+    "alt:wispr-flow:orig.intro": {
+      "h": "8d38f2c60045",
+      "t": "Wispr Flow はホステッド型の音声入力アプリで、**クリーンアップ済みのテキストをカーソルのある場所に挿入します**。"
+    },
+    "alt:wispr-flow:orig.rev.intro": {
+      "h": "54120ec03113",
+      "t": "**クラウドを受け入れるなら、Wispr Flow は今でも洗練された、あらゆる場所で使える選択肢です。** テキスト周囲のアプリに合わせて整形し、Mac、Windows、iPhone、Android で利用できます。開発者によれば、文字起こしは常にクラウドで行われ、Free と Pro ではモデルのトレーニングがデフォルトでオンです。"
+    },
+    "alt:wispr-flow:orig.rev.good[0]": {
+      "h": "b86e81a38398",
+      "t": "**どのアプリでも音声入力できます。** Wispr Flow は料金ページでどのアプリでも音声入力できると挙げており、アプリ名と周囲のテキストボックスを考慮した整形を行います。"
+    },
+    "alt:wispr-flow:orig.rev.good[1]": {
+      "h": "2fde94e317c9",
+      "t": "**スマートフォンでも動作します。** Wispr Flow は Mac、Windows、iPhone、Android 向けアプリを提供しており、ここにある3つの無料アプリにはありません。"
+    },
+    "alt:wispr-flow:orig.rev.bad[0]": {
+      "h": "4062c09cd1d4",
+      "t": "**文字起こしは常にクラウドで行われます。** Wispr 自身のデータコントロールページにそう書かれており、Wispr Flow にオフラインの音声入力はありません。"
+    },
+    "alt:wispr-flow:orig.rev.bad[1]": {
+      "h": "b69b1bcdf175",
+      "t": "**Free と Pro ではモデルのトレーニングがデフォルトでオンです。** Wispr のヘルプセンターによれば、Settings > Data and Privacy でオフにするか、サインアップ時に「Don't use my data for training」を選ばない限り、その設定はオンになっています。"
+    },
+    "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "38ebd288a398",
+      "t": "**無料プランは使い切ります。** Free には週の音声入力枠が含まれます。Pro は月 $15、または年払いで月 $12 です。"
+    },
+    "alt:wispr-flow:orig.rev.q[0].text": {
+      "h": "48b75e55df3d",
+      "t": "Wispr Flow の音声入力は驚くほど優れています"
+    },
+    "alt:wispr-flow:orig.rev.q[0].source": {
+      "h": "e7b2676ccd6f",
+      "t": "Hacker News、August 2025"
+    },
+    "alt:wispr-flow:orig.rev.q[1].text": {
+      "h": "9a1d3f83b703",
+      "t": "明らかな後退があります。Word Error Rate が 9.0% から 11.2% に上昇しました（低いほど優れています）"
+    },
+    "alt:wispr-flow:orig.rev.q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News、June 2026"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].q": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow は無料ですか？"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].a": {
+      "h": "698eff77408b",
+      "t": "**部分的には。** Free には週の音声入力枠が含まれます。Pro は月 $15、または年払いで月 $12 で、無制限の音声入力が使えます。"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow の料金"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].q": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow はオフラインで動作しますか？"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].a": {
+      "h": "5798756c72d7",
+      "t": "**いいえ。** Wispr によれば、文字起こしは常にクラウドで行われます。あなたのデータでモデルを改善することを許可するかどうかには関係ありません。"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].sources[0]": {
+      "h": "0a84a89b8f82",
+      "t": "Wispr Flow のデータコントロール"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].q": {
+      "h": "7baff2a4d07d",
+      "t": "Wispr Flow はオープンソースですか？"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].a": {
+      "h": "24b5904b487b",
+      "t": "**いいえ。** Wispr のホステッド製品です。以下の Hex、Handy、OpenWhispr は GitHub で MIT ライセンスです。"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow の料金"
+    },
+    "alt:wispr-flow:app:hex.intro": {
+      "h": "55d8387a3bd4",
+      "t": "Hex は無料でオープンソースの音声入力であり、**デバイス上で文字起こしを行い、あなたのいる場所に貼り付けます**。"
+    },
+    "alt:wispr-flow:app:hex.slides[0].alt": {
+      "h": "ccb4cd3c0031",
+      "t": "Linux で Hex が音声入力した文章を含む空白のドキュメントで、PRIAR と聞き間違えられ、話された言葉 New paragraph がテキストとして入力されています。"
+    },
+    "alt:wispr-flow:app:hex.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Priya Nair宛ての未送信メッセージ下書きにある、同じ音声入力文章です。"
+    },
+    "alt:wispr-flow:app:hex.slides[2].alt": {
+      "h": "f82c395edd7a",
+      "t": "音声入力テスト後の Linux における Hex の設定です。"
+    },
+    "alt:wispr-flow:app:hex.slides[3].alt": {
+      "h": "609d9db18703",
+      "t": "Parakeet Unified English が選択されている Linux における Hex の音声モデルの選択肢です。"
+    },
+    "alt:wispr-flow:app:hex.slides[4].alt": {
+      "h": "3b9a875784fb",
+      "t": "上部に Hex の浮動する黒い波形ピルがあり、Linux で音声入力中に録画された空白のドキュメントです。"
+    },
+    "alt:wispr-flow:app:hex.rev.intro": {
+      "h": "2ecd6c6a7ce1",
+      "t": "**Hex は Linux で音声入力したときにフィラー言葉を取り除きましたが、名前を毎回間違えました。** 仮想マイク経由の合成音声を使うと、Hex は空白のドキュメントと未送信メッセージ下書きのカーソル位置に貼り付け、話された修正を適用せずに単語ごとに文字起こしし、$1,240 の請求書を保持して、26秒の文章を完全に通しました。クリーンアップはデフォルトでオンであり、出力は選択したステップを通して実行することもできます。"
+    },
+    "alt:wispr-flow:app:hex.rev.good[0]": {
+      "h": "23badfe4c4b3",
+      "t": "**両方の対象でカーソル位置に貼り付けました。** 私たちの Linux テストでは、ショートカットを離したときに一度の貼り付けでテキストが空白のドキュメントと未送信メッセージ下書きに入り、クリップボードはその後も以前の内容を保持していました。"
+    },
+    "alt:wispr-flow:app:hex.rev.good[1]": {
+      "h": "49236500dcdf",
+      "t": "**フィラー言葉を取り除きました。** 「Um」と「you know」はドキュメントに届かず、話された修正は適用されずに単語ごとに文字起こしされ、「one thousand two hundred forty dollars」は $1,240 になりました。"
+    },
+    "alt:wispr-flow:app:hex.rev.good[2]": {
+      "h": "11be9a401163",
+      "t": "**オフラインでも維持され、再貼り付けも動作します。** ネットワークを切断しても、Linux では同じ文章が単語ごとに同じ内容で出力されました。Ctrl+Alt+V は直前の音声入力を再び貼り付け、1回の押しで1コピーでした。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[0]": {
+      "h": "abf539864bd0",
+      "t": "**名前を毎回間違えました。** 合成音声は Priya を pree-ya と発音し、Hex は毎回の試行で「Prior」のバリアントと書きました。語彙リストに Priya Nair を追加しても再テストは変わりませんでした。一部の単語は妙な大文字にもなりました。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[1]": {
+      "h": "b9ca752bfcb3",
+      "t": "**「new paragraph」と話しても言葉のままになります。** 「New paragraph」は新しい段落を開始せずにテキストとして入力されました。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[2]": {
+      "h": "ff45bb6f272f",
+      "t": "**初回実行では確認なしに 731 MB をダウンロードします。** Hex は初回起動時に Parakeet Unified English をダウンロードし、検出とクリーンアップのファイルと合わせて 734 MB でした。"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[3]": {
+      "h": "d9cbac461c9b",
+      "t": "**スマートフォンアプリはなく、Linux はベータと名乗っています。** Hex は Mac、Windows、Linux デスクトップ向けであり、そのコマンドラインは Linux 版を「Linux beta」と呼んでいます。"
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].text": {
+      "h": "4bcb2beb1653",
+      "t": "私は基本的にタイピングから完全に離れました"
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News、December 2026"
+    },
+    "alt:wispr-flow:app:hex.rev.clip.alt": {
+      "h": "69c06cbced29",
+      "t": "Hex が Linux で空白のドキュメントにテスト文章を音声入力しています。"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].q": {
+      "h": "3a69927f868c",
+      "t": "Hex は無料ですか？"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].a": {
+      "h": "1b9444cceaa6",
+      "t": "**はい。** Hex 3.9.1（December 19, 2026）は GitHub で MIT ライセンスであり、December 26, 2026 に確認した時点でスターは約 12,000 でした。"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "GitHub 上の Hex"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].q": {
+      "h": "f8eb10e3d829",
+      "t": "Hex はオフラインで動作しますか？"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].a": {
+      "h": "cd4ac928de7c",
+      "t": "**はい、初回実行後は可能です。** 開発者によれば、初回実行時に音声モデルをダウンロードし、その後はあなたのマシンで文字起こしを行います。別に、December 26, 2026 に借りた Mac では、Hex 3.9.1 のコマンドライン・ツールが作った録音をオフラインで文字起こしし、Tuesday at 10、Maya の Friday の予算、April 15、$500 の合計を保持しました。数字と日付は整形されていました。その Mac ウィンドウはテストしていません。同じ Mac で作成した文章を使ったファイルテストでは、Hex は Priya、Thursday、$1,240、36 views の印刷物を保持しましたが、話された新しい段落の指示はカンマのテキストとして残り、フィラー言葉は2番目の文章に残りました。Linux で仮想マイク経由の合成音声を使うと、ネットワークを切断しても同じ文章が単語ごとに同じ内容で出力されました。"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "GitHub 上の Hex"
+    },
+    "alt:wispr-flow:app:handy.intro": {
+      "h": "4e43a9e2889f",
+      "t": "Handy は無料でオープンソースの音声テキスト変換アプリであり、**完全にオフラインで動作します**。"
+    },
+    "alt:wispr-flow:app:handy.slides[0].alt": {
+      "h": "4fe3ed2e0161",
+      "t": "Prior と聞き間違えられ、コロンなしの 430 があり、句点がない、Linux で Handy が音声入力した文章を含む空白のドキュメントです。"
+    },
+    "alt:wispr-flow:app:handy.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Priya Nair宛ての未送信メッセージ下書きにある、同じ音声入力文章です。"
+    },
+    "alt:wispr-flow:app:handy.slides[2].alt": {
+      "h": "39554351718c",
+      "t": "音声入力テスト後の Linux における Handy の設定です。"
+    },
+    "alt:wispr-flow:app:handy.slides[3].alt": {
+      "h": "6e9fe96bdc4d",
+      "t": "Linux における Handy の音声モデルの選択肢です。"
+    },
+    "alt:wispr-flow:app:handy.rev.intro": {
+      "h": "4e77d513b5ba",
+      "t": "**Handy はシンプルで、オフライン向けの選択肢です。** ショートカットを押し、話すと、Handy が文字起こしをテキストフィールドに貼り付けます。開発者によれば、何もクラウドに送られません。"
+    },
+    "alt:wispr-flow:app:handy.rev.good[0]": {
+      "h": "c45891cb21d0",
+      "t": "**オフラインでカーソル位置に貼り付けました。** 私たちの Linux テストでは、Handy が空白のドキュメントと未送信の下書きにテキストを届け、ネットワークを切断しても同じように動作しました。開発者は、Windows、Mac、Linux で自分のコンピューター上でのシンプルでプライバシー重視の文字起こしを説明しています。"
+    },
+    "alt:wispr-flow:app:handy.rev.good[1]": {
+      "h": "1d4d069301a7",
+      "t": "**音声モデルはあなたが選び、最初に確認を求めます。** Handy は Whisper モデルと Parakeet を提供し、利用可能な場合は GPU アクセラレーションを使います。初回実行ではモデルのダウンロード前に確認を求めます。"
+    },
+    "alt:wispr-flow:app:handy.rev.bad[0]": {
+      "h": "e62ed1962bef",
+      "t": "**句読点はばらつき、名前は誤りました。** 同じ録音でも試行ごとに句読点が異なり、文末の句点は毎回欠け、カスタムワードに Priya Nair を追加しても名前は修正されませんでした。"
+    },
+    "alt:wispr-flow:app:handy.rev.bad[1]": {
+      "h": "c24a0f2c89b7",
+      "t": "**「You know」は残りました。** 私たちのテストでは Handy は「um」を取り除きましたが、「you know」は残り、話された新しい段落の指示は言葉として入力されました。"
+    },
+    "alt:wispr-flow:app:handy.rev.bad[2]": {
+      "h": "049691b97018",
+      "t": "**スマートフォンアプリはありません。** Handy は Windows、Mac、Linux 向けのデスクトップアプリです。Linux の Handy 0.10.3 では直前の音声入力を再び貼り付けるショートカットは見つかりませんでした。履歴にはコピーボタンとともに直近5件の音声入力が保持されています。"
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].text": {
+      "h": "f416652bf47c",
+      "t": "毎日 Claude を駆動するために使っており、私には本当にうまく動作しています（macOS の音声入力モードよりはるかに優れています）"
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].source": {
+      "h": "238336720149",
+      "t": "Hacker News、March 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].text": {
+      "h": "5aca14ea689b",
+      "t": "私のアクセントには正確ではなく、多くの単語が欠けていました"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].source": {
+      "h": "a869b47dec05",
+      "t": "Hacker News、October 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].q": {
+      "h": "4a5a86950d6d",
+      "t": "Handy は無料ですか？"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].a": {
+      "h": "fb33acdaf616",
+      "t": "**はい。** Handy 0.10.3（December 7, 2026）は GitHub で MIT ライセンスであり、December 26, 2026 に確認した時点でスターは約 44,000 でした。"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
+      "h": "19563184253d",
+      "t": "GitHub 上の Handy"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].q": {
+      "h": "8e66febf4d08",
+      "t": "Handy はオフラインで動作しますか？"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].a": {
+      "h": "269aac5862d9",
+      "t": "**はい。** 開発者によれば Handy は情報をクラウドに送らずに完全にオフラインで動作します。December 26, 2026 に借りた Mac では、Handy のコマンドライン・ツールが Whisper Small を使って作った録音をオフラインで文字起こしし、同じスクリプトで Hex と同じ言葉を返しました。数字と日付は整形されていました。Linux で仮想マイク経由の合成音声を使うと、Handy は空白のドキュメントと未送信の下書きのカーソル位置に貼り付け、オフラインでも同じように動作しました。句読点は試行ごとにばらつき、名前は毎回の試行で誤りました。実際のマイクではテストしていません。"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
+      "h": "19563184253d",
+      "t": "GitHub 上の Handy"
+    },
+    "alt:wispr-flow:app:openwhispr.intro": {
+      "h": "76008918a6d9",
+      "t": "OpenWhispr は無料でオープンソースの音声入力であり、**ローカルモデル、または接続するクラウドプロバイダー**を使います。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[0].alt": {
+      "h": "959d464af392",
+      "t": "Linux で OpenWhispr が音声入力し、harbour とつづられ、is$1,240 の前にスペースがない文章を含む空白のドキュメントです。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Priya Nair宛ての未送信メッセージ下書きにある、同じ音声入力文章です。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[2].alt": {
+      "h": "a87ecfb2f2e5",
+      "t": "音声入力テスト後の Linux における OpenWhispr の設定です。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[3].alt": {
+      "h": "95cbbffecffb",
+      "t": "セットアップ中のクラウド音声入力とデバイス上の文字起こしの間の OpenWhispr の選択です。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[4].alt": {
+      "h": "7cd1928ea9cb",
+      "t": "データ共有の選択がデフォルトでオフになっている OpenWhispr のプライバシー設定です。"
+    },
+    "alt:wispr-flow:app:openwhispr.slides[5].alt": {
+      "h": "bac6bc832356",
+      "t": "右下に High Prior を表示する OpenWhispr のライブ文字起こしボックスがあり、Linux で音声入力中の空白のドキュメントです。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.intro": {
+      "h": "9677e1cad448",
+      "t": "**OpenWhispr は機能が豊富な選択肢です。** 開発者は、音声がデバイスから出ないローカル音声モデル、自分の API キーを使う任意のクラウド処理、AI クリーンアップ、そしてハイライトされたテキストをその場で編集する音声アシスタントを挙げています。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[0]": {
+      "h": "10c0a2d73dc4",
+      "t": "**文字起こしの実行場所はあなたが選びます。** Parakeet や Whisper などのローカルモデルは音声をデバイスに留めます。私たちの Linux テストでデバイス上の経路を使うと、OpenWhispr は両方の対象でカーソル位置に貼り付け、オフラインでも同じように動作しました。クラウド処理は任意であり、接続するプロバイダー経由で行います。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[1]": {
+      "h": "2d3b720c652c",
+      "t": "**クリーンアップをオンにすれば、整形と翻訳を行います。** OpenWhispr はクリーンアップのパス、カスタム辞書、そして1つの言語で音声入力して別の言語で貼り付けるホットキーを説明しています。クリーンアップはデフォルトでオフです。私たちはオフの状態でテストしました。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[0]": {
+      "h": "569393a07052",
+      "t": "**デフォルトモデルは辞書を使えません。** OpenWhispr の開発者によれば Ribbon 1 は音声入力に辞書を使えないため、追加した単語は結果を変えませんでした。Priya という名前は毎回の試行で誤りました。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[1]": {
+      "h": "2aa23a856344",
+      "t": "**クリーンアップをオンにしない限りフィラーは残ります。** 私たちのテストでは「um」と「you know」が残り、1文が誤った場所で分割され、$1,240 の前のスペースが欠けていました。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
+      "h": "836ce706abf2",
+      "t": "**クラウドモードにはアカウントが必要であり、スマートフォンアプリはありません。** クラウド処理は接続するプロバイダーでのみ行われ、OpenWhispr の開発者は個人向けクラウド API と MCP 機能を有料と挙げています。スマートフォンアプリはありません。OpenWhispr は Mac、Windows、Linux 向けです。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
+      "h": "9d6b7df65988",
+      "t": "1分以上音声入力してから、何も拾われていないことを知り、すべて言い直さなければなりませんでした。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].source": {
+      "h": "de93c38a3d7e",
+      "t": "GitHub issue、December 2026"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.clip.alt": {
+      "h": "192ad9388208",
+      "t": "OpenWhispr が Linux で空白のドキュメントにテスト文章を音声入力しています。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].q": {
+      "h": "b143695257a0",
+      "t": "OpenWhispr は無料ですか？"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
+      "h": "7aaa94777af2",
+      "t": "**オープンソースアプリについてははい。** OpenWhispr 1.12.8（December 24, 2026）は GitHub で MIT ライセンスであり、December 26, 2026 に確認した時点でスターは約 14,000 でした。クラウドプロバイダーは各自の利用時間に料金を請求します。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
+      "h": "504474788075",
+      "t": "GitHub 上の OpenWhispr"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].q": {
+      "h": "49b8e3b465d0",
+      "t": "OpenWhispr はオフラインで動作しますか？"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
+      "h": "471e116840cd",
+      "t": "**はい、ローカルモデルを使えば可能です。** 開発者によれば、ローカル文字起こしとは音声がデバイスから出ないことを意味します。クラウド処理は別個の任意の選択です。Linux で仮想マイク経由の合成音声を使うと、デバイス上の経路は両方の対象でカーソル位置に貼り付け、ネットワークを切断しても単語ごとに同じ内容で出力されました。そのクラウド経路にはアカウントが必要であり、テストされていません。"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
+      "h": "504474788075",
+      "t": "GitHub 上の OpenWhispr"
+    },
+    "alt:wispr-flow:out:hex.action": {
+      "h": "1718a97af0ce",
+      "t": "Hex を訪問"
+    },
+    "alt:wispr-flow:out:handy.action": {
+      "h": "201ce0193461",
+      "t": "Handy を訪問"
+    },
+    "alt:wispr-flow:out:openwhispr.action": {
+      "h": "9aaa2526b80a",
+      "t": "OpenWhispr を訪問"
+    },
+    "orig:wispr-flow:plans": {
+      "h": "e21bf37bbd8d",
+      "t": "Wispr Flow は週の音声入力枠付きで無料です。Pro は月 $15、または年払いで月 $12 です。December 2026 に wisprflow.ai/pricing で確認。"
+    },
+    "orig:wispr-flow:guideLink": {
+      "h": "0d54fb456600",
+      "t": "Wispr Flow の代替品を見る"
+    },
+    "orig:wispr-flow:ifLink": {
+      "h": "d482506fa4ef",
+      "t": "Wispr Flow をそのサイトで見る"
+    },
+    "orig:wispr-flow:ch[0].fit": {
+      "h": "a078dadd5a9e",
+      "t": "フィラー言葉が取り除かれた状態でカーソル位置に貼り付けられるオフライン音声入力が欲しいなら適しています。語彙に追加した名前であっても、書かれる名前を確認してください"
+    },
+    "orig:wispr-flow:ch[0].free": {
+      "h": "9d9424c10453",
+      "t": "無料でオープンソース（MIT）です。初回実行では 731 MB の音声モデルがダウンロードされます。"
+    },
+    "orig:wispr-flow:ch[0].src": {
+      "h": "426df2a93f3e",
+      "t": "GitHub 上の Hex"
+    },
+    "orig:wispr-flow:ch[1].fit": {
+      "h": "58823c3ba642",
+      "t": "自分のコンピューターで無料で完全にオフラインの音声入力が欲しく、クリーンアップステップが不要なら適しています"
+    },
+    "orig:wispr-flow:ch[1].free": {
+      "h": "e2e0933e4b26",
+      "t": "無料でオープンソース（MIT）です。文字起こしはコンピューター上で完全にオフラインで実行されます。"
+    },
+    "orig:wispr-flow:ch[1].src": {
+      "h": "19563184253d",
+      "t": "GitHub 上の Handy"
+    },
+    "orig:wispr-flow:ch[2].fit": {
+      "h": "07c9913384f2",
+      "t": "クリーンアップ、翻訳、アシスタントが欲しいなら適しています。ローカルでも、接続するプロバイダー経由でも可能です"
+    },
+    "orig:wispr-flow:ch[2].free": {
+      "h": "345fc3872ed5",
+      "t": "ローカルモデルについては無料でオープンソース（MIT）です。クラウドプロバイダーは各自の利用時間に料金を請求します。"
+    },
+    "orig:wispr-flow:ch[2].src": {
+      "h": "504474788075",
+      "t": "GitHub 上の OpenWhispr"
+    },
+    "cmp:wispr-flow:gridIntro": {
+      "h": "c9deb42f7f20",
+      "t": "**無料アプリ3つすべてが自分のコンピューターで音声入力し、Wispr Flow はそのクラウドで音声入力します。** 失うものはスマートフォンアプリであり、得るものは週の枠のないオフライン音声入力です。"
+    },
+    "cmp:wispr-flow:takeaway": {
+      "h": "66b9e97b117c",
+      "t": "**Handy に切り替え**　無料で完全にオフラインの音声入力だけが欲しいなら。\n\n**Hex に切り替え**　自分で制御するクリーンアップステップとフィラー言葉の除去を伴うローカル音声入力が欲しいなら。\n\n**OpenWhispr に切り替え**　クリーンアップ、翻訳、アシスタントが欲しいなら。ローカルモデルでも、接続するプロバイダーでも可能です。\n\n**Wispr Flow を使い続けるべき人は誰ですか？** クラウドで問題なく、スマートフォンアプリが欲しく、月額料金よりあらゆる場所での洗練された整形を重視するなら使い続けてください。音声入力をモデルの改善に使われたくない場合は、Settings > Data and Privacy でモデルのトレーニング設定をオフにしてください。"
+    },
+    "cmp:wispr-flow:method": {
+      "h": "fc2c755e7afb",
+      "t": "December 26, 2026 に GitHub で確認したバージョンです。Hex 3.9.1（December 19, 2026）、MIT、スター約 12,000。Handy 0.10.3（December 7, 2026）、MIT、スター約 44,000。OpenWhispr 1.12.8（December 24, 2026）、MIT、スター約 14,000。Wispr Flow の価格とプランの制限は、December 26, 2026 に確認した自社の料金ページに基づきます。Free には週の音声入力枠があり、Pro は月 $15、または年払いで月 $12 です。クラウド文字起こし、モデルのトレーニングのデフォルト、コンテキストの扱いは、December 26, 2026 に確認した Wispr 自身のデータコントロールページとヘルプセンターに基づきます。表でテストしたと書かれていない場合は、答えは開発者自身のページに基づきます。Linux では、Hex 3.9.1 が、合成音声で話された作成した文章を仮想マイク経由で空白のドキュメントと未送信メッセージ下書きに音声入力しました。Hex は Ubuntu 24.04 上の公式 Linux .deb パッケージからテストされました。フィラーは取り除かれ、話された修正は適用されずに単語ごとに文字起こしされ、$1,240 は保持され、話された新しい段落の指示は言葉として残り、Priya という名前は毎回の試行で誤りました。ネットワークを切断しても同じ文章が単語ごとに同じ内容で出力され、Ctrl+Alt+V は直前の音声入力を再び貼り付けました。December 26, 2026 に同じ作成した文章を使った別の Mac ファイルテストでは、Hex は Priya を正しく保持し、フィラー言葉は残りました。逆の結果です。2つのテストでは音声、オペレーティングシステム、入力方法が異なるため、結果は直接比較できません。Linux では Handy 0.10.3（公式 .deb パッケージを sandbox スイッチなしで出荷状態のまま起動）が同じ文章を仮想マイク経由で音声入力しました。「um」は取り除きましたが「you know」は残し、句読点は同じ録音の試行ごとにばらつき文末の句点は欠け、Priya という名前はカスタムワードに Priya Nair を追加した後でも毎回の試行で誤り、話された新しい段落の指示は言葉として残りました。ネットワークを切断してもオンラインの試行のようになりました。Handy で直前の音声入力を再び貼り付けるショートカットは見つかりませんでした。Linux の OpenWhispr 1.12.8（公式 .deb パッケージ。sandbox スイッチは渡さず、アプリは sandbox オフで1つのウィンドウを開始します）は、アカウントなし、クリーンアップオフ、出荷状態でデバイス上の経路で同じ文章を音声入力しました。フィラーは残り、Priya という名前は毎回の試行で誤り、1文が誤った場所で分割され、ドル金額の前のスペースが欠けていました。その辞書はデフォルトの Ribbon 1 モデルを導けず、これは辞書ページで開発者が述べています。ネットワークを切断しても単語ごとに同じ内容で出力されました。OpenWhispr の Shortcuts ページで直前の音声入力を再び貼り付けるショートカットは見つかりませんでした。そのクラウド経路にはアカウントが必要であり、テストされていません。別に、December 26, 2026 に借りた Mac では、Hex 3.9.1 のコマンドライン・ツールが別の作った録音をオフラインで文字起こしし、Tuesday at 10、Maya の Friday の予算、April 15 のローンチ、$500 の合計を保持しました。数字と日付は整形されていました。そのダウンロード確認（開発者のチェックサム、署名、公証）は合格しました。これは私たちの文章と同じ録音ではなく、そのウィンドウやライブ音声入力のテストでもありませんでした。ユーザーの引用は代替品ページの各アプリのレビューにあります。これらは December 26, 2026 に確認した Hacker News のコメントと GitHub issue から来ており、自身の使用やテストを述べている人々によるものです。Hex に関する適切な否定的コメントと OpenWhispr に関する一人称の肯定的コメントは、それらのソースでは見つかりませんでした。これらの個人的な経験は、問題や利点がどれほど一般的かを示していません。Wispr Flow でのスクリーンショットキャプチャについては、読めた Wispr のページには記載がないため、何も主張しません。"
+    },
+    "cmp:wispr-flow:row:dictation-anywhere.note": {
+      "h": "64d7b48e7bfc",
+      "t": "Wispr Flow はどのアプリでも音声入力できると挙げています。Hex は使用中のどのアプリにも貼り付け、Handy はどのテキストフィールドにも貼り付け、OpenWhispr はカーソル位置に貼り付けます。私たちの Linux テストでは3つすべてが空白のドキュメントと未送信の下書きのカーソル位置に貼り付けました。"
+    },
+    "cmp:wispr-flow:row:offline.note": {
+      "h": "792074b42335",
+      "t": "Wispr Flow は常にクラウドで文字起こしを行います。Hex は初回実行時にモデルをダウンロードし、その後はあなたのマシンで文字起こしを行います。Handy は完全にオフラインで動作します。OpenWhispr のローカルモデルは音声をデバイスに留め、そのクラウドモードは任意です。私たちの Linux テストでは、無料アプリのそれぞれがオンラインと同じ文章をオフラインでも出力しました。"
+    },
+    "cmp:wispr-flow:row:cleanup.note": {
+      "h": "41da16f04864",
+      "t": "Wispr Flow はあなたの言葉周囲のアプリとテキストボックスに合わせて整形します。Hex は Linux で音声入力したときに「um」と「you know」を取り除き、「one thousand two hundred forty dollars」を $1,240 にしましたが、話された新しい段落の指示は言葉として残りました。Mac ファイルテストでは同じフィラーは残りました。Handy は私たちの Linux テストで「um」を取り除きましたが「you know」を残し、句読点は同じ録音の試行ごとにばらつき、文末の句点は欠けていました。OpenWhispr のクリーンアップはデフォルトでオフのため、私たちの Linux テストでは「um」と「you know」が残りました。句読点はありましたが、1文が誤った場所で分割されました。"
+    },
+    "cmp:wispr-flow:row:vocabulary.note": {
+      "h": "87e792b6fce4",
+      "t": "Wispr Flow は修正した単語を自動的に辞書に追加できます。Hex には語彙リストがあります。私たちの Linux 再テストでは Priya Nair を追加しても変わらず、合成音声の発音は依然として誤りました。Handy にはカスタムワードリストがあります。私たちの Linux 再テストでも Priya Nair を追加しても名前は修正されませんでした。OpenWhispr には辞書がありますが、開発者によればデフォルトの Ribbon 1 モデルは音声入力にそれを使えないため、追加した単語は結果を変えませんでした。"
+    },
+    "cmp:wispr-flow:row:translate.note": {
+      "h": "2e683e795f6d",
+      "t": "OpenWhispr は翻訳ホットキーを説明しています。私たちが読んだページでは、他の3つに翻訳モードは見つかりませんでした。"
+    },
+    "cmp:wispr-flow:row:repaste.note": {
+      "h": "43390ae19af5",
+      "t": "Wispr Flow のヘルプページには直前の音声入力を再び貼り付けられるかどうかは書かれておらず、私たちは検証していません。Hex は直前の音声入力を再び貼り付けるショートカットを挙げており、Ctrl+Alt+V は私たちの Linux テストでそのとおりに動作し、1回の押しで1コピーでした。私たちの Linux テストでは、Handy 0.10.3 でも OpenWhispr 1.12.8 の Shortcuts ページでも直前の音声入力を再び貼り付けるショートカットは見つかりませんでした。Handy の履歴にはコピーボタンとともに直近5件の音声入力が保持され、OpenWhispr は Home ページに過去の音声入力を挙げています。"
+    },
+    "cmp:wispr-flow:row:phones.note": {
+      "h": "0a8a56590893",
+      "t": "Wispr Flow は Mac、Windows、iPhone、Android で動作します。Hex、Handy、OpenWhispr は Mac、Windows、Linux 向けのデスクトップアプリです。"
+    },
+    "cmp:wispr-flow:row:open-source.note": {
+      "h": "221a3ca6370f",
+      "t": "Hex 3.9.1（December 19, 2026）、Handy 0.10.3（December 7, 2026）、OpenWhispr 1.12.8（December 24, 2026）は GitHub で MIT であり、December 26, 2026 に確認した時点でスターは約 12,000、44,000、14,000 でした。Wispr Flow はホステッド製品です。"
+    },
+    "cmp:wispr-flow:fb[0].love": {
+      "h": "dd4987a7636f",
+      "t": "**どのアプリでも音声入力でき、あなたのいる場所に合わせて整形します。** Wispr Flow はアプリ名と周囲のテキストボックスを使って出力を形作ります。"
+    },
+    "cmp:wispr-flow:fb[0].miss": {
+      "h": "d62519fa09cb",
+      "t": "**クラウドのみで、トレーニングはデフォルトでオンです。** 文字起こしは常にクラウドで行われ、モデルの改善はオフにするまで Free と Pro でオンになっています。"
+    },
+    "cmp:wispr-flow:fb[0].take": {
+      "h": "fa9fc95d37ee",
+      "t": "主にスマートフォンを含めあらゆる場所で洗練された音声入力が欲しく、クラウドと月額料金を受け入れるなら Wispr Flow を選んでください。"
+    },
+    "cmp:wispr-flow:fb[1].love": {
+      "h": "12d6544574b1",
+      "t": "**カーソル位置に貼り付け、フィラー言葉を取り除きました。** 私たちの Linux テストでは Hex が空白のドキュメントと未送信の下書きにテキストを届け、「um」と「you know」を取り除き、オフラインでも同じように動作し続けました。"
+    },
+    "cmp:wispr-flow:fb[1].miss": {
+      "h": "9a571ada5d0a",
+      "t": "**名前を毎回間違え、初回実行で 731 MB をダウンロードします。** 合成音声は Priya を pree-ya と発音し、語彙に名前を追加しても何も変わらず、話された新しい段落は言葉として残りました。"
+    },
+    "cmp:wispr-flow:fb[1].take": {
+      "h": "515195e5670c",
+      "t": "自分で制御するクリーンアップステップを伴うローカル音声入力が欲しく、間違える名前を確認できるなら Hex を選んでください。スマートフォンアプリはありません。"
+    },
+    "cmp:wispr-flow:fb[2].love": {
+      "h": "17920125207d",
+      "t": "**カーソル位置に貼り付け、完全にオフラインで動作しました。** 私たちの Linux テストでは Handy が空白のドキュメントと未送信の下書きにテキストを届け、「um」を取り除き、オフラインでも同じように動作し続けました。"
+    },
+    "cmp:wispr-flow:fb[2].miss": {
+      "h": "40f227974380",
+      "t": "**句読点は揺れ、名前は誤りました。** 同じ録音でも試行ごとに句読点が異なり、文末の句点は欠け、「you know」は残り、カスタムワードに Priya Nair を追加しても何も変わりませんでした。"
+    },
+    "cmp:wispr-flow:fb[2].take": {
+      "h": "21acbdb063af",
+      "t": "無料で完全にオフラインの音声入力が欲しく、クリーンアップステップが不要なら Handy を選んでください。句読点と名前を確認してください。"
+    },
+    "cmp:wispr-flow:fb[3].love": {
+      "h": "0eca3c1ce00d",
+      "t": "**オフラインでカーソル位置に貼り付け、話す間に言葉が表示されました。** 私たちの Linux テストでは OpenWhispr がデバイス上の経路で空白のドキュメントと未送信の下書きにテキストを届け、オフラインでも同じように動作し続けました。"
+    },
+    "cmp:wispr-flow:fb[3].miss": {
+      "h": "78c497f7977c",
+      "t": "**クリーンアップはデフォルトでオフであり、辞書はデフォルトモデルを導けません。** 私たちのテストではフィラーは残り、名前は毎回の試行で誤り、話された整形は言葉として残りました。"
+    },
+    "cmp:wispr-flow:fb[3].take": {
+      "h": "9a92125c838b",
+      "t": "クリーンアップ、翻訳、アシスタントが欲しいなら OpenWhispr を選んでください。ローカルモデルでも自分のプロバイダーキーでも可能です。クリーンアップは自分でオンにして、名前を確認してください。"
+    },
+    "cmp:wispr-flow:qa[0][0]": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow は無料ですか？"
+    },
+    "cmp:wispr-flow:qa[0][1]": {
+      "h": "698eff77408b",
+      "t": "**部分的には。** Free には週の音声入力枠が含まれます。Pro は月 $15、または年払いで月 $12 で、無制限の音声入力が使えます。"
+    },
+    "cmp:wispr-flow:qa[0][2]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow の料金"
+    },
+    "cmp:wispr-flow:qa[1][0]": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow はオフラインで動作しますか？"
+    },
+    "cmp:wispr-flow:qa[1][1]": {
+      "h": "60dae7cd33bf",
+      "t": "**いいえ。** Wispr によれば、文字起こしは常にクラウドで行われます。"
+    },
+    "cmp:wispr-flow:qa[1][2]": {
+      "h": "0a84a89b8f82",
+      "t": "Wispr Flow のデータコントロール"
+    },
+    "cmp:wispr-flow:qa[2][0]": {
+      "h": "5020dc096045",
+      "t": "Wispr Flow は私の音声入力でトレーニングできますか？"
+    },
+    "cmp:wispr-flow:qa[2][1]": {
+      "h": "2fc980b30dce",
+      "t": "**Free と Pro ではデフォルトで可能です。** Wispr のヘルプセンターによれば、「Improve the model for everyone」はそこではデフォルトでオンであり、Growth と Enterprise では常にオフです。Settings > Data and Privacy でオフにできます。第三者の AI プロバイダーはあなたのデータでトレーニングすることは決してないと、Wispr は述べています。"
+    },
+    "cmp:wispr-flow:qa[2][2]": {
+      "h": "7b7fb9cc3e7c",
+      "t": "Wispr Flow ヘルプセンター"
+    },
+    "cmp:wispr-flow:qa[3][0]": {
+      "h": "968483df5fc5",
+      "t": "最高の無料の Wispr Flow 代替品は何ですか？"
+    },
+    "cmp:wispr-flow:qa[3][1]": {
+      "h": "9540b2ce05c9",
+      "t": "シンプルなオフライン音声入力が欲しいなら **Handy** です。クリーンアップステップと語彙リストが欲しいなら **Hex** です。クリーンアップ、翻訳、アシスタントが欲しいなら **OpenWhispr** です。ローカルでも、接続するプロバイダー経由でも可能です。"
+    },
+    "cmp:wispr-flow:qa[3][2]": {
+      "h": "19563184253d",
+      "t": "GitHub 上の Handy"
+    },
+    "cmp:wispr-flow:qa[4][0]": {
+      "h": "f6b3ae01981e",
+      "t": "無料アプリはスマートフォンで動作しますか？"
+    },
+    "cmp:wispr-flow:qa[4][1]": {
+      "h": "4950190cdbf8",
+      "t": "**いいえ。** Hex、Handy、OpenWhispr は Mac、Windows、Linux 向けのデスクトップアプリです。Wispr Flow は iPhone と Android でも動作します。"
+    },
+    "cmp:wispr-flow:qa[4][2]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow の料金"
+    }
+  }
+}

@@ -313,12 +313,12 @@
       "t": "Não testado"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "Com 300 tarefas na lista, os três apps geralmente concluíram cada uma das nossas tarefas em menos de um segundo. É rápido demais para uma comparação justa no nosso teste, então não há nota de velocidade."
+      "h": "d2d50403fdc6",
+      "t": "O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos testá-lo com as mesmas 3.000 tarefas."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Sem nota"
+      "h": "51e3a01219f2",
+      "t": "Não testado"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
       "h": "ca8b469df39f",
@@ -447,6 +447,62 @@
     "rev:super-productivity:note:priorities": {
       "h": "d0fab25dc1b0",
       "t": "Cada app atribui um nível de prioridade às tarefas. O Todoist tem quatro níveis, e o Super Productivity tem Alta, Média e Baixa."
+    },
+    "rev:super-productivity:perf": {
+      "h": "d2a9df8ac372",
+      "t": "**O Super Productivity abriu o projeto em 1,2 segundo, em comparação com 2,8 no Vikunja.** Recarregar levou cerca de 2 segundos no Super Productivity e 2,8 no Vikunja. Depois que o projeto foi aberto, as oito buscas levaram cerca de 1,8 segundo no total em qualquer um dos aplicativos. O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos incluí-lo."
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**O Super Productivity abriu o projeto em 1,2 segundo, em comparação com 2,8 no Vikunja.** Recarregar levou cerca de 2 segundos no Super Productivity e 2,8 no Vikunja. Depois que o projeto foi aberto, as oito buscas levaram cerca de 1,8 segundo no total em qualquer um dos aplicativos. O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos incluí-lo."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "Como cronometramos as tarefas e cada execução"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "Ele torna o controle do meu tempo e o planejamento do meu dia muito mais fáceis."
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Loja de aplicativos Linux, 2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "Eu o uso como uma ferramenta leve de gerenciamento de projetos para me ajudar a planejar e focar no trabalho entre diferentes clientes e projetos."
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Loja de aplicativos Linux, 2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "Estou usando o aplicativo #opensource #productivity \"Super Productivity\" há 2 meses e posso realmente recomendá-lo."
+    },
+    "hl:super-productivity[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, fevereiro de 2026"
+    },
+    "hl:super-productivity[3].text": {
+      "h": "5334d4ef9eea",
+      "t": "Quando está no modo foco, minimizar o aplicativo faz com que ele trave e se esconda."
+    },
+    "hl:super-productivity[3].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Loja de aplicativos Linux, 2026"
     }
   }
 }

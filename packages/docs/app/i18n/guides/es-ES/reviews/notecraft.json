@@ -353,8 +353,8 @@
       "t": "No probado"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "Pegamos una guía de unas 176,000 palabras en NoteCraft en un Mac. Llegó todo el texto, pero la página se quedó arriba, así que nuestro temporizador no pudo detectar cuándo terminó de pegarse."
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft guardó toda nuestra nota de 176.271 palabras, pero al copiarla como texto sin formato, faltaban las 1.332 palabras de sus tablas. Eso dejó solo dos tareas para comparar, y una nota de velocidad necesita tres."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "f83d298e6751",

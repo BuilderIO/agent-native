@@ -361,20 +361,20 @@
       "t": "für verknüpfte Notizen, wenn Ihnen Open Source nicht wichtig ist"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "Unter Linux hat **Zettlr das Buch am schnellsten gekürzt und gespeichert, während MarkText HTML und PDF am schnellsten exportiert hat.** Zettlr kürzte und speicherte in etwa 0.3 Sekunden, MarkText brauchte dafür etwa 3.6 Sekunden. MarkText exportierte HTML in weniger als einer halben Sekunde, Zettlr brauchte dafür etwa 4.6 Sekunden. Den PDF-Export erledigte MarkText in etwa 1.8 Sekunden, Zettlr in etwa 5.7 Sekunden. Bei beiden Exporten behielt jede App jeden Buchstaben des Buchs bei. Nach dem Kürzen blieb wie vorgesehen nur die letzte Zeile des Buchs übrig."
+      "h": "cec9c8690a37",
+      "t": "Auf einem Mac war **Zettlr schneller beim Ausschneiden fast eines ganzen Buches und beim Speichern als PDF, und Typora war schneller beim Speichern als Webseite.** Das Ausschneiden dauerte etwa 1,86 Sekunden in Typora und 0,24 in Zettlr. Das PDF dauerte etwa 6,2 Sekunden in Typora und 3,7 in Zettlr, und die Webseite (HTML) etwa 1,9 in Typora und 2,8 in Zettlr. Beide Apps behielten bei beiden Exporten jeden Buchstaben des Buches bei."
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "MarkText und Zettlr unter Linux, jeweils drei Durchläufe. Typora war nicht Teil dieses Tests."
+      "h": "741bb8d2cbe8",
+      "t": "Typora und Zettlr auf einem Mac, jeweils sechs Durchgänge. MarkText war in diesem Test nicht dabei."
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "Am 26. Dezember 2026 haben wir MarkText 0.24.0 und Zettlr 4.11.1 auf einem Linux-Rechner gemessen (Ubuntu 24.04, 8 virtuelle CPUs, 16 GB Arbeitsspeicher). Beide liefen als offizielle Linux-Versionen, ohne Konto oder Anmeldung. Zettlr verwendete das mitgelieferte Pandoc. MarkText benötigte zum Start eine zusätzliche Systembibliothek. Wir verwendeten in beiden Apps dasselbe Markdown-Buch: den Text von Moby-Dick mit zwei zusätzlichen Zeilen, 1,828,228 Bytes. Jede App durchlief drei Runden, wobei die Start-App von Runde zu Runde wechselte. Für jeden Vorgang zählt die mittlere Zeit, auf eine Zehntelsekunde gerundet, ohne Abzug. Ein Vorgang wird nur gewertet, wenn mindestens eine App dafür eine Sekunde oder länger brauchte. Beim Kürzen wird alles außer einer abschließenden End-Zeile ausgewählt, dann ausgeschnitten und gespeichert. Zwischen den Tastendrücken zum Ausschneiden und Speichern lag in beiden Apps dieselbe feste Pause von 230 ms. Ohne diese Pause sind die Zeiten gleich. Für den HTML-Export verwendeten wir den HTML-Export der jeweiligen App. Für den PDF-Export nutzten wir Zettlrs Profil Simple PDF und den PDF-Export von MarkText. Die Exportzeit beginnt mit dem letzten Klick. Danach wartet die Messung noch eine Sekunde, um zu bestätigen, dass sich die fertige Datei nicht mehr verändert. Diese Sekunde wird von jeder Exportzeit abgezogen. Unser Timer suchte 0.3 Sekunden nach dem Klick erstmals nach der Datei. Ein kürzerer Export würde daher trotzdem mindestens so lange angezeigt. Der HTML-Export von MarkText kann also kürzer sein als angegeben. Wir verglichen den Inhalt jeder exportierten Datei mit dem Buch: jeden Buchstaben in der richtigen Reihenfolge, einschließlich der Kapitelziffer, die Pandoc als Listennummer ausgibt."
+      "h": "15c2a61813ae",
+      "t": "Am 26. Dezember 2026 maßen wir Typora 1.14.18 und Zettlr 4.11.1 auf einem Mac mini mit Apple M4 Chip und 16 GB Arbeitsspeicher unter macOS 26.6.2. Wir verwendeten in beiden Apps dasselbe Markdown-Buch, den Text von Moby-Dick mit zwei hinzugefügten Zeilen, 1.828.228 Bytes und einer abschließenden End-Zeile für den Ausschneide-Vorgang, mit jeweils sechs Durchgängen, wobei jede App in dreien davon zuerst startete. Für jede Aufgabe zählt die mittlere Zeit, mit einer Zehntelsekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger benötigte, auch wenn ein einzelner Durchgang weggelassen wird. Beim Ausschneiden wird alles außer einer abschließenden End-Zeile ausgewählt, dann ausgeschnitten und gespeichert, mit derselben festen Pause von 230 ms zwischen den Tasten für Ausschneiden und Speichern in beiden Apps; diese Pause ist Teil beider Ausschneidezeiten, und ohne sie würde Typora 34,7 Punkte erreichen, immer noch ein D. Der HTML-Export nutzt den eigenen HTML-Export jeder App, und PDF nutzt den PDF-Export von Typora sowie das Simple-PDF-Profil von Zettlr. Jede Export-Uhr startet beim letzten Klick und stoppt, wenn die fertige Datei vollständig und korrekt ist. Wir überprüften den Inhalt jeder exportierten Datei anhand des Buches: jeden Buchstaben der Reihe nach, einschließlich der Kapitelnummerierung, die das HTML von Zettlr als Listennummerierung schreibt. In den ersten drei Durchgängen war der Benachrichtigungsdienst von macOS im Hintergrund aktiv; wir sahen keine Meldung über den Apps, schauten aber vor und nach jeder Aufgabe nach, nicht währenddessen. Wir maßen dieselben kleinen Aufgaben auch immer wieder, um zu sehen, wie konstant dieser Mac war. Die Zeiten schwankten im ersten Check um 5,1 %, knapp über unserem Limit von 5 %, und in einem zweiten um 4,5 %. Eine Änderung von 5,1 % bei den Zeiten einer App könnte Zettlr zu einem B machen. Wenn sich die Zeiten beider Apps um so viel in entgegengesetzte Richtungen änderten, könnte Typora ein C bekommen."
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "Gemessen wurden nur MarkText und Zettlr unter Linux. Typora war nicht Teil dieses Tests und erhält hier daher keine Geschwindigkeitsbewertung."
+      "h": "9b2514c40996",
+      "t": "Es wurden nur Typora und Zettlr auf einem Mac gemessen. MarkText war in diesem Test nicht dabei und hat hier daher keine Geschwindigkeitsnote. Dies deckt ein langes reines Text-Markdown-Buch auf einem Mac in den beiden genannten Versionen und das Simple-PDF-Profil von Zettlr statt eines LaTeX-Builds ab. Bilderreiche Bücher oder LaTeX-PDFs können andere Ergebnisse liefern."
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -419,6 +419,74 @@
     "gr:reviews/stackedit:Typora:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:stackedit:speed": {
+      "h": "1919390e6960",
+      "t": "Wir haben StackEdit gegen Zettlr auf einem Mac gemessen. Typora war in diesem Test nicht dabei."
+    },
+    "rev:stackedit:perf": {
+      "h": "7a5aadbd63d0",
+      "t": "**Zettlr schloss alle drei Bearbeitungen schneller ab.** Das Einfügen des Dokuments dauerte 1,53 Sekunden in StackEdit und 0,23 in Zettlr. Das Ersetzen eines Wortes an 5.881 Stellen dauerte 2,95 Sekunden in StackEdit und 0,41 in Zettlr. Das Rückgängigmachen dieser Änderung dauerte 2,07 Sekunden beziehungsweise 0,36 Sekunden. Die Zeit von StackEdit beinhaltet das Aktualisieren der formatierten Vorschau neben dem Text."
+    },
+    "rev:stackedit:perfText.summary": {
+      "h": "7a5aadbd63d0",
+      "t": "**Zettlr schloss alle drei Bearbeitungen schneller ab.** Das Einfügen des Dokuments dauerte 1,53 Sekunden in StackEdit und 0,23 in Zettlr. Das Ersetzen eines Wortes an 5.881 Stellen dauerte 2,95 Sekunden in StackEdit und 0,41 in Zettlr. Das Rückgängigmachen dieser Änderung dauerte 2,07 Sekunden beziehungsweise 0,36 Sekunden. Die Zeit von StackEdit beinhaltet das Aktualisieren der formatierten Vorschau neben dem Text."
+    },
+    "rev:stackedit:perfText.scope": {
+      "h": "1919390e6960",
+      "t": "Wir haben StackEdit gegen Zettlr auf einem Mac gemessen. Typora war in diesem Test nicht dabei."
+    },
+    "rev:stackedit:perfText.method": {
+      "h": "31e2169a89e2",
+      "t": "Am 26. Dezember 2026 führten wir StackEdit in Chrome und Zettlr 4.11.1 als Desktop-App auf demselben Mac aus. Wir luden StackEdit im abgemeldeten Zustand und gingen vor dem Bearbeiten offline. Ein Skript fügte dasselbe Markdown-Dokument in jeden leeren Editor ein. Wir ersetzten jedes Vorkommen von Draft durch Final und machten diese Änderung dann rückgängig. Wir maßen jede Bearbeitung, bis der formatierte Text fertig aktualisiert war, und überprüften danach das gesamte Dokument. Wir führten drei Durchgänge durch und wechselten ab, welcher Editor zuerst startete. Die mittlere Zeit zählt."
+    },
+    "rev:stackedit:perfText.limits": {
+      "h": "a37d3f89f2ff",
+      "t": "Wir haben ein Dokument mit 250.000 Zeichen und 294 Tabellen getestet. Kürzere Notizen können sich anders anfühlen."
+    },
+    "rev:stackedit:perfText.evidence": {
+      "h": "3cb9c51f4618",
+      "t": "Wie wir die Bearbeitungen gemessen und die Ergebnisse überprüft haben"
+    },
+    "hl:stackedit[0].text": {
+      "h": "c9338d31988f",
+      "t": "StackEdit hat mein gesamtes Schreiben von Markdown-Notizen vollständig übernommen. Es ist eine fabelhafte kostenlose kleine PWA, die die Dinge einfach hält und ihren Zweck erfüllt."
+    },
+    "hl:stackedit[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:stackedit[1].text": {
+      "h": "6275e1b5d7a0",
+      "t": "…browserbasiert, einfach zu bedienen und leicht mit Git-Repos zu synchronisieren. Ich mache Sitzungsnotizen für meine D&D-Gruppe und sie werden automatisch in GitHub Pages umgewandelt."
+    },
+    "hl:stackedit[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[2].text": {
+      "h": "50d8bf44ac50",
+      "t": "Ich liebe StackEdit, synchronisiert mit Google Drive und unterstützt Markdown, mehrere Ordner sowie Ordner in Ordnern."
+    },
+    "hl:stackedit[2].source": {
+      "h": "79d55aa63f58",
+      "t": "Hacker News, 2018"
+    },
+    "hl:stackedit[3].text": {
+      "h": "e074792642c6",
+      "t": "…habe aufgehört, es zu verwenden, wegen Fehlern beim Bearbeiten auf dem Handy. Und es ist im Grunde seit den letzten 2 Jahren aufgegeben…"
+    },
+    "hl:stackedit[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[4].text": {
+      "h": "80495703bae9",
+      "t": "Wird nicht mehr weiterentwickelt, ich bin auf viele Fehler gestoßen."
+    },
+    "hl:stackedit[4].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
     }
   }
 }

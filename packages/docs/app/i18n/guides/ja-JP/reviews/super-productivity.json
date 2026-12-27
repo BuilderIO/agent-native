@@ -313,12 +313,12 @@
       "t": "未テスト"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "リストにタスクが 300 件ある場合、3 つのアプリはいずれも、各作業を通常 1 秒未満で完了しました。テストで公平に比較するには速すぎるため、速度の評価はありません。"
+      "h": "d2d50403fdc6",
+      "t": "Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、同じ 3,000 件のタスクでテストできませんでした。"
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評価"
+      "h": "51e3a01219f2",
+      "t": "未テスト"
     },
     "rev:super-productivity:story:integrations-and-focus.heading": {
       "h": "ca8b469df39f",
@@ -447,6 +447,62 @@
     "rev:super-productivity:note:priorities": {
       "h": "d0fab25dc1b0",
       "t": "どちらのアプリでも、タスクに優先度を設定できます。Todoist は4段階、Super Productivity は「High」「Medium」「Low」の3段階です。"
+    },
+    "rev:super-productivity:perf": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity はプロジェクトを 1.2 秒で開き、Vikunja の 2.8 秒を上回りました。** 再読み込みは Super Productivity が約 2 秒、Vikunja が 2.8 秒でした。プロジェクトを開いた後の8回の検索は、どちらのアプリも合計約 1.8 秒でした。Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、含めることができませんでした。"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity はプロジェクトを 1.2 秒で開き、Vikunja の 2.8 秒を上回りました。** 再読み込みは Super Productivity が約 2 秒、Vikunja が 2.8 秒でした。プロジェクトを開いた後の8回の検索は、どちらのアプリも合計約 1.8 秒でした。Todoist は1プロジェクトあたりの未完了タスク数が 300 件までに制限されているため、含めることができませんでした。"
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "3ラウンドの中央値 · 2026年12月26日"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "同じ Mac 上のヘッドレス Chrome で、3,000 件のダミータスクを含むプロジェクトを開いて再読み込みし、そのうち8件を検索しました（Vikunja のサーバーも同じ Mac 上で稼働）。使用したのは Super Productivity 20.3.2 と Vikunja 2.9.1 です。先攻・後攻を入れ替えながら3ラウンド実施しました。各検索は、最後のキー入力から該当タスクが表示されてページが応答するまでを計測しました。8回分の待ち時間を合計し、減点前に1回の検索あたり 0.1 秒の余裕を設けています。"
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja は1回に 50 件のタスクを表示しました。Super Productivity は 3,000 行すべてを描画しました。表示が変化しなくなった最初の画面を基準にしています。タイトルが読めるようになった時点から計測すると Vikunja は 70 点ではなく 59 点になりますが、評価は同じく C です。これらの時間にはアプリの起動時間は含まれておらず、リモートサーバーの応答時間も反映されていません。"
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "タスクの計測方法と各実行結果"
+    },
+    "hl:super-productivity[0].text": {
+      "h": "c16c57cdf797",
+      "t": "時間の記録や1日の計画がずっと楽になりました。"
+    },
+    "hl:super-productivity[0].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "hl:super-productivity[1].text": {
+      "h": "8eb8abd96e88",
+      "t": "複数のクライアントやプロジェクトをまたいだ作業の計画と集中を助ける、軽量なプロジェクト管理ツールとして使っています。"
+    },
+    "hl:super-productivity[1].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
+    },
+    "hl:super-productivity[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "ここ2か月ほど #opensource の #productivity アプリ「Super Productivity」を使っていますが、本当におすすめできます。"
+    },
+    "hl:super-productivity[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky, 2026年2月"
+    },
+    "hl:super-productivity[3].text": {
+      "h": "5334d4ef9eea",
+      "t": "フォーカスモード中にアプリを最小化すると、クラッシュして非表示になります。"
+    },
+    "hl:super-productivity[3].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux app store, 2026"
     }
   }
 }

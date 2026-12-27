@@ -181,8 +181,8 @@
       "t": "**आप साधारण आकारों से लोगो बना सकते हैं और फिर भी उसके हिस्सों में बदलाव कर सकते हैं।** हिस्से अलग रहते हैं, जब तक आप उन्हें जोड़ने या एक को दूसरे से काटने के लिए Pathfinder का इस्तेमाल न करें। SVG-Edit में यह नहीं किया जा सकता।"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "VectorCraft 0.25.3 में ज्यामितीय पहाड़ और सूरज वाला लोगो चुना हुआ है, और आर्टबोर्ड के पास Pathfinder पैनल खुला है"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 को एक ज्योमेट्रिक माउंटेन लोगो पर 200% ज़ूम किया गया है, जिसमें पीला सूरज और हरी पहाड़ी दो अलग-अलग ऑब्जेक्ट के रूप में चुने गए हैं और दाईं ओर Pathfinder टूल्स दिख रहे हैं"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": " है, जिससे आर्टवर्क बनाया और जाँचा जा सकता है। हमने उस कोड को देखा, लेकिन सर्वर चलाया नहीं।"
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft SVG, PNG और PDF एक्सपोर्ट करता है। Illustrator SVG और PDF एक्सपोर्ट करता है; हमने Illustrator में PNG एक्सपोर्ट की पुष्टि नहीं की है।"
+      "h": "b36c0211a3fc",
+      "t": "दोनों ऐप्स SVG, PNG और PDF फाइलें सेव कर सकते हैं।"
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "दोनों किसी सतह पर रंगों को मुलायम ढंग से मिलाने के लिए ग्रेडिएंट मेश सपोर्ट करते हैं। हमने खुद VectorCraft में ग्रेडिएंट मेश की जाँच नहीं की है।"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "VectorCraft 0.25.3 में वही माउंटेन लोगो, जब Pathfinder Minus Front ने हरी पहाड़ी से सूरज को काटकर एक सिंगल नॉच्ड पाथ बना दिया है"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "मैंने Illustrator का विकल्प खोजने में एक दशक से ज़्यादा समय बिताया। मसल मेमोरी और खास वर्कफ़्लो हमेशा भारी पड़े। VectorCraft इसके बेहद करीब है।"
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "जब से मैंने VectorCraft आज़माया है, तब से फिर कभी Inkscape इस्तेमाल करने की कल्पना करना भी बहुत मुश्किल है।"
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "वेरिएबल फ़ॉन्ट्स की हैंडलिंग बिल्कुल बेकार है। फिलहाल कोई स्लाइडर कंट्रोल नहीं हैं।"
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }

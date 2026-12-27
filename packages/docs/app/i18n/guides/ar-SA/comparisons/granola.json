@@ -1,0 +1,681 @@
+{
+  "locale": "ar-SA",
+  "units": {
+    "alt:granola:lead": {
+      "h": "0b02f96b8926",
+      "t": "في منتصف مكالمة، يحرك Jon موعده النهائي وتسلم Maya عملا إلى Sam. **أي تطبيق مجاني ما زال يحصل على قائمة مهام الجميع بشكل صحيح؟**"
+    },
+    "alt:granola:overview": {
+      "h": "c84353044b5e",
+      "t": "جرب Meetily أولا. **كان ملخصه الأول يحتوي كل عمل وموعد نهائي أخير صحيحا في كل مرة أعطيناه فيها مكالمتنا المختلقة**، على الرغم من أنه أضاف أيضا تفاصيل لم يقلها أحد.\n\nYogurt لديه أعلى درجة لأنه يقدم ميزات أكثر. الدرجات لا تحسب مدى اتباع كل تطبيق لمكالمتنا، لذا اقرأ قسم كل تطبيق أيضا. ابق مع Granola إذا دوّنت ملاحظاتك على هاتفك."
+    },
+    "alt:granola:orig.intro": {
+      "h": "718bf460b8b1",
+      "t": "يحول Granola مكالمة وملاحظاتك الخشنة الخاصة إلى ملخص مرتب، **دون انضمام روبوت إلى الاجتماع**."
+    },
+    "alt:granola:orig.rev.intro": {
+      "h": "7d3e0589c80f",
+      "t": "اكتب بضع كلمات أثناء مكالمة وGranola يملأ الباقي عند انتهائها. **النقاط التي جاءت من ملاحظاتك الخاصة تبرز بالأسود**، بحيث تميزها عما أضافه الذكاء الاصطناعي."
+    },
+    "alt:granola:orig.rev.good[0]": {
+      "h": "efeea1c5f897",
+      "t": "**يمكنك التحقق من مصدر سطر.** أشِر إليه في الملخص لترى الكلمات المطابقة من النص المفرغ."
+    },
+    "alt:granola:orig.rev.good[1]": {
+      "h": "e65bcc22b3b9",
+      "t": "**يستطيع وضع أسماء على الأصوات.** أسماء المتحدثين تعمل في Google Meet وZoom وMicrosoft Teams على Mac وWindows."
+    },
+    "alt:granola:orig.rev.good[2]": {
+      "h": "8e7fc8a7927f",
+      "t": "**يذهب حيث تذهب.** توجد تطبيقات لـ Mac وWindows وiPhone وAndroid."
+    },
+    "alt:granola:orig.rev.bad[0]": {
+      "h": "c6508273fe9e",
+      "t": "**الخطة المجانية تخفي الملاحظات الأقدم.** بعد 30 يوما لا يمكنك فتح اجتماع في التطبيق إلا إذا دفعت، على الرغم من أنه يمكنك ما زال تصديره."
+    },
+    "alt:granola:orig.rev.bad[1]": {
+      "h": "e606957e2b5c",
+      "t": "**لا يمكنك الاستماع مرة أخرى.** Granola لا يحفظ الصوت، لذا إذا أخطأ النص المفرغ في رقم فلا يوجد تسجيل للتحقق منه."
+    },
+    "alt:granola:orig.rev.bad[2]": {
+      "h": "6d2820bfeced",
+      "t": "**اجتماعاتك تذهب عبر الشبكة.** ينسخها Granola عبر الشبكة ويخزن ملاحظاتك في US."
+    },
+    "alt:granola:orig.rev.qa[0].q": {
+      "h": "cfe9e6994b81",
+      "t": "كم تكلفة Granola؟"
+    },
+    "alt:granola:orig.rev.qa[0].a": {
+      "h": "0ef7d694e6ec",
+      "t": "**لا شيء إذا احتجت آخر 30 يوما فقط.** Business بـ $14 لكل مستخدم شهريا ويبقي سجلك الكامل مفتوحا. Enterprise يبدأ من $35."
+    },
+    "alt:granola:orig.rev.qa[0].sources[0]": {
+      "h": "ea5ff343449a",
+      "t": "أسعار Granola"
+    },
+    "alt:granola:orig.rev.qa[1].q": {
+      "h": "2c3e39dcd955",
+      "t": "هل أستطيع تحويل تسجيل قديم إلى ملاحظات بـ Granola؟"
+    },
+    "alt:granola:orig.rev.qa[1].a": {
+      "h": "a944a95e583a",
+      "t": "**لا، يعمل فقط مع الاجتماعات المباشرة.** يقول Granola إنه لا يدعم رفع التسجيلات."
+    },
+    "alt:granola:orig.rev.qa[1].sources[0]": {
+      "h": "a969ff349d20",
+      "t": "كيف ينسخ Granola الاجتماعات"
+    },
+    "alt:granola:app:yogurt.intro": {
+      "h": "f8083f6dcdbb",
+      "t": "يسجل Yogurt مكالمة، ويكتب النص المفرغ ويلخصه على حاسوبك. **إنه مجاني ولا يحتاج حسابا.**"
+    },
+    "alt:granola:app:yogurt.slides[0].alt": {
+      "h": "f2a21c91453f",
+      "t": "ملخص Yogurt للمكالمة المختلقة. الخطوات التالية تعطي John نموذج الحجز بحلول January 15، وSam تراخيص الصور بحلول January 12 وPriya بريد الإطلاق بحلول January 14"
+    },
+    "alt:granola:app:yogurt.slides[0].caption": {
+      "h": "a4559fa47700",
+      "t": "الأول من ثلاثة ملخصات. كل خطواته التالية صحيحة."
+    },
+    "alt:granola:app:yogurt.slides[1].alt": {
+      "h": "a84d7c760ce6",
+      "t": "نص Yogurt المفرغ للمكالمة المختلقة، مع أسطر متحدث على اليمين وأسطر الآخر على اليسار تحت Them"
+    },
+    "alt:granola:app:yogurt.slides[1].caption": {
+      "h": "fa51e181af47",
+      "t": "أسطرك الخاصة تجلس على اليمين. الشخص الآخر هو Them."
+    },
+    "alt:granola:app:yogurt.slides[2].alt": {
+      "h": "4494dbf9daac",
+      "t": "اجتماع Yogurt أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” تحت My notes"
+    },
+    "alt:granola:app:yogurt.rev.intro": {
+      "h": "8b59ef16ac8c",
+      "t": "اتبع Yogurt كلا تغييري الخطة في المكالمات المباشرة الثلاث، لكن **الملخص الأول فقط كان فيه كل اسم وتاريخ صحيحا**. سمى الثاني Jon «Client» وفقد الموعد النهائي للبريد. وضع الثالث الإطلاق في يوم خاطئ من الأسبوع."
+    },
+    "alt:granola:app:yogurt.rev.good[0]": {
+      "h": "5deb1d660d08",
+      "t": "**يمكنك إحضار سجل Granola الخاص بك.** يأخذ Yogurt الملف الذي يرسله Granola إليك بالبريد، على أي خطة Granola. لم نجربه."
+    },
+    "alt:granola:app:yogurt.rev.good[1]": {
+      "h": "5b3cbcf51171",
+      "t": "**يمكنك رفع تسجيل قديم.** أعطيناه ملف صوت من 80 ثانية على Mac دون تشغيل الميكروفون، ووضع المتحدث الصحيح على كل سطر."
+    },
+    "alt:granola:app:yogurt.rev.good[2]": {
+      "h": "37a57fe9963e",
+      "t": "**يجد ملاحظاتك الخاصة أيضا.** البحث عن كلمة كنا قد كتبناها فقط أظهر الاجتماعات الثلاثة كلها."
+    },
+    "alt:granola:app:yogurt.rev.bad[0]": {
+      "h": "9355c3cb659d",
+      "t": "**تحقق من الأسماء والتواريخ.** اتبع Yogurt كلا تغييري الخطة في المكالمات المباشرة الثلاث، لكن الملخص الأول فقط كان فيه كل اسم وتاريخ صحيحا. سمى الثاني Jon «Client» وفقد الموعد النهائي للبريد. وضع الثالث الإطلاق في يوم خاطئ من الأسبوع."
+    },
+    "alt:granola:app:yogurt.rev.bad[1]": {
+      "h": "1629933f0367",
+      "t": "**إنه جديد جدا.** أصبح المشروع عاما في نوفمبر 2026 ويحصل على تحديثات متكررة، لذا احتفظ بنسخ من الملاحظات المهمة."
+    },
+    "alt:granola:app:yogurt.rev.bad[2]": {
+      "h": "360e3771ec66",
+      "t": "**حاسوب أصغر قد يؤدي أسوأ.** على Mac مع 16 GB ذاكرة، حيث اختار Yogurt نموذجا أصغر، أعطت الملخصات الثلاثة لتسجيل واحد عمل Sam إلى Maya. الثالث سرد Sam أيضا."
+    },
+    "alt:granola:app:yogurt.rev.bad[3]": {
+      "h": "6e9e5f6925c9",
+      "t": "**ملاحظاتك الخاصة قد تبقى منفصلة.** حُفظ التذكير الذي كتبناه في كل مرة، لكن لا ملخص أول ذكره. ظهر عندما طلبنا واحدا جديدا."
+    },
+    "alt:granola:app:yogurt.rev.bad[4]": {
+      "h": "83a2eff5406d",
+      "t": "**لم نجد طريقة لتصحيح النص المفرغ.** لا يمكنك إصلاح كلمة أُسيء فهمها أو وضع اسم على Them. إضافة Jon إلى قائمة الضيوف وضعت اسمه في الملخص التالي."
+    },
+    "alt:granola:app:yogurt.rev.bad[5]": {
+      "h": "5b84307b5683",
+      "t": "**يحتاج مساحة.** يختار Yogurt نماذج تناسب حاسوبك. أخذت 6.8 GB على Mac مع 16 GB ذاكرة. على حاسوب Linux مع 60 GB احتاجت 19 GB أولا، ثم 14 GB."
+    },
+    "alt:granola:app:yogurt.rev.q[0].text": {
+      "h": "f06763b9ea18",
+      "t": "أحب Yogurt - الخصوصية المحلية أولا هي السبب الرئيسي لاختياري له على مدوني الملاحظات السحابيين"
+    },
+    "alt:granola:app:yogurt.rev.q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub، ديسمبر 2026"
+    },
+    "alt:granola:app:yogurt.rev.q[1].text": {
+      "h": "d31ae0d7a952",
+      "t": "الكثير من السياق يُفقد لأن Yogurt يصنف «أنت مقابلهم»"
+    },
+    "alt:granola:app:yogurt.rev.q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub، ديسمبر 2026"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].q": {
+      "h": "f7498b4bf34b",
+      "t": "هل يغادر أي شيء حاسوبي؟"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].a": {
+      "h": "a45e9f456830",
+      "t": "**لا من اجتماع عادي.** يتصل Yogurt بالشبكة لتنزيل نماذجه والتحقق من التحديثات.\n\nإذا شاركت رابطا، أو وصلت تقويما عبر الشبكة أو اخترت ذكاء اصطناعيا آخر لملاحظاتك، بعض المعلومات تغادر. يشفر Yogurt الملاحظات المشتركة قبل رفعها."
+    },
+    "alt:granola:app:yogurt.rev.qa[0].sources[0]": {
+      "h": "cf6118d17dc3",
+      "t": "صفحة مساعدة Yogurt"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].q": {
+      "h": "bc6e6c6f1215",
+      "t": "ما الحاسوب الذي أحتاج إليه؟"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].a": {
+      "h": "c60f6606c35d",
+      "t": "**8 GB ذاكرة على الأقل**، و16 GB أو أكثر لملخصات أفضل. يعمل على أجهزة Mac بـ Apple silicon، وWindows 10 أو أحدث وUbuntu 22.04 أو أحدث."
+    },
+    "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
+      "h": "cc1fbc1f1c4c",
+      "t": "متطلبات Yogurt"
+    },
+    "alt:granola:app:anarlog.intro": {
+      "h": "cbfddc13187e",
+      "t": "يحتفظ Anarlog بملاحظاتك الخاصة والملخص والنص المفرغ جنبا إلى جنب. **يناسب الأشخاص الذين يريدون اختيار أي ذكاء اصطناعي يقرأ اجتماعاتهم.** كان يسمى سابقا Hyprnote."
+    },
+    "alt:granola:app:anarlog.slides[0].alt": {
+      "h": "9bd4085bdb16",
+      "t": "نص Anarlog المفرغ للمكالمة المختلقة، مع كل سطر موسوما You أو Speaker 1"
+    },
+    "alt:granola:app:anarlog.slides[0].caption": {
+      "h": "a1be053ff6a0",
+      "t": "احتفظ هذا النص بـ January 15. كتب الآخران January 5."
+    },
+    "alt:granola:app:anarlog.slides[1].alt": {
+      "h": "a1a842dc030d",
+      "t": "نهاية ملخص Anarlog، مع النص المفرغ ملصقا فيه وسطر Next Steps يقول إنه لم يُذكر مالكون ولا مواعيد نهائية"
+    },
+    "alt:granola:app:anarlog.slides[1].caption": {
+      "h": "fb3571c653a2",
+      "t": "مع Llama 3.2، فوت Next Steps الأعمال الثلاثة كلها."
+    },
+    "alt:granola:app:anarlog.slides[2].alt": {
+      "h": "42ccd699d5e9",
+      "t": "ملاحظة Anarlog أثناء التسجيل، مع الملاحظة المكتوبة “ask Priya about the old logo” وزر Listening"
+    },
+    "alt:granola:app:anarlog.rev.intro": {
+      "h": "b7d7d15449a2",
+      "t": "يمنحك Anarlog أكبر تحكم فيما يقرأه الذكاء الاصطناعي، لكن **الملخص جيد بقدر النموذج الذي تعده**. لم يكن أي من ملخصاتنا الثلاثة جاهزا للإرسال مع النموذج الذي يقترحه دليله الخاص. أعطى نموذج مختلف الشخص الصحيح كل عمل عندما غيّرنا إعدادا."
+    },
+    "alt:granola:app:anarlog.rev.good[0]": {
+      "h": "832328653d14",
+      "t": "**يمكنك تصحيح النص المفرغ.** أصلحنا كلمة أُسيء فهمها وغيّرنا Speaker 1 إلى Jon في كل مكان دفعة واحدة. كلاهما بقي بعد إعادة تشغيل."
+    },
+    "alt:granola:app:anarlog.rev.good[1]": {
+      "h": "4da29c782fee",
+      "t": "**يحتفظ بملاحظاتك مع المكالمة.** ما كتبناه حُفظ كلمة بكلمة، وأظهر النص المفرغ من كان يتحدث."
+    },
+    "alt:granola:app:anarlog.rev.good[2]": {
+      "h": "9ccf6ea81322",
+      "t": "**يحفظ أكبر عدد من أنواع الملفات.** تصدير إلى PDF أو نص أو Markdown أو Org، مع ملاحظاتك أو الملخص أو النص المفرغ أو الثلاثة كلها."
+    },
+    "alt:granola:app:anarlog.rev.bad[0]": {
+      "h": "96d262aa8380",
+      "t": "**تحقق من التواريخ.** حوّل اثنان من ثلاثة نصوص January 15 إلى January 5، وكررت الملخصات الخطأ. أصلح النص المفرغ أولا، ثم اطلب ملخصا جديدا."
+    },
+    "alt:granola:app:anarlog.rev.bad[1]": {
+      "h": "8080af77e97c",
+      "t": "**الملخص يعتمد على النموذج الذي تعده.** مع Llama 3.2، الذي يقترحه دليله، لم يكن أي من ملخصاتنا الثلاثة جاهزا للإرسال."
+    },
+    "alt:granola:app:anarlog.rev.bad[2]": {
+      "h": "f7ddda37873c",
+      "t": "**الإعداد المجاني قد يعود فارغا.** أعطانا Qwen 3.5 4B في Ollama لا ملخص في ثلاث محاولات، لأن النص قُطع عند حد طول Ollama القياسي. رفع إعداد OLLAMA_CONTEXT_LENGTH إلى 16384 أعطانا واحدا في المرات الثلاث. كان لكل منها الشخص الصحيح على كل عمل وبضع تفاصيل مختلقة."
+    },
+    "alt:granola:app:anarlog.rev.bad[3]": {
+      "h": "3b918293a1ea",
+      "t": "**الملخصات الخاصة المجانية تأخذ بعض الإعداد.** تثبت برنامجا ثانيا، مثل Ollama، أو تستخدم حساب ذكاء اصطناعي خاص بك. الذكاء الاصطناعي المستضاف يحتاج Pro بـ $14 شهريا."
+    },
+    "alt:granola:app:anarlog.rev.bad[4]": {
+      "h": "2c1c696e3e96",
+      "t": "**البحث فوت كلمات في ملاحظاتنا ونصوصنا المفرغة.** وجد الاجتماعات بالعنوان، لكن لا شيء لـ «gift card» أو «logo»."
+    },
+    "alt:granola:app:anarlog.rev.bad[5]": {
+      "h": "0cd82d4d7200",
+      "t": "**Windows وLinux ما زالا في beta.** النسخ المباشر على حاسوبك يحتاج Mac بـ Apple silicon."
+    },
+    "alt:granola:app:anarlog.rev.q[0].text": {
+      "h": "f5627efa6bbb",
+      "t": "أحب استخدام المذكرات اليدوية والنص المفرغ بالذكاء الاصطناعي معا لتوليد ملخص واحد"
+    },
+    "alt:granola:app:anarlog.rev.q[0].source": {
+      "h": "38e6a83fc544",
+      "t": "GitHub، نوفمبر 2025، عن إصدار سابق"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].q": {
+      "h": "40a89bd75016",
+      "t": "ما المجاني في Anarlog؟"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].a": {
+      "h": "3ebd69b7d2e0",
+      "t": "**التسجيل والملاحظات والذكاء الاصطناعي الذي تعده بنفسك.** تكلف Pro‏ $14 شهريا أو $140 سنويا وتضيف الذكاء الاصطناعي المستضاف والمزامنة والمشاركة وتقويمي Google وOutlook."
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[0]": {
+      "h": "01a3462948db",
+      "t": "صفحة مساعدة Anarlog"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[1]": {
+      "h": "f954a62419a0",
+      "t": "دليل تقويم Anarlog"
+    },
+    "alt:granola:app:meetily.intro": {
+      "h": "cfe35780629e",
+      "t": "ينسخ Meetily المكالمات ويلخصها على حاسوبك، مع اختيار نماذج ذكاء اصطناعي. **يناسب الأشخاص الذين يريدون أساسا نصا مفرغا وملخصا خاصين.**"
+    },
+    "alt:granola:app:meetily.slides[0].alt": {
+      "h": "77687f04fb9c",
+      "t": "ملخص Meetily للمكالمة المختلقة بجانب نصه المفرغ. جدول يعطي John نموذج الحجز بحلول January 15، وSam تراخيص الصور بحلول January 12 وPriya بريد الإطلاق بحلول January 14"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "617423caa4aa",
+      "t": "الجدول صحيح. الجملة الأولى تسلم الموقع خطأ إلى فريق Cedar."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
+      "h": "45005ee4460a",
+      "t": "Meetily أثناء التسجيل، مع النص المفرغ يمتلئ سطرا بسطر"
+    },
+    "alt:granola:app:meetily.slides[1].caption": {
+      "h": "9b3621036814",
+      "t": "كل سطر فيه وقت، لكن لا اسم."
+    },
+    "alt:granola:app:meetily.rev.intro": {
+      "h": "f8eb08483d31",
+      "t": "**حصل Meetily على كل عمل وموعد نهائي أخير صحيحا في التسجيلات الثلاثة** لمكالمتنا المختلقة، حتى بعد تصحيحين. اقرأ الملخص قبل مشاركته، لأنه أضاف في كل منها شيئا لم يقله أحد."
+    },
+    "alt:granola:app:meetily.rev.good[0]": {
+      "h": "7ed4c557bc41",
+      "t": "**لا حساب ولا برنامج ثانٍ يحتاج.** يأتي Meetily بطريقته الخاصة لتشغيل نموذج ملخص، ويستطيع أيضا استخدام Ollama وClaude وغيرهما."
+    },
+    "alt:granola:app:meetily.rev.good[1]": {
+      "h": "10bf5b7633f9",
+      "t": "**واكب عندما تغيرت الخطط.** كان ملخصه الأول فيه كل عمل وموعد نهائي أخير صحيحا في المرات الأربع التي أعطيناه فيها مكالمتنا المختلقة. أوقات المكالمة التي يسردها بجانبها قد تشير إلى التاريخ الأقدم."
+    },
+    "alt:granola:app:meetily.rev.bad[0]": {
+      "h": "01fec6bafec2",
+      "t": "**لا يخبرك من تحدث**، ولم نجد طريقة لإصلاح كلمة أُسيء فهمها. أسماء المتحدثين جزء من Meetily Pro، الذي يكلف $10 لكل مستخدم شهريا، عند الدفع سنويا."
+    },
+    "alt:granola:app:meetily.rev.bad[1]": {
+      "h": "f725c1b08d3a",
+      "t": "**لا توجد مفكرة للمكالمة.** يمكنك إضافة سياق قبل إنشاء ملخص، لكن لم يكن هناك مكان للكتابة أثناء التسجيل. الملاحظة التي أضفناها لاحقا لم تدخل في أي من الملخصات الثلاثة، وكان المربع فارغا بعد إعادة التشغيل."
+    },
+    "alt:granola:app:meetily.rev.bad[2]": {
+      "h": "86e21384bdad",
+      "t": "**الملخص الثاني قد يكون أسوأ من الأول.** الملخص الذي طلبناه استبدل تحريرنا وحرك موعد Priya النهائي من Thursday إلى Tuesday."
+    },
+    "alt:granola:app:meetily.rev.bad[3]": {
+      "h": "48ba39988ede",
+      "t": "**يضيف أشياء لم يقلها أحد.** فعله كل من الملخصات الأربعة تلك. اثنان قالا إن الموقع يُسلم إلى فريق آخر، عندما كانت Maya هي من تغير الفرق."
+    },
+    "alt:granola:app:meetily.rev.q[0].text": {
+      "h": "f129442552ad",
+      "t": "نقص التحرير المباشر هنا يعيقني"
+    },
+    "alt:granola:app:meetily.rev.q[0].source": {
+      "h": "900754ef3dcd",
+      "t": "طلب ميزة على GitHub، مارس 2026"
+    },
+    "alt:granola:app:meetily.rev.qa[0].q": {
+      "h": "c3f7f14b6330",
+      "t": "هل Meetily Pro هو نفس التطبيق مفتوح المصدر؟"
+    },
+    "alt:granola:app:meetily.rev.qa[0].a": {
+      "h": "143b234b984a",
+      "t": "**لا، إنه منتج مدفوع منفصل.** إصدار Community المجاني مفتوح المصدر بموجب رخصة MIT. Pro يضيف أسماء المتحدثين وتصدير الملفات وكشف الاجتماعات التلقائي."
+    },
+    "alt:granola:app:meetily.rev.qa[0].sources[0]": {
+      "h": "8b87b1f51f97",
+      "t": "خطط Meetily"
+    },
+    "alt:granola:out:meetily.action": {
+      "h": "cb76bd793757",
+      "t": "زيارة Meetily"
+    },
+    "alt:granola:out:yogurt.action": {
+      "h": "4af263c87cba",
+      "t": "زيارة Yogurt"
+    },
+    "alt:granola:out:anarlog.action": {
+      "h": "fbf6888e9cec",
+      "t": "زيارة Anarlog"
+    },
+    "alt:granola:compat.heading": {
+      "h": "934e485d7226",
+      "t": "هل يمكنك إحضار ملاحظات Granola الخاصة بك؟"
+    },
+    "alt:granola:compat.body": {
+      "h": "64325b003309",
+      "t": "**تصدير Granola يشمل ملاحظات أقدم من 30 يوما**، حتى على الخطة المجانية. يترك الملاحظات المحذوفة وأي اجتماع دون ملخص."
+    },
+    "alt:granola:compat.evidence": {
+      "h": "b649dff9140b",
+      "t": "كيف تصدر من Granola"
+    },
+    "alt:granola:compat.table.takeaway": {
+      "h": "86c2d1958ad5",
+      "t": "اطلب التصدير من Granola **قبل حذف حسابك**."
+    },
+    "alt:granola:compat.table.caption": {
+      "h": "c361c65bc07f",
+      "t": "لم نجرب نقل مكتبة Granola، لأن ذلك يحتاج حساب Granola فيه اجتماعات حقيقية."
+    },
+    "alt:granola:compat.table.col[0]": {
+      "h": "2f1880d34b1c",
+      "t": "إحضار ملاحظات Granola"
+    },
+    "alt:granola:compat.table.col[1]": {
+      "h": "7470bd3bc2ab",
+      "t": "كيف"
+    },
+    "alt:granola:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ما تتوقعه"
+    },
+    "alt:granola:compat.table.row[0].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "alt:granola:compat.table.row[0].c[1]": {
+      "h": "68762f66f10c",
+      "t": "ملف CSV الخاص بـ Granola أو اتصال مباشر"
+    },
+    "alt:granola:compat.table.row[0].c[2]": {
+      "h": "f800bfb81e36",
+      "t": "ملف CSV يعمل مع أي خطة Granola. أصلح Yogurt خللا في ديسمبر 2026 جعل الاستيرادات المباشرة تفوت اجتماعات أقدم، لذا حدّثه أولا واحسب اجتماعاتك بعد ذلك."
+    },
+    "alt:granola:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "alt:granola:compat.table.row[1].c[1]": {
+      "h": "c40db27337b2",
+      "t": "ملف تصدير Granola"
+    },
+    "alt:granola:compat.table.row[1].c[2]": {
+      "h": "cb43ee24877a",
+      "t": "يقول Anarlog إنه يحتفظ بالعناوين والتواريخ والملاحظات والملخصات والنصوص المفرغة والمتحدثين عندما يشملها الملف."
+    },
+    "alt:granola:compat.table.row[2].c[0]": {
+      "h": "66d2c65a4ede",
+      "t": "لم يُعثر على شيء"
+    },
+    "alt:granola:compat.table.row[2].c[1]": {
+      "h": "c65b8d89a515",
+      "t": "لا استيراد للملاحظات القديمة"
+    },
+    "alt:granola:compat.table.row[2].c[2]": {
+      "h": "e21edec422f4",
+      "t": "يمكنك استيراد ملف صوت، لكن Granola لا يحفظ أي ملف."
+    },
+    "alt:granola:cred[0].text": {
+      "h": "0d837910441a",
+      "t": "صور Meetily: اختبار Linux الخاص بنا بمكالمة مختلقة، Dec 2026."
+    },
+    "alt:granola:cred[1].text": {
+      "h": "5f9ce41f0b34",
+      "t": "صور Yogurt: اختبار Linux الخاص بنا بمكالمة مختلقة، Dec 2026."
+    },
+    "alt:granola:cred[2].text": {
+      "h": "c2670b9be23f",
+      "t": "صور Anarlog: اختبار Linux الخاص بنا بمكالمة مختلقة، Dec 2026."
+    },
+    "orig:granola:plans": {
+      "h": "2403a6e84eb4",
+      "t": "Granola Basic مجاني ويعرض آخر 30 يوما من الاجتماعات. Business بـ $14 لكل مستخدم شهريا ويضيف سجلك الكامل والمزيد من التكاملات. Enterprise يبدأ من $35. أسعار US، تم التحقق في December 26, 2026."
+    },
+    "orig:granola:guideLink": {
+      "h": "faaa76b42746",
+      "t": "انظر بدائل Granola المجانية"
+    },
+    "orig:granola:ifLink": {
+      "h": "54c0011f53ad",
+      "t": "انظر Granola على موقعه"
+    },
+    "cmp:granola:gridIntro": {
+      "h": "94b2b08cbe9b",
+      "t": "**التطبيقات المجانية الثلاثة كلها تستطيع كتابة الملخص على حاسوبك**، وهو ما لا يستطيع Granola فعله. ما زال Granola متقدما إذا دوّنت ملاحظاتك على هاتف أو أردت الملخص مبنيا حول ما كتبته."
+    },
+    "cmp:granola:takeaway": {
+      "h": "3028352af060",
+      "t": "**ابدأ بـ Meetily إذا احتجت أساسا معرفة من يفعل ماذا بحلول متى.** كان ملخصه الأول فيه كل عمل وموعد نهائي صحيحا في كل مرة، ولا يحتاج حسابا ولا برنامجا ثانيا. أضاف أيضا تفاصيل لم يقلها أحد، لذا اقرأه كاملا قبل إرساله.\n\n**اختر Yogurt إذا أردت رؤية من قال ماذا**، أو رفع تسجيلات قديمة أو إحضار سجل Granola الخاص بك. لديه أعلى درجة لأنه يقدم ميزات أكثر. الدرجات لا تحسب مدى اتباع كل تطبيق لمكالمتنا، لذا تحقق من الأسماء والتواريخ مقابل النص المفرغ.\n\n**اختر Anarlog إذا كنت تشغل ذكاءك الاصطناعي الخاص مسبقا** وتريد تصحيح النص المفرغ بنفسك.\n\n**ابق مع Granola إذا دوّنت ملاحظاتك على هاتفك** أو شاركتها مع فريق. لا يوجد في أي من الثلاثة تطبيق هاتف سهل التثبيت مثله."
+    },
+    "cmp:granola:method": {
+      "h": "a914b3722dff",
+      "t": "اختلقنا مكالمة مشروع قصيرة بين شخصين، Maya وJon، وشغلناها بأصوات حاسوب. يحرك Jon موعدا نهائيا وتسلم Maya عملا إلى Sam، لذا على تطبيق أن يتبع تغييرين.\n\nعلى Linux، سجل Meetily 0.5.1 وAnarlog 2.0.22 وYogurt 0.3.126 كل مكالمة مباشرة ثلاث مرات مع إيقاف الإنترنت. شغلنا AppImage الرسمي من الصانع لـ Yogurt على Linux. كتب Meetily ملخصاته بـ Qwen 3.5 4B، وYogurt بـ GPT-OSS 20B. بالنسبة لـ Anarlog استخدمنا Whisper Small للنص المفرغ وجربنا نموذجين في Ollama للملخص، Llama 3.2 وQwen 3.5 4B. احتاج Qwen حد نص أطول، وكنا قد صححنا أحد نصوصه المفرغة الثلاثة قبل تلك المحاولة.\n\nعلى Mac، حوّل Meetily وYogurt كل تسجيلا مرفوعا لنفس المكالمة إلى ملاحظات، بأصوات مختلفة. لخص Yogurt ملفه ثلاث مرات بـ Gemma 4 E4B. كان ذلك ملفا واحدا وليس مكالمة مباشرة، لذا لا تقرأ تلك النتائج كترتيب.\n\nتعارضت حزمة Meetily لـ Linux مع برنامج آخر على جهازنا، لذا فككناها يدويا.\n\nقرأنا وثائق الصانعين وكودهم العام وأسعارهم في December 26, 2026. لم نستخدم حساب Granola ولم نشغل هذه المكالمة له، لذا كل ما يخص Granola يأتي من صفحاته الخاصة.\n\nالاقتباسات من طلبات دعم على GitHub، حيث يكتب الأشخاص أساسا عن المشاكل. لا نحسبها مراجعات."
+    },
+    "cmp:granola:row:no-bot.note": {
+      "h": "a270646782dc",
+      "t": "الأربعة كلها تستمع إلى ميكروفونك وصوت الحاسوب، لذا لا يظهر أحد إضافي في المكالمة. أخبر الأشخاص قبل تسجيلهم."
+    },
+    "cmp:granola:row:typed-notes.note": {
+      "h": "b7fe8dd76bc9",
+      "t": "يقول Granola إنه يبني الملخص حول ملاحظاتك. Anarlog وYogurt يعطيانك مكانا للكتابة، وكلاهما احتفظ بتذكيرنا كلمة بكلمة. لم يذكر أي من ملخصات Yogurt الأولة الثلاثة على Linux ذلك، وذكر Anarlog ذلك مرة في ثلاث مع كل من نموذجين. يأخذ Meetily سياقا إضافيا بعد المكالمة، وتركه في المرات الثلاث كلها."
+    },
+    "cmp:granola:row:speakers.note": {
+      "h": "a6bedbb3c8f8",
+      "t": "يستطيع Granola وYogurt أخذ الأسماء من Zoom وTeams وGoogle Meet. بخلاف ذلك يعرض Granola Me وThem، وYogurt يوسم الطرف الآخر بـ Them. على Linux، وسم Anarlog متحدثينا You وSpeaker 1، ويمكنك وضع أسماء عليهما. في Meetily هذا جزء من Pro المدفوع."
+    },
+    "cmp:granola:row:local-summary.note": {
+      "h": "f577ae2990f3",
+      "t": "ينزل Meetily وYogurt نموذجا يكتبه لك. بالنسبة لـ Anarlog تعد برنامجا منفصلا مثل Ollama أو LM Studio، أو تستخدم Apple Intelligence على Mac مدعوم. ملخصات Granola تُكتب عبر الشبكة."
+    },
+    "cmp:granola:row:fix-transcript.note": {
+      "h": "f5d630d2e94f",
+      "t": "في Anarlog، أوقف التسجيل واختر القلم فوق النص المفرغ. تصحيحنا واسم Jon بقيا بعد إعادة التشغيل. لم نجد طريقة لفعل هذا في Yogurt أو Meetily، اللذين طلب مستخدموهما ذلك منذ مارس 2026. تقول صفحة مساعدة Granola إنه يمكنك نسخ أو حذف أجزاء من نص مفرغ، لكنها لا تذكر تغيير كلمة."
+    },
+    "cmp:granola:row:edit-summary.note": {
+      "h": "7b3ce234f162",
+      "t": "انسخ أي شيء غيرته يدويا قبل طلب ملخص جديد. في التطبيقات المجانية الثلاثة كلها، استبدل الجديد تحريرنا. يحذر Yogurt أولا."
+    },
+    "cmp:granola:row:search.note": {
+      "h": "7e3cb09a054e",
+      "t": "الخطة المجانية في Granola تعرض آخر 30 يوما فقط. وجد Meetily وYogurt الاجتماعات الثلاثة كلها بعبارة من المكالمة، ووجد Yogurt أيضا الملاحظات التي كتبناها. على Linux، وجد Anarlog الاجتماعات بالعنوان لا بتلك الكلمات."
+    },
+    "cmp:granola:row:export.note": {
+      "h": "a4857824e8fb",
+      "t": "يحفظ Anarlog ملفات PDF ونص وMarkdown وOrg. يحفظ Yogurt Markdown. حفظنا ملف Markdown واحدا من كل، مع الملاحظات والملخص والنص المفرغ. يرسل Granola إليك CSV واحدا بسجلك الكامل. في Meetily المجاني تنسخ النص؛ تصدير ملفاته جزء من Pro."
+    },
+    "cmp:granola:row:keep-audio.note": {
+      "h": "3f84244a8901",
+      "t": "Granola لا يحفظ الصوت أبدا. التطبيقات المجانية الثلاثة كلها تبقيه على حاسوبك للبدء. يمكنك إيقاف ذلك في Yogurt، أو اختيار مدة احتفاظ Anarlog به."
+    },
+    "cmp:granola:row:import-audio.note": {
+      "h": "5ca6b236f9ad",
+      "t": "يأخذ Yogurt ملفات MP3 وM4A وWAV. يأخذ Anarlog أيضا بضعة أخرى ونصوصا مفرغة جاهزة. استيراد Meetily في beta. على Mac، حوّل Meetily وYogurt كل ملف WAV قصير إلى نص مفرغ دون وصول إلى الميكروفون. لم نتمكن من اختبار استيراد Anarlog."
+    },
+    "cmp:granola:row:import-granola.note": {
+      "h": "7bca75866415",
+      "t": "يقرأ Yogurt ملف CSV الذي يرسله Granola إليك بالبريد، على أي خطة. يسرد Anarlog‏ Granola بين التطبيقات التي يستطيع الاستيراد منها. لم نجد استيراد Granola في Meetily، ولم نجرب الآخرين."
+    },
+    "cmp:granola:row:offline.note": {
+      "h": "56b6971630ee",
+      "t": "نزّل النماذج أولا. في Anarlog تختار نموذجا على حاسوبك للنص المفرغ والملخص معا، لأن إعداد واحد فقط ما زال يرسل الآخر عبر الشبكة."
+    },
+    "cmp:granola:row:calendar.note": {
+      "h": "4c764e0c5230",
+      "t": "يقرأ Yogurt تقاويم Mac الخاصة بك، أو رابط تقويم خاص على Windows وLinux. يقرأ Anarlog‏ Apple Calendar مجانا على Mac؛ Google وOutlook يحتاجان Pro. يسرد Meetily هذا قادما قريبا إلى Pro."
+    },
+    "cmp:granola:row:share.note": {
+      "h": "1607980c7d14",
+      "t": "يشفر Yogurt الملاحظة قبل رفعها، والروابط تدوم حتى 30 يوما. أي شخص لديه الرابط يستطيع قراءتها. Anarlog يحتاج Pro. لم نجد روابط مشاركة في Meetily المجاني."
+    },
+    "cmp:granola:row:phone.note": {
+      "h": "30d23c39f617",
+      "t": "لـ Granola تطبيقات iPhone وAndroid. تطبيق Yogurt لـ iPhone ليس في App Store، لذا تثبته من Mac مع Xcode. كود Anarlog يشمل تطبيق هاتف، لكن دليل تنزيله يغطي الحواسيب فقط."
+    },
+    "cmp:granola:row:linux.note": {
+      "h": "f6a5a3c27d0b",
+      "t": "تطبيق Granola لسطح المكتب لـ Mac وWindows. إصدارا Anarlog لـ Linux وWindows في beta."
+    },
+    "cmp:granola:fb[0].miss": {
+      "h": "f4bb7bbf05dd",
+      "t": "**إصلاح النص المفرغ داخل التطبيق.** طلب شخص ذلك حتى لا ينتهي اسم أُسيء فهمه في الملخص."
+    },
+    "cmp:granola:fb[1].love": {
+      "h": "13029ff55be5",
+      "t": "**ملاحظات خاصة لا تذهب إلى خدمة سحابية.** اختاره شخص لذلك السبب، على الرغم من أنه طلب أيضا Mandarin أفضل بكثير."
+    },
+    "cmp:granola:fb[1].miss": {
+      "h": "69b6e7fe6371",
+      "t": "**أسماء في المكالمات الجماعية.** مع عدة أشخاص في الطرف الآخر، قال مستخدم إن النص المفرغ يفقد السياق."
+    },
+    "cmp:granola:fb[2].love": {
+      "h": "6392a6ef109c",
+      "t": "**ملاحظاتك الخاصة تشكل الملخص.** قال شخص إن ذلك يساعد مع ملخصات ذكاء اصطناعي تفوت المهم. استخدم إصدارا سابقا، عندما كان يسمى Hyprnote."
+    },
+    "cmp:granola:qa[0][0]": {
+      "h": "54838218be95",
+      "t": "هل سأفقد ملاحظاتي إذا توقفت عن دفع Granola؟"
+    },
+    "cmp:granola:qa[0][1]": {
+      "h": "5f8b246bd3e7",
+      "t": "**لا، لكنك لن ترى الأقدم في التطبيق.** الخطة المجانية تعرض آخر 30 يوما وتبقي الباقي مخفيا.\n\nيمكنك ما زال تصدير كل شيء. يرسل Granola إليك CSV بسجلك الكامل، عادة خلال بضع ساعات."
+    },
+    "cmp:granola:qa[0][2]": {
+      "h": "b60111ea6066",
+      "t": "تصدير الملاحظات من Granola"
+    },
+    "cmp:granola:qa[1][0]": {
+      "h": "4aa0a966eb81",
+      "t": "هل يدرب Granola الذكاء الاصطناعي على اجتماعاتي؟"
+    },
+    "cmp:granola:qa[1][1]": {
+      "h": "df6bbf6f37ed",
+      "t": "**قد يستخدم بيانات مجهولة المصدر لتحسين خدمته الخاصة** على الخطتين المجانية وBusiness، إلا إذا أوقفت ذلك في Settings. يقول Granola إن نماذج الشركات الأخرى لا تُدرب على بياناتك أبدا."
+    },
+    "cmp:granola:qa[1][2]": {
+      "h": "6c425acd595e",
+      "t": "النماذج والتدريب في Granola"
+    },
+    "cmp:granola:qa[2][0]": {
+      "h": "fc1e72cddcc8",
+      "t": "هل تعمل هذه التطبيقات مع Zoom وTeams وGoogle Meet؟"
+    },
+    "cmp:granola:qa[2][1]": {
+      "h": "ff918e403720",
+      "t": "**ينبغي أن تعمل، لأنها تسجل صوت حاسوبك ولا تنضم إلى المكالمة.** يقول Yogurt إنه يستطيع أيضا تسمية المتحدثين في الثلاثة كلها.\n\nشغلنا مكالمتنا على حاسوب. لم نجرب مكالمة Zoom أو Teams أو Meet مباشرة."
+    },
+    "cmp:granola:qa[2][2]": {
+      "h": "000298e942d6",
+      "t": "كيف يسجل Yogurt المكالمات"
+    },
+    "cmp:granola:qa[3][0]": {
+      "h": "8a8287d31374",
+      "t": "هل تبقي التطبيقات المجانية اجتماعاتي على حاسوبي؟"
+    },
+    "cmp:granola:qa[3][1]": {
+      "h": "c20790405876",
+      "t": "**نعم، إذا كتب ذكاء اصطناعي على حاسوبك الملخص أيضا.** Meetily وYogurt يعدان ذلك لك. في Anarlog، اختر نموذجا على حاسوبك للنص المفرغ والملخص معا.\n\nإذا اخترت ذكاء اصطناعيا عبر الشبكة في Meetily، فهو يرسل نص النص المفرغ لا الصوت."
+    },
+    "cmp:granola:qa[3][2]": {
+      "h": "4d1f187e1cca",
+      "t": "ما يحتفظ به Meetily على حاسوبك"
+    },
+    "cmp:granola:qa[4][0]": {
+      "h": "38f4068a6605",
+      "t": "هل علي إخبار الأشخاص أنني أسجل؟"
+    },
+    "cmp:granola:qa[4][1]": {
+      "h": "7e79b29667d5",
+      "t": "**أخبرهم دائما.** لا يظهر أي من هذه التطبيقات في المكالمة، لذا لن يعرف أحد إلا إذا قلت. في بعض الأماكن القانون يلزم موافقة الجميع."
+    },
+    "cmp:granola:qa[4][2]": {
+      "h": "a3f628fee1dc",
+      "t": "نصيحة Yogurt حول التسجيل"
+    },
+    "gr:alternatives/granola:Granola:Performance.s": {
+      "h": "6764d8c51f2c",
+      "t": "لم نشغل مكالمة اختبارنا لـ Granola، لذا لا نستطيع قول كم سيستغرق تلخيصها."
+    },
+    "gr:alternatives/granola:Granola:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/granola:Granola:User feedback.s": {
+      "h": "e5a7f3cc8c1d",
+      "t": "لم نحسب آراء مباشرة عن Granola بعد."
+    },
+    "gr:alternatives/granola:Granola:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدا"
+    },
+    "gr:alternatives/granola:Granola:Development.s": {
+      "h": "84f61169a09a",
+      "t": "صفحة تحديثات Granola تعلن ميزات جديدة، لا كل إصدار من التطبيق، لذا لا نستطيع حساب أشهره."
+    },
+    "gr:alternatives/granola:Granola:Development.st": {
+      "h": "987258b91c64",
+      "t": "لا إصدارات مؤرخة"
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.s": {
+      "h": "8fec73b50ce1",
+      "t": "ليس لـ Meetily طريقة لإحضار ملاحظات Granola القديمة استطعنا إيجادها."
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/granola:Meetily:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "تحققنا فقط مما كتبه كل تطبيق. استخدمت التطبيقات نماذج ذكاء اصطناعي مختلفة، لذا أوقاتها لن تقارن التطبيقات نفسها."
+    },
+    "gr:alternatives/granola:Meetily:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/granola:Meetily:User feedback.s": {
+      "h": "e2360dd79991",
+      "t": "وجدنا أقل من 10 آراء مباشرة عن Meetily، قليلة جدا لدرجة."
+    },
+    "gr:alternatives/granola:Meetily:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدا"
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "لم نجرب نقل مكتبة Granola، لأن ذلك يحتاج حساب Granola فيه اجتماعات حقيقية."
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/granola:Anarlog:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "تحققنا فقط مما كتبه كل تطبيق. استخدمت التطبيقات نماذج ذكاء اصطناعي مختلفة، لذا أوقاتها لن تقارن التطبيقات نفسها."
+    },
+    "gr:alternatives/granola:Anarlog:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.s": {
+      "h": "c7fa4b23f037",
+      "t": "وجدنا أقل من 10 آراء مباشرة عن Anarlog، قليلة جدا لدرجة."
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدا"
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "لم نجرب نقل مكتبة Granola، لأن ذلك يحتاج حساب Granola فيه اجتماعات حقيقية."
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "لا يمكن اختباره بعد"
+    },
+    "gr:alternatives/granola:Yogurt:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "تحققنا فقط مما كتبه كل تطبيق. استخدمت التطبيقات نماذج ذكاء اصطناعي مختلفة، لذا أوقاتها لن تقارن التطبيقات نفسها."
+    },
+    "gr:alternatives/granola:Yogurt:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.s": {
+      "h": "b736417d12c8",
+      "t": "وجدنا أقل من 10 آراء مباشرة عن Yogurt، قليلة جدا لدرجة."
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدا"
+    }
+  }
+}
