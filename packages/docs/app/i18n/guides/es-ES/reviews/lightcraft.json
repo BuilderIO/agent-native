@@ -213,8 +213,8 @@
       "t": "LightCraft agrupa las fotos similares y detecta el desenfoque, pero no puede detectar los ojos cerrados en retratos de grupo."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "Usa estrellas si quieres que una valoración viaje con un JPEG. Una marca Pick puede eliminarse al exportar (la nuestra fue eliminada, mientras que las estrellas permanecieron)."
+      "h": "d60a14f3101f",
+      "t": "**Las estrellas se conservan mejor que las marcas.** Con Metadatos configurado en Todo, el JPEG exportado conservó las cinco estrellas pero perdió la marca Pick."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -717,32 +717,12 @@
       "t": "LightCraft con su paisaje de muestra LC01347 incorporado abierto. Arrastrar el control deslizante Exposure de 0.00 a +2.34 aclara la imagen y desplaza el histograma a la derecha, y luego hacer doble clic en el control deslizante restablece Exposure a 0.00."
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "¿Cómo quedan las ediciones RAW y las exportaciones en LightCraft?"
+      "h": "3f8e15c259bf",
+      "t": "¿Se verán igual mis fotos RAW que en Lightroom?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "815fdebe5400",
-      "t": "Igualamos Exposición, Altas luces, Sombras y Vibración en la misma foto RAW de Canon. **LightCraft para Mac produjo un amanecer más frío y plano que Lightroom.**"
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**Las exportaciones RAW grandes hicieron fallar la edición web.** Las fotos individuales de hasta 42 megapíxeles y los lotes de hasta 30 megapíxeles salieron a tamaño completo, pero fallaron los cuatro archivos de 45 a 60 megapíxeles y seis de ocho lotes con una foto de 42 megapíxeles."
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "Un brezal morado con niebla al amanecer en LightCraft para Mac con Exposure en 0.5, Highlights en -60, Shadows en 40 y Vibrance en 20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW, mismos controles deslizantes"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "El mismo brezal morado con niebla en Adobe Lightroom con Exposure en +0.50, Highlights en -60, Shadows en +40 y Vibrance en +20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "Canon RAW, mismos controles deslizantes"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft para Mac dio al amanecer unos colores más fríos y menos contraste que Lightroom.** Ambas apps partieron de la misma foto RAW de Canon y de los mismos ajustes de Exposure, Highlights, Shadows y Vibrance."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "Un faro blanco, una casa de madera y un árbol azotado por el viento junto al mar en LightCraft. Un degradado baja por la foto y la oscurece del cielo a la valla, luego vuelve a subir."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**En la edición web, los archivos RAW grandes pueden bloquear la app durante la exportación.** Las cinco fotos individuales de hasta 42 megapíxeles se exportaron a tamaño completo. Las cuatro de 45 a 60 megapíxeles bloquearon la app, pero las ediciones seguían ahí al reabrirla."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Los lotes de fotos de hasta 30 megapíxeles funcionaron. Con una foto de 42 megapíxeles en el lote, seis de ocho exportaciones bloquearon la app."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Un brezal morado con niebla al amanecer en LightCraft para Mac con Exposure en 0.5, Highlights en -60, Shadows en 40 y Vibrance en 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, mismos controles deslizantes"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "El mismo brezal morado con niebla en Adobe Lightroom con Exposure en +0.50, Highlights en -60, Shadows en +40 y Vibrance en +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, mismos controles deslizantes"
     }
   }
 }

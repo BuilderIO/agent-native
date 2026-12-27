@@ -161,32 +161,28 @@
       "t": "你能获得邮件、日历和邀请，并带有忙闲检查、Teams 链接和回复跟踪。你的雇主可能需要先允许外部应用。"
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "我能把旧的 Outlook 归档或浏览器邮箱带过来吗？"
+      "h": "89a79287683f",
+      "t": "我能在 MailCraft 里打开旧的 Outlook 归档吗？"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "234580a82fe4",
-      "t": "当我们在浏览器中选择 .pst 导入命令时，MailCraft 表示无法导入该文件。**Outlook 归档需要桌面应用。**\n\nMailCraft 表示，桌面应用会把 .pst 作为一份单独的本地副本导入。它无法打开 .ost 文件，也无法保存新的 .pst，而且我们尚未测试桌面导入功能，因此请保留原始归档。\n\n在 Mac 上，您最多可以复制每个邮箱 32 MB，同时不影响浏览器邮箱和 mod。请先保存已打开的草稿，退出 Mac 版，然后选择 Bring my mail。"
+      "h": "5efec1a050ea",
+      "t": "**导入 Outlook .pst 归档需要桌面应用。** 浏览器版在我们还没来得及选择文件时就拦住了我们。\n\nMailCraft 说明，桌面应用会另行在本地保存一份副本。它打不开 .ost 文件，也不能保存新的 .pst。我们还没有测试桌面版的导入功能。"
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "MailCraft 在合成数据上的导入窗口，提供了旧 Outlook .pst 文件的邮件和日历应保存到何处之选项"
-    },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "请使用桌面应用导入您自己的文件。"
     },
     "rev:mailcraft:story:meetings.heading": {
       "h": "999f21557c00",
       "t": "哪些账号可以发送会议邀请？"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "f881676d7570",
-      "t": "MailCraft 表示，**Microsoft 365 工作账号支持会议邀请和 Teams 链接。**桌面应用还可以查看同事何时有空，并跟踪他们的回复。"
+      "h": "671f2678bed5",
+      "t": "**用 Microsoft 365 工作账号来发送邀请和 Teams 链接。** MailCraft 说明，它的桌面应用可以查看同事何时有空，并跟踪他们的回复。"
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "该应用在发送更改或取消通知前会先询问。我们还没有试过这个功能。"
+      "h": "4a10c9aca173",
+      "t": "MailCraft 说明，它在发送更新或取消通知前会先征求你的确认。我们还没有亲自发送过邀请。"
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,8 +441,8 @@
       "t": "我的 Outlook 收件箱有多少部分会让我感到熟悉？"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "7135e826d105",
-      "t": "MailCraft 保留了 Outlook 的三窗格布局，并提供单行功能区，为邮件留出更多空间。您可以固定、标记或用颜色区分邮件，还可以在 All Inboxes 下合并多个账号。\n\n**自动分拣需要比 Outlook 更多手动设置。**Gmail 账号仍保留 Gmail 的 Promotions 和 Social 分组，其他账号则需要您右键单击发件人来建立规则。"
+      "h": "46640f3440e4",
+      "t": "MailCraft 保留了 Outlook 的三窗格布局，并提供单行功能区，给邮件留出更多空间。你可以固定、标记或用颜色区分邮件，也可以在“全部收件箱”下合并多个账号。\n\n**Gmail 保留了“促销”和“社交”分组。** 对其他账号，右键点击发件人即可创建自己的分拣规则。"
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",

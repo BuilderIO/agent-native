@@ -213,8 +213,8 @@
       "t": "LightCraft regroupe les prises de vue similaires et repère le flou, mais il ne peut pas détecter les yeux fermés dans les portraits de groupe."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "Utilisez des étoiles si vous voulez qu'une note voyage avec un JPEG. Un drapeau Pick peut être supprimé à l'export (le nôtre l'a été, tandis que les étoiles sont restées)."
+      "h": "d60a14f3101f",
+      "t": "**Les étoiles voyagent mieux que les drapeaux.** Avec les Métadonnées réglées sur Tout, le JPEG exporté a conservé les cinq étoiles mais a perdu le drapeau Pick."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -717,32 +717,12 @@
       "t": "LightCraft avec son paysage d’exemple intégré LC01347 ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et décale l’histogramme vers la droite, puis un double-clic sur le curseur remet Exposure à 0.00."
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "Comment se présentent les retouches RAW et les exportations dans LightCraft ?"
+      "h": "3f8e15c259bf",
+      "t": "Mes photos RAW auront-elles le même rendu que dans Lightroom ?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "815fdebe5400",
-      "t": "Nous avons fait correspondre l’exposition, les hautes lumières, les ombres et la vibrance sur la même photo RAW Canon. **LightCraft pour Mac a produit un lever de soleil plus froid et plus plat que Lightroom.**"
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**Les grandes exportations RAW ont fait planter l'édition web.** Des photos uniques jusqu'à 42 mégapixels et des lots jusqu'à 30 mégapixels sont sortis en pleine résolution, mais les quatre fichiers de 45 à 60 mégapixels et six des huit lots contenant une photo de 42 mégapixels ont fait planter le programme."
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac avec Exposure à 0,5, Highlights à -60, Shadows à 40 et Vibrance à 20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "RAW Canon, mêmes curseurs"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "La même lande violette brumeuse dans Adobe Lightroom avec Exposure à +0,50, Highlights à -60, Shadows à +40 et Vibrance à +20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "RAW Canon, mêmes curseurs"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft pour Mac a donné au lever de soleil des couleurs plus froides et moins de contraste que Lightroom.** Les deux applications sont parties de la même photo RAW Canon et des mêmes réglages pour l’Exposition, les Hautes lumières, les Ombres et la Vibrance."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,30 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l'assombrit du ciel à la clôture, puis remonte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**Dans l’édition web, les gros fichiers RAW peuvent faire planter l’application pendant l’exportation.** Les cinq photos individuelles jusqu’à 42 mégapixels se sont toutes exportées en pleine résolution. Les quatre photos de 45 à 60 mégapixels ont fait planter l’application, mais les modifications étaient toujours là lorsque nous l’avons rouverte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Les lots de photos jusqu’à 30 mégapixels ont fonctionné. Avec une photo de 42 mégapixels dans le lot, six exports sur huit ont fait planter l’application."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac avec Exposure à 0,5, Highlights à -60, Shadows à 40 et Vibrance à 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "La même lande violette brumeuse dans Adobe Lightroom avec Exposure à +0,50, Highlights à -60, Shadows à +40 et Vibrance à +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
     }
   }
 }

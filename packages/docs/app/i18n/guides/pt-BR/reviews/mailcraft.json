@@ -161,32 +161,28 @@
       "t": "Você recebe correio, um calendário e convites, com verificações de livre/ocupado, links do Teams e acompanhamento de respostas. Seu empregador pode precisar permitir apps externos primeiro."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "Posso trazer arquivos antigos do Outlook ou uma caixa de correio do navegador?"
+      "h": "89a79287683f",
+      "t": "Posso abrir um arquivo antigo do Outlook em formato .pst no MailCraft?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "234580a82fe4",
-      "t": "Quando escolhemos o comando de importação .pst no navegador, o MailCraft disse que não conseguia importar o arquivo. **Arquivos do Outlook precisam do app de desktop.**\n\nO MailCraft diz que o app de desktop importa um .pst como uma cópia local separada. Ele não consegue abrir arquivos .ost nem salvar um novo .pst, e não testamos a importação pelo desktop, então guarde o arquivo original.\n\nNo Mac, você pode copiar até 32 MB por caixa de correio mantendo sua caixa no navegador e seus mods intactos. Salve os rascunhos abertos, saia da edição para Mac e escolha Bring my mail."
+      "h": "5efec1a050ea",
+      "t": "**Você precisa do app para desktop para importar um arquivo .pst do Outlook.** A edição para navegador nos impediu antes mesmo de podermos escolher um arquivo.\n\nO MailCraft diz que o app para desktop faz uma cópia local separada. Ele não consegue abrir arquivos .ost nem salvar um novo .pst. Ainda não testamos a importação no app para desktop."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "Janela de importação do MailCraft com dados sintéticos, com opções sobre para onde devem ir o correio e o calendário de um arquivo .pst antigo do Outlook"
-    },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "Use o aplicativo para desktop para importar seus próprios dados."
     },
     "rev:mailcraft:story:meetings.heading": {
       "h": "999f21557c00",
       "t": "Quais contas podem enviar convites de reunião?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "f881676d7570",
-      "t": "O MailCraft diz que **uma conta de trabalho Microsoft 365 suporta convites de reunião e links do Teams.** O app de desktop também pode verificar quando os colegas estão livres e acompanhar suas respostas."
+      "h": "671f2678bed5",
+      "t": "**Use uma conta de trabalho do Microsoft 365 para convites e links do Teams.** O MailCraft diz que seu app para desktop pode verificar quando colegas estão livres e acompanhar as respostas deles."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "O app pergunta antes de enviar atualizações ou cancelamentos. Não tentamos isso."
+      "h": "4a10c9aca173",
+      "t": "O MailCraft diz que pede confirmação antes de enviar atualizações ou cancelamentos. Ainda não enviamos convites nós mesmos."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -445,8 +441,8 @@
       "t": "Quanto da minha caixa de entrada do Outlook vai parecer familiar?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "7135e826d105",
-      "t": "O MailCraft mantém o layout de três painéis do Outlook e oferece uma faixa de opções com uma única linha para deixar mais espaço para os e-mails. Você pode fixar, sinalizar ou codificar por cor as mensagens e reunir contas em All Inboxes.\n\n**A organização automática exige mais configuração manual do que no Outlook.** Contas Gmail mantêm os grupos Promoções e Social do Gmail, enquanto para outras contas você cria regras clicando com o botão direito em um remetente."
+      "h": "46640f3440e4",
+      "t": "O MailCraft mantém o layout de três painéis do Outlook e oferece uma faixa de opções de uma única linha para deixar mais espaço para o e-mail. Você pode fixar, sinalizar ou codificar por cores as mensagens e combinar contas em Todas as caixas de entrada.\n\n**O Gmail mantém seus grupos Promoções e Social.** Para outras contas, clique com o botão direito em um remetente para criar suas próprias regras de organização."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
       "h": "525e898521b1",
