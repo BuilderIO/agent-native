@@ -401,12 +401,12 @@
       "t": "¿Cómo puedo organizar el correo entrante en pestañas?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**Elige Add Split para dar a una persona o tema su propia pestaña en la bandeja de entrada.** También puedes describir una regla en palabras sencillas para etiquetar, archivar, marcar con una estrella o enviar a la papelera los mensajes entrantes.\n\nEl panel de lectura de la derecha es independiente. Procede del mod opcional Split Reading Pane. Gmail incluye un panel de lectura en los ajustes de su bandeja de entrada."
+      "h": "ff8b08c7f5bf",
+      "t": "**Elige Añadir división para dar a una persona o tema su propia pestaña en la bandeja de entrada.** También puedes describir una regla con palabras sencillas para etiquetar, archivar, destacar o eliminar los mensajes entrantes.\n\nLeer un mensaje junto a tu bandeja de entrada es una función aparte. El mod opcional Split Reading Pane lo añade a Mail. Gmail incluye un panel de lectura en los ajustes de su bandeja de entrada."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail con una lista sintética de conversaciones y el botón Add Split a la izquierda y un hilo abierto a la derecha, con el mod opcional Split Reading Pane"
+      "h": "c5ab48c4299e",
+      "t": "El formulario New Split Inbox en Agent-Native Mail, con Studio reviews como nombre de la pestaña y “Studio review” como filtro de asunto"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

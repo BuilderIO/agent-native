@@ -685,8 +685,8 @@
       "t": "Descompacte a exportação do ChatGPT e escolha conversations.json em Configurações → Controles de dados → Importar conversas. Não testamos anexos nem a importação direta do ZIP."
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
-      "h": "7619bb439e0f",
-      "t": "A tela de Controles de dados do Open WebUI confirma que três conversas foram importadas"
+      "h": "9d065c737d4d",
+      "t": "O Open WebUI mostra “Successfully imported 3 chats.” acima do botão Importar"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",
