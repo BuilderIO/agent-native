@@ -11,9 +11,10 @@
   },
   "Adobe After Effects": {
     "source": "https://github.com/AdobeDocs/after-effects-feature-history",
+    "secondSource": "https://www.provideocoalition.com/tag/after-effects/",
     "counted": 12,
-    "released": 4,
-    "unknown": 8
+    "released": 5,
+    "unknown": 7
   },
   "Adobe Audition": {
     "source": "https://helpx.adobe.com/audition/kb/fixed-issues.html",
@@ -663,10 +664,11 @@
     "released": 12
   },
   "Premiere Pro": {
-    "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
+    "source": "https://www.provideocoalition.com/tag/premiere-pro/",
+    "secondSource": "https://postperspective.com/tag/adobe/",
     "counted": 12,
-    "released": 0,
-    "unknown": 12
+    "released": 5,
+    "unknown": 7
   },
   "QCAD Community": {
     "source": "https://qcad.org/en/changelog/",

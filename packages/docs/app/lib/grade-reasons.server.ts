@@ -43,7 +43,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
     },
@@ -1261,7 +1261,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -1883,7 +1883,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
     },
@@ -1936,7 +1936,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2029,7 +2029,7 @@ export const gradeReasons: Partial<
     "Adobe After Effects": {
       Development: {
         sentence:
-          "Adobe’s public feature list dates After Effects updates in January, April, June and September 2026 but was last changed in September, so we can’t count the full year.",
+          "We confirmed After Effects updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2093,7 +2093,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {
@@ -2537,7 +2537,7 @@ export const gradeReasons: Partial<
     "Premiere Pro": {
       Development: {
         sentence:
-          "Adobe’s public developer notes list new Premiere versions without release dates, so we can’t count its monthly updates.",
+          "We confirmed Premiere Pro updates in five months: January, April, June, September and November 2026. We couldn’t find release dates for the other seven.",
         status: "No public record",
       },
       Performance: {

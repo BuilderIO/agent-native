@@ -76,6 +76,8 @@ it("shows the verified minimum when missing months could change the letter", () 
     ["tldraw", 8, 4],
     ["Graphviz Online", 1, 11],
     ["Sibelius", 8, 4],
+    ["Adobe After Effects", 5, 7],
+    ["Premiere Pro", 5, 7],
   ] as const) {
     const item = required(name);
     expect(item.score).toBeNull();
