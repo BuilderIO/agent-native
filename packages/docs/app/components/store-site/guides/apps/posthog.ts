@@ -1,3 +1,4 @@
+import { signupSpeed } from "../amplitude-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -9,7 +10,7 @@ export const posthog: AppGuide = {
   description:
     "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate.",
   edition:
-    "Reviewed December 2026 · PostHog Cloud · Documentation and user reports",
+    "Reviewed December 2026 · PostHog Cloud · Documentation, user reports and self-hosted speed tests",
   choice: "A mostly open source Amplitude alternative for engineering teams",
   reason:
     "PostHog is an analytics service for engineering teams: charts, session recordings, error tracking and feature flags in one place. It suits teams whose engineers investigate problems in their signup flow, because a funnel step links straight to the recording of someone who left. Moving from Amplitude means rebuilding your saved charts and dashboards.",
@@ -37,6 +38,7 @@ export const posthog: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
+  performance: signupSpeed,
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     table: {
