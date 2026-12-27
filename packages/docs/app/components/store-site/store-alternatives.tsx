@@ -25,6 +25,7 @@ import { guideData, sharedEntry } from "./guides/comparisons";
 import { needsCredit, pictureCredit } from "./guides/picture-credits";
 import { studyPictures, withStudyPictures } from "./guides/study-pictures";
 import { switchingFor } from "./guides/switching";
+import type { GuideWindow } from "./guides/types";
 import {
   alternatives,
   alternativesPath,
@@ -679,20 +680,27 @@ function heroWindows({
   const graded = words?.outside?.some(({ ungraded }) => !ungraded);
   if (words && (graded || guideData(slug))) {
     const tour = [];
+    let pairedOriginal: GuideWindow | undefined;
     for (const app of inPageOrder(
       slug,
       [...apps, ...(words.outside ?? [])],
       page.orders,
     )) {
       const review = reviewFor(app.id);
-      const opening = review && openingWindow(review);
+      const appLoop = loop(app);
+      const pair =
+        review?.original === slug && !pairedOriginal && !appLoop
+          ? review.pairs?.windows
+          : undefined;
+      if (pair) pairedOriginal = pair[1];
+      const opening = pair?.[0] ?? (review && openingWindow(review));
       const copy = Object.hasOwn(words.apps, app.id)
         ? words.apps[app.id]
         : undefined;
       const slides = opening ? undefined : copy?.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;
-      const clip = loop(app) ?? first?.clip;
+      const clip = appLoop ?? first?.clip;
       const alternate: typeof first =
         tour.length === 0 &&
         first &&
@@ -716,11 +724,15 @@ function heroWindows({
         caption: opening?.caption ?? alternate?.caption,
       });
     }
+    const originalSlide =
+      pairedOriginal ??
+      pageOriginal(page, slug)?.window ??
+      words.original.slides?.[0];
     tour.push({
       name: originalName,
       icon: brandIcon(slug),
-      clip: undefined,
-      slide: pageOriginal(page, slug)?.window ?? words.original.slides?.[0],
+      clip: originalSlide?.clip,
+      slide: originalSlide,
       caption: undefined,
     });
     return {
@@ -819,17 +831,7 @@ export function guideScreens(
     const posterFirst = guide.slug === "photoshop";
     captures.set(primary.name, [
       ...(posterFirst ? [decision.detail] : []),
-      ...(page.shot
-        ? [
-            {
-              ...(decision.galleryPair?.app ?? {
-                src: page.shot.src,
-                alt: decision.alt,
-              }),
-              caption: decision.canvas,
-            },
-          ]
-        : []),
+      ...(page.shot ? [{ src: page.shot.src, alt: decision.alt }] : []),
       ...(posterFirst ? [] : [decision.detail]),
       ...(!posterFirst && image
         ? [{ src: image, alt: decision.modAlt, caption: decision.example }]
@@ -837,10 +839,7 @@ export function guideScreens(
     ]);
     captures.set(decision.reference.name, [
       ...(posterFirst ? [decision.originalDetail] : []),
-      {
-        ...(decision.galleryPair?.original ?? decision.editor),
-        caption: decision.originalCanvas,
-      },
+      decision.editor,
       ...(posterFirst ? [] : [decision.originalDetail, decision.reference]),
     ]);
   }
@@ -995,7 +994,7 @@ function StickyMedia({ children }: { children: ReactNode }) {
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
-  opening,
+  openings,
   guide,
   apps,
   page,
@@ -1006,7 +1005,7 @@ function AppSections({
   guide: Comparison;
   apps: Comparison["apps"];
   page: Page;
-  opening: ComponentProps<typeof EditorWindows>["windows"][number] | undefined;
+  openings: ComponentProps<typeof EditorWindows>["windows"];
   screens: ReturnType<typeof guideScreens>;
   grades: GradedProduct[];
   grid: FeatureGrid | undefined;
@@ -1068,10 +1067,10 @@ function AppSections({
       <h2 className="sr-only">{t("section.interface")}</h2>
       {products.map((product) => {
         const { id, name, app, outside, text, slides } = product;
-        const shownAbove =
-          guide.slug !== "loom" && opening?.name === name
-            ? (opening.clip ?? opening.shot)
-            : undefined;
+        const opening = openings.find(
+          (entry) => displayName(entry.name) === displayName(name),
+        );
+        const shownAbove = opening?.clip ?? opening?.shot;
         const listed = app ?? outside;
         const item = app && storeItem(page, app.id);
         if (app && !item)
@@ -1547,7 +1546,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       <AppSections
-        opening={hero.windows[0]}
+        openings={hero.windows}
         guide={guide}
         apps={apps}
         page={page}
@@ -1994,7 +1993,10 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 export function StoreAlternatives({ page }: { page: Page }) {
   const guide = alternatives.find((item) => item.path === page.path);
   return (
-    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
+    <div
+      data-guide-motion={guide ? "" : undefined}
+      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
+    >
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}

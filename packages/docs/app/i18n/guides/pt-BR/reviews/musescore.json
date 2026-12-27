@@ -416,14 +416,6 @@
       "h": "b09095de626c",
       "t": "Marcações de sempre e pp sobrepostas no MuseScore Studio"
     },
-    "gr:reviews/musescore:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "O Scoring Notes registra atualizações do Sibelius em oito dos 12 meses que verificamos, mas não conseguimos descartar a possibilidade de um pequeno patch nos outros quatro, então não há nota."
-    },
-    "gr:reviews/musescore:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:reviews/musescore:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "Não conseguimos cronometrar o Sibelius porque a versão de avaliação não foi ativada na nossa configuração."
@@ -452,17 +444,13 @@
       "h": "c2c9d8d327e7",
       "t": "A parte do violoncelo da Grosse Fuge no MuseScore Studio, com uma aba para cada um dos quatro músicos"
     },
-    "rev:musescore:story:notation-and-parts.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "Uma partitura para piano chamada Harbor Prelude Study no MuseScore Studio. Uma linha azul atravessa os primeiros compassos durante a reprodução e depois a execução volta ao início."
-    },
     "rev:musescore:story:notation-and-parts.heading": {
       "h": "1296fa99565c",
       "t": "O MuseScore Studio consegue escrever, reproduzir e separar partes para um conjunto?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "6db3af79c34b",
-      "t": "**Sim, com partes vinculadas e reprodução ao vivo em qualquer tamanho de conjunto.** Os valores das notas ficam ao longo da barra de ferramentas superior ao lado de paletas de dinâmicas e articulações, e a reprodução acompanha a partitura compasso a compasso no estudo de piano abaixo.\n\nCada instrumentista também recebe uma aba de parte vinculada, como na parte de Violoncello da Grosse Fuge de Beethoven abaixo, pronta para exportar como PDFs separados, áudio ou MusicXML sem uma edição paga."
+      "h": "62a383eb145d",
+      "t": "**Sim, com partes vinculadas e reprodução.** Os valores das notas ficam ao longo da barra de ferramentas superior ao lado de paletas para dinâmicas e articulações, e a reprodução acompanha a partitura compasso por compasso no clipe inicial.\n\nCada músico também recebe uma aba de parte vinculada, como na parte de Violoncello da Grosse Fuge de Beethoven abaixo, pronta para exportar como PDFs, áudio ou MusicXML separados, sem uma edição paga."
     }
   }
 }

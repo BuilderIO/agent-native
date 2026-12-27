@@ -297,8 +297,8 @@
       "t": "**您可以隐藏 DOT 文本，让地图占满整个窗口。**圆形布局便于您从边缘的一座城市开始追踪路线。"
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online 隐藏文本后，城市和航线组成的圆形图表铺满整个窗口"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online 隐藏文本后显示城市环形图及其航空路线。格式从 SVG 切换为 PNG，图像随之放大，然后再切回原格式。"
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",

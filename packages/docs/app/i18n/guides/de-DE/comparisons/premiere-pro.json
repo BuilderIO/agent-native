@@ -916,18 +916,6 @@
       "h": "90018ef24921",
       "t": "Ein anderer bleibt bei DaVinci Resolve Studio, weil FilmCraft **noch nicht so weit ist** wie seine Schwester-App PhotoCraft."
     },
-    "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "80bf16a84ca5",
-      "t": "FilmCraft erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht dabei. Wir haben die Mac-App von FilmCraft gemessen, nicht die Webedition, die Get installiert. CapCut startet auf seinem Startbildschirm und muss seinen Editor erst aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
-    },
-    "cmp:premiere-pro:speed[Kdenlive]": {
-      "h": "1749257d0029",
-      "t": "Kdenlive erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht dabei."
-    },
-    "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "Shotcut erhielt seine Geschwindigkeitsnote in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht dabei. Die Öffnungszeit von Shotcut umfasst seine Meldung „Opening“, die mehrere Sekunden lang stehen bleibt, nachdem das Projekt erscheint. Ohne diese Meldung würde Shotcut 45,1 statt 23,9 erreichen, weiterhin ein D."
-    },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",
       "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
@@ -944,14 +932,6 @@
       "h": "e47f44791987",
       "t": "Die Zeiten von Kdenlive fürs Öffnen und Importieren enthalten kleine eigene Meldungen, die verschwinden, sobald alles geladen ist. Ohne sie bekäme Kdenlive D (30,1)."
     },
-    "cmp:premiere-pro:speed[Premiere Pro]": {
-      "h": "0a671a6c3c2e",
-      "t": "Die Tempo-Note von Premiere Pro stammt aus einem eigenen Test mit FilmCraft, Kdenlive und Shotcut. Das Symbol „Progress Dashboard“ in Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Diese zweite Änderung haben wir nicht mitgezählt. Mit ihr bekäme Premiere Pro D (38,1)."
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "Die Tempo-Note von Premiere Pro stammt aus einem eigenen Test mit FilmCraft, Kdenlive und Shotcut. In diesem Test bekam FilmCraft ein A. Das Symbol „Progress Dashboard“ in Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Diese zweite Änderung haben wir nicht mitgezählt. Mit ihr bekäme Premiere Pro D (38,1)."
-    },
     "cmp:premiere-pro:trial.summary": {
       "h": "6edfcfd71ff1",
       "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0). Das Symbol „Progress Dashboard“ in Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Diese zweite Änderung haben wir nicht mitgezählt. Mit ihr bekäme Premiere Pro D (38,1). Die Zeiten von Kdenlive fürs Öffnen und Importieren enthalten kleine eigene Meldungen, die verschwinden, sobald alles geladen ist. Ohne sie bekäme Kdenlive D (30,1). Diese Noten stammen aus dem Test mit vier Editoren einschließlich Premiere Pro. Unsere Tests von FilmCraft, Kdenlive und Shotcut verwenden die Noten aus dem früheren CapCut-Vergleich mit einer anderen Auswahl an Editoren."
@@ -964,6 +944,10 @@
       "h": "af5cc4a454eb",
       "t": "FilmCraft schloss die vier Aufgaben insgesamt am schnellsten ab. Wir haben seine Mac-App gemessen. Get installiert die Web-Edition."
     },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "Wir haben in jedem Editor dieselben Clips und Projekteinstellungen verwendet."
+    },
     "orig:premiere-pro:perf.scope": {
       "h": "eeb2145dde0d",
       "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
@@ -972,13 +956,29 @@
       "h": "f02f551d60e1",
       "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
     },
-    "orig:premiere-pro:perf.limits": {
-      "h": "b0c8521db851",
-      "t": "Wir haben in jedem Editor dieselben Clips und Projekteinstellungen verwendet."
-    },
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "Die Geschwindigkeitsnote von Premiere Pro stammt aus einem separaten Test mit FilmCraft, Kdenlive und Shotcut. Das Progress Dashboard-Symbol von Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Wir haben diese zweite Änderung ausgelassen. Mit ihr würde Premiere Pro ein D (38,1) erhalten."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten. Die Öffnungszeit von Shotcut umfasst seine „Opening“-Meldung, die mehrere Sekunden lang stehen bleibt, nachdem das Projekt erscheint. Ohne diese Meldung würde Shotcut 45,1 statt 23,9 erreichen, weiterhin ein D."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "Die Geschwindigkeitsnote von Premiere Pro stammt aus einem separaten Test mit FilmCraft, Kdenlive und Shotcut. In diesem Test erhielt FilmCraft ein A. Das Progress Dashboard-Symbol von Premiere Pro ändert sich etwa fünf Sekunden nach dem Öffnen des Projekts ein zweites Mal. Wir haben diese zweite Änderung ausgelassen. Mit ihr würde Premiere Pro ein D (38,1) erhalten."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft erhielt seinen Geschwindigkeitsbuchstaben in unserem Test mit CapCut. Premiere Pro war in diesem Test nicht enthalten. Wir haben die Mac-App von FilmCraft gemessen, nicht die Web-Edition, die Get installiert. CapCut startet auf seinem Startbildschirm und muss seinen Editor aufbauen. FilmCraft, Shotcut und Kdenlive starten mit einem bereits geöffneten leeren Editor."
     }
   }
 }

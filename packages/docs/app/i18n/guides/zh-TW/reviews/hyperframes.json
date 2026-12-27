@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "After Effects 中的日照時數圖表，下方開啟了圖表編輯器"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "我們沒有計時，因為手邊沒有能同時用兩個應用程式開啟的專案。"
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "我們沒有付費版 Bodymovin 附加元件，無法從 After Effects 匯出動畫並在 HyperFrames 中測試。"
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "我們沒有計時，因為手邊沒有能同時用兩個應用程式開啟的專案。"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

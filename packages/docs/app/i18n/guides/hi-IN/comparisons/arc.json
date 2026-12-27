@@ -141,16 +141,8 @@
       "t": "**आपके Chrome एक्सटेंशन साथ नहीं आते।** Zen में Firefox ऐड-ऑन चलते हैं और इसका फ़ोन ऐप नहीं है। Zen कहता है कि जिस Mac और Windows रिलीज़ की हमने समीक्षा की, उसमें Netflix जैसी सुरक्षित वीडियो सेवाएँ नहीं चलेंगी।"
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen में अगल-बगल खुले दो पेज, एक में पूरी पृथ्वी की तस्वीर और दूसरे में चंद्रमा के ऊपर पृथ्वी की तस्वीर, और बाईं ओर साइडबार में टैब"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 दल"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "15ca3e86dae9",
+      "t": "Zen की Manage Spaces स्क्रीन, जिसमें Personal और Work स्पेस दिखते हैं और दोनों में अलग-अलग टैब खुले हैं"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -429,8 +421,8 @@
       "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "alt:arc:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Brave के Shields पैनल में 0 ब्लॉक किए गए दिखते हैं, क्योंकि यह हमारा अपना टेस्ट पेज है।"
+      "h": "6c5b14f942db",
+      "t": "हमारे दो सैंपल पेजों पर, Brave का Shields पैनल Harbor Ferries पर 5 आइटम ब्लॉक किए गए दिखाता है और Larkhollow Journal पर 0 दिखाता है।"
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

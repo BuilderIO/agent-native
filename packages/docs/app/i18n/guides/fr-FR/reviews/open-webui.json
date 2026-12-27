@@ -181,20 +181,20 @@
       "t": "La carte Overview montre les embranchements de la conversation."
     },
     "rev:open-webui:story:another-try.b[2].img[0].alt": {
-      "h": "eb697c6f9058",
-      "t": "Le menu « Suggest a change » d’Open WebUI, qui propose Try Again, Add Details et More Concise"
+      "h": "ce1985862b1a",
+      "t": "Une réponse d'Open WebUI avec le menu Suggest a change ouvert affichant Try Again, Add Details et More Concise"
     },
     "rev:open-webui:story:another-try.b[2].img[0].detail": {
       "h": "172254a8e41e",
       "t": "le menu Suggest a change"
     },
     "rev:open-webui:story:another-try.b[2].img[1].alt": {
-      "h": "ce3056acc2a7",
-      "t": "Un compteur 2/2 entre deux flèches sous la deuxième réponse dans Open WebUI ; la première réponse n’est pas visible"
+      "h": "4d40a7788c7f",
+      "t": "La deuxième réponse réécrite à la même demande dans Open WebUI, avec un compteur 2/2 entre deux flèches en dessous"
     },
     "rev:open-webui:story:another-try.b[2].img[1].detail": {
-      "h": "6f5250f7c779",
-      "t": "le compteur 2/2"
+      "h": "83c0c1cf45c0",
+      "t": "réponse réécrite avec le compteur 2/2"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
@@ -347,22 +347,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "Les réponses de ChatGPT proviennent des serveurs d’OpenAI, tandis qu’Open WebUI utilise un modèle que vous connectez. Le temps mesuré correspondrait donc à celui du modèle, pas à celui de l’application."
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
-    "gr:reviews/open-webui:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT s’exécutant sur les serveurs d’OpenAI et Jan utilisant un modèle local, nous mesurerions surtout le temps des modèles et du matériel."
-    },
-    "gr:reviews/open-webui:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     },
     "gr:reviews/open-webui:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

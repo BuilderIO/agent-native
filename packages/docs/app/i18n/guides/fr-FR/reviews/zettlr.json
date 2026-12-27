@@ -101,14 +101,10 @@
       "t": "Zettlr effectue une recherche du terme « mountain » dans des notes fictives Mountain Lakes. La liste de résultats montre les correspondances dans les différents chapitres, et en choisir une ouvre ce chapitre à l’endroit de la correspondance."
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr avec une recherche du mot mountain, affichant six résultats dans quatre chapitres"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "Zettlr avec un chapitre ouvert, affichant un tableau des niveaux d’eau à cinq endroits"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr avec un dessin, un diagramme et un anneau indiquant 46 mots écrits sur 50"
     },
@@ -209,8 +205,8 @@
       "t": "**Oui, et cela convient aux notes qui se réfèrent les unes aux autres.** Une seule recherche couvre tout un dossier et affiche les mots autour de chaque occurrence.\n\nTypora recherche aussi dans un dossier. Zettlr ajoute des étiquettes, une liste de notes liées et des liens écrits sous la forme [[note name]], avec une carte des connexions entre les notes, et vous pouvez aussi ouvrir un dossier Obsidian.\n\n**L’export supprime les noms de notes liées par défaut.** Une phrase qui utilise le nom d’une note peut se retrouver avec un trou.\n\n« Unlink internal links » ne supprime que les crochets. Nous ne l’avons pas essayé.\n\n**Fermez un fichier avant de le modifier ailleurs.** Modifier un fichier dans un autre programme alors qu’il est ouvert dans Zettlr (Linux) laisse l’ancien texte à l’écran jusqu’à sa réouverture, et une personne affirme que Zettlr « plante toujours » lorsque cela se produit."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr avec une recherche du mot mountain, affichant six résultats dans quatre chapitres"
+      "h": "82f38e67c792",
+      "t": "Zettlr effectue une recherche du terme « mountain » dans des notes fictives Mountain Lakes. La liste de résultats montre les correspondances dans les différents chapitres, et en choisir une ouvre ce chapitre à l’endroit de la correspondance."
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",

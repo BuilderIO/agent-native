@@ -572,14 +572,6 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não foi possível testar"
     },
-    "gr:alternatives/after-effects:HyperFrames:Performance.s": {
-      "h": "de69814f1c83",
-      "t": "Ainda não medimos o tempo, pois não temos um projeto que todos os aplicativos consigam abrir."
-    },
-    "gr:alternatives/after-effects:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "cmp:after-effects:gridIntro": {
       "h": "3631a5766bc2",
       "t": "**Os três conseguem criar um título animado.** As diferenças aparecem nos efeitos visuais, área em que o HyperFrames não tem chroma key nem rastreador de movimento geral.\n\nO EffectCraft lista a maioria das mesmas ferramentas do After Effects, mas não consegue carregar os plug-ins nem as predefinições .ffx que seus projetos antigos talvez usem."

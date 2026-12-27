@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893은 B, Ubuntu의 LibreOffice Calc 24.2.7은 A를 받았습니다. 수식과 피벗 테이블은 제외했는데, 12월 22일에 GenOffice가 Excel 통합 문서를 재계산하지 않았고 정렬하거나 피벗 테이블을 새로 고치기를 거부했기 때문입니다."
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "환율을 1.1로 변경한 뒤 저희 Margin 워크북을 LibreOffice Calc에서 연 화면입니다. Total margin 및 Visible net 수식이 다시 계산되었습니다."
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "환율을 1.1로 변경한 뒤 합계가 다시 계산된 Calc 화면입니다."
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "LibreOffice Calc 재계산 사진: 더 큰 스크린샷에서 Calc 창 부분만 잘라낸, Calc에 불러온 저희 테스트 워크북 화면입니다 (2026년 12월)."
     }
   }
 }

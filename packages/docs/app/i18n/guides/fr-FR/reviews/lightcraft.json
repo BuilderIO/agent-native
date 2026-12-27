@@ -217,40 +217,32 @@
       "t": "Utilisez des étoiles si vous voulez qu'une note voyage avec un JPEG. Un drapeau Pick peut être supprimé à l'export (le nôtre l'a été, tandis que les étoiles sont restées)."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "Le marquage d’une photo peut laisser les deux sélectionnées. Sélectionnez donc seulement votre préférée avant l’export. Le mod Blink Compare facultatif dans Agent-Native alterne entre deux photos avec le même zoom."
+      "h": "4e5b46eb5a68",
+      "t": "Signaler une photo comme favorite peut laisser les deux sélectionnées, alors sélectionnez uniquement votre préférée avant l'exportation. Le mod optionnel "
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "Deux photos du lever de soleil sur une lande, côte à côte dans LightCraft, avec des étoiles sous chacune"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "Une photo de fleur occupe la fenêtre de LightCraft, tandis que le mod Blink Compare affiche la deuxième de deux versions"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "Mod Blink Compare"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "Illustré avec notre "
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": " mod."
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "Peut-on retoucher une seule partie d’une photo dans LightCraft ?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "fa9a10ed399e",
-      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s’estompe.\n\nSky et Subject suivent des règles simples sans modèle d’IA, si bien qu’un masque du ciel peut déborder sur les collines ou bâtiments voisins (le nôtre a inclus une partie des montagnes).\n\nLightroom peut sélectionner les cheveux ou la peau d’une personne. Dans LightCraft, vous devriez passer le pinceau à la main sur ces zones, ce qui prend du temps sur toute une séance."
+      "h": "89c1f64ecd12",
+      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s'estompe, et le clip ci-dessous montre un dégradé linéaire qui assombrit un ciel côtier.\n\nSky et Subject suivent des règles simples sans modèle d'IA, un masque de ciel peut donc déborder sur les collines ou les bâtiments voisins (le nôtre a pris une partie des montagnes).\n\nLightroom peut sélectionner les cheveux ou la peau d'une personne. Dans LightCraft, vous peindriez ces zones à la main, ce qui prend du temps sur une séance entière."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "LightCraft avec son paysage d’exemple intégré LC01347 ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et décale l’histogramme vers la droite, puis un double-clic sur le curseur remet Exposure à 0.00."
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "Comment se présentent les retouches RAW et les exportations dans LightCraft ?"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**Aligner les curseurs de Lightroom sur la même photo RAW peut tout de même donner un rendu différent.** Avec des réglages Exposure, Highlights, Shadows et Vibrance identiques sur une prise RAW Canon de la lande, LightCraft pour Mac a produit un lever de soleil plus froid et plus plat que Lightroom."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**Les grandes exportations RAW ont fait planter l'édition web.** Des photos uniques jusqu'à 42 mégapixels et des lots jusqu'à 30 mégapixels sont sortis en pleine résolution, mais les quatre fichiers de 45 à 60 mégapixels et six des huit lots contenant une photo de 42 mégapixels ont fait planter le programme."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac avec Exposure à 0,5, Highlights à -60, Shadows à 40 et Vibrance à 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "La même lande violette brumeuse dans Adobe Lightroom avec Exposure à +0,50, Highlights à -60, Shadows à +40 et Vibrance à +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " dans Agent-Native permet de basculer entre deux vues au même zoom."
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agence spatiale européenne, NASA et J. Hester (université d’État de l’Arizona)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "Agence spatiale européenne, NASA et J. Hester (université d’État de l’Arizona)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l'assombrit du ciel à la clôture, puis remonte."
     }
   }
 }

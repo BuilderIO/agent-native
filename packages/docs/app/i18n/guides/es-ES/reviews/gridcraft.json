@@ -297,8 +297,8 @@
       "t": "Excel agrupó las fechas automáticamente. Agruparlas por mes en GridCraft nos dio los mismos totales en Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
-      "h": "76788e3c708f",
-      "t": "Una tabla dinámica en la edición web de GridCraft que suma las ventas por región y mes, con la lista de campos al lado"
+      "h": "84fff51e4b12",
+      "t": "Una PivotTable en la edición web de GridCraft con ventas inventadas de cuatro regiones. Mover Month de Filas a Columnas convierte la lista larga en una tabla pequeña con una columna por mes, y luego Month vuelve a su sitio."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
       "h": "b836dd101247",

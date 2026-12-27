@@ -1052,14 +1052,6 @@
       "h": "f83d298e6751",
       "t": "채점하지 않음"
     },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "de5a015624cc",
-      "t": "웹에서 Google Docs 업데이트를 일곱 달에 확인했습니다. Google 발표로는 모든 롤아웃이 끝난 시점을 알 수 없습니다."
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",
       "t": "이 앱들을 공정하게 비교할 시간 측정 방법을 찾지 못했습니다. Google Docs는 Google 서버를 사용하므로 측정 시간에는 인터넷 연결 속도도 일부 반영됩니다."

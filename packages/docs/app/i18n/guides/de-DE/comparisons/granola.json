@@ -6,8 +6,8 @@
       "t": "Mitten in einem Anruf verschiebt Jon seine Deadline, und Maya übergibt eine Arbeit an Sam. **Welche kostenlose App behält dennoch die To-Do-Liste aller richtig im Blick?**"
     },
     "alt:granola:overview": {
-      "h": "c84353044b5e",
-      "t": "Probieren Sie zuerst Meetily aus. **Die erste Zusammenfassung hat bei jedem Durchlauf mit unserem erfundenen Anruf jede Aufgabe und jede endgültige Frist richtig erfasst**, auch wenn sie Details hinzufügte, die niemand gesagt hatte.\n\nYogurt hat die beste Note, weil es mehr Funktionen bietet. Wie genau jede App das Gespräch erfasst hat, fließt nicht in die Noten ein; lesen Sie also auch den Abschnitt zu jeder App. Bleiben Sie bei Granola, wenn Sie Notizen auf Ihrem Smartphone machen."
+      "h": "974a6a8a7bdf",
+      "t": "Probiere zuerst Meetily aus. **Die erste Zusammenfassung hatte bei jedem unserer erfundenen Calls jede Aufgabe und jede abschließende Frist richtig**, auch wenn sie auch Details hinzugefügt hat, die niemand gesagt hat. Alle drei Apps haben unseren Jon zunächst als „John“ gehört, und wir haben das nicht als Fehler gewertet.\n\nYogurt hat die höchste Note, weil es mehr Funktionen bietet. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -90,8 +90,8 @@
       "t": "Yogurts Transkript des erfundenen Anrufs, mit den Zeilen eines Sprechers rechts und denen des anderen links unter Them"
     },
     "alt:granola:app:yogurt.rev.intro": {
-      "h": "626de31c07af",
-      "t": "Yogurt folgte beiden Planänderungen in allen drei Live-Anrufen unter Linux, aber **nur die erste Zusammenfassung hatte jeden Namen und jedes Datum richtig**. Die zweite nannte Jon „Client“ und ließ die Frist aus der E-Mail weg. Die dritte legte den Launch auf den falschen Wochentag."
+      "h": "51f941a6c32e",
+      "t": "Yogurt ist in allen drei Live-Calls unter Linux beiden Planänderungen gefolgt, aber **nur die Next steps in der ersten Zusammenfassung gaben allen die richtige Aufgabe und Frist**. Die zweite nannte Jon „Client“ und verlor die Frist der E-Mail. Die dritte listete dort nur Jons Aufgabe auf."
     },
     "alt:granola:app:yogurt.rev.good[0]": {
       "h": "8928871796a6",
@@ -106,16 +106,16 @@
       "t": "**Es findet auch Ihre eigenen Notizen.** Die Suche nach einem Wort, das wir nur eingetippt hatten, brachte alle drei Besprechungen hervor."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "669c16e98ac0",
-      "t": "**Prüfe Namen und Daten.** Yogurt folgte beiden Planänderungen in allen drei Live-Anrufen unter Linux, aber nur die erste Zusammenfassung hatte jeden Namen und jedes Datum richtig. Die zweite nannte Jon „Client“ und ließ die Frist aus der E-Mail weg. Die dritte legte den Launch auf den falschen Wochentag."
+      "h": "996875e8482d",
+      "t": "**Zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.** Die zweite nannte Jon nicht als Tester und sagte nicht, wann die E-Mail fällig war. Die dritte legte den Launch auf den falschen Wochentag."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
-      "h": "1629933f0367",
-      "t": "**Es ist sehr neu.** Das Projekt wurde im November 2026 öffentlich und erhält häufige Updates, bewahren Sie also Kopien wichtiger Notizen auf."
+      "h": "9368cc57f4f3",
+      "t": "**Es ist noch sehr neu.** Das Projekt wurde im November 2026 öffentlich und erhält häufig Updates."
     },
     "alt:granola:app:yogurt.rev.bad[2]": {
-      "h": "6a952fe11bba",
-      "t": "**Prüfe, wer welche Aufgabe übernimmt.** In einem separaten Test haben wir eine Aufnahme des Anrufs auf einem Mac hochgeladen und drei Zusammenfassungen angefordert. Im Transkript ging Mayas Aufgabe an Sam, und jede Zusammenfassung erwähnte Sam. Die nächsten Schritte gaben die Aufgabe trotzdem zweimal an Maya und einmal an beide."
+      "h": "b54cff95f927",
+      "t": "**Es kann eine Aufgabe an die falsche Person geben.** Wir haben eine Aufnahme des Anrufs auf einem Mac hochgeladen, und im Transkript ging Mayas Aufgabe an Sam. In drei Zusammenfassungen gaben die Next Steps sie zweimal an Maya und einmal an beide."
     },
     "alt:granola:app:yogurt.rev.bad[3]": {
       "h": "6e9e5f6925c9",
@@ -174,12 +174,12 @@
       "t": "Anarlog behält Ihre eigenen Notizen, die Zusammenfassung und das Transkript nebeneinander. **Es passt zu Menschen, die wählen wollen, welche KI ihre Besprechungen liest.** Früher hieß es Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "9bd4085bdb16",
-      "t": "Anarlogs Transkript des erfundenen Anrufs, mit jeder Zeile als You oder Speaker 1 markiert"
+      "h": "b99daa44f48f",
+      "t": "Nahaufnahme einer Anarlog-Notiz während der Aufzeichnung, mit der getippten Zeile „ask Priya about the old logo“"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "a1be053ff6a0",
-      "t": "Dieses Transkript behielt January 15. Die nächsten beiden schrieben January 5."
+      "h": "9783100da9d4",
+      "t": "Wir haben das während des Calls getippt, und Anarlog hat es Wort für Wort gespeichert."
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -190,8 +190,8 @@
       "t": "Mit Llama 3.2 verpassten die Next Steps alle drei Arbeiten."
     },
     "alt:granola:app:anarlog.slides[2].alt": {
-      "h": "42ccd699d5e9",
-      "t": "Eine Anarlog-Notiz während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ und einer Listening-Schaltfläche"
+      "h": "9bd4085bdb16",
+      "t": "Anarlogs Transkript des erfundenen Anrufs, mit jeder Zeile als You oder Speaker 1 markiert"
     },
     "alt:granola:app:anarlog.rev.intro": {
       "h": "b7d7d15449a2",
@@ -210,8 +210,8 @@
       "t": "**Es speichert die meisten Dateitypen.** Exportieren Sie als PDF, Text, Markdown oder Org, mit Ihren Notizen, der Zusammenfassung, dem Transkript oder allen dreien."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "96d262aa8380",
-      "t": "**Prüfen Sie die Daten.** Zwei von drei Transkripten verwandelten January 15 in January 5, und die Zusammenfassungen wiederholten den Fehler. Korrigieren Sie zuerst das Transkript, bitten Sie dann um eine neue Zusammenfassung."
+      "h": "4ecbc4244d49",
+      "t": "**Zwei seiner drei Transkripte hatten eine Frist falsch.** Sie verwandelten den 15. Januar in den 5. Januar, und die Zusammenfassungen wiederholten den Fehler. Du kannst das Transkript korrigieren, bevor du um eine neue Zusammenfassung bittest."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -262,24 +262,24 @@
       "t": "Meetily transkribiert und fasst Anrufe auf Ihrem eigenen Computer zusammen, mit einer Auswahl an KI-Modellen. **Es passt zu Menschen, die hauptsächlich ein privates Transkript und eine private Zusammenfassung wollen.**"
     },
     "alt:granola:app:meetily.slides[0].alt": {
+      "h": "d1466c01bb30",
+      "t": "Nahaufnahme der Action Items von Meetily. John testet das Buchungsformular bis Freitag, den 15. Januar, Sam sendet die Fotolizenzen bis Dienstag, den 12. Januar, und Priya schreibt die Launch-E-Mail bis Donnerstag, den 14. Januar"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "2a2202048c15",
+      "t": "Jede Aufgabe hat die richtige zuständige Person und die richtige Frist."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
       "h": "77687f04fb9c",
       "t": "Meetilys Zusammenfassung des erfundenen Anrufs neben seinem Transkript. Eine Tabelle gibt John das Buchungsformular bis January 15, Sam die Fotolizenzen bis January 12 und Priya die Start-E-Mail bis January 14"
     },
-    "alt:granola:app:meetily.slides[0].caption": {
+    "alt:granola:app:meetily.slides[1].caption": {
       "h": "617423caa4aa",
       "t": "Die Tabelle ist richtig. Der erste Satz übergibt die Webseite fälschlich an das Cedar-Team."
     },
-    "alt:granola:app:meetily.slides[1].alt": {
-      "h": "45005ee4460a",
-      "t": "Meetily während der Aufnahme, mit dem Zeile für Zeile gefüllten Transkript"
-    },
-    "alt:granola:app:meetily.slides[1].caption": {
-      "h": "9b3621036814",
-      "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
-    },
     "alt:granola:app:meetily.rev.intro": {
-      "h": "f8eb08483d31",
-      "t": "Meetily **hatte bei allen drei Aufnahmen unseres erfundenen Anrufs jede Arbeit und jede endgültige Deadline richtig**, selbst nach zwei Korrekturen. Lesen Sie die Zusammenfassung, bevor Sie sie teilen, denn jede fügte auch etwas hinzu, das niemand gesagt hatte."
+      "h": "c979b29085ca",
+      "t": "Meetily **hatte jede Aufgabe und jede endgültige Frist in allen drei Aufnahmen unseres ausgedachten Anrufs richtig**, sogar nach zwei Korrekturen. Jede Zusammenfassung fügte auch etwas hinzu, das niemand gesagt hatte."
     },
     "alt:granola:app:meetily.rev.good[0]": {
       "h": "7ed4c557bc41",
@@ -378,8 +378,8 @@
       "t": "Granolas CSV-Datei oder eine direkte Verbindung"
     },
     "alt:granola:compat.table.row[0].c[2]": {
-      "h": "4142039ba1aa",
-      "t": "Erwarten Sie Titel, Daten, Notizen, Zusammenfassungen und Sprecher aus der CSV. Aktualisieren Sie Yogurt vor einem direkten Import zuerst und zählen Sie Ihre Besprechungen danach, denn ein im Dezember 2026 behobener Fehler führte dazu, dass ältere Besprechungen übersehen wurden."
+      "h": "2d48218ded36",
+      "t": "Erwarte aus der CSV Titel, Daten, Notizen, Zusammenfassungen und Sprecher. Aktualisiere Yogurt vor einem direkten Import, denn ein Fehler, der im Dezember 2026 behoben wurde, führte dazu, dass ältere Besprechungen fehlten."
     },
     "alt:granola:compat.table.row[1].c[0]": {
       "h": "82a27b7d522d",
@@ -390,8 +390,8 @@
       "t": "Die CSV-Datei von Granola. Die Option erschien erst, nachdem die Granola-App installiert war."
     },
     "alt:granola:compat.table.row[1].c[2]": {
-      "h": "285daac0d204",
-      "t": "Notizen, Zusammenfassungen und Transkripte wurden übernommen, aber **jede Besprechung wurde nach der Datei benannt und hatte kein Datum**. Bewahren Sie die CSV auf, damit Sie sie unterscheiden können."
+      "h": "fd268e7f3651",
+      "t": "Notizen, Zusammenfassungen und Transkripte kamen mit, aber **jede Besprechung war nach der Datei benannt und hatte kein Datum**. Die CSV hat beides noch."
     },
     "alt:granola:compat.table.row[2].c[0]": {
       "h": "66d2c65a4ede",
@@ -434,8 +434,8 @@
       "t": "**Alle drei kostenlosen Apps können die Zusammenfassung auf Ihrem eigenen Computer schreiben**, was Granola nicht kann. Granola ist weiterhin vorn, wenn Sie auf einem Telefon Notizen machen oder die Zusammenfassung um das herum gebaut wollen, was Sie eingetippt haben."
     },
     "cmp:granola:takeaway": {
-      "h": "1fd9d49b364e",
-      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte jedes Mal jede Aufgabe und jede Frist richtig, und es braucht kein Konto und kein zweites Programm. Es fügte auch Details hinzu, die niemand gesagt hat, also lies sie sorgfältig durch, bevor du sie weiterschickst.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deinen Granola-Verlauf mitbringen willst. Es hat die höchste Bewertung, weil es mehr Funktionen bietet. Die Bewertungen berücksichtigen nicht, wie gut jede App unserem Anruf gefolgt ist. Prüfe also Namen, Daten und Zuständigkeiten anhand des Transkripts.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Telefon machst** oder sie mit einem Team teilst. Keine dieser drei Apps hat eine Telefon-App, die sich so leicht installieren lässt."
+      "h": "62c39571c716",
+      "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte bei jedem Mal jede Aufgabe und Frist richtig, und es braucht kein Konto und kein zweites Programm. Es hat auch Details hinzugefügt, die niemand gesagt hat.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deine Granola-Historie mitbringen möchtest. Es hat die höchste Note, weil es mehr Funktionen bietet. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist, und zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Handy machst** oder sie mit einem Team teilst. Keine dieser drei hat eine Handy-App, die sich so einfach installieren lässt."
     },
     "cmp:granola:method": {
       "h": "77b13912c286",
@@ -462,8 +462,8 @@
       "t": "Halten Sie in Anarlog die Aufnahme an und wählen Sie den Bleistift über dem Transkript. Unsere Korrektur und Jons Name waren nach einem Neustart noch da. Wir fanden keinen Weg, dies in Yogurt oder Meetily zu tun, deren Nutzer seit March 2026 danach gefragt haben. Die Hilfe-Seite von Granola sagt, Sie können Teile eines Transkripts kopieren oder löschen, erwähnt aber nicht, ein Wort zu ändern."
     },
     "cmp:granola:row:edit-summary.note": {
-      "h": "7b3ce234f162",
-      "t": "Kopieren Sie alles, was Sie von Hand geändert haben, bevor Sie um eine neue Zusammenfassung bitten. In allen drei kostenlosen Apps ersetzte die neue unsere Bearbeitung. Yogurt warnt Sie zuerst."
+      "h": "2e070d07d584",
+      "t": "In allen drei kostenlosen Apps ersetzte das Anfordern einer neuen Zusammenfassung die, die wir bearbeitet hatten. Yogurt warnt dich vorher."
     },
     "cmp:granola:row:search.note": {
       "h": "7e3cb09a054e",
@@ -684,6 +684,22 @@
     "alt:granola:app:yogurt.slides[3].alt": {
       "h": "4494dbf9daac",
       "t": "Eine Yogurt-Besprechung während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ unter My notes"
+    },
+    "alt:granola:app:anarlog.slides[2].caption": {
+      "h": "9b2578168f79",
+      "t": "Hier hat es beide Änderungen erfasst, aber Priya als „PREA“ gehört. Die nächsten beiden Transkripte haben den 15. Januar in den 5. Januar verwandelt."
+    },
+    "alt:granola:app:anarlog.slides[3].alt": {
+      "h": "42ccd699d5e9",
+      "t": "Eine Anarlog-Notiz während der Aufnahme, mit der eingetippten Notiz „ask Priya about the old logo“ und einer Listening-Schaltfläche"
+    },
+    "alt:granola:app:meetily.slides[2].alt": {
+      "h": "45005ee4460a",
+      "t": "Meetily während der Aufnahme, mit dem Zeile für Zeile gefüllten Transkript"
+    },
+    "alt:granola:app:meetily.slides[2].caption": {
+      "h": "9b3621036814",
+      "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
     }
   }
 }

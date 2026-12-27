@@ -3,9 +3,11 @@ import { useRef, useState } from "react";
 
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "../ui/dialog";
 import { pictureCredit } from "./guides/picture-credits";
+import type { StudyClip } from "./guides/types";
 import { EditorLabel } from "./store-editor-label";
 import { PictureCredit } from "./store-picture-credit";
 import { StoreScreenshot } from "./store-tiles";
+import { StoreVideo } from "./store-video";
 
 // i18n-ignore: English editorial guides only.
 const copy = {
@@ -15,6 +17,7 @@ const copy = {
 };
 
 export type RowImage = {
+  clip?: StudyClip;
   label: string;
   detail?: string | undefined;
   src: string;
@@ -63,35 +66,47 @@ export function ImageRow({
             : (columns[images.length] ?? "grid-cols-2 sm:grid-cols-3"))
         }
       >
-        {images.map(({ label, detail, src, alt, width, height }, i) => (
+        {images.map(({ label, detail, src, alt, width, height, clip }, i) => (
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
             <figcaption className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
               <EditorLabel name={label} /> {detail}
               <PictureCredit src={src} />
             </figcaption>
-            <a
-              href={src}
-              className="cursor-zoom-in"
-              onClick={(event) => {
-                if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                event.preventDefault();
-                opener.current = event.currentTarget;
-                setOpen(i);
-              }}
-            >
-              <StoreScreenshot
-                hero={false}
-                sizes={sizes}
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                className={
-                  "block w-full rounded-lg object-cover " +
-                  (wide ? "aspect-[2/1] object-bottom" : "h-auto")
-                }
-              />
-            </a>
+            {clip ? (
+              <div className="rounded-lg">
+                <StoreVideo
+                  clip={clip}
+                  poster={clip.poster}
+                  alt={alt}
+                  sizes={sizes}
+                  zoom
+                />
+              </div>
+            ) : (
+              <a
+                href={src}
+                className="cursor-zoom-in"
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                  event.preventDefault();
+                  opener.current = event.currentTarget;
+                  setOpen(i);
+                }}
+              >
+                <StoreScreenshot
+                  hero={false}
+                  sizes={sizes}
+                  src={src}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  className={
+                    "block w-full rounded-lg object-cover " +
+                    (wide ? "aspect-[2/1] object-bottom" : "h-auto")
+                  }
+                />
+              </a>
+            )}
           </figure>
         ))}
       </div>

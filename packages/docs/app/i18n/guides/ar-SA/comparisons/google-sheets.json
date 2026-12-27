@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "أكدنا تحديثات Google Sheets على الويب في تسعة أشهر. لا تخبرنا إعلانات Google بموعد انتهاء كل طرح."
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل علني"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "لم نتمكن من إيجاد طريقة عادلة لقياس زمن هذه التطبيقات ومقارنتها. يعمل Google Sheets عبر خوادم Google، لذا ستقيس أوقاتنا جزئيًا سرعة الاتصال بالإنترنت."
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "درجة سرعة GridCraft تأتي من اختبارنا مقابل Excel. لم يكن Google Sheets مشاركاً في ذلك الاختبار. قمنا بقياس GridCraft لـ Mac. يقوم Get بتثبيت نسخة الويب، والتي لم نقم بقياس وقتها."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "الجدول المحوري في LibreOffice Calc: Sum of Margin by Region لكل منتج في مصنف Margin الخاص بنا"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "جدول Calc محوري: الهامش حسب المنطقة لكل منتج."
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "صورة الجدول المحوري في LibreOffice Calc: الجدول المحوري لمصنف الاختبار الخاص بنا في Calc، ديسمبر 2026، مقصوصة إلى نافذة Calc من لقطة شاشة أكبر."
     }
   }
 }

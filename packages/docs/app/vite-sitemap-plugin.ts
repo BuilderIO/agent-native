@@ -74,6 +74,7 @@ import {
   rankApps,
   rankingNote,
   testedText,
+  testingNote,
   unrankedNote,
 } from "./components/store-site/store-scoring";
 import enUS from "./i18n/en-US";
@@ -880,6 +881,7 @@ function benchmarkPages() {
       ...(connections[row.id] ? [connections[row.id]] : []),
     ].join("; ");
   });
+  const placed = result.ranked.filter(({ testing }) => !testing).length;
   return [
     ...buildReviewPages(guideScore, SITE_URL),
     {
@@ -892,8 +894,18 @@ function benchmarkPages() {
         "## Rankings",
         "",
         ...[rankingNote(result)].flatMap((note) => (note ? [note, ""] : [])),
-        ...ranking,
+        ...ranking.slice(0, placed),
         "",
+        ...(placed < ranking.length
+          ? [
+              "### Still being tested",
+              "",
+              testingNote,
+              "",
+              ...ranking.slice(placed),
+              "",
+            ]
+          : []),
         ...fileNotes(result.ranked.map((row) => appValues(row))).flatMap(
           (note) => [note, ""],
         ),

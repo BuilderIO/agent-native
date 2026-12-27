@@ -181,20 +181,20 @@
       "t": "Overview 지도에서 대화가 갈라진 지점을 확인할 수 있습니다."
     },
     "rev:open-webui:story:another-try.b[2].img[0].alt": {
-      "h": "eb697c6f9058",
-      "t": "Open WebUI의 ‘변경 제안’ 메뉴에 Try Again, Add Details, More Concise가 표시됨"
+      "h": "ce1985862b1a",
+      "t": "Suggest a change 메뉴가 열려 Try Again, Add Details, More Concise를 보여 주는 Open WebUI 답변"
     },
     "rev:open-webui:story:another-try.b[2].img[0].detail": {
       "h": "172254a8e41e",
       "t": "변경 제안 메뉴"
     },
     "rev:open-webui:story:another-try.b[2].img[1].alt": {
-      "h": "ce3056acc2a7",
-      "t": "Open WebUI의 두 번째 답변 아래, 두 화살표 사이에 2/2 표시가 있습니다. 첫 번째 답변은 보이지 않습니다."
+      "h": "4d40a7788c7f",
+      "t": "아래 화살표 두 개 사이에 2/2 카운터가 있는, Open WebUI에서 같은 프롬프트에 대한 다시 쓴 두 번째 답변"
     },
     "rev:open-webui:story:another-try.b[2].img[1].detail": {
-      "h": "6f5250f7c779",
-      "t": "2/2 표시"
+      "h": "83c0c1cf45c0",
+      "t": "2/2 카운터가 있는 다시 쓴 답변"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
       "h": "ecae76fc5fae",
@@ -347,22 +347,6 @@
     "gr:reviews/open-webui:ChatGPT:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT 답변은 OpenAI 서버에서 생성되고, Open WebUI는 연결한 모델을 사용하므로 시간을 재면 앱이 아니라 해당 모델의 속도를 측정하게 됩니다."
-    },
-    "gr:reviews/open-webui:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
-    "gr:reviews/open-webui:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT는 OpenAI 서버에서 실행하고 Jan은 로컬 모델을 사용하므로, 대부분 모델과 하드웨어의 속도를 재게 됩니다."
-    },
-    "gr:reviews/open-webui:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "gr:reviews/open-webui:Gemini:Performance.s": {
       "h": "c8f8fea7ec23",

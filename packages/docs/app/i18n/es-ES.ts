@@ -1275,6 +1275,8 @@ const esES = {
     photocraftIntro:
       "Edita fotos con capas y máscaras. Añade a PhotoCraft en Agent-Native un separador que puedes arrastrar para comparar tus cambios con una versión anterior.",
     modDetail: {
+      modRequest: "Pídele a tu agente «Añade el mod {{mod}} a {{app}}».",
+      customizeQuestion: "¿Puedo personalizar la aplicación?",
       about: "Sobre {{app}}",
       more: "Más mods para {{app}}",
       alternativeInfo:
@@ -4518,8 +4520,6 @@ const esES = {
     sourceLink: "gratuito y de código abierto",
   },
   speed: {
-    imageShrinkersTimed:
-      "Medimos Squoosh y MAZANOKE con una foto de 51 megapíxeles, y la tarea de PNG decide las dos notas de velocidad. Squoosh tardó unos 2 segundos y MAZANOKE alrededor de 1 minuto y 45 segundos, pero Squoosh conserva cada píxel, mientras que MAZANOKE reduce los colores. Sin esa tarea, Squoosh tendría una C y MAZANOKE una A. Medimos squoosh.app, no la copia ligeramente modificada que instala nuestro botón Obtener. TinyPNG no formó parte de esa prueba.",
     pictureAppsTimed:
       "Nuestras notas de velocidad de InvokeAI y ComfyUI comparan solo esas dos aplicaciones, con el mismo modelo en el mismo Mac. Aun así, cada imagen tardó al menos un minuto en ambas. Medimos ComfyUI con el código público de su propio creador del 16 de diciembre de 2026, no la copia modificada que instala nuestro botón Obtener. Midjourney no formó parte de esa prueba.",
     separateTests:

@@ -141,16 +141,8 @@
       "t": "**لن تنتقل إضافات Chrome معك.** يستخدم Zen إضافات Firefox وليس له تطبيق للهاتف. ويقول Zen إن المحتوى المحمي مثل Netflix لن يعمل في إصدار Mac وWindows الذي راجعناه."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "صفحتان جنبًا إلى جنب في Zen، إحداهما تعرض صورة للأرض كاملة والأخرى الأرض فوق القمر، مع علامات التبويب في شريط جانبي على اليسار"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "طاقم Apollo 17 التابع لـ NASA"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "Bill Anders من NASA"
+      "h": "15ca3e86dae9",
+      "t": "شاشة Manage Spaces في Zen، وتعرض مساحتي Personal وWork مع فتح علامات تبويب مختلفة في كل منهما"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -429,8 +421,8 @@
       "t": "أرشيف Carol M. Highsmith، مكتبة الكونغرس"
     },
     "alt:arc:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "تُظهر لوحة Shields في Brave حظر 0 لأن هذه صفحة الاختبار الخاصة بنا."
+      "h": "6c5b14f942db",
+      "t": "في صفحتينا النموذجيتين، تُظهر لوحة Shields في Brave حظر 5 عناصر على Harbor Ferries و0 على Larkhollow Journal."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

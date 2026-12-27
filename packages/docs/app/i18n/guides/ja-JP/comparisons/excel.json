@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893はB、UbuntuのLibreOffice Calc 24.2.7はAでした。12月22日にGenOfficeがExcelワークブックを再計算せず、並べ替えもPivotTableの更新も拒否したため、数式とPivotTableは除外しました。"
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "為替レートを 1.1 に変更した後の、私たちの Margin ワークブックを表示した LibreOffice Calc: Total margin と Visible net の数式が再計算されています"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "為替レートを 1.1 に変更した後の Calc。合計は再計算されています。"
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "LibreOffice Calc の再計算画像: Calc 内の私たちのテスト用ワークブック（2026 年 12 月）。大きなスクリーンショットから Calc ウィンドウに切り取ったものです。"
     }
   }
 }

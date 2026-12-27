@@ -1,5 +1,5 @@
 import type { AlternativesGuide } from "../types";
-import { libraryOfCongress, works } from "../works";
+import { libraryOfCongress } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const arcAlternatives: AlternativesGuide = {
@@ -7,7 +7,7 @@ export const arcAlternatives: AlternativesGuide = {
   credits: [
     libraryOfCongress("https://www.loc.gov/item/2011630340/"),
     {
-      text: "Brave’s Shields panel shows 0 blocked because this is our own test page.",
+      text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
   lead: "Arc no longer opens websites on a Mac or Windows PC, but you may have years of tabs on your computer. **Can Zen or Brave bring back the way you worked?**",
@@ -101,11 +101,10 @@ export const arcAlternatives: AlternativesGuide = {
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Zen says protected video such as Netflix won’t play in the Mac and Windows release we reviewed.",
       slides: [
         {
-          src: "/store-preview/apps/zen.webp",
-          alt: "Two pages side by side in Zen, one with a photo of the whole Earth and one with the Earth above the Moon, and the tabs in a sidebar on the left",
-          width: 2176,
-          height: 1360,
-          credit: [works.blueMarble, works.earthrise],
+          src: "/store-preview/guides/arc/zen-spaces.webp",
+          alt: "Zen’s Manage Spaces screen, showing a Personal space and a Work space with different tabs open in each",
+          width: 1440,
+          height: 900,
         },
       ],
       review: {

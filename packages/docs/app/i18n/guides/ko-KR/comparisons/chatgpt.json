@@ -125,12 +125,8 @@
       "t": "Open WebUI는 직접 실행하는 채팅 앱으로, 컴퓨터 모델이나 제공업체에 돈을 내 실행하는 모델이 있어요."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "오프라인 테스트 중 Open WebUI 채팅. 프롬프트 위에 첨부된 James Webb 망원경 사진과 아래에 표시된 모델의 갤러리 레이블 답변이 보입니다."
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "저희 테스트(Open WebUI 0.14.3, 오프라인): 프롬프트 위에 첨부된 망원경 사진에 갤러리 레이블로 답변했습니다."
+      "h": "ce1985862b1a",
+      "t": "Suggest a change 메뉴가 열려 Try Again, Add Details, More Concise를 보여 주는 Open WebUI 답변"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",
@@ -700,14 +696,6 @@
       "h": "6cd49c0652e4",
       "t": "아직 테스트 못함"
     },
-    "gr:alternatives/chatgpt:Open WebUI:Performance.s": {
-      "h": "89796262c4e4",
-      "t": "ChatGPT의 답변은 OpenAI 서버에서 생성되고, Open WebUI는 연결한 모델이 응답할 때까지 기다립니다. 따라서 응답 시간은 앱이 아니라 해당 모델의 속도를 나타냅니다."
-    },
-    "gr:alternatives/chatgpt:Open WebUI:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트 못함"
-    },
     "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
       "h": "a25e00e4b2bb",
       "t": "이전 채팅 내용이 이어지는지는 확인하지 않았습니다. Gemini를 사용하려면 Google 계정이 필요합니다."
@@ -723,22 +711,6 @@
     "gr:alternatives/chatgpt:Gemini:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "아직 테스트할 수 없음"
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.s": {
-      "h": "cd7a4fa83da1",
-      "t": "Jan 0.8.8은 Mac에서 새 프로젝트 세 개에 각각 들어 있는 파일 10개의 텍스트를 모두 인덱싱했습니다. 파일은 직접 작성했기 때문에 등급은 없습니다. 파일에 관한 답변은 테스트하지 않았고 ChatGPT에서 과거 채팅을 가져오지도 않았습니다."
-    },
-    "gr:alternatives/chatgpt:Jan:Compatibility.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
-    "gr:alternatives/chatgpt:Jan:Performance.s": {
-      "h": "e5b8095568df",
-      "t": "ChatGPT는 OpenAI 서버에서, Jan은 로컬 모델을 쓰므로 주로 모델과 하드웨어를 측정하게 될 거예요."
-    },
-    "gr:alternatives/chatgpt:Jan:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
     },
     "gr:alternatives/chatgpt:Jan:User feedback.s": {
       "h": "cbe8195fa1c4",
@@ -764,10 +736,6 @@
       "h": "f48f5925702a",
       "t": "서버를 중지한 상태에서 Open WebUI를 별도로 실행하면 5.4초에서 6.6초가 걸렸습니다. 이는 등급에 반영되지 않습니다. ChatGPT와 Gemini는 시간을 측정하지 않았습니다."
     },
-    "orig:chatgpt:perf.evidence": {
-      "h": "807d499e54d6",
-      "t": "측정 방식과 모든 실행 결과"
-    },
     "cmp:chatgpt:trial.scope": {
       "h": "d63962c323e7",
       "t": "작업당 세 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
@@ -787,6 +755,10 @@
     "cmp:chatgpt:trial.gn[Jan]": {
       "h": "825570c0d09d",
       "t": "데스크톱 앱이 시작되고 저장된 채팅을 여는 시간을 측정했습니다. AI 답변은 시간을 측정하지 않았습니다."
+    },
+    "orig:chatgpt:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
     }
   }
 }

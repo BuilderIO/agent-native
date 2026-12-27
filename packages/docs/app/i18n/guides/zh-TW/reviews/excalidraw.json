@@ -89,20 +89,20 @@
       "t": "**保留 Miro 原始看板。**如果還需要修改看板，就繼續留在 Miro，下一張草圖再用 Excalidraw。"
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "在 Excalidraw 輸入 Mermaid 文字，就能轉成活動規劃流程圖。將 Book the hall 方框移動並改名為 Reserve the hall 後，箭頭仍會連在方框上。"
+      "h": "c17b522a4a40",
+      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "在 Excalidraw 輸入 Mermaid 文字，就能轉成活動規劃流程圖。將 Book the hall 方框移動並改名為 Reserve the hall 後，箭頭仍會連在方框上。"
+      "h": "c17b522a4a40",
+      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 中選取了兩個圓角方框。點選藍色線條色票，兩個方框的外框就會變藍；再點黑色，外框便會恢復黑色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 中選取了兩個圓角方框。點選藍色線條色票，兩個方框的外框就會變藍；再點黑色，外框便會恢復黑色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中兩個帶標籤的元件框（分享對話框和存取檢查）以箭頭連接。選取兩者並輸入柔和的藍色十六進位色碼後，兩者的外框和標籤都會變成藍色，接著復原即可恢復為深炭灰色。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -213,8 +213,8 @@
       "t": "。"
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "在 Excalidraw 輸入 Mermaid 文字，就能轉成活動規劃流程圖。將 Book the hall 方框移動並改名為 Reserve the hall 後，箭頭仍會連在方框上。"
+      "h": "c17b522a4a40",
+      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

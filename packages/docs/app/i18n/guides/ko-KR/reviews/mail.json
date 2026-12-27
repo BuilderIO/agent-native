@@ -13,88 +13,88 @@
       "t": "무료 Gmail용 이메일 클라이언트"
     },
     "rev:mail:reason": {
-      "h": "c1e2446faa55",
-      "t": "저희는 여러 Gmail 계정을 한곳에 모은 무료 받은편지함인 Agent-Native Mail을 만듭니다. 키보드로 대화 사이를 이동할 수 있지만 인터넷 연결이 필요합니다."
+      "h": "d41da20391a9",
+      "t": "저희는 Agent-Native Mail을 만듭니다. 여러 Gmail 계정을 한 번에 검색할 수 있는 키보드 중심 목록 하나로 결합하는 무료 받은편지함입니다. **휴대폰 알림과 오프라인 메일을 위해 Gmail을 함께 두세요.**"
     },
     "rev:mail:headline": {
       "h": "aaec1702d1d7",
       "t": "Agent-Native Mail은 어떤 모습인가요?"
     },
     "rev:mail:body": {
-      "h": "a63ca0f726a8",
-      "t": "**이미 사용 중인 계정에서 대화마다 한 줄씩 표시되어 Gmail보다 한결 깔끔하게 느껴질 거예요.** 선택 사항인 Priority Inbox 모드는 중요도에 따라 메시지를 묶도록 설계되었습니다.\n\n목록 옆에서 메시지를 읽고 싶다면 Gmail에도 이미 해당 옵션이 있습니다."
+      "h": "bf8fe65d3bb0",
+      "t": "**더 조용한 Gmail 같은 느낌입니다. 대화당 한 줄, 기존 Gmail 라벨, Add Split으로 만드는 맞춤 탭을 제공합니다.**\n\n오프닝 그림의 High, Medium, Low 그룹은 선택 사항인 Priority Inbox 모드에서 오고, 떠 있는 답장 상자는 Docked Compose에서 옵니다."
     },
     "rev:mail:result": {
-      "h": "b5a77cc73b6b",
-      "t": "Google 계정을 연결하면 앱이 메일에 접근할 수 있습니다. 회사나 학교 계정이라면 외부 앱의 메일 열람을 허용하는지 확인하세요."
+      "h": "a4b2bc9a882e",
+      "t": "**일상적인 분류는 키보드에 머뭅니다.** j와 k로 이동하고, 완료로 표시하려면 E를, 알림을 설정하려면 H를 누르세요. Gmail의 숨겨진 단축키 설정을 켜지 않고도 ⌘K로 Mail Commands를 열 수 있습니다."
     },
     "rev:mail:snag": {
-      "h": "4b071382206b",
-      "t": "Agent-Native Mail은 아직 알파 버전입니다. 휴대전화에서는 Gmail을 계속 사용하고, 메시지가 없는 것 같으면 먼저 Gmail에서 확인하세요."
+      "h": "4630d3346fb7",
+      "t": "**Agent-Native Mail은 여전히 알파 단계이며 실시간 연결이 필요합니다.** 휴대폰 알림과 오프라인 메일은 여전히 Gmail에서 오고, 고용주나 학교가 외부 앱을 차단할 수 있습니다."
     },
     "rev:mail:comparison": {
       "h": "5697d03daef4",
       "t": "기능"
     },
     "rev:mail:tradeoff": {
-      "h": "49e41d051cf2",
-      "t": "**Agent-Native Mail은 여러 Gmail 계정을 컴퓨터의 한 받은편지함으로 모읍니다.** 모두 한 번에 검색하세요. 컴퓨터에서 Gmail을 쓸 때는 계정을 전환해야 합니다. 휴대폰 앱에는 All inboxes 보기가 있습니다."
+      "h": "66cc84487fe6",
+      "t": "**Agent-Native Mail은 여러 Gmail 계정을 컴퓨터의 한 받은편지함으로 모아 한 번의 쿼리로 모두 검색합니다.** 컴퓨터의 Gmail에서는 계정을 전환해야 하는 반면 Gmail 휴대폰 앱에는 이미 모든 받은편지함 보기가 있습니다.\n\n**Chrome과 휴대폰 앱의 Gmail 오프라인 모드는 포기해야 합니다.** 두 앱 모두 같은 Gmail 사서함을 열므로 주소를 옮기지 않고도 Agent-Native Mail을 시도할 수 있습니다."
     },
     "rev:mail:takeaway": {
-      "h": "70c8d1ed38d4",
-      "t": "**여러 Gmail 계정을 한 번에 검색하고** 대화 목록을 떠나지 않고 답장하려면 Agent-Native Mail을 사용해 보세요.\n\n**휴대폰 앱이나 Chrome의 오프라인 액세스가 필요하면 Gmail을 계속 사용하세요.** 더 조용한 받은편지함만 원한다면 먼저 Gmail의 추가 탭을 꺼 보세요."
+      "h": "05b06e55c195",
+      "t": "**컴퓨터에서 여러 Gmail 계정을 함께 다루며** 모두를 아우르는 한 번의 검색, 키보드 분류, Gmail 주소를 떠나지 않는 맞춤 받은편지함 분할을 원한다면 Agent-Native Mail을 시도해 보세요.\n\n**Chrome 오프라인 접근이나 휴대폰과 데스크톱을 아우르는 하나의 앱에 의존한다면 Gmail에 머무세요.** 단일 받은편지함에서 덜 어수선한 환경만 원한다면 먼저 Gmail의 Promotions와 Social 탭을 끄세요."
     },
     "rev:mail:feedback": {
-      "h": "8c1d7f61a975",
-      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다.\n\n사진은 Split Reading Pane과 Priority Inbox 모드가 받은편지함을 어떻게 바꾸는지 보여줍니다. 저희는 해당 모드를 사용해 보지 않았습니다. 자체 앱도 다른 앱과 같은 규칙으로 평가합니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다. Unanswered questions 모드의 클로즈업은 저희 사진에서 잘라 낸 것으로, 가상의 메일을 보여줍니다."
+      "h": "6f3e43c5b72b",
+      "t": "Builder.io는 Agent-Native Mail을 만들고 이 사이트를 운영합니다. 저희는 다른 앱들과 같은 규칙으로 자체 앱을 평가합니다.\n\nAgent-Native Mail에 대한 설명은 Apps & Mods 목록, 오픈소스 템플릿 코드, 합성 메일을 모두 사용한 게시 스크린샷에서 가져왔습니다. 실시간 Gmail 계정이나 그림에 나온 모드(Priority Inbox, Docked Compose, Unanswered questions, Split Reading Pane)는 테스트하지 않았습니다. Gmail 기능 설명은 Google 도움말 페이지에서 가져왔습니다."
     },
     "rev:mail:desc": {
-      "h": "e387b69b7230",
-      "t": "Agent-Native Mail은 이미 사용 중인 Gmail 계정을 위한 한결 깔끔한 받은편지함입니다. 키보드로 대화를 살펴볼 수 있습니다. Gmail과 함께 사용하면 무엇을 할 수 있고 무엇은 할 수 없는지 알아보세요."
+      "h": "6c6045fda8c9",
+      "t": "Agent-Native Mail은 여러 Gmail 계정을 모두를 아우르는 한 번의 검색을 갖춘 키보드 중심 받은편지함 하나로 모읍니다. Gmail과 비교해 어떤 기능을 처리하는지 확인하세요."
     },
     "rev:mail:v.intro": {
-      "h": "16dd7b213ed6",
-      "t": "**더 차분한 목록만으로도 메일 처리가 충분할까요, 아니면 여전히 옆에 Gmail이 필요할까요?** 이 초기 버전의 받은편지함은 이미 사용 중인 Gmail 계정을 위해 만들었습니다."
+      "h": "b2299bd97106",
+      "t": "Gmail은 컴퓨터에서 여러 계정을 별도 탭에 나누고 많은 단축키를 기본적으로 꺼 둡니다. **키보드 중심 받은편지함 하나가 여러 Gmail 계정을 한 번에 처리할 수 있을까요, 아니면 Gmail을 옆에 둬야 할까요?**"
     },
     "rev:mail:v.good[0]": {
-      "h": "b9e5fbe29f28",
-      "t": "**기존 이메일 주소를 계속 사용할 수 있습니다.** Mail 페이지에 따르면 이미 사용 중인 Gmail 계정을 이용할 수 있습니다."
+      "h": "d01a08b8a55b",
+      "t": "**여러 Gmail 계정을 한 번에 검색하세요.** 받은편지함 하나가 연결된 Gmail 계정들을 모아 컴퓨터 Gmail에서 탭을 전환하는 대신 한 번의 쿼리로 모두를 커버합니다."
     },
     "rev:mail:v.good[1]": {
-      "h": "0d2fbfad038b",
-      "t": "**키보드만으로 작업할 수 있습니다.** j와 k 또는 방향키로 대화 목록을 이동하고, 답장을 쓰면서 스레드를 함께 볼 수 있습니다."
+      "h": "eaa71d40f8fc",
+      "t": "**키보드로 메일을 이동하세요.** j와 k 또는 방향키로 스레드를 이동하고, 한 번의 키 입력으로 완료로 표시하거나 스누즈하며, 대화 옆에 인라인으로 답장하세요."
     },
     "rev:mail:v.bad[0]": {
-      "h": "c7ae89c45b55",
-      "t": "**연결이 필요합니다.** Agent-Native Mail에는 오프라인 모드도 자체 휴대폰 앱도 없습니다."
+      "h": "e78c140d0cc4",
+      "t": "**Gmail 계정만 지원합니다.** Outlook, iCloud, Yahoo 메일에는 연결되지 않습니다."
     },
     "rev:mail:v.bad[1]": {
-      "h": "3002039e8972",
-      "t": "**연결을 해제해도 저장된 내용은 삭제되지 않습니다.** Google 계정에서 앱의 접근 권한을 삭제하면 앱이 메일을 읽지 못하게 됩니다."
+      "h": "58f3b802a4c2",
+      "t": "**오프라인 모드나 휴대폰 앱이 없습니다.** 인터넷 연결이 필요하며, 모바일 메일과 알림을 위해 휴대폰에 Gmail을 두게 될 것입니다."
     },
     "rev:mail:v.bad[2]": {
-      "h": "a3daeebce549",
-      "t": "**요청하기 전까지 저장된 메일은 남아 있습니다.** 개인정보 처리방침에 따르면 이미 저장된 내용을 삭제하려면 직접 요청해야 합니다."
+      "h": "9f45ebce5dc9",
+      "t": "**연결을 끊으면 새 접근은 중단되지만 저장된 데이터는 아닙니다.** Google 계정에서 접근을 취소하면 메일 읽기는 중단되지만, 이미 저장된 것을 제거하려면 저희에게 연락해야 합니다."
     },
     "rev:mail:win.alt": {
-      "h": "474389cc801d",
-      "t": "Priority Inbox 모드가 적용된 Agent-Native Mail. All, Important, Other, Studio 탭 아래에 가상의 메시지가 High, Medium, Low 순으로 정렬되어 있습니다."
+      "h": "4d47e2284a8e",
+      "t": "선택 사항인 Priority Inbox 모드와 함께한 Agent-Native Mail로, 합성 메시지 위에 All, Important, Other, Studio 탭이 있고 High, Medium, Low로 그룹화되어 있습니다"
     },
     "rev:mail:slides[0].alt": {
-      "h": "c81159ba8829",
-      "t": "Agent-Native Mail의 답장 화면. 세 가지 질문 중 하나에 답하지 않았음을 보여 주는 목록이 있습니다."
+      "h": "dc801212e924",
+      "t": "Agent-Native Mail의 한 줄 받은편지함 목록에 All, Important, Add Split 탭이 있고, 합성 메일에 Send, Send later, Remind me가 보이는 도크된 답장 초안이 있습니다"
     },
     "rev:mail:slides[0].caption": {
-      "h": "2c4be0a54110",
-      "t": "Unanswered questions 모드가 적용된 화면입니다."
+      "h": "342da78b4b1e",
+      "t": "저희의 Docked Compose 모드와 함께 표시되었습니다."
     },
     "rev:mail:method[0][0]": {
       "h": "312d8727c8da",
       "t": "웹에서 Gmail 업데이트는 5개월에 확인했습니다. Google의 발표만으로는 모든 배포가 언제 끝났는지 알 수 없습니다."
     },
     "rev:mail:method[1][0]": {
-      "h": "eb8d6e4784bf",
-      "t": "Apps & Mods의 앱 목록과 모드의 공개 이미지를 참고했습니다. 해당 모드들은 사용해 보지 않았습니다."
+      "h": "81cdaad0e44d",
+      "t": "저희는 Apps & Mods의 목록, 오픈소스 템플릿 코드, 합성 메일 스크린샷을 사용했습니다. 실시간 Gmail 계정이나 그림에 나온 모드는 테스트하지 않았습니다."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -113,8 +113,8 @@
       "t": "Agent-Native Mail은 Outlook이나 여러 계정과 함께 사용할 수 있나요?"
     },
     "rev:mail:compat.body": {
-      "h": "b7cb0b96583a",
-      "t": "**회사나 학교 계정이라면 먼저 외부 앱의 메일 열람이 허용되는지 확인하세요.** Gmail 휴대전화 앱은 이미 여러 계정을 함께 보여 줍니다. 컴퓨터에서는 Thunderbird를 사용해 모든 계정을 하나의 받은편지함에서 볼 수 있습니다."
+      "h": "ec96cc250fae",
+      "t": "**고용주나 학교가 Google 계정에 외부 앱을 허용하지 않을 수 있습니다.** Gmail 휴대폰 앱은 이미 여러 계정을 함께 보여 주며, Thunderbird는 Gmail, Outlook, Yahoo를 하나의 데스크톱 받은편지함으로 결합할 수 있습니다."
     },
     "rev:mail:compat.evidence": {
       "h": "1390b993510e",
@@ -157,48 +157,16 @@
       "t": "문서에 명시됨"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "39e268f4ab7b",
-      "t": "**여러 Gmail 계정의 메일을 한곳에서 확인하세요.** Mail 프로젝트에 이 기능이 문서화되어 있습니다. 실제 계정으로는 테스트하지 않았습니다."
-    },
-    "rev:mail:story:less-noise.heading": {
-      "h": "63aa672585a3",
-      "t": "받은편지함을 가장 빠르게 깔끔하게 만드는 방법은 무엇인가요?"
-    },
-    "rev:mail:story:less-noise.body": {
-      "h": "a2ad77cb67de",
-      "t": "**이름을 붙일 수 있는 복잡한 요소부터 정리하세요.** 뉴스레터나 소셜 업데이트가 문제라면 Gmail의 Promotions 및 Social 탭을 사용하거나 특정 발신자를 필터링해 보세요.\n\n먼저 답해야 할 메일을 찾기 어렵다면 Agent-Native Mail에서 Important, Other 같은 탭을 볼 수 있습니다.\n\n선택 사항인 Priority Inbox 모드는 High, Medium, Low 그룹을 추가합니다. 실제 메일을 얼마나 잘 분류하는지는 테스트하지 않았습니다."
-    },
-    "rev:mail:story:missed-questions.heading": {
-      "h": "cb90bddd868c",
-      "t": "답하지 않고 지나친 질문을 찾아낼 수 있나요?"
-    },
-    "rev:mail:story:missed-questions.body": {
-      "h": "00194a38c1e4",
-      "t": "**Unanswered questions 모드는 초안에서 빠진 내용을 찾아내도록 설계되었습니다.** 누군가 작업 비용이 얼마인지, 언제 완료되는지, 누가 최종 승인하는지 물었다고 가정해 보세요.\n\n가격과 날짜는 적었는데 이름 답변이 빠졌습니다. 공개된 예시에서는 모드가 그 답하지 않은 질문을 짚어줍니다.\n\n실제 메일에서는 테스트하지 않았으므로, 중요한 답장은 보내기 전에 원본 메일과 대조해 보세요."
-    },
-    "rev:mail:story:missed-questions.img[0].alt": {
-      "h": "c81159ba8829",
-      "t": "Agent-Native Mail의 답장 화면. 세 가지 질문 중 하나에 답하지 않았음을 보여 주는 목록이 있습니다."
-    },
-    "rev:mail:story:reading-pane.heading": {
-      "h": "3b48eae8ac92",
-      "t": "목록 옆에서 메일을 읽을 수 있나요?"
-    },
-    "rev:mail:story:reading-pane.body": {
-      "h": "8c5436908ee9",
-      "t": "**네, 가능하며 Gmail에서도 이미 지원합니다.** 그것만 필요하다면 Gmail의 받은편지함 설정에서 읽기 창을 켜세요.\n\n선택 사항인 Split Reading Pane 모드는 왼쪽에 받은편지함을 두고 오른쪽에 대화를 엽니다. 목록에서 보낸 사람과 제목이 짧은 두 줄을 차지하며, 이 모드는 직접 사용해 보지 않았습니다."
-    },
-    "rev:mail:story:reading-pane.img[0].alt": {
-      "h": "9d304311e419",
-      "t": "왼쪽에 발신자와 제목 목록이 있고 오른쪽에 대화가 열린 Agent-Native Mail"
+      "h": "e528170bbace",
+      "t": "**여러 Gmail 계정의 메시지를 함께 보고 검색하세요.** Mail 프로젝트와 템플릿 코드에 문서화되어 있지만 실시간 계정으로 테스트하지는 않았습니다."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
       "t": "Gmail 필터도 계속 작동하나요?"
     },
     "rev:mail:qa[0][1]": {
-      "h": "c777777b1d37",
-      "t": "**적용되어야 합니다.** 필터는 Gmail에서 설정하며, Google은 이를 사용해 새 메일을 분류합니다. 저희 개인정보처리방침에 따르면 Mail 앱은 필터를 포함한 Gmail 설정을 변경할 수 있습니다.\n\n필터를 앱에서 테스트하지 않았으므로 연결한 뒤 필터를 확인해 보세요."
+      "h": "8e1f5ba7895f",
+      "t": "**그래야 합니다.** Gmail에서 설정되며 Google이 새 메일을 정렬하는 데 이를 사용합니다. 저희 개인정보처리방침에는 Mail 앱이 필터를 포함해 Gmail 설정을 변경할 수 있다고 적혀 있습니다.\n\n저희는 필터를 이 앱으로 테스트하지 않았습니다."
     },
     "rev:mail:qa[0][2]": {
       "h": "8ef1387ccb17",
@@ -209,8 +177,8 @@
       "t": "Agent-Native Mail은 무엇을 읽고 보관할 수 있나요?"
     },
     "rev:mail:qa[1][1]": {
-      "h": "74d812b1a918",
-      "t": "**저희 개인정보처리방침에 따르면 Mail 앱은 메시지와 첨부파일을 읽고, 작성한 메일을 보내며, 라벨과 필터 같은 Gmail 설정을 변경할 수 있습니다.** 어느 버전을 가리키는지는 명시되어 있지 않습니다. 정보는 판매되거나 광고에 사용되거나 일반 AI 모델 학습에 사용되지 않으며, Mail은 연락처도 조회합니다.\n\nGoogle 데이터는 서비스 운영을 돕는 회사와 공유될 수 있고 삭제된 정보도 한동안 백업에 남아 있을 수 있으므로, 공유할 수 없는 메일이 있는 계정은 연결하지 마세요."
+      "h": "cd26036de0f7",
+      "t": "**저희 개인정보처리방침에는 Mail 앱이 메시지와 첨부 파일을 읽고, 작성한 메일을 보내고, 필터 같은 라벨과 Gmail 설정을 변경할 수 있다고 적혀 있습니다.** 어느 에디션을 의미하는지는 명시하지 않으며, 데이터는 판매되지 않고 광고에 사용되지 않으며 일반 AI 모델 학습에 사용되지 않고, Mail은 연락처도 조회합니다.\n\nGoogle 데이터는 서비스 운영을 돕는 회사와 공유될 수 있으며, 삭제된 정보는 일정 기간 백업에 남아 있을 수 있습니다."
     },
     "rev:mail:qa[1][2]": {
       "h": "3b497187f026",
@@ -257,8 +225,8 @@
       "t": "이 리뷰는 어떤 버전을 다루나요?"
     },
     "rev:mail:qa[5][1]": {
-      "h": "31d07cecf832",
-      "t": "**최신 버전으로, 웹이나 Agent-Native 데스크톱 앱에서 열 수 있습니다.** 오픈 소스 버전과는 별개입니다."
+      "h": "7f0a7a566370",
+      "t": "**웹이나 Agent-Native 데스크톱 앱에서 열리는 최신 버전입니다.** 오픈소스 템플릿과는 별개입니다."
     },
     "rev:mail:qa[5][2]": {
       "h": "31cdd64dcf8c",
@@ -356,14 +324,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/mail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "웹에서 Gmail 업데이트는 5개월에 확인했습니다. Google의 발표만으로는 모든 배포가 언제 끝났는지 알 수 없습니다."
-    },
-    "gr:reviews/mail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:reviews/mail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail은 Gmail 계정의 메일을 열기 때문에 두 앱 모두 Google 서버에 의존합니다. 또한 공정하게 속도를 측정할 만큼 메일이 충분히 쌓인 테스트 메일함도 없었습니다."
@@ -377,8 +337,8 @@
       "t": "Gmail 휴대폰 앱에는 전체 받은편지함 보기가 있습니다. 컴퓨터에서는 계정을 전환해야 합니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함에 모아 줍니다."
     },
     "rev:mail:note:search-mail": {
-      "h": "677e2af11289",
-      "t": "Gmail은 보낸 사람, 제목, 메일 본문 단어로 검색합니다. Agent-Native Mail은 한 번의 검색으로 연결된 모든 받은편지함을 함께 검색합니다."
+      "h": "26badea885a8",
+      "t": "Gmail은 보낸 사람, 제목 줄, 메시지 내부 단어로 검색합니다. Agent-Native Mail은 Gmail 검색 구문을 사용한 한 번의 쿼리로 연결된 모든 받은편지함을 검색하며, 계정 하나로 필터링하거나 검색을 저장할 수 있습니다."
     },
     "rev:mail:note:attach-files": {
       "h": "2bc6ccb827be",
@@ -431,6 +391,42 @@
     "rev:mail:note:address": {
       "h": "a75adc9fb25f",
       "t": "Mail 페이지 안내에 따르면 기존 Gmail 계정을 계속 사용할 수 있습니다."
+    },
+    "rev:mail:v.good[2]": {
+      "h": "5bd685717423",
+      "t": "**받은편지함 분할과 규칙을 직접 만드세요.** Gmail 라벨은 유지하고 Add Split으로 맞춤 탭을 추가하며, 들어오는 메일에 라벨을 붙이거나 보관하거나 별표를 표시하거나 휴지통으로 보내는 쉬운 말 규칙을 쓰세요."
+    },
+    "rev:mail:story:multi-account-search.heading": {
+      "h": "087204d8109b",
+      "t": "여러 Gmail 계정을 한 번에 검색할 수 있습니까?"
+    },
+    "rev:mail:story:multi-account-search.body": {
+      "h": "30c025822e73",
+      "t": "**네. 다중 계정 검색은 Gmail 웹 앱이 제공하지 않는 주요 워크플로입니다.** Gmail 계정을 둘 이상 연결하면 받은편지함 하나가 탭을 전환하지 않고도 대화들을 함께 보여 줍니다.\n\n한 번의 검색으로 Gmail에서 아는 검색어(from: 및 is:unread 등)를 사용해 연결된 모든 계정을 커버합니다. Mail 프로젝트에 문서화되어 있으며 실시간 계정으로는 테스트하지 않았습니다."
+    },
+    "rev:mail:story:keyboard-triage.heading": {
+      "h": "302182cab6d9",
+      "t": "읽고, 답장하고, 스레드를 정리하는 방식은 어떻습니까?"
+    },
+    "rev:mail:story:keyboard-triage.body": {
+      "h": "579fd02ee538",
+      "t": "**마우스를 찾지 않고도 읽고, 답장하고, 스누즈하고, 보관할 수 있습니다.** 답장은 메시지 기록 바로 아래에 있으며 E는 스레드를 완료로 표시하고 H는 알림을 설정합니다.\n\n이 가상의 스레드에서 누락된 질문을 표시하는 체크리스트는 선택 사항인 Unanswered questions 모드에서 옵니다. 실제 메일로는 테스트하지 않았습니다."
+    },
+    "rev:mail:story:keyboard-triage.img[0].alt": {
+      "h": "53c5a711be7d",
+      "t": "답장 초안, Send later 및 Remind me 컨트롤, 하단을 따라 있는 키보드 힌트, 누락된 질문 하나를 표시하는 선택 사항인 Unanswered questions 모드가 있는, Agent-Native Mail의 열린 합성 스레드"
+    },
+    "rev:mail:story:splits-and-rules.heading": {
+      "h": "84c61d355432",
+      "t": "받은편지함을 분할하고, 정렬을 자동화하고, 목록 옆에서 읽을 수 있습니까?"
+    },
+    "rev:mail:story:splits-and-rules.body": {
+      "h": "23a4fb4471a5",
+      "t": "**받은편지함 탭을 직접 만들고 쉬운 말로 정렬 규칙을 설명할 수 있습니다.** Add Split은 주제나 사람을 위한 탭을 만들고, 규칙은 들어오는 메일에 라벨을 붙이거나 보관하거나 별표를 표시하거나 휴지통으로 보낼 수 있습니다.\n\nGmail에는 이미 받은편지함 설정에 읽기 창이 있습니다. Agent-Native Mail은 여기에 표시된 선택 사항인 Split Reading Pane 모드를 통해 읽기 창을 추가하며, 저희는 이를 시도하지 않았습니다."
+    },
+    "rev:mail:story:splits-and-rules.img[0].alt": {
+      "h": "2e090d63323f",
+      "t": "왼쪽에 합성 대화 목록과 Add Split 버튼이 있고 오른쪽에 열린 스레드가 있는, 선택 사항인 Split Reading Pane 모드를 사용한 Agent-Native Mail"
     }
   }
 }

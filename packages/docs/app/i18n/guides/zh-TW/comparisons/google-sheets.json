@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "我們確認 Google Sheets 網頁版在九個月內推出更新。Google 的公告沒有說明每次推播何時完成。"
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "我們找不到公平比較這些應用程式速度的方法。Google Sheets 會連線至 Google 的伺服器，因此測得的時間有一部分會反映網路連線速度。"
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "GridCraft 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。我們測試的是 Mac 版 GridCraft。Get 安裝的是網頁版，我們尚未對其計時。"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc 樞紐分析表：我們 Margin 工作簿中每個產品按 Region 劃分的 Margin 總和"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "Calc 樞紐分析表：每個產品按區域劃分的毛利。"
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "LibreOffice Calc 樞紐分析圖片：我們的測試工作簿樞紐分析表在 Calc 中的畫面，2026 年 12 月，從較大的截圖裁切至 Calc 視窗範圍。"
     }
   }
 }

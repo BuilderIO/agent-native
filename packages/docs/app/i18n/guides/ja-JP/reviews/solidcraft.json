@@ -556,14 +556,6 @@
       "h": "b0f73bb1ab83",
       "t": "FreeCAD のシミュレーション画面。工具がポケットの上に上がり、角に細い帯状の削り残しが見えます"
     },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "2026年11月までの12か月のうち、SOLIDWORKSの更新日を確認できたのは2月、4月、7月、9月、11月の5か月でした。残りの7か月は確認できなかったため、評価はありません。"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",
       "t": "SOLIDWORKS は Windows でしか動作しないため、SolidCraft と同じ Mac で所要時間を計測できません。"

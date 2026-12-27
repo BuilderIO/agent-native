@@ -1250,6 +1250,9 @@ const koKR = {
     photocraftIntro:
       "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
+      modRequest:
+        "에이전트에게 “{{app}}에 {{mod}} 모드를 추가해 줘”라고 요청하세요.",
+      customizeQuestion: "앱을 원하는 대로 바꿀 수 있나요?",
       about: "{{app}} 소개",
       more: "{{app}}의 다른 모드",
       alternativeInfo:
@@ -4422,8 +4425,6 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
-    imageShrinkersTimed:
-      "Squoosh와 MAZANOKE의 속도는 5,100만 화소 사진으로 측정했으며, PNG 작업이 두 앱의 속도 등급을 결정했습니다. Squoosh는 약 2초, MAZANOKE는 약 1분 45초가 걸렸지만, Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. 이 작업을 빼면 Squoosh는 C, MAZANOKE는 A가 됩니다. 측정한 것은 squoosh.app이며, 저희 ‘받기’ 버튼으로 설치되는 조금 수정된 버전이 아닙니다. TinyPNG는 이 테스트에 포함되지 않았습니다.",
     pictureAppsTimed:
       "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. 측정한 것은 개발사가 공개한 2026년 12월 16일 자 코드의 ComfyUI이며, 저희 ‘받기’ 버튼으로 설치되는 수정된 버전이 아닙니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
     separateTests:

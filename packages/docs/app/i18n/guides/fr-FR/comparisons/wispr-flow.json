@@ -378,8 +378,8 @@
       "t": "Voir Wispr Flow sur son site"
     },
     "orig:wispr-flow:ch[0].fit": {
-      "h": "a078dadd5a9e",
-      "t": "vous convient si vous voulez une dictée hors ligne qui colle à votre curseur avec les mots de remplissage supprimés ; vérifiez les noms qu'il écrit, même ceux que vous avez ajoutés à son vocabulaire"
+      "h": "b57a06d90ecb",
+      "t": "vous convient si vous voulez une dictée hors ligne qui se colle à votre curseur avec les mots de remplissage supprimés ; elle peut écorcher des noms, même ceux que vous avez ajoutés à son vocabulaire"
     },
     "orig:wispr-flow:ch[0].free": {
       "h": "a18d22d76d2b",
@@ -478,8 +478,8 @@
       "t": "**Le nom était incorrect à chaque fois sous Linux.** Notre voix synthétique prononce Priya comme pree-ya, l’ajout du nom à son vocabulaire n’a rien changé, et un nouveau paragraphe parlé est resté sous forme de mots."
     },
     "cmp:wispr-flow:fb[1].take": {
-      "h": "515195e5670c",
-      "t": "Choisissez Hex si vous voulez une dictée locale avec des étapes de nettoyage que vous contrôlez, et pouvez vérifier les noms qu'il orthographie mal. Il n'y a pas d'application téléphonique."
+      "h": "d5cb569f5a9d",
+      "t": "Choisissez Hex si vous voulez une dictée locale avec des étapes de nettoyage que vous contrôlez. Elle a écorché le nom lors de notre test sous Linux à chaque fois, et il n’y a pas d’application téléphone."
     },
     "cmp:wispr-flow:fb[2].love": {
       "h": "17920125207d",
@@ -490,20 +490,20 @@
       "t": "**Sa ponctuation a hésité et les noms sont sortis mal orthographiés.** Le même enregistrement a reçu une ponctuation différente entre les essais, les points finals manquaient, « you know » est resté, et ajouter Priya Nair à ses mots personnalisés n'a rien changé."
     },
     "cmp:wispr-flow:fb[2].take": {
-      "h": "21acbdb063af",
-      "t": "Choisissez Handy si vous voulez une dictée gratuite, entièrement hors ligne, et n'avez pas besoin d'étapes de nettoyage. Vérifiez sa ponctuation et ses noms."
+      "h": "e67cf1d304f4",
+      "t": "Choisissez Handy si vous voulez une dictée gratuite et entièrement hors ligne et si vous n’avez pas besoin d’étapes de nettoyage. Sa ponctuation a varié d’un essai à l’autre lors de notre test sous Linux, et il a écorché le nom."
     },
     "cmp:wispr-flow:fb[3].love": {
       "h": "0eca3c1ce00d",
       "t": "**Il a collé au curseur hors ligne, avec les mots qui s'affichent pendant que vous parlez.** Lors de notre test Linux, OpenWhispr a livré le texte dans un document vierge et un brouillon non envoyé sur sa voie sur l'appareil, et a continué à fonctionner de la même façon hors ligne."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "d1bf8d983543",
-      "t": "**Le nettoyage est désactivé par défaut et son dictionnaire ne peut pas guider le modèle par défaut.** Les mots de remplissage sont restés dans notre test, le nom est sorti incorrect à chaque essai, et la mise en forme parlée est restée sous forme de mots. Vérifiez la synchronisation des sous-titres par rapport à l’audio. Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant uniquement les trois premières secondes."
+      "h": "a5c4f77e6dbc",
+      "t": "**Le nettoyage est désactivé par défaut et son dictionnaire ne peut pas guider le modèle par défaut.** Les mots de remplissage sont restés dans notre test, le nom est sorti incorrect à chaque essai et le formatage oral est resté sous forme de mots. Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant seulement les trois premières secondes."
     },
     "cmp:wispr-flow:fb[3].take": {
-      "h": "9a92125c838b",
-      "t": "Choisissez OpenWhispr si vous voulez du nettoyage, de la traduction et un assistant, avec des modèles locaux ou votre propre clé de fournisseur. Activez le nettoyage vous-même et vérifiez les noms."
+      "h": "e3fceb6407d1",
+      "t": "Choisissez OpenWhispr si vous voulez le nettoyage, la traduction et un assistant, avec des modèles locaux ou votre propre clé de fournisseur. Le nettoyage est désactivé jusqu’à ce que vous l’activiez, et il a écorché le nom à chaque fois lors de notre test."
     },
     "cmp:wispr-flow:qa[0][0]": {
       "h": "335c8cae951c",
@@ -566,8 +566,8 @@
       "t": "Tarifs de Wispr Flow"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
-      "h": "d9cd975794a8",
-      "t": "**Vérifiez la synchronisation des sous-titres par rapport à l’audio.** Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant uniquement les trois premières secondes."
+      "h": "00f7e70704ae",
+      "t": "**Les sous-titres exportés peuvent ne couvrir qu’une partie de l’audio.** Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant seulement les trois premières secondes."
     }
   }
 }

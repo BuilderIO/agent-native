@@ -241,8 +241,8 @@
       "t": "**可以，不过响度只能在导出后才能看到。** 把 maximizer 放在主轨道上，降低它的阈值来提高电平。\n\n由于混音时没有实时的响度读数，要达到目标需要先导出一次，再视情况调整。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "SoundCraft 主音轨上的最大化器，阈值设为 -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "SoundCraft 网页版中有十个声道的混音器。在主声道的 Maximizer 中，阈值从 0 拖到 −17 dB，然后再拖回 0。"
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

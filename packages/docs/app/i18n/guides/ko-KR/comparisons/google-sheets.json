@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "웹에서 Google Sheets 업데이트가 아홉 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다."
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "이 앱들을 공정하게 비교할 방법을 찾지 못했습니다. Google Sheets는 Google 서버를 사용하므로 측정 시간에는 인터넷 연결 속도도 일부 반영됩니다."
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "GridCraft의 속도 등급은 Excel과의 테스트에서 나왔습니다. 그 테스트에는 Google Sheets가 포함되지 않았습니다. 저희는 Mac용 GridCraft의 시간을 측정했습니다. Get은 저희가 시간을 측정하지 않은 웹 에디션을 설치합니다."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc 피벗 테이블: 저희 Margin 워크북에서 각 제품의 Region별 Sum of Margin입니다."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "Calc 피벗 테이블: 각 제품의 지역별 마진입니다."
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "LibreOffice Calc 피벗 사진: 더 큰 스크린샷에서 Calc 창 부분만 잘라낸, Calc에 불러온 저희 테스트 워크북의 피벗 테이블 화면입니다 (2026년 12월)."
     }
   }
 }

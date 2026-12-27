@@ -89,20 +89,20 @@
       "t": "**保留 Miro 原稿。** 如果还需要修改白板，就继续在 Miro 中编辑，并在 Excalidraw 中开始下一张草图。"
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "在 Excalidraw 中输入 Mermaid 文本后，会生成用于规划活动的流程图。方框 Book the hall 被移动并改名为 Reserve the hall，箭头仍与方框相连。"
+      "h": "c17b522a4a40",
+      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "在 Excalidraw 中输入 Mermaid 文本后，会生成用于规划活动的流程图。方框 Book the hall 被移动并改名为 Reserve the hall，箭头仍与方框相连。"
+      "h": "c17b522a4a40",
+      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 中选中了两个圆角方框。点击蓝色描边色块后，两个方框的轮廓都变成蓝色；再点击黑色，轮廓就会变回黑色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中两个带标签的组件框（共享对话框和权限检查）由一个箭头连接。选中两者并输入柔和的蓝色十六进制颜色值后，两者的轮廓和标签都会变为蓝色，随后撤销操作会恢复为炭灰色。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Excalidraw 中选中了两个圆角方框。点击蓝色描边色块后，两个方框的轮廓都变成蓝色；再点击黑色，轮廓就会变回黑色。"
+      "h": "e49c9b436257",
+      "t": "Excalidraw 中两个带标签的组件框（共享对话框和权限检查）由一个箭头连接。选中两者并输入柔和的蓝色十六进制颜色值后，两者的轮廓和标签都会变为蓝色，随后撤销操作会恢复为炭灰色。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -213,8 +213,8 @@
       "t": "。"
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "在 Excalidraw 中输入 Mermaid 文本后，会生成用于规划活动的流程图。方框 Book the hall 被移动并改名为 Reserve the hall，箭头仍与方框相连。"
+      "h": "c17b522a4a40",
+      "t": "在用 Mermaid 创建的流程图中，Request access 框下移，其 No 箭头随之移动。撤销后，该框会返回原来的位置。"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

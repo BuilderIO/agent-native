@@ -173,12 +173,13 @@ export function studyMarkdown(study: Study | StoryStudy) {
       ...study.blocks.flatMap((block) =>
         "text" in block
           ? [inlineMarkdown(block.text)]
-          : block.images.map(
-              (image) =>
-                link(
-                  [image.label, image.detail].filter(Boolean).join(" "),
-                  image.src,
-                ) + creditText(image.src),
+          : block.images.map((image) =>
+              image.clip
+                ? clipMarkdown(image.clip)
+                : link(
+                    [image.label, image.detail].filter(Boolean).join(" "),
+                    image.src,
+                  ) + creditText(image.src),
             ),
       ),
       ...(study.credit ? [inlineMarkdown(study.credit)] : []),
@@ -208,9 +209,11 @@ export function studyMarkdown(study: Study | StoryStudy) {
           ...(study.prompt ? ["> " + study.prompt] : []),
           study.body,
           ...(study.models ? [study.models] : []),
-          ...study.images.map(
-            (image) =>
-              link(image.label + " detail", image.src) + creditText(image.src),
+          ...study.images.map((image) =>
+            image.clip
+              ? clipMarkdown(image.clip)
+              : link(image.label + " detail", image.src) +
+                creditText(image.src),
           ),
           ...(study.credit ? [inlineMarkdown(study.credit)] : []),
           ...(study.clip ? [clipMarkdown(study.clip)] : []),

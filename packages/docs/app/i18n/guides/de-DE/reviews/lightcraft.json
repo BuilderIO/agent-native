@@ -217,40 +217,32 @@
       "t": "Verwenden Sie Sterne, wenn eine Bewertung mit einem JPEG reisen soll. Eine Pick-Markierung kann beim Export fallen gelassen werden (bei uns geschah das, während Sterne blieben)."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
-      "h": "6dbc35e35014",
-      "t": "Wenn Sie ein Foto markieren, können beide ausgewählt bleiben. Wählen Sie vor dem Export daher nur Ihren Favoriten aus. Der optionale Blink Compare-Mod in Agent-Native wechselt bei gleicher Zoomstufe zwischen zwei Aufnahmen."
+      "h": "4e5b46eb5a68",
+      "t": "Ein Foto zu markieren kann dazu führen, dass beide ausgewählt bleiben. Wähle daher vor dem Export nur dein Favoritenfoto aus. Das optionale "
     },
     "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
       "h": "5e2a3361dd84",
       "t": "Zwei Sonnenaufgangsfotos einer Heidelandschaft nebeneinander in LightCraft, darunter jeweils Sterne"
     },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].alt": {
-      "h": "5a06ca0d7073",
-      "t": "Ein Blumenfoto füllt das LightCraft-Fenster, während der Blink Compare-Mod die zweite von zwei Versionen zeigt"
-    },
-    "rev:lightcraft:story:compare-shots.b[4].img[1].detail": {
-      "h": "be84b228bb08",
-      "t": "Blink Compare-Mod"
-    },
     "rev:lightcraft:story:compare-shots.credit[0]": {
-      "h": "91ba5444f5a8",
-      "t": "Gezeigt mit unserem "
+      "h": "a27a4e22587f",
+      "t": "indygnome"
     },
     "rev:lightcraft:story:compare-shots.credit[1]": {
-      "h": "b86bf4d55870",
-      "t": "Blink Compare"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:lightcraft:story:compare-shots.credit[2]": {
-      "h": "ee51623ea85c",
-      "t": "-Mod."
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
     },
     "rev:lightcraft:story:darken-the-sky.heading": {
       "h": "d74ac2afb0f2",
       "t": "Kannst du in LightCraft einen Teil eines Fotos bearbeiten?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "fa9a10ed399e",
-      "t": "**Du kannst den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf verblasst.\n\nSky und Subject folgen einfachen Regeln ohne ein KI-Modell, sodass eine Himmelsmaske in nahe Hügel oder Gebäude überlaufen kann (unsere nahm einen Teil der Berge mit).\n\nLightroom kann Haare oder Haut einer einzelnen Person auswählen. In LightCraft würdest du diese Bereiche von Hand überpinseln, was bei einem ganzen Shooting Zeit kostet."
+      "h": "89c1f64ecd12",
+      "t": "**Du kannst den Himmel abdunkeln, ohne den Boden abzudunkeln.** Die rote Überlagerung zeigt, wo der Verlauf ausläuft, und der Clip unten zeigt einen linearen Verlauf, der einen Küstenhimmel abdunkelt.\n\nSky und Subject folgen einfachen Regeln ohne KI-Modell, sodass eine Himmelsmaske in nahe Hügel oder Gebäude auslaufen kann (unsere Maske erfasste einen Teil der Berge).\n\nLightroom kann Haare oder Haut einer Person auswählen. In LightCraft würdest du diese Bereiche von Hand übermalen, was bei einer ganzen Fotoserie Zeit kostet."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -723,6 +715,122 @@
     "rev:lightcraft:slides[4].clip.alt": {
       "h": "e0cd53414bd6",
       "t": "LightCraft mit seiner integrierten LC01347-Beispiellandschaft geöffnet. Das Ziehen des Exposure-Reglers von 0.00 auf +2.34 hellt das Bild auf und verschiebt das Histogramm nach rechts, dann setzt ein Doppelklick auf den Regler Exposure auf 0.00 zurück."
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "63901cccd502",
+      "t": "Wie fallen RAW-Bearbeitungen und Exporte in LightCraft aus?"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "742ddf27e575",
+      "t": "**Wenn du die Regler von Lightroom auf demselben RAW-Foto nachstellst, kann das Ergebnis trotzdem anders aussehen.** Mit identischen Einstellungen für Exposure, Highlights, Shadows und Vibrance bei einer Canon-RAW-Aufnahme der Heide erzeugte LightCraft für Mac einen kühleren, flacheren Sonnenaufgang als Lightroom."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
+      "h": "f7b0968eb698",
+      "t": "**Große RAW-Exporte ließen die Web-Edition abstürzen.** Einzelne Fotos mit bis zu 42 Megapixeln und Stapel mit bis zu 30 Megapixeln kamen in voller Größe heraus, aber alle vier Dateien von 45 bis 60 Megapixeln und sechs von acht Stapeln mit einem Foto mit 42 Megapixeln stürzten ab."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Eine neblige violette Heide bei Sonnenaufgang in LightCraft für Mac mit Exposure bei 0,5, Highlights bei -60, Shadows bei 40 und Vibrance bei 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, dieselben Regler"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Dieselbe neblige violette Heide in Adobe Lightroom mit Exposure bei +0,50, Highlights bei -60, Shadows bei +40 und Vibrance bei +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW, dieselben Regler"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " Modul in Agent-Native wechselt zwischen zwei Aufnahmen bei gleichem Zoom."
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, und J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, und J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "Ein weißer Leuchtturm, ein Holzhaus und ein windgepeitschter Baum am Meer in LightCraft. Ein Farbverlauf bewegt sich über das Foto nach unten und dunkelt es vom Himmel bis zum Zaun ab, dann bewegt er sich wieder nach oben."
     }
   }
 }

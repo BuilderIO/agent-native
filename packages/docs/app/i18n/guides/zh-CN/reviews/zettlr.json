@@ -101,14 +101,10 @@
       "t": "Zettlr 正在一套虚构的 Mountain Lakes 笔记中搜索 mountain。结果列出了各章节中的匹配项，选择一项即可在匹配处打开对应章节。"
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr 搜索“mountain”，显示在四个章节中找到六处匹配"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "Zettlr 打开一个章节，显示五个地点的水位表"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "Zettlr 显示一幅画、一张图表，以及一个显示已写 46 个、目标 50 个单词的圆环"
     },
@@ -209,8 +205,8 @@
       "t": "**可以，而且很适合相互引用的笔记。** 一次搜索就能覆盖整个文件夹，并显示每个匹配处周围的文字。\n\nTypora 也能搜索文件夹。Zettlr 还增加了标签、相关笔记列表和写成 [[note name]] 的链接，并附带笔记如何连接的地图，你也可以打开 Obsidian 文件夹。\n\n**导出默认会移除已链接的笔记名称。** 句子里使用笔记名称的地方可能会留下空白。\n\n“Unlink internal links”（取消内部链接）只移除方括号。我们没有试过。\n\n**请先关闭文件，再在其他地方修改它。** 在另一个程序中修改文件时，如果它还开在 Zettlr（Linux）里，屏幕上会一直显示旧文本，直到重新打开；一位用户说，这种情况下 Zettlr 会“总是崩溃”。"
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "Zettlr 搜索“mountain”，显示在四个章节中找到六处匹配"
+      "h": "82f38e67c792",
+      "t": "Zettlr 正在一套虚构的 Mountain Lakes 笔记中搜索 mountain。结果列出了各章节中的匹配项，选择一项即可在匹配处打开对应章节。"
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",

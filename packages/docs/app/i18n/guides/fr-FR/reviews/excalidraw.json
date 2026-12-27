@@ -89,20 +89,20 @@
       "t": "**Gardez vos originaux Miro.** Si vous devez encore modifier un tableau, conservez-le dans Miro et commencez votre prochain croquis dans Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "Le texte Mermaid saisi dans Excalidraw devient un organigramme pour planifier un événement. Le bloc Réserver la salle est déplacé et renommé Réserver la salle, et ses flèches restent attachées."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "Le texte Mermaid saisi dans Excalidraw devient un organigramme pour planifier un événement. Le bloc Réserver la salle est déplacé et renommé Réserver la salle, et ses flèches restent attachées."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Deux blocs arrondis sont sélectionnés dans Excalidraw. Un clic sur la nuance de contour bleue rend leurs deux contours bleus, puis un clic sur le noir les remet en noir."
+      "h": "e49c9b436257",
+      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Deux blocs arrondis sont sélectionnés dans Excalidraw. Un clic sur la nuance de contour bleue rend leurs deux contours bleus, puis un clic sur le noir les remet en noir."
+      "h": "e49c9b436257",
+      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "Le texte Mermaid saisi dans Excalidraw devient un organigramme pour planifier un événement. La case Book the hall est déplacée et renommée Reserve the hall, et ses flèches restent attachées."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

@@ -13,80 +13,80 @@
       "t": "이메일과 캘린더를 위한 무료 Microsoft Outlook 대안"
     },
     "rev:mailcraft:reason": {
-      "h": "cd30eca1adc9",
-      "t": "**Apps & Mods에서 고전적인 Outlook 레이아웃을 사용해 보세요.** Mac에서는 Get이 Mac edition을 빌드하며 선택하면 browser mailbox를 복사할 수 있습니다. Microsoft 365 업무 계정을 연결하려면 MailCraft의 데스크톱 앱을 다운로드해 로그인 및 발송을 직접 확인하세요. Mac edition에서는 실제 계정을 테스트하지 않았습니다."
+      "h": "801154d6b329",
+      "t": "MailCraft는 고전 Outlook의 세 창 레이아웃을 빠른 로컬 검색, 받은편지함 규칙, 캘린더 보기, .pst 보관 가져오기와 결합합니다. **미해결 질문은 여러분의 직장 계정입니다.** 실제 계정으로 로그인, 발송, 회의 초대를 테스트하지 않았기 때문입니다."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
       "t": "MailCraft는 Outlook처럼 느껴지나요?"
     },
     "rev:mailcraft:body": {
-      "h": "9364ac94bfb8",
-      "t": "**MailCraft 제작진은 고전적인 Outlook을 사용한 사람에게 익숙한 화면을 제공합니다.** browser edition은 그 레이아웃으로 샘플 사서함을 열므로 배치를 사용해 볼 수 있습니다.\n\n.eml 또는 .mbox 파일로 저장된 메일도 여기서 열 수 있습니다. Mac에서 기존 사용자는 browser mail을 그대로 유지하고 Desktop에서 **Get MailCraft for Mac**을 선택합니다. 사서함을 복사하려면 **Bring my mail**을 선택하기 전에 열려 있는 초안을 저장하고 Mac edition을 종료하세요 (사서함당 32 MB)."
+      "h": "01e3feed8eea",
+      "t": "**고전 Outlook을 써 본 사람은 세 창 받은편지함을 바로 알아볼 것입니다.** 폴더는 왼쪽에 있고 리본을 한 행으로 줄이거나 Calendar, Contacts, Tasks로 전환할 수 있습니다.\n\n브라우저 에디션은 샘플 메일과 로컬 .eml 또는 .mbox 파일을 같은 레이아웃으로 엽니다. Mac에서는 기존 브라우저 사용자들이 브라우저 사서함을 그대로 유지하고 준비되면 네이티브 Mac 에디션으로 업그레이드할 수 있습니다."
     },
     "rev:mailcraft:result": {
       "h": "554ea232c79c",
       "t": "**MailCraft는 무료이며, 이메일 주소와 이용 중인 서비스 제공업체를 그대로 사용할 수 있습니다.** MailCraft for Business는 조직을 위한 유료 배포 및 지원을 제공하며, 기존에 내던 메일함 요금은 계속 부과됩니다."
     },
     "rev:mailcraft:snag": {
-      "h": "576da1dbd71d",
-      "t": "Mac에서는 Get이 Mac edition을 빌드합니다. Mac edition에서는 실제 계정을 테스트하지 않았습니다. 다른 환경에서는 Get이 browser edition을 설치하며 샘플 메일과 .eml 또는 .mbox 파일만 엽니다."
+      "h": "61a03ce455af",
+      "t": "**계정이 걸림돌이 될 수 있습니다.** 고용주는 Microsoft 365에서 외부 앱을 차단할 수 있으며, MailCraft 개발자들은 많은 최신 Outlook.com 계정이 이 앱에서 발송할 수 없다고 경고합니다. 실시간 계정은 테스트하지 않았습니다."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
       "t": "기능"
     },
     "rev:mailcraft:tradeoff": {
-      "h": "2bf349219fdc",
-      "t": "**MailCraft의 데스크톱 앱은 Linux에서 여러 받은편지함을 관리하는 데 강점이 있어 보입니다.** 개발사에 따르면 메일을 한곳에 모아 볼 수 있고, 규칙을 설정하고 Outlook 보관 파일을 가져올 수 있습니다.\n\n회사 계정을 옮기기 전에 두 가지를 확인하세요. MailCraft는 암호화된 메시지의 첨부 파일을 열거나 저장할 수 없고, 회의실도 예약할 수 없습니다."
+      "h": "5c488357a692",
+      "t": "**MailCraft 데스크톱 앱은 고전 Outlook 폴더, 규칙, .pst 보관 가져오기로 여러 받은편지함을 처리하는 데 가장 강력해 보입니다.** 개발자들은 Microsoft 계정을 위한 All Inboxes 보기와 서버 측 규칙을 설명합니다.\n\n직장 계정에 중요한 제한이 두 가지 있습니다. MailCraft는 암호화된 메시지의 첨부 파일을 열거나 저장할 수 없으며 회의실을 예약할 수 없습니다."
     },
     "rev:mailcraft:takeaway": {
-      "h": "6bcb7557fd6b",
-      "t": "**클래식 Outlook이 그립거나 Linux용 데스크톱 메일 앱을 찾고 있다면 MailCraft를 사용해 보세요.** Mac에서는 Get이 Mac 버전을 빌드합니다. 브라우저 메일함을 Mac 버전으로 복사하기 전에 열려 있는 임시 보관 메일을 저장하세요. MailCraft 데스크톱 앱에서는 계정 하나로 시작해 본인에게 메시지를 보내 보세요.\n\nMicrosoft 365를 사용한다면 회의 초대에도 답장해 보세요. 계정이 정상적으로 작동하는지 확인하는 동안에는 Outlook을 설치된 상태로 두세요.\n\n**Quick Steps에 의존하고 있거나 회사에서 다른 메일 앱을 승인하지 않는다면 Outlook을 계속 사용하세요.**"
+      "h": "c439731aa260",
+      "t": "**고전 Outlook 레이아웃이 그리워지거나 Linux에서 빠른 데스크톱 메일 앱을 원한다면 MailCraft를 시도해 보세요.**\n\n**Quick Steps, 회의실 예약, Outlook 추가 기능, iPhone 앱에 의존한다면 Outlook에 머무세요.** 고용주가 다른 메일 앱을 승인하지 않는 경우에도 마찬가지입니다."
     },
     "rev:mailcraft:feedback": {
-      "h": "17f979e51df5",
-      "t": "MailCraft의 문서, 릴리스 노트, 알려진 격차 목록과 사용자의 보고를 사용했습니다. browser edition 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 했습니다. 파일을 선택하거나 계정을 연결하지는 않았습니다.\n\nLinux에서 측정한 속도를 제외하면 데스크톱 앱에 대한 정보는 MailCraft의 문서에서 가져왔습니다. Outlook에 대해서는 December 21, 2026까지 기록된 Microsoft 페이지를 사용했습니다. Outlook for Mac 16.118에 대해서는 앱 파일에서 영어 메뉴 명령과 계정 선택 항목을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 회의실을 예약하지는 않았습니다. MailCraft 자체 문제 추적기의 보고는 등급에 포함되지 않습니다. 문제가 생겼을 때 사람들이 그곳에 글을 남기기 때문입니다. MailCraft 제작진은 저희와 독립적이지만 저희가 MailCraft용 모드 두 개를 만들었습니다. 여기에 표시된 GitHub 이슈 인용문은 사용자 보고 수에 포함되지 않습니다."
+      "h": "21bdf11d7642",
+      "t": "저희는 MailCraft 문서, 릴리스 노트, 알려진 공백 목록과 이를 사용하는 사람들의 보고서를 사용했습니다. 브라우저 에디션 0.17.1에서는 .pst 가져오기 명령을 선택했습니다. MailCraft는 브라우저가 파일을 가져올 수 없다고 말했습니다. 파일을 선택하거나 계정을 연결하지 않았습니다.\n\n속도를 제외하고, Linux에서 MailCraft 0.19.0과 합성 메시지 100,000개로 시간을 측정했듯, 데스크톱 앱에 대한 저희 정보는 문서에서 가져왔습니다. Mac 에디션 빌드와 브라우저 사서함 복사(저장된 초안과 기존 브라우저 사서함 유지 포함)에 대한 설명은 실시간 계정 테스트가 아니라 Agent-Native Desktop 소스(공개 Desktop 0.2.2286)에서 가져왔으며, 모든 MailCraft 스크린샷과 클립은 합성 샘플 메일을 보여 줍니다. Outlook 관련 Microsoft 페이지는 2026년 12월 21일까지 기록한 것을 사용했습니다. Outlook for Mac 16.118에서는 앱 파일에서 영어 메뉴 명령과 계정 선택을 확인했습니다. 사서함을 연결하거나 메시지를 보내거나 회의실을 예약하지 않았습니다. MailCraft 자체 문제 추적기의 보고서는 등급에 반영되지 않습니다. 문제가 생겼을 때 사람들이 그곳에 가기 때문입니다. MailCraft 개발자는 저희와 독립적이지만 저희가 이를 위한 모드 두 개를 만들었습니다. 여기에 표시된 GitHub 이슈 인용은 사용자 보고서 수에 포함되지 않습니다."
     },
     "rev:mailcraft:desc": {
-      "h": "0f149eabaa79",
-      "t": "MailCraft는 클래식 Outlook과 비슷한 무료 메일 및 캘린더 앱입니다. 데스크톱 앱에서 .pst 파일을 가져올 수 있지만, 다시 내보낼 수는 없습니다."
+      "h": "31a30dadea91",
+      "t": "MailCraft는 빠른 로컬 검색과 .pst 가져오기를 갖춘 고전 Outlook 스타일의 무료 메일 및 캘린더 앱입니다. Outlook과 어디에서 일치하고 어디에서 멈추는지 확인하세요."
     },
     "rev:mailcraft:v.intro": {
-      "h": "f456aca784b0",
-      "t": "**MailCraft는 고전적인 Outlook 레이아웃을 무료로 되살립니다.** 더 중요한 질문은 본인의 메일과 업무 계정을 처리할 수 있는지입니다."
+      "h": "bce2ce0831c8",
+      "t": "**MailCraft는 고전 Outlook 레이아웃을 무료로 되살립니다.** 더 큰 질문은 일상 받은편지함, 회의, 직장 계정을 Outlook만큼 매끄럽게 처리하는지 여부입니다."
     },
     "rev:mailcraft:v.good[0]": {
-      "h": "8e7b1da014df",
-      "t": "**클래식 Outlook을 사용해 봤다면 익숙한 레이아웃입니다.** 메일 공간을 더 확보하려면 리본을 한 줄로 줄일 수 있습니다."
+      "h": "d289b9f5b7b6",
+      "t": "**익숙한 고전 Outlook 워크스페이스입니다.** 폴더, 메시지 목록, 읽기 창이 나란히 있고 리본을 한 행으로 줄일 수 있으며 Calendar, Contacts, Tasks가 같은 창에 있습니다."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "59b6a0169acf",
-      "t": "**데스크톱 앱으로 예전 메일을 가져올 수 있습니다.** Outlook .pst 파일에서 메일, 연락처, 캘린더 항목, 작업, 메모를 가져와 컴퓨터에 저장합니다. 다만 메모를 읽을 화면은 아직 없고, .pst 파일을 다시 내보낼 수도 없습니다."
+      "h": "0bb4bc3f48cb",
+      "t": "**빠른 로컬 검색과 .pst 보관 가져오기.** MailCraft 데스크톱 앱은 Linux에서 가상의 메시지 100,000개를 1초 미만으로 정렬하고 검색했으며, 개발자들은 Outlook .pst 파일에서 메일, 연락처, 캘린더 항목, 작업, 메모를 가져온다고 말합니다(다만 메모에는 아직 뷰어가 없고 .pst로 다시 저장할 수는 없습니다)."
     },
     "rev:mailcraft:v.good[2]": {
-      "h": "74e9508a8a38",
-      "t": "**데스크톱 앱으로 회의를 계획할 수 있습니다.** Microsoft 365 회사 계정이 있으면 동료의 일정 가능 시간을 확인하고, 초대하고, Teams 링크를 추가하고, 답변을 추적하고, 다른 시간을 제안할 수 있습니다. 회의실은 예약할 수 없으니 먼저 초대장을 하나 보내 보세요."
+      "h": "3d023cdf4ca2",
+      "t": "**Microsoft 365 직장 계정을 위한 회의 스케줄링.** 데스크톱 앱은 동료의 빈 시간을 확인하고, Teams 링크가 있는 초대를 보내고, 답장을 추적하고, 다른 시간을 제안하지만 회의실은 예약할 수 없습니다."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "68caf366adbf",
-      "t": "**Mac에서는 Get이 네이티브 에디션을 빌드하고 다른 환경에서는 browser edition입니다.** browser edition은 샘플 메일과 이 컴퓨터에 저장된 .eml 또는 .mbox 파일을 열지만 실시간 받은편지함에 연결하거나 메일을 보낼 수는 없습니다. Mac edition에서는 실제 계정을 테스트하지 않았고 Mac edition을 제거하면 Mac에 저장된 메일이 삭제됩니다."
+      "h": "a325be77fdb3",
+      "t": "**Mac 에디션에서는 실시간 계정을 테스트하지 않았으며 다른 시스템에서는 브라우저 에디션을 받습니다.** Mac에서는 Get이 기존 브라우저 사서함을 그대로 유지하면서 소스에서 네이티브 에디션을 빌드하고, 다른 곳에서는 Get이 브라우저 에디션을 열며, 이는 실시간 받은편지함에 연결하지 않고 샘플 메일과 로컬 .eml 또는 .mbox 파일을 읽습니다."
     },
     "rev:mailcraft:v.bad[1]": {
-      "h": "1dfdcb75a09d",
-      "t": "**회사 계정에서 MailCraft 사용이 차단될 수 있습니다.** 외부 앱을 사용하려면 회사의 허가가 필요할 수 있습니다. MailCraft 개발자는 일부 Outlook.com 계정에서 메일을 받을 수는 있지만 보낼 수는 없다고 안내하므로, 전환하기 전에 자신에게 메일을 보내 보세요."
+      "h": "169567419b96",
+      "t": "**직장 또는 Outlook.com 계정이 로그인이나 발송을 차단할 수 있습니다.** 고용주가 Microsoft 365에서 타사 앱을 허용해야 할 수 있으며, MailCraft 개발자는 많은 최신 Outlook.com 계정이 메일을 받을 수 있지만 발송할 수는 없다고 경고합니다."
     },
     "rev:mailcraft:v.bad[2]": {
-      "h": "7cc11fada08f",
-      "t": "**대부분의 메일은 직접 정리해야 합니다.** Outlook의 중요 받은 편지함, 빠른 단계, 다시 알림 기능은 없습니다. 데스크톱 앱에서 Gmail 계정은 Gmail의 그룹을 그대로 사용하고, 다른 계정의 규칙은 직접 설정해야 합니다."
+      "h": "db6f640e14c9",
+      "t": "**Focused Inbox, Quick Steps, Snooze가 없습니다.** 데스크톱 앱에서 Gmail 계정은 Gmail 그룹을 유지하고 다른 계정 규칙은 직접 만들어야 합니다."
     },
     "rev:mailcraft:v.bad[3]": {
-      "h": "6dcceca50508",
-      "t": "**앱을 닫으면 알림이 오지 않습니다.** MailCraft가 실행 중일 때만 알림과 새 메일 알림이 표시됩니다. 설정을 변경하면 백그라운드에서 계속 실행할 수 있습니다. 앱이 실행 중이지 않으면 예약 메일은 늦게 발송됩니다. iPhone 앱은 없고, Android에서는 Microsoft 계정만 사용할 수 있습니다."
+      "h": "6663c1cbe7c0",
+      "t": "**닫으면 조용해지며 휴대폰 커버리지가 제한됩니다.** 알림과 새 메일 경고는 MailCraft가 실행 중일 때만 나타나고(설정으로 백그라운드에서 실행 상태를 유지), 실행 중이 아니면 예약 메일이 늦게 발송되며 iPhone 앱은 없고 Android는 Microsoft 계정만 지원합니다."
     },
     "rev:mailcraft:win.alt": {
-      "h": "7edbb342872e",
-      "t": "리본 전체가 열린 MailCraft 받은 편지함. 왼쪽에는 폴더가 있고 오른쪽에는 메시지가 표시됩니다"
+      "h": "85e53decaec4",
+      "t": "전체 리본이 열리고 폴더가 왼쪽, 메시지가 오른쪽에 있는, 합성 메일을 사용한 MailCraft 받은편지함"
     },
     "rev:mailcraft:slides[0].alt": {
       "h": "fbf4ec8f5918",
@@ -101,12 +101,12 @@
       "t": "**메일 100,000개가 든 폴더에서는 MailCraft 데스크톱 앱이 세 작업 모두에서 더 빨랐습니다.** 거기서는 메일을 정렬하고 찾는 데 1초 미만이 걸렸지만 Thunderbird에서는 수 초가 걸렸습니다.\n\nThunderbird 목록은 결과가 처음 나타난 뒤에도 1초 넘게 계속 바뀔 수 있습니다. 일반적인 메일함에서는 차이가 작을 수 있습니다. Outlook은 시간을 측정하지 않았습니다."
     },
     "rev:mailcraft:compat.heading": {
-      "h": "00a72c0ebb89",
-      "t": "MailCraft는 Gmail과 Outlook.com에서 작동하나요?"
+      "h": "23b3b2248a3c",
+      "t": "MailCraft는 Gmail, Outlook.com, 로컬 사서함과 함께 동작합니까?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "ec818f3e68b6",
-      "t": "**Microsoft 365를 사용한다면 초대장을 믿고 쓰기 전에 먼저 테스트해 보세요.** 다른 계정을 사용한다면 지금 쓰는 앱에서 회의를 관리하세요.\n\niCloud, Fastmail, Nextcloud 캘린더는 표시할 수 있지만 수정할 수는 없습니다."
+      "h": "1f8cfaf99d39",
+      "t": "**Microsoft 365 계정만 전체 회의 스케줄링을 받으며, 저희는 이를 테스트하지 않았습니다.** iCloud, Fastmail, Nextcloud 캘린더는 보여 줄 수 있지만 변경할 수는 없습니다.\n\nMac용 MailCraft를 제거하면 가져온 복사본을 포함해 Mac 에디션이 로컬에 저장한 메일이 삭제되지만 브라우저 사서함, 서버 메일, 저장된 Keychain 비밀번호는 남습니다."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -117,8 +117,8 @@
       "t": "가져올 항목"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "0a0a161ca6d5",
-      "t": "데스크톱 앱에서 계정 하나로 시작해 자신에게 메시지를 보내고, 확인하는 동안 Outlook을 계속 설치해 두세요."
+      "h": "8ad7dbe50343",
+      "t": "**실시간 계정에는 데스크톱 앱이 필요합니다.** 무엇이 동작하는지는 제공업체에 달려 있으며 저희는 어느 것도 테스트하지 않았습니다."
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,44 +133,44 @@
       "t": "로컬 파일만 지원"
     },
     "rev:mailcraft:compat.table.row[0].c[1]": {
-      "h": "c39aa5f75bf8",
-      "t": "browser edition은 이 컴퓨터에 저장된 .eml 및 .mbox 메일 파일을 열 수 있습니다. **실시간 받은편지함에 연결하거나 메일을 보내고 받을 수 없으며** .pst 파일도 열 수 없습니다. 이런 기능에는 데스크톱 앱이 필요합니다."
+      "h": "b7db29a3c9e1",
+      "t": "브라우저 에디션은 이 컴퓨터에 저장된 .eml 및 .mbox 메일 파일을 엽니다. **실시간 받은편지함에 연결하거나 메일을 보내거나 받을 수 없으며** .pst 파일도 열 수 없고, 이것들은 데스크톱 앱이 필요합니다."
     },
     "rev:mailcraft:compat.table.row[1].c[0]": {
+      "h": "0c023f63451d",
+      "t": "로컬 복사본(32 MB 제한)"
+    },
+    "rev:mailcraft:compat.table.row[1].c[1]": {
+      "h": "c233e53c4f40",
+      "t": "기존 브라우저 사용자들은 브라우저 사서함과 그 모드를 그대로 유지합니다. 열린 초안을 저장하고 Mac 에디션을 종료한 뒤 **Bring my mail**이 사서함당 최대 32 MB까지 저장된 브라우저 사서함(저장된 초안 포함)을 Mac 에디션으로 복사합니다. 이전 네이티브 복사본은 전환할 수 있는 상태로 남습니다."
+    },
+    "rev:mailcraft:compat.table.row[2].c[0]": {
       "h": "050c33dcf070",
       "t": "제작자가 설명한 가져오기 기능"
     },
-    "rev:mailcraft:compat.table.row[1].c[1]": {
+    "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft에 따르면 데스크톱 앱은 Outlook .pst 파일에서 메일, 연락처, 일정 항목과 작업을 가져와 이 컴퓨터에 보관합니다. 메모와 일지도 보관되지만 아직 내용을 읽을 화면이 없으며, MailCraft에서 .pst 파일을 다시 저장할 수는 없습니다."
     },
-    "rev:mailcraft:compat.table.row[2].c[0]": {
+    "rev:mailcraft:compat.table.row[3].c[0]": {
       "h": "4a90aa5a8831",
       "t": "제작자가 설명한 기능"
     },
-    "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "a223d1edf053",
-      "t": "메일과 캘린더, 초대 기능을 사용할 수 있으며, 일정 가능 시간 확인, Teams 링크 추가, 답변 추적도 지원합니다. 회사에서 외부 앱 사용을 먼저 허용해야 할 수 있으니 동료에게 초대장을 보내 보세요."
-    },
-    "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "9712d240a3df",
-      "t": "계정에 따라 일부 기능만 지원"
-    },
     "rev:mailcraft:compat.table.row[3].c[1]": {
-      "h": "b89df61c4ee6",
-      "t": "Outlook.com 계정에서는 메일과 캘린더를 가져올 수 있지만, 최신 계정 중 상당수는 메일을 보낼 수 없고 초대장이 도착하지 않을 수도 있습니다. Gmail에서는 메일을 가져올 수 있지만 연락처는 가져오지 못하고 이메일로 초대장을 보낼 수도 없습니다. 웹 링크로 캘린더를 볼 수는 있지만 수정할 수는 없습니다. 임시 보관 메일은 해당 컴퓨터에 저장됩니다."
+      "h": "7b0306e2f263",
+      "t": "메일, 캘린더, 초대를 무료/바쁨 확인, Teams 링크, 답장 추적과 함께 받습니다. 고용주가 먼저 외부 앱을 허용해야 할 수 있습니다."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "514f9e907fe5",
-      "t": "오래된 메일을 여러 해치 가져올 수 있나요?"
+      "h": "08728ce34acc",
+      "t": "오래된 Outlook 보관 파일이나 브라우저 사서함을 가져올 수 있습니까?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "221d0da7965f",
-      "t": "**MailCraft 데스크톱 앱에서 오래된 Outlook 보관 파일을 가져올 수 있지만, 가져온 메일은 별도 사본으로 남습니다.** 먼저 오래된 메일이 어디에 있는지 확인하세요. .ost 파일은 열 수 없습니다.\n\n메일이 아직 서버에 있다면 해당 계정을 연결하세요. Outlook .pst 파일만 남아 있다면 데스크톱 앱에서 가져온 뒤 어떤 메일이 들어왔는지 확인하세요.\n\n**원본 보관 파일은 보관해 두세요.** 가져온 메일은 별도 사본이며, 변경 사항은 Outlook에 반영되지 않습니다. MailCraft에서는 새 .pst 파일을 저장할 수 없습니다. 데스크톱 앱에서 가져오기를 직접 시험해 보지는 않았으니, 결과를 확인한 뒤 사용하세요."
+      "h": "96a947de480d",
+      "t": "**데스크톱 앱에서는 Outlook .pst 보관을 별도 로컬 복사본으로 가져옵니다.** MailCraft는 .ost 파일을 열거나 새 .pst를 저장할 수 없으며 가져오기는 테스트하지 않았으므로 원본 보관을 유지하세요.\n\n**Mac에서는 브라우저 에디션에서 업그레이드해도 브라우저 사서함과 그 모드가 그대로 남습니다.** 열린 초안을 저장하고 Mac 에디션을 종료한 뒤 **Bring my mail**을 선택해 사서함당 최대 32 MB까지 복사하세요."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
-      "h": "9d55ac04bb58",
-      "t": "오래된 Outlook 파일의 메일과 일정을 저장할 위치를 고르는 MailCraft 가져오기 창"
+      "h": "7e23141b292b",
+      "t": "오래된 Outlook .pst 파일의 메일과 캘린더가 어디로 갈지 선택하는 항목이 있는, 합성 데이터에 대한 MailCraft 가져오기 창"
     },
     "rev:mailcraft:story:old-mail.credit[0]": {
       "h": "e9aa90f48fef",
@@ -185,20 +185,12 @@
       "t": "**초대장을 보내는 주소에 따라 다릅니다.** Microsoft 365 회사 계정이 있으면 데스크톱 앱에서 동료의 일정 가능 시간을 확인하고, 초대하고, Teams 링크를 추가하고, 답변을 추적할 수 있습니다."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "b91b3d2b786c",
-      "t": "앱은 업데이트나 취소 내용을 보내기 전에 확인을 요청합니다. 이 기능은 직접 사용해 보지 않았으니 동료에게 초대장을 하나 보내 먼저 확인하세요."
+      "h": "a133d3556227",
+      "t": "앱은 업데이트나 취소를 보내기 전에 묻습니다. 저희는 이를 시도하지 않았습니다."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
       "t": "개인 Outlook.com 계정이라면 Outlook을 계속 사용하세요. 초대, 답장, 취소 알림이 도착하지 않을 수 있습니다. MailCraft에서는 Gmail 계정이나 컴퓨터에만 저장된 캘린더를 사용해 초대를 이메일로 보낼 수 없습니다."
-    },
-    "rev:mailcraft:story:newsletters.heading": {
-      "h": "e6c36dd11520",
-      "t": "뉴스레터를 다른 사람의 메일과 분리할 수 있나요?"
-    },
-    "rev:mailcraft:story:newsletters.body": {
-      "h": "d62e2336214d",
-      "t": "**Gmail 사용자는 한결 편하게 시작할 수 있습니다.** 데스크톱 앱에서 프로모션, 소셜 등 Gmail의 기본 분류를 볼 수 있습니다. 다른 계정에서는 뉴스레터를 마우스 오른쪽 버튼으로 클릭해 규칙을 만들기 시작할 수 있습니다.\n\n그래도 MailCraft에서 내 메일에 적용할 규칙은 직접 설정해야 합니다. Split inbox 모드를 사용하면 다이렉트 메일과 리스트 메일을 별도 탭으로 볼 수 있습니다."
     },
     "rev:mailcraft:qa[0][0]": {
       "h": "29ea1fa382f6",
@@ -380,10 +372,6 @@
       "h": "574a3d03d394",
       "t": "MailCraft 캘린더에 일주일간 가짜 회의를 추가해 봤습니다"
     },
-    "rev:mailcraft:story:newsletters.img[0].alt": {
-      "h": "fa47a3234e9d",
-      "t": "Split inbox 모드로 MailCraft 받은 편지함을 다이렉트와 리스트 탭으로 나눴습니다"
-    },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
       "t": "Windows용 새 Outlook에는 2026년 말 이 기능이 추가됐습니다. MailCraft에서는 '모든 받은 편지함'이라고 합니다."
@@ -459,6 +447,30 @@
     "rev:mailcraft:slides[0].clip.caption": {
       "h": "6af48e7875d6",
       "t": "내장 데모 받은편지함으로, 실제 사서함이 아닙니다."
+    },
+    "rev:mailcraft:story:daily-triage.heading": {
+      "h": "a6dfb8bfd4f0",
+      "t": "일상 분류는 Outlook과 비교해 어떻게 동작합니까?"
+    },
+    "rev:mailcraft:story:daily-triage.body": {
+      "h": "43fcc7b5feeb",
+      "t": "**고전 세 창 분류가 깨끗하게 이어지며 더 많은 공간을 원하면 한 행 리본을 사용할 수 있습니다.** 메시지를 고정하거나 플래그를 표시하거나 색상 코드를 적용하고 All Inboxes 아래에 계정을 결합할 수 있습니다.\n\n**자동 정렬은 Outlook보다 수동 설정이 더 필요합니다.** Gmail 계정은 Gmail의 Promotions와 Social 그룹을 유지하지만 다른 계정에서는 보낸 사람을 마우스 오른쪽 버튼으로 클릭해 규칙을 만듭니다."
+    },
+    "rev:mailcraft:story:daily-triage.img[0].alt": {
+      "h": "525e898521b1",
+      "t": "리본이 한 행으로 접혀 있고 합성 고중요도 회의 업데이트가 읽기 창에 열려 있는 MailCraft 받은편지함"
+    },
+    "rev:mailcraft:story:daily-triage.img[0].detail": {
+      "h": "99cdd31b403c",
+      "t": "접힌 리본"
+    },
+    "rev:mailcraft:compat.table.row[4].c[0]": {
+      "h": "9712d240a3df",
+      "t": "계정에 따라 일부 기능만 지원"
+    },
+    "rev:mailcraft:compat.table.row[4].c[1]": {
+      "h": "b89df61c4ee6",
+      "t": "Outlook.com 계정에서는 메일과 캘린더를 가져올 수 있지만, 최신 계정 중 상당수는 메일을 보낼 수 없고 초대장이 도착하지 않을 수도 있습니다. Gmail에서는 메일을 가져올 수 있지만 연락처는 가져오지 못하고 이메일로 초대장을 보낼 수도 없습니다. 웹 링크로 캘린더를 볼 수는 있지만 수정할 수는 없습니다. 임시 보관 메일은 해당 컴퓨터에 저장됩니다."
     }
   }
 }

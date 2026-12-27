@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "Un graphique des heures de clarté dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Nous n’avons pas chronométré cela, car nous n’avons pas de projet que les deux applications peuvent ouvrir."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "Nous n’avions pas l’extension payante Bodymovin pour exporter des animations depuis After Effects et les tester dans HyperFrames."
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Nous n’avons pas chronométré cela, car nous n’avons pas de projet que les deux applications peuvent ouvrir."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "등급 미산정"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "웹에서 Google Calendar 업데이트가 일곱 달 동안 있었던 것을 확인했습니다. Google 발표는 모든 출시가 끝난 시점을 알려 주지 않습니다."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "두 앱 모두 가상의 이벤트 5,000개 테스트를 준비했지만, 첫 작업을 측정하기 전에 Google Calendar에서 멈췄습니다. 그래서 비교할 시간이 아직 없습니다."

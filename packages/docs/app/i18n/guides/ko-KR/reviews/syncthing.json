@@ -5,8 +5,8 @@
       "t": "Syncthing 리뷰 2027: Dropbox를 대체할 수 있을까요?"
     },
     "rev:syncthing:edition": {
-      "h": "546290e07983",
-      "t": "Mac에서 Syncthing 2.2.0 사용, Linux에서 속도 테스트 · 2026년 12월"
+      "h": "ff2bd041bfde",
+      "t": "Mac용 Syncthing 2.2.0 · 2026년 12월"
     },
     "rev:syncthing:intro": {
       "h": "3b52e28264f3",
@@ -105,8 +105,8 @@
       "t": "Earth from Above 폴더의 제외 패턴. /Archive와 *.tmp가 각각 별도 줄에 표시됨"
     },
     "rev:syncthing:perf": {
-      "h": "b371377cac72",
-      "t": "Syncthing은 작은 파일 400개를 두 번째 폴더로 옮길 때 Nextcloud보다 훨씬 빨랐고, 1 GiB 파일도 절반이 훨씬 못 되는 시간에 넘어왔습니다. 그 파일의 작은 부분을 바꾸는 데도 두 제품 모두 전체를 보낼 때와 거의 같은 시간이 걸렸으므로, 작은 편집이 시간을 많이 줄여 주지는 않습니다."
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing이 작은 파일 400개 작업에서 가장 빨랐습니다. Dropbox가 큰 파일 하나와 그 파일 편집 작업에서 가장 빨랐습니다. Google Drive가 세 가지 작업 모두에서 가장 느렸습니다. Syncthing은 이전 테스트에서는 Nextcloud와만 비교했지만 이번 테스트에서는 Dropbox와 Google Drive와 비교하기 때문에 A (100)에서 B (76.6)로 내려갔습니다."
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -508,14 +508,6 @@
       "h": "5f1009f86533",
       "t": "공개된 기록 없음"
     },
-    "gr:reviews/syncthing:Dropbox:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox는 서버를 통해 파일을 전송하고 Syncthing은 기기 간에 직접 전송할 수 있어, 네트워크 경로에 따라 결과가 달라져요."
-    },
-    "gr:reviews/syncthing:Dropbox:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "gr:reviews/syncthing:Syncthing:Compatibility.s": {
       "h": "5fce415a8fff",
       "t": "두 앱 모두 기존 파일을 동기화해요. 공유 링크, 이전 버전, 설정이 얼마나 잘 유지되는지는 테스트하지 않았어요."
@@ -523,14 +515,6 @@
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.s": {
-      "h": "3c227610b22c",
-      "t": "Google Drive는 Google 서버를 통해 동기화하므로, 동기화 시간은 대부분 해당 서버와 인터넷 연결 속도를 반영해요."
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
     },
     "rev:syncthing:note:earlier-versions-and-deleted-files": {
       "h": "152a221262d5",

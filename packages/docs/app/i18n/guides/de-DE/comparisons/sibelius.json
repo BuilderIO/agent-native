@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: Anleitung zu Bindebögen"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes datiert Sibelius-Updates für acht der 12 geprüften Monate. Da wir für die übrigen vier einen kleinen Patch nicht ausschließen konnten, gibt es keine Bewertung."
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentliche Aufzeichnung"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "Wir konnten Sibelius nicht messen, weil sich die Testversion in unserer Einrichtung nicht aktivieren ließ."

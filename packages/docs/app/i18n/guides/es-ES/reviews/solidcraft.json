@@ -556,14 +556,6 @@
       "h": "b0f73bb1ab83",
       "t": "La simulación de FreeCAD muestra la herramienta elevada sobre el rebaje y unas franjas estrechas en las esquinas"
     },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "Encontramos actualizaciones de SOLIDWORKS con fecha en cinco de los doce meses hasta noviembre de 2026: febrero, abril, julio, septiembre y noviembre. No pudimos confirmar las otras siete, así que no hay nota."
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "No hay información pública"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",
       "t": "SOLIDWORKS solo funciona en Windows, así que no podemos medir su rendimiento en el mismo Mac que SolidCraft."

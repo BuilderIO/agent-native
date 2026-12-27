@@ -517,20 +517,20 @@
       "t": "Dropbox，還原已刪除的檔案"
     },
     "orig:dropbox:perf.summary": {
-      "h": "b371377cac72",
-      "t": "Syncthing 將 400 個小檔案移到第二個資料夾比 Nextcloud 快得多，1 GiB 檔案傳輸也遠不到一半的時間。兩者更改該檔案一小部分花的時間，都幾乎等同傳送全部，所以小幅編輯省不了多少時間。"
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "第二個資料夾取得完整副本所需的時間中位數，五輪測試 · 2026 年 12 月 26 日"
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止的時間。每個檔案都以校驗碼檢查兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。"
+      "h": "436e9a7f1f6e",
+      "t": "2026 年 12 月 27 日，我們在同一網路上的兩台 M4 Mac mini 之間同步檔案，系統從 macOS 26.6.2 到 27.2。我們從每次存檔開始計時，直到第二台 Mac 擁有完整且相同的副本為止。我們以每個檔案的 SHA-256 校驗值核對了所有檔案。我們使用了 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段 8 MiB 的變更。我們輪換順序，並採用三輪的中間時間。網際網路連線速度約為上行 750 Mbps、下行 775 到 845 Mbps。"
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "我們輪流調換哪個應用程式先執行，並調整每次測試前的等待時間。Syncthing 使用直接連線，並關閉全球探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留預設檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好在下次檢查前發生，就可能比剛好在檢查後發生更快送達。"
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 直接連線。它在同步前預設等待約 10 秒，這段時間也列入計算。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了它們的伺服器。Drive 以串流方式傳輸檔案，所以它的時間包含開啟檔案時的下載。網路路徑會影響這些時間。"
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
@@ -685,24 +685,24 @@
       "t": "Hacker News，2023"
     },
     "cmp:dropbox:trial.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "第二個資料夾取得完整副本所需的時間中位數，五輪測試 · 2026 年 12 月 26 日"
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
     },
     "cmp:dropbox:trial.summary": {
-      "h": "b371377cac72",
-      "t": "Syncthing 將 400 個小檔案移到第二個資料夾比 Nextcloud 快得多，1 GiB 檔案傳輸也遠不到一半的時間。兩者更改該檔案一小部分花的時間，都幾乎等同傳送全部，所以小幅編輯省不了多少時間。"
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
     },
     "cmp:dropbox:trial.method": {
-      "h": "f0a38ff4d01b",
-      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止的時間。每個檔案都以校驗碼檢查兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。我們輪流調換哪個應用程式先執行，並調整每次測試前的等待時間。Syncthing 使用直接連線，並關閉全球探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留預設檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好在下次檢查前發生，就可能比剛好在檢查後發生更快送達。五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
+      "h": "0778e167ed89",
+      "t": "2026 年 12 月 27 日，我們在同一網路上的兩台 M4 Mac mini 之間同步檔案，系統從 macOS 26.6.2 到 27.2。我們從每次存檔開始計時，直到第二台 Mac 擁有完整且相同的副本為止。我們以每個檔案的 SHA-256 校驗值核對了所有檔案。我們使用了 20 個資料夾中的 400 個 16 KiB 檔案、一個 256 MiB 檔案，以及該檔案中段 8 MiB 的變更。我們輪換順序，並採用三輪的中間時間。網際網路連線速度約為上行 750 Mbps、下行 775 到 845 Mbps。Syncthing 2.2.0 直接連線。它在同步前預設等待約 10 秒，這段時間也列入計算。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了它們的伺服器。Drive 以串流方式傳輸檔案，所以它的時間包含開啟檔案時的下載。網路路徑會影響這些時間。"
     },
     "cmp:dropbox:trial.gn[Syncthing]": {
-      "h": "59fdda944dd2",
-      "t": "我們在同一台 Linux 電腦上測量兩端的傳輸時間。等待時間包含各應用程式察覺變更所需的時間。我們沒有測量網路速度，也沒有測試 Dropbox 或 Google Drive。"
+      "h": "fe2989f25cf7",
+      "t": "Syncthing 直接在兩台 Mac 之間傳送檔案。我們包含了它預設等待的約 10 秒。"
     },
     "cmp:dropbox:trial.gn[Nextcloud]": {
-      "h": "59fdda944dd2",
-      "t": "我們在同一台 Linux 電腦上測量兩端的傳輸時間。等待時間包含各應用程式察覺變更所需的時間。我們沒有測量網路速度，也沒有測試 Dropbox 或 Google Drive。"
+      "h": "5b3adf4f51d5",
+      "t": "我們在 Linux 上只以 Nextcloud 對比 Syncthing 進行測試。它的分數無法與其他三者直接比較。"
     },
     "cmp:dropbox:qa[0][0]": {
       "h": "c7ec3efb5d32",
@@ -840,14 +840,6 @@
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
     },
-    "gr:alternatives/dropbox:Dropbox:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox 透過它的伺服器傳檔案，Syncthing 能直接在裝置之間傳，所以網路路徑影響結果。"
-    },
-    "gr:alternatives/dropbox:Dropbox:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "還無法測試"
-    },
     "gr:alternatives/dropbox:Syncthing:Compatibility.s": {
       "h": "2f4796d1113b",
       "t": "三者都同步你的既有檔案。共用連結、舊版與設定搬過去有多好，我們沒有測試。"
@@ -872,13 +864,33 @@
       "h": "a1854e1350e4",
       "t": "回報太少"
     },
-    "gr:alternatives/dropbox:Google Drive:Performance.s": {
-      "h": "3c227610b22c",
-      "t": "Google Drive 會透過 Google 伺服器同步，因此同步時間主要取決於這些伺服器和您的網路連線。"
+    "cmp:dropbox:trial.gn[Dropbox]": {
+      "h": "3d07138535ac",
+      "t": "Dropbox 透過其伺服器同步。時間包含網路傳輸。"
     },
-    "gr:alternatives/dropbox:Google Drive:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
+    "cmp:dropbox:trial.gn[Google Drive]": {
+      "h": "a35078f51d6b",
+      "t": "我們使用串流模式，所以計時包含開啟檔案時的下載。"
+    },
+    "cmp:dropbox:add[0].gn[Syncthing]": {
+      "h": "1181ce79c966",
+      "t": "我們在同一台 Linux 機器上為兩端計時。等待時間包含各應用程式察覺變更所需的時間。Dropbox 和 Google Drive 沒有納入這次 Linux 測試。"
+    },
+    "cmp:dropbox:add[0].gn[Nextcloud]": {
+      "h": "1181ce79c966",
+      "t": "我們在同一台 Linux 機器上為兩端計時。等待時間包含各應用程式察覺變更所需的時間。Dropbox 和 Google Drive 沒有納入這次 Linux 測試。"
+    },
+    "cmp:dropbox:add[0].scope": {
+      "h": "b2dbdd7905a0",
+      "t": "第二個資料夾取得完整副本所需的時間中位數，五輪測試 · 2026 年 12 月 26 日"
+    },
+    "cmp:dropbox:add[0].summary": {
+      "h": "b371377cac72",
+      "t": "Syncthing 將 400 個小檔案移到第二個資料夾比 Nextcloud 快得多，1 GiB 檔案傳輸也遠不到一半的時間。兩者更改該檔案一小部分花的時間，都幾乎等同傳送全部，所以小幅編輯省不了多少時間。"
+    },
+    "cmp:dropbox:add[0].method": {
+      "h": "f0a38ff4d01b",
+      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止的時間。每個檔案都以校驗碼檢查兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。我們輪流調換哪個應用程式先執行，並調整每次測試前的等待時間。Syncthing 使用直接連線，並關閉全球探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留預設檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好在下次檢查前發生，就可能比剛好在檢查後發生更快送達。五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 至 13.9 秒，Nextcloud 則花了 32.4 至 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 至 18.4 秒，Nextcloud 則花了 30.1 至 54.1 秒。編輯後，Syncthing 花了 15.94 至 15.96 秒，Nextcloud 則花了 28.6 至 52.6 秒。"
     }
   }
 }

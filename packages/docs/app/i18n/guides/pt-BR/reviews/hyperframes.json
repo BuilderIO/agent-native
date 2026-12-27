@@ -368,14 +368,6 @@
       "h": "8e04af012eb0",
       "t": "Um gráfico de horas de luz do dia no After Effects, com o Graph Editor aberto abaixo"
     },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Não cronometramos, porque não temos um projeto que os dois aplicativos consigam abrir."
-    },
-    "gr:reviews/hyperframes:Adobe After Effects:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:reviews/hyperframes:HyperFrames:Compatibility.s": {
       "h": "812d8622d20c",
       "t": "Não tínhamos o complemento pago Bodymovin para exportar animações do After Effects e testá-las no HyperFrames."
@@ -383,14 +375,6 @@
     "gr:reviews/hyperframes:HyperFrames:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.s": {
-      "h": "4f6025597c52",
-      "t": "Não cronometramos, porque não temos um projeto que os dois aplicativos consigam abrir."
-    },
-    "gr:reviews/hyperframes:HyperFrames:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
     },
     "rev:hyperframes:note:keyframes": {
       "h": "061fa94db4cd",

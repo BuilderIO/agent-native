@@ -141,16 +141,8 @@
       "t": "**你的 Chrome 扩展无法跟着迁移。**Zen 使用 Firefox 附加组件，也没有手机应用。Zen 表示，在我们评测的 Mac 和 Windows 版本中，Netflix 等受保护的视频无法播放。"
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中并排显示的两个页面，一个有地球全景照片，另一个有地球和月球；标签页位于左侧边栏"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 乘组"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "15ca3e86dae9",
+      "t": "Zen 的 Manage Spaces 界面，显示 Personal 空间和 Work 空间，每个空间都打开了不同的标签页"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",
@@ -429,8 +421,8 @@
       "t": "卡罗尔·M·海史密斯档案馆，美国国会图书馆"
     },
     "alt:arc:cred[1].text": {
-      "h": "2a3cf956b3d0",
-      "t": "Brave 的 Shields 面板显示已拦截 0 个，因为这是我们自己的测试页面。"
+      "h": "6c5b14f942db",
+      "t": "在我们两个样例页面上，Brave 的 Shields 面板显示：Harbor Ferries 上有 5 项被拦截，Larkhollow Journal 上有 0 项。"
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

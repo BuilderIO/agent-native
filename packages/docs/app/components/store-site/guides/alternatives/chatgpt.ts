@@ -114,12 +114,10 @@ export const chatgptAlternatives: AlternativesGuide = {
         "Open WebUI is a chat app you run yourself, with a model on your computer or one you pay a provider to run.",
       slides: [
         {
-          src: "/store-preview/guides/open-webui/open-webui-photo.webp",
-          alt: "An Open WebUI chat in our offline test with a James Webb telescope picture attached above the prompt and the model’s gallery label answer below",
-          caption:
-            "Our test (Open WebUI 0.14.3, offline): a telescope picture attached above the prompt, answered with a gallery label.",
-          width: 2880,
-          height: 1800,
+          src: "/store-preview/guides/open-webui/open-webui-retry.webp",
+          alt: "An Open WebUI answer with the Suggest a change menu open showing Try Again, Add Details and More Concise",
+          width: 1860,
+          height: 830,
         },
       ],
       review: {

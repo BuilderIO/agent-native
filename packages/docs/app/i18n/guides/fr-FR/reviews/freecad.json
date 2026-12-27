@@ -588,14 +588,6 @@
       "h": "6cd49c0652e4",
       "t": "Pas encore testé"
     },
-    "gr:reviews/freecad:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "Nous avons trouvé des mises à jour de SOLIDWORKS datées pour cinq des douze mois jusqu’à novembre 2026 : février, avril, juillet, septembre et novembre. Nous n’avons pas pu confirmer les sept autres mois, donc nous n’attribuons aucune note."
-    },
-    "gr:reviews/freecad:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
-    },
     "gr:reviews/freecad:SOLIDWORKS:Performance.s": {
       "h": "5da366f0cba4",
       "t": "SOLIDWORKS fonctionne uniquement sous Windows ; nous ne pouvons donc pas le chronométrer sur le même Mac que FreeCAD."

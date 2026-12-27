@@ -734,14 +734,10 @@ export function benchmarkRows() {
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
     if (listed && !listed.source) return [];
+    if (ranking.closedSource.includes(row.id)) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
     if (row.slug === "tldraw" && row.id === "excalidraw")
       return [{ ...withoutSpeed(row), ...seatingChartSpeed() }];
-    // A paired test’s grades only make sense together, so a grade borrowed from
-    // one stays off the overview, where its partner and its limit aren’t shown.
-    const source = sharedSpeed(row.slug, row.app, row.id)?.source;
-    if (source && storeFieldwork("en-US", source)?.trial?.pairedGradeNotice)
-      return [withoutSpeed(row)];
     return [row];
   });
 }

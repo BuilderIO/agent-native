@@ -312,20 +312,8 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         review?.path ?? page.path + "#score-" + row.id,
       );
       const shown = review ? reviewReport(review).score : row;
-      // oracle-change: A review can show a grade from the paired CapCut test that the overview leaves out.
-      const paired = ["concat", "filmcraft", "kdenlive", "shotcut"].includes(
-        row.id,
-      );
-      expect(shown.performance !== null && row.performance === null).toBe(
-        paired,
-      );
-      const {
-        performanceHref: _href,
-        performanceNote: _note,
-        performanceRange: _range,
-        ...rest
-      } = shown;
-      expect(row).toEqual(paired ? { ...rest, performance: null } : shown);
+      expect(row.performance).toBe(shown.performance);
+      expect(row).toEqual(shown);
       const listed = page.scores?.some(({ id }) => id === row.id);
       // Only a review can bring an app its guide doesn’t list.
       expect(listed || review).toBeTruthy();
@@ -363,15 +351,23 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         delete (expected as Record<string, unknown>).performanceHref;
         delete (expected as Record<string, unknown>).performanceNote;
       }
-      // oracle-change: The Premiere Pro comparison takes every letter from its own speed test. These reviews keep their CapCut letters.
-      if (slug === "premiere-pro" && paired)
+      if (
+        slug === "premiere-pro" &&
+        ["filmcraft", "kdenlive", "shotcut"].includes(row.id)
+      ) {
+        ok(guideEntry);
+        const speed =
+          row.id === "filmcraft" ? 100 : row.id === "shotcut" ? 32 : 21.7;
+        ok(Math.abs((guideEntry.performance ?? -1) - speed) < 0.051);
+        Object.assign(expected, { performance: guideEntry.performance });
         for (const key of [
-          "performance",
           "performanceHref",
           "performanceNote",
           "performanceRange",
-        ])
+        ]) {
           delete (expected as Record<string, unknown>)[key];
+        }
+      }
       expect(page.scores).toContainEqual(expect.objectContaining(expected));
       expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
       expect(decodeHtml(html)).toContain(row.app);

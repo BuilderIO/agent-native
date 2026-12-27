@@ -764,14 +764,6 @@
       "h": "6cd49c0652e4",
       "t": "अभी जाँच नहीं कर सकते"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "हमें November 2026 तक के बारह महीनों में से पाँच महीनों में SOLIDWORKS के तारीख़ वाले अपडेट मिले: February, April, July, September और November। बाकी सात की पुष्टि नहीं कर सके, इसलिए कोई ग्रेड नहीं दिया गया।"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
       "t": "SOLIDWORKS सिर्फ़ Windows पर चलता है, इसलिए हम FreeCAD और SolidCraft वाले उसी Mac पर इसका समय नहीं ले सकते।"

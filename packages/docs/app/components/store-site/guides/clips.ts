@@ -260,21 +260,21 @@ export const markmapTree: StudyClip = {
 };
 
 export const excalidrawStroke: StudyClip = {
-  src: "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4?v=bd1772dde1",
+  src: "/store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4?v=b45fabb357",
   poster:
-    "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp?v=05984557d1",
+    "/store-preview/guides/excalidraw/excalidraw-stroke-clip.webp?v=595a4e7eb1",
   width: 1280,
   height: 800,
-  alt: "Two selected rounded boxes in Excalidraw. Clicking the blue stroke swatch turns both outlines blue, then clicking black turns them back.",
+  alt: "Two labeled component boxes (Share dialog and Access check) joined by an arrow in Excalidraw. Selecting both and entering a muted blue hex color updates both outlines and labels to blue, then undo restores charcoal.",
 };
 
 export const excalidrawMermaid: StudyClip = {
-  src: "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4?v=cd51865866",
+  src: "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4?v=7ee8cb3358",
   poster:
-    "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp?v=34b876d135",
+    "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.webp?v=a89a2a664b",
   width: 1280,
   height: 800,
-  alt: "Mermaid text typed into Excalidraw becomes a flowchart for planning an event. The box Book the hall is moved and renamed Reserve the hall, and its arrows stay attached.",
+  alt: "In a flowchart created from Mermaid, the Request access box moves down and its No arrow follows. Undo returns the box to its original position.",
 };
 
 export const pdfcraftRotate: StudyClip = {

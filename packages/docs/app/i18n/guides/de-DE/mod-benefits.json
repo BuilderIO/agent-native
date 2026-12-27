@@ -409,12 +409,12 @@
       "t": "Wählen Sie Window → Workspace → Essentials, um zum angedockten Layout zurückzukehren."
     },
     "mod:figcraft-original-tabs:intro": {
-      "h": "7d635b1c1324",
-      "t": "**Wechseln Sie zwischen Designs in separaten Tabs**, während Sie sie vergleichen."
+      "h": "4eb504528e16",
+      "t": "**Wechsle zwischen Designs, ohne eine Datei zu schließen.** Halte eine Referenz in einem Tab geöffnet, während du die neue Version in einem anderen verfeinerst."
     },
     "mod:figcraft-original-tabs:points.0": {
-      "h": "e6c8aa76b8d6",
-      "t": "Jeder Tab zeigt den Dateinamen an. Sie können eine Referenzdatei geöffnet lassen, während Sie an einem anderen Design arbeiten."
+      "h": "d3bbfb7005ca",
+      "t": "Dateinamen erscheinen auf den Tabs, sodass du Versionen unterscheiden kannst, selbst wenn die Designs ähnlich aussehen."
     },
     "mod:figcraft-original-tabs:howTo": {
       "h": "b36a0cb97073",
@@ -565,8 +565,8 @@
       "t": "Öffnen Sie Export image und aktivieren Sie Include grid."
     },
     "mod:excalidraw-highlight-words:intro": {
-      "h": "ce5d2e6462cd",
-      "t": "**Heben Sie „Friday“** gelb hervor und behalten Sie den gesamten Satz in einem Textfeld."
+      "h": "bb490f9bf551",
+      "t": "**Hebe einen Teil eines Satzes hervor**, ohne ihn in separate Textfelder zu teilen. Eine Frist oder eine Entscheidung kann hervorstechen, während die gesamte Notiz bearbeitbar bleibt."
     },
     "mod:excalidraw-highlight-words:points.0": {
       "h": "4d51bdb9db17",
@@ -2217,8 +2217,8 @@
       "t": "Sie können zuerst die schärfer wirkenden Vorschauen anzeigen und danach die ursprüngliche Reihenfolge wiederherstellen."
     },
     "mod:immich-rank-sharpness:points.1": {
-      "h": "02398730fea5",
-      "t": "Die Sortierung basiert auf Miniaturansichten. Prüfen Sie daher feine Details in den vollständigen Fotos, bevor Sie etwas löschen."
+      "h": "cd106200cea9",
+      "t": "Immich vergleicht Miniaturansichten. Zwei Fotos, die in der Rangfolge nahe beieinander liegen, können sich in voller Größe dennoch in feinen Details unterscheiden."
     },
     "mod:immich-rank-sharpness:howTo": {
       "h": "37f2a9d80fe8",
@@ -2313,8 +2313,8 @@
       "t": "Wählen Sie Copy chapters, prüfen Sie die Zeitstempel und kopieren Sie die Liste."
     },
     "mod:clips-loop-selection:intro": {
-      "h": "aff9289bfdaf",
-      "t": "**Spielen Sie eine schwierige Textstelle erneut ab**, ohne jedes Mal den Abspielkopf zurückzuziehen."
+      "h": "e69f4cb93b19",
+      "t": "**Spiele eine schwierige Sprachpassage erneut ab**, ohne den Playhead jedes Mal zurückzuziehen. Mit dem Transkript kannst du beide Enden der Schleife festlegen, indem du Wörter statt Zeitmarken auswählst."
     },
     "mod:clips-loop-selection:points.0": {
       "h": "47b677e8003e",
@@ -2413,8 +2413,8 @@
       "t": "Kopieren Sie den Bereich aus einer Tabellenkalkulation und fügen Sie ihn in den StackEdit-Editor ein."
     },
     "mod:stackedit-check-anchors:intro": {
-      "h": "f64218b51dcc",
-      "t": "Finden Sie **Links, die nach dem Umbenennen einer Überschrift nicht mehr funktionieren**."
+      "h": "1cc6fc63000d",
+      "t": "**Finde defekte Links nach dem Umbenennen einer Überschrift.** StackEdit prüft die Abschnittslinks in deinem Dokument gemeinsam, sodass du nicht jedem einzeln nachgehen musst."
     },
     "mod:stackedit-check-anchors:points.0": {
       "h": "7bc3cdb6f03f",
@@ -2429,8 +2429,8 @@
       "t": "Klicken Sie in der Vorschau mit der rechten Maustaste auf einen Abschnittslink und wählen Sie Check anchors."
     },
     "mod:mermaid-rename-node:intro": {
-      "h": "c3d1440e6d9b",
-      "t": "Benennen Sie die ID eines Flussdiagramm-Knotens erst um, **wenn Sie alle betroffenen Zeilen gesehen haben**."
+      "h": "8ca83eef950d",
+      "t": "**Benenne einen Knoten im Flussdiagramm um.** Sieh dir die Zeilen an, die auf seine ID verweisen, damit du erkennst, welche Verbindungen sich ändern, bevor du den Code bearbeitest."
     },
     "mod:mermaid-rename-node:points.0": {
       "h": "fa169cd2b169",
@@ -2553,8 +2553,8 @@
       "t": "Wählen Sie eine Form mit einfarbiger Füllung oder Kontur aus und wählen Sie dann im Hauptmenü oder im Kontextmenü der Arbeitsfläche Select matching paint."
     },
     "mod:graphviz-trace-branch:intro": {
-      "h": "ac7a72c49583",
-      "t": "**Sehen Sie, welche gerenderten Knoten ein ausgewählter Knoten niemals erreichen kann**, ohne Ihre DOT-Quelle umzuschreiben."
+      "h": "ecfd7fab6a8a",
+      "t": "**Sieh, wohin ein Zweig führt.** Graphviz dimmt die Teile des Diagramms, die von dem ausgewählten Knoten nicht erreichbar sind, und lässt deine DOT-Quelle unverändert."
     },
     "mod:graphviz-trace-branch:points.0": {
       "h": "7556ecbfa942",
@@ -2565,12 +2565,12 @@
       "t": "Klicken Sie mit der rechten Maustaste auf einen beliebigen gerenderten Knoten und wählen Sie Trace branch; die unerreichbaren Knoten werden abgeblendet. Drücken Sie Escape zum Zurücksetzen."
     },
     "mod:graphviz-shortest-route:intro": {
-      "h": "8852fddc1ab6",
-      "t": "Sehen Sie **den Weg mit den wenigsten Kanten zwischen zwei Knoten**, auf dem gerenderten Diagramm hervorgehoben."
+      "h": "8ad917e58f5e",
+      "t": "**Finde die wenigsten Schritte zwischen zwei Knoten.** Graphviz hebt die Route im Diagramm hervor, sodass du ihr durch ein Gewirr von Verbindungen folgen kannst."
     },
     "mod:graphviz-shortest-route:points.0": {
-      "h": "15a5e044dc12",
-      "t": "Ein Banner listet die Route und die Anzahl der verwendeten Kanten auf."
+      "h": "ec19aabf6d49",
+      "t": "Das Banner listet die Knoten in Reihenfolge und zählt die Kanten dazwischen. Es misst Verbindungen, nicht die Entfernung auf dem Bildschirm."
     },
     "mod:graphviz-shortest-route:howTo": {
       "h": "ce0c4c0e8b8d",
@@ -3691,6 +3691,38 @@
     "mod:wordcraft-find-repeats:points.2": {
       "h": "cbaf7d335f75",
       "t": "Die Prüfung nimmt keine Änderungen vor. Führen Sie sie nach dem Überarbeiten des Dokuments erneut aus."
+    },
+    "mod:brave-ask-my-tabs:intro": {
+      "h": "26086c234eb9",
+      "t": "**Stelle eine Frage zu mehreren Tabs.** Brave führt die relevanten Texte und Links in einer Nachricht zusammen, die du vor dem Teilen bearbeiten kannst."
+    },
+    "mod:brave-ask-my-tabs:points.0": {
+      "h": "bd8f40312ef3",
+      "t": "Gelesen werden nur die Tabs, die du auswählst. Jeder Ausschnitt enthält den Titel und Link der Seite."
+    },
+    "mod:brave-ask-my-tabs:points.1": {
+      "h": "14bcab96a7e4",
+      "t": "Wenn sich eine Seite ändert oder nicht gelesen werden kann, führt die Nachricht den übersprungenen Tab auf und erklärt den Grund."
+    },
+    "mod:brave-ask-my-tabs:howTo": {
+      "h": "36e78415124c",
+      "t": "Wähle Compare selected tabs, suche die Seiten aus und tippe deine Frage ein. Wähle Edit message, um den Text zu prüfen, bevor du ihn in den Chat kopierst."
+    },
+    "mod:svgedit-merge-shades:intro": {
+      "h": "0e909f8b8a7e",
+      "t": "**Verwandle fast identische Füllungen in eine Farbe.** SVG-Edit gruppiert ähnliche Vollfarben, sodass du eine Palette vereinfachen kannst, ohne Formen einzeln auszuwählen."
+    },
+    "mod:svgedit-merge-shades:points.0": {
+      "h": "1bf6504b3870",
+      "t": "In der Vorschau kannst du bewusste Unterschiede behalten, zum Beispiel einen dunkleren Farbton für einen Button im Hover-Zustand."
+    },
+    "mod:svgedit-merge-shades:points.1": {
+      "h": "9abf737128b1",
+      "t": "Escape bricht die Vorschau ab. Nach einer Zusammenführung stellt ein Undo jeden ursprünglichen Farbton wieder her."
+    },
+    "mod:svgedit-merge-shades:howTo": {
+      "h": "0528567dc3ca",
+      "t": "Wähle Merge shades im Menü von SVG-Edit. Deaktiviere die Gruppen, die du getrennt behalten möchtest, und wähle dann Merge."
     }
   }
 }

@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius：スラーガイド"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notesでは、確認した12か月のうち8か月でSibeliusのアップデートが記録されています。残りの4か月に小規模なパッチがなかったとは確認できないため、評価は付けていません。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "こちらの環境では試用版を有効化できず、Sibeliusの所要時間を計測できませんでした。"

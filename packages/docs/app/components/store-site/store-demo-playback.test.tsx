@@ -9,8 +9,14 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { attachVideo } from "../../../../mods/desktop/store/videoPlayback";
 import { useDemoSteps } from "./store-demo-kit";
-import { pickCentered, visibleShare, type Box } from "./store-demo-playback";
+import {
+  joinPlayback,
+  pickCentered,
+  visibleShare,
+  type Box,
+} from "./store-demo-playback";
 
 const box = (top: number, height = 400): Box => ({
   left: 0,
@@ -228,4 +234,64 @@ describe("one playing demo per page", () => {
     await settle();
     expect(state("a")).toBe("live:0:running");
   });
+});
+
+it("hands guide playback to the selected video, respects pause and releases it on unmount", async () => {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(
+        private readonly callback: (
+          entries: Partial<IntersectionObserverEntry>[],
+        ) => void,
+      ) {}
+      observe(target: Element) {
+        this.callback([{ target, isIntersecting: true, intersectionRatio: 1 }]);
+      }
+      disconnect() {}
+    },
+  );
+  const create = (id: string) => {
+    const video = document.createElement("video");
+    video.dataset.testid = id;
+    const button = document.createElement("button");
+    let paused = true;
+    Object.defineProperty(video, "paused", { get: () => paused });
+    video.pause = () => {
+      paused = true;
+    };
+    video.play = async () => {
+      paused = false;
+    };
+    video.load = vi.fn();
+    const leave = attachVideo(
+      video,
+      "/clip.mp4",
+      button,
+      vi.fn(),
+      undefined,
+      joinPlayback,
+    );
+    return { video, button, leave };
+  };
+  layout({ a: 310, b: 680 });
+  const a = create("a");
+  const b = create("b");
+  try {
+    await settle(250);
+    expect([a.video.paused, b.video.paused]).toEqual([false, true]);
+    fireEvent.click(b.button);
+    await settle();
+    expect([a.video.paused, b.video.paused]).toEqual([true, false]);
+    fireEvent.click(b.button);
+    await scrollTo({ a: 620, b: 300 });
+    expect([a.video.paused, b.video.paused]).toEqual([true, true]);
+    b.leave?.();
+    await settle();
+    expect(a.video.paused).toBe(false);
+  } finally {
+    a.leave?.();
+    b.leave?.();
+    vi.unstubAllGlobals();
+  }
 });

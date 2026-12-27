@@ -10,7 +10,12 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const excelAlternatives: AlternativesGuide = {
   slug: "excel",
-  credits: [{ text: "Excel template: Microsoft" }],
+  credits: [
+    { text: "Excel template: Microsoft" },
+    {
+      text: "LibreOffice Calc recalculation picture: our test workbook in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
+    },
+  ],
   lead: "Your monthly sales report runs on an Excel macro. If you switch to a free spreadsheet, **will the macro still run** or will you have to rebuild it?",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
@@ -72,12 +77,21 @@ export const excelAlternatives: AlternativesGuide = {
   },
   apps: {
     libreoffice: {
+      keepsWindow: true,
       intro:
         "The spreadsheet in LibreOffice, a free office suite, and **the only free app here that tries to run Excel macros**.",
       slides: [
         {
           src: "/store-preview/guides/excel/dash-libreoffice.webp",
           alt: "The same Project Planner file open in LibreOffice Calc",
+        },
+        {
+          src: "/store-preview/guides/excel/calc-recalculate.webp",
+          width: 665,
+          height: 581,
+          alt: "LibreOffice Calc with our Margin workbook after the exchange rate change to 1.1: the Total margin and Visible net formulas have recalculated",
+          caption:
+            "Calc after the exchange rate changed to 1.1, with the totals recalculated.",
         },
       ],
       review: {

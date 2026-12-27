@@ -556,14 +556,6 @@
       "h": "b0f73bb1ab83",
       "t": "Die Simulation in FreeCAD mit angehobenem Werkzeug über der Aussparung und schmalen Streifen in den Ecken"
     },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "Bis einschließlich November 2026 fanden wir datierte SOLIDWORKS-Updates in fünf der zwölf Monate: Februar, April, Juli, September und November. Die übrigen sieben konnten wir nicht bestätigen, daher gibt es keine Bewertung."
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentliche Dokumentation"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
       "h": "6dbfc791ce67",
       "t": "SOLIDWORKS läuft nur unter Windows, daher können wir es nicht auf demselben Mac wie SolidCraft messen."

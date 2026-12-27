@@ -1134,6 +1134,8 @@ const zhCN = {
     photocraftIntro:
       "使用图层和蒙版编辑照片。通过 Agent-Native 为 PhotoCraft 添加一条可拖动的分隔线，滑动分隔线即可对比编辑后的照片与早期版本。",
     modDetail: {
+      modRequest: "可以对智能体说：“给 {{app}} 添加 {{mod}} 模组。”",
+      customizeQuestion: "我能自定义这个应用吗？",
       about: "关于 {{app}}",
       more: "更多 {{app}} 模组",
       alternativeInfo:
@@ -4228,8 +4230,6 @@ const zhCN = {
     sourceLink: "免费且开源",
   },
   speed: {
-    imageShrinkersTimed:
-      "我们用一张 5100 万像素的照片测试了 Squoosh 和 MAZANOKE 的速度，PNG 这一项决定了两款应用的速度评分。Squoosh 用了约 2 秒，MAZANOKE 用了约 1 分 45 秒，但 Squoosh 保留每一个像素，而 MAZANOKE 会减少颜色数量。如果不算这一项，Squoosh 会得 C，MAZANOKE 会得 A。我们测试的是 squoosh.app，而不是点击我们的“获取”按钮后安装的略有改动的版本。TinyPNG 没有参加这项测试。",
     pictureAppsTimed:
       "InvokeAI 和 ComfyUI 的速度评分只比较这两款应用，测试时在同一台 Mac 上使用同一个模型。即便如此，两款应用生成每张图片都至少用了一分钟。我们测试的 ComfyUI 来自其开发者 2026 年 12 月 16 日的公开代码，而不是点击我们的“获取”按钮后安装的修改版。Midjourney 没有参加这项测试。",
     separateTests:
