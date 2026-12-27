@@ -219,6 +219,16 @@ const pictures: Record<string, AppPicture[]> = {
       alt: "NoteCraft with a checklist, Hokusai’s Great Wave and a table of prints",
     },
   ],
+  zen: [
+    {
+      lead: true,
+      src: "/store-preview/apps/zen.webp",
+      width: 2176,
+      height: 1360,
+      credit: [works.blueMarble, works.earthrise],
+      alt: "Zen’s Split View with Blue Marble and Earthrise side by side and both tabs grouped in the sidebar",
+    },
+  ],
   brave: [
     {
       lead: true,

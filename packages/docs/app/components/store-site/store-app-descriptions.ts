@@ -47,10 +47,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "You can work without an account, but editing together in real time requires a paid plan. Your diagrams stay in this Agent-Native Desktop profile, so export a copy before switching computers.",
   ],
   zen: [
-    "Keep each project’s tabs in its own Firefox-based workspace. **Put a reference beside your draft in Split View, with up to four pages in one window**, or peek at a link in Glance without losing your place.",
-    "Zen offers to install the full uBlock Origin during setup, preselected when available. Each workspace can have its own container, so work and personal sign-ins stay apart while the spaces share your history and extensions.",
-    "Zen uses Firefox add-ons instead of Chrome extensions. There’s no Zen phone app, though Firefox on your phone can share bookmarks, passwords and history through the same Mozilla account.",
-    "Protected streaming sites had trouble playing video in Zen. Newer versions include a fix, which we haven’t tested.",
+    "You can **keep work and personal sign-ins separate** by giving each Zen workspace its own container. Your history and extensions are still shared.",
+    "Split View fits up to four pages in one window. For comparing two drafts on a laptop, start with just those two.",
+    "Zen uses Firefox add-ons instead of Chrome extensions. Setup offers the full uBlock Origin, preselected when available.",
+    "There’s no Zen phone app. Firefox on your phone can sync bookmarks, passwords and history through the same Mozilla account.",
+    "Zen says the release we reviewed couldn’t play protected video. We haven’t tried the fix in newer versions.",
   ],
   dbeaver: [
     "You can **work with PostgreSQL, MySQL and SQLite in one window**. DBeaver shows the results below your SQL, so you can change a filter and see which rows still match.",
@@ -349,6 +350,11 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  zen: [
+    "Group pinned tabs into sidebar folders",
+    "Preview a link in Glance without leaving the page",
+    "Send a site to a workspace you choose",
+  ],
   materialcraft: [
     "Start with a pattern from the library",
     "Rotate the 3D model beside the flat texture",
