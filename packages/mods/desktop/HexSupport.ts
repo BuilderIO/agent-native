@@ -1,5 +1,6 @@
 // @effect-diagnostics nodeBuiltinImport:off -- Electron main prepares Hex's private configuration and control directories.
 import * as NodePath from "node:path";
+
 import source from "../../../mods/hex/source.json" with { type: "json" };
 import {
   musicHomeEnv,
