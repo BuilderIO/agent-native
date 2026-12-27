@@ -45,8 +45,8 @@
       "t": "**여러 아트보드, 그라디언트 메시, 이미지 트레이싱을 사용해 한 파일에서 로고 세트를 완성할 수 있습니다.** VectorCraft에는 고객 검토용 링크가 없으며, 글로 설명한 내용을 바탕으로 그림을 그릴 수 없습니다."
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "t": "**PDF나 SVG로 결과물을 전달할 수 있다면 직접 사용할 그림을 만들 때 VectorCraft를 선택하세요.** 편집 가능한 .ai 파일이나 매일 사용하는 태블릿 작업에는 Illustrator를 계속 사용하세요."
+      "h": "7dc56ad27839",
+      "t": "**PDF 또는 SVG로 납품할 수 있다면 직접 로고, 아이콘, 포스터를 만들 때 VectorCraft를 선택하세요.** 도구와 단축키가 Illustrator와 비슷하고, 큰 지도 파일을 열 때는 Illustrator만큼 빠르면서 SVG 저장은 더 빨랐습니다.\n\n**편집 가능한 .ai 파일, 가변 글꼴 조절 기능 또는 매일 태블릿으로 작업해야 한다면 Illustrator를 계속 사용하세요.** VectorCraft는 아직 알파 버전이므로 백업을 보관하고, 납품 전에 내보낸 PDF나 SVG를 모두 확인하세요.\n\n다중 페이지를 지원하는 안정적인 무료 SVG 편집기를 찾는다면 Inkscape도 선택할 수 있습니다."
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -80,17 +80,21 @@
       "h": "12e23b8a62e5",
       "t": "**작업을 백업하고 태블릿을 먼저 테스트하세요.** 사용자들은 앱이 충돌하거나 클릭을 놓치고, 펜 압력이 반영되지 않는 획이 생긴다고 보고합니다."
     },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "t": "**텍스트와 내보내기 기능에서 알파 버전의 미흡한 점을 확인하세요.** 사용자들은 가변 글꼴 슬라이더가 없고, Illustrator에서 붙여넣은 텍스트가 줄별로 나뉘며, PDF에서 선 굵기가 고르지 않고, SVG에서 글꼴이 없으면 텍스트 뒤에 분홍색 상자가 생긴다고 보고합니다."
+    },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
       "t": "VectorCraft에서 초록색 돛에 앵커 포인트가 표시되고 오른쪽에 패널이 열린 범선 그림"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "t": "편집 중에도 경로가 유지된 VectorCraft 로고 그림."
+      "h": "43334330dc47",
+      "t": "VectorCraft의 Summit.svg에서 여러 겹의 산등성이와 목표 중간점에 맞춰 정렬된 태양을 보여 줍니다. 개별 벡터 경로는 Layers 패널에 그대로 보존되어 있습니다."
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "t": "편집 중에도 경로가 유지된 VectorCraft 로고 그림."
+      "h": "43334330dc47",
+      "t": "VectorCraft의 Summit.svg에서 여러 겹의 산등성이와 목표 중간점에 맞춰 정렬된 태양을 보여 줍니다. 개별 벡터 경로는 Layers 패널에 그대로 보존되어 있습니다."
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -188,6 +192,10 @@
       "h": "d41b98caee40",
       "t": "고객이 로고를 보기만 하거나 인쇄하면 된다면 PDF를 보내세요. 편집 가능한 .ai 파일을 원한다면 Illustrator에서 작업하세요."
     },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "t": "Agent-Native에는 내보내기 전에 아이콘을 다듬는 데 도움이 되는 읽기 전용 모드 두 가지가 있습니다. Compare gaps는 도형이 한 행이나 열에 놓일 때 어색한 간격을 표시하고, Flag fractional edges는 내보내기 배율에서 가장자리가 정수 픽셀 사이에 놓이는 도형의 윤곽을 표시합니다."
+    },
     "rev:vectorcraft:story:pen-tablet.heading": {
       "h": "16240e9f2126",
       "t": "사용 중인 펜 태블릿이 작동하나요?"
@@ -197,8 +205,8 @@
       "t": "**레터링이나 일러스트 작업을 옮기기 전에 태블릿을 테스트하세요.** VectorCraft 버그 트래커에는 클릭이 누락되거나 압력에 반응하지 않는 선이 생긴다는 보고가 있습니다. 한 Linux 사용자는 업데이트 후 문제가 해결됐다고 합니다."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "t": "저희는 태블릿을 직접 테스트하지 않았습니다. 마우스로 로고를 만드는 경우에는 이 문제가 훨씬 덜 중요합니다."
+      "h": "f1192d094d41",
+      "t": "태블릿은 직접 테스트하지 않았습니다. 사용자들은 Mac에서 레이어 순서 변경 단축키를 다시 지정해야 하고, 외피 변형 후 조절점이 멈추는 경우도 있다고 보고합니다. 먼저 작은 그림에서 자주 쓰는 단축키를 테스트하세요."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -211,6 +219,30 @@
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "위쪽 날개에 갈색 부분이 생긴 나비 트레이스 결과를 보여 주는 VectorCraft 0.25.3"
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "t": "타이포그래피, 인쇄용 파일, 자동화는 어떻게 처리하나요?"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "t": "**VectorCraft는 인쇄에 필요한 기본 기능을 제공하지만, 작업을 맡기기 전에 글꼴과 PDF를 테스트하세요.** PDF/X 내보내기, 재사용 가능한 텍스트 스타일, 별색 미리보기 기능을 지원합니다. 별색 미리보기에서는 인쇄하지 않고 시안 잉크만 따로 확인했습니다."
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "t": "사용자들은 가변 글꼴 슬라이더가 없고, 스타일이 적용된 Illustrator 텍스트를 붙여넣으면 별도 줄로 나뉘며, 내보낸 PDF에서도 선 굵기 변화가 고르지 않다고 보고합니다. SVG를 다시 불러오는 테스트에서는 글꼴이 없을 때 텍스트 뒤에 분홍색 상자가 생겼습니다."
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "t": "개발자 또는 AI 워크플로를 위해 VectorCraft의 별도 명령줄 앱에는 그림을 그리고 확인할 수 있는 "
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "t": "MCP 서버"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "t": "가 포함되어 있습니다. 서버를 실행하지 않고 코드를 확인했습니다."
     },
     "rev:vectorcraft:qa[0][0]": {
       "h": "610848c4fe20",
@@ -308,9 +340,21 @@
       "h": "6fc509635dc8",
       "t": "텍스트 스타일을 한 번 바꾸면 해당 스타일을 사용하는 모든 제목이 업데이트됩니다."
     },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "t": "VectorCraft는 SVG, PNG, PDF로 내보냅니다. Illustrator는 SVG와 PDF로 내보내며, Illustrator의 PNG 내보내기는 확인하지 못했습니다."
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "t": "두 앱 모두 인쇄 전에 별색을 각각 미리 볼 수 있습니다. VectorCraft의 별색 미리보기에서는 시안이 회색 음영으로 표시됩니다. 여기서 직접 인쇄해 보지는 않았습니다."
+    },
     "rev:vectorcraft:note:pdf-x-files-for-printers": {
       "h": "3bcdf40e51bf",
       "t": "VectorCraft는 PDF/X를 지원합니다. 사용할 버전은 인쇄소에 문의하세요."
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "t": "두 앱 모두 표면에 부드럽게 색을 섞는 그라디언트 메쉬를 지원합니다. VectorCraft의 그라디언트 메쉬는 직접 테스트하지 않았습니다."
     },
     "rev:vectorcraft:note:3d-shapes": {
       "h": "c3d561a849fd",
