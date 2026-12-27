@@ -117,8 +117,8 @@
       "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
     },
     "rev:figcraft:perf": {
-      "h": "366dd32ef431",
-      "t": "Si vous passez toute la journée d’un gros fichier à l’autre, **FigCraft vous fait gagner le plus de temps à l’ouverture**. Notre design s’est ouvert en environ 1.5 seconde dans FigCraft et en 12.6 secondes dans OpenPencil.\n\nFigCraft a aussi copié la page plus rapidement, mais l’écart était moindre pour l’exportation PNG. Figma et Agent-Native Design ne faisaient pas partie de ce test."
+      "h": "6799b1c35d63",
+      "t": "**FigCraft a été le plus rapide sur les trois tâches.** L'ouverture du design a pris 1,6 seconde dans FigCraft, 8,6 dans Agent-Native Design et 12,7 dans OpenPencil.\n\nLa copie de 70 objets a pris 0,6 seconde dans FigCraft, 4,5 dans OpenPencil et 21,8 dans Agent-Native Design, que nous réalisons. L'exportation d'un PNG a été plus serrée, entre 1,3 et 2 secondes.\n\nDesign avait déjà enregistré les 70 copies lorsqu'il a terminé de les dessiner. L'enregistrement manuel ensuite a pris 7,5 secondes supplémentaires dans FigCraft et 14,2 dans OpenPencil, y compris nos choix dans la fenêtre d'enregistrement."
     },
     "rev:figcraft:method[0][0]": {
       "h": "30bef1721906",
@@ -541,20 +541,12 @@
       "t": "Comment nous avons chronométré, avec chaque passage"
     },
     "gr:reviews/figcraft:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "Nous avons chronométré FigCraft et OpenPencil sans connexion Internet. Figma enregistre ses fichiers en ligne. Le temps mesuré aurait donc inclus ses serveurs et votre connexion."
+      "h": "75492a9ac3b9",
+      "t": "Nous avons chronométré FigCraft, OpenPencil et Agent-Native Design sans connexion Internet. Figma enregistre ses fichiers en ligne, son temps inclurait donc ses serveurs et votre connexion."
     },
     "gr:reviews/figcraft:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Non testé"
-    },
-    "gr:reviews/figcraft:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Design a exporté notre image de test, mais lorsqu'il a dupliqué 70 objets, certaines copies n'ont pas été enregistrées (58 sur 70 lors de notre premier essai, 57 lors du second). Cela ne laissait que deux tâches à comparer, et une note de vitesse en exige trois."
-    },
-    "gr:reviews/figcraft:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
     },
     "rev:figcraft:story:trip-card-layout.b[1].img[0].alt": {
       "h": "e7bd1411c2fd",

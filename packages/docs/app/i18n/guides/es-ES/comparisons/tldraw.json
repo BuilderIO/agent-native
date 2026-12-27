@@ -369,20 +369,20 @@
       "t": "Comparar alternativas a tldraw"
     },
     "orig:tldraw:perf.summary": {
-      "h": "fa984f3323bc",
-      "t": "**Es poco probable que la velocidad determine qué editor prefiere.** Excalidraw abrió los planos de asientos grandes un poco antes, mientras que tldraw permitió mover los asientos y deshacer el movimiento más rápido. Ambos obtuvieron una A."
+      "h": "919e9cc05505",
+      "t": "**tldraw y Excalidraw se sintieron rápidos.** Ninguno tardó más de un tercio de segundo en ninguna tarea. Restaurar 560 imágenes borradas tardó 0.31 segundos en tldraw y 0.08 en Excalidraw. Solo esa diferencia dejó a tldraw una nota por detrás. AFFiNE tardó 3.5 segundos en restaurar las imágenes, 7 segundos en moverlas y 12.1 segundos en agruparlas."
     },
     "orig:tldraw:perf.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Mediana total de ocho planos durante tres rondas · 26 de diciembre de 2026"
+      "h": "d647cce2abdc",
+      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
     },
     "orig:tldraw:perf.method": {
-      "h": "e60d07e3bf4a",
-      "t": "Creamos páginas de prueba locales independientes con tldraw 5.7.0 y Excalidraw 0.18.1. Ejecutamos ambos sin conexión en Chrome headless 159.0.8154.113, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada ronda incluyó ocho planos de asientos diferentes, con 3,240 asientos cada uno. La mayor diferencia se dio al mover los asientos: unos 72 milisegundos por plano de media. Antes de la prueba, acordamos considerar iguales las acciones de hasta 100 milisegundos, o 800 milisegundos en ocho acciones. Para cada tarea, sumamos las ocho esperas y tomamos el total intermedio de tres rondas."
+      "h": "52fbec5c8f89",
+      "t": "Abrimos las aplicaciones web públicas en Chrome 159.0.8154.113 en un Mac (Apple M4, 16 GB, macOS 27.2.1). Permanecimos sin iniciar sesión y desconectamos cada pestaña después de cargarla. Colocamos las mismas 560 imágenes pequeñas en un tablero en cada editor, usando Edgeless en AFFiNE. Tomamos el tiempo intermedio de tres rondas, alternando qué aplicación iba primero."
     },
     "orig:tldraw:perf.limits": {
-      "h": "25733268b72f",
-      "t": "Empezamos a contar al abrir el plano, comenzar a arrastrar los asientos seleccionados o pulsar Deshacer. Paramos cuando todo el plano estaba colocado y la página volvía a responder. Incluimos cualquier bloqueo de más de un segundo que comenzara en los dos segundos siguientes. Un segundo lector de IA revisó las 144 imágenes finales sin ver los nombres de las aplicaciones ni los tiempos y no encontró errores. Estos resultados no indican cuánto tardan en cargarse los sitios web ni cómo se siente dibujar a mano o trabajar en equipo."
+      "h": "af0b41ea4009",
+      "t": "Cronometramos cada atajo o arrastre hasta que todo el tablero mostrara el resultado y respondiera de nuevo. Comprobamos cada imagen por su patrón de color. Dimos la puntuación completa a quien terminara en un margen de 0.10 segundos respecto a la aplicación más rápida en cada tarea. Los tableros más pequeños pueden sentirse igual en las tres. No cronometramos la carga de los sitios, dibujar a mano ni trabajar en equipo."
     },
     "orig:tldraw:perf.evidence": {
       "h": "807d499e54d6",
@@ -589,24 +589,24 @@
       "t": "Hacker News, 2026"
     },
     "cmp:tldraw:trial.scope": {
-      "h": "9f0bf58f3fda",
-      "t": "Mediana del total de ocho gráficos en tres rondas · 26 de diciembre de 2026"
+      "h": "d647cce2abdc",
+      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "fa984f3323bc",
-      "t": "**Es poco probable que la velocidad determine qué editor prefieres.** Excalidraw abrió los planos de asientos grandes un poco antes, mientras que tldraw fue más rápido al mover los asientos y deshacer el movimiento. Ambos obtuvieron una A."
+      "h": "919e9cc05505",
+      "t": "**tldraw y Excalidraw se sintieron rápidos.** Ninguno tardó más de un tercio de segundo en ninguna tarea. Restaurar 560 imágenes borradas tardó 0.31 segundos en tldraw y 0.08 en Excalidraw. Solo esa diferencia dejó a tldraw una nota por detrás. AFFiNE tardó 3.5 segundos en restaurar las imágenes, 7 segundos en moverlas y 12.1 segundos en agruparlas."
     },
     "cmp:tldraw:trial.method": {
-      "h": "31eaef9c5223",
-      "t": "Integramos tldraw 5.7.0 y Excalidraw 0.18.1 en páginas de prueba locales separadas. Ejecutamos ambos sin conexión en Chrome 159.0.8154.113 en modo headless, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada ronda incluyó ocho planos de asientos distintos, con 3,240 asientos cada uno. La mayor diferencia se dio al mover los asientos: unos 72 milisegundos por plano de media. Antes de probar, acordamos considerar iguales las diferencias de hasta 100 milisegundos por acción, o 800 milisegundos en ocho acciones. Para cada tarea, sumamos las ocho esperas y tomamos el total intermedio de tres rondas. Empezamos a medir el tiempo al abrir el plano, empezar a arrastrar los asientos seleccionados o pulsar Undo. Paramos cuando todo el plano quedó en su sitio y la página volvió a responder. Incluimos cualquier bloqueo de más de un segundo que empezara en los dos segundos siguientes. Un segundo lector de IA revisó las 144 imágenes finales sin ver los nombres de las aplicaciones ni los tiempos y no encontró errores. Estos resultados no indican la velocidad de carga de los sitios web ni qué tal se dibuja a mano o se trabaja en equipo."
+      "h": "3db64b5809f0",
+      "t": "Abrimos las aplicaciones web públicas en Chrome 159.0.8154.113 en un Mac (Apple M4, 16 GB, macOS 27.2.1). Permanecimos sin iniciar sesión y desconectamos cada pestaña después de cargarla. Colocamos las mismas 560 imágenes pequeñas en un tablero en cada editor, usando Edgeless en AFFiNE. Tomamos el tiempo intermedio de tres rondas, alternando qué aplicación iba primero. Cronometramos cada atajo o arrastre hasta que todo el tablero mostrara el resultado y respondiera de nuevo. Comprobamos cada imagen por su patrón de color. Dimos la puntuación completa a quien terminara en un margen de 0.10 segundos respecto a la aplicación más rápida en cada tarea. Los tableros más pequeños pueden sentirse igual en las tres. No cronometramos la carga de los sitios, dibujar a mano ni trabajar en equipo."
     },
     "cmp:tldraw:trial.gn[tldraw]": {
-      "h": "0de84cabd37e",
-      "t": "Estas notas comparan solo los dos editores ejecutados en nuestras páginas de prueba. AFFiNE no formó parte de la prueba."
+      "h": "7ba1c703a94c",
+      "t": "Esta nota procede de un tablero con 560 imágenes en las aplicaciones web, sin conexión después de cargarlas."
     },
     "cmp:tldraw:trial.gn[Excalidraw]": {
-      "h": "0de84cabd37e",
-      "t": "Estas notas comparan solo los dos editores ejecutados en nuestras páginas de prueba. AFFiNE no formó parte de la prueba."
+      "h": "1fa614ade781",
+      "t": "Esta nota procede de un tablero con 560 imágenes en las aplicaciones web, sin conexión después de cargarlas. La clasificación utiliza nuestra prueba de plano de asientos."
     },
     "cmp:tldraw:qa[0][0]": {
       "h": "50ba8c8cc116",
@@ -696,14 +696,6 @@
       "h": "5f1009f86533",
       "t": "Sin registro público"
     },
-    "gr:alternatives/tldraw:AFFiNE:Performance.s": {
-      "h": "e12a24e15c53",
-      "t": "Probamos dos editores de dibujo dentro de nuestras propias páginas web. No ejecutamos el espacio de trabajo de AFFiNE en esas páginas."
-    },
-    "gr:alternatives/tldraw:AFFiNE:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "alt:tldraw:orig.slides[0].alt": {
       "h": "5a64374f2537",
       "t": "Una pizarra de tldraw titulada Cuando un vuelo se retrasa, con carriles de Operaciones, Tripulación y Pasajeros, cuadros de diagrama de flujo conectados, una paleta de estilos a la derecha y herramientas de dibujo en la parte inferior"
@@ -723,6 +715,22 @@
     "cmp:tldraw:fb[1].q[3].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "orig:tldraw:perf.short[112758cfd72b]": {
+      "h": "d1abb4983b9a",
+      "t": "Restaurar imágenes"
+    },
+    "orig:tldraw:perf.short[e464dca2128f]": {
+      "h": "1b01e2df47cb",
+      "t": "Mover imágenes"
+    },
+    "orig:tldraw:perf.short[d138e6af4b93]": {
+      "h": "b528e6d6f683",
+      "t": "Agrupar imágenes"
+    },
+    "cmp:tldraw:trial.gn[AFFiNE]": {
+      "h": "7ba1c703a94c",
+      "t": "Esta nota procede de un tablero con 560 imágenes en las aplicaciones web, sin conexión después de cargarlas."
     }
   }
 }

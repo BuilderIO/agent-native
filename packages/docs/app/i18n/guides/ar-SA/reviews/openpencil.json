@@ -97,8 +97,8 @@
       "t": "بطاقة عبارة Weekend مختلقة في OpenPencil. يؤدي تحديد شارة Boarding البرتقالية والنقر على علامة الزائد بجانب Fill إلى إضافة تعبئة رمادية تغطي اللون البرتقالي. التراجع من قائمة Edit يعيد اللون البرتقالي."
     },
     "rev:openpencil:perf": {
-      "h": "366dd32ef431",
-      "t": "إذا كنت تتنقل بين ملفات كبيرة طوال اليوم، **فإن FigCraft يوفر أكبر قدر من الوقت عند فتحها**. فُتح تصميمنا في FigCraft خلال نحو 1.5 ثانية، وفي OpenPencil خلال 12.6 ثانية.\n\nكما نسخ FigCraft الصفحة بسرعة أكبر، لكن الفارق كان أقل عند تصدير PNG. لم يشمل هذا الاختبار Figma أو Agent-Native Design."
+      "h": "6799b1c35d63",
+      "t": "**كان FigCraft هو الأسرع في المهام الثلاث كلها.** استغرق فتح التصميم 1.6 ثانية في FigCraft، و 8.6 في Agent-Native Design، و 12.7 في OpenPencil.\n\nاستغرق نسخ 70 عنصرًا 0.6 ثانية في FigCraft، و 4.5 في OpenPencil، و 21.8 في Agent-Native Design، وهو التطبيق الذي نصنعه. وكان تصدير PNG أقرب، إذ تراوح من 1.3 إلى 2 ثانية.\n\nكان Design قد حفظ النسخ السبعين كلها عند الانتهاء من رسمها. واستغرق الحفظ اليدوي بعد ذلك 7.5 ثانية إضافية في FigCraft و 14.2 في OpenPencil، بما في ذلك اختياراتنا في نافذة الحفظ."
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -569,20 +569,12 @@
       "t": "طريقة القياس وكل جولة"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "قِسنا الوقت الذي استغرقه FigCraft وOpenPencil من دون اتصال بالإنترنت. يحفظ Figma ملفاته عبر الإنترنت، لذا سيشمل وقته خوادمه واتصالك بالإنترنت."
+      "h": "75492a9ac3b9",
+      "t": "قسنا توقيت FigCraft و OpenPencil و Agent-Native Design دون اتصال بالإنترنت. ويحفظ Figma ملفاته عبر الإنترنت، لذا سيشمل زمنه خوادمه واتصالك."
     },
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "صدر Agent-Native Design صورة الاختبار الخاصة بنا، لكن عندما كرر 70 كائناً، لم يتم حفظ بعض النسخ (58 من 70 في محاولتنا الأولى، و57 في الثانية). ترك ذلك مهمتين فقط للمقارنة، بينما تحتاج درجة السرعة إلى ثلاث مهام."
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "غير مصنف"
     },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",

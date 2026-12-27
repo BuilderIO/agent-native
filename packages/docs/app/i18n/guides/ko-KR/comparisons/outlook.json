@@ -145,8 +145,8 @@
       "t": "Microsoft 365용 Thunderbird 계정 설정"
     },
     "alt:outlook:app:mailcraft.intro": {
-      "h": "c8276d2c6df9",
-      "t": "MailCraft는 무료 오픈 소스 메일 및 캘린더 앱입니다. 앱 및 모드에서 클래식 Outlook 레이아웃을 살펴볼 수 있습니다.\n\n개인 메일함을 연결하려면 MailCraft 데스크톱 앱을 다운로드하세요."
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft는 무료 오픈소스 메일 및 캘린더 앱입니다. Apps & Mods에서 고전적인 Outlook 레이아웃을 살펴볼 수 있습니다. Mac에서는 Get이 Mac edition을 빌드합니다.\n\n본인의 사서함을 연결하려면 MailCraft에서 데스크톱 앱을 다운로드해 직접 확인하세요. Mac edition에서는 실제 계정을 테스트하지 않았습니다."
     },
     "alt:outlook:app:mailcraft.slides[0].alt": {
       "h": "8fab026ebd3d",
@@ -289,8 +289,8 @@
       "t": "사본을 확인할 때까지 원본 .pst를 보관하고, **회사 계정에 의존하기 전에 메일을 보내 보세요**."
     },
     "alt:outlook:compat.table.caption": {
-      "h": "3d56ce53e34a",
-      "t": "MailCraft 데스크톱 .pst 가져오기는 시험하지 않았습니다. Agent-Native 버전은 표본 받은편지함을 엽니다. 자신의 .pst를 가져오려면 데스크톱 앱이 필요합니다."
+      "h": "0522e5c60099",
+      "t": "MailCraft의 데스크톱 .pst 가져오기는 시도하지 않았습니다. browser edition은 샘플 받은편지함을 엽니다. 본인의 .pst를 가져오려면 데스크톱 앱이 필요합니다."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -401,8 +401,8 @@
       "t": "Mac의 Outlook에서는 원하는 시간에 메시지를 받은 편지함으로 다시 가져올 수 있습니다. MailCraft에는 아직 다시 알림 버튼이 없지만 메시지에 알림을 설정할 수 있습니다. Thunderbird에서는 메시지 다시 알림 기능을 찾지 못했습니다. 메시지를 보관하거나 읽지 않은 상태로 둘 수 있습니다."
     },
     "cmp:outlook:row:send-later.note": {
-      "h": "85ea2e968b11",
-      "t": "Outlook for Mac에서는 이 기능을 Schedule Send라고 합니다. MailCraft는 예약 시간이 될 때까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 MailCraft를 다음에 열 때 메시지가 늦게 발송됩니다. Thunderbird의 Send Later는 메시지를 바로 보내지 않고 나중에 보내도록 저장합니다. 기본 앱에서는 시간을 직접 선택하는 옵션을 찾지 못했습니다."
+      "h": "8b78d209106a",
+      "t": "Outlook for Mac에서는 이를 Schedule Send라고 부릅니다. MailCraft는 예정 시각이 될 때까지 메시지를 컴퓨터에 보관합니다. 그때 앱이 닫혀 있으면 다음에 MailCraft를 열 때 메시지가 늦게 발송됩니다. Thunderbird의 Send Later는 지금 보내지 않고 나중에 보낼 메시지를 저장합니다. 여기 browser edition에서는 발송 시각을 선택하는 옵션을 찾지 못했습니다."
     },
     "cmp:outlook:row:other-mail.note": {
       "h": "cdab5eab1b26",
@@ -425,12 +425,12 @@
       "t": "Outlook for Mac은 인증서를 사용한 S/MIME을 지원합니다. MailCraft 데스크톱 앱에서는 메일에 서명하고 암호화할 수 있지만, 암호화된 메시지에 첨부된 파일은 아직 열거나 저장할 수 없습니다. Thunderbird에서도 메일에 서명하고 암호화할 수 있습니다. 먼저 직접 키나 인증서를 설정해야 합니다."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "105adee04cda",
-      "t": "Outlook for Mac에는 Windows .pst 보관 파일을 가져오는 명령이 있습니다. MailCraft 데스크톱 앱에서는 파일을 가져올 수 있지만 저장할 수는 없습니다. Agent-Native 버전에서는 가져올 수 없습니다. Thunderbird에서는 같은 Windows 컴퓨터에서 Outlook을 통해 가져옵니다. .pst 파일만으로는 가져올 수 없습니다."
+      "h": "dfa910bc614e",
+      "t": "Outlook for Mac은 Windows .pst 보관 파일을 가져오는 명령을 제공합니다. MailCraft의 데스크톱 앱은 파일을 가져올 수 있지만 저장할 수는 없습니다. 여기 browser edition은 가져올 수 없습니다. Thunderbird는 같은 Windows 컴퓨터에서 Outlook 자체를 통해 가져옵니다. .pst 파일만으로는 충분하지 않습니다."
     },
     "cmp:outlook:row:m365.note": {
-      "h": "86cff8cd373b",
-      "t": "MailCraft 데스크톱 앱은 연결할 수 있지만 회사가 먼저 승인해야 할 수 있습니다. Agent-Native 버전은 할 수 없습니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니 업무에 의존하기 전에 확인하세요."
+      "h": "0a52dcf350be",
+      "t": "MailCraft의 데스크톱 앱은 연결할 수 있지만 회사의 승인이 먼저 필요할 수 있습니다. 여기 browser edition은 연결할 수 없습니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 발송이 되는지 확인하지 않았으므로 업무에 사용하기 전에 직접 확인하세요."
     },
     "cmp:outlook:row:outlook-com.note": {
       "h": "dbd2374a1458",
@@ -561,8 +561,8 @@
       "t": "MailCraft의 Agent-Native 버전은 내 이메일과 연동되나요?"
     },
     "cmp:outlook:qa[3][1]": {
-      "h": "2825e4b222b2",
-      "t": "**샘플 메일을 열 수 있고, 이 컴퓨터에 저장한 메일도 읽을 수 있습니다.** 로컬 .eml 또는 .mbox 파일을 가져와 여기서 읽을 수 있습니다. 실시간 받은 편지함에 연결하거나 메일을 보내고 받을 수 없으며 .pst 파일도 열 수 없습니다. 실시간 계정을 사용하려면 무료 MailCraft 데스크톱 앱을 다운로드하세요."
+      "h": "4108cf6a0478",
+      "t": "**샘플 메일을 열고 이 컴퓨터에 저장된 메일을 읽을 수 있습니다.** 로컬 .eml 또는 .mbox 파일을 가져와 여기서 읽을 수 있습니다. 실시간 받은편지함에 연결하거나 메일을 보내고 받거나 .pst 파일을 열 수는 없습니다. Mac에서는 대신 Get이 Mac edition을 빌드합니다. Mac edition에서는 실제 계정을 테스트하지 않았으므로 실시간 계정은 무료 데스크톱 앱을 직접 확인하세요."
     },
     "cmp:outlook:qa[3][2]": {
       "h": "b41f2610de6c",

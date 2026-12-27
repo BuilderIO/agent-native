@@ -97,8 +97,8 @@
       "t": "OpenPencil上の架空のWeekend ferryカード。オレンジ色のBoardingバッジを選択してFillの横のプラスをクリックすると、オレンジを覆うグレーの塗りが追加されます。EditメニューのUndoでオレンジに戻ります。"
     },
     "rev:openpencil:perf": {
-      "h": "366dd32ef431",
-      "t": "大きなファイルを一日中切り替えて使うなら、**開くときにFigCraftが最も時間を節約できます**。今回のデザインはFigCraftで約1.5秒、OpenPencilで12.6秒で開きました。\n\nFigCraftはページの複製も速かったものの、PNGの書き出しでは差が縮まりました。このテストではFigmaとAgent-Native Designは対象外です。"
+      "h": "6799b1c35d63",
+      "t": "**FigCraftが3つの作業すべてで最も速かったです。** デザインを開く時間はFigCraftで1.6秒、Agent-Native Designで8.6秒、OpenPencilで12.7秒でした。\n\nオブジェクト70個のコピーはFigCraftで0.6秒、OpenPencilで4.5秒、私たちが作っているAgent-Native Designで21.8秒かかりました。PNGへのエクスポートは1.3秒から2秒と、差が小さくなりました。\n\nDesignはコピーの描画が終わった時点で、すでに70個すべてのコピーを保存していました。その後手動で保存する場合は、保存ウィンドウでの選択時間を含めて、FigCraftではさらに7.5秒、OpenPencilでは14.2秒かかりました。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "30bef1721906",
@@ -569,20 +569,12 @@
       "t": "計測方法と全実行結果"
     },
     "gr:reviews/openpencil:Figma:Performance.s": {
-      "h": "98bfb9f72a50",
-      "t": "FigCraft と OpenPencil はインターネット接続を切って計測しました。Figma はファイルをオンラインに保存するため、計測時間にはサーバーと接続状況が影響します。"
+      "h": "75492a9ac3b9",
+      "t": "インターネット接続なしでFigCraft、OpenPencil、Agent-Native Designを測りました。Figmaはファイルをオンラインで保存するため、その時間にはサーバーとあなたの接続が含まれます。"
     },
     "gr:reviews/openpencil:Figma:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未検証"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "14c0a670aa49",
-      "t": "Agent-Native Designはテスト画像を書き出せましたが、70個のオブジェクトを複製した際に一部のコピーが保存されませんでした(1回目は70個中58個、2回目は57個)。そのため比較できる作業が2つしか残らず、速度評価には3つ必要です。"
-    },
-    "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
     },
     "rev:openpencil:slides[0].credit.text": {
       "h": "4d0b5206c28b",

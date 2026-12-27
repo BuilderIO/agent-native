@@ -701,8 +701,8 @@
       "t": "アプリからプレゼンテーションを行う"
     },
     "app:mailcraft:overview": {
-      "h": "cae0aead943b",
-      "t": "MailCraft を開くと、サンプルのメール、予定、連絡先、タスクが表示されます。.eml または .mbox ファイルとして保存したメールをインポートできます。このバージョンは Gmail や Outlook のアカウントに直接接続できません。MailCraft の別のデスクトップアプリなら接続できます。"
+      "h": "d90354d17ad5",
+      "t": "Macでは、Getであなたのコンピューター上にMailCraftのMac editionが構築されます。それ以外の環境では、Getでサンプルのメール、予定、連絡先、タスクと、インポート用の.emlファイルや.mboxファイルとして保存されたメールとともにbrowser editionが開きます。browser editionはライブのGmailアカウントやOutlookアカウントに接続できません。"
     },
     "app:mailcraft:features.0": {
       "h": "e509163a580c",

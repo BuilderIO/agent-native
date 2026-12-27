@@ -38,7 +38,7 @@ const frFR = {
       "google-docs":
         "Révise une copie dans WordCraft avec le suivi des modifications. Si ton équipe travaille en temps réel, vérifie cette fonction avant de migrer.",
       outlook:
-        "MailCraft ouvre une boîte de réception de démonstration hors ligne. Essaie de lire et de trier les messages sans compte réel.",
+        "MailCraft rassemble courriels, rendez-vous, contacts et tâches dans une seule fenêtre. L'édition navigateur ouvre une boîte de réception d'exemple hors ligne, ce qui vous permet d'explorer la mise en page sans connecter votre compte. Sur un Mac, Get installe l'édition Mac.",
       figma:
         "Ouvre un fichier Figma dans OpenPencil. Dans FigCraft, relie deux écrans pour créer un prototype interactif avant de transférer une bibliothèque partagée.",
       "google-photos":
@@ -930,7 +930,7 @@ const frFR = {
       "notecraft-find-broken-links":
         "Trouvez les liens vers des pages manquantes dans la partie du carnet où vous cherchez.",
       "mailcraft-split-inbox":
-        "Essayez les onglets Direct et Lists dans la boîte d’exemple de MailCraft. Vous pouvez importer des fichiers .eml et .mbox enregistrés, mais vous ne pouvez pas connecter une boîte active ici.",
+        "Essayez les onglets Direct et Lists dans la boîte de réception d'exemple de MailCraft. Sur un Mac, quittez MailCraft avant d'ajouter ce mod ; il reconstruit l'application. Vous pouvez importer des fichiers .eml et .mbox enregistrés dans l'édition navigateur, mais vous ne pouvez pas y connecter une boîte de réception active.",
       "mailcraft-check-audience":
         "Met en évidence les destinataires ajoutés depuis la réponse précédente ainsi que les vérifications d'adresses externes et sosies dans Répondre à tous.",
       "figcraft-explode-layers":
@@ -1412,7 +1412,7 @@ const frFR = {
       notecraft:
         "Écrivez et dessinez vos notes. Vos pages restent dans l’application.",
       mailcraft:
-        "Essayez avec des e-mails d'exemple ou importez vos fichiers .eml et .mbox enregistrés.",
+        "Essayez les courriels d'exemple ou importez des fichiers .eml et .mbox enregistrés. Sur un Mac, Get installe l'édition Mac.",
       artcraft: "Créez des images et des vidéos par IA.",
       anicraft: "Animez des dessins vectoriels 2D.",
       fontcraft: "Comparez et organisez les polices.",
@@ -4556,7 +4556,7 @@ const frFR = {
     databaseAppsTimed:
       "Nos notes de vitesse pour drawDB et ChartDB comparent uniquement ces deux applications, avec une seule base de données inventée de 2 000 tables. Les deux tournaient dans le navigateur à partir de copies sur un Mac. dbdiagram.io ne faisait pas partie de ce test.",
     mailAppsTimed:
-      "Nos notes de vitesse pour MailCraft et Thunderbird comparent uniquement ces deux applications, sous Linux, avec 100 000 messages fictifs. Nous avons chronométré l’application de bureau de MailCraft, pas la version web installée depuis cette page. Outlook ne faisait pas partie de ce test.",
+      "Nos notes de vitesse pour MailCraft et Thunderbird ne comparent que ces deux applications, sur Linux, avec 100 000 messages fictifs. Nous avons chronométré l'application de bureau de MailCraft sur Linux. Outlook ne faisait pas partie de ce test.",
     noteAppsTimed:
       "Nos notes de vitesse pour AppFlowy et AFFiNE comparent uniquement ces deux applications, avec de longs documents inventés sur le même Mac. Notion ne faisait pas partie de ce test.",
   },

@@ -38,7 +38,7 @@ const esES = {
       "google-docs":
         "Revisa una copia en WordCraft con el control de cambios. Si tu equipo edita en tiempo real, comprueba esa función antes de cambiar.",
       outlook:
-        "MailCraft abre una bandeja de ejemplo sin conexión. Puedes probar a ordenar y leer mensajes sin usar una cuenta real.",
+        "MailCraft reúne el correo, las citas, los contactos y las tareas en una sola ventana. La edición para navegador abre una bandeja de entrada de ejemplo sin conexión, para que puedas explorar el diseño sin conectar tu cuenta. En un Mac, Get crea la edición para Mac.",
       figma:
         "Abre un archivo de Figma en OpenPencil. En FigCraft, enlaza dos pantallas en un prototipo interactivo antes de migrar una biblioteca compartida.",
       "google-photos":
@@ -927,7 +927,7 @@ const esES = {
       "notecraft-find-broken-links":
         "Encuentra enlaces a páginas que faltan en la parte del cuaderno en la que buscas.",
       "mailcraft-split-inbox":
-        "Prueba las pestañas Direct y Lists en la bandeja de ejemplo de MailCraft. Puedes importar archivos .eml y .mbox guardados, pero aquí no puedes conectar una bandeja en directo.",
+        "Prueba las pestañas Direct y Lists en la bandeja de entrada de ejemplo de MailCraft. En un Mac, sal de MailCraft antes de añadir este mod; reconstruye la aplicación. Puedes importar archivos .eml y .mbox guardados en la edición para navegador, pero aquí no puedes conectar una bandeja de entrada activa.",
       "mailcraft-check-audience":
         "Resalta los destinatarios añadidos desde la respuesta anterior junto con las comprobaciones de direcciones externas y similares en Responder a todos.",
       "figcraft-explode-layers":
@@ -1396,7 +1396,7 @@ const esES = {
       notecraft:
         "Escribe y dibuja notas. Tus páginas se quedan en la aplicación.",
       mailcraft:
-        "Prueba con correo de muestra o importa archivos .eml y .mbox guardados.",
+        "Prueba el correo de ejemplo o importa archivos .eml y .mbox guardados. En un Mac, Get crea la edición para Mac.",
       artcraft: "Crea imágenes y vídeos con IA.",
       anicraft: "Anima vectores 2D.",
       fontcraft: "Compara y organiza fuentes.",
@@ -4521,7 +4521,7 @@ const esES = {
     databaseAppsTimed:
       "Nuestras notas de velocidad de drawDB y ChartDB comparan solo esas dos aplicaciones, con una única base de datos inventada de 2000 tablas. Ambas se ejecutaron en el navegador desde copias en un Mac. dbdiagram.io no formó parte de esa prueba.",
     mailAppsTimed:
-      "Nuestras notas de velocidad de MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux y con 100.000 mensajes inventados. Medimos la aplicación de escritorio de MailCraft, no la edición web que se instala desde aquí. Outlook no formó parte de esa prueba.",
+      "Nuestras notas de velocidad para MailCraft y Thunderbird comparan solo esas dos aplicaciones, en Linux, con 100,000 mensajes inventados. Cronometramos la aplicación de escritorio de MailCraft en Linux. Outlook no estaba en esa prueba.",
     noteAppsTimed:
       "Nuestras notas de velocidad de AppFlowy y AFFiNE comparan solo esas dos aplicaciones, con documentos largos inventados en el mismo Mac. Notion no formó parte de esa prueba.",
   },
