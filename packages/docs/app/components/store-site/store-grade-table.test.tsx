@@ -945,6 +945,8 @@ it("credits only the original row, including when the app is an alternative else
     // oracle-change: Arc shut down before the migration check and gets no reference credit.
     const reference =
       // oracle-change: Skydive has no grades, including reference credit.
+      // oracle-change: Wispr Flow also has no reference credit.
+      guide.slug !== "wispr-flow" &&
       guide.slug !== "openai-skydive" &&
       guide.slug !== "arc" &&
       guide.slug !== "tinypng" &&
