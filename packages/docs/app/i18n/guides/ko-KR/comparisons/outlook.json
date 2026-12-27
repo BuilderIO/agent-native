@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "t": "Thunderbird는 여러 계정을 한 번에 사용할 수 있는 무료 메일 및 캘린더 앱입니다. MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본 메뉴를 되살립니다.\n\n**Thunderbird나 MailCraft로 회사 메일과 예전 Outlook 보관 파일을 처리할 수 있을까요?**"
+      "h": "53a5b4d4851f",
+      "t": "**Outlook을 떠날까 고민 중이신가요? Thunderbird나 MailCraft로 업무 메일과 이전 Outlook 보관 파일을 관리할 수 있을까요?** Thunderbird는 여러 계정을 한 번에 사용할 수 있는 무료 메일 및 캘린더 앱입니다. MailCraft는 클래식 Outlook의 폴더, 읽기 창, 리본을 다시 제공합니다."
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -617,8 +617,8 @@
       "t": "아직 시험할 수 없음"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "ada522ea7df9",
-      "t": "Outlook은 시간을 측정하지 않았습니다. 메일 테스트에는 계정 없이 임의로 만든 메시지를 사용했습니다."
+      "h": "a2a1a628d6db",
+      "t": "Outlook의 속도는 측정하지 않았습니다. 메일 테스트는 Linux에서 진행했으며, Microsoft는 Windows와 Mac용 데스크톱 Outlook 앱을 제공합니다."
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
       "h": "51e3a01219f2",

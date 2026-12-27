@@ -9,8 +9,8 @@
       "t": "2026年12月にLinuxでテスト。Macでは起動していません"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkTextは無料のMarkdownエディターです。Typoraのような、すっきりした画面で書けるツールを無料で使いたい方に向いています。4年の空白を経て、再びアップデートが行われています。"
+      "h": "c802f1f3b73d",
+      "t": "MarkTextは、Typoraによく似た無料のMarkdownエディターです。**お金をかけずに、すっきりした画面で文章を書きたい**人に向いています。4年間の休止を経て、再び更新されています。"
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -337,8 +337,8 @@
       "t": "Hacker News、2021年"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "MacのコマンドラインチェックではTyporaは受け入れられ、MarkTextは拒否されました。MarkTextのリリースノートによると、Mac版には署名がありません。"
+      "h": "f0f32b8beb83",
+      "t": "Mac本体のコマンドラインチェックでは、Typoraは受け入れられましたが、MarkTextは拒否されました。Mac版には署名がありません。"
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "MarkTextはPlantUML形式の図をウェブ上のサーバーに送って描画します。サーバーは選択できます。"
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "MarkTextのガイドには33種類のテーマが掲載されています。"
+      "h": "e77593449800",
+      "t": "MarkTextには33種類のテーマがあります。"
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

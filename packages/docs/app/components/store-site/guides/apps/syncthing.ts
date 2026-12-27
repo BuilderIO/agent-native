@@ -350,7 +350,7 @@ export const syncthing: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Syncthing is a good fit if you use Dropbox mostly to move files between your own computers.** Keep Dropbox if clients need to open a link in a browser or you want to reach your files when your computers are off.",
+      "**Can you leave Dropbox and still get at your files when your computers are off?** Keep Dropbox if clients need to open a link in a browser.",
     good: [
       "**Your files stay local.** Each device keeps its own copy. You can edit files offline and sync later.",
       "**You supply the storage.** Syncthing is free and needs no account. Your drives set the limit, and Syncthing says the files are encrypted in transit.",

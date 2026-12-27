@@ -19,7 +19,7 @@ export const memos: AppGuide = {
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
   verdict: {
     intro:
-      "Memos collects short notes and checklists in a searchable feed. Running it yourself puts you in charge of **keeping your notes available and backed up**.",
+      "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -287,7 +287,7 @@ export const memos: AppGuide = {
           href: "https://news.ycombinator.com/item?id=41690522",
         },
         {
-          text: "Why does Apple Notes do this on desktop? If you use tables, the last few rows start to fade away. This happens for every table used in every single note. This issue has been in existence for at least 4 years now.",
+          text: "If you use tables, the last few rows start to fade away. This happens for every table used in every single note.",
           emphasis: "the last few rows start to fade away",
           source: "Bluesky, April 2024",
           href: "https://bsky.app/profile/luciusnite.com/post/3kq7km7inra2c",

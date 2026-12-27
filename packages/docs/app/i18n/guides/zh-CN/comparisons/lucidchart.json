@@ -1,44 +1,44 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "d752135c8237",
-      "t": "**如果需要付费导出 Visio 文件**，或有些图表不能承担重做的成本，就继续使用 Lucidchart。新项目可以选择符合您绘图习惯的免费编辑器。"
+      "h": "3d48a82eea24",
+      "t": "客户想继续编辑你用 Lucidchart 制作的图表。**你能把它移到免费的编辑器中吗**，而不用从头重画？"
     },
     "alt:lucidchart:overview": {
       "h": "72f5856618fb",
       "t": "Excalidraw 适合团队一起画草图；Mermaid Live Editor 则能把可纳入代码管理的文本转换成图表。数据库表格可以用 drawDB；要制作发给客户的正式图表，可以用 draw.io。"
     },
     "alt:lucidchart:orig.intro": {
-      "h": "fbc0c9dfda71",
-      "t": "Lucidchart 是一款网页应用，适合团队制作各种精致图表。"
+      "h": "79cd20d336ea",
+      "t": "Lucidchart 可让团队在浏览器中使用**规范图形并实时协作编辑**。导出为 Visio 文件需要付费套餐。"
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "33b8950fdd71",
-      "t": "Lucidchart 是这里功能全面、完成度高的选择，提供正式的图标包和团队实时协作。不过，我们提到的相关信息都来自 Lucid 自己的页面和用户。"
+      "h": "208d8f497f95",
+      "t": "Lucidchart 是这里打磨得最完善、功能最全面的选择，提供**规范图标包和团队实时协作编辑**。不过，我们对它的所有评价都来自 Lucid 自己的页面和用户。"
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
       "t": "**精致图标可直接拖入图表。** Lucidchart 列出了流程图和云系统图标库，有用户也称赞其内置的 AWS 图标。部分图标库需要付费方案。"
     },
     "alt:lucidchart:orig.rev.good[1]": {
-      "h": "d684fa7529a4",
-      "t": "**可以用数据自动绘制图表。** Lucid 的指南称，即使使用免费方案，也能将电子表格导入组织结构图，或读取数据库结构并绘制成表格。"
+      "h": "392b5e94b650",
+      "t": "**数据可以帮你绘制图表。**即使使用免费套餐，你也可以将电子表格转换为组织结构图，或将数据库结构导入为表格。"
     },
     "alt:lucidchart:orig.rev.good[2]": {
-      "h": "bcfaa9a87474",
-      "t": "**团队可以针对具体步骤发表评论。** Lucid 的指南介绍了实时编辑，以及固定在图形上的评论，适合正式评审。"
+      "h": "b6a136ce81da",
+      "t": "**团队成员可以针对具体步骤发表评论。**大家一起编辑时，审核者可以在需要修改的形状上添加评论。"
     },
     "alt:lucidchart:orig.rev.bad[0]": {
       "h": "22bf4c692b9c",
       "t": "**免费方案最多只能编辑三个图表**，经常使用就需要付费。"
     },
     "alt:lucidchart:orig.rev.bad[1]": {
-      "h": "983ff7e0b82a",
-      "t": "**版本历史需要额外付费。** Lucid 的方案对比表显示，只有 Team 方案及更高级别的方案才提供此功能。"
+      "h": "26d77b19b622",
+      "t": "**版本历史需要额外付费。**你需要 Team 套餐或更高级别的套餐。"
     },
     "alt:lucidchart:orig.rev.bad[2]": {
-      "h": "739b93e11bab",
-      "t": "**离线工作需要提前安排。** Lucid 表示，断网前要先打开图表并保持标签页开启；离线时无法打开其他图表。"
+      "h": "33c3d53fff01",
+      "t": "**离线工作需要提前安排。**断开网络前先打开图表，并保持该标签页打开。离线时无法打开其他图表。"
     },
     "alt:lucidchart:orig.rev.q[0].text": {
       "h": "0d2c2c42fee0",
@@ -113,8 +113,8 @@
       "t": "Lucid 的 Lucidchart 指南"
     },
     "alt:lucidchart:app:excalidraw.intro": {
-      "h": "6308c2b6548a",
-      "t": "Excalidraw 是一款免费的浏览器白板，适合一起绘制流程草图。"
+      "h": "d194db1d7614",
+      "t": "Excalidraw 是一款免费的浏览器白板，适合**一起绘制流程**。"
     },
     "alt:lucidchart:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -169,12 +169,12 @@
       "t": "Hacker News，2026"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].text": {
-      "h": "bca7e4bb8847",
-      "t": "用 Excalidraw，我可以接受设计做到够用就好。"
+      "h": "17507e468d6e",
+      "t": "我经常在不同的数字白板之间切换，也常发现 Excalidraw 是我随手就会选的工具。"
     },
     "alt:lucidchart:app:excalidraw.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk，2025"
     },
     "alt:lucidchart:app:excalidraw.rev.q[2].text": {
       "h": "8e545af6db08",
@@ -233,8 +233,8 @@
       "t": "Excalidraw 的方案"
     },
     "alt:lucidchart:app:mermaid.intro": {
-      "h": "d34fa0a3dae2",
-      "t": "Mermaid Live Editor 适合经常更新的图表。编辑文本后，免费编辑器会自动重新排列图表。"
+      "h": "0a3dd2e030ff",
+      "t": "Mermaid Live Editor 适合**经常更新的图表**。编辑文本后，这款免费编辑器会自动为您重新排布图形。"
     },
     "alt:lucidchart:app:mermaid.slides[0].alt": {
       "h": "004050f73a27",
@@ -345,8 +345,8 @@
       "t": "Lucid 的计划"
     },
     "alt:lucidchart:app:drawdb.intro": {
-      "h": "d53ce33f24c1",
-      "t": "选择 drawDB，即可免费排列数据库表并生成 SQL。"
+      "h": "d9a8f882cd51",
+      "t": "选择 drawDB，可免费**设计数据库表并生成 SQL**。"
     },
     "alt:lucidchart:app:drawdb.slides[0].alt": {
       "h": "7011cd84bfa8",
@@ -457,8 +457,8 @@
       "t": "drawDB 的价格和常见问题"
     },
     "alt:lucidchart:app:drawio.intro": {
-      "h": "6b60041bebba",
-      "t": "draw.io 提供免费的正式图表模板和形状库。如果要从 Lucidchart 转移内容，可以试试 VSDX 格式的副本。"
+      "h": "3d2c3b1f8440",
+      "t": "draw.io 提供**免费模板和图形库**，适合绘制规范图表。如果要从 Lucidchart 搬移作品，可以试试 VSDX 副本。"
     },
     "alt:lucidchart:app:drawio.rev.intro": {
       "h": "7a4f955f77ac",
@@ -537,8 +537,8 @@
       "t": "你的 Lucidchart 图表能打开吗？"
     },
     "alt:lucidchart:compat.body": {
-      "h": "bfa74c35412d",
-      "t": "**迁移时要做好返工的准备。**在 draw.io 中，你可以尝试复制并粘贴图表。反向迁移时，Lucidchart 可以导入 draw.io 文件，但要编辑这些文件需要付费方案。反向迁移 Mermaid 也需要付费方案，而且 Lucidchart 列出的 11 种 Mermaid 类型不包括泳道图。"
+      "h": "51f47e967583",
+      "t": "**迁移后可能需要做一些调整。**你可以试试把图表粘贴到 draw.io 中，不过我们还没有测试过这种方法。\n\nLucidchart 可以导入 draw.io 文件，但要编辑这些文件或重新导入 Mermaid 图表，你需要付费套餐。Lucidchart 列出的 11 种 Mermaid 类型中没有泳道图。"
     },
     "alt:lucidchart:compat.evidence": {
       "h": "4ef987618562",
@@ -597,8 +597,8 @@
       "t": "可以读取 SQL 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "a2b2b2887828",
-      "t": "Lucidchart 导出的 SQL 不包含表之间的关系，因此请保留图表以便重新连接表。我们在这里打开了 10 个公开发布的示例数据库 SQL 文件中的 5 个，并为每个文件选择了对应的数据库类型（仅测试打开）。另外 5 个文件因语法错误而无法打开，错误通常出现在 CREATE TABLE 以外的语句中。我们没有测试 Lucidchart 创建的 SQL 导出文件。也请检查是否缺少视图。导入后，一个 PostgreSQL 文件中的视图没有保留下来。"
+      "h": "478385f6bc91",
+      "t": "Lucidchart 的 **SQL 导出会遗漏关系**，因此请保留图表，以便重新连接表。我们在这里打开了 10 个已发布的示例数据库 SQL 文件中的 5 个；每个文件都选择了对应的数据库类型（仅打开）。另外 5 个因语法错误而无法打开，错误通常出现在 CREATE TABLE 之后的语句中。我们没有测试 Lucidchart 生成的 SQL 导出。也请检查是否缺少视图。导入后，一个 PostgreSQL 文件中的视图没有保留下来。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,16 +609,64 @@
       "t": "未检查"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "84f2c1cc5113",
-      "t": "10 个 VSDX 文件均已打开，但 draw.io 将其中两个文件里的直撇号改成了角分符号。另一次测试中，10 个较旧的 VDX 文件里有 0 个能打开。我们没有测试复制粘贴或 JSON。"
+      "h": "b07513f8abfc",
+      "t": "全部 10 个 VSDX 文件都能打开，但 draw.io 将其中两个文件里的直撇号改成了角分符号。在另一项单独测试中，**10 个较旧 VDX 文件中有 0 个能打开**。我们没有测试复制和粘贴或 JSON。"
+    },
+    "orig:lucidchart:plans": {
+      "h": "6983b5378e41",
+      "t": "Lucidchart 免费套餐允许您**编辑三个图表**。"
+    },
+    "orig:lucidchart:guideLink": {
+      "h": "41918947e2aa",
+      "t": "查看 Lucidchart 的替代工具"
+    },
+    "orig:lucidchart:ch[0].fit": {
+      "h": "2323f7304df6",
+      "t": "适合每天交换 Visio 文件的办公室"
+    },
+    "orig:lucidchart:ch[1].fit": {
+      "h": "da34e12f32ef",
+      "t": "适合在 Mac 上精确绘图"
+    },
+    "orig:lucidchart:perf.summary": {
+      "h": "d4f91266d8ec",
+      "t": "Excalidraw 在三项任务中都更快。重新排布大型座位图时，**撤销操作带来的差异最大**。在 Excalidraw 中每张图约耗时 0.17 秒，在 draw.io 中约耗时 0.37 秒。"
+    },
+    "orig:lucidchart:perf.scope": {
+      "h": "289b1890d2c8",
+      "t": "三轮测试中八张座位图的耗时中位数 · 2026年12月26日"
+    },
+    "orig:lucidchart:perf.method": {
+      "h": "0614264b7f17",
+      "t": "2026年12月26日，我们在自己的测试页面中运行了本地完整版本的 draw.io 33.0.9 网页编辑器和 Excalidraw 0.18.1 离线版。测试使用一台配备 10 个 CPU 核心、16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini，搭载无头 Chrome 159.0.8154.113。我们交替安排两款编辑器的测试顺序。每项显示的耗时都是三轮总耗时的中间值，每轮包含八张图表。每张图表相差不超过 100 毫秒时，我们视为持平，因此只有撤销操作让 draw.io 失分。"
+    },
+    "orig:lucidchart:perf.limits": {
+      "h": "3671d4a8d5a1",
+      "t": "在一张有 3,240 个座位的图表上，Excalidraw 打开图表快约 31 毫秒，移动所有座位快约 49 毫秒。第一轮中，Excalidraw 的两次撤销各耗时约 0.4 秒。我们保留了这两次结果。每项操作都从开始计时，直到图表完成显示且页面再次响应。拖动计时前，我们先选中了座位。打开图表时，Chrome 会询问是否离开已编辑的 draw.io 图表。我们自动确认了提示；在单独检查中，每条提示约耗时 11 毫秒，不影响评分。Lucidchart 未参与此测试。这些结果不涵盖托管服务、draw.io 桌面应用，也不适用于包含文本和连接线的图表。"
+    },
+    "orig:lucidchart:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:lucidchart:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "打开图表"
+    },
+    "orig:lucidchart:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "移动座位"
+    },
+    "orig:lucidchart:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "撤销移动"
     },
     "cmp:lucidchart:gridIntro": {
       "h": "cc82b211b3bf",
       "t": "**请确认如何将图表发回。**Lucidchart 在付费方案中提供 Visio 导出。在 draw.io 中，这项导出功能需要 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
-      "h": "ab992391d735",
-      "t": "如果你的图表从对话开始，而且速度比精致度更重要，可以切换到 Excalidraw。\n\n如果图表要放进文档或代码中，而且经常修改，可以切换到 Mermaid Live Editor。\n\n如果你主要设计数据库，可以切换到 drawDB。\n\n如果你要用模板制作正式图表，可以选择 draw.io。分享前请检查导入的标签。\n\n**如果你的团队共用一套正式图表库**、需要其云服务和商务图标，或经常交换 Visio 文件，就继续使用 Lucidchart。"
+      "h": "9308646866c9",
+      "t": "如果您的图表从讨论中开始，而且速度比精致外观更重要，可以切换到 Excalidraw。\n\n如果您的图表需要放进文档或代码中，并且经常变动，可以切换到 Mermaid Live Editor。\n\n如果您主要设计数据库，可以切换到 drawDB。\n\n使用 draw.io 绘制由模板构建的规范图表。分享前请检查导入的标签。\n\n**如果您的团队共享规范图表库**、需要其云服务和商务图标，或经常交换 Visio 文件，请继续使用 Lucidchart。导出为 Visio 文件需要付费套餐。\n\n如果无法承担重做的代价，请保留原件。"
     },
     "cmp:lucidchart:method": {
       "h": "d1eb98808e65",

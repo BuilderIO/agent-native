@@ -105,12 +105,12 @@
       "t": "**닳음이 가장자리를 따를 수 있어요.** 카메라 모델에서 TextureCraft 명령줄 도구는 렌즈 테두리 주위 금속을 드러냈어요."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[1]": {
-      "h": "025ff1ae4677",
-      "t": "**스트로크가 이음매에서 멈추지 않아요.** TextureCraft 가이드는 스트로크가 평평한 텍스처가 잘린 곳을 가로질러 이어지고 모델 반대편에 표시하지 않는다고 해요."
+      "h": "19bea17948c5",
+      "t": "**한 번의 획으로 경계선을 넘어 칠하세요.** TextureCraft에 따르면 브러시가 평면 텍스처의 경계선을 넘어 표면을 따라가며 모델의 반대편에는 자국을 남기지 않습니다."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.good[2]": {
-      "h": "5ddd2bc9c252",
-      "t": "**AI 에이전트도 도울 수 있어요.** TextureCraft 가이드는 에이전트가 맵 베이크, 레이어 추가, 칠하기, 내보내기를 할 수 있다고 해요. 같은 방식으로 마칠 상자 30개가 있다면 도움이 돼요."
+      "h": "cb3a07ad6fd7",
+      "t": "**에이전트가 여러 소품에 같은 마감을 반복해서 적용할 수 있습니다.** TextureCraft는 에이전트가 처리할 작업으로 맵 베이킹, 레이어 추가, 페인팅, 내보내기를 안내합니다. 저희는 에이전트 없이 카메라 작업을 마쳤습니다."
     },
     "alt:substance-3d-painter:app:texturecraft.rev.bad[0]": {
       "h": "c49b1e427a11",
