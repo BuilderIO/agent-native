@@ -256,7 +256,10 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
   const comparison = guideScores(guide);
   // oracle-change: The December 27 hosted retest includes five rounds after the inbox fix.
   expect(comparison.originalScores.performance).toBeCloseTo(99.2502, 4);
-  const [, mail] = speedScores(["Gmail", "Agent-Native Mail"], guide.trial);
+  const [, mail] = speedScores(
+    ["Gmail", "Agent-Native Mail"],
+    comparison.fieldwork?.trial,
+  );
   expect(mail?.range?.[0]).toBeCloseTo(86.9865, 4);
   expect(mail?.range?.[1]).toBeCloseTo(90.7661, 4);
   expect(
