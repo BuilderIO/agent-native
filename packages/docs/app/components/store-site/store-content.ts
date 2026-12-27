@@ -1,3 +1,7 @@
+import {
+  featuredAppIds,
+  secondaryFeaturedAppIds,
+} from "../../../../mods/desktop/store/storeTiers";
 export type App = {
   id: string;
   name: string;
@@ -1315,41 +1319,6 @@ export function eligibleApp(app: App) {
     isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
   );
 }
-
-// Tier 1 Featured (top 8): highest-SEO alternatives, flagship Craft apps, and core dev/browser stack.
-const featuredAppIds = [
-  "photocraft",
-  "ghostty",
-  "t3",
-  "code-server",
-  "figcraft",
-  "zen",
-  "filmcraft",
-  "excalidraw",
-] as const;
-
-// Tier 2 high-priority pool: high-SEO Craft alternatives, hot dev/AI tools, and top browsers/media.
-const secondaryFeaturedAppIds = [
-  "vectorcraft",
-  "lightcraft",
-  "pdfcraft",
-  "wordcraft",
-  "gridcraft",
-  "deckcraft",
-  "notecraft",
-  "soundcraft",
-  "effectcraft",
-  "zed",
-  "opencode",
-  "comfyui",
-  "posthog",
-  "dbeaver",
-  "brave",
-  "immich",
-  "compositor",
-  "audacity",
-  "hyperframes",
-] as const;
 
 // Keep compact rows and related links in editorial order, independent of
 // which eight apps lead the prerendered carousel.
