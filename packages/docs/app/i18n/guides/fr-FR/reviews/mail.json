@@ -133,8 +133,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "Indiqué, pas testé"
+      "h": "0f283902011f",
+      "t": "Connexion avec Google"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -401,12 +401,12 @@
       "t": "Comment trier les courriers entrants dans des onglets ?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "0bf6eee7f6c0",
-      "t": "**Choisissez Add Split pour donner à une personne ou à un sujet son propre onglet de boîte de réception.** Vous pouvez aussi décrire une règle en toutes lettres pour étiqueter, archiver, marquer d’une étoile ou mettre à la corbeille les messages entrants.\n\nLe volet de lecture à droite est distinct. Il vient du mod facultatif Split Reading Pane. Gmail inclut un volet de lecture dans les réglages de sa boîte de réception."
+      "h": "ff8b08c7f5bf",
+      "t": "**Choisissez Ajouter un split pour donner à une personne ou à un sujet son propre onglet de boîte de réception.** Vous pouvez aussi décrire une règle en mots simples pour étiqueter, archiver, marquer d'une étoile ou mettre à la corbeille les messages entrants.\n\nLire un message à côté de votre boîte de réception est une fonctionnalité distincte. Le mod facultatif Split Reading Pane l'ajoute à Mail. Gmail inclut un volet de lecture dans ses paramètres de boîte de réception."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail avec une liste de conversations synthétiques et un bouton Add Split à gauche et un fil ouvert à droite, avec le mod optionnel Split Reading Pane"
+      "h": "c5ab48c4299e",
+      "t": "Le formulaire New Split Inbox dans Agent-Native Mail, avec Studio reviews comme nom d'onglet et « Studio review » comme filtre d'objet"
     },
     "rev:mail:perf": {
       "h": "bbb771f17ecd",

@@ -3141,6 +3141,12 @@ finder/rustyfiles-zip-clip.webp
 /store-preview/guides/illustrator/lake-poster-illustrator.webp
   Adobe Illustrator 31.0.1 on macOS, Dec 27, 2026. We made the lake poster for this screenshot. The 40 × 30 px profile image in the toolbar was obscured for privacy. Converted to lossless WebP at the original 1540 × 950 px.
 
+/store-preview/guides/mail/new-split.webp
+  Hosted Agent-Native Mail, Dec 27, 2026. We filled in the New Split Inbox form with an invented tab name and subject filter. The form was not submitted. Cropped to the dialog.
+
+/store-preview/guides/open-webui/import-three.webp
+  Detail of our Open WebUI Data Controls screenshot (open-webui-import.webp). This separate import of three chats is independent of the ten-chat Linux trial.
+
 /store-preview/guides/finder/finder-gallery.webp
   Finder in gallery view captured on our own Mac in a test folder (Print selections) with invented pictures, Dec 27, 2026. No personal files shown.
 

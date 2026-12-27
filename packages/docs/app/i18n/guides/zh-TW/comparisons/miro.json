@@ -5,8 +5,8 @@
       "t": "讓大家一起使用白板，只是工作坊的起點。**免費的 Miro 替代方案能陪您從第一張草圖一路進行到限時投票嗎？**"
     },
     "alt:miro:overview": {
-      "h": "0641bbb4b7d9",
-      "t": "Excalidraw 的免費編輯器列有即時協作功能。Mermaid Live Editor 的連結會讓每個人各自取得一份副本來修改。"
+      "h": "30c07e14be13",
+      "t": "在 Excalidraw 的免費編輯器中，所有人都在同一個畫布上繪圖。Mermaid Live Editor 的連結則讓每個人都能取得一份可供修改的獨立副本。"
     },
     "alt:miro:orig.intro": {
       "h": "2ab115a8549b",
@@ -153,8 +153,8 @@
       "t": "Excalidraw 把大部分視窗留給畫圖。**移動一步，它的箭頭跟著動**，所以計畫能在會議中重排，不用重畫連線。"
     },
     "alt:miro:app:excalidraw.rev.good[0]": {
-      "h": "f6469503fb04",
-      "t": "**你們能一起畫。** Excalidraw 列免費即時協作。一位使用者描述和同事即時一起畫草稿。"
+      "h": "cc8e57c47cac",
+      "t": "**來賓可以使用同一個連結重新加入會議。** 一位來賓新增了一個形狀，離開後隨即回到已更新的圖面，而主持人當時仍在線上。"
     },
     "alt:miro:app:excalidraw.rev.good[1]": {
       "h": "40883f4bd7f4",

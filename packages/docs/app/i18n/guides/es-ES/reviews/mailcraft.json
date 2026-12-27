@@ -13,8 +13,8 @@
       "t": "Una alternativa gratuita a Microsoft Outlook para correo y calendarios"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "MailCraft combina el diseño de tres paneles del Outlook clásico con búsqueda local rápida, reglas de bandeja, vistas de calendario e importación de archivos .pst. **La pregunta abierta es tu cuenta laboral**, porque no hemos probado el inicio de sesión, el envío ni las invitaciones a reuniones en una cuenta real."
+      "h": "61b90d41c38e",
+      "t": "MailCraft combina el diseño de tres paneles del Outlook clásico con una búsqueda local rápida, reglas de bandeja de entrada, vistas de calendario e importación de archivos .pst. **Tu empleador puede bloquear el inicio de sesión.** El inicio de sesión, el envío y las invitaciones a reuniones siguen sin verificarse en una cuenta laboral real."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -69,8 +69,8 @@
       "t": "**Programación de reuniones para cuentas laborales de Microsoft 365.** Su app de escritorio comprueba los horarios libres de los compañeros, envía invitaciones con enlaces de Teams, hace seguimiento de respuestas y sugiere otro horario, aunque no puedes reservar una sala."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**Las cuentas en vivo no se han probado en nuestra edición para Mac, y otros sistemas reciben la edición para navegador.** En un Mac, Get compila la edición nativa desde el código fuente conservando intacto cualquier buzón actual del navegador; en otros lugares, Get abre la edición para navegador, que lee correo de ejemplo y archivos locales .eml o .mbox sin conectarse a una bandeja en vivo."
+      "h": "b3d378f3e0de",
+      "t": "**Fuera del Mac, Get abre una bandeja de entrada en el navegador que no puede conectarse al correo real.** Lee mensajes de ejemplo y archivos locales .eml o .mbox. En un Mac, Get compila la aplicación nativa desde el código fuente y deja intacto tu buzón del navegador. Las cuentas reales siguen sin verificarse en esa edición."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -105,8 +105,8 @@
       "t": "¿Funciona MailCraft con Gmail, Outlook.com y buzones locales?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**Solo las cuentas de Microsoft 365 obtienen programación completa de reuniones, y no la hemos probado.** Los calendarios de iCloud, Fastmail y Nextcloud pueden mostrarse pero no cambiarse.\n\nDesinstalar MailCraft para Mac elimina el correo guardado localmente por la edición para Mac, incluidas las copias importadas, mientras que tu buzón del navegador, el correo del servidor y las contraseñas guardadas en Keychain permanecen."
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft enumera la programación completa de reuniones solo para cuentas laborales de Microsoft 365.** La programación real sigue sin verificarse. Los calendarios de iCloud, Fastmail y Nextcloud se pueden mostrar, pero no modificar.\n\nDesinstalar MailCraft para Mac elimina el correo almacenado localmente por la edición para Mac, incluidas las copias importadas, mientras que tu buzón del navegador, el correo del servidor y las contraseñas guardadas en el Llavero permanecen."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",

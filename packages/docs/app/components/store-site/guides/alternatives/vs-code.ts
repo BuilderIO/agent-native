@@ -273,7 +273,7 @@ export const vsCodeAlternatives: AlternativesGuide = {
     },
     cursor: {
       intro:
-        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar. We haven’t tried Cursor signed in.",
+        "**Cursor lets you switch between writing code and managing agents.** Its editor grew out of VS Code, so the layout will feel familiar. This comparison covers signed-out use only.",
       slides: [
         {
           src: "/store-preview/guides/cursor/c-cur-main.webp",

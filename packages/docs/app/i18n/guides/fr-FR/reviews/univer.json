@@ -145,8 +145,8 @@
       "t": "Univer présente **l’import et l’export Excel comme des fonctionnalités commerciales**, à partir de $99 par mois. Nous n’avons pas essayé la version commerciale."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Coller des cellules sans vérification"
+      "h": "deba899946cd",
+      "t": "Le collage est intégré, selon son code"
     },
     "rev:univer:compat.table.row[1].c[1]": {
       "h": "c089192987fa",

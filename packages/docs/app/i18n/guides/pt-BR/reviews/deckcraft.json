@@ -97,8 +97,8 @@
       "t": "Classificador do DeckCraft organizando slides inventados de balsa em uma nova ordem."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "Nossas observações sobre a janela do apresentador, a impressão de folhetos, as opções de PDF e a substituição de fontes se referem ao aplicativo para Mac. Os avisos ao colar e os menus somente em inglês se referem ao DeckCraft 0.20."
+      "h": "88f44dd02390",
+      "t": "Nossas notas sobre a janela do apresentador, impressão de apostila, opções de PDF e substituição de fontes referem-se ao app para Mac. Tentamos cada ação de colar uma vez no DeckCraft 0.20.0 na web, usando uma página web para preencher a área de transferência no Chromium headless em um Mac. Não testamos a colagem no app para Mac. Os menus somente em inglês referem-se ao DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "1f178504ca86",
@@ -273,8 +273,8 @@
       "t": "Quanto de um deck existente posso reaproveitar?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**Não é possível copiar slides ou formas entre duas janelas do DeckCraft.** Se uma imagem colada não aparecer, use o botão Picture. Pessoas relataram esse problema em vários sistemas.\n\nPara colar texto de outro app, experimente o atalho do teclado. Usuários dizem que o botão Paste e a opção Paste do menu de contexto podem apagar o texto selecionado sem inserir o texto substituto.\n\nSe isso acontecer, pressione Undo. Nós mesmos não testamos a colagem de outros apps."
+      "h": "cf8d2ccb9235",
+      "t": "**Use Command-V para texto simples no editor web.** Tanto o botão Colar da faixa de opções quanto o Colar do menu de contexto apagaram o título selecionado sem inserir nada. Desfazer o trouxe de volta.\n\nO Command-V manteve as palavras de uma página web, mas descartou negrito, itálico, um link e marcadores. Sem nada selecionado, o texto caiu em uma nova caixa sobre o título.\n\nUm PNG colado nunca apareceu, então use o botão Imagem para imagens. Você não pode copiar slides ou formas entre duas janelas do DeckCraft."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

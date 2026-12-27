@@ -189,8 +189,8 @@
       "t": "Alle zehn veröffentlichten Flussdiagramme wurden im Mermaid Live Editor dargestellt. Keines stammte aus Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "Dokumentiert, hier nicht getestet"
+      "h": "4ed3122b9e3a",
+      "t": "Nur Bezahltarife, laut Lucid"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -541,12 +541,12 @@
       "t": "Median der Gesamtzeit für acht Sitzpläne über drei Runden · 26. Dezember 2026"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "Am 26. Dezember 2026 haben wir unsere lokalen Kopien des vollständigen draw.io-Webeditors 33.0.9 und von Excalidraw 0.18.1 offline in unseren Testseiten ausgeführt. Wir haben headless Chrome 159.0.8154.113 auf einem M4 Mac mini mit 10 CPU-Kernen, 16 GB Arbeitsspeicher und macOS 26.6.2 verwendet. Wir haben abwechselnd den jeweils anderen Editor zuerst getestet. Jede angegebene Zeit ist der mittlere Gesamtwert aus drei Runden mit jeweils acht Diagrammen. Unterschiede von bis zu 100 ms pro Diagramm haben wir als gleich gewertet. Daher hat nur die Zeit zum Rückgängigmachen draw.io Punkte gekostet."
+      "h": "22ec5c9d1e93",
+      "t": "Wir haben dasselbe erfundene Diagramm mit 80 Formen und 79 Verbindungslinien in Chrome auf einem M4 Mac verwendet. Beide Apps liefen online, und die Zeiten umfassen auch die Verbindung. Wir haben nicht aufgezeichnet, wie ausgelastet der Mac während dieses Tests durch andere Programme war. Der Import einer .drawio-Datei begünstigt draw.io, weil dies das eigene Format der App ist. Wir haben den standardmäßigen Dateieingang mit deaktivierter neuerer Auswahlfunktion des Browsers verwendet. Für Lucidchart haben wir die Wartezeit für den Import zu der Wartezeit vom Klick auf „Dokument öffnen“ hinzugefügt, bis das Diagramm erschien, ohne die Lücke vor diesem Klick. Der kostenlose Plan hat unser ursprüngliches Diagramm nur lesbar gemacht, nachdem wir mehr als drei Dokumente hatten."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "Bei einem Sitzplan mit 3,240 Plätzen öffnete Excalidraw den Plan etwa 31 ms schneller und verschob alle Plätze etwa 49 ms schneller. Zwei Rückgängig-Schritte in Excalidraw dauerten in Runde eins jeweils etwa 0,4 Sekunden. Wir haben beide beibehalten. Wir haben jede Aktion so lange gemessen, bis der fertige Sitzplan erschien und die Seite wieder reagierte. Vor der Messung des Ziehens haben wir die Plätze ausgewählt. Beim Öffnen ist die Chrome-Frage enthalten, ob eine bearbeitete draw.io-Datei verlassen werden soll. Wir haben automatisch bestätigt. Das dauerte in einer separaten Prüfung pro Nachfrage etwa 11 ms und änderte die Bewertung nicht. Lucidchart war nicht Teil dieses Tests. Die Ergebnisse gelten nicht für gehostete Dienste, die draw.io-Desktop-App oder Diagramme mit Text und Verbindern."
+      "h": "a3a040f81e0d",
+      "t": "Wir haben die draw.io-Importe erneut zeitlich gestoppt, nachdem die ursprüngliche Zeitmessung gestoppt hatte, bevor sich die Zeichnung stabilisiert hatte. Wir haben einen verpassten Klick im PDF-Menü wiederholt. Das Limit des kostenlosen Plans hat zwei weitere Lucidchart-PDF-Läufe verhindert, daher hat es fünf. Wir haben alle sieben draw.io-PDF-Runden behalten, die jeweils entweder 3 bis 4 Sekunden oder 9 bis 11 Sekunden dauerten. Wir konnten nicht feststellen, warum. Mit 74.86 lag draw.io 0.14 Punkte unter einem B. Das Weglassen einer Runde nach der anderen ergab 71.9 bis 83.3 für draw.io und 20.0 bis 22.6 für Lucidchart, stets ein D."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +565,12 @@
       "t": "Verschiebungen rückgängig machen"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "Wir haben das nicht getestet. Dafür ist ein Lucidchart-Konto erforderlich."
+      "h": "ea659ef067bd",
+      "t": "Wir haben dies nicht getestet."
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "Eine Tabelle hinzuzufügen kann bedeuten, Text zu bearbeiten oder Formen zu zeichnen. Daher würden die Apps nicht dieselbe Aufgabe erfüllen."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",

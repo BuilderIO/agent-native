@@ -269,8 +269,8 @@
       "t": "**每個專案都有自己的一組分頁。**你可以在一個視窗中放最多四個頁面，或在不失去位置的情況下，先瞥一眼連結。"
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**Zen 需要 Firefox 擴充套件而非 Chrome 擴充套件，且沒有手機應用程式。** 我們評測的版本中串流功能出現問題。Zen 表示後續版本已修復受保護影片的問題。"
+      "h": "06ad211c9a72",
+      "t": "**Zen 需要使用 Firefox 附加元件，而非 Chrome 擴充功能，也沒有手機應用程式。** 串流在我們評測的版本中有問題。兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix。"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**你可以不失去位置就查看連結。**「Glance」會在此刻的頁面上方開啟它。關閉它，或把它留作分頁。最多也可以把四個頁面並排放置。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**我們評測的版本無法播放受保護的影片和音樂。** Zen 表示後續版本已修復此問題，不過我們尚未測試該修復。"
+      "h": "6ff201f0a3ca",
+      "t": "**受保護的影片和音樂在我們評測的版本中無法播放。** 兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix。"
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -549,8 +549,8 @@
       "t": "Brave 涵蓋 Chrome 的大部分功能，還加入了 Chrome 缺少的封鎖功能。**它無法複製的是 Google 帳戶。**\n\nZen 是另一種風格的瀏覽器：擅長整理分頁，但沒有手機應用程式。Firefox 提供 Mozilla 的附加元件和同步功能，介面則有所不同。"
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "**若你的密碼、手機和工作都透過 Google Account 運作，或你的瀏覽器由雇主管理，請繼續使用 Chrome。**\n\n若你主要是想擺脫廣告，可改用 Brave。**它可從 Chrome Web Store 安裝擴充套件**，你也可以保留已安裝的 Chrome，同時檢查你依賴的網站。\n\n若你真正的困擾是分頁太多，且主要在電腦前工作，可改用 Zen。我們評測的版本無法播放受保護的影片和音樂，不過 Zen 表示後續版本已修復此問題。"
+      "h": "b29f9b0d9abb",
+      "t": "**堅守 Chrome**，如果你的密碼、手機和工作都透過 Google 帳戶執行，或者你的雇主管理你的瀏覽器。\n\n如果你主要只想去除廣告，就改用 Brave。**它可以從 Chrome 線上應用程式商店安裝擴充功能**，你也可以保留已經安裝的 Chrome，邊測試你依賴的網站。\n\n如果你的主要問題是分頁太多，而且你主要在電腦前工作，就改用 Zen。兩部帶有版權保護的公開影片在 Mac 上的 Zen 1.28b 中播放成功。我們尚未在該版本中測試訂閱服務。"
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -589,8 +589,8 @@
       "t": "Google Chrome：只封鎖侵擾性很強的廣告。Firefox：會自動封鎖已知追蹤器，但封鎖廣告本身需要安裝附加元件。Zen 在設定期間會預先選取免費附加元件 uBlock Origin（若可用），您可以選擇不要安裝。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "Google 表示 Chrome 支援 Widevine，這是 Netflix 用來播放受保護影片的元件。Brave 表示會在安裝 Widevine 前徵求同意。Zen 表示 1.28b 可播放受保護影片。Google 列出 Firefox Browser 支援 Widevine。我們尚未測試這些瀏覽器的播放功能。"
+      "h": "7cd9abbbedb6",
+      "t": "Google 表示 Chrome 支援 Netflix 用於受保護影片的 Widevine。Brave 表示它會在安裝 Widevine 之前先詢問。Google 將 Firefox Browser 列為支援 Widevine。兩部公開的 Widevine 測試影片在 Mac 上的 Zen 1.28b 中播放成功。我們沒有測試 Netflix，也沒有檢查其他瀏覽器中的播放情況。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

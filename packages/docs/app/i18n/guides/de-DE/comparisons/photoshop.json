@@ -129,24 +129,24 @@
       "t": "**Photoshop-Nutzer erkennen die Bedienfelder und Tastenkürzel wieder.** PhotoCraft läuft offline auf Mac, Windows und Linux, ganz ohne Konto oder Abo."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "af10d0c5479e",
-      "t": "**Ein Teammitglied kann in Photoshop weitermachen.** Der neue Stadtname auf unserem Poster blieb in der PSD bearbeitbar, mit Schrift, Größe und Abstand intakt."
+      "h": "d1fd0585de0d",
+      "t": "**Ein Teammitglied kann in Photoshop weiterarbeiten.** Der neue Stadtname auf dem Poster blieb in der PSD bearbeitbar und behielt Schriftart, Größe und Abstand bei."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** Im Modus „Screen“ scheint der Leuchtturm mit der Küste durch das Bergfoto, bis Sie wieder zu „Normal“ wechseln."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "8a990b9b4974",
-      "t": "**Sie können eine Freistellung später verfeinern.** Die Maske in unserem gespeicherten Projekt war beim erneuten Öffnen noch bearbeitbar."
+      "h": "7158940a9d58",
+      "t": "**Du kannst eine Freistellung später noch verfeinern.** Die Maske blieb bearbeitbar, nachdem das Projekt gespeichert und erneut geöffnet wurde."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "564d5af29c83",
       "t": "**Nutzer melden Abstürze und langsame Menüs.** Eine Person wartete Sekunden, bis sich Menüs öffneten."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "797221f1aee2",
-      "t": "**Schnelle Pinselstriche können kantig wirken.** Ein schneller Mausstrich mit einem kleinen harten Pinsel zerbrach in kurze gerade Linien."
+      "h": "b8f265caa1e7",
+      "t": "**Schnelle Kurven können eckig wirken.** Ein kleiner harter Pinsel hinterließ kurze gerade Abschnitte, wenn er schnell mit der Maus gezogen wurde."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -265,16 +265,16 @@
       "t": "**Weniger Bedienfelder lassen mehr Platz für das Bild.** Viele Photoshop-Tastenkürzel funktionieren auch hier, und mit ⌘F finden Sie Werkzeuge und Befehle anhand ihres Namens."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "847840362146",
-      "t": "**Die Eule ließ sich damit besser freistellen als mit PhotoCraft.** Compositor entfernte fast den gesamten Hintergrund, brauchte aber noch Nacharbeit an den Kanten. Bei PhotoCraft blieb ein großer Teil des Hintergrunds erhalten."
+      "h": "54e7add5fa14",
+      "t": "**Compositor ließ weniger Hintergrund um die Federn der Eule stehen als PhotoCraft.** Die Kanten mussten trotzdem noch ein wenig nachgebessert werden."
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**Anfragen werden umgesetzt.** Auf GitHub wurden Beschnitt und der Export von PSDs mit Ebenen gewünscht. Beides ist jetzt in der App verfügbar."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "3cae72f0a8bf",
-      "t": "**Farben können sich verschieben und Buchstaben verschwinden.** Grüne Schatten wurden in unserem Hubble-Foto gelb, und ein Stadtname verlor sowohl auf dem Bildschirm als auch im exportierten Bild seinen letzten Buchstaben."
+      "h": "895d4bb4c4cb",
+      "t": "**Farben können sich verschieben und Buchstaben können verschwinden.** Grüne Schatten wurden im Hubble-Foto gelb, und ein Stadtname verlor seinen letzten Buchstaben - sowohl auf dem Bildschirm als auch im exportierten Bild."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -369,8 +369,8 @@
       "t": "**Ein Abo ist nicht erforderlich.** Dieses Community-Projekt ist unter der GPL kostenlos und bietet Versionen für Linux, Windows und Mac."
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "4ce05f46bffc",
-      "t": "**Masken und Filter bleiben im eigenen Format von GIMP bearbeitbar.** Auch nach erneutem Öffnen der Datei konnten wir weiter auf der Maske malen und die Filter ausblenden, neu anordnen oder ändern."
+      "h": "bd4b11e0bd17",
+      "t": "**Speichere in GIMP in dessen eigenem Format, um Masken und Filter weiter bearbeiten zu können.** Nach dem erneuten Öffnen der Datei kannst du weiterhin auf der Maske malen oder die Filter ausblenden, neu anordnen und anpassen."
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
       "h": "1f8640b2f3bf",
@@ -385,8 +385,8 @@
       "t": "**Photoshop-Automatisierung ist eine offene Frage.** Wir konnten Photoshop-Aktionen oder -Panels in GIMP nicht testen."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "7aa63cc83a22",
-      "t": "**Unser PSD verlor bearbeitbaren Text und seine Curves-Anpassung.** Die Ebenen und die Maske blieben erhalten, aber die Curves-Ebene war leer und Text wurde beim Import und Export zu Pixeln."
+      "h": "b05f65a36245",
+      "t": "**Text wurde zu Pixeln und die Curves-Ebene kam leer zurück.** Die anderen Ebenen und die Maske überstanden in dieser PSD sowohl Import als auch Export."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",

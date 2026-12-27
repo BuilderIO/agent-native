@@ -129,24 +129,24 @@
       "t": "**Les utilisateurs de Photoshop reconnaîtront les panneaux et les raccourcis.** PhotoCraft fonctionne hors ligne sur Mac, Windows et Linux, sans compte ni abonnement."
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "af10d0c5479e",
-      "t": "**Un coéquipier peut continuer dans Photoshop.** Le nouveau nom de ville de notre affiche est resté modifiable dans le PSD, avec sa police, sa taille et son interlettrage intacts."
+      "h": "d1fd0585de0d",
+      "t": "**Un collègue peut poursuivre le travail dans Photoshop.** Le nouveau nom de ville sur l’affiche est resté modifiable dans le PSD et a conservé sa police, sa taille et son espacement."
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**Mélangez deux photos sans détourer l’une d’elles.** Le mode de fusion Screen laisse apparaître le phare et la côte à travers la photo de montagne, jusqu’à ce que vous reveniez à Normal."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "8a990b9b4974",
-      "t": "**Vous pourrez affiner un détourage plus tard.** Le masque de notre projet enregistré était toujours modifiable à la réouverture."
+      "h": "7158940a9d58",
+      "t": "**Vous pouvez affiner un détour ultérieurement.** Le masque est resté modifiable après l’enregistrement et la réouverture du projet."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "564d5af29c83",
       "t": "**Les utilisateurs signalent des plantages et des menus lents.** Une personne a attendu plusieurs secondes pour que les menus s'ouvrent."
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "797221f1aee2",
-      "t": "**Les coups de brosse rapides peuvent avoir un aspect anguleux.** Un coup de souris rapide avec une petite brosse dure s'est décomposé en courts segments droits."
+      "h": "b8f265caa1e7",
+      "t": "**Les courbes rapides peuvent paraître anguleuses.** Une petite brosse dure a laissé de courts segments droits lorsqu’elle a été déplacée rapidement à la souris."
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -265,16 +265,16 @@
       "t": "**Avec moins de panneaux, l’image a plus de place.** De nombreux raccourcis Photoshop fonctionnent aussi, et ⌘F permet de trouver des outils et des commandes par leur nom."
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "847840362146",
-      "t": "**Il a mieux détouré le hibou que PhotoCraft.** Compositor a supprimé presque tout le fond, mais il a fallu nettoyer les bords. PhotoCraft a laissé une grande partie du fond attachée."
+      "h": "54e7add5fa14",
+      "t": "**Compositor a laissé moins de fond autour des plumes du hibou que PhotoCraft.** Les bords nécessitaient encore un léger nettoyage."
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**Les demandes sont bien prises en compte.** La fonction Trim et l’exportation PSD avec calques ont toutes deux été demandées sur GitHub et sont maintenant disponibles dans l’application."
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "3cae72f0a8bf",
-      "t": "**Les couleurs peuvent changer et des lettres peuvent disparaître.** Des ombres vertes sont devenues jaunes dans notre photo Hubble, et un nom de ville a perdu sa dernière lettre à l'écran comme dans l'image exportée."
+      "h": "895d4bb4c4cb",
+      "t": "**Les couleurs peuvent changer et des lettres peuvent disparaître.** Les ombres vertes sont devenues jaunes dans la photo Hubble, et un nom de ville a perdu sa dernière lettre à l’écran comme dans l’image exportée."
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -369,8 +369,8 @@
       "t": "**Aucun abonnement n’est nécessaire.** Ce projet communautaire est gratuit sous licence GPL et propose des versions pour Linux, Windows et Mac."
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "4ce05f46bffc",
-      "t": "**Les masques et les filtres restent modifiables dans le format propre à GIMP.** Après avoir rouvert le fichier, nous avons pu continuer à peindre sur le masque et masquer, réorganiser ou modifier les filtres."
+      "h": "bd4b11e0bd17",
+      "t": "**Enregistrez dans le format propre de GIMP pour continuer à modifier les masques et les filtres.** Après la réouverture du fichier, vous pouvez toujours peindre sur le masque ou masquer, réordonner et régler les filtres."
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
       "h": "1f8640b2f3bf",
@@ -385,8 +385,8 @@
       "t": "**L'automatisation Photoshop reste une question ouverte.** Nous n'avons pas pu tester les actions ou les panneaux Photoshop dans GIMP."
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "7aa63cc83a22",
-      "t": "**Notre PSD a perdu son texte modifiable et son réglage Curves.** Les calques et le masque ont survécu, mais le calque Curves était vide et le texte est devenu des pixels à l'importation comme à l'exportation."
+      "h": "b05f65a36245",
+      "t": "**Le texte est devenu des pixels et le calque Courbes est revenu vide.** Les autres calques et le masque ont survécu à l’importation comme à l’exportation dans ce PSD."
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",

@@ -129,24 +129,24 @@
       "t": "**Photoshop 使用者會認得這些面板和快捷鍵。** PhotoCraft 可在 Mac、Windows 和 Linux 上離線使用，無需帳號或訂閱。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "af10d0c5479e",
-      "t": "**隊友可以在 Photoshop 中接續工作。** 我們海報上的新城市名稱在 PSD 中仍可編輯，字型、大小與間距都完整無缺。"
+      "h": "d1fd0585de0d",
+      "t": "**隊友可以在 Photoshop 中接續編輯。** 海報上的新城市名稱在 PSD 中仍可編輯，並保留了字體、大小和間距。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**不用去背，也能混合兩張照片。**「Screen」混合模式會讓燈塔和海岸透過山景照片顯現，直到您切回「Normal」。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "8a990b9b4974",
-      "t": "**之後可以再精修剪出來的物件。** 重新開啟儲存的專案時，遮罩仍可編輯。"
+      "h": "7158940a9d58",
+      "t": "**你可以稍後再精修剪裁。** 儲存並重新開啟專案後，遮罩仍可編輯。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "564d5af29c83",
       "t": "**使用者回報當機和選單反應慢。** 一名使用者等了好幾秒選單才打開。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "797221f1aee2",
-      "t": "**快速筆觸會顯得有稜角。** 用小號硬筆刷的快速滑鼠筆觸會斷成短直線。"
+      "h": "b8f265caa1e7",
+      "t": "**快速的曲線可能看起來有稜角。** 用滑鼠快速拖曳時，小型硬邊筆刷會留下短短的直線段。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -265,16 +265,16 @@
       "t": "**面板較少，畫面能留更多空間給圖片。**許多 Photoshop 快捷鍵也適用，按 ⌘F 就能依名稱尋找工具和指令。"
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "847840362146",
-      "t": "**它去除貓頭鷹背景的效果比 PhotoCraft 好。**Compositor 幾乎移除了所有背景，但仍需清理邊緣；PhotoCraft 則留下不少背景。"
+      "h": "54e7add5fa14",
+      "t": "**Compositor 在貓頭鷹羽毛周圍留下的背景比 PhotoCraft 少。** 邊緣仍需要稍微清理。"
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**使用者提出的功能確實會實作。**有人在 GitHub 上要求裁切和分層 PSD 匯出，這兩項功能現在都已加入應用程式。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "3cae72f0a8bf",
-      "t": "**色彩會偏移，文字會消失。** 在我們的 Hubble 照片中，綠色陰影變成黃色，城市名稱在畫面和匯出圖片中都少了最後一個字母。"
+      "h": "895d4bb4c4cb",
+      "t": "**顏色可能偏移，文字也可能消失。** Hubble 照片中的綠色陰影變成了黃色，城市名稱在畫面上和匯出的圖片中都少了最後一個字母。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -369,8 +369,8 @@
       "t": "**不需要訂閱。**這個社群專案以 GPL 授權免費提供，並有 Linux、Windows 和 Mac 版本。"
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "4ce05f46bffc",
-      "t": "**在 GIMP 專用格式中，遮色片和濾鏡都能繼續編輯。** 重新開啟檔案後，我們仍可在遮色片上繪圖，也能隱藏、重新排序或修改濾鏡。"
+      "h": "bd4b11e0bd17",
+      "t": "**使用 GIMP 自己的格式儲存，才能繼續編輯遮罩和濾鏡。** 重新開啟檔案後，你仍可以在遮罩上作畫，或隱藏、重新排序和調整濾鏡。"
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
       "h": "1f8640b2f3bf",
@@ -385,8 +385,8 @@
       "t": "**Photoshop 自動化仍是未知數。** 我們無法在 GIMP 中測試 Photoshop 動作或面板。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "7aa63cc83a22",
-      "t": "**我們的 PSD 遺失了可編輯文字和 Curves 調整。** 圖層和遮罩保留了，但 Curves 圖層是空的，文字在匯入和匯出時都變成像素。"
+      "h": "b05f65a36245",
+      "t": "**文字變成了像素，Curves 圖層回來時卻是空的。** 在這個 PSD 中，其他圖層和遮罩在匯入和匯出後都保留下來了。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",

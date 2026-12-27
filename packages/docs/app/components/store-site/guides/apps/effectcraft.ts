@@ -126,7 +126,7 @@ export const effectcraft: AppGuide = {
       "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports in the web edition (0.26.0) on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1.",
     ],
     [
-      "We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute 1080p film on the CPU with that tool used about 8 GB of memory at its peak. We haven’t measured GPU rendering in the desktop app.",
+      "We exported a three-second ProRes 4444 title with the 0.27.0 Mac command-line tool. We checked one frame over a video in FFmpeg. The background showed through the half-transparent bar and stayed unchanged in clear areas. Rendering a one-minute 1080p film on the CPU with that tool used about 8 GB of memory at its peak. We haven’t measured GPU rendering in the desktop app.",
     ],
     [
       "We compared Arial titles in the web edition (0.26.0). The list of what an After Effects copy leaves out is pictured in 0.27.0, and the title over video in 0.26.0.",
@@ -273,7 +273,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "That worked when we exported from the command line. We haven’t tried it in the edition you install with Get.",
+            "The video underneath showed through a translucent bar in our title. We exported from the command line and combined the clips in FFmpeg. We haven’t tried this in the edition you install with Get.",
           ],
         },
       ],

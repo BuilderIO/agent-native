@@ -151,7 +151,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText lists PDF export. Word files need an extra program.** For a PDF or web page, you get three styles and settings for paper size, margins, headers and footers.\n\nBoth MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export. **Choose Typora if you need page numbers.**\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish.",
+      body: "**MarkText can export a long book as a PDF, but it leaves out page numbers.** On Linux, the exported text matched the book letter for letter. On a Mac, the first eight and last four pages of the 592-page PDF had clean headings and paragraphs, with no text cut off.\n\nChoose Typora if you need page numbers. Both editors need a free helper called Pandoc for Word files. We haven’t tested Word export in either one.",
       images: [],
       credit: [
         {
@@ -214,7 +214,7 @@ export const marktext: AppGuide = {
       "AI models judged our screenshots. We settled how to treat those pictures, settings and marks after the first round, then had other AI models judge the affected file again in MarkText and Typora, without seeing the earlier results. For the copy saved by MarkText and opened again in Typora, we counted only what had changed.",
     ],
     [
-      "We have no results of our own for Word documents. In a separate MarkText 0.24.0 Linux run, we moved one table row up and dragged it back, and we did not test dragging columns. For PDF, we timed creating a PDF from our test book and checked the created file kept every letter, but we did not judge how the PDF looks. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
+      "We have no results of our own for Word documents. In a separate MarkText 0.24.0 Linux run, we moved one table row up and dragged it back, and we did not test dragging columns. We checked the text of the Linux PDF. For the layout check, we built MarkText 0.24.0 from source because the official Mac download opened no window. We inspected 12 of 592 pages. The book contained no pictures, tables or code. The spelling check marked neither of our two misspellings, and we couldn’t find out why, so try it on your own computer before you rely on it.",
     ],
     [
       "We saw the missing table text ourselves, twice. What we say about unsaved edits lost in earlier versions comes from its users and its developers. The rest comes from MarkText’s guides, its code, its public bug reports and what people wrote on Hacker News. We reopened the saved copies in Typora 1.14.18 on a Mac in December 2026. In Typora’s free trial, we tried four small files with extra cells in a table. Typing in the table and saving removed those cells. Editing a paragraph below it left them alone.",

@@ -713,6 +713,14 @@
     "total": 10,
     "passed": {},
     "separate": {
+      "Gemini": {
+        "method": "open",
+        "sampleLabel": "Markdown files, text only",
+        "passed": 10,
+        "total": 10,
+        "label": "Markdown files read back in full",
+        "detail": "On December 27, 2026, we attached the same 10 public Markdown files from Anthropic’s Theme Factory that we used for Jan, all in one prompt on Gemini’s website. Gemini returned the complete text of all 10 in order. We ignored spacing and Markdown symbols. Our Google Workspace account had no chat import option. We didn’t test a personal account."
+      },
       "Jan": {
         "method": "open",
         "sampleLabel": "Markdown files, indexing only",

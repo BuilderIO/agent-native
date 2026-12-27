@@ -133,8 +133,8 @@
       "t": "예상되는 동작"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "2bc8e8952d2f",
-      "t": "Live에서 만든 파일로는 테스트하지 않음"
+      "h": "ffeb54aa6d7e",
+      "t": "코드상 MIDI 가져오기 지원"
     },
     "rev:helio:compat.table.row[0].c[1]": {
       "h": "56afd6cf1d66",

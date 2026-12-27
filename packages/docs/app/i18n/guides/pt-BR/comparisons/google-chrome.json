@@ -269,8 +269,8 @@
       "t": "**Cada projeto ganha seu próprio conjunto de abas.** Você pode colocar até quatro páginas em uma janela ou espiar um link sem perder seu lugar."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**O Zen precisa de complementos do Firefox em vez de extensões do Chrome, e não tem aplicativo para celular.** O streaming teve problemas na versão que avaliamos. O Zen diz que uma versão posterior corrige o vídeo protegido."
+      "h": "06ad211c9a72",
+      "t": "**O Zen precisa de complementos do Firefox em vez de extensões do Chrome, e não tem aplicativo para celular.** O streaming teve problemas na versão que revisamos. Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**Você pode conferir um link sem perder seu lugar.** O Glance o abre sobre a página em que você está. Feche-o ou mantenha-o como aba. Até quatro páginas também podem ficar lado a lado."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**Vídeo e música protegidos não tocaram na versão que avaliamos.** O Zen diz que uma versão posterior corrige isso, embora não tenhamos testado a correção."
+      "h": "6ff201f0a3ca",
+      "t": "**Vídeo e música protegidos não foram reproduzidos na versão que revisamos.** Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -549,8 +549,8 @@
       "t": "O Brave oferece a maior parte do que o Chrome faz e acrescenta o bloqueio que falta no Chrome. **O que ele não consegue reproduzir é a Conta do Google.**\n\nO Zen é um tipo diferente de navegador: é ótimo para organizar abas, mas não tem aplicativo para celular. O Firefox oferece os complementos e a sincronização da Mozilla, com uma interface diferente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "**Fique com o Chrome** se suas senhas, seu celular e seu trabalho passam todos por uma Conta Google, ou se um empregador gerencia seu navegador.\n\nMude para o Brave se você quer principalmente se livrar dos anúncios. **Ele instala extensões da Chrome Web Store**, e você pode manter o Chrome instalado enquanto verifica os sites dos quais depende.\n\nMude para o Zen se seu problema real é ter guias demais e você trabalha principalmente no computador. Vídeo e música protegidos não tocaram na versão que avaliamos, embora o Zen diga que uma versão posterior corrige isso."
+      "h": "b29f9b0d9abb",
+      "t": "**Fique com o Chrome** se suas senhas, seu celular e seu trabalho funcionam todos por uma Conta do Google, ou se um empregador gerencia seu navegador.\n\nMude para o Brave se você principalmente quer se livrar dos anúncios. **Ele instala extensões da Chrome Web Store**, e você pode manter o Chrome instalado enquanto confere os sites de que você depende.\n\nMude para o Zen se o seu problema real é ter abas demais e você trabalha principalmente em um computador. Dois vídeos públicos com proteção contra cópia foram reproduzidos em um Mac no Zen 1.28b. Não testamos serviços de assinatura nessa versão."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -589,8 +589,8 @@
       "t": "Google Chrome: bloqueia apenas anúncios muito invasivos. Firefox: bloqueia automaticamente rastreadores conhecidos, mas para bloquear os anúncios é preciso uma extensão. Durante a configuração, o Zen seleciona o uBlock Origin, uma extensão gratuita, quando está disponível. Você pode recusar."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "O Google diz que o Chrome é compatível com Widevine, o componente que a Netflix usa para vídeos protegidos. O Brave diz que pede autorização antes de instalar o Widevine. O Zen diz que a versão 1.28b reproduz vídeos protegidos. O Google informa que o Firefox Browser é compatível com Widevine. Não testamos a reprodução em nenhum deles."
+      "h": "7cd9abbbedb6",
+      "t": "O Google diz que o Chrome suporta o Widevine, o componente que a Netflix usa para vídeo protegido. O Brave diz que pergunta antes de instalar o Widevine. O Google lista o Firefox Browser como compatível com o Widevine. Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix nem conferimos a reprodução nos outros navegadores."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",

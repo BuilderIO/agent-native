@@ -13,7 +13,7 @@ export const mailcraft: AppGuide = {
   edition: "Reviewed December 2026",
   choice: "A free Microsoft Outlook alternative for email and calendars",
   reason:
-    "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules, calendar views and .pst archive import. **The open question is your work account**, because we haven’t tested sign-in, sending or meeting invites on a real one.",
+    "MailCraft pairs classic Outlook’s three-pane layout with fast local search, inbox rules, calendar views and .pst archive import. **Your employer may block sign-in.** Sign-in, sending and meeting invitations remain unverified on a live work account.",
   verdict: {
     intro:
       "**MailCraft brings back the classic Outlook layout, free.** The bigger question is whether it handles your everyday inbox, meetings and work account as smoothly as Outlook does.",
@@ -23,7 +23,7 @@ export const mailcraft: AppGuide = {
       "**Meeting scheduling for Microsoft 365 work accounts.** Its desktop app checks colleagues’ free times, sends invites with Teams links, tracks replies and suggests another time, though you can’t book a room.",
     ],
     bad: [
-      "**Live accounts aren’t tested in our Mac edition, and other systems get the browser edition.** On a Mac, Get builds the native edition from source while keeping any existing browser mailbox intact; elsewhere Get opens the browser edition, which reads sample mail and local .eml or .mbox files without connecting to a live inbox.",
+      "**Outside the Mac, Get opens a browser inbox that can’t connect to live mail.** It reads sample messages and local .eml or .mbox files. On a Mac, Get builds the native app from source and leaves your browser mailbox intact. Live accounts remain unverified in that edition.",
       "**Your work or Outlook.com account may block sign-in or sending.** An employer may need to allow third-party apps in Microsoft 365, and MailCraft’s makers warn many newer Outlook.com accounts can receive mail but can’t send.",
       "**Focused Inbox, Quick Steps and Snooze are missing.** In the desktop app, Gmail accounts keep Gmail’s groups while rules for other accounts are yours to make.",
       "**Quiet when closed, with limited phone coverage.** Reminders and new-mail alerts appear only while MailCraft is running (a setting keeps it running in the background), scheduled mail goes out late if it isn’t, and there’s no iPhone app; Android takes Microsoft accounts only.",
@@ -106,7 +106,7 @@ export const mailcraft: AppGuide = {
         },
       ],
     },
-    body: "**Only Microsoft 365 accounts get full meeting scheduling, and we haven’t tested it.** iCloud, Fastmail and Nextcloud calendars can be shown but not changed.\n\nUninstalling MailCraft for Mac deletes mail stored locally by the Mac edition, including imported copies, while your browser mailbox, server mail and saved Keychain passwords stay.",
+    body: "**MailCraft lists full meeting scheduling only for Microsoft 365 work accounts.** Live scheduling remains unverified. iCloud, Fastmail and Nextcloud calendars can be shown but not changed.\n\nUninstalling MailCraft for Mac deletes mail stored locally by the Mac edition, including imported copies, while your browser mailbox, server mail and saved Keychain passwords stay.",
     evidence: {
       label: "MailCraft’s own list of what’s missing",
       href: "https://github.com/UCSLabs/mailcraft/blob/main/docs/gaps.md",

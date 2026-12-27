@@ -685,8 +685,8 @@
       "t": "解壓縮 ChatGPT 的匯出檔案，在「設定 → 資料控制 → 匯入聊天記錄」下選擇 conversations.json。我們沒有測試附件，也沒有測試直接匯入 ZIP。"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
-      "h": "7619bb439e0f",
-      "t": "Open WebUI 的「資料控制」畫面確認已匯入三則聊天記錄"
+      "h": "9d065c737d4d",
+      "t": "Open WebUI 在 Import 按鈕上方顯示 “Successfully imported 3 chats.”"
     },
     "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
       "h": "9c390b68ea2c",

@@ -41,8 +41,8 @@
       "t": "**Las piezas nativas de SOLIDWORKS no se abrieron.** Una copia STEP te permite editar la forma en SolidCraft, pero deja atrás los bocetos y las relaciones originales."
     },
     "rev:solidcraft:takeaway": {
-      "h": "24026ddb1091",
-      "t": "**SolidCraft encaja con piezas nuevas que planeas imprimir.** Los bocetos siguen siendo editables y exporta STL, 3MF y dibujos de varias vistas, aunque no hemos probado nosotros mismos las exportaciones de malla.\n\nPara proyectos personales, SOLIDWORKS también ofrece una edición Makers anual de $48. SOLIDWORKS comercial no puede abrir archivos Makers nativos.\n\n**Conserva SOLIDWORKS si los clientes necesitan revisar tus bocetos o ensamblajes.** Una copia STEP deja atrás el historial de diseño.\n\nSi necesitas planificar cortes para una fresadora, SOLIDWORKS incluye fresado básico con una suscripción. FreeCAD es una opción gratuita para ese trabajo."
+      "h": "4b3ad7ef47aa",
+      "t": "**SolidCraft encaja con piezas nuevas que planes imprimir.** Los bocetos permanecen editables y exporta STL, 3MF y dibujos multivista.\n\nPara proyectos aficionados, SOLIDWORKS también ofrece una edición Makers anual de 48 $. SOLIDWORKS comercial no puede abrir archivos nativos de Makers.\n\n**Mantén SOLIDWORKS si los clientes necesitan revisar tus bocetos o ensamblajes.** Una copia en STEP deja atrás el historial de diseño.\n\nSi necesitas planificar cortes para una fresadora, SOLIDWORKS incluye mecanizado básico con una suscripción. FreeCAD es una opción gratuita para ese trabajo."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -153,12 +153,12 @@
       "t": "Puedes añadir funciones a la forma importada, pero **los bocetos y las relaciones de posición originales no se conservan**. Las piezas de un ensamblaje empiezan bloqueadas entre sí, así que desbloquéalas y añade uniones donde necesites movimiento."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "db663a864076",
-      "t": "Exportación documentada"
+      "h": "4f0ca20494c2",
+      "t": "STL comprobado, 3MF documentado"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "cfb8e2b8a7b1",
-      "t": "Documentado en la guía de archivos de SolidCraft, aunque no hemos probado las exportaciones STL o 3MF en un laminador."
+      "h": "f27cfe9ed2c3",
+      "t": "Una placa con dos orificios conservó sus dimensiones como STL. No probamos un laminador ni imprimimos la pieza."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint sube la pieza a un laminador en línea y requiere iniciar sesión en Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a6b75a8c4937",
-      "t": "No hemos probado personalmente la exportación a STL o 3MF."
+      "h": "53c08ba51e6b",
+      "t": "La herramienta de línea de comandos para Mac de SolidCraft (0.75.0) exportó una placa de 60 × 40 × 8 mm con dos orificios. Tanto los archivos STL estándar como los de máxima calidad fueron mallas cerradas, con las dimensiones correctas y menos de un 0,01 % de error en volumen. No probamos la ventana de exportación de escritorio ni 3MF."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

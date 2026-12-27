@@ -129,24 +129,24 @@
       "t": "**Photoshop 用户会熟悉这些面板和快捷键。** PhotoCraft 可在 Mac、Windows 和 Linux 上离线使用，无需账号或订阅。"
     },
     "alt:photoshop:app:photocraft.rev.good[0]": {
-      "h": "af10d0c5479e",
-      "t": "**队友可以在 Photoshop 里接着干。** 我们海报上新加的城市名在 PSD 里仍可编辑，字体、字号和间距都完整保留。"
+      "h": "d1fd0585de0d",
+      "t": "**队友可以在 Photoshop 中继续操作。** 海报上的新城市名称在 PSD 中仍可编辑，并保留了字体、字号和间距。"
     },
     "alt:photoshop:app:photocraft.rev.good[1]": {
       "h": "ec282e19a838",
       "t": "**无需抠出任一张照片，就能将两张照片融合在一起。**“滤色”混合模式可以让灯塔和海岸透过山景照片显示出来，直到您切换回“正常”。"
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "8a990b9b4974",
-      "t": "**抠图细节以后还能再改。** 我们保存的项目里的蒙版重新打开后仍可编辑。"
+      "h": "7158940a9d58",
+      "t": "**之后仍可优化抠图。** 保存并重新打开项目后，蒙版仍可编辑。"
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "564d5af29c83",
       "t": "**用户报告了崩溃和菜单缓慢的问题。** 一位用户等待了几秒钟菜单才打开。"
     },
     "alt:photoshop:app:photocraft.rev.bad[1]": {
-      "h": "797221f1aee2",
-      "t": "**快速画笔描边可能看起来生硬折线化。** 用小号硬笔快速划一笔，笔画会断成几段短直线。"
+      "h": "b8f265caa1e7",
+      "t": "**快速绘制的曲线可能显得折线感很强。** 使用小号硬边画笔快速拖动鼠标时，会留下短小的直线段。"
     },
     "alt:photoshop:app:photocraft.rev.bad[2]": {
       "h": "a2f1520a5e0c",
@@ -265,16 +265,16 @@
       "t": "**面板更少，图片显示空间更大。**许多 Photoshop 快捷键也能用，按 ⌘F 可按名称查找工具和命令。"
     },
     "alt:photoshop:app:compositor.rev.good[1]": {
-      "h": "847840362146",
-      "t": "**它抠出的猫头鹰比 PhotoCraft 更好。** Compositor 几乎去掉了所有背景，但边缘仍需清理；PhotoCraft 则留下了大部分背景。"
+      "h": "54e7add5fa14",
+      "t": "**Compositor 在猫头鹰羽毛周围留下的背景比 PhotoCraft 更少。** 边缘仍需要稍加清理。"
     },
     "alt:photoshop:app:compositor.rev.good[2]": {
       "h": "ab9ce86acfee",
       "t": "**用户的请求确实会落实。** GitHub 上有人提出了修剪和分层 PSD 导出需求，这两项功能现在都已加入应用。"
     },
     "alt:photoshop:app:compositor.rev.bad[0]": {
-      "h": "3cae72f0a8bf",
-      "t": "**色彩可能偏移，文字也可能消失。** 我们那张 Hubble 照片中，绿色阴影变成了黄色，一个城市名称在屏幕上和导出图片中都少了最后一个字母。"
+      "h": "895d4bb4c4cb",
+      "t": "**颜色可能偏移，字母可能消失。** 哈勃照片中的绿色阴影变成了黄色，城市名称在屏幕上和导出图片中都丢失了最后一个字母。"
     },
     "alt:photoshop:app:compositor.rev.bad[1]": {
       "h": "afaa7de36f15",
@@ -369,8 +369,8 @@
       "t": "**无需订阅。** 这个社区项目采用 GPL 许可，免费提供 Linux、Windows 和 Mac 版本。"
     },
     "alt:photoshop:app:gimp.rev.good[1]": {
-      "h": "4ce05f46bffc",
-      "t": "**蒙版和滤镜在 GIMP 自有格式中仍可编辑。** 重新打开文件后，我们仍然可以在蒙版上绘制，也可以隐藏、重新排序或更改滤镜。"
+      "h": "bd4b11e0bd17",
+      "t": "**保存为 GIMP 自有格式可继续编辑蒙版和滤镜。** 重新打开文件后，仍可在蒙版上绘制，也可隐藏、重新排序和调整滤镜。"
     },
     "alt:photoshop:app:gimp.rev.good[2]": {
       "h": "1f8640b2f3bf",
@@ -385,8 +385,8 @@
       "t": "**Photoshop 自动化情况不明。** 我们无法在 GIMP 中测试 Photoshop 动作或面板。"
     },
     "alt:photoshop:app:gimp.rev.bad[2]": {
-      "h": "7aa63cc83a22",
-      "t": "**我们的 PSD 丢失了可编辑文字和 Curves 调整层。** 图层和蒙版保留了下来，但 Curves 图层是空的，文字在导入和导出时都变成了像素。"
+      "h": "b05f65a36245",
+      "t": "**文本变成了像素，Curves 图层恢复后为空。** 在这个 PSD 中，其他图层和蒙版在导入和导出后都保留完好。"
     },
     "alt:photoshop:app:gimp.rev.q[0].text": {
       "h": "17c19626ff0b",

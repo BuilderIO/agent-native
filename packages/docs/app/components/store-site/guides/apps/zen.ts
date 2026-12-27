@@ -55,12 +55,12 @@ export const zen: AppGuide = {
       "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Zen says a later release fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+      "Protected video didn’t play in the release we reviewed. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Protected video wouldn’t play in the release we reviewed, though Zen says a later release fixes it. We haven’t tested the fix.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {
@@ -108,7 +108,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.**\n\nProtected video wouldn’t play on Mac or Windows in the release we reviewed; Zen says a later release fixes it, though we haven’t tested the fix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.**\n\nTwo public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -131,7 +131,7 @@ export const zen: AppGuide = {
     ],
     ["Last updated December 2026. This review covers Zen 1.27.1b for Mac."],
     [
-      "We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
+      "We used Zen’s documentation for sign-ins and streaming in 1.27.1b. On December 27, we played public Widevine videos from Shaka Player and Bitmovin in Zen 1.28b on a Mac. We didn’t sign in to a streaming service. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
     ],
   ],
   stories: [
@@ -210,12 +210,12 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.**",
+            "**Netflix is still unconfirmed in Zen 1.28b.** Zen reported that protected video didn’t work on Mac or Windows in 1.27.1b, the version we reviewed.",
           ],
         },
         {
           text: [
-            "Zen says a later release fixes protected video. We haven’t tested that fix.",
+            "Two public videos using Widevine, the copy protection Netflix uses, played in 1.28b on a Mac. We could skip ahead five minutes in one, and the other played at 1080p.",
           ],
         },
       ],
@@ -384,7 +384,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Zen says a later release fixes protected video, though we haven’t tested the fix.",
+      "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Two public Widevine videos played in 1.28b on a Mac. We haven’t tried those services in that version.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",

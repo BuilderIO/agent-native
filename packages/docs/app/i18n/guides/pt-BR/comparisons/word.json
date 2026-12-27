@@ -169,16 +169,16 @@
       "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "O WordCraft parece familiar para revisar um rascunho, dos comentários na margem à aba References. Se você precisa exportar para PDF, o aplicativo para desktop funcionou para nós, mas a versão instalada por Get não."
+      "h": "37d5cae0674c",
+      "t": "O WordCraft parece familiar para revisar um rascunho, dos comentários na margem à aba Referências. A exportação em PDF funcionou no aplicativo para desktop, mas falhou na versão que o Get instala."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**O layout costuma ficar parecido.** Entre os quatro editores, o WordCraft foi o que mais manteve as palavras próximas das posições originais nos PDFs exportados."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**As mudanças de cada revisor têm sua própria cor.** Comentários ficam ao lado do texto, e arquivos salvos mantiveram alterações rastreadas existentes (embora não tenhamos aberto essas cópias no Word)."
+      "h": "129ba0fc0dfb",
+      "t": "**As mudanças de cada revisor têm sua própria cor.** Os comentários ficam ao lado do texto. As cópias salvas mantiveram as alterações rastreadas existentes, mas como elas reabrem no Word não foi verificado."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "**O WordCraft ainda está em alpha**, segundo seus criadores."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**Tabelas longas podem mudar quebras de página.** Elas adicionaram nove páginas a um orçamento das Nações Unidas no PDF do WordCraft."
+      "h": "c92974e49980",
+      "t": "**Tabelas longas podem mudar as quebras de página.** Um orçamento das Nações Unidas ficou nove páginas mais longo no PDF do WordCraft."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

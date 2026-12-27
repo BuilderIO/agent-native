@@ -41,12 +41,12 @@
       "t": "**Empieza con los archivos que tu equipo necesita editar.** Un desarrollador puede revisar los archivos fuente de Open Slide con un agente de programación. Si un compañero trae una presentación de PowerPoint, necesitará una app que pueda abrirla.\n\nOpen Slide ofrece transiciones y una vista del presentador. En la versión de terminal, los comentarios dan instrucciones a tu agente en lugar de iniciar una conversación con tus compañeros."
     },
     "rev:openslide:takeaway": {
-      "h": "c9a4f93dcbf5",
-      "t": "**Elija la versión de Agent-Native** para empezar con una presentación de ejemplo y hacer cambios usted mismo. **Elija la versión de terminal** para que Claude Code o Codex redacte una primera versión.\n\nSiga usando PowerPoint si la mayoría de sus trabajos parten de un archivo PPTX. Open Slide puede exportar texto editable, pero los usuarios comentan que se pierden las animaciones y que las tablas son difíciles de editar."
+      "h": "4dd18e569217",
+      "t": "**Elige la versión de Agent-Native** para partir de una presentación de ejemplo y hacer los cambios tú mismo. **Elige la versión de terminal** para que Claude Code o Codex redacte un primer borrador.\n\nQuédate con PowerPoint si la mayor parte de tu trabajo empieza con un archivo PPTX. Si tu cliente necesita actualizar los números de un gráfico, créalo en PowerPoint. Nuestro gráfico exportado era una imagen."
     },
     "rev:openslide:feedback": {
-      "h": "16c5757702c5",
-      "t": "Las notas de Open Slide abarcan funciones, compatibilidad y desarrollo. La nota de funciones concede crédito parcial a las tareas con limitaciones o que necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión de Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente de Open Slide 2.6.0. Probamos a importar un archivo de PowerPoint en la versión de Agent-Native. También fijamos un comentario en nuestra propia diapositiva de ejemplo en una compilación local de la versión de Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos las demás funciones con la documentación de los creadores y el código de Open Slide. No pedimos a un agente que escribiera diapositivas, así que lo que contamos al respecto procede de la documentación de Open Slide y de sus usuarios. Para Desarrollo, contamos cuántos de los últimos 12 meses completos tuvieron una versión fechada, empezando por el primer mes completo después del lanzamiento en el caso de las aplicaciones más recientes. Las citas proceden de la lista pública de incidencias de Open Slide, donde la gente acude cuando algo falla, y no afectan a las notas."
+      "h": "dc19383ff66c",
+      "t": "Las notas de Open Slide cubren funciones, compatibilidad y desarrollo. La nota de funciones da crédito parcial por tareas que tienen límites o necesitan un mod. Los mods para saltar diapositivas e imprimir folletos funcionan en la versión Agent-Native. No encontramos ningún importador de PowerPoint en el código fuente 2.6.0 de Open Slide. Probamos importar un archivo de PowerPoint en la versión Agent-Native. También fijamos un comentario a nuestra propia diapositiva de muestra en una compilación local de la versión Agent-Native. Los demás detalles sobre esa versión proceden de su código fuente. Comprobamos el resto de funciones con la documentación de los creadores y el código de Open Slide. Claude Code siguió la guía de escritura de diapositivas instalada por Open Slide 2.6.0 con CLI 2.0.1. Inspeccionamos el archivo de PowerPoint exportado por separado de la prueba de tres diapositivas. No utilizamos el panel de agente integrado. Para Desarrollo, contamos cuántos de los últimos 12 meses completos tuvieron una versión con fecha, empezando por el primer mes completo tras el lanzamiento en el caso de las aplicaciones más recientes. Las citas proceden de la lista pública de incidencias de Open Slide, a donde va la gente cuando algo se rompe, y no afectan a ninguna nota."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -77,8 +77,8 @@
       "t": "**En la versión de terminal, su agente añade diapositivas, cuadros de texto y formas.** Puede duplicar y editar diapositivas existentes a mano."
     },
     "rev:openslide:v.bad[2]": {
-      "h": "22051881ea01",
-      "t": "**Las animaciones y las tablas pueden romperse en PowerPoint.** Dos usuarios informaron de perder animaciones al exportar y otro encontró las tablas difíciles de editar."
+      "h": "abbb16a7f1f2",
+      "t": "**Las tablas pueden ser difíciles de actualizar en PowerPoint.** Nuestra tabla llegó como cuadros separados y el gráfico como una imagen. Dos usuarios también informaron de que perdían las animaciones."
     },
     "rev:openslide:v.bad[3]": {
       "h": "749208a8f112",
@@ -93,8 +93,8 @@
       "t": "El 23 de diciembre de 2026 probamos macros, cambiar una fuente e imprimir folletos en PowerPoint para Mac 16.118. El 24 de diciembre añadimos una imagen y un gráfico. La comparación de Google con PowerPoint confirma que se puede editar una presentación en equipo en SharePoint o OneDrive. No lo probamos por nuestra cuenta."
     },
     "rev:openslide:method[2][0]": {
-      "h": "21beabc8319f",
-      "t": "No encontramos ninguna forma de importar archivos de PowerPoint a Open Slide, así que le dimos un cero en Compatibilidad y una D en la nota general. En sentido inverso, exportamos tres diapositivas de texto desde la versión de Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo de imágenes."
+      "h": "8baa1ddd35dc",
+      "t": "No encontramos ninguna forma de importar archivos de PowerPoint en Open Slide, por lo que le dimos un cero en Compatibilidad y una D en general. En la dirección contraria, exportamos tres diapositivas de texto de la versión de Agent-Native de Open Slide 2.6.0 en Chrome y comprobamos el orden del texto y los saltos de línea en PowerPoint para Mac 16.118. No probamos la exportación solo de imágenes. Por separado, una presentación de seis diapositivas de Open Slide core 2.6.0 y CLI 2.0.1 se abrió en PowerPoint para Mac 16.118 sin ningún aviso de reparación. No comprobamos Windows, ni las animaciones ni el vídeo."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -141,20 +141,20 @@
       "t": "**Open Slide no puede importar una presentación de PowerPoint.** Arrastrar una solo descarga una copia y no añade ninguna diapositiva, así que planifica reconstruir las diapositivas existentes."
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "4bcb4c0bc1a4",
-      "t": "Solo se comprobó el texto"
+      "h": "c76bf4bbddee",
+      "t": "El texto y las formas siguen siendo editables"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6fe02545807c",
-      "t": "**Los cuadros de texto sencillos se mantuvieron editables, pero las diapositivas complejas no se han probado.** Los nueve cuadros de texto en tres diapositivas se mantuvieron editables en PowerPoint, lo que nos dice poco sobre diseños complejos, tablas o animaciones."
+      "h": "4f2c2ba8d683",
+      "t": "**Aún puedes editar el texto.** Los nueve cuadros de texto de tres diapositivas de la versión de Agent-Native siguieron siendo editables en PowerPoint para Mac. En una presentación aparte de la versión de terminal, la tabla se convirtió en cuadros individuales."
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "¿Cuánto diseño puedo dejar en manos de la IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "8ef7a276de4a",
-      "t": "**Un agente puede redactar diapositivas y revisar el diseño a partir de una solicitud en lenguaje sencillo.** Con Claude Code o Codex con sesión iniciada desde la terminal, puedes pedir una portada más cálida, como se muestra aquí.\n\nNo hemos probado a generar diapositivas así. Un agente que no puede abrir un navegador no puede inspeccionar el diseño para comprobar el ajuste."
+      "h": "239c182c28a8",
+      "t": "**Claude Code escribió seis diapositivas que se abrieron todas en Open Slide.** El primer borrador ocultaba las viñetas y los números de lista, así que revisamos los estilos una vez para recuperarlos.\n\nLas seis diapositivas conservaron sus notas del orador en PowerPoint para Mac. Los títulos se veían distintos porque PowerPoint sustituyó la fuente Fraunces, que no estaba disponible, por otra.\n\nUsamos la guía de redacción de Open Slide en la terminal. La imagen muestra el panel de agente integrado en una versión anterior, que no probamos."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -217,16 +217,16 @@
       "t": "**Para que la vea, envíe una página web o un PDF.** La guía de Open Slide recomienda usar Chrome para crear el PDF, ya que Safari no puede hacerlo."
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "3d77cf52fdb3",
-      "t": "**Las diapositivas de texto sencillas se exportaron con texto editable para PowerPoint, pero las tablas y las animaciones no se comprobaron.**"
+      "h": "ec29c23c4833",
+      "t": "**Tu cliente puede editar el texto y las formas en PowerPoint para Mac.** Los cambios en ambos seguían ahí después de guardar y volver a abrir la presentación de seis diapositivas."
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "¿Puedo exportar diapositivas de PowerPoint editables?"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "d70a1e434c88",
-      "t": "**Sí, para el texto.** Los cuadros de texto que exportamos se mantuvieron editables en PowerPoint. Las tablas y las animaciones no se comprobaron en PowerPoint; los usuarios han informado de animaciones perdidas y tablas difíciles de editar."
+      "h": "9b637c5b12e4",
+      "t": "**Sí, para el texto y las formas.** En PowerPoint para Mac, la tabla se dividió en cuadros editables y el gráfico se convirtió en una imagen. Dos usuarios informaron de que perdían las animaciones al exportar. Nosotros no comprobamos las animaciones por nuestra cuenta."
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -433,8 +433,8 @@
       "t": "PowerPoint inserta una tabla editable. Open Slide no tiene ningún botón para añadirla, pero tú o un agente de programación podéis escribir una tabla en el código de la diapositiva."
     },
     "rev:openslide:story:share-the-deck.b[3].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "Dos usuarios informaron de que faltaban animaciones y otro tuvo problemas para editar las tablas. Si un cliente necesita esos elementos en un PPTX, cree la presentación en PowerPoint."
+      "h": "fa2dc0047e21",
+      "t": "**La tabla llegó como cuadros separados.** Puedes editar cada cuadro por separado. El gráfico era una imagen, así que no puedes cambiar sus números en PowerPoint."
     },
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",

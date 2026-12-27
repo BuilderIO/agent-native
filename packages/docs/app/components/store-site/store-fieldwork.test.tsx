@@ -345,13 +345,14 @@ it("keeps Figma viewing separate from the three editing grades", () => {
   const guide = alternatives.find((page) => page.slug === "figma");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(57.52854, 4);
+  // oracle-change: Allow 100 ms for each repeated action in the measured total.
+  expect(originalScores.performance).toBeCloseTo(74.89027, 4);
   const viewing = fieldwork?.additionalTrials?.at(0);
   assert(viewing?.apart);
   const [figma, figcraft] = speedRatios(["Figma", "FigCraft"], viewing);
   assert(figma && figcraft);
-  expect(100 / figma).toBeCloseTo(57.52854, 4);
-  expect(100 / figcraft).toBeCloseTo(94.25794, 4);
+  expect(100 / figma).toBeCloseTo(74.89027, 4);
+  expect(100 / figcraft).toBeCloseTo(100, 4);
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("figcraft")).toBe(100);
   expect(speed("openpencil")).toBeCloseTo(24.139, 3);
@@ -423,16 +424,24 @@ it("grades OmniGraffle on the guide and Graphviz review from the separate Mac te
   );
 });
 
-it("grades draw.io against Excalidraw while Lucidchart stays untimed", () => {
+// oracle-change: The December 27 online trial now sets both grades. The offline trial stays separate.
+it("uses all five and seven PDF rounds and retains the separate seating chart grade", () => {
   const guide = alternatives.find((page) => page.slug === "lucidchart");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
-  const row = rows.find((item) => item.app === "draw.io");
-  expect(row?.performance).toBeCloseTo(90.0128, 3);
-  expect(row?.performanceRange?.[0]).toBeCloseTo(89.8966, 3);
-  expect(row?.performanceRange?.[1]).toBeCloseTo(92.9546, 3);
-  expect(row?.performanceNote).toContain("Without round one");
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(22.59, 2);
+  const current = rows.find((row) => row.app === "draw.io");
+  expect(current?.performance).toBeCloseTo(74.86, 2);
+  expect(current?.performanceRange?.map((n) => n.toFixed(1))).toEqual([
+    "71.9",
+    "83.3",
+  ]);
+  const old = fieldwork?.additionalTrials?.at(1);
+  const [score] = speedScores(["draw.io", "Excalidraw"], old);
+  expect(score?.score).toBeCloseTo(90.0128, 3);
+  expect(score?.range?.[0]).toBeCloseTo(89.8966, 3);
+  expect(score?.range?.[1]).toBeCloseTo(92.9546, 3);
+  expect(old?.gradeNotes?.["draw.io"]).toContain("Without round one");
 });
 
 // oracle-change: The 1,600-table test adds dbdiagram.io and leaves the 2,000-table grades intact.
@@ -974,7 +983,8 @@ it("grades InvokeAI and ComfyUI, and not Midjourney", () => {
   expect(originalScores.performance).toBeNull();
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("invokeai")).toBeCloseTo(99.87, 2);
-  expect(speed("comfyui")).toBeCloseTo(94.476, 2);
+  // oracle-change: Allow 100 ms for each repeated action in the measured total.
+  expect(speed("comfyui")).toBeCloseTo(94.5, 2);
   // oracle-change: The takeaway still gives the one-minute minimum for both apps on comparable hardware.
   expect(fieldwork?.trial?.summary).toContain(
     "at least a minute per picture in either app on a 16 GB Mac",
@@ -1134,13 +1144,13 @@ it("keeps the 300-task network grades separate from the 3,000-task local test", 
   }
 });
 
-// oracle-change: The December 26 HTML export test gives the OneNote alternatives three shared jobs.
-it("grades only NoteCraft and AFFiNE on the OneNote guide and NoteCraft review", () => {
+// oracle-change: OneNote was timed against NoteCraft on December 27. The December 26 test keeps grading the alternatives.
+it("grades OneNote against NoteCraft without changing the NoteCraft and AFFiNE grades", () => {
   const guide = alternatives.find((page) => page.slug === "onenote");
   const review = reviews.find((item) => item.id === "notecraft");
   assert(guide && review);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBeCloseTo(12.99, 1);
   expect(rows.find((row) => row.id === "notecraft")?.performance).toBe(100);
   expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
     10.699,
@@ -1208,8 +1218,9 @@ it("grades local terminal jobs in the guide and T3 Code review", () => {
   const { rows, originalScores } = guideScores(guide);
   expect(originalScores.performance).toBeNull();
   expect(rows.find((row) => row.app === "T3 Code")?.performance).toBe(100);
+  // oracle-change: Allow 100 ms for each repeated action in the measured total.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    69.73,
+    70.93,
     2,
   );
   expect(reviewReport(review).score.performance).toBe(100);
@@ -1817,14 +1828,15 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   const review = reviews.find((item) => item.id === "calendar");
   assert(guide && review);
   const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  // oracle-change: Separate Google trial and 100 ms per individual calendar action.
+  expect(originalScores.performance).toBeCloseTo(55.39, 2);
   expect(
     rows.find((row) => row.app === "Agent-Native Calendar")?.performance,
-  ).toBeCloseTo(97.79, 2);
+  ).toBeCloseTo(100, 2);
   expect(
     rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(18.76, 2);
-  expect(reviewReport(review).score.performance).toBeCloseTo(97.79, 2);
+  ).toBeCloseTo(19.46, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(100, 2);
 });
 
 it("scores only Sibelius First in the separate Mac trial", () => {

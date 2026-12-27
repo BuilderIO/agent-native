@@ -7,7 +7,7 @@ export const miroAlternatives: AlternativesGuide = {
   slug: "miro",
   lead: "Getting everyone onto a whiteboard is only the start of a workshop. **Can a free Miro alternative take you from the first sketch to a timed vote?**",
   overview:
-    "Excalidraw lists live collaboration in the free editor. A Mermaid Live Editor link gives each person a separate copy to change.",
+    "In Excalidraw’s free editor, everyone draws on the same canvas. A Mermaid Live Editor link gives each person a separate copy to change.",
   compatibility: {
     heading: "Can I keep editing a Miro board if I switch?",
     table: {
@@ -134,7 +134,7 @@ export const miroAlternatives: AlternativesGuide = {
         intro:
           "Excalidraw leaves most of the window to the drawing. **Move one step and its arrows move with it**, so a plan can be rearranged in the meeting without redrawing the connections.",
         good: [
-          "**You can sketch together.** Excalidraw lists live collaboration for free. One user describes sketching with colleagues in real time.",
+          "**Guests can rejoin a meeting with the same link.** A guest added a shape, left and came straight back to the updated drawing while the host was still there.",
           "**The rough look keeps people talking about the idea.** One person who uses it a lot at work says it makes clear that a design is a draft. That’s handy when you want opinions, not approval.",
           "**You can change the look of one step.** Give one box a fill, straight edges or a plain font and the rest of the board keeps its hand-drawn look.",
         ],

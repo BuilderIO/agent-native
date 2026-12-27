@@ -126,13 +126,7 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {},
-    Gemini: {
-      Compatibility: {
-        sentence:
-          "We didn’t check whether past chats carry over. Gemini needs a Google account.",
-        status: "Not tested",
-      },
-    },
+    Gemini: {},
     Jan: {},
   },
   "alternatives/claude-code": {
@@ -345,11 +339,6 @@ export const gradeReasons: Partial<
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
-        status: "Not tested",
-      },
     },
     Thunderbird: {},
   },
@@ -526,12 +515,7 @@ export const gradeReasons: Partial<
   "alternatives/lucidchart": {
     Lucidchart: {
       Compatibility: {
-        sentence: "We haven’t tested this. It needs a Lucidchart account.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
+        sentence: "We haven’t tested this.",
         status: "Not tested",
       },
     },
@@ -621,11 +605,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t sign in to OneNote, so we had no notebook there to time.",
         status: "Not tested",
       },
     },
@@ -988,11 +967,6 @@ export const gradeReasons: Partial<
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We timed Agent-Native Calendar and Thunderbird locally. We haven’t finished a separate test with Google Calendar.",
-        status: "Not tested",
-      },
     },
   },
   "reviews/clips": {
@@ -1324,13 +1298,8 @@ export const gradeReasons: Partial<
   "reviews/mermaid": {
     Lucidchart: {
       Compatibility: {
-        sentence: "We haven’t tested this. It needs a Lucidchart account.",
+        sentence: "We haven’t tested this.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
       },
     },
     "Mermaid Live Editor": {},
@@ -1343,11 +1312,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t sign in to OneNote, so we had no notebook there to time.",
         status: "Not tested",
       },
     },

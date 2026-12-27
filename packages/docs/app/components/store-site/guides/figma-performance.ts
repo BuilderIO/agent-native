@@ -103,7 +103,7 @@ export const figmaViewingTrial: Trial = {
   summary:
     "FigCraft opened the same 59-page design in 1.92 seconds against Figma’s 4.80. Figma ran signed out in its online Community preview, so opening included the network wait. FigCraft ran on the test Mac itself. We measured viewing only.",
   method:
-    "We used Chrome 159 on an M4 Mac with 16 GB of memory. We opened the USWDS Design Kit Beta with the browser cache off. In FigCraft 0.20.0 we dropped in the local file and dismissed the import report. We switched between four matching pages 20 times and zoomed in and out five times on the same color swatches. We counted each wait until the canvas updated. The apps fit the pages differently. FigCraft’s page switching varied by 36% between rounds. We kept all three.",
+    "We used Chrome 159 on an M4 Mac with 16 GB of memory. We opened the USWDS Design Kit Beta with the browser cache off. In FigCraft 0.20.0 we dropped in the local file and dismissed the import report. We switched between four matching pages 20 times and zoomed in and out five times on the same color swatches. We timed 20 page changes and 10 zoom actions until the canvas updated. Figma scored 74.89, just below a B. Leaving out one round at a time gave 74.28 to 75.31, a C or a B. The apps fit the pages differently. FigCraft’s page switching varied by 36% between rounds. We kept all three.",
   gradeNotes: {
     Figma:
       "We timed viewing the same 59-page file in Figma’s signed-out online preview and in FigCraft on the test Mac. Figma’s opening time includes the network. We didn’t time editing in Figma.",
@@ -123,11 +123,13 @@ export const figmaViewingTrial: Trial = {
         },
         {
           task: "Switch pages 20 times",
+          actions: 20,
           ms: [2217.786376953125, 2245.747314453125, 2185.59423828125],
           rounds: [1, 2, 3],
         },
         {
           task: "Zoom in and out five times",
+          actions: 10,
           ms: [1383.677978515625, 1363.997314453125, 1329.275634765625],
           rounds: [1, 2, 3],
         },
@@ -143,11 +145,13 @@ export const figmaViewingTrial: Trial = {
         },
         {
           task: "Switch pages 20 times",
+          actions: 20,
           ms: [905.29541015625, 597.639404296875, 927.474365234375],
           rounds: [1, 2, 3],
         },
         {
           task: "Zoom in and out five times",
+          actions: 10,
           ms: [1774.9296875, 1704.302001953125, 1748.181396484375],
           rounds: [1, 2, 3],
         },
