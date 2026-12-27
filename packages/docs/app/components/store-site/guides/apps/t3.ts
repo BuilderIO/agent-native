@@ -14,7 +14,7 @@ export const t3: AppGuide = {
     intro:
       "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",
     good: [
-      "**You can change agents in the middle of a job.** T3 Code’s docs say you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
+      "**You can change agents in the middle of a job.** T3 Code says you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
       "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
       "**The desktop app is free and open source.** Agent subscriptions are separate. T3 Connect lets you reach up to three computers for free.\n\nFor more, pay for T3 Chat or set up the connection yourself.",
     ],
@@ -53,7 +53,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, but you have to ask for it. Conductor gives each task its own copy automatically.",
+            "**Yes, but you have to ask for it.** Conductor gives each task its own copy automatically.",
           ],
         },
         {
@@ -135,7 +135,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes, as long as your computer stays on. **Your phone is a remote control.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer.",
+            "**Your phone is a remote control, as long as your computer stays on.** You can start a task, read the changes and approve an agent’s next step while you’re out, but the work happens on your computer.",
           ],
         },
         {
@@ -161,7 +161,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "Leave the computer awake. T3 Code’s guide says closing the last desktop window also ends the connection unless you’ve set up the background service.",
+            "**Closing the last desktop window ends the connection** unless you’ve set up the background service. Leave the computer awake.",
           ],
         },
       ],
@@ -191,7 +191,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.",
+            "**Yes. You can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.**",
           ],
         },
         {
@@ -223,7 +223,7 @@ export const t3: AppGuide = {
         },
         {
           text: [
-            "If your team doesn’t use GitHub, T3 Code’s docs also list GitLab, Bitbucket and Azure DevOps. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub.",
+            "If your team doesn’t use GitHub, T3 Code also lists GitLab, Bitbucket and Azure DevOps. Conductor supports other Git hosts on your Mac, but Conductor Cloud requires GitHub.",
           ],
         },
       ],
@@ -267,7 +267,7 @@ export const t3: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Save your changes on a branch, then open the same project in T3 Code.",
+        "**Save your changes on a branch, then open the same project in T3 Code.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -281,7 +281,7 @@ export const t3: AppGuide = {
           app: "Recent Claude Code / Codex conversations",
           cells: [
             { status: "partial", text: "Imports, attachments skipped" },
-            "T3 Code’s guide says it can import them from your computer.",
+            "**T3 Code says it can import them from your computer.**",
           ],
         },
         {

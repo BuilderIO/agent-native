@@ -39,7 +39,7 @@ export const drawdb: AppGuide = {
   },
   slides: [clipSlide(drawdbEdit), clipSlide(drawdbExport)],
   headline: "How does drawDB feel next to dbdiagram.io?",
-  body: "If you already write DBML in dbdiagram.io, you can keep using it in drawDB. **You can work on the same design as text or as a list of tables.**",
+  body: "**You can switch between typing and drawing without starting over.** If you write DBML in dbdiagram.io, you can use the same language in drawDB.",
   result:
     "A new table can be added with the mouse or typed as DBML, then linked to the tables it relates to.",
   snag: "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example.",
@@ -66,7 +66,7 @@ export const drawdb: AppGuide = {
           app: "Published DBML design, opening only",
           cells: [
             { status: "partial", text: "7 of 10 opened with every table" },
-            "Opening only, December 26, 2026: ChartDB opened 4 of the same 10 designs. One design lost a table in both editors (55 of 56 tables), and two were refused at import in drawDB. We set aside one further published file with no tables and froze a replacement schema before testing either editor on it.",
+            "ChartDB opened 4 of the same 10 designs with all tables intact. Both editors dropped one table from a 56-table design, and drawDB refused two other files.",
           ],
         },
         {
@@ -159,7 +159,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**drawDB imported both tables from our PostgreSQL file but left out the view, a saved query.** A SQLite user reported the same problem.",
+            "**Check for missing views after import.** Both tables came through from our PostgreSQL file, but the view, a saved query, was missing. A SQLite user reported the same problem.",
           ],
         },
         {
@@ -215,7 +215,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. You can spread out the tables without reconnecting them.** In this twelve-table diagram, the links stay attached as a table moves away from its neighbors.",
+            "**Move tables apart without redrawing the links.** In this twelve-table diagram, you can make room around one table while keeping its connections in view.",
           ],
         },
         {
@@ -272,7 +272,7 @@ export const drawdb: AppGuide = {
     ],
     [
       "Can drawDB connect to my database?",
-      "**You run the query yourself.** According to drawDB’s release notes, you paste the result into the editor. This works with PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Oracle.",
+      "**Run the query yourself and paste the result into drawDB.** This works with PostgreSQL, MySQL, MariaDB, SQL Server, SQLite and Oracle.",
       "How the import works",
       "https://github.com/drawdb-io/drawdb/releases/tag/v1.9.0",
     ],
