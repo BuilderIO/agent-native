@@ -205,8 +205,8 @@
       "t": "¿Qué fórmulas de Excel puedo usar en GridCraft?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**XLOOKUP encontró el mismo precio en ambas aplicaciones** en una lista corta de precios."
+      "h": "9c93b21abfe3",
+      "t": "GridCraft indica que funcionan "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "La misma fórmula XLOOKUP en Microsoft Excel, con el mismo resultado"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft indica que funcionan "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "505 de las 523 funciones de Excel"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": ", incluidas SUM, IF, COUNTIF, FILTER, UNIQUE y LET."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "GridCraft también incluye Relleno rápido para completar una columna y Buscar objetivo para calcular el valor necesario para obtener un resultado. La mayoría de las carencias tienen que ver con datos externos, como STOCKHISTORY y WEBSERVICE. Python en Excel tampoco funciona."
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**Las fechas y las comas decimales pueden interpretarse mal.** Un usuario informó de que GridCraft "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "ignoraba la configuración regional"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "sin avisar."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "En ese informe, GridCraft interpretó 107,689 en alemán como un número mil veces mayor y entendió 1/4 como el 4 de enero en lugar del 1 de abril. Los nombres de las fórmulas deben estar en inglés, así que escribe SUM aunque suelas usar SUMME."
     },
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " como funcionales, incluidas SUM, IF, COUNTIF, FILTER, UNIQUE y LET. **XLOOKUP devolvió el mismo precio para un brazo de monitor en ambas aplicaciones.**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "505 de las 523 funciones de Excel"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "ignoraba la configuración regional"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": "sin avisar."
     }
   }
 }

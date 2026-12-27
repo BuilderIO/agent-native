@@ -205,8 +205,8 @@
       "t": "我能在 GridCraft 中使用哪些 Excel 公式？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**XLOOKUP 在两款应用的简短价格表上都找到了相同的价格**"
+      "h": "9c93b21abfe3",
+      "t": "GridCraft 列出了 "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "Microsoft Excel 中相同的 XLOOKUP 公式，结果也相同"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft 列出了 "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "Excel 的 523 个函数中有 505 个可用"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": "，其中包括 SUM、IF、COUNTIF、FILTER、UNIQUE 和 LET。"
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "GridCraft 还列出了可补全一列内容的 Flash Fill，以及可根据结果反向求解的 Goal Seek。大多数缺失功能与外部数据有关，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也无法运行。"
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**日期和小数逗号可能被误读。** 一位用户反映 GridCraft "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "忽略了地区设置"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "，且没有发出警告。"
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "在该报告中，GridCraft 将德语格式的 107,689 读成了大 1000 倍的数字，还把 1/4 当作 1 月 4 日，而不是 4 月 1 日。公式名称必须使用英文，所以即使您习惯输入 SUMME，也要输入 SUM。"
     },
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf，2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": "，包括 SUM、IF、COUNTIF、FILTER、UNIQUE 和 LET，均可正常工作。**XLOOKUP 在两个应用中为一款显示器支架返回了相同的价格。**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "Excel 的 523 个函数中有 505 个可用"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "忽略了地区设置"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": "，且没有发出警告。"
     }
   }
 }

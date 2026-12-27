@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "웹 주소의 일부와 일치하는 링크를 열 공간을 선택합니다. 예시는 Zen 1.28b입니다."
+      "h": "c97310078cc2",
+      "t": "웹 주소의 일부와 일치하는 링크가 열릴 공간을 직접 고릅니다."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",

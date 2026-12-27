@@ -189,8 +189,8 @@
       "t": "您可以试听即将去除的声音，这样就能留意它是否影响了人声。"
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "0a003a0c33b7",
-      "t": "选取一小段背景噪声样本，在 Audacity 中打开 Noise Reduction"
+      "h": "7394e107a6a3",
+      "t": "Audacity 中的降噪窗口，有一个学习噪声的按钮，以及控制去除程度的滑杆"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -459,10 +459,6 @@
     "rev:audacity:slides[0].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:audacity:slides[1].alt": {
-      "h": "1d5e76ae26a5",
-      "t": "Audacity 的 Noise Reduction 控件，用于学习噪声样本并调节效果强度"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",

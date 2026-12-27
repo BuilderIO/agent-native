@@ -181,8 +181,8 @@
       "t": "13 sur 16 correspondaient à l’ouverture"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Les 16 projets se sont ouverts. Trois présentaient des différences dans les paramètres de composition imbriquée, la résolution de prévisualisation, ou la taille et la durée de la composition. Ces petits fichiers ne contenaient aucun métrage externe."
+      "h": "f491cc06b8bf",
+      "t": "Les 16 projets se sont tous ouverts, mais aucun n’utilisait de séquences externes. Trois avaient des réglages différents pour les compositions imbriquées, la résolution de prévisualisation ou la taille et la durée de la composition."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",

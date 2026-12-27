@@ -169,16 +169,16 @@
       "t": "Imagens e diagramas sobrevivem a uma importação?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "O StackEdit importa um arquivo Markdown por vez. **Imagens armazenadas ao lado do arquivo ficam para trás.**"
+      "h": "4672a1306015",
+      "t": "**As imagens guardadas ao lado do seu arquivo Markdown ficam para trás.** O StackEdit importa um arquivo por vez."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "O StackEdit consegue mostrar equações matemáticas?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**O StackEdit pré-visualiza LaTeX enquanto você digita.** A extensão de matemática dele mostra a fórmula ao lado dos comandos que a produzem."
+      "h": "8d7283e9dd2b",
+      "t": "**O StackEdit mostra a prévia do LaTeX enquanto você digita**, tanto dentro de uma frase quanto em uma linha só dele."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "A pré-visualização ainda pode ter lacunas se o arquivo apontar para imagens no seu computador."
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "Quando importamos um arquivo com quatro diagramas Mermaid, todos os quatro apareceram como código. O Typora é uma escolha melhor se você mantém imagens ao lado da sua escrita."
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "Uma fórmula pode ser substituída por uma mensagem de erro. Um usuário também relatou que um atalho definido em uma equação não funcionou na seguinte."
+      "h": "bdd4fba06f0a",
+      "t": "Em um arquivo importado, os quatro diagramas Mermaid permaneceram como código. O Typora é uma opção melhor se você mantém imagens ao lado do texto."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "StackEdit mostrando nossas notas fictícias sobre cuidados com mudas, com um gráfico simples do Mermaid renderizado como um diagrama ramificado na prévia, ao lado do código Markdown correspondente"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "Quando digitamos um pequeno gráfico Mermaid no editor hospedado, um diagrama ramificado apareceu ao lado do código."
+      "h": "074a5d90f085",
+      "t": "Um diagrama Mermaid que digitamos no StackEdit apareceu ao lado do código."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "StackEdit mostrando nossas medições fictícias do jardim, com fórmulas LaTeX inline e em bloco renderizadas na prévia, ao lado do código Markdown correspondente"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "Nossas medições do jardim apareceram tanto dentro de frases quanto como equações em linhas próprias."
+      "h": "580754cc258e",
+      "t": "Uma fórmula pode ser substituída por uma mensagem de erro. Um usuário também relatou que um atalho definido em uma equação não funcionou na seguinte."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

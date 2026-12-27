@@ -161,8 +161,8 @@
       "t": "Kann Helio mir helfen, in einer Tonleiter zu schreiben, die ich nicht kenne?"
     },
     "rev:helio:story:scales.body": {
-      "h": "f7a6c41cedd5",
-      "t": "**Helio hebt die Zeilen deiner Tonleiter hervor.** Eine Note auf einer dunkleren Zeile fällt sofort auf.\n\nDie hervorgehobenen Zeilen folgen Tonleiter-Wechseln innerhalb einer Melodie. Wenn Morning Tune von C Ionian zu C Phrygian wechselt, werden andere Zeilen hervorgehoben, und Undo schaltet zurück.\n\nHelio übernimmt diese Tonleitern selbst. Die Custom scale-Mod fügt Studio Blues hinzu, die hier gezeigte bearbeitbare Tonleiter.\n\nDas Ändern der Tonleiter kann auch Noten verschieben, sodass dieselbe Passage anders klingen kann."
+      "h": "b46c27359b80",
+      "t": "**Helio hebt die Zeilen Ihrer Skala hervor.** Eine Note in einer dunkleren Zeile fällt sofort auf.\n\nDie hervorgehobenen Zeilen folgen Skalenwechseln innerhalb einer Tonart. Wechseln Sie von C Ionian zu C Phrygian, ändern sich die hervorgehobenen Zeilen mit Ihnen.\n\nHelio behandelt diese Skalen selbst. Die Custom scale-Mod fügt Studio Blues hinzu, die hier gezeigte bearbeitbare Skala.\n\nEin Skalenwechsel kann auch Noten verschieben, sodass dieselbe Passage anders klingen kann."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",

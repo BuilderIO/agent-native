@@ -169,16 +169,16 @@
       "t": "Les images et diagrammes survivront-ils à une importation ?"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "StackEdit importe un fichier Markdown à la fois. **Les images stockées à côté du fichier restent en arrière.**"
+      "h": "4672a1306015",
+      "t": "**Les images stockées à côté de votre fichier Markdown restent de côté.** StackEdit importe un fichier à la fois."
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit peut-il afficher des équations ?"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**StackEdit prévisualise LaTeX au fur et à mesure que vous tapez.** Son extension mathématique montre la formule à côté des commandes qui la produisent."
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit prévisualise LaTeX au fur et à mesure de la frappe**, dans une phrase comme sur une ligne à elle seule."
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "L’aperçu peut toujours avoir des trous si le fichier lie des images sur votre ordinateur."
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "Quand nous avons importé un fichier contenant quatre diagrammes Mermaid, les quatre sont apparus comme du code. Typora convient mieux si vous gardez des images à côté de votre écriture."
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "Une formule peut être remplacée par un message d'erreur. Un utilisateur a aussi signalé qu'un raccourci défini dans une équation ne fonctionnait pas dans la suivante."
+      "h": "bdd4fba06f0a",
+      "t": "Dans un fichier importé, les quatre diagrammes Mermaid sont tous restés sous forme de code. Typora convient mieux si vous gardez des images à côté de votre texte."
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "StackEdit affichant nos notes fictives sur l’entretien des semis, avec un simple graphique Mermaid rendu sous forme de diagramme ramifié dans l’aperçu, à côté de sa source Markdown"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "Quand nous avons tapé un petit graphe Mermaid dans l’éditeur hébergé, un diagramme ramifié est apparu à côté du code."
+      "h": "074a5d90f085",
+      "t": "Un diagramme Mermaid que nous avions tapé dans StackEdit est apparu à côté du code."
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "StackEdit affichant nos mesures fictives du jardin, avec des formules LaTeX intégrées au texte et affichées en bloc dans l’aperçu, à côté de leur source Markdown"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "Nos mesures de jardin sont apparues à la fois dans les phrases et comme équations sur leurs propres lignes."
+      "h": "580754cc258e",
+      "t": "Une formule peut être remplacée par un message d'erreur. Un utilisateur a aussi signalé qu'un raccourci défini dans une équation ne fonctionnait pas dans la suivante."
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

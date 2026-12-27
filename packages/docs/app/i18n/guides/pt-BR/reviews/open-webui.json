@@ -349,12 +349,12 @@
       "t": "Ainda não é possível testar"
     },
     "rev:open-webui:story:models-and-tools.heading": {
-      "h": "b75eb49e2ada",
-      "t": "Uma única configuração do Open WebUI pode atender a vários modelos, ferramentas e pessoas?"
+      "h": "eb1cd0d72366",
+      "t": "Posso trocar de modelo no meio de uma conversa?"
     },
     "rev:open-webui:story:models-and-tools.b[0].t[0]": {
-      "h": "9d3e6cca2e61",
-      "t": "**Sim, você pode trocar de modelo durante a conversa, salvar assistentes reutilizáveis e compartilhar um servidor com a família ou a equipe.** Digite /model para mudar o modelo que responderá em seguida, sem iniciar uma nova conversa."
+      "h": "a691e28f81a6",
+      "t": "**Digite /model para escolher qual modelo responde em seguida.** Você pode manter a conversa no mesmo tópico."
     },
     "rev:open-webui:story:models-and-tools.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -381,8 +381,8 @@
       "t": "automações agendadas"
     },
     "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "e3fe38a0b43e",
-      "t": ". Usuários também relatam compartilhar um servidor doméstico com contas da família e conectar ferramentas MCP para uma equipe."
+      "h": "469da76ba68c",
+      "t": ". Algumas pessoas compartilham um servidor com a família ou conectam ferramentas MCP para a equipe."
     },
     "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "d34d5b4d0dd2",
@@ -661,8 +661,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "b18f237bafd0",
-      "t": "Citações embutidas levam você de volta ao trecho por trás de uma resposta. Testamos um anexo de imagem, então não podemos julgar a precisão da busca em documentos."
+      "h": "3c502669db47",
+      "t": "As citações embutidas levam você de volta ao trecho por trás de uma resposta. Não verificamos com que precisão ele encontra trechos em documentos."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",

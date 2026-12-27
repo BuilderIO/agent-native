@@ -193,8 +193,8 @@
       "t": "Agent-Native का वैकल्पिक Compress multiple images मॉड कई JPEG को एक ZIP में या अलग-अलग सेव करता है और मूल फ़ाइलों को नहीं बदलता। पारदर्शी लोगो एक-एक करके एक्सपोर्ट करें, या WebP और PNG फ़ाइलों के मुफ़्त लोकल बैच के लिए MAZANOKE आज़माएँ।"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "Squoosh में Compress multiple images मॉड के साथ दो पहाड़ी तस्वीरें, हर तस्वीर का नया आकार और सभी JPEG सहेजने का बटन"
+      "h": "784f2a2678d5",
+      "t": "Squoosh का लैंडिंग पेज, तीन फ़ोटो डाले गए, बैच शीट उन्हें 2.06 MB से 558 kB तक कंप्रेस कर रही है और परिणामों पर रुकी हुई है, फिर वापस लैंडिंग पेज पर बंद हो रही है।"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": " मॉड के साथ दिखाया गया है। "
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": ", "
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": ", "
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "बहुत बड़ी फ़ोटो पर OxiPNG अटक सकता है। हमारे टेस्ट में Browser PNG पर स्विच करने से लगभग दो सेकंड में काम हो गया, हालाँकि इसमें हर रंग बना रहता है और फ़ाइल काफ़ी बड़ी सेव होती है।"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "क्या आप फ़ॉर्मैट की तुलना कर सकते हैं या फ़ाइल का कोई तय आकार पा सकते हैं?"
+      "h": "49939036c9bf",
+      "t": "क्या मैं किसी फ़ोटो को अपलोड सीमा के नीचे रख सकता हूँ?"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**दोनों तरफ़ एक ही फ़ोटो लोड करके MozJPEG, WebP, AVIF या बीटा JPEG XL की तुलना करें।** डाउनलोड करने से पहले बाइट में बचत और बारीक विवरण साथ-साथ देखें।"
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "बहुत बड़ी फ़ोटो पर WebP पर स्विच करने से पहले Squoosh के लोड होने का इंतज़ार करें, वरना फ़ाइल नहीं बनेगी और कोई चेतावनी भी नहीं आएगी। JPEG XL इस्तेमाल करने पर JPEG कॉपी रखें। AVIF पर फ़ोन में मेमोरी की गड़बड़ी आए, तो मूल फ़ाइलें संभालकर रखें।"
+      "h": "c0ce31c5c16d",
+      "t": "**वैकल्पिक Limit size मॉड क्वालिटी को उस सीमा के हिसाब से समायोजित करता है जो आप तय करते हैं।** 200 KB सीमा के साथ, रेगिस्तान की फ़ोटो 193 KB पर आई। यह मॉड MozJPEG, लॉसी WebP और AVIF के साथ काम करता है।"
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "क्योंकि Squoosh हर फ़ाइल पर अपनी सेटिंग रीसेट कर देता है, Agent-Native बार-बार इस्तेमाल के लिए वैकल्पिक मॉड देता है: Limit size, MozJPEG, lossy WebP या AVIF को तय KB सीमा के भीतर रखता है; Compression recipes, Web hero या Social JPG जैसे प्रीसेट से शुरू करता है; और Crop freely, एन्कोडर की तुलना से पहले फ़ोटो क्रॉप करने देता है।"
+      "h": "b5bf8a40700d",
+      "t": "मॉड के बिना, एक ही फ़ोटो को दोनों तरफ़ रखें और क्वालिटी हाथ से समायोजित करें। फ़ाइल आकारों की तुलना करें और ज़ूम इन करके देखें कि कौन सा प्रारूप ज़्यादा बारीकी बनाए रखता है। Squoosh बीटा में JPEG XL भी देता है।"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP लॉसलेस, नेटिव"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh में, रेगिस्तान में एक पुरानी बस की फ़ोटो 200 KB सीमा के साथ क्वालिटी 10 और 193 kB तक घट जाती है, फिर अपनी पिछली सेटिंग्स पर लौट आती है।"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size मॉड के साथ"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "बड़े फ़ोटो पर, लोड होना पूरा होने से पहले WebP पर स्विच करने से आपके पास न कोई फ़ाइल रह सकती है और न कोई चेतावनी। कुछ फ़ोन AVIF एन्कोड करते समय मेमोरी से बाहर हो जाते हैं।"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "पाब्लो गार्सिया साल्दाना"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

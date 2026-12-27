@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "您可以选择网址的一部分，并指定匹配链接应在哪个空间打开。示例展示的是 Zen 1.28b。"
+      "h": "c97310078cc2",
+      "t": "您选择网址的一部分，以及匹配的链接应在哪个空间打开。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",

@@ -229,8 +229,8 @@
       "t": "Os criadores do PdfCraft alertam que **a exportação para Word perde o layout**, então espere ter que ajustar o resultado."
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "O PdfCraft consegue combinar, dividir e reorganizar páginas?"
+      "h": "b7d1d6e82bf8",
+      "t": "Posso colocar páginas de vários PDFs na ordem que eu quiser?"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",

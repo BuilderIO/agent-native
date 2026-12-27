@@ -205,8 +205,8 @@
       "t": "GridCraft で使える Excel の数式はどれですか？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**短い価格リストでは、XLOOKUP は両アプリで同じ価格を見つけました**。"
+      "h": "9c93b21abfe3",
+      "t": "GridCraftでは、"
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,34 +221,14 @@
       "t": "同じ答えが表示された、Microsoft Excel の同じ XLOOKUP 数式"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraftでは、"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "Excelの523個の関数のうち505個"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": "が使えると案内されています。SUM、IF、COUNTIF、FILTER、UNIQUE、LETなどが含まれます。"
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "e3ec406e823c",
       "t": "GridCraftでは、列の続きを入力するフラッシュフィルや、結果から逆算するゴールシークも使えると案内されています。対応していない関数の多くは、STOCKHISTORYやWEBSERVICEなど外部データに関するものです。ExcelのPythonも動作しません。"
     },
-    "rev:gridcraft:story:formulas.b[4].t[0]": {
+    "rev:gridcraft:story:formulas.b[3].t[0]": {
       "h": "f59a0189a8f5",
       "t": "**日付と小数点カンマが誤って解釈されることがあります。** あるユーザーは、GridCraftが "
     },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "地域設定を無視した"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "という報告がありました。"
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
+    "rev:gridcraft:story:formulas.b[4].t[0]": {
       "h": "5234c2877741",
       "t": "その報告では、GridCraftがドイツ式の「107,689」を1,000倍大きい数として読み取り、「1/4」を4月1日ではなく1月4日として扱いました。数式名は英語で入力する必要があるため、普段SUMMEを使っていてもSUMと入力してください。"
     },
@@ -811,6 +791,22 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " として動作し、SUM、IF、COUNTIF、FILTER、UNIQUE、LET などを含みます。**XLOOKUP はモニターアームの価格を両方のアプリで同じように返しました。**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "Excelの523個の関数のうち505個"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[1]": {
+      "h": "5219da002398",
+      "t": "地域設定を無視した"
+    },
+    "rev:gridcraft:story:formulas.b[3].t[2]": {
+      "h": "7149fefb2520",
+      "t": "という報告がありました。"
     }
   }
 }

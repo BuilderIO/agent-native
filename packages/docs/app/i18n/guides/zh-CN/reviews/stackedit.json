@@ -169,16 +169,16 @@
       "t": "图片和图表导入后能保留下来吗？"
     },
     "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
-      "h": "922462524b48",
-      "t": "StackEdit 一次导入一个 Markdown 文件。**存放在文件旁的图片会被留下了。**"
+      "h": "4672a1306015",
+      "t": "**存放在 Markdown 文件旁的图片不会随文件一起导入，仍留在原地。** StackEdit 一次只能导入一个文件。"
     },
     "rev:stackedit:story:math-in-stackedit.heading": {
       "h": "0aad27820f4c",
       "t": "StackEdit 能显示数学公式吗？"
     },
     "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
-      "h": "a7a0746c1bad",
-      "t": "**StackEdit 可以边输入边预览 LaTeX。**它的数学扩展会在命令旁边显示公式。"
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit 会在您输入时预览 LaTeX**，无论是在句子内还是单独成行。"
     },
     "rev:stackedit:story:sync-in-stackedit.heading": {
       "h": "8970c63d5362",
@@ -432,17 +432,9 @@
       "h": "449545b8d69d",
       "t": "Hacker News，2017"
     },
-    "rev:stackedit:story:preview-while-you-write.b[2].t[0]": {
-      "h": "f66d8fa512f7",
-      "t": "如果文件链接到你电脑上的图片，预览仍可能有缺口。"
-    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
-      "h": "13b0289c9959",
-      "t": "当我们导入一个包含四个 Mermaid 图的文件时，四个全都显示为代码。如果你把图片放在写作的地方一起，Typora 更合适。"
-    },
-    "rev:stackedit:story:math-in-stackedit.b[3].t[0]": {
-      "h": "580754cc258e",
-      "t": "公式可能被错误信息替换。一位用户还报告，在一个等式里定义的快捷方式在下一个里不起作用。"
+      "h": "bdd4fba06f0a",
+      "t": "在导入的文件中，四张 Mermaid 图表全都仍是代码。如果您撰写时图片放在文字旁边，Typora 更合适。"
     },
     "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
       "h": "b5ec70e6da8d",
@@ -457,8 +449,8 @@
       "t": "StackEdit 显示我们的虚构幼苗养护笔记，预览中将一个简单的 Mermaid 图表渲染为分支图，旁边是其 Markdown 源代码"
     },
     "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
-      "h": "f8d98d2a3d93",
-      "t": "我们在托管编辑器里输入了一个小 Mermaid 图，旁边出现了一张分支图。"
+      "h": "074a5d90f085",
+      "t": "我们在 StackEdit 中输入的 Mermaid 图表出现在代码旁边。"
     },
     "rev:stackedit:story:preview-in-stackedit.credit[0]": {
       "h": "37c41163c42a",
@@ -469,8 +461,8 @@
       "t": "StackEdit 显示我们的虚构花园测量数据，预览中在 Markdown 源代码旁边渲染了行内和行间 LaTeX 公式"
     },
     "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
-      "h": "6e0e03b42bd5",
-      "t": "我们的花园测量数据既出现在句子里，也单独成行出现在公式里。"
+      "h": "580754cc258e",
+      "t": "公式可能被错误信息替换。一位用户还报告，在一个等式里定义的快捷方式在下一个里不起作用。"
     },
     "rev:stackedit:story:math-in-stackedit.credit[0]": {
       "h": "37c41163c42a",

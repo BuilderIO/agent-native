@@ -193,8 +193,8 @@
       "t": "Agent-Native の任意の Compress multiple images Mod を使うと、元のファイルに手を加えず、複数の JPEG を1つの ZIP にまとめるか、個別に保存できます。透過ロゴは1枚ずつ書き出してください。または、WebP と PNG を無料でローカル一括処理できる MAZANOKE をお試しください。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "SquooshでCompress multiple images Modを使い、2枚の山の写真とそれぞれの新しいサイズを表示しています。すべてのJPEGを保存するボタンも表示されています。"
+      "h": "784f2a2678d5",
+      "t": "Squoosh のランディングページ。写真 3 枚をドロップし、バッチシートが 2.06 MB から 558 kB へ圧縮して結果を表示し、最後にランディングページに戻る様子です。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": "。"
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive、米国議会図書館"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": "、"
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": "、"
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "非常に大きな写真では、OxiPNG が停止することがあります。テストでは Browser PNG に切り替えると約2秒で完了しました。ただし、すべての色を保持するため、ファイルサイズはかなり大きくなります。"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "形式を比較したり、ファイルサイズを指定したりできますか？"
+      "h": "49939036c9bf",
+      "t": "写真をアップロード上限以下に収めることはできますか？"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**同じ写真を両方に読み込んで、MozJPEG、WebP、AVIF、ベータ版の JPEG XL を比較できます。** ダウンロード前に、削減できたバイト数と細部を並べて確認できます。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "非常に大きな写真では、WebP に切り替える前に Squoosh の読み込みが終わるまでお待ちください。そうしないと、ファイルも警告も表示されないことがあります。JPEG XL を使う場合は JPEG のコピーを残し、AVIF でスマートフォンにメモリエラーが出た場合に備えて、元のファイルも保管してください。"
+      "h": "c0ce31c5c16d",
+      "t": "**オプションの Limit size mod は、設定した上限以下になるよう画質を調整します。** 上限を 200 KB にすると、砂漠の写真は 193 KB になりました。この mod は MozJPEG、ロッシー WebP、AVIF に対応しています。"
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "Squoosh はファイルを開くたびに設定がリセットされるため、Agent-Native では繰り返し使える書き出し用の Mod を用意しています。Limit size は MozJPEG、非可逆 WebP、AVIF を指定した KB 以下に調整します。Compression recipes は Web hero や Social JPG などのプリセットから始められます。Crop freely では、エンコーダーを比較する前に切り抜きができます。"
+      "h": "b5bf8a40700d",
+      "t": "mod を使わない場合は、同じ写真を両側に配置して画質を手動で調整してください。ファイルサイズを比較し、拡大して、どの形式がより細部を保持するか確認してください。Squoosh ではベータ版の JPEG XL も利用できます。"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP ロスレス、実寸"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh で、200 KB の上限を設定した砂漠の古いバスの写真が画質 10、193 kB になり、その後元の設定に戻る様子です。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size mod を適用した状態"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "大きな写真では、読み込みが終わる前に WebP に切り替えると、ファイルが何もできず、警告も出ないことがあります。AVIF のエンコード中にメモリが不足するスマートフォンもあります。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、 "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

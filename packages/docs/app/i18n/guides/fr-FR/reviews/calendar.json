@@ -433,20 +433,20 @@
       "t": "Comment trouver un horaire qui convient à tout le monde ?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**Vous pouvez voir les calendriers de vos collègues aux côtés de tous vos comptes connectés.** Appuyez sur W pour la semaine et P pour voir qui est occupé. D et M basculent vers les vues jour et mois, et ⌘K recherche des événements.\n\nPour replanifier une réunion, Find a new time cherche des créneaux libres dans vos calendriers. Dans cette semaine fictive, le panneau de chevauchement suggérant 13 h et 14 h provient du mod optionnel Conflict Preview, que nous n’avons pas testé en conditions réelles."
+      "h": "a4de7ed5c398",
+      "t": "**Vous pouvez voir les calendriers de vos collègues à côté de tous vos comptes connectés.** Appuyez sur W pour la semaine et sur P pour voir qui est occupé. D et M passent aux vues jour et mois, et ⌘K permet de rechercher des événements.\n\nPour reprogrammer une réunion, Find a new time cherche des créneaux libres dans vos calendriers. Le mod optionnel Conflict Preview ajoute le panneau de chevauchement montré ici. Ses suggestions de 13 h et de 14 h concernent une semaine d’exemple."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Une semaine synthétique dans Agent-Native Calendar affichant la barre latérale avec Scheduling, Meet with et My calendars, Find a new time dans le panneau d'événement, et le mod optionnel Conflict Preview suggérant 13 h et 14 h pour une réunion qui se chevauche"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**Un compte Google Calendar personnel inclut une page de réservation gratuite.** Les offres payantes éligibles vérifient aussi plusieurs calendriers à la fois, envoient des rappels aux invités et acceptent les paiements Stripe."
+      "h": "8b704ea27938",
+      "t": "**Les deux calendriers proposent des liens de réservation gratuits.** Un compte Google Calendar personnel inclut une page de réservation. Les offres payantes éligibles vérifient aussi plusieurs calendriers à la fois, envoient des rappels aux invités et acceptent les paiements Stripe."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Dans le code du modèle open source d'Agent-Native Calendar, les liens de réservation prennent en charge "
+      "h": "f1db87b95ed8",
+      "t": "Le code d’Agent-Native Calendar inclut "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

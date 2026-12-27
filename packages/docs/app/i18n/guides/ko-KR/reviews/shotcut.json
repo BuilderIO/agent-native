@@ -92,10 +92,6 @@
       "h": "63db6670c378",
       "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "cd38245cf916",
-      "t": "Shotcut의 Motion Tracker. 눈 덮인 개울 옆 빨간 오두막에 초록색 상자가 표시되어 있습니다."
-    },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
       "t": "Premiere Pro는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받습니다."
@@ -645,12 +641,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "9cd9d1aadf61",
-      "t": "Shotcut에서 삽화가 들어간 산 풍경에서 녹색 트래킹 상자가 빨간 모양을 따라가는 모습"
+      "h": "cd38245cf916",
+      "t": "Shotcut의 Motion Tracker. 눈 덮인 개울 옆 빨간 오두막에 초록색 상자가 표시되어 있습니다."
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "e7b6030e5b8c",
-      "t": "두 번째 클립에서 움직이는 모양 추적하기"
+      "h": "814eec7ed5f4",
+      "t": "초록색 상자가 오두막을 따라가고 있습니다"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -669,12 +665,12 @@
       "t": "Shotcut의 Reframe 필터"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "5d9ab261f7c5",
-      "t": "Shotcut이 하늘에 제목이 얹힌 오로라의 세로 영상을 재생하는 모습"
+      "h": "adc9f8c7b5fb",
+      "t": "Shotcut에서 오로라를 담은 세로 동영상입니다. 화면에는 This is what aurora looks like from above라는 문구가 보입니다."
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "8a370e1dbdb5",
-      "t": "영상 위에 제목이 얹힌 세로 프로젝트"
+      "h": "0d676b1c21f4",
+      "t": "넓은 클립을 확대해 채운 세로 프로젝트"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -683,14 +679,6 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "Jobs 패널에 표시된 완료된 내보내기"
-    },
-    "rev:shotcut:slides[2].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[2].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     }
   }
 }

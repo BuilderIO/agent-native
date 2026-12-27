@@ -433,20 +433,20 @@
       "t": "全員に合う時間はどうやって見つけますか？"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**接続済みのすべてのアカウントと一緒に、チームメイトのカレンダーも表示できます。** W で週間表示、P で空き状況が表示されます。D と M で日表示と月表示に切り替え、⌘K でイベントを検索します。\n\n会議の日程を変更するには、Find a new time が各カレンダーに空きを探します。この架空の週では、1 PM と 2 PM を提案する重なりパネルはオプションの Conflict Preview モッドによるもので、ライブではまだ試していません。"
+      "h": "a4de7ed5c398",
+      "t": "**接続したすべてのアカウントと並行して、チームメンバーのカレンダーも確認できます。** W キーで週表示、P キーで誰が忙しいかを表示します。D と M で日表示と月表示に切り替え、⌘K でイベントを検索します。\n\n会議の日時を変更するには、Find a new time がカレンダー横断で空き時間を探します。オプションの Conflict Preview mod により、ここに示す重なりのパネルが表示されます。提案される午後 1 時と午後 2 時は、サンプルの週向けのものです。"
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**個人の Google Calendar アカウントには、無料の予約ページが1つ含まれます。** 対象となる有料プランでは、複数のカレンダーを同時に確認し、ゲストにリマインダーを送り、Stripe での支払いを受け取ることもできます。"
+      "h": "8b704ea27938",
+      "t": "**どちらのカレンダーでも、無料の予約リンクを利用できます。** 個人の Google カレンダー アカウントには予約ページが 1 つ含まれます。対象となる有料プランでは、複数のカレンダーを同時に確認し、ゲストにリマインダーを送信し、Stripe で支払いを受け取れます。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Agent-Native Calendarのオープンソースのテンプレートコードでは、予約リンクは "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar のコードには "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

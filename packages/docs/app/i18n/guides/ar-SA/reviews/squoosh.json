@@ -193,8 +193,8 @@
       "t": "تحفظ إضافة Compress multiple images الاختيارية في Agent-Native مجموعة من ملفات JPEG معًا في ملف ZIP واحد أو كل ملف على حدة، من دون المساس بالملفات الأصلية. صدّر الشعارات الشفافة واحدًا تلو الآخر، أو جرّب MAZANOKE لمعالجة دفعات WebP وPNG مجانًا على جهازك."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "صورتان لجبال في Squoosh مع تعديل Compress multiple images، يظهر الحجم الجديد لكل صورة وزر لحفظ جميع ملفات JPEG"
+      "h": "784f2a2678d5",
+      "t": "صفحة Squoosh الرئيسية، ثلاث صور مُسقَطة، وورقة دفعات تضغطها من 2.06 MB إلى 558 kB وتبقى على النتائج، ثم تغلق وتعود إلى الصفحة الرئيسية."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": "، من "
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "أرشيف Carol M. Highsmith، مكتبة الكونغرس"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": "، "
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": "، "
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "قد يتوقف OxiPNG عن الاستجابة مع صورة كبيرة جدًا. أدى التبديل إلى Browser PNG إلى إكمال المعالجة في نحو ثانيتين في اختبارنا، لكنه يحتفظ بكل الألوان وينتج ملفًا أكبر بكثير."
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "هل يمكنك مقارنة التنسيقات أو استهداف حجم ملف محدد؟"
+      "h": "49939036c9bf",
+      "t": "هل يمكنني إبقاء صورة تحت حد رفع معين؟"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**حمّل الصورة نفسها على الجانبين لمقارنة MozJPEG أو WebP أو AVIF أو JPEG XL التجريبي.** ستشاهد مقدار التوفير بالبايت والتفاصيل الدقيقة جنبًا إلى جنب قبل التنزيل."
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "عند معالجة صورة كبيرة جدًا، انتظر حتى ينتهي Squoosh من تحميلها قبل التبديل إلى WebP، وإلا فقد لا تحصل على ملف ولا يظهر لك أي تنبيه. احتفظ بنسخة JPEG إذا استخدمت JPEG XL، واحتفظ بالملفات الأصلية إذا واجه الهاتف خطأ في الذاكرة مع AVIF."
+      "h": "c0ce31c5c16d",
+      "t": "**يضبط إضافة Limit size الاختيارية الجودة لتناسب الملف تحت الحد الذي تضعه.** مع حد 200 KB، جاءت صورة الصحراء بحجم 193 KB. تعمل الإضافة مع MozJPEG وWebP بفقدان الجودة وAVIF."
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "بما أن Squoosh يعيد ضبط إعداداته مع كل ملف، يوفّر Agent-Native إضافات اختيارية لتصدير الملفات بإعدادات متكررة: تضبط Limit size حجم MozJPEG أو WebP مع فقدان البيانات أو AVIF ليكون دون حدّ بالكيلوبايت، وتبدأ Compression recipes من إعدادات مسبقة مثل Web hero أو Social JPG، وتتيح Crop freely اقتصاص الصورة قبل مقارنة أدوات الترميز."
+      "h": "b5bf8a40700d",
+      "t": "من دون الإضافة، ضع الصورة نفسها على الجانبين واضبط الجودة يدويًا. قارن أحجام الملفات وكبّر لترى أي صيغة تحتفظ بتفاصيل أكثر. يوفر Squoosh أيضًا JPEG XL في النسخة التجريبية."
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,30 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "WebP دون فقدان البيانات، أصلي"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "في Squoosh، صورة لحافلة قديمة في الصحراء مع حد 200 KB تنخفض إلى الجودة 10 و193 kB، ثم تعود إلى إعداداتها السابقة."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "مع إضافة Limit size"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "في صورة كبيرة، التبديل إلى WebP قبل انتهاء تحميلها قد يتركك من دون ملف ومن دون أي تحذير. تنفد ذاكرة بعض الهواتف عند ترميز AVIF."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
     }
   }
 }

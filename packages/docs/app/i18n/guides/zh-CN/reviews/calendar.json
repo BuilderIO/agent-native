@@ -433,20 +433,20 @@
       "t": "我怎么找到对每个人都合适的时间？"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**您可以把队友的日历与您已连接的全部账号并排查看。**按 W 查看周视图，按 P 看谁在忙。D 和 M 分别切换到日视图和月视图，⌘K 可搜索活动。\n\n要重新安排会议，Find a new time 会在您的各个日历中查找空位。在这个虚构的一周里，重叠面板建议的 1 PM 和 2 PM 来自可选的 Conflict Preview mod，我们尚未在实际环境中测试它。"
+      "h": "a4de7ed5c398",
+      "t": "**您可以并排查看队友的日历和您连接的全部账户。** 按 W 查看周视图，按 P 查看谁比较忙。按 D 和 M 可切换到日视图和月视图，按 ⌘K 搜索活动。\n\n如需重新安排会议，“查找新时间”会跨您的日历寻找空档。这里显示的可选 Conflict Preview 模组添加了重叠面板。其建议的下午 1 点和 2 点是针对一周的样例日程。"
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Agent-Native Calendar 中的一个合成一周，侧边栏显示 Scheduling、Meet with 和 My calendars，事件面板中有 Find a new time，可选的 Conflict Preview mod 为重叠会议建议了 1 PM 和 2 PM"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**个人 Google Calendar 账号包含一个免费的预订页面。**符合条件的付费套餐还可一次查看多个日历、向来宾发送提醒，并通过 Stripe 收款。"
+      "h": "8b704ea27938",
+      "t": "**两个日历都提供免费的预订链接。** 个人 Google Calendar 账户包含一个预订页面。符合条件的付费计划还可同时核查多个日历、向访客发送提醒并通过 Stripe 收款。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "在 Agent-Native Calendar 的开源模板代码中，预订链接支持 "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar 的代码包括 "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

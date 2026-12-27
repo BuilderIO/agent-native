@@ -229,8 +229,8 @@
       "t": "**不適合用來繼續編輯的專案。** FilmCraft 無法開啟 Premiere 專案，而我們從 Premiere 匯出的時間軸沒有一個能正確開啟。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "你只會拿到剪輯，沒有畫面，而且告訴 FilmCraft 去哪裡找影片也沒有讓我們的畫面回來。在這一個中，片段在左側可以播放，但剪輯無法使用它。"
+      "h": "7904b2d3b615",
+      "t": "剪接的位置傳過去了，但畫面沒有跟著過來。重新連結素材後，畫面也沒有回到時間軸上。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",

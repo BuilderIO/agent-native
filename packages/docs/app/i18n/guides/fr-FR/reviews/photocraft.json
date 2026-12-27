@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "Dans l’édition web de PhotoCraft, la sélection d’objet a conservé l’œil et le bec du hibou, mais a manqué les deux touffes d’oreilles et le corps. L’application d’un masque de calque masque tout ce qui se trouve en dehors de cette sélection."
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "Dans l'édition web de PhotoCraft, Object Selection a conservé l'œil et le bec du hibou, mais a manqué les deux touffes auriculaires et le corps. Un masque de calque masque le reste, puis Undo restaure la photo."
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"

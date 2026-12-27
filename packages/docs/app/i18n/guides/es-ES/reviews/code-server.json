@@ -405,12 +405,12 @@
       "t": "Con unos pocos archivos abiertos, las pestañas normales están bien."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Si divide la ventana, la lista se agrupa por lado, así puede ver dónde está cada archivo. También puede buscar en ella."
+      "h": "26871aab060a",
+      "t": "Si divides la ventana, la lista se agrupa por lado, así que puedes distinguir qué archivo está en cada sitio. Escribe .test para reducir la lista a archivos como cart.test.ts y tax.test.ts."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) con el mod Vertical Tabs mostrando seis archivos abiertos en dos grupos junto al código"
+      "h": "90f65f2740f3",
+      "t": "Cinco archivos TypeScript inventados abiertos en VS Code (OSS). Al escribir .test en la barra lateral de pestañas, la lista se reduce a cart.test.ts y tax.test.ts. Con el filtro borrado, al hacer clic en cart.test.ts se abre ese archivo y luego vuelve el explorador de archivos."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",

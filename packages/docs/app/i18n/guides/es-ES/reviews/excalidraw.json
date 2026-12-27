@@ -169,16 +169,16 @@
       "t": "¿Basta la versión gratuita para una reunión de equipo?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**Excalidraw es más sencillo para hacer un boceto rápido con invitados.** Pueden unirse mediante un enlace y dibujar sin tener una cuenta."
+      "h": "981a4fd6258e",
+      "t": "**Los invitados pueden unirse mediante un enlace y dibujar sin una cuenta.** Excalidraw afirma que cifra las sesiones compartidas de extremo a extremo."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "No hemos comprobado si los invitados pueden volver más tarde para editar el mismo dibujo. Miro incluye la edición para visitantes desde Starter, y sus herramientas de pago para talleres te evitan tener que controlar el tiempo y contar los votos a mano."
+      "h": "f626bba9dd3f",
+      "t": "Miro ofrece edición para visitantes desde el plan Starter. Sus herramientas de taller de pago te permiten poner un temporizador y recoger votos."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw afirma que las sesiones compartidas están cifradas de extremo a extremo. No hemos probado una sesión compartida."
+      "h": "a281768e64d7",
+      "t": "No hemos probado una sesión en directo ni comprobado si los invitados pueden volver más tarde para seguir editando."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",

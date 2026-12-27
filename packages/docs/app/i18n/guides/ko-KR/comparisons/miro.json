@@ -365,8 +365,8 @@
       "t": "**어느 대안도 Miro 보드 전체를 가져오지 않는다.** 편집 가능한 다이어그램으로 넘어가는 것은 Mermaid 흐름도(.mmd)뿐이다."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "두 등급 모두 Miro가 Mermaid 다이어그램용으로 내보내는 .mmd 형식의 같은 공개 흐름도 10개를 여는 것을 다룹니다. Miro에서 내보내거나 돌아오는 여정은 테스트하지 않았습니다."
+      "h": "4addfa55ad75",
+      "t": "두 앱 모두에서 공개된 Mermaid 흐름도 10개를 열었습니다. Miro가 내보내는 .mmd 형식을 사용합니다. Miro에서 내보내거나 돌아오는 경로는 테스트하지 않았습니다."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",

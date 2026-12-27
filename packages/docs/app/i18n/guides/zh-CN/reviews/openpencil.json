@@ -565,12 +565,12 @@
       "t": "编辑过的文件回到 Figma 后还能完整无损吗？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "37b6b4ac45c9",
-      "t": "Figma 重新打开了全部 20 个副本，标题都可编辑。**在 19 个副本中，除我们的改动外，设计与原稿一致。**"
+      "h": "fc7ee1ad00cf",
+      "t": "**设计在 OpenPencil 里可能看起来不对，但回到 Figma 后仍完好无损。** Figma 重新打开了全部 20 个副本，标题仍可编辑。在其中 19 个副本中，只有我们的修改改变了设计。"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "OpenPencil 自身的视图是短板。我们能判断的全部 11 份设计在打开时看起来都不一样，问题包括灰色方块、缺少标志，以及骑行者变成黑色剪影。"
+      "h": "32379b140531",
+      "t": "我们能在 OpenPencil 中核查的全部 11 份设计在那里看起来都不同。一份设计中有个标志消失了，另一份中五名骑自行车的人变成了黑色剪影。"
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

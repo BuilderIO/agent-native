@@ -565,12 +565,12 @@
       "t": "Kommt eine bearbeitete Datei in Figma intakt zurück?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "37b6b4ac45c9",
-      "t": "Figma hat alle 20 Kopien mit bearbeitbaren Überschriften wieder geöffnet. **In 19 Kopien entsprach das Design bis auf unsere Änderung dem Original.**"
+      "h": "fc7ee1ad00cf",
+      "t": "**Ein Design kann in OpenPencil falsch aussehen und trotzdem intakt zu Figma zurückkehren.** Figma öffnete alle 20 Kopien mit bearbeitbaren Überschriften wieder. In 19 änderte nur unsere Bearbeitung das Design."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "Die eigene Ansicht von OpenPencil ist die Schwachstelle. Alle 11 Designs, die wir beurteilen konnten, sahen beim Öffnen anders aus, mit Problemen wie grauen Kästen, einem fehlenden Logo und Radfahrern, die zu schwarzen Silhouetten wurden."
+      "h": "32379b140531",
+      "t": "Alle 11 Designs, die wir in OpenPencil prüfen konnten, sahen dort anders aus. In einem verschwand ein Logo, in einem anderen wurden fünf Radfahrer zu schwarzen Silhouetten."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

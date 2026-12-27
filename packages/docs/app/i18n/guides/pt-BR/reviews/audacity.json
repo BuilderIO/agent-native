@@ -189,8 +189,8 @@
       "t": "Você pode ouvir o que está prestes a ser removido e perceber se a ferramenta está cortando parte da voz de alguém."
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "0a003a0c33b7",
-      "t": "Selecionando uma amostra curta de ruído de fundo e abrindo a Redução de Ruído no Audacity"
+      "h": "7394e107a6a3",
+      "t": "A janela Noise reduction no Audacity, com um botão para aprender o ruído e controles deslizantes para definir quanto remover"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -459,10 +459,6 @@
     "rev:audacity:slides[0].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:audacity:slides[1].alt": {
-      "h": "1d5e76ae26a5",
-      "t": "Controles de Redução de Ruído do Audacity para aprender um perfil de ruído e ajustar a intensidade do efeito"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",

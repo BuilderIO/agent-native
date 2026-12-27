@@ -92,10 +92,6 @@
       "h": "63db6670c378",
       "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "cd38245cf916",
-      "t": "Motion Tracker do Shotcut, com uma caixa verde sobre uma cabana vermelha ao lado de um riacho nevado"
-    },
     "rev:shotcut:method[0][0]": {
       "h": "f362275f2191",
       "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
@@ -645,12 +641,12 @@
       "t": "CC BY 4.0"
     },
     "rev:shotcut:story:tracking.b[1].img[0].alt": {
-      "h": "9cd9d1aadf61",
-      "t": "Uma caixa verde de rastreamento segue uma forma vermelha por uma paisagem de montanha ilustrada no Shotcut"
+      "h": "cd38245cf916",
+      "t": "Motion Tracker do Shotcut, com uma caixa verde sobre uma cabana vermelha ao lado de um riacho nevado"
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
-      "h": "e7b6030e5b8c",
-      "t": "rastreando uma forma em movimento em um segundo clipe"
+      "h": "814eec7ed5f4",
+      "t": "a caixa verde está seguindo a cabana"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -669,12 +665,12 @@
       "t": "Filtro Reframe do Shotcut"
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
-      "h": "5d9ab261f7c5",
-      "t": "O Shotcut reproduz um vídeo vertical da aurora boreal com um título sobre o céu"
+      "h": "adc9f8c7b5fb",
+      "t": "Um vídeo alto de uma aurora no Shotcut, com as palavras This is what aurora looks like from above"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
-      "h": "8a370e1dbdb5",
-      "t": "um projeto vertical com um título sobre a imagem"
+      "h": "0d676b1c21f4",
+      "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
       "h": "d09c46d31616",
@@ -683,14 +679,6 @@
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
       "h": "62ea870beeee",
       "t": "exportação concluída no painel Jobs"
-    },
-    "rev:shotcut:slides[2].credit[0]": {
-      "h": "4af16dbcf78f",
-      "t": "anotherview"
-    },
-    "rev:shotcut:slides[2].credit[1]": {
-      "h": "ccb21f20e016",
-      "t": "Kevin MacLeod"
     }
   }
 }

@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "在 PhotoCraft 网页版中，对象选择保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。加上图层蒙版后，选区之外的所有内容都会被隐藏。"
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "在 PhotoCraft 的网页版中，Object Selection 保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。图层蒙版可以隐藏其余部分，然后 Undo 可以恢复照片。"
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "PhotoCraft 中的猫头鹰：在它周围画框后，头部后方和耳羽之间仍残留背景"

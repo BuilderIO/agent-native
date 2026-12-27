@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "PhotoCraft 웹 에디션에서는 Object Selection이 올빼미의 눈과 부리는 유지했지만, 귀 깃 두 개와 몸통은 놓쳤습니다. 레이어 마스크를 적용하면 그 선택 범위 밖의 모든 것이 숨겨집니다."
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "PhotoCraft 웹 에디션에서 Object Selection은 올빼미의 눈과 부리는 유지했지만 귀깃 두 개와 몸통은 놓쳤다. 레이어 마스크로 나머지를 가리고, Undo로 사진을 복원한다."
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "PhotoCraftでフクロウの周りに枠を描いた後の画像。頭の後ろと耳の間に背景が残っています"

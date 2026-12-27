@@ -189,8 +189,8 @@
       "t": "取り除く予定の音を事前に聴けるので、声まで削っていないか確認できます。"
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "0a003a0c33b7",
-      "t": "Audacity で背景ノイズの短いサンプルを選択し、ノイズ除去を開いているところ"
+      "h": "7394e107a6a3",
+      "t": "Audacity の Noise reduction ウィンドウ。ノイズを学習するためのボタンと、除去量を調整するスライダーがあります"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -459,10 +459,6 @@
     "rev:audacity:slides[0].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:audacity:slides[1].alt": {
-      "h": "1d5e76ae26a5",
-      "t": "Audacity のノイズ除去コントロール。ノイズプロファイルの学習とエフェクトの強さの調整"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",

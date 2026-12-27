@@ -736,10 +736,6 @@
       "h": "e896984049a5",
       "t": "Na edição web do PhotoCraft, a Seleção de Objeto manteve o olho e o bico da coruja, mas perdeu as duas tufas das orelhas e o corpo. Aplicar uma máscara de camada esconde tudo o que está fora dessa seleção."
     },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "Na edição web do PhotoCraft, o Object Selection manteve o olho e o bico da coruja, mas deixou de fora os dois tufos de orelha e o corpo. Uma máscara de camada oculta o restante e, depois, o Undo restaura a foto."
-    },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
       "t": "A coruja no PhotoCraft depois de desenhar uma caixa ao redor dela, com partes do fundo ainda visíveis atrás da cabeça e entre as orelhas"

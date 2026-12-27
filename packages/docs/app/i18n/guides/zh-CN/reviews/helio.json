@@ -161,8 +161,8 @@
       "t": "Helio 能帮我用不熟悉的音阶创作吗？"
     },
     "rev:helio:story:scales.body": {
-      "h": "f7a6c41cedd5",
-      "t": "**Helio 会点亮您所用音阶的行。**较暗行上的音符会立刻凸显出来。\n\n高亮的行会跟随一首曲子内部的音阶变化。把 Morning Tune 从 C Ionian 切换到 C Phrygian，会点亮另一组行，Undo 则会切回来。\n\nHelio 自行支持这些音阶。Custom scale mod 增加了此处所示的可编辑音阶 Studio Blues。\n\n更改音阶也会移动音符，所以同一段旋律听起来可能有所不同。"
+      "h": "b46c27359b80",
+      "t": "**Helio 会点亮您调式音阶中的对应行。** 深色行上的音符会立刻凸显出来。\n\n高亮行会随一首曲子内的调式变化而变化。从 C Ionian 切换到 C Phrygian 后，高亮行也会随之变化。\n\nHelio 可独立处理这些调式音阶。可选的 Custom scale 模组添加了这里显示的可编辑音阶 Studio Blues。\n\n更改调式音阶也可能移动音符，因此同一段落听起来可能不同。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",

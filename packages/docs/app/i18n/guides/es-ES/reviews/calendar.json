@@ -433,20 +433,20 @@
       "t": "¿Cómo encuentro un horario que le venga bien a todo el mundo?"
     },
     "rev:calendar:story:week-planning.body": {
-      "h": "28d229005ba4",
-      "t": "**Puedes ver los calendarios de tus compañeros junto a todas tus cuentas conectadas.** Pulsa W para ver la semana y P para ver quién está ocupado. D y M cambian a las vistas de día y de mes, y ⌘K busca eventos.\n\nPara reprogramar una reunión, Find a new time busca huecos en tus calendarios. En esta semana inventada, el panel de solapamientos que sugiere 1 PM y 2 PM procede del mod opcional Conflict Preview, que no hemos probado en directo."
+      "h": "a4de7ed5c398",
+      "t": "**Puedes ver los calendarios de tu equipo junto a todas tus cuentas conectadas.** Pulsa W para ver la semana y P para ver quién está ocupado. D y M cambian a las vistas de día y mes, y ⌘K busca eventos.\n\nPara reprogramar una reunión, Find a new time busca huecos en tus calendarios. El mod opcional Conflict Preview añade el panel de solapamientos que se muestra aquí. Sus sugerencias de 1 PM y 2 PM corresponden a una semana de ejemplo."
     },
     "rev:calendar:story:week-planning.img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Una semana sintética en Agent-Native Calendar que muestra la barra lateral con Scheduling, Meet with y My calendars, Find a new time en el panel del evento y el mod opcional Conflict Preview sugiriendo 1 PM y 2 PM para una reunión con solapamiento"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "be58baef94d2",
-      "t": "**Una cuenta personal de Google Calendar incluye una página de reservas gratuita.** Los planes de pago elegibles también consultan varios calendarios a la vez, envían recordatorios a los invitados y aceptan pagos con Stripe."
+      "h": "8b704ea27938",
+      "t": "**Ambos calendarios ofrecen enlaces de reserva gratuitos.** Una cuenta personal de Google Calendar incluye una página de reservas. Los planes de pago elegibles también consultan varios calendarios a la vez, envían recordatorios a los invitados y aceptan pagos con Stripe."
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "En el código de plantilla de código abierto de Agent-Native Calendar, los enlaces de reserva admiten "
+      "h": "f1db87b95ed8",
+      "t": "El código de Agent-Native Calendar incluye "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",

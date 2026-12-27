@@ -229,8 +229,8 @@
       "t": "**如果你还需要继续编辑，就别用它。** FilmCraft 无法打开 Premiere 项目，我们从 Premiere 导出的时间线也没有一条能正确打开。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "你得到的是没有画面的剪切，告诉 FilmCraft 去哪里找素材也无法找回我们的画面。在这一例中，片段在左侧播放，但剪辑用不了它。"
+      "h": "7904b2d3b615",
+      "t": "剪辑传递过去了，但画面没有。重新链接素材也没能把画面带回时间轴。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",

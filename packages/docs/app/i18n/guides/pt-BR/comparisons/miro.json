@@ -365,8 +365,8 @@
       "t": "**Nenhuma das alternativas importa um quadro inteiro do Miro.** Somente fluxogramas Mermaid (.mmd) são transferidos como diagramas editáveis."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "Ambas as notas cobrem abrir os mesmos 10 fluxogramas publicados no formato .mmd que o Miro exporta para diagramas Mermaid. Não os exportamos do Miro nem testamos a volta."
+      "h": "4addfa55ad75",
+      "t": "Abrimos os mesmos 10 fluxogramas Mermaid publicados nos dois aplicativos. Eles usam o formato .mmd que o Miro exporta. Não os exportamos do Miro nem testamos uma ida e volta."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",

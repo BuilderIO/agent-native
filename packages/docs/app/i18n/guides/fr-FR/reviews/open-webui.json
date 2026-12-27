@@ -349,12 +349,12 @@
       "t": "Pas encore testable"
     },
     "rev:open-webui:story:models-and-tools.heading": {
-      "h": "b75eb49e2ada",
-      "t": "Une seule installation d’Open WebUI peut-elle servir plusieurs modèles, outils et personnes ?"
+      "h": "eb1cd0d72366",
+      "t": "Puis-je changer de modèle au milieu d’une conversation ?"
     },
     "rev:open-webui:story:models-and-tools.b[0].t[0]": {
-      "h": "9d3e6cca2e61",
-      "t": "**Oui, vous pouvez changer de modèle en cours de conversation, enregistrer des assistants réutilisables et partager un même serveur avec votre famille ou votre équipe.** Saisissez /model pour choisir le modèle qui répondra ensuite, sans commencer un nouveau fil."
+      "h": "a691e28f81a6",
+      "t": "**Tapez /model pour choisir quel modèle répond ensuite.** Vous pouvez poursuivre la conversation dans le même fil."
     },
     "rev:open-webui:story:models-and-tools.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -381,8 +381,8 @@
       "t": "automatisations planifiées"
     },
     "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "e3fe38a0b43e",
-      "t": ". Des utilisateurs indiquent aussi partager un serveur domestique avec des comptes familiaux et connecter des outils MCP pour une équipe."
+      "h": "469da76ba68c",
+      "t": ". Certaines personnes partagent un serveur en famille ou connectent des outils MCP pour leur équipe."
     },
     "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "d34d5b4d0dd2",
@@ -661,8 +661,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "b18f237bafd0",
-      "t": "Les citations en ligne vous ramènent au passage derrière une réponse. Nous avons testé une pièce jointe image, donc nous ne pouvons pas juger de l’exactitude de la recherche de documents."
+      "h": "3c502669db47",
+      "t": "Les citations intégrées vous ramènent au passage à l’origine d’une réponse. Nous n’avons pas vérifié avec quelle précision l’application retrouve les passages dans les documents."
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",

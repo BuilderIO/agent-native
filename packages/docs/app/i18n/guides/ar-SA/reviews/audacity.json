@@ -189,8 +189,8 @@
       "t": "يمكنك الاستماع إلى ما ستزيله الأداة، لتلاحظ إن كانت تقطع جزءًا من صوت المتحدث."
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
-      "h": "0a003a0c33b7",
-      "t": "اختيار عينة قصيرة من ضوضاء الخلفية وفتح Noise Reduction في Audacity"
+      "h": "7394e107a6a3",
+      "t": "نافذة تقليل الضوضاء في Audacity، مع زر لتعلم الضوضاء ومنزلقات لتحديد مقدار ما يُزال"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -459,10 +459,6 @@
     "rev:audacity:slides[0].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:audacity:slides[1].alt": {
-      "h": "1d5e76ae26a5",
-      "t": "عناصر تحكم Noise Reduction في Audacity لتعلم ملف تعريف الضوضاء وضبط قوة التأثير"
     },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",

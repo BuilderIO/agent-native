@@ -565,12 +565,12 @@
       "t": "¿Vuelve intacto un archivo editado a Figma?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "37b6b4ac45c9",
-      "t": "Figma reabrió las 20 copias con encabezados editables. **En 19 copias, el diseño coincidía con el original salvo por nuestra edición.**"
+      "h": "fc7ee1ad00cf",
+      "t": "**Un diseño puede verse mal en OpenPencil y aun así volver intacto a Figma.** Figma reabrió las 20 copias con títulos editables. En 19, solo nuestra edición cambió el diseño."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "La vista propia de OpenPencil es su punto débil. Los 11 diseños que pudimos valorar se veían distintos al abrirlos, con problemas como cuadros grises, un logotipo ausente y ciclistas convertidos en siluetas negras."
+      "h": "32379b140531",
+      "t": "Los 11 diseños que pudimos comprobar en OpenPencil se veían distintos allí. En uno desapareció un logotipo y en otro cinco ciclistas se convirtieron en siluetas negras."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",

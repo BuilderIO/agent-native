@@ -161,8 +161,8 @@
       "t": "Helio 能幫我用不熟悉的音階寫曲子嗎？"
     },
     "rev:helio:story:scales.body": {
-      "h": "f7a6c41cedd5",
-      "t": "**Helio 會點亮你音階中的列。** 深色列上的音符會立刻顯眼。\n\n標亮的列會跟隨曲調內的音階變化。把 Morning Tune 從 C Ionian 切換到 C Phrygian，會點亮另一組列，按 Undo 即可切回。\n\nHelio 自己就能處理這些音階。Custom scale 模組新增了畫面中顯示的可編輯音階 Studio Blues。\n\n變更音階也可能移動音符，因此同一段樂句聽起來可能不同。"
+      "h": "b46c27359b80",
+      "t": "**Helio 會點亮您音階中的列。**位在較深列上的音符會立刻顯眼起來。\n\n點亮的列會隨著一首曲子裡的音階變化而改變。從 C Ionian 切換到 C Phrygian 時，點亮的列也會跟著您一起變。\n\nHelio 會自行處理這些音階。可選的 Custom scale mod 則加上這裡顯示、可編輯的 Studio Blues 音階。\n\n改變音階也可能會移動音符，所以同一段旋律聽起來可能不同。"
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
