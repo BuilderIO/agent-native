@@ -1,3 +1,4 @@
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 import type { AlternativesGuide } from "../types";
 
 export const wisprFlowAlternatives: AlternativesGuide = {
@@ -128,22 +129,23 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       review: {
         clip: {
           src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=3d05269104",
-          poster: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
+          poster:
+            "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
           width: 1280,
           height: 800,
           alt: "Hex dictating the test passage into a blank document on Linux.",
         },
         intro:
           "**Hex removed our filler words when dictating on Linux, but got the name wrong every time.** With synthetic speech through a virtual microphone, Hex pasted at the cursor in a blank document and an unsent message draft, transcribed the spoken correction word for word rather than applying it, and kept the $1,240 invoice, and brought a 26-second passage through complete. Its cleanup is on by default, and output can also run through steps you choose.",
-      quotes: [
-        {
-          kind: "good",
-          text: "I basically have moved completely away from typing",
-          emphasis: "moved completely away from typing",
-          source: "Hacker News, December 2026",
-          url: "https://news.ycombinator.com/item?id=50898156",
-        },
-      ],
+        quotes: [
+          {
+            kind: "good",
+            text: "I basically have moved completely away from typing",
+            emphasis: "moved completely away from typing",
+            source: "Hacker News, December 2026",
+            url: "https://news.ycombinator.com/item?id=50898156",
+          },
+        ],
         good: [
           "**It pasted at your cursor in both targets.** In our Linux test, text landed in a blank document and an unsent message draft, in one paste when you release the shortcut, and your clipboard kept its earlier contents afterwards.",
           '**It removed the filler words.** "Um" and "you know" did not reach the document, the spoken correction was transcribed word for word, not applied, and "one thousand two hundred forty dollars" became $1,240.',
@@ -227,7 +229,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Its punctuation varied and names came out wrong.** The same recording got different punctuation between tries, final full stops were missing every time, and adding Priya Nair to its custom words did not correct the name.",
-          "**\"You know\" stayed.** Handy removed \"um\" in our test, but \"you know\" stayed and a spoken new-paragraph instruction was typed as words.",
+          '**"You know" stayed.** Handy removed "um" in our test, but "you know" stayed and a spoken new-paragraph instruction was typed as words.',
           "**There is no phone app.** Handy is a desktop app for Windows, Mac and Linux. We found no shortcut to paste the last dictation again in Handy 0.10.3 on Linux; its history keeps the last five dictations with copy buttons.",
         ],
         questions: [
@@ -294,7 +296,8 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       review: {
         clip: {
           src: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4?v=633209d8c5",
-          poster: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
+          poster:
+            "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
           width: 1280,
           height: 800,
           alt: "OpenWhispr dictating the test passage into a blank document on Linux.",
@@ -316,7 +319,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**The default model cannot use its dictionary.** OpenWhispr's makers say Ribbon 1 can't use your dictionary for dictation, so added words did not change our result. The name Priya came out wrong every try.",
-          "**Fillers stay unless you turn cleanup on.** In our test \"um\" and \"you know\" stayed, one sentence split in the wrong place, and the space before $1,240 was missing.",
+          '**Fillers stay unless you turn cleanup on.** In our test "um" and "you know" stayed, one sentence split in the wrong place, and the space before $1,240 was missing.',
           "**Cloud mode needs an account, and there is no phone app.** Cloud processing only happens with a provider you connect, and OpenWhispr's maker lists the personal cloud API and MCP features as paid. There are no phone apps; OpenWhispr is for Mac, Windows and Linux.",
         ],
         questions: [
