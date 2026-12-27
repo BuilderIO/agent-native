@@ -39,7 +39,6 @@ export type ReviewSample = {
         /** Parts of one whole, best result first. */
         bars: readonly Bar[];
       };
-  releases: DatedReleases | undefined;
   editionNote?: string;
   userNote?: ReviewNote | undefined;
   note: ReviewNote | undefined;
@@ -50,12 +49,6 @@ type ReviewNote = {
   reports?: Reports | undefined;
   anchor?: string;
 };
-type DatedReleases = {
-  since: string;
-  /** Every dated release, without previews and nightly builds. */
-  dates: readonly string[];
-};
-
 // Pick jobs by stable row ID. Names and both answers come from the review.
 const selections: Partial<Record<string, readonly [string, string, string]>> = {
   excalidraw: ["freehand", "together", "comments"],
@@ -358,74 +351,12 @@ const charts: Partial<Record<string, Chart>> = {
     ],
   },
 };
-const datesByApp: Partial<Record<string, DatedReleases>> = {
-  figcraft: {
-    since: "October 2026",
-    dates: [
-      "2026-10-10",
-      "2026-10-11",
-      "2026-10-12",
-      "2026-10-12",
-      "2026-10-12",
-      "2026-10-14",
-      "2026-10-18",
-      "2026-10-20",
-      "2026-10-21",
-      "2026-10-22",
-      "2026-10-25",
-      "2026-10-28",
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-03",
-      "2026-11-05",
-      "2026-11-06",
-      "2026-11-09",
-      "2026-11-11",
-      "2026-11-12",
-      "2026-11-30",
-      "2026-12-06",
-      "2026-12-16",
-    ],
-  },
-  photocraft: {
-    since: "October 2026",
-    dates: [
-      "2026-10-02",
-      "2026-10-03",
-      "2026-10-05",
-      "2026-10-07",
-      "2026-10-08",
-      "2026-10-10",
-      "2026-10-11",
-      "2026-10-12",
-      "2026-10-14",
-      "2026-10-18",
-      "2026-10-20",
-      "2026-10-21",
-      "2026-10-22",
-      "2026-10-23",
-      "2026-10-23",
-      "2026-10-25",
-      "2026-10-28",
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-03",
-      "2026-11-05",
-      "2026-11-06",
-      "2026-11-09",
-      "2026-11-11",
-      "2026-11-12",
-      "2026-12-06",
-      "2026-12-06",
-      "2026-12-07",
-      "2026-12-09",
-      "2026-12-10",
-      "2026-12-10",
-    ],
-  },
-};
 // Short paraphrases of the reports in each review. The full review links to the sources.
 const feedback: Partial<Record<string, string>> = {
+  figcraft:
+    "Designers used AI to turn brand guidelines into reusable layouts. Two people ran into errors sharing their work online.",
+  photocraft:
+    "Photoshop users found the controls familiar. Some noticed lag while drawing, and one saw sharp corners in curved brush strokes.",
   vectorcraft:
     "Early users like the familiar Illustrator controls. Some report missed pen strokes.",
   immich:
@@ -570,9 +501,8 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
   const ids = selections[review.id];
   if (!ids) return;
   const chart = charts[review.id];
-  const releases = datesByApp[review.id];
-  const note = releases ? undefined : reviewNote(review);
-  if (!chart && !releases && !note) return;
+  const note = reviewNote(review);
+  if (!chart && !note) return;
   const apps = [review.name, reviewOriginal(review).name] as const;
   const grid = review.table ?? featureReport(review.original, review.id);
   if (!grid) throw new Error("Missing feature table: " + review.id);
@@ -606,7 +536,6 @@ export function reviewSample(review: AppGuide): ReviewSample | undefined {
     apps,
     features,
     chart,
-    releases,
     note,
     userNote,
     ...(editionNote && { editionNote }),
@@ -618,27 +547,11 @@ export const reviewSampleCopy = {
   more: (name: string) => `Read the full ${name} review`,
   all: (count: number) => `See all ${count} features`,
   features: "Features",
-  development: "Active development",
   users: "Read more from users",
   readMore: "Read more",
   feedback: "What users say",
   results: "See file results",
-  count: (record: DatedReleases) =>
-    `${record.dates.length} releases since ${record.since}`,
 };
-
-/** How many releases came out in each month, oldest first. */
-export function releasesByMonth({ dates }: DatedReleases) {
-  const months = new Map<string, number>();
-  for (const date of dates) {
-    const month = new Date(date + "T00:00:00Z").toLocaleDateString("en-US", {
-      month: "short",
-      timeZone: "UTC",
-    });
-    months.set(month, (months.get(month) ?? 0) + 1);
-  }
-  return [...months].map(([month, count]) => ({ month, count }));
-}
 
 /** Opens the review with every row of its table showing. */
 export const allFeaturesPath = (review: string) => review + "#feature-table";
@@ -660,16 +573,7 @@ export function sampleNotes({
 
 /** The same sample for the page's Markdown edition. */
 export function reviewSampleMarkdown(
-  {
-    apps,
-    features,
-    count,
-    chart,
-    releases,
-    note,
-    userNote,
-    editionNote,
-  }: ReviewSample,
+  { apps, features, count, chart, note, userNote, editionNote }: ReviewSample,
   labels: Record<Status, string>,
   path: string,
 ) {
@@ -711,8 +615,5 @@ export function reviewSampleMarkdown(
         ];
       },
     ),
-    ...(releases
-      ? ["### " + copy.development, "", copy.count(releases), ""]
-      : []),
   ];
 }

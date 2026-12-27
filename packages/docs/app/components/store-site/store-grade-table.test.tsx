@@ -1961,7 +1961,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     );
     const table = view.container.querySelector("table");
     assert(table && noticeEl);
-    expect(noticeEl.closest("details")).toBeNull();
+    expect(
+      noticeEl.closest("details")?.querySelector("summary")?.textContent,
+    ).toContain("About these grades");
   }
   expect(actualBySlug).toEqual(expectedBySlug);
 

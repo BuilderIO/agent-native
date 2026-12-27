@@ -235,6 +235,7 @@ export function GradeTable({
       );
   const everyNote = [
     ...(reference ? [t("grades.referenceNote")] : []),
+    ...(notice ? [notice] : []),
     ...ranges,
     ...notes,
   ];
@@ -298,11 +299,6 @@ export function GradeTable({
           </tbody>
         </table>
       </div>
-      {notice && (
-        <p className="mt-3 mb-0 text-sm text-[var(--b-text-secondary)]">
-          {notice}
-        </p>
-      )}
       {((english && about) || everyNote.length > 0) && (
         <GuideQuestion question={t("grades.about")}>
           <div className="pb-6">
