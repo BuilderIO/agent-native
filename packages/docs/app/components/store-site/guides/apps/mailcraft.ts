@@ -259,17 +259,18 @@ export const mailcraft: AppGuide = {
         },
         {
           text: [
-            "MailCraft says it asks before sending updates or cancellations. We haven’t sent invitations ourselves.",
+            "We could fill in the meeting details and add attendees without signing in. We closed the draft without sending it. MailCraft says it asks before sending updates or cancellations.",
           ],
         },
         {
           images: [
             {
-              label: "MailCraft",
-              src: "/store-preview/guides/outlook-alternatives/mailcraft-calendar-week.webp",
-              alt: "A week of invented meetings in MailCraft’s calendar",
-              width: 2880,
-              height: 1800,
+              label: "MailCraft for Mac",
+              detail: "Local calendar",
+              src: "/store-preview/guides/mailcraft/new-meeting-local.webp",
+              alt: "MailCraft’s New Meeting window with two required attendees and a half-hour poster review in Studio B",
+              width: 758,
+              height: 350,
             },
           ],
         },
