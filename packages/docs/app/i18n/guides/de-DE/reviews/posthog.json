@@ -45,8 +45,8 @@
       "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
     },
     "rev:posthog:feedback": {
-      "h": "6b2495cac1ac",
-      "t": "Wir haben die Dokumentation der Hersteller für Funktionen, Preise und Migrationslimits von PostHog Cloud und Amplitude verwendet. Die Bilder zu Replay und Funnel sind Aufnahmen von unserem eigenen Server, auf dem das Demo-Projekt von PostHog mit Beispieldaten läuft.\n\nNutzerfeedback schließt Bug-Tracker aus. Zuletzt aktualisiert im Dezember 2026."
+      "h": "7005c5c2166b",
+      "t": "Wir haben die Dokumentation der Hersteller für Funktionen, Preise und Migrationslimits von PostHog Cloud und Amplitude verwendet. Den Amplitude-Import haben wir auf unserem eigenen selbstgehosteten PostHog getestet. Die Bilder zu Replay und Funnel sind Aufnahmen von unserem eigenen Server, auf dem das Demo-Projekt von PostHog mit Beispieldaten läuft.\n\nNutzerfeedback schließt Bug-Tracker aus. Zuletzt aktualisiert im Dezember 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -85,8 +85,8 @@
       "t": "Können Sie Ihre Amplitude-Daten zu PostHog übertragen?"
     },
     "rev:posthog:compat.body": {
-      "h": "2256d6d3e7e1",
-      "t": "**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
+      "h": "690dff3b43d9",
+      "t": "**Das selbstgehostete PostHog hat unseren erfundenen Amplitude-Export übernommen.** Alle 10 Ereignisse und alle 5 Nutzer kamen an, und alle 248 Prüfungen der Eigenschaften, Datumsangaben eingeschlossen, waren erfolgreich. Die Zeiten wurden einige Millisekunden zu spät gespeichert. Jedes Ereignis zeigte die Systemversion des Importprogramms (12.0.0) als OS-Version des Besuchers, daher sind die OS-Versionsdaten nach einem Import falsch. Wir haben den Import-Worker von Hand hinzugefügt und unseren eigenen lokalen Dateispeicher verwendet, eine Standardinstallation kann sich also anders verhalten. Den direkten API-Weg von Amplitude, PostHog Cloud, Gruppen und einen doppelten Import haben wir nicht getestet.\n\n**Lassen Sie beide Dienste parallel laufen, bevor Sie die Gesamtzahlen vergleichen.** PostHog gibt an, Bots standardmäßig herauszufiltern, Amplitude hingegen nicht. Daher können die Besucherzahlen abweichen."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
