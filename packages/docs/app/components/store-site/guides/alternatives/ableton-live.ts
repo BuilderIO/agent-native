@@ -110,7 +110,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           "**Tempo isn’t locked.** openDAW documents tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**Your songs don’t follow you between editions.** The website and the edition you install with Get keep separate copies. You can save a song as an .odb bundle, though we haven’t checked whether it opens with its sounds on another Mac.",
+          "**The website and the edition you install with Get keep separate libraries.** To move a project between Macs, save an .odb bundle. On the website, all 16 audio tracks played on a second Mac. We haven’t tried moving a bundle between editions.",
           "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
           "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],
