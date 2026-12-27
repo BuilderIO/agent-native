@@ -21,7 +21,7 @@ export const premierePro: GuideData = {
         id: "multicam",
         name: "Multicam editing",
         values: ["verified", "verified", "verified", "missing"],
-        note: "We found no multicam tool in Shotcut. Its makers list it as planned.",
+        note: "We found no multicam tool in Shotcut. It’s planned.",
         sources: [
           "https://blog.frame.io/2023/04/10/editors-guide-syncing-premiere-pro-projects/",
           "https://docs.kdenlive.org/en/cutting_and_assembling/editing.html",
@@ -34,7 +34,7 @@ export const premierePro: GuideData = {
         name: "Automatic captions",
         values: ["verified", "partial", "missing", "verified"],
         tested: [0],
-        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive’s manual requires Python and a speech model and gives no Python instructions for Mac. Shotcut offers a model download inside the app. FilmCraft needs the words from you. Its makers list automatic captions in later test builds.",
+        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive needs Python and a speech model, with no Python instructions for Mac. Shotcut offers a model download inside the app. FilmCraft needs the words from you, though later test builds add automatic captions.",
         sources: [
           "https://blog.frame.io/2021/09/20/adobe-premiere-pro-speech-to-text/",
           "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
@@ -47,7 +47,7 @@ export const premierePro: GuideData = {
         name: "Automatically isolating a person without a green screen",
         values: ["verified", "partial", "missing", "missing"],
         tested: [0],
-        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive’s manual requires Python and a separate download. FilmCraft has no such tool. We found no automatic cutout filter in Shotcut.",
+        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive’s needs Python and a separate download. FilmCraft has no such tool. We found no automatic cutout filter in Shotcut.",
         sources: [
           "https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/object-masking.html",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
@@ -59,7 +59,7 @@ export const premierePro: GuideData = {
         id: "steady",
         name: "Steadying shaky video",
         values: ["verified", "verified", "partial", "verified"],
-        note: "FilmCraft’s makers describe its stabilizer as two-dimensional. Test it on your own handheld footage before you rely on it.",
+        note: "FilmCraft’s stabilizer only corrects in two dimensions. Test it on your own handheld footage before you rely on it.",
         sources: [
           "https://blog.frame.io/2024/07/29/updated-guide-premiere-pro-proxies-and-proxy-workflows/",
           "https://docs.kdenlive.org/en/user_interface/menu/media_menu.html#stabilize",
@@ -173,7 +173,7 @@ export const premierePro: GuideData = {
           "https://github.com/storytold/filmcraft/blob/v0.21.1/docs/gaps.md?plain=1#L55",
           "https://github.com/mltframework/mlt/blob/2a51ed9cca0b7edca5f1c34749bad67b76b0051a/src/modules/core/loader.dict",
         ],
-        note: "None of the three free editors opened the Premiere projects we tried. FilmCraft’s makers describe partial import in a later test build we haven’t tried.",
+        note: "None of the three free editors opened the Premiere projects we tried. A later FilmCraft test build has partial import, which we haven’t tried.",
       },
       {
         id: "linux",
@@ -308,7 +308,7 @@ export const premierePro: GuideData = {
   questions: [
     [
       "Can Kdenlive, FilmCraft or Shotcut open a .prproj file?",
-      "**No.** All three refused the Premiere projects we tried.\n\nFilmCraft’s makers describe a later test build that imports cuts and transitions but leaves out captions. We haven’t tried it.",
+      "**No.** All three refused the Premiere projects we tried.\n\nA later FilmCraft test build imports cuts and transitions but leaves out captions. We haven’t tried it.",
       "FilmCraft’s notes on importing Premiere projects",
       "https://github.com/storytold/filmcraft/blob/c4e987c11c3b06e9f2d337421b6697ce7bb081d0/docs/gaps.md?plain=1#L55",
     ],
@@ -332,7 +332,7 @@ export const premierePro: GuideData = {
     ],
     [
       "Which free editor can caption an interview?",
-      "Shotcut offers a speech model you can download in the app. Kdenlive’s manual calls for Python and a model download. In FilmCraft, type the words or bring an SRT file.",
+      "Shotcut offers a speech model you can download in the app. Kdenlive needs Python and a model download. In FilmCraft, type the words or bring an SRT file.",
       "Shotcut’s speech recognition settings",
       "https://www.shotcut.org/blog/new-release-250726/",
     ],

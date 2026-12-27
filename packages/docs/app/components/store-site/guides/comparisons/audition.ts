@@ -237,7 +237,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use my VST plug-ins?",
-      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft documents VST3 support in its desktop app. We haven’t tried plug-ins in the edition Get installs.",
+      "**Audacity from its own site supports VST3.** The Agent-Native version of Audacity leaves out outside plug-ins.\n\nSoundCraft’s desktop app should run VST3 too. We haven’t tried plug-ins in either SoundCraft edition.",
       "What Audacity 4 supports",
       "https://github.com/audacity/audacity/releases/tag/Audacity-4.0.0",
     ],

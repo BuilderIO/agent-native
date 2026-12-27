@@ -89,7 +89,7 @@ export const loomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I use Cap for work recordings on the free plan?",
-            a: "Not on the free plan. Cap’s makers say a paid Desktop License or Cap Pro is required for commercial purposes, and they define those to include communication between team members and promoting your employer’s product.",
+            a: "**Not on the free plan.** You need a paid Desktop License or Cap Pro for commercial purposes, which Cap defines to include communication between team members and promoting your employer’s product.",
             sources: [
               [
                 "Cap’s commercial license page",

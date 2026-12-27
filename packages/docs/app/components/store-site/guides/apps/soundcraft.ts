@@ -194,7 +194,7 @@ export const soundcraft: AppGuide = {
     mp3: "SoundCraft opens MP3 files. To make one, export a WAV and convert it in another app.",
     omf: "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment.",
     macros:
-      "Audition can process a folder of recordings at once. We couldn’t confirm whether SoundCraft can.",
+      "Audition can process a folder of recordings at once. SoundCraft can run saved commands, but we haven’t tried that on a folder.",
     sibilance: "Both apps have a de-esser built in.",
   },
   studies: {},

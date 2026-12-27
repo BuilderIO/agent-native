@@ -33,7 +33,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         "Live combines a timeline and a loop grid with recording and VST plug-ins in one studio you can buy outright, rather than rent.",
       good: [
         "**Arrangement can wait until the parts click.** In Session View you can fire off a new bass line while the drums keep playing, and one group says they leave the song’s order until mixdown.",
-        "**Take comping is built in.** Ableton’s edition guide lists tools for piecing a vocal or performance together from several recordings.",
+        "**Take comping is built in.** Live has tools for piecing a vocal or performance together from several recordings.",
         "**Your VST instruments come along.** Unlike openDAW, Live hosts standard VST synths and effects you already own.",
       ],
       bad: [
@@ -97,20 +97,20 @@ export const abletonLiveAlternatives: AlternativesGuide = {
       intro:
         "openDAW is a free music studio with a timeline, a mixer, a loop launcher and its own instruments. **It suits people who make beats and don’t own many plug-ins.**",
       unique:
-        "**Two people can work on the same song.** openDAW’s manual describes live rooms, where you share a project as you work. They’re only on its website, not in the edition Get installs.",
+        "**Two people can work on the same song.** In a live room, you share a project as you work. Live rooms are only on openDAW’s website, and we haven’t tried one.",
       good: "openDAW gives you a proper timeline, a mixer, a generous set of instruments and effects, loop launching and automation that reaches even the tempo. You can **save a finished mix as audio**.",
       bad: "**openDAW uses WebCLAP plug-ins instead of VSTs.** Export parts that rely on a VST synth as audio before moving them. You also need its website to record a microphone or a MIDI keyboard.",
       slides: [clipSlide(opendawPlay)],
       review: {
         intro:
-          "openDAW is the closer free match if you launch clips in Live and mix on a timeline. Use its website if you want to record or work with someone else, because the edition Get installs needs developer tools and leaves both out.",
+          "openDAW is the closer free match if you launch clips in Live and mix on a timeline. Use its website if you want to record or work with someone else, because the edition you install with Get needs developer tools and leaves both out.",
         good: [
           "**Its built-in sounds are a real starting point.** One user praised its instruments, especially the physical modelling synthesis, so you can build a drum pattern and bass line without hunting for extras.",
           "**You can sketch and mix in the same project.** Launch clips until the parts work together, arrange them on the timeline and save the mix as audio.",
           "**Tempo isn’t locked.** Its manual covers tempo automation to speed up a chorus or slow down an ending.",
         ],
         bad: [
-          "**Your songs don’t follow you between editions.** The website and the edition Get installs keep separate copies. You can save a song as an .odb bundle, but we haven’t checked whether it opens with its sounds on another Mac.",
+          "**Your songs don’t follow you between editions.** The website and the edition you install with Get keep separate copies. You can save a song as an .odb bundle, but we haven’t checked whether it opens with its sounds on another Mac.",
           "**Your VST synths stay in Live.** openDAW uses browser WebCLAP plug-ins instead of VSTs, so parts that depend on a VST need exporting as audio first.",
           "**Heavy modulation gets cluttered.** One contributor noted that its global modulation page becomes hard to sort through once you have 20 modulators.",
         ],
@@ -145,7 +145,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           },
           {
             q: "Does openDAW work on a phone?",
-            a: "**No, you’ll need a computer.** The phone warning in openDAW’s code says the studio needs a bigger screen.",
+            a: "**No, you’ll need a computer.** openDAW needs a bigger screen than a phone’s.",
             sources: [
               [
                 "The message in openDAW’s public code",
@@ -177,7 +177,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
         intro:
           "Helio is a focused MIDI sketchpad for writing melodies and chords, not a full recording studio.",
         good: [
-          "**Trying a risky chorus is painless.** Its documentation describes built-in version history, so you can save a section, try another ending and go back if the first was better.",
+          "**Trying a risky chorus is painless.** Helio keeps a version history inside the project, so you can save a section, try another ending and go back if the first was better.",
           "**Ideas can start away from your desk.** One musician likes sketching on the go, and you can export the notes as MIDI to finish in another studio.",
           "**Chords can become patterns quickly.** The Arpeggio patterns mod turns a selected chord of at least three notes into five arpeggio choices in Helio’s Arpeggiate menu.",
         ],
@@ -238,7 +238,7 @@ export const abletonLiveAlternatives: AlternativesGuide = {
           },
           {
             q: "Will my songs sync between Helio on my phone and my computer?",
-            a: "**Move the file yourself.** Helio’s guide describes working offline.\n\nIf you only want the notes on the other device, you can export them as MIDI.",
+            a: "**Move the file yourself.** Helio works offline.\n\nIf you only want the notes on the other device, you can export them as MIDI.",
             sources: [
               ["Helio’s documentation", "https://docs.helio.fm/print.html"],
             ],

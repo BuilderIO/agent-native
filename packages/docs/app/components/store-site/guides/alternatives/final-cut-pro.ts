@@ -45,8 +45,8 @@ export const finalCutProAlternatives: AlternativesGuide = {
       intro:
         "Apple’s Magnetic Timeline closes gaps by default as you rearrange shots. **You can move an interview clip and bring its connected cutaways and sound along in one go.**",
       good: [
-        "**Find a shot by describing it.** Apple says you can search for an action in the picture or a phrase in the dialogue on a Mac with Apple silicon, though it lists Visual Search in U.S. English only.",
-        "**Try another take in place.** Apple’s guide shows how to use Auditions to compare several shots in the same spot on the timeline.",
+        "**Find a shot by describing it.** On a Mac with Apple silicon, you can search for an action in the picture or a phrase in the dialogue. Visual Search works in U.S. English only.",
+        "**Try another take in place.** Auditions let you compare several shots in the same spot on the timeline.",
         "**Get finished videos out quickly.** A five-minute film took 43 seconds to export. The next fastest app, Kdenlive, took 99.",
         "**Buy the Mac app outright.** Apple still sells Final Cut Pro for Mac separately for $299.99 in the U.S.",
       ],
@@ -81,7 +81,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I move a shot without moving the music?",
-          a: "Yes. Apple’s release notes say pressing the grave accent key while moving a shot in the primary storyline keeps connected clips in place.",
+          a: "**Yes.** Hold the grave accent key while you move a shot in the primary storyline, and the connected clips stay in place.",
           sources: [
             [
               "Final Cut Pro release notes",
@@ -91,7 +91,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
         },
         {
           q: "Can Final Cut Pro make captions in languages besides English?",
-          a: "Yes. Apple’s release notes say Final Cut Pro 13 added 23 languages for captions and transcript search.\n\nCheck the language of your interview before you start.",
+          a: "**Yes.** Final Cut Pro 13 added 23 languages for captions and transcript search.\n\nCheck the language of your interview before you start.",
           sources: [
             [
               "Final Cut Pro release notes",
@@ -146,14 +146,14 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Kdenlive’s manual describes how to **switch angles as an interview plays** and turn the whole scene into one clip for the longer edit. That comes from the manual, not from our editing checks.",
+          "You can **switch angles as an interview plays** and turn the whole scene into one clip for the longer edit. We haven’t tried that ourselves.",
         good: [
-          "**Reuse a scene without copying it.** Kdenlive’s manual says that when you change a nested sequence, every place you’ve used it updates.",
+          "**Reuse a scene without copying it.** When you change a nested sequence, every place you’ve used it updates.",
           "**Check color and brightness together.** Kdenlive’s color wheels sat beside the scopes in our project, so you can check levels without switching panels.",
         ],
         bad: [
           "**Group clips before moving a scene.** Kdenlive’s manual explains how grouping a shot with its titles and music keeps them lined up when you move it.",
-          "**Allow time for setup.** Kdenlive’s manual calls for Python and extra downloads to turn speech into captions or cut out a person.",
+          "**Allow time for setup.** Kdenlive needs Python and extra downloads to turn speech into captions or cut out a person.",
         ],
         quotes: [
           {
@@ -191,7 +191,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I turn a rough cut into a single clip and still edit it?",
-            a: "Yes. Kdenlive’s manual says to select the clips and choose Create Sequence from Selection.\n\nDouble-click the new sequence to edit the shots inside.",
+            a: "**Yes.** Select the clips and choose Create Sequence from Selection.\n\nDouble-click the new sequence to edit the shots inside.",
             sources: [
               [
                 "Kdenlive’s nested sequences",
@@ -205,7 +205,7 @@ export const finalCutProAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I set up automatic captions on a Mac?",
-            a: "Kdenlive’s setup guide gives Python installation steps for Windows and Linux. We couldn’t confirm the Mac setup.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
+            a: "**We couldn’t confirm the Mac setup.** Kdenlive only gives Python installation steps for Windows and Linux.\n\nIf you already have captions, its subtitle editor accepts SRT files.",
             sources: [
               [
                 "Speech recognition setup",
@@ -247,12 +247,12 @@ export const finalCutProAlternatives: AlternativesGuide = {
           "Of these three, only FilmCraft documents **reading and writing Final Cut Pro XML (FCPXML)**. The versions it lists are older than the ones Apple offers for export.",
         good: [
           "**Switch angles within a scene.** FilmCraft documents multicam editing. Its nested sequences let you reuse the whole scene as one clip.",
-          "**Record a mix as you watch.** FilmCraft’s manual says the mixer can record your fader moves during playback. You can adjust those volume changes on the timeline afterward.",
+          "**Record a mix as you watch.** The mixer can record your fader moves during playback, and you can adjust them on the timeline afterward. We haven’t recorded a mix.",
         ],
         bad: [
           "**Plan to rebuild part of the edit.** FilmCraft’s import code skips titles, separate audio clips, multicam clips and synced clips in FCPXML.",
           "**Check gradual slowdowns.** When we set a clip to slow down gradually, FilmCraft played it at normal speed, both in the preview and in the exported file.",
-          "**Bring your captions.** FilmCraft’s documentation says speech recognition is switched off. You can import an SRT file instead and save the captions to a new one.",
+          "**Bring your captions.** Speech recognition is switched off in FilmCraft. You can import an SRT file instead and save the captions to a new one.",
         ],
         quotes: [
           {
@@ -342,9 +342,9 @@ export const finalCutProAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Try Shotcut if your footage doesn’t all match. Its feature list says you can **mix resolutions and frame rates on one timeline** without a separate import step.",
+          "Try Shotcut if your footage doesn’t all match. You can **mix resolutions and frame rates on one timeline** without a separate import step.",
         good: [
-          "**Make captions from speech.** Shotcut’s release notes describe a downloader for the speech model right in the Speech to Text window.",
+          "**Make captions from speech.** You download the speech model right in the Speech to Text window. We haven’t tried it.",
           "**Edit with smaller copies.** Shotcut lists low-resolution copies called proxies, which you can use if jumping through the original footage is slow.",
         ],
         bad: [

@@ -33,7 +33,7 @@ export const capcutAlternatives: AlternativesGuide = {
       intro:
         "**CapCut is at its best when you start from a template on your phone.** The computer version has a smaller gallery, and some tools need a Pro plan before you can export.",
       good: [
-        "**Start with a template on your phone.** CapCut’s guide says you can replace the photos and clips in an existing design with your own.",
+        "**Start with a template on your phone.** Replace the photos and clips in an existing design with your own.",
         "**Add captions on any of the three platforms.** CapCut documents automatic captions on phones, computers and the web. Desktop and web users can also import a subtitle file.",
       ],
       bad: [
@@ -157,12 +157,12 @@ export const capcutAlternatives: AlternativesGuide = {
           "Concat suits captioned shorts you make on a computer. You can correct the words beside the picture and save them as a separate subtitle file.",
         good: [
           "**Speed up speech without retiming every caption.** When we sped up a narration in Concat, its captions moved along with it.",
-          "**Keep the whole shot in a vertical frame.** The guide shows how to blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
+          "**Keep the whole shot in a vertical frame.** You can blur the empty space behind a wide clip. If the subject is in the middle, you can fill the frame and crop the edges instead.",
         ],
         bad: [
           "**Check the last line before exporting.** Subtitles longer than the film can keep playing over a black screen after the last shot.",
           "**Plan to build your first layout yourself.** Concat’s template gallery starts empty. You can save your own project as a template, but we haven’t tried reusing one.",
-          "**Check your device first.** Concat’s guide lists Android for phones and says there’s no current iPhone build.",
+          "**Check your device first.** Concat runs on Android phones, but there’s no current iPhone build.",
         ],
         quotes: [
           {
@@ -176,7 +176,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I make captions offline?",
-            a: "Yes, according to Concat’s guide. Download a speech model first.\n\nAfter that, the audio stays on your device while Concat transcribes it.",
+            a: "**Yes.** Download a speech model first.\n\nAfter that, the audio stays on your device while Concat transcribes it.",
             sources: [
               [
                 "Concat’s caption guide",
@@ -190,7 +190,7 @@ export const capcutAlternatives: AlternativesGuide = {
           },
           {
             q: "Can I restyle captions I saved from CapCut?",
-            a: "If you have an SRT file, Concat’s guide says you can import it and pick a new style. Each line becomes a title at the time stored in the file.",
+            a: "**Yes, if you saved them as an SRT file.** Import it into Concat and pick a new style. Each line becomes a title at the time stored in the file.",
             sources: [
               [
                 "Import and export SRT",
@@ -249,7 +249,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**A tutorial can help you get started.** Some Linux app store reviewers found Kdenlive hard to learn at first. One said the editor became easy to use after a few tutorials.",
-          "**Automatic captions take extra setup.** Kdenlive’s manual calls for Python and a speech model. Its Python instructions cover Windows and Linux.",
+          "**Automatic captions take extra setup.** Kdenlive needs Python and a speech model. Its Python instructions only cover Windows and Linux.",
         ],
         quotes: [
           {
@@ -270,7 +270,7 @@ export const capcutAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Do I need Python if I already have subtitles?",
-            a: "Kdenlive’s manual lists SRT import separately from speech recognition. If you already have the words and timing in an SRT file, import it and skip transcription.",
+            a: "**No.** If the words and timing are already in an SRT file, import it and skip transcription.",
             sources: [
               [
                 "Kdenlive’s subtitle guide",
@@ -301,7 +301,7 @@ export const capcutAlternatives: AlternativesGuide = {
     },
     shotcut: {
       intro:
-        "Shotcut is a desktop editor that **lets you start cutting without a separate import step**, according to its feature guide.",
+        "Shotcut is a desktop editor that **lets you start cutting without a separate import step**.",
       slides: [
         {
           src: "/store-preview/guides/capcut/main-shotcut.webp",
@@ -328,7 +328,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "Shotcut covers basic edits on older computers. One editor reported good results on a 2014 MacBook Pro.",
         good: [
-          "**Make captions from a recording.** Shotcut’s release notes describe a speech model you can download from the Speech to Text window.",
+          "**Make captions from a recording.** You download a speech model from the Speech to Text window. We haven’t tried it.",
           "**Reuse the settings you like.** Shotcut lists saved layouts and filter presets. Its Elements panel includes animated text, transitions and graphics.",
         ],
         bad: [
@@ -413,7 +413,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check any rough cut you import.** FilmCraft couldn’t find the footage in any timeline we exported from Premiere. A Kdenlive timeline did open with its clips in place, but check titles and transitions before you continue.",
-          "**Bring a caption file or type the words.** FilmCraft’s documentation says automatic transcription is switched off.",
+          "**Bring a caption file or type the words.** Automatic transcription is switched off in FilmCraft.",
           "**Keep a copy of your titles.** We saved an edit from FilmCraft as XML and AAF. When we reopened both files there, the title was missing.",
         ],
         quotes: [
@@ -511,7 +511,7 @@ export const capcutAlternatives: AlternativesGuide = {
       caption:
         "Our 18-second edit was the only project we tested that came from CapCut. A script made the Linux example, and we never opened it in CapCut. We couldn’t find 10 published projects with their original media, so we didn’t grade this import. We didn’t test encrypted projects. We tried one MP4 with a separate caption file.",
     },
-    body: "Save your subtitles separately. CapCut’s desktop guide says to choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\nMoving from Kdenlive to FilmCraft? FilmCraft opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades.",
+    body: "Save your subtitles separately. In CapCut on a computer, choose SRT at export if it’s offered for your automatic captions.\n\nKeep any files you imported, too. **Text overlays and some imported captions can be left out.**\n\nCheck the license before reusing music from CapCut. Keep your original clips and export a reference video, so you can compare the rebuilt edit.\n\nMoving from Kdenlive to FilmCraft? FilmCraft opened one Kdenlive timeline with its cuts and media links intact.\n\nThe titles were empty and the color adjustments were missing, and three transitions became crossfades.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
