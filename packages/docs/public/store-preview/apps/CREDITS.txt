@@ -3211,4 +3211,4 @@ Clips on the Hex and OpenWhispr reviews, recorded by us on Dec 26, 2026, on Linu
 
 Stills of Audacity word bleep, captured by us on Dec 26, 2026.
   /store-preview/guides/audacity/audacity-bleep-before.webp, audacity-bleep-after.webp
-  Captured in Audacity 4.0.2 (GPL-3.0-only) on macOS with a synthetic spoken sentence generated via macOS say; one word selected (1.18 to 1.74 s) and replaced via Generate > Tone (1,000 Hz sine, amplitude 0.8), cropped to 1280x800.
+  Captured in Audacity 4.0.2 (GPL-3.0-only) on macOS with a synthetic spoken sentence generated via macOS say; one word selected (1.18 to 1.74 s) and replaced via Generate > Tone (1,000 Hz sine, amplitude 0.8), cropped to 1280x480.
