@@ -37,8 +37,8 @@
       "t": "After Effects 中的日照時數圖表，下方開啟了 Graph Editor"
     },
     "alt:after-effects:orig.rev.intro": {
-      "h": "d3bedb08cfb7",
-      "t": "After Effects 是客戶和範本預設採用的標準。完成影片中的圖層和關鍵影格也能保留下來，方便之後有人需要調整時間。"
+      "h": "0b8ddc7a83e0",
+      "t": "After Effects 是**客戶和範本預設採用的業界標準**，因此有人日後需要調整時間時，圖層和關鍵影格可以連同完成的影片一起交付。"
     },
     "alt:after-effects:orig.rev.good[0]": {
       "h": "970cfa7363fa",
@@ -109,8 +109,8 @@
       "t": "**在兩款免費應用程式中，只有 EffectCraft 能開啟 After Effects 專案。**您可以用它查看舊專案內容，但不要用它完成專案。我們重新連結遺失的片段並儲存後，影片素材卻不見了，因此請先在 After Effects 中算繪完成的鏡頭。"
     },
     "alt:after-effects:app:effectcraft.good": {
-      "h": "11e9d8c5aad7",
-      "t": "EffectCraft 能做的遠不只標題，文件也介紹了軌道遮罩、動態模糊、追蹤、去背和 3D 攝影機。**它的命令列工具可以輸出透明背景的標題**，方便疊加在影片剪輯軟體中的素材上。"
+      "h": "2c7670166edd",
+      "t": "EffectCraft 的功能遠不只標題，還包括軌道遮罩、動態模糊、追蹤、去背和 3D 攝影機。**它的命令列工具能匯出透明背景的標題**，方便疊加到影片編輯器的素材上。"
     },
     "alt:after-effects:app:effectcraft.bad": {
       "h": "ff8edd0c9548",
@@ -137,16 +137,16 @@
       "t": "EffectCraft 時間軸下方的圖表檢視，曲線上有速度控制點。"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
-      "h": "0b21c3b3a05a",
-      "t": "EffectCraft 是最接近 After Effects 操作方式的免費選擇，適合用來開始新專案，不適合用來完成客戶的專案。"
+      "h": "eef72816d01b",
+      "t": "EffectCraft 是最接近 After Effects 工作方式的免費選擇，**適合用來開始新專案，不適合用來完成客戶的專案**。"
     },
     "alt:after-effects:app:effectcraft.rev.good[0]": {
       "h": "3ef99677c431",
       "t": "**標題可以疊加在其他影片素材上。**EffectCraft 的命令列工具能輸出透明背景的標題，讓我們疊加在完成的片段上。"
     },
     "alt:after-effects:app:effectcraft.rev.good[1]": {
-      "h": "1bb4056a22e0",
-      "t": "**它不只適合做標題。**文件涵蓋軌道遮罩、動態模糊、追蹤、去背和 3D 攝影機，方便您規劃整個鏡頭。"
+      "h": "e3bcfffbead3",
+      "t": "**追蹤到的動態可以用來帶動圖層。** 你可以讓標題固定在移動的物體上，也可以去除標題後方的綠幕。我們沒有試過這兩項功能。"
     },
     "alt:after-effects:app:effectcraft.rev.good[2]": {
       "h": "d800dab872f0",
@@ -181,12 +181,12 @@
       "t": "GitHub，2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].text": {
-      "h": "f97aabf4c088",
-      "t": "使用 GPU 算繪時，每算繪一個影格，VRAM 用量就會增加，而且不會釋放。"
+      "h": "753e499bff06",
+      "t": "我第一個 wiggle 運算式弄壞了陽光光束圖層。EffectCraft 馬上指出問題，但我得改用基本數學運算重新編寫。"
     },
     "alt:after-effects:app:effectcraft.rev.q[2].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub，2026"
+      "h": "153caa894202",
+      "t": "Hashnode，2026"
     },
     "alt:after-effects:app:effectcraft.rev.q[3].text": {
       "h": "db80d89b60fb",
@@ -245,8 +245,8 @@
       "t": "一部以 HyperFrames 製作、介紹挪威北極地區的影片。拖曳播放頭，畫面會從標題移到覆雪的河流，再切換到 Tromsø 日照時數圖表，最後回到標題。"
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
-      "h": "e5ad5a66160e",
-      "t": "與其說 HyperFrames 是 After Effects 的替代品，不如說它能自動化製作您會一再重複的影片。"
+      "h": "70436ad869cb",
+      "t": "HyperFrames 與其說是 After Effects 的替代品，不如說是**自動化反覆製作影片的方法**。"
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
       "h": "dc3225ed7029",
@@ -377,8 +377,8 @@
       "t": "After Effects 中的日照時數圖表，下方開啟了 Graph Editor"
     },
     "cmp:after-effects:takeaway": {
-      "h": "d3324abb628c",
-      "t": "如果您會為自己的頻道或公司製作標題、字幕條和多層圖像，又不想再每月付費，請選 EffectCraft。先用它製作新作品，把有交件期限的專案留在原處。\n\n如果您經常用新文字或數字重複製作相同影片，或已經在使用程式碼代理，請選 HyperFrames。\n\n**如果客戶會傳送 .aep 檔案給您、您的視覺風格仰賴付費外掛程式**，或延遲交件的代價比訂閱費高，請繼續使用 After Effects。這兩款免費應用程式都無法執行 After Effects 外掛程式，也不適合用來完成客戶專案。"
+      "h": "329c967ecda0",
+      "t": "**如果你在自己的頻道製作標題、字幕條和分層圖像，而且不想再按月付費，請選 EffectCraft**。從新專案開始，並讓有期限的專案留在原處。\n\n**如果你反覆製作同一支影片，只更換文字或數字，或已經在使用程式碼代理，請選 HyperFrames**。\n\n**如果客戶會傳給你 .aep 檔、你的視覺風格仰賴付費外掛，或延遲交付的代價高於訂閱費，請繼續使用 After Effects**。兩款免費應用程式都無法執行 After Effects 外掛，也不能放心用來完成客戶專案。"
     },
     "cmp:after-effects:method": {
       "h": "deb5dfa95cbe",
@@ -477,12 +477,12 @@
       "t": "**一位評測者的 wiggle 運算式讓圖層出錯。** EffectCraft 指出了問題，他們改用一般數學運算式重寫。"
     },
     "cmp:after-effects:fb[1].q[0].text": {
-      "h": "753e499bff06",
-      "t": "我第一個 wiggle 運算式讓太陽光線圖層出錯。EffectCraft 馬上標出了問題，但我得用一般數學運算式重寫。"
+      "h": "c4a16d672246",
+      "t": "對我們這些使用較舊 macOS、無法執行新版 After Effects 的人來說，EffectCraft 帶來了重大改變。"
     },
     "cmp:after-effects:fb[1].q[0].source": {
-      "h": "153caa894202",
-      "t": "Hashnode，2026 年"
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
     },
     "cmp:after-effects:fb[2].love": {
       "h": "d5cb372f0d3b",
@@ -607,6 +607,22 @@
     "gr:alternatives/after-effects:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "尚未測試"
+    },
+    "cmp:after-effects:gridIntro": {
+      "h": "3631a5766bc2",
+      "t": "**三者都能製作動態標題。** 差異出現在特效鏡頭：HyperFrames 沒有綠幕去背工具，也沒有通用的動態追蹤器。\n\nEffectCraft 列出的工具大多和 After Effects 相同，但無法載入舊專案可能用到的外掛或 .ffx 預設。"
+    },
+    "cmp:after-effects:fb[1].love": {
+      "h": "1e812181e71b",
+      "t": "**讓舊款 Mac 重新派上用場。** 有位使用者的 macOS 無法執行新版 After Effects，並稱 EffectCraft 帶來了重大改變。"
+    },
+    "cmp:after-effects:fb[1].q[1].text": {
+      "h": "753e499bff06",
+      "t": "我第一個 wiggle 運算式弄壞了陽光光束圖層。EffectCraft 馬上指出問題，但我得改用基本數學運算重新編寫。"
+    },
+    "cmp:after-effects:fb[1].q[1].source": {
+      "h": "153caa894202",
+      "t": "Hashnode，2026"
     }
   }
 }

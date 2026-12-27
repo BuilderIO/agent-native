@@ -53,8 +53,8 @@
       "t": "Zed 是免費的開源程式碼編輯器，您可以選擇執行任何 AI 代理程式，也可以完全不使用代理程式。編輯時不需要帳戶。\n\nZed 有自己的擴充功能目錄，轉換前請先確認您依賴的工具是否在其中。"
     },
     "rev:zed:v.intro": {
-      "h": "d99425d38514",
-      "t": "Zed 是免費、開放原始碼且以速度為設計重點的編輯器，內建偵錯工具，也能搭配你選擇的 AI 代理程式。**它能取代你已經熟悉的 VS Code 或 Cursor 設定嗎？**"
+      "h": "28fe74dd5d7c",
+      "t": "**Zed 能否取代您雙手早已習慣的 VS Code 或 Cursor 操作環境？**"
     },
     "rev:zed:v.good[0]": {
       "h": "7cccb76488fd",
@@ -839,6 +839,10 @@
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "rev:zed:note:open-source": {
+      "h": "384c4e9dd500",
+      "t": "Zed 完全開源。VS Code 的核心是開源的，但從 Microsoft 下載的應用程式還加入了專有部分。"
     }
   }
 }

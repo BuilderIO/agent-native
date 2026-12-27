@@ -399,6 +399,10 @@
     "gr:reviews/hyperframes:HyperFrames:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
+    },
+    "rev:hyperframes:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "兩者都能為位置、縮放、旋轉和不透明度設定關鍵影格。"
     }
   }
 }

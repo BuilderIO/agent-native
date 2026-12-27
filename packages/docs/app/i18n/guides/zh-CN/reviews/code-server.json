@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) 可以在 Agent-Native 中打开你现有的项目，但它的扩展目录缺少一些 Microsoft 最受欢迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "f600cf9e2f69",
-      "t": "VS Code (OSS) 是 VS Code 背后的开源编辑器，拥有相同的编辑器、你的项目和 Git 仓库。**你的扩展和设置在这里也能用得顺手吗？**"
+      "h": "3480c402e61e",
+      "t": "**你的扩展和配置在 VS Code (OSS) 里用起来还顺手吗？**"
     },
     "rev:code-server:v.good[0]": {
       "h": "3a845283157c",

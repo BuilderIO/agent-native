@@ -45,16 +45,16 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:orig.rev.intro": {
-      "h": "f30c091c16a3",
-      "t": "Audition réunit la réparation spectrale et une table de mixage multipiste complète dans une seule application. Vous pouvez donc corriger un son raté et équilibrer l’épisode sans changer d’outil."
+      "h": "798a617c0cd3",
+      "t": "**Audition regroupe la restauration spectrale et une console de mixage multipiste complète dans une seule application**, pour corriger un mauvais son et équilibrer l’épisode sans changer d’outil."
     },
     "alt:audition:orig.rev.good[0]": {
       "h": "d3d08cbb1ba1",
       "t": "**La réparation précise se fait juste à côté du mixage.** Dans la vue spectrale, vous pouvez encadrer un bip isolé sous une voix sans couper tout le mot, puis passer directement à la vue multipiste."
     },
     "alt:audition:orig.rev.good[1]": {
-      "h": "df08fd9132db",
-      "t": "**Le nettoyage répétitif peut se faire par lots.** Les outils de traitement par lots d’Adobe appliquent les mêmes modifications à tout un dossier d’enregistrements, une fonction absente d’Audacity 4.0."
+      "h": "9a387f052894",
+      "t": "**Le nettoyage répétitif peut se faire par lots.** Les outils de traitement par lots d’Adobe appliquent les mêmes modifications à tout un dossier d’enregistrements, une fonction absente d’Audacity 4."
     },
     "alt:audition:orig.rev.bad[0]": {
       "h": "a306df71cc7f",
@@ -113,8 +113,8 @@
       "t": "Dans le spectrogramme d’Audacity, vous pouvez sélectionner un bip séparément de la voix, comme dans Audition. **Audacity 4 permet de sélectionner plusieurs extraits et de les déplacer, couper ou étirer ensemble**, ce qui est pratique pour organiser une émission entière."
     },
     "alt:audition:app:audacity.bad": {
-      "h": "fcd881f674ab",
-      "t": "**La grande refonte d’Audacity a laissé certaines fonctions de côté.** Les macros par lots, le panneau de mixage et les pistes MIDI manquent dans la version 4.0. Avant de faire la mise à jour, vérifiez donc que votre traitement hebdomadaire de dossiers fonctionnera toujours. La version Agent-Native ne prend pas non plus en charge les plug-ins externes."
+      "h": "9de3abb367e4",
+      "t": "**La refonte d’Audacity a laissé certains outils de côté.** Les macros de traitement par lots, le panneau de mixage et les pistes MIDI manquent dans Audacity 4. Vérifiez donc vos routines hebdomadaires de traitement de dossiers avant la mise à niveau. La version Agent-Native ne prend pas non plus en charge les plug-ins externes."
     },
     "alt:audition:app:audacity.slides[0].alt": {
       "h": "8b090cb3aba5",
@@ -133,24 +133,24 @@
       "t": "Une piste de brefs sons inventés dans Audacity. La tête de lecture avance sur la forme d’onde agrandie tandis que l’indicateur de niveau monte, puis la lecture s’arrête et revient au début."
     },
     "alt:audition:app:audacity.rev.intro": {
-      "h": "4ea81fad4282",
-      "t": "Audacity est une solution gratuite pour enregistrer et nettoyer des voix. Il n’a pas de fenêtre de mixage : pour une émission avec beaucoup de pistes, Audition ou SoundCraft est plus pratique."
+      "h": "ddba946d58f5",
+      "t": "**Audacity est l’option gratuite pour enregistrer et nettoyer des voix.** Il n’a pas de fenêtre de mixage. Pour une émission avec de nombreuses pistes, Audition ou SoundCraft sera donc plus pratique."
     },
     "alt:audition:app:audacity.rev.good[0]": {
       "h": "42aa696d5756",
       "t": "**Le montage courant de voix est simple.** Un utilisateur de REAPER garde Audacity pour enregistrer des extraits vocaux plus facilement. Vous pouvez aussi baisser la musique sous la voix à l’aide d’une ligne de volume."
     },
     "alt:audition:app:audacity.rev.good[1]": {
-      "h": "67ac6e2f8c08",
-      "t": "**Le souffle constant peut être réduit gratuitement.** Son manuel explique comment échantillonner un passage de bruit de fond et nettoyer le reste de l’enregistrement."
+      "h": "0bca5ed9f887",
+      "t": "**Vous pouvez réduire gratuitement un souffle régulier.** Audacity explique comment prélever un échantillon d’un passage contenant le bruit de fond pour nettoyer le reste de l’enregistrement."
     },
     "alt:audition:app:audacity.rev.good[2]": {
       "h": "0567e1b32143",
       "t": "**Il passe facilement d’une plateforme à l’autre.** Un utilisateur de longue date s’en sert sur Mac, Windows et Linux."
     },
     "alt:audition:app:audacity.rev.bad[0]": {
-      "h": "08a60aa69bf8",
-      "t": "**La version 4.0 ne comprend pas certains outils de la version 3.** Les macros de traitement par lots, le panneau de mixage et les pistes MIDI ne sont pas disponibles dans la version 4.0. Un enseignant n’a pas trouvé le changement de vitesse façon bande magnétique. Vous aurez donc peut-être besoin de la version 3 pour conserver votre méthode actuelle."
+      "h": "80dbacaa2c26",
+      "t": "**Audacity 4 ne comprend pas certains outils de la version 3.** Les macros de traitement par lots, le panneau de mixage et les pistes MIDI ne sont pas disponibles dans Audacity 4. Un enseignant n’a pas non plus trouvé le changement de vitesse façon bande magnétique. Gardez la version 3 si votre routine dépend de ces outils."
     },
     "alt:audition:app:audacity.rev.bad[1]": {
       "h": "79aa2c8b8823",
@@ -245,16 +245,16 @@
       "t": "Zoom avant pour montrer un enregistrement de tonalité fictif de six secondes dans SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
-      "h": "760f6862b40f",
-      "t": "SoundCraft est une table de mixage multipiste gratuite pour les émissions et les chansons dont les enregistrements sont déjà propres. Enregistrez et nettoyez le son ailleurs, et gardez les originaux : ses créateurs qualifient encore le logiciel de pré-alpha."
+      "h": "a9694af72133",
+      "t": "**SoundCraft est une console de mixage multipiste gratuite** pour les émissions et les morceaux dont les enregistrements sont déjà propres. Enregistrez et nettoyez vos pistes ailleurs, et gardez les originaux, car ses créateurs parlent encore d’une version pré-alpha."
     },
     "alt:audition:app:soundcraft.rev.good[0]": {
       "h": "e55d4b4678cf",
       "t": "**Les mixages complets et les pistes séparées donnent de bons résultats.** Son maximiseur a amené un mixage voix et musique au niveau sonore souhaité. Les fichiers séparés de voix et de musique correspondaient au mixage avant cette opération."
     },
     "alt:audition:app:soundcraft.rev.good[1]": {
-      "h": "f3bd155a0601",
-      "t": "**Sa table de mixage est documentée pour les spectacles complets.** Sa documentation présente les chaînes d’effets des pistes, les envois de réverbération partagés et les faders de groupe."
+      "h": "60980d2ef8de",
+      "t": "**Sa console de mixage permet de travailler sur des émissions complètes.** Chaque piste peut recevoir une chaîne d’effets, et SoundCraft documente les envois de réverbération partagés et les faders de groupe."
     },
     "alt:audition:app:soundcraft.rev.good[2]": {
       "h": "67d194b6693a",
@@ -337,8 +337,8 @@
       "t": "Exporter depuis Audition"
     },
     "alt:audition:compat.table.takeaway": {
-      "h": "45d906db0c51",
-      "t": "Exportez un fichier WAV pour chaque piste et vérifiez le minutage par rapport à un mixage de référence."
+      "h": "2d3ca1c11cec",
+      "t": "Exportez un fichier WAV pour chaque piste et **vérifiez le minutage par rapport à un mixage de référence**."
     },
     "alt:audition:compat.table.caption": {
       "h": "64be95f2af6b",
@@ -365,8 +365,8 @@
       "t": "Non testé"
     },
     "alt:audition:compat.table.row[0].c[2]": {
-      "h": "4203294a6b46",
-      "t": "Les modifications étaient intactes dans les 20 courts enregistrements mono. Audacity a aussi ajouté un bruit très léger en dehors de la partie modifiée, trop faible pour être visible dans l’affichage normal d’Audition."
+      "h": "9eb68e4a61e5",
+      "t": "Les modifications étaient intactes dans les 20 courts enregistrements mono. Audacity a aussi ajouté **un bruit très faible en dehors de la partie modifiée**, trop léger pour être visible dans l’affichage normal d’Audition."
     },
     "alt:audition:compat.table.row[1].c[0]": {
       "h": "fc951583f382",
@@ -457,8 +457,8 @@
       "t": "CC BY 4.0"
     },
     "cmp:audition:takeaway": {
-      "h": "3480e89033a4",
-      "t": "**Choisissez Audacity si vous enregistrez et nettoyez des voix** : podcasts, narration, cours, interviews. Pour la plupart de ces tâches, Audition ne vous manquera pas.\n\nChoisissez SoundCraft si vos enregistrements sont déjà propres et que vous souhaitez les mixer correctement avec de la musique.\n\nGardez Audition si vous restaurez des enregistrements difficiles dans le cadre de votre métier, si vous comptez sur certains plug-ins ou si vous échangez des projets avec une équipe qui utilise les applications Adobe. Aucune des deux applications gratuites ne couvre à elle seule les deux aspects de son travail.\n\nPour transférer un projet depuis Audition, prévoyez d’exporter un fichier WAV distinct pour chaque piste."
+      "h": "3f858606c675",
+      "t": "**Choisissez Audacity si vous enregistrez et nettoyez des voix** : podcasts, narration, cours, entretiens. Pour la plupart de ces tâches, Audition ne vous manquera pas.\n\n**Choisissez SoundCraft si vos enregistrements sont déjà propres** et que vous voulez les mixer correctement avec de la musique.\n\n**Restez sur Audition si vous restaurez des enregistrements difficiles pour gagner votre vie**, si vous dépendez de plug-ins particuliers ou si vous échangez des projets avec une équipe qui utilise des applications Adobe. Aucune des deux applications gratuites ne remplit seule les deux fonctions d’Audition.\n\nPour transférer un projet depuis Audition, prévoyez d’exporter un fichier WAV distinct pour chaque piste."
     },
     "cmp:audition:method": {
       "h": "54f2003ca9f5",
@@ -593,8 +593,8 @@
       "t": "Audacity peut-il supprimer le bruit du ventilateur sans abîmer la voix ?"
     },
     "cmp:audition:qa[1][1]": {
-      "h": "0ea4cc01247d",
-      "t": "**Le bruit régulier d’un ventilateur est le cas le plus favorable.** Le guide d’Audacity recommande de créer un profil de bruit à partir d’un passage où l’on entend uniquement le ventilateur.\n\nÉcoutez ce que le filtre supprimerait. Si vous entendez des mots, réduisez son intensité."
+      "h": "0540990fa44c",
+      "t": "**Un bruit de ventilateur régulier est le cas le plus favorable.** Audacity explique comment créer un profil de bruit à partir d’un passage contenant uniquement le ventilateur.\n\nÉcoutez ce que le filtre supprimerait. Si vous entendez des mots, réduisez son intensité."
     },
     "cmp:audition:qa[1][2]": {
       "h": "4b6629ba6249",
@@ -643,6 +643,10 @@
     "gr:alternatives/audition:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Aucune source publique"
+    },
+    "cmp:audition:gridIntro": {
+      "h": "e1ece926be71",
+      "t": "**Aucun des deux éditeurs gratuits ne remplace à lui seul les deux fonctions d’Audition.** Audacity permet d’enregistrer, de sélectionner des zones spectrales et de supprimer un bruit régulier, tandis que SoundCraft propose une console de mixage plus complète, avec des envois, des bus et un dé-esseur intégré.\n\nSi vous dépendez de macros appliquées à des dossiers entiers ou de transferts OMF vers un autre studio, Audition est le seul outil présenté ici qui inclut les deux fonctions."
     }
   }
 }

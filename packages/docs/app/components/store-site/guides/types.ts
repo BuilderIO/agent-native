@@ -82,9 +82,7 @@ export type PerformanceText = {
   method: string;
   limits: string;
   evidence: string;
-  /** Test setup shown with the expanded timings. */
   note?: string;
-  /** Short chart labels for long task names. A line break introduces secondary context. */
   shortLabels?: Record<string, string>;
 };
 

@@ -57,8 +57,8 @@
       "t": "O Zen agrupa abas em espaços, como o Arc. Segundo o Zen, o importador ignora abas desafixadas, e vídeos protegidos não funcionam na versão para Mac e Windows que analisamos."
     },
     "rev:zen:v.intro": {
-      "h": "99da0a8e877d",
-      "t": "**O Zen é uma boa opção se você organizava seu dia com os espaços do Arc.** As notas de versão e o código descrevem como importar pastas e abas fixadas. Não conseguimos testar a importação.\n\nSalve separadamente os links não fixados e procure versões para Firefox das extensões do Chrome."
+      "h": "1f69c413e961",
+      "t": "**O Zen consegue trazer de volta o jeito como você trabalhava nos espaços do Arc?** Suas notas de versão e seu código descrevem como importar pastas e abas fixadas. Não conseguimos testar a importação nós mesmos.\n\nSalve seus links não fixados separadamente e procure versões para Firefox das suas extensões do Chrome."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",

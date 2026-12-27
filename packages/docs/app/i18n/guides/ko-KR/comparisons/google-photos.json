@@ -49,36 +49,36 @@
       "t": "**라이브러리가 한 계정에 매달립니다.** Google 계정 접근을 잃으면 로그인 없이 열 수 있는 사진 사본을 원할 것입니다."
     },
     "alt:google-photos:orig.rev.q[0].text": {
-      "h": "eb38345999ad",
-      "t": "...google photos에서는 디지털 사진 컬렉션이 시작된 2007년까지 거슬러 올라갈 수 있고(가진 것을 모두 수동으로 업로드했습니다) 마치 모든 사진이 제 기기에 로컬인 것 같습니다."
+      "h": "1277ecd302b4",
+      "t": "몇 년째 Apple Photos와 Google Photos에 사진을 동기화하고 있습니다. Google의 검색 기능이 더 좋지만, 각각 장점이 있습니다."
     },
     "alt:google-photos:orig.rev.q[0].source": {
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users, 2023"
+    },
+    "alt:google-photos:orig.rev.q[1].text": {
+      "h": "eb38345999ad",
+      "t": "…Google Photos에서는 디지털 사진을 모으기 시작한 2007년까지 거슬러 올라갈 수 있습니다(가지고 있던 사진을 전부 직접 업로드했습니다). 마치 모든 사진이 기기에 저장된 것처럼 볼 수 있어요."
+    },
+    "alt:google-photos:orig.rev.q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
     },
-    "alt:google-photos:orig.rev.q[1].text": {
+    "alt:google-photos:orig.rev.q[2].text": {
       "h": "8f86588b0442",
-      "t": "딸 사진을 자동으로 더하고 조부모가 가진 Aura 액자와 동기화하는 Google Photos 앨범(가까운 가족 몇 명과 공유)이 있습니다. 이 설정을 지난 두 해 동안 썼는데 정말 잘 작동합니다."
+      "t": "Google Photos 앨범 하나를 가까운 가족 몇 명과 공유하고 있습니다. 딸 사진이 자동으로 추가되고 조부모님이 가진 Aura 액자와 동기화됩니다. 지난 2년 동안 이렇게 사용했는데 아주 잘 작동합니다."
     },
-    "alt:google-photos:orig.rev.q[1].source": {
+    "alt:google-photos:orig.rev.q[2].source": {
       "h": "1a76160646cb",
       "t": "Hacker News, 2024"
     },
-    "alt:google-photos:orig.rev.q[2].text": {
-      "h": "1c4974099ff5",
-      "t": "사진을 Google Photos에서 꺼내 다른 곳에 백업하려고 했는데 takeout이 20%-30% 정도를 놓치고 있습니다."
-    },
-    "alt:google-photos:orig.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "alt:google-photos:orig.rev.q[3].text": {
-      "h": "b54d4819cb22",
-      "t": "Google Photos가 컴퓨터로 자동 동기화 기능이 더는 없는 것처럼 보이는 것이 싫습니다."
+      "h": "1c4974099ff5",
+      "t": "Google Photos에서 사진을 내려받아 다른 곳에 백업하려고 했는데, Takeout에서 사진의 20%-30% 정도가 빠집니다."
     },
     "alt:google-photos:orig.rev.q[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     },
     "alt:google-photos:orig.rev.link": {
       "h": "f7f18d0e812f",
@@ -89,8 +89,8 @@
       "t": "휴대폰에서 사진을 지우면 Google Photos에 여전히 있나요?"
     },
     "alt:google-photos:orig.rev.qa[0].a": {
-      "h": "f2c6d5c703d1",
-      "t": "휴대폰 공간은 비우고 사진은 계정에 두려면 Google은 \"이 기기 공간 비우기\"를 권합니다. 먼저 백업이 끝났는지 확인하세요. Google Photos 앱에서 사진을 지우면 두 곳 모두에서 사라질 수 있습니다."
+      "h": "53a5b7829bf5",
+      "t": "**백업이 끝났는지 확인한 다음 “이 기기의 공간 확보”를 사용하세요.** Google Photos에서 사진을 삭제하면 휴대폰과 계정에서 모두 삭제될 수 있습니다."
     },
     "alt:google-photos:orig.rev.qa[0].sources[0]": {
       "h": "a79c369b995f",
@@ -105,8 +105,8 @@
       "t": "저장 공간 결제를 중단하면 Google이 제 사진을 지울까요?"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "d29cf824dd87",
-      "t": "무료 15 GB를 초과하면 새 사진 백업이 중단됩니다. 한도를 초과한 상태가 2년간 지속되면 Google이 기존 파일을 삭제할 수 있으며, 최소 3개월 전에 알리겠다고 안내합니다."
+      "h": "e13cb54e1b78",
+      "t": "**15 GB를 초과하면 새 사진의 백업이 중단됩니다.** 한도를 넘긴 상태가 2년 지속되면 Google이 기존 파일을 삭제할 수 있으며, 최소 3개월 전에 알리겠다고 합니다."
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +117,8 @@
       "t": "Google Photos에서 모든 것을 한 번에 다운로드할 수 있나요?"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "06a2c3ed43bc",
-      "t": "Google Takeout에서 Google Photos를 선택해 전체 보관함을 요청하세요. 한 사용자는 모두 복구했지만, 다른 사용자는 사진이 누락됐다고 보고했습니다."
+      "h": "0d71c2cabc00",
+      "t": "**Google Takeout을 사용하고 완료 후 항목 수를 확인하세요.** 한 사용자는 모든 항목을 되찾았지만, 다른 사용자는 사진이 누락됐다고 했습니다."
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -201,8 +201,8 @@
       "t": "Ente 계정이 없는 사람과 사진을 공유할 수 있나요?"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "dabe4cff61a9",
-      "t": "네. 링크가 있는 사람은 앱을 설치하거나 로그인하지 않아도 브라우저에서 열 수 있습니다. 링크에 비밀번호를 설정하고 만료 날짜를 지정할 수 있습니다."
+      "h": "4b91fd682510",
+      "t": "**네, 링크가 있는 사람은 로그인하지 않고 브라우저에서 볼 수 있습니다.** 비밀번호와 만료일을 설정할 수 있습니다."
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -213,8 +213,8 @@
       "t": "웹 브라우저에서 설명으로 Ente를 검색할 수 있나요?"
     },
     "alt:google-photos:app:ente.rev.qa[1].a": {
-      "h": "5b0e27311212",
-      "t": "아니요. 설명 Magic 검색과 얼굴 그룹은 휴대폰과 데스크톱 앱에서 돌아가고 호스팅 웹 앱에서는 아닙니다. 둘 다 앱 설정에서 켜고 기기에서 사진 검토가 끝날 때까지 기다리기 전에는 꺼져 있습니다."
+      "h": "e76745f4a349",
+      "t": "**아니요.** 설정에서 기능을 켜고 색인 생성이 끝나면, 매직 검색과 얼굴 그룹은 호스팅 웹 앱이 아니라 휴대폰 및 데스크톱 앱에서 작동합니다."
     },
     "alt:google-photos:app:ente.rev.qa[1].sources[0]": {
       "h": "e5cf5f32873f",
@@ -229,8 +229,8 @@
       "t": "누가 제가 검색하는 것이나 제 얼굴 그룹을 볼 수 있나요?"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "cf69b7d6e459",
-      "t": "휴대폰이나 컴퓨터에서 Magic 검색과 얼굴 인식을 사용 설정하고 앱이 사진 처리를 마치면 기기에서 기능이 실행됩니다. Ente는 사진과 검색어가 암호화되지 않은 상태로 기기 밖으로 전송되지 않는다고 안내합니다."
+      "h": "18db52de5058",
+      "t": "**매직 검색과 얼굴 인식은 기기에서 로컬로 작동합니다.** Ente에 따르면 사진과 검색어는 암호화되지 않은 상태로 기기를 떠나지 않습니다."
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -245,8 +245,8 @@
       "t": "Google Photos 라이브러리를 Ente Photos로 옮길 수 있나요?"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "589136652185",
-      "t": "Ente의 데스크톱 앱이나 웹사이트를 사용하세요. 휴대폰 앱에서는 Takeout을 가져올 수 없습니다. 모든 파일의 압축을 한 폴더에 풀고 하위 폴더를 그대로 유지해 각 사진이 세부 정보 파일과 함께 있도록 하세요."
+      "h": "32cfd1103496",
+      "t": "**Ente 데스크톱 앱이나 웹사이트를 사용하세요.** 휴대폰 앱에서는 Takeout을 가져올 수 없습니다. 모든 압축 파일을 하위 폴더 구조를 유지한 채 한 폴더에 풀어 각 사진이 해당 세부 정보 파일 옆에 있도록 하세요."
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
@@ -341,8 +341,8 @@
       "t": "Google Photos 라이브러리를 Immich로 옮길 수 있나요?"
     },
     "alt:google-photos:app:immich.rev.qa[0].a": {
-      "h": "86f0a77fd67b",
-      "t": "Immich는 Google Takeout 다운로드용으로 immich-go라는 별도 도구를 권합니다. 명령행에서 실행되고 사진 옆에 Google이 둔 추가 파일을 읽을 수 있습니다."
+      "h": "d689a7f921f8",
+      "t": "**Google Takeout 다운로드에는 immich-go를 사용하세요.** 이 도구는 명령줄에서 실행되며 Google이 사진 옆에 저장하는 추가 세부 정보 파일도 읽습니다."
     },
     "alt:google-photos:app:immich.rev.qa[0].sources[0]": {
       "h": "aeaefd20ea67",
@@ -353,8 +353,8 @@
       "t": "Immich에 비싼 컴퓨터가 필요하나요?"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "0b9ecfee8dd1",
-      "t": "제작자는 8 GB를 권장하고 최소 6 GB를 요청하지만, 얼굴 인식 같은 기능을 끄면 4 GB로도 작동할 수 있습니다. 백업 공간도 확보하세요."
+      "h": "3665dd161ce1",
+      "t": "**Immich는 메모리 8 GB를 권장하며 최소 6 GB를 요청합니다.** 얼굴 인식 같은 기능을 끄면 4 GB로도 실행될 수 있습니다. 백업 공간도 고려하세요."
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -365,8 +365,8 @@
       "t": "Immich Agent-Native 버전이 제 휴대폰을 백업하나요?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "51bf5d4e3afb",
-      "t": "Agent-Native 버전에서 휴대폰 백업이나 공유 앨범은 시험해 보지 않았습니다. 컴퓨터 한 대에서 실행되며 휴대폰 연결을 받도록 설정되어 있지 않습니다."
+      "h": "ad354baaadb3",
+      "t": "**아니요. 한 컴퓨터에서 실행되며 휴대폰 연결용으로 설정되어 있지 않습니다.** Agent-Native 버전에서 휴대폰 백업이나 공유 앨범은 시험해 보지 않았습니다."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -385,8 +385,8 @@
       "t": "Google Photos 라이브러리를 함께 가져갈 수 있나요?"
     },
     "alt:google-photos:compat.body": {
-      "h": "4103aa34ea19",
-      "t": "Ente가 더 쉽게 옮길 수 있습니다. 데스크톱 앱이나 웹사이트에서 Takeout 다운로드를 직접 가져오기 때문입니다. Immich는 별도의 명령줄 도구가 필요하므로 서버 운영에 이미 익숙한 사람에게 적합합니다."
+      "h": "dc5cb57e7ef7",
+      "t": "**Ente로 옮기는 편이 더 간단합니다.** 데스크톱 앱이나 웹사이트에서 Takeout 다운로드를 직접 가져옵니다. Immich는 별도의 명령줄 도구가 필요하므로, 이미 서버를 실행하는 데 익숙한 사람에게 적합합니다."
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
@@ -433,8 +433,8 @@
       "t": "데스크톱은 앨범을 폴더로 내보냅니다"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "86c2bff66b6d",
-      "t": "각 사진 옆에 Google이 만든 상세 파일이 필요합니다. 웹 앱은 앨범을 내보내지 못합니다."
+      "h": "8c3dc772626b",
+      "t": "각 사진 옆에 Google이 만든 세부 정보 파일이 있어야 합니다. **웹 앱에서는 앨범을 내보낼 수 없습니다.**"
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -481,8 +481,8 @@
       "t": "**얼굴이나 주제로 검색할 수 있는지는 설치한 앱에 따라 다릅니다.** 여기에 있는 Immich 버전은 얼굴 검색이 꺼져 있으며 “red car”와 같은 검색어를 지원합니다.\n\nEnte Photos에서는 인식 기능을 켜면 휴대전화 앱과 데스크톱 앱에서 두 가지 검색을 모두 사용할 수 있습니다. Google Photos는 모든 지역에서 얼굴 그룹화를 지원하지 않습니다."
     },
     "cmp:google-photos:takeaway": {
-      "h": "cbf76ece46f2",
-      "t": "저장 공간 요금을 내도 괜찮고 다른 사람이 계속 관리해 주길 원한다면 **가족 사진을 자동으로 백업하기 위해 Google Photos를 계속 사용하세요**.\n\n서버를 관리하지 않고 암호화된 백업을 원한다면 Ente Photos를 선택하세요. 호스팅 요금제는 10 GB 무료로 시작하며, 나중에 자체 서버로 옮길 수 있습니다.\n\n대용량 사진 및 동영상 라이브러리를 자체 드라이브에 저장하려면 Immich를 선택하세요. 첫날부터 다른 곳에 두 번째 사본을 보관할 계획을 세우세요.\n\n두 정식 앱 모두 익숙한 타임라인, 앨범, 얼굴 그룹을 제공합니다. 결정하기 전에 몇 달 동안 Google Photos와 함께 선택한 앱을 사용해 보세요."
+      "h": "d2bdb1aeb45c",
+      "t": "**저장 공간 비용을 내도 괜찮고 다른 사람이 운영을 맡아 주길 원한다면 자동 가족 백업용으로 Google Photos를 계속 사용하세요.**\n\n**서버를 직접 관리하지 않고 암호화 백업을 원한다면 Ente Photos를 선택하세요.** 호스팅 요금제는 10 GB 무료 저장 공간으로 시작하며, 나중에 자체 서버로 옮길 수 있습니다.\n\n**대용량 라이브러리를 직접 소유한 드라이브에 저장하려면 Immich를 선택하세요.** 첫날부터 다른 곳에 사본을 하나 더 보관할 계획을 세우세요.\n\n두 앱의 정식 버전 모두 익숙한 타임라인, 앨범, 얼굴 그룹을 제공합니다. 결정하기 전에 몇 달 동안 Google Photos와 함께 사용해 보세요."
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -621,8 +621,8 @@
       "t": "Immich는 정말 무료인가요?"
     },
     "cmp:google-photos:qa[0][1]": {
-      "h": "280443ed4d16",
-      "t": "네. 모든 기능이 결제 없이 작동합니다. 컴퓨터, 드라이브, 전기는 당신이 댑니다."
+      "h": "b3db5bd89758",
+      "t": "**네, 모든 기능을 결제 없이 사용할 수 있습니다.** 컴퓨터, 드라이브, 전기는 직접 마련해야 합니다."
     },
     "cmp:google-photos:qa[0][2]": {
       "h": "5d8676d8b9c9",
@@ -633,8 +633,8 @@
       "t": "제 iPhone과 파트너 Android에서 Immich를 쓸 수 있나요?"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "146310dcab8e",
-      "t": "네. 두 휴대폰이 모두 연결할 수 있는 서버에 정식 버전을 설치하면 가능합니다. Get에서 설치하는 버전은 같은 컴퓨터에서만 연결을 받습니다."
+      "h": "ba30ba1dbb19",
+      "t": "**네, 두 휴대폰에서 모두 접속할 수 있는 서버에 정식 버전을 설치하면 됩니다.** Get에서 설치하는 버전은 같은 컴퓨터에서만 접속할 수 있습니다."
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -645,8 +645,8 @@
       "t": "Immich 컴퓨터가 죽으면 어떻게 되나요?"
     },
     "cmp:google-photos:qa[2][1]": {
-      "h": "93cf3e28f982",
-      "t": "거기에만 있는 것은 잃습니다. 다른 드라이브에 사본 하나와 집 밖에 하나를 두고 사진과 함께 Immich 데이터베이스를 백업하세요."
+      "h": "f042330175f9",
+      "t": "**그곳에만 있는 데이터는 모두 잃게 됩니다.** 다른 드라이브에 사본을 하나 보관하고 집 밖에도 하나 더 보관하세요. 사진과 함께 Immich 데이터베이스도 백업하세요."
     },
     "cmp:google-photos:qa[2][2]": {
       "h": "ed7095d2d3dd",
@@ -657,8 +657,8 @@
       "t": "집 밖에 있어도 Immich가 작동하나요?"
     },
     "cmp:google-photos:qa[3][1]": {
-      "h": "05f64c96d59c",
-      "t": "네, 안전한 진입로를 설정하면 가능합니다. 서버가 집 네트워크에서만 쓸 수 있으면 새 사진은 다시 연결될 때까지 기다릴 수 있습니다. Tailscale 같은 사설 연결은 밖에 있을 때 닿게 해 줍니다."
+      "h": "d0e7aa66f5f1",
+      "t": "**Tailscale 같은 원격 접속 수단을 설정하면 가능합니다.** 서버가 집 네트워크에만 있다면 다시 연결할 때까지 새 사진이 대기합니다."
     },
     "cmp:google-photos:qa[3][2]": {
       "h": "0be77e0d3a5c",
@@ -669,8 +669,8 @@
       "t": "Mac에서 Immich를 실행할 수 있나요?"
     },
     "cmp:google-photos:qa[4][1]": {
-      "h": "543ed098f4fd",
-      "t": "거기서 시도할 수 있습니다. Immich 제작자는 Linux를 권하고 Mac 지원은 제한적입니다. 누군가 닿으려면 서버가 실행 중이어야 합니다."
+      "h": "9ecca1065c46",
+      "t": "**사용해 볼 수는 있지만 Immich는 Linux를 권장합니다.** Mac에 대한 지원은 제한적입니다. 다른 사람이 접속할 수 있도록 서버를 계속 켜 두어야 합니다."
     },
     "cmp:google-photos:qa[4][2]": {
       "h": "ec0739761dd6",
@@ -681,8 +681,8 @@
       "t": "Ente Photos에 자체 서버가 필요하나요?"
     },
     "cmp:google-photos:qa[5][1]": {
-      "h": "b0eecdb62db6",
-      "t": "아니요. Ente Photos는 무료 10 GB 호스팅 서비스로 실행되고 더 큰 요금제는 유료입니다. 같은 서버를 자체 컴퓨터에서 무료로 실행할 수도 있습니다."
+      "h": "2d7acb40d017",
+      "t": "**아니요. Ente는 10 GB 무료 저장 공간이 포함된 호스팅 서비스를 운영하며** 그보다 큰 용량은 유료 요금제에서 제공됩니다. 같은 서버를 직접 무료로 운영할 수도 있습니다."
     },
     "cmp:google-photos:qa[5][2]": {
       "h": "8d97611f93e8",
@@ -693,8 +693,8 @@
       "t": "Ente Photos가 새 휴대폰을 백업해 줄까요?"
     },
     "cmp:google-photos:qa[6][1]": {
-      "h": "6e88c4d5e530",
-      "t": "평소에는 네, 백업을 켜면요. 선택한 앨범 새 사진이 백그라운드에서 원본 화질로 올라갑니다. Ente는 백그라운드 동기화가 iOS와 일부 Android 휴대폰에서 현재 일정하지 않다고 말하고 큰 첫 iPhone 백업은 Backup 모드에서 앱을 열어 둬야 할 수 있습니다."
+      "h": "c84c0f24fa60",
+      "t": "**네, 다만 iOS와 일부 Android 휴대폰에서는 백그라운드 동기화가 불안정할 수 있습니다.** Ente에 따르면 iPhone에서 처음 대량 백업을 할 때는 앱을 Backup 모드로 열어 두어야 할 수 있습니다."
     },
     "cmp:google-photos:qa[6][2]": {
       "h": "c3e9019665a4",
@@ -755,6 +755,14 @@
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",
       "t": "등급 없음"
+    },
+    "alt:google-photos:orig.rev.q[4].text": {
+      "h": "b54d4819cb22",
+      "t": "Google Photos에서 더는 컴퓨터로 자동 동기화할 수 없는 것 같아 정말 싫어요."
+    },
+    "alt:google-photos:orig.rev.q[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
     }
   }
 }

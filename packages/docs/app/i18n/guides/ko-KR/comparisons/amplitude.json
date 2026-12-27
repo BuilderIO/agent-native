@@ -17,8 +17,8 @@
       "t": "**제품 관리자와 마케터가 주로 분석하는 팀에는 Amplitude가 적합합니다.** 다만 이벤트가 한도에 도달하기 전에 무료 요금제의 차트 한도에 먼저 걸릴 수 있습니다."
     },
     "alt:amplitude:orig.rev.good[0]": {
-      "h": "f0050e327a68",
-      "t": "**떠난 사람들을 따라가세요.** Amplitude 퍼널 가이드에서는 사람들이 가입을 마치지 않고 어떤 경로를 택했는지 보는 방법을 보여 줍니다."
+      "h": "eb2659f5e5b7",
+      "t": "**떠난 사람들의 이야기를 살펴보세요.** Amplitude의 퍼널 차트에서는 가입을 완료하지 않고 어떤 경로로 이동했는지 확인할 수 있습니다."
     },
     "alt:amplitude:orig.rev.good[1]": {
       "h": "728fb27147b5",
@@ -101,32 +101,32 @@
       "t": "Amplitude 요금제와 한도"
     },
     "alt:amplitude:app:posthog.intro": {
-      "h": "458e6894fdd7",
-      "t": "PostHog는 엔지니어를 위한 대체로 오픈 소스인 툴킷으로 제품 분석, 세션 리플레이, 기능 플래그, 오류 추적을 한곳에 둡니다. 엔터프라이즈 기능은 별도 유료 라이선스가 있고 PostHog Cloud에 포함됩니다."
+      "h": "4138a7a93a47",
+      "t": "PostHog는 엔지니어를 위한 대부분의 소스가 공개된 툴킷으로, **제품 분석, 세션 리플레이, 기능 플래그, 오류 추적을 한곳에서 제공합니다**. 엔터프라이즈 기능에는 별도의 유료 라이선스가 적용되며 PostHog Cloud에 포함되어 있습니다."
     },
     "alt:amplitude:app:posthog.slides[0].alt": {
       "h": "560c111a679d",
       "t": "홈페이지에서 가입 페이지로 가서 가입한 사람의 수를 보여 주는 PostHog 차트"
     },
     "alt:amplitude:app:posthog.slides[0].caption": {
-      "h": "40eea0895bb2",
-      "t": "예시 데이터."
+      "h": "ed72f4e8afee",
+      "t": "홈페이지 방문부터 가입 완료까지의 가입 퍼널."
     },
     "alt:amplitude:app:posthog.slides[1].alt": {
       "h": "d7d5c728ec69",
       "t": "주간 가입 선 그래프, 국가별 가입 지도, 3단계 활성화 차트, 재방문 사용자 표가 있는 PostHog 대시보드"
     },
     "alt:amplitude:app:posthog.slides[1].caption": {
-      "h": "40eea0895bb2",
-      "t": "예시 데이터."
+      "h": "e449d62ae798",
+      "t": "주간 가입 수, 국가, 활성화, 유지율을 보여 주는 대시보드."
     },
     "alt:amplitude:app:posthog.rev.intro": {
       "h": "d5de2cd781f9",
       "t": "**Amplitude를 떠나는 대부분의 팀에는 PostHog가 더 잘 맞으며, 특히 엔지니어가 운영할 팀에 적합합니다.** 다만 메뉴와 요금 청구를 더 꼼꼼히 살펴야 합니다."
     },
     "alt:amplitude:app:posthog.rev.good[0]": {
-      "h": "14feaba0c2f5",
-      "t": "**버그에 주인이 생깁니다.** Amplitude는 녹화와 차트에 오류를 보여 줍니다. PostHog 가이드에서는 오류를 이슈로 묶어 엔지니어에게 맡기는 방법도 설명합니다."
+      "h": "9b04b3a210a2",
+      "t": "**오류를 담당자에게 연결하세요.** Amplitude에서는 녹화와 차트에서 오류를 확인할 수 있습니다. PostHog에서는 오류를 이슈로 묶고 엔지니어에게 배정할 수도 있습니다."
     },
     "alt:amplitude:app:posthog.rev.good[1]": {
       "h": "0e3cc2bb77d8",
@@ -217,32 +217,32 @@
       "t": "지출 한도 관련 PostHog 안내"
     },
     "alt:amplitude:app:umami.intro": {
-      "h": "c99edd7be217",
-      "t": "Umami는 쿠키 없이 작동하는 무료 오픈 소스 분석 도구입니다. 자체 서버에서 실행하거나 호스팅 서비스를 쓰세요."
+      "h": "2db968445476",
+      "t": "Umami는 무료 오픈소스 분석 도구로, **쿠키 없이 내 서버에서 실행하거나 호스팅 서비스로 이용할 수 있습니다**."
     },
     "alt:amplitude:app:umami.slides[0].alt": {
       "h": "0eb3943d5ca0",
       "t": "가상의 가구 가게를 위한 Umami의 일주일 방문자와 페이지 뷰"
     },
     "alt:amplitude:app:umami.slides[0].caption": {
-      "h": "40eea0895bb2",
-      "t": "예시 데이터."
+      "h": "9fa6692c760e",
+      "t": "주간 방문자와 페이지 조회수."
     },
     "alt:amplitude:app:umami.slides[1].alt": {
       "h": "d310b78fe72b",
       "t": "794명 방문자에서 249명으로 줄어드는 Umami의 3단계 가입 퍼널"
     },
     "alt:amplitude:app:umami.slides[1].caption": {
-      "h": "40eea0895bb2",
-      "t": "예시 데이터."
+      "h": "e65d7f3be387",
+      "t": "3단계 가입 퍼널."
     },
     "alt:amplitude:app:umami.slides[2].alt": {
       "h": "bf353f9c0191",
       "t": "왼쪽에 가장 많이 방문한 페이지가 있고 오른쪽에 방문자가 온 사이트가 있는 Umami의 목록 두 개"
     },
     "alt:amplitude:app:umami.slides[2].caption": {
-      "h": "40eea0895bb2",
-      "t": "예시 데이터."
+      "h": "d2a0a644398b",
+      "t": "인기 페이지와 유입 사이트."
     },
     "alt:amplitude:app:umami.rev.intro": {
       "h": "58bebc307e78",
@@ -301,8 +301,8 @@
       "t": "Umami가 페이지에서 사람들이 어디를 클릭하는지 보여 줄 수 있나요?"
     },
     "alt:amplitude:app:umami.rev.qa[2].a": {
-      "h": "11568adddbad",
-      "t": "**네, 자체 서버에서는 추가 비용이 없습니다.** Umami 비교에 따르면 버전 3.2부터 자체 호스팅 버전에 히트맵이 있고 Umami Cloud Business와 Enterprise 요금제에도 있습니다."
+      "h": "959453d04513",
+      "t": "**네, 내 서버에서 사용하면 추가 비용이 없습니다.** Umami는 자체 호스팅 버전과 Umami Cloud의 Business 및 Enterprise 요금제에서 히트맵을 제공합니다."
     },
     "alt:amplitude:app:umami.rev.qa[2].sources[0]": {
       "h": "d6ee24606707",
@@ -313,8 +313,8 @@
       "t": "Claude나 Cursor에서 Umami에 질문할 수 있나요?"
     },
     "alt:amplitude:app:umami.rev.qa[3].a": {
-      "h": "0de835261cdb",
-      "t": "**네, 켜면 가능합니다.** Umami 가이드는 Claude, ChatGPT, Cursor를 연결해 트래픽, 이벤트, 퍼널을 읽고 평범한 말로 답하게 하는 방법을 설명합니다. 자체 서버에서는 활성화하기 전까지 연결이 꺼져 있습니다."
+      "h": "4308a2811105",
+      "t": "**네, 기능을 켜면 사용할 수 있습니다.** Umami에 따르면 Claude, ChatGPT, Cursor를 연결해 트래픽, 이벤트, 퍼널을 읽고 쉬운 말로 답변하게 할 수 있습니다. 내 서버에서는 직접 활성화하기 전까지 연결이 꺼져 있습니다."
     },
     "alt:amplitude:app:umami.rev.qa[3].sources[0]": {
       "h": "257454b20713",
@@ -337,8 +337,8 @@
       "t": "Amplitude에서 마이그레이션 가이드"
     },
     "alt:amplitude:compat.table.takeaway": {
-      "h": "671a1fd07d82",
-      "t": "새 도구에 추적을 설정하고 새 대시보드가 맞을 때까지 Amplitude를 두세요."
+      "h": "c43fde63bccb",
+      "t": "새 도구에서 추적을 설정하고 **새 대시보드가 일치할 때까지 Amplitude를 유지하세요**."
     },
     "alt:amplitude:compat.table.caption": {
       "h": "7d3286d85d23",
@@ -365,8 +365,8 @@
       "t": "다시 만들기"
     },
     "alt:amplitude:compat.table.row[0].c[2]": {
-      "h": "1631ceee8a5b",
-      "t": "PostHog 가이드에서 이벤트 가져오기 방법을 확인할 수 있습니다. 가져오기 자체는 무료지만, PostHog에서 실행하려면 유료 요금제가 필요합니다. **코호트도 다시 만들어야 합니다.**"
+      "h": "5c8c73e2712d",
+      "t": "PostHog는 유료 요금제에서 과거 이벤트를 가져올 수 있지만, 가져오기 자체는 무료입니다. **코호트도 다시 만들어야 합니다.**"
     },
     "alt:amplitude:compat.table.row[1].c[0]": {
       "h": "1e6b7d9ee1db",
@@ -381,8 +381,8 @@
       "t": "Umami는 **과거 Amplitude 이벤트를 가져올 수 없습니다**. Umami에서 추적을 설정하고 퍼널을 다시 만드세요. 이전 보고서는 Amplitude에서 확인하세요."
     },
     "alt:amplitude:cred[0].text": {
-      "h": "0d29ce9f9480",
-      "t": "PostHog 사진: PostHog Cloud가 아닌 자체 호스팅 버전."
+      "h": "3839e2f29fbb",
+      "t": "PostHog 이미지: PostHog Cloud가 아닌 데모 데이터가 포함된 자체 호스팅 버전입니다."
     },
     "orig:amplitude:plans": {
       "h": "bd48281ab276",
@@ -417,12 +417,12 @@
       "t": "환영 페이지에서 업그레이드까지의 전환 퍼널을 보여 주는 Amplitude 그림"
     },
     "cmp:amplitude:gridIntro": {
-      "h": "2176e0aaf616",
-      "t": "**Umami의 무료 자체 호스팅 버전에는 퍼널, 리텐션 보고서, 세션 리플레이가 포함됩니다.**"
+      "h": "4f1e9d00639b",
+      "t": "세 도구 모두 이벤트 차트, 대시보드, 전환 퍼널, 개인정보 마스킹이 적용된 세션 리플레이를 제공합니다. **PostHog가 Amplitude와 가장 비슷하며**, 기본 제공 기능 플래그와 별도의 오류 추적 도구를 더합니다.\n\nUmami는 내 서버에서 퍼널, 오류 이슈, 리플레이를 무료로 제공하지만 기능 플래그는 없고 첫 방문 이후 일일 유지율만 추적합니다."
     },
     "cmp:amplitude:takeaway": {
-      "h": "12c97cf7cbb8",
-      "t": "**Amplitude에 머무세요.** 제품 관리자나 마케터가 대부분 파고들 때, 무료 요금제에 들어가거나 팀이 이미 차트를 신뢰할 때입니다. 그 신뢰를 다시 만드는 데는 데이터를 옮기는 것보다 오래 걸립니다.\n\n**PostHog를 고르세요.** 엔지니어가 운영할 때, 차트 옆에 오류 추적기가 필요할 때, 기능 플래그가 필요할 때입니다. Amplitude를 떠나는 대부분 팀에 PostHog가 더 가깝습니다. 코호트와 리텐션 차트가 더 유연하고 플래그가 있기 때문입니다. **Umami를 고르세요.** 자체 서버의 더 가벼운 도구로 퍼널, 간단한 코호트, 오류 이슈, 녹화를 이벤트 요금 없이 원할 때입니다. 리텐션 차트는 첫 방문 뒤 일일 재방문만 세고 기능 플래그가 없으니 필요하면 별도 플래그 도구와 함께 쓰세요.\n\n**가격 때문에만 떠난다면,** 먼저 지난달 이벤트 수로 Amplitude와 PostHog 요금을 추정해 보세요. 답이 놀라울 수 있습니다."
+      "h": "4ee6b48d7854",
+      "t": "제품 관리자와 마케터가 주로 분석하거나, 무료 요금제로 충분하거나, 팀이 이미 차트를 신뢰한다면 **Amplitude를 계속 사용하세요**. 데이터를 옮기는 것보다 신뢰를 다시 쌓는 데 시간이 더 걸립니다.\n\n엔지니어가 운영하거나 차트와 함께 오류 추적 및 기능 플래그를 원한다면 **PostHog를 선택하세요**. 코호트와 유지율 차트는 Umami보다 유연합니다.\n\n내 서버에서 퍼널, 오류 이슈, 리플레이를 이벤트 요금 없이 이용할 수 있는 가벼운 도구를 원한다면 **Umami를 선택하세요**. 기능 플래그나 주간 유지율이 필요하면 별도 도구와 함께 사용하세요.\n\n**가격 때문에 옮기려는 경우**, 먼저 지난달 이벤트 수를 기준으로 Amplitude와 PostHog 요금을 계산해 보세요. 예상과 다를 수 있습니다."
     },
     "cmp:amplitude:method": {
       "h": "8deec5ccf56a",
@@ -461,8 +461,8 @@
       "t": "Amplitude는 저장한 행동 코호트를 무료 요금제에서 제외합니다. Umami는 자체 서버를 포함해 날짜 범위에서 URL을 방문하거나 이벤트를 일으킨 그룹을 저장하게 합니다. 이는 여러 행동으로 그룹을 만들 수 있는 PostHog 저장 코호트보다 좁습니다."
     },
     "cmp:amplitude:row:session-replay.note": {
-      "h": "aa0edeb392c4",
-      "t": "여기 어떤 앱도 녹화를 켜기 전 방문은 리플레이할 수 없습니다. Umami는 버전 3.1부터 녹화된 리플레이가 있고 자체 서버에서도 가능합니다."
+      "h": "47c4683538cf",
+      "t": "이 페이지의 어떤 앱도 녹화를 켜기 전에 있었던 방문을 다시 재생할 수 없습니다. Umami는 내 서버에서도 세션 리플레이를 녹화합니다."
     },
     "cmp:amplitude:row:feature-flags.note": {
       "h": "15b2d308591e",
@@ -667,6 +667,10 @@
     "gr:alternatives/amplitude:Umami:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "보고서 부족"
+    },
+    "alt:amplitude:cred[1].text": {
+      "h": "049375c0aee4",
+      "t": "Umami 이미지: 가상의 가구 매장에서 가져온 샘플 데이터입니다."
     }
   }
 }

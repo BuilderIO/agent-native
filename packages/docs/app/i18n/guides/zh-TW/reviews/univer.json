@@ -97,8 +97,8 @@
       "t": "我們檢查的 12 個月份中，Homebrew 每個月都有列出新版 Mac 版 Excel。"
     },
     "rev:univer:method[3][0]": {
-      "h": "3d205bef6aba",
-      "t": "我們查看了 Univer 的功能清單、價格，以及開源版本和付費工具的說明文件。「Quick pivot」的細節來自模組的說明，手機問題來自公開錯誤回報，而 Agent-Native 版本的儲存方式則來自其產品頁面。測試腳本在瀏覽器中使用 Univer Sheets 免費版 1.6.3。它用一份虛構的 24 筆銷售清單輸入九個公式、排序清單，並刪除篩選後的資料列。它開啟留言並輸入草稿，但沒有發布。它也在我們製作的網頁上修改了一份範例報價中的數字。我們沒有測試付費版或大型試算表。12 月 24 日，我們在 Agent-Native 版本中測試日期和貨幣格式、填滿色彩及框線。我們用開發商提供的免費套件組建 Univer Sheets 1.6.3，並開啟每個選單。其中沒有任何功能可以開啟或儲存 Excel 檔案。我們測試了兩次，因為第一次漏掉了四個小箭頭。我們沒有測試鍵盤快速鍵、側邊面板，或將檔案拖到工作表上。「Get」安裝的版本還有四個免費部分。我們沒有在該版本中測試 Excel 檔案，但搜尋了開發商公開的同版本程式碼，沒有找到可在其中開啟或儲存 Excel 檔案的方法。"
+      "h": "e76a1ad53945",
+      "t": "我們查閱了 Univer 開源版本和付費工具的功能清單、價格與說明文件。Quick pivot 的詳細資訊來自模組說明，手機問題來自公開錯誤回報，而 Agent-Native 版本的儲存方式則來自其上架頁面。有個指令碼在瀏覽器中使用 Univer Sheets 免費版 1.6.3。它在一份虛構的 24 筆銷售清單中輸入了九個公式、排序清單並刪除篩選後的列。它開啟了一則留言並輸入草稿，但沒有發布。它也在我們製作的網頁範例報價中修改了一個數字。我們沒有測試付費版或大型試算表。在 12 月 24 日，我們於 Agent-Native 版本中試用了日期和貨幣格式、填滿色彩及框線。我們使用製作者提供的免費套件組建 Univer Sheets 1.6.3，並開啟每個選單。裡面沒有任何功能可以開啟或儲存 Excel 檔案。我們檢查了兩次選單，包括第一次漏看的四個箭頭。我們沒有試用鍵盤快捷鍵、側邊面板或將檔案拖到工作表中。透過 Get 安裝的版本另外有四個免費部分。我們沒有在該版本中試用 Excel 檔案，但搜尋了製作者公開的相同版本程式碼，沒有找到開啟或儲存 Excel 檔案的方式。"
     },
     "rev:univer:method[4][0]": {
       "h": "d4654af9e80b",
@@ -519,6 +519,54 @@
     "gr:reviews/univer:Univer Sheets:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報太少"
+    },
+    "rev:univer:note:print-sheet": {
+      "h": "e0fdd4f4ba2d",
+      "t": "Excel 讓您選擇範圍、方向和縮放比例。使用 Univer Sheets 列印需要付費方案。"
+    },
+    "rev:univer:note:csv": {
+      "h": "cb0a2871502a",
+      "t": "Excel 會將 CSV 檔案以可編輯欄位開啟。我們在 Store 版本的 Univer Sheets 中找不到用來開啟 CSV 的選單指令，也沒有試過拖放檔案。"
+    },
+    "rev:univer:note:tables": {
+      "h": "712d960bb28e",
+      "t": "Excel 可以加入總計列。Univer Sheets 會加入篩選按鈕，但沒有總計列；在表格正下方輸入內容也不會將其納入表格。"
+    },
+    "rev:univer:note:split-column": {
+      "h": "e50fe3dd05d0",
+      "t": "Excel 可以一步拆分姓名欄。在 Univer 的免費網頁版中，TEXTSPLIT 能把姓名拆到兩個儲存格。我們無法確認 Store 版本是否支援，也找不到對應的選單指令。免費的 Split rows 模組可以把項目分到不同列。"
+    },
+    "rev:univer:note:format-cells": {
+      "h": "72685f06b238",
+      "t": "兩者都能設定數字、日期和貨幣格式，也能設定儲存格顏色和框線。"
+    },
+    "rev:univer:note:freeze-panes": {
+      "h": "f287a3a38c06",
+      "t": "兩者都能在捲動時固定標題列和第一欄。"
+    },
+    "rev:univer:note:several-sheets": {
+      "h": "6849c5b8e55f",
+      "t": "兩個應用程式都能新增、移動和複製工作表。某個工作表上的公式也能讀取另一個工作表的值。"
+    },
+    "rev:univer:note:conditional-formatting": {
+      "h": "5a15b99008e0",
+      "t": "兩者都能在儲存格的值超過你設定的門檻時變更顏色。"
+    },
+    "rev:univer:note:lookups": {
+      "h": "eb8eb4ed745f",
+      "t": "兩者都能在另一份清單中尋找完全相符的項目，例如產品價格。"
+    },
+    "rev:univer:note:conditional-totals": {
+      "h": "00a4839e43dd",
+      "t": "兩者都提供 SUMIFS、COUNTIFS 和 AVERAGEIFS，可依多個條件計算。"
+    },
+    "rev:univer:note:dropdowns": {
+      "h": "114593abde35",
+      "t": "兩者都能將輸入限制為清單內容或數字範圍。"
+    },
+    "rev:univer:note:named-ranges": {
+      "h": "a5c61d010d00",
+      "t": "在任一應用程式中，你都可以替範圍命名，並在公式中使用這個名稱。"
     }
   }
 }

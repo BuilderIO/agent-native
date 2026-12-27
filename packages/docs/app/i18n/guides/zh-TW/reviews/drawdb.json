@@ -499,6 +499,110 @@
     "gr:reviews/drawdb:drawDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "回報不足"
+    },
+    "rev:drawdb:note:type-to-draw": {
+      "h": "60fba2f191f4",
+      "t": "dbdiagram.io 說明了如何用 DBML 撰寫資料表。在 drawDB 中，您輸入相同文字時，圖表會同步更新。"
+    },
+    "rev:drawdb:note:relationships": {
+      "h": "58e2e13df84b",
+      "t": "兩者都能連結兩個欄位，並呈現資料表之間的關係，例如一位客戶有多筆訂單。"
+    },
+    "rev:drawdb:note:mouse": {
+      "h": "008f962e3357",
+      "t": "兩個編輯器都能用滑鼠繪製關聯線。要新增資料表，請在 drawDB 中點一下，或在 dbdiagram.io 中輸入定義。"
+    },
+    "rev:drawdb:note:import-sql": {
+      "h": "e585cede3a07",
+      "t": "兩款編輯器都能將建立資料表的 SQL 陳述式轉成圖表。"
+    },
+    "rev:drawdb:note:import-database": {
+      "h": "9ec7f45bd584",
+      "t": "dbdiagram.io 透過 VS Code 擴充功能連線。drawDB 會提供一段查詢，讓您自行執行，再貼回結果。"
+    },
+    "rev:drawdb:note:export-sql": {
+      "h": "0b85ac241d94",
+      "t": "dbdiagram.io 和 drawDB 的免費方案都支援匯出 SQL。drawDB 的 PostgreSQL 匯出程式碼會為資料表之間的連結寫入外鍵。"
+    },
+    "rev:drawdb:note:export-image": {
+      "h": "169def4a045d",
+      "t": "dbdiagram.io 和 drawDB 的免費方案都支援匯出 PNG、SVG 和 PDF。"
+    },
+    "rev:drawdb:note:auto-arrange": {
+      "h": "a930e0d3b124",
+      "t": "drawDB 可以分層排列相連的資料表。在 dbdiagram.io 中，我們不登入就用 Left-right 版面配置重新排列了包含四個資料表的圖表。我們沒有測試更大的圖表。"
+    },
+    "rev:drawdb:note:groups": {
+      "h": "d6a403a6595b",
+      "t": "dbdiagram.io 需要 Personal Pro 才能使用群組。drawDB 免費提供這項功能，並稱為主題領域。"
+    },
+    "rev:drawdb:note:notes": {
+      "h": "caaf45c88c4c",
+      "t": "dbdiagram.io 需要 Personal Pro 才能使用便利貼。drawDB 免費提供這項功能。"
+    },
+    "rev:drawdb:note:colors": {
+      "h": "1e4e80e1177f",
+      "t": "dbdiagram.io 需要 Personal Pro 才能為資料表設定顏色。drawDB 免費提供這項功能。"
+    },
+    "rev:drawdb:note:sql-views": {
+      "h": "42a85df76974",
+      "t": "這是儲存在資料庫本身的檢視。dbdiagram.io 有一項尚未完成的文字格式功能請求。drawDB 可以透過聯結和欄位建立檢視。"
+    },
+    "rev:drawdb:note:sample-data": {
+      "h": "7cec11878275",
+      "t": "dbdiagram.io 可以顯示範例資料列，並將它們轉成 SQL。drawDB 只能設計資料表。"
+    },
+    "rev:drawdb:note:migrations": {
+      "h": "559515880d33",
+      "t": "drawDB 會寫出 SQL，將資料庫從一個已儲存版本更新到下一個版本。付費方案 Solo Pro 會列出已儲存的版本。dbdiagram.io 的文字格式不包含遷移 SQL。"
+    },
+    "rev:drawdb:note:history": {
+      "h": "3d586eb88333",
+      "t": "在 drawDB 中，版本記錄需要 Solo Pro；在 dbdiagram.io 中則需要 Personal Pro。"
+    },
+    "rev:drawdb:note:live-editing": {
+      "h": "624783eb01c6",
+      "t": "在 drawDB 中，每位編輯者都需要 Team Pro 席位。在 dbdiagram.io 中，一位 Personal Pro 訂閱者最多可以邀請四位訪客編輯者一起編輯圖表。"
+    },
+    "rev:drawdb:note:export-mermaid": {
+      "h": "ef485d75e28e",
+      "t": "drawDB 的匯出程式碼包含 Mermaid。dbdiagram.io 列出 SQL、PDF、PNG 和 SVG。"
+    },
+    "rev:drawdb:note:password": {
+      "h": "562a640aedb3",
+      "t": "dbdiagram.io 需要 Personal Pro。drawDB 的 Team Pro 可以設定誰能開啟各個圖表，但方案中沒有列出密碼功能。"
+    },
+    "rev:drawdb:note:embed": {
+      "h": "1fe1ba68e488",
+      "t": "drawDB 可在 Share 視窗中設定分享，並將圖表副本放到線上。其價格頁面將分享列在 Solo Pro 方案下，不過免費版編輯器也能使用。"
+    },
+    "rev:drawdb:note:docs-site": {
+      "h": "78f54c808fc2",
+      "t": "dbdiagram.io 的合作網站 dbdocs 可以用相同文字發布頁面。drawDB 則可匯出 Markdown 檔案，供您自行代管。"
+    },
+    "rev:drawdb:note:vs-code": {
+      "h": "893327d6a844",
+      "t": "dbdiagram.io 的擴充功能會在檔案旁顯示即時圖表。drawDB 沒有 VS Code 擴充功能。"
+    },
+    "rev:drawdb:note:command-line": {
+      "h": "62154dc7e5c1",
+      "t": "dbdiagram.io 的工具可以讓圖表與專案中的檔案保持同步。drawDB 有一項尚未完成的功能請求。"
+    },
+    "rev:drawdb:note:ai-chat": {
+      "h": "dd4819f1c1a5",
+      "t": "在 drawDB 中，用聊天設計資料庫需要 Solo Pro；在 dbdiagram.io 中則需要 Personal Pro。"
+    },
+    "rev:drawdb:note:coding-agents": {
+      "h": "658aa73c2ee5",
+      "t": "您可以免費編輯 dbdiagram.io 檔案，並更新圖表。drawDB 的付費連線可讓代理程式讀取圖表，但不能修改。"
+    },
+    "rev:drawdb:note:self-host": {
+      "h": "94c4d4977a68",
+      "t": "您可以使用 Docker 在自己的伺服器上執行 drawDB，無須付費功能。無法從 dbdiagram.io 的文件確認是否提供自架服務。"
+    },
+    "rev:drawdb:note:no-account": {
+      "h": "6a95c0482f3f",
+      "t": "有一位 dbdiagram.io 使用者表示，匯出時需要登入。drawDB 不需帳戶就能儲存 PNG。"
     }
   }
 }

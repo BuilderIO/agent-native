@@ -57,8 +57,8 @@
       "t": "Ghostty 是一款免費終端機，提供分頁、分割窗格和搜尋功能。看看它在日常指令和團隊工作流程上與 Warp 有何差異。"
     },
     "rev:ghostty:v.intro": {
-      "h": "1c9d5f94148f",
-      "t": "Ghostty 適合**已熟悉 shell 的人**，提供開啟後就能直接使用的終端機。Warp 在撰寫指令和與團隊分享結果方面，提供更多輔助。"
+      "h": "082c5656ceaf",
+      "t": "**當指令在長篇日誌中失敗時，您該如何找出問題並分享給他人？**Warp 在撰寫指令以及與隊友分享結果方面提供了更多協助。"
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",
@@ -547,6 +547,58 @@
     "gr:reviews/ghostty:Warp:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評分"
+    },
+    "rev:ghostty:note:edit-commands": {
+      "h": "8e0e6dd5da67",
+      "t": "在 Ghostty 中，使用 Fish 4.1 或更新版本，以及 Nushell 0.111 或更新版本時，按一下就能移動游標。在其他 shell 中則取決於 Ghostty 的 shell 整合功能。"
+    },
+    "rev:ghostty:note:suggestions": {
+      "h": "ec60338f9841",
+      "t": "Warp 會在您輸入時建議並補全指令。Ghostty 本身不提供這項功能；在任一終端機中，Fish 等 shell 都可以建議指令。"
+    },
+    "rev:ghostty:note:command-blocks": {
+      "h": "d0d8cc767242",
+      "t": "Warp 會將每個指令及其輸出整合成一個區塊，讓您篩選或分享。Ghostty 可以選取單一指令的輸出，但沒有可供篩選或分享的區塊。"
+    },
+    "rev:ghostty:note:search-output": {
+      "h": "78ab4ae0d6b5",
+      "t": "Warp 也能搜尋單一區塊內的內容。Ghostty 內建輸出搜尋功能。"
+    },
+    "rev:ghostty:note:split-panes": {
+      "h": "b7dbcffcf069",
+      "t": "Warp 和 Ghostty 都可以將視窗水平或垂直分割。"
+    },
+    "rev:ghostty:note:plain-english": {
+      "h": "fea5cce6cad1",
+      "t": "Warp 的代理程式可以將一般英文請求轉成指令。Ghostty 則只能在 Mac 上透過 Suggest commands 模組提供這項功能。"
+    },
+    "rev:ghostty:note:command-palette": {
+      "h": "3ad1b03ddf23",
+      "t": "Warp 和 Ghostty 都有指令面板。"
+    },
+    "rev:ghostty:note:finish-alerts": {
+      "h": "5eeb23e31e62",
+      "t": "在 Ghostty 中，您可以在設定檔中啟用這項功能。"
+    },
+    "rev:ghostty:note:any-shell": {
+      "h": "7f573da14509",
+      "t": "Warp 可執行 bash、zsh、fish 和 PowerShell；如果您使用其他 shell，它會切換到其中一種。Ghostty 則會直接開啟您的 shell。"
+    },
+    "rev:ghostty:note:share-output": {
+      "h": "02c3b4d7b5c5",
+      "t": "Ghostty 可以改為將輸出儲存到檔案。"
+    },
+    "rev:ghostty:note:hotkey-window": {
+      "h": "408b6d3888cc",
+      "t": "Ghostty 將這項功能稱為快速終端機。您可以自行選擇快捷鍵，但在使用 GNOME 或 X11 的 Linux 上無法運作。Warp 的快速終端機在部分 Linux 桌面環境也有限制。"
+    },
+    "rev:ghostty:note:windows": {
+      "h": "7ba61c4b8c8a",
+      "t": "Ghostty 的開發者已放棄推出 Windows 版本的計畫。"
+    },
+    "rev:ghostty:note:mac-linux": {
+      "h": "55a7ede4e62e",
+      "t": "Warp 和 Ghostty 都有 Mac 和 Linux 版本。"
     }
   }
 }

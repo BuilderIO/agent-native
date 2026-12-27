@@ -451,6 +451,10 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "t": "沒有公開紀錄"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "兩者都能在時間軸上分割、修剪和移動音訊。"
     }
   }
 }

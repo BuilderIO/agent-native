@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) abre tus proyectos existentes en Agent-Native, pero en su catálogo de extensiones faltan algunas de las herramientas más populares de Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "f600cf9e2f69",
-      "t": "VS Code (OSS) es el editor de código abierto que hay detrás de VS Code, con el mismo editor, sus proyectos y sus repositorios de Git. **¿Se sentirá como en casa con sus extensiones y su configuración?**"
+      "h": "3480c402e61e",
+      "t": "**¿Se sentirán como en casa tus extensiones y tu configuración en VS Code (OSS)?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "3a845283157c",

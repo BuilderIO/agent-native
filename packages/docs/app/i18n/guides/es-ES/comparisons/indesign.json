@@ -233,8 +233,8 @@
       "t": "DesignCraft 0.22.0 mostrando un diseño de notas de campo en dos columnas con el panel Estilos de párrafo abierto junto a la página"
     },
     "alt:indesign:app:designcraft.rev.intro": {
-      "h": "b13bb5510caf",
-      "t": "Si estás acostumbrado a InDesign, reconocerás los marcos de texto y los estilos de párrafo. Get instala la aplicación web, donde probamos IDML, pero no hemos probado archivos .indd."
+      "h": "7fb1b2c82f2d",
+      "t": "Si está acostumbrado a InDesign, reconocerá los marcos de texto y los estilos de párrafo. En la versión disponible aquí, probamos IDML, pero no hemos abierto ningún archivo .indd."
     },
     "alt:indesign:app:designcraft.rev.good[0]": {
       "h": "2402d472be1e",
@@ -273,16 +273,16 @@
       "t": "Al insertar imágenes y texto la app empieza a congelarse y mover cajas es literalmente imposible."
     },
     "alt:indesign:app:designcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.q[2].text": {
       "h": "193eb2a031c2",
       "t": "en mi portátil uso Debian 13, y sigo usando FontBase como gestor de fuentes. No veo ninguna fuente instalada en Craft Design, pero sí en Vector y Photo."
     },
     "alt:indesign:app:designcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (no incluido en el recuento)"
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
     },
     "alt:indesign:app:designcraft.rev.qa[0].q": {
       "h": "e08619b02065",
@@ -393,8 +393,8 @@
       "t": "Solo su propio formato .sla"
     },
     "alt:indesign:compat.table.row[1].c[3]": {
-      "h": "7cbf25292700",
-      "t": "De 20 maquetaciones IDML, 15 usaron fuentes incorrectas pese a que estaban instaladas, cuatro cambiaron las formas a rojo y una se abrió vacía. En total, 19 necesitaron correcciones o estaban vacías."
+      "h": "c076e9cc18f1",
+      "t": "De 20 diseños IDML, **19 necesitaron reparaciones o se abrieron vacíos**. Quince usaron fuentes incorrectas pese a que estaban instaladas, cuatro volvieron rojas las formas y uno se abrió vacío."
     },
     "alt:indesign:cred[0].text": {
       "h": "43bb5e77333d",

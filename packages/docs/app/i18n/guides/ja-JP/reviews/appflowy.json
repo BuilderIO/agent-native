@@ -439,6 +439,10 @@
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
+    },
+    "rev:appflowy:note:format-pages": {
+      "h": "9972eb490b37",
+      "t": "どちらも見出し、リスト、チェックボックス、画像に対応しています。使用したNotionページには4つすべてが含まれていました。"
     }
   }
 }

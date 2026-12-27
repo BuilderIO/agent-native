@@ -451,6 +451,10 @@
     "gr:reviews/opendaw:openDAW:Development.st": {
       "h": "5f1009f86533",
       "t": "لا يوجد سجل عام"
+    },
+    "rev:opendaw:note:cut-clips": {
+      "h": "e45244cdc445",
+      "t": "يتيح لك كلاهما تقسيم الصوت وتشذيبه ونقله على المخطط الزمني."
     }
   }
 }

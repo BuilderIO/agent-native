@@ -49,36 +49,36 @@
       "t": "**你的圖庫繫在一個帳戶上。** 若你失去 Google 帳戶存取，你會想要一份不用登入就能開啟的照片副本。"
     },
     "alt:google-photos:orig.rev.q[0].text": {
-      "h": "eb38345999ad",
-      "t": "…在 Google 相簿我能一路捲回 2007 年，我的數位照片收藏開始的那年（我手動上傳了我有的一切），感覺那些照片就像在我裝置上本機一樣。"
+      "h": "1277ecd302b4",
+      "t": "多年來，我一直將照片同步到 Apple Photos 和 Google Photos。Google Photos 的搜尋功能較好，但兩者各有優點。"
     },
     "alt:google-photos:orig.rev.q[0].source": {
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users，2023"
+    },
+    "alt:google-photos:orig.rev.q[1].text": {
+      "h": "eb38345999ad",
+      "t": "……在 google photos 上，我可以一路往回翻到 2007 年，那是我開始收藏數位照片的時候（我手動上傳了所有照片），感覺就像那些照片都存在我的裝置上一樣。"
+    },
+    "alt:google-photos:orig.rev.q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News，2026"
     },
-    "alt:google-photos:orig.rev.q[1].text": {
+    "alt:google-photos:orig.rev.q[2].text": {
       "h": "8f86588b0442",
-      "t": "我有一本 Google 相簿（和幾位親近家人共用），它會自動加入女兒的照片，並同步到她祖父母的 Aura 相框。我們這樣用了兩年，運作真的很好。"
+      "t": "我有一個 Google Photos 相簿，與幾位親近的家人分享，並會自動加入我女兒的照片，再同步到她祖父母的 Aura 相框。這樣用了兩年，效果很好。"
     },
-    "alt:google-photos:orig.rev.q[1].source": {
+    "alt:google-photos:orig.rev.q[2].source": {
       "h": "1a76160646cb",
       "t": "Hacker News，2024"
     },
-    "alt:google-photos:orig.rev.q[2].text": {
-      "h": "1c4974099ff5",
-      "t": "我一直想把照片從 Google 相簿弄出來備份到別處，但 Takeout 大概漏掉 20%-30%。"
-    },
-    "alt:google-photos:orig.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
     "alt:google-photos:orig.rev.q[3].text": {
-      "h": "b54d4819cb22",
-      "t": "我討厭 Google 相簿似乎不再能自動同步到電腦了。"
+      "h": "1c4974099ff5",
+      "t": "我一直想把照片從 Google Photos 搬到其他地方備份，但 Google Takeout 會漏掉大約 20%-30% 的照片。"
     },
     "alt:google-photos:orig.rev.q[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
     },
     "alt:google-photos:orig.rev.link": {
       "h": "f7f18d0e812f",
@@ -89,8 +89,8 @@
       "t": "若我從手機刪一張照片，它在 Google 相簿還在嗎？"
     },
     "alt:google-photos:orig.rev.qa[0].a": {
-      "h": "f2c6d5c703d1",
-      "t": "想清出手機空間又把照片留在帳戶裡，Google 建議「釋放這台裝置上的空間」。先確認備份完成。在 Google 相簿應用程式刪照片可能把兩處都刪掉。"
+      "h": "53a5b7829bf5",
+      "t": "**確認備份完成後，請使用「釋出這部裝置上的空間」。** 在 Google Photos 中刪除照片，可能會同時從手機和帳戶中移除。"
     },
     "alt:google-photos:orig.rev.qa[0].sources[0]": {
       "h": "a79c369b995f",
@@ -105,8 +105,8 @@
       "t": "若我停付儲存費用，Google 會刪我的照片嗎？"
     },
     "alt:google-photos:orig.rev.qa[1].a": {
-      "h": "d29cf824dd87",
-      "t": "超過免費的 15 GB 後，新照片就不會再備份。超額狀態持續兩年後，Google 可能會移除現有檔案，並表示會至少提前三個月通知。"
+      "h": "e13cb54e1b78",
+      "t": "**超過 15 GB 後，新照片就不會再備份。** 超過容量上限兩年後，Google 可能會刪除既有檔案，並表示至少會提前三個月通知。"
     },
     "alt:google-photos:orig.rev.qa[1].sources[0]": {
       "h": "4bd2d4396d3a",
@@ -117,8 +117,8 @@
       "t": "我能一次下載 Google 相簿的一切嗎？"
     },
     "alt:google-photos:orig.rev.qa[2].a": {
-      "h": "06a2c3ed43bc",
-      "t": "在 Google Takeout 中選取 Google Photos，即可申請下載整個相片庫。有人成功取回所有照片，也有人回報有照片遺失。"
+      "h": "0d71c2cabc00",
+      "t": "**使用 Google Takeout，完成後再核對檔案數量。** 有人成功取回所有檔案，也有人回報照片遺失。"
     },
     "alt:google-photos:orig.rev.qa[2].sources[0]": {
       "h": "aafc93253ae5",
@@ -201,8 +201,8 @@
       "t": "我能和沒有 Ente 帳戶的人分享照片嗎？"
     },
     "alt:google-photos:app:ente.rev.qa[0].a": {
-      "h": "dabe4cff61a9",
-      "t": "可以，任何人都能透過連結在瀏覽器中開啟，不必安裝應用程式或登入。您可以為連結設定密碼和到期日。"
+      "h": "4b91fd682510",
+      "t": "**可以，任何人都能透過連結在瀏覽器中查看，無須登入。** 您也可以設定密碼和到期日。"
     },
     "alt:google-photos:app:ente.rev.qa[0].sources[0]": {
       "h": "76006d8657c9",
@@ -213,8 +213,8 @@
       "t": "我能在網頁瀏覽器按描述搜尋 Ente 嗎？"
     },
     "alt:google-photos:app:ente.rev.qa[1].a": {
-      "h": "5b0e27311212",
-      "t": "不行。按描述魔術搜尋與臉部群組在手機和桌面應用程式，不在託管網頁應用程式。兩者都要先在應用程式設定開啟，並讓它們在裝置上把照片看完。"
+      "h": "e76745f4a349",
+      "t": "**不行。** 在設定中啟用並等候索引完成後，智慧搜尋和臉部分組會在手機和桌面應用程式中執行，不會在託管版網頁應用程式中執行。"
     },
     "alt:google-photos:app:ente.rev.qa[1].sources[0]": {
       "h": "e5cf5f32873f",
@@ -229,8 +229,8 @@
       "t": "誰看得到我搜尋什麼，或我的臉部群組？"
     },
     "alt:google-photos:app:ente.rev.qa[2].a": {
-      "h": "cf69b7d6e459",
-      "t": "在手機或電腦上啟用 Magic search 和人臉辨識，並等應用程式處理完照片後，這些功能就會在本機執行。Ente 表示，您的照片和搜尋詞都不會以未加密的形式離開裝置。"
+      "h": "18db52de5058",
+      "t": "**智慧搜尋和臉部辨識會在您的裝置上本機執行。** Ente 表示，您的照片和搜尋字詞都不會以未加密的形式離開裝置。"
     },
     "alt:google-photos:app:ente.rev.qa[2].sources[0]": {
       "h": "e5cf5f32873f",
@@ -245,8 +245,8 @@
       "t": "我能把 Google 相簿圖庫搬進 Ente 相簿嗎？"
     },
     "alt:google-photos:app:ente.rev.qa[3].a": {
-      "h": "589136652185",
-      "t": "請使用 Ente 桌面應用程式或網站，因為手機應用程式無法匯入 Takeout。將所有部分解壓縮到同一個資料夾，並保留子資料夾，讓每張照片都和其詳細資料檔放在一起。"
+      "h": "32cfd1103496",
+      "t": "**請使用 Ente 桌面應用程式或網站**，因為手機應用程式無法匯入 Takeout。請將所有部分解壓縮到同一個資料夾，保留子資料夾，讓每張照片都能和對應的詳細資料檔放在一起。"
     },
     "alt:google-photos:app:ente.rev.qa[3].sources[0]": {
       "h": "75445a775127",
@@ -341,8 +341,8 @@
       "t": "我能把 Google 相簿圖庫搬進 Immich 嗎？"
     },
     "alt:google-photos:app:immich.rev.qa[0].a": {
-      "h": "86f0a77fd67b",
-      "t": "Immich 建議用 immich-go 這個獨立工具處理 Google Takeout 下載。它從命令列執行，能讀 Google 放在照片旁的額外檔案。"
+      "h": "d689a7f921f8",
+      "t": "**Google Takeout 下載檔案可使用 immich-go 匯入。** 它透過命令列執行，並會讀取 Google 放在照片旁的額外詳細資料檔。"
     },
     "alt:google-photos:app:immich.rev.qa[0].sources[0]": {
       "h": "aeaefd20ea67",
@@ -353,8 +353,8 @@
       "t": "Immich 需要昂貴的電腦嗎？"
     },
     "alt:google-photos:app:immich.rev.qa[1].a": {
-      "h": "0b9ecfee8dd1",
-      "t": "開發團隊建議使用 8 GB 記憶體，最低需求為 6 GB；若停用人臉辨識等功能，4 GB 也可能可用。也請預留備份所需的空間。"
+      "h": "3665dd161ce1",
+      "t": "**Immich 建議使用 8 GB 記憶體，最低需要 6 GB**，但關閉臉部辨識等功能後，4 GB 也可能夠用。也請預留空間存放備份。"
     },
     "alt:google-photos:app:immich.rev.qa[1].sources[0]": {
       "h": "b1ceb1d77bab",
@@ -365,8 +365,8 @@
       "t": "Agent-Native 版的 Immich 會備份我的手機嗎？"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "51bf5d4e3afb",
-      "t": "我們尚未在 Agent-Native 版本中測試手機備份或共用相簿。它只能在一台電腦上執行，也未設定成可接受手機連線。"
+      "h": "ad354baaadb3",
+      "t": "**不行，它只能在一台電腦上執行，也沒有設定手機連線功能。** 我們尚未在 Agent-Native 版本中測試手機備份或共享相簿。"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -385,8 +385,8 @@
       "t": "你能把 Google 相簿圖庫帶走嗎？"
     },
     "alt:google-photos:compat.body": {
-      "h": "4103aa34ea19",
-      "t": "轉用 Ente 比較簡單，因為它的桌面應用程式或網站可以直接匯入 Takeout 下載內容。Immich 需要另外使用命令列工具，適合已熟悉管理伺服器的人。"
+      "h": "dc5cb57e7ef7",
+      "t": "**Ente 比較容易轉移**，因為它的桌面應用程式或網站可直接匯入 Takeout 下載檔。Immich 則需要另外使用命令列工具，適合已熟悉架設伺服器的人。"
     },
     "alt:google-photos:compat.evidence": {
       "h": "589bd0d31ed8",
@@ -433,8 +433,8 @@
       "t": "桌面版把相簿匯出成資料夾"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "86c2bff66b6d",
-      "t": "每張照片旁都需要 Google 為它製作的詳情檔案。網頁應用程式無法匯出相簿。"
+      "h": "8c3dc772626b",
+      "t": "每張照片旁都需要放置 Google 為它建立的詳細資料檔。**網頁應用程式無法匯出相簿。**"
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -481,8 +481,8 @@
       "t": "**依臉孔或主題搜尋，取決於您安裝的應用程式。**這裡的 Immich 版本停用了臉孔搜尋，也無法搜尋「紅色汽車」這類內容。\n\nEnte Photos 的手機版和桌面版應用程式都提供這兩種搜尋功能，啟用辨識功能後即可使用。Google Photos 並非在所有地區都提供臉孔分組功能。"
     },
     "cmp:google-photos:takeaway": {
-      "h": "cbf76ece46f2",
-      "t": "如果您願意付費使用儲存空間，也希望由別人負責維護服務，**可以保留 Google Photos 來自動備份家庭照片**。\n\n若想要加密備份，又不想管理伺服器，可以選擇 Ente Photos。其代管方案提供免費 10 GB，之後也可以改用自己的伺服器。\n\n若要將大量照片和影片儲存在自己的硬碟上，可以選擇 Immich。從一開始就規劃好在其他地方保留一份副本。\n\n兩款完整應用程式都提供熟悉的時間軸、相簿和臉孔分組。先將選好的方案與 Google Photos 並行使用幾個月，再決定是否轉換。"
+      "h": "d2bdb1aeb45c",
+      "t": "**如果您願意支付儲存空間費用，也希望由服務商負責維護，可以繼續使用 Google Photos 自動備份家人的照片。**\n\n**若想使用加密備份，又不想管理伺服器，請選 Ente Photos。** 託管方案提供 10 GB 免費空間，之後也能改用自己的伺服器。\n\n**若想將大型相片庫存放在自己的硬碟，請選 Immich。** 從一開始就規劃好在其他地方保留第二份備份。\n\n兩款完整應用程式都提供熟悉的時間軸、相簿和臉部分組。先和 Google Photos 一起使用幾個月，再決定是否轉換。"
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -621,8 +621,8 @@
       "t": "Immich 真的免費嗎？"
     },
     "cmp:google-photos:qa[0][1]": {
-      "h": "280443ed4d16",
-      "t": "是。每項功能不用付費就能用。電腦、硬碟和電費由你出。"
+      "h": "b3db5bd89758",
+      "t": "**可以，所有功能都能免費使用。** 電腦、硬碟和電費由您自行負擔。"
     },
     "cmp:google-photos:qa[0][2]": {
       "h": "5d8676d8b9c9",
@@ -633,8 +633,8 @@
       "t": "我能在我的 iPhone 和伴侶的 Android 上用 Immich 嗎？"
     },
     "cmp:google-photos:qa[1][1]": {
-      "h": "146310dcab8e",
-      "t": "可以，前提是使用完整伺服器版本，而且兩支手機都能連線到伺服器。透過 Get 安裝的版本只接受來自同一台電腦的連線。"
+      "h": "ba30ba1dbb19",
+      "t": "**可以，只要安裝完整版本，並讓兩支手機都能連線到伺服器。** Get 安裝的版本只接受來自同一台電腦的連線。"
     },
     "cmp:google-photos:qa[1][2]": {
       "h": "f5abf10f7f5a",
@@ -645,8 +645,8 @@
       "t": "我的 Immich 電腦壞掉會怎樣？"
     },
     "cmp:google-photos:qa[2][1]": {
-      "h": "93cf3e28f982",
-      "t": "只存在那裡的東西你會遺失。在另一顆硬碟留一份，再留一份離開家裡，並在備份照片時一起備份 Immich 資料庫。"
+      "h": "f042330175f9",
+      "t": "**伺服器上獨有的資料都會遺失。** 請在另一顆硬碟和家外各保留一份，並將 Immich 資料庫和照片一起備份。"
     },
     "cmp:google-photos:qa[2][2]": {
       "h": "ed7095d2d3dd",
@@ -657,8 +657,8 @@
       "t": "我不在家時 Immich 能運作嗎？"
     },
     "cmp:google-photos:qa[3][1]": {
-      "h": "05f64c96d59c",
-      "t": "可以，只要你設定好安全的連入方式。若你的伺服器只在家庭網路可用，新照片能等你重新連線。Tailscale 這樣的私人連線讓你在外時能連到它。"
+      "h": "d0e7aa66f5f1",
+      "t": "**可以，設定 Tailscale 等遠端存取方式後即可使用。** 如果伺服器只在家中網路上，新照片就得等您重新連線後才能備份。"
     },
     "cmp:google-photos:qa[3][2]": {
       "h": "0be77e0d3a5c",
@@ -669,8 +669,8 @@
       "t": "我能在 Mac 上跑 Immich 嗎？"
     },
     "cmp:google-photos:qa[4][1]": {
-      "h": "543ed098f4fd",
-      "t": "你可以試試。Immich 開發者建議 Linux，對 Mac 只提供有限協助。有人要連到你的伺服器時，它得在跑。"
+      "h": "9ecca1065c46",
+      "t": "**可以試試看，不過 Immich 建議使用 Linux**，對 Mac 提供的協助有限。有人需要連線時，您的伺服器必須保持運作。"
     },
     "cmp:google-photos:qa[4][2]": {
       "h": "ec0739761dd6",
@@ -681,8 +681,8 @@
       "t": "Ente 相簿需要我自己的伺服器嗎？"
     },
     "cmp:google-photos:qa[5][1]": {
-      "h": "b0eecdb62db6",
-      "t": "不用。Ente 相簿以託管服務跑，免費 10 GB，更大方案要付費。你也能免費在自己的電腦跑同樣的伺服器。"
+      "h": "2d7acb40d017",
+      "t": "**不行，Ente 提供託管服務，包含 10 GB 免費空間**，並提供付費方案。您也可以免費自行架設相同的伺服器。"
     },
     "cmp:google-photos:qa[5][2]": {
       "h": "8d97611f93e8",
@@ -693,8 +693,8 @@
       "t": "Ente 相簿會幫我備份新手機嗎？"
     },
     "cmp:google-photos:qa[6][1]": {
-      "h": "6e88c4d5e530",
-      "t": "日常使用可以，備份開啟後：選定相簿的新照片以原始畫質在背景上傳。Ente 表示背景同步目前在 iOS 與某些 Android 手機上不一致，大型第一次 iPhone 備份可能要在備份模式保持應用程式開啟。"
+      "h": "c84c0f24fa60",
+      "t": "**可以，但 iOS 和部分 Android 手機的背景同步可能不穩定。** Ente 表示，首次備份大量 iPhone 照片時，可能需要讓應用程式保持開啟並處於 Backup 模式。"
     },
     "cmp:google-photos:qa[6][2]": {
       "h": "c3e9019665a4",
@@ -755,6 +755,14 @@
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",
       "t": "不評分"
+    },
+    "alt:google-photos:orig.rev.q[4].text": {
+      "h": "b54d4819cb22",
+      "t": "我很不喜歡 Google Photos 好像已經不能自動同步到電腦了。"
+    },
+    "alt:google-photos:orig.rev.q[4].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
     }
   }
 }

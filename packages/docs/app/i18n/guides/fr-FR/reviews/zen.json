@@ -57,8 +57,8 @@
       "t": "Zen regroupe les onglets dans des espaces, comme Arc. Zen indique que son outil d’importation ignore les onglets non épinglés et que les vidéos protégées ne sont pas lisibles dans la version Mac et Windows que nous avons testée."
     },
     "rev:zen:v.intro": {
-      "h": "99da0a8e877d",
-      "t": "**Zen est un bon choix si vous organisiez vos journées autour des espaces d’Arc.** Les notes de version et le code décrivent comment importer les dossiers et les onglets épinglés. Nous n’avons pas pu essayer l’importation nous-mêmes.\n\nEnregistrez séparément les liens de vos onglets non épinglés et cherchez des versions Firefox de vos extensions Chrome."
+      "h": "1f69c413e961",
+      "t": "**Zen peut-il retrouver votre façon de travailler dans les espaces d'Arc ?** Ses notes de version et son code décrivent comment importer les dossiers et les onglets épinglés. Nous n'avons pas pu tester l'importation nous-mêmes.\n\nEnregistrez séparément vos onglets non épinglés et cherchez les versions Firefox de vos extensions Chrome."
     },
     "rev:zen:v.good[0]": {
       "h": "fc849e9abf32",

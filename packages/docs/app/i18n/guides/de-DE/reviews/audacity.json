@@ -471,6 +471,18 @@
     "gr:reviews/audacity:Adobe Audition:Development.st": {
       "h": "5f1009f86533",
       "t": "Kein öffentlicher Nachweis"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "In beiden Apps können Sie Teile einer Aufnahme schneiden, kürzen und verschieben."
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "Beide lassen einen Clip ein- und ausblenden und überblenden zwei Clips an der Schnittstelle."
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition gleicht die Lautstärke mehrerer Clips gleichzeitig an. Audacity setzt das ausgewählte Audio auf einen Lautstärkezielwert. Sie müssen die Clips also einzeln anpassen."
     }
   }
 }

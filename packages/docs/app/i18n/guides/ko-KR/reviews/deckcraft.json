@@ -491,6 +491,22 @@
     "gr:reviews/deckcraft:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
       "t": "등급 미산정"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "두 앱 모두 이미지와 차트를 추가할 수 있습니다. Mac용 PowerPoint에서는 숫자를 바꾸자 차트가 업데이트됐습니다. DeckCraft는 차트의 원본 데이터 편집을 일부만 지원합니다."
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "두 앱 모두 테마나 슬라이드 마스터로 프레젠테이션 전체의 색상, 글꼴, 레이아웃을 설정할 수 있습니다."
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "두 앱 모두 도형 안에 글자를 입력하고, 정렬하고, 앞뒤 순서를 지정할 수 있습니다."
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "두 앱 모두 슬라이드에 표를 삽입하고 셀을 직접 편집할 수 있습니다."
     }
   }
 }
