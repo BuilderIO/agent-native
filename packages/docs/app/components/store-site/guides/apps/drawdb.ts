@@ -27,8 +27,8 @@ export const drawdb: AppGuide = {
       "**Live editing costs extra.** drawDB lists it under Team Pro, at $17 a month per person, billed monthly. A colleague who just needs to see the design can use a picture.",
       "**Be careful with private designs.** Opening Share can put a copy online. Send a file directly if you need to control who sees it.",
       "**Free diagrams stay in one browser.** Clearing its data can erase your work. Keep a project file of your own and avoid editing the same diagram in two tabs.",
-      "**Check for missing tables and views.** Many DBML files didn’t open, and our PostgreSQL tables came through without their view.",
-      "**Wait before editing a large import.** The public app stopped responding after the diagram appeared, then recovered. We didn’t check for this pause in the version Get installs.",
+      "**Imports can lose tables and views.** Many DBML files didn’t open, and a PostgreSQL file’s tables came through without the view.",
+      "**Large imports can freeze the page.** The public app stopped responding after the diagram appeared, then recovered; we didn’t check for this pause in the version Get installs.",
     ],
   },
   window: {
@@ -42,7 +42,7 @@ export const drawdb: AppGuide = {
   body: "**You can switch between typing and drawing without starting over.** If you write DBML in dbdiagram.io, you can use the same language in drawDB.",
   result:
     "A new table can be added with the mouse or typed as DBML, then linked to the tables it relates to.",
-  snag: "Check your table groups and sticky notes after an import. They didn’t come through in our DBML example.",
+  snag: "**Table groups and sticky notes can be lost on import.** They didn’t come through from drawDB’s DBML export.",
   comparison: "Features",
   tradeoff:
     "**Two editors pay less with dbdiagram.io.** For $8 a month billed annually, one Personal Pro subscriber can invite up to four free editors to a diagram.\n\nTwo drawDB Team Pro editors cost $28 a month on an annual plan. If you keep your design alongside your code, dbdiagram.io also offers a VS Code extension.",
@@ -52,7 +52,7 @@ export const drawdb: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep your original DBML. The grade counts only published designs that made it back intact after a column rename.",
+        "Only published designs that made it back intact after a column rename count toward the grade. Keep your original DBML beside any copy you move.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -73,7 +73,7 @@ export const drawdb: AppGuide = {
           app: "Own-app design after a column rename",
           cells: [
             { status: "partial", text: "1 of 20 complete" },
-            "Five didn’t open in the edition Get installs, drawDB couldn’t reopen its own copy of 2 more, and 12 lost the setting that starts some text fields empty.",
+            "Most designs failed to open in the edition Get installs, wouldn’t reopen after saving, or lost empty-text defaults (5 didn’t open, 2 wouldn’t reopen, and 12 lost empty-text defaults).",
           ],
         },
         {
@@ -88,7 +88,7 @@ export const drawdb: AppGuide = {
         },
       ],
     },
-    body: "**Check every link against the original.** None of the linked designs from our own apps opened, so we couldn’t tell whether drawDB preserves them.",
+    body: "**Links between tables went unchecked in drawDB.** None of the linked designs from our own apps opened, so whether drawDB preserves them is unknown.",
     evidence: {
       label: "What drawDB writes to a DBML file",
       href: "https://github.com/drawdb-io/drawdb/blob/main/src/utils/exportAs/dbml.js",
@@ -159,7 +159,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Check for missing views after import.** The tables can come through while the view, a saved query, is missing. A SQLite user reported the same problem.",
+            "**SQL imports can drop views with no warning.** The tables can come through while the view, a saved query, is missing (as happened with our PostgreSQL file; a SQLite user reported the same problem).",
           ],
         },
         {

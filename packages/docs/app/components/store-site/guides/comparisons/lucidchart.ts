@@ -337,7 +337,7 @@ export const lucidchart: GuideData = {
     ],
   },
   gridIntro:
-    "**Check how you’ll send diagrams back.** Lucidchart offers Visio export on paid plans. In draw.io that export requires the Atlassian edition.",
+    "**Visio export sits on paid plans.** Lucidchart offers it on paid plans, and in draw.io it requires the Atlassian edition.",
   feedback: [
     {
       name: "Lucidchart",
