@@ -1389,6 +1389,33 @@ it("shows Compatibility when only the original has a grade in it", () => {
   expect(tested.note ?? "").not.toContain("Only Figma");
 });
 
+it("dates Arc’s historical A without giving it an Overall grade or a rank", () => {
+  const guide = alternatives.find((item) => item.slug === "arc");
+  assert.isDefined(guide);
+  const arc = originalGrades(
+    "Arc",
+    "Arc",
+    "/arc.svg",
+    guideScores(guide).originalScores,
+    "reports",
+  );
+  const view = render(<GradeTable products={[arc]} />);
+  const cell = view
+    .getByText("12/2025–11/2026 · No longer available")
+    .closest("td");
+  expect(cell?.textContent).toContain("A");
+  expect(gradesMarkdown(arc, [true, true, true, true, true, true])).toContain(
+    "- Development · A · 100/100. Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
+  );
+  expect(arc.overall).toBeNull();
+  expect(overallLine(arc)).toBe("- Overall · No longer available");
+  expect(
+    rankApps(benchmarkRows().map(guideScore)).ranked.some(
+      (row) => row.app === "Arc",
+    ),
+  ).toBe(false);
+});
+
 it("doesn’t wait for grades of a product that’s no longer available", () => {
   const arc = originalValues({
     name: "Arc",

@@ -110,11 +110,6 @@ export const gradeReasons: Partial<
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
-      },
       Features: {
         sentence:
           "Arc stopped working on Mac and Windows on December 22, 2026.",
@@ -2584,11 +2579,6 @@ export const gradeReasons: Partial<
         sentence:
           "Arc shut down on December 22, 2026, and we had no installed copy to test moving bookmarks and settings from.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Arc stopped working on Mac and Windows on December 22, 2026.",
-        status: "No longer available",
       },
       Features: {
         sentence:
