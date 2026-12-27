@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vsCodeAlternatives: AlternativesGuide = {
   slug: "vs-code",
-  lead: "VS Code is already free, so a new editor has to earn the switch another way. **You’d be giving up a layout your hands already know.**",
+  lead: "**Can a free editor replace VS Code without retraining your hands?** Your extensions, shortcuts and setup would all have to come with you.",
   overview:
     "**VS Code (OSS) keeps the familiar layout** inside Agent-Native, and you can host it yourself to reach the same workspace from another device. **Zed gives more of the window to your code.** **Cursor puts the agent first** and lets you drop into the code.",
   original: {
