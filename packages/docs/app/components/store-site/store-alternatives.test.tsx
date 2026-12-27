@@ -1483,8 +1483,13 @@ it.each([
           decodeHtml(html).includes(note);
         // oracle-change: Paired trials explain all rows together, including rows without an individual note.
         const paired = page.fieldwork?.trial?.pairedGradeNotice;
+        // oracle-change: GIMP and PhotoCraft are now graded in the test with Photoshop itself, so no mismatch is left to explain beside them.
+        const direct =
+          page.fieldwork?.trial?.runs.some((run) => run.app === "PhotoCraft") &&
+          (id === "gimp" || id === "photocraft");
         expect(
           row.performance === null ||
+            direct ||
             translated ||
             Boolean(paired && decodeHtml(html).includes(paired)),
         ).toBe(true);

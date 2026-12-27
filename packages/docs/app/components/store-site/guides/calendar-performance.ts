@@ -81,7 +81,7 @@ export const googleCalendarTrial: Trial = {
     "We took turns going first on one Mac with the same 5,000 made-up events already loaded. We opened a fresh page and waited for the whole month to appear. We added the waits for five moves from June through October 2027 and, separately, five searches for known events. We left out the gaps between actions. We tested the local version of Agent-Native Calendar, so these results don’t tell you how fast its hosted version is.\n\nWe didn’t time imports. Google Calendar imported no events from a single file of 5,000 events in two attempts. A file of 1,000 worked. We loaded the full set in 20 files of 250 events each.",
   gradeNotes: {
     "Agent-Native Calendar":
-      "We ran a local copy of Agent-Native Calendar against Google Calendar online, on the same Mac. The hosted edition wasn’t in this test.",
+      "This grade compares a local copy of Agent-Native Calendar with Google Calendar online, on the same Mac. It doesn’t cover the hosted edition.",
     "Google Calendar":
       "Google Calendar ran online. We compared it with a local copy of Agent-Native Calendar on the same Mac.",
   },

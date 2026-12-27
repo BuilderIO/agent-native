@@ -590,7 +590,7 @@ export function separateTests(
     const bridge =
       sharedApps.length && gradedOn
         ? ` ${joinNames(sharedApps)} ran in ${count === 2 ? "both" : "more than one test"}, and ${sharedApps.length === 1 ? "its grade comes" : "their grades come"} from ${platformPhrase[gradedOn][1]}.`
-      : "";
+        : "";
     detail = `${joinNames(extraApps)} ${verb} tested ${extraOn}, ${joinNames(mainApps)} ${mainOn}.${bridge}`;
   } else if (shared && other) {
     detail = `${shared} appears in ${count === 2 ? "both tests" : "more than one test"}; its grade comes from the one with ${other}.`;

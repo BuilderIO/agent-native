@@ -753,8 +753,8 @@
       "t": "Diese Note umfasst das Bearbeiten eines Entwurfs im Vergleich zu Open WebUI. Der Test mit gespeicherten Chats mit Jan nutzte einen anderen Mac und andere Aufgaben."
     },
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "Die Note von Open WebUI in der Haupttabelle stammt aus dem Test mit gespeicherten Chats mit Jan."
+      "h": "5ec5824b87f1",
+      "t": "Diese Note bezieht sich auf das Bearbeiten eines Entwurfs im Vergleich mit ChatGPT. Der Test mit gespeicherten Chats gegen Jan nutzte einen anderen Mac und andere Aufgaben."
     },
     "cmp:chatgpt:add[1].scope": {
       "h": "5c96f4389fa9",
@@ -773,8 +773,12 @@
       "t": "Wir haben die abgemeldete Website gegen Open WebUI getestet, das auf demselben Mac lief. Das misst das Bearbeiten eines Entwurfs, nicht, wie schnell Antworten eintreffen."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "Die Haupttabelle verwendet Open WebUIs separaten Test gegen Jan."
+      "h": "3f5382cf6fac",
+      "t": "Die Haupttabelle verwendet den separaten Test von Open WebUI gegen ChatGPT."
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "Diese Note bezieht sich auf das Bearbeiten eines Entwurfs im Vergleich mit ChatGPT. Der Test mit gespeicherten Chats gegen Jan nutzte einen anderen Mac und andere Aufgaben."
     }
   }
 }

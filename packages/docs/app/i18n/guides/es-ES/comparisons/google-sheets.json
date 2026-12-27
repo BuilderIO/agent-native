@@ -693,8 +693,8 @@
       "t": "Esta nota está muy reñida. Nuestro cronómetro puede detenerse hasta unos 0.35 segundos tarde. Según los tiempos afectados, Univer Sheets podría sacar una D, o el recálculo podría ser demasiado rápido para contar, lo que dejaría la nota de velocidad sin asignar."
     },
     "cmp:google-sheets:add[0].gn[GridCraft]": {
-      "h": "b66b925c982c",
-      "t": "GridCraft conserva la nota de velocidad que obtuvo frente a Excel en esta página. En esta prueba en Linux fue más rápido en las tres tareas. Sus tiempos para pegar y rellenar hacia abajo variaron en más de un 20%."
+      "h": "a9a42f790b69",
+      "t": "La nota de GridCraft en esta página lo compara con Google Sheets en un Mac. En esta prueba en Linux fue más rápido en las tres tareas. Sus propios tiempos de pegado y de relleno hacia abajo variaron más de un 20%."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -835,10 +835,6 @@
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "008596290559",
       "t": "Medimos Google Sheets frente a la edición web de GridCraft en Chrome al recalcular, pegar y ordenar un libro de Excel de 120.000 filas. Google Sheets funcionó en línea y GridCraft se ejecutó en el Mac."
-    },
-    "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "La edición web de GridCraft obtuvo una C en esta prueba frente a Google Sheets. La tabla muestra la calificación de su app para Mac de nuestra prueba con Excel."
     }
   }
 }

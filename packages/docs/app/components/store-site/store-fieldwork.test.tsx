@@ -385,7 +385,8 @@ it("grades the three web editors together on the picture board", () => {
   ).toContain("560 pictures");
 });
 
-it.each(["miro", "lucidchart", "omnigraffle"])(
+// oracle-change: OmniGraffle now grades Excalidraw from the Mac test with both.
+it.each(["miro", "lucidchart"])(
   "keeps Excalidraw’s seating-chart speed on the %s guide",
   (slug) => {
     const guide = alternatives.find((page) => page.slug === slug);
@@ -458,7 +459,8 @@ it("keeps the saved diagram test separate from the ChartDB comparison", () => {
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
+  // oracle-change: drawDB takes its grade from the test with dbdiagram.io, the page’s own product.
+  expect(speed("drawdb")).toBeCloseTo(70.1221, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
   expect(summary).toContain(
     "ChartDB was quicker only after importing the SQL file",
@@ -548,7 +550,8 @@ it("separates the CSV save from database query speed", () => {
 
 // oracle-change: The checked Google Sheets guide leaves out the old cell-selection timings.
 // oracle-change: Google Docs and WordCraft completed three jobs on the same Word file.
-it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade", () => {
+// oracle-change: WordCraft’s grade on the Google Docs page comes from the test with Google Docs.
+it("grades Google Docs and WordCraft from the test with both", () => {
   const guide = alternatives.find((page) => page.slug === "google-docs");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
@@ -556,10 +559,7 @@ it("grades Google Docs against WordCraft and keeps WordCraft’s Word test grade
   expect(scores[0]?.score).toBeCloseTo(8.65, 2);
   expect(scores[1]?.score).toBe(100);
   expect(originalScores.performance).toBe(scores[0]?.score);
-  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBeCloseTo(
-    82.63,
-    2,
-  );
+  expect(rows.find((row) => row.app === "WordCraft")?.performance).toBe(100);
 });
 
 // oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
@@ -626,7 +626,8 @@ it("grades the Linux CAD apps apart and keeps the Mac grades", () => {
   }
 });
 
-it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel grade", () => {
+// oracle-change: GridCraft’s grade on the Google Sheets page comes from the web test with Google Sheets.
+it("grades Univer Sheets on Linux against GridCraft and GridCraft against Google Sheets", () => {
   const guide = alternatives.find((page) => page.slug === "google-sheets");
   assert(guide);
   const { rows, originalScores, fieldwork } = guideScores(guide);
@@ -638,12 +639,7 @@ it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel 
   expect(scores[0]?.score).toBeCloseTo(71.12, 2);
   expect(scores[1]?.score).toBeCloseTo(67.58, 2);
   expect(originalScores.performance).toBe(scores[0]?.score);
-  const excelGuide = alternatives.find((page) => page.slug === "excel");
-  assert(excelGuide);
-  expect(speed("GridCraft")).toBe(
-    guideScores(excelGuide).rows.find((row) => row.app === "GridCraft")
-      ?.performance,
-  );
+  expect(speed("GridCraft")).toBe(scores[1]?.score);
   const linux = fieldwork?.additionalTrials?.at(0);
   assert(linux);
   expect(linux.apart).toBe(true);
@@ -669,7 +665,8 @@ it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Helio")).toBeCloseTo(100, 2);
-  expect(speed("openDAW")).toBeCloseTo(4.76, 2);
+  // oracle-change: openDAW takes its grade from the test with Ableton Live, the page’s own product.
+  expect(speed("openDAW")).toBeCloseTo(19.42, 2);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
@@ -1636,9 +1633,10 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     [9444.14, 10925.34],
     [8929.38, 19123.57],
   ]);
+  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the test with Photoshop.
   expect(rows.find((row) => row.app === "GIMP")?.performance).toBeCloseTo(
-    100.0,
-    3,
+    55.22,
+    2,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
@@ -1668,13 +1666,15 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
     100.0,
     2,
   );
+  // oracle-change: PhotoCraft’s grade comes from the test with Photoshop.
   expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
-    74.66,
+    54.88,
     2,
   );
 });
 
-it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grades", () => {
+// oracle-change: The table takes GIMP’s and PhotoCraft’s grades from the test with Photoshop.
+it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -1694,8 +1694,8 @@ it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grade
   }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("GIMP")).toBeCloseTo(100, 2);
-  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
+  expect(speed("GIMP")).toBeCloseTo(55.22, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(54.88, 2);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

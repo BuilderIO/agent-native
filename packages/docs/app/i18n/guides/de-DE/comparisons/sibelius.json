@@ -629,8 +629,8 @@
       "t": "Die vierstimmige Streichquartett-Partitur in G in MuseScore Studio. Der blaue Wiedergabekopf läuft über die Takte und kehrt dann zum Anfang zurück."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "Wir haben das kostenlose Sibelius First auf einem Mac gemessen. MuseScore Studio behält seine Note aus dem separaten Linux-Test."
+      "h": "94b16910a7d7",
+      "t": "Diese Note vergleicht das kostenlose Sibelius First mit MuseScore Studio auf einem Mac. Die Note von LilyPond vergleicht es mit MuseScore Studio unter Linux."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

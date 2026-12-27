@@ -530,10 +530,7 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   const speed = (index: number) => {
     const name = grid.apps[index] ?? "";
     const timed = trial?.timedAs?.[name] ?? name;
-    if (
-      name === "Excalidraw" &&
-      ["miro", "lucidchart"].includes(guide.slug)
-    )
+    if (name === "Excalidraw" && ["miro", "lucidchart"].includes(guide.slug))
       return seatingChartSpeed(guide.name);
     const shared = sharedSpeed(guide.slug, name, review?.id);
     const from = shared && sourceSpeed(shared.source, name);

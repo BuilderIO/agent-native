@@ -629,8 +629,8 @@
       "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "無料版の Sibelius First を Mac で計測しました。MuseScore Studio は、Linux で別に行ったテストでの評価をそのまま保持しています。"
+      "h": "94b16910a7d7",
+      "t": "この評価は、無料のSibelius FirstとMuseScore StudioをMacで比較したものです。LilyPondの評価は、LinuxでMuseScore Studioと比較したものです。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

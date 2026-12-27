@@ -693,8 +693,8 @@
       "t": "この評価は境界に近い結果です。計測が約0.35秒遅れて止まる可能性があります。影響を受けた計測時間によっては、Univer Sheets の評価がDになるか、再計算が速すぎて採点対象にならず、速度評価が付かない場合があります。"
     },
     "cmp:google-sheets:add[0].gn[GridCraft]": {
-      "h": "b66b925c982c",
-      "t": "このページでは、GridCraft は Excel との比較で得た速度評価を採用しています。今回の Linux テストでは、3つすべての作業で GridCraft のほうが高速でした。GridCraft 自体の貼り付けと下方向へのコピーの計測時間は、20%を超えてばらつきました。"
+      "h": "a9a42f790b69",
+      "t": "このページのGridCraftの評価は、MacでGoogle Sheetsと比較したものです。このLinuxテストでは3つの作業すべてで上回りました。貼り付けと下方向へのフィルにかかった時間は、20%以上ばらつきました。"
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -835,10 +835,6 @@
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "008596290559",
       "t": "Google Sheets を Chrome で GridCraft のウェブ版と、120,000行の Excel ワークブックの再計算、貼り付け、並べ替えで比較計測しました。Google Sheets はオンラインで動作し、GridCraft は Mac 上で実行しました。"
-    },
-    "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "GridCraft のウェブ版は、Google Sheets とのこのテストで C を獲得しました。表に示すのは、Excel テストでの Mac アプリの評価です。"
     }
   }
 }

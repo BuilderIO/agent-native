@@ -589,8 +589,8 @@
       "t": "2026년 12월 26일, 같은 Ubuntu 24.04 Linux 컴퓨터(코어 8개, 메모리 32 GB, 그래픽 카드 없음)에서 Helio 3.18(공식 GitHub 3.18 릴리스의 네이티브 Linux 데스크톱 빌드)과 openDAW Studio(Chrome for Testing 159.0.8154.112의 웹 릴리스 fd15acfc-48b9-4f13-b96c-326309ab7083)의 시간을 측정했습니다. Helio는 로컬 48 kHz 더미 JACK 서버를 통해 오디오를 렌더링했습니다. 두 앱 모두 직접 만든 동일한 CC0 Format 0 MIDI 파일(120 BPM에서 12개 음표 코드 2,000개로 구성된 음표 24,000개, 길이 125초)과 직접 만든 동일한 3 KB CC0 사인파 SoundFont를 사용했으며, SoundFont는 측정 시작 전에 각 앱의 내장 SoundFont 플레이어에 불러왔습니다. 각 앱에서 세 작업을 번갈아 가며 각각 세 번 실행했고, 한 번에 하나의 앱만 새 프로필로 열었으며, 가운데 측정값을 기록합니다. 각 앱은 작업당 0.1초를 감점 없이 받으며, 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 포함합니다. 가져오기는 MIDI 파일을 확인한 시점부터 피아노 롤의 변화가 2초 동안 멈출 때까지 측정합니다. openDAW의 첫 작업에는 음표 편집기를 여는 시간이 포함되므로, 타임라인으로 가져오는 데 걸리는 시간과 영역 헤더를 두 번 클릭해 음표 편집기를 여는 데 걸리는 시간이 모두 더해집니다. 조옮김은 두 앱 모두에서 Ctrl+A를 누른 뒤 Up arrow를 누르고 피아노 롤의 변화가 2초 동안 멈출 때까지의 대기 시간을 더합니다. 내보내기는 파일 대화상자 이동 시간을 제외하고 두 앱에서 오디오 합성과 24 MB WAV 파일을 디스크에 쓰는 시간을 측정합니다. Helio에서는 Render를 클릭한 시점부터 WAV 파일의 변경이 멈출 때까지, openDAW에서는 Export를 클릭한 시점부터 Save 버튼이 나타날 때까지의 시간에 저장 창에서 Return을 누른 시점부터 WAV 파일의 변경이 멈출 때까지의 시간을 더합니다. 그래픽 카드가 없는 Linux에서 테스트했습니다. Helio는 데스크톱 운영체제에서 기본적으로 소프트웨어 렌더링을 사용하며, openDAW의 타임라인, 피아노 롤, MIDI 편집 및 오프라인 WAV 믹스다운은 WebGL2 대신 2D 캔버스와 CPU 오디오를 사용합니다. Ableton Live는 이 Linux 테스트의 대상이 아니었습니다. Helio의 기본 SoundFont 게인으로 내보낸 곡은 openDAW보다 음량이 컸고 클리핑도 더 많았습니다. 이 테스트는 합성 악보 하나로 MIDI 및 SoundFont 작업 세 가지만 확인했습니다. 실시간 녹음, 오디오 워핑, VST 플러그인, 멀티트랙 믹싱은 측정하지 않았습니다."
     },
     "cmp:ableton-live:trial.gn[Ableton Live]": {
-      "h": "13ad4ae46aca",
-      "t": "Mac에서 오디오 트랙 16개로 Ableton Live와 openDAW의 시간을 측정했습니다. openDAW는 Linux에서 Helio와 비교한 MIDI 테스트의 등급을 그대로 유지합니다."
+      "h": "faa19bfab688",
+      "t": "이 등급은 오디오 트랙 16개로 Mac에서 Ableton Live와 openDAW를 비교한 것입니다. Helio의 등급은 Linux의 MIDI 작업에서 openDAW와 비교한 것입니다."
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
       "h": "d2e332b477d8",

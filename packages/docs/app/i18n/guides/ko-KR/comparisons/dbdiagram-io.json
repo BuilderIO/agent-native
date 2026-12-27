@@ -701,8 +701,12 @@
       "t": "dbdiagram.io는 온라인에서 로그아웃 상태로 테스트했습니다. 저장된 다이어그램을 다시 붙여넣었고, drawDB는 로컬에서 실행되어 자동으로 복원했습니다."
     },
     "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "1c96cbdaded0",
-      "t": "본 테이블은 테이블 2,000개로 drawDB와 ChartDB를 별도로 테스트한 결과를 사용합니다."
+      "h": "e7e76734d663",
+      "t": "이 등급은 테이블 1,600개로 drawDB와 dbdiagram.io를 비교한 것입니다. dbdiagram.io는 온라인에서 실행되어 저장한 다이어그램을 다시 붙여넣어야 했고, drawDB는 로컬에서 실행되어 자동으로 복원했습니다."
+    },
+    "cmp:dbdiagram-io:speed[drawDB]": {
+      "h": "e7e76734d663",
+      "t": "이 등급은 테이블 1,600개로 drawDB와 dbdiagram.io를 비교한 것입니다. dbdiagram.io는 온라인에서 실행되어 저장한 다이어그램을 다시 붙여넣어야 했고, drawDB는 로컬에서 실행되어 자동으로 복원했습니다."
     }
   }
 }

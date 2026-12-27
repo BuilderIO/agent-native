@@ -753,8 +753,8 @@
       "t": "Cette note concerne l’édition d’un brouillon comparée à Open WebUI. Le test de discussions enregistrées avec Jan utilisait un autre Mac et d’autres tâches."
     },
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "La note d’Open WebUI dans le tableau principal provient du test de discussions enregistrées avec Jan."
+      "h": "5ec5824b87f1",
+      "t": "Cette note porte sur la modification d’un brouillon face à ChatGPT. Le test des conversations enregistrées avec Jan utilisait un autre Mac et d’autres tâches."
     },
     "cmp:chatgpt:add[1].scope": {
       "h": "5c96f4389fa9",
@@ -773,8 +773,12 @@
       "t": "Nous avons testé le site web non connecté face à Open WebUI exécuté sur le même Mac. Cela mesure l’édition d’un brouillon, pas la rapidité d’arrivée des réponses."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "Le tableau principal utilise le test séparé d’Open WebUI face à Jan."
+      "h": "3f5382cf6fac",
+      "t": "Le tableau principal utilise le test séparé d’Open WebUI face à ChatGPT."
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "Cette note porte sur la modification d’un brouillon face à ChatGPT. Le test des conversations enregistrées avec Jan utilisait un autre Mac et d’autres tâches."
     }
   }
 }

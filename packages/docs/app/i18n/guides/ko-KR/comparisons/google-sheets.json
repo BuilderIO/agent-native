@@ -693,8 +693,8 @@
       "t": "이 등급은 경계에 가깝습니다. 타이머가 약 0.35초 늦게 멈출 수 있습니다. 그 영향이 어느 측정값에 있었는지에 따라 Univer Sheets는 D를 받을 수도 있고, 다시 계산이 너무 빨라 점수에 반영되지 않아 속도 등급이 없을 수도 있습니다."
     },
     "cmp:google-sheets:add[0].gn[GridCraft]": {
-      "h": "b66b925c982c",
-      "t": "GridCraft는 이 페이지에서 Excel과 비교해 받은 속도 등급을 유지합니다. Linux 테스트에서는 세 작업 모두 더 빨랐습니다. 붙여넣기와 아래로 채우기 작업의 자체 측정 시간은 20% 넘게 차이가 났습니다."
+      "h": "a9a42f790b69",
+      "t": "이 페이지의 GridCraft 등급은 Mac에서 Google Sheets와 비교한 것입니다. 이 Linux 테스트에서는 세 작업 모두 더 빨랐습니다. 붙여넣기와 아래로 채우기 시간은 20% 넘게 차이가 났습니다."
     },
     "cmp:google-sheets:qa[0][0]": {
       "h": "675c8ccc8491",
@@ -835,10 +835,6 @@
     "cmp:google-sheets:trial.gn[Google Sheets]": {
       "h": "008596290559",
       "t": "Chrome에서 120,000행 Excel 통합 문서의 재계산, 붙여넣기, 정렬을 대상으로 Google Sheets와 GridCraft 웹 에디션을 비교해 측정했습니다. Google Sheets는 온라인으로 작업했고 GridCraft는 Mac에서 실행됐습니다."
-    },
-    "cmp:google-sheets:trial.gn[GridCraft]": {
-      "h": "fa0fed175886",
-      "t": "GridCraft 웹 에디션은 Google Sheets와 비교한 이 테스트에서 C 등급을 받았습니다. 표에는 Excel 테스트에서 얻은 Mac 앱의 등급이 표시됩니다."
     }
   }
 }

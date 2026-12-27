@@ -629,8 +629,8 @@
       "t": "MuseScore Studio의 G장조 현악 4중주 4단 악보입니다. 파란 재생 헤드가 마디를 가로질러 이동한 뒤 시작으로 돌아갑니다."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "864defdae758",
-      "t": "무료 버전인 Sibelius First는 Mac에서 측정했습니다. MuseScore Studio는 별도로 진행한 Linux 테스트의 등급을 그대로 유지합니다."
+      "h": "94b16910a7d7",
+      "t": "이 등급은 무료 Sibelius First와 MuseScore Studio를 Mac에서 비교한 것입니다. LilyPond의 등급은 Linux에서 MuseScore Studio와 비교한 것입니다."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

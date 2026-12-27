@@ -753,8 +753,8 @@
       "t": "이 등급은 Open WebUI와 비교한 초안 편집을 다룹니다. Jan과 함께한 저장된 채팅 테스트는 다른 Mac과 다른 작업을 사용했습니다."
     },
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "메인 표에서 Open WebUI의 등급은 Jan과 함께한 저장된 채팅 테스트에서 나왔습니다."
+      "h": "5ec5824b87f1",
+      "t": "이 등급은 ChatGPT와 비교한 초안 편집을 대상으로 합니다. Jan과의 저장된 채팅 테스트는 다른 Mac과 다른 작업을 사용했습니다."
     },
     "cmp:chatgpt:add[1].scope": {
       "h": "5c96f4389fa9",
@@ -773,8 +773,12 @@
       "t": "로그인 없는 웹사이트를 같은 Mac에서 실행 중인 Open WebUI와 비교했습니다. 측정 대상은 답변 속도가 아니라 초안 편집입니다."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "본표는 Jan과의 별도 테스트에서 얻은 Open WebUI 결과를 사용합니다."
+      "h": "3f5382cf6fac",
+      "t": "본 테이블은 ChatGPT와 비교한 Open WebUI의 별도 테스트 결과를 사용합니다."
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "이 등급은 ChatGPT와 비교한 초안 편집을 대상으로 합니다. Jan과의 저장된 채팅 테스트는 다른 Mac과 다른 작업을 사용했습니다."
     }
   }
 }

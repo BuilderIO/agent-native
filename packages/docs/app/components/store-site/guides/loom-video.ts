@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const recordingNote =
-  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Cap’s grade comes from a separate editing test with Clips.";
+  "Clips is ours. We compared the two online services. Loom’s start time includes its countdown. Clips scored 76.0 for recording, close to the B/C cutoff. Cap’s grade covers editing, compared with Clips.";
 
 const localRecordingNote =
   "Clips is ours. Its server ran on the test Mac, so it had no internet wait. Loom used its online service, and its start time includes the countdown.";
@@ -157,7 +157,7 @@ export const localRecordingTrial: Trial = {
   gradeNotes: {
     Loom: localRecordingNote,
     "Agent-Native Clips":
-      "The main table uses the online recording test against Loom.",
+      "The main table shows the grade for recording against Loom.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/loom-video/recording.md#local-clips-and-online-loom-december-27-2026",

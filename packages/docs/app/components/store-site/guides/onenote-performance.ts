@@ -74,10 +74,6 @@ export const onenoteNotecraftTrial: Trial = {
   fullGroup: true,
   platform: "mac",
   metric: "Pasting and cutting a 176,000-word note",
-  gradeNotes: {
-    NoteCraft:
-      "We timed NoteCraft against OneNote on one very long note of about 176,000 words. Shorter notes may feel much closer.",
-  },
   scope: "Three rounds of three jobs · Mac · December 27, 2026",
   summary: onenoteTimes,
   method:

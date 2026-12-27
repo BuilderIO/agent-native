@@ -701,8 +701,12 @@
       "t": "Nous avons testé dbdiagram.io en ligne et déconnecté. Nous avons recollé le diagramme enregistré dedans, tandis que drawDB tournait en local et le restaurait automatiquement."
     },
     "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "1c96cbdaded0",
-      "t": "Le tableau principal utilise le test séparé de drawDB face à ChartDB avec 2,000 tables."
+      "h": "e7e76734d663",
+      "t": "Cette note compare drawDB à dbdiagram.io avec 1 600 tables. dbdiagram.io fonctionnait en ligne, il a donc fallu recoller le diagramme enregistré, tandis que drawDB fonctionnait en local et le restaurait automatiquement."
+    },
+    "cmp:dbdiagram-io:speed[drawDB]": {
+      "h": "e7e76734d663",
+      "t": "Cette note compare drawDB à dbdiagram.io avec 1 600 tables. dbdiagram.io fonctionnait en ligne, il a donc fallu recoller le diagramme enregistré, tandis que drawDB fonctionnait en local et le restaurait automatiquement."
     }
   }
 }
