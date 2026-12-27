@@ -87,7 +87,7 @@ export const posthog: AppGuide = {
   takeaway:
     "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
-    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. Amplitude published the replay illustration used here; the PostHog funnel picture is a capture from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
+    "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. The replay and funnel pictures are captures from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",
   studies: {},
   stories: [
@@ -152,12 +152,12 @@ export const posthog: AppGuide = {
       kind: "images",
       id: "session-replay",
       heading: "Can PostHog show me what went wrong?",
-      body: "**Yes, but check what it records before you turn it on for customers.** A recording plays beside a timed list of events, so you can see what someone did just before an error.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nTry it on a test page with made-up data first. The picture here is Amplitude's own replay illustration, not PostHog's screen, so read it for the shape of the feature rather than the branding.",
+      body: "**Yes, and PostHog plays the visit back with its clicks marked on the timeline.** The recordings list sits beside the playback, and the orange timeline shows where clicks happened, so you can jump to a moment instead of watching the whole visit.\n\nBoth PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.\n\nThe picture shows PostHog's own session replay screen, running locally on made-up demo data: a file-manager visit at 00:04 of 00:11, with the cursor on a file it opened. It illustrates the screen, not a real customer.",
       images: [
         {
-          label: "Amplitude",
-          src: "/store-preview/guides/posthog/replay-amplitude.webp",
-          alt: "Amplitude’s illustration of a recorded checkout beside a timed list of events.",
+          label: "PostHog",
+          src: "/store-preview/guides/posthog/replay-posthog.webp",
+          alt: "PostHog session replay of a made-up Hedgebox file-manager visit beside the recordings list, paused at 00:04 of 00:11 with click marks on the timeline (sample data)",
         },
       ],
     },
@@ -229,7 +229,7 @@ export const posthog: AppGuide = {
     "feature-flags":
       "Amplitude and PostHog include feature flags on their free plans.",
     "replay-masking":
-      "**Form fields are masked by default; other page text can show.** Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
+      "Both PostHog and Amplitude mask what people type into forms by default, while other text on the page can still appear.",
     "behavioral-cohorts":
       "Amplitude leaves saved behavioral cohorts out of its free plan. Plus includes 20.",
     "error-tracking":

@@ -236,6 +236,18 @@ export function GradeTable({
   const everyNote = [
     ...(reference ? [t("grades.referenceNote")] : []),
     ...(notice ? [notice] : []),
+    ...products.flatMap(({ name, cells }) =>
+      cells.flatMap((item, i) => {
+        if (
+          !shown[i + 1] ||
+          item.value == null ||
+          !item.fileResult?.openingOnly
+        )
+          return [];
+        const sample = gradeSampleLabel(item, english, t);
+        return sample ? [name + " · " + sample] : [];
+      }),
+    ),
     ...ranges,
     ...notes,
   ];
@@ -474,9 +486,7 @@ function Row({
             development(name)?.releases?.historicalPeriod;
           const caption = period
             ? `${period} · ${textCopy.discontinued}`
-            : item.fileResult?.openingOnly
-              ? sample
-              : undefined;
+            : undefined;
           const grade =
             caption && !dash && value != null ? (
               <span className="flex flex-col items-start gap-1">

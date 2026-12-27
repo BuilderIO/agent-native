@@ -1559,7 +1559,7 @@ it("names the sole source under the table and beside the grade in Markdown", () 
   ).not.toContain(feedbackSource);
 });
 
-it("keeps the opening-only label with the sample in the table and text edition", () => {
+it("folds opening-only counts into the notes and keeps them accessible in the table and text edition", () => {
   const compatibility = fileGrade("sample", "One", {
     sample: {
       openingOnly: true,
@@ -1586,8 +1586,12 @@ it("keeps the opening-only label with the sample in the table and text edition",
   expect(gradesMarkdown(product, Array(6).fill(true))).toContain(
     "- Compatibility · B · 80/100 · " + sample,
   );
-  const label = render(<GradeTable products={[product]} />).getByText(sample);
-  expect(label.closest(".sr-only, [hidden]")).toBeNull();
+  const view = render(<GradeTable products={[product]} />);
+  const label = view.getByText(sample);
+  expect(label.closest(".sr-only")).not.toBeNull();
+  expect(
+    view.container.querySelector("details:not([open])")?.textContent,
+  ).toContain("One · " + sample);
   expect(label.closest("td")?.textContent).toContain("80");
 });
 

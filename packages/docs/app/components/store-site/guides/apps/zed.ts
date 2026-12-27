@@ -24,9 +24,9 @@ export const zed: AppGuide = {
       "**People say it feels light.** Some who switched from VS Code praise Zed’s speed.",
     ],
     bad: [
-      "**Check your extensions before you move.** Zed’s documented extension options don’t include custom panels such as a database browser.",
+      "**Zed extensions cannot add custom panels such as a database browser.**",
       "**There’s no full notebook editor.** Zed says it can run code cells in an ordinary file and show the results. VS Code opens Jupyter notebooks with a free extension.",
-      "**Try your project’s language tools first.** One Python developer kept going back to PyCharm. Another found VS Code handled a large TypeScript project better.",
+      "**People coming from PyCharm often go back.** One Python developer kept going back to PyCharm. Another found VS Code handled a large TypeScript project better.",
     ],
   },
   window: {
@@ -64,7 +64,7 @@ export const zed: AppGuide = {
           ],
         },
         {
-          text: ["**Check that your plan covers the agent you want.**"],
+          text: ["**Which agent you can use depends on your provider’s plan.**"],
         },
         {
           images: [
@@ -271,7 +271,7 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "Your language matters more than the layout. Check that Zed has a debugger for yours, then try it on your own project.",
+            "**Your language matters more than the layout.** Zed supports Python, JavaScript, Go, Rust and C++ out of the box, and other languages need an extension.",
           ],
         },
       ],
@@ -317,7 +317,7 @@ export const zed: AppGuide = {
         },
       ],
     },
-    body: "**Search Zed’s catalog for the extensions you rely on before you move.** Try your formatter and debugger on a real project, too.",
+    body: "**Zed has its own extension catalog, and it cannot run VS Code extensions.**",
     evidence: {
       label: "Zed 1.33.0 default settings",
       href: "https://github.com/zed-industries/zed/blob/v1.33.0/assets/settings/default.json",
@@ -351,8 +351,8 @@ export const zed: AppGuide = {
     "multi-file":
       "Zed lets you edit files right in the search results. VS Code can show several changed files together for editing, but its search results don’t work that way.",
     "web-requests":
-      "VS Code has a free extension called httpYac for this. Zed’s Kulala HTTP extension also needs a separate tool and a command you set up yourself.",
-    collab: "Zed has live collaboration built in. It is unverified in VS Code.",
+      "VS Code has the free httpYac extension. Zed’s Kulala HTTP extension needs a separate tool.",
+    collab: "Zed has live collaboration built in. In VS Code, collaborators use Microsoft’s free Live Share extension.",
     containers:
       "VS Code can open a project in a container. Zed’s support is still in development.\n\nYou have to restart the container yourself after changing its settings.",
     tests:
@@ -364,13 +364,13 @@ export const zed: AppGuide = {
     compare: "In either editor, pick two files to see what’s different.",
     refactoring:
       "Both editors can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
-    debugging: "Zed comes with debuggers included.",
+    debugging: "Both Zed and VS Code have debuggers.",
     ai: "VS Code includes Copilot. Zed has its own agent panel.",
     predictions:
       "Copilot suggests your next edit in VS Code. Zed lets you choose the provider.",
     "review-ai":
       "In either editor, you can keep one change from an agent and discard the rest.",
-    agents: "Both editors list Claude Code and Codex.",
+    agents: "Both editors support Claude Code and Codex.",
     parallel: "Both editors let you run several agents at once.",
     models: "Both editors let you switch models or use your own API key.",
     "local-models":
@@ -381,7 +381,7 @@ export const zed: AppGuide = {
     remote: "Both desktop apps let you open a project on another computer.",
     ports:
       "Both editors let you open a site running on another computer. In Zed, list the ports in your settings before connecting.",
-    vim: "Zed has Vim mode built in. VS Code uses an extension.",
+    vim: "Zed has Vim mode built in. VS Code has a free Vim extension.",
   },
   questions: [
     [
@@ -404,7 +404,7 @@ export const zed: AppGuide = {
     ],
     [
       "Does Zed support my programming language?",
-      "**Check Zed’s supported languages first.** Zed lists Python, JavaScript, Go, Rust and C++ among the languages it supports out of the box. Other languages need an extension.",
+      "**Zed supports Python, JavaScript, Go, Rust and C++ out of the box.** Other languages need an extension.",
       "Languages in Zed",
       "https://zed.dev/docs/languages",
     ],

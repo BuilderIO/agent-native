@@ -142,13 +142,6 @@ export const texturecraft: AppGuide = {
           width: 1600,
           height: 1000,
         },
-        {
-          label: "Substance 3D Painter",
-          src: "/store-preview/guides/substance-3d-painter/paint-machine-painter.webp",
-          alt: "Splashes of color on a green painting machine in Substance 3D Painter",
-          width: 1300,
-          height: 697,
-        },
       ],
     },
     {

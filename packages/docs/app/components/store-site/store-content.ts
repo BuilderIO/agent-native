@@ -1262,17 +1262,11 @@ export function supportsLargeCards(appId: string) {
 }
 
 // Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set(["photocraft-smooth-brush"]);
-
-// Listed here before a Desktop or an-mod release includes them. An app ID also holds
-// its mods. Remove an ID to bring Get back.
-const unreleased = new Set([
-  ...withdrawnMods,
-  "excalidraw-run-diagram",
+export const withdrawnMods = new Set([
+  "photocraft-smooth-brush",
   "figcraft-explode-layers",
-  "notecraft-find-broken-links",
-  "notecraft-show-backlinks",
 ]);
+
 // Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
 // stay. Remove an ID once a Desktop release installs the fixed version.
 const paused = new Map([["lightcraft", "store.getPaused"]]);
@@ -1280,7 +1274,7 @@ export const isPaused = (id: string) => paused.has(id);
 export const pauseReason = (id: string) => paused.get(id);
 export const englishTextExplainsPause = (id: string) =>
   id === "lightcraft" && isPaused(id);
-export const isListed = (id: string) => !unreleased.has(id);
+export const isListed = (id: string) => !withdrawnMods.has(id);
 export const isReleased = (id: string) => isListed(id) && !paused.has(id);
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
