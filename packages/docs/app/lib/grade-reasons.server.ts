@@ -630,13 +630,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "alternatives/onenote": {
     "Microsoft OneNote": {
@@ -1216,13 +1210,7 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "reviews/helio": {},
   "reviews/hyperframes": {

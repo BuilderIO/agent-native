@@ -404,6 +404,25 @@ it.each(["miro", "lucidchart", "omnigraffle"])(
   },
 );
 
+it("grades OmniGraffle on the guide and Graphviz review from the separate Mac test", () => {
+  const guide = alternatives.find((g) => g.slug === "omnigraffle");
+  const review = reviews.find((r) => r.id === "graphviz");
+  assert(guide && review);
+  const { originalScores, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.additionalTrials?.find((t) => t.platform === "mac");
+  assert(trial?.apart);
+  expect(
+    speedScores(["OmniGraffle", "Excalidraw"], trial).map((r) =>
+      r?.score.toFixed(2),
+    ),
+  ).toEqual(["5.68", "100.00"]);
+  expect(originalScores.performance).toBeCloseTo(5.67888, 4);
+  expect(reviewReport(review).originalScores.performance).toBeCloseTo(
+    5.67888,
+    4,
+  );
+});
+
 it("grades draw.io against Excalidraw while Lucidchart stays untimed", () => {
   const guide = alternatives.find((page) => page.slug === "lucidchart");
   assert(guide);
