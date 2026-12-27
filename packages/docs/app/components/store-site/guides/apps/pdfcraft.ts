@@ -51,7 +51,7 @@ export const pdfcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "PdfCraft is a free editor for assembling PDFs and filling in forms. If you black out a name, **can someone still find it in the file**?",
+      "If you black out a client’s name in a PDF, **can someone still find it in the file**?",
     good: [
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
       "**Fill in ordinary forms.** Three forms kept their answers in another reader after a command-line save. Check them in Acrobat if that’s what the recipient uses.",
