@@ -63,7 +63,7 @@ export const comfyui: AppGuide = {
     "run-a-job-on-many-files-by-itself":
       "ComfyUI workflows export as JSON and can be automated through its API. Midjourney’s terms don’t allow automated input.",
     "works-on-any-computer":
-      "We couldn’t verify which computers can run Midjourney because the help pages we checked list no browser or system requirements. ComfyUI Desktop requires an Apple chip and at least 8 GB of memory on a Mac, with 16 GB recommended.",
+      "Midjourney makes images on its servers, so you can use a web browser without a powerful graphics card. ComfyUI Desktop requires an Apple chip and at least 8 GB of memory on a Mac, with 16 GB recommended.",
     "work-offline":
       "With models downloaded to your computer, ComfyUI works offline. Midjourney renders on its own servers and requires an internet connection.",
   },
@@ -114,7 +114,9 @@ export const comfyui: AppGuide = {
   feedback:
     "People like being able to save a recipe and change one step the next time they use it. The hard parts are learning how the boxes fit together and finding a model their computer can handle.",
   method: [
-    ["We couldn’t confirm which computers Midjourney supports."],
+    [
+      "We checked ClickUp’s hardware comparison and Zapier’s guide to Midjourney’s web app on December 26, 2026. We didn’t test individual browsers or operating systems.",
+    ],
     [
       "We checked both apps’ documentation and read firsthand accounts. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test.",
     ],
