@@ -339,7 +339,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
       "Turn a slide deck into A4 handouts with lined space for notes beside each slide.",
     heading: "Plan the print run for a workshop", // i18n-ignore: English exercise, gated by modExample.
     example:
-      "A ten-slide deck produces four handout pages. The first nine slides fill three pages, and slide ten gets the same eight lines for notes on the last page. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
+      "A ten-slide deck produces four handout pages. For twelve attendees, plan on 48 single-sided sheets or 24 if you print on both sides.",
   },
 };
 
