@@ -423,16 +423,24 @@ it("grades OmniGraffle on the guide and Graphviz review from the separate Mac te
   );
 });
 
-it("grades draw.io against Excalidraw while Lucidchart stays untimed", () => {
+// oracle-change: The December 27 online trial now sets both grades. The offline trial stays separate.
+it("uses all five and seven PDF rounds and retains the separate seating chart grade", () => {
   const guide = alternatives.find((page) => page.slug === "lucidchart");
   assert(guide);
-  const { originalScores, rows } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
-  const row = rows.find((item) => item.app === "draw.io");
-  expect(row?.performance).toBeCloseTo(90.0128, 3);
-  expect(row?.performanceRange?.[0]).toBeCloseTo(89.8966, 3);
-  expect(row?.performanceRange?.[1]).toBeCloseTo(92.9546, 3);
-  expect(row?.performanceNote).toContain("Without round one");
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(22.59, 2);
+  const current = rows.find((row) => row.app === "draw.io");
+  expect(current?.performance).toBeCloseTo(74.86, 2);
+  expect(current?.performanceRange?.map((n) => n.toFixed(1))).toEqual([
+    "71.9",
+    "83.3",
+  ]);
+  const old = fieldwork?.additionalTrials?.at(1);
+  const [score] = speedScores(["draw.io", "Excalidraw"], old);
+  expect(score?.score).toBeCloseTo(90.0128, 3);
+  expect(score?.range?.[0]).toBeCloseTo(89.8966, 3);
+  expect(score?.range?.[1]).toBeCloseTo(92.9546, 3);
+  expect(old?.gradeNotes?.["draw.io"]).toContain("Without round one");
 });
 
 // oracle-change: The 1,600-table test adds dbdiagram.io and leaves the 2,000-table grades intact.
