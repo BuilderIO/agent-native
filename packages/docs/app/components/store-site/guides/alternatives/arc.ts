@@ -75,7 +75,7 @@ export const arcAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can you rescue the passwords you saved in Arc?",
-          a: "**Possibly, but not from Arc’s list of links, which leaves them out.** The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but we haven’t tried that import. Check your sign-ins before you remove Arc.",
+          a: "**Possibly, but not from Arc’s list of links, which leaves them out.** The Browser Company says Dia can import them from an installed copy of Arc. Zen’s import code also covers passwords, but that import hasn’t been tried, so sign-ins may not come with you.",
           sources: [
             ["Arc’s farewell page", "https://arc.net/"],
             [
@@ -121,15 +121,15 @@ export const arcAlternatives: AlternativesGuide = {
         intro:
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
-          "**Your pinned tabs can come with you.** Zen’s release notes and code describe an import for spaces, pinned tabs, folders and tab names, though we couldn’t try it ourselves.",
+          "**Your pinned tabs can come with you.** Zen says it imports Arc spaces, pinned tabs, folders and tab names, though that import hasn’t been tried.",
           "**Links still go where they belong.** Zen’s release notes describe how to send a site to a chosen space, much like Arc’s Air Traffic Control.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
         ],
         bad: [
           "**Your Chrome extensions stay behind.** Many have a Firefox version, but not all. One person who moved and stayed says the extensions are sometimes worse.",
-          "**Keep a second browser for Netflix.** Zen says Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed. Its notes put the fix in the preview version.",
-          "**Check the sites you use every day.** One person went back to Arc because interactive sites looked wrong in Zen. Another says Zen sometimes uses up their memory.",
+          "**Netflix needs another browser.** Netflix, Disney+, Prime Video and Spotify’s web player don’t work in the Mac and Windows release we reviewed, and Zen’s notes put the fix in the preview version.",
+          "**Interactive sites looked wrong in Zen for one person who went back to Arc, and Zen sometimes uses up memory for another.**",
         ],
         quotes: [
           {
@@ -230,7 +230,7 @@ export const arcAlternatives: AlternativesGuide = {
           "**You don’t need an extension to block ads.** Brave says Shields blocks third-party ads and trackers by default.",
         ],
         bad: [
-          "**Check how you open work links.** Brave can send a link to a container, but only after you turn on its experimental “Enable Traffic Control” flag, which is off by default.",
+          "**Work links open in containers only behind an experimental flag.** Brave can send a link to a container, but “Enable Traffic Control” is off by default, so you turn it on first.",
           "**Arc spaces don’t come across.** Arc’s list of links is the way back to the pages you need, rebuilt into Brave tab groups.",
           "**You may still see ads on the start page.** One person says that was enough to make them leave.",
         ],

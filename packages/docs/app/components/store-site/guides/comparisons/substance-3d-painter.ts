@@ -253,7 +253,7 @@ export const substance3dPainter: GuideData = {
   questions: [
     [
       "Does TextureCraft support pen pressure?",
-      "**On Mac and Linux desktop apps, not in desktop browsers**, according to TextureCraft’s release notes and guide. We haven’t tried a pen, so test yours first if pressure matters.",
+      "**On Mac and Linux desktop apps, not in desktop browsers**, according to TextureCraft’s release notes and guide. We haven’t tested a pen tablet.",
       "TextureCraft 0.7.3 release notes",
       "https://github.com/storytold/texturecraft/releases/tag/v0.7.3",
     ],
@@ -271,7 +271,7 @@ export const substance3dPainter: GuideData = {
     ],
     [
       "How do I send a painted model to someone without TextureCraft?",
-      "**Export a GLB file**, which holds the model and its textures together, then check it in the viewer they’ll use.",
+      "**Export a GLB file**, which bundles the model and its textures together.",
       "TextureCraft on GitHub",
       "https://github.com/storytold/texturecraft",
     ],
@@ -283,7 +283,7 @@ export const substance3dPainter: GuideData = {
     ],
     [
       "Will it look right in my game?",
-      "**Check the texture settings before you blame the paint.** Engines pack shine and metal into different color channels, and one wrong choice can turn a whole prop to chrome.\n\nTextureCraft and Material Maker list exports for Unreal, Unity and Godot, and ArmorPaint for Unreal and Unity. Look at the result in your engine before texturing the rest.",
+      "**Export presets match each engine’s channel packing.** Engines pack shine and metal into different color channels, so the wrong preset can turn a prop to chrome.\n\nTextureCraft and Material Maker list exports for Unreal, Unity and Godot, and ArmorPaint for Unreal and Unity, though we didn’t test them inside a game engine.",
       "TextureCraft’s export presets",
       "https://github.com/storytold/texturecraft/blob/v0.7.4/crates/formats/src/presets.rs",
     ],
@@ -297,7 +297,7 @@ export const substance3dPainter: GuideData = {
   gridIntro:
     "**TextureCraft lists most of a painter’s daily tools.** ArmorPaint has the basics, from masks to baking and game exports. Material Maker lets you build a repeating pattern and paint with it in the same app.",
   takeaway:
-    "**Stay with Substance 3D Painter if you share projects with a team** or have old projects to finish. None of these alternatives opened our SPP projects.\n\n**Try TextureCraft for familiar layers and masks** on new props if you can live with an early version. Keep copies of your work, because its file format may still change.\n\n**Look at ArmorPaint if you’d rather pay once** for an app past 1.0, or **choose Material Maker** if you enjoy building materials and only sometimes paint.",
+    "**Stay with Substance 3D Painter if you share projects with a team** or have old projects to finish. None of these alternatives opened our SPP projects.\n\n**Try TextureCraft for familiar layers and masks** on new props if you can live with an early version. Its project format is still in alpha and may change.\n\n**Look at ArmorPaint if you’d rather pay once** for an app past 1.0, or **choose Material Maker** if you enjoy building materials and only sometimes paint.",
   method:
     "We gave Material Maker a D for Features after checking four more tools on a Mac, including map baking and edge wear.\n\nWe took Substance 3D Painter’s features from Adobe’s documentation. Painter is the reference for SPP files.\n\nWe tried the same 12 published projects on Linux in TextureCraft’s 0.7.3 command-line tool, ArmorPaint built from source at tag 26.11 and Material Maker 1.8. None opened.\n\nWe didn’t test SPP files in TextureCraft’s web edition. Get installs TextureCraft’s web edition (0.7.3).\n\nWe used TextureCraft 0.7.4 to bring in a camera model, bake it, add leather, metal and glass with masks and edge wear, and render it, all with its command-line tool. That covers four of the 16 rows: layers and masks, materials that wear at the edges, baking maps from the model, and the realistic preview. The other 12 come from its makers’ documentation and source code. We also opened the finished camera in the Mac app. We used TextureCraft 0.7.3 on Mac for the OBJ workaround. TextureCraft’s 0.7.3 release notes added Mac and Linux pen pressure support and disabled a memory check suspected in Windows startup crashes reported on versions 0.7.0 to 0.7.2. The user report of a project exceeding 1 GB with four large texture tiles came from TextureCraft 0.3.\n\nArmorPaint reached 1.0 in 2026. We built ArmorPaint 1.1 from its source code on Linux and tried its layers, masks, baking, edge wear from a baked map on a shoe, exports and texture tiles. We haven’t bought the $19 app.\n\nWe checked Material Maker 1.8 on Linux and on a Mac. On Linux we tried masks, filling one piece of the flat layout and bending an image to fit a surface. On the Mac we checked baking, edge wear, studio color settings and the realistic preview. Its Load window and project reader accept only .ptex and .mmpp files. Each row says what we tried, and the rest comes from each app’s manual and source code.\n\nWe calculate the feature score twice, first skipping unknowns and then counting them as missing. If the letters match, we use the lower score. We give no grade if the letters differ or more than one in five features is unknown. The features grade covers 16 tools: full support counts as one point, partial support as half, and every tool counts the same. We left painting straight on the model out of the feature table, because we couldn’t try it in Substance 3D Painter. We timed TextureCraft 0.7.4 and Material Maker 1.8 (five rounds) and our own Linux source build of ArmorPaint 1.1 at tag 26.11 with no code changes (three rounds on a second Linux machine of the same type, verified within 0.7% on Material Maker) on the same 65,536-triangle mesh and 4K jobs with an NVIDIA L4 GPU; Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test. The camera is Camera 01 by Rajil Jose Macatangay, from Poly Haven. Last updated December 2026.",
 };

@@ -48,7 +48,7 @@ export const deckcraft: AppGuide = {
   body: "**The slide sorter works much like PowerPoint’s.** Drag slides into order, then open a slide to edit its title or add speaker notes below it.",
   result:
     "If you have ten minutes instead of twenty, hide the slides you can skip. They’ll still be in the deck for the longer talk.",
-  snag: "Check the layout on the computer you’ll present from. Some slides looked different here even though the edits made it back to PowerPoint.",
+  snag: "**Some slides looked different on the presenting computer, even though the edits made it back to PowerPoint.**",
   comparison: "Features",
   tradeoff:
     "**Rehearse slides that build up one step at a time.** DeckCraft supports only some PowerPoint animations.\n\nDeckCraft lists an MCP server that lets a coding agent edit slides. For PowerPoint macros you’ll still need PowerPoint because DeckCraft can’t open .pptm files.",
@@ -64,7 +64,7 @@ export const deckcraft: AppGuide = {
           app: "PowerPoint file (.pptx)",
           cells: [
             { status: "partial", text: "12 of 19 looked right in both apps" },
-            "Every file kept your edit, and 18 of 19 looked right back in PowerPoint. Some slides can look different in DeckCraft itself, so check both before sending.",
+            "All 19 decks kept our edit, and 18 looked right back in PowerPoint. Seven of 19 looked different in DeckCraft’s web editor itself.",
           ],
         },
         {
@@ -93,7 +93,7 @@ export const deckcraft: AppGuide = {
     },
   },
   takeaway:
-    "DeckCraft suits talks you write yourself if you can rehearse on the presentation computer. For a company typeface, use the Mac app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A rehearsal can reveal a broken video, but a chart can look fine after it loses its data.",
+    "DeckCraft suits talks you write yourself. For a company typeface, use the Mac app with the font installed.\n\n**Keep PowerPoint for video, complex animations or charts a colleague needs to update.** A chart can look fine after it loses its data.",
   feedback:
     "The GitHub issues quoted here describe problems people encountered. They don’t count toward the feedback grade.",
   method: [
@@ -123,7 +123,7 @@ export const deckcraft: AppGuide = {
       kind: "images",
       id: "presenting-with-deckcraft",
       heading: "Can I rely on DeckCraft for a live presentation?",
-      body: "**Rehearse slide changes on the computer you’ll present from.** Both apps put effects between slides on the Transitions tab, but some effects look different in DeckCraft.\n\nDeckCraft opens speaker notes in a separate window. Keep it on your own screen and check the audience display, because one presenter saw the notes there too.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
+      body: "**Effects can look different in DeckCraft, and speaker notes can reach the audience display.** Both apps put effects between slides on the Transitions tab, but some effects look different in DeckCraft.\n\nDeckCraft opens speaker notes in a separate window. Keep it on your own screen, because one presenter saw the notes on the audience display too.\n\nDeckCraft lists 64 animation effects and doesn’t support WMV video. Users reported a crash on a MacBook Pro with a Touch Bar and a video that wouldn’t start on Linux.",
       images: [
         {
           label: "PowerPoint’s Transitions tab",
@@ -257,9 +257,9 @@ export const deckcraft: AppGuide = {
       "Choose a layout and finish printing in the viewer that opens.",
     "slide-comments": "Leave a comment on a slide in DeckCraft.",
     "slide-transitions":
-      "Some effects look different in DeckCraft. Rehearse the ones that matter.",
+      "**Some effects look different in DeckCraft.**",
     "font-replacement":
-      "DeckCraft changes one typeface at a time. Check small labels after each change.",
+      "DeckCraft changes one typeface at a time, so small labels need a separate change.",
   },
   reports: [
     {

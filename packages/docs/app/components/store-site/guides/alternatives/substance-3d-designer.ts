@@ -149,7 +149,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       intro:
         "MaterialCraft suits Designer users who want **familiar controls and a library of patterns to adapt**.",
       good: "**Your Designer habits carry over.** MaterialCraft’s guide describes how to search for a block, connect it and adjust it in a panel on the right.",
-      bad: "**Try a pattern at full size before you build on it.** A block that previews well can fail when you need a more detailed texture.",
+      bad: "**Some blocks fail at higher resolutions.** A pattern that previews well at a small size can stop with an error when you raise the resolution.",
       slides: [
         {
           src: "/store-preview/guides/substance-3d-designer/tile-graph-materialcraft.webp?v=273cd3dbfc",
@@ -163,7 +163,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Keep a backup of your Designer projects. Even a file that opens can lose your edits on the return trip.",
+          "Even a Designer project that opens in MaterialCraft can lose your edits and block connections on the way back.",
         good: [
           "**Your habits carry over.** MaterialCraft describes the same workflow: search for a block with the space bar, connect it and adjust it in the right panel.",
           "**Start with a library pattern.** Most patterns rendered cleanly, though some failed when we asked for a more detailed image.",
@@ -171,7 +171,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Some ready-made noises break at larger sizes.** A pattern that looks right in a small preview can fail when you increase the resolution.",
-          "**The project page shows an earlier library.** Check the current list before counting on a particular material.",
+          "**The project page shows an earlier library.** Its listing hasn’t kept up with the current set of materials.",
         ],
         quotes: [
           {
@@ -228,7 +228,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
     heading: "Can I bring my Designer projects?",
     table: {
       takeaway:
-        "**Take one copy to the new app and back** before you move a library.",
+        "**Only 4 of 12 Designer projects returned from MaterialCraft looking right.** Five lost edits and block connections, and Material Maker doesn’t open SBS files.",
       columns: ["Designer SBS in", "Back into Designer", "What to expect"],
       rows: [
         {
@@ -257,7 +257,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Work on a copy and keep the original SBS file with its resources folder.** Check the texture resolution when you reopen a project in Designer, as MaterialCraft can save a higher default size than the original.",
+    body: "**MaterialCraft can raise the saved texture resolution.** Two of our copies returned to Designer with finer detail because MaterialCraft saved 1024 pixels where the originals set no size (Designer defaults to 256 pixels).",
     evidence: {
       label: "Adobe on SBSAR files",
       href: "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/substance-graphs/publishing-substance-3d-asset-files-sbsar",

@@ -25,7 +25,7 @@ export const materialcraft: AppGuide = {
     ],
     bad: [
       "**Detailed materials can stop with an error.** Some blocks give up when a pattern gets too fine, and one person who went through the code found no setting to raise the limit.",
-      "**Keep the Designer original.** Some projects lost our changes on the way back, and others looked different even when the edit survived.",
+      "**Designer round trips aren’t reliable.** Five of 12 projects lost edits and block connections on return, and three more looked different even when edits survived.",
     ],
   },
   window: {
@@ -44,7 +44,7 @@ export const materialcraft: AppGuide = {
   body: "**You still connect blocks to build a material and see the result on a model.** You can turn a setting into a slider, but you can’t send those controls to Painter as an SBSAR file.",
   result:
     "For a simple wall or painted surface, MaterialCraft covers the whole job. You can build the pattern, see it on a model, adjust it with sliders and save the images a game or 3D app needs.",
-  snag: "Try a detailed pattern at the size you need before building the rest of the material. Some library blocks failed to render.",
+  snag: "**Some library blocks fail at higher resolutions.** 17 of 180 library items failed to render at 1024 pixels.",
   comparison: "Features",
   tradeoff:
     "**Choose Designer if you need to adjust a material in another app.** Its SBSAR files carry your sliders with them.\n\nMaterialCraft covers the basics with a large library of ready-made parts. Designer gives you more freedom with fonts.",
@@ -54,7 +54,7 @@ export const materialcraft: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Keep the original .sbs project and its resources folder together, and check a copy back in Designer.",
+        "**All 12 Designer projects opened, but only 4 returned looking right.** Five lost edits and block connections, and an .sbs file still needs its separate resources folder.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -76,7 +76,7 @@ export const materialcraft: AppGuide = {
         },
       ],
     },
-    body: "**Compare the edited copy with the original in Designer.** MaterialCraft’s makers don’t promise every change will transfer back, and some copies showed finer detail than the originals.",
+    body: "**MaterialCraft can change a project’s resolution on save.** Its makers don’t promise every edit transfers back, and two of our copies returned with finer detail because MaterialCraft saved 1024 pixels where the originals set none.",
     evidence: {
       label: "MaterialCraft’s file formats",
       href: "https://github.com/storytold/materialcraft/blob/v0.5.0/README.md",
@@ -87,7 +87,7 @@ export const materialcraft: AppGuide = {
       kind: "images",
       id: "ready-made-parts",
       heading: "Do I need to draw every tile by hand?",
-      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nFor a quicker start, try a library pattern. Render it at the size you plan to use before you commit to it.",
+      body: "**Build one tile and let the pattern repeat.** In this glazed pattern, one block changes the color of every tile and another softens the edges.\n\nYou can also start from a ready-made library pattern, though 17 of 180 failed to render at 1024 pixels.",
       images: [
         {
           label: "MaterialCraft, Mac editor",
@@ -115,7 +115,7 @@ export const materialcraft: AppGuide = {
         },
         {
           text: [
-            "The flat view is better for checking the pattern. For a final decision, try the finish on your own model under the lighting in your scene.",
+            "The flat view makes it easier to spot tiling repeats, while the 3D preview uses its own lighting rather than your final scene’s.",
           ],
         },
       ],
@@ -156,7 +156,7 @@ export const materialcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
+    "**Choose MaterialCraft if your game or scene needs finished images.** Only 4 of 12 Designer projects came back looking right, so it isn’t a safe round-trip editor for existing SBS libraries.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
     "Designer gives you more control over what happens after you share a material. Compare the 18 tools below, including which sliders still work in another app.",
   method: [
@@ -213,11 +213,11 @@ export const materialcraft: AppGuide = {
     "outside-fonts":
       "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning.",
     "sbs-projects":
-      "Work on a copy. All 12 projects opened, 7 came back to Designer with edits intact, and 4 matched the original look.",
+      "All 12 projects opened, 7 came back to Designer with edits intact, and 4 matched the original look (five lost edits and block connections).",
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":
-      "At 1024 pixels, 163 of 180 library items rendered on Mac. Check the ones you need before building a material around them.",
+      "163 of 180 library items rendered cleanly at 1024 pixels, and 17 failed.",
     "svg-artwork":
       "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures.",
     "image-export":

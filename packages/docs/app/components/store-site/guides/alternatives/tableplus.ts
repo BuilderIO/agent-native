@@ -41,7 +41,7 @@ export const tableplusAlternatives: AlternativesGuide = {
       bad: [
         "**The free version limits filters too.** TablePlus lists two advanced filters at a time. If you need to narrow the results further, write the conditions in SQL.",
         "**A query plan takes more work to read.** A visual plan is still a request in TablePlus. On PostgreSQL you can run EXPLAIN yourself and read the text it returns.",
-        "**Check your database first.** TablePlus doesn’t list Firebird or Teradata among its supported databases. DBeaver Community lists both.",
+        "**TablePlus doesn’t list Firebird or Teradata.** DBeaver Community lists both.",
       ],
       quotes: [
         {
