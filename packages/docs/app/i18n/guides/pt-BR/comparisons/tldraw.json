@@ -129,12 +129,12 @@
       "t": "Um fluxograma de acesso com link compartilhado no Excalidraw. O losango “Has access?” é arrastado para baixo com as três setas vinculadas acompanhando, e depois volta com desfazer ao ponto de partida."
     },
     "alt:tldraw:app:excalidraw.slides[1].alt": {
-      "h": "9eff4aec2802",
-      "t": "Duas caixas arredondadas selecionadas no Excalidraw. Clicar na amostra azul do traço deixa os dois contornos azuis, depois clicar em preto os devolve."
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "alt:tldraw:app:excalidraw.slides[1].clip.alt": {
-      "h": "9eff4aec2802",
-      "t": "Duas caixas arredondadas selecionadas no Excalidraw. Clicar na amostra azul do traço deixa os dois contornos azuis, depois clicar em preto os devolve."
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
     },
     "alt:tldraw:app:excalidraw.rev.good[0]": {
       "h": "f05d36298e70",

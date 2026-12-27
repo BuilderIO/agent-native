@@ -241,8 +241,8 @@
       "t": "**Oui, même si la sonie n'apparaît qu'après l'export.** Placez le maximiseur sur la piste master et abaissez son seuil pour augmenter le niveau.\n\nComme il n'y a aucune mesure de sonie en direct pendant le mixage, atteindre une cible demande un premier export, puis un ajustement si nécessaire."
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
-      "h": "2618d6e9b2c5",
-      "t": "Le maximiseur sur la piste master de SoundCraft, réglé sur un seuil de -5.5 dB"
+      "h": "1c60271b5cac",
+      "t": "La table de mixage de l’édition web de SoundCraft avec dix canaux. Dans le Maximizer du canal principal, le seuil est abaissé de 0 à −17 dB, puis ramené à 0."
     },
     "rev:soundcraft:story:podcast-loudness.credit[0]": {
       "h": "ccb21f20e016",

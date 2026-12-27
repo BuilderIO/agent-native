@@ -297,8 +297,8 @@
       "t": "Excel a regroupé les dates automatiquement. Les regrouper par mois dans GridCraft nous a donné les mêmes totaux sur Mac."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
-      "h": "76788e3c708f",
-      "t": "Un tableau croisé dynamique dans la version web de GridCraft, qui additionne les ventes par région et par mois, avec la liste des champs à côté"
+      "h": "84fff51e4b12",
+      "t": "Un PivotTable dans l’édition web de GridCraft avec des ventes fictives pour quatre régions. Déplacer Month de Rows vers Columns transforme la longue liste en un petit tableau avec une colonne par mois, puis Month revient à sa place."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
       "h": "b836dd101247",

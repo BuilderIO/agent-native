@@ -297,8 +297,8 @@
       "t": "Excel 能自动对日期进行分组。在 GridCraft 中按月分组后，我们在 Mac 上得到了相同的总计。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
-      "h": "76788e3c708f",
-      "t": "GridCraft 网页版按地区和月份汇总销售额的数据透视表，旁边显示字段列表"
+      "h": "84fff51e4b12",
+      "t": "GridCraft 网页版中的数据透视表，显示四个地区的虚构销量。把 Month 从“行”移到“列”，长列表就变成每个月一列的小表，然后再把 Month 移回去。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].detail": {
       "h": "b836dd101247",
