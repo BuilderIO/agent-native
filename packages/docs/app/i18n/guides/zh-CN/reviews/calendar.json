@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "未评级"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "我们为两款应用准备了包含 5,000 个虚构事件的测试，但在计时第一项任务之前在 Google Calendar 中停滞了。因此我们还没有可比较的计时结果。"
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "尚无公开评论。"
@@ -265,8 +257,8 @@
       "t": "未评级"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "我们为两款应用准备了包含 5,000 个虚构事件的测试，但在计时第一项任务之前在 Google Calendar 中停滞了。因此我们还没有可比较的计时结果。"
+      "h": "e88512fa32cb",
+      "t": "我们本地对 Agent-Native Calendar 和 Thunderbird 进行了计时。我们还没有完成与 Google Calendar 的单独测试。"
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "Agent-Native Calendar 的周视图，两个时区旁边有三个日程：Studio planning、Review new concepts 和 Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar 用 1.2 秒导入了 5,000 个事件。Thunderbird 花了近三分钟。**在 Agent-Native Calendar 里翻看五个月也更快。Thunderbird 查找五个事件稍快一些。"
     }
   }
 }

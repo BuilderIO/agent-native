@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيَّم"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "جهّزنا اختبارا بـ 5,000 حدث مختلق للتطبيقين، لكنه توقف في Google Calendar قبل أن نتمكن من قياس المهمة الأولى. لذا ليس لدينا أوقات للمقارنة بعد."
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "لم يُختبَر"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "لا مراجعات عمومية بعد."
@@ -265,8 +257,8 @@
       "t": "لم يُقيَّم"
     },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "جهّزنا اختبارا بـ 5,000 حدث مختلق للتطبيقين، لكنه توقف في Google Calendar قبل أن نتمكن من قياس المهمة الأولى. لذا ليس لدينا أوقات للمقارنة بعد."
+      "h": "e88512fa32cb",
+      "t": "قسنا توقيت Agent-Native Calendar وThunderbird محليًا. ولم ننهِ بعد اختبارًا منفصلًا مع Google Calendar."
     },
     "gr:reviews/calendar:Google Calendar:Performance.st": {
       "h": "51e3a01219f2",
@@ -495,6 +487,10 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "عرض الأسبوع في Agent-Native Calendar مع منطقتين زمنيتين إلى جانب ثلاثة أحداث، Studio planning وReview new concepts وDesign workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**استورد Agent-Native Calendar 5,000 حدث في 1.2 ثانية. استغرق Thunderbird قرابة ثلاث دقائق.** وكان التنقل عبر خمسة أشهر أسرع أيضًا في Agent-Native Calendar. وعثر Thunderbird على خمسة أحداث أسرع قليلًا."
     }
   }
 }
