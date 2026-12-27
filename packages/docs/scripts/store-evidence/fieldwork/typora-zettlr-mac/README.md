@@ -26,21 +26,21 @@ For each job we gave full credit through 100 ms above the faster median. We divi
 
 ## Results in milliseconds
 
-| App    | Job                                | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Median |
-| ------ | ---------------------------------- | ------: | ------: | ------: | ------: | ------: | ------: | -----: |
-| Typora | Cut the book and save              |    1869 |    1852 |    1857 |    1864 |    1854 |    1853 |  1855.5 |
-| Typora | Export as HTML                     |    1936 |    1936 |    1959 |    1946 |    1930 |    1951 |   1941 |
-| Typora | Export as PDF                      |    6204 |    6233 |    6231 |    6206 |    6209 |    6227 |   6218 |
-| Zettlr | Cut the book and save              |     244 |     240 |     240 |     242 |     237 |     240 |    240 |
-| Zettlr | Export as HTML                     |    2752 |    2767 |    2758 |    2778 |    2763 |    2764 |  2763.5 |
-| Zettlr | Export as PDF                      |    3721 |    3713 |    3701 |    3715 |    3734 |    3771 |   3718 |
+| App    | Job                   | Round 1 | Round 2 | Round 3 | Round 4 | Round 5 | Round 6 | Median |
+| ------ | --------------------- | ------: | ------: | ------: | ------: | ------: | ------: | -----: |
+| Typora | Cut the book and save |    1869 |    1852 |    1857 |    1864 |    1854 |    1853 | 1855.5 |
+| Typora | Export as HTML        |    1936 |    1936 |    1959 |    1946 |    1930 |    1951 |   1941 |
+| Typora | Export as PDF         |    6204 |    6233 |    6231 |    6206 |    6209 |    6227 |   6218 |
+| Zettlr | Cut the book and save |     244 |     240 |     240 |     242 |     237 |     240 |    240 |
+| Zettlr | Export as HTML        |    2752 |    2767 |    2758 |    2778 |    2763 |    2764 | 2763.5 |
+| Zettlr | Export as PDF         |    3721 |    3713 |    3701 |    3715 |    3734 |    3771 |   3718 |
 
-| Rounds included                           | Typora | Zettlr |
-| ----------------------------------------- | -----: | -----: |
-| All six                                   |  48.28 |  90.39 |
-| First three only                          |  48.21 |  90.39 |
-| Last three only                           |  48.39 |  90.45 |
-| All six, no 230 ms pause in the cut job   |  34.7  |  90.4  |
+| Rounds included                         | Typora | Zettlr |
+| --------------------------------------- | -----: | -----: |
+| All six                                 |  48.28 |  90.39 |
+| First three only                        |  48.21 |  90.39 |
+| Last three only                         |  48.39 |  90.45 |
+| All six, no 230 ms pause in the cut job |   34.7 |   90.4 |
 
 Typora grades D and Zettlr grades A in every set of rounds. No letter changes when any one round is left out (Typora stays between 48.24 and 48.34, Zettlr between 90.31 and 90.47).
 
