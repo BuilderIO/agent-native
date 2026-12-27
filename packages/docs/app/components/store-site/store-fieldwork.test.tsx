@@ -1583,6 +1583,25 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
   );
 });
 
+it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grades", () => {
+  const guide = alternatives.find((page) => page.slug === "photoshop");
+  assert(guide);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  const trial = fieldwork?.additionalTrials?.find((t) => t.apart);
+  assert(trial);
+  const apps = ["Photoshop", "GIMP", "PhotoCraft"];
+  expect(trial.runs.map(({ app }) => app)).toEqual(apps);
+  const scores = speedRatios(apps, trial).map((ratio) => ratio && 100 / ratio);
+  expect(scores[0]).toBe(100);
+  expect(scores[1]).toBeCloseTo(55.22, 2);
+  expect(scores[2]).toBeCloseTo(54.88, 2);
+  expect(originalScores.performance).toBe(100);
+  const speed = (app: string) =>
+    rows.find((row) => row.app === app)?.performance;
+  expect(speed("GIMP")).toBeCloseTo(100, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
+});
+
 it("keeps launch and the excluded saves separate from the three-editor study", () => {
   // oracle-change: Saving is too quick for the page, so this reads the recorded runs.
   const extra = recordedFieldwork("photoshop")?.additionalTrials ?? [];
