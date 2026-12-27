@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:mail:tradeoff": {
-      "h": "b6b741fb02ad",
-      "t": "**Gmail bietet Filter, einen Lesebereich, eigene Smartphone-Apps und Offline-E-Mails in Chrome.** Einige dieser Funktionen musst du aktivieren. Außerdem fasst Gmail lange Unterhaltungen in manchen Sprachen kostenlos zusammen.\n\nEin Fragezeichen bei Agent-Native Mail bedeutet, dass wir die Funktion nicht bestätigt haben. Die Angaben zu Gmail stammen aus den Google-Hilfeseiten."
+      "h": "a0c25773b01f",
+      "t": "**Gmail bietet Filter, einen Lesebereich, eigene Smartphone-Apps und Offline-E-Mails in Chrome.** Einige dieser Funktionen müssen Sie aktivieren. Außerdem fasst Gmail lange Unterhaltungen in manchen Sprachen kostenlos zusammen.\n\nEin Fragezeichen bei Agent-Native Mail bedeutet, dass wir diese Funktion noch nicht bestätigt haben. Die Angaben zu Gmail stammen aus den Hilfeseiten von Google. Ob Agent-Native Mail eine Smartphone-App, Offline-E-Mails oder mehrere Konten in einer Liste bietet, haben wir noch nicht bestätigt."
     },
     "rev:mail:takeaway": {
       "h": "9164607ee1f8",
@@ -53,8 +53,8 @@
       "t": "Agent-Native Mail ist ein übersichtlicherer Posteingang für dein bestehendes Gmail-Konto. Du kannst mit der Tastatur durch Unterhaltungen navigieren. Erfahre, was es kann und was nicht, im Vergleich zu Gmail."
     },
     "rev:mail:v.intro": {
-      "h": "d4a91b5999cb",
-      "t": "**Probiere Agent-Native Mail aus, wenn du eine übersichtlichere Ansicht für ein Gmail-Konto möchtest.** Du kannst deine Adresse behalten, aber wenn du eine andere App verbindest, gibst du ihr Zugriff auf deine E-Mails.\n\nWir entwickeln Agent-Native Mail.\n\nDiese Bewertung behandelt die neuere Web-App, die von der älteren Open-Source-Version getrennt ist."
+      "h": "f499dac5a148",
+      "t": "Agent-Native Mail ist ein früher Posteingang für Ihr bestehendes Gmail-Konto. Wir entwickeln die App. **Reicht eine übersichtlichere Liste für Ihre E-Mails, oder brauchen Sie Gmail weiterhin daneben?**"
     },
     "rev:mail:v.good[0]": {
       "h": "b9e5fbe29f28",

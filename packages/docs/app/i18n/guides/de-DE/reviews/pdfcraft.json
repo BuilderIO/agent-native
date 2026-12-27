@@ -41,8 +41,8 @@
       "t": "PdfCraft deckt Lesen, Kommentieren und Neuanordnen von Seiten ab, **kann aber keinen vertrauenswürdigen Signaturzeitstempel hinzufügen**, wie Acrobat es kann, und auch nicht ohne separate App direkt von einem Papierscanner scannen."
     },
     "rev:pdfcraft:takeaway": {
-      "h": "efd0765907d1",
-      "t": "**Wählen Sie PdfCraft zum Lesen, Kommentieren und Organisieren von Seiten.** Prüfen Sie eine gespeicherte Kopie und versuchen Sie zu drucken, bevor Sie Papierkopien brauchen.\n\n**Behalten Sie Acrobat für vertrauenswürdige Zeitstempel.** Adobe erklärt, wie Sie einen hinzufügen, aber prüfen Sie vor dem Abonnieren die Kündigungsbedingungen.\n\n**Verwenden Sie für sensible Schwärzungen ein anderes Werkzeug.** Ein schwarzer Balken auf der Seite kann ein Wort verdecken, das noch in der Datei steht."
+      "h": "d467a0732346",
+      "t": "**Wählen Sie PdfCraft zum Lesen, Ausfüllen einfacher Formulare und Organisieren von Seiten.** Sie können Dateien zusammenführen, Seiten neu anordnen und Kommentare hinzufügen.\n\nWenn Sie ein Wort ändern, kann sich das Layout verschieben. Prüfen Sie die gespeicherte Kopie und versuchen Sie zu drucken, bevor Sie Papierkopien benötigen.\n\n**Behalten Sie Acrobat für vertrauenswürdige Zeitstempel.** Adobe erklärt, wie Sie einen hinzufügen. Prüfen Sie vor dem Abschluss eines Abonnements jedoch die Kündigungsbedingungen.\n\n**Verwenden Sie für sensible Schwärzungen ein anderes Tool.** Ein schwarzer Balken auf der Seite kann ein Wort verdecken, das sich noch in der Datei befindet."
     },
     "rev:pdfcraft:activity": {
       "h": "d394e115e481",
@@ -53,8 +53,8 @@
       "t": "PdfCraft ist ein kostenloser PDF-Editor zum Zusammenfügen von Dateien, Neuanordnen von Seiten und Ausfüllen von Formularen. Als wir ein Wort änderten, verschob sich das Layout. Außerdem blieb verborgener Text nach dem Schwärzen erhalten."
     },
     "rev:pdfcraft:v.intro": {
-      "h": "3d1a0c0af966",
-      "t": "**PdfCraft ist ein kostenloser PDF-Editor für alle, die Dokumente zusammenführen, Formulare ausfüllen und Seiten neu anordnen.** Beim Ändern von Text ist er weniger zuverlässig, und wir würden ihm nicht vertrauen, sensible Informationen zu entfernen."
+      "h": "5977d1e925ac",
+      "t": "PdfCraft ist ein kostenloser Editor zum Zusammenstellen von PDFs und Ausfüllen von Formularen. Wenn Sie einen Namen schwärzen, **kann jemand ihn noch in der Datei finden**?"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "7df1cbe888ac",

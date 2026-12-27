@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "21221a6672c1",
-      "t": "Probiere DeckCraft aus, um eine bestehende PowerPoint-Präsentation zu aktualisieren, Google Slides, um im Team zu bearbeiten, oder Open Slide, um mit einem Coding-Agenten einen neuen Foliensatz zu entwerfen. **Behalte PowerPoint, wenn deine Präsentation Videos oder komplexe Animationen enthält.**"
+      "h": "b73153c11997",
+      "t": "Ihr nächster Vortrag beginnt mit der PowerPoint-Präsentation vom letzten Jahr. Bevor Sie den Editor wechseln, sollten Sie wissen, **welche Videos und Animationen weiterhin funktionieren**."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -488,13 +488,53 @@
       "h": "d2cff8144ba1",
       "t": "Open-Slide-Bild: unsere Agent-Native-Version."
     },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal umfasst die Desktopversion von PowerPoint für $9.99 pro Monat oder $99.99 pro Jahr. **PowerPoint im Web ist kostenlos.** Geprüft im Dezember 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "Alternativen zu PowerPoint vergleichen"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Eine NASA-Galaxienfolie in PowerPoint für Mac, mit Menüband oben und Miniaturansichten links"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Eine Galaxienfolie aus einem NASA-Vortrag in PowerPoint für Mac, mit Menüband oben, Miniaturansichten links und Notizen darunter."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Das Titelblatt des NASA-Vortrags in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Der Titel der ausgewählten Galaxienfolie in PowerPoint für Mac, mit der Schriftart im Menüband."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Alle 31 Folien der NASA-Präsentation als Raster in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Die Registerkarte „Übergänge“ in PowerPoint für Mac, mit „Verblassen“ für die Galaxienfolie ausgewählt."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "für eine vollständige kostenlose Office-Suite, die PowerPoint-Dateien öffnet"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "für ausgefeilte Vorträge auf einem Mac, iPhone oder iPad"
+    },
     "cmp:powerpoint:gridIntro": {
       "h": "077e1532dfd4",
       "t": "DeckCraft behält die vertrauten PowerPoint-Werkzeuge bei, während Google Slides dem Team ermöglicht, in einer gemeinsamen Datei zu arbeiten. Googles Funktionsbewertungen stammen aus den Hilfeseiten.\n\n**Open Slide hat keinen PowerPoint-Importer.** Beginne mit einem leeren Foliensatz oder mit Folien, die dein Coding-Agent als Code schreibt."
     },
     "cmp:powerpoint:takeaway": {
-      "h": "7537bcda038d",
-      "t": "Bleib bei PowerPoint, wenn du auf Videos angewiesen bist. Für gelegentliche Präsentationen kannst du zuerst die kostenlose Webversion ausprobieren.\n\n**Wähle DeckCraft für bestehende Präsentationen, die du auf deinem eigenen Computer bearbeitest.** Übe vorher, da einige Folien Symbole verloren haben oder ihr Layout verändert wurde.\n\nWähle Google Slides für einen gemeinsam genutzten Entwurf. Prüfe eingebettete Diagramme und Videos, bevor du wechselst.\n\nWähle Open Slide für eine neue Präsentation, wenn du bereits einen Coding-Agenten nutzt und keine alten Folien importieren musst."
+      "h": "c85396617e66",
+      "t": "Bleiben Sie bei PowerPoint, wenn Sie auf Videos oder komplexe Animationen angewiesen sind. Für gelegentliche Vorträge probieren Sie zuerst die kostenlose Webversion aus.\n\n**Wählen Sie DeckCraft für bestehende Präsentationen, die Sie auf Ihrem eigenen Computer bearbeiten.** Halten Sie den Vortrag vorher einmal durch, denn bei einigen Folien fehlten Symbole oder das Layout änderte sich.\n\nWählen Sie Google Slides für einen gemeinsam bearbeiteten Entwurf. Prüfen Sie eingebettete Diagramme und Videos, bevor Sie wechseln.\n\nWählen Sie Open Slide für einen neuen Vortrag, wenn Sie bereits einen Coding-Agenten verwenden und keine alten Folien importieren müssen."
     },
     "cmp:powerpoint:method": {
       "h": "78e6fe759111",

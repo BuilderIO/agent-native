@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "48373d21c35f",
-      "t": "**NoteCraft eignet sich für alle, die OneNotes Notizbücher und Abschnitte in Ordnern ablegen möchten, die sich sichern lassen.** Probieren Sie AFFiNE für ein neues Projekt mit Skizzen und Text aus oder bleiben Sie bei OneNote, wenn Sie Notizbücher teilen oder auf präzise Stiftstriche angewiesen sind."
+      "h": "c022baf2d02f",
+      "t": "Eine Unterstreichung auf einer Vorlesungsfolie kann auf ein einzelnes Wort hinweisen. Wenn Sie Ihre OneNote-Notizbücher in eine andere App verschieben, **bleiben Ihre Stiftmarkierungen an Ort und Stelle**?"
     },
     "alt:onenote:overview": {
       "h": "a3b47bcdb58d",
@@ -368,13 +368,25 @@
       "h": "24896010701e",
       "t": "AFFiNE hat keine in Abschnitte aufgeteilten Notizbücher. Probieren Sie ihn mit einer Kopie aus und erwarten Sie, die Reihenfolge mit Ordnern, Tags und Links neu aufzubauen."
     },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "t": "**OneNote für das Web ist mit einem Microsoft-Konto kostenlos.** Stand: Dezember 2026."
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Alternativen zu Microsoft OneNote ansehen"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "OneNote für Mac mit handschriftlichen Notizen rund um ein Kolibri-Diagramm"
+    },
     "cmp:onenote:gridIntro": {
       "h": "a4db40791f55",
       "t": "NoteCraft kann OneNote-Notizbücher importieren, aber **Bilder und Stiftstriche können sich beim Umzug verändern**. AFFiNE bezeichnet den OneNote-Import als experimentell."
     },
     "cmp:onenote:takeaway": {
-      "h": "45269439bac0",
-      "t": "Wählen Sie NoteCrafts Desktop-App, wenn Sie alte Notizbücher öffnen und die Seiten als Dateien speichern möchten. **Bewahren Sie die Originale auf, bis Sie der Kopie vertrauen.**\n\nWählen Sie AFFiNE für ein neues Projekt, das Schreiben und Skizzen verbindet. Bleiben Sie bei OneNote, wenn Sie Handschrift oder geteilte Notizbücher brauchen.\n\nFragen Sie bei Ihrer Schule oder Ihrem Arbeitgeber nach, bevor Sie eine Kopie eines Notizbuchs mitnehmen, das ihnen gehört."
+      "h": "4a6ee144c929",
+      "t": "Wählen Sie die Desktop-App von NoteCraft, um alte Notizbücher zu öffnen und die Seiten in Ordnern zu speichern, die Sie sichern können. **Behalten Sie die Originale, bis Sie der Kopie vertrauen.**\n\nWählen Sie AFFiNE für ein neues Projekt, das Texte und Skizzen verbindet. Behalten Sie OneNote für gemeinsam genutzte Notizbücher oder wenn Stiftmarkierungen genau an der Stelle bleiben müssen, an der Sie sie platziert haben.\n\nFragen Sie bei Ihrer Schule oder Ihrem Arbeitgeber nach, bevor Sie eine Kopie eines Notizbuchs mitnehmen, das ihnen gehört."
     },
     "cmp:onenote:method": {
       "h": "720cbf47a36e",

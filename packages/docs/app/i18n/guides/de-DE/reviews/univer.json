@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · Univer Sheets 1.6.3 · Vergleich mit Microsoft Excel"
     },
     "rev:univer:intro": {
-      "h": "f4d4a9493aec",
-      "t": "Univer Sheets bringt eine Tabellenkalkulation in deine Web-App. Hier erfährst du, was kostenlos ist und **für welche Excel-Funktionen für den Alltag du bezahlen müsstest**."
+      "h": "53eec498a36d",
+      "t": "Mit Univer Sheets können Sie eine Tabellenkalkulation in Ihre App integrieren. Bei einem Angebotsformular hängt **der Unterschied zwischen kostenlos und kostenpflichtig** möglicherweise davon ab, was Ihre Kunden herunterladen möchten."
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
@@ -45,8 +45,8 @@
       "t": "Die kostenlose Version von Univer Sheets bietet **Formeln, Sortieren, Filtern, Kommentare und Farbvorgaben**. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit gibt es in der kommerziellen Version.\n\nEntwickler können Plugins für Univer schreiben, aber Excel-Makros lassen sich damit nicht ausführen. Wenn Sie Excel-Dateien einfach kostenlos öffnen möchten, probieren Sie LibreOffice Calc, GenOffice Sheets oder GridCraft aus."
     },
     "rev:univer:takeaway": {
-      "h": "fd6f115f1df6",
-      "t": "**Wählen Sie Univer Sheets, wenn Sie eine App entwickeln, in der Nutzer mit Zeilen und Zahlen arbeiten sollen.** Ein Angebotsformular, eine Preisliste oder ein Bestellformular eignen sich gut dafür.\n\nPlanen Sie die Kosten für die kommerzielle Version ein, wenn Nutzer Diagramme oder Excel-Dateien erwarten.\n\n**Bleiben Sie bei Excel, wenn Sie einfach eine Tabellenkalkulation brauchen.** Univer führt das Öffnen und Speichern von Excel-Dateien als kostenpflichtige Funktionen auf.\n\nWenn Sie nicht mehr für Excel bezahlen möchten, lesen Sie zuerst unseren Leitfaden zu Excel-Alternativen."
+      "h": "f8a09f7fbbf0",
+      "t": "**Wählen Sie Univer Sheets, wenn Sie eine App entwickeln und Nutzer darin mit Zeilen und Zahlen arbeiten sollen.** Ein Angebotsformular, eine Preisliste oder ein Bestellformular eignen sich gut dafür.\n\nPlanen Sie ein kommerzielles Abo ein, wenn Sie Diagramme benötigen oder Excel-Dateien öffnen und speichern möchten. Kostenpflichtige Tarife beginnen bei $99 pro Monat.\n\n**Bleiben Sie bei Excel, wenn Sie einfach nur eine Tabellenkalkulation benötigen.**\n\nWenn Sie nicht mehr für Excel bezahlen möchten, lesen Sie zunächst unseren Leitfaden zu Excel-Alternativen."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -57,8 +57,8 @@
       "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
     },
     "rev:univer:v.intro": {
-      "h": "15e9c5a3e928",
-      "t": "**Univer Sheets ist ein kostenloser Tabelleneditor, den Entwickler in eine App integrieren können.** Er eignet sich für Preislisten, Angebote und Bestellformulare. Zum Öffnen und Speichern von Excel-Dateien ist jedoch ein kommerzieller Tarif ab $99 pro Monat erforderlich."
+      "h": "53eec498a36d",
+      "t": "Mit Univer Sheets können Sie eine Tabellenkalkulation in Ihre App integrieren. Bei einem Angebotsformular hängt **der Unterschied zwischen kostenlos und kostenpflichtig** möglicherweise davon ab, was Ihre Kunden herunterladen möchten."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",

@@ -37,12 +37,12 @@
       "t": "Funciones"
     },
     "rev:qcad:tradeoff": {
-      "h": "97a2a1a006db",
-      "t": "**La edición gratuita es más adecuada para un solo dibujo.** Puede recortar bordes, aplicar un sombreado a un anillo y girar copias alrededor de un centro. QCAD incluye las referencias a otros dibujos, los estilos de acotación con nombre y las ventanas gráficas de hoja en Professional. Si su plano depende de archivos vinculados, pida una copia independiente. Muchas de las funciones que faltan son herramientas de AutoCAD para trabajos en 3D, tablas vinculadas y proyectos con muchas hojas. Para un plano de planta o una pieza plana, fíjese primero en las capas, los bloques, las referencias a objetos y DXF."
+      "h": "e10e70c212b1",
+      "t": "**La edición gratuita es ideal para dibujos sencillos.** Puede recortar bordes, rayar un anillo y girar copias alrededor de un centro.\n\nQCAD incluye las referencias a otros dibujos, los estilos de cota con nombre y las ventanas gráficas de presentación en Professional. Si su proyecto depende de archivos vinculados, pida una copia independiente.\n\nMuchas de las funciones que faltan son herramientas de AutoCAD para trabajar en 3D, tablas vinculadas y proyectos con muchas presentaciones. Para un plano o una pieza plana, fíjese primero en las capas, los bloques, las referencias a objetos y DXF."
     },
     "rev:qcad:takeaway": {
-      "h": "6fc7dee7986e",
-      "t": "**Usa QCAD Community para dibujos DXF independientes y PDF de una sola página.** Puedes escribir coordenadas, repetir detalles y ajustar la escala por tu cuenta.\n\nSu nota en Funciones refleja la comparación con AutoCAD, incluido el modelado 3D y los conjuntos de planos. Para un plano 2D sencillo, puedes prescindir de esas funciones.\n\n**Quédate con AutoCAD para trabajos que deban entregarse en DWG.** Si los símbolos tienen números de pieza o el dibujo incluye varios diseños, comprueba ambos en la aplicación donde se recibirá antes de cambiarte."
+      "h": "6fa355f90b72",
+      "t": "**Use QCAD Community para dibujos DXF independientes y PDF de una sola hoja.** Puede introducir coordenadas, repetir detalles y ajustar la escala por su cuenta.\n\nLa compatibilidad con DWG y los vínculos a otros dibujos desaparecen cuando termina la prueba de Professional.\n\nSu nota en Funciones refleja la comparación con AutoCAD, incluido el modelado 3D y los conjuntos de presentaciones. Puede prescindir de ello para un plano 2D sencillo.\n\n**Mantenga AutoCAD para los trabajos que deban entregarse en DWG.** Si los símbolos incluyen números de pieza o el dibujo tiene varias presentaciones, compruebe ambos en la aplicación de destino antes de cambiarse."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",
@@ -53,8 +53,8 @@
       "t": "QCAD Community es una aplicación gratuita de dibujo técnico en 2D para planos DXF y PDF a escala. Siga usando AutoCAD si sus clientes necesitan archivos DWG o diseños de hojas editables."
     },
     "rev:qcad:v.intro": {
-      "h": "d235f51bd5bc",
-      "t": "**QCAD Community es una aplicación gratuita de dibujo técnico 2D para crear planos DXF precisos y PDF de una sola página.** Si necesitas archivos DWG o dibujos enlazados, la versión de prueba de Professional incluye herramientas que perderás cuando termine."
+      "h": "f30699e7b9fd",
+      "t": "QCAD le permite dibujar planos 2D precisos e imprimirlos a escala. **¿Qué herramientas puede seguir usando gratis** cuando termine la prueba de Professional?"
     },
     "rev:qcad:v.good[0]": {
       "h": "a5fb853fda42",
@@ -517,8 +517,8 @@
       "t": "QCAD Community puede combinar dibujos desde la línea de comandos, pero no tiene ninguna herramienta que resalte las diferencias."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk ofrece AutoCAD por $2,095 al año o $260 al mes para una licencia de EE. UU., con una prueba de 15 días. Consultado en diciembre de 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD cuesta **$2,095 al año o $260 al mes** para un puesto en EE. UU., con una prueba de 15 días. Comprobado en diciembre de 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

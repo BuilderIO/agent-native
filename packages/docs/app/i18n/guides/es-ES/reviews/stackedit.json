@@ -53,8 +53,8 @@
       "t": "StackEdit es un editor gratuito de Markdown que funciona en el navegador y muestra el texto junto a la página terminada. Typora se diferencia cuando trabajas con documentos largos e imágenes guardadas junto al texto."
     },
     "rev:stackedit:v.intro": {
-      "h": "4fb29b574e7a",
-      "t": "**StackEdit va bien para una publicación breve que puedas terminar en una pestaña del navegador.** Guarda el original de cualquier texto más largo.\n\nLos archivos de más de unos 250,000 caracteres pueden perder el final, y guardar una copia no recuperará el texto que falta."
+      "h": "a968fbe54391",
+      "t": "StackEdit es un editor de Markdown gratuito que funciona en el navegador y muestra la página terminada junto al texto. Es práctico para una publicación rápida. Si es larga, **hay que revisar el último párrafo**."
     },
     "rev:stackedit:v.good[0]": {
       "h": "e3017edfc008",
@@ -69,8 +69,8 @@
       "t": "**Puedes escribir ecuaciones junto al texto.** La extensión de matemáticas de StackEdit convierte los comandos LaTeX en fórmulas en la vista previa."
     },
     "rev:stackedit:v.bad[0]": {
-      "h": "0d472d8cc425",
-      "t": "**Los archivos largos pueden perder el final.** Los documentos tienen un límite de 250,000 caracteres, así que comprueba el último párrafo antes de sustituir el original."
+      "h": "0092a1f5e47d",
+      "t": "**Los archivos largos pueden perder el final.** Los documentos tienen un límite de 250,000 caracteres, así que revise el último párrafo antes de sustituir el original. Una copia guardada no recuperará el texto que falta."
     },
     "rev:stackedit:v.bad[1]": {
       "h": "9bb4c85a5a28",
@@ -360,6 +360,26 @@
       "h": "0334991a353c",
       "t": "para notas enlazadas, si no le importa que sea de código abierto"
     },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "En Linux, **Zettlr recortó el libro y lo guardó más rápido, mientras que MarkText exportó HTML y PDF más rápido.** Zettlr lo recortó y guardó en unos 0.3 segundos, frente a unos 3.6 en MarkText. MarkText exportó HTML en menos de medio segundo, frente a unos 4.6 en Zettlr, y PDF en unos 1.8 segundos, frente a unos 5.7 en Zettlr. En ambas exportaciones, cada aplicación conservó todas las letras del libro; tras el recorte, solo quedó la última línea del libro, tal como estaba previsto."
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "MarkText y Zettlr en Linux, tres rondas cada uno. Typora no se incluyó en esta prueba."
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "El 26 de diciembre de 2026, medimos MarkText 0.24.0 y Zettlr 4.11.1 en un ordenador con Linux (Ubuntu 24.04, 8 CPU virtuales y 16 GB de memoria). Ambos usaron versiones oficiales para Linux, sin cuenta ni inicio de sesión. Zettlr usó el Pandoc incluido, y MarkText necesitó una biblioteca adicional del sistema para iniciarse. Usamos el mismo libro en Markdown en ambas aplicaciones, el texto de Moby-Dick con dos líneas añadidas, de 1,828,228 bytes, y tres rondas con cada una. La aplicación inicial se alternó en cada ronda. Para cada tarea, cuenta el tiempo intermedio, con una décima de segundo por tarea sin deducción, y solo se incluye una tarea si al menos una aplicación tardó un segundo o más. Para el recorte, se selecciona todo salvo una línea final End y luego se corta y se guarda, con la misma pausa fija de 230 ms entre las teclas de cortar y guardar en ambas aplicaciones; las letras son las mismas al descontar esa pausa. La exportación HTML usa la función de exportación HTML propia de cada aplicación, y la de PDF usa el perfil Simple PDF de Zettlr y la exportación PDF de MarkText. El cronómetro de cada exportación empieza con el último clic. Después espera un segundo más para confirmar que el archivo terminado ha dejado de cambiar, y ese segundo se descuenta de cada tiempo de exportación. El cronómetro buscó el archivo por primera vez 0.3 segundos después del clic, así que una exportación más corta seguiría registrando al menos ese tiempo; por eso, el tiempo de HTML de MarkText podría ser inferior al indicado. Comparamos el contenido de cada archivo exportado con el libro: todas las letras en el mismo orden, incluido el número del capítulo que Pandoc escribe como numeración de lista."
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "Solo se midieron MarkText y Zettlr en Linux. Typora no se incluyó en esta prueba, así que aquí no tiene nota de velocidad."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada ejecución"
+    },
     "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
       "h": "76e6ee85709f",
       "t": "¿Puede exportar varios capítulos como un solo documento?"
@@ -375,46 +395,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "Cómo configurar un proyecto en Zettlr"
-    },
-    "hl:stackedit[0].text": {
-      "h": "c9338d31988f",
-      "t": "StackEdit se ha convertido en mi herramienta principal para escribir notas en Markdown. Es una pequeña PWA gratuita fantástica, sencilla y que cumple su cometido."
-    },
-    "hl:stackedit[0].source": {
-      "h": "a19bd6d1c9ee",
-      "t": "Hacker News, 2022"
-    },
-    "hl:stackedit[1].text": {
-      "h": "6275e1b5d7a0",
-      "t": "…basado en el navegador, fácil de usar y de sincronizar con repositorios de git. Tomo notas de las sesiones de mi grupo de D&D y se convierten automáticamente en GitHub Pages."
-    },
-    "hl:stackedit[1].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
-    },
-    "hl:stackedit[2].text": {
-      "h": "50d8bf44ac50",
-      "t": "Me encanta StackEdit. Se sincroniza con Google Drive y es compatible con Markdown, varias carpetas y carpetas dentro de otras carpetas."
-    },
-    "hl:stackedit[2].source": {
-      "h": "79d55aa63f58",
-      "t": "Hacker News, 2018"
-    },
-    "hl:stackedit[3].text": {
-      "h": "e074792642c6",
-      "t": "…dejé de usarlo por los errores al intentar editar desde el móvil. Y prácticamente lo han abandonado durante los últimos 2 años…"
-    },
-    "hl:stackedit[3].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
-    },
-    "hl:stackedit[4].text": {
-      "h": "80495703bae9",
-      "t": "Ya no se desarrolla y me he encontrado con muchos errores."
-    },
-    "hl:stackedit[4].source": {
-      "h": "449545b8d69d",
-      "t": "Hacker News, 2017"
     },
     "gr:reviews/stackedit:StackEdit:Performance.s": {
       "h": "851d61e668e5",

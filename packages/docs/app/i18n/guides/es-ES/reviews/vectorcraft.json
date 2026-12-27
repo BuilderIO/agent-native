@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 · VectorCraft 0.25.3, versión web Get instala"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Quienes usan Illustrator reconocerán las herramientas, los paneles y los controles de Pathfinder. Lo más difícil es enviarle a alguien un dibujo que pueda seguir editando en Illustrator."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft es una aplicación de dibujo gratuita para crear logotipos, iconos y letras. **¿Qué parte del dibujo sigue siendo editable** cuando un cliente lo abre en Illustrator?"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
@@ -57,8 +57,8 @@
       "t": "VectorCraft es una aplicación de dibujo gratuita y de código abierto, con una distribución, herramientas y atajos similares a los de Illustrator para crear logotipos, iconos, carteles y mapas. Sus creadores dicen que abre muchos archivos .ai, pero puede que las capas y los efectos dinámicos no se conserven al volver a guardar en .ai."
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "VectorCraft es una aplicación de dibujo gratuita para crear logotipos, iconos, carteles y mapas. **Elígela si puedes entregar un PDF o SVG** y conserva Illustrator si el cliente espera archivos .ai editables."
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft es una aplicación de dibujo gratuita para crear logotipos, iconos y letras. **¿Qué parte del dibujo sigue siendo editable** cuando un cliente lo abre en Illustrator?"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -375,30 +375,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 con la mariposa calcada y una zona marrón en la parte superior del ala"
-    },
-    "hl:vectorcraft[0].text": {
-      "h": "bae440e98ad3",
-      "t": "Pasé más de una década buscando una alternativa a Illustrator. La memoria muscular y los flujos de trabajo concretos acabaron imponiéndose. VectorCraft se le parece muchísimo."
-    },
-    "hl:vectorcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[1].text": {
-      "h": "50597c75d37c",
-      "t": "Cuesta mucho imaginar volver a usar Inkscape después de probar VectorCraft."
-    },
-    "hl:vectorcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:vectorcraft[2].text": {
-      "h": "6d5ec5c868f2",
-      "t": "El manejo de las fuentes variables es pésimo. Por ahora no hay controles deslizantes."
-    },
-    "hl:vectorcraft[2].source": {
-      "h": "0e606e5ba20f",
-      "t": "Signs101, 2026"
     }
   }
 }

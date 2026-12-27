@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · OpenCode 2.6.7 y Claude Code 2.1.355 · Terminal y escritorio"
     },
     "rev:opencode:intro": {
-      "h": "31f86f8759a2",
-      "t": "OpenCode es un agente de programación gratuito y de código abierto para quienes quieren elegir el modelo para cada tarea, ya sea local o alojado, en el terminal o en el escritorio. El principal motivo para pensárselo es la configuración de la que usted se encarga: las instrucciones del proyecto, los permisos y cualquier ordenador donde se ejecute son responsabilidad suya, a diferencia de las tareas que Anthropic aloja para Claude Code."
+      "h": "f75ac8fac26b",
+      "t": "OpenCode es un agente de programación gratuito que le permite usar su propio proveedor de IA, local o alojado. **¿Qué gana al elegir usted mismo el modelo y de qué configuración tendrá que encargarse?**"
     },
     "rev:opencode:choice": {
       "h": "23c8f5e61967",
@@ -41,8 +41,8 @@
       "t": "Funciones: ¿puede OpenCode sustituir a Claude Code?"
     },
     "rev:opencode:tradeoff": {
-      "h": "2dc5cc26933f",
-      "t": "Ambos desarrolladores documentan las instrucciones del proyecto, los permisos, las habilidades y los agentes auxiliares. **La mayor diferencia para el trabajo nocturno es quién mantiene un ordenador en funcionamiento.** Anthropic aloja las tareas programadas en la nube de Claude Code.\n\nLas tareas programadas de escritorio y /loop necesitan que su ordenador esté encendido. El servidor de OpenCode puede ejecutarse en otro lugar si le da acceso al proyecto."
+      "h": "d94f1c48304e",
+      "t": "Ambos desarrolladores documentan instrucciones para proyectos, permisos, habilidades y agentes auxiliares. **La mayor diferencia para el trabajo nocturno es quién mantiene un ordenador encendido.** Anthropic aloja las tareas programadas en la nube de Claude Code.\n\nLas tareas programadas de escritorio y /loop requieren que su ordenador esté encendido. El servidor de OpenCode puede ejecutarse en otro lugar si le da acceso al proyecto. Con OpenCode, usted se encarga de las instrucciones del proyecto, los permisos y el ordenador donde se ejecuta."
     },
     "rev:opencode:takeaway": {
       "h": "f9e16d4f18f9",
@@ -583,38 +583,6 @@
     "orig:claude-code:st:opencode-review.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:opencode[0].text": {
-      "h": "7e4c9a4bf4d4",
-      "t": "Uso opencode con modelos locales Qwen 3.6 o GLM 4.7, ejecutados en llama.cpp, y estoy muy contento con ellos para muchas tareas de programación y análisis de código."
-    },
-    "hl:opencode[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[1].text": {
-      "h": "2a32ed584c4b",
-      "t": "Solo uso los modelos gratuitos de OpenCode y, de vez en cuando, pago una suscripción de 20$ a OpenAi o Anthropic. Y consigo productos completos y funcionales."
-    },
-    "hl:opencode[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[2].text": {
-      "h": "19cd7d8ea04b",
-      "t": "Antes usaba OpenCode para acceder a la API, pero hay demasiados problemas sin resolver y otros tantos bastante raros. Me cansé de buscarles soluciones y me pasé a Oh my Pi."
-    },
-    "hl:opencode[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:opencode[3].text": {
-      "h": "2618a4cab086",
-      "t": "La última vez que probé OpenCode fue en un VPS pequeño que dejó de responder cuando OpenCode intentó consumir más de 2GB de RAM al iniciarse."
-    },
-    "hl:opencode[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/opencode:Claude Code:Compatibility.s": {
       "h": "5883fa868369",

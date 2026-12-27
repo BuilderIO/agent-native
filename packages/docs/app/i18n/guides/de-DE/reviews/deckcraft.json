@@ -41,8 +41,8 @@
       "t": "**Üben Sie jede Folie, auf der etwas Schritt für Schritt eingeblendet wird.** In der Dokumentation von DeckCraft sind nur einige der Animationseffekte von PowerPoint aufgeführt.\n\nDer Leitfaden von DeckCraft beschreibt einen MCP-Server, mit dem ein Coding-Agent Folien bearbeiten kann. Bleiben Sie bei PowerPoint, wenn Sie Änderungen mit Makros automatisieren, denn DeckCraft kann keine .pptm-Präsentationen öffnen."
     },
     "rev:deckcraft:takeaway": {
-      "h": "d6e194bb2946",
-      "t": "**Wählen Sie DeckCraft, wenn Sie Ihre Vorträge selbst schreiben** und auf dem Computer üben können, den Sie dafür verwenden. Für eine Unternehmensschrift verwenden Sie die Desktop-App, auf der die Schrift installiert ist.\n\n**Bleiben Sie bei PowerPoint für Videos, komplexe Animationen oder Diagramme, die ein Kollege aktualisieren muss.** Bei einer Probe können Sie feststellen, ob das Video abgespielt wird.\n\nSie erfahren dadurch nicht, ob die Tabelle hinter einem Diagramm noch vorhanden ist."
+      "h": "805a1cd09698",
+      "t": "**Wählen Sie DeckCraft, wenn Sie Ihre Vorträge selbst verfassen** und auf dem Computer üben können, den Sie auch für den Vortrag verwenden. Für eine Firmenschriftart nutzen Sie die Desktop-App, auf der die Schriftart installiert ist, da die Webversion nicht auf die Schriftarten Ihres Computers zugreifen kann.\n\n**Bleiben Sie bei PowerPoint, wenn Sie Videos, komplexe Animationen oder Diagramme verwenden, die ein Kollege aktualisieren muss.**\n\nBei einer Probe können Sie feststellen, ob das Video abgespielt wird. Sie erfahren dadurch nicht, ob die Tabelle hinter einem Diagramm noch vorhanden ist."
     },
     "rev:deckcraft:feedback": {
       "h": "e6627c3c88ed",
@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "d8c9b406338f",
-      "t": "**DeckCraft ist ein kostenloser Folieneditor für alle, die ihre Vorträge selbst schreiben und halten.** Das Programm öffnet PowerPoint-Dateien mit vertrauten Werkzeugen, aber benutzerdefinierte Schriften und komplexe Animationen können das Erscheinungsbild eines Vortrags verändern."
+      "h": "f884b7ce5010",
+      "t": "DeckCraft bietet vertraute PowerPoint-Werkzeuge in einem kostenlosen Präsentationseditor. Bleiben **die benutzerdefinierten Schriftarten und Animationen** einer Unternehmenspräsentation auf dem Computer erhalten, auf dem Sie den Vortrag halten?"
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

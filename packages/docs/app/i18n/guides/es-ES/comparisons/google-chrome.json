@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "c579ae445546",
-      "t": "Ni Brave ni Zen se sincronizan con tu cuenta de Google. Mantén Chrome disponible hasta que hayas comprobado tus contraseñas y marcadores en el navegador nuevo."
+      "h": "2bc4fb88b4db",
+      "t": "Chrome resulta familiar y está vinculado a tu cuenta de Google. **¿Pueden Brave o Zen sustituirlo en tu día a día sin que pierdas lo importante?**"
     },
     "alt:google-chrome:overview": {
       "h": "cd0984bc7464",
@@ -512,9 +512,53 @@
       "h": "2a3cf956b3d0",
       "t": "El panel Shields de Brave muestra 0 bloqueados porque esta es nuestra propia página de prueba."
     },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome es gratis en ordenadores y teléfonos. Algunas de sus funciones de Gemini requieren un plan de pago de Google AI. Comprobado en diciembre de 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Las mejores alternativas a Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome con cinco pestañas en la parte superior, tres de ellas en un grupo de pestañas azul llamado Winter trip, que muestra un artículo ficticio de Larkhollow Journal con una foto de un faro en la costa"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen generó una página de miniaturas más de tres veces más rápido** que Chrome y Brave. También terminó primero el manual largo y la tabla grande. Chrome y Brave quedaron muy igualados en las tres pruebas, pese a sus distintas notas."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Tres tareas, tres rondas cada una en un Mac mini."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de diciembre de 2026 · Hicimos estas pruebas en un Mac mini con M4, 16 GB y macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 y Zen 1.27.1b abrieron nuestras páginas de prueba, guardadas en ese Mac, en perfiles nuevos sin iniciar sesión. Cada navegador usó una pestaña normal. La ventana de Zen era más pequeña que las otras dos, pero la parte que probamos tenía el mismo tamaño y se veía por completo en los tres. Justo antes y después de cada tarea, comprobamos que nada tapara la parte de la ventana que medimos. Zen activa por sí solo un modo de desarrollador para las páginas guardadas en el Mac. Lo desactivamos para nuestra página de prueba. Es probable que hubiera un aviso de macOS en pantalla durante las pruebas. Estaba fuera de las tres ventanas del navegador. Repetimos una ronda porque había un actualizador de software en ejecución. Comprobamos del mismo modo si había actualizadores en ejecución en los tres navegadores. En Chrome y Brave también comprobamos si cambiaba el registro del propio actualizador. No hicimos esa segunda comprobación en Zen. Cronometramos estos navegadores dos veces. Solo usamos la segunda ejecución, porque en la primera Zen abrió las páginas en ventanas pequeñas y un consejo tapaba parte de la página."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Los tiempos no incluyen iniciar un navegador, cargar sitios web ni cambiar de pestaña. Una ronda se detuvo después de Chrome porque había un actualizador de software en ejecución. No contamos ese tiempo y repetimos la ronda completa."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Ver todos los tiempos de los navegadores"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abrir un manual"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Buscar y ordenar"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Dibujar miniaturas"
+    },
     "cmp:google-chrome:gridIntro": {
-      "h": "5222df06e1fb",
-      "t": "Brave ofrece casi todo lo que ofrece Chrome y añade el bloqueo de anuncios que Chrome no incluye. **Lo que no puede copiar es la cuenta de Google.** Zen es un navegador diferente: destaca por organizar las pestañas, pero no tiene app para el móvil. Firefox ofrece los complementos y la sincronización de Mozilla con una interfaz distinta."
+      "h": "6ad537f4eb1f",
+      "t": "Brave ofrece casi todo lo que hace Chrome y añade el bloqueo que le falta a Chrome. **Lo que no puede replicar es la cuenta de Google.**\n\nZen es un tipo de navegador distinto: destaca por organizar pestañas, pero no tiene aplicación para teléfonos. Firefox ofrece los complementos y la sincronización de Mozilla, con una interfaz diferente."
     },
     "cmp:google-chrome:takeaway": {
       "h": "dcce3998f39e",

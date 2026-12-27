@@ -9,8 +9,8 @@
       "t": "Probado en diciembre de 2026 · NoteCraft 0.0.42 en un Mac (también funciona en Windows y Linux, y tiene una versión de prueba para Android)"
     },
     "rev:notecraft:intro": {
-      "h": "1c44cd391e95",
-      "t": "Si le gusta escribir en cualquier parte de una página de OneNote, pero quiere archivos que pueda abrir fuera de la aplicación, ¿qué versión de NoteCraft debería elegir?"
+      "h": "da72f21762ab",
+      "t": "NoteCraft te permite colocar texto, imágenes y bocetos en cualquier parte de una página del cuaderno. ¿Puedes **guardar una copia que puedas leer fuera de la app**?"
     },
     "rev:notecraft:choice": {
       "h": "aafafb1f0acb",
@@ -45,8 +45,8 @@
       "t": "**Una carpeta compartida funciona si se turnan.** La aplicación de escritorio de NoteCraft no puede combinar ediciones simultáneas.\n\n**Siga con OneNote si comparte un bloc de notas mediante OneDrive o escribe en un iPad.** NoteCraft no tiene aplicación para iPhone ni iPad."
     },
     "rev:notecraft:takeaway": {
-      "h": "b5240fca5560",
-      "t": "**Pruebe la aplicación de escritorio propia de NoteCraft si suele escribir a máquina y quiere archivos locales.** Conserve los originales de OneNote.\n\nNoteCraft omite las secciones protegidas con contraseña y las fechas de las páginas, y no encontramos ninguna forma de devolver un bloc de notas editable.\n\n**Siga con OneNote si anota diapositivas o edita en equipo.** Un subrayado que se desplaza dos líneas puede cambiar el sentido de una nota."
+      "h": "a15899dfd0e5",
+      "t": "**Prueba la aplicación de escritorio de NoteCraft si sueles escribir y quieres guardar archivos localmente.** No pudimos exportar un cuaderno desde NoteCraft en Agent-Native, así que conserva los originales de OneNote.\n\nNoteCraft omite las secciones protegidas con contraseña y las fechas de las páginas, y no encontramos ninguna forma de volver a enviar un cuaderno editable.\n\n**Quédate con OneNote si anotas diapositivas o editas en colaboración.** Un subrayado que se desplaza dos líneas puede cambiar el sentido de una nota."
     },
     "rev:notecraft:feedback": {
       "h": "8f336d9b5598",
@@ -57,8 +57,8 @@
       "t": "La aplicación de escritorio de NoteCraft guarda las notas en carpetas normales. Probamos a trasladar cinco blocs de notas de OneNote y comprobamos qué pasaba con las imágenes, la escritura a mano y las fechas de las páginas."
     },
     "rev:notecraft:v.intro": {
-      "h": "ee5ae26d75d7",
-      "t": "**NoteCraft es un bloc de notas gratuito para quienes quieren colocar texto, imágenes y bocetos en cualquier parte de una página.** Elija la aplicación de escritorio propia de NoteCraft para tener archivos de los que pueda hacer copias de seguridad, ya que no pudimos exportar un bloc de notas desde Agent-Native."
+      "h": "da72f21762ab",
+      "t": "NoteCraft te permite colocar texto, imágenes y bocetos en cualquier parte de una página del cuaderno. ¿Puedes **guardar una copia que puedas leer fuera de la app**?"
     },
     "rev:notecraft:v.good[0]": {
       "h": "113f639b5453",

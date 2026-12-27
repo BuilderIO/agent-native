@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "abdb34019384",
-      "t": "**Behalten Sie Loom, wenn Sie mit dem Smartphone aufnehmen oder möchten, dass Ihre Videos für Sie gespeichert werden.** Wenn Sie das Limit von 25 Videos erreicht haben oder fürs Schneiden nicht bezahlen möchten, nimmt Cap auf Ihrem eigenen Computer auf und bearbeitet die Videos dort. Agent-Native Clips bietet Ihnen Freigabelinks mit Speicherplatz, den Sie selbst verbinden."
+      "h": "5ed0bb5f4289",
+      "t": "Der kostenlose Loom-Tarif ist auf 25 Videos begrenzt, und selbst für einen einfachen Schnitt brauchen Sie einen kostenpflichtigen Tarif. Mit Cap und unserer eigenen App Agent-Native Clips können Sie kostenlos schneiden. Beim Wechsel ändert sich, **wo Ihre Videos gespeichert werden, wer sie öffnen kann und was Sie für die Arbeit aufnehmen können, ohne dafür zu bezahlen**."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -280,9 +280,29 @@
       "h": "9c34a9d4a7d5",
       "t": "Clips gibt an, ein öffentliches Loom-Video zu kopieren, wenn Loom die MP4-Datei bereitstellt. Wenn Loom die Datei nicht anbietet, wird das Video weiterhin von Loom abgespielt und kann in Clips nicht bearbeitet werden. Looms kostenloser Starter-Tarif umfasst keine Downloads."
     },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter ist für 25 Videos pro Person kostenlos. Bildschirmaufnahmen dürfen jeweils bis zu fünf Minuten lang sein. Business kostet $18 pro Person und Monat und bietet unbegrenzt viele Videos, Zuschneiden, Passwörter und Downloads. Business + AI kostet $24 und bietet Zusammenfassungen, Kapitel und automatische Bereinigung. Bei jährlicher Zahlung sparen Sie bis zu 17%. Preise für die USA, geprüft im Dezember 2026."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "Kostenlose Loom-Alternativen ansehen"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "Loom auf der Website ansehen"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "für lange Aufnahmen und Livestreams, die auf Ihrem eigenen Computer gespeichert werden"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "für die Erstellung von Lektionen und Tutorials"
+    },
     "cmp:loom:takeaway": {
-      "h": "85f080c09948",
-      "t": "Probieren Sie Cap aus, wenn Sie einen nativen Rekorder mit einem umfangreichen lokalen Editor möchten, oder Agent-Native Clips, wenn Sie Ihren eigenen Speicher verbinden möchten. **Bleiben Sie bei Loom, wenn Sie mit dem Smartphone aufnehmen oder möchten, dass Loom sich um Ihre Videos kümmert.**\n\nDer kostenlose Cap-Tarif ist für die private Nutzung gedacht. Für Aufnahmen bei der Arbeit benötigen Sie daher die kostenpflichtige Desktop-Lizenz oder Cap Pro."
+      "h": "d0ccbb5c6060",
+      "t": "Probieren Sie Cap aus, wenn Sie auf Ihrem eigenen Computer aufnehmen und bearbeiten möchten. Probieren Sie Agent-Native Clips aus, wenn Sie die Grenze von 25 Videos bei Loom erreicht haben oder nicht fürs Zuschneiden bezahlen möchten. Die App ist allerdings in der Beta, und Sie müssen den Speicher selbst verbinden.\n\n**Bleiben Sie bei Loom, wenn Sie mit Ihrem Smartphone aufnehmen oder möchten, dass Loom sich um Ihre Videos kümmert.**\n\nDer kostenlose Cap-Tarif ist für die persönliche Nutzung gedacht. Für Arbeitsaufnahmen gilt daher die kostenpflichtige Desktop-Lizenz von Cap oder Cap Pro."
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",

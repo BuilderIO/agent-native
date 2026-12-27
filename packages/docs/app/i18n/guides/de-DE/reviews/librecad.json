@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:librecad:tradeoff": {
-      "h": "a7570e13d394",
-      "t": "**LibreCAD funktionierte am besten, wenn wir die Arbeit auf einem Blatt fertigstellen konnten.** Wir bearbeiteten Blöcke, ließen Maße an Endpunkten einrasten und füllten Ringe, ohne ihre Aussparungen zu verdecken. In unseren gespeicherten Kopien gingen Papierlayouts verloren, und LibreCAD hat kein Werkzeug, um mehrere maßstabsgetreue Ansichten auf einem Blatt zu platzieren. Viele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Dateien und Projekte mit vielen Blättern. Bei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
+      "h": "4279a3e47888",
+      "t": "**LibreCAD war am besten, wenn wir die Arbeit auf einem Blatt abschließen konnten.** Wir haben Blöcke bearbeitet, Bemaßungen an Endpunkten gefangen und Ringe gefüllt, ohne ihre Löcher zu verdecken.\n\nIn unseren gespeicherten Kopien fehlten Papierlayouts, und LibreCAD hat kein Werkzeug, um mehrere maßstäbliche Ansichten auf einem Blatt zu platzieren. Viele der fehlenden Funktionen sind AutoCAD-Werkzeuge für 3D-Arbeiten, verknüpfte Dateien und Projekte mit vielen Blättern.\n\nBei einem Grundriss oder einem flachen Bauteil sollten Sie sich zuerst Ebenen, Blöcke, Fangfunktionen und DXF ansehen."
     },
     "rev:librecad:takeaway": {
-      "h": "2b9ce087b57c",
-      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu markieren oder ein Bauteil für ein einzelnes Blatt zu zeichnen.** Sie können mit Koordinaten arbeiten, Symbole einheitlich halten und ein bekanntes Maß im exportierten PDF prüfen. Die Bewertung der Funktionen fällt niedrig aus, weil wir LibreCAD mit den professionellen Werkzeugen von AutoCAD vergleichen, darunter 3D-Modellierung und Plansatzverwaltung. Wenn Sie nur einfache 2D-Zeichnungen benötigen, kommen Sie ohne viele davon aus.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder mehrere bearbeitbare Layouts verlangt.** Ein lesbarer Plan verrät nicht, was mit den Blättern passiert ist. Bewahren Sie die Originale auf, bis der Empfänger die Kopie geprüft hat."
+      "h": "0f8853817b85",
+      "t": "**Wir würden LibreCAD verwenden, um einen DXF-Grundriss zu kommentieren oder ein Bauteil für ein einzelnes Blatt zu zeichnen.** Sie können mit Koordinaten arbeiten, Symbole einheitlich halten und ein bekanntes Maß in der exportierten PDF prüfen. Die Bewertung für Funktionen fällt niedrig aus, weil wir LibreCAD mit den professionellen Werkzeugen von AutoCAD vergleichen, darunter 3D-Modellierung und Plansätze. Wenn Sie nur einfache 2D-Zeichnungen brauchen, können Sie auf viele davon verzichten.\n\n**Wir würden AutoCAD behalten, wenn der Vertrag DWG oder mehrere bearbeitbare Layouts verlangt.** Ganze Blätter können leer zurückkommen.\n\nTauschen Sie zuerst ein Beispiel aus und behalten Sie die Originale, bis der Empfänger die Kopie geprüft hat."
     },
     "rev:librecad:feedback": {
       "h": "2df6a12d2e1d",
@@ -53,8 +53,8 @@
       "t": "LibreCAD erstellt 2D-Pläne und Bauteile, die Sie als DXF austauschen und als maßstabsgetreues PDF-Blatt drucken können. Erfahren Sie, wie gut Blätter, Einheiten und Texte beim Hin- und Herwechseln erhalten bleiben."
     },
     "rev:librecad:v.intro": {
-      "h": "df84ca8d698c",
-      "t": "**LibreCAD ist eine kostenlose 2D-CAD-App, mit der Sie Pläne auf Ebenen zeichnen und maßstabsgetreu drucken können.** Wenn ein Kunde Layouts in AutoCAD bearbeiten muss, tauschen Sie zuerst eine Beispieldatei aus, denn ganze Blätter können leer zurückkommen."
+      "h": "7f9695d478c7",
+      "t": "LibreCAD ist eine kostenlose App zum maßstabsgetreuen Zeichnen von 2D-Plänen. **Erhält Ihr Kunde nach der Bearbeitung eines Grundrisses dieselben Blätter zurück**?"
     },
     "rev:librecad:v.good[0]": {
       "h": "1d68cf3d45b4",
@@ -301,8 +301,8 @@
       "t": "Bleiben die Beschriftungen auf einem Schneideplan lesbar?"
     },
     "rev:librecad:story:part-labels.body": {
-      "h": "1def47d07176",
-      "t": "**Wir sahen Schriftanweisungen in den Beschriftungen eines Schneideplans und Rauten anstelle einiger kyrillischer Buchstaben.** Bitten Sie um ein Referenz-PDF, damit Sie zwischen einem Darstellungsproblem und einer falschen Teilenummer unterscheiden können."
+      "h": "0ff0202eac18",
+      "t": "**Bitten Sie um eine Referenz-PDF**, damit Sie ein Anzeigeproblem von einer falschen Teilenummer unterscheiden können. Auf einem Schneidplan sahen wir in den Beschriftungen Anweisungen zur Schriftart und anstelle einiger kyrillischer Buchstaben Rauten."
     },
     "rev:librecad:story:part-labels.img[0].alt": {
       "h": "d47b4c71d6a2",
@@ -525,8 +525,8 @@
       "t": "LibreCAD bietet kein Werkzeug, um Änderungen zwischen zwei Zeichnungen hervorzuheben."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Autodesk bietet AutoCAD für einen US-Arbeitsplatz für $2,095 pro Jahr oder $260 pro Monat an, mit einer 15-tägigen Testversion. Geprüft im December 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD kostet **$2,095 pro Jahr oder $260 pro Monat** für eine US-Lizenz, mit einer 15-tägigen Testversion. Stand: Dezember 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

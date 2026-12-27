@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · SVG-Edit 7.5.0"
     },
     "rev:svgedit:intro": {
-      "h": "b8f28bd4d923",
-      "t": "Wenn Sie Illustrator nutzen, um gelegentlich ein Website-Symbol zu korrigieren, kommen Ihnen die Auswahlwerkzeuge und die Farbpalette bekannt vor. Mit SVG-Edit können Sie auch den Markup-Code bearbeiten, den ein Entwickler verwenden wird."
+      "h": "4048b5438a5b",
+      "t": "Mit SVG-Edit können Sie ein Symbol im Browser ändern oder den Code direkt bearbeiten. Selbst eine kleine Korrektur kann bedeuten, **jede Kurve und jeden Schatten** rund um den geänderten Bereich zu erhalten."
     },
     "rev:svgedit:choice": {
       "h": "200eb27d1fd8",
@@ -57,8 +57,8 @@
       "t": "Mit SVG-Edit können Sie Symbole und Logos schnell ändern. Erfahren Sie, wo die Grenzen bei eigenen Illustrationen, Illustrator-Dateien und Drucksachen liegen."
     },
     "rev:svgedit:v.intro": {
-      "h": "abb1b9a662b4",
-      "t": "SVG-Edit ist ein kostenloser Browser-Editor zum Korrigieren von Symbolen, Logos und Diagrammen. **Ändern Sie damit eine Farbe, passen Sie eine Kurve an oder korrigieren Sie einen Tippfehler**. Für ein Logo von Grund auf verwenden Sie eine umfangreichere Zeichen-App."
+      "h": "4048b5438a5b",
+      "t": "Mit SVG-Edit können Sie ein Symbol im Browser ändern oder den Code direkt bearbeiten. Selbst eine kleine Korrektur kann bedeuten, **jede Kurve und jeden Schatten** rund um den geänderten Bereich zu erhalten."
     },
     "rev:svgedit:v.good[0]": {
       "h": "bacccf70c78d",
@@ -335,30 +335,6 @@
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "VectorCraft 0.25.3 mit dem nachgezeichneten Schmetterling und einer braunen Fläche auf dem oberen Flügel"
-    },
-    "hl:svgedit[0].text": {
-      "h": "0c17bd058aec",
-      "t": "Es ist ein älteres Projekt, aber es funktioniert für mich ziemlich gut, wenn ich einmal SVG zeichnen muss (was nicht oft vorkommt)."
-    },
-    "hl:svgedit[0].source": {
-      "h": "c867eaca3eaa",
-      "t": "Hacker News, 2015"
-    },
-    "hl:svgedit[1].text": {
-      "h": "d2928634b18a",
-      "t": "Sehr praktisches Online-Werkzeug zum Zeichnen von Vektorgrafiken."
-    },
-    "hl:svgedit[1].source": {
-      "h": "e4294e3af75c",
-      "t": "Hacker News, 2013"
-    },
-    "hl:svgedit[2].text": {
-      "h": "b5723f06a676",
-      "t": "…die SVG-Edit-Oberfläche ist nicht besonders benutzerfreundlich."
-    },
-    "hl:svgedit[2].source": {
-      "h": "b790d9018dc6",
-      "t": "LightBurn Software Forum, 2023"
     },
     "gr:reviews/svgedit:SVG-Edit:User feedback.s": {
       "h": "efd76d68fb17",

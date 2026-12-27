@@ -49,8 +49,8 @@
       "t": "Audacity es ideal si graba y limpia voces y quiere dejar de pagar. Quédese con Audition si procesa archivos por carpetas o intercambia sesiones."
     },
     "rev:audacity:v.intro": {
-      "h": "f4dd9403e02d",
-      "t": "Audacity es un editor de audio gratuito para grabar, limpiar y cortar voz. **Cubre lo que necesitan la mayoría de los podcasts y las locuciones**, mientras que Audition es mejor para programas con muchas pistas y para procesar carpetas enteras de archivos."
+      "h": "ce2e02b23c26",
+      "t": "Audition le cobra todos los meses, aunque solo use el programa para limpiar una voz. Audacity también es un editor de audio gratuito que permite hacerlo, pero **¿podría gestionar su programa más largo y su grabación con más ruido?**"
     },
     "rev:audacity:v.good[0]": {
       "h": "fa513ec4874f",

@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "2a096fd63156",
-      "t": "**Tanto tldraw como Excalidraw te permiten empezar a dibujar en el navegador gratis.** La elección depende de cómo organices los dibujos y de qué quieras cambiar más adelante."
+      "h": "025064249516",
+      "t": "Un boceto rápido puede convertirse en un proyecto con varias páginas de dibujos y notas. Si se cambia desde tldraw, **¿se pueden mantener los dibujos juntos y seguir editándolos?**"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
       "t": "Puedes tener varias páginas en un mismo dibujo de tldraw o convertir un diagrama de flujo escrito en cajas móviles con Excalidraw. AFFiNE mantiene los dibujos y las notas escritas juntos en un solo documento."
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "t": "tldraw es una pizarra gratuita que te permite guardar varias páginas en un solo dibujo."
+      "h": "50f6878bda0a",
+      "t": "tldraw es una pizarra gratuita que permite **tener varias páginas en un mismo dibujo**."
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "t": "**Puedes empezar a dibujar antes de iniciar sesión.**"
+      "h": "835201cfcd0e",
+      "t": "Puede **empezar a dibujar antes de iniciar sesión**."
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -117,8 +117,8 @@
       "t": "tldraw en su app de escritorio"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "t": "Excalidraw es una pizarra gratuita para dibujar en equipo sin crear cuentas. Conserva tus pizarras actuales en tldraw, porque Excalidraw no puede abrir sus archivos."
+      "h": "2046a2ea3447",
+      "t": "Excalidraw es una pizarra gratuita para **dibujar en equipo sin tener cuentas**. Mantenga las pizarras que ya tenga en tldraw, porque Excalidraw no puede abrir sus archivos."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "La página del proyecto de Excalidraw"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "t": "AFFiNE te permite tener notas y dibujos juntos de forma gratuita. Cambia el mismo documento de página a pizarra y viceversa."
+      "h": "e153fab74eff",
+      "t": "AFFiNE permite **tener notas y bocetos juntos** gratis. Puede cambiar el mismo documento de página a pizarra."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -359,6 +359,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "t": "La lista de importación de AFFiNE incluye Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx y Snapshot, pero no tldraw. Probamos a importar un archivo de tablero .tldr con la opción Markdown en un espacio de trabajo local y falló con “No file selected”, sin crear ningún documento nuevo."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw indica que sus pizarras web y de escritorio son **gratuitas**. La cuenta gratuita añade comentarios y una lista de pizarras guardadas. Los desarrolladores que usan el kit de herramientas en un producto en funcionamiento necesitan una licencia. Comprobado en diciembre de 2026."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "Comparar alternativas a tldraw"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "t": "**Es poco probable que la velocidad determine qué editor prefiere.** Excalidraw abrió los planos de asientos grandes un poco antes, mientras que tldraw permitió mover los asientos y deshacer el movimiento más rápido. Ambos obtuvieron una A."
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "Mediana total de ocho planos durante tres rondas · 26 de diciembre de 2026"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "t": "Creamos páginas de prueba locales independientes con tldraw 5.7.0 y Excalidraw 0.18.1. Ejecutamos ambos sin conexión en Chrome headless 159.0.8154.113, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2). Cada ronda incluyó ocho planos de asientos diferentes, con 3,240 asientos cada uno. La mayor diferencia se dio al mover los asientos: unos 72 milisegundos por plano de media. Antes de la prueba, acordamos considerar iguales las acciones de hasta 100 milisegundos, o 800 milisegundos en ocho acciones. Para cada tarea, sumamos las ocho esperas y tomamos el total intermedio de tres rondas."
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "t": "Empezamos a contar al abrir el plano, comenzar a arrastrar los asientos seleccionados o pulsar Deshacer. Paramos cuando todo el plano estaba colocado y la página volvía a responder. Incluimos cualquier bloqueo de más de un segundo que comenzara en los dos segundos siguientes. Un segundo lector de IA revisó las 144 imágenes finales sin ver los nombres de las aplicaciones ni los tiempos y no encontró errores. Estos resultados no indican cuánto tardan en cargarse los sitios web ni cómo se siente dibujar a mano o trabajar en equipo."
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo cronometramos y cada ejecución"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "Abrir planos"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "Mover asientos"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "Deshacer movimientos"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",
