@@ -139,7 +139,7 @@ export const wisprFlow: GuideData = {
     {
       name: "OpenWhispr",
       love: "**It pasted at the cursor offline, with words showing as you talk.** In our Linux test OpenWhispr delivered text in a blank document and an unsent draft on its on-device route, and kept working the same offline.",
-      miss: "**Cleanup is off by default, and its dictionary cannot guide the default model.** Fillers stayed in our test, the name came out wrong every try, and spoken formatting stayed as words.",
+      miss: "**Cleanup is off by default, and its dictionary cannot guide the default model.** Fillers stayed in our test, the name came out wrong every try, and spoken formatting stayed as words. Check subtitle timing against the audio. When we imported a 10.7-second clip with Ribbon, OpenWhispr 1.12.8 exported a single SRT caption covering only the first three seconds.",
       takeaway:
         "Choose OpenWhispr if you want cleanup, translation and an assistant, with local models or your own provider key. Turn cleanup on yourself and check names.",
       quotes: [],
