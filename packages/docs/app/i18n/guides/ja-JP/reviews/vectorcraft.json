@@ -45,8 +45,8 @@
       "t": "**複数のアートボード、グラデーションメッシュ、画像トレースを使って、1つのファイルでロゴ一式を作成できます**。VectorCraft にはクライアント確認用のリンク機能がなく、文章による説明から描画することもできません。"
     },
     "rev:vectorcraft:takeaway": {
-      "h": "f1cde19bcfdb",
-      "t": "**PDFまたはSVGで納品できるなら、自分の作品を作るのにVectorCraftを選びましょう。** 編集可能な.aiファイルが必要なときや、タブレットを日常的に使うときはIllustratorを使い続けましょう。"
+      "h": "7dc56ad27839",
+      "t": "**自分のロゴ、アイコン、ポスターを作るなら、PDF または SVG で納品できる場合は VectorCraft を選びましょう。** ツールやショートカットは Illustrator に近い使い心地です。大きな地図の読み込み速度は Illustrator と同程度で、SVG の保存はより速くできました。\n\n**編集可能な .ai ファイル、可変フォントの調整機能、またはタブレットでの日常的な作業には Illustrator を使い続けましょう。** VectorCraft はまだアルファ版のため、バックアップを取り、納品前に書き出した PDF や SVG を必ず確認してください。\n\n複数ページに対応した、成熟した無料の SVG エディターをお探しなら、Inkscape も選択肢のひとつです。"
     },
     "rev:vectorcraft:feedback": {
       "h": "95a54daa3f74",
@@ -80,17 +80,21 @@
       "h": "12e23b8a62e5",
       "t": "**作品をバックアップし、タブレットの動作を先に確認しましょう。** クラッシュやクリックの反応漏れ、ペンの筆圧が反映されない線が報告されています。"
     },
+    "rev:vectorcraft:v.bad[2]": {
+      "h": "60c6c45a7dea",
+      "t": "**テキストや書き出しにアルファ版特有の不具合がないか確認しましょう。** ユーザーからは、可変フォントのスライダーが表示されない、Illustrator から貼り付けたテキストが行ごとに分割される、PDF で線の太さが不均一になる、SVG でフォントが見つからない場合に文字の背後へピンクの四角が表示される、といった報告があります。"
+    },
     "rev:vectorcraft:win.alt": {
       "h": "67b4a64c74ed",
       "t": "VectorCraft で描いたヨット。緑の帆にアンカーポイントが表示され、右側にパネルが並んでいます"
     },
     "rev:vectorcraft:slides[0].alt": {
-      "h": "e1191e6d5ceb",
-      "t": "編集中もパスが保持されている VectorCraft のロゴ描画。"
+      "h": "43334330dc47",
+      "t": "VectorCraft で Summit.svg を表示。山の尾根が重なり、太陽が目標の中点に揃っています。個々のベクターパスは「レイヤー」パネルに保持されています。"
     },
     "rev:vectorcraft:slides[0].clip.alt": {
-      "h": "e1191e6d5ceb",
-      "t": "編集中もパスが保持されている VectorCraft のロゴ描画。"
+      "h": "43334330dc47",
+      "t": "VectorCraft で Summit.svg を表示。山の尾根が重なり、太陽が目標の中点に揃っています。個々のベクターパスは「レイヤー」パネルに保持されています。"
     },
     "rev:vectorcraft:slides[1].alt": {
       "h": "5a495464ae77",
@@ -188,6 +192,10 @@
       "h": "d41b98caee40",
       "t": "クライアントがロゴを見たり印刷したりするだけなら、PDF を送りましょう。編集可能な .ai ファイルを求められる場合は、Illustrator で作業してください。"
     },
+    "rev:vectorcraft:story:logo.b[3].t[0]": {
+      "h": "89c5d3a22e64",
+      "t": "Agent-Native には、書き出し前にアイコンを整えるのに役立つ読み取り専用 Mod が2つあります。「Compare gaps」は図形の行または列にある不揃いな間隔を示し、「Flag fractional edges」は書き出し時の倍率で辺が整数ピクセルの間に位置する図形を枠で囲みます。"
+    },
     "rev:vectorcraft:story:pen-tablet.heading": {
       "h": "16240e9f2126",
       "t": "ペンタブレットは使えますか？"
@@ -197,8 +205,8 @@
       "t": "**文字やイラストの作業を移す前に、タブレットを試しましょう。** VectorCraftのバグトラッカーには、クリックの反応漏れや筆圧が反映されない線の報告があります。一方、Linuxユーザーの1人は、アップデートで問題が解消したとしています。"
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
-      "h": "89e15bb19bcf",
-      "t": "こちらではタブレットを試していません。マウスでロゴを作る場合は、あまり気にならないでしょう。"
+      "h": "f1192d094d41",
+      "t": "タブレットでは自分でテストしていません。Mac でレイヤーの重ね順を変えるショートカットを割り当て直す必要がある、エンベロープ変形の後に制御点が動かなくなる、という報告もあります。まず小さな図形で、日常的に使うショートカットを試してください。"
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
       "h": "3012de4c1e01",
@@ -211,6 +219,30 @@
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
       "t": "上の羽に茶色の部分がある、トレース済みの蝶を表示した VectorCraft 0.25.3"
+    },
+    "rev:vectorcraft:story:print-and-type.heading": {
+      "h": "e8c0b2e5ca0b",
+      "t": "タイポグラフィ、印刷用ファイル、自動化にはどの程度対応していますか？"
+    },
+    "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
+      "h": "a83ec4f5efc1",
+      "t": "**VectorCraft は印刷に必要な基本機能を備えていますが、仕事を引き受ける前に文字と PDF を確認してください。** PDF/X の書き出し、再利用できるテキストスタイル、印刷せずにシアンのインクだけを表示できる「Separations Preview」に対応しています。"
+    },
+    "rev:vectorcraft:story:print-and-type.b[1].t[0]": {
+      "h": "92b77b71e483",
+      "t": "ユーザーからは、可変フォントのスライダーが表示されない、書式付きの Illustrator テキストを貼り付けると行ごとに分割される、書き出した PDF に線の太さの不揃いが残る、といった報告があります。SVG の往復テストでは、フォントが見つからない場合にテキストの背後へピンクの四角も表示されました。"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[0]": {
+      "h": "43f542e7f991",
+      "t": "開発者向けまたは AI を使ったワークフローでは、VectorCraft の別個のコマンドラインアプリに、アートワークの描画と確認に使える "
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[1]": {
+      "h": "d938c8168e3a",
+      "t": "MCP サーバー"
+    },
+    "rev:vectorcraft:story:print-and-type.b[2].t[2]": {
+      "h": "4e98c30f9400",
+      "t": " が含まれています。コードは確認しましたが、サーバーは実行していません。"
     },
     "rev:vectorcraft:qa[0][0]": {
       "h": "610848c4fe20",
@@ -308,9 +340,21 @@
       "h": "6fc509635dc8",
       "t": "テキストスタイルを一度変更すると、そのスタイルを使うすべての見出しに反映されます。"
     },
+    "rev:vectorcraft:note:export-artwork": {
+      "h": "0d95c0d7cc68",
+      "t": "VectorCraft は SVG、PNG、PDF を書き出せます。Illustrator は SVG と PDF を書き出せます。Illustrator で PNG を書き出せるかどうかは確認していません。"
+    },
+    "rev:vectorcraft:note:see-each-ink-before-printing": {
+      "h": "d5fe24ae63a8",
+      "t": "どちらも印刷前に個々のインクをプレビューできます。VectorCraft の「Separations Preview」ではシアンがグレーの濃淡で表示されます。実際の印刷はしていません。"
+    },
     "rev:vectorcraft:note:pdf-x-files-for-printers": {
       "h": "3bcdf40e51bf",
       "t": "VectorCraftはPDF/Xに対応しています。使用するバージョンは印刷会社に確認してください。"
+    },
+    "rev:vectorcraft:note:gradient-mesh": {
+      "h": "2085c4a12dd5",
+      "t": "どちらもグラデーションメッシュに対応し、面全体に滑らかな色の変化を付けられます。VectorCraft のグラデーションメッシュは自分ではテストしていません。"
     },
     "rev:vectorcraft:note:3d-shapes": {
       "h": "c3d561a849fd",
