@@ -37,6 +37,7 @@ export const mail: AppGuide = {
       caption: "Shown with our Unanswered questions mod.",
     },
   ],
+  hideOriginalGallery: true,
   headline: "What does Agent-Native Mail look like?",
   body: "**It will feel like a quieter Gmail: one line per conversation, in the account you already have.** The optional Priority Inbox mod is designed to group messages by importance.\n\nIf you’d prefer to read a message alongside the list, Gmail already has that option.",
   result:
