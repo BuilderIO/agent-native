@@ -529,11 +529,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Manus required sign-in, so we couldn’t include it in the local command test.",
-        status: "Can't test yet",
-      },
     },
     OpenClaw: {},
     "Hermes Agent": {},
@@ -1344,11 +1339,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Manus required sign-in, so we couldn’t include it in the local command test.",
-        status: "Can't test yet",
       },
     },
     OpenClaw: {},
