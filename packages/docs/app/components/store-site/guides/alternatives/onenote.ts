@@ -6,7 +6,7 @@ export const onenoteAlternatives: AlternativesGuide = {
   slug: "onenote",
   lead: "An underline on a lecture slide can point to a single word. If you move your OneNote notebooks to another app, **will your pen marks stay in place**?",
   overview:
-    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, so your pages stay readable without it. **Pen marks can shift in the move**, and we found no way back to an editable OneNote notebook. AFFiNE is a fresh start rather than a move: writing and whiteboard on one page, with no notebook structure to carry over. Either way, the originals stay in OneNote until a moved page checks out.",
+    "NoteCraft’s own desktop app puts a OneNote-style notebook over ordinary folders, though **pen marks can shift in the move** and there is no editable way back. AFFiNE is a fresh start pairing documents with a whiteboard.",
   original: {
     intro:
       "Microsoft OneNote organizes notes into notebooks, sections and pages. **The web app is free with a Microsoft account.**",
@@ -152,12 +152,14 @@ export const onenoteAlternatives: AlternativesGuide = {
             text: "Pages can have replicated titles, and the page content is that of a page previous.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/416",
+            emphasis: "page content is that of a page previous",
           },
           {
             kind: "bad",
             text: "OneNote allows Left/Center/Right/Justification, I use it and I miss it here.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/934",
+            emphasis: "I use it and I miss it here",
           },
         ],
         questions: [
@@ -248,7 +250,7 @@ export const onenoteAlternatives: AlternativesGuide = {
     heading: "Will my notebooks transfer?",
     table: {
       takeaway:
-        "Move a copy, and keep the OneNote original until you have compared it page by page.",
+        "Move a copy, and **keep the OneNote original until you have compared it page by page**.",
       columns: ["OneNote notebook", "Back to OneNote", "What to expect"],
       rows: [
         {

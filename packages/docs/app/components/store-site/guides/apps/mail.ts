@@ -16,7 +16,7 @@ export const mail: AppGuide = {
       "Agent-Native Mail is an early inbox for the Gmail account you already have. We make it. **Can a quieter list handle your mail, or do you still need Gmail beside it?**",
     good: [
       "**You can keep your address.** Our Mail page says you can use the Gmail account you already have.",
-      "**You can work from the keyboard.** Our listing says you can move through conversations with the keyboard and see the thread as you reply.",
+      "**You can work from the keyboard.** Move through conversations with j and k or the arrow keys, and see the thread as you reply.",
     ],
     bad: [
       "**It may not replace the Gmail app on your phone.** We haven’t confirmed a phone app, offline mail or several accounts in one list.",
@@ -110,7 +110,7 @@ export const mail: AppGuide = {
     summaries:
       "Gmail summarizes long conversations for free in supported languages, with smart features turned on. Agent-Native Mail summarizes a conversation when you ask.",
     shortcuts:
-      "Many Gmail shortcuts are off until you turn them on in Settings. Our listing says you can work through your inbox from the keyboard.",
+      "Many Gmail shortcuts are off until you turn them on in Settings. In Agent-Native Mail, j and k or the arrow keys move through conversations.",
     share: "Agent-Native Mail can copy a link to a conversation.",
     phone:
       "Gmail has its own Android and iPhone apps. Agent-Native Mail has no phone app of its own.",

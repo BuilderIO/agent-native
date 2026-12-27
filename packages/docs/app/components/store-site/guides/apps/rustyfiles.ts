@@ -121,6 +121,10 @@ export const rustyfiles: AppGuide = {
       text: "RustyFiles photos: NASA. Cosmic Cliffs: NASA, ESA, CSA and STScI",
     },
   ],
+  notes: {
+    "copy-move-delete":
+      "Both copy, move, rename and delete files, and deleted files go to the Trash. In RustyFiles you do this between its two panels.",
+  },
   stories: [
     {
       kind: "story",
