@@ -9,7 +9,7 @@ export const marktext: AppGuide = {
   description:
     "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks.",
   intro:
-    "MarkText is a free Markdown editor that works much like Typora, for people who want that clean-page writing without paying. It is being updated again after a four-year gap.",
+    "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap.",
   verdict: {
     intro:
       "MarkText is free and shows your Markdown as a finished page while you write, much like Typora. Before you open your own notes in it, **find out what it can do to a wide table**.",
@@ -246,11 +246,13 @@ export const marktext: AppGuide = {
       quotes: [
         {
           text: "I switch between VS Code and MarkText. It does the job perfectly.",
+          emphasis: "It does the job perfectly",
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=44097718",
         },
         {
           text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",
+          emphasis: "frustrated me too many times with lost data",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=29703314",
         },
@@ -259,7 +261,7 @@ export const marktext: AppGuide = {
   ],
   notes: {
     "mac-check":
-      "A Mac’s own command-line check accepted Typora and rejected MarkText. MarkText’s release notes say the Mac build is unsigned.",
+      "A Mac’s own command-line check accepted Typora and rejected MarkText. Its Mac build is unsigned.",
     slides: "Typora needs a free helper called Pandoc for this.",
     citations:
       "Typora has nothing built in. A free add-on called typora-plugin-zotero is designed to connect Typora to Zotero. It needs a separate plugin system and a Zotero plugin called Better BibTeX, both set up by hand. We haven’t tried it. We found no link to a reference manager in MarkText, and a request for citations is still open.",
@@ -278,7 +280,7 @@ export const marktext: AppGuide = {
     footnotes: "In MarkText, you turn them on in its Markdown preferences.",
     diagrams:
       "MarkText sends one kind, PlantUML, to a server on the web to be drawn. You can choose the server.",
-    themes: "MarkText’s guide lists 33 themes.",
+    themes: "MarkText lists 33 themes.",
     phone: "Both are for computers only.",
   },
 };

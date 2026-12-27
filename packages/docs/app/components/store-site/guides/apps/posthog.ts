@@ -35,20 +35,20 @@ export const posthog: AppGuide = {
   snag: "One user who had recommended PostHog for its simplicity later found it easier to ask Claude to make changes than to find the controls. Ask a teammate who uses Amplitude every day to try rebuilding one chart in PostHog.",
   comparison: "Features",
   tradeoff:
-    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see. Moving from Amplitude means rebuilding your saved charts and dashboards.",
+    "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "You’ll need a paid PostHog plan to bring over past events. Even then, you’ll have to rebuild charts, dashboards and saved groups.",
+        "**You’ll need a paid PostHog plan to bring over past events.** Even then, you’ll have to rebuild charts, dashboards and saved groups.",
       columns: ["Result", "What to expect"],
       rows: [
         {
           app: "Historical Amplitude events",
           cells: [
             { status: "partial", text: "Paid plan required" },
-            "PostHog’s migration guide says the import itself is free and covers up to a year at a time. Large projects may need a manual export.",
+            "**PostHog says the import itself is free** and covers up to a year at a time. Large projects may need a manual export.",
           ],
         },
         {
@@ -60,7 +60,7 @@ export const posthog: AppGuide = {
         },
       ],
     },
-    body: "**Run both services side by side before you compare totals.** PostHog’s guide says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
+    body: "**Run both services side by side before you compare totals.** PostHog says it filters out bots by default while Amplitude doesn’t, so visitor counts can differ.",
     evidence: {
       label: "PostHog’s guide to moving from Amplitude",
       href: "https://posthog.com/docs/migrate/migrate-from-amplitude",
@@ -93,19 +93,19 @@ export const posthog: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and PostHog’s free plan is the easier place to start.** A feature flag shows a change to just some visitors, and ",
+            "**Yes, and PostHog’s free plan is the easier place to start.** A feature flag shows a change to just some visitors, and PostHog shows ",
             {
-              text: "PostHog’s experiment guide",
+              text: "how to compare the results",
               href: "https://posthog.com/docs/experiments/analyzing-results",
             },
-            " shows how to compare results. PostHog’s free allowance covers a million flag requests a month.",
+            ". Its free allowance covers a million flag requests a month.",
           ],
         },
         {
           text: [
-            "Amplitude lists one active experiment at a time on Free and Plus. Its guide to experiment results and its ",
+            "Amplitude lists one active experiment at a time on Free and Plus. Its ",
             { text: "pricing page", href: "https://amplitude.com/pricing" },
-            " offer the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
+            " offers the results chart only on Growth and Enterprise. Check which results you’ll see before you move a test.",
           ],
         },
         {
@@ -205,22 +205,26 @@ export const posthog: AppGuide = {
     {
       name: "Amplitude",
       love: "One company got **the whole team using Amplitude**, from engineers to designers. Another user liked the generous free plan.",
-      miss: "One person found the **jump in price** steep. Another spent days trying to make a useful chart.",
+      miss: "One person found the **jump in price** steep. Another found partial name searches returning no results even when matches exist.",
       quotes: [
         {
           text: "Amplitude has been the only analytics product that we've gotten the whole team using (operators, engineers, designers, product).",
+          emphasis:
+            "the whole team using (operators, engineers, designers, product)",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=28371579",
         },
         {
           text: "The only negative I have found is their pricing which is free up to quite a generous level to be honest but then it suddenly becomes really expensive.",
+          emphasis: "then it suddenly becomes really expensive",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35465785",
         },
         {
-          text: "Literally spent days on Amplitude trying to get out a useful chart instead of working on my product",
-          source: "Hacker News, 2021",
-          href: "https://news.ycombinator.com/item?id=26159583",
+          text: "Partial or prefix searches (e.g., first name or email prefix) return no results, even when matching users exist.",
+          emphasis: "return no results, even when matching users exist",
+          source: "Amplitude community, 2026, on finding a person",
+          href: "https://community.amplitude.com/discussion/16983/support-partial-matching-in-user-profile-search",
         },
       ],
     },
@@ -231,21 +235,25 @@ export const posthog: AppGuide = {
       quotes: [
         {
           text: "We use it at a startup I'm involved in (~5k MAU) and we have never paid a penny which I am constantly surprised by since it's such a backbone for us.",
+          emphasis: "we have never paid a penny",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=50396423",
         },
         {
           text: "I'm normally not a fan of AI being shoved into products but I love it in PostHog.",
+          emphasis: "I love it in PostHog",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48848707",
         },
         {
           text: "Last time I used PH, I found myself not finding the things I needed so ended up connecting the mcp and asking claude to change things for me.",
+          emphasis: "I found myself not finding the things I needed",
           source: "Hacker News, 2026",
           href: "https://news.ycombinator.com/item?id=48848623",
         },
         {
           text: "My experience with self-hosted solution (Posthog) was really bad and we had to switch to their cloud-based option.",
+          emphasis: "was really bad and we had to switch",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=35567433",
         },

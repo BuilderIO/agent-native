@@ -37,8 +37,8 @@
       "t": "Funciones"
     },
     "rev:rustyfiles:tradeoff": {
-      "h": "af7f4eaca33b",
-      "t": "**RustyFiles te ahorra un paso cuando buscas un archivo dentro de un ZIP.** Finder descomprime todo el archivo al abrirlo. RustyFiles te permite explorarlo antes.\n\nSu código público también muestra que puede abrir Carpetas inteligentes existentes."
+      "h": "9f4fd96a2d03",
+      "t": "**RustyFiles ahorra un paso cuando busca un archivo dentro de un ZIP.** Finder descomprime todo el archivo al abrirlo. RustyFiles le permite explorarlo primero.\n\nSu código público también muestra que puede abrir carpetas inteligentes existentes. Su versión para Mac sigue en fase beta, y un ZIP que crea puede omitir archivos vinculados, así que compruebe qué incluye antes de borrar los originales."
     },
     "rev:rustyfiles:takeaway": {
       "h": "abd9fffba4cd",
@@ -49,8 +49,8 @@
       "t": "RustyFiles muestra dos carpetas una al lado de la otra en el Mac y te permite explorar un ZIP antes de descomprimirlo, pero un ZIP que cree puede dejar fuera archivos enlazados."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "0dcc080ef759",
-      "t": "**Merece la pena tener RustyFiles junto a Finder si organizas muchas fotos.** Deja toda la sesión en un panel y las fotos elegidas en el otro. Lo usaríamos para echar un vistazo dentro de un ZIP, pero elegiríamos otra herramienta para crearlo si contiene archivos enlazados."
+      "h": "3959266e1752",
+      "t": "RustyFiles es un gestor de archivos gratuito con dos paneles. **¿Puede facilitar la organización de una gran sesión de fotos y echar un vistazo dentro de un ZIP, en comparación con tener que manejar varias ventanas de Finder?**"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",

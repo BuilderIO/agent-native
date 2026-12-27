@@ -37,12 +37,12 @@
       "t": "Funktionen"
     },
     "rev:cadcraft:tradeoff": {
-      "h": "13801ab32b2c",
-      "t": "**Ein Blatt und ein Plansatz sind zwei verschiedene Aufgaben.** CADCraft unterstützt maßstabsgetreue Ansichten auf einzelnen Blättern, hat aber weder AutoCADs Sheet Set Manager zum Organisieren von Blättern über mehrere Zeichnungen hinweg noch eTransmit zum Sammeln verknüpfter Dateien. Die Bewertungen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen berücksichtigen CADCrafts Desktop-App. In der Web-Version lassen sich keine verknüpften Zeichnungen einfügen."
+      "h": "cacd721dc002",
+      "t": "**Behalten Sie AutoCAD, wenn Sie Blattsätze über mehrere Zeichnungen hinweg verwalten.** CADCraft unterstützt skalierte Ansichten auf einzelnen Blättern, aber es fehlen der Sheet Set Manager und eTransmit von AutoCAD, um verknüpfte Dateien zusammenzustellen.\n\nDie Bewertungen für DWG, verknüpfte Tabellen und verknüpfte Zeichnungen berücksichtigen die Desktop-App von CADCraft. In der Webversion lassen sich keine verknüpften Zeichnungen anhängen."
     },
     "rev:cadcraft:takeaway": {
-      "h": "b602a1e806bc",
-      "t": "**CADCraft eignet sich für persönliche 2D-Pläne, die nicht zurück in AutoCAD müssen.** Wenn Sie mit der Zeichnung einer anderen Person beginnen, bitten Sie um DXF-Dateien. Speichern Sie regelmäßig und legen Sie eine Sicherungskopie an.\n\n**Behalten Sie AutoCAD für Kunden-DWGs, 3D-Modellierung oder Zeichnungssätze mit mehreren Blättern.** CADCraft unterstützt Visual LISP nur eingeschränkt und kann die binären Plotstile von AutoCAD nicht importieren."
+      "h": "9ef531d704e2",
+      "t": "**Ziehen Sie CADCraft für persönliche 2D-Pläne in Betracht, die nicht wieder in AutoCAD geöffnet werden müssen.** Bitten Sie um eine DXF-Datei zum Bearbeiten und senden Sie ein PDF, wenn der Empfänger nur einen Ausdruck braucht.\n\nDie frühe Version, die Agent-Native installiert, kann keine DWGs öffnen oder verknüpfte Zeichnungen anhängen. Es gibt keine automatische Speicherung. Speichern Sie daher oft und behalten Sie eine Sicherungskopie.\n\n**Behalten Sie AutoCAD für Kunden-DWGs, 3D-Modellierung oder Blattsätze mit mehreren Zeichnungen.** CADCraft unterstützt Visual LISP nur eingeschränkt und kann die binären Plotstile von AutoCAD nicht importieren."
     },
     "rev:cadcraft:feedback": {
       "h": "67f1acdfe41d",
@@ -53,20 +53,20 @@
       "t": "CADCrafts kostenlose Web-App eignet sich für DXF-Pläne, die nicht zurück in AutoCAD müssen. Behalten Sie AutoCAD, wenn Kundinnen und Kunden bearbeitbare Zeichnungen zurückbrauchen, 3D-Modelle oder verknüpfte Plansätze benötigen."
     },
     "rev:cadcraft:v.intro": {
-      "h": "86b99370ba87",
-      "t": "**CADCraft ist eine kostenlose Open-Source-Zeichen-App für 2D-Pläne, die Sie als DXF oder PDF teilen können.** Der frühe Webeditor, den Agent-Native installiert, unterstützt keine DWG-Dateien, verknüpften Zeichnungen oder automatische Speicherung. Behalten Sie AutoCAD daher für Kundenaufträge, die darauf angewiesen sind."
+      "h": "659d6e85bae3",
+      "t": "CADCraft ist eine kostenlose App zum Zeichnen von 2D-Plänen. Wenn ein Kunde Ihnen eine Zeichnung zur Überarbeitung schickt, **können Sie sie in einem Format zurücksenden, das der Kunde weiter bearbeiten kann?**"
     },
     "rev:cadcraft:v.good[0]": {
       "h": "111a755d0b57",
       "t": "**Lassen Sie Aussparungen frei, wenn Sie eine Platte schraffieren.** Unsere Schraffur blieb nach dem erneuten Öffnen der DXF bearbeitbar und wurde beim Drucken schwarz dargestellt, ohne die Aussparungen auszufüllen."
     },
     "rev:cadcraft:v.good[1]": {
-      "h": "af23637cba05",
-      "t": "**Wände lassen sich präzise ausrichten.** Laut CADCraft-Dokumentation gibt es Fangpunkte für Endpunkte, Mittelpunkte und Linienkreuzungen."
+      "h": "6ba203f1a828",
+      "t": "**Wände lassen sich präzise ausrichten.** Rasten Sie an Endpunkten, Mittelpunkten und Linienkreuzungen ein."
     },
     "rev:cadcraft:v.good[2]": {
-      "h": "0016fe9f142b",
-      "t": "**Sie können eine Zeichnung maßstabsgetreu anordnen.** Laut CADCraft-Dokumentation ermöglichen Ansichten auf dem Blatt das, während das Modell in Originalgröße bleibt."
+      "h": "3fab73eff0db",
+      "t": "**Sie können eine Zeichnung maßstabsgetreu anordnen.** Ändern Sie den Maßstab der Ansicht auf dem Blatt, während das Modell in Originalgröße bleibt."
     },
     "rev:cadcraft:v.bad[0]": {
       "h": "aa2c6b72ebc7",
@@ -205,8 +205,8 @@
       "t": "DXF 2000 bis 2018"
     },
     "rev:cadcraft:compat.table.row[2].c[1]": {
-      "h": "6415bcf5fb64",
-      "t": "Laut CADCraft-Dokumentation kann die App nicht im Format R12 speichern. Außerdem wird darauf hingewiesen, dass separate Linien, die mehrere Pfeile mit einer Beschriftung verbinden, zusammengeführt werden können."
+      "h": "b926ab81af39",
+      "t": "CADCraft kann nicht im R12-Format speichern. Separate Linien, die mehrere Pfeile mit einem Hinweis verbinden, können zusammengeführt werden."
     },
     "rev:cadcraft:compat.table.row[3].c[0]": {
       "h": "9382d6a72f8f",
@@ -469,8 +469,8 @@
       "t": "AutoCAD vergleicht den Modellbereich, CADCraft den aktuellen Tab. Prüfen Sie daher jedes Layout einzeln."
     },
     "orig:autocad:plans": {
-      "h": "a86823428aaa",
-      "t": "Laut Autodesk kostet AutoCAD 2,095 $ pro Jahr oder 260 $ pro Monat für einen US-Arbeitsplatz. Eine Testversion ist 15 Tage lang verfügbar. Stand: Dezember 2026."
+      "h": "c61dafb50eab",
+      "t": "AutoCAD kostet **$2,095 pro Jahr oder $260 pro Monat** für einen US-Arbeitsplatz. Eine 15-tägige Testversion ist verfügbar. Stand: Dezember 2026."
     },
     "orig:autocad:guideLink": {
       "h": "3f41a83d8f70",

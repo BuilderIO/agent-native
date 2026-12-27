@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:posthog:tradeoff": {
-      "h": "7a3c7a63cf96",
-      "t": "**Überlegen Sie, welche Personen Sie beobachten möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen anhand des Verhaltens speichern, zum Beispiel Personen, die die Registrierungsseite besucht, den Vorgang aber nicht abgeschlossen haben. Bei Amplitude sind gespeicherte Gruppen im Plus-Tarif verfügbar.\n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern den kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht den gewünschten Ablauf zeigt."
+      "h": "ea84906a94ad",
+      "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Mit dem kostenlosen Tarif von PostHog können Sie Gruppen anhand des Verhaltens von Personen speichern, zum Beispiel wenn sie die Registrierungsseite besuchen, ohne die Anmeldung abzuschließen. Bei Amplitude sind gespeicherte Gruppen im Plus-Tarif verfügbar.\n\nDer kostenlose Tarif von PostHog bietet grundlegende Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern den kostenpflichtigen Tarif. Prüfen Sie daher, ob die grundlegende Ansicht die gewünschte Customer Journey zeigt. Wenn Sie von Amplitude wechseln, müssen Sie Ihre gespeicherten Diagramme und Dashboards neu erstellen."
     },
     "rev:posthog:takeaway": {
       "h": "bb1966e9644c",
@@ -53,8 +53,8 @@
       "t": "Mit PostHog können Entwickler einen Rückgang bei den Anmeldungen vom Diagramm bis zu einem aufgezeichneten Besuch zurückverfolgen und einen Fehler einem Teammitglied zuweisen."
     },
     "rev:posthog:v.intro": {
-      "h": "e01b96d3ee34",
-      "t": "**PostHog passt gut, wenn dieselben Personen, die Ihre Registrierungszahlen beobachten, auch das Registrierungsformular verbessern.** Sowohl PostHog als auch Amplitude ermöglichen den Wechsel von einem Trichter zu einer Aufzeichnung. PostHog gruppiert außerdem Fehler zu Problemen, die Ihr Team zuweisen kann.\n\nPlanen Sie bei einem Wechsel von Amplitude Zeit für den Neuaufbau Ihrer Dashboards ein."
+      "h": "db603d75daf6",
+      "t": "PostHog vereint Produktanalyse, Sitzungsaufzeichnungen, Fehlerverfolgung und Feature-Flags an einem Ort. **Können Sie bei einem Rückgang der Anmeldungen vom Diagramm zur Aufzeichnung einer Person wechseln, die abgesprungen ist?**"
     },
     "rev:posthog:v.good[0]": {
       "h": "9fc986502a5a",
@@ -403,38 +403,6 @@
     "orig:amplitude:st:posthog-funnels.img[0].alt": {
       "h": "a9f5c4554728",
       "t": "Amplitude-Abbildung eines Conversion-Funnels von einer Begrüßungsseite bis zu einem Tarifwechsel."
-    },
-    "hl:posthog[0].text": {
-      "h": "aeebf4557278",
-      "t": "Ich kann eine Frage zum Produkt stellen oder Daten aufschlüsseln lassen und so weiter. Es leistet wirklich gute Arbeit dabei, meine Ereignisse zu durchsuchen, Analysen durchzuführen und Dashboards zu erstellen."
-    },
-    "hl:posthog[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:posthog[1].text": {
-      "h": "cbb274e2300d",
-      "t": "Ich liebe PostHog und nutze es für fast alle unsere Webangebote und Produkte. Für die meisten Anwendungsfälle ist es aber überdimensioniert, besonders für kleine und private Projekte, Websites und Apps."
-    },
-    "hl:posthog[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:posthog[2].text": {
-      "h": "89c8e9fab6af",
-      "t": "Schon die einfachsten Abfragen können ein Dutzend Sekunden oder länger dauern. Außerdem scheinen bei mir viele Bildschirmaufzeichnungen von Zugriffen verloren zu gehen, die nicht wie Bots aussehen."
-    },
-    "hl:posthog[2].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
-    },
-    "hl:posthog[3].text": {
-      "h": "888eb63e97ea",
-      "t": "Ich musste PostHog vor Kurzem in meiner App deaktivieren. Es sammelte so viele unnötige Informationen, dass meine App dadurch kaum noch zu benutzen war, weil sie so langsam wurde."
-    },
-    "hl:posthog[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/posthog:Amplitude:Compatibility.s": {
       "h": "88915e9462cc",

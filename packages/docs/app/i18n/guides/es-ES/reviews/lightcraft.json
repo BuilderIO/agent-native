@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Probamos las versiones 0.22.0 y 0.23.0 de la versión web y la app para Mac."
     },
     "rev:lightcraft:intro": {
-      "h": "86a19c881b0f",
-      "t": "LightCraft es un editor gratuito para fotógrafos que clasifican y revelan una sesión en un solo ordenador. Comprueba el color RAW y exporta algunas fotos antes de trasladar un trabajo."
+      "h": "20267da31f2b",
+      "t": "LightCraft es un editor gratuito para organizar y revelar una sesión en un solo ordenador. Pasarse desde Lightroom pone a prueba la **coherencia del color y las exportaciones a tamaño completo**."
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -45,8 +45,8 @@
       "t": "**Elige Lightroom para editar en el móvil, sincronizar con la nube o compartir álbumes web.** Nuestra nota de Funciones se refiere a la app de escritorio de LightCraft, ya que solo comprobamos algunas funciones de la app web."
     },
     "rev:lightcraft:takeaway": {
-      "h": "5061f8331e5e",
-      "t": "**Prueba LightCraft con una copia de una sesión terminada si editas en un solo ordenador.** Sigue con Lightroom si editas en el móvil, compartes álbumes web o necesitas que los retoques terminados durante años se vean igual."
+      "h": "3c2fb23467d2",
+      "t": "**Pruebe la aplicación independiente con una copia de una sesión terminada** si edita en un solo ordenador. Compare los colores con Lightroom y exporte a tamaño completo antes de trasladar su biblioteca.\n\nHemos pausado Get porque las exportaciones RAW grandes bloqueaban la versión disponible aquí. Mantenga Lightroom si edita en el móvil, comparte álbumes web o necesita que las ediciones terminadas de hace años se vean igual."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,8 +57,8 @@
       "t": "LightCraft tiene una distribución familiar para quienes usan Lightroom. Las exportaciones RAW grandes bloquearon la versión web que probamos, así que hemos pausado Get por ahora."
     },
     "rev:lightcraft:v.intro": {
-      "h": "3fadd6d8dac1",
-      "t": "LightCraft es un editor de fotos gratuito para quienes quieren clasificar una sesión y ajustar el color en un solo ordenador. **Hemos pausado Get porque la edición web se cerraba al exportar archivos RAW grandes**, aunque nuestros retoques se conservaron."
+      "h": "20267da31f2b",
+      "t": "LightCraft es un editor gratuito para organizar y revelar una sesión en un solo ordenador. Pasarse desde Lightroom pone a prueba la **coherencia del color y las exportaciones a tamaño completo**."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Los originales se quedan donde están.** Los creadores de LightCraft dicen que la app de escritorio guarda los ajustes por separado en tu ordenador."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "4bcc9c2dc7b6",
-      "t": "**Prueba a exportar antes de trasladar una sesión.** Los lotes pequeños funcionaron, pero una sola foto RAW de alta resolución podía cerrar la app web sin avisar."
+      "h": "f4f75632b461",
+      "t": "Hemos pausado Get porque **las exportaciones RAW grandes bloqueaban la aplicación** sin previo aviso. Nuestros cambios se conservaron y los lotes pequeños funcionaron."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "56a802829521",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 2026"
     },
     "orig:lightroom:plans": {
-      "h": "451ef1dad60b",
-      "t": "El plan anual de Adobe en EE. UU. cuesta **11,99 $ al mes** e incluye Lightroom, Lightroom Classic y 1 TB de almacenamiento en línea. La aplicación para móvil se puede descargar gratis y ofrece mejoras de pago. Precios consultados en diciembre de 2026."
+      "h": "d91560664240",
+      "t": "El plan anual de Adobe en EE. UU. cuesta **$11.99 al mes** e incluye Lightroom, Lightroom Classic y 1 TB de almacenamiento en línea.\n\nLa aplicación para móvil se puede descargar gratis y ofrece mejoras de pago. Precios comprobados en diciembre de 2026."
     },
     "orig:lightroom:guideLink": {
       "h": "ee8612879576",

@@ -57,8 +57,8 @@
       "t": "Vikunja es una app de tareas de código abierto que puede usar en su propio servidor o contratar con alojamiento incluido. Permite compartir proyectos y verlos como lista, tablero, tabla o cronograma. Sus apps para móvil aún no están terminadas y las repeticiones de fechas son más sencillas que en Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "d67e62586ff2",
-      "t": "Vikunja permite que un equipo comparta proyectos y tareas ilimitados gratis en su propio servidor. **Alguien tiene que gestionar, actualizar y hacer copias de seguridad de ese servidor, o puede pagar €10 al mes para que esté alojado para un hogar.**"
+      "h": "293f10322b51",
+      "t": "Vikunja permite que un equipo comparta proyectos y tareas ilimitados gratis en su propio servidor. Antes de trasladar allí tus fechas límite, decide **quién se encarga de ese servidor en tu equipo**."
     },
     "rev:vikunja:v.good[0]": {
       "h": "15605d145e68",

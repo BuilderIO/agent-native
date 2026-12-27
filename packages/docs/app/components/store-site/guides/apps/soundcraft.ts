@@ -33,11 +33,11 @@ export const soundcraft: AppGuide = {
   headline: "Will SoundCraft feel familiar after Audition?",
   body: "**It will if you’ve used Pro Tools.** SoundCraft is laid out the same way, with a timeline for arranging and a separate mixer for balancing.\n\nComing from Audacity, expect a learning curve. It looks intimidating until you notice that every voice and every piece of music has the same strip with the same few controls.",
   result:
-    "The maximizer can bring a quiet episode up to a set loudness, which is the last step for most podcasts.\n\nSoundCraft only shows the loudness after export, so check it there and adjust again if you need to.",
+    "**The maximizer can bring a quiet episode up to a set loudness**, which is the last step for most podcasts.\n\nSoundCraft only shows the loudness after export, so check it there and adjust again if you need to.",
   snag: "**Match the session to your recording’s sample rate**, or the end of a long recording can go missing. Check the length before you start editing.",
   comparison: "Features",
   tradeoff:
-    "SoundCraft mixes better than it repairs.\n\n**It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.** The Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
+    "**SoundCraft mixes better than it repairs.** It has a de-esser and a noise gate, but nothing that learns a fan or a hum and takes it out.\n\nThe Agent-Native version can’t record from a microphone either, so do your recording and cleanup somewhere else.",
   performance: auditionPerformance.summary,
   compatibility: {
     heading: "Can I bring in my Audition sessions?",
@@ -51,7 +51,7 @@ export const soundcraft: AppGuide = {
           app: "Audition session into SoundCraft",
           cells: [
             { status: "unknown", text: "Transfer untested" },
-            "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. That transfer is untested here.",
+            "Keep the Audition session for editable cuts, fades and effects. Export each track as WAV from the same starting point and check timing in SoundCraft. We haven’t tried that transfer.",
           ],
         },
         {
@@ -168,7 +168,7 @@ export const soundcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "SoundCraft is a free studio for mixing voices and music, with a fader for every track. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**.",
+      "SoundCraft puts a whole mixing desk on your screen for free, with a fader, EQ and compressor for every voice. Audition can repair a bad recording as well, so dropping the subscription comes down to **how clean your recordings are before you start mixing**.",
     good: [
       "**You get a whole mixing desk for free.** Each voice can have its own EQ, de-esser and compressor, and voices can share one reverb so they sound like they’re in the same room.",
       "**Nothing is locked in when the mix is done.** You can also export the voice and the music as separate files, so someone can swap a song later. To do that, turn off the maximizer (the loudness control), solo one track at a time and export the same stretch of time for each.",
@@ -194,7 +194,7 @@ export const soundcraft: AppGuide = {
     mp3: "SoundCraft opens MP3 files. To make one, export a WAV and convert it in another app.",
     omf: "SoundCraft can’t package a session as an OMF file. Send separate WAV files that start at the same moment.",
     macros:
-      "Audition can process a folder of recordings at once. Whether SoundCraft can do the same is unconfirmed.",
+      "Audition can process a folder of recordings at once. SoundCraft can run saved commands, but we haven’t tried that on a folder.",
     sibilance: "Both apps have a de-esser built in.",
   },
   studies: {},
@@ -213,7 +213,7 @@ export const soundcraft: AppGuide = {
     ],
     [
       "Can SoundCraft run my plug-ins?",
-      "**The desktop app from its own site should run VST3, CLAP and Audio Units**, according to its documentation. We haven’t tried any in the Agent-Native version.\n\nCheck both playback and a short export before you count on a plug-in.",
+      "**The desktop app from its own site should run VST3, CLAP and Audio Units.** We haven’t tried any plug-ins there or in the Agent-Native version.\n\nCheck both playback and a short export before you count on a plug-in.",
       "What SoundCraft doesn’t do yet",
       "https://github.com/storytold/soundcraft/blob/main/docs/gaps.md",
     ],

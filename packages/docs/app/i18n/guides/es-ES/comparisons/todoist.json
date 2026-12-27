@@ -368,6 +368,18 @@
       "h": "f52fd1353624",
       "t": "En tu propio servidor la opción de Todoist empieza desactivada. Con las opciones de columna CSV propias de Vikunja, las tareas llegarían sin título y sin fechas."
     },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist es gratis con cinco proyectos personales y cinco de equipo. Pro cuesta $5 al mes con pago anual, o $7 al mes con pago mensual. Business cuesta $8 por persona al mes con pago anual, o $10 al mes con pago mensual. Los impuestos se pagan aparte. Cada plan permite tener 300 tareas abiertas en un proyecto. Comprobado en diciembre de 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Ver alternativas a Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Ver Todoist en su sitio web"
+    },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
       "t": "**Cámbiate a Super Productivity** si cobras por horas, pierdes el hilo de tu día o quieres más que una lista.\n\n**Cámbiate a Vikunja** si compartes proyectos y quieres tenerlos en tu propio servidor.\n\n**¿Quién debería quedarse en Todoist?** Quédate si añades la mayoría de las tareas desde el móvil, o si la familia y los compañeros ya comparten listas contigo. Esas son las partes difíciles de reemplazar. Si el plan gratuito hace el trabajo, no hay nada que ganar al marcharte."

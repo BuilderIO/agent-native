@@ -23,7 +23,7 @@ export const qcad: AppGuide = {
       "**Share a plan at a fixed scale.** You can set the scale for a single PDF sheet rather than shrinking the drawing to fit.",
     ],
     bad: [
-      "**Check the edition before accepting a client’s DWG.** QCAD lists DWG support under Professional, and Community couldn’t find a DWG importer.",
+      "**Ask for a DXF before accepting a job.** DWG support belongs to Professional and disappears when the trial ends.",
       "**Check the values attached to symbols before making a parts list.** Our DXF kept the values but lost their connection to the block.",
       "**Keep the original sheets.** Plan images disappeared from both paper spaces after saving and reopening the DXF. Sheet viewports require Professional.",
     ],
@@ -54,7 +54,7 @@ export const qcad: AppGuide = {
   snag: "Ctrl+Z left our lines in place while the cursor was in the command box. Clicking back on the drawing let us undo them.",
   comparison: "Features",
   tradeoff:
-    "**The free edition covers a single drawing best.** You can trim edges, hatch a ring and rotate copies around a center.\n\nQCAD lists references to other drawings, named dimension styles and sheet viewports under Professional. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
+    "**QCAD Community works best for a self-contained drawing.** You can trim edges, hatch a ring and rotate copies around a center.\n\nYou need Professional to link other drawings, save named dimension styles or add viewports to a sheet. If your plan depends on linked files, ask for a self-contained copy.\n\nMany of the missing rows are AutoCAD’s tools for 3D work, linked tables and projects with many sheets. For a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
   performance: linuxCadPerformance.summary,
   performanceText: linuxCadPerformance,
   compatibility: {
@@ -99,7 +99,7 @@ export const qcad: AppGuide = {
       kind: "images",
       id: "keyboard-drafting",
       heading: "Can I draw precisely from the keyboard?",
-      body: "**Yes, you can set each corner of a straight run by typing coordinates, lengths and angles.** Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
+      body: "**Type coordinates, lengths and angles to position each corner.** Wait for the intersection marker before adding a dimension or you can measure the wrong points.",
       images: [
         {
           label: "QCAD, coordinate entry",
@@ -197,7 +197,7 @@ export const qcad: AppGuide = {
   questions: [
     [
       "Does QCAD Community have a time limit?",
-      "**Community has no time limit.** QCAD says the usual download includes a timed Professional trial, so check which edition is running before you rely on a tool.",
+      "**Community has no time limit.** The usual download includes a timed Professional trial, so check which tools you’ll keep before you commit to a project.",
       "QCAD downloads and trial terms",
       "https://www.qcad.org/en/download",
     ],
@@ -215,13 +215,13 @@ export const qcad: AppGuide = {
     ],
     [
       "Can I use my own symbols?",
-      "**Yes.** File, Import as Block brings in a DXF, and copies can be placed by typing their centers.",
+      "**Import the DXF as a block.** You can place each copy by typing the coordinates of its center.",
       "QCAD’s block tools",
       "https://qcad.org/en/features/",
     ],
     [
       "Can I recover a drawing after a crash?",
-      "**Try opening the original drawing again.** With autosave set to one minute, the recovery prompt brings back unsaved inserts after QCAD is forced closed, and a new copy can be saved.",
+      "**Reopen the original drawing and look for the recovery prompt.** With autosave set to one minute, we recovered unsaved inserts after forcing QCAD to close and saved a new copy.",
       "QCAD’s project site",
       "https://qcad.org/en/",
     ],

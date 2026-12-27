@@ -9,8 +9,8 @@
       "t": "Dezember 2026 · Wir haben die Versionen 0.22.0 und 0.23.0 der Web-Version sowie die Mac-App ausprobiert."
     },
     "rev:lightcraft:intro": {
-      "h": "86a19c881b0f",
-      "t": "LightCraft ist ein kostenloses Bildbearbeitungsprogramm für Fotografen, die ihre Aufnahmen an einem Computer sortieren und entwickeln. Prüfen Sie RAW-Farben und exportieren Sie ein paar Fotos, bevor Sie einen Auftrag umziehen."
+      "h": "20267da31f2b",
+      "t": "LightCraft ist ein kostenloser Editor zum Sortieren und Entwickeln eines Shootings auf einem Computer. Beim Wechsel von Lightroom stehen **einheitliche Farben und Exporte in voller Größe** auf dem Prüfstand."
     },
     "rev:lightcraft:choice": {
       "h": "47ad58cdca69",
@@ -45,8 +45,8 @@
       "t": "**Wählen Sie Lightroom für die Bearbeitung auf dem Smartphone, Cloud-Synchronisierung oder geteilte Webalben.** Unsere Bewertung der Funktionen bezieht sich auf die Desktop-App von LightCraft, da wir nur einige Funktionen der Web-App geprüft haben."
     },
     "rev:lightcraft:takeaway": {
-      "h": "5061f8331e5e",
-      "t": "**Testen Sie LightCraft an einer Kopie einer fertigen Fotoserie, wenn Sie an einem Computer arbeiten.** Bleiben Sie bei Lightroom, wenn Sie auf dem Smartphone bearbeiten, Webalben teilen oder möchten, dass jahrelange fertige Bearbeitungen gleich aussehen."
+      "h": "3c2fb23467d2",
+      "t": "**Probiere die eigenständige App mit einer Kopie eines fertigen Shootings aus**, wenn du auf einem Computer arbeitest. Vergleiche die Farben mit Lightroom und exportiere in voller Größe, bevor du deine Bibliothek umziehst.\n\nWir haben „Get“ pausiert, weil große RAW-Exporte in der hier angebotenen Version zum Absturz führten. Behalte Lightroom, wenn du auf deinem Smartphone arbeitest, Webalben teilst oder möchtest, dass deine fertigen Bearbeitungen über Jahre gleich aussehen."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
@@ -57,8 +57,8 @@
       "t": "LightCraft hat ein vertrautes Lightroom-Layout. Große RAW-Exporte ließen die Web-Version, die wir getestet haben, abstürzen. Deshalb haben wir Get vorerst pausiert."
     },
     "rev:lightcraft:v.intro": {
-      "h": "3fadd6d8dac1",
-      "t": "LightCraft ist ein kostenloses Bildbearbeitungsprogramm für alle, die eine Fotoserie an einem Computer sortieren und die Farben anpassen möchten. **Wir haben „Get“ pausiert, weil die Webversion beim Export großer RAW-Dateien abgestürzt ist**, unsere Bearbeitungen blieben jedoch erhalten."
+      "h": "20267da31f2b",
+      "t": "LightCraft ist ein kostenloser Editor zum Sortieren und Entwickeln eines Shootings auf einem Computer. Beim Wechsel von Lightroom stehen **einheitliche Farben und Exporte in voller Größe** auf dem Prüfstand."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Deine Originale bleiben an ihrem Platz.** Laut den Entwicklern speichert die Desktop-App deine Bearbeitungen separat auf deinem Computer."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "4bcc9c2dc7b6",
-      "t": "**Testen Sie den Export, bevor Sie eine Fotoserie übertragen.** Kleinere Stapel funktionierten, aber ein einzelnes hochauflösendes RAW-Foto konnte die Web-App ohne Vorwarnung schließen."
+      "h": "f4f75632b461",
+      "t": "Wir haben „Get“ pausiert, weil **große RAW-Exporte die App ohne Vorwarnung zum Absturz brachten**. Unsere Bearbeitungen blieben erhalten, und kleinere Stapel funktionierten."
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "56a802829521",
@@ -445,8 +445,8 @@
       "t": "Hacker News, 2026"
     },
     "orig:lightroom:plans": {
-      "h": "451ef1dad60b",
-      "t": "Der US-Jahresplan von Adobe kostet **$11.99 pro Monat** und umfasst Lightroom, Lightroom Classic und 1 TB Online-Speicher. Die App fürs Smartphone kannst du kostenlos herunterladen. Kostenpflichtige Upgrades sind verfügbar. Preise geprüft im Dezember 2026."
+      "h": "d91560664240",
+      "t": "Der US-Jahresplan von Adobe kostet **$11.99 pro Monat** und umfasst Lightroom, Lightroom Classic und 1 TB Onlinespeicher.\n\nDie Smartphone-App kann kostenlos heruntergeladen werden, kostenpflichtige Upgrades sind verfügbar. Preise geprüft im Dezember 2026."
     },
     "orig:lightroom:guideLink": {
       "h": "ee8612879576",

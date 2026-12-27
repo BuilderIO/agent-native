@@ -37,8 +37,8 @@
       "t": "Funktionen: Kann VS Code (OSS) VS Code ersetzen?"
     },
     "rev:code-server:tradeoff": {
-      "h": "41059ce24e43",
-      "t": "**Beginnen Sie mit den Erweiterungen, die Sie täglich nutzen.** Wenn Sie in einem Container arbeiten, müssen Sie ihn selbst einrichten und code-server darin ausführen.\n\nOpen VSX führte die Dev Containers-Erweiterung von Microsoft nicht auf. Wenn Sie nur gelegentlich im Browser bearbeiten möchten, bietet Microsoft auch eine Webversion an."
+      "h": "2e21fb1e0069",
+      "t": "**Beginnen Sie mit den Erweiterungen, die Sie täglich verwenden.** Wenn Sie in einem Container arbeiten, müssen Sie ihn selbst einrichten und code-server darin ausführen.\n\nOpen VSX führte die Erweiterung Dev Containers von Microsoft nicht auf. Wenn Sie nur gelegentlich im Browser bearbeiten möchten, bietet Microsoft auch eine Webversion an. Bei Open VSX fehlen einige beliebte Microsoft-Erweiterungen, darunter Pylance und Live Share. Prüfen Sie daher zuerst, ob Ihre dabei sind."
     },
     "rev:code-server:takeaway": {
       "h": "6637d5c39cb8",
@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) öffnet deine bestehenden Projekte in Agent-Native. Im Erweiterungskatalog fehlen jedoch einige der beliebtesten Tools von Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "63644eccec01",
-      "t": "**Ihr Code lässt sich leicht übertragen. Ihre Tools sind womöglich schwieriger zu ersetzen.** Beide Editoren öffnen dieselben Ordner und Git-Repositories.\n\nBei VS Code (OSS) können Sie das Layout mit Mods anpassen. Erweiterungen bezieht der Editor jedoch von Open VSX statt aus Microsofts Marketplace."
+      "h": "f600cf9e2f69",
+      "t": "VS Code (OSS) ist der Open-Source-Editor hinter VS Code. Sie erhalten denselben Editor, Ihre Projekte und Ihre Git-Repositories. **Fühlen sich Ihre Erweiterungen und Ihre Einrichtung dort wie zu Hause?**"
     },
     "rev:code-server:v.good[0]": {
       "h": "826225407806",
@@ -819,54 +819,6 @@
     "orig:vs-code:st:side-by-side-files.img[1].alt": {
       "h": "7472926a12a1",
       "t": "Geteilte Bereiche in Zed."
-    },
-    "hl:code-server[0].text": {
-      "h": "74e1e14ee97f",
-      "t": "Wenn Sie den Computer in die Cloud auslagern und keine grafikintensiven Aufgaben erledigen müssen, können Sie im Alltag ganz einfach ein leistungsschwaches Tablet verwenden."
-    },
-    "hl:code-server[0].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
-    },
-    "hl:code-server[1].text": {
-      "h": "8bcdfe04abc5",
-      "t": "Ich nutze es oft auf meinem Boox-Tablet mit einer Bluetooth-Tastatur und es funktioniert hervorragend."
-    },
-    "hl:code-server[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[2].text": {
-      "h": "5358fe361f64",
-      "t": "…es ist praktisch genau dieselbe Erfahrung, egal von wo aus ich mich verbinde."
-    },
-    "hl:code-server[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:code-server[3].text": {
-      "h": "e8821cd1cc16",
-      "t": "Leider hatte ich mit code-server, vscodium und ähnlichen Programmen zu viele Probleme mit proprietären Erweiterungen. Mein eigentlicher Entwicklungscomputer steht in der Cloud, deshalb bin ich auf die Remote Dev-Erweiterung angewiesen."
-    },
-    "hl:code-server[3].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[4].text": {
-      "h": "ad1c001b96d5",
-      "t": "Wenn Sie also vom Editor zur Webseite wechseln, wird Ihr Editor oft angehalten. Beim Zurückwechseln muss er dann neu geladen werden, und die SSH-Verbindung, der Debugger oder andere laufende Prozesse gehen verloren."
-    },
-    "hl:code-server[4].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News, 2023"
-    },
-    "hl:code-server[5].text": {
-      "h": "04214d8b0bad",
-      "t": "Wenn man code-server in iPad Safari verwendet, funktionieren Cmd+N und ähnliche Tastenkombinationen nicht. Außerdem geht sehr wertvoller Platz auf dem Bildschirm für die Safari-Oberfläche verloren."
-    },
-    "hl:code-server[5].source": {
-      "h": "e8a31ec03d5c",
-      "t": "Hacker News, 2021"
     },
     "gr:reviews/code-server:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",

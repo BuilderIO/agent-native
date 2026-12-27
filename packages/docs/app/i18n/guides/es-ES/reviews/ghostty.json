@@ -9,8 +9,8 @@
       "t": "Comprobado en diciembre de 2026 · Ghostty 1.4.0 · Mac y Linux"
     },
     "rev:ghostty:intro": {
-      "h": "9b40fcd663db",
-      "t": "Ghostty pone a su alcance las pestañas, los paneles divididos y la búsqueda nada más abrir el terminal. A cambio, pierde la ayuda de Warp: no hay recuadros alrededor de los comandos, enlaces para compartir ni ajustes que pueda cambiar editando un archivo de texto."
+      "h": "ecb16f7c4561",
+      "t": "Ghostty es un terminal gratuito que se abre directamente en el shell, con pestañas, paneles y búsqueda. El resto depende de usted. **Que le resulte sencillo o escueto depende de cuánto haga Warp por usted hoy.**"
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -41,8 +41,8 @@
       "t": "Funciones: ¿puede Ghostty sustituir a Warp?"
     },
     "rev:ghostty:tradeoff": {
-      "h": "db1809ab45b4",
-      "t": "Ghostty cubre las tareas habituales en el terminal, con pestañas, paneles, búsqueda y temas. **A cambio, pierde la ayuda para escribir los comandos.** En Ghostty puede hacer clic para moverse por un comando si su shell lo permite. Para lo demás, depende de la shell.\n\nEn un Mac, un mod puede escribir un comando a partir de una descripción, pero tiene que compilar Ghostty usted mismo para usarlo."
+      "h": "e3f8bea796f9",
+      "t": "Ghostty cubre las tareas habituales de terminal, con pestañas, paneles, búsqueda y temas. **Lo que pierde es la ayuda para escribir el comando.** En Ghostty, puede hacer clic para moverse dentro de un comando si su shell lo permite, y el resto depende del shell.\n\nEn un Mac, un mod puede escribir un comando a partir de una descripción, pero tiene que compilar Ghostty usted mismo para usarlo. No hay recuadros alrededor de los comandos ni enlaces para compartir."
     },
     "rev:ghostty:takeaway": {
       "h": "a0dd0d6e168b",
@@ -531,46 +531,6 @@
     "orig:warp:st:ghostty-output.credit[6]": {
       "h": "cdb4ee2aea69",
       "t": "."
-    },
-    "hl:ghostty[0].text": {
-      "h": "03ae59fca62f",
-      "t": "Paso casi todo el día en terminales, y Ghostty simplemente se siente rápido, limpio y discreto, en el mejor sentido."
-    },
-    "hl:ghostty[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[1].text": {
-      "h": "e8c0856de87e",
-      "t": "Acabo de comprobarlo y el archivo de configuración de mi terminal de uso diario tiene 3 líneas."
-    },
-    "hl:ghostty[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[2].text": {
-      "h": "57d6ee6172fb",
-      "t": "Probablemente dejaré de usar Ghostty porque se bloquea demasiado en Linux"
-    },
-    "hl:ghostty[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[3].text": {
-      "h": "d0b4082617e1",
-      "t": "Tuve que dejar Ghostty por su problema de fuga de memoria."
-    },
-    "hl:ghostty[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:ghostty[4].text": {
-      "h": "af608a4c0a1e",
-      "t": "el atajo global para abrir de golpe la ventana deja de funcionar de repente y solo vuelve a funcionar si pongo ghostty en primer plano. (En un mac)"
-    },
-    "hl:ghostty[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/ghostty:Ghostty:Compatibility.s": {
       "h": "841e5105af22",

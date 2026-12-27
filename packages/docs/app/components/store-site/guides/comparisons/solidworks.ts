@@ -234,7 +234,7 @@ export const solidworks: GuideData = {
     ],
   },
   gridIntro:
-    "The biggest differences come after you draw a part. SolidCraft’s file guide lists two formats for 3D printing, STL and 3MF. **FreeCAD on Linux can also plan cuts for a mill.** If the next person needs your original SOLIDWORKS sketches or mates, a STEP export won’t carry them. Product renders need Professional or Premium, so they count for half a point.",
+    "**SolidCraft covers the basics of designing a part for 3D printing.** FreeCAD also lets you plan cuts for a mill.\n\nKeep the original SOLIDWORKS files if you need to edit sketches or assembly mates. A STEP copy leaves both behind.",
   feedback: [
     {
       name: "SOLIDWORKS",
@@ -288,7 +288,7 @@ export const solidworks: GuideData = {
     },
     {
       name: "FreeCAD",
-      love: "Two users found FreeCAD easier to use or more reliable to edit in after version 1.0.",
+      love: "Two users found that FreeCAD had become easier to use or more reliable for editing.",
       miss: "One user prefers the way SOLIDWORKS works, and another describes crashes in FreeCAD.",
       quotes: [
         {
@@ -351,7 +351,7 @@ export const solidworks: GuideData = {
     ],
   ],
   takeaway:
-    "Stay with SOLIDWORKS if a customer expects an editable SOLIDWORKS assembly back, or if a change to one sketch needs to carry through your existing designs.\n\nTry SolidCraft for new parts you’ll 3D print. Start with a part whose dimensions you know and compare the drawing with the dimensions you need.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Test your sheet metal setup before promising a flat pattern.",
+    "**Stay with SOLIDWORKS if customers need an editable assembly back.** You can also change one sketch and carry that change through your existing designs.\n\n**Try SolidCraft for new parts you’ll 3D print.** Start with a familiar part and check its dimensions in your slicer.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Test your sheet metal setup before promising a flat pattern.",
   method:
     "We compared 19 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it. We left turning sketches into solids out of the feature table, because we couldn’t try it in SOLIDWORKS.\n\nFor SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nIn our repeat check on Linux, neither FreeCAD 26.3.0 nor SolidCraft 0.73.0 opened any of the 10 verified SLDPRT parts. Both opened the STEP control file. We tested opening only, with built-in importers and no plugins.\n\nFreeCAD showed the robotic hand’s part names on Mac. The two STEP parts that lost colors were edited on Linux.\n\nAn AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13), and nine checks worked. It built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** The agent repeated a subset in the app’s own window, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed when the agent repeated it in the window. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF the agent moved meshes in the window and checked their geometry with a script. Together the checks in the window and the file checks cover 14 FreeCAD feature rows. We relied on documentation for OBJ import, AI, rendering, GLB export, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
 };

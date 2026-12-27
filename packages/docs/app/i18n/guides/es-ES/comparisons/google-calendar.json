@@ -240,6 +240,34 @@
       "h": "851a3db30e64",
       "t": "Imagen de Agent-Native Calendar: se muestra con nuestro mod Focus Blocks."
     },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar es gratis con una cuenta de Google e incluye una página de reservas que se comprueba con un calendario. Google Workspace Business Starter tiene el mismo límite, y los planes Frontline y Essentials no incluyen páginas de reservas. La comprobación de varios calendarios, el envío de recordatorios y la aceptación de pagos se incluyen en Business Standard, por $14 por persona al mes con facturación anual o $16.80 con facturación mensual. Google One Premium y Google AI Pro incluyen las dos primeras funciones, pero no los pagos. Precios de EE. UU., consultados en diciembre de 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Consulta alternativas gratuitas a Google Calendar"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Ilustración de Google sobre cómo establecer horarios disponibles para reservas en Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Ilustración de Google sobre cómo compartir una página de reservas de Google Calendar"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "para un calendario cifrado"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "para páginas de reservas que aceptan pagos"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "para combinar calendarios de Google, Outlook e iCloud"
+    },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
       "t": "**Prueba Thunderbird primero** si quieres una aplicación de calendario gratuita para el ordenador y tus eventos de Google. Prueba Agent-Native Calendar si te interesan sus mods y tienes una cuenta de Google sin nada importante. Sigue con Google Calendar si tus clientes reservan citas contigo, cobras por ellas o planificas desde el móvil."

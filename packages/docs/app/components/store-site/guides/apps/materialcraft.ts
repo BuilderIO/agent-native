@@ -14,7 +14,7 @@ export const materialcraft: AppGuide = {
   edition: "Tested December 2026",
   choice: "A free, open-source Substance 3D Designer alternative",
   reason:
-    "**Build a surface once and change it with sliders.** Get installs the web edition of MaterialCraft, and anyone can open your project in a browser with no account.",
+    "**Build a surface once and change it with sliders.** Anyone you share the project with can open it in a browser without an account.",
   verdict: {
     intro:
       "Game artists can build a surface in MaterialCraft and vary it with sliders. **Can a teammate still adjust the finish** once it leaves your hands?",
@@ -59,7 +59,7 @@ export const materialcraft: AppGuide = {
               status: "partial",
               text: "7 of 12 kept our change, 4 looked right",
             },
-            "All 12 projects opened in MaterialCraft’s web edition. Seven copies reopened in Designer without repair and kept our change. Both AI readers agreed that four of those seven looked right. The five that lost our change were metals built from the same blocks.",
+            "All 12 opened in MaterialCraft, but **five lost our edit on the way back**. Those five were metals built from the same blocks. Seven returned to Designer without repair, and both AI readers agreed that four of those seven looked right.",
           ],
         },
         {
@@ -128,7 +128,7 @@ export const materialcraft: AppGuide = {
         },
         {
           text: [
-            "This stone wall shows why you might want to share the project. Three of its sliders let a teammate adjust the number of stones across the wall, the surface grain and the gap between stones.",
+            "A teammate can make the wall look rougher or change the spacing without rebuilding the pattern. Three of its sliders control the number of stones across the wall, the surface grain and the gap between stones.",
           ],
         },
         {
@@ -153,7 +153,7 @@ export const materialcraft: AppGuide = {
   takeaway:
     "**Choose MaterialCraft if your game or scene needs finished images.** If you already use Designer, try opening and returning copies of your most important projects first.\n\n**Stay with Designer if clients need adjustable SBSAR files.** It’s also safer on a tight deadline, since simplifying a pattern or reducing its size won’t always fix a failed render.",
   feedback:
-    "The features grade checks Designer and MaterialCraft against the same 18 tools. Get installs MaterialCraft’s web edition.",
+    "Designer gives you more control over what happens after you share a material. Compare the 18 tools below, including which sliders still work in another app.",
   method: [
     [
       "For the features we tried, we used the web edition for Designer projects, and the Mac app and its command-line tool for the rest. We also used its makers’ documentation and source code.",
@@ -208,11 +208,11 @@ export const materialcraft: AppGuide = {
     "outside-fonts":
       "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning.",
     "sbs-projects":
-      "We tried 12 Designer projects in MaterialCraft’s web edition. All 12 opened in MaterialCraft, 7 of the 12 saved copies opened in Designer with our change in place and no repair, and 4 of those 7 looked right to both of our AI readers. MaterialCraft’s makers don’t promise you can take every change back, so keep the original and work on a copy.",
+      "Work on a copy. All 12 projects opened in MaterialCraft, but only seven kept our edit in Designer without repair. Both AI readers agreed that four of those seven looked right.",
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":
-      "With MaterialCraft’s command-line tool on a Mac, 163 of 180 library items worked at 1024 pixels. The other 17 didn't.",
+      "At 1024 pixels, 163 of 180 library items rendered on Mac. Check the ones you need before building a material around them.",
     "svg-artwork":
       "Designer and MaterialCraft leave out an SVG’s text unless you turn it into shapes first. Designer also doesn’t support gradients, and MaterialCraft leaves out linked pictures.",
     "image-export":

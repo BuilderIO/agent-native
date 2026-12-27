@@ -11,15 +11,13 @@ export const dbeaver: AppGuide = {
   title: "DBeaver review: Can it replace DataGrip or TablePlus?",
   description:
     "DBeaver Community is a free SQL editor that keeps several databases in one window. It draws links between tables and previews edits as SQL before they run. Renaming a column across queries needs care, and charts of query results are a paid extra.",
-  intro:
-    "DBeaver Community has room for two tables and the query that joins them. That’s one tab more than free TablePlus allows. If you’re switching from DataGrip, what happens when you need to rename a column across several queries?",
   edition: "Tested December 2026",
   choice: "A free, open-source alternative to DataGrip and TablePlus",
   reason:
     "DBeaver draws the links between tables and lets you check an edit before you save it. The window is busier than TablePlus, and DataGrip offers more help with changes across queries.",
   verdict: {
     intro:
-      "DBeaver Community is a free database editor. From editing a row to renaming a column, **can you see what will change before you save?**",
+      "DBeaver Community lets you explore tables, write SQL and edit rows in one window. Before you save, **can you tell exactly which data will change?**",
     good: [
       "**You can keep related tables open.** Check both sides of a join while you work on the query in a third tab. Free TablePlus stops at two tabs.",
       "**You can find your way around a new database.** DBeaver draws a line between related tables. On PostgreSQL you can also see the steps the database plans to take when it runs your query.",
@@ -56,7 +54,7 @@ export const dbeaver: AppGuide = {
   snag: "If you usually turn the result into a chart, TablePlus puts that option beside the grid. DBeaver reserves charts of query results for its paid editions.",
   comparison: "Features",
   tradeoff:
-    "**DBeaver Community compares schemas for free.** To generate a script that makes them match or check whether two tables hold the same rows, you need Enterprise or Ultimate.\n\nDataGrip includes both tools.",
+    "**DBeaver Community shows where two database schemas differ.** To generate the SQL that makes them match, you need Enterprise or Ultimate.\n\nThose editions can also check whether two tables hold the same rows. DataGrip includes both tools.",
   performance: datagripPerformance.summary,
   compatibility: {
     heading: "Can I bring my database connections over?",
@@ -114,7 +112,7 @@ export const dbeaver: AppGuide = {
   studies: {
     "everyday-query": {
       heading: "Can DBeaver handle everyday queries?",
-      body: "**You can read the results without leaving the SQL editor**. DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
+      body: "**You can read the results without leaving the SQL editor.** DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
       images: [
         {
           label: "DBeaver",
@@ -145,7 +143,7 @@ export const dbeaver: AppGuide = {
     },
     "fixing-data": {
       heading: "Can I check a database edit before it goes live?",
-      body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver’s guide says the Production setting marks the connection in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
+      body: "**You can read the SQL behind a changed cell before you save it.** DataGrip and TablePlus also hold table edits until you submit them.\n\nCheck the connection type before editing live data. DBeaver lists two safeguards for Production connections. It marks them in red and asks you to confirm changes.\n\nOne person who works this way says, “I sorta stopped making unrecoverable mistakes.”",
       images: [
         {
           label: "DBeaver, a change waiting",
@@ -226,7 +224,7 @@ export const dbeaver: AppGuide = {
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",
-      body: "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver’s guide says SQL Server and ClickHouse plans require a paid edition.",
+      body: "**DBeaver shows which steps PostgreSQL expects to cost the most.** These are estimates, so the plan tells you where to investigate.\n\nDataGrip shows a similar tree, while a visual query plan is still an open request in TablePlus. DBeaver reserves SQL Server and ClickHouse plans for paid editions.",
       images: [
         {
           label: "DBeaver",
@@ -265,13 +263,13 @@ export const dbeaver: AppGuide = {
     ],
     [
       "Is DBeaver good for SQLite and DuckDB files?",
-      "**DBeaver Community opens both.** One user describes connecting to DuckDB to join CSV and Excel files with SQL. For SQLite, one user reports having to refresh the connection to see changes.",
+      "**DBeaver Community opens both.** One user joined CSV and Excel files through DuckDB, while another had to refresh a SQLite connection to see changes.",
       "A user’s experience with SQLite",
       "https://news.ycombinator.com/item?id=45014439",
     ],
     [
       "Can I make DBeaver less cluttered?",
-      "**Yes. You can hide toolbar buttons you don’t use.** Choose Customize Perspective in the Window menu.",
+      "**Hide the toolbar buttons you don’t use.** Choose Customize Perspective in the Window menu.",
       "Customizing DBeaver’s toolbar",
       "https://github.com/dbeaver/dbeaver/wiki/Toolbar-Customization",
     ],

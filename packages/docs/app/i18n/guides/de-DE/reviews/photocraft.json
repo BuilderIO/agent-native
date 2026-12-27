@@ -9,8 +9,8 @@
       "t": "Getestet im Dezember 2026 · PhotoCraft 0.24.6 (Web und Mac) · Frühe Alpha-Phase"
     },
     "rev:photocraft:intro": {
-      "h": "e30d424c97e7",
-      "t": "PhotoCraft ist ein kostenloses Programm zur Bearbeitung von Fotos und Grafiken mit Ebenen. Es eignet sich für private Projekte, bei denen Sie Zeit haben, eine PSD-Datei vor dem Teilen zu prüfen."
+      "h": "35dab5d9de52",
+      "t": "PhotoCraft ist ein kostenloses Programm zur Bearbeitung mehrschichtiger Fotos und Grafiken. **Können Sie einem Kunden eine PSD zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereitstehen?"
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft bringt das Layout, die Tastenkürzel und den PSD-Workflow von Photoshop in einen kostenlosen Editor in der frühen Alpha-Phase. Photoshop-Plug-ins, Generatives Füllen und saubere Freistellungen mit einem Klick fehlen jedoch."
     },
     "rev:photocraft:v.intro": {
-      "h": "2dca632caa1d",
-      "t": "PhotoCraft ist ein kostenloses Programm zum Retuschieren von Fotos und zum Kombinieren von Bildern und Text auf Ebenen. **Es eignet sich gut für private Projekte**, wenn Sie auf Photoshop-Plug-ins und Generative Fill verzichten können."
+      "h": "35dab5d9de52",
+      "t": "PhotoCraft ist ein kostenloses Programm zur Bearbeitung mehrschichtiger Fotos und Grafiken. **Können Sie einem Kunden eine PSD zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereitstehen?"
     },
     "rev:photocraft:v.good[0]": {
       "h": "a7d9f876dda5",
@@ -127,6 +127,10 @@
     "rev:photocraft:ps[1].alt": {
       "h": "f06e94cf71f2",
       "t": "Glatte Schleifen über einer weichen Welle in Photoshop"
+    },
+    "rev:photocraft:perf": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Compositor war auf dem Mac bei allen drei Aufgaben schneller**, der größte Abstand zeigte sich beim Export eines PNG in voller Größe (etwa 1,6 Sekunden gegenüber 3,3 bei PhotoCraft). Beim Öffnen der 604 MB großen PSD war der Unterschied geringer (etwa 2,6 Sekunden gegenüber 3,1), beim Speichern der PSD mit Ebenen noch geringer (etwa 3,9 Sekunden gegenüber 4,2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter einer B (75). Dem Buchstabenabstand sollten Sie also nicht zu viel Bedeutung beimessen. In Compositor war noch ein schwacher Rest des Öffnen-Dialogs zu sehen, als unser Timer das Bild als bereit erfasste. Die Öffnungszeit könnte dadurch um bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B erhalten. Beide Programme ließen jedes Pixel im PNG, in der PSD-Vorschau und in allen drei Rasterebenen unverändert. Es waren einfache Bildebenen. Der Test sagt daher nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir noch nicht gemessen. Bei einem Probelauf konnten wir nicht bestätigen, dass das Fenster im Vordergrund war. Deshalb haben die zeitgemessenen Durchläufe noch nicht begonnen."
     },
     "rev:photocraft:method[0][0]": {
       "h": "36e156d1f184",
@@ -380,6 +384,78 @@
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
     },
+    "rev:photocraft:qa[0][0]": {
+      "h": "9b6dd554e18a",
+      "t": "Kann ein Entwickler einzelne Ebenen automatisch exportieren?"
+    },
+    "rev:photocraft:qa[0][1]": {
+      "h": "bd36fdaa581b",
+      "t": "Die separate Befehlszeilen-App von PhotoCraft hat einen MCP-Server, mit dem ein KI-Assistent ein Dokument prüfen und dessen Ebenen exportieren kann. Wir haben den Code überprüft, ohne den Server auszuführen."
+    },
+    "rev:photocraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP-Server-Code"
+    },
+    "rev:photocraft:qa[1][0]": {
+      "h": "c7027f0d1464",
+      "t": "Kann ich eine PhotoCraft-Datei an jemanden schicken, der Photoshop verwendet?"
+    },
+    "rev:photocraft:qa[1][1]": {
+      "h": "53ac1d9740de",
+      "t": "**Senden Sie eine PSD und ein Referenzbild.** Die PSD bietet Ihrem Kollegen bearbeitbare Ebenen. Anhand eines PNG kann er erkennen, ob etwa eine Überschrift verrutscht oder sich eine Farbe geändert hat."
+    },
+    "rev:photocraft:qa[1][2]": {
+      "h": "77223535879a",
+      "t": "Reiseplakat ansehen"
+    },
+    "rev:photocraft:qa[2][0]": {
+      "h": "572f883c0dd3",
+      "t": "Kann ich meine Photoshop-Plug-ins weiterverwenden?"
+    },
+    "rev:photocraft:qa[2][1]": {
+      "h": "d869bab0790a",
+      "t": "**Photoshop-Plug-ins lassen sich in PhotoCraft nicht laden.** Wenn Sie für Retusche oder Stapel-Exporte auf eines angewiesen sind, prüfen Sie vor dem Wechsel, ob PhotoCraft ein vergleichbares Werkzeug bietet."
+    },
+    "rev:photocraft:qa[2][2]": {
+      "h": "48909e38b5f7",
+      "t": "Werkzeuge vergleichen"
+    },
+    "rev:photocraft:qa[3][0]": {
+      "h": "938db79a3fac",
+      "t": "Kann ich eine Maske nach dem erneuten Öffnen eines Projekts ändern?"
+    },
+    "rev:photocraft:qa[3][1]": {
+      "h": "7f4341883f46",
+      "t": "**Ja, wir haben ein gespeichertes Projekt auf dem Mac erneut geöffnet und dieselbe Maske bemalt.** Öffnen Sie das Projekt erneut, wenn die Arbeitsfläche nicht aktuell aussieht."
+    },
+    "rev:photocraft:qa[3][2]": {
+      "h": "617f846ce27b",
+      "t": "Vergleich der Programme ansehen"
+    },
+    "rev:photocraft:qa[4][0]": {
+      "h": "40c4166c32a2",
+      "t": "Kann PhotoCraft einen Hintergrund entfernen?"
+    },
+    "rev:photocraft:qa[4][1]": {
+      "h": "3885535f91ff",
+      "t": "In der Mac-App von PhotoCraft blieb mit einem Klick viel vom Hintergrund um unsere Eule erhalten. Mit einem Rahmen ging es besser, aber die Kanten mussten wir trotzdem noch bereinigen."
+    },
+    "rev:photocraft:qa[4][2]": {
+      "h": "df6c6447ef65",
+      "t": "Freisteller vergleichen"
+    },
+    "rev:photocraft:qa[5][0]": {
+      "h": "0d1739c18369",
+      "t": "Kann ich das Bild in einem Smart Object austauschen?"
+    },
+    "rev:photocraft:qa[5][1]": {
+      "h": "31e08ac87a7e",
+      "t": "**Ja, nach einem Austausch auf dem Mac wurden beide Kopien in unserem Plakat aktualisiert, Maske und Weichzeichnung blieben erhalten.** Verwenden Sie für verzerrte Bilder wie wehende Flaggen weiterhin Photoshop, da PhotoCraft den Ersatz ohne Warnung reduzieren kann."
+    },
+    "rev:photocraft:qa[5][2]": {
+      "h": "565c47e8d8d9",
+      "t": "Funktionen vergleichen"
+    },
     "rev:photocraft:rep:fb[0].love": {
       "h": "e4076cf15fc9",
       "t": "Werkzeuge für professionelle Arbeit. Mehrere Personen bewerten Photoshop deutlich besser als GIMP. Eine Person mag **Generative Fill** für „alltägliche Dinge wie eine zusätzliche Ziegelreihe an einer Wand einzufügen“."
@@ -465,8 +541,8 @@
       "t": "Typografievergleich ansehen"
     },
     "orig:photoshop:plans": {
-      "h": "f62b7c325b25",
-      "t": "Das Photography-Abo von Adobe umfasst Photoshop und Lightroom und kostet im US-Jahresabo $19.99 pro Monat, monatlich abgerechnet. Wenn Sie das Abo für Lightroom behalten, sparen Sie durch den Wechsel des Editors nichts. Preise geprüft im Dezember 2026."
+      "h": "873860921376",
+      "t": "Ein Wechsel des Programms **spart Ihnen nichts**, wenn Sie für Lightroom weiterhin den Adobe-Fotografie-Plan nutzen. Der US-Plan umfasst Photoshop und Lightroom für $19.99 im Monat, monatlich abgerechnet bei einer jährlichen Vertragsbindung.\n\nPreise geprüft im Dezember 2026."
     },
     "orig:photoshop:guideLink": {
       "h": "90710b6964b9",
@@ -491,6 +567,26 @@
     "orig:photoshop:ch[1].fit": {
       "h": "71358098e51e",
       "t": "zum Zeichnen und digitalen Malen"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "82bfc4e4e2fe",
+      "t": "**Compositor war auf dem Mac bei allen drei Aufgaben schneller**, der größte Abstand zeigte sich beim Export eines PNG in voller Größe (etwa 1,6 Sekunden gegenüber 3,3 bei PhotoCraft). Beim Öffnen der 604 MB großen PSD war der Unterschied geringer (etwa 2,6 Sekunden gegenüber 3,1), beim Speichern der PSD mit Ebenen noch geringer (etwa 3,9 Sekunden gegenüber 4,2).\n\nPhotoCraft erreichte 74.66 Punkte und lag damit knapp unter einer B (75). Dem Buchstabenabstand sollten Sie also nicht zu viel Bedeutung beimessen. In Compositor war noch ein schwacher Rest des Öffnen-Dialogs zu sehen, als unser Timer das Bild als bereit erfasste. Die Öffnungszeit könnte dadurch um bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B erhalten. Beide Programme ließen jedes Pixel im PNG, in der PSD-Vorschau und in allen drei Rasterebenen unverändert. Es waren einfache Bildebenen. Der Test sagt daher nichts darüber aus, ob Text, Masken oder Effekte bearbeitbar bleiben. Photoshop haben wir noch nicht gemessen. Bei einem Probelauf konnten wir nicht bestätigen, dass das Fenster im Vordergrund war. Deshalb haben die zeitgemessenen Durchläufe noch nicht begonnen."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "548f7bbb1897",
+      "t": "Medianzeiten für drei Aufgaben mit einer dreischichtigen PSD von 604 MB, je drei Durchläufe · 26. Dezember 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "2ce38c780ded",
+      "t": "Am 26. Dezember 2026 haben wir Compositor 1.9.5 (build 91) als Mac-App und PhotoCraft 0.24.6 im Web in Google Chrome 159.0.8154.113 auf demselben Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 26.6.2, Display mit 1920 × 1080) ausgeführt. Beide Apps liefen offline in getrennten Sitzungen auf demselben Mac, nicht abwechselnd. Compositor 2.1.1, die Version, die wir für einige Funktionsprüfungen auf dieser Seite verwendet haben, haben wir nicht gemessen. Nach den Probeläufen haben wir mit jeder App drei gewertete Durchläufe mit einer synthetischen, unkomprimierten RGB-PSD mit 8192 × 6144 Pixeln (604 MB) und drei deckenden 8-Bit-Rasterebenen durchgeführt. Für jede Aufgabe zählt die mittlere Zeit. Vor jedem PhotoCraft-Durchlauf haben wir das Fenster „Folder“ auf denselben Ausgangszustand gesetzt. Beim Öffnen lief die Zeit ab dem Bestätigen der Datei im Auswahlfenster bis zur letzten sichtbaren Neuzeichnung der Arbeitsfläche und einem Klick auf die mittlere Ebene, um die Reaktion des Editors zu bestätigen. Dazu gehörte auch PhotoCrafts Speicherbestätigung. In Compositor war noch ein schwacher Rest des Öffnen-Dialogs zu sehen, als unser Timer das Bild als bereit erfasste. Die Öffnungszeit könnte dadurch um bis zu etwa 53 ms zu kurz sein. Dann könnte PhotoCraft eine B erhalten. Beim PNG-Export und Speichern der PSD mit Ebenen lief die Zeit ab dem Befehl bis zur letzten Dateiänderung. Die Eingabe des Pfads und die fünfsekündige Stabilitätsprüfung waren ausgenommen. Wir haben jedes fertige Bild selbst geprüft, bevor wir die Zeiten angesehen haben, und jedes Pixel im PNG, in der PSD-Vorschau und in allen drei Ebenen verifiziert. Photoshop haben wir noch nicht gemessen. Bei einem Probelauf konnten wir nicht bestätigen, dass das Fenster im Vordergrund war. Deshalb haben die zeitgemessenen Durchläufe noch nicht begonnen."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "98038099b289",
+      "t": "Wir haben eine dreischichtige Datei auf einem Mac getestet. Dabei haben wir die Webversion von PhotoCraft und die Mac-App von Compositor gemessen. Photoshop war nicht Teil dieses Tests."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, und alle Durchläufe"
     },
     "orig:photoshop:st:color-adjustments.heading": {
       "h": "f2a2fbd8c342",
@@ -640,35 +736,11 @@
       "h": "005e74d618b4",
       "t": "Der Bus in PhotoCraft mit grob wiederholtem Fels bedeckt"
     },
-    "hl:photocraft[0].text": {
-      "h": "0e6a6dd56e5a",
-      "t": "…Ich habe PhotoCraft heruntergeladen … und seitdem nicht zurückgeschaut. Es ist kostenlos, vertraut und kann alles, was ich brauche."
-    },
-    "hl:photocraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:photocraft[1].text": {
-      "h": "3736f65a8ee1",
-      "t": "Ich habe in PhotoCraft versucht, anhand eines Farbbereichs eine Auswahl zu erstellen, um einen Teil zu entfernen bzw. den Alphakanal für Transparenz zu nutzen. Ich war so frustriert, dass ich am Ende Gimp neu installiert habe."
-    },
-    "hl:photocraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "Wir sind noch nicht fertig damit, die Zeiten dieser Apps zu messen."
+      "h": "d0cc62867682",
+      "t": "Photoshop haben wir noch nicht gemessen. Bei einem Probelauf konnten wir nicht bestätigen, dass das Fenster im Vordergrund war. Deshalb haben die zeitgemessenen Durchläufe noch nicht begonnen."
     },
     "gr:reviews/photocraft:Adobe Photoshop:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.s": {
-      "h": "2decb259da6c",
-      "t": "Wir sind noch nicht fertig damit, die Zeiten dieser Apps zu messen."
-    },
-    "gr:reviews/photocraft:PhotoCraft:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     }

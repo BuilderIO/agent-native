@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "e49e657492f9",
-      "t": "DBeaver Community y DbGate Community te permiten **consultar bases de datos en el trabajo gratis**. DataGrip requiere una suscripción para el trabajo remunerado, pero puede mostrar qué consultas se ven afectadas al cambiar un nombre y escribir un script para igualar dos esquemas."
+      "h": "0e05c9488a24",
+      "t": "Cambiar el nombre de una columna lleva unos segundos. **¿Puede un editor SQL gratuito mostrarte qué consultas podrían fallar** antes de hacer el cambio?"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
       "t": "DBeaver es compatible con la mayor variedad de bases de datos y muestra el SQL que hay detrás de una edición antes de guardarla. DbGate incluye MongoDB gratis y escribe una unión a partir de las relaciones entre tablas."
     },
     "alt:datagrip:orig.intro": {
-      "h": "172a34f1b3ce",
-      "t": "DataGrip es el editor SQL de JetBrains, gratis para uso no comercial y disponible por suscripción para trabajo de pago."
+      "h": "011a092ccbcc",
+      "t": "DataGrip es el editor SQL de JetBrains, **gratis para uso no comercial** y disponible mediante suscripción para trabajos remunerados."
     },
     "alt:datagrip:orig.slides[0].alt": {
       "h": "e69f03441dfc",
@@ -33,8 +33,8 @@
       "t": "Un plan de consulta mostrado como árbol con costes en DataGrip."
     },
     "alt:datagrip:orig.rev.intro": {
-      "h": "01d77ae5ebaa",
-      "t": "**DataGrip es el más potente de los tres para quien escribe SQL todo el día, y más app de la que necesitas para una consulta ocasional.**"
+      "h": "69686dd0ec3a",
+      "t": "**DataGrip es la mejor opción de las tres para quienes escriben SQL todo el día**, y es más aplicación de la que necesitas para una consulta ocasional."
     },
     "alt:datagrip:orig.rev.good[0]": {
       "h": "f4f78cea8957",
@@ -133,8 +133,8 @@
       "t": "DataGrip sobre guardar cambios"
     },
     "alt:datagrip:app:dbeaver.intro": {
-      "h": "1b3edc007547",
-      "t": "DBeaver Community es una opción gratuita y de código abierto para escribir SQL en el trabajo. Puedes seguir una unión en un diagrama y comprobar el coste de una consulta en un árbol."
+      "h": "1d05f68ae212",
+      "t": "DBeaver Community es una opción gratuita y de código abierto para escribir SQL en el trabajo. Puedes **seguir una unión en un diagrama** y consultar el coste de una consulta en un árbol."
     },
     "alt:datagrip:app:dbeaver.slides[0].alt": {
       "h": "2f3552a6d774",
@@ -165,8 +165,8 @@
       "t": "Una tabla ficticia de ferris en DBeaver. Una consulta conserva solo las filas en las que la columna bikes_left tiene 3 o más. Una segunda consulta muestra todos los ferris."
     },
     "alt:datagrip:app:dbeaver.rev.intro": {
-      "h": "28ea92fd8b81",
-      "t": "**DBeaver Community es aquí la opción gratuita más amplia si trabajas con muchos tipos de base de datos, siempre que puedas convivir con una ventana recargada.**"
+      "h": "55359d6a0d1d",
+      "t": "**DBeaver Community es la opción gratuita más completa de las que aquí se presentan** si trabajas con muchos tipos de bases de datos, siempre que no te importe una ventana recargada."
     },
     "alt:datagrip:app:dbeaver.rev.good[0]": {
       "h": "cb02719a8d03",
@@ -281,8 +281,8 @@
       "t": "DBeaver sobre barras de herramientas"
     },
     "alt:datagrip:app:dbgate.intro": {
-      "h": "07cbf14ea7a1",
-      "t": "DbGate Community es una opción gratuita y de código abierto si trabajas tanto con SQL como con MongoDB. Puedes revisar el SQL que hay detrás de tus cambios antes de guardarlos."
+      "h": "351942dc34d5",
+      "t": "DbGate Community es una opción gratuita y de código abierto si **trabajas tanto con SQL como con MongoDB**. Puedes revisar el SQL de tus cambios antes de guardarlos."
     },
     "alt:datagrip:app:dbgate.slides[0].alt": {
       "h": "140c046e9d89",
@@ -293,8 +293,8 @@
       "t": "Un plan de consulta como texto en DbGate, tras ejecutar EXPLAIN ANALYZE tú mismo."
     },
     "alt:datagrip:app:dbgate.rev.intro": {
-      "h": "15c69935b21e",
-      "t": "**DbGate es la elección si necesitas MongoDB gratis en el trabajo, pero las comparaciones, los gráficos y su asistente de IA cuestan extra.**"
+      "h": "e235adf80ef3",
+      "t": "**DbGate es la opción ideal si necesitas MongoDB gratis en el trabajo**, pero las comparaciones, los gráficos y su asistente de IA son de pago."
     },
     "alt:datagrip:app:dbgate.rev.good[0]": {
       "h": "4c6986cccf8f",
@@ -436,13 +436,261 @@
       "h": "ab3c65b66ab1",
       "t": "No hemos comprobado si DbGate puede importar conexiones de DataGrip. Ten a mano tus direcciones de servidor, nombres de usuario y contraseñas."
     },
+    "orig:datagrip:plans": {
+      "h": "cab65bc1a2f0",
+      "t": "DataGrip es **gratis para uso no comercial**. Para uso comercial, una suscripción individual cuesta $109 el primer año, $87 el segundo y $65 al año a partir de entonces, o $10.90 al mes.\n\nJetBrains anunció nuevos precios a partir del 1 de febrero de 2027. Precios comprobados en diciembre de 2026."
+    },
+    "orig:datagrip:guideLink": {
+      "h": "2a2e35c569ee",
+      "t": "Compara alternativas a DataGrip"
+    },
+    "orig:datagrip:win.alt": {
+      "h": "a2cc1bf54d36",
+      "t": "Una consulta que ordena rutas aéreas por ingresos en DataGrip, con los resultados debajo"
+    },
+    "orig:datagrip:slides[0].alt": {
+      "h": "988bedd08304",
+      "t": "DataGrip sugiere cuatro columnas coincidentes mientras se escribe una condición."
+    },
+    "orig:datagrip:slides[1].alt": {
+      "h": "0915f242cc9a",
+      "t": "Un estado de vuelo cambiado a Delayed y resaltado en el editor de tablas de DataGrip."
+    },
+    "orig:datagrip:slides[2].alt": {
+      "h": "8948693df838",
+      "t": "Las tablas de una base de datos de aerolínea y las relaciones entre ellas, dibujadas por DataGrip."
+    },
+    "orig:datagrip:slides[3].alt": {
+      "h": "d324fe5ba657",
+      "t": "Un plan de consulta mostrado como un árbol con costes en DataGrip."
+    },
+    "orig:datagrip:ch[0].fit": {
+      "h": "ccb0de48650e",
+      "t": "para ver fácilmente tu consulta y las filas que devuelve"
+    },
+    "orig:datagrip:ch[1].fit": {
+      "h": "a02ffa75ab4b",
+      "t": "para ver cómo PostgreSQL ejecuta una consulta"
+    },
+    "orig:datagrip:ch[2].fit": {
+      "h": "5a9b8e653fc9",
+      "t": "para editar tablas de MySQL, si te resulta cómodo guardar un cambio al pasar a la siguiente fila"
+    },
+    "orig:datagrip:perf.summary": {
+      "h": "6b332f63fff5",
+      "t": "**DataGrip fue más rápido al explorar y DBeaver al exportar.** DataGrip mostró un resultado grande de PostgreSQL unos 19 segundos antes. DBeaver terminó la exportación grande a CSV unos 16 segundos antes."
+    },
+    "orig:datagrip:perf.scope": {
+      "h": "43021d06ddcf",
+      "t": "Cuatro tareas, cinco rondas cada una en un Mac."
+    },
+    "orig:datagrip:perf.method": {
+      "h": "31dc2503f59b",
+      "t": "24 de diciembre de 2026 · Medimos cuatro tareas en la misma base de datos PostgreSQL 16.4: ejecutar una unión, cargar 50,000 filas, exportar 2,000,000 filas a CSV y mostrar 5,000 tablas. No medimos el inicio de las aplicaciones, la escritura de consultas, la edición de datos ni el uso de otras bases de datos. DataGrip 2026.3.2 y DBeaver 26.3.1 se ejecutaron en un MacBook Pro con M2 Pro, 16 GB y macOS 26.5.2. Hicimos cinco rondas, alternando cuál empezaba primero. Cada medición empieza al hacer clic o pulsar una tecla y termina cuando aparece el resultado en pantalla; en la exportación, termina cuando el archivo está completo."
+    },
+    "orig:datagrip:perf.limits": {
+      "h": "abac97792b47",
+      "t": "DataGrip cargó primero 500 filas en la tarea de unión y DBeaver hasta 50,000. Para la tarea de 50,000 filas, ambas aplicaciones se configuraron para mostrar 50,000. La tarea de mostrar 5,000 tablas incluye la conexión a la base de datos en ambas aplicaciones. Los tiempos no incluyen elegir las opciones de exportación ni escribir el nombre del archivo. Eso dejó fuera unos 8 segundos por exportación en DataGrip y unos 14 en DBeaver, incluidas nuestras comprobaciones. La exportación termina cuando el archivo está completo, no cuando la aplicación muestra su mensaje. Los dos archivos difieren en tamaño alrededor de un 3 %, porque DataGrip escribe los tiempos con seis decimales y DBeaver con tres. Ambos contenían las 2,000,000 filas correctas. Desactivamos el complemento de IA incluido con DataGrip. Tras tres rondas, la exportación más lenta de DBeaver tardó un 17 % (1.0 segundos) más que la más rápida. Si la diferencia supera el 15 % y los 0.25 segundos, nuestra regla exige dos rondas más. Se cuentan las cinco. Decidimos hacer esas dos rondas adicionales después de ver los tiempos de las tres primeras. Definimos la regla antes de la ronda 1. Entre las rondas 3 y 4, ejecutamos otra prueba de base de datos en el mismo Mac. Dos rondas anteriores se detuvieron por un fallo de nuestro propio equipo de pruebas. Las descartamos para ambas aplicaciones sin mirar sus tiempos. Una cubierta en nuestras imágenes de comprobación tapó una pequeña parte de los resultados de DBeaver. Aun así, los lectores de imágenes aceptaron las 40 imágenes. Solo comprobamos una vez durante cada paso."
+    },
+    "orig:datagrip:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "Ver todos los tiempos"
+    },
+    "orig:datagrip:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "Ejecutar una unión"
+    },
+    "orig:datagrip:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "Cargar 50,000 filas"
+    },
+    "orig:datagrip:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "Exportar a CSV"
+    },
+    "orig:datagrip:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "Mostrar 5,000 tablas"
+    },
+    "orig:datagrip:st:everyday-query.heading": {
+      "h": "fc574aa632e5",
+      "t": "¿Cómo es una jornada de trabajo en cada aplicación?"
+    },
+    "orig:datagrip:st:everyday-query.body": {
+      "h": "8d2b850cbbb0",
+      "t": "**Puedes tener a la vista las tablas, el SQL y el resultado al mismo tiempo.** En un Mac, DataGrip y DBeaver Community muestran la consulta encima de las filas que devuelve. Beekeeper Studio deja más espacio alrededor. El ejemplo de HeidiSQL usa una copia más pequeña de MySQL y ordena las rutas por número de vuelos en lugar de por ingresos."
+    },
+    "orig:datagrip:st:everyday-query.img[0].alt": {
+      "h": "db0cd099ef40",
+      "t": "Rutas aéreas ordenadas por ingresos en DataGrip"
+    },
+    "orig:datagrip:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "Rutas aéreas ordenadas por ingresos en DBeaver"
+    },
+    "orig:datagrip:st:everyday-query.img[2].alt": {
+      "h": "6d293cbc06de",
+      "t": "Rutas aéreas ordenadas por ingresos en Beekeeper Studio"
+    },
+    "orig:datagrip:st:everyday-query.img[3].alt": {
+      "h": "aba7bc54dea5",
+      "t": "Rutas aéreas ordenadas por ingresos en DbGate"
+    },
+    "orig:datagrip:st:everyday-query.img[4].alt": {
+      "h": "32f951960b82",
+      "t": "Rutas aéreas ordenadas por ingresos en pgAdmin"
+    },
+    "orig:datagrip:st:everyday-query.img[5].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "Rutas aéreas ordenadas por número de vuelos en HeidiSQL"
+    },
+    "orig:datagrip:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:datagrip:st:fixing-data.heading": {
+      "h": "4e6aeb2bd1dc",
+      "t": "¿Puedo corregir datos sin estropear nada?"
+    },
+    "orig:datagrip:st:fixing-data.body": {
+      "h": "8c21128996af",
+      "t": "**DataGrip y DBeaver Community te permiten detectar un error antes de confirmar el cambio.** Si cambias el estado de un vuelo en la tabla, la edición queda resaltada hasta que la envías o la guardas. Beekeeper Studio, DbGate y pgAdmin también mantienen los cambios pendientes. En HeidiSQL, al pasar a otra fila se guarda el cambio."
+    },
+    "orig:datagrip:st:fixing-data.img[0].alt": {
+      "h": "73eef96b2a08",
+      "t": "Un vuelo modificado pendiente de enviar en DataGrip"
+    },
+    "orig:datagrip:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "Un vuelo modificado pendiente de guardar en DBeaver"
+    },
+    "orig:datagrip:st:fixing-data.img[2].alt": {
+      "h": "d5959b35e7aa",
+      "t": "Un vuelo modificado pendiente de Apply en Beekeeper Studio"
+    },
+    "orig:datagrip:st:fixing-data.img[3].alt": {
+      "h": "266fa515699f",
+      "t": "Un vuelo modificado pendiente de guardar en DbGate"
+    },
+    "orig:datagrip:st:fixing-data.img[4].alt": {
+      "h": "9f0e48519187",
+      "t": "Un vuelo modificado pendiente de guardar en pgAdmin"
+    },
+    "orig:datagrip:st:fixing-data.img[5].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "Un vuelo modificado en HeidiSQL, justo antes de que pasar a la siguiente fila lo guarde"
+    },
+    "orig:datagrip:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:datagrip:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "¿Puedo ver cómo encaja mi base de datos?"
+    },
+    "orig:datagrip:st:database-diagram.body": {
+      "h": "057b5d03b979",
+      "t": "**Empieza con un diagrama cuando heredes una base de datos.** DataGrip, DBeaver Community, DbGate y pgAdmin dibujan líneas entre las tablas relacionadas. Las ventanas gratuitas de Beekeeper Studio y HeidiSQL que aparecen abajo muestran las columnas de una sola tabla."
+    },
+    "orig:datagrip:st:database-diagram.img[0].alt": {
+      "h": "118194652ce7",
+      "t": "La base de datos de la aerolínea como diagrama en DataGrip"
+    },
+    "orig:datagrip:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "La base de datos de la aerolínea como diagrama en DBeaver"
+    },
+    "orig:datagrip:st:database-diagram.img[2].alt": {
+      "h": "f66a8d998288",
+      "t": "La base de datos de la aerolínea como diagrama en DbGate"
+    },
+    "orig:datagrip:st:database-diagram.img[3].alt": {
+      "h": "77fa644435fa",
+      "t": "La base de datos de la aerolínea como diagrama en pgAdmin"
+    },
+    "orig:datagrip:st:database-diagram.img[4].alt": {
+      "h": "1a067fd3ee95",
+      "t": "Las columnas de una tabla listadas en Beekeeper Studio"
+    },
+    "orig:datagrip:st:database-diagram.img[5].alt": {
+      "h": "6e8e27889c43",
+      "t": "La tabla de vuelos abierta en el editor de tablas de HeidiSQL"
+    },
+    "orig:datagrip:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:datagrip:st:slow-query.heading": {
+      "h": "c843b92f96ee",
+      "t": "¿Puedo averiguar por qué una consulta va lenta?"
+    },
+    "orig:datagrip:st:slow-query.body": {
+      "h": "2f8dcd18efa0",
+      "t": "**DataGrip y DBeaver Community muestran el plan de consulta en forma de árbol.** Las estimaciones junto a cada paso te ayudan a decidir dónde investigar. pgAdmin dibuja un diagrama, mientras que DbGate y Beekeeper Studio muestran el plan como texto. Las consultas son distintas, así que usa estas imágenes para comparar las vistas, no los costes."
+    },
+    "orig:datagrip:st:slow-query.img[0].alt": {
+      "h": "60bb04c54825",
+      "t": "Un plan de consulta en forma de árbol en DataGrip"
+    },
+    "orig:datagrip:st:slow-query.img[1].alt": {
+      "h": "859044ef03ba",
+      "t": "Un plan de consulta en forma de árbol en DBeaver"
+    },
+    "orig:datagrip:st:slow-query.img[2].alt": {
+      "h": "f8961fc7df79",
+      "t": "Un plan de consulta dibujado como pasos conectados en pgAdmin"
+    },
+    "orig:datagrip:st:slow-query.img[3].alt": {
+      "h": "8eee56f02578",
+      "t": "Un plan de consulta como texto en DbGate"
+    },
+    "orig:datagrip:st:slow-query.img[4].alt": {
+      "h": "ce3b4309f0f8",
+      "t": "Un plan de consulta como texto en Beekeeper Studio"
+    },
+    "orig:datagrip:st:slow-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:datagrip:st:slow-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:datagrip:st:slow-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
     "cmp:datagrip:gridIntro": {
       "h": "bc727812688a",
       "t": "**DbGate incluye MongoDB gratis.** DBeaver te ofrece un plan visual de consulta. Quédate con DataGrip para cambiar el nombre de una columna en las consultas guardadas."
     },
     "cmp:datagrip:takeaway": {
-      "h": "41fa3e6bcf32",
-      "t": "Cámbiate a DBeaver si trabajas con muchos tipos de bases de datos y quieres una sola aplicación gratuita.\n\nCámbiate a DbGate si lo que te falta en DBeaver es MongoDB en el trabajo.\n\nQuédate con DataGrip si pasas la mayor parte del día escribiendo consultas SQL complejas. **Su autocompletado, los cambios de nombre seguros y las comparaciones son funciones que las aplicaciones gratuitas no igualan en conjunto.** Quédate también si solo lo usas para proyectos personales, donde ya es gratis."
+      "h": "377ced44b1ec",
+      "t": "Cámbiate a DBeaver si trabajas con muchos tipos de bases de datos y quieres una sola aplicación gratuita.\n\nDbGate Community también es gratis para trabajar e incluye MongoDB.\n\nQuédate con DataGrip si pasas la mayor parte del día escribiendo consultas SQL complejas. **Su autocompletado, el cambio de nombre seguro y las comparaciones son funciones que las aplicaciones gratuitas no reúnen a la vez.**\n\nDataGrip muestra a qué consultas afecta un cambio de nombre y crea un script para igualar dos esquemas. Necesitas una suscripción para el trabajo remunerado, pero los proyectos personales son gratis."
     },
     "cmp:datagrip:method": {
       "h": "4a2958369d36",
@@ -633,8 +881,8 @@
       "t": "24 de diciembre de 2026 · Cronometramos cuatro tareas en la misma base de datos PostgreSQL 16.4: ejecutar un join, cargar 50,000 filas, exportar 2,000,000 filas a CSV y enumerar 5,000 tablas. No cronometramos el arranque de las apps, escribir consultas, editar datos ni otras bases de datos. DataGrip 2026.3.2 y DBeaver 26.3.1 se ejecutaron en un MacBook Pro con M2 Pro, 16 GB, macOS 26.5.2. Cinco rondas, turnándose para empezar. Cada tiempo va desde nuestro clic o pulsación de tecla hasta que el resultado está en pantalla, y para la exportación hasta que el archivo está completo. DataGrip cargó 500 filas al principio en el join y DBeaver hasta 50,000. Para la tarea de 50,000 filas ambas estaban ajustadas a 50,000. Enumerar 5,000 tablas incluye conectarse a la base de datos, en ambas apps. Elegir opciones de exportación y escribir el nombre del archivo no están en los tiempos. Eso dejó fuera unos 8 segundos por exportación en DataGrip y unos 14 en DBeaver, incluidas nuestras propias comprobaciones. La exportación termina cuando el archivo está completo, no cuando la app muestra su mensaje. Los dos archivos difieren en tamaño en un 3% aproximadamente, porque DataGrip escribe las horas con seis decimales y DBeaver con tres. Ambos tenían las 2,000,000 filas correctas. El plugin de IA integrado de DataGrip estaba desactivado. Tras tres rondas, la exportación más lenta de DBeaver estaba un 17% (1.0 segundos) por encima de su más rápida. Por encima del 15% y de 0.25 segundos, nuestra regla pide dos rondas más. Cuentan las cinco. Ordenamos las dos rondas extra después de ver los tiempos de las tres primeras. La propia regla se escribió antes de la ronda 1. Entre las rondas 3 y 4 ejecutamos otra prueba de base de datos en el mismo Mac. Dos rondas anteriores se detuvieron por un fallo en nuestro propio equipo de pruebas. Descartamos ambas para ambas apps sin mirar sus tiempos. Una cubierta en nuestras capturas de comprobación ocultó una pequeña parte de los resultados de DBeaver. Los lectores de capturas aceptaron aun así las 40 capturas. Comprobamos solo una vez durante un paso."
     },
     "cmp:datagrip:add[0].summary": {
-      "h": "fa201cb563e9",
-      "t": "DbGate terminó antes las cuatro tareas de PostgreSQL que DataGrip. La mayor diferencia llegó al exportar dos millones de filas, donde DbGate ahorró unos 13 segundos."
+      "h": "b2ed2fa2a18b",
+      "t": "DbGate completó los cuatro trabajos de PostgreSQL antes que DataGrip. **Las exportaciones grandes a CSV fueron las que más tiempo ahorraron**, unos 13 segundos en nuestra prueba."
     },
     "cmp:datagrip:add[0].method": {
       "h": "1ecf5765c3f7",

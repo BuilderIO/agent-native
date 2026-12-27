@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "abdb34019384",
-      "t": "**Quédate con Loom si grabas con el móvil o quieres que guarde tus vídeos.** Si has llegado al límite de 25 vídeos o no quieres pagar para recortarlos, Cap graba y edita en tu propio ordenador, y Agent-Native Clips te da enlaces para compartir con un almacenamiento que conectas tú."
+      "h": "5ed0bb5f4289",
+      "t": "El plan gratuito de Loom tiene un límite de 25 vídeos, y hasta para recortar uno sencillo hace falta un plan de pago. Cap y nuestra propia aplicación, Agent-Native Clips, te permiten recortar gratis. Al cambiarte, cambia **dónde se guardan tus vídeos, quién puede abrirlos y qué puedes grabar para el trabajo sin pagar**."
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -280,9 +280,29 @@
       "h": "9c34a9d4a7d5",
       "t": "Clips indica que copia un vídeo público de Loom cuando Loom ofrece el MP4. Si Loom no ofrece el archivo, el vídeo sigue reproduciéndose desde Loom y no se puede editar en Clips. El plan gratuito Starter de Loom no incluye descargas."
     },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter es gratis para 25 vídeos por persona, con grabaciones de pantalla de hasta cinco minutos cada una. Business cuesta $18 por persona al mes y añade vídeos ilimitados, recorte, contraseñas y descargas. Business + AI cuesta $24 y añade resúmenes, capítulos y limpieza automática. Al pagar anualmente ahorras hasta un 17%. Precios de EE. UU., comprobados en diciembre de 2026."
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "Ver alternativas gratuitas a Loom"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "Ver Loom en su sitio web"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "para grabaciones largas y emisiones en directo guardadas en tu propio ordenador"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "para crear lecciones y tutoriales"
+    },
     "cmp:loom:takeaway": {
-      "h": "85f080c09948",
-      "t": "Prueba Cap si quieres un grabador nativo con un editor local completo, o Agent-Native Clips si quieres conectar tu propio almacenamiento. **Quédate con Loom si grabas con el móvil o quieres que Loom se encargue de guardar los vídeos.**\n\nEl plan gratuito de Cap es para uso personal, así que las grabaciones de trabajo requieren su licencia de escritorio de pago o Cap Pro."
+      "h": "d0ccbb5c6060",
+      "t": "Prueba Cap si quieres grabar y editar en tu propio ordenador. Prueba Agent-Native Clips si has llegado al límite de 25 vídeos de Loom o no quieres pagar para recortar, aunque está en fase beta y tienes que conectar el almacenamiento tú mismo.\n\n**Quédate con Loom si grabas con el móvil o quieres que Loom se encargue de tus vídeos.**\n\nEl plan gratuito de Cap es para uso personal, así que las grabaciones de trabajo requieren su licencia de pago para escritorio o Cap Pro."
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",

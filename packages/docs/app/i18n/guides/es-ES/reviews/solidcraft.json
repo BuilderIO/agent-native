@@ -13,20 +13,20 @@
       "t": "Una alternativa gratuita y de código abierto a SOLIDWORKS"
     },
     "rev:solidcraft:reason": {
-      "h": "981258cba3fb",
-      "t": "SolidCraft documenta herramientas para diseñar piezas que imprimir. Puede modificar sus propios croquis, pero una copia STEP de SOLIDWORKS pierde los croquis y las relaciones de posición."
+      "h": "8b62746a2a53",
+      "t": "Usa SolidCraft para diseñar piezas para impresión 3D. Puedes modificar sus propios bocetos, pero una copia STEP de SOLIDWORKS no conserva los bocetos ni las relaciones de posición."
     },
     "rev:solidcraft:headline": {
-      "h": "09dd4a29f2a6",
-      "t": "¿Me resultará familiar SolidCraft si uso SOLIDWORKS?"
+      "h": "0f5dec6a7649",
+      "t": "¿Te resultará familiar SolidCraft después de SOLIDWORKS?"
     },
     "rev:solidcraft:body": {
       "h": "cc52b53715b5",
       "t": "**Te resultará familiar girar y mirar una pieza.** Puedes arrastrar para girar el modelo, como hicimos con esta placa, pero tendrás que aprender otra forma de conectar las piezas en un ensamblaje."
     },
     "rev:solidcraft:result": {
-      "h": "b7606eca3e28",
-      "t": "La guía de atajos de SolidCraft incluye los mismos atajos de vista Ctrl+1 a Ctrl+8 que SOLIDWORKS. Elige el perfil de teclado SolidWorks si quieres que F ajuste el modelo a la pantalla en vez de redondear una arista."
+      "h": "220142e8992c",
+      "t": "Ctrl+1 a Ctrl+8 cambian las vistas, igual que en SOLIDWORKS. Elige el perfil de teclado de SolidWorks si quieres que F ajuste el modelo a la pantalla en vez de redondear una arista."
     },
     "rev:solidcraft:snag": {
       "h": "92b55dc14739",
@@ -37,16 +37,16 @@
       "t": "Funciones"
     },
     "rev:solidcraft:tradeoff": {
-      "h": "c1cdef9eab47",
-      "t": "**SolidCraft incluye un espacio de trabajo para renderizar tu modelo.** En SOLIDWORKS necesitas Professional o Premium para Visualize."
+      "h": "ab6b518fecb6",
+      "t": "**Pide una copia STEP antes de cambiarte.** SolidCraft no pudo abrir ninguno de nuestros archivos de pieza de SOLIDWORKS. Con STEP puedes editar la forma, pero pierdes los bocetos y las relaciones de posición originales."
     },
     "rev:solidcraft:takeaway": {
       "h": "efaf5797362c",
       "t": "**Prueba SolidCraft para crear piezas nuevas que quieras imprimir.** Empieza con una carcasa o un soporte, cambia una dimensión y comprueba el dibujo antes de enviarlo.\n\nPara proyectos de afición, SOLIDWORKS también ofrece una edición Makers por $48 al año. La versión comercial de SOLIDWORKS no puede abrir archivos Makers nativos.\n\n**Conserva SOLIDWORKS si tus clientes necesitan revisar tus croquis o ensamblajes.** Una copia STEP no conserva el historial de diseño.\n\nSi necesitas planificar cortes para una fresadora, SOLIDWORKS incluye funciones básicas de fresado con una suscripción. FreeCAD es una opción gratuita para ese trabajo."
     },
     "rev:solidcraft:feedback": {
-      "h": "76adf49df468",
-      "t": "Comparamos la documentación de los fabricantes de SolidCraft 0.69.1 y SOLIDWORKS Design Standard. También volvimos a abrir un diseño .sc de la versión web en un Mac."
+      "h": "9008acde0202",
+      "t": "Comparamos SolidCraft 0.69.1 con SOLIDWORKS Design Standard. Para los atajos, los planos de dibujo, el chat de escritorio y la exportación de mallas, nos basamos en la documentación de SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -54,19 +54,19 @@
     },
     "rev:solidcraft:v.intro": {
       "h": "4eba2327acb1",
-      "t": "SolidCraft te permite dibujar una pieza, ajustar sus dimensiones y prepararla para imprimir. Pero ¿**qué puedes modificar** si el diseño viene de SOLIDWORKS?"
+      "t": "SolidCraft te permite crear el boceto de una pieza, ajustar sus dimensiones y dejarla lista para imprimir. Pero **¿cuánto puedes cambiar** si el diseño viene de SOLIDWORKS?"
     },
     "rev:solidcraft:v.good[0]": {
-      "h": "72ccd5682e22",
-      "t": "**Usa tu propio programa de laminado.** SolidCraft puede exportar archivos STL y 3MF."
+      "h": "ad3aebbeb887",
+      "t": "**Usa tu propio laminador.** Exporta la pieza como archivo STL o 3MF."
     },
     "rev:solidcraft:v.good[1]": {
       "h": "3e0279788b70",
-      "t": "**Dale un plano al taller.** Incluye varias vistas de una pieza y sus dimensiones en una sola hoja."
+      "t": "**Entrega un plano al taller.** Coloca varias vistas de una pieza y sus dimensiones en una misma hoja."
     },
     "rev:solidcraft:v.good[2]": {
-      "h": "e4b20d700b60",
-      "t": "**Los usuarios cuentan que crean piezas con IA.** El chat de escritorio funciona con Claude Code y Codex."
+      "h": "8e9597ebd5f9",
+      "t": "**Los usuarios cuentan que crean piezas con IA.** El chat de escritorio es compatible con Claude Code y Codex."
     },
     "rev:solidcraft:v.bad[0]": {
       "h": "de24b302cd43",
@@ -81,24 +81,28 @@
       "t": "**Necesitarás otra herramienta para fresar.** SOLIDWORKS incluye funciones básicas de fresado con una suscripción, mientras que SolidCraft incluye el mecanizado en su hoja de ruta."
     },
     "rev:solidcraft:perf": {
-      "h": "7f773333251b",
-      "t": "SolidCraft ahorró más tiempo al abrir un modelo grande. El modelo completo apareció en aproximadamente un segundo, frente a ocho segundos en FreeCAD.\n\nSolidCraft también exportó antes, mientras que FreeCAD terminó de cambiar el tamaño antes, pero se cerró inesperadamente una vez durante esa tarea.\n\nDa más importancia a la velocidad de apertura si recibes con frecuencia modelos grandes de proveedores. Cronometramos un modelo grande, así que no des por hecho que ahorrarás lo mismo con un solo soporte."
+      "h": "0aa6b1dbffed",
+      "t": "**SolidCraft nos pareció rápido en comparación con FreeCAD**, sobre todo al abrir nuestro modelo grande. Pudimos ver el modelo completo en aproximadamente un segundo en SolidCraft, frente a ocho segundos en FreeCAD.\n\nSolidCraft también exportó el modelo en aproximadamente la mitad de tiempo. FreeCAD lo redimensionó medio segundo más rápido, aunque se bloqueó una vez durante esa tarea.\n\nProbamos un modelo grande en un Mac. No hemos cronometrado SOLIDWORKS, que funciona en Windows."
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "164f69e45d8c",
-      "t": "Sin plugins, SolidCraft 0.73.0 en Linux abrió nuestro archivo STEP de control, pero ninguna de las 10 piezas .sldprt verificadas. Solo comprobamos la apertura."
+      "h": "df3c66419458",
+      "t": "Volvimos a abrir en un Mac un diseño .sc de la versión web."
     },
     "rev:solidcraft:method[1][0]": {
-      "h": "c849887e3564",
-      "t": "Guardamos la vista de sección en SolidCraft 0.62.0. La imagen de exportación de la malla muestra las opciones de 0.69.1. Ambas imágenes proceden de la app web."
+      "h": "164f69e45d8c",
+      "t": "Sin plugins, SolidCraft 0.73.0 en Linux abrió nuestro archivo de control STEP, pero no abrió ninguna de las 10 piezas .sldprt verificadas. Solo comprobamos la apertura."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "992d40bf72fb",
-      "t": "SOLIDWORKS obtiene la máxima puntuación por su propio formato en la nota General. No lo probamos por separado."
+      "h": "c849887e3564",
+      "t": "Guardamos la vista de sección en SolidCraft 0.62.0. La imagen de exportación de malla muestra las opciones de 0.69.1. Ambas imágenes son de la aplicación web."
     },
     "rev:solidcraft:method[3][0]": {
+      "h": "992d40bf72fb",
+      "t": "SOLIDWORKS obtiene la nota máxima por su formato propio en la nota general. No lo probamos por separado."
+    },
+    "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",
-      "t": "Las fuentes de opiniones de los usuarios de cada app aparecen junto con sus informes. El rastreador de errores de SolidCraft no cuenta."
+      "t": "Las fuentes de opiniones de los usuarios de cada aplicación aparecen junto con sus informes. El registro de errores de SolidCraft no cuenta."
     },
     "rev:solidcraft:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -137,16 +141,16 @@
       "t": "Rechazó los 10 archivos probados; solo abrió"
     },
     "rev:solidcraft:compat.table.row[0].c[1]": {
-      "h": "a51ab502f0c8",
-      "t": "SolidCraft no abrió ninguna de nuestras 10 piezas (.sldprt). Para las piezas y los ensamblajes (.sldasm), guarda una copia STEP mientras aún tengas SOLIDWORKS."
+      "h": "104f54ce51ae",
+      "t": "SolidCraft no abrió ninguna de nuestras 10 piezas (.sldprt). Para las piezas y los ensamblajes (.sldasm), **guarda una copia STEP** mientras aún tengas SOLIDWORKS."
     },
     "rev:solidcraft:compat.table.row[1].c[0]": {
       "h": "63a3c2da1cc3",
       "t": "Forma editable, historial perdido"
     },
     "rev:solidcraft:compat.table.row[1].c[1]": {
-      "h": "c7137564ad3b",
-      "t": "Puedes añadir funciones a la forma importada, pero los croquis y las relaciones de posición originales no se transfieren. Al principio, las piezas de un ensamblaje quedan bloqueadas entre sí, así que desbloquéalas y añade juntas donde necesites movimiento."
+      "h": "b0eec38456ca",
+      "t": "Puedes añadir funciones a la forma importada, pero **los bocetos y las relaciones de posición originales no se conservan**. Las piezas de un ensamblaje empiezan bloqueadas entre sí, así que desbloquéalas y añade uniones donde necesites movimiento."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
       "h": "db663a864076",
@@ -165,48 +169,28 @@
       "t": "En Agent-Native, ⌘S guarda dentro de SolidCraft, así que usa Download design para guardar un archivo .sc en tu Mac. El cuerpo sólido seguía ahí cuando volvimos a abrir nuestro archivo."
     },
     "rev:solidcraft:story:revise-a-part.heading": {
-      "h": "2deda87f9f81",
-      "t": "¿Cuánto puedo cambiar sin volver a dibujar una pieza?"
+      "h": "7a39147eb2f0",
+      "t": "¿Puedo modificar una pieza sin volver a dibujarla?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
       "h": "b7e291444a56",
       "t": "**Si diseñaste la pieza en SolidCraft, cambia una dimensión del boceto y la pieza se reconstruirá.** En una placa de montaje, por ejemplo, podrías ensanchar el agujero de un perno o alejarlo del borde."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
-      "h": "c384287f897e",
-      "t": "La "
+      "h": "bd5c4d03f407",
+      "t": "Puedes "
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[1]": {
-      "h": "58bd1231b549",
-      "t": "guía de modelado"
+      "h": "36b47833319c",
+      "t": "modelar la espiral de una rosca"
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[2]": {
-      "h": "3bdc193f60f3",
-      "t": " de SolidCraft explica cómo modelar la espiral de una rosca y dar grosor a una superficie para crear un sólido. Si vendes un soporte en varios tamaños, puedes guardar distintos conjuntos de dimensiones en un mismo diseño."
+      "h": "b709e99dd1a8",
+      "t": " o dar grosor a una superficie para crear un sólido. Si vendes un soporte en varios tamaños, puedes guardar distintos conjuntos de dimensiones en un mismo diseño."
     },
     "rev:solidcraft:story:revise-a-part.b[2].t[0]": {
       "h": "9f1c0635469c",
       "t": "**Si trabajas con un ensamblaje, comprueba cómo se mueven las piezas entre sí.** Una copia STEP te da las formas, pero no los bocetos ni las relaciones de posición, así que desbloquea las piezas y añade uniones donde deban deslizarse o girar."
-    },
-    "rev:solidcraft:story:build-with-ai.heading": {
-      "h": "75546da9a7de",
-      "t": "¿Cuánto modelado puede encargarle a un asistente de IA?"
-    },
-    "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
-      "h": "88ce71a2ae47",
-      "t": "**Puedes pedir un primer borrador en la app de escritorio.** Un usuario le dio a Codex una foto de un croquis a lápiz y un párrafo, y obtuvo un modelo 3D."
-    },
-    "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
-      "h": "c384287f897e",
-      "t": "La "
-    },
-    "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
-      "h": "076591d440a5",
-      "t": "guía de escritorio"
-    },
-    "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
-      "h": "f5fcd4770774",
-      "t": " de SolidCraft incluye Claude Code, Codex y modelos locales, y dice que puedes deshacer una solicitud entera. No hemos probado el asistente, así que comprueba las dimensiones antes de crear la pieza."
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
       "h": "ea11a31f849f",
@@ -224,29 +208,53 @@
       "h": "66b9ce273cf1",
       "t": "Usa el corte para comprobar hasta dónde llega un agujero. Para saber si cabe un perno, comprueba también el diámetro."
     },
+    "rev:solidcraft:story:build-with-ai.heading": {
+      "h": "a11990b422ad",
+      "t": "¿Puede la IA diseñar una pieza por mí?"
+    },
+    "rev:solidcraft:story:build-with-ai.b[0].t[0]": {
+      "h": "88ce71a2ae47",
+      "t": "**Puedes pedir un primer borrador en la app de escritorio.** Un usuario le dio a Codex una foto de un croquis a lápiz y un párrafo, y obtuvo un modelo 3D."
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[0]": {
+      "h": "43ed8fa54d2f",
+      "t": "En la aplicación de escritorio, "
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[1]": {
+      "h": "94b740d182ac",
+      "t": "chatea con Claude Code, Codex o un modelo local"
+    },
+    "rev:solidcraft:story:build-with-ai.b[1].t[2]": {
+      "h": "1c5b886c7335",
+      "t": ". Puedes deshacer todos los cambios de una solicitud."
+    },
+    "rev:solidcraft:story:build-with-ai.b[2].t[0]": {
+      "h": "ffeedd6f3458",
+      "t": "No hemos probado el asistente. Comprueba las dimensiones antes de fabricar la pieza."
+    },
     "rev:solidcraft:story:3d-printing.heading": {
       "h": "6127fee7e1e3",
       "t": "¿Cómo preparo una pieza para imprimirla?"
     },
     "rev:solidcraft:story:3d-printing.b[0].t[0]": {
-      "h": "14033a6e2cb7",
-      "t": "**Exporta un archivo STL o 3MF y comprueba sus dimensiones en tu programa de laminado.** Revisamos las opciones de exportación en la documentación de SolidCraft, pero no hemos probado ninguno de los dos formatos."
+      "h": "bcb34b3b274d",
+      "t": "**Antes de exportar, comprueba que estén seleccionadas todas las piezas que quieras imprimir.** Guarda un archivo STL o 3MF y comprueba las dimensiones en tu laminador."
     },
     "rev:solidcraft:story:3d-printing.b[1].t[0]": {
-      "h": "c384287f897e",
-      "t": "La "
+      "h": "85bb7b15b487",
+      "t": "Necesitas la aplicación de escritorio para "
     },
     "rev:solidcraft:story:3d-printing.b[1].t[1]": {
-      "h": "379de373d13e",
-      "t": "guía de archivos"
+      "h": "ca17e3d06b1c",
+      "t": "enviar una pieza directamente a un laminador de tu ordenador"
     },
     "rev:solidcraft:story:3d-printing.b[1].t[2]": {
-      "h": "c954268c3533",
-      "t": " de SolidCraft dice que para enviar la pieza directamente a un laminador de tu ordenador necesitas la app de escritorio. EasyPrint sube la pieza a un laminador en línea y requiere iniciar sesión en Printables."
+      "h": "e9c6fe39949c",
+      "t": ". EasyPrint sube la pieza a un laminador en línea y requiere iniciar sesión en Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "10ee8b45c687",
-      "t": "**Elige las piezas que quieras imprimir juntas.** Este archivo 3MF solo incluye el cuerpo seleccionado, así que selecciona también las demás piezas si quieres imprimirlas en la misma base."
+      "h": "a6b75a8c4937",
+      "t": "No hemos probado personalmente la exportación a STL o 3MF."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -261,8 +269,8 @@
       "t": "¿Puedo perder trabajo en la versión web de SolidCraft?"
     },
     "rev:solidcraft:qa[0][1]": {
-      "h": "e349ed57f190",
-      "t": "**Borrar los datos del sitio puede eliminar los diseños guardados en Firefox y Safari.** Aunque actives la opción para conservar el trabajo sin guardar en el navegador, usa Download design para guardar una copia aparte."
+      "h": "ec31071ade1f",
+      "t": "**Borrar los datos del sitio puede eliminar diseños guardados en Firefox y Safari.** SolidCraft dice que hay un ajuste para conservar en el navegador el trabajo sin guardar. Usa Download design para guardar una copia aparte."
     },
     "rev:solidcraft:qa[0][2]": {
       "h": "95d7b493677c",
@@ -333,20 +341,20 @@
       "t": "Hacker News, 2026"
     },
     "rev:solidcraft:rep:fb[0].q[1].text": {
-      "h": "2c0d2f03aa57",
-      "t": "He usado FreeCad y solidworks para proyectos de ocio. Con Solidworks tardas quizá solo una cuarta parte del tiempo en crear piezas de complejidad similar."
+      "h": "e844461cbb16",
+      "t": "SolidWorks puede ser muy útil si necesitas aplanar formas para cortarlas con una máquina CNC."
     },
     "rev:solidcraft:rep:fb[0].q[1].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "eb1185922011",
+      "t": "Graphic Design Forum, 14 de marzo de 2026"
     },
     "rev:solidcraft:rep:fb[0].q[2].text": {
-      "h": "a94a23fbd538",
-      "t": "Es muy molesto que Solidworks se bloquee y pierda mi trabajo, o tener que lidiar con el control de versiones de archivos con mis compañeros."
+      "h": "81aeaa222978",
+      "t": "Solidworks es un sistema CAD extremadamente difícil de aprender."
     },
     "rev:solidcraft:rep:fb[0].q[2].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "dc4a84613fd5",
+      "t": "Family Woodworking, 13 de marzo de 2026"
     },
     "rev:solidcraft:rep:fb[1].love": {
       "h": "a8b4497b54bb",
@@ -373,12 +381,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:solidcraft:rep:fb[1].q[2].text": {
-      "h": "55f15056e6ba",
-      "t": "SolidCraft me vino de maravilla para lo que necesitaba: sobre todo, soluciones impresas en 3D para problemas de casa."
+      "h": "4afb8e3a20a1",
+      "t": "Editar archivos STL no es fácil con la mayoría de los programas CAD, pero las opciones de conversión de solidcraft son las primeras que me lo han puesto algo fácil."
     },
     "rev:solidcraft:rep:fb[1].q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "82ba6e847eec",
+      "t": "Family Woodworking, 29 de noviembre de 2026"
     },
     "rev:solidcraft:rep:fb[1].q[3].text": {
       "h": "bb5ae918fe91",
@@ -401,8 +409,8 @@
       "t": "SOLIDWORKS incluye funciones básicas de fresado con una suscripción y vende por separado opciones de mecanizado más avanzadas. SolidCraft indica que el mecanizado está previsto."
     },
     "rev:solidcraft:note:product-renders": {
-      "h": "9dcb8a6c8500",
-      "t": "SOLIDWORKS incluye Visualize con Professional y Premium, pero no con el plan Standard. SolidCraft incluye el espacio de trabajo Render."
+      "h": "d31bd4a9e8b4",
+      "t": "SOLIDWORKS incluye Visualize con Professional y Premium, pero no con el plan Standard. SolidCraft describe un espacio de trabajo Render integrado."
     },
     "rev:solidcraft:note:interference": {
       "h": "9d6428018cc1",
@@ -429,8 +437,8 @@
       "t": "Ambos permiten crear planos con varias vistas y cotas."
     },
     "rev:solidcraft:note:step-files": {
-      "h": "5c0745baf1fa",
-      "t": "SolidCraft puede leer y escribir archivos STEP. Puedes añadir operaciones a una forma importada, pero no incluye los bocetos ni las relaciones de posición originales."
+      "h": "c6f13110a373",
+      "t": "SolidCraft dice que puede leer y escribir archivos STEP. Puedes añadir funciones a una forma importada, pero esta no incluye los bocetos ni las relaciones de posición originales."
     },
     "rev:solidcraft:note:configurations": {
       "h": "74206ed3dcb4",
@@ -461,8 +469,8 @@
       "t": "Comprueba la disposición en el laminador antes de imprimir."
     },
     "orig:solidworks:plans": {
-      "h": "e318d0d9ae2e",
-      "t": "SOLIDWORKS indica que Design Standard cuesta $2,820 al año para un usuario de EE. UU., antes de impuestos locales. Professional añade renderizado fotorrealista por $3,456 al año. Premium añade enrutamiento de cables por $4,716 al año. Para proyectos personales, SOLIDWORKS for Makers cuesta $48 al año. La versión comercial de SOLIDWORKS no puede abrir archivos Makers nativos. Comprobado en diciembre de 2026."
+      "h": "544ff8d54128",
+      "t": "**SOLIDWORKS comercial cuesta a partir de $2,820 al año** para un usuario en EE. UU. con Design Standard, antes de impuestos locales.\n\nProfessional añade renderizado fotorrealista por $3,456 al año. Premium añade enrutamiento de cables por $4,716 al año.\n\nPara proyectos personales, SOLIDWORKS for Makers cuesta $48 al año. SOLIDWORKS comercial no puede abrir archivos nativos de Makers.\n\nPrecios comprobados en diciembre de 2026."
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
@@ -481,8 +489,8 @@
       "t": "Requiere el plan Premium."
     },
     "orig:solidworks:perf.summary": {
-      "h": "7f773333251b",
-      "t": "SolidCraft ahorró más tiempo al abrir un modelo grande. El modelo completo apareció en aproximadamente un segundo, frente a ocho segundos en FreeCAD.\n\nSolidCraft también exportó antes, mientras que FreeCAD terminó de cambiar el tamaño antes, pero se cerró inesperadamente una vez durante esa tarea.\n\nDa más importancia a la velocidad de apertura si recibes con frecuencia modelos grandes de proveedores. Cronometramos un modelo grande, así que no des por hecho que ahorrarás lo mismo con un solo soporte."
+      "h": "0aa6b1dbffed",
+      "t": "**SolidCraft nos pareció rápido en comparación con FreeCAD**, sobre todo al abrir nuestro modelo grande. Pudimos ver el modelo completo en aproximadamente un segundo en SolidCraft, frente a ocho segundos en FreeCAD.\n\nSolidCraft también exportó el modelo en aproximadamente la mitad de tiempo. FreeCAD lo redimensionó medio segundo más rápido, aunque se bloqueó una vez durante esa tarea.\n\nProbamos un modelo grande en un Mac. No hemos cronometrado SOLIDWORKS, que funciona en Windows."
     },
     "orig:solidworks:perf.scope": {
       "h": "a691251ea6ff",
@@ -493,8 +501,8 @@
       "t": "Cronometramos FreeCAD 26.3.0 y la app de SolidCraft 0.71.0 para Mac en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2) el 25 de diciembre de 2026, con el mismo archivo. Cada app realizó cada tarea tres veces y contamos el tiempo intermedio. El cronómetro se detiene cuando la imagen deja de cambiar o el archivo está completo. Cada app recibe una décima de segundo por tarea sin penalización. Una persona revisó por separado las imágenes de la prueba práctica sin ver los tiempos. Después de cada exportación, volvimos a abrir el archivo y comprobamos las 4.000 piezas. El modelo es un archivo STEP de 32,6 MB con 4.000 placas perforadas idénticas, creado con un script propio. La apertura se mide desde el último clic en la ventana de importación hasta que termina de aparecer el modelo completo. Para duplicar el tamaño, se suman las esperas después de cada clic o tecla: hasta que aparece la vista previa ampliada y después de pulsar OK. En FreeCAD también se incluye la espera de los campos de escala después de confirmar el origen. La exportación se mide desde el clic en Save hasta que se escribe el archivo completo. FreeCAD tardó aproximadamente medio segundo menos en duplicar el tamaño. La exportación tardó 0,7 segundos en SolidCraft y 1,4 en FreeCAD. No hemos cronometrado SOLIDWORKS."
     },
     "orig:solidworks:perf.limits": {
-      "h": "b22af1377972",
-      "t": "FreeCAD se bloqueó una vez en cuatro intentos cronometrados, durante el segundo paso para duplicar el tamaño. No sabemos qué causó el bloqueo. Es posible que nuestro script de prueba influyera. Excluimos ese intento y repetimos la ronda; solo cuenta la repetición. En una prueba anterior sin cronometrar, FreeCAD también se bloqueó al pulsar OK para escalar un modelo. Por separado, en otras pruebas sin cronometrar, macOS indicó “FreeCAD quit unexpectedly” después de que saliéramos de la app normalmente. Cuando ya habíamos exportado un archivo, este estaba completo. Si se excluye cualquiera de las rondas, FreeCAD obtiene entre 42.2 y 42.6, y SolidCraft entre 96.6 y 97.5. Ninguna cambia de letra. SolidCraft ya había realizado parte de la exportación antes de que empezara el cronómetro, mientras la ventana de exportación seguía abierta. Si sumamos ese trabajo a ambas apps, las notas y la app más rápida en cada tarea se mantienen (FreeCAD 45.6, SolidCraft 97.5). Si se suma solo a una de las dos apps, FreeCAD obtendría entre 40.8 y 47.4, seguiría con una D. En dos pasos de la prueba práctica de FreeCAD, la persona que revisó las imágenes vio el resultado final antes que nuestro cronómetro, con una diferencia de 0.46 segundos al abrir y 0.16 segundos al duplicar el tamaño. Al restar ese tiempo, FreeCAD obtiene 43.3 y SolidCraft 96.4. Ninguna cambia de letra. SolidCraft siguió usando alrededor del 14% de un núcleo del procesador mientras esperaba en su ventana Open. Antes de contar ninguna ronda, aumentamos el límite de ese tipo de trabajo en segundo plano para ambas apps. La ubicación final del modelo ampliado varía: FreeCAD escala alrededor del origen y SolidCraft alrededor del centro del modelo. El tamaño es el mismo. Antes de calcular las notas, detuvimos o apartamos otros doce intentos, ninguno por un fallo de alguna de las apps."
+      "h": "549e344e3655",
+      "t": "FreeCAD se bloqueó una vez en cuatro intentos cronometrados, durante el segundo paso de duplicar el tamaño. No sabemos qué causó el bloqueo. Es posible que nuestro script de prueba influyera. Dejamos fuera ese intento y repetimos la ronda; solo contamos la repetición. En una prueba anterior sin cronometrar, FreeCAD también se bloqueó al hacer clic en OK para escalar un modelo. Por separado, en otras pruebas sin cronometrar, macOS indicó “FreeCAD quit unexpectedly” después de que saliéramos de la app con normalidad. Cuando habíamos exportado un archivo primero, ya estaba completo. SolidCraft ya había realizado parte de la exportación antes de que empezara el cronómetro, mientras su ventana de exportación estaba abierta. Al sumar ese trabajo en ambas apps, las notas y la app más rápida en cada tarea no cambian (FreeCAD 45.6, SolidCraft 97.5). Si se suma solo para una de las dos apps, FreeCAD obtendría entre 40.8 y 47.4, que sigue siendo una D. En dos pasos de la prueba práctica de FreeCAD, el lector vio la imagen terminada antes de que nuestro cronómetro la registrara: 0.46 segundos antes al abrir y 0.16 segundos antes al duplicar el tamaño. Al descontar ese tiempo, FreeCAD obtiene 43.3 y SolidCraft 96.4. Ninguna nota cambia de letra. SolidCraft siguió usando aproximadamente un 14% de un núcleo del procesador mientras esperaba en su ventana Open. Antes de cualquier ronda contabilizada, elevamos el límite para ese tipo de trabajo en segundo plano en ambas apps. La posición final del modelo ampliado varía: FreeCAD escala alrededor del origen y SolidCraft, alrededor del centro del modelo. El tamaño es el mismo. Dejamos de lado otros doce intentos antes de calcular las notas; ninguno se debió a un fallo de alguna de las apps."
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -548,33 +556,9 @@
       "h": "b0f73bb1ab83",
       "t": "La simulación de FreeCAD muestra la herramienta elevada sobre el rebaje y unas franjas estrechas en las esquinas"
     },
-    "hl:solidcraft[0].text": {
-      "h": "1f0fff9737e4",
-      "t": "Le di una foto de un boceto a lápiz y un párrafo; unos minutos después tenía un modelo 3D."
-    },
-    "hl:solidcraft[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:solidcraft[1].text": {
-      "h": "e8d6becc9757",
-      "t": "Uso Solidworks desde 1997 y puedo afirmar con seguridad que Solidcraft avanza con lanzamientos quincenales que incluyen más funciones que los lanzamientos anuales de Solidworks."
-    },
-    "hl:solidcraft[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:solidcraft[2].text": {
-      "h": "65f706c1050f",
-      "t": "También he probado Solidcraft hace poco. Es un software impresionante, pero va muy lento y no dejo de encontrar errores, así que por ahora FreeCAD sigue ganando."
-    },
-    "hl:solidcraft[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.s": {
-      "h": "c94f4e22f19e",
-      "t": "No pudimos abrir el calendario de paquetes de servicio de SOLIDWORKS y no encontramos otra lista completa con las fechas de sus actualizaciones."
+      "h": "a14ce57ca7fb",
+      "t": "Encontramos actualizaciones de SOLIDWORKS con fecha en cinco de los doce meses hasta noviembre de 2026: febrero, abril, julio, septiembre y noviembre. No pudimos confirmar las otras siete, así que no hay nota."
     },
     "gr:reviews/solidcraft:SOLIDWORKS:Development.st": {
       "h": "5f1009f86533",

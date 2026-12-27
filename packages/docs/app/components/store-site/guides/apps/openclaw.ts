@@ -17,7 +17,7 @@ export const openclaw: AppGuide = {
       "OpenClaw is a free assistant that runs on your own computer, with a model you choose. If you want a report waiting every morning, think about **what happens while your laptop is asleep**.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
-      "**You choose where the model runs.** OpenClaw’s guide covers models on your own computer and ones a provider hosts for you.",
+      "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",
       "**You can read and edit its memory.** OpenClaw keeps notes in files you control, so you can track changes in version control.",
     ],
     bad: [
@@ -88,7 +88,7 @@ export const openclaw: AppGuide = {
     },
   },
   takeaway:
-    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Its guide explains how tasks run in the cloud.",
+    "**Choose the full version of OpenClaw if you want to manage recurring jobs yourself.** Try one routine and check the bill before adding others.\n\n**Stay with Manus if you need work to continue while your laptop sleeps** and have no other computer to leave on. Manus runs them in the cloud.",
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides and blog.",
   activity:
@@ -118,7 +118,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "Manus’s guide shows how to edit slides in the app, and we couldn’t find an editor like that in OpenClaw’s guide.",
+            "Manus includes on-screen slide and website editors; we found no equivalent visual editor in OpenClaw.",
           ],
         },
         {
@@ -220,7 +220,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "**“Ask me” still allows some changes.** OpenClaw’s guide says it can edit files in the working folder and run commands you’ve already allowed.",
+            "**“Ask me” still allows some changes.** It can edit files in the working folder and run commands you’ve already allowed.",
           ],
         },
         {

@@ -54,7 +54,7 @@ export const afterEffects: GuideData = {
         id: "keying",
         name: "Green-screen keying",
         values: ["verified", "verified", "missing"],
-        note: "HyperFrames can cut out people, but it has no color keyer of its own. Its guide sends you to FFmpeg.",
+        note: "HyperFrames can cut out people, but it has no color keyer of its own. You’d use FFmpeg for that.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/keying/keying.html",
           "https://github.com/storytold/effectcraft",
@@ -87,7 +87,7 @@ export const afterEffects: GuideData = {
         id: "mp4",
         name: "MP4 export",
         values: ["verified", "partial", "partial"],
-        note: "EffectCraft lists MP4 export, but it failed for us in the edition Get installs. HyperFrames makes MP4s from the command line. In the editor Get installs, export failed on a Mac because it couldn’t find or download Chrome.",
+        note: "EffectCraft lists MP4 export, but it failed for us in the edition you install with Get. HyperFrames makes MP4s from the command line. In the editor you install with Get, export failed on a Mac because it couldn’t find or download Chrome.",
         sources: [
           "https://helpx.adobe.com/after-effects/desktop/render-and-export/export-h-264-from-the-after-effects/exporting-h264-from-the-after-effects-render-queue.html",
           "https://github.com/storytold/effectcraft/blob/c9339144c4ed1c5fc58292273b1c2c81c6116b58/crates/project/src/render_queue.rs#L518-L522",
@@ -222,7 +222,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Can I send an EffectCraft project back to someone using After Effects?",
-      "**You can save an .aep, but check it in After Effects before you send it.** In our tests, choosing missing clips again led to lost layers or color bars where the footage should be.\n\nIf you’re only changing a title, leave the missing clips alone. Every project we saved that way kept its videos.",
+      "**You can save an .aep, but check it in After Effects before you send it.** When we chose missing clips again, it led to lost layers or color bars where the footage should be.\n\nIf you’re only changing a title, leave the missing clips alone. Every project we saved that way kept its videos.",
       "What EffectCraft writes to an .aep",
       "https://github.com/storytold/effectcraft/blob/main/docs/aep-export.md",
     ],
@@ -234,7 +234,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Which one can export a title with a transparent background?",
-      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444. That worked with its command-line tool on a Mac, but we haven’t tried it in the edition Get installs.\n\nIn HyperFrames, its guide says to leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nUse those formats instead of the standard H.264 MP4 if you need transparency.",
+      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444. That worked from the command line on a Mac, but we haven’t tried it in the edition you install with Get.\n\nIn HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nUse those formats instead of the standard H.264 MP4 if you need transparency.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],

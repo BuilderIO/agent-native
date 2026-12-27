@@ -9,8 +9,8 @@
       "t": "Analizado en diciembre de 2026 · Univer Sheets 1.6.3 · Comparado con Microsoft Excel"
     },
     "rev:univer:intro": {
-      "h": "f4d4a9493aec",
-      "t": "Univer Sheets integra una hoja de cálculo en tu aplicación web. Esto es lo que es gratis y **qué herramientas habituales de Excel tendrías que pagar**."
+      "h": "53eec498a36d",
+      "t": "Univer Sheets le permite integrar una hoja de cálculo en su app. Para un formulario de presupuestos, **la diferencia entre la versión gratuita y la de pago** puede depender de lo que quieran descargar sus clientes."
     },
     "rev:univer:choice": {
       "h": "c7f4a4910bd1",
@@ -45,8 +45,8 @@
       "t": "La versión gratuita de Univer Sheets incluye **fórmulas, ordenación, filtros, comentarios y reglas de color**. Los archivos de Excel, los gráficos y la edición en tiempo real están en la versión comercial.\n\nLos desarrolladores pueden crear plugins para Univer, pero no puede ejecutar macros de Excel. Si solo necesita abrir archivos de Excel gratis, pruebe LibreOffice Calc, GenOffice Sheets o GridCraft."
     },
     "rev:univer:takeaway": {
-      "h": "fd6f115f1df6",
-      "t": "**Elija Univer Sheets si está creando una aplicación y sus usuarios necesitan trabajar con filas y números en ella.** Es una buena opción para formularios de presupuesto, listas de precios y hojas de pedidos.\n\nCuente con el coste de la versión comercial si esperan usar gráficos o archivos de Excel.\n\n**Quédese con Excel si solo necesita una hoja de cálculo.** Univer incluye la apertura y el guardado de archivos de Excel entre sus funciones de pago.\n\nSi quiere dejar de pagar por Excel, empiece con nuestra guía de alternativas a Excel."
+      "h": "f8a09f7fbbf0",
+      "t": "**Elija Univer Sheets si está creando una app y sus usuarios necesitan trabajar con filas y números en ella.** Es ideal para formularios de presupuestos, listas de precios o hojas de pedidos.\n\nCuente con un plan comercial si necesitan gráficos o quieren abrir y guardar archivos de Excel. Los planes de pago empiezan en $99 al mes.\n\n**Quédese con Excel si solo necesita una hoja de cálculo.**\n\nSi quiere dejar de pagar por Excel, empiece por nuestra guía de alternativas a Excel."
     },
     "rev:univer:feedback": {
       "h": "b85965741210",
@@ -57,8 +57,8 @@
       "t": "Univer Sheets integra una hoja de cálculo gratuita en tu aplicación web, con fórmulas, ordenación, filtros, comentarios y reglas de color. Los archivos de Excel, los gráficos y la edición en tiempo real son funciones de pago, desde $99 al mes."
     },
     "rev:univer:v.intro": {
-      "h": "15e9c5a3e928",
-      "t": "**Univer Sheets es un editor de hojas de cálculo gratuito que los desarrolladores pueden integrar en una aplicación.** Es adecuado para listas de precios, presupuestos y formularios de pedido, pero abrir y guardar archivos de Excel requiere un plan comercial desde $99 al mes."
+      "h": "53eec498a36d",
+      "t": "Univer Sheets le permite integrar una hoja de cálculo en su app. Para un formulario de presupuestos, **la diferencia entre la versión gratuita y la de pago** puede depender de lo que quieran descargar sus clientes."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",

@@ -14,20 +14,20 @@ export const effectcraft: AppGuide = {
     "December 2026 · We tested project files and exports in the 0.26.0 web edition Get installs, and more exports with the 0.27.0 Mac command-line tool",
   choice: "A free, open-source alternative to After Effects",
   reason:
-    "EffectCraft’s documentation describes layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
+    "EffectCraft gives you layers, keyframes and a Graph Editor much like After Effects. Your plug-ins don’t come with you.",
   opensWithClip: true,
   slides: [clipSlide(effectcraftTitle)],
   credits: [
     { text: "The After Effects graph shows the size of a bar, not its speed." },
   ],
   headline: "How much After Effects muscle memory carries over?",
-  body: "**You’ll know your way around.** Layers and their timing sit below the picture, and the Graph Editor opens there too, as in After Effects.\n\nEffectCraft suits animated titles and layered graphics, and its guide shows how to time each layer with keyframes.",
+  body: "**You’ll know your way around.** Layers and their timing sit below the picture, and the Graph Editor opens there too, as in After Effects.\n\nIt suits animated titles and layered graphics, with keyframes to time each layer.",
   result:
-    "**Plan to export ProRes, not MP4.** In the edition Get installs, every H.264 export we tried failed without producing a video, while ProRes worked.",
+    "**Plan to export ProRes, not MP4.** Every H.264 export we tried in the edition you install with Get failed without producing a video, while ProRes worked.",
   snag: "**Give long renders plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak, which leaves little room for other apps on an 8 GB laptop.",
   comparison: "Features",
   tradeoff:
-    "EffectCraft’s documentation lists tracking, keying, 3D cameras, expressions and hundreds of effects.\n\n**What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
+    "**The tools for most motion graphics are here**, with tracking, keying, 3D cameras, expressions and hundreds of effects.\n\n**What it can’t do is run the plug-ins or .ffx presets you’ve collected.** If your signature look comes from one of those, you’d be rebuilding it by hand.",
   compatibility: {
     heading: "Can EffectCraft trade projects with After Effects?",
     table: {
@@ -145,7 +145,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "EffectCraft can list what the copy will leave out or change, so read that before you export. For this film, it names two effects and 12 text layers.",
+            "**EffectCraft lists what the copy will leave out or change**, so read that before you export. For this film, it names two effects and 12 text layers.",
           ],
         },
         {
@@ -174,7 +174,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Much of what you’d reach for in After Effects.** You time each layer with keyframes, then shape its speed in a Graph Editor below the picture.",
+            "**You get much of what you’d reach for in After Effects.** You time each layer with keyframes, then shape its speed in a Graph Editor below the picture.",
           ],
         },
         {
@@ -184,7 +184,12 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "If you don’t want to touch a graph, EffectCraft’s documentation lists Easy Ease, which softens the start and end for you. It also lists motion blur and expressions such as wiggle, which move a layer without keyframes.",
+            "**If you don’t want to touch a graph, Easy Ease softens the start and end for you.** There’s also ",
+            {
+              text: "motion blur and expressions such as wiggle",
+              href: "https://github.com/storytold/effectcraft/blob/main/README.md",
+            },
+            ", which move a layer without keyframes.",
           ],
         },
         {
@@ -213,10 +218,14 @@ export const effectcraft: AppGuide = {
       id: "three-d",
       heading: "Can you build a 3D scene in EffectCraft?",
       blocks: [
-        { text: ["It has the tools for one."] },
         {
           text: [
-            "**EffectCraft comes with a sample scene where a title stands among flat panels and the lights make them all cast shadows.** The camera, the lights and each panel have their own row in the timeline.",
+            "**Yes, and there’s a sample scene to start from.** A title stands among flat panels, and the lights make them all cast shadows.",
+          ],
+        },
+        {
+          text: [
+            "The camera, the lights and each panel have their own row in the timeline.",
           ],
         },
         {
@@ -258,12 +267,12 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "Want to add the title in another video editor instead? Save it as ProRes 4444, which keeps the background see-through.",
+            "**To add the title in another video editor, save it as ProRes 4444**, which keeps the background see-through.",
           ],
         },
         {
           text: [
-            "That worked with EffectCraft’s command-line tool. We haven’t tried it in the edition Get installs.",
+            "That worked when we exported from the command line. We haven’t tried it in the edition you install with Get.",
           ],
         },
       ],
@@ -280,21 +289,21 @@ export const effectcraft: AppGuide = {
   studies: {},
   verdict: {
     intro:
-      "EffectCraft is a free app for animated titles and motion graphics, laid out much like After Effects. Before you cancel a subscription for it, look at **what happens to your old projects, and to a video that’s due tomorrow**.",
+      "EffectCraft lets you animate titles and graphics for free, with layers and a Graph Editor where After Effects taught you to look. Before you cancel a subscription, look at **what happens to your old projects, and to a video that’s due tomorrow**.",
     good: [
-      "**You can shape the movement of a title.** EffectCraft’s documentation lists Easy Ease and a Graph Editor for adjusting how a layer speeds up and slows down.",
+      "**You can shape the movement of a title.** Easy Ease and a Graph Editor let you adjust how a layer speeds up and slows down.",
       "**You can use it where After Effects isn’t an option.** It opens in a browser and runs on Linux, though one person on Linux had to wait for every drag. Another turned to it because their version of macOS is too old for the latest After Effects.",
-      "**A title can keep its transparent background.** EffectCraft’s command-line tool saved a ProRes 4444 title that stayed see-through over another clip.",
+      "**A title can keep its transparent background.** A ProRes 4444 title we exported from the command line stayed see-through over another clip.",
     ],
     bad: [
-      "**MP4 export let us down.** H.264 failed every time we tried it in the edition Get installs, so check yours before you commit. ProRes worked.",
+      "**MP4 export let us down.** H.264 failed every time we tried it in the edition you install with Get, so check yours before you commit. ProRes worked.",
       "**Your After Effects work doesn’t move over cleanly.** Once we’d reconnected their video and saved, our projects had lost layers or showed color bars in After Effects. EffectCraft also can’t run After Effects plug-ins or load .ffx presets.",
       "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB at its peak. One person rendering on a graphics card saw video memory climb with every frame.",
     ],
   },
   notes: {
     "open-aep":
-      "EffectCraft’s import guide says it reads .aep and .aepx projects and flags unsupported features before opening them.",
+      "EffectCraft reads .aep and .aepx projects and flags what it can’t handle before opening them.",
     tracking: "EffectCraft can apply tracked movement to a layer.",
     titles: "EffectCraft animates text layers on a timeline.",
     easing:
@@ -303,7 +312,7 @@ export const effectcraft: AppGuide = {
       "EffectCraft supports JavaScript expressions such as wiggle and loopOut. Check the result on each layer.",
     cameras: "EffectCraft has cameras and lights for 3D layers.",
     keying: "EffectCraft includes a green-screen keyer.",
-    mp4: "EffectCraft’s source code lists H.264 MP4 export, but all three of our tries failed in the edition Get installs.",
+    mp4: "EffectCraft offers H.264 MP4 export, but all three of our tries failed in the edition you install with Get.",
     mattes:
       "Use a track matte to control which parts of another layer show through.",
     nesting: "You can put one composition inside another.",

@@ -158,7 +158,6 @@ export const onenoteAlternatives: AlternativesGuide = {
             text: "OneNote allows Left/Center/Right/Justification, I use it and I miss it here.",
             source: "GitHub, 2026",
             url: "https://github.com/AlienTechSoftware/notecraft/issues/934",
-            emphasis: "I miss it here",
           },
         ],
         questions: [

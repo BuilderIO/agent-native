@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Zen 1.27.1b para Mac · Basado en la documentación y nuestra prueba de velocidad"
     },
     "rev:zen:intro": {
-      "h": "b1d6b7387938",
-      "t": "Zen es un navegador gratuito y de código abierto pensado para quienes usaban Arc y organizaban su trabajo en espacios. Cada proyecto tiene su propio espacio en la barra lateral, con sus pestañas, elementos fijados y carpetas, y los enlaces pueden abrirse en un panel superpuesto. La transición requiere un paso más para las pestañas no fijadas y las contraseñas, y tendrás que buscar alternativas para Firefox a las extensiones de Chrome."
+      "h": "10df0c6a7c38",
+      "t": "Zen es un navegador gratuito basado en Firefox que organiza las pestañas en espacios por proyecto. **¿Puedes llevarte tu configuración de Arc, con pestañas, anclajes e inicios de sesión?**"
     },
     "rev:zen:choice": {
       "h": "dcfd15cb73ba",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:zen:tradeoff": {
-      "h": "e59f22f33f32",
-      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitará complementos de Firefox en lugar de extensiones de Chrome**. Según Zen, los vídeos protegidos no se pueden reproducir en las versiones para Mac y Windows que probamos."
+      "h": "492619095e7d",
+      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Tendrás que usar complementos de Firefox en lugar de extensiones de Chrome**, y Zen indica que los vídeos protegidos no se reproducen en la versión para Mac y Windows que hemos probado. Para cambiarte, hace falta un paso más para trasladar las pestañas no ancladas y las contraseñas."
     },
     "rev:zen:takeaway": {
       "h": "a60bfe6e17f6",
@@ -535,46 +535,6 @@
     "orig:arc:perf.short[0ef479e0d8e9]": {
       "h": "cfcfb09e5a4e",
       "t": "Dibujar miniaturas"
-    },
-    "hl:zen[0].text": {
-      "h": "8d4bd6b2db00",
-      "t": "Lo recomiendo mucho como sustituto casi idéntico de Arc, aunque está basado en Firefox."
-    },
-    "hl:zen[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[1].text": {
-      "h": "ebf48108fc57",
-      "t": "Zen es mi experiencia de navegación favorita, con diferencia, y uso la web desde Netscape en 1994."
-    },
-    "hl:zen[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[2].text": {
-      "h": "b80b16b55b99",
-      "t": "…me cambié a Zen y casi tenía todas las funciones que necesitaba y no he vuelto atrás."
-    },
-    "hl:zen[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[3].text": {
-      "h": "9dec1045ba05",
-      "t": "de verdad quiero que me guste zen, pero de vez en cuando se come toda mi RAM."
-    },
-    "hl:zen[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
-    },
-    "hl:zen[4].text": {
-      "h": "c9f837c67544",
-      "t": "He estado probando el navegador zen como alternativa, pero le faltan muchas funciones."
-    },
-    "hl:zen[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
     },
     "gr:reviews/zen:Arc:Compatibility.s": {
       "h": "f20d76e81929",
