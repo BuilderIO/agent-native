@@ -97,8 +97,8 @@
       "t": "Der DeckCraft-Sorter ordnet erfundene Fährfolien in eine neue Reihenfolge."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "Unsere Hinweise zum Präsentationsfenster, zum Drucken von Handouts, zu PDF-Optionen und zum Ersetzen von Schriften beziehen sich auf die Mac-App. Die Warnungen zum Einfügen und die Menüs, die nur auf Englisch verfügbar sind, beziehen sich auf DeckCraft 0.20."
+      "h": "88f44dd02390",
+      "t": "Unsere Hinweise zum Präsentationsfenster, zum Ausdruck von Handouts, zu PDF-Optionen und zum Ersetzen von Schriften beziehen sich auf die Mac-App. Jede Einfügeaktion haben wir einmal in DeckCraft 0.20.0 im Web ausprobiert, wobei eine Webseite die Zwischenablage in headless Chromium auf einem Mac gefüllt hat. Das Einfügen in der Mac-App haben wir nicht getestet. Die nur englischsprachigen Menüs beziehen sich auf DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "1f178504ca86",
@@ -273,8 +273,8 @@
       "t": "Wie viel von einer bestehenden Präsentation kann ich wiederverwenden?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**Sie können Folien oder Formen nicht zwischen zwei DeckCraft-Fenstern kopieren.** Wenn ein eingefügtes Bild nicht erscheint, verwenden Sie die Schaltfläche „Picture“. Nutzer berichteten von diesem Problem auf mehreren Systemen.\n\nFür Text aus einer anderen App probieren Sie die Tastenkombination. Nutzer berichten, dass die Schaltfläche „Paste“ und „Paste“ per Rechtsklick ausgewählten Text löschen können, ohne den Ersatz einzufügen.\n\nDrücken Sie in diesem Fall „Undo“. Wir haben das Einfügen aus anderen Apps nicht selbst ausprobiert."
+      "h": "cf8d2ccb9235",
+      "t": "**Verwenden Sie Befehl-V für reinen Text im Web-Editor.** Sowohl die Schaltfläche „Einfügen“ im Menüband als auch „Einfügen“ per Rechtsklick löschten den ausgewählten Titel, ohne etwas einzufügen. Mit Rückgängig kam er zurück.\n\nBefehl-V behielt die Wörter von einer Webseite, ließ aber Fettschrift, Kursivschrift, einen Link und Aufzählungszeichen weg. Ohne Auswahl landete der Text in einem neuen Textfeld über dem Titel.\n\nEin eingefügtes PNG erschien nie, verwenden Sie also die Schaltfläche „Bild“ für Bilder. Folien oder Formen können Sie nicht zwischen zwei DeckCraft-Fenstern kopieren."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

@@ -97,8 +97,8 @@
       "t": "DeckCraft 排序器把虛構的渡輪投影片排成新順序。"
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "我們對講者視窗、講義列印、PDF 選項和字型替換的說明，指的是 Mac 應用程式。關於貼上問題和選單僅支援英文的說明，指的是 DeckCraft 0.20。"
+      "h": "88f44dd02390",
+      "t": "我們有關演講者視窗、講義列印、PDF 選項和字型取代的筆記，講的是 Mac 版應用程式。我們在網頁版 DeckCraft 0.20.0 中每個貼上動作都試了一次，做法是在 Mac 上以無頭 Chromium（headless Chromium）使用一個網頁來填入剪貼簿。我們沒有在 Mac 版應用程式中測試貼上。DeckCraft 0.20 只有英文選單的說明，指的是英文版。"
     },
     "rev:deckcraft:method[1][0]": {
       "h": "1f178504ca86",
@@ -273,8 +273,8 @@
       "t": "我能重用多少既有的簡報內容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**您無法在兩個 DeckCraft 視窗之間複製投影片或圖形。**如果貼上的圖片沒有出現，請使用 Picture 按鈕。使用者在多種系統上回報過這個問題。\n\n若要貼上其他應用程式的文字，請試試鍵盤快捷鍵。使用者表示，按 Paste 按鈕或在右鍵選單中選擇 Paste，可能會刪除選取的文字，卻沒有插入替換內容。\n\n如果發生這種情況，請按 Undo。我們沒有自行測試從其他應用程式貼上內容。"
+      "h": "cf8d2ccb9235",
+      "t": "**在網頁編輯器中，請使用 Command-V 來貼上純文字。**功能區的 Paste 按鈕和右鍵選單的 Paste 都刪除了選取的標題，卻沒有插入任何內容。復原（Undo）後標題又回來了。\n\nCommand-V 保留了網頁文字的內容，但丟失了粗體、斜體、連結和專案符號。沒有選取任何內容時，文字會落到標題上方的一個新方塊裡。\n\n貼上的 PNG 從未出現，所以圖片請使用 Picture 按鈕。你無法在兩個 DeckCraft 視窗之間複製投影片或圖形。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",

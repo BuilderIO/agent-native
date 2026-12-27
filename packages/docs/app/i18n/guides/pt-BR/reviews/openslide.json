@@ -45,8 +45,8 @@
       "t": "**Escolha a versão Agent-Native** para começar com uma apresentação de exemplo e fazer alterações você mesmo. **Escolha a versão de terminal** para que o Claude Code ou o Codex escreva um primeiro rascunho.\n\nContinue usando o PowerPoint se a maior parte do seu trabalho começa com um arquivo PPTX. O Open Slide pode exportar texto editável, mas usuários relatam animações perdidas e tabelas difíceis de editar."
     },
     "rev:openslide:feedback": {
-      "h": "16c5757702c5",
-      "t": "As notas do Open Slide abrangem recursos, compatibilidade e desenvolvimento. A nota de recursos dá crédito parcial a tarefas que têm limitações ou exigem um mod. Os mods para pular slides e imprimir folhetos funcionam na versão Agent-Native. Não encontramos um importador do PowerPoint no código-fonte do Open Slide 2.6.0. Tentamos importar um arquivo do PowerPoint na versão Agent-Native. Também fixamos um comentário no nosso próprio slide de exemplo em uma versão local da edição Agent-Native. Os outros detalhes sobre essa edição vêm do código-fonte. Conferimos os demais recursos na documentação dos criadores e no código do Open Slide. Não pedimos a um agente que criasse slides, então o que dizemos sobre isso vem da documentação do Open Slide e de seus usuários. Para Desenvolvimento, contamos quantos dos últimos 12 meses completos tiveram uma versão datada, começando pelo primeiro mês completo após o lançamento para apps mais novos. As citações vêm da lista pública de problemas do Open Slide, onde as pessoas relatam falhas, e não afetam a nota."
+      "h": "dc19383ff66c",
+      "t": "As notas do Open Slide cobrem recursos, compatibilidade e desenvolvimento. A nota de recursos concede crédito parcial para tarefas que têm limites ou precisam de um mod. Os mods para pular slides e imprimir apostilas funcionam na versão do Agent-Native. Não encontramos nenhum importador de PowerPoint no código-fonte 2.6.0 do Open Slide. Tentamos importar um arquivo do PowerPoint na versão do Agent-Native. Também fixamos um comentário no nosso próprio slide de exemplo em uma compilação local da versão do Agent-Native. Os demais detalhes sobre essa versão vêm do seu código-fonte. Verificamos os outros recursos na documentação dos criadores e no código do Open Slide. O Claude Code seguiu o guia de escrita de slides instalado pelo Open Slide 2.6.0 com o CLI 2.0.1. Inspecionamos o arquivo PowerPoint exportado separadamente do teste de três slides. Não usamos o painel de agente integrado. Para Desenvolvimento, contamos em quantos dos últimos 12 meses completos houve um lançamento datado, começando pelo primeiro mês completo após o lançamento para apps mais novos. As citações vêm da lista pública de issues do Open Slide, para onde as pessoas vão quando algo quebra, e não afetam nenhuma nota."
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -153,8 +153,8 @@
       "t": "Quanto do design posso deixar por conta da IA?"
     },
     "rev:openslide:story:agent.body": {
-      "h": "8ef7a276de4a",
-      "t": "**Um agente pode rascunhar slides e revisar o design a partir de um pedido em linguagem simples.** Com o Claude Code ou o Codex conectado pelo terminal, você pode pedir uma capa mais quente, como mostrado aqui.\n\nNão experimentamos gerar slides dessa forma. Um agente que não consegue abrir um navegador não pode inspecionar o layout para verificar o ajuste."
+      "h": "b02e44dc3ee4",
+      "t": "**O Claude Code escreveu seis slides que todos abriram no Open Slide.** O primeiro rascunho ocultava marcadores e números de lista, então revisamos os estilos uma vez para trazê-los de volta.\n\nO arquivo do PowerPoint manteve texto editável e notas do apresentador nos seis slides. O gráfico virou uma imagem, e a tabela se partiu em caixas separadas.\n\nUsamos o guia de escrita do Open Slide no terminal. A imagem mostra o painel de agente integrado em uma versão anterior, que não testamos."
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",

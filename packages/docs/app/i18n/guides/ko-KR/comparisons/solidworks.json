@@ -125,8 +125,8 @@
       "t": "**스케치에서 부품 크기를 조정하세요.** SolidCraft는 치수를 변경하면 이에 따라 달라지는 기능이 어떻게 업데이트되는지 보여 줍니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**원하는 슬라이서를 사용하세요.** SolidCraft는 STL 및 3MF 내보내기를 지원하지만, 저희가 직접 내보내기를 테스트하지는 않았습니다."
+      "h": "eeba4f555365",
+      "t": "**자신의 슬라이서를 사용하세요.** SolidCraft의 Mac 명령줄 도구는 구멍이 2개인 플레이트를 올바른 치수로 STL 파일로 내보냈습니다. SolidCraft는 3MF 내보내기도 지원 목록에 올리고 있습니다. 3MF를 시도하거나 부품을 출력하지는 않았습니다."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

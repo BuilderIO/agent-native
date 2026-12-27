@@ -125,8 +125,8 @@
       "t": "**Redimensionnez une pièce à partir de son esquisse.** SolidCraft explique comment la modification d’une dimension met à jour les fonctions qui en dépendent."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**Utilisez votre propre logiciel de tranchage.** SolidCraft prend en charge les exports STL et 3MF, même si nous ne les avons pas testés nous-mêmes."
+      "h": "eeba4f555365",
+      "t": "**Utilisez votre propre trancheur.** L'outil en ligne de commande Mac de SolidCraft a exporté une plaque à deux trous en STL avec les bonnes dimensions. SolidCraft liste aussi l'export 3MF. Nous n'avons ni essayé le 3MF ni imprimé la pièce."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",

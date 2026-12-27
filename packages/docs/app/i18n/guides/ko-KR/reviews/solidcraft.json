@@ -41,8 +41,8 @@
       "t": "**SOLIDWORKS 네이티브 파트는 열리지 않았습니다.** STEP 사본이면 SolidCraft에서 모양을 편집할 수 있지만, 원본 스케치와 mate는 남지 않습니다."
     },
     "rev:solidcraft:takeaway": {
-      "h": "24026ddb1091",
-      "t": "**인쇄할 계획인 새 부품에는 SolidCraft가 맞습니다.** 스케치는 편집 가능한 상태로 남고 STL, 3MF, 다중 뷰 도면을 내보내지만, 저희가 mesh 내보내기를 직접 테스트한 것은 아닙니다.\n\n취미 프로젝트에는 SOLIDWORKS에서 연 $48 Makers edition도 제공합니다. Commercial SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 계속 사용하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링 머신 절단을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
+      "h": "4b3ad7ef47aa",
+      "t": "**SolidCraft는 출력할 부품을 계획하는 신규 제작에 잘 맞습니다.** 스케치는 편집 가능하게 유지되며 STL, 3MF, 다중 뷰 도면을 내보냅니다.\n\n취미 프로젝트의 경우 SOLIDWORKS는 연간 $48짜리 Makers 에디션도 제공합니다. 상용 SOLIDWORKS는 네이티브 Makers 파일을 열 수 없습니다.\n\n**고객이 스케치나 어셈블리를 수정해야 한다면 SOLIDWORKS를 유지하세요.** STEP 사본은 설계 이력을 남기지 않습니다.\n\n밀링용 절삭을 계획해야 한다면 SOLIDWORKS는 구독에 기본 밀링 기능을 포함합니다. FreeCAD는 그 작업에 쓸 수 있는 무료 옵션입니다."
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -153,12 +153,12 @@
       "t": "가져온 형상에 기능을 추가할 수 있지만, **기존 스케치와 메이트는 가져오지 않습니다**. 어셈블리의 부품은 처음에 함께 고정되어 있으므로, 움직임이 필요하면 고정을 풀고 조인트를 추가하세요."
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "db663a864076",
-      "t": "문서에 안내된 내보내기"
+      "h": "4f0ca20494c2",
+      "t": "STL 확인됨, 3MF 문서화됨"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "cfb8e2b8a7b1",
-      "t": "SolidCraft의 파일 가이드에 문서화되어 있지만, 저희는 STL이나 3MF 내보내기를 슬라이서에서 테스트하지 않았습니다."
+      "h": "f27cfe9ed2c3",
+      "t": "구멍이 2개인 플레이트가 STL로 치수를 유지했습니다. 슬라이서를 사용하거나 부품을 출력하지는 않았습니다."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint는 부품을 온라인 슬라이서에 업로드하며 Printables 로그인이 필요합니다."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a6b75a8c4937",
-      "t": "저희는 STL 또는 3MF 내보내기를 직접 해보지 않았습니다."
+      "h": "53c08ba51e6b",
+      "t": "SolidCraft의 Mac 명령줄 도구(0.75.0)는 구멍이 2개인 60 × 40 × 8 mm 플레이트를 내보냈습니다. 표준 STL 파일과 가장 정밀한 STL 파일 모두 닫힌 메쉬였고 치수가 올바랐으며 부피 오차가 0.01% 미만이었습니다. 데스크톱 내보내기 창이나 3MF는 테스트하지 않았습니다."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
