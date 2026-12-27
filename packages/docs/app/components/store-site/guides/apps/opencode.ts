@@ -91,10 +91,10 @@ export const opencode: AppGuide = {
           images: [
             {
               label: "OpenCode",
-              src: "/store-preview/guides/opencode-review/opencode-model.webp",
-              alt: "OpenCode’s message box, showing Claude Opus 5.5 as the current model",
-              width: 1064,
-              height: 560,
+              src: "/store-preview/guides/claude-code/opencode-model-picker.webp",
+              alt: "OpenCode’s model picker open, listing local Ollama models beside hosted OpenCode Free models",
+              width: 1280,
+              height: 800,
             },
           ],
         },
