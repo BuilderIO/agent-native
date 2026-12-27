@@ -225,45 +225,18 @@ export const granola: GuideData = {
     {
       name: "Meetily",
       miss: "**Fixing the transcript inside the app.** One person asked for it so that a misheard name wouldn’t end up in the summary.",
-      quotes: [
-        {
-          text: "Easily fix misheard technical terms or names directly in the app.",
-          emphasis: "fix misheard technical terms or names",
-          source: "Feature request on GitHub, March 2026",
-          href: "https://github.com/Zackriya-Solutions/meetily/issues/377",
-        },
-      ],
+      quotes: [],
     },
     {
       name: "Yogurt",
       love: "**Private notes that don’t go to a cloud service.** One person chose it for that reason, though they also asked for much better Mandarin.",
       miss: "**Names on group calls.** With several people on the other side, one user said the transcript loses context.",
-      quotes: [
-        {
-          text: "I love Yogurt — local-first privacy is the main reason I chose it over cloud note-takers",
-          emphasis: "the main reason I chose it",
-          source: "GitHub, December 2026",
-          href: "https://github.com/FrigadeHQ/yogurt/issues/448",
-        },
-        {
-          text: 'a lot of the context gets missed since Yogurt categorizes "you vs them"',
-          emphasis: "a lot of the context gets missed",
-          source: "GitHub, December 2026",
-          href: "https://github.com/FrigadeHQ/yogurt/issues/444",
-        },
-      ],
+      quotes: [],
     },
     {
       name: "Anarlog",
       love: "**Your own notes shape the summary.** One person said that helps with AI summaries that miss what matters. They used an earlier version, when it was called Hyprnote.",
-      quotes: [
-        {
-          text: "Love the use of both a manual memos and an AI transcript to generate one summary",
-          emphasis: "both a manual memos and an AI transcript",
-          source: "GitHub, November 2025, about an earlier version",
-          href: "https://github.com/fastrepl/anarlog/discussions/1720",
-        },
-      ],
+      quotes: [],
     },
   ],
   questions: [

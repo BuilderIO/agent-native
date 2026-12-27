@@ -76,6 +76,22 @@ export const granolaAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Yogurt followed both changes of plan in all three live calls, but **only the first summary had every name and date right**. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
+        quotes: [
+          {
+            kind: "good",
+            text: "I love Yogurt — local-first privacy is the main reason I chose it over cloud note-takers",
+            emphasis: "the main reason I chose it",
+            source: "GitHub, December 2026",
+            url: "https://github.com/FrigadeHQ/yogurt/issues/448",
+          },
+          {
+            kind: "bad",
+            text: 'a lot of the context gets missed since Yogurt categorizes "you vs them"',
+            emphasis: "a lot of the context gets missed",
+            source: "GitHub, December 2026",
+            url: "https://github.com/FrigadeHQ/yogurt/issues/444",
+          },
+        ],
         good: [
           "**You can bring your Granola history.** Yogurt takes the file Granola emails you, on any Granola plan. We haven’t tried it.",
           "**You can upload an old recording.** We gave it an 80-second sound file on a Mac without turning on the microphone, and it put the right speaker on every line.",
@@ -136,6 +152,15 @@ export const granolaAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Anarlog gives you the most control over what the AI reads, but **the summary is only as good as the model you set up**. None of our three summaries was ready to send with the model its own guide suggests. A different one gave the right person every job once we changed a setting.",
+        quotes: [
+          {
+            kind: "good",
+            text: "Love the use of both a manual memos and an AI transcript to generate one summary",
+            emphasis: "both a manual memos and an AI transcript",
+            source: "GitHub, November 2025, about an earlier version",
+            url: "https://github.com/fastrepl/anarlog/discussions/1720",
+          },
+        ],
         good: [
           "**You can correct the transcript.** We fixed a misheard word and changed Speaker 1 to Jon everywhere at once. Both were still there after a restart.",
           "**It keeps your notes with the call.** What we typed was saved word for word, and the transcript showed who was speaking.",
@@ -183,6 +208,15 @@ export const granolaAlternatives: AlternativesGuide = {
       review: {
         intro:
           "Meetily **got every job and final deadline right in all three recordings** of our made-up call, even after two corrections. Read the summary before you share it, because each one also added something nobody said.",
+        quotes: [
+          {
+            kind: "bad",
+            text: "Easily fix misheard technical terms or names directly in the app.",
+            emphasis: "fix misheard technical terms or names",
+            source: "Feature request on GitHub, March 2026",
+            url: "https://github.com/Zackriya-Solutions/meetily/issues/377",
+          },
+        ],
         good: [
           "**No account or second program needed.** Meetily comes with its own way to run a summary model, and it can also use Ollama, Claude and others.",
           "**It kept up when plans changed.** The task table had the right person and the final date for each job. The call times it lists beside them can point to the older date.",
