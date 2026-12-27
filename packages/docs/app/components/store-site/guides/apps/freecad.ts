@@ -24,10 +24,10 @@ export const freecad: AppGuide = {
       "**Check a toolpath before cutting.** The milling simulation can reveal stock the cutter will leave behind.",
     ],
     bad: [
-      "**Ask for STEP, then check the shape.** FreeCAD couldn’t open our SOLIDWORKS valve, and a motor it called valid had a negative volume when we reopened the STEP file.",
-      "**A change can break another part of the design.** Our motor mount kept its new dimensions but lost the reference for a rounded edge. One older file failed to convert altogether.",
-      "**Sheet metal takes extra setup.** When FreeCAD’s catalog wouldn’t load, we had to install the SheetMetal add-on and a Python package by hand.",
-      "**Save before resizing a large model.** FreeCAD crashed when we scaled one on a Mac, although the retry succeeded.",
+      "**Ask for STEP, then inspect the geometry.** FreeCAD couldn’t open native SOLIDWORKS parts, and a reopened STEP assembly can pass FreeCAD’s validity check while still reporting an impossible negative volume.",
+      "**A change can break downstream features.** Resizing a part can drop a rounded edge’s reference, and older FreeCAD files can fail to convert.",
+      "**Sheet metal takes extra setup.** You need the SheetMetal add-on and a Python dependency, which had to be installed by hand when FreeCAD’s built-in catalog wouldn’t load.",
+      "**Save before resizing a large model.** FreeCAD crashed once while scaling a heavy model, though reopening and retrying worked.",
     ],
   },
   window: {
@@ -83,21 +83,21 @@ export const freecad: AppGuide = {
           app: "STEP part in, edited, saved, reopened",
           cells: [
             { status: "partial", text: "Editable, but colors can change" },
-            "**Specify finishes on a drawing.** Of three STEP parts we reopened after rounding their edges in FreeCAD, a motor horn lost its gold finish and a bearing insert turned gray. We didn’t test transferring sketches or assembly mates.",
+            "**Specify finishes on a drawing.** Rounding edges on an imported STEP part can drop face colors on save (two of three parts changed color on reopen). We haven’t tested whether sketches or assembly mates transfer.",
           ],
         },
         {
-          app: "Motor assembly saved as STEP and reopened",
+          app: "Complex STEP assembly saved and reopened",
           cells: [
             { status: "missing", text: "Negative volume on reopen" },
-            "A script found an invalid component before we edited it, and neither attempt to cut the motor gave a valid model. We read the STEP copy back twice. FreeCAD called the shape valid, but its dimensions were impossible both times.",
+            "An imported assembly with a flawed component can fail boolean cuts and reopen with an impossible negative volume, even when FreeCAD reports the shape as valid.",
           ],
         },
         {
           app: "Sheet-metal DXF (flat pattern)",
           cells: [
-            { status: "verified", text: "5 hole circles exported" },
-            "The exported DXF kept its five hole circles. We didn’t bend a physical part, so confirm the bend allowance with your shop.",
+            { status: "verified", text: "Flat pattern and holes exported" },
+            "Unfolding a bent part exports a flat DXF with its hole cutouts intact. Confirm the bend allowance with your shop before cutting, since we haven’t bent a physical part.",
           ],
         },
       ],
@@ -113,7 +113,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "resize-a-part",
       heading: "How easy is it to revise a part?",
-      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nIn our plate, the recess stayed put and the threaded holes still went all the way through. Switching sizes meant changing which cell controlled the thickness.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
+      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nChanging which spreadsheet cell controls a part’s thickness can resize the body while keeping recesses and through-holes aligned.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -172,7 +172,7 @@ export const freecad: AppGuide = {
       kind: "images",
       id: "milling",
       heading: "Can I plan the cuts for a CNC mill?",
-      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nThe GRBL program covered the pocket and outside profile only, so the threaded holes still needed a separate operation. FreeCAD warned that the machine was missing, and we haven’t verified those settings on a mill.",
+      body: "**FreeCAD is useful for spotting problems before you cut.** The simulation showed two slivers of stock left in the corners.\n\nPlan separate operations for pockets, outside profiles and threaded holes, and configure your machine profile first. We haven’t verified FreeCAD’s G-code on a physical mill.",
       images: [
         {
           label: "FreeCAD, cutter paths",
@@ -197,7 +197,7 @@ export const freecad: AppGuide = {
     ],
     ["Seventeen passed the geometry checks."],
     [
-      "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks.",
+      "The agent repeated 12 of those checks in the app’s own window and 11 passed. The valve and printer toolhead were separate checks. On three STEP parts with rounded edges (including a motor horn and a bearing insert), two lost face colors on reopen. In a separate scripted check on a motor assembly with an invalid component, two cut attempts failed and reading the saved STEP copy back twice produced a negative volume even though FreeCAD called the shape valid. On a resized motor mount, a fillet lost its edge reference; a bracket DXF kept its five hole circles; and a GRBL toolpath covered the pocket and outside profile only.",
     ],
     [
       "A script checked IGES surfaces. OBJ, GLB, lofts, sweeps, surface thickness, rendering, AI and all SOLIDWORKS Design Standard features come from documentation.",
@@ -271,7 +271,7 @@ export const freecad: AppGuide = {
     "dimensioned-drawings":
       "We placed four views and six dimensions on a FreeCAD sheet. The PDF still needed hole callouts and pocket depth.",
     "step-files":
-      "We rounded edges on imported STEP solids in FreeCAD. Two parts changed color.",
+      "Rounding edges on imported STEP solids worked, though two of three parts lost face colors on reopen.",
     configurations:
       "We changed which spreadsheet cell controlled the thickness in FreeCAD. Its documentation also describes configuration tables.",
     "lofts-and-sweeps":
