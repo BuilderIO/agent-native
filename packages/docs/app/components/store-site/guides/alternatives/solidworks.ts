@@ -110,7 +110,7 @@ export const solidworksAlternatives: AlternativesGuide = {
         good: [
           "**Resize a part from its sketch.** SolidCraft describes how changing one dimension updates the features that depend on it.",
           "**Use your own slicer.** SolidCraft supports STL and 3MF exports, though we haven’t tested those exports ourselves.",
-          "**Keep a copy on your Mac.** When we reopened the design we’d downloaded, the solid body was intact.",
+          "**Browser designs download as local .sc files.** Reopening our downloaded file kept the solid body intact.",
           "**You can connect an AI assistant.** The built-in chat panel needs the desktop app, and one user modeled a part from a pencil sketch using Codex through MCP.",
         ],
         bad: [
@@ -201,8 +201,8 @@ export const solidworksAlternatives: AlternativesGuide = {
           "**Assemblies, threads and drawings are all included.** It handled exploded pin views, modeled threads and drawing sheets, though our drawing still needed hole callouts and pocket depth.",
         ],
         bad: [
-          "**Ask for a STEP copy before you lose access to SOLIDWORKS.** Both free apps opened our STEP file, but neither opened any of our native parts.",
-          "**Check rounded edges after resizing.** Our motor mount kept its new size, but one rounded edge lost its reference.",
+          "**Native SOLIDWORKS parts didn’t open.** Both free apps opened our STEP file, while neither opened any of our 10 native .sldprt parts.",
+          "**Resizing a part can break rounded edges.** Our motor mount kept its new size, but one rounded edge lost its reference.",
           "**Older files can be hard to reopen.** One part failed to convert before we could edit it.",
           "**Some users prefer the feel of SOLIDWORKS.** One found FreeCAD less polished, and another reported occasional crashes.",
         ],

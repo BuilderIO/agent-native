@@ -32,7 +32,7 @@ export const figcraft: AppGuide = {
     bad: [
       "**A Figma copy can lose part of the design.** Icons can disappear, and FigCraft’s Figma export leaves out comments, measurements, developer notes and pattern fills.",
       "**Plan to take turns.** You can’t edit a shared canvas live here, so decide who has the latest copy.",
-      "**Figma’s plugins won’t run.** Before switching, check how you’d handle the jobs you use them for.",
+      "**Figma’s plugins won’t run.** FigCraft has only a small plugin system of its own.",
     ],
   },
   edition: "Reviewed December 2026 · Alpha",
@@ -61,7 +61,7 @@ export const figcraft: AppGuide = {
   body: "**If you know Figma, you’ll feel at home drawing frames and linking screens.** Select a button and you’ll find its size, position and corner radius in the panel on the right.",
   result:
     "Sharing work takes more planning than in Figma. When you pass files back and forth, agree on who has the current copy.",
-  snag: "FigCraft is still an alpha. Keep backups of anything a client is waiting for.",
+  snag: "FigCraft is still an alpha, and complex Figma files can crash it on import.",
   comparison: "Features",
   tradeoff:
     "**FigCraft covers drawing, components and layout.** Choose Figma for live teamwork and a fuller set of developer tools.",
@@ -84,7 +84,7 @@ export const figcraft: AppGuide = {
     "own-files":
       "Figma keeps your files on its servers, and you can save copies. FigCraft keeps ordinary files on your computer.",
     "open-figma":
-      "FigCraft can import a local Figma file. Keep the original so you can check the design alongside it.",
+      "FigCraft can import a local Figma file, though layouts can look different on opening.",
     "save-figma":
       "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills.",
     components:
@@ -98,7 +98,8 @@ export const figcraft: AppGuide = {
     heading: "Can you send your work back to Figma?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Keep the .figcraft original beside any Figma copy you send.",
+      takeaway:
+        "**Exporting to .fig drops notes, measurements and pattern fills**, and most returned layouts shifted visually (only 5 of 19 matched in Figma).",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -235,7 +236,7 @@ export const figcraft: AppGuide = {
         },
         {
           text: [
-            "We haven’t tested wrapping on a layout imported from Figma, so check imported pages at each width you plan to use.",
+            "We haven’t tested wrapping on a layout imported from Figma.",
           ],
         },
       ],

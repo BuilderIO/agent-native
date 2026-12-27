@@ -23,7 +23,7 @@ export const wordcraft: AppGuide = {
     "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files",
   choice: "A free Microsoft Word alternative",
   reason:
-    "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits a solo writer who can check page breaks before sharing a finished draft.**",
+    "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits solo writers who don’t need exact page breaks.**",
   window: {
     src: "/store-preview/guides/word/wordcraft-report-clip.webp",
     width: 1280,
@@ -59,7 +59,7 @@ export const wordcraft: AppGuide = {
     bad: [
       "**Save a dated copy before a big edit.** WordCraft is still in alpha, users have reported crashes and there’s no version history to fall back on.",
       "**It’s for one writer at a time.** Keep Word if you need to edit together or run Word macros.",
-      "**Check page references before printing.** Long tables stretched a budget by several pages, so search for the table title if a colleague points you to page 12.",
+      "**Page numbers can differ from Word’s.** Long tables stretched a budget by several pages.",
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
@@ -75,7 +75,7 @@ export const wordcraft: AppGuide = {
     heading: "What does WordCraft keep when you save a Word file?",
     table: {
       rowLabel: "What you bring",
-      takeaway: "Check page breaks before you print or share a document.",
+      takeaway: "Page breaks can move even when the page count stays the same.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -96,19 +96,19 @@ export const wordcraft: AppGuide = {
           app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "**Long tables can push text onto later pages.** Check page references in the PDF before sharing it.",
+            "**Long tables can push text onto later pages.** A 44-page budget grew to 53 pages in WordCraft’s PDF.",
           ],
         },
       ],
     },
-    body: "**Check the fonts after changing a theme.** WordCraft replaced theme fonts with fixed ones, so the old typeface may stay in place.",
+    body: "**Changing the theme can leave the old typeface in place.** WordCraft replaced theme fonts with fixed ones.",
     evidence: {
       label: "Limits on editing and export",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
     },
   },
   takeaway:
-    "**Choose WordCraft for solo writing** if you like Word’s layout and want a free desktop app, including on Linux. Try a copy of a document you know well and check the pages your readers will refer to.\n\n**Keep Word for precise page references or Word macros.** If several people write in the same draft every day, **Google Docs makes that easier** than passing copies around.",
+    "**Choose WordCraft for solo writing** if you like Word’s layout and want a free desktop app, including on Linux.\n\n**Keep Word for precise page references or Word macros.** If several people write in the same draft every day, **Google Docs makes that easier** than passing copies around.",
   feedback:
     "We don’t count bug trackers or support forums here, because people usually go there to report problems. About half of WordCraft’s user feedback comes from posts on X.",
   original: "word",
@@ -179,7 +179,7 @@ export const wordcraft: AppGuide = {
         },
         {
           text: [
-            "A report can look right back in Word even if it breaks across pages differently in WordCraft. If you’re sending a PDF, check where long tables start and end.",
+            "A report can look right back in Word even if it breaks across pages differently in WordCraft.",
           ],
         },
       ],
@@ -188,7 +188,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "pictures-and-tables",
       heading: "Can WordCraft lay out pictures and tables?",
-      body: "**Try a page with your most complicated table.** You can merge cells, sort rows and repeat headings, but users reported trouble keeping column widths and changing table styles.\n\nA wide photo can sit above two columns of text. WordCraft lists text wrapping around pictures, but it can only display a Word chart, not edit it.\n\nIf you make brochures or forms, rebuild a page you use often before you switch.",
+      body: "You can merge cells, sort rows and repeat headings. Users reported **shifting column widths and trouble changing table styles**.\n\nA wide photo can sit above two columns of text. WordCraft lists text wrapping around pictures, but it can only display a Word chart, not edit it.",
       images: [
         {
           label: "WordCraft",
@@ -217,7 +217,7 @@ export const wordcraft: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can WordCraft handle a thesis or a long report?",
-      body: "**Try your longest chapter before moving a thesis.** WordCraft builds a contents list from headings, numbers footnotes and captions, and sets equations.\n\nCheck your reference manager first. WordCraft lists Zotero support and APA, MLA, Chicago and IEEE citations, but it doesn’t support EndNote or Mendeley.\n\nInclude your figures when you try a chapter. One user couldn’t open a book full of illustrations.",
+      body: "WordCraft **builds a contents list from headings**, numbers footnotes and captions, and sets equations.\n\nWordCraft lists Zotero support and APA, MLA, Chicago and IEEE citations, but it doesn’t support EndNote or Mendeley.\n\nOne user couldn’t open a book full of illustrations.",
       images: [
         {
           label: "A report",
@@ -252,13 +252,13 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Is WordCraft safe for important documents?",
-      "**Keep a separate copy of important work.** WordCraft says its desktop app saves recovery copies except for password-protected files. We haven’t checked recovery in the version you install here.",
+      "WordCraft says its desktop app **saves recovery copies except for password-protected files**. We haven’t checked recovery in the version you install here.",
       "How WordCraft recovers your work",
       "https://github.com/storytold/wordcraft/blob/main/docs/recovery.md",
     ],
     [
       "Can I copy and paste on Linux?",
-      "**Try copying and pasting before you switch.** One user reported clipboard trouble with the Linux Flatpak on Wayland. Try moving text between your browser and WordCraft.",
+      "One user reported **trouble copying and pasting** with the Linux Flatpak on Wayland.",
       "The open report about copy and paste",
       "https://github.com/storytold/wordcraft/issues/11428",
     ],
@@ -270,7 +270,7 @@ export const wordcraft: AppGuide = {
     ],
     [
       "Does WordCraft check spelling in my language?",
-      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nCheck page breaks in Arabic and Chinese documents, too. We couldn’t match the original fonts in our examples.",
+      "**English spelling is built in.** WordCraft lists dictionaries and language packs for other languages.\n\nOur Arabic and Chinese documents each gained a page when we couldn’t match the original fonts.",
       "WordCraft’s language support",
       "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
     ],

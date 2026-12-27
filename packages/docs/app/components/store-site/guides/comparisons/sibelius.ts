@@ -95,7 +95,7 @@ export const sibelius: GuideData = {
         id: "pdf-parts",
         name: "Printing parts as PDF",
         values: ["verified", "verified", "verified"],
-        note: "MuseScore Studio can export every part as its own file in one pass. The free edition of Sibelius can’t export a PDF. Avid’s own pages disagree on whether Sibelius Artist can, so check before you buy it. A LilyPond file can hold the score and each part as separate books, and each book prints as its own PDF.",
+        note: "MuseScore Studio can export every part as its own file in one pass. Sibelius First can’t export a PDF, and Avid’s own pages disagree on whether Artist can. LilyPond prints separate PDFs when each part is set up as its own book.",
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
           "https://handbook.musescore.org/en_gb/basics/parts",
@@ -139,7 +139,7 @@ export const sibelius: GuideData = {
         id: "musicxml",
         name: "Sharing scores as MusicXML",
         values: ["verified", "verified", "partial"],
-        note: "Check the notes, spacing and page turns after import. In Sibelius you need a paid edition to export MusicXML. The free one can only open it. Most scores we moved into LilyPond needed repairs, and Frescobaldi’s MusicXML export is experimental.",
+        note: "Only paid Sibelius editions export MusicXML; Sibelius First only opens it. Imported notes, spacing and page turns can shift, most scores moved into LilyPond needed repairs, and Frescobaldi’s MusicXML export is experimental.",
         sources: [
           "https://resources.avid.com/SupportFiles/Sibelius/2024.3/Sibelius_Reference.pdf#page=16",
           "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
@@ -268,7 +268,7 @@ export const sibelius: GuideData = {
     ],
     [
       "Why does my part need an extra page after I move it?",
-      "**Check the spacing first.** Even if you import the page breaks from MusicXML, different fonts and spacing can push a line onto a new page. Compare it with the old printout, then adjust the staff spacing or add your own breaks.",
+      "**Different fonts and spacing push lines onto extra pages**, even when MusicXML keeps your page breaks. Adjusting staff spacing or placing manual breaks pulls the layout back.",
       "Import options for MusicXML",
       "https://handbook.musescore.org/en_gb/file-management/working-with-musicxml-files",
     ],
@@ -292,7 +292,7 @@ export const sibelius: GuideData = {
     ],
     [
       "Will my Sibelius scores survive the move?",
-      "**Check the parts before rehearsal.** Export MusicXML from a paid edition of Sibelius and open it in MuseScore Studio. Compare the notes and spacing with the original, because a page turn that fell on a rest can land in the middle of a phrase.\n\nDon’t move a concert the week before. Keep the printed Sibelius parts for anything already in rehearsal.\n\nOne person who has tried it in both directions had little success, so test one real score before you commit.",
+      "**Most notes carry over, but spacing and some lyrics or rhythms can shift.** In our 12 Sibelius MusicXML scores, 8 matched in MuseScore Studio, one lost two lyrics, and three altered note lengths after warnings were ignored.\n\nDifferent fonts can also move page turns off rests, and one musician who tried round-tripping between Sibelius and MuseScore had little success.",
       "Someone who tried it both ways",
       "https://news.ycombinator.com/item?id=38460821",
     ],
