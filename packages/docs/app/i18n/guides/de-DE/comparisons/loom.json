@@ -464,14 +464,6 @@
       "h": "edbd686195c8",
       "t": "Aufnahmemöglichkeiten auf einem Smartphone in Clips"
     },
-    "gr:alternatives/loom:Agent-Native Clips:Performance.s": {
-      "h": "d23e26e34b9e",
-      "t": "Wie lange Uploads, Videoverarbeitung und Transkripte dauern, hängt von Netzwerk- und Serverauslastung ab. Diese Bedingungen können wir bei allen drei Apps nicht gleich halten."
-    },
-    "gr:alternatives/loom:Agent-Native Clips:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:alternatives/loom:Agent-Native Clips:User feedback.s": {
       "h": "6c055688d199",
       "t": "Wir haben keine aktuellen Erfahrungsberichte aus erster Hand von Personen außerhalb des Agent-Native-Teams gefunden."
@@ -489,18 +481,10 @@
       "t": "Noch nicht testbar"
     },
     "gr:alternatives/loom:Loom:Performance.s": {
-      "h": "d23e26e34b9e",
-      "t": "Wie lange Uploads, Videoverarbeitung und Transkripte dauern, hängt von Netzwerk- und Serverauslastung ab. Diese Bedingungen können wir bei allen drei Apps nicht gleich halten."
+      "h": "3f06c685f7e4",
+      "t": "Wir haben Loom mit diesen lokalen Videos nicht zeitlich gemessen."
     },
     "gr:alternatives/loom:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:alternatives/loom:Cap:Performance.s": {
-      "h": "e391b8d88106",
-      "t": "Cap speichert Aufnahmen auf Ihrem Computer, Loom speichert Videos auf seinen Servern und Clips nutzt Speicher, den Sie selbst verbinden. Die Wartezeit würde daher die Verbindung und den Speicher messen, nicht die App."
-    },
-    "gr:alternatives/loom:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
@@ -547,6 +531,62 @@
     "cmp:loom:link[2]": {
       "h": "8d1c7f370388",
       "t": "Standardmäßige Sichtbarkeit von Clips-Aufnahmen"
+    },
+    "orig:loom:perf.summary": {
+      "h": "a8e1051996d9",
+      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+    },
+    "orig:loom:perf.scope": {
+      "h": "81174657f166",
+      "t": "Median aus vier Exporten und drei Durchläufen pro weiterer Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:loom:perf.method": {
+      "h": "8f979f3c5e9e",
+      "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159, wobei Server und Speicher auf demselben Mac lagen. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 auf Maximum und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Beim Import maßen wir die Zeit, bis das erste Bild erschien. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet."
+    },
+    "orig:loom:perf.limits": {
+      "h": "c6d20139225a",
+      "t": "Der Export zählt bei zwei der drei Aufgaben. Selbst mit voller Punktzahl bei einer anderen dritten Aufgabe würde Clips höchstens 49.8 erreichen, also weiterhin ein D. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert. Der erste Export in Cap war langsam. Wir behielten alle vier Exporte pro App bei, einschließlich der Streuung von 74% bei den Zeiten von Cap, und alle drei Durchläufe für jede andere Aufgabe."
+    },
+    "cmp:loom:trial.scope": {
+      "h": "81174657f166",
+      "t": "Median aus vier Exporten und drei Durchläufen pro weiterer Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:loom:trial.summary": {
+      "h": "a8e1051996d9",
+      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+    },
+    "cmp:loom:trial.method": {
+      "h": "5b1a2c0fe43d",
+      "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159, wobei Server und Speicher auf demselben Mac lagen. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 auf Maximum und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Beim Import maßen wir die Zeit, bis das erste Bild erschien. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet. Der Export zählt bei zwei der drei Aufgaben. Selbst mit voller Punktzahl bei einer anderen dritten Aufgabe würde Clips höchstens 49.8 erreichen, also weiterhin ein D. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert. Der erste Export in Cap war langsam. Wir behielten alle vier Exporte pro App bei, einschließlich der Streuung von 74% bei den Zeiten von Cap, und alle drei Durchläufe für jede andere Aufgabe."
+    },
+    "cmp:loom:trial.gn[Loom]": {
+      "h": "3f06c685f7e4",
+      "t": "Wir haben Loom mit diesen lokalen Videos nicht zeitlich gemessen."
+    },
+    "cmp:loom:trial.gn[Cap]": {
+      "h": "e08b3e35c279",
+      "t": "Cap verwendete für den einfachen Export die eigene Befehlszeile auf Maximum. Wir behielten alle vier Durchläufe bei, einschließlich des langsamen ersten Durchlaufs."
+    },
+    "cmp:loom:trial.gn[Agent-Native Clips]": {
+      "h": "9da917711166",
+      "t": "Clips erzeugte eine kleinere Datei. Der Export zählt doppelt, aber Clips würde selbst mit voller Punktzahl bei einer anderen dritten Aufgabe noch ein D erhalten."
+    },
+    "cmp:loom:add[0].summary": {
+      "h": "d30ba8019979",
+      "t": "Unter Linux importierte Cap die Aufnahme in 37.2 Sekunden, und Clips brauchte 94.8. Acht Sprünge dauerten in Cap 4.7 Sekunden und in Clips 5.9 Sekunden. Die Sprungzeiten variierten um 20% bzw. 21%."
+    },
+    "cmp:loom:add[0].method": {
+      "h": "cc889737c295",
+      "t": "Wir verwendeten in beiden Apps dasselbe synthetische zehnminütige 1080p-Video mit 30 Bildern pro Sekunde auf einer 16-Kern-Maschine mit Ubuntu 24.04 ohne Grafikchip. Beide Apps liefen ohne Anmeldung. Clips und sein Speicher liefen lokal. Über drei Runden wechselten wir ab, welche App zuerst lief, und prüften jeden Sprung und beide Dateien. Die abschließenden Aufgaben leisteten unterschiedliche Arbeit. Clips speicherte das gespeicherte Original unverändert in 6.3 Sekunden (438 MB). Cap nutzte den Prozessor, um ein neues Video in 169 Sekunden zu kodieren (1.42 GB). Diese Linux-Zeiten zählen nicht zu den Noten."
+    },
+    "orig:loom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "cmp:loom:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "Median von drei Durchgängen pro Aufgabe · Linux · 27. Dezember 2026"
     }
   }
 }
