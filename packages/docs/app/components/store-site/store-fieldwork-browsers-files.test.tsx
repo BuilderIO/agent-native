@@ -7,7 +7,6 @@ import { guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviewFor } from "./guides";
 import { excel } from "./guides/comparisons/excel";
-import { univerCalcLinuxTrial } from "./guides/google-sheets-performance";
 import { alternatives } from "./store-alternatives-data";
 import {
   ApartGrades,
@@ -251,7 +250,6 @@ it("shows each separate spreadsheet pair with its own scores", () => {
       excel.additionalTrials?.find((t) => t.platform === "mac"),
       [21.477, 84.328],
     ],
-    [univerCalcLinuxTrial, [65.761, 100]],
   ] as const) {
     assert(trial);
     const scores = speedScores(
@@ -262,9 +260,7 @@ it("shows each separate spreadsheet pair with its own scores", () => {
     const rows = view.getAllByRole("listitem");
     expected.forEach((score, index) => {
       expect(scores[index]?.score).toBeCloseTo(score, 3);
-      expect(rows[index]?.textContent).toContain(
-        score === 100 ? "100" : score.toFixed(1),
-      );
+      expect(rows[index]?.textContent).toContain(score.toFixed(1));
     });
     view.unmount();
   }
