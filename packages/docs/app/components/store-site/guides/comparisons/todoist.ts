@@ -1,10 +1,11 @@
-import { todoistTrial } from "../todoist-performance";
+import { todoistTrial, localTasksTrial } from "../todoist-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoist: GuideData = {
   slug: "todoist",
   trial: todoistTrial,
+  additionalTrials: [localTasksTrial],
   grid: {
     apps: ["Todoist", "Super Productivity", "Vikunja"],
     rows: [
