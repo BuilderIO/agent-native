@@ -234,7 +234,7 @@ export const compositorPsdDetail =
   "Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.";
 /** What the small samples show, now that they don’t count toward a grade. */
 // i18n-ignore: English benchmark edition.
-export const psdNote = `These ${psdGrade.total} small sample files come from an open-source test set and don’t count toward a grade. They show whether individual Photoshop features look right, not how large real projects open.`;
+export const psdNote = `These ${psdGrade.total} small sample files don’t count toward a grade.`;
 /** How we counted the templates behind the line under the grades. */
 // i18n-ignore: English benchmark edition.
 export const templateMethod =
@@ -408,10 +408,18 @@ export function PsdFidelity({
         </a>
       </div>
       <FileDetails summary={psds.length + " " + article.resultFiles}>
-        <p className="my-4 lg:max-w-[75%]">
-          {article.psdMethod}
-          {!solo && " " + article.compositorCopies}
-        </p>
+        <p className="my-4 lg:max-w-[75%]">{article.sampleScope}</p>
+        <p className="my-4 lg:max-w-[75%]">{article.psdMethod}</p>
+        <p className="my-4 lg:max-w-[75%]">{article.exclusions}</p>
+        <p className="my-4 lg:max-w-[75%]">{article.photoshopMisses}</p>
+        {!solo && (
+          <>
+            <p className="my-4 lg:max-w-[75%]">{article.compositorCopies}</p>
+            <p className="my-4 lg:max-w-[75%]">{article.posterScope}</p>
+          </>
+        )}
+        <p className="my-4 lg:max-w-[75%]">{article.thresholdKey}</p>
+        <p className="my-4 lg:max-w-[75%]">{article.omegaResult}</p>
         <GradingLinks folder="psd-import" />
 
         <table className="w-full table-fixed text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
@@ -493,7 +501,7 @@ const article = {
   resultFiles: "files and results",
   psdHeading: "PSD compatibility",
   exampleScope:
-    "The Omega Nebula example compares both Mac apps on one layered photo. It’s separate from the 22 small sample files.",
+    "Compare the color of the dust clouds in this separate example, a layered photo of the Omega Nebula.",
   gradeLabel:
     "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
     compositorPsdDetail +
@@ -502,16 +510,15 @@ const article = {
   // i18n-ignore: English review only.
   soloGrade:
     psdNote +
-    " Most exports looked identical or nearly so. In one file, a Hue/Saturation layer turned pink and green areas gray.",
+    " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
   soloHandoff:
-    "All 26 PSDs saved in PhotoCraft’s Mac app opened in Photoshop with their layers. The only edit was adding an empty layer, so this tells you little about changes to masks, text or filters. Check brand colors against the original before sending the file.",
+    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. Our only change was an empty layer, so check any edits to masks, text or filters separately.",
   handoff: "How the two Mac apps compare",
   existing:
-    "All 26 files saved in PhotoCraft reopened in Photoshop after the addition of an empty layer. Changes to masks, text and filters weren’t part of that check. In the small samples, PhotoCraft differed most on patterns and Hue/Saturation. About one pixel in ten fell outside our color tolerance in those examples. The other three differences involved masks, clipping and blending. Check brand colors against the Photoshop original.",
+    "All 26 files saved in PhotoCraft reopened in Photoshop, but our only edit was an empty layer. Check brand colors against the original, especially on patterns and Hue/Saturation layers.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
-  uncounted:
-    "The other four of our 26 files aren’t counted here. Three are 32-bit images, which need a different kind of color comparison. The fourth has an artboard, and we couldn’t compare the two exports at the same size.",
+  uncounted: "These results don’t cover 32-bit images or artboards.",
   identical: "Identical",
   accepted: "Small differences",
   outside: "Larger differences",
@@ -524,13 +531,25 @@ const article = {
   gradeMethod: "How we checked these files",
   compareCode: "Pixel comparison code",
   comparison:
-    "Will a PSD still look right back in Photoshop? We tried the same 26 small files in PhotoCraft 0.24.6 and Compositor 2.1.1 for Mac. Each isolates one feature, such as a blend mode or color adjustment. Our only edit was adding an empty layer. To pass, a file had to look right in the app and again in Photoshop, with that layer in place.",
+    "A PSD can look right and still be harder to edit. For a pass, the picture had to look right in both editors and keep an added layer when it returned to Photoshop.",
   compositor:
-    "Compositor opened 23 of the same 26 files and turned down the three 32-bit ones. Before importing most of them, it listed what it would change or leave out. Color adjustments caused most of its misses. It skipped Brightness/Contrast, Exposure, Invert and Threshold layers, and Curves made no visible difference.",
+    "Compositor couldn’t open the three 32-bit files. It warned about most changes, but check color adjustments carefully, especially Curves.",
+  posterScope:
+    "In separate examples, Compositor 2.1.1 changed the nebula’s colors and clipped the city name, while 1.9.5 turned a poster headline into pixels on export. We used PhotoCraft’s Mac app for the city name, mask, cutout and brush comparisons.",
+  sampleScope:
+    "Each of the 26 open-source samples isolates one feature. The only edit was an empty layer in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac, so this doesn’t test changes to masks, text or filters.",
+  exclusions:
+    "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
+  photoshopMisses:
+    "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+  omegaResult:
+    "In the separate Omega Nebula example, we hid the adjustment on the red exposure in Photoshop and PhotoCraft on Mac. The exports differed by no more than six levels per color channel.",
+  thresholdKey:
+    "The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. These samples are separate from the artwork above.",
   psdMethod:
-    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. A difference of up to eight levels in each channel counted as small. The percentages below show how much of the picture exported by PhotoCraft’s Mac app exceeded that limit. The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. We excluded three 32-bit files and one artboard with a different crop. These small compatibility samples are separate from the artwork above.",
+    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. The percentages below show how much of PhotoCraft’s export differed by more than eight levels in any channel.",
   compositorCopies:
-    "We didn’t save copies of files that already looked wrong in Compositor.",
+    "Compositor 2.1.1 opened 23 of the same 26 files, skipping Brightness/Contrast, Exposure, Invert and Threshold layers and showing no effect for Curves. We didn’t save copies that already looked wrong.",
   psdFile: "Source PSD",
   threshold: "PhotoCraft · Area outside tolerance",
   sample: "Choose a sample file",
