@@ -201,10 +201,10 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp",
-          alt: "Brave with the Shields panel open over the local Larkhollow Journal page, showing Shields up and 0 trackers, ads, and more blocked",
-          width: 1440,
-          height: 900,
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=6cf9374530",
+          alt: "Brave with the Shields panel open over a local schedule page, showing Shields up, 5 trackers, ads, and more blocked, and the expanded advanced options",
+          width: 1280,
+          height: 800,
         },
         {
           src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
