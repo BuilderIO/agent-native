@@ -104,16 +104,16 @@ export const powerpointAlternatives: AlternativesGuide = {
         "**DeckCraft opens and saves PowerPoint files**, with the tabs, thumbnails and speaker notes where PowerPoint users expect them.",
       slides: [
         {
+          src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
+          alt: "A text box selected on a NASA slide in DeckCraft.",
+        },
+        {
           src: "/store-preview/apps/deckcraft-clip.webp",
           alt: "DeckCraft open on a travel slideshow, with thumbnails on the left and the title slide in the middle.",
         },
         {
           src: "/store-preview/guides/powerpoint/cover-deckcraft.webp",
           alt: "The NASA cover slide in DeckCraft.",
-        },
-        {
-          src: "/store-preview/guides/powerpoint/edit-deckcraft.webp",
-          alt: "A text box selected on a NASA slide in DeckCraft.",
         },
         {
           src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
