@@ -371,7 +371,7 @@ export function Prices({
                   name
                 )}
               </dt>
-              <dd className="m-0 text-end text-sm font-medium tabular-nums md:text-start">
+              <dd className="m-0 min-w-0 text-end text-sm font-medium tabular-nums md:text-start">
                 {free ? (
                   <Price label={price.label} />
                 ) : (
