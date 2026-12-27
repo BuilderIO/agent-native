@@ -181,6 +181,10 @@ export const todoistAlternatives: AlternativesGuide = {
         "Vikunja is a free task app for **shared projects you can run on your own server**.",
       slides: [
         {
+          src: "/store-preview/guides/vikunja/sharing-permissions-vikunja.webp",
+          alt: "Vikunja's link-share form with the Permission menu open on Read only, with Read & write and Admin also offered, and an empty optional password field",
+        },
+        {
           src: "/store-preview/guides/todoist/board-vikunja.webp",
           alt: "Vikunja with the exhibition tasks as cards on a board",
         },
