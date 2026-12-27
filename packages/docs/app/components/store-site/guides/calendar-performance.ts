@@ -66,6 +66,9 @@ export const calendarTrial: Trial = {
   ],
 };
 
+const googleCalendarSummary =
+  "**Five searches took 2.5 seconds in Agent-Native Calendar and 7.7 seconds in Google Calendar.** Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
+
 export const googleCalendarTrial: Trial = {
   fullGroup: true,
   graded: true,
@@ -73,8 +76,7 @@ export const googleCalendarTrial: Trial = {
   platform: "mac",
   metric: "Opening a month, moving through months and finding events",
   scope: "Three rounds per job · December 27, 2026",
-  summary:
-    "**Five searches took 2.5 seconds in Agent-Native Calendar and 7.7 seconds in Google Calendar.** Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.",
+  summary: googleCalendarSummary,
   method:
     "We took turns going first on one Mac with the same 5,000 made-up events already loaded. We opened a fresh page and waited for the whole month to appear. We added the waits for five moves from June through October 2027 and, separately, five searches for known events. We left out the gaps between actions. We tested the local version of Agent-Native Calendar, so these results don’t tell you how fast its hosted version is.\n\nWe didn’t time imports. Google Calendar imported no events from a single file of 5,000 events in two attempts. A file of 1,000 worked. We loaded the full set in 20 files of 250 events each.",
   gradeNotes: {

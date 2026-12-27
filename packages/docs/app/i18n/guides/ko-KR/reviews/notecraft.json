@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "OneNote에 로그인하지 않아 속도를 측정할 전자필기장이 없었습니다."
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트 안 함"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "지금까지 공개 리뷰가 1건뿐입니다."
@@ -365,8 +357,8 @@
       "t": "Homebrew에서는 저희가 확인한 12개월 각각에 Mac용 OneNote의 새 버전이 나열되어 있습니다."
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft가 약 4분의 1초에 노트를 열었습니다. AFFiNE은 17.5초가 걸렸습니다.** 약 176,000단어인 만든 노트 하나이며, 더 짧은 노트에서는 훨씬 비슷하게 느껴질 수 있습니다. NoteCraft는 노트 전체를 저장했지만 일반 텍스트 사본은 표의 단어 1,332개를 모두 빼먹었으므로 대신 HTML 내보내기 시간을 쟀습니다."
+      "h": "1036277edd65",
+      "t": "**OneNote는 176,000단어 분량의 노트를 붙여넣는 데 3.2초가 걸렸고 NoteCraft는 0.2초가 걸렸습니다.** 전체 노트를 잘라내는 데는 1.6초와 0.1초가 걸렸습니다. 이를 되돌리는 데는 1.5초와 0.2초가 걸렸습니다.\n\n**NoteCraft는 노트를 약 0.25초 만에 열었습니다. AFFiNE는 17.5초가 걸렸습니다.** 약 176,000단어로 만든 가상의 노트 1개이며, 더 짧은 노트는 훨씬 비슷하게 느껴질 수 있습니다. NoteCraft는 전체 노트를 저장했지만 일반 텍스트 복사본에서는 표에 있는 1,332단어가 모두 누락되었으므로 대신 HTML 내보내기를 측정했습니다."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
