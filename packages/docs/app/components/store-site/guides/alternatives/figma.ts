@@ -198,6 +198,7 @@ export const figmaAlternatives: AlternativesGuide = {
       intro:
         "**OpenPencil suits quick changes** to a heading or a button in a local .fig file.",
       slides: [
+        clipSlide(openpencilBadge),
         clipSlide(openpencilCard),
         {
           src: img + "text-openpencil.webp",
@@ -216,7 +217,6 @@ export const figmaAlternatives: AlternativesGuide = {
           caption: "A header component selected, with the same fonts warning.",
           credit: works.wallet,
         },
-        clipSlide(openpencilBadge),
       ],
       review: {
         intro:
