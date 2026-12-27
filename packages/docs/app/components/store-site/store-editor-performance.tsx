@@ -3,7 +3,7 @@ import { IconChevronDown } from "@tabler/icons-react";
 import type { PerformanceText } from "./guides/types";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { TimingChart, timingColor } from "./store-editor-timing";
+import { TimingChart, timingColor, speedWidth } from "./store-editor-timing";
 import {
   gradedTasks,
   matchedTasks,
@@ -149,11 +149,10 @@ export function EditorPerformance({
             <span
               className={
                 "gap-2 pb-1 sm:flex sm:gap-6 " +
-                (graded.length < 4 ? "flex" : "grid grid-cols-4")
+                (graded.length < 4 ? "flex" : "grid grid-cols-2 gap-y-4")
               }
             >
               {graded.map((row) => {
-                const fastest = Math.min(...row.values);
                 const [task, ...context] = (
                   text.shortLabels?.[row.task] ?? row.task
                 ).split("\n");
@@ -181,7 +180,7 @@ export function EditorPerformance({
                             timingColor(names, row.names.at(i) ?? "")
                           }
                           style={{
-                            width: (100 * fastest) / value + "%",
+                            width: speedWidth(row.values, value),
                           }}
                         />
                       </span>
