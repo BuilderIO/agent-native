@@ -46,7 +46,7 @@ export const warp: GuideData = {
         id: "search-output",
         name: "Search the output",
         values: ["verified", "verified", "verified"],
-        note: "Warp can also search inside one block. Ghostty has had search since version 1.3. iTerm2 finds text in earlier output with Cmd+F.",
+        note: "Warp can also search inside one block. Ghostty has built-in output search. iTerm2 finds text in earlier output with Cmd+F.",
         sources: [
           "https://docs.warp.dev/terminal/blocks/find/",
           "https://ghostty.org/docs/install/release-notes/1-3-0",
@@ -160,8 +160,8 @@ export const warp: GuideData = {
   feedback: [
     {
       name: "Warp",
-      love: "One person calls it “the only terminal where I can actually edit a long command in place”. Another says connecting to their home server over SSH makes them “feel like a wizard”.",
-      miss: "A plain start. One person writes that “when i open a new tab in warp now it defaults to their agent and not my actual terminal”. Others left over memory use or an old requirement to sign in, which Warp has since dropped.",
+      love: "**Editing long commands in place.** One person calls it “the only terminal where I can actually edit a long command in place”. Another says connecting to their home server over SSH makes them “feel like a wizard”.",
+      miss: "**A plain start.** One person writes that “when i open a new tab in warp now it defaults to their agent and not my actual terminal”. Others left over memory use or an old requirement to sign in, which Warp has since dropped.",
       quotes: [
         {
           text: "the only terminal where I can actually edit a long command in place",
@@ -185,8 +185,8 @@ export const warp: GuideData = {
     },
     {
       name: "Ghostty",
-      love: "“Ghostty just feels fast, clean, and out of the way,” says one person who uses it as their main terminal at work. Another likes that their config file is “3 lines long”.",
-      miss: "Lower memory use and quicker starts on Linux. One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The first person said they’d reconsider after reading about version 1.4.",
+      love: "**Speed and simplicity.** “Ghostty just feels fast, clean, and out of the way,” says one person who uses it as their main terminal at work. Another likes that their config file is “3 lines long”.",
+      miss: "**Lower memory use and quicker starts on Linux.** One person “switched mostly back to konsole for only one reason: memory usage”, and another left over “horrendous startup time on linux”. The first person said they’d reconsider after reading about recent updates.",
       quotes: [
         {
           text: "Ghostty just feels fast, clean, and out of the way",
@@ -219,37 +219,37 @@ export const warp: GuideData = {
   questions: [
     [
       "Is Warp still closed source?",
-      "No. Its app is open source, mostly under the AGPL. Its cloud services aren’t.",
+      "**No.** Its app is open source, mostly under the AGPL. Its cloud services aren’t.",
       "Warp’s source code",
       "https://github.com/warpdotdev/warp",
     ],
     [
       "Do I need a Warp account?",
-      "No. You can skip sign-up and use it as a terminal.",
+      "**No.** You can skip sign-up and use it as a terminal.",
       "Warp quick start",
       "https://docs.warp.dev/quickstart/",
     ],
     [
       "Can I get AI in the alternatives?",
-      "Yes, three ways. Run any coding agent inside Ghostty, or on a Mac add a mod that suggests commands. iTerm2 has its own AI chat and, with your own AI key and consent, can turn a plain-English request in its Composer into a suggested command. That suggestion is off by default.",
+      "**Yes, three ways.** Run any coding agent inside Ghostty, or on a Mac add a mod that suggests commands. iTerm2 also has optional AI chat and Composer suggestions with your own AI key, off by default.",
       "iTerm2 AI command suggestions",
       "https://iterm2.com/documentation-one-page.html",
     ],
     [
       "Will my shell and dotfiles work?",
-      "Usually. Ghostty runs any shell, and iTerm2 starts your login shell or a shell path you choose. Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else, such as Nushell.",
+      "**Usually.** Ghostty runs any shell, and iTerm2 starts your login shell or a shell path you choose. Warp runs bash, zsh, fish and PowerShell, and switches to one of those if you use something else, such as Nushell.",
       "iTerm2 profiles and shells",
       "https://iterm2.com/documentation-one-page.html",
     ],
     [
       "Can the alternatives search old output?",
-      "Yes. Ghostty gained search in version 1.3. iTerm2 has had Cmd+F search, and with shell integration its Find can be restricted to one selected command’s output. Older complaints about missing search no longer apply.",
+      "**Yes.** Both Ghostty and iTerm2 search earlier output, and with shell integration iTerm2 can restrict Find to one selected command’s output. Older complaints about missing search in Ghostty no longer apply.",
       "iTerm2 command selection",
       "https://iterm2.com/documentation-command-selection.html",
     ],
     [
       "What happens if I send an iTerm2 command link?",
-      "iTerm2 explains what the command will do and asks the other person whether to run it. It doesn’t show them the output you saw.",
+      "**It offers to run the command, not show your output.** iTerm2 explains what the command will do and asks the other person whether to run it.",
       "iTerm2 command URLs",
       "https://iterm2.com/documentation-command-selection.html",
     ],
