@@ -71,14 +71,14 @@ export const onlyoffice: AppGuide = {
           app: "Edited Word files back in Word (.docx)",
           cells: [
             { status: "partial", text: "9 of 12 looked right" },
-            "Only 4 of 12 looked right both when opened in ONLYOFFICE and when reopened in Word. One returned document picked up hyphens throughout.",
+            "**Only 4 of 12 looked right in both apps.** One copy came back with extra hyphens throughout.",
           ],
         },
         {
           app: "Word to PDF layout (command-line tool)",
           cells: [
             { status: "partial", text: "18 of 22 kept page count" },
-            "The other four were each off by one page. **Lines can still move within a page** when the page count matches.",
+            "**Lines can shift** even when the page count matches.",
           ],
         },
         {
@@ -90,7 +90,7 @@ export const onlyoffice: AppGuide = {
         },
       ],
     },
-    body: "**Look for missing comments and run-together words in captions.** In a separate set of files, some hidden comments lost their links to the page, so Word may not show them.\n\nTracked changes sometimes split into smaller pieces. Body text, tables and footnotes stayed intact in the published files we saved, and one user saw no formatting changes when editing a résumé in both apps.",
+    body: "**Check picture captions for words that run together.** Hidden comments can lose their link to the text and disappear from view in Word.\n\nBody text, tables and footnotes survived in our files, but tracked changes sometimes split into smaller pieces. One user saw no formatting changes when editing a résumé in both apps.",
     evidence: {
       label: "How ONLYOFFICE handles tracked changes",
       href: "https://helpcenter.onlyoffice.com/docs/userguides/document-editor/collaboration/review",
@@ -110,6 +110,12 @@ export const onlyoffice: AppGuide = {
     ],
     [
       "A separate 1,000-file comparison ranked ONLYOFFICE’s server edition ahead of WordCraft 0.19.1, LibreOffice and GenOffice Docs. Our long-document checks included a 336-page book and a United Nations budget that stayed at 44 pages with the command-line tool.",
+    ],
+    [
+      "A book-wide replacement and a refreshed contents list came out right. Some text shifted within pages in the budget PDF.",
+    ],
+    [
+      "In a separate set of saved documents, some hidden comments lost their links to the page.",
     ],
     [
       "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
@@ -133,7 +139,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "word-files",
       heading: "Will my PDF match Word’s page breaks?",
-      body: "**Check page references even if the total page count matches.** In three documents that grew or shrank by just one page, at least half the words moved to another page.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Both sets of PDFs came from command-line tools, so the comparison doesn’t tell you how a web editor handles your file.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison. Try a chapter with illustrations before committing to a long project.",
+      body: "**Check page references before sharing a PDF.** Even a one-page difference can put half the text on different pages.\n\nWordCraft matched page counts just as often and kept more text close to its original position. Those results cover automated PDF exports only. They don’t tell you how the web editors handle your file.\n\nONLYOFFICE’s server edition placed first among these editors in a separate comparison. Try a chapter with illustrations before committing to a long project.",
       images: [
         {
           label: "The original, made with Word",
@@ -206,7 +212,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**Try a chapter with citations and your usual styles.** A book-wide replacement and a refreshed contents list came out right, though some text moved within pages in a budget PDF.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      body: "**Try a chapter with citations and your usual styles.** After a large edit, refresh the contents list and check that each entry still points to the right page.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
       images: [
         {
           label: "ONLYOFFICE: a paper",
