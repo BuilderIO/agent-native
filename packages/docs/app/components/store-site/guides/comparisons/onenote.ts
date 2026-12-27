@@ -1,8 +1,10 @@
+import { onenoteTrial } from "../onenote-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const onenote: GuideData = {
   slug: "onenote",
+  trial: onenoteTrial,
   grid: {
     apps: ["Microsoft OneNote", "NoteCraft", "AFFiNE"],
     rows: [

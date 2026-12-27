@@ -1004,8 +1004,29 @@ it("keeps the same two task apps in the comparison and both reviews", () => {
   }
 });
 
+// oracle-change: The December 26 HTML export test gives the OneNote alternatives three shared jobs.
+it("grades only NoteCraft and AFFiNE on the OneNote guide and NoteCraft review", () => {
+  const guide = alternatives.find((page) => page.slug === "onenote");
+  const review = reviews.find((item) => item.id === "notecraft");
+  assert(guide && review);
+  const { originalScores, rows, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeNull();
+  expect(rows.find((row) => row.id === "notecraft")?.performance).toBe(100);
+  expect(rows.find((row) => row.id === "affine")?.performance).toBeCloseTo(
+    10.699,
+    3,
+  );
+  const report = reviewReport(review);
+  expect(report.score.performance).toBe(100);
+  expect(report.trials[0]?.runs).toEqual(fieldwork?.trial?.runs);
+  expect(report.trials[0]?.runs.map((run) => run.app)).toEqual([
+    "NoteCraft",
+    "AFFiNE",
+  ]);
+});
+
 // oracle-change: These guides now bring their own checked page file, which has no timings. AutoCAD and SOLIDWORKS left this list when their comparisons were timed on December 25, Acrobat and Notion and Substance 3D Painter when their comparisons were timed on December 26.
-it.each(["amplitude", "onenote", "powerpoint"])(
+it.each(["amplitude", "powerpoint"])(
   "publishes no timing or speed grade for %s",
   (slug) => {
     const data = storeFieldwork("en-US", slug);

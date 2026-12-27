@@ -1101,11 +1101,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Performance: {
-        sentence:
-          "NoteCraft saved our whole 176,271-word note, but when we copied it as plain text, the 1,332 words in its tables were missing. That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
@@ -2309,11 +2304,6 @@ export const gradeReasons: Partial<
       },
     },
     NoteCraft: {
-      Performance: {
-        sentence:
-          "NoteCraft saved our whole 176,271-word note, but when we copied it as plain text, the 1,332 words in its tables were missing. That left only two jobs to compare, and a speed grade needs three.",
-        status: "Not graded",
-      },
       "User feedback": {
         sentence:
           "We found no recent firsthand reports about NoteCraft. A grade needs 10.",
