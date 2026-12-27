@@ -313,7 +313,7 @@ export const brave: AppGuide = {
     {
       name: "Brave",
       love: "**How little they have to think about it.**",
-      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another saw more checks that they were human.",
+      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another moved to Firefox after it grew slow.",
       quotes: [
         {
           text: "i've seen zero ads since using Brave. it's baked in you don't even think about it.",

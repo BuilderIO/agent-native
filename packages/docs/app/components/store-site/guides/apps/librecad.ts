@@ -314,14 +314,14 @@ export const librecad: AppGuide = {
     },
     {
       name: "LibreCAD",
-      love: "Users describe **drawing house plans** and adding measurements to a downloaded drawing without an account.",
+      love: "Users describe **drawing house plans** and a scale drawing for a basement remodel.",
       miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
       quotes: [
         {
-          emphasis: "No account, no background service",
-          text: "No account, no background service, completely gratis.",
-          source: "Hacker News, 2026",
-          href: "https://news.ycombinator.com/item?id=48769098",
+          emphasis: "all of the functionality I need to produce a quality scale drawing",
+          text: "What a gem this software package turned out to be. It is rock solid and provides all of the functionality I need to produce a quality scale drawing.",
+          source: "Runlevel-6 blog, 2013",
+          href: "https://runlevel-6.github.io/posts/12/",
         },
         {
           emphasis: "great for 2d work",
