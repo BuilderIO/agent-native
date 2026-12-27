@@ -102,6 +102,7 @@ export type ListInboxThreadsInput = {
   offset?: number;
   unreadOnly?: boolean;
   inboxFilter?: string;
+  includePreviews?: boolean;
 };
 
 export type ListInboxThreadsResult = {
