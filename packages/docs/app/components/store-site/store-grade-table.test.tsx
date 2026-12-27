@@ -960,6 +960,9 @@ it("shows Native in gray, with its reason for screen readers too", async () => {
     "C’est le format propre à SOLIDWORKS",
   );
   expect(french.container.textContent).not.toContain(nativeScores.native);
+  expect(cells(french, "SOLIDWORKS").at(column)).toContain(
+    "SOLIDWORKS Compatibilité",
+  );
 });
 
 // oracle-change: Since December 26, free originals and originals with shared export formats qualify too.

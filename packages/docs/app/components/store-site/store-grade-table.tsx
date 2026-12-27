@@ -455,7 +455,7 @@ function Row({
           const panel =
             panels?.find((entry) => entry.label === column) ??
             (reason && {
-              label: column,
+              label: columnLabels[i] ?? column,
               href: "#" + href,
               go: methodLabel,
               panel: (
