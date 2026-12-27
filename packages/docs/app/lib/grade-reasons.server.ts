@@ -13,13 +13,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    openDAW: {
-      Development: {
-        sentence:
-          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
-        status: "No public record",
-      },
-    },
+    openDAW: {},
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {},
@@ -745,11 +739,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
@@ -822,11 +811,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/miro": {
     "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
@@ -1833,11 +1817,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
@@ -1953,13 +1932,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    openDAW: {
-      Development: {
-        sentence:
-          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
-        status: "No public record",
-      },
-    },
+    openDAW: {},
   },
   "reviews/openpencil": {
     Figma: {

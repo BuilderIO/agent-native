@@ -664,14 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "دليل بدائل tldraw الخاص بنا"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "أكدنا وجود تحديثات Mermaid Live Editor في سبعة أشهر. لم نتمكن من معرفة ما إذا كانت تغييرات يناير إلى مارس قد وصلت إلى المستخدمين."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل عام"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",
       "t": "يُبقي Miro لوحاته متصلة بالإنترنت، لذلك سيشمل أي وقت يُقاس معه خوادم Miro واتصالك بالإنترنت."

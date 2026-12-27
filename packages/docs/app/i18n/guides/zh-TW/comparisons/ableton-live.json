@@ -672,14 +672,6 @@
       "h": "6cd49c0652e4",
       "t": "尚無法測試"
     },
-    "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "86cc64b91436",
-      "t": "我們確認 openDAW 在九個月內有更新，但無法判斷 12 月、1 月與 2 月的變更是否已送達使用者。"
-    },
-    "gr:alternatives/ableton-live:openDAW:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live 是這裡唯一將音訊錄製、錄音片段整理和 VST 外掛整合在同一個工作室的應用程式。** 三者都能編輯音符、繪製自動化並匯出完成的混音。\n\nopenDAW 將循環片段觸發和音訊變速功能帶到瀏覽器，不過錄音只能在網站上進行，而且無法載入 VST。Helio 可在手機上執行，也能在電腦上載入 VST，但處理的是 MIDI 音符，而非錄音音訊。"

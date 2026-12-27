@@ -664,14 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "我們的 tldraw 替代方案指南"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "我們確認 Mermaid Live Editor 在七個月內有更新，但無法判斷 1 月至 3 月的變更是否已送達使用者。"
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開記錄"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",
       "t": "Miro 的白板會保存在網路上，因此測得的時間會包含 Miro 伺服器和你的網路連線所需時間。"

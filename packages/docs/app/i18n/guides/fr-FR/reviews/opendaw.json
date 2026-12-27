@@ -444,14 +444,6 @@
       "h": "6cd49c0652e4",
       "t": "Pas encore testable"
     },
-    "gr:reviews/opendaw:openDAW:Development.s": {
-      "h": "86cc64b91436",
-      "t": "Nous avons confirmé des mises à jour d'openDAW pendant neuf mois. Nous n'avons pas pu déterminer si les changements de décembre, janvier et février sont parvenus jusqu'aux utilisateurs."
-    },
-    "gr:reviews/opendaw:openDAW:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune trace publique"
-    },
     "rev:opendaw:note:cut-clips": {
       "h": "e45244cdc445",
       "t": "Les deux permettent de découper, raccourcir et déplacer l’audio sur la timeline."

@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Confirmamos actualizaciones de Mermaid Live Editor en siete meses. No pudimos saber si los cambios de enero a marzo llegaron a los usuarios."
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",
       "t": "Añadir una tabla implica editar texto, dibujar formas o cambiar el modelo de una base de datos, así que las aplicaciones no estarían haciendo lo mismo."

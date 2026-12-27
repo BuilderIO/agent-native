@@ -580,14 +580,6 @@
       "h": "6cd49c0652e4",
       "t": "अभी टेस्ट नहीं कर सकते"
     },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "हमने सात महीनों में Mermaid Live Editor के अपडेट की पुष्टि की। हम यह नहीं बता सके कि जनवरी से मार्च तक के बदलाव उपयोगकर्ताओं तक पहुँचे या नहीं।"
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
       "t": "टेबल जोड़ने में टेक्स्ट संपादित करना या आकृतियाँ बनाना शामिल हो सकता है, इसलिए दोनों ऐप एक ही काम नहीं कर रहे होते।"

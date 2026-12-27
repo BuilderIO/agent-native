@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Mermaid Live Editor の更新を 7 か月確認しました。1月から3月にかけての変更がユーザーに届いたかどうかは確認できませんでした。"
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",
       "t": "テーブルの追加には、テキストの編集、図形の描画、またはデータベースモデルの変更が必要です。そのため、アプリの用途は同じではありません。"

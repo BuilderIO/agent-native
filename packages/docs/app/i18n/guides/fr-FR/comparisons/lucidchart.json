@@ -992,14 +992,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Nous avons confirmé des mises à jour de Mermaid Live Editor pendant sept mois. Nous n'avons pas pu déterminer si les changements de janvier à mars sont parvenus jusqu'aux utilisateurs."
-    },
-    "gr:alternatives/lucidchart:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun enregistrement public"
-    },
     "gr:alternatives/lucidchart:Mermaid Live Editor:Performance.s": {
       "h": "b233c296bfc6",
       "t": "Ajouter un tableau consiste à modifier du texte, dessiner des formes ou changer un modèle de base de données. Les applications ne feraient donc pas le même travail."
