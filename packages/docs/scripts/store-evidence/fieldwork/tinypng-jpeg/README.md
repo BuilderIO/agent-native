@@ -4,11 +4,11 @@ Median of three rounds per job · Mac · December 27, 2026
 
 We used Chrome 159 on an M4 Mac with 16 GB of memory and macOS 26.3.1 (a). The connection measured about 736 Mbps up and 829 Mbps down. We timed each app from handing it a JPEG to saving the finished JPEG on disk, using its default settings. Each round used a fresh crop of the same photo, identical across the three apps. All 27 files opened at the original dimensions and were smaller than their inputs. The difference between TinyPNG’s fastest and slowest runs on the first image was 25.8% of the median. We kept all three runs.
 
-The apps use different quality settings. These grades cover JPEG compression only. We timed the local WebP and PNG conversions separately.
+The apps use different quality settings. These times cover JPEG compression only. We timed the local WebP and PNG conversions separately.
 
 We cropped [Fronalpstock](https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg) by Hannes Röst, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The crops ranged from 3.24 to 4.27 MB. For the three jobs the first round ran TinyPNG, Squoosh, MAZANOKE in rotating order. We reversed each order in round two and restored it in round three. A repeated image in practice finished in 1.36 seconds, which may reflect caching.
 
-Times in milliseconds, in round order. Each job uses the median of all three runs. We give each app a tenth of a second beyond the fastest median before deducting points.
+Times in milliseconds, in round order. Each size uses the median of all three runs. Three sizes of the same job do not qualify for a speed grade.
 
 | App      | Task                         |      Round 1 |      Round 2 |      Round 3 |
 | -------- | ---------------------------- | -----------: | -----------: | -----------: |
