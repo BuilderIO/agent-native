@@ -221,6 +221,66 @@ export const lightcraft: AppGuide = {
       credit: [...creditParts([works.owl, works.omegaNebula, works.bugNebula])],
     },
   ],
+  notes: {
+    "open-raw-photos":
+      "LightCraft supports most Canon, Nikon, Sony, Fujifilm and Panasonic files. LightCraft 0.23.0 for Mac opened our Canon RAW photos. For compressed Olympus and OM System files, Nikon High Efficiency files and some uncompressed Nikon files, LightCraft opens only the JPEG preview. Check your camera before moving a shoot. In the 0.23.0 web version, all five individual photos up to 42 megapixels exported at full size, but 6 of 8 batches with a 42-megapixel photo and all four single exports from 45 to 60 megapixels crashed. Our edits survived reopening.",
+    "import-photos":
+      "Both apps can import a shoot from a folder or card. LightCraft can also catalog files in place, which we haven’t checked in the version available here.",
+    "light-and-color":
+      "Both apps let you adjust exposure, contrast, highlights, shadows and saturation. We adjusted exposure, highlights, shadows and vibrance on the Mac and raised exposure on nine RAW photos individually in LightCraft 0.23.0 for the web.",
+    "white-balance":
+      "In Lightroom and LightCraft, you can change the temperature and tint, or pick a neutral point with the eyedropper. The Temp slider was tried in the 0.22.0 web edition, not 0.23.0.",
+    "hand-drawn-masks":
+      "Adobe Lightroom and LightCraft both have a brush, a straight gradient for skies and a round one for faces or light. A straight gradient was tried in both Mac apps and LightCraft's web edition.",
+    straighten:
+      "Adobe Lightroom and LightCraft both have cropping and sliders for tilted walls. LightCraft’s automatic straightening can miss on real buildings, so you may need the sliders.",
+    "bring-lightroom-presets":
+      "LightCraft’s desktop app imports them, but can't read Adobe's own color profile files. Check a few before you rely on them.",
+    "export-photo":
+      "Both apps can resize JPEGs and adjust their quality. LightCraft 0.23.0 for the web exported all five individual RAW photos up to 42 megapixels at full size. Batches with a 42-megapixel photo crashed in 6 of 8 tries, as did all four individual exports from 45 to 60 megapixels.",
+    "ratings-and-flags":
+      "Both apps let you rate favorites and reject unwanted shots. Some keyboard shortcuts differ on the Mac.",
+    "compare-two-photos":
+      "Lightroom and LightCraft for Mac can zoom two photos together to compare focus.",
+    "copy-edits": "Fix one photo, then paste its settings onto the rest.",
+    albums:
+      "Adobe Lightroom and LightCraft can both fill an album for you from rules such as a rating or camera.",
+    "find-by-date-or-keyword":
+      "Lightroom filters by date, keyword or camera model. LightCraft has Keywords and By Date views on desktop, but we haven’t checked those in its web app.",
+    "clean-up-noise":
+      "LightCraft's desktop app has a one-switch cleanup for RAW files from most cameras, but not Fujifilm X-Trans files or JPEGs. It doesn't use an AI model unless you add one. Lightroom and LightCraft also have noise sliders you set yourself.",
+    "remove-objects":
+      "LightCraft fills the spot from nearby parts of the photo, which suits dust and small marks. Lightroom can also create new detail to fill a bigger gap.",
+    "select-sky-or-subject":
+      "For most photos, LightCraft's Sky and Subject buttons follow simple rules instead of using an AI model. On a lake photo in the web edition, its sky selection took in the mountains too. Its desktop app can also select what you click or describe, but you have to get and set up a large AI model yourself first.",
+    "select-parts-of-a-person":
+      "Lightroom finds each person and lets you pick what to adjust. In LightCraft, you'd brush over that part by hand.",
+    "merge-photos":
+      "LightCraft can make panoramas and merge exposures for HDR, but its one-switch noise cleanup won’t run on the merged photo. Use the noise sliders instead. If JPEGs lack exposure times, the merge keeps the brightness changes your camera made.",
+    "help-picking-the-best":
+      "Adobe Lightroom and LightCraft can both group similar shots and spot blurry ones. LightCraft can't tell when someone's eyes are closed.",
+    "find-people":
+      "LightCraft's desktop app needs extra downloads before it can find faces and suggest names.",
+    "move-a-classic-catalog":
+      "Lightroom leaves behind smart collections, folder structure and edit history. LightCraft’s desktop app turns smart collections into ordinary albums and can change the look of edited photos. The version available here can’t import a Lightroom catalog.",
+    "print-photos":
+      "Lightroom Classic, included when you buy from Adobe, prints directly. LightCraft's desktop app lays out the page and saves a PDF for you to print.",
+    "enlarge-with-ai":
+      "Lightroom's Super Resolution doubles a photo's width and height. LightCraft has no match for it.",
+    "shoot-while-connected":
+      "Lightroom can save each shot straight to your computer as you take it. With LightCraft, you import the card afterward.",
+    "edit-video": "LightCraft can list your clips but can't play or edit them.",
+    "use-without-an-account":
+      "Lightroom needs an Adobe plan after the free week. LightCraft never asks you to sign in.",
+    linux:
+      "Adobe Lightroom and LightCraft both run on Mac and Windows. LightCraft has a Linux version.",
+    "share-web-galleries":
+      "Lightroom can give friends or clients a link to an album. With LightCraft, you export the photos and share them another way.",
+    "cloud-sync":
+      "Lightroom stores originals online and shows them on every device. LightCraft keeps its library on one computer, so you need your own backup.",
+    "edit-on-a-phone":
+      "Lightroom has apps for iPhone, iPad and Android. LightCraft is for computers.",
+  },
   questions: [
     [
       "Can a developer automate photo exports?",

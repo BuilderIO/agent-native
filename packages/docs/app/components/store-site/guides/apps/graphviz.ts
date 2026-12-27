@@ -122,6 +122,10 @@ export const graphviz: AppGuide = {
   ],
   original: "omnigraffle",
   notes: {
+    connectors:
+      "In OmniGraffle the line stays attached when you move a shape. In Graphviz Online you type the connections and can’t drag the shapes.",
+    arrange:
+      "Both use the same layout engine. OmniGraffle also lets you adjust the result by hand.",
     "from-text":
       "Graphviz Online reads DOT. OmniGraffle opens DOT files but understands only part of the language.",
     canvases: "OmniGraffle lets you keep several canvases in one file.",
