@@ -276,4 +276,32 @@ describe("a request to the app under test", () => {
     assert.equal(requests, 1);
     assert.deepEqual(retries, []);
   });
+
+  it("does not repeat a read that timed out", async () => {
+    let requests = 0;
+    const url = await listen(() => {
+      requests++;
+    });
+    const retries: string[] = [];
+    await assert.rejects(
+      fetchWithTimeout(url, {}, 300, (failure) => retries.push(failure)),
+      { name: "TimeoutError" },
+    );
+    assert.equal(requests, 1);
+    assert.deepEqual(retries, []);
+  });
+
+  it("refuses to opt a write into a retry before sending it", async () => {
+    let requests = 0;
+    const url = await listen((_request, response) => {
+      requests++;
+      response.end();
+    });
+    const [outcome] = await Promise.allSettled([
+      fetchWithTimeout(url, { method: "POST" }, undefined, () => {}),
+    ]);
+    assert.equal(requests, 0);
+    assert.ok(outcome.status === "rejected");
+    assert.match(String(outcome.reason), /Only a GET request can be retried/);
+  });
 });

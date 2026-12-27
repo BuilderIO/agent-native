@@ -191,22 +191,32 @@ export const REQUEST_TIMEOUT_MS = 20_000;
 // past the deadline of the loop around it, and past the cleanup that follows,
 // until the job's own timeout kills the process and skips cleanup.
 //
-// Pass `onRetry` only for a read: a request that got no response may still have
-// reached the server. The summary it receives leaves out error messages because
-// they can name the deployment's host.
+// `onRetry` allows one more attempt when the first got no response. The server
+// may still have received that one, so only a GET qualifies. Both attempts share
+// the time limit. The summary leaves out error messages because they can name
+// the deployment's host.
 export async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
   timeoutMs = REQUEST_TIMEOUT_MS,
   onRetry?: (firstFailure: string) => void,
 ): Promise<Response> {
-  const send = () =>
-    fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
+  assert.ok(
+    !onRetry || (init.method ?? "GET").toUpperCase() === "GET",
+    "Only a GET request can be retried.",
+  );
+  const signal = AbortSignal.timeout(timeoutMs);
+  const send = () => fetch(url, { ...init, signal });
   try {
     return await send();
   } catch (error) {
-    if (!onRetry) throw error;
-    assert.ok(error instanceof Error);
+    if (
+      !onRetry ||
+      !(error instanceof TypeError) ||
+      error.message !== "fetch failed"
+    ) {
+      throw error;
+    }
     const code = (error.cause as { code?: unknown } | undefined)?.code;
     onRetry(
       typeof code === "string" ? `${error.name} (${code})` : `${error.name}`,
