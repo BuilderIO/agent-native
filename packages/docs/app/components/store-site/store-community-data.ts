@@ -153,6 +153,7 @@ export const reportNotes = {
   macLaunch:
     "Both negative reports are from people whose Mac couldn’t open it (macOS Sequoia).",
   alternativeToSince2023: "Its AlternativeTo reports are from 2023 on.",
+  ownVideo: "Counted from comments on our own video.",
 };
 export const reportNote = (note: string | undefined) =>
   note && note in reportNotes ? (note as keyof typeof reportNotes) : undefined;

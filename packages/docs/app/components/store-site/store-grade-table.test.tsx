@@ -609,7 +609,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "OpenCode", 10, 10, false],
     // oracle-change: Codex CLI saved one extra blank line in nine Linux projects and one Mac project.
     ["claude-code", "Codex CLI", 10, 10, false],
-    ["amplitude", "PostHog", 10, 10, true],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
     ["sibelius", "MuseScore Studio", 8, 12, true],
@@ -645,7 +644,22 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   expect(fileSample(saved)).toBe("9 of 10 projects, save fidelity only");
   const scores = fileGrade("sibelius", "MuseScore Studio");
   assert(scores);
-  expect(fileSample(scores)).toBe("8 of 12 · opening MusicXML files only");
+  // oracle-change: MuseScore opened other scores than the apps beside it, so its label says so.
+  expect(fileSample(scores)).toBe(
+    "8 of 12 different MusicXML files, opening only",
+  );
+  for (const [slug, app, passed, total] of [
+    ["photoshop", "GIMP", 6, 12],
+    ["powerpoint", "Google Slides", 11, 11],
+    ["illustrator", "Inkscape", 11, 12],
+    ["dbdiagram-io", "ChartDB", 4, 10],
+  ] as const) {
+    const other = fileGrade(slug, app);
+    assert(other);
+    expect(fileSample(other)).toBe(
+      `${passed} of ${total} different files, opening only`,
+    );
+  }
   expect(scores.note).toContain("Karen Desmond, CC BY 3.0 US");
   const themes = fileGrade("warp", "iTerm2");
   assert(themes);
@@ -653,9 +667,11 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
-  const parser = fileGrade("amplitude", "PostHog");
-  assert(parser);
-  expect(fileSample(parser)).toBe("10 of 10 events, parser only");
+  // oracle-change: the parser-only sample was replaced by a real import, shown with no letter.
+  expect(fileGrade("amplitude", "PostHog")).toMatchObject({
+    passed: 0,
+    total: 0,
+  });
   expect(fileGrade("dbdiagram-io", "drawDB")).toMatchObject({
     passed: 2,
     total: 16,

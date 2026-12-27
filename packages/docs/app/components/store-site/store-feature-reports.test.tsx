@@ -390,10 +390,11 @@ it("names phone app reviews for what they are and grades every app by one rule",
   expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
   // oracle-change: GenOffice Docs now has YouTube reports, so this uses NoteCraft.
   // oracle-change: One published NoteCraft review now counts alongside the excluded bug reports.
+  // oracle-change: A linked YouTube report is now counted beside the XDA one.
   const none = reports("NoteCraft");
   expect(benchmarkFeedback(none.sources)).toEqual({
-    total: 1,
-    count: 1,
+    total: 2,
+    count: 2,
     score: null,
     // oracle-change: One rule for every app, so no reports means too few.
     gap: "few",

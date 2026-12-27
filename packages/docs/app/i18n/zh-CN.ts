@@ -1504,6 +1504,7 @@ const zhCN = {
       "关于 iPhone 和 iPad 的反馈是较早收集的。新增反馈大多是在电脑或网页上使用的体验。",
     macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
+    ownVideo: "根据我们自己视频下的评论统计。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
@@ -4364,6 +4365,8 @@ const zhCN = {
     gradeWeight: "占评级的 {{n}}%",
     scoreWeight: "占得分的 {{n}}%",
     openingCount: "{{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
+    otherFilesCount:
+      "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",

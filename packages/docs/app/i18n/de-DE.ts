@@ -1692,6 +1692,7 @@ const deDE = {
       "Beide negativen Berichte stammen von Leuten, deren Mac die App nicht öffnen konnte (macOS Sequoia).",
     alternativeToSince2023:
       "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
+    ownVideo: "Gezählt aus Kommentaren unter unserem eigenen Video.",
     noneFound:
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     designSearch:
@@ -4679,6 +4680,7 @@ const deDE = {
     gradeWeight: "{{n}} % der Note",
     scoreWeight: "{{n}} % der Punktzahl",
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
+    otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",

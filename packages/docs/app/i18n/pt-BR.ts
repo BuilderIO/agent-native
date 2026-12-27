@@ -1677,6 +1677,7 @@ const ptBR = {
       "Os dois relatos negativos são de pessoas cujo Mac não conseguiu abrir o app (macOS Sequoia).",
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
+    ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
     designSearch:
       "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
@@ -4645,6 +4646,8 @@ const ptBR = {
     gradeWeight: "{{n}}% da nota",
     scoreWeight: "{{n}}% da pontuação",
     openingCount: "{{passed}} de {{total}} arquivos · Apenas abertura",
+    otherFilesCount:
+      "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",

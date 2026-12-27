@@ -1684,6 +1684,7 @@ const esES = {
       "Los dos informes negativos son de personas cuyo Mac no pudo abrirla (macOS Sequoia).",
     alternativeToSince2023:
       "Sus informes de AlternativeTo son de 2023 en adelante.",
+    ownVideo: "Contado a partir de comentarios en nuestro propio video.",
     noneFound: "No encontramos testimonios de primera mano para dar una nota.",
     designSearch:
       "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
@@ -4663,6 +4664,8 @@ const esES = {
     gradeWeight: "{{n}}% de la nota",
     scoreWeight: "{{n}}% de la puntuación",
     openingCount: "{{passed}} de {{total}} archivos · Solo apertura",
+    otherFilesCount:
+      "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",

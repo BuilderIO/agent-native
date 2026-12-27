@@ -30,4 +30,5 @@ Milliseconds in round order
 - WordCraft’s command to save a copy produced no download within 30 seconds when the edited document hadn’t been saved first. We tried that once.
 - Jumping to the end and enlarging all the text took under a second in both apps in a trial run, so we left them out.
 - Google Docs didn’t open a file twice as long. We waited six minutes.
-- We couldn’t get pasted text into WordCraft in our test setup, so we dropped that job.
+- We planned to time pasting. We couldn’t get pasted text into WordCraft in our test setup, so we left that job out.
+- Later on December 27 we tried again on an M2 Mac, with the publisher’s WordCraft web 0.21.0 in Google Chrome, a new blank document and clipboard access allowed. We pressed Command-V twice, each in a fresh document. The page stayed blank both times, although it received the copied text. Typing in the same editor worked. We didn’t check the desktop app.

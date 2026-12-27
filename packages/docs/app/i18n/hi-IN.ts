@@ -1600,6 +1600,7 @@ const hiIN = {
     macLaunch:
       "दोनों नकारात्मक रिपोर्टें ऐसे लोगों की हैं जिनका Mac इसे खोल नहीं पाया (macOS Sequoia)।",
     alternativeToSince2023: "इसकी AlternativeTo रिपोर्टें 2023 या उसके बाद की हैं।",
+    ownVideo: "हमारे अपने वीडियो पर आई टिप्पणियों से गिना गया।",
     noneFound: "हमें ग्रेड देने के लिए ऐप का इस्तेमाल करने वालों की कोई राय नहीं मिली।",
     designSearch:
       "हमें Agent-Native टीम से बाहर के किसी उपयोगकर्ता का हालिया प्रत्यक्ष अनुभव नहीं मिला।",
@@ -4527,6 +4528,7 @@ const hiIN = {
     gradeWeight: "ग्रेड का {{n}}%",
     scoreWeight: "स्कोर का {{n}}%",
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
+    otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",

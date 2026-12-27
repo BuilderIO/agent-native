@@ -1629,6 +1629,7 @@ const arSA = {
     macLaunch:
       "التقريران السلبيان كلاهما لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
     alternativeToSince2023: "تقاريره على AlternativeTo من عام 2023 فصاعدًا.",
+    ownVideo: "محسوبة من تعليقات على الفيديو الخاص بنا.",
     noneFound: "لم نجد تجارب مباشرة يمكن الاستناد إليها في التقييم.",
     designSearch:
       "لم نجد تجارب حديثة يرويها مستخدمون من خارج فريق Agent-Native.",
@@ -4553,6 +4554,7 @@ const arSA = {
     gradeWeight: "{{n}}% من الدرجة",
     scoreWeight: "{{n}}% من النتيجة",
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
+    otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
