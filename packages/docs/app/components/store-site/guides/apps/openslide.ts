@@ -175,6 +175,14 @@ export const openslide: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              src: "/store-preview/guides/openslide-review/returned-powerpoint.webp",
+              alt: "The deck Open Slide exported, open in PowerPoint with its SCIENCE text box selected for editing",
+            },
+          ],
+        },
+        {
           text: [
             "Two users reported missing animations and another had trouble editing tables. If a client needs those elements in a PPTX, build the deck in PowerPoint.",
           ],

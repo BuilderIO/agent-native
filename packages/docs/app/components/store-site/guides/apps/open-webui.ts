@@ -28,6 +28,12 @@ export const openWebui: AppGuide = {
   choice: "A free ChatGPT alternative where you choose the model",
   reason:
     "**You choose which model answers your questions**, whether running locally on your computer or through a hosted provider.",
+  window: {
+    src: "/store-preview/guides/open-webui/open-webui-photo.webp",
+    alt: "Open WebUI with a telescope image attached to a chat and the model’s suggested gallery label",
+    width: 2880,
+    height: 1800,
+  },
   slides: [],
   originalLead: "/store-preview/guides/chatgpt/chatgpt-photo.webp",
   hideOriginalGallery: true,
@@ -196,18 +202,6 @@ export const openWebui: AppGuide = {
         {
           text: [
             "In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them. In our test, a telescope picture attached above the prompt received a gallery label and a table. Settings also lists Import Chats and a file manager for uploaded files.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "Picture attached",
-              detail: "above the prompt",
-              src: "/store-preview/guides/open-webui/open-webui-photo.webp",
-              alt: "Open WebUI chat with a James Webb telescope picture attached above the prompt and the model's gallery label answer below",
-              width: 2880,
-              height: 1800,
-            },
           ],
         },
         {

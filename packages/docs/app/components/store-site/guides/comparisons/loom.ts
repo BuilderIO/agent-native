@@ -222,19 +222,19 @@ export const loom: GuideData = {
   questions: [
     [
       "Can I bring my Loom videos to Agent-Native Clips?",
-      "**Yes, one public link at a time.** Clips copies the video when Loom makes the file available, along with any public transcript.\n\nWhen Loom doesn’t, the video still plays from Loom but can’t be edited in Clips, so keep the original there. We haven’t tried this ourselves.",
+      "**Yes, one public link at a time.** Clips copies the video when Loom makes the file available, along with any public transcript.\n\nWhen Loom doesn’t, the video still plays from Loom and can’t be edited in Clips. We haven’t tried this ourselves.",
       "How Clips imports from Loom",
       "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/.agents/skills/recording/SKILL.md",
     ],
     [
       "Is Agent-Native Clips really free?",
-      "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or your own storage. Check what your storage charges before you move a big library.",
+      "**The app is, but storage and AI may not be.** You connect Builder.io, which has a free tier, or your own storage, and storage charges grow with the library you move.",
       "Setting up storage in Clips",
       "https://www.agent-native.com/docs/template-clips-developers",
     ],
     [
       "Who can watch what I record in Agent-Native Clips?",
-      "**Anyone with the link, unless you or your team’s admin change that.** You can limit a video to your team or yourself, or add a password. Do that before you send the link.",
+      "**Anyone with the link, unless you or your team’s admin change that.** You can limit a video to your team or yourself, or add a password.",
       "Sharing in Clips",
       "https://www.agent-native.com/docs/template-clips-features#share",
     ],

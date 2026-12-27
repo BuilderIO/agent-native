@@ -1,9 +1,4 @@
-import {
-  clipSlide,
-  excalidrawMermaid,
-  excalidrawPlan,
-  excalidrawStroke,
-} from "../clips";
+import { clipSlide, excalidrawMermaid, excalidrawStroke } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -191,7 +186,6 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
-      clip: excalidrawPlan,
     },
     {
       kind: "story",

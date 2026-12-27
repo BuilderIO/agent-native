@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "Prueba Meetily primero. **Su primer resumen acertó cada trabajo y cada fecha límite final cada vez que se lo dimos con nuestra llamada inventada**, aunque también añadió detalles que nadie dijo.\n\nYogurt tiene la nota más alta porque ofrece más funciones. Las notas no cuentan lo bien que siguió cada app nuestra llamada, así que lee también la sección de cada app. Quédate con Granola si tomas notas en tu teléfono."
+      "t": "Prueba Meetily primero. **Su primer resumen acertó cada tarea y cada fecha límite final todas las veces que le pasamos nuestra llamada ficticia**, aunque también añadió detalles que nadie dijo.\n\nYogurt tiene la nota más alta porque ofrece más funciones. Las notas no tienen en cuenta la precisión con la que cada app captó la reunión, así que lee también la sección de cada app. Quédate con Granola si tomas notas en el móvil."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**El primer lanzamiento es una descarga grande.** En nuestro Mac con 16 GB de memoria, Yogurt 0.3.126 descargó 6.8 GB de modelos antes de que respondiéramos a la primera pregunta de configuración. Para un Mac con Apple silicon de 48 GB y los ajustes predeterminados de inglés, estimamos unos 21 GB a partir de su código de configuración, incluida una actualización de modelo. En nuestro ordenador Linux con 60 GB de memoria, los modelos ocupaban 19 GB de almacenamiento al principio, y luego 14 GB."
+      "t": "**El primer inicio supone una gran descarga.** En nuestro Mac con 16 GB de memoria, Yogurt 0.3.126 descargó 6,8 GB de modelos antes de que respondiéramos a la primera pregunta de configuración. Para un Mac con Apple silicon de 48 GB y la configuración predeterminada en inglés, estimamos unos 21 GB a partir de su código de configuración, incluida una actualización de modelo. En nuestro ordenador Linux con 60 GB de memoria, los modelos ocuparon 19 GB de espacio en disco al principio y luego 14 GB."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",

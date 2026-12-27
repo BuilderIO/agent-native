@@ -7,7 +7,7 @@
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
-      "t": "Wispr Flow transkribiert in der Cloud und formatiert Ihre Wörter mit der App um sie herum. Sein kostenloser Plan hat ein wöchentliches Kontingent, und Modelltraining ist dort standardmäßig eingeschaltet.\n\nHex, Handy und OpenWhispr sind kostenlos und quelloffen, und jedes transkribiert auf Ihrem eigenen Computer. Hex fügt Bereinigungsschritte und eine von Ihnen gewählte Vokabelliste hinzu. Handy bleibt schlicht und vollständig offline. OpenWhispr fügt KI-Bereinigung und einen Assistenten hinzu, mit lokalen Modellen oder einem Cloud-Anbieter, den Sie selbst verbinden."
+      "t": "Wispr Flow transkribiert in der Cloud und formatiert Ihre Worte passend zur gerade aktiven App. Der kostenlose Tarif hat ein wöchentliches Nutzungslimit, und das Modelltraining ist dort standardmäßig aktiviert.\n\nHex, Handy und OpenWhispr sind kostenlos sowie Open Source und transkribieren jeweils auf Ihrem eigenen Computer. Hex ergänzt Bereinigungsschritte und eine selbst gewählte Vokabelliste. Handy bleibt schlicht und arbeitet vollständig offline. OpenWhispr bietet zusätzlich eine KI-Bereinigung und einen Assistenten, mit lokalen Modellen oder einem selbst angebundenen Cloud-Anbieter."
     },
     "alt:wispr-flow:orig.intro": {
       "h": "8d38f2c60045",

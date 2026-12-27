@@ -1,4 +1,3 @@
-import { materialcraftAtomic } from "../clips";
 import { substance3dDesignerPerformance } from "../substance-3d-designer-performance";
 import type { AppGuide } from "../types";
 
@@ -110,7 +109,7 @@ export const materialcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**The 3D preview makes it easy to judge the shine along an edge.** Watch the light catch the corners as the cube turns, then compare the finish with the flat view.",
+            "**The 3D preview makes it easy to judge the shine along an edge.** As the cube turns, highlights move across the corners and reveal how glossy the surface is.",
           ],
         },
         {
@@ -119,7 +118,6 @@ export const materialcraft: AppGuide = {
           ],
         },
       ],
-      clip: materialcraftAtomic,
     },
     {
       kind: "story",

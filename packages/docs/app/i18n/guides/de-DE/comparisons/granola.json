@@ -7,7 +7,7 @@
     },
     "alt:granola:overview": {
       "h": "c84353044b5e",
-      "t": "Probieren Sie zuerst Meetily aus. **Seine erste Zusammenfassung hatte bei jedem unserer Durchläufe mit dem erfundenen Anruf jede Arbeit und jede endgültige Deadline richtig**, auch wenn sie auch Details hinzufügte, die niemand gesagt hatte.\n\nYogurt hat die höchste Note, weil es mehr Funktionen bietet. Die Noten zählen nicht, wie gut jede App unserem Anruf gefolgt ist, lesen Sie also auch den Abschnitt zu jeder App. Bleiben Sie bei Granola, wenn Sie Notizen auf Ihrem Telefon machen."
+      "t": "Probieren Sie zuerst Meetily aus. **Die erste Zusammenfassung hat bei jedem Durchlauf mit unserem erfundenen Anruf jede Aufgabe und jede endgültige Frist richtig erfasst**, auch wenn sie Details hinzufügte, die niemand gesagt hatte.\n\nYogurt hat die beste Note, weil es mehr Funktionen bietet. Wie genau jede App das Gespräch erfasst hat, fließt nicht in die Noten ein; lesen Sie also auch den Abschnitt zu jeder App. Bleiben Sie bei Granola, wenn Sie Notizen auf Ihrem Smartphone machen."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -127,7 +127,7 @@
     },
     "alt:granola:app:yogurt.rev.bad[5]": {
       "h": "b07568be962e",
-      "t": "**Der erste Start ist ein großer Download.** Auf unserem Mac mit 16 GB Arbeitsspeicher lud Yogurt 0.3.126 vor unserer Antwort auf die erste Einrichtungsfrage 6.8 GB Modelle herunter. Für einen Apple-Silicon-Mac mit 48 GB und standardmäßigen englischen Einstellungen schätzen wir aus seinem Einrichtungscode etwa 21 GB, einschließlich eines Modell-Upgrades. Auf unserem Linux-Computer mit 60 GB Arbeitsspeicher belegten die Modelle anfangs 19 GB Speicher, dann 14 GB."
+      "t": "**Der erste Start erfordert einen großen Download.** Auf unserem Mac mit 16 GB Arbeitsspeicher lud Yogurt 0.3.126 6,8 GB an Modellen herunter, bevor wir die erste Einrichtungsfrage beantworteten. Für einen Mac mit Apple Silicon, 48 GB Arbeitsspeicher und standardmäßigen englischen Einstellungen schätzen wir anhand des Einrichtungscodes etwa 21 GB, einschließlich eines Modell-Upgrades. Auf unserem Linux-Computer mit 60 GB Arbeitsspeicher belegten die Modelle auf dem Datenträger zunächst 19 GB Speicherplatz und danach 14 GB."
     },
     "alt:granola:app:yogurt.rev.q[0].text": {
       "h": "f06763b9ea18",

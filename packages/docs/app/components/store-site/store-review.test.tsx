@@ -17,7 +17,7 @@ import {
 import { highlightsFor } from "./guides/highlights";
 import { inlineMarkdown, studyMarkdown } from "./guides/markdown";
 import { GuideStudies, InlineText } from "./guides/studies";
-import { reviewWindows } from "./guides/study-pictures";
+import { reviewMedia } from "./guides/study-pictures";
 import type { Inline } from "./guides/types";
 import { appClip } from "./store-app-clips";
 import { feedbackFor } from "./store-community-data";
@@ -82,7 +82,7 @@ it.each(reviews)(
     // oracle-change: A review can bring its own matched pair of windows.
     // oracle-change: A review without a window can open with its app's clip instead.
     // oracle-change: Without a window, a product opens with the first picture its review shows.
-    const pair = reviewWindows(review);
+    const pair = reviewMedia(review).windows;
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
     // oracle-change: Every review with a window plays its app's loop there.
@@ -317,7 +317,7 @@ it.each(reviews)(
       expect(output).toContain("score can still change");
     // oracle-change: The teaser leads into paired workspaces, then one expandable speed chart before the verdict.
     expect(html).toContain(
-      photo ? "photoshop-brush.webp" : "riviera-photoshop.webp",
+      photo ? "photoshop-cutout.webp" : "riviera-photoshop.webp",
     );
     // The review and the alternatives page read the same grade.
     const { score: overall, values } = guideScore(report.score);
@@ -560,4 +560,28 @@ it("shows only the app gallery without a second column when hideOriginalGallery 
   expect(section).not.toContain("Microsoft Outlook</h3>");
   expect(section).not.toContain("notesui-outlook.webp");
   expect(section).not.toContain("md:grid-cols-2");
+});
+
+it("reserves workflow pictures for their examples and keeps the opening out of the gallery", () => {
+  for (const review of reviews) {
+    const { app, original, windows } = reviewMedia(review);
+    const sources = [...app, ...original].map(
+      (slide) => slide.src.split("?")[0],
+    );
+    const used = reviewSections(review).flatMap((study) => {
+      const images =
+        study.kind === "story"
+          ? study.blocks.flatMap((block) =>
+              "images" in block ? block.images : [],
+            )
+          : study.images;
+      return images.map((image) => image.src.split("?")[0]);
+    });
+    expect(sources.filter((src) => used.includes(src))).toEqual([]);
+    expect(new Set(sources).size).toBe(sources.length);
+    expect(sources).not.toContain(
+      (appClip(review)?.poster ?? windows[0]?.src)?.split("?")[0],
+    );
+    expect(sources).not.toContain(windows[1]?.src.split("?")[0]);
+  }
 });
