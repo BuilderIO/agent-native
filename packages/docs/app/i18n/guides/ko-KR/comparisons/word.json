@@ -169,16 +169,16 @@
       "t": "WordCraft에서 가상의 계절 모델 문서의 용지 크기를 Letter에서 A4로 바꿨다가 다시 되돌리는 모습."
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "WordCraft는 초안을 수정할 때 익숙한 느낌을 줍니다. 여백 댓글부터 References 탭까지 편리합니다. PDF로 내보내야 한다면 데스크톱 앱에서는 제대로 작동했지만, Get을 눌러 설치한 버전에서는 작동하지 않았습니다."
+      "h": "37d5cae0674c",
+      "t": "WordCraft는 여백 댓글부터 References 탭까지 초안 수정에 익숙하게 느껴집니다. PDF 내보내기는 데스크톱 앱에서는 작동했지만 Get이 설치하는 버전에서는 실패했습니다."
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**레이아웃이 대체로 원본과 비슷하게 유지됩니다.** 네 편집기 중 WordCraft가 PDF로 내보낼 때 단어의 원래 위치를 가장 자주 유지했습니다."
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**각 검토자의 변경은 자체 색을 가집니다.** 댓글은 텍스트 옆에 있고, 저장된 파일은 기존 추적 변경을 유지했습니다(다만 그 사본들을 Word에서 열지는 않았습니다)."
+      "h": "129ba0fc0dfb",
+      "t": "**각 검토자의 변경 사항에는 고유한 색상이 있습니다.** 댓글은 텍스트 옆에 표시됩니다. 저장한 사본은 기존 변경 사항 추적 기능을 유지했지만 Word에서 어떻게 다시 열리는지는 확인되지 않았습니다."
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "**WordCraft는 여전히 알파 단계입니다**. 제작자가 그렇게 말합니다."
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**긴 테이블은 페이지 줄 바꿈을 바꿀 수 있습니다.** WordCraft PDF에서는 United Nations 예산에 페이지가 아홉 페이지 늘어났습니다."
+      "h": "c92974e49980",
+      "t": "**긴 표는 페이지 나눔을 바꿀 수 있습니다.** United Nations 예산은 WordCraft의 PDF에서 9페이지 더 길어졌습니다."
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

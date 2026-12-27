@@ -29,8 +29,8 @@
       "t": "**Vous pouvez consulter un fichier sans l’ouvrir.** Sélectionnez-le et appuyez sur Espace pour l’afficher dans Coup d’œil."
     },
     "alt:finder:orig.rev.good[1]": {
-      "h": "21db38a7cc16",
-      "t": "**Vous pouvez garder vos tags couleur.** Les tags de Finder sont aussi apparus dans RustyFiles, vous pouvez donc utiliser les deux applications sur le même projet."
+      "h": "43f7d24bcef6",
+      "t": "**RustyFiles affiche vos étiquettes de couleur du Finder.** Vous pouvez passer d’une application à l’autre sans étiqueter les mêmes fichiers deux fois."
     },
     "alt:finder:orig.rev.bad[0]": {
       "h": "ecc32808f455",
@@ -105,8 +105,8 @@
       "t": "**Les tâches qui prennent deux fenêtres Finder n'en prennent qu'une ici.** Les deux dossiers sont côte à côte, et vous pouvez parcourir un ZIP sans le déballer. Renommer un lot montre chaque nouveau nom avant que quoi que ce soit ne change. Il reprend les tags couleur que vous utilisez déjà dans Finder."
     },
     "alt:finder:app:rustyfiles.bad": {
-      "h": "c5934e8cb18c",
-      "t": "**Ses ZIP omettent les fichiers liés, et nous n'avons vu aucun message.** Un rapport de bogue ouvert indique que le déballage fait de même, et liste d'autres actions qui sautent un fichier en silence."
+      "h": "5fdf7b8e9101",
+      "t": "**RustyFiles peut exclure des fichiers liés d’un ZIP sans avertissement.** Un rapport de bogue ouvert indique que la décompression fait de même et énumère d’autres actions qui ignorent un fichier en silence."
     },
     "alt:finder:app:rustyfiles.slides[0].alt": {
       "h": "0f3067becb57",
@@ -153,12 +153,12 @@
       "t": "**Il montre où votre place est partie.** Les plus gros dossiers viennent en premier, et vous pouvez continuer à les ouvrir jusqu'à trouver le coupable."
     },
     "alt:finder:app:rustyfiles.rev.bad[0]": {
-      "h": "ec451f5d70aa",
-      "t": "**Ses ZIP omettent les fichiers liés, et nous n'avons vu aucun message.** Ces liens pointent vers d'autres fichiers ou dossiers. Sans eux, une application ou un projet de code peut cesser de fonctionner."
+      "h": "fa93b92a09cd",
+      "t": "**RustyFiles peut exclure des fichiers liés d’un ZIP sans avertissement.** Ces liens pointent vers d’autres fichiers ou dossiers. Sans eux, une application ou un projet de code peut cesser de fonctionner."
     },
     "alt:finder:app:rustyfiles.rev.bad[1]": {
-      "h": "2931572afaa1",
-      "t": "**Le glisser-déplacer entre les panneaux a fonctionné lors de nos tests.** Vous pouvez aussi copier des fichiers vers l’autre panneau depuis le menu."
+      "h": "acf98888178c",
+      "t": "**Un utilisateur de Windows 11 a signalé que les glisser-déplacer échouaient parfois à démarrer.** Le glisser-déplacer entre les volets a fonctionné chez nous. Le menu vous permet aussi de copier des fichiers dans l’autre volet."
     },
     "alt:finder:app:rustyfiles.rev.bad[2]": {
       "h": "6af4e50ac137",
@@ -253,16 +253,16 @@
       "t": "**Vous pouvez parcourir un ZIP avant de le déballer.** muCommander ouvre un ZIP comme un dossier, et il peut aussi créer un ZIP à partir des fichiers que vous marquez."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "f87410e33c16",
-      "t": "**Les autorisations des fichiers ont changé dans les 10 dossiers.** muCommander a terminé chaque copie depuis l’image disque en lecture seule et a conservé le contenu des fichiers intact."
+      "h": "84d03aed08be",
+      "t": "**La copie depuis une image disque en lecture seule a modifié les autorisations dans les 10 dossiers.** Le contenu des fichiers est resté intact."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**La barre d’espace marque le fichier au lieu d’en afficher un aperçu.** Dans la liste des raccourcis de muCommander, la barre d’espace sert à marquer un fichier et F3 à l’afficher."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "90b65b2c7d6c",
-      "t": "**Les étiquettes et les commentaires peuvent disparaître.** muCommander les a perdus dans les 10 copies depuis l’image disque en lecture seule. Il les a conservés lorsque nous avons copié les mêmes dossiers depuis un stockage inscriptible."
+      "h": "56a5b8b5ca79",
+      "t": "**L’endroit depuis lequel vous copiez compte.** Les 10 dossiers ont perdu leurs étiquettes et leurs commentaires lorsqu’ils ont été copiés depuis l’image disque en lecture seule. Les mêmes dossiers ont conservé les deux lorsqu’ils ont été copiés depuis un stockage inscriptible."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",

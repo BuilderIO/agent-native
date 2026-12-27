@@ -277,8 +277,8 @@
       "t": "**Parte dos controles conhecidos continua disponível.** Ele lê as instruções do projeto em AGENTS.md, permite escolher configurações de aprovação e sandbox e mostra skills, agentes auxiliares, ferramentas conectadas, hooks e plugins no terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "e5154504d3b6",
-      "t": "**Não há como desfazer edições de arquivos.** Pressionar Esc duas vezes volta uma etapa no chat, mas não restaura os arquivos. Em nosso teste com um modelo local pequeno, as primeiras tentativas falharam e uma delas quebrou o código antes de os testes passarem. Por isso, mantenha seu trabalho no Git e leia cada alteração antes de aceitá-la."
+      "h": "4d4aae12f39d",
+      "t": "**Não há desfazer para edições de arquivos.** Apertar Esc duas vezes volta no chat, mas não restaura os arquivos. Mantenha seu trabalho no Git e revise cada mudança. Um modelo local pequeno quebrou o código em uma tentativa antes de uma edição posterior passar nos testes."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",

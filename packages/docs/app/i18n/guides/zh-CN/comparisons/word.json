@@ -169,16 +169,16 @@
       "t": "在 WordCraft 中的虚构季节性模型文档里，将纸张尺寸从 Letter 改为 A4，再改回来。"
     },
     "alt:word:app:wordcraft.rev.intro": {
-      "h": "17eb115937c2",
-      "t": "WordCraft 在修改草稿时让人感到熟悉，从页边评论到 References 选项卡都是如此。如果您需要导出 PDF，我们测试的桌面应用可以做到，但通过 Get 安装的版本不行。"
+      "h": "37d5cae0674c",
+      "t": "WordCraft 在修改草稿时让人感到熟悉，从边距批注到“引用”选项卡均是如此。桌面应用的 PDF 导出可用，但 Get 安装的版本导出失败。"
     },
     "alt:word:app:wordcraft.rev.good[0]": {
       "h": "fed8a97c1921",
       "t": "**版面通常能保持接近原样。** 在四款编辑器中，WordCraft 导出的 PDF 最常能让文字保持在接近原来的位置。"
     },
     "alt:word:app:wordcraft.rev.good[1]": {
-      "h": "9207aee91b3e",
-      "t": "**每位审阅者的修改都有自己的颜色。** 评论显示在文本旁边，保存的文件保留了已有的跟踪修改（不过我们没有在 Word 中打开那些副本）。"
+      "h": "129ba0fc0dfb",
+      "t": "**每位审阅者的修改都有各自的颜色。** 批注位于文本旁边。已保存的副本保留了现有的修订记录，但其在 Word 中重新打开时的表现未经验证。"
     },
     "alt:word:app:wordcraft.rev.good[2]": {
       "h": "23a3c0a801d8",
@@ -189,8 +189,8 @@
       "t": "**据其开发者称，WordCraft 仍处于 alpha 阶段**。"
     },
     "alt:word:app:wordcraft.rev.bad[1]": {
-      "h": "56b51786fda9",
-      "t": "**长表格可能会改变分页。** 在 WordCraft 的 PDF 中，一份联合预算多出了九页。"
+      "h": "c92974e49980",
+      "t": "**长表格可能改变分页。** 一份联合国预算文件在 WordCraft 的 PDF 中多出了九页。"
     },
     "alt:word:app:wordcraft.rev.bad[2]": {
       "h": "b1f5d80b9940",

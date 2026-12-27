@@ -13,8 +13,8 @@
       "t": "Une alternative gratuite à Microsoft Outlook pour les e-mails et les calendriers"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "MailCraft associe la disposition en trois volets d'Outlook classique à une recherche locale rapide, des règles de boîte de réception, des vues de calendrier et l'importation d'archives .pst. **La question ouverte est votre compte de travail**, car nous n'avons pas testé la connexion, l'envoi ni les invitations de réunion sur un compte réel."
+      "h": "61b90d41c38e",
+      "t": "MailCraft associe la disposition en trois volets classique d’Outlook à une recherche locale rapide, des règles de boîte de réception, des vues de calendrier et l’importation d’archives .pst. **Votre employeur peut bloquer la connexion.** La connexion, l’envoi et les invitations à des réunions restent invérifiés sur un compte professionnel réel."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -69,8 +69,8 @@
       "t": "**Planification de réunions pour les comptes de travail Microsoft 365.** Son application de bureau vérifie les disponibilités des collègues, envoie des invitations avec des liens Teams, suit les réponses et suggère un autre horaire, même si vous ne pouvez pas réserver une salle."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**Les comptes réels ne sont pas testés dans notre édition Mac, et les autres systèmes reçoivent l'édition navigateur.** Sur un Mac, Get construit l'édition native depuis le code source tout en conservant intacte toute boîte aux lettres navigateur existante ; ailleurs, Get ouvre l'édition navigateur, qui lit le courrier d'exemple et les fichiers .eml ou .mbox locaux sans se connecter à une boîte de réception réelle."
+      "h": "b3d378f3e0de",
+      "t": "**Hors Mac, Get ouvre une boîte de réception dans le navigateur qui ne peut pas se connecter aux courriels réels.** Elle lit des messages d’exemple et des fichiers locaux .eml ou .mbox. Sur un Mac, Get construit l’application native à partir des sources et laisse votre boîte aux lettres du navigateur intacte. Les comptes réels restent invérifiés dans cette édition."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -105,8 +105,8 @@
       "t": "MailCraft fonctionne-t-il avec Gmail, Outlook.com et les boîtes aux lettres locales ?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**Seuls les comptes Microsoft 365 bénéficient d'une planification complète de réunions, et nous ne l'avons pas testée.** Les calendriers iCloud, Fastmail et Nextcloud peuvent être affichés mais pas modifiés.\n\nDésinstaller MailCraft pour Mac supprime le courrier stocké localement par l'édition Mac, y compris les copies importées, tandis que votre boîte aux lettres navigateur, le courrier du serveur et les mots de passe enregistrés dans le Trousseau restent."
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft ne propose la planification complète de réunions que pour les comptes professionnels Microsoft 365.** La planification réelle reste invérifiée. Les calendriers iCloud, Fastmail et Nextcloud peuvent être affichés, mais pas modifiés.\n\nLa désinstallation de MailCraft pour Mac supprime les courriels stockés localement par l’édition Mac, y compris les copies importées, tandis que votre boîte aux lettres du navigateur, les courriels du serveur et les mots de passe enregistrés dans le trousseau restent."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",

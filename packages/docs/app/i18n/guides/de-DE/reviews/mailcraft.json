@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Alternative zu Microsoft Outlook für E-Mails und Kalender"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "MailCraft verbindet das dreiteilige Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln, Kalenderansichten und dem Import von .pst-Archiven. **Die offene Frage ist dein Arbeitskonto**, denn wir haben Anmeldung, Senden und Meeting-Einladungen in einem echten Konto nicht getestet."
+      "h": "61b90d41c38e",
+      "t": "MailCraft verbindet das Drei-Bereiche-Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln, Kalenderansichten und dem .pst-Archivimport. **Dein Arbeitgeber kann die Anmeldung blockieren.** Anmeldung, Senden und Besprechungseinladungen bleiben für ein Live-Arbeitskonto nicht verifiziert."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -69,8 +69,8 @@
       "t": "**Meeting-Planung für Microsoft 365-Arbeitskonten.** Die Desktop-App prüft die freien Zeiten von Kollegen, sendet Einladungen mit Teams-Links, verfolgt Antworten und schlägt eine andere Zeit vor, obwohl du keinen Raum buchen kannst."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**Live-Konten sind in unserer Mac-Edition nicht getestet, und andere Systeme bekommen die Browser-Edition.** Auf einem Mac erstellt Get die native Edition aus dem Quellcode, während ein vorhandenes Browser-Postfach unverändert bleibt; andernorts öffnet Get die Browser-Edition, die Beispiel-Mail und lokale .eml- oder .mbox-Dateien liest, ohne sich mit einem Live-Posteingang zu verbinden."
+      "h": "b3d378f3e0de",
+      "t": "**Außerhalb des Mac öffnet Get ein Browser-Postfach, das sich nicht mit Live-Mail verbinden kann.** Es liest Beispielnachrichten und lokale .eml- oder .mbox-Dateien. Auf einem Mac baut Get die native App aus dem Quellcode und lässt dein Browser-Postfach unangetastet. Live-Konten bleiben in dieser Edition nicht verifiziert."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -105,8 +105,8 @@
       "t": "Funktioniert MailCraft mit Gmail, Outlook.com und lokalen Postfächern?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**Nur Microsoft 365-Konten bekommen die vollständige Meeting-Planung, und wir haben sie nicht getestet.** iCloud-, Fastmail- und Nextcloud-Kalender können angezeigt, aber nicht geändert werden.\n\nDie Deinstallation von MailCraft für Mac löscht lokal von der Mac-Edition gespeicherte Mail, einschließlich importierter Kopien, während dein Browser-Postfach, Server-Mail und gespeicherte Keychain-Passwörter bleiben."
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft listet die vollständige Besprechungsplanung nur für Microsoft 365-Arbeitskonten.** Die Live-Planung bleibt nicht verifiziert. iCloud-, Fastmail- und Nextcloud-Kalender können angezeigt, aber nicht geändert werden.\n\nDas Deinstallieren von MailCraft für Mac löscht lokal von der Mac-Edition gespeicherte Mail, einschließlich importierter Kopien, während dein Browser-Postfach, Server-Mail und gespeicherte Schlüsselbund-Passwörter erhalten bleiben."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",

@@ -29,8 +29,8 @@
       "t": "**Você pode visualizar sem abrir.** Selecione qualquer arquivo e pressione Espaço para visualizá-lo com o Quick Look."
     },
     "alt:finder:orig.rev.good[1]": {
-      "h": "21db38a7cc16",
-      "t": "**Você pode manter suas etiquetas coloridas.** As etiquetas do Finder também apareceram no RustyFiles, então você pode usar os dois apps no mesmo projeto."
+      "h": "43f7d24bcef6",
+      "t": "**O RustyFiles mostra as etiquetas de cor do seu Finder.** Você pode alternar entre os dois aplicativos sem etiquetar os mesmos arquivos duas vezes."
     },
     "alt:finder:orig.rev.bad[0]": {
       "h": "ecc32808f455",
@@ -105,8 +105,8 @@
       "t": "**Trabalhos que exigem duas janelas do Finder exigem uma aqui.** As duas pastas ficam lado a lado, e você pode navegar em um ZIP sem descompactá-lo. Renomear um lote mostra todos os novos nomes antes de qualquer mudança. Ele reconhece as etiquetas coloridas que você já usa no Finder."
     },
     "alt:finder:app:rustyfiles.bad": {
-      "h": "c5934e8cb18c",
-      "t": "**Seus ZIPs deixam arquivos vinculados de fora, e não vimos nenhuma mensagem.** Um relatório de erro aberto diz que descompactar faz o mesmo, e lista outras ações que pulam um arquivo em silêncio."
+      "h": "5fdf7b8e9101",
+      "t": "**O RustyFiles pode deixar arquivos vinculados fora de um ZIP sem aviso.** Um relatório de bug aberto diz que descompactar faz o mesmo e lista outras ações que pulam um arquivo em silêncio."
     },
     "alt:finder:app:rustyfiles.slides[0].alt": {
       "h": "0f3067becb57",
@@ -153,12 +153,12 @@
       "t": "**Ele mostra para onde seu espaço foi.** As maiores pastas vêm primeiro, e você pode continuar abrindo-as até encontrar o culpado."
     },
     "alt:finder:app:rustyfiles.rev.bad[0]": {
-      "h": "ec451f5d70aa",
-      "t": "**Seus ZIPs deixam arquivos vinculados de fora, e não vimos nenhuma mensagem.** Esses links apontam para outros arquivos ou pastas. Sem eles, um app ou um projeto de código pode parar de funcionar."
+      "h": "fa93b92a09cd",
+      "t": "**O RustyFiles pode deixar arquivos vinculados fora de um ZIP sem aviso.** Esses vínculos apontam para outros arquivos ou pastas. Sem eles, um aplicativo ou um projeto de código pode parar de funcionar."
     },
     "alt:finder:app:rustyfiles.rev.bad[1]": {
-      "h": "2931572afaa1",
-      "t": "**Arrastar entre os painéis funcionou nos nossos testes.** Você também pode copiar arquivos para o outro painel pelo menu."
+      "h": "acf98888178c",
+      "t": "**Um usuário do Windows 11 relatou que arrastar às vezes falha ao começar.** Arrastar entre painéis funcionou para nós. O menu também permite copiar arquivos para o outro painel."
     },
     "alt:finder:app:rustyfiles.rev.bad[2]": {
       "h": "6af4e50ac137",
@@ -253,16 +253,16 @@
       "t": "**Você pode navegar em um ZIP antes de descompactá-lo.** O muCommander abre um ZIP como uma pasta, e também pode criar um ZIP a partir dos arquivos que você marca."
     },
     "alt:finder:app:mucommander.rev.bad[0]": {
-      "h": "f87410e33c16",
-      "t": "**As permissões dos arquivos mudaram nas 10 pastas.** O muCommander concluiu todas as cópias a partir da imagem de disco somente leitura e manteve o conteúdo dos arquivos intacto."
+      "h": "84d03aed08be",
+      "t": "**Copiar de uma imagem de disco somente leitura mudou as permissões em todas as 10 pastas.** O conteúdo dos arquivos permaneceu intacto."
     },
     "alt:finder:app:mucommander.rev.bad[1]": {
       "h": "0bd4999c4c25",
       "t": "**A barra de espaço marca o arquivo em vez de mostrar uma prévia.** A lista de atalhos do muCommander atribui Espaço a marcar um arquivo e F3 ao visualizador."
     },
     "alt:finder:app:mucommander.rev.bad[2]": {
-      "h": "90b65b2c7d6c",
-      "t": "**Tags e comentários podem desaparecer.** O muCommander perdeu ambos nas 10 cópias a partir da imagem de disco somente leitura. Manteve ambos quando copiamos as mesmas pastas de um armazenamento gravável."
+      "h": "56a5b8b5ca79",
+      "t": "**De onde você copia importa.** Todas as 10 pastas perderam suas etiquetas e comentários quando copiadas da imagem de disco somente leitura. As mesmas pastas mantiveram ambos quando copiadas do armazenamento gravável."
     },
     "alt:finder:app:mucommander.rev.bad[3]": {
       "h": "cc8712ab5b14",

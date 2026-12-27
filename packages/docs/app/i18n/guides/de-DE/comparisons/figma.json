@@ -169,8 +169,8 @@
       "t": "**Ein Einzelprojekt kann auf Ihrem Computer bleiben.** Für gemeinsam genutzte Komponenten benötigt FigCraft einen Server, den die mit Get installierten Versionen nicht erreichen können."
     },
     "alt:figma:app:figcraft.rev.good[0]": {
-      "h": "a2419833c167",
-      "t": "**Einem Entwickler das Design und sein CSS übergeben.** Wir haben Bildschirme zu einem Prototyp verknüpft und konnten in FigCraft Größe, Farbe und CSS einer Schaltfläche ablesen."
+      "h": "97a6b3151c4a",
+      "t": "**Entwickler können Größe, Farbe und CSS eines Buttons in FigCraft prüfen.** Du kannst Bildschirme auch zu einem klickbaren Prototyp verknüpfen."
     },
     "alt:figma:app:figcraft.rev.good[1]": {
       "h": "4632bc28ced9",
@@ -181,8 +181,8 @@
       "t": "**Probieren Sie ein neues Layout aus, ohne das alte zu verlieren.** Sie können frühere Versionen in derselben Datei benennen und behalten."
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "f0e677813d52",
-      "t": "**Dieselbe Schaltfläche auf mehreren Bildschirmen wiederverwenden.** Als wir die Farbe der Hauptschaltfläche änderten, änderten sich alle vier verknüpften Kopien mit."
+      "h": "327d7fa3558d",
+      "t": "**Ändere die Farbe eines Buttons an einer Stelle.** Alle vier verknüpften Kopien übernahmen die neue Farbe."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "480668e975b8",

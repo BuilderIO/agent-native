@@ -169,8 +169,8 @@
       "t": "**Um projeto individual pode ficar no seu computador.** Para compartilhar componentes, o FigCraft precisa de um servidor que a versão instalada pelo Get não consegue acessar."
     },
     "alt:figma:app:figcraft.rev.good[0]": {
-      "h": "a2419833c167",
-      "t": "**Entregue o design e o CSS a um desenvolvedor.** Vinculamos telas em um protótipo e conseguimos consultar o tamanho, a cor e o CSS de um botão no FigCraft."
+      "h": "97a6b3151c4a",
+      "t": "**Os desenvolvedores podem inspecionar o tamanho, a cor e o CSS de um botão no FigCraft.** Você também pode ligar telas em um protótipo clicável."
     },
     "alt:figma:app:figcraft.rev.good[1]": {
       "h": "4632bc28ced9",
@@ -181,8 +181,8 @@
       "t": "**Experimente um novo layout sem perder o anterior.** Você pode dar nomes às versões anteriores e mantê-las no mesmo arquivo."
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "f0e677813d52",
-      "t": "**Reutilize o mesmo botão em várias telas.** Quando mudamos a cor do botão principal, as quatro cópias vinculadas também mudaram."
+      "h": "327d7fa3558d",
+      "t": "**Mude a cor de um botão em um só lugar.** Todas as quatro cópias ligadas receberam a nova cor."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "480668e975b8",

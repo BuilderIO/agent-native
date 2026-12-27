@@ -349,8 +349,8 @@
       "t": "Zed zur Anmeldung"
     },
     "alt:vs-code:app:cursor.intro": {
-      "h": "9823a0df7153",
-      "t": "**In Cursor können Sie zwischen dem Schreiben von Code und der Verwaltung von Agenten wechseln.** Der Editor ist aus VS Code hervorgegangen, daher wird Ihnen das Layout vertraut vorkommen. Wir haben Cursor nicht mit angemeldetem Konto ausprobiert."
+      "h": "e965ce4471db",
+      "t": "**Mit Cursor kannst du zwischen dem Schreiben von Code und dem Verwalten von Agenten wechseln.** Sein Editor entstand aus VS Code, sodass dir das Layout vertraut vorkommen wird. Dieser Vergleich behandelt nur die Nutzung ohne Anmeldung."
     },
     "alt:vs-code:app:cursor.slides[0].alt": {
       "h": "22c6bc7eccec",

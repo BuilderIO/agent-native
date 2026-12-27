@@ -13,8 +13,8 @@
       "t": "一款用于邮件和日历的免费 Microsoft Outlook 替代品"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "MailCraft 把经典 Outlook 的三窗格布局与快速本地搜索、收件箱规则、日历视图和 .pst 归档导入结合起来。**真正的问题是你的工作账户**，因为我们还没有在真实账户上测试登录、发送或会议邀请。"
+      "h": "61b90d41c38e",
+      "t": "MailCraft 将经典 Outlook 的三窗格布局与快速本地搜索、收件箱规则、日历视图和 .pst 存档导入结合起来。**你的雇主可能阻止登录。** 在实际工作账户上，登录、发送和会议邀请仍未经验证。"
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -69,8 +69,8 @@
       "t": "**针对 Microsoft 365 工作账户的会议安排。**其桌面应用会检查同事的空闲时间、发送带 Teams 链接的邀请、跟踪回复并建议另一个时间，不过你无法预订会议室。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**在我们的 Mac 版中没有测试真实账户，其他系统则使用浏览器版。**在 Mac 上，Get 会从源码构建原生版，同时保留任何现有浏览器邮箱完好无损；在其他地方，Get 会打开浏览器版，它读取示例邮件和本地 .eml 或 .mbox 文件，不连接真实收件箱。"
+      "h": "b3d378f3e0de",
+      "t": "**在 Mac 之外，Get 打开的浏览器收件箱无法连接实时邮件。** 它读取示例邮件和本地 .eml 或 .mbox 文件。在 Mac 上，Get 从源代码构建原生应用，并保留浏览器邮箱不变。该版本中的实时账户仍未经验证。"
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -105,8 +105,8 @@
       "t": "MailCraft 能与 Gmail、Outlook.com 和本地邮箱一起工作吗？"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**只有 Microsoft 365 账户能获得完整的会议安排，而且我们还没有测试过。**iCloud、Fastmail 和 Nextcloud 日历可以显示但不能更改。\n\n卸载 Mac 版 MailCraft 会删除 Mac 版本地存储的邮件，包括导入的副本，而你的浏览器邮箱、服务器邮件和已保存的钥匙串密码会保留。"
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft 仅为 Microsoft 365 工作账户列出完整会议调度功能。** 实时调度仍未经验证。iCloud、Fastmail 和 Nextcloud 日历可查看，但不可编辑。\n\n卸载 Mac 版 MailCraft 会删除 Mac 版存储在本地的邮件，包括导入的副本，而浏览器邮箱、服务器邮件和已保存的钥匙串密码会保留。"
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
