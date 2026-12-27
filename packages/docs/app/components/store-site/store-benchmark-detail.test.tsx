@@ -355,11 +355,11 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         slug === "premiere-pro" &&
         ["filmcraft", "kdenlive", "shotcut"].includes(row.id)
       ) {
-        const source = guideScores(page).rows.find(
-          (item) => item.id === row.id,
-        );
-        ok(source);
-        Object.assign(expected, { performance: source.performance });
+        ok(guideEntry);
+        const speed =
+          row.id === "filmcraft" ? 100 : row.id === "shotcut" ? 32 : 21.7;
+        ok(Math.abs((guideEntry.performance ?? -1) - speed) < 0.051);
+        Object.assign(expected, { performance: guideEntry.performance });
         for (const key of [
           "performanceHref",
           "performanceNote",
