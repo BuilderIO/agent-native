@@ -4,8 +4,9 @@ import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
+import choices from "../../../scripts/store-evidence/ranking.json";
 import { docsI18nCatalog } from "../../i18n";
-import { benchmarkRows } from "../../lib/store-report.server";
+import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { alternativesGuide } from "./guides";
 import { StoreAlternatives } from "./store-alternatives";
@@ -14,6 +15,7 @@ import { StoreBenchmarkMethodology } from "./store-benchmark-methodology";
 import { Ranking } from "./store-benchmark-ranking";
 import { StoreBenchmarks } from "./store-benchmarks";
 import { countedReports } from "./store-community-data";
+import { storeApps } from "./store-content";
 import { development } from "./store-development";
 import { guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
@@ -358,6 +360,26 @@ it("leaves closed apps out of the open source ranking", () => {
       .map(({ app }) => app)
       .filter((app) => originals.has(app)),
   ).toEqual([]);
+});
+
+it("sorts every compared app outside the Store into open source or closed", () => {
+  const open = Object.keys(choices.openSource);
+  const known = [
+    ...open,
+    ...choices.closedSource,
+    ...choices.notRanked.map(({ id }) => id),
+  ];
+  expect(new Set(known).size).toBe(known.length);
+  // Check a new app’s license in its public repository, then add it to ranking.json.
+  expect(
+    alternatives
+      .flatMap((guide) => guideScores(guide).rows)
+      .map(({ id }) => id)
+      .filter((id) => !storeApps.some((app) => app.id === id))
+      .filter((id) => !known.includes(id)),
+  ).toEqual([]);
+  const ids = benchmarkRows().map(({ id }) => id);
+  expect(open.filter((id) => !ids.includes(id))).toEqual([]);
 });
 
 it("ranks the apps whose scores were on hold", () => {

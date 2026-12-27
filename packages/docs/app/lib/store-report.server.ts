@@ -209,6 +209,9 @@ const groups = {
   ],
 };
 
+/** Apps outside the Store whose public code has an open source license. */
+const openSource = new Set(Object.keys(ranking.openSource));
+
 /**
  * The guides whose timings meet the standard on the method page, by slug. Every
  * app timed there gets a Performance grade, and the column comes with it.
@@ -733,9 +736,9 @@ export function benchmarkRows() {
       rows.set(row.id, row);
   return [...rows.values()].flatMap((row) => {
     const listed = storeApps.find((app) => app.id === row.id);
-    if (listed && !listed.source) return [];
-    // A guide can compare closed apps too. They keep their grades there, without a place here.
-    if (ranking.closedSource.includes(row.id)) return [];
+    // Only open source apps get a place. Closed apps keep their grades in the guides.
+    // An app outside the Store counts once ranking.json links its public code.
+    if (listed ? !listed.source : !openSource.has(row.id)) return [];
     if (ranking.notRanked.some(({ id }) => id === row.id)) return [];
     if (row.slug === "tldraw" && row.id === "excalidraw")
       return [{ ...withoutSpeed(row), ...seatingChartSpeed() }];
