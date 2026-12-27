@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "LibreOffice Calc शीट जिस पर हमारे परीक्षण में उपयोग किए गए Freefall लोकल-मॉडल कॉन्फ़िग पर एक टेक्स्ट विंडो खुली है, जो स्थानीय Ollama प्रदाता और कोई होस्टेड सेवा नहीं दिखा रही है"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "कोई Linux संस्करण सूचीबद्ध नहीं"
     }
   }
 }

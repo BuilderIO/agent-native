@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "ورقة LibreOffice Calc مع نافذة نصية مفتوحة على إعدادات نموذج Freefall المحلي المستخدمة في اختبارنا، تظهر موفر Ollama المحلي ولا توجد خدمات مستضافة"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "لا يوجد إصدار Linux مذكور"
     }
   }
 }

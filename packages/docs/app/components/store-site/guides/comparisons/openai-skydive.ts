@@ -38,6 +38,7 @@ export const openaiSkydive: GuideData = {
         id: "spreadsheet-edit",
         name: "Changed the cell in our Linux test",
         values: ["unknown", "missing", "missing", "missing", "missing"],
+        reasons: ["No Linux version listed"],
         sources: [
           skydive,
           "https://github.com/walidboulanouar/freefall",

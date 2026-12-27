@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "開啟了我們測試中使用的 Freefall 本地模型設定文字視窗的 LibreOffice Calc 工作表，顯示本機 Ollama 提供者且沒有託管服務"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "未列出 Linux 版本"
     }
   }
 }

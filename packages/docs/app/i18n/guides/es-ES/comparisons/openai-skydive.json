@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "Hoja de LibreOffice Calc con una ventana de texto abierta en la configuración del modelo local de Freefall utilizada en nuestra prueba, que muestra el proveedor local de Ollama y ningún servicio alojado"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "Sin versión para Linux"
     }
   }
 }

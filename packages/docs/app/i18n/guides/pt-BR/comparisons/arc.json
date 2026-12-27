@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "f2c0b5dce793",
+      "t": "Não informado; o Arc foi descontinuado"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "Não se aplica ao Arc"
     }
   }
 }

@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen सड़क के पेड़ों के बारे में एक लेख को तापमान चार्ट तक नीचे स्क्रॉल करता है, फिर ऊपर की ओर वापस लौटता है।"
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "f2c0b5dce793",
+      "t": "बताया नहीं गया; Arc बंद हो चुका है"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "Arc पर लागू नहीं"
     }
   }
 }

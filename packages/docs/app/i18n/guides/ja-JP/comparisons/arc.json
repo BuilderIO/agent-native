@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen が街路樹に関する記事を温度グラフまで下にスクロールし、その後上部に戻ります。"
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "f2c0b5dce793",
+      "t": "記載なし（Arc は開発終了）"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "b3a763fd224a",
+      "t": "Arc には該当なし"
     }
   }
 }

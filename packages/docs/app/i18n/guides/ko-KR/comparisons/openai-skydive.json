@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "테스트에 사용된 Freefall 로컬 모델 구성을 보여주는 텍스트 창이 열린 LibreOffice Calc 시트, 로컬 Ollama 공급자를 표시하고 호스팅 서비스는 없음"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "Linux 버전 안내 없음"
     }
   }
 }
