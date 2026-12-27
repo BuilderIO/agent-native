@@ -80,7 +80,7 @@ const setups: Partial<Record<string, Setup>> = {
           },
           " and ",
           {
-            text: "Claude Agent",
+            text: "Claude Agent", // i18n-ignore: Product name.
             href: "https://opencode.ai/docs/claude-agent/",
           },
           " pages. Claude Agent mode doesn’t load CLAUDE.md, skills or MCP servers from Claude Code.",
