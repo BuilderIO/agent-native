@@ -153,7 +153,7 @@ export const wisprFlow: GuideData = {
       love: "**Completely offline plain transcription.** Handy pastes what you say into any text field, on your own computer.",
       miss: "**No phone app, and cleanup is not promised.** Handy's maker describes plain transcription into any field.",
       takeaway:
-        "Choose Handy if you want the simplest free offline dictation and do not need cleanup steps.",
+        "Choose Handy if you want free, completely offline dictation and do not need cleanup steps.",
       quotes: [
         {
           text: "I am using it daily to drive Claude and it works really-well for me (much better than macOS dictation mode)",

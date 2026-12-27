@@ -27,7 +27,7 @@ const enUS = {
       granola:
         "Meetily, Anarlog and Yogurt can summarize calls on your own computer. Record one short practice call first, then check its names and dates.",
       "wispr-flow":
-        "Try Hex first if you want filler words removed and names you teach it; in our Linux test it pasted at the cursor and worked offline. Our Linux dictation tests for Handy and OpenWhispr are still to come, so speak the same sentence in each before you switch.",
+        "Hex pasted at your cursor and removed filler words in our Linux test, and kept working offline. Handy is plain offline dictation and OpenWhispr adds cleanup and translation. Whichever you pick, say the same name and sentence in each app and check the names it writes, even ones you added to its vocabulary.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive and LocalDive run locally with models you choose. In our Linux tests none changed our test cell, so run one small task yourself before relying on it.",
       tldraw:

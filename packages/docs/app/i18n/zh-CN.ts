@@ -30,7 +30,7 @@ const zhCN = {
       granola:
         "Meetily、Anarlog 和 Yogurt 可以在你自己的电脑上总结通话。先录一段简短的练习通话，再核对其中的姓名和日期。",
       "wispr-flow":
-        "如果您想去掉填充词并教会它您的名字，请先试用 Hex；在我们的 Linux 测试中，它在光标处粘贴且可离线工作。Handy 和 OpenWhispr 的 Linux 听写测试尚未完成，因此在切换前请在每个应用中说同一句话试试。",
+        "在我们的 Linux 测试中，Hex 在光标处粘贴、去除了填充词，并持续离线工作。Handy 是简单的离线听写，OpenWhispr 则增加了清理和翻译。无论您选择哪款应用，都请在每个应用中说同一个名字和同一句话，并检查写出的名字，包括您已加入词表的名字。",
       "openai-skydive":
         "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
       tldraw:
