@@ -701,13 +701,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "alternatives/solidworks": {
     FreeCAD: {
@@ -1342,13 +1336,7 @@ export const gradeReasons: Partial<
     "Mermaid Live Editor": {},
   },
   "reviews/musescore": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "reviews/notecraft": {
     "Microsoft OneNote": {

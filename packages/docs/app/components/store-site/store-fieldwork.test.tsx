@@ -1826,3 +1826,16 @@ it("grades local calendars separately from Google Calendar and Thunderbird mail"
   ).toBeCloseTo(18.76, 2);
   expect(reviewReport(review).score.performance).toBeCloseTo(97.79, 2);
 });
+
+it("scores only Sibelius First in the separate Mac trial", () => {
+  const guide = alternatives.find((g) => g.slug === "sibelius");
+  assert(guide);
+  const { originalScores, fieldwork } = guideScores(guide);
+  expect(originalScores.performance).toBeCloseTo(58.87, 2);
+  expect(
+    speedScores(
+      ["Sibelius First", "MuseScore Studio"],
+      fieldwork?.additionalTrials?.at(0),
+    )[1]?.score,
+  ).toBeCloseTo(41.39, 2);
+});
