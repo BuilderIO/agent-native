@@ -205,12 +205,7 @@ export function communitySample(id: Id) {
 export function feedbackFinding(
   name: string | undefined,
   total: number,
-):
-  | "twoRecent"
-  | "threeRecent"
-  | "noneFound"
-  | "designSearch"
-  | undefined {
+): "twoRecent" | "threeRecent" | "noneFound" | "designSearch" | undefined {
   if (
     total === 2 &&
     (name === "muCommander" ||

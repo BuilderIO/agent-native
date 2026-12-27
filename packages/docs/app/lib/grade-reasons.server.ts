@@ -1062,7 +1062,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence: "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
+        sentence:
+          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
         status: "Too few reports",
       },
     },
@@ -2012,7 +2013,8 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
       "User feedback": {
-        sentence: "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
+        sentence:
+          "We found 3 firsthand reports about Graphviz Online. A grade needs 10.",
         status: "Too few reports",
       },
     },
