@@ -1822,7 +1822,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Project folders stay hidden, along with pull request, terminal, issue, draft and subagent badges, so the sidebar shows only your chats.",
     ],
     howTo:
-      "Hover or focus a sidebar row and use Pin or Unpin beside Settle. Open any row to continue that chat.",
+      "Open any row to continue that chat.",
   },
   "browser-element-picker": {
     intro:
@@ -1834,6 +1834,16 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     ],
     howTo:
       "Use Select element in the browser toolbar, click the element on the page, then describe the change in the composer. Press Esc to cancel the pick.",
+  },
+  "last-project": {
+    intro:
+      "**Start a new chat in the project you were just using** with ⌘N, instead of choosing a project first.",
+    points: [
+      "In the project you are working in, ⌘N starts the chat there.",
+      "Elsewhere in T3 Code, ⌘N opens the chat in your last project.",
+      "If no project is available yet, you choose one before the chat starts.",
+    ],
+    howTo: "Press ⌘N.",
   },
   "super-productivity-freshstart": {
     intro:
