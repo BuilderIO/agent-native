@@ -185,16 +185,12 @@
       "t": "**Arquivos .indd importados perderam texto.** A ferramenta de importação separada do DesignCraft abriu os quatro que experimentamos, e todos perderam texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "Fontes ausentes podem causar transbordamento generalizado de texto, e os quadros ainda podem cortar texto mesmo quando as fontes e imagens originais estão instaladas."
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "O DesignCraft também descarta notas finais sem aviso, e não consegue salvar de volta para .indd."
+      "h": "3674253b0053",
+      "t": "Fontes ausentes podem causar transbordamento generalizado de texto, e os quadros ainda podem cortar texto mesmo quando as fontes e imagens originais estão instaladas. Abaixo, abrir um livreto IDML sem suas fontes substitui cada linha do sumário em rosa e sinaliza 78 erros."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Se você usar o aplicativo desta página, peça também uma cópia IDML. Esse é o formato que verificamos por lá."
+      "h": "9d65bd36ba64",
+      "t": "O DesignCraft também descarta notas finais sem aviso, e não consegue salvar de volta para .indd."
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "Uma página de revista Coastal light no DesignCraft com uma foto de farol, quadros de texto contornados pelas colunas e o painel Paragraph Styles à direita"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "Página 3 do PDF do livreto Connected Interaction Kit exportado do InDesign, mostrando uma lista de sumário em fonte monoespaçada com rótulos Tutorial vermelhos e números de página alinhados à direita."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "PDF do InDesign"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "O arquivo IDML do mesmo livreto aberto no DesignCraft com cada linha do sumário sombreada em rosa por fontes ausentes, substituídas em uma fonte sem serifa com números de página empurrados contra a borda direita do quadro e 78 erros na barra de status."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "Importação de IDML"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "Se você usar o aplicativo desta página, peça também uma cópia IDML. Esse é o formato que verificamos por lá."
     }
   }
 }

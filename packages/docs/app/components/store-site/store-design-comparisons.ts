@@ -34,7 +34,8 @@ const guides = {
       url: "https://helpx.adobe.com/photoshop/desktop/get-started/set-up-toolbars-panels/manage-image-states.html",
       alt: "Photoshop’s History panel with Revert selected",
     },
-    modAlt: "History wipe divider through a color test image in PhotoCraft",
+    modAlt:
+      "History wipe divider comparing the color Heceta Head photo with a black-and-white desaturation in PhotoCraft",
   },
   figma: {
     app: "figcraft",

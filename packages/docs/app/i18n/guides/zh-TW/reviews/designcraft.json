@@ -185,16 +185,12 @@
       "t": "**匯入的 .indd 檔案遺失了文字。** DesignCraft 專用的匯入工具開啟了我們試過的四個檔案，但每一個都遺失了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "缺少字體可能造成大範圍文字溢出，即使原始字體和圖片都已安裝，文字框仍可能截斷文字。"
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft 也會在沒有警告的情況下捨棄尾註，而且無法儲存回 .indd。"
+      "h": "3674253b0053",
+      "t": "缺少字型可能導致大量文字溢出，即使已安裝原始字型和圖片，文字仍可能被框架截斷。下面在未安裝字型的情況下開啟一本IDML小冊子時，每一行目錄都以粉紅色替換字型呈現，並標示出78個錯誤。"
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "如果您使用本頁提供的應用程式，請另外索取 IDML 副本。這是我們在該應用程式中驗證過的格式。"
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft 也會在沒有警告的情況下捨棄尾註，而且無法儲存回 .indd。"
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "DesignCraft 中的一頁「Coastal light」雜誌頁面，有一張燈塔照片、橫跨各欄的文字方塊外框，右側則是「Paragraph Styles」面板"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "從InDesign匯出的Connected Interaction Kit小冊子PDF第3頁，顯示一份等寬字型的目錄清單，帶有紅色的Tutorial標籤和靠右對齊的頁碼。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "同一本小冊子的IDML檔案在DesignCraft中開啟，每一行目錄都因缺少字型而以粉紅色底紋標示，以無襯線字型替代呈現，頁碼被推到右側框架邊緣，狀態列顯示78個錯誤。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML匯入"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "如果您使用本頁提供的應用程式，請另外索取 IDML 副本。這是我們在該應用程式中驗證過的格式。"
     }
   }
 }

@@ -161,36 +161,8 @@
       "t": "Antes do primeiro teste, várias tentativas de prática foram interrompidas antes de cronometrarmos qualquer rodada, inclusive uma vez quando o macOS estava ocupado com atividade de atualização da Apple, o que nossa verificação de estabilidade considera motivo para interromper. Essas tentativas não produziram tempos."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "9d96a6b39597",
-      "t": "Deixamos a nota de Desenvolvimento do Finder em branco. Confirmamos atualizações do Finder em três dos 12 meses (fevereiro, setembro e outubro de 2026) e nenhuma em outros cinco (janeiro, abril, junho, agosto e novembro). Não conseguimos dizer se o Finder mudou nos quatro restantes."
-    },
-    "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
       "t": "Última atualização em dezembro de 2026, para RustyFiles 1.3.3 no macOS 26. O Agent-Native instala a versão 1.3.0.\n\nNa versão 1.3.3, copiamos, movemos, renomeamos e compactamos arquivos, abrimos um ZIP, usamos Desfazer e medimos uma pasta. As outras respostas vêm da documentação, do código público e dos relatos de bugs abertos. Nossas observações sobre o Finder se baseiam no Manual do Usuário do Mac da Apple e em relatos de usuários de Mac.\n\nTambém testamos quatro coisas no Finder 26.3 com macOS 26.3.1: ordenar pastas por tamanho, abrir pastas aninhadas em colunas, aplicar uma etiqueta de cor a um arquivo e visualizar um arquivo na mesa e movê-lo para uma nova pasta. Em 24 de dezembro de 2026, no Finder 27.3, movemos um arquivo para o Lixo e encontramos outro pelo nome e por uma palavra dentro dele. Também digitamos o endereço de um servidor em Conectar ao Servidor, mas não nos conectamos. RustyFiles 1.3.3 ignora arquivos vinculados ao criar um ZIP, como"
-    },
-    "rev:rustyfiles:method[8][1]": {
-      "h": "eb220947eaa0",
-      "t": "código público"
-    },
-    "rev:rustyfiles:method[8][2]": {
-      "h": "68b4bf723038",
-      "t": ". A versão do Agent-Native, 1.3.0, tem "
-    },
-    "rev:rustyfiles:method[8][3]": {
-      "h": "7493d3cac4dd",
-      "t": "o mesmo código"
-    },
-    "rev:rustyfiles:method[8][4]": {
-      "h": "ecfa7eae9256",
-      "t": ". O relatório aberto sobre ZIPs e arquivos ignorados é o "
-    },
-    "rev:rustyfiles:method[8][5]": {
-      "h": "6a5b990ee0b8",
-      "t": "problema 4021"
-    },
-    "rev:rustyfiles:method[8][6]": {
-      "h": "97bc95966510",
-      "t": ". Os relatórios incluem versões antigas."
     },
     "rev:rustyfiles:cred[0].text": {
       "h": "5c1edfd0340e",
@@ -563,6 +535,30 @@
     "rev:rustyfiles:note:copy-move-delete": {
       "h": "cb2234eda360",
       "t": "Ambos copiam, movem, renomeiam e apagam arquivos, e os arquivos excluídos vão para o Lixo. No RustyFiles, você faz isso entre os dois painéis."
+    },
+    "rev:rustyfiles:method[7][1]": {
+      "h": "eb220947eaa0",
+      "t": "código público"
+    },
+    "rev:rustyfiles:method[7][2]": {
+      "h": "68b4bf723038",
+      "t": ". A versão do Agent-Native, 1.3.0, tem "
+    },
+    "rev:rustyfiles:method[7][3]": {
+      "h": "7493d3cac4dd",
+      "t": "o mesmo código"
+    },
+    "rev:rustyfiles:method[7][4]": {
+      "h": "ecfa7eae9256",
+      "t": ". O relatório aberto sobre ZIPs e arquivos ignorados é o "
+    },
+    "rev:rustyfiles:method[7][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "problema 4021"
+    },
+    "rev:rustyfiles:method[7][6]": {
+      "h": "97bc95966510",
+      "t": ". Os relatórios incluem versões antigas."
     }
   }
 }

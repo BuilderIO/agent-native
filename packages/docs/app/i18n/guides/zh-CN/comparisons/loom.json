@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "每项任务三轮的中位数 · Linux · 2026年12月27日"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "Linux 上的 Cap 导出窗口，其中显示一个彩色测试图案，并已为文件导出选择了 MP4、1080p、30 FPS 和 Maximum quality"
     }
   }
 }

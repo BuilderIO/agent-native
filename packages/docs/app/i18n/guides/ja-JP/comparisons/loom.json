@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "作業ごとに3ラウンドの中央値 · Linux · 2026年12月27日"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "Linux 上の Cap の Export ウィンドウ。ファイルの書き出し用にカラーテストパターンと、MP4、1080p、30 FPS、Maximum quality が選択されている"
     }
   }
 }

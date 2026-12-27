@@ -185,16 +185,12 @@
       "t": "**Importierte .indd-Dateien verloren Text.** Das separate Importwerkzeug von DesignCraft öffnete alle vier, die wir probiert haben, und jede verlor Text."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "Fehlende Schriften können zu weit verbreitetem Textüberlauf führen, und Rahmen können Text trotzdem abschneiden, selbst wenn die ursprünglichen Schriften und Bilder installiert sind."
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft entfernt außerdem Endnoten ohne Warnung und kann nicht zurück nach .indd speichern."
+      "h": "3674253b0053",
+      "t": "Fehlende Schriften können weit verbreiteten Textüberlauf verursachen, und Rahmen können Text weiterhin abschneiden, selbst wenn die ursprünglichen Schriften und Bilder installiert sind. Unten ersetzt das Öffnen eines IDML-Hefts ohne seine Schriften jede Inhaltszeile in Rosa und markiert 78 Fehler."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Wenn Sie die App auf dieser Seite verwenden, fragen Sie auch nach einer IDML-Kopie. Dieses Format haben wir dort überprüft."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft entfernt außerdem Endnoten ohne Warnung und kann nicht zurück nach .indd speichern."
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "Eine Zeitschriftenseite im Stil „Coastal light“ in DesignCraft mit einem Leuchtturm-Foto, umgezeichneten Textrahmen über den Spalten und dem Panel „Paragraph Styles“ auf der rechten Seite"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "Seite 3 des als PDF aus InDesign exportierten Hefts Connected Interaction Kit mit einer Inhaltsliste in Monospace-Schrift, roten Beschriftungen Tutorial und rechtsbündigen Seitenzahlen."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign-PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "Dieselbe IDML-Datei des Hefts, geöffnet in DesignCraft, mit jeder Inhaltszeile in Rosa hinterlegt wegen fehlender Schriften, ersetzt in einer serifenlosen Schrift, mit Seitenzahlen an die rechte Rahmenkante gedrängt und 78 Fehlern in der Statusleiste."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML-Import"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "Wenn Sie die App auf dieser Seite verwenden, fragen Sie auch nach einer IDML-Kopie. Dieses Format haben wir dort überprüft."
     }
   }
 }

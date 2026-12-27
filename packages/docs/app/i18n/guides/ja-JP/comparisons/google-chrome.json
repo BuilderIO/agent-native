@@ -855,6 +855,14 @@
     "alt:google-chrome:app:firefox.slides[0].alt": {
       "h": "9e0136c0c178",
       "t": "macOS 上の Firefox で NASA の Earth ページが開いており、上部には Earth タブと science.nasa.gov のアドレスバーが見えます。下には宇宙から見た地球の写真があり、その横には「Earth, Your home. Our mission.」という言葉が添えられています。"
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "macOS 上の Firefox で NASA の Moon ページを開き、Reader View を表示している様子。上部には Earth、Mars、Earth's Moon のタブと science.nasa.gov のアドレスバーがあり、左側には Caela Barry による記事 Earth's Moon とその Reader View コントロールが表示されている"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "macOS 上の Firefox で NASA の Apollo 11 ページを開いている様子。上部には Apollo 11 タブと nasa.gov のアドレスバーがあり、下にはミッションの情報と、展開された U.S. flag に向き合う月の上の Buzz Aldrin の写真が表示されている"
     }
   }
 }

@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "DeckCraft सॉर्टर मनगढंत फ़ेरी स्लाइडों को नए क्रम में व्यवस्थित करता हुआ।"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft के वेब एडिटर में NASA डेक की स्लाइड 7, जिसमें शीर्षक और बुलेट फिर से लिपटे हुए और अभी भी पढ़ने योग्य"
     }
   }
 }

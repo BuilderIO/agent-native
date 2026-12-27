@@ -161,36 +161,8 @@
       "t": "第一次测试前，有几次预演在计时之前就停止了。其中一次是 macOS 正在处理 Apple 更新活动，而我们的稳定性检查会因此停止测试。这些预演没有产生任何计时数据。"
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "9d96a6b39597",
-      "t": "Finder 的 Development 评级我们留空了。我们确认 Finder 在 12 个月中的 3 个月（2026 年 2 月、9 月和 10 月）有更新，在另外 5 个月（1 月、4 月、6 月、8 月和 11 月）没有更新，剩下的 4 个月是否变化则无法判断。"
-    },
-    "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
       "t": "最后更新于 2026 年 12 月，适用于 macOS 26 上的 RustyFiles 1.3.3。Agent-Native 安装的是 1.3.0。\n\n在 1.3.3 中，我们复制、移动、重命名和压缩了文件，打开了 ZIP，使用了撤销功能，并测量了文件夹。其他回答来自它的文档、公开源代码和公开的问题报告；我们对 Finder 的记录参考了 Apple《Mac 使用手册》和 Mac 用户的反馈。\n\n我们还在 macOS 26.3.1 上的 Finder 26.3 中亲自尝试了四项操作：按大小排列文件夹、在分栏视图中打开嵌套文件夹、为文件添加颜色标签，以及在桌面上预览文件并将其移入新文件夹。2026 年 12 月 24 日，我们在 Finder 27.3 中将文件移到废纸篓，并分别通过文件名和文件内的一个词找到了另一个文件。我们还在“连接服务器”中输入了服务器地址，但没有连接。RustyFiles 1.3.3 创建 ZIP 时会跳过链接文件，正如"
-    },
-    "rev:rustyfiles:method[8][1]": {
-      "h": "eb220947eaa0",
-      "t": "其公开代码"
-    },
-    "rev:rustyfiles:method[8][2]": {
-      "h": "68b4bf723038",
-      "t": "所示。Agent-Native 安装的 1.3.0 版本使用了"
-    },
-    "rev:rustyfiles:method[8][3]": {
-      "h": "7493d3cac4dd",
-      "t": "相同的代码"
-    },
-    "rev:rustyfiles:method[8][4]": {
-      "h": "ecfa7eae9256",
-      "t": "。关于 ZIP 和漏掉文件的未解决报告是"
-    },
-    "rev:rustyfiles:method[8][5]": {
-      "h": "6a5b990ee0b8",
-      "t": "问题 4021"
-    },
-    "rev:rustyfiles:method[8][6]": {
-      "h": "97bc95966510",
-      "t": "。报告也包括较早版本。"
     },
     "rev:rustyfiles:cred[0].text": {
       "h": "5c1edfd0340e",
@@ -563,6 +535,30 @@
     "rev:rustyfiles:note:copy-move-delete": {
       "h": "cb2234eda360",
       "t": "两者都可以复制、移动、重命名和删除文件，删除的文件会移至废纸篓。在 RustyFiles 中，您可以在它的两个面板之间进行这些操作。"
+    },
+    "rev:rustyfiles:method[7][1]": {
+      "h": "eb220947eaa0",
+      "t": "其公开代码"
+    },
+    "rev:rustyfiles:method[7][2]": {
+      "h": "68b4bf723038",
+      "t": "所示。Agent-Native 安装的 1.3.0 版本使用了"
+    },
+    "rev:rustyfiles:method[7][3]": {
+      "h": "7493d3cac4dd",
+      "t": "相同的代码"
+    },
+    "rev:rustyfiles:method[7][4]": {
+      "h": "ecfa7eae9256",
+      "t": "。关于 ZIP 和漏掉文件的未解决报告是"
+    },
+    "rev:rustyfiles:method[7][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "问题 4021"
+    },
+    "rev:rustyfiles:method[7][6]": {
+      "h": "97bc95966510",
+      "t": "。报告也包括较早版本。"
     }
   }
 }

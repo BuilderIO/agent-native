@@ -667,6 +667,10 @@
     "cmp:substance-3d-painter:fb[1].q[0].source": {
       "h": "8bdfbd742036",
       "t": "GitHub，2026 年"
+    },
+    "alt:substance-3d-painter:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 正在建立木紋材質，中間連接著 Warp 和 Blend 方塊，左側是方塊庫，右下角的 3D 預覽中可以看到圓角立方體上的木紋"
     }
   }
 }

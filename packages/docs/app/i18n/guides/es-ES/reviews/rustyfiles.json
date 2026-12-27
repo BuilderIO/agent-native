@@ -161,36 +161,8 @@
       "t": "Antes de la primera prueba, varios intentos de práctica se detuvieron antes de cronometrar ninguna ronda. Uno fue porque macOS estaba ocupado con actividad de actualización de Apple, que nuestra comprobación de estabilidad considera motivo para detenerse. Esos intentos no generaron tiempos."
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "9d96a6b39597",
-      "t": "Dejamos en blanco la nota de Desarrollo de Finder. Confirmamos actualizaciones de Finder en tres de los 12 meses (febrero, septiembre y octubre de 2026) y ninguna en otros cinco (enero, abril, junio, agosto y noviembre). No pudimos determinar si Finder cambió en los cuatro restantes."
-    },
-    "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
       "t": "Última actualización: diciembre de 2026, para RustyFiles 1.3.3 en macOS 26. Agent-Native instala la versión 1.3.0.\n\nEn la versión 1.3.3, copiamos, movimos, cambiamos el nombre y comprimimos archivos, abrimos un ZIP, usamos Undo y medimos una carpeta. Las demás respuestas se basan en su documentación, su código fuente público y los informes de errores abiertos. Nuestras notas sobre Finder se basan en la guía del usuario de Mac de Apple y en informes de usuarios de Mac.\n\nTambién probamos por nuestra cuenta cuatro cosas en Finder 26.3 con macOS 26.3.1: ordenar carpetas por tamaño, abrir carpetas anidadas en columnas, asignar una etiqueta de color a un archivo y previsualizar un archivo en el escritorio y moverlo a una carpeta nueva. El 24 de diciembre de 2026, en Finder 27.3, movimos un archivo a la Papelera y encontramos otro por su nombre y por una palabra de su contenido. También escribimos la dirección de un servidor en Connect to Server, pero no nos conectamos. RustyFiles 1.3.3 omite los archivos enlazados al crear un ZIP, tal como"
-    },
-    "rev:rustyfiles:method[8][1]": {
-      "h": "eb220947eaa0",
-      "t": "su código público"
-    },
-    "rev:rustyfiles:method[8][2]": {
-      "h": "68b4bf723038",
-      "t": ". La versión de Agent-Native, la 1.3.0, tiene "
-    },
-    "rev:rustyfiles:method[8][3]": {
-      "h": "7493d3cac4dd",
-      "t": "el mismo código"
-    },
-    "rev:rustyfiles:method[8][4]": {
-      "h": "ecfa7eae9256",
-      "t": ". El informe abierto sobre los ZIP y los archivos omitidos es "
-    },
-    "rev:rustyfiles:method[8][5]": {
-      "h": "6a5b990ee0b8",
-      "t": "el problema 4021"
-    },
-    "rev:rustyfiles:method[8][6]": {
-      "h": "97bc95966510",
-      "t": ". Los informes incluyen versiones anteriores."
     },
     "rev:rustyfiles:cred[0].text": {
       "h": "5c1edfd0340e",
@@ -563,6 +535,30 @@
     "rev:rustyfiles:note:copy-move-delete": {
       "h": "cb2234eda360",
       "t": "Ambas apps copian, mueven, cambian de nombre y eliminan archivos. Los archivos eliminados van a la Papelera. En RustyFiles, estas acciones se realizan entre sus dos paneles."
+    },
+    "rev:rustyfiles:method[7][1]": {
+      "h": "eb220947eaa0",
+      "t": "su código público"
+    },
+    "rev:rustyfiles:method[7][2]": {
+      "h": "68b4bf723038",
+      "t": ". La versión de Agent-Native, la 1.3.0, tiene "
+    },
+    "rev:rustyfiles:method[7][3]": {
+      "h": "7493d3cac4dd",
+      "t": "el mismo código"
+    },
+    "rev:rustyfiles:method[7][4]": {
+      "h": "ecfa7eae9256",
+      "t": ". El informe abierto sobre los ZIP y los archivos omitidos es "
+    },
+    "rev:rustyfiles:method[7][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "el problema 4021"
+    },
+    "rev:rustyfiles:method[7][6]": {
+      "h": "97bc95966510",
+      "t": ". Los informes incluyen versiones anteriores."
     }
   }
 }

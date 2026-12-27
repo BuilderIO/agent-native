@@ -72,17 +72,10 @@ it("shows the verified minimum when missing months could change the letter", () 
   // oracle-change: Graphviz Online shipped share and presentation changes in December and March.
   expect(required("Graphviz Online").score).toBeCloseTo((100 * 2) / 12, 2);
   expect(required("Gemini").score).toBe(100);
-  // oracle-change: These records establish minimums, but the missing months could change the letter.
-  for (const [name, active, missing] of [
-    ["openDAW", 9, 3],
-    ["Mermaid Live Editor", 7, 3],
-  ] as const) {
-    const item = required(name);
-    expect(item.score).toBeNull();
-    expect(releaseSummary(item)).toBe(
-      `At least ${active} of the last 12 months had a dated release. We couldn’t find release dates for ${active + missing === 12 ? "the other " : ""}${missing} months.`,
-    );
-  }
+  // oracle-change: The editor deployed to GitHub Pages in January through November.
+  expect(required("Mermaid Live Editor").score).toBeCloseTo((100 * 11) / 12, 2);
+  // oracle-change: Production deployments confirm the three previously unknown Studio months.
+  expect(required("openDAW").score).toBe(100);
 });
 
 it("uses a dated update for supported commercial products without changing the month counts", () => {

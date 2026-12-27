@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "Der DeckCraft-Sorter ordnet erfundene Fährfolien in eine neue Reihenfolge."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "Folie 7 der NASA-Präsentation im Webeditor von DeckCraft, wobei Überschrift und Aufzählungspunkte neu umgebrochen und weiterhin lesbar sind"
     }
   }
 }

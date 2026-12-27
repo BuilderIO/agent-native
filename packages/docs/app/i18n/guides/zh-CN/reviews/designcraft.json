@@ -185,16 +185,12 @@
       "t": "**导入的 .indd 文件丢失了文字。** DesignCraft 单独的导入工具打开了我们试过的全部 4 个文件，而每个文件都丢了文字。"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "缺失字体可能导致文字大面积溢出，即使原字体和图片都已安装，框架仍可能截断文字。"
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft 还会在无警告的情况下丢弃尾注，而且无法保存回 .indd。"
+      "h": "3674253b0053",
+      "t": "缺失字体可能导致文本大范围溢出，即使已安装原始字体和图片，文本框仍可能截断文本。下图打开了一本缺少字体的 IDML 小册子，其中目录的每一行都以粉色替换显示，并标记了 78 个错误。"
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "如果您使用此页面提供的应用，请同时索要 IDML 副本。这是我们在这里验证过的格式。"
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft 还会在无警告的情况下丢弃尾注，而且无法保存回 .indd。"
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "DesignCraft 中一页 Coastal light 杂志页面，包含灯塔照片、横跨各栏的文本框轮廓，以及右侧的 Paragraph Styles 面板。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "从 InDesign 导出的 Connected Interaction Kit 小册子 PDF 的第 3 页，显示一个等宽字体的目录列表，带有红色的 Tutorial 标签和右对齐的页码。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "在 DesignCraft 中打开的同一本小册子的 IDML 文件，其中目录的每一行因缺失字体而以粉色底纹显示，以无衬线字体替换，页码被挤到右侧文本框边缘，状态栏显示 78 个错误。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML 导入"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "如果您使用此页面提供的应用，请同时索要 IDML 副本。这是我们在这里验证过的格式。"
     }
   }
 }

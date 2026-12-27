@@ -855,6 +855,14 @@
     "alt:google-chrome:app:firefox.slides[0].alt": {
       "h": "9e0136c0c178",
       "t": "Firefox unter macOS geöffnet auf der NASA-Earth-Seite, wobei der Tab „Earth“ und die Adressleiste mit science.nasa.gov über einem Foto der Erde aus dem Weltraum sichtbar sind, daneben die Worte „Earth, Your home. Our mission.“"
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "Firefox unter macOS in der Reader-Ansicht auf der Mondseite der NASA, mit den Tabs Erde, Mars und Erdmond und der Adressleiste science.nasa.gov über dem Artikel Erdmond von Caela Barry und seinen Bedienelementen für die Reader-Ansicht auf der linken Seite"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "Firefox unter macOS, geöffnet auf der Apollo-11-Seite der NASA, mit dem Tab Apollo 11 und der Adressleiste nasa.gov über den Missionsfakten und einem Foto von Buzz Aldrin auf dem Mond, der der aufgestellten US-Flagge zugewandt steht"
     }
   }
 }

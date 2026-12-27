@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "Classificador do DeckCraft organizando slides inventados de balsa em uma nova ordem."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "Slide 7 do deck da NASA no editor web do DeckCraft, com o título e os marcadores novamente quebrados em linhas e ainda legíveis"
     }
   }
 }

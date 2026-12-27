@@ -121,8 +121,8 @@ export const musescore: AppGuide = {
       kind: "images",
       id: "notation-and-parts",
       heading:
-        "Can MuseScore Studio write, play back and split parts for an ensemble?",
-      body: "**Yes, with linked parts and playback.** Note values sit along the top toolbar beside palettes for dynamics and articulations, and playback follows the score bar by bar in the opening clip.\n\nEach player also gets a linked part tab, as in the Violoncello part of Beethoven’s Grosse Fuge below, ready to export as separate PDFs, audio or MusicXML without a paid edition.",
+        "Can MuseScore Studio write, split parts and export an ensemble score?",
+      body: "**Yes, with linked parts and full export included for free.** Note values sit along the top toolbar beside palettes for dynamics and articulations, and playback follows the score bar by bar in the opening clip.\n\nEach player gets a linked part tab, and the Export dialog lets you pick the main score or individual parts as PDF, audio, MIDI or MusicXML.",
       images: [
         {
           label: "MuseScore Studio, cello part",
@@ -130,6 +130,13 @@ export const musescore: AppGuide = {
           alt: "The cello part of the Grosse Fuge in MuseScore Studio, with a tab for each of the four players",
           width: 3456,
           height: 2168,
+        },
+        {
+          label: "MuseScore Studio, Export dialog",
+          src: "/store-preview/guides/musescore/export-musescore.webp",
+          alt: "The Export dialog in MuseScore Studio for String Quartet in G, with checkboxes for the main score and each player’s part beside a Format menu listing PDF, PNG, SVG, audio, MIDI and MusicXML",
+          width: 1280,
+          height: 800,
         },
       ],
     },

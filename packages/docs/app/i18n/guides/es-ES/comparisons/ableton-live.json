@@ -672,14 +672,6 @@
       "h": "6cd49c0652e4",
       "t": "Todavía no se puede probar"
     },
-    "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "86cc64b91436",
-      "t": "Confirmamos actualizaciones de openDAW en nueve meses. No pudimos saber si los cambios de diciembre, enero y febrero llegaron a los usuarios."
-    },
-    "gr:alternatives/ableton-live:openDAW:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live es el único de estos programas que combina grabación de audio, composición de tomas y complementos VST en un solo estudio.** Los tres permiten editar notas, dibujar automatizaciones y exportar una mezcla final.\n\nopenDAW incorpora la activación de loops y la deformación de audio en el navegador, aunque la grabación solo funciona en su sitio web y no carga VST. Helio funciona en un teléfono y admite VST en un ordenador, pero trabaja con notas MIDI en lugar de grabaciones de audio."

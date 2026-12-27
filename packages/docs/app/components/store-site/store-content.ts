@@ -72,6 +72,15 @@ export const apps: App[] = [
     icon: "meetily.png",
   },
   {
+    id: "openwhispr",
+    name: "OpenWhispr",
+    category: "Audio",
+    source: "https://github.com/OpenWhispr/openwhispr",
+    url: "",
+    version: "1.12.8",
+    icon: "openwhispr.svg",
+  },
+  {
     id: "audacity",
     publisherDownload: "https://www.audacityteam.org/download/",
     name: "Audacity",
@@ -1025,6 +1034,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       height: 1250,
     },
   ],
+  openwhispr: [
+    {
+      src: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
+      width: 1280,
+      height: 800,
+    },
+    {
+      src: "/store-preview/guides/wispr-flow/openwhispr-settings.webp",
+      width: 2560,
+      height: 1600,
+    },
+  ],
   audacity: [
     {
       src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
@@ -1196,6 +1217,7 @@ export const appGroups = [
       "musescore",
       "hex",
       "meetily",
+      "openwhispr",
       "helio",
       "audacity",
       "hyperframes",

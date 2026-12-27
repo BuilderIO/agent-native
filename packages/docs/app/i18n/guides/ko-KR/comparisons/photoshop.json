@@ -747,6 +747,10 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "액션 지원 여부 확인하기"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "오른쪽 Layers 패널에 Saturn, Ice rings, Twilight sky를 포함한 이름이 지정된 열 개 레이어가 있고, 캔버스에는 보라색 산 위에 Saturn과 그 고리가 그려진 합성 Saturn 포스터가 있는 GIMP"
     }
   }
 }

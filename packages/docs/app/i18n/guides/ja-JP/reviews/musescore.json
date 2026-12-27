@@ -445,12 +445,16 @@
       "t": "MuseScore Studio で《大フーガ》のチェロパートを開いた画面。4人の奏者それぞれのタブが表示されています"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "MuseScore Studio は、アンサンブル向けに楽譜を作成し、再生し、パートを分割できるか？"
+      "h": "ae6628884416",
+      "t": "MuseScore Studio はアンサンブルの楽譜を作成し、パートを分割し、書き出すことができますか？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**はい、リンクされたパートと再生に対応しています。** 音価は上部ツールバーに沿って、強弱とアーティキュレーション用のパレットの横に配置されており、オープニングクリップでは再生が小節ごとに楽譜に追従します。\n\n各演奏者にはリンクされたパートタブも用意されています。下にある Beethoven の Grosse Fuge の Violoncello パートのように、個別の PDF、オーディオ、MusicXML として有料版なしで書き出せるようになっています。"
+      "h": "bab498728278",
+      "t": "**はい。リンクされたパートと完全な書き出し機能が無料で含まれています。** 音符の長さは、強弱記号や奏法のためのパレットの隣、上部のツールバーに沿って配置されており、オープニングクリップでは再生が楽譜を小節ごとに追います。\n\n各演奏者にはリンクされたパートタブが割り当てられ、Export ダイアログでは、メインの楽譜または個別のパートを PDF、オーディオ、MIDI、MusicXML として選択できます。"
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "MuseScore Studio の String Quartet in G 向け Export ダイアログ。メインの楽譜と各演奏者のパート向けのチェックボックスの隣に、PDF、PNG、SVG、オーディオ、MIDI、MusicXML を一覧表示する Format メニューがある"
     }
   }
 }

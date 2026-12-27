@@ -185,16 +185,12 @@
       "t": "**Los archivos .indd importados perdieron texto.** La herramienta de importación independiente de DesignCraft abrió los cuatro que probamos, y todos perdieron texto."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
-      "h": "a367b6a2c21f",
-      "t": "Las fuentes que faltan pueden provocar desbordamientos de texto generalizados, y los marcos aún pueden cortar el texto incluso cuando las fuentes y las imágenes originales están instaladas."
-    },
-    "rev:designcraft:story:open-indd.b[2].t[0]": {
-      "h": "9d65bd36ba64",
-      "t": "DesignCraft también elimina las notas finales sin avisar, y no puede guardar de nuevo en .indd."
+      "h": "3674253b0053",
+      "t": "Las fuentes que faltan pueden provocar un desbordamiento generalizado del texto, y los marcos pueden seguir cortando el texto incluso cuando las fuentes y las imágenes originales están instaladas. Más abajo, abrir un folleto IDML sin sus fuentes sustituye cada línea del índice en rosa y marca 78 errores."
     },
     "rev:designcraft:story:open-indd.b[3].t[0]": {
-      "h": "0e238a86cb4d",
-      "t": "Si usas la aplicación de esta página, pide también una copia IDML. Es el formato que verificamos allí."
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft también elimina las notas finales sin avisar, y no puede guardar de nuevo en .indd."
     },
     "rev:designcraft:story:styles.heading": {
       "h": "b92c736705f9",
@@ -487,6 +483,26 @@
     "rev:designcraft:slides[1].alt": {
       "h": "c6adb9d38739",
       "t": "Una página de revista Coastal light en DesignCraft con una foto de un faro, marcos de texto con contorno en las columnas y el panel Paragraph Styles a la derecha"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "Página 3 del PDF del folleto Connected Interaction Kit exportado desde InDesign, que muestra una lista del índice en fuente monoespaciada con etiquetas Tutorial en rojo y números de página alineados a la derecha."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "PDF de InDesign"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "El archivo IDML del mismo folleto abierto en DesignCraft, con cada línea del índice sombreada en rosa por las fuentes que faltan, sustituida en una fuente sans-serif con los números de página pegados al borde derecho del marco y 78 errores en la barra de estado."
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "Importación de IDML"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "Si usas la aplicación de esta página, pide también una copia IDML. Es el formato que verificamos allí."
     }
   }
 }

@@ -445,12 +445,16 @@
       "t": "MuseScore Studio 裡的《Grosse Fuge》大提琴分譜，四位演奏者各有一個分頁"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "1296fa99565c",
-      "t": "MuseScore Studio 能為樂團寫譜、播放和拆分分譜嗎？"
+      "h": "ae6628884416",
+      "t": "MuseScore Studio能撰寫樂譜、拆分分譜，並匯出合奏總譜嗎？"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "62a383eb145d",
-      "t": "**可以，並有連結的分譜和播放功能。** 音值沿著頂部工具列排列，旁邊是強弱記號和演奏法記號的面板，在開頭片段中，播放會逐小節跟隨樂譜。\n\n每位演奏者也會得到一個連結的分譜頁籤，例如下方 Beethoven 的 Grosse Fuge 中的 Violoncello 分譜，可以匯出為個別的 PDF、音訊或 MusicXML，無需付費版本。"
+      "h": "bab498728278",
+      "t": "**可以，而且連結分譜和完整匯出功能都免費包含在內。** 音符時值沿著頂部工具列排列，旁邊是強弱記號和演奏法記號的面板，在開頭的片段中，播放會逐小節跟隨樂譜。\n\n每位演奏者都有一個連結分譜分頁，匯出對話框讓你可以選擇將主樂譜或個別分譜匯出為PDF、音訊、MIDI或MusicXML。"
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "MuseScore Studio中《String Quartet in G》的匯出對話框，主樂譜和每位演奏者分譜的核取方塊旁邊是一個列出PDF、PNG、SVG、音訊、MIDI和MusicXML的Format選單"
     }
   }
 }

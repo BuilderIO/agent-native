@@ -664,14 +664,6 @@
       "h": "8263cdc5af0b",
       "t": "Nuestra guía de alternativas a tldraw"
     },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Confirmamos actualizaciones de Mermaid Live Editor en siete meses. No pudimos saber si los cambios de enero a marzo llegaron a los usuarios."
-    },
-    "gr:alternatives/miro:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/miro:Mermaid Live Editor:Performance.s": {
       "h": "d40c2b15478e",
       "t": "Miro guarda sus tableros en línea, así que el tiempo que se tarde también incluirá los servidores de Miro y su conexión."

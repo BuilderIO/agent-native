@@ -507,6 +507,10 @@
     "rev:deckcraft:slides[1].clip.alt": {
       "h": "c2d15887bf5c",
       "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "Diapositive 7 de la présentation NASA dans l’éditeur web de DeckCraft, avec le titre et les puces recomposés et toujours lisibles"
     }
   }
 }

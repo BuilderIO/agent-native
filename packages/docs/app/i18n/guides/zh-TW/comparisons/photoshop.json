@@ -747,6 +747,10 @@
     "cmp:photoshop:qa[4][2]": {
       "h": "5e500dbb9da0",
       "t": "查看動作支援情況"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP畫布上有一張合成的土星海報，土星及其光環懸在紫色山巒之上，右側圖層面板中有十個具名圖層，包括Saturn、Ice rings和Twilight sky"
     }
   }
 }

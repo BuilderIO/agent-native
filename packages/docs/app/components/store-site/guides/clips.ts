@@ -18,6 +18,15 @@ export const hexDictation: StudyClip = {
   alt: "Hex dictating the test passage into a blank document on Linux.",
 };
 
+export const openWhisprDictation: StudyClip = {
+  src: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.mp4?v=633209d8c5",
+  poster:
+    "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
+  width: 1280,
+  height: 800,
+  alt: "OpenWhispr dictating the test passage into a blank document on Linux.",
+};
+
 export const excalidrawPlan: StudyClip = {
   src: "/store-preview/apps/excalidraw-clip.mp4?v=be68080967",
   poster: "/store-preview/apps/excalidraw-clip.webp?v=e8ba8a33cb",

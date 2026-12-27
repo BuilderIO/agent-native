@@ -587,6 +587,10 @@
     "cmp:loom:add[0].scope": {
       "h": "8fec63f40577",
       "t": "작업당 세 번의 라운드 중앙값 · Linux · 2026년 12월 27일"
+    },
+    "alt:loom:app:cap.slides[1].alt": {
+      "h": "e5c357645983",
+      "t": "Linux에서 Cap의 Export 창이 열려 있고 파일 내보내기를 위해 색상 테스트 패턴과 MP4, 1080p, 30 FPS, Maximum quality가 선택된 모습"
     }
   }
 }

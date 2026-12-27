@@ -580,14 +580,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "我们在 7 个月内确认了 Mermaid Live Editor 的更新。我们无法确定 1 月至 3 月的变更是否已经到达用户。"
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "无公开记录"
-    },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
       "t": "添加表格可能是编辑文本，也可能是绘制形状，因此这些应用做的事情可能不同。"

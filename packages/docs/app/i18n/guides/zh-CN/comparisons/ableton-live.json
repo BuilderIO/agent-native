@@ -672,14 +672,6 @@
       "h": "6cd49c0652e4",
       "t": "还无法测试"
     },
-    "gr:alternatives/ableton-live:openDAW:Development.s": {
-      "h": "86cc64b91436",
-      "t": "我们在 9 个月内确认了 openDAW 的更新。我们无法确定 12 月、1 月和 2 月的变更是否已经到达用户。"
-    },
-    "gr:alternatives/ableton-live:openDAW:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**这里面只有 Ableton Live 能在一个工作室中同时支持录音、合并多次录音和 VST 插件。**三款应用都可以编辑音符、绘制自动化曲线并导出成品混音。\n\nopenDAW 将循环触发和音频变速功能带到了浏览器中，不过录音只能在其网站上进行，而且不支持加载 VST。Helio 可以在手机上运行，也能在电脑上托管 VST，但它处理的是 MIDI 音符，而不是录音。"

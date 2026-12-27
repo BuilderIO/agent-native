@@ -4,6 +4,8 @@ import type { Trial } from "../store-fieldwork";
 const paste = "Paste 25,000 rows of text into a blank sheet";
 const fill = "Fill one formula down 25,000 rows";
 const recalc = "Recalculate 25,000 rows after one changed value";
+const sortRows = "Sort 25,000 rows by quantity, ascending";
+const filterRows = "Filter 25,000 rows to West only";
 
 const summary =
   "**GridCraft was faster on Linux for pasting large tables, filling a column and recalculating.** The biggest wait was pasting 25,000 rows into Univer Sheets, about two seconds compared with under a second in GridCraft.";
@@ -42,6 +44,53 @@ export const univerGridcraftLinuxTrial: Trial = {
         { task: paste, ms: [838, 587, 616, 742], rounds: [1, 2, 3, 4] },
         { task: fill, ms: [651, 650, 652, 1049], rounds: [1, 2, 3, 4] },
         { task: recalc, ms: [737, 661, 655, 654], rounds: [1, 2, 3, 4] },
+      ],
+    },
+  ],
+};
+
+const calcSummary =
+  "**LibreOffice Calc was faster than Univer Sheets on Linux at every job.** Pasting 25,000 rows took Calc about 0.6 seconds against 2 seconds in Univer Sheets, filling and recalculating took over a second in Univer Sheets and were near instant in Calc, and sorting and filtering finished in a fifth of a second or less in both.";
+const calcMethod =
+  "On December 27, 2026, we timed Univer Sheets 1.7.0 (the free edition, served locally) and LibreOffice Calc 24.2.7.2 on the same Linux computer (16 cores), one app at a time in a visible window, alternating who went first. Pasting put the same 25,000 rows of text into a blank sheet. Filling copied =D2*E2*$H$1 from row 2 to row 25,001. Recalculating changed H1 from 2 to 3 and waited for three chained formula columns on all rows. Sorting ordered the table by quantity, ascending. Filtering kept West rows only (6,445 of 25,000). For filling and recalculating, the last rows were on screen when the job started, so the end shows the last row done. One ffmpeg screen recording at 30 frames a second covered both apps. The clock started at the frame where the pointer left its parking spot in the bottom-right corner, read from the recording itself. It ran from the paste, key or last click until the cell area first matched its final picture and stayed unchanged until the recording ended, at least 2 seconds later (toolbars, the formula bar and the status bar do not count). We set the match allowance below the change from one typed digit, after checking that a single digit registers in both apps and a still screen registers nothing. Times are exact to about 33 ms, one frame. Calc's text import window was clicked as soon as it appeared, with its tab settings left as they were. Each app gets a tenth of a second per job without a deduction, and a job counts only if at least one app's median was a second or more, so sorting and filtering, both under a second, do not count toward the grade. We picked paste, fill and recalculate knowing Univer Sheets' times for them from the December 26 test above. An earlier analysis of these same recordings started the clock about a second early, at a faint flicker in the first frames, which added about a second to every job in both apps. The times here were corrected by re-reading the start frame in the recordings; nothing was re-timed. An even earlier attempt the same day was thrown out before these rounds because its screenshot timer reused stale frames, so its times are not counted anywhere. We checked every result against values worked out separately, including the last row, and read the end pictures blind before decoding them. All three rounds counted in every job. None was thrown out.";
+
+export const univerCalcLinuxTrial: Trial = {
+  graded: true,
+  apart: true,
+  platform: "linux",
+  fullGroup: true,
+  gradeNotes: {
+    "Univer Sheets":
+      "This Linux grade stands beside the December 26 grade against GridCraft. Both tests used the same 25,000 rows, and the three shared jobs were picked knowing Univer Sheets' times from that earlier test.",
+    "LibreOffice Calc":
+      "LibreOffice Calc keeps the speed grade it earned on the Mac test on this page. In this Linux test it finished every job first.",
+  },
+  summary: calcSummary,
+  method: calcMethod,
+  scope:
+    "Three timed rounds of five jobs on 25,000 rows · Linux · December 27, 2026",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/office/univer-calc-linux.md",
+  images: [],
+  runs: [
+    {
+      app: "Univer Sheets",
+      tasks: [
+        { task: paste, ms: [2000, 2000, 2000], rounds: [1, 2, 3] },
+        { task: fill, ms: [1300, 1267, 1267], rounds: [1, 2, 3] },
+        { task: recalc, ms: [1300, 1333, 1333], rounds: [1, 2, 3] },
+        { task: sortRows, ms: [200, 200, 233], rounds: [1, 2, 3] },
+        { task: filterRows, ms: [133, 133, 133], rounds: [1, 2, 3] },
+      ],
+    },
+    {
+      app: "LibreOffice Calc",
+      tasks: [
+        { task: paste, ms: [600, 600, 600], rounds: [1, 2, 3] },
+        { task: fill, ms: [100, 100, 100], rounds: [1, 2, 3] },
+        { task: recalc, ms: [33, 33, 33], rounds: [1, 2, 3] },
+        { task: sortRows, ms: [67, 67, 67], rounds: [1, 2, 3] },
+        { task: filterRows, ms: [67, 33, 67], rounds: [1, 2, 3] },
       ],
     },
   ],

@@ -2174,7 +2174,7 @@ export function modImage(mod: Mod) {
   if (mod.id === "photocraft-darkroom")
     return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
-    return "/store-preview/mods/photocraft-history-wipe.webp?v=3e33b6e4da";
+    return "/store-preview/mods/photocraft-history-wipe.webp?v=07ed342f23";
   if (mod.id === "helio-custom-scale") return "/store-preview/apps/helio.webp";
   if (mod.id === "squoosh-batch-compression")
     return "/store-preview/mods/squoosh-batch-compression-detail.webp";

@@ -161,36 +161,8 @@
       "t": "第一次測試前，有幾次練習啟動在計時前就停止了，其中一次是 macOS 正忙於 Apple 更新活動，而我們的穩定性檢查會因此停止測試。這些啟動都沒有產生計時結果。"
     },
     "rev:rustyfiles:method[7][0]": {
-      "h": "9d96a6b39597",
-      "t": "我們將 Finder 的 Development 評級留空。我們確認 Finder 在 12 個月中有 3 個月有更新（2026 年 2 月、9 月和 10 月），另外 5 個月沒有更新（1 月、4 月、6 月、8 月和 11 月）。剩下的 4 個月，我們無法判斷 Finder 是否有變更。"
-    },
-    "rev:rustyfiles:method[8][0]": {
       "h": "a4c6b7062419",
       "t": "最後更新於 December 2026，適用於 macOS 26 上的 RustyFiles 1.3.3。Agent-Native 安裝的是 1.3.0。\n\n在 1.3.3 中，我們複製、移動、重新命名及壓縮檔案，開啟 ZIP、使用「復原」，並測量資料夾。其他說明來自它的文件、公開原始碼和未結案的錯誤回報；Finder 的說明則參考 Apple 的 Mac 使用手冊和 Mac 使用者回報。\n\n我們也在 macOS 26.3.1 上的 Finder 26.3 中，親自試了四件事：依大小排序檔案夾、以欄位方式開啟巢狀檔案夾、為檔案加上顏色標籤，以及在桌面預覽檔案並將它移到新檔案夾。On December 24, 2026, we used Finder 27.3 to move a file to the Trash and find another by its name and by a word inside it. We also typed a server’s address into Connect to Server, but didn’t connect. RustyFiles 1.3.3 skips linked files when it makes a ZIP, as "
-    },
-    "rev:rustyfiles:method[8][1]": {
-      "h": "eb220947eaa0",
-      "t": "其公開程式碼"
-    },
-    "rev:rustyfiles:method[8][2]": {
-      "h": "68b4bf723038",
-      "t": "所示。Agent-Native 版本 1.3.0 使用"
-    },
-    "rev:rustyfiles:method[8][3]": {
-      "h": "7493d3cac4dd",
-      "t": "相同程式碼"
-    },
-    "rev:rustyfiles:method[8][4]": {
-      "h": "ecfa7eae9256",
-      "t": "。關於 ZIP 和略過檔案的未解決回報是"
-    },
-    "rev:rustyfiles:method[8][5]": {
-      "h": "6a5b990ee0b8",
-      "t": "問題 4021"
-    },
-    "rev:rustyfiles:method[8][6]": {
-      "h": "97bc95966510",
-      "t": "。回報也涵蓋較舊版本。"
     },
     "rev:rustyfiles:cred[0].text": {
       "h": "5c1edfd0340e",
@@ -563,6 +535,30 @@
     "rev:rustyfiles:note:copy-move-delete": {
       "h": "cb2234eda360",
       "t": "兩者都能複製、移動、重新命名和刪除檔案，刪除的檔案會移到垃圾桶。在 RustyFiles 中，您可以在兩個面板之間進行這些操作。"
+    },
+    "rev:rustyfiles:method[7][1]": {
+      "h": "eb220947eaa0",
+      "t": "其公開程式碼"
+    },
+    "rev:rustyfiles:method[7][2]": {
+      "h": "68b4bf723038",
+      "t": "所示。Agent-Native 版本 1.3.0 使用"
+    },
+    "rev:rustyfiles:method[7][3]": {
+      "h": "7493d3cac4dd",
+      "t": "相同程式碼"
+    },
+    "rev:rustyfiles:method[7][4]": {
+      "h": "ecfa7eae9256",
+      "t": "。關於 ZIP 和略過檔案的未解決回報是"
+    },
+    "rev:rustyfiles:method[7][5]": {
+      "h": "6a5b990ee0b8",
+      "t": "問題 4021"
+    },
+    "rev:rustyfiles:method[7][6]": {
+      "h": "97bc95966510",
+      "t": "。回報也涵蓋較舊版本。"
     }
   }
 }

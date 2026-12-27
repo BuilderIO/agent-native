@@ -5,8 +5,8 @@
       "t": "Vikunja 評測：2027 年適合當作 Todoist 替代品嗎？"
     },
     "rev:vikunja:edition": {
-      "h": "795bee6bb713",
-      "t": "2026 年 12 月在 Mac 上使用瀏覽器測試。共用面板是在 Linux 上自行架設的 Vikunja 2.9.1 實例上查看的，使用虛構的本機帳戶；沒有分享任何專案。"
+      "h": "7ff8308ff381",
+      "t": "2026年12月在Mac的瀏覽器中，於一個自行託管的Vikunja 2.9.1實例上進行測試，使用本機虛構帳戶，包括與第二位本機使用者分享一個專案，以及建立一個唯讀分享連結。"
     },
     "rev:vikunja:intro": {
       "h": "5c7458b4abde",
@@ -49,8 +49,8 @@
       "t": "**如果您需要共用專案，而且有人能管理伺服器，或願意每月付 €10 使用 Vikunja 代管服務與家人共用，就選 Vikunja。**如果您主要用手機管理待辦事項、需要「每月第三個星期五」這類日期，或想免費開始且不必設定任何東西，就繼續用 Todoist。"
     },
     "rev:vikunja:feedback": {
-      "h": "9b644fdc8ba8",
-      "t": "我們在 Mac 上透過瀏覽器測試 Vikunja 2.9.1，使用自己的本機副本、臨時帳戶和虛構任務。我們沒有測試共用功能、付費代管服務、實際的 Todoist 帳戶、電子郵件提醒或手機應用程式。相關說明來自 Vikunja 官方頁面。CSV 檔案是我們依照 Todoist 欄位格式製作的兩列內容，不是從 Todoist 儲存的檔案。"
+      "h": "ede6e5946d1c",
+      "t": "我們在Mac的瀏覽器中使用Vikunja 2.9.1，在我們自己的本機副本上使用一次性帳戶和虛構任務進行測試，包括與第二個本機帳戶分享一個專案，以及建立一個分享連結。我們沒有試過團隊分享、付費託管、真實的Todoist帳戶、電子郵件提醒或手機應用程式。我們對這些的說明來自Vikunja自己的頁面。那個CSV檔案是我們依Todoist版式製作的兩列資料，不是Todoist儲存的檔案。"
     },
     "rev:vikunja:desc": {
       "h": "81dd4456504f",
@@ -145,12 +145,12 @@
       "t": "可以在 Vikunja 共用專案嗎？"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "7b2035d4d9a3",
-      "t": "**可以，不過 Todoist 的免費共有功能可能就足夠了。** Todoist 讓最多五個人加入五個個人專案，另外還有五個團隊專案。\n\n當你超出這個上限，或希望把工作放在自己的伺服器上時，Vikunja 就很有意義，而且在那裡，無論多少人都能免費共有。我們自己還沒有實際共有過專案。\n\n你可以與特定人員、團隊共有，或透過不需要帳戶也能使用的連結共有。你可以決定每位對象只能檢視，還是也能新增工作項目，也可以為連結設定密碼，或刪除連結來終止存取。在我們自行架設的 Linux 實例上，面板顯示使用者和團隊清單為空，而且有一個連結共有按鈕；我們沒有建立連結，也沒有真正共有任何內容。\n\n**付費託管服務會依方案拆分共有功能。** €4 方案僅能透過連結共有，而帳戶之間的共有從每月 €10 開始，最多五人。"
+      "h": "08bd07536b8e",
+      "t": "**可以，但Todoist的免費分享可能已經夠用了。** Todoist允許每個個人專案最多有五人加入，此外還有五個團隊專案。\n\n當你的需求超過這個範圍，或想把任務放在自己的伺服器上時，Vikunja就很合理，在那裡分享對任何人數都是免費的。\n\n你可以與個人分享、與團隊分享，或透過無需帳戶即可使用的連結分享。每個分享都可以設定為唯讀或可編輯，你可以直接在面板中刪除使用者或連結分享，以結束存取。\n\n**付費託管依方案區分分享方式。** €4方案只能透過連結分享，而帳戶之間的分享從每月€10起，最多可供五人使用。"
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
-      "h": "a2d53a534aab",
-      "t": "自行架設的 Vikunja 2.9.1（Linux），僅查看面板。我們虛構的 Seed swap 專案；沒有分享任何專案。"
+      "h": "f2a338d041e6",
+      "t": "在Mac上自行託管的Vikunja 2.9.1，使用本機虛構帳戶（alex和sam），處理一個合成的Neighborhood Tool Library專案。"
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
       "h": "90f93832aaad",
@@ -433,12 +433,8 @@
       "t": "Vikunja 的價格"
     },
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
-      "h": "85b25bb9b9ea",
-      "t": "Vikunja 中我們虛構的 Seed swap 專案的 Share this project 面板，使用者和團隊清單都是空的，並有一個「Create a link share」按鈕"
-    },
-    "rev:vikunja:story:sharing-in-vikunja.img[1].alt": {
-      "h": "eb537961d095",
-      "t": "Vikunja 的連結分享表單，Permission 功能表開啟並設為 Read only，另外還提供 Read & write 和 Admin，密碼欄位則是空白且非必填"
+      "h": "c1078a187efb",
+      "t": "Vikunja的「Share this project」面板，顯示一個虛構的Neighborhood Tool Library專案，以唯讀方式分享給使用者sam，並有一個設定為List view的啟用中唯讀分享連結，兩者都附有刪除按鈕"
     }
   }
 }

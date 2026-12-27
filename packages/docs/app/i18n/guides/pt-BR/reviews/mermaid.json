@@ -580,14 +580,6 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
     },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.s": {
-      "h": "ad49c514926b",
-      "t": "Confirmamos atualizações do Mermaid Live Editor em sete meses. Não foi possível saber se as mudanças de janeiro a março chegaram aos usuários."
-    },
-    "gr:reviews/mermaid:Mermaid Live Editor:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Nenhum registro público"
-    },
     "gr:reviews/mermaid:Mermaid Live Editor:Performance.s": {
       "h": "9922ce507d89",
       "t": "Adicionar uma tabela pode significar editar texto ou desenhar formas, então os apps não estariam fazendo o mesmo trabalho."

@@ -13,13 +13,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    openDAW: {
-      Development: {
-        sentence:
-          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
-        status: "No public record",
-      },
-    },
+    openDAW: {},
   },
   "alternatives/acrobat": {
     "Adobe Acrobat": {},
@@ -417,11 +411,6 @@ export const gradeReasons: Partial<
       },
     },
     muCommander: {
-      Compatibility: {
-        sentence:
-          "All ten file copies we tried in muCommander stopped partway. We don’t know why, so we haven’t graded it.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.twoRecent,
         status: "Too few reports",
@@ -583,11 +572,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/google-sheets": {
@@ -740,10 +724,6 @@ export const gradeReasons: Partial<
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
-        status: "Can't test yet",
-      },
     },
   },
   "alternatives/lucidchart": {
@@ -759,11 +739,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Adding a table means editing text, drawing shapes or changing a database model, so the apps wouldn’t be doing the same job.",
@@ -836,11 +811,6 @@ export const gradeReasons: Partial<
   },
   "alternatives/miro": {
     "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Miro keeps its boards online, so a time against it would include Miro’s servers and your connection.",
@@ -1416,10 +1386,6 @@ export const gradeReasons: Partial<
           "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence: "We didn’t time Loom with these local videos.",
-        status: "Can't test yet",
-      },
     },
   },
   "reviews/code-server": {
@@ -1701,11 +1667,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
-        status: "Not tested",
-      },
     },
   },
   "reviews/kdenlive": {
@@ -1856,11 +1817,6 @@ export const gradeReasons: Partial<
       },
     },
     "Mermaid Live Editor": {
-      Development: {
-        sentence:
-          "We confirmed updates to Mermaid Live Editor in seven months. We couldn’t tell whether the changes from January through March reached users.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
@@ -1976,13 +1932,7 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    openDAW: {
-      Development: {
-        sentence:
-          "We confirmed openDAW updates in nine months. We couldn’t tell whether the December, January and February changes reached users.",
-        status: "No public record",
-      },
-    },
+    openDAW: {},
   },
   "reviews/openpencil": {
     Figma: {
