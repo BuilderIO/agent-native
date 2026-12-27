@@ -124,7 +124,7 @@ export const onlyoffice: AppGuide = {
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
     ],
     [
-      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. The same day, we tried printing from WordCraft 0.21.0’s web edition in Agent-Native Desktop 0.2.2068 and in Chrome. Desktop Word has no Linux version from Microsoft, so Runs on Linux counts as zero for Word and leaves its Features letter unchanged.",
+      "We tested Word 16.118 ourselves on December 23, 2026 for citations, its AI writing panel, text columns and find-and-replace. On December 24, we looked for the choice of pages in the print windows of Word, ONLYOFFICE 10.0.0 and GenOffice Docs 0.15.259, without printing. In Chrome, WordCraft printed pages 2 and 3 to a PDF. A signed build of Agent-Native opened WordCraft’s PDF in Preview, but we haven’t checked printing selected pages from there. Desktop Word has no Linux version from Microsoft, so Runs on Linux counts as zero for Word and leaves its Features letter unchanged.",
     ],
   ],
   studies: {},

@@ -179,8 +179,12 @@ export const acrobatAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does printing work in PdfCraft?",
-            a: "**It depends on where you run it.** The web edition opened Chrome’s print dialog, but nothing happened when we pressed Print in Agent-Native Desktop.\n\nOne person also got color with grayscale switched on until they chose mono in the printer’s own settings, so print two real pages first.",
+            a: "**Yes. In Agent-Native, Print opens a PDF in your computer’s PDF viewer.** Choose Print there. In Chrome, use the browser’s print dialog.\n\nOne person also got color with grayscale switched on until they chose mono in the printer’s own settings, so print two real pages first.",
             sources: [
+              [
+                "How Agent-Native opens print previews",
+                "https://github.com/BuilderIO/agent-native-desktop/pull/3723",
+              ],
               [
                 "A bug report about grayscale printing",
                 "https://github.com/storytold/pdfcraft/issues/9275",
