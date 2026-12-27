@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "1つの作業につき3ラウンド · 2026年12月27日"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "この評価は、同じMac上でAgent-Native Calendarのローカル版とオンラインのGoogle Calendarを比較したものです。ホスト版は対象外です。"
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "この評価は、同じMac上でAgent-Native Calendarのローカル版とオンラインのGoogle Calendarを比較したものです。ホスト版は対象外です。"
     }
   }
 }

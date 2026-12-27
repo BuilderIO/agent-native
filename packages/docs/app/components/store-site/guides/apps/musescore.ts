@@ -96,7 +96,7 @@ export const musescore: AppGuide = {
     ],
     ["We didn’t check layout, playback or sending edits back to Sibelius."],
     [
-      "Sibelius is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Sibelius is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   credits: [

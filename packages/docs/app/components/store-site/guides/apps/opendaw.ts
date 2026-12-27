@@ -82,7 +82,7 @@ export const opendaw: AppGuide = {
     "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The edition you install with Get needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
-      "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   credits: [

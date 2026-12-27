@@ -85,8 +85,8 @@
       "t": "Ein Film über das arktische Norwegen geöffnet in EffectCraft, mit den Einstellungen eines Glüheffekts links, dem Titel über einem verschneiten Fluss und den Ebenen unten"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects ist die Referenz für sein eigenes Dateiformat, daher haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "9312a55f2b27",
+      "t": "After Effects ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",

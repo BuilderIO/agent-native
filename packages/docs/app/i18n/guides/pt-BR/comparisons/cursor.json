@@ -871,6 +871,22 @@
     "cmp:cursor:trial.gn[Cursor]": {
       "h": "094c211b181d",
       "t": "O Cursor levou 2.5 segundos para ordenar 800,000 linhas e salvar. O Zed levou 0.2. O VS Code foi praticamente tão lento quanto o Cursor nas três tarefas com arquivos grandes."
+    },
+    "cmp:cursor:add[0].scope": {
+      "h": "bbf1007bf70c",
+      "t": "Cinco rodadas em um Mac · 27 de dezembro de 2026"
+    },
+    "cmp:cursor:add[0].metric": {
+      "h": "063ed07d8416",
+      "t": "Cursor e code-server autônomo"
+    },
+    "cmp:cursor:add[0].summary": {
+      "h": "8df52c0f08a6",
+      "t": "**O Cursor concluiu todas as três edições grandes mais cedo.** Mudar um arquivo inteiro para letras maiúsculas levou cerca de metade do tempo no Cursor. Esta comparação usa o code-server autônomo. A nota do VS Code (OSS) na tabela cobre a versão dentro do Agent-Native."
+    },
+    "cmp:cursor:add[0].method": {
+      "h": "cb8df01baf99",
+      "t": "O Cursor foi executado como o aplicativo desktop Grok Build 3.36.4 desconectado em um Mac M4 com macOS 26.6.2. Executamos o code-server 4.150.0 (Code 1.150.0) diretamente no Mac, com o Chrome em execução sem janela visível. Ambos começaram com perfis novos. Uma extensão cronometrou cada comando até salvar o arquivo. Selecionamos o texto antes e verificamos cada arquivo salvo depois. Adicionamos duas rodadas porque os tempos de letras maiúsculas do Cursor variaram mais de 15%."
     }
   }
 }

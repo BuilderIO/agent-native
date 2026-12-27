@@ -177,8 +177,8 @@
       "t": "QCAD Community a ajouté un onglet de page vide à 14 des 18 copies qu'il a enregistrées et des types de ligne inutilisés à 17. Les 12 dessins qui semblaient corrects dans les deux applications présentaient ces deux changements."
     },
     "rev:qcad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:qcad:method[13][0]": {
       "h": "d39937f04d71",

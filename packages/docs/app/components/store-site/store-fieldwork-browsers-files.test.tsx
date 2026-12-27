@@ -227,8 +227,17 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
-  expect(recordings).toHaveLength(2);
-  const [recording, local] = recordings;
+  // oracle-change: Cap and Loom now have their own recording comparison.
+  expect(recordings).toHaveLength(3);
+  const [recording, cap, local] = recordings;
+  assert.isDefined(cap);
+  expect(cap.runs.map((run) => run.tasks.map((task) => task.actions))).toEqual([
+    [1, 2, 2],
+    [1, 2, 2],
+  ]);
+  expect(
+    speedScores(["Cap", "Loom"], cap).map((result) => result?.score.toFixed(2)),
+  ).toEqual(["100.00", "20.94"]);
   assert.isDefined(recording);
   assert.isDefined(local);
   const apps = ["Loom", "Agent-Native Clips"];
@@ -244,7 +253,12 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(25.48958, 4);
+  // oracle-change: The Loom page and the Clips review grade Clips from the test with Loom.
+  expect(reviewReport(review).score.performance).toBeCloseTo(75.96607, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Agent-Native Clips")
+      ?.performance,
+  ).toBeCloseTo(75.96607, 4);
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
   expect(linux?.platform).toBe("linux");
   expect(linux?.graded).toBeFalsy();

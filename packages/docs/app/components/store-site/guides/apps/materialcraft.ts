@@ -199,7 +199,7 @@ export const materialcraft: AppGuide = {
       "We didn’t score how the other seven looked inside MaterialCraft, because we hadn’t set the two apps to the same picture size or the same 3D light. That was our mistake, and we decided to leave that comparison out after seeing the readers’ answers.",
     ],
     [
-      "SBS is Designer’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",
+      "SBS is Designer’s own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Bug reports illustrate specific problems and don’t count toward user feedback grades.",

@@ -461,8 +461,8 @@
       "t": "**需要快速绘制流程图或粗略线框图，或者同事不全在 Mac 上时，切换到 Excalidraw。**\n\n**如果你主要绘制连接关系**，例如系统、路线或家谱，并且不介意输入文字，就切换到 Graphviz Online。\n\n**如果你按比例绘图**或需要在不同图层上精确摆放内容，就继续使用 OmniGraffle。这个页面上的其他应用都无法与它相比。"
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle 是其自有格式的参考标准，因此我们没有单独测试它。在总体评分中按满分计算。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",

@@ -133,8 +133,8 @@
       "t": "Contamos los datos desconocidos como ausentes y volvemos a calcular sin esas filas. Solo mostramos la puntuación más baja si la letra se mantiene y como máximo una de cada cinco filas es desconocida."
     },
     "rev:texturecraft:method[6][0]": {
-      "h": "e72f22d66856",
-      "t": "Painter es la referencia para los archivos SPP. Probamos a abrir 12 proyectos publicados con la herramienta de línea de comandos de TextureCraft 0.7.3 en Linux."
+      "h": "c0806870e001",
+      "t": "SPP es el formato propio de Painter, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta. Probamos a abrir 12 proyectos publicados con la herramienta de línea de comandos de TextureCraft 0.7.3 en Linux."
     },
     "rev:texturecraft:method[7][0]": {
       "h": "a8350b2e33b7",

@@ -101,8 +101,8 @@
       "t": "我們有關演講者視窗、講義列印、PDF 選項和字型取代的筆記，講的是 Mac 版應用程式。我們在網頁版 DeckCraft 0.20.0 中每個貼上動作都試了一次，做法是在 Mac 上以無頭 Chromium（headless Chromium）使用一個網頁來填入剪貼簿。我們沒有在 Mac 版應用程式中測試貼上。DeckCraft 0.20 只有英文選單的說明，指的是英文版。"
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目中獲得滿分。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",

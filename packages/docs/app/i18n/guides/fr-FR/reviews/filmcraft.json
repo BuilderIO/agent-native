@@ -621,8 +621,8 @@
       "t": "Dans Premiere Pro 27.0.1, nous avons essayé les sous-titres, les fichiers SRT, les commandes de couleur, les images clés, un masque sur une image et l’importation de timeline. Nous avons vérifié ses autres commandes dans les menus et la documentation."
     },
     "rev:filmcraft:method[19][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro est la référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     }
   }
 }

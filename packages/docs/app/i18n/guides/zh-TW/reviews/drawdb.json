@@ -129,8 +129,8 @@
       "t": "我們無法確認 dbdiagram.io 是否能在您自己的伺服器上執行，因此這項未給分。無論如何，它的「功能」評分都是 C。"
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "dbdiagram.io 自有格式的參考標準就是 dbdiagram.io，因此我們沒有另外測試。在「整體」評分中，此項視為滿分。"
+      "h": "26db9a1188f3",
+      "t": "dbdiagram.io 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",

@@ -177,8 +177,8 @@
       "t": "QCAD Community añadió una pestaña de página vacía a 14 de las 18 copias que guardó y tipos de línea sin usar a 17. Los 12 dibujos que se veían bien en ambas apps tenían ambos cambios."
     },
     "rev:qcad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la máxima puntuación."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:qcad:method[13][0]": {
       "h": "d39937f04d71",

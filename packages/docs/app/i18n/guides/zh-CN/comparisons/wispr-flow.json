@@ -578,12 +578,12 @@
       "t": "从停止听写到看到文字的时间"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fc48a34a1427",
-      "t": "我们停止录音后，Handy 在不到 0.4 秒内就显示了最终文字。这些评级只衡量速度。在三轮花园测试中，OpenWhispr 每次都写成“overlooking theoking the water”，而不是“overlooking the water”。我们无法登录 Wispr Flow，因此这里没有它的时间或评级。"
+      "h": "3db39b0f8b11",
+      "t": "停止录音后，Handy 在不到 0.4 秒内就显示了最终文本。Wispr Flow 在短句上花了大约半秒，每段较长的录音则花了不到一秒。速度评级仅计算释放快捷键后等待最终文本的时间，涵盖了三种不同长度的录音。在三个花园测试中，OpenWhispr 每次都把 “overlooking the water” 写成了 “overlooking theoking the water”。Handy、Hex 和 Wispr Flow 在各自的九次尝试中每次都正确识别了全部词语。OpenWhispr 的正确率为九次中的四次。"
     },
     "cmp:wispr-flow:trial.method": {
-      "h": "211ef8dfb718",
-      "t": "我们在同一台 Mac 上通过虚拟麦克风以 48 kHz 播放了相同的三段合成英文录音。Handy 0.10.3 和 Hex 3.9.1 使用了 Parakeet Unified English。OpenWhispr 1.12.8 使用了 Ribbon 1，并保持清理关闭。我们在松开停止键时开始计时，当屏幕第一帧在空白文本框中显示最终文字时停止计时。我们也检查了前一帧。每个应用都有一次排在首位。我们取每段录音三次计时中的中间值。三段录音的时长分别为 2.822、64.364 和 66.365 秒。不计录音时间。"
+      "h": "2f7d6b75c00a",
+      "t": "我们在同一台 Mac 上以 48 kHz 的采样率，通过虚拟麦克风播放了相同的三个合成英语录音。Handy 0.10.3 和 Hex 3.9.1 使用了 Parakeet Unified English。OpenWhispr 1.12.8 使用了 Ribbon 1，并关闭了清理功能。我们在释放停止键时开始计时，在第一个于空白文本字段中显示最终文本的屏幕帧处停止计时。我们还检查了前一帧。Handy、Hex 和 OpenWhispr 各有一次排名第一。我们后来在同一台 M4 Mac mini 上使用相同的录音测试了 Wispr Flow 1.6.1959。测试期间 Mac 一直保持联网。核对词语时，我们忽略了标点符号、大小写、空格，以及以数字形式写出的数字。每段录音我们使用三次计时中的中间值。这三段录音的时长分别为 2.822 秒、64.364 秒和 66.365 秒。录音时间不计入计时。"
     }
   }
 }

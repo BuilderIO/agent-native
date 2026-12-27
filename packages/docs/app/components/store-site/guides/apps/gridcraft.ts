@@ -359,7 +359,7 @@ export const gridcraft: AppGuide = {
       "The size reports describe a 74 MB file rejected because one sheet exceeded 512 MB unpacked, a 100 MB file that opened and a sheet with 8.4 million filled cells that opened. The PivotTable picture, date-field report and filtered-row report concern GridCraft 0.20.0. The picture shows the web editor. We checked the totals in the Mac app.",
     ],
     [
-      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Excel is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",

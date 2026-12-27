@@ -101,8 +101,8 @@
       "t": "Nuestras notas sobre la ventana del presentador, la impresión de folletos, las opciones de PDF y el reemplazo de fuentes se refieren a la aplicación para Mac. Probamos cada acción de pegado una vez en DeckCraft 0.20.0 en la web, usando una página web para llenar el portapapeles en Chromium sin interfaz en un Mac. No probamos el pegado en la aplicación para Mac. Los menús solo en inglés se refieren a DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint es la referencia de su propio formato, así que no lo probamos por separado. En la nota General, cuenta como puntuación máxima."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",

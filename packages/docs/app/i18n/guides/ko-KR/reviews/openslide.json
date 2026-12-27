@@ -85,16 +85,16 @@
       "t": "**에이전트와 작업하는 동안 터미널을 열어 두세요.** 이 방식으로 설정하려면 Node.js가 필요합니다. Agent-Native에서는 에이전트 패널 없이 로컬에서 편집할 수 있습니다."
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급에서는 만점을 받습니다."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",
       "t": "2026년 12월 23일, PowerPoint for Mac 16.118에서 매크로, 글꼴 변경, 유인물 인쇄를 시도했습니다. 12월 24일에는 그림과 차트를 추가해 보았습니다. Google의 PowerPoint 비교 안내를 통해 SharePoint나 OneDrive에서 여러 사람이 함께 발표 자료를 편집할 수 있음을 확인했습니다. 직접 시험해 보지는 않았습니다."
     },
     "rev:openslide:method[2][0]": {
-      "h": "8baa1ddd35dc",
-      "t": "PowerPoint 파일을 Open Slide로 가져올 방법이 없어 호환성에 0점을 줬고 전체적으로 D를 부여했습니다. 반대 방향으로는 Chrome에서 Open Slide 2.6.0의 Agent-Native 버전으로 텍스트 슬라이드 세 개를 내보내고 PowerPoint for Mac 16.118에서 텍스트 순서와 줄 바꿈을 확인했습니다. 이미지 전용 내보내기는 테스트하지 않았습니다. 별도로 Open Slide core 2.6.0과 CLI 2.0.1로 만든 여섯 장짜리 덱이 복구 안내 없이 PowerPoint for Mac 16.118에서 열렸습니다. Windows와 애니메이션, 비디오는 확인하지 않았습니다."
+      "h": "1bb809cb436c",
+      "t": "PowerPoint 파일을 Open Slide로 가져올 방법이 없어 호환성에 0점을 줬고 전체적으로 C를 부여했습니다. 반대 방향으로는 Chrome에서 Open Slide 2.6.0의 Agent-Native 버전으로 텍스트 슬라이드 세 개를 내보내고 PowerPoint for Mac 16.118에서 텍스트 순서와 줄 바꿈을 확인했습니다. 이미지 전용 내보내기는 테스트하지 않았습니다. 별도로 Open Slide core 2.6.0과 CLI 2.0.1로 만든 여섯 장짜리 덱이 복구 안내 없이 PowerPoint for Mac 16.118에서 열렸습니다. Windows와 애니메이션, 비디오는 확인하지 않았습니다."
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

@@ -81,8 +81,8 @@
       "t": "**Espere pausas quando uma música ficar grande.** Em uma música muito densa no site do openDAW, mover todas as notas para uma nova tonalidade levou vários segundos e salvar o áudio levou quase meio minuto.\n\nO gráfico mostra isso ao lado do Helio, um editor de notas gratuito que fez cada uma dessas tarefas em menos de um segundo. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site contra o Ableton Live separadamente em um Mac com 16 faixas de áudio. A nota aqui vem do teste no Linux contra o Helio."
     },
     "rev:opendaw:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "O Ableton Live é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "ffc54f2df904",
+      "t": "O Ableton Live é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",

@@ -20,7 +20,7 @@ export const chatgpt: GuideData = {
         ChatGPT:
           "This grade covers editing a draft against Open WebUI. The saved-chat test with Jan used a different Mac and different tasks.",
         "Open WebUI":
-          "Open WebUI’s grade in the main table comes from the saved-chat test with Jan.",
+          "This grade covers editing a draft against ChatGPT. The saved-chat test with Jan used a different Mac and different tasks.",
       },
       images: [],
       source:
@@ -83,7 +83,7 @@ export const chatgpt: GuideData = {
         Gemini:
           "We tested the signed-out website against Open WebUI running on the same Mac. This measures editing a draft, not how fast answers arrive.",
         "Open WebUI":
-          "The main table uses Open WebUI’s separate test against Jan.",
+          "The main table uses Open WebUI’s separate test against ChatGPT.",
       },
       source:
         "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/chatgpt-chat/gemini.md",

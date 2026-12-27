@@ -100,7 +100,7 @@ export const deckcraft: AppGuide = {
       "Our notes on the presenter window, handout printing, PDF options and font replacement refer to the Mac app. We tried each paste action once in DeckCraft 0.20.0 on the web, using a web page to fill the clipboard in headless Chromium on a Mac. We didn’t test paste in the Mac app. The English-only menus refer to DeckCraft 0.20.",
     ],
     [
-      "PowerPoint is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "PowerPoint is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "On December 23, 2026, we tried macros, changing a font and printing handouts in PowerPoint for Mac 16.118. On December 24, we added a picture and a chart there. Google’s comparison with PowerPoint confirms that people can edit a deck together on SharePoint or OneDrive. We didn’t try that ourselves.",

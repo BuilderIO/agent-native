@@ -1500,6 +1500,10 @@ const zhCN = {
     twoRecent: "我们只找到两条近期的亲身使用体验，不足以评分。",
     mobileReports:
       "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
+    newerOnComputer:
+      "关于 iPhone 和 iPad 的反馈是较早收集的。新增反馈大多是在电脑或网页上使用的体验。",
+    macLaunch: "两条负面反馈都来自在 Mac 上打不开它的用户（macOS Sequoia）。",
+    alternativeToSince2023: "它在 AlternativeTo 上的反馈来自 2023 年及以后。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
@@ -4364,9 +4368,8 @@ const zhCN = {
     notYetGraded: "尚未评分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不适用",
-    reference: "基准应用",
-    referenceNote:
-      "原应用是兼容性的评判基准，因此计算总体评分时，兼容性按满分计。我们没有单独测试它的兼容性，所以这一项不计入已测试的百分比。",
+    native: "原生格式",
+    nativeNote: "这是 {{app}} 自己的格式，因此无需评分。",
     borderline: "处于临界",
     borderlineNote:
       "{{column}}（{{app}}）：这项评分处于临界。省略一轮计时后，分数在 {{low}} 至 {{high}} 之间。",

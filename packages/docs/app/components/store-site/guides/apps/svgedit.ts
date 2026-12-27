@@ -134,7 +134,7 @@ export const svgedit: AppGuide = {
     "Most comments cover older versions, which people found handy for occasional drawings. Some found the controls awkward, and one missed tools for combining shapes.",
   method: [
     [
-      "Illustrator is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Illustrator is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We used SVG-Edit 7.5.0. Illustrator exported 21 published drawings as SVG. We opened each SVG in SVG-Edit, checked that it looked right, changed one part, saved it, and checked whether it reopened in Illustrator without a repair prompt, with the edit in place, and looking right. One drawing had already failed, so we didn’t open it in Illustrator. We didn’t count differences that Illustrator’s own version of the SVG shows too. That decided two drawings. Two different AI models compared the pictures. Where they disagreed, another reader decided, using the same model as one of the first two. We left one drawing out because it is also part of another drawing in the set, leaving 20.",

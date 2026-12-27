@@ -137,8 +137,8 @@
       "t": "La nota de Funciones de WordCraft bajó de B a C porque ahora contamos la exportación a PDF y la comparación de dos borradores como funciones parcialmente disponibles. La exportación a PDF funcionó con un documento corto en la aplicación para Mac, pero la versión web no nos dio ningún archivo. Para comparar dos borradores hace falta la aplicación de escritorio de WordCraft."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como nota máxima."
+      "h": "240adf17ba04",
+      "t": "Word es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",

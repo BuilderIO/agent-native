@@ -105,8 +105,8 @@
       "t": "Wir verwendeten DesignCraft 0.22.0 für das Web, die hier verfügbare Version. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign ist der Maßstab für sein eigenes Format, daher haben wir es nicht gesondert getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "efc4a616a151",
+      "t": "InDesign ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",

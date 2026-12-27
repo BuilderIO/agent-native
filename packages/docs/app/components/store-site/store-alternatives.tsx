@@ -133,6 +133,7 @@ import {
   developmentReasons,
   gradeColumns,
   gradeCoverage,
+  originalValues,
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -1991,7 +1992,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             (
               page.stage2?.method ??
               guideData(guide.slug)?.method ??
-              page.originalScores?.standard
+              originalValues(page.originalScores).cells[1]?.native
             )
               ?.split("\n\n")
               .map((paragraph) => (

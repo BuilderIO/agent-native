@@ -81,8 +81,8 @@
       "t": "**Rechnen Sie mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte es mehrere Sekunden, jede Note in eine neue Tonart zu verschieben, und das Speichern des Audios dauerte fast eine halbe Minute.\n\nDas Diagramm zeigt ihn neben Helio, einem kostenlosen Noten-Editor, der jede dieser Aufgaben in unter einer Sekunde erledigte. Kleinere Songs könnten schneller wirken, aber wir haben keinen solchen gemessen.\n\nWir haben die Website gemessen und Ableton Live separat auf einem Mac mit 16 Audiospuren getestet. Die Bewertung hier stammt aus dem Linux-Test gegen Helio."
     },
     "rev:opendaw:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live ist die Referenz für sein eigenes Format und wurde daher nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "ffc54f2df904",
+      "t": "Ableton Live ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",

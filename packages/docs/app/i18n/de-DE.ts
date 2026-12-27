@@ -1686,6 +1686,12 @@ const deDE = {
       "Wir haben zwei aktuelle Erfahrungsberichte gefunden, zu wenige für eine Note.",
     mobileReports:
       "{{mobile}} von {{total}} Berichten beziehen sich auf die App für iPhone und iPad.",
+    newerOnComputer:
+      "Die Berichte zu iPhone und iPad sind die älteren. Die neueren betreffen meist die Nutzung am Computer oder im Web.",
+    macLaunch:
+      "Beide negativen Berichte stammen von Leuten, deren Mac die App nicht öffnen konnte (macOS Sequoia).",
+    alternativeToSince2023:
+      "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
     noneFound:
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     designSearch:
@@ -4677,9 +4683,9 @@ const deDE = {
     notYetGraded: "Noch nicht bewertet",
     noLongerAvailable: "Nicht mehr verfügbar",
     doesNotApply: "Entfällt",
-    reference: "Referenz-App",
-    referenceNote:
-      "Die Original-App ist der Maßstab für die Kompatibilität und erhält dafür die volle Punktzahl in der Gesamtnote. Da wir die Kompatibilität nicht gesondert getestet haben, zählt sie nicht zum getesteten Anteil.",
+    native: "Natives Format",
+    nativeNote:
+      "Das ist das eigene Dateiformat von {{app}}, daher gibt es nichts zu bewerten.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",

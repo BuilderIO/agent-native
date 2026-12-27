@@ -141,8 +141,8 @@
       "t": "Wir haben nicht bewertet, wie die übrigen sieben in MaterialCraft aussahen, da wir die beiden Apps nicht auf dieselbe Bildgröße und dieselbe 3D-Beleuchtung eingestellt hatten. Das war unser Fehler. Nachdem wir die Antworten der Leser gesehen hatten, entschieden wir uns, diesen Vergleich wegzulassen."
     },
     "rev:materialcraft:method[14][0]": {
-      "h": "5cfa4bba03c8",
-      "t": "SBS ist das eigene Format von Designer, daher bewerten wir die Kompatibilität mit 100. Wir haben die Kompatibilität nicht gesondert getestet."
+      "h": "d77ce0934037",
+      "t": "SBS ist das eigene Format von Designer, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:materialcraft:method[15][0]": {
       "h": "71ca5762e775",

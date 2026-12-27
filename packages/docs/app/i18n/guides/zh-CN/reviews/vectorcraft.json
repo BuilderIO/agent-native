@@ -105,8 +105,8 @@
       "t": "**Illustrator 和 VectorCraft 打开一张细节丰富的地图速度大致相同**，SVG-Edit 慢了大约一秒。换成简单标志，差别可能就没那么明显。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 稍稍领先。"
     },
     "rev:vectorcraft:method[0][0]": {
-      "h": "4b9fcecc5b6f",
-      "t": "Illustrator 是其自有格式的参照标准，因此我们没有单独测试。总体评分按满分计算。"
+      "h": "7f3993414f0b",
+      "t": "Illustrator 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:vectorcraft:method[1][0]": {
       "h": "662ae0ae1f37",

@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "ثلاث جولات لكل مهمة · 27 ديسمبر 2026"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "تقارن هذه الدرجة بين نسخة محلية من Agent-Native Calendar وGoogle Calendar عبر الإنترنت على جهاز Mac نفسه. ولا تشمل النسخة المستضافة."
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "تقارن هذه الدرجة بين نسخة محلية من Agent-Native Calendar وGoogle Calendar عبر الإنترنت على جهاز Mac نفسه. ولا تشمل النسخة المستضافة."
     }
   }
 }

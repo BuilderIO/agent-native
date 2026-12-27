@@ -1631,6 +1631,11 @@ const koKR = {
       "최근 직접 사용한 후기가 두 건뿐이라 등급을 매기기에 부족했습니다.",
     mobileReports:
       "후기 {{total}}개 중 {{mobile}}개는 iPhone 및 iPad 앱에 관한 내용입니다.",
+    newerOnComputer:
+      "iPhone과 iPad에 관한 후기는 이전에 수집한 것입니다. 새로 추가한 후기는 대부분 컴퓨터나 웹에서 사용한 경험입니다.",
+    macLaunch:
+      "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
+    alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
@@ -4566,9 +4571,8 @@ const koKR = {
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
-    reference: "기준 앱",
-    referenceNote:
-      "원본 앱이 호환성의 기준이므로 종합 등급을 계산할 때 호환성에 만점을 줍니다. 호환성을 따로 테스트하지 않았으므로 테스트한 비율에는 포함하지 않습니다.",
+    native: "네이티브 형식",
+    nativeNote: "{{app}}의 자체 형식이므로 평가할 대상이 없습니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",

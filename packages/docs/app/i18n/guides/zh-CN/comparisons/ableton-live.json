@@ -449,8 +449,8 @@
       "t": "**如果你用内置音色制作节拍和编曲、教音乐，或想在浏览器中打开工作室，请选择 openDAW。**\n\n**如果你习惯先写旋律，再考虑制作，请选择 Helio。**\n\n**如果你需要合并人声的多次录音，或在舞台上依赖 VST 乐器，请继续使用 Ableton Live。**这两款免费应用都无法打开 Live Set。"
     },
     "cmp:ableton-live:method": {
-      "h": "19443d436102",
-      "t": "Ableton Live 是其自身格式的参照标准，因此我们没有单独测试它。在“总体”中它计满分。\n\nHelio 没有“开发活跃度”评级，因为无法核实其更新列表中各版本的发布日期。\n\nHelio 3.18 的代码中没有 Live Set 读取器。在 Mac 上选择 Live 9.1.5 的空 Set 会把我们带回 Studio，而不打开项目。同一命令打开了我们制作的一个 MIDI 文件。openDAW 也无法打开 Live Set。\n\nAbleton Live、openDAW 和 Helio 按各自能力、用户评价、价格和开发活跃度进行了对比。功能依据源代码和厂商帮助页面核查。\n\n反馈得分需要 3 份一手报告。缺陷跟踪器吸引的是遇到问题的人，因此引用但永不计分。"
+      "h": "a98b04719ffb",
+      "t": "Ableton Live 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nHelio 没有“开发活跃度”评级，因为无法核实其更新列表中各版本的发布日期。\n\nHelio 3.18 的代码中没有 Live Set 读取器。在 Mac 上选择 Live 9.1.5 的空 Set 会把我们带回 Studio，而不打开项目。同一命令打开了我们制作的一个 MIDI 文件。openDAW 也无法打开 Live Set。\n\nAbleton Live、openDAW 和 Helio 按各自能力、用户评价、价格和开发活跃度进行了对比。功能依据源代码和厂商帮助页面核查。\n\n反馈得分需要 3 份一手报告。缺陷跟踪器吸引的是遇到问题的人，因此引用但永不计分。"
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",
@@ -589,8 +589,8 @@
       "t": "我们在 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 机器（8 核、32 GB 内存、无显卡）上，对 Helio 3.18（官方 GitHub 3.18 发布中的 Linux 原生桌面版本）和 openDAW Studio（在 Chrome for Testing 159.0.8154.112 中运行的网页发布版 fd15acfc-48b9-4f13-b96c-326309ab7083）进行了计时。Helio 通过本地 48 kHz 虚拟 JACK 服务器渲染音频。两个应用使用同一个自制 CC0 Format 0 MIDI 文件（24,000 个音符，排列成 2,000 个十二音符和弦，120 BPM，长 125 秒）和同一个自制 3 KB CC0 正弦波 SoundFont，在计时开始前将其加载到每个应用内置的 SoundFont 播放器中。每个应用以交替顺序各运行三项任务三遍，每次只打开一个应用并使用全新配置文件，取中间的那次耗时。每项任务每个应用有十分之一秒不扣分，且只有至少一个应用耗时一秒或以上时，这项任务才计入评分。导入的计时从确认 MIDI 文件开始，到钢琴卷帘停止变化两秒为止；在 openDAW 中，第一项任务还包括打开音符编辑器，因此这里加上了导入到时间线的等待时间，以及双击区域标题打开音符编辑器后的等待时间。移调时，两个应用都加上 Ctrl+A 的等待时间和按上方向键的等待时间，直到钢琴卷帘停止变化两秒为止。导出时，两个应用都计时音频合成和把 24 MB WAV 文件写入磁盘的时间，不计在文件对话框中导航的时间：在 Helio 中，从点击 Render 开始，到 WAV 文件停止变化为止；在 openDAW 中，从点击 Export 开始，到 Save 按钮出现为止，再加上在保存窗口中按 Return 后，到 WAV 文件停止变化为止。我们在没有显卡的 Linux 上进行了测试。Helio 在桌面操作系统上默认使用软件渲染，openDAW 的时间线、钢琴卷帘、MIDI 编辑和离线 WAV 混音则运行在 2D canvas 和 CPU 音频上，而不是 WebGL2。Ableton Live 不在这次 Linux 测试范围内。Helio 默认的 SoundFont 增益导出的歌曲比 openDAW 的更响，削波也更多。这项测试只涵盖同一份合成谱面上的三项 MIDI 和 SoundFont 任务；现场录音、音频拉伸、VST 插件和多轨混音没有计时。"
     },
     "cmp:ableton-live:trial.gn[Ableton Live]": {
-      "h": "13ad4ae46aca",
-      "t": "我们在 Mac 上对 Ableton Live 和 openDAW 进行了计时，共 16 条音轨。openDAW 的评级沿用它在 Linux 上与 Helio 进行 MIDI 测试时的评级。"
+      "h": "faa19bfab688",
+      "t": "该评分在 Mac 上用 16 条音轨比较 Ableton Live 和 openDAW。Helio 的评分则是在 Linux 上的 MIDI 任务中与 openDAW 比较得出的。"
     },
     "cmp:ableton-live:trial.gn[openDAW]": {
       "h": "d2e332b477d8",

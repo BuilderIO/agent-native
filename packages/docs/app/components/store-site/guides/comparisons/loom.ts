@@ -1,10 +1,25 @@
+import { capRecordingTrial } from "../loom-cap";
 import { linuxTrial } from "../loom-linux";
 import { videoTrial, recordingTrial, localRecordingTrial } from "../loom-video";
 import type { GuideData } from "./types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const loom: GuideData = {
-  trial: videoTrial,
-  additionalTrials: [linuxTrial, recordingTrial, localRecordingTrial],
+  trial: {
+    ...videoTrial,
+    separateGradeSources: {
+      shared: "Loom",
+      other: "Agent-Native Clips",
+      extra: "Cap",
+      sentence:
+        "Loom’s table grade covers recording against Clips. Cap recorded locally, while Loom uploaded the video. Their head-to-head results appear separately.",
+    },
+  },
+  additionalTrials: [
+    linuxTrial,
+    recordingTrial,
+    capRecordingTrial,
+    localRecordingTrial,
+  ],
   slug: "loom",
   grid: {
     apps: ["Loom", "Agent-Native Clips", "Cap"],

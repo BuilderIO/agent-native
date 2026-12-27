@@ -105,8 +105,8 @@
       "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit,** die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte eine Ebenen-PSD außerdem schneller, um weniger als eine halbe Sekunde pro Aufgabe."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop ist der Maßstab für das eigene Format. Deshalb haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",

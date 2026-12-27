@@ -141,8 +141,8 @@
       "t": "As fontes de feedback dos usuários de cada app estão listadas nos respectivos relatórios."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "O OmniGraffle é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "c1c50eeefd0e",
+      "t": "O OmniGraffle é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",

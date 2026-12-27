@@ -117,7 +117,7 @@ export const wordcraft: AppGuide = {
       "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
     ],
     [
-      "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",

@@ -181,7 +181,7 @@ export const texturecraft: AppGuide = {
       "We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown.",
     ],
     [
-      "Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
+      "SPP is Painter’s own format, so its Compatibility says Native. Overall leaves it out. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
     ],
     ["It rejected all 12. We didn’t repeat this test in the web edition."],
     [

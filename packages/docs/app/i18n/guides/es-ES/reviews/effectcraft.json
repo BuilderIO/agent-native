@@ -85,8 +85,8 @@
       "t": "Una película sobre la Noruega ártica abierta en EffectCraft, con los ajustes de un efecto de resplandor a la izquierda, el título sobre un río nevado y las capas en la parte inferior"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
+      "h": "9312a55f2b27",
+      "t": "After Effects es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",

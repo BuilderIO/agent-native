@@ -1514,6 +1514,10 @@ const messages = {
     twoRecent: "我們只找到兩則近期的親身使用心得，不足以評分。",
     mobileReports:
       "這 {{total}} 則心得中有 {{mobile}} 則來自 iPhone 和 iPad 版使用者。",
+    newerOnComputer:
+      "關於 iPhone 和 iPad 的回饋是較早收集的。新增的回饋大多是在電腦或網頁上使用的心得。",
+    macLaunch: "兩則負面回饋都來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
+    alternativeToSince2023: "它在 AlternativeTo 上的回饋來自 2023 年及之後。",
     noneFound: "我們沒有找到可供評分的親身使用心得。",
     designSearch:
       "我們沒有找到 Agent-Native 團隊以外的使用者近期分享的親身使用心得。",
@@ -4381,9 +4385,8 @@ const messages = {
     notYetGraded: "尚未評分",
     noLongerAvailable: "不再提供",
     doesNotApply: "不適用",
-    reference: "基準應用程式",
-    referenceNote:
-      "原版應用程式是相容性的評比基準，因此計算整體評分時，相容性以滿分計。我們沒有另外測試它的相容性，所以這一項不列入已測試的百分比。",
+    native: "原生格式",
+    nativeNote: "這是 {{app}} 自己的格式，因此無需評分。",
     borderline: "臨界",
     borderlineNote:
       "{{column}}（{{app}}）：這項評分處於臨界。略去一輪後，分數介於 {{low}} 至 {{high}} 之間。",

@@ -141,8 +141,8 @@
       "t": "Les sources d’avis des utilisateurs de chaque application sont indiquées avec leurs rapports."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
