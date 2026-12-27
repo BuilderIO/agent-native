@@ -127,7 +127,6 @@ it("shows the Mac grades on the Typora guide and Zettlr review, and the Linux gr
     "Zettlr",
   ]);
   expect(marktextReport.trials[0]?.platform).toBe("linux");
-  // The page must explain the Linux times with the Linux method, not Typora's Mac one.
   expect(marktext.performanceText?.method).toContain("Ubuntu");
   expect(marktext.performanceText?.limits).toContain("on Linux");
   const zettlr = reviewFor("zettlr");

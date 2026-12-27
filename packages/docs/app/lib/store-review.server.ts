@@ -72,8 +72,6 @@ export function reviewReport(review: AppGuide) {
   if (!guide) throw new Error("Missing comparison: " + review.original);
   const scores = guideScores(guide, review);
   const { rows, originalScores } = scores;
-  // The Typora guide shows only its Mac test. MarkText was timed on Linux, so
-  // its review brings that test along.
   const linux =
     review.id === "marktext"
       ? storeFieldwork("en-US", "marktext")?.trial

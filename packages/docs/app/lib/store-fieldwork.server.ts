@@ -8162,8 +8162,6 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
     }
   }
   if (locale === "en-US" && slug === "marktext") {
-    // The Linux test's home, so other pages can borrow its grades. No guide
-    // uses this slug, so it makes no page of its own.
     return { trial: marktextZettlrTrial, feedback: [] };
   }
   const own = locale === "en-US" ? guideData(slug) : undefined;

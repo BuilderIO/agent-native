@@ -333,7 +333,6 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   assert.isDefined(zettlrReview);
   const zettlrRows = guideScores(guide, zettlrReview).rows;
   expect(letter(zettlrRows, "Zettlr")).toBe("A");
-  // The original's own letter comes from the same trial scores.
   const macScores = speedScores(
     ["Typora", "Zettlr"],
     storeFieldwork("en-US", "typora")?.trial,
@@ -348,7 +347,6 @@ it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the Mark
   expect(performance(marktextRows, "Zettlr")).toBeCloseTo(34.4, 1);
   expect(letter(marktextRows, "Zettlr")).toBe("D");
   expect(performance(marktextRows, "Typora")).toBeNull();
-  // Borrowed grades elsewhere keep theirs.
   const docsGuide = alternatives.find(({ slug }) => slug === "google-docs");
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);

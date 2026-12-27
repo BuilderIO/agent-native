@@ -280,9 +280,6 @@ function feedbackSource(
 
 // Recompute from the complete source test, including its other participants.
 function sharedSpeed(slug: string, name: string, reviewId?: string) {
-  // On the MarkText review, both apps keep their grades from the Linux test
-  // with Zettlr under the marktext slug. Typora wasn't in that test, so it
-  // has no grade there.
   if (slug === "typora" && reviewId === "marktext") {
     if (name === "MarkText")
       return {
