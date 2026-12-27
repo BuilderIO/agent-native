@@ -877,12 +877,12 @@
       "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Aucune liste de requêtes concernées trouvée"
+      "h": "64f92b8f34cd",
+      "t": "N’a signalé aucun de nos deux fichiers SQL"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Recherchez vous-même l'ancien nom dans vos requêtes SQL enregistrées**."
+      "h": "16c8b92ff40f",
+      "t": "**Recherchez vous-même l'ancien nom dans vos requêtes SQL enregistrées**. Quand nous avons renommé une colonne, DBeaver Community 26.3.1 n’a signalé aucun des deux fichiers SQL ouverts."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

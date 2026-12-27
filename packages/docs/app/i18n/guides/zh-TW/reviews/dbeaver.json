@@ -877,12 +877,12 @@
       "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "未提供受影響查詢的清單"
+      "h": "64f92b8f34cd",
+      "t": "未列出我們的兩個 SQL 檔案"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "請自行**在已儲存的 SQL 中搜尋舊名稱**。"
+      "h": "16c8b92ff40f",
+      "t": "請自行**在已儲存的 SQL 中搜尋舊名稱**。我們重新命名欄位時，DBeaver Community 26.3.1 沒有指出開啟的兩個 SQL 檔案中的任何一個。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

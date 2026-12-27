@@ -877,12 +877,12 @@
       "t": "DBeaver 유료 에디션에서만 제공되는 기능은 DBeaver Community에서 0.5점으로 계산했습니다."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "영향받는 쿼리 목록 없음"
+      "h": "64f92b8f34cd",
+      "t": "SQL 파일 2개를 알려 주지 않음"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**저장된 SQL에서 이전 이름을 직접 검색**해야 합니다."
+      "h": "16c8b92ff40f",
+      "t": "**저장된 SQL에서 이전 이름을 직접 검색**해야 합니다. 열 이름을 바꿨을 때 DBeaver Community 26.3.1은 열려 있던 SQL 파일 2개 중 어느 것도 알려 주지 않았습니다."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

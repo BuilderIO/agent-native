@@ -93,8 +93,8 @@ export const dbeaver: AppGuide = {
         {
           app: "Saved SQL after a column rename",
           cells: [
-            { status: "unknown", text: "No affected-queries list found" },
-            "**Search your saved SQL for the old name** yourself.",
+            { status: "missing", text: "Didn’t list our two SQL files" },
+            "**Search your saved SQL for the old name** yourself. When we renamed a column, DBeaver Community 26.3.1 named neither of the two SQL files we had open.",
           ],
         },
       ],

@@ -877,12 +877,12 @@
       "t": "在 DBeaver 中仅限付费版提供的每项功能，DBeaver Community 版得半分。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "未找到受影响查询的列表"
+      "h": "64f92b8f34cd",
+      "t": "未列出我们的两个 SQL 文件"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "需要你**自己在已保存的 SQL 中搜索旧名称**。"
+      "h": "16c8b92ff40f",
+      "t": "需要你**自己在已保存的 SQL 中搜索旧名称**。我们重命名一列时，DBeaver Community 26.3.1 没有指出打开的两个 SQL 文件中的任何一个。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

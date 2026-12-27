@@ -877,12 +877,12 @@
       "t": "DBeaverの有償エディションでのみ利用できる機能は、DBeaver Communityに対して0.5点として計算しています。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "影響を受けるクエリの一覧が見つかりません"
+      "h": "64f92b8f34cd",
+      "t": "2 つの SQL ファイルは示されなかった"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**保存済みのSQLから古い名前を自分で検索してください**。"
+      "h": "16c8b92ff40f",
+      "t": "**保存済みのSQLから古い名前を自分で検索してください**。列名を変更しても、DBeaver Community 26.3.1 は開いていた 2 つの SQL ファイルのどちらも示しませんでした。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

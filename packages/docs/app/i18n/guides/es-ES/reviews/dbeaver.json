@@ -877,12 +877,12 @@
       "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "No se encontró ninguna lista de consultas afectadas"
+      "h": "64f92b8f34cd",
+      "t": "No señaló nuestros dos archivos SQL"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Busca el nombre antiguo en tu SQL guardado** por tu cuenta."
+      "h": "16c8b92ff40f",
+      "t": "**Busca el nombre antiguo en tu SQL guardado** por tu cuenta. Al renombrar una columna, DBeaver Community 26.3.1 no señaló ninguno de los dos archivos SQL que teníamos abiertos."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
