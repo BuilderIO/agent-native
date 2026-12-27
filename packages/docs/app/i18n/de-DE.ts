@@ -696,6 +696,15 @@ const deDE = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Diktiere eine Nachricht oder einen Entwurf auf einem Mac mit Apple silicon unter macOS 15 oder neuer.\n\nWenn du Hex zum ersten Mal öffnest, werden automatisch mehr als 730 MB an Modellen zur Sprach- und Textbereinigung heruntergeladen. Die 49.8 MB große App ist separat. Sobald die Modelle bereit sind, kannst du offline diktieren.\n\nDie Demo zeigt Hex auf Linux.",
+        features: {
+          "0": "Diktierten Text an der Cursorposition einfügen",
+          "1": "Füllwörter entfernen",
+          "2": "Namen zu deinem Wortschatz hinzufügen",
+        },
+      },
       opendesign: {
         overview:
           "Prüfe einen Prototyp in einer lokalen Version von OpenDesign und stelle Fragen zu einzelnen Elementen.",
@@ -1345,6 +1354,7 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
+      hex: "Sprache offline mit Hex in Text umwandeln.",
       opendesign: "Hefte Feedback an einzelne Teile eines Prototyps.",
       pireel:
         "Schneide Clips zu, füge Untertitel hinzu und exportiere ein MP4.",

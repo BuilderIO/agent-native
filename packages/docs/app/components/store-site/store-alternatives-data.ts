@@ -71,6 +71,7 @@ function buildComparisons() {
         .replace(/^(Adobe|Microsoft) /, "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
+    if (comparesStoreEdition(slug, app.id)) return;
     const guide = byProduct.get(slug);
     if (!guide) {
       byProduct.set(slug, { name, apps: [app] });
@@ -185,15 +186,34 @@ export function guideAppNames(
     .join(", ");
 }
 
+export function storeEdition(outside: OutsideApp) {
+  return storeApps.find(
+    (app) => app.id === outside.id && app.source === outside.href,
+  );
+}
+
+function comparesStoreEdition(slug: string, id: string) {
+  const outside = alternativesGuide(slug)?.outside?.find(
+    (entry) => entry.id === id,
+  );
+  return outside && storeEdition(outside);
+}
+
 export function alternativesForApp(id: string, locale: string) {
-  return alternatives.filter((guide) =>
-    guideApps(guide, locale).some((app) => app.id === id),
+  return alternatives.filter(
+    (guide) =>
+      guideApps(guide, locale).some((app) => app.id === id) ||
+      comparesStoreEdition(guide.slug, id),
   );
 }
 
 /** Product names that find an app in search, whether or not a guide lists it. */
 export function alternativeNames(id: string) {
   return alternatives
-    .filter(({ apps, cover }) => [cover, ...apps].some((app) => app.id === id))
+    .filter(
+      ({ apps, cover, slug }) =>
+        [cover, ...apps].some((app) => app.id === id) ||
+        comparesStoreEdition(slug, id),
+    )
     .map(({ name }) => name);
 }

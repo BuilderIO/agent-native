@@ -697,6 +697,15 @@ const esES = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dicta un mensaje o un borrador en un Mac con Apple silicon con macOS 15 o posterior.\n\nLa primera vez que abres Hex, se descargan automáticamente más de 730 MB de modelos de limpieza de voz y texto. La aplicación de 49.8 MB es independiente. Una vez que los modelos estén listos, puedes dictar sin conexión.\n\nLa demo muestra Hex en Linux.",
+        features: {
+          "0": "Pega el texto dictado en el cursor",
+          "1": "Elimina las palabras de relleno",
+          "2": "Añade nombres a tu vocabulario",
+        },
+      },
       opendesign: {
         overview:
           "Revisa un prototipo en una versión local de OpenDesign y deja preguntas en cada elemento.",
@@ -1343,6 +1352,7 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
+      hex: "Convierte voz a texto sin conexión con Hex.",
       opendesign: "Fija comentarios en partes concretas de un prototipo.",
       pireel: "Recorta clips, añade subtítulos y exporta un MP4.",
       presenton:

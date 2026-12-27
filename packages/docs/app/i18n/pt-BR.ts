@@ -695,6 +695,15 @@ const ptBR = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dite uma mensagem ou um rascunho em um Mac com Apple silicon executando macOS 15 ou posterior.\n\nNa primeira vez que você abre o Hex, mais de 730 MB de modelos de limpeza de fala e texto são baixados automaticamente. O aplicativo de 49.8 MB é separado. Quando os modelos estiverem prontos, você pode ditar offline.\n\nA demo mostra o Hex no Linux.",
+        features: {
+          "0": "Cole o texto ditado no cursor",
+          "1": "Remova palavras de preenchimento",
+          "2": "Adicione nomes ao seu vocabulário",
+        },
+      },
       opendesign: {
         overview:
           "Revise um protótipo em uma versão local do OpenDesign e faça perguntas sobre cada elemento.",
@@ -1339,6 +1348,7 @@ const ptBR = {
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     craftTagline: "Alternativa de código aberto ao {{product}}",
     summaries: {
+      hex: "Transforme fala em texto offline com o Hex.",
       opendesign: "Fixe comentários em partes específicas de um protótipo.",
       pireel: "Apare clipes, adicione legendas e exporte um MP4.",
       presenton:

@@ -683,6 +683,15 @@ const koKR = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "macOS 15 이상을 실행하는 Apple silicon Mac에서 메시지나 초안을 받아쓰세요.\n\nHex를 처음 열면 730 MB가 넘는 음성 및 텍스트 정리 모델이 자동으로 다운로드됩니다. 49.8 MB 앱은 별도입니다. 모델이 준비되면 오프라인으로 받아쓸 수 있습니다.\n\n데모는 Linux에서 Hex를 보여줍니다.",
+        features: {
+          "0": "받아쓴 텍스트를 커서 위치에 붙여넣기",
+          "1": "군더더기 단어 제거",
+          "2": "어휘에 이름 추가",
+        },
+      },
       opendesign: {
         overview:
           "로컬 버전의 OpenDesign에서 프로토타입을 검토하고 각 요소에 질문을 남길 수 있습니다.",
@@ -1318,6 +1327,7 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
       opendesign: "프로토타입의 특정 부분에 의견을 남기세요.",
       pireel: "클립을 다듬고 자막을 넣어 MP4로 내보내세요.",
       presenton: "직접 또는 원하는 AI 모델로 슬라이드 초안을 만드세요.",

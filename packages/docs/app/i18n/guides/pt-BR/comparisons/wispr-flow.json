@@ -138,8 +138,8 @@
       "t": "**Um novo parágrafo falado continua como palavras.** “New paragraph” foi digitado em vez de começar um novo parágrafo."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "ff45bb6f272f",
-      "t": "**A primeira execução baixa 731 MB sem perguntar.** O Hex baixou o Parakeet Unified English na primeira inicialização, 734 MB com os arquivos de detecção e limpeza dele."
+      "h": "96a3c6d60ea0",
+      "t": "**Na primeira vez que você abre o Hex, mais de 730 MB de modelos de limpeza de fala e texto são baixados automaticamente.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "combina com você se você quer ditado offline que cola no seu cursor com palavras de preenchimento removidas; verifique os nomes que ele escreve, mesmo os que você adicionou ao vocabulário dele"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "9d9424c10453",
-      "t": "Grátis e de código aberto (MIT). A primeira execução baixa um modelo de fala de 731 MB."
+      "h": "2c3d57d5721c",
+      "t": "Gratuito e de código aberto (MIT). O Hex baixa automaticamente modelos de limpeza de fala e texto na primeira abertura."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",
@@ -474,8 +474,8 @@
       "t": "**Ele colou no cursor e removeu nossas palavras de preenchimento.** No nosso teste no Linux, o Hex entregou texto em um documento em branco e em um rascunho não enviado, tirou “um” e “you know”, e continuou funcionando igual offline."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "9a571ada5d0a",
-      "t": "**Ele errou o nome sempre, e a primeira execução baixa 731 MB.** Nossa voz sintética diz Priya como pree-ya, adicionar o nome ao vocabulário dele não mudou nada, e um novo parágrafo falado continuou como palavras."
+      "h": "c77743198fda",
+      "t": "**Ele errou o nome todas as vezes no Linux.** Nossa voz sintética diz Priya como pree-ya, adicionar o nome ao seu vocabulário não mudou nada, e um novo parágrafo falado permaneceu como palavras."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "515195e5670c",
@@ -498,8 +498,8 @@
       "t": "**Ele colou no cursor offline, com as palavras aparecendo enquanto você fala.** No nosso teste no Linux, o OpenWhispr entregou texto em um documento em branco e em um rascunho não enviado na rota no dispositivo dele, e continuou funcionando igual offline."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "78c497f7977c",
-      "t": "**A limpeza fica desligada por padrão, e o dicionário dele não pode guiar o modelo padrão.** As palavras de preenchimento ficaram no nosso teste, o nome saiu errado em toda tentativa, e a formatação falada continuou como palavras."
+      "h": "d1bf8d983543",
+      "t": "**A limpeza está desativada por padrão e seu dicionário não pode orientar o modelo padrão.** As palavras de preenchimento permaneceram no nosso teste, o nome saiu errado em todas as tentativas e a formatação falada permaneceu como palavras. Verifique a sincronização das legendas em relação ao áudio. Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os primeiros três segundos."
     },
     "cmp:wispr-flow:fb[3].take": {
       "h": "9a92125c838b",
@@ -564,6 +564,10 @@
     "cmp:wispr-flow:qa[4][2]": {
       "h": "4f3971a8c233",
       "t": "Preços do Wispr Flow"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "d9cd975794a8",
+      "t": "**Verifique a sincronização das legendas em relação ao áudio.** Quando importamos um clipe de 10.7 segundos com o Ribbon, o OpenWhispr 1.12.8 exportou uma única legenda SRT cobrindo apenas os primeiros três segundos."
     }
   }
 }

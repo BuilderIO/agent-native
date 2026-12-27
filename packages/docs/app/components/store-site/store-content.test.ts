@@ -69,6 +69,7 @@ describe("Store categories", () => {
     expect(mixApps(appsInGroup("media")).map((app) => app.id)).toEqual([
       "opendaw",
       "musescore",
+      "hex",
       "helio",
       "audacity",
       "filmcraft",

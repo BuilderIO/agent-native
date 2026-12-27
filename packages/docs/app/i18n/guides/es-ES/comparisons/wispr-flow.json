@@ -138,8 +138,8 @@
       "t": "**Un nuevo párrafo hablado se queda en palabras.** \"New paragraph\" se escribió en lugar de empezar un nuevo párrafo."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
-      "h": "ff45bb6f272f",
-      "t": "**La primera ejecución descarga 731 MB sin preguntar.** Hex descargó Parakeet Unified English en el primer inicio, 734 MB con sus archivos de detección y limpieza."
+      "h": "96a3c6d60ea0",
+      "t": "**La primera vez que abres Hex, se descargan automáticamente más de 730 MB de modelos de limpieza de voz y texto.**"
     },
     "alt:wispr-flow:app:hex.rev.bad[3]": {
       "h": "d9cbac461c9b",
@@ -382,8 +382,8 @@
       "t": "te conviene si quieres dictado sin conexión que pegue en tu cursor con las muletillas eliminadas; comprueba los nombres que escribe, incluso los que añadiste a su vocabulario"
     },
     "orig:wispr-flow:ch[0].free": {
-      "h": "9d9424c10453",
-      "t": "Gratis y de código abierto (MIT). La primera ejecución descarga un modelo de voz de 731 MB."
+      "h": "2c3d57d5721c",
+      "t": "Gratuito y de código abierto (MIT). Hex descarga automáticamente modelos de limpieza de voz y texto al abrirlo por primera vez."
     },
     "orig:wispr-flow:ch[0].src": {
       "h": "426df2a93f3e",
@@ -474,8 +474,8 @@
       "t": "**Pegó en el cursor y eliminó nuestras muletillas.** En nuestra prueba en Linux Hex entregó texto en un documento en blanco y un borrador sin enviar, quitó \"um\" y \"you know\", y siguió funcionando igual sin conexión."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "9a571ada5d0a",
-      "t": "**Se equivocó en el nombre cada vez, y la primera ejecución descarga 731 MB.** Nuestra voz sintética dice Priya como pree-ya, añadir el nombre a su vocabulario no cambió nada y un nuevo párrafo hablado se quedó como palabras."
+      "h": "c77743198fda",
+      "t": "**Escribió mal el nombre cada vez en Linux.** Nuestra voz sintética dice Priya como pree-ya, añadir el nombre a su vocabulario no cambió nada, y un nuevo párrafo hablado permaneció como palabras."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "515195e5670c",
@@ -498,8 +498,8 @@
       "t": "**Pegó en el cursor sin conexión, con las palabras visibles mientras hablas.** En nuestra prueba en Linux OpenWhispr entregó texto en un documento en blanco y un borrador sin enviar en su ruta en el dispositivo, y siguió funcionando igual sin conexión."
     },
     "cmp:wispr-flow:fb[3].miss": {
-      "h": "78c497f7977c",
-      "t": "**La limpieza está desactivada por defecto, y su diccionario no puede guiar al modelo predeterminado.** Las muletillas se quedaron en nuestra prueba, el nombre salió mal en cada intento y el formateo hablado se quedó como palabras."
+      "h": "d1bf8d983543",
+      "t": "**La limpieza está desactivada de forma predeterminada y su diccionario no puede guiar el modelo predeterminado.** Las muletillas permanecieron en nuestra prueba, el nombre salió mal en cada intento y el formato hablado permaneció como palabras. Comprueba la sincronización de los subtítulos con el audio. Cuando importamos un clip de 10.7 segundos con Ribbon, OpenWhispr 1.12.8 exportó un solo subtítulo SRT que cubría solo los primeros tres segundos."
     },
     "cmp:wispr-flow:fb[3].take": {
       "h": "9a92125c838b",
@@ -564,6 +564,10 @@
     "cmp:wispr-flow:qa[4][2]": {
       "h": "4f3971a8c233",
       "t": "Precios de Wispr Flow"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "d9cd975794a8",
+      "t": "**Comprueba la sincronización de los subtítulos con el audio.** Cuando importamos un clip de 10.7 segundos con Ribbon, OpenWhispr 1.12.8 exportó un solo subtítulo SRT que cubría solo los primeros tres segundos."
     }
   }
 }

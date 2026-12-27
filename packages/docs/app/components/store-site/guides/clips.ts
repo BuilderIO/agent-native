@@ -9,6 +9,15 @@ export const clipSlide = (clip: StudyClip): GuideSlide => ({
   clip,
 });
 
+export const hexDictation: StudyClip = {
+  src: "/store-preview/guides/wispr-flow/hex-dictation-clip.mp4?v=3d05269104",
+  poster:
+    "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
+  width: 1280,
+  height: 800,
+  alt: "Hex dictating the test passage into a blank document on Linux.",
+};
+
 export const excalidrawPlan: StudyClip = {
   src: "/store-preview/apps/excalidraw-clip.mp4?v=9d0694b9b6",
   poster: "/store-preview/apps/excalidraw-clip.webp?v=cdcca68efa",
