@@ -72,14 +72,14 @@ integrations:
         - name: PDF
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F41bdb33bacf14c309dd75ac568c13486
       body: Export an editable PowerPoint file, open it in Google Slides, or send a PDF.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Granola
         - name: Stripe
         - name: Amplitude
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 faqs:
   heading: Questions? We have answers
   items:

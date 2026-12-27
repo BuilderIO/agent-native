@@ -68,13 +68,13 @@ integrations:
         - name: Google Analytics
         - name: BigQuery
       body: Signups, active users and activation come from the product analytics tool or data warehouse you already use.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Intercom
         - name: Linear
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Analytics
   cards:

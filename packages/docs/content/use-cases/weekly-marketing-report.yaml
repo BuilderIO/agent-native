@@ -65,13 +65,13 @@ integrations:
         - name: Slack
         - name: Google Sheets
       body: Send a daily summary and dashboard link to a Slack channel through a Slack webhook, and export any table to a connected Google Sheets account.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Webflow
         - name: Exa
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Analytics
   cards:
