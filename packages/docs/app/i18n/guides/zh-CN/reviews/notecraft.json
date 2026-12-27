@@ -353,8 +353,8 @@
       "t": "未测试"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "我们把一篇约 176,000 字的指南粘贴到 Mac 上的 NoteCraft 中。所有文字都粘贴进去了，但页面一直停留在顶部，因此我们的计时器无法判断粘贴何时完成。"
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft 保存了我们完整的 176,271 词笔记，但将其复制为纯文本时，表格中的 1,332 个词丢失了。这导致只剩下两项任务可供对比，而速度评级需要三项。"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "f83d298e6751",

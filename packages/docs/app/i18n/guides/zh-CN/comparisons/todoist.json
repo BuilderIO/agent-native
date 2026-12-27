@@ -161,12 +161,12 @@
       "t": "Linux 应用商店, 2026"
     },
     "alt:todoist:app:super-productivity.rev.q[1].text": {
-      "h": "5334d4ef9eea",
-      "t": "专注模式时，最小化应用会崩溃隐藏。"
+      "h": "9b44e62bc7b5",
+      "t": "过去两个月一直在用 #opensource #productivity 应用 \"Super Productivity\"，非常推荐。"
     },
     "alt:todoist:app:super-productivity.rev.q[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux 应用商店, 2026"
+      "h": "728c73559467",
+      "t": "Bluesky，2026年2月"
     },
     "alt:todoist:app:super-productivity.rev.qa[0].q": {
       "h": "22b0fdfdfe0e",
@@ -265,12 +265,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:todoist:app:vikunja.rev.q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "我也本地自用 Vikunja，但它的用户体验真不是最好，也不是键盘驱动的，有点可惜。"
+      "h": "0d4a57e05219",
+      "t": "不过网页界面做一些基本操作往往需要点很多次。常见的键盘快捷键（ESC 关闭、CTRL+ENTER 保存等）并不是在所有地方都能用。"
     },
     "alt:todoist:app:vikunja.rev.q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
     },
     "alt:todoist:app:vikunja.rev.qa[0].q": {
       "h": "9421405cb25c",
@@ -597,12 +597,12 @@
       "t": "未测试"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "列表中有 300 项任务时，三款应用通常都能在一秒内完成每项任务。这个速度太快，我们的测试无法公平比较，因此不评定速度等级。"
+      "h": "d2d50403fdc6",
+      "t": "Todoist 将每个项目的未完成任务限制为 300 个，因此我们无法用相同的 3,000 个任务对其进行测试。"
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -641,12 +641,68 @@
       "t": "Hacker News，2026"
     },
     "cmp:todoist:fb[2].q[1].text": {
-      "h": "6ee2a50ca77c",
-      "t": "我也一直在本地用 Vikunja 管理自己的任务，但用户体验确实不太好，而且不太适合用键盘操作，有点可惜。"
+      "h": "0d4a57e05219",
+      "t": "不过网页界面做一些基本操作往往需要点很多次。常见的键盘快捷键（ESC 关闭、CTRL+ENTER 保存等）并不是在所有地方都能用。"
     },
     "cmp:todoist:fb[2].q[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].text": {
+      "h": "5334d4ef9eea",
+      "t": "在专注模式下，最小化应用会导致其崩溃并隐藏。"
+    },
+    "alt:todoist:app:super-productivity.rev.q[2].source": {
+      "h": "f8d8d3ab1734",
+      "t": "Linux 应用商店，2026"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "三轮测试的中位数 · 2026年12月26日"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。我们使用了 Super Productivity 20.3.2 和 Vikunja 2.9.1。我们进行了三轮测试，轮流切换先启动的应用。每次搜索均从最后一次按键开始计时，直到正确任务出现且页面响应为止。我们将八次等待时间相加，在扣分前每次搜索允许十分之一秒的缓冲。"
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja 每次显示 50 个任务。Super Productivity 则绘制了全部 3,000 行。我们采用首次保持不变的画面作为基准。如果从标题可读时开始计算，Vikunja 的得分会从 70 分降至 59 分，仍为 C 级。这些时间不包含启动应用的时间，也不能反映远程服务器的响应耗时。"
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "我们如何为任务和每次运行计时"
+    },
+    "cmp:todoist:fb[1].q[2].text": {
+      "h": "9b44e62bc7b5",
+      "t": "过去两个月一直在用 #opensource #productivity 应用 \"Super Productivity\"，非常推荐。"
+    },
+    "cmp:todoist:fb[1].q[2].source": {
+      "h": "728c73559467",
+      "t": "Bluesky，2026年2月"
+    },
+    "cmp:todoist:trial.scope": {
+      "h": "d647cce2abdc",
+      "t": "三轮测试的中位数 · 2026年12月26日"
+    },
+    "cmp:todoist:trial.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+    },
+    "cmp:todoist:trial.method": {
+      "h": "3b5113428ef2",
+      "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。我们使用了 Super Productivity 20.3.2 和 Vikunja 2.9.1。我们进行了三轮测试，轮流切换先启动的应用。每次搜索均从最后一次按键开始计时，直到正确任务出现且页面响应为止。我们将八次等待时间相加，在扣分前每次搜索允许十分之一秒的缓冲。Vikunja 每次显示 50 个任务。Super Productivity 则绘制了全部 3,000 行。我们采用首次保持不变的画面作为基准。如果从标题可读时开始计算，Vikunja 的得分会从 70 分降至 59 分，仍为 C 级。这些时间不包含启动应用的时间，也不能反映远程服务器的响应耗时。"
+    },
+    "cmp:todoist:trial.gn[Super Productivity]": {
+      "h": "9dfa0ed4353e",
+      "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。"
+    },
+    "cmp:todoist:trial.gn[Vikunja]": {
+      "h": "9dfa0ed4353e",
+      "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。"
     }
   }
 }

@@ -1,0 +1,681 @@
+{
+  "locale": "ko-KR",
+  "units": {
+    "alt:granola:lead": {
+      "h": "0b02f96b8926",
+      "t": "통화 중간에 Jon이 마감 기한을 옮기고 Maya가 Sam에게 일을 맡깁니다. **어떤 무료 앱이 여전히 모두의 할 일을 올바르게 파악할까요?**"
+    },
+    "alt:granola:overview": {
+      "h": "c84353044b5e",
+      "t": "Meetily부터 시도해 보세요. **저희가 만든 통화를 줄 때마다 첫 요약이 모든 일과 최종 마감 기한을 올바르게 파악했습니다**. 다만 아무도 말하지 않은 세부 사항도 더했습니다.\n\nYogurt는 더 많은 기능을 제공하기 때문에 가장 높은 등급을 받았습니다. 등급은 각 앱이 저희 통화를 얼마나 잘 따랐는지를 세지 않으므로 각 앱의 섹션도 읽어 보세요. 휴대폰에서 메모를 한다면 Granola에 계속 머무르세요."
+    },
+    "alt:granola:orig.intro": {
+      "h": "718bf460b8b1",
+      "t": "Granola는 통화와 여러분의 거친 메모를 **미팅에 봇이 참여하지 않고** 깔끔한 요약으로 바꿉니다."
+    },
+    "alt:granola:orig.rev.intro": {
+      "h": "7d3e0589c80f",
+      "t": "통화 중 몇 단어를 입력하면 Granola가 끝날 때 나머지를 채웁니다. **본인 메모에서 온 부분은 검게 표시되어** AI가 더한 것과 구분할 수 있습니다."
+    },
+    "alt:granola:orig.rev.good[0]": {
+      "h": "efeea1c5f897",
+      "t": "**한 줄이 어디에서 왔는지 확인할 수 있습니다.** 요약에서 그 줄을 가리키면 녹취록의 일치하는 단어를 볼 수 있습니다."
+    },
+    "alt:granola:orig.rev.good[1]": {
+      "h": "e65bcc22b3b9",
+      "t": "**목소리에 이름을 붙일 수 있습니다.** 화자 이름은 Mac과 Windows의 Google Meet, Zoom, Microsoft Teams에서 작동합니다."
+    },
+    "alt:granola:orig.rev.good[2]": {
+      "h": "8e7fc8a7927f",
+      "t": "**여러분이 가는 곳 어디든 갑니다.** Mac, Windows, iPhone, Android용 앱이 있습니다."
+    },
+    "alt:granola:orig.rev.bad[0]": {
+      "h": "c6508273fe9e",
+      "t": "**무료 요금제는 오래된 메모를 숨깁니다.** 30일 후에는 비용을 내지 않으면 앱에서 미팅을 열 수 없지만 여전히 내보낼 수는 있습니다."
+    },
+    "alt:granola:orig.rev.bad[1]": {
+      "h": "e606957e2b5c",
+      "t": "**다시 들을 수 없습니다.** Granola는 소리를 저장하지 않으므로 녹취록이 숫자를 잘못 적으면 확인할 녹음이 없습니다."
+    },
+    "alt:granola:orig.rev.bad[2]": {
+      "h": "6d2820bfeced",
+      "t": "**여러분의 미팅이 온라인으로 갑니다.** Granola는 온라인으로 전사하고 여러분의 메모를 US에 저장합니다."
+    },
+    "alt:granola:orig.rev.qa[0].q": {
+      "h": "cfe9e6994b81",
+      "t": "Granola 비용은 얼마인가요?"
+    },
+    "alt:granola:orig.rev.qa[0].a": {
+      "h": "0ef7d694e6ec",
+      "t": "**최근 30일만 필요하면 비용이 들지 않습니다.** Business는 사용자당 월 $14이며 전체 기록을 열어 둡니다. Enterprise는 $35부터 시작합니다."
+    },
+    "alt:granola:orig.rev.qa[0].sources[0]": {
+      "h": "ea5ff343449a",
+      "t": "Granola 요금"
+    },
+    "alt:granola:orig.rev.qa[1].q": {
+      "h": "2c3e39dcd955",
+      "t": "오래된 녹음을 Granola로 메모로 바꿀 수 있나요?"
+    },
+    "alt:granola:orig.rev.qa[1].a": {
+      "h": "a944a95e583a",
+      "t": "**아니요, 실시간 미팅에서만 작동합니다.** Granola는 녹음 업로드를 지원하지 않는다고 합니다."
+    },
+    "alt:granola:orig.rev.qa[1].sources[0]": {
+      "h": "a969ff349d20",
+      "t": "Granola가 미팅을 전사하는 방법"
+    },
+    "alt:granola:app:yogurt.intro": {
+      "h": "f8083f6dcdbb",
+      "t": "Yogurt는 통화를 녹음하고 녹취록을 써서 본인 컴퓨터에서 요약합니다. **무료이며 계정이 필요 없습니다.**"
+    },
+    "alt:granola:app:yogurt.slides[0].alt": {
+      "h": "f2a21c91453f",
+      "t": "만든 통화의 Yogurt 요약입니다. 다음 단계는 John에게 January 15까지 예약 양식을, Sam에게 January 12까지 사진 라이선스를, Priya에게 January 14까지 출시 이메일을 줍니다"
+    },
+    "alt:granola:app:yogurt.slides[0].caption": {
+      "h": "a4559fa47700",
+      "t": "세 요약 중 첫 번째입니다. 다음 단계가 모두 올바릅니다."
+    },
+    "alt:granola:app:yogurt.slides[1].alt": {
+      "h": "a84d7c760ce6",
+      "t": "한 화자의 줄은 오른쪽에, 다른 화자의 줄은 왼쪽의 Them 아래에 있는 만든 통화의 Yogurt 녹취록입니다"
+    },
+    "alt:granola:app:yogurt.slides[1].caption": {
+      "h": "fa51e181af47",
+      "t": "본인의 줄은 오른쪽에 있습니다. 상대는 Them입니다."
+    },
+    "alt:granola:app:yogurt.slides[2].alt": {
+      "h": "4494dbf9daac",
+      "t": "녹음 중 기록 중인 Yogurt 미팅으로 My notes 아래에 \"ask Priya about the old logo\"라고 입력한 메모가 있습니다"
+    },
+    "alt:granola:app:yogurt.rev.intro": {
+      "h": "8b59ef16ac8c",
+      "t": "Yogurt는 세 번의 실시간 통화 모두에서 계획 변경 두 가지를 따랐지만 **첫 요약만 모든 이름과 날짜가 올바랐습니다**. 두 번째는 Jon을 \"Client\"라고 불렀고 이메일 마감 기한을 잃었습니다. 세 번째는 출시 요일을 잘못 넣었습니다."
+    },
+    "alt:granola:app:yogurt.rev.good[0]": {
+      "h": "5deb1d660d08",
+      "t": "**Granola 기록을 가져올 수 있습니다.** Yogurt는 어떤 Granola 요금제든 Granola가 이메일로 보내는 파일을 사용합니다. 저희는 시도하지 않았습니다."
+    },
+    "alt:granola:app:yogurt.rev.good[1]": {
+      "h": "5b3cbcf51171",
+      "t": "**오래된 녹음을 올릴 수 있습니다.** 마이크를 켜지 않고 Mac에서 80초짜리 소리 파일을 줬더니 모든 줄에 올바른 화자를 붙였습니다."
+    },
+    "alt:granola:app:yogurt.rev.good[2]": {
+      "h": "37a57fe9963e",
+      "t": "**본인 메모도 찾습니다.** 직접 입력한 단어만으로 검색하니 세 미팅 모두가 나왔습니다."
+    },
+    "alt:granola:app:yogurt.rev.bad[0]": {
+      "h": "9355c3cb659d",
+      "t": "**이름과 날짜를 확인하세요.** Yogurt는 세 번의 실시간 통화 모두에서 계획 변경 두 가지를 따랐지만 첫 요약만 모든 이름과 날짜가 올바랐습니다. 두 번째는 Jon을 \"Client\"라고 불렀고 이메일 마감 기한을 잃었습니다. 세 번째는 출시 요일을 잘못 넣었습니다."
+    },
+    "alt:granola:app:yogurt.rev.bad[1]": {
+      "h": "1629933f0367",
+      "t": "**매우 새롭습니다.** 프로젝트는 November 2026에 공개되었고 잦은 업데이트를 받으므로 중요한 메모 사본을 보관하세요."
+    },
+    "alt:granola:app:yogurt.rev.bad[2]": {
+      "h": "360e3771ec66",
+      "t": "**작은 컴퓨터는 더 나쁠 수 있습니다.** Yogurt가 작은 모델을 고른 메모리 16 GB Mac에서는 녹음 하나의 세 요약 모두 Sam의 일을 Maya에게 줬습니다. 세 번째는 Sam도 나열했습니다."
+    },
+    "alt:granola:app:yogurt.rev.bad[3]": {
+      "h": "6e9e5f6925c9",
+      "t": "**본인 메모가 따로 남을 수 있습니다.** 저희가 입력한 리마인더는 매번 저장되었지만 첫 요약은 어느 것도 이를 언급하지 않았습니다. 새 요약을 요청하자 나타났습니다."
+    },
+    "alt:granola:app:yogurt.rev.bad[4]": {
+      "h": "83a2eff5406d",
+      "t": "**녹취록을 교정할 방법을 찾지 못했습니다.** 잘못 들은 단어를 고치거나 Them에 이름을 붙일 수 없습니다. Jon을 게스트 목록에 추가하면 다음 요약에 이름이 들어갔습니다."
+    },
+    "alt:granola:app:yogurt.rev.bad[5]": {
+      "h": "5b84307b5683",
+      "t": "**공간이 필요합니다.** Yogurt는 여러분의 컴퓨터에 맞게 모델을 고릅니다. 메모리 16 GB Mac에서는 6.8 GB를 차지했습니다. 메모리 60 GB Linux 컴퓨터에서는 처음에 19 GB가 필요했고 이후 14 GB였습니다."
+    },
+    "alt:granola:app:yogurt.rev.q[0].text": {
+      "h": "f06763b9ea18",
+      "t": "Yogurt를 사랑합니다. 로컬 우선 개인 정보 보호가 클라우드 메모 앱보다 이를 고른 주된 이유입니다"
+    },
+    "alt:granola:app:yogurt.rev.q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, December 2026"
+    },
+    "alt:granola:app:yogurt.rev.q[1].text": {
+      "h": "d31ae0d7a952",
+      "t": "Yogurt가 \"you vs them\"으로 분류하기 때문에 맥락이 많이 누락됩니다"
+    },
+    "alt:granola:app:yogurt.rev.q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub, December 2026"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].q": {
+      "h": "f7498b4bf34b",
+      "t": "제 컴퓨터를 떠나는 것이 있나요?"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].a": {
+      "h": "a45e9f456830",
+      "t": "**보통 미팅에서는 아닙니다.** Yogurt는 모델을 다운로드하고 업데이트를 확인하려고 온라인에 갑니다.\n\n링크를 공유하거나 온라인 캘린더를 연결하거나 메모에 다른 AI를 선택하면 일부 정보가 나갑니다. Yogurt는 공유 메모를 올리기 전에 암호화합니다."
+    },
+    "alt:granola:app:yogurt.rev.qa[0].sources[0]": {
+      "h": "cf6118d17dc3",
+      "t": "Yogurt 도움말 페이지"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].q": {
+      "h": "bc6e6c6f1215",
+      "t": "어떤 컴퓨터가 필요한가요?"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].a": {
+      "h": "c60f6606c35d",
+      "t": "**적어도 메모리 8 GB**, 요약이 더 좋으려면 16 GB 이상이 필요합니다. Apple silicon Mac, Windows 10 이상, Ubuntu 22.04 이상에서 실행됩니다."
+    },
+    "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
+      "h": "cc1fbc1f1c4c",
+      "t": "Yogurt 요구 사항"
+    },
+    "alt:granola:app:anarlog.intro": {
+      "h": "cbfddc13187e",
+      "t": "Anarlog는 본인 메모, 요약, 녹취록을 나란히 둡니다. **어떤 AI가 미팅을 읽을지 선택하고 싶은 사람에게 적합합니다.** 이전 명칭은 Hyprnote였습니다."
+    },
+    "alt:granola:app:anarlog.slides[0].alt": {
+      "h": "9bd4085bdb16",
+      "t": "각 줄이 You 또는 Speaker 1로 표시된 만든 통화의 Anarlog 녹취록입니다"
+    },
+    "alt:granola:app:anarlog.slides[0].caption": {
+      "h": "a1be053ff6a0",
+      "t": "이 녹취록은 January 15를 유지했습니다. 다음 두 개는 January 5라고 썼습니다."
+    },
+    "alt:granola:app:anarlog.slides[1].alt": {
+      "h": "a1a842dc030d",
+      "t": "녹취록이 붙여넣어졌고 담당자도 마감 기한도 언급되지 않았다고 적힌 Next Steps 줄이 있는 Anarlog 요약 끝부분입니다"
+    },
+    "alt:granola:app:anarlog.slides[1].caption": {
+      "h": "fb3571c653a2",
+      "t": "Llama 3.2에서는 Next Steps가 세 일을 모두 놓쳤습니다."
+    },
+    "alt:granola:app:anarlog.slides[2].alt": {
+      "h": "42ccd699d5e9",
+      "t": "녹음 중 기록 중인 Anarlog 메모로 \"ask Priya about the old logo\"라고 입력한 메모와 Listening 버튼이 있습니다"
+    },
+    "alt:granola:app:anarlog.rev.intro": {
+      "h": "b7d7d15449a2",
+      "t": "Anarlog는 AI가 읽는 것을 가장 많이 제어할 수 있게 하지만 **요약은 설정한 모델만큼만 좋습니다**. 자체 가이드가 제안하는 모델로는 저희 세 요약 중 어느 것도 보낼 준비가 되지 않았습니다. 다른 모델은 설정을 바꾼 뒤 모든 일에 올바른 사람을 줬습니다."
+    },
+    "alt:granola:app:anarlog.rev.good[0]": {
+      "h": "832328653d14",
+      "t": "**녹취록을 교정할 수 있습니다.** 잘못 들은 단어를 고치고 Speaker 1을 한 번에 모두 Jon으로 바꿨습니다. 둘 다 재시작 후에도 남아 있었습니다."
+    },
+    "alt:granola:app:anarlog.rev.good[1]": {
+      "h": "4da29c782fee",
+      "t": "**메모를 통화와 함께 유지합니다.** 저희가 입력한 것은 단어 그대로 저장되었고 녹취록은 누가 말하는지 보여줬습니다."
+    },
+    "alt:granola:app:anarlog.rev.good[2]": {
+      "h": "9ccf6ea81322",
+      "t": "**가장 많은 파일 형식을 저장합니다.** 메모, 요약, 녹취록 또는 셋 모두와 함께 PDF, 텍스트, Markdown 또는 Org로 내보냅니다."
+    },
+    "alt:granola:app:anarlog.rev.bad[0]": {
+      "h": "96d262aa8380",
+      "t": "**날짜를 확인하세요.** 세 녹취록 중 두 개가 January 15를 January 5로 바꿨고 요약이 같은 실수를 반복했습니다. 녹취록을 먼저 고친 뒤 새 요약을 요청하세요."
+    },
+    "alt:granola:app:anarlog.rev.bad[1]": {
+      "h": "8080af77e97c",
+      "t": "**요약은 설정한 모델에 달려 있습니다.** 가이드가 제안하는 Llama 3.2로는 저희 세 요약 중 어느 것도 보낼 준비가 되지 않았습니다."
+    },
+    "alt:granola:app:anarlog.rev.bad[2]": {
+      "h": "f7ddda37873c",
+      "t": "**무료 설정은 비어 돌아올 수 있습니다.** Ollama의 Qwen 3.5 4B는 세 번 시도해도 요약을 주지 않았는데 이는 텍스트가 Ollama의 표준 길이 제한에서 잘렸기 때문입니다. OLLAMA_CONTEXT_LENGTH 설정을 16384로 올리자 세 번 모두 요약을 줬습니다. 각 요약은 모든 일에 올바른 사람을 담았고 만들어낸 세부 사항 몇 개가 있었습니다."
+    },
+    "alt:granola:app:anarlog.rev.bad[3]": {
+      "h": "3b918293a1ea",
+      "t": "**무료 개인 요약에는 약간의 설정이 필요합니다.** Ollama 같은 두 번째 프로그램을 설치하거나 본인의 AI 계정을 사용하세요. 호스팅 AI에는 월 $14의 Pro가 필요합니다."
+    },
+    "alt:granola:app:anarlog.rev.bad[4]": {
+      "h": "2c1c696e3e96",
+      "t": "**검색이 저희 메모와 녹취록의 단어를 놓쳤습니다.** 제목으로 미팅은 찾았지만 \"gift card\"나 \"logo\"로는 아무것도 찾지 못했습니다."
+    },
+    "alt:granola:app:anarlog.rev.bad[5]": {
+      "h": "0cd82d4d7200",
+      "t": "**Windows와 Linux는 여전히 beta입니다.** 본인 컴퓨터에서의 실시간 전사는 Apple silicon Mac이 필요합니다."
+    },
+    "alt:granola:app:anarlog.rev.q[0].text": {
+      "h": "f5627efa6bbb",
+      "t": "수동 메모와 AI 녹취록 둘 다 사용해 요약 하나를 만드는 방식이 마음에 듭니다"
+    },
+    "alt:granola:app:anarlog.rev.q[0].source": {
+      "h": "38e6a83fc544",
+      "t": "GitHub, November 2025, 이전 버전에 대하여"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].q": {
+      "h": "40a89bd75016",
+      "t": "Anarlog에서 무료인 것은 무엇인가요?"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].a": {
+      "h": "3ebd69b7d2e0",
+      "t": "**녹음, 메모, 직접 설정한 AI입니다.** Pro는 월 $14 또는 연 $140이며 호스팅 AI, 동기화, 공유, Google 및 Outlook 캘린더를 더합니다."
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[0]": {
+      "h": "01a3462948db",
+      "t": "Anarlog 도움말 페이지"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[1]": {
+      "h": "f954a62419a0",
+      "t": "Anarlog 캘린더 가이드"
+    },
+    "alt:granola:app:meetily.intro": {
+      "h": "cfe35780629e",
+      "t": "Meetily는 본인 컴퓨터에서 통화를 전사하고 요약하며 AI 모델을 선택할 수 있습니다. **주로 개인 녹취록과 요약을 원하는 사람에게 적합합니다.**"
+    },
+    "alt:granola:app:meetily.slides[0].alt": {
+      "h": "77687f04fb9c",
+      "t": "녹취록 옆에 있는 만든 통화의 Meetily 요약입니다. 표는 John에게 January 15까지 예약 양식을, Sam에게 January 12까지 사진 라이선스를, Priya에게 January 14까지 출시 이메일을 줍니다"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "617423caa4aa",
+      "t": "표는 올바릅니다. 첫 문장은 웹사이트를 잘못 Cedar 팀에 맡깁니다."
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
+      "h": "45005ee4460a",
+      "t": "녹취록이 줄별로 채워지고 있는 녹음 중인 Meetily입니다"
+    },
+    "alt:granola:app:meetily.slides[1].caption": {
+      "h": "9b3621036814",
+      "t": "각 줄에는 시간이 있지만 이름은 없습니다."
+    },
+    "alt:granola:app:meetily.rev.intro": {
+      "h": "f8eb08483d31",
+      "t": "Meetily는 만든 통화의 **세 녹음 모두에서 모든 일과 최종 마감 기한을 올바르게 파악했습니다**. 두 번의 교정 후에도 마찬가지였습니다. 공유하기 전에 요약을 읽어 보세요. 각 요약이 아무도 말하지 않은 것을 더했기 때문입니다."
+    },
+    "alt:granola:app:meetily.rev.good[0]": {
+      "h": "7ed4c557bc41",
+      "t": "**계정도 두 번째 프로그램도 필요 없습니다.** Meetily에는 요약 모델을 실행할 자체 방법이 있으며 Ollama, Claude 등도 사용할 수 있습니다."
+    },
+    "alt:granola:app:meetily.rev.good[1]": {
+      "h": "10bf5b7633f9",
+      "t": "**계획이 바뀔 때 따라잡았습니다.** 저희가 만든 통화를 줄 때마다 네 번 모두 첫 요약이 모든 일과 최종 마감 기한을 올바르게 파악했습니다. 옆에 나열한 통화 시간은 이전 날짜를 가리킬 수 있습니다."
+    },
+    "alt:granola:app:meetily.rev.bad[0]": {
+      "h": "01fec6bafec2",
+      "t": "**누가 말했는지 알려주지 않으며** 잘못 들은 단어를 고칠 방법을 찾지 못했습니다. 화자 이름은 Meetily Pro의 일부이며 연간 결제 시 사용자당 월 $10입니다."
+    },
+    "alt:granola:app:meetily.rev.bad[1]": {
+      "h": "f725c1b08d3a",
+      "t": "**통화용 메모장이 없습니다.** 요약을 만들기 전에 맥락을 더할 수는 있지만 녹음 중 입력할 곳이 없었습니다. 이후에 더한 메모는 세 요약 중 어느 것에도 들어가지 않았고 재시작 후 상자는 비어 있었습니다."
+    },
+    "alt:granola:app:meetily.rev.bad[2]": {
+      "h": "86e21384bdad",
+      "t": "**두 번째 요약이 첫 번째보다 나쁠 수 있습니다.** 요청한 요약이 저희 편집을 교체하고 Priya의 마감 기한을 Thursday에서 Tuesday로 옮겼습니다."
+    },
+    "alt:granola:app:meetily.rev.bad[3]": {
+      "h": "48ba39988ede",
+      "t": "**아무도 말하지 않은 것을 더합니다.** 네 요약 각각이 그랬습니다. 두 개는 웹사이트가 다른 팀에 맡겨진다고 했는데 실제로 팀을 바꾸는 것은 Maya였습니다."
+    },
+    "alt:granola:app:meetily.rev.q[0].text": {
+      "h": "f129442552ad",
+      "t": "여기서 직접 편집할 수 없는 점이 발목을 잡습니다"
+    },
+    "alt:granola:app:meetily.rev.q[0].source": {
+      "h": "900754ef3dcd",
+      "t": "GitHub 기능 요청, March 2026"
+    },
+    "alt:granola:app:meetily.rev.qa[0].q": {
+      "h": "c3f7f14b6330",
+      "t": "Meetily Pro는 같은 오픈소스 앱인가요?"
+    },
+    "alt:granola:app:meetily.rev.qa[0].a": {
+      "h": "143b234b984a",
+      "t": "**아니요, 별도의 유료 제품입니다.** 무료 Community Edition은 MIT 라이선스의 오픈소스입니다. Pro는 화자 이름, 파일 내보내기, 자동 미팅 감지를 더합니다."
+    },
+    "alt:granola:app:meetily.rev.qa[0].sources[0]": {
+      "h": "8b87b1f51f97",
+      "t": "Meetily 요금제"
+    },
+    "alt:granola:out:meetily.action": {
+      "h": "cb76bd793757",
+      "t": "Meetily 방문하기"
+    },
+    "alt:granola:out:yogurt.action": {
+      "h": "4af263c87cba",
+      "t": "Yogurt 방문하기"
+    },
+    "alt:granola:out:anarlog.action": {
+      "h": "fbf6888e9cec",
+      "t": "Anarlog 방문하기"
+    },
+    "alt:granola:compat.heading": {
+      "h": "934e485d7226",
+      "t": "Granola 메모를 가져올 수 있나요?"
+    },
+    "alt:granola:compat.body": {
+      "h": "64325b003309",
+      "t": "**Granola 내보내기에는 30일보다 오래된 메모가 포함됩니다**. 무료 요금제에서도 마찬가지입니다. 삭제된 메모와 요약이 없는 미팅은 제외됩니다."
+    },
+    "alt:granola:compat.evidence": {
+      "h": "b649dff9140b",
+      "t": "Granola에서 내보내는 방법"
+    },
+    "alt:granola:compat.table.takeaway": {
+      "h": "86c2d1958ad5",
+      "t": "계정을 삭제하기 전에 Granola에 내보내기를 요청하세요."
+    },
+    "alt:granola:compat.table.caption": {
+      "h": "c361c65bc07f",
+      "t": "저희는 Granola 라이브러리를 옮겨 보지 않았는데, 이는 실제 미팅이 담긴 Granola 계정이 필요하기 때문입니다."
+    },
+    "alt:granola:compat.table.col[0]": {
+      "h": "2f1880d34b1c",
+      "t": "Granola 메모 가져오기"
+    },
+    "alt:granola:compat.table.col[1]": {
+      "h": "7470bd3bc2ab",
+      "t": "방법"
+    },
+    "alt:granola:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 것"
+    },
+    "alt:granola:compat.table.row[0].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "alt:granola:compat.table.row[0].c[1]": {
+      "h": "68762f66f10c",
+      "t": "Granola의 CSV 파일 또는 직접 연결"
+    },
+    "alt:granola:compat.table.row[0].c[2]": {
+      "h": "f800bfb81e36",
+      "t": "CSV는 어떤 Granola 요금제에서도 작동합니다. Yogurt는 December 2026에 직접 가져오기가 오래된 미팅을 놓치게 한 버그를 고쳤으므로 먼저 업데이트하고 이후 미팅 수를 세어 보세요."
+    },
+    "alt:granola:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "alt:granola:compat.table.row[1].c[1]": {
+      "h": "c40db27337b2",
+      "t": "Granola 내보내기 파일"
+    },
+    "alt:granola:compat.table.row[1].c[2]": {
+      "h": "cb43ee24877a",
+      "t": "Anarlog는 파일에 포함된 경우 제목, 날짜, 메모, 요약, 녹취록, 화자를 유지한다고 합니다."
+    },
+    "alt:granola:compat.table.row[2].c[0]": {
+      "h": "66d2c65a4ede",
+      "t": "찾지 못함"
+    },
+    "alt:granola:compat.table.row[2].c[1]": {
+      "h": "c65b8d89a515",
+      "t": "오래된 메모용 가져오기 없음"
+    },
+    "alt:granola:compat.table.row[2].c[2]": {
+      "h": "e21edec422f4",
+      "t": "소리 파일은 가져올 수 있지만 Granola는 소리를 저장하지 않습니다."
+    },
+    "alt:granola:cred[0].text": {
+      "h": "0d837910441a",
+      "t": "Meetily 사진: Dec 2026의 가상 통화로 한 저희 Linux 테스트."
+    },
+    "alt:granola:cred[1].text": {
+      "h": "5f9ce41f0b34",
+      "t": "Yogurt 사진: Dec 2026의 가상 통화로 한 저희 Linux 테스트."
+    },
+    "alt:granola:cred[2].text": {
+      "h": "c2670b9be23f",
+      "t": "Anarlog 사진: Dec 2026의 가상 통화로 한 저희 Linux 테스트."
+    },
+    "orig:granola:plans": {
+      "h": "2403a6e84eb4",
+      "t": "Granola Basic은 무료이며 최근 30일 미팅을 보여줍니다. Business는 사용자당 월 $14이며 전체 기록과 더 많은 통합을 더합니다. Enterprise는 $35부터 시작합니다. US 가격이며 December 26, 2026에 확인했습니다."
+    },
+    "orig:granola:guideLink": {
+      "h": "faaa76b42746",
+      "t": "무료 Granola 대안 보기"
+    },
+    "orig:granola:ifLink": {
+      "h": "54c0011f53ad",
+      "t": "Granola 사이트에서 보기"
+    },
+    "cmp:granola:gridIntro": {
+      "h": "94b2b08cbe9b",
+      "t": "**무료 앱 셋 모두 본인 컴퓨터에서 요약을 쓸 수 있으며** Granola는 그렇게 할 수 없습니다. 휴대폰에서 메모를 하거나 입력한 내용을 중심으로 요약을 만들고 싶다면 Granola가 여전히 앞섭니다."
+    },
+    "cmp:granola:takeaway": {
+      "h": "3028352af060",
+      "t": "**주로 누가 언제까지 무엇을 하는지 알아야 한다면 Meetily부터 시작하세요.** 줄 때마다 첫 요약이 모든 일과 마감 기한을 올바르게 파악했고 계정도 두 번째 프로그램도 필요 없습니다. 아무도 말하지 않은 세부 사항을 더하기도 했으므로 보내기 전에 끝까지 읽어 보세요.\n\n**누가 무엇을 말했는지 보고 싶다면 Yogurt를 고르세요**. 오래된 녹음을 올리거나 Granola 기록을 가져올 수 있습니다. 더 많은 기능을 제공하기 때문에 가장 높은 등급을 받았습니다. 등급은 각 앱이 저희 통화를 얼마나 잘 따랐는지를 세지 않으므로 녹취록과 비교해 이름과 날짜를 확인하세요.\n\n**이미 본인 AI를 실행 중이고 녹취록을 직접 교정하고 싶다면 Anarlog를 고르세요.**\n\n**휴대폰에서 메모를 하거나 팀과 공유한다면 Granola에 계속 머무르세요.** 이 셋 중 어느 것도 설치하기가 그만큼 쉬운 휴대폰 앱이 없습니다."
+    },
+    "cmp:granola:method": {
+      "h": "a914b3722dff",
+      "t": "저희는 Maya와 Jon 두 사람 사이의 짧은 프로젝트 통화를 만들어 컴퓨터 음성으로 재생했습니다. Jon이 마감 기한을 옮기고 Maya가 Sam에게 일을 맡기므로 앱은 두 가지 변경을 따라야 합니다.\n\nLinux에서는 Meetily 0.5.1, Anarlog 2.0.22, Yogurt 0.3.126이 각각 인터넷을 끈 채 통화를 세 번 실시간으로 녹음했습니다. Yogurt의 공식 Linux AppImage를 실행했습니다. Meetily는 Qwen 3.5 4B로 요약을 썼고 Yogurt는 GPT-OSS 20B로 썼습니다. Anarlog에서는 녹취록에 Whisper Small을 사용하고 요약에 Ollama에서 Llama 3.2와 Qwen 3.5 4B 모델 두 가지를 시도했습니다. Qwen에는 더 긴 텍스트 제한이 필요했고 그 시도 전에 세 녹취록 중 하나를 교정했습니다.\n\nMac에서는 Meetily와 Yogurt가 각각 같은 통화의 다른 음성으로 올린 녹음을 메모로 바꿨습니다. Yogurt는 Gemma 4 E4B로 파일을 세 번 요약했습니다. 이는 파일 하나였고 실시간 통화가 아니므로 해당 결과를 순위로 읽지 마세요.\n\nMeetily의 Linux 패키지가 저희 머신의 다른 프로그램과 충돌해 수동으로 압축을 풀었습니다.\n\n제작자 문서, 공개 코드, 가격은 December 26, 2026에 읽었습니다. Granola 계정을 사용하거나 이 통화를 재생해 보지 않았으므로 Granola에 대한 모든 것은 자체 페이지에서 가져왔습니다.\n\n인용은 사람들이 주로 문제를 쓰는 GitHub 지원 요청에서 가져왔습니다. 이를 리뷰로 세지 않습니다."
+    },
+    "cmp:granola:row:no-bot.note": {
+      "h": "a270646782dc",
+      "t": "넷 모두 여러분의 마이크와 컴퓨터 소리를 듣으므로 통화에 추가로 나타나는 사람은 없습니다. 녹음하기 전에 사람들에게 알리세요."
+    },
+    "cmp:granola:row:typed-notes.note": {
+      "h": "b7fe8dd76bc9",
+      "t": "Granola는 여러분의 메모를 중심으로 요약을 만든다고 합니다. Anarlog와 Yogurt는 입력할 곳을 제공하며 둘 다 저희 리마인더를 단어 그대로 유지했습니다. Linux의 Yogurt 첫 요약 세 개는 어느 것도 이를 언급하지 않았고 Anarlog는 두 모델 각각 세 번 중 한 번 언급했습니다. Meetily는 통화 후 추가 맥락을 받으며 세 번 모두 이를 제외했습니다."
+    },
+    "cmp:granola:row:speakers.note": {
+      "h": "a6bedbb3c8f8",
+      "t": "Granola와 Yogurt는 Zoom, Teams, Google Meet에서 이름을 가져올 수 있습니다. 그렇지 않으면 Granola는 Me와 Them을 보여주고 Yogurt는 상대편을 Them으로 표시합니다. Linux에서는 Anarlog가 저희 두 화자를 You와 Speaker 1로 표시했고 이름을 붙일 수 있습니다. Meetily에서는 이것이 유료 Pro의 일부입니다."
+    },
+    "cmp:granola:row:local-summary.note": {
+      "h": "f577ae2990f3",
+      "t": "Meetily와 Yogurt는 여러분을 위해 써 주는 모델을 다운로드합니다. Anarlog에서는 Ollama나 LM Studio 같은 별도 프로그램을 설정하거나 지원되는 Mac에서 Apple Intelligence를 사용하세요. Granola 요약은 온라인으로 써집니다."
+    },
+    "cmp:granola:row:fix-transcript.note": {
+      "h": "f5d630d2e94f",
+      "t": "Anarlog에서는 녹음을 중지하고 녹취록 위의 연필을 선택하세요. 저희 교정과 Jon의 이름이 재시작 후에도 남아 있었습니다. Yogurt나 Meetily에서는 이를 할 방법을 찾지 못했는데, Meetily 사용자는 March 2026부터 이를 요청해 왔습니다. Granola 도움말 페이지는 녹취록 일부를 복사하거나 삭제할 수 있다고 하지만 단어 하나를 바꾸는 것에 대해서는 언급하지 않습니다."
+    },
+    "cmp:granola:row:edit-summary.note": {
+      "h": "7b3ce234f162",
+      "t": "새 요약을 요청하기 전에 손으로 바꾼 것은 복사해 두세요. 무료 앱 셋 모두에서 새 요약이 저희 편집을 교체했습니다. Yogurt는 먼저 경고합니다."
+    },
+    "cmp:granola:row:search.note": {
+      "h": "7e3cb09a054e",
+      "t": "Granola 무료 요금제는 최근 30일만 보여줍니다. Meetily와 Yogurt는 모두 통화의 구절로 세 미팅 모두를 찾았고 Yogurt는 저희가 입력한 메모도 찾았습니다. Linux에서는 Anarlog가 제목으로는 미팅을 찾았지만 해당 단어로는 찾지 못했습니다."
+    },
+    "cmp:granola:row:export.note": {
+      "h": "a4857824e8fb",
+      "t": "Anarlog는 PDF, 텍스트, Markdown, Org 파일을 저장합니다. Yogurt는 Markdown을 저장합니다. 저희는 각 앱에서 메모, 요약, 녹취록이 담긴 Markdown 파일 하나씩을 저장했습니다. Granola는 전체 기록이 담긴 CSV 하나를 이메일로 보냅니다. 무료 Meetily에서는 텍스트를 복사하고 파일 내보내기는 Pro의 일부입니다."
+    },
+    "cmp:granola:row:keep-audio.note": {
+      "h": "3f84244a8901",
+      "t": "Granola는 소리를 절대 저장하지 않습니다. 무료 앱 셋 모두 처음에는 소리를 여러분의 컴퓨터에 유지합니다. Yogurt에서는 끌 수 있고 Anarlog에서는 얼마나 유지할지 선택할 수 있습니다."
+    },
+    "cmp:granola:row:import-audio.note": {
+      "h": "5ca6b236f9ad",
+      "t": "Yogurt는 MP3, M4A, WAV 파일을 받습니다. Anarlog는 그 외 몇 가지와 완성된 녹취록도 받습니다. Meetily 가져오기는 beta입니다. Mac에서는 Meetily와 Yogurt가 각각 짧은 WAV를 마이크 접근 없이 녹취록으로 바꿨습니다. Anarlog 가져오기는 테스트하지 못했습니다."
+    },
+    "cmp:granola:row:import-granola.note": {
+      "h": "7bca75866415",
+      "t": "Yogurt는 어떤 요금제든 Granola가 이메일로 보내는 CSV를 읽습니다. Anarlog는 가져올 수 있는 앱 목록에 Granola를 나열합니다. Meetily에서는 Granola 가져오기를 찾지 못했고 나머지 둘은 시도하지 않았습니다."
+    },
+    "cmp:granola:row:offline.note": {
+      "h": "56b6971630ee",
+      "t": "모델을 먼저 다운로드하세요. Anarlog에서는 녹취록과 요약 모두에 본인 컴퓨터의 모델을 선택하세요. 하나만 설정하면 다른 하나는 여전히 온라인으로 가기 때문입니다."
+    },
+    "cmp:granola:row:calendar.note": {
+      "h": "4c764e0c5230",
+      "t": "Yogurt는 Mac 캘린더나 Windows와 Linux의 개인 캘린더 링크를 읽습니다. Anarlog는 Mac에서 무료로 Apple Calendar를 읽으며 Google과 Outlook에는 Pro가 필요합니다. Meetily는 이것이 Pro에 곧 제공될 예정이라고 나열합니다."
+    },
+    "cmp:granola:row:share.note": {
+      "h": "1607980c7d14",
+      "t": "Yogurt는 메모를 올리기 전에 암호화하며 링크는 최대 30일 유지됩니다. 링크가 있는 누구든 읽을 수 있습니다. Anarlog에는 Pro가 필요합니다. 무료 Meetily에서는 공유 링크를 찾지 못했습니다."
+    },
+    "cmp:granola:row:phone.note": {
+      "h": "30d23c39f617",
+      "t": "Granola에는 iPhone과 Android 앱이 있습니다. Yogurt의 iPhone 앱은 App Store에 없어 Xcode로 Mac에서 설치해야 합니다. Anarlog 코드에는 휴대폰 앱이 포함되어 있지만 다운로드 가이드는 컴퓨터만 다룹니다."
+    },
+    "cmp:granola:row:linux.note": {
+      "h": "f6a5a3c27d0b",
+      "t": "Granola 바탕화면 앱은 Mac과 Windows용입니다. Anarlog의 Linux와 Windows 버전은 beta입니다."
+    },
+    "cmp:granola:fb[0].miss": {
+      "h": "f4bb7bbf05dd",
+      "t": "**앱 안에서 녹취록 고치기.** 한 사람은 잘못 들은 이름이 요약에 들어가지 않도록 이를 요청했습니다."
+    },
+    "cmp:granola:fb[1].love": {
+      "h": "13029ff55be5",
+      "t": "**클라우드 서비스로 가지 않는 개인 메모.** 한 사람은 그 이유로 이를 골랐지만 훨씬 더 나은 Mandarin도 요청했습니다."
+    },
+    "cmp:granola:fb[1].miss": {
+      "h": "69b6e7fe6371",
+      "t": "**그룹 통화의 이름.** 상대편에 여러 사람이 있으면 한 사용자는 녹취록이 맥락을 잃는다고 했습니다."
+    },
+    "cmp:granola:fb[2].love": {
+      "h": "6392a6ef109c",
+      "t": "**본인 메모가 요약을 만듭니다.** 한 사람은 중요한 것을 놓치는 AI 요약에 도움이 된다고 했습니다. 해당 사용자는 Hyprnote라고 불리던 이전 버전을 사용했습니다."
+    },
+    "cmp:granola:qa[0][0]": {
+      "h": "54838218be95",
+      "t": "Granola 비용을 더 이상 내지 않으면 메모를 잃나요?"
+    },
+    "cmp:granola:qa[0][1]": {
+      "h": "5f8b246bd3e7",
+      "t": "**아니요, 하지만 앱에서 오래된 메모는 보이지 않습니다.** 무료 요금제는 최근 30일을 보여주고 나머지는 보이지 않게 둡니다.\n\n여전히 모든 것을 내보낼 수 있습니다. Granola는 전체 기록이 담긴 CSV를 보통 몇 시간 안에 이메일로 보냅니다."
+    },
+    "cmp:granola:qa[0][2]": {
+      "h": "b60111ea6066",
+      "t": "Granola에서 메모 내보내기"
+    },
+    "cmp:granola:qa[1][0]": {
+      "h": "4aa0a966eb81",
+      "t": "Granola가 제 미팅으로 AI를 학습시키나요?"
+    },
+    "cmp:granola:qa[1][1]": {
+      "h": "df6bbf6f37ed",
+      "t": "**무료와 Business 요금제에서는 자체 서비스를 개선하려고 익명화한 데이터를 사용할 수 있습니다**. Settings에서 거부하지 않는 한 그렇습니다. Granola는 다른 회사의 모델이 여러분의 데이터로 절대 학습되지 않는다고 합니다."
+    },
+    "cmp:granola:qa[1][2]": {
+      "h": "6c425acd595e",
+      "t": "Granola의 모델과 학습"
+    },
+    "cmp:granola:qa[2][0]": {
+      "h": "fc1e72cddcc8",
+      "t": "이 앱들은 Zoom, Teams, Google Meet과 함께 작동하나요?"
+    },
+    "cmp:granola:qa[2][1]": {
+      "h": "ff918e403720",
+      "t": "**작동해야 합니다. 컴퓨터 소리를 녹음하고 통화에 참여하지 않기 때문입니다.** Yogurt는 세 가지 모두에서 화자 이름도 붙일 수 있다고 합니다.\n\n저희는 컴퓨터에서 통화를 재생했습니다. 실시간 Zoom, Teams, Meet 통화는 시도하지 않았습니다."
+    },
+    "cmp:granola:qa[2][2]": {
+      "h": "000298e942d6",
+      "t": "Yogurt가 통화를 녹음하는 방법"
+    },
+    "cmp:granola:qa[3][0]": {
+      "h": "8a8287d31374",
+      "t": "무료 앱들은 제 미팅을 제 컴퓨터에 유지하나요?"
+    },
+    "cmp:granola:qa[3][1]": {
+      "h": "c20790405876",
+      "t": "**네, 컴퓨터의 AI가 요약도 쓸 때 그렇습니다.** Meetily와 Yogurt가 이를 설정해 줍니다. Anarlog에서는 녹취록과 요약 모두에 컴퓨터의 모델을 선택하세요.\n\nMeetily에서 온라인 AI를 선택하면 녹취록 텍스트는 전송하지만 소리는 전송하지 않습니다."
+    },
+    "cmp:granola:qa[3][2]": {
+      "h": "4d1f187e1cca",
+      "t": "Meetily가 여러분의 컴퓨터에 유지하는 것"
+    },
+    "cmp:granola:qa[4][0]": {
+      "h": "38f4068a6605",
+      "t": "녹음 중이라고 사람들에게 알려야 하나요?"
+    },
+    "cmp:granola:qa[4][1]": {
+      "h": "7e79b29667d5",
+      "t": "**매번 알리세요.** 이 앱들 중 어느 것도 통화에 나타나지 않으므로 말하지 않으면 아무도 알 수 없습니다. 일부 지역에서는 법이 모든 사람의 동의를 요구합니다."
+    },
+    "cmp:granola:qa[4][2]": {
+      "h": "a3f628fee1dc",
+      "t": "녹음에 대한 Yogurt 조언"
+    },
+    "gr:alternatives/granola:Granola:Performance.s": {
+      "h": "6764d8c51f2c",
+      "t": "저희 테스트 통화를 Granola에 재생하지 않았으므로 요약에 얼마나 걸릴지는 말할 수 없습니다."
+    },
+    "gr:alternatives/granola:Granola:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:alternatives/granola:Granola:User feedback.s": {
+      "h": "e5a7f3cc8c1d",
+      "t": "Granola에 대한 직접 의견을 아직 세지 않았습니다."
+    },
+    "gr:alternatives/granola:Granola:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적음"
+    },
+    "gr:alternatives/granola:Granola:Development.s": {
+      "h": "84f61169a09a",
+      "t": "Granola 업데이트 페이지는 앱의 모든 릴리스가 아니라 새 기능을 발표하므로 개월 수를 셀 수 없습니다."
+    },
+    "gr:alternatives/granola:Granola:Development.st": {
+      "h": "987258b91c64",
+      "t": "날짜가 있는 릴리스 없음"
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.s": {
+      "h": "8fec73b50ce1",
+      "t": "Meetily에는 찾은 바로는 오래된 Granola 메모를 가져올 방법이 없습니다."
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:alternatives/granola:Meetily:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "저희는 각 앱이 쓴 것만 확인했습니다. 앱마다 다른 AI 모델을 사용했으므로 시간으로 앱 자체를 비교할 수는 없습니다."
+    },
+    "gr:alternatives/granola:Meetily:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/granola:Meetily:User feedback.s": {
+      "h": "e2360dd79991",
+      "t": "Meetily에 대한 직접 의견이 10개 미만이어서 등급을 매기기에는 너무 적음을 찾았습니다."
+    },
+    "gr:alternatives/granola:Meetily:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적음"
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "저희는 Granola 라이브러리를 옮겨 보지 않았는데, 이는 실제 미팅이 담긴 Granola 계정이 필요하기 때문입니다."
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:alternatives/granola:Anarlog:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "저희는 각 앱이 쓴 것만 확인했습니다. 앱마다 다른 AI 모델을 사용했으므로 시간으로 앱 자체를 비교할 수는 없습니다."
+    },
+    "gr:alternatives/granola:Anarlog:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.s": {
+      "h": "c7fa4b23f037",
+      "t": "Anarlog에 대한 직접 의견이 10개 미만이어서 등급을 매기기에는 너무 적음을 찾았습니다."
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적음"
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "저희는 Granola 라이브러리를 옮겨 보지 않았는데, 이는 실제 미팅이 담긴 Granola 계정이 필요하기 때문입니다."
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 테스트할 수 없음"
+    },
+    "gr:alternatives/granola:Yogurt:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "저희는 각 앱이 쓴 것만 확인했습니다. 앱마다 다른 AI 모델을 사용했으므로 시간으로 앱 자체를 비교할 수는 없습니다."
+    },
+    "gr:alternatives/granola:Yogurt:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "테스트하지 않음"
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.s": {
+      "h": "b736417d12c8",
+      "t": "Yogurt에 대한 직접 의견이 10개 미만이어서 등급을 매기기에는 너무 적음을 찾았습니다."
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고가 너무 적음"
+    }
+  }
+}

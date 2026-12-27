@@ -389,12 +389,12 @@
       "t": "未测试"
     },
     "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "1c18172652ba",
-      "t": "列表中有 300 项任务时，这三款应用通常都能在不到一秒内完成我们测试的每项操作。速度太快，无法通过我们的测试公平比较，因此不评定速度。"
+      "h": "d2d50403fdc6",
+      "t": "Todoist 将每个项目的未完成任务限制为 300 个，因此我们无法用相同的 3,000 个任务对其进行测试。"
     },
     "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -411,6 +411,30 @@
     "gr:reviews/vikunja:Vikunja:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评分"
+    },
+    "rev:vikunja:perf": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+    },
+    "orig:todoist:perf.summary": {
+      "h": "d2a9df8ac372",
+      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+    },
+    "orig:todoist:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "三轮测试的中位数 · 2026年12月26日"
+    },
+    "orig:todoist:perf.method": {
+      "h": "c7e990d49189",
+      "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。我们使用了 Super Productivity 20.3.2 和 Vikunja 2.9.1。我们进行了三轮测试，轮流切换先启动的应用。每次搜索均从最后一次按键开始计时，直到正确任务出现且页面响应为止。我们将八次等待时间相加，在扣分前每次搜索允许十分之一秒的缓冲。"
+    },
+    "orig:todoist:perf.limits": {
+      "h": "e18983bcc16b",
+      "t": "Vikunja 每次显示 50 个任务。Super Productivity 则绘制了全部 3,000 行。我们采用首次保持不变的画面作为基准。如果从标题可读时开始计算，Vikunja 的得分会从 70 分降至 59 分，仍为 C 级。这些时间不包含启动应用的时间，也不能反映远程服务器的响应耗时。"
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "我们如何为任务和每次运行计时"
     }
   }
 }

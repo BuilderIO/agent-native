@@ -1,0 +1,681 @@
+{
+  "locale": "zh-CN",
+  "units": {
+    "alt:granola:lead": {
+      "h": "0b02f96b8926",
+      "t": "通话进行到一半，Jon 改了截止日期，Maya 把一项工作交给 Sam。**哪款免费应用仍能把每个人的待办事项写对？**"
+    },
+    "alt:granola:overview": {
+      "h": "c84353044b5e",
+      "t": "先试试 Meetily。**每次我们给它虚构的通话时，它的第一份摘要都把每一项工作和最终截止日期写对了**，不过它也添加了没人说过的细节。\n\nYogurt 评级最高是因为它功能更多。评级不计算每个应用跟随我们通话的好坏，所以也要读每个应用的那一节。如果你用手机记笔记，就留在 Granola。"
+    },
+    "alt:granola:orig.intro": {
+      "h": "718bf460b8b1",
+      "t": "Granola 把通话和你自己粗写的笔记变成整洁的摘要，**无需机器人加入会议**。"
+    },
+    "alt:granola:orig.rev.intro": {
+      "h": "7d3e0589c80f",
+      "t": "通话中打几个字，Granola 会在通话结束后补上其余内容。**来自你自己笔记的要点以黑色突出显示**，这样你能把它们和 AI 添加的内容区分开。"
+    },
+    "alt:granola:orig.rev.good[0]": {
+      "h": "efeea1c5f897",
+      "t": "**你可以查一行内容来自哪里。** 在摘要中指向它，就能看到转录中对应的文字。"
+    },
+    "alt:granola:orig.rev.good[1]": {
+      "h": "e65bcc22b3b9",
+      "t": "**它能给声音对应上名字。** 说话人名字在 Mac 和 Windows 的 Google Meet、Zoom 和 Microsoft Teams 中可用。"
+    },
+    "alt:granola:orig.rev.good[2]": {
+      "h": "8e7fc8a7927f",
+      "t": "**它随你而去。** 有 Mac、Windows、iPhone 和 Android 应用。"
+    },
+    "alt:granola:orig.rev.bad[0]": {
+      "h": "c6508273fe9e",
+      "t": "**免费套餐会隐藏较早的笔记。** 30 天后，除非付费，否则无法在应用中打开会议，不过仍可导出。"
+    },
+    "alt:granola:orig.rev.bad[1]": {
+      "h": "e606957e2b5c",
+      "t": "**无法再回听。** Granola 不保存声音，所以如果转录把数字写错了，就没有录音可查。"
+    },
+    "alt:granola:orig.rev.bad[2]": {
+      "h": "6d2820bfeced",
+      "t": "**你的会议会上网。** Granola 在线转录会议，并把你的笔记存放在美国。"
+    },
+    "alt:granola:orig.rev.qa[0].q": {
+      "h": "cfe9e6994b81",
+      "t": "Granola 收费多少？"
+    },
+    "alt:granola:orig.rev.qa[0].a": {
+      "h": "0ef7d694e6ec",
+      "t": "**如果你只需要最近 30 天，就不收费。** Business 每位用户每月 $14，并保持完整历史记录可打开。Enterprise 从 $35 起。"
+    },
+    "alt:granola:orig.rev.qa[0].sources[0]": {
+      "h": "ea5ff343449a",
+      "t": "Granola 的定价"
+    },
+    "alt:granola:orig.rev.qa[1].q": {
+      "h": "2c3e39dcd955",
+      "t": "我能用 Granola 把旧录音变成笔记吗？"
+    },
+    "alt:granola:orig.rev.qa[1].a": {
+      "h": "a944a95e583a",
+      "t": "**不能，它只能处理实时会议。** Granola 表示它不支持上传录音。"
+    },
+    "alt:granola:orig.rev.qa[1].sources[0]": {
+      "h": "a969ff349d20",
+      "t": "Granola 如何转录会议"
+    },
+    "alt:granola:app:yogurt.intro": {
+      "h": "f8083f6dcdbb",
+      "t": "Yogurt 在你的电脑上录制通话、写出转录并生成摘要。**它免费且无需账户。**"
+    },
+    "alt:granola:app:yogurt.slides[0].alt": {
+      "h": "f2a21c91453f",
+      "t": "Yogurt 对虚构通话的摘要。下一步是 John 在 January 15 前完成预订表，Sam 在 January 12 前完成照片授权，Priya 在 January 14 前完成发布邮件"
+    },
+    "alt:granola:app:yogurt.slides[0].caption": {
+      "h": "a4559fa47700",
+      "t": "三份摘要中的第一份。它的下一步都正确。"
+    },
+    "alt:granola:app:yogurt.slides[1].alt": {
+      "h": "a84d7c760ce6",
+      "t": "Yogurt 对虚构通话的转录，一位发言人的话在右侧，另一位在左侧 Them 之下"
+    },
+    "alt:granola:app:yogurt.slides[1].caption": {
+      "h": "fa51e181af47",
+      "t": "你自己的发言在右侧。另一个人是 Them。"
+    },
+    "alt:granola:app:yogurt.slides[2].alt": {
+      "h": "4494dbf9daac",
+      "t": "录音中的 Yogurt 会议，My notes 下有打字笔记“ask Priya about the old logo”"
+    },
+    "alt:granola:app:yogurt.rev.intro": {
+      "h": "8b59ef16ac8c",
+      "t": "Yogurt 在三次实时通话中都跟随了两处计划变化，但**只有第一份摘要把每个名字和日期都写对了**。第二份把 Jon 叫作“Client”，丢了邮件的截止日期。第三份把发布日期放错了星期几。"
+    },
+    "alt:granola:app:yogurt.rev.good[0]": {
+      "h": "5deb1d660d08",
+      "t": "**你可以带入你的 Granola 历史。** Yogurt 接受 Granola 邮件发给你的文件，适用于任何 Granola 套餐。我们还没有试过。"
+    },
+    "alt:granola:app:yogurt.rev.good[1]": {
+      "h": "5b3cbcf51171",
+      "t": "**你可以上传旧录音。** 我们在 Mac 上不开麦克风，把一个 80 秒声音文件交给它，它把每一行的正确发言人都标对了。"
+    },
+    "alt:granola:app:yogurt.rev.good[2]": {
+      "h": "37a57fe9963e",
+      "t": "**它也能找到你自己的笔记。** 搜索一个我们只打过字的词，找出了全部三场会议。"
+    },
+    "alt:granola:app:yogurt.rev.bad[0]": {
+      "h": "9355c3cb659d",
+      "t": "**请核查名字和日期。** Yogurt 在三次实时通话中都跟随了两处计划变化，但只有第一份摘要把每个名字和日期都写对了。第二份把 Jon 叫作“Client”，丢了邮件的截止日期。第三份把发布日期放错了星期几。"
+    },
+    "alt:granola:app:yogurt.rev.bad[1]": {
+      "h": "1629933f0367",
+      "t": "**它非常新。** 项目 2026 年 11 月公开，更新频繁，所以请为重要笔记保留副本。"
+    },
+    "alt:granola:app:yogurt.rev.bad[2]": {
+      "h": "360e3771ec66",
+      "t": "**较小的电脑可能表现更差。** 在 Yogurt 选择较小模型的 16 GB 内存 Mac 上，同一录音的三份摘要都把 Sam 的工作给了 Maya。第三份还列出了 Sam。"
+    },
+    "alt:granola:app:yogurt.rev.bad[3]": {
+      "h": "6e9e5f6925c9",
+      "t": "**你自己的笔记可能仍然独立。** 我们打字的提醒每次都保存了，但没有任何第一份摘要提到它。我们要求生成新摘要后，它才出现。"
+    },
+    "alt:granola:app:yogurt.rev.bad[4]": {
+      "h": "83a2eff5406d",
+      "t": "**我们没有找到纠正转录的方法。** 无法修复听错的词，也无法给 Them 安上名字。把 Jon 加入宾客名单确实让他的名字出现在下一份摘要中。"
+    },
+    "alt:granola:app:yogurt.rev.bad[5]": {
+      "h": "5b84307b5683",
+      "t": "**它需要空间。** Yogurt 会为你的电脑选择合适的模型。它们在 16 GB 内存的 Mac 上占了 6.8 GB。在 60 GB 的 Linux 电脑上，最初需要 19 GB，之后是 14 GB。"
+    },
+    "alt:granola:app:yogurt.rev.q[0].text": {
+      "h": "f06763b9ea18",
+      "t": "我喜欢 Yogurt，本地优先的隐私是我选择它而非云笔记应用的主要原因"
+    },
+    "alt:granola:app:yogurt.rev.q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "alt:granola:app:yogurt.rev.q[1].text": {
+      "h": "d31ae0d7a952",
+      "t": "很多上下文会丢失，因为 Yogurt 把内容分成“you vs them”"
+    },
+    "alt:granola:app:yogurt.rev.q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].q": {
+      "h": "f7498b4bf34b",
+      "t": "有任何内容会离开我的电脑吗？"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].a": {
+      "h": "a45e9f456830",
+      "t": "**普通会议不会。** Yogurt 会上网下载模型并检查更新。\n\n如果你分享链接、连接在线日历，或为笔记选择其他 AI，一些信息确实会离开。Yogurt 在上传共享笔记前会加密。"
+    },
+    "alt:granola:app:yogurt.rev.qa[0].sources[0]": {
+      "h": "cf6118d17dc3",
+      "t": "Yogurt 的帮助页面"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].q": {
+      "h": "bc6e6c6f1215",
+      "t": "我需要什么电脑？"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].a": {
+      "h": "c60f6606c35d",
+      "t": "**至少 8 GB 内存**，16 GB 或更多摘要更好。它运行在 Apple silicon Mac、Windows 10 或更新版本，以及 Ubuntu 22.04 或更新版本上。"
+    },
+    "alt:granola:app:yogurt.rev.qa[1].sources[0]": {
+      "h": "cc1fbc1f1c4c",
+      "t": "Yogurt 的要求"
+    },
+    "alt:granola:app:anarlog.intro": {
+      "h": "cbfddc13187e",
+      "t": "Anarlog 把你自己的笔记、摘要和转录并排放在一起。**它适合想选择哪个 AI 读自己会议的人。** 它以前叫 Hyprnote。"
+    },
+    "alt:granola:app:anarlog.slides[0].alt": {
+      "h": "9bd4085bdb16",
+      "t": "Anarlog 对虚构通话的转录，每一行都标为 You 或 Speaker 1"
+    },
+    "alt:granola:app:anarlog.slides[0].caption": {
+      "h": "a1be053ff6a0",
+      "t": "这份转录保留了 January 15。接下来的两份写成 January 5。"
+    },
+    "alt:granola:app:anarlog.slides[1].alt": {
+      "h": "a1a842dc030d",
+      "t": "Anarlog 摘要的结尾，粘贴了转录，并有一行 Next Steps 说没有提到负责人或截止日期"
+    },
+    "alt:granola:app:anarlog.slides[1].caption": {
+      "h": "fb3571c653a2",
+      "t": "使用 Llama 3.2 时，Next Steps 漏掉了全部三项工作。"
+    },
+    "alt:granola:app:anarlog.slides[2].alt": {
+      "h": "42ccd699d5e9",
+      "t": "录音中的 Anarlog 笔记，有打字笔记“ask Priya about the old logo”和一个 Listening 按钮"
+    },
+    "alt:granola:app:anarlog.rev.intro": {
+      "h": "b7d7d15449a2",
+      "t": "Anarlog 让你最多控制 AI 读取什么，但**摘要好坏取决于你设置的模型**。用其指南建议的模型时，我们的三份摘要没有一份可以直接发送。改了一个设置后，不同的模型让每一项工作的负责人都正确了一次。"
+    },
+    "alt:granola:app:anarlog.rev.good[0]": {
+      "h": "832328653d14",
+      "t": "**你可以纠正转录。** 我们修复了一个听错的词，并一次把 Speaker 1 的所有地方都改成 Jon。重启后两者都还在。"
+    },
+    "alt:granola:app:anarlog.rev.good[1]": {
+      "h": "4da29c782fee",
+      "t": "**它把你的笔记和通话放在一起。** 我们打的字逐字保存，转录显示了谁在说话。"
+    },
+    "alt:granola:app:anarlog.rev.good[2]": {
+      "h": "9ccf6ea81322",
+      "t": "**它保存的文件类型最多。** 可导出 PDF、文本、Markdown 或 Org，包括你的笔记、摘要、转录或三者全部。"
+    },
+    "alt:granola:app:anarlog.rev.bad[0]": {
+      "h": "96d262aa8380",
+      "t": "**请核查日期。** 三份转录中有两份把 January 15 变成了 January 5，摘要重复了这个错误。先修复转录，再要求生成新摘要。"
+    },
+    "alt:granola:app:anarlog.rev.bad[1]": {
+      "h": "8080af77e97c",
+      "t": "**摘要取决于你设置的模型。** 使用其指南建议的 Llama 3.2 时，我们的三份摘要没有一份可以直接发送。"
+    },
+    "alt:granola:app:anarlog.rev.bad[2]": {
+      "h": "f7ddda37873c",
+      "t": "**免费设置可能返回空结果。** Ollama 中的 Qwen 3.5 4B 三次都没有给我们摘要，因为文本在 Ollama 的标准长度限制处被截断。把 OLLAMA_CONTEXT_LENGTH 设置提高到 16384 后，三次都给出了摘要。每一份每项工作的负责人都对，并有几个编造的细节。"
+    },
+    "alt:granola:app:anarlog.rev.bad[3]": {
+      "h": "3b918293a1ea",
+      "t": "**免费的私密摘要需要一些设置。** 你要安装第二个程序，例如 Ollama，或使用你自己的 AI 账户。托管 AI 需要每月 $14 的 Pro。"
+    },
+    "alt:granola:app:anarlog.rev.bad[4]": {
+      "h": "2c1c696e3e96",
+      "t": "**搜索漏掉了我们笔记和转录中的词。** 它按标题找到了会议，但“gift card”和“logo”都找不到。"
+    },
+    "alt:granola:app:anarlog.rev.bad[5]": {
+      "h": "0cd82d4d7200",
+      "t": "**Windows 和 Linux 仍是 beta。** 本地实时转录需要 Apple silicon Mac。"
+    },
+    "alt:granola:app:anarlog.rev.q[0].text": {
+      "h": "f5627efa6bbb",
+      "t": "喜欢用手动备忘和 AI 转录共同生成一份摘要"
+    },
+    "alt:granola:app:anarlog.rev.q[0].source": {
+      "h": "38e6a83fc544",
+      "t": "GitHub，2025 年 11 月，谈的是较早版本"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].q": {
+      "h": "40a89bd75016",
+      "t": "Anarlog 中哪些是免费的？"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].a": {
+      "h": "3ebd69b7d2e0",
+      "t": "**录音、笔记和你自己设置的 AI。** Pro 每月 $14 或每年 $140，增加托管 AI、同步、共享，以及 Google 和 Outlook 日历。"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[0]": {
+      "h": "01a3462948db",
+      "t": "Anarlog 的帮助页面"
+    },
+    "alt:granola:app:anarlog.rev.qa[0].sources[1]": {
+      "h": "f954a62419a0",
+      "t": "Anarlog 的日历指南"
+    },
+    "alt:granola:app:meetily.intro": {
+      "h": "cfe35780629e",
+      "t": "Meetily 在你自己的电脑上转录和摘要通话，可选择 AI 模型。**它适合主要想要私密转录和摘要的人。**"
+    },
+    "alt:granola:app:meetily.slides[0].alt": {
+      "h": "77687f04fb9c",
+      "t": "Meetily 对虚构通话的摘要旁边是其转录。一张表格显示 John 在 January 15 前完成预订表，Sam 在 January 12 前完成照片授权，Priya 在 January 14 前完成发布邮件"
+    },
+    "alt:granola:app:meetily.slides[0].caption": {
+      "h": "617423caa4aa",
+      "t": "表格是对的。第一句话错误地把网站交给了 Cedar 团队。"
+    },
+    "alt:granola:app:meetily.slides[1].alt": {
+      "h": "45005ee4460a",
+      "t": "录音中的 Meetily，转录逐行填入"
+    },
+    "alt:granola:app:meetily.slides[1].caption": {
+      "h": "9b3621036814",
+      "t": "每一行都有时间，但没有名字。"
+    },
+    "alt:granola:app:meetily.rev.intro": {
+      "h": "f8eb08483d31",
+      "t": "Meetily **在我们虚构通话的全部三段录音中都把每一项工作和最终截止日期写对了**，即使通话中有两处更正。分享摘要前请先读一遍，因为每份摘要还添加了没人说过的内容。"
+    },
+    "alt:granola:app:meetily.rev.good[0]": {
+      "h": "7ed4c557bc41",
+      "t": "**无需账户或第二个程序。** Meetily 自带运行摘要模型的方法，也能用 Ollama、Claude 等。"
+    },
+    "alt:granola:app:meetily.rev.good[1]": {
+      "h": "10bf5b7633f9",
+      "t": "**计划变化时它跟得上。** 我们四次给它虚构通话时，它的第一份摘要都把每一项工作和最终截止日期写对了。它在旁边列出的通话时间可能指向较早的日期。"
+    },
+    "alt:granola:app:meetily.rev.bad[0]": {
+      "h": "01fec6bafec2",
+      "t": "**它不告诉你谁在说话**，我们也没有找到修复听错词的方法。说话人名字是 Meetily Pro 的一部分，Pro 每位用户每月 $10，按年计费。"
+    },
+    "alt:granola:app:meetily.rev.bad[1]": {
+      "h": "f725c1b08d3a",
+      "t": "**没有通话记事本。** 你可以在生成摘要前添加上下文，但录音时没有地方打字。我们之后添加的笔记没有进入三份摘要中的任何一份，重启后文本框是空的。"
+    },
+    "alt:granola:app:meetily.rev.bad[2]": {
+      "h": "86e21384bdad",
+      "t": "**第二份摘要可能比第一份差。** 我们要求的那一份替换了我们的编辑，并把 Priya 的截止日期从 Thursday 移到了 Tuesday。"
+    },
+    "alt:granola:app:meetily.rev.bad[3]": {
+      "h": "48ba39988ede",
+      "t": "**它添加没人说过的内容。** 那四份摘要每一份都这样。在其中两份中，它说网站正交给另一个团队，而实际上是 Maya 在换团队。"
+    },
+    "alt:granola:app:meetily.rev.q[0].text": {
+      "h": "f129442552ad",
+      "t": "这里不能直接编辑，让我很受阻碍"
+    },
+    "alt:granola:app:meetily.rev.q[0].source": {
+      "h": "900754ef3dcd",
+      "t": "GitHub 功能请求，2026 年 3 月"
+    },
+    "alt:granola:app:meetily.rev.qa[0].q": {
+      "h": "c3f7f14b6330",
+      "t": "Meetily Pro 和开源应用是同一个吗？"
+    },
+    "alt:granola:app:meetily.rev.qa[0].a": {
+      "h": "143b234b984a",
+      "t": "**不是，它是独立的付费产品。** 免费的 Community Edition 采用 MIT 许可证开源。Pro 增加说话人名字、文件导出和自动会议检测。"
+    },
+    "alt:granola:app:meetily.rev.qa[0].sources[0]": {
+      "h": "8b87b1f51f97",
+      "t": "Meetily 的套餐"
+    },
+    "alt:granola:out:meetily.action": {
+      "h": "cb76bd793757",
+      "t": "访问 Meetily"
+    },
+    "alt:granola:out:yogurt.action": {
+      "h": "4af263c87cba",
+      "t": "访问 Yogurt"
+    },
+    "alt:granola:out:anarlog.action": {
+      "h": "fbf6888e9cec",
+      "t": "访问 Anarlog"
+    },
+    "alt:granola:compat.heading": {
+      "h": "934e485d7226",
+      "t": "你可以带入你的 Granola 笔记吗？"
+    },
+    "alt:granola:compat.body": {
+      "h": "64325b003309",
+      "t": "**Granola 的导出包括超过 30 天的笔记**，即使在免费套餐上。它会排除已删除的笔记和任何没有摘要的会议。"
+    },
+    "alt:granola:compat.evidence": {
+      "h": "b649dff9140b",
+      "t": "如何从 Granola 导出"
+    },
+    "alt:granola:compat.table.takeaway": {
+      "h": "86c2d1958ad5",
+      "t": "请在**删除账户之前**向 Granola 索要导出。"
+    },
+    "alt:granola:compat.table.caption": {
+      "h": "c361c65bc07f",
+      "t": "我们还没有尝试迁移 Granola 资料库，因为那需要一个有真实会议的 Granola 账户。"
+    },
+    "alt:granola:compat.table.col[0]": {
+      "h": "2f1880d34b1c",
+      "t": "带入 Granola 笔记"
+    },
+    "alt:granola:compat.table.col[1]": {
+      "h": "7470bd3bc2ab",
+      "t": "方法"
+    },
+    "alt:granola:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "alt:granola:compat.table.row[0].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "alt:granola:compat.table.row[0].c[1]": {
+      "h": "68762f66f10c",
+      "t": "Granola 的 CSV 文件或直接连接"
+    },
+    "alt:granola:compat.table.row[0].c[2]": {
+      "h": "f800bfb81e36",
+      "t": "CSV 文件适用于任何 Granola 套餐。Yogurt 在 2026 年 12 月修复了一个导致直接导入漏掉较早会议的 bug，所以请先更新，之后清点你的会议数。"
+    },
+    "alt:granola:compat.table.row[1].c[0]": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "alt:granola:compat.table.row[1].c[1]": {
+      "h": "c40db27337b2",
+      "t": "Granola 的导出文件"
+    },
+    "alt:granola:compat.table.row[1].c[2]": {
+      "h": "cb43ee24877a",
+      "t": "Anarlog 表示，当文件包含这些内容时，它会保留标题、日期、笔记、摘要、转录和发言人。"
+    },
+    "alt:granola:compat.table.row[2].c[0]": {
+      "h": "66d2c65a4ede",
+      "t": "未找到"
+    },
+    "alt:granola:compat.table.row[2].c[1]": {
+      "h": "c65b8d89a515",
+      "t": "没有导入旧笔记的功能"
+    },
+    "alt:granola:compat.table.row[2].c[2]": {
+      "h": "e21edec422f4",
+      "t": "你可以导入声音文件，但 Granola 不保存任何声音文件。"
+    },
+    "alt:granola:cred[0].text": {
+      "h": "0d837910441a",
+      "t": "Meetily 图片：我们 2026 年 12 月使用虚构通话的 Linux 测试。"
+    },
+    "alt:granola:cred[1].text": {
+      "h": "5f9ce41f0b34",
+      "t": "Yogurt 图片：我们 2026 年 12 月使用虚构通话的 Linux 测试。"
+    },
+    "alt:granola:cred[2].text": {
+      "h": "c2670b9be23f",
+      "t": "Anarlog 图片：我们 2026 年 12 月使用虚构通话的 Linux 测试。"
+    },
+    "orig:granola:plans": {
+      "h": "2403a6e84eb4",
+      "t": "Granola Basic 免费，显示最近 30 天的会议。Business 每位用户每月 $14，增加完整历史记录和更多集成。Enterprise 从 $35 起。美国价格，2026 年 12 月 26 日核查。"
+    },
+    "orig:granola:guideLink": {
+      "h": "faaa76b42746",
+      "t": "查看免费 Granola 替代方案"
+    },
+    "orig:granola:ifLink": {
+      "h": "54c0011f53ad",
+      "t": "在官方网站查看 Granola"
+    },
+    "cmp:granola:gridIntro": {
+      "h": "94b2b08cbe9b",
+      "t": "**三款免费应用都可以在你自己的电脑上写摘要**，这是 Granola 做不到的。如果你用手机记笔记，或希望摘要围绕你打的字构建，Granola 仍然领先。"
+    },
+    "cmp:granola:takeaway": {
+      "h": "3028352af060",
+      "t": "**如果你主要需要知道谁在何时前做什么，就从 Meetily 开始。** 每次它的第一份摘要都把每一项工作和截止日期写对了，且无需账户或第二个程序。它也添加了没人说过的细节，所以发送前请通读一遍。\n\n**如果你想看谁说了什么、上传旧录音或带入你的 Granola 历史，就选 Yogurt。** 它评级最高是因为功能更多。评级不计算每个应用跟随我们通话的好坏，所以请对照转录核查名字和日期。\n\n**如果你已经运行自己的 AI 并想自己纠正转录，就选 Anarlog。**\n\n**如果你用手机记笔记或与团队共享笔记，就留在 Granola。** 这三款都没有同样易安装的手机应用。"
+    },
+    "cmp:granola:method": {
+      "h": "a914b3722dff",
+      "t": "我们虚构了一次两人（Maya 和 Jon）的简短项目通话，并用电脑声音播放。Jon 改了一个截止日期，Maya 把一项工作交给 Sam，所以应用必须跟随两处变化。\n\n在 Linux 上，Meetily 0.5.1、Anarlog 2.0.22 和 Yogurt 0.3.126 在断网情况下各实时录制了该通话三次。我们运行了 Yogurt 制造方的官方 Linux AppImage。Meetily 用 Qwen 3.5 4B 写摘要，Yogurt 用 GPT-OSS 20B。Anarlog 用 Whisper Small 做转录，并尝试 Ollama 中两种模型写摘要，Llama 3.2 和 Qwen 3.5 4B。Qwen 需要更长的文本上限，那次尝试前我们还纠正了它的一份转录。\n\n在 Mac 上，Meetily 和 Yogurt 各把同一通话的不同声音录音上传并转成笔记。Yogurt 用 Gemma 4 E4B 把文件摘要了三次。那是一份文件而非实时通话，所以不要把那些结果当作排名。\n\nMeetily 的 Linux 包与我们机器上的另一个程序冲突，所以我们手动解压了它。\n\n我们阅读了制造方的文档、公开代码和价格，2026 年 12 月 26 日。我们还没有用过 Granola 账户，也没有把这通通话播放给它，所以关于 Granola 的一切都来自它自己的页面。\n\n引言来自 GitHub 上的支持请求，人们大多写问题。我们不把它们当作评测。"
+    },
+    "cmp:granola:row:no-bot.note": {
+      "h": "a270646782dc",
+      "t": "四款都聆听你的麦克风和电脑声音，所以不会有额外的人出现在通话中。录音前请告诉对方。"
+    },
+    "cmp:granola:row:typed-notes.note": {
+      "h": "b7fe8dd76bc9",
+      "t": "Granola 表示它围绕你的笔记构建摘要。Anarlog 和 Yogurt 都给你打字的地方，并都逐字保留了我们的提醒。Yogurt 在 Linux 上的三份第一摘要没有一份提到它，Anarlog 的两种模型各有一次在三次中提到。Meetily 在通话后接受额外上下文，三次都把它漏掉了。"
+    },
+    "cmp:granola:row:speakers.note": {
+      "h": "a6bedbb3c8f8",
+      "t": "Granola 和 Yogurt 能从 Zoom、Teams 和 Google Meet 获取名字。否则 Granola 显示 Me 和 Them，Yogurt 把另一方标为 Them。在 Linux 上，Anarlog 把我们的两位发言人标为 You 和 Speaker 1，你可以为他们安上名字。在 Meetily 中这属于付费 Pro。"
+    },
+    "cmp:granola:row:local-summary.note": {
+      "h": "f577ae2990f3",
+      "t": "Meetily 和 Yogurt 会下载模型为你写摘要。Anarlog 需要你设置独立程序，例如 Ollama 或 LM Studio，或在受支持的 Mac 上使用 Apple Intelligence。Granola 的摘要在线写出。"
+    },
+    "cmp:granola:row:fix-transcript.note": {
+      "h": "f5d630d2e94f",
+      "t": "在 Anarlog 中，停止录音并选择转录上方铅笔。我们的更正和 Jon 的名字在重启后都还在。我们没有在 Yogurt 或 Meetily 中找到这样做的方法，其用户自 2026 年 3 月以来一直在要求此功能。Granola 帮助页面表示你可以复制或删除转录的一部分，但没有提及更改一个词的功能。"
+    },
+    "cmp:granola:row:edit-summary.note": {
+      "h": "7b3ce234f162",
+      "t": "要求生成新摘要前，请复制你手动改过的任何内容。三款免费应用中，新摘要都替换了我们的编辑。Yogurt 会先警告你。"
+    },
+    "cmp:granola:row:search.note": {
+      "h": "7e3cb09a054e",
+      "t": "Granola 免费套餐只显示最近 30 天。Meetily 和 Yogurt 都按通话中的一个短语找到了全部三场会议，Yogurt 还找到了我们打的笔记。在 Linux 上，Anarlog 按标题找到了会议，但没有按那些词找到。"
+    },
+    "cmp:granola:row:export.note": {
+      "h": "a4857824e8fb",
+      "t": "Anarlog 保存 PDF、文本、Markdown 和 Org 文件。Yogurt 保存 Markdown。我们各保存了一个 Markdown 文件，含笔记、摘要和转录。Granola 邮件发给你一份含完整历史的 CSV。在免费版 Meetily 中你复制文本；文件导出是 Pro 的一部分。"
+    },
+    "cmp:granola:row:keep-audio.note": {
+      "h": "3f84244a8901",
+      "t": "Granola 从不保存声音。三款免费应用一开始都在你的电脑上保留它。你可以在 Yogurt 中关掉，或选择 Anarlog 保留多久。"
+    },
+    "cmp:granola:row:import-audio.note": {
+      "h": "5ca6b236f9ad",
+      "t": "Yogurt 接受 MP3、M4A 和 WAV 文件。Anarlog 还接受另外几种及现成的转录。Meetily 的导入是 beta。在 Mac 上，Meetily 和 Yogurt 在没有麦克风访问的情况下各把一个短 WAV 变成了转录。我们还没有测试 Anarlog 的导入。"
+    },
+    "cmp:granola:row:import-granola.note": {
+      "h": "7bca75866415",
+      "t": "Yogurt 读取 Granola 邮件发给你的 CSV，适用于任何套餐。Anarlog 把 Granola 列为它可以导入的应用之一。我们没有在 Meetily 中找到 Granola 导入，另外两款我们还没有试过。"
+    },
+    "cmp:granola:row:offline.note": {
+      "h": "56b6971630ee",
+      "t": "先下载模型。在 Anarlog 中，转录和摘要都要选本机模型，因为只设置其中一个仍会让另一个上网。"
+    },
+    "cmp:granola:row:calendar.note": {
+      "h": "4c764e0c5230",
+      "t": "Yogurt 读取 Mac 上的日历，或 Windows 和 Linux 上的私密日历链接。Anarlog 在 Mac 上免费读取 Apple Calendar；Google 和 Outlook 需要 Pro。Meetily 把这列为 Pro 即将推出功能。"
+    },
+    "cmp:granola:row:share.note": {
+      "h": "1607980c7d14",
+      "t": "Yogurt 在上传前加密笔记，链接最长有效 30 天。任何拿到链接的人都能读。Anarlog 需要 Pro。我们在免费版 Meetily 中没有找到共享链接。"
+    },
+    "cmp:granola:row:phone.note": {
+      "h": "30d23c39f617",
+      "t": "Granola 有 iPhone 和 Android 应用。Yogurt 的 iPhone 应用不在 App Store 里，所以你需要用 Mac 上的 Xcode 安装。Anarlog 的代码包含手机应用，但其下载指南只涵盖电脑。"
+    },
+    "cmp:granola:row:linux.note": {
+      "h": "f6a5a3c27d0b",
+      "t": "Granola 的桌面应用适用于 Mac 和 Windows。Anarlog 的 Linux 和 Windows 版仍是 beta。"
+    },
+    "cmp:granola:fb[0].miss": {
+      "h": "f4bb7bbf05dd",
+      "t": "**在应用内修复转录。** 有人要求此功能，以免听错的名字进入摘要。"
+    },
+    "cmp:granola:fb[1].love": {
+      "h": "13029ff55be5",
+      "t": "**不进入云服务的私密笔记。** 有人正因此选择了它，不过他还要求普通话好得多。"
+    },
+    "cmp:granola:fb[1].miss": {
+      "h": "69b6e7fe6371",
+      "t": "**群组通话中的名字。** 对方有几个人时，一位用户说转录会丢失上下文。"
+    },
+    "cmp:granola:fb[2].love": {
+      "h": "6392a6ef109c",
+      "t": "**你自己的笔记会影响摘要。** 有人说这有助于解决 AI 摘要错过重要内容的问题。他使用的是它叫 Hyprnote 时的较早版本。"
+    },
+    "cmp:granola:qa[0][0]": {
+      "h": "54838218be95",
+      "t": "如果我停止付费 Granola，会丢失笔记吗？"
+    },
+    "cmp:granola:qa[0][1]": {
+      "h": "5f8b246bd3e7",
+      "t": "**不会，但你不会在应用中看到较早的笔记。** 免费套餐显示最近 30 天，其余的看不见。\n\n你仍可导出全部。Granola 会邮件发给你一份含完整历史的 CSV，通常在几小时内。"
+    },
+    "cmp:granola:qa[0][2]": {
+      "h": "b60111ea6066",
+      "t": "从 Granola 导出笔记"
+    },
+    "cmp:granola:qa[1][0]": {
+      "h": "4aa0a966eb81",
+      "t": "Granola 会用我的会议训练 AI 吗？"
+    },
+    "cmp:granola:qa[1][1]": {
+      "h": "df6bbf6f37ed",
+      "t": "**它可能在免费版和 Business 套餐上用匿名数据改进其服务**，除非你在设置中退出。Granola 表示其他公司的模型从不用你的数据训练。"
+    },
+    "cmp:granola:qa[1][2]": {
+      "h": "6c425acd595e",
+      "t": "Granola 的模型与训练"
+    },
+    "cmp:granola:qa[2][0]": {
+      "h": "fc1e72cddcc8",
+      "t": "这些应用能与 Zoom、Teams 和 Google Meet 一起用吗？"
+    },
+    "cmp:granola:qa[2][1]": {
+      "h": "ff918e403720",
+      "t": "**应该可以，因为它们录制你电脑的声音且不加入通话。** Yogurt 表示它还能在三者中为发言人命名。\n\n我们在电脑上播放了我们的通话。我们还没有试过实时 Zoom、Teams 或 Meet 通话。"
+    },
+    "cmp:granola:qa[2][2]": {
+      "h": "000298e942d6",
+      "t": "Yogurt 如何录制通话"
+    },
+    "cmp:granola:qa[3][0]": {
+      "h": "8a8287d31374",
+      "t": "这些免费应用会把我的会议保留在电脑上吗？"
+    },
+    "cmp:granola:qa[3][1]": {
+      "h": "c20790405876",
+      "t": "**会的，如果摘要也由你电脑上的 AI 写出。** Meetily 和 Yogurt 会为你设置好。在 Anarlog 中，转录和摘要都要选你电脑上的模型。\n\n如果你在 Meetily 中选择在线 AI，它会发送转录的文本而不是声音。"
+    },
+    "cmp:granola:qa[3][2]": {
+      "h": "4d1f187e1cca",
+      "t": "Meetily 在你电脑上保留什么"
+    },
+    "cmp:granola:qa[4][0]": {
+      "h": "38f4068a6605",
+      "t": "我必须告诉对方我在录音吗？"
+    },
+    "cmp:granola:qa[4][1]": {
+      "h": "7e79b29667d5",
+      "t": "**每次都告诉他们。** 这些应用都不会出现在通话中，除非你说，否则没人知道。在有些地方法律要求所有人同意。"
+    },
+    "cmp:granola:qa[4][2]": {
+      "h": "a3f628fee1dc",
+      "t": "Yogurt 关于录音的建议"
+    },
+    "gr:alternatives/granola:Granola:Performance.s": {
+      "h": "6764d8c51f2c",
+      "t": "我们没有把测试通话播放给 Granola，所以无法说明它摘要我们通话需要多久。我们没有测试 Granola 本身。"
+    },
+    "gr:alternatives/granola:Granola:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "还不能测试"
+    },
+    "gr:alternatives/granola:Granola:User feedback.s": {
+      "h": "e5a7f3cc8c1d",
+      "t": "我们还没有统计关于 Granola 的第一手意见。"
+    },
+    "gr:alternatives/granola:Granola:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    },
+    "gr:alternatives/granola:Granola:Development.s": {
+      "h": "84f61169a09a",
+      "t": "Granola 的更新页面发布新功能，而不是应用的每一次发布，所以我们无法计算它有几个月历史。"
+    },
+    "gr:alternatives/granola:Granola:Development.st": {
+      "h": "987258b91c64",
+      "t": "没有标注日期的发布"
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.s": {
+      "h": "8fec73b50ce1",
+      "t": "我们没有找到 Meetily 带入旧 Granola 笔记的方法。"
+    },
+    "gr:alternatives/granola:Meetily:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "还不能测试"
+    },
+    "gr:alternatives/granola:Meetily:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "我们只核查了每个应用写出的内容。各应用用不同的 AI 模型，所以它们的时间无法比较应用本身。"
+    },
+    "gr:alternatives/granola:Meetily:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/granola:Meetily:User feedback.s": {
+      "h": "e2360dd79991",
+      "t": "我们找到的关于 Meetily 的第一手意见少于 10 份，太少无法评级。"
+    },
+    "gr:alternatives/granola:Meetily:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "我们还没有尝试迁移 Granola 资料库，因为那需要一个有真实会议的 Granola 账户。"
+    },
+    "gr:alternatives/granola:Anarlog:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "还不能测试"
+    },
+    "gr:alternatives/granola:Anarlog:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "我们只核查了每个应用写出的内容。各应用用不同的 AI 模型，所以它们的时间无法比较应用本身。"
+    },
+    "gr:alternatives/granola:Anarlog:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.s": {
+      "h": "c7fa4b23f037",
+      "t": "我们找到的关于 Anarlog 的第一手意见少于 10 份，太少无法评级。"
+    },
+    "gr:alternatives/granola:Anarlog:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.s": {
+      "h": "c361c65bc07f",
+      "t": "我们还没有尝试迁移 Granola 资料库，因为那需要一个有真实会议的 Granola 账户。"
+    },
+    "gr:alternatives/granola:Yogurt:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "还不能测试"
+    },
+    "gr:alternatives/granola:Yogurt:Performance.s": {
+      "h": "98fdef283e61",
+      "t": "我们只核查了每个应用写出的内容。各应用用不同的 AI 模型，所以它们的时间无法比较应用本身。"
+    },
+    "gr:alternatives/granola:Yogurt:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.s": {
+      "h": "b736417d12c8",
+      "t": "我们找到的关于 Yogurt 的第一手意见少于 10 份，太少无法评级。"
+    },
+    "gr:alternatives/granola:Yogurt:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "报告太少"
+    }
+  }
+}

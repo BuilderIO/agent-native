@@ -389,8 +389,8 @@
       "t": "**如果你要打开旧笔记本**，并希望将页面存放在可备份的文件夹中，就选择 NoteCraft 桌面应用。确认副本无误之前，请保留原件。\n\n**如果你想从头开始，结合文字和草图**，就选择 AFFiNE。如果需要共享笔记本，或必须让笔迹保持原位，请继续使用 OneNote。\n\n复制学校或雇主的笔记本前，请先征得他们同意。"
     },
     "cmp:onenote:method": {
-      "h": "25d52b164dd9",
-      "t": "在 NoteCraft 网页版 0.0.42 中，File 菜单可以正常使用；但在 Agent-Native Desktop 中的 0.0.34 版本里，该菜单会卡住。\n\n我们参考了大学指南和文档来了解如何导入 OneNote 笔记本。我们无法确认当前版本能否在不登录账号的情况下启动。\n\nNoteCraft 的功能评分为 C。在 Agent-Native Desktop 中，我们尝试通过 Send Page 导出时，NoteCraft 0.0.34 报错，因此无法导出笔记本。我们提供的版本也缺少录音和分区锁定功能。\n\n我们检查的 12 个月里，Homebrew 每个月都列出了新版 OneNote for Mac。\n\n排除预览版本、移动端更新和没有发行说明的版本号后，AFFiNE 的开发评分从 C 降到了 D。\n\n我们在 Mac 上用自己的笔记试用了 NoteCraft 0.0.42。我们还使用其导入工具处理了五本学生公开分享的真实课程笔记本，并在 NoteCraft 中打开其中一本。由于这些笔记本属于他人，我们不会展示它们。AFFiNE 方面，我们使用了其公开发布的 0.27.4 代码和文档。图片中的 AFFiNE 白板和页面由我们在 Mac 上使用 0.27.4 版本自行制作。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出后重新打开应用，点击 File 并尝试导出笔记本。我们没有登录 OneNote。我们没有在功能表中列出将笔记整理到笔记本和分区的功能，因为无法在 OneNote 中检查该功能。OneNote 图片由 Microsoft 提供。\n\n每篇反馈都由一位用户描述自己的使用体验。每款应用的用户反馈来源都与对应反馈一同列出。评分中，正面评价计 1 分，褒贬不一的评价计 0.5 分；100 分表示所有人都给出正面评价。只有收集到至少 10 条相关反馈后，应用才会获得等级；漏洞报告列表不计入评分，因为用户通常会在出问题时前往这些页面。\n\n图片中的展览是一份样例规划。版画是葛饰北斋的真实作品，来自 The Met 的开放存取藏品。"
+      "h": "669c426202f7",
+      "t": "File 菜单在 NoteCraft 的网页版 0.0.42 中可以正常工作，但在 Agent-Native Desktop 的 0.0.34 版本中会卡死。\n\n我们参考了高校指南和官方文档来了解导入 OneNote 笔记本的方法。我们没有安装 OneNote，也无法阅读微软自己的帮助页面，因此当前版本是否无需账号即可启动这一点仍未得到验证。\n\nNoteCraft 的功能评级为 C。在 Agent-Native Desktop 中，NoteCraft 0.0.34 在我们尝试从 Send Page 导出时报错，因此无法导出笔记本。我们提供的版本也缺少录音和分区锁定功能。\n\nHomebrew 在我们检查的 12 个月中，每个月都列出了 OneNote for Mac 的新版本。\n\n在排除了预览版、移动端更新以及没有发布说明的版本号后，AFFiNE 的开发评级从 C 降至 D。\n\n我们在 Mac 上使用 NoteCraft 0.0.42 测试了我们自己的笔记。我们还在五份学生公开分享的真实课程笔记本上运行了其导入工具，并在 NoteCraft 中打开了其中一份。由于这些笔记本属于他人，我们未予展示。对于 AFFiNE，我们使用了其已发布的 0.27.4 代码和文档。图中的 AFFiNE 白板和页面由我们自己在 Mac 上的 0.27.4 版本中制作。2026年12月24日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开应用，点击 File 并尝试导出笔记本。我们没有登录 OneNote。由于无法在 OneNote 中核实，我们将笔记按笔记本和分区分类的功能从功能表中剔除了。OneNote 的配图来自微软官方。\n\n每份报告都是一位用户对自己使用体验的描述。每款应用的用户反馈来源都与其报告一同列出。评分将好评计为 1 分，褒贬不一计为 0.5 分，因此 100 分代表所有人都给予好评。只有当某款应用收集到 10 份报告时才会获得评级，且 bug 报告列表永远不计入其中，因为人们通常只有在出问题时才会去那里。\n\n我们配图中的展览是一个示例方案。其中的版画是葛饰北斋的真实作品，来自大都会艺术博物馆（The Met）的开放获取馆藏。"
     },
     "cmp:onenote:row:write-anywhere.note": {
       "h": "ccc27b957ee6",
@@ -413,8 +413,8 @@
       "t": "NoteCraft 桌面应用能录音，但 Agent-Native 版本不能。AFFiNE 能录会议，仅限 Mac。"
     },
     "cmp:onenote:row:ink-to-text.note": {
-      "h": "d8cefc6e3d21",
-      "t": "OneNote 桌面应用可以将笔迹转换为键入文字。NoteCraft 需要先设置文字识别功能，而且该功能是为印刷文字设计的，因此可能会出错。我们没有试用过。我们在 AFFiNE 的菜单、文档或公开代码中都无法确认它能否将手写内容转换为键入文字。"
+      "h": "ef84c285f10b",
+      "t": "OneNote 的桌面应用可以将手写笔迹转换为打印文本。NoteCraft 需要先设置其文本识别器，而且它是为印刷体设计的，因此预计会出现错误。我们尚未试用过该功能。AFFiNE 的白板画笔工具栏只能更改笔触粗细和颜色，将笔迹转换为纯文本时只会输出“Brush Stroke”，而不会识别手写内容。"
     },
     "cmp:onenote:row:history.note": {
       "h": "f829a92ee5bb",
@@ -449,8 +449,8 @@
       "t": "Windows 版 OneNote 可以将笔记本保存在电脑上。Mac 版没有这个选项。NoteCraft 自家的桌面应用会将每个页面保存在电脑上的文件夹中。在 Agent-Native Desktop 中，NoteCraft 会在应用内将笔记保存在 Mac 上，以便下次启动时继续使用。"
     },
     "cmp:onenote:row:no-account.note": {
-      "h": "d0a346e81a5d",
-      "t": "我们找到了关于如何在不登录的情况下启动旧版 Windows 版的说明，但无法确认当前版本是否支持。"
+      "h": "1a8024dd0b23",
+      "t": "我们找到了一份 2021 年的指南，介绍如何在不登录的情况下启动较旧的 Windows 版本，但我们没有安装 OneNote 来检查当前版本，也无法阅读微软自己的帮助页面以确认该方法是否仍然有效。"
     },
     "cmp:onenote:row:linux.note": {
       "h": "011f48840d69",
@@ -585,24 +585,24 @@
       "t": "未测试"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.s": {
-      "h": "d449fa7bcba4",
-      "t": "我们没有计时，因为每款应用里没有装好同一套笔记本。"
+      "h": "0521e4c9d91f",
+      "t": "我们没有登录 OneNote，因此那里没有可供计时的笔记本。"
     },
     "gr:alternatives/onenote:Microsoft OneNote:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
+      "h": "51e3a01219f2",
+      "t": "未测试"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "我们在 Mac 上将一份约 176,000 字的指南粘贴到 NoteCraft 中。所有文本都成功粘贴，但页面一直停留在顶部，因此计时器无法判断粘贴何时完成。"
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft 保存了我们完整的 176,271 词笔记，但将其复制为纯文本时，表格中的 1,332 个词丢失了。这导致只剩下两项任务可供对比，而速度评级需要三项。"
     },
     "gr:alternatives/onenote:NoteCraft:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "还无法测试"
+      "h": "f83d298e6751",
+      "t": "未评级"
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.s": {
-      "h": "566b62c448fb",
-      "t": "我们尚未核实为 NoteCraft 的用户反馈评分所需的 10 条第一手评价。"
+      "h": "1e63d9eb63dd",
+      "t": "我们没有找到关于 NoteCraft 的近期一手报告。获得评级需要 10 份。"
     },
     "gr:alternatives/onenote:NoteCraft:User feedback.st": {
       "h": "a1854e1350e4",

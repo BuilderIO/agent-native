@@ -181,8 +181,8 @@
       "t": "**シンプルな図形からロゴを作り、パーツごとに調整できます。** Pathfinder で結合したり、一方の図形からもう一方を切り抜いたりするまでは、パーツは別々のままです。SVG-Edit ではこの操作はできません。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
-      "h": "5a6d68dae916",
-      "t": "幾何学的な山と太陽のロゴを選択し、アートボードの横に Pathfinder パネルを開いた VectorCraft 0.25.3"
+      "h": "d964d337df39",
+      "t": "VectorCraft 0.25.3 で幾何学的な山のロゴを 200% に拡大した画面。黄色い太陽と緑の尾根が2つの別々のオブジェクトとして選択され、右側に Pathfinder ツールが表示されている"
     },
     "rev:vectorcraft:story:logo.b[2].t[0]": {
       "h": "d41b98caee40",
@@ -409,8 +409,8 @@
       "t": " が含まれています。コードは確認しましたが、サーバーは実行していません。"
     },
     "rev:vectorcraft:note:export-artwork": {
-      "h": "0d95c0d7cc68",
-      "t": "VectorCraft は SVG、PNG、PDF を書き出せます。Illustrator は SVG と PDF を書き出せます。Illustrator で PNG を書き出せるかどうかは確認していません。"
+      "h": "b36c0211a3fc",
+      "t": "どちらのアプリも SVG、PNG、PDF ファイルを保存できます。"
     },
     "rev:vectorcraft:note:see-each-ink-before-printing": {
       "h": "d5fe24ae63a8",
@@ -419,6 +419,42 @@
     "rev:vectorcraft:note:gradient-mesh": {
       "h": "2085c4a12dd5",
       "t": "どちらもグラデーションメッシュに対応し、面全体に滑らかな色の変化を付けられます。VectorCraft のグラデーションメッシュは自分ではテストしていません。"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[0].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].alt": {
+      "h": "63416fac8e05",
+      "t": "VectorCraft 0.25.3 で Pathfinder の Minus Front を使って緑の尾根から太陽を切り抜き、切り込みのある1つのパスにした同じ山のロゴ"
+    },
+    "rev:vectorcraft:story:logo.b[1].img[1].detail": {
+      "h": "6dfbd9bfc6aa",
+      "t": "VectorCraft"
+    },
+    "hl:vectorcraft[0].text": {
+      "h": "bae440e98ad3",
+      "t": "Illustrator の代替アプリを10年以上探してきました。手に染みついた操作感や特定のワークフローが決め手になりがちですが、VectorCraft はかなり惜しいところまで来ています。"
+    },
+    "hl:vectorcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[1].text": {
+      "h": "50597c75d37c",
+      "t": "VectorCraft を試してからは、もう Inkscape を使う気にはなれません。"
+    },
+    "hl:vectorcraft[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:vectorcraft[2].text": {
+      "h": "6d5ec5c868f2",
+      "t": "バリアブルフォントの扱いがとにかくひどいです。今のところスライダー操作もありません。"
+    },
+    "hl:vectorcraft[2].source": {
+      "h": "0e606e5ba20f",
+      "t": "Signs101, 2026"
     }
   }
 }

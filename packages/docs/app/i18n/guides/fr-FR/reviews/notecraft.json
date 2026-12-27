@@ -353,8 +353,8 @@
       "t": "Non testé"
     },
     "gr:reviews/notecraft:NoteCraft:Performance.s": {
-      "h": "d0d1e73f7f79",
-      "t": "Nous avons collé dans NoteCraft, sur un Mac, un guide d’environ 176,000 mots. Tout le texte est arrivé, mais la page est restée en haut. Notre chronomètre ne pouvait donc pas indiquer la fin du collage."
+      "h": "59acbcd60cdf",
+      "t": "NoteCraft a enregistré toute notre note de 176 271 mots, mais lorsque nous l’avons copiée en texte brut, les 1 332 mots de ses tableaux avaient disparu. Cela ne laissait que deux tâches à comparer, alors qu’une note de vitesse en exige trois."
     },
     "gr:reviews/notecraft:NoteCraft:Performance.st": {
       "h": "f83d298e6751",
