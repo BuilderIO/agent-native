@@ -312,5 +312,5 @@ describe("Gmail quota timestamps in PGlite", () => {
     const rows = await store.readSyncAccounts("owner@example.com");
     expect(rows[0]?.status).toBe("needs_reauth");
     expect(rows[0]?.lastError).toBe("invalid_grant");
-  }, 15_000);
+  });
 });
