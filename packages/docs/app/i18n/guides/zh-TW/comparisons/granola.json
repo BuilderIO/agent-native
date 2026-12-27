@@ -6,8 +6,8 @@
       "t": "通話到一半，Jon 改了截止日期，Maya 把一項工作交給 Sam。**哪個免費應用程式還能把每個人的待辦清單記對？**"
     },
     "alt:granola:overview": {
-      "h": "974a6a8a7bdf",
-      "t": "請先試試 Meetily。**無論我們餵給它哪一次虛構的通話，它第一次產生的摘要都完整正確地列出了每項工作和最後期限**，不過它也加上了沒有人說過的細節。三個應用程式第一次聽到我們的 Jon 時，都聽成了「John」，我們沒有把這一點算作錯誤。\n\nYogurt 因為功能較多而得到最高評級。評級不計算各應用程式跟隨通話內容的好壞程度。如果你用手機做筆記，請繼續用 Granola。"
+      "h": "1d95bfaf2084",
+      "t": "先試試 Meetily。**每次餵給它我們自編的通話錄音時，它的第一次摘要都把每一項工作和最終期限寫對**，不過它也會加進沒人說過的細節。\n\nYogurt 評級最高，因為它提供的功能比較多。評級不計各款應用跟隨我們的通話內容跟得有多準。如果你是用手機做筆記，就繼續用 Granola。"
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -82,8 +82,8 @@
       "t": "Yogurt 摘要的特寫。下一步：John 會在 1 月 15 日星期五前測試預訂表單，Sam 會在 1 月 12 日星期二前寄出照片授權，Priya 會在 1 月 14 日星期四前寫好上市郵件"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "a94b817e4ef8",
-      "t": "我們第一次在 Linux 上通話後，Yogurt 為每項工作都指派了負責人和日期。它接下來兩份摘要都出現錯誤。"
+      "h": "e8f8295daf7f",
+      "t": "Yogurt 在 Linux 上第一次通話後，就為每項任務指派了負責人和日期，不過它接下來的兩份摘要出了錯。三款應用第一次都把我們的 Jon 聽成「John」，這一點我們沒有扣分。"
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -210,8 +210,8 @@
       "t": "**它保存的檔案類型最多。** 可匯出成 PDF、文字、Markdown 或 Org，內容可含你的筆記、摘要、逐字稿或三樣全有。"
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "4ecbc4244d49",
-      "t": "**它三份逐字稿中有兩份把截止日期弄錯了。** 它們把 1 月 15 日變成了 1 月 5 日，摘要也重複了同一個錯誤。你可以在要求新摘要之前先修正逐字稿。"
+      "h": "e6fbd5015380",
+      "t": "**它的三份逐字稿中有兩份把期限寫錯了。**第一份有抓住兩次計畫變更，但把 Priya 的名字聽錯了。另外兩份把 January 15 寫成 January 5，摘要也跟著錯。你可以在要求新摘要之前，先修正逐字稿。"
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -596,14 +596,6 @@
     "gr:alternatives/granola:Granola:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "報告太少"
-    },
-    "gr:alternatives/granola:Granola:Development.s": {
-      "h": "84f61169a09a",
-      "t": "Granola 的更新頁面公告新功能，不是應用程式的每次發行，所以我們無法計算它的月份數。"
-    },
-    "gr:alternatives/granola:Granola:Development.st": {
-      "h": "987258b91c64",
-      "t": "沒有日期的發行"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
       "h": "8fec73b50ce1",

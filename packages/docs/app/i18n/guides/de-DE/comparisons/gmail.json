@@ -440,14 +440,6 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail öffnet die Mails in Ihrem Gmail-Account, sodass beide Apps von den Servern von Google abhängen. Wir hatten auch kein Test-Postfach mit genug Mails, um sie fair zu stoppen."
-    },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "Wir haben keine aktuellen Berichte aus erster Hand über Agent-Native Mail von Menschen außerhalb des Agent-Native-Teams gefunden. Eine Note braucht 10."
@@ -461,14 +453,6 @@
       "t": "Alle drei öffnen dasselbe Postfach. Wir haben noch nicht getestet, wie gut Regeln, Signaturen und Einstellungen übernommen werden."
     },
     "gr:alternatives/gmail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail öffnet die Mails in Ihrem Gmail-Account, sodass beide Apps von den Servern von Google abhängen. Wir hatten auch kein Test-Postfach mit genug Mails, um sie fair zu stoppen."
-    },
-    "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
@@ -495,6 +479,50 @@
     "alt:gmail:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
+    },
+    "orig:gmail:win.alt": {
+      "h": "83f46bae0478",
+      "t": "Ein nicht gesendeter Gmail-Entwurf mit einer Agenda für einen Design-Workshop"
+    },
+    "orig:gmail:perf.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail zeigte die ersten zehn Posteingangszeilen in 1,08 Sekunden. Agent-Native Mail brauchte 17,92 Sekunden. Mail war schneller darin, ein Suchergebnis anzuzeigen und eine Unterhaltung mit 44 Nachrichten zu öffnen."
+    },
+    "orig:gmail:perf.method": {
+      "h": "bab855aeeb66",
+      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach mit etwa 200 Unterhaltungen auf einem M4 Mac in Chrome 159 geöffnet. Jede Aufgabe begann mit einem Klick in einem neuen Tab. Wir warteten auf zehn lesbare Posteingangszeilen, einen passenden Thread, der nach einer Betreffsuche sichtbar war, oder die neueste Nachricht in einem Thread mit 44 Nachrichten. Die Suchzeiten von Agent-Native Mail beinhalten das Auswählen eines passenden Vorschlags, um das Overlay zu schließen, wenn es erschien, und das Warten auf ein unverdecktes Ergebnis. Die Zeiten von Gmail beinhalten das Aufklappen der Nachricht, wenn nötig. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir wechselten uns ab, welche App zuerst startete, und nahmen die mittlere Zeit aus drei Durchgängen."
+    },
+    "orig:gmail:perf.limits": {
+      "h": "7e24639eea48",
+      "t": "Beide Apps nutzten das Netzwerk. Die Zeiten umfassen die Server und können zwischengespeicherte Ergebnisse widerspiegeln. Die Verbindung erreichte 782 Mbps Download und 798 Mbps Upload. Die Suchzeiten variierten in Gmail um 32,4 % und in Mail um 19,5 %. In einem früheren Durchgang verbarg ein Suchmenü in Mail das Ergebnis. Ein Versuch dauerte 36,746 Sekunden und ein anderer lief in eine Zeitüberschreitung. Wir wiederholten den gesamten Suchtest und wählten den passenden Vorschlag aus, um den Thread zu sehen."
+    },
+    "cmp:gmail:trial.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail zeigte die ersten zehn Posteingangszeilen in 1,08 Sekunden. Agent-Native Mail brauchte 17,92 Sekunden. Mail war schneller darin, ein Suchergebnis anzuzeigen und eine Unterhaltung mit 44 Nachrichten zu öffnen."
+    },
+    "cmp:gmail:trial.method": {
+      "h": "cb33cf5b79f0",
+      "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach mit etwa 200 Unterhaltungen auf einem M4 Mac in Chrome 159 geöffnet. Jede Aufgabe begann mit einem Klick in einem neuen Tab. Wir warteten auf zehn lesbare Posteingangszeilen, einen passenden Thread, der nach einer Betreffsuche sichtbar war, oder die neueste Nachricht in einem Thread mit 44 Nachrichten. Die Suchzeiten von Agent-Native Mail beinhalten das Auswählen eines passenden Vorschlags, um das Overlay zu schließen, wenn es erschien, und das Warten auf ein unverdecktes Ergebnis. Die Zeiten von Gmail beinhalten das Aufklappen der Nachricht, wenn nötig. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir wechselten uns ab, welche App zuerst startete, und nahmen die mittlere Zeit aus drei Durchgängen. Beide Apps nutzten das Netzwerk. Die Zeiten umfassen die Server und können zwischengespeicherte Ergebnisse widerspiegeln. Die Verbindung erreichte 782 Mbps Download und 798 Mbps Upload. Die Suchzeiten variierten in Gmail um 32,4 % und in Mail um 19,5 %. In einem früheren Durchgang verbarg ein Suchmenü in Mail das Ergebnis. Ein Versuch dauerte 36,746 Sekunden und ein anderer lief in eine Zeitüberschreitung. Wir wiederholten den gesamten Suchtest und wählten den passenden Vorschlag aus, um den Thread zu sehen."
+    },
+    "cmp:gmail:trial.gn[Gmail]": {
+      "h": "4a127eff0936",
+      "t": "Gmail zeigte den Posteingang zuerst. Seine Betreffsuchzeiten variierten um 32,4 %."
+    },
+    "cmp:gmail:trial.gn[Agent-Native Mail]": {
+      "h": "9e07c3c73077",
+      "t": "Mail brauchte fast 18 Sekunden, um den Posteingang anzuzeigen. Die Suchzeiten variierten um 19,5 %. Wir wiederholten den Suchtest, nachdem das Menü das Ergebnis verdeckt hatte."
+    },
+    "orig:gmail:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:gmail:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "cmp:gmail:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     }
   }
 }

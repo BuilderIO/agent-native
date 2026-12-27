@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "Google Chrome mit Tabs entlang der linken Seitenleiste, die die Seite NASA Earth Observatory zeigt"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "Firefox unter macOS geöffnet auf der NASA-Earth-Seite, wobei der Tab „Earth“ und die Adressleiste mit science.nasa.gov über einem Foto der Erde aus dem Weltraum sichtbar sind, daneben die Worte „Earth, Your home. Our mission.“"
     }
   }
 }

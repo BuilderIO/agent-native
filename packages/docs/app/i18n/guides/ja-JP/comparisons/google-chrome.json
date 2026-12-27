@@ -851,6 +851,10 @@
     "alt:google-chrome:orig.slides[1].alt": {
       "h": "3bd08af3bb3b",
       "t": "左サイドバーにタブが並び、NASA Earth Observatory ページを表示した Google Chrome"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "macOS 上の Firefox で NASA の Earth ページが開いており、上部には Earth タブと science.nasa.gov のアドレスバーが見えます。下には宇宙から見た地球の写真があり、その横には「Earth, Your home. Our mission.」という言葉が添えられています。"
     }
   }
 }

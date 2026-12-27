@@ -21,8 +21,8 @@
       "t": "À quoi ressemble Agent-Native Calendar ?"
     },
     "rev:calendar:body": {
-      "h": "e262500ca49f",
-      "t": "**Il s'ouvre sur une grille hebdomadaire codée par couleur très proche de Google Calendar**, avec des vues jour, semaine et mois, les calendriers des collègues dans la barre latérale et une barre de commande pour aller aux événements.\n\nLes blocs de concentration en bas de l'image d'ouverture proviennent du mod optionnel Focus Blocks."
+      "h": "6574d44e299a",
+      "t": "**Il s'ouvre sur une grille hebdomadaire codée par couleur, très proche de Google Calendar**, avec les vues jour, semaine et mois, les calendriers des coéquipiers dans la barre latérale et une barre de commande pour aller directement aux événements.\n\nDans l'application web, nous avons placé les heures de Los Angeles et d'Amsterdam côte à côte. L'atelier de design commence à 8 h à Los Angeles et à 17 h à Amsterdam. Les horaires suggérés dans l'image d'ouverture proviennent du mod optionnel Focus Blocks."
     },
     "rev:calendar:result": {
       "h": "36a198b3144e",
@@ -491,6 +491,10 @@
     "rev:calendar:story:bookings.b[2].img[0].alt": {
       "h": "e048e67111ed",
       "t": "Illustration de Google montrant comment choisir les calendriers qui bloquent une réservation dans Google Calendar"
+    },
+    "rev:calendar:slides[0].alt": {
+      "h": "9756b198f78b",
+      "t": "Vue semaine d'Agent-Native Calendar avec deux fuseaux horaires à côté de trois événements : Studio planning, Review new concepts et Design workshop"
     }
   }
 }

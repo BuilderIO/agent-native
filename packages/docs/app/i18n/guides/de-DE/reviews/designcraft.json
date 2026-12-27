@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "DesignCraft unterstützt eigene Skripte und KI-Assistenten. InDesign-Plug-ins und -Skripte laufen dort nicht."
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "Eine Zeitschriftenseite im Stil „Coastal light“ in DesignCraft mit einem Leuchtturm-Foto, umgezeichneten Textrahmen über den Spalten und dem Panel „Paragraph Styles“ auf der rechten Seite"
     }
   }
 }

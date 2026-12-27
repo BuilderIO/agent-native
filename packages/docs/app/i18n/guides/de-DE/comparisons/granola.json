@@ -6,8 +6,8 @@
       "t": "Mitten in einem Anruf verschiebt Jon seine Deadline, und Maya übergibt eine Arbeit an Sam. **Welche kostenlose App behält dennoch die To-Do-Liste aller richtig im Blick?**"
     },
     "alt:granola:overview": {
-      "h": "974a6a8a7bdf",
-      "t": "Probiere zuerst Meetily aus. **Die erste Zusammenfassung hatte bei jedem unserer erfundenen Calls jede Aufgabe und jede abschließende Frist richtig**, auch wenn sie auch Details hinzugefügt hat, die niemand gesagt hat. Alle drei Apps haben unseren Jon zunächst als „John“ gehört, und wir haben das nicht als Fehler gewertet.\n\nYogurt hat die höchste Note, weil es mehr Funktionen bietet. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
+      "h": "1d95bfaf2084",
+      "t": "Versuch es zuerst mit Meetily. **Seine erste Zusammenfassung hatte bei jedem unserer erfundenen Calls alle Aufgaben und endgültigen Fristen richtig**, obwohl es auch Details hinzufügte, die niemand gesagt hatte.\n\nYogurt hat die höchste Bewertung, weil es mehr Funktionen bietet. Die Bewertungen zählen nicht, wie gut jede App unserem Call gefolgt ist. Bleib bei Granola, wenn du Notizen auf deinem Handy machst."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -82,8 +82,8 @@
       "t": "Nahaufnahme von Yogurts Zusammenfassung. Nächste Schritte: John testet das Buchungsformular bis Freitag, 15. Januar, Sam sendet die Fotolizenzen bis Dienstag, 12. Januar, und Priya schreibt die Einführungs-E-Mail bis Donnerstag, 14. Januar"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "a94b817e4ef8",
-      "t": "Yogurt wies jeder Aufgabe nach unserem ersten Anruf unter Linux eine verantwortliche Person und ein Datum zu. Die beiden nächsten Zusammenfassungen enthielten Fehler."
+      "h": "e8f8295daf7f",
+      "t": "Yogurt hat jeder Aufgabe nach unserem ersten Call auf Linux eine verantwortliche Person und ein Datum zugeordnet, obwohl seine nächsten beiden Zusammenfassungen Fehler enthielten. Alle drei Apps haben unseren Jon zuerst als „John“ gehört, was wir ihnen nicht angerechnet haben."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -210,8 +210,8 @@
       "t": "**Es speichert die meisten Dateitypen.** Exportieren Sie als PDF, Text, Markdown oder Org, mit Ihren Notizen, der Zusammenfassung, dem Transkript oder allen dreien."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "4ecbc4244d49",
-      "t": "**Zwei seiner drei Transkripte hatten eine Frist falsch.** Sie verwandelten den 15. Januar in den 5. Januar, und die Zusammenfassungen wiederholten den Fehler. Du kannst das Transkript korrigieren, bevor du um eine neue Zusammenfassung bittest."
+      "h": "e6fbd5015380",
+      "t": "**Zwei seiner drei Transkripte hatten eine Frist falsch.** Das erste hat beide Planänderungen erfasst, aber Priyas Namen falsch gehört. Die beiden anderen haben aus dem 15. Januar den 5. Januar gemacht, und ihre Zusammenfassungen haben den Fehler wiederholt. Du kannst das Transkript korrigieren, bevor du um eine neue Zusammenfassung bittest."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -596,14 +596,6 @@
     "gr:alternatives/granola:Granola:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
-    },
-    "gr:alternatives/granola:Granola:Development.s": {
-      "h": "84f61169a09a",
-      "t": "Die Updates-Seite von Granola kündigt neue Funktionen an, nicht jede Veröffentlichung der App, sodass wir ihre Monate nicht zählen können."
-    },
-    "gr:alternatives/granola:Granola:Development.st": {
-      "h": "987258b91c64",
-      "t": "Keine datierten Veröffentlichungen"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
       "h": "8fec73b50ce1",

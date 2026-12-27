@@ -580,14 +580,6 @@
       "h": "3d8feb6f02ef",
       "t": "، وهو محرر مجاني أزال معظم الخلفية خلف البومة نفسها."
     },
-    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين خصلات الأذنين"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "باستخدام مربع"
-    },
     "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
@@ -747,6 +739,22 @@
     "rev:photocraft:ps[1].credit.text": {
       "h": "a27a4e22587f",
       "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.b[2].t[0]": {
+      "h": "779495a60e61",
+      "t": "في إصدار الويب من PhotoCraft، أدى سحب Object Selection حول البومة نفسها إلى الاحتفاظ بالعين والمنقار لكنه فوت خصلتي الأذنين والجسم معا؛ وتخفي إضافة قناع طبقة الباقي."
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "c01e4c62f430",
+      "t": "في إصدار الويب من PhotoCraft، احتفظ Object Selection بعين البومة ومنقارها لكنه فوت خصلتي الأذنين والجسم معا. يخفي قناع الطبقة الباقي، ثم يعيد Undo استعادة الصورة."
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "البومة في PhotoCraft بعد رسم مربع حولها، مع بقاء الخلفية خلف الرأس وبين خصلات الأذنين"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "باستخدام مربع"
     }
   }
 }

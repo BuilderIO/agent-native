@@ -708,14 +708,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/google-photos:Google Photos:Development.s": {
-      "h": "d9a62324b4c7",
-      "t": "Mobil-Veröffentlichungsdaten sagen uns nicht, wann sich Google Photos im Web änderte, und wir konnten keine vollständige Web-Historie überprüfen."
-    },
-    "gr:alternatives/google-photos:Google Photos:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Keine öffentliche Aufzeichnung"
-    },
     "gr:alternatives/google-photos:Google Photos:Performance.s": {
       "h": "7965026c5cf9",
       "t": "Google Photos bewahrt Ihre Bibliothek auf den Servern von Google auf, sodass unsere Zeiten teilweise diese Server und Ihre Verbindung messen würden. Wir hatten darin auch keine passende Fotobibliothek."

@@ -440,14 +440,6 @@
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
     },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail abre el correo de tu cuenta de Gmail, así que ambas apps dependen de los servidores de Google. Además, no teníamos ningún buzón de prueba con correo suficiente para cronometrarlas con equidad."
-    },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "No encontramos ningún informe reciente de primera mano sobre Agent-Native Mail de personas ajenas al equipo de Agent-Native. Una nota necesita 10."
@@ -461,14 +453,6 @@
       "t": "Las tres abren el mismo buzón. No hemos probado qué tal llegan las reglas, las firmas y los ajustes."
     },
     "gr:alternatives/gmail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail abre el correo de tu cuenta de Gmail, así que ambas apps dependen de los servidores de Google. Además, no teníamos ningún buzón de prueba con correo suficiente para cronometrarlas con equidad."
-    },
-    "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
     },
@@ -495,6 +479,50 @@
     "alt:gmail:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
+    },
+    "orig:gmail:win.alt": {
+      "h": "83f46bae0478",
+      "t": "Un borrador de Gmail sin enviar con el programa de un taller de diseño"
+    },
+    "orig:gmail:perf.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail mostró las primeras diez filas de la bandeja de entrada en 1.08 segundos. Agent-Native Mail tardó 17.92 segundos. Mail fue más rápida en mostrar un resultado de búsqueda y abrir una conversación de 44 mensajes."
+    },
+    "orig:gmail:perf.method": {
+      "h": "bab855aeeb66",
+      "t": "El 27 de diciembre de 2026 abrimos el mismo buzón de prueba con sesión iniciada y unas 200 conversaciones en un Mac M4 en Chrome 159. Cada tarea empezó con un clic en una pestaña nueva. Esperamos diez filas legibles de la bandeja de entrada, un hilo coincidente visible tras una búsqueda por asunto, o el mensaje más reciente en un hilo de 44 mensajes. Los tiempos de búsqueda de Agent-Native Mail incluyen seleccionar una sugerencia coincidente para cerrar la superposición cuando aparecía y esperar un resultado sin obstrucciones. Los tiempos de Gmail incluyen expandir el mensaje cuando es necesario. Cada resultado tenía que permanecer visible durante dos fotogramas. Alternamos qué aplicación iba primero y tomamos el tiempo intermedio de tres rondas."
+    },
+    "orig:gmail:perf.limits": {
+      "h": "7e24639eea48",
+      "t": "Ambas aplicaciones usaron la red. Los tiempos incluyen los servidores y pueden reflejar resultados en caché. La conexión midió 782 Mbps de bajada y 798 Mbps de subida. Los tiempos de búsqueda variaron un 32.4% en Gmail y un 19.5% en Mail. En una serie anterior, un menú de búsqueda ocultó el resultado en Mail. Un intento tardó 36.746 segundos y otro agotó el tiempo de espera. Repetimos toda la prueba de búsqueda, seleccionando la sugerencia coincidente para ver el hilo."
+    },
+    "cmp:gmail:trial.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail mostró las primeras diez filas de la bandeja de entrada en 1.08 segundos. Agent-Native Mail tardó 17.92 segundos. Mail fue más rápida en mostrar un resultado de búsqueda y abrir una conversación de 44 mensajes."
+    },
+    "cmp:gmail:trial.method": {
+      "h": "cb33cf5b79f0",
+      "t": "El 27 de diciembre de 2026 abrimos el mismo buzón de prueba con sesión iniciada y unas 200 conversaciones en un Mac M4 en Chrome 159. Cada tarea empezó con un clic en una pestaña nueva. Esperamos diez filas legibles de la bandeja de entrada, un hilo coincidente visible tras una búsqueda por asunto, o el mensaje más reciente en un hilo de 44 mensajes. Los tiempos de búsqueda de Agent-Native Mail incluyen seleccionar una sugerencia coincidente para cerrar la superposición cuando aparecía y esperar un resultado sin obstrucciones. Los tiempos de Gmail incluyen expandir el mensaje cuando es necesario. Cada resultado tenía que permanecer visible durante dos fotogramas. Alternamos qué aplicación iba primero y tomamos el tiempo intermedio de tres rondas. Ambas aplicaciones usaron la red. Los tiempos incluyen los servidores y pueden reflejar resultados en caché. La conexión midió 782 Mbps de bajada y 798 Mbps de subida. Los tiempos de búsqueda variaron un 32.4% en Gmail y un 19.5% en Mail. En una serie anterior, un menú de búsqueda ocultó el resultado en Mail. Un intento tardó 36.746 segundos y otro agotó el tiempo de espera. Repetimos toda la prueba de búsqueda, seleccionando la sugerencia coincidente para ver el hilo."
+    },
+    "cmp:gmail:trial.gn[Gmail]": {
+      "h": "4a127eff0936",
+      "t": "Gmail mostró primero la bandeja de entrada. Sus tiempos de búsqueda por asunto variaron un 32.4%."
+    },
+    "cmp:gmail:trial.gn[Agent-Native Mail]": {
+      "h": "9e07c3c73077",
+      "t": "Mail tardó casi 18 segundos en mostrar la bandeja de entrada. Los tiempos de búsqueda variaron un 19.5%. Repitimos la prueba de búsqueda después de que el menú ocultara el resultado."
+    },
+    "orig:gmail:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "orig:gmail:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Cómo lo medimos y cada prueba"
+    },
+    "cmp:gmail:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
     }
   }
 }

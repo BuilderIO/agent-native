@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Onde o Typora roda"
     },
-    "gr:alternatives/typora:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "O Typora publicou a versão 1.13 em abril de 2026 e a 1.14 em julho, mas sua lista deixa algumas atualizações sem data."
-    },
-    "gr:alternatives/typora:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "Os três formatam Markdown enquanto você digita, permitem colar imagens diretamente e mantêm arquivos comuns nas suas próprias pastas. **O Zettlr se destaca para trabalhos longos ou com citações**, com exportação de vários capítulos, exportação para Word integrada e citações do Zotero.\n\nO MarkText oferece gratuitamente a mesma página única e limpa do Typora, mas não tem a verificação da Apple para Mac e exige configuração extra para arquivos do Word."

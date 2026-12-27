@@ -392,14 +392,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/immich:Google Photos:Development.s": {
-      "h": "d9a62324b4c7",
-      "t": "手机应用的发布日期无法告诉我们 Google Photos 网页版何时发生变化，而且我们无法核实完整的网页版本历史。"
-    },
-    "gr:reviews/immich:Google Photos:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:reviews/immich:Google Photos:Performance.s": {
       "h": "7965026c5cf9",
       "t": "Google Photos 会将你的图库保存在 Google 的服务器上，因此我们的计时结果在一定程度上衡量的是那些服务器和你的网络连接。我们在其中也没有可匹配的照片图库。"

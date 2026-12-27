@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "O DesignCraft aceita os próprios scripts e assistentes de IA. Plug-ins e scripts do InDesign não funcionam nele."
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "Uma página de revista Coastal light no DesignCraft com uma foto de farol, quadros de texto contornados pelas colunas e o painel Paragraph Styles à direita"
     }
   }
 }

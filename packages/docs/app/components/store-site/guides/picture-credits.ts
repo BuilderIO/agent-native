@@ -531,6 +531,11 @@ credit(
   "/store-preview/mods/pdfcraft-find-blanks.mp4",
 );
 credit(
+  works.owl,
+  "/store-preview/guides/photocraft/photocraft-owl-bg-remove.mp4",
+  "/store-preview/guides/photocraft/photocraft-owl-bg-remove.webp",
+);
+credit(
   libraryOfCongress("https://www.loc.gov/item/2011634320/"),
   "/store-preview/mods/squoosh-batch-compression.mp4",
 );

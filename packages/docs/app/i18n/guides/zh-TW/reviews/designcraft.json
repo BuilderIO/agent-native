@@ -483,6 +483,10 @@
     "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "未評分"
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft 中的一頁「Coastal light」雜誌頁面，有一張燈塔照片、橫跨各欄的文字方塊外框，右側則是「Paragraph Styles」面板"
     }
   }
 }

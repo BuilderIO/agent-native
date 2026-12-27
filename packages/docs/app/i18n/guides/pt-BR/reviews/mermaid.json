@@ -572,14 +572,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/mermaid:Lucidchart:Development.s": {
-      "h": "685125390abc",
-      "t": "As notas de lançamento abrangem vários apps da Lucid, então não conseguimos verificar em quais meses houve atualizações do Lucidchart."
-    },
-    "gr:reviews/mermaid:Lucidchart:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:reviews/mermaid:Lucidchart:Performance.s": {
       "h": "9922ce507d89",
       "t": "Adicionar uma tabela pode significar editar texto ou desenhar formas, então os apps não estariam fazendo o mesmo trabalho."

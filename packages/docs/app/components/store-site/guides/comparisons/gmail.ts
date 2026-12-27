@@ -1,7 +1,9 @@
+import { mailTrial } from "../gmail-mail";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const gmail: GuideData = {
+  trial: mailTrial,
   slug: "gmail",
   grid: {
     apps: ["Gmail", "Agent-Native Mail", "Thunderbird"],

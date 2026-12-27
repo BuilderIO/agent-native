@@ -564,14 +564,6 @@
       "h": "bbbc057c39df",
       "t": "Typora가 실행되는 곳"
     },
-    "gr:alternatives/typora:Typora:Development.s": {
-      "h": "e6d09f6b428f",
-      "t": "Typora는 2026년 4월 버전 1.13과 7월 1.14를 냈지만 목록에 날짜 없는 업데이트가 일부 있어요."
-    },
-    "gr:alternatives/typora:Typora:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
       "t": "세 앱 모두 입력하는 동안 Markdown 서식을 적용하고, 그림을 바로 붙여넣을 수 있으며, 일반 파일을 사용자 폴더에 보관합니다. **긴 글이나 인용이 필요한 글에는 Zettlr가 더 적합합니다.** 여러 챕터 내보내기, 내장 Word 내보내기, Zotero 인용 기능을 제공합니다.\n\nMarkText는 Typora처럼 깔끔한 한 페이지 편집 환경을 무료로 제공하지만, Apple의 Mac 검증을 거치지 않았으며 Word 파일을 만들려면 별도 설정이 필요합니다."

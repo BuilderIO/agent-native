@@ -340,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "जाँचा नहीं"
     },
-    "gr:reviews/comfyui:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "हमने April, June और July में वेब पर Midjourney में बदलाव पुष्ट किए। हम अन्य नौ महीनों को सत्यापित नहीं कर सके।"
-    },
-    "gr:reviews/comfyui:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:reviews/comfyui:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "Midjourney अपने सर्वर पर तस्वीरें बनाता है, जबकि ComfyUI आम तौर पर आपके कंप्यूटर का इस्तेमाल करता है, इसलिए समय मापने से मुख्य रूप से मशीनों की तुलना होगी।"

@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "DesignCraft अपने स्क्रिप्ट और AI असिस्टेंट सपोर्ट करता है। InDesign के प्लग-इन और स्क्रिप्ट इसमें नहीं चलेंगे।"
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft में Coastal light पत्रिका का एक पेज, लाइटहाउस की तस्वीर के साथ, कॉलमों में रूपरेखा वाले टेक्स्ट फ़्रेम और दाईं ओर Paragraph Styles पैनल"
     }
   }
 }

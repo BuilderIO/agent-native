@@ -587,6 +587,10 @@
     "cmp:substance-3d-designer:fb[0].q[1].source": {
       "h": "d558ec2c8ab0",
       "t": "Blender Artists，2017 年"
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 正在建立木紋材質，中間連接著 Warp 和 Blend 方塊，左側是方塊庫，右下角的 3D 預覽中可以看到圓角立方體上的木紋"
     }
   }
 }

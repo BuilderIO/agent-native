@@ -515,6 +515,10 @@
     "alt:google-calendar:app:calendar.slides[0].caption": {
       "h": "83af58472a77",
       "t": "معروض باستخدام تعديل Conflict Preview الخاص بنا."
+    },
+    "orig:google-calendar:win.alt": {
+      "h": "bb6cfa61100d",
+      "t": "يعرض Google Calendar خمسة أحداث في أسبوع، من تخطيط الاستوديو إلى اختتام يوم الجمعة"
     }
   }
 }

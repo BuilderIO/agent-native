@@ -129,36 +129,32 @@
       "t": "FigCraft 可让您离线设计，并且无需账号就能**将屏幕关联成可点击的原型**。"
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
-    },
-    "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "1f91248d3356",
-      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft 中并排放着一张海报、一本节目册封面和一张票券，三者都展示了葛饰北斋的富士山版画。海报处于选中状态，左侧显示页面和图层，右侧显示尺寸和颜色。"
-    },
-    "alt:figma:app:figcraft.slides[4].alt": {
       "h": "2ee0c68984a5",
       "t": "FigCraft 开发者视图中的咖啡应用界面，右侧面板显示选中按钮的尺寸、位置、圆角半径、颜色和 CSS"
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "f2b03ef2bd4c",
+      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "7a6a036a9def",
+      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
+    },
+    "alt:figma:app:figcraft.slides[3].alt": {
+      "h": "1f91248d3356",
+      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
+    },
+    "alt:figma:app:figcraft.slides[4].alt": {
+      "h": "1c5d1d3f30e4",
+      "t": "FigCraft 中并排放着一张海报、一本节目册封面和一张票券，三者都展示了葛饰北斋的富士山版画。海报处于选中状态，左侧显示页面和图层，右侧显示尺寸和颜色。"
     },
     "alt:figma:app:figcraft.slides[5].alt": {
       "h": "f7759dc703ff",
@@ -261,18 +257,14 @@
       "t": "**OpenPencil 适合快速修改**本地 .fig 文件中的标题或按钮。"
     },
     "alt:figma:app:openpencil.slides[0].alt": {
-      "h": "541823f5d23f",
-      "t": "在 OpenPencil 中打开 IT-Wallet 设计稿，选中标题下方的文字，该应用会警告有 5 种字体不可用或已被替换"
+      "h": "9e9076aa7c1c",
+      "t": "OpenPencil 中选中了专辑封面，旁边是 Lumen 音乐播放器的资料库和设置界面"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "6072f982b94c",
-      "t": "在 OpenPencil 中选中了 IT-Wallet 的页眉，显示 Color、Navigation 和 User Status 选项，并有关于 5 种字体缺失或已被替换的警告"
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
-    },
-    "alt:figma:app:openpencil.slides[2].clip.alt": {
       "h": "621c5cce1b39",
       "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
     },
@@ -800,29 +792,41 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "alt:figma:app:openpencil.slides[0].credit.text": {
-      "h": "261c3ed0efc9",
-      "t": "Designers Italia"
-    },
-    "alt:figma:app:openpencil.slides[1].credit.text": {
-      "h": "261c3ed0efc9",
-      "t": "Designers Italia"
-    },
     "alt:figma:app:openpencil.slides[3].alt": {
+      "h": "541823f5d23f",
+      "t": "在 OpenPencil 中打开 IT-Wallet 设计稿，选中标题下方的文字，该应用会警告有 5 种字体不可用或已被替换"
+    },
+    "alt:figma:app:figcraft.slides[3].clip.alt": {
+      "h": "1f91248d3356",
+      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
+    },
+    "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
     },
-    "alt:figma:app:openpencil.slides[3].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
-    },
-    "alt:figma:app:openpencil.slides[0].caption": {
+    "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
       "t": "选中文字即可编辑。这里 OpenPencil 会警告有 5 种字体缺失或已被替换。"
     },
-    "alt:figma:app:openpencil.slides[1].caption": {
+    "alt:figma:app:openpencil.slides[3].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "alt:figma:app:openpencil.slides[2].clip.alt": {
+      "h": "621c5cce1b39",
+      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
+    },
+    "alt:figma:app:openpencil.slides[4].alt": {
+      "h": "6072f982b94c",
+      "t": "在 OpenPencil 中选中了 IT-Wallet 的页眉，显示 Color、Navigation 和 User Status 选项，并有关于 5 种字体缺失或已被替换的警告"
+    },
+    "alt:figma:app:openpencil.slides[4].caption": {
       "h": "bb06c9f31f99",
       "t": "选中了一个页眉组件，并显示相同的字体警告。"
+    },
+    "alt:figma:app:openpencil.slides[4].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
     }
   }
 }

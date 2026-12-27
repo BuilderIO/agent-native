@@ -515,6 +515,10 @@
     "alt:google-calendar:app:calendar.slides[0].caption": {
       "h": "83af58472a77",
       "t": "हमारे Conflict Preview मॉड के साथ दिखाया गया है।"
+    },
+    "orig:google-calendar:win.alt": {
+      "h": "bb6cfa61100d",
+      "t": "Google Calendar में एक सप्ताह के पाँच इवेंट दिखाए गए हैं, स्टूडियो योजना से लेकर शुक्रवार के समापन तक"
     }
   }
 }

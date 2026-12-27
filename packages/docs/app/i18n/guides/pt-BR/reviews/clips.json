@@ -340,14 +340,6 @@
       "h": "1955102a41cf",
       "t": "para criar aulas e tutoriais"
     },
-    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "O tempo de espera para enviar arquivos, processar vídeos e gerar transcrições depende do tráfego da rede e dos servidores, que não conseguimos manter igual no Loom e no Agent-Native Clips."
-    },
-    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não foi possível testar"
-    },
     "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
       "h": "6c055688d199",
       "t": "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native."
@@ -365,18 +357,10 @@
       "t": "Ainda não foi possível testar"
     },
     "gr:reviews/clips:Loom:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "O tempo de espera para enviar arquivos, processar vídeos e gerar transcrições depende do tráfego da rede e dos servidores, que não conseguimos manter igual no Loom e no Agent-Native Clips."
+      "h": "3f06c685f7e4",
+      "t": "Não cronometramos o Loom com esses vídeos locais."
     },
     "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não foi possível testar"
-    },
-    "gr:reviews/clips:Cap:Performance.s": {
-      "h": "e391b8d88106",
-      "t": "O Cap grava no seu computador, o Loom armazena vídeos nos próprios servidores e o Clips usa o armazenamento que você conecta. Por isso, o tempo de espera mediria a conexão e o armazenamento, não o aplicativo."
-    },
-    "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Ainda não foi possível testar"
     },
@@ -435,6 +419,10 @@
     "rev:clips:rep:fb[0].miss": {
       "h": "466c8bd293f1",
       "t": "**A reprodução a partir do seu próprio armazenamento falhou para uma pessoa.** Este é um relatório de bug no GitHub, agora fechado, e não contamos esses como análises."
+    },
+    "rev:clips:perf": {
+      "h": "a8e1051996d9",
+      "t": "O Cap exportou um vídeo de 20 segundos em 1.55 segundos e o Clips levou 12.93 segundos. Ambos geraram um novo vídeo. O Clips gerou o arquivo menor, 6.3 MB contra 18.5 MB. Importar um vídeo de dois minutos levou pouco menos de dez segundos nos dois aplicativos."
     }
   }
 }

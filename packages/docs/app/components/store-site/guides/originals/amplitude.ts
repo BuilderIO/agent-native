@@ -6,6 +6,12 @@ export const amplitude: OriginalGuide = {
   slug: "amplitude",
   name: "Amplitude",
   icon: "/store-preview/brands/amplitude.png",
+  window: {
+    src: "/store-preview/guides/originals/amplitude.jpg",
+    alt: "Amplitude’s funnel shows 53.3% of visitors reaching activation after signing up",
+    width: 1392,
+    height: 870,
+  },
   slides: [],
   performance: {
     summary: cloudPerformance.summary,

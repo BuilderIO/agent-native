@@ -508,14 +508,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "Finderのアップデートを3か月で確認し、別の5か月では確認できませんでした。残りの4か月でFinderに変更があったかどうかは分かりませんでした。"
-    },
-    "gr:reviews/rustyfiles:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
       "h": "c310d0e5efa2",
       "t": "どちらも既存のファイルを利用できます。お気に入り、ショートカット、設定がどの程度引き継がれるかはテストしていません。"

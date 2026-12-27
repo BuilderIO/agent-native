@@ -483,6 +483,10 @@
     "rev:designcraft:note:indesign-plug-ins-and-scripts": {
       "h": "2b589968304b",
       "t": "DesignCraft は独自のスクリプトと AI アシスタントに対応しています。InDesign のプラグインやスクリプトは動作しません。"
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft の Coastal light 雑誌ページで、灯台の写真とカラム全体に配置されたテキストフレームの輪郭が表示され、右側には Paragraph Styles パネルが表示されています。"
     }
   }
 }

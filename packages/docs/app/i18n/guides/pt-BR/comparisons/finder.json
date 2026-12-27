@@ -329,12 +329,12 @@
       "t": "Melhores alternativas ao Finder"
     },
     "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder na visualização em lista com Sample1 e Sample1 copy na pasta Run1"
+      "h": "d009cc90b973",
+      "t": "Finder em visualização em galeria aberto na imagem Pine ridge de Print selections, com seu painel de informações e uma tira de três seleções abaixo"
     },
     "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder na visualização em lista com Sample1 e Sample1 copy na pasta Run1"
+      "h": "d009cc90b973",
+      "t": "Finder em visualização em galeria aberto na imagem Pine ridge de Print selections, com seu painel de informações e uma tira de três seleções abaixo"
     },
     "orig:finder:ch[0].fit": {
       "h": "03ff28c4b748",
@@ -592,14 +592,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:alternatives/finder:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "Confirmamos atualizações do Finder em três meses e nenhuma em outros cinco. Não pudemos saber se o Finder mudou nos quatro restantes."
-    },
-    "gr:alternatives/finder:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sem registro público"
-    },
     "gr:alternatives/finder:RustyFiles:Compatibility.s": {
       "h": "7ca8c1f83565",
       "t": "Os três funcionam com seus arquivos existentes. Não testamos quão bem favoritos, atalhos e configurações são transferidos."
@@ -639,6 +631,18 @@
     "cmp:finder:fb[1].miss": {
       "h": "0c0724995826",
       "t": "**Arrastar e soltar confiável.** Um usuário do Windows 11 relatou que iniciar o arraste de arquivos ou pastas falha de vez em quando."
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "Finder em visualização em galeria aberto na imagem Pine ridge de Print selections, com seu painel de informações e uma tira de três seleções abaixo"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "Duas janelas do Finder lado a lado: pastas e imagens de Coast Field Guide à esquerda, e a visualização em galeria de Print selections à direita"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "Duas janelas do Finder lado a lado: pastas e imagens de Coast Field Guide à esquerda, e a visualização em galeria de Print selections à direita"
     }
   }
 }

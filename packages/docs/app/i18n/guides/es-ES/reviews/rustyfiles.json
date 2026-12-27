@@ -508,14 +508,6 @@
       "h": "51e3a01219f2",
       "t": "Sin probar"
     },
-    "gr:reviews/rustyfiles:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "Confirmamos actualizaciones de Finder en tres meses y ninguna en otros cinco. No pudimos determinar si Finder cambió en los cuatro restantes."
-    },
-    "gr:reviews/rustyfiles:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:reviews/rustyfiles:RustyFiles:Compatibility.s": {
       "h": "c310d0e5efa2",
       "t": "Ambos funcionan con tus archivos actuales. No hemos probado hasta qué punto se transfieren los favoritos, los atajos y los ajustes."

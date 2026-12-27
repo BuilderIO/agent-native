@@ -340,14 +340,6 @@
       "h": "1955102a41cf",
       "t": "zum Erstellen von Lektionen und Tutorials"
     },
-    "gr:reviews/clips:Agent-Native Clips:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "Wie lange Uploads, Videoverarbeitung und Transkripte dauern, hängt von der Netzwerkauslastung und der Serverlast ab. Diese Bedingungen können wir für Loom und Agent-Native Clips nicht gleich halten."
-    },
-    "gr:reviews/clips:Agent-Native Clips:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "gr:reviews/clips:Agent-Native Clips:User feedback.s": {
       "h": "6c055688d199",
       "t": "Wir haben keine aktuellen Erfahrungsberichte aus erster Hand von Personen außerhalb des Agent-Native-Teams gefunden."
@@ -365,18 +357,10 @@
       "t": "Noch nicht testbar"
     },
     "gr:reviews/clips:Loom:Performance.s": {
-      "h": "ef684bf5150c",
-      "t": "Wie lange Uploads, Videoverarbeitung und Transkripte dauern, hängt von der Netzwerkauslastung und der Serverlast ab. Diese Bedingungen können wir für Loom und Agent-Native Clips nicht gleich halten."
+      "h": "3f06c685f7e4",
+      "t": "Wir haben Loom mit diesen lokalen Videos nicht zeitlich gemessen."
     },
     "gr:reviews/clips:Loom:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
-    "gr:reviews/clips:Cap:Performance.s": {
-      "h": "e391b8d88106",
-      "t": "Cap zeichnet auf Ihrem Computer auf, Loom speichert Videos auf seinen Servern und Clips nutzt Speicher, den Sie selbst verbinden. Die Wartezeit würde daher die Verbindung und den Speicher messen, nicht die App."
-    },
-    "gr:reviews/clips:Cap:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
@@ -435,6 +419,10 @@
     "rev:clips:rep:fb[0].miss": {
       "h": "466c8bd293f1",
       "t": "**Die Wiedergabe aus Ihrem eigenen Speicher ist bei einer Person fehlgeschlagen.** Dies ist ein Fehlerbericht auf GitHub, jetzt geschlossen, und wir zählen solche nicht als Reviews."
+    },
+    "rev:clips:perf": {
+      "h": "a8e1051996d9",
+      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
     }
   }
 }

@@ -248,14 +248,6 @@
       "h": "3d8feb6f02ef",
       "t": "を試してみてください。"
     },
-    "rev:photocraft:story:cutouts.b[2].img[0].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
-    },
-    "rev:photocraft:story:cutouts.b[2].img[0].detail": {
-      "h": "498b3f19aa47",
-      "t": "ボックスで囲む"
-    },
     "rev:photocraft:story:cutouts.credit[0]": {
       "h": "a27a4e22587f",
       "t": "indygnome"
@@ -747,6 +739,22 @@
     "rev:photocraft:ps[1].credit.text": {
       "h": "a27a4e22587f",
       "t": "indygnome"
+    },
+    "rev:photocraft:story:cutouts.b[2].t[0]": {
+      "h": "779495a60e61",
+      "t": "PhotoCraft の Web 版で、同じフクロウの周りで Object Selection をドラッグすると、目とくちばしは残りますが、両方の耳羽と体は見逃されてしまいます。レイヤーマスクを追加すると残りが隠れます。"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "c01e4c62f430",
+      "t": "PhotoCraft の Web 版では、Object Selection によりフクロウの目とくちばしは残りましたが、両方の耳羽と体は見逃されました。レイヤーマスクで残りを隠し、Undo で写真が元に戻ります。"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft でフクロウの周囲を四角く囲んだ後の画像。頭の後ろと耳の間に背景が残っています"
+    },
+    "rev:photocraft:story:cutouts.b[3].img[0].detail": {
+      "h": "498b3f19aa47",
+      "t": "ボックスで囲む"
     }
   }
 }

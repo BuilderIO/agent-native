@@ -3121,6 +3121,13 @@ finder/rustyfiles-zip-clip.mp4
 finder/rustyfiles-zip-clip.webp
   Recorded in RustyFiles 1.3.3 (MIT) on macOS browsing inside an invented FieldKit.zip archive without extracting it. We captured it frame by frame and sped it up. The poster is the clip's first frame.
 
+/store-preview/guides/finder/finder-gallery.webp
+  Finder in gallery view captured on our own Mac in a test folder (Print selections) with invented pictures, Dec 27, 2026. No personal files shown.
+
+/store-preview/guides/finder/finder-sorting.webp
+  Two Finder windows captured on our own Mac in invented test folders (Coast Field Guide and Print selections), Dec 27, 2026. No personal files shown.
+
+
 
 
 guides/acrobat/organize-pdfcraft-clip.mp4
@@ -3232,6 +3239,7 @@ Self-hosted Vikunja v2.9.1 (AGPL-3.0) sharing panel stills, captured by us on De
   /store-preview/guides/vikunja/sharing-project-vikunja.webp, sharing-permissions-vikunja.webp
 Super Productivity 20.4.0WB web app on Linux, Dec 27, 2026. Native crop of the top of the Today screen showing the running timer (1m spent against a 30m estimate; Working today 1m). Made-up garden tasks; Focus mode and Schedule are not shown.
   /store-preview/guides/super-productivity/super-productivity-timer.png
+  /store-preview/guides/super-productivity/super-productivity-timer-close.png — tight native crop (325 × 302 at x=858) of the same verified timer.png capture: running Sketch the garden layout pill, Without break 1m, 10m/15m estimates and the highlighted 1m/30m row, so the figures stay readable on phones with no cropped words. No scaling or retouching beyond the crop; full-width timer.png remains in use on the Super Productivity review.
 
 Clip on the Chrome DevTools app page, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/apps/chrome-devtools-clip.mp4, chrome-devtools-clip.webp, chrome-devtools-clip-960.webp, chrome-devtools-clip-640.webp
@@ -3240,3 +3248,14 @@ Clip on the Chrome DevTools app page, recorded by us on Dec 27, 2026. The poster
 Clip on the Excalidraw guide, recorded by us on Dec 27, 2026. The poster is the clip's first frame.
   /store-preview/guides/excalidraw/excalidraw-stroke-clip.mp4, excalidraw-stroke-clip.webp
   Recorded in Excalidraw (MIT) web edition applying a muted blue stroke to two selected boxes with a custom hex color. We captured it frame by frame and sped it up.
+
+Agent-Native Calendar and Mail reviews, captured by us in the hosted web apps on December 27, 2026 with a test account.
+  /store-preview/guides/calendar/calendar-week.jpg shows a fictional schedule in two time zones.
+  /store-preview/guides/mail/workshop-draft.webp is a close crop of the unsent workshop agenda in hosted-mail2.jpg. No message was sent.
+
+guides/photocraft/photocraft-owl-bg-remove.mp4
+guides/photocraft/photocraft-owl-bg-remove.webp
+  Recorded in PhotoCraft (MIT or Apache-2.0) web edition. Stepped capture sped up with an added pointer. Photo: Bubo bubo portrait by Andy Parton (indygnome), CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg). The poster is frame 0.
+
+guides/shotcut/export-shotcut.webp
+  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed export of an invented title card in the Jobs panel.

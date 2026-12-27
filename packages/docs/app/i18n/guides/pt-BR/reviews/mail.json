@@ -21,8 +21,8 @@
       "t": "Como é o Agent-Native Mail?"
     },
     "rev:mail:body": {
-      "h": "bf8fe65d3bb0",
-      "t": "**Parece um Gmail mais silencioso: uma linha por conversa, seus rótulos Gmail existentes e abas personalizadas que você cria com Add Split.**\n\nOs grupos High, Medium e Low na imagem de abertura vêm do mod opcional Priority Inbox, e a caixa de resposta flutuante vem do Docked Compose."
+      "h": "9795728350d2",
+      "t": "**Parece um Gmail mais tranquilo: uma linha por conversa, seus rótulos existentes do Gmail, e guias personalizadas que você cria com Add Split.**\n\nEscrevemos a pauta do workshop no app web e a deixamos não enviada. Os grupos High, Medium e Low na imagem de abertura vêm do mod Priority Inbox. A caixa de resposta na segunda imagem da galeria vem do Docked Compose."
     },
     "rev:mail:result": {
       "h": "a4b2bc9a882e",
@@ -45,8 +45,8 @@
       "t": "**Experimente o Agent-Native Mail se você lida com várias contas Gmail em um computador** e quer uma única pesquisa por todas elas, triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
     },
     "rev:mail:feedback": {
-      "h": "6f3e43c5b72b",
-      "t": "A Builder.io faz o Agent-Native Mail e executa este site. Avaliamos nossos próprios apps pelas mesmas regras que os outros.\n\nAs descrições do Agent-Native Mail vêm da listagem dele em Apps & Mods, do código do modelo de código aberto e das nossas capturas de tela publicadas, todas usando correio sintético. Não testamos contas Gmail ativas nem os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições dos recursos do Gmail vêm das páginas de ajuda do Google."
+      "h": "e9e467846fc2",
+      "t": "A Builder.io cria o Agent-Native Mail e mantém este site. Avaliamos nossos próprios apps pelas mesmas regras que os outros.\n\nAs descrições do Agent-Native Mail vêm da listagem dele em Apps & Mods, do código do modelo de código aberto e das nossas capturas de tela publicadas, todas com e-mail sintético. Testamos uma conta do Gmail. Não tentamos buscar em várias contas nem usar os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -81,20 +81,16 @@
       "t": "Agent-Native Mail com o mod opcional Priority Inbox, mostrando as abas All, Important, Other e Studio acima de mensagens sintéticas agrupadas em High, Medium e Low"
     },
     "rev:mail:slides[0].alt": {
-      "h": "dc801212e924",
-      "t": "A lista de caixa de entrada de linha única do Agent-Native Mail com as abas All, Important e Add Split, mais um rascunho de resposta ancorado mostrando Send, Send later e Remind me em correio sintético"
-    },
-    "rev:mail:slides[0].caption": {
-      "h": "342da78b4b1e",
-      "t": "Mostrado com nosso mod Docked Compose."
+      "h": "7faf8a157e9a",
+      "t": "Uma pauta de workshop não enviada no Agent-Native Mail, com o campo Para vazio e Send, Send later e Remind me abaixo do rascunho"
     },
     "rev:mail:method[0][0]": {
       "h": "312d8727c8da",
       "t": "Confirmamos atualizações do Gmail na web em cinco meses. Os anúncios do Google não informam quando cada implantação foi concluída."
     },
     "rev:mail:method[1][0]": {
-      "h": "81cdaad0e44d",
-      "t": "Usamos a listagem dele em Apps & Mods, o código do modelo de código aberto e nossas capturas de tela publicadas de correio sintético. Não testamos contas Gmail ativas nem os mods mostrados nas imagens."
+      "h": "907d602441c3",
+      "t": "Usamos a listagem dele em Apps & Mods, o código do modelo de código aberto e nossas capturas de tela publicadas de e-mail sintético. Testamos uma conta do Gmail. Não tentamos buscar em várias contas nem usar os mods mostrados nas imagens."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -157,8 +153,8 @@
       "t": "Documentado"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "e528170bbace",
-      "t": "**Veja e pesquise mensagens de várias contas Gmail juntas.** Documentado no projeto Mail e no código do modelo; não testamos com contas ativas."
+      "h": "3c8683ae4264",
+      "t": "**Veja e busque mensagens de várias contas do Gmail juntas.** Documentado no projeto Mail e no código do modelo; testamos a busca com apenas uma conta."
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -300,14 +296,6 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
     },
-    "gr:reviews/mail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "O Agent-Native Mail abre os e-mails na sua conta do Gmail, então ambos os apps dependem dos servidores do Google. Também não tínhamos nenhuma caixa de teste com e-mails suficientes para cronometrá-los de forma justa."
-    },
-    "gr:reviews/mail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "Não encontramos relatos recentes em primeira mão sobre o Agent-Native Mail de pessoas fora da equipe Agent-Native. Uma nota exige 10."
@@ -321,14 +309,6 @@
       "t": "Ambos abrem a mesma caixa de entrada. Não testamos se regras, assinaturas e configurações são transferidas corretamente."
     },
     "gr:reviews/mail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
-    "gr:reviews/mail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "O Agent-Native Mail abre os e-mails na sua conta do Gmail, então ambos os apps dependem dos servidores do Google. Também não tínhamos nenhuma caixa de teste com e-mails suficientes para cronometrá-los de forma justa."
-    },
-    "gr:reviews/mail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
@@ -401,8 +381,8 @@
       "t": "Posso pesquisar várias contas Gmail ao mesmo tempo?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "30c025822e73",
-      "t": "**Sim. A pesquisa em várias contas é o principal fluxo de trabalho que o app web do Gmail não oferece.** Conecte mais de uma conta Gmail e uma caixa de entrada mostra as conversas delas juntas, em vez de fazer você trocar de abas.\n\nUma única pesquisa cobre todas as contas conectadas com os termos de pesquisa que você conhece do Gmail, como from: e is:unread. O projeto Mail documenta isso, e não testamos em contas ativas."
+      "h": "7b41b1546712",
+      "t": "**Sim. A busca em várias contas é o principal fluxo de trabalho que o app web do Gmail não oferece para você.** Conecte mais de uma conta do Gmail e uma única caixa de entrada mostrará as conversas delas juntas, em vez de obrigar você a trocar de guias.\n\nUma única busca abrange todas as contas conectadas com os termos de busca conhecidos do Gmail, como from: e is:unread. O projeto Mail documenta isso, e testamos a busca com apenas uma conta."
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "302182cab6d9",
@@ -427,6 +407,18 @@
     "rev:mail:story:splits-and-rules.img[0].alt": {
       "h": "2e090d63323f",
       "t": "Agent-Native Mail com uma lista sintética de conversas e o botão Add Split à esquerda e uma conversa aberta à direita, usando o mod opcional Split Reading Pane"
+    },
+    "rev:mail:perf": {
+      "h": "f5b6b65e62cc",
+      "t": "O Gmail mostrou as dez primeiras linhas da caixa de entrada em 1.08 segundos. O Agent-Native Mail levou 17.92 segundos. O Mail foi mais rápido para mostrar um resultado de busca e abrir uma conversa de 44 mensagens."
+    },
+    "rev:mail:slides[1].alt": {
+      "h": "dc801212e924",
+      "t": "A lista de caixa de entrada de linha única do Agent-Native Mail com as abas All, Important e Add Split, mais um rascunho de resposta ancorado mostrando Send, Send later e Remind me em correio sintético"
+    },
+    "rev:mail:slides[1].caption": {
+      "h": "342da78b4b1e",
+      "t": "Mostrado com nosso mod Docked Compose."
     }
   }
 }

@@ -340,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/comfyui:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "Midjourney の Web での変更を、4月、6月、7月に確認しました。残りの9か月は確認できませんでした。"
-    },
-    "gr:reviews/comfyui:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:reviews/comfyui:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "Midjourneyは自社サーバーで画像を生成し、ComfyUIは通常コンピューター上で動作するため、生成時間を比べても、主にマシンの違いを比べることになります。"

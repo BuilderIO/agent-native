@@ -653,16 +653,16 @@
       "t": "Anúncio do Miro"
     },
     "cmp:miro:qa[6][0]": {
-      "h": "8fd6293c2746",
-      "t": "Quem deve trocar, e quem deve ficar com o Miro?"
+      "h": "ef439610b195",
+      "t": "E o tldraw como alternativa ao Miro?"
     },
     "cmp:miro:qa[6][1]": {
-      "h": "54971364910a",
-      "t": "**Mude para o Excalidraw se você principalmente esboça e explica coisas em grupos pequenos**, e para o Mermaid Live Editor se seus diagramas vivem ao lado de documentos ou código. Você pode usar os dois, porque o Excalidraw abre texto Mermaid. **Fique com o Miro se você conduz workshops** ou mantém quadros em que toda uma equipe vive. Suas votações, modelos e conexões com outros apps não têm equivalente gratuito aqui."
+      "h": "55f1a8380e11",
+      "t": "**o tldraw é outro quadro branco gratuito**, com várias páginas em um único desenho e um app para desktop, embora não o tenhamos testado aqui contra o Miro."
     },
     "cmp:miro:qa[6][2]": {
-      "h": "6731602c2a75",
-      "t": "Tudo nos planos do Miro"
+      "h": "8263cdc5af0b",
+      "t": "Nosso guia de alternativas ao tldraw"
     },
     "gr:alternatives/miro:Mermaid Live Editor:Development.s": {
       "h": "ad49c514926b",
@@ -699,6 +699,18 @@
     "cmp:miro:speed[Excalidraw]": {
       "h": "d6b324697c9f",
       "t": "A nota de velocidade do Excalidraw vem do nosso teste de gráfico de assentos com o tldraw. Ambos os editores foram executados offline em nossas próprias páginas de teste, com 3,240 assentos por gráfico. O Miro não participou desse teste."
+    },
+    "cmp:miro:qa[7][0]": {
+      "h": "8fd6293c2746",
+      "t": "Quem deve trocar, e quem deve ficar com o Miro?"
+    },
+    "cmp:miro:qa[7][1]": {
+      "h": "54971364910a",
+      "t": "**Mude para o Excalidraw se você principalmente esboça e explica coisas em grupos pequenos**, e para o Mermaid Live Editor se seus diagramas vivem ao lado de documentos ou código. Você pode usar os dois, porque o Excalidraw abre texto Mermaid. **Fique com o Miro se você conduz workshops** ou mantém quadros em que toda uma equipe vive. Suas votações, modelos e conexões com outros apps não têm equivalente gratuito aqui."
+    },
+    "cmp:miro:qa[7][2]": {
+      "h": "6731602c2a75",
+      "t": "Tudo nos planos do Miro"
     }
   }
 }

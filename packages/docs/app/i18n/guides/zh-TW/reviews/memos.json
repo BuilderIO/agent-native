@@ -348,14 +348,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "ff4365ad3c3d",
-      "t": "我們在 Mac 上確認了兩次 Apple Notes 更新，但無法判斷其他五個月裡 Notes 是否有變化。"
-    },
-    "gr:reviews/memos:Apple Notes:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:reviews/memos:Apple Notes:Features.s": {
       "h": "d5db78109041",
       "t": "我們無法確認足夠的功能，因此無法公平評分。"
@@ -536,7 +528,11 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "bd7d73fe481c",
+      "t": "Memos 畫面顯示「Share this memo」對話框，蓋在虛構的「Weekend camping pack list」清單上，對話框裡有 Never、1 day、7 days 和 30 days 的有效期限選項，以及「Create new link」按鈕"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。如果家人只需要查看清單，使用連結會更方便。您可以將連結設定成一天、一週或一個月後失效。"
     }

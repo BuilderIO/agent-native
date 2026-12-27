@@ -440,14 +440,6 @@
       "h": "6cd49c0652e4",
       "t": "还无法测试"
     },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail 打开你 Gmail 账户中的邮件，所以两款应用都依赖 Google 的服务器。我们也没有一个邮件足够多的测试邮箱，可以公平地给它们计时。"
-    },
-    "gr:alternatives/gmail:Agent-Native Mail:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/gmail:Agent-Native Mail:User feedback.s": {
       "h": "512665d5a966",
       "t": "我们没有找到来自 Agent-Native 团队之外的人关于 Agent-Native Mail 的近期第一手报告。评级需要 10 份。"
@@ -461,14 +453,6 @@
       "t": "三款应用打开的是同一个邮箱。我们还没有测试规则、签名和设置迁移的效果如何。"
     },
     "gr:alternatives/gmail:Gmail:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/gmail:Gmail:Performance.s": {
-      "h": "495485d3b95b",
-      "t": "Agent-Native Mail 打开你 Gmail 账户中的邮件，所以两款应用都依赖 Google 的服务器。我们也没有一个邮件足够多的测试邮箱，可以公平地给它们计时。"
-    },
-    "gr:alternatives/gmail:Gmail:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
@@ -495,6 +479,50 @@
     "alt:gmail:cred[1].text": {
       "h": "661dff04b06f",
       "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
+    },
+    "orig:gmail:win.alt": {
+      "h": "83f46bae0478",
+      "t": "一封未发送的 Gmail 草稿，里面是一次设计工作坊的议程"
+    },
+    "orig:gmail:perf.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail 用 1.08 秒显示了收件箱的前十行。Agent-Native Mail 用了 17.92 秒。Mail 在显示搜索结果和打开有 44 条消息的对话方面更快。"
+    },
+    "orig:gmail:perf.method": {
+      "h": "bab855aeeb66",
+      "t": "2026 年 12 月 27 日，我们在一台 M4 Mac 的 Chrome 159 中打开了同一个已登录的测试邮箱，里面约有 200 个对话。每项任务都从一个全新标签页中的一次点击开始。我们等待十行可读的收件箱行、按主题搜索后可见的匹配对话，或者包含 44 条消息的对话中的最新一条。Agent-Native Mail 的搜索耗时包括在建议浮层出现时选择一条匹配的建议以关闭浮层，并等待结果不再被遮挡。Gmail 的耗时包括在需要时展开消息。每项结果都必须持续可见两帧。我们轮换哪个应用先开始，并取三轮中的中间值作为耗时。"
+    },
+    "orig:gmail:perf.limits": {
+      "h": "7e24639eea48",
+      "t": "两个应用都使用了网络。耗时包含服务器的影响，可能反映了缓存结果。连接速度测得下行 782 Mbps、上行 798 Mbps。搜索耗时在 Gmail 中变化了 32.4%，在 Mail 中变化了 19.5%。在更早的一组测试中，搜索菜单遮挡了 Mail 中的结果。一次尝试用了 36.746 秒，另一次超时了。我们重复了整个搜索测试，选择匹配的建议来查看对话。"
+    },
+    "cmp:gmail:trial.summary": {
+      "h": "f5b6b65e62cc",
+      "t": "Gmail 用 1.08 秒显示了收件箱的前十行。Agent-Native Mail 用了 17.92 秒。Mail 在显示搜索结果和打开有 44 条消息的对话方面更快。"
+    },
+    "cmp:gmail:trial.method": {
+      "h": "cb33cf5b79f0",
+      "t": "2026 年 12 月 27 日，我们在一台 M4 Mac 的 Chrome 159 中打开了同一个已登录的测试邮箱，里面约有 200 个对话。每项任务都从一个全新标签页中的一次点击开始。我们等待十行可读的收件箱行、按主题搜索后可见的匹配对话，或者包含 44 条消息的对话中的最新一条。Agent-Native Mail 的搜索耗时包括在建议浮层出现时选择一条匹配的建议以关闭浮层，并等待结果不再被遮挡。Gmail 的耗时包括在需要时展开消息。每项结果都必须持续可见两帧。我们轮换哪个应用先开始，并取三轮中的中间值作为耗时。两个应用都使用了网络。耗时包含服务器的影响，可能反映了缓存结果。连接速度测得下行 782 Mbps、上行 798 Mbps。搜索耗时在 Gmail 中变化了 32.4%，在 Mail 中变化了 19.5%。在更早的一组测试中，搜索菜单遮挡了 Mail 中的结果。一次尝试用了 36.746 秒，另一次超时了。我们重复了整个搜索测试，选择匹配的建议来查看对话。"
+    },
+    "cmp:gmail:trial.gn[Gmail]": {
+      "h": "4a127eff0936",
+      "t": "Gmail 先显示了收件箱。它的主题搜索耗时变化了 32.4%。"
+    },
+    "cmp:gmail:trial.gn[Agent-Native Mail]": {
+      "h": "9e07c3c73077",
+      "t": "Mail 用了近 18 秒才显示收件箱。搜索耗时变化了 19.5%。菜单遮挡了结果后，我们重新跑了搜索测试。"
+    },
+    "orig:gmail:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
+    },
+    "orig:gmail:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行的结果"
+    },
+    "cmp:gmail:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     }
   }
 }

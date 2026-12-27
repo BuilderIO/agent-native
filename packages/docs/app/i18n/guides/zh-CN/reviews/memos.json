@@ -348,14 +348,6 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:reviews/memos:Apple Notes:Development.s": {
-      "h": "ff4365ad3c3d",
-      "t": "我们在 Mac 上确认了 Apple Notes 有两次更新，但说不清另外五个月里 Notes 是否也有变化。"
-    },
-    "gr:reviews/memos:Apple Notes:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:reviews/memos:Apple Notes:Features.s": {
       "h": "d5db78109041",
       "t": "我们无法确认足够多的功能，因而无法公平评分。"
@@ -536,7 +528,11 @@
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
     },
-    "rev:memos:story:share-a-list.b[1].t[0]": {
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "bd7d73fe481c",
+      "t": "Memos 显示了一个 Share this memo 对话框，覆盖在一份虚构的 Weekend camping pack list 清单上方，对话框中有 Never、1 day、7 days 和 30 days 等有效期选项，以及一个 Create new link 按钮。"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "一位 Memos 用户表示，与他共享清单的人无法勾选已完成的项目。如果家人只需要查看清单，使用链接更合适。您可以将链接设置为一天、一周或一个月后失效。"
     }

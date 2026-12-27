@@ -764,14 +764,6 @@
       "h": "51e3a01219f2",
       "t": "لم يتم اختباره بعد"
     },
-    "gr:alternatives/midjourney:Midjourney:Development.s": {
-      "h": "d82008e7ce86",
-      "t": "أكدنا تغييرات في Midjourney على الويب في أبريل ويونيو ويوليو. ولم نتمكن من التحقق من الأشهر التسعة الأخرى."
-    },
-    "gr:alternatives/midjourney:Midjourney:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل عام"
-    },
     "gr:alternatives/midjourney:Midjourney:Performance.s": {
       "h": "db9b34e49aca",
       "t": "يصنع Midjourney الصور على خوادمه الخاصة، بينما يستخدم ComfyUI عادةً حاسوبك، لذا يقارن التوقيت في الغالب الأجهزة."

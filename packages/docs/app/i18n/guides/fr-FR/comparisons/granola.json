@@ -6,8 +6,8 @@
       "t": "Au milieu d'un appel, Jon déplace son échéance et Maya confie une tâche à Sam. **Quelle application gratuite obtient encore la liste des tâches de chacun correctement ?**"
     },
     "alt:granola:overview": {
-      "h": "974a6a8a7bdf",
-      "t": "Essayez d'abord Meetily. **Son premier résumé avait chaque tâche et chaque échéance finale justes à chaque fois que nous lui avons donné notre faux appel**, même s'il a aussi ajouté des détails que personne n'avait dits. Les trois applications ont toutes entendu notre Jon comme « John » au début, et nous n'avons pas compté cela comme une erreur.\n\nYogurt obtient la meilleure note parce qu'elle propose davantage de fonctionnalités. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre appel. Restez avec Granola si vous prenez des notes sur votre téléphone."
+      "h": "1d95bfaf2084",
+      "t": "Essayez d'abord Meetily. **Son premier résumé avait raison sur chaque tâche et chaque échéance finale à chaque fois que nous lui avons soumis notre fausse réunion**, même s'il ajoutait aussi des détails que personne n'avait dits.\n\nYogurt obtient la meilleure note parce qu'il propose plus de fonctionnalités. Les notes ne tiennent pas compte de la qualité avec laquelle chaque application a suivi notre discussion. Restez sur Granola si vous prenez des notes sur votre téléphone."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -82,8 +82,8 @@
       "t": "Gros plan du résumé de Yogurt. Prochaines étapes : John teste le formulaire de réservation d'ici le vendredi 15 janvier, Sam envoie les licences photos d'ici le mardi 12 janvier, et Priya rédige l'e-mail de lancement d'ici le jeudi 14 janvier"
     },
     "alt:granola:app:yogurt.slides[1].caption": {
-      "h": "a94b817e4ef8",
-      "t": "Yogurt a attribué un responsable et une date à chaque tâche après notre premier appel sous Linux. Ses deux résumés suivants comportaient des erreurs."
+      "h": "e8f8295daf7f",
+      "t": "Yogurt a attribué un responsable et une date à chaque tâche après notre premier appel sous Linux, même si ses deux résumés suivants contenaient des erreurs. Les trois applications ont d'abord entendu notre Jon comme « John », ce que nous ne leur avons pas compté comme une faute."
     },
     "alt:granola:app:yogurt.slides[2].alt": {
       "h": "a84d7c760ce6",
@@ -210,8 +210,8 @@
       "t": "**Il enregistre le plus de types de fichiers.** Exportez en PDF, texte, Markdown ou Org, avec vos notes, le résumé, la transcription ou les trois."
     },
     "alt:granola:app:anarlog.rev.bad[0]": {
-      "h": "4ecbc4244d49",
-      "t": "**Deux de ses trois transcriptions indiquaient une mauvaise échéance.** Elles ont transformé January 15 en January 5, et les résumés ont répété l’erreur. Vous pouvez corriger la transcription avant de demander un nouveau résumé."
+      "h": "e6fbd5015380",
+      "t": "**Deux de ses trois transcriptions avaient une échéance incorrecte.** La première avait relevé les deux changements de plan, mais elle avait mal entendu le nom de Priya. Les deux autres ont transformé le 15 janvier en 5 janvier, et leurs résumés ont répété l'erreur. Vous pouvez corriger la transcription avant de demander un nouveau résumé."
     },
     "alt:granola:app:anarlog.rev.bad[1]": {
       "h": "8080af77e97c",
@@ -596,14 +596,6 @@
     "gr:alternatives/granola:Granola:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Trop peu de rapports"
-    },
-    "gr:alternatives/granola:Granola:Development.s": {
-      "h": "84f61169a09a",
-      "t": "La page des mises à jour de Granola annonce de nouvelles fonctions, pas chaque version de l'application, donc nous ne pouvons pas compter ses mois."
-    },
-    "gr:alternatives/granola:Granola:Development.st": {
-      "h": "987258b91c64",
-      "t": "Aucune version datée"
     },
     "gr:alternatives/granola:Meetily:Compatibility.s": {
       "h": "8fec73b50ce1",

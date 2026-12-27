@@ -101,8 +101,8 @@
       "t": "Super Productivity एक मुफ़्त टास्क लिस्ट है, जिसमें **हर टास्क पर टाइमर और हर दिन की योजना** होती है।"
     },
     "alt:todoist:app:super-productivity.slides[0].alt": {
-      "h": "1363c0a1559b",
-      "t": "वेब ऐप में Super Productivity की Today स्क्रीन: Sketch the garden layout पर टाइमर चल रहा है, जिसमें उसके 30m अनुमान के सामने खर्च किया गया 1m दिख रहा है, और हेडर में Working today में 1m पढ़ा जा रहा है"
+      "h": "f01b11d7fc7a",
+      "t": "Super Productivity वेब ऐप, करीबी क्रॉप: चल रहा Sketch the garden layout पिल जिसमें पॉज़ बटन है, Without break 1m, 10m और 15m के अनुमान, और हाइलाइट की गई टास्क पंक्ति जिसमें उसके 30m अनुमान के सामने 1m खर्च हुआ दिखाया गया है"
     },
     "alt:todoist:app:super-productivity.slides[1].alt": {
       "h": "2e33db863653",
@@ -209,20 +209,20 @@
       "t": "Vikunja एक मुफ़्त टास्क ऐप है, जो **साझा प्रोजेक्ट के लिए है और जिसे आप अपने सर्वर पर चला सकते हैं**।"
     },
     "alt:todoist:app:vikunja.slides[0].alt": {
-      "h": "eb537961d095",
-      "t": "Vikunja का लिंक-शेयर फ़ॉर्म, जिसमें Permission मेनू Read only पर खुला है, Read & write और Admin भी दिए गए हैं, और वैकल्पिक पासवर्ड फ़ील्ड खाली है"
+      "h": "f0ac7fa97c24",
+      "t": "Vikunja, दस प्रदर्शन कार्यों के साथ 21 से 30 दिसंबर तक टाइमलाइन पर बार के रूप में"
     },
     "alt:todoist:app:vikunja.slides[1].alt": {
       "h": "588e66a7e159",
       "t": "Vikunja, प्रदर्शन कार्यों के साथ बोर्ड पर कार्ड के रूप में"
     },
     "alt:todoist:app:vikunja.slides[2].alt": {
-      "h": "e0b62e15486c",
-      "t": "Vikunja, प्रदर्शन कार्यों के साथ सूची के रूप में"
+      "h": "eb537961d095",
+      "t": "Vikunja का लिंक-शेयर फ़ॉर्म, जिसमें Permission मेनू Read only पर खुला है, Read & write और Admin भी दिए गए हैं, और वैकल्पिक पासवर्ड फ़ील्ड खाली है"
     },
     "alt:todoist:app:vikunja.slides[3].alt": {
-      "h": "f0ac7fa97c24",
-      "t": "Vikunja, दस प्रदर्शन कार्यों के साथ 21 से 30 दिसंबर तक टाइमलाइन पर बार के रूप में"
+      "h": "e0b62e15486c",
+      "t": "Vikunja, प्रदर्शन कार्यों के साथ सूची के रूप में"
     },
     "alt:todoist:app:vikunja.rev.intro": {
       "h": "d8286b9dd903",
@@ -691,10 +691,6 @@
     "alt:todoist:app:vikunja.slides[4].alt": {
       "h": "e01ddd65537d",
       "t": "Vikunja, प्रदर्शन कार्यों के साथ तालिका में"
-    },
-    "alt:todoist:app:super-productivity.slides[0].caption": {
-      "h": "4dae5bf2ee75",
-      "t": "बगीचे का लेआउट स्केच बनाने में अब तक 1 मिनट लगा है, जबकि अनुमान 30 मिनट का था।"
     }
   }
 }

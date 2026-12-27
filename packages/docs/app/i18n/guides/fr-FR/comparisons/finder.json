@@ -329,12 +329,12 @@
       "t": "Les meilleures alternatives à Finder"
     },
     "orig:finder:win.alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder en présentation par liste, avec Sample1 et Sample1 copy dans le dossier Run1"
+      "h": "d009cc90b973",
+      "t": "Finder en vue Galerie ouvert sur l'image Pine ridge de Print selections, avec son panneau d'informations et une pellicule de trois sélections en dessous"
     },
     "orig:finder:slides[0].alt": {
-      "h": "8652ff1a0d8c",
-      "t": "Finder en présentation par liste, avec Sample1 et Sample1 copy dans le dossier Run1"
+      "h": "d009cc90b973",
+      "t": "Finder en vue Galerie ouvert sur l'image Pine ridge de Print selections, avec son panneau d'informations et une pellicule de trois sélections en dessous"
     },
     "orig:finder:ch[0].fit": {
       "h": "03ff28c4b748",
@@ -592,14 +592,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:alternatives/finder:Finder:Development.s": {
-      "h": "b9368a989ba8",
-      "t": "Nous avons confirmé des mises à jour de Finder dans trois mois et aucune dans cinq autres. Nous n’avons pas pu déterminer si Finder a changé pendant les quatre mois restants."
-    },
-    "gr:alternatives/finder:Finder:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucun historique public"
-    },
     "gr:alternatives/finder:RustyFiles:Compatibility.s": {
       "h": "7ca8c1f83565",
       "t": "Les trois travaillent avec vos fichiers existants. Nous n'avons pas testé la qualité du transfert des favoris, raccourcis et paramètres."
@@ -639,6 +631,18 @@
     "cmp:finder:fb[1].miss": {
       "h": "0c0724995826",
       "t": "**Un glisser-déposer fiable.** Un utilisateur de Windows 11 a signalé que le glissement de fichiers ou de dossiers échouait parfois au démarrage."
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "Finder en vue Galerie ouvert sur l'image Pine ridge de Print selections, avec son panneau d'informations et une pellicule de trois sélections en dessous"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "Deux fenêtres Finder côte à côte : les dossiers et images Coast Field Guide à gauche, et la vue Galerie de Print selections à droite"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "Deux fenêtres Finder côte à côte : les dossiers et images Coast Field Guide à gauche, et la vue Galerie de Print selections à droite"
     }
   }
 }
