@@ -600,12 +600,18 @@ it("grades Univer Sheets on Linux against GridCraft and keeps GridCraft's Excel 
   ).toBeCloseTo(51.682795149078416, 8);
 });
 
-// oracle-change: Helio and openDAW completed the December 26 MIDI and WAV test on Linux. Ableton Live wasn’t timed.
-it("grades Helio and openDAW on one 24,000-note MIDI song and leaves Ableton Live ungraded", () => {
+// oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
+it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => {
   const guide = alternatives.find((page) => page.slug === "ableton-live");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  expect(originalScores.performance).toBeNull();
+  expect(originalScores.performance).toBe(100);
+  const audio = fieldwork?.additionalTrials?.[0];
+  assert(audio?.apart);
+  expect(speedScores(["Ableton Live", "openDAW"], audio)[1]?.score).toBeCloseTo(
+    37.9187,
+    4,
+  );
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Helio")).toBeCloseTo(100, 2);

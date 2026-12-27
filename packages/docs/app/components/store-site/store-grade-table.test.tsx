@@ -1950,6 +1950,8 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    "ableton-live":
+      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
     // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
     "dbdiagram-io":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with ChartDB.",
