@@ -197,8 +197,9 @@ describe("docs agent web generation", () => {
       .filter((line) => / compared with /.test(line));
     // oracle-change: Comparison pages keep adding apps, so the index must list exactly the ranked ones.
     const { ranked } = rankApps(benchmarkRows().map(guideScore));
+    // oracle-change: The matched three-job test includes TinyPNG and replaces the conversion-only grade.
     expect(rows?.find((line) => line.includes("[MAZANOKE]"))).toMatch(
-      /; Performance · D · 27\.\d\/100 \(The PNG job decides this grade\./,
+      /; Performance · A · 100\/100 \(MAZANOKE finished all three jobs fastest/,
     );
     // oracle-change: The speed grades are back, so LibreOffice Calc shows its Excel speed time again.
     expect(rows?.find((line) => line.includes("[LibreOffice Calc]"))).toMatch(

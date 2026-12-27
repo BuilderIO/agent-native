@@ -76,10 +76,6 @@ it("shows the verified minimum when missing months could change the letter", () 
   for (const [name, active, missing] of [
     ["openDAW", 9, 3],
     ["Mermaid Live Editor", 7, 3],
-    ["tldraw", 8, 4],
-    ["Apple Notes", 2, 5],
-    ["Finder", 3, 4],
-    ["Midjourney", 3, 9],
   ] as const) {
     const item = required(name);
     expect(item.score).toBeNull();
@@ -91,6 +87,18 @@ it("shows the verified minimum when missing months could change the letter", () 
 
 it("uses a dated update for supported commercial products without changing the month counts", () => {
   for (const name of [
+    "Google Photos",
+    "Lucidchart",
+    "Granola",
+    "Wispr Flow",
+    "Pixelmator Pro",
+    "TinyPNG",
+    "Apple Notes",
+    "Finder",
+    "tldraw",
+    "Midjourney",
+    "AutoCAD",
+    "Skydive",
     "Ableton Live",
     "Final Cut Pro",
     "Notion",
@@ -118,8 +126,10 @@ it("uses a dated update for supported commercial products without changing the m
     expect(item.score).toBe(100);
     expect(item.status).toBeUndefined();
     expect(item.releases?.source).toMatch(/^https:/);
-    expect(releaseSummary(item)).toBe(
-      "Established commercial product, still updated regularly.",
+    expect(releaseSummary(item)).toContain(
+      name === "Skydive"
+        ? "a mode of ChatGPT for Mac"
+        : "Established commercial product, still updated regularly.",
     );
   }
   expect(required("Sibelius").releases).toMatchObject({
@@ -133,9 +143,14 @@ it("uses a dated update for supported commercial products without changing the m
     commercialRelease: "2026-09-27",
   };
   expect(releaseScore(record)).toBe(100);
-  expect(
-    releaseScore({ ...record, commercialRelease: "2026-09-26" }),
-  ).toBeCloseTo(33.33, 2);
+  // oracle-change: An established product with continued support can have an annual release.
+  expect(releaseScore({ ...record, commercialRelease: "2026-03-25" })).toBe(
+    100,
+  );
+  expect(releaseSummary(required("AutoCAD"))).toContain("March 25, 2026");
+  expect(releaseSummary(required("TinyPNG"))).toContain("WordPress plugin");
+  expect(releaseSummary(required("Finder"))).toContain("part of macOS");
+  expect(required("Midjourney").releases?.unknown).toBe(9);
   expect(releaseScore({ ...record, discontinued: true })).toBeCloseTo(33.33, 2);
   expect(releaseScore({ ...record, source: "" })).toBeCloseTo(33.33, 2);
 });
@@ -333,10 +348,10 @@ it("shows the evidence straight away when there is nothing to chart", () => {
 });
 
 it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  // oracle-change: Lucidchart still has only suite-wide notes.
-  const name = "Lucidchart";
+  // oracle-change: MaterialCraft has no full month of releases yet.
+  const name = "MaterialCraft";
   const reason =
-    "The notes cover several apps, so we couldn’t date Lucidchart updates.";
+    "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.";
   const reasons = new Map([[name, reason]]);
   expect(development(name)?.score).toBeNull();
   const view = render(<Development names={[name]} reasons={reasons} />);

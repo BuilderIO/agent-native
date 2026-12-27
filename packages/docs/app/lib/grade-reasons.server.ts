@@ -76,11 +76,6 @@ export const gradeReasons: Partial<
           "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
-        status: "No public record",
-      },
       Features: {
         sentence:
           "We couldn't confirm enough of its features to give a fair grade.",
@@ -408,11 +403,6 @@ export const gradeReasons: Partial<
           "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We confirmed Finder updates in three months and none in five others. We couldn’t tell whether Finder changed in the remaining four.",
-        status: "No public record",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -603,11 +593,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Mobile release dates don’t tell us when Google Photos changed on the web, and we couldn’t verify a complete web history.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
@@ -646,11 +631,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: "We haven’t counted firsthand opinions about Granola yet.",
         status: "Too few reports",
-      },
-      Development: {
-        sentence:
-          "Granola’s updates page announces new features, not every release of the app, so we can’t count its months.",
-        status: "No dated releases",
       },
     },
     Meetily: {
@@ -782,11 +762,6 @@ export const gradeReasons: Partial<
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
@@ -854,11 +829,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We confirmed changes to Midjourney on the web in April, June and July. We couldn’t verify the other nine months.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -1245,11 +1215,6 @@ export const gradeReasons: Partial<
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
       },
-      Development: {
-        sentence:
-          "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
-        status: "No public record",
-      },
     },
     MAZANOKE: {
       Compatibility: {
@@ -1265,11 +1230,6 @@ export const gradeReasons: Partial<
         sentence:
           "We used tldraw’s own boards to test Excalidraw and haven’t graded tldraw itself on them.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "We confirmed updates to tldraw’s web app in eight months. We couldn’t verify when changes reached the site in the other four.",
-        status: "No public record",
       },
     },
   },
@@ -1513,11 +1473,6 @@ export const gradeReasons: Partial<
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We confirmed changes to Midjourney on the web in April, June and July. We couldn’t verify the other nine months.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
@@ -1756,11 +1711,6 @@ export const gradeReasons: Partial<
           "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Mobile release dates don’t tell us when Google Photos changed on the web, and we couldn’t verify a complete web history.",
-        status: "No public record",
-      },
       Performance: {
         sentence:
           "Google Photos keeps your library on Google’s servers, so our times would partly measure those servers and your connection. We also had no matching photo library in it.",
@@ -1901,11 +1851,6 @@ export const gradeReasons: Partial<
           "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
         status: "Not graded",
       },
-      Development: {
-        sentence:
-          "We confirmed two Apple Notes updates on Mac, but couldn’t tell whether Notes changed in five other months.",
-        status: "No public record",
-      },
       Features: {
         sentence:
           "We couldn't confirm enough of its features to give a fair grade.",
@@ -1923,11 +1868,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Lucidchart account.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "The release notes cover several Lucid apps, so we couldn’t verify which months brought updates to Lucidchart.",
-        status: "No public record",
       },
       Performance: {
         sentence:
@@ -2123,11 +2063,6 @@ export const gradeReasons: Partial<
           "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "We confirmed Finder updates in three months and none in five others. We couldn’t tell whether Finder changed in the remaining four.",
-        status: "No public record",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -2183,11 +2118,6 @@ export const gradeReasons: Partial<
         sentence:
           "These apps only make pictures smaller, so there’s nothing to bring with you.",
         status: "Doesn't apply",
-      },
-      Development: {
-        sentence:
-          "We found posts about changes to TinyPNG but no complete dated release history for the web compressor.",
-        status: "No public record",
       },
     },
   },
