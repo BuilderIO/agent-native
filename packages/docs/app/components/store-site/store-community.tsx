@@ -31,6 +31,7 @@ export function FeedbackBar({
 }) {
   const t = useT();
   const { counts, finding } = feedbackSummary(reports);
+  const sources = useReportSources(compact ? undefined : reports);
   if (!counts && compact) return null;
   if (!counts)
     return (
@@ -79,6 +80,8 @@ export function FeedbackBar({
           </li>
         ))}
       </ul>
+      {sources.button && <div className="mt-1">{sources.button}</div>}
+      {sources.panel}
       {finding && !compact && (
         <p className={note}>{t(`feedback.${finding}`)}</p>
       )}
@@ -90,7 +93,7 @@ export function FeedbackBar({
  * A small “83 reports” button, and the panel it opens: where the reports come
  * from, then the posts we don’t score. Both are missing without any reports.
  */
-export function useReportSources(reports: Reports | undefined) {
+function useReportSources(reports: Reports | undefined) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const id = useId();
@@ -205,7 +208,6 @@ export function UserFeedback({
   const english = locale === "en-US";
   const { sources, love, miss, takeaway, quotes = [] } = reports;
   const { score } = benchmarkFeedback(sources);
-  const reportSources = useReportSources(reports);
   const [open, setOpen] = useState(false);
   const panel = id + "-more";
   const Label = Heading === "h3" ? "h4" : "h5";
@@ -235,8 +237,6 @@ export function UserFeedback({
           <Grade value={score} />
         </Heading>
         <FeedbackBar reports={reports} />
-        <div className="mt-1">{reportSources.button}</div>
-        {reportSources.panel}
       </div>
       {english && (
         <div className="grid min-w-0 content-start gap-4">

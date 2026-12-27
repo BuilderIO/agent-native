@@ -24,6 +24,7 @@ import {
   isLinuxOnly,
   isReleased,
   supportsLargeCards,
+  withdrawnMods,
 } from "./store-content";
 import { Highlights, stripHighlights } from "./store-highlights";
 import { listingCopy, listingText } from "./store-listing-copy";
@@ -133,7 +134,13 @@ function ModTile({ mod, summary }: { mod: Mod; summary?: string | undefined }) {
       to={modHref(path, mod)}
       name={copy.name(mod.id)}
       summary={
-        isLinuxOnly(mod.app) ? `${text} · ${t("store.linuxOnly")}` : text
+        withdrawnMods.has(mod.id)
+          ? `${text} · ${t("store.modDetail.unavailable", {
+              name: copy.name(mod.id),
+            })}`
+          : isLinuxOnly(mod.app)
+            ? `${text} · ${t("store.linuxOnly")}`
+            : text
       }
       action={t("store.viewDetails")}
       icon={<ModIcon mod={mod} />}
@@ -246,6 +253,12 @@ export function ModRows({
                 </>
               )}
               {stripHighlights(summaries?.[mod.id] ?? copy.summary(mod.id))}
+              {withdrawnMods.has(mod.id)
+                ? " · " +
+                  t("store.modDetail.unavailable", {
+                    name: copy.name(mod.id),
+                  })
+                : ""}
             </>
           }
           action={t("store.viewDetails")}

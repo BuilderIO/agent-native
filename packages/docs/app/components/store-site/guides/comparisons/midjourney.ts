@@ -210,10 +210,10 @@ export const midjourney: GuideData = {
           href: "https://news.ycombinator.com/item?id=48668446",
         },
         {
-          text: "generating a single image just took me 399 seconds, during which the computer froze and my airpods lost audio.",
-          emphasis: "the computer froze and my airpods lost audio",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=46176998",
+          text: "I am on an all AMD system with a 9070 (not XT ) I have been fighting Comfy UI for weeks…",
+          emphasis: "fighting Comfy UI for weeks",
+          source: "Level1Techs, 2025",
+          href: "https://forum.level1techs.com/t/ai-shenanigans-on-9070xt-in-arch-linux-cachyos/230978/23",
         },
       ],
     },
@@ -221,43 +221,43 @@ export const midjourney: GuideData = {
   questions: [
     [
       "Is ComfyUI really free?",
-      "Yes, on your own computer. Cloud computers and some hosted models inside the app cost extra, and they're optional.",
+      "**Yes, on your own computer.** Cloud computers and some hosted models inside the app cost extra, and both are optional.",
       "ComfyUI's prices",
       "https://www.comfy.org/pricing",
     ],
     [
       "Is InvokeAI really free?",
-      "Yes, on your own computer with a local model. Its makers say a local model is free after the hardware and electricity. An outside provider’s model is billed by that provider for each request, and using one is optional.",
+      "**Yes, on your own computer with a local model**, aside from hardware and electricity. An optional outside provider bills per request.",
       "InvokeAI’s model guide",
       "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/Users%20Guide/03.Models/01.introduction.mdx#L39-L48",
     ],
     [
       "Will ComfyUI and InvokeAI run on my Mac?",
-      "Both need an Apple chip. ComfyUI Desktop needs at least 8 GB of memory and recommends 16 GB. InvokeAI needs macOS 14 or later, all Apple silicon Macs work, and 16 GB or more is recommended. Bigger models need more memory in either app.",
+      "**Both need Apple silicon, with 16 GB of memory recommended.** ComfyUI Desktop starts at 8 GB, InvokeAI requires macOS 14 or later, and bigger models need more memory in either app.",
       "InvokeAI’s requirements",
       "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/start-here/system-requirements.mdx#L10-L18",
     ],
     [
       "Can I sell what I make?",
-      "InvokeAI itself is free under the Apache License, with no paid plan. Each model has its own license, and some models do not allow commercial use of the model itself, so check the model you choose. The same goes for ComfyUI. For Midjourney, read its current terms before you sell anything.",
+      "**Check the model’s own license before selling anything.** InvokeAI and ComfyUI are open source, while some models restrict commercial use. For Midjourney, read its current terms.",
       "Midjourney's terms",
       "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
     ],
     [
       "Do I have to use a canvas of boxes?",
-      "Not for a first picture in either app. In ComfyUI, start with a template and press Run, or use App Mode’s simple form. In InvokeAI, the Generate panel is a form, and a workflow’s form gathers the settings you change. Both apps keep a boxes view for when you want every step.",
+      "**Not for a first picture in either app.** Start from a template or App Mode in ComfyUI, or the Generate panel in InvokeAI, and open the full node view only when you want every step.",
       "InvokeAI workflows",
       "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/Users%20Guide/08.Workflows/01.introduction.mdx#L132-L156",
     ],
     [
       "Are my pictures private?",
-      "A local workflow in ComfyUI or InvokeAI can run offline, so your pictures can stay on your computer. An outside model in either app receives the prompts and pictures you send it. Midjourney creations are open by default. Only the Pro and Mega plans include Stealth mode, which hides them from other users on its website.",
+      "**Local models in ComfyUI or InvokeAI keep your work on your computer.** Outside models receive what you send, and Midjourney creations are public by default unless you pay for Stealth mode on Pro or Mega.",
       "InvokeAI’s model guide",
       "https://github.com/invoke-ai/InvokeAI/blob/v7.0.1/docs/src/content/docs/Users%20Guide/03.Models/01.introduction.mdx#L44-L45",
     ],
   ],
   takeaway:
-    "**Keep Midjourney for quick ideas** like a book cover or an illustration for a slide. You can start with a sentence and leave the model setup to Midjourney.\n\nChoose InvokeAI to make a picture from a prompt and retouch one part at a time. Its Generate panel is a form, and its Model Manager can install a starter model for you.\n\nChoose ComfyUI for a catalog of product photos that need the same treatment. You can save the steps, change them and run them again.\n\nBoth alternatives can keep client pictures on your computer if you supply a local model and enough computing power. For InvokeAI, expect a download of several gigabytes and at least 16 GB of memory on a Mac.\n\nBefore you cancel, rebuild one picture you really use with the model and computer you plan to keep.",
+    "**Keep Midjourney for quick ideas** like a book cover or slide illustration, where you want to type a sentence and skip model setup.\n\n**Choose InvokeAI to make a picture from a prompt and retouch one part at a time.** Its Generate panel is a form, and Model Manager installs a starter model for you.\n\n**Choose ComfyUI for a catalog of product photos that need the same treatment.** You can save the steps, change one piece and run them again.\n\nBoth local tools keep client pictures on your machine if you supply a local model and enough memory (at least 16 GB recommended on a Mac). Rebuild one real picture before you cancel.",
   method:
     "We checked all three apps’ documentation and read firsthand accounts. We couldn’t confirm which computers Midjourney supports. InvokeAI’s rows come from its version 7.0.1 documentation. We made pictures with the app, but didn’t test the features in the table. We didn’t buy a Midjourney plan or test how closely any app follows a prompt or a reference picture. We left making variations of a picture out of the feature table, because we couldn’t check it in Midjourney. Get installs a modified copy of ComfyUI 0.49.0 that we didn’t test. We made InvokeAI’s kettle picture on December 24, 2026, on a Mac with 16 GB of memory, with a model on the same Mac. The finished Midjourney pictures are examples shared by Dennis Sylvester Hurd and Chikorita.\n\nLast updated December 2026.",
 };

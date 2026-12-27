@@ -356,6 +356,8 @@ export const codeServer: AppGuide = {
   original: "vs-code",
   studies: {},
   notes: {
+    "open-source":
+      "VS Code (OSS) comes from VS Code’s open-source core. The app you download from Microsoft adds proprietary parts on top of that core.",
     "vscode-extensions":
       "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there.",
     panels:
