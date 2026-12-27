@@ -278,11 +278,11 @@
     "released": 5
   },
   "Finder": {
-    "source": "https://en.wikipedia.org/wiki/MacOS_Tahoe",
-    "secondSource": "https://en.wikipedia.org/wiki/MacOS_Golden_Gate",
+    "source": "https://eclecticlight.co/system-updates/",
+    "secondSource": "https://github.com/blacktop/ipsw-diffs",
     "counted": 12,
     "released": 7,
-    "unknown": 4
+    "unknown": 1
   },
   "Firefox": {
     "source": "https://github.com/Homebrew/homebrew-cask/commits/HEAD/Casks/f/firefox.rb",

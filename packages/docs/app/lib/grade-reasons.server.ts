@@ -497,11 +497,6 @@ export const gradeReasons: Partial<
           "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
         status: "Not tested",
       },
-      Development: {
-        sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
-        status: "No public record",
-      },
     },
     RustyFiles: {
       Compatibility: {
@@ -2523,11 +2518,6 @@ export const gradeReasons: Partial<
         sentence:
           "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
         status: "Not tested",
-      },
-      Development: {
-        sentence:
-          "Apple’s security updates give dates for macOS, but they don’t tell us when Finder changed.",
-        status: "No public record",
       },
     },
     RustyFiles: {
