@@ -1955,6 +1955,9 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
   const expectedBySlug: Record<string, string> = {
+    // oracle-change: Standalone code-server now has a separate result on Cursor.
+    cursor:
+      "The table compares Cursor with VS Code and Zed. The separate code-server result covers the standalone editor. VS Code (OSS) in the table runs inside Agent-Native.",
     // oracle-change: The OSS edition retains its separate December 24 test.
     "vs-code":
       "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",

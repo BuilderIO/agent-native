@@ -1242,6 +1242,18 @@ it("grades local terminal jobs in the guide and T3 Code review", () => {
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
+it("scores standalone code-server separately from the embedded editor", () => {
+  const extra = storeFieldwork("en-US", "cursor")?.additionalTrials?.find(
+    (t) => t.apart,
+  );
+  assert(extra);
+  expect(
+    speedScores(["Cursor", "code-server"], extra).map((result) =>
+      result?.score.toFixed(2),
+    ),
+  ).toEqual(["100.00", "71.26"]);
+});
+
 it("grades the same three editors on both guides and keeps the original OSS result", () => {
   for (const slug of ["cursor", "vs-code"]) {
     const guide = alternatives.find((g) => g.slug === slug);
