@@ -300,14 +300,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist 将每个项目的未完成任务限制为 300 个，因此我们无法用相同的 3,000 个任务对其进行测试。"
-    },
-    "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:super-productivity:story:integrations-and-focus.heading": {
       "h": "75113b9a3418",
       "t": "我能围绕 Jira 或 GitHub 的问题来计划一天吗？"
@@ -441,20 +433,20 @@
       "t": "**打开和重新加载大型项目时，Super Productivity 明显比 Vikunja 快。** 项目打开后，两款搜索的速度感一样；Todoist 把项目限制在300个未完成任务，因此没有参加这些计时。"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 打开项目用时 1.2 秒，而 Vikunja 用时 2.8 秒。** 重新加载在 Super Productivity 中约需 2 秒，在 Vikunja 中为 2.8 秒。项目打开后，两款应用完成八次搜索的总用时均约为 1.8 秒。Todoist 将每个项目的未完成任务限制为 300 个，因此我们未能将其纳入测试。"
+      "h": "c2120d57689d",
+      "t": "**Vikunja 导入 300 条任务大约用了 1 秒。Todoist 用了大约 8 秒。** Todoist 在打开项目并滚动到末尾、以及一次性完成 250 条任务这两项上更快。"
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "三轮测试的中位数 · 2026年12月26日"
+      "h": "bc23906f083f",
+      "t": "每项任务测五轮 · Mac 和网页版 · 2026 年 12 月 27 日"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "我们在同一台 Mac 上的无头 Chrome 中打开并重新加载了一个包含 3,000 个虚构任务的项目，并搜索了其中的八个任务，Vikunja 的服务器也运行在该 Mac 上。我们使用了 Super Productivity 20.3.2 和 Vikunja 2.9.1。我们进行了三轮测试，轮流切换先启动的应用。每次搜索均从最后一次按键开始计时，直到正确任务出现且页面响应为止。我们将八次等待时间相加，在扣分前每次搜索允许十分之一秒的缓冲。"
+      "h": "e613e99e8769",
+      "t": "我们在 Mac 上用 Chrome 159 测试，把同一份 300 条任务的 CSV 文件导入两款应用各自的一个新项目里。Todoist 运行在它自己的服务器上。我们把 Vikunja 2.9.1 运行在一台单独的 M4 Mac mini 上，通过一条私有互联网连接访问，每页显示 300 条任务，而不是平时常见的 50 条。连接时间我们算进去了。一次小请求，Todoist 大约用了 0.19 秒，Vikunja 用了 0.21 秒。换一台服务器或换一种连接，结果可能会变。两款应用轮流先测。每轮之后，我们都重新加载并核对全部 300 条任务、它们的日期，以及哪 250 条已经完成。"
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja 每次显示 50 个任务。Super Productivity 则绘制了全部 3,000 行。我们采用首次保持不变的画面作为基准。如果从标题可读时开始计算，Vikunja 的得分会从 70 分降至 59 分，仍为 C 级。这些时间不包含启动应用的时间，也不能反映远程服务器的响应耗时。"
+      "h": "9b9d0d04233b",
+      "t": "我们多加了两轮，因为有些耗时波动超过了 15%。只看前三轮，Todoist 得了 D，Vikunja 得了 B。算上全部五轮，两款应用都得了 C。每次去掉其中一轮重算，Todoist 的得分在 49.28 到 50.38 之间（D 到 C），Vikunja 的得分在 73.30 到 74.82 之间（一直是 C）。Todoist 之前因为发送太频繁拒绝过一次请求，所以我们让每轮 Todoist 测试之间至少隔 15 分钟。\n\n我们另外做了一次三轮检查：把 Vikunja 放在和 Chrome 同一台 Mac 上，导入用了 3.0 秒，打开并滚动用了 0.6 秒，完成 250 条任务用了 1.2 秒。Vikunja 会马上检查导入是否完成，之后每三秒检查一次。在同一台 Mac 上，第一次检查似乎来得太早，所以导入等到了第二次检查。在远程服务器上，第一次检查时就已经发现导入完成了。这些本地耗时不计入评级。"
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
