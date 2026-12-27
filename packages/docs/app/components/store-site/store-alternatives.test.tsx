@@ -5,6 +5,7 @@ import { assert, expect, it } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { localizedSpeed } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import {
   DOCS_LOCALES,
@@ -1402,4 +1403,45 @@ it("says what the original costs once, above the comparison's price cards", () =
   assert.isDefined(markdown);
   expect(markdown.split(plans)).toHaveLength(2);
   expect(markdown).toContain(`## Price\n\n${plans}\n\n- [`);
+});
+
+it("keeps every Photoshop app and overall score when localized speed notes are unavailable", async () => {
+  const slug = "photoshop";
+  const locale = "ja-JP";
+  const path = sitePathForLocale("/apps/alternatives/photoshop/", locale);
+  const page = await loader({
+    params: { slug, locale },
+    request: new Request(siteUrl + path),
+  });
+  const en = await loader({
+    params: { slug },
+    request: new Request(siteUrl + "/apps/alternatives/photoshop/"),
+  });
+  assert("title" in page && "title" in en && en.scores);
+  const scores = en.scores.map((row) => localizedSpeed(row, true));
+  const messages = await loadDocsMessages(locale);
+  assert(messages);
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale={locale}
+      initialMessages={messages}
+    >
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={{ ...page, stage2: null, scores }} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(html).toContain('id="score-gimp"');
+  expect(html).not.toContain('href="#option-gimp"');
+  for (const original of en.scores) {
+    const row = scores.find((item) => item.id === original.id);
+    assert(row);
+    const product = appValues(guideScore(row));
+    const english = appValues(guideScore(original));
+    expect(product.overall).toBe(english.overall);
+    expect(product.measured).toBe(english.measured);
+    expect(product.cells.at(2)?.value).toBeNull();
+    expect(html).toContain('id="score-' + row.id + '"');
+  }
 });

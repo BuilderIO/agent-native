@@ -42,6 +42,7 @@ export type FileResult = {
 };
 type Reasons = Partial<Record<string, string | undefined>>;
 export type RankedApp = RankingRows[number] & {
+  overallPerformance?: number | null;
   compatibility?: FileResult | undefined;
 };
 export const benchmarkFields = [
@@ -180,11 +181,13 @@ export function fitScore(row: RankedApp, weights: Weights) {
     project?.score ?? null,
     row.feedback,
   ];
+  const countedValues = values.slice();
+  if (row.overallPerformance != null) countedValues[2] = row.overallPerformance;
   return {
     ...row,
     compatibility,
     values,
-    ...overallGrade(values, weights, {
+    ...overallGrade(countedValues, weights, {
       compares,
       separate: Boolean(compatibility?.separate),
     }),
@@ -230,6 +233,7 @@ export function rankApps(
 }
 
 export type OriginalScores = {
+  overallPerformance?: number | null;
   reasons?: GradeReasons | undefined;
   name?: string | undefined;
   feedbackGap?: FeedbackGap | undefined;
@@ -251,6 +255,7 @@ export type OriginalScores = {
   discontinued?: boolean | undefined;
 };
 export type GradeValue = {
+  hiddenPerformance?: boolean | undefined;
   performanceHref?: string | undefined;
   reason?: GradeReason | undefined;
   sourceNote?: string | undefined;
@@ -385,7 +390,7 @@ export function originalValues(
   const values = [
     gone ? null : (scores?.features ?? null),
     files,
-    scores?.performance ?? null,
+    scores?.performance ?? scores?.overallPerformance ?? null,
     gone ? null : (scores?.development ?? null),
     scores?.feedback ?? null,
   ];
@@ -412,6 +417,9 @@ export function originalValues(
         },
         {
           value: scores?.performance,
+          ...(scores?.overallPerformance != null && {
+            hiddenPerformance: true,
+          }),
           range: scores?.performanceRange,
           note: scores?.performanceNote,
           gone,
@@ -470,6 +478,9 @@ export function appValues(
         },
         {
           value: speed,
+          ...(result?.overallPerformance != null && {
+            hiddenPerformance: true,
+          }),
           range: result?.performanceRange,
           performanceHref: result?.performanceHref,
           note: result?.performanceNote,
@@ -866,6 +877,7 @@ export function gradeText(
   copy?: GradeTextCopy,
   field?: string,
 ) {
+  if (item.hiddenPerformance) return "–";
   const { reason, value, applies, gone, standard, range } = item;
   if (value == null && reason) {
     const status = copy
