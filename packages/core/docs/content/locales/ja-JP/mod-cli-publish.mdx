@@ -5,18 +5,17 @@ description: "CLI で Git の差分を Mod に変換し、ローカルで検証�
 
 # Mod を作成して公開する {#create-and-publish-mods}
 
-ソース Mod は、他の人がインストールできるようにコードの変更をパッケージ化したものです。[`an-mod-publish` スキル](/docs/skills/)を使うか、次の例をローカルで試してください。
+Mod は、ほかの人がインストールできるようにコードの変更をまとめたものです。いちばん簡単なのは、[`an-mod-publish` スキル](/docs/skills/)でエージェントに頼むことです:
 
-<Callout tone="warning">
-  `an-mod publish` は、確認なしで新しいブランチをすぐに GitHub
-  へプッシュします。公開リポジトリでは、誰でもブランチとコミットに記録された Git
-  の名前とメールアドレスを見ることができます。まず `--dry-run`
-  を付けて実行してください。
-</Callout>
+```text
+an-mod を使って、この変更を Mod として保存して公開して。
+```
+
+`publish` は共有する内容を表示し、アップロード前に確認します。手順を自分で行う場合は、以下に進みます。
 
 ## 変更を 1 件取り込む {#capture}
 
-[カタログからインストールした Excalidraw のコピー](/docs/mod-cli-install/#source)で、チェックアウトに未コミットの変更がない状態から始めます。`packages/excalidraw/locales/en.json` を開き、`exportImage` の値を `Export image...` から `Export drawing as image...` に変えて保存します。まだコミットしないでください。
+[カタログからインストールした Excalidraw のコピー](/docs/mod-cli-manage/#source)で、チェックアウトに未コミットの変更がない状態から始めます。`packages/excalidraw/locales/en.json` を開き、`exportImage` の値を `Export image...` から `Export drawing as image...` に変えて保存します。まだコミットしないでください。
 
 ```bash
 npx an-mod@latest diff --base HEAD
@@ -93,9 +92,9 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-`planned` が表示され、`digest`（ファイルのフィンガープリント）が `validate` の結果と一致することを確認します。このプレビューでは GitHub に接続しません。GitHub でリポジトリの公開範囲と自分のプッシュ権限を確認します。3 ファイルすべてに非公開の情報がないか確認してください。
+`planned` と、`validate` と同じ `digest`（ファイルの識別値）を確認します。このプレビューは GitHub に接続しません。リポジトリにプッシュできることを確認してください。
 
-共有の準備ができたら、`--dry-run` を外して再度実行します。確認なしで新しいブランチがすぐにプッシュされます。公開リポジトリでは、誰でもブランチとコミットに記録された Git の名前とメールアドレスを見ることができます。返された `url` を共有すると、チームメンバーが[同じコミットを確認してインストールできます](/docs/mod-cli-stack/#github)。GitHub に公開しても Mod は「アプリと Mod」に送信されません。
+共有するときは、`--dry-run` を外して同じコマンドを実行します。`publish` は共有する内容を表示し、`Publish this mod? [y/N]` と確認してから新しいブランチをプッシュします。スクリプトでは `--yes` を付けます。返された `url` を共有すると、チームは[そのコミットをそのままインストール](/docs/mod-cli-manage/#github)できます。GitHub への公開は Apps & Mods への申請ではありません。
 
 更新する場合は、まず公開先の既定のブランチにそのブランチをマージします。`id` と `app` は変えず、`version` の整数値を増やします。
 

@@ -1,68 +1,40 @@
 ---
-title: "Mod CLI"
-description: "The an-mod command applies mods to a local copy of an app. This example adds Paste table to Excalidraw and shows how to undo it."
+title: "CLI quickstart"
+description: "Add a mod to an open-source app from your terminal with one command."
 ---
 
-# Mod CLI
+# CLI quickstart
 
-If you use Claude Code, Codex or another coding agent, start with the [skills](/docs/skills/) and skip this page. They run this command-line tool for you.
+Add a mod to an open-source app from your terminal. Using a coding agent? The [skills](/docs/skills/) run this for you.
 
-Use `an-mod` directly in scripts or to run each step yourself. You don't need Agent-Native Desktop or an account.
+You need [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set. {#setup}
 
-## Set up the CLI {#setup}
-
-You need Node.js 22.18 or later, npm and Git. Check your tools and Git identity in an empty folder.
+## Add a mod and open the app {#paste-table}
 
 ```bash
-node --version
-git --version
-git var GIT_AUTHOR_IDENT
-npx an-mod@latest --help
+npx an-mod@latest excalidraw excalidraw-paste-table
 ```
 
-If Git can't identify you, [set your name and email](https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup). Check the [Excalidraw requirements](/docs/mod-cli-install/#launch) for your platform.
+Press **Enter** to install a new copy. Your browser opens Excalidraw with the mod. To stop it with **Ctrl+C**, add `--foreground`.
 
-## Apply a mod step by step {#paste-table}
+![A pasted table on an Excalidraw board about an Oregon coast trip.](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-[Paste table](/apps/mods/excalidraw-paste-table/) turns copied cells into an editable table. Review the [Excalidraw source](https://github.com/excalidraw/excalidraw) first. Installation downloads dependencies and opening the app runs its scripts.
+## Find another mod {#find}
 
 ```bash
-npx an-mod@latest install excalidraw
-npx an-mod@latest find "paste table"
-npx an-mod@latest add excalidraw-paste-table --plan
+npx an-mod@latest find "dark mode"
 ```
 
-Look for `excalidraw-paste-table` marked `(source)`. Before applying it, check `target` in the plan (default `~/.agent-native/apps/excalidraw`) and the files in `steps`.
+## Remove it {#remove}
 
 ```bash
-npx an-mod@latest add excalidraw-paste-table
-npx an-mod@latest status --repo excalidraw
-npx an-mod@latest open excalidraw --foreground
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
 ```
 
-Look for `excalidraw-paste-table` under `mods`. Leave the terminal open. If the browser doesn't open, follow the **Local** URL in the terminal.
-
-Copy both lines, paste them onto the canvas and choose **Table**. Double-click the cell containing **Lee**, press **Enter** and type a different name.
-
-```text
-Name,Team
-Lee,Blue
-```
-
-Stop the app with **Ctrl+C**, then undo the last change.
-
-```bash
-npx an-mod@latest rollback --repo excalidraw
-npx an-mod@latest status --repo excalidraw
-```
-
-On a fresh copy, `mods` is now empty. To keep later changes, [remove just Paste table](/docs/mod-cli-stack/#undo) instead.
+To do more, see [Manage apps and mods](/docs/mod-cli-manage/) or the [CLI reference](/docs/mod-cli-reference/).
 
 ## If something goes wrong
 
-- `Already installed. Use open excalidraw or specify a different --dir.` Check the path with `npx an-mod@latest list --apps`. Skip installation to reuse it.
-- `Cannot read properties of undefined (reading 'endsWith')` Your Node.js is too old. Install 22.18 or later.
-- `Already installed: excalidraw-paste-table` Skip both `add` commands and go straight to `status` and `open`.
-- `Nothing to roll back` Check `status --repo excalidraw` for the right copy and its installed mods.
-
-The [CLI reference](/docs/mod-cli-reference/) covers the one-command shortcut, flags and exit codes.
+- `an-mod requires Node.js 22.18.0 or newer.` Update Node.js, then run the command again.
+- Some apps need more tools. Ghostty needs Xcode and Zig, and PhotoCraft needs Rust.
+- On Windows, Excalidraw also needs Node.js 22 and Yarn 1.22.22.

@@ -1,69 +1,67 @@
 ---
 title: "Modifique apps de código aberto com seu agente de programação"
 description: "Instale as skills do Agent-Native para encontrar, adicionar e remover mods na sua própria cópia de um app de código aberto."
+search: "skills, an-mod"
 ---
 
 # Modifique apps de código aberto com seu agente de programação {#skills-for-your-coding-agent}
 
-As skills do Agent-Native ensinam seu agente de programação a encontrar [mods](/apps/mods/), adicioná-los à sua cópia de um app e abri-lo.
+As skills do Agent-Native ensinam seu agente de programação a encontrar um [mod](/apps/mods/), adicioná-lo à sua cópia de um app e abri-lo. Funcionam com Claude Code, Codex, OpenCode, Antigravity e [outros agentes](https://github.com/vercel-labs/skills#supported-agents).
 
-## Instale as skills {#skills}
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="Células de planilha são coladas como tabela em um quadro do Excalidraw sobre uma viagem pelo litoral do Oregon."
+  autoplay
+  loop
+/>
 
-Com [Node.js](https://nodejs.org/) 22.18 ou posterior e [Git](https://git-scm.com/) configurado com seu nome e e-mail, execute isto na pasta onde você usa o agente:
+## 1. Instale as skills {#skills}
+
+Na pasta em que você usa o agente, execute:
 
 ```bash
-npx an-mod@latest skills install
+npx an-mod skills install
 ```
 
-Selecione seu [agente](https://github.com/vercel-labs/skills#supported-agents) com **Space**, confirme com **Enter** e escolha **Project** para instalar as cinco skills nessa pasta. Você pode pular **find-skills**.
+Escolha seu agente com **Space**, pressione **Enter** e escolha **Project**. É preciso ter [Node.js](https://nodejs.org/) 22.18 ou mais recente e [Git](https://git-scm.com/) com seu nome e e-mail configurados.
 
-## Teste o Paste table {#try-paste-table}
+## 2. Peça um mod {#ask-for-a-mod}
 
-Em um novo chat na mesma pasta, peça:
+Abra um novo chat na mesma pasta e digite:
 
 ```text
-Use the an-mod skill to run Excalidraw with excalidraw-paste-table.
-Tell me where my copy is and how to stop it.
+/an-mod excalidraw excalidraw-paste-table
 ```
 
-Se ele perguntar onde executar, escolha uma nova cópia. Depois copie estas linhas, cole na tela de desenho e escolha **Table**:
+Se o seu agente não usa comandos com barra, diga: “Use a skill an-mod para rodar o Excalidraw com excalidraw-paste-table.”
+
+## 3. Experimente {#try-it}
+
+Copie células de uma planilha, ou estas linhas. Cole no canvas e escolha **Table**.
 
 ```text
-Name,Team
-Lee,Blue
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
 ```
 
-![Uma tabela colada em um quadro do Excalidraw sobre uma viagem pela costa do Oregon.](/store-preview/mods/excalidraw-paste-table-result.webp)
+## O que mais você pode pedir {#other-skills}
 
-## Abra ou desfaça sua cópia {#open-or-undo-your-copy}
+| Peça ao seu agente                | Skill            |
+| --------------------------------- | ---------------- |
+| Encontrar mods para um app        | `an-mod-search`  |
+| Adicionar ou remover um mod       | `an-mod-add`     |
+| Preparar uma cópia de um app      | `an-install`     |
+| Compartilhar sua mudança como mod | `an-mod-publish` |
 
-Para abrir de novo mais tarde, peça:
+Para remover as skills, execute isto na mesma pasta:
 
-```text
-Open my copy of Excalidraw with npx an-mod@latest open excalidraw.
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
 ```
-
-Para remover o mod e manter o app, peça:
-
-```text
-Stop my copy of Excalidraw. Use an-mod-add to remove only
-excalidraw-paste-table from it. Reopen it and check it's gone.
-```
-
-Para remover tudo, peça ao agente que apague sua cópia, incluindo as alterações que você fez no código. Depois apague as pastas `an-mod`, `an-install`, `an-mod-search`, `an-mod-add` e `an-mod-publish` da pasta de skills do projeto, como `.claude/skills/`.
-
-Em um Mac, você também pode pedir [um ícone no Dock](/docs/mod-cli-install/#dock).
-
-## Outras skills {#other-skills}
-
-- [`an-install`](/docs/mod-cli-install/) prepara uma cópia editável de um app.
-- [`an-mod-search`](/docs/mod-cli-stack/#target) encontra mods para o seu app.
-- [`an-mod-add`](/docs/mod-cli-stack/#stack) adiciona ou remove mods.
-- [`an-mod-publish`](/docs/mod-cli-publish/) empacota suas alterações como mod e pergunta antes de enviar.
 
 ## Se algo der errado {#if-something-goes-wrong}
 
-- `command not found: npx`: instale o [Node.js](https://nodejs.org/) e abra o terminal novamente.
-- `Multiple installs of excalidraw`: peça a lista de cópias e escolha uma.
+- `command not found: npx`: instale o [Node.js](https://nodejs.org/) e reabra o terminal.
 - Skill não reconhecida: abra um novo chat na pasta onde você a instalou.
-- Não foi possível adicionar o mod: pergunte o que falhou e se sua cópia mudou, ou [execute os comandos você mesmo](/docs/mod-cli/).
+- Não foi possível adicionar o mod: pergunte o que falhou ou [execute o comando você mesmo](/docs/mod-cli/).

@@ -114,8 +114,7 @@ describe("DocsSidebar", () => {
     expect(sections[1]?.items.at(-1)?.children?.map((item) => item.to)).toEqual(
       [
         "/docs/mod-cli/",
-        "/docs/mod-cli-install/",
-        "/docs/mod-cli-stack/",
+        "/docs/mod-cli-manage/",
         "/docs/mod-cli-publish/",
         "/docs/mod-cli-reference/",
       ],
@@ -136,8 +135,8 @@ describe("DocsSidebar", () => {
     expect(apps).not.toContain('href="/docs/mod-cli/"');
     expect(apps).not.toContain('href="/docs/key-concepts/"');
 
-    const cli = renderSidebar("/docs/mod-cli-stack/");
-    expect(getLinkMarkup(cli, "/docs/mod-cli-stack/")).toContain("is-active");
+    const cli = renderSidebar("/docs/mod-cli-manage/");
+    expect(getLinkMarkup(cli, "/docs/mod-cli-manage/")).toContain("is-active");
     expect(cli).toContain('aria-expanded="true"');
     expect(cli).not.toContain('href="/docs/mods/"');
   });

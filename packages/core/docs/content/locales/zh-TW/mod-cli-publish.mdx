@@ -5,17 +5,17 @@ description: "CLI 可以將 Git 差異打包成模組，在本機檢查模組，
 
 # 建立並發佈模組 {#create-and-publish-mods}
 
-原始碼模組把程式碼變更打包，方便他人安裝。你可以使用 [`an-mod-publish` 技能](/docs/skills/)，也可以在本機試試這個例子。
+Mod 把一處程式碼修改打包，供他人安裝。最簡單的方法是用 [`an-mod-publish` skill](/docs/skills/) 請代理來做：
 
-<Callout tone="warning">
-  `an-mod publish` 會立即向 GitHub
-  推送新分支，無需確認。在公開儲存庫中，任何人都能看到該分支及其提交記錄中的 Git
-  姓名和電子郵件地址。請先加上 `--dry-run` 執行。
-</Callout>
+```text
+使用 an-mod 把這次修改儲存為 Mod 並發布。
+```
+
+`publish` 會顯示將要分享的內容，並在上傳前詢問。要自己完成每一步，請繼續閱讀。
 
 ## 擷取一項變更 {#capture}
 
-先確認[從目錄安裝的 Excalidraw 副本](/docs/mod-cli-install/#source)中沒有未提交的變更。開啟 `packages/excalidraw/locales/en.json`。將 `exportImage` 的值從 `Export image...` 改為 `Export drawing as image...` 並儲存。先不要提交。
+先確認[從目錄安裝的 Excalidraw 副本](/docs/mod-cli-manage/#source)中沒有未提交的變更。開啟 `packages/excalidraw/locales/en.json`。將 `exportImage` 的值從 `Export image...` 改為 `Export drawing as image...` 並儲存。先不要提交。
 
 ```bash
 npx an-mod@latest diff --base HEAD
@@ -92,9 +92,9 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-確認結果中有 `planned`，且 `digest`（檔案指紋）與 `validate` 的結果一致。預覽時不會連接 GitHub。請在 GitHub 上檢查儲存庫的可見性和你的推送權限。檢查三個檔案中是否有私密資料。
+確認出現 `planned`，且 `digest`（檔案指紋）與 `validate` 相同。此預覽不會連到 GitHub。請確認你能推送到該儲存庫。
 
-準備好分享後，去掉 `--dry-run` 再次執行指令。指令會立即推送新分支，無需確認。在公開儲存庫中，任何人都能看到該分支及其提交記錄中的 Git 姓名和電子郵件地址。分享傳回的 `url`，讓團隊成員[檢視並安裝同一個提交](/docs/mod-cli-stack/#github)。發佈到 GitHub 不會將模組提交到「應用程式與模組」。
+準備分享時，拿掉 `--dry-run` 再執行一次。`publish` 會顯示將要分享的內容，並詢問 `Publish this mod? [y/N]`，然後才推送新分支。指令稿中請加 `--yes`。分享傳回的 `url`，團隊即可[安裝這個確切的提交](/docs/mod-cli-manage/#github)。發布到 GitHub 並不會送交 Apps & Mods。
 
 要發佈更新，請先將該分支合併到目標儲存庫的預設分支。保持 `id` 和 `app` 不變，調大整數 `version` 的值。
 

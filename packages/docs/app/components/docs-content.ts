@@ -287,6 +287,16 @@ export async function loadAllDocs(
   return getAllDocs(docsLocale);
 }
 
+// Pictures and link addresses are not words a reader searches for.
+function plainSearchText(markdown: string): string {
+  return markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[`*_[\](){}]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function buildSearchIndexFromDocs(
   docsList: DocEntry[],
   locale: unknown = DEFAULT_DOCS_LOCALE,
@@ -313,16 +323,15 @@ async function buildSearchIndexFromDocs(
 
     const introEndLine =
       sections.length > 0 ? sections[0].startLine - 1 : lastLineNumber;
-    const introText = lines
-      .filter(
-        (line) => line.lineNumber <= introEndLine, // i18n-ignore -- source-index field, not visible copy.
-      )
-      .map((line) => line.text)
-      .filter((l) => !l.startsWith("#"))
-      .join(" ")
-      .replace(/[`*_[\](){}]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
+    const introText = plainSearchText(
+      lines
+        .filter(
+          (line) => line.lineNumber <= introEndLine, // i18n-ignore -- source-index field, not visible copy.
+        )
+        .map((line) => line.text)
+        .filter((l) => !l.startsWith("#"))
+        .join(" "),
+    );
 
     const pageText =
       [doc.description, introText].filter(Boolean).join(" — ").trim() ||
@@ -345,17 +354,17 @@ async function buildSearchIndexFromDocs(
         i + 1 < sections.length
           ? sections[i + 1].startLine - 1
           : lastLineNumber;
-      const text = lines
-        .filter(
-          (line) =>
-            line.lineNumber >= section.startLine && line.lineNumber <= endLine,
-        )
-        .map((line) => line.text)
-        .filter((l) => !l.startsWith("#"))
-        .join(" ")
-        .replace(/[`*_[\](){}]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
+      const text = plainSearchText(
+        lines
+          .filter(
+            (line) =>
+              line.lineNumber >= section.startLine &&
+              line.lineNumber <= endLine,
+          )
+          .map((line) => line.text)
+          .filter((l) => !l.startsWith("#"))
+          .join(" "),
+      );
 
       if (text.length < 10) continue;
 

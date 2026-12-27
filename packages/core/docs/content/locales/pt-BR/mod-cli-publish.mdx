@@ -5,18 +5,17 @@ description: "A CLI pode transformar um diff do Git em um mod, verificá-lo loca
 
 # Crie e publique mods {#create-and-publish-mods}
 
-Um mod de código-fonte empacota uma alteração no código para que outras pessoas possam instalá-la. Use a [habilidade `an-mod-publish`](/docs/skills/) ou experimente este exemplo localmente.
+Um mod empacota uma mudança de código para outras pessoas instalarem. O jeito mais fácil é pedir ao seu agente, com a [skill `an-mod-publish`](/docs/skills/):
 
-<Callout tone="warning">
-  `an-mod publish` envia uma nova branch ao GitHub imediatamente, sem pedir
-  confirmação. Em um repositório público, qualquer pessoa pode ver a branch e o
-  nome e e-mail do Git registrados no commit. Execute-o primeiro com
-  `--dry-run`.
-</Callout>
+```text
+Use an-mod para salvar esta mudança como mod e publicá-la.
+```
+
+`publish` mostra o que será compartilhado e pergunta antes de enviar. Para fazer cada passo você mesmo, siga o restante da página.
 
 ## Capture uma alteração {#capture}
 
-Na [cópia do Excalidraw instalada pelo catálogo](/docs/mod-cli-install/#source), comece com um checkout limpo. Abra `packages/excalidraw/locales/en.json`. Altere o valor de `exportImage` de `Export image...` para `Export drawing as image...` e salve. Não faça o commit ainda.
+Na [cópia do Excalidraw instalada pelo catálogo](/docs/mod-cli-manage/#source), comece com um checkout limpo. Abra `packages/excalidraw/locales/en.json`. Altere o valor de `exportImage` de `Export image...` para `Export drawing as image...` e salve. Não faça o commit ainda.
 
 ```bash
 npx an-mod@latest diff --base HEAD
@@ -93,9 +92,9 @@ npx an-mod@latest publish .agent-native/mods/clear-menu-label \
   --to owner/repo/mods/clear-menu-label --dry-run
 ```
 
-Procure `planned` e confira se `digest` (a impressão digital dos arquivos) é igual ao de `validate`. Essa prévia não acessa o GitHub. Confira lá a visibilidade do repositório e sua permissão de push. Verifique se há dados privados nos três arquivos.
+Procure `planned` e o mesmo `digest` (impressão digital dos arquivos) do `validate`. Esta prévia não acessa o GitHub. Verifique se você pode fazer push no repositório.
 
-Quando quiser compartilhar, repita o comando sem `--dry-run`. Ele envia uma nova branch imediatamente, sem pedir confirmação. Em um repositório público, qualquer pessoa pode ver a branch e o nome e e-mail do Git registrados no commit. Compartilhe a `url` retornada para que sua equipe possa [examinar e instalar exatamente esse commit](/docs/mod-cli-stack/#github). Publicar no GitHub não envia o mod para Apps e mods.
+Quando quiser compartilhar, repita o comando sem `--dry-run`. `publish` mostra o que será compartilhado e pergunta `Publish this mod? [y/N]` antes de enviar uma branch nova. Em scripts, adicione `--yes`. Compartilhe a `url` retornada para a equipe [instalar exatamente esse commit](/docs/mod-cli-manage/#github). Publicar no GitHub não envia o mod ao Apps & Mods.
 
 Para publicar atualizações, primeiro faça o merge da branch na branch padrão do repositório de destino. Mantenha os mesmos valores de `id` e `app` e aumente o número inteiro de `version`.
 

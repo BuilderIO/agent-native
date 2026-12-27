@@ -12,21 +12,13 @@ npx an-mod@latest --help
 npx an-mod@latest find "paste table" --json
 ```
 
-## Download, apply and run
+## App and mod {#download-apply-and-run}
 
-`<app> <mod>` uses IDs from the bundled catalog. `--plan` shows the repository, commit and files without installing.
+`<app> <mod>` is the [quickstart command](/docs/mod-cli/#paste-table). It takes these flags.
 
-```bash
-npx an-mod@latest t3-code simple-sidebar --plan
-npx an-mod@latest opencode opencode-diff-bookmarks --plan
-```
-
-[T3 Code at `38bf07b`](https://github.com/pingdotgg/t3code/blob/38bf07b48706076ac2138b0cb508312acc2feb15/package.json) specifies Node.js 26.14.0 and pnpm 12.26.0. [OpenCode at `d98c6c1`](https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/package.json) specifies Bun 1.4.4. Check the `package.json` at the plan's `mod.base` if the commit changes.
-
-Without `--plan`, the command applies the mod and runs the app's scripts. If prompted, press **Enter** to install or choose **2** for **Use an existing clone and remember it**.
-
-- `--repo <clone>` selects a clone and saves its path after the mod is applied. `--plan` saves no choice.
-- `--dir <folder>` selects a CLI copy for this run only. `<app> <mod>` accepts `--dir` or `--repo`, not both.
+- `--plan` shows the repository, commit and files without installing or saving a choice.
+- `--repo <clone>` selects a clone and saves its path after the mod is applied.
+- `--dir <folder>` selects a CLI copy for this run only. Use `--dir` or `--repo`, not both.
 - `--yes` skips the prompt. The CLI uses the saved clone or default copy. If there is none, it installs one and runs it. `--json`, `--dir`, CI and running without a terminal skip the prompt too.
 - `--foreground` waits for the app to exit.
 
@@ -45,7 +37,7 @@ T3 Code opens in your browser with its own data, so your existing chats aren't t
 | Command                          | What it does                                                                                                                                                           |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `list --apps`                    | List CLI and Desktop installs. Add `--dir` to list CLI copies in one folder.                                                                                           |
-| `install <app>`                  | Clone a catalog ID or `owner/repo[@ref]`. [Install options](/docs/mod-cli-install/#source) include `--dir`, `--no-setup`, `--desktop-base` and `--dock`.               |
+| `install <app>`                  | Clone a catalog ID or `owner/repo[@ref]`. [Install options](/docs/mod-cli-manage/#source) include `--dir`, `--no-setup`, `--desktop-base` and `--dock`.                |
 | `open <app>`                     | Start a registered app in the background. Use `--foreground` for terminal output and to stop it with **Ctrl+C**. Use `--dir` to select a copy.                         |
 | `shortcut add <app>`             | Create a macOS launcher in `~/Applications`. Accepts `--dir`.                                                                                                          |
 | `shortcut remove <app>`          | Remove the launcher and keep the checkout. Accepts `--dir`.                                                                                                            |
@@ -55,26 +47,35 @@ T3 Code opens in your browser with its own data, so your existing chats aren't t
 
 ## Stack commands {#stack}
 
-For a [stack](/docs/mod-cli-stack/) in `~/Projects/apps/excalidraw`, use `--repo excalidraw --dir ~/Projects/apps`. Inside a clone, use `--repo .` alone.
+For a [stack](/docs/mod-cli-manage/#stack) in `~/Projects/apps/excalidraw`, use `--repo excalidraw --dir ~/Projects/apps`. Inside a clone, use `--repo .` alone.
 
 | Command               | What it does                                                                                                                      |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | `add <ref>...`        | Apply 1 to 100 mods for one app in order. Use `--plan` to inspect the steps first.                                                |
 | `list`, `status`      | Show the selected or current checkout's branch, commit and mods. Outside Git with no target, or with just `--dir`, list installs. |
-| `resolve <operation>` | [Repair a conflict](/docs/mod-cli-stack/#conflicts) with `--verify`, then run again with `--commit`.                              |
+| `resolve <operation>` | [Repair a conflict](/docs/mod-cli-manage/#conflicts) with `--verify`, then run again with `--commit`.                             |
 | `remove <id>...`      | Remove 1 to 100 installed mods by ID.                                                                                             |
 | `rollback`            | Undo the last stack change in a new commit.                                                                                       |
 
-`add` accepts IDs from Apps & Mods, local package folders, `owner/repo/path@ref` and [GitHub links](/docs/mod-cli-stack/#github). Without `--repo`, it looks for a matching install before trying the current checkout.
+`add` accepts IDs from Apps & Mods, local package folders, `owner/repo/path@ref` and [GitHub links](/docs/mod-cli-manage/#github). Without `--repo`, it looks for a matching install before trying the current checkout.
 
 ## Authoring {#authoring}
 
-| Command                              | What it does                                                                                                                                            |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `diff`                               | Print tracked changes against `--base <ref>` (default `HEAD`).                                                                                          |
-| `init <id>`                          | Save that diff in `.agent-native/mods/<id>`. Accepts the same `--base` option.                                                                          |
-| `validate [dir]`                     | Check the package and report its manifest and digest. Defaults to the current folder.                                                                   |
-| `publish [dir] --to owner/repo/path` | Push a branch with the package from the given folder or current folder, without asking. [Preview first](/docs/mod-cli-publish/#share) with `--dry-run`. |
+| Command                              | What it does                                                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `diff`                               | Print tracked changes against `--base <ref>` (default `HEAD`).                                                                                    |
+| `init <id>`                          | Save that diff in `.agent-native/mods/<id>`. Accepts the same `--base` option.                                                                    |
+| `validate [dir]`                     | Check the package and report its manifest and digest. Defaults to the current folder.                                                             |
+| `publish [dir] --to owner/repo/path` | Show what you'll share, ask, then push a branch with the package. [Preview](/docs/mod-cli-publish/#share) with `--dry-run`. Scripts need `--yes`. |
+
+## Details {#details}
+
+- A stack is an ordered list of mods on one Git branch. The CLI leaves your current branch and uncommitted edits alone, and pushes nothing to GitHub.
+- In a plan, `drift: true` means the mod was written for a different app commit. `mod.source.base` in `info --json` is that commit.
+- `prepared: false` means dependencies aren't installed. Run the reported `setup` command in `root`, or use `open`.
+- You can pin a commit: `npx an-mod@latest install excalidraw/excalidraw@a2ec2889babf7d2295469c6d90ebe77fae57df84`.
+- Excalidraw uses Node.js 22.x and Yarn Classic 1.22.22. On macOS and Linux the CLI fetches both through npm. On Windows, install them yourself.
+- To repair a conflict by hand, run the command with `--json`. Edit only the listed `files` in the `candidate` folder, then run `resolve <operation> --repo . --verify` and `--commit`.
 
 ## Update checks {#updates}
 
@@ -107,7 +108,7 @@ Check the JSON `state` too. Plans, launch requests and Desktop links can all ret
 | `1`  | `error`            | Check the reported failure, such as a Git fetch error.                                                |
 | `2`  | `invalid`          | Correct the input or review the stated restriction.                                                   |
 | `3`  | `busy_or_stale`    | Read the error. Another command may be running, you may have several copies, or the checkout changed. |
-| `4`  | `needs_resolution` | [Repair the saved files](/docs/mod-cli-stack/#conflicts), verify and commit.                          |
+| `4`  | `needs_resolution` | [Repair the saved files](/docs/mod-cli-manage/#conflicts), verify and commit.                         |
 
 ## If something goes wrong
 

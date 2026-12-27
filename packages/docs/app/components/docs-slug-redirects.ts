@@ -14,6 +14,8 @@ export const DOCS_SLUG_REDIRECTS: Record<string, string> = {
   extensions: "mods",
   "mod-your-app": "mods",
   "custom-frontends": "mods",
+  "mod-cli-install": "mod-cli-manage",
+  "mod-cli-stack": "mod-cli-manage",
   "visual-plans": "template-plan",
   "toolkit-app-adapters": "toolkit-ui",
   "toolkit-shell-hooks": "toolkit-ui",

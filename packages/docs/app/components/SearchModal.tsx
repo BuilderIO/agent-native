@@ -225,7 +225,9 @@ export function SearchModal({
   const queryWords = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const showThemeAction =
     queryWords.length === 0 ||
-    queryWords.every((word) => themeSearchTerms.includes(word));
+    queryWords.every(
+      (word) => word.length > 2 && themeSearchTerms.includes(word),
+    );
   const showSidebarAction =
     queryWords.length === 0 ||
     queryWords.every((word) => sidebarSearchTerms.includes(word));
