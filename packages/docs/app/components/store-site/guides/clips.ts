@@ -465,11 +465,11 @@ export const t3Compose: StudyClip = {
 };
 
 export const audacityPlay: StudyClip = {
-  src: "/store-preview/apps/audacity-clip.mp4?v=04329ee938",
-  poster: "/store-preview/apps/audacity-clip.webp?v=6f58f0a182",
+  src: "/store-preview/apps/audacity-clip.mp4?v=4f5295cda0",
+  poster: "/store-preview/apps/audacity-clip.webp?v=d3126ebffd",
   width: 1280,
   height: 800,
-  alt: "A track of short made-up tones in Audacity. The playhead moves across the zoomed waveform while the level meter rises, then playback stops and returns to the start.",
+  alt: "A spoken sentence in Audacity 4 with one word highlighted from 1.18 to 1.74 seconds. A smooth wipe replaces the selected word with a solid 1,000 Hz sine tone block, then restores the spoken waveform. Cropped.",
 };
 
 export const braveScroll: StudyClip = {
