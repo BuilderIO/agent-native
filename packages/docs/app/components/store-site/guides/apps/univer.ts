@@ -12,7 +12,7 @@ export const univer: AppGuide = {
   edition: "Reviewed December 2026 · Compared with Microsoft Excel",
   intro:
     "Your customers can adjust quantities in a quote on your website. What will it cost to let them **download the quote as an Excel file**?",
-  choice: "A free, open-source spreadsheet for developers",
+  choice: "A free, open-source spreadsheet for web apps",
   reason:
     "**Put a spreadsheet inside your own app** for free, even if you sell it. Budget for a paid plan if customers need Excel files, charts, PivotTables or live editing.",
   verdict: {

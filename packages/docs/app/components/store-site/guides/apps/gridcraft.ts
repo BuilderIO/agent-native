@@ -14,7 +14,7 @@ export const gridcraft: AppGuide = {
     "Reviewed December 2026 · GridCraft 0.20.0 · Compared with Microsoft Excel for Mac",
   intro:
     "When a colleague opens your sales report in Excel, **will the totals and formatting still match**?",
-  choice: "A free, open-source alternative to Excel",
+  choice: "A free, open-source alternative to Microsoft Excel",
   reason:
     "GridCraft keeps Excel’s layout and saves Excel files, so there’s little to relearn. It’s a young app that can’t run Excel macros, refresh Power Query or let two people edit at once.",
   verdict: {

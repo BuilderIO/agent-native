@@ -12,7 +12,7 @@ export const comfyui: AppGuide = {
   description:
     "ComfyUI lets you save the steps behind a picture and reuse them for free. Is that worth the extra setup when you can start with a sentence in Midjourney?",
   edition: "Reviewed December 2026",
-  choice: "A free, open-source picture maker that runs on your own computer",
+  choice: "A free Midjourney alternative for local AI image generation",
   reason:
     "If your shop gets a new batch of product photos every week, it’s worth setting up the edit once and keeping the recipe.",
   window: {

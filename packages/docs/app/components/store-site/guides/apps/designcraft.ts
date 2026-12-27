@@ -13,7 +13,7 @@ export const designcraft: AppGuide = {
   intro:
     "A magazine article fits its last column exactly. **Will the whole story still fit** when another designer reopens the layout in InDesign?",
   edition: "Reviewed December 2026 · Pre-alpha",
-  choice: "A free, open-source alternative to InDesign",
+  choice: "A free, open-source alternative to Adobe InDesign",
   reason:
     "DesignCraft lets you lay out articles, reuse styles and publish a PDF without an Adobe subscription.",
   window: {

@@ -14,7 +14,7 @@ export const appflowy: AppGuide = {
     "Can you move a project out of Notion **without shifting deadlines or losing pictures** in your notes?",
   edition:
     "Reviewed December 2026 · Mac, without an account (also available on Windows, Linux, iPhone, iPad, Android and the web)",
-  choice: "A free, open-source workspace much like Notion",
+  choice: "A free, open-source Notion alternative for notes and projects",
   reason:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. **Its tables turn into boards and calendars, as Notion’s do.**",
   window: {

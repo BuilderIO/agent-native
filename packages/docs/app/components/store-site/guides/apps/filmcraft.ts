@@ -15,8 +15,7 @@ export const filmcraft: AppGuide = {
     "FilmCraft is a free video editor with a Premiere-style timeline. See how it handles existing edits, SRT captions and 4K exports.",
   edition:
     "FilmCraft 0.21.1 · December 2026 · Get installs the web edition, shown in the clip. The pictures show the standalone Mac app.",
-  choice:
-    "A free, open-source video editor for people who already know Premiere Pro",
+  choice: "A free, open-source Adobe Premiere Pro alternative",
   reason:
     "FilmCraft gives you separate views of your footage and your edit. Moving a timeline from Premiere can leave you reconnecting shots by hand.",
   window: {

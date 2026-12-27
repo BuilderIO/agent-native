@@ -15,7 +15,7 @@ export const lightcraft: AppGuide = {
   intro:
     "Moving a shoot out of Lightroom means more than opening RAW files. You still need **matching colors and full-size exports** for the client.",
   edition: "Reviewed December 2026 · Alpha",
-  choice: "A free, open-source alternative to Lightroom",
+  choice: "A free, open-source alternative to Adobe Lightroom",
   reason:
     "LightCraft works much like Lightroom, keeps your photos on your own computer and costs nothing. LightCraft estimates RAW color for many cameras, so your photos may not match Lightroom’s.",
   window: {
