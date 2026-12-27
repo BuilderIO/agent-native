@@ -26,7 +26,7 @@ export const audacity: AppGuide = {
   slides: [clipSlide(audacityNoiseReduction)],
   verdict: {
     intro:
-      "Audacity takes a rough voice recording, hushes the fan behind it and hands you an MP3, all for free. If you’re paying for Audition every month, **could it handle your longest show and your noisiest recording?**",
+      "Audacity takes a rough voice recording, hushes the fan behind it and hands you an MP3. If you’re paying for Audition every month, **could it handle your longest show and your noisiest recording?**",
     good: [
       "**You can reduce steady noise.** Give Audacity a few seconds of fan noise or tape hiss on its own, and it cleans the rest of the recording with it.",
       "**Everyone you work with can have it.** Audacity is free on Windows, Mac and Linux, so a co-host or a whole class can use the same program without anyone paying for Audition.",
