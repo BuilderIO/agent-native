@@ -878,11 +878,11 @@ describe("runDuplicateScreen", () => {
   it("loads a selected frame before duplicating its content", async () => {
     const args = duplicateArgs();
     const [source] = args.files;
-    args.files = [];
     args.fileMetadata = [
-      source,
+      ...args.files,
       { id: "other", filename: "index-copy.html" },
     ];
+    args.files = [];
     args.loadSource = vi.fn().mockResolvedValue(source);
 
     const copy = runDuplicateScreen(args, "source", { mode: "cmd-d" });
