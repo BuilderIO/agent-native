@@ -889,7 +889,7 @@ it("calls the original the reference for its own file format, without a letter",
     pending: undefined,
   });
   const lines = gradesMarkdown(own, Array(6).fill(true));
-  expect(lines).toContain("- Compatibility · Reference app. " + standard);
+  expect(lines).toContain("- Compatibility · A · Reference app. " + standard);
   expect(lines[0]).toBe("- Overall · B · 86/100 · 80% tested");
 
   const product = originalGrades(
@@ -913,8 +913,8 @@ it("calls the original the reference for its own file format, without a letter",
   const cell = cells(view, "Photoshop").at(
     gradeColumns.indexOf("Compatibility"),
   );
-  // oracle-change: The original isn’t graded on its own files. Its reason is a tap away and under the table.
-  expect(cell).toContain("—Reference app");
+  // oracle-change: The reference A carries no measured number.
+  expect(cell).toContain("AReference app");
   // oracle-change: Its panel says where the 100 comes from. The format is under the table.
   expect(cell).toContain(
     "PSD is Photoshop’s own format, so we count its Compatibility as 100. We didn’t test compatibility separately.",

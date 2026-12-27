@@ -534,7 +534,7 @@ export const weightsText = () =>
       ),
     ),
   ).replace(" for ", " count for ") +
-  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. The original app gets 100 for Compatibility on its own page when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. Arc gets no credit because it shut down. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, except that a Compatibility score of exactly zero gets F.";
+  ". An app needs a features grade to get a score. Missing grades share their weight among the available grades. The original app gets 100 for Compatibility on its own page when there’s no measured result. That credit doesn’t count toward the percentage tested. Ranked apps never get this credit. Arc gets no credit because it shut down. A score can still change when a missing grade comes in. “70% tested” means the grades we have make up 70% of the full weight. A file count without a letter doesn’t count. A starts at 90, B at 75 and C at 50. Lower scores get D, and a score of exactly zero gets F.";
 
 /** Why an app's Features score can differ between pages. A review names the app it replaces. */
 export const featuresText = (original?: string) =>
@@ -716,7 +716,7 @@ export function fileNotes(products: ProductGrades[]) {
   );
 }
 
-/** What the dash in the table means. The web page has it in the reader’s language. */
+/** What the reference grade means. The web page has it in the reader’s language. */
 export const referenceNote =
   "The original app sets the standard for compatibility, so it gets full credit in Overall. We didn’t test it separately, so it doesn’t count toward the percentage tested.";
 
@@ -807,7 +807,7 @@ export function gradeCoverage(products: ProductGrades[]) {
   ];
   return {
     shown,
-    /** Whether a grade on show is the reference app’s dash. */
+    /** Whether a grade on show is the reference app’s A. */
     reference: products.some((product) =>
       everyGrade(product).some(
         ({ value, standard }, i) => shown[i] && value != null && standard,
@@ -853,7 +853,8 @@ export function gradeText(
     if (!tally) return status;
     return (copy ? tally.replace(" of ", "/") : tally) + " · " + status;
   }
-  if (value != null && standard) return copy?.reference ?? referenceApp;
+  if (value != null && standard)
+    return "A · " + (copy?.reference ?? referenceApp);
   return value == null
     ? gone
       ? (copy?.discontinued ?? discontinued)

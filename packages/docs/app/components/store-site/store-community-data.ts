@@ -375,7 +375,7 @@ function pool(sources: readonly Counted[]) {
   const total = positive + mixed + negative;
   return { total, score: (100 * (positive + mixed / 2)) / total };
 }
-const letterRank = (score: number) => "ABCD".indexOf(letterGrade(score));
+const letterRank = (score: number) => "ABCDF".indexOf(letterGrade(score));
 
 /**
  * The User feedback grade. An app needs 10 reports across its sources, and we
