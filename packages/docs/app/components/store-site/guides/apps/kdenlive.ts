@@ -237,7 +237,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**You can see every caption lined up with the footage.** Pick one and its words and timing open beside the timeline, ready to fix.",
+            "**You can see every caption lined up with the footage.** Pick one and its words and timing open beside the timeline, ready to fix. Slide a caption block a second later and the preview updates at once, so you can check the new timing against the picture.",
           ],
         },
         {
@@ -247,6 +247,7 @@ export const kdenlive: AppGuide = {
         },
       ],
       credit: [...creditParts([works.tearsOfSteel])],
+      clip: kdenliveCaptions,
     },
     {
       kind: "story",

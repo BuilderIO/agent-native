@@ -674,7 +674,7 @@ export const kdenliveCaptions: StudyClip = {
     "/store-preview/guides/kdenlive/kdenlive-captions-clip.webp?v=24ce5ba2f8",
   width: 1280,
   height: 800,
-  alt: "Kdenlive timeline with timed captions on an invented ferry clip.",
+  alt: "Kdenlive with an invented ferry clip. The middle caption block slides a second later on the Subtitles track while the preview updates, then slides back.",
 };
 
 export const freecadExploded: StudyClip = {
