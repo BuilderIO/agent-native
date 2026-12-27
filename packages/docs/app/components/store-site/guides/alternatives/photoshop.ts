@@ -99,7 +99,7 @@ export const photoshopAlternatives: AlternativesGuide = {
     photocraft: {
       keepsWindow: true,
       intro:
-        "**PhotoCraft feels closest to Photoshop** and works offline without an account. This early release doesn’t run Photoshop plug-ins.\n\nDevelopers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
+        "**PhotoCraft feels closest to Photoshop** and works offline without an account, but this early release can’t run Photoshop plug-ins. Developers can inspect files and export layers over MCP using PhotoCraft’s separate command-line app.",
       review: {
         intro:
           "**Photoshop users will recognize the panels and shortcuts.** PhotoCraft works offline on Mac, Windows and Linux without an account or subscription.",
