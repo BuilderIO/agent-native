@@ -2044,7 +2044,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Zoom in on each click in a screen recording**, so viewers can see what you’re pointing at.",
     points: [
       "Preview the numbered click path before applying. Each zoom becomes editable Scale and Position keyframes in Motion, and one undo removes them all.",
-      "Takes a pasted CSV of click times and frame coordinates, and leaves clips with existing Scale or Position keyframes untouched.",
+      "Each CSV row is seconds,x,y (with x and y from 0 to 1, starting at the top left), up to 500 clicks.",
+      "Works only on a clip with Motion enabled, Uniform Scale on, and no existing Scale or Position keyframes.",
     ],
     howTo:
       "Select one unlocked video clip, open Zoom clicks in the Timeline panel menu, paste your click CSV, pick a zoom level and select Add keyframes (or Escape to cancel).",
