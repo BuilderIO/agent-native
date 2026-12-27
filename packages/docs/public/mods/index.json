@@ -287,7 +287,12 @@
       "name": "PdfCraft",
       "repo": "storytold/pdfcraft",
       "base": "1955e5635f37405e001a086eb00f06762d3296a7",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-web-save-and-export.patch",
+          "digest": "34158077bbf7c63faa4a31dfc7502aced76500baded6a576fda6092641681229"
+        }
+      ]
     },
     {
       "id": "effectcraft",
