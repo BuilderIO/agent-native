@@ -18,7 +18,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     { text: "Open Slide picture: our Agent-Native version." },
   ],
-  lead: "Your next talk starts with last year’s PowerPoint deck. Before switching editors, you need to know **which videos and animations will still play**.",
+  lead: "What happens to **the videos and animations in your old PowerPoint slides** when you give your next talk from a different app?",
   overview:
     "DeckCraft opens and saves PowerPoint files, with the tabs, thumbnails and speaker notes where PowerPoint users expect them. Open Slide suits a new talk, especially if you already use Claude Code or Codex. **Google Slides lets a team edit together in a browser and return a PowerPoint file.**",
   original: {
