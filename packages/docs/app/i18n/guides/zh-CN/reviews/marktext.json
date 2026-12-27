@@ -17,8 +17,8 @@
       "t": "在 Linux 上与 Zettlr 计时比较，每款应用各测试三轮。本次测试未包含 Typora。"
     },
     "rev:marktext:choice": {
-      "h": "609e85a59fc8",
-      "t": "一款基于 Typora 理念打造的免费开源编辑器"
+      "h": "039dcbc3fb1f",
+      "t": "一款免费开源的 Markdown 编辑工具，可替代 Typora"
     },
     "rev:marktext:reason": {
       "h": "faee7e891383",
@@ -417,20 +417,20 @@
       "t": "适合整理双向链接笔记，前提是你不在意它是否开源"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 裁剪和保存整本书的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 裁剪并保存约需 0.3 秒，MarkText 则约需 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约需 4.6 秒；导出 PDF 时，MarkText 约需 1.8 秒，Zettlr 约需 5.7 秒。两款应用导出的内容都保留了书中的每个字母；裁剪完成后，只剩下书的最后一行，符合预期。"
+      "h": "cec9c8690a37",
+      "t": "在 Mac 上，**Zettlr 在剪切近乎整本书以及保存为 PDF 方面更快，而 Typora 在保存为网页方面更快。**剪切操作在 Typora 中耗时约 1.86 秒，在 Zettlr 中为 0.24 秒。保存为 PDF 在 Typora 中约 6.2 秒，在 Zettlr 中为 3.7 秒；保存为网页（HTML）在 Typora 中约 1.9 秒，在 Zettlr 中为 2.8 秒。两次导出中，两款应用都完整保留了书中的每一个字母。"
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "在 Linux 上测试 MarkText 和 Zettlr，各计时三轮。本次测试未包含 Typora。"
+      "h": "741bb8d2cbe8",
+      "t": "在 Mac 上测试 Typora 和 Zettlr，各六轮。MarkText 未参与本次测试。"
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "2026年12月26日，我们在一台 Linux 电脑上（Ubuntu 24.04、8 个虚拟 CPU、16 GB 内存）为 MarkText 0.24.0 和 Zettlr 4.11.1 计时。两款应用都运行官方 Linux 版本，无需账户或登录。Zettlr 使用自带的 Pandoc，MarkText 则需要额外安装一个系统库才能启动。我们在两款应用中使用同一本 Markdown 书籍，也就是《白鲸》的文本，并额外添加了两行，共 1,828,228 字节；每款应用各测试三轮，每轮交替决定先启动哪款应用。每项操作取中间用时；每项操作按十分之一秒计时，不扣除时间。只有至少一款应用用时达到一秒的操作才计入。剪切操作会选中除最后一行 End 以外的全部内容，然后剪切并保存；两款应用的剪切和保存按键之间都固定暂停 230 ms，扣除这段暂停后，按键操作相同。HTML 导出使用各应用自带的 HTML 导出功能；PDF 导出使用 Zettlr 的 Simple PDF 配置和 MarkText 的 PDF 导出功能。每次导出从最后一次点击开始计时。随后再等待一秒，确认生成的文件已停止变化，并从每次导出用时中扣除这一秒。计时器会在点击后 0.3 秒首次检查文件是否出现，因此用时更短的导出仍会显示至少这个时长；所以 MarkText 的 HTML 导出实际可能比显示的用时更短。我们逐一检查了每个导出文件的内容是否与书籍一致：所有文字都按顺序保留，包括 Pandoc 写成列表编号的章节数字。"
+      "h": "15c2a61813ae",
+      "t": "2026 年 12 月 26 日，我们在同一台配备 Apple M4 芯片和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上测试了 Typora 1.14.18 和 Zettlr 4.11.1 的耗时。我们在两款应用中使用了同一本 Markdown 电子书（《Moby-Dick》正文加上两行新增内容，共 1,828,228 字节，剪切任务另带一行末尾的 End），各测试六轮，每款应用在其中三轮中先运行。每项任务取中间值作为成绩，每项任务均不扣除 0.1 秒，且仅当至少有一款应用在去掉任意一轮后仍耗时达到或超过 1 秒时才计入统计。剪切操作会选中除最后一行 End 之外的所有内容，然后执行剪切并保存，两款应用在剪切和保存按键之间均固定间隔 230 ms；该间隔计入两者的剪切时间，若扣除该间隔，Typora 的得分为 34.7，仍为 D。HTML 导出使用各自自带的 HTML 导出功能，PDF 导出则分别使用 Typora 的 PDF 导出和 Zettlr 的 Simple PDF 配置文件。每次导出从最后一次点击开始计时，并在生成的文件完整且无误时停止计时。我们逐字核对了每个导出文件的内容，包括 Zettlr 的 HTML 写成列表编号的章节数字，确保每个字母顺序无误。在前三轮中，macOS 的通知服务在后台处于活动状态；我们未看到应用上方弹出通知，但我们是在每项任务前后查看的，而非任务进行期间。我们还反复测试了相同的小任务，以观察这台 Mac 的稳定性。第一次检查中时间波动为 5.1%，略高于我们 5% 的上限；第二次检查为 4.5%。若其中一款应用的时间波动达到 5.1%，Zettlr 可能会变为 B。如果两款应用的时间朝相反方向波动这么多，Typora 可能会得到 C。"
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "计时比较只涉及 Linux 上的 MarkText 和 Zettlr。本次测试未包含 Typora，因此这里没有它的速度评分。"
+      "h": "9b2514c40996",
+      "t": "本次仅在 Mac 上测试了 Typora 和 Zettlr。MarkText 未参与本次测试，因此在此没有速度评分。本测试仅涵盖一台 Mac 上、这两个指定版本中的一本纯文本长篇 Markdown 电子书，以及 Zettlr 的 Simple PDF 配置文件（而非 LaTeX 构建）。包含大量图片的书籍或 LaTeX PDF 可能会有不同的结果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -453,8 +453,8 @@
       "t": "如何在 Zettlr 中设置项目"
     },
     "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "540d487adeea",
-      "t": "我们没有为 Typora 计时评分。我们曾用一本 1.8 MB 的书籍做过一次检查，在每条命令执行约 1.25 秒后查看结果。到那时，两款编辑器都已插入文本，并在整本书中替换了一个词。Zettlr 也已剪切全部文本，而 Typora 仍在处理这一步。Typora 无法打开我们的 3.7 MB 文件。"
+      "h": "4718e93e76c8",
+      "t": "Typora 未参与本次测试。我们在 Linux 上测试了 MarkText 和 Zettlr，各三轮，MarkText 导出 HTML 和 PDF 的速度快得多。"
     },
     "gr:reviews/marktext:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -467,6 +467,26 @@
     "gr:reviews/marktext:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "没有公开记录"
+    },
+    "rev:marktext:perfText.summary": {
+      "h": "a2fe9e31d281",
+      "t": "在 Linux 上，**Zettlr 剪切整本书并保存的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 剪切并保存耗时约 0.3 秒，MarkText 约为 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约为 4.6 秒；导出 PDF 约 1.8 秒，Zettlr 约为 5.7 秒。两次导出中，两款应用都完整保留了书中的每一个字母；剪切任务完成后，按预期仅保留了全书的最后一行。"
+    },
+    "rev:marktext:perfText.scope": {
+      "h": "8d71b070db9f",
+      "t": "在 Linux 上测试 MarkText 和 Zettlr，各三轮。Typora 未参与本次测试。"
+    },
+    "rev:marktext:perfText.method": {
+      "h": "b955552db2b1",
+      "t": "2026 年 12 月 26 日，我们在同一台 Linux 电脑（Ubuntu 24.04，8 核虚拟 CPU，16 GB 内存）上测试了 MarkText 0.24.0 和 Zettlr 4.11.1 的耗时。两款应用均使用官方 Linux 构建版，无需账号或登录。Zettlr 使用自带的 Pandoc，MarkText 则额外需要一个系统库才能启动。两款应用均在关闭 Chromium 沙盒和图形加速的情况下运行，因此普通 Linux 桌面环境下的耗时可能会有所不同。我们在两款应用中使用了同一本 Markdown 电子书（《Moby-Dick》正文加上两行新增内容，共 1,828,228 字节），各测试三轮，每轮交替决定先启动的应用。每项任务取中间值作为成绩，每项任务均不扣除 0.1 秒，且仅当至少有一款应用耗时达到或超过 1 秒时才计入统计。剪切操作会选中除最后一行 End 之外的所有内容，然后执行剪切并保存，两款应用在剪切和保存按键之间均固定间隔 230 ms；扣除该间隔后，字母数量依然一致。HTML 导出使用各自自带的 HTML 导出功能，PDF 导出则分别使用 Zettlr 的 Simple PDF 配置文件和 MarkText 的 PDF 导出功能。每次导出从最后一次点击开始计时。计时器随后会再等待 1 秒以确认生成的文件不再变化，并从每次导出时间中扣除这 1 秒。我们的计时器在点击后 0.3 秒才开始首次检测文件，因此更短的导出也会至少显示 0.3 秒；MarkText 的实际 HTML 导出时间可能比显示的更短。我们逐字核对了每个导出文件的内容，包括 Pandoc 写成列表编号的章节数字，确保每个字母顺序无误。"
+    },
+    "rev:marktext:perfText.limits": {
+      "h": "eec15df004dc",
+      "t": "本次仅在 Linux 上测试了 MarkText 和 Zettlr。Typora 未参与本次测试，因此在此没有速度评分。"
+    },
+    "rev:marktext:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "我们的计时方式及每轮运行记录"
     }
   }
 }

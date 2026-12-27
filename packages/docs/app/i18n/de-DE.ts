@@ -27,6 +27,12 @@ const deDE = {
       download: "{{file}} herunterladen",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog und Yogurt können Gespräche auf deinem eigenen Computer zusammenfassen. Nimm zuerst ein kurzes Probegespräch auf und prüfe dann Namen und Termine.",
+      "wispr-flow":
+        "Hex fügte in unserem Linux-Test Text an der Cursorposition ein, entfernte Füllwörter und lief offline weiter. Handy ist schlichte Offline-Diktierfunktion, OpenWhispr ergänzt Bereinigung und Übersetzung. Welche App du auch wählst: Sprich denselben Namen und denselben Satz in jeder App und prüfe die geschriebenen Namen, auch die, die du zum Wortschatz hinzugefügt hast.",
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive und LocalDive laufen lokal mit den Modellen deiner Wahl. In unseren Linux-Tests hat keines unsere Testzelle verändert, führe daher selbst eine kleine Aufgabe aus, bevor du dich darauf verlässt.",
       tldraw:
         "Mit Excalidraw könnt ihr schnell gemeinsam eine Idee skizzieren. Die Sitzung ist Ende-zu-Ende-verschlüsselt. Wenn du mehrere Diagramme auf einzelne Seiten in einer Datei verteilen möchtest, eignet sich tldraw besser.",
       "google-docs":
@@ -843,9 +849,9 @@ const deDE = {
       "svgedit-merge-shades":
         "Vergleiche ähnliche Füllfarben, wähle die Farbtöne zum Zusammenführen und mache alle Änderungen auf einmal rückgängig.",
       "graphviz-trace-branch":
-        "Klicke mit der rechten Maustaste auf einen gerenderten Knoten, um unerreichbare Knoten abzudunkeln, ohne deine DOT-Quelle umzuschreiben. Drücke Escape zum Zurücksetzen.",
+        "Sieh, welche Knoten vom gewählten Knoten aus unerreichbar sind, ohne den DOT-Quelltext zu ändern.",
       "graphviz-shortest-route":
-        "Klicke mit rechts auf einen Startknoten, dann auf ein Ziel, und sieh den Weg mit den wenigsten Kanten hervorgehoben.",
+        "Finde den Weg mit den wenigsten Kanten zwischen zwei Knoten.",
       "jsoncrack-create-patch":
         "Vergleiche zwei Versionen deines JSON und kopiere oder lade die Änderungen als Patch herunter.",
       "jsoncrack-find-outliers":
@@ -1050,7 +1056,7 @@ const deDE = {
       "openpencil-merge-shades":
         "Gleiche ähnliche Füllungen und Konturen in einem Icon-Set an den häufigsten Farbton jeder Gruppe an.",
       "openpencil-simulate-colorblindness":
-        "Sieh, welche roten und grünen Diagrammlinien nicht mehr zu unterscheiden sind, ohne eine einzige Füllung zu ändern.",
+        "Sieh dir an, wie Menschen mit unterschiedlichem Farbsehen dein Design wahrnehmen könnten.",
       "openslide-print-handouts":
         "Setze auf jede PDF-Seite drei Folien neben linierten Platz für Notizen.",
       "pdfcraft-find-duplicates":
@@ -4519,6 +4525,8 @@ const deDE = {
       "darktable hat ein C erhalten, Lightroom Classic, RawTherapee und LightCraft ein D. Beim Aufhellen der Fotos war darktable am schnellsten, beim Exportieren Lightroom Classic. Lightroom Classic brauchte am längsten, um einen neuen Ordner anzuzeigen, RawTherapee am längsten zum Aufhellen der Fotos und LightCraft mit großem Abstand am längsten zum Exportieren.",
     designAppsTimed:
       "Unsere Bewertungen für die Geschwindigkeit von FigCraft und OpenPencil vergleichen nur diese beiden Apps, mit einem großen Design aus 9.704 Ebenen. Bei einer kleinen Datei kann der Unterschied viel geringer wirken. FigCraft lief im Browser von einer Kopie auf einem Mac, deshalb enthalten die Zeiten nicht das Laden der Web-App. Figma und Agent-Native Design waren nicht Teil dieses Tests.",
+    taskAppsTimed:
+      "Wir haben Super Productivity und Vikunja in Chrome auf demselben Mac mit 3.000 Aufgaben getestet. Todoist erlaubt pro Projekt höchstens 300 offene Aufgaben.",
     whiteboardAppsTimed:
       "Wir haben nur tldraw und Excalidraw getestet. Beide liefen in unseren eigenen lokalen Testseiten mit je 3.240 Plätzen pro Sitzplan. AFFiNE war bei diesem Test nicht dabei.",
     drawioTimed:

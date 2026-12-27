@@ -13,8 +13,8 @@
       "t": "Lightroomから撮影データを移すには、RAWファイルを開くだけでは足りません。クライアントに渡すには、**色味をそろえ、元のサイズで書き出すこと**も必要です。"
     },
     "rev:lightcraft:choice": {
-      "h": "47ad58cdca69",
-      "t": "Lightroomの無料オープンソース代替アプリ"
+      "h": "6ee90657584b",
+      "t": "Adobe Lightroomの無料オープンソース代替アプリ"
     },
     "rev:lightcraft:reason": {
       "h": "c6c20c43c0d7",

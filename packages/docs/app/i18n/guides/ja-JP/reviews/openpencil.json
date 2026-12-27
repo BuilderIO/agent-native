@@ -13,8 +13,8 @@
       "t": "見出しだけを変更したい場合でも、Figmaに戻すと**ほかに何が変わるでしょうか**？"
     },
     "rev:openpencil:choice": {
-      "h": "476a80ef216b",
-      "t": "Figma ファイルの確認と編集に使える、無料のオープンソース Figma 代替アプリ"
+      "h": "d9247935ae5d",
+      "t": ".figファイル編集向けの無料オープンソースFigma代替アプリ"
     },
     "rev:openpencil:reason": {
       "h": "345214d188ce",
@@ -29,8 +29,8 @@
       "t": "**左側のレイヤーと右側の選択設定は、見慣れた配置です。** 既存のスタイルを再利用したり、色やサイズの変数を設定したりできますが、新しいテキストスタイルやカラースタイルは作成できません。"
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "見出しを選ぶと、サイズ、行の高さ、色を確認できます。FigmaでCSSが表示されるところに、OpenPencilではDesign JSXが表示されます。"
+      "h": "1602a135469e",
+      "t": "テキストを選択するとサイズ、行の高さ、色が表示されます。FigmaがCSSを表示する箇所で、OpenPencilはDesign JSXを表示します。"
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -89,16 +89,16 @@
       "t": "**デザインシステムの構築には手間がかかります。** デザイン内のテキストをまとめて置き換えたり、新しいテキストスタイルやカラースタイルを作成したり、Figmaのライブラリに接続したりすることはできません。"
     },
     "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil で作成した架空の Weekend フェリーカード。オレンジ色の Boarding バッジを選択し、Fill の横にあるプラスをクリックすると、オレンジ色を覆うグレーの塗りが追加されます。Edit メニューの Undo でオレンジ色に戻せます。"
+      "h": "8def77b8f98f",
+      "t": "IT-Walletで見出しの下のテキストを選択した状態。OpenPencilは5つのフォントフェイスが利用不可または代替フォントに置き換えられたと警告しています。"
     },
     "rev:openpencil:slides[0].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil で作成した架空の Weekend フェリーカード。オレンジ色の Boarding バッジを選択し、Fill の横にあるプラスをクリックすると、オレンジ色を覆うグレーの塗りが追加されます。Edit メニューの Undo でオレンジ色に戻せます。"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "128fbccdb97e",
-      "t": "キャンバス上に展示会のプログラム、ポスター、チケットの3つのデザインを並べたOpenPencil。どれにも北斎の富士山の版画が描かれています。任意のExport sets Modを使うと、右側にPNG 1×、2×、3×とSVGのボタンが表示されます。"
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil上の架空のWeekend ferryカード。オレンジ色のBoardingバッジを選択してFillの横のプラスをクリックすると、オレンジを覆うグレーの塗りが追加されます。EditメニューのUndoでオレンジに戻ります。"
     },
     "rev:openpencil:perf": {
       "h": "366dd32ef431",
@@ -193,8 +193,8 @@
       "t": "Figma で20件中19件が一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "FigmaではMac上のOpenPencilから保存した20件のコピーすべてを開け、そのうち19件は編集箇所以外が一致しました。開いたときに判定できた11件はすべてOpenPencilで見た目が異なり、Linuxアプリでは別の1件がタイムアウトしました。"
+      "h": "8f286b965fc4",
+      "t": "FigmaはMacアプリから保存した20個のコピーをすべて開け、**編集した箇所を除き19個が一致しました**。OpenPencilでは開いた時点で判定できた11個のデザインすべてが見た目に異なり、別の1つのデザインはLinuxアプリでタイムアウトしました。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -481,8 +481,8 @@
       "t": "FigmaのAIにはクレジットの上限があります。OpenPencilはAIチャットに対応していると説明していますが、まだ試していません。"
     },
     "rev:openpencil:note:own-ai": {
-      "h": "47ca2206415e",
-      "t": "OpenPencil は、ご自身の有料 AI アカウント、またはデスクトップアプリでご利用の ChatGPT プランで使えます。Figma がご自身の AI アカウントで使えるかどうかは確認できませんでした。"
+      "h": "eba281177578",
+      "t": "OpenPencilは自分の有料AIアカウント、またはデスクトップアプリ内のChatGPTプランで利用できます。FigmaはAIモデルとクレジット上限を記載していますが、確認したページには自分のAIアカウントを接続できるかどうかの記載がありませんでした。"
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -589,12 +589,40 @@
       "t": "報告が少なすぎます"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "ローカルで実行したAgent-Native Designでは、大きなデザインを開いて複製できましたが、PNGの書き出しには今回の環境に含まれていない追加のブラウザーコンポーネントが必要です。FigCraftやOpenPencilと比較するには3つすべての作業が必要なため、計測していません。"
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Designはテスト画像を書き出せましたが、70個のオブジェクトを複製した際に一部のコピーが保存されませんでした(1回目は70個中58個、2回目は57個)。そのため比較できる作業が2つしか残らず、速度評価には3つ必要です。"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未検証"
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet (Designers Italia)"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil上の架空のWeekend ferryカード。オレンジ色のBoardingバッジを選択してFillの横のプラスをクリックすると、オレンジを覆うグレーの塗りが追加されます。EditメニューのUndoでオレンジに戻ります。"
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "キャンバス上に3つのデザイン(展覧会プログラム、ポスター、チケット、いずれも北斎の富士山の版画を表示)を並べたOpenPencil。オプションのExport sets modにより、右側にPNG 1×、2×、3×、SVGボタンが追加されています。"
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "Figmaの完全な代替としてOpenPencilを使っていますが、私の用途には問題なく機能しています。"
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "OpenPencilを試しましたが、動作が非常に重く、自分の目的に対しては全体的に気が散る印象でした。"
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design forum, 2026"
     }
   }
 }

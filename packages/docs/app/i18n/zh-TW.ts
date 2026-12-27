@@ -25,6 +25,12 @@ const messages = {
       download: "下載 {{file}}",
     },
     trials: {
+      granola:
+        "Meetily、Anarlog 和 Yogurt 可以在你自己的電腦上摘要通話。先錄一段簡短的練習通話，再核對其中的姓名和日期。",
+      "wispr-flow":
+        "在我們的 Linux 測試中，Hex 在游標處貼上、去除了贅字，並持續離線運作。Handy 是簡單的離線聽寫，OpenWhispr 則增加了清理與翻譯。無論您選擇哪款應用程式，都請在每個應用程式中說同一個名字和同一句話，並檢查寫出的名字，包括您已加入詞彙的名字。",
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你選擇的模型在本機運行。在我們的 Linux 測試中，沒有一個更改了測試儲存格，因此請先親自執行一項小任務再依賴它們。",
       tldraw:
         "想和同事一起快速畫出構想，可以用 Excalidraw，它支援端對端加密的即時協作。若要在同一個檔案裡分頁整理多張圖，tldraw 更方便。",
       "google-docs":
@@ -782,9 +788,8 @@ const messages = {
       "svgedit-merge-shades":
         "預覽相近的填色，選擇要合併的色調，所有變更都能一次復原。",
       "graphviz-trace-branch":
-        "右鍵點選任意已渲染節點即可調暗不可達節點，無需改寫 DOT 源碼。按 Escape 鍵清除。",
-      "graphviz-shortest-route":
-        "在起始節點上按右鍵，再點選目標節點，即可醒目顯示邊數最少的路線。",
+        "不必改寫 DOT 原始碼，就能查看從所選節點無法抵達的節點。",
+      "graphviz-shortest-route": "查看兩個節點之間經過的邊數最少的路徑。",
       "jsoncrack-create-patch":
         "比較 JSON 的兩個版本，並將變更複製或下載為修補檔。",
       "jsoncrack-find-outliers":
@@ -956,7 +961,7 @@ const messages = {
       "openpencil-merge-shades":
         "將圖示集中相似的填滿和描邊統一為每組中最常見的色調。",
       "openpencil-simulate-colorblindness":
-        "查看圖表中哪些紅線和綠線會變得無法區分，不必更改任何填滿。",
+        "預覽色覺不同的人可能看到的設計效果。",
       "openslide-print-handouts":
         "在每個 PDF 頁面上放置三張投影片，旁邊留出有橫線的筆記區。",
       "pdfcraft-find-duplicates":
@@ -4230,6 +4235,8 @@ const messages = {
       "darktable 的評分是 C，Lightroom Classic、RawTherapee 和 LightCraft 的評分都是 D。調亮照片時 darktable 最快，匯出照片時 Lightroom Classic 最快。顯示新資料夾時 Lightroom Classic 花的時間最長，調亮照片時 RawTherapee 花的時間最長，而匯出照片時 LightCraft 花的時間遠遠最長。",
     designAppsTimed:
       "FigCraft 和 OpenPencil 的速度評分只比較這兩款應用程式，測試用的是一個有 9,704 個圖層的大型設計檔案。如果檔案較小，兩者的差距可能會小得多。FigCraft 在瀏覽器中執行，使用的是一台 Mac 上的副本，因此它的時間不包括載入網頁應用程式的時間。Figma 和 Agent-Native Design 沒有參加這項測試。",
+    taskAppsTimed:
+      "我們在同一台 Mac 上用 Chrome 測試了 Super Productivity 和 Vikunja 處理 3,000 項工作的速度。Todoist 每個專案最多只能有 300 項未完成的工作。",
     whiteboardAppsTimed:
       "我們在自建的本機測試頁面中只測試了 tldraw 和 Excalidraw，每張座位圖有 3,240 個座位。AFFiNE 未納入這次測試。",
     drawioTimed:

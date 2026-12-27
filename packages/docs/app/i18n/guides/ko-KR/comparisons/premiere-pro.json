@@ -257,12 +257,12 @@
       "t": "FilmCraft는 Premiere와 비슷한 타임라인과 믹서를 갖춘 무료 편집기로, **직접 마무리할 짧은 영상에 가장 적합합니다**. Premiere 프로젝트는 열 수 없습니다."
     },
     "alt:premiere-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "Mac용 FilmCraft 0.21.1에 내장된 Demo Project입니다. 재생 헤드를 드래그하면 미리보기가 바다의 석양에서 오로라로 바뀌었다가 다시 석양으로 돌아옵니다."
+      "h": "56b74a853c7b",
+      "t": "내장 Demo Project가 타임라인에 열린 FilmCraft 화면. 부드러운 와이프 전환을 통해 비디오 트랙 V1과 오디오 트랙 A1에 걸쳐 오른쪽 끝에서 짧게 잘리고, 오른쪽에 속성이 열린 상태로 Neon_Loop 샷이 선택된 모습을 보여줍니다."
     },
     "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "Mac용 FilmCraft 0.21.1에 내장된 Demo Project입니다. 재생 헤드를 드래그하면 미리보기가 바다의 석양에서 오로라로 바뀌었다가 다시 석양으로 돌아옵니다."
+      "h": "56b74a853c7b",
+      "t": "내장 Demo Project가 타임라인에 열린 FilmCraft 화면. 부드러운 와이프 전환을 통해 비디오 트랙 V1과 오디오 트랙 A1에 걸쳐 오른쪽 끝에서 짧게 잘리고, 오른쪽에 속성이 열린 상태로 Neon_Loop 샷이 선택된 모습을 보여줍니다."
     },
     "alt:premiere-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -409,16 +409,16 @@
       "t": "Shotcut은 **기존 프로젝트보다 새 프로젝트에 적합합니다.** Premiere 프로젝트나 편집 가능한 타임라인을 가져오지 못했습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "6b0d2def8125",
-      "t": "**가져오기 과정 없이 다양한 영상을 편집할 수 있습니다.** Shotcut은 여러 오디오와 비디오 형식을 지원하며, 한 타임라인에서 크기와 프레임 속도가 다른 영상을 섞을 수 있습니다."
+      "h": "3ef3b56ce1f4",
+      "t": "**가져오기 단계 없이 바로 컷 편집을 시작할 수 있습니다.** Shotcut은 다양한 오디오 및 비디오 포맷을 지원하며, 하나의 타임라인에서 크기와 프레임 속도를 섞어 쓸 수 있습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
       "t": "**별도 소프트웨어 없이 자막을 만들 수 있습니다.** Shotcut 안에서 음성 모델을 다운로드하면 되므로 Kdenlive의 Python 설정보다 간단합니다. 직접 사용해 보지는 않았습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
-      "h": "7b66cd93d23b",
-      "t": "**간단한 작업도 익히는 데 시간이 걸립니다.** 텍스트, 크기, 위치가 모두 필터로 되어 있고, 한 리뷰어는 필터 사용법을 익혀야 한다고 말합니다. 얼굴 흐리게 처리 같은 작업은 YouTube에서 빠르게 검색해 보라고 권합니다."
+      "h": "41a0b5aa6a25",
+      "t": "**텍스트, 크기, 위치가 모두 필터입니다.** 한 리뷰어는 이것들을 익히는 데 시간이 걸린다며 얼굴 모자이크 같은 작업은 YouTube에서 빠르게 검색해 보라고 권합니다."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
       "h": "e0bdf42616f8",
@@ -909,8 +909,8 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Pro에서 작은 작업 두 가지만 시간을 측정했으며, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
@@ -945,8 +945,8 @@
       "t": "**여러 카메라로 촬영한다면 Shotcut은 먼저 제외하세요.** Shotcut에는 멀티캠 도구가 없었고, 나머지 세 앱에는 있었습니다.\n\n자막은 반대입니다. Shotcut은 앱 안에서 음성으로 자막을 만들 수 있고, Kdenlive는 먼저 Python을 설치해야 하며, FilmCraft에서는 직접 텍스트를 입력해야 합니다."
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "92ebba701391",
-      "t": "또 다른 사용자는 FilmCraft가 자매 앱인 Photocraft만큼 **아직 완성도가 높지 않아** DaVinci Resolve Studio를 계속 사용하고 있습니다."
+      "h": "90018ef24921",
+      "t": "또 다른 사용자는 FilmCraft가 자매 앱인 PhotoCraft만큼 **완성도가 높지 않아** DaVinci Resolve Studio에 남기로 했습니다."
     }
   }
 }

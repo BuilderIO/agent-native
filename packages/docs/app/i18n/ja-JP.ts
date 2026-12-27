@@ -27,6 +27,12 @@ const jaJP = {
       download: "{{file}} をダウンロード",
     },
     trials: {
+      granola:
+        "Meetily、Anarlog、Yogurtは、自分のパソコン上で通話を要約できます。まず短い練習用の通話を録音し、名前と日付を確認してください。",
+      "wispr-flow":
+        "LinuxテストではHexはカーソル位置に貼り付け、不要な言葉を取り除き、オフラインでも動作し続けました。Handyはシンプルなオフライン音声入力で、OpenWhisprは整形と翻訳を加えます。どのアプリを選ぶ場合も、同じ名前と同じ文を各アプリで話し、語彙に追加した名前も含め、書かれた名前を確認してください。",
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive、LocalDive はすべて、選択したモデルを使ってローカルで動作します。Linux でのテストでは、どれもテストセルを変更しませんでした。依存する前に、まず小さなタスクを自分で実行してください。",
       tldraw:
         "チームでアイデアをさっと描くなら、エンドツーエンド暗号化に対応した Excalidraw のリアルタイム共同編集が便利です。複数の図を 1 つのファイルにまとめ、ページごとに整理するなら tldraw が向いています。",
       "google-docs":
@@ -832,9 +838,9 @@ const jaJP = {
       "svgedit-merge-shades":
         "似た塗りの色をプレビューで確認して、まとめる色を選べます。変更は一度に元に戻せます。",
       "graphviz-trace-branch":
-        "描画されたノードを右クリックすると、DOT ソースを書き換えずに到達不能なノードを暗く表示します。Escape キーで解除します。",
+        "DOT ソースを書き換えずに、選択したノードから到達できないノードを確認できます。",
       "graphviz-shortest-route":
-        "開始ノードを右クリックして目的地をクリックすると、辺の数が最も少ない経路が強調表示されます。",
+        "2 つのノード間で辺の数が最も少ない経路を確認できます。",
       "jsoncrack-create-patch":
         "JSONの2つのバージョンを比べ、変更点をパッチとしてコピーまたはダウンロードできます。",
       "jsoncrack-find-outliers":
@@ -1033,7 +1039,7 @@ const jaJP = {
       "openpencil-merge-shades":
         "アイコン一式の中から似た塗りや線を、各グループで最もよく使われている色合いにそろえます。",
       "openpencil-simulate-colorblindness":
-        "塗りを1つも変えずに、グラフのどの赤い線と緑の線が区別できなくなるかを確認できます。",
+        "色の感じ方が異なる人にデザインがどう見えるかをプレビューできます。",
       "openslide-print-handouts":
         "PDFの各ページに、スライドを3枚と罫線付きのメモ欄を並べます。",
       "pdfcraft-find-duplicates":
@@ -4447,6 +4453,8 @@ const jaJP = {
       "darktableはC、Lightroom Classic、RawTherapee、LightCraftはDでした。写真を明るくする処理はdarktableが、書き出しはLightroom Classicが最も速く終わりました。新しいフォルダーの表示はLightroom Classicが、写真を明るくする処理はRawTherapeeが最も長くかかり、書き出しはLightCraftがずば抜けて長くかかりました。",
     designAppsTimed:
       "FigCraftとOpenPencilの速度のグレードは、9,704レイヤーの大きなデザイン1つを使い、この2つのアプリだけを比べたものです。小さなファイルでは、差がずっと小さく感じられるかもしれません。FigCraftはMacに置いたコピーをブラウザで動かしたため、計測時間にWebアプリの読み込みは含まれていません。FigmaとAgent-Native Designはこのテストに含まれていません。",
+    taskAppsTimed:
+      "同じMacのChromeで、3,000件のタスクを使ってSuper ProductivityとVikunjaの処理時間を測定しました。Todoistではプロジェクトごとに未完了のタスクは300件までです。",
     whiteboardAppsTimed:
       "自作のローカルテストページで、各座席表に3,240席を配置して、tldraw と Excalidraw だけをテストしました。AFFiNE は今回のテストに含まれていません。",
     drawioTimed:

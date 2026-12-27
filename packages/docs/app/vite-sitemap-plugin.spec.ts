@@ -136,10 +136,14 @@ describe("docs agent web generation", () => {
         .map((p) => p.path)
         .sort(),
     ).toEqual(["/oss-benchmarks/", "/oss-benchmarks/methodology/"]);
-    for (const { path } of alternatives) {
+    for (const { path, slug } of alternatives) {
       expect(index).toContain("](" + path + ")");
       const markdown = byPath.get(path)?.markdown;
-      // oracle-change: The section is named after the table it mirrors.
+      // oracle-change: Skydive has a feature comparison and no grades.
+      // oracle-change: Wispr Flow and Skydive publish feature grids without grades.
+      const graded = !["openai-skydive", "wispr-flow"].includes(slug);
+      expect(markdown?.includes("## Grades")).toBe(graded);
+      if (!graded) continue;
       expect(markdown).toContain("## Grades");
       expect(markdown).toContain("](" + SITE_URL + "/oss-benchmarks/)");
       expect(markdown).toContain(

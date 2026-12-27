@@ -9,8 +9,8 @@
       "t": "2026年12月 · Mac、Windows、Linux 向け Shotcut 26.11.15"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "シンプルな動画に向く、無料のオープンソース Premiere Pro 代替ソフト"
+      "h": "57d26b7f4a24",
+      "t": "シンプルな編集向けの無料Adobe Premiere Pro代替アプリ"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**タイムラインにはすぐ慣れますが、周辺のツールはいくつか使えません。** Shotcutには複数のトラック、トリミング、マーカー、よく使うショートカットが揃っています。J、K、Lで再生を操作し、IとOでクリップの範囲を指定できます。\n\n**Shotcutでは、拡大、色補正、音声のノイズ除去など、さまざまな作業にフィルターを使います。** タイトルはクリップにフィルターとして適用することも、独立したテキストクリップとして追加することもできます。アニメーション付きテキストを含む小さなライブラリもあります。"
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**一度に表示できる映像は1つです。** Premiere Proでは、元のクリップと編集後の映像を並べて表示できますが、Shotcutでは切り替えて見る必要があります。\n\nワークスペースのレイアウトは自分で保存できます。"
+      "h": "50e96b11338b",
+      "t": "**一度に表示される画面は1つです。** Premiere Proは元のクリップと編集後の映像を並べて表示できますが、Shotcutでは切り替えて表示します。独自のワークスペースレイアウトを保存できます。"
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Shotcut で旅行動画を開いた画面。左側にコントラストフィルターがあり、プレビューには「Arctic Norway」というタイトル付きの雪に覆われたフィヨルドが表示され、タイムラインにはタイトル、映像、音楽が並んでいます"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "架空のフェリー調査動画のプレビュー上で、Shotcut がポイントを追跡している画面。"
+      "h": "63db6670c378",
+      "t": "Shotcutで開いた旅行映像。左にコントラストフィルタ、プレビューに「Arctic Norway」のタイトルが入った雪のフィヨルド、タイムラインにタイトル・映像・音楽が並んでいます"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "架空のフェリー調査動画のプレビュー上で、Shotcut がポイントを追跡している画面。"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "架空のフェリー動画を Shotcut で15秒の縦型動画に書き出したもの。"
+      "h": "97c5723802de",
+      "t": "凍結した滝の横にカラーツールを表示したShotcut"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "架空のフェリー動画を Shotcut で15秒の縦型動画に書き出したもの。"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "凍った滝の映像の横に Shotcut のカラー調整ツールを表示した画面"
+      "h": "e263fb3247cb",
+      "t": "架空のフェリークリップをShotcutで15秒の縦型動画として書き出した映像。"
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "公開情報なし"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Proでは小さな作業を2つだけ測定しました。成績をつけるには、3つの共通作業が必要です。"
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1は、Documents、Desktop、Downloadsフォルダへのアクセスを拒否すると起動しませんでした。以前のテストでは小さな2つの手順しか計測しておらず、評価には共通する3つの作業が必要です。"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "縦向きのプロジェクトに、拡大して画面いっぱいに表示した横長クリップ"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "架空のフェリークリップをShotcutで15秒の縦型動画として書き出した映像。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "架空のフェリー調査クリップ上の1点をプレビュー全体でトラッキングするShotcut。"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "架空のフェリー調査クリップ上の1点をプレビュー全体でトラッキングするShotcut。"
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "完全に安定していただけでなく、1080p60fpsで非常に優れた編集体験でした。"
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux app store, April 2026"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "テキストやエフェクトを入れたクリップを再生しようとすると、映像がぼやけ、音声が歪み、カクついて再生が苦痛になります。"
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux app store, April 2026"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcutは私の2014年製MacBook Proでも快適に動作しました"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "頻繁にフリーズしてクラッシュします！"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux app store, May 2026"
     }
   }
 }

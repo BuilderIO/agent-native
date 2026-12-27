@@ -57,3 +57,8 @@ todoist.png — https://apps.apple.com/us/app/todoist-to-do-list-calendar/id5858
 
 ../icons/immich.jpg — Immich, Apple App Store https://apps.apple.com/us/app/id1613945652 (artworkUrl512) — https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c6/b9/23/c6b923aa-667c-ba2b-37a0-17709e8e9a7a/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg
 wispr-flow.png — Wispr Flow site icon https://cdn.prod.website-files.com/682f84b3838c89f8ff7667db/68d27d1a8a10f417b5644527_flow-wc-v2.png
+granola.png · Granola site icon · https://www.granola.ai/favicon/apple-touch-icon.png
+../icons/meetily.png · Meetily v0.5.1 app icon (MIT) · https://github.com/Zackriya-Solutions/meetily/blob/f175a69735bbb5014a63049d4905ff8ac4d7cde1/frontend/src-tauri/icons/icon.png
+../icons/yogurt.png · Yogurt v0.3.126 app icon (MIT) · https://github.com/FrigadeHQ/yogurt/blob/c8240fe9d02d4edf8d50da77e64aee464ad70f91/app/build/icon.png
+../icons/anarlog.png · Anarlog 2.0.22 app icon (MIT) · https://github.com/fastrepl/anarlog/blob/a755e7843bd832b7ce4077913ec47b82e5eb45bb/apps/desktop/assets/product/anarlog-icon.png
+openai-skydive.png · Cropped from OpenAI's Skydive announcement screenshot (Dec 14, 2026), the Skydive Dock icon · https://openai.com/index/meet-skydive/

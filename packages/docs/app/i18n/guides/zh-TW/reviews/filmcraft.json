@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · 2026 年 12 月 · Get 會安裝影片中展示的網頁版。圖片顯示的是獨立版 Mac 應用程式。"
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "適合熟悉 Premiere Pro 使用者的免費開源影片剪輯軟體"
+      "h": "f147698445b5",
+      "t": "免費開源的 Adobe Premiere Pro 替代方案"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "沒有公開紀錄"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我們只計時了 Premiere Pro 中兩個小步驟，而評分需要三項共同作業。"
+      "h": "83a8b7a185cb",
+      "t": "在我們拒絕 Premiere Pro 27.0.1 存取「文件」、「桌面」與「下載」資料夾後，它便無法啟動。在較早的測試中我們只計時了兩個小步驟，而評等需要三項共同作業。"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評等"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "我一直用 filmcraft 來剪輯影片，完全沒有遇到任何問題。"
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "但無論我怎麼嘗試，儘管重新連結對話框看起來非常熟悉，我還是無法讓 FilmCraft 重新連結媒體。"
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     }
   }
 }

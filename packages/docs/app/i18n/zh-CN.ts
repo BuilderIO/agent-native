@@ -27,6 +27,12 @@ const zhCN = {
       download: "下载 {{file}}",
     },
     trials: {
+      granola:
+        "Meetily、Anarlog 和 Yogurt 可以在你自己的电脑上总结通话。先录一段简短的练习通话，再核对其中的姓名和日期。",
+      "wispr-flow":
+        "在我们的 Linux 测试中，Hex 在光标处粘贴、去除了填充词，并持续离线工作。Handy 是简单的离线听写，OpenWhispr 则增加了清理和翻译。无论您选择哪款应用，都请在每个应用中说同一个名字和同一句话，并检查写出的名字，包括您已加入词表的名字。",
+      "openai-skydive":
+        "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
       tldraw:
         "想和同事一起快速画出想法，可以用 Excalidraw，它支持端到端加密的实时协作。如果想在同一个文件里分页整理多张图，选 tldraw 更方便。",
       "google-docs":
@@ -778,9 +784,8 @@ const zhCN = {
       "svgedit-merge-shades":
         "预览相近的填充色，选择要合并的色调，所有更改都可以一次撤销。",
       "graphviz-trace-branch":
-        "右键点击任意已渲染节点即可调暗不可达节点，无需改写 DOT 源码。按 Escape 键清除。",
-      "graphviz-shortest-route":
-        "右键点击起始节点，再点击目标节点，即可高亮显示边数最少的路线。",
+        "无需改写 DOT 源码，即可查看从所选节点无法到达的节点。",
+      "graphviz-shortest-route": "查看两个节点之间经过的边数最少的路径。",
       "jsoncrack-create-patch":
         "比较 JSON 的两个版本，并将更改复制或下载为补丁。",
       "jsoncrack-find-outliers":
@@ -950,7 +955,7 @@ const zhCN = {
       "openpencil-merge-shades":
         "将图标集中相似的填充和描边统一为每组中最常见的色调。",
       "openpencil-simulate-colorblindness":
-        "查看图表中哪些红线和绿线会变得无法区分，无需更改任何填充。",
+        "预览色觉不同的人可能看到的设计效果。",
       "openslide-print-handouts":
         "在每个 PDF 页面上放置三张幻灯片，旁边留出带横线的笔记区。",
       "pdfcraft-find-duplicates":
@@ -4215,6 +4220,8 @@ const zhCN = {
       "darktable 的评分是 C，Lightroom Classic、RawTherapee 和 LightCraft 的评分都是 D。调亮照片时 darktable 最快，导出照片时 Lightroom Classic 最快。显示新文件夹时 Lightroom Classic 用时最长，调亮照片时 RawTherapee 用时最长，而导出照片时 LightCraft 用时远远最长。",
     designAppsTimed:
       "FigCraft 和 OpenPencil 的速度评分只比较这两款应用，测试用的是一个有 9,704 个图层的大型设计文件。如果文件较小，两者的差距可能会小得多。FigCraft 在浏览器中运行，使用的是一台 Mac 上的副本，因此它的用时不包括加载网页应用的时间。Figma 和 Agent-Native Design 没有参加这项测试。",
+    taskAppsTimed:
+      "我们在同一台 Mac 上用 Chrome 测试了 Super Productivity 和 Vikunja 处理 3,000 项任务的速度。Todoist 的每个项目最多只能有 300 项未完成的任务。",
     whiteboardAppsTimed:
       "我们在自建的本地测试页面中只测试了 tldraw 和 Excalidraw，每张座位图有 3,240 个座位。AFFiNE 未参与此次测试。",
     drawioTimed:

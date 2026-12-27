@@ -383,9 +383,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     appId: "graphviz",
     promoId: "graphviz-shortest-route",
     name: msg("Shortest route"),
-    summary: msg(
-      "See the route with the fewest edges between two nodes.",
-    ),
+    summary: msg("See the route with the fewest edges between two nodes."),
   },
   {
     id: "create-patch",

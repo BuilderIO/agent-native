@@ -944,7 +944,13 @@ it("credits only the original row, including when the app is an alternative else
     const cell = originalValues(originalScores).cells.at(1);
     // oracle-change: Arc shut down before the migration check and gets no reference credit.
     const reference =
-      guide.slug !== "arc" && guide.slug !== "tinypng" && !cell?.fileResult;
+      // oracle-change: Skydive has no grades, including reference credit.
+      // oracle-change: Wispr Flow also has no reference credit.
+      guide.slug !== "wispr-flow" &&
+      guide.slug !== "openai-skydive" &&
+      guide.slug !== "arc" &&
+      guide.slug !== "tinypng" &&
+      !cell?.fileResult;
     const notice = expect.stringContaining(
       "We didn’t test compatibility separately.",
     );
@@ -1957,6 +1963,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: StackEdit was timed against Zettlr separately from Typora.
+    stackedit:
+      "StackEdit and Typora were timed in separate tests, so their speed grades can’t be compared directly.",
     librecad:
       "LibreCAD and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",
     qcad: "QCAD Community and AutoCAD were timed in separate tests, so their speed grades can’t be compared directly.",

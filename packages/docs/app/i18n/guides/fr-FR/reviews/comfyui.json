@@ -13,8 +13,8 @@
       "t": "Une fois la première photo de produit réussie, combien de réglages faut-il pour **reproduire la même retouche sur tout un catalogue** ? Et votre matériel suivra-t-il quand vous fournirez vous-même les modèles d’IA ?"
     },
     "rev:comfyui:choice": {
-      "h": "e0f3c0cf64d0",
-      "t": "Un outil gratuit et open source de création d’images, qui fonctionne sur votre ordinateur"
+      "h": "b6bd1cca745d",
+      "t": "Une alternative gratuite à Midjourney pour la génération d'images IA en local"
     },
     "rev:comfyui:reason": {
       "h": "b20976d8dff9",

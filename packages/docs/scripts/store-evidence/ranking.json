@@ -45,6 +45,7 @@
     }
   ],
   "speedGrades": [
+    "todoist",
     "apple-notes",
     "photoshop",
     "excel",
@@ -84,6 +85,7 @@
     "outlook",
     "typora",
     "after-effects",
-    "marktext"
+    "marktext",
+    "stackedit"
   ]
 }

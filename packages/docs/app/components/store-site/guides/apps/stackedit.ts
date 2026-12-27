@@ -1,3 +1,4 @@
+import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -27,6 +28,9 @@ export const stackedit: AppGuide = {
     ],
   },
   edition: "Tested December 2026 on the web, signed out",
+  speed: stackeditPerformance.scope,
+  performanceText: stackeditPerformance,
+  performance: stackeditPerformance.summary,
   choice: "A free, open-source alternative to Typora",
   reason:
     "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",

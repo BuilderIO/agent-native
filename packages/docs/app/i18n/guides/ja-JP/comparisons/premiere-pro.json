@@ -257,12 +257,12 @@
       "t": "FilmCraft は無料の動画編集アプリです。Premiere 風のタイムラインとミキサーを備え、**自分で仕上げる短い動画に最適**です。Premiere のプロジェクトは開けません。"
     },
     "alt:premiere-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "Mac 用 FilmCraft 0.21.1 と、付属の Demo Project。再生ヘッドをドラッグすると、プレビューが海に沈む夕日からオーロラに変わり、また夕日の画面に戻ります。"
+      "h": "56b74a853c7b",
+      "t": "タイムラインに組み込みのDemo Projectを開いたFilmCraft。スムーズなワイプ表示で、右側にプロパティを開いた状態で選択されたNeon_Loopショットが、ビデオトラックV1とオーディオトラックA1の右端から短くトリミングされている様子がわかります。"
     },
     "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "Mac 用 FilmCraft 0.21.1 と、付属の Demo Project。再生ヘッドをドラッグすると、プレビューが海に沈む夕日からオーロラに変わり、また夕日の画面に戻ります。"
+      "h": "56b74a853c7b",
+      "t": "タイムラインに組み込みのDemo Projectを開いたFilmCraft。スムーズなワイプ表示で、右側にプロパティを開いた状態で選択されたNeon_Loopショットが、ビデオトラックV1とオーディオトラックA1の右端から短くトリミングされている様子がわかります。"
     },
     "alt:premiere-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -409,16 +409,16 @@
       "t": "Shotcut は**古いプロジェクトより、新しいプロジェクト向け**です。Premiere のプロジェクトも編集可能なタイムラインも取り込めませんでした。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "6b0d2def8125",
-      "t": "**読み込みの手順なしで、さまざまな映像素材を使えます。** Shotcut は幅広い音声と動画の形式に対応し、1つのタイムラインでサイズやフレームレートの異なる素材を組み合わせられます。"
+      "h": "3ef3b56ce1f4",
+      "t": "**インポート手順なしでカットを始められます。** Shotcutは幅広い音声・動画形式に対応しており、1つのタイムライン上で異なるサイズやフレームレートを混在させられます。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
       "t": "**字幕のために別のソフトを用意する必要はありません。** Shotcut 内で音声モデルをダウンロードできます。Kdenlive の Python 設定より簡単です。こちらでは試していません。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
-      "h": "7b66cd93d23b",
-      "t": "**簡単な作業にも慣れが必要です。** テキスト、サイズ、位置はすべてフィルターで設定します。あるレビューでは、フィルターの使い方を覚えるのに少し時間がかかるとされています。顔をぼかすなどの作業は、YouTube で手順を検索するとよいとのことです。"
+      "h": "41a0b5aa6a25",
+      "t": "**テキスト、サイズ、位置はすべてフィルタです。** あるレビュアーはこれらを覚えるのに少し時間がかかると述べており、顔にぼかしを入れるような作業についてはYouTubeでさっと検索することを勧めています。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
       "h": "e0bdf42616f8",
@@ -909,8 +909,8 @@
       "t": "公開記録なし"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Proでは小さな作業を2つだけ計測しました。評価には共通の作業が3つ必要です。"
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1は、Documents、Desktop、Downloadsフォルダへのアクセスを拒否すると起動しませんでした。以前のテストでは小さな2つの手順しか計測しておらず、評価には共通する3つの作業が必要です。"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
@@ -945,8 +945,8 @@
       "t": "**複数のカメラで撮影するなら、まず Shotcut を候補から外しましょう。** Shotcut にはマルチカメラツールが見つかりませんでしたが、ほかの3つにはあります。\n\n字幕については逆です。Shotcut はアプリ内で音声から字幕を作成できます。Kdenlive は先に Python の設定が必要で、FilmCraft では字幕のテキストを自分で用意する必要があります。"
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "92ebba701391",
-      "t": "FilmCraft は姉妹アプリの Photocraft ほど開発が**進んでいない**ため、DaVinci Resolve Studio を使い続ける人もいます。"
+      "h": "90018ef24921",
+      "t": "別のユーザーは、FilmCraftが姉妹アプリのPhotoCraftほど**完成度が進んでいない**ため、DaVinci Resolve Studioを使い続けています。"
     }
   }
 }

@@ -479,8 +479,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
-        status: "Not tested",
+          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
+        status: "Not graded",
       },
       "User feedback": {
         sentence: enUS.feedback.designSearch,
@@ -776,6 +776,75 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence:
           "We verified fewer than 10 firsthand opinions about the Univer spreadsheet editor, so we haven’t graded user feedback.",
+        status: "Too few reports",
+      },
+    },
+  },
+  "alternatives/granola": {
+    Granola: {
+      Performance: {
+        sentence:
+          "We didn’t play our test call to Granola, so we can’t say how long it would take to summarize it.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: "We haven’t counted firsthand opinions about Granola yet.",
+        status: "Too few reports",
+      },
+      Development: {
+        sentence:
+          "Granola’s updates page announces new features, not every release of the app, so we can’t count its months.",
+        status: "No dated releases",
+      },
+    },
+    Meetily: {
+      Compatibility: {
+        sentence:
+          "Meetily has no way to bring in old Granola notes that we could find.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Meetily, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Anarlog: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Anarlog, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Yogurt: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 10 firsthand opinions about Yogurt, too few for a grade.",
         status: "Too few reports",
       },
     },
@@ -1091,7 +1160,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
+          "NoteCraft saved our whole 176,271-word note, but when we copied it as plain text, the 1,332 words in its tables were missing. That left only two jobs to compare, and a speed grade needs three.",
         status: "Not graded",
       },
       "User feedback": {
@@ -1465,13 +1534,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/todoist": {
-    "Super Productivity": {
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
-      },
-    },
     Todoist: {
       Compatibility: {
         sentence:
@@ -1480,8 +1542,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
     Vikunja: {
@@ -1489,11 +1551,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
       },
     },
   },
@@ -1939,8 +1996,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
-        status: "Not tested",
+          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
+        status: "Not graded",
       },
     },
   },
@@ -2340,7 +2397,7 @@ export const gradeReasons: Partial<
     NoteCraft: {
       Performance: {
         sentence:
-          "We pasted a guide of about 176,000 words into NoteCraft on a Mac. All the text arrived, but the page stayed at the top, so our timer couldn’t see when the paste had finished.",
+          "NoteCraft saved our whole 176,271-word note, but when we copied it as plain text, the 1,332 words in its tables were missing. That left only two jobs to compare, and a speed grade needs three.",
         status: "Not graded",
       },
       "User feedback": {
@@ -2469,8 +2526,8 @@ export const gradeReasons: Partial<
     "Agent-Native Design": {
       Performance: {
         sentence:
-          "Run locally, Agent-Native Design opened and duplicated our large design, but PNG export needs an extra browser component that wasn’t part of our setup. We need all three jobs to compare it with FigCraft and OpenPencil, so we haven’t timed it.",
-        status: "Not tested",
+          "Agent-Native Design exported our test picture, but when it duplicated 70 objects, some copies weren't saved (58 of 70 in our first try, 57 in our second). That left only two jobs to compare, and a speed grade needs three.",
+        status: "Not graded",
       },
     },
   },
@@ -2640,13 +2697,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/stackedit": {
-    StackEdit: {
-      Performance: {
-        sentence:
-          "We haven’t graded StackEdit for speed. In a trial run with nearly the longest text StackEdit accepts, we couldn’t time every job fairly.",
-        status: "Not graded",
-      },
-    },
     Typora: {
       Development: {
         sentence:
@@ -2656,13 +2706,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/super-productivity": {
-    "Super Productivity": {
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
-      },
-    },
     Todoist: {
       Compatibility: {
         sentence:
@@ -2671,8 +2714,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
   },
@@ -2779,8 +2822,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
     Vikunja: {
@@ -2788,11 +2831,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
       },
     },
   },

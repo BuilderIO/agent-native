@@ -9,8 +9,8 @@
       "t": "Diciembre de 2026 · Shotcut 26.11.15 para Mac, Windows y Linux"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "Una alternativa gratuita y de código abierto a Premiere Pro para vídeos sencillos"
+      "h": "57d26b7f4a24",
+      "t": "Una alternativa gratuita a Adobe Premiere Pro para ediciones sencillas"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**Conocerá la línea de tiempo, pero echará en falta algunas herramientas que la rodean.** Shotcut tiene pistas apiladas, recorte, marcadores y muchas de las teclas habituales, como J, K y L para reproducir, e I y O para marcar un clip.\n\n**Shotcut usa filtros para todo, desde ampliar la imagen hasta corregir el color y limpiar una voz.** Un título puede ser un filtro en un clip o un clip de texto independiente, y hay una pequeña biblioteca con algunos textos animados."
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**Solo puede ver una imagen a la vez.** Premiere Pro puede mostrar el clip original y el montaje terminado uno al lado del otro, pero en Shotcut hay que alternar entre ambos.\n\nPuede guardar su propia disposición del espacio de trabajo."
+      "h": "50e96b11338b",
+      "t": "**Ves una imagen cada vez.** Premiere Pro puede mostrar el clip original y el montaje terminado lado a lado, pero en Shotcut alternas entre ellos. Puedes guardar tu propio diseño del espacio de trabajo."
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Un vídeo de viajes abierto en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa, y títulos, imágenes y música en la línea de tiempo"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut sigue un punto en un clip inventado de una inspección en ferry por la vista previa."
+      "h": "63db6670c378",
+      "t": "Una película de viajes abierta en Shotcut, con un filtro de contraste a la izquierda, un fiordo nevado con el título Arctic Norway en la vista previa y títulos, metraje y música en la línea de tiempo"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "Shotcut sigue un punto en un clip inventado de una inspección en ferry por la vista previa."
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
+      "h": "97c5723802de",
+      "t": "Shotcut con sus herramientas de color junto a una cascada helada"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut con sus herramientas de color junto a una cascada congelada"
+      "h": "e263fb3247cb",
+      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "No hay registros públicos"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "En Premiere Pro solo cronometramos dos pasos pequeños, y una evaluación requiere tres tareas compartidas."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 no se inició después de que le denegáramos el acceso a las carpetas Documents, Desktop y Downloads. En una prueba anterior cronometramos solo dos pasos pequeños, y una calificación necesita tres tareas compartidas."
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "f83d298e6751",
+      "t": "Sin calificar"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "un proyecto vertical, con un clip apaisado ampliado para llenar el encuadre"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Exportación vertical de quince segundos en Shotcut de un clip inventado de un ferry."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut siguiendo un punto en un clip inventado de inspección de ferry por la vista previa."
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut siguiendo un punto en un clip inventado de inspección de ferry por la vista previa."
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "No solo fue perfectamente estable, sino que fue una experiencia de edición excelente a 1080p60fps."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Tienda de aplicaciones de Linux, abril de 2026"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "Cuando intentas reproducir un clip con texto o un efecto, se ve borroso, el audio se distorsiona y da tirones, haciendo que reproducir sea un suplicio."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Tienda de aplicaciones de Linux, abril de 2026"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut funcionó bien en mi Macbook Pro de 2014"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "¡Congelamientos y cierres frecuentes!"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Tienda de aplicaciones de Linux, mayo de 2026"
     }
   }
 }

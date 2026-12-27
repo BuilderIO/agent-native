@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · 2026년 12월 · Get을 선택하면 클립에 나온 웹 버전이 설치됩니다. 이미지는 독립 실행형 Mac 앱을 보여 줍니다."
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "Premiere Pro를 이미 사용할 줄 아는 사람을 위한 무료 오픈 소스 동영상 편집 프로그램"
+      "h": "f147698445b5",
+      "t": "Adobe Premiere Pro를 대체하는 무료 오픈소스 앱"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "공개 기록 없음"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Pro에서는 간단한 작업 두 가지만 시간을 쟀으며, 등급을 매기려면 세 가지 공통 작업이 필요합니다."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "영상 편집에 filmcraft를 쓰고 있는데 아무 문제 없이 잘 쓰고 있습니다."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "아무리 애를 써도, 아주 익숙해 보이는 Relink 대화 상자가 뜨는데도 FilmCraft에서 미디어를 다시 연결할 수 없었습니다."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     }
   }
 }

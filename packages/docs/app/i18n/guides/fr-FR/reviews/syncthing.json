@@ -13,8 +13,8 @@
       "t": "Syncthing synchronise les dossiers entre vos propres ordinateurs, directement. Cela ne coûte rien, jusqu’à ce que **vous ayez besoin d’un fichier alors que tous vos ordinateurs sont éteints**."
     },
     "rev:syncthing:choice": {
-      "h": "c7d7567103a1",
-      "t": "Une solution gratuite et open source pour synchroniser vos propres appareils"
+      "h": "b4d00f71b4cd",
+      "t": "Une alternative gratuite à Dropbox pour garder vos propres appareils synchronisés"
     },
     "rev:syncthing:reason": {
       "h": "e5d1895110cd",

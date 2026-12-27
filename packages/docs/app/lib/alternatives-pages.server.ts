@@ -385,7 +385,9 @@ export function buildAlternativesPages(
           ? localizedFeatureRows(locale, guide.slug, localizedGrid)
           : {};
       const names = grid?.apps ?? [];
-      const listed = [...names, ...ungraded.map(({ name }) => name)];
+      const listed = [
+        ...new Set([...names, ...ungraded.map(({ name }) => name)]),
+      ];
       const written = fieldwork?.feedback ?? pilotFeedback(names);
       // The page also shows the counts of apps without a text of their own.
       const feedback = [
@@ -454,7 +456,7 @@ export function buildAlternativesPages(
                 "",
               ]
             : []),
-          ...(slug
+          ...(slug && results.length
             ? [
                 "## Grades",
                 "",
@@ -986,19 +988,35 @@ export function buildAlternativesPages(
                       "",
                     ]
                   : []),
-                "## " + developmentTitle,
-                "",
-                ...developmentMarkdown(names, developmentReasons(products)),
-                "",
-                "## Customization",
-                "",
-                ...listed.flatMap((name) => {
-                  const custom = options[name];
-                  return custom
-                    ? ["- " + name + " · " + link(custom.note, custom.url)]
-                    : [];
-                }),
-                "",
+                ...(results.length
+                  ? [
+                      "## " + developmentTitle,
+                      "",
+                      ...developmentMarkdown(
+                        names,
+                        developmentReasons(products),
+                      ),
+                      "",
+                    ]
+                  : []),
+                ...(listed.some((name) => options[name])
+                  ? [
+                      "## Customization",
+                      "",
+                      ...listed.flatMap((name) => {
+                        const custom = options[name];
+                        return custom
+                          ? [
+                              "- " +
+                                name +
+                                " · " +
+                                link(custom.note, custom.url),
+                            ]
+                          : [];
+                      }),
+                      "",
+                    ]
+                  : []),
               ]
             : []),
           ...hosts.flatMap((host) => [

@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · 适用于 Mac、Windows 和 Linux 的 Shotcut 26.11.15"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "适合简单视频的免费开源 Premiere Pro 替代品"
+      "h": "57d26b7f4a24",
+      "t": "一款适合简单剪辑的免费 Adobe Premiere Pro 替代品"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**您会熟悉时间线，但会发现周边工具少了一些。** Shotcut 有多层轨道、修剪、标记和许多常用快捷键，包括用 J、K 和 L 播放，以及用 I 和 O 标记片段。\n\n**Shotcut 用滤镜完成各种操作，从放大画面到校正颜色、清理人声。** 标题可以作为片段上的滤镜，也可以单独做成文字片段；它还带有一个小型素材库，里面有一些动画文字。"
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**您一次只能看到一幅画面。**Premiere Pro 可以并排显示原始片段和剪辑完成后的版本，而在 Shotcut 中，您需要在两者之间切换。\n\n您可以保存自己的工作区布局。"
+      "h": "50e96b11338b",
+      "t": "**每次只能看到一个画面。**Premiere Pro 可以并排显示原始素材和剪辑成品，但在 Shotcut 中你需要在两者之间切换。你可以保存自己的工作区布局。"
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Shotcut 中打开的一段旅行影片：左侧显示对比度滤镜，预览区是带有 Arctic Norway 标题的雪景峡湾，时间线上有标题、素材和音乐"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 正在预览区跟踪一段虚构渡轮调查片段中的一个点。"
+      "h": "63db6670c378",
+      "t": "在 Shotcut 中打开的旅行影片，左侧为对比度滤镜，预览窗口中是带有 Arctic Norway 标题的雪山峡湾，时间线上包含字幕、画面和音乐"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "Shotcut 正在预览区跟踪一段虚构渡轮调查片段中的一个点。"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 导出的一段虚构渡轮片段，竖屏格式，时长 15 秒。"
+      "h": "97c5723802de",
+      "t": "Shotcut 界面，冰冻瀑布旁显示着调色工具"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 导出的一段虚构渡轮片段，竖屏格式，时长 15 秒。"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut 的调色工具与一处冰冻瀑布"
+      "h": "e263fb3247cb",
+      "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "没有公开记录"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我们只测量了 Premiere Pro 中的两个小步骤，而一项评测需要三项共同任务。"
+      "h": "83a8b7a185cb",
+      "t": "在我们拒绝授予访问 Documents、Desktop 和 Downloads 文件夹的权限后，Premiere Pro 27.0.1 无法启动。在更早的一次测试中，我们只计时了两项小操作，而评分需要三项共同任务。"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "一个竖屏项目，宽画面片段放大后铺满画面"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Shotcut 导出的 15 秒竖屏虚构渡轮片段。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut 在预览画面中跟踪虚构渡轮调查片段上的一个点。"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut 在预览画面中跟踪虚构渡轮调查片段上的一个点。"
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "不仅非常稳定，而且在 1080p 60fps 下的剪辑体验也非常出色。"
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 应用商店，2026 年 4 月"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "当你尝试播放带有文字或效果的片段时，画面会变模糊、音频会失真，而且卡顿不断，让回放变得十分痛苦。"
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 应用商店，2026 年 4 月"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 款 Macbook Pro 上运行得很流畅"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022 年"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "频繁卡死和崩溃！"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 应用商店，2026 年 5 月"
     }
   }
 }

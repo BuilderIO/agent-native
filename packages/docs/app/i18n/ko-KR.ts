@@ -27,6 +27,12 @@ const koKR = {
       download: "{{file}} 다운로드",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog, Yogurt는 내 컴퓨터에서 통화를 요약할 수 있습니다. 먼저 짧은 연습 통화를 녹음한 다음 이름과 날짜를 확인하세요.",
+      "wispr-flow":
+        "Linux 테스트에서 Hex는 커서 위치에 붙여넣고 군더더기 단어를 제거했으며 오프라인에서도 계속 작동했습니다. Handy는 단순한 오프라인 음성 입력이고 OpenWhispr은 정리와 번역을 더합니다. 어떤 앱을 선택하든 각 앱에서 같은 이름과 같은 문장을 말하고, 어휘에 추가한 이름을 포함해 작성된 이름을 확인하세요.",
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive, LocalDive는 선택한 모델로 로컬에서 실행됩니다. Linux 테스트에서는 어느 것도 테스트 셀을 변경하지 못했습니다. 맡기기 전에 작은 작업을 직접 실행해 보세요.",
       tldraw:
         "팀원과 함께 아이디어를 빠르게 스케치하려면 종단 간 암호화를 지원하는 Excalidraw의 실시간 공동 편집을 사용해 보세요. 한 파일에서 여러 다이어그램을 페이지별로 정리하려면 tldraw가 편리합니다.",
       "google-docs":
@@ -829,9 +835,9 @@ const koKR = {
       "svgedit-merge-shades":
         "비슷한 채우기 색상을 미리 보고 합칠 색상을 선택하세요. 모든 변경 사항을 한 번에 되돌릴 수 있습니다.",
       "graphviz-trace-branch":
-        "렌더링된 노드를 마우스 오른쪽 버튼으로 클릭해 DOT 소스를 수정하지 않고 도달할 수 없는 노드를 흐리게 표시합니다. Escape 키로 해제합니다.",
+        "DOT 소스를 수정하지 않고 선택한 노드에서 도달할 수 없는 노드를 확인하세요.",
       "graphviz-shortest-route":
-        "시작 노드를 마우스 오른쪽 버튼으로 클릭하고 목적지를 클릭하면 간선이 가장 적은 경로가 강조됩니다.",
+        "두 노드 사이에서 간선 수가 가장 적은 경로를 확인하세요.",
       "jsoncrack-create-patch":
         "JSON의 두 버전을 비교하고 변경 사항을 패치로 복사하거나 다운로드하세요.",
       "jsoncrack-find-outliers":
@@ -1031,7 +1037,7 @@ const koKR = {
       "openpencil-merge-shades":
         "아이콘 세트에서 비슷한 채우기와 선을 각 그룹에서 가장 많이 쓰인 색조로 맞추세요.",
       "openpencil-simulate-colorblindness":
-        "채우기를 하나도 바꾸지 않고 차트의 어떤 빨간색 선과 녹색 선이 구분되지 않는지 확인하세요.",
+        "색을 다르게 인식하는 사람에게 디자인이 어떻게 보일지 미리 확인하세요.",
       "openslide-print-handouts":
         "PDF 페이지마다 슬라이드 세 장을 줄이 그어진 메모 공간과 나란히 배치하세요.",
       "pdfcraft-find-duplicates":
@@ -4409,6 +4415,8 @@ const koKR = {
       "darktable은 C, Lightroom Classic, RawTherapee, LightCraft는 D를 받았습니다. 사진을 밝게 하는 작업은 darktable이, 내보내기는 Lightroom Classic이 가장 빨랐습니다. 새 폴더를 표시하는 데는 Lightroom Classic이, 사진을 밝게 하는 데는 RawTherapee가 가장 오래 걸렸고, 내보내는 데는 LightCraft가 압도적으로 오래 걸렸습니다.",
     designAppsTimed:
       "FigCraft와 OpenPencil의 속도 등급은 레이어가 9,704개인 큰 디자인 하나로 이 두 앱만 비교한 결과입니다. 작은 파일에서는 차이가 훨씬 작게 느껴질 수 있습니다. FigCraft는 Mac에 둔 사본을 브라우저에서 실행했으므로, 측정 시간에 웹 앱을 불러오는 시간은 포함되지 않습니다. Figma와 Agent-Native Design은 이 테스트에 포함되지 않았습니다.",
+    taskAppsTimed:
+      "같은 Mac의 Chrome에서 작업 3,000개로 Super Productivity와 Vikunja의 처리 시간을 측정했습니다. Todoist는 프로젝트당 미완료 작업을 300개로 제한합니다.",
     whiteboardAppsTimed:
       "직접 만든 로컬 테스트 페이지에서 tldraw와 Excalidraw만 테스트했습니다. 좌석 배치도마다 3,240석을 배치했습니다. AFFiNE은 이번 테스트에서 제외했습니다.",
     drawioTimed:

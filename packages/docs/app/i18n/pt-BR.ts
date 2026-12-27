@@ -27,6 +27,12 @@ const ptBR = {
       download: "Baixar {{file}}",
     },
     trials: {
+      granola:
+        "O Meetily, o Anarlog e o Yogurt podem resumir chamadas no seu próprio computador. Grave primeiro uma chamada curta de teste e confira os nomes e as datas.",
+      "wispr-flow":
+        "O Hex colou no cursor e removeu os vícios de linguagem no nosso teste no Linux, e continuou funcionando offline. O Handy é ditado offline simples e o OpenWhispr adiciona limpeza e tradução. Qualquer que você escolha, diga o mesmo nome e a mesma frase em cada app e confira os nomes escritos, mesmo os que você adicionou ao vocabulário.",
+      "openai-skydive":
+        "Freefall, Opensky, DeskDive e LocalDive rodam localmente com os modelos que você escolher. Nos testes no Linux, nenhum alterou nossa célula de teste, então execute uma tarefa pequena por conta própria antes de confiar neles.",
       tldraw:
         "Para esboçar uma ideia em equipe, o Excalidraw oferece colaboração em tempo real com criptografia de ponta a ponta. Se quiser organizar vários diagramas em páginas separadas no mesmo arquivo, escolha o tldraw.",
       "google-docs":
@@ -841,9 +847,9 @@ const ptBR = {
       "svgedit-merge-shades":
         "Confira as cores de preenchimento parecidas, escolha quais tons combinar e desfaça tudo de uma só vez.",
       "graphviz-trace-branch":
-        "Clique com o botão direito em qualquer nó renderizado para esmaecer nós inalcançáveis sem reescrever o código DOT. Pressione Escape para limpar.",
+        "Veja quais nós são inacessíveis a partir do nó escolhido sem alterar o código DOT.",
       "graphviz-shortest-route":
-        "Clique com o botão direito em um nó inicial, clique em um destino e veja destacada a rota com menos arestas.",
+        "Veja o caminho com menos arestas entre dois nós.",
       "jsoncrack-create-patch":
         "Compare duas versões do seu JSON e copie ou baixe as mudanças como um patch.",
       "jsoncrack-find-outliers":
@@ -1046,7 +1052,7 @@ const ptBR = {
       "openpencil-merge-shades":
         "Iguale preenchimentos e traços semelhantes em um conjunto de ícones usando o tom mais comum de cada grupo.",
       "openpencil-simulate-colorblindness":
-        "Veja quais linhas vermelhas e verdes de um gráfico ficam indistinguíveis sem mudar nenhum preenchimento.",
+        "Veja como pessoas que percebem as cores de formas diferentes podem enxergar seu design.",
       "openslide-print-handouts":
         "Coloque três slides ao lado de um espaço pautado para anotações em cada página do PDF.",
       "pdfcraft-find-duplicates":
@@ -4487,6 +4493,8 @@ const ptBR = {
       "O darktable recebeu um C, e o Lightroom Classic, o RawTherapee e o LightCraft receberam um D. O darktable foi o mais rápido para clarear as fotos, e o Lightroom Classic, para exportá-las. O Lightroom Classic foi o que mais demorou para mostrar uma pasta nova, o RawTherapee o que mais demorou para clarear as fotos, e o LightCraft, de longe, o que mais demorou para exportá-las.",
     designAppsTimed:
       "Nossas notas de velocidade do FigCraft e do OpenPencil comparam apenas esses dois aplicativos, com um único design grande de 9.704 camadas. Com um arquivo pequeno, a diferença pode parecer bem menor. O FigCraft rodou no navegador a partir de uma cópia em um Mac, então os tempos não incluem o carregamento do aplicativo web. O Figma e o Agent-Native Design não participaram desse teste.",
+    taskAppsTimed:
+      "Medimos os tempos do Super Productivity e do Vikunja no Chrome, no mesmo Mac, com 3.000 tarefas. O Todoist limita cada projeto a 300 tarefas em aberto.",
     whiteboardAppsTimed:
       "Testamos apenas o tldraw e o Excalidraw em páginas de teste locais que criamos, com 3.240 assentos por mapa. O AFFiNE ficou fora do teste.",
     drawioTimed:

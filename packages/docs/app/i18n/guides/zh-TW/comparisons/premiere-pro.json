@@ -257,12 +257,12 @@
       "t": "FilmCraft 是免費剪輯軟體，具有類似 Premiere 的時間軸和混音器，**最適合自己完成的短片**。它無法開啟 Premiere 專案。"
     },
     "alt:premiere-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "Mac 版 FilmCraft 0.21.1，搭配內建的 Demo Project。拖曳播放頭時，預覽會從海上日落切換到極光，再回到日落。"
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 在時間軸上開啟內建的 Demo Project。畫面以滑順擦除效果顯示已選取的 Neon_Loop 鏡頭，右側開啟其屬性面板，並從右緣將其修剪縮短，橫跨視訊軌 V1 與音訊軌 A1。"
     },
     "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "Mac 版 FilmCraft 0.21.1，搭配內建的 Demo Project。拖曳播放頭時，預覽會從海上日落切換到極光，再回到日落。"
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 在時間軸上開啟內建的 Demo Project。畫面以滑順擦除效果顯示已選取的 Neon_Loop 鏡頭，右側開啟其屬性面板，並從右緣將其修剪縮短，橫跨視訊軌 V1 與音訊軌 A1。"
     },
     "alt:premiere-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -409,16 +409,16 @@
       "t": "Shotcut **適合新專案，不適合舊專案**，因為它無法匯入我們的 Premiere 專案，也無法匯入可編輯的時間軸。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "6b0d2def8125",
-      "t": "**混合使用不同素材也不必先匯入。**Shotcut 支援多種音訊和影片格式，您可以在同一條時間軸上混用不同尺寸和影格率。"
+      "h": "3ef3b56ce1f4",
+      "t": "**無需匯入步驟即可開始剪輯。**Shotcut 支援多種音訊與視訊格式，且您可以在同一條時間軸上混用不同尺寸與影格率。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
       "t": "**字幕不需要額外軟體。** 您可以在 Shotcut 內下載語音模型，設定起來比 Kdenlive 的 Python 簡單。我們尚未試用。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
-      "h": "7b66cd93d23b",
-      "t": "**簡單的工作也需要花時間學習。**文字、大小和位置都以濾鏡調整，有位評論者表示濾鏡需要花些時間學習。他建議像模糊人臉這類操作，可以快速搜尋 YouTube 教學。"
+      "h": "41a0b5aa6a25",
+      "t": "**文字、大小與位置全都是濾鏡。**有評論者表示這些需要花點時間學習，並建議在 YouTube 上快速搜尋像是模糊人臉等操作教學。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
       "h": "e0bdf42616f8",
@@ -909,8 +909,8 @@
       "t": "沒有公開紀錄"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我們只計時了 Premiere Pro 的兩個小步驟，而評分需要三項共同任務。"
+      "h": "83a8b7a185cb",
+      "t": "在我們拒絕 Premiere Pro 27.0.1 存取「文件」、「桌面」與「下載」資料夾後，它便無法啟動。在較早的測試中我們只計時了兩個小步驟，而評等需要三項共同作業。"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
@@ -945,8 +945,8 @@
       "t": "**如果您用多台攝影機拍攝，先排除 Shotcut。**我們在其中找不到多機位工具，其他三款則都有。\n\n字幕方面正好相反。Shotcut 可在應用程式內從語音產生字幕；Kdenlive 需要先安裝 Python，FilmCraft 則需要您提供文字。"
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "92ebba701391",
-      "t": "另一位使用者繼續使用 DaVinci Resolve Studio，因為 FilmCraft **還沒有它的姊妹應用程式 Photocraft 那麼成熟**。"
+      "h": "90018ef24921",
+      "t": "另一位則繼續使用 DaVinci Resolve Studio，因為 FilmCraft 的完成度**還不如**其姊妹應用程式 PhotoCraft。"
     }
   }
 }

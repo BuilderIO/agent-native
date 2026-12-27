@@ -7,6 +7,7 @@ import type { GuideFeedback } from "../components/store-site/guides/comparisons/
 import { gimpTrial } from "../components/store-site/guides/gimp-performance";
 import { marktextZettlrTrial } from "../components/store-site/guides/marktext-zettlr-performance";
 import { photocraftCompositorTrial } from "../components/store-site/guides/photocraft-compositor-performance";
+import { stackeditZettlrTrial } from "../components/store-site/guides/stackedit-zettlr-performance";
 import { typoraZettlrTrial } from "../components/store-site/guides/typora-zettlr-performance";
 import {
   communitySample,
@@ -8160,6 +8161,9 @@ function allFieldwork(locale: string, slug?: string): Fieldwork | undefined {
         feedback: own.feedback.map(ownReports),
       };
     }
+  }
+  if (locale === "en-US" && slug === "stackedit") {
+    return { trial: stackeditZettlrTrial, feedback: [] };
   }
   if (locale === "en-US" && slug === "marktext") {
     return { trial: marktextZettlrTrial, feedback: [] };

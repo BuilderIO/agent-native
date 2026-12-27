@@ -9,8 +9,8 @@
       "t": "2026년 12월 · Kdenlive 26.12 · Mac에서 확인했으며 Windows와 Linux에서도 사용할 수 있습니다"
     },
     "rev:kdenlive:choice": {
-      "h": "1cdf22cd0534",
-      "t": "직접 완성하는 동영상을 위한 무료 오픈 소스 Premiere Pro 대안"
+      "h": "f147698445b5",
+      "t": "Adobe Premiere Pro를 대체하는 무료 오픈소스 앱"
     },
     "rev:kdenlive:reason": {
       "h": "50f52871a1e2",
@@ -25,8 +25,8 @@
       "t": "**Premiere Pro처럼 Kdenlive에도 작업별 작업 공간이 있습니다.** 같은 프로젝트 안에서 영상 정리, 컷 편집, 사운드 믹싱, 색 보정으로 이동할 수 있습니다."
     },
     "rev:kdenlive:result": {
-      "h": "fedf1f5d75f7",
-      "t": "**하루 종일 손이 가는 도구가 여기 다 있어요:** 리플 및 슬립 트리밍, 크로스페이드, 움직임 애니메이션, 다른 시퀀스 안에 넣을 수 있는 시퀀스를 사용할 수 있어요.\n\n카메라를 전환하려면 영상이 재생되는 동안 화면을 클릭하거나 숫자 키를 누르면 돼요. 이 기능은 직접 시험해 보지 않았어요."
+      "h": "ce44f8993e47",
+      "t": "**매일 쓰는 편집 도구는 대부분 갖추고 있습니다.** 리플 및 슬립 트림, 크로스페이드, 애니메이션 이동, 다른 시퀀스 안에 넣을 수 있는 중첩 시퀀스를 지원합니다.\n\n카메라 간 컷 전환은 영상이 재생되는 동안 화면을 클릭하거나 숫자를 누르면 됩니다. 이 기능은 직접 테스트해 보지 않았습니다.\n\n긴 편집본에서 구간을 이동할 때는 인내심이 필요합니다. Mac에서 10분짜리 프로젝트를 열었을 때 한 번 이동할 때마다 0.5초 이상 걸렸습니다."
     },
     "rev:kdenlive:snag": {
       "h": "e4d6c1710293",
@@ -37,8 +37,8 @@
       "t": "기능"
     },
     "rev:kdenlive:tradeoff": {
-      "h": "3a3c7818f203",
-      "t": "**기본 기능 대부분은 Premiere Pro와 비슷해요.** 멀티캠, 프록시, 흔들리는 영상 안정화 기능도 포함돼요. 음성으로 자막을 만들고 사람을 지우는 기능도 있지만, 먼저 설정해야 해요.\n\n**다른 사람과 함께 작업할 때 차이가 드러나요.** Kdenlive에서는 저희 Premiere Pro 프로젝트가 열리지 않았어요.\n\n믹서에서 트랙별 볼륨을 조절할 수 있지만, 페이더 움직임을 녹음하는 방법은 찾지 못했어요. Kdenlive에서 방송 음량 표준에 맞춰 믹스를 설정할 수는 있지만, 확인할 음량계는 찾지 못했어요."
+      "h": "d78e9835bfbc",
+      "t": "**문서상으로는 Kdenlive가 멀티캠, 프록시, 흔들린 화면 보정 등 일상적인 기능 대부분에서 Premiere Pro와 맞먹습니다.** 음성을 자막으로 변환하거나 인물을 배경에서 분리하는 기능도 있지만 먼저 별도 설정을 해야 합니다.\n\n**아쉬운 점은 사운드입니다.** 믹서에서 각 트랙의 볼륨을 조절할 수는 있지만 페이더 움직임을 기록하는 방법은 찾지 못했습니다. 방송 음량 표준에 맞춰 믹스를 설정할 수는 있으나 이를 확인할 음량 미터는 찾지 못했습니다."
     },
     "rev:kdenlive:takeaway": {
       "h": "e20eb6289399",
@@ -85,32 +85,32 @@
       "t": "Kdenlive에서 열린 여행 영상. 왼쪽 위에는 클립이 있고 미리보기에는 눈 덮인 피오르드가 보이며, 타임라인에는 제목, 영상, 음악이 있습니다"
     },
     "rev:kdenlive:slides[0].alt": {
-      "h": "f0029c11d44a",
-      "t": "가상의 페리 영상에 시간 지정 자막을 넣은 Kdenlive 타임라인."
+      "h": "e4c5037343b6",
+      "t": "Kdenlive에 열린 여행 영상 프로젝트. 왼쪽 상단에 클립이 있고, 미리보기에 눈 덮인 피오르드가 보이며, 타임라인에 제목, 영상, 음악이 배치되어 있습니다."
     },
     "rev:kdenlive:slides[0].clip.alt": {
       "h": "f0029c11d44a",
       "t": "가상의 페리 영상에 시간 지정 자막을 넣은 Kdenlive 타임라인."
     },
     "rev:kdenlive:slides[1].alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac의 Kdenlive에서 두 개의 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 처음 위치로 돌아갑니다."
+      "h": "f0029c11d44a",
+      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
     },
     "rev:kdenlive:slides[1].clip.alt": {
-      "h": "ec97d2b47e80",
-      "t": "Mac의 Kdenlive에서 두 개의 비디오 트랙에 노을 클립과 등대 클립이 있습니다. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전했다가 멈추고 처음 위치로 돌아갑니다."
+      "h": "f0029c11d44a",
+      "t": "가상의 페리 클립에 시간 맞춤 자막이 들어간 Kdenlive 타임라인."
     },
     "rev:kdenlive:slides[2].alt": {
-      "h": "7ecbd63bad8e",
-      "t": "얼어붙은 폭포 옆에 색 보정 도구가 열린 Kdenlive"
+      "h": "ec97d2b47e80",
+      "t": "Mac용 Kdenlive에서 두 개의 비디오 트랙에 일몰 클립과 등대 클립이 올라간 화면. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전하다가 멈춘 뒤 처음 위치로 돌아갑니다."
     },
     "rev:kdenlive:slides[2].credit.text": {
       "h": "4af16dbcf78f",
       "t": "anotherview"
     },
     "rev:kdenlive:slides[3].alt": {
-      "h": "0cb422e6bed7",
-      "t": "Tears of Steel 장면에 자막을 넣은 Kdenlive"
+      "h": "b1a9adefe3ee",
+      "t": "오디오 믹서가 열린 Kdenlive 화면"
     },
     "rev:kdenlive:slides[3].credit.text": {
       "h": "1e549c5316aa",
@@ -333,16 +333,16 @@
       "t": "중요한 프로젝트를 Kdenlive에 맡겨도 될까요?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "f04cb0762c4e",
-      "t": "**열 수 있는 백업을 보관하세요.** 한 편집자는 7년 동안 Kdenlive로 다큐멘터리를 만들어 왔습니다."
+      "h": "82d71dc9bffa",
+      "t": "**누구에게 묻느냐에 따라 다르므로, 열 수 있는 백업을 항상 보관하세요.** 한 편집자는 7년 동안 Kdenlive로 다큐멘터리를 제작해 왔고, 다른 사용자는 Premiere Pro보다 작업물을 잃은 적이 적다고 말했습니다. 반면 세 번째 사용자는 이전 버전에서 충돌을 겪었다고 보고했습니다."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "cfda86f2b66b",
-      "t": "다른 사용자는 Premiere Pro보다 작업물을 잃는 일이 적었다고 했습니다. 세 번째 사용자는 이전 버전에서 충돌이 발생했다고 했습니다."
+      "h": "03042d27fcb6",
+      "t": "**이전 저장 시점으로 돌아갈 수 있습니다.** Kdenlive는 저장할 때마다 백업을 만들고 지난 1시간, 하루, 일주일 동안의 이전 백업을 보관합니다. File 메뉴에서 Open Backup File을 선택해 열 수 있습니다."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**이전 저장본으로 돌아갈 수 있어요.** Kdenlive는 저장할 때마다 백업을 만들고, 지난 한 시간, 하루, 일주일 동안의 이전 버전도 보관해요. File 메뉴에서 Open Backup File을 선택하면 백업을 열 수 있어요."
+      "h": "f7bcead39194",
+      "t": "**자동 저장에만 의존하지 마세요.** 충돌 복구 기능은 테스트해 보지 않았습니다. 자주 저장하고, 하루 작업을 마칠 때는 프로젝트를 다른 드라이브에 복사해 두세요."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[3].t[0]": {
       "h": "14d1b67bee89",
@@ -417,20 +417,20 @@
       "t": "그린 스크린 없이 Kdenlive에서 사람을 배경과 분리할 수 있나요?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2998d214c793",
-      "t": "**네, Object Mask라는 도구를 사용하면 돼요.** 사람을 클릭하거나 주변에 상자를 그리면 Kdenlive가 클립의 해당 부분에 마스크를 만들어요."
+      "h": "b20af7ed0cba",
+      "t": "**네, Object Mask라는 도구로 가능합니다.** 인물을 클릭하거나 주위에 상자를 그리면 Kdenlive가 클립의 해당 부분에 마스크를 만듭니다. 직접 테스트해 보지는 않았으므로 촬영을 계획하기 전에 본인 영상으로 먼저 시험해 보세요."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "8800b3eb6574",
-      "t": "직접 시험하지 않았으니, 촬영 계획에 반영하기 전에 직접 촬영한 영상으로 시험해 보세요."
+      "h": "370694f2b441",
+      "t": "마스크를 만들기 전에 빠진 부분을 추가하거나 불필요한 부분을 제외할 수 있습니다. 그린 스크린이 있다면 이를 위한 별도 도구가 마련되어 있습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "370694f2b441",
-      "t": "마스크를 만들기 전에 빠뜨린 부분을 추가하거나 원하지 않는 부분을 제외할 수 있어요. 그린 스크린이 있다면 별도의 도구를 사용할 수 있어요."
+      "h": "2e7d3f617878",
+      "t": "**단점은 설정 과정입니다.** 자막 기능과 마찬가지로 먼저 Python과 추가 다운로드가 필요하며, Mac용 Python 설치 안내는 제공되지 않습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
-      "h": "2e7d3f617878",
-      "t": "**설정이 필요하다는 점이 걸려요.** 자막 기능처럼 먼저 Python과 추가 파일을 설치해야 하고, Mac용 Python 안내는 없어요."
+      "h": "db464b947f86",
+      "t": "Premiere Pro에서는 한 프레임에서 인물의 윤곽을 잡을 수 있었지만, 샷 전체를 따라 추적하는 기능은 테스트해 보지 않았습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[4].t[0]": {
       "h": "db464b947f86",
@@ -629,12 +629,12 @@
       "t": "공개 기록 없음"
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Premiere Pro에서 작은 작업 두 가지만 시간을 측정했으며, 등급을 받으려면 세 가지 공통 작업이 필요합니다."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1은 Documents, Desktop, Downloads 폴더 접근 권한을 거부한 후 실행되지 않았습니다. 이전 테스트에서는 작은 단계 두 가지만 측정했고, 등급을 매기려면 공통 작업 세 가지가 필요합니다."
     },
     "gr:reviews/kdenlive:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
     },
     "gr:reviews/kdenlive:Kdenlive:Performance.s": {
       "h": "1bcd84994b19",
@@ -643,6 +643,46 @@
     "gr:reviews/kdenlive:Kdenlive:Performance.st": {
       "h": "f83d298e6751",
       "t": "등급 산정 안 함"
+    },
+    "rev:kdenlive:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[2].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac용 Kdenlive에서 두 개의 비디오 트랙에 일몰 클립과 등대 클립이 올라간 화면. 재생 헤드가 타임라인을 따라 움직이는 동안 미리보기에서 등대 불빛이 회전하다가 멈춘 뒤 처음 위치로 돌아갑니다."
+    },
+    "rev:kdenlive:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "c94c2a300795",
+      "t": "Linux에서 Kdenlive는 대체로 괜찮지만, 가장 기본적인 효과만 추가해도 스크러빙할 때나 미리보기 창에서 일반 재생을 할 때 화면이 슬라이드쇼처럼 뚝뚝 끊깁니다."
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "지금까지 7년째 Kdenlive를 쓰고 있는데 이보다 더 만족스러울 수 없습니다. 매년 다큐멘터리 몇 편씩을 이 앱으로 작업했고 계속 좋아지고 있습니다."
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux 앱 스토어, 2026년 1월"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie 같은 기본 편집기보다 훨씬 기능이 많으면서도 압도될 만큼 배우기 어렵지는 않습니다"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
     }
   }
 }

@@ -120,6 +120,8 @@ export async function loader({
             : {}),
         };
       }
+    } else if ("href" in guide.cover) {
+      stage2 = { words: alt, original: orig };
     } else if (report?.fieldwork) {
       localizedFieldwork = {
         ...report.fieldwork,

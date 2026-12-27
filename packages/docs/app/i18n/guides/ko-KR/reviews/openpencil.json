@@ -13,8 +13,8 @@
       "t": "제목만 바꾸면 됩니다. 파일을 Figma로 다시 가져갈 때 **다른 무엇이 바뀔까요**?"
     },
     "rev:openpencil:choice": {
-      "h": "476a80ef216b",
-      "t": "Figma 파일을 검토하고 편집하기 위한 무료 오픈 소스 Figma 대안"
+      "h": "d9247935ae5d",
+      "t": ".fig 파일 편집을 위한 무료 오픈소스 Figma 대안"
     },
     "rev:openpencil:reason": {
       "h": "345214d188ce",
@@ -29,8 +29,8 @@
       "t": "**왼쪽의 레이어와 오른쪽의 선택 설정은 익숙하게 느껴질 거예요.** 기존 스타일을 재사용하고 색상과 크기의 변수를 설정할 수 있지만, 새 텍스트 스타일이나 색상 스타일은 만들 수 없어요."
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "제목을 선택하면 글자 크기, 줄 높이, 색상을 확인할 수 있습니다. Figma에서 CSS를 보여 주는 곳에 OpenPencil은 Design JSX를 표시합니다."
+      "h": "1602a135469e",
+      "t": "텍스트를 선택하면 크기, 줄 높이, 색상을 확인할 수 있습니다. OpenPencil은 Figma가 CSS를 보여주는 자리에 Design JSX를 표시합니다."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -89,16 +89,16 @@
       "t": "**디자인 시스템을 만들려면 추가 작업이 필요해요.** 디자인 전체의 텍스트를 바꾸거나 새 텍스트 스타일과 색상 스타일을 만들 수 없고, Figma 라이브러리에 연결할 수도 없어요."
     },
     "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
+      "h": "8def77b8f98f",
+      "t": "IT-Wallet에서 제목 아래 텍스트가 선택된 화면. OpenPencil이 5개 글꼴 스타일을 사용할 수 없거나 대체되었다고 경고합니다."
     },
     "rev:openpencil:slides[0].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil에서 만든 Weekend 페리 카드입니다. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 누르면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 주황색이 다시 표시됩니다."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "128fbccdb97e",
-      "t": "캔버스에 전시 프로그램, 포스터, 티켓 디자인 세 개를 나란히 배치한 OpenPencil 화면. 모두 호쿠사이의 후지산 판화를 보여 줍니다. 선택 사항인 Export sets 모드는 오른쪽에 PNG 1×, 2×, 3× 및 SVG 버튼을 추가합니다."
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil에서 만든 가상의 Weekend ferry 카드. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 다시 주황색으로 돌아옵니다."
     },
     "rev:openpencil:perf": {
       "h": "366dd32ef431",
@@ -193,8 +193,8 @@
       "t": "Figma에서 20개 중 19개 일치"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "Figma에서 Mac의 OpenPencil 사본 20개를 모두 열었고, 그중 19개는 수정한 부분을 제외하면 원본과 일치했습니다. 열었을 때 판단할 수 있었던 디자인 11개는 모두 OpenPencil에서 다르게 보였고, Linux 앱에서는 디자인 하나가 시간 초과되었습니다."
+      "h": "8f286b965fc4",
+      "t": "Figma는 Mac 앱에서 가져온 사본 20개를 모두 열었고, **우리가 수정한 부분을 제외하면 19개가 일치했습니다.** OpenPencil에서 열 때 확인할 수 있었던 디자인 11개는 모두 원본과 다르게 보였고, 다른 디자인 1개는 Linux 앱에서 시간 초과가 발생했습니다."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -481,8 +481,8 @@
       "t": "Figma의 AI에는 크레딧 한도가 있습니다. OpenPencil은 AI 채팅을 제공한다고 안내하지만, 직접 사용해 보지는 않았습니다."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "47ca2206415e",
-      "t": "OpenPencil은 본인의 유료 AI 계정이나 데스크톱 앱의 ChatGPT 요금제를 사용할 수 있습니다. Figma에서 본인의 AI 계정을 사용할 수 있는지는 확인하지 못했습니다."
+      "h": "eba281177578",
+      "t": "OpenPencil은 본인의 유료 AI 계정이나 데스크톱 앱의 ChatGPT 요금제와 함께 사용할 수 있습니다. Figma는 AI 모델과 크레딧 한도를 안내하지만, 우리가 확인한 페이지에는 본인 AI 계정을 연결할 수 있는지 나와 있지 않습니다."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -589,12 +589,40 @@
       "t": "후기 부족"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "로컬에서 실행한 Agent-Native Design은 큰 디자인을 열고 복제할 수 있었지만, PNG로 내보내려면 저희 설정에 없던 브라우저 구성 요소가 추가로 필요해요. FigCraft와 OpenPencil을 비교하려면 세 가지 작업을 모두 측정해야 하므로, 이 앱의 시간은 측정하지 않았어요."
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design은 테스트 이미지를 내보냈지만, 70개의 객체를 복제했을 때 일부 사본이 저장되지 않았습니다(첫 번째 시도에서 70개 중 58개, 두 번째 시도에서 57개). 그 결과 비교할 수 있는 작업이 두 개만 남아 속도 등급에 필요한 세 개를 채우지 못했습니다."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 없음"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet (Designers Italia 제작)"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil에서 만든 가상의 Weekend ferry 카드. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 다시 주황색으로 돌아옵니다."
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "호쿠사이의 후지산 판화가 담긴 전시 프로그램, 포스터, 티켓 디자인 3개가 캔버스에 나란히 열린 OpenPencil 화면. 선택 사항인 Export sets 모드를 설치하면 오른쪽에 PNG 1×, 2×, 3× 및 SVG 버튼이 추가됩니다."
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "OpenPencil을 Figma 대체용으로 바로 쓰고 있는데 제 용도에는 무리 없이 잘 작동합니다."
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "openpencil을 써봤는데 버벅거림이 심하고 제 목적에는 전반적으로 집중하기 어렵게 느껴졌습니다."
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design 포럼, 2026"
     }
   }
 }

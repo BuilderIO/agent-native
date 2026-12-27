@@ -277,7 +277,7 @@ const examples: Partial<Record<Mod["id"], ModExample>> = {
   "openpencil-simulate-colorblindness": {
     intro:
       "Switch between four color vision simulations while keeping your original artwork and exports unchanged.",
-    heading: "Do the flowers still stand out?", // i18n-ignore: English exercise, gated by modExample.
+    heading: "Do the flowers still stand out?", // i18n-copy-ignore: i18n-ignore English exercise gated by modExample.
     example:
       "In the BLOOM poster, the red flowers and green leaves look closer in color when the preview switches on. If the petals blend into the leaves, try a lighter outline and compare again.",
   },

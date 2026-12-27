@@ -72,15 +72,15 @@ export function reviewReport(review: AppGuide) {
   if (!guide) throw new Error("Missing comparison: " + review.original);
   const scores = guideScores(guide, review);
   const { rows, originalScores } = scores;
-  const linux =
-    review.id === "marktext"
-      ? storeFieldwork("en-US", "marktext")?.trial
+  const separateTrial =
+    review.id === "marktext" || review.id === "stackedit"
+      ? storeFieldwork("en-US", review.id)?.trial
       : undefined;
   const fieldwork =
-    scores.fieldwork && linux
+    scores.fieldwork && separateTrial
       ? {
           ...scores.fieldwork,
-          additionalTrials: [{ ...linux, graded: false, apart: true }],
+          additionalTrials: [{ ...separateTrial, graded: false, apart: true }],
         }
       : scores.fieldwork;
   const grid = reviewGrid(guide, review) ?? fieldwork?.grid;

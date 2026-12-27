@@ -201,12 +201,12 @@
       "t": "**Figma プラグインは動きません。** 週末の仕事がその2つや3つに依存しているなら、移る前にそれがない場合の代替を検討してください。"
     },
     "alt:figma:app:figcraft.rev.q[0].text": {
-      "h": "66e65187e192",
-      "t": "このツールで過ごした時間のほとんどは、よく使うツールを探し、Figma がそれらを置いている場所で見つけることだった。"
+      "h": "1b2cfd173f24",
+      "t": "FigCraftを2か月ほど使っていますが、Figmaの代わりとしてほぼ十分に機能しています。"
     },
     "alt:figma:app:figcraft.rev.q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "alt:figma:app:figcraft.rev.q[1].text": {
       "h": "e7a1273d7cf8",
@@ -385,8 +385,8 @@
       "t": "**開発者はページのHTMLから作業を始められます。**HTMLをダウンロードするか、コーディングエージェント用のプロンプトをコピーできます。"
     },
     "alt:figma:app:design.rev.bad[0]": {
-      "h": "03c2fb9b7d61",
-      "t": "**Figma ファイルは保存できません。** Figma が編集可能なレイヤーとして開く画像形式を書き出せますが、Figma のチームと往復はできません。"
+      "h": "6295c8821b40",
+      "t": "**.figファイルを保存できません。** 個別のシェイプを編集可能なレイヤーとしてFigmaに取り込むには、Download for Figma (SVG)を使用してください。"
     },
     "alt:figma:app:design.rev.bad[1]": {
       "h": "341567956e20",
@@ -469,8 +469,8 @@
       "t": "再生可能、よりシンプル"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "2ebd74dd14f3",
-      "t": "Figmaへの書き出しでは、**パターン塗り、コメント、開発者向けメモが含まれません**。書き出したWebページには、スクロールやオーバーレイも含まれません。"
+      "h": "c00b54b3b562",
+      "t": ".figファイルでは**コメント、計測値、開発者向けメモも失われます**。Webプロトタイプではスクロールやオーバーレイが省略されます。"
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",
@@ -481,20 +481,20 @@
       "t": "画面はまだリンクできません"
     },
     "alt:figma:compat.table.row[1].c[2]": {
-      "h": "0f6207364d99",
-      "t": "Save Asでは、変換せずに別のFigmaファイルを作成します。複雑なデザインでは、**色やテキスト、コンポーネントの一部が変わることがあります**。"
+      "h": "a12ebe1f8771",
+      "t": "コピーをFigmaの元のデータと比較してください。引き渡す前に**色、テキスト、コンポーネントの一部**を確認しましょう。"
     },
     "alt:figma:compat.table.row[2].c[0]": {
       "h": "9edbe9696899",
       "t": "Figma ファイルの保存なし"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "3f083d0a0463",
-      "t": "ドキュメント記載、未テスト"
+      "h": "7fe07e5c9efd",
+      "t": "画面リンク、未テスト"
     },
     "alt:figma:compat.table.row[2].c[2]": {
-      "h": "d44d1bfddbcc",
-      "t": "Figma が編集可能なレイヤーとして開ける画像を書き出します。往復できる Figma ファイルではありません。エフェクトはインポート時に近似されます。"
+      "h": "ad99e2d3039d",
+      "t": "SVGをFigmaに取り込むと、文字間隔が失われるため**テキストの幅が変わることがあります**。Figmaからインポートする場合、Agent-Native Designは一部のエフェクトを近似処理します。"
     },
     "alt:figma:cred[0].text": {
       "h": "261c3ed0efc9",
@@ -613,8 +613,8 @@
       "t": "Figmaでは誰でも無料でサイズを確認してコードをコピーできます。Dev Modeをすべて使うにはDevシートまたはFullシートが必要です。FigCraftには寸法、メモ、コードがありますが、Dev Modeのツールがすべて揃っているわけではありません。OpenPencilではコード形式としてHTML、React、Vueを選べます。完全なインスペクト画面はありません。\n\nOpenPencilのローカルMCPサーバーには、デスクトップアプリか開発環境が必要です。GetからインストールできるWebアプリでは動作しません。\n\nAgent-Native Designでは、選択したもののサイズ、スタイル、HTMLを確認できます。"
     },
     "cmp:figma:row:save-figma.note": {
-      "h": "1a60b1fa19c4",
-      "t": "FigCraftからFigmaに書き出すと、コメント、開発者向けメモ、寸法、パターン塗りが含まれません。OpenPencilでは複雑なデザインが変わることがあるため、Figmaでコピーを確認してください。Agent-Native DesignではFigmaで編集できる画像を書き出せますが、Figmaファイルは書き出せません。"
+      "h": "6b0e53f37a73",
+      "t": "FigCraftのFigma書き出しでは、コメント、開発者向けメモ、計測値、パターン塗りが省かれます。複雑なデザインはOpenPencilで変わることがあるため、Figmaでコピーを確認してください。Agent-Native DesignはSVG経由で編集可能なシェイプをFigmaに書き出せますが、.figファイルは保存できません。"
     },
     "cmp:figma:row:plugins.note": {
       "h": "d6b4a4b35d30",
@@ -625,8 +625,8 @@
       "t": "FigmaのAIにはクレジット上限があります。Agent-Native Designに含まれるAIも同様です。FigCraftのデスクトップアプリにはAgentタブがありますが、ブラウザー版とAgent-Native版にはありません。OpenPencilにはAIチャットがあり、クラウドプランにはAIクレジットが含まれます。これらのアシスタントは試していません。Agent-Native Designのエージェントは同じウィンドウ内で動作します。"
     },
     "cmp:figma:row:own-ai.note": {
-      "h": "b925dce96aea",
-      "t": "Figma が独自の AI アカウントで動作するかは確認できませんでした。FigCraft のデスクトップアプリはすでにお金を払っている AI アカウントに接続します。ウェブ版には Agent 設定の背後にアシスタントはなく、アカウントの接続は未テストです。OpenPencil も独自の AI アカウントで動作します。Agent-Native Design のリリースノートによれば、独自の AI キーを使えますし、Claude、ChatGPT、Codex からも到達できます。"
+      "h": "4d1fb1f71a38",
+      "t": "FigmaはAIモデルとクレジット上限を記載していますが、確認したページには自分のAIアカウントを接続できるかどうかの記載がありませんでした。FigCraftのデスクトップアプリは、すでに契約しているAIアカウントに接続できます。Web版にはAgent設定の裏にアシスタントがなく、アカウント接続は未テストです。OpenPencilも自分のAIアカウントで使えます。Agent-Native Designのリリースノートには独自のAIキーを使えると記載されており、Claude、ChatGPT、Codexからもアクセスできます。"
     },
     "cmp:figma:row:own-files.note": {
       "h": "ba275700e4b4",
@@ -657,20 +657,20 @@
       "t": "Hacker News, 2026"
     },
     "cmp:figma:fb[1].love": {
-      "h": "9b8928f4f045",
-      "t": "**すでに知っているレイアウト。** あるレビュアーはツールを Figma が置いている場所で見つけ続けました。"
+      "h": "a5ab4a004323",
+      "t": "**Figmaの必要性が減った。** あるユーザーは、数か月使った後にFigCraftがデザイン作業の大部分を担うようになったと述べています。"
     },
     "cmp:figma:fb[1].miss": {
       "h": "baaf99e12ccd",
       "t": "**Figmaに貼り付けたときにレイヤーを編集できるか。**あるユーザーによると、FigCraftのデザインをFigmaに貼り付けると、テキストやコンポーネントがフラットな図形になります。"
     },
     "cmp:figma:fb[1].q[0].text": {
-      "h": "66e65187e192",
-      "t": "このツールで過ごした時間のほとんどは、よく使うツールを探し、Figma がそれらを置いている場所で見つけることだった。"
+      "h": "1b2cfd173f24",
+      "t": "FigCraftを2か月ほど使っていますが、Figmaの代わりとしてほぼ十分に機能しています。"
     },
     "cmp:figma:fb[1].q[0].source": {
-      "h": "aa65f4bebea4",
-      "t": "XDA Developers, 2026"
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
     },
     "cmp:figma:fb[1].q[1].text": {
       "h": "e7a1273d7cf8",
@@ -789,12 +789,12 @@
       "t": "OpenPencilのローカルMCPサーバー"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "ローカルで実行した Agent-Native Design では、大きなデザインを開いて複製できましたが、PNGの書き出しには今回の環境に含まれていない追加のブラウザーコンポーネントが必要です。FigCraftやOpenPencilと比較するには3つすべての作業が必要なため、計測はしていません。"
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Designはテスト画像を書き出せましたが、70個のオブジェクトを複製した際に一部のコピーが保存されませんでした(1回目は70個中58個、2回目は57個)。そのため比較できる作業が2つしか残らず、速度評価には3つ必要です。"
     },
     "gr:alternatives/figma:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/figma:Agent-Native Design:User feedback.s": {
       "h": "6c055688d199",
