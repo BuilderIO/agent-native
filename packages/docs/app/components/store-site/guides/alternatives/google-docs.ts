@@ -144,9 +144,9 @@ export const googleDocsAlternatives: AlternativesGuide = {
         intro:
           "WordCraft suits a report that needs numbered figures, footnotes and a bibliography. Get installs the web editor, where we could save a Word file but couldn’t export a PDF.",
         good: [
-          "**You get Word’s page tools without paying.** Its documentation lists numbered captions, a list of figures and clauses you can restart at any number. That’s the kind of finishing people leave Docs for.",
+          "**You can number figures and clauses automatically.** WordCraft can build a list of figures from numbered captions and restart clause numbering at a number you choose.",
           "**You can review a draft on your own.** WordCraft shows tracked edits in different colors and puts comments in the margin. Save a separate copy for each round of edits.",
-          "**You can build a bibliography.** WordCraft’s documentation lists citation styles including APA and MLA. It also describes how to use a Zotero library.",
+          "**You can build a bibliography from a Zotero library.** WordCraft lists citation styles including APA and MLA.",
         ],
         bad: [
           "**It’s an early release.** WordCraft’s makers call it an alpha. Save a copy before a big edit, especially if you’re working to a deadline.",
@@ -475,7 +475,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Opens .docx" },
             { status: "verified", text: "Accept or reject each one" },
-            "The web edition saved a short document as .docx but **did nothing when we tried to export the same document to PDF**.",
+            "A short document saved as .docx in the web editor, but **PDF export produced no file**.",
           ],
         },
         {
