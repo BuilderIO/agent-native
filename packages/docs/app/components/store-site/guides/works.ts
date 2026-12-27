@@ -104,6 +104,11 @@ export const works = {
       "https://github.com/chwkr/floorplan-suite/blob/3cdbb41a8c8f01cf46642348854bd10c99363490/LICENSE",
     ),
   },
+  goodFortuneCove: {
+    text: "Joe Mabel",
+    href: "https://commons.wikimedia.org/wiki/File:Ocean_waves_at_Good_Fortune_Cove,_Cooks_Chasm_01.mov.webm",
+    license: bySa40,
+  },
   hackrpi: {
     text: "HackRPI",
     href: "https://github.com/hack-rpi/Figma-Designs-2024/tree/8984a33349d133cefbdf78a42a462442acaac145",

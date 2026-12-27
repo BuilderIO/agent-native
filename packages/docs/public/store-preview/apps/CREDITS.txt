@@ -2921,7 +2921,7 @@ ghostty-clip.mp4
 ghostty-clip.webp
 ghostty-clip-640.webp
 ghostty-clip-960.webp
-  Recorded in Ghostty 1.4.0 (MIT) running on macOS with invented harbor TypeScript files and check output; trimmed static pauses.
+  Recorded in Ghostty 1.4.0 (MIT) on macOS with invented project files and check output, splitting the terminal, running git status, widening the new pane and closing it; trimmed static pauses.
 
 musescore-clip.mp4
 musescore-clip.webp
@@ -3286,7 +3286,7 @@ guides/photocraft/photocraft-owl-bg-remove.webp
   Recorded in PhotoCraft (MIT or Apache-2.0) web edition. Stepped capture sped up with an added pointer. Photo: Bubo bubo portrait by Andy Parton (indygnome), CC BY 2.0 (https://commons.wikimedia.org/wiki/File:Bubo_bubo_portrait.jpg). The poster is frame 0.
 
 guides/shotcut/export-shotcut.webp
-  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed export of an invented title card in the Jobs panel.
+  Shotcut 26.11.15 (GPL-3.0) on macOS showing a completed Default-preset export of a coastline title card in the Jobs panel. Footage: "Ocean waves at Good Fortune Cove, Cooks Chasm 01.mov.webm" by Joe Mabel, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Ocean_waves_at_Good_Fortune_Cove,_Cooks_Chasm_01.mov.webm).
 
 guides/designcraft/pdf-before-page.webp
 guides/designcraft/designcraft-import-loss.webp
