@@ -189,12 +189,12 @@
       "t": "क्या आप पुराने वर्शन पर लौट सकते हैं?"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**हाँ। आप प्रोजेक्ट के अंदर संस्करण सहेज सकते हैं**, इसलिए नया विचार आज़माने का मतलब पुराना खोना या प्रतियों से भरा फ़ोल्डर रखना नहीं है। Versions पेज बाईं ओर ट्रैक-दर-ट्रैक प्रोजेक्ट परिवर्तन सूचीबद्ध करता है, दाईं ओर रिविज़न ट्री के साथ जो Project start से शुरू होता है।\n\nसंपादित धुन बंद करके फिर से खोलने के बाद भी सहेजी रही।"
+      "h": "1c0f74da0798",
+      "t": "**Helio संस्करणों को project के अंदर save करता है और किसी भी पहले के बिंदु से शाखा बनाता है।** नया विचार आज़माने का मतलब पुराने को खोना या copies से भरा folder रखना नहीं है।\n\nदाईं ओर Revision tree में, Base arrangement, Alternate ending और Strings variation में बँट जाता है। संपादित melody बंद करके फिर खोलने के बाद भी save रही।"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio का Versions पेज, जिसमें बाईं ओर Project changes सूची और दाईं ओर Project start दिखाने वाला Revision tree है"
+      "h": "b7e2eec9ac38",
+      "t": "Helio का Versions पृष्ठ जिसमें बाईं ओर खाली Project changes pane है और दाईं ओर Revision tree है जहाँ Base arrangement, Alternate ending में शाखा बनाता है और Strings variation, Project start के ऊपर है"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

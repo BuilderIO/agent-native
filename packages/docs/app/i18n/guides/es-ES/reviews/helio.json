@@ -189,12 +189,12 @@
       "t": "¿Se puede volver a una versión anterior?"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**Sí. Puedes guardar versiones dentro de un proyecto**, así que probar una idea nueva no significa perder la anterior ni guardar una carpeta llena de copias. La página Versiones enumera los cambios del proyecto a la izquierda, pista por pista, con un árbol de revisiones a la derecha que empieza en Inicio del proyecto.\n\nUna melodía editada permaneció guardada tras cerrar y volver a abrir."
+      "h": "1c0f74da0798",
+      "t": "**Helio guarda las versiones dentro del proyecto y permite ramificar desde cualquier punto anterior.** Probar una idea nueva no significa perder la anterior ni guardar una carpeta llena de copias.\n\nEn el árbol de Revisiones de la derecha, Base arrangement se divide en Alternate ending y Strings variation. Una melodía editada permaneció guardada tras salir y volver a abrir."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "La página Versions de Helio con una lista Project changes a la izquierda y un Revision tree a la derecha que muestra Project start"
+      "h": "b7e2eec9ac38",
+      "t": "Página de Versiones de Helio con un panel de cambios de Project vacío a la izquierda y un árbol de Revisiones a la derecha donde Base arrangement se ramifica en Alternate ending y Strings variation por encima de Project start"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

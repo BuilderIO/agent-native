@@ -189,12 +189,12 @@
       "t": "可以回到較早的版本嗎？"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**可以。** 專案內可以儲存版本，因此嘗試新想法不會遺失舊版本，也不需要在資料夾裡堆滿副本。「Versions」頁面在左側逐軌列出專案變更，右側則有從 Project start 開始的修訂樹。\n\n編輯過的旋律在結束並重新開啟後仍保持儲存狀態。"
+      "h": "1c0f74da0798",
+      "t": "**Helio 將版本保存在專案內部，並可從任何較早的時間點分支。**嘗試新點子不意味著要失去舊點子，或存滿一資料夾的副本。\n\n在右側的 Revision 樹中，Base arrangement 分支出 Alternate ending 和 Strings variation。一段經編輯的旋律在退出再重新打開後仍保持已儲存的狀態。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio 的 Versions 頁面，左側為 Project changes 清單，右側為顯示 Project start 的 Revision tree"
+      "h": "b7e2eec9ac38",
+      "t": "Helio 的 Versions 頁面，左側是空白的 Project changes 面板，右側是 Revision 樹，其中 Base arrangement 分支出 Alternate ending 和 Strings variation，後者位於 Project start 之上"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

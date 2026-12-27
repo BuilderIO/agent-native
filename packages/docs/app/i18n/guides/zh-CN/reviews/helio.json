@@ -189,12 +189,12 @@
       "t": "可以回到较早的版本吗？"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**可以。你可以在项目内部保存版本**，这样试新想法时不用担心丢失旧版本，也不用留一个装满副本的文件夹。Versions 页面左侧按音轨列出项目变更，右侧是修订树，从 Project start 开始。\n\n退出再重新打开后，编辑过的旋律仍然保存着。"
+      "h": "1c0f74da0798",
+      "t": "**Helio 在项目内部保存版本, 并可从任意较早的节点分支。** 尝试一个新想法并不意味着丢失旧想法, 也不需要留一文件夹的副本。\n\n在右侧的 Revision 树中, Base arrangement 分为 Alternate ending 和 Strings variation。编辑过的旋律在退出并重新打开后仍保持保存。"
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "Helio 的 Versions 页面，左侧为 Project changes 列表，右侧为显示 Project start 的 Revision tree"
+      "h": "b7e2eec9ac38",
+      "t": "Helio 的版本页面, 左侧是空的 Project changes 面板, 右侧的 Revision 树中 Base arrangement 分支为 Alternate ending 和 Strings variation, 位于 Project start 上方"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",

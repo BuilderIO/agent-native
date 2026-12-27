@@ -237,8 +237,8 @@
       "t": "Helio 音符編輯器中四個不同顏色的聲部，上方標出 A Dorian 和 A Ionian"
     },
     "alt:ableton-live:app:helio.slides[1].alt": {
-      "h": "4f7715c9f204",
-      "t": "Helio 的 Versions 頁面，左側是變更音軌清單，右側是專案開頭"
+      "h": "af176c75635a",
+      "t": "Helio 的 Versions 頁面，畫面上有一個 Revision 樹，其中 Base arrangement 分支出 Alternate ending，而 Strings variation 則位於 Project start 之上"
     },
     "alt:ableton-live:app:helio.rev.intro": {
       "h": "560103aace4e",
