@@ -27,6 +27,8 @@ const koKR = {
       download: "{{file}} 다운로드",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog, Yogurt는 내 컴퓨터에서 통화를 요약할 수 있습니다. 먼저 짧은 연습 통화를 녹음한 다음 이름과 날짜를 확인하세요.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive, LocalDive는 선택한 모델로 로컬에서 실행됩니다. Linux 테스트에서는 어느 것도 테스트 셀을 변경하지 못했습니다. 맡기기 전에 작은 작업을 직접 실행해 보세요.",
       tldraw:

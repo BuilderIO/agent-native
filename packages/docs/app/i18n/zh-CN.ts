@@ -27,6 +27,8 @@ const zhCN = {
       download: "下载 {{file}}",
     },
     trials: {
+      granola:
+        "Meetily、Anarlog 和 Yogurt 可以在你自己的电脑上总结通话。先录一段简短的练习通话，再核对其中的姓名和日期。",
       "openai-skydive":
         "Freefall、Opensky、DeskDive 和 LocalDive 都使用你选择的模型在本地运行。在我们的 Linux 测试中，它们都没有更改测试单元格，因此请先亲自运行一个小任务再依赖它们。",
       tldraw:

@@ -25,6 +25,8 @@ const messages = {
       download: "下載 {{file}}",
     },
     trials: {
+      granola:
+        "Meetily、Anarlog 和 Yogurt 可以在你自己的電腦上摘要通話。先錄一段簡短的練習通話，再核對其中的姓名和日期。",
       "openai-skydive":
         "Freefall、Opensky、DeskDive 和 LocalDive 都使用你選擇的模型在本機運行。在我們的 Linux 測試中，沒有一個更改了測試儲存格，因此請先親自執行一項小任務再依賴它們。",
       tldraw:

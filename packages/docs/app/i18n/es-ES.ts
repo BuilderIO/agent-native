@@ -27,6 +27,8 @@ const esES = {
       download: "Descargar {{file}}",
     },
     trials: {
+      granola:
+        "Meetily, Anarlog y Yogurt pueden resumir llamadas en tu propio ordenador. Graba primero una llamada corta de prueba y comprueba los nombres y las fechas.",
       "openai-skydive":
         "Freefall, Opensky, DeskDive y LocalDive funcionan localmente con los modelos que elijas. En nuestras pruebas en Linux, ninguno cambió nuestra celda de prueba, así que ejecuta primero una tarea pequeña por tu cuenta antes de confiar en ellos.",
       tldraw:

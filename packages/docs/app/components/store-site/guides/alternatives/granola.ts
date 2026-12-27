@@ -9,7 +9,7 @@ export const granolaAlternatives: AlternativesGuide = {
   slug: "granola",
   lead: "Halfway through a call, Jon moves his deadline and Maya hands a job to Sam. **Which free app still gets everyone’s to-do list right?**",
   overview:
-    "Try Meetily first. **It got every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said. Stay with Granola if you take notes on your phone.",
+    "Try Meetily first. **Its first summary had every job and final deadline right each time we gave it our made-up call**, though it also added details nobody said. Stay with Granola if you take notes on your phone.",
   original: {
     intro:
       "Granola turns a call and your own rough notes into a tidy summary, **without a bot joining the meeting**.",
@@ -55,7 +55,7 @@ export const granolaAlternatives: AlternativesGuide = {
           src: "/store-preview/guides/granola/yogurt-summary.webp",
           alt: "Yogurt’s summary of the made-up call. Next steps give John the booking form by January 15, Sam the photo licenses by January 12 and Priya the launch email by January 14",
           caption:
-            "Written on a Linux computer with 60 GB of memory. All three next steps are right.",
+            "The first of three summaries. All its next steps are right.",
           width: 2000,
           height: 1250,
         },
@@ -75,16 +75,18 @@ export const granolaAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "Yogurt got every deadline right, but **who had to do what depended on the computer**. On a Linux computer with 60 GB of memory, its next steps were all correct. On a Mac with 16 GB, where it picked a smaller model, one job went to the wrong person.",
+          "Yogurt followed both changes of plan in all three live calls, but **only the first summary had every name and date right**. The second called Jon “Client” and lost the email’s deadline. The third put the launch on the wrong day of the week.",
         good: [
           "**You can bring your Granola history.** Yogurt takes the file Granola emails you, on any Granola plan. We haven’t tried it.",
           "**You can upload an old recording.** We gave it an 80-second sound file on a Mac without turning on the microphone, and it put the right speaker on every line.",
+          "**It finds your own notes too.** Searching for a word we had only typed brought up all three meetings.",
         ],
         bad: [
           "**It’s very new.** The project went public in November 2026 and gets frequent updates, so keep copies of important notes.",
-          "**Its next steps can name the wrong person.** Maya said Sam would send the photo licenses, but on the Mac all three summaries of one recording still gave the job to Maya. The third listed Sam as well.",
-          "**Your own notes may stay separate.** The reminder we typed was saved with the meeting, but it didn’t reach the summary.",
-          "**It needs room.** Yogurt picks models to suit your computer. They took up 6.8 GB on a Mac with 16 GB of memory, and 19 GB on a Linux computer with 60 GB.",
+          "**A smaller computer may do worse.** On a Mac with 16 GB of memory, where Yogurt picked a smaller model, all three summaries of one recording gave Sam’s job to Maya. The third listed Sam as well.",
+          "**Your own notes may stay separate.** The reminder we typed was saved every time, but no first summary mentioned it. It appeared once we asked for a new one.",
+          "**We found no way to correct the transcript.** You can’t fix a misheard word or put a name on Them. Adding Jon to the guest list did put his name in the next summary.",
+          "**It needs room.** Yogurt picks models to suit your computer. They took up 6.8 GB on a Mac with 16 GB of memory. On a Linux computer with 60 GB they needed 19 GB at first, then 14 GB.",
         ],
         questions: [
           {
@@ -135,7 +137,7 @@ export const granolaAlternatives: AlternativesGuide = {
         intro:
           "Anarlog gives you the most control over what the AI reads, but **the summary is only as good as the model you set up**. With the one its own guide suggests, none of our three summaries was ready to send.",
         good: [
-          "**You can correct the transcript.** Fix a word or change who said it, and apply a name everywhere that person speaks.",
+          "**You can correct the transcript.** We fixed a misheard word and changed Speaker 1 to Jon everywhere at once. Both were still there after a restart.",
           "**It keeps your notes with the call.** What we typed was saved word for word, and the transcript showed who was speaking.",
           "**It saves the most file types.** Export to PDF, text, Markdown or Org, with your notes, the summary, the transcript or all three.",
         ],
@@ -143,6 +145,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**Check the dates.** Two of three transcripts turned January 15 into January 5, and the summaries repeated the mistake.",
           "**The free setup can come back empty.** Qwen 3.5 4B in Ollama gave us no summary at all in three tries. The text had been cut off at Ollama’s standard length limit.",
           "**Free private summaries take some setup.** You install a second program, such as Ollama, or use your own AI account. Hosted AI needs Pro at $14 a month.",
+          "**Search missed words in our notes and transcripts.** It found meetings by title, but nothing for “gift card” or “logo”.",
           "**Windows and Linux are still in beta.** Live transcription on your own computer needs an Apple silicon Mac.",
         ],
         questions: [
@@ -185,8 +188,9 @@ export const granolaAlternatives: AlternativesGuide = {
           "**It kept up when plans changed.** The task table had the right person and the final date for each job. The call times it lists beside them can point to the older date.",
         ],
         bad: [
-          "**It doesn’t tell you who spoke.** Speaker names are part of Meetily Pro, which costs $10 per user a month, billed yearly.",
-          "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries.",
+          "**It doesn’t tell you who spoke**, and we found no way to fix a misheard word. Speaker names are part of Meetily Pro, which costs $10 per user a month, billed yearly.",
+          "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
+          "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
           "**It can fill in details that aren’t true.** Two of its four summaries said the website was being handed to another team, when it was Maya who was changing teams.",
         ],
         questions: [
