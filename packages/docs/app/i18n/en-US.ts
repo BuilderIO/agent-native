@@ -4671,12 +4671,16 @@ type PluralKey =
   `${string}_${"zero" | "one" | "two" | "few" | "many" | "other"}`;
 
 /** Locales supply only the plural categories their language uses. */
-export type PluralLocaleMessages = Omit<typeof enUS, "siteContent"> & {
-  siteContent: {
-    [K in keyof typeof enUS.siteContent as K extends PluralKey
-      ? never
-      : K]: (typeof enUS.siteContent)[K];
-  } & Record<PluralKey, string>;
+type LocalizedPlurals<T> = {
+  [K in keyof T as K extends PluralKey ? never : K]: T[K];
+} & Record<PluralKey, string>;
+
+export type PluralLocaleMessages = Omit<
+  typeof enUS,
+  "siteContent" | "store"
+> & {
+  siteContent: LocalizedPlurals<typeof enUS.siteContent>;
+  store: LocalizedPlurals<typeof enUS.store>;
 };
 
 export default enUS;

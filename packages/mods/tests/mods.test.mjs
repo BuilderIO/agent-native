@@ -4225,3 +4225,26 @@ test("add can fetch an unlisted app without running it", (t) => {
   );
   assert.equal(existsSync(join(home, "ran")), false);
 });
+
+test("a Desktop handoff binds both the GitHub app revision and mod bytes", (t) => {
+  const { call, mod, home, base } = setup(t, true);
+  const folder = mod("pinned");
+  const dir = join(home, "pinned-apps");
+  const args = [folder, "--dir", dir, "--foreground", "--yes"];
+  const repo = "example/fixture@";
+  assert.match(call([repo + "main", ...args], 2).error, /different repository/);
+  assert.match(
+    call([repo + base, ...args, "--expect-patch", "a".repeat(64)], 2).error,
+    /mod changed/,
+  );
+  assert.equal(existsSync(dir), false);
+  const result = call([repo + base, ...args]);
+  assert.equal(
+    readFileSync(join(result.source, "item.txt"), "utf8"),
+    "pinned\n",
+  );
+  assert.match(
+    call([repo + "f".repeat(40), ...args], 2).error,
+    /differs from the pinned source/,
+  );
+});

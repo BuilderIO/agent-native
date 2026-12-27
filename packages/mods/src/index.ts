@@ -825,17 +825,19 @@ async function launchMod(
     check(
       !coordinate.path &&
         !coordinate.tail &&
-        !coordinate.ref &&
+        (!coordinate.ref || /^[a-f0-9]{40}$/.test(coordinate.ref)) &&
         coordinate.repo.toLowerCase() === external?.repo.toLowerCase(),
       "Mod targets a different repository",
     );
   const requestedId =
     requested === "vscode" && row?.app === "code-server" ? row.app : requested;
-  const listed = data.apps.find((a) =>
-    coordinate
-      ? a.repo.toLowerCase() === coordinate.repo.toLowerCase()
-      : a.id === requestedId,
-  );
+  const listed = coordinate?.ref
+    ? undefined
+    : data.apps.find((a) =>
+        coordinate
+          ? a.repo.toLowerCase() === coordinate.repo.toLowerCase()
+          : a.id === requestedId,
+      );
   const outside =
     external &&
     (coordinate ||
@@ -843,14 +845,20 @@ async function launchMod(
       requestedId === external.manifest.app)
       ? { id: repoId(external.repo), name: external.repo, repo: external.repo }
       : undefined;
-  const target: App | undefined = listed ?? outside;
+  const target: App | undefined =
+    listed ??
+    (outside && coordinate?.ref
+      ? { ...outside, base: coordinate.ref }
+      : outside);
   check(target, "Unknown app: " + name);
   const id = target.id;
   const native = nativeApps.find(
     (a) => a.id === id && a.repo.toLowerCase() === target.repo.toLowerCase(),
   );
   check(
-    !native || (native.repo === target.repo && native.base === target.base),
+    !native ||
+      !!coordinate?.ref ||
+      (native.repo === target.repo && native.base === target.base),
     "This version of an-mod can't build the current " +
       target.name +
       " release. Run npx an-mod@latest " +
@@ -888,6 +896,18 @@ async function launchMod(
     repo,
     interactive,
   );
+  if (coordinate?.ref) {
+    check(
+      !custom && (!current || current.base === coordinate.ref),
+      "Installed app differs from the pinned source. Use --dir <new parent>.",
+    );
+    if (!plan)
+      await checkRevocations(
+        [{ digest: coordinate.ref, source: requested }],
+        true,
+        "apps",
+      );
+  }
   const matches = (m: { identity?: string | undefined; digest: string }) =>
     mod.identity
       ? m.identity === mod.identity
@@ -950,7 +970,7 @@ async function launchMod(
     (listed
       ? await install(id, data, appHome(dir), false, false, false)
       : await install(
-          target.repo,
+          coordinate?.ref ? target.repo + "@" + coordinate.ref : target.repo,
           undefined,
           appHome(dir),
           false,
