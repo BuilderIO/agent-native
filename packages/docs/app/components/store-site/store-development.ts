@@ -193,7 +193,7 @@ export const releaseGradeNotes: Partial<Record<string, string>> = {
   drawDB:
     "November 2026 was the only month from December 2025 through November 2026 with a dated drawDB release note.",
   "SVG-Edit":
-    "SVG-Edit’s release list shows nothing between December 2025 and November 2026. Version 7.5.0 followed on December 7, 2026.",
+    "SVG-Edit has confirmed public deployments in July and August 2026. Deployments from December 2025 to March 2026 have no surviving success record, so those four months stay unknown and the grade is withheld. Version 7.5.0 followed on December 7, 2026.",
 };
 
 const releaseNotes: Partial<Record<string, string>> = {

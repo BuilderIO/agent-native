@@ -473,7 +473,6 @@ it("counts the twelve verified Office release months on guides and their reviews
 it("keeps a checked zero and its release note beside the grade", () => {
   for (const [app, expected] of [
     // oracle-change: The release note uses a typographic apostrophe.
-    ["SVG-Edit", "D · 0/100. SVG-Edit’s release list"],
     ["drawDB", "D · 8.3/100. November 2026"],
   ] as const) {
     const product = graded({ app });
