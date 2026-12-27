@@ -62,9 +62,9 @@ export const materialcraft: AppGuide = {
           cells: [
             {
               status: "partial",
-              text: "7 of 12 kept our change, 4 looked right",
+              text: "7 of 12 kept edits, 4 looked right",
             },
-            "All 12 opened in MaterialCraft, but **five lost our edit on the way back**. Those five were metals built from the same blocks. Seven returned to Designer without repair, and both AI readers agreed that four of those seven looked right.",
+            "All 12 projects opened, but **five lost edits and block connections on the way back to Designer**. Seven returned intact, and four matched the original look.",
           ],
         },
         {
@@ -213,7 +213,7 @@ export const materialcraft: AppGuide = {
     "outside-fonts":
       "MaterialCraft uses a font saved with the project, but has no command to add one. If the font is missing, it normally substitutes Liberation Mono without warning.",
     "sbs-projects":
-      "Work on a copy. All 12 projects opened in MaterialCraft, but only seven kept our edit in Designer without repair. Both AI readers agreed that four of those seven looked right.",
+      "Work on a copy. All 12 projects opened, 7 came back to Designer with edits intact, and 4 matched the original look.",
     "adjust-in-painter":
       "Designer’s sliders work in Substance 3D Painter. MaterialCraft’s sliders work in TextureCraft’s desktop app if both apps are installed. Its web edition only displays them.",
     "ready-made-blocks":

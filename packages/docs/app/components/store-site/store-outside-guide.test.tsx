@@ -56,11 +56,11 @@ it.each([
     const next = slides?.[1];
     assert(first && next?.caption);
     const { html } = await comparisonPage(slug);
-    const opening = html.split("<table")[0]!;
+    const opening = html.split("<table")[0];
     expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
     expect(opening).toContain(next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
-    expect(section?.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
+    expect(section.match(/<figure[^>]*>.*?<a href="([^"]+)"/s)?.[1]).toBe(
       first.src,
     );
   },
