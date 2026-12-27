@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic이 완성된 촬영분을 내보내는 데 가장 빠르고, darktable이 바로 뒤를 따릅니다.** RawTherapee는 눈에 띄게 더 오래 걸리고, LightCraft는 제작사 자체 릴리스에는 없는 충돌 수정이 있어도 몇 분이 걸릴 수 있습니다.\n\n새 폴더를 여는 것은 darktable과 RawTherapee가 거의 즉시처럼 느껴지고, darktable이 배치 사진의 밝기를 가장 빨리 올립니다."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "7efc2aa46403",
-      "t": "웹 앱과 Mac 앱의 0.22.0 및 0.23.0 버전을 사용했습니다. 웹 앱에서는 일부 기능만 확인했기 때문에 기능 등급은 데스크톱 앱을 기준으로 매겼습니다. 데스크톱 카탈로그 및 프리셋 지원 여부는 문서를 참고했습니다. 프리셋 프로필 제한은 0.23.0 버전에 적용됩니다."
+      "h": "dab94760f424",
+      "t": "웹 앱과 Mac 앱을 사용했으며 버전은 0.22.0과 0.23.0이었다. 웹에서는 일부 기능만 확인했으므로 기능 평가는 데스크톱 앱을 기준으로 한다. 데스크톱 카탈로그 지원은 문서에 따른 것이다. Mac에서 LightCraft 0.23.0은 합성 XMP 프리셋 하나를 PNG에 적용했다. 노출은 +0.50으로, 대비는 +25로 올랐다. 재설정하면 원래 설정으로 돌아갔다. .lrtemplate 파일은 시도하지 않았다. 프리셋 프로파일 제한은 0.23.0에 적용된다."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,12 +193,12 @@
       "t": "더 작은 RAW 배치(최대 30메가픽셀)는 정상적으로 내보내졌습니다. **42메가픽셀 이상의 사진을 포함한 배치는 반복해서 충돌했고 파일을 하나도 만들지 못했습니다.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "fbd040238f7d",
-      "t": "문서상 XMP 프리셋을 읽음"
+      "h": "27df9d5775f1",
+      "t": "Mac에서 XMP 프리셋을 적용함"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "bb4f930c9cd7",
-      "t": "프리셋 가져오기는 데스크톱 앱용으로 문서화돼 있지만(거기서는 테스트하지 않았습니다), 여기서 제공하는 버전에서는 프리셋 선택기가 열리지 않았습니다. LightCraft는 Adobe의 별도 color profile 파일을 읽을 수 없으므로, 그런 파일에 의존하는 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
+      "h": "1bb58279868e",
+      "t": "Mac 앱은 프리셋에 맞게 사진을 밝게 하고 대비를 높였다. 웹 앱의 프리셋 선택기는 열리지 않았다. LightCraft는 Adobe의 별도 컬러 프로파일 파일을 읽을 수 없으므로, 그런 프로파일에 의존하는 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있다."
     },
     "rev:lightcraft:story:compare-shots.heading": {
       "h": "70a720a71b30",
@@ -361,8 +361,8 @@
       "t": "LightCraft for Mac은 언제 필요한가요?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Lightroom 카탈로그를 가져오려면 Mac 앱을 사용하세요.** 웹 앱에서는 카탈로그를 가져오거나 프리셋 파일을 선택할 수 없었고, 대용량 RAW 내보내기는 여러 차례 앱을 다운시켰습니다.\n\n저희가 촬영한 황야 사진은 Mac 앱에서 보여 드립니다."
+      "h": "ecbb3e7bbfdd",
+      "t": "**Lightroom 카탈로그를 가져오려면 Mac 앱을 사용하자.** 웹 앱은 카탈로그를 가져오거나 프리셋 파일을 선택할 수 없었고, 대용량 RAW 내보내기는 반복적으로 충돌했다.\n\n나란히 비교한 일출 사진에서는 Mac 앱이 보인다. 라이브러리 백업 메시지는 웹 앱에서 표시된 것이다."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom과 LightCraft에는 자르기 기능과 기울어진 벽을 바로잡는 슬라이더가 있습니다. LightCraft의 자동 수평 보정은 실제 건물에서 정확하지 않을 수 있어 슬라이더를 직접 조정해야 할 수도 있습니다."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "48ba1790c4df",
-      "t": "LightCraft의 데스크톱 앱은 이를 가져오지만 Adobe 자체 color profile 파일은 읽을 수 없으므로, 그런 파일에 의존하는 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있습니다."
+      "h": "3ab4c94a4e9a",
+      "t": "Mac에서 LightCraft는 XMP 프리셋의 노출과 대비를 적용했다. 별도의 Adobe 컬러 프로파일이 필요한 프리셋은 다르게 보이거나 눈에 띄는 효과가 없을 수 있다."
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW, 같은 슬라이더"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**JPEG가 나타나지 않아도 편집 내용은 그대로 남아 있었다.** LightCraft web 0.23.0에서 Canon RAW 파일 하나만으로 따로 시도한 경우, Export 창은 오류 메시지 없이 열린 상태로 남았다. Chrome을 종료하고 다시 열었을 때도 Exposure는 여전히 +1로 유지되어 있었다."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "File → Back Up Library를 선택하면 원본 사진과 노출 설정이 포함된 ZIP 파일이 저장되었다. 브라우저 저장 공간을 지울 경우에 대비해 브라우저 밖에도 사본을 보관해 두자."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft가 원본 사진 한 장(27.7 MB)을 백업했음을 확인하고, 해당 파일을 안전한 곳에 보관해 달라고 안내하고 있다"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "라이브러리 백업"
     }
   }
 }

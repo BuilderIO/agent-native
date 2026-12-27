@@ -444,14 +444,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "Manus는 로그인이 필요해서 로컬 명령어 테스트에 포함할 수 없었습니다."
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
       "t": "OpenClaw에서 브라우저 로그인 정보나 로컬 모델을 사용할 수 있나요?"
@@ -681,8 +673,8 @@
       "t": "Agent default, Read only, Ask me, Auto-review, Full access 선택지가 있는 OpenClaw 권한 메뉴"
     },
     "rev:openclaw:perf": {
-      "h": "9183e173fa67",
-      "t": "Hermes Agent는 스킬을 나열하고 도움말을 여는 데 더 빨랐습니다. OpenClaw는 긴 대화의 마지막 메시지로 돌아오는 데 더 빨랐습니다. 저희는 AI 모델에 답을 묻지 않고 로컬 명령어만 측정했습니다."
+      "h": "3c9b53a9dfff",
+      "t": "Manus는 타이핑 속도가 더 빨랐고, OpenClaw는 화면을 더 빠르게 전환했습니다. 두 데스크톱 앱에서 모두 메시지 입력창과 메뉴를 테스트했습니다. 어느 어시스턴트가 더 빨리 답변하는지는 측정하지 않았습니다."
     }
   }
 }

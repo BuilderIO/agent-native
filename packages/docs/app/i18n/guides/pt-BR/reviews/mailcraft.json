@@ -181,8 +181,8 @@
       "t": "**Use uma conta de trabalho do Microsoft 365 para convites e links do Teams.** O MailCraft diz que seu app para desktop pode verificar quando colegas estão livres e acompanhar as respostas deles."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "4a10c9aca173",
-      "t": "O MailCraft diz que pede confirmação antes de enviar atualizações ou cancelamentos. Ainda não enviamos convites nós mesmos."
+      "h": "3ab64d87151d",
+      "t": "Podemos preencher os detalhes da reunião e adicionar participantes sem fazer login. Fechamos o rascunho sem enviá-lo. O MailCraft afirma que pede confirmação antes de enviar atualizações ou cancelamentos."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -357,8 +357,8 @@
       "t": "Não testado"
     },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
+      "h": "fd16b6a5104e",
+      "t": "Janela Nova reunião do MailCraft com dois participantes obrigatórios e uma revisão de cartaz de meia hora no Studio B"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -459,6 +459,10 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "O Outlook.com recebe e-mails e eventos do calendário, mas muitas contas mais recentes não conseguem enviar e-mails, e os convites podem nunca chegar. O Gmail recebe e-mails, mas não contatos, e não consegue enviar convites por e-mail. É possível ver o calendário por um link da web, mas não fazer alterações. Os rascunhos ficam salvos apenas nesse computador."
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "Calendário local"
     }
   }
 }
