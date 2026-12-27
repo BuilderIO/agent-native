@@ -58,6 +58,8 @@ function setup(t) {
   const env = {
     ...process.env,
     HOME: home,
+    NODE_OPTIONS:
+      "--import=" + new URL("./fixtures/revocations.mjs", import.meta.url).href,
     USERPROFILE: home,
     T3CODE_HOME: join(home, ".agent-native-desktop"),
     AGENT_NATIVE_APPS_DIR: "",

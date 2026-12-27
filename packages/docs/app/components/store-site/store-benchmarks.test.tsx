@@ -89,6 +89,9 @@ it.each([390, 1440])(
         .getByRole("link", { name: "Test files and scoring criteria" })
         .getAttribute("href"),
     ).toBe("/oss-benchmarks/methodology/#evidence");
+    expect(
+      view.getByRole("link", { name: "App reviews" }).getAttribute("href"),
+    ).toBe("/apps/reviews/");
     const clicks: boolean[] = [];
     // Observe native navigation after React handlers, then keep jsdom on this page.
     view.container.addEventListener("click", (event) => {

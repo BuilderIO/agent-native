@@ -98,7 +98,7 @@ export function StoreReviewsPage({ scores }: { scores: ReviewScores }) {
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges">
-        <GridInner className="flex flex-col gap-10 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-14">
+        <GridInner className="flex flex-col gap-8 px-[var(--b-hero-px)] py-[var(--spacing-12)]">
           <div className="flex flex-col gap-4">
             <h1 className={title}>{reviewsDirectory.title}</h1>
             <p className={intro}>{reviewsDirectory.description}</p>
@@ -119,7 +119,7 @@ export function StoreReviewsPage({ scores }: { scores: ReviewScores }) {
                 )
               }
             />
-            <div className="grid gap-5 md:grid-cols-2">
+            <div className="store-review-list flex flex-col">
               {shown.map((review, index) => {
                 const score = scores[review.id]?.score ?? null;
                 const { listed, clip, chosen, shot, image } =
@@ -129,7 +129,9 @@ export function StoreReviewsPage({ scores }: { scores: ReviewScores }) {
                     key={review.id}
                     to={path(review.path)}
                     name={review.name}
-                    summary={review.choice}
+                    summary={index === 0 ? review.description : review.reason}
+                    hero={index === 0}
+                    compact={index > 0}
                     action={t("store.viewDetails")}
                     icon={listed && <AppIcon app={listed} size={52} />}
                     image={image}

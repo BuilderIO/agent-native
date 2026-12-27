@@ -10,12 +10,12 @@ import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
 import { listingModIntro, modIntro } from "./store-mod-ideas";
 import { AppBadge, AppModList, leadMods, ModCards } from "./store-mod-rows";
-import { type Mod, modsForApp, offersMods } from "./store-mods-data";
+import { modsForApp, offersMods } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modsHub } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
 
-export function ModHost({ mod }: { mod: Mod }) {
+export function ModHost({ mod }: { mod: { app: string; id: string } }) {
   const t = useT();
   const path = useStorePath();
   const host = apps.find((item) => item.id === mod.app);
@@ -122,7 +122,7 @@ export function StoreMods({
   current,
 }: {
   appId: string;
-  current?: Mod;
+  current?: { app: string; id: string };
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };

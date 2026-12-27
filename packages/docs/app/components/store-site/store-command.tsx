@@ -74,13 +74,15 @@ export function TerminalInstall({
   command,
   requires,
   beside,
+  label: customLabel,
 }: {
   command: string;
   requires?: string | undefined;
   beside: boolean;
+  label?: string | undefined;
 }) {
   const t = useT();
-  const label = t("store.terminalInstall");
+  const label = customLabel ?? t("store.terminalInstall");
   const trigger = beside ? (
     <TooltipProvider delayDuration={150}>
       <Tooltip>
