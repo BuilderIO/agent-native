@@ -13,7 +13,7 @@ const scope =
 
 export const lucidchartTrial: Trial = {
   fullGroup: true,
-  timesOnly: ["Excalidraw"],
+  timesOnly: ["Excalidraw", "Mermaid Live Editor"],
   gradeNotes: { "draw.io": note },
   translatedNotes: ["speed.drawioTimed"],
   scope,

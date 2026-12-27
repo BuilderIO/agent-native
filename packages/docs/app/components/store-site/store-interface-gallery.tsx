@@ -83,6 +83,7 @@ function warm(
 
 export function InterfaceGallery({
   slides,
+  shownAbove,
   name,
   hero = Boolean(name),
   side = false,
@@ -95,6 +96,7 @@ export function InterfaceGallery({
   side?: boolean;
   /** Comparison pages only: 80px previews under the picture. Reviews and Store keep their own sizes. */
   largeThumbs?: boolean;
+  shownAbove?: { src: string; poster?: string } | undefined;
   slides: {
     src: string;
     alt: string;
@@ -109,7 +111,17 @@ export function InterfaceGallery({
   }[];
 }) {
   const t = useT();
-  const [selected, setSelected] = useState(0);
+  const [selected, setSelected] = useState(() => {
+    if (!shownAbove || slides.length < 2) return 0;
+    const path = (src: string) => src.split(/[?#]/)[0];
+    const picture = path(shownAbove.poster ?? shownAbove.src);
+    const distinct = slides.findIndex(
+      ({ src, clip }) =>
+        path(src) !== picture &&
+        (!clip || path(clip.src) !== path(shownAbove.src)),
+    );
+    return Math.max(0, distinct);
+  });
   const slide = slides.at(selected) ?? slides.at(0);
   if (!slide) return null;
   const { clip } = slide;

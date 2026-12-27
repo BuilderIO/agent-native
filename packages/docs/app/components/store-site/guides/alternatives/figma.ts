@@ -202,7 +202,8 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "Text selected below the heading in the IT-Wallet design in OpenPencil, which warns five font faces are unavailable or substituted",
-          caption: "Select text to edit it. OpenPencil warns five fonts are missing or replaced here.",
+          caption:
+            "Select text to edit it. OpenPencil warns five fonts are missing or replaced here.",
           credit: works.wallet,
         },
         {
