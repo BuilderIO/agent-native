@@ -305,10 +305,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   "lightcraft-focus-peaking": {
     intro: "See **where to zoom in** to check the focus of a photo.",
     points: [
-      "Amber marks pick out sharp edges in the Loupe preview without changing the photo.",
-      "Each photo is judged against its own edges. Even a soft shot can light up, so compare the same detail at 100%.",
+      "Amber marks pick out sharp edges in the Loupe preview and follow your pan and zoom without changing the photo or exports.",
+      "If a flat or very soft shot has no strong edges, a label tells you no sharp edges were found.",
     ],
-    howTo: "In the Loupe, choose View → Loupe Overlay → Focus Peaking.",
+    howTo:
+      "In the Loupe, choose View → Loupe Overlay → Focus Peaking. Press Escape to turn the overlay off.",
   },
   "lightcraft-blink-compare": {
     intro:
