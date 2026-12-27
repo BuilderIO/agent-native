@@ -244,6 +244,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Write sheet music, arrange full scores and audition parts on an Apple silicon Mac.",
     ],
     [
+      "hex",
+      "Hex",
+      "Audio",
+      "Dictate offline on an Apple silicon Mac with macOS 15 or later.",
+    ],
+    [
       "helio",
       "Helio",
       "Audio",
