@@ -29,8 +29,8 @@
       "t": "Typora 側邊欄有相符檔案，已開啟文件中搜尋字詞已標亮"
     },
     "alt:typora:orig.rev.intro": {
-      "h": "da0f91b6107c",
-      "t": "**Typora 仍是這裡打磨得最好的單頁 Markdown 編輯器，$14.99 一次買斷，雖然它不支援多章節書籍匯出和內建引用。**"
+      "h": "54a04062deba",
+      "t": "**Typora 仍是這裡最精緻的單頁 Markdown 編輯器，一次付費 $14.99**，但沒有多章節書籍匯出或內建引用功能。"
     },
     "alt:typora:orig.rev.good[0]": {
       "h": "547bc4986363",
@@ -353,8 +353,8 @@
       "t": "額外儲存格有風險"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "a94666a5e730",
-      "t": "依序選擇 File，再選 Open Folder。Typora 的主題不會跟著來。在 Linux 上，格式化檢視隱藏了額外表格儲存格，儲存時抹去它們；原始碼檢視則完整保留。"
+      "h": "37ac381aebae",
+      "t": "選擇 File，再選 Open Folder。Typora 的主題不會一併帶過來。在 Linux 上，格式化檢視會隱藏多出的表格儲存格，並且**在儲存時將它們刪除；原始碼檢視則會完整保留**。"
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -365,8 +365,72 @@
       "t": "有些表格看起來像程式碼"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "f86a07f3ecce",
-      "t": "在 Linux 上，改標題讓檔案其餘部分保持完整。切換之前，先試一章同時有圖片和表格的內容。"
+      "h": "b18d7fec5123",
+      "t": "在 Linux 上，修改標題後檔案其他內容都保持完整。**切換前，請先試試包含圖片和表格的章節**。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora 售價 $14.99，一次付費，未含稅，供一人於三台裝置使用。可免費試用 15 天。資料查核日期：2026 年 12 月。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "看看 Typora 的替代選擇"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora 中的展覽計畫，標題為《富嶽三十六景》，包含葛飾北齋的《神奈川沖浪裏》和一份檢查清單"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora 中列出八幅葛飾北齋版畫、尺寸、展間和狀態的表格"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora 中的葛飾北齋《凱風快晴》，下方有作品說明牌和展間編號清單"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora 的側邊欄顯示相符的檔案，搜尋字詞在開啟的文件中反白"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "適合整理互相連結的筆記，如果您不在意是否為開放原始碼"
+    },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "在 Linux 上，**Zettlr 刪除書籍內容並儲存的速度最快，MarkText 匯出 HTML 和 PDF 的速度最快。**Zettlr 刪除並儲存約需 0.3 秒，MarkText 則約需 3.6 秒。MarkText 匯出 HTML 不到半秒，Zettlr 約需 4.6 秒；匯出 PDF 時，MarkText 約需 1.8 秒，Zettlr 約需 5.7 秒。兩款應用程式匯出的內容都完整保留書中每個字元；刪除作業完成後，只剩下書籍最後一行，符合預期。"
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "在 Linux 上測試 MarkText 和 Zettlr，各跑三輪。Typora 未納入這次測試。"
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "2026 年 12 月 26 日，我們在一台 Linux 電腦（Ubuntu 24.04、8 個虛擬 CPU、16 GB 記憶體）上測量 MarkText 0.24.0 和 Zettlr 4.11.1 的速度。兩者都使用官方 Linux 版本，不需要帳號或登入。Zettlr 使用內附的 Pandoc；MarkText 則需要額外安裝一個系統程式庫才能啟動。兩款應用程式使用相同的 Markdown 書籍，內容取自《白鯨記》，另加兩行，共 1,828,228 位元組。每項作業各跑三輪，每輪交替先啟動的應用程式。各項作業採用三輪中的中間值；每項作業時間精確到十分之一秒，不扣除時間，且只有至少一款應用程式需要一秒以上的作業才列入計時。刪除作業會選取除最後一行 End 以外的所有內容，再刪除並儲存；兩款應用程式在刪除與儲存按鍵之間都固定暫停 230 毫秒，扣除這段暫停時間後，兩者刪除的字元數相同。HTML 使用各應用程式內建的 HTML 匯出功能；PDF 則使用 Zettlr 的 Simple PDF 設定檔和 MarkText 的 PDF 匯出功能。每次匯出計時都從最後一次點擊開始，接著再等一秒，確認完成的檔案已停止變動，並從每次匯出時間中扣除這一秒。我們在點擊後 0.3 秒才首次檢查檔案是否出現，因此匯出時間即使更短，顯示結果也至少會是這個時間。MarkText 的 HTML 匯出時間可能比顯示的更短。我們逐一檢查匯出檔案的內容是否與書籍一致：每個字元都依序相同，包含 Pandoc 以清單編號呈現的章節數字。"
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "只測量了 Linux 上的 MarkText 和 Zettlr。Typora 未納入這次測試，因此沒有速度評分。"
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "可以將多個章節匯出成一份文件嗎？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr 可讓您選擇章節並安排順序。**筆記可以留在同一個資料夾，不會出現在匯出檔案中。新增或重新命名章節後，請手動更新清單。Typora 的這項功能請求目前仍未結案。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr 的預覽畫面，左側有四個章節，右側顯示開啟章節的目錄"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "如何在 Zettlr 中設定專案"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
@@ -500,17 +564,9 @@
       "h": "bbbc057c39df",
       "t": "Typora 的執行平台"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "MarkText 的版本說明指出，Mac 下載檔未經簽署；Mac 內建的命令列檢查也拒絕了該檔案，因此我們沒有計時。"
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "我們還沒有為評級對 Typora 和 Zettlr 計時。在一次臨時檢查中，用一本 1.8 MB 的書，每個命令後約等 1.25 秒查看。兩款編輯器都已插入文字並在全書取代了一個字詞。到那時 Zettlr 也已剪下全部文字。Typora 還在處理那一步。Typora 沒有開啟我們的 3.7 MB 檔案。"
+      "h": "540d487adeea",
+      "t": "我們沒有為 Typora 計時評分。一次性的測試中，我們使用一本 1.8 MB 的書籍，在每個指令執行後約 1.25 秒查看結果。那時兩款編輯器都已插入文字，並在整本書中替換了指定字詞。Zettlr 也已刪除所有文字，Typora 則仍在處理這個步驟。Typora 無法開啟我們的 3.7 MB 檔案。"
     },
     "gr:alternatives/typora:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,14 +579,6 @@
     "gr:alternatives/typora:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "無公開紀錄"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "我們還沒有為評級對 Typora 和 Zettlr 計時。在一次臨時檢查中，用一本 1.8 MB 的書，每個命令後約等 1.25 秒查看。兩款編輯器都已插入文字並在全書取代了一個字詞。到那時 Zettlr 也已剪下全部文字。Typora 還在處理那一步。Typora 沒有開啟我們的 3.7 MB 檔案。"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
     }
   }
 }

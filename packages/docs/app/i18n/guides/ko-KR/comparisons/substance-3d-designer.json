@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "bf119828b137",
-      "t": "Designer에서 머티리얼을 만들었는데 팀원이 Painter에서 마감 질감을 바꾸고 싶어 합니다. 텍스처뿐 아니라 **슬라이더 설정도 함께 전달**할 수 있어야 합니다."
+      "h": "08de06e3a946",
+      "t": "Substance 3D Designer를 대체하면, **팀원이 직접 만든 슬라이더로 Painter에서 머티리얼을 계속 조정할 수 있나요**?"
     },
     "alt:substance-3d-designer:overview": {
       "h": "a5666d730b5e",
@@ -233,8 +233,8 @@
       "t": "MaterialCraft 없이 슬라이더를 공유할 수 있나요?"
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
-      "h": "c3192dc24aea",
-      "t": "**아니요.** TextureCraft 가이드는 데스크톱 앱에서 연결한 재료를 조정할 수 있지만 MaterialCraft도 설치됐을 때만이라고 해요. Painter는 파일을 읽을 수 없으니 두 앱 없는 사람에게는 완성 이미지를 보내세요."
+      "h": "139543427961",
+      "t": "TextureCraft에서 연결된 머티리얼을 조정하려면 **팀원에게 두 데스크톱 앱이 모두 필요합니다**. MaterialCraft가 같은 컴퓨터에 설치되어 있어야 합니다. Painter는 파일을 읽을 수 없으므로 두 앱이 모두 없는 사람에게는 완성된 이미지를 보내세요."
     },
     "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[0]": {
       "h": "6128f93f5904",

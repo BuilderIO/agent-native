@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · OpenCode 2.6.7 和 Claude Code 2.1.355 · 終端機與桌面版"
     },
     "rev:opencode:intro": {
-      "h": "31f86f8759a2",
-      "t": "OpenCode 是一款免費的開源程式設計代理，適合想在每項工作中自行選擇模型的人，可選擇本機或代管模型，也能在終端機或桌面應用程式中使用。需要先考慮的是，設定和維護工作由您負責：專案指示、權限，以及它執行所在的電腦都要由您照料，這點不同於 Anthropic 代管的 Claude Code 工作。"
+      "h": "f75ac8fac26b",
+      "t": "OpenCode 是一款免費的程式設計代理工具，讓您自行選擇 AI 服務商，可使用本機或代管服務。**自己選擇模型有什麼好處？又有哪些設定需要自行處理？**"
     },
     "rev:opencode:choice": {
       "h": "23c8f5e61967",
@@ -41,8 +41,8 @@
       "t": "功能：OpenCode 能取代 Claude Code 嗎？"
     },
     "rev:opencode:tradeoff": {
-      "h": "2dc5cc26933f",
-      "t": "兩家開發商都說明了專案指示、權限、技能和輔助代理。**夜間工作最大的差異，在於由誰讓電腦持續運作。** Anthropic 會代管 Claude Code 的雲端排程。\n\n桌面版排程和 /loop 需要您的電腦保持開機。如果您讓 OpenCode 伺服器存取專案，就能在其他地方執行。"
+      "h": "d94f1c48304e",
+      "t": "兩家開發商都提供專案指示、權限、技能和輔助代理工具的說明。**對於通宵執行的工作，最大的差異在於由誰讓電腦持續運作。**Anthropic 代管 Claude Code 的雲端排程。\n\n它的桌面排程和 /loop 需要您的電腦保持開機。只要授予 OpenCode 專案存取權限，您就能把它的伺服器部署在其他地方。使用 OpenCode 時，專案指示、權限和執行它的電腦都由您負責管理。"
     },
     "rev:opencode:takeaway": {
       "h": "f9e16d4f18f9",
@@ -149,8 +149,8 @@
       "t": "您的 Claude Code 設定能在 OpenCode 中使用嗎？"
     },
     "rev:opencode:compat.body": {
-      "h": "69c8ae47bf23",
-      "t": "讓 OpenCode 修改正式專案前，請分別設定檔案編輯和指令的權限規則。最後符合的規則會生效。"
+      "h": "1a502c6231f7",
+      "t": "在讓 OpenCode 修改實際專案前，**請為檔案編輯和指令分別設定權限規則**。符合條件的最後一條規則會生效。"
     },
     "rev:opencode:compat.evidence": {
       "h": "4ea8976cfe6f",
@@ -161,8 +161,8 @@
       "t": "您帶來的設定"
     },
     "rev:opencode:compat.table.takeaway": {
-      "h": "74c04abcc480",
-      "t": "如果同一個資料夾中沒有 AGENTS.md，OpenCode 通常會讀取 CLAUDE.md。如果您透過 Claude Agent 模式登入，它會完全略過 CLAUDE.md。"
+      "h": "ae5795b1409d",
+      "t": "**OpenCode 表示，若同一個資料夾中沒有 AGENTS.md，通常會讀取 CLAUDE.md。**透過 Claude Agent 模式登入後，它就會完全略過 CLAUDE.md。"
     },
     "rev:opencode:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,24 +177,24 @@
       "t": "有文件說明，尚未測試"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
-      "h": "583f821d09b4",
-      "t": "OpenCode 的指南指出，它會讀取 CLAUDE.md（除非同一個資料夾中有 AGENTS.md），也能在您的 .claude 資料夾中尋找技能。"
+      "h": "62c8889c6c84",
+      "t": "**OpenCode 表示，除非同一個資料夾中有 AGENTS.md，否則會讀取 CLAUDE.md**，也能在您的 .claude 資料夾中尋找技能。"
     },
     "rev:opencode:compat.table.row[1].c[0]": {
       "h": "efc368feb67f",
       "t": "略過 Claude Code 設定"
     },
     "rev:opencode:compat.table.row[1].c[1]": {
-      "h": "7726091eec09",
-      "t": "OpenCode 的指南指出，登入後 Claude Agent 會執行 Claude Code，但會略過您的 Claude Code 設定、CLAUDE.md、hooks、技能、記憶和 MCP 伺服器。"
+      "h": "0cffe0fb7b8a",
+      "t": "**OpenCode 表示，登入後 Claude Agent 會執行 Claude Code**，但會略過您的設定、CLAUDE.md、hooks、技能、記憶和 MCP 伺服器。"
     },
     "rev:opencode:compat.table.row[2].c[0]": {
       "h": "1116ff3e6b61",
       "t": "需要讓電腦保持開機"
     },
     "rev:opencode:compat.table.row[2].c[1]": {
-      "h": "fbce9a23b626",
-      "t": "OpenCode 的指南說明如何在持續開機的電腦上執行伺服器。Anthropic 會代為執行 Claude Code 的雲端工作。"
+      "h": "0d82f8a41c5a",
+      "t": "**OpenCode 表示，若要執行通宵工作，請在持續開機的電腦上執行它的伺服器。**Anthropic 會代您執行 Claude Code 的雲端工作。"
     },
     "rev:opencode:story:models.heading": {
       "h": "5ccd3fe20124",
@@ -341,24 +341,28 @@
       "t": "保留變更前可以先檢查嗎？"
     },
     "rev:opencode:story:review.b[0].t[0]": {
-      "h": "05d6fb26b1c1",
-      "t": "有，兩款桌面應用程式在這方面很相似。兩家開發商都表示，應用程式會在聊天旁顯示變更過的檔案，讓您對某一行留言請代理修正，也都內建瀏覽器。\n\n**兩款應用程式的復原功能都有缺漏**，所以進行大型工作前請先提交變更。"
+      "h": "f97fa2e6d93a",
+      "t": "**可以，這兩款桌面應用程式在這方面很相似。**兩家開發商都表示，應用程式會在聊天旁顯示變更過的檔案，讓您在程式碼行上留言請代理工具修正，也內建瀏覽器。"
     },
-    "rev:opencode:story:review.b[1].img[0].alt": {
+    "rev:opencode:story:review.b[1].t[0]": {
+      "h": "29c7e58ef013",
+      "t": "**兩款應用程式的復原功能都有缺漏**，因此開始大型工作前請先提交您的變更。"
+    },
+    "rev:opencode:story:review.b[2].img[0].alt": {
       "h": "814fb8bcc426",
-      "t": "OpenCode 終端機應用程式中的檔案變更，刪除的行以紅色顯示、新增的行以綠色顯示，下方有五項通過的測試"
+      "t": "OpenCode 終端機應用程式中的檔案變更，移除的程式碼行以紅色顯示、新增的程式碼行以綠色顯示，下方有五項通過的測試"
     },
-    "rev:opencode:story:review.b[1].img[1].alt": {
+    "rev:opencode:story:review.b[2].img[1].alt": {
       "h": "8704cfe5a79a",
-      "t": "Claude Code 桌面應用程式逐一列出檔案變更，刪除的行以紅色顯示、新增的行以綠色顯示"
+      "t": "Claude Code 桌面應用程式逐一列出檔案變更，移除的程式碼行以紅色顯示、新增的程式碼行以綠色顯示"
     },
-    "rev:opencode:story:review.b[2].t[0]": {
+    "rev:opencode:story:review.b[3].t[0]": {
       "h": "51e4a0f44d74",
       "t": "**您可以逐行查看變更。** OpenCode 會在終端機的編輯內容下方顯示測試結果。Claude Code 則會在桌面應用程式中依檔案整理編輯內容。"
     },
-    "rev:opencode:story:review.b[3].t[0]": {
+    "rev:opencode:story:review.b[4].t[0]": {
       "h": "548c8b5b75ec",
-      "t": "**請確認復原功能涵蓋哪些內容。** OpenCode 表示需要使用 Git，且會略過忽略清單中的檔案，以及大於 2 MB 的新檔案。Anthropic 表示，Claude Code 無法復原只透過 shell 指令變更的檔案，以及大多數由輔助代理程式所做的編輯。"
+      "t": "**請確認復原功能涵蓋哪些內容。** OpenCode 表示需要 Git，且會略過忽略清單中的檔案，以及大於 2 MB 的新檔案。Anthropic 表示，Claude Code 不會涵蓋只透過 shell 指令變更的檔案，以及輔助代理所做的大多數編輯。"
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -453,8 +457,8 @@
       "t": "OpenCode 可以在 VS Code 中使用嗎？"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "01e443030c72",
-      "t": "OpenCode 的擴充功能頁面介紹了一個適用於 VS Code 的聊天面板。目前仍在測試版，換用前請先確認是否符合您的工作方式。"
+      "h": "650e702f234d",
+      "t": "**OpenCode 列出一款適用於 VS Code 的聊天面板，目前處於測試版。**切換前，請確認它支援您的工作方式。"
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",
@@ -579,38 +583,6 @@
     "orig:claude-code:st:opencode-review.credit[12]": {
       "h": "cdb4ee2aea69",
       "t": "。"
-    },
-    "hl:opencode[0].text": {
-      "h": "7e4c9a4bf4d4",
-      "t": "我用 opencode 搭配在 llama.cpp 執行的本機 Qwen 3.6 或 GLM 4.7 模型，做許多程式設計和程式碼分析工作都很滿意。"
-    },
-    "hl:opencode[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:opencode[1].text": {
-      "h": "2a32ed584c4b",
-      "t": "我只用 OpenCode 的免費模型，偶爾會訂閱 OpenAi 或 Anthropic 的 20$ 方案。用它們也能做出完整、可用的產品。"
-    },
-    "hl:opencode[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:opencode[2].text": {
-      "h": "19cd7d8ea04b",
-      "t": "我以前用 OpenCode 處理 API 用量，但問題太多一直沒修，還有許多奇怪的問題得想辦法繞過，最後實在受夠了，所以改用 Oh my Pi。"
-    },
-    "hl:opencode[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
-    },
-    "hl:opencode[3].text": {
-      "h": "2618a4cab086",
-      "t": "我上次試 OpenCode 時用的是一台小型 VPS。OpenCode 啟動時想吃掉超過 2GB 記憶體，結果 VPS 就沒反應了。"
-    },
-    "hl:opencode[3].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026 年"
     },
     "gr:reviews/opencode:Claude Code:Compatibility.s": {
       "h": "5883fa868369",

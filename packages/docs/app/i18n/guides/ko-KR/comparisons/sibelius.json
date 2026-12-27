@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "7ba73b941a7f",
-      "t": "Sibelius는 악보에 오선이 8개 넘게 필요해지기 전까지 무료입니다. MuseScore Studio와 LilyPond에는 이런 제한이 없지만, **전환하면 기존 악보와 연주자용 파트, 페이지 넘김이 모두 영향을 받을 수 있습니다**."
+      "h": "497d629c3612",
+      "t": "Sibelius는 악보에 보표가 8개를 초과하기 전까지 무료입니다. MuseScore Studio나 LilyPond로 옮기면 **기존 악보를 열 수 있고, 연주자들이 다루기 편한 페이지 넘김을 계속 사용할 수 있을까요?**"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

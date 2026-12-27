@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lightroom:lead": {
-      "h": "20b5a054cacb",
-      "t": "オリジナル写真は、写真ライブラリの一部にすぎません。Lightroom から **何年分もの評価、編集内容、丁寧に調整した色**を移すのは、また別の作業です。"
+      "h": "00aa2c6d1e5d",
+      "t": "Lightroomから写真を移すと、**何年分もの評価や編集内容**はどうなるのでしょうか？"
     },
     "alt:lightroom:overview": {
       "h": "e47e2a8f1ea3",
@@ -873,12 +873,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:lightroom:fb[1].q[1].text": {
-      "h": "86bfc202cfee",
-      "t": "マスクを試すまでは LightCraft はクールだと思っていた。実際は本当にひどかった。"
+      "h": "ffdb036ffaa3",
+      "t": "マスキングにはまだ改善の余地があります。背景用に自動生成されるマスクはLightroomほど成熟しておらず、AIへの接続が必要なオプションもいくつかありますが、私は接続しませんでした。"
     },
     "cmp:lightroom:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "66ed94fbf1cf",
+      "t": "Cameraderie、2026"
     },
     "cmp:lightroom:trial.summary": {
       "h": "63b2390185d8",

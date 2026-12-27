@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "abdb34019384",
-      "t": "**如果您用手机录制，或希望由平台为您存储视频，请继续使用 Loom。**如果您遇到了 25 个视频的上限，或不想付费剪辑，Cap 可以在您自己的电脑上录制和编辑；Agent-Native Clips 则可通过您连接的存储空间提供分享链接。"
+      "h": "a2cc50d42747",
+      "t": "Loom 让您修剪视频也要付费。**您能否改用免费的录制工具，同时继续用于工作，并把旧录制内容集中放在一处？**这里介绍的两款是 Cap 和我们自己的应用 Agent-Native Clips。"
     },
     "alt:loom:overview": {
       "h": "e20ccfd55e33",
@@ -45,20 +45,20 @@
       "t": "Hacker News，2023"
     },
     "alt:loom:orig.rev.q[1].text": {
-      "h": "f373aeed4e26",
-      "t": "用 Loom 只需点击一次，按下 Stop 按钮后就能立即分享。"
+      "h": "e2cacca9a439",
+      "t": "Loom 的优点是安装桌面版或 Chrome 版后，只需点一下按钮就能录制视频，自动生成链接，然后马上发送。"
     },
     "alt:loom:orig.rev.q[1].source": {
-      "h": "6c28bd25fb65",
-      "t": "Hacker News，2023"
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
     },
     "alt:loom:orig.rev.qa[0].q": {
       "h": "d1e914e536c8",
       "t": "Loom 的价格是多少？"
     },
     "alt:loom:orig.rev.qa[0].a": {
-      "h": "3327332c19ee",
-      "t": "免费套餐最多可录制 25 个视频，每个视频最长五分钟。Business 套餐每人每月 $18，Business + AI 套餐每人每月 $24。\n\n按年付费更便宜。以上价格来自 2026 年 12 月 10 日的评测，付款前请查看 Loom 官方价格表。"
+      "h": "7ebc7b19c505",
+      "t": "**最多可录制 25 个视频，每个视频 5 分钟，无需付费。**Business 每人每月 $18，Business + AI 每人每月 $24。\n\n按年付费更便宜。以上价格根据 2026 年 12 月 10 日的评测整理，付款前请查看 Loom 自己的价格表。"
     },
     "alt:loom:orig.rev.qa[0].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -69,8 +69,8 @@
       "t": "哪个 Loom 套餐提供自动章节？"
     },
     "alt:loom:orig.rev.qa[1].a": {
-      "h": "49b56c9533f2",
-      "t": "Business + AI，每人每月 $24。该套餐还提供摘要并移除填充词。"
+      "h": "b95e304c172b",
+      "t": "**Business + AI**，每人每月 $24。该套餐还提供摘要功能，并可去除口头填充词。"
     },
     "alt:loom:orig.rev.qa[1].sources[0]": {
       "h": "ff4a24fdec0c",
@@ -117,8 +117,8 @@
       "t": "免费套餐可以用于工作录制吗？"
     },
     "alt:loom:app:cap.rev.qa[0].a": {
-      "h": "d33ce4e7a649",
-      "t": "不可以。Cap 的开发者表示，商业用途需要付费 Desktop License 或 Cap Pro；他们将团队成员之间的沟通和推广雇主的产品也纳入商业用途。"
+      "h": "2ce15f31b768",
+      "t": "**免费套餐不支持。**商业用途需要付费的 Desktop License 或 Cap Pro。Cap 将团队成员之间的沟通以及推广雇主产品也视为商业用途。"
     },
     "alt:loom:app:cap.rev.qa[0].sources[0]": {
       "h": "d5b1bc33dc5f",
@@ -133,8 +133,8 @@
       "t": "免费录制时长有多长？"
     },
     "alt:loom:app:cap.rev.qa[1].a": {
-      "h": "2fde4608a6b6",
-      "t": "Cap 表示，在您自己的电脑上录制多久都可以。不过，同一页面的表格只为付费套餐列出了不限时长的本地录制，而且我们没有尝试过长时间录制。\n\n免费分享链接每个最长五分钟，每月最多 25 个。"
+      "h": "ff21300a9d75",
+      "t": "**Cap 表示，在您自己的电脑上可以随意录制。**但同一页面上的表格只为付费套餐列出了不限时的本地录制功能，而且我们没有测试过长视频。\n\n免费分享链接每个最长 5 分钟，每月最多 25 个。"
     },
     "alt:loom:app:cap.rev.qa[1].sources[0]": {
       "h": "c8672e11aa3b",
@@ -145,8 +145,8 @@
       "t": "可以把 Loom 视频迁移到 Cap 吗？"
     },
     "alt:loom:app:cap.rev.qa[2].a": {
-      "h": "ab227fdf1b6b",
-      "t": "可以，但需要 Cap Pro。Cap 提供单个视频和批量迁移的 Loom 导入工具，并建议您在确认每个视频都已导入完成前继续保留 Loom。"
+      "h": "8405f9fb21c7",
+      "t": "**可以，使用 Cap Pro 即可。**Cap 提供 Loom 导入工具，支持导入单个视频或批量迁移，并建议您在确认每项导入都已完成前保留 Loom。"
     },
     "alt:loom:app:cap.rev.qa[2].sources[0]": {
       "h": "5d2ddf1cfc39",
@@ -193,8 +193,8 @@
       "t": "怎么确认自己是否有 Loom 视频的副本？"
     },
     "alt:loom:app:clips.rev.qa[0].a": {
-      "h": "c7926950f6a5",
-      "t": "如果视频是通过 Loom 播放的，您将看不到 Clips 编辑器。这种情况下，请将原视频保留在 Loom 中。\n\n我们自己还没有尝试过导入。"
+      "h": "5648d83a2b74",
+      "t": "**如果 Clips 编辑器没有显示，视频仍可在 Loom 中播放。**遇到这种情况，请保留 Loom 中的原视频。\n\n我们没有亲自测试过导入。"
     },
     "alt:loom:app:clips.rev.qa[0].sources[0]": {
       "h": "e78fa5ed74e6",
@@ -209,8 +209,8 @@
       "t": "可以在自己的服务器上运行 Clips 吗？"
     },
     "alt:loom:app:clips.rev.qa[1].a": {
-      "h": "43b516658683",
-      "t": "可以。Clips 是开源软件。\n\n您需要一台运行 Clips 的服务器，以及用于存储录制内容的空间。"
+      "h": "0f14d0388d8f",
+      "t": "**可以。**Clips 是开源的。\n\n您需要一台运行它的服务器，以及存储录制内容的位置。"
     },
     "alt:loom:app:clips.rev.qa[1].sources[0]": {
       "h": "ede4619d81d0",
@@ -277,12 +277,32 @@
       "t": "您连接的存储空间"
     },
     "alt:loom:compat.table.row[1].c[2]": {
-      "h": "9c34a9d4a7d5",
-      "t": "Clips 表示，如果 Loom 提供 MP4 文件，它就能复制公开的 Loom 视频。如果 Loom 不提供该文件，视频仍会从 Loom 播放，也无法在 Clips 中编辑。Loom 的免费 Starter 方案不包含下载功能。"
+      "h": "7ca3ef3538d1",
+      "t": "Loom 提供 MP4 文件时，Clips 会复制公开的 Loom 视频。如果 Loom 不提供文件，视频仍会从 Loom 播放，**无法在 Clips 中编辑**。Loom 的免费 Starter 套餐不包含下载功能。"
+    },
+    "orig:loom:plans": {
+      "h": "4b93d7ac02b7",
+      "t": "Loom Starter 免费，每人可保存 25 个视频，每段屏幕录制最长五分钟。Business 每人每月 $18，提供无限量视频、剪辑、密码保护和下载功能。Business + AI 售价 $24，增加摘要、章节和自动清理功能。按年付费最多可省 17%。美国价格，已于 2026 年 12 月核实。"
+    },
+    "orig:loom:guideLink": {
+      "h": "ba09cd9b605e",
+      "t": "查看 Loom 的免费替代方案"
+    },
+    "orig:loom:ifLink": {
+      "h": "5b26399dcf23",
+      "t": "在 Loom 官网查看"
+    },
+    "orig:loom:ch[0].fit": {
+      "h": "ad810de857d2",
+      "t": "适合录制较长视频和直播，并将内容保存到自己的电脑"
+    },
+    "orig:loom:ch[1].fit": {
+      "h": "1955102a41cf",
+      "t": "适合制作课程和教程"
     },
     "cmp:loom:takeaway": {
-      "h": "85f080c09948",
-      "t": "如果您想要一款带完整本地编辑器的原生录制应用，可以试试 Cap；如果您想连接自己的存储空间，可以试试 Agent-Native Clips。**如果您用手机录制，或希望由 Loom 保管视频，请继续使用 Loom。**\n\nCap 的免费方案仅供个人使用，因此工作录屏需要使用其付费桌面许可证或 Cap Pro。"
+      "h": "d0ccbb5c6060",
+      "t": "如果您想在自己的电脑上录制和编辑，可以试试 Cap。如果您已达到 Loom 的 25 个视频上限，或不想付费剪辑，可以试试 Agent-Native Clips，不过它目前处于测试阶段，您需要自行连接存储空间。\n\n**如果您用手机录制，或希望 Loom 帮您管理视频，请继续使用 Loom。**\n\nCap 免费套餐仅供个人使用，因此工作录制需要使用其付费桌面许可证或 Cap Pro。"
     },
     "cmp:loom:method": {
       "h": "0907d0ff20fa",

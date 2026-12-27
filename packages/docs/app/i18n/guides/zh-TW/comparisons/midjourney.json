@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "ed227ea342d3",
-      "t": "**選擇 InvokeAI，根據提示詞生成和修圖**，或選 ComfyUI，重複使用一連串編輯步驟。只要提供模型和足夠的運算能力，兩者都能在本機執行。"
+      "h": "85cbabe54dd0",
+      "t": "如果不再使用 Midjourney，改在自己的電腦上生成圖片，要怎麼**讓一系列插畫保持一致的風格**？"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",
@@ -177,8 +177,8 @@
       "t": "InvokeAI 的畫布有木桌上藍水壺和一碗檸檬，圖層清單有兩個 inpaint 遮罩，還有 Accept to layer 按鈕"
     },
     "alt:midjourney:app:invokeai.rev.intro": {
-      "h": "01216abef9ed",
-      "t": "**它讀起來更像填表，而非接線圖。**"
+      "h": "bc41d5c6e916",
+      "t": "InvokeAI 讓您**從表單開始**，不必連接由步驟組成的流程圖。"
     },
     "alt:midjourney:app:invokeai.rev.good[0]": {
       "h": "7d3a185a43dd",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "alt:midjourney:app:comfyui.rev.q[4].text": {
-      "h": "947b8a139375",
-      "t": "從討厭那邊說，ComfyUI 在一般尺寸螢幕加觸控板上用起來就那麼、那麼難。"
+      "h": "a647514b3392",
+      "t": "我用的是全 AMD 系統，配備 9070（不是 XT），這幾週一直在跟 Comfy UI 奮戰……"
     },
     "alt:midjourney:app:comfyui.rev.q[4].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
     },
     "alt:midjourney:app:comfyui.rev.qa[0].q": {
       "h": "e939cc15fe75",
@@ -437,8 +437,8 @@
       "t": "設定存在檔案中（文件）"
     },
     "alt:midjourney:compat.table.row[0].c[2]": {
-      "h": "23500d6c6d29",
-      "t": "Recall all 用在 InvokeAI 製作的圖片上，不用在 Midjourney 下載上。相同文字用不同模型可能給不同外觀。"
+      "h": "efae03beac7d",
+      "t": "Recall 只適用於在 InvokeAI 製作的圖片，**不適用於從 Midjourney 下載的圖片**。即使輸入相同文字，換個模型也可能呈現不同風格。"
     },
     "alt:midjourney:compat.table.row[1].c[0]": {
       "h": "fc8d83c63b9e",
@@ -468,13 +468,73 @@
       "h": "8bd5127b2432",
       "t": "ComfyUI 圖片：未使用任何 AI 模型。"
     },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "Midjourney 的 Basic 方案每月 $10，按年付費則是 $96。"
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "比較免費的 Midjourney 替代方案"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "Midjourney 生成的河畔小鎮成品圖，有玻璃穹頂和空中花園"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "Midjourney 生成的河畔小鎮成品圖，有玻璃穹頂和空中花園"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "Midjourney 生成的林木山丘城堡日落成品圖"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "使用較舊版本製作。"
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "菊草葉"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "Midjourney 生成的雪地白色毛茸茸小熊成品圖"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "使用較舊版本製作。"
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "菊草葉"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "76e28c65c12a",
+      "t": "**在像我們這樣的 Mac 上，使用任一應用程式生成一張圖片至少要一分鐘。**InvokeAI 生成第一張圖片約比 ComfyUI 快 13 秒，但編輯現有圖片所花的時間差不多。\n\n我們計時的是圖片生成和編輯，不是控制項的回應速度。比較不包含 Midjourney，也不包含 Get 安裝的修改版 ComfyUI。"
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "三項工作的中位時間，每項各跑三輪 · 2026 年 12 月 25 日"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "fe56da5b6f44",
+      "t": "我們於 2026 年 12 月 25 日在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上測試 InvokeAI 7.0.1 和 ComfyUI。ComfyUI 使用其開發者於 2026 年 12 月 16 日公開的程式碼，該版本標示為 0.49.0，而非 Get 按鈕安裝的修改版。兩者使用相同的模型檔案（Juggernaut XL v9）和提示詞；每張新圖片的尺寸為 1024 x 1024，步數為 20。修改圖片時，兩者都使用 12 步。我們直接向各應用程式送出要求。InvokeAI 生成第一張圖片花了 95 秒，接著生成另外四張約花 6½ 分鐘；ComfyUI 則花了 6¾ 分鐘。兩者修改一張圖片都約需一分鐘。每個應用程式的每項工作各跑三次，輪流進行，並以中間值計算。每項工作的各輪時間差異都不超過 2%。每個應用程式每項工作可獲得十分之一秒的時間寬限，不扣分。"
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "a6b22cd56b5d",
+      "t": "第一張圖片的計時從送出要求開始，到成品檔案儲存至磁碟為止，包含載入模型的時間。不計開啟應用程式的時間。「另外四張圖片」是指連續生成四張新圖片，直到最後一個檔案完成。「修改圖片」是指將指定圖片生成一個新版本，直到檔案完成。兩個應用程式修改時使用相同的輸入圖片。兩者生成的圖片並不相同，但設定一致。我們沒有評分圖片的美感。InvokeAI 執行時會持續顯示小型預覽，因此我們也在 ComfyUI 開啟同類型的預覽。每次開始前，我們都完整讀取一次模型檔案，確保任一應用程式不會因另一個應用程式先前使用過模型而佔優勢。每張圖片都使用新的種子，避免應用程式重用先前生成的圖片。提示詞相同，並且保留各應用程式原有的重用先前步驟功能。ComfyUI 的記錄顯示它重用了已讀取的提示詞。InvokeAI 的記錄沒有說明是否重用。測試期間 InvokeAI 視窗保持開啟，ComfyUI 則在沒有視窗的情況下執行。我們沒有測量這會造成多大影響。其他設定都維持各應用程式的預設值。InvokeAI 以單人模式執行，未使用帳戶。"
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次執行結果"
+    },
     "cmp:midjourney:gridIntro": {
-      "h": "faa2ab46c2c2",
-      "t": "三款應用程式都能根據文字生成圖片並編輯圖片的部分內容。**Midjourney 不需要在本機設定。**InvokeAI 讓您更容易在自己的電腦上開始使用，而 ComfyUI 則方便您將相同步驟用於另一張圖片。"
+      "h": "04535f86e43a",
+      "t": "**Midjourney 不需要本機設定。**這三款應用程式都能根據文字生成圖片，也能編輯圖片的部分區域。\n\nInvokeAI 在自己的電腦上更容易上手，ComfyUI 則能讓您重用相同步驟來製作另一張圖片。"
     },
     "cmp:midjourney:takeaway": {
-      "h": "024b98fdac9f",
-      "t": "書封試外觀或投影片需要插圖的話，保留 Midjourney。你能從一句話開始，把模型設定交給 Midjourney。\n\n若你想在自己電腦上作圖，不必先把方塊接線，選 InvokeAI。它的 Generate 面板是表單，Canvas 一次修一部分，Model Manager 幫你裝入門模型。預期下載幾 gigabytes，Mac 需要 16 GB 或更多記憶體。\n\n若你有一店要相同處理的產品照片，或客戶圖片必須留在你電腦上，並想把每步存成可改可再跑的配方，選 ComfyUI。\n\n**取消前，先重建一張你真的在用的圖片。**用你會保留的模型，在你每天用的電腦上，在 InvokeAI 或 ComfyUI 中試。"
+      "h": "22ce72f50c17",
+      "t": "**快速發想時繼續使用 Midjourney**，例如製作書籍封面或簡報插圖。您只要輸入一句話，就能把模型設定交給 Midjourney 處理。\n\n若要根據提示詞製作圖片，並一次修整一個部分，請選擇 InvokeAI。它的 Generate 面板是表單，Model Manager 也能替您安裝入門模型。\n\n若要製作一系列需要相同處理方式的產品照片，請選擇 ComfyUI。您可以儲存步驟、修改後再重新執行。\n\n只要準備好本機模型和足夠的運算能力，這兩款替代方案都能讓客戶圖片留在您的電腦上。在 Mac 上使用 InvokeAI，請預留數 GB 的下載空間和至少 16 GB 記憶體。\n\n取消訂閱前，先用您打算繼續使用的模型和電腦，重做一張實際會用到的圖片。"
     },
     "cmp:midjourney:method": {
       "h": "6b91aaf2ad9f",

@@ -9,8 +9,8 @@
       "t": "اختُبر في ديسمبر 2026 على Linux. لم يُفتح على Mac"
     },
     "rev:marktext:intro": {
-      "h": "9ba4c1a8ea64",
-      "t": "MarkText محرر Markdown مجاني يشبه Typora إلى حد كبير، ومناسب لمن يريد الكتابة على صفحة مرتبة من دون دفع. وقد عاد تحديثه بعد انقطاع دام أربع سنوات."
+      "h": "c802f1f3b73d",
+      "t": "MarkText هو محرر Markdown مجاني يعمل بطريقة تشبه Typora، لمن يريدون **الكتابة على صفحة نظيفة من دون دفع**. عاد تحديثه بعد انقطاع دام أربع سنوات."
     },
     "rev:marktext:speed": {
       "h": "ee97513ca36b",
@@ -337,8 +337,8 @@
       "t": "Hacker News، 2021"
     },
     "rev:marktext:note:mac-check": {
-      "h": "a84b0ebeae12",
-      "t": "اجتاز Typora فحص سطر الأوامر المدمج في جهاز Mac، بينما رفض MarkText. وتذكر ملاحظات إصدار MarkText أن نسخة Mac غير موقّعة."
+      "h": "f0f32b8beb83",
+      "t": "قبل فحص سطر الأوامر المدمج في Mac تطبيق Typora ورفض MarkText. إصدار Mac منه غير موقّع."
     },
     "rev:marktext:note:slides": {
       "h": "e8d25286cf6f",
@@ -381,8 +381,8 @@
       "t": "يرسل MarkText نوعًا واحدًا منها، PlantUML، إلى خادم على الويب لرسمه. ويمكنك اختيار الخادم."
     },
     "rev:marktext:note:themes": {
-      "h": "2d6f9869e158",
-      "t": "يسرد دليل MarkText 33 سمة."
+      "h": "e77593449800",
+      "t": "يضم MarkText 33 سمة."
     },
     "rev:marktext:note:phone": {
       "h": "948c037d1eb0",

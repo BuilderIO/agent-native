@@ -4,57 +4,13 @@
       "h": "df17417f613c",
       "t": "AppFlowy 评测：不用云端也能用 Notion 吗？"
     },
-    "rev:appflowy:desc": {
-      "h": "22dc58eb7f39",
-      "t": "如果您喜欢 Notion 的使用方式，但希望把笔记保存在自己的电脑上，AppFlowy 很适合您。如果其他人依赖您的工作区，建议继续使用 Notion。"
-    },
     "rev:appflowy:edition": {
-      "h": "04ec6a7399fe",
-      "t": "测试于 2026 年 12 月 · 在 Mac 上测试 AppFlowy 0.15.3，未登录账号（也支持 Windows、Linux、iPhone、iPad、Android 和浏览器）"
+      "h": "8334c556e206",
+      "t": "评测于 December 2026 · Mac，无需账号（也可在 Windows、Linux、iPhone、iPad、Android 和网页上使用）"
     },
     "rev:appflowy:intro": {
-      "h": "9ddec777a807",
-      "t": "AppFlowy 可以让您把项目保存在电脑上，并在看板或日历中查看相同的任务。您能把多少 Notion 工作区内容带过来？"
-    },
-    "rev:appflowy:v.intro": {
-      "h": "376269a408b0",
-      "t": "**个人项目可以从 AppFlowy 开始，离线也能用。**如果您之后可能会换回 Notion，请保留一份副本。我们导入本地电子表格时，日期都提前了一天；将 12 个页面导回 Notion 后，没有一个显示正常，不过所有修改都保留了。"
-    },
-    "rev:appflowy:v.good[0]": {
-      "h": "b5c413de5de2",
-      "t": "**无需注册即可开始使用。**AppFlowy 打开后会显示一个页面，您可以在其中组合文字、图片、清单和表格。这样使用是免费的，离线时也能继续使用。"
-    },
-    "rev:appflowy:v.good[1]": {
-      "h": "36e725eb7e96",
-      "t": "**同一份清单可以显示为表格、看板或日历。**在表格中添加看板或日历后，它们会显示相同的行，因此只需维护一份清单。AppFlowy 的指南称，表格还可以相互关联并使用公式。我们没有测试这两项功能。"
-    },
-    "rev:appflowy:v.good[2]": {
-      "h": "1a00e46ac5a8",
-      "t": "**AppFlowy 能识别的不只是文字。**导入 CSV 时，它能识别金额、复选框和网页链接，还能将重复出现的词语转换成彩色标签。不过，公式会以普通结果的形式导入，您需要重新创建公式。"
-    },
-    "rev:appflowy:v.good[3]": {
-      "h": "7e3575132196",
-      "t": "**您可以导出自己的内容。**页面可以保存为 PDF、网页或 Markdown，表格可以保存为 CSV 文件。“应用和模组”中的 Export Markdown 模组可以一次保存整个页面文件夹。附件、聊天记录和数据库需要单独保存副本。"
-    },
-    "rev:appflowy:v.bad[0]": {
-      "h": "0d2d1f41a930",
-      "t": "**切换前先试试小项目。**在时区设为美国太平洋时间的 Mac 上，我们导入的 CSV 文件中所有日期都提前了一天。与 Markdown 页面放在一起的图片无法加载，直到我们为每个文件提供了完整路径。"
-    },
-    "rev:appflowy:v.bad[1]": {
-      "h": "1c2ad43d3088",
-      "t": "**换回 Notion 时，请逐页检查。**AppFlowy 导出的 Markdown 几乎没有空行。将 ZIP 导入 Notion 后，标题下方的副标题、引用和表格都变成了带有 ##、> 和 | 等符号的原始文本，不过 12 个页面上的修改都保留了。"
-    },
-    "rev:appflowy:v.bad[2]": {
-      "h": "2aafd90388e2",
-      "t": "**团队使用时，费用高于 Notion Plus。**AppFlowy 标注的 Pro 套餐为每人每月 $12，按年计费。Notion Plus 在相同计费条件下为 $10。使用 AppFlowy 云端时，添加成员或使用时间线都需要 Pro 套餐。"
-    },
-    "rev:appflowy:v.bad[3]": {
-      "h": "f39bc7426e4e",
-      "t": "**重要内容需要另存一份。**2026 年 6 月，一位 Linux 用户称更新后 AppFlowy“彻底崩了”，重新安装也没能解决。请导出任何无法替代的页面。"
-    },
-    "rev:appflowy:v.bad[4]": {
-      "h": "16cb2514abf2",
-      "t": "**长页面可能需要拆分。**AppFlowy 拒绝导入一份 1.4 MB 的 Markdown 指南，并提示“This request isn’t valid.”。将同一份指南拆成三部分后即可导入。"
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy 将笔记、看板和日历整合在一个免费的工作空间中。对于已经在 Notion 中进行的项目，**截止日期哪怕提前一天也很重要**。"
     },
     "rev:appflowy:choice": {
       "h": "a7a733769c64",
@@ -63,26 +19,6 @@
     "rev:appflowy:reason": {
       "h": "93b032afae56",
       "t": "如果您喜欢 Notion 的使用方式，但希望把笔记保存在自己的电脑上，AppFlowy 很适合您。**它的表格也可以切换成看板和日历，就像 Notion 一样。**"
-    },
-    "rev:appflowy:win.alt": {
-      "h": "6d5ed1a7534c",
-      "t": "AppFlowy 表格中有八幅 Hokusai 版画，并用彩色标签标注房间和状态"
-    },
-    "rev:appflowy:slides[0].alt": {
-      "h": "7b7a1f54bc94",
-      "t": "AppFlowy 页面中有 Hokusai《神奈川冲浪里》的部分图像、一个清单和版画表格"
-    },
-    "rev:appflowy:slides[1].alt": {
-      "h": "6b7fd5c528f1",
-      "t": "AppFlowy 的导入窗口，提供 Text & Markdown 和 CSV 两个选项"
-    },
-    "rev:appflowy:slides[2].alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy 中虚构的 Harbor Crew 清单。“Check bikes on MV Alder”先标记为已完成，然后取消勾选。"
-    },
-    "rev:appflowy:slides[2].clip.alt": {
-      "h": "6e6ad6bb7bc1",
-      "t": "AppFlowy 中虚构的 Harbor Crew 清单。“Check bikes on MV Alder”先标记为已完成，然后取消勾选。"
     },
     "rev:appflowy:headline": {
       "h": "5722dbf77b2b",
@@ -105,36 +41,104 @@
       "t": "功能"
     },
     "rev:appflowy:tradeoff": {
-      "h": "7f50af6e58eb",
-      "t": "**迁移前先确认哪些人需要访问权限。**Notion 免费套餐允许邀请最多十位访客。AppFlowy 免费云端套餐仅供一人使用。它另有免费的独立服务器，最多可添加三位访客，但无法与桌面或移动应用配合使用。"
+      "h": "7b7fc98f6417",
+      "t": "**迁移前先确认谁需要访问。**Notion 免费版允许添加 ten 位访客，而 AppFlowy 免费云计划仅供 one 人使用。\n\nAppFlowy 另有免费的服务器，最多允许添加 three 位访客，但无法与桌面或移动应用配合使用。"
     },
     "rev:appflowy:takeaway": {
-      "h": "c4b822d29d7c",
-      "t": "**如果您大多独自工作，并希望将页面、看板和日历保存在自己的电脑上，可以选择 AppFlowy。**先试用一个项目，并检查日期和图片。如果您的团队已经共享数据库，并且逐页设置权限，建议继续使用 Notion。"
+      "h": "c50b563ab81d",
+      "t": "**如果您主要是独自工作，并希望将页面、看板和日历保存在自己的电脑上，请选择 AppFlowy。**您可以离线开始使用，无需账号。\n\n请先在一个项目中检查日期和图片。在设置为美国太平洋时区的 Mac 上，我们导入的 CSV 日期提前了一天，页面返回 Notion 时也丢失了格式。\n\n如果您的团队已经共享数据库，并且按页面设置权限，请继续使用 Notion。"
+    },
+    "rev:appflowy:desc": {
+      "h": "22dc58eb7f39",
+      "t": "如果您喜欢 Notion 的使用方式，但希望把笔记保存在自己的电脑上，AppFlowy 很适合您。如果其他人依赖您的工作区，建议继续使用 Notion。"
+    },
+    "rev:appflowy:v.intro": {
+      "h": "dc7fd1deb54f",
+      "t": "AppFlowy 将笔记、看板和日历整合在一个免费的工作空间中。对于已经在 Notion 中进行的项目，**截止日期哪怕提前一天也很重要**。"
+    },
+    "rev:appflowy:v.good[0]": {
+      "h": "b5c413de5de2",
+      "t": "**无需注册即可开始使用。**AppFlowy 打开后会显示一个页面，您可以在其中组合文字、图片、清单和表格。这样使用是免费的，离线时也能继续使用。"
+    },
+    "rev:appflowy:v.good[1]": {
+      "h": "6cd44ab01e5a",
+      "t": "**同一份列表可以显示为表格、看板和日历。** 修改任务后，三个视图都会同步更新。"
+    },
+    "rev:appflowy:v.good[2]": {
+      "h": "0ec9ddd2249b",
+      "t": "**CSV 文件可以变成可用的任务清单。**AppFlowy 能识别金额、复选框和链接，还会把重复出现的词转成彩色标签。公式不会迁移过来，您需要重新创建，因为只有计算结果会保留。"
+    },
+    "rev:appflowy:v.good[3]": {
+      "h": "d0b445995692",
+      "t": "**您可以将页面保存为 PDF、HTML 或 Markdown，也可以将表格保存为 CSV。** Export Markdown 模组可一次保存整个文件夹中的页面，但附件、聊天记录和数据库请另存副本。"
+    },
+    "rev:appflowy:v.bad[0]": {
+      "h": "0d2d1f41a930",
+      "t": "**切换前先试试小项目。**在时区设为美国太平洋时间的 Mac 上，我们导入的 CSV 文件中所有日期都提前了一天。与 Markdown 页面放在一起的图片无法加载，直到我们为每个文件提供了完整路径。"
+    },
+    "rev:appflowy:v.bad[1]": {
+      "h": "9406a98e4733",
+      "t": "**迁回 Notion 时，请检查格式。** 我们的修改都保留了，但标题、引用和表格变成了带有可见格式标记的纯文本。"
+    },
+    "rev:appflowy:v.bad[2]": {
+      "h": "2aafd90388e2",
+      "t": "**团队使用时，费用高于 Notion Plus。**AppFlowy 标注的 Pro 套餐为每人每月 $12，按年计费。Notion Plus 在相同计费条件下为 $10。使用 AppFlowy 云端时，添加成员或使用时间线都需要 Pro 套餐。"
+    },
+    "rev:appflowy:v.bad[3]": {
+      "h": "f39bc7426e4e",
+      "t": "**重要内容需要另存一份。**2026 年 6 月，一位 Linux 用户称更新后 AppFlowy“彻底崩了”，重新安装也没能解决。请导出任何无法替代的页面。"
+    },
+    "rev:appflowy:v.bad[4]": {
+      "h": "16cb2514abf2",
+      "t": "**长页面可能需要拆分。**AppFlowy 拒绝导入一份 1.4 MB 的 Markdown 指南，并提示“This request isn’t valid.”。将同一份指南拆成三部分后即可导入。"
+    },
+    "rev:appflowy:win.alt": {
+      "h": "6d5ed1a7534c",
+      "t": "AppFlowy 表格中有八幅 Hokusai 版画，并用彩色标签标注房间和状态"
+    },
+    "rev:appflowy:slides[0].alt": {
+      "h": "7b7a1f54bc94",
+      "t": "AppFlowy 页面中有 Hokusai《神奈川冲浪里》的部分图像、一个清单和版画表格"
+    },
+    "rev:appflowy:slides[1].alt": {
+      "h": "6b7fd5c528f1",
+      "t": "AppFlowy 的导入窗口，提供 Text & Markdown 和 CSV 两个选项"
+    },
+    "rev:appflowy:slides[2].alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy 中虚构的 Harbor Crew 清单。“Check bikes on MV Alder”先标记为已完成，然后取消勾选。"
+    },
+    "rev:appflowy:slides[2].clip.alt": {
+      "h": "6e6ad6bb7bc1",
+      "t": "AppFlowy 中虚构的 Harbor Crew 清单。“Check bikes on MV Alder”先标记为已完成，然后取消勾选。"
     },
     "rev:appflowy:perf": {
-      "h": "ea077cb28210",
-      "t": "AppFlowy 打开一页约 90,000 个词的内容，用时约三分之一秒。AFFiNE 则接近六秒。导入并打开这么长的页面，AppFlowy 用时 1.5 秒，AFFiNE 用时 7.4 秒。跳到页面末尾时，AFFiNE 更快，用时 0.6 秒，而 AppFlowy 用时 1.3 秒。我们选择了特别长的页面，以便更清楚地测出差异。本次测试未包含 Notion，因此这些时间无法说明它与其他应用的速度差异。"
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy 打开一篇约 90,000 字的页面用时约三分之一秒。** AFFiNE 将近六秒。导入并打开同样长度的页面，AppFlowy 用时 1.5 秒，AFFiNE 用时 7.4 秒。跳到页面末尾时，AFFiNE 更快，用时 0.6 秒，而 AppFlowy 用时 1.3 秒。我们选择了很长的页面，让差异足以计时。本次测试没有包含 Notion，因此这些用时无法说明它与其他应用相比如何。"
     },
     "rev:appflowy:method[0][0]": {
-      "h": "efbea5169149",
-      "t": "我们检查了 Notion 的完整发布记录，发现 6 月和 11 月都没有发布条目，因此其开发评分从 A 降到了 B。"
+      "h": "850ed7693d39",
+      "t": "AppFlowy 在 2026 年 9 月发布的 0.14.5 版本中加入了公式。它导出的 Markdown 几乎没有空行，我们的 12 个页面导回 Notion 后都显示不正常。"
     },
     "rev:appflowy:method[1][0]": {
-      "h": "6a72cd715337",
-      "t": "功能检查于 2026 年 12 月在 Mac 上使用 AppFlowy 0.15.3 完成，未登录账号。我们导入了两份 Markdown 页面和三份按 Notion 格式制作的 CSV 文件，创建了一个看板和一个日历，并导出页面和表格。本次检查没有登录 Notion 或 AppFlowy 云端。关于 Notion 的功能，以及 AppFlowy 云端的导入、共享、关联表格和公式，我们参考了开发者指南、价格页面和发布说明。2026 年 12 月 25 日，在 Mac 上退出登录后，AppFlowy 0.15.3 和 0.16.0 都无法导入 1.4 MB 的 Markdown 文件。将文件拆成三部分后，两个版本都能导入。"
+      "h": "efbea5169149",
+      "t": "我们核对了 Notion 的完整发布记录，发现 6 月和 11 月都没有条目，因此它的开发评分从 A 降到了 B。"
     },
     "rev:appflowy:method[2][0]": {
-      "h": "7df4036ac844",
-      "t": "评估兼容性时，我们从 Blendle 员工手册的一份公开 Notion 导出文件中，一起选取了十个 Markdown 页面。在未联网的 Mac 上使用 AppFlowy 0.15.3 的 Text & Markdown 功能导入。我们检查了每个标题，并将各页面开头和结尾与原文进行比对。我们没有导入 ZIP 文件或整个工作区。标题中包含文件 ID。我们没有评估版式、链接、图片或数据库。"
-    },
-    "rev:appflowy:method[2][1]": {
-      "h": "ffc7a75d7d91",
-      "t": "另外，我们进行了导回测试：使用在 Notion 中创建并导出为 Markdown 的 12 个页面。在两位评审查看 AppFlowy 页面之前，我们就确定了这 12 个页面。我们在 AppFlowy 0.15.3 中打开这些页面。其中 11 个页面在租用的 Mac 上运行，未登录账号，并且已禁止应用联网。第一个页面则在我们自己的 Mac 上运行，该电脑已联网；我们没有记录 AppFlowy 是否联网或是否已登录。我们在每个主页面中修改一小段文字，将页面导出为 Markdown，再导回 Notion。我们将 AppFlowy 保存的 ZIP 文件原样交给 Notion。我们没有先解压，再单独导入 Markdown 文件。用于访问 Notion 的浏览器使用的是临时钥匙串，而不是 Mac 自带的密码存储。一个页面包含数据库，我们将其作为 CSV 导入，只在 AppFlowy 中评估。另一个页面有两个子页面，我们只评估了主页面。我们比计划更晚导入这些内容，因此没有因为它们以独立页面显示而扣分。12 个页面都没有图片。只有页面在 AppFlowy 和 Notion 中显示正常，且修改内容保留，才算通过。标题重复显示或额外带上文件名中的文字，本身不会导致页面未通过。评审由两个不同的 AI 模型担任。它们查看了每个页面的图片；这些图片不会公开。"
+      "h": "6a72cd715337",
+      "t": "功能检查使用的是 2026 年 12 月 Mac 上的 AppFlowy 0.15.3，未登录账户。我们导入了两个 Markdown 页面和三个按 Notion 格式制作的 CSV 文件，创建了一个看板和一个日历，并导出了页面和表格。此次检查没有登录 Notion 或 AppFlowy 云端。检查 Notion 的功能以及 AppFlowy 云端导入、共享、关联表格和公式时，我们参考了开发者指南、价格页面和发布说明。2026 年 12 月 25 日，在 Mac 上未登录时，AppFlowy 0.15.3 和 0.16.0 都无法处理 1.4 MB 的 Markdown 文件。两个版本都能处理拆分成三个文件的版本。"
     },
     "rev:appflowy:method[3][0]": {
+      "h": "7df4036ac844",
+      "t": "评定兼容性时，我们从一份公开的 Notion Blendle 员工手册导出文件中，一次选取了十个 Markdown 页面。我们在一台离线 Mac 上使用 AppFlowy 0.15.3 的 Text & Markdown 导入这些页面。我们检查了每个标题，并将每个页面的开头和结尾与原文进行比较。我们没有导入 ZIP 文件或整个工作空间。标题中包含文件 ID。我们没有评估版式、链接、图片或数据库。"
+    },
+    "rev:appflowy:method[4][0]": {
+      "h": "5319b0d46613",
+      "t": "单独进行迁回测试时，我们使用了自己在 Notion 中制作并导出为 Markdown 的 12 个页面。两位评审看到任何 AppFlowy 页面前，我们就确定了这 12 个页面。我们在 AppFlowy 0.15.3 中打开这些页面。其中 11 个页面是在未登录账户、且应用网络访问被阻止的 Mac 上运行的。第一个页面是在另一台联网的 Mac 上运行的，我们没有记录 AppFlowy 是否联网或已登录。我们在每个主页面中修改一小段文字，将页面导出为 Markdown，再导入 Notion。我们将 AppFlowy 保存的 ZIP 文件原样交给 Notion。我们没有尝试解压后单独导入 Markdown 文件。用于访问 Notion 的浏览器使用的是替代密钥链，而不是 Mac 自带的密码存储。一个页面包含数据库，我们将其作为 CSV 导入，只在 AppFlowy 中评估。另一个页面有两个子页面，我们只评估了主页面。我们比计划晚导入这些部分，因此没有因为它们显示为独立页面而扣 AppFlowy 的分。12 个页面都没有图片。如果页面在 AppFlowy 和 Notion 中都显示正常，且保留了我们的修改，就算通过。标题重复显示，或带上文件名中的额外文字，本身不会导致页面不通过。评审由两个不同的 AI 模型担任。它们查看了每个页面的图片，这些图片不会公开。"
+    },
+    "rev:appflowy:method[5][0]": {
       "h": "81c263c9cc3b",
-      "t": "图片：未登录账号时，AppFlowy 可以导入文字、Markdown 和 CSV 文件。"
+      "t": "图片：无需账户，AppFlowy 即可导入文本、Markdown 和 CSV 文件。"
     },
     "rev:appflowy:compat.heading": {
       "h": "917442460809",
@@ -153,8 +157,8 @@
       "t": "迁移内容"
     },
     "rev:appflowy:compat.table.takeaway": {
-      "h": "b80db96edae7",
-      "t": "先试用一个小项目。在 AppFlowy 中检查截止日期和图片，再用 Notion 打开导出的页面，确认格式是否保留。"
+      "h": "72ea76943630",
+      "t": "**先试试一个小项目。**在 AppFlowy 中检查截止日期和图片，再用 Notion 打开导出的页面，看看格式是否保留。"
     },
     "rev:appflowy:compat.table.caption": {
       "h": "3b99a1e3d32c",
@@ -173,16 +177,16 @@
       "t": "可以打开；图片缺失"
     },
     "rev:appflowy:compat.table.row[0].c[1]": {
-      "h": "97c9466de7ee",
-      "t": "请为每张图片提供完整文件路径。我们的本地图片一直显示“Loading image…”，直到设置了完整路径。"
+      "h": "fd252403a4a9",
+      "t": "**请为每张图片填写完整的文件路径**。在这样做之前，我们的本地图片一直显示“Loading image…”。"
     },
     "rev:appflowy:compat.table.row[1].c[0]": {
       "h": "763601539b0d",
       "t": "可以导入；日期偏移"
     },
     "rev:appflowy:compat.table.row[1].c[1]": {
-      "h": "9cb375eef2d9",
-      "t": "请检查截止日期。在时区设为美国太平洋时间的 Mac 上，3 月 4 日变成了 3 月 3 日。公式会以结果的形式导入，因此您需要重新创建公式。"
+      "h": "c2d94c5bed41",
+      "t": "请检查截止日期。在设置为美国太平洋时区的 Mac 上，**3 月 4 日变成了 3 月 3 日**。公式会以结果的形式导入，因此您需要重新创建公式。"
     },
     "rev:appflowy:compat.table.row[2].c[0]": {
       "h": "b5a84181bc9d",
@@ -197,16 +201,16 @@
       "t": "有云端导入指南"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
-      "h": "ad9eabff11fc",
-      "t": "AppFlowy 的指南介绍了单独的云端导入功能；我们没有测试。"
+      "h": "8d160d1e0668",
+      "t": "您可以通过 AppFlowy 的云服务导入整个工作区。我们尚未试过这个选项。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "3e7918036157",
-      "t": "迁移到 AppFlowy 后，日期和图片能保留吗？"
+      "h": "6cfe0445cb29",
+      "t": "日期和图片能保留吗？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "d642ed80b9ce",
-      "t": "**迁移包含截止日期或照片的项目时需要格外留意。**请对照原日历检查日期。在时区设为美国太平洋时间的 Mac 上，我们导入的 CSV 日期都提前了一天。3 月 4 日变成了 3 月 3 日，再次导出表格后仍然不正确。与 Markdown 页面放在一起的图片无法加载，直到我们为每个文件提供了完整路径。如果您要跟踪截止日期，或在笔记中保存了大量图片，请先试用几个页面，再迁移其余内容。"
+      "h": "2ddb61812fa2",
+      "t": "**请对照原日历检查截止日期。** 在设置为美国太平洋时区的 Mac 上，导入的 CSV 日期全部提前了一天，重新导出表格也没有修正。\n\n**请保留原始图片。** AppFlowy 找不到与 Markdown 页面放在一起的图片文件，直到我们提供了完整路径。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -221,8 +225,8 @@
       "t": "可以再次从 AppFlowy 导出内容吗？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "88ea2c598add",
-      "t": "**可以，但导回 Notion 后需要重新设置页面格式。**将 Markdown ZIP 文件导入 Notion 后，12 个页面都保留了我们的修改，但没有一个显示正常。我们期待看到副标题的位置出现了 ## 等格式标记。我们没有尝试单独导入解压后的文件。\n\n如果要保存可供阅读的副本，可以将页面保存为 PDF 或 HTML。Markdown 导出会将图片放在配套文件夹中。表格可以保存为 PDF 或 CSV。Export Markdown 模组可以将整个工作区保存为嵌套文件夹，但不会导出附件、聊天记录和数据库。"
+      "h": "9113ddc5edb6",
+      "t": "**可以，但您需要在 Notion 中重新调整页面格式。** 所有修改都保存在我们的 Markdown ZIP 文件中，但 Notion 将 ## 之类的标记显示出来，没有把它们转换为小标题。\n\n我们没有尝试单独导入解压后的文件。若要保存便于阅读的副本，请将页面保存为 PDF 或 HTML，将表格保存为 PDF 或 CSV。\n\nMarkdown 导出会将图片放在配套文件夹中。Export Markdown 模组可将工作空间保存为嵌套文件夹，但会跳过附件、聊天记录和数据库。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
@@ -237,8 +241,8 @@
       "t": "AppFlowy 适合规划项目吗？"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.body": {
-      "h": "f737de6a0a6e",
-      "t": "**它很适合同时跟踪进度和截止日期。**看板按状态整理任务，日历则显示任务的截止时间。两个视图使用同一行数据，因此只需更新一次。我们未登录账号也能使用这两种视图。时间线是独立视图，在 AppFlowy 云端使用需要 Pro 套餐。"
+      "h": "962f361de44d",
+      "t": "**您可以查看哪些任务已逾期，哪些仍在进行中。**在看板上移动任务，或在日历上更改日期，编辑的都是同一行。\n\n这两种视图都可以无需账号使用。在 AppFlowy 的云服务中，时间线需要 Pro 计划。"
     },
     "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.img[0].alt": {
       "h": "32cda113d190",
@@ -253,8 +257,8 @@
       "t": "AppFlowy 真的免费吗？"
     },
     "rev:appflowy:qa[0][1]": {
-      "h": "07e9ba73ca9f",
-      "t": "是的。您可以在自己的电脑上无需账号使用。AppFlowy 提供面向一人的免费云端方案。在云端添加成员或发布页面需要 Pro，按年付费时为每人每月 $12。"
+      "h": "214a664f3e4c",
+      "t": "**可以用于本地工作，也可以创建一人使用的云端工作空间。** 在 AppFlowy 云端添加成员或发布页面需要 Pro 套餐，按年付费时为每人每月 $12。"
     },
     "rev:appflowy:qa[0][2]": {
       "h": "cca18ddc1253",
@@ -301,8 +305,8 @@
       "t": "AppFlowy 有公式和关联表格吗？"
     },
     "rev:appflowy:qa[4][1]": {
-      "h": "c2d2a6e58d27",
-      "t": "这两项功能都有文档说明（公式于 2026 年 9 月在 0.14.5 版本中推出），但我们尚未测试。"
+      "h": "c60a2611d1b4",
+      "t": "AppFlowy 同时提供公式和关联表格。我们尚未试过这两项功能。"
     },
     "rev:appflowy:qa[4][2]": {
       "h": "cc83c343eeb3",
@@ -365,8 +369,8 @@
       "t": "两者的免费云端方案都保留七天的数据。"
     },
     "orig:notion:plans": {
-      "h": "055a1fc953d2",
-      "t": "Notion 有免费方案。按年付费时，Plus 每人每月 $10，Business 每人每月 $20。价格核实于 2026 年 12 月。"
+      "h": "a069b9de89f0",
+      "t": "**Notion 提供免费套餐。** 按年付费时，Plus 套餐每人每月 $10，Business 套餐每人每月 $20。价格信息核实于 2026 年 12 月。"
     },
     "orig:notion:guideLink": {
       "h": "d03699d14626",
@@ -385,32 +389,32 @@
       "t": "适合在 Markdown 文件中建立关联笔记，前提是您不在意是否开源"
     },
     "orig:notion:perf.summary": {
-      "h": "ea077cb28210",
-      "t": "AppFlowy 打开约 90,000 字的页面用了约三分之一秒。AFFiNE 则用了将近六秒。导入这么长的页面并打开，AppFlowy 用了 1.5 秒，AFFiNE 用了 7.4 秒。跳转到页面末尾时，AFFiNE 更快，用时 0.6 秒，AppFlowy 用时 1.3 秒。我们选择了特别长的页面，让差异足够明显，便于计时。Notion 未参与这项测试，因此这些时间无法说明它与另外两款应用的速度差异。"
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy 打开一篇约 90,000 字的页面用时约三分之一秒。** AFFiNE 将近六秒。导入并打开同样长度的页面，AppFlowy 用时 1.5 秒，AFFiNE 用时 7.4 秒。跳到页面末尾时，AFFiNE 更快，用时 0.6 秒，而 AppFlowy 用时 1.3 秒。我们选择了很长的页面，让差异足以计时。本次测试没有包含 Notion，因此这些用时无法说明它与其他应用相比如何。"
     },
     "orig:notion:perf.scope": {
       "h": "08331165f49d",
       "t": "三个超长页面任务的中位用时，每项五轮 · 2026 年 12 月 26 日"
     },
     "orig:notion:perf.method": {
-      "h": "444309de089f",
-      "t": "我们于 2026 年 12 月 26 日在同一台租用的 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上测试了 AppFlowy 0.15.3 和 AFFiNE 0.27.4。两款应用使用相同的三个自制 Markdown 文件，每个文件约 90,000 字、约 475 KB。我们没有登录任何一款应用。每款应用各完成每项任务五次，两款应用轮流先开始，并取中间用时。每轮都从同一份已准备好的工作区副本重新开始。每款应用每项任务得分为十分之一秒，不扣分。"
+      "h": "22df519074b5",
+      "t": "我们于 2026 年 12 月 26 日在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上为 AppFlowy 0.15.3 和 AFFiNE 0.27.4 计时。两款应用使用相同的三个自制 Markdown 文件，每个文件约 90,000 字、约 475 KB。我们没有登录任何一款应用。每款应用的每项任务都运行五次，两款应用轮流先开始，取中间用时。每轮都从同一份预先准备好的工作空间副本重新开始。每项任务用时不到 0.1 秒的应用可得十分，且不扣分。"
     },
     "orig:notion:perf.limits": {
-      "h": "e6f94b8a2a76",
-      "t": "每项任务在结果显示出来且页面保持静止 0.2 秒后结束，这 0.2 秒不计入用时。两款应用都不会自动打开导入的页面，因此导入分为两段计时：从确认文件到可以打开页面，以及从点击页面到页面显示出来。脚本在两段之间所用的时间不计入。对 AppFlowy 来说，第一段在导入窗口关闭时结束。屏幕上的“Import completed”提示还会继续显示约两秒半。如果把这段时间也算进去，两款应用的字母评分都不会改变。跳转到末尾只需按一次 End 键。这是 AFFiNE 唯一胜出的任务，也让 AppFlowy 没能拿到 A。我们还测试了在长页面中查找词语。中位用时为 AppFlowy 的 0.78 秒和 AFFiNE 的略低于一秒。只有至少有一款应用用时达到一秒的任务才计入评分，因此这项未计入。计入后，两款应用的字母评分也不会改变。在这项测试之外的一次单独检查中，AFFiNE 打开约 10,000 字的页面用了约 0.4 秒，因此日常笔记的使用体验可能相差不大。两款应用都在离线状态下运行，并通过一个拒绝所有连接的本地代理。测试 AppFlowy 时，我们还启用了 Mac 自带的网络阻止功能。在这种离线设置下，每次退出 AFFiNE 都会崩溃。这发生在计时结束后，我们检查过已保存的内容，确认完好无损。我们不知道正常联网时是否也会发生这种情况。AppFlowy 则正常退出。查看用时前，我们检查了每次运行结束时的画面，没有排除任何一轮。"
+      "h": "3a0ff1750d9b",
+      "t": "结果显示在屏幕上并静止 0.2 秒后，任务即结束；这 0.2 秒不计入用时。两款应用都不会自动打开导入的页面，因此导入分为两部分计时：从确认文件到可以打开页面，以及从点击页面到页面显示出来。脚本在两部分之间所用的时间不计入。AppFlowy 的第一部分在导入窗口关闭时结束。屏幕上的 “Import completed” 提示还会多显示约两秒半。即使把这段时间也算进去，两个等级仍不变。跳到页面末尾只需按一次 End 键。这是 AFFiNE 唯一胜出的任务，也让 AppFlowy 未能获得 A。我们还计时了在长页面中查找单词。中间用时在 AppFlowy 中为 0.78 秒，在 AFFiNE 中略低于一秒。只有至少一款应用用时达到一秒的任务才会计入，因此这项没有计入。若计入，两个等级仍不变。在本次测试之外的一次单独检查中，AFFiNE 打开一篇约 10,000 字的页面用时约 0.4 秒，因此日常笔记的体验可能接近得多。两款应用都在离线环境中运行，使用本地代理阻止所有连接。AppFlowy 还使用了 Mac 自带的网络阻止功能。在这种离线设置下，每次退出 AFFiNE 都会崩溃，且发生在计时之后。崩溃后重新打开页面时，页面的第一个标题和最后一行都还在。我们不确定正常联网时是否也会发生这种情况。AppFlowy 可以正常退出。"
     },
     "orig:notion:perf.evidence": {
       "h": "807d499e54d6",
       "t": "计时方法和每次运行记录"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "bcad3e365409",
-      "t": "截止日期和图片都正确导入了吗？"
+      "h": "e53346a53763",
+      "t": "日期和图片会怎样？"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
-      "h": "dfd40015a3b3",
-      "t": "**先检查一个有日期的条目和一张带图片的页面，再迁移其余内容。**按照 Notion 在美国太平洋时区的文件布局导入时，一笔 3 月 4 日到期的借阅记录在 AppFlowy 中变成了 3 月 3 日，导出后日期仍早了一天。附近的图片文件一直停留在“Loading image…”状态，直到我们提供了完整路径。"
+      "h": "bc6021549218",
+      "t": "**迁移日历前请先核对截止日期。** 在美国太平洋时区下，AppFlowy 将一笔 3 月 4 日的贷款记录识别为 3 月 3 日，导出时也保留了这个日期。\n\n**请保留图片文件。** 与 Markdown 页面放在一起的图片一直显示“Loading image…”，直到我们提供了完整路径。"
     },
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -419,22 +423,6 @@
     "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
       "h": "3646844d6885",
       "t": "AppFlowy 中导入的页面：原本应显示版画的位置出现“Loading image…”"
-    },
-    "hl:appflowy[0].text": {
-      "h": "51e35c7e288b",
-      "t": "适合制定计划、列待办事项、整理项目等。"
-    },
-    "hl:appflowy[0].source": {
-      "h": "9ba3cbbb17ad",
-      "t": "Linux 应用商店，2024"
-    },
-    "hl:appflowy[1].text": {
-      "h": "da065c900e6a",
-      "t": "以前用得很好，但最近一次更新后在我的系统上彻底坏了，清除后重新安装也没能解决问题。"
-    },
-    "hl:appflowy[1].source": {
-      "h": "f8d8d3ab1734",
-      "t": "Linux 应用商店，2026"
     },
     "gr:reviews/appflowy:Notion:Compatibility.s": {
       "h": "4dece492197c",
@@ -445,8 +433,8 @@
       "t": "未测试"
     },
     "gr:reviews/appflowy:Notion:Performance.s": {
-      "h": "18ebfc4a2429",
-      "t": "我们在离线且未登录的情况下测试了 AppFlowy 和 AFFiNE。Notion 需要账号，因此没有参与这项测试。"
+      "h": "4775826c9995",
+      "t": "我们尝试为 Notion 和 AFFiNE 计时比较。使用 90,000 字的页面时，耗时足够长、可用于比较的任务太少。改用 180,000 字的纯文本行后，两次尝试中 AFFiNE 都没能在约五分钟内打开页面。"
     },
     "gr:reviews/appflowy:Notion:Performance.st": {
       "h": "51e3a01219f2",

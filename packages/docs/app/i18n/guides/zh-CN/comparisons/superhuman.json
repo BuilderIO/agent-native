@@ -13,8 +13,8 @@
       "t": "Superhuman 是面向 Gmail 和 Microsoft 365 的高级邮件应用，设计上用键盘驱动。"
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman 是给想用键盘清空邮件的人建的，价格让一些人离开。**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman 专为想用键盘清空邮件的人打造**，它的价格让一些人望而却步。"
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -93,8 +93,8 @@
       "t": "Thunderbird 的过滤规则窗口，设为把订单消息移到文件夹并打标签"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird 能用过滤器和已保存搜索重现 Superhuman 的分开方式，但重现不了它键盘优先的习惯。**"
+      "h": "9a3223202e86",
+      "t": "**Thunderbird 可以通过筛选器和已保存的搜索来重现 Superhuman 的分栏**，但无法复现它以键盘操作为主的工作方式。"
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -165,8 +165,8 @@
       "t": "展示的是我们的 Unanswered questions 模组。"
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**这里介绍的是较新的网页版应用，与较早的开源版本不同：目前处于早期 alpha 阶段，可以和 Superhuman 一起试用，还不能替代它。**"
+      "h": "15a77e4ffec6",
+      "t": "这里介绍的是较新的网页版应用，与较早的开源版本不同：**可以和 Superhuman 一起试用的早期 Alpha 版，目前还不能取代它**。"
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -219,6 +219,26 @@
     "alt:superhuman:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 图片：展示的是我们的 Priority Inbox 和 Unanswered questions 模组。"
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail 没有免费方案。Starter 每人每月 $30，按年付费则每月 $25。Business 每月 $40，按年付费则每月 $33，并提供自动起草邮件和询问邮件内容的功能。美国价格，已于 2026 年 12 月核实。"
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "查看免费的 Superhuman 替代产品"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "在 Superhuman 官网查看"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "适合以 AI 为核心的收件箱"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "适用于 Mac 的快速 Gmail 应用"
     },
     "cmp:superhuman:takeaway": {
       "h": "189a023a2816",
@@ -457,14 +477,6 @@
       "t": "我们没有测量这些应用的速度。Superhuman 需要付费套餐。"
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "我们没有测量 Thunderbird 与 Superhuman 的速度；Superhuman 需要付费套餐。"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },

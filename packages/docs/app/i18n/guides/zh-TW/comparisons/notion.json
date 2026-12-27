@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:notion:lead": {
-      "h": "249f53566b91",
-      "t": "用 AppFlowy 處理有表格、看板和截止日期的個人專案，或用 AFFiNE 在同一頁記筆記和畫草圖。**AppFlowy 和 AFFiNE 都能讓您不用帳號就開始使用**，但若是需要完整保留並繼續協作的工作，建議留在 Notion。"
+      "h": "344168bc4785",
+      "t": "Notion 工作區可以收納好幾年的專案筆記，也能放明天到期的期限。如果你改用自己電腦上的應用程式，**能帶走多少內容**？"
     },
     "alt:notion:overview": {
       "h": "74d11932787a",
@@ -321,8 +321,8 @@
       "t": "12 個頁面中有 0 個看起來正確"
     },
     "alt:notion:compat.table.row[0].c[2]": {
-      "h": "e50cc209e9d5",
-      "t": "我們的範例 CSV 檔中，所有日期在 AppFlowy 都提早了一天（美國太平洋時間）。範例 Markdown 旁的圖片也沒有顯示。"
+      "h": "3126d579e82f",
+      "t": "我們的範例 CSV 中，**每個日期在 AppFlowy 都提早了一天（美國太平洋時間）**。範例 Markdown 旁的圖片也沒有顯示。"
     },
     "alt:notion:compat.table.row[1].c[0]": {
       "h": "90f3407d3f62",
@@ -336,13 +336,69 @@
       "h": "a3cc3e2bdb90",
       "t": "三個含有資料庫的頁面，匯入後資料庫全都不見了。我們測試用的 Mac 當時沒有連上網路，但匯入檔案裡確實有那些表格。AFFiNE 將 Notion 匯入功能標示為實驗性功能。"
     },
+    "orig:notion:plans": {
+      "h": "a069b9de89f0",
+      "t": "**Notion 有免費方案。**按年計費時，Plus 每人每月 $10，Business 每人每月 $20。資料查核於 2026 年 12 月。"
+    },
+    "orig:notion:guideLink": {
+      "h": "d03699d14626",
+      "t": "看看 Notion 的替代方案"
+    },
+    "orig:notion:win.alt": {
+      "h": "60bad08db572",
+      "t": "Notion 開著行銷日曆，旁邊顯示著活動頁面"
+    },
+    "orig:notion:slides[0].alt": {
+      "h": "60bad08db572",
+      "t": "Notion 開著行銷日曆，旁邊顯示著活動頁面"
+    },
+    "orig:notion:ch[0].fit": {
+      "h": "d2d095605af8",
+      "t": "如果你在意 Markdown 檔案中的連結筆記，但不在意是否開源"
+    },
+    "orig:notion:perf.summary": {
+      "h": "51f63282ac1b",
+      "t": "**AppFlowy 開啟一個約 90,000 字的頁面，花了大約三分之一秒。**AFFiNE 則花了將近六秒。匯入這麼長的頁面並開啟它，AppFlowy 花了 1.5 秒，AFFiNE 花了 7.4 秒。跳到頁面末尾時，AFFiNE 較快，花了 0.6 秒，AppFlowy 則花了 1.3 秒。我們選用非常長的頁面，讓差異大到足以計時。這次測試沒有包含 Notion，因此這些時間無法顯示它和其他應用程式的比較結果。"
+    },
+    "orig:notion:perf.scope": {
+      "h": "08331165f49d",
+      "t": "三項長頁面操作的中位時間，每項操作測試五輪 · 2026 年 12 月 26 日"
+    },
+    "orig:notion:perf.method": {
+      "h": "22df519074b5",
+      "t": "我們在 2026 年 12 月 26 日，使用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2），為 AppFlowy 0.15.3 和 AFFiNE 0.27.4 計時。兩者使用相同的三個自製 Markdown 檔案，每個約 90,000 字、約 475 KB。我們沒有登入任何一款應用程式。每款應用程式各執行每項操作五次，輪流先開始，並以中間那次的時間為準。每輪都從同一個已準備好的工作區副本重新開始。每款應用程式每項操作得 0.1 秒，且不扣分。"
+    },
+    "orig:notion:perf.limits": {
+      "h": "3a0ff1750d9b",
+      "t": "每項操作在結果顯示於畫面上，且頁面接下來 0.2 秒保持靜止時結束；這 0.2 秒不列入計時。兩款應用程式都不會自行開啟匯入的頁面，因此匯入分成兩段計時：從確認檔案到可以開啟頁面，再從點擊到頁面顯示。腳本在兩段之間花的時間不列入計時。在 AppFlowy，第一段在匯入視窗關閉時結束。「Import completed」訊息還會多留在畫面上約兩秒半。即使把這段時間也算進去，兩款應用程式的字母評分仍不變。跳到頁面末尾只需按一次 End 鍵。這是 AFFiNE 唯一勝出的操作，也讓 AppFlowy 無法拿到 A。我們也測了在長頁面中尋找文字。中位時間是 AppFlowy 0.78 秒，AFFiNE 不到一秒。只有至少一款應用程式需要一秒以上的操作才會列入評分，因此這項沒有納入。即使納入，兩款應用程式的字母評分仍不變。在這次測試以外的一次檢查中，AFFiNE 開啟約 10,000 字的頁面花了約 0.4 秒，所以日常筆記的使用感受可能接近得多。兩款應用程式都在離線狀態下執行，並透過會拒絕所有連線的本機代理伺服器。AppFlowy 也使用了 Mac 內建的網路封鎖功能。在這種離線設定下，每次結束 AFFiNE 都會當機。當機發生在計時結束後。這種當機後重新開啟頁面時，第一個標題和最後一行都還在。我們不知道一般連線時是否也會發生。AppFlowy 可以正常結束。"
+    },
+    "orig:notion:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.heading": {
+      "h": "e53346a53763",
+      "t": "日期和圖片會怎麼處理？"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.body": {
+      "h": "bc6021549218",
+      "t": "**移動行事曆前，先確認截止日期。**在美國太平洋時間下，AppFlowy 把 3 月 4 日的貸款讀成 3 月 3 日，匯出時也保留了這個日期。\n\n**請保留圖片檔案。**存放在 Markdown 頁面旁的圖片一直顯示「Loading image…」，直到我們提供完整路徑才出現。"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[0].alt": {
+      "h": "4bddff653c4e",
+      "t": "AppFlowy 顯示貸款表格。The Great Wave 的到期日是 3 月 3 日，但我們的檔案寫的是 3 月 4 日"
+    },
+    "orig:notion:st:appflowy-moving-dates-and-pictures-to-appflowy.img[1].alt": {
+      "h": "3646844d6885",
+      "t": "AppFlowy 顯示匯入的頁面，原本應該有圖片的位置寫著「Loading image…」"
+    },
     "cmp:notion:gridIntro": {
       "h": "7a51012a7b0d",
       "t": "**AppFlowy 可以將同一個表格顯示成看板或日曆。** AFFiNE 則會在每個頁面後方提供白板。"
     },
     "cmp:notion:takeaway": {
-      "h": "c9a7a69a830d",
-      "t": "如果您想在自己的電腦上使用 Notion 那種結合頁面與資料庫的工作方式，而且大多獨自在桌前工作，可以改用 AppFlowy。\n\n如果您常用草圖和看板思考，也常處理文件，或是幾個人想一起分享而不想按人數付費，可以改用 AFFiNE。建議從新頁面開始，因為我們從 Notion 匯入時，標題和項目符號清單都不見了。\n\n**如果其他人仰賴您的工作區，請繼續使用 Notion。** 共用資料庫、權限和留言是您最先會懷念的功能。如果您獨自工作，也能接受筆記留在線上，可以繼續使用 Notion 免費方案。"
+      "h": "d14c3bd74ece",
+      "t": "試試 AppFlowy，在自己的電腦上用頁面、看板和行事曆管理個人專案。AppFlowy 和 AFFiNE 都可以不註冊帳戶就開始使用。\n\n如果你常用草圖和看板，也和文件一樣多，或有幾個人想一起分享而不想按人頭付費，可以改用 AFFiNE。建議從新頁面開始，因為我們從 Notion 匯入頁面時，標題和項目符號清單都不見了。\n\n**如果其他人仰賴你的工作區，就繼續使用 Notion。**你最先會想念的是共享資料庫、權限設定和留言功能。這兩款替代應用程式都沒能完整保留我們的 Notion 頁面。如果你獨自工作，而且不介意把筆記留在線上，可以繼續使用 Notion 的免費方案。"
     },
     "cmp:notion:method": {
       "h": "a9578418516a",

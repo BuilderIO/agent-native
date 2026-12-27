@@ -313,12 +313,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-photos:app:immich.rev.q[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "Immich に初めて切り替えたときモバイルアプリはかなりもっさりしていましたが、最近改善されて今は素晴らしいです。"
+      "h": "2ecad0b52cb8",
+      "t": "Immich のネイティブアプリで、写真が問題なく同期されています。"
     },
     "alt:google-photos:app:immich.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025年"
     },
     "alt:google-photos:app:immich.rev.q[3].text": {
       "h": "8f77a922b5d1",
@@ -569,12 +569,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-photos:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "Google Photos ではデジタル写真コレクションが始まった2007年まで遡ってスクロールできます。"
+      "h": "1277ecd302b4",
+      "t": "何年も前から、Apple Photos と Google Photos の両方に写真を同期しています。Google のほうが検索機能に優れていますが、それぞれに良さがあります。"
     },
     "cmp:google-photos:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users、2023年"
     },
     "cmp:google-photos:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -601,12 +601,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-photos:fb[1].q[1].text": {
-      "h": "4ec8e24315bc",
-      "t": "Immich に初めて切り替えたときモバイルアプリはかなりもっさりしていましたが、最近改善されて今は素晴らしいです。"
+      "h": "2ecad0b52cb8",
+      "t": "Immich のネイティブアプリで、写真が問題なく同期されています。"
     },
     "cmp:google-photos:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs、2025年"
     },
     "cmp:google-photos:fb[1].q[2].text": {
       "h": "f6584e73ecb6",

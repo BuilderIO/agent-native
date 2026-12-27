@@ -5,8 +5,8 @@
       "t": "Compositor 리뷰 2027: Photoshop을 대체할 수 있을까요?"
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "2026년 12월 테스트 · Compositor 2.1.1, 일부 항목은 1.9.5로 확인 · Apple silicon, macOS 26 이상"
+      "h": "eb94f945afd4",
+      "t": "2026년 12월 검토 · Apple silicon, macOS 26 이상"
     },
     "rev:compositor:intro": {
       "h": "bf8609b03ee3",
@@ -45,8 +45,8 @@
       "t": "기능"
     },
     "rev:compositor:tradeoff": {
-      "h": "6b2676564169",
-      "t": "Compositor는 텍스트, 레이어, 마스크, 색상 조정을 지원합니다. **원본 프로젝트를 보관하세요.** Photoshop 사본에서는 텍스트가 픽셀로 바뀌고 Curves 같은 조정 레이어가 사라집니다."
+      "h": "27d77016764d",
+      "t": "**수정할 수 있도록 원본 프로젝트를 보관하세요.** Compositor에서는 텍스트, 레이어, 마스크, 색상 조정을 편집할 수 있지만, Photoshop 사본을 만들면 텍스트가 픽셀로 변환되고 Curves 같은 조정 레이어가 사라집니다."
     },
     "rev:compositor:takeaway": {
       "h": "8a48fb5243e0",
@@ -153,8 +153,8 @@
       "t": "수정 작업에는 Compositor 프로젝트 원본을 보관하고, 완성된 그래픽은 PNG로 보내세요. 가져오거나 Photoshop으로 다시 보내는 PSD는 하나씩 확인하세요."
     },
     "rev:compositor:compat.table.caption": {
-      "h": "787d5987eda5",
-      "t": "템플릿 확인(파일 19개)은 Compositor 1.9.5로, 작은 샘플 PSD 확인(26개 중 22개)은 2.1.1로 진행했습니다. 작은 샘플은 Photoshop 기능이 각각 제대로 보이는지 확인하며, 대형 프로젝트의 열기 결과를 보여 주지는 않습니다."
+      "h": "0a0bf2aa3b9c",
+      "t": "작은 PSD 파일 22개는 각각 Photoshop 기능 하나만 따로 확인할 수 있도록 구성했습니다. 원본 26개 중 32비트 파일 3개와 아트보드 1개는 제외했습니다."
     },
     "rev:compositor:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,32 +169,32 @@
       "t": "19개 중 10개 통과"
     },
     "rev:compositor:compat.table.row[0].c[1]": {
-      "h": "c39c9b59f32e",
-      "t": "19개 템플릿 중 10개는 Compositor 1.9.5에서 제대로 보였고, 편집 내용도 그대로 유지된 채 Photoshop에서 다시 열렸습니다. **7개는 텍스처나 음영이 사라졌고** 2개는 색상이 달라졌습니다."
+      "h": "ff3413f9a6fd",
+      "t": "템플릿 19개 중 10개는 Compositor에서 본 모습과 편집 내용을 유지한 채 Photoshop에서 다시 열었을 때의 모습이 모두 괜찮았습니다. **7개는 질감이나 음영이 사라졌고**, 2개는 색상이 달라졌습니다."
     },
     "rev:compositor:compat.table.row[1].c[0]": {
       "h": "997503d55a90",
       "t": "22개 중 10개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[1].c[1]": {
-      "h": "ce4371d64f9d",
-      "t": "색상 조정부터 확인하세요. Compositor 2.1.1은 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 건너뛰었습니다. Curves는 눈에 띄는 차이를 만들지 않았습니다. 32비트 파일 3개와 아트보드 1개는 제외했습니다."
+      "h": "734af7edea46",
+      "t": "**먼저 색상 조정 레이어를 확인하세요.** Compositor는 Brightness/Contrast, Exposure, Invert, Threshold 레이어를 적용하지 않았고, Curves도 눈에 띄는 차이를 만들지 않았습니다."
     },
     "rev:compositor:compat.table.row[2].c[0]": {
       "h": "d3405af2f065",
       "t": "10개 중 9개가 제대로 보임"
     },
     "rev:compositor:compat.table.row[2].c[1]": {
-      "h": "cf83db56caa8",
-      "t": "2.1.1에서 빈 레이어를 추가한 뒤, 사본 10개 중 9개는 Photoshop에서 여전히 제대로 보였습니다. 이 9개 중 5개는 편집하기가 더 어려웠습니다. 별도의 포스터에서는 버전 1.9.5가 **글자를 픽셀로 변환했습니다**."
+      "h": "db41207192a8",
+      "t": "사본 10개 중 9개는 빈 레이어를 추가한 뒤 Photoshop에서 다시 열어도 괜찮아 보였지만, 그중 5개는 편집하기가 더 어려워졌습니다. 별도의 포스터에서는 Compositor가 **텍스트를 픽셀로 변환했습니다**."
     },
     "rev:compositor:compat.table.row[3].c[0]": {
       "h": "8cd8a2e671f9",
       "t": "편집 가능한 상태 유지"
     },
     "rev:compositor:compat.table.row[3].c[1]": {
-      "h": "37126210040a",
-      "t": "1.9.5에서 닫았다가 다시 열어도 제목과 레이어를 편집할 수 있었습니다."
+      "h": "e137d6ce385d",
+      "t": "프로젝트를 다시 열어도 제목과 레이어를 계속 편집할 수 있었습니다."
     },
     "rev:compositor:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -381,8 +381,8 @@
       "t": "**게시하기 전에 각 줄의 마지막 글자를 확인하세요.** 글꼴이 설치되어 있어도 Compositor는 화면과 내보낸 파일에서 NICE를 NIC로, LYON을 LYO로 표시했습니다.\n\nPhotoshop과 PhotoCraft에서는 두 단어가 모두 온전히 표시됐습니다. 글자가 많은 포스터에는 먼저 PhotoCraft를 사용해 보세요."
     },
     "rev:compositor:st:template-test.advice": {
-      "h": "111b73c8d6d5",
-      "t": "글자가 빠졌다면 텍스트 상자를 더 넓혀 보세요. 저희는 이렇게 해서 글자를 다시 표시했지만, 단어를 다시 가운데에 맞춰야 했습니다. 포스터 한 장에서는 빠르게 해결할 수 있지만, 여러 장에 적용하면 시간이 오래 걸립니다."
+      "h": "6e1fa292a121",
+      "t": "텍스트 상자를 넓히자 빠졌던 글자가 돌아왔지만, 단어를 다시 가운데에 맞춰야 했습니다. 포스터 한 장이면 금방 고칠 수 있지만, 여러 장이면 시간이 더 걸립니다."
     },
     "rev:compositor:st:template-test.evidence": {
       "h": "e71770fb5ef9",

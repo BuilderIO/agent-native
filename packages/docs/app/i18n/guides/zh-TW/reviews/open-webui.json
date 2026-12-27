@@ -9,8 +9,8 @@
       "t": "文件檢視日期：2026 年 12 月"
     },
     "rev:open-webui:intro": {
-      "h": "fb4ab2ec9f86",
-      "t": "Open WebUI 是一款免費、由您自行執行的聊天應用程式，適合想自行選擇模型、不想綁定單一服務商的人。您可以在自己的電腦上執行模型，讓聊天內容留在離線環境，也可以連接代管模型。"
+      "h": "1d3723450c65",
+      "t": "Open WebUI 是一款免費的聊天應用程式，由您自行執行，適合想自己選擇模型，而非使用單一服務商的人。**在自己的電腦上執行模型，讓聊天內容保持離線**，或連接託管模型。"
     },
     "rev:open-webui:choice": {
       "h": "2b86dea2d16d",
@@ -57,8 +57,8 @@
       "t": "Open WebUI 可在你掌控的免費聊天介面中執行本機或託管的 AI 模型。你可以選擇模型並離線使用，但需要自行處理模型設定，且沒有 ChatGPT 內建的搜尋和圖片工具。"
     },
     "rev:open-webui:v.intro": {
-      "h": "6cd35f7be30b",
-      "t": "Open WebUI 讓您掌控聊天背後使用的模型。**應用程式免費，但模型由您提供，設定也由您管理**，不必依賴 OpenAI 處理所有事情。"
+      "h": "4eaa6123e8ff",
+      "t": "Open WebUI 是一款免費的聊天應用程式，您可以選擇用來產生回答的模型，不必仰賴 OpenAI 處理所有事。這讓您能掌控**執行模型的電腦、選擇的模型，以及相關費用**。"
     },
     "rev:open-webui:v.good[0]": {
       "h": "103eeb2ef811",
@@ -121,8 +121,8 @@
       "t": "可以把 ChatGPT 聊天記錄匯入 Open WebUI 嗎？"
     },
     "rev:open-webui:compat.body": {
-      "h": "3acb5702a539",
-      "t": "無論匯入或匯出，圖片和附件都需要另外儲存；其他 Open WebUI 安裝環境可以讀取 Open WebUI 匯出檔。"
+      "h": "63b3ad24c3fe",
+      "t": "**分別儲存圖片和附件**，無論是哪個方向；另一份 Open WebUI 也能讀取 Open WebUI 匯出檔。"
     },
     "rev:open-webui:compat.evidence": {
       "h": "18a753992f16",
@@ -157,8 +157,8 @@
       "t": "無法匯出"
     },
     "rev:open-webui:compat.table.row[1].c[1]": {
-      "h": "da7271c27ced",
-      "t": "ChatGPT Business 和 Enterprise 帳戶無法自行匯出聊天記錄。"
+      "h": "7ed0d7aa906d",
+      "t": "ChatGPT Business 和 Enterprise 帳戶**無法匯出自己的聊天內容**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
       "h": "b7d31ce7540c",
@@ -335,38 +335,6 @@
     "orig:chatgpt:ch[0].fit": {
       "h": "a416696adc3d",
       "t": "適合為一群人架設聊天應用程式，並在同一處使用多家模型公司的服務"
-    },
-    "hl:open-webui[0].text": {
-      "h": "331ddcf0de52",
-      "t": "我一直在用 Open WebUI，真的很驚艷，它的介面比 ChatGPT 本身還好用！"
-    },
-    "hl:open-webui[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
-    },
-    "hl:open-webui[1].text": {
-      "h": "355a5a8b7469",
-      "t": "功能很完整，支援 MCP 的表現也不錯，而且容易部署和維護。"
-    },
-    "hl:open-webui[1].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
-    },
-    "hl:open-webui[2].text": {
-      "h": "2f84ae791bb7",
-      "t": "我的青少年孩子對 AI 沒什麼興趣，不過偶爾好奇時，可以在我們的家用網路上使用自己的帳戶。"
-    },
-    "hl:open-webui[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
-    },
-    "hl:open-webui[3].text": {
-      "h": "5e23505469ea",
-      "t": "我常用 Open WebUI，但它有幾個地方不太理想（介面、大型 Docker 映像），而且它重視商業化的方向讓我不太想貢獻。"
-    },
-    "hl:open-webui[3].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News，2025"
     },
     "gr:reviews/open-webui:ChatGPT:Compatibility.s": {
       "h": "a3121b18696f",

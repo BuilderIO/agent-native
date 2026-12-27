@@ -5,8 +5,8 @@
       "t": "PhotoCraftレビュー 2027：Photoshopの代わりになる？"
     },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "テスト日：2026年12月 · PhotoCraft 0.24.6（Web版とMac版） · 初期アルファ版"
+      "h": "d32ce03a076a",
+      "t": "2026年12月レビュー・アーリーアルファ"
     },
     "rev:photocraft:intro": {
       "h": "35dab5d9de52",
@@ -29,12 +29,12 @@
       "t": "**ブラシと移動のショートカットはPhotoshopと同じで、各レイヤーの横にマスクがあります。**基本操作を覚え直さずに編集を始められます。"
     },
     "rev:photocraft:result": {
-      "h": "12e0f4f0ae9c",
-      "t": "Getを選ぶとWebアプリがインストールされます。PhotoshopのテンプレートはWebアプリで確認しました。ポスター、ブラシ、マスク、切り抜きはMacアプリで試しました。"
+      "h": "b33a2072188d",
+      "t": "プロジェクトを閉じて、あとから開き、同じマスクでそのまま描き続けられます。"
     },
     "rev:photocraft:snag": {
-      "h": "2833b129968a",
-      "t": "プロジェクトを開き直して、同じマスクにもう一度描画できました。ただし、オフにしたマスクはプロジェクトを開き直すまで有効なように見えました。書き出し結果には問題ありませんでした。"
+      "h": "b2a5e8c5de52",
+      "t": "Macでは、オフにしたマスクがプロジェクトを開き直すまで有効に見えることがありました。書き出した画像は正しく表示されました。"
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -45,8 +45,8 @@
       "t": "機能"
     },
     "rev:photocraft:tradeoff": {
-      "h": "d63f18993049",
-      "t": "カーブ、マスク、描画モードがあり、日常的な色調整には対応できます。**Photoshopのプラグインが読み込めず、未対応のコマンドでアクションが止まることがあるため、バッチレタッチへの移行は難しくなります。**"
+      "h": "46b07b247503",
+      "t": "**切り替える前にレタッチの操作を確認してください。**カーブ、マスク、ブレンドモードで日常的な色調整ができますが、Photoshop のプラグインは読み込めず、対応していないコマンドがあるとアクションが停止することがあります。"
     },
     "rev:photocraft:takeaway": {
       "h": "786c1d2d26c5",
@@ -69,8 +69,8 @@
       "t": "**チームメイトはPhotoshopで簡単なテキストを引き続き編集できます。**ポスターで変更した都市名は、PSDを送り返したあとも編集できる状態でした。"
     },
     "rev:photocraft:v.good[1]": {
-      "h": "0578f57ea4c4",
-      "t": "**PhotoCraftは無料のオープンソースソフトで、アカウントも必要ありません。**開発元はMac、Windows、Linux版を提供しており、オフラインでも作業できるとしています。"
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft は無料のオープンソースソフトで、アカウントも必要ありません。**Mac、Windows、Linux でオフライン作業ができます。"
     },
     "rev:photocraft:v.bad[0]": {
       "h": "0a15607b97bf",
@@ -217,8 +217,8 @@
       "t": "Photoshopの画像：このファイルではタイトルが画像になっているため、文言を変えるには文字部分を差し替える必要があります。"
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "色相と明るさのクリップでは、PhotoCraftのWeb版を表示しています。"
+      "h": "f75cd37437c4",
+      "t": "色相と明るさのクリップでは、ここで利用できるバージョンを紹介しています。"
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
@@ -353,8 +353,8 @@
       "t": "PhotoCraftで星を消した画像"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "PhotoCraftには独自の Generative Fill がないため、プロンプトを入力して物体を追加したり、シーンを広げたりすることはできません。その"
+      "h": "c69c1b3a9b02",
+      "t": "**PhotoCraft には独自の Generative Fill がないため**、プロンプトを入力してオブジェクトを追加したり、シーンを拡張したりすることはできません。"
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -364,13 +364,13 @@
       "h": "ebc0c9edfa30",
       "t": "は、2026年12月時点で未対応でした。"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": "はベータ版の無料アドオンで、比較的新しいグラフィックカードまたは Apple シリコン搭載 Mac で、どちらの操作もできるとうたっています。私たちは試しておらず、ガイドに記載されている PhotoCraft のバージョンは 0.23 までです。"
+      "t": "はベータ版の無料アドオンで、最近のグラフィックカードまたは Apple シリコン搭載 Mac であれば、どちらの操作もできるとしています。こちらでは試しておらず、ガイドに記載されている PhotoCraft のバージョンは 0.23 までです。"
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "94d6a11f3fd4",

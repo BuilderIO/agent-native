@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "9f9aad7be804",
-      "t": "**如果不想管理伺服器，請選 Ente Photos 來加密備份家人的照片。**如果想把原始照片存放在自己的硬碟上，則可選 Immich。兩款完整版應用程式都有熟悉的時間軸、相簿和人臉群組。"
+      "h": "cc8c3d87aee8",
+      "t": "把多年來的家庭照片從 Google Photos 搬出來，只是第一步。**誰會負責持續備份**？大家還找得到最喜歡的照片嗎？"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -173,8 +173,8 @@
       "t": "Ente 相簿最接近 Google 相簿那種不用管的感覺，因為**Ente 能幫你託管圖庫並保持加密。**"
     },
     "alt:google-photos:app:ente.rev.good[0]": {
-      "h": "e9116f34eea3",
-      "t": "**選擇要備份的相簿。**Ente 表示會在背景上傳原始照片，但在 iPhone 和部分 Android 手機上，上傳可能不穩定。"
+      "h": "d9b904f76735",
+      "t": "**選擇要備份的相簿。**Ente 會在背景上傳原始照片，但在 iPhone 和某些 Android 手機上，上傳可能不太穩定。"
     },
     "alt:google-photos:app:ente.rev.good[1]": {
       "h": "9494b78185d1",
@@ -273,16 +273,16 @@
       "t": "Immich 在你控制的硬碟上給你 Google 相簿的舒適，**但你成為讓伺服器保持運轉的人。**"
     },
     "alt:google-photos:app:immich.rev.good[0]": {
-      "h": "45d0f1a26158",
-      "t": "**找照片的方式很熟悉。**Immich 的指南介紹如何依人臉或主題搜尋，以及瀏覽地圖；不過有位使用者仍保留 Google Photos 來編輯照片。"
+      "h": "42b9948fe314",
+      "t": "**在自己的伺服器上，您可以依臉孔或主題搜尋。**也可以在地圖上瀏覽照片。有位使用者仍會保留 Google Photos 來編輯照片。"
     },
     "alt:google-photos:app:immich.rev.good[1]": {
       "h": "15bd0c845828",
       "t": "**使用自己的硬碟不必支付每月儲存費。**請將電腦、電費和另一份相片庫副本的費用納入預算。"
     },
     "alt:google-photos:app:immich.rev.good[2]": {
-      "h": "c17ed9a3cecc",
-      "t": "**朋友不用加入就能加照片。** Immich 分享指南表示，你能為相簿連結開啟來賓上傳。"
+      "h": "8fbf279a9b75",
+      "t": "**朋友不用加入也能將照片新增到您的伺服器。**為相簿連結開啟訪客上傳功能。"
     },
     "alt:google-photos:app:immich.rev.bad[0]": {
       "h": "ea3fd8ec3867",
@@ -313,12 +313,12 @@
       "t": "Hacker News，2026"
     },
     "alt:google-photos:app:immich.rev.q[2].text": {
-      "h": "4ec8e24315bc",
-      "t": "我第一次改用 Immich 時，手機應用程式有點卡，但最近他們改善了，現在很棒。"
+      "h": "2ecad0b52cb8",
+      "t": "Immich 原生應用程式同步我的照片，過程非常順利。"
     },
     "alt:google-photos:app:immich.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
     },
     "alt:google-photos:app:immich.rev.q[3].text": {
       "h": "8f77a922b5d1",
@@ -421,8 +421,8 @@
       "t": "相簿存入其資料庫"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "8e35fa871013",
-      "t": "immich-go 是獨立的社群工具，能讀照片旁的詳情檔案。照片以外也要備份資料庫。"
+      "h": "afa6fc8f0819",
+      "t": "immich-go 是一款獨立的社群工具，會讀取照片旁的詳細資料檔案。**請連同照片一起備份資料庫**。"
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -440,13 +440,49 @@
       "h": "351cb7e54b99",
       "t": "Immich 照片：Library of Congress"
     },
+    "orig:google-photos:plans": {
+      "h": "611a4c5f65d0",
+      "t": "Google 提供**免費 15 GB**，與 Gmail 和 Drive 共用。\n\n在美國，100 GB 每月 $1.99，5 TB 每月 $19.99。資料查核於 2026 年 12 月。"
+    },
+    "orig:google-photos:guideLink": {
+      "h": "28c8b507fe05",
+      "t": "比較免費的 Google Photos 替代方案"
+    },
+    "orig:google-photos:win.alt": {
+      "h": "edff80f58fc6",
+      "t": "手機上的 Google Photos 首頁，上方顯示回憶，下方是近期照片"
+    },
+    "orig:google-photos:slides[0].alt": {
+      "h": "edff80f58fc6",
+      "t": "手機上的 Google Photos 首頁，上方顯示回憶，下方是近期照片"
+    },
+    "orig:google-photos:slides[1].alt": {
+      "h": "326060a33b96",
+      "t": "Google Photos 中的「文件」頁面，分為收據、筆記和食譜等群組"
+    },
+    "orig:google-photos:st:immich-share-an-album.heading": {
+      "h": "10c01521622e",
+      "t": "親友可以不用帳戶就新增照片嗎？"
+    },
+    "orig:google-photos:st:immich-share-an-album.body": {
+      "h": "2a656ff65d1a",
+      "t": "Immich 的指南說明，您可以透過分享連結讓訪客上傳。**訪客上傳預設為關閉，而且每個人都需要能連線到您的伺服器。**您可以替連結設定密碼和到期日。Agent-Native 版本尚未設定讓其他裝置連線，因此親友無法用這種方式上傳。"
+    },
+    "orig:google-photos:st:immich-share-an-album.img[0].alt": {
+      "h": "0f4e12f4f790",
+      "t": "共用的 Immich 相簿，箭頭指向上方的 Share 按鈕"
+    },
+    "orig:google-photos:st:immich-share-an-album.credit[0]": {
+      "h": "9412e72e0be9",
+      "t": "Immich"
+    },
     "cmp:google-photos:gridIntro": {
-      "h": "2acb5cd3d2b1",
-      "t": "**搜尋臉部或「紅色汽車」這類片語看版本。** Agent-Native 版的 Immich 兩項都關閉。Ente 相簿在開啟辨識後，手機和桌面應用程式都提供兩項，Google 相簿不是每個地區都有臉部分組。"
+      "h": "6d42e593c7bb",
+      "t": "**依臉孔或主題搜尋，取決於您安裝的應用程式。**這裡的 Immich 版本停用了臉孔搜尋，也無法搜尋「紅色汽車」這類內容。\n\nEnte Photos 的手機版和桌面版應用程式都提供這兩種搜尋功能，啟用辨識功能後即可使用。Google Photos 並非在所有地區都提供臉孔分組功能。"
     },
     "cmp:google-photos:takeaway": {
-      "h": "91e34835e1e3",
-      "t": "如果您想自動備份，且不想維護伺服器，就繼續使用 Google Photos。若家人都仰賴您，而您不想在夜裡成為處理故障的人，每月花幾美元是值得的。\n\n如果您想在第一天就備份手機，又不想自己架設伺服器，請選 Ente Photos。託管方案從免費的 10 GB 開始，之後也可以轉到自己的伺服器。若您有大量照片，且熟悉電腦操作，請選 Immich。相片庫很大、影片很多，或想自己掌握回憶，都很適合選它。請從第一天起就規劃在另一個地方保存第二份副本。\n\n**先搭配其中一款使用一段時間，同時保留 Google Photos。**讓您最常開啟的那款應用程式來決定。"
+      "h": "cbf76ece46f2",
+      "t": "如果您願意付費使用儲存空間，也希望由別人負責維護服務，**可以保留 Google Photos 來自動備份家庭照片**。\n\n若想要加密備份，又不想管理伺服器，可以選擇 Ente Photos。其代管方案提供免費 10 GB，之後也可以改用自己的伺服器。\n\n若要將大量照片和影片儲存在自己的硬碟上，可以選擇 Immich。從一開始就規劃好在其他地方保留一份副本。\n\n兩款完整應用程式都提供熟悉的時間軸、相簿和臉孔分組。先將選好的方案與 Google Photos 並行使用幾個月，再決定是否轉換。"
     },
     "cmp:google-photos:method": {
       "h": "d6f027bd6f41",
@@ -533,12 +569,12 @@
       "t": "Hacker News，2024"
     },
     "cmp:google-photos:fb[0].q[1].text": {
-      "h": "649b447d7238",
-      "t": "在 Google 相簿我能一路捲回 2007 年，我的數位照片收藏開始的那年"
+      "h": "1277ecd302b4",
+      "t": "多年來，我一直將照片同步到 Apple Photos 和 Google Photos。Google 的搜尋功能較好，但兩者各有優點。"
     },
     "cmp:google-photos:fb[0].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "d0e8975662cc",
+      "t": "Mac Power Users，2023"
     },
     "cmp:google-photos:fb[0].q[2].text": {
       "h": "1c4974099ff5",
@@ -565,12 +601,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:google-photos:fb[1].q[1].text": {
-      "h": "4ec8e24315bc",
-      "t": "我第一次改用 Immich 時，手機應用程式有點卡，但最近他們改善了，現在很棒。"
+      "h": "2ecad0b52cb8",
+      "t": "Immich 原生應用程式同步我的照片，過程非常順利。"
     },
     "cmp:google-photos:fb[1].q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
     },
     "cmp:google-photos:fb[1].q[2].text": {
       "h": "f6584e73ecb6",
@@ -697,8 +733,8 @@
       "t": "未測試"
     },
     "gr:alternatives/google-photos:Immich:Performance.s": {
-      "h": "32ffbabfc537",
-      "t": "在我們的測試中，Immich 上傳了全部 520 張照片，但在 Immich 完成縮圖製作後重新載入相簿前，頁面一直顯示錯誤。由於自架的 Ente 伺服器無法接收整批照片，我們無法比較上傳速度。"
+      "h": "d3cc1a521557",
+      "t": "在一次包含 300 張照片的測試中，Immich 和 Ente 都在不到一秒內重新載入相片庫。速度太快，無法用這次測試公平比較，因此我們只完成了速度評分所需的三項測試中的兩項。"
     },
     "gr:alternatives/google-photos:Immich:Performance.st": {
       "h": "f83d298e6751",
@@ -713,8 +749,8 @@
       "t": "未測試"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.s": {
-      "h": "932f2fd1ce72",
-      "t": "在一次未計時的測試中，採用預設速率限制的自架 Ente 伺服器，在單次批次中成功接收 520 張照片中的 400 張。伺服器以請求過多為由拒收其餘 120 張。網頁應用程式的程式碼會將這些上傳標記為失敗，並只在收到要求時重試。我們無法與 Immich 比較上傳速度。"
+      "h": "2e58365efe0c",
+      "t": "使用預設速率限制的自架 Ente 伺服器，在單次批次中只接受了 520 張照片裡的 400 張，因此我們改用 300 張進行測試。在這個數量下，Ente 和 Immich 都在不到一秒內重新載入相片庫。速度太快，無法用這次測試公平比較，因此我們只完成了速度評分所需的三項測試中的兩項。"
     },
     "gr:alternatives/google-photos:Ente Photos:Performance.st": {
       "h": "f83d298e6751",

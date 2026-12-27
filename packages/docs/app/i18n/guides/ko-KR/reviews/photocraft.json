@@ -5,8 +5,8 @@
       "t": "PhotoCraft 리뷰 2027: Photoshop을 대체할 수 있을까요?"
     },
     "rev:photocraft:edition": {
-      "h": "cb4708307641",
-      "t": "2026년 12월 테스트 · PhotoCraft 0.24.6 (웹 및 Mac) · 초기 알파"
+      "h": "d32ce03a076a",
+      "t": "2026년 12월 검토 · 초기 알파"
     },
     "rev:photocraft:intro": {
       "h": "35dab5d9de52",
@@ -29,12 +29,12 @@
       "t": "**브러시와 이동 도구 단축키가 Photoshop과 같고, 각 레이어 옆에 마스크가 있습니다.** 기본 조작을 다시 익히지 않아도 바로 편집을 시작할 수 있습니다."
     },
     "rev:photocraft:result": {
-      "h": "12e0f4f0ae9c",
-      "t": "Get을 선택하면 웹 앱이 설치됩니다. 여기서 Photoshop 템플릿을 확인했습니다. 포스터, 브러시, 마스크와 오려낸 이미지에는 Mac 앱을 사용했습니다."
+      "h": "b33a2072188d",
+      "t": "프로젝트를 닫았다가 다시 열어도 같은 마스크에서 계속 그릴 수 있습니다."
     },
     "rev:photocraft:snag": {
-      "h": "2833b129968a",
-      "t": "프로젝트를 다시 열고 같은 마스크에 다시 그릴 수 있었습니다. 마스크를 꺼도 프로젝트를 다시 열기 전까지는 활성화된 것처럼 보였지만, 내보낸 결과는 정확했습니다."
+      "h": "b2a5e8c5de52",
+      "t": "Mac에서는 꺼 둔 마스크가 프로젝트를 다시 열기 전까지 활성 상태처럼 보였습니다. 내보낸 이미지는 정상적이었습니다."
     },
     "rev:photocraft:proof": {
       "h": "e2f90bee2916",
@@ -45,8 +45,8 @@
       "t": "기능"
     },
     "rev:photocraft:tradeoff": {
-      "h": "d63f18993049",
-      "t": "곡선, 마스크와 블렌드 모드로 일상적인 색상 작업을 할 수 있습니다. **일괄 보정 작업을 옮기기는 더 어렵습니다.** Photoshop 플러그인을 불러올 수 없고, 지원하지 않는 명령에서 액션이 중단될 수 있습니다."
+      "h": "46b07b247503",
+      "t": "**전환하기 전에 리터치 작업을 확인하세요.** 곡선, 마스크, 혼합 모드로 일상적인 색상 작업을 할 수 있지만 Photoshop 플러그인은 로드되지 않으며, 지원되지 않는 명령이 있으면 작업이 중단될 수 있습니다."
     },
     "rev:photocraft:takeaway": {
       "h": "786c1d2d26c5",
@@ -69,8 +69,8 @@
       "t": "**팀원이 Photoshop에서 간단한 텍스트를 계속 편집할 수 있습니다.** 포스터에서 바꾼 도시 이름은 PSD를 다시 보냈을 때도 편집 가능한 상태였습니다."
     },
     "rev:photocraft:v.good[1]": {
-      "h": "0578f57ea4c4",
-      "t": "**PhotoCraft는 계정 없이 사용할 수 있는 무료 오픈 소스 앱입니다.** 제작사는 Mac, Windows, Linux 버전을 제공하며 오프라인에서도 작업할 수 있다고 안내합니다."
+      "h": "6dadcd6877bc",
+      "t": "**PhotoCraft는 무료 오픈 소스이며 계정이 필요하지 않습니다.** Mac, Windows, Linux에서 오프라인으로 작업할 수 있습니다."
     },
     "rev:photocraft:v.bad[0]": {
       "h": "0a15607b97bf",
@@ -217,8 +217,8 @@
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
     },
     "rev:photocraft:cred[0].text": {
-      "h": "27fc02f7fe23",
-      "t": "색조 및 밝기 영상은 PhotoCraft 웹 버전을 보여줍니다."
+      "h": "f75cd37437c4",
+      "t": "색조 및 밝기 클립에는 여기에서 사용할 수 있는 버전이 표시됩니다."
     },
     "rev:photocraft:compat.heading": {
       "h": "5142c9bd3efd",
@@ -353,8 +353,8 @@
       "t": "PhotoCraft에서 제거한 별"
     },
     "rev:photocraft:story:removing-objects.b[4].t[0]": {
-      "h": "54ff74c97711",
-      "t": "PhotoCraft에는 자체 Generative Fill 기능이 없으므로, 프롬프트를 입력해 사물을 추가하거나 장면을 확장할 수 없습니다. 해당 "
+      "h": "c69c1b3a9b02",
+      "t": "**PhotoCraft에는 자체 생성형 채우기 기능이 없습니다.** 따라서 프롬프트를 입력해 사물을 추가하거나 장면을 확장할 수 없습니다. "
     },
     "rev:photocraft:story:removing-objects.b[4].t[1]": {
       "h": "06471c99e112",
@@ -364,13 +364,13 @@
       "h": "ebc0c9edfa30",
       "t": "은 2026년 12월에도 아직 해결되지 않았습니다. "
     },
-    "rev:photocraft:story:removing-objects.b[4].t[3]": {
+    "rev:photocraft:story:removing-objects.b[5].t[0]": {
       "h": "cbccc3ad7aa2",
       "t": "OpenFill"
     },
-    "rev:photocraft:story:removing-objects.b[4].t[4]": {
+    "rev:photocraft:story:removing-objects.b[5].t[1]": {
       "h": "ea35374a3718",
-      "t": "은 베타 버전의 무료 추가 기능으로, 최신 그래픽 카드나 Apple silicon Mac에서 두 작업을 모두 할 수 있다고 합니다. 직접 사용해 보지는 않았고, 안내 문서에는 PhotoCraft 버전이 0.23까지 나와 있습니다."
+      "t": "은 베타 버전의 무료 추가 기능으로, 최신 그래픽 카드나 Apple silicon Mac에서 두 가지 작업을 모두 할 수 있다고 합니다. 저희는 사용해 보지 않았으며, 사용 안내서에는 PhotoCraft 0.23 이하 버전만 나와 있습니다."
     },
     "rev:photocraft:story:removing-objects.credit[0]": {
       "h": "94d6a11f3fd4",

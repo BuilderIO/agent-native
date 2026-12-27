@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:onenote:lead": {
-      "h": "48373d21c35f",
-      "t": "**NoteCraft 適合想把 OneNote 的筆記本和分區放在可備份資料夾中的人。**如果要開始新專案，並結合草圖和文字，可以試試 AFFiNE；如果您會共用筆記本或依賴精準的筆跡，則可以繼續使用 OneNote。"
+      "h": "c022baf2d02f",
+      "t": "課堂投影片上的底線可能標出某個詞。如果您把 OneNote 筆記本移到其他應用程式，**您的筆跡會留在原位嗎**？"
     },
     "alt:onenote:overview": {
       "h": "a3b47bcdb58d",
@@ -353,8 +353,8 @@
       "t": "找不到可編輯的回程"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "74b0704d62f1",
-      "t": "匯入回報有兩本筆記本缺圖片或檔案。我們開啟的那本裡，我們檢查的兩頁底線與高光標記都在字詞上方約兩行處。"
+      "h": "753d1b492eb5",
+      "t": "匯入時顯示兩本筆記本有圖片或檔案遺失。在我們打開的那本裡，檢查的兩頁中，**底線和螢光標示都比對應的文字高出約兩行**。"
     },
     "alt:onenote:compat.table.row[1].c[0]": {
       "h": "f6ef148414de",
@@ -368,13 +368,25 @@
       "h": "24896010701e",
       "t": "AFFiNE 沒有分成節區的筆記本。先用副本試，並預期用資料夾、標籤與連結重建順序。"
     },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "t": "**使用 Microsoft 帳戶即可免費使用網頁版 OneNote。** 已於 December 2026 查閱。"
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "查看 Microsoft OneNote 的替代方案"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "Mac 版 OneNote，蜂鳥圖示周圍有手寫筆記"
+    },
     "cmp:onenote:gridIntro": {
       "h": "a4db40791f55",
       "t": "NoteCraft 可以匯入 OneNote 筆記本，但**搬移時圖片和筆跡可能會改變**。AFFiNE 將 OneNote 匯入功能標示為實驗性。"
     },
     "cmp:onenote:takeaway": {
-      "h": "45269439bac0",
-      "t": "如果要開啟舊筆記本並將頁面存成檔案，請選 NoteCraft 桌面應用程式。**在確認副本沒問題之前，請保留原始檔案。**\n\n如果要開始結合文字和草圖的新專案，請選 AFFiNE。若需要手寫功能或共用筆記本，請繼續使用 OneNote。\n\n若筆記本屬於學校或雇主，請先確認是否能複製。"
+      "h": "4a6ee144c929",
+      "t": "選擇 NoteCraft 桌面應用程式來打開舊筆記本，並將頁面存放在可備份的資料夾中。**請保留原始檔，直到您確認複本沒有問題。**\n\n如果是要開始新專案，且需要結合文字和草圖，請選擇 AFFiNE。如果您需要共用筆記本，或筆跡必須留在原本的位置，請繼續使用 OneNote。\n\n如果筆記本屬於您的學校或雇主，請先確認是否可以複製。"
     },
     "cmp:onenote:method": {
       "h": "720cbf47a36e",

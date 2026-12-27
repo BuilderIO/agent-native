@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "fe81662a6e6b",
-      "t": "After Effects는 작업이 없는 기간에도 요금이 계속 청구됩니다. EffectCraft와 HyperFrames는 무료이며 작동 방식이 완전히 다릅니다. **기존 프로젝트, 플러그인, 오랜 작업 습관**을 모두 그대로 가져올 수 있는 것은 아닙니다."
+      "h": "09ab72dff92e",
+      "t": "After Effects 구독을 취소하면 **기존 프로젝트를 계속 열고 작업에 필요한 플러그인을 사용할 수 있나요?** EffectCraft와 HyperFrames는 무료이며, 애니메이션을 만드는 방식은 서로 많이 다릅니다."
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -153,8 +153,8 @@
       "t": "**After Effects를 실행할 수 없는 환경에서도 사용할 수 있습니다.** 한 사용자는 macOS가 너무 오래되어 최신 버전의 After Effects를 실행할 수 없어 EffectCraft를 사용합니다."
     },
     "alt:after-effects:app:effectcraft.rev.bad[0]": {
-      "h": "0267b9a5b4ad",
-      "t": "**MP4로 내보내기가 실패할 수 있습니다.** Get에서 설치되는 버전에서는 시도한 H.264 MP4 내보내기가 모두 실패했습니다. ProRes는 작동했지만, 온라인에 올리려면 큰 파일을 변환해야 합니다."
+      "h": "713a0cbac242",
+      "t": "**MP4 내보내기가 실패할 수 있습니다.** Get으로 설치하는 버전에서는 테스트한 모든 H.264 MP4 내보내기가 실패했습니다. ProRes는 작동했지만, 온라인에 게시하려면 용량이 큰 파일을 변환해야 합니다."
     },
     "alt:after-effects:app:effectcraft.rev.bad[1]": {
       "h": "dc03f7eb9497",
@@ -249,8 +249,8 @@
       "t": "HyperFrames는 After Effects를 대체하기보다는 반복해서 만드는 영상을 자동화하는 도구에 가깝습니다."
     },
     "alt:after-effects:app:hyperframes.rev.good[0]": {
-      "h": "7a7fdd448a14",
-      "t": "**매주 만드는 차트를 하나의 템플릿으로 만들 수 있습니다.** HyperFrames 문서에는 템플릿에 새 값을 넣어 레이아웃과 모션은 그대로 두고 숫자만 바꾸는 방법이 나와 있습니다."
+      "h": "dc3225ed7029",
+      "t": "**주간 차트가 하나의 템플릿이 됩니다.** 템플릿에 새 값을 입력하면 숫자는 바뀌고 레이아웃과 움직임은 그대로 유지됩니다."
     },
     "alt:after-effects:app:hyperframes.rev.good[1]": {
       "h": "790eadc475c4",
@@ -401,8 +401,8 @@
       "t": "HyperFrames는 손의 움직임을 따라가고 얼굴을 찾을 수 있지만 일반적인 트래커는 없습니다. EffectCraft에서는 추적한 움직임을 레이어에 적용할 수 있습니다."
     },
     "cmp:after-effects:row:keying.note": {
-      "h": "7fdcb3a87b9b",
-      "t": "HyperFrames는 사람을 배경에서 분리할 수 있지만 자체 컬러 키어는 없습니다. 가이드에서는 FFmpeg를 사용하도록 안내합니다."
+      "h": "499b60a7f6e8",
+      "t": "HyperFrames는 사람을 배경에서 분리할 수 있지만 자체 컬러 키어는 없습니다. 이 작업에는 FFmpeg를 사용해야 합니다."
     },
     "cmp:after-effects:row:cameras.note": {
       "h": "365d77633c73",
@@ -413,8 +413,8 @@
       "t": "HyperFrames에는 코드를 사용해 글자 모양 안으로 그라데이션을 드러내는 방법이 나와 있습니다. 다른 영상 트랙을 마스크로 사용할 수 있는지는 확인하지 못했습니다."
     },
     "cmp:after-effects:row:mp4.note": {
-      "h": "ca55c35ad62b",
-      "t": "EffectCraft에는 MP4 내보내기 기능이 표시되지만 Get에서 설치되는 버전에서는 작동하지 않았습니다. HyperFrames는 명령줄에서 MP4를 만듭니다. Get에서 설치되는 편집기 버전은 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다."
+      "h": "09b7e2e9c575",
+      "t": "EffectCraft에는 MP4 내보내기 기능이 표시되어 있지만, Get으로 설치하는 버전에서는 작동하지 않았습니다. HyperFrames는 명령줄에서 MP4를 만듭니다. Get으로 설치하는 편집기에서는 Chrome을 찾거나 다운로드하지 못해 Mac에서 내보내기가 실패했습니다."
     },
     "cmp:after-effects:row:nesting.note": {
       "h": "202d2ab3d83f",
@@ -513,8 +513,8 @@
       "t": "EffectCraft 프로젝트를 After Effects를 사용하는 사람에게 보낼 수 있나요?"
     },
     "cmp:after-effects:qa[1][1]": {
-      "h": "4eac6ca7fd91",
-      "t": "**.aep로 저장할 수 있지만, 보내기 전에 After Effects에서 확인하세요.** 테스트에서 누락된 클립을 다시 지정하자 레이어가 사라지거나 영상이 있어야 할 자리에 컬러 바가 표시됐습니다.\n\n제목만 바꾸는 경우 누락된 클립은 그대로 두세요. 그렇게 저장한 프로젝트는 모두 영상이 유지됐습니다."
+      "h": "7a97e8ae4ccf",
+      "t": "**.aep 파일을 저장할 수 있지만, 보내기 전에 After Effects에서 확인하세요.** 누락된 클립을 다시 선택했을 때 레이어가 사라지거나 영상이 있어야 할 자리에 컬러 바가 표시됐습니다.\n\n제목만 바꾸는 경우라면 누락된 클립은 그대로 두세요. 그렇게 저장한 모든 프로젝트에서 영상이 유지됐습니다."
     },
     "cmp:after-effects:qa[1][2]": {
       "h": "4626a8007a73",
@@ -537,8 +537,8 @@
       "t": "투명 배경으로 제목을 내보낼 수 있는 앱은 무엇인가요?"
     },
     "cmp:after-effects:qa[3][1]": {
-      "h": "4ecf6015c2a1",
-      "t": "**세 앱 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac의 명령줄 도구에서는 작동했지만, Get으로 설치되는 버전에서는 아직 시도하지 않았습니다.\n\nHyperFrames 가이드에서는 배경을 비워 두고, 영상 편집기용 MOV 또는 웹페이지용 WebM으로 내보내라고 안내합니다.\n\n투명도가 필요하다면 일반 H.264 MP4 대신 이 형식들을 사용하세요."
+      "h": "82352d743c50",
+      "t": "**세 가지 모두 가능합니다.** EffectCraft에서는 배경 레이어를 숨기고 ProRes 4444로 내보내세요. Mac 명령줄에서는 작동했지만, Get으로 설치하는 버전에서는 아직 테스트하지 않았습니다.\n\nHyperFrames에서는 배경을 비워 둔 채 동영상 편집기용 MOV 또는 웹페이지용 WebM으로 내보내세요.\n\n투명도가 필요하면 기본 H.264 MP4 대신 이 형식을 사용하세요."
     },
     "cmp:after-effects:qa[3][2]": {
       "h": "33d427a3b2a4",

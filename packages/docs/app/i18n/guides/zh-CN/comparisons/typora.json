@@ -29,8 +29,8 @@
       "t": "Typora 侧边栏里有匹配的文件，打开的文档里搜索词高亮了"
     },
     "alt:typora:orig.rev.intro": {
-      "h": "da0f91b6107c",
-      "t": "**Typora 仍是这里最精致的单页 Markdown 编辑器，$14.99 一次付清，不过它缺多章成书导出和内置引用。**"
+      "h": "54a04062deba",
+      "t": "**Typora 仍是这里最精致的单页 Markdown 编辑器，一次性付费 $14.99**，不过它不支持多章节书籍导出，也没有内置引用功能。"
     },
     "alt:typora:orig.rev.good[0]": {
       "h": "547bc4986363",
@@ -353,8 +353,8 @@
       "t": "多出的单元格有风险"
     },
     "alt:typora:compat.table.row[0].c[2]": {
-      "h": "a94666a5e730",
-      "t": "选 File，再选 Open Folder。Typora 的主题不会跟过去。在 Linux 上，格式化视图隐藏了多出的表格单元格，并在保存时抹掉它们；源码视图保住了它们。"
+      "h": "37ac381aebae",
+      "t": "选择 File，然后选择 Open Folder。Typora 的主题不会一并导入。在 Linux 上，格式化视图会隐藏多余的表格单元格，并且**保存时会把它们删掉；源码视图则能完整保留**。"
     },
     "alt:typora:compat.table.row[1].c[0]": {
       "h": "73891669dc3d",
@@ -365,8 +365,72 @@
       "t": "有些表格看起来像代码"
     },
     "alt:typora:compat.table.row[1].c[2]": {
-      "h": "f86a07f3ecce",
-      "t": "在 Linux 上，改标题后文件其余部分完整。切换前先试一章带图片和表格的。"
+      "h": "b18d7fec5123",
+      "t": "在 Linux 上，修改标题不会影响文件的其他部分。**切换前，先试试包含图片和表格的章节**。"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora 一次性收费 $14.99（税前），供一人最多在三台设备上使用。可免费试用 15 天。信息核实于 December 2026。"
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "查看 Typora 的替代产品"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora 中打开一份展览计划，标题为 Thirty-six Views of Mount Fuji，包含 Hokusai’s Great Wave 和一份清单"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora 中打开一张表格，列出 Hokusai 的八幅版画、尺寸、展厅和状态"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora 中展示 Hokusai 的 Red Fuji、其墙面说明牌以及带编号的展厅列表"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora 中侧边栏显示一组名称相同的文件，打开的文档中搜索词已高亮"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "适合管理关联笔记，前提是您不介意它不是开源软件"
+    },
+    "orig:typora:perf.summary": {
+      "h": "a2fe9e31d281",
+      "t": "在 Linux 上，**Zettlr 裁剪并保存整本书的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 裁剪并保存约需 0.3 秒，MarkText 约需 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约需 4.6 秒；MarkText 导出 PDF 约需 1.8 秒，Zettlr 约需 5.7 秒。两款应用导出的内容都保留了书中的每个字母；裁剪操作结束后，书中只剩最后一行，符合预期。"
+    },
+    "orig:typora:perf.scope": {
+      "h": "8d71b070db9f",
+      "t": "在 Linux 上测试 MarkText 和 Zettlr，每款各三轮。Typora 未参与本次测试。"
+    },
+    "orig:typora:perf.method": {
+      "h": "d70f8a9354c1",
+      "t": "2026 年 12 月 26 日，我们在一台 Linux 电脑上测试了 MarkText 0.24.0 和 Zettlr 4.11.1（Ubuntu 24.04、8 个虚拟 CPU、16 GB 内存）。两款应用都使用官方 Linux 版本，无需账户或登录。Zettlr 使用自带的 Pandoc；MarkText 则需要额外安装一个系统库才能启动。两款应用使用了同一本 Markdown 书籍，即《白鲸》的文本，并额外添加两行，共 1,828,228 字节。每项操作各测试三轮，每轮交替使用先启动的应用。每项操作取三轮中的中间用时；每项操作按 0.1 秒为单位计时，不做扣除，且只有至少一款应用用时达到 1 秒才计入。裁剪操作会选中除最后一行 End 之外的所有内容，然后剪切并保存；两款应用的剪切和保存按键之间都固定暂停 230 毫秒，扣除这段暂停后，两款应用处理的文本字母数相同。HTML 导出使用各应用自带的 HTML 导出功能；PDF 导出使用 Zettlr 的 Simple PDF 配置和 MarkText 的 PDF 导出功能。每次导出的计时从最后一次点击开始，再等待 1 秒确认生成的文件不再变化，并从导出用时中扣除这 1 秒。计时器会在点击后 0.3 秒首次检查文件是否生成，因此用时更短的导出也至少会显示这个时间；所以 MarkText 的 HTML 导出用时可能比显示的更短。我们逐一将导出文件的内容与原书核对，确认每个字母都按原顺序保留，包括 Pandoc 写成列表编号的章节数字。"
+    },
+    "orig:typora:perf.limits": {
+      "h": "eec15df004dc",
+      "t": "只测试了 Linux 上的 MarkText 和 Zettlr。Typora 未参与本次测试，因此这里没有它的速度评分。"
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "可以把多个章节导出为一个文档吗？"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr 允许您选择要导出的章节及其顺序。**笔记可以留在同一文件夹中，不会出现在导出文件里。如果您添加或重命名章节，需要手动更新列表。Typora 中这项功能的请求仍未解决。"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr 的预览界面，左侧显示四个章节，右侧显示当前打开章节的目录"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "如何在 Zettlr 中设置项目"
     },
     "cmp:typora:takeaway": {
       "h": "c8fc48c5aae7",
@@ -500,17 +564,9 @@
       "h": "bbbc057c39df",
       "t": "Typora 能在哪里运行"
     },
-    "gr:alternatives/typora:MarkText:Performance.s": {
-      "h": "8f4e771be97e",
-      "t": "MarkText 的发布说明称，Mac 下载版本未经签名；Mac 自带的命令行检查也拒绝了该文件，因此我们没有计时。"
-    },
-    "gr:alternatives/typora:MarkText:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:alternatives/typora:Typora:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "我们没有为了等级给 Typora 和 Zettlr 计时。一次性核查一本 1.8 MB 的书时，我们在每条命令约 1.25 秒后查看。到那时两个编辑器都插入了文字并全书替换了一个词。Zettlr 还剪掉了全文。Typora 还在做那一步。Typora 没打开我们 3.7 MB 的文件。"
+      "h": "540d487adeea",
+      "t": "我们没有为 Typora 计时评分。在一次简单测试中，我们使用一本 1.8 MB 的书，并在每条命令执行约 1.25 秒后查看结果。到那时，两款编辑器都已插入文本并在全书中替换了一个词。Zettlr 也已裁剪完全部文本，而 Typora 仍在处理这一步。Typora 无法打开我们的 3.7 MB 文件。"
     },
     "gr:alternatives/typora:Typora:Performance.st": {
       "h": "51e3a01219f2",
@@ -523,14 +579,6 @@
     "gr:alternatives/typora:Typora:Development.st": {
       "h": "5f1009f86533",
       "t": "无公开记录"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.s": {
-      "h": "2ee38b374d64",
-      "t": "我们没有为了等级给 Typora 和 Zettlr 计时。一次性核查一本 1.8 MB 的书时，我们在每条命令约 1.25 秒后查看。到那时两个编辑器都插入了文字并全书替换了一个词。Zettlr 还剪掉了全文。Typora 还在做那一步。Typora 没打开我们 3.7 MB 的文件。"
-    },
-    "gr:alternatives/typora:Zettlr:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     }
   }
 }

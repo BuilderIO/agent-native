@@ -225,8 +225,8 @@
       "t": "GridCraft에서 Google Sheets 매크로를 실행할 수 있나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "아니요. Google Sheets 매크로는 Google 서버에서 실행되는 Apps Script로 작성됩니다. 설명서에 따르면 GridCraft는 자체 매크로를 기록하고 다시 실행할 수 있으므로 매크로를 다시 기록해야 합니다."
+      "h": "342781ff02dd",
+      "t": "**매크로를 다시 기록해야 합니다.** Google Sheets는 Google 서버에서 실행되는 Apps Script를 사용합니다. GridCraft는 자체 매크로를 기록하고 다시 실행할 수 있습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

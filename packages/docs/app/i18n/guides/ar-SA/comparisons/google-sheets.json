@@ -225,8 +225,8 @@
       "t": "هل يمكن لـ GridCraft تشغيل وحدات الماكرو في Google Sheets؟"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "لا. كُتبت وحدات الماكرو في Google Sheets بلغة Apps Script، التي تعمل على خوادم Google. وتذكر وثائق GridCraft أنه يستطيع تسجيل وحدات الماكرو الخاصة به وإعادة تشغيلها، لذا عليك تسجيلها مجددًا."
+      "h": "342781ff02dd",
+      "t": "**ستحتاج إلى تسجيل وحدات الماكرو مجددًا.** يستخدم Google Sheets لغة Apps Script، التي تعمل على خوادم Google. ويمكن لـ GridCraft تسجيل وحدات الماكرو الخاصة به وإعادة تشغيلها."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",

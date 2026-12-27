@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "589bc693873f",
-      "t": "Arc 已不再支持在 Mac 或 Windows 电脑上打开网站，不过你的电脑里可能还留着多年的标签页。**Zen** 或 **Brave** 能帮你找回原来的使用方式吗？"
+      "h": "54dd603d7d6f",
+      "t": "Arc 已无法在 Mac 或 Windows 电脑上打开网站，但你的电脑上可能还留着多年的标签页。**Zen 或 Brave 能帮你找回原来的使用方式吗？**"
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -25,8 +25,8 @@
       "t": "Arc 的资料库，已选中“下载”，侧边栏中显示“画板”“空间”和“Boosts”"
     },
     "alt:arc:orig.rev.intro": {
-      "h": "312e80f30f1d",
-      "t": "**人们怀念 Arc 会自动整理的侧边栏和空间；应用停用后，现在要做的是把标签页导出来。**"
+      "h": "a4b9cf39f32e",
+      "t": "**大家怀念的是 Arc 会自动整理的侧边栏和空间**。应用停止维护后，现在要做的是把标签页迁出来。"
     },
     "alt:arc:orig.rev.good[0]": {
       "h": "a01cc2e870cd",
@@ -165,8 +165,8 @@
       "t": "Zen 中虚构的 Harbor Home 页面，左侧边栏显示标签页。页面向下滚动浏览编号笔记，停顿后再返回顶部。"
     },
     "alt:arc:app:zen.rev.intro": {
-      "h": "293d103534f6",
-      "t": "**只要你能接受没有 Chrome 扩展，Zen 就是目前还能安装的最接近 Arc 的选择。**"
+      "h": "2c4b17eac71a",
+      "t": "**Zen 是目前还能安装的最接近 Arc 的选择**，前提是你能接受不使用 Chrome 扩展程序。"
     },
     "alt:arc:app:zen.rev.good[0]": {
       "h": "124cbbeef774",
@@ -293,8 +293,8 @@
       "t": "Brave 打开了 Shields 高级选项，覆盖在本地 Larkhollow Journal 页面上，显示跟踪器和广告、HTTPS 升级、脚本、指纹识别及第三方 Cookie 的控制选项"
     },
     "alt:arc:app:brave.rev.intro": {
-      "h": "26f7996529f2",
-      "t": "**如果你离不开某个 Chrome 扩展程序，或想在手机上使用同一款浏览器，Brave 是更好的选择，但你需要手动重新创建工作区。**"
+      "h": "0354630ad93c",
+      "t": "**如果你离不开 Chrome 扩展程序，或想在手机上使用同一款浏览器，Brave 是更好的选择**，但你需要手动重新创建空间。"
     },
     "alt:arc:app:brave.rev.good[0]": {
       "h": "2c049c22e41d",
@@ -421,8 +421,8 @@
       "t": "导入代码中有此功能，未经测试"
     },
     "alt:arc:compat.table.row[0].c[2]": {
-      "h": "6aa11924c0fd",
-      "t": "Zen 的发行说明和代码描述了工作区、固定标签页、文件夹和标签页名称的导入方式。未固定的标签页会被跳过，可通过 Arc 的链接列表找回。"
+      "h": "f7f7cf79cc65",
+      "t": "Zen 的发行说明和代码提到，可以导入空间、固定的标签页、文件夹和标签页名称。**未固定的标签页会被跳过**，Arc 的链接列表可以用于找回它们。"
     },
     "alt:arc:compat.table.row[1].c[0]": {
       "h": "a945af4a0097",
@@ -443,6 +443,58 @@
     "alt:arc:cred[1].text": {
       "h": "2a3cf956b3d0",
       "t": "Brave 的 Shields 面板显示已拦截 0 个，因为这是我们自己的测试页面。"
+    },
+    "orig:arc:plans": {
+      "h": "6e8f8ca7b2cd",
+      "t": "Arc 免费使用。The Browser Company 表示，Arc 于 2026 年 12 月 22 日停止在 Mac 和 Windows 上运行。"
+    },
+    "orig:arc:guideLink": {
+      "h": "4fca86b0a46e",
+      "t": "Arc 的最佳替代品"
+    },
+    "orig:arc:win.alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的资料库，选中了“下载”，侧边栏中显示 Easels、Spaces 和 Boosts"
+    },
+    "orig:arc:slides[0].alt": {
+      "h": "e56aea1988b0",
+      "t": "Arc 的资料库，选中了“下载”，侧边栏中显示 Easels、Spaces 和 Boosts"
+    },
+    "orig:arc:ch[0].fit": {
+      "h": "5528e7cc7757",
+      "t": "由 Arc 的开发商提供，可用于导入空间和密码"
+    },
+    "orig:arc:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**Zen 绘制一页缩略图的速度比 Chrome 和 Brave 快三倍多**。完成较长的说明文档和大表格时，它也最先完成。尽管三款浏览器的评分不同，但在这三项任务中的表现相近。"
+    },
+    "orig:arc:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "三项任务，每项在一台 Mac mini 上测试三轮。"
+    },
+    "orig:arc:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "2026 年 12 月 23 日 · 我们在一台配备 M4、16 GB 内存并运行 macOS 26.6.2 的 Mac mini 上进行了这些测试。Chrome 159.0.8154.113、Brave 1.101.68 和 Zen 1.27.1b 使用新建的未登录配置文件，打开存储在这台 Mac 上的自有测试页面。每款浏览器都只使用一个普通标签页。Zen 的窗口比另外两款小，但我们测试的区域在三款浏览器中大小相同，且都完全可见。每项任务开始前和结束后，我们都检查了测量区域是否被遮挡。Zen 会自动为存储在 Mac 上的页面启用开发者模式。我们在测试页面中将其关闭。测试期间，屏幕上可能显示了 macOS 通知，但通知位于三款浏览器窗口之外。由于当时有软件更新程序正在运行，我们重测了一轮。我们用相同的方法检查了三款浏览器是否有更新程序在运行。对于 Chrome 和 Brave，我们还检查了更新程序自己的日志是否发生变化。Zen 没有进行这项额外检查。我们对这些浏览器计时了两次。我们只采用第二次的结果，因为第一次测试时，Zen 在小窗口中打开页面，而且提示信息遮住了部分页面。"
+    },
+    "orig:arc:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "计时不包括启动浏览器、加载网站或切换标签页所需的时间。有一轮测试在 Chrome 测试结束后停止，因为当时有软件更新程序正在运行。我们不计入这一轮的时间，并重新完成了整轮测试。"
+    },
+    "orig:arc:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "查看所有浏览器计时"
+    },
+    "orig:arc:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "打开说明文档"
+    },
+    "orig:arc:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "搜索和排序"
+    },
+    "orig:arc:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "绘制缩略图"
     },
     "cmp:arc:gridIntro": {
       "h": "014e91e6ce88",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "Manus 表示，即使笔记本电脑合上了，它也能在云端继续处理研究任务。Hermes Agent 和 OpenClaw 则运行在您选择的电脑上，因此**由您决定哪台电脑保持开机**。"
+      "h": "bb6bb8e0609f",
+      "t": "**想要离开 Manus？您希望它在合上笔记本电脑后继续工作，还是更愿意选择它运行的电脑？** 笔记本电脑合上后，Manus 仍会在云端继续执行研究任务。Hermes Agent 和 OpenClaw 则运行在您选择的电脑上，因此那台电脑必须保持开机。"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -25,8 +25,8 @@
       "t": "Manus 自动化界面，提供定时任务、触发任务和高级自动化选项"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**在研究任务最终要做成幻灯片或网站时，Manus 是这三款中最容易上手的，但它的积分可能比您预想的用得更快。**"
+      "h": "8fabcf1ecb6d",
+      "t": "**在以演示文稿或网站收尾的调研任务中，Manus 是三者里最容易上手的**，但积分可能比您预期的更快用完。"
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "例行任务示例，从未运行。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**Hermes Agent 能处理的 Manus 任务比 OpenClaw 更多，包括定时任务和聊天应用，但电脑和模型都需要您自己提供。**"
+      "h": "7f75ad87d206",
+      "t": "**Hermes Agent 能完成的 Manus 任务比 OpenClaw 更多，还支持定时任务和聊天应用**，但机器和模型需要您自己提供。"
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -321,8 +321,8 @@
       "t": "仅在始终开机的设备上运行"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "只有在您选择导入时，密钥和机器人令牌才会转移。主机进入睡眠后，定时任务和聊天任务会停止。"
+      "h": "3b3c9fbcc80f",
+      "t": "只有在您选择后，密钥和机器人令牌才会导入。**主机进入睡眠状态时，定时任务和聊天任务会停止**。"
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,60 @@
       "t": "仅在始终开机的设备上运行"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "完整版可连接聊天应用并安排任务；Agent-Native 版本不包含这些功能。"
+      "h": "686f0defd823",
+      "t": "完整版可以连接聊天应用并设置定时任务；**Agent-Native 版本不包含这些功能**。"
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus 免费版每天有 300 积分，每月最多 1,500 积分，可用于最轻量的模型。Pro 版每月 $20 起，包含 4,000 积分，按年付费可享 17% 折扣。信息核实于 2026 年 12 月。"
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "查看 Manus 的替代方案"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus 界面，左侧列出已完成的文件，右侧显示两个人在花园里的视频"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "Manus 模型菜单，提供四种选择，旁边列出可连接的外部模型服务商"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Manus 自动化界面，提供定时任务、触发任务和高级自动化选项"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "可以复用 Manus 技能中的指令吗？"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "两款产品都提供了 SKILL.md 格式的说明。**纯文本指令可以迁移到 OpenClaw。**请检查其中是否调用了 Manus 专属工具，因为这些部分需要重写。"
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Manus 技能页面，菜单中提供 Build with Manus、Upload a skill、Add from official 和 Import from GitHub 选项"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "来源："
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 技能的工作方式"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus 支持通过描述来创建技能，也可以上传技能"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",
