@@ -131,9 +131,9 @@ export const manus: GuideData = {
         id: "local-model",
         name: "Run on a model on your own computer",
         values: ["unknown", "verified", "verified"],
-        note: "Manus runs in the cloud. We couldn’t confirm whether it can use a model on your own computer.",
+        note: "Manus is a managed service: its makers run the agent and its work environments, and Manus Flex connects a provider’s model by API key. The Manus pages we could read don’t say you can run a model on your own computer.",
         sources: [
-          "https://rawpickai.com/review/manus-ai",
+          "https://manus.im/blog/introducing-manus-flex",
           "https://docs.openclaw.ai/",
           "https://github.com/NousResearch/hermes-agent/blob/ce69b19d5a112c46094d329e214268646cb4cf3d/apps/docs/content/en/user-guide/local-models.md",
         ],
