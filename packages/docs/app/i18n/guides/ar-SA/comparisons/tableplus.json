@@ -409,24 +409,24 @@
       "t": "لا يوجد استيراد من TablePlus مدرج"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "لم يتم التحقق هنا"
+      "h": "59c11a68e9ea",
+      "t": "لا يُذكر استيراد استعلامات TablePlus"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "أعد إعداد الاتصالات، أو استورد التفاصيل من ملف CSV."
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "لم يتم التحقق هنا"
+      "h": "92b7cdebbaa1",
+      "t": "لا يُذكر استيراد من TablePlus"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "لم يتم التحقق هنا"
+      "h": "92b7cdebbaa1",
+      "t": "لا يُذكر استيراد من TablePlus"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "لم نتحقق مما إذا كان DbGate يستطيع نقل أيٍّ منهما، لذا **خصّص وقتًا لإعدادهما مجددًا**."
+      "h": "38e6860a2de8",
+      "t": "لا يذكر DbGate استيرادًا من TablePlus، لذا **خصّص وقتًا لإعداد الاثنين من جديد**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",

@@ -609,8 +609,8 @@
       "t": "Kdenlive 無法以時間軸形式匯入 CapCut 專案；未完成的剪輯必須從原始片段重新建置。"
     },
     "alt:capcut:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "未記錄匯入方式"
+      "h": "492f6c0d727a",
+      "t": "未列出 CapCut 匯入"
     },
     "alt:capcut:compat.table.row[2].c[1]": {
       "h": "b2f63c7d230f",

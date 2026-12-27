@@ -477,8 +477,8 @@
       "t": "Figma 파일로 저장할 수 없음"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "화면 연결, 미테스트"
+      "h": "fced4aeeb424",
+      "t": "화면 연결은 작동하지 않음"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",

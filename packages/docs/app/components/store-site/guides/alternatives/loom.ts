@@ -225,7 +225,11 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Cap",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Importer on Cap Pro",
+              source: "https://cap.so/docs/migrating-to-cap",
+            },
             "Your computer or Cap Cloud",
             "Cap lists a Loom importer on Cap Pro for single videos and larger migrations and tells you to keep Loom until each import is checked complete. **The free plan is for personal use only.**",
           ],
@@ -233,7 +237,12 @@ export const loomAlternatives: AlternativesGuide = {
         {
           app: "Agent-Native Clips",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "partial",
+              text: "Public videos with an MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Storage you connect",
             "Clips says it copies a public Loom video when Loom offers the MP4. If Loom doesn’t offer the file, the video keeps playing from Loom and **can’t be edited in Clips**. Loom’s free Starter plan includes no downloads.",
           ],

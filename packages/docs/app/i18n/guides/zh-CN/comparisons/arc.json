@@ -393,12 +393,12 @@
       "t": "预期情况"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Zen 有此描述，未经测试"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此导入功能"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "导入代码中有此功能，未经测试"
+      "h": "8f64302e6e24",
+      "t": "见于 Zen 的导入代码"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "工作区不会导入"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "尚未确认"
+      "h": "142581f8e8ee",
+      "t": "代码中没有 Arc 导入"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",

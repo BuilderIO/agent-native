@@ -322,7 +322,11 @@ export const chatgptAlternatives: AlternativesGuide = {
           app: "Jan",
           cells: [
             { status: "verified", text: "Upload once per project" },
-            { status: "unknown", text: "Not confirmed" },
+            {
+              status: "missing",
+              text: "No ChatGPT import listed",
+              source: "https://jan.ai/docs/desktop/quickstart",
+            },
             "Every chat in a Jan project can ask about the same files. We haven’t confirmed a way to bring in your ChatGPT chats.",
           ],
         },

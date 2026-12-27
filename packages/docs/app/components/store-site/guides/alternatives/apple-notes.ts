@@ -236,8 +236,18 @@ export const appleNotesAlternatives: AlternativesGuide = {
         {
           app: "Memos",
           cells: [
-            { status: "unknown", text: "No direct import found" },
-            { status: "unknown", text: "Not tried" },
+            {
+              status: "missing",
+              text: "Only Memos’ own ZIP",
+              source:
+                "https://github.com/usememos/memos/blob/main/docs/design/memos-export-format.md",
+            },
+            {
+              status: "missing",
+              text: "No export to Apple Notes found",
+              source:
+                "https://github.com/usememos/memos/blob/main/docs/design/memos-export-format.md",
+            },
             "Memos expects its own ZIP backup, so for a few notes try Edit > Copy as Markdown on a Mac and paste into a new memo (untested). **Keep separate copies of your attachments.**",
           ],
         },

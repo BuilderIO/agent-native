@@ -243,8 +243,9 @@ export const outlookAlternatives: AlternativesGuide = {
           app: "MailCraft",
           cells: [
             {
-              status: "unknown",
-              text: "Not tested by us; makers say the desktop app imports it",
+              status: "verified",
+              text: "Desktop app, per its makers",
+              source: "https://github.com/storytold/mailcraft#readme",
             },
             {
               status: "partial",

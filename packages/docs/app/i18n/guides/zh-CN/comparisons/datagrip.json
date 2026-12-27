@@ -425,16 +425,16 @@
       "t": "对于连接，请导入 DataGrip 项目文件夹，并**单独提供密码和 SSH 密钥**。生成与架构匹配的脚本或比较整张表需要 Enterprise 或 Ultimate 套餐。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL 文件能打开；连接未知"
+      "h": "f02a9ee342da",
+      "t": "可打开 SQL 文件；不能导入连接"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "比较是 Premium"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "我们还没有检查 DbGate 能否导入 DataGrip 连接。请准备好服务器地址、用户名和密码。"
+      "h": "96f91651caaa",
+      "t": "DbGate 未列出 DataGrip 导入。请备好服务器地址、用户名和密码。"
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

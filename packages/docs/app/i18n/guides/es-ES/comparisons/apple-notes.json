@@ -301,12 +301,12 @@
       "t": "Ninguna de las 20 notas que probamos se importó intacta y **AFFiNE no creó ningún documento para una de ellas**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
-      "h": "b2adb9b14518",
-      "t": "No se encontró importación directa"
+      "h": "4674a8b5827f",
+      "t": "Solo el ZIP propio de Memos"
     },
     "alt:apple-notes:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "No probado"
+      "h": "075ad3b15e0d",
+      "t": "No hay exportación a Notas de Apple"
     },
     "alt:apple-notes:compat.table.row[1].c[2]": {
       "h": "c2f1a10099c3",

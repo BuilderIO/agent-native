@@ -393,12 +393,12 @@
       "t": "예상되는 동작"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Zen 설명 기준, 직접 확인하지 않음"
+      "h": "47645f0e523f",
+      "t": "Zen이 가져오기를 안내"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "가져오기 코드에 명시됨, 직접 확인하지 않음"
+      "h": "8f64302e6e24",
+      "t": "Zen의 가져오기 코드에 있음"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "스페이스는 가져오지 않음"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "확인되지 않음"
+      "h": "142581f8e8ee",
+      "t": "코드에 Arc 가져오기 없음"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",
