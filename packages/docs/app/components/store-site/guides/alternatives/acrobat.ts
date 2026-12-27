@@ -143,7 +143,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Don’t rely on it to redact private details.** Blacking out a label can erase the entire photo behind it, and the word still survived in hidden picture descriptions even after cleanup.",
-          "**Try your printer first.** One person got color pages with grayscale on, and another got A3 paper instead of A4.",
+          "**Printing can come out on the wrong paper or in color.** One person got color pages with grayscale on, and another got A3 paper instead of A4.",
           "**Small text edits can disturb the layout.** Replacing a word shifted bullets and indents on one page.",
         ],
         quotes: [

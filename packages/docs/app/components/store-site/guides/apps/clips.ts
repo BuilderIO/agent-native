@@ -46,7 +46,7 @@ export const clips: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Check whether an imported Loom link copied the MP4 into your storage or only embedded a player before removing anything from Loom.",
+        "**An imported Loom link may only embed a player, without copying the MP4 into your storage.**",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -74,7 +74,7 @@ export const clips: AppGuide = {
       caption:
         "Clips opened the ordinary MP4 screen recordings we tried, but none came from Loom. We haven’t tried the Loom options above.",
     },
-    body: "**Keep the original video in Loom** whenever Clips can only embed it rather than copy an MP4 into your storage.",
+    body: "**Clips can embed a Loom video without copying its MP4 into your storage.**",
     evidence: {
       label: "Importing from Loom",
       href: "https://www.agent-native.com/docs/template-clips-features#create-a-clip",
