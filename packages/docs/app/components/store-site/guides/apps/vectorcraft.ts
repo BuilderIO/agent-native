@@ -44,6 +44,7 @@ export const vectorcraft: AppGuide = {
     bad: [
       "**Keep the original Illustrator file.** The makers warn that brushes and effects can turn into plain shapes on import and that a saved .ai can lose layers and effects.",
       "**Back up your work and test your tablet first.** People report crashes, missed clicks and strokes that ignore pen pressure.",
+      "**Watch for alpha rough edges in text and exports.** Users report missing variable-font sliders, pasted Illustrator text splitting into lines, uneven strokes in PDFs and pink boxes behind missing fonts in SVGs.",
     ],
   },
   headline: "How does VectorCraft feel next to Illustrator?",
@@ -65,8 +66,14 @@ export const vectorcraft: AppGuide = {
       "Use Image Trace, then choose Expand to edit individual shapes.",
     "text-styles-you-can-reuse":
       "Change a text style once to update every heading that uses it.",
+    "export-artwork":
+      "VectorCraft exports SVG, PNG and PDF. Illustrator exports SVG and PDF; we haven’t confirmed PNG export in Illustrator.",
+    "see-each-ink-before-printing":
+      "Both preview individual inks before printing. In VectorCraft’s Separations Preview, cyan appears in shades of gray; we haven’t printed from it.",
     "pdf-x-files-for-printers":
       "VectorCraft supports PDF/X. Ask your printer which version to use.",
+    "gradient-mesh":
+      "Both support gradient meshes for soft color blending across a surface. We haven’t tested gradient mesh in VectorCraft ourselves.",
     "3d-shapes":
       "VectorCraft can shade 3D shapes, but its lighting and surface textures are limited.",
     "draw-from-a-written-description":
@@ -120,7 +127,7 @@ export const vectorcraft: AppGuide = {
     },
   },
   takeaway:
-    "**Pick VectorCraft for your own artwork if you can deliver a PDF or SVG.** Keep Illustrator for editable .ai files or daily tablet work.",
+    "**Pick VectorCraft for your own logos, icons and posters if you can deliver a PDF or SVG.** Its tools and shortcuts feel close to Illustrator, and it matched Illustrator’s opening speed on a large map while saving SVGs faster.\n\n**Keep Illustrator for editable .ai files, variable-font controls or daily tablet work.** VectorCraft is still an alpha, so keep backups and inspect every exported PDF or SVG before delivery.\n\nIf you want a mature free SVG editor with multipage support, Inkscape is another option.",
   feedback:
     "Early users like how close VectorCraft feels to Illustrator. On its public bug list, people report crashes and pen strokes that don’t register.",
   method: [
@@ -166,6 +173,11 @@ export const vectorcraft: AppGuide = {
             "Send a PDF if the client only needs to view or print the logo. If they expect an editable .ai file, do the job in Illustrator.",
           ],
         },
+        {
+          text: [
+            "In Agent-Native, two read-only mods help polish icons before export: Compare gaps marks the odd space in a row or column of shapes, and Flag fractional edges outlines shapes whose edges land between whole pixels at your export scale.",
+          ],
+        },
       ],
     },
     {
@@ -180,7 +192,7 @@ export const vectorcraft: AppGuide = {
         },
         {
           text: [
-            "We haven’t tested a tablet ourselves. For logos built with a mouse, this matters much less.",
+            "We haven’t tested a tablet ourselves. Users also report remapping layer-stacking shortcuts on Mac and control points locking up after envelope distortion, so test your daily shortcuts on a small drawing first.",
           ],
         },
       ],
@@ -197,6 +209,33 @@ export const vectorcraft: AppGuide = {
           alt: "VectorCraft 0.25.3 showing the traced butterfly with a brown patch on its upper wing",
           width: 1760,
           height: 1100,
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "print-and-type",
+      heading: "How does it handle typography, print files and automation?",
+      blocks: [
+        {
+          text: [
+            "**VectorCraft covers print essentials on paper, but test type and PDFs before promising a job.** It supports PDF/X export, reusable text styles and Separations Preview, where we viewed cyan ink on its own without printing.",
+          ],
+        },
+        {
+          text: [
+            "Users report missing variable-font sliders, styled Illustrator text splitting into separate lines on paste, and uneven stroke transitions carrying into exported PDFs. In our SVG round-trip test, missing fonts also produced pink boxes behind text.",
+          ],
+        },
+        {
+          text: [
+            "For developer or AI workflows, VectorCraft’s separate command-line app includes an ",
+            {
+              text: "MCP server",
+              href: "https://github.com/storytold/vectorcraft/blob/c390b247d77ec5ee50ac5e2bde6acb41c7fa8b9d/crates/mcp/src/lib.rs",
+            },
+            " for drawing and inspecting artwork. We checked that code without running the server.",
+          ],
         },
       ],
     },
