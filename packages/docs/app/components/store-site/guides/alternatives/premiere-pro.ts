@@ -54,7 +54,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**You keep paying between jobs.** Adobe’s US individual plan costs $22.99 a month with a yearly commitment, billed monthly.",
-        "**Even Premiere’s own exports lose work.** Color adjustments can disappear from its OpenTimelineIO and AAF files, so keep the original project.",
+        "**Even Premiere’s own exports lose work.** Color adjustments disappeared when Premiere reopened its own OpenTimelineIO and AAF files.",
       ],
       quotes: [
         {
@@ -89,7 +89,7 @@ export const premiereProAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Can I send an edit to someone without Premiere?",
-          a: "**Yes, as Final Cut Pro XML, AAF or OpenTimelineIO.** Ask which format the other editor accepts and send the media and a reference movie too.",
+          a: "**Yes, as Final Cut Pro XML, AAF or OpenTimelineIO.** Color adjustments disappeared when Premiere reopened its own AAF and OpenTimelineIO files.",
           sources: [
             [
               "Adobe’s export formats",
@@ -181,7 +181,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I keep my titles when I send a Kdenlive edit to FilmCraft?",
-            a: "**Plan to rebuild them.** The cuts and music can arrive without the titles, so send a finished movie too.",
+            a: "**Not in the film we tried.** FilmCraft kept the cuts and music from our Kdenlive export, but the titles were missing.",
             sources: [
               [
                 "Kdenlive’s OpenTimelineIO export",
@@ -250,7 +250,7 @@ export const premiereProAlternatives: AlternativesGuide = {
         bad: [
           "**Taking over a Premiere edit means replacing its shots.** Exported timelines open, but every clip was missing in ours, and you have to put them back by hand.",
           "**There are no automatic captions yet.** FilmCraft can’t turn speech into text. Automatic transcription is only in later test builds.",
-          "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins, so keep a finished copy of any shot that depends on one.",
+          "**Effects that rely on plug-ins stay behind.** FilmCraft can’t load VST3, Audio Units or OpenFX plug-ins.",
         ],
         quotes: filmcraftHighlights,
         questions: [
@@ -363,7 +363,7 @@ export const premiereProAlternatives: AlternativesGuide = {
     heading: "Will your Premiere projects open?",
     table: {
       takeaway:
-        "Save the original media and a reference movie before moving an unfinished edit.",
+        "**None of the three opened our Premiere projects.** No exported timeline came through intact either.",
       columns: [
         "Premiere project (.prproj)",
         "Exported timeline (OpenTimelineIO)",
@@ -375,7 +375,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Mac" },
             { status: "missing", text: "0 of 12 intact" },
-            "Expect repairs. **A title or fade can go missing**, and shots can end up the wrong size, sometimes only once the edit is back in Premiere.",
+            "Nine of ours opened with **a missing title, a missing fade** or a picture at the wrong size or place. The other three came back to Premiere with smaller shots.",
           ],
         },
         {
@@ -383,7 +383,7 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported" },
             { status: "missing", text: "0 of 12 intact" },
-            "The cuts arrive, but **every shot was missing** in ours. Plan to replace them by hand.",
+            "The cuts arrived, but **every shot was missing** in all 12 timelines we exported from Premiere.",
           ],
         },
         {
@@ -391,12 +391,12 @@ export const premiereProAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Not supported on Linux" },
             { status: "missing", text: "Didn’t open as an edit on Linux" },
-            "You can trim a finished movie. To change individual shots, plan to rebuild the edit.",
+            "You can trim a finished movie, but changing individual shots means rebuilding the edit.",
           ],
         },
       ],
     },
-    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\nKeep a finished movie of anything you send out of FilmCraft too. Titles can vanish from its XML and AAF files, and AAF can also drop speed changes, zooms and color.",
+    body: "**None of the free editors here can take over a Premiere edit in progress.** Kdenlive and FilmCraft get you part of the way with an exported timeline, and Shotcut starts from a finished movie.\n\n**FilmCraft’s own exports can lose work too.** A title vanished when it saved an edit as XML or AAF and reopened it, and AAF also lost the speed change, zoom and color adjustments.",
     evidence: {
       label: "The formats FilmCraft can open",
       href: "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L216",

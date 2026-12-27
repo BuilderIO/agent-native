@@ -225,9 +225,9 @@ it.each(simple)("matches the reported fraction for %s", (id) => {
 });
 
 it("shows all four rejected calendar imports", () => {
-  // oracle-change: The review names the rejected kind of file and the chart gives the count.
+  // oracle-change: The review and the chart both give the count.
   expect(reviewFor("calendar")?.snag).toContain(
-    "rejects calendar files with repeating events",
+    "rejected all four repeating-event files we tried",
   );
   expect(chartOf("calendar").bars.map((bar) => bar.value)).toEqual([0, 4]);
 });
