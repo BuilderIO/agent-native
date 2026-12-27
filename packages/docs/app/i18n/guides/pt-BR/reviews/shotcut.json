@@ -624,10 +624,6 @@
       "h": "65e72108e219",
       "t": " desliza um recorte vertical sobre o vídeo pronto. Ele mantém um tamanho único do início ao fim e não está disponível no modo Linear 10-bit GPU/CPU, e não tentamos usá-lo."
     },
-    "rev:shotcut:perf": {
-      "h": "9812225ab8f5",
-      "t": "Cronometramos os quatro editores no mesmo Mac, com os mesmos clipes, em 27 de dezembro de 2026. Modelos de IA que não viram os tempos verificaram onde cada etapa terminou. A quarta rodada do Premiere Pro parou depois da última etapa cronometrada, e mantivemos os tempos dela. O Premiere Pro fez cinco rodadas, e os outros três editores, três cada. A nota usa o tempo mediano. O Premiere Pro abriu o projeto em cerca de 1.5 segundo em duas rodadas e em cerca de 6 segundos nas outras três. Só com as três primeiras rodadas, ele receberia C (62.0). O ícone “Progress Dashboard” do Premiere Pro muda uma segunda vez cerca de cinco segundos depois que o projeto abre. Não contamos essa segunda mudança. Com ela, o Premiere Pro receberia D (38.1). Os tempos do Kdenlive para abrir e importar incluem pequenas mensagens do próprio aplicativo, que somem quando tudo está carregado. Sem elas, o Kdenlive receberia D (30.1)."
-    },
     "rev:shotcut:story:timeline-and-filters.b[5].img[0].alt": {
       "h": "97c5723802de",
       "t": "Shotcut com suas ferramentas de cor ao lado de uma cachoeira congelada"

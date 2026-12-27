@@ -959,6 +959,26 @@
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "Como cronometramos e todos os resultados"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "A nota de velocidade do Premiere Pro vem de um teste separado com FilmCraft, Kdenlive e Shotcut. O ícone do Progress Dashboard do Premiere Pro muda uma segunda vez cerca de cinco segundos depois que o projeto é aberto. Deixamos essa segunda mudança de fora. Com ela, o Premiere Pro teria nota D (38,1)."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "O Kdenlive recebeu sua nota de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "O Shotcut recebeu sua nota de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste. O tempo de abertura do Shotcut inclui sua mensagem “Opening”, que fica visível por vários segundos depois que o projeto aparece. Sem essa mensagem, o Shotcut marcaria 45,1 em vez de 23,9, ainda um D."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "A nota de velocidade do Premiere Pro vem de um teste separado com FilmCraft, Kdenlive e Shotcut. Nesse teste, o FilmCraft recebeu um A. O ícone do Progress Dashboard do Premiere Pro muda uma segunda vez cerca de cinco segundos depois que o projeto é aberto. Deixamos essa segunda mudança de fora. Com ela, o Premiere Pro teria nota D (38,1)."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "O FilmCraft recebeu sua nota de velocidade no nosso teste com o CapCut. O Premiere Pro não estava nesse teste. Medimos o aplicativo para Mac do FilmCraft, não a edição web que o Get instala. O CapCut começa em sua tela inicial e precisa montar seu editor. O FilmCraft, o Shotcut e o Kdenlive começam com um editor vazio já aberto."
     }
   }
 }

@@ -297,8 +297,8 @@
       "t": "**您可以隱藏 DOT 文字，讓地圖佔滿整個視窗。** 圓形版面配置方便您從外圍城市沿著路線追蹤。"
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online 隱藏文字後的畫面，城市圍成一圈，航空路線填滿視窗"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online 隱藏文字後，顯示城市圓環圖和航空路線。格式從 SVG 切換成 PNG，圖片變得大很多，再切回原本格式。"
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",

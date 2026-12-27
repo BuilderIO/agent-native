@@ -101,14 +101,10 @@
       "t": "가상의 Mountain Lakes 노트를 대상으로 mountain을 검색하는 Zettlr. 결과 목록에는 챕터 전반의 일치 항목이 표시되고, 하나를 선택하면 해당 챕터의 일치 위치가 열립니다."
     },
     "rev:zettlr:slides[1].alt": {
-      "h": "7aa92377f0e7",
-      "t": "mountain이라는 단어를 검색해 네 개 장에서 여섯 개 결과를 보여 주는 Zettlr"
-    },
-    "rev:zettlr:slides[2].alt": {
       "h": "594e11fde203",
       "t": "장 하나를 열어 다섯 곳의 수위를 표로 보여 주는 Zettlr"
     },
-    "rev:zettlr:slides[3].alt": {
+    "rev:zettlr:slides[2].alt": {
       "h": "e6ffe88f1eeb",
       "t": "그림과 다이어그램, 작성한 단어 수 50개 중 46개를 보여 주는 원형 표시가 있는 Zettlr"
     },
@@ -209,8 +205,8 @@
       "t": "**네, 서로를 참조하는 메모에 적합합니다.** 한 번의 검색으로 폴더 전체를 커버하며 일치 항목 주변의 단어를 보여 줍니다.\n\nTypora도 폴더를 검색합니다. Zettlr은 태그, 관련 메모 목록, [[note name]] 형식으로 작성된 링크, 메모가 어떻게 연결되는지 보여 주는 맵을 추가하며, Obsidian 폴더도 열 수 있습니다.\n\n**내보내기는 기본적으로 연결된 메모 이름을 제거합니다.** 메모 이름을 사용하는 문장에 빈칸이 생길 수 있습니다.\n\n“Unlink internal links”는 대괄호만 제거합니다. 테스트하지는 않았습니다.\n\n**다른 곳에서 변경하기 전에 파일을 닫으세요.** Zettlr(Linux)에서 열려 있는 동안 다른 프로그램에서 파일을 변경하면 다시 열 때까지 화면에 이전 텍스트가 남아 있으며, 한 사람은 그럴 때 Zettlr이 “always crashing” 상태가 된다고 말합니다."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
-      "h": "7aa92377f0e7",
-      "t": "mountain이라는 단어를 검색해 네 개 장에서 여섯 개 결과를 보여 주는 Zettlr"
+      "h": "82f38e67c792",
+      "t": "가상의 Mountain Lakes 노트를 대상으로 mountain을 검색하는 Zettlr. 결과 목록에는 챕터 전반의 일치 항목이 표시되고, 하나를 선택하면 해당 챕터의 일치 위치가 열립니다."
     },
     "rev:zettlr:story:notes-in-zettlr.credit[0]": {
       "h": "600974f68c2a",

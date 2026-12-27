@@ -6,8 +6,8 @@
       "t": "No meio de uma chamada, Jon muda o prazo dele e Maya passa uma tarefa para o Sam. **Qual app grátis ainda acerta a lista de tarefas de todo mundo?**"
     },
     "alt:granola:overview": {
-      "h": "1d95bfaf2084",
-      "t": "Experimente o Meetily primeiro. **O primeiro resumo dele acertou todas as tarefas e o prazo final em todas as vezes que demos a ele nossa chamada fictícia**, embora também tenha adicionado detalhes que ninguém disse.\n\nO Yogurt tem a nota mais alta porque oferece mais recursos. As notas não contam o quão bem cada app acompanhou nossa chamada. Fique no Granola se você faz anotações no celular."
+      "h": "974a6a8a7bdf",
+      "t": "Experimente o Meetily primeiro. **Seu primeiro resumo acertou cada tarefa e cada prazo final em todas as vezes que demos a ele nossa ligação inventada**, embora também tenha acrescentado detalhes que ninguém disse. Os três aplicativos ouviram nosso Jon como “John” na primeira vez, e não contamos isso como erro.\n\nO Yogurt tem a nota mais alta porque oferece mais recursos. As notas não levam em conta o quão bem cada aplicativo acompanhou nossa ligação. Fique com o Granola se você faz anotações no celular."
     },
     "alt:granola:orig.intro": {
       "h": "718bf460b8b1",
@@ -90,8 +90,8 @@
       "t": "A transcrição do Yogurt da chamada inventada, com as linhas de um falante à direita e as do outro à esquerda sob Them"
     },
     "alt:granola:app:yogurt.rev.intro": {
-      "h": "626de31c07af",
-      "t": "Yogurt acompanhou ambas as mudanças de plano nas três chamadas ao vivo no Linux, mas **somente o primeiro resumo tinha todos os nomes e datas corretos**. O segundo chamou Jon de “Cliente” e perdeu o prazo do email. O terceiro colocou o lançamento no dia da semana errado."
+      "h": "51f941a6c32e",
+      "t": "O Yogurt acompanhou as duas mudanças de plano nas três chamadas ao vivo no Linux, mas **apenas a seção Next steps do primeiro resumo atribuiu a cada pessoa a tarefa e o prazo corretos**. O segundo chamou Jon de “Client” e perdeu o prazo do e-mail. O terceiro listou apenas a tarefa de Jon ali."
     },
     "alt:granola:app:yogurt.rev.good[0]": {
       "h": "8928871796a6",
@@ -106,8 +106,8 @@
       "t": "**Ele também encontra as suas próprias anotações.** Buscar uma palavra que só tínhamos digitado trouxe as três reuniões."
     },
     "alt:granola:app:yogurt.rev.bad[0]": {
-      "h": "14ce3b4bbae4",
-      "t": "**Dois dos três resumos ao vivo dele erraram um nome ou uma data.** O Yogurt acompanhou as duas mudanças de plano em todas as chamadas ao vivo no Linux. Mas o segundo resumo chamou Jon de “Client” e perdeu o prazo do e-mail, e o terceiro colocou o lançamento no dia da semana errado."
+      "h": "996875e8482d",
+      "t": "**Dois dos seus três resumos ao vivo erraram uma pessoa ou uma data.** O segundo não nomeou Jon como responsável pelo teste nem disse quando o e-mail vencia. O terceiro colocou o lançamento no dia errado da semana."
     },
     "alt:granola:app:yogurt.rev.bad[1]": {
       "h": "9368cc57f4f3",
@@ -174,12 +174,12 @@
       "t": "O Anarlog mantém as suas próprias anotações, o resumo e a transcrição lado a lado. **Ele combina com pessoas que querem escolher qual IA lê as reuniões delas.** Ele já se chamou Hyprnote."
     },
     "alt:granola:app:anarlog.slides[0].alt": {
-      "h": "ae2ddf42a854",
-      "t": "Close-up da transcrição do Anarlog. O Orador 1 muda o formulário de reserva para sexta-feira, 15 de janeiro, e você entrega as licenças das fotos para Sam. O nome de Priya é ouvido incorretamente como PREA"
+      "h": "b99daa44f48f",
+      "t": "Primeiro plano de uma anotação do Anarlog durante a gravação, com a linha digitada “pergunte à Priya sobre o logotipo antigo”"
     },
     "alt:granola:app:anarlog.slides[0].caption": {
-      "h": "45221a309934",
-      "t": "Anarlog captou as duas alterações nesta chamada, mas ouviu incorretamente o nome de Priya."
+      "h": "9783100da9d4",
+      "t": "Digitamos isto durante a chamada, e o Anarlog salvou palavra por palavra."
     },
     "alt:granola:app:anarlog.slides[1].alt": {
       "h": "a1a842dc030d",
@@ -434,8 +434,8 @@
       "t": "**Os três apps gratuitos podem escrever o resumo no seu próprio computador**, o que o Granola não pode fazer. O Granola ainda está na frente se você faz anotações no celular ou quer o resumo construído em torno do que você digitou."
     },
     "cmp:granola:takeaway": {
-      "h": "797ef186a228",
-      "t": "**Comece pelo Meetily se você principalmente precisa saber quem faz o quê até quando.** O primeiro resumo dele acertou todas as tarefas e prazos em todas as vezes, e ele não precisa de conta nem de um segundo programa. Ele também adicionou detalhes que ninguém disse.\n\n**Escolha o Yogurt se você quer ver quem disse o quê**, enviar gravações antigas ou trazer seu histórico do Granola. Ele tem a nota mais alta porque oferece mais recursos. As notas não contam o quão bem cada app acompanhou nossa chamada, e dois dos três resumos ao vivo dele erraram um nome ou uma data.\n\n**Escolha o Anarlog se você já roda sua própria IA** e quer corrigir a transcrição você mesmo.\n\n**Fique no Granola se você faz anotações no celular** ou as compartilha com uma equipe. Nenhum desses três tem um app para celular tão fácil de instalar."
+      "h": "62c39571c716",
+      "t": "**Comece pelo Meetily se você principalmente precisa saber quem faz o que até quando.** Seu primeiro resumo acertou cada tarefa e prazo em todas as vezes, e ele não precisa de conta nem de um segundo programa. Ele também acrescentou detalhes que ninguém disse.\n\n**Escolha o Yogurt se você quiser ver quem disse o quê**, enviar gravações antigas ou trazer seu histórico do Granola. Ele tem a nota mais alta porque oferece mais recursos. As notas não levam em conta o quão bem cada aplicativo acompanhou nossa ligação, e dois dos seus três resumos ao vivo erraram uma pessoa ou uma data.\n\n**Escolha o Anarlog se você já usa sua própria IA** e quer corrigir a transcrição por conta própria.\n\n**Fique com o Granola se você faz anotações no celular** ou as compartilha com uma equipe. Nenhum dos três tem um aplicativo de celular tão fácil de instalar."
     },
     "cmp:granola:method": {
       "h": "77b13912c286",
@@ -686,8 +686,8 @@
       "t": "Uma reunião do Yogurt durante a gravação, com a nota digitada “ask Priya about the old logo” em My notes"
     },
     "alt:granola:app:anarlog.slides[2].caption": {
-      "h": "a1be053ff6a0",
-      "t": "Esta transcrição manteve January 15. As duas seguintes escreveram January 5."
+      "h": "9b2578168f79",
+      "t": "Ele captou as duas mudanças aqui, mas ouviu Priya como “PREA”. As duas transcrições seguintes transformaram 15 de janeiro em 5 de janeiro."
     },
     "alt:granola:app:anarlog.slides[3].alt": {
       "h": "42ccd699d5e9",

@@ -959,6 +959,26 @@
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "كيف قسنا الوقت، وكل جولة"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "تأتي درجة سرعة Premiere Pro من اختبار منفصل مع FilmCraft وKdenlive وShotcut. ويتغير أيقونة Progress Dashboard في Premiere Pro مرة ثانية بعد نحو خمس ثوانٍ من فتح المشروع. واستبعدنا ذلك التغيير الثاني. ولو احتسبناه، لحصل Premiere Pro على D (38.1)."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "حصل Kdenlive على درجة السرعة في اختبارنا مع CapCut. ولم يكن Premiere Pro في ذلك الاختبار."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "حصل Shotcut على درجة السرعة في اختبارنا مع CapCut. ولم يكن Premiere Pro في ذلك الاختبار. ويشمل وقت فتح Shotcut رسالة “Opening” الخاصة به، والتي تبقى ظاهرة لعدة ثوانٍ بعد ظهور المشروع. وبدون تلك الرسالة، كان Shotcut سيحصل على 45.1 بدلا من 23.9، وما يزال D."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "تأتي درجة سرعة Premiere Pro من اختبار منفصل مع FilmCraft وKdenlive وShotcut. وفي ذلك الاختبار، حصل FilmCraft على A. ويتغير أيقونة Progress Dashboard في Premiere Pro مرة ثانية بعد نحو خمس ثوانٍ من فتح المشروع. واستبعدنا ذلك التغيير الثاني. ولو احتسبناه، لحصل Premiere Pro على D (38.1)."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "حصل FilmCraft على درجة السرعة في اختبارنا مع CapCut. ولم يكن Premiere Pro في ذلك الاختبار. وقسنا تطبيق Mac الخاص بـ FilmCraft، وليس نسخة الويب التي يثبّتها Get. ويبدأ CapCut على شاشته الرئيسية وعليه بناء محرره. بينما يبدأ FilmCraft وShotcut وKdenlive بمحرر فارغ مفتوح بالفعل."
     }
   }
 }

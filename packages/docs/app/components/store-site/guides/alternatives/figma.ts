@@ -107,6 +107,12 @@ export const figmaAlternatives: AlternativesGuide = {
       intro:
         "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
       slides: [
+        {
+          src: "/store-preview/guides/figcraft/figcraft-developer.webp",
+          width: 2880,
+          height: 1800,
+          alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
+        },
         clipSlide({
           src: img + "figcraft-sun-clip.mp4?v=ff2540fac7",
           poster: img + "figcraft-sun-clip.webp?v=1c34cedf1e",
@@ -121,12 +127,6 @@ export const figmaAlternatives: AlternativesGuide = {
           width: 2880,
           height: 1800,
           alt: "FigCraft with a poster, a programme cover and a ticket side by side, all showing Hokusai’s print of Mount Fuji. The poster is selected, with pages and layers on the left and its size and colors on the right.",
-        },
-        {
-          src: "/store-preview/guides/figcraft/figcraft-developer.webp",
-          width: 2880,
-          height: 1800,
-          alt: "A coffee app screen in FigCraft’s developer view, with the selected button’s size, position, corner radius, color and CSS in the right panel",
         },
         clipSlide(figcraftMountainWeather),
       ],
@@ -197,6 +197,7 @@ export const figmaAlternatives: AlternativesGuide = {
       intro:
         "**OpenPencil suits quick changes** to a heading or a button in a local .fig file.",
       slides: [
+        clipSlide(openpencilCard),
         {
           src: img + "text-openpencil.webp",
           width: 2880,
@@ -214,7 +215,6 @@ export const figmaAlternatives: AlternativesGuide = {
           caption: "A header component selected, with the same fonts warning.",
           credit: works.wallet,
         },
-        clipSlide(openpencilCard),
         clipSlide(openpencilBadge),
       ],
       review: {

@@ -959,6 +959,26 @@
     "orig:premiere-pro:perf.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방식과 모든 실행 결과"
+    },
+    "cmp:premiere-pro:speed[Premiere Pro]": {
+      "h": "0a671a6c3c2e",
+      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께 진행한 별도 테스트에서 나왔습니다. Premiere Pro의 Progress Dashboard 아이콘은 프로젝트가 열린 뒤 약 5초 후에 두 번째로 바뀝니다. 저희는 그 두 번째 변경을 제외했습니다. 포함했다면 Premiere Pro는 D (38.1)를 받았을 것입니다."
+    },
+    "cmp:premiere-pro:speed[Kdenlive]": {
+      "h": "1749257d0029",
+      "t": "Kdenlive의 속도 등급은 CapCut과 함께 진행한 저희 테스트에서 나왔습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다."
+    },
+    "cmp:premiere-pro:speed[Shotcut]": {
+      "h": "50b9061410ab",
+      "t": "Shotcut의 속도 등급은 CapCut과 함께 진행한 저희 테스트에서 나왔습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다. Shotcut의 실행 시간에는 “Opening” 메시지도 포함되며, 이 메시지는 프로젝트가 나타난 뒤에도 몇 초 동안 화면에 남아 있습니다. 이 메시지가 없었다면 Shotcut은 23.9점이 아닌 45.1점을 받았을 것이고, 그래도 D였습니다."
+    },
+    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
+      "h": "6cb86d5e0bc7",
+      "t": "Premiere Pro의 속도 등급은 FilmCraft, Kdenlive, Shotcut과 함께 진행한 별도 테스트에서 나왔습니다. 그 테스트에서 FilmCraft는 A를 받았습니다. Premiere Pro의 Progress Dashboard 아이콘은 프로젝트가 열린 뒤 약 5초 후에 두 번째로 바뀝니다. 저희는 그 두 번째 변경을 제외했습니다. 포함했다면 Premiere Pro는 D (38.1)를 받았을 것입니다."
+    },
+    "cmp:premiere-pro:speed[FilmCraft]": {
+      "h": "80bf16a84ca5",
+      "t": "FilmCraft의 속도 등급은 CapCut과 함께 진행한 저희 테스트에서 나왔습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다. 저희는 Get이 설치하는 웹 버전이 아닌 FilmCraft의 Mac 앱을 측정했습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 빈 편집기가 이미 열린 상태로 시작합니다."
     }
   }
 }

@@ -635,10 +635,6 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Los informes de fallos proceden de publicaciones y reseñas públicas. No los hemos reproducido."
-    },
-    "rev:kdenlive:perf": {
-      "h": "9812225ab8f5",
-      "t": "Medimos los cuatro editores en el mismo Mac y con los mismos clips el 27 de diciembre de 2026. Modelos de IA que no vieron los tiempos comprobaron dónde terminaba cada paso. La cuarta ronda de Premiere Pro se detuvo después del último paso cronometrado y conservamos sus tiempos. Premiere Pro hizo cinco rondas y los otros tres editores, tres cada uno. La nota usa el tiempo mediano. Premiere Pro abrió el proyecto en unos 1.5 segundos en dos rondas y en unos 6 segundos en las otras tres. Solo con sus tres primeras rondas, obtendría una C (62.0). El icono «Progress Dashboard» de Premiere Pro cambia por segunda vez unos cinco segundos después de abrirse el proyecto. No contamos ese segundo cambio. Con él, Premiere Pro obtendría D (38.1). Los tiempos de Kdenlive para abrir e importar incluyen pequeños mensajes propios que desaparecen cuando todo está cargado. Sin ellos, Kdenlive obtendría D (30.1)."
     }
   }
 }

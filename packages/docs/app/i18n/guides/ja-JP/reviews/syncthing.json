@@ -5,8 +5,8 @@
       "t": "Syncthing レビュー 2027: Dropbox の代わりになる？"
     },
     "rev:syncthing:edition": {
-      "h": "546290e07983",
-      "t": "Mac版Syncthing 2.2.0、速度テストはLinuxで実施 · 2026年12月"
+      "h": "ff2bd041bfde",
+      "t": "Mac版のSyncthing 2.2.0 · 2026年12月"
     },
     "rev:syncthing:intro": {
       "h": "3b52e28264f3",
@@ -105,8 +105,8 @@
       "t": "Earth from Above フォルダの Ignore Patterns。「/Archive」と「*.tmp」が別々の行に表示されています"
     },
     "rev:syncthing:perf": {
-      "h": "b371377cac72",
-      "t": "Syncthingは小さいファイル400件を別のフォルダへ移動する処理でNextcloudよりはるかに速く、1 GiBのファイルも半分以下の時間で渡せました。そのファイルの小さな部分を変更するのも、全体を送るのとほぼ同じ時間が両方でかかったため、小さな編集でも時間はあまり節約できません。"
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthingは400個の小さいファイルでは最速でした。Dropboxは1つの大きいファイルとそのファイルへの編集では最速でした。Google Driveは3つの処理すべてで最も遅かったです。Syncthingは以前のテストではNextcloudとのみ比較されていたためA（100）でしたが、今回はDropboxとGoogle Driveと比較するためB（76.6）に下がりました。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "c5e06adece35",
@@ -508,14 +508,6 @@
       "h": "5f1009f86533",
       "t": "公開記録なし"
     },
-    "gr:reviews/syncthing:Dropbox:Performance.s": {
-      "h": "648f5c34cbce",
-      "t": "Dropbox はサーバー経由でファイルを送信しますが、Syncthing はデバイス間で直接送信できます。そのため、ネットワーク経路によって結果が変わります。"
-    },
-    "gr:reviews/syncthing:Dropbox:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:reviews/syncthing:Syncthing:Compatibility.s": {
       "h": "5fce415a8fff",
       "t": "どちらも既存のファイルを同期します。共有リンク、古いバージョン、設定がどの程度引き継がれるかはテストしていません。"
@@ -523,14 +515,6 @@
     "gr:reviews/syncthing:Syncthing:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.s": {
-      "h": "3c227610b22c",
-      "t": "Google Drive は Google のサーバー経由で同期するため、同期時間は主にそのサーバーと接続環境を反映します。"
-    },
-    "gr:reviews/syncthing:Google Drive:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
     },
     "rev:syncthing:note:earlier-versions-and-deleted-files": {
       "h": "152a221262d5",

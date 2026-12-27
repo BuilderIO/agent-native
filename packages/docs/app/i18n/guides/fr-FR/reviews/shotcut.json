@@ -624,10 +624,6 @@
       "h": "65e72108e219",
       "t": " fait glisser un recadrage vertical sur la vidéo terminée. Il garde une seule taille pendant toute la vidéo et n'est pas disponible en mode Linear 10-bit GPU/CPU, et nous ne l'avons pas essayé."
     },
-    "rev:shotcut:perf": {
-      "h": "9812225ab8f5",
-      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0). L’icône « Progress Dashboard » de Premiere Pro change une seconde fois environ cinq secondes après l’ouverture du projet. Nous n’avons pas compté ce second changement. En le comptant, Premiere Pro obtiendrait D (38.1). Les temps d’ouverture et d’importation de Kdenlive incluent de petits messages de l’application, qui disparaissent une fois que tout est chargé. Sans eux, Kdenlive obtiendrait D (30.1)."
-    },
     "rev:shotcut:story:timeline-and-filters.b[5].img[0].alt": {
       "h": "97c5723802de",
       "t": "Shotcut avec ses outils de couleur à côté d'une cascade gelée"

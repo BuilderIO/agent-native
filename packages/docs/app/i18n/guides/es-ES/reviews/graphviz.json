@@ -297,8 +297,8 @@
       "t": "**Puede ocultar el texto DOT y dejar que el mapa ocupe toda la ventana.** El diseño circular facilita seguir las rutas desde una ciudad situada en el borde."
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online con el texto oculto, de modo que un círculo de ciudades y sus rutas aéreas ocupa la ventana"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online con el texto oculto, mostrando un círculo de ciudades y sus rutas aéreas. El formato cambia de SVG a PNG, que muestra la imagen mucho más grande, y luego vuelve a cambiar."
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",

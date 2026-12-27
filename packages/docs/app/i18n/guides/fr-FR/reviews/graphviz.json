@@ -297,8 +297,8 @@
       "t": "**Vous pouvez masquer le texte DOT et afficher la carte en plein écran.** La disposition circulaire permet de suivre facilement les itinéraires depuis une ville située sur le pourtour."
     },
     "rev:graphviz:story:share.b[1].img[0].alt": {
-      "h": "b9ee7d6b174f",
-      "t": "Graphviz Online avec le texte masqué, montrant un cercle de villes et leurs itinéraires aériens qui remplissent la fenêtre"
+      "h": "58300d39f7bf",
+      "t": "Graphviz Online avec le texte masqué, montrant un cercle de villes et leurs itinéraires aériens. Le format passe de SVG à PNG, ce qui affiche l’image en beaucoup plus grand, puis revient à SVG."
     },
     "rev:graphviz:story:share.b[2].t[0]": {
       "h": "dc1678180944",
