@@ -1391,9 +1391,6 @@ const zhCN = {
       "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     threeRecent: "我们只找到三条近期的亲身使用体验，不足以评分。",
-    fiveRecent: "我们只找到五条近期的亲身使用体验，不足以评分。",
-    graphvizSearch:
-      "我们找到了关于 Graphviz 的评价，但没有找到近期亲自使用这款网页编辑器的用户反馈。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
     noReports: "此样本中没有计入任何反馈。",
