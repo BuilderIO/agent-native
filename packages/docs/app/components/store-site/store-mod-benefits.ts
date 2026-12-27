@@ -1455,15 +1455,15 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-spacing-guides": {
     intro:
-      "**See the exact pixel gap between neighboring shapes**, with the odd one out flagged before you nudge anything.",
+      "**Spot uneven spacing** in a row of buttons or a column of cards without moving anything.",
     points: [
-      "You select neighboring shapes and read the exact pixel gap between each pair before you move anything.",
-      "Matching gaps show gray labels, and when most gaps match, the one that differs shows in red so you can see which shape is out of place.",
-      "Press Escape or clear the selection to hide the measurements; nothing moves until you move it.",
-      "This works on freely positioned sibling layers in a row or column, or on the layers inside a frame.",
+      "Labels show the gap in pixels between each pair of neighbors.",
+      "If more than half the gaps match, the others turn red. If there’s a tie, all the labels stay gray.",
+      "Use this on layers you position by hand. It doesn’t measure gaps in auto layout.",
+      "Press Escape or clear the selection to hide the measurements.",
     ],
     howTo:
-      "Select the shapes together and choose View → Compare gaps, or press Alt+Shift+R. Press Escape to hide the measurements.",
+      "Select two or more layers with the same parent, or a frame with at least three visible layers. Choose View → Compare gaps or press Alt+Shift+R.",
   },
   "openpencil-stress-test-text": {
     intro:
