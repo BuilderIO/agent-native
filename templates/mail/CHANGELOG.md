@@ -3,6 +3,16 @@
 All notable user-facing changes to Agent-Native Mail are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-27
+
+### Improved
+
+- Speed up first inbox load by parallelizing inbox reads, skipping inactive-tab previews, and preserving the inbox query cache across reloads.
+
+### Fixed
+
+- Search suggestions now close on their own once your results load, so they no longer cover the results.
+
 ## 2026-12-24
 
 ### Improved

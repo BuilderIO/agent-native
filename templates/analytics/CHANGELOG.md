@@ -3,6 +3,12 @@
 All notable user-facing changes to Agent-Native Analytics are documented here. Open it any
 time from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-25
+
+### Added
+
+- Analytics now saves each page's daily clicks and impressions from Google's AI Overviews and AI Mode, separate from its Web search totals.
+
 ## 2026-12-24
 
 ### Improved
@@ -1279,15 +1285,5 @@ time from the command menu (Cmd+K → "What's new") or from Settings.
 ### Added
 
 - Choose whether Analytics plays a bell when the agent finishes a run
-
-## 2026-08-03
-
-### Improved
-
-- Dashboard requests now continue through data setup, saving, embedding, and navigation without stopping for an extra confirmation.
-
-### Changed
-
-- New error alert emails are now off by default and can be enabled in Settings.
 
 For the full list of updates, see the [changelog folder](./changelog/).
