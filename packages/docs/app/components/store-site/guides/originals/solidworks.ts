@@ -58,8 +58,8 @@ export const solidworks: OriginalGuide = {
     {
       kind: "images",
       id: "shop-drawing-and-overlaps",
-      heading: "What should you check before sending a drawing to the shop?",
-      body: "Our FreeCAD drawing kept all four views and six dimensions in the PDF. **Check the title block for sample material and tolerance values** before sending it. Ours still needed hole callouts and the pocket depth. On a separate bracket, we checked two parts for overlap. The blue crescent shows where they would collide in that position. We didn’t test the full range of motion.",
+      heading: "What does a FreeCAD shop drawing still need?",
+      body: "**FreeCAD’s drawing template ships with placeholder material and tolerance values in its title block.** Our exported PDF kept all four views and six dimensions, but still needed hole callouts and pocket depth.\n\nFreeCAD can also highlight where two selected parts overlap in a fixed position, shown by the blue crescent here. We didn’t test collision detection across a full range of motion.",
       images: [
         {
           label: "FreeCAD, A3 shop drawing",
