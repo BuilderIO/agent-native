@@ -65,12 +65,19 @@ export const loomAlternatives: AlternativesGuide = {
     cap: {
       intro:
         "Cap is an open-source screen recorder with an editor on your own computer. **It suits people who want to polish a recording before they share it.**",
+      keepsWindow: true,
       slides: [
         {
           src: "/store-preview/guides/loom-alternatives/cap-editor.webp",
           width: 1920,
           height: 960,
           alt: "Cap’s editor with a recording of a market’s web page, tools on the left, style settings on the right and a timeline below",
+        },
+        {
+          src: "/store-preview/guides/loom-alternatives/cap-export.webp",
+          width: 1275,
+          height: 825,
+          alt: "Cap’s Export window on Linux with a color test pattern and MP4, 1080p, 30 FPS and Maximum quality selected for a file export",
         },
       ],
       review: {
