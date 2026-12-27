@@ -1361,12 +1361,12 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Compare rectangular billet and round bar stock for a solid before you cut it**, including how much material each option wastes.",
     points: [
-      "Set machining allowance per side and choose auto best-yield or a specific turning axis, X, Y or Z.",
-      "Round dimensions up to standard stock increments to see exact blank volume, chips removed and material yield percentage per solid.",
+      "Set a per-side machining allowance and let Auto pick the best-yield turning axis or lock it to X, Y or Z.",
+      "Switch between Exact dimensions and Standard stock increments to compare blank volume, material removed and yield percentage, then click Copy report if you need the numbers.",
       "Closing the window makes no changes to your design or undo history.",
     ],
     howTo:
-      "Open Inspect → Stock → Blanks on a closed solid, set the allowance and axis, and press Esc or Close to dismiss it.",
+      "Open Inspect → Stock → Blanks on a closed solid, and press Esc or Close when you’re done.",
   },
   "presenton-comments": {
     intro:
