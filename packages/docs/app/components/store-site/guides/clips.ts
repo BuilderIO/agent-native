@@ -634,6 +634,14 @@ export const svgeditCampground: StudyClip = {
   alt: "A made-up campsite drawing in SVG-Edit 7.5.0. The large green tent is selected and moves right, toward the lake, then back to its place.",
 };
 
+export const opencodeMention: StudyClip = {
+  src: "/store-preview/apps/opencode-clip.mp4?v=490c6cecb3",
+  poster: "/store-preview/apps/opencode-clip.webp?v=5776948e92",
+  width: 1280,
+  height: 800,
+  alt: "OpenCode desktop app with a made-up ferry project open. Typing @src in the message box opens a picker listing the src folder and two made-up TypeScript files.",
+};
+
 export const shotcutTracking: StudyClip = {
   src: "/store-preview/guides/shotcut/shotcut-tracking-clip.mp4?v=fac3e84cf4",
   poster:

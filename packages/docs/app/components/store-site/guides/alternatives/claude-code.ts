@@ -1,3 +1,4 @@
+import { opencodeMention } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -115,6 +116,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
   },
   apps: {
     opencode: {
+      keepsWindow: true,
       intro: "**OpenCode lets you switch models without leaving the project.**",
       slides: [
         {
@@ -133,8 +135,9 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         },
       ],
       review: {
+        clip: opencodeMention,
         intro:
-          "**You can keep working in the same project when you change models.** One developer switches models depending on the task and the limits of each plan.",
+          "**You can keep working in the same project when you change models.** One developer switches models depending on the task and the limits of each plan. **To add the project files that matter, type @ in the message box and pick from the list that opens.** Typing @src lists the src folder and its TypeScript files, so you can bring the right code into the request instead of describing it.",
         good: [
           "**You can start for free.** OpenCode offers free models, and its maker lists more than 200 model providers. One developer says they’ve built working products with those and an occasional paid subscription.",
           "**You can use a model on your own computer.** One developer reports using OpenCode with Ollama for this. Try a task you know well before trusting a new model with a bigger job.",
