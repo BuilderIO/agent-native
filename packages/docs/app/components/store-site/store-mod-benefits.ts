@@ -564,13 +564,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-compare-sheets": {
     intro:
-      "Spot **what changed between two versions** of a worksheet without scanning them row by row.",
+      "Spot **added, removed and changed values** across two sheets in the same workbook.",
     points: [
-      "You can see how many cells differ before you confirm the comparison.",
-      "The grid highlights added, removed and changed values without changing the data. Hover over a difference to inspect it.",
+      "GridCraft compares cells at the same address on both sheets. It stops after 200,000 cell positions, including blanks.",
+      "Hover over a highlighted cell to see what changed. Press Esc to clear the highlights without changing either sheet.",
     ],
     howTo:
-      "Choose Review → Compare Sheets and pick the sheet to compare with the active one.",
+      "Choose Review → Compare Sheets and select the other sheet. Check the difference count before you confirm.",
   },
   "gridcraft-unpivot-columns": {
     intro:
@@ -1678,14 +1678,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "openpencil-export-sets": {
     intro:
-      "**Add PNG at 1x**, 2x and 3x plus SVG to every selected layer or frame in one click, then export all of them together in one ZIP.",
+      "Export each selected layer or frame as **three PNG sizes and an SVG** in one ZIP file.",
     points: [
-      "The check mark means every target already has the full set. Choose the preset again to remove only those four settings, and custom export settings stay in place.",
-      "Clear the selection to cover the whole page. Undo restores the exact export settings from before the toggle, across the whole selection.",
-      "The batch follows the first selected layer's visible export rows for every target.",
+      "A check mark means every selected item has all four settings. Choose the preset again to remove those four and keep your custom settings.",
+      "Clear the selection to export the whole page. Undo restores the previous export settings for every item.",
+      "Check the first layer you selected. OpenPencil uses its visible export settings for the entire batch.",
     ],
     howTo:
-      "In Export, choose PNG 1x · 2x · 3x + SVG, then use the regular Export button to download the ZIP.",
+      "In the Export panel, choose PNG 1x · 2x · 3x + SVG, then click Export.",
   },
   "squoosh-batch-compression": {
     intro:
@@ -1947,7 +1947,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "**Get the shortest SQL join between two tables in the diagram**, including through intermediate tables when needed. You copy the result to use in your own query.",
     points: [
-      "The mod builds the FROM and JOIN clauses along the shortest foreign key path between your two tables.",
+      "You get the FROM and JOIN clauses for the shortest foreign key path between your two tables.",
       "If several shortest paths tie, choose the foreign key to follow. Parallel keys are listed separately.",
       "Identifier quoting follows the database set in your diagram.",
       "If no foreign key path connects the tables, the dialog says so and offers nothing to copy.",
@@ -2128,14 +2128,14 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "compositor-compare-edits": {
     intro:
-      "**Compare two images or saved projects side by side with a draggable divider**. Large images are scaled down for comparison, and saved projects appear through their Quick Look preview.",
+      "Drag a divider across two versions of an image to **see what changed** without editing either file.",
     points: [
-      "You choose, drop or paste two images and drag the divider between them.",
-      "Saved .comp projects use their Quick Look preview rather than the full project.",
-      "Images scale to at most 2048 pixels on the long edge.",
+      "Choose, drop or paste images into Before and After. Use Swap to reverse the two sides.",
+      "For a saved .comp project, you see its Quick Look preview.",
+      "The comparison scales large images down to 2,048 pixels on the long edge, so check fine detail in the original.",
     ],
     howTo:
-      "Enable the mod, open Compare edits from the menu bar while the Store copy is active, and add two images or projects. Drag the divider to compare them.",
+      "After you enable the mod, switch to the copy of Compositor you installed from the Store and choose Compare edits from the menu bar.",
   },
   "rustyfiles-compare-folders": {
     intro:
