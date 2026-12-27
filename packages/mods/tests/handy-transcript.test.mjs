@@ -22,6 +22,8 @@ test("Handy reads a bounded single-file transcript with textarea line endings", 
   assert.equal(readHandyExport(JSON.stringify(exported)), "One.\nTwo.");
   for (const raw of [
     "{",
+    JSON.stringify({ ...exported, audio_secs: "5" }),
+    JSON.stringify({ ...exported, load_ms: null }),
     JSON.stringify([exported]),
     JSON.stringify({ text: "Unrelated JSON" }),
     JSON.stringify({ ...exported, transcribe_ms: [] }),
@@ -40,6 +42,7 @@ test("a selection cannot turn part of a Handy sentence into a command", () => {
     null,
   );
   const clipped = "One. New line. Two.";
+  assert.equal(previewChange(clipped, 5, 14, "unknown", []), null);
   assert.equal(previewChange(clipped, 5, 13, FORMAT, []), null);
   const change = previewChange(clipped, 5, 14, FORMAT, []);
   assert.ok(change);

@@ -10,33 +10,42 @@ export function readHandyExport(raw: string): string | null {
     new TextEncoder().encode(raw).byteLength > MAX_HANDY_JSON_BYTES
   )
     return null;
+  let item: unknown;
   try {
-    const item = JSON.parse(raw);
-    if (
-      !item ||
-      typeof item !== "object" ||
-      Array.isArray(item) ||
-      typeof item.text !== "string" ||
-      !item.text.trim() ||
-      item.text.includes("\0") ||
-      typeof item.model !== "string" ||
-      !item.model.trim() ||
-      !Number.isFinite(item.audio_secs) ||
-      item.audio_secs <= 0 ||
-      !Number.isFinite(item.load_ms) ||
-      item.load_ms < 0 ||
-      !Array.isArray(item.transcribe_ms) ||
-      item.transcribe_ms.length === 0 ||
-      !item.transcribe_ms.every(
-        (n: unknown) => typeof n === "number" && Number.isFinite(n) && n >= 0,
-      )
-    )
-      return null;
-    // HTML textareas index LF-normalized UTF-16 strings.
-    return item.text.replace(/\r\n?/g, "\n");
-  } catch {
-    return null;
+    item = JSON.parse(raw);
+  } catch (error) {
+    if (error instanceof SyntaxError) return null;
+    throw error;
   }
+  if (
+    !item ||
+    typeof item !== "object" ||
+    Array.isArray(item) ||
+    !("text" in item) ||
+    typeof item.text !== "string" ||
+    !item.text.trim() ||
+    item.text.includes("\0") ||
+    !("model" in item) ||
+    typeof item.model !== "string" ||
+    !item.model.trim() ||
+    !("audio_secs" in item) ||
+    typeof item.audio_secs !== "number" ||
+    !Number.isFinite(item.audio_secs) ||
+    item.audio_secs <= 0 ||
+    !("load_ms" in item) ||
+    typeof item.load_ms !== "number" ||
+    !Number.isFinite(item.load_ms) ||
+    item.load_ms < 0 ||
+    !("transcribe_ms" in item) ||
+    !Array.isArray(item.transcribe_ms) ||
+    item.transcribe_ms.length === 0 ||
+    !item.transcribe_ms.every(
+      (n: unknown) => typeof n === "number" && Number.isFinite(n) && n >= 0,
+    )
+  )
+    return null;
+  // HTML textareas index LF-normalized UTF-16 strings.
+  return item.text.replace(/\r\n?/g, "\n");
 }
 
 /** Find complete command sentences in the source. Edit only the selected characters. */
@@ -117,12 +126,17 @@ export function previewChange(
   )
     return null;
   const before = text.slice(start, end);
-  const after =
-    operation === FORMAT
-      ? spokenBreaks(text, start, end)
-      : operation === SNIPPETS
-        ? expandSnippet(before, snippets)
-        : null;
+  let after: string | null;
+  switch (operation) {
+    case FORMAT:
+      after = spokenBreaks(text, start, end);
+      break;
+    case SNIPPETS:
+      after = expandSnippet(before, snippets);
+      break;
+    default:
+      return null;
+  }
   return after !== null && after !== before
     ? { start, end, before, after }
     : null;
