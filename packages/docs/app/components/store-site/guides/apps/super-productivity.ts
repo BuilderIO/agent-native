@@ -1,3 +1,4 @@
+import { todoistPerformance } from "../todoist-performance";
 import {
   clipSlide,
   superProductivityPlanDay,
@@ -8,6 +9,7 @@ import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const superProductivity: AppGuide = {
   id: "super-productivity",
+  performance: todoistPerformance.summary,
   name: "Super Productivity",
   path: "/apps/reviews/super-productivity/",
   title: "Super Productivity review: does Todoist know how long your day is?",

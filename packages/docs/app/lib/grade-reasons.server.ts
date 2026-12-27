@@ -1534,13 +1534,6 @@ export const gradeReasons: Partial<
     },
   },
   "alternatives/todoist": {
-    "Super Productivity": {
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
-      },
-    },
     Todoist: {
       Compatibility: {
         sentence:
@@ -1549,8 +1542,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
     Vikunja: {
@@ -1558,11 +1551,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
       },
     },
   },
@@ -2725,13 +2713,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/super-productivity": {
-    "Super Productivity": {
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
-      },
-    },
     Todoist: {
       Compatibility: {
         sentence:
@@ -2740,8 +2721,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
   },
@@ -2848,8 +2829,8 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
+          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
+        status: "Not tested",
       },
     },
     Vikunja: {
@@ -2857,11 +2838,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "With 300 tasks in the list, all three apps typically finished each of our jobs in under a second. That’s too quick for our test to compare fairly, so there’s no speed grade.",
-        status: "Not graded",
       },
     },
   },

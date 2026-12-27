@@ -4510,6 +4510,8 @@ const esES = {
       "darktable obtuvo una C, y Lightroom Classic, RawTherapee y LightCraft, una D. darktable fue el más rápido al aclarar las fotos, y Lightroom Classic, al exportarlas. Lightroom Classic fue el que más tardó en mostrar una carpeta nueva, RawTherapee el que más tardó en aclarar las fotos y LightCraft, con mucha diferencia, el que más tardó en exportarlas.",
     designAppsTimed:
       "Nuestras notas de velocidad de FigCraft y OpenPencil comparan solo esas dos aplicaciones, con un único diseño grande de 9704 capas. Con un archivo pequeño, la diferencia puede notarse mucho menos. FigCraft se ejecutó en el navegador desde una copia en un Mac, así que sus tiempos no incluyen la carga de la aplicación web. Figma y Agent-Native Design no formaron parte de esa prueba.",
+    taskAppsTimed:
+      "Medimos los tiempos de Super Productivity y Vikunja en Chrome en el mismo Mac con 3000 tareas. Todoist limita cada proyecto a 300 tareas pendientes.",
     whiteboardAppsTimed:
       "Solo probamos tldraw y Excalidraw en nuestras propias páginas de prueba locales, con 3240 asientos por plano. AFFiNE no participó en esta prueba.",
     drawioTimed:

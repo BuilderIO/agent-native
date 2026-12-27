@@ -1,8 +1,10 @@
+import { todoistPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const vikunja: AppGuide = {
   id: "vikunja",
+  performance: todoistPerformance.summary,
   name: "Vikunja",
   path: "/apps/reviews/vikunja/",
   title: "Vikunja review: Is it a good Todoist alternative in 2027?",
