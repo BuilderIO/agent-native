@@ -5,9 +5,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "In Excalidraw’s web editor, guests can join a drawing session by link without an account. Save a separate .excalidraw file for each project so you can pick up where you left off.",
   ],
   openpencil: [
-    "OpenPencil is a design editor that opens Figma files on your computer. You can **explore a new direction in a local copy** while your team keeps working in the original.",
+    "**Explore a new direction in your own copy** while your team keeps working in the original. Your layers are on the left and the settings for whatever you select are on the right, as in Figma.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
+    "You can’t link screens into a clickable prototype or connect to Figma’s shared libraries, so keep that work in Figma. Check your copy there too, because pictures can go missing and text can shift.",
   ],
   photocraft: [
     "Retouch portraits, combine photos and design layered graphics offline. Its layers keep photos, text and artwork separate, so you can **change one part of a composition without rebuilding the rest**.",
@@ -415,10 +415,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "PNG and SVG exports, plus editable .excalidraw files",
   ],
   openpencil: [
-    "Local editing of Figma files",
-    "Auto layout for frames that resize with their contents",
-    "Component variants for states like hover and disabled",
-    "Design tokens for shared colors and spacing",
+    "Edit a main button and every copy follows",
+    "Pin a comment to the spot you mean",
+    "Draw custom shapes",
   ],
   photocraft: [
     "Adjust contrast and bring out shadow detail with curves.",
