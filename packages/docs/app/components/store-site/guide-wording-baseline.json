@@ -421,7 +421,6 @@
   "/apps/reviews/open-webui/ Starting the server too brought its median launch time to 5.51 seconds.",
   "/apps/reviews/open-webui/ We timed opening the app to type, opening a long saved chat and switching to another long chat.",
   "/apps/reviews/open-webui/ We timed the desktop app starting and opening saved chats.",
-  "/apps/reviews/openclaw/ We measured local commands without asking an AI model for an answer.",
   "/apps/reviews/opencode/ On Ubuntu 24.04, version 1.19.6 saved the exact edit in 10 of 10 projects.",
   "/apps/reviews/opendaw/ We tested Ableton Live separately on a Mac with 16 audio tracks.",
   "/apps/reviews/opendaw/ We timed Ableton Live against openDAW on a Mac with 16 audio tracks.",
