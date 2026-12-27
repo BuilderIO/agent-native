@@ -361,8 +361,8 @@
       "t": "¿Cuándo necesito LightCraft para Mac?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Usa la aplicación para Mac para importar un catálogo de Lightroom.** La aplicación web no pudo importar un catálogo ni seleccionar un archivo de ajustes preestablecidos, y las exportaciones RAW grandes bloquearon la aplicación repetidamente.\n\nNuestras fotos del brezal muestran la aplicación para Mac."
+      "h": "ecbb3e7bbfdd",
+      "t": "**Usa la app para Mac para traer un catálogo de Lightroom.** La app web no pudo importar un catálogo ni seleccionar un archivo de ajuste predefinido, y las exportaciones grandes en RAW se cerraban repetidamente.\n\nLa comparación lado a lado del amanecer muestra la app para Mac. El mensaje de copia de seguridad de la biblioteca procede de la app web."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW, mismos controles deslizantes"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**La edición se conservó aunque el JPEG no apareciera.** En una comprobación aparte con un único archivo RAW de Canon en LightCraft web 0.23.0, la ventana de exportación permaneció abierta sin mostrar ningún mensaje de error. Al cerrar Chrome y volver a abrirlo, la exposición seguía en +1."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "Archivo → Copia de seguridad de la biblioteca guardó un ZIP con la foto original y su ajuste de exposición. Guarda una copia fuera del navegador por si borras su almacenamiento."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft confirma que hizo una copia de seguridad de una foto original (27,7 MB) y nos pide que guardemos el archivo en un lugar seguro"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "Copia de seguridad de la biblioteca"
     }
   }
 }

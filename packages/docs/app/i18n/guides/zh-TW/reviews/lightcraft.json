@@ -361,8 +361,8 @@
       "t": "什麼時候需要使用 LightCraft for Mac？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**請使用 Mac 應用程式移轉 Lightroom 目錄。** 網頁版無法匯入目錄或選取預設集檔案，而且大型 RAW 匯出會一再當機。\n\n我們拍攝石楠花的照片使用的是 Mac 應用程式。"
+      "h": "ecbb3e7bbfdd",
+      "t": "**使用 Mac 應用程式匯入 Lightroom 目錄。** 網頁版無法匯入目錄或選取預設檔案，而且大型 RAW 檔案的匯出屢次導致程式當機。\n\n並排的日出比較畫面顯示的是 Mac 應用程式，圖庫備份訊息則來自網頁版。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -835,6 +835,22 @@
     "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
       "h": "b30a39a0b4c1",
       "t": "Canon RAW，相同的滑桿"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**編輯在沒有出現 JPEG 的情況下依然保留。** 在 LightCraft web 0.23.0 以單一 Canon RAW 檔案進行的另一次獨立測試中，匯出視窗保持開啟，沒有出現錯誤訊息。當我們結束並重新開啟 Chrome 時，曝光仍然維持在 +1。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "bd09e723f729",
+      "t": "「檔案 → 備份圖庫」已儲存一個 ZIP 檔案，其中包含原始照片及其曝光設定。請在瀏覽器之外保留一份備份，以防你清除瀏覽器儲存空間。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft 確認已備份一張原始照片（27.7 MB），並請我們將檔案妥善保存"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "圖庫備份"
     }
   }
 }
