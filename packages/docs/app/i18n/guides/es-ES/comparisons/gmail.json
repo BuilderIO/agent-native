@@ -464,14 +464,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "Confirmamos actualizaciones de Gmail en la web en cinco meses. Los anuncios de Google no nos dicen cuándo terminó cada despliegue."
-    },
-    "gr:alternatives/gmail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/gmail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail abre el correo de tu cuenta de Gmail, así que ambas apps dependen de los servidores de Google. Además, no teníamos ningún buzón de prueba con correo suficiente para cronometrarlas con equidad."

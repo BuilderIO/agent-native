@@ -137,12 +137,12 @@
       "t": "Excalidraw 是一款免費的線上白板，方便您與同事一起草擬想法。他們可以**直接在瀏覽器加入，無須建立帳號**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
-      "h": "b73d1aee06a2",
-      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
+      "h": "c17b522a4a40",
+      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
-      "h": "b73d1aee06a2",
-      "t": "Excalidraw 中以共用連結存取的流程圖。「Has access?」菱形圖形被往下拖曳，三條綁定的箭頭全都跟著移動，接著又復原回起點。"
+      "h": "c17b522a4a40",
+      "t": "在從 Mermaid 建立的流程圖中，Request access 方塊會往下移動，它的 No 箭頭也會跟著移動。復原會把方塊還原到原來的位置。"
     },
     "alt:omnigraffle:app:excalidraw.rev.intro": {
       "h": "a53890c4d8a1",

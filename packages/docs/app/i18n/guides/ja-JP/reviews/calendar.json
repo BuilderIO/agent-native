@@ -264,14 +264,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "Web版Google Calendarのアップデートを7か月で確認しました。Googleの発表からは、すべての展開がいつ完了したかは分かりません。"
-    },
-    "gr:reviews/calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "両アプリ向けに 5,000 件の作り話イベントを用いたテストを用意しましたが、最初のジョブを計測する前に Google Calendar で停止しました。そのため、まだ比較できる時間はありません。"

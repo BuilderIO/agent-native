@@ -1052,14 +1052,6 @@
       "h": "f83d298e6751",
       "t": "未評級"
     },
-    "gr:alternatives/google-docs:Google Docs:Development.s": {
-      "h": "de5a015624cc",
-      "t": "我們確認 Google Docs 網頁版在七個月有更新。Google 的公告沒有告訴我們每次推出何時完成。"
-    },
-    "gr:alternatives/google-docs:Google Docs:Development.st": {
-      "h": "5f1009f86533",
-      "t": "無公開紀錄"
-    },
     "gr:alternatives/google-docs:Google Docs:Performance.s": {
       "h": "36f321eeb748",
       "t": "我們找不到公平比較這些應用程式速度的方法。Google Docs 會連線到 Google 的伺服器，因此我們測得的時間有一部分會反映網路連線狀況。"

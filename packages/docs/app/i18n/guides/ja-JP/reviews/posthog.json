@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude はサインイン済みのオンラインアカウントでしか使えないため、PostHog との速度比較はしていません。"
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "ユーザー評価を付けるのに必要な、Amplitude に関する実体験の意見を 10 件確認できませんでした。"
@@ -469,8 +461,8 @@
       "t": "どちらも1人のユーザーを開いて、その人のイベント一覧を表示できます。Amplitude ではセッションごとにまとめて、新しい順に表示します。PostHog では検索や絞り込みもできます。"
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami はページ数を早く表示しましたが、サインアップファネルには約 91 秒待ちました。**PostHog は同じファネルを 1.2 秒で再オープンしました。登録中にどこで離脱するかを定期的に確認する場合、それが重要です。\n\nPostHog は保存済みの結果を再利用しました。Umami はファネルを再計算しました。78,750 件の作り話のページビューを用いてセルフホスト版の時間を計測しました。アカウントにアクセスできなかったため Amplitude は計測できませんでした。"
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

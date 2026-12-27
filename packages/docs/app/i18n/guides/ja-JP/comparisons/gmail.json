@@ -464,14 +464,6 @@
       "h": "51e3a01219f2",
       "t": "未検証"
     },
-    "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "Gmail の Web 更新を 5 か月で確認しました。Google の発表では、すべての展開がいつ完了したかは分かりません。"
-    },
-    "gr:alternatives/gmail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:alternatives/gmail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail は Gmail アカウントのメールを開くため、どちらのアプリも Google のサーバーに依存します。また、公平に計測できる十分なメールのテストメールボックスはありませんでした。"

@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "我们确认 Google Sheets 网页版在九个月有更新。Google 的公告没有说明每次推送何时全部完成。"
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "我们没找到公平比较这些应用运行时间的方法。Google Sheets 需要连接 Google 的服务器，因此测试时间也会受到网络连接影响。"
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "GridCraft 的速度评级来自我们与 Excel 的测试。Google Sheets 没有参与该测试。我们对适用于 Mac 的 GridCraft 进行了计时。通过 Get 安装的是网页版，我们尚未对其计时。"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc 数据透视表：Margin 工作簿中按 Region 划分的每个产品的 Margin 总和"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "一个 Calc 数据透视表：每个产品按区域划分的利润。"
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "LibreOffice Calc 数据透视表图片：我们的测试工作簿透视表在 Calc 中，时间为 2026 年 12 月，图片是从更大的截图中裁剪出的 Calc 窗口部分。"
     }
   }
 }

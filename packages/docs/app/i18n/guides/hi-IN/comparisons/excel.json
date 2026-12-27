@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 को B और Ubuntu के LibreOffice Calc 24.2.7 को A मिला। हमने formula और PivotTable बाहर छोड़े क्योंकि 22 दिसंबर को GenOffice Excel workbook फिर से नहीं गिन सका और उसे क्रमित करने या उसकी PivotTable ताज़ा करने से इनकार किया।"
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "विनिमय दर 1.1 में बदलाव के बाद हमारे Margin वर्कबुक के साथ LibreOffice Calc: Total margin और Visible net फ़ॉर्मूले फिर से गणना हो गए हैं"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "विनिमय दर बदलकर 1.1 होने के बाद Calc, कुल योगों की फिर से गणना के साथ।"
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "LibreOffice Calc पुनर्गणना तस्वीर: Calc में हमारी टेस्ट वर्कबुक, दिसंबर 2026, बड़े स्क्रीनशॉट से Calc विंडो तक क्रॉप किया गया।"
     }
   }
 }

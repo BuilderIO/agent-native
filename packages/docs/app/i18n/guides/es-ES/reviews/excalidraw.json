@@ -89,12 +89,12 @@
       "t": "**Conserva tus originales de Miro.** Si aún necesitas modificar un tablero, mantenlo en Miro y empieza tu próximo boceto en Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "El texto de Mermaid que escribes en Excalidraw se convierte en un diagrama de flujo para organizar un evento. El cuadro «Book the hall» se mueve y cambia de nombre a «Reserve the hall», y las flechas siguen conectadas."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "El texto de Mermaid que escribes en Excalidraw se convierte en un diagrama de flujo para organizar un evento. El cuadro «Book the hall» se mueve y cambia de nombre a «Reserve the hall», y las flechas siguen conectadas."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "El texto de Mermaid escrito en Excalidraw se convierte en un diagrama de flujo para planificar un evento. El cuadro Book the hall se mueve y se renombra como Reserve the hall, y sus flechas siguen conectadas."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

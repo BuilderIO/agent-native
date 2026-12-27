@@ -125,12 +125,8 @@
       "t": "Open WebUI एक चैट ऐप है जिसे आप खुद चलाते हैं, जिसमें मॉडल आपके कंप्यूटर पर होता है या उसे कोई प्रदाता चलाता है जिसके लिए आप भुगतान करते हैं।"
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "हमारे offline परीक्षण में एक Open WebUI chat, prompt के ऊपर लगी James Webb telescope वाली तस्वीर और नीचे model का gallery लेबल उत्तर"
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "हमारा परीक्षण (Open WebUI 0.14.3, offline): prompt के ऊपर लगी telescope वाली तस्वीर, gallery लेबल के साथ जवाब दिया गया।"
+      "h": "ce1985862b1a",
+      "t": "एक Open WebUI जवाब, Suggest a change मेनू खुला हुआ, जिसमें Try Again, Add Details और More Concise दिख रहे हैं"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",

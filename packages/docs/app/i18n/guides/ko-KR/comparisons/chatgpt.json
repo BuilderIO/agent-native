@@ -125,12 +125,8 @@
       "t": "Open WebUI는 직접 실행하는 채팅 앱으로, 컴퓨터 모델이나 제공업체에 돈을 내 실행하는 모델이 있어요."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "오프라인 테스트 중 Open WebUI 채팅. 프롬프트 위에 첨부된 James Webb 망원경 사진과 아래에 표시된 모델의 갤러리 레이블 답변이 보입니다."
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "저희 테스트(Open WebUI 0.14.3, 오프라인): 프롬프트 위에 첨부된 망원경 사진에 갤러리 레이블로 답변했습니다."
+      "h": "ce1985862b1a",
+      "t": "Suggest a change 메뉴가 열려 Try Again, Add Details, More Concise를 보여 주는 Open WebUI 답변"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",

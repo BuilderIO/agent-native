@@ -125,12 +125,8 @@
       "t": "Open WebUI は自分で実行するチャットアプリで、コンピュータ上のモデルか、プロバイダーに有料で実行させるモデルを使います。"
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "オフライン テストでのOpen WebUIのチャット。プロンプトの上にジェームズ・ウェッブ宇宙望遠鏡の画像が添付され、下にモデルのギャラリーラベル回答が表示されています。"
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "私たちのテスト（Open WebUI 0.14.3、オフライン）：プロンプトの上に望遠鏡の画像を添付し、ギャラリーラベルで回答しました。"
+      "h": "ce1985862b1a",
+      "t": "「Suggest a change」メニューを開き、「Try Again」「Add Details」「More Concise」を表示するOpen WebUIの回答"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",

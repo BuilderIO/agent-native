@@ -1019,6 +1019,18 @@
     "cmp:excel:add[0].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "GenOffice Sheets 0.15.893 得到 B，Ubuntu 的 LibreOffice Calc 24.2.7 得到 A。我們排除了公式與樞紐分析表，因為 12 月 22 日 GenOffice 沒有重新計算 Excel 活頁簿，也拒絕排序或重新整理其樞紐分析表。"
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "LibreOffice Calc 與我們的 Margin 工作簿，匯率變更為 1.1 之後：Total margin 與 Visible net 公式已重新計算"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "匯率變更為 1.1 之後的 Calc，總計已重新計算。"
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "LibreOffice Calc 重新計算圖片：我們的測試工作簿在 Calc 中的畫面，2026 年 12 月，從較大的截圖裁切至 Calc 視窗範圍。"
     }
   }
 }

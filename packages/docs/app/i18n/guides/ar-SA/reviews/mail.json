@@ -324,14 +324,6 @@
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
     },
-    "gr:reviews/mail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "أكدنا تحديثات Gmail على الويب في خمسة أشهر. لا تخبرنا إعلانات Google متى اكتمل كل طرح."
-    },
-    "gr:reviews/mail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل عام"
-    },
     "gr:reviews/mail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "يفتح Agent-Native Mail البريد في حساب Gmail الخاص بك، لذا يعتمد كلا التطبيقين على خوادم Google. كما لم يكن لدينا صندوق بريد اختباري به ما يكفي من البريد لقياس وقتهما بشكل عادل."

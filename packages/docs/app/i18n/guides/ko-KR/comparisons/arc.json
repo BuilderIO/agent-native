@@ -141,16 +141,8 @@
       "t": "**Chrome 확장 프로그램은 가져올 수 없습니다.** Zen은 Firefox 부가 기능을 사용하며 휴대폰 앱이 없습니다. 저희가 검토한 Mac 및 Windows 버전에서는 Netflix 같은 보호된 동영상이 재생되지 않는다고 Zen은 안내합니다."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen에서 나란히 표시된 두 페이지. 한 페이지에는 지구 전체 사진이, 다른 페이지에는 달 위로 보이는 지구 사진이 있으며 왼쪽 사이드바에 탭이 표시됨"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "15ca3e86dae9",
+      "t": "Zen의 스페이스 관리 화면. Personal 스페이스와 Work 스페이스가 보이며, 각 스페이스에 서로 다른 탭이 열려 있습니다."
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",

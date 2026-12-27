@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "Non noté"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "Nous avons confirmé des mises à jour de Google Calendar sur le web dans sept mois. Les annonces de Google n’indiquent pas quand chaque déploiement s’est terminé."
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune trace publique"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "Nous avons préparé un test avec 5,000 événements inventés pour les deux applications, mais il s’est arrêté dans Google Calendar avant que nous puissions chronométrer la première tâche. Nous n’avons donc pas encore de temps à comparer."

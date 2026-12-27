@@ -764,14 +764,6 @@
       "h": "6cd49c0652e4",
       "t": "لا يمكن الاختبار حاليًا"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "وجدنا تحديثات مؤرخة لـ SOLIDWORKS في خمسة من الأشهر الاثني عشر حتى نوفمبر 2026: فبراير وأبريل ويوليو وسبتمبر ونوفمبر. لم نتمكن من تأكيد الأشهر السبعة الأخرى، لذلك لا توجد درجة."
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل عام"
-    },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
       "t": "يعمل SOLIDWORKS على Windows فقط، لذلك لا يمكننا قياسه على جهاز Mac نفسه الذي استخدمناه مع FreeCAD وSolidCraft."

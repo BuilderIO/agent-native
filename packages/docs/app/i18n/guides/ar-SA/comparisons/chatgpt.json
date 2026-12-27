@@ -125,12 +125,8 @@
       "t": "Open WebUI هو تطبيق محادثة تشغّله بنفسك، مع نموذج على حاسوبك أو واحد تدفع لمزوّد لتشغيله."
     },
     "alt:chatgpt:app:open-webui.slides[0].alt": {
-      "h": "12c057196ac9",
-      "t": "محادثة Open WebUI في اختبارنا دون اتصال مع صورة تلسكوب James Webb مرفقة فوق المطالبة وإجابة تسمية المعرض للنموذج أسفلها"
-    },
-    "alt:chatgpt:app:open-webui.slides[0].caption": {
-      "h": "cb33b7966cd3",
-      "t": "اختبارنا (Open WebUI 0.14.3، دون اتصال): صورة تلسكوب مرفقة فوق المطالبة، أُجيب عليها بتسمية معرض."
+      "h": "ce1985862b1a",
+      "t": "إجابة في Open WebUI مع فتح قائمة Suggest a change تُظهر Try Again وAdd Details وMore Concise"
     },
     "alt:chatgpt:app:open-webui.rev.intro": {
       "h": "a84c6d3eecf5",

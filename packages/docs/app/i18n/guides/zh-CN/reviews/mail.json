@@ -324,14 +324,6 @@
       "h": "51e3a01219f2",
       "t": "尚未测试"
     },
-    "gr:reviews/mail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "我们确认 Gmail 网页版在 5 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
-    },
-    "gr:reviews/mail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:reviews/mail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail 打开的是你 Gmail 账号里的邮件，因此两款应用都依赖于 Google 的服务器。我们也没有邮件数量足够的测试邮箱来进行公平计时。"

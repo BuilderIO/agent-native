@@ -480,14 +480,6 @@
       "h": "f83d298e6751",
       "t": "未评级"
     },
-    "gr:alternatives/google-calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "我们确认 Google Calendar 网页版在七个月有更新。Google 的公告没有说明每次推送何时全部完成。"
-    },
-    "gr:alternatives/google-calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:alternatives/google-calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "我们为两款应用准备了一个有 5,000 个虚构事件的测试，但在我们计时第一项任务之前，它在 Google Calendar 里就停了。所以我们还没有可供比较的时间。"

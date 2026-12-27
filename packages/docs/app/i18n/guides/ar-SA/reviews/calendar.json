@@ -264,14 +264,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيَّم"
     },
-    "gr:reviews/calendar:Google Calendar:Development.s": {
-      "h": "293c25568143",
-      "t": "أكدنا تحديثات Google Calendar على الويب في سبعة أشهر. لا تخبرنا إعلانات Google متى اكتمل كل طرح."
-    },
-    "gr:reviews/calendar:Google Calendar:Development.st": {
-      "h": "5f1009f86533",
-      "t": "لا يوجد سجل علني"
-    },
     "gr:reviews/calendar:Google Calendar:Performance.s": {
       "h": "ae8725e99c92",
       "t": "جهّزنا اختبارا بـ 5,000 حدث مختلق للتطبيقين، لكنه توقف في Google Calendar قبل أن نتمكن من قياس المهمة الأولى. لذا ليس لدينا أوقات للمقارنة بعد."

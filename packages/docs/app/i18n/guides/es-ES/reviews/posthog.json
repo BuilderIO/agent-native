@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Sin probar"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude solo funciona en una cuenta en línea con la sesión iniciada, así que no hemos medido su velocidad frente a PostHog."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "No pudimos verificar las 10 opiniones de primera mano sobre Amplitude necesarias para calificar las opiniones de los usuarios."
@@ -469,8 +461,8 @@
       "t": "Ambas permiten abrir la ficha de una persona y ver sus eventos. Amplitude los agrupa por sesión, empezando por la más reciente. PostHog también permite buscarlos y filtrarlos."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami mostró antes los conteos de páginas, pero esperamos unos 91 segundos para su embudo de registro.** PostHog reabrió el mismo embudo en 1.2 segundos. Eso importa si compruebas regularmente dónde la gente abandona durante el registro.\n\nPostHog reutilizó un resultado guardado. Umami calculó el embudo de nuevo. Cronometramos versiones autohospedadas con 78,750 visitas a páginas inventadas. No pudimos cronometrar Amplitude porque no teníamos acceso a una cuenta."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

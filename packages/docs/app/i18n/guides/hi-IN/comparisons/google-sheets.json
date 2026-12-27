@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "परीक्षण नहीं किया गया"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "हमने नौ महीनों में वेब पर Google Sheets अपडेट की पुष्टि की। Google की घोषणाएँ हमें नहीं बतातीं कि प्रत्येक रोलआउट कब पूरा हुआ।"
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "हमें इन ऐप्स के समय की निष्पक्ष तुलना करने का तरीका नहीं मिला। Google Sheets, Google के सर्वर के साथ काम करता है, इसलिए हमारे समय के नतीजे इंटरनेट कनेक्शन से भी प्रभावित होते।"
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "GridCraft का गति ग्रेड Excel के विरुद्ध हमारे परीक्षण से आता है। Google Sheets उस परीक्षण में शामिल नहीं था। हमने Mac के लिए GridCraft का समय मापा। Get वेब संस्करण इंस्टॉल करता है, जिसका हमने समय नहीं मापा।"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc पिवट टेबल: हमारे Margin वर्कबुक में हर प्रोडक्ट के लिए क्षेत्र के अनुसार Margin का योग"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "एक Calc पिवट टेबल: हर प्रोडक्ट के लिए क्षेत्र के अनुसार मार्जिन।"
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "LibreOffice Calc पिवट तस्वीर: Calc में हमारी टेस्ट वर्कबुक की पिवट टेबल, दिसंबर 2026, बड़े स्क्रीनशॉट से Calc विंडो तक क्रॉप किया गया।"
     }
   }
 }

@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "Amplitude 只能通过已登录的在线账号使用，因此我们还没有将它与 PostHog 进行计时比较。"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "暂时无法测试"
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "我们无法核实 Amplitude 的 10 条第一手用户评价，因此无法评定用户反馈等级。"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "我们未能核实足够的 Amplitude 第一手评价（10 条），因此无法评定用户反馈等级。"
@@ -469,8 +461,8 @@
       "t": "两者都会打开某位用户的页面并列出其事件。Amplitude 按会话分组，最新的排在最前面。PostHog 还支持搜索和筛选。"
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami 更早显示了页面计数，但我们等了约 91 秒才看到它的注册漏斗。** PostHog 在 1.2 秒内重新打开了同一漏斗。如果你经常查看人们在注册时的流失位置，这一点很重要。\n\nPostHog 复用了已保存的结果。Umami 则重新计算了漏斗。我们对包含 78,750 次虚构页面浏览的自托管版本计时。我们无法对 Amplitude 计时，因为我们没有账户访问权限。"
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud 打开趋势报告和留存报告各约需 1.8 秒。Amplitude 每份报告约需 3.3 秒。包含三个步骤的漏斗报告在 Amplitude 中约需 1.5 秒，在 PostHog Cloud 中约需 1.8 秒。"
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

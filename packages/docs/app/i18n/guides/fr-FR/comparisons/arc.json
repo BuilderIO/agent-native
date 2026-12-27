@@ -141,16 +141,8 @@
       "t": "**Vos extensions Chrome ne vous suivent pas.** Zen utilise les modules complémentaires de Firefox et n’a pas d’application pour téléphone. Zen indique que les vidéos protégées, comme celles de Netflix, ne sont pas lisibles dans la version Mac et Windows que nous avons testée."
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Deux pages côte à côte dans Zen, l’une avec une photo de la Terre entière et l’autre avec la Terre au-dessus de la Lune, et les onglets dans une barre latérale à gauche"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Équipe de la NASA/Apollo 17"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "15ca3e86dae9",
+      "t": "Écran Manage Spaces de Zen, avec un espace Personal et un espace Work, chacun affichant des onglets différents"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",

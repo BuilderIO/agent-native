@@ -141,16 +141,8 @@
       "t": "**Chrome 拡張機能は引き継がれません。**Zen は Firefox のアドオンを使い、スマートフォン向けアプリはありません。こちらで確認した Mac 版と Windows 版では、Netflix などの保護された動画は再生できないと Zen は説明しています。"
     },
     "alt:arc:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen で2つのページを並べて表示。片方には地球全体の写真、もう片方には月の上に見える地球があり、左側にタブのサイドバーが表示されています"
-    },
-    "alt:arc:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA／Apollo 17 乗組員"
-    },
-    "alt:arc:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA／Bill Anders"
+      "h": "15ca3e86dae9",
+      "t": "Zen の「Manage Spaces」画面。Personal スペースと Work スペースが表示され、それぞれに異なるタブが開いています"
     },
     "alt:arc:app:zen.rev.intro": {
       "h": "2c4b17eac71a",

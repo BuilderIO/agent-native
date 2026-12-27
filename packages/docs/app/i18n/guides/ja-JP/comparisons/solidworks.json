@@ -764,14 +764,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "2026年11月までの12か月間に、日付入りの SOLIDWORKS アップデートを確認できたのは5か月分でした。2月、4月、7月、9月、11月です。残りの7か月分は確認できなかったため、評価はありません。"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開情報なし"
-    },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
       "t": "SOLIDWORKSはWindowsでしか動作しないため、FreeCADやSolidCraftと同じMacで時間を測ることはできません。"

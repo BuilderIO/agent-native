@@ -93,8 +93,8 @@
       "t": "在 Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改為 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；再關閉 Resize，就會還原原始設定。"
     },
     "rev:squoosh:perf": {
-      "h": "e289faadb537",
-      "t": "MAZANOKE 每張 JPEG 約花 1.1 至 1.2 秒儲存完成。Squoosh 花了 2.7 至 3.3 秒，TinyPNG 則花了 25 至 30 秒，這個時間包括上傳、伺服器處理和下載。TinyPNG 產生的檔案最小，MAZANOKE 產生的檔案最大。"
+      "h": "a81386010fe7",
+      "t": "**MAZANOKE 在 WebP 方面比較快，而 Squoosh 的 Browser PNG 在大型 PNG 方面快得多。** Squoosh 保留每個像素，而 MAZANOKE 會減少顏色，並儲存體積只有三分之一大小的檔案。\n\n如果 OxiPNG 在大型圖片上停滯不前，請試試 Browser PNG（在我們的測試中它就曾停滯）。緩慢的 PNG 匯出拉低了 MAZANOKE 的評級，而我們是另外針對 JPEG 來測量 TinyPNG 的。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -587,6 +587,14 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "無損 WebP，原生尺寸"
+    },
+    "gr:reviews/squoosh:TinyPNG:Performance.s": {
+      "h": "ce920a9ef6ec",
+      "t": "我們測量了 TinyPNG 壓縮三種尺寸 JPEG 的時間。這只是一項工作，而速度評級需要三項不同的工作。"
+    },
+    "gr:reviews/squoosh:TinyPNG:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評級"
     }
   }
 }

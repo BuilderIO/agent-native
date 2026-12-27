@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: 슬러 가이드"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes에 따르면 확인한 12개월 중 8개월에 Sibelius 업데이트가 있었습니다. 나머지 네 달에 소규모 패치가 있었는지는 확인할 수 없어 등급을 매기지 않았습니다."
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "공개 기록 없음"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "설정에서 체험판이 활성화되지 않아 Sibelius의 시간을 측정할 수 없었습니다."

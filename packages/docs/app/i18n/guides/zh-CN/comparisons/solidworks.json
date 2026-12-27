@@ -764,14 +764,6 @@
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.s": {
-      "h": "a14ce57ca7fb",
-      "t": "截至2026年11月的十二个月里，我们在五个月份找到了有日期的 SOLIDWORKS 更新：2月、4月、7月、9月和11月。其余七个月的更新情况无法确认，因此没有评分。"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Development.st": {
-      "h": "5f1009f86533",
-      "t": "没有公开记录"
-    },
     "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
       "h": "9026c8614ae5",
       "t": "SOLIDWORKS 只能在 Windows 上运行，因此我们无法在与 FreeCAD 和 SolidCraft 相同的 Mac 上为它计时。"

@@ -780,14 +780,6 @@
       "h": "6cd49c0652e4",
       "t": "Impossible à tester pour le moment"
     },
-    "gr:alternatives/powerpoint:Google Slides:Development.s": {
-      "h": "d85d64dd42c1",
-      "t": "Nous avons confirmé des mises à jour de Google Slides sur le web dans cinq mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
-    },
-    "gr:alternatives/powerpoint:Google Slides:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Aucune information publique"
-    },
     "gr:alternatives/powerpoint:Google Slides:Performance.s": {
       "h": "7c40b94ad1b9",
       "t": "Nous n’avons pas trouvé de méthode équitable pour chronométrer Google Slides par rapport aux autres applications présentées ici. Comme l’application fonctionne avec les serveurs de Google, nos temps de mesure dépendraient en partie de la connexion Internet."

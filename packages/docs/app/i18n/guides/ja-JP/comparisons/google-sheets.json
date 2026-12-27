@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Development.s": {
-      "h": "68e7db39ff1e",
-      "t": "Google Sheets の Web 更新を 9 か月で確認しました。Google の発表では、すべての展開がいつ完了したかは分かりません。"
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Development.st": {
-      "h": "5f1009f86533",
-      "t": "公開記録なし"
-    },
     "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
       "h": "ca2f4ed89c41",
       "t": "これらのアプリを公平に計測する方法が見つかりませんでした。Google SheetsはGoogleのサーバーを利用するため、計測時間にはインターネット接続の速度も一部反映されます。"
@@ -823,6 +815,18 @@
     "cmp:google-sheets:speed[GridCraft]": {
       "h": "dd7876a92631",
       "t": "GridCraft の速度評価は Excel とのテストで得たものです。Google Sheets はそのテストには含まれていません。計測対象は Mac 版 GridCraft です。Get からインストールされるのは Web 版で、こちらは計測していません。"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc のピボットテーブル: 私たちの Margin ワークブックにおける製品ごとの Sum of Margin by Region"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "Calc のピボットテーブル: 製品ごとの地域別マージンです。"
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "LibreOffice Calc のピボット画像: Calc 内の私たちのテスト用ワークブックのピボットテーブル（2026 年 12 月）。大きなスクリーンショットから Calc ウィンドウに切り取ったものです。"
     }
   }
 }

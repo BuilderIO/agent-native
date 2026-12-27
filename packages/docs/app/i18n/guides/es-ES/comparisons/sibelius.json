@@ -588,14 +588,6 @@
       "h": "1a721b262acd",
       "t": "Sibelius: guía de ligaduras"
     },
-    "gr:alternatives/sibelius:Sibelius:Development.s": {
-      "h": "6d6b93637c29",
-      "t": "Scoring Notes registra actualizaciones de Sibelius en ocho de los 12 meses que comprobamos, pero no pudimos descartar que hubiera una pequeña actualización en los otros cuatro, así que no le asignamos nota."
-    },
-    "gr:alternatives/sibelius:Sibelius:Development.st": {
-      "h": "5f1009f86533",
-      "t": "Sin registro público"
-    },
     "gr:alternatives/sibelius:Sibelius:Performance.s": {
       "h": "b0114d0f7eee",
       "t": "No pudimos cronometrar Sibelius porque la versión de prueba no se activó en nuestra configuración."

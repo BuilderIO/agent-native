@@ -89,12 +89,12 @@
       "t": "**Miro 원본은 보관하세요.** 보드를 계속 수정해야 한다면 Miro에 보관하고, 다음 스케치는 Excalidraw에서 시작하세요."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "67bcebf83586",
-      "t": "Excalidraw에 입력한 Mermaid 텍스트가 행사 계획 순서도로 바뀝니다. Book the hall 상자를 옮기고 Reserve the hall로 이름을 바꿔도 화살표는 계속 연결되어 있습니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:slides[0].clip.alt": {
-      "h": "67bcebf83586",
-      "t": "Excalidraw에 입력한 Mermaid 텍스트가 행사 계획 순서도로 바뀝니다. Book the hall 상자를 옮기고 Reserve the hall로 이름을 바꿔도 화살표는 계속 연결되어 있습니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:slides[1].alt": {
       "h": "9eff4aec2802",
@@ -213,8 +213,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "67bcebf83586",
-      "t": "Excalidraw에 입력한 Mermaid 텍스트가 행사 계획 순서도로 바뀝니다. Book the hall 상자를 옮기고 Reserve the hall로 이름을 바꿔도 화살표는 계속 연결되어 있습니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",

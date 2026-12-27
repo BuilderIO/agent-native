@@ -412,14 +412,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/posthog:Amplitude:Performance.s": {
-      "h": "7f80c4798cba",
-      "t": "Amplitude는 로그인한 온라인 계정에서만 작동하므로 PostHog와 속도를 비교해 보지 않았습니다."
-    },
-    "gr:reviews/posthog:Amplitude:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
-    },
     "gr:reviews/posthog:Amplitude:User feedback.s": {
       "h": "addbaad9f29b",
       "t": "사용자 피드백 등급을 매기는 데 필요한 Amplitude 실사용 의견 10건을 확인하지 못했습니다."
@@ -469,8 +461,8 @@
       "t": "두 앱 모두 한 사람을 열어 그 사람의 이벤트를 보여 줍니다. Amplitude는 이벤트를 세션별로 묶어 최신순으로 표시합니다. PostHog에서는 이벤트를 검색하고 필터링할 수도 있습니다."
     },
     "rev:posthog:perf": {
-      "h": "df4adbd0eccf",
-      "t": "**Umami는 페이지 수를 더 빨리 보여 줬지만, 가입 퍼널을 기다리는 데 약 91초가 걸렸습니다.** PostHog는 같은 퍼널을 1.2초 만에 다시 열었습니다. 가입 중 사람들이 어디에서 이탈하는지 정기적으로 확인한다면 그 점이 중요합니다.\n\nPostHog는 저장된 결과를 재사용했습니다. Umami는 퍼널을 다시 계산했습니다. 저희는 만들어낸 페이지 조회 78,750건으로 자체 호스팅 버전을 측정했습니다. 계정에 접근할 수 없어서 Amplitude는 측정할 수 없었습니다."
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud는 트렌드 보고서와 리텐션 보고서를 각각 약 1.8초 만에 열었습니다. Amplitude는 각각 약 3.3초가 걸렸습니다. 3단계 퍼널은 Amplitude에서 약 1.5초, PostHog Cloud에서 약 1.8초가 걸렸습니다."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",

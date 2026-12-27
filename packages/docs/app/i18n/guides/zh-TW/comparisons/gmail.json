@@ -464,14 +464,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/gmail:Gmail:Development.s": {
-      "h": "312d8727c8da",
-      "t": "我們確認 Gmail 網頁版在五個月內推出更新。Google 的公告沒有說明每次推播何時完成。"
-    },
-    "gr:alternatives/gmail:Gmail:Development.st": {
-      "h": "5f1009f86533",
-      "t": "沒有公開紀錄"
-    },
     "gr:alternatives/gmail:Gmail:Performance.s": {
       "h": "495485d3b95b",
       "t": "Agent-Native Mail 會開啟你 Gmail 帳號中的郵件，所以兩個應用程式都倚賴 Google 的伺服器。我們也沒有郵件足夠多的測試信箱可以公平計時。"
