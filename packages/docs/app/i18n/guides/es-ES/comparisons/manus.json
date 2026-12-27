@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "Manus dice que puede seguir trabajando en una tarea de investigación en la nube mientras tienes el portátil cerrado. Hermes Agent y OpenClaw se ejecutan en el ordenador que elijas, así que **tú decides qué equipo se queda encendido**."
+      "h": "bb6bb8e0609f",
+      "t": "**¿Estás pensando en dejar Manus? ¿Quieres que siga trabajando cuando cierres el portátil o prefieres elegir el ordenador donde se ejecuta?** Manus sigue trabajando en una tarea de investigación en la nube mientras el portátil está cerrado. Hermes Agent y OpenClaw se ejecutan en el ordenador que elijas, así que debe permanecer encendido."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -321,8 +321,8 @@
       "t": "Solo en una máquina que permanezca encendida"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "Las claves y los tokens de bots solo se transfieren si así lo eliges. Las tareas programadas y los trabajos de chat se detienen cuando el equipo anfitrión entra en suspensión."
+      "h": "3b3c9fbcc80f",
+      "t": "Las claves y los tokens de bots solo se transfieren si así lo eliges. **Los horarios y las tareas de chat se detienen cuando el ordenador anfitrión entra en suspensión**."
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,8 @@
       "t": "Solo en una máquina que permanezca encendida"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "La versión completa se conecta a apps de chat y permite programar tareas; la versión de Agent-Native no incluye esas funciones."
+      "h": "686f0defd823",
+      "t": "La versión completa se conecta a aplicaciones de chat y permite programar tareas; **la versión de Agent-Native no incluye esas funciones**."
     },
     "orig:manus:plans": {
       "h": "7c7afcb99033",

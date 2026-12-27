@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**링크를 공유하고 함께 초안을 편집한다면 Google Docs를 계속 사용하세요.** ONLYOFFICE도 연결된 서비스를 이용하면 같은 작업을 할 수 있고, LibreOffice Writer와 WordCraft는 혼자 쓰는 사람에게 인쇄 페이지를 더 세밀하게 조정할 수 있는 기능을 제공합니다."
+      "h": "8e7336e4a8bd",
+      "t": "보고서는 공동 초안으로 시작해 세심하게 편집한 PDF로 완성할 수 있습니다. 무료 편집기 중 **함께 작성하면서도 인쇄 페이지를 원하는 대로 조정할 수 있는 앱**은 무엇일까요?"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,12 +217,12 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "Wordcraft는 단락 뒤 간격을 감지하지 못해 “단락 뒤 간격 제거”를 쓸 수 없었는데 Word에서는 작동했어요."
+      "h": "2664d17eb383",
+      "t": "ibus-unikey, m17n으로 베트남어를 입력할 수 없습니다"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "2026년 Linux 앱 스토어 리뷰"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
@@ -601,8 +601,8 @@
       "t": "각각 수락 또는 거부"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "웹 에디션은 짧은 문서를 .docx로 저장했지만 같은 문서를 PDF로 내보내려고 하면 아무것도 하지 않았어요."
+      "h": "c702ae7f19ae",
+      "t": "웹 버전에서는 짧은 문서를 .docx로 저장할 수 있었지만, 같은 문서를 PDF로 내보내려 하자 **아무런 반응이 없었습니다**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "새 편집을 놓칠 수 있음"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "추적 변경을 수락하거나 거부할 수 있어요. 명령줄 도구는 추적을 켜도 새 편집을 일반 텍스트로 저장했어요."
+      "h": "2ca779749f7e",
+      "t": "변경 내용 추적을 적용한 수정 사항을 수락하거나 거부할 수 있습니다. 명령줄 도구는 변경 내용 추적을 켜 둔 상태에서도 **새 수정 사항을 일반 텍스트로 저장했습니다**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "Google Docs 사진: 영상 통화는 일부 유료 요금제에만 있어요."
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs는 Google 계정이 있으면 무료로 사용할 수 있습니다.** Gemini를 포함한 일부 기능은 유료 요금제가 필요하며, 이 요금제로 Google의 다른 업무용 앱도 이용할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "무료 Google Docs 대안 비교"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 페이지 옆에 표시된 페이지 및 페이지 없음 선택 옵션"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "Google Docs 페이지 옆에 표시된 페이지 및 페이지 없음 선택 옵션"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "영상 통화 중인 Google Docs 문서에 표시된 두 사용자의 커서"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "영상 통화는 일부 유료 요금제에서만 사용할 수 있습니다."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "팀원에게 할당된 Google Docs 댓글"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "작성자별로 표시된 Google Docs 문서의 이전 버전"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "뷰어, 댓글 작성자, 편집자 역할이 표시된 Google Docs 공유 창"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "WordCraft로 논문을 작성할 수 있나요?"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**먼저 참고 문헌 관리 프로그램을 확인하세요.** WordCraft는 Zotero를 지원한다고 안내하지만 EndNote와 Mendeley는 지원하지 않습니다.\n\n제목을 바탕으로 목차를 만들고 각주에 번호를 매길 수 있습니다. 그림을 넣은 상태로 장 하나를 시험해 보세요. 한 사용자는 그림이 너무 많은 책 파일을 열 수 없었다고 합니다."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "넓은 사진과 주요 수치 세 개가 들어간 WordCraft 보고서 첫 페이지."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "수식 두 개와 표가 포함된 WordCraft 과학 논문 일부."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "그림이 포함된 책에 관한 보고서"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "공유 초안을 편집하려면 **ONLYOFFICE에서 실시간 편집을 위해 서비스를 연결해야 합니다.** WordCraft에서는 검토자들이 사본을 번갈아 편집합니다."
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**매일 함께 작업한다면 Google Docs를 계속 사용하세요.** 팀에서 공유 서비스에 연결할 수 있다면 ONLYOFFICE를 사용해 보세요.\n\n혼자 작업할 때 긴 보고서에는 Writer를, Word와 비슷한 페이지 작업에는 WordCraft를 선택하세요. GenOffice Docs에는 AI 어시스턴트가 있지만, 검토자에게 편집 내용이 보이는지 확인하세요."
+      "h": "cc7e845f6c69",
+      "t": "**일상적인 공동 작업에는 Google Docs를 계속 사용하세요.** 팀에서 공유 서비스에 연결할 수 있다면 ONLYOFFICE를 사용해 보세요.\n\n인쇄 페이지를 더 세밀하게 조정하려면 긴 보고서에는 LibreOffice Writer를, 익숙한 Word 도구를 원한다면 WordCraft를 사용해 보세요. GenOffice Docs에는 AI 도우미가 있지만, 검토자가 수정 사항을 볼 수 있는지 확인하세요."
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "Manus indique pouvoir poursuivre un travail de recherche dans le cloud même lorsque votre ordinateur portable est fermé. Hermes Agent et OpenClaw s’exécutent sur l’ordinateur de votre choix, donc **vous décidez quel ordinateur reste allumé**."
+      "h": "bb6bb8e0609f",
+      "t": "**Vous envisagez de quitter Manus : souhaitez-vous qu’il continue à travailler après la fermeture de votre ordinateur portable, ou préférez-vous choisir l’ordinateur sur lequel il fonctionne ?** Manus continue une tâche de recherche dans le cloud même lorsque votre ordinateur portable est fermé. Hermes Agent et OpenClaw fonctionnent sur l’ordinateur de votre choix, qui doit donc rester allumé."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",

@@ -41,8 +41,8 @@
       "t": "Fonctionnalités"
     },
     "rev:brave:tradeoff": {
-      "h": "96f89f9758e1",
-      "t": "**La principale différence, c’est ce qui se passe avant même que vous installiez un bloqueur de publicités.** Chrome filtre les publicités les plus intrusives. Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers. Vos onglets et vos mots de passe se synchronisent avec Brave sur chaque appareil, et non avec votre compte Google. Installez donc aussi Brave sur votre téléphone si vous souhaitez les retrouver dessus."
+      "h": "845b342f8901",
+      "t": "**La principale différence, c’est ce qui se passe avant même d’installer un bloqueur de publicités.** Chrome filtre uniquement les publicités les plus intrusives, tandis que Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers."
     },
     "rev:brave:takeaway": {
       "h": "a095106f0021",
@@ -69,8 +69,8 @@
       "t": "**Vous pouvez toujours utiliser la version complète d’uBlock Origin.** Chrome ne l’exécute plus, tandis que Brave conserve sa propre copie dans les paramètres des extensions pour vous permettre d’affiner les réglages, en plus du Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "cb266c26f7c8",
-      "t": "**Vous pouvez importer vos favoris.** La documentation de Brave explique comment les importer depuis Chrome. Gardez les deux navigateurs pendant que vous vérifiez les sites dont vous avez besoin."
+      "h": "c805999c46a0",
+      "t": "**Vous pouvez récupérer vos favoris.** Brave indique pouvoir les importer depuis Chrome. Gardez les deux navigateurs le temps de vérifier les sites dont vous avez besoin."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -153,8 +153,8 @@
       "t": "Votre compte Google ne transférera pas vos mots de passe ni vos onglets vers Brave. Pensez-y avant de changer de navigateur."
     },
     "rev:brave:compat.table.caption": {
-      "h": "fc2e13ed3652",
-      "t": "D’après la documentation de Brave et de Google Chrome ; nous n’avons pas essayé de transférer un profil Chrome."
+      "h": "7490d038f7ea",
+      "t": "Nous n’avons pas essayé de transférer un profil Chrome."
     },
     "rev:brave:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "Importation indiquée dans la documentation"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "5c693c8c0f11",
-      "t": "La documentation de Brave indique que les favoris Chrome peuvent être importés ; nous n’avons pas testé l’importation."
+      "h": "9dd9086ef9c6",
+      "t": "**Brave indique pouvoir importer les favoris de Chrome.** Nous n’avons pas testé l’importation."
     },
     "rev:brave:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -185,8 +185,8 @@
       "t": "Exporter depuis Chrome"
     },
     "rev:brave:compat.table.row[2].c[1]": {
-      "h": "4794c96a9eac",
-      "t": "Le guide de Google explique comment exporter les mots de passe depuis Chrome. Toute personne qui ouvre le fichier peut les lire : supprimez-le une fois que vous avez terminé."
+      "h": "a38a0a81d4cf",
+      "t": "Google explique comment exporter les mots de passe depuis Chrome. **Toute personne qui ouvre le fichier peut les lire. Supprimez-le une fois que vous avez terminé.**"
     },
     "rev:brave:compat.table.row[3].c[0]": {
       "h": "74e8477e28e0",
@@ -201,12 +201,12 @@
       "t": "Puis-je tout transférer depuis Chrome ?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "704f0429bf6a",
-      "t": "Pas tout. La documentation de Brave explique comment importer des favoris et installer des extensions depuis le Chrome Web Store."
+      "h": "787fbc608b80",
+      "t": "**Vous pouvez récupérer vos favoris et vos extensions.** Brave indique pouvoir importer les favoris de Chrome et permettre l’installation d’extensions depuis le Chrome Web Store."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
-      "h": "fc07e3b73c56",
-      "t": "**Votre compte Google ne synchronisera pas les deux navigateurs**, toutefois. Pour partager vos onglets et mots de passe avec votre téléphone, installez Brave sur celui-ci et associez vos appareils à l’aide d’un code de synchronisation privé."
+      "h": "749371180074",
+      "t": "**Votre compte Google ne synchronisera pas les deux navigateurs.** Pour partager les onglets et les mots de passe avec votre téléphone, installez Brave dessus et associez vos appareils à l’aide d’un code de synchronisation privé."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
       "h": "68785a721717",
@@ -261,8 +261,8 @@
       "t": "Dois-je utiliser les fonctionnalités crypto ?"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
-      "h": "f4b6861fbb1d",
-      "t": "Non. Brave indique que son portefeuille et son programme de récompenses restent désactivés tant que vous ne les activez pas."
+      "h": "30605395428d",
+      "t": "**Brave indique que son portefeuille et son programme de récompenses restent désactivés tant que vous ne les activez pas.**"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
       "h": "cb34d10fc239",
@@ -317,8 +317,8 @@
       "t": "Brave se synchronise-t-il avec Google ?"
     },
     "rev:brave:qa[0][1]": {
-      "h": "cfd7c3f61cde",
-      "t": "Non. Brave utilise son propre système de synchronisation pour les favoris, les mots de passe et les onglets ouverts. Il relie les appareils au moyen d’un code privé, sans compte Google."
+      "h": "208e8aed4921",
+      "t": "**Non, Brave utilise son propre système de synchronisation.** Il associe les appareils à l’aide d’un code privé pour synchroniser les favoris, les mots de passe et les onglets ouverts, sans passer par un compte Google."
     },
     "rev:brave:qa[0][2]": {
       "h": "be1c23558fab",
@@ -329,8 +329,8 @@
       "t": "Comment transférer les mots de passe enregistrés dans Chrome ?"
     },
     "rev:brave:qa[1][1]": {
-      "h": "06bf2ae5f64a",
-      "t": "Exportez vos mots de passe enregistrés depuis le gestionnaire de mots de passe de Chrome dans un fichier texte brut, importez-les dans Brave, puis supprimez immédiatement le fichier, car toute personne qui l’ouvre peut lire tous les mots de passe."
+      "h": "576b0570ad37",
+      "t": "**Exportez-les depuis Chrome, importez-les dans Brave, puis supprimez le fichier.** Toute personne qui ouvre un fichier de mots de passe en texte brut peut lire tous les mots de passe qu’il contient."
     },
     "rev:brave:qa[1][2]": {
       "h": "a732a82b4c33",
@@ -341,8 +341,8 @@
       "t": "Quelles publicités Brave bloque-t-il ?"
     },
     "rev:brave:qa[2][1]": {
-      "h": "ef7c4b4570e8",
-      "t": "Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers. Les publicités ne disparaissent pas toutes : un utilisateur a quitté Brave à cause des publicités sur sa page de démarrage."
+      "h": "0a1caf5a5191",
+      "t": "**Brave indique que Shields bloque par défaut les publicités et les traqueurs tiers.** Certaines publicités restent visibles : un utilisateur a quitté Brave à cause des publicités sur sa page de démarrage."
     },
     "rev:brave:qa[2][2]": {
       "h": "a9fd1524e655",
@@ -353,8 +353,8 @@
       "t": "Mes extensions Chrome fonctionneront-elles ?"
     },
     "rev:brave:qa[3][1]": {
-      "h": "04c2f6bb8118",
-      "t": "**Selon Brave, vous pouvez les installer depuis le Chrome Web Store.** Nous n’avons pas testé les extensions individuellement. Vérifiez celles que vous utilisez pour travailler, en particulier votre gestionnaire de mots de passe."
+      "h": "e19eb8d22830",
+      "t": "**Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store.** Nous n’avons pas testé les extensions une par une. Vérifiez celles que vous utilisez pour le travail, en particulier votre gestionnaire de mots de passe."
     },
     "rev:brave:qa[3][2]": {
       "h": "148dd6e284c7",
@@ -365,8 +365,8 @@
       "t": "Netflix fonctionne-t-il ?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "f13d4ea3627c",
-      "t": "Brave propose d’installer Widevine, le module complémentaire nécessaire pour les vidéos protégées. Nous n’avons pas testé la lecture avec un compte Netflix."
+      "h": "eaf0ef88b43f",
+      "t": "**Brave vous demande d’installer Widevine pour lire des vidéos protégées.** Nous n’avons pas testé la lecture avec un compte Netflix."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -437,8 +437,8 @@
       "t": "Hacker News, 2026"
     },
     "rev:brave:note:chrome-web-store-extensions": {
-      "h": "544ec56dffdd",
-      "t": "Brave vous permet d’installer des extensions depuis le Chrome Web Store."
+      "h": "5a26d8657cfa",
+      "t": "Brave indique que vous pouvez installer des extensions depuis le Chrome Web Store."
     },
     "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
       "h": "d36aeeda95f6",

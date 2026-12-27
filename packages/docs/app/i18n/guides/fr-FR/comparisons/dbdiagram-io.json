@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "af8343127b49",
-      "t": "Un diagramme de base de données peut sembler complet alors qu’une clé manque. Avant de quitter dbdiagram.io, vous voudrez savoir **quels liens résistent à une modification**."
+      "h": "3c42387a46fb",
+      "t": "Si vous exportez un schéma depuis dbdiagram.io, **que deviennent les liens entre les tables** lorsque vous le modifiez puis le réimportez ?"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",

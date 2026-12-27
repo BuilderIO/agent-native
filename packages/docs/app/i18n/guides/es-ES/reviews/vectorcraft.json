@@ -5,8 +5,8 @@
       "t": "Reseña de VectorCraft: ¿puede sustituir a Illustrator en 2027?"
     },
     "rev:vectorcraft:edition": {
-      "h": "dd942fcc3764",
-      "t": "Probado en diciembre de 2026 · VectorCraft 0.25.3, versión web Get instala"
+      "h": "28a5b0b0c715",
+      "t": "Revisado en diciembre de 2026 · Alpha"
     },
     "rev:vectorcraft:intro": {
       "h": "9f1c120b98c4",
@@ -17,8 +17,8 @@
       "t": "Una alternativa gratuita y de código abierto a Illustrator"
     },
     "rev:vectorcraft:reason": {
-      "h": "edc406476de6",
-      "t": "VectorCraft coloca las herramientas, los paneles y los atajos donde los espera quien usa Illustrator, y sus creadores dicen que abre muchos archivos .ai."
+      "h": "8c46760ee75d",
+      "t": "VectorCraft coloca las herramientas, los paneles y los atajos donde los espera quien usa Illustrator, y abre muchos archivos .ai."
     },
     "rev:vectorcraft:headline": {
       "h": "5b7d87f5d9e4",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "ff82464df246",
-      "t": "VectorCraft sirve para crear logotipos, iconos, carteles y mapas, con malla de degradado, trazado de imágenes y varias mesas de trabajo en un mismo archivo. **No tiene enlaces de revisión para clientes** y no puede dibujar a partir de una descripción escrita."
+      "h": "5089817520f6",
+      "t": "**Puede dibujar una colección completa de logotipos en un solo archivo** con varias mesas de trabajo, malla de degradado y vectorización de imágenes. VectorCraft no tiene enlaces para que los clientes revisen el trabajo y no puede dibujar a partir de una descripción escrita."
     },
     "rev:vectorcraft:takeaway": {
       "h": "f1cde19bcfdb",
@@ -153,32 +153,32 @@
       "t": "Abre muchos, según sus creadores"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "96ec99c4c581",
-      "t": "Los creadores de VectorCraft dicen que abre archivos .ai, pero algunos pinceles y efectos se convierten en formas simples."
+      "h": "207f270b481d",
+      "t": "VectorCraft abre archivos .ai, pero algunos pinceles y efectos se convierten en formas simples."
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
       "t": "Las capas y los efectos pueden cambiar"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "Los creadores de VectorCraft advierten de que las capas y los efectos dinámicos pueden cambiar al guardar en .ai."
+      "h": "124dbb1335b6",
+      "t": "**Las capas y los efectos dinámicos pueden cambiar** al guardar como .ai."
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "11 de 20 superaron nuestra prueba"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "Comprueba si aparecen recuadros rosas detrás del texto y líneas finas sobre zonas de color uniforme en los mapas. Fueron los problemas más frecuentes en los ocho dibujos que fallaron. No pudimos evaluar uno de los 20."
+      "h": "8f6fb113e737",
+      "t": "Compruebe si aparecen **cuadros rosas detrás del texto** y líneas finas sobre zonas sólidas en los mapas. Fueron los problemas más habituales en los ocho dibujos que fallaron. No pudimos evaluar uno de los 20."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "¿Puedes crear un logotipo a partir de formas simples?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "eb059b8c8052",
-      "t": "**VectorCraft es la mejor opción para crear un logotipo desde cero con formas.** Las piezas se mantienen separadas hasta que usas Pathfinder para unirlas o recortar una con otra, algo que SVG-Edit no puede hacer."
+      "h": "4c72944add2e",
+      "t": "**Puede crear un logotipo con formas sencillas y seguir ajustando sus elementos.** Los elementos permanecen separados hasta que usa Pathfinder para unirlos o recortar uno de otro, algo que SVG-Edit no puede hacer."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "5a6d68dae916",
@@ -217,8 +217,8 @@
       "t": "¿Puede un desarrollador automatizar un dibujo?"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "1719418492f2",
-      "t": "La aplicación de línea de comandos independiente de VectorCraft incluye un servidor MCP para que un asistente de IA pueda dibujar e inspeccionar ilustraciones. Revisamos el código sin ejecutar el servidor."
+      "h": "3b65bf9bf555",
+      "t": "**Un asistente de IA puede dibujar e inspeccionar ilustraciones** mediante el servidor MCP de la aplicación de línea de comandos independiente de VectorCraft. Revisamos el código sin ejecutar el servidor."
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -229,8 +229,8 @@
       "t": "¿Puede VectorCraft abrir mis archivos .ai?"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "b35a67c201b8",
-      "t": "Quienes crean VectorCraft indican que es compatible con .ai. Algunos pinceles y efectos se convierten en formas simples, así que conserva los originales."
+      "h": "c18bd8eecb07",
+      "t": "**Se abren muchos archivos .ai, pero conserve los originales.** Algunos pinceles y efectos se convierten en formas simples."
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "¿Puedo enviar un archivo de VectorCraft a alguien que use Illustrator?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "9499fe401c1e",
-      "t": "Envía un PDF para verlo o imprimirlo, o comprueba un SVG en Illustrator antes de enviarlo para que lo editen. VectorCraft también guarda archivos .ai, pero se pueden perder capas y efectos."
+      "h": "c225350aa71a",
+      "t": "**Envíe un PDF para verlo o imprimirlo**, o compruebe un SVG en Illustrator antes de enviarlo para que lo editen. VectorCraft también guarda archivos .ai, pero pueden perderse capas y efectos."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "¿Está listo VectorCraft para trabajos remunerados?"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e5630171a58f",
-      "t": "Puede servir para trabajos sencillos en los que entregues un SVG, PNG o PDF. Quienes crean la aplicación aún la consideran una versión inicial, así que guarda copias de seguridad y comprueba el archivo final."
+      "h": "e752b62efc43",
+      "t": "**Empiece con una tarea sencilla que pueda entregar como SVG, PNG o PDF.** VectorCraft aún está en fase alpha, así que guarde copias de seguridad y compruebe el archivo final."
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -265,8 +265,8 @@
       "t": "¿Funciona en un iPad?"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "d6481b03a250",
-      "t": "A diferencia de Illustrator, VectorCraft no tiene aplicación para iPad. Funciona en ordenadores y en navegadores de escritorio."
+      "h": "ecd5f45b442c",
+      "t": "**VectorCraft no tiene app para iPad.** Funciona en ordenadores y en navegadores de escritorio."
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -277,28 +277,28 @@
       "t": "¿Y qué hay de Inkscape?"
     },
     "rev:vectorcraft:qa[5][1]": {
-      "h": "c73c4b226436",
-      "t": "Es una opción gratuita y conocida, con una larga trayectoria y su propia forma de hacer las cosas. Esta guía trata sobre las aplicaciones que puedes obtener y cambiar en Apps & Mods."
+      "h": "b0cb5e4b6ad9",
+      "t": "**Inkscape es otra opción gratuita para dibujar en SVG.** También permite diseños de varias páginas."
     },
     "rev:vectorcraft:qa[5][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "ed5f097da851",
-      "t": "Los creadores de VectorCraft dicen que abre muchos archivos .ai. Algunos pinceles y efectos se convierten en formas simples."
+      "h": "319df4038150",
+      "t": "VectorCraft abre muchos archivos .ai. Algunos pinceles y efectos se convierten en formas simples."
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
-      "h": "d1d1ad133a1b",
-      "t": "Los creadores de VectorCraft advierten de que las capas y los efectos dinámicos pueden cambiar al guardar como .ai."
+      "h": "5d4dc2fd6f0e",
+      "t": "Las capas y los efectos dinámicos pueden cambiar al guardar como .ai."
     },
     "rev:vectorcraft:note:combine-and-cut-shapes": {
       "h": "2a47e9916fdb",
       "t": "Use Pathfinder para unir formas o recortar una con otra."
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "70f00dcb3536",
-      "t": "Los creadores de VectorCraft indican que admite varias mesas de trabajo en un mismo documento."
+      "h": "b3e36dd165eb",
+      "t": "Puede mantener varias mesas de trabajo en un mismo documento."
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",

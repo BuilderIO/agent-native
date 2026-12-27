@@ -389,8 +389,8 @@
       "t": "Öffnet .mmd-Dateien"
     },
     "alt:miro:compat.table.row[1].c[1]": {
-      "h": "9c8e0995e489",
-      "t": "Öffnen Sie einen .mmd-Export aus Miro mit Open MMD file. Das Diagramm wird zur Bearbeitung als Text angezeigt. Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir ausprobiert haben, ließen sich so öffnen. Über einen Link erhält jede Person weiterhin eine eigene Kopie, die sie allein ändern kann."
+      "h": "32691f8566e4",
+      "t": "Öffnen Sie einen Miro-Export im Format .mmd mit „Open MMD file“. Das Diagramm wird zur Bearbeitung als Text dargestellt. Alle 10 veröffentlichten .mmd-Flussdiagramme, die wir ausprobiert haben, ließen sich so öffnen. Über einen Link erhält weiterhin jede Person **eine eigene Kopie, die sie allein bearbeiten kann**."
     },
     "orig:miro:plans": {
       "h": "c16180f45e9a",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:acrobat:lead": {
-      "h": "fbdac9c9e8b8",
-      "t": "Tienes que quitar el nombre de un cliente de un PDF antes de enviarlo para que lo firme. Con un editor gratuito, **¿puedes estar seguro de que el nombre ha desaparecido**?"
+      "h": "a4cd65ea8bc8",
+      "t": "¿Puede una alternativa gratuita a Acrobat **eliminar para siempre el nombre de un cliente de un PDF**, incluso de las descripciones ocultas de las imágenes?"
     },
     "alt:acrobat:overview": {
       "h": "c7ea2925d30b",
@@ -37,8 +37,8 @@
       "t": "**Puedes conservar la página en la que estás.** En Acrobat Pro, puedes recorrer los capítulos de un libro en el panel de marcadores y mantener visible la página actual."
     },
     "alt:acrobat:orig.rev.good[1]": {
-      "h": "2103e495998f",
-      "t": "**Trata los escaneos con cuidado.** La documentación de Adobe indica que Acrobat lee muchos idiomas y señala las palabras de las que no está seguro, para que pueda revisarlas primero."
+      "h": "0c5acb41315e",
+      "t": "**Puede ir directamente a las palabras que hay que revisar.** Acrobat reconoce texto en documentos escaneados en muchos idiomas y señala las palabras sobre las que tiene dudas."
     },
     "alt:acrobat:orig.rev.good[2]": {
       "h": "235a85d26e1f",
@@ -201,12 +201,12 @@
       "t": "**Los pequeños cambios de texto pueden alterar el diseño.** Al sustituir una palabra con la herramienta de línea de comandos de PdfCraft, pueden desplazarse las viñetas y las sangrías de la página."
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].text": {
-      "h": "2b1e6b921ea8",
-      "t": "…PdfCraft me funciona lo bastante bien como para haber cancelado mi suscripción"
+      "h": "f4542893f0fa",
+      "t": "es como adobe acrobat, pero gratis, de código abierto y funciona en linux"
     },
     "alt:acrobat:app:pdfcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Opiniones sobre tiendas de apps de Linux, 2026"
     },
     "alt:acrobat:app:pdfcraft.rev.q[1].text": {
       "h": "370ada0f7eed",

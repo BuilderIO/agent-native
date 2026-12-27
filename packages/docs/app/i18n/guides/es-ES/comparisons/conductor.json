@@ -369,8 +369,8 @@
       "t": "Necesita un equipo remoto"
     },
     "alt:conductor:compat.table.row[1].c[2]": {
-      "h": "2a27535ae084",
-      "t": "Cada proyecto de Emdash contiene un repositorio. Los comandos de configuración van en el archivo de ajustes propio de Emdash, y los archivos .env ya no se copian automáticamente en cada tarea, así que debes indicarlos allí."
+      "h": "c1e17550698e",
+      "t": "Cada proyecto de Emdash contiene un repositorio. Los comandos de configuración deben ir en el archivo de ajustes de Emdash, y **los archivos .env ya no se copian automáticamente en cada tarea**, así que inclúyalos allí."
     },
     "alt:conductor:cred[0].text": {
       "h": "23147733862c",

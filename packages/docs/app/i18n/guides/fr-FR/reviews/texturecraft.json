@@ -61,8 +61,8 @@
       "t": "**Vous pouvez vérifier votre peinture au fur et à mesure.** Sur Mac, un trait sur la texture à plat apparaît sur le modèle 3D, ce qui vous permet de repérer rapidement une marque mal placée."
     },
     "rev:texturecraft:v.good[1]": {
-      "h": "2422f90d79c7",
-      "t": "**Vous pouvez créer une finition sans pinceau.** L’outil en ligne de commande de TextureCraft a combiné matériaux, aplats et masques pour ajouter à un appareil photo une dragonne en cuir, un objectif en verre et des bords métalliques usés."
+      "h": "5aa058b3ad79",
+      "t": "**Vous pouvez créer un rendu sans pinceau.** Les calques et les masques ont donné à notre appareil photo une dragonne en cuir, un objectif en verre et des bords métalliques usés. Nous avons créé ce rendu en ligne de commande."
     },
     "rev:texturecraft:v.good[2]": {
       "h": "692ef45ae19b",
@@ -73,8 +73,8 @@
       "t": "**Vérifiez qu’elle se lance sur votre PC.** Un utilisateur Windows a signalé des plantages au démarrage dans des versions antérieures, avant que les créateurs ne désactivent un contrôle mémoire qu’ils soupçonnaient d’en être la cause."
     },
     "rev:texturecraft:v.bad[1]": {
-      "h": "735a67947730",
-      "t": "**Gardez Painter pour votre bibliothèque de matériaux.** Le guide des fichiers de TextureCraft ne mentionne aucun importateur pour les matériaux SBSAR modifiables d’Adobe."
+      "h": "fe9a2c1131f3",
+      "t": "**Gardez Painter pour votre bibliothèque de matériaux.** Nous n’avons trouvé aucun moyen documenté d’importer les matériaux SBSAR réglables d’Adobe."
     },
     "rev:texturecraft:v.bad[2]": {
       "h": "55d2a9881297",
@@ -241,8 +241,8 @@
       "t": "Puis-je donner un aspect usé aux bords peints ?"
     },
     "rev:texturecraft:story:wear-and-scratches.body": {
-      "h": "96a84942cd76",
-      "t": "**Le générateur d’usure des bords peut faire apparaître le métal sous la peinture sans que vous ayez à tracer chaque bord.** Sur le modèle d’appareil photo, l’outil en ligne de commande de TextureCraft a fait apparaître du nickel le long des bords de l’objectif.\n\nCuisez d’abord le modèle et vérifiez de nouveau la cuisson si le modèle change. Le guide de TextureCraft indique qu’une horloge signale les cartes à mettre à jour.\n\nL’outil Metal Edge Wear d’Adobe utilise lui aussi des cartes cuites pour repérer les bords."
+      "h": "abb65a3aa221",
+      "t": "**Le générateur d’usure des bords peut révéler le métal sous la peinture sans que vous ayez à tracer chaque bord.** Sur notre appareil photo, le masque a révélé le nickel autour des bords de l’objectif.\n\nBaissez d’abord le modèle, puis vérifiez de nouveau le rendu si le modèle change. Repérez l’icône d’horloge à côté des cartes à mettre à jour.\n\nL’outil Metal Edge Wear d’Adobe utilise lui aussi des cartes de rendu pour repérer les bords."
     },
     "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
       "h": "eade9216d864",
@@ -257,8 +257,8 @@
       "t": "Puis-je peindre à la main sur le modèle ?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "04056cad839c",
-      "t": "**Pratique pour placer des marques, mais essayez votre propre stylet avant de vous y fier.** Vous pouvez peindre sur la texture à plat et voir où le trait apparaît sur le modèle.\n\nSur Mac, une coche que nous avons peinte sur la texture à plat est apparue dans les cartes de couleur et de rugosité exportées. Le guide indique que vous pouvez aussi peindre directement sur le modèle, que les traits traversent les coutures et qu’ils n’apparaissent pas au verso.\n\n**La prise en charge du stylet est plus récente que dans Painter.** Les notes de version de TextureCraft décrivent la prise en charge de la pression sur Mac et Linux, mais son guide l’exclut dans les navigateurs de bureau.\n\nUne personne indique qu’il est difficile de modifier la taille du pinceau avec un stylet sans aussi modifier sa dureté. Adobe documente la prise en charge de la pression pour la taille et le flux dans Painter.\n\nNous n’avons testé de tablette dans aucune des deux applications."
+      "h": "17ddcbb93752",
+      "t": "**Pratique pour placer des marques, mais essayez votre propre stylet avant de vous y fier.** Vous pouvez peindre sur la texture à plat et voir où le trait apparaît sur le modèle.\n\nSur Mac, une coche peinte sur la texture à plat est apparue dans les cartes de couleur et de rugosité exportées. TextureCraft explique aussi comment peindre directement sur le modèle à travers les coutures, sans marquer l’arrière.\n\n**La prise en charge du stylet est plus récente que dans Painter.** Les notes de version de TextureCraft indiquent que la pression est prise en charge sur Mac et Linux, mais son guide l’exclut des navigateurs de bureau.\n\nUne personne indique qu’il est difficile de modifier la taille du pinceau avec un stylet sans changer aussi sa dureté. Adobe documente la prise en charge de la pression pour la taille et le flux dans Painter.\n\nNous n’avons testé de tablette dans aucune des deux applications."
     },
     "rev:texturecraft:story:painting-by-hand.img[0].alt": {
       "h": "cf92c8009750",
@@ -325,8 +325,8 @@
       "t": "Claude ou un autre agent d’IA peut-il réaliser la texturation ?"
     },
     "rev:texturecraft:qa[3][1]": {
-      "h": "7a1b0a6b4ad4",
-      "t": "**Un agent peut cuire des cartes, ajouter des calques, peindre et exporter.** Nous avons utilisé l’outil en ligne de commande de TextureCraft pour texturer l’appareil photo sans agent. Adobe documente les scripts Python pour Painter."
+      "h": "5a4baeff5bc3",
+      "t": "**Un agent peut générer des cartes, ajouter des calques, peindre et exporter.** Nous avons texturé l’appareil photo sans agent, donc nous n’avons pas vérifié dans quelle mesure il gère cette tâche. Adobe documente les scripts Python pour Painter."
     },
     "rev:texturecraft:qa[3][2]": {
       "h": "ad745ab45ae5",
@@ -381,24 +381,24 @@
       "t": "TextureCraft affiche le réglage OpenColorIO, mais ne permet pas de l’utiliser."
     },
     "rev:texturecraft:note:pen-pressure": {
-      "h": "5845091fe02b",
-      "t": "Adobe documente la prise en charge de la pression pour la taille et le débit du pinceau. Dans TextureCraft, les navigateurs de bureau ne prennent pas en charge la pression du stylet. Les applications Mac et Linux l’ont ajoutée dans la version 0.7.3. Nous n’avons pas testé de stylet."
+      "h": "7da4e484ef4f",
+      "t": "Adobe documente la prise en charge de la pression pour la taille et le flux du pinceau. Dans TextureCraft, les navigateurs de bureau ne prennent pas en charge la pression du stylet. Les applications Mac et Linux la prennent en charge. Nous n’avons pas essayé de stylet."
     },
     "rev:texturecraft:note:alembic-models": {
       "h": "3b125d0159bb",
       "t": "Adobe documente l’importation de maillages Alembic. Painter et TextureCraft importent une seule image. TextureCraft exclut les anciens fichiers HDF5. On ne sait pas si Painter ouvre cet ancien format."
     },
     "rev:texturecraft:note:layer-masks": {
-      "h": "90a2129bfeeb",
-      "t": "Utilisez un masque pour limiter un calque à une partie du modèle. Dans l’outil en ligne de commande de TextureCraft, un masque a permis de garder le cuir sous la partie supérieure métallique de la caméra."
+      "h": "f19002f3abb6",
+      "t": "Utilisez un masque pour limiter un calque à une partie du modèle. Sur notre appareil photo, un masque a maintenu le cuir sous la partie supérieure en métal."
     },
     "rev:texturecraft:note:smart-materials": {
-      "h": "4c904d76b510",
-      "t": "Adobe documente un générateur Metal Edge Wear. L’outil en ligne de commande de TextureCraft a utilisé un masque d’usure des arêtes pour faire apparaître le nickel autour de l’objectif."
+      "h": "e1d40e0a39e8",
+      "t": "Painter propose Metal Edge Wear. Dans TextureCraft, un masque d’usure des bords a révélé le nickel autour de l’objectif."
     },
     "rev:texturecraft:note:mesh-map-baking": {
-      "h": "25a4fc794352",
-      "t": "La cuisson enregistre des détails comme la courbure d’une surface, afin qu’un masque puisse suivre ses contours. Le modèle de caméra a été cuit avec l’outil en ligne de commande de TextureCraft."
+      "h": "e150e6dfa3c8",
+      "t": "Le baking enregistre des détails comme la courbure d’une surface, afin qu’un masque puisse suivre ses bords. Nous avons effectué le baking de l’appareil photo avant d’ajouter l’usure aux bords."
     },
     "rev:texturecraft:note:export-presets": {
       "h": "849cce6a2f13",

@@ -149,7 +149,8 @@ export const superProductivity: AppGuide = {
     {
       kind: "story",
       id: "integrations-and-focus",
-      heading: "How well does it handle focus sessions, shortcuts and issue trackers?",
+      heading:
+        "How well does it handle focus sessions, shortcuts and issue trackers?",
       blocks: [
         {
           text: [

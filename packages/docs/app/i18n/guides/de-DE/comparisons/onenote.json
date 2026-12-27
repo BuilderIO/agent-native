@@ -353,8 +353,8 @@
       "t": "Keine bearbeitbare Rücksendung gefunden"
     },
     "alt:onenote:compat.table.row[0].c[2]": {
-      "h": "74b0704d62f1",
-      "t": "Der Import meldete fehlende Bilder oder Dateien in zwei Notizbüchern. In dem geöffneten saßen Unterstriche und Hervorhebungen auf beiden geprüften Seiten etwa zwei Zeilen über ihren Wörtern."
+      "h": "753d1b492eb5",
+      "t": "Beim Import wurden fehlende Bilder oder Dateien in zwei Notizbüchern gemeldet. In dem Notizbuch, das wir geöffnet haben, **lagen Unterstreichungen und Markierungen auf beiden geprüften Seiten etwa zwei Zeilen über den zugehörigen Wörtern**."
     },
     "alt:onenote:compat.table.row[1].c[0]": {
       "h": "f6ef148414de",

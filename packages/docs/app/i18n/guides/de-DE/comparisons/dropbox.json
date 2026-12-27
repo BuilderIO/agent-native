@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "19f568c2516f",
-      "t": "Speichern Sie ein Foto in Dropbox, können Sie es überall öffnen oder einem Kunden einen Link schicken. Auch kostenlose Apps können Ihre Dateien synchronisieren, **aber jemand muss die Online-Kopie am Laufen halten.**"
+      "h": "cd1703bacba7",
+      "t": "**Kann eine kostenlose App Dropbox ersetzen, ohne dass Sie Ihre Freigabelinks und Ihre Online-Kopie verlieren?** Mit Syncthing übertragen Ihre Computer Dateien direkt untereinander. Beide müssen dafür gleichzeitig online sein."
     },
     "alt:dropbox:overview": {
       "h": "7cff3a0b7a54",
@@ -313,8 +313,8 @@
       "t": "Kann Syncthing Ihre Sicherung ersetzen?"
     },
     "alt:dropbox:app:syncthing.rev.qa[1].a": {
-      "h": "cc35157bff3a",
-      "t": "**Nein, und ein Fehler kann reisen.** Ein Löschen kann sich auf Ihre anderen Geräte ausbreiten, und nichts wie Dropboxs 30-Tage-Wiederherstellung existiert, bis Sie die Dateiversionierung für jeden Ordner einschalten. Behalten Sie auch eine separate Sicherung."
+      "h": "c993cbbbb8d8",
+      "t": "**Nein, und ein Fehler kann sich übertragen.** **Eine Löschung kann sich auf Ihre anderen Geräte ausbreiten**, und eine Wiederherstellung wie bei Dropbox mit einer Frist von 30 Tagen gibt es erst, wenn Sie die Dateiversionierung für jeden Ordner aktivieren. Erstellen Sie außerdem ein separates Backup."
     },
     "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
       "h": "ae2fabfc9216",

@@ -41,8 +41,8 @@
       "t": "**Die Edition, die Get installiert, schaltet Zeitpläne und Chat-Apps aus. Der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
     },
     "rev:openclaw:takeaway": {
-      "h": "419d3e40a296",
-      "t": "**Wählen Sie die vollständige Version von OpenClaw, wenn Sie wiederkehrende Aufgaben selbst verwalten möchten.** Probieren Sie eine Routine aus und prüfen Sie die Abrechnung, bevor Sie weitere hinzufügen.\n\n**Bleiben Sie bei Manus, wenn die Arbeit weiterlaufen soll, während Ihr Laptop im Ruhezustand ist** und Sie keinen anderen Computer haben, den Sie eingeschaltet lassen können. In der Anleitung wird erklärt, wie Aufgaben in der Cloud ausgeführt werden."
+      "h": "bc9de631cc84",
+      "t": "**Wählen Sie die Vollversion von OpenClaw, wenn Sie wiederkehrende Aufgaben selbst verwalten möchten.** Probieren Sie eine Routine aus und prüfen Sie die Rechnung, bevor Sie weitere hinzufügen.\n\n**Bleiben Sie bei Manus, wenn die Arbeit weiterlaufen soll, während Ihr Laptop im Ruhezustand ist** und Sie keinen anderen Computer eingeschaltet lassen können. Manus führt die Aufgaben in der Cloud aus."
     },
     "rev:openclaw:feedback": {
       "h": "c82eea3608d0",
@@ -65,8 +65,8 @@
       "t": "**Die Vollversion kann Updates an Chat-Apps senden.** OpenClaw dokumentiert Verbindungen zu WhatsApp, iMessage und Discord."
     },
     "rev:openclaw:v.good[1]": {
-      "h": "83442c2e0078",
-      "t": "**Sie entscheiden, wo das Modell läuft.** OpenClaws Anleitung behandelt Modelle, die auf Ihrem eigenen Computer laufen, und solche, die ein Anbieter für Sie hostet."
+      "h": "b89af00ab0f0",
+      "t": "**Sie entscheiden, wo das Modell ausgeführt wird.** Modelle können auf Ihrem eigenen Computer oder bei einem Anbieter Ihrer Wahl laufen."
     },
     "rev:openclaw:v.good[2]": {
       "h": "45f59c2c2ca2",
@@ -157,8 +157,8 @@
       "t": "Muss neu eingerichtet werden"
     },
     "rev:openclaw:compat.table.row[2].c[1]": {
-      "h": "8de8d1964c77",
-      "t": "Verbinden Sie Konten erneut und richten Sie Zeitpläne wieder ein. In der Agent-Native-Version sind Zeitpläne und Chat-Apps deaktiviert."
+      "h": "0aa5fa2dbb79",
+      "t": "**Verbinden Sie Konten erneut und richten Sie Zeitpläne wieder ein**; die Agent-Native-Version deaktiviert Zeitpläne und Chat-Apps."
     },
     "rev:openclaw:story:research.heading": {
       "h": "6ff2876045f4",
@@ -169,8 +169,8 @@
       "t": "**Fakten kann es zusammentragen, doch für deren Präsentation eignet sich Manus besser.** Ein Beispiel in der OpenClaw-Dokumentation vergleicht die Kosten für einen Besuch in zwei Städten und verfolgt anschließend die Flugpreise."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
-      "h": "983f0fd1a102",
-      "t": "In Manus’ Anleitung wird gezeigt, wie Sie Folien in der App bearbeiten. Einen ähnlichen Editor konnten wir in der OpenClaw-Anleitung nicht finden."
+      "h": "56a8fd8ab9f3",
+      "t": "Manus bietet Editoren für Folien und Websites direkt auf dem Bildschirm. In OpenClaw haben wir keinen vergleichbaren visuellen Editor gefunden."
     },
     "rev:openclaw:story:research.b[2].img[0].alt": {
       "h": "90cd7585fb80",
@@ -261,8 +261,8 @@
       "t": "Mit Full access kann der Assistent Dateien ändern und Befehle ausführen, ohne nachzufragen. **Wählen Sie „Read only“, um die Dateifunktionen auf das Lesen zu beschränken und Änderungen auszuschließen.**"
     },
     "rev:openclaw:story:permissions.b[1].t[0]": {
-      "h": "ca0d99453d40",
-      "t": "**„Ask me“ erlaubt weiterhin einige Änderungen.** Laut OpenClaw-Anleitung kann es Dateien im Arbeitsordner bearbeiten und bereits von Ihnen erlaubte Befehle ausführen."
+      "h": "015a8f7e7083",
+      "t": "**„Ask me“ erlaubt weiterhin einige Änderungen.** Damit können Dateien im Arbeitsordner bearbeitet und bereits erlaubte Befehle ausgeführt werden."
     },
     "rev:openclaw:story:permissions.b[2].t[0]": {
       "h": "c3438ddd3881",

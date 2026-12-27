@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode**는 무료 모델과 여러 제공업체 중에서 선택할 수 있습니다. **Codex CLI**는 지원되는 ChatGPT 요금제, API 크레딧 또는 로컬 모델을 사용할 수 있습니다."
+      "h": "aa2d8d427eca",
+      "t": "Claude Code는 Anthropic의 모델과 구독에 묶여 있습니다. **무료 대안에서 원하는 모델을 선택해 같은 코딩 작업을 할 수 있을까요?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -357,8 +357,8 @@
       "t": "되돌리려면 Git 프로젝트가 필요합니다"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "폴더에 두 파일이 모두 있으면 OpenCode는 AGENTS.md를 사용하며, Claude Agent 모드에서는 Claude Code 지침을 건너뜁니다. 되돌리기는 무시된 파일과 2 MB가 넘는 새 파일을 건너뜁니다."
+      "h": "9efc7f6faa15",
+      "t": "폴더에 두 파일이 모두 있으면 OpenCode는 AGENTS.md를 사용하며, Claude Agent 모드에서는 Claude Code 안내를 건너뜁니다. 실행 취소는 무시된 파일과 **2 MB가 넘는 새 파일**을 건너뜁니다."
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Codex CLI 이미지: 앞선 시도는 실패했고, 한 번은 코드가 망가졌습니다."
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Code는 월 $20 또는 연 $200인 Claude Pro와 $100 및 $200 요금제에 포함됩니다. API 계정은 사용량에 따라 요금을 냅니다. 2026년 12월 확인."
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Claude Code 대안 보기"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "가운데에는 TypeScript 파일이 열려 있고, 오른쪽 Claude Code 대화창에는 테스트 파일을 작성한 내용이 보이는 VS Code"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "터미널에서 Claude Code를 실행한 모습. 한 세션은 입력을 기다리고, 한 세션은 작업 중이며, 두 세션은 완료됨"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "Google 모델을 사용해 터미널에서 작업할 때"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude Code와 Codex CLI는 막상막하였습니다. 두 앱 모두 200개 파일을 읽을 때 OpenCode보다 약 19초 빨랐지만, 검색 속도는 세 앱 모두 비슷했습니다. 스크립트로 만든 응답에는 AI 모델이 생각하는 시간이 포함되지 않습니다."
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "스크립트로 만든 터미널 작업 3개의 앱 자체 소요 시간입니다. 각 작업은 3회씩 진행했습니다. AI 모델은 실행하지 않았습니다."
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "2026년 12월 25일, M4 칩, 10코어, 16 GB 메모리를 탑재하고 macOS 26.6.2를 실행하는 동일한 Mac mini에서 터미널로 Codex CLI 0.180.0, Claude Code 2.1.355, OpenCode 2.6.7을 차례로 실행했습니다. 각 앱은 3회씩 실행했고, 제외한 결과는 없습니다. 각 앱은 VS Code의 TypeScript 파일 40개를 전부 읽고, 각 파일의 저작권 표시 줄 하나에 “and contributors”를 추가한 뒤, git diff --stat을 실행해 변경 사항을 합산했습니다. 추가 작업 2개에서는 각 앱이 다른 VS Code 파일 200개를 한 번에 하나씩 전부 읽고, Git 소스 코드에서 같은 문구 100개를 20개씩 5회에 나누어 검색했습니다. 검색 결과는 예상 일치 항목 1,066개와 대조했습니다. 이 배치 크기는 일반적인 개별 코딩 요청보다 큽니다. 각 실행에서는 새 프로필과 프로젝트 사본을 사용했습니다. Return 키를 누른 순간부터 마지막 응답이 끝날 때까지 시간을 쟀습니다. 같은 Mac에 있는 서버가 스크립트로 만든 응답을 보냈습니다. 각 앱이 응답을 기다린 시간은 측정 시간에서 뺐습니다. 매번 새 프로필로 시작했기 때문에 Claude Code의 플러그인 목록 자동 다운로드를 껐습니다. 모든 앱에서 1초 미만이 걸리는 작업은 제외하고, 가장 빠른 앱보다 0.1초 이내로 느린 앱은 추가 대기 시간만 계산해 최고 점수를 줍니다."
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "앱을 시작하거나 프롬프트를 입력하는 시간은 재지 않았습니다. 실제 AI 모델을 사용하면 응답을 기다리는 시간도 듭니다. 실제 코딩 작업에서 얼마나 시간을 절약할 수 있는지는 측정하지 않았습니다. 이 테스트로는 모델 응답의 속도나 품질을 알 수 없습니다. Codex CLI는 나머지 두 앱 뒤에 측정했고, 세 앱의 등급을 모두 다시 계산했습니다. 그 결과 Claude Code의 점수는 100에서 99로 내려갔습니다."
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 결과"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "대규모 편집에서 모든 변경 사항을 실행 취소할 수 있나요?"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**대규모 편집을 넘기기 전에 커밋하세요.** OpenCode는 실행 취소에 Git이 필요하다고 안내하며, 무시된 파일과 2 MB가 넘는 새 파일은 건너뜁니다. Anthropic은 Claude Code가 셸 명령으로만 이루어진 변경 사항과 도우미 에이전트가 편집한 내용 대부분을 놓칠 수 있다고 설명합니다."
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "OpenCode 터미널 앱에서 파일을 변경한 모습. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시되고 아래에는 테스트 5개 통과가 보임"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Code 데스크톱 앱에서 파일별 변경 사항을 보여주는 모습. 삭제된 줄은 빨간색, 추가된 줄은 초록색으로 표시됨"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCode 데스크톱 앱"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Code 데스크톱 앱"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "OpenCode의 실행 취소 방식"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Claude Code의 실행 취소 방식"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode 자체 이미지"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Code 자체 이미지"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**세 앱 모두 프로젝트 지침, 권한, 스킬, 보조 에이전트를 지원합니다.** Claude Code와 OpenCode는 되돌릴 수 있는 범위를 설명하며, Codex CLI에는 파일 편집 되돌리기 기능이 없습니다. OpenCode는 더 많은 모델 제공업체를 지원합니다. Anthropic은 컴퓨터가 꺼져 있어도 Claude Code의 예약 작업을 실행할 수 있고, Codex CLI는 Codex Cloud에서 세션을 열 수 있습니다."
+      "h": "c5268cc69851",
+      "t": "**세 앱 모두 프로젝트 안내, 권한, 스킬, 도우미 에이전트를 지원합니다.** Claude Code와 OpenCode는 실행 취소 범위의 제한을 안내하며, Codex CLI에는 파일 편집 실행 취소 기능이 없습니다.\n\nOpenCode는 더 많은 모델 제공업체를 지원합니다. Anthropic은 컴퓨터가 꺼져 있어도 Claude Code의 예약 작업을 실행할 수 있고, Codex CLI에서는 Codex Cloud에서 세션을 열 수 있습니다."
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",
