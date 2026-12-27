@@ -1,5 +1,6 @@
 import type { GuideData } from "./types";
 
+// i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 export const wisprFlow: GuideData = {
   slug: "wispr-flow",
   grid: {
@@ -7,7 +8,7 @@ export const wisprFlow: GuideData = {
     rows: [
       {
         id: "dictation-anywhere",
-        name: "Dictates into any app", // i18n-ignore: English guide source for localized bundles.
+        name: "Dictates into any app",
         values: ["verified", "verified", "verified", "verified"],
         sources: [
           "https://wisprflow.ai/pricing",
@@ -19,7 +20,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "offline",
-        name: "Works offline", // i18n-ignore: English guide source for localized bundles.
+        name: "Works offline",
         values: ["missing", "verified", "verified", "verified"],
         sources: [
           "https://wisprflow.ai/data-controls",
@@ -31,7 +32,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "cleanup",
-        name: "Removes filler words and fixes punctuation", // i18n-ignore: English guide source for localized bundles.
+        name: "Removes filler words and fixes punctuation",
         values: ["partial", "partial", "unknown", "partial"],
         sources: [
           "https://wisprflow.ai/data-controls",
@@ -43,7 +44,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "vocabulary",
-        name: "Learns your names", // i18n-ignore: English guide source for localized bundles.
+        name: "Learns your names",
         values: ["verified", "verified", "unknown", "verified"],
         sources: [
           "https://wisprflow.ai/data-controls",
@@ -55,7 +56,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "translate",
-        name: "Dictate in one language, paste in another", // i18n-ignore: English guide source for localized bundles.
+        name: "Dictate in one language, paste in another",
         values: ["unknown", "unknown", "unknown", "verified"],
         sources: [
           "https://wisprflow.ai/pricing",
@@ -67,7 +68,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "repaste",
-        name: "Pastes your last dictation again", // i18n-ignore: English guide source for localized bundles.
+        name: "Pastes your last dictation again",
         values: ["unknown", "verified", "unknown", "unknown"],
         sources: [
           "https://wisprflow.ai/pricing",
@@ -79,7 +80,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "phones",
-        name: "Runs on iPhone or Android", // i18n-ignore: English guide source for localized bundles.
+        name: "Runs on iPhone or Android",
         values: ["verified", "missing", "missing", "missing"],
         sources: [
           "https://wisprflow.ai/pricing",
@@ -91,7 +92,7 @@ export const wisprFlow: GuideData = {
       },
       {
         id: "open-source",
-        name: "Open source", // i18n-ignore: English guide source for localized bundles.
+        name: "Open source",
         values: ["missing", "verified", "verified", "verified"],
         sources: [
           "https://wisprflow.ai/pricing",
@@ -107,7 +108,7 @@ export const wisprFlow: GuideData = {
     "**All three free apps dictate on your own computer; Wispr Flow dictates in its cloud.** What you give up is the phone apps, and what you gain is offline dictation with no weekly allowance.",
   feedback: [
     {
-      name: "Wispr Flow", // i18n-ignore: English guide source for localized bundles.
+      name: "Wispr Flow",
       love: "**Dictation in any app, formatted for where you are.** Wispr Flow uses the app name and surrounding textbox to shape its output.",
       miss: "**Cloud-only, with training on by default.** Transcription always happens in the cloud, and model improvement is on for Free and Pro until you switch it off.",
       takeaway:
