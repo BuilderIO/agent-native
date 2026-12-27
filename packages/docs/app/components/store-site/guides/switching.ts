@@ -22,11 +22,6 @@ type Status = Extract<FileCell, object>["status"];
 const cell = (status: Status, text: string): FileCell => ({ status, text });
 /** An untested item is a gap, never a zero and never “doesn’t apply”. */
 const untested = cell("unknown", "Not tested");
-const allUntested = (apps: string[], items: string[]) =>
-  items.map((bring) => ({
-    bring,
-    results: Object.fromEntries(apps.map((id) => [id, untested])),
-  }));
 
 const evidence =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/";
@@ -136,16 +131,42 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Full Chrome profile moves haven’t been verified here.** Bookmarks, history, logins and extensions are all untested.",
-    rows: allUntested(
-      ["brave", "zen"],
-      ["Bookmarks", "History", "Logins", "Extensions"],
-    ),
+    lead: "**Brave brought our test bookmarks across, but not our test history.** We tried made-up Chrome data in Brave. Zen is untested.",
+    rows: [
+      {
+        bring: "Bookmarks",
+        results: {
+          brave: cell("verified", "All arrived, with folders"),
+          zen: untested,
+        },
+      },
+      {
+        bring: "History",
+        results: {
+          brave: cell("partial", "Offered; ours didn’t arrive"),
+          zen: untested,
+        },
+      },
+      {
+        bring: "Logins",
+        results: {
+          brave: cell("missing", "Not offered; use a file"),
+          zen: untested,
+        },
+      },
+      {
+        bring: "Extensions",
+        results: {
+          brave: cell("partial", "Web Store ones, per Brave’s code"),
+          zen: untested,
+        },
+      },
+    ],
     checked: [
       {
         app: "brave",
         note: [
-          "Brave’s guides say it imports Chrome bookmarks and you can install extensions from the Chrome Web Store. We haven’t tested the import. We haven’t checked whether installed extensions or their settings transfer.",
+          "We imported made-up data from Chrome 159 into Brave 1.101.68. All three bookmarks arrived with their folders. History was offered, but none of our four entries arrived. Passwords weren’t offered, and our unpacked test extensions didn’t move. Brave’s code imports Chrome Web Store extensions, which we didn’t try.",
         ],
       },
     ],
