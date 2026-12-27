@@ -181,6 +181,11 @@ export const deckcraft: AppGuide = {
           src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp",
           alt: "The NASA deck as a grid of thumbnails in DeckCraft",
         },
+        {
+          label: "Re-wrapped text in the web editor",
+          src: "/store-preview/guides/powerpoint/nasa-reflow-deckcraft.webp",
+          alt: "Slide 7 of the NASA deck in DeckCraft's web editor, with the heading and bullets re-wrapped and still readable",
+        },
       ],
       credit: [
         ...creditParts([works.expandingOurView]),
