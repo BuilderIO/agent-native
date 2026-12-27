@@ -44,7 +44,7 @@ export const acrobatAlternatives: AlternativesGuide = {
         "Finding every mention of a name in a book was straightforward. Removing just the name took more care.",
       good: [
         "**You can keep your place.** In Acrobat Pro, you can browse a book’s chapters in the bookmarks panel with the current page still in view.",
-        "**It’s careful with scans.** Adobe’s documentation says Acrobat reads many languages and points out the words it wasn’t sure of, so you can check those first.",
+        "**You can go straight to the words that need checking.** Acrobat recognizes text in scans in many languages and flags words it’s unsure about.",
         "**One search can mark a whole book for redaction.** Acrobat found every mention of “Etna”, including a label on a photo.",
       ],
       bad: [

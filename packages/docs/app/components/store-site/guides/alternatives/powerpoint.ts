@@ -226,7 +226,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         intro:
           "Open Slide makes most sense if you already work with Claude Code or Codex, and its AI side needs the terminal version, not the one Get installs.",
         good: [
-          "**You can hand over a list of edits at once.** Open Slide’s documentation says that in the terminal version you pin notes to slides and your agent works through them together.",
+          "**You can hand over a list of edits at once.** In the terminal version, pin notes to the slides you want changed and your agent can work through them together.",
           "**Your notes stay in view.** The presenter window shows your speaker notes while you present.",
           "**A finished deck can be a web page.** Put it on any web host and send a link, so nobody needs PowerPoint to see it.",
         ],
