@@ -316,15 +316,7 @@
       "h": "dc61d210b76f",
       "t": "**Sí.** Coloca el título encima del clip en la línea de tiempo y aparecerá sobre el vídeo."
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
-    },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
       "h": "ed5c18af1608",
       "t": "Funcionó al exportar desde la línea de comandos. No lo hemos probado en la edición que instalas con Get."
     },
@@ -519,6 +511,14 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
     }
   }
 }

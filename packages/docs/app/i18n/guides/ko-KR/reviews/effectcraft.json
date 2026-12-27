@@ -316,15 +316,7 @@
       "h": "dc61d210b76f",
       "t": "**네.** 타임라인에서 제목을 클립 위에 놓으면 영상 위에 표시돼요."
     },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft에서 노을 지는 항구 그림 위에 흰색 타이틀이 표시된 모습. 타임라인에서는 harbor.mp4 위에 타이틀 레이어가 있습니다"
-    },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**다른 동영상 편집기에 제목을 추가하려면 ProRes 4444로 저장하세요.** 배경의 투명도가 유지됩니다."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
       "h": "ed5c18af1608",
       "t": "명령줄에서 내보냈을 때는 잘 작동했습니다. Get으로 설치하는 버전에서는 아직 시도해 보지 않았습니다."
     },
@@ -519,6 +511,14 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "EffectCraft에 북극 노르웨이에 관한 영상이 열려 있다. 눈 덮인 강 위로 Arctic Norway라는 글자가 한 글자씩 나타나고, 아래에는 더 작은 문장이 서서히 나타나며, 이후 재생 헤드가 처음 위치로 돌아온다."
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**다른 동영상 편집기에 제목을 추가하려면 ProRes 4444로 저장하세요.** 배경의 투명도가 유지됩니다."
     }
   }
 }
