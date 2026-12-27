@@ -317,7 +317,7 @@ export const pdfcraft: AppGuide = {
     "trusted-timestamps":
       "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":
-      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. We couldn’t finish checking signatures in Acrobat Pro.",
+      "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures. We couldn’t sign the PDF in Acrobat Pro because creating a digital ID required a password, which we didn’t enter.",
   },
   reports: [
     {
