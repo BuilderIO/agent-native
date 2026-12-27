@@ -5,8 +5,8 @@
       "t": "Reseña de Squoosh: ¿Puede sustituir a TinyPNG en 2027?"
     },
     "rev:squoosh:edition": {
-      "h": "3bcc34a5467d",
-      "t": "Diciembre de 2026 · aplicación web Squoosh"
+      "h": "72f2560678de",
+      "t": "Revisado en diciembre de 2026"
     },
     "rev:squoosh:intro": {
       "h": "ed720687c3e6",
@@ -41,8 +41,8 @@
       "t": "Funciones"
     },
     "rev:squoosh:tradeoff": {
-      "h": "eddbf5c70fe2",
-      "t": "Squoosh le permite controlar la calidad, las dimensiones y el formato. **TinyPNG también puede quitar fondos y comprimir imágenes al añadirlas a WordPress.**"
+      "h": "4f8e647d8d98",
+      "t": "**Squoosh te permite elegir entre reducir el tamaño y conservar el detalle.** Puedes cambiar la calidad, las dimensiones y el formato mientras comparas ambas imágenes.\n\nTinyPNG también puede quitar fondos y comprimir imágenes al añadirlas a WordPress."
     },
     "rev:squoosh:takeaway": {
       "h": "41c217d5cdf8",
@@ -137,8 +137,8 @@
       "t": "Depende del navegador"
     },
     "rev:squoosh:compat.table.row[0].c[1]": {
-      "h": "5a3bbfacadcc",
-      "t": "Squoosh depende del navegador para abrir fotos HEIC. Si una foto no se abre en Chrome, pruebe con Safari antes de convertirla a JPEG."
+      "h": "ed3be893fd1f",
+      "t": "Squoosh depende de tu navegador para abrir fotos HEIC. Si una foto no se abre en Chrome, **prueba Safari antes de convertirla a JPEG**."
     },
     "rev:squoosh:compat.table.row[1].c[0]": {
       "h": "7ccad76b0c81",
@@ -153,8 +153,8 @@
       "t": "OxiPNG/WebP conservan la transparencia"
     },
     "rev:squoosh:compat.table.row[2].c[1]": {
-      "h": "521d4932a230",
-      "t": "JPEG no puede conservar un fondo transparente. Si Reduce palette está activado, compruebe los bordes y los colores antes de guardar."
+      "h": "f88e31f0e954",
+      "t": "**JPEG no puede conservar un fondo transparente**. Si Reduce palette está activado, comprueba los bordes y los colores antes de guardar."
     },
     "rev:squoosh:story:quality.heading": {
       "h": "1e5ec8d296b9",
@@ -245,8 +245,8 @@
       "t": "¿Squoosh es realmente gratis?"
     },
     "rev:squoosh:qa[0][1]": {
-      "h": "e1ecc7b16199",
-      "t": "Sí. La aplicación web es gratuita, el código es de código abierto y no necesita una cuenta."
+      "h": "83e813f13788",
+      "t": "**Squoosh es gratis y no requiere cuenta.** Su código es de código abierto."
     },
     "rev:squoosh:qa[0][2]": {
       "h": "a4556b38a168",
@@ -269,8 +269,8 @@
       "t": "¿Puedo usar Squoosh sin conexión a Internet?"
     },
     "rev:squoosh:qa[2][1]": {
-      "h": "9f93403a0fd4",
-      "t": "Sí, una vez que lo haya usado en línea en ese navegador. También puede instalarlo desde el navegador para que se abra en su propia ventana."
+      "h": "b775f16cb0df",
+      "t": "**Abre Squoosh online una vez** en el navegador que vayas a usar sin conexión. También puedes instalarlo desde el navegador para que se abra en su propia ventana."
     },
     "rev:squoosh:qa[2][2]": {
       "h": "578f4c40513c",
@@ -281,8 +281,8 @@
       "t": "¿Squoosh sigue recibiendo actualizaciones?"
     },
     "rev:squoosh:qa[3][1]": {
-      "h": "1f33ed495043",
-      "t": "El código principal de Squoosh se modificó por última vez en agosto de 2024. Si necesita un formato concreto, compruebe que funciona en su navegador antes de cambiarse."
+      "h": "d1734a86cbe3",
+      "t": "El código principal de Squoosh **se modificó por última vez en agosto de 2024**. Si necesitas un formato concreto, comprueba que funciona en tu navegador antes de cambiarte."
     },
     "rev:squoosh:qa[3][2]": {
       "h": "33bf9b165093",
@@ -293,8 +293,8 @@
       "t": "¿Debería guardar mi foto como WebP o AVIF?"
     },
     "rev:squoosh:qa[4][1]": {
-      "h": "2c911754f85e",
-      "t": "Compara WebP en un lado y AVIF en el otro. Revisa los detalles finos antes de elegir el archivo más pequeño."
+      "h": "0057f7c923ec",
+      "t": "**Compara WebP y AVIF en paralelo.** Comprueba los detalles antes de elegir el archivo más pequeño."
     },
     "rev:squoosh:qa[4][2]": {
       "h": "5e5158a9ebb4",
@@ -329,12 +329,12 @@
       "t": "Un usuario dice que **la cantidad de ajustes puede resultar abrumadora**."
     },
     "rev:squoosh:rep:fb[1].q[0].text": {
-      "h": "e8c69a5f97e5",
-      "t": "¡Me encanta squoosh! Es una de las pocas PWA que he instalado y que realmente uso con regularidad."
+      "h": "dfd90e783304",
+      "t": "squoosh está bastante bien si quieres reducir el tamaño al máximo o comparar distintos formatos"
     },
     "rev:squoosh:rep:fb[1].q[0].source": {
-      "h": "c129f189b2ed",
-      "t": "Hacker News, 2025"
+      "h": "851acb668940",
+      "t": "Foro de Blocs, 2025"
     },
     "rev:squoosh:rep:fb[1].q[1].text": {
       "h": "47b94da9e95a",

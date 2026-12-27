@@ -5,8 +5,8 @@
       "t": "Reseña de NoteCraft: ¿puede sustituir a OneNote?"
     },
     "rev:notecraft:edition": {
-      "h": "ec8d5f8dc84d",
-      "t": "Probado en diciembre de 2026 · NoteCraft 0.0.42 en un Mac (también funciona en Windows y Linux, y tiene una versión de prueba para Android)"
+      "h": "7636bba034b8",
+      "t": "Revisado en diciembre de 2026 · Mac (también disponible para Windows y Linux, con una versión de prueba para Android)"
     },
     "rev:notecraft:intro": {
       "h": "da72f21762ab",
@@ -33,8 +33,8 @@
       "t": "En un Mac, las secciones de colores separan las páginas. Los resultados de búsqueda permanecen junto a la página abierta para que pueda seguir un tema entre varios blocs de notas."
     },
     "rev:notecraft:snag": {
-      "h": "f1ea697d54bb",
-      "t": "Guarde una segunda copia si usa NoteCraft en Agent-Native. El menú File se bloqueó, no se pudo exportar el bloc de notas y, al eliminar una página o sección, apareció un error de la papelera de reciclaje."
+      "h": "cfc2d13a45fa",
+      "t": "Guarde una copia de seguridad fuera de Agent-Native. No pudimos exportar un cuaderno, el menú File se bloqueó y, al eliminar una página o una sección, apareció un error de la papelera. El menú File funcionó en la versión web más reciente."
     },
     "rev:notecraft:comparison": {
       "h": "5697d03daef4",
@@ -153,8 +153,8 @@
       "t": "Qué se importa"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "ef6a825ea637",
-      "t": "Compruebe las páginas que le importen, sobre todo las imágenes y la escritura a mano, antes de confiar en un bloc de notas importado."
+      "h": "084477145b95",
+      "t": "**Compruebe las imágenes y la escritura a mano** de las páginas que utiliza antes de guardar los originales."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,8 +169,8 @@
       "t": "5 de 5 convertidos"
     },
     "rev:notecraft:compat.table.row[0].c[1]": {
-      "h": "64b7e2105ba7",
-      "t": "Compruebe las imágenes y las marcas de bolígrafo después de importar. La herramienta para Mac avisó de que faltaban imágenes o archivos en dos de los cinco blocs de notas. Dos blocs de notas tenían más de 1,000 imágenes cada uno. Abrimos un bloc de notas en la aplicación para Mac. En las dos páginas que comprobamos, las marcas de bolígrafo aparecían unas dos líneas demasiado arriba."
+      "h": "029708ba6d49",
+      "t": "Compruebe las imágenes y los trazos del lápiz después de importar. La herramienta para Mac señaló **imágenes o archivos que faltaban** en dos de los cinco cuadernos. Dos cuadernos tenían más de 1,000 imágenes cada uno. Abrimos un cuaderno en la app para Mac. En las dos páginas que comprobamos, los trazos del lápiz aparecían unas dos líneas demasiado arriba."
     },
     "rev:notecraft:compat.table.row[1].c[0]": {
       "h": "12698ce1ea5c",
@@ -185,16 +185,16 @@
       "t": "No encontramos ninguna"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
-      "h": "ee18767a89f3",
-      "t": "No encontramos ninguna forma de devolver un bloc de notas editable a OneNote. La aplicación de escritorio para Mac de NoteCraft guarda cada página en una carpeta local."
+      "h": "d408b98b1a86",
+      "t": "**No encontramos ninguna forma de enviar un cuaderno editable de vuelta a OneNote**. La app de escritorio de NoteCraft para Mac guarda cada página en una carpeta local."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
       "h": "4bff04b83c06",
       "t": "¿Puedo dibujar y poner etiquetas a un plano?"
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
-      "h": "2a7d1ff54299",
-      "t": "**Puede mover las etiquetas y las imágenes por separado cuando el plano cambie.** Las notas escritas se mantuvieron en su sitio cuando reiniciamos NoteCraft en Agent-Native."
+      "h": "0f50fe9e2f0f",
+      "t": "**Puede mover una etiqueta sin mover la imagen que hay debajo.** En Agent-Native, nuestras notas escritas se quedaron donde las pusimos, incluso después de reiniciar."
     },
     "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
       "h": "9659fad838c5",
@@ -229,8 +229,8 @@
       "t": "¿Puede NoteCraft volver a encontrar mis notas?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "948adebc5666",
-      "t": "**La búsqueda encontró todas las páginas que contenían la palabra que buscamos.** Los resultados aparecen junto a la página abierta para que pueda revisar varias coincidencias sin empezar de nuevo.\n\nNoteCraft dice que, tras configurarlo, también puede leer palabras impresas en letras latinas dentro de imágenes. No lo hemos probado."
+      "h": "c032821f64e9",
+      "t": "**La búsqueda muestra los resultados junto a la página abierta.** Puede revisar varias páginas sin empezar de nuevo. En los resultados aparecieron todas las páginas que contenían nuestra palabra de búsqueda.\n\nDespués de configurarlo, NoteCraft también permite buscar palabras impresas con letras latinas dentro de las imágenes. No lo hemos probado."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",

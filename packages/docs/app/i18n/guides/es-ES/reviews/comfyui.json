@@ -5,12 +5,12 @@
       "t": "Reseña de ComfyUI: ¿Merece la pena dejar Midjourney en 2027?"
     },
     "rev:comfyui:edition": {
-      "h": "43de31fa6245",
-      "t": "Revisado en diciembre de 2026 · Documentación de ComfyUI 0.49.0"
+      "h": "72f2560678de",
+      "t": "Revisado en diciembre de 2026"
     },
     "rev:comfyui:intro": {
-      "h": "6306bc11b61e",
-      "t": "ComfyUI le permite conectar los pasos que convierten una instrucción en una imagen. La verdadera prueba llega después de la primera foto del producto, cuando necesita **aplicar la misma edición a todo un catálogo**."
+      "h": "2bfdda45401f",
+      "t": "ComfyUI te permite conectar los pasos que convierten una indicación en una imagen. Cuando la primera foto de producto queda bien, ¿cuánto trabajo cuesta **repetir la edición en todo un catálogo**?"
     },
     "rev:comfyui:choice": {
       "h": "e0f3c0cf64d0",
@@ -33,16 +33,16 @@
       "t": "Si un PNG de ComfyUI ya contiene la receta, puedes retomar el trabajo donde lo dejaste. Arrastra la imagen al lienzo y aparecerán de nuevo los pasos, listos para editar."
     },
     "rev:comfyui:snag": {
-      "h": "5e5df5a49d59",
-      "t": "El ejemplo inicial de la edición de Agent-Native no necesita ningún modelo. Para convertir palabras en imágenes, tendrás que añadir los archivos del modelo."
+      "h": "3b5ca6810b92",
+      "t": "El ejemplo inicial de aquí no necesita ningún modelo. Para convertir palabras en imágenes, tendrás que aportar los archivos del modelo."
     },
     "rev:comfyui:comparison": {
       "h": "5697d03daef4",
       "t": "Funciones"
     },
     "rev:comfyui:tradeoff": {
-      "h": "0c4faef78883",
-      "t": "Midjourney te permite empezar con unas pocas palabras y orientar el estilo clasificando imágenes. **En ComfyUI eliges el modelo** que mejor se adapte al trabajo, tanto si vas a dibujar un cómic como a ampliar una foto o crear un vídeo."
+      "h": "39d0fff0b3db",
+      "t": "**En ComfyUI eliges el modelo** para cada tarea, ya sea dibujar un cómic, ampliar una foto o crear un vídeo. En Midjourney puedes empezar con unas pocas palabras y orientar el estilo clasificando imágenes."
     },
     "rev:comfyui:takeaway": {
       "h": "db305cf189fe",
@@ -57,8 +57,8 @@
       "t": "ComfyUI te permite guardar los pasos que hay detrás de una imagen y reutilizarlos gratis. ¿Compensa la configuración extra si en Midjourney puedes empezar con una frase?"
     },
     "rev:comfyui:v.intro": {
-      "h": "6306bc11b61e",
-      "t": "ComfyUI le permite conectar los pasos que convierten una instrucción en una imagen. La verdadera prueba llega después de la primera foto del producto, cuando necesita **aplicar la misma edición a todo un catálogo**."
+      "h": "2bfdda45401f",
+      "t": "ComfyUI te permite conectar los pasos que convierten una indicación en una imagen. Cuando la primera foto de producto queda bien, ¿cuánto trabajo cuesta **repetir la edición en todo un catálogo**?"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -149,8 +149,8 @@
       "t": "Puedes editar en ComfyUI imágenes descargadas de Midjourney, pero tendrás que crear los pasos por tu cuenta y aportar los modelos de IA que utilicen."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "1f8767f39d9a",
-      "t": "Estas opciones de archivo proceden de la documentación de ComfyUI. No probamos la copia modificada que instala Get ni compramos un plan de Midjourney."
+      "h": "ef3fd52a1e33",
+      "t": "No hemos probado estas opciones de archivo en la versión que se ofrece aquí ni hemos contratado un plan de Midjourney."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -165,8 +165,8 @@
       "t": "Solo la imagen final"
     },
     "rev:comfyui:compat.table.row[0].c[1]": {
-      "h": "f8910fc6d5de",
-      "t": "Puedes empezar una edición nueva a partir de una descarga de Midjourney, pero no incluye ningún flujo de trabajo de ComfyUI que puedas volver a abrir."
+      "h": "b1f76a2dfc20",
+      "t": "Puedes empezar una nueva edición a partir de una descarga de Midjourney, pero **no incluye ningún flujo de trabajo de ComfyUI que puedas volver a abrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
       "h": "d168ccf21c47",
@@ -217,8 +217,8 @@
       "t": "¿Puedes editar una carpeta de fotos de una vez?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "b1c9ae8d88a6",
-      "t": "**Sí, con un script que ponga en cola los pasos para cada foto.** Revisa los resultados antes de publicarlos, porque un recorte cuadrado que queda bien en unos zapatos podría cortar las asas de un bolso."
+      "h": "e9bfe7e28a9b",
+      "t": "**Necesitarás un script para poner en cola cada foto** con las mismas ediciones. Revisa los resultados antes de publicarlos, porque un recorte cuadrado que queda bien en unos zapatos podría cortar las asas de un bolso."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
@@ -233,8 +233,8 @@
       "t": "¿ComfyUI es realmente gratis?"
     },
     "rev:comfyui:qa[0][1]": {
-      "h": "bc4690ecbd7c",
-      "t": "Sí, en tu propio ordenador. Si prefieres usar los ordenadores de Comfy Cloud, eso se paga aparte."
+      "h": "33889eb5d28e",
+      "t": "**Es gratis en tu propio ordenador.** Si prefieres usar los ordenadores de Comfy Cloud, tendrás que pagarlos aparte."
     },
     "rev:comfyui:qa[0][2]": {
       "h": "ed9c9e88c8b4",
@@ -245,8 +245,8 @@
       "t": "¿Funcionará en mi Mac?"
     },
     "rev:comfyui:qa[1][1]": {
-      "h": "b1a3ad67c627",
-      "t": "ComfyUI Desktop requiere un chip de Apple y al menos 8 GB de memoria. Sus creadores recomiendan 16 GB, y los modelos más grandes pueden necesitar más."
+      "h": "5ea1d3384f2a",
+      "t": "ComfyUI Desktop requiere **un chip de Apple y al menos 8 GB de memoria**. Sus creadores recomiendan 16 GB, y los modelos más grandes pueden necesitar más."
     },
     "rev:comfyui:qa[1][2]": {
       "h": "05c577e08e31",
@@ -257,8 +257,8 @@
       "t": "¿Tengo que usar el lienzo de nodos?"
     },
     "rev:comfyui:qa[2][1]": {
-      "h": "436ae82d8128",
-      "t": "No para todo. El modo App puede convertir un flujo de trabajo ya creado en un formulario. Puede cambiar el texto sin tener que conectar los nodos usted mismo."
+      "h": "039c0262d35f",
+      "t": "**App Mode puede convertir un flujo de trabajo ya preparado en un formulario.** Puedes cambiar el texto sin tener que conectar los cuadros por tu cuenta."
     },
     "rev:comfyui:qa[2][2]": {
       "h": "d54081f1225f",
@@ -269,8 +269,8 @@
       "t": "¿Puedo guardar las fotos de mis clientes en mi ordenador con ComfyUI?"
     },
     "rev:comfyui:qa[3][1]": {
-      "h": "647cb5da46e8",
-      "t": "Puedes trabajar sin conexión con un modelo local. Si eliges un modelo en la nube, tu trabajo se envía a un servidor."
+      "h": "92316e1ca01a",
+      "t": "**Puedes trabajar sin conexión con un modelo local.** Si eliges un modelo en la nube, tu trabajo se envía a un servidor."
     },
     "rev:comfyui:qa[3][2]": {
       "h": "5c1a48900cec",
