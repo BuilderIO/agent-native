@@ -20,6 +20,8 @@ export const firstPartyNames = {
   clips: "Agent-Native Clips",
 } as const;
 
+export const meetilyName = "Meetily Community";
+
 export const apps: App[] = [
   {
     id: "opendesign",
@@ -62,7 +64,7 @@ export const apps: App[] = [
   },
   {
     id: "meetily",
-    name: "Meetily Community",
+    name: meetilyName,
     category: "Audio",
     source: "https://github.com/Zackriya-Solutions/meetily",
     url: "",

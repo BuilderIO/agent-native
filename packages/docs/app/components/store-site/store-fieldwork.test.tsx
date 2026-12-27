@@ -903,7 +903,7 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   const { originalScores, rows, fieldwork } = guideScores(guide);
   expect(originalScores.performance).toBeCloseTo(32.1733, 4);
   expect(originalScores.performanceNote).toContain(
-    "We timed Lightroom Classic, the desktop app covered by the same Adobe plan.",
+    "These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   expect(speed("darktable")).toBeCloseTo(67.8991, 4);
@@ -921,8 +921,11 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
-  // oracle-change: Version numbers move out of visible gradeNotes into method/Show all timings.
+  // oracle-change: Timing details move out of visible gradeNotes into detailNotes/Show all timings.
   expect(report.score.performanceNote).toContain(
+    "LightCraft’s grade comes from a patched build that fixes its large-RAW export crash.",
+  );
+  expect(fieldwork.trial.detailNotes?.LightCraft).toContain(
     "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
@@ -1136,7 +1139,7 @@ it("grades Pixelmator Pro and Compositor on one large picture and names the vers
   expect(score.performanceHref).toBeUndefined();
   // oracle-change: Version number moves out of visible gradeNotes; method and timedVersions retain 1.9.5 / 2.1.1.
   expect(score.performanceNote).toContain(
-    "We timed Compositor against the web version of PhotoCraft on a Mac.",
+    "These Mac results compare Compositor with PhotoCraft in a browser.",
   );
   expect(score.performanceNote).not.toContain("1.9.5");
 });

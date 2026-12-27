@@ -21,7 +21,7 @@ export const librecad: AppGuide = {
     good: [
       "**You can print only what matters.** Hide the furniture while you work on the walls, or keep a whole layer out of the print. Switch it back on and everything returns.",
       "**Keep repeated symbols consistent.** Copies of the same block update together, even after you close and reopen the drawing.",
-      "**Print a plan to scale.** On a drawing in millimeters, a known span in the 1:50 PDF matched the expected length to the nearest millimeter.",
+      "**Export a plan to scale.** Our 1:50 PDF kept the measured span accurate to the nearest millimeter.",
     ],
     bad: [
       "**Ask for a DXF and check what goes back.** No DWG opened, and even DXFs that looked right in AutoCAD came back with changes.",
@@ -52,7 +52,7 @@ export const librecad: AppGuide = {
   body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @. To inspect one detail, Window Zoom boxes around the 2,410 mm kitchen island, and Auto Zoom returns to the full plan.",
   result:
     "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
-  snag: "Snap to both endpoints before adding a dimension. By eye, we got 111 for a section that measured 110 with the endpoints selected.",
+  snag: "Snap to both endpoints before adding a dimension. Placing it by eye made our part look longer than it was.",
   comparison: "Features",
   tradeoff:
     "**LibreCAD worked best when we could finish the job on one sheet.** We edited blocks, snapped dimensions to endpoints and filled rings without covering their holes.\n\nOur saved copies lost paper layouts, and LibreCAD has no tool for placing several scaled views on a sheet. Many of the missing rows are AutoCAD’s tools for 3D work, linked files and projects with many sheets.\n\nFor a floor plan or a flat part, look at layers, blocks, snaps and DXF first.",
@@ -70,26 +70,26 @@ export const librecad: AppGuide = {
           app: "Opening five DWGs",
           cells: [
             { status: "missing", text: "0 of 5 opened" },
-            "Ask for DXF even for older drawings. We tried each of five DWGs at least twice. **None opened**, including the two R14 files.",
+            "**Ask for DXF even for older drawings.** Neither of our R14 files opened.",
           ],
         },
         {
           app: "AutoCAD round trip (18 DXFs, 2 DWGs)",
           cells: [
             { status: "partial", text: "0 of 20 exact copies" },
-            "LibreCAD opened 18 of 20 public drawings. The other two were DWGs. In 12, the drawing looked right in both LibreCAD and AutoCAD, but no copy had only our change. LibreCAD added unused line types to every copy, changed the units in three of those 12 and lost page tabs in four copies. AutoCAD couldn’t open one copy.",
+            "**Check the units and page tabs before sending a DXF.** Three drawings that looked right changed units, four copies lost tabs and AutoCAD couldn’t open one copy.",
           ],
         },
         {
           app: "Multi-sheet drawing reopened",
           cells: [
             { status: "partial", text: "Sheets can be lost" },
-            "Save a PDF of each sheet. The house was still there when we reopened our drawing, but **one empty layout replaced both named sheets**.",
+            "**Save a PDF of each sheet.** Our floor plan survived, but one empty layout replaced both named sheets.",
           ],
         },
       ],
     },
-    body: "**Check the returned copy against the PDF:** sheet names, units, dimensions and text. LibreCAD warned us about incomplete DWG support.",
+    body: "**Compare the dimensions and text with the PDF.** LibreCAD warned us about incomplete DWG support.",
     evidence: {
       label: "LibreCAD’s advice on exchanging drawings",
       href: "https://dokuwiki.librecad.org/doku.php/usage:faq",
@@ -119,7 +119,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Check the shape even when the dimension looks right.** Include the dimension points when stretching a part.\n\nOur dimension changed from 37 to 47, but the square shoulders turned into slopes. We couldn’t confirm that dimensions follow edits automatically.",
+      body: "**Check the shape even when the dimension looks right.** Include the dimension points when stretching a part.\n\nThe square shoulders on our part turned into slopes even though the dimension updated. We couldn’t confirm that dimensions follow edits automatically.",
       images: [
         {
           label: "LibreCAD, before stretching",
@@ -137,7 +137,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "**Yes, for a single sheet.** The scale was accurate in the exported PDF once the drawing units were correct.\n\nA mix-up between meters and millimeters can still look convincing in the preview. For a paper copy, print at actual size and check a known length with a ruler.\n\nWe checked the PDF only.",
+      body: "**Yes, for a single sheet.** Check the drawing units first because a mix-up between meters and millimeters can look convincing in the preview.\n\nWe checked the scale in the PDF only. For a paper copy, print at actual size and check a known length with a ruler.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -170,6 +170,12 @@ export const librecad: AppGuide = {
     "**We’d use LibreCAD to mark up a DXF floor plan or draw a part for a single sheet.** You can work by coordinates, keep symbols consistent and check a known dimension in the exported PDF.\n\nIts Features grade is low because we compare it with AutoCAD’s professional tools, including 3D modeling and sheet sets. If you only need simple 2D drawings, you can do without many of them.\n\n**We’d keep AutoCAD if the contract calls for DWG or a set of editable layouts.** Entire sheets can come back empty.\n\nExchange a sample first and keep the originals until the recipient has checked the copy.",
   feedback: "We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
   method: [
+    [
+      "One section measured 111 by eye and 110 with endpoint snapping. In the stretch check, the dimension changed from 37 to 47.",
+    ],
+    [
+      "After we forced LibreCAD to close, the autosaved file still contained the last circle we drew.",
+    ],
     [
       "A script found geometry but no text elements in the CAM/plain SVG exports.",
     ],
@@ -210,7 +216,7 @@ export const librecad: AppGuide = {
       "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "For the 1:50 scale check, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.",
+      "The drawing used millimeters. At 1:50, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.",
     ],
     [
       "The Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing.",
@@ -236,13 +242,13 @@ export const librecad: AppGuide = {
     ],
     [
       "How do I keep the hole clear when I hatch a ring?",
-      "**Select both circles before starting Hatch.** The openings stayed clear after reopening with both fills we tried, a solid color and a diagonal pattern.",
+      "**Select both circles before starting Hatch.** The holes in our saved drawing stayed clear with both solid and diagonal fills.",
       "LibreCAD’s drawing tools",
       "https://docs.librecad.org/en/latest/ref/tools.html",
     ],
     [
       "Can I recover unsaved changes in LibreCAD?",
-      "**If LibreCAD closes unexpectedly, look beside the original for a filename starting with #.** Open that autosaved file and save a new copy. That brought back our last circle after we forced the app to close.",
+      "**Look beside the original for a filename starting with #.** Open that autosaved file and save a new copy.",
       "How LibreCAD names autosaved files",
       "https://docs.librecad.org/en/latest/getstart/configure.html",
     ],
@@ -255,7 +261,7 @@ export const librecad: AppGuide = {
   ],
   notes: {
     "dwg-files":
-      "LibreCAD has a basic DWG importer, but all five files we tried failed to open. We tried each at least twice.",
+      "LibreCAD’s basic DWG importer couldn’t open any of our five files. Ask for DXF instead.",
     hatches:
       "We filled rings and kept the holes clear by selecting both circles. We didn’t test automatic fill of complex boundaries.",
     "formatted-notes":

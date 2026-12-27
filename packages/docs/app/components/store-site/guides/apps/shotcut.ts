@@ -48,7 +48,7 @@ export const shotcut: AppGuide = {
     ],
     bad: [
       "**Your Premiere Pro projects won’t open.** We found no way to import an editable timeline from Premiere either. Finish the work you’ve started in Premiere before you move.",
-      "**Close your project before you quit.** Shotcut crashed every time we quit with a project open, though our work was saved, and never when we closed the project first. Other people’s reports are mixed, from frequent freezes to perfectly stable, so save often.",
+      "**Close your project before you quit.** Shotcut crashed every time we quit with one open, though our saved work was intact. Other people report anything from frequent freezes to no trouble at all, so save often.",
       "**The first day can be confusing.** Text, size, position and color are all filters, so you have to know what to look for, and one reviewer suggested looking up a tutorial for the task at hand. The library of ready-made titles is small too.",
     ],
   },
@@ -89,14 +89,14 @@ export const shotcut: AppGuide = {
           app: "Premiere Pro project",
           cells: [
             { status: "missing", text: "Not supported on Linux" },
-            "Shotcut has no way to import them, and none of the public sample projects we tried opened.",
+            "Shotcut has no way to import them. Finish the projects you’ve started before you move.",
           ],
         },
         {
           app: "Final Cut Pro 7 XML, FCPXML, OpenTimelineIO or EDL",
           cells: [
             { status: "missing", text: "None opened as an edit" },
-            "Shotcut didn’t open any of them as an edit when we tried one of each. EDL and OpenTimelineIO import are planned. For now, **plan on bringing only your footage and finished videos**.",
+            "Your cuts won’t carry over. EDL and OpenTimelineIO import are planned. For now, **plan on bringing only your footage and finished videos**.",
           ],
         },
         {
@@ -123,7 +123,7 @@ export const shotcut: AppGuide = {
       "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
     ],
     [
-      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried the seven files in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
+      "We opened three finished projects in Shotcut’s window on a Mac and looked through its menus, tools and filters. We haven’t edited a whole film in it by hand. We tried three public Premiere projects and one file in each of the other four formats in Shotcut 26.11.15 on Linux, and the Final Cut Pro 7 XML again on Windows. Open File turns that one away, because ",
       {
         text: "Shotcut’s code accepts only its own kind of XML",
         href: "https://github.com/mltframework/shotcut/blob/a95318e778bb1552118c0e7087012b24cae7bddc/src/mltxmlchecker.cpp#L131-L166",
@@ -341,7 +341,7 @@ export const shotcut: AppGuide = {
         },
         {
           text: [
-            "You only track once: the same movement can also guide a mask or a picture you’ve placed on top. We’ve tracked one clip but haven’t tried attaching text.",
+            "You only track once: the same movement can also guide a mask or a picture you’ve placed on top. We haven’t tried attaching text.",
           ],
         },
         {
