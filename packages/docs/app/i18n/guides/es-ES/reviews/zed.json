@@ -37,8 +37,8 @@
       "t": "Funciones: ¿puede Zed sustituir a VS Code?"
     },
     "rev:zed:tradeoff": {
-      "h": "afa9629a789c",
-      "t": "**Zed cubre la edición diaria, Git y la depuración, pero VS Code ofrece más opciones para algunos proyectos.** Por ejemplo, VS Code puede abrir un proyecto en un contenedor, mientras que la compatibilidad de Zed aún está en desarrollo. La guía de Zed explica cómo ejecutar agentes en su ordenador o en otro al que se conecte. Zed tiene su propio catálogo de extensiones, así que tendrá que volver a configurar parte de su entorno de VS Code o Cursor."
+      "h": "d995ec0bef7a",
+      "t": "**Zed cubre las tareas de edición, Git y depuración del día a día, pero VS Code ofrece más opciones para algunos proyectos.** VS Code puede abrir un proyecto en un contenedor, mientras que la compatibilidad de Zed aún está en desarrollo. Zed indica que puede ejecutar agentes en su ordenador o en otro al que se conecte."
     },
     "rev:zed:takeaway": {
       "h": "93970d015969",
@@ -61,8 +61,8 @@
       "t": "**Puedes empezar a depurar sin instalar una extensión.** Zed incluye depuradores integrados para ocho lenguajes, entre ellos Python y TypeScript."
     },
     "rev:zed:v.good[1]": {
-      "h": "427e4bb0602a",
-      "t": "**Tú eliges la IA, o no usas ninguna.** La guía de Zed menciona Claude, Codex, Copilot y OpenCode como agentes externos. Un ajuste oculta las herramientas de IA."
+      "h": "f56ba069ec30",
+      "t": "**Usted elige la IA, o no usa ninguna.** Zed incluye Claude, Codex, Copilot y OpenCode en su lista de agentes externos a los que puede conectarse. Un ajuste oculta las herramientas de IA."
     },
     "rev:zed:v.good[2]": {
       "h": "01af526deaf7",
@@ -73,8 +73,8 @@
       "t": "**Comprueba tus extensiones antes de cambiarte.** Las opciones de extensión documentadas de Zed no incluyen paneles personalizados, como un explorador de bases de datos."
     },
     "rev:zed:v.bad[1]": {
-      "h": "bfcda215f33c",
-      "t": "**No tiene un editor completo para blocs de notas.** La guía de Zed explica cómo ejecutar celdas de código en un archivo normal. VS Code abre blocs de notas de Jupyter con una extensión gratuita."
+      "h": "b8be6abd29b5",
+      "t": "**No hay un editor completo para cuadernos.** Zed indica que puede ejecutar celdas de código en un archivo normal y mostrar los resultados. VS Code abre cuadernos de Jupyter con una extensión gratuita."
     },
     "rev:zed:v.bad[2]": {
       "h": "2566590df3db",
@@ -105,8 +105,8 @@
       "t": "¿Tu configuración de VS Code funciona en Zed?"
     },
     "rev:zed:compat.body": {
-      "h": "447e90db0f35",
-      "t": "La configuración predeterminada de Zed deja exactamente un salto de línea al final al guardar, así que un archivo puede ganar como máximo un salto de línea final. Esa comprobación no cuenta para la nota.\n\n**Busque en el catálogo de Zed las extensiones de las que depende antes de cambiarse.** Pruebe también su formateador y depurador en un proyecto real."
+      "h": "073aeac9bcbd",
+      "t": "**Busque en el catálogo de Zed las extensiones que utiliza antes de cambiarse.** Pruebe también el formateador y el depurador en un proyecto real."
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -117,8 +117,8 @@
       "t": "Qué puedes conservar"
     },
     "rev:zed:compat.table.takeaway": {
-      "h": "e728ae4e67ec",
-      "t": "Los archivos de su proyecto siguen siendo compatibles con Zed. Los cambios hechos en Zed coincidían casi exactamente con los originales; un archivo ganó un salto de línea al final."
+      "h": "2d1f2baff257",
+      "t": "**Los archivos de su proyecto siguen siendo utilizables en Zed.** Las ediciones coincidieron casi exactamente con los originales; un archivo ganó un salto de línea final."
     },
     "rev:zed:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "Importación documentada"
     },
     "rev:zed:compat.table.row[0].c[1]": {
-      "h": "5d1d230abd33",
-      "t": "La guía de Zed indica que puedes importar estos ajustes y usar los atajos estándar de VS Code. Zed también lee las configuraciones de depuración guardadas en tu proyecto."
+      "h": "4f432f970eb6",
+      "t": "**Zed indica que puede importar estos ajustes y usar los atajos estándar de VS Code.** Zed también lee las configuraciones de depuración guardadas en su proyecto."
     },
     "rev:zed:compat.table.row[1].c[0]": {
       "h": "ff341aa15bb3",
@@ -157,8 +157,8 @@
       "t": "¿Puede Zed usar la IA que ya pagas?"
     },
     "rev:zed:story:agents.b[0].t[0]": {
-      "h": "75759b04644d",
-      "t": "La guía de Zed menciona Claude, Codex, Copilot y OpenCode como agentes que puedes conectar sin pagar una tarifa de conexión adicional a Zed. Tu proveedor se encarga del inicio de sesión y la facturación."
+      "h": "d6c31b22b1e6",
+      "t": "**Puede conectarse a Claude, Codex, Copilot u OpenCode, según indica Zed.** Su proveedor gestiona el inicio de sesión y la facturación, y Zed no cobra una tarifa de conexión aparte."
     },
     "rev:zed:story:agents.b[1].t[0]": {
       "h": "b953e8721acf",
@@ -421,8 +421,8 @@
       "t": "¿Zed es compatible con mi lenguaje de programación?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "e5d71d47881d",
-      "t": "**Consulte la guía del lenguaje de su proyecto.** Zed incluye Python, JavaScript, Go, Rust y C++ entre los lenguajes compatibles de serie. Para otros lenguajes necesita una extensión."
+      "h": "d8a3c9b5f330",
+      "t": "**Compruebe primero los lenguajes compatibles con Zed.** Zed incluye Python, JavaScript, Go, Rust y C++ entre los lenguajes compatibles de forma predeterminada. Para otros lenguajes necesita una extensión."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -629,8 +629,8 @@
       "t": "En cualquiera de los dos editores, puedes conservar un cambio de un agente y descartar los demás."
     },
     "rev:zed:note:agents": {
-      "h": "9b5be81a6ef1",
-      "t": "Claude Code y Codex funcionan en ambos editores."
+      "h": "2c843abd4143",
+      "t": "Ambos editores incluyen Claude Code y Codex."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",

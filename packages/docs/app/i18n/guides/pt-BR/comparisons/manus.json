@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "O Manus diz que consegue continuar trabalhando em uma pesquisa na nuvem enquanto seu laptop está fechado. O Hermes Agent e o OpenClaw rodam no computador que você escolher, então **você decide qual máquina fica ligada**."
+      "h": "bb6bb8e0609f",
+      "t": "**Pensando em deixar o Manus: você quer que ele continue trabalhando depois que fechar o laptop ou prefere escolher o computador em que ele será executado?** O Manus continua trabalhando em uma tarefa de pesquisa na nuvem enquanto seu laptop está fechado. O Hermes Agent e o OpenClaw são executados em um computador que você escolhe, então essa máquina precisa ficar ligada."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -25,8 +25,8 @@
       "t": "Tela de automação do Manus com opções para uma programação, uma tarefa acionada por evento e uma automação avançada"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**O Manus é o mais fácil dos três para pesquisas que terminam em slides ou em um site, mas seus créditos podem acabar mais rápido do que você espera.**"
+      "h": "8fabcf1ecb6d",
+      "t": "**O Manus é o mais fácil dos três para pesquisas que terminam em uma apresentação ou um site**, mas os créditos podem acabar mais rápido do que você espera."
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "Exemplo de rotina, nunca executada."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**O Hermes Agent dá conta de mais tarefas do Manus do que o OpenClaw, incluindo programações e aplicativos de chat, mas você fornece a máquina e o modelo.**"
+      "h": "7f75ad87d206",
+      "t": "**O Hermes Agent dá conta de mais tarefas do Manus do que o OpenClaw, incluindo agendamentos e apps de chat**, mas você precisa fornecer a máquina e o modelo."
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -321,8 +321,8 @@
       "t": "Somente em uma máquina que fique ligada"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "As chaves e os tokens de bot só são transferidos se você escolher. Os agendamentos e as tarefas de chat param quando a máquina host entra em suspensão."
+      "h": "3b3c9fbcc80f",
+      "t": "As chaves e os tokens de bot só são transferidos se você escolher. **Os agendamentos e as tarefas de chat param quando a máquina host entra em suspensão**."
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,60 @@
       "t": "Somente em uma máquina que fique ligada"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "A versão completa se conecta a apps de chat e permite agendamentos; a versão Agent-Native não inclui esses recursos."
+      "h": "686f0defd823",
+      "t": "A versão completa se conecta a apps de chat e permite agendamentos; **a versão do Agent-Native não inclui esses recursos**."
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "O Manus é gratuito, com 300 créditos por dia e até 1.500 por mês para o modelo mais leve. O plano Pro começa em $20 por mês, com 4,000 créditos e 17% de desconto no pagamento anual. Verificado em dezembro de 2026."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Veja alternativas ao Manus"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "Manus com uma lista de arquivos concluídos à esquerda e um vídeo de duas pessoas em um jardim à direita"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "O menu de modelos do Manus com quatro opções, ao lado de uma lista de provedores de modelos externos que você pode conectar"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "Tela de automação do Manus com opções de agendamento, tarefa acionada e automação avançada"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "É possível reutilizar instruções de uma skill do Manus?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "Os dois fabricantes documentam o formato SKILL.md. **Instruções simples podem ser usadas no OpenClaw.** Confira se há chamadas a ferramentas disponíveis apenas no Manus, pois essas partes precisam ser reescritas."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Página de Skills do Manus com um menu que oferece Build with Manus, Upload a skill, Add from official e Import from GitHub"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "Fontes: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "Como funcionam as skills do OpenClaw"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "O Manus permite criar uma skill descrevendo-a ou enviar uma"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

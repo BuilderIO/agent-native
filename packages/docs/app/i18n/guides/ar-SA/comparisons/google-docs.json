@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-docs:lead": {
-      "h": "910c51e6fde2",
-      "t": "**احتفظ بـ Google Docs إذا كنت تعتمد على مشاركة رابط والعمل معًا على تحرير مسودة.** يمكن لـ ONLYOFFICE فعل ذلك عبر خدمة متصلة، بينما يمنح LibreOffice Writer وWordCraft الكتّاب الذين يعملون بمفردهم تحكمًا أكبر في الصفحة المطبوعة."
+      "h": "ba8a96b3d400",
+      "t": "إذا انتقل فريقك من Google Docs، فما برامج التحرير المجانية التي تتيح لكم **الكتابة معًا والتحكم في شكل التقرير عند طباعته**؟"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",
@@ -217,20 +217,20 @@
       "t": "Hacker News, 2026"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].text": {
-      "h": "50aedac4521f",
-      "t": "فشل Wordcraft في اكتشاف التباعد بعد الفقرات ولم أستطع استخدام Remove spacing after paragraph، بينما عمل في Word."
+      "h": "2664d17eb383",
+      "t": "لا أستطيع الكتابة باللغة الفيتنامية باستخدام ibus-unikey أو m17n"
     },
     "alt:google-docs:app:wordcraft.rev.q[2].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "مراجعات متاجر تطبيقات Linux، 2026"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].q": {
       "h": "cafc78df6d89",
       "t": "ماذا يحدث إذا انهار WordCraft أثناء الكتابة؟"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "4a726e96c492",
-      "t": "تقول وثائق WordCraft إن تطبيق سطح المكتب يحفظ نسخ استرداد إلا للملفات المحمية بكلمة مرور. لم نتحقق من الاسترداد في الطبعة الإلكترونية. احتفظ بنسخة احتياطية منفصلة للمسودات المهمة."
+      "h": "2138a13b8a34",
+      "t": "**احتفظ بنسخة احتياطية منفصلة من المسودات المهمة.** يحفظ تطبيق WordCraft لسطح المكتب نسخًا للاسترداد، باستثناء الملفات المحمية بكلمة مرور. لم نتحقق من إمكانية الاسترداد في إصدار الويب."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",
@@ -601,8 +601,8 @@
       "t": "اقبل أو ارفض كل واحد"
     },
     "alt:google-docs:compat.table.row[0].c[2]": {
-      "h": "398178f3c167",
-      "t": "حفظت الطبعة الإلكترونية مستندًا قصيرًا كـ .docx لكنها لم تفعل شيئًا عندما حاولنا تصدير المستند نفسه إلى PDF."
+      "h": "c702ae7f19ae",
+      "t": "حفظ إصدار الويب مستندًا قصيرًا بصيغة .docx، لكنه **لم يفعل شيئًا عندما حاولنا تصدير المستند نفسه إلى PDF**."
     },
     "alt:google-docs:compat.table.row[1].c[0]": {
       "h": "e55ce6468643",
@@ -637,20 +637,88 @@
       "t": "قد يفوت تحريرات جديدة"
     },
     "alt:google-docs:compat.table.row[3].c[2]": {
-      "h": "3cba3ea36612",
-      "t": "يمكنك قبول أو رفض التغييرات المتتبعة. حفظت أداة سطر الأوامر تحريرًا جديدًا كنص عادي حتى مع تشغيل التتبع."
+      "h": "2ca779749f7e",
+      "t": "يمكنك قبول التغييرات المتعقبة أو رفضها. **حفظت أداة سطر الأوامر تعديلًا جديدًا كنص عادي رغم تفعيل التعقب**."
     },
     "alt:google-docs:cred[0].text": {
       "h": "86ea9fa7d2af",
       "t": "صورة Google Docs: فقط بعض الخطط المدفوعة لديها مكالمات الفيديو."
+    },
+    "orig:google-docs:plans": {
+      "h": "16f582beadb4",
+      "t": "**Google Docs مجاني مع حساب Google.** تحتاج بعض الميزات، ومنها Gemini، إلى خطة مدفوعة تشمل أيضًا تطبيقات Google الأخرى للعمل. تم التحقق في ديسمبر 2026."
+    },
+    "orig:google-docs:guideLink": {
+      "h": "5841f64642e9",
+      "t": "قارن بدائل Google Docs المجانية"
+    },
+    "orig:google-docs:win.alt": {
+      "h": "3d60dfe020c5",
+      "t": "صفحة في Google Docs بجانب خيارَي الصفحات وبلا صفحات"
+    },
+    "orig:google-docs:slides[0].alt": {
+      "h": "3d60dfe020c5",
+      "t": "صفحة في Google Docs بجانب خيارَي الصفحات وبلا صفحات"
+    },
+    "orig:google-docs:slides[1].alt": {
+      "h": "cc76423e072f",
+      "t": "مؤشران باسمَين في مستند Google Docs واحد أثناء مكالمة فيديو"
+    },
+    "orig:google-docs:slides[1].caption": {
+      "h": "58defe1e306a",
+      "t": "تتوفر مكالمات الفيديو في بعض الخطط المدفوعة فقط."
+    },
+    "orig:google-docs:slides[2].alt": {
+      "h": "8618ccfafa38",
+      "t": "تعليق في Google Docs مخصّص لأحد أعضاء الفريق"
+    },
+    "orig:google-docs:slides[3].alt": {
+      "h": "efeb18158eec",
+      "t": "إصدارات سابقة من مستند Google Docs معروضة حسب المؤلف"
+    },
+    "orig:google-docs:slides[4].alt": {
+      "h": "02283cac0eb0",
+      "t": "نافذة المشاركة في Google Docs مع أدوار المشاهد والمعلّق والمحرّر"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.heading": {
+      "h": "2e24c67d12dd",
+      "t": "هل يستطيع WordCraft التعامل مع رسالة جامعية؟"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.body": {
+      "h": "1593308e674f",
+      "t": "**تحقق من مدير المراجع لديك أولًا.** يذكر WordCraft دعمه لـ Zotero، لكنه لا يدعم EndNote وMendeley.\n\nيمكنك إنشاء قائمة محتويات من العناوين وترقيم الحواشي. جرّب فصلًا مع الصور في أماكنها، فقد ذكر أحد القراء أن كتابًا يحتوي على عدد كبير جدًا من الأشكال تعذّر فتحه."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[0].alt": {
+      "h": "d981cd7d2dcb",
+      "t": "الصفحة الأولى من تقرير في WordCraft، تتضمن صورة عريضة وثلاثة أرقام رئيسية."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.img[1].alt": {
+      "h": "d90bd13847fb",
+      "t": "بحث علمي قصير في WordCraft يتضمن معادلتين وجدولًا."
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "أرشيف كارول إم. هايسميث، مكتبة الكونغرس"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[1]": {
+      "h": "2916797175d1",
+      "t": ". اطّلع على "
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[2]": {
+      "h": "51e1e20a39d7",
+      "t": "التقرير عن الكتاب الذي يحتوي على أشكال"
+    },
+    "orig:google-docs:st:wordcraft-long-documents.credit[3]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:google-docs:gridIntro": {
       "h": "6407bf2f7938",
       "t": "لتحرير مسودة مشتركة، **يحتاج ONLYOFFICE إلى خدمة متصلة للتحرير المباشر**. في WordCraft، يتناوب المراجعون على تحرير النسخ."
     },
     "cmp:google-docs:takeaway": {
-      "h": "30e0d6344036",
-      "t": "**واصل استخدام Google Docs للتعاون اليومي.** جرّب ONLYOFFICE إذا كان بإمكان فريقك ربطه بخدمة مشتركة.\n\nللعمل الفردي، اختر Writer للتقارير الطويلة أو WordCraft للصفحات المألوفة بتنسيق Word. يضيف GenOffice Docs مساعدًا للذكاء الاصطناعي، لكن تحقّق من أن المراجعين يستطيعون رؤية تعديلاتك."
+      "h": "cc7e845f6c69",
+      "t": "**واصل استخدام Google Docs للتعاون اليومي.** جرّب ONLYOFFICE إذا كان بإمكان فريقك ربطه بخدمة مشتركة.\n\nلمزيد من التحكم في الصفحة المطبوعة، جرّب LibreOffice Writer للتقارير الطويلة أو WordCraft لأدوات Word المألوفة. يضيف GenOffice Docs مساعدًا بالذكاء الاصطناعي، لكن تحقّق من أن بإمكان المراجعين رؤية تعديلاتك."
     },
     "cmp:google-docs:method": {
       "h": "f127fa925495",

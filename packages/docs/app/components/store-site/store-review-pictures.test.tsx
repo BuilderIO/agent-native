@@ -40,7 +40,7 @@ const labeled = (review: AppGuide, name: string) =>
   });
 
 it.each(reviews)(
-  "keeps every picture in the $name review’s gallery",
+  "keeps every picture for the apps shown in the $name review’s gallery",
   (review) => {
     const gallery = find(show(review), "#interface");
     const described = [
@@ -50,18 +50,19 @@ it.each(reviews)(
     );
     const { name, slides } = reviewOriginal(review);
     const app = review.pairs ? [review.pairs.slides[0]] : review.slides;
-    const its = review.pairs ? [review.pairs.slides[1]] : slides;
-    for (const [own, workflow] of [
-      [app, labeled(review, review.name)],
-      [its, labeled(review, name)],
-    ] as const) {
+    const checkPictures = (own: AppGuide["slides"], product: string) => {
+      const workflow = labeled(review, product);
       for (const { alt } of own) expect(described).toContain(alt);
       // A picture that’s in both keeps the gallery’s own description.
       for (const { src, alt } of workflow)
         expect(described).toContain(
           own.find((slide) => slide.src === src)?.alt ?? alt,
         );
-    }
+    };
+    checkPictures(app, review.name);
+    // oracle-change: Unmatched originals stay out of the gallery even when the header has both apps.
+    if (!review.hideOriginalGallery)
+      checkPictures(review.pairs ? [review.pairs.slides[1]] : slides, name);
     // No preview comes up twice.
     const previews = [
       ...gallery.querySelectorAll("button[aria-pressed] img"),
@@ -130,3 +131,15 @@ it("puts a workflow’s text before its pictures, in two columns", () => {
   expect(text.querySelector("img")).toBeNull();
   expect(pictures.querySelector("img")).not.toBeNull();
 });
+
+it.each(reviews.filter((review) => review.hideOriginalGallery))(
+  "omits the original from the $name gallery",
+  (review) => {
+    const gallery = find(show(review), "#interface");
+    const headings = [...gallery.querySelectorAll("h3")];
+    expect(headings.length).toBeLessThanOrEqual(1);
+    expect(headings.map((heading) => heading.textContent)).not.toContain(
+      reviewOriginal(review).name,
+    );
+  },
+);

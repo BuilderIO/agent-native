@@ -14,7 +14,7 @@ export const zettlr: AppGuide = {
     "Zettlr is a free Markdown editor for longer work, for writers whose **drafts grow into chapters with sources to cite**. Citations, linked notes and whole-document export come built in; short pieces need less machinery.",
   verdict: {
     intro:
-      "Zettlr keeps a long draft in separate chapter files, with notes and a bibliography beside the page. When those chapters become one finished document, **does everything you wrote come through**?",
+      "When those chapters become one finished document, **does everything you wrote come through?** Zettlr keeps a long draft in separate chapter files, with notes and a bibliography beside the page.",
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
@@ -56,7 +56,8 @@ export const zettlr: AppGuide = {
       alt: "Zettlr with a drawing, a diagram and a ring that shows 46 of 50 words written",
     },
   ],
-  originalLead: "/store-preview/guides/typora/plan-typora.webp",
+  originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "How does Zettlr feel next to Typora?",
   body: "The page itself is familiar. **Zettlr shows headings, pictures and tables as you type, but some symbols stay visible and some tables appear as plain text.**\n\nWhat’s around the page is different. Zettlr can show your files on one side, an outline on the other and a row of buttons on top.\n\nIt has a distraction-free mode for when you want them gone. Typora leaves you nearly alone with your words from the start.",
   result:
@@ -134,7 +135,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "notes-in-zettlr",
       heading: "Can I link and search my notes in Zettlr?",
-      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], with a map of how notes connect.\n\nYou can also open an Obsidian folder.\n\n**Check linked names when you export.** By default Zettlr removes them completely, so a sentence that uses a note’s name can end up with a gap.\n\n“Unlink internal links” removes only the brackets. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened.\n\nOne person says Zettlr is “always crashing” when that happens.",
+      body: "**Yes, and it suits notes that refer to each other.** One search covers a whole folder and shows the words around each match.\n\nTypora searches a folder too. Zettlr adds tags, a list of related notes and links written as [[note name]], with a map of how notes connect, and you can also open an Obsidian folder.\n\n**Check linked names when you export.** By default Zettlr removes them completely, so a sentence that uses a note’s name can end up with a gap.\n\n“Unlink internal links” removes only the brackets. We haven’t tried it.\n\n**Close a file before you change it anywhere else.** Changing a file in another program while it is open in Zettlr (Linux) leaves the old text on screen until it is reopened, and one person says Zettlr is “always crashing” when that happens.",
       images: [
         {
           label: "Zettlr, one search across four chapters",
@@ -202,7 +203,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "learning-zettlr",
       heading: "What should I set up before I start a long draft?",
-      body: "**Turn on autosave first.** It starts off, and twice on Linux we lost a new sentence when we forced Zettlr to quit.\n\nIt never crashed on its own during our Linux test. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app.\n\nThe last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\n**Try one chapter in the format you’ll submit.** Zettlr’s guides say a web page, Word document or simple PDF needs no extra software.\n\nFor a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
+      body: "**Turn on autosave first.** It starts off, and twice on Linux we lost a new sentence when we forced Zettlr to quit.\n\nIt never crashed on its own during our Linux test. One Mac user reported nine crashes in versions 4.7 and 4.8, some within 15 minutes of opening the app.\n\nThe last two, in October 2026, came while writing in a chapter with about 300 pictures. That report is still open.\n\n**Try one chapter in the format you’ll submit.** A web page, Word document or simple PDF needs no extra software.\n\nFor a PDF laid out like a printed paper, you’ll usually need a free program called LaTeX.",
       images: [
         {
           label: "Zettlr, the export window among its panels",
@@ -269,7 +270,7 @@ export const zettlr: AppGuide = {
     {
       name: "Zettlr",
       love: "**Writing a thesis.** One person used Zettlr for an entire master’s thesis. Another switched from Typora and liked that Zettlr is free and open source.",
-      miss: "**Keeping open files up to date.** One person reports crashes when another program changes an open file. A longtime user switched to Obsidian.",
+      miss: "**Keeping open files up to date.** One person reports crashes when another program changes an open file. One using the Linux Flatpak needed another tool to open folders outside Documents.",
       quotes: [
         {
           text: "I was using Typora, but now I use Zettlr. It's free for every desktop platform and open source.",
@@ -290,10 +291,11 @@ export const zettlr: AppGuide = {
           href: "https://news.ycombinator.com/item?id=47883809",
         },
         {
-          text: "I was a heavy Zettlr user for a few years, but I've since switched to Obsidian and haven't looked back.",
-          emphasis: "haven't looked back",
-          source: "Hacker News, 2024",
-          href: "https://news.ycombinator.com/item?id=41327990",
+          text: "Only complaint I had was not being able to open other directories than /Documents. But I learned access can be given with Flatseal.",
+          emphasis:
+            "not being able to open other directories than /Documents. But I learned access can be given with Flatseal",
+          source: "Flathub, 2025",
+          href: "https://flathub.org/apps/com.zettlr.Zettlr",
         },
       ],
     },

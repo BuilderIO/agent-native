@@ -5,20 +5,20 @@
       "t": "VectorCraft レビュー：2027年、Illustrator の代わりになる？"
     },
     "rev:vectorcraft:edition": {
-      "h": "dd942fcc3764",
-      "t": "2026年12月にテスト · VectorCraft 0.25.3、Web 版 Get インストール数"
+      "h": "28a5b0b0c715",
+      "t": "2026年12月レビュー · Alpha"
     },
     "rev:vectorcraft:intro": {
-      "h": "2495508e6024",
-      "t": "Illustratorを使ったことがある人なら、ツールやパネル、パスファインダーの操作にすぐなじめます。難しいのは、Illustratorで編集を続けられる状態で、誰かに作品を渡すことです。"
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft は、ロゴやアイコン、レタリングを作成できる無料の描画アプリです。クライアントが Illustrator で開いたとき、**描画のどの程度が編集可能な状態で残りますか**？"
     },
     "rev:vectorcraft:choice": {
       "h": "78f6cbfc41f2",
       "t": "Illustratorの無料オープンソース代替アプリ"
     },
     "rev:vectorcraft:reason": {
-      "h": "edc406476de6",
-      "t": "VectorCraft は、Illustrator ユーザーが期待する位置にツール、パネル、ショートカットを配置しています。開発元によると、多くの .ai ファイルを開けます。"
+      "h": "8c46760ee75d",
+      "t": "VectorCraft は、Illustrator ユーザーになじみのあるツール、パネル、ショートカットを備え、多くの .ai ファイルを開けます。"
     },
     "rev:vectorcraft:headline": {
       "h": "5b7d87f5d9e4",
@@ -41,8 +41,8 @@
       "t": "機能"
     },
     "rev:vectorcraft:tradeoff": {
-      "h": "ff82464df246",
-      "t": "VectorCraftでは、ロゴ、アイコン、ポスター、地図を作成できます。グラデーションメッシュ、画像トレース、1つのファイル内で複数のアートボードを使う機能もあります。**クライアント向けのレビューリンクはなく**、文章による指示から描画することもできません。"
+      "h": "5089817520f6",
+      "t": "**複数のアートボード、グラデーションメッシュ、画像トレースを使って、1つのファイルでロゴ一式を作成できます**。VectorCraft にはクライアント確認用のリンク機能がなく、文章による説明から描画することもできません。"
     },
     "rev:vectorcraft:takeaway": {
       "h": "f1cde19bcfdb",
@@ -57,8 +57,8 @@
       "t": "VectorCraft は、ロゴ、アイコン、ポスター、地図の作成に使える無料のオープンソース描画アプリです。Illustrator に似たレイアウトで、ツールやショートカットもよく似ています。開発元によると、多くの .ai ファイルを開けますが、.ai 形式で保存し直すと、レイヤーやライブ効果が保持されない場合があります。"
     },
     "rev:vectorcraft:v.intro": {
-      "h": "d499204175ba",
-      "t": "VectorCraftは、ロゴ、アイコン、ポスター、地図を作る人向けの無料描画アプリです。**PDFまたはSVGで納品できるなら選びましょう**。クライアントが編集可能な.aiファイルを求める場合は、Illustratorを使い続けましょう。"
+      "h": "9f1c120b98c4",
+      "t": "VectorCraft は、ロゴやアイコン、レタリングを作成できる無料の描画アプリです。クライアントが Illustrator で開いたとき、**描画のどの程度が編集可能な状態で残りますか**？"
     },
     "rev:vectorcraft:v.good[0]": {
       "h": "f6049793ac99",
@@ -153,32 +153,32 @@
       "t": "多くのファイルを開けると開発元は説明"
     },
     "rev:vectorcraft:compat.table.row[0].c[1]": {
-      "h": "96ec99c4c581",
-      "t": "VectorCraft の開発元によると、.ai ファイルを開けますが、一部のブラシや効果は単純な図形に変わります。"
+      "h": "207f270b481d",
+      "t": "VectorCraft は .ai ファイルを開けますが、一部のブラシや効果は単純な図形に変換されます。"
     },
     "rev:vectorcraft:compat.table.row[1].c[0]": {
       "h": "1a04355d2847",
       "t": "レイヤーや効果が変わる場合があります"
     },
     "rev:vectorcraft:compat.table.row[1].c[1]": {
-      "h": "d1d1ad133a1b",
-      "t": "VectorCraft の開発元は、.ai 形式で保存するとレイヤーやライブ効果が変わる場合があると注意しています。"
+      "h": "124dbb1335b6",
+      "t": "**.ai 形式で保存すると、レイヤーやライブ効果が変わることがあります**。"
     },
     "rev:vectorcraft:compat.table.row[2].c[0]": {
       "h": "1a2ddaaf5ce7",
       "t": "テストでは20点中11点が合格"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "5f8b0d8c03c8",
-      "t": "テキストの背後にピンクの四角がないか、地図の塗りつぶし部分に細い線が入っていないか確認してください。失敗した8点で最も多く見られた問題です。20点のうち1点は判定できませんでした。"
+      "h": "8f6fb113e737",
+      "t": "テキストの背後にある**ピンクの四角形**や、地図の塗りつぶし部分を横切る細い線がないか確認してください。これらは、うまくいかなかった8点の図で最もよく見られた問題です。20点のうち1点は評価できませんでした。"
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "簡単な図形でロゴを作れる？"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "eb059b8c8052",
-      "t": "**図形を組み合わせて新しいロゴを作るなら、VectorCraftがおすすめです。** Pathfinderで図形を結合したり、一方をもう一方から切り抜いたりするまでは、それぞれが独立したままです。SVG-Editではこの操作ができません。"
+      "h": "4c72944add2e",
+      "t": "**シンプルな図形からロゴを作り、パーツごとに調整できます。** Pathfinder で結合したり、一方の図形からもう一方を切り抜いたりするまでは、パーツは別々のままです。SVG-Edit ではこの操作はできません。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "5a6d68dae916",
@@ -217,8 +217,8 @@
       "t": "開発者は描画を自動化できますか？"
     },
     "rev:vectorcraft:qa[0][1]": {
-      "h": "1719418492f2",
-      "t": "VectorCraftの別のコマンドラインアプリにはMCPサーバーが含まれており、AIアシスタントで作品を描いたり確認したりできます。サーバーは実行せず、コードを確認しました。"
+      "h": "3b65bf9bf555",
+      "t": "**VectorCraft の別のコマンドラインアプリにある MCP サーバーを通じて、AI アシスタントが作品を描画したり確認したりできます**。サーバーは実行せず、コードを確認しました。"
     },
     "rev:vectorcraft:qa[0][2]": {
       "h": "9554575bfbf8",
@@ -229,8 +229,8 @@
       "t": "VectorCraftで.aiファイルを開けますか？"
     },
     "rev:vectorcraft:qa[1][1]": {
-      "h": "b35a67c201b8",
-      "t": "VectorCraftの開発元は.aiに対応していると案内しています。ブラシや効果の一部は単純な図形に変わるため、元のファイルは残しておきましょう。"
+      "h": "c18bd8eecb07",
+      "t": "**多くの .ai ファイルを開けますが、元のファイルは保管しておきましょう。** 一部のブラシや効果は単純な図形に変換されます。"
     },
     "rev:vectorcraft:qa[1][2]": {
       "h": "8e7a3e1e28ab",
@@ -241,8 +241,8 @@
       "t": "Illustratorを使っている人にVectorCraftのファイルを送れますか？"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "9499fe401c1e",
-      "t": "閲覧や印刷にはPDFを送りましょう。編集用に送る場合は、SVGをIllustratorで開いてから確認しましょう。VectorCraftは.aiファイルも保存できますが、レイヤーや効果が失われる場合があります。"
+      "h": "c225350aa71a",
+      "t": "**閲覧や印刷用に PDF を送る**か、編集に出す前に Illustrator で SVG を確認しましょう。VectorCraft は .ai ファイルも保存できますが、レイヤーや効果が失われることがあります。"
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -253,8 +253,8 @@
       "t": "VectorCraftは有料の仕事に使えますか？"
     },
     "rev:vectorcraft:qa[3][1]": {
-      "h": "e5630171a58f",
-      "t": "SVG、PNG、PDFで納品するシンプルな仕事なら使える場合があります。開発元はまだ初期バージョンと説明しているため、バックアップを取り、完成ファイルを確認しましょう。"
+      "h": "e752b62efc43",
+      "t": "**SVG、PNG、PDF で納品できるシンプルな作業から始めましょう。** VectorCraft はまだ alpha 版なので、バックアップを取り、完成したファイルを確認してください。"
     },
     "rev:vectorcraft:qa[3][2]": {
       "h": "14eb0adda435",
@@ -265,8 +265,8 @@
       "t": "iPadで使えますか？"
     },
     "rev:vectorcraft:qa[4][1]": {
-      "h": "d6481b03a250",
-      "t": "Illustratorと異なり、VectorCraftにはiPadアプリがありません。デスクトップパソコンとデスクトップブラウザーで使えます。"
+      "h": "ecd5f45b442c",
+      "t": "**VectorCraft に iPad アプリはありません。** デスクトップパソコンとデスクトップブラウザで動作します。"
     },
     "rev:vectorcraft:qa[4][2]": {
       "h": "e224b6a29cdd",
@@ -277,28 +277,28 @@
       "t": "Inkscapeはどうですか？"
     },
     "rev:vectorcraft:qa[5][1]": {
-      "h": "c73c4b226436",
-      "t": "Inkscapeは長い歴史がある、よく知られた無料アプリです。独自の使い方があります。このガイドでは、Apps & Modsから入手して変更できるアプリを紹介しています。"
+      "h": "b0cb5e4b6ad9",
+      "t": "**Inkscape も SVG の描画に使える無料の選択肢です。** 複数ページのレイアウトにも対応しています。"
     },
     "rev:vectorcraft:qa[5][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
     },
     "rev:vectorcraft:note:open-ai-files": {
-      "h": "ed5f097da851",
-      "t": "VectorCraftの開発元によると、多くの .ai ファイルを開けます。一部のブラシや効果は単純な図形に変換されます。"
+      "h": "319df4038150",
+      "t": "VectorCraft は多くの .ai ファイルを開けます。一部のブラシや効果は単純な図形になります。"
     },
     "rev:vectorcraft:note:save-an-ai-file-someone-else-can-edit": {
-      "h": "d1d1ad133a1b",
-      "t": "VectorCraftの開発元は、.ai 形式で保存するとレイヤーやライブ効果が変わる場合があると案内しています。"
+      "h": "5d4dc2fd6f0e",
+      "t": ".ai 形式で保存すると、レイヤーやライブ効果が変わることがあります。"
     },
     "rev:vectorcraft:note:combine-and-cut-shapes": {
       "h": "2a47e9916fdb",
       "t": "パスファインダーを使うと、図形を結合したり、別の図形から切り抜いたりできます。"
     },
     "rev:vectorcraft:note:several-artboards-in-one-file": {
-      "h": "70f00dcb3536",
-      "t": "VectorCraftの開発元は、1つのドキュメントで複数のアートボードを使えると案内しています。"
+      "h": "b3e36dd165eb",
+      "t": "1つのドキュメントに複数のアートボードを保持できます。"
     },
     "rev:vectorcraft:note:turn-a-picture-into-vector-shapes": {
       "h": "d3f3b060aafc",

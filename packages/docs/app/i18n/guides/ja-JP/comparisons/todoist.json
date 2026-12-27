@@ -353,8 +353,8 @@
       "t": "CSV ファイルを読めません"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "t": "ガイドには、未完了タスク、ラベル、期日が引き継がれると書かれています。セクション、リマインダー、添付ファイルは残されます。"
+      "h": "1af57c583b50",
+      "t": "ガイドによると、タスク、ラベル、期限は引き継がれます。**セクション、リマインダー、添付ファイルは引き継がれません**。"
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,20 @@
       "t": "列が結果を決めます"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "t": "自分のサーバーでは Todoist オプションは既定でオフです。Vikunja 自身の CSV 列の選択では、タスクはタイトルなしで日付なしに届きます。"
+      "h": "81b7699cbc76",
+      "t": "自分のサーバーでは、Todoist の選択肢は初期設定でオフになっています。Vikunja 独自の CSV 列の選択肢を使うと、**タスク名も日付もない状態で取り込まれます**。"
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist は、個人用プロジェクト5件とチームプロジェクト5件まで無料で利用できます。Pro は年払いで月額 $5、月払いで月額 $7 です。Business は年払いで1人あたり月額 $8、月払いで1人あたり月額 $10 です。税金は別途かかります。どのプランでも、1プロジェクトにつき未完了のタスクを300件まで保存できます。2026年12月確認。"
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist の代替アプリを見る"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist の公式サイトを見る"
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
@@ -569,12 +581,12 @@
       "t": "Vikunja による Todoist との比較"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "これらのアプリの計測はしていません。"
+      "h": "1c18172652ba",
+      "t": "リストにタスクが300件ある状態でも、3つのアプリは通常、各ジョブを1秒未満で完了しました。テストで公平に比較するには速すぎるため、速度の評価はありません。"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -585,12 +597,12 @@
       "t": "未テスト"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "これらのアプリの計測はしていません。"
+      "h": "1c18172652ba",
+      "t": "リストにタスクが300件ある状態でも、3つのアプリは通常、各ジョブを1秒未満で完了しました。テストで公平に比較するには速すぎるため、速度の評価はありません。"
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -601,12 +613,12 @@
       "t": "未テスト"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "これらのアプリの計測はしていません。"
+      "h": "1c18172652ba",
+      "t": "リストにタスクが300件ある状態でも、3つのアプリは通常、各ジョブを1秒未満で完了しました。テストで公平に比較するには速すぎるため、速度の評価はありません。"
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
+      "h": "f83d298e6751",
+      "t": "評価なし"
     }
   }
 }

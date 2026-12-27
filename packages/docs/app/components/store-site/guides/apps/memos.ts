@@ -12,14 +12,15 @@ export const memos: AppGuide = {
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
   edition:
     "Reviewed December 2026 · Runs in a browser on a computer or server you manage",
-  choice: "A free, open-source stream of quick notes",
+  choice: "A free Apple Notes alternative for quick notes",
   reason:
     "Write short notes with checklists, pictures and several tags, and keep them on a machine you run.",
   slides: [],
   originalLead: "/store-preview/guides/apple-notes/notes-checklist-photo.webp",
+  hideOriginalGallery: true,
   verdict: {
     intro:
-      "Memos collects short notes and checklists in a searchable feed. Running it yourself puts you in charge of **keeping your notes available and backed up**.",
+      "Running your own notes feed puts you in charge of **keeping every note available and backed up**. Your Apple Notes archive won’t import automatically either, and shared checklists behave differently.",
     good: [
       "**Keep a recipe and its shopping list together.** A note can hold a checklist, a table and pictures.",
       "**Narrow a search with tags.** Add #dinner to a recipe, then search within that tag for an ingredient.",
@@ -101,6 +102,33 @@ export const memos: AppGuide = {
         {
           text: [
             "For a few short notes you look up occasionally, a stream works well. If you keep revising the same long documents, Apple Notes’ folders make it easier to return to them.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "capture-and-platforms",
+      heading: "Does Memos work well across Windows, Linux and phones?",
+      blocks: [
+        {
+          text: [
+            "**Yes, it runs in any browser on Windows, Linux, Mac or a phone, as long as that device can reach your server.** Apple Notes has no Windows or Linux app and relies on iCloud.com in a browser.",
+          ],
+        },
+        {
+          text: [
+            "You can paste screenshots, record audio (with transcription if an admin connects an AI service), or publish a note behind a public link. Users pair self-hosted Memos with ",
+            {
+              text: "Moe Memos",
+              href: "https://github.com/mudkipme/MoeMemos",
+            },
+            " for offline phone access, or reach their server over a private VPN such as Tailscale or WireGuard.",
+          ],
+        },
+        {
+          text: [
+            "**The catch:** Memos does not autosave edits automatically, so forgetting to save can lose changes, and scrolling through years of notes on one feed can feel slow. The Agent-Native version keeps every note in one local SQLite file on a single Mac with no network server.",
           ],
         },
       ],
@@ -200,13 +228,13 @@ export const memos: AppGuide = {
   questions: [
     [
       "Is Memos free?",
-      "Yes, all of it. You only pay for a server if you decide to rent one.",
+      "**Yes, all of it.** You only pay for a server if you decide to rent one.",
       "Memos pricing",
       "https://usememos.com/pricing",
     ],
     [
       "Does Memos work on my phone?",
-      "Yes, in the phone’s browser, as long as the phone can reach the computer Memos runs on. If that computer is off, your browser can’t reach your notes. Other people also make phone apps for it, such as Moe Memos, which works offline.",
+      "**Yes, in the phone’s browser, as long as it can reach your server.** If that computer is off, your browser can’t reach your notes, though third-party apps such as Moe Memos work offline.",
       "Moe Memos, a phone app made by other people",
       "https://github.com/mudkipme/MoeMemos",
     ],
@@ -224,12 +252,86 @@ export const memos: AppGuide = {
     ],
     [
       "Can Memos scan paper or take handwriting?",
-      "You can attach a photo, mark it up or draw a separate sketch. We haven’t tried drawing in Memos. For scanning and handwriting directly in a note, use Apple Notes.",
+      "**For scanning and handwriting directly in a note, use Apple Notes.** Memos lets you attach a photo, mark it up or draw a separate sketch, though we haven’t tried its drawing tools.",
       "Drawings and attachments in Memos",
       "https://usememos.com/docs/usage/attachments",
     ],
+    [
+      "Can I add a missing tool to Memos?",
+      "**Carry unfinished and Split headings are ready to use as mods.** Carry unfinished copies only the unchecked tasks from a note into a new linked memo, and Split headings turns one long note into linked memos per Markdown heading after showing a preview.",
+      "What mods are",
+      "/apps/mods",
+    ],
+  ],
+  reports: [
+    {
+      name: "Apple Notes",
+      love: "**Apple Notes keeps an iPhone, iPad and Mac in step and makes sharing simple.** One person says it “worked perfectly across devices”, and another calls sharing “dead simple unlike the other tools out there”.",
+      miss: "**Simultaneous list edits and table bugs.** One person says a shared shopping list “gets mangled” when two people edit at once, and another reports table rows fading away on desktop.",
+      quotes: [
+        {
+          text: "Apple Notes and Reminders did the job just fine and worked perfectly across devices",
+          emphasis: "worked perfectly across devices",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49153266",
+        },
+        {
+          text: "apple notes is legit good in the latest version, and sharing is dead simple unlike the other tools out there. and free yay",
+          emphasis: "sharing is dead simple",
+          source: "Bluesky, April 2023",
+          href: "https://bsky.app/profile/andrewlombardi.com/post/3jualguqp6l24",
+        },
+        {
+          text: "I use it for sharing things like shopping lists with my wife. If I edit something while she's also editing, it gets mangled.",
+          emphasis: "it gets mangled",
+          source: "Hacker News, 2024",
+          href: "https://news.ycombinator.com/item?id=41690522",
+        },
+        {
+          text: "If you use tables, the last few rows start to fade away. This happens for every table used in every single note.",
+          emphasis: "the last few rows start to fade away",
+          source: "Bluesky, April 2024",
+          href: "https://bsky.app/profile/luciusnite.com/post/3kq7km7inra2c",
+        },
+      ],
+    },
+    {
+      name: "Memos",
+      love: "**Memos puts time first and stays light to self-host.** One user says it’s the first notes app they’ve gone all in on that makes time a first-class feature, and another calls it “lovely for quick notes and thoughts”.",
+      miss: "**Shared checklists, exports and finding older notes.** One person says others can’t tick off items on a shared checklist, another struggled to figure out exports, and a third finds old notes hard to locate in an infinite scroll.",
+      quotes: [
+        {
+          text: "It's the first note taking app I've went all in on that seems to make time a first-class feature",
+          emphasis: "make time a first-class feature",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=43434536",
+        },
+        {
+          text: "This is just personal twitter which is lovely for quick notes and thoughts.",
+          emphasis: "lovely for quick notes and thoughts",
+          source: "Bluesky, March 2025",
+          href: "https://bsky.app/profile/vivianlobo.bsky.social/post/3ljwp7seebg26",
+        },
+        {
+          text: "Last time I tried usememos I couldn't figure out how you can export the notes, which gave me a bad feeling",
+          emphasis: "couldn't figure out how you can export the notes",
+          source: "Lemmy, August 2025",
+          href: "https://lemmy.world/comment/19115760",
+        },
+        {
+          text: "Recently discovered that other users on my memos instance can't edit notes I've shared to them. They can't even mark checkmarks in lists",
+          emphasis: "can't even mark checkmarks in lists",
+          source: "GitHub, 2026",
+          href: "https://github.com/usememos/memos/issues/5994",
+        },
+      ],
+    },
   ],
   notes: {
+    "same-notes-everywhere":
+      "Apple Notes syncs across your Apple devices automatically once iCloud is on. Self-hosted Memos opens from any browser that can reach your server, while the Agent-Native version keeps notes on one Mac.",
+    "format-text":
+      "Both offer headings, bold text and lists. Memos has a formatting toolbar and shortcuts as well as Markdown.",
     "own-server": "",
     "shared-list":
       "One Memos user reported that people they shared a checklist with couldn’t tick off items.",

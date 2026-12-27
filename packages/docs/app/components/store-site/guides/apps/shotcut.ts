@@ -11,7 +11,7 @@ export const shotcut: AppGuide = {
   description:
     "Shotcut suits people who make their own tutorials, talking heads and family films. Keep Premiere Pro if people send you its projects or you use several cameras.",
   edition: "December 2026 · Shotcut 26.11.15 for Mac, Windows and Linux",
-  choice: "A free, open-source Premiere Pro alternative for simple videos",
+  choice: "A free Adobe Premiere Pro alternative for simple edits",
   reason:
     "Shotcut covers cutting, titles, captions and color without a subscription. It suits people who finish their own videos and don’t trade projects with other editors.",
   window: {
@@ -21,8 +21,13 @@ export const shotcut: AppGuide = {
     alt: "A travel film open in Shotcut, with a contrast filter on the left, a snowy fjord with the title Arctic Norway in the preview, and titles, footage and music on the timeline",
   },
   slides: [
-    clipSlide(shotcutTracking),
-    clipSlide(shotcutVertical),
+    {
+      src: "/store-preview/guides/premiere-pro/main-shotcut.webp",
+      alt: "A travel film open in Shotcut, with a contrast filter on the left, a snowy fjord with the title Arctic Norway in the preview, and titles, footage and music on the timeline",
+      credit: [works.fjords, works.macleod],
+      width: 3200,
+      height: 2000,
+    },
     {
       src: "/store-preview/guides/capcut/color-shotcut.webp",
       alt: "Shotcut with its color tools beside a frozen waterfall",
@@ -30,10 +35,12 @@ export const shotcut: AppGuide = {
       width: 3200,
       height: 2000,
     },
+    clipSlide(shotcutVertical),
+    clipSlide(shotcutTracking),
   ],
   verdict: {
     intro:
-      "In Shotcut you open a clip and start cutting, with no import step and nothing to pay. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
+      "In Shotcut you open a clip and start cutting, with no import step. It leaves out some of what Premiere Pro does, so **would you miss any of it** on a long project or a two-camera interview?",
     good: [
       "**You can open a clip and start cutting.** There’s no import step, and you can mix sizes and frame rates on one timeline.",
       "**Captions are included.** Shotcut can listen to your video and write them on your own computer, once you’ve downloaded a speech file. We haven’t tried that part.",
@@ -48,7 +55,7 @@ export const shotcut: AppGuide = {
   headline: "What does Shotcut feel like after Premiere Pro?",
   body: "**You’ll know the timeline, but you’ll miss some of the tools around it.** Shotcut has stacked tracks, trimming, markers and many of the usual keys, including J, K and L to play and I and O to mark a clip.\n\n**Shotcut uses filters for everything from zooming in to correcting color and cleaning up a voice.** A title can be a filter on a clip or a text clip of its own, and there’s a small library with some animated text.",
   result:
-    "**You see one picture at a time.** Premiere Pro can show the original clip and the finished edit side by side, but in Shotcut you switch between them.\n\nYou can save your own workspace layout.",
+    "**You see one picture at a time.** Premiere Pro can show the original clip and the finished edit side by side, but in Shotcut you switch between them. You can save your own workspace layout.",
   snag: "**There are no slip and slide tools yet**, so changing which part of a shot plays without moving it takes extra steps. You can still drag a cut between two clips, and close the gap as you trim.",
   comparison: "Features",
   tradeoff:

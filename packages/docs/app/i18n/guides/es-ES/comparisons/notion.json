@@ -321,8 +321,8 @@
       "t": "0 de 12 páginas se veían bien"
     },
     "alt:notion:compat.table.row[0].c[2]": {
-      "h": "e50cc209e9d5",
-      "t": "Todas las fechas de nuestros CSV de muestra aparecían un día antes en AppFlowy (hora del Pacífico de EE. UU.). Las imágenes junto a los archivos Markdown de muestra no aparecían."
+      "h": "3126d579e82f",
+      "t": "Todas las fechas de los CSV de muestra **aparecían un día antes en AppFlowy (hora del Pacífico de EE. UU.)**. Las imágenes junto al Markdown de muestra no aparecían."
     },
     "alt:notion:compat.table.row[1].c[0]": {
       "h": "90f3407d3f62",

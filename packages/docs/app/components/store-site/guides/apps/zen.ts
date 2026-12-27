@@ -16,17 +16,18 @@ export const zen: AppGuide = {
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Zen 1.27.1b for Mac · Based on documentation, plus our speed test",
-  choice: "A free, open-source browser that works like Arc",
+  choice: "A free Arc browser alternative with vertical tabs",
   reason:
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   slides: [clipSlide(zenScroll)],
+  hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:
     "**Zen’s import keeps pinned tabs.** We read its code and release notes but didn’t try it ourselves, so save your unpinned links from Arc’s signed-out screen too.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
-    "your-arc-spaces-imported": "Zen documents the import. We didn’t try it.",
+    "your-arc-spaces-imported": "Zen documents the import. We didn’t try it. Arc: this is about leaving Arc, so it doesn’t apply to Arc itself.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":
@@ -38,7 +39,7 @@ export const zen: AppGuide = {
       "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Zen says 1.28b fixes it; we haven’t tested that. This is unconfirmed for Arc.",
+      "Protected video didn’t play in the release we reviewed. Zen says 1.28b fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
@@ -348,7 +349,7 @@ export const zen: AppGuide = {
   ],
   verdict: {
     intro:
-      "**Zen is a good choice if you organized your day around Arc’s spaces.** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves.\n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions.",
+      "**Can Zen bring back the way you worked in Arc’s spaces?** Its release notes and code describe how to bring over folders and pinned tabs. We couldn’t try the import ourselves.\n\nSave your unpinned links separately and look for Firefox versions of your Chrome extensions.",
     good: [
       "**Every project can have its own space.** Zen says you can keep the tabs, pins and folders for each project together. Zen says each space can have its own container, keeping work and personal sign-ins apart.",
       "**You can peek at a link and keep your place.** Glance opens it in a panel over what you’re reading. In an ordinary tab, hold Shift and click.\n\nIn a pinned tab, links to other sites do it without the shortcut.",

@@ -12,7 +12,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap.",
   verdict: {
     intro:
-      "MarkText is free and shows your Markdown as a finished page while you write, much like Typora. Before you open your own notes in it, **find out what it can do to a wide table**.",
+      "**Before you open your own notes in it, find out what it can do to a wide table.** MarkText shows your Markdown as a finished page while you write.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
@@ -29,7 +29,7 @@ export const marktext: AppGuide = {
     "Timed on Linux against Zettlr, three rounds each. Typora wasn't in this test.",
   performance:
     "**MarkText exported the book as HTML in under half a second and as PDF in about 1.8 seconds, but cutting the whole book and saving took about 3.6 seconds.** Zettlr took about 4.6 seconds for HTML and 5.7 for PDF, and cut and saved in about 0.3 seconds. We timed both on Linux; Typora wasn't in this test.",
-  choice: "A free, open-source editor built on Typora’s idea",
+  choice: "A free, open-source Typora alternative for Markdown editing",
   reason:
     "You write on one clean page and the Markdown symbols disappear as you type. **It’s free, open source and being updated again.**",
   window: {
@@ -46,7 +46,8 @@ export const marktext: AppGuide = {
       height: 1800,
     },
   ],
-  originalLead: "/store-preview/guides/typora/plan-typora.webp",
+  originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "Is MarkText really like Typora?",
   body: "It’s built on the same idea. **You type on one page, and the Markdown turns into finished text where it stands.**\n\nBoth apps can dim everything but the part you’re writing. One person who had paid for Typora called MarkText “maybe 85% there” in 2022.",
   result:
@@ -104,9 +105,9 @@ export const marktext: AppGuide = {
       body: "**Yes for tables you make yourself, less so for ones you paste.** You choose the table’s size and type straight into the cells, with no Markdown symbols showing, and you can drag rows and columns into a new order.\n\nPasted tab-separated text can land in a single cell, so check a pasted table before relying on it. Typora also lets you pick a size and type in the cells, so tables aren’t a reason to switch.",
       images: [
         {
-          label: "Typora, a table of prints",
-          src: "/store-preview/guides/typora/table-typora.webp",
-          alt: "Typora with a table of prints and no symbols showing",
+          label: "MarkText, two tables in a passage report",
+          src: "/store-preview/guides/marktext/tables-marktext.webp",
+          alt: "MarkText showing two tables in a passage report, with no Markdown symbols",
         },
       ],
       credit: [
@@ -120,7 +121,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "folders-in-marktext",
       heading: "Can I keep a whole folder of notes in MarkText?",
-      body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window.\n\nLike Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
+      body: "**Open a folder and its files sit beside your page, ready to search all at once.** Click a match to open its file.\n\nFiles open in tabs, and the newest version lets you add more than one folder to a window. Like Typora, it doesn’t have links between notes written as [[note name]]. People have been asking for them in both apps for years, so for notes that link to each other, look at Zettlr.",
       images: [],
       credit: [
         {
@@ -137,7 +138,7 @@ export const marktext: AppGuide = {
       kind: "images",
       id: "export-in-marktext",
       heading: "Can MarkText save a PDF or a Word document?",
-      body: "**MarkText’s guide lists PDF export. Word files need an extra program.**\n\nFor a PDF or web page, the guide describes three styles and settings for paper size, margins, headers and footers. Both MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export.\n\n**Choose Typora if you need page numbers.** Its export guide shows how to add them.\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish.",
+      body: "**MarkText lists PDF export. Word files need an extra program.** For a PDF or web page, you get three styles and settings for paper size, margins, headers and footers.\n\nBoth MarkText and Typora use a free helper called Pandoc for Word files, and we haven’t tested either export. **Choose Typora if you need page numbers.**\n\nMarkText’s request for page numbers is still open. When we saved a web page on Linux, one picture link still pointed to our own computer, so check links before you publish.",
       images: [],
       credit: [
         {
@@ -241,14 +242,14 @@ export const marktext: AppGuide = {
   reports: [
     {
       name: "MarkText",
-      love: "**Writing in MarkText.** One person who switches between VS Code and MarkText says it does the job perfectly.",
+      love: "**Writing in MarkText.** One person uses it daily for notes in a folder synced with Git.",
       miss: "In 2021 one person called MarkText “rather buggy” and said it had lost their data. The older complaint that nobody was updating it no longer holds.",
       quotes: [
         {
-          text: "I switch between VS Code and MarkText. It does the job perfectly.",
-          emphasis: "It does the job perfectly",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=44097718",
+          text: "MarkText 0.21.1 is a huge step forward, thank you! I use it daily for note-taking on a Git-synced folder of Markdown files.",
+          emphasis: "I use it daily for note-taking",
+          source: "GitHub, 2026",
+          href: "https://github.com/marktext/marktext/issues/5696",
         },
         {
           text: "Mark Text is rather buggy and has frustrated me too many times with lost data to recommend it.",

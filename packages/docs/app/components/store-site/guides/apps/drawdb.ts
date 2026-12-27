@@ -17,7 +17,7 @@ export const drawdb: AppGuide = {
     "**drawDB lets you design a database and save a picture without signing in.** For a team editing one diagram together, dbdiagram.io’s guest policy can make it cheaper.",
   verdict: {
     intro:
-      "In drawDB you can design a database by drawing tables or typing DBML. **What changes when a colleague needs to edit the diagram with you?**",
+      "You’ve sketched out a database and a colleague wants to work on it with you. **What will it cost to edit the same diagram together?**",
     good: [
       "**Start with text or a diagram.** Import DBML from dbdiagram.io or the SQL that creates your tables, then check the result against the original.",
       "**You can tidy up a busy diagram.** A layered layout arranges linked tables for you. Hide the link names before saving a picture if they get in the way.",
@@ -307,7 +307,7 @@ export const drawdb: AppGuide = {
     "coding-agents":
       "An agent can edit your dbdiagram.io file and update the diagram for free. drawDB’s paid connection lets an agent read your diagrams, but not change them.",
     "self-host":
-      "You can run drawDB on your own server with Docker, without its paid features. Whether dbdiagram.io offers self-hosting could not be verified from its documentation.",
+      "You can run drawDB on your own server with Docker, without its paid features. We couldn’t confirm whether you can host dbdiagram.io yourself because the public code we found covers only the DBML tools.",
     "no-account":
       "One dbdiagram.io user reports needing to sign in to export. drawDB saved a PNG with no account.",
   },

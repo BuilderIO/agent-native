@@ -1,4 +1,3 @@
-import { abletonLivePerformance } from "../ableton-live-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -12,13 +11,14 @@ export const opendaw: AppGuide = {
   description:
     "openDAW is a free browser music studio with built-in instruments and clip launching, without VST plug-in support or multi-take vocal comping.",
   edition: "Agent-Native version · openDAW Studio, build 8984bf5",
-  choice: "A free music studio for building beats and arranging tracks",
+  choice:
+    "A free Ableton Live alternative for building beats and arranging tracks",
   reason:
     "openDAW lets you build beats and full arrangements with its own instruments, for free. It can’t load the VST plug-ins you already own.",
   slides: [],
   verdict: {
     intro:
-      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. This free music studio gets a harder test **when you want to record a singer or use a synth you already own**.",
+      "Open openDAW in a browser and you can have drums, a bass line and keys going without buying a single sound. It gets a harder test **when you want to record a singer or use a synth you already own**.",
     good: [
       "**Built-in instruments are free.** Drums, synths and effects come included with no extra installs or licenses.",
       "**You can use it on almost any computer.** The website opens in a browser, so you and a bandmate can use the same studio on different machines.",
@@ -30,6 +30,7 @@ export const opendaw: AppGuide = {
       "**Big songs can be slow.** Changing or exporting a very dense song on the website took long enough to interrupt your work.",
     ],
   },
+  hideOriginalGallery: true,
   headline: "How does openDAW work next to Ableton Live?",
   body: "**If you launch clips in Ableton Live, openDAW will feel familiar.** As in Session View, you start groups of clips together, so you can try two bass lines against the same drums before you choose one for the chorus.",
   result:
@@ -38,7 +39,8 @@ export const opendaw: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Vocal comping is a clear gap.** Ableton Live lets you build one vocal from the best parts of multiple takes, while openDAW puts each take on its own track and leaves the piecing together to you.",
-  performance: abletonLivePerformance.summary,
+  performance:
+    "**Expect pauses once a song gets big.** In a very dense song on openDAW’s website, moving every note to a new key took several seconds and saving the audio took nearly half a minute.\n\nThe chart shows it beside Helio, a free note editor that did each of those jobs in under a second. Smaller songs may feel quicker, but we didn’t time one.\n\nWe didn’t time Ableton Live or the edition you install with Get.",
   compatibility: {
     heading: "Can I open my Ableton Live songs in openDAW?",
     table: {

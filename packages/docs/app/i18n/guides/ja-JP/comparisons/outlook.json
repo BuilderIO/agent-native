@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "ce9e6520a445",
-      "t": "Thunderbird は、複数のアカウントをまとめて使える無料のメール・カレンダーアプリです。MailCraft は、昔ながらの Outlook のフォルダー、閲覧ウィンドウ、リボンを再現します。\n\n**Thunderbird や MailCraft で、仕事用メールや古い Outlook のアーカイブを扱えますか？**"
+      "h": "53a5b4d4851f",
+      "t": "**Outlook からの乗り換えを検討していますか？Thunderbird や MailCraft で、仕事のメールや以前の Outlook のアーカイブを扱えるでしょうか？** Thunderbird は、複数のアカウントを同時に使える無料のメール・カレンダーアプリです。MailCraft は、従来の Outlook のフォルダー、閲覧ウィンドウ、リボンを再現しています。"
     },
     "alt:outlook:overview": {
       "h": "2dbf0662e33c",
@@ -17,8 +17,8 @@
       "t": "Focused と Other が選択された Microsoft Outlook のメッセージ一覧設定"
     },
     "alt:outlook:orig.rev.intro": {
-      "h": "6feaccfa6343",
-      "t": "**1日が会議招待で回っているなら Outlook に勝つのは難しくなりますが、検索と同期には不満が集まります。**"
+      "h": "fad958f13a8d",
+      "t": "**会議の招待が多いなら、Outlookに勝るアプリはなかなかありません**が、検索と同期には不満の声があります。"
     },
     "alt:outlook:orig.rev.good[0]": {
       "h": "3f45788e8955",
@@ -93,8 +93,8 @@
       "t": "注文に関するメッセージをフォルダーに移動してタグを付けるよう設定された、Thunderbird のフィルター規則ウィンドウ"
     },
     "alt:outlook:app:thunderbird.rev.intro": {
-      "h": "fc801845b100",
-      "t": "**Thunderbird は複数のアカウントと Google カレンダーを扱う人には向いていますが、メールを仕分けしてくれるわけではありません。**"
+      "h": "9d8860d6fcd4",
+      "t": "**複数のアカウントとGoogleカレンダーを使い分ける人にはThunderbirdが向いています**が、メールの振り分けは自分で行う必要があります。"
     },
     "alt:outlook:app:thunderbird.rev.good[0]": {
       "h": "4591fcb5ae5c",
@@ -181,8 +181,8 @@
       "t": "実際のメールボックスではなく、組み込みのデモ受信トレイです。"
     },
     "alt:outlook:app:mailcraft.rev.intro": {
-      "h": "a3dabaa9a1cf",
-      "t": "**MailCraft はクラシック Outlook が恋しい人のためで、本当のテストは職場がサインインを許可するかどうかです。**"
+      "h": "4f03bf836402",
+      "t": "**昔ながらのOutlookを懐かしく思う人にはMailCraftが向いています**。実際に使えるかどうかは、職場のアカウントでサインインできるかがポイントです。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
       "h": "bd0ccdf84c57",
@@ -213,32 +213,32 @@
       "t": "今朝、Outlook は「接続を試みています」で止まっていましたが、MailCraft は問題なく接続して動作しました。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (count には含まれません)"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:outlook:app:mailcraft.rev.q[1].text": {
       "h": "89e4395288e0",
       "t": "私の組織の Microsoft 365 テナントはカスタム (サードパーティー) アプリケーションを許可していないので、仕事用アカウントで MailCraft にサインインできません。"
     },
     "alt:outlook:app:mailcraft.rev.q[1].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (count には含まれません)"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:outlook:app:mailcraft.rev.q[2].text": {
       "h": "240a868c25a5",
       "t": "複数の異なるメールアカウントでしばらく使っており、パフォーマンス、クリーンな UI、全体的なアプローチに本当に感銘を受けています。"
     },
     "alt:outlook:app:mailcraft.rev.q[2].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (count には含まれません)"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:outlook:app:mailcraft.rev.q[3].text": {
       "h": "5664ff7ef715",
       "t": "すべての pop3 アカウント (pop3 のみ持っています) を mailcraft に設定したかったのですが、どうやら不可能のようです。"
     },
     "alt:outlook:app:mailcraft.rev.q[3].source": {
-      "h": "6e2708e77086",
-      "t": "GitHub, 2026 (count には含まれません)"
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].q": {
       "h": "cc6fd15eb4b5",
@@ -313,8 +313,8 @@
       "t": "1つの一覧に複数のアカウント"
     },
     "alt:outlook:compat.table.row[0].c[2]": {
-      "h": "82c10e9aef56",
-      "t": "勤務先が別のメールアプリを許可する必要がある場合があり、仕事用アカウントは受信だけでなく送信もできなければなりません。"
+      "h": "3f3cfca446d9",
+      "t": "別のメールアプリを使うには勤務先の許可が必要な場合があります。また、**仕事用アカウントでメールを受信するだけでなく、送信できることも必要です**。"
     },
     "alt:outlook:compat.table.row[1].c[0]": {
       "h": "2a97b62fa263",
@@ -325,20 +325,60 @@
       "t": "デスクトップアプリは同じサーバーメールを表示できます (ドキュメント)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "216ec6e05ae4",
-      "t": "インポートされた .pst は別コピーなので、後の変更は引き継がれません。Quick Steps には同等機能がありません。"
+      "h": "5b14ef28e912",
+      "t": "インポートした .pst は独立したコピーなので、**その後の変更は反映されません**。クイック操作に相当する機能もありません。"
     },
     "alt:outlook:cred[0].text": {
       "h": "4b34b9f76eec",
       "t": "MailCraft の画像: .pst ファイルのインポートにはデスクトップアプリが必要です。"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook for Macは個人利用なら無料です。Microsoftは広告なしのメールを有料で提供しています。Microsoft 365 PersonalにはWordとExcelが含まれ、米国では月額$9.99または年額$99.99です。料金は2026年12月に確認しました。"
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "無料のOutlook代替アプリを見る"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "「重要」と「その他」を選択したMicrosoft Outlookのメッセージ一覧設定"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "メールとカレンダーに対応し、専用のスマホアプリもあります"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "小規模企業のメールをMicrosoftから移行するのに向いています"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "37bb48823a12",
+      "t": "**100,000件のメッセージがあるフォルダでは、MailCraftのデスクトップアプリが3つの作業すべてでより速く動きました。**差出人での並べ替えは0.5秒で、Thunderbirdの約2.6秒より速い結果でした。特定の差出人のメールを見つけるのも0.3秒で、Thunderbirdの約2.7秒より速くできました。\n\nThunderbirdは1秒を少し過ぎたころに最初の検索結果を表示しましたが、一覧の内容はその後も変わり続けました。計測時間は、一覧の変化が止まるまでとしています。\n\n一般的なメールボックスでは差が小さくなる可能性があります。Outlookの時間は計測していません。"
+    },
+    "orig:outlook:perf.scope": {
+      "h": "6c442352092a",
+      "t": "メッセージ一覧の変化が止まるまでの中央値、各3回 · 2026年12月26日"
+    },
+    "orig:outlook:perf.method": {
+      "h": "6e45700557e9",
+      "t": "2026年12月26日、同じLinux仮想マシン（プロセッサコア8個、Ubuntu 24.04、物理画面なし）でMailCraft 0.19.0とThunderbird 162.0を実行しました。どちらにも同じ架空のメッセージを100,000件用意し、アカウントやメールサーバーには接続していません。GetからインストールされるWeb版ではなく、MailCraftのデスクトップアプリを計測しました。各アプリでそれぞれの作業を交互に3回行い、中央の計測値を採用しました。各アプリは作業ごとに0.1秒までは減点されません。"
+    },
+    "orig:outlook:perf.limits": {
+      "h": "05f6cf6861a4",
+      "t": "MailCraftではメッセージをアプリに直接インポートしました。Thunderbirdでは、メールファイルを空のフィード項目に属するローカルフォルダに入れました。Thunderbirdの通常の検索はこの種類のフォルダに対応していないため、開いているフォルダを検索するQuick Filterを使いました。各計測は、最後にクリックまたは貼り付けをしてからメッセージ一覧の変化が止まるまでです。Thunderbirdの計測を1回見た後に、このルールを追加しました。結果が最初に表示されるまでだけを数えても、評価は変わりません。0.05秒間隔で撮影した画面から計測したため、MailCraftでフォルダを開く時間が0.05秒というのは、次の画面撮影までに準備ができていたという意味に限られます。MacやWindowsでの動作、実際のアカウントへの接続、メールのダウンロード中の動作はテストしていません。"
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての計測結果"
     },
     "cmp:outlook:takeaway": {
       "h": "5d5b1b66ebed",
       "t": "複数のアカウントで使える無料のメール・カレンダーアプリを探しているなら、**まず Thunderbird を試してください**。\n\n昔ながらの Outlook が恋しい、または古い .pst ファイルを開きたい場合は、**MailCraft のデスクトップアプリを試し**、試用中は Outlook も残しておきましょう。\n\n勤務先が別のメールアプリを許可していない場合は、Outlook を使い続けてください。"
     },
     "cmp:outlook:method": {
-      "h": "72fa60aad3ba",
-      "t": "Microsoft のヘルプページと、MailCraft のドキュメント、リリースノート、既知の問題一覧を比較しました。Outlook for Mac 16.118 では、アプリ内の英語メニュー項目とアカウントの選択肢を確認しました。メールボックスの接続、メッセージの送信、会議室の予約は行っていません。Agent-Native 版では、0.17.1 の .pst インポートコマンドを選びました。MailCraft からは、ブラウザーではファイルをインポートできないと表示されました。ファイルの選択やアカウントの接続は行っていません。サインイン、メール送信、会議の予定については、ドキュメントとユーザーの報告を参考にしました。Thunderbird については、現行の安定版に含まれる開発元のコードを確認しました。画像の撮影では、Linux 上で長期サポート版の Thunderbird 153.9 を開き、架空のメールと予定を使いました。アカウントへの接続や機能のテストはしていません。この比較では、メールの検索やファイルの添付は扱っていません。"
+      "h": "c08876f2f34e",
+      "t": "Microsoftのヘルプページと、MailCraftのドキュメント、リリースノート、既知の制限事項一覧を比較しました。Outlook for Mac 16.118については、アプリ内の英語メニュー項目とアカウントの選択肢を、アプリのファイルで確認しました。メールボックスには接続せず、メッセージの送信や会議室の予約もしていません。Agent-Native版の0.17.1では、.pstのインポートコマンドを選びました。MailCraftには、ブラウザからはファイルをインポートできないと表示されました。ファイルの選択やアカウントへの接続はしていません。サインイン、メールの送信、会議の設定については、ドキュメントとユーザーからの報告を参考にしました。Thunderbirdについては、最新の安定版に含まれる開発元のコードをもとに回答しています。画面の撮影には、Linuxで架空のメールと予定を用意し、長期サポート版のThunderbird 153.9を開きました。アカウントには接続せず、この環境では機能もテストしていません。2つの無料アプリはLinuxで個別に計測しました。機能比較にはメール検索とファイル添付を含めていません。"
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -449,16 +489,36 @@
       "t": "今朝、Outlook は「接続を試みています」で止まっていましたが、MailCraft は問題なく接続して動作しました。切り替えを妨げている1つの機能は、KnowBe4 Phish Alert Button (PAB) への対応の欠如です。"
     },
     "cmp:outlook:fb[1].q[0].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, December 2026 (count には含まれません)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub、2026年12月"
     },
     "cmp:outlook:fb[1].q[1].text": {
       "h": "89e4395288e0",
       "t": "私の組織の Microsoft 365 テナントはカスタム (サードパーティー) アプリケーションを許可していないので、仕事用アカウントで MailCraft にサインインできません。"
     },
     "cmp:outlook:fb[1].q[1].source": {
-      "h": "bac57ac38f0c",
-      "t": "GitHub, December 2026 (count には含まれません)"
+      "h": "ffeace8ab3c9",
+      "t": "GitHub、2026年12月"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "6c442352092a",
+      "t": "メッセージ一覧の変化が止まるまでの中央値、各3回 · 2026年12月26日"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "37bb48823a12",
+      "t": "**100,000件のメッセージがあるフォルダでは、MailCraftのデスクトップアプリが3つの作業すべてでより速く動きました。**差出人での並べ替えは0.5秒で、Thunderbirdの約2.6秒より速い結果でした。特定の差出人のメールを見つけるのも0.3秒で、Thunderbirdの約2.7秒より速くできました。\n\nThunderbirdは1秒を少し過ぎたころに最初の検索結果を表示しましたが、一覧の内容はその後も変わり続けました。計測時間は、一覧の変化が止まるまでとしています。\n\n一般的なメールボックスでは差が小さくなる可能性があります。Outlookの時間は計測していません。"
+    },
+    "cmp:outlook:trial.method": {
+      "h": "2e9e989acb0e",
+      "t": "2026年12月26日、同じLinux仮想マシン（プロセッサコア8個、Ubuntu 24.04、物理画面なし）でMailCraft 0.19.0とThunderbird 162.0を実行しました。どちらにも同じ架空のメッセージを100,000件用意し、アカウントやメールサーバーには接続していません。GetからインストールされるWeb版ではなく、MailCraftのデスクトップアプリを計測しました。各アプリでそれぞれの作業を交互に3回行い、中央の計測値を採用しました。各アプリは作業ごとに0.1秒までは減点されません。MailCraftではメッセージをアプリに直接インポートしました。Thunderbirdでは、メールファイルを空のフィード項目に属するローカルフォルダに入れました。Thunderbirdの通常の検索はこの種類のフォルダに対応していないため、開いているフォルダを検索するQuick Filterを使いました。各計測は、最後にクリックまたは貼り付けをしてからメッセージ一覧の変化が止まるまでです。Thunderbirdの計測を1回見た後に、このルールを追加しました。結果が最初に表示されるまでだけを数えても、評価は変わりません。0.05秒間隔で撮影した画面から計測したため、MailCraftでフォルダを開く時間が0.05秒というのは、次の画面撮影までに準備ができていたという意味に限られます。MacやWindowsでの動作、実際のアカウントへの接続、メールのダウンロード中の動作はテストしていません。"
+    },
+    "cmp:outlook:trial.gn[MailCraft]": {
+      "h": "9dba5c1cde26",
+      "t": "GetからインストールされるWeb版ではなく、LinuxでMailCraftのデスクトップアプリを計測しました。評価は、架空のメッセージを100,000件入れたフォルダでThunderbirdと比較したものです。"
+    },
+    "cmp:outlook:trial.gn[Thunderbird]": {
+      "h": "6f1bc2d04965",
+      "t": "Linuxのローカルフォルダに架空のメッセージを100,000件入れ、ThunderbirdをMailCraftとのみ比較しました。検索にはQuick Filterを使いました。結果が最初に表示されるまでだけを数えても、Thunderbirdの評価はDです。"
     },
     "cmp:outlook:qa[0][0]": {
       "h": "acba0bea31ee",
@@ -540,14 +600,6 @@
       "h": "6cd49c0652e4",
       "t": "まだテストできません"
     },
-    "gr:alternatives/outlook:MailCraft:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "これらのアプリの計測はしていません。MailCraft の開発者は、その Mac アプリはまだ Apple 証明書で署名されていないと言っているので、速度テスト用にインストールしませんでした。"
-    },
-    "gr:alternatives/outlook:MailCraft:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:alternatives/outlook:MailCraft:User feedback.s": {
       "h": "35611fa40088",
       "t": "MailCraft のメールアプリについて、本人が使った経験に基づく意見を10件未満しか確認できなかったため、ユーザー評価は採点していません。"
@@ -565,18 +617,10 @@
       "t": "まだテストできません"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.s": {
-      "h": "deeb0c1836c4",
-      "t": "これらのアプリの計測はしていません。MailCraft の開発者は、その Mac アプリはまだ Apple 証明書で署名されていないと言っているので、速度テスト用にインストールしませんでした。"
+      "h": "a2a1a628d6db",
+      "t": "Outlook の計測は行っていません。メールのテストは Linux で実施しました。Microsoft のデスクトップ版 Outlook アプリは Windows と Mac 向けに提供されています。"
     },
     "gr:alternatives/outlook:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.s": {
-      "h": "89c75bc0a9a2",
-      "t": "両方のアプリで同じメールを使えるテスト用メールボックスがないため、Thunderbird と Outlook の速度は計測していません。"
-    },
-    "gr:alternatives/outlook:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未テスト"
     },

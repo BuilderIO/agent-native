@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:vs-code:lead": {
-      "h": "3aa24b53755b",
-      "t": "VS Code 本來就免費。要考慮的是繼續使用熟悉的版面，還是改用不同的方式檢視變更。"
+      "h": "edd26617af46",
+      "t": "**免費編輯器能取代 VS Code，讓你不必重新適應操作方式嗎？** 你的擴充功能、快捷鍵和設定都得一起帶過去。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -521,8 +521,8 @@
       "t": "不會一併帶過來"
     },
     "alt:vs-code:compat.table.row[1].c[2]": {
-      "h": "997bacfcba82",
-      "t": "Zed 會在設定時匯入字型、索引標籤大小和格式設定。擴充功能和自訂快速鍵不會一併帶過來。"
+      "h": "9bef0fa1485d",
+      "t": "Zed 會在設定時匯入字型、索引標籤大小和格式設定。**擴充功能和自訂快捷鍵不會一起匯入**。"
     },
     "alt:vs-code:compat.table.row[2].c[0]": {
       "h": "ea19ed8c6033",
@@ -536,9 +536,173 @@
       "h": "45f92c2741fe",
       "t": "Cursor 可一鍵匯入 VS Code 設定、快速鍵和擴充功能，並取代您目前的設定。部分 Microsoft 擴充功能無法使用。"
     },
+    "orig:vs-code:plans": {
+      "h": "d45c80cb7e3c",
+      "t": "VS Code 可免費用於 Windows、macOS 和 Linux。AI 方案為選用。資料查核日期：2026 年 12 月。"
+    },
+    "orig:vs-code:guideLink": {
+      "h": "8803f0296a79",
+      "t": "比較 VS Code 替代方案"
+    },
+    "orig:vs-code:win.alt": {
+      "h": "4636ba8401b4",
+      "t": "VS Code 中左側開啟排程專案，右側開啟 round-robin.ts"
+    },
+    "orig:vs-code:slides[0].alt": {
+      "h": "d6b336ff9a6d",
+      "t": "VS Code 中的排程專案與 round-robin.ts"
+    },
+    "orig:vs-code:slides[1].alt": {
+      "h": "ee82e6b3f903",
+      "t": "VS Code 中開啟的專案。"
+    },
+    "orig:vs-code:slides[2].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中檢視變更。"
+    },
+    "orig:vs-code:slides[3].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中偵錯。"
+    },
+    "orig:vs-code:slides[4].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的終端機。"
+    },
+    "orig:vs-code:ch[0].fit": {
+      "h": "e6b79f77c32e",
+      "t": "適用於使用相同開放核心打造的桌面應用程式"
+    },
+    "orig:vs-code:perf.summary": {
+      "h": "32cbd392755e",
+      "t": "**VS Code 在大型檔案上先完成全部取代。** 排序超過一百萬行時，Zed 快了幾秒，同時編輯也領先。Agent-Native 內的 VS Code (OSS) 三項都花最久。"
+    },
+    "orig:vs-code:perf.scope": {
+      "h": "fce4f140907e",
+      "t": "三項工作，在一台 Mac mini 上各測五輪。"
+    },
+    "orig:vs-code:perf.method": {
+      "h": "94c50d7966e5",
+      "t": "2026 年 12 月 24 日 · VS Code (OSS) 在 Agent-Native 內執行，由 Store 安裝，並非獨立桌面應用程式。我們使用自行產生、約 47 和 95 MB 的文字檔。結果不代表日常使用的小型檔案。我們沒有計時啟動應用程式、開啟檔案、打字、使用擴充功能或處理含有許多檔案的專案。我們在搭載 M4、16 GB、macOS 26.6.2 的 Mac mini 上進行測試。使用的版本為 VS Code 1.151.1、Zed 1.33.0，以及 Agent-Native 0.2.2050 內的 VS Code (OSS)，也就是 code-server 4.150.0。所有應用程式皆已登出，使用全新設定檔，未安裝額外擴充功能，並關閉 AI 和更新。共測五輪，輪流決定先測哪個。每次從第一次按鍵開始計時，直到完成的檔案寫入磁碟。由指令稿負責按鍵。這項測試取代我們 12 月 23 日對 VS Code 和 Zed 的先前評分。"
+    },
+    "orig:vs-code:perf.limits": {
+      "h": "29591fd50d52",
+      "t": "VS Code (OSS) 透過本機小型伺服器開啟和儲存檔案，另外兩款則直接處理檔案。它的時間包含這項操作和 Agent-Native 自身的處理時間。VS Code (OSS) 使用 code-server 4.150.0，版本與 VS Code 1.151.1 不同。應用程式視窗大小相同，但文字區域大小不同。Agent-Native 內的文字區域窄得多。我們沒有測量這是否影響時間。我們調高了兩款 VS Code 處理大型檔案的限制，並讓三款編輯器在測試工作中使用相同快捷鍵。開始測量每款應用程式的工作前，我們先點一下文字區域。若不先點一下，切換應用程式後，VS Code (OSS) 不會重新接收鍵盤輸入。評分時，每項工作以最佳時間為基準加上 0.1 秒，因此極小的差距不計入。如果改為每次按鍵都容許 0.1 秒，VS Code 會得 50.0 (C)，VS Code (OSS) 會得 19.2 (D)，Zed 會得 92.7 (A)。排名順序不變。"
+    },
+    "orig:vs-code:perf.evidence": {
+      "h": "1bd4226a7b7c",
+      "t": "速度評分方式"
+    },
+    "orig:vs-code:perf.short[54d47d9b2667]": {
+      "h": "da4f722d21e0",
+      "t": "取代 390,000 個項目"
+    },
+    "orig:vs-code:perf.short[76036c8668a5]": {
+      "h": "4bdcf89c2ce9",
+      "t": "排序 1,560,000 行"
+    },
+    "orig:vs-code:perf.short[f8d493ccfbbd]": {
+      "h": "bee0189d2a53",
+      "t": "一次變更 10,000 個項目"
+    },
+    "orig:vs-code:st:merge-conflicts.heading": {
+      "h": "94af3bc5522a",
+      "t": "兩個人變更同一行時會怎麼處理？"
+    },
+    "orig:vs-code:st:merge-conflicts.body": {
+      "h": "ff09717c860e",
+      "t": "**VS Code 更能協助你處理複雜的衝突。** 它會並排顯示兩個版本，並在下方呈現結果，讓你能各取所需。Zed 會在檔案內標示衝突，並提供三個按鈕：保留其中一個版本、保留另一個版本，或兩個都保留。如果明顯有一方正確，這樣處理更快。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[0].alt": {
+      "h": "59aeeb5bc39a",
+      "t": "VS Code 中的合併編輯器。"
+    },
+    "orig:vs-code:st:merge-conflicts.img[1].alt": {
+      "h": "ab3b1b16f73b",
+      "t": "Zed 中的合併衝突。"
+    },
+    "orig:vs-code:st:git.heading": {
+      "h": "e0697363c901",
+      "t": "提交前可以檢查變更嗎？"
+    },
+    "orig:vs-code:st:git.body": {
+      "h": "45b04a8d5b80",
+      "t": "可以，兩款都行。當你修改多個檔案時，差異就會顯現。VS Code 也能一起顯示多個變更檔案，但這裡只開啟一個檔案，左側是舊行，右側是新行。**Zed 會在同一頁顯示所有變更的檔案**，讓你可以從 README 一路往下捲動到程式碼。"
+    },
+    "orig:vs-code:st:git.img[0].alt": {
+      "h": "25eaa6739bf3",
+      "t": "在 VS Code 中檢視變更。"
+    },
+    "orig:vs-code:st:git.img[1].alt": {
+      "h": "99a6a61d621d",
+      "t": "在 Zed 中檢視變更。"
+    },
+    "orig:vs-code:st:debugging.heading": {
+      "h": "03bf5dc8e81c",
+      "t": "可以暫停程式執行並查看狀態嗎？"
+    },
+    "orig:vs-code:st:debugging.body": {
+      "h": "07a0a74277d0",
+      "t": "可以。我們在兩款編輯器中都讓同一個指令稿停在同一行。**Zed 將偵錯工具放在程式碼下方的同一個面板中。** VS Code 則分開顯示，呼叫堆疊和中斷點在左側下方，主控台則在底部。"
+    },
+    "orig:vs-code:st:debugging.img[0].alt": {
+      "h": "fd4b4dc475b5",
+      "t": "在 VS Code 中偵錯。"
+    },
+    "orig:vs-code:st:debugging.img[1].alt": {
+      "h": "6fc8a8e8a25e",
+      "t": "在 Zed 中偵錯。"
+    },
+    "orig:vs-code:st:terminal.heading": {
+      "h": "a4347af58198",
+      "t": "可以不離開編輯器執行指令嗎？"
+    },
+    "orig:vs-code:st:terminal.body": {
+      "h": "89a632eaf973",
+      "t": "可以。兩款都能在程式碼下方開啟終端機，也都能執行小型指令稿，並在你正在編輯的檔案正下方顯示結果。"
+    },
+    "orig:vs-code:st:terminal.img[0].alt": {
+      "h": "7a8f619dc8dc",
+      "t": "VS Code 中的終端機。"
+    },
+    "orig:vs-code:st:terminal.img[1].alt": {
+      "h": "afc464271c87",
+      "t": "Zed 中的終端機。"
+    },
+    "orig:vs-code:st:finding-files.heading": {
+      "h": "2f543d5bb0ba",
+      "t": "只記得檔名的幾個字母，也能找到檔案嗎？"
+    },
+    "orig:vs-code:st:finding-files.body": {
+      "h": "d7d98fb301ae",
+      "t": "在任一款編輯器輸入檔名的幾個字母即可。**Zed 搜尋的範圍更廣。** 搜尋 “slot” 時，VS Code 列出五個檔案。Zed 列出的檔案更多，也包含 time.ts 這類較寬鬆的符合項目。VS Code 把我們要找的 slots.ts 列在第一個，Zed 則列在第二個，排在已開啟的檔案下方。"
+    },
+    "orig:vs-code:st:finding-files.img[0].alt": {
+      "h": "ac7950a437db",
+      "t": "在 VS Code 中尋找檔案。"
+    },
+    "orig:vs-code:st:finding-files.img[1].alt": {
+      "h": "ad0e9fa4baf5",
+      "t": "在 Zed 中尋找檔案。"
+    },
+    "orig:vs-code:st:side-by-side-files.heading": {
+      "h": "8b867c62cd70",
+      "t": "可以並排開啟兩個檔案嗎？"
+    },
+    "orig:vs-code:st:side-by-side-files.body": {
+      "h": "9a7cdf1bb6f4",
+      "t": "可以。分割視窗後，兩側各自有索引標籤，你可以在一側閱讀規則，同時修改另一側使用這些規則的程式碼。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[0].alt": {
+      "h": "2e98c7f3eaa7",
+      "t": "VS Code 中的分割窗格。"
+    },
+    "orig:vs-code:st:side-by-side-files.img[1].alt": {
+      "h": "7472926a12a1",
+      "t": "Zed 中的分割窗格。"
+    },
     "cmp:vs-code:gridIntro": {
-      "h": "7fb68cf9f830",
-      "t": "**Zed 不必借用 VS Code 的程式碼，就能提供 VS Code 大部分的功能。**您需要取捨的是 VS Code 的擴充功能、並排檢視合併衝突的功能，以及在瀏覽器中使用的能力；筆記本功能也有限。另一方面，Zed 更擅長一次編輯多個檔案。**VS Code (OSS) 使用與 VS Code 相同的開放原始碼核心。**透過 Get 安裝的版本會在 Agent-Native 中安裝 code-server 4.150.0。即時協作、開發容器和快速鍵都需要多一些設定。**Cursor 涵蓋了大部分相同功能。**合併衝突、即時協作、連接埠轉送和在瀏覽器中使用的功能都只有部分支援，而且它的程式碼是封閉的。"
+      "h": "9990a312e28a",
+      "t": "**Zed 不依賴 VS Code 的程式碼，也能涵蓋 VS Code 的大部分功能。** 你會少了 VS Code 的擴充功能、並排檢視合併衝突的功能，以及在瀏覽器中工作的能力，筆記本功能也有限。\n\n相較之下，它更擅長一次編輯多個檔案。**VS Code (OSS) 採用 VS Code 的開放原始碼核心。**\n\n即時協作、開發容器和快捷鍵都需要多做一些設定。**Cursor 涵蓋了大部分相同項目。** 合併衝突、即時協作、連接埠轉送和在瀏覽器中工作僅能部分支援，而且它的程式碼是閉源的。"
     },
     "cmp:vs-code:takeaway": {
       "h": "c261e3a3faa7",

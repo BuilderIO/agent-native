@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "9702678d71be",
-      "t": "**OpenCode** は無料モデルとプロバイダーを選べます。**Codex CLI** は、対応する ChatGPT プラン、API クレジット、またはローカルモデルを利用できます。"
+      "h": "aa2d8d427eca",
+      "t": "Claude CodeはAnthropicのモデルとサブスクリプションに縛られます。**好きなモデルを選べる無料の代替アプリでも、同じコーディング作業ができるでしょうか？**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",
@@ -357,8 +357,8 @@
       "t": "元に戻すには Git プロジェクトが必要です"
     },
     "alt:claude-code:compat.table.row[0].c[2]": {
-      "h": "bf44c4610e2a",
-      "t": "OpenCode は同じフォルダに両方ある場合、AGENTS.md を使います。また、Claude Agent モードでは Claude Code の指示を読み込みません。元に戻す機能では、無視対象のファイルと 2 MB を超える新規ファイルは対象外です。"
+      "h": "9efc7f6faa15",
+      "t": "フォルダに両方のファイルがある場合、OpenCodeはAGENTS.mdを使います。Claude AgentモードではClaude Codeの指示は無視されます。Undoは無視対象のファイルと**2 MBを超える新規ファイル**を対象にしません。"
     },
     "alt:claude-code:compat.table.row[1].c[0]": {
       "h": "0ef7eb9d4f68",
@@ -376,9 +376,117 @@
       "h": "033f7d52de60",
       "t": "Codex CLI の画面：前の試行は失敗し、そのうち 1 回はコードを壊しました。"
     },
+    "orig:claude-code:plans": {
+      "h": "97cec41bb633",
+      "t": "Claude Codeは、月額$20または年額$200のClaude Proと、$100および$200のプランに含まれています。APIアカウントは使用量に応じて支払います。2026年12月に確認。"
+    },
+    "orig:claude-code:guideLink": {
+      "h": "ae756f08eeef",
+      "t": "Claude Codeの代替アプリを見る"
+    },
+    "orig:claude-code:slides[0].alt": {
+      "h": "ee6e11ac2cda",
+      "t": "中央にTypeScriptファイル、右側にテストファイルを書き出したClaude Codeの会話が表示されたVS Code"
+    },
+    "orig:claude-code:slides[1].alt": {
+      "h": "0d598f781cf4",
+      "t": "ターミナル上のClaude Code。1つのセッションは入力待ち、1つは作業中、2つは完了"
+    },
+    "orig:claude-code:ch[0].fit": {
+      "h": "9d248eeb598a",
+      "t": "Googleのモデルを使ってターミナルで作業するなら"
+    },
+    "orig:claude-code:perf.summary": {
+      "h": "65570e41819f",
+      "t": "Claude CodeとCodex CLIはほぼ同じ結果でした。どちらも200ファイルを読むときはOpenCodeより約19秒速く、検索では3つともほぼ同じでした。台本どおりの応答では、AIモデルが考える時間は含まれません。"
+    },
+    "orig:claude-code:perf.scope": {
+      "h": "5894715ae997",
+      "t": "アプリが台本どおりのターミナル作業3件にかけた時間。各3回実施。AIモデルは動作していません。"
+    },
+    "orig:claude-code:perf.method": {
+      "h": "b2ccb821d580",
+      "t": "2026年12月25日、M4チップ、10コア、16 GBを搭載しmacOS 26.6.2を実行する同じMac miniで、ターミナル上のCodex CLI 0.180.0、Claude Code 2.1.355、OpenCode 2.6.7を順番に実行しました。各アプリで3回実施し、除外した回はありません。各アプリはVS CodeのTypeScriptファイル40個をすべて読み、それぞれの著作権表示の行に“and contributors”を追加し、git diff --statを実行して変更を集計しました。さらに2つの作業では、各アプリが別のVS Codeファイル200個を一つずつすべて読み、Gitのソースコードを同じ100個の語句で検索しました。検索は20語句ずつ5回に分けました。検索結果は、想定される1,066件と照合しました。これらの検索単位は、個々のコーディング依頼の多くより大きなものです。各回で新しいプロファイルとプロジェクトの新しいコピーを使いました。Returnキーを押してから最後の応答が終わるまで計測しました。同じMac上のサーバーから台本どおりの応答を送りました。アプリがその応答を待った時間は差し引きました。各回で新しいプロファイルを使うため、Claude Codeによるプラグイン一覧の自動ダウンロードをオフにしました。すべてのアプリで1秒未満の作業は除外し、最速のアプリとの差が0.1秒以内なら満点としました。それを超えた待ち時間だけを加算しています。"
+    },
+    "orig:claude-code:perf.limits": {
+      "h": "ad81603d335f",
+      "t": "アプリの起動時間とプロンプトの入力時間は計測していません。実際のAIモデルを使う場合は、応答を待つ時間もかかります。実際のコーディング作業でどれほど時間を節約できるかは測定していません。このテストでは、モデルの回答速度や品質はわかりません。Codex CLIはほかの2つの後に計測し、3つすべての評価を再計算しました。その結果、Claude Codeの評価は100から99に変わりました。"
+    },
+    "orig:claude-code:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:claude-code:st:opencode-review.heading": {
+      "h": "a0fb374d4194",
+      "t": "大きな編集の変更をすべて元に戻せますか？"
+    },
+    "orig:claude-code:st:opencode-review.body": {
+      "h": "e4e044560c2c",
+      "t": "**大きな編集を引き継ぐ前にコミットしましょう。** OpenCodeによると、UndoにはGitが必要で、無視対象のファイルと2 MBを超える新規ファイルは対象になりません。Anthropicによると、Claude Codeはシェルコマンドだけで行われた変更や、ヘルパーエージェントによる編集の多くを取りこぼすことがあります。"
+    },
+    "orig:claude-code:st:opencode-review.img[0].alt": {
+      "h": "814fb8bcc426",
+      "t": "OpenCodeのターミナルアプリでのファイル変更。削除した行は赤、追加した行は緑で表示され、下には5つのテストがすべて成功した結果が表示されています"
+    },
+    "orig:claude-code:st:opencode-review.img[1].alt": {
+      "h": "8704cfe5a79a",
+      "t": "Claude Codeのデスクトップアプリで、ファイルごとに変更を一覧表示。削除した行は赤、追加した行は緑で表示されています"
+    },
+    "orig:claude-code:st:opencode-review.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "orig:claude-code:st:opencode-review.credit[1]": {
+      "h": "028a2feaf329",
+      "t": "OpenCodeのデスクトップアプリ"
+    },
+    "orig:claude-code:st:opencode-review.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[3]": {
+      "h": "258c6f07722e",
+      "t": "Claude Codeのデスクトップアプリ"
+    },
+    "orig:claude-code:st:opencode-review.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[5]": {
+      "h": "9b27d0109b7e",
+      "t": "OpenCodeのUndoの仕組み"
+    },
+    "orig:claude-code:st:opencode-review.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[7]": {
+      "h": "b120bbb47af2",
+      "t": "Claude CodeのUndoの仕組み"
+    },
+    "orig:claude-code:st:opencode-review.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[9]": {
+      "h": "bb5da23f0127",
+      "t": "OpenCode公式画像"
+    },
+    "orig:claude-code:st:opencode-review.credit[10]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:claude-code:st:opencode-review.credit[11]": {
+      "h": "12e24fd410f1",
+      "t": "Claude Code公式画像"
+    },
+    "orig:claude-code:st:opencode-review.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
     "cmp:claude-code:gridIntro": {
-      "h": "a482a60503e3",
-      "t": "**3 つのアプリすべてが、プロジェクトの指示、権限、スキル、ヘルパーエージェントに対応しています。** Claude Code と OpenCode には元に戻せる範囲の制限が明記されており、Codex CLI にはファイル編集を元に戻す機能がありません。OpenCode はより多くのモデルプロバイダーに対応しています。Anthropic ではパソコンの電源が切れていても Claude Code のスケジュール済みジョブを実行でき、Codex CLI では Codex Cloud のセッションを開始できます。"
+      "h": "c5268cc69851",
+      "t": "**3つのアプリはすべて、プロジェクト指示、権限、スキル、ヘルパーエージェントに対応しています。** Claude CodeとOpenCodeはUndoで元に戻せる変更の制限を説明しています。Codex CLIにはファイル編集を元に戻す機能がありません。\n\nOpenCodeはより多くのモデルプロバイダーに対応しています。Anthropicなら、パソコンの電源が切れていてもClaude Codeの予約ジョブを実行できます。Codex CLIでは、Codex Cloudでセッションを開けます。"
     },
     "cmp:claude-code:takeaway": {
       "h": "f455dffd3950",

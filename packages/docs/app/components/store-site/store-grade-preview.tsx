@@ -621,8 +621,8 @@ function OverallPanel({
       weightOf[label] !== undefined &&
       !(label === "Compatibility" && product.cells[1]?.fileResult?.separate),
   );
-  const weights = counted.map(({ label, value }) =>
-    value === null ? 0 : (weightOf[label] ?? 0),
+  const weights = counted.map(({ label, value, hiddenPerformance }) =>
+    value === null && !hiddenPerformance ? 0 : (weightOf[label] ?? 0),
   );
   const sum = weights.reduce((a, b) => a + b, 0);
   return (
@@ -635,20 +635,38 @@ function OverallPanel({
       <table className={"my-0 w-full text-sm " + muted}>
         <tbody>
           {counted.map(
-            ({ label, value, standard, reason, sample, fileResult }, i) => (
+            (
+              {
+                label,
+                value,
+                standard,
+                reason,
+                sample,
+                fileResult,
+                hiddenPerformance,
+              },
+              i,
+            ) => (
               <tr key={label}>
                 <th scope="row" className="py-1 text-start font-normal">
                   {english ? label : t(columnTextKeys[label] ?? label)}
                 </th>
                 <td className="py-1 text-end">
-                  {value !== null &&
+                  {(value !== null || hiddenPerformance) &&
                     t(pending ? "grades.scoreWeight" : "grades.gradeWeight", {
                       n: Math.round((100 * (weights[i] ?? 0)) / sum),
                     })}
                 </td>
                 <td className="py-1 ps-3 text-end">
                   {value === null ? (
-                    gradeText({ value, reason }, textCopy)
+                    gradeText(
+                      {
+                        value,
+                        reason,
+                        hiddenPerformance,
+                      },
+                      textCopy,
+                    )
                   ) : (
                     <Grade
                       value={value}
@@ -712,6 +730,7 @@ export function gradePanels({
           {
             label: gradeColumns.at(i + 1) ?? "",
             value: cell.value ?? null,
+            hiddenPerformance: cell.hiddenPerformance,
             reason: cell.reason,
             standard: cell.standard,
             range: cell.range,
@@ -854,7 +873,6 @@ export function gradePanels({
 /** Every grade for one app in a row, or three to a row on a phone. */
 export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
   const { shown } = gradeCoverage(props.products);
-  // Missing grades are explained in the full table. Keep the app row compact.
   const graded = gradePanels(props).filter(({ label, value }) =>
     value === null
       ? props.product.ungraded && label === "Overall"

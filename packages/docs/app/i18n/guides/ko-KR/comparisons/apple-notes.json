@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "e003a049f853",
-      "t": "**Memos는 태그로 정리하는 짧은 메모에 적합하고**, AFFiNE은 페이지를 프로젝트 계획용 화이트보드로 바꿔 줍니다. 영수증을 스캔하거나 손글씨를 쓰거나 가족 목록을 공유한다면 Apple Notes를 계속 사용하세요."
+      "h": "72923c56e3b6",
+      "t": "Apple Notes에는 수년간의 스캔본, 스케치, 공유 목록이 쌓여 있을 수 있습니다. 내가 관리하는 무료 노트 앱으로 옮기면 **무엇을 가져갈 수 있을까요**?"
     },
     "alt:apple-notes:overview": {
       "h": "950b98862ec1",
@@ -65,8 +65,8 @@
       "t": "다른 앱을 시험하고도 돌아올 수 있나요?"
     },
     "alt:apple-notes:orig.rev.qa[0].a": {
-      "h": "5309adafe7a8",
-      "t": "네. 시험하는 동안 옛 노트는 있는 곳에 두세요. Apple 가이드에 따르면 Notes는 Markdown 파일 폴더를 가져와 하위 폴더를 유지할 수 있습니다. 사본을 지우기 전에 모든 노트가 도착했는지 확인하세요."
+      "h": "bca831695fe3",
+      "t": "**다른 앱을 사용해 보는 동안 원본을 보관하세요.** Mac의 Apple Notes는 Markdown 파일이 들어 있는 폴더를 가져오고 하위 폴더도 유지할 수 있습니다. 사본을 삭제하기 전에 모든 노트가 제대로 가져와졌는지 확인하세요."
     },
     "alt:apple-notes:orig.rev.qa[0].sources[0]": {
       "h": "416bf2a34dfe",
@@ -297,8 +297,8 @@
       "t": "노트 20개 중 0개 통과"
     },
     "alt:apple-notes:compat.table.row[0].c[2]": {
-      "h": "265bde409073",
-      "t": "저희가 시험한 노트 20개 중 통과한 것은 없습니다. 통과하려면 노트가 AFFiNE에서 제대로 보이고 작은 편집을 유지하고 Apple Notes에서 제대로 돌아와야 했습니다. 노트 하나에 AFFiNE은 문서를 아예 만들지 않았습니다."
+      "h": "eccfde6105d8",
+      "t": "테스트한 노트 20개 중 통과한 노트는 없었습니다. 통과하려면 AFFiNE에서 제대로 보이고, 간단한 편집 내용을 유지하며, Apple Notes에서도 다시 제대로 보여야 했습니다. 한 노트는 **AFFiNE에서 문서가 전혀 생성되지 않았습니다**."
     },
     "alt:apple-notes:compat.table.row[1].c[0]": {
       "h": "b2adb9b14518",
@@ -312,13 +312,49 @@
       "h": "698f6a0605ce",
       "t": "Memos는 Memos가 만든 ZIP 파일을 기대합니다. Apple Notes 몇 개라면 Mac에서 Edit > Copy as Markdown을 골라 텍스트를 새 메모에 붙여 넣으세요. 이는 시험하지 않았습니다. 첨부 파일 자체 사본을 보관하세요."
     },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "Apple Notes는 모든 Mac, iPhone, iPad에서 무료로 사용할 수 있습니다. **iCloud 저장 공간을 추가하려면 비용이 더 듭니다.** 2026년 12월 확인."
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Apple Notes 대안 살펴보기"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "체크 항목 두 개가 표시된 체크리스트와 등대 사진을 보여 주는 Mac의 Apple Notes"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "#coast와 #packing을 선택하고 Friday at the shore와 Saturday picnic, 일치하는 노트 두 개를 보여 주는 Apple Notes"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notes는 약 176,000단어 분량의 노트를 0.14초 만에 열었습니다.** Memos는 0.79초, AFFiNE은 18.3초가 걸렸습니다. 텍스트 붙여넣기는 Memos가 가장 빨랐으며 저장 전 0.40초가 걸렸습니다. Apple Notes는 1.17초, AFFiNE은 4분 51초였습니다. 단어 검색은 Memos에서 Chrome 검색을 사용했을 때 0.13초, Apple Notes에서 0.19초, AFFiNE에서 1.86초가 걸렸습니다. 짧은 노트라면 차이가 훨씬 작게 느껴질 수 있습니다."
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "약 176,000단어 분량의 노트 한 개를 앱별로 세 차례 측정한 중앙값 · 2026년 12월 26일"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 Apple Notes 4.13, AFFiNE 0.27.4, Memos 26.11.3의 시간을 측정했습니다. 각 앱에 약 176,000단어 분량의 동일한 가상 Markdown 안내서를 넣었습니다. 작업마다 세 번 실행하고 앱 실행 순서를 바꿔 가며 측정한 뒤 중앙값을 사용했습니다. 가장 빠른 앱보다 0.1초 늦은 것까지는 점수를 깎지 않았습니다. 연속해서 화면을 캡처했습니다. 중앙 캡처 간격은 Apple Notes 19밀리초, AFFiNE 22밀리초, Memos 28밀리초였습니다."
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "빈 노트에 붙여넣고 마지막 줄이 나타날 때까지 기다렸습니다. Apple Notes는 Markdown 기호를 텍스트로 유지했습니다. AFFiNE은 텍스트를 서식이 적용된 블록으로 바꿨습니다. Memos는 저장을 누르기 전에 편집기에서 목록과 체크박스를 표시했습니다. 저장 시간은 측정에서 제외했습니다. 저장된 노트를 열 때는 목록에서 노트를 클릭하고 텍스트 첫 화면이 나타날 때까지 기다렸습니다. 검색할 때는 마지막 줄에 한 번만 나오는 단어를 입력했습니다. 시간을 재지 않은 초기 시도 후에는 해당 줄과 검색 결과가 모두 확인될 때까지 기다리기로 했습니다. 올바른 화면이 나타나 0.2초 동안 멈춘 첫 순간에 측정을 끝냈으며, 이 대기 시간은 제외했습니다. Apple Notes는 노트를 Mac에 저장했습니다. Memos는 같은 Mac에서 Chrome 159.0.8154.113으로 실행했습니다. 관리자가 메모당 제한을 8에서 1,024 KiB로 늘려 933 KiB 안내서를 넣을 수 있었습니다. Memos에는 노트 내부 검색 기능이 없어 Chrome 검색을 사용했습니다. AFFiNE은 연결을 거부하는 프록시 뒤에서 오프라인으로 실행했습니다. 측정이 끝난 뒤 오프라인 상태로 종료할 때마다 앱이 충돌했습니다. 저장된 안내서를 각각 다시 열어 첫 줄과 마지막 줄을 확인했습니다. 작업 내용이 사라진 경우는 없었습니다."
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 기록"
+    },
     "cmp:apple-notes:gridIntro": {
       "h": "901beb181dd0",
       "t": "Memos는 짧은 메모를 태그로 정리합니다. **Apple Notes는 종이를 바로 메모로 스캔할 수 있고**, AFFiNE에서는 글 옆에 그림을 그릴 수 있습니다."
     },
     "cmp:apple-notes:takeaway": {
-      "h": "52ddc2ef440a",
-      "t": "직접 관리하는 서버에서 짧은 메모를 쓰려면 Memos를 선택하세요. 메모를 프로젝트로 발전시키거나 Windows 또는 Android에서도 작업한다면 AFFiNE을 선택하세요.\n\n**스캔, 녹음, 손글씨를 함께 사용하려면 Apple Notes를 계속 쓰세요.** 나중에 옮기는 일이 걱정된다면 중요한 메모를 일 년에 몇 차례 Markdown으로 내보내세요."
+      "h": "fd3cccd2431a",
+      "t": "직접 관리하는 서버에서 태그로 정리하는 짧은 노트에는 Memos를 선택하세요. 프로젝트 계획에 화이트보드가 필요하거나 Windows 또는 Android에서도 작업한다면 AFFiNE을 선택하세요.\n\n**가족 공유 목록, 스캔, 녹음, 손글씨 기능에는 Apple Notes를 계속 사용하세요.** 나중에 옮길 일이 걱정된다면 중요한 노트를 Markdown으로 일 년에 몇 차례 내보내 두세요."
     },
     "cmp:apple-notes:method": {
       "h": "6d4a7cb20c83",
@@ -448,6 +484,26 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
+    "cmp:apple-notes:trial.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notes는 약 176,000단어 분량의 노트를 0.14초 만에 열었습니다.** Memos는 0.79초, AFFiNE은 18.3초가 걸렸습니다. 텍스트 붙여넣기는 Memos가 가장 빨랐으며 저장 전 0.40초가 걸렸습니다. Apple Notes는 1.17초, AFFiNE은 4분 51초였습니다. 단어 검색은 Memos에서 Chrome 검색을 사용했을 때 0.13초, Apple Notes에서 0.19초, AFFiNE에서 1.86초가 걸렸습니다. 짧은 노트라면 차이가 훨씬 작게 느껴질 수 있습니다."
+    },
+    "cmp:apple-notes:trial.method": {
+      "h": "0ec73e72b143",
+      "t": "2026년 12월 26일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 Apple Notes 4.13, AFFiNE 0.27.4, Memos 26.11.3의 시간을 측정했습니다. 각 앱에 약 176,000단어 분량의 동일한 가상 Markdown 안내서를 넣었습니다. 작업마다 세 번 실행하고 앱 실행 순서를 바꿔 가며 측정한 뒤 중앙값을 사용했습니다. 가장 빠른 앱보다 0.1초 늦은 것까지는 점수를 깎지 않았습니다. 연속해서 화면을 캡처했습니다. 중앙 캡처 간격은 Apple Notes 19밀리초, AFFiNE 22밀리초, Memos 28밀리초였습니다. 빈 노트에 붙여넣고 마지막 줄이 나타날 때까지 기다렸습니다. Apple Notes는 Markdown 기호를 텍스트로 유지했습니다. AFFiNE은 텍스트를 서식이 적용된 블록으로 바꿨습니다. Memos는 저장을 누르기 전에 편집기에서 목록과 체크박스를 표시했습니다. 저장 시간은 측정에서 제외했습니다. 저장된 노트를 열 때는 목록에서 노트를 클릭하고 텍스트 첫 화면이 나타날 때까지 기다렸습니다. 검색할 때는 마지막 줄에 한 번만 나오는 단어를 입력했습니다. 시간을 재지 않은 초기 시도 후에는 해당 줄과 검색 결과가 모두 확인될 때까지 기다리기로 했습니다. 올바른 화면이 나타나 0.2초 동안 멈춘 첫 순간에 측정을 끝냈으며, 이 대기 시간은 제외했습니다. Apple Notes는 노트를 Mac에 저장했습니다. Memos는 같은 Mac에서 Chrome 159.0.8154.113으로 실행했습니다. 관리자가 메모당 제한을 8에서 1,024 KiB로 늘려 933 KiB 안내서를 넣을 수 있었습니다. Memos에는 노트 내부 검색 기능이 없어 Chrome 검색을 사용했습니다. AFFiNE은 연결을 거부하는 프록시 뒤에서 오프라인으로 실행했습니다. 측정이 끝난 뒤 오프라인 상태로 종료할 때마다 앱이 충돌했습니다. 저장된 안내서를 각각 다시 열어 첫 줄과 마지막 줄을 확인했습니다. 작업 내용이 사라진 경우는 없었습니다."
+    },
+    "cmp:apple-notes:trial.gn[Apple Notes]": {
+      "h": "3f637c8467e9",
+      "t": "Apple Notes는 75.6점을 받아 B 등급 기준인 75점을 간신히 넘었습니다. 0.01초보다 작은 차이만으로도 C 등급으로 내려갈 수 있습니다."
+    },
+    "cmp:apple-notes:trial.gn[Memos]": {
+      "h": "f64cd0f306dc",
+      "t": "저장 전 붙여넣기 시간을 측정하고, 메모 안에서는 Chrome 검색을 사용했습니다."
+    },
+    "cmp:apple-notes:trial.gn[AFFiNE]": {
+      "h": "dcac4ba62de5",
+      "t": "AFFiNE은 약 176,000단어를 서식이 적용된 블록으로 바꿨습니다. 오프라인 상태로 종료할 때마다 충돌했습니다. 노트를 다시 열었을 때 작업 내용이 사라진 경우는 없었습니다."
+    },
     "cmp:apple-notes:qa[0][0]": {
       "h": "7f2f5078ac25",
       "t": "휴대폰에서도 메모를 계속 볼 수 있나요?"
@@ -539,22 +595,6 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "아직 시험할 수 없음"
-    },
-    "gr:alternatives/apple-notes:Apple Notes:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "속도에 대해 Apple Notes와 Memos를 평가하지 않았습니다. 노트 10,000개 시험 실행에서 공평하게 측정할 만큼 긴 작업 셋을 찾지 못했습니다."
-    },
-    "gr:alternatives/apple-notes:Apple Notes:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
-    },
-    "gr:alternatives/apple-notes:Memos:Performance.s": {
-      "h": "b16bdb85c618",
-      "t": "속도에 대해 Apple Notes와 Memos를 평가하지 않았습니다. 노트 10,000개 시험 실행에서 공평하게 측정할 만큼 긴 작업 셋을 찾지 못했습니다."
-    },
-    "gr:alternatives/apple-notes:Memos:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
     }
   }
 }

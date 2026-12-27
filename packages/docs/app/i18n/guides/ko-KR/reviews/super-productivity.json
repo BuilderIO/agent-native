@@ -41,20 +41,20 @@
       "t": "Super Productivity에는 **타이머, 일일 계획, 무료 알림**이 포함되어 있습니다. Todoist는 로그인하면 동기화되며 다른 사람에게 작업을 할당할 수 있습니다."
     },
     "rev:super-productivity:takeaway": {
-      "h": "fc74cd7588a9",
-      "t": "**시간 단위로 비용을 청구하거나, 하루 일정을 지나치게 많이 잡거나, 주로 한 대의 컴퓨터로 작업한다면 Super Productivity로 전환하세요.** 하루 종일 휴대폰으로 작업을 추가하거나 다른 사람과 프로젝트를 공유한다면 Todoist를 계속 사용하세요."
+      "h": "39d0ea306699",
+      "t": "**시간 단위로 청구하거나, 하루 계획을 과하게 잡거나, 대부분 한 대의 컴퓨터로 작업한다면 Super Productivity로 바꾸세요.** 하루 종일 휴대폰으로 작업을 추가하거나 다른 사람과 프로젝트를 공유한다면 Todoist를 계속 사용하세요.\n\n마감일만 필요하다면 Todoist가 더 간편합니다."
     },
     "rev:super-productivity:desc": {
       "h": "dd4c39d76f1d",
       "t": "Super Productivity는 시간 단위로 업무를 계획하는 사람을 위한 무료 할 일 목록 앱입니다. 타이머와 하루 계획표가 있어 예상 시간을 합산해 줍니다. 한 사람이 한 컴퓨터에서 쓰기에 적합하고, 하루 종일 휴대폰으로 작업을 추가하거나 프로젝트를 공유한다면 Todoist가 더 잘 맞습니다."
     },
     "rev:super-productivity:v.intro": {
-      "h": "4b6c46faf3dd",
-      "t": "**하루를 마치고 나서 시간이 어디로 갔는지 궁금해하는 사람에게 Super Productivity가 잘 맞습니다.** 가이드에 따르면 작업마다 타이머를 사용할 수 있어 계획한 시간과 실제로 쓴 시간을 비교할 수 있습니다.\n\n마감일만 필요하다면 Todoist가 더 간편합니다."
+      "h": "35ccdd34c4cd",
+      "t": "Super Productivity에서는 각 작업에 타이머와 일일 계획을 설정할 수 있어 계획한 시간과 실제로 쓴 시간을 비교할 수 있습니다. **간단한 마감일 목록보다 하루를 더 자세히 살펴보는 데 노력을 들일 가치가 있을까요?**"
     },
     "rev:super-productivity:v.good[0]": {
-      "h": "18e793df6b64",
-      "t": "**예상 시간과 실제로 쓴 시간을 비교할 수 있습니다.** 가이드에는 작업별 시간 추적 기능이 설명되어 있어, 시간 단위로 요금을 청구할 때 유용합니다."
+      "h": "8fd6c051f0d3",
+      "t": "**예상 시간과 실제로 사용한 시간을 비교할 수 있습니다.** 각 작업의 타이머로 어디에 시간을 썼는지 확인할 수 있어 시간 단위로 청구할 때 유용합니다."
     },
     "rev:super-productivity:v.good[1]": {
       "h": "9d859462feda",
@@ -65,16 +65,16 @@
       "t": "**추가 비용이 전혀 없습니다.** 유료 버전이나 광고, 계정이 필요 없고 작업마다 알림 시간을 설정할 수 있습니다. Todoist 무료 플랜은 시간이 설정된 모든 작업에 알림 설정 하나를 적용하며, 작업별로 따로 설정하려면 Pro가 필요합니다."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "ce7e77fa5ec8",
-      "t": "**Todoist용 가져오기 기능이 있습니다.** 가이드에 따르면 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고, 영어로 된 반복 작업 대부분은 반복 설정이 유지됩니다. 섹션, 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
+      "h": "41337af41426",
+      "t": "**Todoist 전용 가져오기 기능이 있습니다.** 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
       "t": "**Agent-Native 버전에서는 작업이 한 대의 컴퓨터에 저장됩니다.** 휴대폰에서도 같은 목록을 보려면 제작사에서 Super Productivity를 받아 각 기기에서 동기화를 설정하세요."
     },
     "rev:super-productivity:v.bad[1]": {
-      "h": "76377e3ac66b",
-      "t": "**iPhone 알림이 늦게 올 수 있습니다.** Super Productivity 가이드에 따르면 다른 기기에서 설정한 알림을 받으려면 먼저 휴대폰에서 앱을 열어야 합니다."
+      "h": "b374ead7b67c",
+      "t": "**iPhone에서는 미리 알림이 늦게 도착할 수 있습니다.** 먼저 휴대폰에서 앱을 여세요. 그렇지 않으면 다른 기기에서 설정한 미리 알림을 가져오지 않습니다."
     },
     "rev:super-productivity:v.bad[2]": {
       "h": "b5b7413b8326",
@@ -125,16 +125,16 @@
       "t": "대부분 가져옴"
     },
     "rev:super-productivity:compat.table.row[0].c[1]": {
-      "h": "ef310aafa89e",
-      "t": "가이드에 따르면 섹션, 알림, 첨부 파일, 완료한 작업, 하위 작업의 라벨은 가져오지 않습니다. 우선순위는 가져오기 방식을 선택한 경우에만 유지되며 CSV 파일은 읽을 수 없습니다."
+      "h": "ad6063110273",
+      "t": "섹션, 미리 알림, **첨부 파일, 완료한 작업, 하위 작업의 라벨은 가져오지 않습니다.** 우선순위는 가져오는 방식을 선택해야 하며, CSV 파일은 읽을 수 없습니다."
     },
     "rev:super-productivity:compat.table.row[1].c[0]": {
       "h": "ce6cddc89cb0",
       "t": "대부분 반복 유지"
     },
     "rev:super-productivity:compat.table.row[1].c[1]": {
-      "h": "aea2ea2307b1",
-      "t": "Super Productivity 가이드에는 영어로 작성된 반복 작업에 대해 설명되어 있습니다. Todoist 계정으로 확인해 보지는 않았습니다."
+      "h": "577bca90454b",
+      "t": "영어 반복 작업에 관한 내용입니다. Todoist 계정으로는 확인하지 않았습니다."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
       "h": "3376bd93b5d9",
@@ -169,8 +169,8 @@
       "t": "시간 단위로 비용을 청구한다면 유용한가요?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "9615e17bdc78",
-      "t": "**네, 이 점이 Todoist보다 뛰어난 부분입니다.** 가이드에 따르면 타이머가 기본으로 제공되어 작업과 시간을 한곳에서 관리할 수 있습니다."
+      "h": "293e3eec09a2",
+      "t": "**네, 이 점에서 Todoist보다 앞섭니다.** 타이머가 기본으로 포함되어 있어 작업과 소요 시간을 한곳에서 관리할 수 있습니다."
     },
     "rev:super-productivity:story:track-time.b[1].t[0]": {
       "h": "db2d559b21cb",
@@ -185,8 +185,8 @@
       "t": "**대부분의 작업을 휴대폰에서 추가한다면 Todoist를 선택하세요.** Super Productivity에도 휴대폰 앱이 있지만, 각 기기에서 직접 동기화를 설정해야 합니다."
     },
     "rev:super-productivity:story:use-on-a-phone.b[1].t[0]": {
-      "h": "7b7f1c0077f0",
-      "t": "가이드에 따르면 iPhone에서는 다른 기기에서 설정한 알림이 앱을 연 뒤에야 표시되므로 늦게 도착할 수 있습니다."
+      "h": "026121158fa5",
+      "t": "iPhone에서는 앱을 연 뒤에야 다른 기기에서 설정한 미리 알림을 가져오므로 늦게 도착할 수 있습니다."
     },
     "rev:super-productivity:story:use-on-a-phone.b[2].t[0]": {
       "h": "a51021b084cc",
@@ -281,8 +281,8 @@
       "t": "Super Productivity의 iPhone 위젯은 2026년 12월에 출시되었습니다."
     },
     "rev:super-productivity:note:import": {
-      "h": "2af2637db8cd",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity 가이드에는 Todoist에서 가져오는 방법이 설명되어 있습니다."
+      "h": "e4c62805c0cc",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity도 Todoist에서 가져올 수 있습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -297,12 +297,12 @@
       "t": "Todoist 웹사이트에서 보기"
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들의 실행 시간을 측정하지 않았습니다."
+      "h": "1c18172652ba",
+      "t": "목록에 작업이 300개 있을 때 세 앱 모두 테스트한 각 작업을 보통 1초 안에 마쳤습니다. 테스트에서 공정하게 속도를 비교하기에는 너무 빨라 속도 등급은 매기지 않았습니다."
     },
     "gr:reviews/super-productivity:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
     },
     "gr:reviews/super-productivity:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -313,12 +313,12 @@
       "t": "테스트하지 않음"
     },
     "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들의 실행 시간을 측정하지 않았습니다."
+      "h": "1c18172652ba",
+      "t": "목록에 작업이 300개 있을 때 세 앱 모두 테스트한 각 작업을 보통 1초 안에 마쳤습니다. 테스트에서 공정하게 속도를 비교하기에는 너무 빨라 속도 등급은 매기지 않았습니다."
     },
     "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미산정"
     }
   }
 }

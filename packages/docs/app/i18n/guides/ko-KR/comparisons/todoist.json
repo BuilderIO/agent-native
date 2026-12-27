@@ -353,8 +353,8 @@
       "t": "CSV 파일을 읽을 수 없음"
     },
     "alt:todoist:compat.table.row[0].c[2]": {
-      "h": "d9de4bc2b8d3",
-      "t": "가이드에 따르면 열린 할 일, 레이블, 마감일이 넘어옵니다. 섹션, 리마인더, 첨부 파일은 남습니다."
+      "h": "1af57c583b50",
+      "t": "가이드에 따르면 작업, 라벨, 마감일은 가져올 수 있습니다. **섹션, 알림, 첨부 파일은 가져올 수 없습니다**."
     },
     "alt:todoist:compat.table.row[1].c[0]": {
       "h": "2159f538bbfd",
@@ -365,8 +365,20 @@
       "t": "열이 결과를 정합니다"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
-      "h": "f52fd1353624",
-      "t": "자신의 서버에서는 Todoist 옵션이 꺼진 채로 시작합니다. Vikunja 자체 CSV 열 선택으로는 할 일이 제목 없이 날짜 없이 도착했을 것입니다."
+      "h": "81b7699cbc76",
+      "t": "자체 서버에서는 Todoist 옵션이 기본적으로 꺼져 있습니다. Vikunja의 CSV 열 선택 기능을 사용하면 **작업 제목과 날짜가 없는 상태로 가져오게 됩니다**."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "Todoist는 개인 프로젝트 5개와 팀 프로젝트 5개까지 무료로 사용할 수 있습니다. Pro는 연간 결제 시 월 $5, 월별 결제 시 월 $7입니다. Business는 연간 결제 시 1인당 월 $8, 월별 결제 시 1인당 월 $10입니다. 세금은 별도입니다. 모든 요금제에서 프로젝트당 진행 중인 작업을 300개까지 저장할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Todoist 대안 보기"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Todoist 웹사이트 보기"
     },
     "cmp:todoist:takeaway": {
       "h": "cf619938b66d",
@@ -569,12 +581,12 @@
       "t": "Todoist와 Vikunja 비교"
     },
     "gr:alternatives/todoist:Super Productivity:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들을 측정하지 않았습니다."
+      "h": "1c18172652ba",
+      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
     },
     "gr:alternatives/todoist:Super Productivity:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미정"
     },
     "gr:alternatives/todoist:Todoist:Compatibility.s": {
       "h": "206d362d470f",
@@ -585,12 +597,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들을 측정하지 않았습니다."
+      "h": "1c18172652ba",
+      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
     },
     "gr:alternatives/todoist:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미정"
     },
     "gr:alternatives/todoist:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
@@ -601,12 +613,12 @@
       "t": "시험하지 않음"
     },
     "gr:alternatives/todoist:Vikunja:Performance.s": {
-      "h": "902a9a736dfb",
-      "t": "이 앱들을 측정하지 않았습니다."
+      "h": "1c18172652ba",
+      "t": "목록에 작업 300개가 있을 때, 세 앱 모두 보통 각 작업을 1초도 안 돼서 끝냈습니다. 테스트에서 공정하게 비교하기에는 너무 빨라서 속도 등급은 없습니다."
     },
     "gr:alternatives/todoist:Vikunja:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
+      "h": "f83d298e6751",
+      "t": "등급 미정"
     }
   }
 }

@@ -11,7 +11,7 @@ export const rustyfiles: AppGuide = {
   description:
     "RustyFiles puts two folders side by side on a Mac and lets you browse a ZIP before unpacking it, but a ZIP it creates can leave out linked files.",
   edition: "Tested December 2026 · RustyFiles 1.3.3 · macOS 26 or later",
-  choice: "A free, open-source file manager with two panes",
+  choice: "A free dual-pane file manager to use alongside Finder",
   reason:
     "RustyFiles is a free, open-source file manager for Mac, for sorting files between two folders side by side and looking inside ZIPs without unpacking them first. The Mac version is still in beta, and a ZIP it creates can leave out linked files, so check what arrives before deleting originals.",
   window: {
@@ -44,6 +44,7 @@ export const rustyfiles: AppGuide = {
       alt: "RustyFiles, what takes up the most space",
     },
   ],
+  hideOriginalGallery: true,
   headline: "Does it feel at home on a Mac?",
   body: "**Two panes keep both folders in view** while you sort files. Tabs let you keep other folders open too.",
   result: "Finder’s color tags showed up in the RustyFiles sidebar.",
@@ -122,6 +123,20 @@ export const rustyfiles: AppGuide = {
     },
   ],
   notes: {
+    "search-files":
+      "Finder finds files by name and by words inside them. RustyFiles searches file names, not the words inside files.",
+    "make-and-open-zip-files":
+      "Finder: It makes and opens ZIP files. RustyFiles: It leaves linked files out of the ZIPs it makes.",
+    "color-tags": "RustyFiles: It uses the same ones.",
+    "rename-many-files-at-once": "RustyFiles: It warns you about clashes.",
+    airdrop:
+      "RustyFiles: The Agent-Native version has nearby sharing switched off. The maker’s own Mac download has AirDrop.",
+    "smart-folders": "RustyFiles: It opens Smart Folders you create in Finder.",
+    "run-the-desktop-and-its-icons":
+      "RustyFiles: Only its Windows version can.",
+    "see-whats-filling-your-disk":
+      "Finder: It can show folder sizes and sort by them once you turn on Calculate all sizes. RustyFiles adds up how much space every file and folder takes.",
+    "compare-two-folders": "RustyFiles needs the Compare folders mod for this.",
     "copy-move-delete":
       "Both copy, move, rename and delete files, and deleted files go to the Trash. In RustyFiles you do this between its two panels.",
   },
@@ -333,7 +348,7 @@ export const rustyfiles: AppGuide = {
   ],
   verdict: {
     intro:
-      "RustyFiles is a free file manager with two panes side by side. **Can it make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
+      "**Can RustyFiles make sorting a big photo shoot, and peeking inside a ZIP, easier than juggling Finder windows?**",
     good: [
       "**You can see both ends of a move.** Turn on the second pane, then drag a file across or send it from the menu. If you copy the wrong thing, Undo takes it back.\n\nIn Finder you’d line up two windows.",
       "**You can look around a ZIP before you unpack it.** Double-click and browse the files inside. That’s handy when you’re trying to find which download has the photo you need.",

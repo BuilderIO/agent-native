@@ -125,16 +125,16 @@
       "t": "SolidCraft es ideal para diseñar desde cero piezas para imprimir en 3D. Puede revisar ediciones anteriores en un navegador, pero el chat de IA integrado requiere la aplicación de escritorio."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "5c21df16bf63",
-      "t": "**Cambie el tamaño de una pieza desde su croquis.** La guía de SolidCraft indica que, al cambiar una dimensión, se actualizan las funciones que dependen de ella."
+      "h": "448b3a79dc33",
+      "t": "**Redimensione una pieza desde su croquis.** SolidCraft explica cómo al cambiar una dimensión se actualizan las funciones que dependen de ella."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "04f114c0d7ff",
-      "t": "**Lleve una pieza a su laminador.** SolidCraft permite exportar en STL y 3MF, y varios usuarios cuentan que diseñan piezas para imprimir."
+      "h": "b75cf8d30012",
+      "t": "**Use su propio laminador.** SolidCraft permite exportar a STL y 3MF, aunque no hemos probado esas exportaciones."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
-      "h": "784328aa2b20",
-      "t": "**Los diseños se guardan localmente desde Agent-Native.** En Agent-Native para Mac, ⌘S guarda el diseño dentro de SolidCraft, mientras que File > Download design guarda un archivo .sc que se volvió a abrir con el cuerpo sólido intacto."
+      "h": "14738d7cc72d",
+      "t": "**Guarde una copia en su Mac.** Al volver a abrir el diseño que habíamos descargado, el cuerpo sólido estaba intacto."
     },
     "alt:solidworks:app:solidcraft.rev.good[3]": {
       "h": "603c4bd2ce39",
@@ -253,12 +253,16 @@
       "t": "**Pida una copia STEP antes de perder el acceso a SOLIDWORKS.** Las dos aplicaciones gratuitas abrieron nuestro archivo STEP, pero ninguna abrió nuestras piezas nativas."
     },
     "alt:solidworks:app:freecad.rev.bad[1]": {
-      "h": "cf0de65d62ea",
-      "t": "**Las ediciones y los complementos aún pueden fallar.** En Linux, al cambiar el tamaño de un soporte de motor se perdió una referencia a un borde redondeado, otro archivo falló durante la migración y el complemento gratuito SheetMetal requirió instalación manual."
+      "h": "dc6df0a9916e",
+      "t": "**Revise los bordes redondeados después de redimensionar.** El soporte del motor mantuvo el nuevo tamaño, pero uno de los bordes redondeados perdió su referencia."
     },
     "alt:solidworks:app:freecad.rev.bad[2]": {
-      "h": "a37193a42125",
-      "t": "**Algunos usuarios prefieren cómo se siente SOLIDWORKS.** Un usuario informa de cierres inesperados aleatorios en la versión 1.0, y otro prefiere el acabado y la sensación de SOLIDWORKS."
+      "h": "6bf8862cc3ce",
+      "t": "**Puede ser difícil volver a abrir archivos antiguos.** Una pieza no se pudo convertir antes de que pudiéramos editarla."
+    },
+    "alt:solidworks:app:freecad.rev.bad[3]": {
+      "h": "b8c52c8afb23",
+      "t": "**Algunos usuarios prefieren la experiencia de SOLIDWORKS.** A una persona FreeCAD le pareció menos pulido y otra informó de bloqueos ocasionales."
     },
     "alt:solidworks:app:freecad.rev.q[0].text": {
       "h": "ba1512427da1",
@@ -325,8 +329,8 @@
       "t": "¿Puede un compañero seguir editando mi pieza de SOLIDWORKS?"
     },
     "alt:solidworks:compat.body": {
-      "h": "a128ecbe0fd4",
-      "t": "**Use STEP para la forma y envíe un dibujo si los colores son importantes.** Dos piezas perdieron los colores al redondear sus bordes en FreeCAD.\n\nFreeCAD mostró los nombres de las piezas de una mano robótica. Ese archivo procedía de Open CASCADE, así que no dé por hecho que los nombres se conservarán al exportar desde SOLIDWORKS."
+      "h": "71070a4c90cb",
+      "t": "**Use STEP para la forma y envíe un dibujo si los colores son importantes.** Dos piezas perdieron los colores al redondear sus bordes en FreeCAD.\n\nNo hemos comprobado si se conservan los nombres de las piezas al exportar desde SOLIDWORKS."
     },
     "alt:solidworks:compat.evidence": {
       "h": "75ad7daec42e",
@@ -357,8 +361,8 @@
       "t": "Árbol de croquis intacto"
     },
     "alt:solidworks:compat.table.row[0].c[2]": {
-      "h": "e468172b29f4",
-      "t": "El plan Standard cuesta $2,820 al año en EE. UU."
+      "h": "d4b6d22ded26",
+      "t": "Puede revisar los croquis originales, cambiar cómo encajan las piezas y retroceder por el historial de diseño."
     },
     "alt:solidworks:compat.table.row[1].c[0]": {
       "h": "d507ff1cc00a",
@@ -369,8 +373,8 @@
       "t": "Cronología propia, importaciones rígidas"
     },
     "alt:solidworks:compat.table.row[1].c[2]": {
-      "h": "592e3384d0ea",
-      "t": "Su guía de archivos no incluye un lector nativo de SOLIDWORKS. **Los ensamblajes importados empiezan rígidos** hasta que los desbloqueas y añades uniones."
+      "h": "e58c3583f877",
+      "t": "**Los ensamblajes importados empiezan rígidos.** Desbloquee las piezas y añada uniones donde necesite movimiento."
     },
     "alt:solidworks:compat.table.row[2].c[0]": {
       "h": "1a93d356aa60",
@@ -381,8 +385,8 @@
       "t": "Se superaron 17 de 20 comprobaciones de archivos"
     },
     "alt:solidworks:compat.table.row[2].c[2]": {
-      "h": "ff2ab8e5e6c9",
-      "t": "Tras guardar y volver a abrir 20 archivos en seis formatos con un script en FreeCAD para Linux, **17 superaron las comprobaciones de geometría**. Los dos archivos IGES se abrieron como superficies, así que no pudimos editarlos como piezas sólidas."
+      "h": "63872686bee4",
+      "t": "**17 de 20 archivos conservaron su forma** al guardarlos y volver a abrirlos en FreeCAD para Linux. Los dos archivos IGES se abrieron como superficies, así que no pudimos editarlos como piezas sólidas."
     },
     "alt:solidworks:cred[0].text": {
       "h": "774127309286",
@@ -485,12 +489,12 @@
       "t": "Simulación de FreeCAD con la herramienta levantada sobre el rebaje y tiras estrechas en las esquinas"
     },
     "cmp:solidworks:gridIntro": {
-      "h": "6f286b1123b2",
-      "t": "Las mayores diferencias aparecen después de dibujar una pieza. La guía de archivos de SolidCraft enumera dos formatos para impresión 3D: STL y 3MF. **FreeCAD en Linux también permite planificar cortes para una fresadora.** Si la siguiente persona necesita sus croquis o relaciones originales de SOLIDWORKS, una exportación STEP no los conservará. Los renders de producto requieren Professional o Premium, así que cuentan medio punto."
+      "h": "5f8f3f24c941",
+      "t": "**SolidCraft cubre lo básico para diseñar una pieza para impresión 3D.** FreeCAD también le permite planificar cortes para una fresadora.\n\nConserve los archivos SOLIDWORKS originales si necesita editar croquis o relaciones de posición del ensamblaje. Una copia STEP no conserva ninguno de los dos."
     },
     "cmp:solidworks:takeaway": {
-      "h": "5bc20752be5a",
-      "t": "Siga con SOLIDWORKS si un cliente espera recibir de vuelta un ensamblaje de SOLIDWORKS editable, o si un cambio en un croquis debe aplicarse a sus diseños existentes.\n\nPruebe SolidCraft para piezas nuevas que vaya a imprimir en 3D. Empiece con una pieza cuyas dimensiones conozca y compare el dibujo con las dimensiones que necesita.\n\n**Pruebe FreeCAD si quiere modelar una pieza y planificar el mecanizado en una sola aplicación de escritorio gratuita.** Pruebe la configuración de chapa metálica antes de prometer un patrón plano."
+      "h": "fa26dd8e6037",
+      "t": "**Siga con SOLIDWORKS si sus clientes necesitan recibir de vuelta un ensamblaje editable.** También puede cambiar un croquis y aplicar ese cambio a sus diseños existentes.\n\n**Pruebe SolidCraft para crear piezas nuevas que vaya a imprimir en 3D.** Empiece con una pieza conocida y compruebe sus dimensiones en el laminador.\n\n**Pruebe FreeCAD si quiere modelar una pieza y planificar el mecanizado en una sola aplicación de escritorio gratuita.** Pruebe la configuración de chapa metálica antes de prometer un desarrollo plano."
     },
     "cmp:solidworks:method": {
       "h": "1a9449157107",
@@ -637,8 +641,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:solidworks:fb[2].love": {
-      "h": "ba342ced969b",
-      "t": "Dos usuarios encontraron FreeCAD más fácil de usar o más fiable para editar después de la versión 1.0."
+      "h": "4367d4e3b0eb",
+      "t": "Dos usuarios comentaron que FreeCAD era más fácil de usar o más fiable para editar."
     },
     "cmp:solidworks:fb[2].miss": {
       "h": "54d4c03ffd44",

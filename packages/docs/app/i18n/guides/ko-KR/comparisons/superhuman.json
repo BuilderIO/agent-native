@@ -13,8 +13,8 @@
       "t": "Superhuman은 Gmail과 Microsoft 365용 프리미엄 메일 앱으로, 키보드로 조작하도록 설계되었습니다."
     },
     "alt:superhuman:orig.rev.intro": {
-      "h": "7e34b0250314",
-      "t": "**Superhuman은 키보드로 메일을 정리하려는 사람을 위해 만들어졌으며, 그 가격이 일부 사용자를 떠나게 만듭니다.**"
+      "h": "105024bfa0fc",
+      "t": "**Superhuman은 키보드만으로 메일을 처리하고 싶은 사람을 위해 만들어졌으며**, 가격 때문에 이용을 포기하는 사람도 있습니다."
     },
     "alt:superhuman:orig.rev.good[0]": {
       "h": "27fd5a408b65",
@@ -93,8 +93,8 @@
       "t": "주문 관련 메시지를 폴더로 이동하고 태그를 지정하도록 설정된 Thunderbird 필터 규칙 창"
     },
     "alt:superhuman:app:thunderbird.rev.intro": {
-      "h": "3592e2069060",
-      "t": "**Thunderbird는 필터와 저장된 검색으로 Superhuman의 분할을 재현할 수 있지만, 키보드 중심 루틴은 재현하지 못합니다.**"
+      "h": "9a3223202e86",
+      "t": "**Thunderbird는 필터와 저장된 검색을 사용해 Superhuman의 분할 화면을 재현할 수 있지만**, 키보드 중심의 작업 방식까지 구현하지는 못합니다."
     },
     "alt:superhuman:app:thunderbird.rev.good[0]": {
       "h": "7b287587ee2a",
@@ -165,8 +165,8 @@
       "t": "Unanswered questions 모드를 적용한 화면입니다."
     },
     "alt:superhuman:app:mail.rev.intro": {
-      "h": "ee6361c225a5",
-      "t": "**이 내용은 이전 오픈 소스 버전과 별개인 최신 웹 앱에 관한 것입니다. Superhuman과 함께 사용해 볼 수 있는 초기 알파 버전이며, 아직 대체 앱으로 쓰기에는 이릅니다.**"
+      "h": "15a77e4ffec6",
+      "t": "이 글은 구형 오픈 소스 버전과 별개인 최신 웹 앱을 다룹니다. **Superhuman과 함께 써 볼 수 있는 초기 알파 버전이며, 아직 대체 앱으로 쓰기에는 이릅니다**."
     },
     "alt:superhuman:app:mail.rev.good[0]": {
       "h": "87e25ea5e175",
@@ -219,6 +219,26 @@
     "alt:superhuman:cred[0].text": {
       "h": "25c23df5bcad",
       "t": "Agent-Native Mail 이미지: Priority Inbox 및 Unanswered questions 모드를 적용한 화면입니다."
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail에는 무료 요금제가 없습니다. Starter는 1인당 월 $30이며, 연간 결제 시 월 $25입니다. Business는 월 $40, 연간 결제 시 월 $33이며 자동 초안 작성과 메일에 관한 질문 기능이 추가됩니다. 미국 가격이며 2026년 12월에 확인했습니다."
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "무료 Superhuman 대안 보기"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman 공식 사이트에서 보기"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "AI 중심의 받은편지함을 원한다면"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "Mac용으로 만든 빠른 Gmail 앱을 원한다면"
     },
     "cmp:superhuman:takeaway": {
       "h": "189a023a2816",
@@ -457,14 +477,6 @@
       "t": "이 앱들의 속도를 측정하지 않았습니다. Superhuman은 유료 요금제가 필요합니다."
     },
     "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.s": {
-      "h": "a4ec961004e9",
-      "t": "유료 요금제가 필요한 Superhuman과 Thunderbird의 속도를 비교 측정하지 않았습니다."
-    },
-    "gr:alternatives/superhuman:Thunderbird:Performance.st": {
       "h": "51e3a01219f2",
       "t": "시험하지 않음"
     },

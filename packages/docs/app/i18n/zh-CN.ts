@@ -5,7 +5,7 @@ export { default as modBenefits } from "./guides/zh-CN/mod-benefits.json";
 const zhCN = {
   alternatives: {
     intro:
-      "找到适合你的工具，了解切换工具后有哪些变化，以及可以通过模组添加哪些功能。",
+      "哪款应用能替代你现在用的应用？比较功能和支持的文件格式，看看哪些操作需要调整。",
     linkTitle: "{{product}} 的替代方案",
     hub: "开源替代方案",
     title: "{{product}} 的开源替代方案",
@@ -132,7 +132,7 @@ const zhCN = {
     modsWhat: {
       heading: "让应用按你的方式工作",
       intro:
-        "模组可以为应用添加功能或改变外观。在下方获取一个，或告诉你的 AI 智能体你想要什么。",
+        "想给照片留出更多空间，或给编辑器添加新工具？从下方选择模组，或让 AI 智能体帮你制作。",
       all: "全部",
       title: "用模组自定义开源应用",
       body: "添加别人制作的模组，或描述你想要的改动，让智能体来完成。你可以随时移除模组，也可以分享自己的模组供他人使用。“应用和模组”中的许多免费开源应用都支持模组。",
@@ -1171,7 +1171,8 @@ const zhCN = {
     apps: "应用",
     reviewHeading: "{{app}} 评测",
     reviews: "评测",
-    intro: "浏览免费应用（大多数开源），看看哪些可以用模组修改。",
+    intro:
+      "搜索你正在使用的应用，查找免费替代品。大多数应用都是开源的，许多还支持通过模组添加功能。",
     search: "搜索应用",
     results: "结果",
     more: "更多应用",
@@ -1390,9 +1391,6 @@ const zhCN = {
       "这 {{total}} 条反馈中有 {{mobile}} 条来自 iPhone 和 iPad 版用户。",
     noneFound: "我们没有找到可用于评分的亲身使用反馈。",
     threeRecent: "我们只找到三条近期的亲身使用体验，不足以评分。",
-    fiveRecent: "我们只找到五条近期的亲身使用体验，不足以评分。",
-    graphvizSearch:
-      "我们找到了关于 Graphviz 的评价，但没有找到近期亲自使用这款网页编辑器的用户反馈。",
     designSearch:
       "我们没有找到 Agent-Native 团队以外的用户近期分享的亲身使用体验。",
     noReports: "此样本中没有计入任何反馈。",

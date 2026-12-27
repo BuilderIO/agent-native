@@ -30,7 +30,7 @@ import { Highlights, stripHighlights } from "./store-highlights";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
-import { modIntro } from "./store-mod-ideas";
+import { listingModIntro, modIntro } from "./store-mod-ideas";
 import { largeModCount, modsInOrder, rankPromos } from "./store-mod-order";
 import { useModCopy } from "./store-mods-copy";
 import {
@@ -649,7 +649,9 @@ export function StoreMods({
       {!current && (
         <p className="m-0 -mt-2 max-w-[68ch] text-base leading-relaxed text-[var(--b-text-secondary)]">
           {locale === "en-US" && host ? (
-            <Highlights text={modIntro(appId, host.name)} />
+            <Highlights
+              text={listingModIntro(appId, host.name, t("store.getPaused"))}
+            />
           ) : (
             t("store.modsIntro")
           )}

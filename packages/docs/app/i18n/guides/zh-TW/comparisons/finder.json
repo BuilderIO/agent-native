@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:finder:lead": {
-      "h": "933dad821e71",
-      "t": "在 Finder 整理照片時，你可以切換分頁，或把兩個視窗並排，看另一個資料夾裡已有什麼。**RustyFiles 和 muCommander 都把兩個資料夾放在同一個視窗。** 哪個更符合你的工作？"
+      "h": "c25f705af3c9",
+      "t": "**哪一款更方便在資料夾之間整理檔案，不必來回切換更多視窗？** 在 Finder 中，您得切換分頁或並排開啟兩個視窗，才能看到另一個資料夾；RustyFiles 和 muCommander 則會在同一個視窗中顯示兩個資料夾。"
     },
     "alt:finder:overview": {
       "h": "3de42817d03a",
       "t": "Finder、RustyFiles 和 muCommander 都能處理你既有的資料夾。**RustyFiles 和 muCommander 也能像瀏覽資料夾一樣瀏覽 ZIP**，不必先解壓縮。"
     },
     "alt:finder:orig.intro": {
-      "h": "9a1466d62eea",
-      "t": "**Finder 仍是 Mac 上整合最深的檔案管理員，但在兩個資料夾之間整理，意味著要周旋於視窗之間。**"
+      "h": "279da0fc6f0c",
+      "t": "**Finder 仍是與 Mac 整合度最高的檔案管理工具**，但要在兩個資料夾之間整理檔案，就得來回切換視窗。"
     },
     "alt:finder:orig.good": {
       "h": "cb4f175de6ed",
@@ -25,8 +25,8 @@
       "t": "列表檢視的 Finder，Run1 資料夾裡有 Sample1 與 Sample1 副本"
     },
     "alt:finder:orig.rev.intro": {
-      "h": "9a1466d62eea",
-      "t": "**Finder 仍是 Mac 上整合最深的檔案管理員，但在兩個資料夾之間整理，意味著要周旋於視窗之間。**"
+      "h": "279da0fc6f0c",
+      "t": "**Finder 仍是與 Mac 整合度最高的檔案管理工具**，但要在兩個資料夾之間整理檔案，就得來回切換視窗。"
     },
     "alt:finder:orig.rev.good[0]": {
       "h": "abdfa940c093",
@@ -101,8 +101,8 @@
       "t": "Apple 談開啟 ZIP 檔案"
     },
     "alt:finder:app:rustyfiles.intro": {
-      "h": "aaa41af4844b",
-      "t": "**RustyFiles 更適合整理與重新命名大量檔案，但它的 Mac 應用程式仍是測試版，請檢查它複製的內容。**"
+      "h": "1a9e86bac3f8",
+      "t": "**整理和重新命名大量檔案時，RustyFiles 更值得選擇**，但它的 Mac app 仍處於 beta 階段，請確認它會複製哪些內容。"
     },
     "alt:finder:app:rustyfiles.good": {
       "h": "6c65d5ff935a",
@@ -141,8 +141,8 @@
       "t": "RustyFiles 以縮圖顯示 NASA 照片"
     },
     "alt:finder:app:rustyfiles.rev.intro": {
-      "h": "aaa41af4844b",
-      "t": "**RustyFiles 更適合整理與重新命名大量檔案，但它的 Mac 應用程式仍是測試版，請檢查它複製的內容。**"
+      "h": "1a9e86bac3f8",
+      "t": "**整理和重新命名大量檔案時，RustyFiles 更值得選擇**，但它的 Mac app 仍處於 beta 階段，請確認它會複製哪些內容。"
     },
     "alt:finder:app:rustyfiles.rev.good[0]": {
       "h": "f61af9480c33",
@@ -229,8 +229,8 @@
       "t": "重新命名程式碼"
     },
     "alt:finder:app:mucommander.intro": {
-      "h": "9ee2833f95b9",
-      "t": "**muCommander 適合整天在資料夾與伺服器之間搬檔案的人，前提是他們願意重學幾個 Finder 習慣。**"
+      "h": "cd24e34157a9",
+      "t": "**如果您整天都在資料夾和伺服器之間搬移檔案，muCommander 很適合您**，只要您願意重新熟悉幾個 Finder 的使用習慣。"
     },
     "alt:finder:app:mucommander.slides[0].alt": {
       "h": "ca92e5d8fdbb",
@@ -241,8 +241,8 @@
       "t": "muCommander 左邊是照片資料夾，右邊是 Night Sky.zip 裡的三張照片"
     },
     "alt:finder:app:mucommander.rev.intro": {
-      "h": "9ee2833f95b9",
-      "t": "**muCommander 適合整天在資料夾與伺服器之間搬檔案的人，前提是他們願意重學幾個 Finder 習慣。**"
+      "h": "cd24e34157a9",
+      "t": "**如果您整天都在資料夾和伺服器之間搬移檔案，muCommander 很適合您**，只要您願意重新熟悉幾個 Finder 的使用習慣。"
     },
     "alt:finder:app:mucommander.rev.good[0]": {
       "h": "3d93135f599a",
@@ -324,9 +324,49 @@
       "h": "5c1edfd0340e",
       "t": "RustyFiles 照片：NASA。Cosmic Cliffs：NASA、ESA、CSA 與 STScI"
     },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "每台 Mac 都內建 Finder，不必購買。"
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "Finder 最佳替代工具"
+    },
+    "orig:finder:win.alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder 列表顯示 Run1 資料夾中的 Sample1 和 Sample1 copy"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "8652ff1a0d8c",
+      "t": "Finder 列表顯示 Run1 資料夾中的 Sample1 和 Sample1 copy"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "適合想找付費 Mac 雙窗格檔案管理工具的人"
+    },
+    "orig:finder:perf.summary": {
+      "h": "a4a82cac0ab3",
+      "t": "如果您常將大型的一般檔案資料夾壓縮成 ZIP，RustyFiles 是明確的首選：它大約花 3 秒，Finder 和 muCommander 則花了 20 秒以上。**如果 ZIP 必須保留連結檔案或程式的運作功能，請改用其他工具。** Finder 解壓縮最快，複製速度只比 RustyFiles 慢幾秒。muCommander 複製資料夾約花 24 秒，Finder 則花了 13 秒；解壓縮也約慢了一倍。我們使用包含 86,602 個檔案的資料夾測試，因此在這種情況下會感受到差異。"
+    },
+    "orig:finder:perf.scope": {
+      "h": "ea8021da0b41",
+      "t": "Finder 和 RustyFiles 各測試五輪，muCommander 測試三輪 · 2026 年 12 月 24 日和 25 日"
+    },
+    "orig:finder:perf.method": {
+      "h": "6d3bfc96727d",
+      "t": "2026 年 12 月 24 日和 25 日 · 我們在 12 月 24 日測試 macOS 26.6.2 上的 Finder 和 RustyFiles 1.3.0，各跑 5 輪；並在 12 月 25 日測試 muCommander 1.6.2，跑 3 輪。測試使用配備 10 核心和 16 GB 記憶體的 M4 Mac mini。腳本會點擊操作控制項。我們從放開滑鼠按鍵開始計時，直到最後一個檔案寫入完成。我們在一台 Mac mini 上測試 Finder 和 RustyFiles，並在另一台同型號的 Mac mini 上測試 muCommander，測試分別在連續兩天進行，三台測試裝置都使用 macOS 26.6.2。之後我們在第二台同型號的 Mac 上重測 Finder，發現每項工作都快了 5% 到 9%。Finder 的評分接近門檻：若排除第 2 輪或第 4 輪，評級就會從 C 變成 D；排除單輪後的分數介於 49.1 到 54.5。即使 Finder 的時間相差 20%，另外兩款應用程式的評級也不會改變。我們使用 Mac 內建的 zip 指令建立 ZIP 檔。對 muCommander，我們用相同內容重新打包，時間戳記則不同。資料夾內容是 Linux 6.12 的原始碼，共有 86,602 個檔案，分布在 5,758 個資料夾中，大小為 1.48 GB。這個資料夾的小檔案數量遠多於大多數人一次傳輸的檔案。複製時，我們將資料夾拖到空白的第二個磁碟映像檔，並從放開資料夾時開始計時。壓縮時，我們從 Finder 的 Compress 指令、RustyFiles 的 Compress to ZIP，或 muCommander 的 Pack 按鈕開始計時。解壓縮時，我們從 Finder 的 Open、RustyFiles 的 Extract smartly，或 muCommander 的 Unpack 按鈕開始計時。計時在最後一個檔案寫入時結束。設定、瀏覽選單和檢查完成的檔案都不計入時間。三項測試期間都會檢查視窗，但我們沒有記錄檢查花了多少時間。由於其他程式使用的處理器時間不一，我們重做了 Finder 和 RustyFiles 的第一次解壓縮測試。第 1、3 和 5 輪由 Finder 先測。第 1 輪測試 Finder 時，其他程式使用了 Mac 17.2% 的處理器；測試 RustyFiles 時則為 4.0%。RustyFiles 的 5 次壓縮時間介於 2.6 到 5.9 秒。我們不清楚原因。第 1 和第 2 輪中，兩款應用程式的解壓縮時間也都比後續輪次長。第一次解壓縮的結果，我們採用兩款應用程式重測後的數據。每項顯示的時間都是採用輪次中的中位數。"
+    },
+    "orig:finder:perf.limits": {
+      "h": "9a25af558830",
+      "t": "我們檢查了檔名、大小、內容和可執行標記，沒有比較日期、其他權限或延伸屬性。Finder 已經在執行。RustyFiles 每輪都重新啟動，未登入帳號、使用預設設定，並關閉更新檢查。Finder 的解壓縮時間包含啟動 Archive Utility。RustyFiles 解壓縮前還需要多操作一個選單步驟。兩款 app 的選單操作都不列入計時。在另一項檢查中，我們嘗試在 muCommander 複製 10 個檔案，但每次都在中途停止；原因不明，因此沒有為它評分。"
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "查看所有計時結果"
+    },
     "cmp:finder:gridIntro": {
-      "h": "fe3188815c8d",
-      "t": "三者都能做日常工作。**RustyFiles 更適合一次處理大量檔案。muCommander 更適合在兩個資料夾之間搬檔案和連伺服器。Finder 與 iCloud 和你 Mac 的其餘部分整合得最好。**"
+      "h": "fb968685acaa",
+      "t": "三款工具都能應付日常工作。\n\n**一次處理大量檔案時，RustyFiles 更出色。** muCommander **更適合在兩個資料夾之間搬移檔案和連接伺服器**。Finder **與 iCloud 及 Mac 其他部分的整合度更高**。"
     },
     "cmp:finder:takeaway": {
       "h": "5b01223a60a1",

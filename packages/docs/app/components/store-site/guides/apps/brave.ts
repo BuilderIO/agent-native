@@ -16,17 +16,23 @@ export const brave: AppGuide = {
   performance: browserPerformance.summary,
   edition:
     "December 2026 · Brave 1.101.67 for Mac · Based on documentation, plus our speed test of 1.101.68",
-  choice:
-    "A free, open-source browser that works like Chrome, with ad blocking",
+  choice: "A free Google Chrome alternative with built-in ad blocking",
   reason:
     "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
   slides: [clipSlide(braveScroll)],
+  hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",
   result:
     "Brave says you can install extensions from the Chrome Web Store. Try the ones you rely on before you move your whole setup.",
   snag: "Brave won’t sync your passwords or tabs through your Google Account. It uses its own sync service.",
   notes: {
+    translate: "Chrome and Brave translate a whole page without an add-on.",
+    profiles:
+      "Chrome gives each profile its own bookmarks, passwords and extensions. Brave does the same.",
+    "tab-groups": "Chrome and Brave call them tab groups.",
+    "reading-list":
+      "Chrome and Brave have a separate reading list for pages saved to read later.",
     "private-windows": "Brave: with an optional Tor window.",
     "chrome-web-store-extensions":
       "Brave says you can install extensions from the Chrome Web Store.",
@@ -307,7 +313,7 @@ export const brave: AppGuide = {
     {
       name: "Brave",
       love: "**How little they have to think about it.**",
-      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another saw more checks that they were human.",
+      miss: "**Fewer ads and interruptions.** One person left over ads on the splash screen. Another moved to Firefox after it grew slow.",
       quotes: [
         {
           text: "i've seen zero ads since using Brave. it's baked in you don't even think about it.",
@@ -357,7 +363,7 @@ export const brave: AppGuide = {
   ],
   verdict: {
     intro:
-      "Brave feels a lot like Chrome, with ad blocking already switched on. Before you make it your default, **can you pick up on your phone where you left off on your computer**?",
+      "Before you make it your default, **can you pick up on your phone where you left off on your computer?**",
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",

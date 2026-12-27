@@ -21,16 +21,16 @@
       "t": "Wie ist MuseScore Studio, wenn Sie Sibelius kennen?"
     },
     "rev:musescore:body": {
-      "h": "4018f21b7064",
-      "t": "**Die Tastenkürzel müssen Sie erst wieder lernen.**\n\n**Drücken Sie 4 für eine Viertelnote, wie in Sibelius, und MuseScore Studio setzt eine Achtelnote.** Die Viertelnote liegt auf 5.\n\nSie können die Tasten neu belegen, wenn Sie das wahnsinnig macht."
+      "h": "82fa1cc4e2fa",
+      "t": "**An die Tastenkürzel müssen Sie sich erst wieder gewöhnen.** Drücken Sie wie in Sibelius die 4 für eine Viertelnote, und MuseScore Studio gibt eine Achtelnote ein.\n\nDie Viertelnote liegt auf der 5. Wenn Sie das wahnsinnig macht, können Sie die Tasten neu belegen."
     },
     "rev:musescore:result": {
-      "h": "4fc9b384a438",
-      "t": "Jeder Spieler erhält eine eigene, mit der Partitur verknüpfte Stimme in einem separaten Tab. Prüfen Sie sie dort, bevor Sie drucken.\n\nEin guter Seitenumbruch in der Partitur sagt wenig über die Umbrüche in der Cellostimme aus."
+      "h": "09a729d7ce49",
+      "t": "**Für jeden Spieler gibt es einen eigenen Tab mit seiner Stimme**, die mit der Partitur verknüpft ist. Prüfen Sie sie dort, bevor Sie drucken.\n\nEin guter Seitenumbruch in der Partitur sagt wenig über die Umblätterstellen in der Cellostimme aus."
     },
     "rev:musescore:snag": {
-      "h": "32a02bb22a7d",
-      "t": "Vergrößern Sie die Ausdruckszeichen, bevor Sie eine importierte Partitur drucken. Text und Dynamikangaben können sich überlagern. Das übersieht man leicht, wenn die ganze Seite angezeigt wird."
+      "h": "289f3905353f",
+      "t": "**Vergrößern Sie vor dem Drucken einer importierten Partitur die Vortragsbezeichnungen.** Wörter und Dynamikangaben können sich überlagern. Das übersieht man leicht, wenn die ganze Seite angezeigt wird."
     },
     "rev:musescore:comparison": {
       "h": "5697d03daef4",
@@ -49,8 +49,8 @@
       "t": "Mit MuseScore Studio können Sie kostenlos Partituren in Orchestergröße mit verknüpften Einzelstimmen schreiben, drucken und exportieren. Erfahren Sie, wie Sie eine Sibelius-Partitur übertragen und was Sie vor dem Drucken prüfen sollten."
     },
     "rev:musescore:v.intro": {
-      "h": "0aa5b2cf345e",
-      "t": "MuseScore Studio ist eine kostenlose App zum Schreiben von Noten, von einem einzelnen Lied bis zu einer vollständigen Orchesterpartitur. Bevor Sie Sibelius verlassen, sollten Sie herausfinden, **was mit Ihren älteren Partituren und den Seitenwenden geschieht, auf die Ihre Musiker angewiesen sind**."
+      "h": "7246e88e8739",
+      "t": "Mit MuseScore Studio können Sie eine Melodie eingeben, anhören und für jeden Musiker eine Stimme ausdrucken. Bevor Sie Sibelius dafür aufgeben, sollten Sie herausfinden, **was mit Ihren alten Partituren und den Seitenwechseln passiert, auf die sich Ihre Musiker verlassen**."
     },
     "rev:musescore:v.good[0]": {
       "h": "537daeb7d7a4",
@@ -149,16 +149,16 @@
       "t": "Kein direktes Öffnen"
     },
     "rev:musescore:compat.table.row[0].c[1]": {
-      "h": "7438e7e23dbe",
-      "t": "Exportieren Sie zuerst MusicXML aus Sibelius Artist oder Ultimate. Laut Avid kann die kostenlose Edition Sibelius First nicht exportieren."
+      "h": "5af2f014dc82",
+      "t": "Exportieren Sie zuerst MusicXML aus Sibelius Artist oder Ultimate. Mit der kostenlosen Version Sibelius First ist kein Export möglich."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
       "h": "5868a93f841a",
       "t": "8 von 12 Partituren stimmten überein"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "82741943c6a0",
-      "t": "In einer fehlten einige Wörter, und drei ließen sich nur mit ignorierten Warnungen öffnen, wobei sich einige Notenlängen änderten. Vergleichen Sie Noten und Liedtexte vor der Probe mit dem Original."
+      "h": "6b54b925368a",
+      "t": "Bei einer Datei gingen ein paar Wörter verloren, und **drei ließen sich nur öffnen, wenn wir die Warnungen ignorierten**. Dabei wurden einige Notenlängen geändert. Vergleichen Sie Noten und Liedtext vor der Probe mit dem Original."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -189,8 +189,8 @@
       "t": "Kann MuseScore Studio problematische Umblätterstellen korrigieren?"
     },
     "rev:musescore:story:page-turns.body": {
-      "h": "8ae28f73ce70",
-      "t": "**Ein Mod kann sie finden, aber die Umbrüche setzen Sie selbst.** Führen Sie Check page turns für jede einzelne Spielerstimme aus, nicht nur für die Gesamtpartitur.\n\nSpringen Sie zu einem markierten Umbruch und verschieben Sie ihn zu einer längeren Pause. Laut Avid kann Sibelius Ultimate nach Pausen suchen und die Umbrüche automatisch setzen."
+      "h": "4ba7d59d4c8d",
+      "t": "**Ein Mod kann die Umblätterstellen finden, aber Sie müssen die Umbrüche verschieben.** Führen Sie „Check page turns“ für die eigene Stimme jedes Spielers aus, nicht nur für die Partitur.\n\nSpringen Sie zu einer markierten Umblätterstelle und verschieben Sie den Umbruch zu einer längeren Pause. Sibelius Ultimate kann nach Pausen suchen und die Umbrüche für Sie setzen."
     },
     "rev:musescore:story:page-turns.img[0].alt": {
       "h": "467a86addeb2",
@@ -289,8 +289,8 @@
       "t": "Hacker News, 26. Februar 2022"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "d11d161fd04f",
-      "t": "**Sie können die Noten beim Eingeben hören.** Ein Musiker lobte die sofortige Wiedergabe und wie schnell die Noten auf der Seite erschienen."
+      "h": "23dfe22cfbf0",
+      "t": "**Als Ergänzung zu kostenpflichtigen Programmen kann es ausreichen.** Eine Person hat kommerzielle Programme ausprobiert und ist zu MuseScore zurückgekehrt."
     },
     "rev:musescore:rep:fb[1].miss": {
       "h": "e75917739d85",
@@ -303,6 +303,30 @@
     "rev:musescore:rep:fb[1].q[0].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio gibt Töne einzeln oder während des Spielens ein. In Sibelius heißt das Mitspielen Flexi-time."
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "Beide Programme fügen Akkordsymbole und Liedtexte zu den ausgewählten Noten hinzu, und sie bleiben mit diesen Noten verknüpft."
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "Beide Programme fügen Noten Dynamikangaben, Bögen und Artikulationen hinzu. In Sibelius können Sie eine Note auswählen und Textstile, Tastenkürzel oder das Zahlenfeld verwenden."
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "Fügen Sie nach einer Pause einen Umbruch ein, damit ein Seitenwechsel nicht mitten in einer schwierigen Passage liegt."
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "Beide Programme fügen Wiederholungszeichen, erste und zweite Schlüsse sowie Probenzeichen hinzu."
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius transponiert eine Auswahl oder die gesamte Partitur nach Tonart oder Intervall. MuseScore Studio transponiert eine Auswahl oder die gesamte Partitur, wenn nichts ausgewählt ist."
     },
     "rev:musescore:note:musicxml": {
       "h": "5f0d21f38a43",

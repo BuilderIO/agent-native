@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "Manus는 노트북을 닫아도 클라우드에서 조사 작업을 계속할 수 있다고 합니다. Hermes Agent와 OpenClaw는 사용자가 선택한 컴퓨터에서 실행되므로 **어떤 컴퓨터를 켜 둘지는 직접 정하시면 됩니다**."
+      "h": "bb6bb8e0609f",
+      "t": "**Manus를 떠나려 하시나요? 노트북을 닫은 뒤에도 계속 작업하길 원하시나요, 아니면 실행할 컴퓨터를 직접 선택하고 싶으신가요?** Manus는 노트북을 닫아도 클라우드에서 조사 작업을 계속합니다. Hermes Agent와 OpenClaw는 선택한 컴퓨터에서 실행되므로, 해당 컴퓨터를 켜 두어야 합니다."
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -25,8 +25,8 @@
       "t": "예약 작업, 트리거 작업, 고급 자동화 중에서 선택할 수 있는 Manus 자동화 화면"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**조사 결과를 슬라이드나 웹사이트로 만드는 작업에는 세 가지 중 Manus가 가장 간편하지만, 크레딧이 예상보다 빨리 소진될 수 있습니다.**"
+      "h": "8fabcf1ecb6d",
+      "t": "**Manus는 조사 결과를 슬라이드나 웹사이트로 만드는 작업에 세 가지 중 가장 쓰기 쉽지만**, 크레딧이 예상보다 빨리 소진될 수 있습니다."
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "실행된 적 없는 예시 루틴입니다."
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**Hermes Agent는 예약 작업과 채팅 앱을 포함해 OpenClaw보다 Manus의 작업을 더 폭넓게 처리하지만, 컴퓨터와 모델은 직접 준비해야 합니다.**"
+      "h": "7f75ad87d206",
+      "t": "**Hermes Agent는 일정과 채팅 앱까지 지원해 OpenClaw보다 Manus의 더 많은 작업을 처리하지만**, 사용할 컴퓨터와 모델은 직접 준비해야 합니다."
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -321,8 +321,8 @@
       "t": "계속 켜져 있는 컴퓨터에서만 실행"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "키와 봇 토큰은 직접 선택한 경우에만 가져옵니다. 호스트 컴퓨터가 절전 모드에 들어가면 예약 작업과 채팅 작업이 중단됩니다."
+      "h": "3b3c9fbcc80f",
+      "t": "키와 봇 토큰은 원하는 경우에만 가져옵니다. **호스트 컴퓨터가 잠들면 일정과 채팅 작업이 중단됩니다**."
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,60 @@
       "t": "계속 켜져 있는 컴퓨터에서만 실행"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "정식 버전은 채팅 앱과 예약 작업에 연결됩니다. Agent-Native 버전에는 이 기능이 없습니다."
+      "h": "686f0defd823",
+      "t": "정식 버전은 채팅 앱과 일정에 연결되지만, **Agent-Native 버전에는 이런 기능이 없습니다**."
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manus는 가장 가벼운 모델에서 하루 300크레딧, 한 달 최대 1,500크레딧까지 무료로 제공합니다. Pro는 한 달 4,000크레딧에 월 $20부터 시작하며, 연간 결제 시 17% 할인됩니다. 2026년 12월 확인."
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Manus 대안 보기"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "왼쪽에는 완료된 파일 목록이 있고 오른쪽에는 정원에 있는 두 사람의 영상이 표시된 Manus"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "연결할 수 있는 외부 모델 제공업체 목록 옆에 네 가지 선택지가 있는 Manus 모델 메뉴"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "일정, 트리거 작업, 고급 자동화 옵션이 있는 Manus 자동화 화면"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Manus 스킬의 지침을 재사용할 수 있나요?"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "두 제작사 모두 SKILL.md 형식을 문서화했습니다. **일반 지침은 OpenClaw로 가져올 수 있습니다.** Manus에서만 제공하는 도구를 호출하는 부분이 있는지 확인하세요. 해당 부분은 다시 작성해야 합니다."
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "Build with Manus, Upload a skill, Add from official, Import from GitHub 메뉴가 있는 Manus 스킬 페이지"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "출처: "
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClaw 스킬 작동 방식"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manus에서는 스킬을 설명해 만들거나 직접 업로드할 수 있습니다"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

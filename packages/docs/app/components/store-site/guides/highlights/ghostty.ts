@@ -34,9 +34,10 @@ export const ghosttyHighlights: ReviewQuote[] = [
   },
   {
     kind: "bad",
-    text: "the global shortcut for quick window suddenly stops working and works again only if I focus ghostty. (On a mac)",
-    emphasis: "the global shortcut for quick window suddenly stops working",
-    source: "Hacker News, 2026",
-    url: "https://news.ycombinator.com/item?id=50264987",
+    text: "I really liked ghostty but had to switch back to iTerm because (to my surprise) ghostty didn’t have persistent scrollback, or tmux support, or (I think) the background daemon that keeps iTerm’s UI app independent of its shell sessions and makes restart nondisruptive.",
+    emphasis:
+      "had to switch back to iTerm because (to my surprise) ghostty didn’t have persistent scrollback",
+    source: "Lobsters, 2026",
+    url: "https://lobste.rs/c/j5fqjx",
   },
 ];

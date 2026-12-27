@@ -173,12 +173,12 @@
       "t": "**Las opciones para crear logotipos son limitadas.** Compositor ofrece rectángulos, elipses y líneas, pero no pudimos confirmar que tenga una herramienta de pluma para crear formas personalizadas."
     },
     "alt:pixelmator:app:compositor.rev.q[0].text": {
-      "h": "946d81c4af0e",
-      "t": "Me gusta especialmente la experiencia nativa en Apple Silicon, el flujo de trabajo no destructivo, la edición por capas y el enfoque general, parecido al de Photoshop."
+      "h": "624937724c76",
+      "t": "En un ejemplo increíble del poder del desarrollo moderno de código abierto, pedí que se añadieran las capas de filtro (como las capas de ajuste, pero para desenfocar y enfocar) y las incorporaron a la aplicación en un día."
     },
     "alt:pixelmator:app:compositor.rev.q[0].source": {
-      "h": "8bdfbd742036",
-      "t": "GitHub, 2026"
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     },
     "alt:pixelmator:app:compositor.rev.q[1].text": {
       "h": "b833b3b6eb19",
@@ -381,8 +381,8 @@
       "t": "Se abrieron 10 de 19 en 1.9.5"
     },
     "alt:pixelmator:compat.table.row[0].c[2]": {
-      "h": "623390447b15",
-      "t": "Compositor 2.1.1 no pudo leer ninguno de los 10 archivos PXD. Los diez PSD que se abrieron en 1.9.5 volvieron menos editables. No hemos repetido esa prueba en 2.1.1."
+      "h": "84d4c9fd2c48",
+      "t": "Compositor 2.1.1 no pudo leer ninguno de los 10 archivos PXD. Los diez PSD que se abrieron correctamente en 1.9.5 **se pudieron editar menos**. No hemos repetido esa prueba en 2.1.1."
     },
     "alt:pixelmator:compat.table.row[1].c[0]": {
       "h": "864952095595",

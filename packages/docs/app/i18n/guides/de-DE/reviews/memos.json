@@ -5,8 +5,8 @@
       "t": "Memos im Test: Kann ein privater Feed Apple Notes 2027 ersetzen?"
     },
     "rev:memos:edition": {
-      "h": "016b677d48d2",
-      "t": "Dezember 2026 · Memos 26.11.3 · Jeder Browser, auf einem Computer oder Server, den Sie betreiben"
+      "h": "036707e39ca5",
+      "t": "Überprüft im Dezember 2026 · Läuft in einem Browser auf einem Computer oder Server, den Sie verwalten"
     },
     "rev:memos:choice": {
       "h": "5cba897d77a6",
@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:memos:tradeoff": {
-      "h": "cf22fecad911",
-      "t": "**Sie können in Memos ein Foto einer Seite aufbewahren.** In der Anleitung haben wir keinen Scanner gefunden.\n\nDie Anleitung beschreibt das Zeichnen in einer separaten Skizze oder auf einem Bild. Das haben wir nicht ausprobiert.\n\nMit Apple Notes können Sie Papier scannen und direkt in einer Notiz schreiben."
+      "h": "02f753e703dc",
+      "t": "**Apple Notes eignet sich besser für Papier und Handschrift.** Damit können Sie eine Seite scannen und direkt in einer Notiz schreiben. In der Dokumentation von Memos haben wir keinen integrierten Scanner gefunden.\n\nMit Memos können Sie ein Foto anhängen und darauf zeichnen oder eine separate Skizze anfertigen. Wir haben die Zeichenwerkzeuge nicht ausprobiert."
     },
     "rev:memos:takeaway": {
       "h": "6f88293b0e63",
@@ -97,8 +97,8 @@
       "t": "Wir haben die Entwicklungsbewertung für Apple Notes entfernt, weil Apple bei Sicherheitsupdates zwar macOS-Versionen nennt, aber nicht angibt, wann sich Notes geändert hat."
     },
     "rev:memos:method[2][0]": {
-      "h": "8e939fdd8600",
-      "t": "Für Memos haben wir die Dokumentation, den veröffentlichten Code und Nutzerberichte verwendet. Wir haben versucht, Dateien in Apple Notes zu importieren, und auf einem Mac eine Beispiel-Checkliste erstellt. Außerdem haben wir "
+      "h": "4ffd84393340",
+      "t": "Für Memos 26.11.3 haben wir die Dokumentation, den veröffentlichten Code und Nutzerberichte verwendet. Wir haben versucht, Dateien in Apple Notes zu importieren, und auf einem Mac eine Beispiel-Checkliste erstellt. Außerdem haben wir "
     },
     "rev:memos:method[2][1]": {
       "h": "6446d3df08f0",
@@ -125,8 +125,8 @@
       "t": "Was Sie übernehmen"
     },
     "rev:memos:compat.table.takeaway": {
-      "h": "66a60ae4dc0a",
-      "t": "Beginnen Sie mit neuen kurzen Notizen und lassen Sie Ihr Apple-Notes-Archiv, wo es ist."
+      "h": "75633ba39c0a",
+      "t": "**Beginnen Sie mit neuen Notizen.** Lassen Sie Ihr Apple-Notes-Archiv, wo es ist."
     },
     "rev:memos:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -141,16 +141,16 @@
       "t": "Wird nicht geöffnet"
     },
     "rev:memos:compat.table.row[0].c[1]": {
-      "h": "63b5134f401b",
-      "t": "Auf der Importseite von Memos werden nur ZIP-Dateien akzeptiert, die aus Memos exportiert wurden. Wir haben unter Linux 10 veröffentlichte Markdown-Notizen aus Apple Notes ausprobiert. Memos lehnte alle mit dem Hinweis ab, dass es sich nicht um ZIP-Dateien handelt. Sie können stattdessen jeweils eine Notiz in den Editor kopieren. Der Text wird gespeichert."
+      "h": "a60323480796",
+      "t": "**Fügen Sie den Text Notiz für Notiz ein.** Der Import erwartet eine Memos-ZIP-Datei und hat deshalb alle zehn Apple-Notes-Markdown-Dateien unter Linux abgelehnt."
     },
     "rev:memos:compat.table.row[1].c[0]": {
       "h": "ead77453ad19",
       "t": "Markdown und Anhänge"
     },
     "rev:memos:compat.table.row[1].c[1]": {
-      "h": "086f3379b824",
-      "t": "Beim Export werden Notizen als Markdown-Dateien und Anhänge separat gespeichert. Konten und Einstellungen fehlen. Sichern Sie deshalb vor jedem Update die Datenbank und die Anhänge."
+      "h": "ef9e29657aed",
+      "t": "Das Exportformat speichert Notizen als Markdown-Dateien und Anhänge separat. Konten und Einstellungen werden nicht übernommen. **Sichern Sie vor jedem Update die Datenbank und Anhänge.**"
     },
     "rev:memos:story:find-a-note.heading": {
       "h": "a85ed7dfc746",
@@ -277,8 +277,8 @@
       "t": "Kann Memos Papier scannen oder handschriftliche Notizen aufnehmen?"
     },
     "rev:memos:qa[4][1]": {
-      "h": "9e2fc8e239f8",
-      "t": "Sie können eine Skizze zeichnen, ein Bild markieren oder ein Foto von einer Seite anhängen. Wir haben die Zeichenwerkzeuge nicht ausprobiert und in der Anleitung von Memos keinen Scanner gefunden. Apple Notes kann beides."
+      "h": "81d0f7d68cce",
+      "t": "Sie können ein Foto anhängen, darauf zeichnen oder eine separate Skizze anfertigen. Wir haben das Zeichnen in Memos nicht ausprobiert. Zum Scannen und direkten Schreiben in einer Notiz verwenden Sie Apple Notes."
     },
     "rev:memos:qa[4][2]": {
       "h": "cb356457f310",
@@ -301,12 +301,12 @@
       "t": "In Memos zeichnen Sie in einer separaten Skizze oder auf einem Bild, nicht direkt in der Notiz. Wir haben es nicht ausprobiert."
     },
     "rev:memos:note:import-folder": {
-      "h": "c23212c94798",
-      "t": "Laut Apples Anleitung kann Notes einen ganzen Ordner mit Markdown-Dateien importieren. Memos erklärt, wie Sie eigene Sicherungen wiederherstellen."
+      "h": "5756fdf9e208",
+      "t": "Apple Notes kann einen Ordner mit Markdown-Dateien importieren. Der Import von Memos erwartet das eigene Backup-Format."
     },
     "rev:memos:note:save-all": {
-      "h": "18ca42448518",
-      "t": "Apples Anleitung beschreibt, wie Sie jeweils eine Notiz exportieren. Beim Export aus Memos werden Notizen als Markdown-Dateien und Anhänge in separaten Dateien gespeichert."
+      "h": "dbdc06133ed5",
+      "t": "Apple erklärt, wie Sie jeweils eine Notiz exportieren. Ein Memos-Export speichert Notizen als Markdown-Dateien und Anhänge in separaten Dateien."
     },
     "rev:memos:note:record-audio": {
       "h": "c3970f9a0c51",

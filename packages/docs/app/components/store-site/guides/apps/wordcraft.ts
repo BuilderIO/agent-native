@@ -16,12 +16,12 @@ export const wordcraft: AppGuide = {
   id: "wordcraft",
   name: "WordCraft",
   path: "/apps/reviews/wordcraft/",
-  title: "WordCraft review: Can it replace Microsoft Word or Google Docs?",
+  title: "WordCraft review 2027: A free Microsoft Word alternative",
   description:
     "WordCraft is a free word processor with Word’s tabs, styles and review tools, for documents you write and edit on your own. It can’t run Word macros or edit live with colleagues.",
   edition:
     "Reviewed December 2026 · WordCraft 0.21.0 on a Mac · With reports, contracts and published Word files",
-  choice: "A free word processor with familiar Word tabs",
+  choice: "A free Microsoft Word alternative",
   reason:
     "WordCraft puts Word’s tabs, styles and review tools in a free app. **It suits a solo writer who can check page breaks before sharing a finished draft.**",
   window: {
@@ -30,7 +30,12 @@ export const wordcraft: AppGuide = {
     height: 800,
     alt: "A report about Yosemite in WordCraft, with the Design tab open and a valley photo above the heading",
   },
+  originalLead: "/store-preview/guides/word/comments-microsoft-word.webp",
   slides: [
+    {
+      src: "/store-preview/guides/wordcraft/contract-wordcraft.webp",
+      alt: "Two reviewers’ comments beside a photography contract in WordCraft.",
+    },
     clipSlide(wordcraftItalic),
     clipSlide(wordcraftAlign),
     clipSlide(wordcraftList),
@@ -45,7 +50,7 @@ export const wordcraft: AppGuide = {
   ],
   verdict: {
     intro:
-      "WordCraft is a free word processor with familiar Word tabs. If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
+      "If a report has tables and pictures, **will the page numbers still match** when a colleague opens it in Word?",
     good: [
       "**Word’s tools are where you expect them.** Look under References for footnotes, Review for tracked changes and Insert for equations.",
       "**See who changed each passage.** Each reviewer gets a color, and you can accept or reject edits one at a time.",
@@ -58,7 +63,7 @@ export const wordcraft: AppGuide = {
     ],
   },
   headline: "Does WordCraft feel like Microsoft Word?",
-  body: "**The heading list and margin comments will feel familiar after Word.** Coming from Google Docs, expect more buttons and a separate file for each draft.",
+  body: "**Both apps put comments beside the draft.** The comments here are on a contract in WordCraft and an article in Word.\n\nWordCraft’s heading list also works much like Word’s. Coming from Google Docs, expect more buttons and a separate file for each draft.",
   result:
     "You can open Word documents directly. WordCraft’s makers say the desktop app works offline and keeps files on your computer.",
   snag: "Switching is harder if your team shares a single draft. In WordCraft, you’ll have to combine everyone’s edits yourself.",
@@ -77,7 +82,7 @@ export const wordcraft: AppGuide = {
           app: "Word file saved by WordCraft, reopened in Word",
           cells: [
             { status: "partial", text: "9 of 12 came back right" },
-            "In one of the three documents that looked different, a table lost its black shading. White headings came back as black text on white.",
+            "**Only 4 of 12 looked right in both apps.** That’s what the grade measures. In one of the three that came back wrong in Word, a table lost its black shading and its white headings turned black on white.",
           ],
         },
         {
@@ -91,12 +96,12 @@ export const wordcraft: AppGuide = {
           app: "Long tables in a PDF",
           cells: [
             { status: "partial", text: "44 pages became 53" },
-            "A 44-page United Nations budget **became 53 pages** in a PDF made from the command line on Mac. Check page references in long tables.",
+            "A 44-page United Nations budget **became 53 pages** in WordCraft’s PDF. Check page references wherever a long table spans several pages.",
           ],
         },
       ],
     },
-    body: "**Check the fonts after changing a theme.** WordCraft replaced theme fonts with fixed ones, so the old typeface may stay in place.\n\nIn a separate check, files saved from the command line still contained the text, comments, footnotes, tables and tracked changes. We didn’t open those copies in Word.",
+    body: "**Check the fonts after changing a theme.** WordCraft replaced theme fonts with fixed ones, so the old typeface may stay in place.",
     evidence: {
       label: "Limits on editing and export",
       href: "https://github.com/storytold/wordcraft/blob/main/docs/gaps.md",
@@ -130,10 +135,10 @@ export const wordcraft: AppGuide = {
       "In WordCraft itself, 5 of the 12 originals looked the way they do in Word. Of those five, four also came back right. For this check we used a WordCraft command that loads the Mac’s own fonts. You have to add it to the toolbar yourself.",
     ],
     [
-      "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We inspected the contents of the saved files but didn’t open them in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
+      "In an earlier check, we changed and saved published Word files with WordCraft 0.21.0’s command-line tool on a Mac. We found the text, comments, footnotes, tables and tracked changes inside the saved files. We didn’t open those copies in Word. We tested the web edition’s Export menu separately. We also exported a short document to PDF in the Mac app, version 0.21.0.",
     ],
     [
-      "To check page breaks separately, we compared the command-line tool’s PDFs with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A ",
+      "To check page breaks separately, we compared PDFs made with WordCraft’s command-line tool on a Mac with PDFs the authors made in Word. Of 22 documents, 18 kept their page count. Long tables stretched a 44-page United Nations budget to 53 pages in WordCraft’s PDF. ONLYOFFICE kept it at 44. We couldn’t match the fonts for two additional files, one Arabic and one Chinese. Each gained a page. A ",
       {
         text: "separate benchmark of 1,000 Word files",
         href: "https://github.com/jandira-tech/neurotic_docx_bench",
@@ -156,12 +161,10 @@ export const wordcraft: AppGuide = {
         },
       ],
       credit: [
-        "The comment problem is ",
         {
-          text: "an open report",
+          text: "A reviewer’s report of comments covering the text",
           href: "https://github.com/storytold/wordcraft/issues/11389",
         },
-        ".",
       ],
     },
     {
@@ -176,7 +179,7 @@ export const wordcraft: AppGuide = {
         },
         {
           text: [
-            "Most documents we edited here looked right when reopened in Word, but only a minority looked right in both apps. In a separate PDF comparison from the command line, long tables stretched a budget from 44 to 53 pages in WordCraft while ONLYOFFICE kept it at 44.",
+            "A report can look right back in Word even if it breaks across pages differently in WordCraft. If you’re sending a PDF, check where long tables start and end.",
           ],
         },
       ],
@@ -301,7 +304,8 @@ export const wordcraft: AppGuide = {
     dictation:
       "Word has built-in dictation. In WordCraft, you can try your computer’s dictation tools.",
     "document-translation": "Word can translate a document. WordCraft can’t.",
-    "runs-on-linux": "WordCraft offers a Linux desktop app.",
+    "runs-on-linux":
+      "WordCraft offers a Linux desktop app. The Linux guide we found covers older Office releases, so we couldn’t confirm whether Microsoft offers a current Word desktop app for Linux.",
     citations: "WordCraft lists APA, MLA, Chicago and IEEE citation styles.",
     "tracked-changes": "Both let you accept or reject each change in a draft.",
     comments: "Both show comments beside the text.",

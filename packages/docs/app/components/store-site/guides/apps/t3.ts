@@ -12,7 +12,7 @@ export const t3: AppGuide = {
     "T3 Code is a free inbox for coding agents, with phone apps to check in from away. **What keeps the work going once you close your laptop?**",
   verdict: {
     intro:
-      "**T3 Code is a good fit if you juggle several coding jobs and want to know which one needs an answer.** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",
+      "**When several coding agents run at once, how do you tell which one needs an answer?** A busy conversation drops out of the way and comes back when the agent finishes or has a question. If you’re moving from Conductor, check where each agent will edit files.\n\nT3 Code starts in your existing project unless you choose a separate copy.",
     good: [
       "**You can change agents in the middle of a job.** T3 Code says you can start with Claude Code and hand the conversation to Codex. Long chats get shortened and attachments stay behind, so send any files the next agent needs.",
       "**You can answer an agent from your phone.** On iPhone or Android, you can start a task, read the changes and approve an agent’s next step.\n\nConductor needs a Mac, and its phone app is for iPhone only.",
@@ -37,6 +37,7 @@ export const t3: AppGuide = {
   },
   slides: [],
   originalLead: "/store-preview/guides/conductor/conductor-workspace.webp",
+  hideOriginalGallery: true,
   headline: "How does T3 Code look next to Conductor?",
   body: "**T3 Code puts the conversation first.** You can bring up changed files, a terminal or a browser as needed. Conductor gives each task a workspace with the changes and pull request beside the chat.",
   result:
@@ -46,6 +47,24 @@ export const t3: AppGuide = {
   tradeoff:
     "Both apps let you run agents side by side, review their edits and merge a pull request. **What you give up is Conductor Cloud.** To close your laptop while a job runs, you’ll need to run T3 Code on a different computer or server that stays on.",
   notes: {
+    "several-agents":
+      "Conductor includes the agents. T3 Code can install Claude Code and Codex for you. You add OpenCode yourself.",
+    "comment-lines": "Comments go back to the agent as instructions.",
+    "agent-finished":
+      "T3 Code groups threads that are actively running in a Working section and returns them when they finish, fail, or need input. Conductor\u2019s docs describe workspaces reaching review on their own schedule, but don\u2019t say how you see an agent finish.",
+    "pull-requests":
+      "Conductor adds a Checks page that shows what still blocks a merge. In T3 Code, you can comment on changed lines, send the comments back to the agent, then open and merge the pull request without leaving T3 Code.",
+    "setup-scripts":
+      "Each one can run a setup script when a new copy is made. T3 Code skips it when an agent makes the copy, unless that agent has Full access.",
+    "several-repositories":
+      "Conductor turned this on for everyone in December 2026, for work on your Mac. T3 Code covers several repositories in one task.",
+    "shared-chat":
+      "Conductor lets Pro users share a workspace. Working together live needs a Team plan, which is invite-only. In T3 Code, a guest can suggest messages and you approve them.",
+    "laptop-closed":
+      "Conductor Cloud requires a paid Pro, Team or Enterprise plan. T3 Code needs another machine that stays on.",
+    "windows-linux":
+      "Conductor is a Mac app. T3 Code runs on Mac, Windows and Linux.",
+    phone: "Conductor has an iPhone app. T3 Code has iPhone and Android apps.",
     "separate-copies":
       "In T3 Code, you choose a separate copy for each thread or make it the default. Conductor gives each task its own copy automatically.",
   },

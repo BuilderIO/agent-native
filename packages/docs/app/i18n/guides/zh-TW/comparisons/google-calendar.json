@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Google Calendar 已經可以讓別人預約你的時間。Thunderbird 是免費的行事曆應用程式，可以在電腦上顯示你的 Google 活動。\n\n我們製作了 Agent-Native Calendar，也能搭配相同的行事曆使用。**多開一個應用程式有什麼好處？什麼時候用 Google Calendar 就夠了？**"
+      "h": "a80a46659d0d",
+      "t": "**想再開一個日曆應用程式嗎？您能得到哪些 Google Calendar 尚未提供的功能？** Google Calendar 讓其他人能預約與您會面的時間。Thunderbird 是免費的日曆應用程式，可在電腦上顯示您的 Google 行程；我們開發的 Agent-Native Calendar 也能搭配相同的日曆使用。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -239,6 +239,34 @@
     "alt:google-calendar:cred[1].text": {
       "h": "851a3db30e64",
       "t": "Agent-Native Calendar 圖片：畫面搭配我們的 Focus Blocks 模組顯示。"
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar 隨 Google 帳戶免費提供，並包含一個可供預約的頁面，且只會比對一個日曆。Google Workspace Business Starter 也有相同限制，而 Frontline 和 Essentials 方案不提供預約頁面。若要比對多個日曆、傳送提醒和收款，需使用 Business Standard，年繳每人每月 $14，月繳每人每月 $16.80。Google One Premium 和 Google AI Pro 包含前兩項功能，但不包含收款。美國價格，查詢日期為 2026 年 12 月。"
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "查看免費的 Google Calendar 替代方案"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google 示意如何在 Google Calendar 設定可預約時段"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Google 示意如何分享 Google Calendar 預約頁面"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "適合需要加密日曆的人"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "適合需要可收款預約頁面的人"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "適合想整合 Google、Outlook 和 iCloud 日曆的人"
     },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",

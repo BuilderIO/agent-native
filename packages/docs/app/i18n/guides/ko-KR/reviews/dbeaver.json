@@ -8,10 +8,6 @@
       "h": "5b8f82afd649",
       "t": "2026년 12월 테스트"
     },
-    "rev:dbeaver:intro": {
-      "h": "9b15c151d8ba",
-      "t": "DBeaver Community에서는 테이블 두 개와 두 테이블을 조인하는 쿼리를 함께 열어 둘 수 있습니다. 무료 TablePlus보다 탭이 하나 더 많습니다. DataGrip에서 옮겨 온다면 여러 쿼리의 열 이름을 바꿔야 할 때 어떻게 되는지 궁금할 수 있습니다."
-    },
     "rev:dbeaver:choice": {
       "h": "eb14abe23100",
       "t": "DataGrip과 TablePlus의 무료 오픈 소스 대안"
@@ -41,8 +37,8 @@
       "t": "기능"
     },
     "rev:dbeaver:tradeoff": {
-      "h": "7a0edddae977",
-      "t": "**DBeaver Community에서는 스키마를 무료로 비교할 수 있습니다.** 두 스키마를 일치시키는 스크립트를 만들거나 두 테이블에 같은 행이 있는지 확인하려면 Enterprise 또는 Ultimate가 필요합니다.\n\nDataGrip에는 두 기능이 모두 포함되어 있습니다."
+      "h": "0c564ae4d491",
+      "t": "**DBeaver Community는 두 데이터베이스 스키마가 어떻게 다른지 보여줍니다.** 두 스키마를 일치시키는 SQL을 생성하려면 Enterprise 또는 Ultimate가 필요합니다.\n\n이 에디션에서는 두 테이블에 같은 행이 있는지도 확인할 수 있습니다. DataGrip에는 두 기능이 모두 포함되어 있습니다."
     },
     "rev:dbeaver:takeaway": {
       "h": "6310a5f6dfd3",
@@ -57,8 +53,8 @@
       "t": "DBeaver Community는 여러 데이터베이스를 한 창에서 다룰 수 있는 무료 SQL 편집기입니다. 테이블 간 관계를 선으로 보여 주고, 변경 사항을 실행하기 전에 SQL로 미리 확인할 수 있습니다. 여러 쿼리에서 열 이름을 바꾸려면 주의가 필요하고, 쿼리 결과 차트는 유료 기능입니다."
     },
     "rev:dbeaver:v.intro": {
-      "h": "2d372174c394",
-      "t": "**DBeaver Community는 SQL을 작성하고, 테이블을 살펴보고, 업무 중 수정 사항을 확인할 수 있는 무료 데이터베이스 앱입니다.** DataGrip은 여러 쿼리에서 열 이름을 바꿀 때 더 많은 도움을 제공하고, TablePlus는 결과 옆에 차트를 표시합니다."
+      "h": "4b05f0547538",
+      "t": "DBeaver Community에서는 한 창에서 테이블을 살펴보고, SQL을 작성하고, 행을 편집할 수 있습니다. 저장하기 전에 **어떤 데이터가 변경되는지 정확히 알 수 있나요?**"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -153,8 +149,8 @@
       "t": "DBeaver 가져오기 가이드에 명시됨"
     },
     "rev:dbeaver:compat.table.row[0].c[1]": {
-      "h": "6450af89c13c",
-      "t": "가이드에는 연결 설정이 나와 있습니다. 비밀번호와 SSH 키는 따로 입력해야 합니다. 가져오기는 직접 시도해 보지 않았습니다."
+      "h": "f44c15460015",
+      "t": "가이드에서 연결 방법을 설명합니다. **비밀번호와 SSH 키는 별도로 입력해야 합니다**. 가져오기는 테스트하지 않았습니다."
     },
     "rev:dbeaver:compat.table.row[1].c[0]": {
       "h": "7623b3d1fa6b",
@@ -169,8 +165,8 @@
       "t": "영향을 받는 쿼리 목록을 찾지 못함"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
-      "h": "1384bc6f2223",
-      "t": "저장된 SQL에서 이전 이름을 직접 검색하세요."
+      "h": "14ad532811cc",
+      "t": "저장된 SQL에서 이전 이름을 직접 **검색하세요**."
     },
     "rev:dbeaver:qa[0][0]": {
       "h": "554cbe80a9a0",
@@ -201,8 +197,8 @@
       "t": "DBeaver에서 SQLite와 DuckDB 파일을 잘 사용할 수 있나요?"
     },
     "rev:dbeaver:qa[2][1]": {
-      "h": "9533b81912b2",
-      "t": "**DBeaver Community에서는 두 파일을 모두 열 수 있습니다.** 한 사용자는 DuckDB에 연결해 CSV와 Excel 파일을 SQL로 조인한다고 설명했습니다. SQLite의 경우 변경 사항을 확인하려면 연결을 새로고침해야 했다는 사용자 경험이 있습니다."
+      "h": "76251a853cab",
+      "t": "**DBeaver Community에서는 둘 다 열 수 있습니다.** 한 사용자는 DuckDB를 통해 CSV와 Excel 파일을 연결했고, 다른 사용자는 변경 사항을 확인하려고 SQLite 연결을 새로 고쳐야 했습니다."
     },
     "rev:dbeaver:qa[2][2]": {
       "h": "c5e90b0c1539",
@@ -213,8 +209,8 @@
       "t": "DBeaver 화면을 덜 복잡하게 만들 수 있나요?"
     },
     "rev:dbeaver:qa[3][1]": {
-      "h": "c4ba60e48e9a",
-      "t": "**네. 사용하지 않는 도구 모음 버튼을 숨길 수 있습니다.** Window 메뉴에서 Customize Perspective를 선택하세요."
+      "h": "4c0ab9dc7e23",
+      "t": "**사용하지 않는 도구 모음 버튼은 숨기세요.** Window 메뉴에서 Customize Perspective를 선택하세요."
     },
     "rev:dbeaver:qa[3][2]": {
       "h": "ad872c01678b",
@@ -265,12 +261,12 @@
       "t": "**한 사용자는 DataGrip을 켜는 일을 오래된 자동차에 시동 거는 것에 비유합니다.**"
     },
     "rev:dbeaver:rep:fb[0].q[0].text": {
-      "h": "737f51d6d168",
-      "t": "DBeaver에서 DataGrip으로 바꿨는데 정말 만족스러워요."
+      "h": "0040abf4995d",
+      "t": "Ubuntu에서 잘 작동하고, 다양한 SQL 작업에 사용하기 편리합니다."
     },
     "rev:dbeaver:rep:fb[0].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "rev:dbeaver:rep:fb[0].q[1].text": {
       "h": "b7618a3cdc4e",
@@ -349,8 +345,8 @@
       "t": "DBeaver로 일상적인 쿼리를 처리할 수 있나요?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "676dedc7388d",
-      "t": "**SQL 편집기를 떠나지 않고 결과를 확인할 수 있습니다.** 입력하는 동안 DBeaver가 테이블과 열 이름을 제안할 수 있습니다.\n\n**불러오기 전에 대용량 결과를 필터링하세요.** 행 제한을 높였을 때 DBeaver는 PostgreSQL과 SQLite 모두에서 멈췄다가 자동으로 다시 작동했습니다."
+      "h": "6b02bd873363",
+      "t": "**SQL 편집기를 나가지 않고도 결과를 확인할 수 있습니다.** DBeaver는 입력하는 동안 테이블 이름과 열 이름을 추천할 수 있습니다.\n\n**결과를 불러오기 전에 큰 결과 집합을 필터링하세요.** 행 제한을 높였을 때 DBeaver는 PostgreSQL과 SQLite 모두에서 잠시 멈췄다가 자동으로 복구했습니다."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -385,8 +381,8 @@
       "t": "데이터베이스 수정 사항을 실제 적용 전에 확인할 수 있나요?"
     },
     "rev:dbeaver:st:fixing-data.body": {
-      "h": "c8d5df8d8eba",
-      "t": "**변경한 셀을 저장하기 전에 그 뒤에 실행되는 SQL을 확인할 수 있습니다.** DataGrip과 TablePlus도 제출할 때까지 테이블 수정을 적용하지 않습니다.\n\n실시간 데이터를 수정하기 전에 연결 유형을 확인하세요. DBeaver 안내에 따르면 Production 설정은 연결을 빨간색으로 표시하고 변경 사항을 확인하도록 요청합니다.\n\n이런 방식으로 작업하는 한 사용자는 “복구할 수 없는 실수를 거의 안 하게 됐어요.”라고 말합니다."
+      "h": "b21233577cd8",
+      "t": "**저장하기 전에 변경된 셀의 SQL을 확인할 수 있습니다.** DataGrip과 TablePlus도 제출할 때까지 테이블 편집 내용을 적용하지 않습니다.\n\n실시간 데이터를 편집하기 전에 연결 유형을 확인하세요. DBeaver는 Production 연결에 두 가지 안전장치를 적용합니다. 연결을 빨간색으로 표시하고 변경 사항을 확인하도록 요청합니다.\n\n이런 방식으로 작업하는 한 사용자는 이렇게 말합니다. “복구할 수 없는 실수를 거의 안 하게 됐어요.”"
     },
     "rev:dbeaver:st:fixing-data.img[0].alt": {
       "h": "6221ed6a6099",
@@ -473,8 +469,8 @@
       "t": "DBeaver에서 쿼리가 느린 이유를 알 수 있나요?"
     },
     "rev:dbeaver:st:slow-query.body": {
-      "h": "9450098a25cc",
-      "t": "**DBeaver는 PostgreSQL이 비용이 가장 클 것으로 예상하는 단계를 보여줍니다.** 예상치이므로 실행 계획을 참고해 살펴볼 부분을 찾을 수 있습니다.\n\nDataGrip도 비슷한 트리를 보여줍니다. TablePlus에서는 시각적 쿼리 계획 기능이 아직 요청 단계입니다. DBeaver 안내에 따르면 SQL Server와 ClickHouse의 실행 계획은 유료 버전에서만 제공됩니다."
+      "h": "af8135e51732",
+      "t": "**DBeaver는 PostgreSQL이 비용이 가장 클 것으로 예상하는 단계를 보여줍니다.** 이는 예상치이므로, 실행 계획을 보고 어디를 살펴볼지 판단할 수 있습니다.\n\nDataGrip도 비슷한 트리를 보여줍니다. TablePlus에서는 시각적 쿼리 계획이 아직 요청 사항으로 남아 있습니다. DBeaver에서는 SQL Server와 ClickHouse 실행 계획을 유료 에디션에서만 사용할 수 있습니다."
     },
     "rev:dbeaver:st:slow-query.img[0].alt": {
       "h": "b16871462549",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "يتيح لك Google Calendar بالفعل أن تترك للآخرين حجز مواعيد معك. وThunderbird تطبيق تقويم مجاني يعرض أحداث Google على جهاز الكمبيوتر.\n\nنطوّر Agent-Native Calendar، وهو يعمل مع التقويمات نفسها. **ما الذي ستستفيده من فتح تطبيق آخر، ومتى يكون Google Calendar كافيًا؟**"
+      "h": "a80a46659d0d",
+      "t": "**هل تفكّر في استخدام تطبيق تقويم ثانٍ؟ ما الذي سيضيفه لك ولا يوفّره تقويم Google بالفعل؟** يتيح تقويم Google للآخرين حجز مواعيد معك. Thunderbird تطبيق تقويم مجاني يعرض أحداث Google على جهاز الكمبيوتر، أما Agent-Native Calendar، الذي نطوّره، فيعمل مع التقويمات نفسها."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -239,6 +239,34 @@
     "alt:google-calendar:cred[1].text": {
       "h": "851a3db30e64",
       "t": "صورة Agent-Native Calendar: معروضة باستخدام التعديل Focus Blocks الذي أنشأناه."
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google Calendar مجاني مع حساب Google، ويتضمن صفحة حجز واحدة تتحقق من تقويم واحد. ولدى Google Workspace Business Starter الحد نفسه، بينما لا تتضمن خطتا Frontline وEssentials أي صفحات حجز. تتوفر إمكانية التحقق من عدة تقاويم وإرسال التذكيرات وقبول المدفوعات كلها مع Business Standard، بسعر $14 للشخص شهريًا عند الفوترة السنوية، أو $16.80 عند الفوترة الشهرية. يتضمن Google One Premium وGoogle AI Pro أول ميزتين، لكنهما لا يتضمنان المدفوعات. الأسعار في الولايات المتحدة، وتم التحقق منها في ديسمبر 2026."
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "اطّلع على بدائل مجانية لـ Google Calendar"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "رسم توضيحي من Google يبيّن تحديد ساعات الحجز المتاحة في Google Calendar"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "رسم توضيحي من Google يبيّن مشاركة صفحة حجز في Google Calendar"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "لتقويم مشفّر"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "لصفحات حجز تقبل المدفوعات"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "لجمع تقاويم Google وOutlook وiCloud معًا"
     },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",

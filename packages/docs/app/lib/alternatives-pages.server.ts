@@ -954,6 +954,7 @@ export function buildAlternativesPages(
             ? [
                 "## Price",
                 "",
+                ...(original?.plans ? [original.plans, ""] : []),
                 ...listed.flatMap((name) => {
                   const price =
                     slug === "photoshop" ? editorPrice(name) : prices[name];

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:manus:lead": {
-      "h": "82fd755ea604",
-      "t": "Manusは、ノートパソコンを閉じていても、クラウドでリサーチの作業を続けられるとしています。Hermes AgentとOpenClawは自分で選んだコンピューターで動くため、**どのコンピューターを起動したままにするかは自分で決められます**。"
+      "h": "bb6bb8e0609f",
+      "t": "**Manus から乗り換えるなら、ノートパソコンを閉じた後も作業を続けてほしいですか？それとも、実行するコンピューターを自分で選びたいですか？** Manus は、ノートパソコンを閉じている間もクラウドで調査を続けます。Hermes Agent と OpenClaw は選んだコンピューター上で動作するため、そのコンピューターの電源を入れておく必要があります。"
     },
     "alt:manus:overview": {
       "h": "42053d4035a4",
@@ -25,8 +25,8 @@
       "t": "スケジュール、トリガーで実行するタスク、高度な自動化の選択肢が表示されたManusの自動化画面"
     },
     "alt:manus:orig.rev.intro": {
-      "h": "288955338cdf",
-      "t": "**リサーチの成果をスライドやウェブサイトにまとめるなら、3つの中で最も手軽なのはManusですが、クレジットは思ったより早くなくなることがあります。**"
+      "h": "8fabcf1ecb6d",
+      "t": "**調査結果をスライドやウェブサイトにまとめるなら、3つの中ではManusが最も手軽**ですが、クレジットは思ったより早くなくなることがあります。"
     },
     "alt:manus:orig.rev.good[0]": {
       "h": "690c2364c484",
@@ -113,8 +113,8 @@
       "t": "ルーティンの例。実行されたことはありません。"
     },
     "alt:manus:app:hermes-agent.rev.intro": {
-      "h": "05386e37d470",
-      "t": "**Hermes Agentはスケジュールやチャットアプリにも対応し、OpenClawより多くのManusの作業をこなせますが、コンピューターとモデルは自分で用意します。**"
+      "h": "7f75ad87d206",
+      "t": "**Hermes Agentはスケジュールやチャットアプリにも対応しており、OpenClawより多くのManusの作業をこなせます**が、マシンとモデルは自分で用意する必要があります。"
     },
     "alt:manus:app:hermes-agent.rev.good[0]": {
       "h": "5b6c6acd820b",
@@ -321,8 +321,8 @@
       "t": "常時稼働するマシンでのみ"
     },
     "alt:manus:compat.table.row[0].c[2]": {
-      "h": "2bb3a991f559",
-      "t": "キーとボットトークンは、選択した場合にのみ引き継がれます。ホストがスリープすると、スケジュールとチャット経由の作業は停止します。"
+      "h": "3b3c9fbcc80f",
+      "t": "キーやボットトークンは、選んだ場合のみ引き継がれます。**ホストがスリープすると、スケジュールやチャットのタスクは停止します**。"
     },
     "alt:manus:compat.table.row[1].c[0]": {
       "h": "1f3665534e93",
@@ -333,8 +333,60 @@
       "t": "常時稼働するマシンでのみ"
     },
     "alt:manus:compat.table.row[1].c[2]": {
-      "h": "eed0b118d041",
-      "t": "フルバージョンはチャットアプリとスケジュールに接続できます。Agent-Native版ではこれらの機能が省かれています。"
+      "h": "686f0defd823",
+      "t": "フルバージョンはチャットアプリやスケジュールに接続できます。**Agent-Native版にはこれらの機能はありません**。"
+    },
+    "orig:manus:plans": {
+      "h": "7c7afcb99033",
+      "t": "Manusは無料で、最も軽量なモデルを使う場合は1日300クレジット、月間最大1,500クレジットが付与されます。Proは月額$20で4,000クレジット、年払いなら17%割引です。2026年12月確認。"
+    },
+    "orig:manus:guideLink": {
+      "h": "39ab42db4b3b",
+      "t": "Manusの代替サービスを見る"
+    },
+    "orig:manus:slides[0].alt": {
+      "h": "76317f1cf4f5",
+      "t": "左側に完了したファイルの一覧、右側に庭にいる2人の動画が表示されたManus"
+    },
+    "orig:manus:slides[1].alt": {
+      "h": "9bf5f8541b48",
+      "t": "4つの選択肢があるManusのモデルメニューと、接続できる外部モデルプロバイダーの一覧"
+    },
+    "orig:manus:slides[2].alt": {
+      "h": "1c81b2cfd8ba",
+      "t": "スケジュール、トリガーで実行するタスク、高度な自動化の選択肢が表示されたManusの自動化画面"
+    },
+    "orig:manus:st:openclaw-skills.heading": {
+      "h": "2190ddad290e",
+      "t": "Manusのスキルに書かれた指示は再利用できますか？"
+    },
+    "orig:manus:st:openclaw-skills.body": {
+      "h": "61475e42c96b",
+      "t": "どちらの開発元もSKILL.md形式を公開しています。**通常の指示はOpenClawに引き継げます**。Manus専用のツールを呼び出す箇所は、その部分を書き直す必要があるため確認してください。"
+    },
+    "orig:manus:st:openclaw-skills.img[0].alt": {
+      "h": "e620d33fb7e1",
+      "t": "「Build with Manus」、「Upload a skill」、「Add from official」、「Import from GitHub」のメニューが表示されたManusのSkillsページ"
+    },
+    "orig:manus:st:openclaw-skills.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典："
+    },
+    "orig:manus:st:openclaw-skills.credit[1]": {
+      "h": "5c208aef75eb",
+      "t": "OpenClawのスキルの仕組み"
+    },
+    "orig:manus:st:openclaw-skills.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:manus:st:openclaw-skills.credit[3]": {
+      "h": "3412a3eee184",
+      "t": "Manusでは、説明を入力してスキルを作成するか、スキルをアップロードできます"
+    },
+    "orig:manus:st:openclaw-skills.credit[4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     },
     "cmp:manus:gridIntro": {
       "h": "14d91b7a0155",

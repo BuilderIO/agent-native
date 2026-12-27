@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "1bfdeca4eef2",
-      "t": "**GridCraft와 LibreOffice Calc는 컴퓨터에 직접 보관하는 스프레드시트에 적합합니다.** 공동 예산을 관리하거나 다른 파일의 실시간 업데이트를 받거나 팀에서 변경 사항을 되돌려야 한다면 Google Sheets를 계속 사용하세요."
+      "h": "bf543fae3f5d",
+      "t": "팀에서 다른 스프레드시트의 가격을 가져오는 예산표를 함께 사용하고 계신가요? Google Sheets에서 옮기면 **모든 사람에게 숫자가 계속 업데이트될까요**?"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",
@@ -173,12 +173,12 @@
       "t": "**되돌릴 버전 기록이 없습니다.** 크게 수정하기 전에 사본을 저장해 두면 이전 상태로 돌아갈 수 있습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft를 써 봤는데 제 용도에는 정말 잘 맞았습니다."
+      "h": "783e323325be",
+      "t": "매우 빠른 앱이며 LibreOffice보다 훨씬 좋습니다"
     },
     "alt:google-sheets:app:gridcraft.rev.q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "alt:google-sheets:app:gridcraft.rev.q[1].text": {
       "h": "085a1b87fbdc",
@@ -225,8 +225,8 @@
       "t": "GridCraft에서 Google Sheets 매크로를 실행할 수 있나요?"
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
-      "h": "f09520e53663",
-      "t": "아니요. Google Sheets 매크로는 Google 서버에서 실행되는 Apps Script로 작성됩니다. 설명서에 따르면 GridCraft는 자체 매크로를 기록하고 다시 실행할 수 있으므로 매크로를 다시 기록해야 합니다."
+      "h": "342781ff02dd",
+      "t": "**매크로를 다시 기록해야 합니다.** Google Sheets는 Google 서버에서 실행되는 Apps Script를 사용합니다. GridCraft는 자체 매크로를 기록하고 다시 실행할 수 있습니다."
     },
     "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
       "h": "abd1ee685fdb",
@@ -461,8 +461,8 @@
       "t": "실시간 편집 불가"
     },
     "alt:google-sheets:compat.table.row[0].c[2]": {
-      "h": "918faa1453a9",
-      "t": "값을 바꿀 때마다 업데이트해야 하는 수식은 다시 작성하세요. QUERY, ARRAYFORMULA, SPLIT은 값이 바뀐 뒤에도 이전 결과를 유지했습니다. 두 조건을 적용한 FILTER는 경고 없이 잘못된 합계를 표시했습니다. SORT는 높은 값부터 정렬할 때 오류를 반환했습니다."
+      "h": "f6b2ad3fe9ac",
+      "t": "계속 업데이트되어야 하는 수식은 다시 작성하세요. 값이 바뀌어도 QUERY, ARRAYFORMULA, SPLIT은 이전 결과를 그대로 표시했습니다. 두 가지 조건을 적용한 FILTER는 **경고 없이 잘못된 합계를 표시했습니다**. SORT는 높은 값부터 정렬할 때 오류를 반환했습니다."
     },
     "alt:google-sheets:compat.table.row[1].c[0]": {
       "h": "f743ef6fa94d",
@@ -485,8 +485,8 @@
       "t": "공유 파일, 변경 사항 저장"
     },
     "alt:google-sheets:compat.table.row[2].c[2]": {
-      "h": "d65294150c3f",
-      "t": "Google Sheets에서 스프레드시트를 Microsoft Excel 파일로 다운로드한 다음 .xlsx 파일을 Calc에서 여세요. 공유, 버전 기록, Apps Script는 Google 원본에 그대로 남으므로 합계를 확인하고 사본을 저장하세요."
+      "h": "843c443beda2",
+      "t": "Google Sheets에서 스프레드시트를 Microsoft Excel 파일로 다운로드한 다음 Calc에서 .xlsx 파일을 여세요. **공유, 버전 기록, Apps Script는 Google 원본에 그대로 남으므로** 합계를 확인하고 사본을 저장하세요."
     },
     "alt:google-sheets:cred[0].text": {
       "h": "cc5f9137f98e",
@@ -496,13 +496,49 @@
       "h": "ca0584aff9a2",
       "t": "Excel 템플릿: Microsoft"
     },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "집에서는 **Google Sheets를 무료로 사용할 수 있습니다**."
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "Google Sheets 대안 비교"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "가격 조회 결과를 믿어도 될까요?"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "2bd1d5bb057b",
+      "t": "**작은 목록에서 XLOOKUP을 사용했을 때 GridCraft와 Excel은 같은 가격을 반환했습니다.** Mac 앱을 비교한 결과이므로, 주문에 사용하기 전에 직접 다운로드한 파일에서 가격 몇 개를 확인해 보세요."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "짧은 목록에서 XLOOKUP 수식으로 모니터 암 가격을 찾는 GridCraft"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "같은 XLOOKUP 수식을 사용하고 같은 결과를 표시하는 Microsoft Excel"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "출처: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCraft 함수 목록"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
     "cmp:google-sheets:gridIntro": {
       "h": "2cca75cea4c7",
       "t": "네 가지 앱 모두 수식, 정렬, 필터링을 지원합니다. 함께 작업한다면 **Google Sheets에서는 입력하는 동안 변경 사항이 표시됩니다.** LibreOffice Calc에서는 공유 파일을 저장할 때 수정 내용이 합쳐집니다."
     },
     "cmp:google-sheets:takeaway": {
-      "h": "2cbbe36a334f",
-      "t": "파일을 혼자 관리한다면 GridCraft나 Calc를 사용해 보세요. **공유 링크, 권한, 버전 기록이 필요하다면 Sheets를 계속 사용하세요.**"
+      "h": "0d5c5f7fccd2",
+      "t": "내 컴퓨터에서 직접 관리하는 스프레드시트가 필요하다면 GridCraft나 LibreOffice Calc를 사용해 보세요. **공유 링크, 권한, 버전 기록이 필요하다면 Google Sheets를 계속 사용하세요.**\n\n다른 파일의 가격이나 합계를 업데이트하기 위해 IMPORTRANGE를 사용하는 공유 예산표는 Sheets에 두세요."
     },
     "cmp:google-sheets:method": {
       "h": "31dbfa37df12",
@@ -597,12 +633,12 @@
       "t": "**아직 지원하지 않는 Excel 기능**과 목록에 표시되지 않는 글꼴이 아쉽다는 의견이 있습니다. 큰 파일에서 느려지거나 창이 멈춘다는 사람도 있습니다. 한 사용자는 작업 내용을 잃었습니다."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
-      "h": "9b484f1bab27",
-      "t": "gridcraft를 써 봤는데 제게 필요한 작업은 정말 잘 됐어요."
+      "h": "783e323325be",
+      "t": "매우 빠른 앱이며 LibreOffice보다 훨씬 좋습니다"
     },
     "cmp:google-sheets:fb[1].q[0].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News, 2026"
+      "h": "3b4cf2f27654",
+      "t": "Linux 앱 스토어 리뷰, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
       "h": "885598f6cf7b",

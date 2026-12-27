@@ -1,7 +1,7 @@
 const enUS = {
   alternatives: {
     intro:
-      "Find the tools that fit your work, see what changes when you switch and explore the features you can add with mods.",
+      "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
     hub: "Open-source alternatives",
     title: "Open-source alternatives to {{product}}",
@@ -172,7 +172,7 @@ const enUS = {
     modsWhat: {
       heading: "Make an app work your way",
       intro:
-        "Mods add features to an app or change how it looks. Get one below, or tell your AI agent what you want.",
+        "Want more room for a photo or a new tool in your editor? Pick a mod below or ask your AI agent to make one.",
       all: "All",
       title: "Customize Open-Source Apps with Mods",
       body: "Add a mod someone else made, or describe a change and have your agent make it. Remove a mod any time, or share your own with others. Mods work with many of the free, open-source apps in Apps & Mods.",
@@ -1295,7 +1295,7 @@ const enUS = {
     reviewHeading: "{{app}} review",
     reviews: "Reviews",
     intro:
-      "Browse free apps, most of them open source, and see which ones you can change with mods.",
+      "Search for the app you use now to find free alternatives. Most are open source, and many let you add features with mods.",
     search: "Search apps",
     results: "Results",
     more: "More apps",
@@ -1520,9 +1520,6 @@ const enUS = {
     noneFound: "We found no firsthand reports to grade.",
     threeRecent:
       "We found three recent firsthand reports, too few for a grade.",
-    fiveRecent: "We found five recent firsthand reports, too few for a grade.",
-    graphvizSearch:
-      "We found reports about Graphviz, but none from recent users describing their experience with this web editor.",
     designSearch:
       "We found no recent firsthand reports from people outside the Agent-Native team.",
     noReports: "No reports counted in this sample.",

@@ -14,7 +14,7 @@ export const stackedit: AppGuide = {
     "StackEdit is a free Markdown editor in your browser, for short pieces you can finish in one tab. You write on the left while **the finished page builds beside it**, so mistakes are easy to spot.",
   verdict: {
     intro:
-      "StackEdit is a free Markdown editor that runs in your browser, with the finished page beside your text. It’s handy for a quick post. With a long one, **the last paragraph is the one to check**.",
+      "**With a long one, the last paragraph is the one to check.** StackEdit is a Markdown editor that runs in your browser, with the finished page beside your text. For a quick post, it’s handy.",
     good: [
       "**You see your text and the finished page side by side.** The preview keeps up as you type, and the two sides scroll together, so mistakes are easy to spot.",
       "**There’s nothing to install, and you can start without an account.** Writing and saving Markdown or a web page are free; saving PDF or Word needs a Google sign-in and a sponsorship from $5 for three months, while Typora costs $14.99 once.",
@@ -33,14 +33,15 @@ export const stackedit: AppGuide = {
     "StackEdit opens in your browser with nothing to install and no account to make. Long manuscripts and files with pictures beside them are harder to keep there.",
   opensWithClip: true,
   slides: [],
-  originalLead: "/store-preview/guides/typora/plan-typora.webp",
+  originalLead: "/store-preview/guides/typora/official-typora.webp",
+  hideOriginalGallery: true,
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora’s guide shows how formatting replaces Markdown symbols as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
+  body: "Typora replaces Markdown symbols with formatting as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
   tradeoff:
-    "**For a table you’ll edit often, Typora is easier.** Its guide shows how to edit cells directly.\n\nStackEdit can insert an empty table, but you type between the vertical bars to fill it in.",
+    "**For a table you’ll edit often, Typora is easier.** You edit cells directly in Typora.\n\nStackEdit can insert an empty table, but you type between the vertical bars to fill it in.",
   compatibility: {
     heading: "Can StackEdit open my Typora files?",
     table: {
@@ -135,12 +136,7 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page.",
-          ],
-        },
-        {
-          text: [
-            "If you keep pictures next to your writing, Typora suits you better.",
+            "Mermaid diagrams can show up as code, as all four did in one of our files. Check the reading view before you share a page, and if you keep pictures next to your writing, Typora suits you better.",
           ],
         },
       ],
@@ -174,12 +170,7 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access.",
-          ],
-        },
-        {
-          text: [
-            "Open a short note from the destination before moving more work.",
+            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported that Google blocked Drive access, so open a short note from the destination before moving more work.",
           ],
         },
       ],
@@ -191,12 +182,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters.",
-          ],
-        },
-        {
-          text: [
-            "Check the last paragraph against the original before replacing it.",
+            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, so check the last paragraph against the original before replacing it.",
           ],
         },
         {

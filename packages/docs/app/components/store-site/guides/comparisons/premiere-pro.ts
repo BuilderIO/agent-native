@@ -256,7 +256,7 @@ export const premierePro: GuideData = {
     {
       name: "FilmCraft",
       love: "One editor says they’ve had **no issues** editing video with it.",
-      miss: "Another is staying with DaVinci Resolve Studio because FilmCraft **isn’t as far along** as its sister app Photocraft.",
+      miss: "Another is staying with DaVinci Resolve Studio because FilmCraft **isn’t as far along** as its sister app PhotoCraft.",
       quotes: [
         {
           text: "I've been using filmcraft for video editing and I've had no issues",

@@ -100,7 +100,7 @@ it("sends readers to the website of an app that isn't in the Store", () => {
 });
 
 it("gives the only app with pictures the full width", () => {
-  const app = stackeditWithoutClips();
+  const app = { ...stackeditWithoutClips(), hideOriginalGallery: false };
   const section = (review: AppGuide) =>
     render(review).split('id="interface"').at(1)?.split("</section>").at(0);
   const alone = section({ ...app, slides: [] });

@@ -1,16 +1,16 @@
 {
   "units": {
     "alt:omnigraffle:lead": {
-      "h": "e0bc194462e5",
-      "t": "**需要精确定位和分层绘图时，请保留 OmniGraffle。** Excalidraw 适合协作绘制草图，而 Graphviz Online 可根据连接关系的文本列表自动排布网络图。"
+      "h": "daa525b6adaa",
+      "t": "哪些免费的 OmniGraffle 替代应用支持您**手动放置每一条线**？哪些可以帮您自动布局网络？"
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",
       "t": "Excalidraw 允许访客无需账号即可绘图，但无法打开 OmniGraffle 文件。Graphviz Online 使用 DOT 文本；我们没有在 OmniGraffle 中找到 DOT 导出功能。"
     },
     "alt:omnigraffle:orig.intro": {
-      "h": "873d4e65b098",
-      "t": "OmniGraffle 是一款适用于 Mac、iPhone 和 iPad 的精确绘图应用，可用于制作图表、线框图和规划图。"
+      "h": "c8408187efcf",
+      "t": "OmniGraffle 适合**需要精确定位的图表和平面图**。它仅支持 Apple 设备。"
     },
     "alt:omnigraffle:orig.slides[0].alt": {
       "h": "0e1eff41ca3c",
@@ -25,8 +25,8 @@
       "t": "OmniGraffle 的侧边栏，显示单位、比例、网格和自动布局设置，旁边是一个标志"
     },
     "alt:omnigraffle:orig.rev.intro": {
-      "h": "c74c00d05186",
-      "t": "对于重视精度、比例和精致效果的 Mac 用户来说，OmniGraffle 是合适的选择。不过，这里的功能信息来自 Omni 的网页和用户反馈；我们对 DOT 导入功能做了单独检查。"
+      "h": "6eeacff3c37f",
+      "t": "对于重视**精度、比例和精致度**的 Mac 用户来说，OmniGraffle 是不错的选择。不过，此处介绍的功能信息来自 Omni 的页面和用户反馈，DOT 导入功能除外，这是我们自行检查的。"
     },
     "alt:omnigraffle:orig.rev.good[0]": {
       "h": "b79fe07790ec",
@@ -133,8 +133,8 @@
       "t": "Omni 的退款政策"
     },
     "alt:omnigraffle:app:excalidraw.intro": {
-      "h": "24ce551b48f8",
-      "t": "Excalidraw 是一款免费的在线白板，适合与同事一起绘制草图。他们无需创建账号，即可通过浏览器加入。"
+      "h": "d24b6ffe02d2",
+      "t": "Excalidraw 是一款免费白板，可与同事一起绘图。他们可以**在浏览器中加入，无需创建账号**。"
     },
     "alt:omnigraffle:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -181,12 +181,12 @@
       "t": "Hacker News，2024"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
-      "h": "ff4f76df0892",
-      "t": "对我来说，它真的几乎完美。"
+      "h": "17507e468d6e",
+      "t": "我经常在不同的数字白板之间切换，也常发现 Excalidraw 是我随手就能用的选择。"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
-      "h": "dd17cd69c905",
-      "t": "Hacker News，2026"
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk，2025 年"
     },
     "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
       "h": "9e1a29021a2f",
@@ -249,8 +249,8 @@
       "t": "Excalidraw 的套餐"
     },
     "alt:omnigraffle:app:graphviz.intro": {
-      "h": "4f5e425064a2",
-      "t": "Graphviz Online 可以根据连接列表免费自动排列网络图。它适合用文本描述的图表，尤其是您已经有电子表格的情况。"
+      "h": "9496652514fc",
+      "t": "Graphviz Online **可以根据连接列表免费生成网络图**。它适合用文本描述的图表，尤其适合已经有电子表格的情况。"
     },
     "alt:omnigraffle:app:graphviz.slides[0].alt": {
       "h": "a8b942d410af",
@@ -401,8 +401,8 @@
       "t": "我们的 SVG 以单张图片的形式打开"
     },
     "alt:omnigraffle:compat.table.row[0].c[2]": {
-      "h": "3443119ecade",
-      "t": "您需要重新绘制想要单独编辑的形状。"
+      "h": "3eebd3a6af4f",
+      "t": "您需要**重新绘制想要单独编辑的形状**。"
     },
     "alt:omnigraffle:compat.table.row[1].c[0]": {
       "h": "d9b725c7982c",
@@ -416,13 +416,49 @@
       "h": "6de4e544c153",
       "t": "在 Graphviz Online 中无法拖动方框。您可以修改 DOT 文本或尝试其他布局。OmniGraffle 标注了对 DOT 的部分支持，但我们在未登录的情况下尝试的那个文件无法打开。"
     },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**您可以一次性购买 Mac 版 OmniGraffle**，Standard 版售价 $149.99，Pro 版售价 $249.99。升级可享折扣。\n\niPhone 和 iPad 版应用单独出售，一次性购买价格为 $59.99 或 $119.99。订阅价格为每年 $129.99，包含 Mac、iPhone 和 iPad 上的 Pro 版。\n\n提供 14 天免费试用。信息核实于 2026 年 12 月。"
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "查看 OmniGraffle 替代品"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "开发者展示的 OmniGraffle 截图，其中有大型彩色流程图"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "OmniGraffle 中的大型彩色流程图，边缘带有标尺"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "在 OmniGraffle 中绘制的三个手机屏幕，左侧显示画布和图层列表"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "OmniGraffle 的侧边栏，显示单位、比例、网格和自动布局设置，旁边有一个徽标"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "适合想要免费应用、正式图形且能在任何电脑上使用的用户"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "适合需要全团队共同编辑正式图表的用户"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "适合制作线框图和应用设计"
+    },
     "cmp:omnigraffle:gridIntro": {
       "h": "4c1aca148f1b",
       "t": "**绘制按比例缩放的图时，请继续使用 OmniGraffle。**Excalidraw 让您可以手动调整草图布局。Graphviz Online 会自动处理布局。"
     },
     "cmp:omnigraffle:takeaway": {
-      "h": "a6ef466e60ae",
-      "t": "如果您用 OmniGraffle 快速绘制流程图和粗略线框图，或同事不全都使用 Mac，可以切换到 Excalidraw。\n\n如果您主要绘制系统、路线或家谱等连接关系，并且不介意打字，可以切换到 Graphviz Online。\n\n**如果您按比例绘图，或在意每条线的连接方式，请继续使用 OmniGraffle。**本页介绍的其他工具都无法与它相比。"
+      "h": "530efaaf6cf2",
+      "t": "如果您用 OmniGraffle 绘制快速流程图和粗略线框图，或者同事并非都使用 Mac，可以切换到 Excalidraw。\n\n如果您主要绘制连接关系图，例如系统、路线或家谱，而且不介意输入文字，可以切换到 Graphviz Online。\n\n**如果您按比例绘图**或需要在多个图层中精确定位，请继续使用 OmniGraffle。这个页面上没有其他产品能在这方面与它相比。"
     },
     "cmp:omnigraffle:method": {
       "h": "d7df39fd7b30",

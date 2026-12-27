@@ -1,20 +1,20 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "2a096fd63156",
-      "t": "**tldraw와 Excalidraw는 모두 브라우저에서 무료로 바로 스케치를 시작할 수 있습니다.** 그림을 어떻게 정리하고 나중에 무엇을 바꾸고 싶은지에 따라 선택이 달라집니다."
+      "h": "025064249516",
+      "t": "간단한 스케치가 여러 페이지의 그림과 메모가 담긴 프로젝트로 커질 수 있습니다. tldraw에서 전환하면 **그림을 한데 모아 두면서 계속 편집할 수 있을까요?**"
     },
     "alt:tldraw:overview": {
       "h": "a6300ff9a55c",
       "t": "tldraw에서는 하나의 그림에 여러 페이지를 담을 수 있고, Excalidraw에서는 입력한 순서도를 움직일 수 있는 상자로 바꿀 수 있습니다. AFFiNE에서는 그림과 글로 쓴 메모를 한 문서에 함께 보관할 수 있습니다."
     },
     "alt:tldraw:orig.intro": {
-      "h": "66e776ba53bc",
-      "t": "tldraw는 그림 하나에 페이지 여럿을 두게 하는 무료 화이트보드입니다."
+      "h": "50f6878bda0a",
+      "t": "tldraw는 **하나의 그림에 여러 페이지를 담을 수 있는** 무료 화이트보드입니다."
     },
     "alt:tldraw:orig.rev.intro": {
-      "h": "a4ed91fafa46",
-      "t": "**로그인하기 전에 그리기 시작할 수 있습니다.**"
+      "h": "835201cfcd0e",
+      "t": "**로그인하기 전에도 그림을 그리기 시작할 수 있습니다.**"
     },
     "alt:tldraw:orig.rev.good[0]": {
       "h": "4b89ddd2d39c",
@@ -117,8 +117,8 @@
       "t": "데스크톱 앱에 대한 tldraw 안내"
     },
     "alt:tldraw:app:excalidraw.intro": {
-      "h": "26353f952ea0",
-      "t": "Excalidraw는 계정 없이 함께 스케치할 수 있는 무료 화이트보드입니다. Excalidraw는 tldraw 파일을 열 수 없으니 기존 보드는 tldraw에 보관하세요."
+      "h": "2046a2ea3447",
+      "t": "Excalidraw는 **계정 없이 함께 스케치할 수 있는** 무료 화이트보드입니다. Excalidraw는 tldraw 파일을 열 수 없으므로 기존 보드는 tldraw에 보관하세요."
     },
     "alt:tldraw:app:excalidraw.slides[0].alt": {
       "h": "31aef7811ff5",
@@ -241,8 +241,8 @@
       "t": "Excalidraw 프로젝트 페이지"
     },
     "alt:tldraw:app:affine.intro": {
-      "h": "a2b4e8d5928c",
-      "t": "AFFiNE에서는 메모와 스케치를 무료로 함께 보관할 수 있습니다. 같은 문서를 페이지와 화이트보드로 전환해 사용할 수 있습니다."
+      "h": "e153fab74eff",
+      "t": "AFFiNE에서는 **메모와 스케치를 한곳에 모아** 무료로 관리할 수 있습니다. 같은 문서를 페이지와 화이트보드로 전환해 사용하세요."
     },
     "alt:tldraw:app:affine.slides[0].alt": {
       "h": "ac91f1570ec6",
@@ -349,8 +349,8 @@
       "t": "도형 사라짐"
     },
     "alt:tldraw:compat.table.row[0].c[1]": {
-      "h": "e4096ea31480",
-      "t": "tldraw에서 붙여 넣은 보드 20개 모두 일반 텍스트로만 도착했습니다. Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
+      "h": "6cd521271077",
+      "t": "tldraw에서 붙여 넣은 보드 20개가 모두 **일반 텍스트로만 가져와졌습니다**. Excalidraw에서 상자와 화살표를 다시 그려야 합니다."
     },
     "alt:tldraw:compat.table.row[1].c[0]": {
       "h": "44c23fb4e5a7",
@@ -359,6 +359,46 @@
     "alt:tldraw:compat.table.row[1].c[1]": {
       "h": "75d4ca238237",
       "t": "AFFiNE의 가져오기 목록에는 Markdown, HTML, Notion, Obsidian, Bear, OneNote, Docx, Snapshot이 있지만 tldraw 항목은 없습니다. 로컬 작업 공간에서 .tldr 보드 파일을 Markdown 가져오기에 넣어 보았지만 “No file selected” 오류가 나고 새 문서도 만들어지지 않았습니다."
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw는 웹 및 데스크톱 화이트보드를 **무료**로 제공합니다. 무료 계정을 만들면 댓글을 달고 저장된 보드 목록을 볼 수 있습니다. 툴킷을 실제 제품에 사용하는 개발자는 라이선스가 필요합니다. 2026년 12월 확인."
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "tldraw 대안 비교"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "fa984f3323bc",
+      "t": "**속도 때문에 선호하는 편집기가 달라질 가능성은 낮습니다.** Excalidraw는 큰 좌석 배치도를 조금 더 빨리 열었고, tldraw는 좌석을 옮기고 실행 취소하는 작업이 더 빨랐습니다. 두 앱 모두 A 등급을 받았습니다."
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "9f0bf58f3fda",
+      "t": "차트 8개, 3회 실행의 중앙값 · 2026년 12월 26일"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "e60d07e3bf4a",
+      "t": "tldraw 5.7.0과 Excalidraw 0.18.1을 각각 별도의 로컬 테스트 페이지에 빌드했습니다. 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 headless Chrome 159.0.8154.113을 오프라인으로 실행했습니다. 각 실행에서는 좌석 3,240개가 있는 서로 다른 좌석 배치도 8개를 사용했습니다. 가장 큰 차이는 좌석 이동 작업에서 나타났으며, 차트당 평균 약 72밀리초였습니다. 테스트 전에 작업당 최대 100밀리초, 또는 8개 작업에서 총 800밀리초까지는 동등한 것으로 보기로 했습니다. 각 작업에서 8회의 대기 시간을 더하고, 3회 실행 결과의 중앙값을 구했습니다."
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "25733268b72f",
+      "t": "차트를 열고 선택한 좌석을 드래그하기 시작하거나 실행 취소를 누른 순간부터 시간을 쟀습니다. 차트 전체가 제자리에 놓이고 페이지가 다시 반응할 때 측정을 멈췄습니다. 다음 2초 안에 시작된 1초 초과의 멈춤도 포함했습니다. 두 번째 AI 검토자가 앱 이름과 시간을 모르는 상태에서 최종 이미지 144개를 모두 확인했으며 오류를 찾지 못했습니다. 이 결과로는 웹사이트 로딩 속도나 직접 그리기, 함께 작업하는 느낌을 알 수 없습니다."
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법 및 전체 실행 결과"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "차트 열기"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "좌석 이동"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "이동 실행 취소"
     },
     "cmp:tldraw:gridIntro": {
       "h": "06d71da8d8c9",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "26f3d15255c4",
-      "t": "Google Calendar なら、すでに予定を共有できます。Thunderbird は、Google の予定をパソコンで表示できる無料のカレンダーアプリです。\n\n私たちは、同じカレンダーに対応する Agent-Native Calendar を作っています。**2つ目のアプリを開くと何ができるのか、Google Calendar だけで十分なのはどんなときでしょうか？**"
+      "h": "a80a46659d0d",
+      "t": "**2つ目のカレンダーアプリを使うと、Google カレンダーにはないどんなメリットがありますか？** Google カレンダーでは、他の人があなたとの予定を入れられます。Thunderbird は、Google の予定をパソコンで表示できる無料のカレンダーアプリです。私たちが開発する Agent-Native Calendar も、同じカレンダーに対応しています。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -239,6 +239,34 @@
     "alt:google-calendar:cred[1].text": {
       "h": "851a3db30e64",
       "t": "Agent-Native Calendar の画像：Focus Blocks Mod を使用して表示しています。"
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google アカウントがあれば Google Calendar を無料で利用でき、1つのカレンダ​​ーと照合する予約ページが1つ含まれます。Google Workspace Business Starter も同じ制限があり、Frontline と Essentials のプランには予約ページがありません。複数のカレンダーとの照合、リマインダーの送信、支払いの受け付けは Business Standard に含まれ、料金は1人あたり年間払いで月額 $14、月払いで月額 $16.80 です。Google One Premium と Google AI Pro には最初の2つが含まれますが、支払いの受け付けは含まれません。米国の料金。2026年12月確認。"
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Google Calendar の無料代替サービスを見る"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google Calendar で予約可能な時間を設定する Google のイラスト"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Google Calendar の予約ページを共有する Google のイラスト"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "暗号化されたカレンダーをお探しの方に"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "支払いを受け付けられる予約ページをお探しの方に"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "Google、Outlook、iCloud のカレンダーをまとめて使いたい方に"
     },
     "cmp:google-calendar:takeaway": {
       "h": "cf761b92ade0",
