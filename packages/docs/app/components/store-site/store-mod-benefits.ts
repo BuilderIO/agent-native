@@ -1566,7 +1566,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "**Crop both Squoosh outputs to the part you want**, then compare the two encoders on that same image. The crop stays reversible until you remove it.",
     points: [
       "You draw, move or resize the crop by edge or corner on the zoomed canvas, for both outputs at once.",
-      "You see the pixel size beside Crop before you commit, so you crop to an exact size.",
+      "You see the pixel size as you drag before you commit, so you crop to an exact size.",
       "With Resize on, height follows the crop shape when you set the width.",
     ],
     howTo:
@@ -1707,7 +1707,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "Turning Background off restores transparency for that output.",
     ],
     howTo:
-      "Open a transparent image, turn on Background in the compress options, and set the color swatch or hex field, then export.",
+      "Open a transparent image, turn on Background in the Edit panel, and set the color swatch or hex field, then export.",
   },
   "ghostty-fix-this-error": {
     intro:
@@ -1808,11 +1808,11 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "svgedit-select-matching-paint": {
     intro:
-      "**Select a shape, then select every other visible, unlocked shape that uses the same solid fill or outline color**. Shapes with gradients, inherited paint or no solid paint are not matched.",
+      "**Select every visible, unlocked shape that shares a solid fill or outline color**, so you can recolor or adjust them together.",
     points: [
       "If the selected shape has both a solid fill and a solid stroke, choose Matching fill or Matching stroke.",
       "Matches use the exact explicit solid color; gradients, none, transparent and inherited values are excluded.",
-      "Locked, hidden, zero-opacity shapes and shapes inside defs, clips, masks, patterns, gradients, markers or symbols are left out.",
+      "Locked, hidden and zero-opacity shapes stay out of the selection, along with shapes inside definitions, clips, masks or symbols.",
     ],
     howTo:
       "Select a shape with a solid fill or stroke, then choose Select matching paint from the main menu or the canvas context menu.",
