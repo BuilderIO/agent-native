@@ -17,7 +17,7 @@ export const ghostty: AppGuide = {
       "Ghostty suits **people who already know their shell** and want a terminal they can use right away. Warp offers more help writing commands and sharing the results with teammates.",
     good: [
       "**There’s almost nothing to set up.** You don’t make an account or pay for anything, and you can start before you change a single setting. Tabs, panes and shortcuts follow your system’s habits, so there’s little to learn.",
-      "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty’s release notes say the default history limit is 50 MB per terminal.",
+      "**You can find an error in a long log.** On the Mac, search highlights every visible match and picks out the current one in a different color. Ghostty says the default history limit is 50 MB per terminal.",
       "**It can drop down over your other apps.** Give it a shortcut and Ghostty appears for a quick command, then hides again. That works on a Mac and some Linux desktops, but not on GNOME or X11.\n\nWarp can do this too.",
     ],
     bad: [
@@ -46,13 +46,13 @@ export const ghostty: AppGuide = {
     },
   ],
   headline: "How does Ghostty feel next to Warp?",
-  body: "Ghostty feels familiar if you use Terminal on a Mac. **Warp groups each command with its output** and puts an AI agent beside the box where you type.",
+  body: "**Ghostty feels familiar if you use Terminal on a Mac.** Warp groups each command with its output and puts an AI agent beside the box where you type.",
   result:
     "What you get is quiet: open Ghostty and the prompt is waiting, with no agent beside it unless you run one yourself.",
   snag: "Expect to look things up when you want to change something. Ghostty’s settings are a text file, so even a new font starts with finding the option’s name.",
   comparison: "Features: can Ghostty replace Warp?",
   tradeoff:
-    "Ghostty covers everyday terminal work, with tabs, panes, search and themes. **What you give up is help with the command itself.** In Ghostty, you can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share.",
+    "**What you give up is help with the command itself.** You can click to move within a command if your shell supports it, and the rest is up to the shell.\n\nOn a Mac, a mod can write a command from a description, but you have to build Ghostty yourself to use it. There are no boxes around commands and no links to share.",
   stories: [
     {
       kind: "story",
@@ -61,7 +61,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "Yes. A server, a log and a coding agent can sit side by side, and Ghostty dims the panes you aren’t typing in.",
+            "**Yes. A server, a log and a coding agent can sit side by side**, and Ghostty dims the panes you aren’t typing in.",
           ],
         },
         {
@@ -83,7 +83,7 @@ export const ghostty: AppGuide = {
 
         {
           text: [
-            "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp’s guide says it reopens tabs, panes and recent output by default.",
+            "**Getting them back after you quit takes a setting on a Mac, and isn’t possible on Linux.** "On a Mac, set window-save-state to always and Ghostty restores your tabs and panes. Warp reopens tabs, panes and recent output by default.",
           ],
         },
       ],
@@ -164,12 +164,12 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "You can copy it, but **Ghostty doesn’t make a link you can send.** With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output. The Bash that comes with macOS needs integration turned on by hand, and Ghostty’s guide explains how.",
+            "**You can copy one command’s result, but Ghostty doesn’t make a link you can send.** With shell integration, hold Command on a Mac or Ctrl on Linux and triple-click to select the output. The Bash that comes with macOS needs integration turned on by hand.",
           ],
         },
         {
           text: [
-            "For a colleague, paste it into an email or a document. Ghostty’s release notes say the colors come with it.",
+            "For a colleague, paste it into an email or a document. The colors come with the copied text.",
           ],
         },
         {
@@ -226,7 +226,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "On Linux it depends on your desktop. Ghostty’s guide lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11.",
+            "On Linux it depends on your desktop. Ghostty lists some Wayland desktops, including KDE, but it won’t work on GNOME or X11.",
           ],
         },
         {
@@ -251,7 +251,7 @@ export const ghostty: AppGuide = {
       blocks: [
         {
           text: [
-            "For now, yes. A settings window is planned, but it isn’t here yet.",
+            "**For now, yes.** A settings window is planned, but it isn’t here yet.",
           ],
         },
         {
@@ -301,7 +301,7 @@ export const ghostty: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "Copy out Warp Drive commands before switching, then test SSH once.",
+        "**Copy out Warp Drive commands before switching,** then test SSH once.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -327,7 +327,7 @@ export const ghostty: AppGuide = {
         },
       ],
     },
-    body: "**Some servers don’t recognize Ghostty.** Its SSH guide recommends typing ghostty +ssh -- followed by the server address.",
+    body: "**Some servers don’t recognize Ghostty.** Type ghostty +ssh followed by the server address, as Ghostty recommends.",
     evidence: {
       label: "How Ghostty works with SSH",
       href: "https://ghostty.org/docs/features/ssh",
