@@ -36,6 +36,7 @@ export const codeServer: AppGuide = {
   },
   slides: [clipSlide(codeServerEdit), clipSlide(codeServerFold)],
   originalLead: "/store-preview/guides/vs-code/d-vs-main.webp",
+  hideOriginalGallery: true,
   headline: "What is VS Code (OSS) like next to VS Code?",
   body: "**It feels like the VS Code you know, because it is built from the same open-source core.** Your projects and Git repositories open as they are.\n\nWhat changes is where the editor runs. The Agent-Native version runs code-server on your computer and opens your project inside Agent-Native, or you can host code-server yourself and connect from a browser on another device.",
   result:

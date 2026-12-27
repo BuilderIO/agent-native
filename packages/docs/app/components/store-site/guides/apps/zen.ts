@@ -20,6 +20,7 @@ export const zen: AppGuide = {
   reason:
     "Zen puts each project’s tabs in its own space and, Zen says, lets you keep work and personal sign-ins apart with separate containers.",
   slides: [clipSlide(zenScroll)],
+  hideOriginalGallery: true,
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:
