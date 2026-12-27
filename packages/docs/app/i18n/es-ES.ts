@@ -697,6 +697,15 @@ const esES = {
       },
     },
     listing: {
+      hex: {
+        overview:
+          "Dicta un mensaje o un borrador en un Apple silicon Mac con macOS 15 o posterior. Hex descarga automáticamente los modelos de voz al iniciar por primera vez y luego transcribe sin conexión.\n\nLa demostración muestra Hex en Linux.",
+        features: {
+          "0": "Pega el texto dictado en el cursor",
+          "1": "Elimina las palabras de relleno",
+          "2": "Añade nombres a tu vocabulario",
+        },
+      },
       opendesign: {
         overview:
           "Revisa un prototipo en una versión local de OpenDesign y deja preguntas en cada elemento.",
@@ -1343,6 +1352,7 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
+      hex: "Convierte voz a texto sin conexión con Hex.",
       opendesign: "Fija comentarios en partes concretas de un prototipo.",
       pireel: "Recorta clips, añade subtítulos y exporta un MP4.",
       presenton:
