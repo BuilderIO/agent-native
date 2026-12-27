@@ -276,7 +276,7 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
     intro:
       "Turn a scan of an open book into a PDF you can **read one page at a time**.",
     points: [
-      "Drag the divider onto the binding and check the same cut on several spreads.",
+      "One divider sets the cut for every spread. Drag it to the binding and check a few pages in the preview.",
       "Pick left-to-right or right-to-left reading order. The original PDF stays intact.",
     ],
     howTo:
