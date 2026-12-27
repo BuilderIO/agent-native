@@ -1421,7 +1421,8 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
       "One Undo brings back every original shade if a subtle difference was intentional.",
       "Locked layers, gradients, shared styles and variable colors stay untouched, and only shades at matching opacity are grouped.",
     ],
-    howTo: "Select layers or a frame and choose Edit → Merge shades.",
+    howTo:
+      "Select layers or a frame and choose Edit → Merge shades. Check the edges of cards and panels after merging. A pale background can turn the same color as the cards on top of it.",
   },
   "openpencil-remap-fonts": {
     intro:

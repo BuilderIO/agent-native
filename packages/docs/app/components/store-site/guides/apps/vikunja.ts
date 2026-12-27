@@ -246,6 +246,8 @@ export const vikunja: AppGuide = {
     },
   ],
   notes: {
+    priorities:
+      "Each app gives a task a priority level. Todoist has four levels, and Vikunja runs from Unset to Do Now.",
     "typed-dates": "",
     "plan-day":
       "Todoist Pro lets you give tasks a length and place them on a calendar. Vikunja has no time estimates for tasks.",

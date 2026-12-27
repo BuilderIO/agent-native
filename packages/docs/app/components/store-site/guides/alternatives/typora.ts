@@ -8,7 +8,7 @@ export const typoraAlternatives: AlternativesGuide = {
     "MarkText keeps Typora’s finished-page view. On Linux, changing a heading in MarkText lost text in a table that had not been touched.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {
     intro:
-      "Typora is a paid Markdown editor where your writing takes its finished shape as you type.",
+      "Typora is a paid Markdown editor where **your writing takes its finished shape as you type**.",
     slides: [
       {
         src: "/store-preview/guides/typora/plan-typora.webp",
@@ -32,14 +32,14 @@ export const typoraAlternatives: AlternativesGuide = {
       intro:
         "**Typora is still the most polished single-page Markdown editor here for $14.99 once**, though it leaves out multi-chapter book export and built-in citations.",
       good: [
-        "**You can see the page as you write.** Pictures, checklists and formatted text sit together on one clean page, and Typora’s guide shows how to type straight into table cells.",
-        "**You can rearrange a table without retyping it.** Typora’s table guide shows how to drag columns into a new order.",
+        "**You can see the page as you write.** Pictures, checklists and formatted text sit together on one clean page, and Typora says you can type straight into table cells.",
+        "**You can rearrange a table without retyping it.** Typora says you can drag table columns into a new order.",
         "**You pay once.** Typora lists a price of $14.99 before tax for one person on three devices, with a 15-day free trial.",
       ],
       bad: [
-        "**A folder of chapters stays separate.** Typora’s guide shows how to search the folder. The request to export all the chapters as one document is still open.",
+        "**A folder of chapters stays separate.** Typora searches across a folder, but the request to export all chapters as one document is still open.",
         "**Connecting Zotero takes extra setup.** Typora has no built-in link. A free add-on calls for a separate plugin system and Better BibTeX in Zotero. We haven’t tried it.",
-        "**Count the columns before editing a table.** In Typora’s free trial on a Mac, editing a cell and saving erased text in a row with more cells than headings. Editing the paragraph below the table left the extra text alone.",
+        "**Count the columns before editing a table.** Editing a cell and saving erased text in a row with more cells than headings, while editing the paragraph below left the extra text alone.",
         "**Replace All can miss some matches.** In a document with 5,149 matches, Typora’s Replace All left 118 unchanged until run a second time. Zettlr changed them all in one go.",
       ],
       quotes: [
@@ -82,7 +82,7 @@ export const typoraAlternatives: AlternativesGuide = {
   apps: {
     marktext: {
       intro:
-        "MarkText is a free Markdown editor that, like Typora, formats your writing in place.",
+        "MarkText is a free Markdown editor that **formats your writing in place like Typora**.",
       slides: [
         {
           src: "/store-preview/guides/typora/table-marktext.webp",
@@ -107,7 +107,7 @@ export const typoraAlternatives: AlternativesGuide = {
         bad: [
           "**It can lose table text without warning.** Saving after a title change can erase extra cells in rows wider than their headings for good, and Undo doesn’t bring them back, so work on copies first; editing in source view (Ctrl+E) first kept the text.",
           "**Check a web page before publishing it.** An exported page can link to a picture that exists only on your own computer, so anyone opening it elsewhere would miss the picture.",
-          "**A Word file takes extra setup.** MarkText’s guide says to install a free tool called Pandoc and switch on its menu in settings.",
+          "**A Word file takes extra setup.** MarkText requires a separate free tool called Pandoc, with its menu switched on in settings.",
           "**Your Mac may block MarkText at first.** A Mac’s command-line check rejected the MarkText download, so we tested MarkText on Linux.",
         ],
         quotes: [
@@ -154,7 +154,7 @@ export const typoraAlternatives: AlternativesGuide = {
     },
     zettlr: {
       intro:
-        "Zettlr is a free Markdown editor for people who write with sources, footnotes and deadlines.",
+        "Zettlr is a free Markdown editor for **writing with sources, footnotes and deadlines**.",
       slides: [
         {
           src: "/store-preview/guides/typora/intro-zettlr.webp",
@@ -173,18 +173,19 @@ export const typoraAlternatives: AlternativesGuide = {
         intro:
           "Zettlr is **the stronger choice for theses, books and cited work**, though it takes more setup and leaves some Markdown symbols and tables looking like plain text.",
         good: [
-          "**A folder can become a book.** Zettlr’s guide says you can keep each chapter in its own file, turn the folder into a project, and save them in the order you choose as one finished document.",
-          "**You can cite a source as you write.** Typing @ and part of a name brings up matching entries from a library you connect from Zotero, as its guide explains.",
-          "**Word export needs no extra installation.** Zettlr’s guide says it includes Pandoc, the tool you’d have to install separately for Typora. It can also turn Word documents into Markdown.",
+          "**A folder can become a book.** Zettlr says you can keep each chapter in its own file, turn the folder into a project, and save them in order as one finished document.",
+          "**You can cite a source as you write.** Zettlr says typing @ and part of a name brings up matching entries from a library you connect from Zotero.",
+          "**Word export needs no extra installation.** Zettlr says it includes Pandoc, the tool you’d have to install separately for Typora, and can also turn Word documents into Markdown.",
         ],
         bad: [
-          "**A PDF laid out like a printed paper takes extra setup.** Zettlr’s guide says it makes a simple PDF on its own. For more control over the layout, you usually need a free program called LaTeX.",
+          "**A PDF laid out like a printed paper takes extra setup.** Zettlr makes a simple PDF on its own, and says you usually need a free program called LaTeX for print-style layout.",
           "**It takes some learning.** Citations, projects and export profiles each have their own settings. If all you want is a page to write on, that’s a lot to walk past.",
           "**A table can look unfinished.** Some tables showed as plain text on Linux.",
         ],
         quotes: [
           {
             kind: "good",
+            emphasis: "entirely using Zettlr and pandoc",
             text: "I am not the primary intended audience, but I wrote my last sci-fi novel (The Grandmaster's Gamble) entirely using Zettlr and pandoc.",
             source: "Hacker News, 2024",
             url: "https://news.ycombinator.com/item?id=41326193",
@@ -266,7 +267,7 @@ export const typoraAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "A Word file takes extra setup in MarkText: install Pandoc and switch on its menu in settings, per MarkText’s guide. **Work on copies first where tables are wide.**",
+    body: "Saving a Word file from MarkText takes extra setup: install Pandoc and switch on its menu in settings. **Work on copies first where tables are wide.**",
     evidence: {
       label: "MarkText’s guide",
       href: "https://marktext.me/docs/basics",

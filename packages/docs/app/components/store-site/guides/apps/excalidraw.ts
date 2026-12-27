@@ -218,6 +218,8 @@ export const excalidraw: AppGuide = {
     },
   ],
   notes: {
+    "from-text":
+      "Both Miro and Excalidraw turn Mermaid text into a diagram with shapes you can move.",
     guests:
       "Excalidraw’s code lets a guest join by link without an account. Miro lists visitor editing from Starter up.",
     together: "Both let people draw on the same board at the same time.",

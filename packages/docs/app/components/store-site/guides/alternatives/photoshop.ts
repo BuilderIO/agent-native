@@ -5,7 +5,7 @@ export const photoshopAlternatives: AlternativesGuide = {
   slug: "photoshop",
   credits: [{ text: "PhotoCraft picture: the web edition." }],
   heroNote:
-    "Get installs PhotoCraft’s web edition. Most examples below show what you can do in its Mac app.",
+    "Most examples show PhotoCraft for Mac. The version available here runs in a browser.",
   lead: "Your client wants one word changed on a poster. **Will the type, effects and layers still be editable** when you send the PSD back to Photoshop?",
   overview:
     "Photoshop still has an edge for plug-ins, actions and fine hair selections. Before switching, try replacing a logo or editing a headline in a PSD you’ve sent back.",
@@ -298,14 +298,14 @@ export const photoshopAlternatives: AlternativesGuide = {
     },
     gimp: {
       intro:
-        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**. We tried it on Linux.",
+        "GIMP is a free photo editor for people who want to **customize filters or automate a batch of pictures**.",
       review: {
         intro:
-          "**Choose GIMP if you can learn a different set of tools.** We checked version 3.2.2 on Linux only.",
+          "**Give yourself time to learn GIMP** if you’re used to Photoshop. Our results cover GIMP 3.2.2 on Linux only.",
         good: [
           "**No subscription is required.** This community project is free under the GPL and offers Linux, Windows and Mac versions.",
-          "**Masks and filters stay editable in GIMP’s own format.** In our test, a painted mask could be painted again after saving and reopening, and filters could still be hidden, reordered and edited.",
-          "**You can automate repeated work.** GIMP documents plug-ins and scripts for tasks such as converting a batch of files.",
+          "**Masks and filters stay editable in GIMP’s own format.** After reopening the file, we could still paint on the mask and hide, reorder or change the filters.",
+          "**Convert several pictures at once with a script.** GIMP also supports plug-ins.",
         ],
         bad: [
           "**Expect to relearn some familiar edits.** One Photoshop user still found basic tasks difficult in GIMP after years of use.",
@@ -324,7 +324,7 @@ export const photoshopAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can I script GIMP for batch jobs instead of doing each file by hand?",
-            a: "**Yes, a short Python script converted three large PNGs into smaller JPEGs in one run on Linux.** We found no built-in batch conversion menu item, so expect to write or find a script.",
+            a: "**Yes, with a script.** On Linux, a short Python script converted three large PNGs into smaller JPEGs in one run. We found no built-in batch conversion menu item, so expect to write or find a script.",
             sources: [
               [
                 "GIMP’s project metadata",

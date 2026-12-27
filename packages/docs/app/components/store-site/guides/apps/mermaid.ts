@@ -368,6 +368,8 @@ export const mermaid: AppGuide = {
           href: "https://news.ycombinator.com/item?id=40258829",
         },
         {
+          emphasis:
+            "use LucidChart for our external docs or more formal presentations",
           text: "I use Excalidraw for live diagramming and use LucidChart for our external docs or more formal presentations.",
           source: "Hacker News, 2023",
           href: "https://news.ycombinator.com/item?id=37985950",

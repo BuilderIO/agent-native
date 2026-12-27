@@ -290,6 +290,32 @@ export const pdfcraft: AppGuide = {
     ],
   ],
   notes: {
+    "fill-forms":
+      "PdfCraft’s command-line tool kept answers in three ordinary forms. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
+    "edit-text":
+      "PdfCraft’s command-line tool replaced a word, but bullets and indents shifted on one page. It refused to edit a signed file. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. We didn’t try columns, tables or scans.",
+    "review-comments":
+      "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader.",
+    "organize-pages":
+      "PdfCraft applies page changes when you save. The web editor downloads a copy. The command-line tool overwrites the original unless you give it a new filename.",
+    "combine-pdfs":
+      "PdfCraft’s command-line tool gave each file its own bookmark and kept the original bookmarks underneath.",
+    "searchable-scans":
+      "PdfCraft can read one PDF or several selected PDFs on your computer.",
+    "word-export":
+      "Expect to repair the layout in Word after exporting from PdfCraft. In one simple two-page export from Acrobat Pro, the text stayed editable and the line breaks and numbered list survived. The bold title moved into the page header with automatic page numbers. The document had no columns, tables, pictures or scans.",
+    "direct-scanning":
+      "Scan in a separate app first, then open the PDF in PdfCraft.",
+    "ocr-corrections":
+      "Acrobat flags words it’s unsure of. PdfCraft highlights them only if you install Tesseract, a free text reader.",
+    "compare-versions":
+      "PdfCraft shows both versions side by side but groups changes to images, comments and formatting together.",
+    "accented-text-recognition":
+      "PdfCraft’s built-in reader misses accents, so check names like José. Installing Tesseract, a free text reader, adds more languages.",
+    "permanent-redaction":
+      "Avoid PdfCraft for scans, photos and sensitive details. The visible word disappeared, but the Mac app also deleted the photo behind it. The command-line tool left the word in hidden picture descriptions. Acrobat kept the photo. With cleanup on, it removed the hidden word but turned most pages into pictures without selectable text. With cleanup off, the hidden word stayed.",
+    "trusted-timestamps":
+      "PdfCraft can’t ask a timestamp server to verify when you signed.",
     "sign-documents":
       "PdfCraft supports typed and certificate signatures from the command line on Mac. Its makers also list drawn signatures.",
   },
