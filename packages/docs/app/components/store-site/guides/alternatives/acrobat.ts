@@ -15,7 +15,7 @@ export const acrobatAlternatives: AlternativesGuide = {
     "PdfCraft handles everyday reading, combining and organizing locally without an account, while ONLYOFFICE opens PDFs alongside Word files and edits text for free. **Acrobat still leads on trusted signing timestamps** and careful redaction.",
   original: {
     intro:
-      "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages. **Check hidden descriptions for names too**.",
+      "Adobe’s paid PDF editor lets you browse a book by chapter and black out names across many pages. **Names can survive in hidden picture descriptions when cleanup is off.**",
     slides: [
       {
         src: "/store-preview/guides/acrobat/document-acrobat.webp",
@@ -44,7 +44,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       ],
       bad: [
         "**Opening a PDF can come with interruptions.** One person describes an AI assistant prompt appearing as soon as the file opens.",
-        "**The monthly price comes with a yearly commitment.** Check your plan’s cancellation terms before you subscribe.",
+        "**The monthly price comes with a yearly commitment.**",
         "**Redacting can change more than you expect.** Acrobat Pro kept the photo under a label, but removed nearby words on other pages and stripped selectable text from most pages when default cleanup stayed on.",
       ],
       quotes: [
@@ -193,7 +193,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Can PdfCraft read a scan that isn’t in English?",
-            a: "**Check names and accents carefully.** One person reported question marks in place of accented letters. On desktop, installing Tesseract adds more languages.",
+            a: "**Accented letters can come out as question marks.** One person reported question marks in place of accented letters. On desktop, installing Tesseract adds more languages.",
             sources: [
               [
                 "A bug report about accented letters",
@@ -207,7 +207,7 @@ export const acrobatAlternatives: AlternativesGuide = {
           },
           {
             q: "Will a form I fill in with PdfCraft open for the other person?",
-            a: "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**. If the recipient uses Acrobat, reopen the form there before sending it.",
+            a: "Our saved answers showed up in MuPDF, another PDF reader, **but we didn’t check them in Acrobat**."
             sources: [
               [
                 "PdfCraft on what’s missing",
@@ -324,7 +324,7 @@ export const acrobatAlternatives: AlternativesGuide = {
       caption:
         "A file counts as passed only if it opens cleanly, keeps both changes and looks right. ONLYOFFICE copies were checked in Acrobat Reader, not Pro.",
     },
-    body: "Both editors kept the rotation and page deletion in every file. In ONLYOFFICE, a form control and a table divider already looked different before editing. **In PdfCraft, only 10 of 23 files looked right after saving, and 7 were too close to call, so check the copy before sending it.**\n\n**Make changes before anyone signs and keep the signed original.** Changing a signed document’s pages breaks its certification in Acrobat. Check text changes, forms and redactions separately.",
+    body: "Both editors kept the rotation and page deletion in every file. In ONLYOFFICE, a form control and a table divider already looked different before editing. **In PdfCraft, only 10 of 23 files looked right after saving; 6 failed and 7 were too close to call.**\n\n**Changing a signed document’s pages breaks its certification in Acrobat.** This count covers page rotation and deletion only, not text edits, forms or redactions.",
     evidence: {
       label: "How the Government Publishing Office signs its PDFs",
       href: "https://www.govinfo.gov/about/authentication",
