@@ -369,12 +369,12 @@
       "t": "19件のうち12件が合格"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未試行"
+      "h": "938e12a6eafa",
+      "t": "Pitch の有料プランが必要"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "19件のPowerPointファイルのうち、**12件が私たちの編集を保持したままDeckCraftでもPowerPointでも正しく見えました**。Pitchから書き出したデッキは試していません。"
+      "h": "360a38d759d6",
+      "t": "19 個の PowerPoint ファイルのうち **12 個は DeckCraft でも PowerPoint に戻しても正しく表示され**、編集も保たれました。Pitch の PowerPoint 書き出しは有料プランのみで（無料プランは Pitch ロゴ入りの PDF）、書き出したファイルは試していません。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",

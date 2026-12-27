@@ -369,12 +369,12 @@
       "t": "12 de 19 passaram"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Não experimentado"
+      "h": "938e12a6eafa",
+      "t": "Exige um plano pago do Pitch"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "De 19 arquivos do PowerPoint, **12 ficaram corretos no DeckCraft e de volta no PowerPoint** com nossa edição intacta. Não tentamos um deck exportado do Pitch."
+      "h": "360a38d759d6",
+      "t": "De 19 arquivos do PowerPoint, **12 ficaram corretos no DeckCraft e de volta no PowerPoint**, com nossa edição preservada. O Pitch só exporta para PowerPoint nos planos pagos (o gratuito exporta um PDF com a marca Pitch), e não testamos nenhum."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
