@@ -17,7 +17,7 @@ export const calendar: AppGuide = {
       "Agent-Native Calendar, which we make, works with the Google Calendar you already have and adds tools such as Focus Blocks. Google already gives you a free booking page, so **what would make a second calendar app worth opening**?",
     good: [
       "**Keep your Google Calendar.** The app works with the calendar you already have, so there’s nothing to move. It’s designed to save your changes back to Google, but we haven’t checked that ourselves.",
-      "**Guests can choose their own times on the booking page.** That’s according to the listing; we haven’t tested it.",
+      "**Guests can choose their own times on the booking page.** We haven’t tested it.",
       "**Google’s app still works beside it.** Keep it on your phone, with notifications on, for your alerts.",
     ],
     bad: [
@@ -44,7 +44,7 @@ export const calendar: AppGuide = {
     "**Google lets you ask guests questions when they book.** We couldn’t confirm that option or payment collection in Agent-Native Calendar.\n\nGoogle reserves reminders, payments and checks across several calendars for eligible paid plans. Working location and focus time need an eligible work or school Google Workspace account.",
   compatibility: {
     heading: "Can I bring in Outlook or iCloud calendars?",
-    body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nThe web version accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is separate: files without recurring events were accepted, but every file with them was rejected and imports were directed to Google Calendar instead.",
+    body: "**Keep Google Calendar on your phone if you combine schedules.** Its phone apps can show Outlook and iCloud calendars and let you add events there.\n\nOn the web it accepts only public links. Keep private calendars private.\n\nWe couldn’t confirm support for calendars outside Google in Agent-Native Calendar.\n\nImporting a file is separate: files without recurring events were accepted, but every file with them was rejected and imports were directed to Google Calendar instead.",
     evidence: {
       label:
         "How Google Calendar’s phone apps work with Outlook and Apple calendars",
