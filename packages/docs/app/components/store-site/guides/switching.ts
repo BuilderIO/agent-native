@@ -45,7 +45,7 @@ const templates = (app: string): FileCell | undefined => {
 const setups: Partial<Record<string, Setup>> = {
   "claude-code": {
     from: "Claude Code",
-    lead: "**Keep your existing setup** until you’ve checked that your project instructions, model choices and connected tools work in the new app.",
+    lead: "**Project instructions, model choices, open worktrees and MCP servers haven’t been tested here.** None of these Claude Code items were verified in OpenCode.",
     rows: allUntested(
       ["opencode"],
       [
@@ -59,7 +59,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "vs-code": {
     from: "VS Code",
-    lead: "**Check your shortcuts, tasks and extensions before you switch.** Opening your files doesn’t tell you whether your setup will carry over.",
+    lead: "**Preferences, tasks, shortcuts and extensions haven’t been tested here.** Opening your source files doesn’t show whether the rest of your VS Code setup carries over.",
     rows: [
       {
         bring: "Source files on your computer",
@@ -82,7 +82,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   "google-chrome": {
     from: "Chrome",
-    lead: "**Keep Chrome until everything you need works in the new browser.** We haven’t verified a full profile move.",
+    lead: "**Full Chrome profile moves haven’t been verified here.** Bookmarks, history, logins and extensions are all untested.",
     rows: allUntested(
       ["brave", "zen"],
       ["Bookmarks", "History", "Logins", "Extensions"],
@@ -98,7 +98,7 @@ const setups: Partial<Record<string, Setup>> = {
   },
   photoshop: {
     from: "Photoshop",
-    lead: "**Keep your original PSDs.** Some designs lose texture, shine or shading when they open in another editor.",
+    lead: "**Some PSD designs lose texture, shine or shading in another editor.** Neither PhotoCraft nor Compositor matches every Photoshop effect.",
     rows: [
       {
         bring: "Photoshop templates",
@@ -127,7 +127,7 @@ const setups: Partial<Record<string, Setup>> = {
       {
         app: "photocraft",
         note: [
-          "**Check the colors when you open a PSD.** In PhotoCraft’s web edition (0.24.6), 12 small samples matched Photoshop exactly and five more were within eight levels per color channel. That’s 17 of 22 we could compare. We excluded three 32-bit files and one with a different crop. These samples are separate from the templates. ",
+          "**In PhotoCraft’s web edition (0.24.6), 12 of 22 small PSD samples matched Photoshop colors exactly.** Five more were within eight levels per color channel (17 of 22 within that range), excluding three 32-bit files and one with a different crop; these samples are separate from the templates. ",
           { text: "Results", href: evidence + "psd-import/README.md" },
         ],
       },

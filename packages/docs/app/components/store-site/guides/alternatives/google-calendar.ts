@@ -168,7 +168,7 @@ export const googleCalendarAlternatives: AlternativesGuide = {
           "**Guests can pick a time.** They choose from your bookable hours in Agent-Native Calendar.",
         ],
         bad: [
-          "**Check before taking paid bookings.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
+          "**Payment collection and custom questions aren’t confirmed.** We couldn’t confirm whether Agent-Native Calendar lets you collect payments or ask guests your own questions.",
         ],
         questions: [
           {
