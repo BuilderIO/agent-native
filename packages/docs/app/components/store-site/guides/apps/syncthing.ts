@@ -74,7 +74,7 @@ export const syncthing: AppGuide = {
           app: "Recovery of a deleted file",
           cells: [
             { status: "partial", text: "Versioning must be on first" },
-            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG, but **restoring it wasn’t tried**."
+            "Turn on versioning for each folder on the receiving device. It won’t save its own deletions.\n\nSyncthing listed an older copy of the deleted JPEG, but **restoring it wasn’t tried**.",
           ],
         },
       ],
