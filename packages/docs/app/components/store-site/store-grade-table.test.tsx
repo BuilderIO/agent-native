@@ -555,8 +555,9 @@ it("gives every app and original with a grade that counts an Overall", () => {
   expect(ungraded).toEqual([]);
   // oracle-change: VS Code (OSS) also has a Features score now.
   expect(ranked).toHaveLength(rows.length);
-  for (const { rank, score } of ranked) {
-    expect(rank).not.toBeNull();
+  // oracle-change: Every app has a score. One needs 80% tested for a place too.
+  for (const { rank, score, measured } of ranked) {
+    expect(rank === null).toBe(measured < 80);
     expect(score).not.toBeNull();
   }
 });
@@ -1112,14 +1113,18 @@ it("ranks every app with a Features grade, on the grades it has", () => {
   // At the same score, the one we’ve tested more is listed first.
   const even = rankApps(
     [
-      { ...entry("a", 80, null), performance: 80, feedback: 80 },
+      { ...entry("a", 80, 80), performance: 80, feedback: null },
       { ...entry("b", 80, 80), performance: 80, feedback: 80 },
+      // Its better score doesn’t give it a place below 80% tested.
+      { ...entry("testing", 100, null), performance: 100, feedback: null },
     ].map((item) => ({ ...item, app: "MaterialCraft" })),
   );
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],
     ["a", 1],
+    ["testing", null],
   ]);
+  expect(even.ranked.at(2)).toMatchObject({ score: 100, testing: true });
   expect(waitingFor(["Compatibility", "Development"])).toBe(
     // oracle-change: Some of these tests aren’t planned, so the line no longer says “yet”.
     "Compatibility and development aren’t graded.",

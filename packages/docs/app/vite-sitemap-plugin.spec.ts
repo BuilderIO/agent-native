@@ -216,9 +216,18 @@ describe("docs agent web generation", () => {
     expect(
       rows?.filter((line) => line.includes("; Performance · ")),
     ).toHaveLength(ranked.length);
-    // oracle-change: No app is on hold any more, so every line has a letter and a place.
-    for (const line of rows ?? [])
-      expect(line).toMatch(/^- #\d+ · .*; Overall · [A-D] · /);
+    // oracle-change: Every line has a letter. Apps under 80% tested come last, under their own heading and without a place.
+    const placed = ranked.filter(({ rank }) => rank !== null).length;
+    expect(placed).toBeLessThan(ranked.length);
+    for (const [i, line] of (rows ?? []).entries())
+      expect(line).toMatch(
+        i < placed
+          ? /^- #\d+ · .*; Overall · [A-D] · /
+          : /^- \[.*; Overall · [A-D] · /,
+      );
+    const testing = index?.split("### Still being tested")[1];
+    expect(testing).toContain(rows?.at(placed));
+    expect(testing).not.toContain(rows?.at(placed - 1));
     // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
     expect(index).toContain("Development · New");
     expect(index).toContain(
