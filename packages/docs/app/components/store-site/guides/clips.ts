@@ -687,7 +687,8 @@ export const qcadMove: StudyClip = {
 
 export const marktextHandle: StudyClip = {
   src: "/store-preview/guides/marktext/marktext-handle-clip.mp4?v=1f93cfe560",
-  poster: "/store-preview/guides/marktext/marktext-handle-clip.webp?v=1870c0101d",
+  poster:
+    "/store-preview/guides/marktext/marktext-handle-clip.webp?v=1870c0101d",
   width: 1280,
   height: 800,
   alt: "In MarkText, the right-edge handle moves Menu cards above Poster run and back, with Bluefin Cafe and 120 prints following the row.",
