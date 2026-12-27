@@ -163,8 +163,8 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: A three-way comparison offers both reviews without a single-app hero.
   expect(html).toContain('href="/apps/reviews/photocraft/"');
   expect(html).toContain('href="/apps/reviews/compositor/"');
-  // oracle-change: The 2027 edition compares free editors across photo and design work.
-  expect(html).toContain("Best free Photoshop alternatives in 2027");
+  // oracle-change: Keep the full product name in the comparison heading and directory.
+  expect(html).toContain("Best free Adobe Photoshop alternatives in 2027");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -602,8 +602,8 @@ it("names guide destinations and keeps app badges off directory links", async ()
   }
   // oracle-change: Every English comparison now uses one title pattern.
   expect(html).toContain("Best free Figma alternatives in 2027");
-  // oracle-change: The 2027 edition compares free editors across photo and design work.
-  expect(html).toContain("Best free Photoshop alternatives in 2027");
+  // oracle-change: Keep the full product name in the comparison heading and directory.
+  expect(html).toContain("Best free Adobe Photoshop alternatives in 2027");
 });
 
 it("lets readers compare Miro alternatives before offering either app", async () => {

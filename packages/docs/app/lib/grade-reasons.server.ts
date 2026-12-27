@@ -614,7 +614,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -636,7 +636,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
@@ -1650,7 +1650,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
       "User feedback": {
@@ -1672,7 +1672,7 @@ export const gradeReasons: Partial<
       },
       Performance: {
         sentence:
-          "We haven't timed these apps yet. Google Calendar works with Google's servers, so a fair test has to keep the internet connection from deciding the result.",
+          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
         status: "Not tested",
       },
     },
