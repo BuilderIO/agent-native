@@ -778,10 +778,6 @@ export const gradeReasons: Partial<
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
-        status: "Not tested",
-      },
     },
     Thunderbird: {},
   },
