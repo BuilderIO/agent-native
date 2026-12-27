@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "meetily",
+  "name": "Meetily Community",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/Zackriya-Solutions/meetily/blob/f175a69735bbb5014a63049d4905ff8ac4d7cde1/LICENSE.md"
+  },
+  "upstream": {
+    "repository": "https://github.com/Zackriya-Solutions/meetily",
+    "tag": "v0.5.1",
+    "commit": "f175a69735bbb5014a63049d4905ff8ac4d7cde1",
+    "macosDmg": {
+      "url": "https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.1/meetily_0.5.1_aarch64.dmg",
+      "sha256": "d5eb43969012cc8020f8b4850ddda80685b263ddbec90db9d73be4333d75b6e9",
+      "bytes": 48056304,
+      "bundleName": "meetily.app",
+      "bundleId": "com.meetily.ai",
+      "shortVersion": "0.5.1",
+      "executableName": "meetily",
+      "teamId": "554AZZ38TB",
+      "checksumSource": "https://api.github.com/repos/Zackriya-Solutions/meetily/releases/tags/v0.5.1",
+      "teamSource": "https://github.com/Zackriya-Solutions/meetily/releases/download/v0.5.1/meetily_0.5.1_aarch64.dmg"
+    }
+  },
+  "storeMods": ["correct-transcript", "label-speakers"]
+}

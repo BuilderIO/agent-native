@@ -250,6 +250,12 @@ const curatedExtraApps = (t3Id: string, t3Name: string) =>
       "Dictate offline on an Apple silicon Mac with macOS 15 or later.",
     ],
     [
+      "meetily",
+      "Meetily Community",
+      "Audio",
+      "Transcribe a meeting recording and request a local summary on an Apple silicon Mac.",
+    ],
+    [
       "helio",
       "Helio",
       "Audio",

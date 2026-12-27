@@ -62,8 +62,28 @@ export const handyToolListings = [
   },
 ] as const;
 
+export const meetilyToolListings = [
+  {
+    appId: "meetily",
+    id: "correct-transcript",
+    name: msg("Correct transcript"),
+    summary: msg(
+      "Fix one or all occurrences of a name in a local transcript copy.",
+    ),
+  },
+  {
+    appId: "meetily",
+    id: "label-speakers",
+    name: msg("Label speakers"),
+    summary: msg(
+      "Select one speaker’s words and add their name to a local transcript copy.",
+    ),
+  },
+] as const;
+
 export const nativeToolListings = [
   ...hexToolListings,
+  ...meetilyToolListings,
   {
     appId: "bruno",
     id: "check-import",

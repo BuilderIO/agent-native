@@ -39,3 +39,22 @@ test("dictation and reading text aloud are opposite directions", () => {
     );
   }
 });
+
+test("Meetily's copy tools match the requested meeting task", () => {
+  const match = createStoreSearch(
+    [
+      { id: "meetily", name: "Meetily Community", text: "Audio" },
+      { modFor: "meetily", name: "Correct transcript", text: "Fix names" },
+      { modFor: "meetily", name: "Label speakers", text: "Select words" },
+      { id: "hex", name: "Hex", text: "Offline dictation" },
+    ],
+    (item) => item,
+  );
+  assert.equal(match("meeting transcription")[0]?.id, "meetily");
+  assert.equal(match("manual speaker labels")[0]?.name, "Label speakers");
+  assert.equal(
+    match("replace misspelled names")[0]?.name,
+    "Correct transcript",
+  );
+  assert.equal(match("offline dictation")[0]?.id, "hex");
+});
