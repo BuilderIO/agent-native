@@ -1,5 +1,4 @@
 import { clipSlide, filmcraftColorClip } from "../clips";
-import { premiereProTrial } from "../premiere-pro-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -9,7 +8,6 @@ const shared = "/store-preview/guides/premiere-pro";
 
 export const filmcraft: AppGuide = {
   id: "filmcraft",
-  performance: premiereProTrial.summary,
   name: "FilmCraft",
   path: "/apps/reviews/filmcraft/",
   title: "FilmCraft review: Can a free editor replace Premiere Pro in 2027?",

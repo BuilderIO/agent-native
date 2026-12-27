@@ -6,6 +6,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { ReactNode } from "react";
+import { MemoryRouter } from "react-router";
 import { afterEach, assert, it, expect } from "vitest";
 
 import { docsI18nCatalog } from "../../i18n";
@@ -30,6 +31,7 @@ import {
   type Trial,
   WorkflowTrial,
 } from "./store-fieldwork";
+import { appGrades, GradeTable } from "./store-grade-table";
 
 afterEach(cleanup);
 
@@ -718,7 +720,7 @@ it("grades the five timed apps on CapCut and names the different starting screen
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
 });
 
-it("uses CapCut for FilmCraft on Final Cut Pro and Premiere Pro for its review", () => {
+it("shares FilmCraft’s CapCut speed grade with the Final Cut Pro page and its review", () => {
   const capcut = alternatives.find((page) => page.slug === "capcut");
   assert(capcut);
   const source = guideScores(capcut).rows.find(
@@ -748,30 +750,52 @@ it("uses CapCut for FilmCraft on Final Cut Pro and Premiere Pro for its review",
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
-  // oracle-change: Reviews use the new Premiere trial with the same original as the ranking.
-  expect(score.performance).toBe(100);
-  expect(score.performanceNote).toBe(macApp);
-  expect(reviewReport(review).originalScores.performance).toBeCloseTo(44.38, 1);
+  expect(score.performance).toBe(source.performance);
+  expect(score.performanceNote).toContain(startScreens);
+  expect(score.performanceNote?.split(macApp)).toHaveLength(2);
+  expect(score.performanceNote).not.toContain("Concat");
+  expect(reviewReport(review).originalScores.performanceNote).toContain(
+    "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
+  );
 });
 
-it("uses the Premiere Pro trial for Kdenlive and Shotcut reviews", () => {
-  const guide = alternatives.find((page) => page.slug === "premiere-pro");
+it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", () => {
+  const guide = alternatives.find((page) => page.slug === "capcut");
   assert(guide);
-  for (const [id, expected] of [
-    ["kdenlive", 21.75],
-    ["shotcut", 31.95],
-  ] as const) {
+  const { rows } = guideScores(guide);
+  for (const id of ["kdenlive", "shotcut"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
     const { score } = reviewReport(review);
-    const source = guideScores(guide).rows.find(
-      (row) => row.app === review.name,
+    // oracle-change: These reviews share the measured CapCut scores and identify the original test.
+    const source = rows.find((row) => row.app === review.name);
+    assert(source && source.performance !== null);
+    expect(score.performance).toBe(source.performance);
+    expect(score.performanceNote).toContain(
+      `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
-    expect(score.performance).toBeCloseTo(expected, 1);
-    expect(score.performance).toBe(source?.performance);
-    expect(score.performanceNote).toBe(source?.performanceNote);
-    expect(score.performanceNote?.includes("small messages") ?? false).toBe(
-      id === "kdenlive",
+    expect(score.performanceNote?.includes("“Opening” message")).toBe(
+      id === "shotcut",
+    );
+    const app = { id, name: review.name, icon: id + ".png" };
+    const { container } = render(
+      <MemoryRouter>
+        <GradeTable
+          products={[
+            appGrades(app, review.name, score, undefined, "reports-" + id),
+          ]}
+        />
+      </MemoryRouter>,
+    );
+    const link = container.querySelector(
+      'a[href="/apps/alternatives/capcut/#performance"]',
+    );
+    expect(link?.getAttribute("aria-label")).toContain(
+      `${review.name} · Performance`,
+    );
+    // oracle-change: The table writes 15.0 as 15.
+    expect(link?.textContent).toContain(
+      String(Number(source.performance.toFixed(1))),
     );
   }
 });

@@ -1,12 +1,10 @@
 import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
-import { premiereProTrial } from "../premiere-pro-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const shotcut: AppGuide = {
   id: "shotcut",
-  performance: premiereProTrial.summary,
   name: "Shotcut",
   path: "/apps/reviews/shotcut/",
   title: "Shotcut review: Is it a good free Premiere Pro alternative in 2027?",
