@@ -31,7 +31,7 @@ export const deckcraft: AppGuide = {
   originalLead: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
   verdict: {
     intro:
-      "DeckCraft puts familiar PowerPoint tools in a free slide editor. Will a company deck **keep its custom fonts and animations** on the computer you present from?",
+      "Will your PowerPoint deck **keep its custom fonts and animations** when you present it in DeckCraft?",
     good: [
       "**Everyday edits take little searching.** You can rewrite a heading on the slide and rearrange the talk in the slide sorter.",
       "**Your speaking notes are in reach.** They sit just below the slide as you write, so you can move a long explanation off the screen.",
