@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · Dezembro de 2026 · Get instala a versão web, exibida no vídeo. As imagens mostram o aplicativo independente para Mac."
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "Um editor de vídeo gratuito e de código aberto para quem já conhece o Premiere Pro"
+      "h": "f147698445b5",
+      "t": "Uma alternativa gratuita e de código aberto ao Adobe Premiere Pro"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "Sem registro público"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Cronometramos apenas duas etapas pequenas no Premiere Pro, e uma nota exige três tarefas em comum."
+      "h": "83a8b7a185cb",
+      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Sem nota"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "Tenho usado o filmcraft para edição de vídeo e não tive nenhum problema."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Mas por mais que eu tentasse, não consegui fazer o FilmCraft revincular a mídia, apesar de uma caixa de diálogo Relink muito familiar."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     }
   }
 }

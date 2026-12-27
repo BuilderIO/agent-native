@@ -9,8 +9,8 @@
       "t": "FilmCraft 0.21.1 · Dezember 2026 · Get installiert die Webversion, die im Clip zu sehen ist. Die Bilder zeigen die eigenständige Mac-App."
     },
     "rev:filmcraft:choice": {
-      "h": "ed6722e8598b",
-      "t": "Ein kostenloses Open-Source-Videoschnittprogramm für alle, die Premiere Pro bereits kennen"
+      "h": "f147698445b5",
+      "t": "Eine kostenlose Open-Source-Alternative zu Adobe Premiere Pro"
     },
     "rev:filmcraft:reason": {
       "h": "9438a9250e5b",
@@ -601,12 +601,12 @@
       "t": "Keine öffentlichen Angaben"
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Wir haben in Premiere Pro nur zwei kleine Schritte gemessen, für eine Bewertung sind jedoch drei gemeinsame Aufgaben erforderlich."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 startete nicht, nachdem wir ihm den Zugriff auf die Ordner Dokumente, Schreibtisch und Downloads verweigert hatten. In einem früheren Test haben wir nur zwei kleine Schritte gemessen, und für eine Note sind drei gemeinsame Aufgaben nötig."
     },
     "gr:reviews/filmcraft:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
     },
     "rev:filmcraft:slides[0].credit.text": {
       "h": "4af16dbcf78f",
@@ -623,6 +623,22 @@
     "rev:filmcraft:slides[3].credit.text": {
       "h": "1e549c5316aa",
       "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "Ich nutze FilmCraft für den Videoschnitt und hatte keinerlei Probleme."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Aber so sehr ich es auch versuchte, ich konnte FilmCraft nicht dazu bringen, die Medien neu zu verknüpfen, trotz eines sehr vertraut aussehenden Dialogfelds zum Neuverknüpfen."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
     }
   }
 }

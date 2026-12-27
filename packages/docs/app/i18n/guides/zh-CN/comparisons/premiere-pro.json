@@ -257,12 +257,12 @@
       "t": "FilmCraft 是一款免费的编辑器，带有类似 Premiere 的时间线和混音器，**最适合由您自己完成的短视频**。它无法打开 Premiere 项目。"
     },
     "alt:premiere-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "Mac 版 FilmCraft 0.21.1，打开内置的 Demo Project。拖动播放头时，预览会从海上日落切换到极光，然后再切回日落。"
+      "h": "56b74a853c7b",
+      "t": "在时间线上打开内置 Demo Project 的 FilmCraft。平滑擦除画面显示选中了 Neon_Loop 镜头，右侧打开了其属性面板，并从右侧边缘跨视频轨 V1 和音频轨 A1 进行了裁剪缩短。"
     },
     "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "Mac 版 FilmCraft 0.21.1，打开内置的 Demo Project。拖动播放头时，预览会从海上日落切换到极光，然后再切回日落。"
+      "h": "56b74a853c7b",
+      "t": "在时间线上打开内置 Demo Project 的 FilmCraft。平滑擦除画面显示选中了 Neon_Loop 镜头，右侧打开了其属性面板，并从右侧边缘跨视频轨 V1 和音频轨 A1 进行了裁剪缩短。"
     },
     "alt:premiere-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -409,16 +409,16 @@
       "t": "Shotcut **更适合新项目，而不是旧项目**，因为它无法导入我们的 Premiere 项目，也无法导入可编辑的时间线。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "6b0d2def8125",
-      "t": "**导入时无需额外步骤，就能处理混合素材。**Shotcut 支持多种音频和视频格式，您还可以在同一条时间线上混用不同尺寸和帧率的素材。"
+      "h": "3ef3b56ce1f4",
+      "t": "**无需导入步骤即可开始剪辑。**Shotcut 支持多种音视频格式，并且可以在同一条时间线上混用不同分辨率和帧率的素材。"
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
       "t": "**字幕无需安装额外软件。** 您可以在 Shotcut 中下载语音模型，设置比 Kdenlive 的 Python 环境更简单。我们还没有试用。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
-      "h": "7b66cd93d23b",
-      "t": "**简单任务也需要花些时间学习。** 文字、大小和位置都通过滤镜设置，有评测者表示，滤镜需要花些时间学习。他们建议，像模糊人脸这类任务可以快速搜索 YouTube。"
+      "h": "41a0b5aa6a25",
+      "t": "**文字、大小和位置全都是滤镜。**一位评测者表示这些需要花时间学习，并建议在 YouTube 上快速搜索诸如为人脸打码之类的操作教程。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
       "h": "e0bdf42616f8",
@@ -909,8 +909,8 @@
       "t": "没有公开记录"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我们只计时了 Premiere Pro 中的两个小步骤，而评分需要三项共同任务。"
+      "h": "83a8b7a185cb",
+      "t": "在我们拒绝授予访问 Documents、Desktop 和 Downloads 文件夹的权限后，Premiere Pro 27.0.1 无法启动。在更早的一次测试中，我们只计时了两项小操作，而评分需要三项共同任务。"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
@@ -945,8 +945,8 @@
       "t": "**如果您使用多台摄像机拍摄，请先排除 Shotcut。**我们没有在其中找到多机位工具，而其他三款都有。\n\n字幕方面则正好相反。Shotcut 可以在应用内根据语音生成字幕，Kdenlive 需要先安装 Python，而 FilmCraft 需要您自己提供文字。"
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "92ebba701391",
-      "t": "还有人继续使用 DaVinci Resolve Studio，因为 FilmCraft **的发展还不如它的姊妹应用 Photocraft 成熟**。"
+      "h": "90018ef24921",
+      "t": "另一位用户则选择继续使用 DaVinci Resolve Studio，因为 FilmCraft **的成熟度还不如**其姊妹应用 PhotoCraft。"
     }
   }
 }

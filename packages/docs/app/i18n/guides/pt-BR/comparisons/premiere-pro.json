@@ -257,12 +257,12 @@
       "t": "O FilmCraft é um editor gratuito com linha do tempo e mixer no estilo do Premiere, **ideal para vídeos curtos que você vai finalizar por conta própria**. Ele não abre projetos do Premiere."
     },
     "alt:premiere-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 para Mac com o Demo Project integrado. Ao arrastar o indicador de reprodução, a prévia muda de um pôr do sol no oceano para uma aurora e volta ao pôr do sol."
+      "h": "56b74a853c7b",
+      "t": "FilmCraft com seu Demo Project integrado aberto em uma linha do tempo. Uma transição suave mostra a tomada Neon_Loop selecionada com suas propriedades abertas à direita e encurtada a partir da borda direita na faixa de vídeo V1 e na faixa de áudio A1."
     },
     "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 para Mac com o Demo Project integrado. Ao arrastar o indicador de reprodução, a prévia muda de um pôr do sol no oceano para uma aurora e volta ao pôr do sol."
+      "h": "56b74a853c7b",
+      "t": "FilmCraft com seu Demo Project integrado aberto em uma linha do tempo. Uma transição suave mostra a tomada Neon_Loop selecionada com suas propriedades abertas à direita e encurtada a partir da borda direita na faixa de vídeo V1 e na faixa de áudio A1."
     },
     "alt:premiere-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -409,16 +409,16 @@
       "t": "O Shotcut é **para projetos novos, não para os antigos**, já que não conseguiu importar nossos projetos do Premiere nem uma linha do tempo editável."
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "6b0d2def8125",
-      "t": "**Ele aceita vídeos variados sem precisar importar.** O Shotcut aceita muitos formatos de áudio e vídeo, e você pode misturar tamanhos e taxas de quadros na mesma linha do tempo."
+      "h": "3ef3b56ce1f4",
+      "t": "**Comece a cortar sem etapa de importação.** O Shotcut aceita uma ampla variedade de formatos de áudio e vídeo, e você pode misturar tamanhos e taxas de quadros em uma única linha do tempo."
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
       "t": "**As legendas não precisam de software extra.** Você baixa um modelo de fala dentro do Shotcut, o que é mais simples do que configurar o Python no Kdenlive. Não testamos esse recurso."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
-      "h": "7b66cd93d23b",
-      "t": "**Até as tarefas simples exigem algum aprendizado.** Texto, tamanho e posição são filtros, e um avaliador diz que é preciso aprender a usá-los. Ele sugere fazer uma busca rápida no YouTube para tarefas como desfocar um rosto."
+      "h": "41a0b5aa6a25",
+      "t": "**Texto, tamanho e posição são todos filtros.** Um avaliador diz que eles exigem um pouco de aprendizado e sugere uma busca rápida no YouTube para tarefas como desfocar um rosto."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
       "h": "e0bdf42616f8",
@@ -909,8 +909,8 @@
       "t": "Sem registro público"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Cronometramos apenas duas etapas pequenas no Premiere Pro, e uma nota exige três tarefas em comum."
+      "h": "83a8b7a185cb",
+      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
@@ -945,8 +945,8 @@
       "t": "**Se você grava com várias câmeras, descarte o Shotcut primeiro.** Não encontramos nele uma ferramenta multicâmera, enquanto os outros três têm uma.\n\nPara legendas, é o contrário. O Shotcut pode criá-las a partir da fala dentro do app, o Kdenlive precisa do Python primeiro e o FilmCraft precisa que você forneça o texto."
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "92ebba701391",
-      "t": "Outra opção é continuar com o DaVinci Resolve Studio, porque o FilmCraft **ainda não está tão avançado** quanto seu app irmão, o Photocraft."
+      "h": "90018ef24921",
+      "t": "Outro está permanecendo com o DaVinci Resolve Studio porque o FilmCraft **não está tão avançado** quanto seu app irmão PhotoCraft."
     }
   }
 }

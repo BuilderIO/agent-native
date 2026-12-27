@@ -121,8 +121,8 @@
       "t": "Cómo evitar perder trabajo, según Adobe"
     },
     "alt:photoshop:app:photocraft.intro": {
-      "h": "75d52125c064",
-      "t": "**PhotoCraft es lo más parecido a Photoshop**, pero esta versión inicial no ejecuta complementos de Photoshop. Los desarrolladores pueden inspeccionar archivos y exportar capas mediante MCP con la aplicación de línea de comandos independiente de PhotoCraft."
+      "h": "3b4759adf4e5",
+      "t": "**PhotoCraft es el que más se siente como Photoshop** y funciona sin conexión y sin cuenta, pero esta versión temprana no puede ejecutar complementos de Photoshop. Los desarrolladores pueden inspeccionar archivos y exportar capas mediante MCP usando la aplicación de línea de comandos independiente de PhotoCraft."
     },
     "alt:photoshop:app:photocraft.rev.intro": {
       "h": "07b029a11683",
@@ -357,12 +357,12 @@
       "t": "El filtro Camera Raw"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "8af6d56ee79b",
-      "t": "GIMP es un editor de fotos gratuito para quienes quieren **personalizar filtros o automatizar un lote de imágenes**."
+      "h": "2842aeb3b1bf",
+      "t": "GIMP es un editor de fotos gratuito para quienes quieren **personalizar filtros o automatizar un lote de imágenes**. Nuestros resultados cubren GIMP 3.2.2 solo en Linux."
     },
     "alt:photoshop:app:gimp.rev.intro": {
-      "h": "31201d57fb07",
-      "t": "**Tómese su tiempo para aprender a usar GIMP** si está acostumbrado a Photoshop. Nuestros resultados corresponden únicamente a GIMP 3.2.2 en Linux."
+      "h": "e0ad8b205087",
+      "t": "**Date tiempo para aprender GIMP** si estás acostumbrado a Photoshop."
     },
     "alt:photoshop:app:gimp.rev.good[0]": {
       "h": "a6ffc6975edc",
@@ -457,16 +457,16 @@
       "t": "para dibujar y pintar digitalmente"
     },
     "orig:photoshop:perf.summary": {
-      "h": "d0aa3c5b962d",
-      "t": "**Compositor fue más rápido en las tres tareas en un Mac**, con la mayor diferencia al exportar un PNG a tamaño completo (unos 1.6 segundos frente a 3.3 en PhotoCraft). La apertura del PSD de 604 MB dio resultados más parecidos (unos 2.6 segundos frente a 3.1), y la escritura del PSD con capas, aún más (unos 3.9 segundos frente a 4.2).\n\nPhotoCraft obtuvo 74.66, justo por debajo de una B (75), así que no dé demasiada importancia a la diferencia entre las letras. En Compositor, aún se estaba desvaneciendo un leve rastro del cuadro de diálogo de apertura cuando nuestro cronómetro marcó la imagen como lista. El tiempo de apertura podría ser hasta unos 53 ms más corto, y la nota de PhotoCraft podría entonces ser una B.\n\nAmbos editores conservaron intactos todos los píxeles del PNG, la vista previa del PSD y las tres capas rasterizadas. Eran capas de imagen sencillas, así que la prueba no permite saber si el texto, las máscaras o los efectos siguen siendo editables.\n\nAún no hemos terminado de medir Photoshop para esta comparación."
+      "h": "ab4735a165b3",
+      "t": "**Compositor ahorró más tiempo en exportaciones PNG a tamaño completo** en el Mac. Un PNG tardó unos 1,6 segundos en Compositor y 3,3 en PhotoCraft.\n\nAbrir el PSD con capas y volverlo a guardar estuvieron más igualados. Compositor terminó cada tarea menos de medio segundo por delante de PhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "548f7bbb1897",
       "t": "Tiempos medianos para tres trabajos con un PSD de 604 MB y tres capas, tres rondas cada uno · 26 de diciembre de 2026"
     },
     "orig:photoshop:perf.method": {
-      "h": "633b1551962e",
-      "t": "El 26 de diciembre de 2026, usamos Compositor 1.9.5 (build 91) como aplicación para Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113, en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones funcionaron sin conexión en sesiones separadas en el mismo Mac, sin alternarlas. No hemos medido Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones de esta página. Tras practicar, ejecutamos tres rondas cronometradas en cada aplicación con un PSD sintético sin comprimir de 8192 × 6144 RGB (604 MB), con tres capas rasterizadas opacas de 8 bits, y usamos el tiempo intermedio para cada tarea. Antes de cada ronda de PhotoCraft, dejamos la ventana Folder en el mismo estado inicial. Medimos la apertura desde la confirmación del archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa intermedia para comprobar que el editor respondía, incluida la solicitud de confirmación de memoria de PhotoCraft. En Compositor, aún se estaba desvaneciendo un leve rastro del cuadro de diálogo de apertura cuando nuestro cronómetro marcó la imagen como lista. El tiempo de apertura podría ser hasta unos 53 ms más corto, y la nota de PhotoCraft podría entonces ser una B. Medimos la exportación a PNG y el guardado del PSD con capas desde que se ejecutó el comando hasta el último cambio en el archivo, sin contar la introducción de la ruta ni la comprobación de estabilidad de cinco segundos. Inspeccionamos personalmente cada imagen terminada antes de consultar los tiempos y verificamos cada píxel del PNG, la vista previa del PSD y las tres capas. Aún no hemos terminado de medir Photoshop para esta comparación."
+      "h": "6d8f76062226",
+      "t": "El 26 de diciembre de 2026 ejecutamos Compositor 1.9.5 (compilación 91) como aplicación de Mac y PhotoCraft 0.24.6 para la web en Google Chrome 159.0.8154.113 en el mismo Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 26.6.2, pantalla de 1920 × 1080). Ambas aplicaciones se ejecutaron sin conexión en sesiones separadas en el mismo Mac, sin alternar. No hemos cronometrado Compositor 2.1.1, la versión usada para algunas comprobaciones de funciones en esta página. Tras practicar, cada aplicación ejecutó tres rondas contadas sobre un PSD RGB sintético sin comprimir de 8192 × 6144 (604 MB) con tres capas rasterizadas opacas de 8 bits, y cuenta el tiempo intermedio de cada tarea. Dejamos la ventana de Carpeta en el mismo estado inicial antes de cada ronda de PhotoCraft. Abrir corrió desde confirmar el archivo en el selector hasta el último redibujado visible del lienzo y un clic en la capa central para confirmar que el editor respondía, incluido el aviso de confirmación de memoria de PhotoCraft. PhotoCraft obtuvo 74,66, justo por debajo del umbral de 75 para la B. En Compositor, un leve rastro del diálogo de apertura seguía desvaneciéndose cuando nuestro temporizador dio la imagen por lista. Su tiempo de apertura puede ser hasta unos 53 ms demasiado corto, y la calificación de PhotoCraft podría entonces ser una B. La exportación a PNG y el guardado de PSD con capas corrieron desde el comando hasta el último cambio de archivo, excluyendo la introducción de la ruta y la comprobación de estabilidad de cinco segundos. Inspeccionamos cada imagen terminada nosotros mismos antes de abrir los tiempos y verificamos cada píxel en el PNG, la vista previa del PSD y las tres capas. Eran capas de imagen simples, así que la prueba no dice nada sobre mantener editables el texto, las máscaras o los efectos. Todavía no hemos terminado de cronometrar Photoshop para esta comparativa."
     },
     "orig:photoshop:perf.limits": {
       "h": "98038099b289",
@@ -651,6 +651,66 @@
     "gr:alternatives/photoshop:Compositor:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Muy pocas opiniones"
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "¿Puedo devolver un PSD de PhotoCraft a alguien que usa Photoshop?"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**Sí, para la revisión que probamos.** En la aplicación de Mac de PhotoCraft, cambiamos el nombre de la ciudad en un cartel y guardamos un PSD. Photoshop siguió pudiendo editar el texto. Si tu cliente necesita sustituir una foto dentro de un Smart Object, pruébalo por separado antes de comprometerte con el cambio."
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "Lee nuestro análisis de PhotoCraft"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "¿Hay algún editor gratuito que haga todo lo que hace Photoshop?"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**Ni PhotoCraft ni Compositor cubren todos los flujos de trabajo de Photoshop.** Por ejemplo, PhotoCraft no puede ejecutar paneles UXP de Photoshop, y Compositor convierte los Smart Objects importados en píxeles. Si dependes de un complemento concreto o de una maqueta reutilizable, eso es lo primero que debes comprobar."
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "Comparar funciones de edición"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "¿Puedo seguir editando un titular de Compositor en Photoshop?"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**Guarda el proyecto .comp para futuras revisiones.** Compositor exporta el texto como píxeles en un PSD. Si alguien de tu equipo necesita reescribir el titular en Photoshop, conserva una versión de Photoshop con una capa de texto editable."
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "Lee nuestro análisis de Compositor"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "¿Por qué mi PSD se ve distinto si todas las capas siguen ahí?"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "El editor puede conservar una capa mientras **dibuja sus efectos de forma distinta**. Vimos esto con patrones y ajustes de color. Compara un PNG exportado con el original antes de acoplar un archivo o enviarlo a imprenta."
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "Inspeccionar las diferencias de píxeles"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "¿Puedo reutilizar mis acciones de Photoshop en PhotoCraft?"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**Algunas acciones necesitan cambios.** PhotoCraft se detiene en un paso que no puede ejecutar y nombra ese paso. Prueba tu acción en una copia de una foto antes de aplicarla a toda una sesión."
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "Comprobar la compatibilidad de acciones"
     }
   }
 }

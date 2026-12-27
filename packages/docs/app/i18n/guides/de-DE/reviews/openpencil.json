@@ -13,8 +13,8 @@
       "t": "Sie müssen nur eine Überschrift ändern. **Was ändert sich sonst noch**, wenn die Datei wieder in Figma geöffnet wird?"
     },
     "rev:openpencil:choice": {
-      "h": "476a80ef216b",
-      "t": "Eine kostenlose Open-Source-Alternative zu Figma zum Prüfen und Bearbeiten von Figma-Dateien"
+      "h": "d9247935ae5d",
+      "t": "Eine kostenlose Open-Source-Alternative zu Figma zum Bearbeiten von .fig-Dateien"
     },
     "rev:openpencil:reason": {
       "h": "345214d188ce",
@@ -29,8 +29,8 @@
       "t": "**Die Ebenen links und die Auswahloptionen rechts kommen Ihnen sicher bekannt vor.** Sie können vorhandene Stile wiederverwenden und Variablen für Farben und Größen festlegen, aber keine neuen Text- oder Farbstile erstellen."
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "Wählen Sie eine Überschrift aus, um Größe, Zeilenhöhe und Farbe zu sehen. OpenPencil zeigt Design JSX, während Figma CSS anzeigt."
+      "h": "1602a135469e",
+      "t": "Wähle Text aus, um Größe, Zeilenhöhe und Farbe zu sehen. OpenPencil zeigt Design JSX, wo Figma CSS anzeigt."
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -89,16 +89,16 @@
       "t": "**Der Aufbau eines Designsystems erfordert zusätzliche Arbeit.** Sie können Text nicht designweit ersetzen, keine neuen Text- und Farbstile erstellen und sich nicht mit Figma-Bibliotheken verbinden."
     },
     "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Eine frei erfundene Wochenend-Fährkarte in OpenPencil. Wenn Sie das orange Boarding-Abzeichen auswählen und neben Fill auf das Plus klicken, wird eine graue Füllung hinzugefügt, die das Orange verdeckt. Mit Undo im Menü Edit kommt das Orange zurück."
+      "h": "8def77b8f98f",
+      "t": "Ausgewählter Text unter der Überschrift in IT-Wallet. OpenPencil warnt, dass fünf Schriftschnitte nicht verfügbar sind oder ersetzt wurden."
     },
     "rev:openpencil:slides[0].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "Eine frei erfundene Wochenend-Fährkarte in OpenPencil. Wenn Sie das orange Boarding-Abzeichen auswählen und neben Fill auf das Plus klicken, wird eine graue Füllung hinzugefügt, die das Orange verdeckt. Mit Undo im Menü Edit kommt das Orange zurück."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "128fbccdb97e",
-      "t": "OpenPencil mit drei Designs nebeneinander auf der Arbeitsfläche: ein Ausstellungsprogramm, ein Poster und eine Eintrittskarte, alle mit Hokusais Druck vom Berg Fuji. Der optionale Mod Export sets fügt rechts die Schaltflächen PNG 1×, 2×, 3× und SVG hinzu."
+      "h": "0bf34024dfb1",
+      "t": "Eine fiktive Weekend-Fährkarte in OpenPencil. Wenn man das orangefarbene Boarding-Badge auswählt und auf das Plus neben Fill klickt, wird eine graue Füllung hinzugefügt, die das Orange überdeckt. Rückgängig im Menü Bearbeiten bringt das Orange zurück."
     },
     "rev:openpencil:perf": {
       "h": "366dd32ef431",
@@ -193,8 +193,8 @@
       "t": "19 von 20 stimmten in Figma überein"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "Figma hat alle 20 Kopien von OpenPencil auf dem Mac geöffnet. 19 davon stimmten bis auf unsere Bearbeitung überein. Alle 11 Designs, die wir beim Öffnen beurteilen konnten, sahen in OpenPencil anders aus. Bei einem weiteren Design kam es in der Linux-App zu einer Zeitüberschreitung."
+      "h": "8f286b965fc4",
+      "t": "Figma öffnete alle 20 Kopien aus der Mac-App, und **19 stimmten bis auf unsere Bearbeitung überein**. Alle 11 Designs, die wir beim Öffnen beurteilen konnten, sahen in OpenPencil anders aus, und ein weiteres Design lief in der Linux-App in ein Timeout."
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -481,8 +481,8 @@
       "t": "Für Figma-KI gilt ein Credit-Limit. Laut Dokumentation bietet OpenPencil einen KI-Chat, den wir nicht ausprobiert haben."
     },
     "rev:openpencil:note:own-ai": {
-      "h": "47ca2206415e",
-      "t": "OpenPencil funktioniert mit einem kostenpflichtigen KI-Konto, das Sie selbst haben, oder mit Ihrem ChatGPT-Tarif in der Desktop-App. Wir konnten nicht bestätigen, ob Figma mit Ihrem eigenen KI-Konto funktioniert."
+      "h": "eba281177578",
+      "t": "OpenPencil funktioniert mit einem eigenen bezahlten KI-Konto oder deinem ChatGPT-Tarif in der Desktop-App. Figma nennt KI-Modelle und Credit-Limits, aber auf den von uns geprüften Seiten steht nicht, ob du dein eigenes KI-Konto verbinden kannst."
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -589,12 +589,40 @@
       "t": "Zu wenige Berichte"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "Lokal ausgeführt öffnete und duplizierte Agent-Native Design unser großes Design. Für den PNG-Export ist jedoch eine zusätzliche Browserkomponente nötig, die in unserer Einrichtung nicht enthalten war. Um es mit FigCraft und OpenPencil vergleichen zu können, benötigen wir alle drei Vorgänge. Daher haben wir es nicht gemessen."
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design exportierte unser Testbild, aber beim Duplizieren von 70 Objekten wurden einige Kopien nicht gespeichert (58 von 70 im ersten Versuch, 57 im zweiten). Damit blieben nur zwei Aufgaben zum Vergleich, und für eine Geschwindigkeitsnote sind drei nötig."
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "f83d298e6751",
+      "t": "Nicht bewertet"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet von Designers Italia"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "Eine fiktive Weekend-Fährkarte in OpenPencil. Wenn man das orangefarbene Boarding-Badge auswählt und auf das Plus neben Fill klickt, wird eine graue Füllung hinzugefügt, die das Orange überdeckt. Rückgängig im Menü Bearbeiten bringt das Orange zurück."
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil mit drei Designs nebeneinander auf der Arbeitsfläche: ein Ausstellungsprogramm, ein Plakat und ein Ticket, alle mit Hokusais Druck des Mount Fuji. Der optionale Mod Export sets fügt rechts den Button PNG 1×, 2×, 3× und SVG hinzu."
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "Ich nutze OpenPencil als direkten Ersatz für Figma und für meine Zwecke funktioniert es gut."
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "Ich habe OpenPencil ausprobiert, es fühlt sich sehr träge an und lenkt für meinen Zweck insgesamt zu sehr ab."
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design Forum, 2026"
     }
   }
 }

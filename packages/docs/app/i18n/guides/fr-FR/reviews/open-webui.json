@@ -13,8 +13,8 @@
       "t": "En quittant le chat hébergé d’OpenAI, vous prenez en charge **l’ordinateur sur lequel il fonctionne, le modèle choisi et les frais éventuels**. La recherche sur le Web, la génération d’images et l’accès mobile dépendent aussi de votre configuration."
     },
     "rev:open-webui:choice": {
-      "h": "2b86dea2d16d",
-      "t": "Une application de chat pour choisir vos propres modèles"
+      "h": "6e2460da6b68",
+      "t": "Une alternative gratuite à ChatGPT où vous choisissez le modèle"
     },
     "rev:open-webui:reason": {
       "h": "614c8d92cfcc",

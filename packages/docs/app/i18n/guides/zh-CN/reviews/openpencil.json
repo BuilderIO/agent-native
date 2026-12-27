@@ -13,8 +13,8 @@
       "t": "你只想改一个标题。文件返回 Figma 后，**还会有哪些内容发生变化**？"
     },
     "rev:openpencil:choice": {
-      "h": "476a80ef216b",
-      "t": "一款用于查看和编辑 Figma 文件的免费开源替代应用"
+      "h": "d9247935ae5d",
+      "t": "一款免费开源的 Figma 替代品，支持编辑 .fig 文件"
     },
     "rev:openpencil:reason": {
       "h": "345214d188ce",
@@ -29,8 +29,8 @@
       "t": "**左侧的图层和右侧的选择设置会让您感到熟悉。**您可以重复使用现有样式并为颜色和尺寸设置变量，但无法创建新的文本或颜色样式。"
     },
     "rev:openpencil:result": {
-      "h": "2051408745b5",
-      "t": "选择一个标题，即可查看其字号、行高和颜色。在 Figma 中显示的是 CSS，在 OpenPencil 中显示的是 Design JSX。"
+      "h": "1602a135469e",
+      "t": "选中文本即可查看其字号、行高和颜色。在 Figma 显示 CSS 的地方，OpenPencil 显示的是 Design JSX。"
     },
     "rev:openpencil:snag": {
       "h": "399fa9787c01",
@@ -89,16 +89,16 @@
       "t": "**搭建设计系统需要额外投入。**您无法在整个设计中替换文本、创建新的文本和颜色样式，也无法连接到 Figma 的库。"
     },
     "rev:openpencil:slides[0].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中一张虚构的 Weekend 渡轮卡片。选中橙色的 Boarding 徽标并点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。使用 Edit 菜单中的 Undo 可恢复橙色。"
+      "h": "8def77b8f98f",
+      "t": "在 IT-Wallet 中选中了标题下方的文本。OpenPencil 提示有五种字体样式不可用或已被替换。"
     },
     "rev:openpencil:slides[0].clip.alt": {
       "h": "0bf34024dfb1",
       "t": "OpenPencil 中一张虚构的 Weekend 渡轮卡片。选中橙色的 Boarding 徽标并点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。使用 Edit 菜单中的 Undo 可恢复橙色。"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "128fbccdb97e",
-      "t": "画布上并排放着 OpenPencil 中的三个设计：一份展览节目单、一张海报和一张门票，三者都展示了葛饰北斋的富士山版画。可选的 Export sets 模组会在右侧添加 PNG 1×、2×、3× 和 SVG 按钮。"
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 中虚构的 Weekend ferry 卡片。选中橙色的 Boarding 徽章并点击 Fill 旁的加号，会添加一个覆盖橙色的灰色填充。在 Edit 菜单中执行 Undo 可恢复橙色。"
     },
     "rev:openpencil:perf": {
       "h": "366dd32ef431",
@@ -193,8 +193,8 @@
       "t": "20 份中有 19 份在 Figma 中一致"
     },
     "rev:openpencil:compat.table.row[0].c[1]": {
-      "h": "71d1cfb7c6e9",
-      "t": "Figma 在 Mac 上打开了来自 OpenPencil 的全部 20 份副本，其中 19 份除了我们的编辑外都一致。我们能判断的 11 个设计在 OpenPencil 中打开后看起来都不一样，另一个设计在 Linux 应用中超时。"
+      "h": "8f286b965fc4",
+      "t": "Figma 打开了 Mac 应用导出的全部 20 个副本，其中 **19 个除我们的编辑外均完全一致**。在 OpenPencil 中打开时，我们能够判断的 11 个设计全部看起来与原版不同，另有 1 个设计在 Linux 应用中超时。"
     },
     "rev:openpencil:compat.table.row[1].c[0]": {
       "h": "5af8de185be2",
@@ -481,8 +481,8 @@
       "t": "Figma 的 AI 有额度限制。OpenPencil 的文档提到了 AI 聊天功能，我们尚未试用。"
     },
     "rev:openpencil:note:own-ai": {
-      "h": "47ca2206415e",
-      "t": "OpenPencil 可搭配您自己的付费 AI 账号使用，也可在桌面应用中搭配您的 ChatGPT 套餐使用。我们无法确认 Figma 是否支持搭配您自己的 AI 账号使用。"
+      "h": "eba281177578",
+      "t": "OpenPencil 支持使用你自己的付费 AI 账号，或在桌面端应用中使用你的 ChatGPT 套餐。Figma 列出了 AI 模型和额度限制，但我们查看的页面并未说明是否可以连接你自己的 AI 账号。"
     },
     "rev:openpencil:note:own-files": {
       "h": "ed4f5b1d82a2",
@@ -589,12 +589,40 @@
       "t": "报告太少"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.s": {
-      "h": "aa305bf95450",
-      "t": "在本地运行时，Agent-Native Design 能打开并复制我们的大型设计，但导出 PNG 需要额外的浏览器组件，而我们的环境没有安装该组件。要与 FigCraft 和 OpenPencil 进行比较，我们需要完成全部三项任务，因此没有为它计时。"
+      "h": "14c0a670aa49",
+      "t": "Agent-Native Design 导出了我们的测试图片，但在复制 70 个对象时，部分副本未能保存（第一次尝试保存了 70 个中的 58 个，第二次保存了 57 个）。这导致只剩下两项任务可供对比，而速度评分需要三项。"
     },
     "gr:reviews/openpencil:Agent-Native Design:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet，作者 Designers Italia"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "0bf34024dfb1",
+      "t": "OpenPencil 中虚构的 Weekend ferry 卡片。选中橙色的 Boarding 徽章并点击 Fill 旁的加号，会添加一个覆盖橙色的灰色填充。在 Edit 菜单中执行 Undo 可恢复橙色。"
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil 画布上并排放置着三个设计：一份展览手册、一张海报和一张门票，均展示葛饰北斋的富士山版画。右侧的 PNG 1×、2×、3× 和 SVG 按钮由可选的 Export sets 模块提供。"
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "我一直把 OpenPencil 当作 Figma 的直接替代品来用，完全能满足我的需求。"
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "我试用了 openpencil，感觉非常卡顿，整体上也容易让人分心，不太适合我的使用场景。"
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "Open Source Design 论坛，2026 年"
     }
   }
 }

@@ -9,8 +9,8 @@
       "t": "Dezembro de 2026 · Shotcut 26.11.15 para Mac, Windows e Linux"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "Uma alternativa gratuita e de código aberto ao Premiere Pro para vídeos simples"
+      "h": "57d26b7f4a24",
+      "t": "Uma alternativa gratuita ao Adobe Premiere Pro para edições simples"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**Você vai reconhecer a linha do tempo, mas vai sentir falta de algumas ferramentas ao redor dela.** O Shotcut tem faixas empilhadas, cortes, marcadores e muitos atalhos comuns, incluindo J, K e L para reproduzir e I e O para marcar um clipe.\n\n**O Shotcut usa filtros para tudo, desde aproximar a imagem até corrigir cores e limpar a voz.** Um título pode ser um filtro aplicado a um clipe ou um clipe de texto separado, e há uma pequena biblioteca com alguns textos animados."
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**Você vê uma imagem por vez.** O Premiere Pro pode mostrar o clipe original e a edição final lado a lado, mas no Shotcut você alterna entre eles.\n\nVocê pode salvar o layout do seu espaço de trabalho."
+      "h": "50e96b11338b",
+      "t": "**Você vê uma imagem por vez.** O Premiere Pro pode mostrar o clipe original e a edição finalizada lado a lado, mas no Shotcut você alterna entre eles. Você pode salvar seu próprio layout de espaço de trabalho."
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na prévia e títulos, filmagens e música na linha do tempo"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "O Shotcut rastreia um ponto em um clipe fictício de inspeção de balsa na prévia."
+      "h": "63db6670c378",
+      "t": "Um filme de viagem aberto no Shotcut, com um filtro de contraste à esquerda, um fiorde nevado com o título Arctic Norway na pré-visualização e títulos, imagens e música na linha do tempo"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "O Shotcut rastreia um ponto em um clipe fictício de inspeção de balsa na prévia."
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Exportação vertical de quinze segundos de um clipe fictício de balsa no Shotcut."
+      "h": "97c5723802de",
+      "t": "Shotcut com suas ferramentas de cor ao lado de uma cachoeira congelada"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Exportação vertical de quinze segundos de um clipe fictício de balsa no Shotcut."
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut com as ferramentas de cor ao lado de uma cachoeira congelada"
+      "h": "e263fb3247cb",
+      "t": "Exportação vertical de quinze segundos no Shotcut de um clipe fictício de balsa."
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "Nenhum registro público"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Cronometramos apenas duas etapas curtas no Premiere Pro, e uma avaliação precisa de três trabalhos compartilhados."
+      "h": "83a8b7a185cb",
+      "t": "O Premiere Pro 27.0.1 não iniciava depois que negamos acesso às pastas Documents, Desktop e Downloads. Em um teste anterior, cronometramos apenas duas etapas pequenas, e uma nota exige três tarefas compartilhadas."
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
+      "h": "f83d298e6751",
+      "t": "Sem nota"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "um projeto vertical, com um clipe horizontal ampliado para preenchê-lo"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Exportação vertical de quinze segundos no Shotcut de um clipe fictício de balsa."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut rastreando um ponto em um clipe fictício de pesquisa de balsa pela pré-visualização."
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut rastreando um ponto em um clipe fictício de pesquisa de balsa pela pré-visualização."
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "Não só foi perfeitamente estável, como também proporcionou uma excelente experiência de edição em 1080p60fps."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Loja de apps do Linux, abril de 2026"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "Quando você tenta reproduzir um clipe com texto ou algum efeito aplicado, ele fica borrado, o áudio distorce e engasga, tornando a reprodução um tormento."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Loja de apps do Linux, abril de 2026"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "O Shotcut funcionou bem no meu Macbook Pro 2014"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "Congelamentos e travamentos frequentes!"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Loja de apps do Linux, maio de 2026"
     }
   }
 }

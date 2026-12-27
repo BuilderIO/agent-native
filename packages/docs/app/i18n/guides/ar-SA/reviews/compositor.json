@@ -1,16 +1,16 @@
 {
   "units": {
     "rev:compositor:title": {
-      "h": "480afb1cb765",
-      "t": "مراجعة Compositor: محرر صور مجاني لأجهزة Mac مقارنةً بـ Photoshop"
+      "h": "4e7e038a1c4c",
+      "t": "مراجعة Compositor 2027: هل يمكنه استبدال Photoshop؟"
     },
     "rev:compositor:desc": {
       "h": "4d008dba801d",
       "t": "يناسب Compositor من لديهم جهاز Mac أحدث ويريدون محرر صور بسيطًا ويشاركون الصور النهائية غالبًا. احتفظوا بـ Photoshop إذا كنتم تتبادلون ملفات PSD ذات الطبقات."
     },
     "rev:compositor:edition": {
-      "h": "9aadc6b94d87",
-      "t": "اختُبر في ديسمبر 2026 · Compositor 2.1.1، مع بعض الفحوصات على الإصدار 1.9.5 · Apple silicon، وmacOS 26 أو أحدث"
+      "h": "eb94f945afd4",
+      "t": "تمت المراجعة في ديسمبر 2026 · معالجات Apple silicon، نظام macOS 26 أو أحدث"
     },
     "rev:compositor:v.intro": {
       "h": "e0c9a210c64f",
@@ -41,12 +41,12 @@
       "t": "**قد يكون جهاز Mac لديكم قديمًا جدًا.** يتطلب Compositor معالج Apple silicon ونظام macOS 26 أو أحدث، ولا يتوفر إصدار رسمي منه لنظامي Windows أو Linux. إذا لم يكن جهازكم مدعومًا، فإن PhotoCraft مجاني ويتوفر بإصدار ويب."
     },
     "rev:compositor:choice": {
-      "h": "53a8384295ae",
-      "t": "بديل مجاني ومفتوح المصدر لـ Photoshop على Mac"
+      "h": "8b24839d118a",
+      "t": "بديل مجاني ومفتوح المصدر لبرنامج Photoshop"
     },
     "rev:compositor:reason": {
-      "h": "bcc662e7dd48",
-      "t": "يعتمد Compositor أسلوبًا أقرب إلى تطبيقات Mac. ستحتاجون إلى تعلّم أقل حول لوحة الرسم، وتبقى النصوص والصور سهلة التعديل في مشاريعه. يتطلب Apple silicon ونظام macOS 26 أو أحدث."
+      "h": "0114cd63a590",
+      "t": "يحافظ Compositor على مساحة العمل خالية من الفوضى ويبقي النص في مشاريعه الخاصة قابلاً للتعديل. ستحتاج إلى معالج Apple silicon ونظام macOS 26 أو أحدث."
     },
     "rev:compositor:win.alt": {
       "h": "1c11885b5099",

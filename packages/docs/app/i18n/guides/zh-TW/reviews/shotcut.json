@@ -9,8 +9,8 @@
       "t": "2026 年 12 月 · Shotcut 26.11.15，適用於 Mac、Windows 和 Linux"
     },
     "rev:shotcut:choice": {
-      "h": "c4e2582b56eb",
-      "t": "適合簡單影片的免費開放原始碼 Premiere Pro 替代品"
+      "h": "57d26b7f4a24",
+      "t": "適合簡單剪輯的免費 Adobe Premiere Pro 替代方案"
     },
     "rev:shotcut:reason": {
       "h": "7c4714ca791b",
@@ -25,8 +25,8 @@
       "t": "**您會熟悉時間軸，但會少了周邊的一些工具。** Shotcut 有堆疊式軌道、修剪、標記，以及許多常用快捷鍵，包括用 J、K 和 L 播放，以及用 I 和 O 標記片段。\n\n**Shotcut 用濾鏡處理各種工作，從放大畫面、校正色彩到清理人聲都能做到。** 標題可以是套用在片段上的濾鏡，也可以是獨立的文字片段；另外還有一個小型素材庫，提供一些動態文字。"
     },
     "rev:shotcut:result": {
-      "h": "b82018596ab6",
-      "t": "**您一次只能看一個畫面。**Premiere Pro 可以並排顯示原始片段和完成的剪輯，但在 Shotcut 中，您得在兩者之間切換。\n\n您可以儲存自己的工作區配置。"
+      "h": "50e96b11338b",
+      "t": "**您一次只能看到一個畫面。**Premiere Pro 可以並排顯示原始片段與完成的剪輯畫面，但在 Shotcut 中您必須在兩者之間切換。您可以儲存自己的工作區版面配置。"
     },
     "rev:shotcut:snag": {
       "h": "77bbf34ac876",
@@ -85,24 +85,24 @@
       "t": "Shotcut 中開啟的旅遊影片，左側套用了對比濾鏡；預覽畫面顯示覆有標題 Arctic Norway 的雪地峽灣；時間軸上有標題、影片素材和音樂"
     },
     "rev:shotcut:slides[0].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut 在預覽畫面中追蹤一段虛構渡輪勘查片段中的一個點。"
+      "h": "63db6670c378",
+      "t": "在 Shotcut 中開啟的旅遊影片，左側為對比度濾鏡，預覽畫面為帶有 Arctic Norway 標題的雪白峽灣，時間軸上則有標題、影片與音樂"
     },
     "rev:shotcut:slides[0].clip.alt": {
       "h": "13a1e61f106b",
       "t": "Shotcut 在預覽畫面中追蹤一段虛構渡輪勘查片段中的一個點。"
     },
     "rev:shotcut:slides[1].alt": {
-      "h": "e263fb3247cb",
-      "t": "Shotcut 匯出一段 15 秒的虛構渡輪直式影片。"
+      "h": "97c5723802de",
+      "t": "Shotcut 的色彩工具並排於結冰瀑布畫面旁"
     },
     "rev:shotcut:slides[1].clip.alt": {
       "h": "e263fb3247cb",
       "t": "Shotcut 匯出一段 15 秒的虛構渡輪直式影片。"
     },
     "rev:shotcut:slides[2].alt": {
-      "h": "97c5723802de",
-      "t": "Shotcut 的調色工具，旁邊是結冰的瀑布"
+      "h": "e263fb3247cb",
+      "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
     },
     "rev:shotcut:slides[2].credit.text": {
       "h": "4af16dbcf78f",
@@ -673,12 +673,12 @@
       "t": "沒有公開紀錄"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "我們只在 Premiere Pro 計時了兩個小步驟，而評級需要三項共同工作。"
+      "h": "83a8b7a185cb",
+      "t": "在我們拒絕 Premiere Pro 27.0.1 存取「文件」、「桌面」與「下載」資料夾後，它便無法啟動。在較早的測試中我們只計時了兩個小步驟，而評等需要三項共同作業。"
     },
     "gr:reviews/shotcut:Premiere Pro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "f83d298e6751",
+      "t": "未評等"
     },
     "gr:reviews/shotcut:Shotcut:Performance.s": {
       "h": "cb8df975949b",
@@ -695,6 +695,62 @@
     "rev:shotcut:story:vertical.b[5].img[0].detail": {
       "h": "0d676b1c21f4",
       "t": "一個直式專案，其中放大了一段橫式片段，讓畫面填滿專案"
+    },
+    "rev:shotcut:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "e263fb3247cb",
+      "t": "Shotcut 匯出的 15 秒直式自製渡輪片段。"
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut 在預覽畫面中追蹤自製渡輪調查片段上的一個點。"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "13a1e61f106b",
+      "t": "Shotcut 在預覽畫面中追蹤自製渡輪調查片段上的一個點。"
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "不僅完全穩定，在 1080p60fps 下也是非常出色的剪輯體驗。"
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 應用程式商店, 2026 年 4 月"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "當你嘗試播放帶有文字或效果的片段時，畫面會變模糊、音訊會失真，而且還會卡頓，讓播放變成一件苦差事。"
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Linux 應用程式商店, 2026 年 4 月"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut 在我的 2014 年款 Macbook Pro 上運作得很好"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "頻繁凍結和當機！"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 應用程式商店, 2026 年 5 月"
     }
   }
 }

@@ -257,12 +257,12 @@
       "t": "FilmCraft est un éditeur gratuit avec une timeline et une table de mixage dans le style de Premiere, **idéal pour les vidéos courtes que vous terminerez vous-même**. Il ne peut pas ouvrir les projets Premiere."
     },
     "alt:premiere-pro:app:filmcraft.slides[0].alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 pour Mac avec son projet de démonstration intégré. En faisant glisser la tête de lecture, l’aperçu passe d’un coucher de soleil sur l’océan à une aurore boréale, puis revient au coucher de soleil."
+      "h": "56b74a853c7b",
+      "t": "FilmCraft avec son Demo Project intégré ouvert sur une timeline. Un volet fluide montre le plan Neon_Loop sélectionné avec ses propriétés ouvertes à droite et raccourci par le bord droit sur la piste vidéo V1 et la piste audio A1."
     },
     "alt:premiere-pro:app:filmcraft.slides[0].clip.alt": {
-      "h": "338b69e00516",
-      "t": "FilmCraft 0.21.1 pour Mac avec son projet de démonstration intégré. En faisant glisser la tête de lecture, l’aperçu passe d’un coucher de soleil sur l’océan à une aurore boréale, puis revient au coucher de soleil."
+      "h": "56b74a853c7b",
+      "t": "FilmCraft avec son Demo Project intégré ouvert sur une timeline. Un volet fluide montre le plan Neon_Loop sélectionné avec ses propriétés ouvertes à droite et raccourci par le bord droit sur la piste vidéo V1 et la piste audio A1."
     },
     "alt:premiere-pro:app:filmcraft.slides[1].alt": {
       "h": "3e57a138fa6b",
@@ -409,16 +409,16 @@
       "t": "Shotcut est **fait pour les nouveaux projets plutôt que les anciens**, car il n’a pu importer ni nos projets Premiere ni une timeline modifiable."
     },
     "alt:premiere-pro:app:shotcut.rev.good[0]": {
-      "h": "6b0d2def8125",
-      "t": "**Il accepte des séquences variées sans étape d’importation.** Shotcut prend en charge un large éventail de formats audio et vidéo, et vous pouvez mélanger les tailles et les fréquences d’images sur une seule timeline."
+      "h": "3ef3b56ce1f4",
+      "t": "**Commencez à monter sans étape d'importation.** Shotcut accepte un large éventail de formats audio et vidéo, et vous pouvez mélanger les tailles et les fréquences d'images sur une même timeline."
     },
     "alt:premiere-pro:app:shotcut.rev.good[1]": {
       "h": "2e33fd6fe3e9",
       "t": "**Les sous-titres ne nécessitent aucun logiciel supplémentaire.** Vous téléchargez un modèle de reconnaissance vocale dans Shotcut, une méthode plus simple que la configuration Python de Kdenlive. Nous ne l’avons pas essayé."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[0]": {
-      "h": "7b66cd93d23b",
-      "t": "**Les tâches simples demandent un peu d’apprentissage.** Le texte, la taille et la position sont tous gérés par des filtres, et un avis indique qu’il faut un peu de temps pour les maîtriser. Son auteur conseille de chercher rapidement sur YouTube des explications pour des tâches comme le floutage d’un visage."
+      "h": "41a0b5aa6a25",
+      "t": "**Le texte, la taille et la position sont tous des filtres.** Un testeur indique que cela demande un peu d'apprentissage et suggère une recherche rapide sur YouTube pour des tâches comme flouter un visage."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
       "h": "e0bdf42616f8",
@@ -909,8 +909,8 @@
       "t": "Aucune donnée publique"
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.s": {
-      "h": "3c9499cd5b83",
-      "t": "Nous avons chronométré seulement deux petites étapes dans Premiere Pro, et il en faut trois communes pour attribuer une note."
+      "h": "83a8b7a185cb",
+      "t": "Premiere Pro 27.0.1 n'a pas démarré après que nous lui avons refusé l'accès aux dossiers Documents, Bureau et Téléchargements. Lors d'un test précédent, nous n'avions chronométré que deux petites étapes, et une note exige trois tâches communes."
     },
     "gr:alternatives/premiere-pro:Premiere Pro:Performance.st": {
       "h": "f83d298e6751",
@@ -945,8 +945,8 @@
       "t": "**Si vous filmez avec plusieurs caméras, écartez d’abord Shotcut.** Nous n’y avons trouvé aucun outil multicaméra, alors que les trois autres en ont un.\n\nPour les sous-titres, c’est l’inverse. Shotcut peut les créer à partir de la parole dans l’application, Kdenlive nécessite d’abord Python et FilmCraft a besoin du texte que vous lui fournissez."
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "92ebba701391",
-      "t": "Une autre raison est de rester sur DaVinci Resolve Studio, car FilmCraft **n’est pas aussi avancé** que son application sœur Photocraft."
+      "h": "90018ef24921",
+      "t": "Un autre reste sur DaVinci Resolve Studio parce que FilmCraft **n'est pas aussi avancé** que son application sœur PhotoCraft."
     }
   }
 }
