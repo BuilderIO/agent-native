@@ -71,7 +71,7 @@ export const rustyfiles: AppGuide = {
           app: "ZIP made in RustyFiles",
           cells: [
             { status: "partial", text: "Linked files left out" },
-            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs does the same.",
+            "RustyFiles left out a linked file without warning, and a program in the same ZIP wouldn’t run after unpacking.\n\nThe version Agent-Native installs has the same code for skipping links.",
           ],
         },
         {
@@ -193,7 +193,7 @@ export const rustyfiles: AppGuide = {
         },
         {
           text: [
-            "**Use another tool to pack up an app or a code project.** A ZIP made in RustyFiles can leave out a linked file, with no warning. A program in the archive wouldn’t run after unpacking.",
+            "**Use another tool to pack up an app or a code project.** A ZIP made in RustyFiles can leave out a linked file without warning, and a bundled program can fail to run after unpacking (ours wouldn’t).",
           ],
         },
         {
