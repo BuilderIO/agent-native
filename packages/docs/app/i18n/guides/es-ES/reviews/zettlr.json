@@ -205,8 +205,8 @@
       "t": "¿Puedo enlazar y buscar mis notas en Zettlr?"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "52db1479c6f3",
-      "t": "**Sí, y es ideal para notas relacionadas entre sí.** Una búsqueda abarca toda una carpeta y muestra las palabras que rodean cada resultado.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[nombre de la nota]], además de un mapa que muestra cómo se conectan las notas.\n\nTambién puede abrir una carpeta de Obsidian.\n\n**Compruebe los nombres enlazados al exportar.** De forma predeterminada, Zettlr los elimina por completo, así que una frase que use el nombre de una nota puede acabar con un hueco.\n\n“Unlink internal links” elimina solo los corchetes. No lo hemos probado.\n\n**Cierre un archivo antes de cambiarlo en otro sitio.** Si modifica un archivo en otro programa mientras está abierto en Zettlr (Linux), el texto antiguo permanece en pantalla hasta que vuelve a abrirlo.\n\nUna persona dice que Zettlr “siempre se bloquea” cuando ocurre esto."
+      "h": "a51495d2f67c",
+      "t": "**Sí, y es ideal para notas relacionadas entre sí.** Una sola búsqueda abarca toda una carpeta y muestra las palabras que rodean cada coincidencia.\n\nTypora también busca en una carpeta. Zettlr añade etiquetas, una lista de notas relacionadas y enlaces escritos como [[note name]], con un mapa de las conexiones entre las notas. También puede abrir una carpeta de Obsidian.\n\n**Compruebe los nombres enlazados al exportar.** De forma predeterminada, Zettlr los elimina por completo, así que una frase que use el nombre de una nota puede quedar con un hueco.\n\n“Unlink internal links” solo elimina los corchetes. No lo hemos probado.\n\n**Cierre un archivo antes de modificarlo en otro sitio.** Si cambia un archivo en otro programa mientras está abierto en Zettlr (Linux), el texto antiguo permanece en pantalla hasta que vuelva a abrirlo. Una persona comenta que Zettlr “siempre se bloquea” cuando ocurre esto."
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "7aa92377f0e7",
@@ -265,8 +265,8 @@
       "t": "¿Qué debería configurar antes de empezar un borrador largo?"
     },
     "rev:zettlr:story:learning-zettlr.body": {
-      "h": "97a6f4930c92",
-      "t": "**Active primero el guardado automático.** Viene desactivado y, en dos ocasiones en Linux, perdimos una frase nueva al forzar el cierre de Zettlr.\n\nDurante nuestra prueba en Linux no se cerró inesperadamente por sí solo. Una persona usuaria de Mac informó de nueve cierres inesperados en las versiones 4.7 y 4.8, algunos a los 15 minutos de abrir la app.\n\nLos dos últimos, en octubre de 2026, ocurrieron al escribir en un capítulo con unas 300 imágenes. El informe sigue abierto.\n\n**Pruebe un capítulo en el formato que vaya a entregar.** Las guías de Zettlr indican que una página web, un documento de Word o un PDF sencillo no requieren software adicional.\n\nPara un PDF maquetado como un artículo impreso, normalmente necesitará un programa gratuito llamado LaTeX."
+      "h": "f5838b2125a9",
+      "t": "**Active primero el guardado automático.** Está desactivado al principio y, en Linux, perdimos una frase nueva en dos ocasiones al forzar el cierre de Zettlr.\n\nDurante nuestra prueba en Linux no se bloqueó por sí solo. Una persona usuaria de Mac informó de nueve bloqueos en las versiones 4.7 y 4.8, algunos en los 15 minutos posteriores a abrir la app.\n\nLos dos últimos, en octubre de 2026, ocurrieron mientras escribía en un capítulo con unas 300 imágenes. El informe sigue abierto.\n\n**Pruebe un capítulo en el formato que vaya a entregar.** Para una página web, un documento de Word o un PDF sencillo no hace falta ningún programa adicional.\n\nPara crear un PDF con el diseño de un artículo impreso, normalmente necesitará un programa gratuito llamado LaTeX."
     },
     "rev:zettlr:story:learning-zettlr.img[0].alt": {
       "h": "73aebc2b5b4d",
@@ -345,8 +345,8 @@
       "t": "**Escribir una tesis.** Una persona usó Zettlr para toda su tesis de máster. Otra se pasó desde Typora y le gustó que Zettlr fuera gratis y de código abierto."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "a709e091b704",
-      "t": "**Mantener actualizados los archivos abiertos.** Una persona informa de bloqueos cuando otro programa modifica un archivo abierto. Una persona que llevaba años usándolo se pasó a Obsidian."
+      "h": "390723bef95d",
+      "t": "**Mantener actualizados los archivos abiertos.** Una persona informa de bloqueos cuando otro programa modifica un archivo abierto. Otra, que usa Flatpak en Linux, necesitó otra herramienta para abrir carpetas fuera de Documents."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",
@@ -373,12 +373,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:zettlr:rep:fb[0].q[3].text": {
-      "h": "1107b8ad7c0e",
-      "t": "Usé mucho Zettlr durante unos años, pero desde entonces me he pasado a Obsidian y no he mirado atrás."
+      "h": "079b6a7c29a0",
+      "t": "Mi única queja era no poder abrir otros directorios aparte de /Documents. Pero aprendí que se puede conceder acceso con Flatseal."
     },
     "rev:zettlr:rep:fb[0].q[3].source": {
-      "h": "1a76160646cb",
-      "t": "Hacker News, 2024"
+      "h": "1c9d72f0579f",
+      "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
       "h": "dd263e30ba6f",

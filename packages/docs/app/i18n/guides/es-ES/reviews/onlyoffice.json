@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE te permite editar archivos de Word sin conexión y gratis. Comprobamos qué pasó con los saltos de página, los comentarios y el control de cambios al guardar una copia para alguien que usa Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "3d3fe077377b",
-      "t": "ONLYOFFICE es una suite ofimática gratuita que abre documentos de Word sin conexión. Cuando 2 revisores comentan un borrador, **cada comentario debe seguir asociado al pasaje correcto**."
+      "h": "c662472a7cbf",
+      "t": "Cuando dos revisores hacen comentarios en un borrador, **cada comentario debe permanecer junto al pasaje correspondiente**. ¿Qué ocurre al volver a abrir el documento en Word?"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",
@@ -417,8 +417,8 @@
       "t": "**A la gente le gusta cómo gestiona los archivos de Word.** Una persona edita un currículum en las dos aplicaciones y no nota diferencias de formato."
     },
     "rev:onlyoffice:rep:fb[1].miss": {
-      "h": "d5c649c24b75",
-      "t": "**Es importante que el control de cambios sea fiable.** Una persona cuenta que su equipo se fue hace unos años después de perder varios días de trabajo."
+      "h": "46d084d6680a",
+      "t": "**Es importante que el seguimiento de cambios sea fiable.** Una persona cuenta que su equipo se fue hace unos años tras perder varios días de trabajo. Otra notó un retraso al escribir."
     },
     "rev:onlyoffice:rep:fb[1].q[0].text": {
       "h": "6f61e63a9cee",
@@ -435,6 +435,22 @@
     "rev:onlyoffice:rep:fb[1].q[1].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].text": {
+      "h": "f153abc16674",
+      "t": "Al escribir hay cierto retraso. No es muy grande, pero, viniendo de usar MS Word, se nota mucho y me quita las ganas de usar solo OnlyOffice."
+    },
+    "rev:onlyoffice:rep:fb[1].q[2].source": {
+      "h": "82debee20cbd",
+      "t": "Foro de ONLYOFFICE, 2026"
+    },
+    "rev:onlyoffice:note:word-files": {
+      "h": "99224435edcc",
+      "t": "Ambos pueden abrir, editar y guardar archivos .docx."
+    },
+    "rev:onlyoffice:note:print": {
+      "h": "f83e328188d0",
+      "t": "En las ventanas de impresión de ambos podemos elegir un rango de páginas. No imprimimos desde ninguna de las dos aplicaciones."
     },
     "rev:onlyoffice:note:mail-merge": {
       "h": "cb7f72d7ba38",
