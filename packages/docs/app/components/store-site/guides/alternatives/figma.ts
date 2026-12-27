@@ -17,9 +17,10 @@ const designDocs = "https://www.agent-native.com/docs/template-design-features";
 
 export const figmaAlternatives: AlternativesGuide = {
   slug: "figma",
-  lead: "The prototype looks ready. Then a teammate asks for **an editable Figma file** and a button that updates across every screen.",
+  keepAppOrder: true,
+  lead: "Your team’s buttons, layouts and prototypes are all in Figma. If you switch to a free design tool, **how much of that work comes with you?**",
   overview:
-    "Agent-Native Design turns a description into a working web page. We haven’t tried building one for this guide.",
+    "FigCraft and OpenPencil let you start with a Figma file. Agent-Native Design starts with a description of the page you want to build.",
   original: {
     intro:
       "You can share a link to the design so **everyone works in the same file**.",

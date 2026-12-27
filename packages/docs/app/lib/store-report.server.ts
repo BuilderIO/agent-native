@@ -498,7 +498,10 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
   };
   if (review) return { rows, fieldwork, grid, original, originalScores };
   // These types are written out because RankingRows comes from this function.
-  const order: string[] = scoreOrder(guide.slug, rows);
+  const copy = alternativesGuide(guide.slug);
+  const order: string[] = copy?.keepAppOrder
+    ? Object.keys(copy.apps)
+    : scoreOrder(guide.slug, rows);
   const arranged: Fieldwork | undefined =
     fieldwork && inOrder(fieldwork, rows, order);
   const place = (id: string) => {

@@ -636,5 +636,11 @@ it("emphasizes exact words and favors a second source for the other viewpoint", 
   expect(visible[0]?.querySelector("a")?.className).toContain(
     "b-text-secondary",
   );
+  const link = visible[0]?.querySelector("a");
+  expect(link?.textContent).toBe("source");
+  expect(link?.title).toBe(first.source);
+  expect(link?.getAttribute("aria-label")).toContain(first.source);
+  expect(link?.href).toBe(first.url);
+  expect(link?.classList.contains("block")).toBe(false);
   expect(visible[1]?.textContent).toContain(other.text);
 });

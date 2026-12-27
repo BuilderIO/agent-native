@@ -61,7 +61,7 @@ it("groups public listings by product and keeps their canonical paths", () => {
     alternatives
       .find(({ slug }) => slug === "figma")
       ?.apps.map((app) => app.id),
-  ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
+  ).toEqual(["figcraft", "openpencil", "design"]);
   expect(alternativesForApp("code-server", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
   );
@@ -410,15 +410,19 @@ it("includes the editable drawing pairs in every translated edition and keeps th
   ).toEqual([]);
 });
 
-// oracle-change: FigCraft and OpenPencil now have measured Compatibility grades of 0, so Agent-Native Design (no Compatibility grade) leads the Figma guide.
-it("leads the Figma guide with Agent-Native Design, FigCraft’s mods and everyone’s price", async () => {
+// oracle-change: Lead with the two editors that open Figma files, regardless of scores.
+it("leads the Figma guide with FigCraft and OpenPencil before Agent-Native Design", async () => {
   const path = "/apps/alternatives/figma/";
   const page = await loader({
     params: { slug: "figma" },
     request: new Request(siteUrl + path),
   });
   if (!("title" in page)) throw new Error("Expected a comparison");
-  expect(page.items[0]?.path).toBe("/apps/store/design/");
+  expect(page.items.map((item) => item.path)).toEqual([
+    "/apps/store/figcraft/",
+    "/apps/store/openpencil/",
+    "/apps/store/design/",
+  ]);
   expect(
     page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
   ).toEqual(modsForApp("figcraft").map((m) => m.id));
@@ -436,6 +440,16 @@ it("leads the Figma guide with Agent-Native Design, FigCraft’s mods and everyo
     html.indexOf('id="matrix"'),
   );
   expect(html).toContain('href="/download/#store=app/figcraft"');
+  expect(html).toContain("how much of that work comes with you?");
+  const section =
+    html.split('id="option-figcraft"')[1]?.split('id="option-openpencil"')[0] ??
+    "";
+  expect(section).toMatch(
+    /href="\/apps\/reviews\/figcraft\/"[^>]*border-solid|border-solid[^>]*href="\/apps\/reviews\/figcraft\/"/,
+  );
+  expect(section.indexOf("/download/#store=app/figcraft")).toBeGreaterThan(
+    section.indexOf("Read our FigCraft review"),
+  );
   expect(markdown).toContain("/apps/store/figcraft/");
   for (const content of [html, markdown])
     expect(content).toContain("https://www.figma.com/pricing/");
