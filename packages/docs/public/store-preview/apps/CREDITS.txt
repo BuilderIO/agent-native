@@ -2779,6 +2779,10 @@ Clip of FilmCraft 0.21.1 for Mac, recorded by us on Dec 25, 2026. The poster is 
   /store-preview/guides/filmcraft/filmcraft-desktop-clip.mp4, filmcraft-desktop-clip.webp
   Recorded in the FilmCraft 0.21.1 Mac app using its built-in Demo Project (by the FilmCraft contributors, MIT or Apache-2.0, https://github.com/storytold/filmcraft).
 
+Clip of FilmCraft trimming a shot, recorded by us on Dec 26, 2026.
+  /store-preview/guides/filmcraft/filmcraft-trim-clip.mp4, filmcraft-trim-clip.webp
+  Recorded in the FilmCraft web edition (v0.2.2030, by the FilmCraft contributors, MIT or Apache-2.0, https://github.com/storytold/filmcraft) using its built-in Demo Project. Smooth wipe between matched before and after trim captures.
+
 Clip of StackEdit, recorded by us on Dec 25, 2026. The poster is the clip's first frame.
   /store-preview/apps/stackedit-clip.mp4, stackedit-clip.webp, stackedit-clip-640.webp, stackedit-clip-960.webp
   Recorded in StackEdit (Apache-2.0, https://github.com/benweet/stackedit) with our own made-up notes.

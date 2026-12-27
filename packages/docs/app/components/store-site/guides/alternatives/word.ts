@@ -424,7 +424,7 @@ export const wordAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Check the first page.** Several United Nations documents lost their letterhead or special first page in GenOffice’s PDFs.",
-          "**Check new edits before you share.** In a document with tracking on, a new edit was saved as ordinary text in the file we checked. A reviewer could miss it.",
+          "**Check scripted edits before you share.** When a script made the edit, GenOffice Docs saved it as ordinary text even with tracking on. We haven’t checked typing in the window.",
           "**You can’t write in it together.** One person edits at a time. It keeps a copy before each change the assistant makes, but not of your own edits.",
         ],
         quotes: [
@@ -501,7 +501,7 @@ export const wordAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "11 of 12" },
             { status: "partial", text: "18 of 21" },
-            "In a separate document with tracking on, **a new edit was saved as ordinary text**. Several United Nations PDFs lost their letterhead.",
+            "When a script edited a document with tracking on, **it was saved as ordinary text** (we haven’t checked typing in the window). Several United Nations PDFs lost their letterhead.",
           ],
         },
       ],

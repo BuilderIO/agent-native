@@ -171,9 +171,16 @@ export function TimingSection({
         <h2 className="m-0 text-2xl font-medium tracking-tight">{heading}</h2>
         <Grade value={score ?? null} />
       </div>
-      <p className="my-4 lg:max-w-[75%] leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={summary} />
-      </p>
+      <div className="my-4 grid max-w-[68ch] gap-3 leading-relaxed text-[var(--b-text-secondary)]">
+        {summary
+          .split("\n\n")
+          .filter(Boolean)
+          .map((paragraph, index) => (
+            <p key={index} className="m-0">
+              <Highlights text={paragraph} />
+            </p>
+          ))}
+      </div>
       {children}
       <details className="group border-t border-[var(--b-border-subtle)]">
         <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden py-4 text-sm">
