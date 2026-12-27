@@ -10,6 +10,7 @@ const source =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/musescore-lilypond/README.md";
 
 export const sibeliusTrial: Trial = {
+  fullGroup: true,
   platform: "linux",
   summary,
   method: method + " " + limits,
