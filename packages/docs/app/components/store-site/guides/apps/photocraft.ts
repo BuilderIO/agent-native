@@ -13,10 +13,10 @@ export const photocraft: AppGuide = {
   description:
     "PhotoCraft brings Photoshop’s layout, shortcuts and PSD workflow to a free early-alpha editor, without Photoshop plug-ins, Generative Fill or clean one-click cutouts.",
   intro:
-    "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
+    "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
   verdict: {
     intro:
-      "PhotoCraft is a free editor for layered photos and graphics. **Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
+      "**Can you hand a PSD back to a client** with the text, cutouts and effects ready for another revision?",
     good: [
       "**A teammate can still edit simple text in Photoshop.** The city name we changed on a poster stayed editable when we sent the PSD back.",
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
