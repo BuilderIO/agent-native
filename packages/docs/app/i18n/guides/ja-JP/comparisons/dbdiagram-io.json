@@ -701,8 +701,12 @@
       "t": "dbdiagram.ioはオンラインでサインアウトした状態でテストしました。保存したダイアグラムを貼り戻しました。一方、drawDBはローカルで実行され、自動的に復元されました。"
     },
     "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "1c96cbdaded0",
-      "t": "メインのテーブルでは、2,000テーブルのダイアグラムでChartDBと別にテストしたdrawDBの結果を使用しています。"
+      "h": "e7e76734d663",
+      "t": "この評価は、1,600テーブルでdrawDBとdbdiagram.ioを比較したものです。dbdiagram.ioはオンラインで動作したため保存した図を貼り直す必要があり、drawDBはローカルで動作して自動的に復元しました。"
+    },
+    "cmp:dbdiagram-io:speed[drawDB]": {
+      "h": "e7e76734d663",
+      "t": "この評価は、1,600テーブルでdrawDBとdbdiagram.ioを比較したものです。dbdiagram.ioはオンラインで動作したため保存した図を貼り直す必要があり、drawDBはローカルで動作して自動的に復元しました。"
     }
   }
 }

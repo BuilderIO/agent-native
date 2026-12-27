@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "हर काम के लिए तीन राउंड · 27 दिसंबर, 2026"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "यह ग्रेड एक ही Mac पर Agent-Native Calendar की स्थानीय कॉपी और ऑनलाइन Google Calendar की तुलना करता है। इसमें होस्टेड संस्करण शामिल नहीं है।"
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "यह ग्रेड एक ही Mac पर Agent-Native Calendar की स्थानीय कॉपी और ऑनलाइन Google Calendar की तुलना करता है। इसमें होस्टेड संस्करण शामिल नहीं है।"
     }
   }
 }

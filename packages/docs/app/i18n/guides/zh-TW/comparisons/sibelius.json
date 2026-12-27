@@ -641,8 +641,8 @@
       "t": "在 Mac 上編輯一份 1,920 小節的樂譜"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio 打開這份樂譜用了 1.94 秒，Sibelius First 用了 10.01 秒。Sibelius First 轉調它用了 2.52 秒，MuseScore Studio 用了 25.92 秒。在這項測試中，Sibelius First 得到 C 級，MuseScore Studio 得到 D 級。"
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio 打開這份樂譜用了 1.94 秒，Sibelius First 用了 10.01 秒。Sibelius First 轉調它用了 2.52 秒，MuseScore Studio 用了 25.92 秒。"
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

@@ -641,8 +641,8 @@
       "t": "Mac で 1,920 小節の楽譜を編集する"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio は楽譜を 1.94 秒で開きましたが、Sibelius First は 10.01 秒でした。Sibelius First はこれを 2.52 秒で移調しましたが、MuseScore Studio は 25.92 秒でした。このテストでは Sibelius First が C、MuseScore Studio が D でした。"
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio は楽譜を 1.94 秒で開きましたが、Sibelius First は 10.01 秒でした。Sibelius First はこれを 2.52 秒で移調しましたが、MuseScore Studio は 25.92 秒でした。"
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

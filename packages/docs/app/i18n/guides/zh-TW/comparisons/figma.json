@@ -541,8 +541,8 @@
       "t": "2026 年 12 月 26 日，我們在 Chrome 159 中本機執行 FigCraft 0.20.0 與 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加上 Design 用於 PNG 匯出的瀏覽器元件。時間不包含載入網頁應用程式。\n\n這是一份有 9,704 個圖層與 36 張圖片的設計。小型檔案感覺可能接近得多。我們採用每項工作的三個時間中間值，每項給予零點一秒寬限。Figma 不在此測試中。\n\n開啟從交出檔案計時，直到全部 70 個可見物件可見。我們計入等待 Design 的「適合畫面」、在 FigCraft 中關閉匯入報告，以及在 OpenPencil 中隱藏面板。FigCraft 圖片在開啟期間相隔最高 0.84 秒出現。以最早可能完成時間計算，三者評級不變。\n\n複製方面，我們先移除了五個隱藏物件，並解鎖其餘物件。我們從 Cmd+D 計時，直到副本繪出且可用，再檢查儲存檔案。Design 移動了檢視，將部分副本留在畫面外。我們以 2% 縮放重新開啟看板時，部分物件看起來空白，直到我們選取全部 140 個。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 與 57 個。新版本每次都儲存全部 70 個。Design 繪製完成時就已儲存全部 70 個副本；事後手動儲存，在 FigCraft 花另 7.5 秒，在 OpenPencil 花 14.2 秒，包括我們在儲存視窗中的選擇。\n\n匯出方面，我們計入等待匯出視窗與等待完成 PNG 的時間。OpenPencil 回報五款字型缺失或被替代。FigCraft 近似了部分線條樣式與濾鏡，且沒有繪出匯出圖框外兩個小光暈。"
     },
     "orig:figma:perf.limits": {
-      "h": "15537813d92d",
-      "t": "我們在同一台 Mac 上測試了一份設計。FigCraft 和 Agent-Native Design 在 Chrome 中本機執行，OpenPencil 則以 Mac 應用程式執行。Figma 的個別測試僅涵蓋檢視。"
+      "h": "f606ce34fe2e",
+      "t": "我們在同一台 Mac 上測試了一份設計。FigCraft 和 Agent-Native Design 在 Chrome 中本機執行，OpenPencil 則以 Mac 應用程式執行。Figma 的評分僅針對檢視。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -825,20 +825,24 @@
       "t": "僅檢視 · 在同一台 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
     },
     "cmp:figma:add[0].summary": {
-      "h": "108ae2d22962",
-      "t": "FigCraft 開啟同一份 59 頁的設計用了 1.92 秒，Figma 則用了 4.80 秒。Figma 是在未登入的狀態下於其線上 Community 預覽中執行，因此開啟時間包含網路等待時間。FigCraft 則是在測試用的 Mac 本身執行。我們僅量測檢視。"
+      "h": "7bb0a12614ee",
+      "t": "FigCraft 開啟同一份 59 頁的設計用了 1.92 秒，Figma 則用了 4.80 秒。Figma 是在未登入的狀態下於其線上 Community 預覽中執行，因此開啟時間包含網路等待時間。FigCraft 則是在測試用的 Mac 本身執行。此評分僅針對檢視。"
     },
     "cmp:figma:add[0].method": {
       "h": "7cf2d4129ffa",
       "t": "我們在搭載 16 GB 記憶體的 M4 Mac 上使用 Chrome 159 進行測試。我們關閉瀏覽器快取，開啟 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我們放入本機檔案，並關閉匯入報告。我們在四個對應頁面之間切換了 20 次，並對相同的色票進行了五次縮放。我們測量了 20 次頁面切換和 10 次縮放操作，直到畫布更新為止的時間。Figma 得到 74.89 分，略低於 B 級。每次排除一輪測試後，分數範圍為 74.28 到 75.31，屬於 C 級或 B 級。兩個應用程式對頁面的貼合方式不同。FigCraft 在各輪測試之間的頁面切換時間差異達 36%。我們保留了全部三輪的結果。"
     },
     "cmp:figma:add[0].gn[Figma]": {
-      "h": "c3d079113b73",
-      "t": "我們量測了在測試用 Mac 上的 FigCraft 中，以及在 Figma 未登入的線上預覽中，檢視同一份 59 頁檔案的時間。Figma 的開啟時間包含網路時間。我們未量測在 Figma 中編輯的時間。"
+      "h": "317fd94d50d9",
+      "t": "我們量測了在測試用 Mac 上的 FigCraft 中，以及在 Figma 未登入的線上預覽中，檢視同一份 59 頁檔案的時間。Figma 的開啟時間包含網路時間。其登入後的編輯時間不計入此評分。"
     },
     "cmp:figma:add[0].gn[FigCraft]": {
-      "h": "9d04688ddc8a",
-      "t": "FigCraft 保留其在個別編輯測試中的評級。"
+      "h": "1256d1b10d2d",
+      "t": "FigCraft 的評分針對檢視與 Figma 相同的檔案，不含編輯。OpenPencil 與 Agent-Native Design 依編輯表現評分。"
+    },
+    "cmp:figma:speed[FigCraft]": {
+      "h": "1256d1b10d2d",
+      "t": "FigCraft 的評分針對檢視與 Figma 相同的檔案，不含編輯。OpenPencil 與 Agent-Native Design 依編輯表現評分。"
     }
   }
 }

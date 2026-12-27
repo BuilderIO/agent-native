@@ -547,6 +547,14 @@
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "每项任务三轮 · 2026年12月27日"
+    },
+    "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "该评分在同一台 Mac 上比较 Agent-Native Calendar 的本地副本和在线的 Google Calendar，不涵盖托管版本。"
+    },
+    "cmp:google-calendar:speed[Agent-Native Calendar]": {
+      "h": "9dac0b175802",
+      "t": "该评分在同一台 Mac 上比较 Agent-Native Calendar 的本地副本和在线的 Google Calendar，不涵盖托管版本。"
     }
   }
 }

@@ -553,8 +553,8 @@
       "t": "Wir verwendeten synthetische 720p-Videos mit 30 Bildern pro Sekunde auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.3.1. Clips lief in Chrome 159, wobei Server und Speicher auf demselben Mac lagen. Für den einfachen Export verwendeten wir die integrierte Befehlszeile von Cap 0.7.1 auf Maximum und Export MP4 in Clips. Bei beiden maßen wir die Zeit, bis die neue Datei vollständig war. Beim Import maßen wir die Zeit, bis das erste Bild erschien. Für die dritte Aufgabe schnitten wir die ersten fünf Sekunden ab und exportierten die verbleibenden 15. In beiden Apps verwendeten wir eine stumme Audiospur, weil Clips ein Video ohne Audiospur nicht trimmen konnte. Wir haben diesen Fehler gemeldet. Der Export zählt bei zwei der drei Aufgaben. Selbst mit voller Punktzahl bei einer anderen dritten Aufgabe würde Clips höchstens 49.8 erreichen, also weiterhin ein D. Nach einer Übungsrunde wechselten wir die Reihenfolge ab und verwendeten den mittleren Wert. Der erste Export in Cap war langsam. Wir behielten alle vier Exporte pro App bei, einschließlich der Streuung von 74% bei den Zeiten von Cap, und alle drei Durchläufe für jede andere Aufgabe."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "f3f1e9405663",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Seine Hauptbewertung stammt aus der Videobearbeitung gegen Cap."
+      "h": "1cbb7bee517c",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Videobearbeitung im Vergleich mit Clips."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "e08b3e35c279",
@@ -601,12 +601,12 @@
       "t": "Wir haben beide Online-Dienste in Chrome 159 auf einem M4 Mac mit 16 GB und macOS 27.3 bei 650 Mbps Upload verwendet. Wir haben denselben Tab ohne Ton oder Kamera aufgenommen. Loom stellte uns automatisch eine Testversion bereit, und wir haben nur Funktionen des kostenlosen Tarifs verwendet. Wir haben von Share über den Countdown bis zum Start der Aufnahme, von Stop über Upload und Verarbeitung bis zum ersten sich bewegenden Frame und vom erneuten Öffnen in einem neuen Tab bis zur Wiedergabe gemessen. Wir haben abwechselnd die Reihenfolge geändert, welche App zuerst startete. Nach drei Runden erreichte Loom 97.5 Punkte (A) und Clips 72.1 Punkte (C). Wir haben zwei weitere Runden hinzugefügt, weil die Zeiten variierten. Looms Zeiten beim Stoppen variierten um 22.7%. Bei Clips betrug die Streuung 33.5% beim Starten, 17.0% beim Stoppen und 72.0% beim erneuten Öffnen (3.1 bis 5.6 Sekunden). Wenn man jeweils eine Runde auslässt, erreicht Clips 73.6 bis 77.1 Punkte und überschreitet damit die Grenze zwischen C und B. Für jede Aufgabe haben wir die mittlere Zeit aus allen fünf Runden verwendet."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "f3f1e9405663",
-      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Seine Hauptbewertung stammt aus der Videobearbeitung gegen Cap."
+      "h": "1cbb7bee517c",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Videobearbeitung im Vergleich mit Clips."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "3e548686dd9d",
-      "t": "Die Haupttabelle verwendet den separaten Test zur Videobearbeitung gegen Cap."
+      "h": "1cbb7bee517c",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Videobearbeitung im Vergleich mit Clips."
     },
     "cmp:loom:add[2].scope": {
       "h": "1b6639cec41b",
@@ -625,8 +625,12 @@
       "t": "Wir haben denselben animierten Beispielbericht in Chrome 159 auf einem M4 Mac mit 16 GB und macOS 26.6.2 aufgenommen, ohne Kamera oder Mikrofon. Wir haben von Share bis zum Start der Aufnahme gemessen, von Stop bis zum ersten sich bewegenden Frame und vom erneuten Öffnen in einem neuen Tab bis zur Wiedergabe. Wir haben abwechselnd die Reihenfolge geändert, welche App zuerst startete. Die mittlere der drei Läufe zählt. Die Zeiten variierten um weniger als 13 %. Wir haben während der automatischen Testphase von Loom nur Funktionen des kostenlosen Tarifs verwendet."
     },
     "cmp:loom:add[2].gn[Agent-Native Clips]": {
-      "h": "3e548686dd9d",
-      "t": "Die Haupttabelle verwendet den separaten Test zur Videobearbeitung gegen Cap."
+      "h": "0cee2afab961",
+      "t": "Die Haupttabelle zeigt die Note für die Aufnahme im Vergleich mit Loom."
+    },
+    "cmp:loom:speed[Agent-Native Clips]": {
+      "h": "1cbb7bee517c",
+      "t": "Clips ist von uns. Wir haben die beiden Online-Dienste verglichen. Looms Startzeit umfasst seinen Countdown. Clips erreichte 76.0 Punkte für die Aufnahme, nahe an der B/C-Grenze. Die Note von Cap bezieht sich auf die Videobearbeitung im Vergleich mit Clips."
     }
   }
 }

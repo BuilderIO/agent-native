@@ -1973,6 +1973,7 @@ it("counts AutoCAD’s and CADCraft’s speed in their Overall, with no note abo
 });
 
 it("pins every generated separate-tests note across comparisons and reviews and counts 3+ tests", () => {
+  // oracle-change: A test with the page’s own product now grades the apps in it, and each note says so.
   const expectedBySlug: Record<string, string> = {
     // oracle-change: Standalone code-server now has a separate result on Cursor.
     cursor:
@@ -1981,23 +1982,23 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     "vs-code":
       "We graded VS Code, Cursor and Zed together on December 27. Only VS Code (OSS) keeps its grade from December 24, when we used different files and jobs.",
     "ableton-live":
-      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
+      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
     // oracle-change: drawDB keeps its ChartDB grade and has a separate test with dbdiagram.io.
     "dbdiagram-io":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with ChartDB.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. drawDB appears in both tests; its grade comes from the one with dbdiagram.io.",
     dropbox:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Nextcloud was tested on Linux, Syncthing, Dropbox and Google Drive on a Mac. Syncthing ran in both, and its grade comes from the Mac.",
 
     // oracle-change: Open WebUI keeps the Jan result across both separate composer tests.
     // oracle-change: The Figma viewing result is distinct from the three editing grades.
     figma:
-      "Figma’s speed grade covers viewing in its signed-out online preview, including the network wait. FigCraft ran locally and keeps its grade from the separate editing test with OpenPencil and Agent-Native Design.",
+      "Figma’s and FigCraft’s speed grades cover viewing the same file, with Figma in its signed-out online preview, including the network wait. OpenPencil and Agent-Native Design were graded in a separate editing test.",
     chatgpt:
-      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with Jan.",
+      "Speed grades here come from three separate tests, so they can’t all be compared with each other. Open WebUI appears in more than one test; its grade comes from the one with ChatGPT.",
     // oracle-change: The two new Mac tests keep the Linux photo and Cap editing grades separate.
     "google-photos":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Ente Photos was tested on Linux, Google Photos and Immich on a Mac. Immich ran in both, and its grade comes from the Mac.",
-    loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Cap.",
+    loom: "Speed grades here come from three separate tests, so they can’t all be compared with each other. Agent-Native Clips appears in more than one test; its grade comes from the one with Loom.",
     amplitude:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Umami was tested on Linux, Amplitude and PostHog on a Mac. PostHog ran in both, and its grade comes from the Mac.",
     "after-effects":
@@ -2016,7 +2017,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Sibelius First was tested on a Mac, MuseScore Studio and LilyPond and Frescobaldi on Linux. MuseScore Studio ran in both, and its grade comes from Linux.",
     // oracle-change: Google Calendar was timed against Agent-Native Calendar, apart from the Thunderbird test.
     "google-calendar":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Thunderbird.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Agent-Native Calendar appears in both tests; its grade comes from the one with Google Calendar.",
     // oracle-change: The desktop comparison supplies OpenClaw’s grade alongside the separate Hermes terminal test.
     manus:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. OpenClaw appears in both tests; its grade comes from the one with Manus.",
@@ -2025,7 +2026,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Outlook and Thunderbird have grades from the Mac comparison. MailCraft’s grade comes from a separate Linux comparison with Thunderbird.",
     // oracle-change: OneNote was timed against NoteCraft on December 27, apart from the AFFiNE test.
     onenote:
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with AFFiNE.",
+      "Speed grades here come from two separate tests, so they can’t all be compared with each other. NoteCraft appears in both tests; its grade comes from the one with Microsoft OneNote.",
     // oracle-change: Vikunja now uses the network trial against Todoist.
     todoist:
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Vikunja appears in both tests; its grade comes from the one with Todoist.",
@@ -2048,7 +2049,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. DataGrip appears in both tests; its grade comes from the one with DBeaver.",
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     photoshop:
-      "Photoshop’s speed grade comes from a separate Mac test, where GIMP and PhotoCraft each got a C. GIMP’s grade here comes from a Linux test, and PhotoCraft’s from the Mac test against Compositor.",
+      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade only compares it with PhotoCraft, so don’t set it beside theirs.",
   };
   const actualBySlug: Record<string, string> = {};
   for (const guide of alternatives) {
@@ -2057,6 +2058,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     const note = separateTests(
       fieldwork.trial,
       fieldwork.additionalTrials ?? [],
+      fieldwork.trial.timedAs?.[guide.name] ?? guide.name,
     )?.sentence;
     if (!note) continue;
     actualBySlug[guide.slug] = note;

@@ -701,8 +701,12 @@
       "t": "我们在线测试了未登录的 dbdiagram.io，并将保存的图表重新粘贴进去，而 drawDB 在本地运行并会自动恢复图表。"
     },
     "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "1c96cbdaded0",
-      "t": "主表采用 drawDB 针对 ChartDB 的单独测试结果，该测试使用了 2,000 张表。"
+      "h": "e7e76734d663",
+      "t": "该评分用 1,600 张表比较 drawDB 和 dbdiagram.io。dbdiagram.io 在线运行，因此需要把保存的图表重新粘贴进去；drawDB 在本地运行，会自动恢复图表。"
+    },
+    "cmp:dbdiagram-io:speed[drawDB]": {
+      "h": "e7e76734d663",
+      "t": "该评分用 1,600 张表比较 drawDB 和 dbdiagram.io。dbdiagram.io 在线运行，因此需要把保存的图表重新粘贴进去；drawDB 在本地运行，会自动恢复图表。"
     }
   }
 }

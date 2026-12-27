@@ -641,8 +641,8 @@
       "t": "Mac에서 1,920마디 악보 편집하기"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "61b748941340",
-      "t": "MuseScore Studio는 악보를 1.94초 만에 열었고, Sibelius First는 10.01초가 걸렸습니다. Sibelius First는 2.52초 만에 조옮김한 반면, MuseScore Studio는 25.92초가 걸렸습니다. 이 테스트에서는 Sibelius First가 C등급, MuseScore Studio가 D등급을 받았습니다."
+      "h": "7db1ff5aca62",
+      "t": "MuseScore Studio는 악보를 1.94초 만에 열었고, Sibelius First는 10.01초가 걸렸습니다. Sibelius First는 2.52초 만에 조옮김한 반면, MuseScore Studio는 25.92초가 걸렸습니다."
     },
     "cmp:sibelius:add[0].method": {
       "h": "21a437174394",

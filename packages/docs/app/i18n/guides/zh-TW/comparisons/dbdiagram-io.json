@@ -701,8 +701,12 @@
       "t": "我們登出使用 dbdiagram.io 線上版並進行測試。我們把存好的圖表貼回，而 drawDB 則在本機執行並自動還原。"
     },
     "cmp:dbdiagram-io:add[0].gn[drawDB]": {
-      "h": "1c96cbdaded0",
-      "t": "主表採用 drawDB 與 ChartDB 以 2,000 張資料表進行的另一項獨立測試。"
+      "h": "e7e76734d663",
+      "t": "此評分以 1,600 個資料表比較 drawDB 與 dbdiagram.io。dbdiagram.io 在線上執行，因此需要把儲存的圖表重新貼上；drawDB 在本機執行，會自動還原圖表。"
+    },
+    "cmp:dbdiagram-io:speed[drawDB]": {
+      "h": "e7e76734d663",
+      "t": "此評分以 1,600 個資料表比較 drawDB 與 dbdiagram.io。dbdiagram.io 在線上執行，因此需要把儲存的圖表重新貼上；drawDB 在本機執行，會自動還原圖表。"
     }
   }
 }

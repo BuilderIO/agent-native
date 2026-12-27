@@ -244,7 +244,12 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(25.48958, 4);
+  // oracle-change: The Loom page and the Clips review grade Clips from the test with Loom.
+  expect(reviewReport(review).score.performance).toBeCloseTo(75.96607, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Agent-Native Clips")
+      ?.performance,
+  ).toBeCloseTo(75.96607, 4);
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
   expect(linux?.platform).toBe("linux");
   expect(linux?.graded).toBeFalsy();

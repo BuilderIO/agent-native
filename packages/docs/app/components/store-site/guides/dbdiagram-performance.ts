@@ -88,7 +88,7 @@ export const savedDiagramTrial: Trial = {
     "dbdiagram.io":
       "We tested dbdiagram.io online and signed out. We pasted the saved diagram back in, while drawDB ran locally and restored it automatically.",
     drawDB:
-      "The main table uses drawDB’s separate test against ChartDB with 2,000 tables.",
+      "This grade compares drawDB with dbdiagram.io on 1,600 tables. dbdiagram.io ran online, so its saved diagram had to be pasted back in, while drawDB ran locally and restored it automatically.",
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawdb-chartdb/saved-diagram.md",

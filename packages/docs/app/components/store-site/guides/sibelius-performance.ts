@@ -78,13 +78,15 @@ export const sibeliusPerformance = {
 };
 
 const macSummary =
-  "MuseScore Studio opened the score in 1.94 seconds against 10.01 for Sibelius First. Sibelius First transposed it in 2.52 seconds against 25.92 for MuseScore Studio. In this test Sibelius First earned a C and MuseScore Studio a D.";
+  "MuseScore Studio opened the score in 1.94 seconds against 10.01 for Sibelius First. Sibelius First transposed it in 2.52 seconds against 25.92 for MuseScore Studio.";
 export const sibeliusMacTrial: Trial = {
   summary: macSummary,
   graded: true,
   apart: true,
   fullGroup: true,
   platform: "mac",
+  // Sibelius First never finished pasting, so that job was swapped out.
+  awaitingJob: true,
   metric: "Editing a 1,920-bar score on a Mac",
   scope: "December 27, 2026 · Mac",
   method:

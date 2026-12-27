@@ -753,8 +753,8 @@
       "t": "Esta nota cubre la edición de un borrador frente a Open WebUI. La prueba de chats guardados con Jan utilizó un Mac distinto y tareas distintas."
     },
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "La nota de Open WebUI en la tabla principal procede de la prueba de chats guardados con Jan."
+      "h": "5ec5824b87f1",
+      "t": "Esta nota cubre la edición de un borrador frente a ChatGPT. La prueba de chats guardados con Jan usó otro Mac y otras tareas."
     },
     "cmp:chatgpt:add[1].scope": {
       "h": "5c96f4389fa9",
@@ -773,8 +773,12 @@
       "t": "Probamos el sitio web sin sesión iniciada frente a Open WebUI en ejecución en el mismo Mac. Esto mide la edición de un borrador, no la rapidez con la que llegan las respuestas."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "La tabla principal usa la prueba independiente de Open WebUI frente a Jan."
+      "h": "3f5382cf6fac",
+      "t": "La tabla principal utiliza la prueba independiente de Open WebUI frente a ChatGPT."
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "Esta nota cubre la edición de un borrador frente a ChatGPT. La prueba de chats guardados con Jan usó otro Mac y otras tareas."
     }
   }
 }

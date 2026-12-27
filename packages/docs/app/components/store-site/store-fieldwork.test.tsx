@@ -385,7 +385,8 @@ it("grades the three web editors together on the picture board", () => {
   ).toContain("560 pictures");
 });
 
-it.each(["miro", "lucidchart", "omnigraffle"])(
+// oracle-change: OmniGraffle now grades Excalidraw from the Mac test with both.
+it.each(["miro", "lucidchart"])(
   "keeps Excalidraw’s seating-chart speed on the %s guide",
   (slug) => {
     const guide = alternatives.find((page) => page.slug === slug);
@@ -458,7 +459,8 @@ it("keeps the saved diagram test separate from the ChartDB comparison", () => {
   );
   const speed = (id: string) => rows.find((row) => row.id === id)?.performance;
   const summary = fieldwork?.trial?.summary;
-  expect(speed("drawdb")).toBeCloseTo(68.2928, 2);
+  // oracle-change: drawDB takes its grade from the test with dbdiagram.io, the page’s own product.
+  expect(speed("drawdb")).toBeCloseTo(70.1221, 2);
   expect(speed("chartdb")).toBeCloseTo(55.6566, 2);
   expect(summary).toContain(
     "ChartDB was quicker only after importing the SQL file",
@@ -669,7 +671,8 @@ it("keeps Helio and openDAW MIDI grades separate from Live audio grades", () => 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   expect(speed("Helio")).toBeCloseTo(100, 2);
-  expect(speed("openDAW")).toBeCloseTo(4.76, 2);
+  // oracle-change: openDAW takes its grade from the test with Ableton Live, the page’s own product.
+  expect(speed("openDAW")).toBeCloseTo(19.42, 2);
   expect(fieldwork?.trial?.runs.map(({ tasks }) => tasks.length)).toEqual([
     3, 3,
   ]);
@@ -1648,9 +1651,10 @@ it("grades GIMP on the Photoshop page using three Linux jobs", () => {
     [9444.14, 10925.34],
     [8929.38, 19123.57],
   ]);
+  // oracle-change: The Linux rounds stay on record. The table takes GIMP’s grade from the test with Photoshop.
   expect(rows.find((row) => row.app === "GIMP")?.performance).toBeCloseTo(
-    100.0,
-    3,
+    55.22,
+    2,
   );
   expect(fieldwork?.trial?.unranked).not.toBe(true);
 });
@@ -1680,13 +1684,15 @@ it("grades Compositor and PhotoCraft on the Photoshop page using three Mac jobs"
     100.0,
     2,
   );
+  // oracle-change: PhotoCraft’s grade comes from the test with Photoshop.
   expect(rows.find((row) => row.app === "PhotoCraft")?.performance).toBeCloseTo(
-    74.66,
+    54.88,
     2,
   );
 });
 
-it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grades", () => {
+// oracle-change: The table takes GIMP’s and PhotoCraft’s grades from the test with Photoshop.
+it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
@@ -1706,8 +1712,8 @@ it("grades Photoshop in its own Mac test and keeps the GIMP and PhotoCraft grade
   }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
-  expect(speed("GIMP")).toBeCloseTo(100, 2);
-  expect(speed("PhotoCraft")).toBeCloseTo(74.66, 2);
+  expect(speed("GIMP")).toBeCloseTo(55.22, 2);
+  expect(speed("PhotoCraft")).toBeCloseTo(54.88, 2);
 });
 
 it("keeps launch and the excluded saves separate from the three-editor study", () => {

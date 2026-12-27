@@ -852,10 +852,6 @@
       "h": "2497bb486b07",
       "t": "24 de dezembro de 2026 · Cronometramos quatro tarefas no mesmo banco de dados MySQL 8.4.9: executar uma junção, carregar 50,000 linhas, exportar 2,000,000 linhas para CSV e listar 5,000 tabelas. Não cronometramos abrir os apps, digitar consultas, editar dados ou outros bancos de dados. TablePlus 27.6.0, em sua versão gratuita, e DBeaver 26.3.1 rodaram em um MacBook Pro com M2 Pro, 16 GB, macOS 26.5.2. Três rodadas, alternando quem ia primeiro. Cada tempo vai do nosso clique ou tecla até o resultado aparecer na tela, e para a exportação até o arquivo ficar completo. O TablePlus rodou em sua versão gratuita, que permite duas abas. Desativamos suas atualizações automáticas antes do teste. O TablePlus não tinha limite de linhas e o DBeaver foi configurado para carregar até 50,000 linhas. Os dois apps já estavam conectados ao banco de dados antes da tarefa que lista 5,000 tabelas. Escolher opções de exportação e digitar o nome do arquivo não entram nos tempos. Isso deixou de fora cerca de 9 segundos por exportação no TablePlus e cerca de 14 no DBeaver, incluindo nossas próprias verificações. A exportação termina quando o arquivo fica completo, não quando o app mostra sua mensagem. Os dois arquivos diferem em cerca de 2% de tamanho, porque o DBeaver coloca aspas em datas e nomes de colunas. Os dois tinham as 2,000,000 linhas corretas. Nas rodadas 2 e 3, uma cobertura nas nossas imagens de verificação escondeu uma pequena parte dos resultados do DBeaver, e o primeiro leitor de imagens não conseguiu decidir sobre duas imagens. Um segundo leitor as aceitou, como nossas regras permitem. Na prática, as imagens em torno do fim de uma tarefa do TablePlus estavam distantes demais. Repetimos a prática para essa tarefa, não as rodadas contadas. Verificamos apenas uma vez durante uma etapa."
     },
-    "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "154d9fde0a87",
-      "t": "A nota de velocidade do DBeaver vem do PostgreSQL, não destes tempos de MySQL."
-    },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
       "t": "O TablePlus é gratuito?"
