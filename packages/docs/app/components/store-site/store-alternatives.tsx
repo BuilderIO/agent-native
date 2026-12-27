@@ -772,7 +772,7 @@ function heroWindows({
       const opening = review && openingWindow(review);
       const copy = words.apps[app.id];
       const slides =
-        opening || withoutPictures(app.id) ? undefined : copy?.slides;
+        opening || withoutPictures(app.id) ? undefined : copy.slides;
       const first = slides?.[0];
       if (!opening && !first) continue;
       const clip = loop(app) ?? first?.clip;
@@ -780,11 +780,11 @@ function heroWindows({
         tour.length === 0 &&
         first &&
         !clip &&
-        !copy?.review?.clip &&
+        !copy.review?.clip &&
         !words.heroNote &&
-        !copy?.keepsWindow &&
+        !copy.keepsWindow &&
         words.outside?.some(({ id }) => id === app.id)
-          ? slides?.find(
+          ? slides.find(
               (slide) =>
                 !slide.clip &&
                 !slide.credit &&
