@@ -62,6 +62,9 @@ export const gimpTrial: Trial = {
   ],
 };
 
+const gimpMacTrialSummary =
+  "In a separate Mac test, GIMP saved a PNG faster and PhotoCraft resized the image faster. Opening covers only the wait from the final confirmation until the picture appeared. PhotoCraft already had the file by then. The main grades still use GIMP’s Linux test and PhotoCraft’s test against Compositor.";
+
 export const gimpMacTrial: Trial = {
   platform: "mac",
   graded: true,
@@ -69,8 +72,7 @@ export const gimpMacTrial: Trial = {
   fullGroup: true,
   metric: "GIMP and PhotoCraft on a Mac",
   scope: "Three rounds on one Mac · December 27, 2026",
-  summary:
-    "In a separate Mac test, GIMP saved a PNG faster and PhotoCraft resized the image faster. Opening covers only the wait from the final confirmation until the picture appeared. PhotoCraft already had the file by then. The main grades still use GIMP’s Linux test and PhotoCraft’s test against Compositor.",
+  summary: gimpMacTrialSummary,
   method:
     "We used GIMP 3.2.8 and the web edition of PhotoCraft 0.24.6 on an M4 Mac mini with 16 GB of memory and macOS 26.6.2. GIMP went first in rounds one and three. We used the same two-layer 7,680 × 5,760 PSD. Opening excluded PhotoCraft’s file handoff and memory warning. PNG timing ended at the last file change. All six exports matched the original pixel for pixel. All six resized files kept both layers at 3,840 × 2,880. The timer missed PhotoCraft’s second resize, so we repeated just that job in a fresh session.",
   source:

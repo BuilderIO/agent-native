@@ -79,6 +79,9 @@ export const typoraPerformance = {
   evidence: "How we timed it, and every run",
 };
 
+const typoraFollowUpSummary =
+  "In a separate three-round test, Zettlr cut and saved the book faster. Typora finished the HTML export sooner. When we pasted at the very end, Typora dropped a line break and the “# ” that marked a heading. We replaced that job in both apps with pasting over a selection. The main grades still use the six-round test.";
+
 export const typoraFollowUp: Trial = {
   platform: "mac",
   graded: true,
@@ -86,8 +89,7 @@ export const typoraFollowUp: Trial = {
   fullGroup: true,
   metric: "Typora and Zettlr with the same Markdown book",
   scope: "Three rounds on one Mac · December 27, 2026",
-  summary:
-    "In a separate three-round test, Zettlr cut and saved the book faster. Typora finished the HTML export sooner. When we pasted at the very end, Typora dropped a line break and the “# ” that marked a heading. We replaced that job in both apps with pasting over a selection. The main grades still use the six-round test.",
+  summary: typoraFollowUpSummary,
   method:
     "We used Typora 1.14.18 and Zettlr 4.11.1 on a Mac with the same 1,828,228-byte book. Zettlr’s copy also had a marker line. Typora went first in rounds one and three. We kept the cut results and replaced the short opening task with HTML export. Both apps had the same pause before Save, 250 ms after cutting and 300 ms after pasting. For HTML we timed from the final confirmation and checked the end of the file. Each measurement included a fixed one-second wait to make sure the app had finished. We subtracted it from both apps. File checks were about 12 ms apart.",
   source:
