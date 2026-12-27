@@ -845,7 +845,7 @@ gridcraft-compare-sheets-result-800.webp
 materialcraft-find-dead-ends.mp4
 materialcraft-find-dead-ends-result.webp
 materialcraft-find-dead-ends-result-800.webp
-  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) with the Find dead ends mod, using the built-in Atomic sample. The Trace impact mod is also listed in the Tools menu. We trimmed static pauses, sped it up and added the pointer.
+  Recorded in MaterialCraft 0.5.0 (MIT or Apache-2.0) web edition running the Find dead ends mod on the built-in Atomic sample graph. We captured it frame by frame and sped it up.
 
 opendaw-select-alternates.mp4
 opendaw-select-alternates-result.webp
