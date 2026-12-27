@@ -959,6 +959,26 @@
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "7beb122bac78",
       "t": "Nous avons mesuré l'application Mac de FilmCraft, et non la version web que Get installe."
+    },
+    "orig:premiere-pro:perf.summary": {
+      "h": "af5cc4a454eb",
+      "t": "FilmCraft a terminé les quatre tâches le plus rapidement au total. Nous avons chronométré son application Mac. Get installe son édition web."
+    },
+    "orig:premiere-pro:perf.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro a fait cinq manches et les trois autres éditeurs trois chacun. La note utilise le temps médian."
+    },
+    "orig:premiere-pro:perf.method": {
+      "h": "f02f551d60e1",
+      "t": "Nous avons chronométré les quatre éditeurs sur le même Mac, avec les mêmes clips, le 27 décembre 2026. Des modèles d’IA qui n’ont vu aucun temps ont vérifié où chaque étape se terminait. La quatrième manche de Premiere Pro s’est arrêtée après sa dernière étape chronométrée, et nous avons gardé ses temps. Premiere Pro a ouvert le projet en 1.5 seconde environ lors de deux manches et en 6 secondes environ lors des trois autres. Avec ses trois premières manches seulement, il obtiendrait C (62.0)."
+    },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "Nous avons utilisé les mêmes clips et les mêmes réglages de projet dans chaque monteur."
+    },
+    "orig:premiere-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Notre méthode de chronométrage et chaque essai"
     }
   }
 }

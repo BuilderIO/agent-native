@@ -691,6 +691,10 @@
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
       "t": "Open WebUI mit einem Teleskopbild, das an einen Chat angehängt ist, und der vom Modell vorgeschlagenen Galeriebezeichnung"
+    },
+    "rev:open-webui:perf": {
+      "h": "8e3ccacf37b7",
+      "t": "Die Geschwindigkeit misst, wie schnell du die App nutzen kannst. Sie misst nicht, wie schnell KI-Antworten eintreffen. Wir haben gemessen, wie lange es dauert, die App zum Tippen zu öffnen, einen langen gespeicherten Chat zu öffnen und zu einem anderen langen Chat zu wechseln. Wir haben dieselben synthetischen Konversationen auf einem Mac verwendet und die mittlere Zeit von drei Durchgängen genommen. Open WebUIs lokaler Server lief bereits, als wir Chrome gestartet haben. Mit Serverstart lag seine mediane Startzeit bei 5,51 Sekunden."
     }
   }
 }

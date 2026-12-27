@@ -647,6 +647,30 @@
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "رسم السرعة البياني مفتوح أسفل الخط الزمني."
+    },
+    "cmp:after-effects:trial.gn[HyperFrames]": {
+      "h": "68a6b232ced3",
+      "t": "قمنا بقياس التصيير مقابل EffectCraft على Linux. ولم يكن After Effects جزءا من ذلك الاختبار."
+    },
+    "cmp:after-effects:add[0].scope": {
+      "h": "8fec63f40577",
+      "t": "الوسيط من ثلاث جولات لكل مهمة · Linux · 27 ديسمبر 2026"
+    },
+    "cmp:after-effects:add[0].summary": {
+      "h": "050b70189613",
+      "t": "في اختبار تصيير منفصل على Linux مع NVIDIA L4، أنهى EffectCraft كل فيديو في 4.6 إلى 6.8 ثانية. واستغرق HyperFrames من 8 إلى 9.6 ثانية. واستخدم كل تطبيق جودته الافتراضية الخاصة، لذا اختلفت أحجام الملفات كثيرا. وكان الفيديو ذو الصور 9.2 MB في EffectCraft و3.4 MB في HyperFrames."
+    },
+    "cmp:after-effects:add[0].method": {
+      "h": "e01628a632c6",
+      "t": "أنشأنا المشاهد الصامتة الثلاثة نفسها التي تبلغ مدة كل منها عشر ثوان في كل تطبيق. وقمنا بقياس كل تصيير من بدء العملية حتى آخر كتابة إلى ملف H.264. وتناوبنا في أيهما يعمل أولا، بدءا بـ EffectCraft. واحتوت الفيديوهات الـ18 كلها على 250 إطارا بدقة 1920 × 1080 وبمعدل 25 إطارا في الثانية. واختار EffectCraft المعالج للنص وبطاقة الرسومات للمهمتين الأخريين. وتغطي هذه الدرجات التصيير فقط. وتأتي درجة EffectCraft مقابل After Effects من اختبار Mac المنفصل."
+    },
+    "cmp:after-effects:add[0].gn[HyperFrames]": {
+      "h": "e4088674f7ad",
+      "t": "قمنا بقياس التصيير فقط، مقابل EffectCraft على Linux مع NVIDIA L4. واستخدمت التطبيقات إعدادات جودة مختلفة."
+    },
+    "cmp:after-effects:add[0].gn[EffectCraft]": {
+      "h": "8f130b80446b",
+      "t": "تأتي درجة التصيير هذه منفصلة عن اختبار Mac مقابل After Effects."
     }
   }
 }

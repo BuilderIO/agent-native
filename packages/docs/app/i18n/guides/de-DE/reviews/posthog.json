@@ -461,8 +461,8 @@
       "t": "Amplitude und PostHog bieten Feature-Flags auch in ihren kostenlosen Tarifen."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**Formularfelder werden standardmäßig maskiert; anderer Seitentext kann sichtbar sein.** Sowohl PostHog als auch Amplitude maskieren standardmäßig, was Personen in Formulare eingeben, während anderer Text auf der Seite weiterhin erscheinen kann."
+      "h": "751eb493f03a",
+      "t": "Sowohl PostHog als auch Amplitude maskieren standardmäßig, was Menschen in Formulare tippen, während anderer Text auf der Seite weiterhin erscheinen kann."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

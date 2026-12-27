@@ -959,6 +959,26 @@
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "7beb122bac78",
       "t": "Wir haben die Mac-App von FilmCraft gemessen, nicht die Webedition, die Get installiert."
+    },
+    "orig:premiere-pro:perf.summary": {
+      "h": "af5cc4a454eb",
+      "t": "FilmCraft schloss die vier Aufgaben insgesamt am schnellsten ab. Wir haben seine Mac-App gemessen. Get installiert die Web-Edition."
+    },
+    "orig:premiere-pro:perf.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro lief fünf Runden, die drei anderen Editoren je drei. Für die Note zählt die mittlere Zeit."
+    },
+    "orig:premiere-pro:perf.method": {
+      "h": "f02f551d60e1",
+      "t": "Wir haben alle vier Editoren am 27. Dezember 2026 auf demselben Mac mit denselben Clips gemessen. KI-Modelle, die keine Zeiten sahen, haben geprüft, wo jeder Schritt endete. Die vierte Runde von Premiere Pro brach nach dem letzten gemessenen Schritt ab, und wir haben ihre Zeiten behalten. Premiere Pro öffnete das Projekt in zwei Runden in etwa 1,5 Sekunden und in den anderen drei in etwa 6 Sekunden. Nur mit den ersten drei Runden bekäme es C (62,0)."
+    },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "Wir haben in jedem Editor dieselben Clips und Projekteinstellungen verwendet."
+    },
+    "orig:premiere-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
     }
   }
 }

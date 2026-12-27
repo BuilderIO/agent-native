@@ -691,6 +691,10 @@
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
       "t": "Open WebUI con una imagen de un telescopio adjunta a un chat y la etiqueta de galería sugerida por el modelo"
+    },
+    "rev:open-webui:perf": {
+      "h": "8e3ccacf37b7",
+      "t": "La velocidad mide lo rápido que puedes usar la app. No mide lo rápido que llegan las respuestas de la IA. Cronometramos abrir la app para escribir, abrir un chat largo guardado y cambiar a otro chat largo. Usamos las mismas conversaciones sintéticas en un Mac y tomamos la mediana de tres ejecuciones. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciar también el servidor llevó su tiempo mediano de apertura a 5.51 segundos."
     }
   }
 }

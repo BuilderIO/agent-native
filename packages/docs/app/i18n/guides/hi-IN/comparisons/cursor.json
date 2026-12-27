@@ -137,8 +137,8 @@
       "t": "**आपके हाथों की आदत और एक्सटेंशन के लिए VS Code (OSS) पर जाना सबसे आसान है**, लेकिन Cursor जैसे AI टूल मिलने की उम्मीद रखने के बजाय अपने AI टूल जोड़ने की योजना बनाएँ।"
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**एक्सटेंशन कैटलॉग परिचित है।** Cursor और code-server दोनों Open VSX इस्तेमाल करते हैं, इसलिए पहले वहाँ अपने एक्सटेंशन खोजें। स्विच करने से पहले जाँचें कि वे VS Code (OSS) में काम करते हैं या नहीं।"
+      "h": "e9a9214d28cb",
+      "t": "**एक्सटेंशन कैटलॉग परिचित लगता है।** Cursor और code-server दोनों Open VSX इस्तेमाल करते हैं, और वहाँ सूचीबद्ध एक्सटेंशन फिर भी VS Code (OSS) में काम नहीं कर सकता।"
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "शॉर्टकटों पर Zed"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**पहले Open VSX में एक्सटेंशन जाँचें,** और जब तक आपके टूल मेल न खाएँ, पुराना एडिटर भी रखें।"
+      "h": "62260cb19a67",
+      "t": "**Open VSX हर Microsoft एक्सटेंशन की सूची नहीं देता।** Pylance, Live Share और Microsoft के C# और C++ टूल वहाँ गायब हैं।"
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "अब Cursor का नाम Grok Build है। इसे इस्तेमाल करने से पहले साइन इन करना पड़ता है, इसलिए हम इसका समय नहीं माप सके।"
+      "h": "4693b95c5b1d",
+      "t": "Cursor के Grok Build बनने के बाद से हमने उसका समय नहीं मापा है।"
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

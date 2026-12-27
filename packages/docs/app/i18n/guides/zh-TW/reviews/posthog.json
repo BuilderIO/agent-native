@@ -461,8 +461,8 @@
       "t": "Amplitude 和 PostHog 的免費方案都包含功能旗標。"
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**表單欄位預設會遮蔽；頁面其他文字可能會顯示。**PostHog 和 Amplitude 都預設遮蔽人們輸入表單的內容，而頁面其他文字仍可能出現。"
+      "h": "751eb493f03a",
+      "t": "PostHog 和 Amplitude 預設都會遮蔽使用者在表單中輸入的內容，但頁面上的其他文字仍可能出現。"
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

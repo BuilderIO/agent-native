@@ -41,8 +41,8 @@
       "t": "**O RustyFiles economiza uma etapa na hora de procurar um arquivo em um ZIP.** O Finder descompacta todo o arquivo quando você o abre. Com o RustyFiles, você pode navegar primeiro.\n\nEle também abre Smart Folders existentes. A versão para Mac ainda está em beta, e um ZIP criado por ele pode deixar arquivos vinculados de fora. Por isso, confira o que foi incluído antes de apagar os originais."
     },
     "rev:rustyfiles:takeaway": {
-      "h": "abd9fffba4cd",
-      "t": "**Instale o RustyFiles se você costuma organizar fotos entre pastas ou explorar arquivos ZIP.** Mantenha um backup e confira o que foi copiado antes de apagar os originais.\n\n**Continue usando o Finder se você depende do iCloud ou usa um Mac com uma versão anterior ao macOS 26.** Para apps e projetos de código, confira se o arquivo mantém os vínculos e permite executar os programas antes de compartilhá-lo."
+      "h": "203f6c90b9e3",
+      "t": "**Adicione o RustyFiles se você costuma organizar fotos entre pastas ou olhar dentro de arquivos ZIP.** Os ZIPs dele podem deixar de fora arquivos vinculados, então apps e projetos de código são mais seguros no Finder.\n\n**Fique no Finder se você depende do iCloud ou usa um Mac com qualquer versão anterior ao macOS 26.**"
     },
     "rev:rustyfiles:desc": {
       "h": "e289b6a879e2",
@@ -201,8 +201,8 @@
       "t": "Usando ao lado do Finder"
     },
     "rev:rustyfiles:compat.body": {
-      "h": "a41de15b4ea3",
-      "t": "**Mantenha um backup.** O app para Mac ainda está em beta e requer macOS 26 ou posterior."
+      "h": "09f249b97623",
+      "t": "**O app para Mac ainda está em beta e precisa do macOS 26 ou posterior.**"
     },
     "rev:rustyfiles:compat.evidence": {
       "h": "c91df2b7c053",
@@ -213,8 +213,8 @@
       "t": "O que você precisa"
     },
     "rev:rustyfiles:compat.table.takeaway": {
-      "h": "d4d2cdc55023",
-      "t": "**Confira o que foi incluído antes de apagar os originais.**"
+      "h": "e7de699ff058",
+      "t": "**Suas pastas são mantidas sem alterações, mas os ZIPs dele podem perder arquivos vinculados.**"
     },
     "rev:rustyfiles:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -293,8 +293,8 @@
       "t": "**Use outra ferramenta para empacotar um app ou um projeto de código.** Um ZIP criado no RustyFiles pode omitir um arquivo vinculado sem aviso, e um programa incluído pode falhar ao executar após a descompactação (o nosso falhou)."
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[3].t[0]": {
-      "h": "04ed03f7103f",
-      "t": "Teste uma cópia descompactada do seu próprio projeto antes de entregá-la."
+      "h": "c9d80da0b157",
+      "t": "**Uma cópia descompactada pode estar faltando arquivos vinculados.**"
     },
     "rev:rustyfiles:story:can-i-rename-many-files-at-once.heading": {
       "h": "63e2a395f52f",

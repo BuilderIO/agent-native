@@ -411,6 +411,30 @@
     "hl:hyperframes[1].source": {
       "h": "c96148755742",
       "t": "GitHub、2026、Linux 上"
+    },
+    "rev:hyperframes:perf": {
+      "h": "050b70189613",
+      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
+    },
+    "rev:hyperframes:perfText.summary": {
+      "h": "050b70189613",
+      "t": "NVIDIA L4を搭載したLinuxでの別なレンダリングテストでは、EffectCraftは各動画を4.6秒から6.8秒で完了しました。HyperFramesは8秒から9.6秒かかりました。各アプリはそれぞれのデフォルト品質を使用したため、ファイルサイズは大きく異なりました。画像付きの動画はEffectCraftで9.2 MB、HyperFramesで3.4 MBでした。"
+    },
+    "rev:hyperframes:perfText.scope": {
+      "h": "8fec63f40577",
+      "t": "作業ごとに3ラウンドの中央値 · Linux · 2026年12月27日"
+    },
+    "rev:hyperframes:perfText.method": {
+      "h": "50b4e7b474b3",
+      "t": "各アプリで同じ、音声のない10秒間のシーンを3つ作成しました。各レンダリングは、処理を開始してからH.264ファイルへの最後の書き込みまでを計測しました。最初に実行するアプリを交互にし、EffectCraftから始めました。18本すべての動画に、1920 × 1080、25フレーム/秒で250フレームが含まれていました。EffectCraftはテキストにプロセッサを、他の2つの作業にグラフィックスカードを選択しました。"
+    },
+    "rev:hyperframes:perfText.limits": {
+      "h": "f930884a7127",
+      "t": "これらのグレードはレンダリングのみを対象としています。After Effectsに対するEffectCraftのグレードは、別なMacテストに基づいています。"
+    },
+    "rev:hyperframes:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
     }
   }
 }

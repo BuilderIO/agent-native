@@ -411,6 +411,30 @@
     "hl:hyperframes[1].source": {
       "h": "c96148755742",
       "t": "GitHub, 2026, Linux에서"
+    },
+    "rev:hyperframes:perf": {
+      "h": "050b70189613",
+      "t": "Linux에서 NVIDIA L4를 사용한 별도의 렌더링 테스트에서는 EffectCraft가 각 영상을 4.6초에서 6.8초 만에 끝냈습니다. HyperFrames는 8초에서 9.6초가 걸렸습니다. 각 앱은 자체 기본 품질을 사용했기 때문에 파일 크기 차이가 크게 났습니다. 그림이 있는 영상은 EffectCraft에서 9.2 MB, HyperFrames에서 3.4 MB였습니다."
+    },
+    "rev:hyperframes:perfText.summary": {
+      "h": "050b70189613",
+      "t": "Linux에서 NVIDIA L4를 사용한 별도의 렌더링 테스트에서는 EffectCraft가 각 영상을 4.6초에서 6.8초 만에 끝냈습니다. HyperFrames는 8초에서 9.6초가 걸렸습니다. 각 앱은 자체 기본 품질을 사용했기 때문에 파일 크기 차이가 크게 났습니다. 그림이 있는 영상은 EffectCraft에서 9.2 MB, HyperFrames에서 3.4 MB였습니다."
+    },
+    "rev:hyperframes:perfText.scope": {
+      "h": "8fec63f40577",
+      "t": "작업당 세 번의 라운드 중앙값 · Linux · 2026년 12월 27일"
+    },
+    "rev:hyperframes:perfText.method": {
+      "h": "50b4e7b474b3",
+      "t": "각 앱에서 동일한 무음 10초짜리 장면 세 개를 만들었습니다. 프로세스를 시작하는 시점부터 H.264 파일에 대한 마지막 쓰기까지 각 렌더링 시간을 측정했습니다. 어느 앱을 먼저 실행할지 번갈아 했으며 EffectCraft부터 시작했습니다. 18개 영상 모두 1920 × 1080, 초당 25프레임으로 250프레임을 담고 있었습니다. EffectCraft는 텍스트에는 프로세서를, 나머지 두 작업에는 그래픽 카드를 선택했습니다."
+    },
+    "rev:hyperframes:perfText.limits": {
+      "h": "f930884a7127",
+      "t": "이 등급은 렌더링만을 대상으로 합니다. After Effects를 상대로 한 EffectCraft의 등급은 별도의 Mac 테스트에서 나온 것입니다."
+    },
+    "rev:hyperframes:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
     }
   }
 }

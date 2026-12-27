@@ -461,8 +461,8 @@
       "t": "Amplitude y PostHog incluyen indicadores de funciones en sus planes gratuitos."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**Los campos de formulario se ocultan por defecto; otro texto de la página puede verse.** Tanto PostHog como Amplitude ocultan por defecto lo que las personas escriben en los formularios, mientras que otro texto de la página aún puede aparecer."
+      "h": "751eb493f03a",
+      "t": "Tanto PostHog como Amplitude ocultan de forma predeterminada lo que la gente escribe en los formularios, aunque otros textos de la página aún pueden aparecer."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

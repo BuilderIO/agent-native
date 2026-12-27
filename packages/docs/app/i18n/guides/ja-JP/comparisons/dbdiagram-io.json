@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "レポート数が不足しています"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "dbdiagram.io では、説明対象のリンクされたテーブルの横に、データベーススキーマをコードとして表示します。"
     }
   }
 }

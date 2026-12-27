@@ -137,8 +137,8 @@
       "t": "**VS Code (OSS) 最容易沿用您的操作習慣和擴充功能**，但請預期要自行加入 AI 工具，而不是期待它提供 Cursor 的工具。"
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**擴充功能目錄很熟悉。**Cursor 和 code-server 都使用 Open VSX，所以請先去那裡找你的擴充功能。切換前，請確認它們能在 VS Code (OSS) 中運作。"
+      "h": "e9a9214d28cb",
+      "t": "**擴充功能目錄很熟悉。** Cursor 和 code-server 都使用 Open VSX，而在那裡列出的擴充功能仍可能無法在 VS Code (OSS) 中運作。"
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "Zed 關於快速鍵的說明"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**請先在 Open VSX 查看擴充功能，**並保留舊編輯器，直到找到相符的工具。"
+      "h": "62260cb19a67",
+      "t": "**Open VSX 沒有列出每個 Microsoft 擴充功能。** Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具在那裡都找不到。"
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "沒有公開紀錄"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 現在叫做 Grok Build，使用前必須登入，因此我們無法為它測量所需時間。"
+      "h": "4693b95c5b1d",
+      "t": "自從 Cursor 變成 Grok Build 之後，我們就沒有再為它計時了。"
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

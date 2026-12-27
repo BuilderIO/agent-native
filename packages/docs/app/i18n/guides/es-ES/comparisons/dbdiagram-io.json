@@ -711,6 +711,10 @@
     "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Demasiados pocos informes"
+    },
+    "orig:dbdiagram-io:win.alt": {
+      "h": "1f6d9d62d313",
+      "t": "dbdiagram.io muestra un esquema de base de datos como código junto a las tablas vinculadas que describe"
     }
   }
 }

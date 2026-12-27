@@ -461,8 +461,8 @@
       "t": "Amplitude et PostHog incluent des indicateurs de fonctionnalité dans leurs offres gratuites."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**Les champs de formulaire sont masqués par défaut ; d’autres textes de la page peuvent s’afficher.** PostHog et Amplitude masquent tous deux par défaut ce que les gens saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
+      "h": "751eb493f03a",
+      "t": "PostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

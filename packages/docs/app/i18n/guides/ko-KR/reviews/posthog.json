@@ -461,8 +461,8 @@
       "t": "Amplitude와 PostHog는 모두 무료 플랜에 기능 플래그를 포함합니다."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**양식 필드는 기본적으로 마스킹되지만 다른 페이지 텍스트는 표시될 수 있습니다.** PostHog와 Amplitude 모두 사람들이 양식에 입력한 내용은 기본적으로 마스킹하지만, 페이지의 다른 텍스트는 여전히 나타날 수 있습니다."
+      "h": "751eb493f03a",
+      "t": "PostHog와 Amplitude 모두 기본값으로 사람들이 양식에 입력한 내용을 가리지만, 페이지의 다른 텍스트는 여전히 나타날 수 있습니다."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

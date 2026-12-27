@@ -959,6 +959,26 @@
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "7beb122bac78",
       "t": "저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다."
+    },
+    "orig:premiere-pro:perf.summary": {
+      "h": "af5cc4a454eb",
+      "t": "FilmCraft가 네 가지 작업을 전체적으로 가장 빨리 끝냈습니다. 저희는 Mac 앱의 시간을 측정했습니다. Get은 웹 에디션을 설치합니다."
+    },
+    "orig:premiere-pro:perf.scope": {
+      "h": "eeb2145dde0d",
+      "t": "Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다."
+    },
+    "orig:premiere-pro:perf.method": {
+      "h": "f02f551d60e1",
+      "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다."
+    },
+    "orig:premiere-pro:perf.limits": {
+      "h": "b0c8521db851",
+      "t": "각 편집기에서 동일한 클립과 프로젝트 설정을 사용했습니다."
+    },
+    "orig:premiere-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방식과 모든 실행 결과"
     }
   }
 }

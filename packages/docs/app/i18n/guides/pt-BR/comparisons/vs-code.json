@@ -145,8 +145,8 @@
       "t": "**O acesso remoto exige configuração.** Se você hospedar o code-server por conta própria, precisa manter esse computador ligado e controlar quem pode se conectar."
     },
     "alt:vs-code:app:code-server.rev.bad[1]": {
-      "h": "e3833415a4be",
-      "t": "**Comece verificando suas extensões.** Encontramos Python e Jupyter no Open VSX, mas não estavam disponíveis o Pylance, o Live Share nem as ferramentas da Microsoft para C# e C++."
+      "h": "4b691a356557",
+      "t": "**Faltam no Open VSX algumas das extensões mais populares da Microsoft.** Pylance, Live Share e as ferramentas C# e C++ da Microsoft não estão listadas lá. Python e Jupyter estão."
     },
     "alt:vs-code:app:code-server.rev.bad[2]": {
       "h": "24cdcf774c58",
@@ -277,8 +277,8 @@
       "t": "**Suas extensões do VS Code ficam para trás.** As extensões do próprio Zed não podem adicionar um painel personalizado, então algumas delas nem podem ser recriadas nele."
     },
     "alt:vs-code:app:zed.rev.bad[1]": {
-      "h": "621d48399c34",
-      "t": "**Teste seu próprio projeto antes de trocar.** Um desenvolvedor Python continuou voltando ao PyCharm. Outra pessoa achou que o VS Code lidava melhor com um projeto grande em TypeScript."
+      "h": "37a144aaed54",
+      "t": "**Quem vem do PyCharm muitas vezes volta.** Um desenvolvedor Python continuou voltando ao PyCharm. Outro achou que o VS Code lidou melhor com um projeto grande em TypeScript."
     },
     "alt:vs-code:app:zed.rev.bad[2]": {
       "h": "661f39694cfc",
@@ -325,8 +325,8 @@
       "t": "O Zed já está pronto para Python?"
     },
     "alt:vs-code:app:zed.rev.qa[1].a": {
-      "h": "ea854557a46a",
-      "t": "**O Zed oferece verificação de erros, formatação e depuração para Python.** Teste o ambiente virtual do seu projeto e execute os testes antes de trocar."
+      "h": "638d9d34d878",
+      "t": "**O Zed cobre verificação de erros, formatação e depuração para Python.**"
     },
     "alt:vs-code:app:zed.rev.qa[1].sources[0]": {
       "h": "37e25a587ac7",
@@ -473,8 +473,8 @@
       "t": "Posso trazer minha configuração do VS Code?"
     },
     "alt:vs-code:compat.body": {
-      "h": "7af93199bf9e",
-      "t": "**Confira suas extensões indispensáveis antes de trocar.** Algumas ferramentas ausentes podem fazer mais falta do que um layout familiar."
+      "h": "d2348d920b08",
+      "t": "**Algumas ferramentas que faltam importam mais do que um layout familiar.**"
     },
     "alt:vs-code:compat.evidence": {
       "h": "10edbe83cfcf",
@@ -1001,8 +1001,8 @@
       "t": "Sem registro público"
     },
     "gr:alternatives/vs-code:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "O Cursor agora é o Grok Build, que pede para você entrar na conta antes de usar. Por isso, não conseguimos cronometrá-lo."
+      "h": "4693b95c5b1d",
+      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
     },
     "gr:alternatives/vs-code:Cursor:Performance.st": {
       "h": "51e3a01219f2",

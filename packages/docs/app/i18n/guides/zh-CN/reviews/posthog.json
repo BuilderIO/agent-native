@@ -461,8 +461,8 @@
       "t": "Amplitude 和 PostHog 的免费方案都包含功能标记。"
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**表单字段默认会被掩码；页面上的其他文字仍可能显示出来。** PostHog 和 Amplitude 都会默认掩码用户在表单中输入的内容，而页面上的其他文字仍可能出现。"
+      "h": "751eb493f03a",
+      "t": "PostHog 和 Amplitude 默认都会遮罩人们在表单中输入的内容，而页面上的其他文字仍然可能出现。"
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

@@ -461,8 +461,8 @@
       "t": "O Amplitude e o PostHog incluem sinalizadores de recursos nos planos gratuitos."
     },
     "rev:posthog:note:replay-masking": {
-      "h": "c2eb4e240fc5",
-      "t": "**Os campos de formulário são mascarados por padrão; outros textos da página podem aparecer.** Tanto o PostHog quanto o Amplitude mascaram por padrão o que as pessoas digitam em formulários, enquanto outros textos na página ainda podem aparecer."
+      "h": "751eb493f03a",
+      "t": "Tanto o PostHog quanto o Amplitude ocultam por padrão o que as pessoas digitam nos formulários, enquanto outros textos da página ainda podem aparecer."
     },
     "rev:posthog:note:user-activity": {
       "h": "065220b7dd90",

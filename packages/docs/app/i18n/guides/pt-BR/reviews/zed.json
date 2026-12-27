@@ -69,16 +69,16 @@
       "t": "**As pessoas dizem que ele é leve.** Algumas pessoas que trocaram o VS Code elogiam a velocidade do Zed."
     },
     "rev:zed:v.bad[0]": {
-      "h": "d2984f97ef75",
-      "t": "**Confira suas extensões antes de mudar.** As opções de extensão documentadas do Zed não incluem painéis personalizados, como um navegador de banco de dados."
+      "h": "2c5c6adab42f",
+      "t": "**As extensões do Zed não podem adicionar painéis personalizados como um navegador de banco de dados.**"
     },
     "rev:zed:v.bad[1]": {
       "h": "b8be6abd29b5",
       "t": "**Não há um editor completo de notebooks.** O Zed diz que pode executar células de código em um arquivo comum e mostrar os resultados. O VS Code abre notebooks Jupyter com uma extensão gratuita."
     },
     "rev:zed:v.bad[2]": {
-      "h": "2566590df3db",
-      "t": "**Teste primeiro as ferramentas da linguagem do seu projeto.** Um desenvolvedor de Python acabou voltando ao PyCharm várias vezes. Outra pessoa achou que o VS Code lidava melhor com um projeto grande em TypeScript."
+      "h": "4d696b655c73",
+      "t": "**Quem vem do PyCharm muitas vezes volta.** Um desenvolvedor Python continuou voltando ao PyCharm. Outro achou que o VS Code lidou melhor com um projeto grande em TypeScript."
     },
     "rev:zed:win.alt": {
       "h": "62042fd90867",
@@ -105,8 +105,8 @@
       "t": "Sua configuração do VS Code funciona no Zed?"
     },
     "rev:zed:compat.body": {
-      "h": "073aeac9bcbd",
-      "t": "**Pesquise no catálogo do Zed as extensões de que você depende antes de migrar.** Teste também seu formatador e depurador em um projeto real."
+      "h": "03d2ad41a967",
+      "t": "**O Zed tem seu próprio catálogo de extensões, e ele não pode executar extensões do VS Code.**"
     },
     "rev:zed:compat.evidence": {
       "h": "033267ecf12b",
@@ -161,8 +161,8 @@
       "t": "**Segundo o Zed, você pode conectar Claude, Codex, Copilot ou OpenCode.** O provedor cuida do login e da cobrança, e o Zed não cobra uma taxa separada pela conexão."
     },
     "rev:zed:story:agents.b[1].t[0]": {
-      "h": "b953e8721acf",
-      "t": "**Confira se seu plano inclui o agente que você quer usar.**"
+      "h": "cdffbeedc09d",
+      "t": "**Qual agente você pode usar depende do plano do seu provedor.**"
     },
     "rev:zed:story:agents.b[2].img[0].alt": {
       "h": "7723e22d9236",
@@ -365,8 +365,8 @@
       "t": "Zed pausado na linha 16 de um script, com os quadros do depurador, o console e o terminal em uma linha abaixo do código"
     },
     "rev:zed:story:debugging.b[3].t[0]": {
-      "h": "ab366366823a",
-      "t": "A linguagem que você usa importa mais do que o layout. Confira se o Zed tem um depurador para ela e depois experimente no seu próprio projeto."
+      "h": "d30fe5a355a4",
+      "t": "**Sua linguagem importa mais do que o layout.** O Zed suporta Python, JavaScript, Go, Rust e C++ de fábrica, e outras linguagens precisam de uma extensão."
     },
     "rev:zed:story:debugging.credit[0]": {
       "h": "c707ee4ecc24",
@@ -421,8 +421,8 @@
       "t": "O Zed é compatível com minha linguagem de programação?"
     },
     "rev:zed:qa[3][1]": {
-      "h": "d8a3c9b5f330",
-      "t": "**Confira primeiro as linguagens compatíveis com o Zed.** O Zed lista Python, JavaScript, Go, Rust e C++ entre as linguagens compatíveis desde o início. Outras linguagens precisam de uma extensão."
+      "h": "2bbac4819c93",
+      "t": "**O Zed suporta Python, JavaScript, Go, Rust e C++ de fábrica.** Outras linguagens precisam de uma extensão."
     },
     "rev:zed:qa[3][2]": {
       "h": "d1ade182444f",
@@ -573,12 +573,12 @@
       "t": "O Zed permite editar arquivos diretamente nos resultados da busca. O VS Code pode mostrar vários arquivos alterados juntos para edição, mas os resultados da busca não funcionam assim."
     },
     "rev:zed:note:web-requests": {
-      "h": "cdc9df0294ac",
-      "t": "O VS Code tem uma extensão gratuita chamada httpYac para isso. A extensão Kulala HTTP do Zed também precisa de uma ferramenta separada e de um comando que você mesmo configura."
+      "h": "9185a238bd4d",
+      "t": "O VS Code tem a extensão gratuita httpYac. A extensão Kulala HTTP do Zed precisa de uma ferramenta separada."
     },
     "rev:zed:note:collab": {
-      "h": "30cd71eb8892",
-      "t": "O Zed tem colaboração ao vivo integrada. No VS Code, isso não foi verificado."
+      "h": "ab5b112cc5f7",
+      "t": "O Zed tem colaboração ao vivo integrada. No VS Code, colaboradores usam a extensão gratuita Live Share da Microsoft."
     },
     "rev:zed:note:containers": {
       "h": "6e2698e26603",
@@ -613,8 +613,8 @@
       "t": "Os dois editores podem renomear um símbolo em todo o projeto ou transformar um bloco de código em uma função. As opções dependem da linguagem."
     },
     "rev:zed:note:debugging": {
-      "h": "e3b110bbf382",
-      "t": "O Zed já vem com depuradores."
+      "h": "b3d135a497ec",
+      "t": "O Zed e o VS Code têm depuradores."
     },
     "rev:zed:note:ai": {
       "h": "02505c0830f1",
@@ -629,8 +629,8 @@
       "t": "Em qualquer um dos editores, você pode manter uma alteração feita por um agente e descartar as demais."
     },
     "rev:zed:note:agents": {
-      "h": "2c843abd4143",
-      "t": "Os dois editores listam Claude Code e Codex."
+      "h": "8a8d0c97cbbb",
+      "t": "Os dois editores suportam Claude Code e Codex."
     },
     "rev:zed:note:parallel": {
       "h": "c33376d0d134",
@@ -657,8 +657,8 @@
       "t": "Os dois editores permitem abrir um site que está sendo executado em outro computador. No Zed, liste as portas nas configurações antes de se conectar."
     },
     "rev:zed:note:vim": {
-      "h": "278b02743e81",
-      "t": "O Zed tem modo Vim integrado. O VS Code usa uma extensão."
+      "h": "06d8ea519bc2",
+      "t": "O Zed tem o modo Vim integrado. O VS Code tem uma extensão gratuita do Vim."
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -833,8 +833,8 @@
       "t": "Não avaliado"
     },
     "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "O Cursor agora é o Grok Build, que pede para você entrar antes de usar. Por isso, não conseguimos cronometrar."
+      "h": "4693b95c5b1d",
+      "t": "Não cronometramos o Cursor desde que ele se tornou o Grok Build."
     },
     "gr:reviews/zed:Cursor:Performance.st": {
       "h": "51e3a01219f2",

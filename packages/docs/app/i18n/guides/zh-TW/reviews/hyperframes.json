@@ -411,6 +411,30 @@
     "hl:hyperframes[1].source": {
       "h": "c96148755742",
       "t": "GitHub, 2026, on Linux"
+    },
+    "rev:hyperframes:perf": {
+      "h": "050b70189613",
+      "t": "在 Linux 上、配備 NVIDIA L4 的一項獨立渲染測試中，EffectCraft 每支影片花了 4.6 至 6.8 秒完成。HyperFrames 花了 8 至 9.6 秒。每個應用程式都使用各自預設的品質，所以檔案大小差很多。有畫面的那支影片在 EffectCraft 中是 9.2 MB，在 HyperFrames 中是 3.4 MB。"
+    },
+    "rev:hyperframes:perfText.summary": {
+      "h": "050b70189613",
+      "t": "在 Linux 上、配備 NVIDIA L4 的一項獨立渲染測試中，EffectCraft 每支影片花了 4.6 至 6.8 秒完成。HyperFrames 花了 8 至 9.6 秒。每個應用程式都使用各自預設的品質，所以檔案大小差很多。有畫面的那支影片在 EffectCraft 中是 9.2 MB，在 HyperFrames 中是 3.4 MB。"
+    },
+    "rev:hyperframes:perfText.scope": {
+      "h": "8fec63f40577",
+      "t": "每項工作三輪的中位數 · Linux · December 27, 2026"
+    },
+    "rev:hyperframes:perfText.method": {
+      "h": "50b4e7b474b3",
+      "t": "我們在每個應用程式中製作了同樣的三段十秒無聲場景。我們從處理程序啟動開始計時，直到最後一次寫入 H.264 檔案為止。我們交替哪個應用程式先執行，先從 EffectCraft 開始。全部 18 支影片都是 1920 × 1080、每秒 25 個影格，共 250 個影格。EffectCraft 在文字工作上選擇處理器，在其他兩項工作上選擇顯示卡。"
+    },
+    "rev:hyperframes:perfText.limits": {
+      "h": "f930884a7127",
+      "t": "這些評級僅涵蓋渲染。EffectCraft 對上 After Effects 的評級來自另外那項 Mac 測試。"
+    },
+    "rev:hyperframes:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
     }
   }
 }

@@ -33,16 +33,16 @@
       "t": "**Ergebnisse bleiben bei dem Befehl, der sie machte.** Kopieren oder durchsuchen Sie die Ausgabe eines Befehls, ohne sie aus einer Textwand auszuwählen."
     },
     "alt:warp:orig.rev.good[2]": {
-      "h": "7efde4f95808",
-      "t": "**Sie können nur den Fehler teilen.** Warp lässt Sie wählen, welche Teile eines Ergebnisses in einen Link kommen. Prüfen Sie den Text vor dem Teilen, da jeder mit dem Link ihn lesen kann."
+      "h": "31ba6fac6a08",
+      "t": "**Jeder mit dem Link kann lesen, was du teilst.** Mit Warp kannst du wählen, welche Teile eines Ergebnisses in einen Link aufgenommen werden."
     },
     "alt:warp:orig.rev.bad[0]": {
       "h": "c3834934cd6f",
       "t": "**Es möchte mehr als ein Terminal sein.** Agenten, Cloud-Jobs und geteilte Notizen umgeben die Eingabeaufforderung. KI startet eingeschaltet, auch wenn eine Einstellung alles davon ausschaltet."
     },
     "alt:warp:orig.rev.bad[1]": {
-      "h": "283e078bfcb6",
-      "t": "**Prüfen Sie, was Sie teilen.** Warp sagt, „Warp helfen zu verbessern“ könne KI-Chats und Terminalinhalte zusammen mit Nutzungsdaten sammeln. Absturzberichte haben einen separaten Schalter."
+      "h": "7f19fc68fe0a",
+      "t": "**Warp sagt, „Help improve Warp“ kann KI-Chats und Terminalinhalte zusammen mit Nutzungsdaten sammeln.** Für Absturzberichte gibt es einen eigenen Schalter."
     },
     "alt:warp:orig.rev.bad[2]": {
       "h": "246fce923770",
@@ -429,8 +429,8 @@
       "t": "Kann ein Teammitglied das Ergebnis lesen, ohne den Befehl auszuführen?"
     },
     "orig:warp:st:ghostty-output.body": {
-      "h": "ab456702eb7a",
-      "t": "**Warp kann einen Befehl samt Ausgabe auf einer Seite bereitstellen, die jede Person mit dem Link lesen kann.** Prüfen Sie die Ausgabe vorher auf vertrauliche Angaben. In Ghostty können Sie dank der Shell-Integration die Ausgabe eines Befehls markieren und kopieren, um sie an sich selbst zu senden."
+      "h": "9b5bb8109358",
+      "t": "**Warp kann einen Befehl und seine Ausgabe auf einer Seite veröffentlichen, die jeder mit dem Link lesen kann, private Details eingeschlossen.** In Ghostty kannst du mit der Shell-Integration die Ausgabe eines Befehls auswählen und kopieren, um sie selbst zu senden."
     },
     "orig:warp:st:ghostty-output.img[0].alt": {
       "h": "55c06dc392eb",

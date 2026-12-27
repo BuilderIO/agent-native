@@ -69,8 +69,8 @@
       "t": "**您可以修改編輯器本身。**Coder 公開了 code-server 的原始碼，因此您可以自行調整並架設自己的版本。"
     },
     "rev:code-server:v.bad[0]": {
-      "h": "20321120897f",
-      "t": "**請先確認您使用的擴充功能。** Open VSX 缺少 Microsoft 幾款最受歡迎的 VS Code 擴充功能，包括 Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具。"
+      "h": "7e9efcdb2a25",
+      "t": "**Open VSX 缺少 Microsoft 一些最受歡迎的 VS Code 擴充功能。** Pylance、Live Share，以及 Microsoft 的 C# 和 C++ 工具沒有列在那裡。"
     },
     "rev:code-server:v.bad[1]": {
       "h": "3e4d3c961ae8",
@@ -453,8 +453,8 @@
       "t": "可以在裡面使用 Claude Code 或 Codex 嗎？"
     },
     "rev:code-server:qa[3][1]": {
-      "h": "603a0e10b6eb",
-      "t": "**Open VSX 上有這兩個擴充功能。**我們無法確認它們能否在 Get 安裝的版本中正常運作。依賴它們之前，請先試用你需要的那個。"
+      "h": "104b08901221",
+      "t": "**可以，從 Open VSX 取得。** 兩款編輯器都支援 Claude Code 和 Codex；在 VS Code (OSS) 中，擴充功能來自 Open VSX，而不是 Microsoft 的 Marketplace。"
     },
     "rev:code-server:qa[3][2]": {
       "h": "394a1ac6f79e",
@@ -561,8 +561,8 @@
       "t": "VS Code 擴充功能可以新增面板，例如資料庫瀏覽器或即時預覽。"
     },
     "rev:code-server:note:notebooks": {
-      "h": "36383416d55b",
-      "t": "VS Code 可透過免費擴充功能開啟 Jupyter 筆記本。Open VSX 列有 Jupyter，但我們無法確認它能否在 VS Code (OSS) 中運作。"
+      "h": "b40a4cba4e6a",
+      "t": "VS Code 使用免費擴充功能開啟 Jupyter 筆記本。VS Code (OSS) 包含一個用於 Jupyter 筆記本檔案的編輯器；我們尚未確認它能否執行其中的儲存格。"
     },
     "rev:code-server:note:merge": {
       "h": "a0c84715eef5",
@@ -577,20 +577,20 @@
       "t": "在 VS Code 中，您可以一起編輯多個變更過的檔案。您無法直接在搜尋結果中編輯檔案。"
     },
     "rev:code-server:note:web-requests": {
-      "h": "888f20f52732",
-      "t": "VS Code 有免費的 httpYac 擴充功能。Open VSX 也有列出，但我們無法確認它能否在 VS Code (OSS) 中運作。"
+      "h": "6aab4ba5b26d",
+      "t": "VS Code 有免費的 httpYac 擴充功能。它在 VS Code (OSS) 中以相同方式運作，來自 Open VSX。"
     },
     "rev:code-server:note:collab": {
-      "h": "2c8e29d3e276",
-      "t": "我們無法確認 VS Code 是否支援即時協作。VS Code (OSS) 支援 CodeTogether（有相關說明），免費工作階段最長一小時。"
+      "h": "009887a8bc79",
+      "t": "在 VS Code 中，協作者使用 Microsoft 免費的 Live Share 擴充功能。VS Code (OSS) 透過 Coder 的指南支援 CodeTogether，免費工作階段最長可達一小時。"
     },
     "rev:code-server:note:containers": {
       "h": "5e09e33a967a",
       "t": "VS Code 可以在容器中開啟專案。Open VSX 沒有列出 Microsoft 的相關擴充功能。\n\n使用 VS Code (OSS) 時，請先設定容器，再於其中執行 code-server。"
     },
     "rev:code-server:note:tests": {
-      "h": "3e69cb329e10",
-      "t": "VS Code 會在側邊欄列出測試及其結果。我們無法確認 Agent-Native 版的 VS Code (OSS) 能否執行和偵錯測試。"
+      "h": "2c32ee65b34f",
+      "t": "VS Code 在側邊欄中列出測試及其結果。VS Code (OSS) 以相同方式執行和除錯測試。"
     },
     "rev:code-server:note:shortcuts": {
       "h": "a3cb9665a6ed",
@@ -617,8 +617,8 @@
       "t": "VS Code 可以在整個專案中重新命名符號，或將一段程式碼改成函式。可用選項會因語言而異。"
     },
     "rev:code-server:note:debugging": {
-      "h": "686339a9643b",
-      "t": "VS Code 可以設定中斷點。Open VSX 列有 Python 偵錯工具，但我們無法確認它能否在 VS Code (OSS) 中進行偵錯。"
+      "h": "f47f1e8c4272",
+      "t": "兩款編輯器都使用斷點進行除錯。在 VS Code (OSS) 中，語言除錯器會以擴充功能的形式來自 Open VSX。"
     },
     "rev:code-server:note:ai": {
       "h": "636e1dcdebf3",
@@ -633,8 +633,8 @@
       "t": "在 VS Code 中，您可以保留代理程式做的一項變更，並捨棄其餘變更。"
     },
     "rev:code-server:note:agents": {
-      "h": "c90266c2aba1",
-      "t": "VS Code 支援 Claude Code 和 Codex。Open VSX 列有這兩款擴充功能，但我們無法確認它們能否在 VS Code (OSS) 中運作。"
+      "h": "3fc385e03def",
+      "t": "兩款編輯器都支援 Claude Code 和 Codex。在 VS Code (OSS) 中，它們來自 Open VSX，而不是 Microsoft 的 Marketplace。"
     },
     "rev:code-server:note:parallel": {
       "h": "d0c164256ab2",
@@ -661,8 +661,8 @@
       "t": "兩款編輯器都能讓您開啟在另一台電腦上執行的網站。"
     },
     "rev:code-server:note:vim": {
-      "h": "5d7b60edf706",
-      "t": "VS Code 有免費的 Vim 擴充功能。Open VSX 列有 Vim，但我們無法確認它能否在 VS Code (OSS) 中運作。"
+      "h": "d8f0ab1053ac",
+      "t": "VS Code 有免費的 Vim 擴充功能。VS Code (OSS) 從 Open VSX 安裝 Vim。"
     },
     "orig:vs-code:plans": {
       "h": "d45c80cb7e3c",
@@ -853,8 +853,8 @@
       "t": "未評分"
     },
     "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor 現在改名為 Grok Build，使用前必須登入，因此我們無法測試所需時間。"
+      "h": "4693b95c5b1d",
+      "t": "自從 Cursor 變成 Grok Build 之後，我們就沒有再為它計時了。"
     },
     "gr:reviews/code-server:Cursor:Performance.st": {
       "h": "51e3a01219f2",

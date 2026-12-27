@@ -137,8 +137,8 @@
       "t": "**VS Code (OSS)는 손에 익은 사용 방식과 확장 프로그램을 그대로 쓰기 가장 쉽지만**, Cursor 같은 AI 기능을 기대하기보다는 직접 AI 도구를 추가할 계획을 세우세요."
     },
     "alt:cursor:app:code-server.rev.good[0]": {
-      "h": "05a5d296bcb5",
-      "t": "**확장 카탈로그가 익숙합니다.** Cursor와 code-server 모두 Open VSX를 쓰니 먼저 거기서 확장을 찾으세요. 전환 전에 VS Code (OSS)에서 동작하는지 확인하세요."
+      "h": "e9a9214d28cb",
+      "t": "**확장 카탈로그는 익숙합니다.** Cursor와 code-server 모두 Open VSX를 사용하며, 거기에 등록된 확장이라도 VS Code (OSS)에서는 여전히 작동하지 않을 수 있습니다."
     },
     "alt:cursor:app:code-server.rev.good[1]": {
       "h": "f2fe1228b532",
@@ -361,8 +361,8 @@
       "t": "단축키에 대한 Zed 안내"
     },
     "alt:cursor:compat.table.takeaway": {
-      "h": "ce5818d753c3",
-      "t": "**먼저 Open VSX에서 확장 프로그램을 확인하고**, 도구가 갖춰질 때까지 기존 편집기를 유지하세요."
+      "h": "62260cb19a67",
+      "t": "**Open VSX에 Microsoft 확장 전체가 등록되어 있지는 않습니다.** Pylance, Live Share, Microsoft의 C# 및 C++ 도구는 거기에 없습니다."
     },
     "alt:cursor:compat.table.caption": {
       "h": "ae921d6f28a4",
@@ -837,8 +837,8 @@
       "t": "공개 기록 없음"
     },
     "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "99703a5e9b19",
-      "t": "Cursor는 이제 Grok Build입니다. 사용하려면 로그인이 필요해 실행 시간을 측정할 수 없었습니다."
+      "h": "4693b95c5b1d",
+      "t": "Cursor가 Grok Build가 된 이후로는 속도를 측정해 보지 않았습니다."
     },
     "gr:alternatives/cursor:Cursor:Performance.st": {
       "h": "51e3a01219f2",

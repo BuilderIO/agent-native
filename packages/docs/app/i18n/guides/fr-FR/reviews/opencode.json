@@ -29,8 +29,8 @@
       "t": "**L’application de bureau d’OpenCode affiche les fichiers modifiés à côté des résultats des tests.** Claude Code peut fonctionner dans VS Code, où un nouveau test apparaît à côté de la fonction d’origine."
     },
     "rev:opencode:result": {
-      "h": "e3aac5e03aea",
-      "t": "Dans OpenCode, le nom du modèle apparaît en bas de la zone de message. Vérifiez-le avant d’envoyer une demande."
+      "h": "81531399f3cd",
+      "t": "Dans OpenCode, le nom du modèle se trouve en bas de la zone de message, pour que vous puissiez voir quel modèle répondra."
     },
     "rev:opencode:snag": {
       "h": "395b38d59c1d",
@@ -53,12 +53,12 @@
       "t": "**Les deux applications ont publié une version numérotée chaque mois** de décembre 2025 à novembre 2026."
     },
     "rev:opencode:desc": {
-      "h": "b3c595609e18",
-      "t": "OpenCode vous permet de passer d’un modèle d’IA local à un modèle hébergé, dans le terminal ou l’application de bureau. Vérifiez les instructions de projet qu’il lit avant de quitter Claude Code."
+      "h": "601491539783",
+      "t": "OpenCode vous permet de passer des modèles IA locaux aux modèles hébergés dans le terminal ou dans l’application de bureau."
     },
     "rev:opencode:v.intro": {
-      "h": "0f18fa721b4f",
-      "t": "**OpenCode peut-il reprendre votre projet Claude Code, instructions comprises ?** Vérifiez les instructions de votre projet avant de lui confier une tâche. Si un dossier contient à la fois CLAUDE.md et AGENTS.md, Claude Code donne la priorité à CLAUDE.md.\n\nOpenCode donne la priorité à AGENTS.md."
+      "h": "804be1afc472",
+      "t": "**OpenCode peut-il récupérer votre projet Claude Code, instructions comprises ?** Si un dossier contient à la fois CLAUDE.md et AGENTS.md, Claude Code donne la priorité à CLAUDE.md.\n\nOpenCode donne la priorité à AGENTS.md."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",
@@ -201,8 +201,8 @@
       "t": "Peut-on choisir le modèle dans OpenCode ?"
     },
     "rev:opencode:story:models.b[0].t[0]": {
-      "h": "40fa97ea56f0",
-      "t": "**Vous pouvez changer de modèle lorsque vous atteignez la limite de votre forfait.** Un développeur procède ainsi pour continuer à travailler, ou choisit un modèle adapté à la tâche. Vérifiez lequel est sélectionné avant d’envoyer du code."
+      "h": "020cd3893e53",
+      "t": "**Vous pouvez changer de modèle lorsque vous atteignez une limite de forfait.** Un développeur le fait pour continuer à travailler, ou choisit un modèle adapté à la tâche."
     },
     "rev:opencode:story:models.b[1].img[0].alt": {
       "h": "a2ed153d654a",
@@ -213,8 +213,8 @@
       "t": "**Vous pouvez combiner des modèles locaux et hébergés selon les tâches**, en fonction de vos besoins en matière de confidentialité et de votre budget."
     },
     "rev:opencode:story:models.b[3].t[0]": {
-      "h": "478b7bd685b1",
-      "t": "**Le point à surveiller**, c’est que chaque fournisseur fixe ses propres conditions. Vérifiez ce qu’il advient de votre code avant d’utiliser un modèle gratuit sur un projet privé."
+      "h": "3da3956f47b4",
+      "t": "**Le revers** est que chaque fournisseur fixe ses propres conditions pour ce que vous lui envoyez, modèle gratuit ou non."
     },
     "rev:opencode:story:models.credit[0]": {
       "h": "949b2bad4e06",
@@ -361,8 +361,8 @@
       "t": "**Vous pouvez lire les modifications ligne par ligne.** OpenCode affiche les résultats des tests sous la modification dans le terminal. Claude Code regroupe les modifications par fichier dans son application de bureau."
     },
     "rev:opencode:story:review.b[4].t[0]": {
-      "h": "548c8b5b75ec",
-      "t": "**Vérifiez ce que l’annulation prend en charge.** OpenCode indique qu’il faut utiliser Git et que les fichiers ignorés ainsi que les nouveaux fichiers de plus de 2 MB ne sont pas pris en charge. Anthropic indique que Claude Code ne prend pas en compte les fichiers modifiés uniquement par des commandes shell ni la plupart des modifications effectuées par des agents auxiliaires."
+      "h": "07feef9c5a50",
+      "t": "**L’annulation a ses limites.** OpenCode explique qu’il a besoin de Git et qu’il ignore les fichiers ignorés et les nouveaux fichiers de plus de 2 MB. Anthropic explique que Claude Code manque les fichiers modifiés uniquement par des commandes shell et la plupart des modifications effectuées par des agents auxiliaires."
     },
     "rev:opencode:story:review.credit[0]": {
       "h": "949b2bad4e06",
@@ -445,8 +445,8 @@
       "t": "Que faut-il savoir sur les modèles gratuits d’OpenCode ?"
     },
     "rev:opencode:qa[2][1]": {
-      "h": "bc69fdea763f",
-      "t": "**Vérifiez comment le fournisseur utilise votre code.** OpenCode indique quels modèles peuvent utiliser vos contenus pour les améliorer. Lisez les conditions du modèle choisi avant de partager du code privé."
+      "h": "ae71cd54d65b",
+      "t": "**Les fournisseurs décident comment votre code est utilisé.** OpenCode répertorie les modèles qui peuvent utiliser ce que vous leur envoyez pour s’améliorer."
     },
     "rev:opencode:qa[2][2]": {
       "h": "00f8d2cca42b",
@@ -457,8 +457,8 @@
       "t": "OpenCode fonctionne-t-il dans VS Code ?"
     },
     "rev:opencode:qa[3][1]": {
-      "h": "650e702f234d",
-      "t": "**OpenCode propose un panneau de conversation pour VS Code, actuellement en bêta.** Vérifiez qu’il prend en charge votre façon de travailler avant de changer d’outil."
+      "h": "7a63e29c9e05",
+      "t": "**OpenCode répertorie un panneau de discussion pour VS Code, et il est en version bêta.**"
     },
     "rev:opencode:qa[3][2]": {
       "h": "bb37199e4982",
