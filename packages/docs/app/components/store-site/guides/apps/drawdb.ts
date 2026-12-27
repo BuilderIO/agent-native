@@ -332,6 +332,12 @@ export const drawdb: AppGuide = {
           source: "Hacker News, 2025",
           href: "https://news.ycombinator.com/item?id=43628402",
         },
+        {
+          emphasis: "cluttered and hard to navigate",
+          text: "When there are a large number of tables in the diagram, the table list on the left sidebar becomes cluttered and hard to navigate.",
+          source: "GitHub, 2025",
+          href: "https://github.com/drawdb-io/drawdb/issues/574",
+        },
       ],
     },
   ],
