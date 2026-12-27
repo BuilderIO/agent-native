@@ -664,7 +664,9 @@ it("grades ONLYOFFICE on both checks for Word and opening alone for Google Docs"
   assert(word && docs);
   expect(fileSample(word)).toBe("4 of 12 files");
   expect(word.separate).toBeFalsy();
-  expect(word.detail).toContain("9 of 12 edited copies");
+  // oracle-change: The Word note now spells out the nine returns and four combined passes.
+  expect(word.detail).toContain("Nine copies looked right back in Word.");
+  expect(word.detail).toContain("all four kept the edit in Word");
   expect(fileSample(docs)).toBe("4 of 12 files, opening only");
 });
 
@@ -1717,7 +1719,7 @@ it.each([
     "vs-code",
     "B",
     // oracle-change: VS Code (OSS) was timed in the same test now, so one note covers both.
-    "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there, so it has no speed grade here.",
+    "Speed grades for VS Code (OSS) and Zed come from our large-file test against VS Code. Cursor wasn’t timed there.",
   ],
   [
     "google-sheets",

@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Memos was quickest to paste the text at 0.40 seconds before Save, against 1.17 seconds in Apple Notes and 4 minutes 51 seconds in AFFiNE. Finding a word took 0.13 seconds in Memos using Chrome’s search, 0.19 in Apple Notes and 1.86 in AFFiNE. Shorter notes may feel much closer.";
+  "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Pasting was quickest in Memos and slowest in AFFiNE, by minutes. Finding one word was fast in Apple Notes and Memos and slower in AFFiNE. Shorter notes may feel much closer.";
 const method =
   "We timed Apple Notes 4.13, AFFiNE 0.27.4 and Memos 26.11.3 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each app got the same made-up Markdown guide of about 176,000 words. We ran each job three times, rotated which app went first and used the middle time. The first tenth of a second behind the fastest app costs no points. We took pictures back to back. The median gap was 19 milliseconds for Apple Notes, 22 for AFFiNE and 28 for Memos.";
 const limits =
@@ -11,11 +11,11 @@ export const appleNotesTrial: Trial = {
   fullGroup: true,
   gradeNotes: {
     "Apple Notes":
-      "Apple Notes scored 75.6, just above the 75 needed for a B. A difference of a few hundredths of a second could bring it down to a C.",
+      "Close call: Apple Notes scored 75.6, just above the 75 needed for a B, so a few hundredths of a second either way could make it a C.",
     Memos:
-      "We timed the paste before Save and used Chrome’s search inside the memo.",
+      "Memos has no search inside a note, so its find time used Chrome’s search. Its paste time stops before Save.",
     AFFiNE:
-      "AFFiNE turned about 176,000 words into formatted blocks. It crashed each time we quit it offline. We found no lost work when we reopened the notes.",
+      "AFFiNE turns the pasted text into formatted blocks. It crashed every time we quit it offline, but no work was lost on reopening.",
   },
   summary,
   method: method + " " + limits,

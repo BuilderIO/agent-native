@@ -145,7 +145,7 @@ export const notionAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Can AppFlowy import my whole Notion workspace?",
-            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account we imported individual files, and pictures beside our Markdown pages needed full paths.",
+            a: "**AppFlowy offers whole-workspace import through its cloud**, with an email when it’s ready. Without an account you import files one by one, and pictures beside pages need full paths.",
             sources: [
               [
                 "AppFlowy’s guide",
@@ -249,7 +249,7 @@ export const notionAlternatives: AlternativesGuide = {
               text: "Individual files, no account",
             },
             { status: "missing", text: "0 of 12 pages looked right" },
-            "Every date in our sample CSVs **appeared a day early in AppFlowy (US Pacific)**. Pictures beside sample Markdown didn’t appear.",
+            "Imported dates can **land a day early in AppFlowy (US Pacific time)**. Pictures beside Markdown pages may not appear.",
           ],
         },
         {
@@ -260,7 +260,7 @@ export const notionAlternatives: AlternativesGuide = {
               text: "Text opened, layout and databases lost",
             },
             { status: "missing", text: "0 of 22 pages looked right" },
-            "**Databases were missing on all three pages that had one**, even though the tables were in the file we imported. AFFiNE marks its Notion import as experimental.",
+            "**Databases are missing on pages that have one**, even though the tables are in the imported file. AFFiNE marks its Notion import as experimental.",
           ],
         },
       ],

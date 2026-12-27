@@ -113,7 +113,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           "**It runs where After Effects won’t.** One person uses it because their macOS is too old for newer versions of After Effects.",
         ],
         bad: [
-          "**MP4 export may fail.** H.264 MP4 exports failed without producing a video in the edition Get installs; ProRes worked, though you’ll need to convert that large file before posting online.",
+          "**MP4 export may fail.** H.264 MP4 export failed every time we tried in the edition Get installs; ProRes worked, though you’ll need to convert that large file before posting online.",
           "**Long renders need plenty of memory.** Without a graphics card, a one-minute film used about 8 GB, so export in short sections on a computer with little memory.",
           "**Plug-in looks don’t come along.** EffectCraft can’t run After Effects plug-ins, so a shot that depends on one has to be rendered in After Effects first.",
         ],
@@ -244,7 +244,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
           app: "EffectCraft",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "Projects open, though some differ from the original and video clips need to be relinked. Saving after relinking **dropped video layers or left After Effects showing color bars**; putting the clips in the same folder as the project can bring video back.",
+            "Projects open, though some differ from the original and video clips need to be relinked. Saving after relinking **dropped video layers or left After Effects showing color bars in our projects**; putting the clips in the same folder as the project can bring video back.",
           ],
         },
         {
@@ -256,7 +256,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "Leaving missing clips alone for a small title or keyframe edit kept footage intact in all 20 projects back in After Effects.",
+        "Leaving missing clips alone for a small title or keyframe edit kept footage intact in all 20 of our projects back in After Effects.",
     },
     body: "**If you only want to change a title, leave the missing clips alone**, save a copy and open it on the computer where After Effects already finds the original’s clips. Arial titles can look slightly wider in EffectCraft than in After Effects, but the saved files kept Arial.",
     evidence: {
