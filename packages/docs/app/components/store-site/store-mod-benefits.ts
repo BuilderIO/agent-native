@@ -564,13 +564,13 @@ const benefits: Partial<Record<Mod["id"], ModBenefits>> = {
   },
   "gridcraft-compare-sheets": {
     intro:
-      "Spot **what changed between two versions** of a worksheet without scanning them row by row.",
+      "Spot **added, removed and changed values** across two sheets in the same workbook.",
     points: [
-      "You can see how many cells differ before you confirm the comparison.",
-      "The grid highlights added, removed and changed values without changing the data. Hover over a difference to inspect it.",
+      "GridCraft compares cells at the same address on both sheets. It stops after 200,000 cell positions, including blanks.",
+      "Hover over a highlighted cell to see what changed. Press Esc to clear the highlights without changing either sheet.",
     ],
     howTo:
-      "Choose Review → Compare Sheets and pick the sheet to compare with the active one.",
+      "Choose Review → Compare Sheets and select the other sheet. Check the difference count before you confirm.",
   },
   "gridcraft-unpivot-columns": {
     intro:
