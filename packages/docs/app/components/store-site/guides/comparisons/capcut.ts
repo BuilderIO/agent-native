@@ -256,10 +256,10 @@ export const capcut: GuideData = {
           href: "https://news.ycombinator.com/item?id=44708451",
         },
         {
-          text: "blown away by the top quality tool you get for free",
-          emphasis: "blown away by the top quality tool",
-          source: "Hacker News, 2025",
-          href: "https://news.ycombinator.com/item?id=45765152",
+          text: "so far the free version of CAPCUT does everything I need.",
+          emphasis: "does everything I need",
+          source: "Family Woodworking, 2024",
+          href: "https://familywoodworking.org/forums/index.php?threads/photo-video-editing-software-recommendation.45738/post-553430",
         },
         {
           text: "CapCut's web site sucks, and their desktop app is missing a bunch of features the mobile app has",
