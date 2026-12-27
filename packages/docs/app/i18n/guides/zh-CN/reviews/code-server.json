@@ -153,8 +153,8 @@
       "t": "两款编辑器都能打开相同的本地文件夹和 Git 仓库，无需转换项目文件。"
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "有说明，未经测试"
+      "h": "5cbea556ec71",
+      "t": "复制的设置生效"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",

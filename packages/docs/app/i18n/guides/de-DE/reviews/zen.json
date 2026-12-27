@@ -161,8 +161,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Dokumentiert, hier nicht ausprobiert"
+      "h": "ccb81b2fd66c",
+      "t": "Zens Code importiert sie"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,8 +177,8 @@
       "t": "Speichern Sie auch die Linkliste auf dem abgemeldeten Bildschirm von Arc und prüfen Sie, ob Sie sich bei den benötigten Websites anmelden können."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Dokumentiert, hier nicht ausprobiert"
+      "h": "47645f0e523f",
+      "t": "Zen führt den Import auf"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",

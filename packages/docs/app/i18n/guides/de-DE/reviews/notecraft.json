@@ -169,8 +169,8 @@
       "t": "Weder passwortgeschützte Abschnitte noch ursprüngliche Seitendaten werden beim Import übernommen."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "Keine gefunden"
+      "h": "3397774f9fef",
+      "t": "Kein Rückweg gefunden"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",

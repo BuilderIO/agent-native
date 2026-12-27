@@ -189,12 +189,12 @@
       "t": "輸入或貼上清單，再從選單選擇排版方式。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "我們的檔案無法開啟"
+      "h": "a1e073465097",
+      "t": "我們的 DOT 檔案匯入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle 表示只支援 DOT 語言的一部分。我們在沒有 Omni 帳戶的情況下試用的那一個 DOT 檔案無法開啟，而且我們無法判斷原因。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤；先前在沒有 Omni 帳號的情況下嘗試時，有一個檔案無法開啟。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",

@@ -145,8 +145,8 @@
       "t": "使用说明"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "725227d5a45d",
+      "t": "复制公开的 MP4"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "直接播放 Loom 中的视频，而不是复制视频，因此**您无法在 Clips 中编辑它**。"
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
+      "h": "d185bfd77c91",
+      "t": "导入公开的文字记录"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",

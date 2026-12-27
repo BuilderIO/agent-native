@@ -85,7 +85,12 @@ export const notecraft: AppGuide = {
         {
           app: "Sending an editable notebook back",
           cells: [
-            { status: "unknown", text: "None found" },
+            {
+              status: "missing",
+              text: "No way back found",
+              source:
+                "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",
+            },
             "We found **no way to send an editable notebook back to OneNote**. NoteCraft’s Mac desktop app keeps each page in a local folder.",
           ],
         },

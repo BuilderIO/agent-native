@@ -165,24 +165,24 @@
       "t": "예상되는 사항"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "가져오기가 문서에 안내됨"
+      "h": "d32779564a3f",
+      "t": "Brave 코드가 가져옴"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**Brave는 Chrome 북마크를 가져올 수 있다고 안내합니다.** 실제로 가져오기는 테스트하지 않았습니다."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "문서에 안내됨, 테스트하지 않음"
+      "h": "4e27a1114fe0",
+      "t": "웹 스토어 확장 프로그램만"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave에 따르면 Chrome 웹 스토어에서 확장 프로그램을 설치할 수 있습니다. uBlock Origin 자체 사본도 제공합니다."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Chrome에서 내보내기"
+      "h": "ce2731d5b486",
+      "t": "파일로만, 직접 가져오기 불가"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",

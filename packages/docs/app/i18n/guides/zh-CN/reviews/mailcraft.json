@@ -145,16 +145,16 @@
       "t": "现有浏览器用户会保留其浏览器邮箱和其中的 mod，保持原样。保存打开的草稿并退出 Mac 版后，**Bring my mail** 会把你保存的浏览器邮箱（包括已保存的草稿）复制到 Mac 版，每个邮箱最多 32 MB；之前的原生副本仍可切换。"
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "开发者介绍支持导入"
+      "h": "7b6532014ad5",
+      "t": "据开发者称"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
       "h": "199a7e5a01cf",
       "t": "MailCraft 表示，桌面应用可以从 Outlook .pst 文件导入邮件、联系人、日历项目和任务，并将它们保存在您的电脑上。便笺和日记条目会一并保留，但目前还没有页面可以查看它们；MailCraft 也无法导出 .pst 文件。"
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "开发者介绍的功能"
+      "h": "7b6532014ad5",
+      "t": "据开发者称"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",

@@ -161,8 +161,8 @@
       "t": "O que esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, mas não testado aqui"
+      "h": "ccb81b2fd66c",
+      "t": "O código do Zen os importa"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,8 +177,8 @@
       "t": "Salve também a lista de links na tela do Arc sem sessão iniciada e confira se consegue entrar nos sites de que precisa."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, mas não testado aqui"
+      "h": "47645f0e523f",
+      "t": "O Zen lista a importação"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",

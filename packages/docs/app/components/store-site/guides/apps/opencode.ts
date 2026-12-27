@@ -295,7 +295,11 @@ export const opencode: AppGuide = {
         {
           app: "Project files, CLAUDE.md & .claude skills",
           cells: [
-            { status: "unknown", text: "Documented, untested" },
+            {
+              status: "partial",
+              text: "Read when there’s no AGENTS.md",
+              source: "https://opencode.ai/docs/rules/",
+            },
             "**OpenCode says it reads CLAUDE.md** unless AGENTS.md is in the same folder, and can find skills in your .claude folder.",
           ],
         },

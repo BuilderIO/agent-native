@@ -173,8 +173,8 @@
       "t": "知っておきたいこと"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "ドキュメントに記載あり、未検証"
+      "h": "39187566135a",
+      "t": "AGENTS.md がない場合に読み込みます"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",

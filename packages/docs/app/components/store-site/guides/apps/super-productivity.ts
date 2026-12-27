@@ -70,7 +70,12 @@ export const superProductivity: AppGuide = {
         {
           app: "Direct import from Todoist",
           cells: [
-            { status: "unknown", text: "Not tried" },
+            {
+              status: "verified",
+              text: "Listed in its import guide",
+              source:
+                "https://super-productivity.com/docs/how-to/import-from-todoist/",
+            },
             "We haven’t moved a real account. The list of what transfers comes from Super Productivity’s guide.",
           ],
         },

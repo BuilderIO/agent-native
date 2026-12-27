@@ -165,24 +165,24 @@
       "t": "ما الذي تتوقعه"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "الاستيراد موضّح في الوثائق"
+      "h": "d32779564a3f",
+      "t": "شيفرة Brave تستوردها"
     },
     "rev:brave:compat.table.row[0].c[1]": {
       "h": "9dd9086ef9c6",
       "t": "**تقول Brave إنها تستورد إشارات Chrome المرجعية.** لم نختبر استيرادها."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "موضّح في الوثائق، ولم يُختبر"
+      "h": "4e27a1114fe0",
+      "t": "إضافات متجر Chrome فقط"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "تقول Brave إنه يمكنك تثبيت إضافات من Chrome Web Store. كما توفّر نسختها الخاصة من uBlock Origin."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "التصدير من Chrome"
+      "h": "ce2731d5b486",
+      "t": "عبر ملف، دون استيراد مباشر"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",

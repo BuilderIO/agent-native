@@ -173,8 +173,8 @@
       "t": "예상되는 동작"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "문서에 설명되어 있으나 테스트하지 않음"
+      "h": "39187566135a",
+      "t": "AGENTS.md가 없으면 읽음"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",

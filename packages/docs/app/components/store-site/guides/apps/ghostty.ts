@@ -332,14 +332,14 @@ export const ghostty: AppGuide = {
         {
           app: "Shell, aliases, scripts and prompt",
           cells: [
-            { status: "unknown", text: "Not tested separately" },
+            { status: "verified", text: "Our zsh setup ran" },
             "Keep using the same shell, and your usual aliases, scripts and prompt should feel familiar.",
           ],
         },
         {
           app: "Commands saved in Warp Drive",
           cells: [
-            { status: "unknown", text: "Transfer not tested" },
+            { status: "partial", text: "Copy into scripts by hand" },
             "Save them in a file of your own while you still have Warp.",
           ],
         },

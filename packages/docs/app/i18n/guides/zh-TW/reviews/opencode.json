@@ -173,8 +173,8 @@
       "t": "預期情況"
     },
     "rev:opencode:compat.table.row[0].c[0]": {
-      "h": "3f083d0a0463",
-      "t": "有文件說明，尚未測試"
+      "h": "39187566135a",
+      "t": "沒有 AGENTS.md 時讀取"
     },
     "rev:opencode:compat.table.row[0].c[1]": {
       "h": "62c8889c6c84",

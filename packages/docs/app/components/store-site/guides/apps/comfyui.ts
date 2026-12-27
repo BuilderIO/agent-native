@@ -80,7 +80,11 @@ export const comfyui: AppGuide = {
         {
           app: "ComfyUI PNG with workflow",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "verified",
+              text: "ComfyUI documents it",
+              source: "https://docs.comfy.org/basic-concepts/workflow",
+            },
             "Dragging a workflow PNG onto the canvas restores its steps, as long as you still have the source photos, models and add-ons.",
           ],
         },

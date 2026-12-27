@@ -72,7 +72,12 @@ export const zen: AppGuide = {
         {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
+            {
+              status: "verified",
+              text: "Zen’s code imports them",
+              source:
+                "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenMigrationUtils.sys.mjs",
+            },
             "Zen’s code and release notes describe this import. **Choose “All profiles” if you used more than one.**\n\nWe couldn’t try the import ourselves.",
           ],
         },
@@ -86,7 +91,11 @@ export const zen: AppGuide = {
         {
           app: "Chrome bookmarks and history",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
+            {
+              status: "verified",
+              text: "Zen lists the import",
+              source: "https://zen-browser.app/release-notes/",
+            },
             "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions.",
           ],
         },

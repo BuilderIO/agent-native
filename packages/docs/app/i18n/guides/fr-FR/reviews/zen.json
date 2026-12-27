@@ -161,8 +161,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "D’après la documentation, non testé ici"
+      "h": "ccb81b2fd66c",
+      "t": "Le code de Zen les importe"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,8 +177,8 @@
       "t": "Enregistrez aussi la liste des liens depuis l’écran de déconnexion d’Arc et vérifiez que vous pouvez vous connecter aux sites dont vous avez besoin."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "D’après la documentation, non testé ici"
+      "h": "47645f0e523f",
+      "t": "Zen annonce cet import"
     },
     "rev:zen:compat.table.row[2].c[1]": {
       "h": "26b8889c4913",

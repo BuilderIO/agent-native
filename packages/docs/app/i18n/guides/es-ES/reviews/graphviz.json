@@ -189,12 +189,12 @@
       "t": "Escribe o pega la lista y luego elige una distribución en el menú."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Nuestro archivo no se abrió"
+      "h": "a1e073465097",
+      "t": "Nuestro archivo DOT se importó"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle indica soporte solo para parte del lenguaje DOT. El único archivo DOT que probamos sin una cuenta Omni no se abrió, y no pudimos saber por qué."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle indica que admite solo parte del lenguaje DOT. OmniGraffle 7.26.1 importó nuestro archivo DOT con sus etiquetas; en un intento anterior sin cuenta de Omni, uno no se abrió."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",

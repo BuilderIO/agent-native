@@ -149,16 +149,16 @@
       "t": "Was Sie erwartet"
     },
     "rev:ghostty:compat.table.row[0].c[0]": {
-      "h": "71992f5dca5d",
-      "t": "Nicht gesondert getestet"
+      "h": "ce807032eba2",
+      "t": "Unser zsh-Setup lief"
     },
     "rev:ghostty:compat.table.row[0].c[1]": {
       "h": "67643b4d08f4",
       "t": "Verwenden Sie weiterhin dieselbe Shell. Ihre gewohnten Aliase, Skripte und Eingabeaufforderung sollten sich vertraut anfühlen."
     },
     "rev:ghostty:compat.table.row[1].c[0]": {
-      "h": "277263803927",
-      "t": "Übertragung nicht getestet"
+      "h": "abf5a7b26a02",
+      "t": "Von Hand in Skripte kopieren"
     },
     "rev:ghostty:compat.table.row[1].c[1]": {
       "h": "05df82f7d09d",

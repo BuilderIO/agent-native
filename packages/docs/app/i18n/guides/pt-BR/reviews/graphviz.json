@@ -189,12 +189,12 @@
       "t": "Digite ou cole a lista e escolha um layout no menu."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Nosso arquivo não abriu"
+      "h": "a1e073465097",
+      "t": "Nosso arquivo DOT foi importado"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "O OmniGraffle lista suporte a apenas parte da linguagem DOT. O único arquivo DOT que experimentamos sem uma conta Omni não abriu, e não conseguimos saber o porquê."
+      "h": "8c44db4a2b06",
+      "t": "O OmniGraffle informa suporte a apenas parte da linguagem DOT. O OmniGraffle 7.26.1 importou nosso arquivo DOT com os rótulos; numa tentativa anterior sem conta Omni, um arquivo não abriu."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
