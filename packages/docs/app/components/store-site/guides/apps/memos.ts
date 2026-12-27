@@ -12,7 +12,7 @@ export const memos: AppGuide = {
     "Memos is a private stream of short notes with checklists, tables and tags, on a computer or server you run. See what moving Apple Notes over involves.",
   edition:
     "Reviewed December 2026 · Runs in a browser on a computer or server you manage",
-  choice: "A free, open-source stream of quick notes",
+  choice: "A free Apple Notes alternative for quick notes",
   reason:
     "Write short notes with checklists, pictures and several tags, and keep them on a machine you run.",
   slides: [],
