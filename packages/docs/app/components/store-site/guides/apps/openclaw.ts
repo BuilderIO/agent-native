@@ -181,6 +181,46 @@ export const openclaw: AppGuide = {
     },
     {
       kind: "story",
+      id: "browser-and-models",
+      heading: "Can OpenClaw use your browser logins or a local model?",
+      blocks: [
+        {
+          text: [
+            "**Yes, it uses its own browser profile by default and lets you choose local or hosted models.** You can also ",
+            {
+              text: "connect your own Chrome in two ways",
+              href: "https://docs.openclaw.ai/tools/browser/profiles",
+            },
+            ", though only one asks before each session, whereas Manus’s browser extension asks each time.",
+          ],
+        },
+        {
+          text: [
+            "For models, users report a steep trade-off between speed and cost. Local models can feel slow on a laptop without the right setup, while frontier hosted models can burn through tokens quickly even on short prompts.",
+          ],
+        },
+        {
+          text: [
+            "The Agent-Native edition keeps its gateway on loopback with token auth, stores state in its own folder instead of touching an existing OpenClaw setup, and disables schedules, chat channels, hooks, Tailscale and auto-updates.",
+          ],
+        },
+      ],
+      credit: [
+        "Sources: ",
+        {
+          text: "OpenClaw browser profiles",
+          href: "https://docs.openclaw.ai/tools/browser/profiles",
+        },
+        ", ",
+        {
+          text: "Agent-Native OpenClaw local launch settings",
+          href: "https://github.com/BuilderIO/agent-native-desktop/blob/6ac2ceae04dee9a441ae0492efcfe989985a38af/apps/desktop/src/electron/localWeb/openclaw.ts#L19-L99",
+        },
+        ".",
+      ],
+    },
+    {
+      kind: "story",
       id: "schedules",
       heading: "Can it run a weekly job on its own?",
       blocks: [
@@ -329,27 +369,91 @@ export const openclaw: AppGuide = {
   questions: [
     [
       "Is OpenClaw safe?",
-      "Use a separate computer or user account and expose only the files it needs. “Read only” is documented to block file edits and commands in that chat, while scheduled jobs require separate checks.",
+      "**Use a separate computer or user account and expose only the files it needs.** “Read only” is documented to block file edits and commands in that chat, while scheduled jobs require separate checks.",
       "OpenClaw security",
       "https://docs.openclaw.ai/gateway/security",
     ],
     [
       "Does OpenClaw cost anything?",
-      "The app is free; hosted models can charge by use. One person reported about 25¢ a week for small chores after about $10 to set up, another about $500 on the first day, so try one job and check the bill before scheduling it.",
+      "**The app is free, but hosted models can charge by use.** One person reported about 25¢ a week for small chores after about $10 to set up, another about $500 on the first day, so try one job and check the bill before scheduling it.",
       "The 25¢ a week report",
       "https://news.ycombinator.com/item?id=50891691",
     ],
     [
       "Can OpenClaw run on Windows?",
-      "Yes. It also runs on Mac and Linux.",
+      "**Yes, as well as Mac and Linux.**",
       "OpenClaw’s documentation",
       "https://docs.openclaw.ai/",
     ],
     [
       "Will OpenClaw work while my computer sleeps?",
-      "No. Run it on a computer or rented server that stays on.",
+      "**No.** Run it on a computer or rented server that stays on.",
       "Running OpenClaw on another machine",
       "https://docs.openclaw.ai/gateway/remote",
     ],
+    [
+      "Can I add a missing tool to OpenClaw?",
+      "**Check before sending and Copy a handoff are ready to use as mods.** Check before sending pauses prompts that match risky shell, git, credential or publishing patterns, and Copy a handoff creates an editable summary of your first request and latest two turns with recognized secrets redacted.",
+      "What mods are",
+      "/apps/mods",
+    ],
+  ],
+  reports: [
+    {
+      name: "Manus",
+      love: "Exploring ideas and deep research. One user calls it “a superior agent for RESEARCH”.",
+      miss: "Unpredictable credit costs and uneven conclusions. One person says it “ends up being expensive”, and another found its research conclusions “strange to say the least at times”.",
+      quotes: [
+        {
+          text: "It is a superior agent for RESEARCH. To use it for other purposes is wasting its strength.",
+          emphasis: "a superior agent for RESEARCH",
+          source: "Bluesky, May 2026",
+          href: "https://bsky.app/profile/barrylavallee.bsky.social/post/3ml6wxwqlq22y",
+        },
+        {
+          text: "Of course Manus has a wrapper around this w some token system, but it ends up being expensive",
+          emphasis: "but it ends up being expensive",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=49260781",
+        },
+        {
+          text: "Manus did its research but its conclusions were... strange to say the least at times.",
+          emphasis: "its conclusions were... strange to say the least",
+          source: "Bluesky, March 2026",
+          href: "https://bsky.app/profile/fwogcarf.bsky.social/post/3mi3rwceco42j",
+        },
+      ],
+    },
+    {
+      name: "OpenClaw",
+      love: "Small daily chores and a memory they own. One person runs to-do lists and vocabulary practice for “about 25¢ per week”, and another says they have been “pretty happy about it” after a month.\n\nAnother likes keeping its memory in version control where they can read and edit it.",
+      miss: "Reliability, tinkering and token burn. One person says “it seems to fall apart when you give it any real work”, and another calls balancing model cost and intelligence “exhausting”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
+      quotes: [
+        {
+          text: "now it uses about 25¢ per week",
+          emphasis: "now it uses about 25¢ per week",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50891691",
+        },
+        {
+          text: "I have been using OpenClaw bot for about a month now, and I have been pretty happy about it.",
+          emphasis: "I have been pretty happy about it",
+          source: "Bluesky, March 2026",
+          href: "https://bsky.app/profile/shayonpal.com/post/3mgnnyfl24s2z",
+        },
+        {
+          text: "Sometimes the fight against the model is exhausting in openclaw. The main model you choose is a balance of intelligence and cost. Which is a good balance most of the time, till it is not.",
+          emphasis: "the fight against the model is exhausting",
+          source: "Bluesky, March 2026",
+          href: "https://bsky.app/profile/sandipb.net/post/3mgoizo6nrm2z",
+        },
+        {
+          text: "it costs me ~$500",
+          emphasis: "it costs me ~$500",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47606364",
+        },
+      ],
+    },
   ],
 };
