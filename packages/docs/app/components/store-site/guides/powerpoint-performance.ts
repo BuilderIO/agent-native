@@ -60,6 +60,9 @@ export const googleSlidesTrial: Trial = {
   apart: true,
 };
 
+const powerpointSummary =
+  "**DeckCraft duplicated 31 slides in 0.57 seconds and PowerPoint took 1.74.** PowerPoint saved the file in 0.65 seconds against DeckCraft’s 1.31. Opening took about three seconds in both.";
+
 export const powerpointTrial: Trial = {
   fullGroup: true,
   platform: "mac",
@@ -80,8 +83,7 @@ export const powerpointTrial: Trial = {
     sentence:
       "PowerPoint’s grade comes from timing it against DeckCraft’s Mac app. We graded Google Slides separately, against DeckCraft’s web edition on a 465-slide deck. The two grades can’t be compared directly.",
   },
-  summary:
-    "**DeckCraft duplicated 31 slides in 0.57 seconds and PowerPoint took 1.74.** PowerPoint saved the file in 0.65 seconds against DeckCraft’s 1.31. Opening took about three seconds in both.",
+  summary: powerpointSummary,
   method:
     "December 27, 2026 · We used PowerPoint for Mac 16.118 and DeckCraft’s Mac app 0.20.0 on one Mac with an M4 Max. Both opened fresh copies of the same 66 MB presentation with 31 slides, and we alternated which app went first. We used the middle time for each job.\n\nOpening ended when the first slide and the slide list were fully drawn. We read that from the saved screen recordings, because DeckCraft’s update notice and a PowerPoint welcome tip sometimes changed the screen later. In round 11 the notice arrived with the finished slide, so DeckCraft’s time includes it. Duplicating started with Command-D in PowerPoint and a click on Duplicate Selected Slides in DeckCraft, and ended when the slide list stopped changing. For saving, we changed a word throughout the deck, pressed Command-S and waited for the finished file.\n\nOther work was running on this Mac. We planned to count a round only if the processor was at least half idle before each job. We dropped rounds 8 and 9 for that reason, and round 6 was incomplete. We ran five rounds for opening and duplicating because their times varied by more than 15%. We kept round 13 for duplicating even though the Mac was busier than our limit before DeckCraft’s turn. Without it, both grades stay the same. We also tried replacing a word throughout the deck, but both apps finished in under 0.4 seconds, too quick to grade.",
   source:
