@@ -473,15 +473,14 @@ export const graphvizMods: readonly LocalWebMod[] = [
     id: "trace-branch",
     name: "Trace branch",
     description:
-      "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
+      "See which nodes a chosen node can never reach, without rewriting your DOT source.",
     style: GRAPHVIZ_SHARED_STYLE,
     script: TRACE_BRANCH_SCRIPT,
   },
   {
     id: "shortest-route",
     name: "Shortest route",
-    description:
-      "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
+    description: "See the route with the fewest edges between two nodes.",
     style: GRAPHVIZ_SHARED_STYLE,
     script: SHORTEST_ROUTE_SCRIPT,
   },

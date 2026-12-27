@@ -846,9 +846,9 @@ const frFR = {
       "svgedit-merge-shades":
         "Prévisualisez les couleurs de remplissage proches, choisissez les nuances à fusionner et annulez le tout en une fois.",
       "graphviz-trace-branch":
-        "Faites un clic droit sur un nœud rendu pour atténuer les nœuds inaccessibles sans réécrire votre source DOT. Appuyez sur Échap pour effacer.",
+        "Repérez les nœuds inaccessibles depuis le nœud choisi sans modifier le code DOT.",
       "graphviz-shortest-route":
-        "Faites un clic droit sur un nœud de départ, cliquez sur une destination et voyez le trajet avec le moins d’arêtes mis en évidence.",
+        "Repérez le chemin qui comporte le moins d’arêtes entre deux nœuds.",
       "jsoncrack-create-patch":
         "Comparez deux versions de votre JSON et copiez ou téléchargez les changements sous forme de patch.",
       "jsoncrack-find-outliers":
@@ -1054,7 +1054,7 @@ const frFR = {
       "openpencil-merge-shades":
         "Uniformisez les remplissages et contours similaires dans un jeu d’icônes avec la teinte la plus courante de chaque groupe.",
       "openpencil-simulate-colorblindness":
-        "Voyez quelles lignes rouges et vertes d’un graphique deviennent indiscernables, sans changer un seul remplissage.",
+        "Découvrez comment des personnes qui perçoivent les couleurs différemment pourraient voir votre création.",
       "openslide-print-handouts":
         "Placez trois diapositives à côté d’un espace ligné pour les notes sur chaque page du PDF.",
       "pdfcraft-find-duplicates":

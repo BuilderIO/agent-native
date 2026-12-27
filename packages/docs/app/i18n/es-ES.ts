@@ -843,9 +843,9 @@ const esES = {
       "svgedit-merge-shades":
         "Revisa los colores de relleno similares, elige qué tonos combinar y deshaz todos los cambios de una vez.",
       "graphviz-trace-branch":
-        "Haz clic derecho en cualquier nodo renderizado para atenuar los nodos inalcanzables sin reescribir tu fuente DOT. Pulsa Escape para limpiar.",
+        "Descubre qué nodos son inaccesibles desde el nodo elegido sin modificar el código DOT.",
       "graphviz-shortest-route":
-        "Haz clic derecho en un nodo inicial, elige un destino y verás resaltada la ruta con menos conexiones.",
+        "Consulta la ruta con menos aristas entre dos nodos.",
       "jsoncrack-create-patch":
         "Compara dos versiones de tu JSON y copia o descarga los cambios como un parche.",
       "jsoncrack-find-outliers":
@@ -1050,7 +1050,7 @@ const esES = {
       "openpencil-merge-shades":
         "Iguala rellenos y trazos similares en un conjunto de iconos usando el tono más común de cada grupo.",
       "openpencil-simulate-colorblindness":
-        "Mira qué líneas rojas y verdes de un gráfico se vuelven indistinguibles sin cambiar un solo relleno.",
+        "Comprueba cómo podrían ver tu diseño personas que perciben los colores de forma distinta.",
       "openslide-print-handouts":
         "Coloca tres diapositivas junto a un espacio con líneas para notas en cada página del PDF.",
       "pdfcraft-find-duplicates":

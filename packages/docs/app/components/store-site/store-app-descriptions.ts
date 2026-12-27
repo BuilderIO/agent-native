@@ -5,9 +5,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "In Excalidraw’s web editor, guests can join a drawing session by link without an account. Save a separate .excalidraw file for each project so you can pick up where you left off.",
   ],
   openpencil: [
-    "OpenPencil is a design editor that opens Figma files on your computer. You can **explore a new direction in a local copy** while your team keeps working in the original.",
+    "**Explore a new direction in your own copy** while your team keeps working in the original. Your layers are on the left and the settings for whatever you select are on the right, as in Figma.",
     "Try a longer label on a button and use auto layout to let the button grow with the text. You can give the same button several states and share colors and spacing across the design.",
-    "Check the design back in Figma for missing pictures or shifted text, and keep shared library work in Figma.",
+    "You can’t link screens into a clickable prototype or connect to Figma’s shared libraries, so keep that work in Figma. Check your copy there too, because pictures can go missing and text can shift.",
   ],
   photocraft: [
     "Retouch portraits, combine photos and design layered graphics offline. Its layers keep photos, text and artwork separate, so you can **change one part of a composition without rebuilding the rest**.",
@@ -25,10 +25,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Plan to export from the command line (which needs FFmpeg and a browser), because the editor here can fail to export MP4 files. HyperFrames can’t open After Effects projects.",
   ],
   t3: [
-    "T3 Code keeps your coding agent’s conversation beside the project files and Git changes. You can follow a change as the agent works and check how the result compares with your request.",
-    "Describe a bug and trace it through the project files beside the agent’s explanation. Review its fix before you commit, or **answer an agent from your phone**.",
-    "T3 Code is still in beta. The desktop app is free, while agent subscriptions are separate.",
-    "There’s no hosted version, so agents stop when your computer does. Two agents can edit the same files by default, so give each job its own copy of the project.",
+    "T3 Code keeps your coding agents’ conversations in one inbox. When an agent fixes a bug, you can **review the changed lines beside your request** before you commit.",
+    "Two agents can edit the same files by default. Choose New worktree to give a second job its own copy of the project.",
+    "You can answer an agent from your phone, but the computer running the job has to stay on. T3 Code has no hosted version.",
+    "The desktop app is free and still in beta. Agent subscriptions cost extra.",
   ],
   appflowy: [
     "AppFlowy gives you **project pages, boards and calendars on your own computer**. You can start offline without an account or a server.",
@@ -59,9 +59,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Agent-Native opens DBeaver in a separate workspace, so your existing connections stay untouched. Charts of query results require a paid edition.",
   ],
   audacity: [
-    "Audacity focuses on **cleaning up and cutting speech**. It suits podcasts, voice-overs and interviews with one or two voices.",
+    "Audacity is **at its best with one or two voices**. Each track has its own volume and effects, but there’s no mixer window for a show with twenty tracks.",
     "Say an interview has a fan humming behind it: sample a few seconds of the fan for noise reduction, then cut the rambling answers and dip the music under the introduction. When it sounds right, export an MP3.",
-    "This edition requires an Apple silicon Mac, keeps outside plug-ins and cloud sharing off, and hasn’t been confirmed for microphone recording (use the download from Audacity’s site if you record live). Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
+    "This edition requires an Apple silicon Mac and keeps outside plug-ins and cloud sharing off. We haven’t confirmed that it can record from a microphone, so use the download from Audacity’s site if you record live.",
+    "Keep a backup of older projects, since Audacity 3 can’t open them once converted.",
   ],
   clips: [
     "Record walkthroughs, demos and feedback without booking a meeting. Capture your screen, send a link, and **teammates can watch when it suits them**.",
@@ -70,10 +71,10 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "On Linux, Clips can’t capture the computer’s own sound.",
   ],
   effectcraft: [
-    "Animate titles, explainers and layered visual effects. Stack video, artwork and type, then **use keyframes to decide when each one moves**.",
+    "Stack video, artwork and type, then **use keyframes to decide when each one moves**. If you know After Effects, you’ll find the layers and the Graph Editor in the same place, below the picture.",
     "Try an opening title for your channel. Slide the name in, let the logo follow half a second later and use the Graph Editor to ease both to a gentle stop.",
     "EffectCraft is in alpha and isn’t recommended for client work yet. After Effects plug-ins and .ffx presets won’t run.",
-    "H.264 export can fail. Choose ProRes if that happens.",
+    "Export your video as ProRes. H.264 MP4 export failed all three times we tried it in this edition.",
   ],
   filmcraft: [
     "Keep your source clip, your cut and a multitrack timeline in view at once. **Trim footage with ripple, roll, slip and slide tools** alongside audio and captions.",
@@ -97,7 +98,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "VST plug-ins won’t load. Projects here are separate from the website, so save a project bundle to keep your own copy.",
   ],
   soundcraft: [
-    "Mix podcasts, spoken shows and music with a dedicated track and mixer strip for every voice and instrument.",
+    "Every voice and instrument gets its own track and its own strip in the mixer. If you’ve used Pro Tools, the layout will feel familiar.",
     "Bring in two clean voice recordings and a theme tune. **Balance the voices, draw the music down whenever someone speaks** and use the maximizer to make a quiet episode louder.",
     "SoundCraft is still in pre-alpha. It can’t record from a microphone here, so record in another app first.",
     "Match the session to your recording’s sample rate, or a long file can lose its ending. Clear your selection before exporting the whole show.",
@@ -113,13 +114,13 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The sample runs without an AI model, but generating pictures from text requires your own model files. ComfyUI Desktop on a Mac requires Apple silicon and at least 8 GB of memory.",
   ],
   compositor: [
-    "Compositor builds **posters, covers and layered graphics** on a Mac.",
+    "Compositor **keeps the canvas uncluttered**, with a toolbar and layers that Photoshop users will find easily. Select a headline and its size and alignment appear above the picture.",
     "For a concert series, put the band photo, venue and date on separate layers. Save the Compositor project so you can swap in next week’s photo and change the date without rebuilding the poster.",
     "You’ll need a Mac with Apple silicon running macOS Tahoe or later. Recent files can appear in other copies of Compositor.",
-    "Keep the original project if you export a Photoshop file, since text can turn into pixels.",
+    "Keep the original project if you export a Photoshop file, because its text turns into pixels there.",
   ],
   designcraft: [
-    "DesignCraft lays out **newsletters, magazines and reports to share as PDFs**.",
+    "Change a heading style once and **every heading that uses it follows**. Move a picture and the text wraps around it in its new place.",
     "Lay out a magazine story in two columns and link the last column to a text frame on the next page. Add a paragraph near the top and the extra lines flow onto the next page.",
     "DesignCraft is still in pre-alpha and can’t save InDesign’s .indd files. If someone needs to edit your layout in InDesign, send an IDML copy and a PDF so they can spot any changes.",
   ],
@@ -313,9 +314,9 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "The version here starts offline with update checks off and leaves out document search. Groups of more than 50 people in any 30 days must keep Open WebUI’s name and logo unless they get written permission or a license.",
   ],
   openclaw: [
-    "Chat with an AI assistant from the Control UI on your own computer. Watch tool runs as they work and **manage local sessions without sending your setup to a hosted service**.",
-    "The version here turns messaging channels and scheduled jobs off, so recurring work waits for OpenClaw’s own download.",
-    "You choose the model and pay any usage charges yourself. If you use a hosted model, your messages go to that provider.",
+    "Keep a separate conversation for each project. For a trail guide, you could ask OpenClaw what’s left to do, then use the same chat to choose a cover photo.",
+    "You can **run the model on your computer or use a hosted provider**. A hosted provider receives your messages, and you pay any usage charges.",
+    "The version you get here turns off scheduled jobs and chat apps. For a daily update in WhatsApp, use OpenClaw’s own download and leave the computer running.",
   ],
   stackedit: [
     "Write a post, README or set of notes in Markdown on the left **while the finished page builds beside it and scrolls along as you type**. Nothing needs to be installed.",
@@ -352,6 +353,16 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
 };
 
 export const appHighlights: Partial<Record<string, readonly string[]>> = {
+  t3: [
+    "Send comments on changed lines back to the agent",
+    "Run checks in the built-in terminal",
+    "Switch agents in the middle of a task",
+  ],
+  openclaw: [
+    "Review the tools your assistant uses",
+    "Save reusable instructions as skills",
+    "Read and edit the notes your assistant remembers",
+  ],
   opencode: [
     "Choose a free model or connect your own provider",
     "Resume an earlier coding session",
@@ -404,10 +415,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "PNG and SVG exports, plus editable .excalidraw files",
   ],
   openpencil: [
-    "Local editing of Figma files",
-    "Auto layout for frames that resize with their contents",
-    "Component variants for states like hover and disabled",
-    "Design tokens for shared colors and spacing",
+    "Edit a main button and every copy follows",
+    "Pin a comment to the spot you mean",
+    "Draw custom shapes",
   ],
   photocraft: [
     "Adjust contrast and bring out shadow detail with curves.",
@@ -421,10 +431,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Share measurements and code with developers.",
   ],
   audacity: [
-    "Reduce steady background noise such as a fan or tape hiss.",
     "Trim and move several clips together.",
-    "Dip music under a voice by drawing its volume on the clip.",
-    "Export a finished MP3 or WAV.",
+    "Spot a stray beep in the spectrogram and select it.",
+    "Export a WAV you can open in Audition.",
   ],
   clips: [
     "Trim and split recordings on a timeline.",
@@ -433,9 +442,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Search the transcript to find a moment.",
   ],
   effectcraft: [
-    "Time each layer separately with keyframes.",
-    "Shape the speed of a move in the Graph Editor.",
-    "Combine video, artwork and type in one composition.",
+    "Use one layer’s shape to reveal another.",
+    "Track movement in a shot.",
+    "Remove a green-screen background.",
     "Set how each layer blends with the ones below.",
   ],
   filmcraft: [
@@ -468,10 +477,9 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Change the tempo partway through a song.",
   ],
   soundcraft: [
-    "Draw volume changes to fade music under a voice.",
     "Add effects such as compression, reverb and a de-esser.",
     "Arrange recordings alongside software instruments.",
-    "Export the finished mix as WAV, AIFF or FLAC.",
+    "Export the finished mix as WAV, AIFF or FLAC, but not MP3.",
   ],
   pireel: [
     "Arrange clips on a timeline.",
@@ -486,8 +494,7 @@ export const appHighlights: Partial<Record<string, readonly string[]>> = {
     "Save a workflow for the next picture",
   ],
   designcraft: [
-    "Place text and pictures on a page",
-    "Link text frames across columns and pages",
+    "Repeat page numbers and artwork with parent pages",
     "Export a PDF for proofing",
   ],
   squoosh: [

@@ -843,9 +843,9 @@ const deDE = {
       "svgedit-merge-shades":
         "Vergleiche ähnliche Füllfarben, wähle die Farbtöne zum Zusammenführen und mache alle Änderungen auf einmal rückgängig.",
       "graphviz-trace-branch":
-        "Klicke mit der rechten Maustaste auf einen gerenderten Knoten, um unerreichbare Knoten abzudunkeln, ohne deine DOT-Quelle umzuschreiben. Drücke Escape zum Zurücksetzen.",
+        "Sieh, welche Knoten vom gewählten Knoten aus unerreichbar sind, ohne den DOT-Quelltext zu ändern.",
       "graphviz-shortest-route":
-        "Klicke mit rechts auf einen Startknoten, dann auf ein Ziel, und sieh den Weg mit den wenigsten Kanten hervorgehoben.",
+        "Finde den Weg mit den wenigsten Kanten zwischen zwei Knoten.",
       "jsoncrack-create-patch":
         "Vergleiche zwei Versionen deines JSON und kopiere oder lade die Änderungen als Patch herunter.",
       "jsoncrack-find-outliers":
@@ -1050,7 +1050,7 @@ const deDE = {
       "openpencil-merge-shades":
         "Gleiche ähnliche Füllungen und Konturen in einem Icon-Set an den häufigsten Farbton jeder Gruppe an.",
       "openpencil-simulate-colorblindness":
-        "Sieh, welche roten und grünen Diagrammlinien nicht mehr zu unterscheiden sind, ohne eine einzige Füllung zu ändern.",
+        "Sieh dir an, wie Menschen mit unterschiedlichem Farbsehen dein Design wahrnehmen könnten.",
       "openslide-print-handouts":
         "Setze auf jede PDF-Seite drei Folien neben linierten Platz für Notizen.",
       "pdfcraft-find-duplicates":

@@ -832,9 +832,9 @@ const jaJP = {
       "svgedit-merge-shades":
         "似た塗りの色をプレビューで確認して、まとめる色を選べます。変更は一度に元に戻せます。",
       "graphviz-trace-branch":
-        "描画されたノードを右クリックすると、DOT ソースを書き換えずに到達不能なノードを暗く表示します。Escape キーで解除します。",
+        "DOT ソースを書き換えずに、選択したノードから到達できないノードを確認できます。",
       "graphviz-shortest-route":
-        "開始ノードを右クリックして目的地をクリックすると、辺の数が最も少ない経路が強調表示されます。",
+        "2 つのノード間で辺の数が最も少ない経路を確認できます。",
       "jsoncrack-create-patch":
         "JSONの2つのバージョンを比べ、変更点をパッチとしてコピーまたはダウンロードできます。",
       "jsoncrack-find-outliers":
@@ -1033,7 +1033,7 @@ const jaJP = {
       "openpencil-merge-shades":
         "アイコン一式の中から似た塗りや線を、各グループで最もよく使われている色合いにそろえます。",
       "openpencil-simulate-colorblindness":
-        "塗りを1つも変えずに、グラフのどの赤い線と緑の線が区別できなくなるかを確認できます。",
+        "色の感じ方が異なる人にデザインがどう見えるかをプレビューできます。",
       "openslide-print-handouts":
         "PDFの各ページに、スライドを3枚と罫線付きのメモ欄を並べます。",
       "pdfcraft-find-duplicates":

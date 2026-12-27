@@ -841,9 +841,9 @@ const enUS = {
       "svgedit-merge-shades":
         "Preview similar fill colors, choose which shades to merge and undo all the changes at once.",
       "graphviz-trace-branch":
-        "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
+        "See which nodes a chosen node can never reach, without rewriting your DOT source.",
       "graphviz-shortest-route":
-        "Right-click a start node, click a destination, and see the route with the fewest edges highlighted.",
+        "See the route with the fewest edges between two nodes.",
       "jsoncrack-create-patch":
         "Compare two versions of your JSON and copy or download the changes as a patch.",
       "jsoncrack-find-outliers":
@@ -1042,7 +1042,7 @@ const enUS = {
       "openpencil-merge-shades":
         "Match similar fills and strokes across a set of icons using the most common shade in each group.",
       "openpencil-simulate-colorblindness":
-        "See which red and green chart lines become indistinguishable without changing a single fill.",
+        "Preview your design as people with different color vision may see it.",
       "openslide-print-handouts":
         "Put three slides beside ruled note space on each PDF page.",
       "pdfcraft-find-duplicates":
