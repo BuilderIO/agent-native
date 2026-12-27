@@ -88,6 +88,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
   ],
   apps: {
     hex: {
+      keepsWindow: true,
       intro:
         "Hex is free, open-source dictation that **transcribes on your device and pastes where you are**.",
       slides: [
