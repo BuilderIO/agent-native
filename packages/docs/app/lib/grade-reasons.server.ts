@@ -50,11 +50,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
-      },
       "User feedback": {
         sentence:
           "We couldn’t verify the 10 firsthand opinions about Amplitude needed for a user feedback grade.",
@@ -2167,11 +2162,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past events, charts and settings move between these tools.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Amplitude only works in a signed-in online account, so we haven’t timed it against PostHog.",
-        status: "Can't test yet",
       },
       "User feedback": {
         sentence:

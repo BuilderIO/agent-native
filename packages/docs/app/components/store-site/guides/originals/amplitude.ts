@@ -1,4 +1,4 @@
-import { amplitudeTrial } from "../amplitude-performance";
+import { cloudPerformance } from "../amplitude-cloud";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,9 +8,9 @@ export const amplitude: OriginalGuide = {
   icon: "/store-preview/brands/amplitude.png",
   slides: [],
   performance: {
-    summary: amplitudeTrial.summary,
-    scope: amplitudeTrial.scope,
-    method: amplitudeTrial.method,
+    summary: cloudPerformance.summary,
+    scope: cloudPerformance.scope,
+    method: cloudPerformance.method,
     limits:
       "We timed self-hosted versions of PostHog and Umami on Linux. The Store connects to PostHog Cloud. We didn’t have an Amplitude account to test.",
     evidence: "How we timed it, and every run",

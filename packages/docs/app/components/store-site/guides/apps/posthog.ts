@@ -1,4 +1,4 @@
-import { signupSpeed } from "../amplitude-performance";
+import { cloudPerformance } from "../amplitude-cloud";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -53,7 +53,7 @@ export const posthog: AppGuide = {
   comparison: "Features",
   tradeoff:
     "**Consider which people you want to follow.** PostHog’s free plan lets you save groups based on what people did, such as visiting the signup page without finishing. Amplitude lists saved groups on Plus.\n\nPostHog’s free plan has basic paths. Advanced path features, such as grouping similar pages, need the paid plan, so check whether the basic view shows the journey you want to see.",
-  performance: signupSpeed,
+  performance: cloudPerformance.summary,
   compatibility: {
     heading: "Can you bring your Amplitude history to PostHog?",
     table: {
