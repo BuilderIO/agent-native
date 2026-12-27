@@ -230,14 +230,14 @@ export function CommunityAppDetail({ app }: { app: CommunityAppListing }) {
               className="overflow-hidden rounded-xl border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-raised)]"
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={src}
                 alt={
                   app.tiles.length > 1
                     ? `${app.name} ${index + 1}/${app.tiles.length}`
                     : app.name
                 }
-                loading="lazy"
-                decoding="async"
                 className="block h-auto w-full object-cover object-top"
               />
             </div>

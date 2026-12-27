@@ -521,7 +521,7 @@ export async function install(
     app.setup.length > 0;
   const prepare = setup && canPrepare;
   if (prepare)
-    preparePackages(app, root, base, appEnvironment(app, root) ?? process.env);
+    preparePackages(app, root, appEnvironment(app, root) ?? process.env);
   progress("Installed " + id + " in " + root + ".");
   return {
     ...app,
@@ -636,13 +636,9 @@ function buildCargo(
 }
 
 // A package manager can leave node_modules behind even when setup is interrupted.
-// Record success outside the checkout and only reuse it for the same source.
-function preparePackages(
-  app: Installed,
-  cwd: string,
-  commit: string,
-  env: NodeJS.ProcessEnv,
-) {
+// Reuse successful installs across source edits, but invalidate them when a
+// tracked manifest or lockfile changes anywhere in the workspace.
+function preparePackages(app: Installed, cwd: string, env: NodeJS.ProcessEnv) {
   const [program, ...args] = app.setup;
   if (!program) return;
   const marker = join(
@@ -651,15 +647,35 @@ function preparePackages(
     "setup",
     hash(JSON.stringify(["packages", cwd, app.setup])) + ".json",
   );
+  const inputs = hash(
+    git(cwd, [
+      "ls-files",
+      "--stage",
+      "-z",
+      "--",
+      ...[
+        "package.json",
+        "package-lock.json",
+        "npm-shrinkwrap.json",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "yarn.lock",
+        "bun.lock",
+        "bun.lockb",
+        ".npmrc",
+        ".yarnrc.yml",
+      ].map((name) => ":(glob)**/" + name),
+    ]),
+  );
   if (
     existsSync(marker) &&
     existsSync(join(cwd, "node_modules")) &&
-    json(marker).commit === commit
+    json(marker).inputs === inputs
   )
     return;
   rmSync(marker, { force: true });
   command(cwd, program, args, { env });
-  save(marker, { commit });
+  save(marker, { inputs });
 }
 
 function runCustomStep(
@@ -807,7 +823,7 @@ export async function openApp(
       !builtinCargo &&
       (state.published || !managed || runtime || app.communityRepo)
     )
-      preparePackages(app, cwd, state.commit, env);
+      preparePackages(app, cwd, env);
     const cargo = () => buildCargo(app, cwd, { ...env, ...cargoEnv });
     launch = builtinNative
       ? nativeLaunch(app.id, cwd, rootOf(app.root).common, env, state.commit)
